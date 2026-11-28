@@ -1,0 +1,125 @@
+################ planted: python3 sh02_second_code.py planted (raw I245-dh610 runs/planted_record.log; code 16ea4e6 + the report commands of 57113ff) ################
+[pass] D0: ray data (RK4 from the corner) equals the static wormhole r = sqrt(1 + l^2), a, b, u, v, phi, q, p  (max error 5.33e-14, bar 1e-12)
+   (D0: 0.2 s)
+[pass] D1: E0 = E(20, 0) - E_static(20, 0) of the data equals [SH02]'s Table I E0 in each of six rows  (ratios 0.9623 0.9632 0.9629 0.9644 0.9662 0.9660, bar 5 %)
+   (D1: 0.2 s)
+[pass] ST: static Ellis wormhole stays static: r and E converge at second order (x+ <= 6, x- <= 3, h = 0.04, 0.02, 0.01)  (max err r 4.41e-03 1.11e-03 2.79e-04, E 2.07e-03 5.26e-04 1.32e-04; orders r 1.99 1.99, E 1.98 1.99; band [1.75, 2.25])
+   (ST: 0.1 s)
+[pass] PL1a: planted Schwarzschild (M = 0.3, ray gauge f = 0, horizon at x- = 1, through it): E = M recovered, bar 1e-3 at h = 0.0025  (max|E - M| at h = 0.02 ... 0.0025: 1.89e-02 4.65e-03 1.22e-03 3.13e-04)
+[pass] PL1b: same run: r, f and E converge at second order in the exact-regular region (r >= 0.3, e^-f <= 20)  (orders r 2.13 2.01 2.00; f 2.14 2.00 1.99; E 2.02 1.93 1.96; band [1.75, 2.25])
+[pass] PL1c: same run: the apparent horizon (first zero of r_+ along x-) lies at x-_H with r = 2M and E = M  (at h = 0.0025: |x- - x-_H| 3.0e-05 (bar 1e-4), |r - 2M| 9.5e-05 (3e-4), |E - M| 5.9e-05 (2e-4))
+   (PL1: 3.6 s)
+[pass] PL2a: planted Schwarzschild on [SH02]'s grid size (x+ in [0, 20], N = 9600; also 4800, 19200; e^-f on the horizon 1e7 to 7e8 at x+ = 12 to 20): E = M to 1 % at 5 or more nodes before the last live node of each column, to 0.1 % at 20 or more  (max |E/M - 1| at n >= 5: 3.7e-03 (bar 1e-2), at n >= 20: 2.9e-04 (bar 1e-3); e^-f at the horizon 1.3e+07 4.2e+08 7.2e+08)
+[pass] PL2b: same runs: the last live node of every column reads E above M by 3 % or more (the unresolved-layer overshoot)  (E/M - 1 at the last live node, x+ = 12, 16, 20: N = 4800: +0.045 +0.057 +0.065; N = 9600: +0.154 +0.200 +0.235; N = 19200: +0.313 +0.429 +0.517)
+   E/M - 1 at n nodes before the last live node (n = 0, 1, 2, 3, 5, 9, 20, 40):
+     N =  4800, x+ =   12: +0.0455 +0.0151 +0.0076 +0.0046 +0.0022 +0.0009 +0.0002 +0.0001
+     N =  4800, x+ =   16: +0.0565 +0.0185 +0.0093 +0.0056 +0.0027 +0.0010 +0.0003 +0.0001
+     N =  4800, x+ =   20: +0.0650 +0.0212 +0.0105 +0.0063 +0.0030 +0.0012 +0.0003 +0.0001
+     N =  9600, x+ =   12: +0.1538 +0.0255 +0.0106 +0.0058 +0.0026 +0.0009 +0.0002 +0.0001
+     N =  9600, x+ =   16: +0.1998 +0.0320 +0.0131 +0.0072 +0.0031 +0.0011 +0.0003 +0.0001
+     N =  9600, x+ =   20: +0.2345 +0.0369 +0.0151 +0.0082 +0.0035 +0.0013 +0.0003 +0.0001
+     N = 19200, x+ =   12: +0.3130 +0.0300 +0.0115 +0.0061 +0.0026 +0.0009 +0.0002 +0.0001
+     N = 19200, x+ =   16: +0.4295 +0.0386 +0.0145 +0.0077 +0.0032 +0.0011 +0.0003 +0.0001
+     N = 19200, x+ =   20: +0.5173 +0.0450 +0.0168 +0.0088 +0.0037 +0.0013 +0.0003 +0.0001
+   (PL2: 11.9 s)
+[pass] PL3: exact dynamical ghost solution (Roberts, r^2 = a(x+^2 + x-^2) - x+ x-, f = 0, a = 3/4): r, phi, E, f converge at second order, E error <= 3e-5 at h = 0.005  (max err (r, phi, E, |f|) at h = 0.005: 6.54e-06 2.39e-06 1.01e-05 1.20e-05; orders r 1.92 1.94 1.96, phi 1.83 1.89 1.94, E 1.95 1.97 1.98, f 1.96 1.97 1.98)
+   (PL3: 0.1 s)
+[pass] RD: the three-curve reading recovers a planted crossing (x-, M) = (4.2500, 0.25) of curves that then end in garbage  (read (4.25000, 0.250000), spread 0.0e+00, range [0.250000, 0.250000] over 1 nodes)
+
+10 of 10 checks pass
+
+################ read: python3 sh02_second_code.py read --runs=<raw>/runs --chain=<raw I41-rpi5>/runs/sh02_h0.005.json (runs/read_record.log) ################
+runs: 84 stored; primary set (data variant l, no excision, nit 4) at N = [800, 1600, 3200, 4800, 6400, 9600, 19200, 38400, 76800]
+
+A. [SH02]'s grid size, N = 9600 (9601 points), common point of E(12, x-), E(16, x-), E(20, x-)
+   row  c_a     c_b  E0 here/SH02  x-_c    M_c      range of M_c over the near-coincidence set  spread   M_SH02  M_c/M_SH02  x-_H SH02  within 5 %
+   0   -0.0001 3    0.9623      8.1750  0.21591  [0.21591, 0.21739]    2 nodes       6.9e-04  0.296   0.729      8.42      no
+   1   -0.001  3    0.9632      6.9125  0.21454  [0.21297, 0.21609]    3 nodes       2.7e-04  0.310   0.692      6.98      no
+   2   -0.01   3    0.9629      5.5667  0.21764  [0.21604, 0.22077]    4 nodes       1.3e-04  0.325   0.670      5.64      no
+   3   -0.1    3    0.9644      4.2500  0.25021  [0.24697, 0.25339]    5 nodes       1.7e-04  0.420   0.596      4.46      no
+   4   -0.1    6    0.9662      4.5938  0.24056  [0.23737, 0.24369]    5 nodes       1.5e-04  0.380   0.633      4.82      no
+   5   -0.1    9    0.9660      4.7583  0.23557  [0.23238, 0.24023]    6 nodes       1.1e-04  0.350   0.673      4.90      no
+
+B. M_c against N (x-_c in brackets)
+   N       row 0            row 1            row 2            row 3            row 4            row 5          
+      800  0.20048 (6.150)  0.18690 (6.000)  0.18968 (5.350)  0.23415 (4.200)  0.22105 (4.525)  0.21283 (4.675)
+     1600  0.20446 (6.938)  0.20072 (6.538)  0.20538 (5.500)  0.23718 (4.225)  0.22555 (4.562)  0.22119 (4.725)
+     3200  0.21163 (7.613)  0.21229 (6.806)  0.21470 (5.550)  0.24225 (4.237)  0.23342 (4.581)  0.23246 (4.750)
+     4800  0.21386 (7.900)  0.21070 (6.867)  0.21501 (5.558)  0.24789 (4.246)  0.23683 (4.588)  0.23370 (4.754)
+     6400  0.21406 (8.044)  0.21354 (6.894)  0.21605 (5.562)  0.24818 (4.247)  0.23866 (4.591)  0.23456 (4.756)
+     9600  0.21591 (8.175)  0.21454 (6.912)  0.21764 (5.567)  0.25021 (4.250)  0.24056 (4.594)  0.23557 (4.758)
+    19200  0.21843 (8.272)  0.21654 (6.926)  0.21974 (5.571)  0.25842 (4.263)  0.24862 (4.606)  0.24427 (4.772)
+    38400  0.21952 (8.299)  0.21787 (6.931)  0.22303 (5.576)  0.25505 (4.257)  0.24316 (4.598)  0.24097 (4.767)
+    76800  0.21929 (8.306)  0.21826 (6.932)  0.22160 (5.574)  0.25361 (4.255)  0.24403 (4.599)  0.23956 (4.765)
+   chain   0.22316 (8.082)  0.22366 (6.917)  0.22784 (5.585)  0.26034 (4.270)  0.25074 (4.614)  0.24619 (4.779)   (#41, h = 0.005, settled M_AH and x-_H)
+   ranges [M_lo, M_hi] of the near-coincidence set:
+      800  [0.2005,0.2005]  [0.1869,0.2123]  [0.1897,0.2146]  [0.2342,0.2342]  [0.2211,0.2211]  [0.2128,0.2128]
+     1600  [0.2045,0.2045]  [0.2007,0.2007]  [0.2054,0.2054]  [0.2372,0.2372]  [0.2256,0.2256]  [0.2212,0.2212]
+     3200  [0.2116,0.2116]  [0.2070,0.2123]  [0.2094,0.2147]  [0.2422,0.2476]  [0.2334,0.2334]  [0.2272,0.2325]
+     4800  [0.2139,0.2139]  [0.2107,0.2141]  [0.2150,0.2150]  [0.2445,0.2479]  [0.2368,0.2368]  [0.2303,0.2337]
+     6400  [0.2141,0.2164]  [0.2135,0.2135]  [0.2160,0.2185]  [0.2457,0.2507]  [0.2362,0.2411]  [0.2321,0.2370]
+     9600  [0.2159,0.2174]  [0.2130,0.2161]  [0.2160,0.2208]  [0.2470,0.2534]  [0.2374,0.2437]  [0.2324,0.2402]
+    19200  [0.2171,0.2221]  [0.2135,0.2231]  [0.2159,0.2277]  [0.2467,0.2603]  [0.2379,0.2504]  [0.2328,0.2461]
+    38400  [0.2169,0.2215]  [0.2138,0.2218]  [0.2156,0.2262]  [0.2467,0.2588]  [0.2374,0.2491]  [0.2332,0.2444]
+    76800  [0.2170,0.2210]  [0.2139,0.2214]  [0.2158,0.2257]  [0.2469,0.2583]  [0.2374,0.2486]  [0.2331,0.2441]
+
+C. E at the last live node of each column (the unresolved-layer reading), x+ = 12, 16, 20
+      800  0.238/0.251/0.259  0.210/0.212/0.214  0.345/0.425/0.482  0.268/0.276/0.282  0.250/0.255/0.259  0.239/0.242/0.245
+     1600  0.241/0.260/0.272  0.227/0.234/0.238  0.235/0.241/0.245  0.267/0.272/0.276  0.251/0.255/0.258  0.247/0.251/0.254
+     3200  0.237/0.262/0.277  0.246/0.271/0.287  0.239/0.246/0.251  0.276/0.285/0.291  0.270/0.281/0.289  0.254/0.260/0.263
+     4800  0.234/0.263/0.280  0.239/0.256/0.267  0.250/0.266/0.277  0.302/0.330/0.350  0.261/0.267/0.271  0.274/0.293/0.305
+     6400  0.227/0.237/0.243  0.294/0.231/0.234  0.236/0.242/0.246  0.268/0.273/0.276  0.257/0.262/0.264  0.255/0.261/0.264
+     9600  0.228/0.257/0.274  0.233/0.246/0.254  0.261/0.291/0.310  0.321/0.378/0.418  0.278/0.300/0.314  0.259/0.267/0.272
+    19200  0.225/0.279/0.315  0.231/0.243/0.251  0.233/0.237/0.240  0.268/0.273/0.276  0.279/0.306/0.324  0.252/0.257/0.260
+    38400  0.223/0.325/0.428  0.228/0.239/0.245  0.233/0.238/0.241  0.290/0.326/0.349  0.311/0.424/0.505  0.261/0.276/0.285
+    76800  0.223/0.229/0.233  0.229/0.262/0.281  0.237/0.249/0.257  0.265/0.270/0.274  0.258/0.266/0.271  0.259/0.277/0.288
+
+D. excision at 25 (|theta|, e^-f; [SH02]'s rule), N = [9600, 19200]: M_c (spread), E0 here/SH02
+     9600  0.2023 (2e-02) 0.962  0.2035 (7e-03) 0.963  0.2064 (5e-03) 0.963  0.2340 (6e-03) 0.964  0.2261 (5e-03) 0.966  0.2227 (5e-03) 0.966
+    19200  0.2037 (1e-02) 0.962  0.2034 (7e-03) 0.963  0.2063 (5e-03) 0.963  0.2354 (5e-03) 0.964  0.2267 (5e-03) 0.966  0.2233 (5e-03) 0.966
+
+D. Gaussian in x+ (the 'x+ = x- = 3' reading), N = [9600, 19200]: M_c (spread), E0 here/SH02
+     9600  0.2145 (4e-04) 0.831  0.2138 (2e-04) 0.832  0.2161 (1e-04) 0.835  0.2410 (8e-05) 0.871  0.2328 (2e-04) 0.878  0.2297 (1e-04) 0.879
+    19200  0.2166 (1e-04) 0.831  0.2157 (8e-05) 0.832  0.2181 (5e-05) 0.835  0.2500 (2e-05) 0.871  0.2425 (3e-05) 0.878  0.2318 (4e-05) 0.879
+
+[pass] D2: the data of the runs of record reproduce [SH02]'s Table I E0 in each row (the stored runs)  (ratios 0.9623 0.9632 0.9629 0.9644 0.9662 0.9660, bar 5 %)
+[pass] RC1: a common point exists at N = 9600: the three curves agree within 1 % at some x- in every row  (spreads 6.91e-04 2.69e-04 1.31e-04 1.71e-04 1.46e-04 1.13e-04, bar 1e-2)
+[pass] GR: the grid-size mutation N = 9600 -> 4800 changes M_c in every row  (relative changes 0.0095 0.0179 0.0121 0.0093 0.0155 0.0079, bar 3e-3)
+[pass] RC3: cross-check against #41's chain on the same data: M_c at N = 76800 lies below the chain's settled M_AH and within 0.01 of it (first law: E <= M_AH on a column)  (M_c - M_chain -0.0039 -0.0054 -0.0062 -0.0067 -0.0067 -0.0066, band [-0.01, +0.002])
+[pass] RC4: cross-check: the common point's x- at N = 76800 equals the chain's final horizon x-_H within 0.05 in rows 1 to 5 (row 0 depends on the truncation seed)  (x-_c - x-_H +0.224 +0.015 -0.011 -0.015 -0.015 -0.014, bar 0.05 (rows 1 to 5))
+[pass] NI: nit = 8 changes M_c by 1e-7 or less at N = 9600  (|M_c(nit 8) - M_c(nit 4)| 6.44e-10 3.43e-10 2.43e-10 2.96e-10 2.61e-10 2.21e-10)
+
+Results (not checks):
+  AC1  M_c within 5 % of [SH02]'s six values at N = 9600: 0 of 6; M_c/M_SH02 = 0.729 0.692 0.670 0.596 0.633 0.673
+  TR   M_c non-decreasing in N from N = 1600 to 76800: 0 of 6 rows
+
+6 of 6 checks pass
+
+################ coincide: python3 sh02_second_code.py coincide --runs=<raw>/runs (runs/coincide_record.log; added after the runs of record) ################
+highest mean E over live nodes where the three curves agree within 1 % (10 %); [SH02]'s M in the last row
+      800  0.2005 (0.2493)  nan (0.2123)  nan (0.2146)  0.2342 (0.2753)  0.2211 (0.2546)  0.2128 (0.2418)
+     1600  0.2045 (0.2176)  0.2125 (0.2330)  0.2176 (0.2403)  0.2496 (0.2719)  0.2372 (0.2548)  0.2328 (0.2505)
+     3200  0.2172 (0.2247)  0.2181 (0.2260)  0.2204 (0.2452)  0.2535 (0.2839)  0.2446 (0.2800)  0.2448 (0.2591)
+     4800  0.2209 (0.2264)  0.2213 (0.2269)  0.2259 (0.2319)  0.2593 (0.2664)  0.2475 (0.2661)  0.2447 (0.2511)
+     6400  0.2214 (0.2358)  0.2242 (0.2306)  0.2262 (0.2413)  0.2623 (0.2723)  0.2523 (0.2611)  0.2486 (0.2602)
+     9600  0.2236 (0.2271)  0.2240 (0.2443)  0.2291 (0.2340)  0.2622 (0.2682)  0.2520 (0.2567)  0.2467 (0.2659)
+    19200  0.2246 (0.2277)  0.2248 (0.2415)  0.2303 (0.2370)  0.2635 (0.2723)  0.2527 (0.2570)  0.2490 (0.2565)
+    38400  0.2247 (0.2280)  0.2247 (0.2372)  0.2304 (0.2375)  0.2624 (0.2668)  0.2530 (0.2584)  0.2477 (0.2737)
+    76800  0.2248 (0.2288)  0.2251 (0.2281)  0.2291 (0.2476)  0.2630 (0.2697)  0.2519 (0.2651)  0.2477 (0.2509)
+   SH02    0.2960           0.3100           0.3250           0.4200           0.3800           0.3500         
+runs (N, row) whose highest agreeing-within-1 % E reaches 95 % of [SH02]'s M: 0 of 54; within 10 %: 0 of 54
+last-live-node values (one per column) within 5 % of [SH02]'s M: 2 of 162
+
+################ mutations of record (declared set, fired set) ################
+planted_mut_f_coef: mutation f_coef: declared ['PL1a', 'PL1b', 'PL1c', 'PL2a', 'PL3', 'ST']; fired ['PL1a', 'PL1b', 'PL1c', 'PL2a', 'PL3', 'ST']; MATCH
+planted_mut_ghost_sign: mutation ghost_sign: declared ['PL3', 'ST']; fired ['PL3', 'ST']; MATCH
+planted_mut_mass_coef: mutation mass_coef: declared ['D1', 'PL1a', 'PL1b', 'PL2a', 'PL3', 'ST']; fired ['D1', 'PL1a', 'PL1b', 'PL2a', 'PL3', 'ST']; MATCH
+planted_mut_scalar_coef: mutation scalar_coef: declared ['PL3', 'ST']; fired ['PL3', 'ST']; MATCH
+planted_mut_sphere_coef: mutation sphere_coef: declared ['PL1a', 'PL1b', 'PL1c', 'PL2a', 'PL2b', 'PL3', 'ST']; fired ['PL1a', 'PL1b', 'PL1c', 'PL2a', 'PL2b', 'PL3', 'ST']; MATCH
+planted_mut_window: mutation window: declared ['RD']; fired ['RD']; MATCH
+read_mut_grid_ignored: mutation grid_ignored: declared ['GR']; fired ['GR']; MATCH
+read_mut_window: mutation window: declared ['GR', 'RC1', 'RC3', 'RC4']; fired ['GR', 'RC1', 'RC3', 'RC4']; MATCH
+
+################ runs of record: wall time per run (s), N = 76800 and 9600 ################
+9600 [15, 14, 15, 10, 10, 12]
+76800 [982, 882, 772, 621, 710, 733]
