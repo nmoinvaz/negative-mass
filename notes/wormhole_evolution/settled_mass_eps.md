@@ -139,7 +139,7 @@ that they can fail is shown by these failures, by PFIT2's planted data (5.5e-4, 
 
 - *Shown (numerical evidence):* at D = 4, δ = 1e-8, h = 0.005, the settled mass of the eighteen members of family G is not given at the bar 6e-5 by P3's form refitted over the members read at ε = 1e-2: T1 misses by 1.29e-4 and T2 by 9.3e-5, where at ε = 1e-3 T2 misses by 2.2e-6.
   The members' reading at ε = 1e-2 carries −1.41 ε² in r_th and −3.24 ε² in ṙ_th (measured at the static member, from 1e-3 to 5e-2), nearly equal across the members tested; with it subtracted T2 is within 3.7e-5 at ε = 1e-2.
-- *Not shown:* that the second-order part of the unstable mode is the whole ε dependence (the V3 correction uses B = 0's value for every member; T1 still misses by 7.8e-5 with it, the level it has at ε = 1e-3, and the member dependence of the part is measured only on the δ scan at γ₁ = 0.048);
+- *Not shown:* that the second-order part of the unstable mode is the whole ε dependence (the V3 correction uses B = 0's value for every member; T1 still misses by 7.8e-5 with it, the level it has at ε = 1e-3, and the member dependence of the part is measured only on the δ scan at γ₁ = 0.048 (*tested in #318*, [settled_mass_second.md](settled_mass_second.md): at seven members on five routes the part is B = 0's in ṙ_th to 1.002–1.009 and in r_th on the mean locus's grid to 0.975–1.029; this note's reader interpolates the stored rows linearly and reads the r_th part 0.89 to 0.97 times B = 0's, and its own −1.41 ε² is −1.19 ε² on the locus's grid));
   why e12 is off (a *conjecture* above); that the form holds at ε = 1e-2 after the correction on a route not fitted (*tested blind in #317*, [settled_mass_blind.md](settled_mass_blind.md): V3 frozen over the fourteen predicts X1 to +3.3e-5 and X2, X3 to +7.3e-5, +7.7e-5 at ε = 1e-2, bar 6e-5, against #305's +9.0e-5, +2.1e-4, +2.0e-4 at ε = 1e-3); ε below 1e-3 (the readings there are cleaner by ε², but nothing was read); any h but 0.01 and 0.005.
 - The conclusion of #295 (a refit over fifteen members predicts a third route to 2.2e-6) is a statement about the reading at ε = 1e-3, which is clean to 3e-6 in M. Read at ε = 1e-2 without the correction it does not hold at 6e-5.
 
@@ -182,11 +182,13 @@ and r_th by 4.6e-4 at B = 0.1, and the reading carries a second-order part of �
 
 1. *Why e12 is off.* What: from the stored bisection of the δ = 1e-12 and 1e-11 pairs (hi − lo of p*ₕ, its sign changes) predict the first-order mode in the pair's mean and its effect on r_th and ṙ_th at ε = 1e-2, and compare with e12's readings against its neighbours.
    Why: e12 alone costs T1 and T2 about 6e-5 and 8e-5 at ε = 1e-2 (V1 and V3: 2.2e-5 against 8e-5 without and with it). Acceptance (can fail): the predicted shift of y at e12 (≈ c × the speed offset) is within a factor 2 of +374e-6, or the failure is reported. Depends on: this note (stored runs).
+   Done in #318: not met (the stored brackets predict −173e-6); post hoc, the crossing times of the pair's two runs give +387e-6 to +427e-6.
 2. *The corrected reading, blind.* What: fix V3 (B = 0's reading at ε = 1e-2 subtracted, M₀ = 0.223086, coefficients refitted over the fifteen without e12, frozen in a README), then predict #305's members (the outside route) from the stored runs.
    Why: V3 and V1 were declared, not predicted blind, and T1 still misses at 7.8e-5. Acceptance: every new member within 6e-5 of the frozen prediction, or the residuals reported. Depends on: #305's stored runs, this note.
    Done in #317: not met at X2, X3 (+7.3e-5, +7.7e-5); X1 inside (+3.3e-5).
 3. *The member dependence of the second-order part.* What: a pair at δ and δ/10 on each of W3, C3, N3 and B0.125 (the largest γ₁) read at the same moment, as the δ scan does at γ₁ = 0.048. Why: V3 assumes B = 0's −1.41 ε² for every member; it is measured to 4 % at γ₁ = 0.048 only. Acceptance: the difference of r_th and ṙ_th within 10 % of
    B = 0's at every γ₁ tested, or the differences reported. Depends on: this note; new runs (four pairs).
+   Done in #318 (seven pairs): met in ṙ_th at all seven; in r_th met on the locus's grid and not met by the reader at X3 (0.891).
 
 ## Files
 

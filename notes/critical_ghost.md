@@ -376,6 +376,14 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     1.3 times. #295's N1–N3 stay within 2.1e-6.
   - Post hoc: the form refitted with these three describes all seventeen to 2.3e-5, and its prediction for them moves by 4.4e-5 to
     1.0e-4 between the two readings of the same member (at most 2.0e-5 for the fitted ones). The remaining miss is not placed.
+- *Update from #318* (`wormhole_evolution/settled_mass_second.md`; *numerical evidence*):
+  - A pair at δ/10 read at ε = 1e-3 and the stored pair at δ read at ε = 1e-2 reach the same moment, and their difference is the
+    second-order part of the reading. At seven members (γ₁ = 0.012 to 0.075, five routes) it is B = 0's in ṙ_th to 1.002–1.009,
+    and in r_th to 0.975–1.029 on the mean locus's grid (the stored rows' linear interpolation reads it 0.89 to 0.97 times).
+  - That is short of the 1.19 to 1.44 that #317's remaining miss at X2, X3 needs in ṙ_th, so the miss is not a member dependence
+    of the part.
+  - e12's offset is a first-order mode in that pair's mean, −4.5 % to −4.9 % of its odd part by the crossing times of its two runs
+    (post hoc). The stored bisections do not predict it.
 - *Update from #246* (`wormhole_evolution/settled_mass_d56.md`; *numerical evidence*):
   - The same chain at D = 5 and 6 (M = r^{n−1}/2 on the apparent horizon; second order at three h; a planted Tangherlini recovered
     to 3e-6 to 6e-6; to e^{−f} = 4.0e8 on the horizon) gives for the symmetric family S a settled mass of 0.14587 a²

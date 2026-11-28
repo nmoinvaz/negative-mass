@@ -117,7 +117,7 @@ The independence the issue asks for is limited: the prediction shares #296's rea
 - *Shown:* #295's N1 to N3 are predicted by the same frozen fit to 2.1e-6, so the corrected reading keeps the interpolation result of #295 (at the cost of changing b and c by factors 0.46 and 0.73).
 - *Post hoc:* a refit over the fourteen and X describes all seventeen to 2.3e-5; the frozen prediction at X moves by 4.4e-5 to 1.0e-4 between X's two readings where it moves by at most 2.0e-5 at the training members.
 - *Not shown:* where the remaining miss belongs. Two descriptions fit and neither is tested: the form extrapolated to leverage 2.2 and 3.5 (a refit with X changes c by 6 % and b by about 12 %), and a member dependence of the second-order part
-  (X's would have to be 1.2 to 1.4 times B = 0's in ṙ_th). Also not shown: that V3 holds on a route not yet read (the refit with X is a description); any ε but 1e-3 and 1e-2 as a prediction; h other than 0.005; δ ≠ 1e-8; D = 5, 6; other pulse kinds.
+  (X's would have to be 1.2 to 1.4 times B = 0's in ṙ_th; *excluded in #318*: it is 1.002 to 1.009 times B = 0's at X1–X3). Also not shown: that V3 holds on a route not yet read (the refit with X is a description); any ε but 1e-3 and 1e-2 as a prediction; h other than 0.005; δ ≠ 1e-8; D = 5, 6; other pulse kinds.
 - The conclusion of #314 (the miss does not belong to how the speed or the member's weighting is read) stands; "so the miss belongs to the form" does not follow from it, because the definition of departure was not among the readings varied and moves the miss by a factor 2.7 here.
 
 ## Stale or conflicting text found (for the coordinator; none was edited)

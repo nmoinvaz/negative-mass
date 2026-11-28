@@ -152,6 +152,22 @@ in ṙ_th to 1.002–1.009 and in r_th (mean locus) to 0.975–1.029; the reader
 
 `paper_numbers.py` would check 1.0018, 1.0091 (the extreme ρ_ṙ), 0.9749, 1.0285 (the extreme ρ_r (B)) and +3.459e-5, +7.342e-5, +7.945e-5 from `settled_mass_second_output.txt`.
 
+## Coordinator's review (2026-11-28)
+
+- **Scope.** The branch writes `settled_mass_second.py`, `.md`, `.svg`, `_graph.py` and `_output.txt`, the files the issue names plus
+  a figure.
+- **Rerun on the Mac** (raw `I318-mac-review`): `analyze` (exit 1, PD2 and P1G fail as stored) equals the output of record apart from
+  the header and the timing.
+- **Independent check** (`ind318.py`, the coordinator's reader from ind317, shares the raw runs only). At the seven members the two
+  readings are at the same moment to 3.4e-4. ρ_ṙ is 1.001 to 1.008, within 0.002 of this note's and far below the 1.19, 1.41, 1.44
+  needed at X1–X3, and ρ_r by row interpolation (this note's reader A) agrees to 0.001, X3's 0.891 included. The mutations `swap` and
+  `same-eps` fire. My first `no-b0` mutation could not fire and was replaced before the first run (README A0).
+- **Discrepancy accepted.** #296's −1.41 ε² in r_th is the reader's. On the mean locus's grid the same part is −1.19 ε². V3 subtracts
+  the reader's own B = 0 value from the reader's members, so it is consistent as used. `settled_mass_eps.md` now says so.
+- **Applied.** `settled_mass_eps.md` (Not shown, tasks 1 and 3), `settled_mass_blind.md` (Not shown), `critical_ghost.md` §1.3 and
+  Paper V, a sentence after the blind V3 numbers. `paper_numbers.py` passes 296 of 296 and has the mutation `second_W3`.
+- **Follow-ups.** Recommended tasks 1 to 3 are #340, #341 (waits for #340) and #342.
+
 ## Limits
 
 - D = 4, family G, δ = 1e-8 and 1e-9 (the pairs at 1e-9 centred on the stored p*ₕ), h = 0.005, ε = 1e-3 and 1e-2; seven members and the scan; M and the form only through V3's frozen fit and the fifteen's fit.
