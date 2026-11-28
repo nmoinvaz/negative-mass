@@ -247,10 +247,10 @@ def expo_table(Vs, Bs):
     return rows
 
 
-def pr_table(rows, hs={1: 0.0025, 2: 0.00125}):
+def pr_table(rows, hs={1: 0.0025, 2: 0.00125}, qs=("ps", "R8", "rd8", "rd10", "inf"), tag="EXP"):
     for row in rows:
         out = []
-        for q in ("ps", "R8", "rd8", "rd10", "inf"):
+        for q in qs:
             x = row["q"][q]
             if x["fhk"] is None:
                 out.append(f"{q} n/a")
@@ -263,7 +263,7 @@ def pr_table(rows, hs={1: 0.0025, 2: 0.00125}):
             if math.isfinite(x["rich"]):
                 s += f"; Richardson {x['rich']:.3f}"
             out.append(s + ")")
-        print(f"    EXP B {row['Bb']:g} to {row['Ba']:g}: " + "; ".join(out))
+        print(f"    {tag} B {row['Bb']:g} to {row['Ba']:g}: " + "; ".join(out))
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -280,6 +280,19 @@ def planted_vals(fn_rd8, fn_rd10, Bs, ps_fn=lambda B, h: 0.8 * B * B + 90.0 * h 
             Vs[(B, hk)] = dict(B=B, hk=hk, h=h, ps=ps_fn(B, h), R=[B ** 2.5, 1.5 * B ** 2.5, 2 * B ** 2.5], rdw=rdw, wok={t: list(C["vwins"]) for t in C["ts"]},
                                fit=dict(inf=float("nan")), conv=False)
     return Vs
+
+
+def posthoc_rho(V11):
+    """Post hoc (README part 2c), gates nothing: rho = rdot(10)/rdot(8) - 1 of the pairs at delta = 1e-11 at each h and the Richardson combination, and the exponents of rdot(8), rdot(10) between the B of those pairs."""
+    Bs = sorted({B for B, _ in V11})
+    print("    PHRHO (post hoc, gates nothing): rho = rdot(10)/rdot(8) - 1 of the pairs at delta = %g, at h = 0.0025, 0.00125 and the Richardson combination of rdot(8), rdot(10)" % C["delta2"])
+    for B in Bs:
+        r8 = [val(V11.get((B, hk)), "rd8") for hk in (1, 2)]
+        r10 = [val(V11.get((B, hk)), "rd10") for hk in (1, 2)]
+        rho = [(y / x - 1.0) if (math.isfinite(x) and math.isfinite(y) and x > 0) else float("nan") for x, y in zip(r8, r10)]
+        rr = (rich(r10[0], r10[1]) / rich(r8[0], r8[1]) - 1.0) if all(math.isfinite(v) for v in r8 + r10) else float("nan")
+        print(f"       B {B:g}: rdot(8) {fmt(r8, '{:.5f}')}, rdot(10) {fmt(r10, '{:.5f}')}; rho {fmt(rho, '{:+.4f}')}, Richardson rho {rr:+.4f}")
+    pr_table(expo_table(V11, Bs), qs=("rd8", "rd10"), tag="EXP11")
 
 
 def chk_PLX():
@@ -400,6 +413,7 @@ def analyze(base, base228, mutation=None, quick=False):
         ok = None if not (math.isfinite(a) and math.isfinite(b)) else abs(b / a - 1.0) <= C["dlt"]
         check(f"DLT[B={B:g} h={V['h']:g}]", f"rdot(8) of the pairs at delta = {C['delta2']:g} and {C['delta']:g} agree within {C['dlt']:.0%} (the mean is the tuned member)", ok,
               "no value inside the window" if ok is None else f"{b:.5f} against {a:.5f}: {b / a - 1:+.2e}")
+    posthoc_rho(V11)
     lin3r = lin3(V11)
     check("LIN3", f"the shape in the linear limit: rho(B) = rdot(10)/rdot(8) - 1 of the pairs at delta = {C['delta2']:g} (h = 0.0025) falls strictly over B in {C['rho']['Bs']} and ends <= {C['rho']['last_max']}", lin3r[0], lin3r[1])
     lin4r = lin4(Vs)
