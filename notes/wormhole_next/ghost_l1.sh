@@ -47,4 +47,11 @@ case $1 in
       for l in 0 1 2; do cnt 5 bg_D5_M48.npz $l -0.5230 21 $([ $l != 0 ] && echo -0.15+0.5j); done
       for l in 0 1 2; do cnt 6 bg_D6_M48.npz $l -0.5852 21 $([ $l != 0 ] && echo -0.15+0.5j); done
       ;;
+  C)  # A2 (README section 8b): B0 of l = 1, 2 at D = 4 with the left edge further left, to bracket where the zeros of the
+      # pilot (aLL = -2.0: 2 zeros at l = 1, 4 at l = 2) lie
+      for all in -2.0 -1.2 -0.65; do for l in 1 2; do
+        tag=cntA2_D4_l${l}_aLL${all}
+        job $tag 0 $PY ghost_l1.py $B/bg_D4_M64.npz --l=$l --kf=21 --K=48 --hp=$CLD/hp --data=$C --tag=$tag --count --boxes=B0 --aLL=$all
+      done; done
+      ;;
 esac
