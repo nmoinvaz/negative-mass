@@ -125,11 +125,19 @@ def gens_sha(gens):
 # ---------------------------------------------------------------------------------------------------------------
 # Singular inputs
 # ---------------------------------------------------------------------------------------------------------------
-def sing_program(gens, p):
+def sing_program(gens, p, kind="lift"):
     """liftstd in characteristic p (p = 0: over Q). Prints the elapsed time, G[1], kappa = sum I[i] T[i,1], the term counts
-    and the cofactors, one per line."""
+    and the cofactors, one per line. kind "std": only `std` (G[1], size, dim), the unit-ideal test modulo p."""
     src = f"short = 0;\nring R = {p},(" + ",".join(NAMES) + "),dp;\noption(redSB);\n"
     src += "ideal I = " + ",\n  ".join(t157.sing_poly(g) for _, g in gens) + ";\n"
+    if kind == "std":
+        return src + """
+int t0 = rtimer;
+ideal G = std(I);
+print("STD_SECONDS " + string(rtimer - t0));
+print("G1 " + string(G[1]) + " size " + string(size(G)) + " dim " + string(dim(G)));
+quit;
+"""
     src += """
 int t0 = rtimer;
 matrix T;
@@ -147,7 +155,7 @@ quit;
     return src
 
 
-def emit(case, nprimes, first=0, qlift=False):
+def emit(case, nprimes, first=0, qlift=False, kind="lift"):
     gens = regen(case)
     os.makedirs(os.path.join(RAW, "lifts"), exist_ok=True)
     os.makedirs(os.path.join(RAW, "gens"), exist_ok=True)
@@ -157,12 +165,12 @@ def emit(case, nprimes, first=0, qlift=False):
     open(os.path.join(RAW, "gens", f"{case}.txt"), "w").write(t157.gens_text(gens) + "\n")
     names = []
     for p in ([0] if qlift else []) + prime_list(first + nprimes)[first:]:
-        base = f"{case}_p{p}"
+        base = f"{case}_p{p}" + ("_std" if kind == "std" else "")
         path = os.path.join(RAW, "lifts", base + ".sing")
         if os.path.exists(path):
             print(f"  {base}.sing exists, kept")
         else:
-            open(path, "w").write(sing_program(gens, p))
+            open(path, "w").write(sing_program(gens, p, kind))
         names.append(base)
     print(f"{case}: {len(gens)} generators, terms {meta['terms']}, sha256 {meta['gen_sha256'][:16]}; {len(names)} inputs")
     return names
@@ -330,6 +338,7 @@ CONTROLS = {
     "few-primes": (["stabilize", "cert_verify"], "the reconstruction uses a third of the primes"),
     "support-mix": (["support_agree"], "one run in the group has a changed support (one cofactor gets an extra term)"),
     "ref-corrupt": (["plant_ref"], "the char 0 reference cofactor has 1 added to its last coefficient"),
+    "std-wrongcase": (["modp_std"], "the mod-p std evidence is read from K22's file instead of the case's own"),
     "known-corrupt": (["plant_known"], "the hand-written certificate has 1 added to the last coefficient"),
 }
 
@@ -359,6 +368,24 @@ def cert_dict(case, gens, cofs, primes, stable, extra=None):
     return rec
 
 
+def modp_std(case, mut=None):
+    """Evidence modulo the first prime, from the stored `std` run: R2 and R3 (with 1 - s u1) are the unit ideal there;
+    K22 is not (its variety contains L, #157). Modular evidence only, never a certificate."""
+    p = prime_list(1)[0]
+    use = "K22" if mut == "std-wrongcase" else case
+    try:
+        out = open(os.path.join(RAW, "lifts", f"{use}_p{p}_std.out")).read()
+    except OSError:
+        return check("modp_std", False, "no stored std run")
+    sec = next((ln.split()[1] for ln in out.splitlines() if ln.startswith("STD_SECONDS")), "?")
+    g1 = next((ln for ln in out.splitlines() if ln.startswith("G1 ")), "")
+    unit = g1.split()[1:2] == ["1"] and "size 1" in g1
+    want = case in ("R2", "R3")
+    return check("modp_std", unit == want, f"std modulo {p}: {g1[:70]} in {sec} s; the ideal is "
+                 f"{'the unit ideal' if unit else 'not the unit ideal'} there (expected: {'unit' if want else 'not unit'}). "
+                 f"Numerical evidence")
+
+
 def pipeline(case, mut=None, write=True):
     """The whole chain for one case from the stored runs. Returns True if every check passed."""
     t = time.time()
@@ -373,13 +400,15 @@ def pipeline(case, mut=None, write=True):
     check("gens_hash", meta.get("gen_sha256") == gens_sha(gens),
           f"regenerated generators ({n}; terms {[len(g) for _, g in gens]}) sha256 {gens_sha(gens)[:16]}, the ones given to "
           f"Singular {str(meta.get('gen_sha256'))[:16]}")
+    if case not in PLANTED:
+        modp_std(case, mut)
     runs = [r for p in prime_list(600) if (r := load_run(case, p, n)) is not None]
     check("runs", len(runs) > 0,
           f"{len(runs)} finished runs; liftstd seconds min/med/max "
           f"{min(r['seconds'] for r in runs)}/{sorted(r['seconds'] for r in runs)[len(runs) // 2]}/"
           f"{max(r['seconds'] for r in runs)}; peak MB max {max((r['peak_kb'] or 0) for r in runs) // 1024}; "
           f"kappa_p values {sorted({r['kappa'] for r in runs})[:4]}; G[1] {sorted({r['g1'].split()[0] for r in runs})[:3]}"
-          if runs else "no finished run")
+          if runs else "no finished liftstd run (`status` lists every run with its exit status)")
     if not runs:
         return False
     sig = {}
@@ -497,11 +526,43 @@ def load_ref(case, n):
     return (kappa, [cof[i + 1] for i in range(n)]) if len(cof) == n and kappa else None
 
 
+def status():
+    """One line per stored Singular run in RAW/lifts: exit status, wall time, peak resident size, first output lines."""
+    d = os.path.join(RAW, "lifts")
+    for f in sorted(x for x in os.listdir(d) if x.endswith(".sing")):
+        base = os.path.join(d, f[:-5])
+        if not (os.path.exists(base + ".rc") or os.path.exists(base + ".time")):
+            continue  # an input that was never started
+        rc = open(base + ".rc").read().strip() if os.path.exists(base + ".rc") else "running/none"
+        wall = peak = None
+        try:
+            tm = open(base + ".time").read()
+            m = re.search(r"Elapsed \(wall clock\) time \(h:mm:ss or m:ss\): (\S+)", tm)
+            wall = m.group(1) if m else None
+            m = re.search(r"Maximum resident set size \(kbytes\): (\d+)", tm)
+            peak = int(m.group(1)) // 1024 if m else None
+        except OSError:
+            pass
+        head = ""
+        try:
+            lines = [ln[:60] for ln in open(base + ".out").read().splitlines() if ln.startswith(("STD_", "LIFTSTD", "G1 "))]
+            head = " | ".join(lines)
+        except OSError:
+            pass
+        print(f"{f[:-5]:34s} rc {rc:12s} wall {str(wall):10s} peak {str(peak):>6s} MB  {head}")
+
+
 def run_controls(cases):
     """Every control on the given cases, in subprocesses. FIRED: its declared targets fail and the exit status is 1."""
     ok_all = True
     for name, (want, what) in CONTROLS.items():
         for case in cases:
+            wall = case not in PLANTED
+            if name == "std-wrongcase" and not wall:
+                continue
+            if wall and name != "std-wrongcase" and not any(
+                    load_run(case, q, len(regen(case))) for q in prime_list(600)):
+                continue  # no certificate to corrupt: the controls of the certificate steps ran on the planted cases
             if name == "ref-corrupt" and case != "PLANT2":
                 continue
             if name == "known-corrupt" and case != "PLANT":
@@ -526,7 +587,10 @@ def main():
     cases = opts.get("case", "PLANT,PLANT2").split(",")
     if mode == "emit":
         for c in cases:
-            emit(c, int(opts.get("primes", 1)), int(opts.get("first", 0)), "qlift" in opts)
+            emit(c, int(opts.get("primes", 1)), int(opts.get("first", 0)), "qlift" in opts, opts.get("kind", "lift"))
+        return 0
+    if mode == "status":
+        status()
         return 0
     if mode == "controls":
         return 0 if run_controls(cases) else 1
