@@ -46,6 +46,7 @@ MUTATIONS = {
     "route5_Y2": ("route5", "0.235041      +5.28e-05", "0.235041      +6.28e-05"),
     "speed_S1r": ("speed", "(M - pred +1.05e-04, +1.78e-04, +1.14e-04)", "(M - pred +1.05e-04, +1.78e-04, +1.24e-04)"),
     "slope_S6": ("check", "ind40 0.461705", "ind40 0.461805"),
+    "ext_rms": ("extended", "mean +1.70e-14, rms 1.85e-14, sd", "mean +1.70e-14, rms 1.95e-14, sd"),
     "g6_dr": ("g_d6", "r_th 1.2671 -> 1.5930, change +0.2572", "r_th 1.2671 -> 1.5930, change +0.2872"),
 }
 
@@ -63,6 +64,7 @@ def read(*p):
 SRC = {
     "threshold": read(EV, "threshold_output.txt"),
     "g_d6": read(EV, "g_d6_output.txt"),
+    "extended": read(EV, "extended_bisect_output.txt"),
     "check": read(EV, "threshold_check_output.txt"),
     "locus": read(EV, "throat_locus_output.txt"),
     "settled": read(EV, "settled_mass_output.txt"),
@@ -453,6 +455,26 @@ g1b = find("checks39", r"G1 D=4 h=0\.01000: .*?W_fit ([0-9.]+) vs W")
 printed(f"${g1[0]}$ and ${g1b[0]}$ at $h=0.02$, $0.01$ against $W={g1[1]}$")
 check(N_MUT39 == 14, f"#39's mutation logs of record: {N_MUT39}")
 printed("Each of 14 mutations")
+print("Sec. 3.1: the roundoff floor (extended_bisect_output.txt, #227)")
+sr = find("extended", r"SR-F: .*?\((\d+) points, e from ([0-9.]+) to ([0-9.]+)\)")
+check(sr == ("70", "3.0", "20.0") and "FM-F: fate monotone" in SRC["extended"] and "[pass] FM-F" in SRC["extended"], f"binary128 series {sr}, FM-F passes")
+printed(f"all ${sr[0]}$ points", "#227 series count")
+ll = find("extended", r"LL1-F: .*?\(([0-9.]+) \+- ([0-9.]+) \(OLS\), ([-+0-9.e]+) \(bar")
+printed(f"${ll[0]}\\pm{ll[1]}$, within ${sci_s(ll[2].lstrip('+-'))}$ of $1/W$", "#227 LL1-F")
+a2 = find("extended", r"A2-F: .*?mean \+([0-9.e-]+), rms ([0-9.e-]+), sd [0-9.e-]+, max [0-9.e-]+, K = (\d+)\)")
+printed(f"${sci_s(a2[0])}$ above the binary128 value (rms ${sci_s(a2[1])}$ over ${a2[2]}$ brackets)", "#227 A2-F")
+s1 = [find("extended", rf"S1-D{D}: .*?\(rate [0-9.]+ \+- [0-9.]+ \(sd [0-9.]+\), ([-+0-9.e]+) against W.*?offset in p: rms ([0-9.e-]+),") for D in (4, 5, 6)]
+wmax = max(abs(float(r)) for r, _ in s1)
+check(wmax <= 0.006, f"float64 - binary128 grows at W to {wmax:.2e} <= 0.6 %")
+printed(f"in $p$ of ${sci_s(s1[0][1])}$, ${sci_s(s1[1][1])}$ and\n${sci_s(s1[2][1])}$", "#227 S1 offsets")
+s2 = [float(find("extended", rf"S2-D{D}: .*?ratio ([0-9.]+)\)")[0]) for D in (4, 5, 6)]
+check(max(max(r, 1 / r) for r in s2) <= 1.3 + 1e-9, f"seed-predicted against measured offsets: ratios {s2}, within a factor 1.3")
+printed("within a factor $1.3$ of the offsets of the double bisections")
+meas = [float(find("extended", rf"S2-D{D}: .*?measured rms ([0-9.e-]+) ")[0]) for D in (4, 5, 6)]
+fl = [f"{m:.0e}" for m in meas]
+check(fl == ["2e-14", "2e-13", "1e-12"], f"measured rms {meas} round to {fl}")
+printed("$2\\times10^{-14}$, $2\\times10^{-13}$ and $10^{-12}$ in $D=4$, $5$ and $6$", "#227 floor, from the measured rms")
+
 print("Sec. 5: the threshold controls (threshold_output.txt) and the second code")
 pl40 = find("threshold", r"PL\[D=4\].*?\((\d+) of (\d+) inside, p\* (\d+) of (\d+)\)")
 check(all(re.search(rf"PL\[D={D}\].*?\(40 of 40 inside, p\* 40 of 40\)", SRC["threshold"]) for D in (4, 5, 6)), "planted series: 40 of 40 at each D")
