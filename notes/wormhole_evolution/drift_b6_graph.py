@@ -37,12 +37,14 @@ svg = dg.Svg(760)
 X0, PW, PH = 86, 600, 230
 y = 28
 y = dg.caption(svg, 16, y, "Local drift speed of the throat radius against the normal amplitude B (D = 6, family G)",
-               "dr_th/dtau at t = 8 where the pair is linear (|odd| <= 3e-4); diamonds: the fitted rdot_inf where it converges. Guides: B^2 (gray dashed), B^3 (D = 5 of #255, dotted).")
+               "dr_th/dtau at t = 8 where the pair is linear (|odd| <= 3e-4); diamonds: fitted rdot_inf where it converges. Through B = 0.04: B^2 dashed, B^3 dotted.")
 xm, ym = dg.axes(svg, X0, y, PW, PH, (0.008, 0.26, "log"), (1e-4, 0.4, "log"), "normal amplitude B", "throat speed dr_th/dtau (a per proper time)",
                  xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:g}")
 anc = b.val(Vs[(0.04, 2)], "rd8")
 for p, dash in ((2, "5 4"), (3, "1.5 3")):
-    pts = [(B, anc * (B / 0.04) ** p) for B in (0.008, 0.26)]
+    Blo = max(0.008, 0.04 * (1e-4 / anc) ** (1 / p))              # the guide stays inside the frame (1e-4 to 0.4)
+    Bhi = min(0.26, 0.04 * (0.4 / anc) ** (1 / p))
+    pts = [(B, anc * (B / 0.04) ** p) for B in (Blo, Bhi)]
     svg.add(f'<polyline fill="none" stroke="{dg.INK_SOFT}" stroke-width="1" stroke-dasharray="{dash}" points="' + " ".join(f"{xm(B):.1f},{ym(v):.1f}" for B, v in pts) + '"/>')
 for (B, hk), V in sorted(Vs.items()):
     v8 = b.val(V, "rd8")
@@ -54,7 +56,7 @@ for (B, hk), V in sorted(Vs.items()):
 dg.legend(svg, X0 + PW, y - 10, [("rdot(8), h = 0.0025", HC[1]), ("rdot(8), h = 0.00125", HC[2]), ("fitted rdot_inf", dg.SERIES[2])])
 y1 = y + PH + 66
 y = dg.caption(svg, 16, y1, "Local exponent of the speed, a ~ B^alpha between neighbouring B",
-               "rdot(8) at the finest h with both B; bars: window part (spread over tau +- 0.25, 0.5, 1) plus resolution part. Band: the linear response's B^2 (1.8 to 2.3). Dotted: 3.16, D = 5 (#255).")
+               "rdot(8) at the finest h; bars: window plus resolution part. Band: the linear response's B^2 (1.8 to 2.3). Dotted: 3.16 (D = 5, #255).")
 xm2, ym2 = dg.axes(svg, X0, y, PW, PH, (0.008, 0.26, "log"), (0.5, 3.5), "geometric mean of the two B", "exponent alpha of rdot(8)", xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:g}")
 lo, hi = b.C["alpha_lin"]
 svg.add(f'<rect x="{X0}" y="{ym2(hi):.1f}" width="{PW}" height="{ym2(lo) - ym2(hi):.1f}" fill="{dg.SERIES[2]}" fill-opacity="0.12"/>')

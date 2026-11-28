@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="758" viewBox="0 0 760 758" font-family="system-ui, sans-serif">
+<style>@media (prefers-color-scheme: dark){[fill="#fcfcfb"]{fill:#201f1d}[stroke="#fcfcfb"]{stroke:#201f1d}[fill="#0b0b0b"]{fill:#e8e6e3}[stroke="#0b0b0b"]{stroke:#e8e6e3}[fill="#52514e"]{fill:#a8a49d}[stroke="#52514e"]{stroke:#a8a49d}[fill="#e7e6e2"]{fill:#343230}[stroke="#e7e6e2"]{stroke:#343230}[fill="#c98500"]{fill:#d69a2d}[stroke="#c98500"]{stroke:#d69a2d}[fill="#eb6834"]{fill:#dd5c26}[stroke="#eb6834"]{stroke:#dd5c26}[fill="#eda100"]{fill:#c08800}[stroke="#eda100"]{stroke:#c08800}[fill="#e87ba4"]{fill:#d1678f}[stroke="#e87ba4"]{stroke:#d1678f}[fill="#4a3aa7"]{fill:#7263cf}[stroke="#4a3aa7"]{stroke:#7263cf}[fill="#a6339a"]{fill:#c257b5}[stroke="#a6339a"]{stroke:#c257b5}[fill="#7a7668"]{fill:#948e82}[stroke="#7a7668"]{stroke:#948e82}}</style>
+<rect width="760" height="758" fill="#fcfcfb"/>
+<text x="16.0" y="28.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">Local drift speed of the throat radius against the normal amplitude B (D = 6, family G)</text>
+<text x="16.0" y="44.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">dr_th/dtau at t = 8 where the pair is linear (|odd| &lt;= 3e-4); diamonds: fitted rdot_inf where it converges. Through B = 0.04: B^2 dashed, B^3 dotted.</text>
+<line x1="124.5" y1="74.0" x2="124.5" y2="304.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="124.5" y="319.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.01</text>
+<line x1="243.9" y1="74.0" x2="243.9" y2="304.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="243.9" y="319.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.02</text>
+<line x1="401.8" y1="74.0" x2="401.8" y2="304.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="401.8" y="319.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.05</text>
+<line x1="521.3" y1="74.0" x2="521.3" y2="304.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="521.3" y="319.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.1</text>
+<line x1="640.8" y1="74.0" x2="640.8" y2="304.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="640.8" y="319.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.2</text>
+<line x1="86.0" y1="304.0" x2="686.0" y2="304.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="308.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.0001</text>
+<line x1="86.0" y1="284.8" x2="686.0" y2="284.8" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="288.8" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.0002</text>
+<line x1="86.0" y1="259.4" x2="686.0" y2="259.4" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="263.4" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.0005</text>
+<line x1="86.0" y1="240.1" x2="686.0" y2="240.1" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="244.1" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.001</text>
+<line x1="86.0" y1="220.9" x2="686.0" y2="220.9" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="224.9" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.002</text>
+<line x1="86.0" y1="195.5" x2="686.0" y2="195.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="199.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.005</text>
+<line x1="86.0" y1="176.3" x2="686.0" y2="176.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="180.3" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.01</text>
+<line x1="86.0" y1="157.1" x2="686.0" y2="157.1" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="161.1" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.02</text>
+<line x1="86.0" y1="131.7" x2="686.0" y2="131.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="135.7" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.05</text>
+<line x1="86.0" y1="112.4" x2="686.0" y2="112.4" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="116.4" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.1</text>
+<line x1="86.0" y1="93.2" x2="686.0" y2="93.2" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="97.2" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.2</text>
+<line x1="86.0" y1="304.0" x2="686.0" y2="304.0" stroke="#52514e" stroke-width="1"/>
+<line x1="86.0" y1="74.0" x2="86.0" y2="304.0" stroke="#52514e" stroke-width="1"/>
+<text x="386.0" y="338.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">normal amplitude B</text>
+<text x="29.7" y="189.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 29.7 189.0)">throat speed dr_th/dtau (a per proper time)</text>
+<polyline fill="none" stroke="#52514e" stroke-width="1" stroke-dasharray="5 4" points="86.0,267.7 686.0,74.6"/>
+<polyline fill="none" stroke="#52514e" stroke-width="1" stroke-dasharray="1.5 3" points="103.3,304.0 579.8,74.0"/>
+<g><circle cx="124.5" cy="279.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.01, h = 0.0025: rdot(8) = 0.00024042</title></g>
+<g><polygon points="124.5,270.9 131.0,277.4 124.5,283.9 118.0,277.4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.01, h = 0.0025: fitted rdot_inf = 0.00026123</title></g>
+<g><rect x="119.0" y="264.4" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.01, h = 0.00125: rdot(8) = 0.00034152</title></g>
+<g><polygon points="124.5,261.3 131.0,267.8 124.5,274.3 118.0,267.8" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.01, h = 0.00125: fitted rdot_inf = 0.00036854</title></g>
+<g><circle cx="182.5" cy="253.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.014, h = 0.0025: rdot(8) = 0.00062684</title></g>
+<g><polygon points="182.5,244.3 189.0,250.8 182.5,257.3 176.0,250.8" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.014, h = 0.0025: fitted rdot_inf = 0.00068068</title></g>
+<g><rect x="177.0" y="243.4" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.014, h = 0.00125: rdot(8) = 0.0007282</title></g>
+<g><polygon points="182.5,239.7 189.0,246.2 182.5,252.7 176.0,246.2" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.014, h = 0.00125: fitted rdot_inf = 0.00080299</title></g>
+<g><circle cx="243.9" cy="228.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.02, h = 0.0025: rdot(8) = 0.0015368</title></g>
+<g><polygon points="243.9,218.5 250.4,225.0 243.9,231.5 237.4,225.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.02, h = 0.0025: fitted rdot_inf = 0.0017272</title></g>
+<g><rect x="238.4" y="221.0" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.02, h = 0.00125: rdot(8) = 0.0016374</title></g>
+<g><polygon points="243.9,217.1 250.4,223.6 243.9,230.1 237.4,223.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.02, h = 0.00125: fitted rdot_inf = 0.0018174</title></g>
+<g><circle cx="313.8" cy="200.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.03, h = 0.0025: rdot(8) = 0.0042608</title></g>
+<g><polygon points="313.8,188.4 320.3,194.9 313.8,201.4 307.3,194.9" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.03, h = 0.0025: fitted rdot_inf = 0.0051048</title></g>
+<g><rect x="308.3" y="193.8" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.03, h = 0.00125: rdot(8) = 0.0043599</title></g>
+<g><polygon points="313.8,188.1 320.3,194.6 313.8,201.1 307.3,194.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.03, h = 0.00125: fitted rdot_inf = 0.0051708</title></g>
+<g><circle cx="363.4" cy="178.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.04, h = 0.0025: rdot(8) = 0.0091608</title></g>
+<g><polygon points="363.4,166.1 369.9,172.6 363.4,179.1 356.9,172.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.04, h = 0.0025: fitted rdot_inf = 0.011423</title></g>
+<g><rect x="357.9" y="172.9" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.04, h = 0.00125: rdot(8) = 0.0092556</title></g>
+<g><polygon points="363.4,166.1 369.9,172.6 363.4,179.1 356.9,172.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.04, h = 0.00125: fitted rdot_inf = 0.011438</title></g>
+<g><circle cx="459.8" cy="136.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.07, h = 0.0025: rdot(8) = 0.042455</title></g>
+<g><polygon points="459.8,128.2 466.3,134.7 459.8,141.2 453.3,134.7" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.07, h = 0.0025: fitted rdot_inf = 0.04486</title></g>
+<g><rect x="454.3" y="130.7" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.07, h = 0.00125: rdot(8) = 0.042505</title></g>
+<g><polygon points="459.8,128.2 466.3,134.7 459.8,141.2 453.3,134.7" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.07, h = 0.00125: fitted rdot_inf = 0.044871</title></g>
+<g><circle cx="521.3" cy="114.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.1, h = 0.0025: rdot(8) = 0.093818</title></g>
+<g><rect x="515.8" y="108.7" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.1, h = 0.00125: rdot(8) = 0.093815</title></g>
+<g><circle cx="591.2" cy="98.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.15, h = 0.0025: rdot(8) = 0.16317</title></g>
+<g><circle cx="640.8" cy="92.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B = 0.2, h = 0.0025: rdot(8) = 0.20289</title></g>
+<text x="686.0" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">fitted rdot_inf</text>
+<circle cx="580.3" cy="60" r="4.5" fill="#1baf7a"/>
+<text x="564.3" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">rdot(8), h = 0.00125</text>
+<circle cx="426.7" cy="60" r="4.5" fill="#eb6834"/>
+<text x="410.7" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">rdot(8), h = 0.0025</text>
+<circle cx="279.5" cy="60" r="4.5" fill="#2a78d6"/>
+<text x="16.0" y="370.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">Local exponent of the speed, a ~ B^alpha between neighbouring B</text>
+<text x="16.0" y="386.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">rdot(8) at the finest h; bars: window plus resolution part. Band: the linear response's B^2 (1.8 to 2.3). Dotted: 3.16 (D = 5, #255).</text>
+<line x1="124.5" y1="416.0" x2="124.5" y2="646.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="124.5" y="661.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.01</text>
+<line x1="243.9" y1="416.0" x2="243.9" y2="646.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="243.9" y="661.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.02</text>
+<line x1="401.8" y1="416.0" x2="401.8" y2="646.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="401.8" y="661.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.05</text>
+<line x1="521.3" y1="416.0" x2="521.3" y2="646.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="521.3" y="661.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.1</text>
+<line x1="640.8" y1="416.0" x2="640.8" y2="646.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="640.8" y="661.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.2</text>
+<line x1="86.0" y1="607.7" x2="686.0" y2="607.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="611.7" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1</text>
+<line x1="86.0" y1="531.0" x2="686.0" y2="531.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="535.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2</text>
+<line x1="86.0" y1="454.3" x2="686.0" y2="454.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="458.3" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">3</text>
+<line x1="86.0" y1="646.0" x2="686.0" y2="646.0" stroke="#52514e" stroke-width="1"/>
+<line x1="86.0" y1="416.0" x2="86.0" y2="646.0" stroke="#52514e" stroke-width="1"/>
+<text x="386.0" y="680.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">geometric mean of the two B</text>
+<text x="61.6" y="531.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 61.6 531.0)">exponent alpha of rdot(8)</text>
+<rect x="86" y="508.0" width="600" height="38.3" fill="#1baf7a" fill-opacity="0.12"/>
+<line x1="86" y1="442.1" x2="686" y2="442.1" stroke="#52514e" stroke-width="1" stroke-dasharray="1.5 3"/>
+<line x1="153.5" y1="557.7" x2="153.5" y2="466.0" stroke="#0b0b0b" stroke-width="1.5"/>
+<g><rect x="148.0" y="506.3" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 0.01 to 0.014: alpha = 2.250 (h = 0.00125); window 0.000, resolution -0.598</title></g>
+<g><polygon points="153.5,516.4 160.0,522.9 153.5,529.4 147.0,522.9" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B 0.01 to 0.014: Richardson alpha = 2.105</title></g>
+<line x1="213.2" y1="528.8" x2="213.2" y2="491.6" stroke="#0b0b0b" stroke-width="1.5"/>
+<g><rect x="207.7" y="504.7" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 0.014 to 0.02: alpha = 2.272 (h = 0.00125); window 0.000, resolution -0.242</title></g>
+<g><polygon points="213.2,509.0 219.7,515.5 213.2,522.0 206.7,515.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B 0.014 to 0.02: Richardson alpha = 2.202</title></g>
+<line x1="278.9" y1="506.8" x2="278.9" y2="491.5" stroke="#0b0b0b" stroke-width="1.5"/>
+<g><rect x="273.4" y="493.7" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 0.02 to 0.03: alpha = 2.415 (h = 0.00125); window 0.000, resolution -0.100</title></g>
+<g><polygon points="278.9,495.1 285.4,501.6 278.9,508.1 272.4,501.6" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B 0.02 to 0.03: Richardson alpha = 2.384</title></g>
+<line x1="338.6" y1="487.2" x2="338.6" y2="480.2" stroke="#0b0b0b" stroke-width="1.5"/>
+<g><rect x="333.1" y="478.2" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 0.03 to 0.04: alpha = 2.617 (h = 0.00125); window 0.001, resolution -0.044</title></g>
+<g><polygon points="338.6,478.3 345.1,484.8 338.6,491.3 332.1,484.8" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B 0.03 to 0.04: Richardson alpha = 2.602</title></g>
+<line x1="411.6" y1="477.1" x2="411.6" y2="473.9" stroke="#0b0b0b" stroke-width="1.5"/>
+<g><rect x="406.1" y="470.0" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 0.04 to 0.07: alpha = 2.724 (h = 0.00125); window 0.004, resolution -0.016</title></g>
+<g><polygon points="411.6,469.4 418.1,475.9 411.6,482.4 405.1,475.9" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B 0.04 to 0.07: Richardson alpha = 2.719</title></g>
+<line x1="490.6" y1="514.5" x2="490.6" y2="513.8" stroke="#0b0b0b" stroke-width="1.5"/>
+<g><rect x="485.1" y="508.7" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 0.07 to 0.1: alpha = 2.220 (h = 0.00125); window 0.001, resolution -0.003</title></g>
+<g><polygon points="490.6,507.7 497.1,514.2 490.6,520.7 484.1,514.2" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B 0.07 to 0.1: Richardson alpha = 2.219</title></g>
+<line x1="556.3" y1="580.1" x2="556.3" y2="579.3" stroke="#0b0b0b" stroke-width="1.5"/>
+<g><circle cx="556.3" cy="579.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1 to 0.15: alpha = 1.365 (h = 0.0025); window 0.005, resolution +nan</title></g>
+<line x1="616.0" y1="626.4" x2="616.0" y2="626.1" stroke="#0b0b0b" stroke-width="1.5"/>
+<g><circle cx="616.0" cy="626.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.15 to 0.2: alpha = 0.757 (h = 0.0025); window 0.002, resolution +nan</title></g>
+<text x="686.0" y="406.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">Richardson</text>
+<circle cx="612.2" cy="402" r="4.5" fill="#1baf7a"/>
+<text x="596.2" y="406.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">h = 0.00125</text>
+<circle cx="516.0" cy="402" r="4.5" fill="#eb6834"/>
+<text x="500.0" y="406.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">h = 0.0025</text>
+<circle cx="426.2" cy="402" r="4.5" fill="#2a78d6"/>
+<text x="16.0" y="746.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">12th Gen Intel(R) Core(TM) i7-12700</text>
+<text x="16.0" y="732.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">drift_b6_graph.py at negative-mass f8c7eee  ·  pairs: g_d6.py drift stall (#228, #325), p*_h to 1e-12  ·  linear band: #272, ellis_spectrum.py at n = 4</text>
+<text x="16.0" y="716.0" font-size="10" fill="#c98500" text-anchor="start" font-weight="normal">⚠</text>
+<text x="30.0" y="716.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">rdot(10) and rdot(12) are outside the linear window of the pair at B &lt;= 0.04 (declared, README of I325-dh610)</text>
+<a href="https://github.com/nmoinvaz/negative-mass"><text x="744" y="746" font-size="10" fill="#52514e" text-anchor="end" text-decoration="underline">github.com/nmoinvaz/negative-mass</text></a>
+</svg>
