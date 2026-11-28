@@ -34,11 +34,10 @@ svg = dg.Svg(760)
 X0, PW, PH = 86, 600, 190
 y = 28
 y = dg.caption(svg, 16, y, "The second-order part of the reading at seven members against B = 0's",
-               "h = 0.005; ratio = (new pair at delta = 1e-9 read at eps = 1e-3) - (stored pair at 1e-8 read at 1e-2) over B = 0's difference; lines: 10 %; A: the reader as is, B: r_th on the locus's grid")
-xm, ym = dg.axes(svg, X0, y, PW, PH, (-0.5, 6.5), (0.85, 1.10), "member", "ratio to B = 0's", xfmt=lambda v: "", yfmt=lambda v: f"{v:.2f}")
+               "h = 0.005; ratio of the same-moment difference (pairs at 1e-9 and 1e-8, eps 1e-3 and 1e-2) to B = 0's; lines: 10 %; A: reader as is, B: locus grid")
+xm, ym = dg.axes(svg, X0, y, PW, PH, (-0.5, 6.5), (0.85, 1.10), "member (gamma_1)", "ratio to B = 0's", xfmt=lambda v: "", yfmt=lambda v: f"{v:.2f}")
 for j, (n, d, q) in enumerate(rows):
-    svg.text(xm(j), y + PH + 16, f"{n}", size=12, anchor="middle")
-    svg.text(xm(j), y + PH + 30, f"g1 {d['s']['g1']:.3f}", size=10, anchor="middle")
+    svg.text(xm(j), y + PH + 16, f"{n} ({d['s']['g1']:.3f})", size=11, anchor="middle")
 for v in (0.9, 1.1):
     svg.line(X0, ym(v), X0 + PW, ym(v), dg.SERIES[-1], 1)
 svg.line(X0, ym(1.0), X0 + PW, ym(1.0), "#9aa0a6", 1)
@@ -50,7 +49,7 @@ dg.legend(svg, X0 + PW, y - 10, [("rdot_th", dg.SERIES[0]), ("r_th, A", dg.SERIE
 
 y1 = y + PH + 70
 y = dg.caption(svg, 16, y1, "At X1 to X3: the ratio of rdot_th's part measured, and the ratio that would close #317's miss",
-               "needed = 1 + residual / (r_th' c |B = 0's part|) in V3's frozen fit; the measured ratio is 1.00 to 1.01")
+               "needed = 1 + residual / (r_th' c |B = 0's part|) in V3's frozen fit")
 xm2, ym2 = dg.axes(svg, X0, y, PW, 150, (-0.5, 2.5), (0.95, 1.5), "member", "ratio of rdot_th's part to B = 0's", xfmt=lambda v: ("X1", "X2", "X3")[int(round(v))] if abs(v - round(v)) < 1e-9 and 0 <= round(v) < 3 else "",
                    yfmt=lambda v: f"{v:.2f}")
 svg.line(X0, ym2(1.0), X0 + PW, ym2(1.0), "#9aa0a6", 1)
@@ -62,7 +61,7 @@ dg.legend(svg, X0 + PW, y - 10, [("measured", dg.SERIES[0]), ("needed", dg.SERIE
 
 y2 = y + 150 + 70
 y = dg.caption(svg, 16, y2, "Part 1: the shift of e12's residual predicted from the first-order mode in the pair's mean",
-               "S = change of M - predicted at eps = 1e-2 (x1e-6); target +374e-6 and its factor 2 (lines); PA: stored bisections, LIFE: crossing times of the two sides (post hoc)")
+               "S = change of M - predicted at eps = 1e-2; lines: +374e-6 and its factor 2; LIFE: crossing times of the two sides (post hoc)")
 labels = [("PA1", p1["S_pa"]["PA1"]), ("PA2s", p1["S_pa"]["PA2s"]), ("PA2b", p1["S_pa"]["PA2b"])] + [(k.split("(")[1].rstrip(")"), v) for k, v in p1["life"]["S"].items()]
 xm3, ym3 = dg.axes(svg, X0, y, PW, 150, (-0.5, len(labels) - 0.5), (-500e-6, 800e-6), "predictor", "S at e12", xfmt=lambda v: "", yfmt=lambda v: f"{v * 1e6:+.0f}e-6")
 for j, (lab, v) in enumerate(labels):
