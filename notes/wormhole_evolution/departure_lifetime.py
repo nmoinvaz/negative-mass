@@ -54,7 +54,7 @@ CRIT = dict(
     t_lo=4.0,                                   # the growth branch starts here (the pulse has left the throat; earlier |odd| is below roundoff)
     rho_max=0.04,                               # the linear gate: |odd|/r_th <= rho_max at the reading (the pair's own nonlinearity is 7 rho^2, measured)
     delta_A=1e-9, delta_X=1e-10,                # the stored pairs (#225/#228 and #255/#228); the new pair is delta_B
-    delta_B={4: 1e-12, 5: 1e-12, 6: 1e-12},
+    delta_B={4: 1e-12, 5: 1e-12, 6: 1e-12}, delta_B2=2e-12,     # B2: a second new pair (reported, not gated), another roundoff realization of the same pair
     tcap={4: 28.0, 5: 26.0, 6: 30.0},           # the triangle of a new pair covers t <= tcap
     cal=dict(rho=(1e-5, 3e-3), rho_x=1e-4, spread=2e-3, c_bar=0.5),     # calibration window in |odd_A|/r, splice level, constancy of u_A/u_B, |c - 1| bar
     main_bar=0.02, eps_bar=0.02, ra_bar=0.005, idn_bar=2e-3, xp_bar=0.02,
@@ -109,7 +109,8 @@ def pair_paths(kind, D, hk, root=None):
     if kind == "X":
         base = os.path.join(R228, "stall_drift") if D == 6 else os.path.join(R255, "stall")
         return [os.path.join(base, f"stall_D{D}_B0.1_h{h:g}_d1e-10_side{sd}.npz") for sd in (-1, 1)]
-    return [os.path.join(root, f"pair_D{D}_h{h:g}_d{CRIT['delta_B'][D]:g}_side{sd}.npz") for sd in (-1, 1)]
+    d = CRIT["delta_B2"] if kind == "B2" else CRIT["delta_B"][D]
+    return [os.path.join(root, f"pair_D{D}_h{h:g}_d{d:g}_side{sd}.npz") for sd in (-1, 1)]
 
 
 def load_side(path):
@@ -464,9 +465,11 @@ def load_records(pairs, hks):
             PB = make_pair(pair_paths("B", D, hk, pairs), CRIT["delta_B"][D])
             xp = pair_paths("X", D, hk)
             PX = make_pair(xp, CRIT["delta_X"]) if os.path.exists(xp[0]) else None
+            b2 = pair_paths("B2", D, hk, pairs)
+            PB2 = make_pair(b2, CRIT["delta_B2"]) if os.path.exists(b2[0]) else None
             C = splice(PA, PB)
             rd = {(eps, rel): depart(C, ES, eps, rel=rel) for eps in CRIT["eps"] for rel in (True, False)}
-            S[(D, hk)] = dict(D=D, hk=hk, h=PB["h"], W=Wm(D), PA=PA, PB=PB, PX=PX, C=C, rd=rd,
+            S[(D, hk)] = dict(D=D, hk=hk, h=PB["h"], W=Wm(D), PA=PA, PB=PB, PX=PX, PB2=PB2, C=C, rd=rd,
                               ws={k: windows(v, Wm(D)) for k, v in rd.items()})
     return S
 
@@ -480,6 +483,9 @@ def report_record(R):
             rho = np.abs(P["odd"]) / P["r"]
             print(f"     linear window of the pair at {P['delta']:g} ({k}): |odd|/r_th reaches 0.01 at t = {P['t'][np.argmax(rho > 0.01)]:.2f}, 0.04 at t = {P['t'][np.argmax(rho > 0.04)]:.2f} (tau {P['tau'][np.argmax(rho > 0.04)]:.2f}), "
                   f"1e-5 at t = {P['t'][np.argmax(rho > 1e-5)]:.2f}")
+    if PX is not None:
+        CX = splice(PA, PX)
+        print(f"     the stored pair X at {PX['delta']:g} against A over the same window: u_A/u_X = {CX['c']:.5f} (spread {CX['spread']:.1e}), the constant roundoff shift of the two pairs")
     print(f"     splice: u_A/u_B = {C['c']:.5f} (spread {C['spread']:.1e} over {C['n_cal']} slices, t = {C['t_cal'][0]:.2f} to {C['t_cal'][1]:.2f}), spliced at t = {C['t_x']:.2f}")
     for eps in CRIT["eps"]:
         for rel in (True, False):
@@ -489,6 +495,17 @@ def report_record(R):
     for rel in (True, False):
         pw = pred_windows(R, rel)
         print(f"     eps {CRIT['eps_ref']:g} {'REL' if rel else 'ABS'} against the model " + ("r_th/(W - rdot)" if rel else "r_th/W (mean of the grid)") + ": " + ", ".join("n/a" if x is None else f"{x:+.4f}" for x in pw))
+    b2_report(R)
+    rd1 = R["rd"][(CRIT["eps_ref"], True)]
+    es_i = [e for e in ES if abs(e - round(e)) < 1e-9 and rd1[e]]
+    print("     tau_dep, t_dep, r_th(tau_dep)/W at e = " + ", ".join(f"{e:g}" for e in es_i) + " (eps 0.1, REL): " + "; ".join(f"{rd1[e]['tau']:.3f}, {rd1[e]['t']:.3f}, {rd1[e]['r'] / R['W']:.4f}" for e in es_i))
+    if R["D"] in (4, 5):
+        lv = series_levels(R["D"], R["hk"])
+        for side, name in ((-1, "collapse r_min = 0.5"), (1, "expansion r_min = 2")):
+            print(f"     #225's lifetime at the level ({name}) minus tau_dep at e = " + ", ".join(f"{e:g}" for e in es_i if e in lv[side]) + ": " + ", ".join(f"{lv[side][e] - rd1[e]['tau']:+.3f}" for e in es_i if e in lv[side]))
+        sw = series_windows(R["D"], R["hk"])
+        for side, name in ((-1, "collapse r_min = 0.5"), (1, "expansion r_min = 2")):
+            print(f"     #225's lifetime at the level ({name}), the same windows: " + ", ".join(f"e {x['a']:g}: {x['slope']:.4f}" for x in sw[side]))
     print("     rdot at the departures (eps 0.1, REL) e = 3, 5, 7, 9, 11: " + ", ".join("n/a" if R["rd"][(CRIT["eps_ref"], True)][e] is None else
           f"{rdot_at(R['C'], R['rd'][(CRIT['eps_ref'], True)][e]['tau']):.4f}" for e in (3.0, 5.0, 7.0, 9.0, 11.0)))
 
@@ -514,6 +531,62 @@ def pred_windows(R, rel=True):
         wt[0] = wt[-1] = 0.5
         out.append(float(x["slope"] / (np.sum(wt * v) / np.sum(wt)) - 1))
     return out
+
+
+def kappa_B(PA, PB):
+    """Reported: the contamination of the new pair's mean radius by the amplitude shift of its two runs, (r_B - r_A)/odd_B over the calibration window (r_A's own contamination is 1e-4 or less)."""
+    cal = CRIT["cal"]
+    ia = np.minimum(np.searchsorted(PA["s"], PB["s"]), len(PA["s"]) - 1)
+    ok = PA["s"][ia] == PB["s"]
+    rho = np.where(ok, np.abs(PA["odd"][ia]) / PA["r"][ia], np.nan)
+    m = ok & (rho >= cal["rho"][0]) & (rho <= cal["rho"][1]) & (PB["odd"] > 0)
+    k = (PB["r"][m] - PA["r"][ia][m]) / PB["odd"][m]
+    return float(np.median(k)), float(np.percentile(k, 99) - np.percentile(k, 1))
+
+
+def series_levels(D, hk):
+    """#225's stored lifetimes of the same runs at the locus levels: {side: {e: tau}} (collapse r_min = 0.5, expansion r_min = 2)."""
+    import glob
+    h = hval(D, hk)
+    pts = []
+    for f in sorted(glob.glob(os.path.join(R225, "series", f"D{D}_G_h{h:g}", "points_*.jsonl"))):
+        pts += [json.loads(l) for l in open(f)]
+    return {side: {round(p_["e"], 6): p_["loc"][key][1] for p_ in pts if p_["phase"] == "series" and p_["side"] == side and key in p_["loc"]} for side, key in ((-1, "c:0.5"), (1, "e:2.0"))}
+
+
+def series_windows(D, hk):
+    """Reported, not gated: #225's lifetimes of the same runs at the levels of the locus (tau at r_min = 0.5 on the collapse side, 2 on the expansion side; D = 4, 5) in the same windows of
+    e, from its stored points (the departure and the level are different events: the offset between them is the nonlinear stage)."""
+    import glob
+    h = hval(D, hk)
+    pts = []
+    for f in sorted(glob.glob(os.path.join(R225, "series", f"D{D}_G_h{h:g}", "points_*.jsonl"))):
+        pts += [json.loads(l) for l in open(f)]
+    out = {}
+    for side, key in ((-1, "c:0.5"), (1, "e:2.0")):
+        rd = {}
+        for p_ in pts:
+            if p_["phase"] == "series" and p_["side"] == side and key in p_["loc"]:
+                rd[round(p_["e"], 6)] = dict(tau=p_["loc"][key][1], r=1.0, rho=0.0)
+        rd = {e: rd.get(e) for e in ES}
+        out[side] = [x for x in windows(rd, 1.0) if x["ok"]]
+    return out
+
+
+def b2_report(R):
+    """Reported, not gated: the same windows (eps = 0.1) from the splice of the pair A with the second new pair B2 (another roundoff realization), against those of B."""
+    if R["PB2"] is None:
+        return
+    C2 = splice(R["PA"], R["PB2"])
+    k1, sp1 = kappa_B(R["PA"], R["PB"])
+    k2, sp2 = kappa_B(R["PA"], R["PB2"])
+    print(f"     B2 (delta {R['PB2']['delta']:g}): c = {C2['c']:.5f} (spread {C2['spread']:.1e}); mean-radius contamination kappa = (r_B - r_A)/odd_B: B {k1:+.3f}, B2 {k2:+.3f}")
+    for rel in (True, False):
+        rd2 = depart(C2, ES, CRIT["eps_ref"], rel=rel)
+        w2 = windows(rd2, R["W"])
+        w1 = R["ws"][(CRIT["eps_ref"], rel)]
+        d = [(x["a"], y["slope"] / x["slope"] - 1) for x, y in zip(w1, w2) if x["ok"] and y["ok"]]
+        print(f"     B2 against B, {'REL' if rel else 'ABS'} window slopes: " + ", ".join(f"e {a:g}: {v:+.4f}" for a, v in d) + "; B2's own " + ", ".join(f"{y['rel']:+.4f}" if y["ok"] else "n/a" for y in w2))
 
 
 def nl_coefficient(R):
@@ -630,13 +703,19 @@ def chk_RA(S):
         hs = sorted([R for R in S.values() if R["D"] == D], key=lambda R: -R["h"])
         if len(hs) < 2:
             continue
-        worst, n = 0.0, 0
+        worst, n, w10, w11 = 0.0, 0, 0.0, 0.0
         for rel in (True, False):
             for x, y in zip(hs[-2]["ws"][(CRIT["eps_ref"], rel)], hs[-1]["ws"][(CRIT["eps_ref"], rel)]):
                 if x["ok"] and y["ok"]:
-                    worst = max(worst, abs((1.01 if lmut("ra_scale") else 1.0) * y["slope"] / x["slope"] - 1))
+                    d = abs((1.01 if lmut("ra_scale") else 1.0) * y["slope"] / x["slope"] - 1)
+                    worst = max(worst, d)
+                    if x["b"] <= 10.0 + 1e-9:
+                        w10 = max(w10, d)
+                    else:
+                        w11 = max(w11, d)
                     n += 1
-        check(f"RA{D}", f"D = {D}: window slopes at the two finest h agree to {CRIT['ra_bar']:g} (eps = 0.1, REL and ABS)", worst <= CRIT["ra_bar"] and n >= 10, f"h = {hs[-2]['h']:g}, {hs[-1]['h']:g}: {n} windows, worst {worst:.1e}")
+        check(f"RA{D}", f"D = {D}: window slopes at the two finest h agree to {CRIT['ra_bar']:g} (eps = 0.1, REL and ABS)", worst <= CRIT["ra_bar"] and n >= 10,
+              f"h = {hs[-2]['h']:g}, {hs[-1]['h']:g}: {n} windows, worst {worst:.1e}; reported: windows ending at e <= 10 {w10:.1e}, the window e = 9 to 11 {w11:.1e}")
 
 
 def chk_MAIN(S, rel=True):
@@ -705,7 +784,8 @@ def chk_PLX(plx):
 
 def analyze(pairs, plx, hks, mutation=None):
     results.clear()
-    print(f"departure_lifetime.py analyze: pairs {pairs}, planted {plx}" + (f", mutation {mutation}" if mutation else ""))
+    tilde = lambda x: x.replace(os.path.expanduser("~"), "~")      # noqa: E731
+    print(f"departure_lifetime.py analyze: pairs {tilde(pairs)}, planted {tilde(plx)}" + (f", mutation {mutation}" if mutation else ""))
     chk_CTL()
     chk_PLR()
     chk_PLX(plx)
@@ -784,6 +864,7 @@ def main():
         raw = os.path.expanduser(a.get("raw", RAW))
         dev = "dev" in a
         analyze(os.path.join(raw, "dev/pairs" if dev else "runs/pairs"), os.path.join(raw, "dev/plx" if dev else "runs/plx"), HKS_DEV if dev else HKS_REC, LMUT)
+        raise SystemExit(1 if any(ok is False for _, ok in results) else 0)
     else:
         raise SystemExit(f"unknown command {cmd}")
 
