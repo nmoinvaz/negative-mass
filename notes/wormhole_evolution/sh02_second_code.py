@@ -3,7 +3,9 @@
 
     python3 sh02_second_code.py planted [--only=ID,ID] [--mutate=NAME]       planted cases and controls (exit 1 if one fails)
     python3 sh02_second_code.py run --row=K --N=9600 [--xminus=10] [--exc=inf] [--variant=l|x] [--nit=4] --out=DIR
-    python3 sh02_second_code.py read --runs=DIR [--mutate=NAME]               readings of the stored runs against [SH02]'s Table I
+    python3 sh02_second_code.py read --runs=DIR [--chain=sh02_h0.005.json] [--mutate=NAME]   readings of the stored runs against [SH02]'s Table I
+    python3 sh02_second_code.py coincide --runs=DIR                                            where the three curves agree, against [SH02]'s M
+    python3 sh02_second_code.py graph --runs=DIR --chain=FILE --out=FILE.svg                 the figure
 
 Shares with dn.py, checks.py and settled_mass.py: the field equations (derive.py Part B, read as equations), the numpy/numba stack, and the
 definition of [SH02]'s data (their (2.35), (3.1)). It imports none of them.
@@ -748,6 +750,98 @@ def read_cmd(runs, chain, mut):
     return finish(mut, "read")
 
 
+def coincide_cmd(runs):
+    """Report (added after the runs of record, on the same stored runs; no check): the highest E at which the three curves agree within 1 % and within 10 %,
+    over all live nodes, for every primary run, against [SH02]'s M; and how many last-live-node values land within 5 % of it."""
+    idx = load_runs(runs)
+    Ns = sorted({k[3] for k in idx if k[:3] == ("l", "inf", NIT)})
+    print("highest mean E over live nodes where the three curves agree within 1 % (10 %); [SH02]'s M in the last row")
+    hit1 = hit10 = tot = 0
+    for N in Ns:
+        line = []
+        for row in range(6):
+            z = idx[("l", "inf", NIT, N, row)][1]
+            E3 = z["Ecol"]
+            ok = np.all(np.isfinite(E3), axis=0)
+            mean = np.where(ok, E3.mean(0), np.nan)
+            spread = np.where(ok, (E3.max(0) - E3.min(0)) / mean, np.nan)
+            m1 = np.nanmax(np.where(spread <= 0.01, mean, np.nan))
+            m10 = np.nanmax(np.where(spread <= 0.10, mean, np.nan))
+            tot += 1
+            hit1 += m1 >= 0.95 * SH02_ROWS[row][4]
+            hit10 += m10 >= 0.95 * SH02_ROWS[row][4]
+            line.append(f"{m1:.4f} ({m10:.4f})")
+        print(f"   {N:6d}  " + "  ".join(line))
+    print("   SH02    " + "  ".join(f"{r[4]:.4f}         " for r in SH02_ROWS))
+    print(f"runs (N, row) whose highest agreeing-within-1 % E reaches 95 % of [SH02]'s M: {hit1} of {tot}; within 10 %: {hit10} of {tot}")
+    n5 = n = 0
+    for N in Ns:
+        for row in range(6):
+            d = idx[("l", "inf", NIT, N, row)][0]
+            for e in d["E_last"]:
+                n += 1
+                n5 += abs(e / SH02_ROWS[row][4] - 1) <= 0.05
+    print(f"last-live-node values (one per column) within 5 % of [SH02]'s M: {n5} of {n}")
+
+
+def graph_cmd(runs, chain, out):
+    """Figure: the three curves of row 3 at N = 9600 near the horizon, and M_c against N for the six rows with [SH02]'s printed values."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(here, "..", "..", "phase2", "nonradial"))
+    import subprocess
+    import data_graphs as dg
+    idx = load_runs(runs)
+    Ns = sorted({k[3] for k in idx if k[:3] == ("l", "inf", NIT)})
+    ch = json.load(open(chain)) if chain else None
+    svg = dg.Svg(760)
+    X0, PW, PH = 86, 600, 200
+    y = 28
+    # panel A
+    d, z = idx[("l", "inf", NIT, 9600, 3)]
+    xm, Ecol = z["xm"], z["Ecol"]
+    xc, Mc, sp, Mlo, Mhi, nn = reading_range(z)
+    jl = min(int(np.where(np.isfinite(Ecol[k]))[0][-1]) for k in range(3))
+    lo, hi = 3.6, float(xm[jl]) + 0.01
+    y = dg.caption(svg, 16, y, "The three curves E(x+, x-) at x+ = 12, 16, 20 meet, then the grid loses the horizon",
+                   "row 4 of Table I (c_a = -0.1, c_b = 3), uniform grid N = 9600 (9601 points), no zoom; nodes to the last live one")
+    xmap, ymap = dg.axes(svg, X0, y, PW, PH, (lo, hi), (0.10, 0.45), "x- (a)", "E (a)", xfmt=lambda v: f"{v:.1f}", yfmt=lambda v: f"{v:.2f}")
+    sel = (xm >= lo) & (xm <= hi)
+    for k, xp in enumerate((12, 16, 20)):
+        pts = [(xmap(x), ymap(e)) for x, e in zip(xm[sel], Ecol[k][sel]) if np.isfinite(e)]
+        svg.add(f'<polyline fill="none" stroke="{dg.SERIES[k]}" stroke-width="1.5" points="' + " ".join(f"{a:.1f},{b:.1f}" for a, b in pts) + '"/>')
+        j = int(np.where(np.isfinite(Ecol[k]))[0][-1])
+        dg.marker(svg, "circle", xmap(xm[j]), ymap(Ecol[k, j]), dg.SERIES[k], f"x+ = {xp}: last live node x- = {xm[j]:.4f}, E = {Ecol[k, j]:.4f}")
+    for yv, lab in ((d["M_SH02"], f"[SH02] M = {d['M_SH02']}"), (ch[3]["M_end"] if ch else None, "#41 chain, settled M_AH")):
+        if yv:
+            svg.add(f'<line x1="{X0}" y1="{ymap(yv):.1f}" x2="{X0 + PW}" y2="{ymap(yv):.1f}" stroke="{dg.SERIES[-1]}" stroke-width="1" stroke-dasharray="4 3"/>')
+            svg.text(X0 + 6, ymap(yv) - 4, lab, size=10, fill=dg.INK)
+    dg.callout(svg, xmap(xc), ymap(Mc), f"common point x- = {xc:.3f}, M_c = {Mc:.3f}", dx=-70, dy=-40)
+    dg.legend(svg, X0 + PW, y - 10, [("x+ = 12", dg.SERIES[0]), ("x+ = 16", dg.SERIES[1]), ("x+ = 20", dg.SERIES[2])])
+    # panel B
+    y1 = y + PH + 62
+    y = dg.caption(svg, 16, y1, "M_c, the E where the three curves meet, against the grid size", "six rows of Table I; diamonds: [SH02]'s printed M (drawn at N = 9600); bars: #41's settled M_AH at the right edge")
+    xmap, ymap = dg.axes(svg, X0, y, PW, PH, (Ns[0] / 1.15, Ns[-1] * 1.9, "log"), (0.18, 0.44), "grid cells N over x+ in [0, 20] (SH02: 9600)", "M_c (a)", xfmt=lambda v: f"{int(v)}", yfmt=lambda v: f"{v:.2f}")
+    for row in range(6):
+        col = dg.SERIES[row]
+        ys = [reading_range(idx[("l", "inf", NIT, N, row)][1])[1] for N in Ns]
+        svg.add(f'<polyline fill="none" stroke="{col}" stroke-width="1.5" points="' + " ".join(f"{xmap(N):.1f},{ymap(v):.1f}" for N, v in zip(Ns, ys)) + '"/>')
+        for N, v in zip(Ns, ys):
+            dg.marker(svg, "circle", xmap(N), ymap(v), col, f"row {row + 1}, N = {N}: M_c = {v:.5f}")
+        dg.marker(svg, "diamond", xmap(9600) + 3 * row - 7, ymap(SH02_ROWS[row][4]), col, f"row {row + 1}: [SH02] M = {SH02_ROWS[row][4]}")
+        if ch:
+            svg.add(f'<line x1="{xmap(Ns[-1] * 1.4):.1f}" y1="{ymap(ch[row]["M_end"]):.1f}" x2="{xmap(Ns[-1] * 1.8):.1f}" y2="{ymap(ch[row]["M_end"]):.1f}" stroke="{col}" stroke-width="4"/>')
+    dg.legend(svg, X0 + PW, y - 10, [(f"row {r + 1}", dg.SERIES[r]) for r in range(6)])
+    try:
+        commit = subprocess.check_output(["git", "-C", here, "rev-parse", "--short", "HEAD"], text=True).strip()
+    except (subprocess.SubprocessError, OSError):
+        commit = "?"
+    height = dg.footnote(svg, [f"sh02_second_code.py {commit}", "chain #41", "raw I245-dh610"], dg.host_specs(),
+                         ["the last live node of each column is the unresolved layer (planted overshoot +4.5 % to +52 %), not a mass"], y + PH + 70,
+                         repo_url="https://github.com/nmoinvaz/negative-mass")
+    open(out, "w").write(svg.finish(height))
+    print("wrote", out)
+
+
 def main():
     a = sys.argv[1:]
     if not a:
@@ -764,6 +858,12 @@ def main():
         return 0
     if cmd == "read":
         return read_cmd(opts["runs"], opts.get("chain"), mut)
+    if cmd == "coincide":
+        coincide_cmd(opts["runs"])
+        return 0
+    if cmd == "graph":
+        graph_cmd(opts["runs"], opts.get("chain"), opts["out"])
+        return 0
     sys.exit("commands: planted, run, read")
 
 
