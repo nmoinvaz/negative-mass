@@ -46,6 +46,7 @@ MUTATIONS = {
     "route5_Y2": ("route5", "0.235041      +5.28e-05", "0.235041      +6.28e-05"),
     "speed_S1r": ("speed", "(M - pred +1.05e-04, +1.78e-04, +1.14e-04)", "(M - pred +1.05e-04, +1.78e-04, +1.24e-04)"),
     "slope_S6": ("check", "ind40 0.461705", "ind40 0.461805"),
+    "escan_PN": ("escan", "[pass] PN_REF-V3@0.005", "[FAIL] PN_REF-V3@0.005"),
     "second_W3": ("second", "+3.236e-04   1.0091", "+3.236e-04   1.0191"),
     "blind_X2": ("blind", "X1 +3.35e-05, X2 +7.32e-05, X3 +7.73e-05)", "X1 +3.35e-05, X2 +5.32e-05, X3 +7.73e-05)"),
     "ext_rms": ("extended", "mean +1.70e-14, rms 1.85e-14, sd", "mean +1.70e-14, rms 1.95e-14, sd"),
@@ -69,6 +70,7 @@ SRC = {
     "extended": read(EV, "extended_bisect_output.txt"),
     "blind": read(EV, "settled_mass_blind_output.txt"),
     "second": read(EV, "settled_mass_second_output.txt"),
+    "escan": read(EV, "settled_mass_eps_scan_output.txt"),
     "check": read(EV, "threshold_check_output.txt"),
     "locus": read(EV, "throat_locus_output.txt"),
     "settled": read(EV, "settled_mass_output.txt"),
@@ -477,6 +479,16 @@ g1 = [float(r[1]) for r in rows]; rb = [r[3] for r in rows]; rv = [r[4] for r in
 printed(f"$\\gamma_1={min(g1):.3f}$ to ${max(g1):.3f}$ on five routes", "#318 members")
 printed(f"$\\dot r_{{\\rm th}}$ to ${min(rv, key=float)}$--${max(rv, key=float)}$ and in $r_{{\\rm th}}$ to ${min(rb, key=float)}$--${max(rb, key=float)}$", "#318 ratios as printed (r_th on the locus grid)")
 check(max(map(float, rv)) < 1.19, f"#318: the largest rdot_th ratio {max(rv)} is below #317's smallest needed 1.19")
+
+print("Sec. 3.4: the departure threshold scanned (settled_mass_eps_scan_output.txt, #323)")
+EPS4 = ("0.001", "0.002", "0.005", "0.01")
+inN = all(f"[pass] PN_REF-V3@{e}:" in SRC["escan"] and f"[pass] PY_REF-V3@{e}:" in SRC["escan"] for e in EPS4)
+outX = []
+for e in EPS4:
+    v = find("escan", rf"PX_REF-V3@{re.escape(e)}: .*?\(M - pred ([-+0-9.e]+), ([-+0-9.e]+), ([-+0-9.e]+)")
+    outX.append(abs(float(v[1])) > 6e-5 and abs(float(v[2])) > 6e-5)
+check(inN and all(outX), f"#323: N and Y within at all four eps with V3 ({inN}); X2, X3 beyond at all four ({outX})")
+printed("the held-out members of the\nother two routes stay within the bar at all four, and the two of largest leverage stay beyond it at all four", "#323 verdicts")
 
 print("Sec. 3.1: the roundoff floor (extended_bisect_output.txt, #227)")
 sr = find("extended", r"SR-F: .*?\((\d+) points, e from ([0-9.]+) to ([0-9.]+)\)")
