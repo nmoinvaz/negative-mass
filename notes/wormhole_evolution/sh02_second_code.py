@@ -362,15 +362,30 @@ class Roberts:
 # ---------------------------------------------------------------------------------------------------------------------------------
 # the three-curve reading
 # ---------------------------------------------------------------------------------------------------------------------------------
-def read_common(xm, E3, lo, hi):
-    """x- in [lo, hi] where the three curves E3 (3, n) agree best: minimum of (max - min) / mean over the window. Returns (x_c, M_c, spread)."""
-    sel = (xm >= lo) & (xm <= hi) & np.all(np.isfinite(E3), axis=0)
-    if not sel.any():
-        return float("nan"), float("nan"), float("nan")
+def read_range(xm, E3, lo, hi):
+    """x- in [lo, hi] where the three curves E3 (3, n) agree best: minimum of the spread (max - min) / mean over the nodes where all three are finite.
+    Returns (x_c, M_c, spread, M_lo, M_hi, n): M_c is the mean of the three curves at x_c; [M_lo, M_hi] is the range of that mean over the run of
+    consecutive nodes around x_c whose spread is at most max(1e-3, 2 * minimum spread) (an estimator range: the minimum is flat where the curves
+    merge, and E rises there, so the location of the minimum is uncertain), n its length."""
+    nan = float("nan")
+    sel = np.where((xm >= lo) & (xm <= hi) & np.all(np.isfinite(E3), axis=0))[0]
+    if len(sel) == 0:
+        return nan, nan, nan, nan, nan, 0
     Es = E3[:, sel]
-    spread = (Es.max(0) - Es.min(0)) / Es.mean(0)
+    mean = Es.mean(0)
+    spread = (Es.max(0) - Es.min(0)) / mean
     k = int(np.argmin(spread))
-    return float(xm[sel][k]), float(Es[:, k].mean()), float(spread[k])
+    lim = max(1e-3, 2.0 * spread[k])
+    a = b = k
+    while a > 0 and spread[a - 1] <= lim and sel[a - 1] == sel[a] - 1:
+        a -= 1
+    while b < len(sel) - 1 and spread[b + 1] <= lim and sel[b + 1] == sel[b] + 1:
+        b += 1
+    return float(xm[sel[k]]), float(mean[k]), float(spread[k]), float(mean[a:b + 1].min()), float(mean[a:b + 1].max()), int(b - a + 1)
+
+
+def read_common(xm, E3, lo, hi):
+    return read_range(xm, E3, lo, hi)[:3]
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------
@@ -547,9 +562,9 @@ def chk_rd(mut):
     E3[:, jc + 8:] = np.nan
     E3[:, jc + 7] = [0.4, 0.2, 0.3]
     lo, hi = (0.0, 2.0) if mut == "window" else (0.0, xm[-1])
-    xc, Mc, sp = read_common(xm, E3, lo, hi)
+    xc, Mc, sp, Mlo, Mhi, nn = read_range(xm, E3, lo, hi)
     check("RD", "the three-curve reading recovers a planted crossing (x-, M) = (%.4f, 0.25) of curves that then end in garbage" % xc0,
-          abs(xc - xc0) <= 0.5 * h and abs(Mc - Mc0) <= 1e-12, f"read ({xc:.5f}, {Mc:.6f}), spread {sp:.1e}")
+          abs(xc - xc0) <= 0.5 * h and abs(Mc - Mc0) <= 1e-12 and Mlo <= Mc0 <= Mhi, f"read ({xc:.5f}, {Mc:.6f}), spread {sp:.1e}, range [{Mlo:.6f}, {Mhi:.6f}] over {nn} nodes")
 
 
 def planted_cmd(only, mut):
@@ -598,12 +613,12 @@ def run_cmd(row, N, X, exc, variant, nit, out, mut=None):
     xm = np.arange(Nm + 1) * h
     live = np.isfinite(Ecol)
     jl = [int(np.where(live[k])[0][-1]) for k in range(3)]
-    xc, Mc, sp = read_common(xm, Ecol, 0.0, float(xm[min(jl)]))
+    xc, Mc, sp, Mlo, Mhi, nn = read_range(xm, Ecol, 0.0, float(xm[min(jl)]))
     tail = np.full((3, 9, 65), np.nan)
     for k in range(3):
         tail[k] = Ycol[k, :, jl[k] - 64:jl[k] + 1]
     d = dict(row=row, N=N, h=h, X=X, exc=exc if math.isfinite(exc) else "inf", variant=variant, nit=nit, c_a=ca, c_b=cb, E0=E0, E0_SH02=E0p, xH_SH02=xHp, M_SH02=Mp,
-             x_c=xc, M_c=Mc, spread=sp, j_last=jl, x_last=[float(xm[j]) for j in jl], E_last=[float(Ecol[k, jl[k]]) for k in range(3)], ndead=int(nd),
+             x_c=xc, M_c=Mc, spread=sp, M_lo=Mlo, M_hi=Mhi, n_near=nn, j_last=jl, x_last=[float(xm[j]) for j in jl], E_last=[float(Ecol[k, jl[k]]) for k in range(3)], ndead=int(nd),
              max_neg_f=float(fmax.max()), irmax=float(irmax.max()), wall_s=wall, ah_found=int(np.isfinite(xah[cols]).sum()))
     if out:
         os.makedirs(out, exist_ok=True)
@@ -632,11 +647,15 @@ def load_runs(runs):
     return idx
 
 
-def reading(z, mut=None):
+def reading_range(z, mut=None):
     xm, Ecol = z["xm"], z["Ecol"]
     jl = min(int(np.where(np.isfinite(Ecol[k]))[0][-1]) for k in range(3))
     hi = 2.0 if mut == "window" else float(xm[jl])
-    return read_common(xm, Ecol, 0.0, hi)
+    return read_range(xm, Ecol, 0.0, hi)
+
+
+def reading(z, mut=None):
+    return reading_range(z, mut)[:3]
 
 
 def read_cmd(runs, chain, mut):
@@ -646,28 +665,32 @@ def read_cmd(runs, chain, mut):
     # Table A: SH02's grid size
     NS = 9600
     print("A. [SH02]'s grid size, N = 9600 (9601 points), common point of E(12, x-), E(16, x-), E(20, x-)")
-    print("   row  c_a     c_b  E0 here/SH02  x-_c    M_c      spread   M_SH02  M_c/M_SH02  x-_H SH02  within 5 %")
+    print("   row  c_a     c_b  E0 here/SH02  x-_c    M_c      range of M_c over the near-coincidence set  spread   M_SH02  M_c/M_SH02  x-_H SH02  within 5 %")
     A = []
     for row in range(6):
         d, z = idx[("l", "inf", NIT, NS, row)]
-        xc, Mc, sp = reading(z, mut)
+        xc, Mc, sp, Mlo, Mhi, nn = reading_range(z, mut)
         A.append((row, xc, Mc, sp, d))
-        print(f"   {row}   {d['c_a']:<7g} {d['c_b']:<3g}  {d['E0'] / d['E0_SH02']:.4f}      {xc:.4f}  {Mc:.5f}  {sp:.1e}  {d['M_SH02']:.3f}   {Mc / d['M_SH02']:.3f}      {d['xH_SH02']:.2f}      "
+        print(f"   {row}   {d['c_a']:<7g} {d['c_b']:<3g}  {d['E0'] / d['E0_SH02']:.4f}      {xc:.4f}  {Mc:.5f}  [{Mlo:.5f}, {Mhi:.5f}] {nn:4d} nodes       {sp:.1e}  {d['M_SH02']:.3f}   {Mc / d['M_SH02']:.3f}      {d['xH_SH02']:.2f}      "
               f"{'yes' if abs(Mc / d['M_SH02'] - 1) <= 0.05 else 'no'}")
     # Table B: M_c(N)
     print("\nB. M_c against N (x-_c in brackets)")
     print("   N       " + "  ".join(f"row {r}          " for r in range(6)))
-    MC = {}
+    MC, RNG = {}, {}
     for N in Ns:
         line = []
         for row in range(6):
-            xc, Mc, sp = reading(idx[("l", "inf", NIT, N, row)][1], mut)
+            xc, Mc, sp, Mlo, Mhi, nn = reading_range(idx[("l", "inf", NIT, N, row)][1], mut)
             MC[(N, row)] = (xc, Mc, sp)
+            RNG[(N, row)] = (Mlo, Mhi)
             line.append(f"{Mc:.5f} ({xc:.3f})")
         print(f"   {N:6d}  " + "  ".join(line))
     ch = json.load(open(chain)) if chain else None
     if ch:
         print("   chain   " + "  ".join(f"{r['M_end']:.5f} ({r['xH']:.3f})" for r in ch) + "   (#41, h = 0.005, settled M_AH and x-_H)")
+    print("   ranges [M_lo, M_hi] of the near-coincidence set:")
+    for N in Ns:
+        print(f"   {N:6d}  " + "  ".join(f"[{RNG[(N, r)][0]:.4f},{RNG[(N, r)][1]:.4f}]" for r in range(6)))
     # Table C: last live node
     print("\nC. E at the last live node of each column (the unresolved-layer reading), x+ = 12, 16, 20")
     for N in Ns:
