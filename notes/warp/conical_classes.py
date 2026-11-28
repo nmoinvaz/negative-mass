@@ -330,7 +330,7 @@ def c_alg():
                 bF, bP, bQ = bal(T)
                 row[T] = (F / bF, P / bP, Q / bQ)
         SERIES["alg"][str(F0)] = [(float(T), *(float(x) for x in (sol.sol(-T)[0] / bal(T)[0], sol.sol(-T)[1] / bal(T)[1], branch_Q(*sol.sol(-T), sr) / bal(T)[2])))
-                                  for T in np.logspace(math.log10(14.0), 7, 60) if T < Te]
+                                  for T in sorted(set(np.logspace(math.log10(14.0), 7, 60)) | {10.0**k for k in range(2, 8)}) if T < Te]
         rr = row.get(1e5)
         in1 = rr is not None and all(abs(x - 1) < 0.01 for x in rr)
         ends_ok = kinds[0] == "high" and kinds[1] in ("low", "fold") and surv > 1e6
@@ -432,7 +432,7 @@ def c_big():
         pfit = (sol.sol(-1e5)[0] - sol.sol(-1e4)[0]) / 9e4 + 0.4
         drate = (math.log(abs(sol.sol(-30.0)[1])) - math.log(abs(sol.sol(-20.0)[1]))) / (-10.0) if sol.sol(-30.0)[1] != 0 else float("nan")
         SERIES["big"][f"{F0:g},{u0:g}"] = [(float(Tx), float(sol.sol(-Tx)[1]), float(lnc(sol, Tx, p_bal) - lnc(sol, TREF, p_bal)))
-                                           for Tx in np.logspace(math.log10(14.0), 5, 60)]
+                                           for Tx in sorted(set(np.logspace(math.log10(14.0), 5, 60)) | {20.0, 30.0, 40.0} | {10.0**k for k in range(2, 6)})]
         # (F, P) formulation to T = 30: F, P in the original variables
         F30 = math.exp(sol.sol(-30.0)[0] + 0.4 * 30.0)
         rr = lambda t, y: [y[1], branch_Q(y[0], y[1], sr)]  # noqa: E731
