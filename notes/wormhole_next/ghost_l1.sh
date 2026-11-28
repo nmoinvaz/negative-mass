@@ -65,4 +65,10 @@ case $1 in
       for l in 1 2; do cnt 5 bg_D5_M48.npz $l -0.5230 41; done
       for l in 1 2; do cnt 6 bg_D6_M48.npz $l -0.5852 41; done
       ;;
+  G)  # A3 (iii): the planted pair at D = 4 without truncation (shares the evaluations of D and E)
+      for l in 1 2; do
+        tag=cntA3_D4_l${l}_kfnone
+        job ${tag}_plant 0 $PY ghost_l1.py $B/bg_D4_M64.npz --l=$l --K=48 --hp=$CLD/hp --data=$C --tag=$tag --count --boxes=B0 --aLL=-0.4451 --plant=-0.15+0.5j
+      done
+      ;;
 esac
