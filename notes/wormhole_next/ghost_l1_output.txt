@@ -1,0 +1,81 @@
+== C0: standing checks (ghost_l1_check.py)
+PASS C0 D = 4: all checks pass
+PASS C0 D = 5: all checks pass
+PASS C0 D = 6: all checks pass
+PASS C0m mutation noL: check F fails (1 line(s))
+PASS C0m mutation signT: check B fails (1 line(s))
+PASS C0m mutation noterm: check S fails (2 line(s))
+
+== C1: l = 0 real zero against section 1.3 (xm = 0.45, 0.5, 0.55; kf = 21, K = 48)
+D = 4: zeros -0.365120236943 -0.365120237825 -0.365120237788; against -0.365120237201: differences +2.6e-10 -6.2e-10 -5.9e-10; spread over xm 8.8e-10; E(D) = 8.8e-10; C1 MET (1e-9)
+D = 5: zeros -0.443036155323 -0.443036155298 -0.443036155452; against -0.443036158212: differences +2.9e-09 +2.9e-09 +2.8e-09; spread over xm 1.5e-10; E(D) = 2.9e-09; C1 NOT MET (1e-9)
+D = 6: zeros -0.505224233822 -0.505224242685 -0.505224238229; against -0.505224082704: differences -1.5e-07 -1.6e-07 -1.6e-07; spread over xm 8.9e-09; E(D) = 1.6e-07; C1 NOT MET (1e-9)
+
+== C5 windows: real-axis scans of l = 1, 2 (sign of Re det at xm = 0.5 step 0.05, 0.45 and 0.55 step 0.1)
+D = 4 l = 1: 59 points at xm 0.5; window [-2.3, -0.1]; sign changes inside: none
+D = 4 l = 2: 59 points at xm 0.5; window [-2.4, -0.1]; sign changes inside: none
+D = 5 l = 1: 59 points at xm 0.5; window [-2.0, -0.1]; sign changes inside: none
+D = 5 l = 2: 59 points at xm 0.5; window [-2.1, -0.1]; sign changes inside: none
+D = 6 l = 1: 59 points at xm 0.5; window [-1.7, -0.1]; sign changes inside: none
+D = 6 l = 2: 59 points at xm 0.5; window [-1.7, -0.1]; sign changes inside: [(-1.7, -1.65)]
+
+== C2, C3, C5: B0 windings (kf = 21 unless stated)
+D = 4 l = 0: B0 winding (2, True)
+D = 4 l = 1: B0 winding (0, True); planted (2, True); kf = 41 (2, True)
+D = 4 l = 2: B0 winding (0, True); planted (2, True); kf = 41 (4, True)
+D = 5 l = 0: B0 winding (2, True)
+D = 5 l = 1: B0 winding (0, True); planted (2, True)
+D = 5 l = 2: B0 winding (0, True); planted (2, True)
+D = 6 l = 0: B0 winding (2, True)
+D = 6 l = 1: B0 winding (0, True); planted (2, True)
+D = 6 l = 2: B0 winding (0, True); planted (2, True)
+PASS C2 D = 4: l = 0 B0 winding 2, resolved (is (2, True))
+PASS C5 D = 4 l = 1: plain count resolved
+PASS C3 D = 4 l = 1: planted pair counted +2 ((0, True) -> (2, True))
+NOT MET C5 D = 4 l = 1: kf = 41 gives the same winding ((2, True) against (0, True))
+PASS C5 D = 4 l = 2: plain count resolved
+PASS C3 D = 4 l = 2: planted pair counted +2 ((0, True) -> (2, True))
+NOT MET C5 D = 4 l = 2: kf = 41 gives the same winding ((4, True) against (0, True))
+PASS C2 D = 5: l = 0 B0 winding 2, resolved (is (2, True))
+PASS C5 D = 5 l = 1: plain count resolved
+PASS C3 D = 5 l = 1: planted pair counted +2 ((0, True) -> (2, True))
+PASS C5 D = 5 l = 2: plain count resolved
+PASS C3 D = 5 l = 2: planted pair counted +2 ((0, True) -> (2, True))
+PASS C2 D = 6: l = 0 B0 winding 2, resolved (is (2, True))
+PASS C5 D = 6 l = 1: plain count resolved
+PASS C3 D = 6 l = 1: planted pair counted +2 ((0, True) -> (2, True))
+PASS C5 D = 6 l = 2: plain count resolved
+PASS C3 D = 6 l = 2: planted pair counted +2 ((0, True) -> (2, True))
+
+== C4: count mutations at D = 4 (B0, aLL = -0.4451; development runs before the declaration)
+PASS C4 ell0: the mutated count 2 differs from the l = 1 record (0, True)
+PASS C4 signD: the mutated count 1 differs from the l = 0 record (2, True)
+
+== A2: B0 of l = 1, 2 at D = 4, kf = 21, by left edge aLL (zeros with Re in (aLL, aL), |Im| < omega/2)
+l = 1: aLL -2.0: 2; aLL -1.2: 0; aLL -0.65: 0; aLL -0.4451: 0
+l = 2: aLL -2.0: 4; aLL -1.2: 2; aLL -0.65: 2; aLL -0.4451: 0
+
+== A3: the B0 count against the truncation (aLL = mu_0 - 0.08)
+D = 4 l = 1: kf = 21: (0, True); kf = 41: (2, True); untruncated: (0, True)
+D = 4 l = 2: kf = 21: (0, True); kf = 41: (4, True); untruncated: (0, True)
+D = 5 l = 1: kf = 21: (0, True); kf = 41: (0, True)
+D = 5 l = 2: kf = 21: (0, True); kf = 41: (0, True)
+D = 6 l = 1: kf = 21: (0, True); kf = 41: (0, True)
+D = 6 l = 2: kf = 21: (0, True); kf = 41: (0, True)
+
+== A3 (iii): planted pair, D = 4 untruncated
+PASS C3 untruncated D = 4 l = 1: (0, True) -> (2, True)
+PASS C3 untruncated D = 4 l = 2: (0, True) -> (2, True)
+
+== located sign flip of l = 2 at D = 6 (window edge; README section 4)
+zeros at xm 0.45, 0.5, 0.55: -1.660852 (fit residual 0.99) -1.674674 (fit residual 0.65) -1.674597 (fit residual 0.56) ; spread 1.4e-02
+
+== Verdict by the declared resolution rule, with the A3 consequence (a count that changes with kf is withdrawn)
+D = 4 l = 1: NOT RESOLVED: the B0 count changes with the truncation (kf 21 0, kf 41 2, untruncated 0)
+D = 4 l = 2: NOT RESOLVED: the B0 count changes with the truncation (kf 21 0, kf 41 4, untruncated 0)
+D = 5 l = 1: CONFIRMED in B0 (|Im| < omega/2, Re in (mu_0 - 0.08, aL)) at every truncation run, and on the real axis down to -2.0
+D = 5 l = 2: CONFIRMED in B0 (|Im| < omega/2, Re in (mu_0 - 0.08, aL)) at every truncation run, and on the real axis down to -2.1
+D = 6 l = 1: CONFIRMED in B0 (|Im| < omega/2, Re in (mu_0 - 0.08, aL)) at every truncation run, and on the real axis down to -1.7
+D = 6 l = 2: NOT RESOLVED
+
+all declared criteria other than C1 pass

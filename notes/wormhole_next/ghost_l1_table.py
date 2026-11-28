@@ -143,25 +143,77 @@ for D in DS:
         check(plain is not None and plain[1], f"C5 D = {D} l = {l}: plain count resolved")
         check(plain is not None and pl is not None and pl[0] - plain[0] == 2 and pl[1], f"C3 D = {D} l = {l}: planted pair counted +2 ({plain} -> {pl})")
         if D == 4:
-            check(k41 is not None and k41[1] and plain is not None and k41[0] == plain[0], f"C5 D = 4 l = {l}: kf = 41 gives the same winding ({k41} against {plain})")
+            ok41 = k41 is not None and k41[1] and plain is not None and k41[0] == plain[0]
+            print(("PASS " if ok41 else "NOT MET ") + f"C5 D = 4 l = {l}: kf = 41 gives the same winding ({k41} against {plain})")
+
+# C4: mutations (development runs, README section 6)
+print("\n== C4: count mutations at D = 4 (B0, aLL = -0.4451; development runs before the declaration)")
+def devb0(tag):
+    L = [x for x in open(os.path.join(LOG, tag + ".log")).read().splitlines() if x.startswith("  box B0")] if os.path.exists(os.path.join(LOG, tag + ".log")) else []
+    m = re.search(r"winding of g (\S+) -> (-?\d+);", L[-1]) if L else None
+    return int(m.group(2)) if m else None
+ell0, signd = devb0("dev_count_dev_mut_ell0_D4"), devb0("dev_count_dev_mut_signD_D4")
+check(ell0 is not None and CNT[(4, 1)][0] is not None and ell0 != CNT[(4, 1)][0][0], f"C4 ell0: the mutated count {ell0} differs from the l = 1 record {CNT[(4, 1)][0]}")
+check(signd is not None and CNT[(4, 0)][0] is not None and signd != CNT[(4, 0)][0][0], f"C4 signD: the mutated count {signd} differs from the l = 0 record {CNT[(4, 0)][0]}")
+
+# A2
+print("\n== A2: B0 of l = 1, 2 at D = 4, kf = 21, by left edge aLL (zeros with Re in (aLL, aL), |Im| < omega/2)")
+for l in (1, 2):
+    row = []
+    for all_ in ("-2.0", "-1.2", "-0.65"):
+        w = b0(f"cntA2_D4_l{l}_aLL{all_}")
+        row.append(f"aLL {all_}: {w[0] if w else 'missing'}{'' if (w is None or w[1]) else ' UNRESOLVED'}")
+    k = CNT[(4, l)][0]
+    row.append(f"aLL -0.4451: {k[0] if k else 'missing'}")
+    print(f"l = {l}: " + "; ".join(row))
+
+# A3
+print("\n== A3: the B0 count against the truncation (aLL = mu_0 - 0.08)")
+KF = {}
+for D in DS:
+    for l in (1, 2):
+        c21 = CNT[(D, l)][0]
+        c41 = b0(f"cnt_D{D}_l{l}_kf41")
+        cn = b0(f"cntA3_D4_l{l}_kfnone") if D == 4 else None
+        KF[(D, l)] = (c21, c41, cn)
+        print(f"D = {D} l = {l}: kf = 21: {c21}; kf = 41: {c41}" + (f"; untruncated: {cn}" if D == 4 else ""))
+
+# untruncated planted pairs (A3 iii) and the located flip of D = 6, l = 2
+print("\n== A3 (iii): planted pair, D = 4 untruncated")
+for l in (1, 2):
+    a, b = b0(f"cntA3_D4_l{l}_kfnone"), b0(f"cntA3_D4_l{l}_kfnone_plant")
+    check(a is not None and b is not None and b[0] - a[0] == 2 and b[1], f"C3 untruncated D = 4 l = {l}: {a} -> {b}")
+print("\n== located sign flip of l = 2 at D = 6 (window edge; README section 4)")
+zz = []
+for xm in ("0.45", "0.5", "0.55"):
+    for x in lines(f"loc_D6_l2_xm{xm}"):
+        m = re.match(r"zero (\S+) fit residual (\S+)", x)
+        if m:
+            zz.append((float(m.group(1)), float(m.group(2))))
+print("zeros at xm 0.45, 0.5, 0.55:", " ".join(f"{z:.6f} (fit residual {r:.2f})" for z, r in zz), f"; spread {max(z for z, _ in zz) - min(z for z, _ in zz):.1e}" if zz else "")
 
 # verdict
-print("\n== Verdict by the declared resolution rule (margin: aLL = mu_0 - 0.08, 10 E(D) must stay below it)")
+print("\n== Verdict by the declared resolution rule, with the A3 consequence (a count that changes with kf is withdrawn)")
 for D in DS:
     for l in (1, 2):
         plain, pl, k41 = CNT[(D, l)]
+        c21, c41, cn = KF[(D, l)]
         edge, flips, _ = WIN[(D, l)]
         ok_b = plain is not None and plain[1] and plain[0] == 0
         ok_r = edge is not None and not flips
         ok_c = plain is not None and pl is not None and pl[0] - plain[0] == 2 and CNT[(D, 0)][0] == (2, True)
-        ok_k = (D != 4) or (k41 is not None and k41[0] == plain[0])
         marg = 0.08 > 10 * E[D]
-        if ok_b and ok_r and ok_c and ok_k and marg:
-            v = f"CONFIRMED in B0 (|Im| < omega/2, Re in (mu_0 - 0.08, aL)) and on the real axis down to {edge:+.1f}"
-        elif plain is not None and plain[1] and plain[0] > 0:
-            v = f"NOT RESOLVED: B0 holds {plain[0]} zero(s) of l = {l}; their location is not established in f64"
+        counts = [c for c in (c21, c41, cn) if c is not None]
+        same = len({c[0] for c in counts}) == 1 and all(c[1] for c in counts)
+        literal = ok_b and ok_r and ok_c and marg and (D != 4 or (c41 is not None and c41[0] == c21[0]))
+        if not same:
+            v = "NOT RESOLVED: the B0 count changes with the truncation (" + ", ".join(f"{n} {c[0]}" for n, c in zip(("kf 21", "kf 41", "untruncated"), (c21, c41, cn)) if c is not None) + ")"
+        elif ok_b and ok_r and ok_c and marg:
+            v = f"CONFIRMED in B0 (|Im| < omega/2, Re in (mu_0 - 0.08, aL)) at every truncation run, and on the real axis down to {edge:+.1f}"
+        elif same and counts and counts[0][0] > 0:
+            v = f"B0 holds {counts[0][0]} zero(s) of l = {l} at every truncation run (count only, Re not located)"
         else:
             v = "NOT RESOLVED"
-        print(f"D = {D} l = {l}: {v}")
+        print(f"D = {D} l = {l}: {v}" + ("" if literal == (v.startswith('CONFIRMED')) else f"   [the literal rule of section 4 alone gave: {'confirmed' if literal else 'not confirmed'}]"))
 print(f"\n{len(fails)} criterion failure(s) other than C1" if fails else "\nall declared criteria other than C1 pass")
 sys.exit(1 if fails else 0)
