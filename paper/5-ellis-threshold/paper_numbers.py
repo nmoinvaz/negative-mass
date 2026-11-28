@@ -46,6 +46,7 @@ MUTATIONS = {
     "route5_Y2": ("route5", "0.235041      +5.28e-05", "0.235041      +6.28e-05"),
     "speed_S1r": ("speed", "(M - pred +1.05e-04, +1.78e-04, +1.14e-04)", "(M - pred +1.05e-04, +1.78e-04, +1.24e-04)"),
     "slope_S6": ("check", "ind40 0.461705", "ind40 0.461805"),
+    "g6_dr": ("g_d6", "r_th 1.2671 -> 1.5930, change +0.2572", "r_th 1.2671 -> 1.5930, change +0.2872"),
 }
 
 ap = argparse.ArgumentParser()
@@ -61,6 +62,7 @@ def read(*p):
 
 SRC = {
     "threshold": read(EV, "threshold_output.txt"),
+    "g_d6": read(EV, "g_d6_output.txt"),
     "check": read(EV, "threshold_check_output.txt"),
     "locus": read(EV, "throat_locus_output.txt"),
     "settled": read(EV, "settled_mass_output.txt"),
@@ -178,13 +180,10 @@ for D, fam, a, b, c, order, rich in find("threshold", r"PS D=(\d) (\w): p\*_h = 
     r = float(rich)
     rs = f"${sci(r, 1)}$" if abs(r) < 1e-5 else f"${sci(r, 4)}$"
     printed(f"{D} & {fam} & ${sci(float(a), 4)}$ & ${sci(float(b), 4)}$ & ${sci(float(c), 4)}$ & {order} & {rs} \\\\")
-g6 = find("threshold", r"PS D=6 G: two h only: p\*_h = ([-0-9.e]+), ([-0-9.e]+), ratio ([0-9.]+)")
-printed(f"6 & G & ${sci(float(g6[0]), 4)}$ & ${sci(float(g6[1]), 4)}$ & -- & -- & -- \\\\")
-printed(f"whose ratio is ${g6[2]}$")
-check(len(ps) == 8, f"eight three-h rows ({len(ps)})")
+check(len(ps) == 9, f"nine three-h rows ({len(ps)})")
 rmax = max(abs(ps[(D, f)][3]) for D in (4, 5, 6) for f in "SO")
 printed(f"zero to within ${sci(rmax, 1)}$", "largest |Richardson p*| of S and O")
-printed(f"$p_*={sci(ps[(4, 'G')][3], 4)}$ in $D=4$ and ${sci(ps[(5, 'G')][3], 4)}$ in $D=5$")
+printed(f"$p_*={sci(ps[(4, 'G')][3], 4)}$ in $D=4$, ${sci(ps[(5, 'G')][3], 4)}$ in $D=5$ and ${sci(ps[(6, 'G')][3], 4)}$ in $D=6$")
 oso = max(abs(ps[(D, "O")][i] / (2 * ps[(D, "S")][i]) - 1) for D in (4, 5, 6) for i in range(3))
 check(oso < 1e-3, f"p*_h(O) = 2 p*_h(S) to {oso:.1e} < 1e-3")
 printed("twice S's to a relative $10^{-3}$ at every $h$")
@@ -203,13 +202,12 @@ k4 = {int(D): (a, b, r) for D, a, b, r in find("check", r"D=(\d): ind40 ([0-9.]+
                                                      r"rel ([-+0-9.e]+)", "all")}
 k2 = {int(D): r2 for D, r2 in find("check", r"D=(\d): [0-9.]+, [0-9.]+ against 1/W [0-9.]+ \(rel [-+0-9.e]+, ([-+0-9.e]+);", "all")}
 FINE = {4: 0.005, 5: 0.00176777, 6: 0.00125}
-GFINE = {4: 0.005, 5: 0.00176777, 6: 0.0025}
 for D in (4, 5, 6):
     s, se, a, b, _ = SL[(D, "S", FINE[D])]
     printed(f"{D} & {Wi[D]:.6f} & S & ${s}\\pm{se}$ & $[{a}, {b}]$ & {k4[D][1]} & {k4[D][0]} \\\\")
     s, se, a, b, _ = SL[(D, "O", FINE[D])]
     printed(f" & & O & ${s}\\pm{se}$ & $[{a}, {b}]$ & & \\\\")
-    s, se, a, b, _ = SL[(D, "G", GFINE[D])]
+    s, se, a, b, _ = SL[(D, "G", FINE[D])]
     printed(f" & & G, line & ${s}\\pm{se}$ & $[{a}, {b}]$ & & \\\\")
     if D < 6:
         s, se, a, b, _ = LOC[(D, FINE[D])]
@@ -246,7 +244,7 @@ printed(f"to within a relative {bnd[0]}, {bnd[1]} and {bnd[2]} in $D=4$, $5$ and
 ra = {(int(D), f): r for D, f, r in find("threshold", r"RA\[D=(\d) (\w)\]: .*?rel diff ([0-9.e-]+)\)", "all")}
 printed(f"changes by ${sci_s(ra[(5, 'S')])}$ in $D=5$ and ${sci_s(ra[(6, 'S')])}$ in $D=6$")
 check(float(ra[(4, "S")]) < 1e-9, f"D = 4 two finest S slopes coincide (rel diff {ra[(4, 'S')]})")
-gp = [round(100 * float(SL[(D, "G", GFINE[D])][4])) for D in (4, 5, 6)]
+gp = [round(100 * float(SL[(D, "G", FINE[D])][4])) for D in (4, 5, 6)]
 printed(f"by ${gp[0]}\\%$, ${gp[1]}\\%$ and ${gp[2]}\\%$ in $D=4$, $5$, $6$", "G on the line")
 # [SH02] exponents and [ST17] Table I (alpha_GB = 0 rows), transcribed; the comparison is Paper III's
 printed("exponents $0.60$ (ghost pulses) and $0.61$ (normal pulses)")
@@ -293,6 +291,16 @@ printed(f"grows from ${d5[0]}a$ to ${d5[1]}a$ between $t=7a$ and $13a$")
 c3 = find("locus", r"CMP3\[D=5 G h=0\.00176777\].*?member - 1 in \[([-+0-9.]+), ([-+0-9.]+)\]")
 printed(f"to within ${100 * max(abs(float(c3[0])), abs(float(c3[1]))):.2f}\\%$ along the way")
 printed(f"The series slope, ${LOC[(5, 0.00176777)][0]}a$ at the finest $h$")
+fa6 = find("g_d6", r"FA\[D=6 G h=0\.00125\].*?\((\d+) of (\d+) points off")
+printed(f"{fa6[0]} of the {fa6[1]} points change fate", "#228 FA at D = 6")
+c36 = find("g_d6", r"CMP3\[D=6 G h=0\.00125\].*?member - 1 in \[([-+0-9.]+), ([-+0-9.]+)\]")
+printed(f"within ${100 * max(abs(float(c36[0])), abs(float(c36[1]))):.1f}\\%$ while the radius", "#228 CMP3")
+dr6 = find("g_d6", r"DR\[D=6 G h=0\.00125\].*?change ([-+0-9.]+)\)")
+printed(f"grows by ${round(100 * float(dr6[0]))}\\%$", "#228 DR")
+ph6 = SRC["g_d6"].split("PH D=6 h=0.00125")[1]
+dT6 = re.findall(r"dT\(collapse\)/dln ([0-9.]+)", re.search(r"eps 0\.1: e 3-5:.*", ph6).group(0))
+check(len(dT6) == 5, f"five departure windows at eps 0.1 ({len(dT6)})")
+printed(f"rises from\n${float(dT6[0]):.2f}$ to ${float(dT6[-1]):.2f}$ over", "#228 departure slopes")
 
 # ---------------------------------------------------------------------------------------------------------------------
 print("Sec. 3.4: the settled mass of S (settled_mass_output.txt, threshold_output.txt formation table)")

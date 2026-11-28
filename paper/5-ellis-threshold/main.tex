@@ -208,22 +208,21 @@ error bar are kept apart. The \emph{OLS SE} is the standard error of the primary
 windows times (joint, collapse side, expansion side); it measures the dependence on those choices. The \emph{resolution
 difference} is the change of the slope between the two finest $h$. The grid spacings are $h=0.02$, $0.01$, $0.005$ in
 $D=4$, $0.01/\sqrt2$, $0.005/\sqrt2$, $0.0025/\sqrt2$ in $D=5$, and $0.005$, $0.0025$, $0.00125$ in $D=6$, all in units
-of $a$; G in $D=6$ was run at the first two only.
+of $a$.
 
 \section{Results}\label{sec:results}
 
 \subsection{The threshold, and \texorpdfstring{$\pst\propto h^2$}{p*h ~ h2}}\label{sec:pstar}
 
 Table~\ref{tab:pstar} gives $\pst$ at the three grid spacings. For S and O, $\pst$ falls by a factor four per halving of
-$h$, and the second-order Richardson extrapolation is zero to within $8.1\times10^{-7}$. For G it converges at second
-order to $p_*=1.4855\times10^{-2}$ in $D=4$ and $1.0681\times10^{-2}$ in $D=5$. O's threshold is twice S's to a relative
+$h$, and the Richardson extrapolation is zero to within $8.1\times10^{-7}$. For G it converges at second
+order to $p_*=1.4855\times10^{-2}$ in $D=4$, $1.0681\times10^{-2}$ in $D=5$ and $1.0567\times10^{-2}$ in $D=6$. O's threshold is twice S's to a relative
 $10^{-3}$ at every $h$, as the decomposition of Sec.~\ref{sec:families} requires.
 
 \begin{table}[tbp]
 \centering
 \caption{The discrete threshold $\pst$ at the three grid spacings of Sec.~\ref{sec:events} (coarse to fine), the observed
-order of convergence from the three values, and the second-order Richardson extrapolation. G in $D=6$ has two spacings,
-whose ratio is $1.1416$.}
+order of convergence from the three values, and the Richardson extrapolation at that order.}
 \label{tab:pstar}
 \small
 \begin{tabular}{rllllll}
@@ -238,7 +237,7 @@ $D$ & family & $\pst(h_1)$ & $\pst(h_2)$ & $\pst(h_3)$ & order & Richardson $p_*
 5 & G & $1.1233\times10^{-2}$ & $1.0819\times10^{-2}$ & $1.0716\times10^{-2}$ & 2.001 & $1.0681\times10^{-2}$ \\
 6 & S & $1.1155\times10^{-3}$ & $2.7784\times10^{-4}$ & $6.9396\times10^{-5}$ & 2.007 & $3.5\times10^{-7}$ \\
 6 & O & $2.2329\times10^{-3}$ & $5.5579\times10^{-4}$ & $1.3880\times10^{-4}$ & 2.008 & $8.1\times10^{-7}$ \\
-6 & G & $1.2658\times10^{-2}$ & $1.1088\times10^{-2}$ & -- & -- & -- \\
+6 & G & $1.2658\times10^{-2}$ & $1.1088\times10^{-2}$ & $1.0697\times10^{-2}$ & 2.005 & $1.0567\times10^{-2}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -287,8 +286,7 @@ $1/W$ and one intercept per side, fixed by the mean offset of that side's points
 
 \begin{table}[tbp]
 \centering
-\caption{The lifetime slope $s$ of Eq.~\eqref{eq:fit}, in units of $a$, at the finest grid spacing (G in $D=6$:
-$h=0.0025$). First code: events on the grid, primary window $10^{-11}$ to $10^{-3}$, $s\pm$ OLS SE, and the fit spread.
+\caption{The lifetime slope $s$ of Eq.~\eqref{eq:fit}, in units of $a$, at the finest grid spacing. First code: events on the grid, primary window $10^{-11}$ to $10^{-3}$, $s\pm$ OLS SE, and the fit spread.
 Refit: the same points over $10^{-9}$ to $10^{-4}$. Second code: the reviewer's independent code, same window.
 G is read on the line $x^+=x^-$, and in the proper time $\tau$ of the throat's locus (Sec.~\ref{sec:locus}).}
 \label{tab:life}
@@ -310,7 +308,7 @@ $D$ & $1/(Wa)$ & family & first code, $s\pm$ SE & fit spread & refit & second co
 \addlinespace
 6 & 0.461924 & S & $0.459628\pm0.000868$ & $[0.455143, 0.462600]$ & 0.461770 & 0.461705 \\
  & & O & $0.460325\pm0.000791$ & $[0.452896, 0.465270]$ & & \\
- & & G, line & $0.994756\pm0.026714$ & $[0.798040, 1.200660]$ & & \\
+ & & G, line & $0.996251\pm0.027127$ & $[0.798695, 1.209563]$ & & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -330,7 +328,7 @@ $0.409$ and $0.327$ in $D=4$, $5$, $6$, are compared in Ref.~\cite{P3}.
 
 \subsection{The one-sided family on the throat's locus}\label{sec:locus}
 
-Read on the line $x^+=x^-$, as for S, family G gives slopes above $1/W$ by $6\%$, $38\%$ and $115\%$ in $D=4$, $5$, $6$,
+Read on the line $x^+=x^-$, as for S, family G gives slopes above $1/W$ by $6\%$, $38\%$ and $116\%$ in $D=4$, $5$, $6$,
 the same at each $h$ (Table~\ref{tab:life}). That line is not the throat for G. Define the \emph{locus} as the minimum of
 $r$ on each slice $t=$ const, with position $l(t)$, drift $v=\dd l/\dd t$ and proper time
 $\dd\tau=e^{-f/2}\sqrt{1-v^2}\,\dd t$; the lifetime is $\tau$ where $r$ on the locus reaches $a/2$ (collapse) or $2a$
@@ -612,7 +610,10 @@ for families through the static wormhole. Those families start on the critical s
 growth rate along its unstable direction in a nonlinear code, not of the approach of generic data.
 \item \emph{Generic data in $D=4$ approach an asymmetric member} and leave at its rate. Which member a given family selects
 is not predicted here. The member drifts during the stall, at a speed $20.6$ times larger in $D=5$ than in $D=4$,
-and in $D=5$ the lifetime is not one logarithm (\#255, \#267). G in $D=6$ was not read on the locus.
+and in $D=5$ the lifetime is not one logarithm (\#255, \#267). In $D=6$ the locus levels give no lifetime (\#228):
+14 of the 34 points change fate between the line's events and the locus's levels. The mode's growth rate still follows
+$r_{\rm th}(t)/W$ within $1.5\%$ while the radius grows by $26\%$, and the collapse-side slope per decade rises from
+$0.71$ to $0.91$ over $|p-p_*|=10^{-3}$ to $10^{-9}$, as $r_{\rm th}/W$ at the departure does.
 \item \emph{The threshold mass is finite and non-universal.} It is $0.2231a$ for S, the value of Ref.~\cite{GGS2009b},
 and $0.2355a$ for G at $\delta=10^{-8}$, still changing with $\delta$ at $10^{-12}$. It is not a function of the
 member's $(\gamma_1,r_{\rm th})$ at departure alone (\#267, \#283), and no limit as $\delta\to0$ is seen. The gap between the one-sided and the symmetric family grows with $D$:
