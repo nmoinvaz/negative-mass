@@ -73,6 +73,10 @@ def install_cap(h, memo):
         t0 = time.time()
         r = orig(n, B, h_, A, tl.tcap_smax(h_, cap))
         st["runs"] += 1
+        if r["fate"] == -1:
+            st["lo"] = A if st["lo"] is None else max(st["lo"], A)
+        elif r["fate"] == 1:
+            st["hi"] = A if st["hi"] is None else min(st["hi"], A)
         print(f"    X = {cap:.1f} for A = {A:.15e}: fate {r['fate']} T {r['T']} in {time.time() - t0:.0f} s", flush=True)
         return r
     td.fate_run = fate_run
@@ -253,6 +257,28 @@ def run_checks(c):
     check(f"NO6L[{tag}]", f"max |odd| over t in {C['odd_win']} is at most {C['odd_max']:g}: the pair's mean is the tuned member", odd <= C["odd_max"], f"max |odd| {odd:.2e}")
 
 
+def post_hoc(c):
+    """Post hoc, gates nothing: the pair of record's local rdot, r_th - 1 and |odd| every 2 in t up to the end of the series, the stored pair's rdot where it has one, and the largest difference
+    on the slices both pairs have (the longer triangle against the stored one)."""
+    if c["new"] is None:
+        return
+    S = td.pair_series(*c["new"])
+    So = td.pair_series(*c["old"]) if c["old"] is not None else None
+    print(f"  post hoc, B = {c['B']:g}: the pair's mean series ends at t = {S['t'][-1]:.2f} (stored pair: {So['t'][-1]:.2f}); T of the events {c['new'][0]['meta']['rec']['T40']:.2f} (-), {c['new'][1]['meta']['rec']['T40']:.2f} (+)")
+    print("       t    r_th - 1    rdot(new)   rdot(stored)    max|odd| to t")
+    for t in np.arange(8.0, S["t"][-1] - 0.5, 2.0):
+        k = int(np.argmin(np.abs(S["t"] - t)))
+        o = float(np.max(np.abs(S["odd"][:k + 1])))
+        rn = g_d6.rdot_at(S, t, C["vwin"])
+        ro = g_d6.rdot_at(So, t, C["vwin"]) if So is not None and t <= So["t"][-1] - 0.5 else float("nan")
+        print(f"    {t:5.1f}  {S['r'][k] - 1:10.6f}  {rn:10.6f}  {ro:12.6f}  {o:12.2e}")
+    if So is not None:
+        common = np.intersect1d(S["s"], So["s"])
+        i1, i2 = np.searchsorted(S["s"], common), np.searchsorted(So["s"], common)
+        print(f"  slices in common {len(common)}: max |dr| {np.max(np.abs(S['r'][i1] - So['r'][i2])):.2e}, max |dtau| {np.max(np.abs(S['tau'][i1] - So['tau'][i2])):.2e}, "
+              f"p* shift {c['new'][0]['meta']['pstar'] - c['pstar_old']:+.2e}")
+
+
 def hc_pairs(dev=False):
     """The pairs of the resolution check HC (README part 3): the centered pair and the offset pair at h = 0.0025, the pair at h = 0.00125, the pair of record, the bisection at h = 0.00125."""
     if dev:         # the development case: #228's B = 0.1 pairs at the two h stand for the three pairs, #325's bisection at B = 0.15 for the bisection
@@ -286,7 +312,6 @@ def run_hc(P, dev=False):
             rd[k] = [x + 2e-4 for x in rd[k]]
         if k == "c25" and lmut("hcd_off"):
             rd[k] = [x + 2e-5 for x in rd[k]]
-    miss = [k for k in ("c25", "off", "c125", "rec") if k not in ser]
     jb, no = [], []
     for k in ("c25", "c125"):
         if k in ser:
@@ -297,22 +322,33 @@ def run_hc(P, dev=False):
             jb.append(fates == (-1, 1) and all(t is not None and t < X for t in Ts))
             w = (ser[k]["t"] >= C["odd_win"][0]) & (ser[k]["t"] <= C["odd_win"][1])
             no.append(float(np.max(np.abs(ser[k]["odd"][w]))))
-            print(f"    h = {La['h']:g}: p_mid {La['meta']['pstar']:.15e}, fates {fates}, T = {Ts[0]:.2f}, {Ts[1]:.2f}, X = {X:.1f}, max |odd| {no[-1]:.2e}", flush=True)
-    if miss:
-        for cid in ("HCJOB", "HCNO", "HCDEL", "HCOFF", "HC"):
-            check(f"{cid}[{tag}]", "pairs of the resolution check", None, f"missing {miss}")
-        return
-    if lmut("fate_swap"):
-        jb = [False] * len(jb)
-    check(f"HCJOB[{tag}]", "the pairs at delta = 1e-8, both h: fates (-1, +1), events inside the triangle", all(jb), "")
-    check(f"HCNO[{tag}]", f"max |odd| over t in {C['odd_win']} at most {C['odd_max']:g}, both h", (max(no) * (1e4 if lmut("odd_scale") else 1.0)) <= C["odd_max"], f"{no[0]:.2e} (h = 0.0025), {no[1]:.2e} (h = 0.00125)")
+            tm = float(ser[k]["t"][w][int(np.argmax(np.abs(ser[k]["odd"][w])))])
+            print(f"    h = {La['h']:g}: p_mid {La['meta']['pstar']:.15e}, fates {fates}, T = {Ts[0]:.2f}, {Ts[1]:.2f}, X = {X:.1f}, max |odd| {no[-1]:.2e} at t = {tm:.2f}", flush=True)
+    if "c25" in ser and "c125" in ser:
+        if lmut("fate_swap"):
+            jb = [False] * len(jb)
+        check(f"HCJOB[{tag}]", "the pairs at delta = 1e-8, both h: fates (-1, +1), events inside the triangle", all(jb), "")
+        check(f"HCNO[{tag}]", f"max |odd| over t in {C['odd_win']} at most {C['odd_max']:g}, both h", (max(no) * (1e4 if lmut("odd_scale") else 1.0)) <= C["odd_max"], f"{no[0]:.2e} (h = 0.0025), {no[1]:.2e} (h = 0.00125)")
+    else:
+        for cid in ("HCJOB", "HCNO"):
+            check(f"{cid}[{tag}]", "pairs of the resolution check", None, "the pair at h = 0.00125 is missing" + (f"; so far at h = 0.0025: fates ok {jb}, max |odd| {no}" if jb else ""))
 
     def cmp(a, b, bar, cid, text):
+        if a not in ser or b not in ser:
+            check(f"{cid}[{tag}]", text, None, "pair missing")
+            return
         d = [x - y for x, y in zip(rd[a], rd[b])]
         check(f"{cid}[{tag}]", f"{text} to {bar:g}", all(np.isfinite(x) and abs(x) <= bar for x in d), "; ".join(f"t={t:g}: {rd[a][i]:.6f} vs {rd[b][i]:.6f} ({d[i]:+.1e})" for i, t in enumerate(C["ts"])))
     cmp("c25", "rec", HC["del_tol"], "HCDEL", "rdot of the pair at p* -/+ 1e-8 equals the pair of record's (1e-10), h = 0.0025,")
     cmp("off", "c25", HC["del_tol"], "HCOFF", "rdot of the pair at p* + 1e-9 -/+ 1e-8 equals the centered pair's, h = 0.0025,")
     cmp("c125", "c25", HC["hc_tol"], "HC", "rdot at h = 0.00125 equals h = 0.0025 (both -/+ 1e-8)")
+    if "c125" in ser and "c25" in ser and not dev:      # post hoc, gates nothing: the exponent of rdot between B = 0.1 and 0.15 at each h (#228's pairs at B = 0.1), and the HC differences' share of it
+        ex = {}
+        for h, k in ((0.0025, "c25"), (0.00125, "c125")):
+            S01 = td.pair_series(*td.load_pair(lambda sd: os.path.join(RAW228, "runs", "stall_drift", td.stall_name(6, 0.1, h, C["delta"], sd))))
+            ex[h] = [math.log(rd[k][i] / g_d6.rdot_at(S01, t, C["vwin"])) / math.log(HC["B"] / 0.1) for i, t in enumerate(C["ts"])]
+            print(f"    post hoc: exponent of rdot between B = 0.1 and 0.15 at h = {h:g}, t = 8, 10, 12: " + ", ".join(f"{x:.4f}" for x in ex[h]), flush=True)
+        print("    post hoc: resolution part (h = 0.00125 minus 0.0025): " + ", ".join(f"{a - b:+.4f}" for a, b in zip(ex[0.00125], ex[0.0025])), flush=True)
 
 
 def cmd_analyze(a, mut=None):
@@ -323,7 +359,10 @@ def cmd_analyze(a, mut=None):
     dev = "dev" in a
     for B in ((0.1,) if dev else C["Bs"]):
         print(f"\n---- B = {B:g}{' (development case: #228 pair at B = 0.1, #325 bisection at B = 0.15)' if dev else ''} ----", flush=True)
-        run_checks(load_case(B, dev))
+        c = load_case(B, dev)
+        run_checks(c)
+        if not dev:
+            post_hoc(c)
     print(f"\n---- the resolution check HC at B = {HC['B']:g}{' (development case: #228 pairs at B = 0.1)' if dev else ''} ----", flush=True)
     run_hc(hc_pairs(dev), dev)
     bad = [c for c, v in results if v is False]
