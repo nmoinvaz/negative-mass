@@ -27,7 +27,8 @@ not counted, as in #159.
 | the regime F ~ ln ln η | an exact solution of the ν⁰ part A₀ = p²(p² − q)(p² + q) = 0, q = −p² (p = 1/(ln η + t₀)); unbounded, so outside #159's family and outside its assumption H (F − F_∞ → 0) | exact solution by hand; the approach of regular solutions to it **numerical evidence** |
 
 Not covered (§5): the parts of (F_∞, C) space off the grid, solutions that are only C² or C¹ near the singular curves, and any
-approach to η = 0 that is not a leading power. Closure on a global solution is moot: there is none to close.
+approach to η = 0 that is not a leading power (since #185: flat, oscillating or non-monomial approaches, H_EL). Closure on a global
+solution is moot: there is none to close. Closure on η > η₀ fails for every solution with a limit (#172).
 
 ## 1. The equation and how it is integrated
 
@@ -69,6 +70,19 @@ even does not follow from uniqueness, and the coordinator's hint that it does wa
 **Hypothesis H₀.** F − f has a leading term cη^p (real c ≠ 0, p > 0) whose derivatives are the termwise ones. A logarithmic
 factor or an oscillating term is not covered.
 
+**Update from #185** ([conical_eta0.md](conical_eta0.md)). H₀ is replaced by H_EL: F − f (or F, or P = ηF′) has a leading behaviour
+c e^{pt}Tʳ (t = ln η, T = −t) or an algebraic or logarithmic one. H_EL admits logarithms and the slower classes, and still excludes flat,
+oscillating and non-monomial approaches. The rows above become:
+
+| local form at η = 0 | result | status |
+|---|---|---|
+| F′(0) ≠ 0, F(0) ∉ {0, ±1}, F ∈ C¹ | F″(0) = −F′(0)²/F(0); the analytic two-parameter family is the only C¹ solution | **proved** (#185) |
+| F − f = ce^{pt}Tʳ, f ∉ {0, ±1} | p = 1 only (any r); no p > 1 | **conditional** on H_EL, not on H₀ |
+| F − f ~ 2(1 − f²)/(f \|ln η\|), f ∉ {0, ±1} | local solutions with F′ ~ 1/(η ln²η); not C¹ | balance **checked symbolically**, orbits **numerical evidence** |
+| F(0) = 0 | p = ½ (F ~ √η) or F ~ ±(3/2)T^{−1/2}; no other | **conditional** on H_EL |
+| F(0) = ±1 | p = 1, or p = 2 with c = ±2/5; no algebraic class | **conditional** on H_EL |
+| F′ = p₀/η, p₀ ≠ 0 | not a local solution of N₀ = 0; the 15 inward walks that read it are branch II transients that end at a fold | **checked symbolically**; flows **numerical evidence** |
+
 So a global solution must cross η = 0 with F′(0) ≠ 0, or be one of the constants, or be the special solution through F(0) = ±1. The
 special solution has no limit (§4). A crossing with F′(0) ≠ 0 is not even unless F′ changes sign, so the two ends have
 different F_∞ unless a coincidence holds; the forward scan (§4) found no solution with a limit on either side.
@@ -79,7 +93,9 @@ inward flows follow is the escaping root: at 3 grid points ((1.5, 3000), (2, 300
 (fitted exponent of F″: γ = 0.99, 0.96, 0.96), F and F′ finite, and \|F² − η² − 1\| < 1e-8 there. At seven other points the first pass
 (stop at R ≤ 1e-6) also reported such an end, and the refined pass (R ≤ 1e-8) walked through it: the nearest singularity of the
 Taylor series was a complex pair closer than 1e-6 to the real axis, and the solution crosses κ = 0 analytically. That is why the pass
-of record is the refined one (README A1). A solution that is only C¹ or C² at the log points could continue, and is not covered.
+of record is the refined one (README A1). A solution that is only C¹ or C² at the log points could continue, and is not covered. *Update from #185:* at the three points
+((1.5, 3000), (2, 3000), (−2, −3000)) the solution does not end. It crosses κ = 0 at η* + 3.6e-9 and η* + 9.8e-9 with F″ finite, and the
+walk of record stopped on a complex pair of the Taylor series within 1e-8 of the real axis (numerical evidence).
 
 ## 3. The scan of (F_∞, C)
 
@@ -94,7 +110,7 @@ enclosure**), to a bar of at most 1.9e-12 at every singular point of record. The
 | `F->0` | 166 | F → 0 and F′ → ∞ at η*, F ~ c(η − η*)^α. The leading balance of N at small F is −η²(η² + 1)F″²[(η² + 2)F′² + 2FF″] = 0, which gives α(η*² + 4) = 2. Measured against 2/(η*² + 4): (1, 0): η* = 1.28193326312, 0.35417 against 0.35440; (4, 0): 3.03548392532, 0.15134 against 0.15135; (1, 100): 0.0118195947859, 0.50056 against 0.49998; worst over the 166 points 1.2e-3. η* is smooth in C and falls to 5e-5 at C ≈ 1000 for F_∞ = 1 |
 | `a3->0` | 3 | the escaping root at F² = η² + 1, F″ ~ ln\|Δ\| (§2) |
 | `other` | 3 | η* = 1.2e-6 (0.75, 300), 3.6e-6 (±1, ±3000): F″ has a simple pole, γ ≈ 0, with F = 0.13 to 0.25, F′ ≈ 1e5: the end of the F′ ≈ p₀/η flows just above the floor |
-| FLOOR, `log` | 15 | the walk reached η = 10⁻⁶ with F′ ≈ p₀/η; p₀ = 9e-5 (0.25, 3000) … 6e-2 (0.5, 100) at 10⁻⁶ |
+| FLOOR, `log` | 15 | the walk reached η = 10⁻⁶ with F′ ≈ p₀/η; p₀ = 9e-5 (0.25, 3000) … 6e-2 (0.5, 100) at 10⁻⁶; continued below the floor along branch II they end at a fold at η from 7.6e-8 to 1e-130 (#185) |
 
 No point is THROUGH, so there is no GLOBAL point and nothing for the shooting solve to refine. The bisections between adjacent
 grid values of different class end at η* ≈ 2e-5 to 5e-5 on both sides (a label boundary of the kinds, with η* continuous in C), or
@@ -129,12 +145,12 @@ F(0) = 1 is in this regime (F = 3.0222 and p = 0.1657 at η = 200, started from 
   - *Added by the coordinator:* #191's singularity locator (under review), run on 6 of the κ-curve records, reads 2 as
     complex pairs and 2 with exponent ½ in F. So not every κ-curve end is yet shown to be a log end (F″ ~ ln|Δη|).
     The 126 are classified in the follow-up to #183.
-- Solutions that are only C¹ or C² at the log points of the curve κ = 0 (F″ ~ ln|Δ|), and those that cross it on the finite branches.
-- Solutions whose approach to η = 0 is not a leading power (H₀), and oscillating approaches at ±∞ (H of #159).
+- The continuation below the crossing of κ = 0, past the discriminant of the cubic (#185 §5), and the crossings on the finite branches.
+- Flat, oscillating or non-monomial approaches to η = 0 (H_EL of #185), and oscillating approaches at ±∞ (H of #159).
 - The forward grid is 100 points. *Update from #184:* the log-log regime is expanded and, for solutions in D, shown to
   have no limit ([`conical_loglog.md`](conical_loglog.md) §3, **proved**); the 15 forward-grid members enter D by
   η = 1.3·10⁴. Not covered: solutions that are not in the forward grid and never enter D.
-- Everything is numerical evidence; the exclusions at η = 0 are conditional on H₀.
+- Everything is numerical evidence; the exclusions at η = 0 are conditional on H_EL (#185), which replaced H₀.
 
 ## 6. Planted truth, checks and controls
 

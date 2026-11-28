@@ -141,6 +141,20 @@ points" by "the continuation below the crossing past the discriminant of the cub
 The warp README: this checkout has no `notes/warp/README.md`; the line for the notes list, wherever it is kept: "conical_eta0.md: the conical ODE at η = 0 without a leading-power hypothesis (the classes, the 15 floor flows) and the
 crossing of F² = η² + 1 at #167's three a3->0 points (#185)."
 
+## Coordinator's review (2026-11-28)
+
+- **Scope.** The branch writes `conical_eta0.py`, `.md` and `_output.txt`, the files the issue names.
+- **Rerun on the Mac** (raw `I185-mac-review`): with the crate built in the review tree, 9 of 9 checks and 8 of 8 controls, each
+  firing its targets only, with the record's verdict lines. Two earlier attempts failed on my side (crate not built; a log folder that
+  did not exist).
+- **Independent check** (`ind185.py`, own sympy, shares only N). The reduction η⁴N = N₀ + η²N₂ + η⁴N₄ with N₀ = −2AB, no odd powers.
+  N(η = 0) = 2F′²(F² − 1)(FF″ + F′²), so row 1's F″(0) = −g²/f. The new class's balance: B's T⁻⁶ coefficient is 2c²(cf + 2f² − 2),
+  zero at c = 2(1 − f²)/f, where N₀ = O(T⁻⁹). F′ ~ p₀/η gives A, B growing with F, so it is not a local solution. Mutations `c33`,
+  `cfac` and `p0` fire; amendment A1 tightened my own K3, whose first order test could not fail.
+- **Applied.** `conical_global.md`: §2 gains the #185 table and H_EL, the κ-curve paragraph and the FLOOR row are updated, and §5's
+  bullets name H_EL and the continuation past the discriminant.
+- **Follow-ups.** Task 1 is added to #203 and task 3 to #204, which already ask for those walks. Tasks 2 and 4 are #345 and #346.
+
 ## 7. Checks, controls, what is assumed
 
 Nine checks pass in the run of record (`python3 notes/warp/conical_eta0.py` from the repository root with the project's Python (sympy, mpmath, numpy, scipy), after `cargo build --release` in `notes/warp/conical_global`; 43 s, then the eight controls, 119 s, exit 0; the first run, before one printed quantity was added, passed the same). Each control
