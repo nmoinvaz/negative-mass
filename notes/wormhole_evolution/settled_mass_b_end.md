@@ -1,0 +1,66 @@
+# The end of family G's stall in B, and the settled mass up to it (#286)
+
+Issue [#286](https://github.com/nmoinvaz/negative-mass/issues/286). D = 4, family G. It extends [`settled_mass_b.md`](settled_mass_b.md)
+(#266) in two directions. The runs were made on the Windows laptop (surface-laptop-4), and the scripts and analysis are the
+coordinator's. Status words as in AGENTS.md: every number is **numerical evidence**.
+
+- **Scripts.**
+  - [`settled_mass_b_stall_jobs.py`](settled_mass_b_stall_jobs.py): #266's `stallscan`, one (h, B) per group.
+  - [`settled_mass_b_x40.py`](settled_mass_b_x40.py) and [`settled_mass_b_x40_jobs.py`](settled_mass_b_x40_jobs.py): #266's
+    driver with X = 40 and dxp = 18.
+  - [`settled_mass_b_x40_analysis.py`](settled_mass_b_x40_analysis.py): output
+    [`settled_mass_b_x40_analysis_output.txt`](settled_mass_b_x40_analysis_output.txt), exit 0.
+  - The stall-scan tables: [`settled_mass_b_end_gains.txt`](settled_mass_b_end_gains.txt), stages 1 and 2, written by the raw
+    folder's `gains_table.py`.
+- **Raw.** negative-mass-raw `I286-win`: the README with the method, the criteria and the stages, each written before its runs;
+  `runs/`; `coordinator_dry/`.
+
+## Answer
+
+**The stall ends between B = 0.156 and 0.157 at the two finest h (0.005 and 0.0025), and #266's relation holds up to it.**
+- **Part 2.** The lifetime gain T(∓1e-8) − T(∓1e-6) is 4.4 to 5.8 (a stall) or 0.00 to 0.25 (prompt), with nothing between.
+  The last stall and first prompt B on a 0.001 grid:
+
+  | h | last stall | first prompt |
+  |---|---|---|
+  | 0.02 | 0.159 | 0.160 |
+  | 0.01 | 0.160 | 0.161 |
+  | 0.005 | 0.156 | 0.157 |
+  | 0.0025 | 0.156 | 0.157 |
+
+  The bracket is not monotone in h: it moves up by 0.001 from h = 0.02 to 0.01, then down by 0.004, and the two finest agree.
+  Nothing is extrapolated to h → 0.
+- **Part 1.** With X = 40 and dxp = 18, B = 0.15 and 0.155 bisect to hi − lo ≤ 5.7e-15, and the chain reaches its limit.
+  #266's relation M/r_th − M₀ = aγ₁ + bγ₁², refitted at each h on its four B, predicts them within the bar of 6e-5:
+
+  | h | a, b | B = 0.15 (γ₁ = 0.1067) | B = 0.155 (γ₁ = 0.1132) |
+  |---|---|---|---|
+  | 0.01 | 0.20291, 0.85021 | −2.12e-5 | −3.99e-5 |
+  | 0.005 | 0.20270, 0.85339 | −9.60e-6 | −1.97e-5 |
+
+  The fit ended at γ₁ = 0.075 (B = 0.125), so this extrapolates by a factor of 1.5. The error is negative (the relation
+  predicts low), it grows with B, and it is smaller at the finer h.
+
+## Checks
+
+| check | result |
+|---|---|
+| part 2 control: classification at the six B #266 also ran | equal at all six (five bit for bit; h = 0.005, B = 0.155 has equal T and gains, and p*ₕ one bisection step from #266's row) |
+| part 2: every bisection hi − lo ≤ 1e-12 | 26 of 27; h = 0.01, B = 0.160 stops "static through X" at 2.3e-12, bit for bit #266's stored row, and is a stall either way |
+| part 1 RUNS | five groups: hi − lo ≤ 5.7e-15, no stop, every chain at its limit |
+| part 1 CTRL: the laptop's B = 0.1, h = 0.01 against #266's | plateau +2.2e-6, r_th −2.3e-9, γ₁ +3.6e-10 (bars 2e-5, 1e-5, 1e-6) |
+| part 1, the wrapper at a stalling B (Mac) | X = 40 and dxp = 18 reproduce #266's B = 0.1, h = 0.01 bisection, chain and member bit for bit |
+| PLANT, REL | pass; the mutations ctrl_h, b11 and runs_tol each fail their own check (dry folder of #266's runs) |
+
+## What this does not show
+
+- The relation is a one-parameter family in B (#266). B = 0.15 and 0.155 test its extrapolation along that curve, not its
+  dependence on γ₁ and r_th separately.
+- Above the end the threshold is prompt: a horizon forms at T ≈ 5.4 on the collapse side. #266 noted that this is a different
+  kind of threshold, and it is not studied here.
+
+## Proposed text (coordinator)
+
+`settled_mass_b.md`, "Where the stall ends": add "Bracketed to 0.001 at four h in #286 (`settled_mass_b_end.md`): (0.159, 0.160),
+(0.160, 0.161), (0.156, 0.157), (0.156, 0.157) at h = 0.02, 0.01, 0.005, 0.0025. B = 0.15 and 0.155, run to the chain's limit with
+X = 40, are predicted by the relation within 4.0e-5."
