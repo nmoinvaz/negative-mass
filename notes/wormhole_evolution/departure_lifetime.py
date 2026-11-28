@@ -61,10 +61,20 @@ CRIT = dict(
     d4=dict(ref=0.8495, bar=0.005, e=(3.0, 11.0)),
     ctl_digits=dict(t=2, tau=2, r=3),
     plr=dict(W=W_EXACT[4], rdot=(0.09, 0.0), r0=1.2, eta=(-3e-4, 0.3), nl=7.0, bar=5e-3),
-    plx=dict(vs=(0.1, 0.5), h=0.02, bar=5e-3, tol=1e-13, tcap=24.0, tcap_bis=44.0),
+    plx=dict(vs=(0.1, 0.5), hs=(0.02, 0.01), bar=5e-3, tol=1e-13, tcap=24.0, tcap_bis=44.0),
 )
 
-MUTATIONS = {}      # name: the checks whose verdict changes against the unmutated analysis, computed in the development record (RAW/dev/mut) before they were declared
+MUTATIONS = {   # name: the checks whose verdict changes against the unmutated analysis of the development record (two coarsest h per D; RAW/dev/mut/mutate_dev1.log), computed before they were declared
+    "tau_t": ["CTL", "D4", "IDN", "MAIN4", "MAIN5", "MAINa4", "MAINa5", "PLX", "RA6"],      # tau read as t (the observer is the grid's time, not the locus's proper time)
+    "eps_abs": ["IDN", "PLR", "RA6"],                                                       # eps in units of a instead of r_th(tau)
+    "rw_const": ["MAIN5", "MAINa5"],                                                        # r_th = 1 in the reference r_th/W
+    "delta_label": ["CTL", "D4", "LBL", "RA6"],                                             # every pair's delta labelled 10 times too large
+    "gate_off": ["PLX", "XPAIR4", "XPAIR5", "XPAIR6"],                                      # the linear gate |odd|/r_th <= 0.04 removed
+    "cal_off": ["EPSn5", "EPSn6", "EPSr5", "IDN", "MAINa5", "PLR", "RA5", "XPAIR5", "XPAIR6"],      # the splice without the calibration constant c
+    "w_scale": ["MAIN5", "MAINa5", "PLR", "PLX"],                                           # W of #195 scaled by 1.01
+    "ra_scale": ["RA4", "RA5"],                                                             # the finer h's slopes scaled by 1.01 (RA6 already fails in the dev record)
+    "pstar_off": ["PST"],                                                                   # p*_h shifted by 3e-9 in the check of the pairs' centre
+}
 
 results = []
 
@@ -413,7 +423,7 @@ def cmd_pair(a):
 def cmd_planted(a):
     """PLX: family S in the pair-rescaled coordinates of #225 (the static throat drifts with v), p*_h by bisection of the locus's fate to tol, then the pair at delta_A. D = 4."""
     c = CRIT["plx"]
-    v, h, out = float(a["v"]), float(a.get("h", c["h"])), a["out"]
+    v, h, out = float(a["v"]), float(a["h"]), a["out"]
     n, lam = 2, tl.lam_of_v(v)
     smax_b, smax = tl.tcap_smax(h, c["tcap_bis"]), tl.tcap_smax(h, c["tcap"])
     os.makedirs(out, exist_ok=True)
@@ -465,12 +475,45 @@ def report_record(R):
     D, W, C = R["D"], R["W"], R["C"]
     PA, PB, PX = R["PA"], R["PB"], R["PX"]
     print(f"  D = {D}, h = {R['h']:g}: pairs at {PA['delta']:g} (ends t = {PA['t'][-1]:.2f}), {PB['delta']:g} (ends t = {PB['t'][-1]:.2f})" + (f", {PX['delta']:g} (stored, ends t = {PX['t'][-1]:.2f})" if PX else "") + f"; r_th(tau) = {PB['r'][np.searchsorted(PB['t'], 8.0)]:.4f} at t = 8")
+    for k, P in (("A", PA), ("B", PB), ("X", PX)):
+        if P is not None:
+            rho = np.abs(P["odd"]) / P["r"]
+            print(f"     linear window of the pair at {P['delta']:g} ({k}): |odd|/r_th reaches 0.01 at t = {P['t'][np.argmax(rho > 0.01)]:.2f}, 0.04 at t = {P['t'][np.argmax(rho > 0.04)]:.2f} (tau {P['tau'][np.argmax(rho > 0.04)]:.2f}), "
+                  f"1e-5 at t = {P['t'][np.argmax(rho > 1e-5)]:.2f}")
     print(f"     splice: u_A/u_B = {C['c']:.5f} (spread {C['spread']:.1e} over {C['n_cal']} slices, t = {C['t_cal'][0]:.2f} to {C['t_cal'][1]:.2f}), spliced at t = {C['t_x']:.2f}")
     for eps in CRIT["eps"]:
         for rel in (True, False):
             ws = R["ws"][(eps, rel)]
             print(f"     eps {eps:g} {'REL (eps r_th)' if rel else 'ABS (eps)    '}: " + "; ".join(
                 f"e {x['a']:g}-{x['b']:g} {x['slope']:.4f} ({x['rel']:+.4f})" if x["ok"] else f"e {x['a']:g}-{x['b']:g} n/a" for x in ws))
+    for rel in (True, False):
+        pw = pred_windows(R, rel)
+        print(f"     eps {CRIT['eps_ref']:g} {'REL' if rel else 'ABS'} against the model " + ("r_th/(W - rdot)" if rel else "r_th/W (mean of the grid)") + ": " + ", ".join("n/a" if x is None else f"{x:+.4f}" for x in pw))
+    print("     rdot at the departures (eps 0.1, REL) e = 3, 5, 7, 9, 11: " + ", ".join("n/a" if R["rd"][(CRIT["eps_ref"], True)][e] is None else
+          f"{rdot_at(R['C'], R['rd'][(CRIT['eps_ref'], True)][e]['tau']):.4f}" for e in (3.0, 5.0, 7.0, 9.0, 11.0)))
+
+
+def rdot_at(C, tau0, win=0.25):
+    """dr_th/dtau of the tuned throat at tau0: a linear fit of the pair's mean radius over +- win in tau."""
+    m = np.abs(C["tau"] - tau0) <= win
+    return float(np.polyfit(C["tau"][m], C["r"][m], 1)[0])
+
+
+def pred_windows(R, rel=True):
+    """Reported, not gated: the windows' slope against the model r_th/(W - rdot) (REL; r_th/W for ABS), averaged over the window like the reference: what 1/lambda = r_th/W and the identity
+    slope = 1/(lambda - rdot/r_th) give together."""
+    out = []
+    for x in R["ws"][(CRIT["eps_ref"], rel)]:
+        if not x["ok"]:
+            out.append(None)
+            continue
+        es = egrid(x["a"], x["b"])
+        rd = R["rd"][(CRIT["eps_ref"], rel)]
+        v = np.array([rd[e]["r"] / (R["W"] - (rdot_at(R["C"], rd[e]["tau"]) if rel else 0.0)) for e in es])
+        wt = np.ones(len(es))
+        wt[0] = wt[-1] = 0.5
+        out.append(float(x["slope"] / (np.sum(wt * v) / np.sum(wt)) - 1))
+    return out
 
 
 def nl_coefficient(R):
@@ -642,20 +685,22 @@ def chk_EPS(S):
 
 def chk_PLX(plx):
     """PLX: #225's planted drifting throat (family S, the static throat drifting at v in the grid; D = 4) through the same reader: its e-fold 1/W is recovered in tau in every window the
-    pair at 1e-9 reads, for v = 0.1 and 0.5 (the same readings in t are off by the drift)."""
+    pair at 1e-9 reads, for v = 0.1 and 0.5 at two h (the same readings in t are off by the drift)."""
     c = CRIT["plx"]
     W = Wm(4)
-    ok, rows = True, []
-    for v in c["vs"]:
-        P = make_pair([os.path.join(plx, f"plx_h{c['h']:g}_v{v:g}_side{sd}.npz") for sd in (-1, 1)], CRIT["delta_A"])
-        rd = depart(single(P), ES, CRIT["eps_ref"], rel=True)
-        ws = [x for x in windows(rd, W) if x["ok"]]
-        wt = [x for x in windows(rd, W, key="t") if x["ok"]]
-        dev = max(abs(x["slope"] * W - 1) for x in ws) if ws else float("nan")
-        ok &= len(ws) >= 3 and dev <= c["bar"]
-        rows.append(f"v = {v:g}: {len(ws)} windows, tau slope x W - 1 in [{min(x['slope'] * W - 1 for x in ws):+.4f}, {max(x['slope'] * W - 1 for x in ws):+.4f}] (read in t: "
-                    f"{min(x['slope'] * W - 1 for x in wt):+.3f} to {max(x['slope'] * W - 1 for x in wt):+.3f})")
-    check("PLX", f"planted drifting throat of #225 (family S, v = {c['vs']}, D = 4, h = {c['h']:g}): the e-fold 1/W is recovered in tau in every window to {c['bar']:g}", ok, "; ".join(rows))
+    hs = [h for h in c["hs"] if os.path.exists(os.path.join(plx, f"plx_h{h:g}_v{c['vs'][0]:g}_side-1.npz"))]
+    ok, rows = len(hs) >= 1, []
+    for h in hs:
+        for v in c["vs"]:
+            P = make_pair([os.path.join(plx, f"plx_h{h:g}_v{v:g}_side{sd}.npz") for sd in (-1, 1)], CRIT["delta_A"])
+            rd = depart(single(P), ES, CRIT["eps_ref"], rel=True)
+            ws = [x for x in windows(rd, W) if x["ok"]]
+            wt = [x for x in windows(rd, W, key="t") if x["ok"]]
+            dev = max(abs(x["slope"] * W - 1) for x in ws) if ws else float("nan")
+            ok &= len(ws) >= 3 and dev <= c["bar"]
+            rows.append(f"h = {h:g}, v = {v:g}: {len(ws)} windows, tau slope x W - 1 in [{min(x['slope'] * W - 1 for x in ws):+.4f}, {max(x['slope'] * W - 1 for x in ws):+.4f}] "
+                        f"(read in t: {min(x['slope'] * W - 1 for x in wt):+.3f} to {max(x['slope'] * W - 1 for x in wt):+.3f})")
+    check("PLX", f"planted drifting throat of #225 (family S, v = {c['vs']}, D = 4, h in {hs}): the e-fold 1/W is recovered in tau in every window to {c['bar']:g}", ok, "; ".join(rows))
 
 
 def analyze(pairs, plx, hks, mutation=None):
@@ -697,7 +742,7 @@ def run_quiet(pairs, plx, hks, mutation):
 
 
 def cmd_mutate(a):
-    """The verdict changes of each mutation against the unmutated analysis of the same record; with --declare the declared effects are compared (exit 1 on a difference)."""
+    """The verdict changes of each mutation against the unmutated analysis of the same record, compared with the sets declared from the development record (exit 1 on a difference in --dev)."""
     raw = os.path.expanduser(a.get("raw", RAW))
     dev = "dev" in a
     pairs, plx, hks = os.path.join(raw, "dev/pairs" if dev else "runs/pairs"), os.path.join(raw, "dev/plx" if dev else "runs/plx"), HKS_DEV if dev else HKS_REC
@@ -709,8 +754,8 @@ def cmd_mutate(a):
         cur, err = run_quiet(pairs, plx, hks, m)
         flips = sorted(c for c in base if cur.get(c) != base[c])
         decl = MUTATIONS.get(m)
-        tag = "" if decl is None else (" = declared" if sorted(decl) == flips else f" != declared {sorted(decl)}")
-        bad += decl is not None and sorted(decl) != flips
+        tag = "" if decl is None else (" = the dev record's declared set" if sorted(decl) == flips else f" != the dev record's declared set {sorted(decl)}")
+        bad += dev and decl is not None and sorted(decl) != flips
         print(f"{m}: fires {flips}" + (f" (analysis raised {err})" if err else "") + tag, flush=True)
     return bad == 0
 
