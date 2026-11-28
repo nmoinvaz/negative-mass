@@ -1,0 +1,20 @@
+leverage of each held-out member in the design of each predictor's own fit set (members that are in the set are in-sample: the hat-matrix diagonal)
+member       V3 (14, eps 1e-2)    ALL24 (24, eps 1e-3)    ALL23 (23, eps 1e-3)      P15 (15, eps 1e-3)
+N1                       0.070                   0.033                   0.034                   0.070
+N2                       0.189                   0.077                   0.084                   0.189
+N3                       0.328                   0.176                   0.179                   0.328
+X1                       0.294                   0.064                   0.064                   0.272
+X2                       2.201                   0.317                   0.321                   1.975
+X3                       3.502                   0.463                   0.490                   3.058
+Y1                       0.099                   0.037                   0.038                   0.103
+Y2                       0.498                   0.107                   0.108                   0.521
+Y3                       0.777                   0.170                   0.171                   0.771
+Z1                       0.110                   0.038                   0.038                   0.109
+Z2                       0.530                   0.107                   0.108                   0.517
+Z3                       0.760                   0.172                   0.173                   0.712
+
+Z against Y at the same target (V3's coordinates: gamma_1, rdot_th' at eps = 1e-2; REF's rdot_th at eps = 1e-3; r_th at eps = 1e-3)
+pair    d gamma_1/gamma_1   d rdot_th' (1e-2)   d rdot_th (1e-3)   d r_th (1e-3)
+Z1-Y1  +0.0025            -3.109e-05         -2.773e-05        -0.0032
+Z2-Y2  +0.0004            -3.207e-05         +5.602e-06        -0.0106
+Z3-Y3  +0.0089            +7.913e-05         +1.481e-04        -0.0141

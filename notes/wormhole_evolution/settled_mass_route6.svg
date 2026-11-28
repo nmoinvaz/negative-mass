@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="692" viewBox="0 0 760 692" font-family="system-ui, sans-serif">
+<style>@media (prefers-color-scheme: dark){[fill="#fcfcfb"]{fill:#201f1d}[stroke="#fcfcfb"]{stroke:#201f1d}[fill="#0b0b0b"]{fill:#e8e6e3}[stroke="#0b0b0b"]{stroke:#e8e6e3}[fill="#52514e"]{fill:#a8a49d}[stroke="#52514e"]{stroke:#a8a49d}[fill="#e7e6e2"]{fill:#343230}[stroke="#e7e6e2"]{stroke:#343230}[fill="#c98500"]{fill:#d69a2d}[stroke="#c98500"]{stroke:#d69a2d}[fill="#eb6834"]{fill:#dd5c26}[stroke="#eb6834"]{stroke:#dd5c26}[fill="#eda100"]{fill:#c08800}[stroke="#eda100"]{stroke:#c08800}[fill="#e87ba4"]{fill:#d1678f}[stroke="#e87ba4"]{stroke:#d1678f}[fill="#4a3aa7"]{fill:#7263cf}[stroke="#4a3aa7"]{stroke:#7263cf}[fill="#a6339a"]{fill:#c257b5}[stroke="#a6339a"]{stroke:#c257b5}[fill="#7a7668"]{fill:#948e82}[stroke="#7a7668"]{stroke:#948e82}}</style>
+<rect width="760" height="692" fill="#fcfcfb"/>
+<text x="16.0" y="28.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">V3's miss at the twelve held-out members, against leverage in V3's design</text>
+<text x="16.0" y="44.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">h = 0.005; V3 (eps = 1e-2, B = 0's offsets subtracted) frozen over fourteen members; grey lines: bar 6e-5; vertical: the fitted maximum 0.415 and L = 1</text>
+<line x1="86.0" y1="74.0" x2="86.0" y2="264.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="279.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.0</text>
+<line x1="239.8" y1="74.0" x2="239.8" y2="264.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="239.8" y="279.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.5</text>
+<line x1="393.7" y1="74.0" x2="393.7" y2="264.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="393.7" y="279.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.0</text>
+<line x1="547.5" y1="74.0" x2="547.5" y2="264.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="547.5" y="279.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.5</text>
+<line x1="86.0" y1="264.0" x2="686.0" y2="264.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="268.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">-1e-04</text>
+<line x1="86.0" y1="216.5" x2="686.0" y2="216.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="220.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">-5e-05</text>
+<line x1="86.0" y1="169.0" x2="686.0" y2="169.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="173.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">+0e+00</text>
+<line x1="86.0" y1="121.5" x2="686.0" y2="121.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="125.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">+5e-05</text>
+<line x1="86.0" y1="74.0" x2="686.0" y2="74.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="78.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">+1e-04</text>
+<line x1="86.0" y1="264.0" x2="686.0" y2="264.0" stroke="#52514e" stroke-width="1"/>
+<line x1="86.0" y1="74.0" x2="86.0" y2="264.0" stroke="#52514e" stroke-width="1"/>
+<text x="386.0" y="298.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">sqrt of the leverage L = a^T (A^T A)^-1 a</text>
+<text x="29.7" y="169.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 29.7 169.0)">M - predicted (V3)</text>
+<line x1="86.0" y1="112.0" x2="686.0" y2="112.0" stroke="#7a7668" stroke-width="1"/>
+<line x1="86.0" y1="226.0" x2="686.0" y2="226.0" stroke="#7a7668" stroke-width="1"/>
+<line x1="86.0" y1="169.0" x2="686.0" y2="169.0" stroke="#9aa0a6" stroke-width="1"/>
+<line x1="284.2" y1="74.0" x2="284.2" y2="264.0" stroke="#c8ccd0" stroke-width="1"/>
+<line x1="393.7" y1="74.0" x2="393.7" y2="264.0" stroke="#c8ccd0" stroke-width="1"/>
+<g><circle cx="167.6" cy="168.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>N1: leverage 0.070, M - V3 = +7.32e-08</title></g>
+<g><circle cx="219.7" cy="171.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>N2: leverage 0.189, M - V3 = -2.12e-06</title></g>
+<g><circle cx="262.1" cy="170.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>N3: leverage 0.328, M - V3 = -1.79e-06</title></g>
+<g><circle cx="252.9" cy="137.2" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>X1: leverage 0.294, M - V3 = +3.35e-05</title></g>
+<text x="261.9" y="141.2" font-size="11" fill="#52514e" text-anchor="start" font-weight="normal">X1</text>
+<g><circle cx="542.5" cy="99.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>X2: leverage 2.201, M - V3 = +7.32e-05</title></g>
+<text x="551.5" y="103.5" font-size="11" fill="#52514e" text-anchor="start" font-weight="normal">X2</text>
+<g><circle cx="661.8" cy="95.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>X3: leverage 3.502, M - V3 = +7.73e-05</title></g>
+<text x="670.8" y="99.5" font-size="11" fill="#52514e" text-anchor="start" font-weight="normal">X3</text>
+<g><circle cx="182.8" cy="165.9" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Y1: leverage 0.099, M - V3 = +3.22e-06</title></g>
+<g><circle cx="303.2" cy="174.5" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Y2: leverage 0.498, M - V3 = -5.80e-06</title></g>
+<g><circle cx="357.2" cy="197.7" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Y3: leverage 0.777, M - V3 = -3.02e-05</title></g>
+<text x="366.2" y="201.7" font-size="11" fill="#52514e" text-anchor="start" font-weight="normal">Y3</text>
+<g><circle cx="188.1" cy="160.8" r="5.5" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>Z1: leverage 0.110, M - V3 = +8.66e-06</title></g>
+<text x="197.1" y="164.8" font-size="11" fill="#52514e" text-anchor="start" font-weight="normal">Z1</text>
+<g><circle cx="310.1" cy="155.2" r="5.5" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>Z2: leverage 0.530, M - V3 = +1.46e-05</title></g>
+<text x="319.1" y="159.2" font-size="11" fill="#52514e" text-anchor="start" font-weight="normal">Z2</text>
+<g><circle cx="354.2" cy="159.9" r="5.5" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>Z3: leverage 0.760, M - V3 = +9.61e-06</title></g>
+<text x="363.2" y="163.9" font-size="11" fill="#52514e" text-anchor="start" font-weight="normal">Z3</text>
+<text x="686.0" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">Z (new)</text>
+<circle cx="631.3" cy="60" r="4.5" fill="#eda100"/>
+<text x="615.3" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">#313 Y</text>
+<circle cx="567.1" cy="60" r="4.5" fill="#1baf7a"/>
+<text x="551.1" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">#305 X</text>
+<circle cx="502.8" cy="60" r="4.5" fill="#eb6834"/>
+<text x="486.8" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">#295 N</text>
+<circle cx="438.5" cy="60" r="4.5" fill="#2a78d6"/>
+<text x="397.7" y="86.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">L = 1</text>
+<text x="16.0" y="344.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">The four frozen predictors at the two routes of leverage 0.1 to 0.8</text>
+<text x="16.0" y="360.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">h = 0.005; Y (#313, stored) and Z (new): M - predicted; V3 at eps = 1e-2, the three triples at eps = 1e-3; grey lines: bar 6e-5</text>
+<line x1="144.1" y1="390.0" x2="144.1" y2="580.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="144.1" y="595.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="337.6" y1="390.0" x2="337.6" y2="580.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="337.6" y="595.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="531.2" y1="390.0" x2="531.2" y2="580.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="531.2" y="595.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="86.0" y1="544.4" x2="686.0" y2="544.4" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="548.4" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">-5e-05</text>
+<line x1="86.0" y1="485.0" x2="686.0" y2="485.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="489.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">+0e+00</text>
+<line x1="86.0" y1="425.6" x2="686.0" y2="425.6" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="429.6" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">+5e-05</text>
+<line x1="86.0" y1="580.0" x2="686.0" y2="580.0" stroke="#52514e" stroke-width="1"/>
+<line x1="86.0" y1="390.0" x2="86.0" y2="580.0" stroke="#52514e" stroke-width="1"/>
+<text x="386.0" y="614.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">member (leverage in V3's design)</text>
+<text x="29.7" y="485.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 29.7 485.0)">M - predicted</text>
+<line x1="86.0" y1="413.8" x2="686.0" y2="413.8" stroke="#7a7668" stroke-width="1"/>
+<line x1="86.0" y1="556.2" x2="686.0" y2="556.2" stroke="#7a7668" stroke-width="1"/>
+<line x1="86.0" y1="485.0" x2="686.0" y2="485.0" stroke="#9aa0a6" stroke-width="1"/>
+<text x="144.1" y="595.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">Y1  (L 0.10)</text>
+<g><circle cx="123.1" cy="481.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Y1, V3 (eps 1e-2, 14 members): M - predicted = +3.22e-06</title></g>
+<g><rect x="131.6" y="478.3" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Y1, ALL, 24 members (eps 1e-3): M - predicted = +9.98e-07</title></g>
+<g><polygon points="151.1,474.4 157.6,480.9 151.1,487.4 144.6,480.9" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Y1, ALL without e12, 23 members (eps 1e-3): M - predicted = +3.49e-06</title></g>
+<g><polygon points="165.1,444.4 171.6,456.4 158.6,456.4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>Y1, the fifteen's P4 (eps 1e-3): M - predicted = +2.87e-05</title></g>
+<text x="240.8" y="595.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">Y2  (L 0.50)</text>
+<g><circle cx="219.8" cy="491.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Y2, V3 (eps 1e-2, 14 members): M - predicted = -5.80e-06</title></g>
+<g><rect x="228.3" y="501.1" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Y2, ALL, 24 members (eps 1e-3): M - predicted = -1.82e-05</title></g>
+<g><polygon points="247.8,496.4 254.3,502.9 247.8,509.4 241.3,502.9" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Y2, ALL without e12, 23 members (eps 1e-3): M - predicted = -1.51e-05</title></g>
+<g><polygon points="261.8,415.8 268.3,427.8 255.3,427.8" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>Y2, the fifteen's P4 (eps 1e-3): M - predicted = +5.28e-05</title></g>
+<text x="337.6" y="595.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">Y3  (L 0.78)</text>
+<g><circle cx="316.6" cy="520.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Y3, V3 (eps 1e-2, 14 members): M - predicted = -3.02e-05</title></g>
+<g><rect x="325.1" y="537.9" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Y3, ALL, 24 members (eps 1e-3): M - predicted = -4.92e-05</title></g>
+<g><polygon points="344.6,540.9 351.1,547.4 344.6,553.9 338.1,547.4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Y3, ALL without e12, 23 members (eps 1e-3): M - predicted = -5.25e-05</title></g>
+<g><polygon points="358.6,456.7 365.1,468.7 352.1,468.7" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>Y3, the fifteen's P4 (eps 1e-3): M - predicted = +1.83e-05</title></g>
+<text x="434.4" y="595.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">Z1  (L 0.11)</text>
+<g><circle cx="413.4" cy="474.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Z1, V3 (eps 1e-2, 14 members): M - predicted = +8.66e-06</title></g>
+<g><rect x="421.9" y="482.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Z1, ALL, 24 members (eps 1e-3): M - predicted = -2.62e-06</title></g>
+<g><polygon points="441.4,478.9 447.9,485.4 441.4,491.9 434.9,485.4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Z1, ALL without e12, 23 members (eps 1e-3): M - predicted = -3.14e-07</title></g>
+<g><polygon points="455.4,447.2 461.9,459.2 448.9,459.2" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>Z1, the fifteen's P4 (eps 1e-3): M - predicted = +2.64e-05</title></g>
+<text x="531.2" y="595.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">Z2  (L 0.53)</text>
+<g><circle cx="510.2" cy="467.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Z2, V3 (eps 1e-2, 14 members): M - predicted = +1.46e-05</title></g>
+<g><rect x="518.7" y="500.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Z2, ALL, 24 members (eps 1e-3): M - predicted = -1.78e-05</title></g>
+<g><polygon points="538.2,495.8 544.7,502.3 538.2,508.8 531.7,502.3" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Z2, ALL without e12, 23 members (eps 1e-3): M - predicted = -1.46e-05</title></g>
+<g><polygon points="552.2,416.5 558.7,428.5 545.7,428.5" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>Z2, the fifteen's P4 (eps 1e-3): M - predicted = +5.22e-05</title></g>
+<text x="627.9" y="595.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal">Z3  (L 0.76)</text>
+<g><circle cx="606.9" cy="473.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Z3, V3 (eps 1e-2, 14 members): M - predicted = +9.61e-06</title></g>
+<g><rect x="615.4" y="497.4" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Z3, ALL, 24 members (eps 1e-3): M - predicted = -1.51e-05</title></g>
+<g><polygon points="634.9,499.6 641.4,506.1 634.9,512.6 628.4,506.1" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>Z3, ALL without e12, 23 members (eps 1e-3): M - predicted = -1.78e-05</title></g>
+<g><polygon points="648.9,425.0 655.4,437.0 642.4,437.0" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>Z3, the fifteen's P4 (eps 1e-3): M - predicted = +4.50e-05</title></g>
+<text x="686.0" y="380.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">fifteen's P4</text>
+<circle cx="599.4" cy="376" r="4.5" fill="#eda100"/>
+<text x="583.4" y="380.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">ALL 23</text>
+<circle cx="535.2" cy="376" r="4.5" fill="#1baf7a"/>
+<text x="519.2" y="380.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">ALL 24</text>
+<circle cx="470.9" cy="376" r="4.5" fill="#eb6834"/>
+<text x="454.9" y="380.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">V3</text>
+<circle cx="432.1" cy="376" r="4.5" fill="#2a78d6"/>
+<text x="16.0" y="680.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">Apple M5, 32 GB, macOS 27.0.1</text>
+<text x="16.0" y="666.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">settled_mass_route6.py at negative-mass 11e47c8  ·  frozen file I342-mac f132e58c  ·  V3: #317  ·  triples: #343, #295  ·  chain: #41, member: #225, speed: #267</text>
+<text x="16.0" y="650.0" font-size="10" fill="#c98500" text-anchor="start" font-weight="normal">⚠</text>
+<text x="30.0" y="650.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">Z2, P15: the margin to the bar (7.8e-06) is smaller than M's change between h = 0.01 and 0.005 (1.7e-05)</text>
+<a href="https://github.com/nmoinvaz/negative-mass"><text x="744" y="680" font-size="10" fill="#52514e" text-anchor="end" text-decoration="underline">github.com/nmoinvaz/negative-mass</text></a>
+</svg>
