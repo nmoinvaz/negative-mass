@@ -337,7 +337,66 @@ def planted_cmd():
 # --------------------------------------------------------------------------------------------------------------------
 # summary
 # --------------------------------------------------------------------------------------------------------------------
-MUTATIONS = {}          # filled with the mutations' effects declared in the raw README stage 2 (computed on the development part)
+NEWMUT = ("frozen_stale", "swap_triples", "git_untracked6", "rd_eps6", "sepy_self", "lev6_hi", "lev6_lo", "no_member_dep6", "bar_shift6", "cons_skew6", "no_run6", "order_skew6", "pfit_break")
+KNOWN = tuple(sorted(set(s5.MUTATIONS) | set(NEWMUT) | {"m0_shift", "eps_swap", "no_speed", "no_subtract", "sub_sign", "sub_r_only", "sub_v_only", "test_swap"}))
+MUTATIONS = {      # name: the checks it newly fails (those failing without a mutation, --baseline, excluded); computed on the development part (raw I342-mac dev/mut_b and mut_c, baseline dev/ana_dev3.log: FITQ fails) before being declared in README stage 2
+    'asym_sign': ['FRZ', 'FRZ6', 'P15', 'P4', 'P4-ph', 'PA24', 'PMEM', 'PN23', 'PTD', 'PV3', 'SEPC', 'SEPN', 'SEPW', 'SEPX', 'SEPY', 'TGT'],
+    'bar_shift6': ['CFG6'],
+    'bisect_early': ['BR'],
+    'coef_a': ['P15', 'P4', 'P4-ph', 'PA24', 'PL6_A', 'PL6_EXACT', 'PN23', 'PPRED4', 'PV3'],
+    'coef_c': ['P15', 'P4', 'P4-ph', 'PA24', 'PL6_C', 'PL6_EXACT', 'PN23', 'PPRED', 'PPRED4', 'PV3'],
+    'cons_skew6': ['CONS6'],
+    'crit_dm': ['CFG'],
+    'dep_eps': ['FRZ', 'FRZ6', 'LEV6', 'P15', 'P4', 'P4-ph', 'PA24', 'PDEP', 'PN23', 'PTD', 'PV3', 'RDREF'],
+    'drop_point': ['FRZ'],
+    'eps_h': ['FRZ', 'HST', 'LEVB', 'P4', 'PLEV', 'PTD', 'RUNS6', 'SEPB', 'SEPC', 'SEPN', 'SEPW', 'SEPX'],
+    'eps_swap': ['FRZ6', 'PV3'],
+    'evt_side': ['EVT'],
+    'fitq_scale': [],
+    'flux_sign': ['RC4'],
+    'frozen_stale': ['FRZ6', 'REP317'],
+    'frz_a': ['FRZ'],
+    'frz_m0': ['CONS6', 'FRZ', 'PPRED4'],
+    'git_untracked6': ['GIT6'],
+    'lev6_hi': ['LEV6', 'PBAND6'],
+    'lev6_lo': ['LEV6', 'PBAND6'],
+    'lev_design': ['PLEV'],
+    'lev_hi': ['LEVB', 'PBAND'],
+    'lev_lo': ['LEVB', 'PBAND'],
+    'lev_rdot': [],
+    'loo_off': ['FRZ'],
+    'm0_shift': ['FRZ6', 'PPRED'],
+    'mass_exponent': ['CONS6', 'P4', 'P4-ph', 'RC4', 'REP5'],
+    'no_member_dep6': ['PL6_OFF'],
+    'no_rscale': ['P15', 'P4', 'P4-ph', 'PA24', 'PL6_EXACT', 'PN23', 'PPRED', 'PPRED4', 'PV3'],
+    'no_run': ['CONS6', 'HST', 'LEVB', 'P4', 'RH', 'RUNS', 'SEPB', 'SEPC', 'SEPN', 'SEPW', 'SEPX', 'SEPY', 'TGT'],
+    'no_run6': ['RUNS6'],
+    'no_settle': ['CONS6', 'P4', 'P4-ph', 'RC5', 'RC8', 'REP5'],
+    'no_speed': ['FRZ6'],
+    'no_subtract': ['FRZ6', 'PL6_EXACT', 'PV3'],
+    'normal_drop': [],
+    'order_skew6': ['ORDER6'],
+    'pfit_break': ['PFIT'],
+    'rd_eps6': ['RDREF'],
+    'rdot_nolapse': ['FRZ', 'FRZ6', 'PA24', 'PN23', 'PTD'],
+    'rep_off': ['REP5'],
+    'rh_swap': ['RH'],
+    'sep_k': ['PSEP3'],
+    'sep_self': ['SEPB', 'SEPC', 'SEPN', 'SEPW', 'SEPX'],
+    'sepx_self': ['SEPX'],
+    'sepy_self': ['SEPY'],
+    'short_limit': ['CONS6', 'P4', 'P4-ph', 'RC5', 'RC8', 'REP5'],
+    'spec_w': ['CFG'],
+    'stl_flat': ['STL'],
+    'sub_r_only': ['FRZ6', 'PL6_EXACT', 'PV3'],
+    'sub_sign': ['FRZ6', 'PL6_EXACT', 'PV3'],
+    'sub_v_only': ['FRZ6', 'PL6_EXACT'],
+    'swap_triples': ['CFG6', 'FRZ6', 'REP343'],
+    'test_swap': ['CONS6', 'P15', 'PA24', 'PL6_EXACT', 'PN23', 'PV3'],
+    'tgt_scale': ['TGT'],
+    'w_scale': ['CONS6', 'FAM0', 'HST', 'LEVB', 'P4', 'REP5', 'RH', 'RUNS', 'SEPB', 'SEPC', 'SEPN', 'SEPW', 'SEPX', 'SEPY', 'TGT'],
+    'xc_offset': ['CONS6', 'FAM0', 'HST', 'LEVB', 'P4', 'REP5', 'RH', 'RUNS', 'SEPB', 'SEPC', 'SEPN', 'SEPW', 'SEPX', 'SEPY', 'TGT'],
+}
 
 
 def finish(t0):
@@ -347,14 +406,349 @@ def finish(t0):
     if MUT is not None:
         fired = sorted({c for c, ok, ph in results if ok is False})
         new = sorted(set(fired) - BASE)
-        want = sorted(MUTATIONS.get(MUT, []))
+        want = sorted(set(MUTATIONS.get(MUT, [])) - BASE)          # a check that fails without a mutation cannot newly fire
         print(f"mutation {MUT}: fired {fired}; failing without a mutation (--baseline) {sorted(BASE)}; newly fired {new}, declared {want}: {'MATCH' if new == want else 'DIFFERENT'}")
         return 0 if new == want else 1
     return 1 if nfail else 0
 
 
+class CutWriter:
+    """Passes lines through until one starts with `marker`, then drops the rest (#313's post hoc blocks are labelled for its route Y)."""
+
+    def __init__(self, real, marker):
+        self.real, self.marker, self.cut, self.buf = real, marker, False, ""
+
+    def write(self, t):
+        if self.cut:
+            return len(t)
+        self.buf += t
+        while "\n" in self.buf:
+            line, self.buf = self.buf.split("\n", 1)
+            if line.startswith(self.marker):
+                self.cut, self.buf = True, ""
+                self.real.write("(#313's post hoc blocks, which label the route 'Y', are cut here; this driver's post hoc blocks follow)\n")
+                return len(t)
+            self.real.write(line + "\n")
+        return len(t)
+
+    def flush(self):
+        self.real.flush()
+
+
+def route_curve_ref(h, which):
+    """The earlier route a separation check compares with: Y (#313) in the record, X (#305) in the development part (where Y is the stand-in): gamma_1, r_th, rdot_th ascending, B = 0 as the anchor."""
+    if which == "X":
+        return s5.route_curve_X(h)
+    anchor = r.fam_b(h)
+    g1, rth, rdot = [float(anchor["g1"][0])], [float(anchor["rth"][0])], [float(anchor["rdot"][0])]
+    for nm, spec, _ in POINTS_Y:
+        x = r.read_point(r.load_point(os.path.join(RAWROOT, "I313-mac", "runs"), spec, h))
+        g1.append(x["mem"]["g1"]), rth.append(x["mem"]["r_th"]), rdot.append(x["sp"])
+    o = np.argsort(g1)
+    return dict(g1=np.array(g1)[o], rth=np.array(rth)[o], rdot=np.array(rdot)[o])
+
+
+def parse317_v3():
+    """#317's printed V3_1e-2 line: (a, b, c) and the in-sample and leave-one-out maxima, with their half units."""
+    pat = re.compile(r"^\s+V3_1e-2\s+\(a, b, c\) = (\S+), (\S+), (\S+); in-sample (\S+), loo (\S+):")
+    for ln in open(os.path.join(HERE, "settled_mass_blind_output.txt")):
+        mt = pat.match(ln)
+        if mt:
+            return [E.pnum(mt.group(i).rstrip(",")) for i in (1, 2, 3)], E.pnum(mt.group(4)), E.pnum(mt.group(5))
+    return None
+
+
+def parse343_rows():
+    """#343's printed REF rows of the fits ALL.with and ALL.noe12: n, (a, b, c), in-sample maximum, leave-one-out maximum, each with its half unit."""
+    pat = re.compile(r"^\s+(ALL\.with|ALL\.noe12)\s+(\d+)\s+(\S+)\s+(\S+)\s+(\S+)\s+\S+\s+(\S+)\s+(\S+)")
+    out, on = {}, False
+    for ln in open(os.path.join(HERE, "settled_mass_refit24_output.txt")):
+        if ln.startswith("== reading REF:"):
+            on = True
+            continue
+        if ln.startswith("== reading ") and on:
+            break
+        mt = pat.match(ln) if on else None
+        if mt:
+            out[mt.group(1)] = (int(mt.group(2)), [E.pnum(mt.group(i)) for i in (3, 4, 5)], E.pnum(mt.group(6)), E.pnum(mt.group(7)))
+    return out
+
+
+def within(x, pn):
+    return abs(x - pn[0]) <= pn[1] + 1e-12
+
+
+def fmt(x):
+    return f"{x:+.2e}"
+
+
 def analyze_cmd(raw, rn=None):
-    raise SystemExit("analyze: written after the freeze (raw README stage 2)")
+    t0 = time.time()
+    fz = json.load(open(FROZEN))
+    if mut("frozen_stale"):
+        fz["v3"]["co"][0] += 1e-6
+    if mut("swap_triples"):
+        fz["triples"]["ALL24"], fz["triples"]["ALL23"] = fz["triples"]["ALL23"], fz["triples"]["ALL24"]
+    rt = fz["route"]
+    points = tuple((nm, (B, rt["xc"], rt["w"]), tg) for nm, B, tg in zip(NEWNAMES, rt["B"], rt["targets"])) if PART == "record" else POINTS_Y
+    names = tuple(n for n, _, _ in points)
+    bar = 1e-4 if mut("bar_shift6") else BAR
+    print(f"== part {PART}: the route {names} from {os.path.join(raw, 'runs')}" + ("" if PART == "record" else " (the stored Y route of #313 as a stand-in for the new route)") + f"; frozen file {FROZEN}")
+    tracked, clean, pushed, log = bl.git_state(FROZEN + (".none" if mut("git_untracked6") else ""))
+    if PART == "record" and MUT is None and not (tracked and clean and pushed):
+        raise SystemExit(f"the record refuses to run: frozen file tracked {tracked}, unmodified {clean}, pushed {pushed}")
+    check("GIT6", "the frozen file is tracked, unmodified and contained in a pushed commit of the raw repository before any output of the new route is read", tracked and clean and pushed,
+          f"tracked {tracked}, unmodified {clean}, pushed {pushed}, last commit {log}")
+    t_commit = int(subprocess.run(["git", "-C", RAWROOT, "log", "-1", "--format=%ct", "--", os.path.relpath(FROZEN, RAWROOT)], capture_output=True, text=True).stdout.strip() or 0)
+    mts = [os.path.getmtime(f) for f in glob.glob(os.path.join(raw, "runs", "**", "*"), recursive=True) if os.path.isfile(f)]
+    t_cut = t_commit + (3e8 if (mut("order_skew6") and PART == "record") else (-3e8 if mut("order_skew6") else 0))
+    order_ok = bool(mts) and (min(mts) > t_cut if PART == "record" else max(mts) < t_cut)
+    check("ORDER6", "every file of the route's runs was written " + ("after" if PART == "record" else "before (the stand-in's stored runs predate it)") + " the commit of the frozen file", order_ok,
+          f"frozen file committed at {time.strftime('%F %T', time.localtime(t_commit))}; {len(mts)} files, earliest {time.strftime('%F %T', time.localtime(min(mts))) if mts else '-'}, latest {time.strftime('%F %T', time.localtime(max(mts))) if mts else '-'}")
+
+    # ---- #313's checks (the chain, the member, the inherited bars), unchanged code, on the route of this part
+    s5.POINTS5 = points
+    s5.finish = lambda t0_: 0
+    cap, orig = {}, s5.derive5
+
+    def derive_cap(D):
+        out = orig(D)
+        cap.setdefault("D", D)
+        return out
+    s5.derive5 = derive_cap
+    real = sys.stdout
+    sys.stdout = CutWriter(real, "== Post hoc (gates nothing): the nine held-out members")
+    try:
+        s5.analyze_cmd(raw, rn)
+    finally:
+        sys.stdout = real
+    D = cap["D"]
+    okD = {k: e for k, e in D.items() if "err" not in e}
+
+    # ---- this driver's own reading of the members (#296's `read` on the same stored runs)
+    print("\n== The members at both departures (#296's `read`: #266's member_at on the pair's mean profile at eps, #267's speed_at there), h = 0.005")
+    for nm, spec, _ in points:
+        for h in H2:
+            E._E[(nm, h)] = r.load_point(os.path.join(raw, "runs"), spec, h)
+    bl.seed_x()
+    stored_Y()
+    ynames = tuple(n for n, _, _ in POINTS_Y)
+    P1, P2, miss = {}, {}, {}
+    for nm in names:
+        for eps, P in ((EPS_A, P1), (EPS_B, P2)):
+            try:
+                if mut("no_run6") and nm == names[0] and eps == EPS_B:
+                    raise RuntimeError("treated as missing")
+                P[nm] = E.read(nm, eps)
+                if not bl.finite(P[nm]):
+                    miss[f"{nm} {eps:g}"] = "not finite"
+            except Exception as ex:
+                miss[f"{nm} {eps:g}"] = repr(ex)[:100]
+    check("RUNS6", "every new member reads at both eps, with finite (t_dep, gamma_1, r_th, rdot_th, M)", not miss and len(P1) == len(names), f"missing {miss}" if miss else "")
+    if miss or len(P1) != len(names):
+        return finish(t0)
+    for nm in names:
+        print(f"    {nm}: eps 1e-3: gamma_1 {P1[nm]['g1']:.6f} r_th {P1[nm]['rth']:.6f} rdot_th {P1[nm]['rdot']:+.4e} t_dep {P1[nm]['t_dep']:.3f} | eps 1e-2: gamma_1 {P2[nm]['g1']:.6f} r_th {P2[nm]['rth']:.6f} rdot_th {P2[nm]['rdot']:+.4e} t_dep {P2[nm]['t_dep']:.3f} | M {P1[nm]['M']:.6f}")
+
+    # ---- the frozen file against the stored runs and the printed numbers
+    fz317 = json.load(open(os.path.join(I317, "frozen_v3.json")))
+    train = bl.FIT
+    Ptr1 = {n: E.read(n, EPS_A) for n in (REF,) + train}
+    Ptr2 = {n: E.read(n, EPS_B) for n in (REF,) + train}
+    rec_v3 = bl.make_fit(Ptr2, train, EPS_B, True, "P3", E.m0_const(H))
+    rec_tr, R24, Mv24, allnames = recompute_triples()
+    f317 = fz317["fits"]["V3_1e-2"]
+    bad = []
+    if fz["v3"]["co"] != f317["co"] or fz["v3"]["b0"] != f317["b0"]:
+        bad.append("V3 differs from I317-mac/frozen_v3.json")
+    if fz["v3"]["source_sha256"] != sha256_of(os.path.join(I317, "frozen_v3.json")):
+        bad.append("sha256 of I317-mac/frozen_v3.json")
+    if max(abs(x - y) for x, y in zip(fz["v3"]["co"], rec_v3["co"])) > 1e-9 or abs(fz["v3"]["b0"]["dr"] - rec_v3["b0"]["dr"]) > 1e-12 or abs(fz["v3"]["b0"]["dv"] - rec_v3["b0"]["dv"]) > 1e-12:
+        bad.append(f"V3 recomputed {rec_v3['co']}")
+    for k in ("ALL24", "ALL23"):
+        if max(abs(x - y) for x, y in zip(fz["triples"][k]["co"], rec_tr[k]["co"])) > 1e-9:
+            bad.append(f"{k} recomputed {rec_tr[k]['co']}")
+    if list(fz["triples"]["P15"]["co"]) != [float(x) for x in s3.CRIT3["P4"]]:
+        bad.append("P15 differs from #295's constants")
+    h24 = hashlib.sha256(repr([(n, R24[n], Mv24[n]) for n in allnames]).encode()).hexdigest()
+    if h24 != fz["triples_inputs_sha256"]:
+        bad.append("inputs sha256 of the triples")
+    check("FRZ6", "the frozen file's V3 equals I317-mac/frozen_v3.json bit for bit and the fit recomputed now from the stored runs (1e-9, offsets 1e-12); the ALL (24) and ALL-without-e12 (23) triples equal #343's code "
+          "recomputed (1e-9); the fifteen's equals #295's constants; the sha256 of the sources and of the triples' inputs", not bad, "; ".join(bad) if bad else "all equal")
+    pv = parse317_v3()
+    bad = []
+    if pv is None or not all(within(x, p_) for x, p_ in zip(fz["v3"]["co"], pv[0])) or not within(fz["v3"]["ins_max"], pv[1]) or not within(fz["v3"]["loo_max"], pv[2]):
+        bad.append(f"V3 {fz['v3']['co']} against printed {pv}")
+    check("REP317", "the frozen V3 coefficients and its in-sample and leave-one-out maxima equal #317's printed line to half a unit of the last printed digit", not bad, "; ".join(bad) if bad else f"printed {[p_[0] for p_ in pv[0]]}")
+    p343 = parse343_rows()
+    bad = []
+    for k, pid in (("ALL24", "ALL.with"), ("ALL23", "ALL.noe12")):
+        row = p343.get(pid)
+        if row is None or row[0] != fz["triples"][k]["n"] or not all(within(x, p_) for x, p_ in zip(fz["triples"][k]["co"], row[1])) or not within(fz["triples"][k]["ins_max"], row[2]) or not within(fz["triples"][k]["loo_max"], row[3]):
+            bad.append(f"{k} {fz['triples'][k]['co']} against printed {row}")
+    check("REP343", "the frozen ALL (24) and ALL-without-e12 (23) triples, their in-sample and leave-one-out maxima, equal #343's printed REF rows to half a unit of the last printed digit", not bad, "; ".join(bad) if bad else "equal")
+    bad = []
+    e_chk = EPS_B if mut("rd_eps6") else EPS_A
+    for n in allnames:
+        x = E.read(n, e_chk)
+        if (x["g1"], x["rth"], x["rdot"]) != tuple(R24[n]) or x["M"] != Mv24[n]:
+            bad.append(n)
+    check("RDREF", "the member reader used for the new route (#296's `read`) returns #343's REF reading (#323's `ref_read`) and plateau M bit for bit at eps = 1e-3 for all 24 stored members", not bad, f"differing {bad[:6]}" if bad else "24 equal")
+    fz_ok = (fz["issue"] == 342 and fz["bar"] == 6e-5 and bar == 6e-5 and fz["m0"] == M0 == 0.223086 and fz["h"] == H and fz["eps_v3"] == EPS_B and fz["eps_triples"] == EPS_A
+             and fz["v3"]["train"] == list(bl.FIT) and [fz["triples"][k]["n"] for k in ("ALL24", "ALL23", "P15")] == [24, 23, 15]
+             and fz["triples"]["ALL23"]["fit"] == [n for n in fz["triples"]["ALL24"]["fit"] if n != "e12"]
+             and (PART == "dev" or ([list(sp_) for _, sp_, _ in points] == [[B, rt["xc"], rt["w"]] for B in rt["B"]] and rt["names"] == list(NEWNAMES))))
+    check("CFG6", "the frozen file is #342's (bar 6e-5, M_0 = 0.223086, h = 0.005, V3 at eps 1e-2 over the fourteen, the triples over 24, 23 and 15 members, ALL23 = ALL24 less e12) and the route read is its route", fz_ok, f"route {rt['xc']}, {rt['w']}, B {rt['B']}")
+
+    # ---- the predictions
+    fits = {k: fit_dict(k, fz) for k in PRED_KEYS}
+    print("\n== Planted cases of this driver (the frozen file's coefficients through the analysis's prediction function; the stored Y members' readings)")
+    rf.check = check
+    rf.check_ppred()
+    yp1, yp2 = {n: E.read(n, EPS_A) for n in ynames}, {n: E.read(n, EPS_B) for n in ynames}
+    check_planted6(fits, yp1, yp2, ynames)
+    check_pband6()
+    Pv_tr, G, _ = v3_design()
+    _, _, dr, dv = v3_offsets()
+    PvNew = bl.apply_offsets(P2, dr, dv)
+    PvAll = {**Pv_tr, **PvNew}
+    Lt, Ltr = bl.leverage(PvAll, train, names)
+    print(f"\n== The frozen predictions of {', '.join(names)} (h = 0.005, M_0 = {M0}, bar {bar:g}; M - predicted)")
+    print(f"    leverage in V3's design (the fourteen at eps = 1e-2, B = 0's offsets subtracted): training max {Ltr.max():.3f} ({train[int(np.argmax(Ltr))]}), mean {Ltr.mean():.3f}; new members " + ", ".join(f"{n} {x:.3f}" for n, x in zip(names, Lt)))
+    RES = {}
+    for key in PRED_KEYS:
+        f = fits[key]
+        P = P2 if f["eps"] == EPS_B else P1
+        res, pred, Pv = bl.resid(f, P, names)
+        RES[key] = (res, pred, Pv)
+        print(f"    {key:6s} (a, b, c) = {', '.join(f'{x:+.6f}' for x in f['co'])} at eps {f['eps']:g}{', B = 0 subtracted' if f['sub'] else ''}: " + ", ".join(f"{n} {fmt(x)}" for n, x in zip(names, res)) + f"; max {np.max(np.abs(res)):.3e}")
+    print("    member  leverage  gamma_1    r_th'(1e-2) rdot_th'(1e-2) rdot_th(1e-3) rms(fit)  M          | predicted: V3        ALL24      ALL23      P15")
+    for i, n in enumerate(names):
+        e = okD.get((n, H))
+        print(f"    {n:6s}  {Lt[i]:.3f}    {P1[n]['g1']:.6f}  {RES['V3'][2][n]['rth']:.6f}    {RES['V3'][2][n]['rdot']:+.4e}     {P1[n]['rdot']:+.4e}   {e['rms'] if e else float('nan'):.2e}  {P1[n]['M']:.6f}   | "
+              + "  ".join(f"{RES[k][1][i]:.6f}" for k in PRED_KEYS))
+    for key in PRED_KEYS:
+        res = RES[key][0]
+        check(PRED_CHECK[key], f"{PRED_LABEL[key]} frozen before the route was run predicts every new member within {bar:g} (h = 0.005)", float(np.max(np.abs(res))) <= bar,
+              f"max |M - predicted| {np.max(np.abs(res)):.2e} (bar {bar:g}); " + ", ".join(f"{n} {x:+.2e} (leverage {Lt[i]:.2f}, rdot_th' {RES['V3'][2][n]['rdot']:+.1e})" for i, (n, x) in enumerate(zip(names, res))))
+    check("LEV6", "at h = 0.005, in V3's design, every new member's leverage is at most 1.0 and the largest is at least 0.4 (the training maximum is 0.415)", band_ok(list(Lt)), ", ".join(f"{n} {x:.4f}" for n, x in zip(names, Lt)))
+    bad = []
+    for i, n in enumerate(names):
+        e = okD.get((n, H))
+        if e is None:
+            bad.append(f"{n} missing")
+            continue
+        sk = 1.0 + (1e-9 if mut("cons_skew6") else 0.0)
+        if max(abs(e["mem"]["g1"] - P1[n]["g1"]), abs(e["mem"]["r_th"] - P1[n]["rth"]), abs(e["sp"] - P1[n]["rdot"]), abs(e["SS"]["plat1"] * sk - P1[n]["M"])) > 1e-12:
+            bad.append(f"{n}: readings")
+        if abs((P1[n]["M"] - s3.predict("P4", e["mem"]["g1"], e["mem"]["r_th"], e["sp"])) - RES["P15"][0][i]) > 1e-12:
+            bad.append(f"{n}: P15 against #313's M - P4")
+    check("CONS6", "this driver's readings at eps = 1e-3 and plateau M equal #313's derived ones (the chain's `derive`), and the fifteen's triple gives #313's M - P4, to 1e-12 (two code paths on the same runs)", not bad, "; ".join(bad) if bad else "equal")
+    ref_which = "X" if PART == "dev" else "Y"
+    cv = route_curve_ref(H, ref_which)
+    acc, sdet = s3.Acc(), []
+    for n in names:
+        a_, c_ = okD.get((n, H2[0])), okD.get((n, H))
+        if a_ is None or c_ is None:
+            acc.add(False)
+            continue
+        cvu = cv
+        if mut("sepy_self"):
+            gg = c_["mem"]["g1"]
+            cvu = dict(g1=np.array([0.0, gg - 1e-4, gg, gg + 1e-4]), rth=np.array([c_["mem"]["r_th"]] * 4), rdot=np.array([c_["sp"]] * 4))
+        s_ = s3.sep3(c_["mem"]["g1"], (c_["mem"]["r_th"], c_["sp"]), (a_["mem"]["r_th"], a_["sp"]), cvu)
+        acc.add(s_["informative"])
+        q = s_["q"]
+        sdet.append(f"{n}: r_th - route {q['r_th']['d_lin']:+.2e}/{q['r_th']['d_pchip']:+.2e} (h diff {q['r_th']['hdiff']:.1e}), rdot_th - route {q['rdot']['d_lin']:+.2e}/{q['rdot']['d_pchip']:+.2e} (h diff {q['rdot']['hdiff']:.1e}): "
+                    f"{'informative' if s_['informative'] else 'NOT informative'}")
+    for ln in sdet:
+        print("    SEPY " + ln)
+    check("SEPY", f"the new members' r_th or rdot_th at departure differs from route {ref_which}'s at the same gamma_1 by more than 5 times its own h difference, all three points" + (" (development: the stand-in is Y, so route X is the earlier route)" if PART == "dev" else ""), acc.ok)
+
+    if MUT is not None:
+        return finish(t0)                       # the post hoc blocks hold no check: a mutated run stops here
+
+    # ---- post hoc (declared in the raw README stage 1; gates nothing)
+    held_names = E.THREE + bl.XN + ynames + (names if PART == "record" else ())
+    Ph1 = {n: E.read(n, EPS_A) for n in held_names}
+    Ph2 = {n: E.read(n, EPS_B) for n in held_names}
+    PvH = {**Pv_tr, **bl.apply_offsets(Ph2, dr, dv)}
+    LH, _ = bl.leverage(PvH, train, held_names)
+    print("\n== Post hoc (gates nothing): the four predictors' residuals M - predicted at the twelve held-out members (N, X, Y, new), leverage in V3's design")
+    print("    member  leverage  rdot_th'    | V3          ALL24       ALL23       P15")
+    HR = {}
+    for key in PRED_KEYS:
+        f = fits[key]
+        HR[key] = bl.resid(f, Ph2 if f["eps"] == EPS_B else Ph1, held_names)[0]
+    for i, n in enumerate(held_names):
+        print(f"    {n:6s}  {LH[i]:.3f}   {PvH[n]['rdot']:+.3e} | " + "  ".join(f"{HR[k][i]:+.3e}" for k in PRED_KEYS))
+    print("    largest |residual| by route: " + "; ".join(f"{lab} " + ", ".join(f"{k} {max(abs(HR[k][held_names.index(n)]) for n in grp):.2e}" for k in PRED_KEYS)
+                                                         for lab, grp in (("N", E.THREE), ("X", bl.XN), ("Y", ynames), ("new", names if PART == "record" else ynames))))
+    print("    Spearman of |residual| with leverage over the twelve: " + ", ".join(f"{k} {spearman([abs(x) for x in HR[k]], list(LH)):+.2f}" for k in PRED_KEYS) if len(held_names) > 3 else "")
+
+    print("\n== Post hoc (gates nothing): V3's procedure (refit over the fourteen, predict the new members) at other eps")
+    print("    eps    | " + " ".join(f"{n:>10s}" for n in names) + " | max | in-sample | B = 0's dr, dv")
+    for eps in (EPS_A, 2e-3, 5e-3, EPS_B, 2e-2, 5e-2):
+        try:
+            Pq = {n: E.read(n, eps) for n in (REF,) + train + names}
+            ref_ = Pq[REF]
+            Pq3 = bl.apply_offsets(Pq, **bl.offsets_of(ref_))
+            R3 = E.fit_pred(Pq3, train, names, M0)
+            print(f"    {eps:<6g} | " + " ".join(f"{x:+.3e}" for x in R3["res"]) + f" | {np.max(np.abs(R3['res'])):.2e} | {np.max(np.abs(R3['ins'])):.1e} | {ref_['rth'] - 1:+.2e} {ref_['rdot']:+.2e}")
+        except Exception as ex:
+            print(f"    {eps:<6g} | not computable: {ex!r}")
+
+    print("\n== Post hoc (gates nothing): V3 at eps = 1e-2 refitted including the new members (descriptions on points that include the tested ones)")
+    for lab, tr in (("14 + new (17 points)", train + names), ("14 + X + new (20)", train + bl.XN + names), ("14 + N + X + Y + new" + (" (26)" if PART == "record" else " (23)"), train + E.THREE + bl.XN + tuple(dict.fromkeys(ynames + names)))):
+        Pq = {n: E.read(n, EPS_B) for n in (REF,) + tr}
+        Pq3 = bl.apply_offsets(Pq, **bl.offsets_of(Pq[REF]))
+        Rr = E.fit_pred(Pq3, tr, tr[:1], M0)
+        print(f"    {lab}: (a, b, c) = {', '.join(f'{x:+.4f}' for x in Rr['co'])}; in-sample max {np.max(np.abs(Rr['ins'])):.2e}, leave-one-out max {np.max(np.abs(Rr['loo'])):.2e}; in-sample at the new members: "
+              + ", ".join(f"{n} {Rr['ins'][tr.index(n)]:+.2e}" for n in names if n in tr) + "; leave-one-out at the new members: " + ", ".join(f"{n} {Rr['loo'][tr.index(n)]:+.2e}" for n in names if n in tr))
+
+    print("\n== Post hoc (gates nothing): the frozen V3 prediction from a member's eps = 1e-3 reading (V3 refitted at 1e-3, #317's post hoc 4) and from its eps = 1e-2 reading; their difference at the new members and the fourteen")
+    f13 = bl.make_fit(Ptr1, train, EPS_A, True, "P3", E.m0_const(H))
+    Dn = {}
+    for n in train + names:
+        a_ = bl.predict(fits["V3"], {**Ptr2, **P2}, (n,))[0][0]
+        b_ = bl.predict(f13, {**Ptr1, **P1}, (n,))[0][0]
+        Dn[n] = float(a_ - b_)
+    print("    pred(1e-2 reading) - pred(1e-3 reading): " + ", ".join(f"{n} {Dn[n]:+.1e}" for n in train + names))
+    print(f"    largest |difference|: the fourteen {max(abs(Dn[n]) for n in train):.2e}, the new members {max(abs(Dn[n]) for n in names):.2e} (#317: 2.0e-5 over the fourteen, 4.4e-5 to 1.04e-4 at X)")
+
+    print("\n== Post hoc (gates nothing): the four predictors at h = 0.01 (M_0(0.01) = 0.223095; the coefficients were fitted at h = 0.005)")
+    try:
+        m01 = r.CRITR["M0"][H2[0]]
+        for key in PRED_KEYS:
+            f = dict(fits[key], m0=m01)
+            Pq = {n: E.read(n, f["eps"], H2[0]) for n in names}
+            res_h = bl.resid(f, Pq, names)[0]
+            print(f"    {key:6s}: " + ", ".join(f"{n} {x:+.2e}" for n, x in zip(names, res_h)) + f"; against h = 0.005: " + ", ".join(f"{n} {x:+.2e}" for n, x in zip(names, RES[key][0])))
+    except Exception as ex:
+        print(f"    not computable: {ex!r}")
+
+    if rn:
+        print(f"\n== Post hoc (gates nothing): a second roundoff realization of the new members at h = {H:g} (p*_h bisected from another bracket), {rn}")
+        for i, (nm, spec, _) in enumerate(points):
+            e2 = r.load_point(os.path.join(rn, "runs"), spec, H)
+            if "err" in e2:
+                print(f"    {nm}: not available ({e2['err'][:80]})")
+                continue
+            E._E[(nm + "_rn", H)] = e2
+            q1, q2 = E.read(nm + "_rn", EPS_A), E.read(nm + "_rn", EPS_B)
+            row = []
+            for key in PRED_KEYS:
+                f = fits[key]
+                q = q2 if f["eps"] == EPS_B else q1
+                res_r = bl.resid(f, {nm: q}, (nm,))[0][0]
+                row.append(f"{key} {res_r:+.2e} ({res_r - RES[key][0][i]:+.1e})")
+            print(f"    {nm}: M(rn) - M {q1['M'] - P1[nm]['M']:+.1e}; M - predicted (change): " + "; ".join(row))
+    return finish(t0)
+
+
+def spearman(x, y):
+    rx, ry = np.argsort(np.argsort(x)), np.argsort(np.argsort(y))
+    return float(np.corrcoef(rx, ry)[0, 1])
 
 
 def main():
@@ -365,6 +759,8 @@ def main():
     PART = opts.get("part", "record")
     if "mutate" in opts:
         MUT = opts["mutate"]
+        if MUT not in KNOWN:
+            raise SystemExit(f"unknown mutation {MUT}; known: {', '.join(KNOWN)}")
         if "baseline" in opts:
             BASE.update(ln.split("]", 1)[1].split(":", 1)[0].strip() for ln in open(opts["baseline"]) if ln.startswith("[FAIL]"))
         s5.MUT = s4.MUT = s3.MUT = r.MUT = b.MUT = m.MUT = g.MUT = sm.MUT = bl.MUT = rf.MUT = es.MUT = MUT
@@ -375,6 +771,9 @@ def main():
         tl.LMUT = MUT if MUT in ("asym_sign",) else None
         if MUT == "crit_dm":
             sm.CRIT["dm"] = 2.0
+        if MUT == "pfit_break":                  # #295's hat-matrix leave-one-out scaled by 1.01: PFIT's two leave-one-out routes must agree
+            _hat = s3.loo_hat
+            s3.loo_hat = lambda *a, **k: _hat(*a, **k) * 1.01
     import platform
     import numba as nb
     print(f"settled_mass_route6.py {cmd} {opts}: numba {nb.__version__}, numpy {np.__version__}, python {platform.python_version()}, {platform.node()}, mutation {MUT}, {time.strftime('%Y-%m-%d %H:%M:%S')}", flush=True)
