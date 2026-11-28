@@ -102,13 +102,13 @@ def linear_checks():
     check("LIN1", "the code of the prediction: unstable W^2 at n = 4 against #195's (checks.W_EXACT[4]) and v/P(t = 10) at n = 3 against #272's",
           e1 <= L["w2_bar"] and e2 <= L["n3_bar"],
           f"W^2 {lr['w2']:.7f} (h = {L['hs'][0]:g}: {lr['w2_h'][0]:.7f}, {L['hs'][1]:g}: {lr['w2_h'][1]:.7f}) against {W2:.7f}: relative {e1:.1e} (bar {L['w2_bar']:g}); "
-          f"n = 3: v/P(10) = {r3['v'][i10]:.5f} against {L['n3_ref']} (difference {e2:.1e}, bar {L['n3_bar']:g})")
+          f"n = 3: v/P(10) = {r3['v'][i10]:.6f} against {L['n3_ref']} (difference {e2:.1e}, bar {L['n3_bar']:g})")
     i0, i1 = int(round(L["win"][0] / 0.1)), int(round(L["win"][1] / 0.1))
     rate = (math.log(abs(lr["v"][i1])) - math.log(abs(lr["v"][i0]))) / (L["win"][1] - L["win"][0])
     print("    LIN D = 6 (n = 4) linear response, per unit P (P = %.5f for the Gaussian datum, centre %g, width %g): " % (lr["P"], L["c"], L["w"])
           + "; ".join("t = %d: Y/P %.4f, v/P %.5f" % (tt, lr["Y"][int(round(tt / 0.1))] / lr["P"], lr["v"][int(round(tt / 0.1))]) for tt in (4, 6, 8, 10, 12, 15)))
     check("LIN2", f"the prediction: the linear response at D = 6 is a constant throat speed, |d ln v / dt| <= {L['rate_bar']:g} over t in {L['win']}", abs(rate) <= L["rate_bar"],
-          f"d ln v/dt = {rate:+.2e}; v/P = {lr['v'][i0]:.5f} at t = {L['win'][0]:g}, {lr['v'][i1]:.5f} at {L['win'][1]:g}; (n = 3: {(math.log(abs(r3['v'][i1])) - math.log(abs(r3['v'][i0]))) / (L['win'][1] - L['win'][0]):+.2e})")
+          f"d ln v/dt = {rate:+.2e}; v/P = {lr['v'][i0]:.6f} at t = {L['win'][0]:g}, {lr['v'][i1]:.6f} at {L['win'][1]:g}; (n = 3: {(math.log(abs(r3['v'][i1])) - math.log(abs(r3['v'][i0]))) / (L['win'][1] - L['win'][0]):+.2e})")
     return lr
 
 
@@ -130,11 +130,11 @@ def load_all(base, base228):
     return ents
 
 
-def load_delta(delta, base, base228, Bs):
+def load_delta(delta, base, base228, Bs, hks=(1, 2)):
     """The pairs at a delta other than 1e-10 (delta = 1e-11 at h = 0.0025 for LIN3): written by `g_d6.py drift stall --delta=...` into this task's stall_drift; p*_h from whichever record holds its bisection."""
     out = {}
     for B in Bs:
-        for hk in (1, 2):
+        for hk in hks:
             h = th.CRIT["H"][4][hk]
             pr = td.load_pair(lambda sd: os.path.join(base, "stall_drift", td.stall_name(6, B, h, delta, sd)))
             if pr is None:
@@ -291,8 +291,32 @@ def posthoc_rho(V11):
         r10 = [val(V11.get((B, hk)), "rd10") for hk in (1, 2)]
         rho = [(y / x - 1.0) if (math.isfinite(x) and math.isfinite(y) and x > 0) else float("nan") for x, y in zip(r8, r10)]
         rr = (rich(r10[0], r10[1]) / rich(r8[0], r8[1]) - 1.0) if all(math.isfinite(v) for v in r8 + r10) else float("nan")
-        print(f"       B {B:g}: rdot(8) {fmt(r8, '{:.5f}')}, rdot(10) {fmt(r10, '{:.5f}')}; rho {fmt(rho, '{:+.4f}')}, Richardson rho {rr:+.4f}")
+        print(f"       B {B:g}: rdot(8) {fmt(r8, '{:.6f}')}, rdot(10) {fmt(r10, '{:.6f}')}; rho {fmt(rho, '{:+.4f}')}, Richardson rho {rr:+.4f}")
     pr_table(expo_table(V11, Bs), qs=("rd8", "rd10"), tag="EXP11")
+
+
+def posthoc_order(base, base228, I2, Bs=(0.01, 0.014, 0.03)):
+    """Post hoc (README part 2d), gates nothing: rdot(8) (delta = 1e-10) and rdot(10) (delta = 1e-11, inside the window) at h = 0.005, 0.0025, 0.00125, the observed order log2((x0 - x1)/(x1 - x2)),
+    the value extrapolated with that order, and the exponent between the B at hand from the extrapolated values."""
+    print("    PHORD (post hoc, gates nothing): rdot at h = 0.005, 0.0025, 0.00125, observed order, extrapolation with it")
+    ext = {}
+    for delta, q in ((C["delta"], "rd8"), (C["delta2"], "rd8"), (C["delta2"], "rd10")):
+        E = load_delta(delta, base, base228, Bs, hks=(0, 1, 2))
+        V = {k: entry_values(e, I2) for k, e in sorted(E.items())}
+        for B in Bs:
+            x = [val(V.get((B, hk)), q) for hk in (0, 1, 2)]
+            if not all(math.isfinite(v) for v in x):
+                print(f"       delta {delta:g} B {B:g} {q}: {fmt(x, '{:.6f}')} (not all three h inside the window)")
+                continue
+            ratio = (x[0] - x[1]) / (x[1] - x[2]) if x[1] != x[2] else float("nan")
+            order = math.log2(ratio) if ratio > 0 else float("nan")
+            xe = x[2] + (x[2] - x[1]) / (2 ** order - 1) if math.isfinite(order) else float("nan")
+            ext[(delta, q, B)] = xe
+            print(f"       delta {delta:g} B {B:g} {q}: {fmt(x, '{:.6f}')}, order {order:.2f}, extrapolated {xe:.6f}, second-order Richardson {(4 * x[2] - x[1]) / 3:.6f}")
+    for key in ((C["delta"], "rd8"), (C["delta2"], "rd8"), (C["delta2"], "rd10")):
+        vals = [(B, ext.get((key[0], key[1], B))) for B in Bs]
+        vals = [(B, v) for B, v in vals if v is not None and math.isfinite(v)]
+        print(f"       exponents of the extrapolated {key[1]} (delta {key[0]:g}): " + "; ".join(f"B {a:g} to {b:g}: {expo(vb, va, b, a):.3f}" for (a, va), (b, vb) in zip(vals[:-1], vals[1:])))
 
 
 def chk_PLX():
@@ -381,9 +405,9 @@ def analyze(base, base228, mutation=None, quick=False):
               f"t_L = {V['tL'] if V['tL'] is None else round(V['tL'], 2)}; windows linear at t = 8, 10, 12: {[V['wok'][t] for t in C['ts']]}")
         rd = V["rdw"][C["vwin"]]
         f = V["fit"]
-        print(f"    DR B={B:g} h={h:g} ({V['src']}): t_L {V['tL'] if V['tL'] is None else round(V['tL'], 2)} (series to t = {V['tmax']:.1f}); r_th - 1 at t = 8, 10, 12: {fmt(V['R'], '{:.5f}')}; local rdot (+-{C['vwin']}) "
-              + ", ".join((f"{x:+.5f}" if C["vwin"] in V["wok"][t] else f"({x:+.5f})") for x, t in zip(rd, C["ts"]))
-              + f" (parentheses: the pair is not linear over the window); fit rdot_inf {f['inf']:+.5f} +- {f['se_inf']:.1e}, kappa {f['kappa']:.3f}, n {f['n']} (t {f['t0']:.1f} to {f['t1']:.1f}), "
+        print(f"    DR B={B:g} h={h:g} ({V['src']}): t_L {V['tL'] if V['tL'] is None else round(V['tL'], 2)} (series to t = {V['tmax']:.1f}); r_th - 1 at t = 8, 10, 12: {fmt(V['R'], '{:.6f}')}; local rdot (+-{C['vwin']}) "
+              + ", ".join((f"{x:+.6f}" if C["vwin"] in V["wok"][t] else f"({x:+.6f})") for x, t in zip(rd, C["ts"]))
+              + f" (parentheses: the pair is not linear over the window); fit rdot_inf {f['inf']:+.6f} +- {f['se_inf']:.1e}, kappa {f['kappa']:.3f}, n {f['n']} (t {f['t0']:.1f} to {f['t1']:.1f}), "
               + ("converged" if V["conv"] else "NOT converged"))
     print("    E_net = (B^2 - p*_h^2) I_2 (I_2 = %.4f); P_impl = rdot / (v/P) of the linear response at D = 6 (v/P = %.5f at t = 10); P_impl / E_net where the pair is linear; rdot / E_net, rdot_inf / E_net^(3/2) where converged"
           % (I2, lr["v"][100]))
@@ -392,10 +416,10 @@ def analyze(base, base228, mutation=None, quick=False):
         for i, t in enumerate(C["ts"]):
             x = val(V, ("rd8", "rd10", "rd12")[i])
             if math.isfinite(x):
-                s.append(f"t = {t:g}: rdot {x:.5f}, P_impl/E_net {x / lr['v'][int(round(t / 0.1))] / V['E']:.4f}, rdot/E_net {x / V['E']:.4f}")
+                s.append(f"t = {t:g}: rdot {x:.6f}, P_impl/E_net {x / lr['v'][int(round(t / 0.1))] / V['E']:.4f}, rdot/E_net {x / V['E']:.4f}")
         if V["conv"]:
-            s.append(f"rdot_inf {V['fit']['inf']:.5f}: P_impl/E_net {V['fit']['inf'] / lr['v'][-1] / V['E']:.4f}, rdot_inf/E_net^1.5 {V['fit']['inf'] / V['E'] ** 1.5:.4f}")
-        print(f"       B {B:g} h {V['h']:g}: E_net {V['E']:.5f}; " + ("; ".join(s) if s else "no value inside the linear window"))
+            s.append(f"rdot_inf {V['fit']['inf']:.6f}: P_impl/E_net {V['fit']['inf'] / lr['v'][-1] / V['E']:.4f}, rdot_inf/E_net^1.5 {V['fit']['inf'] / V['E'] ** 1.5:.4f}")
+        print(f"       B {B:g} h {V['h']:g}: E_net {V['E']:.6f}; " + ("; ".join(s) if s else "no value inside the linear window"))
     Bs = sorted({B for B, _ in Vs})
     print("    local exponents of a ~ B^alpha over the nine B at the finest h with both B (window part: spread over the windows inside the linear window; resolution part: h = 0.00125 minus 0.0025 (#228's sign) where both B have both h):")
     rows = expo_table(Vs, Bs)
@@ -405,15 +429,16 @@ def analyze(base, base228, mutation=None, quick=False):
     for (B, hk), V in sorted(V11.items()):
         rd = V["rdw"][C["vwin"]]
         print(f"    DR B={B:g} h={V['h']:g} delta = {C['delta2']:g} (I325): t_L {V['tL'] if V['tL'] is None else round(V['tL'], 2)}; local rdot (+-{C['vwin']}) "
-              + ", ".join((f"{x:+.5f}" if C["vwin"] in V["wok"][t] else f"({x:+.5f})") for x, t in zip(rd, C["ts"])) + f"; fates {V['fate']}")
+              + ", ".join((f"{x:+.6f}" if C["vwin"] in V["wok"][t] else f"({x:+.6f})") for x, t in zip(rd, C["ts"])) + f"; fates {V['fate']}")
         check(f"JOB6d[B={B:g} h={V['h']:g}]", f"the pair at delta = {C['delta2']:g} has fates (collapse, expansion) on #40's events", V["fate"] == (-1, 1), f"fates {V['fate']}")
         V10 = Vs.get((B, hk))
         a, b = val(V10, "rd8"), val(V, "rd8")
         b = b * (1.05 if lmut("dl_scale") else 1.0)
         ok = None if not (math.isfinite(a) and math.isfinite(b)) else abs(b / a - 1.0) <= C["dlt"]
         check(f"DLT[B={B:g} h={V['h']:g}]", f"rdot(8) of the pairs at delta = {C['delta2']:g} and {C['delta']:g} agree within {C['dlt']:.0%} (the mean is the tuned member)", ok,
-              "no value inside the window" if ok is None else f"{b:.5f} against {a:.5f}: {b / a - 1:+.2e}")
+              "no value inside the window" if ok is None else f"{b:.6f} against {a:.6f}: {b / a - 1:+.2e}")
     posthoc_rho(V11)
+    posthoc_order(base, base228, I2)
     lin3r = lin3(V11)
     check("LIN3", f"the shape in the linear limit: rho(B) = rdot(10)/rdot(8) - 1 of the pairs at delta = {C['delta2']:g} (h = 0.0025) falls strictly over B in {C['rho']['Bs']} and ends <= {C['rho']['last_max']}", lin3r[0], lin3r[1])
     lin4r = lin4(Vs)
