@@ -5,7 +5,10 @@ November 2026, issue [#172](https://github.com/nmoinvaz/negative-mass/issues/172
 continues [`conical_limit.md`](conical_limit.md) (#159), [`conical_attraction.md`](conical_attraction.md) (#168) and the
 Frobenius route of [`bessel_closure.md`](bessel_closure.md) (#162). It imports from the repository only the series solver
 of `conical_limit.py` and `det_classify.conical_N` (a comparison target); the Ricci tensor, the null pair, the Frobenius
-coefficients, the series arithmetic and the numerics are its own code.
+coefficients, the series arithmetic and the numerics are its own code. Rederived independently in #347
+([`conical_closure_ind.md`](conical_closure_ind.md)): own Ricci tensor, a different factorization of R₃, own Frobenius
+coefficients and series arithmetic; the coefficients of ρ³O± through ν⁸ and ρ⁶O₊O₋ = −4096F_∞⁴η⁻⁸ + O(η⁻¹⁰ ln η) are
+reproduced (*checked symbolically*; #159's series is shared as input).
 
 Status words as in AGENTS.md: **proved** (by hand), **checked symbolically** (to the order computed, not proved for all
 orders), **numerical evidence**, **conditional** (hypothesis named).
@@ -230,9 +233,10 @@ Statements only; ℝ throughout.
 
 - **Scope.** The branch writes `conical_closure.py`, `.md` and `_output.txt`, the files the issue names.
 - **Rerun on the Mac** (`--no-controls`, 259 s): 11 of 11, equal to the output of record apart from timings.
-- **Not independently rederived here.** An independent check needs its own null pair of R₃ on the conical family, which is a task in
-  itself. It is #347 (the scale-invariant product O₊O₋ = −4096 F_∞⁴ η⁻⁸ ρ⁻⁶ at leading order is the natural target,
-  since it does not depend on the normalization of k and m).
+- **Independently rederived in #347** ([`conical_closure_ind.md`](conical_closure_ind.md)): its own Ricci tensor, null
+  pair (the roots of the quadratic on t = 0), Frobenius coefficients and series arithmetic. It gives the same ρ³O± through ν⁸
+  and ρ⁶O₊O₋ = −4096 F_∞⁴ η⁻⁸ with no C, and its a₄,₁ mutations move the coefficient as predicted. The step from the formal
+  series to actual solutions (§5, *conditional*) is not rederived there.
 - **Applied.** `det_classify.md` (the table row, an update after #159's paragraph, §10 and §12), `conical_limit.md` §6 (c), and
   `two_scalars.md`'s "Not covered" bullet; `conical_global.md`'s answer names the result.
 - **Follow-ups.** Recommended tasks 1 and 2 are #348 and #349.

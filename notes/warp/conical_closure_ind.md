@@ -189,3 +189,12 @@ in #347** ([`conical_closure_ind.md`](conical_closure_ind.md)): …; the step fr
 (§5, *conditional*) is not rederived there."
 
 In the table of the Answer, the row "what the order rests on" may add "(independent route: #347)".
+
+## Coordinator's review (2026-11-28)
+
+Reviewed on the Mac (raw `I347-mac-review`, eea4bd47), with criteria declared before any rerun:
+- **Independence.** The script imports nothing from the repository (the standard library, sympy, mpmath).
+- **Rerun.** `--no-controls` reproduces the 11 check lines of the output of record apart from the timings.
+- **Controls.** `b41-plus` and `obs-sign` fail exactly their declared checks.
+- **Applied.** The proposed text is in `conical_closure.md`: its first paragraph, and its review bullet, now "independently
+  rederived".
