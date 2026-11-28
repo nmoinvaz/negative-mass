@@ -1,0 +1,155 @@
+settled_mass_mode1.py analyze {'raw': '/Users/nathan/Source/negative-mass-raw/I340-mac', 'runs': '/Users/nathan/Source/negative-mass-raw/I340-mac/runs', 'devref': '/Users/nathan/Source/negative-mass-raw/I340-mac/dev/runs_dev'}: numpy 2.5.4, python 3.14.7, Nathans-MacBook-Air-M5-3.local, 2026-11-28 15:52:42
+    Mac scan at h = 0.005 (my code): lambda 1.1466 (printed 1.1466); e11 +0.0020 +0.0000 (printed +0.0020 +0.0000); e12 -0.0446 -0.0492 (printed -0.0446 -0.0492); in-fit scatter of dT 0.0000, 0.0014
+[pass] R318: this code's LIFE on the Mac's stored scan reproduces #318's printed lambda, m1(e11), m1(e12) (both crossing pairs) to 5e-5
+== PL3: planted first-order mode through the measurement (h = 0.005; lambda 1.1466, beta 0.1, gamma 0.3; levels a (0.05, 0.02), b (0.88, 1.85); planted drift of dT per decade (0.0071, 0.0046); 16 phase seeds)
+    e12 pair 1: planted -0.140, recovered mean -0.1407 (sd 0.0024 over 16 phases), error 0.0007 against 5 % tolerance 0.0070: ok
+    e12 pair 2: planted -0.140, recovered mean -0.1401 (sd 0.0017 over 16 phases), error 0.0001 against 5 % tolerance 0.0070: ok
+    e12 pair 1: planted -0.045, recovered mean -0.0456 (sd 0.0018 over 16 phases), error 0.0006 against 5 % tolerance 0.0022: ok
+    e12 pair 2: planted -0.045, recovered mean -0.0445 (sd 0.0017 over 16 phases), error 0.0005 against 5 % tolerance 0.0022: ok
+    e12 pair 1: planted +0.000, recovered mean -0.0005 (sd 0.0019 over 16 phases), error 0.0005 against tolerance 0.0020: ok
+    e12 pair 2: planted +0.000, recovered mean +0.0005 (sd 0.0017 over 16 phases), error 0.0005 against tolerance 0.0020: ok
+    e11 pair 1: planted +0.000, recovered mean -0.0001 (sd 0.0016 over 16 phases), error 0.0001 against tolerance 0.0020: ok
+    e11 pair 2: planted +0.000, recovered mean -0.0000 (sd 0.0018 over 16 phases), error 0.0000 against tolerance 0.0020: ok
+    e12 pair 1: planted +0.045, recovered mean +0.0446 (sd 0.0025 over 16 phases), error 0.0004 against 5 % tolerance 0.0022: ok
+    e12 pair 2: planted +0.045, recovered mean +0.0457 (sd 0.0017 over 16 phases), error 0.0007 against 5 % tolerance 0.0022: ok
+    e12 pair 1: planted +0.140, recovered mean +0.1399 (sd 0.0022 over 16 phases), error 0.0001 against 5 % tolerance 0.0070: ok
+    e12 pair 2: planted +0.140, recovered mean +0.1407 (sd 0.0015 over 16 phases), error 0.0007 against 5 % tolerance 0.0070: ok
+[pass] PL3: the planted first-order mode (m1 = -0.14, -0.045, 0, +0.045, +0.14 at e12; 0 at e11) is recovered to 5 % (0.002 for 0) in the mean over 16 phase seeds, scatter <= 0.004  (worst error/tolerance 0.30; largest scatter 0.0025)
+
+== Part 1: #285's stored runs (the Windows laptop), m1 by the Mac's lambda and c(delta) at the same h
+    Mac scan h = 0.005: lambda 1.1466, in-fit scatter of dT 0.0000, 0.0014; Mac's own m1 e11 +0.0020 +0.0000, e12 -0.0446 -0.0492
+    Mac scan h = 0.01: lambda 1.1474, in-fit scatter of dT 0.0000, 0.0028; Mac's own m1 e11 +0.0041 +0.0041, e12 +0.0081 +0.0150
+[pass] DATA: all 2 sets x 9 realizations x 2 h x 2 delta pairs exist; `runs` pairs sit at the Mac's p*_h and `runs_self` pairs at the realization's own; every bisection is one step wide; the Mac's bracket is #318's
+
+    h = 0.005, delta = 1e-12: realization | own p*_h - Mac's | x = D/delta (runs) | m1 runs: pair 1, pair 2, mean | m1 runs_self: pair 1, pair 2, mean
+      n0_s0   +1.137e-13  -0.1137  | -0.0728 -0.0775 -0.0752  | -0.0041 -0.0067 -0.0054
+      n64_s1  +1.307e-13  -0.1307  | -0.2764 -0.2807 -0.2785  | -0.0809 -0.0855 -0.0832
+      n64_s2  +9.663e-14  -0.0966  | -0.1509 -0.1534 -0.1521  | -0.0324 -0.0371 -0.0347
+      n64_s3  +1.478e-13  -0.1478  | +0.0061 +0.0014 +0.0037  | +0.1310 +0.1264 +0.1287
+      n64_s4  +1.933e-13  -0.1933  | -0.0547 -0.0573 -0.0560  | +0.1726 +0.1680 +0.1703
+      n64_s5  +9.663e-14  -0.0966  | +0.0425 +0.0379 +0.0402  | +0.0889 +0.0843 +0.0866
+      n64_s6  +1.933e-13  -0.1933  | -0.1250 -0.1276 -0.1263  | +0.0182 +0.0136 +0.0159
+      n64_s7  +1.307e-13  -0.1307  | -0.0990 -0.0996 -0.0993  | +0.0466 +0.0419 +0.0443
+      n64_s8  +1.933e-13  -0.1933  | -0.0587 -0.0613 -0.0600  | +0.1290 +0.1244 +0.1267
+
+    h = 0.005, delta = 1e-11: realization | own p*_h - Mac's | x = D/delta (runs) | m1 runs: pair 1, pair 2, mean | m1 runs_self: pair 1, pair 2, mean
+      n0_s0   +1.137e-13  -0.0114  | -0.0061 -0.0081 -0.0071  | +0.0041 +0.0020 +0.0030
+      n64_s1  +1.307e-13  -0.0131  | -0.0142 -0.0162 -0.0152  | -0.0041 -0.0041 -0.0041
+      n64_s2  +9.663e-14  -0.0097  | -0.0101 -0.0142 -0.0122  | -0.0000 -0.0041 -0.0020
+      n64_s3  +1.478e-13  -0.0148  | -0.0020 -0.0041 -0.0030  | +0.0203 +0.0182 +0.0193
+      n64_s4  +1.933e-13  -0.0193  | -0.0000 -0.0041 -0.0020  | +0.0142 +0.0122 +0.0132
+      n64_s5  +9.663e-14  -0.0097  | +0.0020 +0.0000 +0.0010  | +0.0122 +0.0101 +0.0111
+      n64_s6  +1.933e-13  -0.0193  | -0.0142 -0.0162 -0.0152  | +0.0061 +0.0020 +0.0041
+      n64_s7  +1.307e-13  -0.0131  | -0.0000 -0.0020 -0.0010  | +0.0020 +0.0000 +0.0010
+      n64_s8  +1.933e-13  -0.0193  | -0.0041 -0.0061 -0.0051  | +0.0142 +0.0101 +0.0122
+
+    h = 0.01, delta = 1e-12: realization | own p*_h - Mac's | x = D/delta (runs) | m1 runs: pair 1, pair 2, mean | m1 runs_self: pair 1, pair 2, mean
+      n0_s0   +5.686e-15  -0.0057  | +0.0122 +0.0150 +0.0136  | +0.0122 +0.0110 +0.0116
+      n64_s1  +4.548e-14  -0.0455  | +0.0122 +0.0110 +0.0116  | +0.0729 +0.0717 +0.0723
+      n64_s2  -5.684e-14  +0.0568  | -0.0000 -0.0012 -0.0006  | -0.0930 -0.0862 -0.0896
+      n64_s3  +0.000e+00  +0.0000  | +0.0446 +0.0474 +0.0460  | +0.0446 +0.0474 +0.0460
+      n64_s4  -2.842e-14  +0.0284  | +0.0608 +0.0636 +0.0622  | +0.0041 +0.0028 +0.0034
+      n64_s5  +4.548e-14  -0.0455  | +0.0284 +0.0312 +0.0298  | +0.1011 +0.0999 +0.1005
+      n64_s6  +0.000e+00  +0.0000  | +0.0162 +0.0191 +0.0176  | +0.0162 +0.0191 +0.0176
+      n64_s7  +5.686e-15  -0.0057  | +0.0567 +0.0596 +0.0581  | +0.0365 +0.0393 +0.0379
+      n64_s8  -5.683e-15  +0.0057  | -0.0041 +0.0028 -0.0006  | -0.0243 -0.0215 -0.0229
+
+    h = 0.01, delta = 1e-11: realization | own p*_h - Mac's | x = D/delta (runs) | m1 runs: pair 1, pair 2, mean | m1 runs_self: pair 1, pair 2, mean
+      n0_s0   +5.686e-15  -0.0006  | +0.0000 +0.0041 +0.0020  | +0.0041 +0.0041 +0.0041
+      n64_s1  +4.548e-14  -0.0045  | +0.0000 +0.0000 +0.0000  | +0.0081 +0.0081 +0.0081
+      n64_s2  -5.684e-14  +0.0057  | +0.0000 +0.0000 +0.0000  | -0.0081 -0.0041 -0.0061
+      n64_s3  +0.000e+00  +0.0000  | +0.0081 +0.0122 +0.0101  | +0.0081 +0.0122 +0.0101
+      n64_s4  -2.842e-14  +0.0028  | +0.0081 +0.0081 +0.0081  | +0.0041 +0.0041 +0.0041
+      n64_s5  +4.548e-14  -0.0045  | +0.0081 +0.0081 +0.0081  | +0.0081 +0.0122 +0.0101
+      n64_s6  +0.000e+00  +0.0000  | +0.0000 +0.0041 +0.0020  | +0.0000 +0.0041 +0.0020
+      n64_s7  +5.686e-15  -0.0006  | +0.0081 +0.0081 +0.0081  | +0.0081 +0.0081 +0.0081
+      n64_s8  -5.683e-15  +0.0006  | -0.0041 +0.0000 -0.0020  | +0.0000 +0.0041 +0.0020
+
+    (h 0.005, delta 1e-12) runs: mean of two pairs, nine realizations: slope -0.051 +- 0.868, intercept -0.0967 +- 0.1292, rms residual 0.0991 (n = 9)
+        eight noisy only: slope -0.096 +- 0.975, intercept -0.1052 +- 0.1489, rms residual 0.1068 (n = 8); pair 1: slope -0.046 +- 0.869; pair 2: slope -0.057 +- 0.866
+        runs_self (D = 0): eight noisy m1 mean +0.0568 (pair 1 +0.0591, pair 2 +0.0545), sample sd 0.0875 (pair 1 0.0875, pair 2 0.0876), sd of the nine 0.0845; sd x delta = 8.75e-14
+        runs: mean m1 -0.0893, mean x -0.1440, sd x 0.0404
+
+    (h 0.005, delta 1e-11) runs: mean of two pairs, nine realizations: slope +0.116 +- 0.575, intercept -0.0050 +- 0.0086, rms residual 0.0066 (n = 9)
+        eight noisy only: slope +0.139 +- 0.647, intercept -0.0045 +- 0.0099, rms residual 0.0071 (n = 8); pair 1: slope +0.115 +- 0.575; pair 2: slope +0.118 +- 0.578
+        runs_self (D = 0): eight noisy m1 mean +0.0068 (pair 1 +0.0081, pair 2 +0.0056), sample sd 0.0083 (pair 1 0.0084, pair 2 0.0082), sd of the nine 0.0078; sd x delta = 8.28e-14
+        runs: mean m1 -0.0066, mean x -0.0144, sd x 0.0040
+
+    (h 0.01, delta 1e-12) runs: mean of two pairs, nine realizations: slope -0.031 +- 0.282, intercept +0.0264 +- 0.0085, rms residual 0.0256 (n = 9)
+        eight noisy only: slope -0.039 +- 0.299, intercept +0.0280 +- 0.0096, rms residual 0.0271 (n = 8); pair 1: slope -0.030 +- 0.281; pair 2: slope -0.033 +- 0.284
+        runs_self (D = 0): eight noisy m1 mean +0.0207 (pair 1 +0.0197, pair 2 +0.0216), sample sd 0.0590 (pair 1 0.0601, pair 2 0.0579), sd of the nine 0.0552; sd x delta = 5.90e-14
+        runs: mean m1 +0.0264, mean x -0.0013, sd x 0.0321
+
+    (h 0.01, delta 1e-11) runs: mean of two pairs, nine realizations: slope -0.195 +- 0.528, intercept +0.0040 +- 0.0016, rms residual 0.0048 (n = 9)
+        eight noisy only: slope -0.208 +- 0.563, intercept +0.0043 +- 0.0018, rms residual 0.0051 (n = 8); pair 1: slope -0.208 +- 0.568; pair 2: slope -0.183 +- 0.517
+        runs_self (D = 0): eight noisy m1 mean +0.0048 (pair 1 +0.0035, pair 2 +0.0061), sample sd 0.0055 (pair 1 0.0059, pair 2 0.0053), sd of the nine 0.0052; sd x delta = 5.52e-14
+        runs: mean m1 +0.0041, mean x -0.0001, sd x 0.0032
+[pass] PL4: S1's code on planted data with the real offsets x_k and noise sd 0.005: slope +1 is inside the window [0.8, 1.2], slope 0 and -1 are outside  (slope +1: slope +0.958 +- 0.060 (in); slope 0: slope -0.040 +- 0.023 (out); slope -1: slope -1.050 +- 0.056 (out))
+    S1's resolving power (noise sd 0.0875, the real x_k, se of the slope 0.77): P(slope within [0.8, 1.2]) = 0.206 if the true slope is 1, 0.088 if it is 0
+[FAIL] S1: runs, h = 0.005, delta = 1e-12, nine realizations: the OLS slope of m1 on D_k/delta is within 20 % of 1  (slope -0.051 +- 0.868, intercept -0.0967 +- 0.1292, rms residual 0.0991 (n = 9))
+[FAIL] S1c-h0.005-e11: REPORTED, gates nothing: runs, h = 0.005, delta = 1e-11: the slope of m1 on D_k/delta within 20 % of 1  (slope +0.116 +- 0.575, intercept -0.0050 +- 0.0086, rms residual 0.0066 (n = 9))
+[FAIL] S1c-h0.01-e12: REPORTED, gates nothing: runs, h = 0.01, delta = 1e-12: the slope of m1 on D_k/delta within 20 % of 1  (slope -0.031 +- 0.282, intercept +0.0264 +- 0.0085, rms residual 0.0256 (n = 9))
+[FAIL] S1c-h0.01-e11: REPORTED, gates nothing: runs, h = 0.01, delta = 1e-11: the slope of m1 on D_k/delta within 20 % of 1  (slope -0.195 +- 0.528, intercept +0.0040 +- 0.0016, rms residual 0.0048 (n = 9))
+[pass] V12: e12's m1 of the Mac (both crossing pairs) is within 2 sd of the roundoff scatter (the eight realizations at their own p*_h, h = 0.005, delta = 1e-12), i.e. roundoff  (Mac -0.0446, -0.0492; sd 0.0875, 0.0876; |m1|/sd 0.51, 0.56)
+[pass] ZERO: REPORTED, gates nothing: the eight realizations' mean m1 at their own p*_h is within 2 sd/sqrt(8) of 0 (the const's zero is right), pair 1 and pair 2  (means +0.0591, +0.0545 against 0.0619, 0.0619)
+[pass] V12m: REPORTED, gates nothing: e12's m1 of the Mac within 2 sd of the realizations' own mean (the verdict centred on the mean)  (differences -0.1037, -0.1037)
+[pass] SCAL: REPORTED, gates nothing: sd(m1) x delta at 1e-11 over that at 1e-12 (h = 0.005) is within a factor 2 of 1 (a roundoff of the threshold in p scales as 1/delta)  (ratio 0.95)
+
+== Part 1, post hoc (added after the first development run; gates nothing)
+    (h 0.005, delta 1e-12) Delta_k = m1(runs) - m1(runs_self) against x_k: slope +1.031 +- 0.381, intercept +0.0093 +- 0.0567, rms residual 0.0435 (n = 9); mean Delta -0.1392 against mean x -0.1440; rms of Delta - x 0.0387
+    (h 0.005, delta 1e-11) Delta_k = m1(runs) - m1(runs_self) against x_k: slope +0.911 +- 0.454, intercept +0.0001 +- 0.0068, rms residual 0.0052 (n = 9); mean Delta -0.0131 against mean x -0.0144; rms of Delta - x 0.0048
+    (h 0.01, delta 1e-12) Delta_k = m1(runs) - m1(runs_self) against x_k: slope +1.548 +- 0.115, intercept +0.0087 +- 0.0035, rms residual 0.0105 (n = 9); mean Delta +0.0068 against mean x -0.0013; rms of Delta - x 0.0206
+    (h 0.01, delta 1e-11) Delta_k = m1(runs) - m1(runs_self) against x_k: slope +1.094 +- 0.267, intercept -0.0005 +- 0.0008, rms residual 0.0024 (n = 9); mean Delta -0.0007 against mean x -0.0001; rms of Delta - x 0.0022
+[pass] PAIRED: REPORTED, gates nothing: runs minus runs_self (paired by realization), h = 0.005, delta = 1e-12: the slope of Delta on D_k/delta is within 20 % of 1  (slope +1.031 +- 0.381, intercept +0.0093 +- 0.0567, rms residual 0.0435 (n = 9))
+    h = 0.005, runs_self: D_eff = m1 delta of each realization, delta = 1e-12 against 1e-11 (nine): correlation +0.914, slope +0.983 +- 0.165; mean D_eff +4.99e-14 (1e-12), +6.42e-14 (1e-11); sd 8.45e-14, 7.85e-14
+[pass] CORR: REPORTED, gates nothing: runs_self, h = 0.005: the effective offset D_eff = m1 delta of a realization at delta = 1e-12 and 1e-11 correlates (r > 0.7: the offset is the realization's, not each pair's)  (r = +0.914)
+    h = 0.01, runs_self: D_eff = m1 delta of each realization, delta = 1e-12 against 1e-11 (nine): correlation +0.936, slope +1.000 +- 0.142; mean D_eff +1.96e-14 (1e-12), +4.73e-14 (1e-11); sd 5.52e-14, 5.17e-14
+
+== Part 2: pairs at the Mac's p*_h + s, h = 0.005 (runs from /Users/nathan/Source/negative-mass-raw/I340-mac/runs)
+[pass] RUNS2: all 11 centres x 2 delta pairs of part 2 exist
+[pass] DEVREC: the 22 pairs of record equal the development pairs (crossing indices, ps, locus arrays) bit for bit
+
+    delta = 1e-12: centre | shift (realized) | s/delta | m1 pair 1, pair 2, mean | m1 - s/delta
+      z0      +0.0000e+00  +0.0000  | -0.0446 -0.0492 -0.0469  | -0.0469
+      p1e-14  +1.0001e-14  +0.0100  | -0.0547 -0.0593 -0.0570  | -0.0670
+      m1e-14  -1.0001e-14  -0.0100  | -0.0162 -0.0188 -0.0175  | -0.0075
+      p4e-14  +3.9999e-14  +0.0400  | +0.0041 -0.0006 +0.0017  | -0.0383
+      m4e-14  -3.9999e-14  -0.0400  | +0.0081 +0.0034 +0.0058  | +0.0458
+      p7e-14  +7.0000e-14  +0.0700  | +0.0446 +0.0399 +0.0422  | -0.0278
+      m7e-14  -7.0000e-14  -0.0700  | -0.0809 -0.0855 -0.0832  | -0.0132
+      p1e-13  +1.0000e-13  +0.1000  | +0.1130 +0.1104 +0.1117  | +0.0117
+      m1e-13  -1.0000e-13  -0.1000  | -0.0749 -0.0795 -0.0772  | +0.0228
+      p2e-13  +2.0000e-13  +0.2000  | +0.1627 +0.1582 +0.1605  | -0.0395
+      m2e-13  -2.0000e-13  -0.2000  | -0.1883 -0.1888 -0.1886  | +0.0114
+
+    delta = 1e-11: centre | shift (realized) | s/delta | m1 pair 1, pair 2, mean | m1 - s/delta
+      z0      +0.0000e+00  +0.0000  | +0.0020 +0.0000 +0.0010  | +0.0010
+      p1e-14  +1.0001e-14  +0.0010  | -0.0000 -0.0020 -0.0010  | -0.0020
+      m1e-14  -1.0001e-14  -0.0010  | -0.0020 -0.0041 -0.0030  | -0.0020
+      p4e-14  +3.9999e-14  +0.0040  | -0.0020 -0.0041 -0.0030  | -0.0070
+      m4e-14  -3.9999e-14  -0.0040  | -0.0081 -0.0101 -0.0091  | -0.0051
+      p7e-14  +7.0000e-14  +0.0070  | +0.0041 +0.0020 +0.0030  | -0.0040
+      m7e-14  -7.0000e-14  -0.0070  | -0.0041 -0.0081 -0.0061  | +0.0009
+      p1e-13  +1.0000e-13  +0.0100  | +0.0081 +0.0041 +0.0061  | -0.0039
+      m1e-13  -1.0000e-13  -0.0100  | -0.0101 -0.0142 -0.0122  | -0.0022
+      p2e-13  +2.0000e-13  +0.0200  | +0.0162 +0.0142 +0.0152  | -0.0048
+      m2e-13  -2.0000e-13  -0.0200  | -0.0162 -0.0182 -0.0172  | +0.0028
+[pass] REP0: the pair at s = 0 equals the Mac's stored I267 pair (crossing indices, ps, locus arrays) bit for bit, e12 and e11  (e12: equal; e11: equal)
+
+    delta = 1e-12: the four issue shifts: p1e-14 pred +0.0100 got -0.0101 (off 0.0201 vs 0.0020: MISS); m1e-14 pred -0.0100 got +0.0294 (off 0.0394 vs 0.0020: MISS); p4e-14 pred +0.0400 got +0.0486 (off 0.0086 vs 0.0080: MISS); m4e-14 pred -0.0400 got +0.0527 (off 0.0927 vs 0.0080: MISS)
+[FAIL] P2: delta = 1e-12: m1(s) - m1(0) differs from s/delta by at most 20 % of s/delta at each of the four issue shifts (+-1e-14, +-4e-14)  (0 of 4)
+    delta = 1e-12: all 11 centres: slope +0.856 +- 0.095, intercept -0.0135 +- 0.0097, rms residual 0.0321 (n = 11)
+[pass] P2S: delta = 1e-12: over the 11 centres the OLS slope of m1 on s/delta is within 20 % of 1  (slope +0.856 +- 0.095, intercept -0.0135 +- 0.0097, rms residual 0.0321 (n = 11))
+[pass] P2n: REPORTED, gates nothing: delta = 1e-12: |m1(s) - m1(0) - s/delta| <= 2 sqrt(2) sd8 (sd8 = 0.0875, part 1's roundoff scatter at h = 0.005) at the four issue shifts  (p1e-14 0.0201, m1e-14 0.0394, p4e-14 0.0086, m4e-14 0.0927)
+    delta = 1e-12: OFF: mean over the ten shifted centres of m1 - s/delta = -0.0102 +- 0.0107 (sd 0.0340); m1(0) = -0.0469; |O - m1(0)|/se 3.42, |O|/se 0.95: roundoff
+    delta = 1e-12: ISSUE (literal, against -0.045): |m1(s) + 0.045| at the four shifts 0.0120, 0.0275, 0.0467, 0.0508; after subtracting s/delta 0.0220, 0.0375, 0.0067, 0.0908
+
+    delta = 1e-11: the four issue shifts: p1e-14 pred +0.0010 got -0.0020 (off 0.0030 vs 0.0002: MISS); m1e-14 pred -0.0010 got -0.0041 (off 0.0031 vs 0.0002: MISS); p4e-14 pred +0.0040 got -0.0041 (off 0.0081 vs 0.0008: MISS); m4e-14 pred -0.0040 got -0.0101 (off 0.0061 vs 0.0008: MISS)
+[FAIL] P2c: REPORTED, gates nothing: delta = 1e-11: m1(s) - m1(0) differs from s/delta by at most 20 % of s/delta at each of the four issue shifts (+-1e-14, +-4e-14)  (0 of 4)
+    delta = 1e-11: all 11 centres: slope +0.814 +- 0.070, intercept -0.0024 +- 0.0007, rms residual 0.0024 (n = 11)
+[pass] P2Sc: REPORTED, gates nothing: delta = 1e-11: over the 11 centres the OLS slope of m1 on s/delta is within 20 % of 1  (slope +0.814 +- 0.070, intercept -0.0024 +- 0.0007, rms residual 0.0024 (n = 11))
+[pass] P2nc: REPORTED, gates nothing: delta = 1e-11: |m1(s) - m1(0) - s/delta| <= 2 sqrt(2) sd8 (sd8 = 0.0083, part 1's roundoff scatter at h = 0.005) at the four issue shifts  (p1e-14 0.0030, m1e-14 0.0031, p4e-14 0.0081, m4e-14 0.0061)
+    delta = 1e-11: OFF: mean over the ten shifted centres of m1 - s/delta = -0.0027 +- 0.0009 (sd 0.0029); m1(0) = +0.0010; |O - m1(0)|/se 4.07, |O|/se 2.97: neither
+    delta = 1e-11: ISSUE (literal, against -0.045): |m1(s) + 0.045| at the four shifts 0.0440, 0.0420, 0.0420, 0.0359; after subtracting s/delta 0.0430, 0.0430, 0.0380, 0.0399
+
+23 checks (12 reported, gating nothing), 2 gating checks failed, 4 non-gating checks failed; 1 s
