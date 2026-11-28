@@ -299,9 +299,13 @@ CLD's `matter/LITERATURE.md` §8 already lists μ(D) as a "cheap side test".
 - **Non-spherical ghost modes** (ψ ∝ Y_ℓ, ℓ ≥ 1). These are still test fields, with the ℓ(ℓ + n − 1)/r² term added to
   §1.1's equations.
   - [MGG99] show that all non-spherical perturbations of the coupled problem decay at D = 4. The ghost's ℓ ≥ 1 test
-    field is a different operator and has not been computed.
+    field is a different operator.
   - It is expected to decay faster than ℓ = 0 (**conjecture**).
-  - It needs the ℓ term in CLD's crate or an independent f64 shooting code, about a day.
+  - Done in float64 at D = 4, 5, 6 ([`ghost_l1.md`](wormhole_next/ghost_l1.md), issue #36), on CLD's background with the
+    ℓ term added in new code (CLD's kernel has none). The ℓ = 0 control to 10⁻⁹ is met at D = 4 only. At D = 5 and 6 no
+    ℓ = 1 or 2 mode with |Im λ| < ω/2 has Re λ > μ₀ − 0.08, and the real axis has none down to about −2. At D = 4 the count
+    depends on the truncation, so the conjecture is not resolved there (**numerical evidence**). The rates are not located.
+    The double-double port is #350.
 
 ## 3. Ranked list
 
@@ -310,7 +314,7 @@ CLD's `matter/LITERATURE.md` §8 already lists μ(D) as a "cheap side test".
 | 1 | Correct BW §3 and §6.2, CG §2.3, §4.3 and §5.3, and PLAN with CLD's counts and the pilot's μ (draft in §5) | the stale "untested" | an hour of editing, no CPU | §1.2, §1.3 |
 | 2 | Finish the ghost sector on CLD's code (§4) | the escape, as numerical evidence on all of 4 ≤ D ≤ 78; BW's exponent and δ_Q as functions of D; a test of μ∞ = −1 | about 10 h of CPU at 2–4 threads; no new code | `ghost_mu.py`, CLD's `modecount_test.py` and `modecount_test_axis.py`, states at D = 4–67 in CLD's `hp/data` |
 | 3 | One unstable mode in every D for the symmetric wormhole (§2.1) | Paper III's type I reading on a proof | about a day, analytic with sympy checks | Paper III's master equation, [CPS20]'s D = 4 argument |
-| 4 | Non-spherical ghost modes, ℓ ≥ 1 (§2.6) | whether a non-spherical admixture also fades | about a day | §1.1's equations |
+| 4 | Non-spherical ghost modes, ℓ ≥ 1 (§2.6) | whether a non-spherical admixture also fades | float64 done (#36); double-double is #350 | `ghost_l1.py` (float64) |
 | 5 | μ∞ from the inner problem's linear Stokes condition (§1.5) | **done (#34)**: −1.0020 ± 0.0026 at M = 5, consistent with −1; its truncation sequence has two terms | new code `mu_inf_stokes.py` on CLD's `solver/inner_stokes` | the refined inner background |
 | 6 | Paper III: Ω₁ derived, Ω₂ computed and identified (§2.2) | the next order | a day each | `matched.py`, `order3.py` |
 | 7 | The charged pair's merge, ε₂*(D − 2)² → 1, at leading order (§2.4) | a closed form for the merge | hours | `wip/wormhole-general` (its session) |

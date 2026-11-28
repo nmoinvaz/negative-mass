@@ -125,6 +125,12 @@ not cover |Im λ| > ω/2, Re λ > 0.08, other D, or l ≥ 3.
 > and non-spherical ghost modes (float64 at D = 4, 5, 6: no l = 1 or 2 mode right of the l = 0 rate in |Im λ| < ω/2 at D = 5, 6;
 > not resolved at D = 4; `wormhole_next/ghost_l1.md`).
 
-## Coordinator's review
+## Coordinator's review (2026-11-28)
 
-(not yet)
+Reviewed on the Mac (raw `I36-mac-review`, 32836cbc), with criteria declared before any rerun:
+- **Reruns.** `ghost_l1_table.py` reproduces `ghost_l1_output.txt` byte for byte, and its three mutations reproduce their
+  stored key lines. The D = 4 control job reproduces its zero to the 12 printed digits.
+- **Own parse.** `ind36.py` reads the nine control logs against `ghost_mu.jsonl` and every B0 count log. It gets the note's
+  differences (control met at D = 4 only) and all 25 counts. Each mutation fires.
+- **Applied.** The proposed text is in `wormhole_next.md` §2.6 and §3 and in `bh_to_wormhole.md` §6.
+- **Follow-ups.** Recommended tasks 1 to 3 are #350, running. Task 4, an independent check of ℓ ≥ 1, is #365.
