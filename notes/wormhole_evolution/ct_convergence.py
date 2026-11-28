@@ -59,8 +59,20 @@ CRIT = dict(
     PL2=dict(tinf=3.9, A1=0.10, A2=0.01, a_log=0.8, tau=0.55),
     PL3=dict(W=1.8, tinf=3.92, K=4.5, T0=0.0),
 )
-MUTATIONS = {   # name: the checks that must fire (pass at baseline, fail under the mutation); computed on the frozen code in dev (negative-mass-raw I231-dh610/dev/)
+BASE_FAIL = {"CT4a"}     # fails at baseline in every development run (the acceptance as worded, see README part 2); a mutation cannot fire it
+MUTATIONS = {   # name: the checks that must fire (pass at baseline, fail under the mutation); computed on the frozen code in dev (negative-mass-raw I231-dh610/dev/, logs mut_*)
+    "finder_sign": ["DG", "GAP", "GH", "IN", "SEED", "ST", "ST2", "CT4b"],      # dn.py: trapped and anti-trapped swapped
+    "theta_coef": ["FE", "IN", "SEED", "ST", "CT4b"],                           # dn.py: the kernel's theta coefficient scaled
+    "control_ghost": ["DG", "GAP", "IN", "SEED", "ST", "ST2", "CT4b"],          # expansion.py: the normal pulse put in the ghost field
+    "interp_off": ["IN", "PL1", "CT4b"],                                        # no interpolation: the first trapped cell's time
+    "interp_row": ["IN", "PL1"],                                                # interpolation between rows j and j + 1 instead of j - 1 and j
+    "amp_h": ["FE", "GAP", "SEED", "ST", "CT4b"],                               # A (1 + 20 h): a first-order error in the pulse amplitude
+    "ghost_h": ["GH", "ST"],                                                    # the ghost A (1 + 400 h)
+    "static_pulse": ["SEED"],                                                   # the 'static' run carries the pulse
+    "w_scale": ["PL3", "SEED"],                                                 # W of the seed model times 1.5
+    "ratio_inv": ["FE", "PL2", "CT4b"],                                         # ratios fine over coarse
 }
+MUTATIONS_SIX = {"amp_h": ["PRE"], "ratio_inv": ["PRE"]}   # added on the six-level suite (--suite=six)
 DN_MUT = ("finder_sign", "theta_coef")
 OWN_MUT = ("interp_off", "interp_row", "amp_h", "ghost_h", "static_pulse", "w_scale", "ratio_inv")
 EXP_MUT = ("control_ghost",)
@@ -691,9 +703,10 @@ def main():
         S = mini_suite(six)
         bad = analyze_suite(S, "mini6" if six else "mini", i213)
         if cmd == "mutate":
-            want = set(MUTATIONS.get(mut, []))
-            fired = {c.split("[")[0] for c in bad}
-            print(f"mutation {mut}: declared target {sorted(want)}; failing checks {sorted(fired)}")
+            want = set(MUTATIONS.get(mut, [])) | (set(MUTATIONS_SIX.get(mut, [])) if six else set())
+            fired = set(bad) - BASE_FAIL
+            print(f"mutation {mut}{' (six)' if six else ''}: declared target {sorted(want)}; fired {sorted(fired)}; " + ("exactly the declared set" if fired == want else
+                  f"MISMATCH: missing {sorted(want - fired)}, extra {sorted(fired - want)}"))
     else:
         sys.exit(f"unknown command {cmd}")
 
