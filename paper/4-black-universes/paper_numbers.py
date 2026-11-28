@@ -391,6 +391,15 @@ check(t5 is not None and "[pass] T5:" in SM and "[pass] T4:" in SM, "#301's T4 a
 need(f"misses by ${sci(t5[1], d=2)}$ and ${sci(t5[2], d=2)}$ if $r_S$ is set to\n$1$", "#301: the wrong-r_S control at c = -1.5, -0.3")
 need("$M_{\\rm ADM}=-2cL^{3/2}/(3\\pi)$", "#301: the static member's mass at every c (ind301 J1)")
 
+# #310: the identity at all 20 members (notes/black_universe/static_c1_all_output.txt)
+SA = S.read("static_c1_all_output.txt")
+t1x = [float(x) for x in re.findall(r"^\[pass\] T1x\[[-0-9.]+\]: .*?relative ([0-9.e+-]+);", SA, re.M)]
+rsx = [float(x) for x in re.findall(r"^\[pass\] T1\[[-0-9.]+\]: .*?r_S ([0-9.]+),", SA, re.M)]
+t4 = {c: float(v) for c, v in re.findall(r"^\[pass\] T4\[(-10|-3|-0\.5|-0\.1|-0\.01)\]: .*?Theta \+ r_S c1 ([0-9.e+-]+);", SA, re.M)}
+check(len(t1x) == 20 and len(rsx) == 20 and len(t4) == 5 and "146 of 146 checks pass" in SA, f"#310: T1x at 20, T1 at 20, T4 at the five ({len(t1x)}, {len(rsx)}, {len(t4)})")
+need(f"from $1$ to ${max(rsx):.2f}$, in closed form to\n${sci(max(t1x))}$", "#310: r_S range and T1x worst")
+need(f"$-1/100$ to ${sci(max(t4.values()))}$", "#310: T4 worst at the five")
+
 # #302: the decaying partner and the log of the exact modes at S (notes/black_universe/horizon_basis_output.txt)
 HB = S.read("horizon_basis_output.txt")
 l1 = [float(x) for x in re.findall(r"-> ([0-9.]+) \(Y_N\(0\)", HB)]

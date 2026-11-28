@@ -22,6 +22,7 @@ MUTATIONS = {
     "c1theta": ("static_c1_output.txt", "Theta 7.4e-08", "Theta 9.4e-08"),                         # A1R, #259
     "rsone": ("static_c1_members_output.txt", "kappa c1 vs dM 5.31e-02 (fails)", "kappa c1 vs dM 6.31e-02 (fails)"),  # #301
     "rem_G": ("remainder_output.txt", "| G | 0.5 | -0.57329 | -0.57371 | +4.3e-04 |", "| G | 0.5 | -0.57329 | -0.57371 | +5.3e-04 |"),  # #322
+    "t4_10": ("static_c1_all_output.txt", "Theta_gen at 9-14 s 1.5e-10; Theta + r_S c1 1.5e-10;", "Theta_gen at 9-14 s 1.5e-10; Theta + r_S c1 2.5e-10;"),  # #310
     "h3": ("horizon_basis_output.txt", "(worst 3.8e-08;", "(worst 4.8e-08;"),                     # #302
 }
 _mut = None
