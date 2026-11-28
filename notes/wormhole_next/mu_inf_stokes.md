@@ -8,7 +8,18 @@ Status words as in [`../../AGENTS.md`](../../AGENTS.md): **numerical evidence**,
 
 ## Result
 
-<!--RESULT-->
+**μ∞ = −1.0020 ± 0.0026** (**numerical evidence**; M = 5). The error bar is a truncation estimate (2.0×10⁻³, calibrated on
+the λ = 2 control) plus an integration half range (6.1×10⁻⁴); it is not a fit spread and not an enclosure. By the rule
+declared before the runs, this is **consistent with −1**, narrowly: |μ₅ + 1| = 2.0×10⁻³ is 3.3 times the integration half
+range, so M = 5 alone does not reach −1 within the noise. What carries the verdict is the sequence: the error against −1
+is +3.5×10⁻² at M = 3 and −2.0×10⁻³ at M = 5, alternating and contracting 17 times, like the λ = 2 control's 19.5. A
+second zero sits at −2.0100 (M = 3) and −1.9996 (M = 5), the rates of ψ = t and ψ = t² + 2s without gravity. M = 7 was not
+reached, so the truncation sequence has two terms. No mechanism is found: μ∞ = −1 stays a **conjecture** with this
+evidence for it.
+
+Scope: this is the D = ∞ *inner* problem's condition. That it equals lim μ(D) assumes the outer region adds only
+invertible factors, as CLD assumes for ω and λ (its Proposition 5 and `notes/FIRST_ORDER.md`); the finite-D fits
+(−1.057 to −0.995, §1.5) are the only check of that here.
 
 ## What was solved
 
@@ -32,8 +43,8 @@ linear map and moves no zero.
 - **Sector.** Odd harmonics ν = ±1, …, ±M, real μ: the sector of the boost (μ = 0) and of the finite-D zero μ(D) of
   [`ghost_mu_table.log`](ghost_mu_table.log). The other half-period parity (even harmonics, the line Im μ = ω at finite D)
   is used for the planted heat equation and scanned once at M = 3 (below).
-- **Harmonics.** The background and the test field both keep M harmonics (Galerkin), M = 3, 5, 7: CLD's own truncation
-  sequence (its ω*/ω∞ is 1.0156, 0.999228, 1.000022). The test field cannot be truncated below the background: at M = 5
+- **Harmonics.** The background and the test field both keep M harmonics (Galerkin), M = 3, 5 (7 was planned, not reached):
+  CLD's own truncation sequence (its ω*/ω∞ is 1.0156, 0.999228, 1.000022). The test field cannot be truncated below the background: at M = 5
   with Mt = 1 and 3 the boost zero sits at +0.21 and +0.096 instead of 0.
 - **Background.** CLD's stored M-harmonic zeros have 10 to 12 digits. At M = 5 that leaves CLD's demixed r₁ at 4×10⁴
   (a relative change of 10⁻¹² in B₃ moves it by 70), and the boost zero of the test field at +0.067. Each background is
@@ -47,7 +58,7 @@ linear map and moves no zero.
 | C0 | `inner_test_field.py`: coefficient 1/4 gives residual 0, the control 3/4 leaves one (**checked symbolically**) | exit 0 |
 | K1 | the background series of this code equals CLD's `Inner.series_at` | difference 0 |
 | K2 | planted heat equation ψ_s = ψ_tt (c = 1, E = 0), even harmonics: zeros at μ = −1, −2, −3 (t, t² + 2s, t³ + 6st) | 2×10⁻¹¹ (M = 3), 1×10⁻¹¹ (M = 5) |
-| K3 | boost: a zero of the test field at μ = 0, and its jump equals CLD's background jump | 2×10⁻¹⁰, 6.5×10⁻⁷; ratio 1 ± 2×10⁻⁵ |
+| K3 | boost: a zero of the test field at μ = 0, and (`boostjump`) its jump equals CLD's background jump | 2×10⁻¹⁰, 6.5×10⁻⁷; jumps differ by 5×10⁻¹⁴ (M = 3) and 1.2×10⁻⁷ (M = 5), against matrix entries up to 3×10² and 3×10⁹; the `coef34` mutation misses by 63 |
 | K4 | CLD's Proposition 5 on the full linearization (δc dynamic, coefficient 3/4): growth rates λ = 0, 1 (exact) and 2 | M = 3: 2×10⁻¹⁰, 5×10⁻¹¹, 2.006805. M = 5: 1.6×10⁻⁴, 5.1×10⁻⁵, 1.999651 |
 
 K4 is CLD's λ∞ = 2 (γ∞ = 1/2). Its error at λ = 2 falls from 6.8×10⁻³ to 3.5×10⁻⁴, 19.5 times per pair of harmonics,
@@ -57,7 +68,20 @@ zero from 0 to +0.36; dropping δc from the full linearization leaves zeros at +
 the cE term, detuning A by 10⁻³, or summing instead of differencing the lateral sums, loses the boost zero; dropping a
 term of the background series fails K1.
 
-<!--TABLE-->
+## The zeros of the boost sector
+
+Mean over the 3 × 2 grid of (r₁, rtol); S is the half range over the grid. Every grid point passes R0 (boost zero within
+10⁻⁴ of 0). Full records: [`mu_inf_stokes_output.txt`](mu_inf_stokes_output.txt).
+
+| M | first zero μ_M | S | second zero | boost zero (largest \|·\| on the grid) | λ = 2 error (K4) |
+|---|---|---|---|---|---|
+| 3 | −0.9651545 | 3×10⁻⁹ | −2.0099732 | 4×10⁻¹⁰ | +6.8×10⁻³ |
+| 5 | −1.0020146 | 6.1×10⁻⁴ | −1.99959 | 2.7×10⁻⁵ | −3.5×10⁻⁴ |
+| 7 | not obtained | | | | |
+
+The first zero's error against −1 is +3.5×10⁻² (M = 3) and −2.0×10⁻³ (M = 5): alternating in sign, contracting 17 times,
+as the λ = 2 error does (+6.8×10⁻³, −3.5×10⁻⁴, 19.5 times). The second zero's errors against −2 are −1.0×10⁻² and
++4×10⁻⁴ (the latter inside its integration half range, 8×10⁻⁴).
 
 ## What the error bar is
 
@@ -68,6 +92,25 @@ term of the background series fails K1.
   λ = 2 control (ρ_c = 19.5), whose answer is known. It is calibrated on a known case. It is not a bound, not an
   enclosure and not a fit-choice spread.
 - Not done: any extrapolation in 1/n or in M, any rigorous enclosure.
+
+## Independence and limits
+
+- **What is shared with CLD:** the background equations, the formal-series recursion (equal to `Inner.series_at` bit for
+  bit, K1), the integrator settings and the demixing. The test field's own series, right-hand side and jump matrix are
+  new code. The controls K2 to K4 do not depend on that sharing: they have known answers.
+- **Independent of this solver:** the finite-D zeros μ(D) of `ghost_mu_table.log` (CLD's multiple-shooting determinant on
+  double-double states). The two agree within the finite-D fits' spread; they share no code.
+- **Conditioning.** The high harmonics' fast modes leak into the low rows like e^{π(ν − 1)ω/2}, so the determinant is a
+  difference of numbers up to 10¹⁵ apart at M = 5. This is why the stored 12-digit backgrounds fail, why Mt < M fails, and
+  why S_M is 6×10⁻⁴ at M = 5 and not smaller: rtol 10⁻¹⁴ is below DOP853's floor (scipy clamps it to 2.2×10⁻¹⁴, and
+  the determinant's imaginary part, which is zero in exact arithmetic, reaches the size of its real part:
+  `expl_result_M5_rtol14`, not used). M = 7 raises the leak by another e^{π ω} ≈ 10⁵ and needs CLD's Schur-corrected
+  hierarchical treatment of the test field, which is not written.
+- **M = 7 not obtained.** Its background refinement (CLD's `hier.Hier` in pure Python, started from the stored 9-digit
+  values, start residuals up to 8×10¹⁰) was stopped at the 2 h cap after 124 CPU minutes, before any level reported
+  (`bg_M7_run01.stopped.*`). CLD's own M = 7 solves used numba (`hier_nb.py`), absent from its `.venv` here.
+- **Not done:** complex μ and a winding count of the inner problem, the ℓ ≥ 1 modes, the first 1/n
+  correction of μ (CLD's `notes/FIRST_ORDER.md` route for ω and λ), which would give the 45/n² coefficient of §1.5.
 
 ## What it says
 
@@ -82,7 +125,27 @@ term of the background series fails K1.
 - **Against the finite-D data.** §1.5's fits (−1.057 to −0.995, a spread over fit choices) contain the D = ∞ value. The
   finite-D second real zero is −1.37 to −1.54 at D = 8 to 45; the D = ∞ one is −2.00. Whether they connect is untested.
 
-<!--PROPOSED-->
+## Proposed text for `wormhole_next.md` (not applied)
+
+**§1.5, after "So μ∞ = −1 (conjecture) …", replace "There are two ways to test it:" and its two bullets by:**
+
+> The second test, the linear Stokes problem for the test field on the D = ∞ inner background, was run (#34,
+> [`mu_inf_stokes.md`](wormhole_next/mu_inf_stokes.md)). Condition: the solution regular at ξ = 0 has no Stokes jump across
+> the real ξ axis, the selection rule of CLD applied to the test system, at M = 3 and 5 harmonics on CLD's own
+> backgrounds refined to double precision. Controls, each with a mutation that fires: the planted heat equation returns
+> μ = −1, −2, −3 to 10⁻¹¹; the boost μ = 0 is a zero to 3×10⁻⁵; CLD's Proposition 5 on the full linearization returns
+> λ = 0, 1 and 2 (λ = 2 at 2.0068 and 1.9997). The least-damped real zero in the boost's sector is −0.96515 (M = 3) and
+> −1.0020 (M = 5), the next −2.010 and −1.9996. So μ∞ = −1.0020 ± 0.0026: a truncation estimate calibrated on the λ = 2
+> control plus the integration half range (6×10⁻⁴), consistent with −1 (**numerical evidence**, two truncation orders,
+> M = 7 not reached). The other test, μ(D) beyond D = 70 with the planted-truth protocol, is not run.
+
+**§3, row 5:** "5 | μ∞ from the inner problem's linear Stokes condition (§1.5) | **done (#34)**: −1.0020 ± 0.0026 at M = 5,
+consistent with −1; its truncation sequence has two terms | new code `mu_inf_stokes.py` on CLD's `solver/inner_stokes` |
+the refined inner background". **§6.4**, last paragraph: replace "A test that could fail needs one of two things" and its
+bullets by "The inner Stokes problem (§1.5, #34) gives −1.0020 ± 0.0026; μ(D) from D ≥ 74 is the other test".
+**Summary, "At D = ∞ no symmetry fixes μ" bullet:** add "the D = ∞ inner Stokes problem gives μ∞ = −1.0020 ± 0.0026".
+**Files:** add `mu_inf_stokes.py`, `mu_inf_stokes_bg.py`, `mu_inf_stokes_table.py` and `mu_inf_stokes_output.txt`
+(the first two run under CLD's `.venv`, the clone read only).
 
 ## Reproduce
 

@@ -407,7 +407,7 @@ def result(a, x, head):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["scan", "series_check", "check", "result"])
+    ap.add_argument("cmd", choices=["scan", "series_check", "check", "result", "boostjump"])
     ap.add_argument("--M", type=int, default=3, help="background harmonics")
     ap.add_argument("--Mt", type=int, default=None, help="test-field harmonics (default M)")
     ap.add_argument("--mode", default="test", choices=["test", "flat", "full"])
@@ -427,6 +427,19 @@ def main():
     print(f"CLD {CLD} at {head}; M {a.M} Mt {a.Mt} mode {a.mode} parity {a.parity} mutate '{a.mutate}' r1 {a.r1} rtol {a.rtol}",
           flush=True)
     x = json.load(open(a.bg))["x"] if a.bg else BG[a.M]
+    if a.cmd == "boostjump":
+        # the test field at mu = 0 seeded with 2F is the boost: its jump must equal CLD's background jump
+        st = Stokes(a.M, x, "test", "odd", [m for m in a.mutate.split(",") if m])
+        out, info = st.jumps(0.0, (a.r1,), a.rtol)
+        Jm = out[a.r1][0]
+        alpha = np.array([2 * st.Fh.get(int(k), 0) for k in st.tk])
+        mine = Jm @ alpha
+        Jd = st.bg.jumps((a.r1,), rtol=a.rtol)[0][a.r1]
+        cld = np.array([Jd[int(k) + st.bg.L] for k in st.tk])
+        print(f"boost jump of the test field  {np.abs(mine)}\nCLD background jump           {np.abs(cld)}")
+        print(f"max |mine - CLD| {np.abs(mine - cld).max():.3e}; max |CLD| {np.abs(cld).max():.3e}; "
+              f"max |J entry| of the test matrix {np.abs(Jm).max():.3e}")
+        sys.exit(0)
     if a.cmd == "check":
         sys.exit(check(a, x, head))
     if a.cmd == "result":
