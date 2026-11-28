@@ -114,4 +114,8 @@ by an independent FD pencil including complex eigenvalues.
 - Axial: V_ax > 0 for all l ≥ 2, so stable.
 - Exact identity κ_eff − κ_c = s²/(q_int − g); for the phantom star κ_eff > κ_c at every γ tabulated in [1e-4, 150]
   (independently re-checked from `kappa_eff_l2_w0.7603.csv`: min gap 5.4e-4 at γ = 1e-4).
-- Open: l ≥ 4, slow modes Re s < 0.1, |Im s| > 2.5, compact phantom stars, closely spaced real-root pairs.
+- Compact phantom stars (#6): polar l = 2, 3 at α₀ = 1.10, 1.20, 1.30 (max |2m/r| up to 0.38): no growing mode on γ ∈
+  [10⁻³, 300] (29 to 975 times the point-mass rate); κ_eff − κ_ext > 0 at all 31 γ. κ_eff − κ_c is negative at small γ
+  for α₀ = 1.30, l = 2 (through a pole of q_int), so "κ_eff > κ_c" is a weak-field statement. *Numerical evidence.*
+- Open: l ≥ 4, slow modes Re s < 0.1, |Im s| > 2.5, compact stars beyond |2m/r| = 0.38 and complex s there, closely
+  spaced real-root pairs.

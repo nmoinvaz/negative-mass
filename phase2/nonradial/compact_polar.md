@@ -234,3 +234,16 @@ Raw folder `negative-mass-raw/I6-mac`: README (criteria, mutations, amendments),
 (development runs), `pilot/` (the pilot's scratch scripts and their reruns).
 Re-run: `RAW=<raw>/I6-mac python run_records.py main` then `post` (in the raw folder) and `python compact_polar.py
 report`.
+
+## Coordinator's review (2026-11-28)
+
+Reviewed on the Mac (raw `I6-mac-review`, 392f8f71), with criteria declared before any rerun:
+- **Reruns.** `report` reproduces `compact_polar_output.txt` unchanged. `dcmp a1.10` in a scratch copy of the raw folder
+  reproduces its three D_T8 and D_T10 values bit for bit.
+- **Own parse.** `ind6.py` reads the six scan CSVs: 100 points each, D < 0 throughout, no sign change. It reads the six κ
+  tables: κ_eff − κ_c < 0 at 9 of 31 γ for α₀ = 1.30, l = 2 only, and κ_eff − κ_ext ≥ 4.47e-7. Each mutation fires.
+- **Reported.** At γ = 300, |D| is 3.5e-10 to 1.5e-9. The sign there rests on the five convergence variants and on T8
+  against T10 (2.6e-10 relative at γ = 100).
+- **Applied.** The proposed text is in `RESULTS.md` §4 and §7, in `phase2/RESULTS.md` and in Paper II (Sec. 5 and the
+  Discussion).
+- **Follow-ups.** The thin-wall bracket is #355. Recommended tasks 1 to 6 are #366 to #371.

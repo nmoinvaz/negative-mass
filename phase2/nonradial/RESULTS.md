@@ -341,6 +341,9 @@ So **κ_eff − κ_c = s²/(q_int − g)**, for any star and any s.
   - The matter therefore supplies **κ_eff > κ_c (and κ_eff > 0 for γ ≳ 2.5×10⁻⁴)**. By the dg_spectrum
     criterion (unstable iff κ < κ_c for R > r_s), this is the stable side.
   - The large-R threshold κ_c ≈ −(l+1)/R = −1.81×10⁻³ (in 1/|M|) is reproduced: κ_c(R) = −1.817×10⁻³.
+- **Compact stars (#6, `compact_polar.md`):** κ_eff − κ_c is not positive at every γ. At α₀ = 1.30, l = 2 it is negative for
+  γ ≤ 4.4×10⁻³ and changes sign through a pole of q_int at γ = 6.43×10⁻³. The mode condition is κ_eff = κ_ext, and
+  κ_eff − κ_ext > 0 at all 31 γ in all six (star, l) cases.
 
 ## 5. Matter sector
 
@@ -1634,7 +1637,12 @@ The ratio |Δφ| L² / limit (pass at or below 1) at both radii, from `harm_circ
   y′ = J y both residuals are exactly 0, as are those of (tθ), (tr), (rθ), (rr), KG_R and KG_I. The check takes the
   separated equations of `polar_eqs.pkl` as given. The coordinator's independent re-derivation from G_ab − 8πεT_ab
   agrees exactly at 6 rational points (§1 Checks).
-- Weak-field stars only (|M|/R ~ 3×10⁻³). Nothing here says what happens for compact phantom stars.
+- Weak-field stars (|M|/R ~ 3×10⁻³) in §3 to §5. For compact phantom stars, #6 (`compact_polar.md`) scans l = 2, 3 at
+  α₀ = 1.10, 1.20, 1.30 (max |2m/r| = 0.11, 0.24, 0.38; M = −0.950, −3.193, −6.502) on 100 log-spaced γ ∈ [10⁻³, 300],
+  which reaches 29 to 975 times the point-mass rate: no sign change of D at any of the six scans, D < 0 throughout, in
+  five variants. *Numerical evidence.* Real γ only. Not covered: complex s, l ≥ 4, α₀ > 1.30 (|2m/r| up to 7.5 on the
+  branch of `radial/RESULTS.md` §7), the axial sector, and the canonical compact family. The scans are scipy's; the
+  crate cannot build these stars (thin-wall bracket, #355).
 - Linear theory, Regge–Wheeler gauge, m = 0 (sufficient by spherical symmetry).
 
 ## 8. Files
