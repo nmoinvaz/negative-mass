@@ -18,6 +18,7 @@ Commands (RAW = negative-mass-raw/I6-mac, env RAW; data in RAW/data; every comma
     conv     SPEC l                             convergence variants (convergence.py's)
     planted  [--mutate=coarse]                  planted root and planted pair through the scan's own analysis
     minibs                                      mini_bs.py rerun against the published QNM
+    report [--mutate=stale]                     the criteria on the stored data (writes compact_polar_output.txt)
 SPEC is a1.30 (alpha_0 = 1.30) or weak.
 """
 import argparse
@@ -570,6 +571,212 @@ def cmd_minibs(a):
 
 
 # ---------------------------------------------------------------------------------------------------------------
+# report: the criteria on the stored data
+# ---------------------------------------------------------------------------------------------------------------
+STALE = [1.0]
+
+
+def jload(name):
+    path = os.path.join(DATA, name)
+    return json.load(open(path)) if os.path.exists(path) else None
+
+
+def parse_stored_verify():
+    """verify_polar_output.txt, the eps = -1 lines: {l: (true dict, control dict)}"""
+    import re
+    lines = open(os.path.join(HERE, "verify_polar_output.txt")).read().splitlines()
+    out = {}
+    for i, l in ((0, 2), (2, 3)):
+        t = dict((k, float(v) * STALE[0]) for k, v in re.findall(r"(\w+)=([0-9.e+-]+)", lines[i].split(":", 1)[1]))
+        c = dict((k, float(v) * STALE[0]) for k, v in re.findall(r"(\w+)=([0-9.e+-]+)", lines[i + 1].split(":", 1)[1]))
+        out[l] = (t, c)
+    return out
+
+
+def cmd_report(a):
+    STALE[0] = 1.01 if a.mutate == "stale" else 1.0
+    fails, ctrl_fired = [], []
+    out = []
+
+    def P(*x):
+        out.append(" ".join(str(y) for y in x))
+        print(*x, flush=True)
+
+    def verdict_line(name, ok, text, control=False):
+        P(f"{'PASS' if ok else 'FAIL'}  {name}: {text}")
+        if not ok:
+            fails.append(name)
+            if control:
+                ctrl_fired.append(name)
+        return ok
+
+    P(f"compact_polar.py report{' --mutate=stale' if a.mutate else ''}   raw folder {RAW}")
+    P("")
+    # ---- the stars
+    sr = jload("starrows.json")
+    P("== STAR: the stars (T8 = #10's tolerance 1e-8, T10 = 1e-10, the background of the scans)")
+    P("alpha_0   omega       N          M            max|2m/r|  R      r_s    r_half  nmesh T8/T10   rms T8/T10")
+    for a0 in STARS:
+        r = sr[f"a{a0:.2f}"]
+        t8, t10 = r["T8"], r["T10"]
+        P(f"{a0:.2f}      {t8['w']:.9f}  {t8['N']:9.5f}  {t8['M']:+11.6f}  {t8['max2mr']:.3f}      {t8['R']:5.1f}  {t8['rs']:5.1f}  {t8['r_half']:5.1f}   {t8['nmesh']}/{t10['nmesh']}  {t8['max_rms']:.0e}/{t10['max_rms']:.0e}")
+    for a0 in STARS:
+        r = sr[f"a{a0:.2f}"]["control_vs_I10"]
+        ok = all(r["abs_diff"][k] <= STALE[0] * 0 + r["half_unit"][k] * 1.0000001 for k in r["abs_diff"]) if STALE[0] == 1.0 else False
+        if STALE[0] != 1.0:   # the stale mutation scales the stored digits: recompute against the stored value x 1.01
+            ok = all(abs(sr[f"a{a0:.2f}"]["T8"][k] - STORED_10[a0][k][0] * STALE[0]) <= 0.5 * STORED_10[a0][k][1] for k in STORED_10[a0])
+        verdict_line(f"STAR alpha_0={a0:.2f}", ok, "T8's " + ", ".join(STORED_10[a0]) + " equal #10's printed digits", control=True)
+    w = sr["weak"]["T8"]
+    P(f"control omega = 0.7603: N={w['N']:.6f} M={w['M']:+.6f} max|2m/r|={w['max2mr']:.2e} R={w['R']:.1f} r_s={w['rs']:.1f}")
+    P("")
+    # ---- verify
+    P(f"== V1, V2, VW: verify_polar.check as it stands (h = 1e-4); bar {V_BAR:.0e} on all 8 equations, control >= {V_CTRL:.0e} on {', '.join(V_CTRL_EQ)}")
+    P("star      background  set  radii                                   worst true  min ctrl    verdict")
+    v1_ok = []
+    for a0 in STARS:
+        v = jload(f"verify_a{a0:.2f}.json")
+        for name in ("T8", "T10", "IVP"):
+            for tag in ("A", "B"):
+                e = v[f"{name}_{tag}"]
+                P(f"a{a0:.2f}     {name:4s}        {tag}    {', '.join(f'{x:.1f}' for x in e['radii']):38s}  {e['worst']:.2e}    {e['ctrl']:.2e}    {'pass' if e['ok'] else 'fail'}")
+        e = v["T10_A"]
+        v1_ok.append(e["ok"])
+        d = v["T10_B"]["res"]
+        P(f"  a{a0:.2f} T10 wall radii, worst per equation (l = 2): " + " ".join(f"{k}={x:.1e}" for k, x in zip(d[0]["keys"], d[0]["true_max"])))
+        P(f"  a{a0:.2f} FD sweep of (tt) at r = {v['fd_sweep']['r']:.1f}, s = 0.05, l = 2: " + "; ".join(f"{n}: " + ", ".join(f"h={h}: {x:.1e}" for h, x in dd.items()) for n, dd in v["fd_sweep"]["tt"].items()))
+        verdict_line(f"V1 alpha_0={a0:.2f}", e["ok"], f"T10 at the script's radii: worst {e['worst']:.2e} (bar {V_BAR:.0e}), min control {e['ctrl']:.2e}")
+        verdict_line(f"V2 alpha_0={a0:.2f} self-check", v["fd_selfcheck"] <= 1e-12, f"the FD-step sweep at h = 1e-4 equals verify_polar.check: |copy/check - 1| = {v['fd_selfcheck']:.1e}")
+        wall_ok = v["T10_B"]["ok"]
+        P(f"      V2 (reported, not a criterion): wall radii on T10: {'pass' if wall_ok else 'fail'}, worst {v['T10_B']['worst']:.2e}; on T8 {v['T8_B']['worst']:.2e}; on IVP {v['IVP_B']['worst']:.2e}")
+    verdict_line("V1 (issue criterion 1)", any(v1_ok), f"verify_polar's residual check passes on {sum(v1_ok)} of {len(v1_ok)} compact backgrounds (needs at least one)")
+    vw = jload("verify_weak.json")
+    st = parse_stored_verify()
+    okw = vw["T8_A"]["ok"]
+    for res in vw["T8_A"]["res"]:
+        t_old, c_old = st[res["l"]]
+        keys = res["keys"]
+        for k in ("rth", "ang_tr", "KGR"):
+            okw &= abs(res["true_max"][keys.index(k)] / t_old[k] - 1) <= 0.05
+        for k in ("tt", "rr", "ang_tr", "KGR", "KGI"):
+            okw &= abs(res["ctrl_min"][keys.index(k)] / c_old[k] - 1) <= 0.05
+        P(f"  weak l={res['l']}: true " + " ".join(f"{k}={x:.1e}" for k, x in zip(keys, res["true_max"])) + "  | stored tt={:.1e} rr={:.1e}".format(t_old["tt"], t_old["rr"]))
+    verdict_line("VW weak-field control", okw, f"the same check on omega = 0.7603: worst {vw['T8_A']['worst']:.2e} <= {V_BAR:.0e}, controls and rth, ang_tr, KGR equal verify_polar_output.txt to 5 %", control=True)
+    P("")
+    # ---- dcmp
+    P("== D2: D on T8 (BVP tolerance 1e-8) against T10 (1e-10), l = 2, rtol 1e-10")
+    for a0 in STARS:
+        d = jload(f"dcmp_a{a0:.2f}.json")
+        P(f"a{a0:.2f}: " + "; ".join(f"gamma={r['gamma']:g}: D(T8)={r['D_T8']:+.6e} D(T10)={r['D_T10']:+.6e} rel {r['rel']:.1e}" for r in d["rows"]))
+        verdict_line(f"D2 alpha_0={a0:.2f}", all(r["same_sign"] for r in d["rows"]), f"same sign at the three gamma; largest relative difference {max(r['rel'] for r in d['rows']):.1e}")
+    P("")
+    # ---- scans
+    P(f"== S1: real-gamma scans, 100 log-spaced points, gamma in [1e-3, 300], rtol 1e-10, phi_cut 1e-9, T10; reach >= {REACH} x gamma_PM, max |d ln|D|| <= {JUMP}")
+    P("alpha_0  l  |M|       r_m     gamma_PM   reach (x PM)  sign changes  D at 1e-3     D at 300      min|D| (at gamma)           max|dln|D||  wall")
+    nchg_total = 0
+    for a0 in STARS:
+        for l in (2, 3):
+            an = jload(f"scan_a{a0:.2f}_l{l}.json")
+            csv = np.loadtxt(os.path.join(DATA, f"scan_a{a0:.2f}_l{l}.csv"), delimiter=",", skiprows=1)
+            P(f"{a0:.2f}    {l}  {abs(an['M_ext']):.4f}  {an['rm']:6.2f}  {an['gamma_pm']:9.4g}  {an['reach']:10.0f}    {an['nchg']:3d}           {csv[0, 1]:+.4e}  {csv[-1, 1]:+.4e}  {an['min_abs']:.3e} (at {an['at_min']:.3g})  {an['max_dln']:.2f}        {an['seconds'] / 60:.0f} min")
+            nchg_total += an["nchg"]
+            verdict_line(f"S1 alpha_0={a0:.2f} l={l} reach", an["reach"] >= REACH and an["npts"] == 100, f"{an['reach']:.0f} x the point-mass rate {an['gamma_pm']:.4g}, {an['npts']} points")
+            verdict_line(f"S1 alpha_0={a0:.2f} l={l} no hidden jump", an["max_dln"] <= JUMP, f"largest step of ln|D| {an['max_dln']:.2f}")
+            for c in an["changes"]:
+                P(f"      sign change in [{c['lo']:.4g}, {c['hi']:.4g}] -> gamma = {c['root']:.8g}, root-like {c['root_like']}")
+            P(f"      (c, reported) sign changes: {an['nchg']}; signs {an['sign_first']:+d} .. {an['sign_last']:+d}")
+    P(f"total sign changes over the six scans: {nchg_total}")
+    P("")
+    # ---- controls
+    P("== SW: the weak-field star through the same scan code, on the stored grids")
+    for l, name in ((2, "scan_eps-1_w0.7603_l2.csv"), (3, "scan_eps-1_w0.7603_l3.csv")):
+        old = np.loadtxt(os.path.join(HERE, name), delimiter=",", skiprows=1)
+        new = np.loadtxt(os.path.join(DATA, f"scan_weak_l{l}_ctrl.csv"), delimiter=",", skiprows=1)
+        old = old[old[:, 0] <= new[-1, 0] * (1 + 1e-9)]
+        ok = len(old) == len(new) and np.allclose(new[:, 0], old[:, 0], rtol=1e-12)
+        rel = np.max(np.abs(new[:, 1] / (old[:, 1] * STALE[0]) - 1)) if ok else float("inf")
+        verdict_line(f"SW weak l={l}", ok and rel <= CTRL_D, f"{len(new)} points, max |D/D_stored - 1| = {rel:.2e} (bar {CTRL_D:.0e}), all D<0: {bool(np.all(new[:, 1] < 0))}", control=True)
+    mb = jload("minibs.json")
+    sig = mb["sigma"]
+    okm = bool(sig and abs(sig[0] - MINIBS[0] * STALE[0]) <= 1e-5 and abs(sig[1] - MINIBS[1] * STALE[0]) <= 1e-5)
+    verdict_line("SW mini_bs.py", okm, f"sigma = {sig[0]:.6f} {sig[1]:+.2e} i against {MINIBS[0] * STALE[0]:.6f} {MINIBS[1] * STALE[0]:+.2e} i ({mb['seconds']:.0f} s)", control=True)
+    P("")
+    # ---- kappa
+    P("== K1, K2, KW: kappa_eff against kappa_c and kappa_ext at 31 gamma in [1e-4, 150] (units |M| = 1)")
+    P("alpha_0  l  R = r_m/|M|  kappa_c(R)   -(l+1)/R    n(kappa_eff-kappa_c > 0)  sign change of kappa_eff-kappa_c between gamma    min(kappa_eff-kappa_ext)  identity max rel")
+    for a0 in STARS:
+        for l in (2, 3):
+            k = np.loadtxt(os.path.join(DATA, f"kappa_a{a0:.2f}_l{l}.csv"), delimiter=",", skiprows=1)
+            kj = jload(f"kappa_a{a0:.2f}_l{l}.json")
+            d, ex = k[:, 8], k[:, 10]
+            sg = np.sign(d)
+            ch = [(k[i, 0], k[i + 1, 0]) for i in range(len(d) - 1) if sg[i] != sg[i + 1]]
+            ident = float(np.max(np.abs(d / k[:, 9] - 1)))
+            P(f"{a0:.2f}    {l}  {kj['R']:8.3f}      {kj['kappa_c_R']:+.4e}  {kj['large_R']:+.4e}  {int((d > 0).sum()):2d} of 31                 {', '.join(f'[{x:.3g}, {y:.3g}]' for x, y in ch) or 'none':44s} {ex.min():+.3e}               {ident:.1e}")
+            verdict_line(f"K1 alpha_0={a0:.2f} l={l} identity", ident <= ID_TOL and abs(kj["kappa_c_R"] / kj["minus_g"] - 1) <= 1e-9, f"kappa_eff - kappa_c = s^2/(q_int - g) to {ident:.1e}; kappa_c = -g to {abs(kj['kappa_c_R'] / kj['minus_g'] - 1):.1e}")
+            verdict_line(f"K2 alpha_0={a0:.2f} l={l}", bool(np.all(ex > 0)), f"kappa_eff - kappa_ext > 0 at {int((ex > 0).sum())} of 31 gamma (min {ex.min():+.3e}); q_int - q_ext has {int((np.diff(np.sign(k[:, 2] - k[:, 3])) != 0).sum())} sign changes along the table")
+    old = np.loadtxt(os.path.join(HERE, "kappa_eff_l2_w0.7603.csv"), delimiter=",", skiprows=1)
+    new = np.loadtxt(os.path.join(DATA, "kappa_weak_l2.csv"), delimiter=",", skiprows=1)
+    rel = max(float(np.max(np.abs(new[:, j] / (old[:, j] * STALE[0]) - 1))) for j in (2, 3, 4, 5))
+    verdict_line("KW weak l=2", rel <= CTRL_K, f"q_int, q_ext, kappa_eff, kappa_ext equal kappa_eff_l2_w0.7603.csv to {rel:.1e} (bar {CTRL_K:.0e})", control=True)
+    P("")
+    # ---- convergence
+    P(f"== C1: convergence variants (base, rtol 1e-12, phi_cut 1e-12, R x 1.25, r0 = 3e-3) at 8 gamma; sign in all variants, same-r_m spread <= {CONV_SPREAD:.0e}")
+    for a0 in STARS:
+        for l in (2, 3):
+            rows = [json.loads(x) for x in open(os.path.join(DATA, f"conv_a{a0:.2f}_l{l}.jsonl"))]
+            by = {}
+            for r in rows:
+                by.setdefault(r["gamma"], {})[r["variant"]] = r["value"]
+            sgn_ok, worst, rms = True, 0.0, {}
+            for g, v in by.items():
+                ds = [v[k] for k in VARIANTS if k in v]
+                sgn_ok &= len(set(np.sign(ds))) == 1 and len(ds) == len(VARIANTS)
+                same = [v[k] for k in ("base", "rtol 1e-12", "R x1.25", "r0 = 3e-3") if k in v]
+                worst = max(worst, (max(same) - min(same)) / abs(np.mean(same)))
+            rms = {r["variant"]: r["rm"] for r in rows if r["gamma"] == min(by)}
+            P(f"{a0:.2f} l={l}: r_m " + ", ".join(f"{k}: {x:.3f}" for k, x in rms.items()) + f"; {len(by)} gamma; D base at gamma 1e-3 and 137: {by[min(by)]['base']:+.4e}, {by[max(by)]['base']:+.4e}")
+            verdict_line(f"C1 alpha_0={a0:.2f} l={l}", sgn_ok and len(by) == len(CONV_GAMMAS) and worst <= CONV_SPREAD, f"sign unchanged over the variants at {len(by)} gamma; largest same-r_m spread {worst:.1e}")
+    P("")
+    # ---- planted and mutations
+    P("== P1, P2: the planted root and pair through the scan's analysis (alpha_0 = 1.30, l = 2)")
+    pl = jload("planted.json")
+    verdict_line("P1 planted root", pl["P1"]["ok"], f"planted {pl['P1']['planted']:.8g}, found {pl['P1']['found'][0]['root']:.10g}")
+    verdict_line("P2 planted pair", pl["P2"]["ok"], f"level 0 sees {pl['P2']['level0']}, level 1 sees {pl['P2']['finest']}, in {[tuple(round(x, 5) for x in i) for i in pl['P2']['intervals']]}")
+    P("")
+    P("== MUT: each mutation run alone must make its check fail (a FAIL line below is the mutation's check firing, and counts as PASS of MUT)")
+    mut_ok = []
+
+    def mut(name, fired, text):
+        mut_ok.append(fired)
+        P(f"{'PASS' if fired else 'FAIL'}  MUT {name}: {text}")
+        if not fired:
+            fails.append(f"MUT {name}")
+    me, mo = jload("verify_a1.30_mut_eps.json"), jload("verify_a1.30_mut_omega.json")
+    mut("verify --mutate=eps", not me["T10_A"]["ok"], f"V1's worst residual {me['T10_A']['worst']:.2e} (bar {V_BAR:.0e}), unmutated {jload('verify_a1.30.json')['T10_A']['worst']:.2e}")
+    mut("verify --mutate=omega", not mo["T10_A"]["ok"], f"V1's worst residual {mo['T10_A']['worst']:.2e}")
+    kmut = np.loadtxt(os.path.join(DATA, "kappa_a1.30_l2_mut_qext_sign.csv"), delimiter=",", skiprows=1)
+    mut("kappa --mutate=qext_sign", bool(np.any(kmut[:, 10] <= 0)), f"K2: kappa_eff - kappa_ext <= 0 at {int((kmut[:, 10] <= 0).sum())} of 31 gamma")
+    pm = jload("planted_mut_coarse.json")
+    mut("planted --mutate=coarse", not pm["P2"]["ok"], f"P2: level 0 sees {pm['P2']['level0']}, the finest level {pm['P2']['finest']} (needs 2)")
+    sj, sg_ = jload("scan_a1.30_l2_mut_jump.json"), jload("scan_a1.30_l2_mut_gmax.json")
+    if sj and sg_:
+        mut("scan --mutate=jump", sj["max_dln"] > JUMP, f"S1: largest step of ln|D| {sj['max_dln']:.2f} (bar {JUMP})")
+        mut("scan --mutate=gmax", sg_["reach"] < REACH, f"S1: reach {sg_['reach']:.2f} x PM (bar {REACH})")
+    else:
+        P("      (the two scan mutations are run after the scans by `run_records.py post`; not yet in the data)")
+    P("")
+    if a.mutate == "stale":
+        P(f"MUTATION stale: {len(ctrl_fired)} of the 8 control lines (STAR x3, VW, SW x3 (l=2, l=3, mini_bs), KW) failed: {ctrl_fired}")
+        ok = len(ctrl_fired) == 8
+        P("the controls " + ("all fired, as they must" if ok else "DID NOT ALL FIRE"))
+        sys.exit(0 if ok else 1)
+    P(f"{len(fails)} failed: {fails}" if fails else "all criteria pass")
+    with open(os.path.join(HERE, "compact_polar_output.txt"), "w") as f:
+        f.write("\n".join(out) + "\n")
+    sys.exit(1 if fails else 0)
+
+
+# ---------------------------------------------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -584,9 +791,10 @@ def main():
     p = sp.add_parser("conv"); p.add_argument("spec"); p.add_argument("l", type=int)
     p = sp.add_parser("planted"); p.add_argument("--mutate", default=None, choices=["coarse"])
     sp.add_parser("minibs")
+    p = sp.add_parser("report"); p.add_argument("--mutate", default=None, choices=["stale"])
     a = ap.parse_args()
     fn = dict(stars=cmd_stars, starrows=cmd_starrows, verify=cmd_verify, dcmp=cmd_dcmp, scan=cmd_scan, kappa=cmd_kappa, conv=cmd_conv,
-              planted=cmd_planted, minibs=cmd_minibs)[a.cmd]
+              planted=cmd_planted, minibs=cmd_minibs, report=cmd_report)[a.cmd]
     sys.exit(fn(a))
 
 
