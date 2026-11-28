@@ -54,4 +54,15 @@ case $1 in
         job $tag 0 $PY ghost_l1.py $B/bg_D4_M64.npz --l=$l --kf=21 --K=48 --hp=$CLD/hp --data=$C --tag=$tag --count --boxes=B0 --aLL=$all
       done; done
       ;;
+  D)  # A3 (README section 8c): the B0 counts at D = 4 without the harmonic truncation
+      tag=cntA3_D4_l1_kfnone
+      job $tag 0 $PY ghost_l1.py $B/bg_D4_M64.npz --l=1 --K=48 --hp=$CLD/hp --data=$C --tag=$tag --count --boxes=B0 --aLL=-0.4451
+      ;;
+  E)  tag=cntA3_D4_l2_kfnone
+      job $tag 0 $PY ghost_l1.py $B/bg_D4_M64.npz --l=2 --K=48 --hp=$CLD/hp --data=$C --tag=$tag --count --boxes=B0 --aLL=-0.4451
+      ;;
+  F)  # A3: kf = 41 at D = 5 and 6
+      for l in 1 2; do cnt 5 bg_D5_M48.npz $l -0.5230 41; done
+      for l in 1 2; do cnt 6 bg_D6_M48.npz $l -0.5852 41; done
+      ;;
 esac
