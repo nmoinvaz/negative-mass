@@ -117,6 +117,9 @@ Lifetime T at p*ₕ ∓ 10^−e for e = 6 and 8, each p*ₕ bisected to 1e-12; a
 
 The scan runs B = 0.15 to 0.175 in steps of 0.005 at h = 0.02 and 0.01, and at h = 0.005 over 0.15, 0.155 (stall) and 0.16 to 0.175 (prompt). **The runs bracket the end of the stall between B = 0.155 and
 0.165, and not more tightly**: the three h put it in (0.155, 0.16), (0.16, 0.165) and (0.155, 0.16), so it is not the same at every h and no trend in h is read from a 0.005 step. It is not extrapolated to h → 0.
+*Update from #286* ([`settled_mass_b_end.md`](settled_mass_b_end.md)): the end is bracketed to 0.001 at four h, (0.159, 0.160),
+(0.160, 0.161), (0.156, 0.157) and (0.156, 0.157) at h = 0.02, 0.01, 0.005 and 0.0025. B = 0.15 and 0.155, run to the chain's
+limit with X = 40, are predicted by the relation within 4.0e-5.
 The development scan at h = 0.02 over B = 0.1, 0.125, 0.15, 0.175, 0.2 had the same pattern. At B = 0.15 the bisection of the pipeline to 1e-14 ends at 9e-14 to 2e-13 ("static through X", X = 28; development)
 and the chain of #41 with dxp = 12 ends by "columns exhausted" at e^{−f} ≈ 9e5, so the stall regime reached by the chain to its limit is B ≤ 0.125. Above the end the threshold is prompt: the collapse side forms
 a horizon at T = 5.3 with M = 0.556 a, r = 1.11 a (B = 0.2), not a horizon that grows out of the throat after a stall, and the expansion side is at T = 12 to 14.7 with no growth toward p*ₕ. That is a different
