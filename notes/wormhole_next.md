@@ -38,8 +38,8 @@ The rest of this summary, and §§1–5, are the first report (2026-11-05).
 - **One pre-stated check fails. At D = 5 the rate is −0.44304, outside the window −0.450 to −0.446 of Mittal, Gundlach and
   Martel [MGM26]** (a periodicity fit to evolutions, with no error bar). This is reported, not resolved (§1.4).
 - **At D = ∞ no symmetry fixes μ (argued, §1.5), but the data approach −1.** Fits give μ∞ between −1.06 and −0.995 (a
-  spread over fit choices), and μ + 1 ≈ 45/n² over n = 28–65. That μ∞ = −1, the rate of the flat-space mode ψ = t, is a
-  **conjecture**. Then BW's fade-out exponent 2|μ|γ would tend to 1 (0.27 at D = 4, 0.95 at D = 45).
+  spread over fit choices), and μ + 1 ≈ 45/n² over n = 28–65; the D = ∞ inner Stokes problem gives μ∞ = −1.0020 ± 0.0026
+  (#34). That μ∞ = −1, the rate of the flat-space mode ψ = t, is a **conjecture**. Then BW's fade-out exponent 2|μ|γ would tend to 1 (0.27 at D = 4, 0.95 at D = 45).
 - **Recommended first step** (§4): finish the ghost-sector question on CLD's existing code and states. That means
   winding counts at D = 5–7 and 50–78, a box between the real zero and the origin at a few D, the line Im μ = ω at every
   pilot D, and a planted-truth extrapolation of μ∞. It needs about 10 h of CPU at 2–4 threads and no new code. It turns
@@ -212,9 +212,17 @@ equation ψ_s = ψ_tt, whose self-similar polynomial solutions 1, t, t² + 2s, �
 gravity's O(1) inner coupling leaves the rate of ψ = t unchanged at D = ∞. No mechanism for that was found. If it holds,
 with γ∞ = 1/2, the fade-out exponent tends to 1 and δ_Q to (n + 1)/2.
 
-There are two ways to test it:
-- extend μ(D) to D = 78 with CLD's states and apply `hp/planted_dinf.py`'s planted-truth protocol to the extrapolation;
-- solve the linear Stokes problem for the test field on the inner background (new code on CLD's `solver/inner_stokes`).
+The second test, the linear Stokes problem for the test field on the D = ∞ inner background, was run (#34,
+[`mu_inf_stokes.md`](wormhole_next/mu_inf_stokes.md)). Condition: the solution regular at ξ = 0 has no Stokes jump across
+the real ξ axis, the selection rule of CLD applied to the test system, at M = 3 and 5 harmonics on CLD's own
+backgrounds refined to double precision. Controls, each with a mutation that fires: the planted heat equation returns
+μ = −1, −2, −3 to 10⁻¹¹; the boost μ = 0 is a zero to 3×10⁻⁵; CLD's Proposition 5 on the full linearization returns
+λ = 0, 1 and 2 (λ = 2 at 2.0068 and 1.9997). The least-damped real zero in the boost's sector is −0.96515 (M = 3) and
+−1.0020 (M = 5), the next −2.010 and −1.9996. So μ∞ = −1.0020 ± 0.0026: a truncation estimate calibrated on the λ = 2
+control plus the integration half range (6×10⁻⁴), consistent with −1 (**numerical evidence**, two truncation orders,
+M = 7 not reached). The sequence alternates about −1 as the λ = 2 control alternates about 2; read that way it gives
+−1.0002 to −1.0006, read as monotone −1.0036 to −1.0040, and the bar holds both (coordinator's review). The other test,
+μ(D) beyond D = 70 with `hp/planted_dinf.py`'s planted-truth protocol, is not run.
 
 CLD's `matter/LITERATURE.md` §8 already lists μ(D) as a "cheap side test".
 
@@ -298,7 +306,7 @@ CLD's `matter/LITERATURE.md` §8 already lists μ(D) as a "cheap side test".
 | 2 | Finish the ghost sector on CLD's code (§4) | the escape, as numerical evidence on all of 4 ≤ D ≤ 78; BW's exponent and δ_Q as functions of D; a test of μ∞ = −1 | about 10 h of CPU at 2–4 threads; no new code | `ghost_mu.py`, CLD's `modecount_test.py` and `modecount_test_axis.py`, states at D = 4–67 in CLD's `hp/data` |
 | 3 | One unstable mode in every D for the symmetric wormhole (§2.1) | Paper III's type I reading on a proof | about a day, analytic with sympy checks | Paper III's master equation, [CPS20]'s D = 4 argument |
 | 4 | Non-spherical ghost modes, ℓ ≥ 1 (§2.6) | whether a non-spherical admixture also fades | about a day | §1.1's equations |
-| 5 | μ∞ from the inner problem's linear Stokes condition (§1.5) | an independent μ∞, and whether it is exactly −1 | days, new code on CLD's `solver/inner_stokes` | the inner background, §1.5's equations |
+| 5 | μ∞ from the inner problem's linear Stokes condition (§1.5) | **done (#34)**: −1.0020 ± 0.0026 at M = 5, consistent with −1; its truncation sequence has two terms | new code `mu_inf_stokes.py` on CLD's `solver/inner_stokes` | the refined inner background |
 | 6 | Paper III: Ω₁ derived, Ω₂ computed and identified (§2.2) | the next order | a day each | `matched.py`, `order3.py` |
 | 7 | The charged pair's merge, ε₂*(D − 2)² → 1, at leading order (§2.4) | a closed form for the merge | hours | `wip/wormhole-general` (its session) |
 | 8 | Two-field 1+1 bisection near Choptuik's threshold (§2.6) | γ and Δ unchanged by a ghost admixture, nonlinearly | days | `phase5/spherical` |
@@ -488,9 +496,8 @@ Two things are reported but not used:
 - refits with the limit held at −0.98, −1.00 and −1.02 leave maximum residuals 1.8×10⁻⁴, 7×10⁻⁶ and 1.7×10⁻⁴.
 
 μ∞ = −1 stays a conjecture, consistent with the data. The other sector's zero (§6.2) converging to −1 points the same
-way. A test that could fail needs one of two things:
-- μ(D) from D ≥ 74, which needs a pinned or quad-double test-field determinant (new code in CLD);
-- the D = ∞ inner Stokes problem (§1.5).
+way. The inner Stokes problem (§1.5, #34) gives −1.0020 ± 0.0026; μ(D) from D ≥ 74, which needs a pinned or quad-double
+test-field determinant, is the other test.
 
 ### 6.5 What step 2 settles, and what remains
 
@@ -549,6 +556,8 @@ queue scripts do. The other two need only this repository's setup (numpy, sympy)
   `python3 ghost_mu_table.py [--cld=… --raw=…]`; it exits 1 because check 3 fails. Its output is in
   `ghost_mu_table.log`.
 - `inner_test_field.py`: the D = ∞ test-field equations of §1.5 (sympy, with a control).
+- `mu_inf_stokes.py`, `mu_inf_stokes_bg.py`, `mu_inf_stokes_table.py`, `mu_inf_stokes_output.txt`: μ∞ from the inner Stokes
+  problem (#34, [`mu_inf_stokes.md`](wormhole_next/mu_inf_stokes.md)); the first two run under CLD's `.venv` on a read-only clone.
 - `run_pilot.sh` (queues a and b), `run_pilot2.sh` (c and d), `run_pilot3.sh` (e, the second layout), `run_pilot4.sh`
   (f, the line Im μ = ω), `run_pilot5.sh` (g): the queues as run. Also `logs/`, `ghost_mu.jsonl` and
   `modecount_test_axis.jsonl`.

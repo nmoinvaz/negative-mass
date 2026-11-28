@@ -155,9 +155,25 @@ cd notes/wormhole_next
 python3 inner_test_field.py                           # C0 (any Python with sympy)
 $CLD mu_inf_stokes_bg.py 5 bg_M5.json                 # background refinement (54 s)
 $CLD mu_inf_stokes.py check  --M 5 --bg bg_M5.json    # K1 to K4, exit 1 on a failure; --mutate=NAME fires them
-$CLD mu_inf_stokes.py result --M 5 --bg bg_M5.json --r1s 0.18,0.2,0.22 --rtols 1e-12,1e-13 --out run_result.jsonl
+$CLD mu_inf_stokes.py result --M 5 --bg bg_M5.json --r1s 0.18,0.2,0.22 --rtols 1e-12,1e-13 --npts 7 --out run_result.jsonl
 python3 mu_inf_stokes_table.py RAW_DIR                # the table above, from the raw records
 ```
 
 `CLD_CLONE` (default `~/Source/negative-mass-i34-cld`) names the read-only checkout of choptuik-large-d; the script refuses
 to run when it has local changes. A relative `--bg` path breaks when a wrapper changes directory: use absolute paths.
+
+## Coordinator's review (2026-11-28)
+
+Reviewed on the Mac (raw `I34-mac-review`, 07cd800c), with criteria declared before any rerun:
+- **Reruns.** The table script reproduces `mu_inf_stokes_output.txt` byte for byte. The M = 3 result grid reproduces the
+  18 stored zeros bit for bit, and the M = 5 controls reproduce their six check lines.
+- **Arithmetic.** `ind34.py` recomputes μ_M, S_M, ρ_c = 19.51, E₅ = 1.99×10⁻³, the bar and the verdict from the raw
+  records alone. Each check has a mutation that fires.
+- **Discrepancy, fixed.** "Reproduce" lacked `--npts 7`, which the runs of record used. With the default 11 points, Brent
+  starts from other brackets, and the zeros move by up to 8×10⁻⁹ (zero1) and 1.9×10⁻⁷ (zero2). That is three times S₃ for
+  zero1, and immaterial against E₅.
+- **Two readings.** Every known-answer sequence alternates between M = 3 and 5 (λ = 2: +6.8×10⁻³, −3.5×10⁻⁴; zero2 about −2:
+  −1.0×10⁻², +4.1×10⁻⁴), and zero1 does too. Read as alternating geometric, μ∞ = −1.0002 (ρ_c) or −1.0006 (zero2's ratio).
+  Read as monotone, −1.0040 or −1.0036. The declared bar holds both. R1–R3 were written after the pilot showed the M = 5
+  range, before any run of record, as the raw README says.
+- **Follow-ups.** The closing comment's three tasks are filed as #360 (M = 7), #361 (μ₁) and #362 (even sector, complex μ).
