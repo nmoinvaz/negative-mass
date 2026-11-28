@@ -6,7 +6,7 @@
 
 `run` writes DIR/probe.json (hashes) and DIR/*.npz (arrays) for five stages, each independent of the ones before:
   P0  platform, Python, numpy, scipy and numba versions;
-  P1  numpy ufuncs (exp, log, sqrt, sin, cos, tanh, x**1.5, expm1, log1p, arctan), a pairwise sum and a BLAS dot on 1e5 fixed
+  P1  the hash of the input (1e5 fixed doubles), numpy ufuncs on it (exp, log, sqrt, sin, cos, tanh, x**1.5, expm1, log1p, arctan), a pairwise sum and a BLAS dot on 1e5 fixed
       doubles, and math.exp on 1e3 of them;
   P2  numba a*b + c against numpy's (a contraction to a fused multiply-add changes the last bit);
   P3  dn.ellis_dense(2, 30) on 1000 points (scipy's DOP853), and dn.ellis_rays(2, 200, 0.01), the static Ellis data, no pulse;
@@ -55,7 +55,8 @@ def run(out, pstar, h, e):
     rec["P0"] = dict(platform=platform.platform(), machine=platform.machine(), python=platform.python_version(),
                      numpy=np.__version__, scipy=scipy.__version__, numba=nbv, have_numba=dn.HAVE_NUMBA)
     x = np.random.default_rng(285).uniform(0.1, 10.0, 100000)
-    p1 = {f: sha(getattr(np, f)(x)) for f in ("exp", "log", "sqrt", "sin", "cos", "tanh", "expm1", "log1p", "arctan")}
+    p1 = {"x": sha(x)}                                    # the input, so a ufunc's hash can be read as the library's
+    p1.update({f: sha(getattr(np, f)(x)) for f in ("exp", "log", "sqrt", "sin", "cos", "tanh", "expm1", "log1p", "arctan")})
     p1["pow1.5"] = sha(x ** 1.5)
     p1["sum"] = float(np.sum(x)).hex()
     p1["dot"] = float(np.dot(x, x)).hex()

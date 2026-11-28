@@ -5,6 +5,7 @@
 
 FILE has one group per line, "U S H E": family G at D = 4, B = 0.1, the chain job (#41's settled mass at p*_h - 10^-e) and the pair
 p*_h -/+ 10^-e (the member), both with the roundoff realization (noise U x 2^-52, seed S), p*_h from #267's stored bisection (--pstar).
+A group "U S H pstar" instead bisects p*_h itself with that realization (#267's `pstar` stage) into ROOT/runs/n<U>_s<S>/G_B0.1/h<H>/pstar.
 Lane L takes the groups with index i % N == L, in file order. ROOT/runs/n<U>_s<S>/G_B0.1/h<H>/e<E>/{chain, member, logs}. A log is never overwritten: a rerun writes .2.log, .3.log, ... A group whose pair
 already ended with rc 0 is skipped, so a lane can be restarted. Each child runs at below-normal priority (Windows) or
 nice 10 (POSIX), one thread. One progress line per stage on stdout.
@@ -69,7 +70,17 @@ def main():
     for i, (U, S, H, E) in enumerate(groups):
         if i % nl != lane:
             continue
-        d = os.path.join(root, "runs", f"n{float(U):g}_s{int(S)}", "G_B0.1", f"h{float(H):g}", f"e{int(E)}")
+        hd = os.path.join(root, "runs", f"n{float(U):g}_s{int(S)}", "G_B0.1", f"h{float(H):g}")
+        if E == "pstar":
+            logs = os.path.join(hd, "logs")
+            if rc_ok(logs, "pstar"):
+                print(f"{time.strftime('%F %T')} lane {lane}: n{U} s{S} h {H} pstar already done, skipped", flush=True)
+                continue
+            t0 = time.time()
+            rc = run([py, WRAP, f"--noise={U}", f"--seed={S}", "pstar", f"--h={H}", f"--out={os.path.join(hd, 'pstar')}"], logs, "pstar", dry)
+            print(f"{time.strftime('%F %T')} lane {lane}: n{U} s{S} h {H} pstar rc={rc} {time.time() - t0:.0f} s", flush=True)
+            continue
+        d = os.path.join(hd, f"e{int(E)}")
         logs = os.path.join(d, "logs")
         if rc_ok(logs, "member") and rc_ok(logs, "job"):
             print(f"{time.strftime('%F %T')} lane {lane}: n{U} s{S} h {H} e{E} already done, skipped", flush=True)
