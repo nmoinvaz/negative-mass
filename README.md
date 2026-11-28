@@ -93,7 +93,7 @@ More figures (`notes/wormhole_evolution/`):
 - The threshold: [the binary128 bisection and its log law to 10⁻²⁰](notes/wormhole_evolution/extended_bisect.svg) (#227).
 
 All five papers were written by Claude (Anthropic), running as agents on the author's machines; how each result was
-checked is in the paper's "Computations and checks". None has been reviewed by specialists yet.
+checked is in the paper's "Computations and checks". None has been reviewed by experts yet.
 
 ## Repository layout
 - `PLAN.md` — phases, status, next steps
