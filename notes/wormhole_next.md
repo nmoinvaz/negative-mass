@@ -197,9 +197,14 @@ with a time reparametrization. The ghost sector has no such mode (**argued**):
   (s- and t-translation, scaling, reparametrization). The spacetime symmetries map ψ = 0 to ψ = 0, so their generators
   have δψ = 0. The target translation gives δψ = const, which is invisible in Ψ. Only the rotation gives a ghost mode,
   δψ = φ with μ = 0.
-- Proposition 5's argument that the 1/n expansion fixes no growth rate should carry over to the test field: it is the
-  same parity induction with δc = 0. That has not been checked symbolically here. If it holds, μ∞ is selected beyond all
-  orders at the light cone, like Δ∞.
+- Proposition 5's argument that the 1/n expansion fixes no growth rate carries over to the test field. It is the same
+  parity induction with δc = 0 (`wormhole_next/parity_test_field.md`, #35). **Checked symbolically** to order 4, two orders
+  beyond CLD's `expand_pert.py`: the formal series of e^{μτ}f(θ) exists at every order for all μ = Σεᵏμₖ, f and Kₖ with
+  no solvability condition, and the series matches the inner system's with the cubic coefficient 1/4 at the leading
+  power of x. The cubic coefficient 3/4 or a δc ≠ 0 term gives a series that fails that match, and also has no
+  condition, as in CLD. The all-orders statement is **proved** by hand within CLD's ansatz (read and confirmed in the
+  coordinator's review). So the expansion fixes no μ, neither −1 nor any other value. If μ∞ is selected at all, it is by
+  terms smaller than any power of 1/n at the light cone, like Δ∞; that has not been computed for the test field.
 
 The data nonetheless point to a simple value:
 - μ(D) falls from −0.365 to −0.990 between D = 4 and 67.
