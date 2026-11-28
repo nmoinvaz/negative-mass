@@ -21,6 +21,29 @@ def main():
     if set(opt) != {"--noise", "--seed"}:
         raise SystemExit(__doc__)
     u, s = float(opt["--noise"]), int(opt["--seed"])
+    if os.name == "nt":                                   # no `resource` on Windows: ru_maxrss (KB) from the peak working set
+        import ctypes
+        import types
+        from ctypes import wintypes
+
+        class PMC(ctypes.Structure):
+            _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD)] + [(n, ctypes.c_size_t) for n in (
+                "PeakWorkingSetSize", "WorkingSetSize", "QuotaPeakPagedPoolUsage", "QuotaPagedPoolUsage",
+                "QuotaPeakNonPagedPoolUsage", "QuotaNonPagedPoolUsage", "PagefileUsage", "PeakPagefileUsage")]
+
+        gpmi = ctypes.WinDLL("psapi", use_last_error=True).GetProcessMemoryInfo
+        gpmi.argtypes = [wintypes.HANDLE, ctypes.POINTER(PMC), wintypes.DWORD]
+        gcp = ctypes.WinDLL("kernel32").GetCurrentProcess
+        gcp.restype = wintypes.HANDLE
+
+        def getrusage(_who):
+            m = PMC()
+            m.cb = ctypes.sizeof(m)
+            if not gpmi(gcp(), ctypes.byref(m), m.cb):
+                raise ctypes.WinError(ctypes.get_last_error())
+            return types.SimpleNamespace(ru_maxrss=m.PeakWorkingSetSize / 1024.0)
+
+        sys.modules["resource"] = types.SimpleNamespace(RUSAGE_SELF=0, getrusage=getrusage)
     import dn
     import settled_mass_g as g
     import settled_mass_member as smm
