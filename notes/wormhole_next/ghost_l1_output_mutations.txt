@@ -1,0 +1,21 @@
+# mutations of ghost_l1_table.py (each run once; key lines)
+--- --mutate=ref
+D = 4: zeros -0.365120236943 -0.365120237825 -0.365120237788; against -0.365119237201: differences -1.0e-06 -1.0e-06 -1.0e-06; spread over xm 8.8e-10; E(D) = 1.0e-06; C1 NOT MET (1e-9)
+PASS ref mutation: C1 fires at D = 4
+all declared criteria other than C1 pass
+exit 0
+--- --mutate=plant
+D = 4: zeros -0.365120236943 -0.365120237825 -0.365120237788; against -0.365120237201: differences +2.6e-10 -6.2e-10 -5.9e-10; spread over xm 8.8e-10; E(D) = 8.8e-10; C1 MET (1e-9)
+FAIL C3 D = 4 l = 1: planted pair counted +2 ((0, True) -> (0, True))
+FAIL C3 D = 4 l = 2: planted pair counted +2 ((0, True) -> (0, True))
+FAIL C3 D = 5 l = 1: planted pair counted +2 ((0, True) -> (0, True))
+FAIL C3 D = 5 l = 2: planted pair counted +2 ((0, True) -> (0, True))
+FAIL C3 D = 6 l = 1: planted pair counted +2 ((0, True) -> (0, True))
+FAIL C3 D = 6 l = 2: planted pair counted +2 ((0, True) -> (0, True))
+6 criterion failure(s) other than C1
+exit 1
+--- --mutate=window
+D = 4: zeros -0.365120236943 -0.365120237825 -0.365120237788; against -0.365120237201: differences +2.6e-10 -6.2e-10 -5.9e-10; spread over xm 8.8e-10; E(D) = 8.8e-10; C1 MET (1e-9)
+PASS window mutation: the windows collapse
+all declared criteria other than C1 pass
+exit 0
