@@ -92,7 +92,8 @@ More figures (`notes/wormhole_evolution/`):
   [the D = 6 throat speed against B](notes/wormhole_evolution/drift_b6.svg) (#325).
 - The threshold: [the binary128 bisection and its log law to 10⁻²⁰](notes/wormhole_evolution/extended_bisect.svg) (#227).
 
-All five papers: AI-assisted (see each paper's "How the results were obtained"); not yet reviewed by specialists.
+All five papers were written by Claude (Anthropic), running as agents on the author's machines; how each result was
+checked is in the paper's "Computations and checks". None has been reviewed by specialists yet.
 
 ## Repository layout
 - `PLAN.md` — phases, status, next steps

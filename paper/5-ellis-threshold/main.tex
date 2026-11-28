@@ -657,7 +657,12 @@ in $D=4$, $5$ and $6$, measured at the coarsest $h$ of $D=5$ and $6$ only (\#227
 perturbations, and wormholes of a ghost with a potential or a charge.
 \end{itemize}
 
-\section{Computations}\label{sec:computations}
+\section{Computations and checks}\label{sec:computations}
+
+The evolution code, the analysis scripts and this text were written by Claude (Anthropic), running as agents on the
+author's machines. Their results were then checked as follows. A separate Claude session checked each result on another
+machine with code it wrote independently, among them the second double-null code \texttt{threshold\_check.py} and the
+review checks named below.
 
 \paragraph{The code and its checks.} The evolution is \texttt{dn.py}, with a numba kernel for production and a numpy
 kernel as reference; on three grids, one with excision, the two are bit-identical. The field equations were checked
@@ -724,13 +729,6 @@ text prints it, and exits non-zero otherwise; a mutation of a source number make
 \path{paper/5-ellis-threshold/make_figures.py} draws the figures from the runs of record. The raw output, with the
 criteria written before each run of record, is in the folders \texttt{I39}, \texttt{I40}, \texttt{I41}, \texttt{I213},
 \texttt{I225}, \texttt{I226} and \texttt{I253} of the second repository.
-
-\section*{How this work was done}
-
-Nathan Moinvaziri posed the problem and directed the work. Claude (Anthropic), run as agents on several machines,
-drafted the evolution code, the analysis scripts and this text. A separate reviewing Claude session checked each result
-on another machine with code it wrote independently: the second double-null code \texttt{threshold\_check.py} and the
-review checks ind39, ind41, ind213, ind225 and ind226 of Sec.~\ref{sec:computations}.
 
 \clearpage
 \appendix

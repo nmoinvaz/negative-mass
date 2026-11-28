@@ -682,9 +682,12 @@ a delay that depends on $A$.
   \end{itemize}
 \end{itemize}
 
-\section{Computations}\label{sec:computations}
+\section{Computations and checks}\label{sec:computations}
 
-Each result was computed by one code and checked by at least one other that shares as little as possible with it. What the
+The derivations, the proof of Lemma~\ref{lem:horizon}, the codes and this text were written by Claude (Anthropic),
+running as agents on the author's machines. Their results were then checked as follows. A separate Claude session, the
+project's coordinator, reviewed each result with its own code, which shares only the stated inputs with the code under
+test. Each result was computed by one code and checked by at least one other that shares as little as possible with it. What the
 two share is stated. Each check was broken on purpose by a named mutation (a sign, a coefficient, a dropped term) and seen to
 fail.
 \begin{itemize}
@@ -714,14 +717,6 @@ their outputs of record are in \path{notes/black_universe/}: \texttt{stability.p
 \texttt{horizon\_lemma.py} (Lemma~\ref{lem:horizon}) and \texttt{evolve.py} (evolutions). The figures and the number checks
 are in \path{paper/4-black-universes/}. The review codes and the raw logs are in the companion repository
 \url{https://github.com/nmoinvaz/negative-mass-raw}.
-
-\section{How this work was done}\label{sec:method}
-
-Nathan Moinvaziri posed the problem and directed the work. Anthropic's Claude, run as coding agents on several machines,
-drafted the code, the derivations, the proof and this text. A separate Claude session, the project's coordinator, reviewed each
-result with its own code, which shares only the stated inputs with the code under test: a finite-difference eigenvalue solver
-for the counts, a brute-force Ricci tensor for the evolution equations, a complex-scaling solver for the polar modes, the
-$c=-1$ horizon exponents by hand and in SymPy, and a transport of $c_2$ along the data ray.
 
 \clearpage
 \appendix

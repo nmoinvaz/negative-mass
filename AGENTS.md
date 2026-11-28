@@ -47,7 +47,8 @@ physics is in [README.md](README.md) and the plan in [PLAN.md](PLAN.md). This se
 - **References** are verified against the publisher, arXiv or INSPIRE before they are added; what could not be verified
   is marked *(unverified)*.
 - **Authorship:** the papers have one author, Nathan Moinvaziri. Never list Claude or Anthropic as an author; the use of
-  AI is disclosed in the papers' "How this work was done" sections.
+  AI is disclosed in the opening line of each paper's "Computations and checks" section, in plain words and no set
+  formula (no stock phrase such as "posed the problem and directed the work").
 - **Status words**, used consistently: *proved* (by hand), *checked symbolically*, *certified* (computer-assisted,
   trusted code named), *conditional* (hypothesis named), *conjecture*, *numerical evidence*.
 - **One canonical place per fact**; point to it elsewhere. Wrap prose at about 120 characters.

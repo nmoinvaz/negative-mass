@@ -412,10 +412,10 @@ We have not found an analytic expression for this growth rate, or a large-$D$ an
 literature we searched: Refs.~\cite{TS2013,ST2017,GGS2009a,GGS2009b,SH2002}, the recent evolution of
 Ref.~\cite{XCY2025}, and searches for large-$D$ treatments of wormhole stability. This is not an exhaustive survey.
 
-\section{How the results were obtained}\label{sec:method}
+\section{Computations and checks}\label{sec:method}
 
-The author set the question and scope and reviewed each stage; Anthropic's Claude, run as an agent with a Python
-environment, did the literature reading, derivations, code and drafting. No claim rests on the assistant's word alone:
+The master equation, the large-$D$ expansion, the integration and evolution codes and this text were written by
+Claude (Anthropic), running as agents on the author's machines. Their results were then checked as follows:
 \begin{itemize}
 \item \emph{Master equation.} The reduction of the linearized Einstein--scalar equations to Eq.~\eqref{eq:master} and
 the identities for the remaining components were checked symbolically (SymPy), with a control in which a wrong
@@ -439,8 +439,6 @@ derivation and integration scripts, the data behind the figure and the number ch
 \path{notes/wormhole_largeD/}, the threshold evolutions and both codes are in \path{notes/wormhole_evolution/},
 and the figure is made by \path{paper/figures/make_figures.py}.
 
-\paragraph{Acknowledgments.} The author thanks Anthropic's Claude, which carried out the analysis, computations and
-drafting described in Sec.~\ref{sec:method} under the author's direction.
 
 \begin{thebibliography}{99}
 
