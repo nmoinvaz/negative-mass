@@ -226,6 +226,17 @@ Statements only; ℝ throughout.
 4. **Leading coefficients** (`ring` on the series of §3). With a₂,₀ = −2F_∞, a₄,₁ = F_∞(F_∞² + 7): O₊ = −64F_∞³ν⁴ + …,
    O₋ = 64F_∞ν⁴ + …, and −64F³ = 0 or 64F = 0 only at F = 0.
 
+## Coordinator's review (2026-11-28)
+
+- **Scope.** The branch writes `conical_closure.py`, `.md` and `_output.txt`, the files the issue names.
+- **Rerun on the Mac** (`--no-controls`, 259 s): 11 of 11, equal to the output of record apart from timings.
+- **Not independently rederived here.** An independent check needs its own null pair of R₃ on the conical family, which is a task in
+  itself. It is #347 (the scale-invariant product O₊O₋ = −4096 F_∞⁴ η⁻⁸ ρ⁻⁶ at leading order is the natural target,
+  since it does not depend on the normalization of k and m).
+- **Applied.** `det_classify.md` (the table row, an update after #159's paragraph, §10 and §12), `conical_limit.md` §6 (c), and
+  `two_scalars.md`'s "Not covered" bullet; `conical_global.md`'s answer names the result.
+- **Follow-ups.** Recommended tasks 1 and 2 are #348 and #349.
+
 ## 9. What `det_classify.md`, `conical_limit.md` and `two_scalars.md` should now say
 
 There is no separate warp README; the files that mention closure on the conical family are these three. Proposed text, not applied.

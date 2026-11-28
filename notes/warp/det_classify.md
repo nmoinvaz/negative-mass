@@ -20,7 +20,7 @@ D = det R₃ vanishes on an open set for many shifts, so "classify" is done insi
 | additive b = X(x) + R(ρ) | exactly planar, or u = c x + d + g(ρ) as above | only the planar ones | as above | **proved** (hand argument), **checked symbolically** |
 | multiplicative b = X(ξ) R(ρ) | none with X X′ R R′ ≠ 0, for every v (#160); X′ ≡ 0 is #65's b(ρ), R′ ≡ 0 is planar | — | not needed | **proved** in [`mult_classify.md`](mult_classify.md), steps **checked symbolically** (§5) |
 | sum of two products b = X₁R₁ + X₂R₂ + v, W_xW_ρ ≠ 0 | if 1 ∈ V_X and 1 ∈ V_R: one product plus a constant (#160) or additive (#80); with constant ODE coefficients on the ρ-side, or with the x-side X₁ = e^{k₁x}, X₂ = e^{k₂x}, k₁ ≠ k₂ real: none ([`sum_products.md`](sum_products.md), #169) | — | not needed where none | **proved** for those strata; otherwise **not decided** (#169) |
-| conical b = F(x/ρ) | ODE of second order, cubic in F″ | **not decided**: "no limit at η → ±∞" is not established (§6) | not run | ODE **checked symbolically** |
+| conical b = F(x/ρ) | ODE of second order, cubic in F″ | **not decided**: "no limit at η → ±∞" is not established (§6) | fails for η > η₀ on every limit member (#172) | ODE **checked symbolically** |
 | static or traveling b(x, ρ), general | one second-order PDE, many local solutions | only inside the rows above | not run | not classified |
 
 So the answer to the issue's question is: **yes**, shifts localized in x with D = 0 on an open set exist, and the ones found are the planar
@@ -215,6 +215,11 @@ family was found on all of x/ρ ∈ ℝ on the scanned grid, and the solutions r
 outward have no limit (F ~ ln ln(x/ρ)). So the family of #159 realizes no localized conical shift on the scanned set
 (**numerical evidence**); off it, localization is not excluded.
 
+**Update from #172** ([`conical_closure.md`](conical_closure.md)): closure fails on the region η > η₀ of every solution with a limit.
+The null covectors k, m of R = aa − bb on the family of #159 have ρ³ k ∧ dk = −64F_∞³η⁻⁴ + O(η⁻⁶ ln η) and
+ρ³ m ∧ dm = 64F_∞η⁻⁴ + O(η⁻⁶ ln η) (normalization of #162), nonzero for every F_∞ ≠ 0 and every C (**checked symbolically** through
+η⁻¹³; for actual solutions **conditional** on #168's Theorem B for F′, F″, F‴, with **numerical evidence**).
+
 ## 7. The far field of a localized shift
 
 For u = u_∞ + ε w(x, ρ) the ε⁰, ε¹, ε² coefficients of D vanish and the ε³ coefficient is −u_∞ Z²[(1 − u_∞²) w_xx + Δ⊥ w] with Z = ½ w_xρ (`farfield`, exact). So for u_∞ ≠ 0 a shift that tends to u_∞ with all its derivatives has, at leading order at large |x|, either w_xρ = 0 or
@@ -282,7 +287,7 @@ Imported and trusted: `ricci` (used in `d_block`, `bessel` (c), `planar_closure`
 `closure` at a point (`bessel` (d)) evaluates ω at the point, so only the failure of the two 2-form equations is a sound conclusion there; the script marks any other outcome as not decided, and none occurred.
 Assumed: two real, minimally coupled scalars with a Lorentzian kinetic form and any potential (so λ = 0 by the lemma), G_ab = 8π T_ab, axisymmetric b of class C² (C³ in Theorem T), sympy 1.14.0.
 
-Not tested at all: closure on the conical family; the hypothesis |u| ≠ 1 of Theorem T beyond the cases named in §2; any non-polynomial asymptotic form at η → ±∞ in §6.
+Not tested at all: closure on the conical family at small |x/ρ| (#172 decided it at large |x/ρ|); the hypothesis |u| ≠ 1 of Theorem T beyond the cases named in §2; any non-polynomial asymptotic form at η → ±∞ in §6.
 
 ## 11. Lemmas for Lean (#135)
 
@@ -301,7 +306,7 @@ Statements only; `ℝ` throughout; D as in §Setup.
 
 ## 12. Not covered, and what `two_scalars.md`'s "Not covered" bullet should say
 
-Not classified here: the general static or traveling PDE D = 0; time-dependent shifts beyond planar b(t, x) and the traveling reduction; multiplicative separable shifts (§5); *update from #169:* sums of two separable products, outside the strata of [`sum_products.md`](sum_products.md), where the rank bound of #160 gives 59 to 102 products and does not decide; the conical reduction's behavior at η → ±∞ (§6); planar shifts with closure and equal limits at every t, with K of both signs (§2, #161); closure on the conical family. Two scalars of one sign, three scalars and non-minimal coupling are as in [`two_scalars.md`](two_scalars.md).
+Not classified here: the general static or traveling PDE D = 0; time-dependent shifts beyond planar b(t, x) and the traveling reduction; multiplicative separable shifts (§5); *update from #169:* sums of two separable products, outside the strata of [`sum_products.md`](sum_products.md), where the rank bound of #160 gives 59 to 102 products and does not decide; the conical reduction's behavior at η → ±∞ (§6); planar shifts with closure and equal limits at every t, with K of both signs (§2, #161). Two scalars of one sign, three scalars and non-minimal coupling are as in [`two_scalars.md`](two_scalars.md).
 
 **For #158 (one-sign pairs), by hand, not in the script.** For a planar shift R₃ − λη₃ = diag(P + λ, −P − λ, −λ), which has rank 1 at λ = −P = K (the φ direction supplies the second square), so planar shifts pass the algebraic stage of
 [`same_sign_scalars.md`](same_sign_scalars.md) with λ = K and gradients along y and z. M = R − λg = K (dy² + dz²) is invariant along the (t, x) kernel only if K is constant, which is then dS₂ × ℝ² or AdS₂ × ℝ² (#78's P1, P2) in a

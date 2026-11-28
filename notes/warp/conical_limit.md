@@ -172,7 +172,8 @@ Not decided here: (a) a global solution on η ∈ ℝ with the same F_∞ at bot
 nothing here connects them through η = 0); (b) whether the shift is regular at η = 0 or only singular at ρ = 0 as
 stated in §6 of the earlier note; (c) closure (ω) on this family; (d) approaches that oscillate (H); (e) the rigorous
 proof of §4. *Update from #168:* (d) is decided, with no oscillating approach (Corollary 4 and Theorem C of
-[`conical_attraction.md`](conical_attraction.md)), and (e) is Theorems A and B there.
+[`conical_attraction.md`](conical_attraction.md)), and (e) is Theorems A and B there. *Update from #172:* (c) closure fails for η > η₀ on
+every member ([`conical_closure.md`](conical_closure.md)).
 
 **Update from #167** ([`conical_global.md`](conical_global.md)): (a) A global solution on η ∈ ℝ with the same F_∞ at
 both ends, in the family of §3: none found on 187 (F_∞, C) with |F_∞| ∈ [0.25, 4], |C| ≤ 3000. Each ends at a singular

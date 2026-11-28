@@ -255,7 +255,9 @@ and a profile with f(r_s) C² on ℝ³. The bubble moves at a constant v ≠ 0, 
   depends on ρ and solves D = 0 is u = c x + d + g(ρ) with g from a Bessel equation, which is not localized in x and
   fails closure on every open set ([`bessel_closure.md`](bessel_closure.md), #162, *proved*). Conical shifts b = F(x/ρ): the ODE N = 0 has
   limits F_∞ ≠ 0 at x/ρ → ±∞, a two-parameter family with a logarithm ([`conical_limit.md`](conical_limit.md), #159),
-  so localization in x is not excluded; whether a global bubble exists, and what closure says, is not decided.
+  so localization in x is not excluded; closure fails on η > η₀ of every member ([`conical_closure.md`](conical_closure.md), #172,
+  *checked symbolically*, *conditional* on #168's Theorem B for the derivatives); whether a global bubble exists is not decided (#167:
+  none found).
   Multiplicative separable shifts u = X(x)R(ρ) + v have no solution with X X′ R R′ ≠ 0
   ([`mult_classify.md`](mult_classify.md), #160, *proved*). Sums of two separable products are decided only in the
   strata of [`sum_products.md`](sum_products.md) (#169: no solution with constant ρ-coefficients or a real exponential
