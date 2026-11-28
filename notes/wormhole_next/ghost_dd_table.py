@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""The criteria of issue #350 (raw README section 5) from the raw folder's logs and count records.
+
+    python3 ghost_dd_table.py [--raw=DIR]        DIR defaults to ../../../negative-mass-raw/I350-mac beside the checkout
+
+It reads `logs/*.log` (one per job of ghost_dd.sh, ending in `== tag exit N`) and `counts/results.jsonl` (CLD's `count` records)
+and prints one line per criterion and state. It exits 0 when every tier-1 criterion that has data passes and each declared mutation
+fails its check; a criterion with no data is printed as `not run` and does not fail the exit status (tier 2 runs as time allows).
+"""
+import glob
+import json
+import math
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RAW = os.path.abspath(os.path.join(HERE, "..", "..", "..", "negative-mass-raw", "I350-mac"))
+for a in sys.argv[1:]:
+    if a.startswith("--raw="):
+        RAW = a[6:]
+MU0 = {4: -0.365120237200696, 5: -0.4430361582119213, 6: -0.5052240827037351, 10: -0.676124203429}
+OUT = []
+FAILS = []
+
+
+def say(tag, ok, text):
+    OUT.append(f"{'PASS' if ok else ('FAIL' if ok is not None else 'n/a ')}  {tag}: {text}")
+    if ok is False:
+        FAILS.append(tag)
+
+
+def log(name):
+    p = os.path.join(RAW, "logs", name + ".log")
+    return open(p).read() if os.path.exists(p) else None
+
+
+def exit_code(txt):
+    m = re.findall(r"^== \S+ exit (\d+)", txt or "", re.M)
+    return int(m[-1]) if m else None
+
+
+def num(pat, txt, flags=0):
+    m = re.search(pat, txt or "", flags)
+    return float(m.group(1)) if m else None
+
+
+def mutation(name, what, expect_fail=True):
+    """a mutation job: its log must exist, end with exit 1, and the check's number is returned for the report"""
+    t = log(name)
+    if t is None:
+        say(f"C9 {name}", None, "not run")
+        return None
+    rc = exit_code(t)
+    say(f"C9 {name}", rc == 1, f"{what}: exit {rc} (the check must fail)")
+    return t
+
+
+def main():
+    # ---- C0a, C0b: l = 0 against CLD
+    t = log("ctl0_D4_M64")
+    if t is None:
+        say("C0a", None, "not run")
+    else:
+        n = len(re.findall(r"\| \(p,m\)[^|]*EQUAL", t))
+        say("C0a (l = 0 (p,m) = CLD, D = 4 M 64, 4 rates)", n == 4 and exit_code(t) == 0, f"{n} of 4 rates equal bit for bit")
+    t = mutation("ctl0_D4_M64_shift", "CLD's rate moved by 1e-13")
+    t = log("ctl0_D4_M48_kt60")
+    if t is not None:
+        sl = num(r"\(q,y\) / \(p,m\) / det T: ln\|\.\| = \S+ \(spread (\S+?)\)", t)
+        sa = num(r"arg mod pi = \S+ \(spread (\S+?)\)", t)
+        nd = num(r"det T left out\): ln\|\(q,y\) / \(p,m\)\| spread (\S+)", t)
+        say("C0b (q,y)/(p,m) = det T x const, D = 4 M 48 kt 60", sl is not None and sl < 1e-9 and sa < 1e-9,
+            f"spread of ln {sl:.1e}, of the phase {sa:.1e}; without det T {nd:.2e}")
+    else:
+        say("C0b", None, "not run")
+    # ---- C0c flat
+    for D in (4, 5, 6, 10):
+        for l in (1, 2, 3):
+            t = log(f"flat_D{D}_l{l}")
+            if t is None:
+                continue
+            w = num(r"^flat: worst relative error (\S+)", t, re.M)
+            say(f"C0c (flat r^l, D = {D}, l = {l})", w is not None and w < 1e-25, f"worst {w:.1e}")
+    for name, what in (("flat_D4_l1_noL", "noL"), ("flat_D4_l1_signL", "signL"), ("flat_D4_l1_noqrec", "noqrec"),
+                       ("flat_D4_l1_noterm", "noterm"), ("flat_D4_l2_signT", "signT l = 2"), ("flat_D4_l3_signT", "signT l = 3")):
+        t = mutation(name, what)
+        if t:
+            w = num(r"^flat: worst relative error (\S+)", t, re.M)
+            OUT[-1] += f" (worst {w:.2e})" if w is not None else ""
+    # ---- C0d series orders
+    for D in (4, 5, 6, 10):
+        for l in (1, 2):
+            t = log(f"serc_D{D}_l{l}")
+            if t is None:
+                continue
+            w = num(r"^sercheck: worst change (\S+)", t, re.M)
+            say(f"C0d (kc + 20, ks + 50, D = {D}, l = {l})", w is not None and w < 1e-10, f"worst change {w:.1e}")
+    t = mutation("serc_D4_l1_kc8", "kc = 8")
+    # ---- C0e cross-check
+    for D in (4, 5, 6, 10):
+        for l in (1, 2):
+            t = log(f"xchk_D{D}_l{l}")
+            if t is None:
+                continue
+            w = num(r"^worst (\S+) \(limit", t, re.M)
+            say(f"C0e (against #36's float64 code, kt 60, D = {D}, l = {l})", w is not None and w < 1e-8, f"worst {w:.1e}")
+    for name in ("xchk_D4_l1_noL", "xchk_D4_l1_signL", "xchk_D4_l1_noterm"):
+        t = mutation(name, name.split("_l1_")[1])
+        if t:
+            OUT[-1] += f" (worst {num(r'^worst (\\S+) \\(limit', t, re.M):.2e})"
+    # ---- C1 mu_0
+    for D, layouts in ((4, ("M64", "M48")), (5, ("M48", "M64")), (6, ("M48", "M64")), (10, ("M48", "M32"))):
+        for lay in layouts:
+            t = log(f"mu0_D{D}_{lay}")
+            if t is None:
+                continue
+            z = num(r"^zero (\S+) \(width", t, re.M)
+            d = num(r"difference (\S+)", t)
+            say(f"C1 (mu_0, D = {D}, {lay})", d is not None and abs(d) <= 1e-9, f"{z:.13f}, difference from section 1.3 {d:+.2e}")
+    mutation("mu0_D4_M64_signT", "T -> -T at l = 0")
+    t = log("mu0_D4_M64_zplant")
+    if t is not None:
+        d = num(r"difference (\S+)", t)
+        say("C1b (planted real zero -0.17)", d is not None and abs(d) <= 1e-9, f"difference {d:+.1e}")
+    mutation("mu0_D4_M64_zplant_tol", "the finder's tolerance 1e-3")
+    # ---- counts
+    recs = {}
+    p = os.path.join(RAW, "counts", "results.jsonl")
+    if os.path.exists(p):
+        for line in open(p):
+            r = json.loads(line)
+            recs[r["tag"]] = r
+
+    def count(tag, box, plant=""):
+        r = recs.get(tag + plant)
+        if r is None or box not in r["boxes"]:
+            return None
+        b = r["boxes"][box]
+        return b["winding_g_int"], b["resolved"], b["winding_g"], r["evaluations"]
+
+    TRUTH = {("B0", 0): 2, ("B0", 1): None, ("U0", 0): 1, ("full", 0): 0}
+    PB0 = "_plant-0.15+0.5j"
+    layouts = {4: ("M64", "M48"), 5: ("M48", "M64"), 6: ("M48", "M64"), 10: ("M48", "M32")}
+    for D in (4, 5, 6, 10):
+        for l in (0, 1, 2):
+            c1 = count(f"cnt_D{D}_{layouts[D][0]}_l{l}", "B0")
+            if c1 is None:
+                continue
+            ok = c1[1] and (l != 0 or c1[0] == 2)
+            say(f"C2 (B0 count, l = {l}, D = {D}, {layouts[D][0]})" if l == 0 else f"count (B0, l = {l}, D = {D}, {layouts[D][0]})", ok if l == 0 else c1[1],
+                f"{c1[0]} (winding {c1[2]:+.4f}), {'resolved' if c1[1] else 'UNRESOLVED'}, {c1[3]} determinants")
+            cp = count(f"cnt_D{D}_{layouts[D][0]}_l{l}", "B0", PB0)
+            if cp is not None:
+                say(f"C3 (planted pair in B0, l = {l}, D = {D})", cp[1] and cp[0] - c1[0] == 2,
+                    f"{c1[0]} -> {cp[0]} (winding {cp[2]:+.4f}), {'resolved' if cp[1] else 'UNRESOLVED'}")
+            if len(layouts[D]) > 1:
+                c2 = count(f"cnt_D{D}_{layouts[D][1]}_l{l}", "B0")
+                if c2 is not None:
+                    say(f"C4 (layouts {layouts[D][0]} and {layouts[D][1]}, B0 l = {l}, D = {D})", c2[1] and c2[0] == c1[0],
+                        f"{c1[0]} and {c2[0]}")
+    # ---- floor
+    for name in sorted(glob.glob(os.path.join(RAW, "logs", "floor_*.log"))):
+        n = os.path.basename(name)[:-4]
+        t = log(n)
+        fl = num(r"^floor: (\d+) sign flips", t, re.M)
+        sens = re.findall(r"sensitivity \|d ln\|det\|\|/rel (\S+)", t)
+        if "sens" in n:
+            say(f"C8 sensitivity ({n})", None, f"sensitivity per unit relative change {', '.join(sens)}")
+        else:
+            say(f"C8 ({n})", fl == 0, f"{fl:.0f} sign flips in all draws")
+    print("\n".join(OUT))
+    print(f"\n{len(FAILS)} FAIL" + (": " + "; ".join(FAILS) if FAILS else ""))
+    sys.exit(1 if FAILS else 0)
+
+
+if __name__ == "__main__":
+    main()

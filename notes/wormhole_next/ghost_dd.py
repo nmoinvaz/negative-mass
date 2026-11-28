@@ -258,9 +258,14 @@ def cmd_floor(st, gd, ell, qy, mutate, points, log, draws=10, seed=1, rel=2.0 **
     return total_flips
 
 
-def cmd_sercheck(st, threads, det, rates, log, dkc=20, dks=50):
-    """the determinant with the layout's series orders against kc + dkc and ks + dks (and the same kt): |d ln|det||, |d arg|"""
-    meta = st.meta
+def cmd_sercheck(st, threads, det, rates, log, dkc=20, dks=50, kc0=None, ks0=None):
+    """the determinant with the layout's series orders against kc + dkc and ks + dks (and the same kt): |d ln|det||, |d arg|.
+    kc0, ks0 override the layout's (the control: a deliberately short series)"""
+    meta = dict(st.meta)
+    if kc0:
+        meta["kc"] = kc0
+    if ks0:
+        meta["ks"] = ks0
     gd2 = make_gd(st, threads, kc=meta.get("kc", 420) + dkc, ks=meta.get("ks", 100) + dks)
     det2 = Det(st, gd2, det.ell, det.qy, det.mutate)
     worst = 0.0
@@ -517,7 +522,10 @@ def main():
               f"omega {st.omega:.6f}, omega/2 {st.omega / 2:.4f}, pole real parts {[round(p, 4) for p in pre[:14]]}", flush=True)
     if "sercheck" in opts:
         rates = [tuple(float(x) for x in r.split(",")) for r in opts["sercheck"].split(";")]
-        w = cmd_sercheck(st, threads, det, rates, log)
+        kc0, ks0 = (int(opts["kc"]) if "kc" in opts else None), (int(opts["ks"]) if "ks" in opts else None)
+        if kc0 or ks0:
+            det = Det(st, make_gd(st, threads, kt=kt, kc=kc0, ks=ks0), ell, det_qy if det_qy else None, mutate)
+        w = cmd_sercheck(st, threads, det, rates, log, kc0=kc0, ks0=ks0)
         print(f"sercheck: worst change {w:.2e} (limit 1e-10)", flush=True)
         rc |= 0 if w < 1e-10 else 1
     if "floor" in opts:

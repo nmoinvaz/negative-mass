@@ -67,12 +67,14 @@ case $1 in
       mu0 4 $S4_48 D4_M48 -0.3751 -0.3551 -0.365120237200696
       job mu0_D4_M64_signT 1 $PY $DRV $S4_64 --threads=2 --ell=0 --qy --mutate=signT --zero=-0.3751,-0.3551 --ref=-0.365120237200696
       job mu0_D4_M64_zplant 0 $PY $DRV $S4_64 --threads=2 --ell=0 --qy --zero=-0.26,-0.15 --zplant=-0.17 --ref=-0.17
+      job mu0_D4_M64_zplant_tol 1 $PY $DRV $S4_64 --threads=2 --ell=0 --qy --zero=-0.26,-0.15 --zplant=-0.17 --ref=-0.17 --tol=1e-3
       xchk xchk_D4_l1 $S4_64 $BG/bg_D4_M64.npz 1 0
       xchk xchk_D4_l2 $S4_64 $BG/bg_D4_M64.npz 2 0
       xchk xchk_D4_l1_noL $S4_64 $BG/bg_D4_M64.npz 1 1 --mutate=noL --blocks=2
       xchk xchk_D4_l1_signL $S4_64 $BG/bg_D4_M64.npz 1 1 --mutate=signL --blocks=2
       xchk xchk_D4_l1_noterm $S4_64 $BG/bg_D4_M64.npz 1 1 --mutate=noterm --blocks=2
       serc serc_D4_l1 $S4_64 1; serc serc_D4_l2 $S4_64 2
+      job serc_D4_l1_kc8 1 $PY $DRV $S4_64 --threads=2 --ell=1 --kc=8 --sercheck="0.05,0.4;-0.2,0.3"
       b0 cnt_D4_M64_l1 $S4_64 1 -0.4451 $PB0
       b0 cnt_D4_M64_l2 $S4_64 2 -0.4451 $PB0
       b0 cnt_D4_M64_l0 $S4_64 0 -0.4451 $PB0
