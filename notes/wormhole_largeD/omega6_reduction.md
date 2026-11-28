@@ -64,7 +64,13 @@ The N₂ terms are N₂·p(lt) with p cubic; N₂ = Ñ₂ + c₀ with Ñ₂ = (�
 
 ## Controls
 
-@@CONTROLS@@
+`order8_reduce.py --cgrid` (N 24, w 1, V 12, 60 digits: about 22 digits; bars 12) with one step broken on purpose (`--mutate=NAME`). Each check has a mutation that fires it; the set of checks that fire for each of the 33 mutations was declared in the raw README (amendment A1) from development runs before the controls of record ran.
+**34 controls of record (33 mutations and the nominal run on the control grid): 34 on target** (`order8_reduce_output.txt`, last section; the set of FAIL lines equals the declared set, exit status 1, no stderr). The groups: stage A 19 (`e1_sign`, `l7_alpha`, `cS_drop`; `P`/`W` at levels 7 … 4 with a constant or a dropped term), stage B and C 14
+(`cf_Y3`, `cf_L3`, `rd_B`, `rd_step`, `rd_master`, `rd_J7`, `rd_Om5`, `rd_kit`, `ln2_leak`, `rel_rhs`, `c0_N2`, `mv_beta`, `mv_mean`, `mv_ibp`), nominal 1.
+- **Declared silences that are results.** `e1_sign` and `l7_alpha` leave every local rule check R_* silent: each rule is an exact identity for any weights, so only E1_8 and the cumulative S_* see a wrong E1. `rd_kit` fires only RD4: the finite parts of the C terms cancel in ΣB, as at order 7.
+  `rd_J7` fires only BETA (the Beta table is a check, not an input). `mv_*` fire only MVR (the system is inconsistent at weight 3) because X1 uses the route that identifies every master. `P{m}_const` fires BND and R_L{m} but not the Y-rule checks of its own level.
+- Every stage A and stage B/C mutation fires at least its own step's check; `W{m}_const` fires BND because W(π/2) ≠ 0 and then the divergent next primitive makes the functionals fail.
+- The controls ran on commit 87d43eb; the script of record differs from it by the definition of `show_chain` (a `NameError` in `run_05` before the fix, kept as `run_05_nominal_NameError_show.*`).
 
 ## Defects and discrepancies
 

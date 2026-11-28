@@ -82,6 +82,22 @@ def check_sym():
            f"{[str(x) for x in res if x != 0] or '0'} ({time.time() - t0:.1f} s)")
 
 
+def show_chain():
+    """the weights of the rules: P and W at levels 7 .. 4 (full for levels 7 and 6, sizes and generators below), the weights left on Y_0 .. Y_3, L_0 .. L_3"""
+    ch, _ = build_chain()
+    print("  E1 at k = 8: alpha_7 = 4, alpha_{7-j} = 2 l^j/j! (j = 1 .. 7), beta_j = 2 c_{8-j}/S (j = 1 .. 7), beta_0 = 2 (c_8 - Omega_7)/S, l = -2 (lt - ln 2)")
+    for kind, m, w, F in ch.log:
+        gens = sorted(str(g) for g in ch8.GENS if F.has(g))
+        nt = len(sp.Add.make_args(sp.expand(F)))
+        tag = "P" if kind == "L" else "W"
+        full = f" = {sp.expand(F)}" if m >= 6 and nt <= 20 else ""
+        print(f"  {tag}_{m}: {nt} terms in {', '.join(gens)}{full}")
+    for m in range(4):
+        a, b = sp.expand(ch.alpha[m]), sp.expand(ch.beta[m])
+        print(f"  weights on L_{m}: {len(sp.Add.make_args(a))} terms; on Y_{m}: {len(sp.Add.make_args(b))} terms")
+    print("  hypotheses of the rules: G_4 = ... = G_7 = 0 (L rule at levels 7 .. 4); Omega_0 and Omega_1 at their roots for the constants of W (W(pi/2) = 0)")
+
+
 def check_rules():
     """XS and BND on the chain of rules at levels 7 .. 4"""
     t0 = time.time()
