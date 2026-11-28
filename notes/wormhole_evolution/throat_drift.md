@@ -90,7 +90,7 @@ B = 0.02, 0.04, 0.07, 0.1: its B independence at 0.04 and 0.1 (PV's κ part) doe
 | a second-order (in B) response of the radius | ruled out | PR, PV; the exponents rise from 2.3 to 3 with B |
 | a static member with the data's ghost charge | holds at B = 0.04, fails at 0.1 | Q/q₀ = 0.997, 0.995, 0.997, 1.001 at t = 6, 8, 10, 12 (B = 0.04); 1.023, 1.061, 1.125, 1.230 (B = 0.1); 1.45 to 2.67 (B = 0.2) |
 | the constraint plateau (#226) | not tested here | roundoff of 1e-11 against ṙ∞ = 0.026 |
-| a generalized zero mode (a Jordan block) of the static family; a slow tail of the ghost field; a drift of the lapse relative to the far region | Jordan block ruled out; a slow tail is present in the linear problem (#272) | no bounded secular partner exists (the zero modes' partners t·Y are exact and Y^(1) grows as l³); the resolvent has a double pole with a logarithm at W = 0 at D = 5 (throat speed ∼ t^−0.2) and a simple pole at D = 4 (shift saturates, speed ∼ t^−3); no pole near κ ([ellis_spectrum.md](ellis_spectrum.md)); at D = 4, B = 0.02 the nonlinear speed is a power law with no drift dominating before t = 15, and its local rate falls from 0.21 at t = 10 to 0.14 at t = 17 ([throat_tail.md](throat_tail.md), #291) |
+| a generalized zero mode (a Jordan block) of the static family; a slow tail of the ghost field; a drift of the lapse relative to the far region | Jordan block ruled out; a slow tail is present in the linear problem (#272) | no bounded secular partner exists (the zero modes' partners t·Y are exact and Y^(1) grows as l³); the resolvent has a double pole with a logarithm at W = 0 at D = 5 (throat speed ∼ t^−0.2) and a simple pole at D = 4 (shift saturates, speed ∼ t^−3); no pole near κ ([ellis_spectrum.md](ellis_spectrum.md)); at D = 4, B = 0.02 the nonlinear speed is a power law with no drift dominating before t = 15, and its local rate falls from 0.21 at t = 10 to 0.14 at t = 17 ([throat_tail.md](throat_tail.md), #291). That verdict is for D = 4 and 5: at D = 6 the same linear code gives a constant speed, v/P = 1.235, and the measured speed rises by 5 to 15 % between t = 8 and 10 at B ≤ 0.04, so the constant speed is not what the data do; the cause is not established ([drift_b6.md](drift_b6.md), #325) |
 
 The tuned throat radius follows a quasi-static sequence of throats whose growth speed approaches 0.026 at B = 0.1 (D = 5); what fixes that speed (∝ |B|³ in the scan, ∝ E_net^(3/2)) is the open question. At D = 4 the same measurement gives
 ṙ∞ ≤ 0.0013 and a relaxing radius (B = 0.04: r_th − 1 = +0.0009, −0.0002, −0.0009 at t = 8, 10, 12; B = 0.1: +0.0095, +0.0050, +0.0032; B = 0.2: the radius runs away, 2.1 at t = 12).
@@ -169,6 +169,10 @@ generic family approaches the static wormhole's neighbourhood with a throat that
 Review of branch `wip/i255-g-drift` at 572cde0 (declared code 6f060f4) and raw `I255-dh610` at a1cb65b2, recorded in negative-mass-raw
 `I255-mac-review`. On the Mac, nice 10.
 
+  *Update from #325* ([drift_b6.md](drift_b6.md)): at D = 6 the local exponent of ṙ(8) against B over nine B is 2.1 (B = 0.01 → 0.014,
+  second-order Richardson; the linear value is 2), 2.6 (0.03 → 0.04), 2.7 (0.04 → 0.07), 2.2 (0.07 → 0.1), 1.4 (0.1 → 0.15) and 0.76
+  (0.15 → 0.2). ṙ∞ converges for B ≤ 0.07 and not for B ≥ 0.1. At h = 0.0025 ṙ(8) is low by 1.0e-4 at B ≤ 0.04 (an h² part), so
+  exponents below B = 0.04 need the second h.
 - **Scope.** The branch adds the script, its output and this note, nothing else.
 - **Rerun.** `analyze` on the stored runs gives the same 48 verdicts (37 pass, 11 fail, as listed). Every verdict line equals the output of
   record.

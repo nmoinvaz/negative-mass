@@ -392,6 +392,11 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     subtraction (−1.0e-5), where the refit's own error on the fifteen is 3.7e-4.
   - The coordinator's check: over the fifteen the miss is flat in ε, but without e12 (#318's pair with a first-order mode) it falls
     with ε, from 1.8e-4 to 7.4e-5 at X2. Either way the definition of departure does not remove #305's miss.
+- *Update from #325* (`wormhole_evolution/drift_b6.md`; *numerical evidence*): at D = 6 the local exponent of the throat speed ṙ(8)
+  against B is 2.1 (B = 0.01 to 0.014, second-order Richardson; the linear value is 2), 2.6 (0.03 to 0.04), 2.7 (0.04 to 0.07), 2.2
+  (0.07 to 0.1), 1.4 (0.1 to 0.15) and 0.76 (0.15 to 0.2); the fitted ṙ∞ converges for B ≤ 0.07 only. #272's code at n = 4 gives a
+  constant linear speed, 1.235 P, whose amplitude law (∝ B²) the data meet at B = 0.01 to 0.014 and whose flatness they do not
+  (ṙ(10)/ṙ(8) − 1 = 0.05 to 0.15 for B ≤ 0.04). The cause of the rise is not established.
 - *Update from #246* (`wormhole_evolution/settled_mass_d56.md`; *numerical evidence*):
   - The same chain at D = 5 and 6 (M = r^{n−1}/2 on the apparent horizon; second order at three h; a planted Tangherlini recovered
     to 3e-6 to 6e-6; to e^{−f} = 4.0e8 on the horizon) gives for the symmetric family S a settled mass of 0.14587 a²

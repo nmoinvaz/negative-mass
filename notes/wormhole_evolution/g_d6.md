@@ -153,7 +153,7 @@ The resolution part of the local-ṙ exponents is −0.016, −0.013, +0.013 (0.
 p*ₕ at B ≠ 0.1 moves with h (order 2.008, 2.007 at B = 0.04, 0.07 over h = 0.005, 0.0025, 0.00125; extrapolated p* = 1.32443e-3, 4.42972e-3), so the exponent of the raw p*ₕ carries an h² offset and the extrapolated one is the better estimate.
 
 - **Against D = 5** (#255: p*ₕ ∝ B^2.04–2.11, r_th − 1 ∝ B^2.6–2.9, ṙ∞ ∝ B^3.16 over B = 0.04 to 0.1): at D = 6 the threshold exponent is 2.27 (extrapolated, 0.04 to 0.1), r_th − 1 goes as B^2.5 (0.04 to 0.07) and B^2.4 to 2.1 (0.07 to 0.1), and ṙ∞ as B^2.4–2.7 below B = 0.07.
-  The local exponent of ṙ falls with B (2.7, 2.2 at t = 8 between 0.04–0.07 and 0.07–0.1; 1.1 between 0.1 and 0.2): the speed saturates at large B.
+  The local exponent of ṙ falls with B (2.7, 2.2 at t = 8 between 0.04–0.07 and 0.07–0.1; 1.1 between 0.1 and 0.2; *update from #325*, [drift_b6.md](drift_b6.md): over nine B, 2.1 (0.01–0.014, Richardson), 2.6 (0.03–0.04), 2.7, 2.2, 1.4 (0.1–0.15) and 0.76 (0.15–0.2)): the speed saturates at large B.
 - ṙ∞ / E_net^(3/2) with E_net = (B² − p*ₕ²) I₂, I₂ = 136.5455 (n = 4; post hoc): 0.1357 (B = 0.02), 0.1122 (0.04), 0.0825 (0.07). D = 5's 0.110 constant (0.3 %) does not carry to D = 6.
 - The speed is not the asymptote of a transient here: at B = 0.1 and 0.2 ṙ(τ) is a slowly falling function (0.094 → 0.079 over t = 8 to 12), and `fit_rdot` degenerates (κ → 0, ṙ∞ = −124 ± 5e4). PL3_6 (planted ṙ∞ 0.026, 0.05 with κ = 0.15, 0
   with κ = 0.3) recovers the local slope to 1e-5 and ṙ∞ within 1.8 SE, so the estimator is sound where the model holds; the model does not hold at B ≥ 0.1.
@@ -223,6 +223,7 @@ grew between the baseline and the mutated analysis; only PL2_6 changes on the fr
    Why: #225's levels fail at D = 6 (FA, ED) and the diagonal slope is read by an observer that drifts off. Acceptance (can fail): at D = 6 dτ_dep/dln(1/δ) = r_th(τ_dep)/W to 2 %; the slope at D = 4 reproduces #225's 0.8495; a planted drifting throat recovers its rate; ε = 0.03, 0.1, 0.3 agree on the slope to 2 %. Depends on: this note.
 2. **The D = 6 half of #273 (why ṙ∞ has the exponent it has).** What: B = 0.01, 0.014, 0.03 and 0.15 at h = 0.0025 with p*ₕ to 1e-12, local ṙ at t = 8, 10 and the fit where it converges. Why: the exponent falls from 2.7 to 1.1 between B = 0.02 and 0.15 at D = 6
    (3.16 at D = 5) and ṙ∞/E_net^(3/2) is not constant. Acceptance: the local exponent against B with its window and resolution parts; the model of #272's resolvent against ṙ∞ at B = 0.02. Depends on: this note, #272, #273.
+   Done in #325 ([drift_b6.md](drift_b6.md)); B = 0.02 now has two h (ṙ∞ = 0.001817 at h = 0.00125 against 0.001727, 5 %).
 3. **B = 0.2 at D = 6 with a longer triangle.** What: p*ₕ to 1e-12 at h = 0.0025 with a 3 h limit and the triangle of the pair run to t = 70. Why: the + side event lies beyond t = 34 and the bisection hit its 2 h limit. Acceptance: JOB6 met at B = 0.2; a pair at two h. Needs a waiver of the 2 h stop. Depends on: this note.
 4. **`threshold.py`'s `not_run` entry.** What: delete `not_run` from `CRIT` (one line) so `threshold.py analyze` takes the third h. Why: the driver clears it today. Acceptance: `threshold.py analyze --raw=…/runs40` reproduces `threshold_output.txt`. Depends on: this note.
 

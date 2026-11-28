@@ -152,6 +152,20 @@ and at l. 585: "and in $D=5$ the lifetime is not one logarithm (\#255, \#267)" �
 8. The Richardson exponents assume second order in h; the observed order of ṙ(8) at B = 0.01, 0.014, 0.03 is 2.16, 2.16, 2.19 (ṙ(10): 2.17, 1.98, 2.29; post hoc) and the exponent from the observed-order extrapolation, 2.124, differs from the Richardson 2.105 by 0.02.
 9. B = 0.2's p*ₕ is #228's, read from its stopped bisection (bracket 7.0e-12); B = 0.2 has one h in #228's record and B = 0.15 here, so the exponents 0.1 → 0.15 → 0.2 have no resolution part; B = 0.02 got its second h as an extra.
 
+## Coordinator's review (2026-11-28)
+
+- **Scope.** The branch writes `drift_b6.py`, `.md`, `.svg`, `_graph.py` and `_output.txt`, the files the brief names plus a figure.
+- **Rerun on the Mac** (raw `I325-mac-review`): `analyze` gives the record's verdicts. It differs only in the header, the timing and
+  the ṙ∞ of the fits marked "NOT converged", as #228's did.
+- **Independent check** (`ind325.py`, ind228's drift reader, shares the raw pairs only): the eight local exponents of ṙ(8) equal this
+  note's to the printed digit, and ṙ(8) at B = 0.1, 0.15, 0.2 is 0.0938, 0.1632, 0.2029. The mutations `t-not-tau` and `h-coarse` fire.
+- **Discrepancy accepted.** Paper V's "no bounded secular solution exists, so the drift is not a Jordan block" was #272's statement
+  at D = 4 and 5; Paper V now says so and adds that at D = 6 the same code gives a constant speed the data do not follow.
+- **Applied.** `throat_drift.md` (the D = 6 limits bullet and the Jordan-block row), `g_d6.md` (the exponent bullet and task 2),
+  `critical_ghost.md` §1.3, and Paper V (the D = 6 exponents in the drift paragraph, the Jordan-block sentence and the limits bullet).
+  `paper_numbers.py` passes 300 of 300 and has the mutation `drift6_rd8`.
+- **Follow-ups.** Tasks 1 and 2 are #351 and #352; task 3 is added to #326.
+
 ## Recommended tasks
 
 1. **The pulses' stress as a source of #272's linear problem at D = 6.** What: put the stress of the ghost pulse (first order in A) and of the normal pulse (second order in B) into Y_tt = DY + S and evolve with `ellis_spectrum.evolve`'s code at n = 4. Why: the speed is 1.235 P and P is not
