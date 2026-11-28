@@ -156,4 +156,4 @@ Reviewed on the Mac (raw `I35-mac-review`, 0c63ee5f), with criteria declared bef
   [cBD̃]ₖ₊₁ needs D̃ only to order k − 1, because B₁ = 0 (the B equation at order 1 reads B₁ = 0). The code relies on the
   same. No gap. This reading is the independent review of the hand proof; no second code exists for orders above 4.
 - **CLD.** The sign of G in `expand_pert.py` is as reported. CLD fixed it (01e45764, its #1113).
-- **Follow-ups.** Recommended task 3 is applied (`wormhole_next.md` §1.5). Tasks 1 and 2 are filed.
+- **Follow-ups.** Recommended task 3 is applied (`wormhole_next.md` §1.5). Tasks 1 and 2 are filed as #363 and #364.
