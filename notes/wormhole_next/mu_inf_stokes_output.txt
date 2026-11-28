@@ -1,0 +1,35 @@
+Controls (mu_inf_stokes.py check; one record per M, no mutation)
+  M 3  PASS  K1 background series = CLD's series_at  max rel diff 0.00e+00 (truncation index 94 vs 94)
+  M 3  PASS  K2 planted heat modes mu = -1, -2, -3 (even class)  zeros ['-3.000000000', '-2.000000000', '-1.000000000'] max |err| 2.0e-11
+  M 3  PASS  K3 boost: zero of the test field at mu = 0  zero at 1.952e-10 (all in +-0.12: ['1.95e-10'])
+  M 3  PASS  K4 CLD Prop. 5: full linearization zero at lambda = 0  zero at -0.0000000 (|err| 2.1e-10, tolerance 0.002)
+  M 3  PASS  K4 CLD Prop. 5: full linearization zero at lambda = 1  zero at 1.0000000 (|err| 4.8e-11, tolerance 0.002)
+  M 3  PASS  K4 CLD Prop. 5: full linearization zero at lambda = 2  zero at 2.0068045 (|err| 6.8e-03, tolerance 0.015)
+  M 5  PASS  K1 background series = CLD's series_at  max rel diff 0.00e+00 (truncation index 132 vs 132)
+  M 5  PASS  K2 planted heat modes mu = -1, -2, -3 (even class)  zeros ['-3.000000000', '-2.000000000', '-1.000000000'] max |err| 1.1e-11
+  M 5  PASS  K3 boost: zero of the test field at mu = 0  zero at 6.502e-07 (all in +-0.12: ['6.50e-07'])
+  M 5  PASS  K4 CLD Prop. 5: full linearization zero at lambda = 0  zero at -0.0001576 (|err| 1.6e-04, tolerance 0.002)
+  M 5  PASS  K4 CLD Prop. 5: full linearization zero at lambda = 1  zero at 1.0000508 (|err| 5.1e-05, tolerance 0.002)
+  M 5  PASS  K4 CLD Prop. 5: full linearization zero at lambda = 2  zero at 1.9996512 (|err| 3.5e-04, tolerance 0.001)
+
+Zeros of the test field's determinant (boost sector) on the grid r1 x rtol
+  M 3  r1 0.18  rtol 1e-12  zero1 [-0.9651545070756579]  zero2 [-2.009973099772078]  boost [4.4368190008476264e-10]  R0 ok
+  M 3  r1 0.18  rtol 1e-13  zero1 [-0.9651545031694928]  zero2 [-2.009973212189345]  boost [-9.725120443189086e-11]  R0 ok
+  M 3  r1 0.20  rtol 1e-12  zero1 [-0.9651545065878095]  zero2 [-2.0099731680433104]  boost [1.5920829939457034e-10]  R0 ok
+  M 3  r1 0.20  rtol 1e-13  zero1 [-0.9651545017959935]  zero2 [-2.00997317897015]  boost [-7.220762420093189e-11]  R0 ok
+  M 3  r1 0.22  rtol 1e-12  zero1 [-0.9651545048145111]  zero2 [-2.009973188428087]  boost [-2.901237621542417e-10]  R0 ok
+  M 3  r1 0.22  rtol 1e-13  zero1 [-0.9651545056585765]  zero2 [-2.009973191938319]  boost [-1.1838174153158165e-10]  R0 ok
+  M 3: 6 of 6 grid points valid; zero1 mean -0.9651545, half range 2.6e-09; zero2 mean -2.0099732
+  M 5  r1 0.18  rtol 1e-12  zero1 [-1.0018800702338142]  zero2 [-1.9999123883272676]  boost [-3.7087731798141526e-07]  R0 ok
+  M 5  r1 0.18  rtol 1e-13  zero1 [-1.0023186776006043]  zero2 [-1.9999814268953848]  boost [-5.054059444434587e-06]  R0 ok
+  M 5  r1 0.20  rtol 1e-12  zero1 [-1.0014580339499157]  zero2 [-1.9987849810185465]  boost [1.4163885639200805e-05]  R0 ok
+  M 5  r1 0.20  rtol 1e-13  zero1 [-1.0019235300127418]  zero2 [-2.0000717094339526]  boost [1.8380825909055794e-06]  R0 ok
+  M 5  r1 0.22  rtol 1e-12  zero1 [-1.0026782950533126]  zero2 [-1.9985629302258388]  boost [-5.675260911281032e-06]  R0 ok
+  M 5  r1 0.22  rtol 1e-13  zero1 [-1.0018287124820173]  zero2 [-2.000211009099444]  boost [-2.6847703677457885e-05]  R0 ok
+  M 5: 6 of 6 grid points valid; zero1 mean -1.0020146, half range 6.1e-04; zero2 mean -1.9995874
+
+Result (R1 to R3)
+  M 3: mu_M = -0.9651545  integration half range S_M 2.6e-09  |mu_M + 1| = 3.48e-02
+  M 5: mu_M = -1.0020146  integration half range S_M 6.1e-04  |mu_M + 1| = 2.01e-03  mu_M - mu_(M-2) = -3.686e-02  rho_c = 19.5  E_M = 1.99e-03
+
+  mu_inf = -1.002015 +- 2.6e-03 (truncation estimate E_M = 2.0e-03 calibrated on the lambda = 2 control, plus integration half range S_M = 6.1e-04; M = 5); |mu_inf + 1| = 2.0e-03: consistent with -1
