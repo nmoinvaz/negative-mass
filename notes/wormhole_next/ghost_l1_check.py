@@ -10,7 +10,7 @@ mutation (`--mutate=NAME`, one at a time) that must make it fail:
      T q = c (p - m) / x - (p + m), the system's right-hand side must equal the finite-difference derivative of (q, y).
      Limit 1e-8 (the finite difference). signT flips the sign of T; it must fail.
   S  the Frobenius starts at both ends: (S_0 - nu) Y_0 = 0 (centre) and S_0 Y_0 = 0 with a zero q row (horizon), limit
-     1e-9, for l = 0, 1, 2; and the start with K = 30 against K = 36 terms, limit 1e-12 relative. noterm uses the centre
+     1e-9, for l = 0, 1, 2; and the start with K against K + 6 terms (K = 48 by default), limit 1e-12 relative. noterm uses the centre
      exponent nu = l + 1 for l >= 1; it must fail.
 """
 import sys
@@ -26,6 +26,7 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     opts = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in sys.argv[1:] if a.startswith("--"))
     mut = opts.get("mutate")
+    KB = int(opts.get("K", 48))
     bg = G.Bg(args[0])
     bad = 0
 
@@ -61,7 +62,8 @@ def main():
         return np.linalg.solve(T, c * (p - m) / x - (p + m)), p + m
 
     worst = 0.0
-    for x in (0.02, 0.05, 0.1):
+    R = bg.radius(0)
+    for x in (0.15 * R, 0.3 * R, 0.5 * R):  # inside the centre series' radius of convergence
         h = 1e-6
         qp, yp = qy(x + h)
         qm, ym = qy(x - h)
@@ -76,7 +78,7 @@ def main():
 
     # S
     for l in (0, 1, 2):
-        sv = G.Solver(bg, l, K=36)
+        sv = G.Solver(bg, l, K=KB + 6)
         for e in (0, 1):
             if mut == "noterm" and e == 0 and l >= 1:
                 sv.l = l + 1
@@ -87,12 +89,12 @@ def main():
                   f"{res:.2e} (limit {LIM_S:.0e}) {'PASS' if ok else 'FAIL'}")
         sv.l = l
         for e in (0, 1):
-            Y30, _ = sv.start(e, 0.3 + 1.0j, K=30)
-            Y24, _ = sv.start(e, 0.3 + 1.0j, K=36)
+            Y30, _ = sv.start(e, 0.3 + 1.0j, K=KB)
+            Y24, _ = sv.start(e, 0.3 + 1.0j, K=KB + 6)
             r = np.abs(Y30 - Y24).max() / np.abs(Y30).max()
             ok = r < LIM_K
             bad += not ok
-            print(f"S l = {l} {'centre ' if e == 0 else 'horizon'} start, K = 30 against 36 terms at 0.3 + 1.0i: "
+            print(f"S l = {l} {'centre ' if e == 0 else 'horizon'} start, K = {KB} against {KB + 6} terms at 0.3 + 1.0i: "
                   f"{r:.2e} (limit {LIM_K:.0e}) {'PASS' if ok else 'FAIL'}")
     print(f"{'all checks pass' if not bad else f'{bad} check(s) FAIL'}" + (f" (mutation {mut})" if mut else ""))
     return 1 if bad else 0

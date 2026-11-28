@@ -25,13 +25,13 @@ job() { local tag=$1; local expect=${2:-0}; shift 2; done_ "$tag" && return 0
         local note=""; [ "$rc" = "$expect" ] && [ "$expect" != 0 ] && note=" (expected)"
         echo "== $tag exit $rc$note$([ $rc = 124 ] && echo ' (stopped at the 2 h limit)') $(date -u '+%Y-%m-%d %H:%M') UTC" >> "$L/$tag.log"; }
 # exit line check: "exit 1 (expected)" is what done_ looks for in a mutation job
-chk() { local D=$1 st=$2; shift 2; job chk_D$D$([ $# -gt 0 ] && echo "_${1#--mutate=}") $([ $# -gt 0 ] && echo 1 || echo 0) $PY ghost_l1_check.py $B/$st "$@"; }
-ctl() { local D=$1 st=$2 lo=$3 hi=$4 xm=$5; job ctl_D${D}_xm$xm 0 $PY ghost_l1.py $B/$st --l=0 --kf=21 --xm=$xm --zero=$lo,$hi; }
-scn() { local D=$1 st=$2 l=$3 xm=$4 step=$5; job scan_D${D}_l${l}_xm$xm 0 $PY ghost_l1.py $B/$st --l=$l --kf=21 --xm=$xm --scan=-3.0,-0.1,$step; }
+chk() { local D=$1 st=$2; shift 2; job chk_D$D$([ $# -gt 0 ] && echo "_${1#--mutate=}") $([ $# -gt 0 ] && echo 1 || echo 0) $PY ghost_l1_check.py $B/$st --K=48 "$@"; }
+ctl() { local D=$1 st=$2 lo=$3 hi=$4 xm=$5; job ctl_D${D}_xm$xm 0 $PY ghost_l1.py $B/$st --l=0 --kf=21 --K=48 --xm=$xm --zero=$lo,$hi; }
+scn() { local D=$1 st=$2 l=$3 xm=$4 step=$5; job scan_D${D}_l${l}_xm$xm 0 $PY ghost_l1.py $B/$st --l=$l --kf=21 --K=48 --xm=$xm --scan=-3.0,-0.1,$step; }
 cnt() { local D=$1 st=$2 l=$3 all=$4 kf=$5 plant=${6:-}
         local tag=cnt_D${D}_l${l}_kf$kf
-        job $tag 0 $PY ghost_l1.py $B/$st --l=$l --kf=$kf --hp=$CLD/hp --data=$C --tag=$tag --count --boxes=B0 --aLL=$all
-        [ -n "$plant" ] && job ${tag}_plant 0 $PY ghost_l1.py $B/$st --l=$l --kf=$kf --hp=$CLD/hp --data=$C --tag=$tag --count --boxes=B0 --aLL=$all --plant=$plant; }
+        job $tag 0 $PY ghost_l1.py $B/$st --l=$l --kf=$kf --K=48 --hp=$CLD/hp --data=$C --tag=$tag --count --boxes=B0 --aLL=$all
+        [ -n "$plant" ] && job ${tag}_plant 0 $PY ghost_l1.py $B/$st --l=$l --kf=$kf --K=48 --hp=$CLD/hp --data=$C --tag=$tag --count --boxes=B0 --aLL=$all --plant=$plant; }
 # the left edges aLL are 0.08 left of CLD's real-axis zero mu_0 (wormhole_next.md section 1.3), moved by CLD's far() rule away
 # from the candidate poles' real parts: README "Contours"
 case $1 in
