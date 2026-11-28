@@ -660,6 +660,35 @@ def sym_of():
 
 
 ID7_BAR = 520
+_SUP = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+
+def pretty(expr, gens):
+    """a polynomial of ln 2, pi^2, zeta(3), zeta(5), zeta(7), zeta(5,3) with rational coefficients as text: terms by weight (descending), then pi power, zeta powers, ln 2 power"""
+    q, p2, z3, z5, z7, z53 = gens
+    pol = sp.Poly(sp.expand(expr), *gens)
+    rows = []
+    for (a, b, c, d, e, f), co in pol.terms():
+        w = a + 2 * b + 3 * c + 5 * d + 7 * e + 8 * f
+        rows.append((-w, -b, -f, -e, -d, -c, -a, (a, b, c, d, e, f), sp.Rational(co.p, co.q) if hasattr(co, "p") else sp.Rational(co)))
+    rows.sort(key=lambda r: r[:7])
+    txt = ""
+    for *_, (a, b, c, d, e, f), co in rows:
+        fac = ""
+        pw = lambda n: "" if n == 1 else str(n).translate(_SUP)
+        if b:
+            fac += "π" + pw(2 * b)
+        for n, nm in ((f, "ζ(5,3)"), (e, "ζ(7)"), (d, "ζ(5)"), (c, "ζ(3)")):
+            if n:
+                fac += nm + pw(n)
+        if a:
+            fac += "ln" + pw(a) + ("" if not fac and False else "") + "2" if a > 1 else "ln 2"
+        num = f"{abs(co.p)}" if co.q == 1 else f"({abs(co.p)}/{co.q})"
+        if fac and co.q == 1 and abs(co.p) == 1:
+            num = ""
+        sign = "-" if co < 0 else "+"
+        txt += (f" {sign} " if txt else ("-" if co < 0 else "")) + num + fac
+    return txt
 
 
 def check_closed7(ev):
@@ -688,6 +717,8 @@ def check_closed7(ev):
                f"Omega7 from the ln 2-free relation of F7 (f8 = -sum c_i b_i / c_0, Omega7 = f8 - the exact ln 2 terms) = {nd(om7n, 60)} against the grids, digits: "
                + ", ".join(f"{g} {float(d_):.1f}" for g, d_ in ds.items()) + f" (bar {ID7_BAR}; the working precision here is 600 digits)")
         print("  Omega7 = " + str(om7))
+        print("  Omega7 (formatted) = " + pretty(om7, (q, p2, z3, z5, z7, z53)))
+        print("  Omega7/128 (formatted) = " + pretty(om7 / 128, (q, p2, z3, z5, z7, z53)))
         pol = sp.Poly(om7, q, p2, z3, z5, z7, z53)
         byw = {}
         for mon, co in pol.terms():
