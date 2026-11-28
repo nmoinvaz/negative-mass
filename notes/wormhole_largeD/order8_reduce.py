@@ -50,7 +50,7 @@ def parse(argv):
             CGRID_ON = True
         else:
             parts.append(a)
-    PARTS = parts or ["sym", "rules", "stageA", "cf", "rd4", "reduce", "masters", "rel", "x1"]
+    PARTS = parts or ["sym", "show", "rules", "stageA", "cf", "rd4", "reduce", "masters", "rel", "x1"]
     ch8.MUTATE = MUTATE
 
 
@@ -188,8 +188,17 @@ OM6_282 = (sp.Rational(155248, 315) * PI_**6 * Q_ + sp.Rational(7656704, 2835) *
            + 36864 * Z3_**2 + 565248 * Z3_ - 307200 * Z5_ + 974336 * Z7_)
 
 
+JN2_ = sp.Symbol("Jn2")
+JN3_ = sp.Symbol("Jn3")
+_JN2_VAL = {}
+
+
 def num_consts(expr, dps):
-    return sp.N(expr.subs({Q_: sp.log(2), PI_: sp.pi, Z3_: sp.zeta(3), Z5_: sp.zeta(5), Z7_: sp.zeta(7)}), dps)
+    if not _JN2_VAL:
+        K2f = lambda a: o4.Lc2_poly(a) + mp.ln2 * mp.clsin(2, mp.pi - 2 * a) - mp.ln2**2 * a  # noqa: E731
+        with mp.workdps(max(dps, 60) + 10):
+            _JN2_VAL["v"] = sp.Float(str(mp.quad(K2f, [0, mp.pi / 2])), max(dps, 60) + 10)
+    return sp.N(expr.subs({Q_: sp.log(2), PI_: sp.pi, Z3_: sp.zeta(3), Z5_: sp.zeta(5), Z7_: sp.zeta(7), JN2_: _JN2_VAL["v"], JN3_: 0}), dps)
 
 
 def beta_moments():
@@ -220,7 +229,17 @@ class BC:
         for m in (7, 6, 5, 4):
             self.chain.Lrule(m)
             self.chain.Yrule(m)
-        self.I = ibp.assemble(self.chain, verbose=False)
+        self.error = None
+        try:
+            self.I = ibp.assemble(self.chain, verbose=False)
+        except ValueError as e:
+            self.error = f"the integrand is not a Laurent polynomial in u: {e}"
+            self.I = ibp.X()
+            self.R = ibp.Red(self.I)
+            self.nsteps = 0
+            self.If, self.Bs, self.Bsum = ibp.X(), [], fpm.PR.zero
+            self.t_build = time.time() - t0
+            return
         self.R = ibp.Red(self.I)
         self.nsteps = self.R.remove_u()
         if MUTATE == "rd_step":
@@ -421,6 +440,10 @@ def check_masters(bc):
     miss = [k for k, v in ident.items() if v is None]
     # RD5: every master of I_final against the 119-digit value, closed form vs value
     needed = [",".join(str(e) for e in ge) for ge in bc.If.d]
+    absent = [k for k in needed if k not in raw]
+    if absent:
+        report("RD5", False, f"{len(absent)} monomials of I_final are not among the {len(raw) - 1} masters of weight <= 7 (even parity) computed: {absent[:6]}")
+        return None, None, ident, None
     dg, zeros = {}, {}
     mp.mp.dps = dpsm + 10
     for k in needed:
@@ -470,11 +493,11 @@ def check_masters(bc):
     with mp.workdps(dps):
         B = nm.PanelK(N, mp.mpf(w[0]) / w[1], V)
         Om, _, _, _ = nm.omega_chain(B, 8)
-        mp.mp.dps = 60
-        om6v = mp.mpf(str(num_consts(om6, 60)))
-        d7 = nm.digits(Om[6], om6v)
-        report("RD7", d7 >= (bar + 8 if not cgrid else bar), f"Omega_6 of the reduction = {nm.nd(om6v, 40)} against the hierarchy's own Omega_6 = {nm.nd(Om[6], 40)} (grid N = {N}, w = {w[0]}/{w[1]}, V = {V}): "
-               f"{float(d7):.1f} digits (bar {bar + 8 if not cgrid else bar})")
+        with mp.workdps(60):
+            om6v = mp.mpf(str(num_consts(om6, 60)))
+            d7 = nm.digits(Om[6], om6v)
+            report("RD7", d7 >= (bar + 8 if not cgrid else bar), f"Omega_6 of the reduction = {nm.nd(om6v, 40)} against the hierarchy's own Omega_6 = {nm.nd(Om[6], 40)} (grid N = {N}, w = {w[0]}/{w[1]}, V = {V}): "
+                   f"{float(d7):.1f} digits (bar {bar + 8 if not cgrid else bar})")
         # RD6: quadrature of the Laurent integrand against sum B + quadrature of I_final, at Omega_6 = 0
         K2f = lambda a: o4.Lc2_poly(a) + mp.ln2 * mp.clsin(2, mp.pi - 2 * a) - mp.ln2**2 * a  # noqa: E731
         jn2 = mp.quad(K2f, [0, mp.pi / 2])
@@ -671,6 +694,20 @@ def check_mvr(bc, red, const):
         lines.append(f"{nm_}: den {e['den']} {e['coef']}")
     print("  identified (PSLQ, 100 digits, basis pi x {pi^4 z3, pi^2 z5, z7}): " + "; ".join(lines))
     print("  Omega_6 with the four masters as symbols: " + str(om_sym))
+    print("  the independent masters of I_final after the IBP relations (value; provenance):")
+    beta_keys = set(mvr.mv.beta_family(7))
+    for ge in sorted(red, key=lambda g: (rel.weight(g), g)):
+        v = mvr.value(ge)
+        mk = tuple(m for m in sp.Poly(mvr.to_mv(ge), *mvr.mv.GENS).monoms())
+        nm_ = "*".join(f"{n}^{e}" if e > 1 else n for n, e in zip(fpm.GN, ge) if e) or "1"
+        if len(mk) == 1 and mk[0] in beta_keys:
+            prov = "complex Beta function"
+        elif v.free_symbols & set(names):
+            prov = "exact relations + identified free masters"
+        else:
+            prov = "exact relations (mean values, IBP, Beta)"
+        vv = sp.expand(v.subs(fvals)) if v.free_symbols & set(names) else v
+        print(f"    <{nm_}> (weight {rel.weight(ge)}) = {vv};  {prov}")
     mp.mp.dps = 60
     return om6, om_sym, fvals
 
@@ -735,6 +772,8 @@ def main():
     ibp.MUTATE = MUTATE
     if "sym" in PARTS:
         check_sym()
+    if "show" in PARTS:
+        show_chain()
     if "rules" in PARTS:
         check_rules()
     if "stageA" in PARTS:
@@ -746,10 +785,18 @@ def main():
     if any(p in PARTS for p in ("reduce", "masters", "rel", "x1")):
         bc = BC()
         print(f"  chain, integrand ({len(bc.I)} monomials), {bc.nsteps} integrations by parts, boundary terms: {bc.t_build:.0f} s", flush=True)
-        if "reduce" in PARTS:
+        if bc.error:
+            report("RD1", False, bc.error)
+        elif "reduce" in PARTS:
             check_reduce(bc)
-        if "masters" in PARTS or "x1" in PARTS or "rel" in PARTS:
+        if bc.error:
+            pass
+        elif "masters" in PARTS or "x1" in PARTS or "rel" in PARTS:
             om6, f7, ident, mpx = check_masters(bc)
+            if om6 is None:
+                nfail = sum(1 for _, ok in RESULTS if not ok)
+                print(f"\n{len(RESULTS) - nfail} passed, {nfail} failed of {len(RESULTS)} checks; {time.time() - t0:.0f} s")
+                sys.exit(1)
             J = check_beta(ident)
             check_c0(bc, J)
             if "rel" in PARTS:
