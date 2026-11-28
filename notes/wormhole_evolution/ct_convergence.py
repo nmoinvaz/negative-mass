@@ -406,14 +406,12 @@ def load_213(i213):
 # analysis
 # --------------------------------------------------------------------------------------------------------------------
 def series(S, kind, ms, tol, which):
-    """Event times of one kind at the levels in ms that exist: (levels, h, times)."""
+    """Event times of one kind at the levels in ms that exist: (levels, h, times); nan where a run has no event, so that every check on it fails."""
     ls = [m for m in ms if (kind, m) in S]
     ts = []
     for m in ls:
         ev = interp_event(S[(kind, m)], tol) if which == "interp" else cell_event(S[(kind, m)], tol)
-        if ev is None:
-            return [], [], []
-        ts.append(ev["t"])
+        ts.append(ev["t"] if ev is not None else float("nan"))
     return ls, [H0 / 2 ** m for m in ls], ts
 
 
@@ -471,28 +469,33 @@ def analyze_suite(S, scale, i213):
             del res
     check("ST2", "the streamed first trapped cell is the first trapped cell of dn.evolve's stored grid (dn.events_from_grid) at tol 1e-2 and 1e-3, m = 0, 1", ok if n else None, "; ".join(dets))
     # ---- DG: the events are on the diagonal
-    ok, dets = True, []
+    ok, dets, n = True, [], 0
     for key in sorted(S):
         for tol in (tr, tl):
             ev = cell_event(S[key], tol)
             if ev is None:
+                dets.append(f"{key} tol {tol:g}: no trapped cell")
+                ok = False
                 continue
+            n += 1
             on = ev["i"] == ev["j"] and int(S[key]["ig"][ev["j"]]) == ev["j"]
             ok &= on
             if not on:
                 dets.append(f"{key} tol {tol:g}: cell ({ev['j']}, {ev['i']}), min at {int(S[key]['ig'][ev['j']])}")
-    check("DG", "every first trapped cell (tol 1e-2, 1e-3) and the minimum of g in its row lie on the diagonal i = j", ok, "; ".join(dets) if dets else "all on the diagonal")
+    check("DG", "every first trapped cell (tol 1e-2, 1e-3) and the minimum of g in its row lie on the diagonal i = j", ok and n > 0, "; ".join(dets) if dets else f"{n} events, all on the diagonal")
     # ---- IN: the interpolation stays in its bracket
-    ok, worst = True, 0.0
+    ok, worst, n = True, 0.0, 0
     for key in sorted(S):
         for tol in (tr, tl):
             ie = interp_event(S[key], tol)
             if ie is None:
+                ok = False
                 continue
+            n += 1
             gap = ie["t_cell"] - ie["t"]
             ok &= -1e-12 <= gap <= SQ2 * S[key]["h"] * (1 + 1e-9) and 0.0 <= ie["f"] < 1.0
             worst = max(worst, abs(gap) / (SQ2 * S[key]["h"]))
-    check("IN", "the interpolated time lies between the centres of the last row without and the first row with a trapped cell: 0 <= t_cell - t_I <= sqrt2 h", ok, f"largest (t_cell - t_I)/(sqrt2 h) {worst:.3f}")
+    check("IN", "the interpolated time lies between the centres of the last row without and the first row with a trapped cell: 0 <= t_cell - t_I <= sqrt2 h", ok and n > 0, f"{n} events, largest (t_cell - t_I)/(sqrt2 h) {worst:.3f}")
     chk_PL1()
     chk_PL2()
     chk_PL3()
@@ -520,14 +523,14 @@ def analyze_suite(S, scale, i213):
         else:
             check(cid, f"the interpolated event time at tol {tol:g} over the four h", None, "fewer than four levels")
     # ---- PRE: the finer levels (extra)
-    ext = {}
+    ext, pre = {}, {}
     for tol in (tr, tl):
-        ls, hs, ts = series(S, "normal", CRIT["ms"] + CRIT["ms_extra"], tol, "interp")
-        ext[tol] = (ls, hs, ts)
-    if len(ext[tr][0]) >= 6:
+        ext[tol] = series(S, "normal", CRIT["ms"] + CRIT["ms_extra"], tol, "interp")
+        pre[tol] = series(S, "normal", CRIT["ms"] + CRIT["ms_extra"][:2], tol, "interp")
+    if len(pre[tr][0]) == 6:
         ok, dets = True, []
         for tol in (tr, tl):
-            ls, hs, ts = ext[tol]
+            ls, hs, ts = pre[tol]
             rs = ratios(ts)
             dv = [abs(r - 4.0) for r in rs]
             ok &= all(in_band(r) for r in rs[2:]) and all(dv[k + 1] < dv[k] for k in range(len(dv) - 1))
@@ -540,16 +543,15 @@ def analyze_suite(S, scale, i213):
     for m in CRIT["ms"]:
         if ("normal", m) in S:
             a, b = interp_event(S[("normal", m)], tr), interp_event(S[("normal", m)], tl)
-            if a and b:
-                g_[m] = a["t"] - b["t"]
+            g_[m] = a["t"] - b["t"] if a and b else float("nan")
     if 2 in g_ and 3 in g_:
         check("GAP", "the gap t(1e-2) - t(1e-3) of the normal pulse at the two finest of the four h agrees within 2 %", abs(g_[2] - g_[3]) <= CRIT["gap_rel"] * abs(g_[3]),
               f"gap by level {fmt([g_[m] for m in sorted(g_)], '{:.5f}')}, relative difference {abs(g_[2] - g_[3]) / abs(g_[3]):.2e}, bar {CRIT['gap_rel']}")
     else:
         check("GAP", "the gap between the tolerances at the two finest of the four h", None, "levels 2, 3 missing")
     # ---- SEED: the additive-seed model predicts the shift
-    t_ev = {m: interp_event(S[("normal", m)], tr)["t"] for m in CRIT["ms"] if ("normal", m) in S and interp_event(S[("normal", m)], tr)}
-    t_dep = {m: interp_event(S[("static", m)], tr)["t"] for m in CRIT["ms"] if ("static", m) in S and interp_event(S[("static", m)], tr)}
+    t_ev = {m: series(S, "normal", (m,), tr, "interp")[2][0] for m in CRIT["ms"] if ("normal", m) in S}
+    t_dep = {m: series(S, "static", (m,), tr, "interp")[2][0] for m in CRIT["ms"] if ("static", m) in S}
     ls3 = [m for m in (1, 2, 3) if m in t_ev]
     if len(ls3) == 3 and t_dep:
         tinf = float(fit_powers([H0 / 2 ** m for m in ls3], [t_ev[m] for m in ls3], (2, 4))[0])
@@ -598,7 +600,7 @@ def report(S, ext, t213):
     print("\n--- t_inf estimates (normal pulse, interpolated time) from the finest levels; the range over estimator choices, not a rigorous bound")
     for tol in (tr, tl):
         ls, hs, ts = ext.get(tol, ([], [], []))
-        if len(ts) < 3:
+        if len(ts) < 3 or any(math.isnan(x) for x in ts):
             continue
         for end in range(len(ts), 2, -1):
             est = inf_estimates(hs[:end], ts[:end])
