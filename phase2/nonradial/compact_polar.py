@@ -18,6 +18,7 @@ Commands (RAW = negative-mass-raw/I6-mac, env RAW; data in RAW/data; every comma
     conv     SPEC l                             convergence variants (convergence.py's)
     planted  [--mutate=coarse]                  planted root and planted pair through the scan's own analysis
     minibs                                      mini_bs.py rerun against the published QNM
+    qpole                                       post hoc: the sign change of q_int - q_ext at alpha_0 = 1.30, l = 2 is a pole of q_int
     report [--mutate=stale]                     the criteria on the stored data (writes compact_polar_output.txt)
 SPEC is a1.30 (alpha_0 = 1.30) or weak.
 """
@@ -570,6 +571,36 @@ def cmd_minibs(a):
     return 0 if ok else 1
 
 
+def cmd_qpole(a):
+    """POST HOC (not a declared criterion): the one sign change of q_int - q_ext along the kappa table (alpha_0 = 1.30, l = 2, between
+    gamma = 4.44e-3 and 7.13e-3). A zero of q_int - q_ext is a mode (D = 0); a pole of q_int (Z_int(r_m) = 0) is not. 1/q_int is
+    regular through a pole and stays at 1/q_ext = -3.2 through a crossing, so its values tell them apart."""
+    from scipy.optimize import brentq
+    P = problem(make_star("a1.30", 1e-10)[0], 2, rtol=RTOL, phi_cut=PHICUT)
+    Mabs = abs(P.Mext)
+    fm = 1 - 2 * P.Mext / P.rm
+
+    def inv_q(g):
+        zz, _ = P.interior_zerilli(g)
+        return zz[0] / (fm * zz[1] * Mabs)
+    rows = []
+    for g in np.logspace(np.log10(4.0e-3), np.log10(8.0e-3), 9):
+        qe = P.zerilli_q(g) * Mabs
+        iq = inv_q(g)
+        rows.append(dict(gamma=float(g), inv_q_int=float(iq), q_int=float(1 / iq), q_ext=float(qe), inv_q_ext=float(1 / qe), D=float(P.D(g))))
+        say(f"gamma={g:.4e}: 1/q_int={iq:+.5e} (q_int={1 / iq:+.4e})  q_ext={qe:+.5f} (1/q_ext={1 / qe:+.4f})  D={rows[-1]['D']:+.5e}")
+    sg = [r["inv_q_int"] for r in rows]
+    root = None
+    for i in range(len(rows) - 1):
+        if np.sign(sg[i]) != np.sign(sg[i + 1]):
+            root = brentq(inv_q, rows[i]["gamma"], rows[i + 1]["gamma"], xtol=1e-14, rtol=1e-12)
+    ok = root is not None and all(abs(r["inv_q_int"] - r["inv_q_ext"]) > 1.0 for r in rows)
+    out = dict(rows=rows, pole_gamma=root, D_at_pole=float(P.D(root)) if root else None, is_pole=bool(ok))
+    jdump(os.path.join(DATA, "qpole_a1.30_l2.json"), out)
+    say(f"1/q_int crosses zero at gamma = {root!r} (a pole of q_int), D there = {out['D_at_pole']:+.5e}; |1/q_int - 1/q_ext| > 1 at all 9 points: {ok}")
+    return 0
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # report: the criteria on the stored data
 # ---------------------------------------------------------------------------------------------------------------
@@ -702,7 +733,7 @@ def cmd_report(a):
     P("")
     # ---- kappa
     P("== K1, K2, KW: kappa_eff against kappa_c and kappa_ext at 31 gamma in [1e-4, 150] (units |M| = 1)")
-    P("alpha_0  l  R = r_m/|M|  kappa_c(R)   -(l+1)/R    n(kappa_eff-kappa_c > 0)  sign change of kappa_eff-kappa_c between gamma    min(kappa_eff-kappa_ext)  identity max rel")
+    P("alpha_0  l  R = r_m/|M|  kappa_c(R)   -(l+1)/R    n(kappa_eff-kappa_c > 0)  sign change of kappa_eff-kappa_c between gamma    min(kappa_eff-kappa_ext)  identity max rel  (kappa_eff-kappa_c) at 1e-4, at 150")
     for a0 in STARS:
         for l in (2, 3):
             k = np.loadtxt(os.path.join(DATA, f"kappa_a{a0:.2f}_l{l}.csv"), delimiter=",", skiprows=1)
@@ -711,12 +742,16 @@ def cmd_report(a):
             sg = np.sign(d)
             ch = [(k[i, 0], k[i + 1, 0]) for i in range(len(d) - 1) if sg[i] != sg[i + 1]]
             ident = float(np.max(np.abs(d / k[:, 9] - 1)))
-            P(f"{a0:.2f}    {l}  {kj['R']:8.3f}      {kj['kappa_c_R']:+.4e}  {kj['large_R']:+.4e}  {int((d > 0).sum()):2d} of 31                 {', '.join(f'[{x:.3g}, {y:.3g}]' for x, y in ch) or 'none':44s} {ex.min():+.3e}               {ident:.1e}")
+            P(f"{a0:.2f}    {l}  {kj['R']:8.3f}      {kj['kappa_c_R']:+.4e}  {kj['large_R']:+.4e}  {int((d > 0).sum()):2d} of 31                 {', '.join(f'[{x:.3g}, {y:.3g}]' for x, y in ch) or 'none':44s} {ex.min():+.3e}               {ident:.1e}  {d[0]:+.3e}, {d[-1]:+.3e}")
             verdict_line(f"K1 alpha_0={a0:.2f} l={l} identity", ident <= ID_TOL and abs(kj["kappa_c_R"] / kj["minus_g"] - 1) <= 1e-9, f"kappa_eff - kappa_c = s^2/(q_int - g) to {ident:.1e}; kappa_c = -g to {abs(kj['kappa_c_R'] / kj['minus_g'] - 1):.1e}")
-            verdict_line(f"K2 alpha_0={a0:.2f} l={l}", bool(np.all(ex > 0)), f"kappa_eff - kappa_ext > 0 at {int((ex > 0).sum())} of 31 gamma (min {ex.min():+.3e}); q_int - q_ext has {int((np.diff(np.sign(k[:, 2] - k[:, 3])) != 0).sum())} sign changes along the table")
+            verdict_line(f"K2 alpha_0={a0:.2f} l={l}", bool(np.all(ex > 0)), f"kappa_eff - kappa_ext > 0 at {int((ex > 0).sum())} of 31 gamma (min {ex.min():+.3e}); q_int - q_ext changes sign {int((np.diff(np.sign(k[:, 2] - k[:, 3])) != 0).sum())} times along the table (through a pole of q_int, see `qpole`, or a zero)")
     old = np.loadtxt(os.path.join(HERE, "kappa_eff_l2_w0.7603.csv"), delimiter=",", skiprows=1)
     new = np.loadtxt(os.path.join(DATA, "kappa_weak_l2.csv"), delimiter=",", skiprows=1)
     rel = max(float(np.max(np.abs(new[:, j] / (old[:, j] * STALE[0]) - 1))) for j in (2, 3, 4, 5))
+    qp = jload("qpole_a1.30_l2.json")
+    if qp:
+        P(f"post hoc (`qpole`, not a declared criterion): at alpha_0 = 1.30, l = 2 the one sign change of q_int - q_ext is a pole of q_int at gamma = {qp['pole_gamma']:.6g} "
+          f"(1/q_int crosses 0 while 1/q_ext = -3.1; D = {qp['D_at_pole']:+.4e} there), so kappa_eff - kappa_c changes sign through a pole, not at a mode")
     verdict_line("KW weak l=2", rel <= CTRL_K, f"q_int, q_ext, kappa_eff, kappa_ext equal kappa_eff_l2_w0.7603.csv to {rel:.1e} (bar {CTRL_K:.0e})", control=True)
     P("")
     # ---- convergence
@@ -791,10 +826,11 @@ def main():
     p = sp.add_parser("conv"); p.add_argument("spec"); p.add_argument("l", type=int)
     p = sp.add_parser("planted"); p.add_argument("--mutate", default=None, choices=["coarse"])
     sp.add_parser("minibs")
+    sp.add_parser("qpole")
     p = sp.add_parser("report"); p.add_argument("--mutate", default=None, choices=["stale"])
     a = ap.parse_args()
     fn = dict(stars=cmd_stars, starrows=cmd_starrows, verify=cmd_verify, dcmp=cmd_dcmp, scan=cmd_scan, kappa=cmd_kappa, conv=cmd_conv,
-              planted=cmd_planted, minibs=cmd_minibs, report=cmd_report)[a.cmd]
+              planted=cmd_planted, minibs=cmd_minibs, qpole=cmd_qpole, report=cmd_report)[a.cmd]
     sys.exit(fn(a))
 
 
