@@ -1,0 +1,7 @@
+throat_tail_b_analysis.py planted {}: numpy 2.5.4, mutation None, 2026-11-28 12:39:43
+  B = 0.01: window [10, 18.05]; planted p 3, c +8.726e-07; fitted p 3.013 +- 0.001, c +8.030e-07 +- 3.7e-09 (ok)
+  B = 0.014: window [10, 18.25]; planted p 3, c +2.527e-06; fitted p 3.032 +- 0.002, c +2.125e-06 +- 2.5e-08 (ok)
+  B = 0.03: window [10, 17.95]; planted p 3, c +2.809e-05; fitted p 2.998 +- 0.001, c +2.847e-05 +- 3.5e-08 (ok)
+[pass] PL: planted t^-3 plus the predicted constant (#291's noise and offsets): p within 10 % and c within 25 % at every B
+
+1 checks, 0 failed []; 1 s; mutation None
