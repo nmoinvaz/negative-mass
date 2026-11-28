@@ -399,6 +399,17 @@ check(len(l1) == 8 and h3 is not None and "[pass] L1:" in HB and "[pass] L2:" in
 need(f"holds to ${sci(max(abs(x - 1) for x in l1), d=2)}$ on eight classes", "#302: the smoothness condition on evolved data (L1, worst Richardson ratio)")
 need(f"to ${sci(h3[1])}$ of the amplitude (8 classes, 8 random data)", "#302: the three modes on both horizons (H3)")
 
+# #322: the remainder of smooth data (notes/black_universe/remainder_output.txt)
+RM = S.read("remainder_output.txt")
+rq = re.findall(r"^\| (\w+) \| (-?[0-9.]+) \| [-+0-9.]+ \| [-+0-9.]+ \| ([-+0-9.e]+) \| [-+0-9.e]+ \|", RM, re.M)
+cf = re.search(r"Q\(rho\) = -J\(rho\)/I0 at Pi = -0\.1, 0\.5, 1\.0 \(rho = ([-0-9.]+), ([-0-9.]+), ([-0-9.]+)\)", RM)
+hh = re.search(r"Richardson of h = ([0-9.]+), ([0-9.]+)\)", RM)
+vm = re.search(r"evolved to V = (\d+):", RM)
+check(len(rq) == 33 and len({d for d, _, _ in rq}) == 11 and cf and hh and vm and "[pass] D1:" in RM and "[pass] K1a:" in RM, f"#322's table (33 rows, 11 data), K1a and D1 ({len(rq)})")
+need(f"Eleven evolved smooth data, to $V=e^{{\\kappa v}}={vm[1]}$", "#322: data and range")
+need(f"${sci(max(abs(float(x)) for _, _, x in rq))}$ of it at $\\rho={float(cf[1]):.3f}$, ${float(cf[2]):.3f}$ and ${float(cf[3]):g}$", "#322: worst fit - closed form, at the three rho")
+need(f"$h={sci(float(hh[1]), d=2)}$ and ${sci(float(hh[2]), d=3)}$", "#322: the Richardson pair")
+
 # ---------------------------------------------------------------------------------------------------- placeholders and marks
 pend = re.findall(r"\\pending\{\\#(\d+)", TEX)
 needs = len(re.findall(r"% NEEDS #260", TEX))

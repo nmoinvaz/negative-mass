@@ -473,7 +473,17 @@ toward spatial infinity, not to the one that decays there, so it does not give t
 and on the past horizon $H^-$ the law is $\delta r=c_1+c_2'U$. For evolved smooth data the three numbers $c_1$, $c_2$ and $c_2'$, read
 on the slice through $S$, reproduce $\delta r$ on both horizons to $3.8\times10^{-8}$ of the amplitude (8 classes, 8 random data). The
 two exact modes are singular at $S$ as perturbations (above), so smooth data are $c_1$ times the static mode, plus $c_2VR+c_2'UR$, plus
-a remainder that vanishes on both horizons; whether the remainder decays is open (\texttt{notes/black\_universe/horizon\_basis.md}).
+a remainder that vanishes on both horizons, which does not decay (below).
+
+\paragraph{The remainder.} At fixed $\rho$ the remainder grows at the rate $\kappa$, with the coefficient
+$a/c_2=-J(\rho)/I_0$ of $V$, where $J(\rho)=\int_0^\rho 2K\varrho\,e^{-2H}/(AR^2)\,\dd\varrho$, $e^{2\kappa x}=\rho e^{2H}$ and
+$I_0=J(\infty)$ is the integral above. That is the profile of $Y_\infty=Re^{\kappa x}(1-J/I_0)$, the solution at $W=\kappa$ that is
+regular on the horizon and outgoing at infinity. Eleven evolved smooth data, to $V=e^{\kappa v}=24$, give $a/c_2$ within
+$4.3\times10^{-4}$ of it at $\rho=-0.311$, $0.682$ and $1$ (Richardson of $h=6.25\times10^{-4}$ and $3.125\times10^{-4}$;
+numerical evidence). So the late growth is $c_2e^{\kappa v}Y_\infty$, not $c_2e^{\kappa v}R$. Both have the horizon values
+$c_1+c_2V$, and they differ by the second solution $Re^{\kappa x}J$ of the same equation. What is left does not depend on $V$ over
+this range and has the profile of the static solution that vanishes on the horizon
+(\texttt{notes/black\_universe/remainder.md}).
 
 \paragraph{The static coefficient.} The constant $c_1=\delta r(S)$ of the horizon law is the first-order change of the area of
 $S$, $\delta A_S=8\pi r_Sc_1$ with $r_S=R(\rho_h)$, which is $1$ at $c=-1$. It is the coefficient of an exact static solution, the member $\beta=0$ of this family:
