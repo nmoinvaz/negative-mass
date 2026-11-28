@@ -230,7 +230,345 @@ def check_r318():
     return T, fit
 
 
-MUTATIONS = {      # name: the checks it newly fails; computed in development (raw I340-mac dev/) before being declared in the README stage 2
+# --------------------------------------------------------------------------------------------------------------------
+# part 1: #285's stored runs
+# --------------------------------------------------------------------------------------------------------------------
+H_LIST, E_LIST = (0.005, 0.01), (12, 11)
+MAC_BRACKET_318 = (0.014860254854163483, 0.014860254854169168)
+
+
+def pstar_of(root, h):
+    return json.load(open(f"{root}/runs/{TAG}/h{h:g}/pstar/summary.json" if root == I267 else f"{root}/{TAG}/h{h:g}/pstar/summary.json"))
+
+
+def realizations(h, e, kind, fits):
+    """The nine realizations of #285 (n64_s1..8 noisy, n0_s0 noise-free) at (h, delta = 1e-e) in `runs` or `runs_self`: own p*_h, the centre used, D = centre - own p*_h (the Mac's p*_h in `runs`, the own in `runs_self`),
+    x = D/delta, and m1 of the two crossing pairs. `fits` is the Mac's scan at this h (T, fit)."""
+    mac = pstar_of(I267, h)
+    rows = []
+    for d in sorted(glob.glob(f"{I285}/runs/n*_s*")):
+        nm = os.path.basename(d)
+        own = pstar_of(d, h)
+        mdir = f"{I285}/{'runs' if kind == 'runs' else 'runs_self'}/{nm}/{TAG}/h{h:g}/e{e}"
+        if mut("run_miss") and nm == "n64_s3":
+            mdir += "_missing"
+        if not os.path.exists(f"{mdir}/member/member.json"):
+            rows.append(dict(nm=nm, missing=True))
+            continue
+        mj = json.load(open(f"{mdir}/member/member.json"))
+        ca, cb = mj["cross_a"], mj["cross_b"]
+        T = times(ca, cb, h)
+        delta = 10.0 ** (-e)
+        D = float(Fraction(mac["ps"]) - Fraction(own["ps"])) if kind == "runs" else 0.0
+        v = m1_of(T, e, fits[1])
+        rows.append(dict(nm=nm, noisy=nm != "n0_s0", missing=False, ps_used=mj["ps"], ps_own=own["ps"], ps_mac=mac["ps"], width=own["hi"] - own["lo"], D=D, x=D / delta, m1=v, m1m=0.5 * (v[0] + v[1])))
+    return rows
+
+
+def ols(x, y):
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    n = len(x)
+    sxx = float(np.sum((x - x.mean()) ** 2))
+    sl = float(np.sum((x - x.mean()) * (y - y.mean())) / sxx)
+    ic = float(y.mean() - sl * x.mean())
+    res = y - ic - sl * x
+    s2 = float(np.sum(res ** 2) / (n - 2))
+    return dict(slope=sl, icpt=ic, se_slope=math.sqrt(s2 / sxx), se_icpt=math.sqrt(s2 * (1.0 / n + x.mean() ** 2 / sxx)), rms=math.sqrt(s2), n=n)
+
+
+def xs_of(rows):
+    """D_k/delta of the rows in order, with the convention mutations: d_sign flips the sign of D, own_perm gives each realization its neighbour's offset."""
+    x = [r["x"] for r in rows]
+    if mut("d_sign"):
+        x = [-v for v in x]
+    if mut("own_perm"):
+        x = x[1:] + x[:1]
+    return x
+
+
+def slope_of(rows, key="m1m", sel=lambda r: True):
+    rr = [r for r in rows if sel(r)]
+    y = [r[key] if key in ("m1m",) else r["m1"][key] for r in rr]
+    return ols(xs_of(rr), y)
+
+
+def planted_s1(rows, sd=0.005):
+    """PL4: S1's code on planted `runs` data with the real offsets x_k: m1 = x_k (slope 1), 0, -x_k plus a noise of sd 0.005; only the first may pass the window [0.8, 1.2]."""
+    rng = np.random.default_rng(3401)
+    xt = np.array([r["x"] for r in rows])
+    ok, det = True, []
+    for lab, y0, want in (("slope +1", xt, True), ("slope 0", 0.0 * xt, False), ("slope -1", -xt, False)):
+        f = ols(xs_of(rows), y0 + rng.normal(0.0, sd, len(xt)))
+        got = abs(f["slope"] - 1.0) <= BAR_SLOPE
+        ok &= (got == want)
+        det.append(f"{lab}: slope {f['slope']:+.3f} +- {f['se_slope']:.3f} ({'in' if got else 'out'})")
+    check("PL4", "S1's code on planted data with the real offsets x_k and noise sd 0.005: slope +1 is inside the window [0.8, 1.2], slope 0 and -1 are outside", ok, "; ".join(det))
+
+
+def power_s1(rows, sd, n=20000):
+    """Reported: the chance that S1's window [0.8, 1.2] holds for the real offsets x_k and a noise of sd `sd` (the roundoff scatter), for a true slope of 1 and of 0."""
+    rng = np.random.default_rng(3402)
+    x = np.array(xs_of(rows))
+    sxx = float(np.sum((x - x.mean()) ** 2))
+    out = {}
+    for tr in (1.0, 0.0):
+        sl = []
+        for _ in range(n):
+            y = tr * x + rng.normal(0.0, sd, len(x))
+            sl.append(float(np.sum((x - x.mean()) * (y - y.mean())) / sxx))
+        sl = np.array(sl)
+        out[tr] = float(np.mean(np.abs(sl - 1.0) <= BAR_SLOPE))
+    print(f"    S1's resolving power (noise sd {sd:.4f}, the real x_k, se of the slope {sd / math.sqrt(sxx):.2f}): P(slope within [0.8, 1.2]) = {out[1.0]:.3f} if the true slope is 1, {out[0.0]:.3f} if it is 0")
+    return out
+
+
+def fmt_fit(f):
+    return f"slope {f['slope']:+.3f} +- {f['se_slope']:.3f}, intercept {f['icpt']:+.4f} +- {f['se_icpt']:.4f}, rms residual {f['rms']:.4f} (n = {f['n']})"
+
+
+def part1():
+    print("\n== Part 1: #285's stored runs (the Windows laptop), m1 by the Mac's lambda and c(delta) at the same h")
+    macs = {h: mac_scan(h) for h in H_LIST}
+    for h in H_LIST:
+        T, fit = macs[h]
+        print(f"    Mac scan h = {h:g}: lambda {fit['lam']:.4f}, in-fit scatter of dT {fit['scatter'][0]:.4f}, {fit['scatter'][1]:.4f}; Mac's own m1 e11 {m1_of(T[11], 11, fit)[0]:+.4f} {m1_of(T[11], 11, fit)[1]:+.4f}, e12 {m1_of(T[12], 12, fit)[0]:+.4f} {m1_of(T[12], 12, fit)[1]:+.4f}")
+    allrows, okdata, bad = {}, True, []
+    for h in H_LIST:
+        for e in E_LIST:
+            for kind in ("runs", "runs_self"):
+                kk = "runs_self" if (mut("self_as_runs") and kind == "runs") else kind
+                rr = realizations(h, e, kk, macs[h])
+                if mut("self_as_runs") and kind == "runs":
+                    rs = realizations(h, e, "runs", macs[h])
+                    for a, b_ in zip(rr, rs):
+                        a["x"], a["D"] = b_["x"], b_["D"]
+                allrows[(h, e, kind)] = rr
+                miss = [r["nm"] for r in rr if r["missing"]]
+                if miss or len(rr) != 9:
+                    okdata, bad = False, bad + [f"{kind} h{h:g} e{e}: missing {miss}"]
+                    continue
+                for r in rr:
+                    mac_ps, own_ps = r["ps_mac"], r["ps_own"]
+                    if kind == "runs" and r["ps_used"] != mac_ps:
+                        okdata, bad = False, bad + [f"{r['nm']} runs h{h:g} e{e}: ps {r['ps_used']!r} is not the Mac's {mac_ps!r}"]
+                    if kind == "runs_self" and r["ps_used"] != own_ps:
+                        okdata, bad = False, bad + [f"{r['nm']} runs_self h{h:g} e{e}: ps {r['ps_used']!r} is not its own {own_ps!r}"]
+                    if abs(r["width"] - 5.68e-15) > 1e-16:
+                        okdata, bad = False, bad + [f"{r['nm']} bisection width {r['width']:.3e}"]
+    mac05 = pstar_of(I267, 0.005)
+    okdata &= (mac05["lo"], mac05["hi"]) == MAC_BRACKET_318
+    check("DATA", "all 2 sets x 9 realizations x 2 h x 2 delta pairs exist; `runs` pairs sit at the Mac's p*_h and `runs_self` pairs at the realization's own; every bisection is one step wide; the Mac's bracket is #318's", okdata, "; ".join(bad[:4]))
+    if not okdata:
+        return {}, macs
+    for h in H_LIST:
+        for e in E_LIST:
+            delta = 10.0 ** (-e)
+            print(f"\n    h = {h:g}, delta = 1e-{e}: realization | own p*_h - Mac's | x = D/delta (runs) | m1 runs: pair 1, pair 2, mean | m1 runs_self: pair 1, pair 2, mean")
+            for a, b_ in zip(allrows[(h, e, "runs")], allrows[(h, e, "runs_self")]):
+                if a["missing"] or b_["missing"]:
+                    continue
+                print(f"      {a['nm']:<7} {a['ps_own'] - a['ps_mac']:+.3e}  {a['x']:+.4f}  | {a['m1'][0]:+.4f} {a['m1'][1]:+.4f} {a['m1m']:+.4f}  | {b_['m1'][0]:+.4f} {b_['m1'][1]:+.4f} {b_['m1m']:+.4f}")
+    out = {}
+    for h in H_LIST:
+        for e in E_LIST:
+            delta = 10.0 ** (-e)
+            rr, rs = allrows[(h, e, "runs")], allrows[(h, e, "runs_self")]
+            if any(r["missing"] for r in rr + rs):
+                continue
+            f9 = slope_of(rr)
+            f8 = slope_of(rr, sel=lambda r: r["noisy"])
+            fp = [slope_of(rr, key=j) for j in (0, 1)]
+            sd = {k: float(np.std([r["m1"][k] if k in (0, 1) else r["m1m"] for r in rs if r["noisy"]], ddof=1)) for k in (0, 1, "m")}
+            sd9 = float(np.std([r["m1m"] for r in rs], ddof=1))
+            mean8 = {k: float(np.mean([r["m1"][k] if k in (0, 1) else r["m1m"] for r in rs if r["noisy"]])) for k in (0, 1, "m")}
+            out[(h, e)] = dict(f9=f9, f8=f8, fp=fp, sd=sd, sd9=sd9, mean8=mean8)
+            print(f"\n    (h {h:g}, delta 1e-{e}) runs: mean of two pairs, nine realizations: {fmt_fit(f9)}")
+            print(f"        eight noisy only: {fmt_fit(f8)}; pair 1: slope {fp[0]['slope']:+.3f} +- {fp[0]['se_slope']:.3f}; pair 2: slope {fp[1]['slope']:+.3f} +- {fp[1]['se_slope']:.3f}")
+            print(f"        runs_self (D = 0): eight noisy m1 mean {mean8['m']:+.4f} (pair 1 {mean8[0]:+.4f}, pair 2 {mean8[1]:+.4f}), sample sd {sd['m']:.4f} (pair 1 {sd[0]:.4f}, pair 2 {sd[1]:.4f}), sd of the nine {sd9:.4f}; sd x delta = {sd['m'] * delta:.2e}")
+            print(f"        runs: mean m1 {np.mean([r['m1m'] for r in rr]):+.4f}, mean x {np.mean([r['x'] for r in rr]):+.4f}, sd x {np.std([r['x'] for r in rr], ddof=1):.4f}")
+    k = (0.005, 12)
+    planted_s1(allrows[(0.005, 12, "runs")])
+    power_s1(allrows[(0.005, 12, "runs")], out[k]["sd"]["m"])
+    s1 = out[k]["f9"]
+    check("S1", "runs, h = 0.005, delta = 1e-12, nine realizations: the OLS slope of m1 on D_k/delta is within 20 % of 1", abs(s1["slope"] - 1.0) <= BAR_SLOPE, fmt_fit(s1))
+    for kk in out:
+        if kk != k:
+            check(f"S1c-h{kk[0]:g}-e{kk[1]}", f"runs, h = {kk[0]:g}, delta = 1e-{kk[1]}: the slope of m1 on D_k/delta within 20 % of 1", abs(out[kk]["f9"]["slope"] - 1.0) <= BAR_SLOPE, fmt_fit(out[kk]["f9"]), ph=True)
+    T, fit = macs[0.005]
+    mac_m1 = m1_of(T[12], 12, fit)
+    sd = out[k]["sd"]
+    sdm = 0.25 if mut("v12_sd") else 1.0
+    within = [abs(mac_m1[j]) <= NSIG * sd[j] * sdm for j in (0, 1)]
+    check("V12", "e12's m1 of the Mac (both crossing pairs) is within 2 sd of the roundoff scatter (the eight realizations at their own p*_h, h = 0.005, delta = 1e-12), i.e. roundoff", all(within),
+          f"Mac {mac_m1[0]:+.4f}, {mac_m1[1]:+.4f}; sd {sd[0]:.4f}, {sd[1]:.4f}; |m1|/sd {abs(mac_m1[0]) / sd[0]:.2f}, {abs(mac_m1[1]) / sd[1]:.2f}")
+    mn, sdm_ = out[k]["mean8"], out[k]["sd"]
+    check("ZERO", "the eight realizations' mean m1 at their own p*_h is within 2 sd/sqrt(8) of 0 (the const's zero is right), pair 1 and pair 2", all(abs(mn[j]) <= NSIG * sdm_[j] / math.sqrt(8) for j in (0, 1)),
+          f"means {mn[0]:+.4f}, {mn[1]:+.4f} against {NSIG * sdm_[0] / math.sqrt(8):.4f}, {NSIG * sdm_[1] / math.sqrt(8):.4f}", ph=True)
+    within_m = [abs(mac_m1[j] - mn[j]) <= NSIG * sdm_[j] for j in (0, 1)]
+    check("V12m", "e12's m1 of the Mac within 2 sd of the realizations' own mean (the verdict centred on the mean)", all(within_m), f"differences {mac_m1[0] - mn[0]:+.4f}, {mac_m1[1] - mn[1]:+.4f}", ph=True)
+    sc = out[(0.005, 11)]["sd"]["m"] * 1e-11 / (out[k]["sd"]["m"] * 1e-12)
+    check("SCAL", "sd(m1) x delta at 1e-11 over that at 1e-12 (h = 0.005) is within a factor 2 of 1 (a roundoff of the threshold in p scales as 1/delta)", 0.5 <= sc <= 2.0, f"ratio {sc:.2f}", ph=True)
+    ph = posthoc1(allrows)
+    for e in E_LIST:
+        PART1_SD8[e] = out[(0.005, e)]["sd"]["m"]
+    return out, macs
+
+
+def posthoc1(allrows):
+    """POST HOC (added after the first development run of part 1, gates nothing): (i) the pair at the Mac's p*_h and the pair at the realization's own p*_h share the realization's roundoff, so
+    Delta_k = m1(runs) - m1(runs_self) = D_k/delta + (the difference of the two pairs' roundoff); (ii) the effective offset D_eff = m1 x delta of a `runs_self` pair of one realization at delta = 1e-11 against 1e-12."""
+    print("\n== Part 1, post hoc (added after the first development run; gates nothing)")
+    res = {}
+    for h in H_LIST:
+        for e in E_LIST:
+            rr, rs = allrows[(h, e, "runs")], allrows[(h, e, "runs_self")]
+            if any(r["missing"] for r in rr + rs):
+                continue
+            x = np.array(xs_of(rr))
+            dl = np.array([a["m1m"] - b_["m1m"] for a, b_ in zip(rr, rs)])
+            f = ols(x, dl)
+            res[(h, e)] = f
+            r1 = float(np.sqrt(np.mean((dl - x) ** 2)))
+            print(f"    (h {h:g}, delta 1e-{e}) Delta_k = m1(runs) - m1(runs_self) against x_k: {fmt_fit(f)}; mean Delta {dl.mean():+.4f} against mean x {x.mean():+.4f}; rms of Delta - x {r1:.4f}")
+    k = (0.005, 12)
+    if k in res:
+        f = res[k]
+        check("PAIRED", "runs minus runs_self (paired by realization), h = 0.005, delta = 1e-12: the slope of Delta on D_k/delta is within 20 % of 1", abs(f["slope"] - 1.0) <= BAR_SLOPE, fmt_fit(f), ph=True)
+    for h in H_LIST:
+        a12 = np.array([r["m1m"] * 1e-12 for r in allrows[(h, 12, "runs_self")]])
+        a11 = np.array([r["m1m"] * 1e-11 for r in allrows[(h, 11, "runs_self")]])
+        fc = ols(a11, a12)
+        cc = float(np.corrcoef(a11, a12)[0, 1])
+        print(f"    h = {h:g}, runs_self: D_eff = m1 delta of each realization, delta = 1e-12 against 1e-11 (nine): correlation {cc:+.3f}, slope {fc['slope']:+.3f} +- {fc['se_slope']:.3f}; mean D_eff {a12.mean():+.2e} (1e-12), {a11.mean():+.2e} (1e-11); sd {a12.std(ddof=1):.2e}, {a11.std(ddof=1):.2e}")
+        if h == 0.005:
+            check("CORR", "runs_self, h = 0.005: the effective offset D_eff = m1 delta of a realization at delta = 1e-12 and 1e-11 correlates (r > 0.7: the offset is the realization's, not each pair's)", cc > 0.7, f"r = {cc:+.3f}", ph=True)
+    return res
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# part 2: pairs run here at shifted centres
+# --------------------------------------------------------------------------------------------------------------------
+CENTRES = (("z0", "0"), ("p1e-14", "1e-14"), ("m1e-14", "-1e-14"), ("p4e-14", "4e-14"), ("m4e-14", "-4e-14"), ("p7e-14", "7e-14"), ("m7e-14", "-7e-14"),
+           ("p1e-13", "1e-13"), ("m1e-13", "-1e-13"), ("p2e-13", "2e-13"), ("m2e-13", "-2e-13"))
+ISSUE4 = ("p1e-14", "m1e-14", "p4e-14", "m4e-14")
+H2 = 0.005
+
+
+def prep_cmd(raw):
+    """Writes pstore/<label>/G_B0.1/h0.005/pstar/summary.json (the Mac's bisection with `ps` moved by the shift) and centres.json (the shift actually realized as a float centre minus the Mac's ps, exact)."""
+    mac = pstar_of(I267, H2)
+    out = {}
+    for lab, nom in CENTRES:
+        ps_new = float(Fraction(mac["ps"]) + Fraction(nom))
+        eff = float(Fraction(ps_new) - Fraction(mac["ps"]))
+        d = os.path.join(raw, "pstore", lab, TAG, f"h{H2:g}", "pstar")
+        os.makedirs(d, exist_ok=True)
+        json.dump(dict(mac, ps=ps_new, shift_nominal=nom, shift_eff=eff, ps_mac=mac["ps"], note="the Mac's p*_h of I267-mac with ps moved by the shift (#340); lo, hi are the Mac's"), open(os.path.join(d, "summary.json"), "w"), indent=1)
+        out[lab] = dict(nominal=float(nom), eff=eff, ps=ps_new)
+        print(f"    {lab}: ps {ps_new!r}, shift nominal {nom}, realized {eff:+.6e}")
+    json.dump(out, open(os.path.join(raw, "centres.json"), "w"), indent=1)
+
+
+def load_member(d):
+    mj = json.load(open(f"{d}/member/member.json"))
+    return mj, dict(np.load(f"{d}/member/locus.npz"))
+
+
+def part2(raw, runs, macs):
+    print(f"\n== Part 2: pairs at the Mac's p*_h + s, h = {H2:g} (runs from {runs})")
+    cj = json.load(open(os.path.join(raw, "centres.json")))
+    T, fit = macs[H2]
+    res = {}
+    miss = []
+    for lab, _ in CENTRES:
+        for e in (12, 11):
+            d = f"{runs}/{lab}/h{H2:g}/e{e}"
+            if not os.path.exists(f"{d}/member/member.json"):
+                miss.append(f"{lab} e{e}")
+                continue
+            mj, loc = load_member(d)
+            Tt = times(mj["cross_a"], mj["cross_b"], H2)
+            v = m1_of(Tt, e, fit)
+            res[(lab, e)] = dict(mj=mj, loc=loc, m1=v, m1m=0.5 * (v[0] + v[1]), s=(-1.0 if mut("s_sign") else 1.0) * cj[lab]["eff"], ps=mj["ps"])
+    check("RUNS2", "all 11 centres x 2 delta pairs of part 2 exist", not miss, ", ".join(miss[:6]))
+    if miss:
+        return res
+    for e in (12, 11):
+        delta = 10.0 ** (-e)
+        print(f"\n    delta = 1e-{e}: centre | shift (realized) | s/delta | m1 pair 1, pair 2, mean | m1 - s/delta")
+        for lab, _ in CENTRES:
+            r = res[(lab, e)]
+            print(f"      {lab:<7} {r['s']:+.4e}  {r['s'] / delta:+.4f}  | {r['m1'][0]:+.4f} {r['m1'][1]:+.4f} {r['m1m']:+.4f}  | {r['m1m'] - r['s'] / delta:+.4f}")
+    # REP0: s = 0 equals the stored I267 pair bit for bit
+    okrep, det = True, []
+    for e in (12, 11):
+        e_st = 11 if (mut("rep_off") and e == 12) else e
+        mj0, loc0 = load_member(f"{I267}/runs/{TAG}/h{H2:g}/e{e_st}")
+        r = res[("z0", e)]
+        same = (mj0["cross_a"] == r["mj"]["cross_a"] and mj0["cross_b"] == r["mj"]["cross_b"] and mj0["ps"] == r["mj"]["ps"] and set(loc0) == set(r["loc"]) and all(np.array_equal(loc0[k], r["loc"][k]) for k in loc0))
+        okrep &= same
+        det.append(f"e{e}: {'equal' if same else 'DIFFERENT'}")
+    check("REP0", "the pair at s = 0 equals the Mac's stored I267 pair (crossing indices, ps, locus arrays) bit for bit, e12 and e11", okrep, "; ".join(det))
+    fac = 2.0 if mut("centre_x2") else 1.0
+    out = {}
+    for e in (12, 11):
+        delta = 10.0 ** (-e)
+        m0 = res[("z0", e)]["m1m"]
+        sd8 = out_sd8(e)
+        rows = []
+        for lab in ISSUE4:
+            r = res[(lab, e)]
+            pred = fac * r["s"] / delta
+            d = r["m1m"] - m0
+            rows.append((lab, r["s"], pred, d, abs(d - pred), 0.2 * abs(pred)))
+        okP2 = all(a <= b for _, _, _, _, a, b in rows)
+        print(f"\n    delta = 1e-{e}: the four issue shifts: " + "; ".join(f"{lab} pred {pr:+.4f} got {d:+.4f} (off {a:.4f} vs {b:.4f}: {'ok' if a <= b else 'MISS'})" for lab, _, pr, d, a, b in rows))
+        check("P2" if e == 12 else "P2c", f"delta = 1e-{e}: m1(s) - m1(0) differs from s/delta by at most 20 % of s/delta at each of the four issue shifts (+-1e-14, +-4e-14)", okP2, f"{sum(1 for *_, a, b in rows if a <= b)} of 4", ph=(e != 12))
+        x = [fac * res[(lab, e)]["s"] / delta for lab, _ in CENTRES]
+        y = [res[(lab, e)]["m1m"] for lab, _ in CENTRES]
+        f = ols(x, y)
+        out[e] = f
+        print(f"    delta = 1e-{e}: all 11 centres: {fmt_fit(f)}")
+        check("P2S" if e == 12 else "P2Sc", f"delta = 1e-{e}: over the 11 centres the OLS slope of m1 on s/delta is within 20 % of 1", abs(f["slope"] - 1.0) <= BAR_SLOPE, fmt_fit(f), ph=(e != 12))
+        if sd8 is not None:
+            tolr = [(lab, abs((res[(lab, e)]["m1m"] - m0) - fac * res[(lab, e)]["s"] / delta), 2 * math.sqrt(2) * sd8) for lab in ISSUE4]
+            check("P2n" if e == 12 else "P2nc", f"delta = 1e-{e}: |m1(s) - m1(0) - s/delta| <= 2 sqrt(2) sd8 (sd8 = {sd8:.4f}, part 1's roundoff scatter at h = 0.005) at the four issue shifts", all(a <= b for _, a, b in tolr),
+                  ", ".join(f"{lab} {a:.4f}" for lab, a, _ in tolr), ph=True)
+        # OFF
+        sh = [lab for lab, _ in CENTRES if lab != "z0"]
+        dev_ = np.array([res[(lab, e)]["m1m"] - res[(lab, e)]["s"] / delta for lab in sh])
+        O, sdO = float(dev_.mean()), float(dev_.std(ddof=1))
+        se = sdO / math.sqrt(len(dev_))
+        verdict = "roundoff" if abs(O) <= NSIG * se else ("offset" if abs(O - m0) <= NSIG * se else "neither")
+        print(f"    delta = 1e-{e}: OFF: mean over the ten shifted centres of m1 - s/delta = {O:+.4f} +- {se:.4f} (sd {sdO:.4f}); m1(0) = {m0:+.4f}; |O - m1(0)|/se {abs(O - m0) / se:.2f}, |O|/se {abs(O) / se:.2f}: {verdict}")
+        out[("off", e)] = (O, se, sdO, verdict)
+        lit = [abs(res[(lab, e)]["m1m"] - (-0.045)) for lab, _ in CENTRES if lab != "z0" and lab in ISSUE4]
+        cor = [abs(res[(lab, e)]["m1m"] - res[(lab, e)]["s"] / delta - (-0.045)) for lab in ISSUE4]
+        print(f"    delta = 1e-{e}: ISSUE (literal, against -0.045): |m1(s) + 0.045| at the four shifts {', '.join(f'{v:.4f}' for v in lit)}; after subtracting s/delta {', '.join(f'{v:.4f}' for v in cor)}")
+    return res, out
+
+
+def out_sd8(e):
+    return PART1_SD8.get(e)
+
+
+PART1_SD8 = {}
+
+
+MUTATIONS = {      # name: the checks it newly fails (those failing without a mutation, --baseline, excluded); computed on the development pairs (raw I340-mac dev/runs_dev, dev/mut) before being declared in the README stage 2
+    "m1_sign": ["P2S", "P2Sc", "PAIRED", "PL3", "R318"],
+    "lam_off": ["P2S", "P2Sc", "PAIRED", "PL3", "R318"],
+    "trend_off": ["PL3", "R318", "ZERO"],
+    "dt_swap": ["R318"],
+    "plant_scale": ["PL3"],
+    "d_sign": ["PAIRED", "PL4"],
+    "own_perm": ["PAIRED", "PL4"],
+    "self_as_runs": ["DATA"],
+    "run_miss": ["DATA"],
+    "v12_sd": ["V12"],
+    "rep_off": ["REP0"],
+    "centre_x2": ["P2S", "P2Sc"],
+    "s_sign": ["P2S", "P2Sc"],
 }
 
 
@@ -250,6 +588,25 @@ def main():
         check_r318()
         planted_check()
         planted_curvature()
+        sys.exit(finish(t0))
+    if cmd == "prep":
+        prep_cmd(opts["raw"])
+        return
+    if cmd == "analyze":
+        p_ = opts.get("part", "all")
+        raw = opts.get("raw", os.path.join(RAW_ROOT, "I340-mac"))
+        runs = opts.get("runs", os.path.join(raw, "runs"))
+        check_r318()
+        planted_check()
+        macs = None
+        if p_ in ("1", "all"):
+            _, macs = part1()
+        if p_ in ("2", "all"):
+            if macs is None:
+                macs = {h: mac_scan(h) for h in H_LIST}
+                for e in E_LIST:
+                    PART1_SD8.setdefault(e, None)
+            part2(raw, runs, macs)
         sys.exit(finish(t0))
     raise SystemExit(__doc__)
 
