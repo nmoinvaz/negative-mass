@@ -649,7 +649,8 @@ def analyze_cmd():
         pt2 = parse296_t2()
         bad = []
         for eps in (1e-3, 2e-3, 5e-3, 1e-2):
-            sc = scan(RS[eps]["REF"], Mv, fifteen, NAMES_N)
+            Rr = RS[eps] if eps in RS else reading_sets(allp, B0, eps)[0]          # `grid_drop` removes 5e-3 from the grid; the control reads #296's four eps
+            sc = scan(Rr["REF"], Mv, fifteen, NAMES_N)
             for nm, v, pn in zip(NAMES_N, sc["res"], pt2[eps]):
                 if not within(v, pn):
                     bad.append(f"{nm}@{eps:g} {v:+.3e} vs {pn[0]:+.2e}")
@@ -708,7 +709,12 @@ def analyze_cmd():
             ok_eps = [e_ for e_ in GRID if float(np.max(np.abs(tab[(e_, k)]["res"]))) <= BAR and float(np.max(np.abs(tab[(e_, k)]["ins"]))) <= BAR]
             check(f"XCLOSE_{k}", f"{k}: at some eps of the grid X1 to X3 are within 6e-5 while N1 to N3 and Y1 to Y3 stay within it and the fifteen's in-sample error stays at most 6e-5", len(ok_eps) > 0,
                   f"eps with all nine within 6e-5 and in-sample <= 6e-5: {[elab(e_) for e_ in ok_eps]}; largest X miss " + ", ".join(f"{elab(e_)}: {summary[k]['X'][1][i]:.2e}" for i, e_ in enumerate(GRID)))
-        post_hoc(P, B0, allp, byname, fifteen, Mv, RS, tab, summary)
+        try:
+            post_hoc(P, B0, allp, byname, fifteen, Mv, RS, tab, summary)
+        except Exception as ex:                       # a mutation (dep_eps reads eps x 10 beyond the stored rows) can make a post hoc reading non-finite
+            if MUT is None:
+                raise
+            print(f"\n== post hoc block not computable under the mutation: {ex!r}")
     else:
         print("\n== post hoc blocks (finer grid, extension, second speed reading) read the held-out nine and are skipped in the development partition")
     return finish(t0)
