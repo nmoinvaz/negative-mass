@@ -99,6 +99,10 @@ WA changes only the weights; WJ and WJi also free r_th. The member moves by:
 - The member's weighting is not excluded as a contributor (its reading at X moves by up to 1e-3 and one weighting closes a third to a half at two points) and is not sufficient (no weighting closes X2 or X3).
 - The readings do not move a route to the other side of the bar: Y (leverage 0.10 to 0.77; ṙ_th −6.2e-4, −1.18e-3, −4.0e-4) is within it under all eight, X (leverage up to 3.06; ṙ_th −1.1e-3, −2.7e-3, −2.4e-3) outside under all eight.
 - What remains: the form outside its data (leverage up to 3.06), or a reading none of these varies. The definition of departure moves ṙ_th at X by 6 %, 40 %, 73 % between ε = 1e-3 and 1e-2 (#305), far more than any estimator here: it is the reading that can matter at the size of the miss (#296 refit at ε = 1e-2 and tested #283's six and #295's three, not X).
+  *Tested in #323* ([settled_mass_eps_scan.md](settled_mass_eps_scan.md)): refitting the fifteen at ε = 1e-3, 2e-3, 5e-3 and 1e-2 leaves X2
+  and X3 beyond the bar at every ε, with and without the static member's second-order part subtracted. N1–N3 and Y1–Y3 stay within it to
+  5e-3, and to 1e-2 with the subtraction. Over the fifteen the miss is flat in ε; without e12 (the fourteen of #317) it falls from
+  1.8e-4 to 7.4e-5 at X2 and from 1.4e-4 to 7.8e-5 at X3 (coordinator's `ind323`). The definition of departure does not remove the miss.
 
 ## Error bars and defects (kept separate)
 
@@ -175,6 +179,7 @@ PX_S1r (X3 −7.1e-05), PX_WJ (X1 −5.1e-05, X2 −7.4e-05) and PX_WJi (X3 +7.8
 ## Recommended tasks
 
 1. *Read the fifteen, N and X at other departure definitions, refit at each.* What: at ε = 3e-4, 1e-3, 3e-3 (and 1e-2 for X, which #296 did not read), the fifteen's (γ₁, r_th, ṙ_th) from the stored rows with `member_at` and `speed_at`; refit; predict N1 to N3 and X1 to X3; also with the second-order part of the unstable mode (−1.4 ε² in r_th, −3.2 ε² in ṙ_th at B = 0, #296) subtracted. Why: ṙ_th at X changes by 6 %, 40 %, 73 % between ε = 1e-3 and 1e-2 (#305), by far more than the estimators here, and the miss is 10.5 %: ε is the reading that can matter. Acceptance (can fail): X1 to X3 within 6e-5 at some ε at which N1 to N3 stay within 6e-5 and the fifteen's in-sample error stays at most 6e-5, or the residuals reported against ε. Stored runs only. Depends on: this note, #296.
+   Done in #323: not met at X2, X3 at any ε on the grid; N1–N3 within 6e-5 at all four ε with the subtraction.
 
 ## Files
 

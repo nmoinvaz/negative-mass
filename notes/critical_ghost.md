@@ -384,6 +384,14 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     of the part.
   - e12's offset is a first-order mode in that pair's mean, −4.5 % to −4.9 % of its odd part by the crossing times of its two runs
     (post hoc). The stored bisections do not predict it.
+- *Update from #323* (`wormhole_evolution/settled_mass_eps_scan.md`; *numerical evidence*):
+  - The form was refitted over the fifteen at ε = 1e-3, 2e-3, 5e-3 and 1e-2, with the reference reading and WJ, and the held-out nine
+    predicted. N1–N3 and Y1–Y3 stay within the bar to ε = 5e-3 and leave it at 1e-2 (N up to 9.3e-5, Y up to 1.2e-4). With the
+    static member's second-order part subtracted they stay within it at all four ε (largest 3.7e-5 and 5.4e-5).
+  - X2 and X3 stay beyond the bar at every ε under every reading, by 8.5e-5 to 2.3e-4. The one exception is X3 at 1e-2 without the
+    subtraction (−1.0e-5), where the refit's own error on the fifteen is 3.7e-4.
+  - The coordinator's check: over the fifteen the miss is flat in ε, but without e12 (#318's pair with a first-order mode) it falls
+    with ε, from 1.8e-4 to 7.4e-5 at X2. Either way the definition of departure does not remove #305's miss.
 - *Update from #246* (`wormhole_evolution/settled_mass_d56.md`; *numerical evidence*):
   - The same chain at D = 5 and 6 (M = r^{n−1}/2 on the apparent horizon; second order at three h; a planted Tangherlini recovered
     to 3e-6 to 6e-6; to e^{−f} = 4.0e8 on the horizon) gives for the symmetric family S a settled mass of 0.14587 a²

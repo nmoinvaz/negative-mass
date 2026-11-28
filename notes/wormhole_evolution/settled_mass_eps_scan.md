@@ -166,6 +166,23 @@ Outcome checks flip under some mutations (printed apart in `record/mut/*.log`); 
 
 `paper_numbers.py` would check the sixteen residual rows' X maxima, the N and Y maxima at 5e-3 and 1e-2 and the in-sample errors from `settled_mass_eps_scan_output.txt`.
 
+## Coordinator's review (2026-11-28)
+
+- **Scope.** The branch writes `settled_mass_eps_scan.py`, `.md`, `.svg`, `_graph.py` and `_output.txt`, the files the issue names
+  plus a figure.
+- **Rerun on the Mac** (raw `I323-mac-review`): `analyze` (exit 1, the 26 outcome checks fail as stored) equals the output of record
+  apart from the header.
+- **Independent check** (`ind323.py`, the coordinator's reader from ind317, shares the raw runs only). With V3 over the fifteen it
+  reproduces this note's REF-V3 rows at X to 8e-7, with X2 and X3 beyond the bar at all four ε and N, Y within it (largest 5.4e-5).
+  Over #317's fourteen at 1e-2 it reproduces #317 to 5e-7. The mutations `no-sub` and `one-eps` fire. My first run stopped on a
+  parse error, before any check (README).
+- **Qualifier.** "X's miss does not follow ε" holds for the fifteen, which include e12. Over the fourteen (no e12, the pair whose
+  mean carries a first-order mode, #318) X2 and X3 fall steadily, from 1.77e-4 and 1.44e-4 at 1e-3 to 7.4e-5 and 7.8e-5 at 1e-2.
+  X2 and X3 stay beyond 6e-5 at every ε either way, so the conclusion stands: the definition of departure does not remove the miss.
+- **Applied.** `settled_mass_speed.md` (Where the miss belongs, task 1), `critical_ghost.md` §1.3 with the qualifier, and Paper V, a
+  sentence after #318's. `paper_numbers.py` passes 298 of 298 and has the mutation `escan_PN`.
+- **Follow-ups.** Recommended tasks 1 and 2 are #343 and #344; task 3 was done by #318.
+
 ## Limits
 
 - D = 4, δ = 1e-8, family G with its ghost pulse unchanged, the stored points at h = 0.005 only; ε = 1e-3, 2e-3, 5e-3, 1e-2 (the fine grid, 2e-2 and 5e-2 post hoc); the frozen form with M₀ = 0.223086; the reference reading and WJ.
