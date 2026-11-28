@@ -62,6 +62,8 @@ sits at the throat* — [`paper/4-black-universes/main.pdf`](paper/4-black-unive
 
 ![Growth rate of the radial mode against c](notes/black_universe/growth_rate.svg)
 
+More figures: [the remainder of smooth c = −1 data, whose growth coefficient follows −J/I₀](notes/black_universe/remainder.svg) (#322).
+
 ## Paper V — the Ellis threshold (draft)
 N. Moinvaziri, *Near-critical evolution of the Ellis wormhole: the type I lifetime law, the settled black-hole mass and
 the expanding throat* — [`paper/5-ellis-threshold/main.pdf`](paper/5-ellis-threshold/main.pdf)
@@ -73,6 +75,22 @@ the expanding throat* — [`paper/5-ellis-threshold/main.pdf`](paper/5-ellis-thr
 - **Verified by:** `notes/wormhole_evolution/` (`paper/5-ellis-threshold/paper_numbers.py`).
 
 ![Settled mass of the one-sided family against the distance from threshold, with the prediction from the member](notes/wormhole_evolution/settled_mass_member.svg)
+
+More figures (`notes/wormhole_evolution/`):
+- Settled mass: [against δ for family G](notes/wormhole_evolution/settled_mass_g.svg) (#253),
+  [against the normal amplitude B](notes/wormhole_evolution/settled_mass_b.svg) (#266),
+  [two more pulse routes](notes/wormhole_evolution/settled_mass_route.svg) (#283),
+  [a third route, predicted blind](notes/wormhole_evolution/settled_mass_route3.svg) (#295),
+  [the high-leverage route](notes/wormhole_evolution/settled_mass_route4.svg) (#305),
+  [the moderate-leverage route](notes/wormhole_evolution/settled_mass_route5.svg) (#313).
+- The reading of the member: [at departure ε = 1e-2](notes/wormhole_evolution/settled_mass_eps.svg) (#296),
+  [eight readings of the throat speed and member](notes/wormhole_evolution/settled_mass_speed.svg) (#314),
+  [the corrected reading, frozen and blind](notes/wormhole_evolution/settled_mass_blind.svg) (#317),
+  [the second-order part at seven members](notes/wormhole_evolution/settled_mass_second.svg) (#318),
+  [the held-out residuals against ε](notes/wormhole_evolution/settled_mass_eps_scan.svg) (#323).
+- The throat: [the power-law tail of G's throat speed at D = 4](notes/wormhole_evolution/throat_tail.svg) (#291),
+  [the D = 6 throat speed against B](notes/wormhole_evolution/drift_b6.svg) (#325).
+- The threshold: [the binary128 bisection and its log law to 10⁻²⁰](notes/wormhole_evolution/extended_bisect.svg) (#227).
 
 All five papers: AI-assisted (see each paper's "How the results were obtained"); not yet reviewed by specialists.
 
