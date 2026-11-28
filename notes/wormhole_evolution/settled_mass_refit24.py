@@ -80,8 +80,27 @@ def check(cid, text, ok, detail="", ph=False):
 
 OUTCOME = ("P24_", "PX21_", "PLO_")            # outcome checks (a result, not a control): a mutation may flip them; not declared
 REC_ONLY = ("CTRL323R",)                         # controls that read the held-out routes' residuals: not computable in the development partition
-MUTATIONS = {}                                   # filled from the development effects (raw README) before the record
-MUT_REC = {}
+MUTATIONS = {        # mutation -> the controls and planted checks it newly fires on the development partition (outcome checks and record-only controls apart); computed in I343-mac/dev/mut_1 before the record
+    "coef_c": ["CTRL323", "PL_EXACT", "PL_OFF", "PPRED"],
+    "m0_shift": ["CTRL323", "FRZ", "PL_EXACT", "PL_OFF", "PPRED"],
+    "no_rscale": ["CTRL323", "PL_EXACT", "PL_OFF", "PPRED"],
+    "keep_e12": ["PLAN", "PLAN_PLANTED", "PL_OFF"],
+    "x_leak": ["PLAN", "PLAN_PLANTED", "PL_OFF"],
+    "route_off1": ["PLAN", "PLAN_PLANTED", "PL_OFF"],
+    "e12_move": ["CFG", "PLAN", "PLAN_PLANTED"],
+    "sign_res": ["PL_OFF"],
+    "max_skip": ["PL_OFF"],
+    "wj_as_ref": ["CTRL323"],
+    "v3_off": ["CTRL323"],
+    "drop_e12_ctrl": ["CTRL323", "FRZ"],
+    "bar_loose": ["CFG", "PPRED"],
+    "mmx_l2": ["MMX", "MMX_REAL"],
+    "loo_no_refit": ["CTRL323", "PL_OFF"],
+}
+MUT_REC = {          # mutation -> the record-only controls it is expected to fire: declared in the raw README before the record, by reasoning (CTRL323R compares the signed residuals at N, X, Y of the fifteen's plain fit)
+    "coef_c": ["CTRL323R"], "m0_shift": ["CTRL323R"], "no_rscale": ["CTRL323R"], "sign_res": ["CTRL323R"], "wj_as_ref": ["CTRL323R"], "v3_off": ["CTRL323R"], "drop_e12_ctrl": ["CTRL323R"],
+    "keep_e12": [], "x_leak": [], "route_off1": [], "e12_move": [], "max_skip": [], "bar_loose": [], "mmx_l2": [], "loo_no_refit": [],
+}
 
 
 def finish(t0):
@@ -491,8 +510,11 @@ def check_plan(plan, allnames, routes, sizes, xpred, label):
     ids = {pl["id"]: pl for pl in plan}
     if "LO_delta.with" in ids and set(ids["LO_delta.with"]["fit"]) != set(ids["LO_delta.noe12"]["fit"]):
         bad.append("LO_delta with and without e12 differ")
+    for v in ("with", "noe12"):
+        if f"LO_X.{v}" in ids and (set(ids[f"X21.{v}"]["fit"]) != set(ids[f"LO_X.{v}"]["fit"]) or set(ids[f"X21.{v}"]["pred"]) != set(ids[f"LO_X.{v}"]["pred"])):
+            bad.append(f"X21 and LO_X differ ({v})")
     check(f"PLAN{label}", f"{len(plan)} fits: fit and predicted sets disjoint and covering, X21 predicts the X role, each LO predicts its route, e12 in exactly the 'with' fits that do not leave out its route, "
-          f"fit sizes as declared, LO_delta the same fit with and without e12", not bad and len(plan) == 2 * (2 + len(routes)), f"{bad[:3]}" if bad else f"{len(plan)} fits")
+          f"fit sizes as declared, LO_delta the same fit with and without e12, X21 the same fit as LO_X", not bad and len(plan) == 2 * (2 + len(routes)), f"{bad[:3]}" if bad else f"{len(plan)} fits")
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -609,18 +631,34 @@ def analyze_cmd(controls_only=False):
         if pl["var"] == "with" and pl["pred"]:
             sc = tabs["REF"][pl["id"]]
             print(f"    {pl['id']:14s} " + ", ".join(f"{n} {sc['lev'][n]:.2f}" for n in sc["pred"]))
+    print(f"\n== ALL fit, in-sample: the largest |M - predicted| by route, and the leave-one-out maximum (with e12 / without e12; the route's members that are in the fit set)")
+    print("    reading   variant | " + " | ".join(f"{rn:>8s}" for rn in routes) + " |      all |      LOO")
+    for k in READ4:
+        for var in ("with", "noe12"):
+            sc = tabs[k][f"ALL.{var}"]
+            cells = [amax([sc["ins"][sc["fit"].index(n)] for n in routes[rn] if n in sc["fit"]]) for rn in routes]
+            print(f"    {k:7s}   {var:6s}  | " + " | ".join(f"{c:8.2e}" for c in cells) + f" | {amax(sc['ins']):.2e} | {amax(sc['loo']):.2e}")
     # ---- the minimax: the smallest possible largest |M - predicted| over a set, at any coefficients
-    print(f"\n== minimax over the members of the ALL fits (the smallest largest |M - predicted| at any coefficients of P4's form; M_0 fixed); LP, and an exhaustive search on the 24 and the 23")
+    print(f"\n== minimax (the smallest largest |M - predicted| at any coefficients of P4's form; M_0 fixed) over the ALL fit set and over the X21 fit set, linear program and exhaustive search; "
+          f"X's residual at the X21 set's minimax coefficients")
     mmx = {}
     for k in READ4:
         for var in ("with", "noe12"):
-            names = plan[0 if var == "with" else 1]["fit"] if plan[0]["var"] == "with" else None
             names = tuple(tabs[k][f"ALL.{var}"]["fit"])
             co_m, t_m = minimax_of(R4[k], Mv, names)
             co_e, t_e = minimax_enum(R4[k], Mv, names)
-            mmx[(k, var)] = (co_m, t_m, t_e)
-            print(f"    {k:7s} {var:6s} n {len(names)}: minimax {t_m:.3e} (search {t_e:.3e}) at (a, b, c) = ({co_m[0]:+.5f}, {co_m[1]:+.5f}, {co_m[2]:+.5f}); least squares in-sample {amax(tabs[k][f'ALL.{var}']['ins']):.3e}")
-    check("MMX_REAL", "the minimax over each ALL fit set (8 sets) by linear programming equals the exhaustive search to 1e-9", all(abs(v[1] - v[2]) <= CRIT["bar_mmx"] for v in mmx.values()),
+            mmx[(k, var, "ALL")] = (co_m, t_m, t_e)
+            print(f"    {k:7s} {var:6s} ALL n {len(names)}: minimax {t_m:.3e} (search {t_e:.3e}) at (a, b, c) = ({co_m[0]:+.5f}, {co_m[1]:+.5f}, {co_m[2]:+.5f}); least squares in-sample {amax(tabs[k][f'ALL.{var}']['ins']):.3e}")
+            n21 = tuple(tabs[k][f"X21.{var}"]["fit"])
+            co_m, t_m = minimax_of(R4[k], Mv, n21)
+            co_e, t_e = minimax_enum(R4[k], Mv, n21)
+            mmx[(k, var, "X21")] = (co_m, t_m, t_e)
+            xp = tabs[k][f"X21.{var}"]["pred"]
+            gx, rx, vx = cols(R4[k], xp)
+            xres = np.array([Mv[n] for n in xp]) - predict(co_m, gx, rx, vx)
+            print(f"    {k:7s} {var:6s} X21 n {len(n21)}: minimax {t_m:.3e} (search {t_e:.3e}) at (a, b, c) = ({co_m[0]:+.5f}, {co_m[1]:+.5f}, {co_m[2]:+.5f}); {', '.join(xp)} at those coefficients: "
+                  + ", ".join(fmt(v) for v in xres) + f"; least squares over the set {amax(tabs[k][f'X21.{var}']['ins']):.3e}")
+    check("MMX_REAL", f"the minimax over each ALL and each X21 fit set ({len(mmx)} sets) by linear programming equals the exhaustive search to 1e-9", all(abs(v[1] - v[2]) <= CRIT["bar_mmx"] for v in mmx.values()),
           f"max difference {max(abs(v[1] - v[2]) for v in mmx.values()):.1e}")
     # ---- outcome checks
     print()
@@ -644,7 +682,7 @@ def analyze_cmd(controls_only=False):
         for var in ("with", "noe12"):
             cells = [amax(tabs[k][f"ALL.{var}"]["ins"]), amax(tabs[k][f"X21.{var}"]["res"])] + [amax(tabs[k][f"LO_{rn}.{var}"]["res"]) for rn in routes]
             print(f"    {k:7s}   {var:6s}  | " + " | ".join(f"{c:9.2e}" for c in cells))
-    if full and PART == "record" and not mut("no_post"):
+    if full:
         try:
             post_hoc(P, B0, members, byname, Mv, plan, routes, tabs)
         except Exception as ex:
