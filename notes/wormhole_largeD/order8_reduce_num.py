@@ -20,12 +20,11 @@ digits, nd = o8.digits, o8.nd
 EGRID = (40, (1, 2), 18, 100)
 
 
-class Fields8:
-    """the hierarchy and the generators at the nodes of one PanelK, for one Omega list (length 8)"""
+class Nodes8:
+    """the generators lt, u, ui, th, C, D3, K2, K3, N2, N3 at the nodes of one PanelK (no hierarchy)"""
 
-    def __init__(self, B, Om, k=8, jn=None):
-        self.B, self.Om, self.k = B, list(Om), k
-        self.Y, self.L, self.G = B.hierarchy(self.Om, k)
+    def __init__(self, B, jn=None):
+        self.B = B
         self.P, self.N = B.P, B.N
         q = mp.ln2
         g = B.grid
@@ -48,18 +47,20 @@ class Fields8:
         flat = lambda a: [x for row in a for x in row]  # noqa: E731
         self.flat = flat
         self.gen = {"lt": flat(lt), "u": flat(self.u), "ui": flat(g(lambda p, i: 1 / self.u[p][i])), "th": flat(th), "C": flat(C), "D3": flat(D3),
-                    "K2": flat(K2), "K3": flat(K3), "N2": flat(N2), "N3": flat(N3)}
+                    "K2": flat(K2), "K3": flat(K3), "N2": flat(N2), "N3": flat(N3), "D4": None}
         self.Wf = flat(self.W)
         self.M = len(self.Wf)
         self.Jn2 = jn[0] if jn else None
         self.Jn3 = jn[1] if jn else None
         self.pw = {}
+        self.pvals = None
 
     def params(self):
-        q = mp.ln2
-        vals = {"q": q, "pi_": mp.pi, "z3": mp.zeta(3), "z5": mp.zeta(5), "z7": mp.zeta(7), "Jn2": self.Jn2, "Jn3": self.Jn3}
+        if self.pvals is not None:
+            return self.pvals
+        vals = {"q": mp.ln2, "pi_": mp.pi, "z3": mp.zeta(3), "z5": mp.zeta(5), "z7": mp.zeta(7), "Jn2": self.Jn2, "Jn3": self.Jn3}
         for i in range(8):
-            vals[f"w{i}"] = self.Om[i] if i < len(self.Om) else mp.mpf(0)
+            vals[f"w{i}"] = mp.mpf(0)
         return vals
 
     def power(self, name, e):
@@ -74,7 +75,16 @@ class Fields8:
                 self.pw[key] = [x * y for x, y in zip(a, self.gen[name])]
         return self.pw[key]
 
-    def values(self, expr, cache=None):
+    def monoval(self, ge, names):
+        arr = None
+        for nm_, e in zip(names, ge):
+            if e == 0:
+                continue
+            pa = self.power(nm_, e)
+            arr = pa if arr is None else [x * y for x, y in zip(arr, pa)]
+        return arr
+
+    def values(self, expr):
         """the node values of a polynomial in the generators (a sympy expression)"""
         T = ch8.to_dict(expr)
         pv = self.params()
@@ -85,26 +95,60 @@ class Fields8:
             cf = mp.mpf(0)
             for pe, c in pd.items():
                 t = mp.mpf(c.numerator) / c.denominator
-                for nm, e in zip(pnames, pe):
+                for nm_, e in zip(pnames, pe):
                     if e:
-                        t *= pv[nm] ** e
+                        t *= pv[nm_] ** e
                 cf += t
             if cf == 0:
                 continue
-            arr = None
-            for nm, e in zip(names, ge):
-                if e == 0:
-                    continue
-                pa = self.power(nm, e)
-                arr = pa if arr is None else [x * y for x, y in zip(arr, pa)]
-            if arr is None:
-                out = [o + cf for o in out]
-            else:
-                out = [o + cf * a for o, a in zip(out, arr)]
+            arr = self.monoval(ge, names)
+            out = [o + cf for o in out] if arr is None else [o + cf * a for o, a in zip(out, arr)]
+        return out
+
+    def pr_value(self, c):
+        """a parameter-ring element at the numeric parameters"""
+        import order8_reduce_fp as fpm
+        pv = self.params()
+        tot = mp.mpf(0)
+        for mon, cf in c.terms():
+            t = mp.mpf(int(cf.numerator)) / int(cf.denominator)
+            for nm_, e in zip(fpm.PNAMES, mon):
+                if e:
+                    t *= pv[nm_] ** e
+            tot += t
+        return tot
+
+    def valuesX(self, x):
+        """the node values of an X (order8_reduce_ibp) expression"""
+        import order8_reduce_fp as fpm
+        names = fpm.GN
+        out = [mp.mpf(0)] * self.M
+        for ge, c in x.d.items():
+            cf = self.pr_value(c)
+            if cf == 0:
+                continue
+            arr = self.monoval(ge, names)
+            out = [o + cf for o in out] if arr is None else [o + cf * a for o, a in zip(out, arr)]
         return out
 
     def integral(self, vals):
         return mp.fdot(self.Wf, vals)
+
+
+class Fields8(Nodes8):
+    """Nodes8 plus the hierarchy Y_0 .. Y_k, L_0 .. L_k, G_k for one Omega list (length 8)"""
+
+    def __init__(self, B, Om, k=8, jn=None):
+        super().__init__(B, jn)
+        self.Om, self.k = list(Om), k
+        self.Y, self.L, self.G = B.hierarchy(self.Om, k)
+        self.pvals = None
+
+    def params(self):
+        vals = super().params()
+        for i in range(8):
+            vals[f"w{i}"] = self.Om[i] if i < len(self.Om) else mp.mpf(0)
+        return vals
 
     def Lf(self, m):
         return self.flat(self.L[m])

@@ -247,6 +247,7 @@ def div_1pu2(x):
 
 
 # --- the closed forms of Y_0 .. Y_3, L_0 .. L_3 (#26, #208, #220: at Omega_0 = -4 ln 2 and the roots of Omega_1, Omega_2) -------------------------------------
+MUTATE = None
 S_ = sp.Symbol("S_")
 _L, _U, _TH, _C, _D3, _K2, _Q = (sp.Symbol(n) for n in ("lt", "u", "th", "C", "D3", "K2", "q"))
 _W = sp.symbols("w0:8")
@@ -259,13 +260,13 @@ def closed_forms_sympy():
     Lc2 = _K2 - _Q * _C + _Q**2 * _TH
     w = _W
     Y = [sp.Integer(1), 2 * ell, 4 * w[0] * ell - 6 * ell**2,
-         4 * w[1] * ell - 4 * ell**3 + 32 * ell**2 - 16 * w[0] * ell + 32 * _U * _C - 16 * _D3]
+         4 * w[1] * ell - 4 * ell**3 + 32 * ell**2 - 16 * w[0] * ell + 32 * _U * _C - (15 if MUTATE == "cf_Y3" else 16) * _D3]
     L = [sp.Integer(-1), -2 * w[0] + 4 * ell, -2 * w[1] - 4 * w[0] * ell + 16 * ell**2 + 16 * _U * _C]
     R = 1 / (1 - S_)
     l = -2 * ell
     h3 = o8.hk(3, list(w) + [0], l, R, Y, L)
     sc = _U * (1 - S_)
-    B = -32 * (ell + _Q) * _C + 16 * S_ * _C + 32 * Lc2 + 16 * sc * ell * (ell + 2 * _Q) - 4 * w[1] * _TH - 2 * w[1] * sc
+    B = -32 * (ell + _Q) * _C + 16 * S_ * _C + (31 if MUTATE == "cf_L3" else 32) * Lc2 + 16 * sc * ell * (ell + 2 * _Q) - 4 * w[1] * _TH - 2 * w[1] * sc
     L.append(sp.expand(-2 * h3 + 2 * _U * B))
     return Y, L
 
@@ -287,7 +288,7 @@ def omega_closed():
               + 1536 * q * z3 + 3072 * z3,
               r(256, 45) * q**6 + r(64, 9) * pi**2 * q**4 - r(2560, 3) * z3 * q**3 + r(176, 45) * pi**4 * q**2 - 3072 * z3 * q**2 + 640 * pi**2 * z3 * q
               + r(9728, 45) * pi**4 * q - 12288 * z3 * q + 41728 * z5 * q - r(38812, 315) * pi**6 + 3200 * z3**2 - r(256, 3) * pi**2 * z3 + 74240 * z5
-              + r(39424, 45) * pi**4 - 36864 * z3]
+              + r(39424, 45) * pi**4 - 36864 * z3 + (r(1, 1000) if MUTATE == "rd_Om5" else 0)]
         OMEGA_CLOSED = om
     return OMEGA_CLOSED
 
@@ -336,3 +337,71 @@ def assemble(chain, verbose=True, nroots=6):
     if verbose:
         print(f"    after the exact division by (1 + u^2)^{K}: {len(N)} terms ({time.time() - t0:.0f} s)", flush=True)
     return N
+
+
+# --- the integrations by parts that remove u and 1/u ------------------------------------------------------------------------
+class Red:
+    """I <- I - dF with const += B[F], B[F] = FP F(pi/2) - FP F(0); the log keeps (name, F)"""
+
+    def __init__(self, I):
+        self.I = I
+        self.steps = []
+
+    def apply(self, name, F):
+        self.I = self.I - deriv(F)
+        self.steps.append((name, F))
+
+    def ordered(self, pred, key):
+        """the monomials of I with pred(ge), ordered by key (descending)"""
+        return sorted((ge for ge in self.I.d if pred(ge)), key=key, reverse=True)
+
+    def remove_u(self):
+        iu, iui, ilt = IDX["u"], IDX["ui"], IDX["lt"]
+        n = 0
+        # u^e, e >= 2, from the top; within an e, the highest power of lt first
+        while True:
+            c = self.ordered(lambda ge: ge[iu] >= 2, lambda ge: (ge[iu], ge[ilt]))
+            if not c:
+                break
+            ge = c[0]
+            e, a = ge[iu], ge[ilt]
+            coef = self.I.d[ge]
+            Fm = list(ge)
+            Fm[iu] = e - 1
+            self.apply(f"u{e}_lt{a}", X({tuple(Fm): coef * fpm.rq(1, e - 1)}))
+            n += 1
+        # u^1: F = -lt^{a+1} M_r/(a+1)
+        while True:
+            c = self.ordered(lambda ge: ge[iu] == 1, lambda ge: ge[ilt])
+            if not c:
+                break
+            ge = c[0]
+            a = ge[ilt]
+            coef = self.I.d[ge]
+            Fm = list(ge)
+            Fm[iu] = 0
+            Fm[ilt] = a + 1
+            self.apply(f"u1_lt{a}", X({tuple(Fm): -coef * fpm.rq(1, a + 1)}))
+            n += 1
+        # ui^n, n >= 2: F = -ui^{n-1} lt^a M_r/(n-1)
+        while True:
+            c = self.ordered(lambda ge: ge[iui] >= 2, lambda ge: (ge[iui], ge[ilt]))
+            if not c:
+                break
+            ge = c[0]
+            e = ge[iui]
+            coef = self.I.d[ge]
+            Fm = list(ge)
+            Fm[iui] = e - 1
+            self.apply(f"ui{e}_lt{ge[ilt]}", X({tuple(Fm): -coef * fpm.rq(1, e - 1)}))
+            n += 1
+        return n
+
+    def bnd(self, F, kit):
+        """B[F] = FP_{pi/2} F - FP_0 F as a PR element"""
+        tot = PR.zero
+        for ge, c in F.d.items():
+            a, _ = kit.fp(ge, "pi2")
+            b, _ = kit.fp(ge, "zero")
+            tot = tot + c * (a - b)
+        return tot
