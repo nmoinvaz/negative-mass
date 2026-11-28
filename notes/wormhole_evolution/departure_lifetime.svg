@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="766" viewBox="0 0 760 766" font-family="system-ui, sans-serif">
+<style>@media (prefers-color-scheme: dark){[fill="#fcfcfb"]{fill:#201f1d}[stroke="#fcfcfb"]{stroke:#201f1d}[fill="#0b0b0b"]{fill:#e8e6e3}[stroke="#0b0b0b"]{stroke:#e8e6e3}[fill="#52514e"]{fill:#a8a49d}[stroke="#52514e"]{stroke:#a8a49d}[fill="#e7e6e2"]{fill:#343230}[stroke="#e7e6e2"]{stroke:#343230}[fill="#c98500"]{fill:#d69a2d}[stroke="#c98500"]{stroke:#d69a2d}[fill="#eb6834"]{fill:#dd5c26}[stroke="#eb6834"]{stroke:#dd5c26}[fill="#eda100"]{fill:#c08800}[stroke="#eda100"]{stroke:#c08800}[fill="#e87ba4"]{fill:#d1678f}[stroke="#e87ba4"]{stroke:#d1678f}[fill="#4a3aa7"]{fill:#7263cf}[stroke="#4a3aa7"]{stroke:#7263cf}[fill="#a6339a"]{fill:#c257b5}[stroke="#a6339a"]{stroke:#c257b5}[fill="#7a7668"]{fill:#948e82}[stroke="#7a7668"]{stroke:#948e82}}</style>
+<rect width="760" height="766" fill="#fcfcfb"/>
+<text x="16.0" y="28.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">Slope of the departure time against the throat's own e-fold</text>
+<text x="16.0" y="44.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">windows of two decades, e = 3-5 to 9-11, eps = 0.1, finest h; line: equality; square: eps r_th (the issue), circle: eps (#228)</text>
+<line x1="186.0" y1="74.0" x2="186.0" y2="304.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="186.0" y="319.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.6</text>
+<line x1="386.0" y1="74.0" x2="386.0" y2="304.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="386.0" y="319.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.8</text>
+<line x1="586.0" y1="74.0" x2="586.0" y2="304.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="586.0" y="319.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1</text>
+<line x1="86.0" y1="265.7" x2="686.0" y2="265.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="269.7" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.6</text>
+<line x1="86.0" y1="189.0" x2="686.0" y2="189.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="193.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.8</text>
+<line x1="86.0" y1="112.3" x2="686.0" y2="112.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="116.3" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1</text>
+<line x1="86.0" y1="304.0" x2="686.0" y2="304.0" stroke="#52514e" stroke-width="1"/>
+<line x1="86.0" y1="74.0" x2="86.0" y2="304.0" stroke="#52514e" stroke-width="1"/>
+<text x="386.0" y="338.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">r_th(tau_dep)/W (a)</text>
+<text x="48.9" y="189.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 48.9 189.0)">dtau_dep/dln(1/delta) (a)</text>
+<line x1="86.0" y1="304.0" x2="686.0" y2="74.0" stroke="#52514e" stroke-width="1.5"/>
+<g><rect x="435.3" y="164.8" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps r_th (REL), e 3-5: slope 0.8489, r_th/W 0.8513 (-0.3%)</title></g>
+<g><rect x="433.2" y="165.2" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps r_th (REL), e 4-6: slope 0.8477, r_th/W 0.8492 (-0.2%)</title></g>
+<g><rect x="432.6" y="165.3" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps r_th (REL), e 5-7: slope 0.8476, r_th/W 0.8486 (-0.1%)</title></g>
+<g><rect x="429.6" y="165.0" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps r_th (REL), e 6-8: slope 0.8483, r_th/W 0.8491 (-0.1%)</title></g>
+<g><rect x="434.2" y="164.5" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps r_th (REL), e 7-9: slope 0.8495, r_th/W 0.8502 (-0.1%)</title></g>
+<g><rect x="435.7" y="163.9" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps r_th (REL), e 8-10: slope 0.8512, r_th/W 0.8517 (-0.1%)</title></g>
+<g><rect x="437.5" y="163.1" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps r_th (REL), e 9-11: slope 0.8531, r_th/W 0.8535 (+0.0%)</title></g>
+<g><circle cx="433.8" cy="169.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps (ABS), e 3-5: slope 0.8503, r_th/W 0.8513 (-0.1%)</title></g>
+<g><circle cx="431.7" cy="170.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps (ABS), e 4-6: slope 0.8482, r_th/W 0.8492 (-0.1%)</title></g>
+<g><circle cx="431.1" cy="170.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps (ABS), e 5-7: slope 0.8476, r_th/W 0.8486 (-0.1%)</title></g>
+<g><circle cx="428.1" cy="170.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps (ABS), e 6-8: slope 0.8479, r_th/W 0.8491 (-0.1%)</title></g>
+<g><circle cx="432.7" cy="170.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps (ABS), e 7-9: slope 0.8490, r_th/W 0.8502 (-0.1%)</title></g>
+<g><circle cx="434.2" cy="169.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps (ABS), e 8-10: slope 0.8504, r_th/W 0.8517 (-0.1%)</title></g>
+<g><circle cx="436.0" cy="169.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps (ABS), e 9-11: slope 0.8523, r_th/W 0.8535 (-0.1%)</title></g>
+<g><rect x="207.4" y="249.2" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps r_th (REL), e 3-5: slope 0.6285, r_th/W 0.6269 (+0.3%)</title></g>
+<g><rect x="220.9" y="241.4" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps r_th (REL), e 4-6: slope 0.6490, r_th/W 0.6439 (+0.8%)</title></g>
+<g><rect x="244.6" y="233.0" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps r_th (REL), e 5-7: slope 0.6709, r_th/W 0.6641 (+1.0%)</title></g>
+<g><rect x="267.0" y="223.9" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps r_th (REL), e 6-8: slope 0.6946, r_th/W 0.6865 (+1.2%)</title></g>
+<g><rect x="290.8" y="214.3" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps r_th (REL), e 7-9: slope 0.7196, r_th/W 0.7103 (+1.3%)</title></g>
+<g><rect x="315.6" y="204.4" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps r_th (REL), e 8-10: slope 0.7455, r_th/W 0.7351 (+1.4%)</title></g>
+<g><rect x="341.0" y="194.5" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps r_th (REL), e 9-11: slope 0.7713, r_th/W 0.7605 (+1.4%)</title></g>
+<g><circle cx="205.4" cy="257.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps (ABS), e 3-5: slope 0.6215, r_th/W 0.6264 (-0.8%)</title></g>
+<g><circle cx="229.0" cy="250.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps (ABS), e 4-6: slope 0.6399, r_th/W 0.6430 (-0.5%)</title></g>
+<g><circle cx="248.8" cy="242.6" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps (ABS), e 5-7: slope 0.6603, r_th/W 0.6628 (-0.4%)</title></g>
+<g><circle cx="270.8" cy="233.9" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps (ABS), e 6-8: slope 0.6828, r_th/W 0.6848 (-0.3%)</title></g>
+<g><circle cx="294.1" cy="224.7" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps (ABS), e 7-9: slope 0.7068, r_th/W 0.7081 (-0.2%)</title></g>
+<g><circle cx="318.5" cy="215.1" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps (ABS), e 8-10: slope 0.7319, r_th/W 0.7325 (-0.1%)</title></g>
+<g><circle cx="343.6" cy="205.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps (ABS), e 9-11: slope 0.7573, r_th/W 0.7576 (+0.0%)</title></g>
+<g><rect x="184.5" y="253.6" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps r_th (REL), e 3-5: slope 0.6172, r_th/W 0.5970 (+3.4%)</title></g>
+<g><rect x="241.1" y="224.4" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps r_th (REL), e 4-6: slope 0.6934, r_th/W 0.6606 (+5.0%)</title></g>
+<g><rect x="308.8" y="195.6" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps r_th (REL), e 5-7: slope 0.7684, r_th/W 0.7283 (+5.5%)</title></g>
+<g><rect x="384.0" y="167.7" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps r_th (REL), e 6-8: slope 0.8412, r_th/W 0.7965 (+5.6%)</title></g>
+<g><rect x="444.3" y="140.9" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps r_th (REL), e 7-9: slope 0.9110, r_th/W 0.8638 (+5.5%)</title></g>
+<g><rect x="510.5" y="114.9" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps r_th (REL), e 8-10: slope 0.9788, r_th/W 0.9300 (+5.3%)</title></g>
+<g><rect x="577.4" y="86.8" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps r_th (REL), e 9-11: slope 1.0522, r_th/W 0.9969 (+5.5%)</title></g>
+<g><circle cx="176.6" cy="271.8" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps (ABS), e 3-5: slope 0.5840, r_th/W 0.5906 (-1.1%)</title></g>
+<g><circle cx="240.2" cy="245.2" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps (ABS), e 4-6: slope 0.6534, r_th/W 0.6507 (+0.4%)</title></g>
+<g><circle cx="301.3" cy="218.0" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps (ABS), e 5-7: slope 0.7243, r_th/W 0.7153 (+1.3%)</title></g>
+<g><circle cx="367.0" cy="191.0" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps (ABS), e 6-8: slope 0.7948, r_th/W 0.7810 (+1.8%)</title></g>
+<g><circle cx="432.3" cy="164.8" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps (ABS), e 7-9: slope 0.8633, r_th/W 0.8463 (+2.0%)</title></g>
+<g><circle cx="496.6" cy="139.3" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps (ABS), e 8-10: slope 0.9297, r_th/W 0.9106 (+2.1%)</title></g>
+<g><circle cx="560.7" cy="113.6" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps (ABS), e 9-11: slope 0.9966, r_th/W 0.9747 (+2.2%)</title></g>
+<text x="686.0" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">D = 6</text>
+<circle cx="644.1" cy="60" r="4.5" fill="#1baf7a"/>
+<text x="628.1" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">D = 5</text>
+<circle cx="586.2" cy="60" r="4.5" fill="#eb6834"/>
+<text x="570.2" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">D = 4</text>
+<circle cx="528.3" cy="60" r="4.5" fill="#2a78d6"/>
+<circle cx="382.5" cy="173.2" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="372.9" y1="170.5" x2="262.5" y2="139.2" stroke="#0b0b0b" stroke-width="1"/>
+<text x="258.5" y="143.2" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="bold">D = 6, eps r_th: +5.6%</text>
+<text x="16.0" y="382.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">Deviation of that slope from r_th/W</text>
+<text x="16.0" y="398.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">bars: +-2 %; D = 6, e = 9-11: uncertain by 0.8 % (the new pair's mean radius, B2 against B); square eps r_th, circle eps</text>
+<line x1="214.6" y1="428.0" x2="214.6" y2="658.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="214.6" y="673.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">4</text>
+<line x1="386.0" y1="428.0" x2="386.0" y2="658.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="386.0" y="673.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">6</text>
+<line x1="557.4" y1="428.0" x2="557.4" y2="658.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="557.4" y="673.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">8</text>
+<line x1="86.0" y1="635.0" x2="686.0" y2="635.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="639.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">-2</text>
+<line x1="86.0" y1="589.0" x2="686.0" y2="589.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="593.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0</text>
+<line x1="86.0" y1="543.0" x2="686.0" y2="543.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="547.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2</text>
+<line x1="86.0" y1="497.0" x2="686.0" y2="497.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="501.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">4</text>
+<line x1="86.0" y1="451.0" x2="686.0" y2="451.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="455.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">6</text>
+<line x1="86.0" y1="658.0" x2="686.0" y2="658.0" stroke="#52514e" stroke-width="1"/>
+<line x1="86.0" y1="428.0" x2="86.0" y2="658.0" stroke="#52514e" stroke-width="1"/>
+<text x="386.0" y="692.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">window start e = log10(1/delta) (windows [e, e + 2])</text>
+<text x="55.2" y="543.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 55.2 543.0)">slope / (r_th/W) - 1 (%)</text>
+<line x1="86.0" y1="635.0" x2="686.0" y2="635.0" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="86.0" y1="543.0" x2="686.0" y2="543.0" stroke="#0b0b0b" stroke-width="1"/>
+<g><rect x="123.4" y="590.0" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps r_th (REL), e 3-5: -0.3%</title></g>
+<g><rect x="212.6" y="587.5" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps r_th (REL), e 4-6: -0.2%</title></g>
+<g><rect x="298.3" y="586.4" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps r_th (REL), e 5-7: -0.1%</title></g>
+<g><rect x="384.0" y="585.7" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps r_th (REL), e 6-8: -0.1%</title></g>
+<g><rect x="466.2" y="585.2" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps r_th (REL), e 7-9: -0.1%</title></g>
+<g><rect x="551.9" y="584.8" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps r_th (REL), e 8-10: -0.1%</title></g>
+<g><rect x="637.6" y="584.5" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps r_th (REL), e 9-11: +0.0%</title></g>
+<g><circle cx="128.9" cy="591.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps (ABS), e 3-5: -0.1%</title></g>
+<g><circle cx="211.1" cy="591.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps (ABS), e 4-6: -0.1%</title></g>
+<g><circle cx="296.8" cy="591.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps (ABS), e 5-7: -0.1%</title></g>
+<g><circle cx="382.5" cy="592.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps (ABS), e 6-8: -0.1%</title></g>
+<g><circle cx="464.7" cy="592.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps (ABS), e 7-9: -0.1%</title></g>
+<g><circle cx="550.4" cy="592.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps (ABS), e 8-10: -0.1%</title></g>
+<g><circle cx="636.1" cy="592.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>D = 4, deviation eps (ABS), e 9-11: -0.1%</title></g>
+<g><rect x="123.4" y="577.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps r_th (REL), e 3-5: +0.3%</title></g>
+<g><rect x="209.1" y="565.1" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps r_th (REL), e 4-6: +0.8%</title></g>
+<g><rect x="294.8" y="560.1" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps r_th (REL), e 5-7: +1.0%</title></g>
+<g><rect x="380.5" y="556.3" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps r_th (REL), e 6-8: +1.2%</title></g>
+<g><rect x="466.2" y="553.2" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps r_th (REL), e 7-9: +1.3%</title></g>
+<g><rect x="551.9" y="551.1" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps r_th (REL), e 8-10: +1.4%</title></g>
+<g><rect x="637.6" y="550.9" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps r_th (REL), e 9-11: +1.4%</title></g>
+<g><circle cx="128.9" cy="606.9" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps (ABS), e 3-5: -0.8%</title></g>
+<g><circle cx="214.6" cy="599.9" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps (ABS), e 4-6: -0.5%</title></g>
+<g><circle cx="300.3" cy="597.9" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps (ABS), e 5-7: -0.4%</title></g>
+<g><circle cx="386.0" cy="595.6" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps (ABS), e 6-8: -0.3%</title></g>
+<g><circle cx="478.7" cy="593.2" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps (ABS), e 7-9: -0.2%</title></g>
+<g><circle cx="564.4" cy="591.1" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps (ABS), e 8-10: -0.1%</title></g>
+<g><circle cx="650.1" cy="589.7" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>D = 5, deviation eps (ABS), e 9-11: +0.0%</title></g>
+<g><rect x="123.4" y="506.0" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps r_th (REL), e 3-5: +3.4%</title></g>
+<g><rect x="209.1" y="469.3" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps r_th (REL), e 4-6: +5.0%</title></g>
+<g><rect x="294.8" y="456.9" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps r_th (REL), e 5-7: +5.5%</title></g>
+<g><rect x="380.5" y="454.5" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps r_th (REL), e 6-8: +5.6%</title></g>
+<g><rect x="466.2" y="457.9" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps r_th (REL), e 7-9: +5.5%</title></g>
+<g><rect x="551.9" y="462.7" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps r_th (REL), e 8-10: +5.3%</title></g>
+<g><rect x="637.6" y="456.1" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps r_th (REL), e 9-11: +5.5%</title></g>
+<g><circle cx="128.9" cy="614.7" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps (ABS), e 3-5: -1.1%</title></g>
+<g><circle cx="214.6" cy="579.5" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps (ABS), e 4-6: +0.4%</title></g>
+<g><circle cx="300.3" cy="560.2" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps (ABS), e 5-7: +1.3%</title></g>
+<g><circle cx="386.0" cy="548.5" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps (ABS), e 6-8: +1.8%</title></g>
+<g><circle cx="471.7" cy="542.9" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps (ABS), e 7-9: +2.0%</title></g>
+<g><circle cx="557.4" cy="540.8" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps (ABS), e 8-10: +2.1%</title></g>
+<g><circle cx="643.1" cy="537.4" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>D = 6, deviation eps (ABS), e 9-11: +2.2%</title></g>
+<text x="686.0" y="418.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">D = 6</text>
+<circle cx="644.1" cy="414" r="4.5" fill="#1baf7a"/>
+<text x="628.1" y="418.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">D = 5</text>
+<circle cx="586.2" cy="414" r="4.5" fill="#eb6834"/>
+<text x="570.2" y="418.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">D = 4</text>
+<circle cx="528.3" cy="414" r="4.5" fill="#2a78d6"/>
+<circle cx="643.1" cy="537.4" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="634.5" y1="532.4" x2="563.1" y2="491.4" stroke="#0b0b0b" stroke-width="1"/>
+<text x="559.1" y="495.4" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="bold">D = 6, eps: +2.2%</text>
+<circle cx="386.0" cy="460.0" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="396.0" y1="459.0" x2="446.0" y2="454.0" stroke="#0b0b0b" stroke-width="1"/>
+<text x="450.0" y="458.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="bold">D = 6, eps r_th: +5.6%</text>
+<text x="16.0" y="754.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">runs on dh610-fedora (Fedora, 20 threads, shared)</text>
+<text x="16.0" y="740.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">departure_lifetime_graph.py at negative-mass 65e6700  ·  pairs: negative-mass-raw I324-dh610 (79cfa8b1), I225-dh610, I228-dh610, I255-dh610</text>
+<text x="16.0" y="724.0" font-size="10" fill="#c98500" text-anchor="start" font-weight="normal">⚠</text>
+<text x="30.0" y="724.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">D = 6: REL fails the 2 % bar in every window; ABS in the last three; see departure_lifetime.md</text>
+<a href="https://github.com/nmoinvaz/negative-mass"><text x="744" y="754" font-size="10" fill="#52514e" text-anchor="end" text-decoration="underline">github.com/nmoinvaz/negative-mass</text></a>
+</svg>
