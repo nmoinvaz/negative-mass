@@ -338,7 +338,7 @@ CONTROLS = {
     "few-primes": (["stabilize", "cert_verify"], "the reconstruction uses a third of the primes"),
     "support-mix": (["support_agree"], "one run in the group has a changed support (one cofactor gets an extra term)"),
     "ref-corrupt": (["plant_ref"], "the char 0 reference cofactor has 1 added to its last coefficient"),
-    "std-wrongcase": (["modp_std"], "the mod-p std evidence is read from K22's file instead of the case's own"),
+    "std-wrongcase": (["modp_std"], "the mod-p std evidence is read from another case's file (K22's, or R2's for K22)"),
     "known-corrupt": (["plant_known"], "the hand-written certificate has 1 added to the last coefficient"),
 }
 
@@ -372,7 +372,7 @@ def modp_std(case, mut=None):
     """Evidence modulo the first prime, from the stored `std` run: R2 and R3 (with 1 - s u1) are the unit ideal there;
     K22 is not (its variety contains L, #157). Modular evidence only, never a certificate."""
     p = prime_list(1)[0]
-    use = "K22" if mut == "std-wrongcase" else case
+    use = case if mut != "std-wrongcase" else ("R2" if case == "K22" else "K22")
     try:
         out = open(os.path.join(RAW, "lifts", f"{use}_p{p}_std.out")).read()
     except OSError:
@@ -392,6 +392,7 @@ def pipeline(case, mut=None, write=True):
     n_before = len(RESULTS)
     gens0 = regen(case)
     n = len(gens0)
+    assert n == NGENS[case], (case, n)
     gens = gens0
     if mut == "gen-corrupt":
         gens = [(gens0[0][0], gens0[0][1] + 1)] + gens0[1:]
@@ -533,7 +534,7 @@ def status():
         base = os.path.join(d, f[:-5])
         if not (os.path.exists(base + ".rc") or os.path.exists(base + ".time")):
             continue  # an input that was never started
-        rc = open(base + ".rc").read().strip() if os.path.exists(base + ".rc") else "running/none"
+        rc = open(base + ".rc").read().strip() if os.path.exists(base + ".rc") else "none"  # none: killed (OOM) or running
         wall = peak = None
         try:
             tm = open(base + ".time").read()
@@ -552,6 +553,9 @@ def status():
         print(f"{f[:-5]:34s} rc {rc:12s} wall {str(wall):10s} peak {str(peak):>6s} MB  {head}")
 
 
+NGENS = {"PLANT": 4, "PLANT2": 5, "R2": 11, "R3": 34, "K22": 6}  # the generator counts (README), asserted in `pipeline`
+
+
 def run_controls(cases):
     """Every control on the given cases, in subprocesses. FIRED: its declared targets fail and the exit status is 1."""
     ok_all = True
@@ -561,7 +565,7 @@ def run_controls(cases):
             if name == "std-wrongcase" and not wall:
                 continue
             if wall and name != "std-wrongcase" and not any(
-                    load_run(case, q, len(regen(case))) for q in prime_list(600)):
+                    load_run(case, q, NGENS[case]) for q in prime_list(600)):
                 continue  # no certificate to corrupt: the controls of the certificate steps ran on the planted cases
             if name == "ref-corrupt" and case != "PLANT2":
                 continue
