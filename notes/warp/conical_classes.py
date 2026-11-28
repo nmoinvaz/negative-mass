@@ -298,6 +298,20 @@ def c_planted_selfsim():
 # ---------------------------------------------------------------------------------------------------------------
 # R1 class 1: F ~ +-(3/2) T^(-1/2)
 # ---------------------------------------------------------------------------------------------------------------
+def info_sides():
+    """information only: where the two sides of the separatrix at F0 = 0.25 go (P0 at I = F^3/P of 15 and of 1.5)"""
+    F0, out = 0.25, []
+    for name, P0 in (("small P0 = F0^3/15", F0**3 / 15), ("large P0 = F0^3/1.5", F0**3 / 1.5)):
+        sol = walk_t(lambda t, y: [y[1], branch_Q(y[0], y[1], +1.0)], [F0, P0], -1e8, events=[ev(lambda t, y: fold_branch(y[0], y[1]), -1)], dense=False, atol=1e-50)
+        F, P, T = sol.y[0, -1], sol.y[1, -1], -sol.t[-1]
+        if len(sol.t_events[0]):
+            out.append(f"{name}: fold D = 0 at T = {-sol.t_events[0][0]:.4g} (F = {F:.3g}, P = {P:.3g})")
+        else:
+            kap = 2 * F / (1 - F * F)
+            out.append(f"{name}: reaches T = {T:.0e} with F = {F:.6f}, P T^2 kappa/4 = {P * T * T * kap / 4:.4f} (#185's class F - f ~ c/T)")
+    print("[INFO] sides of the saddle orbit at F0 = 0.25 (not a check): " + "; ".join(out), flush=True)
+
+
 def c_alg():
     c_bal = 1.0 if MUT == "alg-coef" else 1.5
     gam = 1.0 / 3.0 if MUT == "alg-exp" else 0.5
@@ -350,6 +364,8 @@ def c_alg():
     ok = ok and len(sols) == 4 and mir < 1e-9
     check("alg_class", ok, f"balance F = +-{c_bal:g} T^(-{gam:.4g}), P = c g T^(-g-1), Q = c g (g+1) T^(-g-2); shot at t0 = -13.8, F0 in (0.5, 0.25, 0.1, -0.25), read at T = 1e5 "
           f"(criterion: each of the three ratios within 1 %; 1e3 to 1e7 information): " + " || ".join(out) + f"; mirror |F(0.25) + F(-0.25)|/|F| = {mir:.1e}")
+    if MUT is None:
+        info_sides()
 
 
 # ---------------------------------------------------------------------------------------------------------------
