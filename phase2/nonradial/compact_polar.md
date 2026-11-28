@@ -1,0 +1,236 @@
+# #6: polar scans and κ_eff on compact phantom stars
+
+Status: **numerical evidence**. At three compact phantom stars (max |2m/r| = 0.11, 0.24, 0.38) the real-γ polar scans at
+l = 2, 3 have no sign change of D(γ) on 100 log-spaced points in [10⁻³, 300], which reaches 29 to 975 times the
+point-mass rate. `verify_polar.py`'s residual check passes on all three stars at the script's own radii, and fails at
+the wall for a reason that is the check's, not J's. Every D is scipy's `PolarProblem`; the crate cannot build these
+stars.
+Every number is in `compact_polar_output.txt` (made by `python compact_polar.py report` from the raw folder
+`negative-mass-raw/I6-mac`, README first with the criteria, the planted cases and the mutations, declared before the
+runs of record).
+No sentence here claims novelty.
+
+## Answer
+
+| issue criterion | result |
+|---|---|
+| `verify_polar.py`'s residual check passes on a compact background | **pass on 3 of 3** (T10 star, radii 0.3 to 6): worst 3.25e-7, 3.12e-7, 3.01e-7 against the weak-field bar 7e-7. It **fails at the wall** (6.2e-6, 7.5e-5, 1.2e-4 on T10; 4.3e-3 on #10's own star) |
+| scans at each star reach above the point-mass rates at l = 2, 3 | **yes**: 143, 479, 975 times (l = 2) and 29, 96, 195 times (l = 3), 0 sign changes at all six |
+| a weak-field star through the same driver reproduces the existing result | **yes**: 100 + 91 stored scan points to 9.4e-9, κ_eff table to 8.7e-9, `mini_bs.py` σ = 0.119519 − 5.35×10⁻⁵ i, `verify_polar` lines |
+| sign of κ_eff − κ_c per star, or a growing mode | **tabulated**: positive at all 31 γ in 5 of 6 (star, l) cases; **negative for γ ≤ 4.4×10⁻³ at α₀ = 1.30, l = 2** (9 of 31), through a pole of q_int at γ = 6.43×10⁻³. No growing mode: κ_eff − κ_ext > 0 at all 31 γ in all six cases |
+
+1. **No growing polar mode at l = 2, 3 for compact phantom stars up to |2m/r| = 0.38** (*numerical evidence*, real γ
+   only, the grid caveat of RESULTS.md §7 applies: a pair of roots closer than the 14 % step is excluded only by the
+   smoothness of ln|D|, whose largest step is 0.38).
+2. **The weak-field statement "κ_eff > κ_c at every γ" does not extend to the most compact star at l = 2.** There
+   q_int(γ → 0) < g, so κ_eff − κ_c = s²/(q_int − g) is negative at small γ. This is not an instability: the mode
+   condition is κ_eff = κ_ext (D = 0), and κ_eff − κ_ext ≥ 4.5×10⁻⁷ at every γ, with D < 0 throughout. The large-R
+   threshold −(l+1)/R is also off from κ_c by 5 to 27 % here (R = r_m/|M| = 8 to 35).
+3. **The crate does not cover these backgrounds.** There is no crate-against-scipy cross-check on a compact star.
+
+## What was run
+
+Stars: the phantom family in the central lapse, `phantom_follow.py` on #10's steps (R = r_s + 30/k). "T8" is #10's star
+(BVP tolerance 1e-8), "T10" the same star re-solved at 1e-10 (4148 to 4993 mesh nodes, rms 1e-10), the background of
+every scan.
+T8 equals #10's printed ω, N, M, max |2m/r| at α₀ = 1.10 and 1.30, and ω at 1.20.
+
+| α₀ | ω | N | M | max \|2m/r\| | R | r_s | r_half | r_m (φ₀ = 10⁻⁹) | γ_PM, l = 2 | γ_PM, l = 3 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1.10 | 0.431253 | 2.0373 | −0.9504 | 0.110 | 60.0 | 22.5 | 15.6 | 33.30 | 2.104 | 10.52 |
+| 1.20 | 0.422999 | 7.3267 | −3.1925 | 0.240 | 64.3 | 32.1 | 24.8 | 43.30 | 0.6265 | 3.132 |
+| 1.30 | 0.432827 | 15.0674 | −6.5015 | 0.381 | 72.4 | 39.9 | 32.2 | 51.69 | 0.3076 | 1.538 |
+| control | 0.7603 | 0.015744 | −0.014580 | 6.8×10⁻³ | 60 | 10.2 | | 24.11 | 137.2 | 685.9 |
+
+γ_PM(l) = (l−1) l (l+1) (l+2) / 12 / |M|. Not run: α₀ = 1.15 and 1.25 (snapshots kept), α₀ > 1.30.
+
+## `verify_polar.py` (criterion 1)
+
+`verify_polar.check` as it stands (FD step h = 1e-4), s ∈ {0.05, 0.7, 5}, l = 2, 3, seed 0 in the script's order. Bar:
+every residual ≤ 7×10⁻⁷ (RESULTS.md §1), y″ control ≥ 10⁻⁵ on tt, rr, ang_tr, KGR, KGI.
+"IVP" is background.py's equations integrated by DOP853 (rtol 10⁻¹³) from T10's central data: a solution of the same
+equations, not the star (it differs from T10 by 8 % in the lapse at the wall), so it cannot carry a scan.
+
+| α₀ | set | T8 | T10 | IVP |
+|---|---|---|---|---|
+| 1.10 | A: r = 0.3, 1.5, 3, 6 | 3.24e-7 pass | **3.25e-7 pass** | 5.81e-7 pass |
+| 1.10 | B: wall (7.8 to 22.5) | 2.33e-4 fail | 6.16e-6 fail | 2.11e-5 fail |
+| 1.20 | A | 3.60e-7 pass | **3.12e-7 pass** | 4.48e-7 pass |
+| 1.20 | B (12.4 to 32.1) | 5.40e-4 fail | 7.55e-5 fail | 5.30e-5 fail |
+| 1.30 | A | **1.02e-6 fail** | **3.01e-7 pass** | 6.44e-7 pass |
+| 1.30 | B (16.1 to 39.9) | 4.31e-3 fail | 1.23e-4 fail | 1.39e-4 fail |
+
+- The scans use T10. #10's T8 star fails set A at α₀ = 1.30 (1.0e-6) and the wall at all three; the cause is the cubic
+  Hermite interpolant of `solve_bvp` on a mesh of 10⁻² at the wall.
+- The wall residual on T10 and on the IVP background is limited by the check's fixed h = 1e-4. (tt) at r_half, s = 0.05,
+  l = 2, against h (`fd_sweep`, equal to `check` at h = 1e-4 to 0.0):
+
+| α₀ | star | h = 1e-3 | 3e-4 | 1e-4 | 3e-5 | 1e-5 |
+|---|---|---|---|---|---|---|
+| 1.10 | T10 | 6.5e-5 | 5.8e-6 | 8.1e-6 | 4.8e-5 | 4.8e-4 |
+| 1.10 | IVP | 5.5e-5 | 5.1e-6 | 3.8e-7 | 1.2e-5 | 5.8e-4 |
+| 1.20 | T10 | 2.2e-4 | 8.9e-6 | 1.8e-5 | 3.7e-5 | 2.2e-5 |
+| 1.20 | IVP | 1.2e-5 | 7.3e-7 | 3.3e-6 | 1.4e-4 | 8.4e-4 |
+| 1.30 | T10 | 7.4e-4 | 2.8e-6 | 1.1e-4 | 1.1e-3 | 1.4e-2 |
+| 1.30 | IVP | 1.5e-5 | 9.4e-7 | 1.3e-5 | 1.8e-5 | 2.4e-3 |
+
+  The minimum over h is 3.8e-7 to 9.4e-7 on the IVP background (bar 7e-7), 2.8e-6 to 8.9e-6 on T10. The V shape in h is
+  the signature of truncation plus rounding of the FD J′, and the check passes at the script's radii: the wall failure
+  is the check's resolution, not an error in J.
+  `verify_polar_exact.py` (#8) checks the same equations in exact arithmetic for any background that solves the
+  background equations, and is independent of the star.
+- D(T8)/D(T10) − 1 at γ = 1, 10, 100 (l = 2): 1.5e-10 to 5.0e-9 at all three stars, same sign. The difference between
+  the two backgrounds is 10⁻⁹, far below the 10⁻⁴ variant spread, so which background the scans use does not matter for
+  D.
+- Weak-field control, same code: worst 5.17e-7 (stored 6.3e-7 for tt; rounding-limited, platform-dependent), controls
+  equal the stored lines to the printed digits, rth, ang_tr, KGR equal them to 5 %.
+
+## Scans (criterion 2)
+
+100 log-spaced γ ∈ [10⁻³, 300], rtol 10⁻¹⁰, φ_cut 10⁻⁹ (`scan_growing.py`'s settings), T10, two workers per scan, wall
+times at load 5 to 24.
+
+| α₀ | l | \|M\| | γ_PM | reach (× PM) | sign changes | D at 10⁻³ | D at 300 | max \|Δ ln\|D\|\| | wall |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.10 | 2 | 0.9504 | 2.104 | 143 | 0 | −7.10e-2 | −6.04e-10 | 0.38 | 23 min |
+| 1.10 | 3 | | 10.52 | 29 | 0 | −1.00e-1 | −1.55e-9 | 0.38 | 17 min |
+| 1.20 | 2 | 3.1925 | 0.6265 | 479 | 0 | −5.48e-2 | −4.24e-10 | 0.38 | 26 min |
+| 1.20 | 3 | | 3.132 | 96 | 0 | −8.01e-2 | −1.14e-9 | 0.38 | 21 min |
+| 1.30 | 2 | 6.5015 | 0.3076 | 975 | 0 | −4.25e-2 | −3.53e-10 | 0.38 | 34 min |
+| 1.30 | 3 | | 1.538 | 195 | 0 | −6.86e-2 | −1.00e-9 | 0.38 | 24 min |
+
+Control (weak field, stored grids): l = 2 100 points, max |D/D_stored − 1| = 9.4e-9; l = 3 the 91 points with γ ≤ 300,
+1.2e-9; D < 0 at all.
+
+**Convergence** (`convergence.py`'s variants: base, rtol 10⁻¹², φ_cut 10⁻¹² (r_m = 40.9, 51.1, 59.8 against 33.3, 43.3,
+51.7), R × 1.25, r₀ = 3×10⁻³) at γ ∈ {10⁻³, 0.03, 0.3, 1, 3, 10, 40, 137}: D < 0 in all five variants at all 8 γ for all
+six cases; the spread over the four variants at the same r_m is 1.3×10⁻⁴ to 2.0×10⁻⁴ (weak field: ≤ 2.6×10⁻⁴; bar 10⁻³).
+
+## κ_eff (criterion 4)
+
+31 γ ∈ [10⁻⁴, 150], T10, units |M| = 1, `kappa_eff.py`'s formulas. κ_eff − κ_c = s²/(q_int − g) holds to 3.2e-9 or
+better, and κ_c(R) = −g(R) to 4e-16.
+
+| α₀ | l | R = r_m/\|M\| | κ_c(R) | −(l+1)/R | n(κ_eff − κ_c > 0) | κ_eff − κ_c at 10⁻⁴ | min(κ_eff − κ_ext) |
+|---|---|---|---|---|---|---|
+| 1.10 | 2 | 35.03 | −9.198e-2 | −8.563e-2 | 31 of 31 | +2.89e-6 | +2.95e-6 |
+| 1.10 | 3 | 35.03 | −1.197e-1 | −1.142e-1 | 31 of 31 | +5.86e-5 | +5.87e-5 |
+| 1.20 | 2 | 13.56 | −2.665e-1 | −2.212e-1 | 31 of 31 | +7.61e-7 | +9.95e-7 |
+| 1.20 | 3 | 13.56 | −3.323e-1 | −2.949e-1 | 31 of 31 | +1.62e-5 | +1.64e-5 |
+| 1.30 | 2 | 7.950 | −5.204e-1 | −3.774e-1 | **22 of 31** | **−5.83e-8** | +4.47e-7 |
+| 1.30 | 3 | 7.950 | −6.137e-1 | −5.032e-1 | 31 of 31 | +7.73e-6 | +8.13e-6 |
+
+- α₀ = 1.30, l = 2: κ_eff − κ_c < 0 at the nine γ from 10⁻⁴ to 4.4×10⁻³, > 0 from 7.1×10⁻³. q_int has a pole at γ =
+  6.430×10⁻³ (`qpole`, post hoc, not a declared criterion): 1/q_int crosses 0 smoothly while 1/q_ext = −3.1, and D =
+  −4.17×10⁻² there. The sign change is the pole's, not a zero of q_int − q_ext.
+- The mode condition D = 0 ⟺ q_int = q_ext ⟺ κ_eff = κ_ext. κ_eff − κ_ext > 0 at all 31 γ in all six cases, and the scan
+  agrees (no sign change).
+- Weak-field control: the l = 2 table equals `kappa_eff_l2_w0.7603.csv` (q_int, q_ext, κ_eff, κ_ext) to 8.7e-9.
+
+## Planted truth, controls and mutations
+
+Run alone, each fires its check (effects computed in development runs before they were declared; README table):
+
+| | check | result |
+|---|---|---|
+| P1 | a planted root at γ = 6.5319×10⁻³ through the scan's analysis (α₀ = 1.30, l = 2) | found, 3.5e-14 relative, root-like |
+| P2 | a planted pair at 0.99 and 1.01 times a level-1 midpoint | level 0 sees 0, level 1 sees 2, in the intervals that hold them |
+| `mini_bs.py` | published QNM through the same `PolarProblem` | σ = 0.119519 − 5.35×10⁻⁵ i (paper 0.1195 − 5×10⁻⁵ i) |
+| `verify --mutate=eps` | ε flipped in J | worst residual 2.0 (bar 7e-7) |
+| `verify --mutate=omega` | ω × 1.001 in J | 2.4e-2 |
+| `scan --mutate=jump` | one D × 10³ | max \|Δ ln\|D\|\| 7.03 (bar 1.0) |
+| `scan --mutate=gmax` | scan stops at 0.5 × PM | reach 0.50 (bar 1.25) |
+| `kappa --mutate=qext_sign` | q_ext on its growing branch | κ_eff − κ_ext ≤ 0 at 16 of 31 γ |
+| `planted --mutate=coarse` | level 1 not evaluated | finest level sees 0 (needs 2) |
+| `report --mutate=stale` | every stored reference × 1.01 | 8 of 8 control lines fail |
+
+The planted cases test the scan's detection and refinement, not the solver's response to a physical mode; that is
+`mini_bs.py`.
+
+## Defects and discrepancies found
+
+- **The crate cannot build these stars.** `taylor_polar star` panics "no bracket of the central amplitude" at α₀ = 1.10
+  to 1.30. `star.rs`'s `bracket_pc` scans φ_c ∈ [0.008, 0.03] in steps of 10⁻⁴; the overshoot window of a thin-wall star
+  is about 10⁻⁵ wide (at α₀ = 1.30 the star is at φ_c = 0.018806, and the shot is class "+" at 0.01880 and at 0.01885).
+  The coordinator is filing it. Not changed.
+- **#10's BVP stars fail the residual check at the wall** (4.3e-3 in tt, rr at α₀ = 1.30, l = 2) and at the script's own
+  radii at α₀ = 1.30 (1.0e-6 against 7e-7). The tolerance-1e-10 star passes the latter. Nothing in #10's results depends
+  on the check.
+- The stored `verify_polar_output.txt` has tt = 6.3e-7 and rr = 5.2e-7 at the weak-field l = 2; this Mac gives 5.2e-7
+  and 3.8e-7 (controls, rth, ang_tr, KGR equal to the printed digits). These residuals are limited by rounding of the FD
+  J′ and vary by 20 % between platforms; the bar 7e-7 sits within that noise.
+- RESULTS.md §6 item 4 and Paper II's Discussion say the star supplies κ_eff > κ_c. That holds for the weak-field star
+  and for five of the six compact cases, not at α₀ = 1.30, l = 2 (above). The large-R reading "κ < κ_c ≈ −(l+1)/R" is
+  also not valid at R = 8 to 35 (κ_c differs from −(l+1)/R by 5 to 27 %).
+- The development runs (`dev/`) are not part of the records. The dev `jump` mutation (grid γ ≤ 3) gave a step of 6.97,
+  the record (γ ≤ 300) 7.03: different grids.
+
+## Proposed text (not applied)
+
+**`phase2/nonradial/RESULTS.md` §7**, replace "Weak-field stars only (|M|/R ~ 3×10⁻³). Nothing here says what happens
+for compact phantom stars." by:
+
+> - Weak-field stars (|M|/R ~ 3×10⁻³) in §3 to §5. For compact phantom stars, #6 (`compact_polar.md`) scans l = 2, 3 at
+>   α₀ = 1.10, 1.20, 1.30 (max |2m/r| = 0.11, 0.24, 0.38; M = −0.950, −3.193, −6.502) on 100 log-spaced γ ∈ [10⁻³, 300],
+>   which reaches 29 to 975 times the point-mass rate: no sign change of D at any of the six scans, D < 0 throughout, in
+>   five variants. *Numerical evidence.* Real γ only. Not covered: complex s, l ≥ 4, α₀ > 1.30 (|2m/r| up to 7.5 on the
+>   branch of `radial/RESULTS.md` §7), the axial sector, and the canonical compact family. The scans are scipy's; the
+>   crate cannot build these stars (thin-wall bracket).
+
+and add to §4 (κ_eff): "For compact stars κ_eff − κ_c is not positive at every γ: at α₀ = 1.30, l = 2 it is negative for
+γ ≤ 4.4×10⁻³ and changes sign through a pole of q_int at γ = 6.43×10⁻³. The mode condition is κ_eff = κ_ext, and κ_eff −
+κ_ext > 0 at all 31 γ (`compact_polar.md`)."
+
+**`phase2/RESULTS.md`** (Non-radial stability), replace the last bullet's "compact phantom stars," and add:
+
+> - Compact phantom stars (#6): polar l = 2, 3 at α₀ = 1.10, 1.20, 1.30 (max |2m/r| up to 0.38): no growing mode on γ ∈
+>   [10⁻³, 300] (29 to 975 times the point-mass rate); κ_eff − κ_ext > 0 at all 31 γ. κ_eff − κ_c is negative at small γ
+>   for α₀ = 1.30, l = 2 (through a pole of q_int), so "κ_eff > κ_c" is a weak-field statement. *Numerical evidence.*
+
+**Paper II**, Sec. *Non-radial stability*, after the κ_eff paragraph (the existing "never supplies the κ < κ_c" sentence
+stays for the dilute star):
+
+> For compact phantom stars (|2m/r| up to 0.38, $|M|$ up to 6.5 in units of the scalar mass) the polar scans at
+> $\ell=2,3$ again show no growing mode, over a range of $\gamma$ that contains the point-mass rate by factors of 29 to
+> 975. Here $\kappa_{\rm eff}>\kappa_c$ no longer holds at every $\gamma$ ($\ell=2$ at the most compact star,
+> $\gamma\lesssim4\times10^{-3}$); what matters is that $\kappa_{\rm eff}$ stays above the exterior's decaying-solution
+> value $\kappa_{\rm ext}$, which it does at every tabulated $\gamma$.
+
+and in the Discussion replace "Extending the non-radial scans … to compact phantom stars, where …" by the same sentence
+minus "compact phantom stars" and add "Compact phantom stars up to $|2m/r|=0.38$ were scanned at $\ell=2,3$ with the
+same result; stars beyond that and complex growth rates remain open."
+
+## Recommended tasks
+
+1. **Complex-s windings for the compact stars.** What: the argument-principle boxes of #5 (Re s ∈ [0.1, 2], |Im s| ≤
+   2.5, with planted pairs) on α₀ = 1.30, l = 2, 3 (T10). Why: this note covers real γ only. Acceptance: count 0 in each
+   box with the planted pair recovered at guard 1 and `--guard=all`, and a mutation that fires. Depends on: none; the
+   cost in scipy is the open question, and the crate fix would cut it.
+2. **Axial positivity on the compact phantom stars.** What: V_ax = e^ν [l(l+1)/r² − 6m/r³ + 4πε(ρ − p_r)] > 0 for α₀ =
+   1.10 to 4.0. Why: §7's axial result is weak-field. Acceptance: r²V_ax/(α² l(l+1)) ≥ 1 − 10⁻⁶ on the grid at every
+   star, a flipped-sign mutation that fires. Depends on: none (cheap).
+3. **Stars beyond α₀ = 1.30.** What: this driver at α₀ = 1.5 (max |2m/r| 0.69), 2.0 (1.6), 3.0 (4.1), l = 2, 3. Why: the
+   issue's range stops at 0.4; the branch is radially stable to 7.5. Acceptance: the criteria of this note, with
+   `verify` at set A on T10. Depends on: none (`stars --targets` takes the values; the cost per scan grows with r_m).
+4. **Halve the scan step** (397 points) at α₀ = 1.30, l = 2, 3, as #5 did for the weak-field star, to exclude pairs
+   closer than 14 %. Acceptance: sign counts equal at the last two levels and a planted pair found. Depends on: none
+   (about 1.5 h on two lanes).
+5. **Higher l at α₀ = 1.30** (l = 4, 5, 6; γ_PM = 1.9 to 21). Acceptance: this note's criteria at each l. Depends on:
+   none.
+6. **Crate against scipy on a compact star.** Once the bracket of #6's finding is fixed: D at γ = 1, 10, 100, 300 on α₀
+   = 1.30, l = 2, 3 in both evaluators and the J-table check of #192. Acceptance: agreement to 10⁻⁸ or a named
+   difference. Depends on: the crate issue.
+
+## Files
+
+| file | role |
+|---|---|
+| `compact_polar.py` | the driver: `stars`, `starrows`, `verify`, `dcmp`, `scan`, `kappa`, `conv`, `planted`, `minibs`, `qpole`, `report`; imports `phantom_follow.py`, `background.py`, `polar_solver.py`, `verify_polar.py`, `mini_bs.py`, `dg_spectrum/common.py` |
+| `compact_polar_output.txt` | `python compact_polar.py report` on the raw data; exits 1 when a criterion fails (here 0) |
+| `compact_polar.md` | this note |
+
+Raw folder `negative-mass-raw/I6-mac`: README (criteria, mutations, amendments), `stars/snap` (the BVP snapshots),
+`data/` (scan CSVs and JSON, κ tables, convergence JSONL, verify, planted), `logs/` (every run, `rec_NN_*`), `dev/`
+(development runs), `pilot/` (the pilot's scratch scripts and their reruns).
+Re-run: `RAW=<raw>/I6-mac python run_records.py main` then `post` (in the raw folder) and `python compact_polar.py
+report`.

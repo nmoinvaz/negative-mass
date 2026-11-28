@@ -1,0 +1,143 @@
+compact_polar.py report   raw folder /Users/nathan/Source/negative-mass-raw/I6-mac
+
+== STAR: the stars (T8 = #10's tolerance 1e-8, T10 = 1e-10, the background of the scans)
+alpha_0   omega       N          M            max|2m/r|  R      r_s    r_half  nmesh T8/T10   rms T8/T10
+1.10      0.431252677    2.03734    -0.950398  0.110       60.0   22.5   15.6   1646/4148  1e-08/1e-10
+1.20      0.422999000    7.32669    -3.192547  0.240       64.3   32.1   24.8   1768/4517  1e-08/1e-10
+1.30      0.432827121   15.06743    -6.501540  0.381       72.4   39.9   32.2   1997/4993  1e-08/1e-10
+PASS  STAR alpha_0=1.10: T8's w, N, M, max2mr equal #10's printed digits
+PASS  STAR alpha_0=1.20: T8's w equal #10's printed digits
+PASS  STAR alpha_0=1.30: T8's w, N, M, max2mr equal #10's printed digits
+control omega = 0.7603: N=0.015744 M=-0.014580 max|2m/r|=6.82e-03 R=60.0 r_s=10.2
+
+== V1, V2, VW: verify_polar.check as it stands (h = 1e-4); bar 7e-07 on all 8 equations, control >= 1e-05 on tt, rr, ang_tr, KGR, KGI
+star      background  set  radii                                   worst true  min ctrl    verdict
+a1.10     T8          A    0.3, 1.5, 3.0, 6.0                      3.24e-07    5.58e-05    pass
+a1.10     T8          B    7.8, 11.6, 15.6, 19.6, 22.5             2.33e-04    5.60e-06    fail
+a1.10     T10         A    0.3, 1.5, 3.0, 6.0                      3.25e-07    5.58e-05    pass
+a1.10     T10         B    7.8, 11.6, 15.6, 19.6, 22.5             6.16e-06    5.60e-06    fail
+a1.10     IVP         A    0.3, 1.5, 3.0, 6.0                      5.81e-07    5.58e-05    pass
+a1.10     IVP         B    7.8, 11.6, 15.6, 19.6, 22.5             2.11e-05    7.22e-06    fail
+  a1.10 T10 wall radii, worst per equation (l = 2): tt=6.2e-06 tr=7.2e-15 rr=6.2e-06 tth=1.0e-14 rth=1.3e-08 ang_tr=4.0e-09 KGR=2.4e-10 KGI=3.5e-16
+  a1.10 FD sweep of (tt) at r = 15.6, s = 0.05, l = 2: T10: h=1e-03: 6.5e-05, h=3e-04: 5.8e-06, h=1e-04: 8.1e-06, h=3e-05: 4.8e-05, h=1e-05: 4.8e-04; IVP: h=1e-03: 5.5e-05, h=3e-04: 5.1e-06, h=1e-04: 3.8e-07, h=3e-05: 1.2e-05, h=1e-05: 5.8e-04
+PASS  V1 alpha_0=1.10: T10 at the script's radii: worst 3.25e-07 (bar 7e-07), min control 5.58e-05
+PASS  V2 alpha_0=1.10 self-check: the FD-step sweep at h = 1e-4 equals verify_polar.check: |copy/check - 1| = 0.0e+00
+      V2 (reported, not a criterion): wall radii on T10: fail, worst 6.16e-06; on T8 2.33e-04; on IVP 2.11e-05
+a1.20     T8          A    0.3, 1.5, 3.0, 6.0                      3.60e-07    1.94e-05    pass
+a1.20     T8          B    12.4, 20.8, 24.8, 28.8, 32.1            5.40e-04    1.20e-04    fail
+a1.20     T10         A    0.3, 1.5, 3.0, 6.0                      3.12e-07    1.94e-05    pass
+a1.20     T10         B    12.4, 20.8, 24.8, 28.8, 32.1            7.55e-05    1.20e-04    fail
+a1.20     IVP         A    0.3, 1.5, 3.0, 6.0                      4.48e-07    1.94e-05    pass
+a1.20     IVP         B    12.4, 20.8, 24.8, 28.8, 32.1            5.30e-05    3.18e-05    fail
+  a1.20 T10 wall radii, worst per equation (l = 2): tt=7.5e-05 tr=9.7e-15 rr=7.5e-05 tth=3.1e-15 rth=6.3e-08 ang_tr=8.4e-09 KGR=9.0e-10 KGI=6.1e-16
+  a1.20 FD sweep of (tt) at r = 24.8, s = 0.05, l = 2: T10: h=1e-03: 2.2e-04, h=3e-04: 8.9e-06, h=1e-04: 1.8e-05, h=3e-05: 3.7e-05, h=1e-05: 2.2e-05; IVP: h=1e-03: 1.2e-05, h=3e-04: 7.3e-07, h=1e-04: 3.3e-06, h=3e-05: 1.4e-04, h=1e-05: 8.4e-04
+PASS  V1 alpha_0=1.20: T10 at the script's radii: worst 3.12e-07 (bar 7e-07), min control 1.94e-05
+PASS  V2 alpha_0=1.20 self-check: the FD-step sweep at h = 1e-4 equals verify_polar.check: |copy/check - 1| = 0.0e+00
+      V2 (reported, not a criterion): wall radii on T10: fail, worst 7.55e-05; on T8 5.40e-04; on IVP 5.30e-05
+a1.30     T8          A    0.3, 1.5, 3.0, 6.0                      1.02e-06    7.56e-05    fail
+a1.30     T8          B    16.1, 28.2, 32.2, 36.2, 39.9            4.31e-03    5.54e-05    fail
+a1.30     T10         A    0.3, 1.5, 3.0, 6.0                      3.01e-07    7.56e-05    pass
+a1.30     T10         B    16.1, 28.2, 32.2, 36.2, 39.9            1.23e-04    5.54e-05    fail
+a1.30     IVP         A    0.3, 1.5, 3.0, 6.0                      6.44e-07    7.56e-05    pass
+a1.30     IVP         B    16.1, 28.2, 32.2, 36.2, 39.9            1.39e-04    8.91e-05    fail
+  a1.30 T10 wall radii, worst per equation (l = 2): tt=1.2e-04 tr=2.7e-14 rr=1.2e-04 tth=1.2e-14 rth=6.6e-08 ang_tr=2.8e-08 KGR=2.4e-09 KGI=4.3e-16
+  a1.30 FD sweep of (tt) at r = 32.2, s = 0.05, l = 2: T10: h=1e-03: 7.4e-04, h=3e-04: 2.8e-06, h=1e-04: 1.1e-04, h=3e-05: 1.1e-03, h=1e-05: 1.4e-02; IVP: h=1e-03: 1.5e-05, h=3e-04: 9.4e-07, h=1e-04: 1.3e-05, h=3e-05: 1.8e-05, h=1e-05: 2.4e-03
+PASS  V1 alpha_0=1.30: T10 at the script's radii: worst 3.01e-07 (bar 7e-07), min control 7.56e-05
+PASS  V2 alpha_0=1.30 self-check: the FD-step sweep at h = 1e-4 equals verify_polar.check: |copy/check - 1| = 0.0e+00
+      V2 (reported, not a criterion): wall radii on T10: fail, worst 1.23e-04; on T8 4.31e-03; on IVP 1.39e-04
+PASS  V1 (issue criterion 1): verify_polar's residual check passes on 3 of 3 compact backgrounds (needs at least one)
+  weak l=2: true tt=5.2e-07 tr=1.5e-15 rr=3.8e-07 tth=7.8e-16 rth=3.1e-09 ang_tr=1.6e-07 KGR=6.4e-12 KGI=1.9e-16  | stored tt=6.3e-07 rr=5.2e-07
+  weak l=3: true tt=2.5e-07 tr=8.6e-16 rr=1.1e-07 tth=7.4e-16 rth=4.6e-09 ang_tr=1.6e-07 KGR=2.1e-12 KGI=3.8e-16  | stored tt=3.0e-07 rr=1.4e-07
+PASS  VW weak-field control: the same check on omega = 0.7603: worst 5.17e-07 <= 7e-07, controls and rth, ang_tr, KGR equal verify_polar_output.txt to 5 %
+
+== D2: D on T8 (BVP tolerance 1e-8) against T10 (1e-10), l = 2, rtol 1e-10
+a1.10: gamma=1: D(T8)=-3.317766e-03 D(T10)=-3.317766e-03 rel 8.0e-10; gamma=10: D(T8)=-1.572109e-05 D(T10)=-1.572109e-05 rel 2.1e-09; gamma=100: D(T8)=-1.629535e-08 D(T10)=-1.629535e-08 rel 2.6e-10
+PASS  D2 alpha_0=1.10: same sign at the three gamma; largest relative difference 2.1e-09
+a1.20: gamma=1: D(T8)=-2.048621e-03 D(T10)=-2.048621e-03 rel 4.8e-10; gamma=10: D(T8)=-1.099641e-05 D(T10)=-1.099641e-05 rel 2.4e-09; gamma=100: D(T8)=-1.145361e-08 D(T10)=-1.145361e-08 rel 5.0e-09
+PASS  D2 alpha_0=1.20: same sign at the three gamma; largest relative difference 5.0e-09
+a1.30: gamma=1: D(T8)=-1.470629e-03 D(T10)=-1.470629e-03 rel 1.5e-10; gamma=10: D(T8)=-9.078623e-06 D(T10)=-9.078623e-06 rel 1.6e-09; gamma=100: D(T8)=-9.516472e-09 D(T10)=-9.516472e-09 rel 2.9e-09
+PASS  D2 alpha_0=1.30: same sign at the three gamma; largest relative difference 2.9e-09
+
+== S1: real-gamma scans, 100 log-spaced points, gamma in [1e-3, 300], rtol 1e-10, phi_cut 1e-9, T10; reach >= 1.25 x gamma_PM, max |d ln|D|| <= 1.0
+alpha_0  l  |M|       r_m     gamma_PM   reach (x PM)  sign changes  D at 1e-3     D at 300      min|D| (at gamma)           max|dln|D||  wall
+1.10    2  0.9504   33.30      2.104         143      0           -7.1027e-02  -6.0373e-10  6.037e-10 (at 300)  0.38        23 min
+PASS  S1 alpha_0=1.10 l=2 reach: 143 x the point-mass rate 2.104, 100 points
+PASS  S1 alpha_0=1.10 l=2 no hidden jump: largest step of ln|D| 0.38
+      (c, reported) sign changes: 0; signs -1 .. -1
+1.10    3  0.9504   33.30      10.52          29      0           -1.0009e-01  -1.5498e-09  1.550e-09 (at 300)  0.38        17 min
+PASS  S1 alpha_0=1.10 l=3 reach: 29 x the point-mass rate 10.52, 100 points
+PASS  S1 alpha_0=1.10 l=3 no hidden jump: largest step of ln|D| 0.38
+      (c, reported) sign changes: 0; signs -1 .. -1
+1.20    2  3.1925   43.30     0.6265         479      0           -5.4793e-02  -4.2437e-10  4.244e-10 (at 300)  0.38        26 min
+PASS  S1 alpha_0=1.20 l=2 reach: 479 x the point-mass rate 0.6265, 100 points
+PASS  S1 alpha_0=1.20 l=2 no hidden jump: largest step of ln|D| 0.38
+      (c, reported) sign changes: 0; signs -1 .. -1
+1.20    3  3.1925   43.30      3.132          96      0           -8.0079e-02  -1.1401e-09  1.140e-09 (at 300)  0.38        21 min
+PASS  S1 alpha_0=1.20 l=3 reach: 96 x the point-mass rate 3.132, 100 points
+PASS  S1 alpha_0=1.20 l=3 no hidden jump: largest step of ln|D| 0.38
+      (c, reported) sign changes: 0; signs -1 .. -1
+1.30    2  6.5015   51.69     0.3076         975      0           -4.2530e-02  -3.5261e-10  3.526e-10 (at 300)  0.38        34 min
+PASS  S1 alpha_0=1.30 l=2 reach: 975 x the point-mass rate 0.3076, 100 points
+PASS  S1 alpha_0=1.30 l=2 no hidden jump: largest step of ln|D| 0.38
+      (c, reported) sign changes: 0; signs -1 .. -1
+1.30    3  6.5015   51.69      1.538         195      0           -6.8615e-02  -1.0045e-09  1.005e-09 (at 300)  0.38        24 min
+PASS  S1 alpha_0=1.30 l=3 reach: 195 x the point-mass rate 1.538, 100 points
+PASS  S1 alpha_0=1.30 l=3 no hidden jump: largest step of ln|D| 0.38
+      (c, reported) sign changes: 0; signs -1 .. -1
+total sign changes over the six scans: 0
+
+== SW: the weak-field star through the same scan code, on the stored grids
+PASS  SW weak l=2: 100 points, max |D/D_stored - 1| = 9.42e-09 (bar 1e-06), all D<0: True
+PASS  SW weak l=3: 91 points, max |D/D_stored - 1| = 1.17e-09 (bar 1e-06), all D<0: True
+PASS  SW mini_bs.py: sigma = 0.119519 -5.35e-05 i against 0.119519 -5.35e-05 i (68 s)
+
+== K1, K2, KW: kappa_eff against kappa_c and kappa_ext at 31 gamma in [1e-4, 150] (units |M| = 1)
+alpha_0  l  R = r_m/|M|  kappa_c(R)   -(l+1)/R    n(kappa_eff-kappa_c > 0)  sign change of kappa_eff-kappa_c between gamma    min(kappa_eff-kappa_ext)  identity max rel  (kappa_eff-kappa_c) at 1e-4, at 150
+1.10    2    35.034      -9.1982e-02  -8.5631e-02  31 of 31                 none                                         +2.951e-06               1.6e-10  +2.892e-06, +1.427e+02
+PASS  K1 alpha_0=1.10 l=2 identity: kappa_eff - kappa_c = s^2/(q_int - g) to 1.6e-10; kappa_c = -g to 2.2e-16
+PASS  K2 alpha_0=1.10 l=2: kappa_eff - kappa_ext > 0 at 31 of 31 gamma (min +2.951e-06); q_int - q_ext changes sign 0 times along the table (through a pole of q_int, see `qpole`, or a zero)
+1.10    3    35.034      -1.1970e-01  -1.1418e-01  31 of 31                 none                                         +5.865e-05               1.9e-10  +5.861e-05, +1.427e+02
+PASS  K1 alpha_0=1.10 l=3 identity: kappa_eff - kappa_c = s^2/(q_int - g) to 1.9e-10; kappa_c = -g to 0.0e+00
+PASS  K2 alpha_0=1.10 l=3: kappa_eff - kappa_ext > 0 at 31 of 31 gamma (min +5.865e-05); q_int - q_ext changes sign 0 times along the table (through a pole of q_int, see `qpole`, or a zero)
+1.20    2    13.563      -2.6645e-01  -2.2119e-01  31 of 31                 none                                         +9.953e-07               5.3e-10  +7.605e-07, +4.791e+02
+PASS  K1 alpha_0=1.20 l=2 identity: kappa_eff - kappa_c = s^2/(q_int - g) to 5.3e-10; kappa_c = -g to 2.2e-16
+PASS  K2 alpha_0=1.20 l=2: kappa_eff - kappa_ext > 0 at 31 of 31 gamma (min +9.953e-07); q_int - q_ext changes sign 0 times along the table (through a pole of q_int, see `qpole`, or a zero)
+1.20    3    13.563      -3.3225e-01  -2.9492e-01  31 of 31                 none                                         +1.637e-05               1.7e-10  +1.619e-05, +4.792e+02
+PASS  K1 alpha_0=1.20 l=3 identity: kappa_eff - kappa_c = s^2/(q_int - g) to 1.7e-10; kappa_c = -g to 2.2e-16
+PASS  K2 alpha_0=1.20 l=3: kappa_eff - kappa_ext > 0 at 31 of 31 gamma (min +1.637e-05); q_int - q_ext changes sign 0 times along the table (through a pole of q_int, see `qpole`, or a zero)
+1.30    2     7.950      -5.2043e-01  -3.7737e-01  22 of 31                 [0.00444, 0.00713]                           +4.472e-07               3.2e-09  -5.830e-08, +9.758e+02
+PASS  K1 alpha_0=1.30 l=2 identity: kappa_eff - kappa_c = s^2/(q_int - g) to 3.2e-09; kappa_c = -g to 4.4e-16
+PASS  K2 alpha_0=1.30 l=2: kappa_eff - kappa_ext > 0 at 31 of 31 gamma (min +4.472e-07); q_int - q_ext changes sign 1 times along the table (through a pole of q_int, see `qpole`, or a zero)
+1.30    3     7.950      -6.1369e-01  -5.0316e-01  31 of 31                 none                                         +8.133e-06               4.9e-10  +7.728e-06, +9.758e+02
+PASS  K1 alpha_0=1.30 l=3 identity: kappa_eff - kappa_c = s^2/(q_int - g) to 4.9e-10; kappa_c = -g to 2.2e-16
+PASS  K2 alpha_0=1.30 l=3: kappa_eff - kappa_ext > 0 at 31 of 31 gamma (min +8.133e-06); q_int - q_ext changes sign 0 times along the table (through a pole of q_int, see `qpole`, or a zero)
+post hoc (`qpole`, not a declared criterion): at alpha_0 = 1.30, l = 2 the one sign change of q_int - q_ext is a pole of q_int at gamma = 0.00643013 (1/q_int crosses 0 while 1/q_ext = -3.1; D = -4.1743e-02 there), so kappa_eff - kappa_c changes sign through a pole, not at a mode
+PASS  KW weak l=2: q_int, q_ext, kappa_eff, kappa_ext equal kappa_eff_l2_w0.7603.csv to 8.7e-09 (bar 1e-06)
+
+== C1: convergence variants (base, rtol 1e-12, phi_cut 1e-12, R x 1.25, r0 = 3e-3) at 8 gamma; sign in all variants, same-r_m spread <= 1e-03
+1.10 l=2: r_m base: 33.296, rtol 1e-12: 33.296, phi_cut 1e-12: 40.874, R x1.25: 33.295, r0 = 3e-3: 33.294, q: 33.296; 8 gamma; D base at gamma 1e-3 and 137: -7.1027e-02, -6.3384e-09
+PASS  C1 alpha_0=1.10 l=2: sign unchanged over the variants at 8 gamma; largest same-r_m spread 1.3e-04
+1.10 l=3: r_m base: 33.296, rtol 1e-12: 33.296, phi_cut 1e-12: 40.874, R x1.25: 33.295, r0 = 3e-3: 33.294, q: 33.296; 8 gamma; D base at gamma 1e-3 and 137: -1.0009e-01, -1.6271e-08
+PASS  C1 alpha_0=1.10 l=3: sign unchanged over the variants at 8 gamma; largest same-r_m spread 1.4e-04
+1.20 l=2: r_m base: 43.301, rtol 1e-12: 43.301, phi_cut 1e-12: 51.136, R x1.25: 43.304, r0 = 3e-3: 43.302, q: 43.301; 8 gamma; D base at gamma 1e-3 and 137: -5.4793e-02, -4.4552e-09
+PASS  C1 alpha_0=1.20 l=2: sign unchanged over the variants at 8 gamma; largest same-r_m spread 1.3e-04
+1.20 l=3: r_m base: 43.301, rtol 1e-12: 43.301, phi_cut 1e-12: 51.136, R x1.25: 43.304, r0 = 3e-3: 43.302, q: 43.301; 8 gamma; D base at gamma 1e-3 and 137: -8.0079e-02, -1.1969e-08
+PASS  C1 alpha_0=1.20 l=3: sign unchanged over the variants at 8 gamma; largest same-r_m spread 1.4e-04
+1.30 l=2: r_m base: 51.686, rtol 1e-12: 51.686, phi_cut 1e-12: 59.849, R x1.25: 51.687, r0 = 3e-3: 51.683, q: 51.686; 8 gamma; D base at gamma 1e-3 and 137: -4.2530e-02, -3.7018e-09
+PASS  C1 alpha_0=1.30 l=2: sign unchanged over the variants at 8 gamma; largest same-r_m spread 1.9e-04
+1.30 l=3: r_m base: 51.686, rtol 1e-12: 51.686, phi_cut 1e-12: 59.849, R x1.25: 51.687, r0 = 3e-3: 51.683, q: 51.686; 8 gamma; D base at gamma 1e-3 and 137: -6.8615e-02, -1.0546e-08
+PASS  C1 alpha_0=1.30 l=3: sign unchanged over the variants at 8 gamma; largest same-r_m spread 2.0e-04
+
+== P1, P2: the planted root and pair through the scan's analysis (alpha_0 = 1.30, l = 2)
+PASS  P1 planted root: planted 0.006531935, found 0.006531934978
+PASS  P2 planted pair: level 0 sees 0, level 1 sees 2, in [(0.01278, 0.01362), (0.01362, 0.01451)]
+
+== MUT: each mutation run alone must make its check fail (a FAIL line below is the mutation's check firing, and counts as PASS of MUT)
+PASS  MUT verify --mutate=eps: V1's worst residual 2.00e+00 (bar 7e-07), unmutated 3.01e-07
+PASS  MUT verify --mutate=omega: V1's worst residual 2.37e-02
+PASS  MUT kappa --mutate=qext_sign: K2: kappa_eff - kappa_ext <= 0 at 16 of 31 gamma
+PASS  MUT planted --mutate=coarse: P2: level 0 sees 0, the finest level 0 (needs 2)
+PASS  MUT scan --mutate=jump: S1: largest step of ln|D| 7.03 (bar 1.0)
+PASS  MUT scan --mutate=gmax: S1: reach 0.50 x PM (bar 1.25)
+
+all criteria pass
