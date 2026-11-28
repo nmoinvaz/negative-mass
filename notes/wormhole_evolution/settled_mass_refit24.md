@@ -277,3 +277,20 @@ Outcome checks flip under some mutations (printed apart in `record/mut_lane*/*.l
 this note; raw `negative-mass-raw/I343-mac` (`README.md`: stage 1 controls, stage 2 criteria, planted cases and 15 mutations with their development effects, results; `dev/` the development logs
 (`analyze_dev.*`, `analyze_dryrun.*`, `controls_record.*`, `mut_1/`, `mut_final/`, `mut_final_2/`, `mut_dryrun_stopped_1/`, `mut_dryrun_2/`); `record/analyze_record.1.log`,
 `record/mut_lane1/`, `record/mut_lane2/`; `scripts/run_muts.sh`).
+
+## Coordinator's review (2026-11-28)
+
+Reviewed on the Mac (raw `I343-mac-review`, cff669a3), with criteria declared before any rerun:
+- **Rerun.** `analyze --part=record` reproduces the output of record except the elapsed time on its last line.
+- **Independent refits.** `ind343.py` refits the 24 printed readings with its own least squares and Lawson's minimax, which
+  shares no code with a linear program or an active-set search. Every in-sample maximum, leave-one-out maximum and predicted
+  residual of the 16 REF fits agrees within 5.6e-7, and the four minima within 5.1e-8.
+- **My own coefficient bar failed.** The coefficients differ by up to 7.2e-5, against a bar of 3e-5 that was too tight for
+  readings printed to 6 decimals. Rounding them spreads b by 1.7e-4, and the rerun reproduces the full-precision values.
+- **e12 against #285.** #285 measured the roundoff scatter of e12's P4 residual at 9.6e-5 (h = 0.005). e12's in-sample
+  9.93e-5 and leave-one-out 1.18e-4 are about one standard deviation of that, so a fit that includes e12 is limited by roundoff
+  at that member.
+- **Applied.** `critical_ghost.md` §1.3 and Paper V take the proposed text, with #285's roundoff of e12; Paper V has 307
+  checks.
+- **Follow-ups.** Recommended task 1 is part of #342 (the triples frozen there before its route is run), task 2 feeds #306,
+  and task 3 feeds #341.

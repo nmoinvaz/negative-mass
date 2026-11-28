@@ -392,6 +392,18 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     subtraction (−1.0e-5), where the refit's own error on the fifteen is 3.7e-4.
   - The coordinator's check: over the fifteen the miss is flat in ε, but without e12 (#318's pair with a first-order mode) it falls
     with ε, from 1.8e-4 to 7.4e-5 at X2. Either way the definition of departure does not remove #305's miss.
+- *Update from #343* (`wormhole_evolution/settled_mass_refit24.md`; *numerical evidence*):
+  - The form was refitted at ε = 1e-3 over all 24 members, over the 21 that are not X1–X3, and with each of the seven routes
+    left out, under four readings, each with and without e12.
+  - No coefficients describe all 24 within 6e-5. The best possible largest error is 7.0e-5 (WJ 6.04e-5), and the
+    least-squares fit has 9.9e-5 at e12. The 21 predict X1–X3 to +7.7e-5, +1.78e-4, +1.60e-4.
+  - Without e12 the other 23 are described (least squares 5.99e-5, best possible 5.07e-5) with c = 0.709, 7.5 % below the
+    fifteen's, and X is still not predicted from the 20 (1.2e-4 to 1.5e-4).
+  - Leaving one route out, B, W, N and C are predicted within the bar, Y is at it, and δ (e12, 1.48e-4) and X (1.78e-4)
+    are not.
+  - e12's own roundoff moves its P4 residual by 9.6e-5 (#285, `wormhole_evolution/settled_mass_rn.md`), so e12's pull on
+    the fits is about one roundoff standard deviation. X's miss is not roundoff: at δ = 1e-8 that scatter is far below the
+    bar (#285: 1e-5 at δ = 1e-11).
 - *Update from #325* (`wormhole_evolution/drift_b6.md`; *numerical evidence*): at D = 6 the local exponent of the throat speed ṙ(8)
   against B is 2.1 (B = 0.01 to 0.014, second-order Richardson; the linear value is 2), 2.6 (0.03 to 0.04), 2.7 (0.04 to 0.07), 2.2
   (0.07 to 0.1), 1.4 (0.1 to 0.15) and 0.76 (0.15 to 0.2); the fitted ṙ∞ converges for B ≤ 0.07 only. #272's code at n = 4 gives a

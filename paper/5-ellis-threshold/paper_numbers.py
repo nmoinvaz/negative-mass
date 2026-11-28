@@ -52,6 +52,8 @@ MUTATIONS = {
     "blind_X2": ("blind", "X1 +3.35e-05, X2 +7.32e-05, X3 +7.73e-05)", "X1 +3.35e-05, X2 +5.32e-05, X3 +7.73e-05)"),
     "ext_rms": ("extended", "mean +1.70e-14, rms 1.85e-14, sd", "mean +1.70e-14, rms 1.95e-14, sd"),
     "g6_dr": ("g_d6", "r_th 1.2671 -> 1.5930, change +0.2572", "r_th 1.2671 -> 1.5930, change +0.2872"),
+    "refit24_mm": ("refit24", "REF     noe12  ALL n 23: minimax 5.066e-05", "REF     noe12  ALL n 23: minimax 6.066e-05"),
+    "rn_e12": ("rnpost", "runs_self  0.005  12  +5.463e-05      -3.763e-05      9.60e-05", "runs_self  0.005  12  +5.463e-05      -3.763e-05      8.60e-05"),
 }
 
 ap = argparse.ArgumentParser()
@@ -72,6 +74,8 @@ SRC = {
     "blind": read(EV, "settled_mass_blind_output.txt"),
     "second": read(EV, "settled_mass_second_output.txt"),
     "escan": read(EV, "settled_mass_eps_scan_output.txt"),
+    "refit24": read(EV, "settled_mass_refit24_output.txt"),
+    "rnpost": read(EV, "settled_mass_rn_post_output.txt"),
     "drift6": read(EV, "drift_b6_output.txt"),
     "check": read(EV, "threshold_check_output.txt"),
     "locus": read(EV, "throat_locus_output.txt"),
@@ -491,6 +495,21 @@ for e in EPS4:
     outX.append(abs(float(v[1])) > 6e-5 and abs(float(v[2])) > 6e-5)
 check(inN and all(outX), f"#323: N and Y within at all four eps with V3 ({inN}); X2, X3 beyond at all four ({outX})")
 printed("the held-out members of the\nother two routes stay within the bar at all four, and the two of largest leverage stay beyond it at all four", "#323 verdicts")
+
+print("Sec. 3.4: the form refitted over all 24 members (settled_mass_refit24_output.txt, #343; settled_mass_rn_post_output.txt, #285)")
+mm = {(v, s_): float(x) for v, s_, x in re.findall(r"REF +(with|noe12) +(ALL|X21) n \d+: minimax ([0-9.e-]+)", SRC["refit24"])}
+ls = {v: (float(a), float(c), float(i)) for v, a, c, i in re.findall(r"^    ALL\.(with|noe12)\s+\d+\s+([-+0-9.]+) [-+0-9.]+ ([-+0-9.]+)\s+[0-9.]+\s+([0-9.e-]+)", SRC["refit24"].split("== reading WJ")[0], re.M)}
+c15 = float(find("refit24", r"P4 \(([0-9.]+), ([0-9.]+), ([0-9.]+)\)")[2])
+x20 = [float(x) for x in find("refit24", r"^    X21\.noe12 .*?X1 ([-+0-9.e]+); X2 ([-+0-9.e]+); X3 ([-+0-9.e]+)", flags=re.M)]
+e12sd = float(find("rnpost", r"runs_self  0\.005  12  [-+0-9.e]+\s+[-+0-9.e]+\s+([0-9.e-]+)")[0])
+check(mm[("with", "ALL")] > 6e-5 and mm[("noe12", "ALL")] <= 6e-5 and ls["with"][2] > 6e-5, f"#343: minimax {mm}, least squares in-sample {ls}")
+e1 = lambda x: sci_s(f"{x:.1e}")                                  # noqa: E731
+printed(f"the smallest possible largest error is ${e1(mm[('with', 'ALL')])}$", "#343 minimax with e12")
+printed(f"the least-squares fit's is ${e1(ls['with'][2])}$", "#343 least squares with e12")
+printed(f"moves its residual by ${e1(e12sd)}$", "#285 e12 roundoff scatter")
+printed(f"(${e1(mm[('noe12', 'ALL')])}$; least squares ${e1(ls['noe12'][2])}$)", "#343 without e12")
+printed(f"${(1 - ls['noe12'][1] / c15) * 100:.1f}\\,\\%$ below its value over the first fifteen members", "#343 c drop")
+printed(f"only to ${e1(x20[0])}$, ${e1(x20[1])}$ and ${e1(x20[2])}$", "#343 X from the 20")
 
 print("Sec. 3.3: the D = 6 drift against B (drift_b6_output.txt, #325)")
 rd = {k: float(v) for k, v in re.findall(r"EXP B ([0-9.]+ to [0-9.]+): .*?rd8 ([0-9.]+) \(h", SRC["drift6"])}
