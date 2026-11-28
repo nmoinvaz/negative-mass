@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Run lanes of #285's roundoff realizations through settled_mass_rn.py, on Windows or POSIX (#285).
 
-    python3 settled_mass_rn_jobs.py --raw=ROOT --jobs=FILE --lane=L --nlanes=N --pstar=ROOT267 [--dry]
+    python3 settled_mass_rn_jobs.py --raw=ROOT --jobs=FILE --lane=L --nlanes=N --pstar=ROOT267|self [--runs=NAME] [--dry]
 
 FILE has one group per line, "U S H E": family G at D = 4, B = 0.1, the chain job (#41's settled mass at p*_h - 10^-e) and the pair
 p*_h -/+ 10^-e (the member), both with the roundoff realization (noise U x 2^-52, seed S), p*_h from #267's stored bisection (--pstar).
 A group "U S H pstar" instead bisects p*_h itself with that realization (#267's `pstar` stage) into ROOT/runs/n<U>_s<S>/G_B0.1/h<H>/pstar.
+--pstar=self takes each group's p*_h from that realization's own bisection, ROOT/runs/n<U>_s<S> (the pstar groups' output), and
+--runs=NAME writes under ROOT/NAME instead of ROOT/runs (default runs).
 Lane L takes the groups with index i % N == L, in file order. ROOT/runs/n<U>_s<S>/G_B0.1/h<H>/e<E>/{chain, member, logs}. A log is never overwritten: a rerun writes .2.log, .3.log, ... A group whose pair
 already ended with rc 0 is skipped, so a lane can be restarted. Each child runs at below-normal priority (Windows) or
 nice 10 (POSIX), one thread. One progress line per stage on stdout.
@@ -70,7 +72,9 @@ def main():
     for i, (U, S, H, E) in enumerate(groups):
         if i % nl != lane:
             continue
-        hd = os.path.join(root, "runs", f"n{float(U):g}_s{int(S)}", "G_B0.1", f"h{float(H):g}")
+        tag = f"n{float(U):g}_s{int(S)}"
+        hd = os.path.join(root, o.get("runs", "runs"), tag, "G_B0.1", f"h{float(H):g}")
+        pst = os.path.join(root, "runs", tag) if o["pstar"] == "self" else o["pstar"]
         if E == "pstar":
             logs = os.path.join(hd, "logs")
             if rc_ok(logs, "pstar"):
@@ -90,7 +94,7 @@ def main():
                 continue
             t0 = time.time()
             out = os.path.join(d, "chain" if stage == "job" else "member")
-            rc = run([py, WRAP, f"--noise={U}", f"--seed={S}", stage, f"--h={H}", f"--e={E}", f"--out={out}", f"--pstar={o['pstar']}"], logs, stage, dry)
+            rc = run([py, WRAP, f"--noise={U}", f"--seed={S}", stage, f"--h={H}", f"--e={E}", f"--out={out}", f"--pstar={pst}"], logs, stage, dry)
             print(f"{time.strftime('%F %T')} lane {lane}: n{U} s{S} h {H} e{E} {stage} rc={rc} {time.time() - t0:.0f} s", flush=True)
     print(f"{time.strftime('%F %T')} lane {lane}: finished", flush=True)
 
