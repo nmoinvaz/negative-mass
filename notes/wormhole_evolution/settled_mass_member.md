@@ -174,6 +174,9 @@ and the bullet at line 554: "Whether it is a function of the member at departure
 - D = 4, B = 0.1, family G; h = 0.01 and 0.005 (0.02 post hoc); δ = 1e-7 … 1e-12 gating. p*ₕ is bisected here and equals #266's bit for bit.
 - The member is read at ε = 1e-3, definitions #266's; the relation of #266 was chosen after its own development runs. The prediction is its four-B fit, at the same h.
 - At δ = 1e-12 the pair is at the roundoff floor (LIN2): t_dep carries ±0.03, and HST fails there by a factor of 1.6.
+  Measured in #285 ([`settled_mass_rn.md`](settled_mass_rn.md)): over eight ulp-noise realizations, each at its own p*ₕ,
+  t_dep scatters by 0.020 (h = 0.01) and 0.043 (h = 0.005). So the h-difference 0.0506 is 1.08 σ_Δ: roundoff, not
+  truncation. The P4 residual at this δ carries a roundoff scatter of 9.6e-5 (h = 0.005).
 - The settled mass is the plateau at e^{−f} = 1.57e6 on the apparent horizon (not the event horizon); the chain is #41's, unchanged. The roundoff scatter of the plateau is #253's.
 - The post hoc third parameter and the decay of the excess were suggested by the scan and are not tests. The planted cases test the extraction, the departure time, the prediction test and the drift fit, not the evolution.
 - The drift is the pair's mean throat radius, the minimum of r on a slice (#225); D = 5 values are #255's, read from its output, not rerun.
