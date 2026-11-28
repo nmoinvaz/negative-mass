@@ -582,7 +582,8 @@ def analyze_cmd():
     # ---- reading controls against the printed numbers of #296 (eps = 1e-3, 1e-2) and #314 (eps = 1e-3)
     pm = parse296_members()
     bad, ncmp = [], 0
-    for p in allp:
+    in296 = [p for p in allp if p["name"] in pm]               # #296 printed the fifteen and N1 to N3, not X1 to X3 or Y1 to Y3
+    for p in in296:
         for j, eps in ((0, 1e-3), (1, 1e-2)):
             x = REFS[eps][p["name"]]
             for key, v in (("t", x["t_dep"]), ("g1", x["g1"]), ("rth", x["rth"]), ("rdot", x["rdot"])):
@@ -590,7 +591,7 @@ def analyze_cmd():
                 pn = pm[p["name"]][key][j]
                 if not within(v, pn):
                     bad.append(f"{p['name']}@{eps:g} {key} {v:.7g} vs {pn[0]}")
-    check("REFRD", "the reference reading (t_dep, gamma_1, r_th, rdot_th) of every member at eps = 1e-3 and 1e-2 equals #296's printed member table to half a unit of the last printed digit", not bad and ncmp == 8 * len(allp), f"{ncmp} numbers compared; differing {bad[:5]}")
+    check("REFRD", "the reference reading (t_dep, gamma_1, r_th, rdot_th) of every member at eps = 1e-3 and 1e-2 equals #296's printed member table to half a unit of the last printed digit", not bad and ncmp == 8 * len(in296) and len(in296) == (18 if PART == "record" else 15), f"{ncmp} numbers compared ({len(in296)} members); differing {bad[:5]}")
     pb0 = parse296_b0()
     bad = []
     for eps in GRID:
@@ -716,7 +717,7 @@ def analyze_cmd():
 def post_hoc(P, B0, allp, byname, fifteen, Mv, RS, tab, summary):
     """Descriptions on points that include the held-out ones; declared in the raw README; gate nothing."""
     print("\n== POST HOC (declared in the raw README, gates nothing): the X residuals against eps, with and without the second-order part subtracted; the speed needed to close the miss")
-    print("    eps     | REF X1 X2 X3                       | REF-V3 X1 X2 X3                    | WJ X1 X2 X3                        | WJ-V3 X1 X2 X3")
+    print("    eps     | " + " | ".join(f"{k} X1 X2 X3".ljust(34) for k in READ4))
     for eps in GRID:
         print(f"    {elab(eps):7s} | " + " | ".join("  ".join(f"{tab[(eps, k)]['res'][HELD.index(nm)]:+.2e}" for nm in NAMES_X) + "  " for k in READ4))
     print("    needed shift of rdot_th at X1, X2, X3 to close the miss under REF (+(M - pred) / (r_th c)), % of |rdot_th|")
