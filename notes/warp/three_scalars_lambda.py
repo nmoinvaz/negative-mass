@@ -14,10 +14,12 @@ quotient (three_scalars.md, Lemma C). This script decides the first condition fo
                 rank N = 2 (a principal 2 x 2 minor of N is nonzero in the chart K_i = 1 of K).
     decision    over F_p the system has finitely many solutions u at a fixed angle (Singular `std`), and the finite sets of two
                 angles with different c^2 are disjoint. A jet u with u1 != 0 that satisfies L_K M = 0 on an interval of theta
-                would lie in both. The same system over F_p(z), z = c^2, has a zero-dimensional generic fiber.
+                would lie in two of them. With z = c^2 a ring variable the system has dimension 1, so only finitely many angles
+                have an infinite fiber. By the weights, a profile's jets u(r) would stay in one finite set, so w' = 0.
 
-    python3 three_scalars_lambda.py                 verify: checks, planted cases, stored Singular verdicts (no Singular)
-    python3 three_scalars_lambda.py --compute       run Singular on every case, write inputs, logs, verdicts to RAW
+    python3 three_scalars_lambda.py                 verify: checks, planted cases, stored Singular logs (no Singular), controls
+    python3 three_scalars_lambda.py --compute[=NAMES]  run Singular on the cases (not the zvar ones by default), logs to RAW
+    --no-controls   the checks alone
     python3 three_scalars_lambda.py --mutate=NAME   one control (its target checks must fail, exit 1)
     --raw=DIR   the raw folder (default ~/Source/negative-mass-raw/I176-rpi5)
 
@@ -25,8 +27,6 @@ Imported read-only from three_scalars.py: `wall_frame`, `D_jets`, `lie_numeric`,
 `simp_r`, `Dnew` and the symbols RW, CC, SS, WJ, L, Lo. The L_K M function, the system, the Singular driver and the checks are new.
 """
 import hashlib
-import itertools
-import json
 import os
 import random
 import re
