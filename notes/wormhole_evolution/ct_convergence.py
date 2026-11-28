@@ -88,7 +88,7 @@ def amp(h, A, kind="normal"):
     if mymut("amp_h"):
         return A * (1.0 + 20.0 * h)
     if mymut("ghost_h") and kind == "ghost":
-        return A * (1.0 + 60.0 * h)
+        return A * (1.0 + 400.0 * h)
     return A
 
 
