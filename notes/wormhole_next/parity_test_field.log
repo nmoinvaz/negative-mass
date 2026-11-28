@@ -1,0 +1,204 @@
+# parity_test_field.sh output of record: raw folder negative-mass-raw/I35-mac, first runs NAME_run01; script commit 50e9fa8
+# summary (declared failed sets against the failed sets that came out)
+run_o2       exit 0    20 s  failed: none               declared: none               as-declared
+run_o3       exit 0   118 s  failed: none               declared: none               as-declared
+ctl_planted  exit 0    20 s  failed: none               declared: none               as-declared
+ctl_dc       exit 1    20 s  failed: C3,C5              declared: C3,C5              as-declared
+ctl_cubic34  exit 1    20 s  failed: C5                 declared: C5                 as-declared
+ctl_mux      exit 1    18 s  failed: C1,C2,C3,C5        declared: C1,C2,C3,C5        as-declared
+ctl_taunox   exit 1    16 s  failed: C1,C2,C3,C4,C5     declared: C1,C2,C3,C4,C5     as-declared
+runner exit 0
+run_o4       exit 0   862 s  failed: none               declared: none               as-declared
+runner exit 0
+
+=================== run_o2 (exit 0)
+order 1: done  [0.2 s]
+order 2: done  [2.4 s]
+
+--- test-field series (perturbation parts)
+order 1:
+   dS_1 = x**2*(2*mu0*f(theta) + 2*w0*Derivative(f(theta), theta) + 2*f(theta))
+   dD_1 = x**3*(mu0**2*f(theta) + 2*mu0*w0*Derivative(f(theta), theta) + 3*mu0*f(theta) + w0**2*Derivative(f(theta), (theta, 2)) + 3*w0*Derivative(f(theta), theta) - 2*F(theta)**2*f(theta) + 2*f(theta)) + x*Kt1(theta)
+   dG_1 = 0;  dB_2 = 0
+order 2:
+   dS_2 = x**4*(mu0**3*f(theta) + 3*mu0**2*w0*Derivative(f(theta), theta) + 6*mu0**2*f(theta) + 3*mu0*w0**2*Derivative(f(theta), (theta, 2)) + 12*mu0*w0*Derivative(f(theta), theta) - 4*mu0*F(theta)**2*f(theta) + 11*mu0*f(theta) + w0**3*Derivative(f(theta), (theta, 3)) + 6*w0**2*Derivative(f(theta), (theta, 2)) - 4*w0*F(theta)**2*Derivative(f(theta), theta) - 4*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 11*w0*Derivative(f(theta), theta) - 8*F(theta)**2*f(theta) + 6*f(theta)) + x**2*(2*mu0*F(theta)**2*f(theta) + mu0*Kt1(theta) - 2*mu0*f(theta) + 2*mu1*f(theta) + 2*w0*F(theta)**2*Derivative(f(theta), theta) + w0*Derivative(Kt1(theta), theta) - 2*w0*Derivative(f(theta), theta) + 2*w1*Derivative(f(theta), theta) + 2*F(theta)**2*f(theta) + Kt1(theta) - 2*f(theta))
+   dD_2 = x**5*(mu0**4*f(theta)/4 + mu0**3*w0*Derivative(f(theta), theta) + 5*mu0**3*f(theta)/2 + 3*mu0**2*w0**2*Derivative(f(theta), (theta, 2))/2 + 15*mu0**2*w0*Derivative(f(theta), theta)/2 - 2*mu0**2*F(theta)**2*f(theta) + 35*mu0**2*f(theta)/4 + mu0*w0**3*Derivative(f(theta), (theta, 3)) + 15*mu0*w0**2*Derivative(f(theta), (theta, 2))/2 - 4*mu0*w0*F(theta)**2*Derivative(f(theta), theta) - 3*mu0*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 35*mu0*w0*Derivative(f(theta), theta)/2 - 9*mu0*F(theta)**2*f(theta) + 25*mu0*f(theta)/2 + w0**4*Derivative(f(theta), (theta, 4))/4 + 5*w0**3*Derivative(f(theta), (theta, 3))/2 - 2*w0**2*F(theta)**2*Derivative(f(theta), (theta, 2)) - 2*w0**2*F(theta)*f(theta)*Derivative(F(theta), (theta, 2)) - 3*w0**2*F(theta)*Derivative(F(theta), theta)*Derivative(f(theta), theta) - w0**2*f(theta)*Derivative(F(theta), theta)**2 + 35*w0**2*Derivative(f(theta), (theta, 2))/4 - 9*w0*F(theta)**2*Derivative(f(theta), theta) - 11*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 25*w0*Derivative(f(theta), theta)/2 + 3*F(theta)**4*f(theta) - 12*F(theta)**2*f(theta) + 6*f(theta)) + x**3*(2*mu0**2*F(theta)**2*f(theta) + mu0**2*Kt1(theta)/2 - mu0**2*f(theta) + 2*mu0*mu1*f(theta) + 4*mu0*w0*F(theta)**2*Derivative(f(theta), theta) + 2*mu0*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + mu0*w0*Derivative(Kt1(theta), theta) - 2*mu0*w0*Derivative(f(theta), theta) + 2*mu0*w1*Derivative(f(theta), theta) + 6*mu0*F(theta)**2*f(theta) + 3*mu0*Kt1(theta)/2 - 3*mu0*f(theta) + 2*mu1*w0*Derivative(f(theta), theta) + 3*mu1*f(theta) + 2*w0**2*F(theta)**2*Derivative(f(theta), (theta, 2)) + 2*w0**2*F(theta)*Derivative(F(theta), theta)*Derivative(f(theta), theta) + w0**2*Derivative(Kt1(theta), (theta, 2))/2 - w0**2*Derivative(f(theta), (theta, 2)) + 2*w0*w1*Derivative(f(theta), (theta, 2)) + 6*w0*F(theta)**2*Derivative(f(theta), theta) + 2*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 3*w0*Derivative(Kt1(theta), theta)/2 - 3*w0*Derivative(f(theta), theta) + 3*w1*Derivative(f(theta), theta) - F(theta)**2*Kt1(theta) + 8*F(theta)**2*f(theta) - 2*F(theta)*K1(theta)*f(theta) + Kt1(theta) - 2*f(theta)) + x*Kt2(theta)
+   dG_2 = 0;  dB_3 = 0
+
+mode test, order N = 2, mutate none, planted False, inner reference test (cubic coefficient a = 1/4), 19.9 s
+mu_0..mu_1, f and the K_k enter the perturbation series as free parameters: True
+C1: PASS  0 condition(s)
+C2: PASS  0 violation(s)
+C3: PASS  first nonzero orders of the raw residuals: E1 4, E2 4, E3 3, E4 3, E3t 3, E4t 3; wanted E3, E4, E3t, E4t at 3, E1, E2 at 4
+C4: PASS  background differs from largeD_expand.py / expand_pert.py (sign restored): []; perturbation differs from expand_pert.py (sign restored): []; CLD's conditions 0 (perturbation compared in the full mode only)
+C5: PASS  0 mismatch(es) of top-degree parts against the inner system, a = 1/4
+RECORD (not a criterion): expand_pert.py as it stands differs from largeD_expand.py in the background at ['G_1', 'G_2', 'S_2', 'D_2'], and its c = 1 - sum eps^k G_k breaks the exact E1 first at order 2; its conditions: 0
+FAILED: none
+
+=================== run_o3 (exit 0)
+
+mode test, order N = 3, mutate none, planted False, inner reference test (cubic coefficient a = 1/4), 117.6 s
+mu_0..mu_2, f and the K_k enter the perturbation series as free parameters: True
+C1: PASS  0 condition(s)
+C2: PASS  0 violation(s)
+C3: PASS  first nonzero orders of the raw residuals: E1 5, E2 5, E3 4, E4 4, E3t 4, E4t 4; wanted E3, E4, E3t, E4t at 4, E1, E2 at 5
+C4: PASS  background differs from largeD_expand.py / expand_pert.py (sign restored): []; perturbation differs from expand_pert.py (sign restored): []; CLD's conditions 0 (perturbation compared in the full mode only)
+C5: PASS  0 mismatch(es) of top-degree parts against the inner system, a = 1/4
+RECORD (not a criterion): expand_pert.py as it stands differs from largeD_expand.py in the background at ['G_1', 'G_2', 'S_2', 'D_2'], and its c = 1 - sum eps^k G_k breaks the exact E1 first at order 2; its conditions: 0
+FAILED: none
+
+=================== run_o4 (exit 0)
+
+mode test, order N = 4, mutate none, planted False, inner reference test (cubic coefficient a = 1/4), 861.0 s
+mu_0..mu_3, f and the K_k enter the perturbation series as free parameters: True
+C1: PASS  0 condition(s)
+C2: PASS  0 violation(s)
+C3: PASS  first nonzero orders of the raw residuals: E1 6, E2 6, E3 5, E4 5, E3t 5, E4t 5; wanted E3, E4, E3t, E4t at 5, E1, E2 at 6
+C4: PASS  background differs from largeD_expand.py / expand_pert.py (sign restored): []; perturbation differs from expand_pert.py (sign restored): []; CLD's conditions 0 (perturbation compared in the full mode only)
+C5: PASS  0 mismatch(es) of top-degree parts against the inner system, a = 1/4
+RECORD (not a criterion): expand_pert.py as it stands differs from largeD_expand.py in the background at ['G_1', 'G_2', 'S_2', 'D_2'], and its c = 1 - sum eps^k G_k breaks the exact E1 first at order 2; its conditions: 0
+FAILED: none
+
+=================== ctl_planted (exit 0)
+
+mode full, order N = 2, mutate none, planted True, inner reference full (cubic coefficient a = 3/4), 18.9 s
+mu_0..mu_1, f and the K_k enter the perturbation series as free parameters: True
+C1: PASS  0 condition(s)
+C2: PASS  0 violation(s)
+C3: PASS  first nonzero orders of the raw residuals: E1 4, E2 4, E3 3, E4 3, E3t 2, E4t 2; wanted E3, E4, E3t, E4t at 3, E1, E2 at 4 (E3t, E4t not asked in the planted run)
+C4: PASS  background differs from largeD_expand.py / expand_pert.py (sign restored): []; perturbation differs from expand_pert.py (sign restored): []; CLD's conditions 0
+C5: PASS  0 mismatch(es) of top-degree parts against the inner system, a = 3/4
+RECORD (not a criterion): expand_pert.py as it stands differs from largeD_expand.py in the background at ['G_1', 'G_2', 'S_2', 'D_2'], and its c = 1 - sum eps^k G_k breaks the exact E1 first at order 2; its conditions: 0
+FAILED: none
+
+=================== ctl_dc (exit 1)
+
+mode full, order N = 2, mutate dc, planted False, inner reference test (cubic coefficient a = 1/4), 19.7 s
+mu_0..mu_1, f and the K_k enter the perturbation series as free parameters: True
+C1: PASS  0 condition(s)
+C2: PASS  0 violation(s)
+C3: FAIL  first nonzero orders of the raw residuals: E1 4, E2 4, E3 3, E4 3, E3t 2, E4t 2; wanted E3, E4, E3t, E4t at 3, E1, E2 at 4
+C4: PASS  background differs from largeD_expand.py / expand_pert.py (sign restored): []; perturbation differs from expand_pert.py (sign restored): []; CLD's conditions 0
+C5: FAIL  5 mismatch(es) of top-degree parts against the inner system, a = 1/4
+RECORD (not a criterion): expand_pert.py as it stands differs from largeD_expand.py in the background at ['G_1', 'G_2', 'S_2', 'D_2'], and its c = 1 - sum eps^k G_k breaks the exact E1 first at order 2; its conditions: 0
+INNER MISMATCH D_1 pert x^3 
+     outer: mu0**2*f(theta) + 2*mu0*w0*Derivative(f(theta), theta) + 3*mu0*f(theta) + w0**2*Derivative(f(theta), (theta, 2)) + 3*w0*Derivative(f(theta), theta) - 6*F(theta)**2*f(theta) + 2*f(theta) 
+     inner: mu0**2*f(theta) + 2*mu0*w0*Derivative(f(theta), theta) + 3*mu0*f(theta) + w0**2*Derivative(f(theta), (theta, 2)) + 3*w0*Derivative(f(theta), theta) - 2*F(theta)**2*f(theta) + 2*f(theta)
+INNER MISMATCH D_2 pert x^5 
+     outer: (mu0**4*f(theta) + 4*mu0**3*w0*Derivative(f(theta), theta) + 10*mu0**3*f(theta) + 6*mu0**2*w0**2*Derivative(f(theta), (theta, 2)) + 30*mu0**2*w0*Derivative(f(theta), theta) - 16*mu0**2*F(theta)**2*f(theta) + 35*mu0**2*f(theta) + 4*mu0*w0**3*Derivative(f(theta), (theta, 3)) + 30*mu0*w0**2*Derivative(f(theta), (theta, 2)) - 32*mu0*w0*F(theta)**2*Derivative(f(theta), theta) - 32*mu0*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 70*mu0*w0*Derivative(f(theta), theta) - 80*mu0*F(theta)**2*f(theta) + 50*mu0*f(theta) + w0**4*Derivative(f(theta), (theta, 4)) + 10*w0**3*Derivative(f(theta), (theta, 3)) - 16*w0**2*F(theta)**2*Derivative(f(theta), (theta, 2)) - 32*w0**2*F(theta)*f(theta)*Derivative(F(theta), (theta, 2)) - 32*w0**2*F(theta)*Derivative(F(theta), theta)*Derivative(f(theta), theta) - 16*w0**2*f(theta)*Derivative(F(theta), theta)**2 + 35*w0**2*Derivative(f(theta), (theta, 2)) - 80*w0*F(theta)**2*Derivative(f(theta), theta) - 160*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 50*w0*Derivative(f(theta), theta) + 60*F(theta)**4*f(theta) - 144*F(theta)**2*f(theta) + 24*f(theta))/4 
+     inner: (mu0**4*f(theta) + 4*mu0**3*w0*Derivative(f(theta), theta) + 10*mu0**3*f(theta) + 6*mu0**2*w0**2*Derivative(f(theta), (theta, 2)) + 30*mu0**2*w0*Derivative(f(theta), theta) - 8*mu0**2*F(theta)**2*f(theta) + 35*mu0**2*f(theta) + 4*mu0*w0**3*Derivative(f(theta), (theta, 3)) + 30*mu0*w0**2*Derivative(f(theta), (theta, 2)) - 16*mu0*w0*F(theta)**2*Derivative(f(theta), theta) - 12*mu0*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 70*mu0*w0*Derivative(f(theta), theta) - 36*mu0*F(theta)**2*f(theta) + 50*mu0*f(theta) + w0**4*Derivative(f(theta), (theta, 4)) + 10*w0**3*Derivative(f(theta), (theta, 3)) - 8*w0**2*F(theta)**2*Derivative(f(theta), (theta, 2)) - 8*w0**2*F(theta)*f(theta)*Derivative(F(theta), (theta, 2)) - 12*w0**2*F(theta)*Derivative(F(theta), theta)*Derivative(f(theta), theta) - 4*w0**2*f(theta)*Derivative(F(theta), theta)**2 + 35*w0**2*Derivative(f(theta), (theta, 2)) - 36*w0*F(theta)**2*Derivative(f(theta), theta) - 44*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 50*w0*Derivative(f(theta), theta) + 12*F(theta)**4*f(theta) - 48*F(theta)**2*f(theta) + 24*f(theta))/4
+INNER MISMATCH c_1 pert x^2 
+     outer: 2*F(theta)*f(theta) 
+     inner: 0
+INNER MISMATCH S_2 pert x^4 
+     outer: mu0**3*f(theta) + 3*mu0**2*w0*Derivative(f(theta), theta) + 6*mu0**2*f(theta) + 3*mu0*w0**2*Derivative(f(theta), (theta, 2)) + 12*mu0*w0*Derivative(f(theta), theta) - 8*mu0*F(theta)**2*f(theta) + 11*mu0*f(theta) + w0**3*Derivative(f(theta), (theta, 3)) + 6*w0**2*Derivative(f(theta), (theta, 2)) - 8*w0*F(theta)**2*Derivative(f(theta), theta) - 16*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 11*w0*Derivative(f(theta), theta) - 24*F(theta)**2*f(theta) + 6*f(theta) 
+     inner: mu0**3*f(theta) + 3*mu0**2*w0*Derivative(f(theta), theta) + 6*mu0**2*f(theta) + 3*mu0*w0**2*Derivative(f(theta), (theta, 2)) + 12*mu0*w0*Derivative(f(theta), theta) - 4*mu0*F(theta)**2*f(theta) + 11*mu0*f(theta) + w0**3*Derivative(f(theta), (theta, 3)) + 6*w0**2*Derivative(f(theta), (theta, 2)) - 4*w0*F(theta)**2*Derivative(f(theta), theta) - 4*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 11*w0*Derivative(f(theta), theta) - 8*F(theta)**2*f(theta) + 6*f(theta)
+INNER MISMATCH c_2 pert x^4 
+     outer: (mu0**2*F(theta)*f(theta) + 2*mu0*w0*F(theta)*Derivative(f(theta), theta) + 3*mu0*F(theta)*f(theta) + w0**2*F(theta)*Derivative(f(theta), (theta, 2)) + w0**2*f(theta)*Derivative(F(theta), (theta, 2)) + 3*w0*F(theta)*Derivative(f(theta), theta) + 3*w0*f(theta)*Derivative(F(theta), theta) - 4*F(theta)**3*f(theta) + 4*F(theta)*f(theta))/2 
+     inner: 0
+FAILED: C3,C5
+
+=================== ctl_cubic34 (exit 1)
+
+mode test, order N = 2, mutate cubic34, planted False, inner reference dc0 (cubic coefficient a = 3/4), 18.5 s
+mu_0..mu_1, f and the K_k enter the perturbation series as free parameters: True
+C1: PASS  0 condition(s)
+C2: PASS  0 violation(s)
+C3: PASS  first nonzero orders of the raw residuals: E1 4, E2 4, E3 3, E4 3, E3t 3, E4t 3; wanted E3, E4, E3t, E4t at 3, E1, E2 at 4
+C4: PASS  background differs from largeD_expand.py / expand_pert.py (sign restored): []; perturbation differs from expand_pert.py (sign restored): []; CLD's conditions 0 (perturbation compared in the full mode only)
+C5: FAIL  3 mismatch(es) of top-degree parts against the inner system, a = 3/4
+RECORD (not a criterion): expand_pert.py as it stands differs from largeD_expand.py in the background at ['G_1', 'G_2', 'S_2', 'D_2'], and its c = 1 - sum eps^k G_k breaks the exact E1 first at order 2; its conditions: 0
+INNER MISMATCH D_1 pert x^3 
+     outer: mu0**2*f(theta) + 2*mu0*w0*Derivative(f(theta), theta) + 3*mu0*f(theta) + w0**2*Derivative(f(theta), (theta, 2)) + 3*w0*Derivative(f(theta), theta) - 2*F(theta)**2*f(theta) + 2*f(theta) 
+     inner: mu0**2*f(theta) + 2*mu0*w0*Derivative(f(theta), theta) + 3*mu0*f(theta) + w0**2*Derivative(f(theta), (theta, 2)) + 3*w0*Derivative(f(theta), theta) - 6*F(theta)**2*f(theta) + 2*f(theta)
+INNER MISMATCH D_2 pert x^5 
+     outer: (mu0**4*f(theta) + 4*mu0**3*w0*Derivative(f(theta), theta) + 10*mu0**3*f(theta) + 6*mu0**2*w0**2*Derivative(f(theta), (theta, 2)) + 30*mu0**2*w0*Derivative(f(theta), theta) - 8*mu0**2*F(theta)**2*f(theta) + 35*mu0**2*f(theta) + 4*mu0*w0**3*Derivative(f(theta), (theta, 3)) + 30*mu0*w0**2*Derivative(f(theta), (theta, 2)) - 16*mu0*w0*F(theta)**2*Derivative(f(theta), theta) - 12*mu0*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 70*mu0*w0*Derivative(f(theta), theta) - 36*mu0*F(theta)**2*f(theta) + 50*mu0*f(theta) + w0**4*Derivative(f(theta), (theta, 4)) + 10*w0**3*Derivative(f(theta), (theta, 3)) - 8*w0**2*F(theta)**2*Derivative(f(theta), (theta, 2)) - 8*w0**2*F(theta)*f(theta)*Derivative(F(theta), (theta, 2)) - 12*w0**2*F(theta)*Derivative(F(theta), theta)*Derivative(f(theta), theta) - 4*w0**2*f(theta)*Derivative(F(theta), theta)**2 + 35*w0**2*Derivative(f(theta), (theta, 2)) - 36*w0*F(theta)**2*Derivative(f(theta), theta) - 44*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 50*w0*Derivative(f(theta), theta) + 12*F(theta)**4*f(theta) - 48*F(theta)**2*f(theta) + 24*f(theta))/4 
+     inner: (mu0**4*f(theta) + 4*mu0**3*w0*Derivative(f(theta), theta) + 10*mu0**3*f(theta) + 6*mu0**2*w0**2*Derivative(f(theta), (theta, 2)) + 30*mu0**2*w0*Derivative(f(theta), theta) - 16*mu0**2*F(theta)**2*f(theta) + 35*mu0**2*f(theta) + 4*mu0*w0**3*Derivative(f(theta), (theta, 3)) + 30*mu0*w0**2*Derivative(f(theta), (theta, 2)) - 32*mu0*w0*F(theta)**2*Derivative(f(theta), theta) - 28*mu0*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 70*mu0*w0*Derivative(f(theta), theta) - 76*mu0*F(theta)**2*f(theta) + 50*mu0*f(theta) + w0**4*Derivative(f(theta), (theta, 4)) + 10*w0**3*Derivative(f(theta), (theta, 3)) - 16*w0**2*F(theta)**2*Derivative(f(theta), (theta, 2)) - 24*w0**2*F(theta)*f(theta)*Derivative(F(theta), (theta, 2)) - 28*w0**2*F(theta)*Derivative(F(theta), theta)*Derivative(f(theta), theta) - 12*w0**2*f(theta)*Derivative(F(theta), theta)**2 + 35*w0**2*Derivative(f(theta), (theta, 2)) - 76*w0*F(theta)**2*Derivative(f(theta), theta) - 124*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 50*w0*Derivative(f(theta), theta) + 60*F(theta)**4*f(theta) - 120*F(theta)**2*f(theta) + 24*f(theta))/4
+INNER MISMATCH S_2 pert x^4 
+     outer: mu0**3*f(theta) + 3*mu0**2*w0*Derivative(f(theta), theta) + 6*mu0**2*f(theta) + 3*mu0*w0**2*Derivative(f(theta), (theta, 2)) + 12*mu0*w0*Derivative(f(theta), theta) - 4*mu0*F(theta)**2*f(theta) + 11*mu0*f(theta) + w0**3*Derivative(f(theta), (theta, 3)) + 6*w0**2*Derivative(f(theta), (theta, 2)) - 4*w0*F(theta)**2*Derivative(f(theta), theta) - 4*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 11*w0*Derivative(f(theta), theta) - 8*F(theta)**2*f(theta) + 6*f(theta) 
+     inner: mu0**3*f(theta) + 3*mu0**2*w0*Derivative(f(theta), theta) + 6*mu0**2*f(theta) + 3*mu0*w0**2*Derivative(f(theta), (theta, 2)) + 12*mu0*w0*Derivative(f(theta), theta) - 8*mu0*F(theta)**2*f(theta) + 11*mu0*f(theta) + w0**3*Derivative(f(theta), (theta, 3)) + 6*w0**2*Derivative(f(theta), (theta, 2)) - 8*w0*F(theta)**2*Derivative(f(theta), theta) - 12*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 11*w0*Derivative(f(theta), theta) - 20*F(theta)**2*f(theta) + 6*f(theta)
+FAILED: C5
+
+=================== ctl_mux (exit 1)
+
+mode test, order N = 2, mutate mux, planted False, inner reference test (cubic coefficient a = 1/4), 17.6 s
+mu_0..mu_1, f and the K_k enter the perturbation series as free parameters: True
+C1: FAIL  2 condition(s)
+C2: FAIL  6 violation(s)
+C3: FAIL  first nonzero orders of the raw residuals: E1 4, E2 4, E3 3, E4 3, E3t 1, E4t 1; wanted E3, E4, E3t, E4t at 3, E1, E2 at 4
+C4: PASS  background differs from largeD_expand.py / expand_pert.py (sign restored): []; perturbation differs from expand_pert.py (sign restored): []; CLD's conditions 0 (perturbation compared in the full mode only)
+C5: FAIL  4 mismatch(es) of top-degree parts against the inner system, a = 1/4
+RECORD (not a criterion): expand_pert.py as it stands differs from largeD_expand.py in the background at ['G_1', 'G_2', 'S_2', 'D_2'], and its c = 1 - sum eps^k G_k breaks the exact E1 first at order 2; its conditions: 0
+CONDITION sum order 1 pert: x^1 term (x log x at the centre) :
+     2*mu0**2*f(theta)
+CONDITION sum order 2 pert: x^1 term (x log x at the centre) :
+     mu0*(2*mu0*F(theta)**2*f(theta) + mu0*Kt1(theta) + 4*mu1*f(theta))
+STRUCTURE S_1 pert: term x^1, coefficient 2*mu0*f(theta)
+STRUCTURE D_1 pert - xK_1: term x^2, coefficient 4*mu0*(w0*Derivative(f(theta), theta) + f(theta))
+STRUCTURE S_2 pert: term x^1, coefficient 2*mu0*F(theta)**2*f(theta) + mu0*Kt1(theta) + 2*mu1*f(theta)
+STRUCTURE S_2 pert: term x^3, coefficient mu0*(5*w0**2*Derivative(f(theta), (theta, 2)) + 15*w0*Derivative(f(theta), theta) - 4*F(theta)**2*f(theta) + 10*f(theta))
+STRUCTURE D_2 pert - xK_2: term x^2, coefficient 2*(2*mu0**3*w0*Derivative(f(theta), theta) + 2*mu0**3*f(theta) + 4*mu0*w0*F(theta)**2*Derivative(f(theta), theta) + 2*mu0*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + mu0*w0*Derivative(Kt1(theta), theta) - mu0*w0*Derivative(f(theta), theta) + 2*mu0*w1*Derivative(f(theta), theta) + 4*mu0*F(theta)**2*f(theta) + mu0*Kt1(theta) - mu0*f(theta) + 2*mu1*w0*Derivative(f(theta), theta) + 2*mu1*f(theta))
+STRUCTURE D_2 pert - xK_2: term x^4, coefficient 2*mu0*(3*w0**3*Derivative(f(theta), (theta, 3)) + 18*w0**2*Derivative(f(theta), (theta, 2)) - 10*w0*F(theta)**2*Derivative(f(theta), theta) - 6*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 33*w0*Derivative(f(theta), theta) - 16*F(theta)**2*f(theta) + 18*f(theta))/3
+INNER MISMATCH D_1 pert x^3 
+     outer: w0**2*Derivative(f(theta), (theta, 2)) + 3*w0*Derivative(f(theta), theta) - 2*F(theta)**2*f(theta) + 2*f(theta) 
+     inner: mu0**2*f(theta) + 2*mu0*w0*Derivative(f(theta), theta) + 3*mu0*f(theta) + w0**2*Derivative(f(theta), (theta, 2)) + 3*w0*Derivative(f(theta), theta) - 2*F(theta)**2*f(theta) + 2*f(theta)
+INNER MISMATCH D_2 pert x^5 
+     outer: (w0**4*Derivative(f(theta), (theta, 4)) + 10*w0**3*Derivative(f(theta), (theta, 3)) - 8*w0**2*F(theta)**2*Derivative(f(theta), (theta, 2)) - 8*w0**2*F(theta)*f(theta)*Derivative(F(theta), (theta, 2)) - 12*w0**2*F(theta)*Derivative(F(theta), theta)*Derivative(f(theta), theta) - 4*w0**2*f(theta)*Derivative(F(theta), theta)**2 + 35*w0**2*Derivative(f(theta), (theta, 2)) - 36*w0*F(theta)**2*Derivative(f(theta), theta) - 44*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 50*w0*Derivative(f(theta), theta) + 12*F(theta)**4*f(theta) - 48*F(theta)**2*f(theta) + 24*f(theta))/4 
+     inner: (mu0**4*f(theta) + 4*mu0**3*w0*Derivative(f(theta), theta) + 10*mu0**3*f(theta) + 6*mu0**2*w0**2*Derivative(f(theta), (theta, 2)) + 30*mu0**2*w0*Derivative(f(theta), theta) - 8*mu0**2*F(theta)**2*f(theta) + 35*mu0**2*f(theta) + 4*mu0*w0**3*Derivative(f(theta), (theta, 3)) + 30*mu0*w0**2*Derivative(f(theta), (theta, 2)) - 16*mu0*w0*F(theta)**2*Derivative(f(theta), theta) - 12*mu0*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 70*mu0*w0*Derivative(f(theta), theta) - 36*mu0*F(theta)**2*f(theta) + 50*mu0*f(theta) + w0**4*Derivative(f(theta), (theta, 4)) + 10*w0**3*Derivative(f(theta), (theta, 3)) - 8*w0**2*F(theta)**2*Derivative(f(theta), (theta, 2)) - 8*w0**2*F(theta)*f(theta)*Derivative(F(theta), (theta, 2)) - 12*w0**2*F(theta)*Derivative(F(theta), theta)*Derivative(f(theta), theta) - 4*w0**2*f(theta)*Derivative(F(theta), theta)**2 + 35*w0**2*Derivative(f(theta), (theta, 2)) - 36*w0*F(theta)**2*Derivative(f(theta), theta) - 44*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 50*w0*Derivative(f(theta), theta) + 12*F(theta)**4*f(theta) - 48*F(theta)**2*f(theta) + 24*f(theta))/4
+INNER MISMATCH S_1 pert x^2 
+     outer: 2*(w0*Derivative(f(theta), theta) + f(theta)) 
+     inner: 2*(mu0*f(theta) + w0*Derivative(f(theta), theta) + f(theta))
+INNER MISMATCH S_2 pert x^4 
+     outer: w0**3*Derivative(f(theta), (theta, 3)) + 6*w0**2*Derivative(f(theta), (theta, 2)) - 4*w0*F(theta)**2*Derivative(f(theta), theta) - 4*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 11*w0*Derivative(f(theta), theta) - 8*F(theta)**2*f(theta) + 6*f(theta) 
+     inner: mu0**3*f(theta) + 3*mu0**2*w0*Derivative(f(theta), theta) + 6*mu0**2*f(theta) + 3*mu0*w0**2*Derivative(f(theta), (theta, 2)) + 12*mu0*w0*Derivative(f(theta), theta) - 4*mu0*F(theta)**2*f(theta) + 11*mu0*f(theta) + w0**3*Derivative(f(theta), (theta, 3)) + 6*w0**2*Derivative(f(theta), (theta, 2)) - 4*w0*F(theta)**2*Derivative(f(theta), theta) - 4*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 11*w0*Derivative(f(theta), theta) - 8*F(theta)**2*f(theta) + 6*f(theta)
+FAILED: C1,C2,C3,C5
+
+=================== ctl_taunox (exit 1)
+
+mode test, order N = 2, mutate taunox, planted False, inner reference test (cubic coefficient a = 1/4), 15.1 s
+mu_0..mu_1, f and the K_k enter the perturbation series as free parameters: True
+C1: FAIL  4 condition(s)
+C2: FAIL  14 violation(s)
+C3: FAIL  first nonzero orders of the raw residuals: E1 4, E2 4, E3 1, E4 1, E3t 1, E4t 1; wanted E3, E4, E3t, E4t at 3, E1, E2 at 4
+C4: FAIL  background differs from largeD_expand.py / expand_pert.py (sign restored): ['S_1', 'D_1', 'B_3', 'G_2', 'S_2', 'D_2', 'S_1 (expand_pert, sign restored)', 'D_1 (expand_pert, sign restored)', 'B_3 (expand_pert, sign restored)', 'G_2 (expand_pert, sign restored)', 'S_2 (expand_pert, sign restored)', 'D_2 (expand_pert, sign restored)']; perturbation differs from expand_pert.py (sign restored): []; CLD's conditions 0 (perturbation compared in the full mode only)
+C5: FAIL  9 mismatch(es) of top-degree parts against the inner system, a = 1/4
+RECORD (not a criterion): expand_pert.py as it stands differs from largeD_expand.py in the background at ['G_1', 'G_2', 'S_2', 'D_2'], and its c = 1 - sum eps^k G_k breaks the exact E1 first at order 2; its conditions: 0
+CONDITION sum order 1 bg: x^1 term (x log x at the centre) :
+     2*w0**2*Derivative(F(theta), (theta, 2))
+CONDITION sum order 1 pert: x^1 term (x log x at the centre) :
+     2*(mu0**2*f(theta) + 2*mu0*w0*Derivative(f(theta), theta) + w0**2*Derivative(f(theta), (theta, 2)))
+CONDITION sum order 2 bg: x^1 term (x log x at the centre) :
+     w0*(2*w0*F(theta)**2*Derivative(F(theta), (theta, 2)) + 4*w0*F(theta)*Derivative(F(theta), theta)**2 + w0*Derivative(K1(theta), (theta, 2)) + 4*w1*Derivative(F(theta), (theta, 2)))
+CONDITION sum order 2 pert: x^1 term (x log x at the centre) :
+     2*mu0**2*F(theta)**2*f(theta) + mu0**2*Kt1(theta) + 4*mu0*mu1*f(theta) + 4*mu0*w0*F(theta)**2*Derivative(f(theta), theta) + 4*mu0*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 2*mu0*w0*Derivative(Kt1(theta), theta) + 4*mu0*w1*Derivative(f(theta), theta) + 4*mu1*w0*Derivative(f(theta), theta) + 2*w0**2*F(theta)**2*Derivative(f(theta), (theta, 2)) + 4*w0**2*F(theta)*Derivative(F(theta), theta)*Derivative(f(theta), theta) + w0**2*Derivative(Kt1(theta), (theta, 2)) + 4*w0*w1*Derivative(f(theta), (theta, 2))
+STRUCTURE S_1 bg: term x^1, coefficient 2*w0*Derivative(F(theta), theta)
+STRUCTURE D_1 bg - xK_1: term x^2, coefficient 4*w0*Derivative(F(theta), theta)
+STRUCTURE S_1 pert: term x^1, coefficient 2*(mu0*f(theta) + w0*Derivative(f(theta), theta))
+STRUCTURE D_1 pert - xK_1: term x^2, coefficient 4*(mu0*f(theta) + w0*Derivative(f(theta), theta))
+STRUCTURE S_2 bg: term x^1, coefficient 2*w0*F(theta)**2*Derivative(F(theta), theta) + w0*Derivative(K1(theta), theta) + 2*w1*Derivative(F(theta), theta)
+STRUCTURE S_2 bg: term x^3, coefficient -2*w0*(4*F(theta)**2 - 5)*Derivative(F(theta), theta)
+STRUCTURE D_2 bg - xK_2: term x^2, coefficient 2*(2*w0**3*Derivative(F(theta), (theta, 3)) + 6*w0*F(theta)**2*Derivative(F(theta), theta) - w0*Derivative(F(theta), theta) + w0*Derivative(K1(theta), theta) + 2*w1*Derivative(F(theta), theta))
+STRUCTURE D_2 bg - xK_2: term x^4, coefficient -4*w0*(19*F(theta)**2 - 9)*Derivative(F(theta), theta)/3
+STRUCTURE G_2 bg: term x^3, coefficient -8*w0*F(theta)*Derivative(F(theta), theta)/3
+STRUCTURE B_3 bg: term x^3, coefficient 8*w0*F(theta)*Derivative(F(theta), theta)
+STRUCTURE S_2 pert: term x^1, coefficient 2*mu0*F(theta)**2*f(theta) + mu0*Kt1(theta) + 2*mu1*f(theta) + 2*w0*F(theta)**2*Derivative(f(theta), theta) + w0*Derivative(Kt1(theta), theta) + 2*w1*Derivative(f(theta), theta)
+STRUCTURE S_2 pert: term x^3, coefficient -2*(2*mu0*F(theta)**2*f(theta) - 5*mu0*f(theta) + 2*w0*F(theta)**2*Derivative(f(theta), theta) + 2*w0*F(theta)*f(theta)*Derivative(F(theta), theta) - 5*w0*Derivative(f(theta), theta))
+INNER MISMATCH D_1 bg x^3 
+     outer: -2*(F(theta) - 1)*(F(theta) + 1)*F(theta) 
+     inner: w0**2*Derivative(F(theta), (theta, 2)) + 3*w0*Derivative(F(theta), theta) - 2*F(theta)**3 + 2*F(theta)
+INNER MISMATCH D_1 pert x^3 
+     outer: -2*(F(theta) - 1)*(F(theta) + 1)*f(theta) 
+     inner: mu0**2*f(theta) + 2*mu0*w0*Derivative(f(theta), theta) + 3*mu0*f(theta) + w0**2*Derivative(f(theta), (theta, 2)) + 3*w0*Derivative(f(theta), theta) - 2*F(theta)**2*f(theta) + 2*f(theta)
+INNER MISMATCH D_2 bg x^5 
+     outer: 3*(F(theta)**4 - 4*F(theta)**2 + 2)*F(theta) 
+     inner: (w0**4*Derivative(F(theta), (theta, 4)) + 10*w0**3*Derivative(F(theta), (theta, 3)) - 16*w0**2*F(theta)**2*Derivative(F(theta), (theta, 2)) - 16*w0**2*F(theta)*Derivative(F(theta), theta)**2 + 35*w0**2*Derivative(F(theta), (theta, 2)) - 80*w0*F(theta)**2*Derivative(F(theta), theta) + 50*w0*Derivative(F(theta), theta) + 12*F(theta)**5 - 48*F(theta)**3 + 24*F(theta))/4
+INNER MISMATCH D_2 pert x^5 
+     outer: 3*(F(theta)**4 - 4*F(theta)**2 + 2)*f(theta) 
+     inner: (mu0**4*f(theta) + 4*mu0**3*w0*Derivative(f(theta), theta) + 10*mu0**3*f(theta) + 6*mu0**2*w0**2*Derivative(f(theta), (theta, 2)) + 30*mu0**2*w0*Derivative(f(theta), theta) - 8*mu0**2*F(theta)**2*f(theta) + 35*mu0**2*f(theta) + 4*mu0*w0**3*Derivative(f(theta), (theta, 3)) + 30*mu0*w0**2*Derivative(f(theta), (theta, 2)) - 16*mu0*w0*F(theta)**2*Derivative(f(theta), theta) - 12*mu0*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 70*mu0*w0*Derivative(f(theta), theta) - 36*mu0*F(theta)**2*f(theta) + 50*mu0*f(theta) + w0**4*Derivative(f(theta), (theta, 4)) + 10*w0**3*Derivative(f(theta), (theta, 3)) - 8*w0**2*F(theta)**2*Derivative(f(theta), (theta, 2)) - 8*w0**2*F(theta)*f(theta)*Derivative(F(theta), (theta, 2)) - 12*w0**2*F(theta)*Derivative(F(theta), theta)*Derivative(f(theta), theta) - 4*w0**2*f(theta)*Derivative(F(theta), theta)**2 + 35*w0**2*Derivative(f(theta), (theta, 2)) - 36*w0*F(theta)**2*Derivative(f(theta), theta) - 44*w0*F(theta)*f(theta)*Derivative(F(theta), theta) + 50*w0*Derivative(f(theta), theta) + 12*F(theta)**4*f(theta) - 48*F(theta)**2*f(theta) + 24*f(theta))/4
+INNER MISMATCH S_1 bg x^2 
+     outer: 2*F(theta) 
+     inner: 2*(w0*Derivative(F(theta), theta) + F(theta))
+INNER MISMATCH S_1 pert x^2 
+     outer: 2*f(theta) 
+     inner: 2*(mu0*f(theta) + w0*Derivative(f(theta), theta) + f(theta))
+FAILED: C1,C2,C3,C4,C5
