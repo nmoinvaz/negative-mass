@@ -202,6 +202,9 @@ $c=-3/10$ ($r_S=1.363$) and on Schwarzschild; with $r_S=1$ it misses by $5\times
 ## 8. What this does not show
 
 - Any member but the four run. The identity is *proved* for the exact family at every Ellis member (S3), checked at c = −1, −1.5, −0.3, not at the other 17 of #212's black universes.
+  *Done in #310* ([static_c1_all.md](static_c1_all.md)): κ r_S c₁ = −c/π holds at all 20 members (closed forms to 7.4e-35, the double constants
+  of the slice code to 6.0e-13, the first law to 1.6e-18), and through the slice code at c = −10, −3, −0.5, −0.1, −0.01 to 1.5e-10
+  (Θ_gen + r_S c₁), at the other 15 to 1.1e-11. r_S := 1 misses by 1 − 1/r_S at every c ≠ −1.
 - That c₁ is the whole story when c₂ is gauge. At R′(ρ_h) ≠ 0 the growth of the area of the perturbed event horizon is not c₂ e^{κv} and was not computed; only the area of S is.
 - Data with tails. δφ ∼ 1/ρ and a non-compact δF at infinity (the exact mode itself) are read through cuts, as in #259; the proof of δM_ADM = −κΘ needs δφ = δF = 0 beyond a finite ρ.
 - Evolved data other than #248's classes and the exact mode, and the other static family members (is r = √L R the only regular static c₁ ≠ 0 perturbation of the fixed theory).
@@ -212,6 +215,7 @@ $c=-3/10$ ($r_S=1.363$) and on Schwarzschild; with $r_S=1$ it misses by $5\times
 
 1. **The identity at all of #212's black universes.** *What:* `static_c1_members.py` T1 and T2 (mpmath) at the 20 members of #212, and T4 (slice code) at five of them, including one with ρ_h > 1. *Why:* three members run; the
    closed form says −c/π for all. *Acceptance:* κ r_S c₁ = −c/π and dM = κ_ξ dA/(8π) to 1e-12 at all 20; Θ_gen + r_S c₁ ≤ 1e-9 at the five; `rs_one` fails at every c ≠ −1. *Depends on:* #301, #212.
+   *Done in #310* ([static_c1_all.md](static_c1_all.md)).
 2. **The invariant area growth of the event horizon at R′(ρ_h) ≠ 0.** *What:* locate the perturbed horizon from evolved data (null-ray integration or the apparent-horizon condition of #278) at c = −1.5 and read δA(v) of its
    cross-sections against c₁, c₂ and the displacement. *Why:* c₂ is pure gauge there, so the horizon-law growth is a gauge statement; the area is the invariant. *Acceptance:* δA(v)/(8π r_S) from the horizon cross-sections is gauge
    independent to 1e-6 under the pure gauge of T6 (η(0) = 0.03) and equals c₁ at v → −∞; the displacement-free reading (c₂ alone) changes by −η(0)R′ρ′(0) under it. *Depends on:* #301, #261.

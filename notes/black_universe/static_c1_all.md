@@ -172,6 +172,19 @@ $c=-3/2$, $2.67\times10^{-1}$ at $c=-3/10$ and $8.6\times10^{-1}$ at $c=-1/100$.
    as in #301. *Depends on:* #310.
 3. **The first-law identity at |c| ≪ 0.01.** *What:* T1x at c = −1e-3, −1e-4 and the double-constant floor of T1. *Why:* Sec. 1: the floor rises as 1/|c|. *Acceptance:* T1x ≤ 1e-12 and T1's measured floor reported. *Depends on:* #310.
 
+## Coordinator's review (2026-11-28)
+
+- **Scope.** The branch writes `static_c1_all.py`, `.md` and `_output.txt`, the files the issue names.
+- **Rerun on the Mac** (raw `I310-mac-review`): `derive` 21 of 21, `check` 146 of 146 and `table`, all exit 0, with the same verdicts
+  as the output of record, check for check. Roundoff-level values differ between the Mac and rpi5 (Θ_gen + r_S c₁ at c = −0.01: 1.9e-10
+  against 1.2e-10, bar 1e-9). Float64 ODE runs are expected to differ that way, and the conclusions are equal.
+- **Independent check** (`ind310.py`, the coordinator's ind301 taken to the 20 members, closed forms at 30 digits): κ r_S c₁ = −c/π to
+  1.5e-28, the first law to 3.9e-31, and r_S := 1 misses by |1 − 1/r_S| at every c ≠ −1 (3.08e-9 at c = −1.0001, 0.859 at c = −0.01).
+  The mutations `no-shift` and `rs-one` fire.
+- **Applied.** `static_c1_members.md` (Sec. 8 and task 1), the black-universe README, and Paper IV's "The static coefficient", with
+  `paper_numbers.py` at 151 strings and the mutation `t4_10`.
+- **Follow-ups.** Recommended tasks 1 to 3 are #337, #338 and #339.
+
 ## 10. Reproduce
 
 From this directory, `~/Source/negative-mass-venv314/bin/python`, one thread:
