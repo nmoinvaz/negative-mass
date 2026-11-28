@@ -1,0 +1,76 @@
+### multishoot, default backend: 30 printed digests, tests passed 58 before and 58 after, failed 0 and 0
+
+| digest | before | after | equal |
+|---|---|---|---|
+| implicit digest dd | 92ec461781147d77 | 92ec461781147d77 | yes |
+| implicit digest f64 | b124d44e9758f1a1 | b124d44e9758f1a1 | yes |
+| implicit digest od | 10f1b89a823ad3c3 | 10f1b89a823ad3c3 | yes |
+| implicit digest qd | 75902b0bf76ced2a | 75902b0bf76ced2a | yes |
+| implicit digest-full dd | 13ac06786e54ccb1 | 13ac06786e54ccb1 | yes |
+| implicit digest-full f64 | 50775575530f4fa9 | 50775575530f4fa9 | yes |
+| implicit digest-full od | 1d9549c94134d037 | 1d9549c94134d037 | yes |
+| implicit digest-full qd | b37fa8d9cb20094f | b37fa8d9cb20094f | yes |
+| plane P1 dd | e77fff8a40778c24 | e77fff8a40778c24 | yes |
+| plane P1 f64 | 7e906df2642821ce | 7e906df2642821ce | yes |
+| plane P1 qd | adc409fb3c2fa9e5 | adc409fb3c2fa9e5 | yes |
+| plane P1c dd | 79dc4a147b4a9016 | 79dc4a147b4a9016 | yes |
+| plane P1c f64 | 9460db0b7ba0a8ab | 9460db0b7ba0a8ab | yes |
+| plane P1c qd | 79376e95e7f37717 | 79376e95e7f37717 | yes |
+| plane P1c(f = 0) dd | 427fbd3f6c9e98a4 | 427fbd3f6c9e98a4 | yes |
+| plane P1c(f = 0) f64 | 4ad9854605ab62ee | 4ad9854605ab62ee | yes |
+| plane P1c(f = 0) qd | 09d4fcf483770ce5 | 09d4fcf483770ce5 | yes |
+| plane P1o od | d64903de211d3f85 | d64903de211d3f85 | yes |
+| plane P2 dd | 686f5859af670220 | 686f5859af670220 | yes |
+| plane P2 f64 | 359677d364c3b057 | 359677d364c3b057 | yes |
+| plane P2 qd | 375c304640438098 | 375c304640438098 | yes |
+| plane P3 dd | 9b6de7d3a22cd3c1 | 9b6de7d3a22cd3c1 | yes |
+| plane P3 f64 | 32ab4bcdb902f5be | 32ab4bcdb902f5be | yes |
+| plane P3 qd | 906c92ca967c44bb | 906c92ca967c44bb | yes |
+| plane_complex P1c f = 0 dd complex | 427fbd3f6c9e98a4 | 427fbd3f6c9e98a4 | yes |
+| plane_complex P1c f = 0 dd real | 427fbd3f6c9e98a4 | 427fbd3f6c9e98a4 | yes |
+| plane_complex P1c f = 0 f64 complex | 4ad9854605ab62ee | 4ad9854605ab62ee | yes |
+| plane_complex P1c f = 0 f64 real | 4ad9854605ab62ee | 4ad9854605ab62ee | yes |
+| plane_complex P1c f = 0 qd complex | 09d4fcf483770ce5 | 09d4fcf483770ce5 | yes |
+| plane_complex P1c f = 0 qd real | 09d4fcf483770ce5 | 09d4fcf483770ce5 | yes |
+
+### multishoot, portable backend: 30 printed digests, tests passed 58 before and 58 after, failed 0 and 0
+
+| digest | before | after | equal |
+|---|---|---|---|
+| implicit digest dd | 92ec461781147d77 | 92ec461781147d77 | yes |
+| implicit digest f64 | b124d44e9758f1a1 | b124d44e9758f1a1 | yes |
+| implicit digest od | 10f1b89a823ad3c3 | 10f1b89a823ad3c3 | yes |
+| implicit digest qd | 75902b0bf76ced2a | 75902b0bf76ced2a | yes |
+| implicit digest-full dd | 13ac06786e54ccb1 | 13ac06786e54ccb1 | yes |
+| implicit digest-full f64 | 50775575530f4fa9 | 50775575530f4fa9 | yes |
+| implicit digest-full od | 1d9549c94134d037 | 1d9549c94134d037 | yes |
+| implicit digest-full qd | b37fa8d9cb20094f | b37fa8d9cb20094f | yes |
+| plane P1 dd | e77fff8a40778c24 | e77fff8a40778c24 | yes |
+| plane P1 f64 | 7e906df2642821ce | 7e906df2642821ce | yes |
+| plane P1 qd | adc409fb3c2fa9e5 | adc409fb3c2fa9e5 | yes |
+| plane P1c dd | 79dc4a147b4a9016 | 79dc4a147b4a9016 | yes |
+| plane P1c f64 | 9460db0b7ba0a8ab | 9460db0b7ba0a8ab | yes |
+| plane P1c qd | 79376e95e7f37717 | 79376e95e7f37717 | yes |
+| plane P1c(f = 0) dd | 427fbd3f6c9e98a4 | 427fbd3f6c9e98a4 | yes |
+| plane P1c(f = 0) f64 | 4ad9854605ab62ee | 4ad9854605ab62ee | yes |
+| plane P1c(f = 0) qd | 09d4fcf483770ce5 | 09d4fcf483770ce5 | yes |
+| plane P1o od | d64903de211d3f85 | d64903de211d3f85 | yes |
+| plane P2 dd | 686f5859af670220 | 686f5859af670220 | yes |
+| plane P2 f64 | 359677d364c3b057 | 359677d364c3b057 | yes |
+| plane P2 qd | 375c304640438098 | 375c304640438098 | yes |
+| plane P3 dd | 9b6de7d3a22cd3c1 | 9b6de7d3a22cd3c1 | yes |
+| plane P3 f64 | 32ab4bcdb902f5be | 32ab4bcdb902f5be | yes |
+| plane P3 qd | 906c92ca967c44bb | 906c92ca967c44bb | yes |
+| plane_complex P1c f = 0 dd complex | 427fbd3f6c9e98a4 | 427fbd3f6c9e98a4 | yes |
+| plane_complex P1c f = 0 dd real | 427fbd3f6c9e98a4 | 427fbd3f6c9e98a4 | yes |
+| plane_complex P1c f = 0 f64 complex | 4ad9854605ab62ee | 4ad9854605ab62ee | yes |
+| plane_complex P1c f = 0 f64 real | 4ad9854605ab62ee | 4ad9854605ab62ee | yes |
+| plane_complex P1c f = 0 qd complex | 09d4fcf483770ce5 | 09d4fcf483770ce5 | yes |
+| plane_complex P1c f = 0 qd real | 09d4fcf483770ce5 | 09d4fcf483770ce5 | yes |
+
+### multisolver, locate suite
+
+| backend | tests passed before | after | fingerprint before | after | equal |
+|---|---|---|---|---|---|
+| default | 9 | 9 | 0x0f1c7236bd56966f | 0x0f1c7236bd56966f | yes |
+| portable | 9 | 9 | 0x0f1c7236bd56966f | 0x0f1c7236bd56966f | yes |
