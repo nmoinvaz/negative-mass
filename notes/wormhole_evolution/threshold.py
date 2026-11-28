@@ -48,7 +48,7 @@ CRIT = dict(
     agree=0.005,                                                # two finest h: primary slopes agree within 0.5 % (as G1)
     ed_events={"tol0.1": dict(tol=0.1), "rexp3": dict(rexp=3.0)}, ed_es=[4.0 + k for k in range(8)], ed_window=1,
     stall_e=8.0,                                                # the stall and formation runs at p* -/+ 1e-8
-    not_run={(4, "G"): 2},                                      # (n, family): index of the h that is not run (cost about 4 h, over the 2 h stop; accepted)
+    not_run={},                                                 # (n, family): index of an h that is not run
     planted_seeds=40, planted_cover=0.9,                        # coverage of the planted control over noise seeds
     planted_sigma=0.01,                                         # Gaussian noise of the planted series (plus quantization q = sqrt2 h)
     g6_h=(0.005 / math.sqrt(3.0), 0.0025 / math.sqrt(3.0)), g6_X=12.0,
