@@ -235,6 +235,7 @@ def check_r318():
 # --------------------------------------------------------------------------------------------------------------------
 H_LIST, E_LIST = (0.005, 0.01), (12, 11)
 MAC_BRACKET_318 = (0.014860254854163483, 0.014860254854169168)
+ROWS1, ROWS2 = {}, {}           # the rows of the last part 1 and part 2 (read by the graph script)
 
 
 def pstar_of(root, h):
@@ -408,6 +409,7 @@ def part1():
     check("V12m", "e12's m1 of the Mac within 2 sd of the realizations' own mean (the verdict centred on the mean)", all(within_m), f"differences {mac_m1[0] - mn[0]:+.4f}, {mac_m1[1] - mn[1]:+.4f}", ph=True)
     sc = out[(0.005, 11)]["sd"]["m"] * 1e-11 / (out[k]["sd"]["m"] * 1e-12)
     check("SCAL", "sd(m1) x delta at 1e-11 over that at 1e-12 (h = 0.005) is within a factor 2 of 1 (a roundoff of the threshold in p scales as 1/delta)", 0.5 <= sc <= 2.0, f"ratio {sc:.2f}", ph=True)
+    ROWS1.update(allrows)
     ph = posthoc1(allrows)
     for e in E_LIST:
         PART1_SD8[e] = out[(0.005, e)]["sd"]["m"]
@@ -474,7 +476,23 @@ def load_member(d):
     return mj, dict(np.load(f"{d}/member/locus.npz"))
 
 
-def part2(raw, runs, macs):
+def check_devrec(runs, devref):
+    """DEVREC: the pairs of record equal the development pairs bit for bit (crossing indices, ps, locus arrays), all 22."""
+    bad = []
+    for lab, _ in CENTRES:
+        for e in (12, 11):
+            try:
+                a, la = load_member(f"{runs}/{lab}/h{H2:g}/e{e}")
+                b_, lb = load_member(f"{devref}/{lab}/h{H2:g}/e{e}")
+            except OSError:
+                bad.append(f"{lab} e{e} (missing)")
+                continue
+            if not (a["cross_a"] == b_["cross_a"] and a["cross_b"] == b_["cross_b"] and a["ps"] == b_["ps"] and set(la) == set(lb) and all(np.array_equal(la[k], lb[k]) for k in la)):
+                bad.append(f"{lab} e{e}")
+    check("DEVREC", "the 22 pairs of record equal the development pairs (crossing indices, ps, locus arrays) bit for bit", not bad, ", ".join(bad[:6]))
+
+
+def part2(raw, runs, macs, devref=None):
     print(f"\n== Part 2: pairs at the Mac's p*_h + s, h = {H2:g} (runs from {runs})")
     cj = json.load(open(os.path.join(raw, "centres.json")))
     T, fit = macs[H2]
@@ -493,6 +511,8 @@ def part2(raw, runs, macs):
     check("RUNS2", "all 11 centres x 2 delta pairs of part 2 exist", not miss, ", ".join(miss[:6]))
     if miss:
         return res
+    if devref:
+        check_devrec(runs, devref)
     for e in (12, 11):
         delta = 10.0 ** (-e)
         print(f"\n    delta = 1e-{e}: centre | shift (realized) | s/delta | m1 pair 1, pair 2, mean | m1 - s/delta")
@@ -545,6 +565,8 @@ def part2(raw, runs, macs):
         lit = [abs(res[(lab, e)]["m1m"] - (-0.045)) for lab, _ in CENTRES if lab != "z0" and lab in ISSUE4]
         cor = [abs(res[(lab, e)]["m1m"] - res[(lab, e)]["s"] / delta - (-0.045)) for lab in ISSUE4]
         print(f"    delta = 1e-{e}: ISSUE (literal, against -0.045): |m1(s) + 0.045| at the four shifts {', '.join(f'{v:.4f}' for v in lit)}; after subtracting s/delta {', '.join(f'{v:.4f}' for v in cor)}")
+    ROWS2.update(res)
+    ROWS2["fit"] = out
     return res, out
 
 
@@ -606,7 +628,7 @@ def main():
                 macs = {h: mac_scan(h) for h in H_LIST}
                 for e in E_LIST:
                     PART1_SD8.setdefault(e, None)
-            part2(raw, runs, macs)
+            part2(raw, runs, macs, opts.get("devref"))
         sys.exit(finish(t0))
     raise SystemExit(__doc__)
 
