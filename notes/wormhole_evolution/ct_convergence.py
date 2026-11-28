@@ -6,8 +6,8 @@ definitions and the criteria are CRIT and MUTATIONS below, as declared in negati
     python3 ct_convergence.py job --kind=ghost --ms=0,1,2,3 --out=DIR       the S ghost pulse A = -0.05
     python3 ct_convergence.py job --kind=static --ms=0,1,2,3 --out=DIR      no pulse (A = 0): the static wormhole's own truncation collapse
     python3 ct_convergence.py analyze --raw=DIR [--i213=DIR]                every check and table, from the stored runs (exit 1 if a check fails)
-    python3 ct_convergence.py mutate --mutate=NAME [--i213=DIR]             the reduced suite with one input broken; the checks in MUTATIONS must fire
-    python3 ct_convergence.py dev [--i213=DIR]                              the reduced suite, nothing broken
+    python3 ct_convergence.py mutate --mutate=NAME [--suite=six] [--i213=DIR]   the reduced suite with one input broken; the checks in MUTATIONS must fire
+    python3 ct_convergence.py dev [--suite=six] [--i213=DIR]                the reduced suite, nothing broken (six: the normal pulse at m = 0..5, so that PRE runs)
 
 Units a = 1, 8 pi G = 1, t = (x+ + x-)/sqrt2. The evolution is dn.row_step unchanged (the row sweep of dn.evolve); only the bookkeeping differs: the sweep stops
 0.03 in x- after the first row with a trapped cell and keeps, per row, the minimum g of max(r_+, r_-) over the live cells and the trapped-cell counts. Check ST
@@ -16,6 +16,7 @@ reproduces #213's stored events and ST2 dn.evolve's stored-grid events from it.
 import json
 import math
 import os
+import subprocess
 import sys
 import time
 
@@ -50,7 +51,7 @@ CRIT = dict(
     margin=0.03,                                     # rows kept after the first trapped row, in x-
     band=(1.75, 2.25),                               # second order: log2 of the ratio of successive differences (expansion.py's order_lo, order_hi)
     ct_dt=4.0,                                       # #213's CT: |dt| <= ct_dt sqrt2 h of the coarser h
-    st_tol=1e-9,
+    st_tol=1e-9, st_g=1e-12,
     fe_x=(1.0, 1.5, 2.0, 2.5, 2.7),                  # x- at which the row minimum g is compared across h (the event is at x- = 2.77)
     gap_rel=0.02,                                    # the gap t(1e-2) - t(1e-3) at the two finest of the four h
     seed_rel=0.30,                                   # the additive-seed prediction of the h shift, relative error
@@ -61,7 +62,7 @@ CRIT = dict(
 MUTATIONS = {   # name: the checks that must fire (pass at baseline, fail under the mutation); computed on the frozen code in dev (negative-mass-raw I231-dh610/dev/)
 }
 DN_MUT = ("finder_sign", "theta_coef")
-OWN_MUT = ("interp_off", "interp_row", "amp_h", "static_pulse", "w_scale", "ratio_inv")
+OWN_MUT = ("interp_off", "interp_row", "amp_h", "ghost_h", "static_pulse", "w_scale", "ratio_inv")
 EXP_MUT = ("control_ghost",)
 
 results = []      # (id, ok)
@@ -82,9 +83,13 @@ def fmt(xs, f="{:.3e}"):
 # --------------------------------------------------------------------------------------------------------------------
 # data and the streamed sweep
 # --------------------------------------------------------------------------------------------------------------------
-def amp(h, A):
-    """amp_h: a first-order dependence of the pulse amplitude on h (a planted first-order error)."""
-    return A * (1.0 + 20.0 * h) if mymut("amp_h") else A
+def amp(h, A, kind="normal"):
+    """amp_h: a first-order dependence of the pulse amplitude on h (a planted first-order error); ghost_h: the same, steeper, for the ghost pulse only."""
+    if mymut("amp_h"):
+        return A * (1.0 + 20.0 * h)
+    if mymut("ghost_h") and kind == "ghost":
+        return A * (1.0 + 60.0 * h)
+    return A
 
 
 def data(kind, h, X=None):
@@ -92,7 +97,7 @@ def data(kind, h, X=None):
     if kind == "normal":
         return expansion.normal_data(N_DEG, h, X, amp(h, CRIT["A_normal"]))
     if kind == "ghost":
-        return expansion.s_data(N_DEG, h, X, amp(h, CRIT["A_ghost"]))
+        return expansion.s_data(N_DEG, h, X, amp(h, CRIT["A_ghost"], "ghost"))
     if kind == "static":
         return expansion.normal_data(N_DEG, h, X, CRIT["A_normal"] if mymut("static_pulse") else 0.0)
     raise ValueError(kind)
@@ -359,13 +364,20 @@ def job(argv):
         t1 = time.time()
         sw = sweep(d, CRIT["tols"], CRIT["tol_ref"], CRIT["margin"], log=print)
         secs = time.time() - t0
-        meta = dict(kind=kind, m=m, h=h, N=sw["N"], rows=sw["rows"], X=CRIT["X"], expand_row=sw["expand_row"], secs=secs, secs_data=t1 - t0,
+        meta = dict(kind=kind, m=m, h=h, N=sw["N"], rows=sw["rows"], X=CRIT["X"], expand_row=sw["expand_row"], secs=secs, secs_data=t1 - t0, commit=commit(),
                     A={"normal": CRIT["A_normal"], "ghost": CRIT["A_ghost"], "static": 0.0}[kind], tols=list(CRIT["tols"]), margin=CRIT["margin"])
         save_sweep(path, sw, meta)
         ev = cell_event(sw, CRIT["tol_ref"])
         ie = interp_event(sw, CRIT["tol_ref"])
         print(f"{kind} m = {m} h = {h:.10f}: {secs:.1f} s ({t1 - t0:.1f} s data), N = {sw['N']}, rows {sw['rows']}; tol 1e-2: first trapped cell (j, i) = "
               f"({ev['j']}, {ev['i']}) t = {ev['t']:.5f}, interpolated t = {ie['t']:.6f}" if ev and ie else f"{kind} m = {m}: no event in {sw['rows']} rows", flush=True)
+
+
+def commit():
+    try:
+        return subprocess.check_output(["git", "-C", os.path.dirname(os.path.abspath(__file__)), "rev-parse", "--short", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
+    except Exception:
+        return "unknown"
 
 
 def load_runs(raw):
@@ -378,10 +390,10 @@ def load_runs(raw):
     return S
 
 
-def mini_suite():
-    """The reduced suite for the mutation runs: normal at the four h, ghost and static at the two coarsest. A failure to build is recorded."""
+def mini_suite(six=False):
+    """The reduced suite for the mutation runs: normal at the four h (six: at m = 0..5), ghost and static at the two coarsest. A failure to build is recorded."""
     S, errs = {}, []
-    for kind, ms in (("normal", (0, 1, 2, 3)), ("ghost", (0, 1)), ("static", (0, 1))):
+    for kind, ms in (("normal", (0, 1, 2, 3, 4, 5) if six else (0, 1, 2, 3)), ("ghost", (0, 1)), ("static", (0, 1))):
         for m in ms:
             try:
                 S[(kind, m)] = sweep(data(kind, H0 / 2 ** m), CRIT["tols"], CRIT["tol_ref"], CRIT["margin"])
@@ -466,8 +478,16 @@ def analyze_suite(S, scale, i213):
                 ok &= good
                 n += 1
                 dets.append(f"{kind} m{m} tol {tol:g}: stored {tuple(ev) if ev else None}, stream {(se['j'], se['i']) if se else None}")
-            del res
-    check("ST2", "the streamed first trapped cell is the first trapped cell of dn.evolve's stored grid (dn.events_from_grid) at tol 1e-2 and 1e-3, m = 0, 1", ok if n else None, "; ".join(dets))
+            c_, up_, um_, al_ = dn.cell_fields(res)
+            sg = -1.0 if dn.mut("finder_sign") else 1.0
+            gst = np.where(al_, np.maximum(sg * up_[0], sg * um_[0]), np.inf).min(axis=0)
+            nr = S[(kind, m)]["rows"]
+            gd = float(np.max(np.abs(gst[:nr] - S[(kind, m)]["g"])))
+            ok &= gd <= CRIT["st_g"]
+            dets.append(f"{kind} m{m}: max |g stored - g stream| over {nr} rows {gd:.1e}")
+            del res, c_, up_, um_, al_
+    check("ST2", "the streamed first trapped cell is the first trapped cell of dn.evolve's stored grid (dn.events_from_grid) at tol 1e-2 and 1e-3, and the streamed row minimum g is the stored grid's "
+          "to 1e-12, at m = 0, 1", ok if n else None, "; ".join(dets))
     # ---- DG: the events are on the diagonal
     ok, dets, n = True, [], 0
     for key in sorted(S):
@@ -643,6 +663,7 @@ def main():
         sys.exit(__doc__)
     cmd, rest = argv[0], argv[1:]
     mut = raw = None
+    six = "--suite=six" in rest
     i213 = I213
     for x in rest:
         if x.startswith("--mutate="):
@@ -667,8 +688,8 @@ def main():
         bad = analyze_suite(load_runs(raw), "record", i213)
         sys.exit(1 if bad else 0)
     elif cmd in ("mutate", "dev"):
-        S = mini_suite()
-        bad = analyze_suite(S, "mini", i213)
+        S = mini_suite(six)
+        bad = analyze_suite(S, "mini6" if six else "mini", i213)
         if cmd == "mutate":
             want = set(MUTATIONS.get(mut, []))
             fired = {c.split("[")[0] for c in bad}
