@@ -31,8 +31,8 @@ That is a difference from 1/W, reported with B untuned; this note does not say w
 - **Error bars, three different things.** *OLS SE* of the primary fit: statistical, assumes independent residuals (event-row quantization √2h/√12 and
   roundoff). *Fit spread*: the envelope of s ± 2 SE over the 15 fits, so window and side choice plus noise; "agrees within its fit error" is 1/W inside it.
   *Resolution difference*: the relative difference of the primary slopes at the two finest h, bar 0.5 %.
-- Resolutions: D = 4 h = 0.02, 0.01, 0.005; D = 5 h = 0.01/√2, 0.005/√2, 0.0025/√2; D = 6 h = 0.005, 0.0025, 0.00125. G at D = 6 was run at 0.005 and 0.0025 only
-  (the third h is about 4 h, over the 2 h stop). Per the coordinator's ruling, D = 6 conclusions are drawn from h ≤ 0.0025; h = 0.005 is the coarse member.
+- Resolutions: D = 4 h = 0.02, 0.01, 0.005; D = 5 h = 0.01/√2, 0.005/√2, 0.0025/√2; D = 6 h = 0.005, 0.0025, 0.00125. G at D = 6 was run at
+  the third h in #228 (1.9 h in one thread; [g_d6.md](g_d6.md)). D = 6 conclusions use the two finest h; h = 0.005 is the coarse member.
 
 ## p*ₕ and its order
 
@@ -46,10 +46,10 @@ That is a difference from 1/W, reported with B untuned; this note does not say w
 | 5 | G | 1.12330e-02, 1.08191e-02, 1.07157e-02 | 2.001 | 1.06812e-02 |
 | 6 | S | 1.1155e-03, 2.7784e-04, 6.9396e-05 | 2.007 (2.005, 2.001) | 3.5e-07 |
 | 6 | O | 2.2329e-03, 5.5579e-04, 1.3880e-04 | 2.008 | 8.1e-07 |
-| 6 | G | 1.26577e-02, 1.10880e-02 (two h) | not computed; ratio 1.1416 | — |
+| 6 | G | 1.26577e-02, 1.10880e-02, 1.06969e-02 | 2.005 | 1.05672e-02 |
 
-The continuum p* of S and O is 0 (the unperturbed wormhole), and the Richardson values are 0 to the extrapolation error (≤ 8e-7). G's is 0.01485 (D = 4) and
-0.01068 (D = 5). p*ₕ of S falls by 3.999 to 4.015 per halving in every D (G1 of #39 found 3.999 and 4.002 at D = 4, 5).
+The continuum p* of S and O is 0 (the unperturbed wormhole), and the Richardson values are 0 to the extrapolation error (≤ 8e-7). G's is 0.01485 (D = 4),
+0.01068 (D = 5) and 0.01057 (D = 6). p*ₕ of S falls by 3.999 to 4.015 per halving in every D (G1 of #39 found 3.999 and 4.002 at D = 4, 5).
 
 ## The slope against 1/W
 
@@ -83,8 +83,9 @@ Primary joint slope ± OLS SE, collapse side alone and expansion side alone (sam
 | 6 | O | 0.00125 | 0.460325 ± 0.000791 | 0.461599 | 0.459051 | [0.452896, 0.465270] | −3.46e-3 | yes |
 | 6 | G | 0.005 | 0.990046 ± 0.026391 | 0.854538 | 1.125554 | [0.795196, 1.190386] | +1.14 | **no** |
 | 6 | G | 0.0025 | 0.994756 ± 0.026714 | 0.857876 | 1.131636 | [0.798040, 1.200660] | +1.15 | **no** |
+| 6 | G | 0.00125 | 0.996251 ± 0.027127 | 0.857151 | 1.135351 | [0.798695, 1.209563] | +1.16 | **no** |
 
-- **Resolution agreement** (two finest h run, bar 0.5 %): S 1.5e-12, 2.8e-5, 1.35e-3 at D = 4, 5, 6; O 8.9e-6, 1.9e-4, 6.2e-4; G 1.2e-3, 2.9e-4, 4.7e-3. All pass.
+- **Resolution agreement** (two finest h run, bar 0.5 %): S 1.5e-12, 2.8e-5, 1.35e-3 at D = 4, 5, 6; O 8.9e-6, 1.9e-4, 6.2e-4; G 1.2e-3, 2.9e-4, 1.5e-3 (4.7e-3 between h = 0.005 and 0.0025). All pass.
   The D = 4 S figure of 1.5e-12 is a lattice effect, not a convergence statement: event rows agree between h to within one coarse row, so the slope can take
   only values on a lattice of spacing about 3e-5, and two coincide (raw dev_11: perturbing T by 0.003 moves the slope in the fifth digit).
 - **D = 6 does not tighten toward 1/W with h.** S: −8.5e-3 (h = 0.005), −3.6e-3, −5.0e-3; O: −7.1e-3, −2.9e-3, −3.5e-3. The primary slope is 2.0σ to 2.7σ (OLS) below
@@ -118,11 +119,11 @@ and r at that cell. h-dependence: three h.
 |---|---|---|---|
 | 4 | 0.49420, 0.49414, 0.49416 (r 0.9882, 0.9881, 0.9881) | 0.49415, 0.49418, 0.49416 | 0.49515, 0.49519, 0.49544 (r 0.9901, 0.9901, 0.9907) |
 | 5 | 0.49163, 0.49194, 0.49201 (r 0.9915, 0.9918, 0.9919) | 0.49121, 0.49181, 0.49199 | 0.68602, 0.68680, 0.68719 (r 1.171, 1.172, 1.172) |
-| 6 | 0.48254, 0.48853, 0.48999 (r 0.9882, 0.9922, 0.9932) | 0.47877, 0.48789, 0.48986 | 2.57667, 2.60758 (two h; r 1.727, 1.734) |
+| 6 | 0.48254, 0.48853, 0.48999 (r 0.9882, 0.9922, 0.9932) | 0.47877, 0.48789, 0.48986 | 2.57667, 2.60758, 2.61484 (r 1.727, 1.734, 1.736) |
 
 In the first trapped cell S and O have r ≈ 0.99 a, the throat radius of the static wormhole, and
 M ≈ 0.49 a^{D−3}; the two agree to 2e-4 at the finest h, and G differs by 1.3e-3 at D = 4 and is larger at D = 5, 6 (M 0.687 and 2.6 with r 1.17 and 1.73). The h-dependence at D = 6 is second order
-(differences 0.00599, 0.00146: ratio 4.1). These are the mass where the trapped test first holds, in a gauge whose grid stretches after a horizon forms; they are not
+(differences 0.00599, 0.00146: ratio 4.1; G 0.03091, 0.00726: ratio 4.26). These are the mass where the trapped test first holds, in a gauge whose grid stretches after a horizon forms; they are not
 [SH02]'s 0.30 a or [GGS09b]'s 0.22 a, whose definitions and units are #41's question, and not a mass after the horizon has settled (#39's recommended task 3).
 
 ## What the near-critical run looks like (reported, bears on #42)
@@ -152,6 +153,13 @@ just below the primary spread [0.8633, 0.9577]; for S and O the alternatives lie
 - At D = 5 the member's radius drifts (1.07 to 1.20). The rate follows W/r_th(t), and the slope is not a single
   e-fold.
 
+**Update from #228** ([g_d6.md](g_d6.md)):
+- At D = 6 the locus levels are not a lifetime. The collapse side reaches r_min = 0.5 only for e ≤ 4, and for e ≥ 10 both sides
+  cross r_min = 2 at τ = 15.75 ± 0.03, where the tuned throat itself reaches 2.
+- The throat radius grows 1.27 → 1.59 over t = 7 to 11, and the pair's growth rate follows r_th(t)/W to −0.8 … +1.5 %.
+- For e ≥ 4.5 the collapse-side lifetime is the mode's departure time (deviation 0.1 r_th) minus 0.42 ± 0.02. Its slope per decade
+  rises from 0.71 to 0.91 over e = 3 to 9 as r_th(τ_dep)/W does, so G's fitted 0.996 is an average, not one e-fold.
+
 ## Constraint diagnostic (reported; no bar)
 
 Max |C₊₊|, |C₋₋| over the nodes of the event cell's past, along the two runs that bracket p*ₕ (last collapse, last expansion), and the same divided by the largest sum of the
@@ -168,7 +176,7 @@ maximum; the coordinator's message says "scaled as C1 does", which it does not, 
 | 5 | G | 4.70e-05, 1.18e-05, 7.67e-06 | 3.995, **1.533** |
 | 6 | S | 7.78e-05, 2.29e-05, 5.28e-05 | 3.401, **0.433** |
 | 6 | O | 7.99e-05, 3.25e-05, 5.10e-05 | 2.459, **0.637** |
-| 6 | G | 7.37e-05, 1.83e-05 (two h) | 4.032 |
+| 6 | G | 7.37e-05, 1.83e-05, 4.29e-05 | 4.032, **0.426** |
 
 The violation is truncation error where it converges: ratio 4 per halving at D = 4 in every family, and at the first halving at D = 5 and 6 (2.5 to 4.0, G at D = 6 4.03).
 **At the finest h at D = 5 and 6 it stops falling** (ratios 1.4 to 1.6 at D = 5, 0.4 to 0.6 at D = 6, i.e. larger than at h/2). Over the same halving p*ₕ keeps its second-order
@@ -233,7 +241,7 @@ critical_ghost.md §1.3 ("Has the boundary been treated as a critical phenomenon
 ## Limits
 
 - The diagonal observer. G's lifetime is read on the diagonal (expansion) or at the first trapped cell anywhere in the row (collapse); a lifetime along the throat locus is not measured.
-- G at D = 6 has two h; the third would be 4 h. G at D = 5, h = 0.00707 (BR fails): X = 22 was too short for the coarsest h, the bisection ended at 2.9e-12 with "static through X"; the series
+- G at D = 5, h = 0.00707 (BR fails): X = 22 was too short for the coarsest h, the bisection ended at 2.9e-12 with "static through X"; the series
   is intact (FM passes) and the dev run with X = 30 reached 5.7e-15.
 - 1/W is #195's; the planted check shares the fit code with the real runs, by design, and shares none of the evolution.
 - The event definition, the window and the roundoff floor are the assumptions in the answer; the p-independence of the slope under the alternative events (tolerance 0.1, rexp = 3) holds for S and O at every D
@@ -249,7 +257,7 @@ critical_ghost.md §1.3 ("Has the boundary been treated as a critical phenomenon
    is attributed to a named term; a mutation that doubles the roundoff changes it. Depends on: #39.
 3. *The roundoff floor (#40).* What: bisect with extended precision (or perturb the data at 1e-16) to see whether the 1e-11 floor is the evolution's. Acceptance: the series is smooth to the declared level in the
    extended run. Depends on: none.
-4. *G at D = 6 at the third h.* Cost about 4 h in one unit; needs a waiver of the 2 h stop. Acceptance: the three-h order of p*ₕ at D = 6 for G.
+4. *G at D = 6 at the third h.* Done by #228 ([g_d6.md](g_d6.md)): order 2.005, p* = 1.05672e-2.
 
 ## Files
 

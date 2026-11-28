@@ -146,7 +146,7 @@ the analysis takes 2 min. The sweep stores no grid.
 `threshold.md`, "What the near-critical run looks like" and "Limits": the stall table's `l` and `dl/dt` columns are a position and a drift (this note's table of members gives them at the pair of runs). Replace "the lifetime of G is that of an observer that is not at the throat … not separated here"
 by: G's lifetime in the proper time of the minimum-r locus has slope 0.8495 at D = 4 (+0.4 % over 1/W, two finest h agree to 5.5e-5), which is the e-fold of the static member at the stall (γ₁ = 0.048, r_th = 1.0028, no normal charge,
 T(γ₁) r_th = 0.847); #40's +6 % is the diagonal observer (a planted drift of 0.1 reads +7.8 %). At D = 5 the locus slope is +21 % over 1/W and the throat radius drifts (1.07 to 1.20 over t = 7 to 13) with the mode's growth rate following W/r_th(t); the
-slope is not a single e-fold. D = 6 was not run.
+slope is not a single e-fold. At D = 6 (#228) the locus levels are not a lifetime ([g_d6.md](g_d6.md)).
 
 `critical_ghost.md` §1.3, the bullet "A generic one-sided family (G…) gives slopes 6 %, 38 % and 115 % above 1/W … Its throat drifts off the line where the lifetime is read, and the cause is open (#225, #42)":
 at D = 4 the cause is the observer: with the lifetime in the locus's proper time the slope is 0.8495 and the near-critical state is the member γ₁ = 0.048, r_th = 1.003 (m₊ = +0.045, m₋ = −0.052 in the code's units, a = 1); at D = 5 the state's throat radius grows
@@ -157,7 +157,9 @@ t = 11 to 15; the h = 0.02, 0.01, 0.005 pairs agree to 3 digits) with the e-fold
 
 ## Limits
 
-- G at D = 6 was not run (#228). D = 5's member e-fold is the symmetric r_th/W: T(γ₁) is known at D = 4 only (GGS09a's family, #151/#163); the asymmetric linear mode at D = 5 is not computed (task 2).
+- G at D = 6 was run in #228 ([g_d6.md](g_d6.md)). There the levels 0.5 and 2 do not mark a lifetime: the collapse side crosses 0.5 only for e ≤ 4,
+  and both sides cross 2 at τ = 15.75 for e ≥ 10 (FA and ED fail; RA 7.1e-4 compares saturating values). The slope in the locus's proper time is not
+  defined at these levels; the departure table of `g_d6.md` replaces it. D = 5's member e-fold is the symmetric r_th/W: T(γ₁) is known at D = 4 only (GGS09a's family, #151/#163); the asymmetric linear mode at D = 5 is not computed (task 2).
 - The pair rate is read at p*ₕ ∓ 1e-9 and is a linear-regime quantity; the comparison with the series' slope (CMP2) is a statement about an average over a drifting member at D = 5.
 - The asymmetry is fitted from M(r) on two sides over r = 1.25 to 4 r_th, in the region the pulse has left (the fit's rms is 1e-5 at D = 4 and 3e-3 at D = 5); the end masses quoted are the fitted member's, not a measured asymptote (the evolution does not reach r → ∞ in the member's frame).
 - The locus is slicing dependent beyond linear order: it is the throat worldline of a static member (planted checks), and on the expanding runs it is the minimum-r curve of the grid's slices, which differs from #213's geodesic diagonal (H/W agrees to 0.3 % for the tuned member).
@@ -174,6 +176,7 @@ t = 11 to 15; the h = 0.02, 0.01, 0.005 pairs agree to 3 digits) with the e-fold
 3. **The scale drift at D = 5.** What: find what sets dr_th/dt ≈ +0.02 per unit t at D = 5 (and the relaxation at D = 4) from the pulse's normal and ghost energy, and whether it persists as h falls and as B changes. Why: it makes the lifetime a non-log law at D = 5 and 6.
    Acceptance: r_th(t) of the member against a prediction from the data's energies, or the dependence on B (0.04, 0.1, 0.2) measured at D = 5. Depends on: this note.
 4. **G at D = 6 on the locus** (with #228's third h): the locus slope and the member's drift at D = 6. Acceptance: the pair rate against W/r_th(t); RA at the two finest h. Depends on: #228.
+   Done by #228: the pair rate follows r_th(t)/W to −0.8 … +1.5 % over t = 7 to 11; RA at the two finest h is 7.1e-4.
 5. **The class bound of the expanding side.** What: rerun D = 5 A = 0.05 with X large enough for the locus to reach τ_s/τ_end ≤ 1.2 (X ≈ 160), to see whether KX's FT class holds. Acceptance: class and k at two h. Depends on: this note.
 
 ## Files

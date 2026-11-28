@@ -144,7 +144,10 @@ generic family approaches the static wormhole's neighbourhood with a throat that
 - ṙ∞ is an extrapolated constant of a fit over t in [6.5, 12] (about 9 proper time units); the runs end by t ≈ 18 to 22 (the pair at 1e-10), so whether the speed stays constant is not measured. The B = 0.04 point of the E_net^(3/2) law is 15 % low and unexplained.
 - Only p*ₕ to 1e-12 (the roundoff floor of #40) and δ = 1e-10 are used; the pair's mean removes the unstable mode to second order in δ.
 - The member fit (s_th, Q/q₀) rests on M(r) over r = 1.25 to 4 r_th, where its rms is 1e-5 to 3e-2 at D = 5 (#225's limit); Q/q₀ is a diagnostic, not a check.
-- D = 4 values are reported from two h; D = 6 was not run (#228).
+- D = 4 values are reported from two h. D = 6 was measured in #228 ([g_d6.md](g_d6.md)). At B = 0.1 the radius grows at ṙ = 0.094, 0.087, 0.079
+  (t = 8, 10, 12; two h agree to 1e-5), not toward a constant. ṙ∞ converges for B ≤ 0.07: 0.00173, 0.01144, 0.04487 at B = 0.02, 0.04, 0.07
+  (∝ B^2.7, then B^2.4). The local ṙ(8) goes as B^2.7 (0.04 to 0.07), B^2.2 (0.07 to 0.1) and B^1.1 (0.1 to 0.2), and the extrapolated p* as
+  B^2.27 (0.04 to 0.1). D = 5's |B|³ law and its constant ṙ∞/E_net^(3/2) do not carry: 0.136, 0.112, 0.083 at B = 0.02, 0.04, 0.07.
 
 ## Recommended tasks
 
@@ -154,7 +157,8 @@ generic family approaches the static wormhole's neighbourhood with a throat that
 2. **Why ṙ∞ ∝ |B|³.** What: B = 0.01, 0.014 and 0.03 at h = 0.00354 (about 25 min each) and the same B at D = 4, with p*ₕ by bisection to 1e-12; fit ṙ∞ with the window extended to t = 16 (pairs at 1e-12). Why: an odd power of B cannot come from an expansion in B². Acceptance:
    the exponent between B = 0.01 and 0.04 with its fit error; the B = 0.04 point explained or reproduced at a third h. Depends on: this note.
 3. **B = 0.2 at h = 0.00177** with a resumable bisection: needs about 2.5 h more and a waiver of the 2 h stop; not needed for the acceptance. Acceptance: the three-h order of r_th(10) − 1 at B = 0.2. Depends on: this note.
-4. **G at D = 6 on the locus** (#228's third h): the drift speed and its B dependence at D = 6. Depends on: #228, this note.
+4. **G at D = 6 on the locus** (#228's third h): the drift speed and its B dependence at D = 6. Depends on: #228, this note. Done by #228;
+   the D = 6 half of task 2 is open.
 
 ## Files
 

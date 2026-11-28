@@ -226,6 +226,26 @@ grew between the baseline and the mutated analysis; only PL2_6 changes on the fr
 3. **B = 0.2 at D = 6 with a longer triangle.** What: p*ₕ to 1e-12 at h = 0.0025 with a 3 h limit and the triangle of the pair run to t = 70. Why: the + side event lies beyond t = 34 and the bisection hit its 2 h limit. Acceptance: JOB6 met at B = 0.2; a pair at two h. Needs a waiver of the 2 h stop. Depends on: this note.
 4. **`threshold.py`'s `not_run` entry.** What: delete `not_run` from `CRIT` (one line) so `threshold.py analyze` takes the third h. Why: the driver clears it today. Acceptance: `threshold.py analyze --raw=…/runs40` reproduces `threshold_output.txt`. Depends on: this note.
 
+## Coordinator's review (2026-11-28)
+
+- **Scope.** The branch writes `g_d6.py`, `g_d6.md`, `g_d6_output.txt` and `threshold_output.txt`, the files the issue names.
+- **Reruns on the Mac** (raw `I228-mac-review`). With `not_run` removed from `threshold.CRIT` (recommended task 4, done on main),
+  `threshold.py analyze --raw=<raw>/I228-dh610/runs40` gives this branch's `threshold_output.txt` except the header, the timing and
+  one last digit. `g_d6.py analyze` gives 29 of 41 with the same 12 failures. It differs only in the ṙ∞ of the three fits marked
+  "NOT converged" (SE 4e4 to 5e4).
+- **Independent check** (`ind228.py`, shares the raw files and nothing else). K1: order 2.0051, Richardson p* 1.0567197e-2 at that
+  order, and the finest bracket equals #246's bit for bit. K2: the three diagonal slopes within 1.4e-7, the finest two 1.50e-3 apart.
+  K3: ṙ at B = 0.1, t = 8, 10, 12 within 4.7e-6 of 0.09382, 0.08723, 0.07901. Mutations `order1`, `collapse-only` and `t-not-tau` fire
+  K1, K2 and K3. Two amendments are recorded. A1: the criterion named the order-2 Richardson value, 1.0566586e-2, while `threshold.py`
+  extrapolates at the observed order. A2: `no-sides` cannot fire, because both sides share the δ grid.
+- **Discrepancy.** "Its slope per decade rises from 0.71 to 1.05 over e = 3 to 11" (Answer) is not in the output of record. The
+  departure table of `g_d6_output.txt` ends at e = 7 to 9, at 0.914 (h = 0.00125). The other notes and Paper V say 0.71 to 0.91 over
+  e = 3 to 9.
+- **Applied.** The proposals above go into `threshold.md`, `throat_locus.md`, `throat_drift.md` and Paper V. In Paper V the D = 6 row
+  of Table 1 is filled in, and Table 2 takes h = 0.00125, so G is +116 % over 1/W. The locus sentence quotes FA (14 of 34 points),
+  CMP3 (1.5 %), DR (26 %) and the departure slopes. All of these are checked by `paper_numbers.py`, which has the mutation `g6_dr`.
+- **Follow-ups.** Recommended tasks 1 to 3 are #324, #325 and #326; task 4 is done.
+
 ## Files
 
 `g_d6.py` (the driver: `tail`, `threshold-analyze`, `locus`, `drift`, `analyze`, `mutate`, `stopped-pstar`), `g_d6_output.txt`, `threshold_output.txt` (regenerated), this note; raw `negative-mass-raw/I228-dh610` (README with the criteria, settings and mutations,
