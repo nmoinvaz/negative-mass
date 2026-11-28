@@ -46,7 +46,7 @@ C = dict(
     order=(1.7, 2.3),                                           # ORD: the observed order of rdot(8) over the three h (throat_drift.CRIT["cv"]["order"])
     pls=dict(s=(-5.8e-4, -1.3e-4, -2.9e-5, 0.0, 3.7e-4), a=3e-4, lapse=0.9, noise=1e-9, bar=3e-6, dt=0.002),       # PLS: planted r(tau), bar = 10 % of the smallest target
     pln=dict(d=23.2, raw01=(-2.1e-4, 2.4e-4, 3.4e-4), k1=0.116),   # PLN: the planted triples: -d h^2, the B = 0.01 values themselves, -k h
-    ref=dict(Bs=(0.01,), delta=1e-10),                          # the post hoc comparison with #325's record
+    ref=dict(Bs=(0.01, 0.014, 0.03), delta=1e-10),                          # the post hoc comparison with #325's record
 )
 MUTATIONS = {   # name: the checks whose verdict changes against the unmutated analysis (computed in the development runs, RAW/dev/mut, before they were declared in README part 2)
     "bis_tol": None, "brk_scale": None, "fate_swap": None, "dl_scale": None, "rd_scale": None, "tgt_swap": None, "ord_swap": None, "nul_tol": None,
@@ -214,6 +214,18 @@ def report_rep(base):
         print(f"    PHREP (reported): the pilot's bisection at h = 0.005 against the record's: p*_h {d['pstar']!r} and {s['pstar']!r}: " + ("bit for bit equal" if same else "DIFFERENT"))
 
 
+def report_sub(ref, x):
+    """Post hoc: rdot(8) of #325's B (the pairs at delta = 1e-10) minus rdot(8) at B = 0 at the same h, and the exponents between neighbouring B from the raw and from the subtracted values at each h."""
+    Bs = sorted(ref)
+    sub = {B: [v - z for v, z in zip(ref[B][0], x)] for B in Bs}
+    print("    PHSUB (reported): rdot(8) of #325's B minus rdot(8) at B = 0 at the same h (h = 0.005, 0.0025, 0.00125): " + "; ".join(f"B {B:g}: {fmt(sub[B], '{:+.4e}')}" for B in Bs))
+    for Bb, Ba in zip(Bs[:-1], Bs[1:]):
+        raw = [td.expo(ref[Ba][0][i], ref[Bb][0][i], Ba, Bb) for i in range(3)]
+        al = [td.expo(sub[Ba][i], sub[Bb][i], Ba, Bb) for i in range(3)]
+        rr = td.expo((4 * ref[Ba][0][2] - ref[Ba][0][1]) / 3, (4 * ref[Bb][0][2] - ref[Bb][0][1]) / 3, Ba, Bb)
+        print(f"       exponent B {Bb:g} to {Ba:g}: raw {fmt(raw, '{:.3f}')}, raw second-order Richardson {rr:.3f}; after the subtraction {fmt(al, '{:.3f}')}, spread over h {max(al) - min(al):.3f}")
+
+
 def report_ref():
     """B = 0.01 of #325's record (read only) at the three h (the pairs at delta = 1e-10): rdot(8), the extrapolation with the observed order, and the target it gives (the issue's numbers)."""
     ref = C["ref"]
@@ -298,8 +310,10 @@ def analyze(base, mutation=None, quick=False):
     ref = report_ref()
     if ref and all(math.isfinite(v) for v in x):
         r01, ex01 = ref[C["ref"]["Bs"][0]]
-        print(f"    PHADD (reported): rdot(8)(B = 0.01) - rdot(8)(B = 0) at the three h: {fmt([a - b for a, b in zip(r01, x)], '{:+.4e}')} (constant in h if the h^2 part is additive; "
-              f"the extrapolation of B = 0.01: {ex01[0]:+.4e})")
+        d = [a - b for a, b in zip(r01, x)]
+        print(f"    PHADD (reported): rdot(8)(B = 0.01) - rdot(8)(B = 0) at the three h: {fmt(d, '{:+.4e}')} (constant in h if the h^2 part is additive); mean {np.mean(d):+.4e}, (max - min)/mean {(max(d) - min(d)) / np.mean(d):.2e}; "
+              f"the extrapolation of B = 0.01: {ex01[0]:+.4e} (second-order Richardson {ex01[1]:+.4e}); relative to the extrapolation {fmt([v / ex01[0] - 1.0 for v in d], '{:+.2e}')}")
+        report_sub(ref, x)
     chk_PLS()
     chk_PLN()
     if not quick:
