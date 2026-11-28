@@ -1,0 +1,118 @@
+
+=== analysis (record): runs ghost:m0, ghost:m1, ghost:m2, ghost:m3, ghost:m4, ghost:m5, normal:m0, normal:m1, normal:m2, normal:m3, normal:m4, normal:m5, normal:m6, static:m0, static:m1, static:m2, static:m3, static:m4; band on log2(ratio) (1.75, 2.25), ratio [3.36, 4.76]
+  normal: event time of the first trapped cell (cell) and interpolated (interp) by tolerance; h = H0 / 2^m, H0 = 0.00707107
+    tol 0.01 cell  : t = 3.81500, 3.88750, 3.91375, 3.92062, 3.92156, 3.92172, 3.92180 | diffs 0.07250, 0.02625, 0.00687, 0.00094, 0.00016, 0.00008 | ratios 2.762, 3.818, 7.333, 6.000, 2.000
+    tol 0.01 interp: t = 3.80612, 3.88653, 3.91236, 3.91940, 3.92120, 3.92165, 3.92177 | diffs 0.08041, 0.02583, 0.00704, 0.00180, 0.00045, 0.00011 | ratios 3.113, 3.670, 3.905, 3.976, 4.008
+    tol 0.001 cell  : t = 3.18500, 3.32250, 3.34875, 3.35437, 3.35594, 3.35609, 3.35617 | diffs 0.13750, 0.02625, 0.00562, 0.00156, 0.00016, 0.00008 | ratios 5.238, 4.667, 3.600, 10.000, 2.000
+    tol 0.001 interp: t = 3.18058, 3.31761, 3.34677, 3.35382, 3.35557, 3.35600, 3.35611 | diffs 0.13703, 0.02916, 0.00705, 0.00175, 0.00044, 0.00011 | ratios 4.699, 4.137, 4.031, 4.008, 4.020
+  ghost: event time of the first trapped cell (cell) and interpolated (interp) by tolerance; h = H0 / 2^m, H0 = 0.00707107
+    tol 0.01 cell  : t = 2.97500, 2.97250, 2.97625, 2.97562, 2.97531, 2.97484 | diffs -0.00250, 0.00375, -0.00062, -0.00031, -0.00047 | ratios -0.667, -6.000, 2.000, 0.667
+    tol 0.01 interp: t = 2.96544, 2.97246, 2.97420, 2.97464, 2.97475, 2.97478 | diffs 0.00703, 0.00174, 0.00044, 0.00011, 0.00003 | ratios 4.037, 3.987, 3.996, 4.014
+    tol 0.001 cell  : t = 2.57500, 2.60750, 2.61125, 2.61312, 2.61281, 2.61266 | diffs 0.03250, 0.00375, 0.00188, -0.00031, -0.00016 | ratios 8.667, 2.000, -6.000, 2.000
+    tol 0.001 interp: t = 2.57129, 2.60267, 2.61006, 2.61189, 2.61234, 2.61246 | diffs 0.03137, 0.00739, 0.00183, 0.00045, 0.00011 | ratios 4.244, 4.043, 4.026, 3.995
+  static: event time of the first trapped cell (cell) and interpolated (interp) by tolerance; h = H0 / 2^m, H0 = 0.00707107
+    tol 0.01 cell  : t = 4.68500, 5.48750, 6.28875, 7.09062, 7.89344 | diffs 0.80250, 0.80125, 0.80187, 0.80281 | ratios 1.002, 0.999, 0.999
+    tol 0.01 interp: t = 4.68317, 5.48563, 6.28805, 7.09045, 7.89283 | diffs 0.80246, 0.80242, 0.80240, 0.80239 | ratios 1.000, 1.000, 1.000
+    tol 0.001 cell  : t = 3.36500, 4.16750, 4.97125, 5.77312, 6.57469 | diffs 0.80250, 0.80375, 0.80187, 0.80156 | ratios 0.998, 1.002, 1.000
+    tol 0.001 interp: t = 3.36475, 4.16730, 4.96976, 5.77218, 6.57458 | diffs 0.80255, 0.80246, 0.80242, 0.80239 | ratios 1.000, 1.000, 1.000
+[pass] ST: the streamed first trapped cell (tol 1e-2) is #213's stored event (time to 1e-9, fate collapse)  (ghost m0: 2.97500 vs 2.97500; ghost m1: 2.97250 vs 2.97250; ghost m2: 2.97625 vs 2.97625; normal m0: 3.81500 vs 3.81500; normal m1: 3.88750 vs 3.88750; normal m2: 3.91375 vs 3.91375)
+[pass] ST2: the streamed first trapped cell is the first trapped cell of dn.evolve's stored grid (dn.events_from_grid) at tol 1e-2 and 1e-3, and the streamed row minimum g is the stored grid's to 1e-12, at m = 0, 1  (normal m0 tol 0.01: stored (381, 381), stream (381, 381); normal m0 tol 0.001: stored (318, 318), stream (318, 318); normal m0: max |g stored - g stream| over 387 rows 0.0e+00; normal m1 tol 0.01: stored (777, 777), stream (777, 777); normal m1 tol 0.001: stored (664, 664), stream (664, 664); normal m1: max |g stored - g stream| over 787 rows 0.0e+00; ghost m0 tol 0.01: stored (297, 297), stream (297, 297); ghost m0 tol 0.001: stored (257, 257), stream (257, 257); ghost m0: max |g stored - g stream| over 303 rows 0.0e+00; ghost m1 tol 0.01: stored (594, 594), stream (594, 594); ghost m1 tol 0.001: stored (521, 521), stream (521, 521); ghost m1: max |g stored - g stream| over 604 rows 0.0e+00)
+[pass] DG: every first trapped cell (tol 1e-2, 1e-3) and the minimum of g in its row lie on the diagonal i = j  (36 events, all on the diagonal)
+[pass] IN: the interpolated time lies between the centres of the last row without and the first row with a trapped cell: 0 <= t_cell - t_I <= sqrt2 h  (36 events, largest (t_cell - t_I)/(sqrt2 h) 0.990)
+[pass] PL1: planted: a synthetic row minimum g = -tol exp(a (x- - x*)) (exact crossing x*) through cell_event / interp_event at the four h: the interpolated time lies within the linear-interpolation bound sqrt2 a h^2 / 8  (|t_I - t*| [2.716e-05, 3.926e-06, 1.247e-06, 1.671e-07], bound [3.248e-05, 8.121e-06, 2.030e-06, 5.075e-07], first-trapped-cell error [3.244e-03, 7.444e-04, 1.994e-03, 1.194e-04], weights f [0.673, 0.850, 0.202, 0.904])
+[pass] PL2: planted: the band test accepts t = t_inf + c2 h^2 + c4 h^4, rejects t = t_inf + c1 h; the log-model series t_inf - tau ln(1 + a h^2) (a h0^2 = 0.8) fails the band at the coarsest ratio and passes on the finer levels with |r - 4| falling; the (2, 4) fit recovers t_inf to 1e-9  (ratios second [3.613, 3.906], first [2.000, 2.000], log (four h) [3.036, 3.672], log (six h) [3.036, 3.672, 3.909, 3.977], fit error 0.0e+00, band [3.36, 4.76])
+[pass] PL3: planted: events generated by the additive-seed model through seed_rows agree to 1e-9, and a shift 1.6 times too large is rejected  (errors [1.077e-15, 3.360e-15, 2.027e-14, 7.674e-15], wrong-shift errors [0.375, 0.375, 0.375, 0.375], bar 0.3)
+    FE x- = 1.0: g = [-3.3376e-05, -8.3433e-06, -2.0858e-06, -5.2143e-07], ratios [4.00, 4.00]
+    FE x- = 1.5: g = [-1.1620e-04, -2.9042e-05, -7.2603e-06, -1.8153e-06], ratios [4.00, 4.00]
+    FE x- = 2.0: g = [-4.0412e-04, -1.0755e-04, -3.3496e-05, -1.4986e-05], ratios [4.00, 4.00]
+    FE x- = 2.5: g = [-4.1808e-03, -3.1671e-03, -2.9144e-03, -2.8513e-03], ratios [4.01, 4.00]
+    FE x- = 2.7: g = [-1.0293e-02, -8.6216e-03, -8.2061e-03, -8.1024e-03], ratios [4.02, 4.01]
+[pass] FE: the row minimum g(x-) of the normal pulse at fixed x- converges at second order over the four h (both ratios in the band)  (x- in (1.0, 1.5, 2.0, 2.5, 2.7))
+[FAIL] CT4a: the interpolated event time of the normal pulse at tol 0.01 over the four h: both ratios of successive differences in the second-order band  (t = [3.80612, 3.88653, 3.91236, 3.91940], ratios [3.113, 3.670], orders [1.64, 1.88])
+[pass] CT4b: the interpolated event time of the normal pulse at tol 0.001 over the four h: both ratios of successive differences in the second-order band  (t = [3.18058, 3.31761, 3.34677, 3.35382], ratios [4.699, 4.137], orders [2.23, 2.05])
+[pass] PRE: over the six levels m = 0..5 the ratios of the interpolated time from m = 2 on are in the band and |r - 4| falls at every level (tol 1e-2 and 1e-3)  (tol 0.01: ratios [3.113, 3.670, 3.905, 3.976], |r - 4| [0.887, 0.330, 0.095, 0.024]; tol 0.001: ratios [4.699, 4.137, 4.031, 4.008], |r - 4| [0.699, 0.137, 0.031, 0.008])
+[pass] GAP: the gap t(1e-2) - t(1e-3) of the normal pulse at the two finest of the four h agrees within 2 %  (gap by level [0.62554, 0.56892, 0.56559, 0.56558], relative difference 1.83e-05, bar 0.02)
+    SEED m = 0: t_ev 3.80612, t_dep (static run) 4.68317, shift observed 0.11568, predicted 0.13760, relative error 0.190
+    SEED m = 1: t_ev 3.88653, t_dep (static run) 5.48563, shift observed 0.03527, predicted 0.03758, relative error 0.066
+    SEED m = 2: t_ev 3.91236, t_dep (static run) 6.28805, shift observed 0.00944, predicted 0.00963, relative error 0.020
+    SEED m = 3: t_ev 3.91940, t_dep (static run) 7.09045, shift observed 0.00240, predicted 0.00242, relative error 0.010
+[pass] SEED: the shift t_inf - t_ev(h) of the normal pulse equals ln(1 + e^{-W (t_dep(h) - t_inf)}) / W within 30 % at every h with a static run (W = W_exact(D = 5), t_inf from the (2, 4) fit on m = 1..3, t_dep the static run's time to tol 1e-2)  (W = 1.727703, t_inf = 3.92180, relative errors [0.190, 0.066, 0.020, 0.010])
+[pass] GH: the S ghost pulse (the control that met CT) meets CT at every consecutive pair of h: |dt| <= 4 sqrt2 h of the coarser, first trapped cell and interpolated  (m0-m1: cell 0.00250, interp 0.00703, bar 0.04000; m1-m2: cell 0.00375, interp 0.00174, bar 0.02000; m2-m3: cell 0.00062, interp 0.00044, bar 0.01000; m3-m4: cell 0.00031, interp 0.00011, bar 0.00500; m4-m5: cell 0.00047, interp 0.00003, bar 0.00250)
+
+--- CT pairs (#213's bar: |dt| <= 4 sqrt2 h of the coarser h), first trapped cell and interpolated, tol 1e-2
+    normal m0-m1: h = 0.00707 -> 0.00354: cell |dt| 0.07250 (not met), interp |dt| 0.08041 (not met), bar 0.04000
+    normal m1-m2: h = 0.00354 -> 0.00177: cell |dt| 0.02625 (not met), interp |dt| 0.02583 (not met), bar 0.02000
+    normal m2-m3: h = 0.00177 -> 0.00088: cell |dt| 0.00687 (met), interp |dt| 0.00704 (met), bar 0.01000
+    normal m3-m4: h = 0.00088 -> 0.00044: cell |dt| 0.00094 (met), interp |dt| 0.00180 (met), bar 0.00500
+    normal m4-m5: h = 0.00044 -> 0.00022: cell |dt| 0.00016 (met), interp |dt| 0.00045 (met), bar 0.00250
+    normal m5-m6: h = 0.00022 -> 0.00011: cell |dt| 0.00008 (met), interp |dt| 0.00011 (met), bar 0.00125
+    ghost m0-m1: h = 0.00707 -> 0.00354: cell |dt| 0.00250 (met), interp |dt| 0.00703 (met), bar 0.04000
+    ghost m1-m2: h = 0.00354 -> 0.00177: cell |dt| 0.00375 (met), interp |dt| 0.00174 (met), bar 0.02000
+    ghost m2-m3: h = 0.00177 -> 0.00088: cell |dt| 0.00062 (met), interp |dt| 0.00044 (met), bar 0.01000
+    ghost m3-m4: h = 0.00088 -> 0.00044: cell |dt| 0.00031 (met), interp |dt| 0.00011 (met), bar 0.00500
+    ghost m4-m5: h = 0.00044 -> 0.00022: cell |dt| 0.00047 (met), interp |dt| 0.00003 (met), bar 0.00250
+
+--- t_inf estimates (normal pulse, interpolated time) from the finest levels; the range over estimator choices, not a rigorous bound
+    tol 0.01, finest level m = 6: pair p=2 3.92181, triple p=2,4 3.92181, quad p=2,4,6 3.92181
+    tol 0.01, finest level m = 5: pair p=2 3.92181, triple p=2,4 3.92181, quad p=2,4,6 3.92181
+    tol 0.01, finest level m = 4: pair p=2 3.92180, triple p=2,4 3.92181, quad p=2,4,6 3.92181
+    tol 0.01, finest level m = 3: pair p=2 3.92174, triple p=2,4 3.92180, quad p=2,4,6 3.92180
+    tol 0.01, finest level m = 2: pair p=2 3.92097, triple p=2,4 3.92148
+    tol 0.001, finest level m = 6: pair p=2 3.35615, triple p=2,4 3.35615, quad p=2,4,6 3.35615
+    tol 0.001, finest level m = 5: pair p=2 3.35615, triple p=2,4 3.35615, quad p=2,4,6 3.35615
+    tol 0.001, finest level m = 4: pair p=2 3.35615, triple p=2,4 3.35615, quad p=2,4,6 3.35615
+    tol 0.001, finest level m = 3: pair p=2 3.35617, triple p=2,4 3.35615, quad p=2,4,6 3.35615
+    tol 0.001, finest level m = 2: pair p=2 3.35649, triple p=2,4 3.35604
+
+--- tolerance against resolution (normal pulse, interpolated time)
+    h = 0.00354: t(1e-2) 3.88653, t(1e-3) 3.31761, gap 0.56892; resolution difference from h = 0.00707: tol 1e-2 0.08041, tol 1e-3 0.13703; gap / resolution difference 7.1
+    h = 0.00177: t(1e-2) 3.91236, t(1e-3) 3.34677, gap 0.56559; resolution difference from h = 0.00354: tol 1e-2 0.02583, tol 1e-3 0.02916; gap / resolution difference 21.9
+    h = 0.00088: t(1e-2) 3.91940, t(1e-3) 3.35382, gap 0.56558; resolution difference from h = 0.00177: tol 1e-2 0.00704, tol 1e-3 0.00705; gap / resolution difference 80.4
+    h = 0.00044: t(1e-2) 3.92120, t(1e-3) 3.35557, gap 0.56563; resolution difference from h = 0.00088: tol 1e-2 0.00180, tol 1e-3 0.00175; gap / resolution difference 313.8
+    h = 0.00022: t(1e-2) 3.92165, t(1e-3) 3.35600, gap 0.56565; resolution difference from h = 0.00044: tol 1e-2 0.00045, tol 1e-3 0.00044; gap / resolution difference 1247.9
+    h = 0.00011: t(1e-2) 3.92177, t(1e-3) 3.35611, gap 0.56566; resolution difference from h = 0.00022: tol 1e-2 0.00011, tol 1e-3 0.00011; gap / resolution difference 5001.9
+
+--- tolerance ladder: first-trapped-cell time (normal pulse) and the interpolated time, by tolerance, at each h
+    normal m0 (h = 0.00707): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 3.8150, 3.4550, 3.1850, 2.6750, 2.0350; interp none, none, 3.80612, 3.45400, 3.18058, 2.66652, 2.03493
+    normal m1 (h = 0.00354): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 3.8875, 3.5275, 3.3225, 3.1075, 2.8025; interp none, none, 3.88653, 3.52395, 3.31761, 3.10349, 2.79839
+    normal m2 (h = 0.00177): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 3.9137, 3.5437, 3.3487, 3.1737, 3.0212; interp none, none, 3.91236, 3.54149, 3.34677, 3.17264, 3.02058
+    normal m3 (h = 0.00088): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 3.9206, 3.5469, 3.3544, 3.1881, 3.0556; interp none, none, 3.91940, 3.54588, 3.35382, 3.18760, 3.05506
+    normal m4 (h = 0.00044): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 3.9216, 3.5472, 3.3559, 3.1916, 3.0634; interp none, none, 3.92120, 3.54698, 3.35557, 3.19121, 3.06286
+    normal m5 (h = 0.00022): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 3.9217, 3.5473, 3.3561, 3.1923, 3.0648; interp none, none, 3.92165, 3.54726, 3.35600, 3.19211, 3.06477
+    normal m6 (h = 0.00011): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 3.9218, 3.5474, 3.3562, 3.1924, 3.0654; interp none, none, 3.92177, 3.54733, 3.35611, 3.19233, 3.06524
+    ghost m0 (h = 0.00707): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 2.9750, 2.7650, 2.5750, 2.3450, 2.0050; interp none, none, 2.96544, 2.75623, 2.57129, 2.34268, 1.99801
+    ghost m1 (h = 0.00354): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 2.9725, 2.7725, 2.6075, 2.4275, 2.2575; interp none, none, 2.97246, 2.77084, 2.60267, 2.42599, 2.25651
+    ghost m2 (h = 0.00177): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 2.9762, 2.7762, 2.6112, 2.4437, 2.2987; interp none, none, 2.97420, 2.77443, 2.61006, 2.44358, 2.29875
+    ghost m3 (h = 0.00088): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 2.9756, 2.7756, 2.6131, 2.4481, 2.3094; interp none, none, 2.97464, 2.77532, 2.61189, 2.44780, 2.30825
+    ghost m4 (h = 0.00044): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 2.9753, 2.7759, 2.6128, 2.4491, 2.3109; interp none, none, 2.97475, 2.77554, 2.61234, 2.44885, 2.31056
+    ghost m5 (h = 0.00022): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 2.9748, 2.7758, 2.6127, 2.4492, 2.3114; interp none, none, 2.97478, 2.77560, 2.61246, 2.44911, 2.31114
+    static m0 (h = 0.00707): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 4.6850, 4.0050, 3.3650, 2.6750, 2.0350; interp none, none, 4.68317, 3.99748, 3.36475, 2.66897, 2.03494
+    static m1 (h = 0.00354): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 5.4875, 4.8025, 4.1675, 3.4725, 2.8375; interp none, none, 5.48563, 4.79998, 4.16730, 3.47146, 2.83581
+    static m2 (h = 0.00177): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 6.2887, 5.6037, 4.9712, 4.2762, 3.6387; interp none, none, 6.28805, 5.60242, 4.96976, 4.27399, 3.63834
+    static m3 (h = 0.00088): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 7.0906, 6.4056, 5.7731, 5.0769, 4.4419; interp none, none, 7.09045, 6.40482, 5.77218, 5.07644, 4.44084
+    static m4 (h = 0.00044): tols (0.1, 0.03, 0.01, 0.003, 0.001, 0.0003, 0.0001); cell none, none, 7.8934, 7.2078, 6.5747, 5.8791, 5.2434; interp none, none, 7.89283, 7.20721, 6.57458, 5.87885, 5.24328
+
+--- the h-dependence of the row minimum g at the event: normal pulse, g at x- = 2.7 (t = 3.82) and its differences
+    g = [-1.02932e-02, -8.62155e-03, -8.20608e-03, -8.10236e-03, -8.07644e-03, -8.06996e-03, -8.06835e-03], ratios [4.023, 4.006, 4.002, 4.000, 4.021]
+    g_inf = -8.06782e-03 ((2, 4) fit on the finest three); (g - g_inf)/g_inf by level m = [0.2758, 0.0686, 0.0171, 0.0043, 0.0011, 0.0003, 0.0001]
+
+--- the static run's collapse time against h (report only): the truncation seed g ~ h^2 is amplified at the growth rate W of the unstable mode, so t_dep rises by ln(4)/W per halving
+    t_dep (tol 1e-2, interpolated) = [4.68317, 5.48563, 6.28805, 7.09045, 7.89283], per halving [0.80246, 0.80242, 0.80240, 0.80239]; ln(4)/W_exact = 0.80239 (W_exact(D = 5) = 1.727703); W from the last difference 1.727710
+    seed fraction e^(-W (t_dep - t_inf)) (the truncation seed over the pulse's, t_inf = 3.92181) by level m = 0: 0.2684, 1: 0.0671, 2: 0.0168, 3: 0.0042, 4: 0.0010; successive ratios [4.001, 4.000, 4.000, 4.000]
+
+--- the ghost pulse: t_inf estimates (interpolated time) on the finest levels
+    tol 0.01, finest level m = 5: pair p=2 2.97478, triple p=2,4 2.97478, quad p=2,4,6 2.97478
+    tol 0.01, finest level m = 4: pair p=2 2.97478, triple p=2,4 2.97478, quad p=2,4,6 2.97478
+    tol 0.01, finest level m = 3: pair p=2 2.97478, triple p=2,4 2.97478, quad p=2,4,6 2.97478
+    tol 0.001, finest level m = 5: pair p=2 2.61249, triple p=2,4 2.61249, quad p=2,4,6 2.61249
+    tol 0.001, finest level m = 4: pair p=2 2.61249, triple p=2,4 2.61249, quad p=2,4,6 2.61249
+    tol 0.001, finest level m = 3: pair p=2 2.61250, triple p=2,4 2.61250, quad p=2,4,6 2.61250
+
+--- early-time g (the static wormhole's truncation error): g(x- = 1.0), normal pulse and static run, and g / h^2
+    m0: normal -3.33762e-05, static -3.33762e-05, relative difference 0.00e+00, g/h^2 (static) -0.6675
+    m1: normal -8.34331e-06, static -8.34331e-06, relative difference 0.00e+00, g/h^2 (static) -0.6675
+    m2: normal -2.08577e-06, static -2.08577e-06, relative difference 0.00e+00, g/h^2 (static) -0.6674
+    m3: normal -5.21429e-07, static -5.21429e-07, relative difference 0.00e+00, g/h^2 (static) -0.6674
+    m4: normal -1.30329e-07, static -1.30329e-07, relative difference 0.00e+00, g/h^2 (static) -0.6673
+
+13 of 14 checks pass; 1 fail: CT4a
