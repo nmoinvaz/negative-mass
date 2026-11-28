@@ -149,17 +149,29 @@ r_m = 34.21, background R = 90, r0 = 3×10⁻³) and the q task at γ ∈ {1e-3,
 | l | evaluations done | sign of D | max spread, same r_m | D(r_m = 34)/D_base | rtol 1e-12 at γ_max |
 |---|---|---|---|---|---|
 | 4 | 66 of 66 | < 0 in all five variants at all 11 γ | 2.1e-4 | 0.67–0.68 at γ ≤ 0.03, 0.50 at γ ≥ 1 | done, 17168 s |
-| 5 | 65 of 66 | < 0 in every variant that finished | 2.1e-4 | 0.66–0.67 at γ ≤ 0.03, 0.50 at γ ≥ 1 | **not completed** |
-| 6 | 65 of 66 | < 0 in every variant that finished | 2.1e-4 | 0.66 at γ ≤ 0.03, 0.50–0.51 at γ ≥ 1 | **not completed** |
+| 5 | 66 of 66 | < 0 in all five variants at all 11 γ | 2.1e-4 | 0.66–0.67 at γ ≤ 0.03, 0.50 at γ ≥ 1 | done, 80729 s |
+| 6 | 66 of 66 | < 0 in all five variants at all 11 γ | 2.1e-4 | 0.66 at γ ≤ 0.03, 0.50–0.51 at γ ≥ 1 | done, 282227 s |
 
 - *Numerical evidence*: D keeps its sign under the same variants as at l = 2, 3, and the spread over the variants at
   the same r_m is at most 2.1×10⁻⁴ (l = 2: 2×10⁻⁴), at each of the 11 γ.
-- **Capped rows.** The rtol 1e-12 evaluation at the top γ was stopped, per the 5 h rule of #4, at l = 5 (γ = 6000, after
-  18129 s of worker time) and at l = 6 (γ = 12000, after 22599 s, 1 h 16 min past the cap because the worker could not
-  be told from the uncapped φ_cut one earlier). At those two γ the verdict rests on base, φ_cut 1e-12, R = 90, r0 and
-  the q task, all with D < 0; the integrator-tolerance variant is missing there. It was tested at the ten lower γ at every
-  l, and at γ = 3000 for l = 4, where D = −4.59536726×10⁻¹² against the base −4.59536727×10⁻¹². The capped rows are
-  marked in the output files and were added with `cap_row.py` from the raw folder, not a repository script.
+- **Top-γ rtol 1e-12 rows.** #4 stopped this evaluation at l = 5 (γ = 6000, after 18129 s of worker time) and at l = 6
+  (γ = 12000, after 22599 s) under its 5 h rule. #114 ran both to the end under a wall-time cap per evaluation of 36 h
+  at l = 5 and 120 h at l = 6 (`CAP_S` in `convergence.py`); neither cap was reached.
+
+  | l | γ_max | D, rtol 1e-12 | D, base | relative difference | wall (cpu) |
+  |---|---|---|---|---|---|
+  | 5 | 6000 | −8.936082955882×10⁻¹³ | −8.936082976708×10⁻¹³ | 2.33×10⁻⁹ | 80729 s (79762 s) |
+  | 6 | 12000 | −1.595791301340×10⁻¹³ | −1.595791249461×10⁻¹³ | 3.25×10⁻⁸ | 282227 s (278516 s) |
+
+  Both are negative and agree with the base far inside the 2.1×10⁻⁴ spread, which they do not change. The values are in
+  `convergence_l{5,6}_w0.7603.partial.csv`, read by `check_l5.py`, in negative-mass-raw `I114-win`.
+- The cap is checked at l = 2 in the same folder: with `CAP_S = 4` the γ = 40 row carries "not completed" on all six
+  tasks and the γ = 10⁻³ row does not, and with `--mutate=nocap` and the same cap no row carries the mark. Both exit 0.
+  The first l = 6 run was killed after 49.4 h of wall time when its session ended and wrote no result; a second run
+  started it again and finished in 78.40 h. The l = 6 row's time (349304 s) is the 65 earlier results (67077 s) plus the
+  second run's 282227 s, so it omits the first run's.
+- `convergence.py`'s same-r_m spread leaves out the base variant, because the base's name contains `phi_cut`. Including
+  it changes no printed spread at l = 5 or 6 (`check_spread.py`, same folder).
 - The scan's D at γ_max and the convergence base differ by a relative 6×10⁻⁹ (l = 4), 1.8×10⁻⁸ (l = 5) and
   1.2×10⁻⁷ (l = 6), with γ differing by about 10⁻¹⁵ relative. That is evaluation noise, far below the 2×10⁻⁴ spread.
 - The mode condition q_int = q_ext stays far from satisfied, q_int ≈ +γ and q_ext ≈ −γ at every γ, as at l = 2, 3.
@@ -1544,7 +1556,7 @@ fails by 1.3×10⁵ and 4.1×10⁴. Mutations: `reverse` gives −1.0000 for the
 | `scan_growing.py`, `scan_*.csv/log` | real-γ scans |
 | `convergence.py` (+`convergence_l2_output.txt`) | robustness of D |
 | `scan_eps-1_w0.7603_l{4,5,6}.csv` | l = 4, 5, 6 real-γ scans of #4 (§3a); raw logs in negative-mass-raw `I4-win` |
-| `convergence_l{4,5,6}_output.txt` | l = 4, 5, 6 convergence variants (§3a), capped rows marked |
+| `convergence_l{4,5,6}_output.txt` | l = 4, 5, 6 convergence variants (§3a), all 66 evaluations done at each l; a capped row would be marked "not completed" |
 | `kappa_eff_l{4,5,6}_output.txt`, `_w0.7603.csv` | l = 4, 5, 6 κ_eff against κ_c (§3a) |
 | `winding2.py`, `winding2_output.txt`, `control_winding*.py` | complex-s argument principle + controls (`winding.py` = first version). `winding2.py` takes `--y0`, `--rsmult`, `--zfac`, `--nseg`, `--cachedir`, `--plant`, `--guard` (§3a, #115) and `--mutate` (§5.1) |
 | `refine_gamma.py` | real-γ refinement by halving the scan step, with a planted pair and mutations (§5.1) |
