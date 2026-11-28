@@ -112,7 +112,8 @@ these shift δφ by `−Φ′G (U ξ^V(V) + V ξ^U(U))`. The V ln V coefficient 
 **What survives.** The horizon laws (δr_VV = 0 on U = 0, #248 D2; the time reverse on V = 0, H1), c₂ and c₂′ as free numbers of smooth data (N11, H2), the growth rate κ, and the numbers of #248, #258, #259 (all from smooth data; the
 slice code of #259 holds smooth data, and the exact mode is not among them). What changes is the reading of `Y = c₂VR` as "the regular growing solution": the smooth data excite `c₁Y_static + c₂VR + c₂′UR + Y_rem`, where
 `Y_rem` vanishes on both horizons (H3) and carries the `Y_N` condition above. The condition holds per branch, y₂₁ = (F_Π/2)c₂ and y₁₂ = (F_Π/2)c₂′, so both of D6's free
-coefficients are fixed, not only a combination ([log_at_S.md](log_at_S.md), #321, S1). That `Y_rem` decays, so that the late growth is c₂VR, was not tested.
+coefficients are fixed, not only a combination ([log_at_S.md](log_at_S.md), #321, S1). *Tested in #322* ([remainder.md](remainder.md)): `Y_rem` does not decay.
+At fixed ρ it tends to −(c₂/I₀)·V·R J(ρ(Π)) + y₁f₀(ρ) (V ≤ 24), so the late growth is c₂VY_∞ with Y_∞ = Y_ref(1 − J/I₀), not c₂VR.
 
 ## 4. The basis on both horizons (H1, H2, H3)
 
@@ -198,7 +199,7 @@ $\partial_s^2Y_N(0)=-F_\Pi(0)Y_N(0)$ (to $10^{-6}$ on evolved data), and $Y=c_2V
 
 ## 7. What this does not show
 
-- That `Y_rem` of smooth data decays. The growth of smooth data at rate κ with coefficient c₂ is #232's and #248's observation (N-checks to V = 3); the split into c₂VR and a remainder was not evolved to late times.
+- That `Y_rem` of smooth data decays. The growth of smooth data at rate κ with coefficient c₂ is #232's and #248's observation (N-checks to V = 3); the split into c₂VR and a remainder was not evolved to late times. *Done in #322*: it does not decay ([remainder.md](remainder.md)).
 - A gauge-free proof. Sec. 3's argument (2) assumes tensor fields smooth in the Kruskal chart. The condition rests on #258's M (checked on pure gauge there and on evolved data here, 1e-6), not re-derived from the Einstein equations.
 - The other members. A″(0) = 2c is used; at c ≠ −1 the horizon is not at the area minimum and ρ_h ≠ 0 (#301), so S1 does not carry over.
 - The static mode through S as a *planted* case with the three readings at once: P2 does it (through the solver); the growing and decaying modes are tested away from S only.
@@ -208,6 +209,7 @@ $\partial_s^2Y_N(0)=-F_\Pi(0)Y_N(0)$ (to $10^{-6}$ on evolved data), and $Y=c_2V
 ## 8. Recommended tasks
 
 1. **The remainder of smooth data.** *What:* evolve classes A0, Rb and random data to V ≈ 10 (the chart of #232), subtract c₁Y_static + c₂VR + c₂′UR, and test that Y_rem decays. *Why:* Sec. 3 changes the reading of "the mode excited by smooth data". *Acceptance:* `|Y_rem| / |c₂VR|` falls by 4 ± 0.5 per halving of h and below 1e-2 at V = 10; a mutation dropping the F_Π condition fails. *Depends on:* #302, #232.
+   *Done in #322* ([remainder.md](remainder.md)): the answer is no; at fixed ρ the remainder grows at κ with the profile of #262's Y_∞.
 2. **D6's free coefficients from the condition.** *What:* the formal series of Y at S with the condition ∂_s²Y_N(0) = −F_ΠY_N(0) imposed: which combination of y₁₂, y₂₁ it fixes in terms of c₂ + c₂′. *Acceptance:* the coefficient against the fit of evolved Y to 1e-6; a wrong F_Π fails. *Depends on:* #248, #302.
    *Done in #321* ([log_at_S.md](log_at_S.md)): both, separately, y₂₁ = (F_Π/2)c₂ and y₁₂ = (F_Π/2)c₂′, in double-null and in the general smooth gauge.
 3. **A Θ for slices that miss S** (#259 task 3, unchanged): c₁ from one point of a slice like #232's pulses'. *Depends on:* #259, #232.
@@ -239,4 +241,4 @@ Merged at 8a33f8f. Review folder `negative-mass-raw/I302-mac-review`. The change
   c₂ free) and a paragraph on the decaying partner (`paper_numbers.py` 146 strings, mutation `h3`); `horizon_sector.md`, the folder
   README, `horizon_lemma.md`, `horizon_literature.md`, `cminus1_mode.md`, `full_slice.md`, `static_c1.md`.
 - What survives: the horizon laws, c₂ and c₂′ free in smooth data, the rate κ, and every number of #248, #258, #259 (all from smooth
-  data). What is open: whether the remainder Y_rem of smooth data decays, so that the late growth is c₂VR.
+  data). #322 answered the open question: the remainder does not decay, and the late growth is c₂VY_∞, not c₂VR.

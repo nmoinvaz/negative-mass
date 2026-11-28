@@ -33,6 +33,8 @@ dW/dc with the central difference to 2.7e-8 (central difference 0.3486954830). P
 `Y_∞ = Y_ref − Y_b/I₀ = Y_ref ∫_ρ^∞ 2Kr²e^{−2κx}/(A R²) dr / I₀`, exists and has W = κ; for c ≠ −1 the one growing mode of #212 is its continuation, with W(c)/κ(c) smooth through
 c = −1 (slope 0.3140; #212's table has 0.31). #212's "none" at c = −1 is the count for the single branch u = Y/ρ → 0, which is Y_b (Y ∼ ρ^{3/2}); at W = κ the whole
 two-dimensional solution space is Kruskal-regular (as solutions of the Y equation; #302), and the condition at infinity picks Y_∞ in it. Y_ref itself grows as e^{κx} toward large ρ.
+*#322* ([remainder.md](remainder.md)): evolved smooth data reach Y_∞ at fixed ρ. The growth coefficient a/c₂ of Y − (c₁ + c₂V + c₂′U)R
+equals Y_∞/Y_ref − 1 = −J/I₀ to 4.3e-4 (11 data, V ∈ [8, 24]).
 
 ```
  c < −1 (ρ_h > 0)       c = −1 (ρ_h = 0)       c > −1 (ρ_h < 0, throat inside the static region)

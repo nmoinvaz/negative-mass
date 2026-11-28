@@ -11,6 +11,7 @@ the algebra of the D checks is *checked symbolically*, the solver results are *n
 number at every point of the horizon down to the bifurcation surface S; no constraint restricts it, 20 of 20 random regular data have c₂ ≠ 0, and the growing solution
 `Y = c₂ V G(Π)` (*update from #262:* in closed form `Y = c₂ V R(ρ(Π))`, R the areal radius; this note's `G(Π)` there is not dρ/dΠ) is smooth across S as a function (*correction from #302*, [horizon_basis.md](horizon_basis.md): Y is a smooth function across S, but the perturbation with this Y is not smooth there, ∂_Nδφ ∼ −(π/√2)c₂ ln|s| in every gauge; smooth data still have Y_h = c₁ + c₂V on H⁺ with c₂ free) and through the interior (ρ < 0). So #232's horizon sector belongs to physical initial data: at c = −1 the linear problem has a
 growing solution of rate κ, regular on the whole slice, excited by regular data that change δr at the horizon crossing, and not excited by data supported away from it.
+At fixed ρ the late growth is c₂e^{κv}Y_∞(ρ), with Y_∞ = Y_ref(1 − J/I₀) of #262, not c₂e^{κv}R ([remainder.md](remainder.md), #322).
 The count of #212 (none) stands for the class `u = Y/ρ → 0`, which has c₁ = c₂ = 0. Status: the horizon law, the constraint propagation, the series at S and the gauge
 statements are *checked symbolically*; the solver results (functional against #232's solutions to 3e-10 after Richardson, planted case, control, regularity, random data) are *numerical evidence*.
 
@@ -163,7 +164,7 @@ the count for `u = Y/ρ → 0` (c₁ = c₂ = 0), which also holds for data supp
 - A full Cauchy slice to spatial infinity: *built in #258* ([full_slice.md](full_slice.md)). Compactly supported δφ and ∂_Nδφ on the slice V + U = 0 through S
   solve both constraints with a solution that is exactly zero outside the support (δM_ADM = 0), and c₂ from the slice equals c₂ of the evolved horizon fit to 2.7e-8 (numerical evidence).
 - The left exterior beyond a sliver (V ≥ −0.05, U ≤ 0.06); the interior past −Π = 0.18 (the analytic solution is followed to ρ = −40, D8, but I⁺ was not examined).
-- The late-time growth: the Kruskal chart cannot reach V ∼ e^{bP}. The rate κ is #232's; here only the horizon law and its coefficient are tested. The decaying partner `Y ∝ U` (the coefficient ∂_U Y(S) on the past horizon) is not computed separately.
+- The late-time growth: the Kruskal chart cannot reach V ∼ e^{bP}. The rate κ is #232's; here only the horizon law and its coefficient are tested. *Done in #322* to V = 24 (v = 5.0): rate κ at fixed ρ, profile Y_∞ ([remainder.md](remainder.md)). The decaying partner `Y ∝ U` (the coefficient ∂_U Y(S) on the past horizon) is not computed separately.
 - *Done in #259:* c₁ is the static mass mode, not a neighbouring member δc (the potential of the member changes with c); κ c₁ = δM_ADM to 7.4e-8 for A0, A1R, A1L.
 - N2 at c = −1 has a first ratio of 5.13 (h = 0.02 to 0.01, pre-asymptotic); the bar is on the last ratio, 3.98. N5's raw values at h = 0.005 are 2.2e-6 to 3.5e-6; the 1e-6 bar is met by Richardson.
 - Radial perturbations of D = 4, one potential; nothing about polar modes (#218) or the nonlinear fate.

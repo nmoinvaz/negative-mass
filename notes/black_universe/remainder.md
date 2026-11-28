@@ -153,6 +153,23 @@ $Y_b=Y_{\rm ref}J$ of the same equation. What is left is independent of $V$ over
 2. **y₁ from the data at S.** *What:* the free coefficient y₁₁ of D6 (the Π-linear term of Y at S) from the slice data, and its relation to y₁ = bR/f₀. *Why:* y₁ is a number of the data that the three of #302 do not read. *Acceptance:* y₁ from the slice equals y₁ of Sec. 2 to 1e-3 on the 11 data; a wrong f₀ fails. *Depends on:* #302 task 2, #248 D6.
 3. **A planted Y_b.** *What:* exact double-null ray data for V Y_b (and for V Y_∞) from the ODE solution and a gauge vector as in #302, evolved through the solver. *Why:* a planted remainder of rate κ that is a solution of the system, not a function at the nodes. *Acceptance:* the fit returns a/c₂ = −1/I₀·(…) for Y_b and Q(ρ) for Y_∞ to 1e-3; the mutation `J_sign` fails it. *Depends on:* #302, #262.
 
+## Coordinator's review (2026-11-28)
+
+- **Scope.** The branch writes `remainder.py`, `.md`, `.svg`, `_graph.py` and `_output.txt`, the files the issue names plus a figure.
+- **Rerun on the Mac** (raw `I322-mac-review`): `warm` of all 15 items into a fresh cache (two processes, 2058 s and 2299 s), then
+  `derive`, `check` and `table`. All exit 0, and each equals the output of record line for line apart from headers and timings.
+- **Independent check** (`ind322.py`, mpmath tanh-sinh, shares only #262's definitions). I₀ equals #262's to 1.1e-16, and ρ(Π) and
+  Q = −J/I₀ at the three Π equal the printed closed form. The 33 fitted a/c₂ lie within 4.22e-4 of my Q. The mutations `j-sign` and
+  `rho-is-pi` fire. Amendment A1: the solver's Π is ρe^{2H}/G0 with G0 = e^{2H(1)} = 2.47254596, which my first criterion missed.
+- **Reading.** At the exterior ρ the fit lies above the closed form for 9 of the 11 data and below it for Gb and rand1, by 8.2e-6 (Lm)
+  to 4.3e-4 (G). The largest offset belongs to the datum with the smallest window exponent (G, α = 0.94). All are inside D1's bar of
+  2e-3, and the offset is not a separate result.
+- **Applied.** `horizon_basis.md` (Sec. 3, 7, 8 and the review), `horizon_sector.md` (two places), `cminus1_mode.md` Sec. 3, and Paper
+  IV: "The decaying partner" no longer calls the remainder open, and a paragraph "The remainder" follows it. `paper_numbers.py`
+  confirms 149 strings and has the mutation `rem_G`.
+- **Open.** #232's decay at −0.1768 of its c₁ = c₂ = 0 data is not reproduced here (R and Rb stay V-independent to v = 5).
+- **Follow-ups.** Recommended tasks 1 to 3 are #334, #335 and #336.
+
 ## 8. Reproduce
 
 From this directory, `~/Source/negative-mass/.venv/bin/python`, two processes for `warm`:
