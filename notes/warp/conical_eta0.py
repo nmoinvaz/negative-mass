@@ -661,6 +661,9 @@ def c_kappa_cross():
         N_res = abs(((a[0] * r1["F2"] + a[1]) * r1["F2"] + a[2]) * r1["F2"] + a[3])
         N_scale = abs(a[0] * r1["F2"] ** 3) + abs(a[1] * r1["F2"] ** 2) + abs(a[2] * r1["F2"]) + abs(a[3])
         outs[(fi, c)] = dict(x=x, f=f, g=g, kap=kap, yinf=yinf, pred=pred, rel=rel, F2=r1["F2"], d_h=d_h, near=near, nres=N_res / N_scale)
+        cc_ = x * mp.sqrt(x**2 + 2) / (2 * mp.sqrt(2) * f**2)
+        F2_lin = -(1 if fi > 0 else -1) * cc_ * x / mp.sqrt(kz) if kz is not None else None  # information: y linear through kappa = 0, F'' = -c eta/sqrt(kappa_z)
+        outs[(fi, c)]["F2_lin"] = F2_lin
         pt_ok = (abs(kap) < mp.mpf("1e-26") and sign_ok and rel < mp.mpf("2e-3") and d_h < mp.mpf("1e-7") and near < mp.mpf("1e-8")
                  and N_res / N_scale < mp.mpf("1e-30") and abs(r1["F2"]) < 1e5)
         if MUT == "cross-root":
@@ -668,7 +671,7 @@ def c_kappa_cross():
         ok = ok and pt_ok
         rows.append(f"({fi:g}, {c:g}): eta_kappa = eta*(crate) + {mp.nstr(x - r1['xs'], 6)}, kappa = {mp.nstr(kap, 3)}, F = {mp.nstr(f, 12)}, F' = {mp.nstr(g, 12)} = eta/(2F) + {mp.nstr(yinf, 6)}, "
                     f"F'' = {mp.nstr(r1['F2'], 10)}, y_inf predicted {mp.nstr(pred, 6) if pred is not None else None} (kappa_z = {mp.nstr(kz, 4) if kz is not None else None}): "
-                    f"ratio {mp.nstr(abs(yinf) / abs(pred), 6) if pred is not None else None}; step 0.02/beta vs 0.01/beta: {mp.nstr(d_h, 2)}; |eta_kappa - xstar_ref| = {mp.nstr(near, 3)}; N/scale {mp.nstr(N_res / N_scale, 2)}")
+                    f"ratio {mp.nstr(abs(yinf) / abs(pred), 6) if pred is not None else None}; F'' from y linear through kappa = 0 (-c eta/sqrt(kappa_z), information): {mp.nstr(F2_lin, 8) if F2_lin is not None else None}, ratio {mp.nstr(r1['F2'] / F2_lin, 6) if F2_lin is not None else None}; step 0.02/beta vs 0.01/beta: {mp.nstr(d_h, 2)}; |eta_kappa - xstar_ref| = {mp.nstr(near, 3)}; N/scale {mp.nstr(N_res / N_scale, 2)}")
     # mirror
     a_, b_ = outs[(2.0, 3000)], outs[(-2.0, -3000)]
     mir = max(abs(a_["x"] - b_["x"]), abs(a_["f"] + b_["f"]), abs(a_["g"] + b_["g"]), abs(a_["F2"] + b_["F2"]) / abs(a_["F2"]))
