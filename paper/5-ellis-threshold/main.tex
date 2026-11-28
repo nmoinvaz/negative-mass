@@ -381,12 +381,16 @@ In $D=5$ the stall member's radius grows at a speed that approaches $\dot r_\inf
 amplitude $B=0.1$. Between $B=0.04$ and $0.1$ the tuned amplitude scales as $B^{2.04}$, but $r_{\rm th}-1$ scales as $B^{2.6}$ to
 $B^{2.9}$ and $\dot r_\infty$ as $B^{3.16}$, close to an odd power, which an expansion in $B^2$ does not give. The throat stays
 quasi-static, carries no flux of the normal field, and is not moved by the unstable mode; the cause of the drift is not
-established (\texttt{notes/wormhole\_evolution/throat\_drift.md}). The linear problem constrains it. The static wormhole's
+established (\texttt{notes/wormhole\_evolution/throat\_drift.md}). In $D=6$ the exponent of the throat speed against $B$ rises
+from $2.1$ ($B=0.01$ to $0.014$, where the linear value is $2$) to $2.7$ ($0.04$ to $0.07$) and falls to $0.76$ ($0.15$ to $0.2$), so
+the $B^{3.16}$ of $D=5$ is a value in the middle of a curve, not a law (\texttt{notes/wormhole\_evolution/drift\_b6.md}). The linear
+problem constrains it. The static wormhole's
 spectrum beyond the unstable mode has no pole near the transient's fitted rate; its nearest zeros decay at rates $2.62$
 and more. The linear response of the throat radius is a power law: in $D=5$ the speed falls only as $t^{-0.21}$, from a
-double pole with a logarithm at zero frequency, and in $D=4$ the shift saturates with a speed falling as $t^{-2.9}$. No
-bounded secular solution exists, so the drift is not a Jordan block of the static family
-(\texttt{notes/wormhole\_evolution/ellis\_spectrum.md}). In the nonlinear data at $D=4$, $B=0.02$, averaged over eight
+double pole with a logarithm at zero frequency, and in $D=4$ the shift saturates with a speed falling as $t^{-2.9}$. In $D=4$
+and $5$ no bounded secular solution exists, so there the drift is not a Jordan block of the static family. In $D=6$ the same
+code gives a constant speed, which the data do not follow
+(\texttt{notes/wormhole\_evolution/ellis\_spectrum.md}, \texttt{drift\_b6.md}). In the nonlinear data at $D=4$, $B=0.02$, averaged over eight
 bisections, the tuned throat's speed falls as a power law too: $-t\,\dd\ln|v|/\dd t$ is $2.11$ at $t=10$ and $2.32$ at $t=16$,
 against $2.74$ for the linear response at $t=15$, so the exponent is about $0.4$ lower. The roundoff offset of the tuned
 amplitude ends the measurement at $t=18.2$ (\texttt{notes/wormhole\_evolution/throat\_tail.md}). G's expanding member in $D=5$, run to $X=160$, follows
@@ -629,7 +633,7 @@ for families through the static wormhole. Those families start on the critical s
 growth rate along its unstable direction in a nonlinear code, not of the approach of generic data.
 \item \emph{Generic data in $D=4$ approach an asymmetric member} and leave at its rate. Which member a given family selects
 is not predicted here. The member drifts during the stall, at a speed $20.6$ times larger in $D=5$ than in $D=4$,
-and in $D=5$ the lifetime is not one logarithm (\#255, \#267). In $D=6$ the locus levels give no lifetime (\#228):
+and in $D=5$ the lifetime is not one logarithm (\#255, \#267); in $D=6$ the speed is not a power of $B$ either (\#325). In $D=6$ the locus levels give no lifetime (\#228):
 14 of the 34 points change fate between the line's events and the locus's levels. The mode's growth rate still follows
 $r_{\rm th}(t)/W$ within $1.5\%$ while the radius grows by $26\%$, and the collapse-side slope per decade rises from
 $0.71$ to $0.91$ over $|p-p_*|=10^{-3}$ to $10^{-9}$, as $r_{\rm th}/W$ at the departure does.

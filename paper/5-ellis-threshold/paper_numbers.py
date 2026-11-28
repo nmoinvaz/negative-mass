@@ -46,6 +46,7 @@ MUTATIONS = {
     "route5_Y2": ("route5", "0.235041      +5.28e-05", "0.235041      +6.28e-05"),
     "speed_S1r": ("speed", "(M - pred +1.05e-04, +1.78e-04, +1.14e-04)", "(M - pred +1.05e-04, +1.78e-04, +1.24e-04)"),
     "slope_S6": ("check", "ind40 0.461705", "ind40 0.461805"),
+    "drift6_rd8": ("drift6", "rd8 2.724 (h = 0.00125;", "rd8 2.824 (h = 0.00125;"),
     "escan_PN": ("escan", "[pass] PN_REF-V3@0.005", "[FAIL] PN_REF-V3@0.005"),
     "second_W3": ("second", "+3.236e-04   1.0091", "+3.236e-04   1.0191"),
     "blind_X2": ("blind", "X1 +3.35e-05, X2 +7.32e-05, X3 +7.73e-05)", "X1 +3.35e-05, X2 +5.32e-05, X3 +7.73e-05)"),
@@ -71,6 +72,7 @@ SRC = {
     "blind": read(EV, "settled_mass_blind_output.txt"),
     "second": read(EV, "settled_mass_second_output.txt"),
     "escan": read(EV, "settled_mass_eps_scan_output.txt"),
+    "drift6": read(EV, "drift_b6_output.txt"),
     "check": read(EV, "threshold_check_output.txt"),
     "locus": read(EV, "throat_locus_output.txt"),
     "settled": read(EV, "settled_mass_output.txt"),
@@ -489,6 +491,12 @@ for e in EPS4:
     outX.append(abs(float(v[1])) > 6e-5 and abs(float(v[2])) > 6e-5)
 check(inN and all(outX), f"#323: N and Y within at all four eps with V3 ({inN}); X2, X3 beyond at all four ({outX})")
 printed("the held-out members of the\nother two routes stay within the bar at all four, and the two of largest leverage stay beyond it at all four", "#323 verdicts")
+
+print("Sec. 3.3: the D = 6 drift against B (drift_b6_output.txt, #325)")
+rd = {k: float(v) for k, v in re.findall(r"EXP B ([0-9.]+ to [0-9.]+): .*?rd8 ([0-9.]+) \(h", SRC["drift6"])}
+r01 = float(find("drift6", r"EXP B 0\.01 to 0\.014: .*?rd8 [0-9.]+ \(h = [0-9.]+; window [0-9.]+; resolution [-+0-9.]+; Richardson ([0-9.]+)\)")[0])
+check(len(rd) == 8, f"#325: eight local exponents of rdot(8) ({len(rd)})")
+printed(f"from ${r01:.1f}$ ($B=0.01$ to $0.014$, where the linear value is $2$) to ${rd['0.04 to 0.07']:.1f}$ ($0.04$ to $0.07$) and falls to ${rd['0.15 to 0.2']:.2f}$ ($0.15$ to $0.2$)", "#325 exponents")
 
 print("Sec. 3.1: the roundoff floor (extended_bisect_output.txt, #227)")
 sr = find("extended", r"SR-F: .*?\((\d+) points, e from ([0-9.]+) to ([0-9.]+)\)")
