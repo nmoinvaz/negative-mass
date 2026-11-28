@@ -168,6 +168,8 @@ to $0.14$ between $t=10$ and $17$, not as an exponential; the roundoff offset of
 3. **The B dependence of the tail at D = 4.** What: the same ensembles at B = 0.01, 0.014, 0.03 (about 12 min per B and h on two lanes). Why: whether the constant (+3e-6 to +1e-5
    at B = 0.02) scales as B^3.16 (#273) and whether the exponent at t = 15 depends on B. Accept: rate × t at t = 10, 15 and the post hoc constant at each B with the ensemble's error bars.
    Depends on: this note, #273.
+   *Done in #304* ([throat_tail_b.md](throat_tail_b.md)): rate × t at t = 15 rises from 2.16 (B = 0.01) to 2.47 (B = 0.03), the same at both h;
+   the late constant is not resolved at the clean window and does not follow B^3.16.
 
 ## Files
 
