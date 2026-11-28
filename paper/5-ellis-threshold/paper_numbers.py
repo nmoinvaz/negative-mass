@@ -46,6 +46,7 @@ MUTATIONS = {
     "route5_Y2": ("route5", "0.235041      +5.28e-05", "0.235041      +6.28e-05"),
     "speed_S1r": ("speed", "(M - pred +1.05e-04, +1.78e-04, +1.14e-04)", "(M - pred +1.05e-04, +1.78e-04, +1.24e-04)"),
     "slope_S6": ("check", "ind40 0.461705", "ind40 0.461805"),
+    "second_W3": ("second", "+3.236e-04   1.0091", "+3.236e-04   1.0191"),
     "blind_X2": ("blind", "X1 +3.35e-05, X2 +7.32e-05, X3 +7.73e-05)", "X1 +3.35e-05, X2 +5.32e-05, X3 +7.73e-05)"),
     "ext_rms": ("extended", "mean +1.70e-14, rms 1.85e-14, sd", "mean +1.70e-14, rms 1.95e-14, sd"),
     "g6_dr": ("g_d6", "r_th 1.2671 -> 1.5930, change +0.2572", "r_th 1.2671 -> 1.5930, change +0.2872"),
@@ -67,6 +68,7 @@ SRC = {
     "g_d6": read(EV, "g_d6_output.txt"),
     "extended": read(EV, "extended_bisect_output.txt"),
     "blind": read(EV, "settled_mass_blind_output.txt"),
+    "second": read(EV, "settled_mass_second_output.txt"),
     "check": read(EV, "threshold_check_output.txt"),
     "locus": read(EV, "throat_locus_output.txt"),
     "settled": read(EV, "settled_mass_output.txt"),
@@ -467,6 +469,14 @@ ref = [float(v) for v in find("blind", r"REFX: .*?\(X1 ([-+0-9.e]+), X2 ([-+0-9.
 printed(f"${sci(ref[0], 1)}$, ${sci(ref[1], 1)}$ and ${sci(ref[2], 1)}$ read at $10^{{-3}}$", "#317 REFX (#305's misses)")
 tr = find("blind", r"Part record: train (\d+) ")[0]
 printed(f"frozen over {'fourteen' if tr == '14' else tr} members before the route was read", "#317 training set")
+
+print("Sec. 3.4: the second-order part across members (settled_mass_second_output.txt, #318)")
+rows = re.findall(r"^   (W3|C3|N3|B0\.125|X1|X2|X3)\s+([0-9.]+)\s+[0-9.]+\s+[-+0-9.e]+\s+([0-9.]+)\s+([0-9.]+)\s+[-+0-9.e]+\s+([0-9.]+)", SRC["second"], re.M)
+check(len(rows) == 7, f"#318: seven members ({len(rows)})")
+g1 = [float(r[1]) for r in rows]; rb = [r[3] for r in rows]; rv = [r[4] for r in rows]
+printed(f"$\\gamma_1={min(g1):.3f}$ to ${max(g1):.3f}$ on five routes", "#318 members")
+printed(f"$\\dot r_{{\\rm th}}$ to ${min(rv, key=float)}$--${max(rv, key=float)}$ and in $r_{{\\rm th}}$ to ${min(rb, key=float)}$--${max(rb, key=float)}$", "#318 ratios as printed (r_th on the locus grid)")
+check(max(map(float, rv)) < 1.19, f"#318: the largest rdot_th ratio {max(rv)} is below #317's smallest needed 1.19")
 
 print("Sec. 3.1: the roundoff floor (extended_bisect_output.txt, #227)")
 sr = find("extended", r"SR-F: .*?\((\d+) points, e from ([0-9.]+) to ([0-9.]+)\)")
