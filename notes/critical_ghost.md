@@ -368,7 +368,14 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
 - *Update from #314* (`wormhole_evolution/settled_mass_speed.md`; *numerical evidence*): eight readings of the throat speed and
   the member (three speed estimators and three member weightings sharing no code with `speed_at`, plus the reference and the
   coordinator's) leave #305's X2 and X3 beyond the bar under every reading (at least 1.14e-4), while N1–N3 and Y1–Y3 stay within it.
-  So #305's miss belongs to the three-parameter form, not to how the member is read.
+  So the speed estimator and the member's weighting are excluded as the cause; the definition of departure was not varied there (#317).
+- *Update from #317* (`wormhole_evolution/settled_mass_blind.md`; *numerical evidence*):
+  - #296's corrected reading (ε = 1e-2, the static member's second-order part −1.41 ε² in r_th and −3.24 ε² in ṙ_th subtracted), with
+    the form refitted over fourteen members and frozen before #305's route was read, predicts its three members to +3.3e-5, +7.3e-5,
+    +7.7e-5 (bar 6e-5; at ε = 1e-3, #305: +9.0e-5, +2.1e-4, +2.0e-4). The first is inside the bar, the other two outside by 1.2 and
+    1.3 times. #295's N1–N3 stay within 2.1e-6.
+  - Post hoc: the form refitted with these three describes all seventeen to 2.3e-5, and its prediction for them moves by 4.4e-5 to
+    1.0e-4 between the two readings of the same member (at most 2.0e-5 for the fitted ones). The remaining miss is not placed.
 - *Update from #246* (`wormhole_evolution/settled_mass_d56.md`; *numerical evidence*):
   - The same chain at D = 5 and 6 (M = r^{n−1}/2 on the apparent horizon; second order at three h; a planted Tangherlini recovered
     to 3e-6 to 6e-6; to e^{−f} = 4.0e8 on the horizon) gives for the symmetric family S a settled mass of 0.14587 a²

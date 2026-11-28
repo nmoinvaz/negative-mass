@@ -183,4 +183,10 @@ development set showed the miss, because switching would choose the test by its 
 
 *Update from #314* ([settled_mass_speed.md](settled_mass_speed.md)): no reading of the speed or the member removes the miss. Three
 estimators of ṙ_th move it by at most 1.65 % at X1–X3 (10.3 to 10.8 % would be needed), the best member weighting (WJ) brings X1 to
-3.9e-5 and leaves X2, X3 at 1.4e-4 and 1.8e-4, and under every reading X2 and X3 stay beyond the bar. The miss is the form's.
+3.9e-5 and leaves X2, X3 at 1.4e-4 and 1.8e-4, and under every reading X2 and X3 stay beyond the bar. #314 did not vary the definition of departure.
+
+*Update from #317* ([settled_mass_blind.md](settled_mass_blind.md)): read at ε = 1e-2 with B = 0's second-order part subtracted (V3,
+frozen over fourteen members before X was read), the miss at X1–X3 is +3.3e-5, +7.3e-5, +7.7e-5, 2.6 to 2.9 times smaller than at
+ε = 1e-3. X1 is inside the bar and X2, X3 are outside (1.2, 1.3 times). V3 at ε = 1e-3 and the unsubtracted refits do not reduce it.
+The remaining miss is not placed. Post hoc, a refit over the fourteen and X describes all seventeen to 2.3e-5, and the form's
+prediction for X moves by 4.4e-5 to 1.0e-4 between the two readings of the same member.

@@ -153,6 +153,22 @@ with X1 inside the bar and X2, X3 outside (1.2, 1.3 times). V3 at ε = 1e-3 and 
 
 `paper_numbers.py` would check +3.35e-05, +7.32e-05, +7.73e-05, the three frozen coefficients, B = 0's two offsets and N's three residuals from `settled_mass_blind_output.txt`.
 
+## Coordinator's review (2026-11-28)
+
+- **Scope.** The branch writes `settled_mass_blind.py`, `.md`, `.svg`, `_graph.py`, `_output.txt` and `_post_output.txt`, the files
+  the issue names plus a figure and a post hoc output.
+- **Rerun on the Mac** (raw `I317-mac-review`): `analyze` (exit 1, PX fails) and `post` equal the outputs of record apart from the
+  header and the timing.
+- **Independent check** (`ind317.py`, the coordinator's reader from ind296, shares the raw runs only). It applies V3 itself, refits
+  over the fourteen and predicts X1, X2, X3 to +3.34e-5, +7.35e-5, +7.78e-5, within 5.3e-7 of this note, and N1–N3 within 1.9e-6.
+  B = 0 reads −1.412e-4 and −3.234e-4. The mutations `no-sub` and `eps-1e-3` fire.
+- **Verdict.** The stale sentences this note lists are right to flag. #314 excluded the speed estimator and the member weighting, not
+  the definition of departure, and the corrected reading moves the miss by 2.6 to 2.9 times.
+- **Applied.** `settled_mass_eps.md`, `settled_mass_route4.md`, `critical_ghost.md` §1.3 and Paper V. Paper V's sentence "So the miss
+  belongs to the form" is replaced, and the blind V3 numbers are added. `paper_numbers.py` checks them (292 of 292) and has the
+  mutation `blind_X2`.
+- **Follow-ups.** Task 2 is added to #318 (X1, X2, X3 beside W3, C3, N3, B0.125). Tasks 1 and 3 are #332 and #333.
+
 ## Limits
 
 - D = 4, δ = 1e-8, family G with its ghost pulse unchanged, h = 0.005, ε = 1e-2 (V3) and 1e-3; the coefficients are for those; one route (X1 to X3).
