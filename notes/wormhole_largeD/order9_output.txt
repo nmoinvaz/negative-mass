@@ -1,0 +1,336 @@
+# Output of order9.py of record: negative-mass-raw/I315-mac/run_01_sym_struct_cache_zv_table run_02_evals_G1 run_03_evals_G2 run_04_evals_B run_05_values_remainder run_06a_pslq_F run_06b_pslq_X1 run_06c_pslq_X2 run_06d_pslq_X3 run_06e_pslq_XF_planted_only run_07_closed7, concatenated in this order, then the summaries of the control runs. See omega7.md and the raw README.
+# Code: order9.py of wip/i315-omega7 (see the raw README, Results of record); order9.py at 957c9a8 for run_01 ... run_06e, b5279a9 for run_07 and the controls.
+
+=== run_01_sym_struct_cache_zv_table: exit 0, wall 0:00:07.34, peak RSS 74112 kB, started 2026-11-28T10:50:55Z
+order9.py  mutate=None  parts=['sym', 'struct', 'cache', 'zv', 'table']  mpmath 1.3.0  sympy 1.14.0
+PASS    CACHE: cached chain against the uncached chain on (N 24, w 1/2, V 12, 60 digits): Omega0 .. Omega7 equal to 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0 digits, worst relative difference 0.0 (bar 1e-55); times 1 s and 3 s
+PASS    E0: h_k (k = 0 .. 9) and dY_k/dl (k = 1 .. 9) from the epsilon-expansion of the master equation against the table: residuals 0 (0.7 s)
+PASS    LN2: F = exp(4 ln 2 eps)(1 + Omega0 eps + ... + Omega5 eps^6) from the closed forms: f0 = 1, f1 = 0, and d f_n / d ln 2 = 0 for n = 2 .. 6, sympy residuals 0; f2 = 2*p2/3, f3 = 80*z3, f4 = 22*p2**2/45 - 384*z3, f5 = -2432*p2**2/45 - 160*p2*z3 + 3072*z3 - 10432*z5, f6 = -38812*p2**3/315 + 39424*p2**2/45 - 256*p2*z3/3 + 3200*z3**2 - 36864*z3 + 74240*z5 (0.0 s)
+PASS    TR6: Omega6 printed in omega6.md (24 terms) minus Omega6 from the f7 relation by exact algebra: 0 (0.0 s)
+PASS    LN2b: f7 = [eps^7] exp(4 ln 2 eps)(1 + Omega0 eps + ... + Omega6 eps^7) with the printed Omega6: d f7/d ln 2 = 0 and f7 minus the relation's f7 = 0 (sympy)
+PASS    ZV1: zeta(5,3) + zeta(3,5) = zeta(3) zeta(5) - zeta(8) (stuffle; zeta(3,5) by the same routine with b = 5): residual 1.32e-571 (bar 1.0e-555); zeta(5,3) = 0.0377076729848475440113047822936599148226
+PASS    ZV2: zeta(3) zeta(5) as a shuffle product minus the stuffle: 6 zeta(5,3) + 15 zeta(6,2) + 30 zeta(7,1) + 3 zeta(4,4) - zeta(8) = 0 (zeta(6,2) by the routine, zeta(7,1) Euler's formula, zeta(4,4) = (zeta(4)^2 - zeta(8))/2): residual 5.12e-570 (bar 1.0e-555)
+PASS    ZV2b: zeta(2,6) + zeta(6,2) = zeta(2) zeta(6) - zeta(8): residual 2.65e-571 (bar 1.0e-555)
+PASS    ZV3: zeta(5,3) against mp.nsum (30 digits, Richardson/Shanks on sum n^-5 (zeta(3) - zeta(3, n))): 30.0 digits (bar 20)
+PASS    ZV4: PSLQ at 550 digits, H = 1e12: {pi^8, pi^2 zeta(3)^2, zeta(3) zeta(5), zeta(5,3)} has no relation (none); {zeta(6,2), those four} has [-27000, -7, 0, 54000, -10800]
+  ZV: 2 s at 560 digits
+| basis | constants besides f8 | n | H | budget | budget + slack |
+|---|---|---|---|---|---|
+| F1 | the 4 monomials of weight 8 | 4 | 1e16 | 82.5 | 112.5 |
+| F2 | F1 and the 3 of weight 7 | 7 | 1e16 | 131.4 | 161.4 |
+| F3 | F2 and the 2 of weight 6 | 9 | 1e16 | 164.0 | 194.0 |
+| F4 | F3 and the 2 of weight 5 | 11 | 1e16 | 196.6 | 226.6 |
+| F5 | F4 and pi^4 | 12 | 1e16 | 212.9 | 242.9 |
+| F6 | F5 and zeta(3) | 13 | 1e16 | 229.2 | 259.2 |
+| F7 | F6 and pi^2, 1 (the ln 2-free basis, weight <= 8) | 15 | 1e16 | 261.8 | 291.8 |
+| F7m | F7 without zeta(5,3) | 14 | 1e16 | 245.5 | 275.5 |
+| X1 | F7 and ln 2 x the 11 monomials of weight <= 7 | 26 | 1e15 | 414.1 | 444.1 |
+| X2 | X1 and ln^2 2 x the 8 of weight <= 6 | 34 | 1e14 | 501.5 | 531.5 |
+| X3 | X2 and ln^3 2 x the 6 of weight <= 5 | 40 | 1e12 | 505.3 | 535.3 |
+| XF | X3 and ln^4 2 x 4, ln^5 2 x 3, ln^6 2 x 2, ln^7 2, ln^8 2 (the full basis, weight <= 8) | 51 | 1e9 | 484.7 | 514.7 |
+PASS    TBL: the table of bases in /Users/nathan/Source/negative-mass-raw/I315-mac/README.md equals the code's PSLQ_BASES (H, n, budgets): True
+
+11 passed, 0 failed of 11 checks; 7 s
+
+=== run_02_evals_G1: exit 0, wall 3:41:25.21, peak RSS 2272192 kB, started 2026-11-28T10:51:33Z
+order9.py  mutate=None  parts=['evals']  mpmath 1.3.0  sympy 1.14.0
+    k = 2: Omega_0 = -2.77258872223978123766892848583  slope -12.566370614359172954  (1612 s)
+    k = 3: Omega_1 = 10.4233603787385171432264808772  slope -12.566370614359172954  (1624 s)
+    k = 4: Omega_2 = 74.3693867279333175953846702958  slope -12.566370614359172954  (1268 s)
+    k = 5: Omega_3 = -652.8401075700561254352393038  slope -12.566370614359172954  (1622 s)
+    k = 6: Omega_4 = -12794.4998600231946327920124204  slope -12.566370614359172954  (1776 s)
+    k = 7: Omega_5 = 40860.455354525687312544064826  slope -12.566370614359172954  (1352 s)
+    k = 8: Omega_6 = 3672259.16259439048965785936962  slope -12.566370614359172954  (1261 s)
+    k = 9: Omega_7 = 25545344.6053984298647437229954  slope -12.566370614359172954  (1847 s)
+  G1: N=405 w=0.25 V=57 dps=625 panels=228  13285 s (panel setup 913 s)
+    Omega0 = -2.77258872223978123766892848583270627230200053744102101648272
+    Omega1 = 10.4233603787385171432264808771974205307202232175835584458771
+    Omega2 = 74.3693867279333175953846702958466172667341434150203368770111
+    Omega3 = -652.84010757005612543523930379964736108046174754557825736454474541984957010981385688446526998633149743225936765
+    Omega4 = -12794.499860023194632792012420381085933844719841316378174056902444435674941464467083134216280560972301563682406292593786447688876312069577834725515555361203477692118324847276388158360204813315600972604
+    Omega5 = 40860.4553545256873125440648260337042780393722153732840794541026678389942203329595654475280727801049129685053851464981060231423485860586479770140500771847736955536635560775840460858307956565767717907092227788433976248720736379212807035067221923274387323538917252535535409616522306804715648778070393583986752874057530750074378669243830706272524461024085509155042880728744620608709877068990901284095094842495159614630516841329739341974516781423742557291836794161631653249239929517464693284030269059208859666444046181551014257287618774561396003838285915328635397936707214188104838580208199
+    Omega6 = 3672259.16259439048965785936962062657027623668409099035239492678148238995692748343494712985845296884737132704515179941538132373926165718551612954292702066718457686516929931342521168905256779889771609417050313196457879730140474758759429843873140980415693070710136522369675939876743670975402550451354009255477709360236047529859654688172054987840758101727424359740616896176955105644256874112568502218846438386309330810542714593145529370986782155647292024742985682193448781709937255715684231518235986862458038462521787369894198104701816041991942096687722452657483369171267339401848749532361
+    Omega7 = 25545344.605398429864743722995438360252305068399738168177202899845859224249180802895772044028905245553812094464202675283675590758849092421430877606427533511266478540239590602763384648018824840305868640635922508761277199697554617422658110944076878718987364286002629746779398637210178136316766572387610355666798353298596319554815582795326729748043650539411691827145949939140657710188503819268519520145647845628538253688113283274474913926136114335104099227051587496512834888316056265029576305942229864309480093703976980577045078618323659570881711427232180407457615710123243707695510355402
+    slopes G2 .. G9 = -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954
+    |G_k| at the root / |slope|, k = 2 .. 9 = 4.47e-621 4.63e-620 3.88e-618 6.47e-617 1.23e-616 9.8e-615 2.44e-614 8.25e-612
+
+0 passed, 0 failed of 0 checks; 13285 s
+
+=== run_03_evals_G2: exit 0, wall 3:30:13.83, peak RSS 1941920 kB, started 2026-11-28T10:51:33Z
+order9.py  mutate=None  parts=['evals']  mpmath 1.3.0  sympy 1.14.0
+    k = 2: Omega_0 = -2.77258872223978123766892848583  slope -12.566370614359172954  (1476 s)
+    k = 3: Omega_1 = 10.4233603787385171432264808772  slope -12.566370614359172954  (1519 s)
+    k = 4: Omega_2 = 74.3693867279333175953846702958  slope -12.566370614359172954  (1201 s)
+    k = 5: Omega_3 = -652.8401075700561254352393038  slope -12.566370614359172954  (1408 s)
+    k = 6: Omega_4 = -12794.4998600231946327920124204  slope -12.566370614359172954  (1651 s)
+    k = 7: Omega_5 = 40860.455354525687312544064826  slope -12.566370614359172954  (1377 s)
+    k = 8: Omega_6 = 3672259.16259439048965785936962  slope -12.566370614359172954  (1191 s)
+    k = 9: Omega_7 = 25545344.6053984298647437229954  slope -12.566370614359172954  (1673 s)
+  G2: N=428 w=0.3 V=57 dps=625 panels=190  12613 s (panel setup 1108 s)
+    Omega0 = -2.77258872223978123766892848583270627230200053744102101648272
+    Omega1 = 10.4233603787385171432264808771974205307202232175835584458771
+    Omega2 = 74.3693867279333175953846702958466172667341434150203368770111
+    Omega3 = -652.84010757005612543523930379964736108046174754557825736454474541984957010981385688446526998633149743225936765
+    Omega4 = -12794.499860023194632792012420381085933844719841316378174056902444435674941464467083134216280560972301563682406292593786447688876312069577834725515555361203477692118324847276388158360204813315600972604
+    Omega5 = 40860.4553545256873125440648260337042780393722153732840794541026678389942203329595654475280727801049129685053851464981060231423485860586479770140500771847736955536635560775840460858307956565767717907092227788433976248720736379212807035067221923274387323538917252535535409616522306804715648778070393583986752874057530750074378669243830706272524461024085509155042880728744620608709877068990901284095094842495159614630516841329739341974516781423742557291836794161631653249239929517464693284030269059208859666444046181551014257287618774561396003838285915328635397936707214188104838580208199
+    Omega6 = 3672259.16259439048965785936962062657027623668409099035239492678148238995692748343494712985845296884737132704515179941538132373926165718551612954292702066718457686516929931342521168905256779889771609417050313196457879730140474758759429843873140980415693070710136522369675939876743670975402550451354009255477709360236047529859654688172054987840758101727424359740616896176955105644256874112568502218846438386309330810542714593145529370986782155647292024742985682193448781709937255715684231518235986862458038462521787369894198104701816041991942096687722452657483369171267339401848749532361
+    Omega7 = 25545344.605398429864743722995438360252305068399738168177202899845859224249180802895772044028905245553812094464202675283675590758849092421430877606427533511266478540239590602763384648018824840305868640635922508761277199697554617422658110944076878718987364286002629746779398637210178136316766572387610355666798353298596319554815582795326729748043650539411691827145949939140657710188503819268519520145647845628538253688113283274474913926136114335104099227051587496512834888316056265029576305942229864309480093703976980577045078618323659570881711427232180407457615710123243707695510355402
+    slopes G2 .. G9 = -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954
+    |G_k| at the root / |slope|, k = 2 .. 9 = 3.94e-620 9.45e-620 1.1e-618 7.32e-617 1.03e-616 2.44e-615 8.62e-614 8.07e-613
+
+0 passed, 0 failed of 0 checks; 12614 s
+
+=== run_04_evals_B: exit 0, wall 0:08:43.90, peak RSS 546832 kB, started 2026-11-28T14:22:17Z
+order9.py  mutate=None  parts=['evals']  mpmath 1.3.0  sympy 1.14.0
+    k = 2: Omega_0 = -2.77258872223978123766892848583  slope -12.566370614359172954  (1 s)
+    k = 3: Omega_1 = 10.4233603787385171432264808772  slope -12.566370614359172954  (1 s)
+    k = 4: Omega_2 = 74.3693867279333175953846702958  slope -12.566370614359172954  (2 s)
+    k = 5: Omega_3 = -652.8401075700561254352393038  slope -12.566370614359172954  (2 s)
+    k = 6: Omega_4 = -12794.4998600231946327920124204  slope -12.566370614359172954  (2 s)
+    k = 7: Omega_5 = 40860.455354525687312544064826  slope -12.566370614359172954  (2 s)
+    k = 8: Omega_6 = 3672259.16259439048965785936962  slope -12.566370614359172954  (2 s)
+    k = 9: Omega_7 = 25545344.6053984298647437229954  slope -12.566370614359172954  (3 s)
+  B1: N=60 w=0.4 V=26 dps=100 panels=65  16 s (panel setup 1 s)
+    Omega0 = -2.77258872223978123766892848583270627230200053744102101648272
+    Omega1 = 10.4233603787385171432264808771974205307202232175835584458771
+    Omega2 = 74.3693867279333175953846702958466172667341434150203368770111
+    Omega3 = -652.84010757005612543523930379964736108046174754557825736454474541984957010980697228202454575587844929873481095
+    Omega4 = -12794.499860023194632792012420381085933844719841316378174056902444435674941464485399612893461539117821071096269347438798220639483580392677057564138603622000367146997828470339667623565163329927233255361
+    Omega5 = 40860.4553545256873125440648260337042780393722153732840794541
+    Omega6 = 3672259.16259439048965785936962062657027623668409099035239493
+    Omega7 = 25545344.6053984298647437229954383602523050683997381681772029
+    slopes G2 .. G9 = -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954
+    |G_k| at the root / |slope|, k = 2 .. 9 = 6.07e-97 9.67e-96 2.32e-95 9.82e-94 1.29e-93 8.97e-92 4.95e-89 5.22e-87
+    k = 2: Omega_0 = -2.77258872223978123766892848583  slope -12.566370614359172954  (8 s)
+    k = 3: Omega_1 = 10.4233603787385171432264808772  slope -12.566370614359172954  (8 s)
+    k = 4: Omega_2 = 74.3693867279333175953846702958  slope -12.566370614359172954  (9 s)
+    k = 5: Omega_3 = -652.8401075700561254352393038  slope -12.566370614359172954  (10 s)
+    k = 6: Omega_4 = -12794.4998600231946327920124204  slope -12.566370614359172954  (9 s)
+    k = 7: Omega_5 = 40860.455354525687312544064826  slope -12.566370614359172954  (11 s)
+    k = 8: Omega_6 = 3672259.16259439048965785936962  slope -12.566370614359172954  (12 s)
+    k = 9: Omega_7 = 25545344.6053984298647437229954  slope -12.566370614359172954  (15 s)
+  B2: N=100 w=0.25 V=32 dps=170 panels=128  85 s (panel setup 4 s)
+    Omega0 = -2.77258872223978123766892848583270627230200053744102101648272
+    Omega1 = 10.4233603787385171432264808771974205307202232175835584458771
+    Omega2 = 74.3693867279333175953846702958466172667341434150203368770111
+    Omega3 = -652.84010757005612543523930379964736108046174754557825736454474541984957010981385688446526998633149743225936765
+    Omega4 = -12794.499860023194632792012420381085933844719841316378174056902444435674941464467083134216280560972301563682406292593786447688876312069577834725515555723152006255952217944895288974437351549487453456034
+    Omega5 = 40860.45535452568731254406482603370427803937221537328407945410266783899422033295956544752807278010491296850538514649810602314234859
+    Omega6 = 3672259.162594390489657859369620626570276236684090990352394926781482389956927483434947129858452968847371327045151799415381323739262
+    Omega7 = 25545344.60539842986474372299543836025230506839973816817720289984585922424918080289577204402890524555381209446420267528367559075885
+    slopes G2 .. G9 = -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954
+    |G_k| at the root / |slope|, k = 2 .. 9 = 2.74e-166 4.87e-165 2.73e-164 2.41e-163 3.41e-162 2.64e-160 4.94e-158 2.33e-156
+    k = 2: Omega_0 = -2.77258872223978123766892848583  slope -12.566370614359172954  (41 s)
+    k = 3: Omega_1 = 10.4233603787385171432264808772  slope -12.566370614359172954  (42 s)
+    k = 4: Omega_2 = 74.3693867279333175953846702958  slope -12.566370614359172954  (40 s)
+    k = 5: Omega_3 = -652.8401075700561254352393038  slope -12.566370614359172954  (47 s)
+    k = 6: Omega_4 = -12794.4998600231946327920124204  slope -12.566370614359172954  (53 s)
+    k = 7: Omega_5 = 40860.455354525687312544064826  slope -12.566370614359172954  (53 s)
+    k = 8: Omega_6 = 3672259.16259439048965785936962  slope -12.566370614359172954  (51 s)
+    k = 9: Omega_7 = 25545344.6053984298647437229954  slope -12.566370614359172954  (71 s)
+  B3: N=170 w=0.25 V=40 dps=285 panels=160  423 s (panel setup 24 s)
+    Omega0 = -2.77258872223978123766892848583270627230200053744102101648272
+    Omega1 = 10.4233603787385171432264808771974205307202232175835584458771
+    Omega2 = 74.3693867279333175953846702958466172667341434150203368770111
+    Omega3 = -652.84010757005612543523930379964736108046174754557825736454474541984957010981385688446526998633149743225936765
+    Omega4 = -12794.499860023194632792012420381085933844719841316378174056902444435674941464467083134216280560972301563682406292593786447688876312069577834725515555361203477692118324847276388158360204813315600972604
+    Omega5 = 40860.455354525687312544064826033704278039372215373284079454102667838994220332959565447528072780104912968505385146498106023142348586058647977014050077184773695553663556077584046085830795656576771790709222778843397624872073637921280703506722192327
+    Omega6 = 3672259.1625943904896578593696206265702762366840909903523949267814823899569274834349471298584529688473713270451517994153813237392616571855161295429270206671845768651692993134252116890525677988977160941705031319645787973014047475875942984387314098
+    Omega7 = 25545344.605398429864743722995438360252305068399738168177202899845859224249180802895772044028905245553812094464202675283675590758849092421430877606427533511266478540239590602763384648018824840305868640635922508761277199697554617422658110944076879
+    slopes G2 .. G9 = -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954 -12.566370614359172954
+    |G_k| at the root / |slope|, k = 2 .. 9 = 1.02e-280 1.76e-279 3.75e-279 2.55e-277 5.19e-277 1.46e-275 3.23e-274 4.25e-271
+
+0 passed, 0 failed of 0 checks; 524 s
+
+=== run_05_values_remainder: exit 0, wall 0:00:00.18, peak RSS 64544 kB, started 2026-11-28T14:33:10Z
+order9.py  mutate=None  parts=['values', 'remainder']  mpmath 1.3.0  sympy 1.14.0
+PASS    PL0: planted: Omega0 against its closed form, digits: G1 593.8, G2 593.0, B1 77.8, B2 148.8, B3 250.8 (bar 100 on G1, G2; the others reported)
+PASS    PL1: planted: Omega1 against its closed form, digits: G1 594.3, G2 592.5, B1 77.2, B2 148.2, B3 250.3 (bar 100 on G1, G2; the others reported)
+PASS    PL2: planted: Omega2 against its closed form, digits: G1 593.5, G2 592.4, B1 77.0, B2 148.1, B3 250.0 (bar 100 on G1, G2; the others reported)
+PASS    PL3: planted: Omega3 against its closed form, digits: G1 593.4, G2 592.6, B1 77.0, B2 148.4, B3 250.0 (bar 100 on G1, G2; the others reported)
+PASS    PL4: planted: Omega4 against its closed form, digits: G1 594.0, G2 593.0, B1 77.8, B2 148.5, B3 250.7 (bar 100 on G1, G2; the others reported)
+PASS    PL5: planted: Omega5 against its closed form, digits: G1 593.4, G2 592.6, B1 77.5, B2 148.1, B3 251.0 (bar 100 on G1, G2; the others reported)
+PASS    PL6: planted: Omega6 against #282's computed value (its G1; its G2 agrees to 430.8 digits), digits: G1 440.5, G2 440.5, B1 78.1, B2 149.0, B3 251.1 (bar 100 on G1, G2; the others reported)
+PASS    PL6c: planted: Omega6 against its identified closed form (#282), digits: G1 594.3, G2 593.3, B1 78.1, B2 149.0, B3 251.1 (bar 100 on G1, G2; the others reported)
+PASS    SL: slope of G_k in Omega_(k-2) against -4 pi, k = 2 .. 9, digits: G1 594.9/594.9/594.9/594.9/594.9/594.9/594.9/594.9, G2 594.9/594.9/594.9/594.9/594.9/594.9/594.9/594.9, B1 78.4/78.4/78.4/78.4/78.4/78.4/78.4/78.4, B2 150.4/150.4/150.4/150.4/150.4/150.4/150.4/150.4, B3 251.4/251.4/251.4/251.4/251.4/251.4/251.4/251.4 (bar 100 on G1, G2)
+PASS    RES: max over k = 2 .. 9 of |G_k at the chain's root| / |slope|: G1 8.25e-612, G2 8.07e-613, B1 5.22e-87, B2 2.33e-156, B3 4.25e-271 (bar 1e-100 on G1, G2)
+PASS    M7: Omega7 of G1 against G2 (two grids, two precisions): 593.1 digits (bar 100); |diff| = 2.15e-586
+PASS    RNG: Omega7 between 2.4e+7 and 2.7e+7: G1 25545344.6054, G2 25545344.6054
+  reported: digits between evaluations, Omega6 / Omega7: G1-G2 593.3/593.1, B1-G1 78.1/78.1, B2-G1 149.0/148.8, B3-G1 251.1/250.9
+  W^2 (qd, w2_output.txt) against the series s - 4 ln 2 + Omega1/s + ... (Omega1 .. Omega7 of G2), s = 2(D - 3):
+  D       s       rem8 s^7 (tends to Omega7)    (rem8 s^7 - Omega7) s (tends to Omega8)   rem9 s^8 (tends to Omega8)
+  1000   1994    24990035.684641              -1107285987.99                           -1107285987.99
+  2000   3994    25269791.914257              -1100557448.42                           -1100557448.42
+  5103   10200   25437847.813333              -1096467279.07                           -1096467279.07
+  10000  19994   25490569.343808              -1095176580.25                           -1095176580.25
+PASS    R8: two-point extrapolation (s2 x2 - s1 x1)/(s2 - s1) of rem8 s^7 from D = 5103, 10^4: 25545476.0 against the computed Omega7 25545345.0, relative difference 5.16e-6 (bar 0.000100000000000000004792173602385929598312941379845142364501953125: an estimate, not a bound)
+  reported: two-point extrapolation of rem9 s^8 from D = 5103, 10^4: Omega8 ~ -1.0938324e+9 (an estimate, not a bound)
+PASS    R9: rem9 s^8 at D = 5103 and 10^4 differs by 1.2907e+6 (bar 5000000.0: a wrong Omega7 adds (error)·s, about 2e4 per unit)
+PASS    X5: Omega7 against the polynomial extrapolation in 1/s of #195's 64 W^2 values (Omega0 .. Omega6 fixed at the closed forms), windows of the K largest s, |difference| G1: K = 14 1.6e-19, K = 18 1.1e-18, K = 22 4.2e-18, K = 26 1.1e-17, K = 30 2.0e-17, K = 36 3.7e-17, K = 44 5.8e-17; G2: K = 14 1.6e-19, K = 18 1.1e-18, K = 22 4.2e-18, K = 26 1.1e-17, K = 30 2.0e-17, K = 36 3.7e-17, K = 44 5.8e-17 (bar 0.000000000000009999999999999999988193093545598986971343290729163921781719182035885751247406005859375 on every window; the spread over windows is an estimator range, 5.8e-17; not a bound)
+
+15 passed, 0 failed of 15 checks; 0 s
+
+=== run_06a_pslq_F: exit 0, wall 0:03:22.15, peak RSS 65424 kB, started 2026-11-28T14:33:15Z
+order9.py  mutate=None  parts=['pslq']  mpmath 1.3.0  sympy 1.14.0
+  PSLQ at 560 digits (the two grids share 593.1), tolerance 1e-530, verification at 580 digits, maxsteps 4000000
+  zeta(5,3) at 620 digits: 1 s
+PASS    PF1: F1 = {f8, pi^8, pi^2 zeta(3)^2, zeta(3) zeta(5), zeta(5,3)}, n = 5, H = 10000000000000000, d = 560: planted relation (den 9, seed 315001) recovered: True (0 s); perturbed basis on the planted target finds nothing; budget (n + 1) log10(2H + 1) + 1 = 82.5
+    REAL F1: not found at H = 10000000000000000 (0 s)
+PASS    PF2: F2 = {f8, pi^8, pi^2 zeta(3)^2, zeta(3) zeta(5), zeta(5,3), pi^4 zeta(3), pi^2 zeta(5), zeta(7)}, n = 8, H = 10000000000000000, d = 560: planted relation (den 13, seed 315002) recovered: True (0 s); perturbed basis on the planted target finds nothing; budget (n + 1) log10(2H + 1) + 1 = 131.4
+    REAL F2: not found at H = 10000000000000000 (1 s)
+PASS    PF3: F3 = {f8, pi^8, pi^2 zeta(3)^2, zeta(3) zeta(5), zeta(5,3), pi^4 zeta(3), pi^2 zeta(5), zeta(7), pi^6, zeta(3)^2}, n = 10, H = 10000000000000000, d = 560: planted relation (den 9, seed 315003) recovered: True (1 s); perturbed basis on the planted target finds nothing; budget (n + 1) log10(2H + 1) + 1 = 164.0
+    REAL F3: not found at H = 10000000000000000 (3 s)
+PASS    PF4: F4 = {f8, pi^8, pi^2 zeta(3)^2, zeta(3) zeta(5), zeta(5,3), pi^4 zeta(3), pi^2 zeta(5), zeta(7), pi^6, zeta(3)^2, pi^2 zeta(3), zeta(5)}, n = 12, H = 10000000000000000, d = 560: planted relation (den 7, seed 315004) recovered: True (1 s); perturbed basis on the planted target finds nothing; budget (n + 1) log10(2H + 1) + 1 = 196.6
+    REAL F4: not found at H = 10000000000000000 (7 s)
+PASS    PF5: F5 = {f8, pi^8, pi^2 zeta(3)^2, zeta(3) zeta(5), zeta(5,3), pi^4 zeta(3), pi^2 zeta(5), zeta(7), pi^6, zeta(3)^2, pi^2 zeta(3), zeta(5), pi^4}, n = 13, H = 10000000000000000, d = 560: planted relation (den 15, seed 315005) recovered: True (2 s); perturbed basis on the planted target finds nothing; budget (n + 1) log10(2H + 1) + 1 = 212.9
+    REAL F5: not found at H = 10000000000000000 (10 s)
+PASS    PF6: F6 = {f8, pi^8, pi^2 zeta(3)^2, zeta(3) zeta(5), zeta(5,3), pi^4 zeta(3), pi^2 zeta(5), zeta(7), pi^6, zeta(3)^2, pi^2 zeta(3), zeta(5), pi^4, zeta(3)}, n = 14, H = 10000000000000000, d = 560: planted relation (den 13, seed 315006) recovered: True (3 s); perturbed basis on the planted target finds nothing; budget (n + 1) log10(2H + 1) + 1 = 229.2
+    REAL F6: FOUND (counts) relation [2835, -13791394, -640846080, -17548876800, 1172828160, 178133760, -3211729920, -21215416320, 100973568, -487710720, 2546933760, 11263795200, -819302400, 29262643200], residual 5.21e-551 (bar 1.0e-530), budget with H = 10000000000000000: 229.2 + 30 < 560: True; f8 coefficient 2835; perturbed basis (constant pi^8 + sqrt(2)/1000) finds nothing; verified at 580 digits (bar 1.0e-550): G1 2.83e-570, G2 2.83e-570 -> True
+PASS    PF7: F7 = {f8, pi^8, pi^2 zeta(3)^2, zeta(3) zeta(5), zeta(5,3), pi^4 zeta(3), pi^2 zeta(5), zeta(7), pi^6, zeta(3)^2, pi^2 zeta(3), zeta(5), pi^4, zeta(3), pi^2, 1}, n = 16, H = 10000000000000000, d = 560: planted relation (den 11, seed 315007) recovered: True (5 s); perturbed basis on the planted target finds nothing; budget (n + 1) log10(2H + 1) + 1 = 261.8
+    REAL F7: FOUND (counts) relation [-2835, 13791394, 640846080, 17548876800, -1172828160, -178133760, 3211729920, 21215416320, -100973568, 487710720, -2546933760, -11263795200, 819302400, -29262643200, 0, 0], residual 5.21e-551 (bar 1.0e-530), budget with H = 10000000000000000: 261.8 + 30 < 560: True; f8 coefficient -2835; perturbed basis (constant pi^8 + sqrt(2)/1000) finds nothing; verified at 580 digits (bar 1.0e-550): G1 2.83e-570, G2 2.83e-570 -> True
+PASS    PF7m: F7m = {f8, pi^8, pi^2 zeta(3)^2, zeta(3) zeta(5), pi^4 zeta(3), pi^2 zeta(5), zeta(7), pi^6, zeta(3)^2, pi^2 zeta(3), zeta(5), pi^4, zeta(3), pi^2, 1}, n = 15, H = 10000000000000000, d = 560: planted relation (den 9, seed 315011) recovered: True (4 s); perturbed basis on the planted target finds nothing; budget (n + 1) log10(2H + 1) + 1 = 245.5
+    REAL F7m: not found at H = 10000000000000000 (20 s)
+
+8 passed, 0 failed of 8 checks; 202 s
+
+=== run_06b_pslq_X1: exit 0, wall 0:13:08.48, peak RSS 65840 kB, started 2026-11-28T14:33:15Z
+order9.py  mutate=None  parts=['pslq']  mpmath 1.3.0  sympy 1.14.0
+  PSLQ at 560 digits (the two grids share 593.1), tolerance 1e-530, verification at 580 digits, maxsteps 4000000
+  zeta(5,3) at 620 digits: 1 s
+PASS    PX1: X1 = {f8, pi^8, pi^2 zeta(3)^2, zeta(3) zeta(5), zeta(5,3), pi^4 zeta(3), pi^2 zeta(5), zeta(7), pi^6, zeta(3)^2, pi^2 zeta(3), zeta(5), pi^4, zeta(3), pi^2, 1, ln 2 pi^4 zeta(3), ln 2 pi^2 zeta(5), ln 2 zeta(7), ln 2 pi^6, ln 2 zeta(3)^2, ln 2 pi^2 zeta(3), ln 2 zeta(5), ln 2 pi^4, ln 2 zeta(3), ln 2 pi^2, ln 2}, n = 27, H = 1000000000000000, d = 560: planted relation (den 15, seed 315008) recovered: True (66 s); perturbed basis on the planted target finds nothing; budget (n + 1) log10(2H + 1) + 1 = 414.1
+    REAL X1: FOUND (counts) relation [-2835, 13791394, 640846080, 17548876800, -1172828160, -178133760, 3211729920, 21215416320, -100973568, 487710720, -2546933760, -11263795200, 819302400, -29262643200, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], residual 5.21e-551 (bar 1.0e-530), budget with H = 1000000000000000: 414.1 + 30 < 560: True; f8 coefficient -2835; perturbed basis (constant pi^8 + sqrt(2)/1000) finds nothing; verified at 580 digits (bar 1.0e-550): G1 2.83e-570, G2 2.83e-570 -> True
+
+1 passed, 0 failed of 1 checks; 788 s
+
+=== run_06c_pslq_X2: exit 0, wall 0:42:49.46, peak RSS 66320 kB, started 2026-11-28T14:36:51Z
+order9.py  mutate=None  parts=['pslq']  mpmath 1.3.0  sympy 1.14.0
+  PSLQ at 560 digits (the two grids share 593.1), tolerance 1e-530, verification at 580 digits, maxsteps 4000000
+  zeta(5,3) at 620 digits: 1 s
+PASS    PX2: X2 = {f8, pi^8, pi^2 zeta(3)^2, zeta(3) zeta(5), zeta(5,3), pi^4 zeta(3), pi^2 zeta(5), zeta(7), pi^6, zeta(3)^2, pi^2 zeta(3), zeta(5), pi^4, zeta(3), pi^2, 1, ln 2 pi^4 zeta(3), ln 2 pi^2 zeta(5), ln 2 zeta(7), ln 2 pi^6, ln 2 zeta(3)^2, ln 2 pi^2 zeta(3), ln 2 zeta(5), ln 2 pi^4, ln 2 zeta(3), ln 2 pi^2, ln 2, ln^2 2 pi^6, ln^2 2 zeta(3)^2, ln^2 2 pi^2 zeta(3), ln^2 2 zeta(5), ln^2 2 pi^4, ln^2 2 zeta(3), ln^2 2 pi^2, ln^2 2}, n = 35, H = 100000000000000, d = 560: planted relation (den 21, seed 315009) recovered: True (244 s); perturbed basis on the planted target finds nothing; budget (n + 1) log10(2H + 1) + 1 = 501.5
+    REAL X2: FOUND (counts) relation [2835, -13791394, -640846080, -17548876800, 1172828160, 178133760, -3211729920, -21215416320, 100973568, -487710720, 2546933760, 11263795200, -819302400, 29262643200, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], residual 5.21e-551 (bar 1.0e-530), budget with H = 100000000000000: 501.5 + 30 < 560: True; f8 coefficient 2835; perturbed basis (constant pi^8 + sqrt(2)/1000) finds nothing; verified at 580 digits (bar 1.0e-550): G1 2.83e-570, G2 2.83e-570 -> True
+
+1 passed, 0 failed of 1 checks; 2569 s
+
+=== run_06d_pslq_X3: exit 0, wall 1:48:52.43, peak RSS 66304 kB, started 2026-11-28T14:46:40Z
+order9.py  mutate=None  parts=['pslq']  mpmath 1.3.0  sympy 1.14.0
+  PSLQ at 560 digits (the two grids share 593.1), tolerance 1e-530, verification at 580 digits, maxsteps 4000000
+  zeta(5,3) at 620 digits: 1 s
+PASS    PX3: X3 = {f8, pi^8, pi^2 zeta(3)^2, zeta(3) zeta(5), zeta(5,3), pi^4 zeta(3), pi^2 zeta(5), zeta(7), pi^6, zeta(3)^2, pi^2 zeta(3), zeta(5), pi^4, zeta(3), pi^2, 1, ln 2 pi^4 zeta(3), ln 2 pi^2 zeta(5), ln 2 zeta(7), ln 2 pi^6, ln 2 zeta(3)^2, ln 2 pi^2 zeta(3), ln 2 zeta(5), ln 2 pi^4, ln 2 zeta(3), ln 2 pi^2, ln 2, ln^2 2 pi^6, ln^2 2 zeta(3)^2, ln^2 2 pi^2 zeta(3), ln^2 2 zeta(5), ln^2 2 pi^4, ln^2 2 zeta(3), ln^2 2 pi^2, ln^2 2, ln^3 2 pi^2 zeta(3), ln^3 2 zeta(5), ln^3 2 pi^4, ln^3 2 zeta(3), ln^3 2 pi^2, ln^3 2}, n = 41, H = 1000000000000, d = 560: planted relation (den 7, seed 315010) recovered: True (443 s); perturbed basis on the planted target finds nothing; budget (n + 1) log10(2H + 1) + 1 = 505.3
+    REAL X3: FOUND (counts) relation [-2835, 13791394, 640846080, 17548876800, -1172828160, -178133760, 3211729920, 21215416320, -100973568, 487710720, -2546933760, -11263795200, 819302400, -29262643200, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], residual 5.21e-551 (bar 1.0e-530), budget with H = 1000000000000: 505.3 + 30 < 560: True; f8 coefficient -2835; perturbed basis (constant pi^8 + sqrt(2)/1000) finds nothing; verified at 580 digits (bar 1.0e-550): G1 2.83e-570, G2 2.83e-570 -> True
+
+1 passed, 0 failed of 1 checks; 6532 s
+
+=== run_06e_pslq_XF_planted_only: exit 0, wall 3:00:10.56, peak RSS 67200 kB, started 2026-11-28T16:36:17Z
+order9.py  mutate=None  parts=['pslq']  mpmath 1.3.0  sympy 1.14.0
+  PSLQ at 560 digits (the two grids share 593.1), tolerance 1e-530, verification at 580 digits, maxsteps 4000000
+  zeta(5,3) at 620 digits: 1 s
+PASS    PXF: XF = {f8, pi^8, pi^2 zeta(3)^2, zeta(3) zeta(5), zeta(5,3), pi^4 zeta(3), pi^2 zeta(5), zeta(7), pi^6, zeta(3)^2, pi^2 zeta(3), zeta(5), pi^4, zeta(3), pi^2, 1, ln 2 pi^4 zeta(3), ln 2 pi^2 zeta(5), ln 2 zeta(7), ln 2 pi^6, ln 2 zeta(3)^2, ln 2 pi^2 zeta(3), ln 2 zeta(5), ln 2 pi^4, ln 2 zeta(3), ln 2 pi^2, ln 2, ln^2 2 pi^6, ln^2 2 zeta(3)^2, ln^2 2 pi^2 zeta(3), ln^2 2 zeta(5), ln^2 2 pi^4, ln^2 2 zeta(3), ln^2 2 pi^2, ln^2 2, ln^3 2 pi^2 zeta(3), ln^3 2 zeta(5), ln^3 2 pi^4, ln^3 2 zeta(3), ln^3 2 pi^2, ln^3 2, ln^4 2 pi^4, ln^4 2 zeta(3), ln^4 2 pi^2, ln^4 2, ln^5 2 zeta(3), ln^5 2 pi^2, ln^5 2, ln^6 2 pi^2, ln^6 2, ln^7 2, ln^8 2}, n = 52, H = 1000000000, d = 560: planted relation (den 3, seed 315012) recovered: True (2667 s); perturbed basis on the planted target finds nothing; budget (n + 1) log10(2H + 1) + 1 = 484.7
+    REAL XF: skipped (--no-real)
+
+1 passed, 0 failed of 1 checks; 10810 s
+
+=== run_07_closed7: exit 0, wall 0:00:01.73, peak RSS 68784 kB, started 2026-11-28T16:36:24Z
+order9.py  mutate=None  parts=['closed7']  mpmath 1.3.0  sympy 1.14.0
+PASS    ID7: Omega7 from the ln 2-free relation of F7 (f8 = -sum c_i b_i / c_0, Omega7 = f8 - the exact ln 2 terms) = 25545344.6053984298647437229954383602523050683997381681772029 against the grids, digits: G1 593.7, G2 593.0 (bar 520; the working precision here is 600 digits)
+  Omega7 = 13791394*p2**4/2835 - 310496*p2**3*q**2/315 - 30626816*p2**3*q/2835 - 33657856*p2**3/945 + 704*p2**2*q**4/135 + 77824*p2**2*q**3/135 + 315392*p2**2*q**2/45 - 1314688*p2**2*q*z3/45 + 299008*p2**2*q/5 - 565504*p2**2*z3/9 + 2600960*p2**2/9 + 512*p2*q**6/135 + 5120*p2*q**3*z3/3 - 2048*p2*q**2*z3/3 - 122880*p2*q*z3 + 8704*p2*q*z5 + 226048*p2*z3**2 - 2695168*p2*z3/3 + 3398656*p2*z5/3 + 512*q**8/315 - 2048*q**5*z3/3 - 4096*q**4*z3 - 32768*q**3*z3 + 333824*q**3*z5/3 + 25600*q**2*z3**2 - 294912*q**2*z3 + 593920*q**2*z5 - 147456*q*z3**2 - 2260992*q*z3 + 1228800*q*z5 - 3897344*q*z7 + 172032*z3**2 + 6190080*z3*z5 - 10321920*z3 - 3973120*z5 - 413696*z53 + 7483392*z7
+  Omega7 (formatted) = (13791394/2835)π⁸ - (310496/315)π⁶ln²2 - (1314688/45)π⁴ζ(3)ln 2 + (704/135)π⁴ln⁴2 + 8704π²ζ(5)ln 2 + 226048π²ζ(3)² + (5120/3)π²ζ(3)ln³2 + (512/135)π²ln⁶2 - 413696ζ(5,3) - 3897344ζ(7)ln 2 + 6190080ζ(5)ζ(3) + (333824/3)ζ(5)ln³2 + 25600ζ(3)²ln²2 - (2048/3)ζ(3)ln⁵2 + (512/315)ln⁸2 - (30626816/2835)π⁶ln 2 - (565504/9)π⁴ζ(3) + (77824/135)π⁴ln³2 + (3398656/3)π²ζ(5) - (2048/3)π²ζ(3)ln²2 + 7483392ζ(7) + 593920ζ(5)ln²2 - 147456ζ(3)²ln 2 - 4096ζ(3)ln⁴2 - (33657856/945)π⁶ + (315392/45)π⁴ln²2 - 122880π²ζ(3)ln 2 + 1228800ζ(5)ln 2 + 172032ζ(3)² - 32768ζ(3)ln³2 + (299008/5)π⁴ln 2 - (2695168/3)π²ζ(3) - 3973120ζ(5) - 294912ζ(3)ln²2 + (2600960/9)π⁴ - 2260992ζ(3)ln 2 - 10321920ζ(3)
+  Omega7/128 (formatted) = (6895697/181440)π⁸ - (9703/1260)π⁶ln²2 - (10271/45)π⁴ζ(3)ln 2 + (11/270)π⁴ln⁴2 + 68π²ζ(5)ln 2 + 1766π²ζ(3)² + (40/3)π²ζ(3)ln³2 + (4/135)π²ln⁶2 - 3232ζ(5,3) - 30448ζ(7)ln 2 + 48360ζ(5)ζ(3) + (2608/3)ζ(5)ln³2 + 200ζ(3)²ln²2 - (16/3)ζ(3)ln⁵2 + (4/315)ln⁸2 - (239272/2835)π⁶ln 2 - (4418/9)π⁴ζ(3) + (608/135)π⁴ln³2 + (26552/3)π²ζ(5) - (16/3)π²ζ(3)ln²2 + 58464ζ(7) + 4640ζ(5)ln²2 - 1152ζ(3)²ln 2 - 32ζ(3)ln⁴2 - (262952/945)π⁶ + (2464/45)π⁴ln²2 - 960π²ζ(3)ln 2 + 9600ζ(5)ln 2 + 1344ζ(3)² - 256ζ(3)ln³2 + (2336/5)π⁴ln 2 - (21056/3)π²ζ(3) - 31040ζ(5) - 2304ζ(3)ln²2 + (20320/9)π⁴ - 17664ζ(3)ln 2 - 80640ζ(3)
+    weight 8: 15 terms, part 51656658.499652761492
+    weight 7: 9 terms, part 4745463.7799242288671
+    weight 6: 6 terms, part -33805413.178735033875
+    weight 5: 4 terms, part -10910759.829928411863
+    weight 4: 2 terms, part 26266930.52434596469
+    weight 3: 1 terms, part -12407535.189861079446
+  coefficient of zeta(5,3) in f8: -413696; height of the integer vector 29262643200
+PASS    ZL: F7 found: True; relations found in the bases with ln 2 (X1, X2, X3): all with zero coefficients on every ln 2 monomial
+
+2 passed, 0 failed of 2 checks; 1 s
+
+=== totals of the runs of record: 40 PASS, 0 FAIL of 40 checks; FAIL: none
+
+=== control runs ctl_chk_* against declared_chk.json
+ln2_struct                   rc 1  fires: LN2, TR6, LN2b   declared: LN2, TR6, LN2b  -> on target
+                             silent: CACHE, E0
+nominal                      rc 0  fires: -   declared: -  -> on target
+stale_cache                  rc 1  fires: CACHE   declared: CACHE  -> on target
+                             silent: E0, LN2, TR6, LN2b
+wrong_c6                     rc 1  fires: E0   declared: E0  -> on target
+                             silent: CACHE, LN2, TR6, LN2b
+wrong_c7                     rc 1  fires: E0   declared: E0  -> on target
+                             silent: CACHE, LN2, TR6, LN2b
+wrong_c8                     rc 1  fires: E0   declared: E0  -> on target
+                             silent: CACHE, LN2, TR6, LN2b
+wrong_c9                     rc 1  fires: E0   declared: E0  -> on target
+                             silent: CACHE, LN2, TR6, LN2b
+wrong_h                      rc 1  fires: E0   declared: E0  -> on target
+                             silent: CACHE, LN2, TR6, LN2b
+
+=== control runs ctl_zvc_* against declared_zvc.json
+nominal                      rc 0  fires: -   declared: -  -> on target
+zeta53_wrong                 rc 1  fires: ZV1, ZV2, ZV4   declared: ZV1, ZV2, ZV4  -> on target
+                             silent: ZV2b, ZV3
+
+=== control runs ctl_t1_* against declared_t1.json
+cnom                         rc 0  fires: -   declared: -  -> on target
+coarse_B                     rc 1  fires: PL0, PL1, PL2, PL3, PL4, PL5, PL6, PL6c, SL, M7, PF1, PF3, R8, R9, X5   declared: PL0, PL1, PL2, PL3, PL4, PL5, PL6, PL6c, SL, M7, PF1, PF3, R8, R9, X5  -> on target
+                             silent: RES, RNG
+short_tail                   rc 1  fires: PL0, PL1, PL2, PL3, PL4, PL5, PL6, PL6c, SL, R8, R9, X5   declared: PL0, PL1, PL2, PL3, PL4, PL5, PL6, PL6c, SL, R8, R9, X5  -> on target
+                             silent: RES, M7, RNG, PF1, PF3
+stale_cache                  rc 1  fires: PL2, PL3, PL4, PL5, PL6, PL6c, RES, RNG, R8, R9, X5   declared: PL2, PL3, PL4, PL5, PL6, PL6c, RES, RNG, R8, R9, X5  -> on target
+                             silent: PL0, PL1, SL, M7, PF1, PF3
+wrong_Om0                    rc 1  fires: PL1, PL2, PL3, PL4, PL5, PL6, PL6c, R8, R9, X5   declared: PL1, PL2, PL3, PL4, PL5, PL6, PL6c, R8, R9, X5  -> on target
+                             silent: PL0, PLW, SL, RES, M7, RNG, PF1, PF3
+wrong_Om1                    rc 1  fires: PL2, PL3, PL4, PL5, PL6, PL6c, R8, R9, X5   declared: PL2, PL3, PL4, PL5, PL6, PL6c, R8, R9, X5  -> on target
+                             silent: PL0, PL1, PLW, SL, RES, M7, RNG, PF1, PF3
+wrong_Om2                    rc 1  fires: PL3, PL4, PL5, PL6, PL6c, R8, R9, X5   declared: PL3, PL4, PL5, PL6, PL6c, R8, R9, X5  -> on target
+                             silent: PL0, PL1, PL2, PLW, SL, RES, M7, RNG, PF1, PF3
+wrong_Om3                    rc 1  fires: PL4, PL5, PL6, PL6c, R8, R9, X5   declared: PL4, PL5, PL6, PL6c, R8, R9, X5  -> on target
+                             silent: PL0, PL1, PL2, PL3, PLW, SL, RES, M7, RNG, PF1, PF3
+wrong_Om4                    rc 1  fires: PL5, PL6, PL6c, R8, R9, X5   declared: PL5, PL6, PL6c, R8, R9, X5  -> on target
+                             silent: PL0, PL1, PL2, PL3, PL4, PLW, SL, RES, M7, RNG, PF1, PF3
+wrong_Om5                    rc 1  fires: PL6, PL6c, R9, X5   declared: PL6, PL6c, R9, X5  -> on target
+                             silent: PL0, PL1, PL2, PL3, PL4, PL5, PLW, SL, RES, M7, RNG, PF1, PF3, R8
+wrong_Om6                    rc 1  fires: X5   declared: X5  -> on target
+                             silent: PL0, PL1, PL2, PL3, PL4, PL5, PL6, PL6c, PLW, SL, RES, M7, RNG, PF1, PF3, R8, R9
+wrong_c6                     rc 1  fires: PL4, PL5, PL6, PL6c, R8, R9, X5   declared: PL4, PL5, PL6, PL6c, R8, R9, X5  -> on target
+                             silent: PL0, PL1, PL2, PL3, SL, RES, M7, RNG, PF1, PF3
+wrong_c7                     rc 1  fires: PL5, PL6, PL6c, R8, R9, X5   declared: PL5, PL6, PL6c, R8, R9, X5  -> on target
+                             silent: PL0, PL1, PL2, PL3, PL4, SL, RES, M7, RNG, PF1, PF3
+wrong_c8                     rc 1  fires: PL6, PL6c, X5   declared: PL6, PL6c, X5  -> on target
+                             silent: PL0, PL1, PL2, PL3, PL4, PL5, SL, RES, M7, RNG, PF1, PF3, R8, R9
+wrong_c9                     rc 1  fires: X5   declared: X5  -> on target
+                             silent: PL0, PL1, PL2, PL3, PL4, PL5, PL6, PL6c, SL, RES, M7, RNG, PF1, PF3, R8, R9
+wrong_h                      rc 1  fires: PL0, PL1, PL2, PL3, PL4, PL5, PL6, PL6c, RNG, R8, R9, X5   declared: PL0, PL1, PL2, PL3, PL4, PL5, PL6, PL6c, RNG, R8, R9, X5  -> on target
+                             silent: SL, RES, M7, PF1, PF3
+
+=== control runs ctl_t2_* against declared_t2.json
+nominal                      rc 0  fires: -   declared: -  -> on target
+pslq_wrong_basis             rc 1  fires: PF1, PF3, PF5   declared: PF1, PF3, PF5  -> on target
+                             silent: PL0, PL1, PL2, PL3, PL4, PL5, PL6, PL6c, SL, RES, M7, RNG, R8, R9, X5
+pslq_wrong_target            rc 1  fires: PF1, PF3, PF5   declared: PF1, PF3, PF5  -> on target
+                             silent: PL0, PL1, PL2, PL3, PL4, PL5, PL6, PL6c, SL, RES, M7, RNG, R8, R9, X5
+wrong_Om7_series             rc 1  fires: R8, R9   declared: R8, R9  -> on target
+                             silent: PL0, PL1, PL2, PL3, PL4, PL5, PL6, PL6c, SL, RES, M7, RNG, PF1, PF3, PF5, X5
+wrong_closed5                rc 1  fires: PL5, PL6c, X5   declared: PL5, PL6c, X5  -> on target
+                             silent: PL0, PL1, PL2, PL3, PL4, PL6, SL, RES, M7, RNG, PF1, PF3, PF5, R8, R9
+wrong_closed6                rc 1  fires: PL6c, X5   declared: PL6c, X5  -> on target
+                             silent: PL0, PL1, PL2, PL3, PL4, PL5, PL6, SL, RES, M7, RNG, PF1, PF3, PF5, R8, R9
+
+=== control runs ctl_t2b_* against declared_t2b.json
+nominal                      rc 0  fires: -   declared: -  -> on target
+pslq_wrong_basis             rc 1  fires: PF2, PF4, PF6, PF7, PF7m, PX1, PX2, PX3   declared: PF2, PF4, PF6, PF7, PF7m, PX1, PX2, PX3  -> on target
+                             silent: -
+pslq_wrong_target            rc 1  fires: PF2, PF4, PF6, PF7, PF7m, PX1, PX2, PX3   declared: PF2, PF4, PF6, PF7, PF7m, PX1, PX2, PX3  -> on target
+                             silent: -
+
+=== control runs ctl_st_* against declared_st.json
+f8_rel                       rc 1  fires: ID7   declared: ID7  -> on target
+                             silent: PF7, ZL
+ln2_leak                     rc 1  fires: ID7, ZL   declared: ID7, ZL  -> on target
+                             silent: PF7
+ln2_zl                       rc 1  fires: ZL   declared: ZL  -> on target
+                             silent: PF7, ID7
+nominal                      rc 0  fires: -   declared: -  -> on target
+zeta53_wrong                 rc 1  fires: ID7, ZL   declared: ID7, ZL  -> on target
+                             silent: PF7
+
