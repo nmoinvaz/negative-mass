@@ -160,6 +160,21 @@ The sentence before the box, "So $\pst$ is determined to about $10^{-12}$, and t
 - The planted cases test the code paths (bisection at 34 digits, the fits, the perturbation analysis), not the evolution; the evolution is #39's and the sweep's float64 mode is bit-equal to it.
 - The window of S0, S1 (W t in [10, 17]) was set from three development pairs at each D; the D = 6 profile grows 1.3 % faster than W there.
 
+## Coordinator's review (2026-11-28)
+
+- **Scope.** The branch writes `extended_bisect.py`, `.md`, `.svg` and `_output.txt`, the files the issue names.
+- **Reruns** (raw `I227-mac-review`). On rpi5, `analyze` gives 37 of 37 and equals the output of record line for line. On the Mac it
+  gives 32 of 37, because `np.longdouble` is float64 on macOS arm64. The five failures (LL3-E, LL3-F, P1-scaleP16, P1-scaleM16, P2)
+  need differences below 1e-16 relative, so that run is not a reproduction; the analysis is platform-bound to a binary128 long double.
+- **Independent check** (`ind227.py`, mpmath at 40 digits, shares the raw files only): 70 of 70 points on their side for E and F, the
+  slope over [1e-20, 1e-12] 0.845980 (n = 34), and the float64 offsets' mean, rms and max equal to the printed digits. The mutations
+  `side-flip`, `log10` and `f64-lo` fire K1, K2 and K3.
+- **Applied.** The floor paragraph of `threshold.md`, the seed paragraph and task 2 of `constraint_plateau.md`, and Paper V: the
+  pending box becomes the paragraph "The roundoff floor", and the limits bullet gives the floor per D. `paper_numbers.py` checks the
+  new numbers (287 of 287) and has the mutation `ext_rms`. Paper V quotes the seed-predicted offsets (S1: 1.85e-14, 1.70e-13,
+  7.46e-13); the measured ones are 1.85e-14, 2.07e-13 and 9.72e-13.
+- **Follow-ups.** Recommended tasks 1 to 3 are #329, #330 and #331; #331 waits for a ruling.
+
 ## Recommended tasks
 
 1. **The floor at the finest h, D = 5 and 6** (#227, #40). What: the binary128 bisection and the float64 offsets at h = 0.00177 (D = 5) and 0.00125 (D = 6), eight brackets, with the stall pairs. Why: #40's series at the finest h is where the floor matters for the paper's fits; the offset may depend on h (more rows, more roundoff, a larger seed).

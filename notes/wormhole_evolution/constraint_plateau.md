@@ -78,7 +78,8 @@ Bracket hi is the same as lo (D = 5: 3.900, 1.829; D = 6: 3.701, 1.017). The bin
 
 The effect is in the diagnostic, not the solution. Exploratory (not declared; `supplement/r_roundoff.py`): on the static diagonal t = 3.5 the roundoff error of r is 1.4e-11 (D = 6, h = 0.00125) and 4.2e-12 (D = 5, h = 0.00177) against a truncation-seeded difference
 from the exact static r(l) of 4.1e-4 and 6.4e-5. That is why p*ₕ and the slope keep their second-order ratios while the constraint maximum does not. At t = 7 in family S the roundoff error of r has grown to 2.5e-8 (D = 6), a factor 1700 for 3.5 time units against e^{W·3.5} = 1950 (a rough comparison: the static case at t = 3.5 and family S at t = 7).
-That growth is the roundoff seed of the unstable mode; it bears on #227's floor.
+That growth is the roundoff seed of the unstable mode. **Update from #227:** on the stall the rms of r_float64 − r_binary128 over |l| ≤ 4
+grows at W to −0.54 %, −0.009 %, +0.23 % (D = 4, 5, 6; W t in [10, 17], 16 draws), so the two slices above were not the same quantity.
 
 ## What the notes should now say (proposals for the coordinator)
 
@@ -105,6 +106,8 @@ Add under the table: the finest-h entries at D = 5 and 6 are roundoff, not trunc
    Acceptance: the maximum falls by 4 ± the order band at the three declared h and the extension h; noise a = 256 raises it less than it raises C (×113, ×57 here); a planted constraint violation of 1e-7 is seen. Depends on: this note.
 2. *Roundoff seed of the unstable mode and the p*ₕ floor (#227).* What: measure |r_float64 − r_binary128| on the stall against t at D = 4, 5, 6 and compare its growth rate with W and its extrapolated size at t = 0 with the 1e-11 floor of #40. Why: 2.5e-8 at t = 7 is 1700 times the 1.4e-11 at t = 3.5, e^{W·3.5} = 1950.
    Acceptance: the growth rate agrees with W within 2 %; the floor in p* predicted from the seed agrees with #227's within a factor of 3. Depends on: #227.
+   Done by #227 ([extended_bisect.md](extended_bisect.md)): the floor in p* predicted from the seed, 1.85e-14, 1.70e-13, 7.46e-13, agrees with
+   the measured offsets within factors 1.00, 0.82, 0.77.
 
 ## Files
 

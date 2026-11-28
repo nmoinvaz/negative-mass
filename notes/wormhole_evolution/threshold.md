@@ -196,7 +196,19 @@ at D = 5 and 6 are roundoff, not truncation. The coordinator's own march reprodu
 T(p) is a log law for |p − p*ₕ| ≥ 1e-11 at D = 4, 5, 6 (1e-12 at D = 4 in the first development run). Below it T jitters by about 0.1 and, at e ≥ 12 to 13, points land
 on the wrong side of p*ₕ (raw dev_05, bracket 5.7e-16, series to e = 14.5). The series of record stops at e = 12: the 4 floor points per job (e = 11.5, 12) all landed on their own side in
 the 26 jobs, and the fate-monotone check (FM) covers e ≤ 11. The bisection to 1e-14 is therefore below what
-p*ₕ means: p*ₕ is determined to about 1e-12 by the roundoff of the evolution. Compare with the brief's bar of 1e-10.
+p*ₕ means: p*ₕ is determined by the roundoff of the evolution, to 2e-14, 2e-13 and 1e-12 at D = 4, 5, 6 (#227, below). Compare with the
+brief's bar of 1e-10.
+
+**Update from #227** ([extended_bisect.md](extended_bisect.md); *numerical evidence*):
+- In binary128 the same problem at D = 4, S, h = 0.02 is monotone to |p − p*ₕ| = 1e-20: 70 of 70 points p*ₕ ∓ 10^−e (e = 3 … 20) land on their
+  side, and T is a log law over [1e-20, 1e-12] with slope 0.845980 ± 0.000255 against 1/W = 0.846045.
+- The double-precision p*ₕ is 1.70e-14 above the binary128 p*ₕ of its own inputs (rms 1.85e-14, 16 brackets).
+- On the stall r_float64 − r_binary128 grows at W (−0.54 %, −0.009 %, +0.23 % at D = 4, 5, 6) as an offset in p of 1.85e-14, 1.70e-13 and
+  7.46e-13. That matches the measured offsets of the double bisections (ratios 1.00, 0.82, 0.77).
+- So the floor is 2e-14, 2e-13 and 1e-12 at D = 4, 5, 6 (h = 0.02, 0.00707, 0.005), not 1e-12 at every D. The bisection to 1e-14 is about
+  the floor at D = 4 and below it at D = 6.
+- The static data of the double run differ from the exact wormhole by 7.6e-14 in r and 5.4e-13 in φ (rtol 1e-13), which moves p*ₕ by
+  6.5e-14 at D = 4.
 
 ## Controls and mutations
 
@@ -256,7 +268,7 @@ critical_ghost.md §1.3 ("Has the boundary been treated as a critical phenomenon
 2. *The constraint plateau at the finest h (#39).* Done by #226. What: find why max |C| stops falling at h = 0.00177 (D = 5) and 0.00125 (D = 6). Acceptance: a run at h and h/2 on a smooth static case shows ratio 4 or the floor
    is attributed to a named term; a mutation that doubles the roundoff changes it. Depends on: #39.
 3. *The roundoff floor (#40).* What: bisect with extended precision (or perturb the data at 1e-16) to see whether the 1e-11 floor is the evolution's. Acceptance: the series is smooth to the declared level in the
-   extended run. Depends on: none.
+   extended run. Depends on: none. Done by #227 ([extended_bisect.md](extended_bisect.md)).
 4. *G at D = 6 at the third h.* Done by #228 ([g_d6.md](g_d6.md)): order 2.005, p* = 1.05672e-2.
 
 ## Files
