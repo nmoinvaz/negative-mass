@@ -262,6 +262,11 @@ def inf_estimates(hs, ts):
     return out
 
 
+def limit4(hs, ts):
+    """t_inf from the (2, 4, 6) fit on the finest four levels."""
+    return float(fit_powers(hs[-4:], ts[-4:], (2, 4, 6))[0])
+
+
 def seed_W():
     return 1.5 * W_D5 if mymut("w_scale") else W_D5
 
@@ -660,6 +665,28 @@ def report(S, ext, t213):
     ms = [m for m in CRIT["ms"] + CRIT["ms_extra"] if ("normal", m) in S]
     gs = [g_at(S[("normal", m)], 2.7) for m in ms]
     print(f"    g = {fmt(gs, '{:.5e}')}, ratios {fmt(ratios(gs), '{:.3f}')}")
+    if len(gs) >= 3:
+        ginf = float(fit_powers([H0 / 2 ** m for m in ms[-3:]], gs[-3:], (2, 4))[0])
+        print(f"    g_inf = {ginf:.5e} ((2, 4) fit on the finest three); (g - g_inf)/g_inf by level m = {fmt([(g - ginf) / ginf for g in gs], '{:.4f}')}")
+    print("\n--- the static run's collapse time against h (report only): the truncation seed g ~ h^2 is amplified at the growth rate W of the unstable mode, so t_dep rises by ln(4)/W per halving")
+    sm = sorted(m for (k, m) in S if k == "static")
+    sd = [interp_event(S[("static", m)], tr) for m in sm]
+    if sm and all(sd) and len(sm) >= 2:
+        tdep = [x["t"] for x in sd]
+        dd = np.diff(tdep)
+        print(f"    t_dep (tol 1e-2, interpolated) = {fmt(tdep, '{:.5f}')}, per halving {fmt(dd, '{:.5f}')}; ln(4)/W_exact = {math.log(4) / W_D5:.5f} (W_exact(D = 5) = {W_D5:.6f}); W from the last difference {math.log(4) / dd[-1]:.6f}")
+        ls_, hs_, ts_ = ext.get(tr, ([], [], []))
+        if len(ts_) >= 4 and not any(math.isnan(x) for x in ts_):
+            tinf = limit4(hs_, ts_)
+            fr = [(m, math.exp(-W_D5 * (t - tinf))) for m, t in zip(sm, tdep) if m in ls_]
+            print(f"    seed fraction e^(-W (t_dep - t_inf)) (the truncation seed over the pulse's, t_inf = {tinf:.5f}) by level m = " + ", ".join(f"{m}: {f:.4f}" for m, f in fr)
+                  + "; successive ratios " + fmt([fr[k][1] / fr[k + 1][1] for k in range(len(fr) - 1)], "{:.3f}"))
+    print("\n--- the ghost pulse: t_inf estimates (interpolated time) on the finest levels")
+    for tol in (tr, tl):
+        ls_, hs_, ts_ = series(S, "ghost", CRIT["ms"] + CRIT["ms_extra"], tol, "interp")
+        if len(ts_) >= 4 and not any(math.isnan(x) for x in ts_):
+            for end in range(len(ts_), 3, -1):
+                print(f"    tol {tol:g}, finest level m = {ls_[end - 1]}: " + ", ".join(f"{k} {v:.5f}" for k, v in inf_estimates(hs_[:end], ts_[:end]).items()))
     print("\n--- early-time g (the static wormhole's truncation error): g(x- = 1.0), normal pulse and static run, and g / h^2")
     for m in sorted(m for (k, m) in S if k == "static"):
         if ("normal", m) in S:
