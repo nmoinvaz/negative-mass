@@ -44,10 +44,11 @@ class Nodes8:
         K3 = B.cum_left(g(lambda p, i: lt[p][i] ** 3 * dth[p][i]))
         N2 = B.cum_left(g(lambda p, i: K2[p][i] * dth[p][i]))
         N3 = B.cum_left(g(lambda p, i: K3[p][i] * dth[p][i]))
+        D4 = B.cum_left(g(lambda p, i: 2 * D3[p][i] * dth[p][i]))
         flat = lambda a: [x for row in a for x in row]  # noqa: E731
         self.flat = flat
         self.gen = {"lt": flat(lt), "u": flat(self.u), "ui": flat(g(lambda p, i: 1 / self.u[p][i])), "th": flat(th), "C": flat(C), "D3": flat(D3),
-                    "K2": flat(K2), "K3": flat(K3), "N2": flat(N2), "N3": flat(N3), "D4": None}
+                    "K2": flat(K2), "K3": flat(K3), "N2": flat(N2), "N3": flat(N3), "D4": flat(D4)}
         self.Wf = flat(self.W)
         self.M = len(self.Wf)
         self.Jn2 = jn[0] if jn else None

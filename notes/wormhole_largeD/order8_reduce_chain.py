@@ -31,6 +31,7 @@ JN2, JN3 = sp.symbols("Jn2 Jn3")           # int_0^{pi/2} K2 and K3-integral: th
 GENS = [LT, U, UI, TH, C, D3, K2, K3, N2, D4, N3]
 OM = sp.symbols("w0:8")                    # Omega_0 .. Omega_7
 MUTATE = None
+FAILED = []
 DER = {LT: -U, U: 1 + U**2, UI: -(1 + UI**2), TH: sp.Integer(1), C: 2 * LT, D3: 2 * C, K2: LT**2, K3: LT**3, N2: K2, D4: 2 * D3, N3: K3}
 
 
@@ -335,14 +336,15 @@ def integrate(target, wextra=1, urange=(-2, 2)):
 def make_prim(kind, target, m, verbose=True):
     """the primitive of `target` with the constant of the rule: kind 'P' (L rule, P' = target, P(0) = 0) or 'W' (Y rule, W' = target, W(pi/2) = 0)"""
     t0 = time.time()
-    F = integrate(target)
-    if kind == "P":
-        c0, bad = value_at(F, "zero")
-        F = sp.expand(F - c0)
-        # P must be O(theta^2): P' = alpha u with alpha regular at 0 is checked by the caller through endpoint()
-    else:
-        c0, bad = value_at(F, "pi2")
-        F = sp.expand(F - c0)
+    try:
+        F = integrate(target)
+    except NotIntegrable:
+        FAILED.append((kind, m, "no antiderivative in the ring"))
+        return sp.Integer(0)                                  # the rule is applied with 0: the symbolic residual and the numerical identity then fail
+    c0, bad = value_at(F, "zero" if kind == "P" else "pi2", strict=False)
+    if bad:
+        FAILED.append((kind, m, f"divergent terms at the end: {bad}"))
+    F = sp.expand(F - c0)
     if MUTATE and MUTATE.startswith(f"{kind}{m}_"):
         if MUTATE.endswith("_const"):
             F = F + sp.Rational(1, 100)

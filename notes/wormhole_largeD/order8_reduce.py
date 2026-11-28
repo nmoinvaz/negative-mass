@@ -170,8 +170,9 @@ import order8_reduce_fp as fpm  # noqa: E402
 import order8_reduce_ibp as ibp  # noqa: E402
 import order8_reduce_masters as mm  # noqa: E402
 import order8_reduce_rel as rel  # noqa: E402
+import order8_reduce_mvr as mvr  # noqa: E402
 
-MUTATIONS_BC = ("cf_Y3", "cf_L3", "rd_B", "rd_step", "rd_master", "rd_J7", "rd_Om5", "rd_kit", "ln2_leak", "rel_rhs", "c0_N2")
+MUTATIONS_BC = ("cf_Y3", "cf_L3", "rd_B", "rd_step", "rd_master", "rd_J7", "rd_Om5", "rd_kit", "ln2_leak", "rel_rhs", "c0_N2", "mv_beta", "mv_mean", "mv_ibp")
 MUTATIONS = tuple(MUTATIONS) + MUTATIONS_BC
 MASTERS_FILE = "../../../negative-mass-raw/I316-mac/masters_119.json"
 Q_, PI_, Z3_, Z5_, Z7_ = sp.symbols("q pi_ z3 z5 z7")
@@ -269,15 +270,18 @@ def check_cf(bc=None):
         Om, _, _, _ = nm.omega_chain(B, 8)
         fl = nm.Fields8(B, list(Om[:7]) + [mp.mpf(0)], 8, jn=(mp.mpf(0), mp.mpf(0)))
         S = fl.flat(fl.S)
+        lv = fl.flat(fl.l)
+        lcut = max(lv) - mp.mpf(8) * bar                      # the hierarchy's tail beyond V is neglected: its error at l is about exp(-(l_max - l)/2)
+        idx = [i for i in range(fl.M) if lv[i] <= lcut]
         worst = []
         for j in range(8):
             f = fn[j]
             hier = fl.Yf(j) if j < 4 else fl.Lf(j - 4)
-            sc = max(abs(x) for x in hier)
+            sc = max(abs(hier[i]) for i in idx)
             d = max(abs(f(fl.gen["lt"][i], fl.gen["u"][i], fl.gen["th"][i], fl.gen["C"][i], fl.gen["D3"][i], fl.gen["K2"][i], mp.ln2, Om[0], Om[1], Om[2], S[i]) - hier[i])
-                    for i in range(fl.M))
+                    for i in idx)
             worst.append(-mp.log10(d / sc) if d != 0 else mp.mpf(dps))
-    report("CF", all(x >= bar for x in worst), "the closed forms Y_0 .. Y_3 and L_0 .. L_3 (lt, u, th, C, D3, K2, S) against the hierarchy at every node: worst "
+    report("CF", all(x >= bar for x in worst), f"the closed forms Y_0 .. Y_3 and L_0 .. L_3 (lt, u, th, C, D3, K2, S) against the hierarchy at the {len(idx)} of {fl.M} nodes with l <= l_max - 8 bar (the neglected tail beyond V): worst "
            + ", ".join(f"{float(x):.1f}" for x in worst) + f" digits (bar {bar}; {time.time() - t0:.0f} s)")
 
 
@@ -586,6 +590,91 @@ def check_rel(bc, ident):
     return red, const
 
 
+def check_mvr(bc, red, const):
+    """MVR: the masters of I_final from the exact relations (complex Beta function, mean values of holomorphic monomials, IBP), the four free weight-7 masters identified"""
+    t0 = time.time()
+    mv_mut = {"mv_beta": "beta", "mv_mean": "mean", "mv_ibp": "ibp"}.get(MUTATE)
+    mvr.mv.MUTATE = mv_mut
+    mvr._SOL.clear()
+    try:
+        known, free = mvr.solve()
+    except RuntimeError as e:
+        report("MVR", False, f"the exact relations are inconsistent: {e}")
+        return Q_ * 0, None, None
+    raw = json.load(open(MASTERS_FILE))
+    dpsm = int(raw["_grid"][4]) - 5
+    mp.mp.dps = dpsm + 10
+    pi_r, z3_r, z5_r, z7_r = mvr.mv.pi, mvr.mv.z3, mvr.mv.z5, mvr.mv.z7
+    cvt = {sp.Symbol("pi_"): pi_r, sp.Symbol("z3"): z3_r, sp.Symbol("z5"): z5_r, sp.Symbol("z7"): z7_r}
+    numsub = {pi_r: sp.pi, z3_r: sp.zeta(3), z5_r: sp.zeta(5), z7_r: sp.zeta(7)}
+    names = mvr.free_names()
+    # 1. every derived master (no free symbol) against the panel quadrature
+    worst, nder, nfr = mp.mpf(999), 0, 0
+    for k, vs in raw.items():
+        if k.startswith("_"):
+            continue
+        ge = tuple(int(x) for x in k.split(","))
+        if ge[fpm.GN.index("N2")]:
+            continue
+        v = mvr.value(ge)
+        if v.free_symbols & set(names):
+            nfr += 1
+            continue
+        val = mp.mpf(vs)
+        cv = mp.mpf(str(sp.N(v.subs(numsub), dpsm + 5)))
+        worst = min(worst, mp.mpf(dpsm) if cv == val else -mp.log10(abs(cv - val) / max(abs(val), mp.mpf(1))))
+        nder += 1
+    # 2. the free masters: identified by PSLQ (the three that are monomials of the data, and <lt^2 C K2>, which fixes <lt^4 P12>)
+    def key(**kw):
+        return ",".join(str(kw.get(n, 0)) for n in fpm.GN)
+    F = {}
+    idf = {}
+    for nm_, k in (("F1", key(lt=4, D3=1)), ("F2", key(lt=4, th=1, C=1)), ("F3", key(lt=3, th=1, K2=1)), ("F5", key(lt=2, C=1, K2=1))):
+        v = mp.mpf(raw[k])
+        bs = mm.basis(7)
+        vec = [v / mp.pi] + [mm.bvalue(b, 100) for b in bs]
+        relv = mp.pslq(vec, tol=mp.mpf(10) ** -90, maxcoeff=10**15, maxsteps=10**6)
+        assert relv is not None and relv[0] != 0, nm_
+        idf[nm_] = {"weight": 7, "den": int(relv[0]), "coef": {str(b): int(-r) for b, r in zip(bs, relv[1:]) if r != 0}}
+        F[nm_] = mm.master_expr(idf[nm_]).subs({sp.Symbol("pi_"): pi_r, sp.Symbol("z3"): z3_r, sp.Symbol("z5"): z5_r, sp.Symbol("z7"): z7_r})
+    fsym = {v: k for k, v in names.items()}
+    sF1, sF2, sF3, sF4 = (next(s for s, n in names.items() if n == nn) for nn in ("lt^4*D3", "lt^4*th*C", "lt^3*th*K2", "lt^4*P12"))
+    v5 = mvr.value(tuple(int(x) for x in key(lt=2, C=1, K2=1).split(",")))
+    sol4 = sp.solve(sp.Eq(v5.subs({sF1: F["F1"], sF2: F["F2"], sF3: F["F3"]}), F["F5"]), sF4)
+    assert len(sol4) == 1
+    fvals = {sF1: F["F1"], sF2: F["F2"], sF3: F["F3"], sF4: sp.expand(sol4[0])}
+    if MUTATE == "rd_master":
+        fvals[sF1] = fvals[sF1] + pi_r * z7_r
+    # 3. Omega_6 = (const + sum red * value)/(4 pi) at w6 = 0, with the free masters symbolic and then identified
+    tot = sp.expand(const.as_expr().subs({sp.Symbol("w6"): 0}).subs(cvt))
+    q_s = sp.Symbol("q")
+    for ge, c in red.items():
+        tot += c.as_expr().subs(cvt) * mvr.value(ge)
+    tot = sp.expand(tot)
+    om_sym = sp.expand(tot / (4 * pi_r))
+    om_id = sp.expand(om_sym.subs(fvals))
+    om6 = om_id.subs({pi_r: PI_, z3_r: Z3_, z5_r: Z5_, z7_r: Z7_, q_s: Q_})
+    # the dependence of Omega_6 on the four identified masters: linear, coefficients rational / pi, only weight-7 monomials in pi, zeta
+    kap = {names[s]: sp.simplify(sp.diff(om_sym, s) * pi_r) for s in names}
+    d_id = sp.expand(om_sym.subs({s: 0 for s in names}))
+    weight7_only = all(sp.expand(kap[n]).is_number for n in kap)
+    def mono_weight(term):
+        pw = sp.Poly(term, pi_r, z3_r, z5_r, z7_r, sp.Symbol("q"))
+        return pw
+    report("MVR", worst >= 100 and weight7_only,
+           f"{len(known)} masters of the generators lt, th, C, D3, D4, A5, B6, A7, K2, S12, S13 of weight <= 7 from the exact relations (complex Beta function; mean values of f^a prod L_n^k S12^i S13^j; IBP of "
+           f"odd lt-free F): {nder} masters of the data are derived (no free symbol) and agree with the {dpsm}-digit quadrature to {float(worst):.1f} digits (bar 100); {nfr} depend on the four free "
+           f"weight-7 masters {', '.join(sorted(names.values()))}; the coefficients of the free masters in {chr(79)}mega_6 x pi are rational numbers {[str(kap[n]) for n in sorted(kap)]} ({time.time() - t0:.0f} s)")
+    # the four identified masters: relations and the check against the data
+    lines = []
+    for nm_, e in idf.items():
+        lines.append(f"{nm_}: den {e['den']} {e['coef']}")
+    print("  identified (PSLQ, 100 digits, basis pi x {pi^4 z3, pi^2 z5, z7}): " + "; ".join(lines))
+    print("  Omega_6 with the four masters as symbols: " + str(om_sym))
+    mp.mp.dps = 60
+    return om6, om_sym, fvals
+
+
 def check_rd4():
     """RD4: the series of the generators at pi/2 and 0 against the functions at x = theta = 1/200"""
     kt = fpm.Kit(12)
@@ -664,7 +753,12 @@ def main():
             J = check_beta(ident)
             check_c0(bc, J)
             if "rel" in PARTS:
-                check_rel(bc, ident)
+                red_, const_ = check_rel(bc, ident)
+                om6_mv, om_sym, fv = check_mvr(bc, red_, const_)
+                if "x1" in PARTS and om_sym is not None:
+                    print("  X1 on the Omega_6 of the relations route:")
+                    d = sp.expand(om6_mv - OM6_282)
+                    report("X1b", d == 0, f"the Omega_6 assembled from the exact relations with four identified masters minus #282's closed form: {d}")
             if "x1" in PARTS:
                 check_x1(om6, f7)
     nfail = sum(1 for _, ok in RESULTS if not ok)
