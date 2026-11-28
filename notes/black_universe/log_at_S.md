@@ -191,6 +191,19 @@ The result agrees with #302; no sentence of Paper IV or of the notes changes. Tw
 
 (#322 is the remainder of smooth data and is not repeated.)
 
+## Coordinator's review (2026-11-28)
+
+- **Scope.** The branch writes `log_at_S.py`, `log_at_S.md` and `log_at_S_output.txt`, the files the issue names. The script imports only
+  sys, time, os, re, mpmath and sympy.
+- **Rerun on the Mac** (raw `I321-mac-review`): `derive` 4 of 4, `series` 8 of 8, `check` 6 of 6. Every check line equals the output of
+  record; only the timings differ. This task is itself the independent rederivation of #302, so the review has no third code.
+- **Reading.** Route A's log coefficient q = −c₂/κ is the same number as #302's −(π/√2)c₂ in ∂_Nδφ at κ = 2/π. The planted static
+  mode has no log, and the A″(0) control moves q as predicted. The per-branch relations are stronger than #302's L1, which tested only
+  the sum.
+- **Applied.** Both refinements of Sec. 9 go into `horizon_basis.md` (Sec. 3 and task 2). Paper IV's bullet "Regular data, singular
+  mode" now names the second code and the per-branch form of the smooth solution.
+- **Follow-ups.** Recommended tasks 1 and 2 are #327 and #328.
+
 ## Reproduce
 
 From this directory, `~/Source/negative-mass/.venv/bin/python`, one thread:
