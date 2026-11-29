@@ -245,7 +245,10 @@ def member_of(base, h, n, eps):
         set_nd(n)
         e = load_member(base, h)
         m = b.member_at(e, eps, "a")
-        m.update(rms=float("nan"), speed=float("nan"), eps=eps)
+        rows = e["m"]["rows"]
+        ts = np.array([r["t"] for r in rows])
+        k_ = min(max(int(np.searchsorted(ts, m["t_dep"])), 1), len(rows) - 1) if np.isfinite(m["t_dep"]) and ts[0] <= m["t_dep"] <= ts[-1] else None
+        m.update(rms=float(max(rows[k_ - 1]["rms_a"], rows[k_]["rms_a"])) if k_ else float("nan"), speed=mem.speed_at(e["loc"], m["t_dep"]), eps=eps)
         return m
     return member_reading(base, h, n, eps)
 
@@ -494,6 +497,19 @@ def analyze_cmd(roots, pdir):
         inb = [lo <= x <= hi for od in allo for name, x in od.items() for lo, hi in [(1.5, 2.5)] if name in ("r_th", "M")]
         check(cid("ORD-ph", n), f"D = {n + 2}: the observed order in h of r_th(dep) and of M over the three h (k = 0, 1, 2) lies in (1.5, 2.5), every delta", all(inb) if inb else None,
               f"{sum(inb)} of {len(inb)} orders in the band", ph=True)
+    # post hoc, not a check: the Richardson values (second order, the two finest h) of r_th(dep) and M, and the quadratic through the six delta -------------------------------
+    for n in NS:
+        es = [e for e in E_ALL[::-1] if all((n, k, e) in D and defined(D[(n, k, e)]) for k in KS)]
+        if len(es) < 4:
+            continue
+        rich = lambda a1, a2: a2 + (a2 - a1) / 3.0                  # noqa: E731  (h falls by 2: the k = 2 value plus a third of its difference from k = 1)
+        rr = np.array([rich(D[(n, 1, e)]["m3"]["r_th"], D[(n, 2, e)]["m3"]["r_th"]) for e in es])
+        Mr = np.array([rich(D[(n, 1, e)]["Q"]["plat1"], D[(n, 2, e)]["Q"]["plat1"]) for e in es])
+        _, c, res = func_b(rr ** (n - 1), Mr, 0.0)
+        e2 = [(D[(n, 2, e)]["m3"]["r_th"] - r_) / r_ for e, r_ in zip(es, rr)]
+        eM = [D[(n, 2, e)]["Q"]["plat1"] - m_ for e, m_ in zip(es, Mr)]
+        print(f"    post hoc (D = {n + 2}): Richardson values at e = {es}: r_th {', '.join(f'{x:.5f}' for x in rr)}; M {', '.join(f'{x:.5f}' for x in Mr)}; finest h minus Richardson: r_th (relative) up to {max(abs(x) for x in e2):.1e}, "
+              f"M up to {max(abs(x) for x in eM):.1e}; the quadratic in r_th^(n-1) through them: max residual {res:.2e}, c = ({c[0]:.5f}, {c[1]:.5f}, {c[2]:.5f})")
     return finish(t0)
 
 
@@ -627,7 +643,7 @@ MUTATIONS = {
     "prop_loose": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6'], planted=['PPROP']),
     "rc_fake": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6', 'RUNS'], planted=[]),
     "rep_shift": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6', 'REP'], planted=[]),
-    "rth_side": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'PROP-5', 'PROP-6'], planted=[]),
+    "rth_side": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=[]),
     "short_limit": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6', 'SETT-5', 'SETT-6'], planted=[]),
     "t_floor": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6', 'SIX-5', 'SIX-6'], planted=[]),
     "tang_kappa": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=['PT0', 'PT1-5G']),
