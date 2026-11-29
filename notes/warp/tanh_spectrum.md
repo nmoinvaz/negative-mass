@@ -431,8 +431,8 @@ faster than the eigenfunction, and a diagnostic made from an eigenfunction is no
 The window of a sector is |μ|v_c ≥ its "stable to 10⁻⁵" value, 0.0738 to 0.1045. That cut is the modulus of the first
 eigenvalue of A, by decreasing modulus, that B does not reproduce to 10⁻⁵, so the window includes that eigenvalue and its
 conjugate. The cut and the window come from one `np.abs` array (`window()` in `tanh_spectrum.py`, #140), so the counts do
-not depend on the machine: they are identical on rpi5 and the coordinator's Mac (`tanh_spectrum_windows_output.txt`, raw
-`I140-rpi5`, `I140-mac`). There is no real eigenvalue in
+not depend on the machine: they are identical on rpi5 (aarch64), the coordinator's Mac (arm64) and dh610 (x86-64, #144)
+(`tanh_spectrum_windows_output.txt`, raw `I140-rpi5`, `I140-mac`, `I144-dh610`). There is no real eigenvalue in
 any window, in A or in B, and the windows hold 262 (A) and 284 (B) eigenvalues together. Below them each sector has 88
 to 103 real eigenvalues in A and 92 to 94 in B, all with |μ|v_c ≤ 7.8×10⁻⁴. B reproduces one of A's to 10⁻⁴: at
 m = 15/2, A's −2.16459×10⁻⁸ against B's −2.16478×10⁻⁸, a relative difference of 8.6×10⁻⁵ and an absolute one of
