@@ -238,6 +238,72 @@ Supersedes the text proposed in [`ghost_l1.md`](ghost_l1.md) §4 (also not appli
 > and, for non-spherical ghost modes (ℓ = 1, 2 in double-double at D = 4, 5, 6, 10: no zero right of μ₀ in |Im λ| < 3ω/2, Re λ < 0.08 or more; the nearest, at D = 4, is 0.0061 left of μ₀;
 > `wormhole_next/ghost_dd.md`), the region above that Re λ away from D = 4, ℓ ≥ 3 and the other D.
 
+## 5. The image pairs of the wide upper strip (issue #486)
+
+Issue [#486](https://github.com/nmoinvaz/negative-mass/issues/486), 2026-11-29 on the coordinator's Mac, after #350's last recommended task 3: the one image pair that #350 counted in the wide upper strip
+U0 = (−2.5, aL) × (ω/2, 3ω/2) and did not locate, at D = 5 (ℓ = 1), D = 6 (ℓ = 1, 2) and D = 10 (ℓ = 2), is located by Delves–Lyness in the whole box at M 32 and polished at M 64. Status: **numerical evidence**, double-double,
+no bounds; an error bar is a spread over layouts, contours and Taylor orders. The crate, `ghost_dd.py` and `ghost_dd.sh` are #350's, unchanged.
+
+- **Scripts** (`notes/wormhole_next/`). `ghost_dd_pairs.py` (driver: `--locate` Delves–Lyness in a box with the checks P1–P8, planted pairs, `--mutate=`; `--refine` the M 64 chain H1–H4; `--period`), `ghost_dd_pairs_lib.sh` (queue helpers),
+  `ghost_dd_pairs_poles.py`, queues `ghost_dd_pairs_dev0.sh` … `_dev8.sh` (development) and `ghost_dd_pairs_run1.sh` … `_run5.sh` (runs of record), `ghost_dd_pairs_table.py` (the criteria; output `ghost_dd_pairs_output.txt`; exits 1 on a FAIL).
+- **Raw.** [`negative-mass-raw/I486-mac`](https://github.com/nmoinvaz/negative-mass-raw/tree/main/I486-mac): the README (method, the declared checks and bars, the computed effect of every mutation, each queue's declaration before its run and its result after),
+  `logs/`, `counts/` (evaluation caches, `pairs.jsonl`, `refine.jsonl`, `polish.jsonl`), the graph script and `wide_strip_zeros.svg`.
+- **Environment.** As in §1 and #350's README: CLD pin 794247c8, M 32 states `modecount_state_D{5,6,10}.0000_M32` (the D = 5 one new, CLD's resampling of `down_D5.0000`), M 64 states `m64_D5.0000`, `m64_D6.0000`, `modecount_state_D10.0000_M64`; M 48 not used (#485).
+
+### 5.1 Result
+
+Each pair is located at M 32 (one Delves–Lyness run on the whole wide box, a planted pair found to the bit beside the real zeros first) and polished at M 64. The zero shown is the member below the line Im λ = ω; its image is conj(z) + 2iω.
+
+| D | ℓ | zero z at M 64 | image Im at M 64 | Re z vs μ₀ | z at M 32 moved by | zeros on the line (#350) |
+|---|---|---|---|---|---|---|
+| 5 | 1 | −0.6975336918325 + 1.5775863082412 i | 2.3229516156092 | 0.2545 left | 9.0e-8, 1.3e-7 | −1.0095223058, −1.9283364990 |
+| 6 | 1 | −0.8438356623930 + 1.2769862379828 i | 2.8986046172142 | 0.3386 left | 8.7e-11, 1.6e-10 | −1.0023984724, −1.9541094601 |
+| 6 | 2 | −1.5185874225310 + 1.6812159111900 i | 2.4943749440069 | 1.0134 left | 1.0e-10, 1.6e-10 | −2.0091659889 |
+| 10 | 2 | −1.8958808635935 + 1.5066584195641 i | 3.4778624999725 | 1.2198 left | 3.7e-15, 3.0e-15 | −1.9999913965 |
+
+The wide counts are accounted, line zeros + 2 × pairs, at both layouts: N = 4, 4, 3, 3 at M 64 (#350's stored counts), and at M 32 N = 4 (D = 6, ℓ = 1), 3 (D = 6, ℓ = 2), 3 (D = 10, ℓ = 2), each with the line zeros of #350
+recovered to 1.3e-11 or better (D = 5: 5.4e-9, from the M 32 background's Δ) and the image offset at 8e-12 or less; D = 5 ℓ = 1 at M 32 only at Taylor order kt = 60 (§5.2).
+
+Checks (README §5; each has a computed mutation that fires, README §6): the planted control at every box (N + 2, both planted zeros to the bit); P1 to P7 at M 32; at M 64 the M 32 zero moved by at most the bar (1e-9 at D = 6, 10; 1e-6 at D = 5), a box
+of half-width 0.02 around each polished zero holds N = 1 and its own Delves–Lyness zero equals the polish to the bit (H2), the image relation holds to 9e-16 (H3), and kt = 60 moves the zero by 0.0 (H4).
+The table `ghost_dd_pairs_output.txt`: 86 PASS, 7 FAIL (all failing rows are the D = 5, ℓ = 1 box at M 32 and kt = 36, §5.2).
+
+### 5.2 The D = 5, ℓ = 1 box at M 32 and kt = 36 holds one zero more
+
+The wide box at M 32 and CLD's production Taylor order kt = 36 holds 5 zeros, not 4: the two line zeros, the pair above and one unpaired zero, −1.548422915828 + 1.993254752359 i, 0.043 above the line and 0.053 from the candidate pole
+−1.579501 + iω (its image conj(z) + 2iω has no zero). The checks P2, P5, P7 and A1 fail there and stand failed. A box of half-width 0.1 around the pole has N = 1 at M 32, kt 36 (the same zero to 5e-13), **N = 0 at M 32, kt 60** and **N = 0 at M 64, kt 36**;
+the series orders do not move it (change 2.8e-12); Newton from it at M 64 does not converge. At kt = 60 the whole box at M 32 has N = 4 = 2 + 2 × 1 and the pair equals the kt = 36 pair to the bit (a planted pair found as well). So it is a Taylor-order
+artifact of the M 32 layout, at a zero–pole dipole, where a smooth change of ln|det| of the size of #350's kt = 36 constraint error (§2.5) can create a zero. Not tested: whether #350's extra zeros of the M 48 layout at D = 6 and 10 (§2.4) are the same artifact
+(the cheap test is the box around them at kt = 60; #485).
+
+### 5.3 Least damped, closed
+
+The "open" entries of the §2.3 table are located (the pair is the less damped member against the line zero of the same row in every case):
+
+| D | ℓ = 1 | ℓ = 2 |
+|---|---|---|
+| 5 | −0.69753 ± 1.57759 i (the pair), accounted: 0.2545 left of μ₀ = −0.44304 | −1.25032 ± 0.78463 i, accounted |
+| 6 | −0.84384 ± 1.27699 i (the pair): 0.3386 left of μ₀ = −0.50522 | −1.51859 ± 1.68122 i (the pair): 1.0134 left |
+| 10 | −0.99980 + iω (a line zero; the B0 pair is −1.0654), accounted: 0.3237 left of μ₀ = −0.67612 | −1.89588 ± 1.50666 i (the pair): 1.2198 left |
+
+So at D = 5, 6, 10 every ℓ = 1, 2 zero in one period (|Im λ| < 3ω/2) with −2.5 < Re λ < aL is located, and the least damped lies at least 0.25 left of μ₀ (D = 4: 0.0061, §2.3).
+
+### 5.4 What this does not show
+
+- D = 5, ℓ = 1 at kt = 36 and M 32 is not accounted (§5.2); the accounting at M 64 and at kt = 60 is. The M 48 layout is not used here (#485), nor ℓ ≥ 3 and D > 10 (#487).
+- The line zeros are #350's values, recovered here, not independent ones. The independent check of #350's solver is #365 (not read).
+- Zeros left of −2.5 (more damped than everything above), Re λ > aL except at D = 4 and the other parity sector are as in §3. An error bar is a spread, not a bound.
+- The unpaired zero is explained by the kt order only to the extent of the box tests above; the mechanism (the pole's residue) was not computed.
+
+### 5.5 Proposed text (not applied)
+
+**`wormhole_next.md` §2.6, third bullet**, replace "Not done: ℓ ≥ 3, other D, and the one unlocated image pair … at M 32 and M 64." by:
+
+> The image pairs left of μ₀ − 0.08 in the wide upper strip are located (`ghost_dd.md` §5, issue #486; Delves–Lyness at M 32, Newton at M 64): ℓ = 1, D = 5: −0.69753 ± 1.57759 i; ℓ = 1, D = 6: −0.84384 ± 1.27699 i;
+> ℓ = 2, D = 6: −1.51859 ± 1.68122 i; ℓ = 2, D = 10: −1.89588 ± 1.50666 i, each 0.25 or more left of μ₀, so at D = 5, 6, 10 the least damped ℓ = 1, 2 zero with Re λ < aL in one period is located
+> (**numerical evidence**, double-double). Not done: ℓ ≥ 3, D > 10 and other D. At D = 5 (ℓ = 1) the M 32 layout at Taylor order 36 holds one unpaired zero near a candidate pole that is absent at kt = 60 and at M 64; the wide-strip counts at D = 6 and 10
+> differ at CLD's M 48 layout from M 32 and M 64 (cause open, #485).
+
 ## Coordinator's review
 
 Accepted (#350's closing review). The proposed text was applied with two changes: the ℓ = 0 control is stated per layout

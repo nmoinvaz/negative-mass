@@ -1,0 +1,106 @@
+PASS D5 l1 planted P1 find: 7 zeros, N = 7, max step 0.704 rad
+FAIL D5 l1 planted P2 count: N = 7, expected 6
+PASS D5 l1 planted P3 planted: -1.450000+1.400000j: 0.0e+00; -1.450000+2.500538j: 0.0e+00 (limit 1e-09)
+PASS D5 l1 planted P4 lines: 2 on the line (expected 2), Im - omega +7.7e-11, +3.0e-12; distance to the expected 5.3e-10, 5.4e-09 (limit 1e-08)
+FAIL D5 l1 planted P5 pairs: 2 below and 3 above the line (expected 2 pairs); image offsets 0.0e+00, 9.7e-10 (limit 1e-08)
+PASS D5 l1 planted P6 poles: none within 1e-3 of a candidate pole
+FAIL D5 l1 planted P7 account: N = 7 = 2 on the line + 2 x 0 pairs = 2
+PASS D5 l1 M32 P1 find: 5 zeros, N = 5, max step 0.419 rad
+FAIL D5 l1 M32 P2 count: N = 5, expected 4
+PASS D5 l1 M32 P4 lines: 2 on the line (expected 2), Im - omega +7.7e-11, +3.0e-12; distance to the expected 5.3e-10, 5.4e-09 (limit 1e-08)
+FAIL D5 l1 M32 P5 pairs: 1 below and 2 above the line (expected 1 pairs); image offsets 9.7e-10 (limit 1e-08)
+PASS D5 l1 M32 P6 poles: none within 1e-3 of a candidate pole
+FAIL D5 l1 M32 P7 account: N = 5 = 2 on the line + 2 x 0 pairs = 2
+PASS D5 l1 M64 H1 polish z0: converged; from the M 32 zero -0.697533730084+1.577586227321j: moved 8.95e-08 (limit 1e-06); -0.6975336918325+1.5775863082412j
+PASS D5 l1 M64 H1 polish z1: converged; from the M 32 zero -0.697533730794+2.322951495136j: moved 1.27e-07 (limit 1e-06); -0.6975336918325+2.3229516156092j
+PASS D5 l1 M64 H2 box z0: half-width 0.02: N = 1, the zero within 1e-09 of the polish (the run's CHECK lines above)
+PASS D5 l1 M64 H2 box z1: half-width 0.02: N = 1, the zero within 1e-09 of the polish (the run's CHECK lines above)
+PASS D5 l1 M64 H3 image: offsets 0.0e+00 (limit 1e-09)
+PASS D5 l1 M64 H4 kt60: converged; kt 60 moves z0 by 0.00e+00 (limit 1e-09)
+FAIL D5 l1 A1 accounted at M 32: N = 5 (this run) = stored N at M 64 4 (no stored M 32 count) = 2 on the line + 2 x -1 pairs
+PASS D5 l1 A2 accounted at M 64: stored N at M 64 = 4 = 2 line zeros of #350 + 2 polished zeros, all inside the box: [True, True]
+PASS D5 l1 mutation noimage fires: P1 find ok; P2 count ok; P3 planted FAIL; P4 lines ok; P5 pairs FAIL; P6 poles ok; P7 account ok
+PASS D6 l1 planted P1 find: 6 zeros, N = 6, max step 0.757 rad
+PASS D6 l1 planted P2 count: N = 6, expected 6
+PASS D6 l1 planted P3 planted: -1.450000+1.500000j: 0.0e+00; -1.450000+2.675591j: 0.0e+00 (limit 1e-09)
+PASS D6 l1 planted P4 lines: 2 on the line (expected 2), Im - omega +6.3e-12, +6.1e-14; distance to the expected 6.0e-13, 1.3e-11 (limit 1e-08)
+PASS D6 l1 planted P5 pairs: 2 below and 2 above the line (expected 2 pairs); image offsets 0.0e+00, 7.9e-12 (limit 1e-08)
+PASS D6 l1 planted P6 poles: none within 1e-3 of a candidate pole
+PASS D6 l1 planted P7 account: N = 6 = 2 on the line + 2 x 2 pairs = 6
+PASS D6 l1 M32 P1 find: 4 zeros, N = 4, max step 0.588 rad
+PASS D6 l1 M32 P2 count: N = 4, expected 4
+PASS D6 l1 M32 P4 lines: 2 on the line (expected 2), Im - omega +6.3e-12, +6.1e-14; distance to the expected 6.0e-13, 1.3e-11 (limit 1e-08)
+PASS D6 l1 M32 P5 pairs: 1 below and 1 above the line (expected 1 pairs); image offsets 7.9e-12 (limit 1e-08)
+PASS D6 l1 M32 P6 poles: none within 1e-3 of a candidate pole
+PASS D6 l1 M32 P7 account: N = 4 = 2 on the line + 2 x 1 pairs = 4
+PASS D6 l1 M64 H1 polish z0: converged; from the M 32 zero -0.843835662360+1.276986238063j: moved 8.66e-11 (limit 1e-09); -0.8438356623930+1.2769862379828j
+PASS D6 l1 M64 H1 polish z1: converged; from the M 32 zero -0.843835662352+2.898604617371j: moved 1.62e-10 (limit 1e-09); -0.8438356623930+2.8986046172142j
+PASS D6 l1 M64 H2 box z0: half-width 0.02: N = 1, the zero within 1e-09 of the polish (the run's CHECK lines above)
+PASS D6 l1 M64 H2 box z1: half-width 0.02: N = 1, the zero within 1e-09 of the polish (the run's CHECK lines above)
+PASS D6 l1 M64 H3 image: offsets 8.9e-16 (limit 1e-09)
+PASS D6 l1 M64 H4 kt60: converged; kt 60 moves z0 by 0.00e+00 (limit 1e-09)
+PASS D6 l1 A1 accounted at M 32: N = 4 (this run) = stored N at M 64 4 = stored N at M 32 4 = 2 on the line + 2 x 1 pairs
+PASS D6 l1 A2 accounted at M 64: stored N at M 64 = 4 = 2 line zeros of #350 + 2 polished zeros, all inside the box: [True, True]
+PASS D6 l2 planted P1 find: 5 zeros, N = 5, max step 0.541 rad
+PASS D6 l2 planted P2 count: N = 5, expected 5
+PASS D6 l2 planted P3 planted: -1.450000+1.500000j: 0.0e+00; -1.450000+2.675591j: 0.0e+00 (limit 1e-09)
+PASS D6 l2 planted P4 lines: 1 on the line (expected 1), Im - omega +2.5e-14; distance to the expected 9.5e-13 (limit 1e-08)
+PASS D6 l2 planted P5 pairs: 2 below and 2 above the line (expected 2 pairs); image offsets 5.9e-12, 0.0e+00 (limit 1e-08)
+PASS D6 l2 planted P6 poles: none within 1e-3 of a candidate pole
+PASS D6 l2 planted P7 account: N = 5 = 1 on the line + 2 x 2 pairs = 5
+PASS D6 l2 M32 P1 find: 3 zeros, N = 3, max step 0.295 rad
+PASS D6 l2 M32 P2 count: N = 3, expected 3
+PASS D6 l2 M32 P4 lines: 1 on the line (expected 1), Im - omega +2.5e-14; distance to the expected 9.5e-13 (limit 1e-08)
+PASS D6 l2 M32 P5 pairs: 1 below and 1 above the line (expected 1 pairs); image offsets 5.9e-12 (limit 1e-08)
+PASS D6 l2 M32 P6 poles: none within 1e-3 of a candidate pole
+PASS D6 l2 M32 P7 account: N = 3 = 1 on the line + 2 x 1 pairs = 3
+PASS D6 l2 M64 H1 polish z0: converged; from the M 32 zero -1.518587422473+1.681215911272j: moved 1.00e-10 (limit 1e-09); -1.5185874225310+1.6812159111900j
+PASS D6 l2 M64 H1 polish z1: converged; from the M 32 zero -1.518587422476+2.494374944153j: moved 1.57e-10 (limit 1e-09); -1.5185874225310+2.4943749440069j
+PASS D6 l2 M64 H2 box z0: half-width 0.02: N = 1, the zero within 1e-09 of the polish (the run's CHECK lines above)
+PASS D6 l2 M64 H2 box z1: half-width 0.02: N = 1, the zero within 1e-09 of the polish (the run's CHECK lines above)
+PASS D6 l2 M64 H3 image: offsets 8.9e-16 (limit 1e-09)
+PASS D6 l2 M64 H4 kt60: converged; kt 60 moves z0 by 0.00e+00 (limit 1e-09)
+PASS D6 l2 A1 accounted at M 32: N = 3 (this run) = stored N at M 64 3 = stored N at M 32 3 = 1 on the line + 2 x 1 pairs
+PASS D6 l2 A2 accounted at M 64: stored N at M 64 = 3 = 1 line zeros of #350 + 2 polished zeros, all inside the box: [True, True]
+PASS D10 l2 planted P1 find: 5 zeros, N = 5, max step 0.601 rad
+PASS D10 l2 planted P2 count: N = 5, expected 5
+PASS D10 l2 planted P3 planted: -1.450000+1.800000j: 0.0e+00; -1.450000+3.184521j: 0.0e+00 (limit 1e-09)
+PASS D10 l2 planted P4 lines: 1 on the line (expected 1), Im - omega +4.4e-16; distance to the expected 3.6e-14 (limit 1e-08)
+PASS D10 l2 planted P5 pairs: 2 below and 2 above the line (expected 2 pairs); image offsets 8.9e-16, 0.0e+00 (limit 1e-08)
+PASS D10 l2 planted P6 poles: none within 1e-3 of a candidate pole
+PASS D10 l2 planted P7 account: N = 5 = 1 on the line + 2 x 2 pairs = 5
+PASS D10 l2 M32 P1 find: 3 zeros, N = 3, max step 0.420 rad
+PASS D10 l2 M32 P2 count: N = 3, expected 3
+PASS D10 l2 M32 P4 lines: 1 on the line (expected 1), Im - omega +4.4e-16; distance to the expected 3.6e-14 (limit 1e-08)
+PASS D10 l2 M32 P5 pairs: 1 below and 1 above the line (expected 1 pairs); image offsets 8.9e-16 (limit 1e-08)
+PASS D10 l2 M32 P6 poles: none within 1e-3 of a candidate pole
+PASS D10 l2 M32 P7 account: N = 3 = 1 on the line + 2 x 1 pairs = 3
+PASS D10 l2 M64 H1 polish z0: converged; from the M 32 zero -1.895880863594+1.506658419564j: moved 3.70e-15 (limit 1e-09); -1.8958808635935+1.5066584195641j
+PASS D10 l2 M64 H1 polish z1: converged; from the M 32 zero -1.895880863594+3.477862499973j: moved 2.99e-15 (limit 1e-09); -1.8958808635935+3.4778624999725j
+PASS D10 l2 M64 H2 box z0: half-width 0.02: N = 1, the zero within 1e-09 of the polish (the run's CHECK lines above)
+PASS D10 l2 M64 H2 box z1: half-width 0.02: N = 1, the zero within 1e-09 of the polish (the run's CHECK lines above)
+PASS D10 l2 M64 H3 image: offsets 4.4e-16 (limit 1e-09)
+PASS D10 l2 M64 H4 kt60: converged; kt 60 moves z0 by 0.00e+00 (limit 1e-09)
+PASS D10 l2 A1 accounted at M 32: N = 3 (this run) = stored N at M 64 3 = stored N at M 32 3 = 1 on the line + 2 x 1 pairs
+PASS D10 l2 A2 accounted at M 64: stored N at M 64 = 3 = 1 line zeros of #350 + 2 polished zeros, all inside the box: [True, True]
+PASS D10 l2 mutation fakepole fires: P1 find ok; P2 count FAIL; P3 planted ok; P4 lines ok; P5 pairs FAIL; P6 poles FAIL; P7 account FAIL
+PASS D5 l1 M32 kt60 P1 find: 4 zeros, N = 4, max step 0.330 rad
+PASS D5 l1 M32 kt60 P2 count: N = 4, expected 4
+PASS D5 l1 M32 kt60 P4 lines: 2 on the line (expected 2), Im - omega +7.7e-11, +3.0e-12; distance to the expected 5.3e-10, 5.4e-09 (limit 1e-08)
+PASS D5 l1 M32 kt60 P5 pairs: 1 below and 1 above the line (expected 1 pairs); image offsets 9.7e-10 (limit 1e-08)
+PASS D5 l1 M32 kt60 P6 poles: none within 1e-3 of a candidate pole
+PASS D5 l1 M32 kt60 P7 account: N = 4 = 2 on the line + 2 x 1 pairs = 4
+PASS D5 l1 M32 kt60 pair equals the kt 36 pair: distances 0.0e+00, 0.0e+00 (limit 1e-9); the kt 36 record has 3 off-line zeros, the kt 60 record 2
+
+located zeros (the member with Im < omega; its image is conj(z) + 2 i omega):
+  D  l                           z at M 32                           z at M 64  |M32 - M64|                       image at M 64
+  5  1  -0.697533730084+1.577586227321i  -0.6975336918325+1.5775863082412i     8.95e-08  -0.6975336918325+2.3229516156092i
+  5  1  -0.697533730794+2.322951495136i  -0.6975336918325+2.3229516156092i     1.27e-07  (the image member)
+  6  1  -0.843835662360+1.276986238063i  -0.8438356623930+1.2769862379828i     8.66e-11  -0.8438356623930+2.8986046172142i
+  6  1  -0.843835662352+2.898604617371i  -0.8438356623930+2.8986046172142i     1.62e-10  (the image member)
+  6  2  -1.518587422473+1.681215911272i  -1.5185874225310+1.6812159111900i     1.00e-10  -1.5185874225310+2.4943749440069i
+  6  2  -1.518587422476+2.494374944153i  -1.5185874225310+2.4943749440069i     1.57e-10  (the image member)
+ 10  2  -1.895880863594+1.506658419564i  -1.8958808635935+1.5066584195641i     3.70e-15  -1.8958808635935+3.4778624999725i
+ 10  2  -1.895880863594+3.477862499973i  -1.8958808635935+3.4778624999725i     2.99e-15  (the image member)
+
+86 PASS, 7 FAIL

@@ -11,8 +11,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 args = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
-RAW = args.get("raw", os.path.join(os.path.dirname(SRC), "negative-mass-raw", "I486-mac"))
-RAW350 = args.get("raw350", os.path.join(os.path.dirname(SRC), "negative-mass-raw", "I350-mac"))
+RAW = args.get("raw", os.path.join(SRC, "negative-mass-raw", "I486-mac"))
+RAW350 = args.get("raw350", os.path.join(SRC, "negative-mass-raw", "I350-mac"))
 C = os.path.join(RAW, "counts")
 # (D, l, aL, #350's line zeros, #350's stored N at M 64, at M 32 (None: not run))
 TARGETS = [(5, 1, 0.08, [-1.0095223058198, -1.9283364989936], 4, None),
@@ -76,7 +76,7 @@ for D, l, aL, lines350, n64, n32 in TARGETS:
     if ref is not None:
         om = ref["omega"]
         inside = [(-2.5 < z[0] < aL and om / 2 < z[1] < 1.5 * om) for z in ref["zeros"]]
-        say(len(ref["zeros"]) == 2 * npair and all(inside) and n64 == len(lines350) + len(ref["zeros"]), f"{key} A2 accounted at M 64",
+        say(len(ref["zeros"]) == 2 and all(inside) and n64 == len(lines350) + len(ref["zeros"]), f"{key} A2 accounted at M 64",
             f"stored N at M 64 = {n64} = {len(lines350)} line zeros of #350 + {len(ref['zeros'])} polished zeros, all inside the box: {inside}")
         for z0, z in zip(ref["start"], ref["zeros"]):
             zeros_out.append((D, l, z0, z, om))
@@ -86,6 +86,20 @@ for D, l, aL, lines350, n64, n32 in TARGETS:
     for r in pairs:
         if r["tag"] == tag and r["mutate"] is not None and r["plants"] and r["D"] == D and r["ell"] == l:
             say(not all(c[1] for c in r["checks"]), f"{key} mutation {r['mutate']} fires", "; ".join(f"{c[0]} {'ok' if c[1] else 'FAIL'}" for c in r["checks"]))
+# supplementary (README 8.5): the D = 5, l = 1 box at M 32 and kt = 60
+k60 = pick(pairs, "loc_D5_M32_l1_kt60")
+k36 = pick(pairs, "loc_D5_M32_l1")
+if k60 is None:
+    say(False, "D5 l1 kt60 box", "no plain kt 60 record")
+else:
+    for name, ok, detail in k60["checks"]:
+        say(ok, f"D5 l1 M32 kt60 {name}", detail)
+    if k36 is not None:
+        zs60 = [complex(*z) for z in k60["summary"]["lower"] + k60["summary"]["upper"]]
+        zs36 = [complex(*z) for z in k36["summary"]["lower"] + k36["summary"]["upper"]]
+        d = [min(abs(z - w) for w in zs36) for z in zs60]
+        say(len(zs60) == 2 and all(x <= 1e-9 for x in d), "D5 l1 M32 kt60 pair equals the kt 36 pair",
+            f"distances {', '.join(f'{x:.1e}' for x in d)} (limit 1e-9); the kt 36 record has {len(zs36)} off-line zeros, the kt 60 record {len(zs60)}")
 print("\n".join(rows))
 print("\nlocated zeros (the member with Im < omega; its image is conj(z) + 2 i omega):")
 print(f"{'D':>3} {'l':>2}  {'z at M 32':>34}  {'z at M 64':>34}  {'|M32 - M64|':>11}  {'image at M 64':>34}")
