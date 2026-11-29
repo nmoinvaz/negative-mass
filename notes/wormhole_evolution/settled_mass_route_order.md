@@ -46,3 +46,23 @@ values: W1 +1.01e-5 against +1.35e-5, C1 −6.0e-6 against −3.2e-6. The change
 - Whether the readings' h-dependence is the reader's resolution or the solution's. The member is read between profile slices
   0.5 apart in t, and its r_th scatter, 5e-8, is of that size.
 - Other members: W1 and C1 are the two points of smallest γ₁ (0.012).
+
+## #380: the other four route points (W2, W3, C2, C3)
+
+Issue [#380](https://github.com/nmoinvaz/negative-mass/issues/380). The same runs and reading at #283's points of γ₁ = 0.048 and
+0.075, at the same four h (`settled_mass_route_order.py --set=380`, output
+[`settled_mass_route_order_380_output.txt`](settled_mass_route_order_380_output.txt), exit 1 because PLAT fails; raw `I380-win`,
+A1 for the analysis).
+
+- **γ₁ is second order at these points.** Its orders are 1.74 to 2.35 from both triples at all four. So the non-power-law movement
+  at W1 and C1 is a small-γ₁ effect.
+- **r_th and ṙ_th** are mostly near 2. C2's r_th and ṙ_th and C3's r_th are not, with steps of 1e-8 to 6e-8.
+- **The plateau fails the declared test (PLAT).** Its order from h = 0.01, 0.005, 0.0025 is 1.53, 0.88, 2.37, 2.80 at W2, W3, C2,
+  C3 (band [1.5, 2.5]). From the coarser triple it is 2.65, 2.58, 2.63, 1.26. The finest step is 2e-6 to 3e-6 in M, the size of
+  the plateau's roundoff scatter: #253 measured 6.6e-6 at h = 0.005, and #285 measured 1.3e-6 to 2.3e-6 at δ = 1e-11. So the
+  plateau's h-dependence at the finest h is at the roundoff floor; the declared band does not hold there.
+- **P3 with Richardson values** moves by at most 5e-6 (W2 +4.3e-5, W3 +6.8e-5, C2 −1.7e-5, C3 −2.6e-5). W3 stays beyond the bar,
+  as in #283.
+
+Checks: RUNS (16 groups, hi − lo 5.8e-15), CTRL (γ₁ 3.0e-9, r_th 1.9e-8, ṙ_th 2.3e-8 from #283) and PLANT pass. ctrl_pt fails
+CTRL, runs_tol fails RUNS, and h_swap leaves PLAT failing.
