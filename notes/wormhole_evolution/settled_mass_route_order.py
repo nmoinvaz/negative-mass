@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The analysis of #297: the order in h of family G's member at #283's small-gamma_1 route points W1 and C1 (D = 4, delta = 1e-8).
 
-    python3 settled_mass_route_order.py --raw=I297-win --raw283=I283-mac [--mutate=NAME]
+    python3 settled_mass_route_order.py --raw=I297-win --raw283=I283-mac [--mutate=NAME]               #297: W1, C1
+    python3 settled_mass_route_order.py --set=380 --raw=I380-win --raw283=I283-mac [--mutate=NAME]    #380: W2, W3, C2, C3
 
 Declared in negative-mass-raw I297-win/README.md before the runs. Readings as #283 makes them, unchanged: settled_mass_b.member_at
 (r_th, gamma_1 of the pair's mean at eps = 1e-3), settled_mass_member.speed_at (rdot_th there) and settled_mass_g.summary_g (the plateau).
@@ -29,7 +30,9 @@ import settled_mass_member as smm                         # noqa: E402
 sys.argv = sys_argv
 
 MUT = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--mutate=")), None)
-POINTS = {"W1": (0.07905, 3.0, 1.0), "C1": (0.0393, 4.0, 0.5)}
+SET = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--set=")), "297")
+POINTS = {"W1": (0.07905, 3.0, 1.0), "C1": (0.0393, 4.0, 0.5)} if SET == "297" else \
+    {"W2": (0.1543, 3.0, 1.0), "W3": (0.1909, 3.0, 1.0), "C2": (0.07726, 4.0, 0.5), "C3": (0.09576, 4.0, 0.5)}     # #380
 HS = (0.02, 0.01, 0.005, 0.0025)
 M0, P3 = 0.223086, (0.2300, 0.2724, 0.7835)                 # #283's CRITR: M_0 and P3's (a, b, c)
 RESULTS = []
@@ -82,7 +85,8 @@ def main():
     worst = dict(g1=0.0, r_th=0.0, rdot=0.0)
     for k, p in POINTS.items():
         for h in (0.01, 0.005):
-            ref = read(raw283, POINTS["C1" if k == "W1" else "W1"] if MUT == "ctrl_pt" else p, h)
+            other = list(POINTS)[(list(POINTS).index(k) + 1) % len(POINTS)]
+            ref = read(raw283, POINTS[other] if MUT == "ctrl_pt" else p, h)
             for q in worst:
                 worst[q] = max(worst[q], abs(V[(k, h)][q] - ref[q]))
     check("CTRL", worst["g1"] <= 2e-6 and worst["r_th"] <= 1e-6 and worst["rdot"] <= 1e-7,
@@ -101,7 +105,7 @@ def main():
     print("\nObserved order in h (from h = 0.02, 0.01, 0.005 and from 0.01, 0.005, 0.0025) and Richardson values (finest two h)")
     print("  point  quantity  h = 0.02        0.01            0.005           0.0025          order (coarse)  order (fine)  Richardson")
     R = {}
-    p_w1 = None
+    p_w1, p_plat = None, {}
     for k in POINTS:
         R[k] = {}
         for q in ("g1", "r_th", "rdot", "M"):
@@ -111,8 +115,14 @@ def main():
             R[k][q] = richardson(v[2], v[3], pr)
             if k == "W1" and q == "g1":
                 p_w1 = pf
+            if q == "M":
+                p_plat[k] = pf
             print(f"  {k:<6} {q:<9} " + "  ".join(f"{x:<14.9g}" for x in v) + f"  {pc:<14.3f}  {pf:<12.3f}  {R[k][q]:.9g}" + ("" if pr == pf else "  (order 2 used)"))
-    check("ORDER", p_w1 is not None and 1.5 <= p_w1 <= 2.5, f"the observed order of gamma_1 at W1 from h = 0.01, 0.005, 0.0025 is {p_w1:.3f} (band [1.5, 2.5])")
+    if SET == "297":
+        check("ORDER", p_w1 is not None and 1.5 <= p_w1 <= 2.5, f"the observed order of gamma_1 at W1 from h = 0.01, 0.005, 0.0025 is {p_w1:.3f} (band [1.5, 2.5])")
+    else:
+        check("PLAT", all(math.isfinite(v) and 1.5 <= v <= 2.5 for v in p_plat.values()),
+              "the plateau's observed order from h = 0.01, 0.005, 0.0025 at each point: " + ", ".join(f"{k} {v:.3f}" for k, v in p_plat.items()) + " (band [1.5, 2.5])")
 
     print("\n#283's P3 (M = r_th (M_0 + a g + b g^2 + c rdot), (a, b, c) = (0.2300, 0.2724, 0.7835), fitted at h = 0.005), M - P3:")
     for k in POINTS:
