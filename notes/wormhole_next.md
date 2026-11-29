@@ -309,9 +309,12 @@ CLD's `matter/LITERATURE.md` §8 already lists μ(D) as a "cheap side test".
     at D = 4 it holds the nearest ℓ ≥ 1 zero, the ℓ = 1 pair −0.37127 ± 1.41470 i, 0.0061 left of μ₀, then the ℓ = 2 pair
     −0.64069 ± 0.86358 i in the lower half. So the conjecture holds for Re λ from μ₀ − 0.08 up to aL (0.08 at D = 4, 5; 0.30 at D = 6;
     0.26 at D = 10) and, at D = 4, up to Re λ = 6.7 (**numerical evidence**, double-double, no bound). Rates located: `ghost_dd.md`
-    §2.3. Not done: ℓ ≥ 3, other D, and the one unlocated image pair left of μ₀ − 0.08 in the wide upper strip at D = 5
-    (ℓ = 1), D = 6 (ℓ = 1, 2) and D = 10 (ℓ = 2), which blocks a "least damped" statement there. The wide-strip counts at
-    D = 6 and 10 differ at CLD's M 48 layout from M 32 and M 64. #36's D = 4 brackets are not confirmed (its ℓ = 1 B pair
+    §2.3. The image pairs left of μ₀ − 0.08 in the wide upper strip are located (`ghost_dd.md` §5, issue #486; Delves–Lyness at M 32,
+    Newton at M 64): ℓ = 1, D = 5: −0.69753 ± 1.57759 i; ℓ = 1, D = 6: −0.84384 ± 1.27699 i; ℓ = 2, D = 6: −1.51859 ± 1.68122 i; ℓ = 2,
+    D = 10: −1.89588 ± 1.50666 i, each 0.25 or more left of μ₀, so at D = 5, 6, 10 the least damped ℓ = 1, 2 zero with Re λ < aL in one
+    period is located (**numerical evidence**, double-double). Not done: ℓ ≥ 3, D > 10 and other D. At D = 5 (ℓ = 1) the M 32 layout at
+    Taylor order 36 holds one unpaired zero near a candidate pole that is absent at kt = 60 and at M 64; the wide-strip counts at D = 6 and
+    10 differ at CLD's M 48 layout from M 32 and M 64 (cause open, #485). #36's D = 4 brackets are not confirmed (its ℓ = 1 B pair
     lies at −2.398, outside (−2.0, −1.2)). The independent check is #365.
 
 ## 3. Ranked list

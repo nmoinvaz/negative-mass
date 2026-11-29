@@ -295,7 +295,7 @@ So at D = 5, 6, 10 every ℓ = 1, 2 zero in one period (|Im λ| < 3ω/2) with �
 - Zeros left of −2.5 (more damped than everything above), Re λ > aL except at D = 4 and the other parity sector are as in §3. An error bar is a spread, not a bound.
 - The unpaired zero is explained by the kt order only to the extent of the box tests above; the mechanism (the pole's residue) was not computed.
 
-### 5.5 Proposed text (not applied)
+### 5.5 Proposed text (applied by the coordinator's review of #486)
 
 **`wormhole_next.md` §2.6, third bullet**, replace "Not done: ℓ ≥ 3, other D, and the one unlocated image pair … at M 32 and M 64." by:
 
