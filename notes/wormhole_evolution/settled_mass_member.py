@@ -845,6 +845,9 @@ MUTATIONS = {      # name: the checks that fire (computed on the development set
 
 
 def main():
+    if os.name == "nt":                                    # #399: no `resource` on Windows
+        import settled_mass_b_x40
+        settled_mass_b_x40.win_resource()
     global MUT
     argv = sys.argv[1:]
     cmd = argv[0] if argv else "help"

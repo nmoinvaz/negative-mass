@@ -605,6 +605,9 @@ MUTATIONS = {          # name: the checks that newly fire (computed in the devel
 
 
 def main():
+    if os.name == "nt":                                    # #399: no `resource` on Windows
+        import settled_mass_b_x40
+        settled_mass_b_x40.win_resource()
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd")
     ap.add_argument("--h", type=float)
