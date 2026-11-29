@@ -3,9 +3,10 @@
 
     python3 settled_mass_prompt_fate.py point   --B=0.2 --h=0.005 --A=0.05 --out=DIR [--X=30] [--mutate=NAME]
     python3 settled_mass_prompt_fate.py lane    --raw=ROOT --B=0.2 --h=0.01 --kinds=ref,step1,scan_dn,scan_up [--mutate=NAME]
-    python3 settled_mass_prompt_fate.py bisect  --raw=ROOT --B=0.2 --h=0.01 --dir=dn|up [--tol=1e-10]
+    python3 settled_mass_prompt_fate.py bisect  --raw=ROOT --B=0.2 --h=0.01 --dir=dn|up [--tol=1e-10] [--edge=et]     --edge=et: the ET edge (post hoc), not the BH-like boundary
     python3 settled_mass_prompt_fate.py planted --kind=schw|roberts --h=0.01 --out=DIR [--L=4] [--X=30]     (#381's, unchanged)
-    python3 settled_mass_prompt_fate.py planted_fam --kind=up|dn|none|dn_d --h=0.02 --out=DIR [--mutate=NAME]  a planted family through scan and bisection
+    python3 settled_mass_prompt_fate.py planted_fam --kind=up|dn|none|dn_d --h=0.02 --out=DIR [--edge=et] [--mutate=NAME]  a planted family through scan and bisection
+    python3 settled_mass_prompt_fate.py gaps    --raw=ROOT                                                    the unmerged trapped runs and their gaps (post hoc), no checks
     python3 settled_mass_prompt_fate.py analyze --raw=ROOT [--mutate=NAME] [--noplanted] [--bs3=B,...]
     python3 settled_mass_prompt_fate.py verdict --raw=ROOT                                                    the tables of fates, no checks
 
@@ -231,6 +232,14 @@ def first_bh(order, strict=False):
     return None
 
 
+def first_non_et(order):
+    """Index of the first row outward whose label is not ET; None if none."""
+    for k, r in enumerate(order):
+        if r["label"] != "ET":
+            return k
+    return None
+
+
 def verdict(rows, dirn):
     o = scan_rows(rows, dirn)
     k, kl = first_bh(o), first_bh(o, True)
@@ -238,9 +247,13 @@ def verdict(rows, dirn):
                 k=k, kl=kl)
 
 
-def bisect_boundary(oracle, a_in, a_out, tol=TOL, log=print):
-    """The boundary of BH-like labels between a_in (not BH-like) and a_out (BH-like): oracle(A) -> label. Returns (lo, hi, steps) with lo on the a_in side."""
-    pred = (lambda lab: lab not in BH) if mut("bis_flip") else (lambda lab: lab in BH)
+def bisect_boundary(oracle, a_in, a_out, tol=TOL, log=print, edge=False):
+    """The boundary of BH-like labels between a_in (not BH-like) and a_out (BH-like): oracle(A) -> label. Returns (lo, hi, steps) with lo on the a_in side.
+    edge: the boundary of ET instead, a_in ET and a_out not ET (post hoc)."""
+    if edge:
+        pred = (lambda lab: lab == "ET") if mut("edge_flip") else (lambda lab: lab != "ET")
+    else:
+        pred = (lambda lab: lab not in BH) if mut("bis_flip") else (lambda lab: lab in BH)
     steps = []
     while abs(a_out - a_in) > tol:
         mid = 0.5 * (a_in + a_out)
@@ -256,47 +269,50 @@ def bisect_boundary(oracle, a_in, a_out, tol=TOL, log=print):
     return a_in, a_out, steps
 
 
-def bisect_cmd(raw, B, h, dirn, tol=TOL):
+def bisect_cmd(raw, B, h, dirn, tol=TOL, edge=False):
+    """edge: the post hoc ET edge: inner = the last ET point outward from p*_h, outer = the first not-ET point; points are kind `bise`, the result `..._<dir>_et.json`."""
     S = Store(raw, B, h)
     rows = S.rows
     # inner reference: the delta = 1e-8 point on the scan's side of p*_h
     refside = "m" if dirn == "dn" else "p"
     ref = [r for r in rows if r["kind"] == "ref" and r["side"] == refside]
     o = scan_rows(rows, dirn)
-    k = first_bh(o)
+    k = first_non_et(o) if edge else first_bh(o)
     if k is None:
-        print(f"bisect B {B:g} h {h:g} {dirn}: no LT or LTd on the grid; nothing to bisect", flush=True)
+        print(f"bisect B {B:g} h {h:g} {dirn}: no {'non-ET point' if edge else 'LT or LTd'} on the grid; nothing to bisect", flush=True)
         return
     outer = o[k]
     inner = o[k - 1] if k > 0 else (ref[0] if ref else None)
-    if inner is None or inner["label"] in BH:
-        print(f"bisect B {B:g} h {h:g} {dirn}: inner reference missing or already BH-like ({inner and inner['label']}); not bisected", flush=True)
+    if inner is None or (inner["label"] != "ET" if edge else inner["label"] in BH):
+        print(f"bisect B {B:g} h {h:g} {dirn}: inner reference missing or already {'not ET' if edge else 'BH-like'} ({inner and inner['label']}); not bisected", flush=True)
         return
+    kd, sfx = ("bise", "_et") if edge else ("bis", "")
     print(f"bisect B {B:g} h {h:g} {dirn}: bracket inner {inner['tag']} A {inner['A']!r} ({inner['label']}), outer {outer['tag']} A {outer['A']!r} ({outer['label']}), tol {tol:g}", flush=True)
     n = [0]
     held = {}
 
     def oracle(A):
         n[0] += 1
-        row, data = S.get(A, "bis", f"bis_{dirn}_{n[0]:03d}", dict(dirn=dirn), keep=False, save=False)
+        row, data = S.get(A, kd, f"{kd}_{dirn}_{n[0]:03d}", dict(dirn=dirn), keep=False, save=False)
         if data is not None:
             held[A] = data
         return row["label"]
-    lo, hi, steps = bisect_boundary(oracle, inner["A"], outer["A"], tol)
+    lo, hi, steps = bisect_boundary(oracle, inner["A"], outer["A"], tol, edge=edge)
     ends = {}
     for nm, A in (("in", lo), ("out", hi)):
         row = S.byA.get(A) or (inner if A == inner["A"] else outer)
         ends[nm] = dict(A=A, label=row["label"], tag=row["tag"])
         if A in held:                                     # the two ends of the final bracket keep their tables
             cr, thr, info, fj = held[A]
-            save_point(os.path.join(raw, "runs", f"B{B:g}_h{h:g}", f"bisend_{dirn}_{nm}"), row, cr, thr, info, fj)
+            save_point(os.path.join(raw, "runs", f"B{B:g}_h{h:g}", f"bisend_{dirn}{sfx}_{nm}"), row, cr, thr, info, fj)
     res = dict(B=B, h=h, dirn=dirn, tol=tol, inner0=inner["A"], outer0=outer["A"], lo=lo, hi=hi, width=abs(hi - lo), ends=ends, steps=steps, n_runs=n[0],
-               ps=S.ps, ratio_lo=lo / S.ps, ratio_hi=hi / S.ps, mutation=MUT, labels_seen=sorted({s.get("label") for s in steps if "label" in s}))
-    p = os.path.join(raw, "bisect", f"B{B:g}_h{h:g}_{dirn}.json")
+               ps=S.ps, ratio_lo=lo / S.ps, ratio_hi=hi / S.ps, mutation=MUT, labels_seen=sorted({s.get("label") for s in steps if "label" in s}),
+               edge=bool(edge), n_new=len(held))
+    p = os.path.join(raw, "bisect", f"B{B:g}_h{h:g}_{dirn}{sfx}.json")
     os.makedirs(os.path.dirname(p), exist_ok=True)
     json.dump(jd(res), open(p, "w"), indent=1)
-    print(f"bisect B {B:g} h {h:g} {dirn}: boundary in [{lo!r}, {hi!r}] (width {abs(hi - lo):.2e}), labels {ends['in']['label']} | {ends['out']['label']}, "
-          f"labels met {res['labels_seen']}, {n[0]} runs", flush=True)
+    print(f"bisect B {B:g} h {h:g} {dirn}{sfx}: boundary in [{lo!r}, {hi!r}] (width {abs(hi - lo):.2e}), labels {ends['in']['label']} | {ends['out']['label']}, "
+          f"labels met {res['labels_seen']}, {n[0]} steps, {len(held)} new runs", flush=True)
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -312,7 +328,7 @@ def pf_data(kind, which, h, X):
     raise ValueError(which)
 
 
-def planted_fam_cmd(kind, h, out, X=30.0):
+def planted_fam_cmd(kind, h, out, X=30.0, edge=False):
     """A one-parameter planted family: data = `lo` solution for A <= ac, `hi` solution above, p* = 1; the scan and the bisection are the real ones."""
     P = PF[kind]
     cache = {}
@@ -338,15 +354,17 @@ def planted_fam_cmd(kind, h, out, X=30.0):
     v = verdict(rows, P["dirn"])
     res = dict(kind=kind, h=h, ac=P["ac"], dirn=P["dirn"], verdict=v, labels=v["labels"], mutation=MUT)
     o = scan_rows(rows, P["dirn"])
-    k = v["k"]
+    k = first_non_et(o) if edge else v["k"]
     if k is not None:
         inner_A = o[k - 1]["A"] if k > 0 else 1.0
         inner_lab = o[k - 1]["label"] if k > 0 else ("ET" if P["lo"] == "roberts" else "U")
+        kd = "bise" if edge else "bis"
+
         def bis_oracle(A):
             n[0] += 1
-            return oracle(A, "bis", f"bis_{n[0]:03d}")["label"]
-        a_in, a_out, steps = bisect_boundary(bis_oracle, inner_A, o[k]["A"], TOL)
-        res.update(inner0=inner_A, outer0=o[k]["A"], lo=a_in, hi=a_out, width=abs(a_out - a_in), steps=len(steps), inner_label=inner_lab)
+            return oracle(A, kd, f"{kd}_{n[0]:03d}")["label"]
+        a_in, a_out, steps = bisect_boundary(bis_oracle, inner_A, o[k]["A"], TOL, edge=edge)
+        res.update(inner0=inner_A, outer0=o[k]["A"], lo=a_in, hi=a_out, width=abs(a_out - a_in), steps=len(steps), inner_label=inner_lab, edge=bool(edge))
     os.makedirs(out, exist_ok=True)
     json.dump(jd(dict(res, rows=rows)), open(os.path.join(out, "fam.json"), "w"), indent=1)
     print(json.dumps(jd(res)), flush=True)
@@ -397,6 +415,104 @@ def fam_checks(raw):
         cid = {"up": "PF1", "dn": "PF2", "dn_d": "PF4"}[kind]
         check(cid, f"planted family '{kind}' (data switch at {ac}): the scan's first {want_lab} is at {e['fbh']} after {e['inner']}, and the bisection brackets the switch to {TOL:g}", ok1 and ok2,
               f"first {v['first_bh']} ({o[k]['label'] if k is not None else None}), lo {r.get('lo')!r}, hi {r.get('hi')!r}, width {r.get('width')}, switch {ac!r}")
+
+
+def fam_edge_checks(raw):
+    """PFE1 to PFE3 (post hoc): a planted family bisected at its ET edge, the real scan and bisection code; the bracket holds the switch, its ends are ET and the outer label."""
+    exp = dict(up=("PFE1", 1.3, 1.2, "LT"), dn=("PFE2", 0.6, 0.7, "LT"), dn_d=("PFE3", 0.7, 0.8, "LTd"))
+    for kind, (cid, fbh, inner, outl) in exp.items():
+        p = os.path.join(raw, "planted", f"fam_edge_{kind}_h0.02", "fam.json")
+        if not os.path.exists(p):
+            continue
+        r = json.load(open(p))
+        P = PF[kind]
+        o = scan_rows(r["rows"], P["dirn"])
+        k = first_non_et(o)
+        ok1 = k is not None and abs(o[k]["f"] - fbh) < 1e-12 and o[k]["label"] == outl and (k == 0 or abs(o[k - 1]["f"] - inner) < 1e-12)
+        by = {x["A"]: x["label"] for x in r["rows"]}
+        ok2 = "lo" in r and r["width"] <= TOL * (1 + 1e-9) and min(r["lo"], r["hi"]) <= P["ac"] <= max(r["lo"], r["hi"]) and by.get(r["lo"]) == "ET" and by.get(r["hi"]) == outl
+        check(cid, f"planted family '{kind}' (data switch at {P['ac']}) at its ET edge: the first non-ET is {outl} at {fbh} after {inner}, and the bracket (ET | {outl}) holds the switch to {TOL:g}",
+              ok1 and ok2, f"first {o[k]['f'] if k is not None else None} ({o[k]['label'] if k is not None else None}), lo {r.get('lo')!r} ({by.get(r.get('lo'))}), hi {r.get('hi')!r} ({by.get(r.get('hi'))}), "
+              f"width {r.get('width')}, switch {P['ac']!r}")
+
+
+def edge_checks(raw):
+    """EB1 (post hoc): each ET-edge bisection ends in a bracket of width <= tol with an ET inner end and a not-ET outer end, read from the stored points."""
+    for B in BS1:
+        for h in HS:
+            p = os.path.join(raw, "bisect", f"B{B:g}_h{h:g}_dn_et.json")
+            if not os.path.exists(p):
+                continue
+            j = json.load(open(p))
+            by = {r["A"]: r for r in load_pts(raw, B, h)}
+            li, lo_ = by.get(j["lo"], {}).get("label"), by.get(j["hi"], {}).get("label")
+            ok = j["width"] <= j["tol"] * (1 + 1e-9) and li == "ET" and lo_ not in (None, "ET")
+            check("EB1", f"B {B:g} h {h:g}: the ET-edge bracket is at most {j['tol']:g} wide, ET on the inner end and not ET on the outer end", ok,
+                  f"[{j['lo']!r}, {j['hi']!r}] width {j['width']:.3e}, ends {li} | {lo_}, {j['n_new']} new runs")
+
+
+def unmerged(xp, rm, h):
+    """Trapped runs of the crossings with no merging (a gap above 1.5 h splits) and the x+ gaps between consecutive runs."""
+    st = pl.stretches(xp, rm, dict(pl.CLS, gap=1.5 * h))
+    return st, [c0 - a1 for (a0, a1), (c0, c1) in zip(st, st[1:])]
+
+
+def gap_planted():
+    """G1 (post hoc): synthetic crossings with one hole of width 0.40 or 0.60 in the trapped run: the default reader merges the first and not the second; the unmerged gaps read the hole."""
+    h = 0.01
+    xp = np.round(np.arange(250, 1500) * h, 2)
+    for hole, want in ((0.40, 1), (0.60, 2)):
+        rm = np.where((xp > 7.0 + 1e-9) & (xp < 7.0 + hole - 1e-9), 1.0, -1.0)
+        merged = pl.stretches(xp, rm)
+        st, gp = unmerged(xp, rm, h)
+        check("G1", f"synthetic hole of width {hole:g} in a trapped run: the default reader reads {want} stretch(es), the unmerged reader two runs with that gap",
+              len(merged) == want and len(st) == 2 and len(gp) == 1 and abs(gp[0] - hole) < 1e-9, f"merged {len(merged)}, unmerged {len(st)}, gaps {gp}")
+
+
+def gap_checks(raw):
+    """GAP1 (post hoc, supplementary): at the two ends of the declared bisection's final bracket the gap between the first two unmerged runs straddles the reader's merge gap 0.5."""
+    for B in BS1:
+        for h in HS:
+            g = {}
+            for nm in ("in", "out"):
+                d = os.path.join(raw, "runs", f"B{B:g}_h{h:g}", f"bisend_dn_{nm}")
+                if not os.path.exists(os.path.join(d, "run.json")):
+                    break
+                cr, thr, info = pl.load_run(d)
+                st, gp = unmerged(cr["xp"], cr["rm"], h)
+                g[nm] = (len(st), gp[0] if gp else None)
+            if len(g) < 2:
+                continue
+            gm = pl.CLS["gap"] + 1e-9
+            ok = g["in"][1] is not None and g["in"][1] > gm and g["out"][1] is not None and g["out"][1] <= gm
+            check("GAP1", f"B {B:g} h {h:g}: the first gap between trapped runs is above the merge gap {pl.CLS['gap']:g} at the RC end and at most it at the LTd end of the declared bracket", ok,
+                  f"in: {g['in'][0]} runs, gap {g['in'][1]}; out: {g['out'][0]} runs, gap {g['out'][1]}", gate=False)
+
+
+def gaps_cmd(raw):
+    print("trapped runs without merging (a gap above 1.5 h splits) and the gaps between them, from the stored tables; the reader's merge gap is 0.5")
+    for B in BS1:
+        for h in HS:
+            by = {r["tag"]: r for r in load_pts(raw, B, h)}
+            base = os.path.join(raw, "runs", f"B{B:g}_h{h:g}")
+            if not os.path.isdir(base):
+                continue
+            ent = []
+            for tag in os.listdir(base):
+                d = os.path.join(base, tag)
+                if not os.path.exists(os.path.join(d, "run.json")):
+                    continue
+                r = by.get(tag)
+                if r is None and tag.startswith("bisend_"):      # an end of a final bracket: its point is named in the bisection's file
+                    bp = os.path.join(raw, "bisect", f"B{B:g}_h{h:g}_{tag.split('_')[1]}{'_et' if '_et_' in tag else ''}.json")
+                    r = by.get(json.load(open(bp))["ends"][tag.rsplit("_", 1)[1]]["tag"]) if os.path.exists(bp) else None
+                ent.append((r["A"] if r else -1.0, tag, r))
+            print(f"B {B:g} h {h:g}")
+            for _, tag, r in sorted(ent, key=lambda e: e[0]):
+                cr, thr, info = pl.load_run(os.path.join(base, tag))
+                st, gp = unmerged(cr["xp"], cr["rm"], h)
+                print(f"   {tag:<16} ratio {r['ratio'] if r else float('nan'):<9.6f} {r['label'] if r else '-':<4} merged {len(pl.stretches(cr['xp'], cr['rm']))} unmerged {len(st)}  runs "
+                      + ", ".join(f"{a:.3f}-{c:.3f}" for a, c in st[:4]) + ("  gaps " + ", ".join(f"{g:.3f}" for g in gp[:3]) if gp else ""))
 
 
 def fam_agree(raw):
@@ -504,9 +620,13 @@ def analyze_cmd(raw, planted=True):
         planted_P4d(raw)
         fam_checks(raw)
         fam_agree(raw)
+        fam_edge_checks(raw)
+        gap_planted()
     ref_checks(raw)
     s3_checks(raw)
     ha1_checks(raw)
+    edge_checks(raw)
+    gap_checks(raw)
     bad = [r for r in results if not r[1] and r[2]]
     print(f"\n{len(results)} checks, failed {sorted({r[0] for r in bad})}; mutation {MUT}", flush=True)
     return 1 if bad else 0
@@ -530,8 +650,8 @@ def verdict_cmd(raw):
                 v = verdict(rows, dirn)
                 if v["n"]:
                     print(f"   scan {dirn}: first LT {v['first_lt']}, first LT or LTd {v['first_bh']} of {v['n']} points")
-            for dirn in ("dn", "up"):
-                bp = os.path.join(raw, "bisect", f"B{B:g}_h{h:g}_{dirn}.json")
+            for dirn, sfx in (("dn", ""), ("up", ""), ("dn", "_et"), ("up", "_et")):
+                bp = os.path.join(raw, "bisect", f"B{B:g}_h{h:g}_{dirn}{sfx}.json")
                 if not os.path.exists(bp):
                     continue
                 bj = json.load(open(bp))
@@ -544,8 +664,14 @@ def verdict_cmd(raw):
                     else:
                         runs.append([r["label"], r["A"], r["A"], r["ratio"], r["ratio"]])
                 e = bj["ends"]
-                print(f"   bisect {dirn}: bracket ({bj['lo']!r}, {bj['hi']!r}) width {bj['width']:.3e} ratio {bj['ratio_lo']:.6f} / {bj['ratio_hi']:.6f}; "
-                      f"ends {e['in']['label']} (in) | {e['out']['label']} (out); {bj['n_runs']} runs; labels seen {bj['labels_seen']}")
+                print(f"   bisect {dirn}{' ET edge (post hoc)' if sfx else ''}: bracket ({bj['lo']!r}, {bj['hi']!r}) width {bj['width']:.3e} ratio {bj['ratio_lo']:.6f} / {bj['ratio_hi']:.6f}; "
+                      f"ends {e['in']['label']} (in) | {e['out']['label']} (out); {bj['n_runs']} steps; labels seen {bj['labels_seen']}")
+                if sfx:
+                    byt = {r["tag"]: r for r in rows}
+                    for nm in ("in", "out"):
+                        er = byt.get(e[nm]["tag"])
+                        if er:
+                            print(f"     end {nm}: {er['label']} class {er['cls']}, stretches " + (", ".join(f"{a:.2f}-{c:.2f}" for a, c in er["stretches"]) or "-") + f", X_end {er['X_end']} ({er['end']})")
                 print("     label runs along A inside the first bracket (A low to high): "
                       + "; ".join(f"{a} [{r0:.6f}, {r1:.6f}]" for a, _, _, r0, r1 in runs))
     return 0
@@ -568,11 +694,13 @@ def main():
     elif cmd == "lane":
         lane_cmd(o["raw"], float(o["B"]), float(o["h"]), o["kinds"].split(","), float(o.get("X", 30.0)))
     elif cmd == "bisect":
-        bisect_cmd(o["raw"], float(o["B"]), float(o["h"]), o["dir"], float(o.get("tol", TOL)))
+        bisect_cmd(o["raw"], float(o["B"]), float(o["h"]), o["dir"], float(o.get("tol", TOL)), edge=o.get("edge") == "et")
     elif cmd == "planted":
         pl.planted_cmd(o["kind"], float(o["h"]), o["out"], float(o.get("X", 30.0)), float(o["L"]) if "L" in o else None)
     elif cmd == "planted_fam":
-        planted_fam_cmd(o["kind"], float(o["h"]), o["out"], float(o.get("X", 30.0)))
+        planted_fam_cmd(o["kind"], float(o["h"]), o["out"], float(o.get("X", 30.0)), edge=o.get("edge") == "et")
+    elif cmd == "gaps":
+        sys.exit(gaps_cmd(o["raw"]) or 0)
     elif cmd == "analyze":
         if "bs3" in o:                                    # development only: the stall-side checks on another B
             BS3 = tuple(float(v) for v in o["bs3"].split(","))
