@@ -143,7 +143,10 @@ append "; the settled mass of the member that departs at $t=38$ ($\delta'\approx
 - The plateau is at e^{−f} = 1.57e6 on the apparent horizon, #41's chain unchanged; the reference M(1e-12) is #267's e12 with its own roundoff realization (#285).
 - The member at departure is #267's reading (ε = 1e-3, the pair's mean profile). The post hoc relations (the slope, M / r_th, #267's three-parameter relation) were read after PRED failed and gate nothing.
 - The two arms share #284's base and corner; the grid arm is primary at t_dep = 38 because its floor is lower.
-- Not run: a third h, an independent grid for one member (#41's AN), a second corner (#388 restarts at t = 34).
+- Not run: a third h, an independent grid for one member (#41's AN). *Measured in #400* (`settled_mass_restart_chain2.md`): from #388's second corner
+  (t = 34) the members t_dep = 38 … 54 (δ″ = 4e-22 … 8e-30) give M = 0.2430, 0.2444, 0.2458, 0.2471, 0.2485 a at r_th = 1.0313 … 1.0556 a; the
+  member at 38 equals this note's from corner 1 to 9.1e-6; M rises by 3.42e-4 per unit t_dep (7.1e-4 per decade of δ″) in a straight line to 54,
+  dM/dr_th = 0.2266 → 0.2237.
 
 ## Recommended tasks
 

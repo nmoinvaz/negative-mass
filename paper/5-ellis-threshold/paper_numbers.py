@@ -35,6 +35,7 @@ LD = os.path.join(HERE, "..", "..", "notes", "wormhole_largeD")
 MUTATIONS = {
     "k_D4": ("expansion", "1/H linear in tau: k = 2.0000, tau_s = 17.8902", "1/H linear in tau: k = 2.0001, tau_s = 17.8902"),
     "settled_G": ("settled_g", "delta = 1e-8: 0.235548", "delta = 1e-8: 0.235648"),
+    "c2_M54": ("rchain2", "1.055615  0.248481  0.235390    0.2237", "1.055615  0.249481  0.235390    0.2237"),
     "b6_nul": ("b6static", "(-1.3335e-04 against", "(-1.4335e-04 against"),
     "edge_0175": ("edge395", "0.175  -5.100039e-03", "0.175  -6.100039e-03"),
     "eb_Y3": ("epsbelow", "+6.29e-05  +2.03e-04  +2.73e-04", "+6.29e-05  +2.03e-04  +3.73e-04"),
@@ -99,6 +100,7 @@ SRC = {
     "epsbelow": read(EV, "settled_mass_eps_below_output.txt"),
     "edge395": read(EV, "settled_mass_prompt_edge_output.txt"),
     "b6static": read(EV, "drift_b6_static_output.txt"),
+    "rchain2": read(EV, "settled_mass_restart_chain2_output.txt"),
     "spectrum": read(EV, "ellis_spectrum_output.txt"),
     "route": read(EV, "settled_mass_route_output.txt"),
     "d56": read(EV, "settled_mass_d56_output.txt"),
@@ -686,6 +688,13 @@ mr = [float(x) for x in re.findall(r"^\s+0\.005\s+grid\s+\d+\s+([0-9.]+)\s+[0-9.
 check(m38 is not None and dec387 is not None and len(mr) == 9, f"#387's M(38), dM per decade and nine M / r_th rows ({len(mr)})")
 printed(f"settles at\n${float(m38[1]):.4f}a$, still rising by ${sci(float(dec387[1]), 1)}$ per decade of $\\delta$", "#387's M at t_dep = 38 and its rise per decade")
 printed(f"stays between ${min(mr):.4f}$ and\n${max(mr):.4f}$ (\\#387)", "#387's M / r_th range, t_dep = 22 .. 38")
+
+# #400: the chain from the second restart's corner (settled_mass_restart_chain2_output.txt, h = 0.005)
+r54 = re.search(r"^\s+0\.005\s+54\s+([0-9.]+)\s+([0-9.]+)\s+([0-9.]+)\s+([0-9.]+)\s+[0-9.e-]+", SRC["rchain2"].split("== Corner-2 members at the gating t_dep", 1)[1], re.M)
+dec2 = re.search(r"h = 0\.005, corner-2 members .*?dM/dlog10 delta'' = (-?[0-9.]+)", SRC["rchain2"])
+check(r54 is not None and dec2 is not None, "#400's t_dep = 54 row and its rise per decade (h = 0.005)")
+printed(f"settles at ${float(r54[2]):.4f}a$\n($r_{{\\rm th}}={float(r54[1]):.4f}a$), still rising by ${sci(-float(dec2[1]), 1)}$ per decade of $\\delta$", "#400's M and r_th at t_dep = 54, per decade")
+printed(f"to ${float(r54[3]):.4f}$\n(\\#400)", "#400's M / r_th at t_dep = 54")
 
 # #352: the static wormhole's own drift at D = 6 (drift_b6_static_output.txt)
 nul = [float(x) for x in re.findall(r"NUL\[h=[0-9.]+\]: .*?\((-?[0-9.]+e-0[0-9]) against", SRC["b6static"])]

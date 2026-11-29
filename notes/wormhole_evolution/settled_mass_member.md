@@ -183,6 +183,9 @@ and the bullet at line 554: "Whether it is a function of the member at departure
   t_dep = 26, 30, 34, 38 (δ′ = 7e-15 … 9e-21, h = 0.01 and 0.005) gives M = 0.2390, 0.2403, 0.2417, 0.2430 a at
   r_th(t_dep) = 1.0141, 1.0196, 1.0254, 1.0313 a. The line M(1e-12) + 0.277 (r_th − 1.0086) misses by −1.3e-4 … −8.9e-4
   (bar 6e-5): dM/dr_th falls to 0.2275, and M / r_th stays at 0.2357 to 1e-4.
+  Measured in #400, #402 ([`settled_mass_restart_chain2.md`](settled_mass_restart_chain2.md)): the three-parameter relation, frozen
+  and committed before the chains, misses the members t_dep = 42, 46, 50, 54 of the second corner by +6.2e-5, +6.7e-5, +7.2e-5,
+  +7.6e-5 (h = 0.005; bar 6e-5, first failing t_dep 42): the offset is nearly constant, growing by 1.1e-6 per unit t_dep.
   Measured in #285 ([`settled_mass_rn.md`](settled_mass_rn.md)): over eight ulp-noise realizations, each at its own p*ₕ,
   t_dep scatters by 0.020 (h = 0.01) and 0.043 (h = 0.005). So the h-difference 0.0506 is 1.08 σ_Δ: roundoff, not
   truncation. The P4 residual at this δ carries a roundoff scatter of 9.6e-5 (h = 0.005).
