@@ -51,6 +51,7 @@ MUTATIONS = {
     "loc-q": (["planted_f0"], "the F -> 0 locator extrapolates F in place of F/F'"),
     "ev-kappa": (["planted_kappa"], "the kappa event is F^2 - eta^2 - 1.01"),
     "s-f3": (["planted_S"], "the third derivative of F in S = 4 h E has the opposite sign"),
+    "f1l-coef": (["f1_locus"], "a3 with the coefficient 3 in place of 2 in the comparison"),
     "an-run": (["planted_analyzer"], "the flat-run length is infinite"),
     "real-f1": (["members_C"], "route A's F' = 0 event is F' - 0.05"),
     "crate-sig": (["members_C"], "route C's Sigma uses the square's F'^2 eta in place of 2 F'^2 eta"),
@@ -406,6 +407,19 @@ def refine_zero(fn, a, b, n=100):
         if abs(b - a) <= 1e-16 * max(1.0, abs(a)):
             break
     return 0.5 * (a + b)
+
+
+def c_f1_locus():
+    """On F' = 0 the cubic N loses every term but the first: N = a3 F''^3, a3 = 2 F eta^2 (F^2 - eta^2 - 1), N_F'' = 3 a3 F''^2, and
+    Sigma = -(F F'' eta)^2 (so w^2 > 0 on both sides of a zero of F'). A member with F' = 0 and F'' != 0 therefore has F = 0 or F^2 = eta^2 + 1 there."""
+    a3 = 2 * F0 * eta**2 * (F0**2 - eta**2 - 1)
+    if MUT == "f1l-coef":
+        a3 = a3 * 3 / 2
+    ok1 = sp.expand(NCON.subs(F1, 0) - a3 * F2**3) == 0
+    ok2 = sp.expand(sp.diff(NCON, F2).subs(F1, 0) - 3 * a3 * F2**2) == 0
+    ok3 = sp.expand(SIGMA.subs(F1, 0) + (F0 * F2 * eta) ** 2) == 0
+    fac = all(sp.Poly(sp.expand(NCON), F2).coeff_monomial(F2**k).subs(F1, 0) == 0 for k in (0, 1, 2))
+    check("f1_locus", ok1 and ok2 and ok3 and fac, f"N(F' = 0) = a3 F''^3: {ok1}; N_F''(F' = 0) = 3 a3 F''^2: {ok2}; Sigma(F' = 0) = -(F F'' eta)^2: {ok3}; the F''^2, F'', 1 coefficients vanish at F' = 0: {fac}")
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1054,6 +1068,14 @@ def summary(recs):
     for key in sorted(rows):
         v = rows[key]
         print(f"{key[0]:+d}   {key[1]:8s} {key[2]:8s}  {len(v):4d}  [{min(x[0] for x in v):.3g}, {max(x[0] for x in v):.3g}]  [{min(x[1] for x in v):.3g}, {max(x[1] for x in v):.3g}]")
+    print("\n== Per member-side: f, g, side, the crate's end (kind, eta, bar), route A's end (kind, eta), |A - C|, zeros of S, smallest |S|/scale ==")
+    for r in sorted(recs.values(), key=lambda r: (r["sgn"] < 0, r["f"], r["g"])):
+        ce, A = r["C"]["end"], r["A"]
+        ef = eta_F_C(ce)
+        da = abs(A["eta_end"] - ef) if A["eta_end"] == A["eta_end"] else float("nan")
+        zs = ", ".join(f"{z:.6g}" for z in r["S"]["zeros"][:3])
+        print(f"f={r['f']:<6g} g={r['g']:<7g} side {r['sgn']:+d}  C {end_class_C(ce):6s} {ef:<14.10g} bar {ce.get('bar') or 0:.1e}  A {(A['end'] + (':' + A['end_kind'] if A['end_kind'] else '')):17s} "
+              f"{A['eta_end']:<14.10g} diff {da:.1e}  zeros {r['S']['nzero']} [{zs}]  min|S|/scale {r['S']['minabs']:.2e}")
     n_beyond = sum(1 for r in recs.values() if r["S"]["eta_a"] < r["S"]["eta_F"] * (1 - 1e-9))
     print(f"member-sides on which eta_a < eta_F (F' = 0 or S11 = 0 before the member ends): {n_beyond} of {len(recs)}")
     print(f"zeros of S before eta_a: {sum(r['S']['nzero_a'] for r in recs.values())}, on (0, eta_F): {sum(r['S']['nzero'] for r in recs.values())}; "
@@ -1061,7 +1083,7 @@ def summary(recs):
 
 
 MEMBER_CHECKS = [("members_A", c_members_A), ("members_C", c_members_C), ("S_scan", c_S_scan)]
-CHECKS = [("geom", c_geom), ("planted_f1", c_planted_f1), ("planted_sig", c_planted_sig), ("planted_fold", c_planted_fold),
+CHECKS = [("geom", c_geom), ("f1_locus", c_f1_locus), ("planted_f1", c_planted_f1), ("planted_sig", c_planted_sig), ("planted_fold", c_planted_fold),
           ("planted_f0", c_planted_f0), ("planted_kappa", c_planted_kappa), ("planted_S", c_planted_S), ("planted_analyzer", c_planted_analyzer)]
 
 
