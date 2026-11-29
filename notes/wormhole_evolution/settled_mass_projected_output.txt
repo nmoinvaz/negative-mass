@@ -1,0 +1,88 @@
+settled_mass_projected.py analyze ['--raw=/Users/nathan/Source/negative-mass-raw/I341-mac/record']: numpy 2.5.4, mutation None, part record, 2026-11-28 17:49:12
+== part record: 24 members, B0, h = 0.005, eps = 0.01 (and 0.001 for #343's table), mutation None
+[pass] CFG: M_0 = 0.223086, the bars 6e-5 and 5e-6, eps = 1e-2, the fifteen of #295, the trend points e7-e10, h = 0.005  (M_0 0.223086, bars 6e-05, 5e-06)
+[pass] PLP0: the planted rows' profile fit (every sixth row, mean and collapse side) returns the planted s to 1e-8  (max |fit - planted| 5.0e-09)
+[pass] PLP1: a planted first-order mode m1 = -0.14, -0.05, -0.045, +0.045, +0.05, +0.14 (delta = 1e-12, K = -1.41, eps = 1e-2) shifts the unprojected reading as the analytic model (5 %) and the projection with m1 supplied removes it to 5 % in r_th, rdot_th, gamma_1 and the residual S  (worst unprojected-vs-model 3.7e-02, worst projected remainder 1.4e-09)
+    m1 -0.140: unprojected d(r_th, rdot, g1) -1.47e-03, -1.74e-03, +5.51e-05 (model -1.47e-03, -1.68e-03, +5.51e-05); S +1.23e-03 -> +8.7e-15
+    m1 -0.050: unprojected d(r_th, rdot, g1) -5.24e-04, -6.23e-04, +1.97e-05 (model -5.24e-04, -6.02e-04, +1.97e-05); S +4.40e-04 -> +6.7e-15
+    m1 -0.045: unprojected d(r_th, rdot, g1) -4.71e-04, -5.60e-04, +1.77e-05 (model -4.72e-04, -5.41e-04, +1.77e-05); S +3.96e-04 -> -3.7e-15
+    m1 +0.045: unprojected d(r_th, rdot, g1) +4.72e-04, +5.61e-04, -1.78e-05 (model +4.72e-04, +5.41e-04, -1.77e-05); S -3.97e-04 -> -1.6e-15
+    m1 +0.050: unprojected d(r_th, rdot, g1) +5.24e-04, +6.23e-04, -1.97e-05 (model +5.24e-04, +6.02e-04, -1.97e-05); S -4.41e-04 -> -3.1e-15
+    m1 +0.140: unprojected d(r_th, rdot, g1) +1.47e-03, +1.75e-03, -5.53e-05 (model +1.47e-03, +1.68e-03, -5.51e-05); S -1.24e-03 -> -6.7e-15
+[pass] PLP2: planted m1 = -0.14, -0.045, +0.045, +0.14 through the chain (planted crossing times, 16 phases, #340's measurement, the projection): m1 recovered to 5 % in the mean over phases, scatter <= 0.004, and the mean remainder of the mode's effect on the residual <= 5 %  (worst relative error or remainder 0.5%)
+    m1 -0.140: recovered mean -0.1401 (error 0.1%, sd 0.0015); S unprojected +1.23e-03, projected mean -6.6e-07 (sd 1.3e-05); remainder 0.1%
+    m1 -0.045: recovered mean -0.0452 (error 0.5%, sd 0.0017); S unprojected +3.96e-04, projected mean -1.9e-06 (sd 1.5e-05); remainder 0.5%
+    m1 +0.045: recovered mean +0.0451 (error 0.2%, sd 0.0016); S unprojected -3.97e-04, projected mean +6.9e-07 (sd 1.4e-05); remainder 0.2%
+    m1 +0.140: recovered mean +0.1403 (error 0.2%, sd 0.0013); S unprojected -1.24e-03, projected mean +2.7e-06 (sd 1.2e-05); remainder 0.2%
+[pass] PLREC0: the planted record without the mode: the fit returns the law's in-sample errors under 1e-12  (m1 -0.047: without the mode max |in-sample| 2.8e-17)
+[pass] PLREC_U: the planted record with the mode, unprojected: e12's in-sample error exceeds 6e-5 and the change of the fourteen exceeds 5e-6 (the plant bites)
+[pass] PLREC2: the planted record, mode projected out with m1 supplied: e12's in-sample error is <= 6e-5
+[pass] PLREC3: the planted record, mode projected out with m1 supplied: the fourteen's in-sample errors change by <= 5e-6 against the fit of the fourteen
+    m1 -0.047: without the mode max |in-sample| 2.8e-17; with the mode e12 +3.52e-04, fourteen's change max 7.3e-05; projected e12 -1.9e-16, fourteen's change max 8.3e-17
+    m1 +0.047: without the mode max |in-sample| 2.8e-17; with the mode e12 -2.57e-04, fourteen's change max 1.2e-04; projected e12 -4.3e-15, fourteen's change max 1.1e-15
+    m1 -0.140: without the mode max |in-sample| 2.8e-17; with the mode e12 +5.09e-04, fourteen's change max 2.8e-04; projected e12 +7.4e-15, fourteen's change max 1.8e-15
+[pass] PLREC_N: REPORTED, gates nothing: the planted record with m1 = -0.047 measured through the chain (16 phases): e12's in-sample error rms, and the fourteen's largest change  (rms 1.2e-05, max |e12| 2.5e-05; fourteen's change max over phases 6.7e-06)
+[pass] PROJ0: with m1 = 0 the projected reading (t_dep, gamma_1, r_th, rdot_th) of every one of the 24 members at eps = 1e-3 and 1e-2 equals es.ref_read bit for bit  (192 numbers)
+[pass] REP15: the fifteen's refit at eps = 1e-2 (REF) has #296's printed (a, b, c) to 5e-7 and in-sample errors (x1e-6, integers) to 0.5  (max coefficient difference 1.0e-07, in-sample 0.49 x1e-6; e12 +374.3 x1e-6)
+[pass] REP343: the 19 outside the delta route at eps = 1e-3, REF-V3, predict e7, e9, e10, e11, e12 as #343 printed (each within half a unit of its printed last digit)  (max difference 0.98 half-units; misses -2.59e-05, +3.40e-05, +6.19e-05, +8.67e-05, +1.49e-04)
+[pass] REP296V3: T1 and T2 of #296 under V3 at eps = 1e-2 (fixed M_0, no projection): max |M - pred| 7.76e-5 and 3.65e-5 as printed (each within half a unit of the last digit)  (T1 7.762e-05, T2 3.647e-05)
+
+== the real pairs
+    m1(e11) = +0.00203, +0.00000; mean +0.00101
+    m1(e12) = -0.04456, -0.04921; mean -0.04689
+    e11 at eps = 1e-2: unprojected t_dep 21.6386, g1 0.047734, r_th 1.0085875, rdot +8.404408e-04; projected t_dep 21.6386, g1 0.047734, r_th 1.0085769, rdot +8.280137e-04
+    e12 at eps = 1e-2: unprojected t_dep 23.6258, g1 0.047611, r_th 1.0104411, rdot +3.559795e-04; projected t_dep 23.6263, g1 0.047594, r_th 1.0109313, rdot +9.310713e-04
+[pass] ACC2: e12's in-sample error of the fifteen's refit at eps = 1e-2 (REF-V3), e11 and e12 with their mode projected out, is <= 6e-5  (e12 +1.96e-06 (unprojected +3.86e-04); (a, b, c) = +0.22976, +0.12782, +0.56341; unprojected +0.23301, +0.07186, +0.60134)
+[pass] ACC3: the other fourteen's in-sample errors in that fit change by <= 5e-6 against the fit of the fourteen without e12 (the issue's 'change', read as the effect of bringing e12 back)  (max 8.47e-07 (e11); unprojected e12 in the fifteen: max change 7.69e-05)
+[FAIL] ACC3b: REPORTED, gates nothing: the other reading of the issue: the fourteen's in-sample errors change by <= 5e-6 between the unprojected and the projected fifteen  (max 8.18e-05)
+[pass] T1V3: REPORTED, gates nothing: T1 of #296 under V3 at eps = 1e-2 with e11 and e12 projected: max |M - pred| <= 6e-5  (unprojected 7.76e-05, projected 2.40e-05; projected W1 +8.31e-06, W2 +1.68e-05, W3 +2.40e-05, C1 -1.57e-06, C2 -7.10e-06, C3 -1.83e-05)
+[pass] T2V3: REPORTED, gates nothing: T2 of #296 under V3 at eps = 1e-2 with e11 and e12 projected: max |M - pred| <= 6e-5  (unprojected 3.65e-05, projected 2.05e-06; projected N1 +2.55e-08, N2 -2.05e-06, N3 -1.33e-06)
+[FAIL] ACC3c: REPORTED, gates nothing: the third reading of the issue: the fourteen's readings change the fifteen's prediction by <= 5e-6  (only e11 change; e11 by -9.46e-06 (m1 +0.0010))
+
+== the fifteen's in-sample errors at eps = 1e-2 (REF-V3, x1e-6): unprojected -> projected
+    B0.025      -7.7 ->     -1.3   loo     -7.8 ->     -1.3
+    B0.05      -25.3 ->     -2.1   loo    -26.7 ->     -2.2
+    B0.1       -52.9 ->     -6.6   loo    -59.5 ->     -7.5
+    B0.125     -16.0 ->     +0.9   loo    -26.5 ->     +1.4
+    e7         -32.0 ->     -3.0   loo    -42.6 ->     -4.1
+    e9         -60.6 ->     -2.8   loo    -71.8 ->     -3.2
+    e10        -62.1 ->     +3.7   loo    -82.8 ->     +4.6
+    e11        -73.2 ->     +8.6   loo   -114.5 ->    +11.7
+    e12       +386.1 ->     +2.0   loo   +442.5 ->     +2.9
+    W1         -12.7 ->     +5.5   loo    -13.8 ->     +6.0
+    W2         -17.0 ->    +10.2   loo    -23.5 ->    +14.1
+    W3         +28.7 ->    +18.7   loo    +49.1 ->    +30.9
+    C1         -25.0 ->     -3.6   loo    -26.7 ->     -3.9
+    C2         -49.6 ->    -11.4   loo    -58.3 ->    -13.6
+    C3         -25.0 ->    -20.5   loo    -36.3 ->    -29.7
+    max |in-sample| 386.1 -> 20.5; max |loo| 442.5 -> 30.9
+
+== T3 (reported): the 19 outside the delta route predict e7, e9, e10, e11, e12; #285's roundoff scatter of e12's residual is 9.6e-5
+    eps 0.001: unprojected misses e7 -2.59e-05, e9 +3.40e-05, e10 +6.19e-05, e11 +8.67e-05, e12 +1.49e-04
+    eps 0.001: projected misses   e7 -2.59e-05, e9 +3.40e-05, e10 +6.19e-05, e11 +8.78e-05, e12 +9.76e-05
+[FAIL] T3_0.001: REPORTED, gates nothing: leaving the delta route out at eps = 0.001 (REF-V3), e12's projected miss against #285's roundoff scatter 9.6e-5 and the 6e-5 bar  (e12 +9.76e-05 (unprojected +1.49e-04); largest |miss| over the five 9.76e-05 (unprojected 1.49e-04); inside 6e-5 bar: False)
+    eps 0.01: unprojected misses e7 -8.63e-06, e9 +2.27e-05, e10 +3.78e-05, e11 +4.00e-05, e12 +4.61e-04
+    eps 0.01: projected misses   e7 -8.63e-06, e9 +2.27e-05, e10 +3.78e-05, e11 +4.90e-05, e12 +4.69e-05
+[pass] T3_0.01: REPORTED, gates nothing: leaving the delta route out at eps = 0.01 (REF-V3), e12's projected miss against #285's roundoff scatter 9.6e-5 and the 6e-5 bar  (e12 +4.69e-05 (unprojected +4.61e-04); largest |miss| over the five 4.90e-05 (unprojected 4.61e-04); inside 6e-5 bar: True)
+
+== POST HOC (declared in the README, gates nothing)
+    e12's in-sample error (fifteen, eps = 1e-2) and leave-delta-out miss (eps = 1e-3, 1e-2) against the m1 projected out (e11 at its measured value):
+      m1 0         +0.0000: in-sample e12 +3.84e-04, fourteen's change max 7.66e-05; leave-delta-out e12 miss +1.49e-04 (1e-3), +4.61e-04 (1e-2)
+      m1 pair 1    -0.0446: in-sample e12 +1.69e-05, fourteen's change max 7.11e-06; leave-delta-out e12 miss +1.00e-04 (1e-3), +6.75e-05 (1e-2)
+      m1 pair 2    -0.0492: in-sample e12 -1.24e-05, fourteen's change max 5.53e-06; leave-delta-out e12 miss +9.50e-05 (1e-3), +2.63e-05 (1e-2)
+      m1 mean      -0.0469: in-sample e12 +1.96e-06, fourteen's change max 8.47e-07; leave-delta-out e12 miss +9.76e-05 (1e-3), +4.69e-05 (1e-2)
+      m1 2 x mean  -0.0938: in-sample e12 -1.95e-04, fourteen's change max 1.30e-04; leave-delta-out e12 miss +4.60e-05 (1e-3), -3.68e-04 (1e-2)
+      m1 -0.02     -0.0200: in-sample e12 +2.05e-04, fourteen's change max 6.12e-05; leave-delta-out e12 miss +1.27e-04 (1e-3), +2.85e-04 (1e-2)
+      m1 -0.07     -0.0700: in-sample e12 -1.18e-04, fourteen's change max 6.47e-05; leave-delta-out e12 miss +7.22e-05 (1e-3), -1.58e-04 (1e-2)
+      m1 -0.10     -0.1000: in-sample e12 -2.08e-04, fourteen's change max 1.45e-04; leave-delta-out e12 miss +3.92e-05 (1e-3), -4.24e-04 (1e-2)
+      m1 at which e12's in-sample error is zero: -0.0472 (measured -0.0469; the realizations' sd at delta = 1e-12 is 0.0875 (#340))
+    e11: rdot at eps = 1e-2 with tau projected +8.28013674e-04, tau unweighted +8.28022530e-04; difference -8.9e-09
+    e11: t_dep with the locus weighted 21.638557, unweighted 21.638566; difference -8.8e-06; r_th -6.7e-09, rdot +6.0e-09
+    e12: rdot at eps = 1e-2 with tau projected +9.31071293e-04, tau unweighted +9.30610943e-04; difference +4.6e-07
+    e12: t_dep with the locus weighted 23.626253, unweighted 23.625844; difference +4.1e-04; r_th +3.5e-07, rdot -2.8e-07
+    eps 0.001: e12 in-sample +5.52e-05 -> +1.64e-05; max |in-sample| 5.52e-05 -> 3.99e-05
+    eps 0.002: e12 in-sample +8.61e-05 -> +1.04e-05; max |in-sample| 8.61e-05 -> 3.08e-05
+    eps 0.005: e12 in-sample +1.92e-04 -> +4.69e-06; max |in-sample| 1.92e-04 -> 2.42e-05
+    eps 0.01: e12 in-sample +3.86e-04 -> +1.96e-06; max |in-sample| 3.86e-04 -> 2.05e-05
+
+21 checks (7 reported, gating nothing), 0 gating checks failed, 3 non-gating checks failed; 563 s
