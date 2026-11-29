@@ -264,7 +264,7 @@ M13, Regime B. In |y| ≤ 1/50 with p = ay: Θ's three ratios divided by |p| are
 G(G² − 1)σ² = a(b − σ), p/(2a) = y/2), R₁ = |c₁/c₃|^{1/2}/|p| = |p|(2c/κ)^{1/2}, R₀ = |c₀/c₃|^{1/3}/|p| = (a²|y|·|4 − c²y²|/(2κ))^{1/3}.
 - R₂ ≤ (|b − σ| + |y|μ/2)/κ: max at (σ, b, y) = (1/500, 0, −1/50): (0.002 + 0.01·1.006008)/1.002 = 0.012036. Stated 0.01208.
 - R₁ ≤ (a/50)(2c/κ)^{1/2} ≤ 2·10⁻⁵·1.4170 = 2.834·10⁻⁵. Stated 3·10⁻⁵.
-- R₀ ≤ ((10⁻⁶)(1/50)(4)/(2·0.998))^{1/3} = 3.4229·10⁻³. Stated 0.0035.
+- R₀ ≤ ((10⁻⁶)(1/50)(4)/(2·0.998))^{1/3} = 3.4221·10⁻³ (with the factor 4 − c²y² exactly: 3.42212·10⁻³). Stated 0.0035.
 - 3 max ≤ 0.036108. Stated 0.0363 ≤ 0.037.
 
 M14, small side. (ln|ω|)′ = p/G − 2 − pw (ω = 2a/p, p′ = p²w). For |w| ≤ 2, |ω| ≥ 1/2: |p|(1/G + 2) = (2a/|ω|)(σ/a + 2) = 2σ/|ω| + 4a/|ω| ≤ 4σ + 8a ≤ 0.016, so (ln|ω|)′ ≤ −1.984 exactly at σ = 1/500, a = 1/1000. Stated −1.98.
@@ -315,7 +315,7 @@ stated bound; the hand value (§5.1); mine: the certified bound (sup: upper end 
 | M4 (E) P(0), P(1/2), P(−1/2) ≥ | \|ω\| ≤ 1/2 | 0.496 | 0.75, 0.5, 0.49825 | 0.75, 0.49999995, 0.49824995 | stronger by 0.254, 0.004, 0.00225 |
 | M5 y², y, constant coefficient ≤ | simplex | 2.0362, 2.0041, 0.03206 | 2, 1000/499 = 2.004008, 0.032000032 | 2.0000005, 2.004008, 0.032000039 | stronger by 0.036, 9e-5, 6e-5 |
 | M6 c_e, c_f, ū, B, H, e^H, Step 1 | exact | 58, 50, 1.0046e-3, 0.451, 0.129, 1.14, −0.464 | 57.6, 49.05, 1.00451e-3, 0.450902, 0.128829, 1.137496, −0.46444 | same (closed forms) | equal (stated bounds rounded up) |
-| M13 R₂, R₁, R₀ ≤ | \|y\| ≤ 1/50 | 0.01208, 3e-5, 0.0035 | 0.012036008, 2.834e-5, 3.4228e-3 | 0.012036009, (R₁² 8.0320005e-10), (R₀³ 4.0076156e-8) | stronger |
+| M13 R₂, R₁, R₀ ≤ | \|y\| ≤ 1/50 | 0.01208, 3e-5, 0.0035 | 0.012036008, 2.834e-5, 3.42212e-3 | 0.012036009, (R₁² 8.0320005e-10), (R₀³ 4.0076156e-8) | stronger |
 | M13 3 max ≤ | | 0.0363 | 0.036108 | 0.036108 | stronger by 1.9e-4 |
 | M14 (2σ + 4a)/\|ω\| ≤, so (ln\|ω\|)′ ≤ −2 + that | \|ω\| ≥ 1/2 | 0.016, −1.984 | 0.016 | 0.016 | equal |
 | M15 inf y′/y ≥ on [1/50, 1] | | 1.4923 | 1.49234 | 1.49234 | equal (stronger by 4e-5) |
@@ -339,3 +339,51 @@ before the run of record (script sha256 ff2f6ca4…). `logs/main_*.log`: 12 of 1
 | `hand` | 25 hand values inside their enclosures, gap ≤ 5.2e-7 relative | certified, two-way |
 | `lemma1_roots` | 1500 `mp.polyroots` points: one real root ≤ −1/(4a); the others in (−2, 2), none for \|ω\| > 1.05; two in (−2, −1/2), (1/2, 2) for \|ω\| ≤ 1/2 | numerical evidence |
 | `ehat_roots` | 1200 points: \|ê\| ≤ u(αy² + βy) with max ratio 0.8611; the three y′ bounds hold; 616 points with y ∈ [7/2, 9/2]: E from the root equals (E3) to 1e-25, max \|e\|/u = 1.5306 (bound 3.08), max \|E\|/u² = 0.5612 (≤ 0.5726) | numerical evidence |
+
+## 8. #484: verdict, differences, proposed text
+
+**Verdict.** Every constant of M4, M5, M6, M13, M14, M15 and `E_bound` re-encloses equal to or stronger than the stated one (§6); none is
+weaker and none fails. The hand values of §5.1 and the interval enclosures agree to 5.2e-7. #168's and #180's interval constants are
+*certified* a second time, with other code and other arithmetic. With #416 (Proposition 6 and Theorem D's five conditions) and #418, #488
+(Theorem E's constants), Theorem D's computer-assisted parts are reviewed in full. The supremum of |E|/u² on the box is 2000/3493 =
+0.572573, *proved* by hand (§5.1) and enclosed as [0.57257372, 0.57257376]: K_E = 1 holds with margin 1.75.
+
+**Mutations (a constant tightened past its true value).** All fifteen fire the declared checks (`logs/controls_*.log`, every line OK; the detached process's exit code was not captured). The seven `tight-*` mutations move a group's stated bounds to 1e-3 relative past the hand value, i.e. a constant tightened past its true value: they give REFUTED (a point of the box above the tightened bound), never merely UNDECIDED, on 14 (M4), 3 (M5), 3 (M13), 1 (M14), 3 (M15), 1 (`E_bound`) claims, and make M6's closed forms and 538/175 < 77/25 fail. `bnb-nosplit` leaves 11 claims UNDECIDED and `bnb-drop` puts U below the true sup (`plant`, `hand`). The six formula and sampler mutations (`E3-sign`, `m5-coef0`, `m13-R2-nomu`, `m15-L-nosigma`, `lemma1-bound`, `lemma2-alpha1`) are caught by the hand values and by the root samplers, not by the claims.
+
+**Differences named** (none changes a value or a conclusion):
+1. **Weaker but valid stated numbers in M4:** (A) 0.1859 (true 0.198), (B) −0.594 (−0.598), P(±2) ≤ −2.1 (−2.9920, −2.9840), (E) 0.496
+   (0.5, 0.49825), μ ≥ 0.99 (0.998), c ≤ 1.01 (1.004), (D) 1.0321 (1.03208). Equal: κ, M ≥ 0.798.
+2. **M5:** the y² coefficient is 2 (at f = 1), stated 2.0362; α = 51/25 inherits the slack.
+3. **M13:** 0.01208 (0.012036), 3·10⁻⁵ (2.834·10⁻⁵), 0.0035 (0.0034221), 0.0363 (0.036108).
+4. **M15, huge side.** (i) −0.1042 is the bound at y = 17/4 with +σy² (|σy²| ≤ σy²): (−0.4790 + 0.0361)/4.25 = −0.1042. With the sign of
+   the term (−σy² ≤ 0) it is −0.11271. (ii) "(the bracket is increasing in y)" is wrong: L′ = −1/2 − σ − αu/2 and U′ = −1/2 + αu/2 are
+   negative. The endpoints used (1, 15/4, 17/4) are the right ones for a decreasing function, so no number changes. (iii) 0.1062 is the
+   bracket at 15/4; the infimum of y′ on [1, 15/4] is 0.39836.
+5. **Lemma 4.** "The true supremum is 0.5714" is the limit u → 0 (4/7 = 0.571429) and `E_numeric`'s sample maximum. The supremum on the
+   box is 0.572573 (θ = 0, u = 1/500, ω = 4/7).
+6. **`conical_attraction.md` §10** ends "The independent review of this computer-assisted proof is not done: it should re-derive the
+   interval constants of M4, M5, M6, M13 to M15 with other code." That is stale: the coordinator's `ind168.py` did it (the review section of the same
+   note), and this note does it again.
+
+Proposed text (not applied).
+
+`conical_params.md` Lemma 4, replacing "The true supremum is 0.5714 (`E_numeric`, at θ = 0, ω = 4/7).":
+
+> The supremum of the right side of (3) on the box is 2000/3493 = 0.57257 (θ = 0, u = 1/500, ω = 4/7): *proved* by hand and enclosed
+> independently (#484, [`conical_review_constants.md`](conical_review_constants.md) §5–§8), so K_E = 1 holds with margin 1.75.
+> `E_numeric`'s sample maximum is 0.5714, the limit u → 0 is 4/7.
+
+`conical_params.md` the review line at the top: "the interval code of `E_bound` and #168's constants are not covered" → "`E_bound` and #168's interval constants:
+independently reviewed (#484)". §10, `E_bound` row: "**certified** (exact rational intervals), independently reviewed (#484)".
+
+`conical_attraction.md` §10, last sentence:
+
+> The independent review of this computer-assisted proof was done twice: by `ind168.py` (the coordinator's review below) and by #484
+> (`conical_review_constants_484.py`), which re-derived the interval constants of M4, M5, M6, M13 to M15 and of Lemma 4's `E_bound` with
+> other code: every constant equal or stronger.
+
+`conical_attraction.md` Theorem C, huge side, replacing "(the bracket is increasing in y)":
+
+> (the brackets are decreasing in y; −0.104 bounds \|σy²\| by σy²: with the sign of the term the bound is −0.1127)
+
+The stated numbers of M4, M5 and M13 may stay: they are valid and the tighter values are in §6.
