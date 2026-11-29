@@ -59,11 +59,12 @@ CI_MUTS = ("ser-a2", "jets-urr")  # #347's own mutations, applied to the series 
 
 @contextmanager
 def ci_ctx():
+    prev = ci.MUT  # re-entrant: G_sym() opens a context inside rows_A's
     ci.MUT = MUT if MUT in CI_MUTS else None
     try:
         yield
     finally:
-        ci.MUT = None
+        ci.MUT = prev
 
 
 # ---------------------------------------------------------------- the points
@@ -81,7 +82,7 @@ def draw_points(seed, count=20):
 
 POINT_433 = (sp.Rational(3, 2), sp.Rational(-5, 7))
 POINTS = [POINT_433] + draw_points(SEED)  # index 0 is #433's point (regression), 1..20 are the random points
-SHIFT = sp.Rational(1, 1000) if MUT == "pt-shift" else 0  # mutation: route B evaluated at a shifted F
+SHIFT = sp.Rational(1, 1000) if MUT == "pt-shift" else 0  # mutation: routes_AB compares against route B at F + SHIFT
 
 
 # ---------------------------------------------------------------- the functions under test
@@ -161,7 +162,7 @@ def rows_B(n, pt):
     rows, vals = [], []
     with ci_ctx():
         for j in range(n // 2):
-            D2 = k13.perturbed_det(G_at((pt[0] + SHIFT, pt[1])), (n, j))
+            D2 = k13.perturbed_det(G_at(pt), (n, j))
             vals.append(D2.val)
             rows.append(row_coeffs(D2.coeff(n + 6)))
     return rows, vals
@@ -173,7 +174,7 @@ def consumer_rows_B(n, pt):
     if MUT in ("dup-row", "dup-row-pt") and n == 12:
         rows[1] = list(rows[0])
     if MUT == "n4-fill" and n == 4:
-        rows[0] = [sp.Integer(1)] + [sp.Integer(0)] * (NCOL - 1)
+        rows[0] = [sp.Integer(0), sp.Integer(1)] + [sp.Integer(0)] * (NCOL - 2)  # independent of row (4,1) = (x, 0, ...)
     if MUT == "n2-zero" and n == 2:
         rows[0] = [sp.Integer(0)] * NCOL
     return rows
@@ -240,7 +241,8 @@ def matrices_A():
     msgs, ok = [], True
     for n in NS:
         rows, vals = rows_A(n)
-        first_ok = all(v == n + 6 for j, v in enumerate(vals) if (n, j) != (4, 0))
+        off = 1 if MUT == "ma-order" else 0  # mutation: the expected first order is n + 7
+        first_ok = all(v == n + 6 + off for j, v in enumerate(vals) if (n, j) != (4, 0))
         if n == 4:
             first_ok &= vals[0] > 10 and all(e == 0 for e in rows[0])
         syms = set()
@@ -305,7 +307,7 @@ def routes_AB():
         rowsA = rows_A(n)[0]
         for ip, pt in enumerate(POINTS):
             Arows = [[sp.Rational(sp.sympify(e).subs({SF: pt[0], SC: pt[1]})) for e in r] for r in rowsA]
-            Brows = rows_B(n, pt)[0]
+            Brows = rows_B(n, (pt[0] + SHIFT, pt[1]))[0]
             cnt += 1
             if Arows != [[sp.Rational(e) for e in r] for r in Brows]:
                 bad.append((n, ip))
@@ -473,20 +475,21 @@ def deps():
 
 # ================================================================ mutations (declared sets from the development runs)
 MUTATIONS = {
-    "plant-wrong": (None, "planted_rank expects the P1 determinant 2(F-C)(2F+C+1)"),
-    "det-bug": (None, "sym_det with the entry (0,0) set to 0"),
-    "dup-row": (None, "the n = 12 rows 1 and 0 made equal in route A's and route B's rank/determinant readers"),
-    "dup-row-pt": (None, "the n = 12 row 1 made equal to row 0 in route B's rank reader only"),
-    "dup-row-sym": (None, "the n = 12 row 1 made equal to row 0 in route A's determinant reader only"),
-    "n2-zero": (None, "the n = 2 row zeroed in route B's rank reader"),
-    "n2-lin": (None, "route_C expects the n = 2 entry to be the derivative lambda_0(2, F)"),
-    "n4-fill": (None, "the n = 4 row of a_{4,0} replaced by (1, 0, ...) in route B's rank reader"),
-    "pt-shift": (None, "route B evaluated at F + 1/1000"),
-    "c-jets": (None, "route C with the sign of u_rho,rho flipped"),
-    "ser-a2": (None, "#347's own: a_{2,0} = -F in the series input"),
-    "jets-urr": (None, "#347's own: u_rho,rho = (2 eta F' - eta^2 F'')/rho^2 in the chain rule"),
-    "dup-expect": (None, "rank_dup_fires expects #433's --mutate=rank-dup to pass"),
-    "deps-ref": (None, "deps compares against the commit before conical_closure_ind_k13.py was added"),
+    "plant-wrong": (['planted_rank'], "planted_rank expects the P1 determinant 2(F-C)(2F+C+1)"),
+    "det-bug": (['planted_rank', 'sym_det', 'route_C'], "sym_det with the entry (0,0) set to 0"),
+    "dup-row": (['rank20', 'sym_det'], "the n = 12 rows 1 and 0 made equal in route A's and route B's rank/determinant readers"),
+    "dup-row-pt": (['rank20'], "the n = 12 row 1 made equal to row 0 in route B's rank reader only"),
+    "dup-row-sym": (['sym_det'], "the n = 12 row 1 made equal to row 0 in route A's determinant reader only"),
+    "ma-order": (['matrices_A'], "matrices_A expects the first order n + 7"),
+    "n2-zero": (['known_ranks'], "the n = 2 row zeroed in route B's rank reader"),
+    "n2-lin": (['route_C'], "route_C expects the n = 2 entry to be the derivative lambda_0(2, F)"),
+    "n4-fill": (['known_ranks'], "the n = 4 row of a_{4,0} replaced by (0, 1, 0, ...) in route B's rank reader"),
+    "pt-shift": (['routes_AB'], "routes_AB compares route A at the point with route B at F + 1/1000"),
+    "c-jets": (['route_C'], "route C with the sign of u_rho,rho flipped"),
+    "ser-a2": (['matrices_A', 'known_ranks', 'sym_det', 'route_C'], "#347's own: a_{2,0} = -F in the series input"),
+    "jets-urr": (['matrices_A', 'known_ranks', 'sym_det', 'route_C'], "#347's own: u_rho,rho = (2 eta F' - eta^2 F'')/rho^2 in the chain rule"),
+    "dup-expect": (['rank_dup_fires'], "rank_dup_fires expects #433's --mutate=rank-dup to pass"),
+    "deps-ref": (['deps'], "deps compares against the commit before conical_closure_ind_k13.py was added"),
 }
 
 
