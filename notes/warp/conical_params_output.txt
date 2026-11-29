@@ -1,0 +1,87 @@
+[PASS] planted_map: integrator vs closed form c = eta0^2 zeta0 + 4 (g + 7) ln eta0 + 2 g Ein(4 sigma0) at 4 data: max |dc| = 4.55e-13 (<= 1e-7), max |dG/G| = 5.55e-15 (<= 1e-11)
+  (0 s)
+[PASS] planted_cert: planted model, same certificate function (G_inf = G_0 e^{2 s0}, R = 8 g_hi s0), targets from the closed form: a certified target has a preimage in the box found by Newton on the integrator from a start away from it (True), the 6 targets with the exact preimage inside the box are certified (True), the 3 outside refused (True); (F, eta_0, zeta_0, certified, found) [(1, 50, 0.2, True, True), (1, 100, -0.2, True, True), (0.5, 100, 0.1, True, True), (2, 100, 0.0, True, True), (0.25, 300, -0.24, True, True), (1.5, 300, 0.24, True, True), (1, 100, 0.26, False, None), (1, 100, -0.26, False, None), (3, 300, 0.5, False, None)]
+  (0 s)
+[PASS] planted_neg: limit test |c(T) - c(T-3)| <= 1e-6 (1 + |c|): rate-2 plant c = 526.847263, c(T-3) = 526.847263 accepted = True; rate-1 plant (z grows like e^tau) c = 8.29e+07, c(T-3) = 4.13e+06 accepted = False
+  (0 s)
+[PASS] algebra: A1 4a^2 P(-x) = (1-e)^2 (kappa (1-e) - M) - 4a^2 Q: True; A2 kappa - M: True; A3 kappa E = 4a^2 (1 - Q/(1-e)^2) - (b - s)^2 omega: True; A4 (1-e)^2 - Q = (e + 2 s)^2 - omega^2: True; A5 E/u^2 in (theta, u, omega, epsilon): True; A6 e = -2 s - (b - s) omega + O(2): True; A7 f = -zeta^2/2 - s y (2y + g - 1) + y^2 E/2: True; A8 z' = f/sigma = -4(g+7) - zeta(15+g) - zeta z/2 - 2 zeta^2 + y^2 E/(2 s): True
+  (1 s)
+[PASS] symmetry: a_3..a_0 parsed from the printed lines of conical_global.md section 1: N_a(G, p/eta, (q - p)/eta^2; eta) - N_theta(G, p, q; nu = 1/eta) = 0; N_a(-F, -F', -F'') - N_a = 0
+  (0 s)
+[PASS] E_bound: |E|/u^2 <= 0.6140 on theta in [0,1] (32 pieces), u <= 1/500, omega in [4/9, 4/7] (4), e/u in [-3.08, 3.08] (4), exact Fraction intervals; K_E = 1 (box (0, 3, 3))
+  (0 s)
+[PASS] E_numeric: 1500 random (theta, u in [2e-3, 1e-9], y in [7/2, 9/2]) at 40 digits: |e_P - e_fixed-point|/u <= 2.4e-32 (<= 1e-25), |E_def - E_formula|/u^2 <= 3.5e-23 (<= 1e-20), sup |E|/u^2 = 0.5714 (<= K_E = 1), sup |e|/u = 1.5552 (<= 3.08), |E/u^2 - leading| <= 6.8e-06 at u < 1e-5 (<= 1e-3)
+  (1 s)
+[PASS] f_shape: Phi(0; zeta, 0, g) = 0, Phi_e = -1, Phi(e, sigma = 0) free of g: True; f(zeta, 0, g) = -zeta**2/2, f_zeta(0, 0, g) = 0, f_sigma(0, 0, g) = -4*(g + 7), f_g(zeta, 0, g) = 0
+  (0 s)
+[PASS] remainder: |I| <= R at 8 data and c(T) - c(T-3) passes the limit test; max |I|/R = 0.761; (G0 1.0, zeta0 0.2, eta0 45): I = -19.284, R = 35.729; (G0 1.0, zeta0 -0.25, eta0 45): I = -33.748, R = 52.632; (G0 1.0, zeta0 0.25, eta0 45): I = -29.777, R = 52.632; (G0 0.5, zeta0 0.25, eta0 60): I = -53.028, R = 80.656; (G0 1.5, zeta0 -0.25, eta0 100): I = -166.83, R = 219.28; (G0 2.0, zeta0 0.0, eta0 300): I = -0.00038893, R = 0.12967; (G0 0.25, zeta0 0.25, eta0 100): I = -147.17, R = 209.64; (G0 1.0, zeta0 0.25, eta0 1000): I = -14706, R = 20317
+  (0 s)
+[PASS] link_m11: integrator at G_0 = 1, zeta_0 = 1/5, eta_0 = 45: F_inf = 1.0010119468011742 (M11 1.0010119468011742, diff 0.0e+00 <= 1e-12), c = 507.560527220, C = F (F^2 + 15 - c)/4 = -123.013983339 (M11 -123.013983339, diff 1.7e-10 <= 1e-8), c(T) - c(T-3) = -7.7e-09
+  (0 s)
+[PASS] certificate: M11's pair at eta_0 = 45: certified = True (faces G True/True, box True, c-faces True/True), c* = 507.5605 in (-331.76, 575.45), R = 52.635, (1, 1/5) in the box [0.999776, 1.000270]: True; eta_0 = 44 refused (box condition False); (F = 1, C = -1e6) at 45 refused (c* = 4e+06 > 575.43)
+  (0 s)
+  eta_R(F_inf, C), first integer eta_0 at which the certificate holds (F_inf > 0; F_inf < 0 is (-F_inf, -C)):
+     F_inf C=-100000000  C=-100000    C=-3000     C=-100        C=0      C=100     C=3000   C=100000 C=100000000
+     0.001    1319640      41731       7228       1320         32       1320       7229      41731    1319640
+     0.002     933127      29509       5111        933         32        934       5112      29509     933127
+     0.005     590161      18663       3233        590         32        591       3233      18663     590161
+      0.01     417307      13197       2286        417         32        419       2286      13197     417307
+      0.02     295081       9332       1616        295         32        297       1617       9332     295081
+      0.03     240933       7619       1320        240         32        243       1320       7620     240933
+      0.05     186626       5902       1022        186         32        189       1023       5902     186626
+      0.07     157728       4988        864        157         32        160        865       4988     157728
+       0.1     131964       4173        723        131         32        135        724       4174     131964
+      0.15     107749       3408        590        106         32        111        591       3408     107749
+       0.2      93313       2951        511         91         33         97        512       2951      93313
+      0.25      83462       2640        457         81         33         87        458       2640      83462
+       0.5      59017       1867        323         56         36         64        325       1867      59017
+      0.75      48187       1524        263         44         40         54        266       1525      48187
+         1      41731       1320        228         45         45         48        231       1321      41731
+       1.5      34073       1078        185         58         58         58        189       1079      34073
+         2      29509        933        160         71         71         71        165        934      29509
+         3      24094        761        128        101        101        101        138        764      24094
+         4      20866        659        131        131        131        131        131        662      20866
+         5      18663        588        162        162        162        162        162        594      18663
+         6      17037        536        193        193        193        193        193        544      17037
+         8      14754        461        255        255        255        255        255        476      14755
+        12      12046        381        381        381        381        381        381        404      12048
+        16      10431        507        507        507        507        507        507        507      10435
+        24       8514        760        760        760        760        760        760        760       8525
+        32       7368       1013       1013       1013       1013       1013       1013       1013       7389
+        64       5167       2025       2025       2025       2025       2025       2025       2025       5281
+       128       4048       4048       4048       4048       4048       4048       4048       4048       4048
+[PASS] eta_table: 980 pairs (F_inf in 28 values, C in 35 values of #183): all certified, and again at 1.5 eta_R and 2 eta_R (failures []); eta_R <= 200 for 263, <= 1000 for 479, max eta_R = 1319640 at (Fraction(1, 1000), -100000000)
+  (8 s)
+[PASS] suff: R(eta, G_b) <= 0.0225 eta^2 + K_1(f) at 10 values of f and 4 values of eta >= sqrt(2000 (1 + f^2)): violations []; the closed-form eta_* certifies at 1, 2, 10 eta_* for all 980 grid pairs and 300 random pairs: failures []; eta_*/eta_R between 1.00 and 26.73
+  (2 s)
+[PASS] realize: Newton on the integrator at 5 targets, at eta_R of the table: (F 1, C -123.014) eta_R = 45: (G_0, zeta_0) = (0.9989890419, 0.20028663) after 1 steps, in box True, second start -> same True, face signs 12/12; (F 0.5, C 10) eta_R = 36: (G_0, zeta_0) = (0.4992417841, -0.12608526) after 2 steps, in box True, second start -> same True, face signs 12/12; (F 2, C -500) eta_R = 71: (G_0, zeta_0) = (1.9991900751, 0.17197749) after 2 steps, in box True, second start -> same True, face signs 12/12; (F 0.25, C 3000) eta_R = 458: (G_0, zeta_0) = (0.2499976823, -0.21712066) after 2 steps, in box True, second start -> same True, face signs 12/12; (F 4, C 2000) eta_R = 131: (G_0, zeta_0) = (3.9995419474, -0.13602052) after 2 steps, in box True, second start -> same True, face signs 12/12
+  (1 s)
+[PASS] direct_n: N = 0 integrated directly (RK4, h = 1e-3 in ln eta, F'' by Newton from the cubic of conical_global.md section 1): (G_0 1.0, zeta_0 0.2, eta_0 45.0): F_inf = 1.001011946801174, C = -123.013983339; N residual at the start 1.8e-17 (<= 1e-10); F(200) direct 1.000961845775534 vs series 1.000961845775536, diff 2.7e-15 (<= 1e-13); (G_0 0.5, zeta_0 -0.2, eta_0 60.0): F_inf = 0.500270721337810, C = 81.834810629; N residual at the start 1.4e-17 (<= 1e-10); F(200) direct 0.500245770750300 vs series 0.500245770750304, diff 4.1e-15 (<= 1e-13)
+  (2 s)
+[PASS] jacobian: det d(G_inf, c)/d(G_0, zeta_0) / eta_0^2 on a 5 x 5 grid of the box at F_inf = 1, eta_0 = 100: min 0.8902, max 1.1320 (in [0.8, 1.3]; evidence, not the proof)
+  (1 s)
+[PASS] deps: conical_attraction.py --only=n_identity,shape,ehat,theorem_a,reduction,expansion_link: exit 0, 6 passed, 0 failed
+  (3 s)
+
+checks: 17 passed, 0 failed []. 20 s
+
+== Controls: each mutation must make its target checks fail, and no others ==
+[FIRED] --mutate=E-sign (E typed with -(b - sigma) omega): exit 1, failed ['algebra', 'E_numeric']
+[FIRED] --mutate=KE-half (K_E = 1/2 in place of 1): exit 1, failed ['E_bound', 'E_numeric']
+[FIRED] --mutate=phi1-6 (phi_1 = -4 (g + 6) in the extraction of c): exit 1, failed ['planted_map', 'planted_cert', 'planted_neg', 'remainder', 'link_m11', 'direct_n']
+[FIRED] --mutate=link-15 (C = F (F^2 + 14 - c)/4): exit 1, failed ['link_m11', 'direct_n']
+[FIRED] --mutate=R-drop3 (R without the zeta z/2 term): exit 1, failed ['remainder']
+[FIRED] --mutate=faces-swap (the two c-face inequalities exchanged): exit 1, failed ['planted_cert', 'certificate', 'eta_table', 'suff', 'realize']
+[FIRED] --mutate=Gb-low (G_b = F_inf (1 - 2 sigma_0) in place of (1 - 3 sigma_0/2)): exit 1, failed ['planted_cert', 'certificate', 'eta_table', 'suff', 'realize']
+[FIRED] --mutate=box-shift (the box of realize shifted by 1/(1 + 2 sigma_0)): exit 1, failed ['realize']
+[FIRED] --mutate=c-nozeta (the face values without the eta_0^2/4 term): exit 1, failed ['planted_cert', 'certificate', 'eta_table', 'suff', 'realize']
+[FIRED] --mutate=f-zeta (f typed with an extra zeta/10): exit 1, failed ['f_shape']
+[FIRED] --mutate=int-zeta (the integrator's f with an extra zeta/10): exit 1, failed ['remainder', 'link_m11', 'direct_n', 'jacobian']
+[FIRED] --mutate=phi-noz (the integrator starts at z_0 = 0 whatever zeta_0): exit 1, failed ['planted_map', 'planted_cert', 'remainder', 'link_m11', 'realize', 'direct_n', 'jacobian']
+[FIRED] --mutate=plant-E1 (the planted closed form with E1(2 sigma_0) in place of E1(4 sigma_0)): exit 1, failed ['planted_map', 'planted_cert']
+[FIRED] --mutate=plant-const (the planted certificate with G_inf in [G_0 e^{sigma_0}, G_0 e^{sigma_0}]): exit 1, failed ['planted_cert']
+[FIRED] --mutate=plant-neg-accept (the rate-1 plant integrated with rate 2): exit 1, failed ['planted_neg']
+[FIRED] --mutate=a-form-typo (a_2 of the a-form with an extra F F' eta): exit 1, failed ['symmetry', 'direct_n']
+[FIRED] --mutate=deps-mut (#168's theorem_a run with --mutate=A-u0): exit 1, failed ['deps']
+[FIRED] --mutate=K1-low (K_1(f) = 1/2 + f^2/10): exit 1, failed ['suff']
+controls: all fired on target only
