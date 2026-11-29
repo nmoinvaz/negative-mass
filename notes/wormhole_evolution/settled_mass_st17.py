@@ -2,6 +2,7 @@
 """[ST17]'s own pulse through #246's chain at D = 5, 6 (#299).
 
     python3 settled_mass_st17.py calib [--h=0.01] [--mutate=NAME]         Delta E at x+ = 5 for every candidate convention, n = 3, 4
+    python3 settled_mass_st17.py planted [--W1=0.8]                    #246's planted Tangherlini (PT1) through the chain at this box width
     python3 settled_mass_st17.py all --raw=ROOT                       calib, then every chain into ROOT/runs (skips finished ones)
     python3 settled_mass_st17.py analyze --raw=ROOT                   x-_H and E at x+ = 5 against [ST17], per convention
     python3 settled_mass_st17.py job --n=3 --c1=0.25 --h=0.01 --sx=SX --k=K [--W1=0.8] --out=DIR     the chain on [ST17]'s data (one convention)
@@ -201,6 +202,15 @@ def main():
         rows, best = calib(float(o.get("h", 0.01)))
         if "out" in o:
             json.dump(dict(rows=rows, best=best), open(o["out"], "w"), indent=1)
+    elif cmd == "planted":
+        sys_argv_, sys.argv = sys.argv, sys.argv[:1]
+        import settled_mass_d56 as d56
+        sys.argv = sys_argv_
+        d56.CRITD["W1"] = float(o.get("W1", 0.8))                # #246's PT1 with this task's box width
+        t0 = time.time()
+        print(f"settled_mass_st17.py planted: #246's PT1 with W1 = {d56.CRITD['W1']}", flush=True)
+        d56.planted_checks()
+        sys.exit(d56.finish(t0))
     elif cmd == "all":
         all_cmd(o["raw"])
     elif cmd == "analyze":
