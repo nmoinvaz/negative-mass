@@ -15,7 +15,7 @@ named), *numerical evidence* (sampled).
 |---|---|---|
 | k_ζ(g_hi) = sup \|f_ζ\|/(\|ζ\| + σ) over \|ζ\| ≤ 1/2, u ≤ 1/500, g ≤ g_hi | ≤ 16 + 1.01 g_hi for every g_hi ≥ 0; enclosures at four g_hi in §4 | *certified* on the box |
 | k_g = sup \|f_g\|/σ over the same box, all g | ≤ 237/50 = 4.74, enclosure [4.51805414, 4.7339151] | *certified* on the box |
-| k₁, k′ = k_ζ(1 + k₁), k″ = 2 g_hi k_g | per case in §5 | *conditional* (hand derivation from Theorem A, §3) |
+| k₁, k′ = k_ζ(1 + k₁), k″ = 2 g_hi k_g | per case in §5 | *proved* (by hand) from Theorem A, §3; independently re-derived (#488) |
 | ε(t) = k′σ(2t + 3)/4 + k″σ²/16 ≤ 1/2 | on t ≥ ln η₁, η₁ per case in §5 | *certified* given the declared k_ζ, k_g, k₁; *conditional* as a proof of Theorem E |
 
 The enclosures are tight: the certified upper bound U is within 1.05 of a rigorous point lower bound L of the same

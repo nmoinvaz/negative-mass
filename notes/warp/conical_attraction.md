@@ -240,7 +240,7 @@ and reaches 0: contradiction. p < 0, w > 1/2: |p| ≥ 1/(1/|p₄| + 2(t − t₄
 *Huge side.* p < 0: (1/p)′ = −w ≥ 1/(4a) ≥ 1/(4g₂σ(t₃)) > 0, so 1/p < 0 reaches 0 in finite time: contradiction. p > 0:
 y > 0, and with
 |ê| ≤ u(αy² + βy) (Lemma 2) and u, σ ≤ 1/500 (check M15, **certified**): y′ ≥ 1.49y on [1/50, 1]; y′ ≥ 1/10 on [1, 15/4]; y′ ≤ −0.104y on [17/4, ∞)
-(the bracket is increasing in y). So y reaches [15/4, 17/4] in finite time, where |ζ| ≤ 1/4; u ≤ 1/1000 and |ê| ≤ 58u ≤
+(the brackets are decreasing in y; −0.104 bounds |σy²| by σy²: with the sign of the term the bound is −0.1127; #484). So y reaches [15/4, 17/4] in finite time, where |ζ| ≤ 1/4; u ≤ 1/1000 and |ê| ≤ 58u ≤
 1 hold there: the hypotheses of Theorem A, at that η₂. Theorem A and B give the expansion. **Leaving regime B.** At the
 exit |ω| = 100 > 1.05 no small root is real, so w is on the huge side, for either sign of p, and the huge-side argument
 applies. **F_∞ = 0.** G > 0 is decreasing (p < 0): contradiction as above, unless F ≡ 0 near infinity; p > 0 would make
@@ -343,8 +343,9 @@ C; the one-line arithmetic w₀ ≤ −0.464/a₀ of Theorem A Step 1.
 
 Assumed: D = h(h² − P² − Q² + Y² + Z²) − P(Y² − Z²) + 2QYZ with the entries of `det_classify.md` Setup for a static
 shift (#65's lemma; the script retypes it and compares N with A₀ + ν²A₁ + ν⁴A₂, shared source with #80 and #159); sympy 1.14.0,
-mpmath 1.3.0, numpy. The independent review of this computer-assisted proof is not done: it should re-derive the
-interval constants of M4, M5, M6, M13 to M15 with other code.
+mpmath 1.3.0, numpy. The independent review of this computer-assisted proof was done twice: by `ind168.py` (the coordinator's review below) and by #484
+(`conical_review_constants_484.py`), which re-derived the interval constants of M4, M5, M6, M13 to M15 and of Lemma 4's `E_bound` with
+other code: every constant equal or stronger.
 
 ## 11. Record of the work
 
