@@ -6,6 +6,7 @@ definitions and the criteria are CRIT and MUTATIONS below, as declared in negati
     python3 ct_convergence.py job --kind=ghost --ms=0,1,2,3 --out=DIR       the S ghost pulse A = -0.05
     python3 ct_convergence.py job --kind=static --ms=0,1,2,3 --out=DIR      no pulse (A = 0): the static wormhole's own truncation collapse
     (job also takes --D=4|6 and --X=: another D with its W_exact, and the square's size; #454)
+    (and --noise=U --seed=S: relative noise U x 2^-52 on the data, #253's add_noise, seed S x 1000 + m; #490)
     python3 ct_convergence.py analyze --raw=DIR [--i213=DIR]                every check and table, from the stored runs (exit 1 if a check fails)
     python3 ct_convergence.py mutate --mutate=NAME [--suite=six] [--i213=DIR]   the reduced suite with one input broken; the checks in MUTATIONS must fire
     python3 ct_convergence.py dev [--suite=six] [--i213=DIR]                the reduced suite, nothing broken (six: the normal pulse at m = 0..5, so that PRE runs)
@@ -387,10 +388,13 @@ def job(argv):
             sys.exit(f"{path} exists; not overwritten")
         t0 = time.time()
         d = data(kind, h)
+        if float(a.get("noise", 0)) != 0.0:                       # #490: a second roundoff realization (#253's add_noise, U x 2^-52)
+            import settled_mass_g
+            settled_mass_g.add_noise(d, float(a["noise"]) * 2.0 ** -52, int(a.get("seed", 1)) * 1000 + m)
         t1 = time.time()
         sw = sweep(d, CRIT["tols"], CRIT["tol_ref"], CRIT["margin"], log=print)
         secs = time.time() - t0
-        meta = dict(kind=kind, m=m, h=h, D=N_DEG + 2, N=sw["N"], rows=sw["rows"], X=CRIT["X"], expand_row=sw["expand_row"], secs=secs, secs_data=t1 - t0, commit=commit(),
+        meta = dict(kind=kind, m=m, h=h, D=N_DEG + 2, noise=float(a.get("noise", 0)), seed=int(a.get("seed", 1)), N=sw["N"], rows=sw["rows"], X=CRIT["X"], expand_row=sw["expand_row"], secs=secs, secs_data=t1 - t0, commit=commit(),
                     A={"normal": CRIT["A_normal"], "ghost": CRIT["A_ghost"], "static": 0.0}[kind], tols=list(CRIT["tols"]), margin=CRIT["margin"])
         save_sweep(path, sw, meta)
         ev = cell_event(sw, CRIT["tol_ref"])
