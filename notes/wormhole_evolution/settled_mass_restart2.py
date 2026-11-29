@@ -36,6 +36,17 @@ MUT = None
 I284 = os.path.expanduser("~/Source/negative-mass-raw/I284-mac/runs")
 
 
+class Unmut:
+    """The first restart's data and reading are #284's: r1-level mutations (q_scale, q_10, no_fprime, rp0_off, no_offset, corner_off) apply to the second restart only."""
+
+    def __enter__(self):
+        self.save = r1.MUT
+        r1.MUT = None
+
+    def __exit__(self, *a):
+        r1.MUT = self.save
+
+
 def set_mut(name):
     global MUT
     MUT = name
@@ -98,11 +109,12 @@ def base2_cmd(h, arm, t2, root, out, nw=200):
     d1 = f"{root}/h{h:g}/c0"
     arrs1, meta1 = r1.load_base(d1)
     tj = json.load(open(f"{d1}/tune_{arm}/tune.json"))
-    R1 = r1.Restart(arrs1, meta1, resolve=(arm == "resolve"))
     dp = tj["width"] / 2.0                                                                  # read_cmd's dp for dp_k = 1
     corner = corner2_of(h, arm, t2, root)
     os.makedirs(out, exist_ok=True)
-    arrs, meta = build_base2(R1, [tj["A_star"] - dp, tj["A_star"] + dp], corner, nw)
+    with Unmut():
+        R1 = r1.Restart(arrs1, meta1, resolve=(arm == "resolve"))
+        arrs, meta = build_base2(R1, [tj["A_star"] - dp, tj["A_star"] + dp], corner, nw)
     meta.update(delta=float(dp), arm=arm, A1_star=float(tj["A_star"]), t2=float(t2), root=root, secs=round(time.time() - t0, 1))
     np.savez_compressed(os.path.join(out, "base.npz"), **arrs)
     json.dump(meta, open(os.path.join(out, "base.json"), "w"), indent=1)
@@ -231,11 +243,12 @@ def move2_cmd(h, out, arm="grid", v=0.13, t1=1.0, t2=2.5, t_cap=5.0, nw=50):
     Sp, Sm, blk, dpd, dmd = r1.rays_of(d, i1, j1, nr, nw)
     arrs1 = dict(Sp_a=Sp, Sp_b=Sp, Sm_a=Sm, Sm_b=Sm)
     meta1 = dict(h=h, delta=1.0, i1=i1, j1=j1, nr=nr, eps=[-1.0], s1=s1)
-    R1 = r1.Restart(arrs1, meta1, resolve=(arm == "resolve"))
-    runs1, _ = r1.read_pair(R1, 0.0, 0.0, t_cap, r1.t_c_of(meta1), keep_prof=False)
-    L1 = runs1[1]
-    corner = corner_from_locus(L1["s"] + s1, L1["l"], L1["r"], int(round(t2 * SQ2 / h)), h)
-    arrs2, meta2 = build_base2(R1, [0.0, 0.0], corner, nw)
+    with Unmut():
+        R1 = r1.Restart(arrs1, meta1, resolve=(arm == "resolve"))
+        runs1, _ = r1.read_pair(R1, 0.0, 0.0, t_cap, r1.t_c_of(meta1), keep_prof=False)
+        L1 = runs1[1]
+        corner = corner_from_locus(L1["s"] + s1, L1["l"], L1["r"], int(round(t2 * SQ2 / h)), h)
+        arrs2, meta2 = build_base2(R1, [0.0, 0.0], corner, nw)
     meta2["delta"] = 1.0
     R2 = r1.Restart(arrs2, meta2, resolve=(arm == "resolve"))
     runs2, t_c2 = r1.read_pair(R2, 0.0, 0.0, min(t_cap, meta2["t_cap"]), r1.t_c_of(meta2), keep_prof=False)
@@ -244,6 +257,9 @@ def move2_cmd(h, out, arm="grid", v=0.13, t1=1.0, t2=2.5, t_cap=5.0, nw=50):
     for lev, L, t_c in (("first", runs1[1], r1.t_c_of(meta1)), ("second", runs2[1], t_c2)):
         t, l, r, f, tau = L["t"], L["l"], L["r"], L["f"], L["tau"]
         ok = (t >= t_c + 1.0) & (t >= t2 + 1.0)                              # the same window of t for both levels
+        if not ok.any():                                                     # a mutated reading with no slice in the window fails the check
+            res[lev] = dict(n=0, l_err=float("inf"), r_err=float("inf"), tau_err=float("inf"), f_err=float("inf"), t_first=float("nan"), t_last=float("nan"))
+            continue
         res[lev] = dict(n=int(ok.sum()), l_err=float(np.abs(l[ok] - lam_v * t[ok]).max()), r_err=float(np.abs(r[ok] - 1.0).max()),
                         tau_err=float(np.abs((tau[ok] - tau[ok][0]) - math.sqrt(1 - lam_v ** 2) * (t[ok] - t[ok][0])).max()), f_err=float(np.abs(f[ok]).max()),
                         t_first=float(t[ok][0]), t_last=float(t[ok][-1]))
@@ -272,7 +288,24 @@ CRIT = dict(
     move=dict(v=0.13, t1=1.0, t2=2.5, t_cap=5.0, bars=dict(l=2.2e-4, r=1.5e-3, tau=1.2e-3, f=2.9e-3), h0=0.02),     # PLANT2-MOVE bars at h = 0.02, scaled by (h/0.02)^2
     series=dict(t0=30.0, tau0=28.0, v0=1.5e-3, curv=0.01, t_end=56.0, bar=1e-9, bar_t=0.01),                        # PLANT-SERIES2
 )
-MUTATIONS = {}          # name: the checks that newly fire (computed in the development set at h = 0.02 before being declared in the README)
+MUTATIONS = {         # name: the checks that newly fire (computed in the development set at h = 0.02, raw I388-mac dev/mut, before they were declared in the README)
+    "q_scale": ["REP2b:grid", "T3b:grid"],     # Q of the second restart normalized by delta' instead of 2 delta'
+    "q_10": ["REP2b:grid", "T3b:grid"],     # Q of the second restart normalized by 2.2 delta'
+    "corner_off": ["REP2:grid", "REP2:resolve", "REP2c:grid", "REP2c:resolve", "REP2d:grid", "REP2d:resolve"],     # the rays of the unchanged restart start one node past the corner
+    "corner2_label": ["PLANT2-MOVE:grid", "PLANT2-MOVE:resolve", "REP2c:grid", "REP2c:resolve", "REP2d:grid", "REP2d:resolve", "T3:grid", "T3:resolve", "T3b:grid"],     # the rays start one slice-pair past the corner whose label they carry
+    "corner_shift": ["CORNER:grid", "CORNER:resolve"],     # corner 2 three nodes off the throat along the slice
+    "no_offset": ["END:grid", "END:resolve", "PLANT2-MOVE:grid", "PLANT2-MOVE:resolve", "REP2c:grid", "REP2c:resolve"],     # the corner's t and l offsets not added to the sweep's (second reading)
+    "no_fprime": ["END:resolve", "PLANT2-SHIFT:resolve", "T3:resolve", "TUNE1:resolve", "TUNE2:resolve", "TUNE3:resolve"],     # f' r' dropped from the second restart's ray constraint
+    "rp0_off": ["T3:resolve"],     # r'(0) of the second restart's re-solve shifted by 1e-4
+    "tol_loose2": ["PLANT2-SHIFT:grid", "PLANT2-SHIFT:resolve", "TUNE1:grid", "TUNE1:resolve", "TUNE3:resolve"],     # bisection stopped at 1e-5 x 2 delta'
+    "fate_short": ["END:grid", "END:resolve", "PLANT2-SHIFT:grid", "PLANT2-SHIFT:resolve", "T3:resolve", "T3b:grid", "TUNE1:grid", "TUNE1:resolve", "TUNE2:grid", "TUNE2:resolve", "TUNE3:grid", "TUNE3:resolve"],     # fate runs end at t = 46, before the events
+    "plant_sign": ["PLANT2-SHIFT:grid", "PLANT2-SHIFT:resolve"],     # the planted mode enters with the wrong sign
+    "t_unit": ["TUNE2:grid", "TUNE2:resolve"],     # lifetimes in units of sqrt2 t
+    "tau_unit": ["PLANT-SERIES2"],     # proper time in units of sqrt2 in the speeds
+    "ref_arm": ["T3:grid", "T3:resolve"],     # T3 against the other arm's first restart
+    "t3_off": ["PLANT-SERIES2", "T3:grid", "T3:resolve", "T3b:grid"],     # the second series one slice off in T3
+    "hdiff_scale": ["HDIFF2:grid", "HDIFF2:resolve"],     # r_th(40) of the first h scaled by 1 + 2e-4
+}
 results = []
 
 
@@ -398,15 +431,15 @@ def analyze_arm(h, arm, D):
     # the bisection
     pts, w = A["pts"], tj["width"]
     check(cid("TUNE1", h, arm), f"{tag}: A_2 bisected on the fate to hi - lo <= {P['tol_rel']:g} x 2 delta' (the bracket (-delta', +delta') widened by 10 only if it does not straddle), fate(lo) = collapse, fate(hi) = expansion",
-          w <= tj["tol"] and tj["stopped"] is None, f"hi - lo = {fmt(w)} in {tj['runs']} fate runs; alpha* = A*/delta' = {tj['alpha_star']:+.6f}; bracket x{tj['bracket_mult']:g}; stopped {tj['stopped']}")
+          w <= P["tol_rel"] * 2.0 * delta * (1.0 + 1e-9) and tj["stopped"] is None, f"hi - lo = {fmt(w)} in {tj['runs']} fate runs; alpha* = A*/delta' = {tj['alpha_star']:+.6f}; bracket x{tj['bracket_mult']:g}; stopped {tj['stopped']}")
     a_star = tj["A_star"]
     col = [((a_star - p["A"]) / delta, p["T"] * (SQ2 if mut("t_unit") else 1.0)) for p in pts if p["fate"] == -1 and p["T"] is not None
            and P["T_range_rel"][0] <= (a_star - p["A"]) / delta <= P["T_range_rel"][1]]
     slope = float(np.polyfit([math.log10(1.0 / d) for d, _ in col], [T for _, T in col], 1)[0]) if len(col) >= 5 else float("nan")
     check(cid("TUNE2", h, arm), f"{tag}: the collapse lifetime grows by {P['T_band'][0]} to {P['T_band'][1]} per decade of 1/|A - A*| over {P['T_range_rel'][0]:g} .. {P['T_range_rel'][1]:g} delta' (ln10/1.15 = 2.0)",
           np.isfinite(slope) and P["T_band"][0] <= slope <= P["T_band"][1], f"slope {slope:.3f} per decade over {len(col)} runs")
-    Tl = [p["T"] for p in pts[-P["n_floor"]:] if p["T"] is not None]
-    med = float(np.median(Tl)) if Tl else float("nan")
+    Tl = [p["T"] for p in pts[-P["n_floor"]:] if p["T"] is not None] or [float("nan")]
+    med = float(np.median(Tl))
     check(cid("TUNE3", h, arm), f"{tag}: the lifetimes of the last {P['n_floor']} fate runs (the rounding floor) have median >= {P['T_floor']:g} (the first restart's floor is t = 40 .. 54 from a corner at 18)",
           np.isfinite(med) and med >= P["T_floor"], f"median {med:.2f}, range {min(Tl):.1f} .. {max(Tl):.1f}")
     pl = []
@@ -425,20 +458,27 @@ def analyze_arm(h, arm, D):
     ra = D[arm]["r1"]
     r1loc = D["grid" if (mut("ref_arm") and arm == "resolve") else ("resolve" if mut("ref_arm") else arm)]["r1"]["loc"]
     loc2 = A["loc"]
+    end1 = r1.valid_end(ra["loc"]["t"], ra["loc"]["odd"], ra["loc"]["r"], P["odd_max"], t_c2 - 16.0)
+    if len(loc2["t"]) < 100:
+        why = f"the pair could not be read: {len(loc2['t'])} slices"
+        check(cid("T3", h, arm), f"{tag}: the second restart's r_th(t) equals the first's for t <= {P['t3']:g} to {P['bar_t3']:g} (the issue's test)", False, why)
+        if arm == "grid":
+            check(cid("T3b", h, arm), f"{tag}: the difference r_th(second) - r_th(first) is the removed mode, alpha* odd_1(t), to {P['bar_t3b']:g}", False, why)
+        check(cid("END", h, arm), f"{tag}: the second pair's readable stall extends at least {P['end_gain']:g} past the first's end", False, why)
+        return dict(end2=0.0, end1=end1, reach=0.0, t=loc2["t"], r=loc2["r"], tau=loc2["tau"], odd=loc2["odd"])
     t_a, d3 = common_diff(r1loc, s_c1, loc2, s_c2, t_c2 + 0.5, P["t3"])
     mx3 = float(np.abs(d3).max()) if len(d3) else float("nan")
     k3 = int(np.argmax(np.abs(d3))) if len(d3) else 0
     check(cid("T3", h, arm), f"{tag}: the second restart's r_th(t) equals the first's for t <= {P['t3']:g} to {P['bar_t3']:g} (the issue's test)",
-          len(d3) > 100 and np.isfinite(mx3) and mx3 <= P["bar_t3"], f"max |dr| = {fmt(mx3)} at t = {t_a[k3]:.2f} over {len(d3)} slices from t = {t_a[0]:.2f}; at t = 36: {d3[-1]:+.2e}")
-    end1 = r1.valid_end(ra["loc"]["t"], ra["loc"]["odd"], ra["loc"]["r"], P["odd_max"], t_c2 - 16.0)
+          len(d3) > 100 and np.isfinite(mx3) and mx3 <= P["bar_t3"], (f"max |dr| = {fmt(mx3)} at t = {t_a[k3]:.2f} over {len(d3)} slices from t = {t_a[0]:.2f}; at t = 36: {d3[-1]:+.2e}" if len(d3) else "no common slice"))
     t_b, d3b, odd_b = common_diff(ra["loc"], s_c1, loc2, s_c2, t_c2 + 0.5, min(end1, 44.0), with_odd=True)
     pred = tj["alpha_star"] * odd_b
     res3b = float(np.abs(d3b - pred).max()) if len(d3b) else float("nan")
     if arm == "grid":
         check(cid("T3b", h, arm), f"{tag}: the difference r_th(second) - r_th(first) is the removed mode, alpha* odd_1(t), to {P['bar_t3b']:g} from t_c + 0.5 to min(end of the first pair, 44)",
-              np.isfinite(res3b) and res3b <= P["bar_t3b"], f"max |d - alpha* odd_1| = {fmt(res3b)}; max |d| = {fmt(float(np.abs(d3b).max()))} at t up to {t_b[-1]:.2f}; alpha* = {tj['alpha_star']:+.4f}")
+              np.isfinite(res3b) and res3b <= P["bar_t3b"], f"max |d - alpha* odd_1| = {fmt(res3b)}; max |d| = {fmt(float(np.abs(d3b).max()) if len(d3b) else float('nan'))} at t up to {t_b[-1] if len(t_b) else float('nan'):.2f}; alpha* = {tj['alpha_star']:+.4f}")
     else:
-        print(f"    (reported) {tag}: r_th(second) - r_th(first) up to t = {t_b[-1]:.2f}: max |d| = {fmt(float(np.abs(d3b).max()))}; against alpha* odd_1: max |d - alpha* odd_1| = {fmt(res3b)} "
+        print(f"    (reported) {tag}: r_th(second) - r_th(first) up to t = {t_b[-1] if len(t_b) else float('nan'):.2f}: max |d| = {fmt(float(np.abs(d3b).max()) if len(d3b) else float('nan'))}; against alpha* odd_1: max |d - alpha* odd_1| = {fmt(res3b)} "
               f"(the re-solve changes the data by O(h^2), so the removed mode is not all of the difference; alpha* = {tj['alpha_star']:+.4f}, bracket x{tj['bracket_mult']:g})")
     t2, tau2, r2, odd2 = loc2["t"] + 0.0, loc2["tau"], loc2["r"], loc2["odd"]
     end2 = r1.valid_end(t2, odd2, r2, P["odd_max"], t_c2)
@@ -446,6 +486,10 @@ def analyze_arm(h, arm, D):
     end2_eff = min(end2, reach)
     check(cid("END", h, arm), f"{tag}: the second pair's readable stall (|odd| <= {P['odd_max']:g}), or the reach of the first restart's rays, extends at least {P['end_gain']:g} past the first's end",
           end2_eff >= end1 + P["end_gain"], f"ends at t = {end2:.2f} ({'limited by the reach of the rays, t = ' + format(reach, '.2f') if not np.isfinite(end2) else 'its own end'}) against {end1:.2f} (the first restart's)")
+    if not np.isfinite(end2):
+        kk = t2 >= reach - 3.0
+        sl, ic = np.polyfit(t2[kk], np.log(np.abs(odd2[kk])), 1)
+        print(f"    (reported) {tag}: |odd| = {fmt(abs(odd2[-1]))} at the reach t = {reach:.2f}; growth {sl:.3f} per unit t over the last 3; |odd| = {P['odd_max']:g} extrapolated at t = {(math.log(P['odd_max']) - ic) / sl:.2f}")
     # reported: the table of the issue's item 4
     sp = r1.speeds(t2, tau2 * (SQ2 if mut("tau_unit") else 1.0), r2, odd2, P["ts"])
     sp1 = r1.speeds(ra["loc"]["t"], ra["loc"]["tau"], ra["loc"]["r"], ra["loc"]["odd"], P["ts"][:2])
@@ -457,7 +501,7 @@ def analyze_arm(h, arm, D):
     print(f"    (reported) {tag}: end of the readable stall {end2:.2f} (first restart {end1:.2f}); alpha* = {tj['alpha_star']:+.5f}; floor lifetimes median {med:.1f}")
     for x, s_, g_ in zip(P["ts"], sp, gm):
         k = int(np.argmin(np.abs(t2 - x)))
-        print(f"    (reported) {tag}: t = {x:g}: r_th = {float(np.interp(x, t2, r2)):.7f}, dr_th/dtau = {s_:+.4e}, gamma_1 = {g_:.6f}, |odd| = {fmt(abs(odd2[k]))}")
+        print(f"    (reported) {tag}: t = {x:g}: r_th = {float(np.interp(x, t2, r2)):.7f}, dr_th/dtau = {s_:+.4e} (the mean may carry the mode: speed within 1.15 |odd| = {fmt(1.15 * abs(odd2[k]))}), gamma_1 = {g_:.6f}, |odd| = {fmt(abs(odd2[k]))}")
     print(f"    (reported) {tag}: first restart's dr_th/dtau at t = 36, 40: {sp1[0]:+.4e}, {sp1[1]:+.4e}; second restart's at 36: {sp[0]:+.4e}")
     g1d = []
     for rw in rows:
@@ -482,8 +526,8 @@ def analyze_cmd(raw, i284, hs=H_REC, baseline=None, emit=None):
             v = []
             for i_h, h in enumerate(hs):
                 z = out[h][arm]
-                v.append(float(np.interp(40.0, z["t"], z["r"])) * (1.0 + 2e-4 if (mut("hdiff_scale") and i_h == 0) else 1.0))
-            check(f"HDIFF2[{arm}]", f"{arm} arm: r_th(40) at h = {hs[0]:g} and {hs[1]:g} agree within {CRIT['bar_hdiff']:g}", abs(v[0] - v[1]) <= CRIT["bar_hdiff"],
+                v.append((float(np.interp(40.0, z["t"], z["r"])) if len(z["t"]) else float("nan")) * (1.0 + 2e-4 if (mut("hdiff_scale") and i_h == 0) else 1.0))
+            check(f"HDIFF2[{arm}]", f"{arm} arm: r_th(40) at h = {hs[0]:g} and {hs[1]:g} agree within {CRIT['bar_hdiff']:g}", bool(abs(v[0] - v[1]) <= CRIT["bar_hdiff"]),
                   f"{v[0]:.7f}, {v[1]:.7f}: difference {v[0] - v[1]:+.2e}")
             for x in CRIT["ts"][1:]:
                 a_, b_ = (float(np.interp(x, out[h][arm]["t"], out[h][arm]["r"])) if min(out[h][arm]["end2"], out[h][arm]["reach"]) > x else float("nan") for h in hs)
