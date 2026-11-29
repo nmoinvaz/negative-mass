@@ -41,7 +41,7 @@ a₂ = R″ + R′/ρ, m = 2AB′ + A′B, E′ = Σ f_k(x) · (monomial in R, P
 | P² | A⁶ | R³ | f₁₁ = −2A(4A³A″B″ − 5A²A′²B″ − 4A²A′A″B′ + 4A²A″²B − 22AA′³B′ − 11AA′²A″B − 6A′⁴B) |
 | P | A²(m² + A′²) | R⁴ | f₁₂ = −2A²(AA″ + A′²)(2AA″ − 7A′²) |
 
-(f₈, f₉, f₁₀ are in the script as `FCOEF`.) Only the two leading coefficients matter below: S² has −A⁴ and P² has A⁶,
+f₈, f₉, f₁₀ (re-derived in #460, [`sum_products_c_review.md`](sum_products_c_review.md)): f₈ = −2(BB″ + B′²)(2A²BB″ − 2A²B′² − 4AA′BB′ − A′²B² + A′²) at 1; f₉ = −2(4A³BB″² − 8A²A′BB′B″ − 12A²A′B′³ + 4A²A″B²B″ − 7AA′²B²B″ − 14AA′²BB′² + AA′²B″ − 4AA′A″B²B′ − 2A′³B²B′ + 2A′³B′ − A′²A″B³ + A′²A″B) at R; f₁₀ = −2(2A⁴B″² − 4A³A′B′B″ + 8A³A″BB″ − 11A²A′²BB″ − 25A²A′²B′² − 8A²A′A″BB′ + 2A²A″²B² − 16AA′³BB′ − 7AA′²A″B² + AA′²A″ − A′⁴B² + A′⁴) at R². Only the two leading coefficients matter below: S² has −A⁴ and P² has A⁶,
 constants in R, P, S; R⁴ has f₁₂, a function of A alone. Compact form (**proved** by expansion, **checked
 symbolically**): with y = 3AA′R + m, Θ = u_x² + u u_xx,
 
@@ -84,7 +84,8 @@ E′_x(R, P, σ(R, P)) = 0 is a polynomial identity in the independent R, P. In 
 f₃R)S (`case_i`: no other S-monomials) and the S-free part H has support in {P², P, RP, R²P, 1, R, R², R³, R⁴}. Give R
 weight a and P weight b. If d is the weighted degree of σ then the top form of −A⁴σ² is −A⁴σ_top² ≠ 0 of degree 2d,
 and the other terms have degree ≤ max(d + a, 2b, 2a + b, 4a). So d ≤ max(a, b, a + b/2, 2a). At (a, b) = (1, 2): d ≤
-2, and σ ∈ span{1, R, R², P} (**proved**).
+2, and σ ∈ span{1, R, R², P} (**proved**). The P² coefficient of E′(R, P, σ) is A⁶ − A⁴s₃². σ is one polynomial for all x, so A² = s₃²
+is constant and A′ ≡ 0: no solution. The unit ideal below is a cross-check (#460).
 
 The 9 coefficient equations of R^iP^j in E′(R, P, s₀ + s₁R + s₂R² + s₃P) are polynomials in (A, A′, A″, B, B′, B″, s₀,
 …, s₃). With t A A′ − 1 they generate the unit ideal over ℚ: Singular `std` (0.1 s) and sympy `groebner` (about 40 s) agree
@@ -97,7 +98,7 @@ monomial R P to σ is also the unit ideal (a margin, not needed).
 R ∈ K = ℂ(ρ, R), a finite extension of ℂ(ρ) with the derivation d/dρ; R, P, S ∈ K and E′_x(R, P, S) = 0 in K for every
 x (an algebraic function that vanishes on an interval is zero). K is the function field of a smooth projective curve
 X; R is not constant on X, so R has a pole at some place 𝔓. Expand R in Puiseux series at 𝔓; the leading exponent of
-each of the 12 monomials is the sum of those of its factors, and P, S have nonzero leading coefficients (`case_ii_p`).
+each of the 12 monomials is the sum of those of its factors, and P, S have nonzero leading coefficients (`case_ii_p`); only ord S ≥ γ − 2 (resp. deg S ≤ γ − 2) is used (#460).
 
 **No pole at a finite ρ.** At a pole above ρ₀ ∈ ℂ (ρ₀ = 0 allowed), R = cΔ^γ(1 + …), Δ = ρ − ρ₀, γ = −m/e < 0. P = R′²
 has leading term c²γ²Δ^(2γ−2), S has cγ(γ − 1)Δ^(γ−2) (cγ² at ρ₀ = 0), both ≠ 0. The exponents of the 12 monomials are

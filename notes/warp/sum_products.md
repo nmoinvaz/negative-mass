@@ -23,7 +23,7 @@ decided:
 | W_xW_ρ ≠ 0 and the x-side is X₁ = e^{k₁x}, X₂ = e^{k₂x}, k₁ ≠ k₂ real (one may be 0) | no solution, every v | **proved** (§5b: top frequency, then eight unit ideals); identities and unit ideals **checked symbolically** |
 | W_xW_ρ ≠ 0 and the x-side has constant ODE coefficients with complex roots (e^{ax}cos bx, e^{ax}sin bx), or a double root k ≠ 0 (e^{kx}, xe^{kx}) | no solution, every v | **proved** ([`sum_products_cc.md`](sum_products_cc.md), #181; top class, then the classes (i, 0) as unit ideals) |
 | the double root k = 0, X = (1, x) | R₂ constant: the additive family (excluded form), closure fails (#162) | **proved** (#181) |
-| (c) α ≠ 0, δ ≡ 0 (R₂ = 1) | no solution, every v and every B (D = 0 forces A′ ≡ 0 or R′ ≡ 0) | **proved** ([`sum_products_c.md`](sum_products_c.md), #182; the hand steps await an independent read, #460) |
+| (c) α ≠ 0, δ ≡ 0 (R₂ = 1) | no solution, every v and every B (D = 0 forces A′ ≡ 0 or R′ ≡ 0) | **proved** ([`sum_products_c.md`](sum_products_c.md), #182; the hand steps re-derived independently in #460) |
 | W_xW_ρ ≠ 0 otherwise: (b) α ≡ 0, δ ≠ 0; (d) both ≠ 0 | **not decided** | — |
 | planted additive family u = c x + g(ρ), c ≥ 3/10 | found through the same E; perturbed X rejected by the rank bound, perturbed R by an exact test | **checked symbolically**, **numerical evidence** at 130 digits (§4) |
 
