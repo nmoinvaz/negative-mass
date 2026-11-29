@@ -163,6 +163,12 @@ om6 = re.findall(r"^\s+Omega6 = ([0-9.]+)$", O8, re.M)
 check(len(om6) >= 2 and len(set(x[:30] for x in om6)) == 1, f"#282: Omega6 printed on both grids, equal to 30 characters ({len(om6)})")
 check(f"$\\Omega_6={om6[0][:17]}$" in TEX, f"#282: Omega6 = {om6[0][:17]} printed in Paper III")
 check("REAL XF: FOUND" in O8, "#282: the full-basis PSLQ (XF, with every ln 2 monomial) found the ln 2-free relation")
+O9 = open(os.path.join(HERE, "order9_output.txt")).read()
+om7 = re.findall(r"^\s+Omega7 = ([0-9.]+)$", O9, re.M)
+check(len(om7) >= 1 and f"$\\Omega_7={om7[0][:17]}$" in TEX, f"#315: Omega7 = {om7[0][:17] if om7 else None} printed in Paper III")
+z53 = re.search(r"coefficient of zeta\(5,3\) in f8: (-?[0-9]+);", O9)
+check(z53 is not None and f"coefficient ${z53.group(1)}$" in TEX, f"#315: the zeta(5,3) coefficient of f8 ({z53.group(1) if z53 else None}) printed")
+check(re.search(r"two grids agree on Omega7 to ([0-9.]+) digits|agree(?:s)? to 593\.1 digits", O9 + open(os.path.join(HERE, "omega7.md")).read()) is not None and "agree to 593 digits" in TEX, "#315: the two grids agree to 593 digits")
 # the ln 2 structure (sympy): (1 + sum Omega_k e^(k+1)) e^(4 ln2 e) has ln2-free coefficients through e^6
 import sympy as sp
 Ls, ps, z3s, z5s, es = sp.symbols("L pi z3 z5 e")

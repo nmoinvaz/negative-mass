@@ -251,14 +251,17 @@ with $c_3=\Omega_3/8$, $c_4=\Omega_4/16$ and $c_5=\Omega_5/32$. Numerically the 
 $5.211680189$, $18.59234668$, $-81.60501345$, $-799.6562413$ and $1276.889230$. All the $\ln2$ of the seven terms comes from
 one factor: $W^2a^2=s\,2^{-4/s}F(1/s)$ with $F(\varepsilon)=1+\tfrac23\pi^2\varepsilon^2+80\zeta(3)\varepsilon^3+(\tfrac{22}{45}\pi^4-384\zeta(3))\varepsilon^4+\dots$ free of
 $\ln2$ through $\varepsilon^6$ (checked symbolically for these terms). At $\varepsilon^7$ it is free of $\ln2$ too, identified by an
-integer-relation search at 390 digits in a basis that includes every product of $\ln2$ with the constants of weight up to 7;
-that coefficient is not derived. Table~\ref{tab:W} and
+integer-relation search at 390 digits in a basis that includes every product of $\ln2$ with the constants of weight up to 7,
+and derived by a reduction of the order-8 matching integral by hand. At $\varepsilon^8$ the same holds, and the double zeta
+value $\zeta(5,3)$ enters, with coefficient $-413696$. Table~\ref{tab:W} and
 Fig.~\ref{fig:main}(a) compare the expansion with the numerical eigenvalues. The difference from the first three terms,
 times $s^2$, tends to $\Omega_2+\Omega_3/s$, and the difference from all five, times $s^4$, tends to
 $\Omega_4$; a fit in $1/s$ to the quad-double eigenvalues gives $\Omega_4$ to all of its 14 digits. The difference from all
 seven, times $s^6$, gives $\Omega_6\approx4\times10^6$, an estimate. The order-8 matching integral, solved on two grids
-that agree to 430 digits, gives $\Omega_6=3672259.162594390$; its closed form in weights 7 to 3 is identified, not derived
-(\texttt{notes/wormhole\_largeD/omega6.md}). The series is asymptotic: the ratios
+that agree to 430 digits, gives $\Omega_6=3672259.162594390$; its closed form in weights 7 to 3, identified by an integer-relation search, is also
+derived by reducing that integral by hand (\texttt{notes/wormhole\_largeD/omega6.md}, \texttt{omega6\_reduction.md}). The
+order-9 integral, on two grids that agree to 593 digits, gives $\Omega_7=25545344.60539842$, whose closed form is derived
+the same way (\texttt{omega7.md}, \texttt{omega7\_g9.md}). The series is asymptotic: the ratios
 $|\Omega_{k+1}/\Omega_k|$ are 3.8, 7.1, 8.8 and 19.6 for $k=0$ to $3$. At $D\le8$ the five terms are no better than three,
 and at $D=4$ neither is useful; at $D=50$ the five terms are within $1.7\times10^{-6}$ (relative) and at $D=1000$ within
 $4.1\times10^{-13}$.
@@ -425,7 +428,11 @@ compared with each other and with the published table of Ref.~\cite{TS2013}, whi
 \item \emph{Expansion.} Each closed form was checked symbolically (SymPy) or by quadrature in mpmath at 30 or more
 digits, and the reductions of $G_3$, $G_4$ and $G_5$ were repeated independently. $\Omega_1$ to $\Omega_4$ were
 also computed without the reductions on two grids, and $\Omega_4$ a third time by an independent Taylor hierarchy; the expansion was compared with quad-double eigenvalues up to
-$D=10^4$.
+$D=10^4$. $\Omega_6$ and $\Omega_7$ were computed on two grids and reduced by hand to master integrals, which were derived by
+Euler sums and relations among multiple zeta values; the reductions equal the numerical values term by term. In the
+reduction of the order-9 integral one check, of the integral against the sum of its boundary terms, falls short of its
+declared precision, and the cause is not known. The table of master integrals of weight 8 has not yet been reviewed
+independently.
 \item \emph{Threshold evolutions.} The bisections and lifetime fits ran on one double-null code and were repeated for the
 mirrored pulse by a second code that shares only the field equations. A planted series with a known slope, and one whose
 time unit is off by $\sqrt2$, test the fit.
