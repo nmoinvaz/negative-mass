@@ -332,7 +332,8 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     *Update from #395* (`wormhole_evolution/settled_mass_prompt_edge.md`; *numerical evidence*): the ET edge leaves p*ₕ in the
     same grid interval of B as the stall ends at each h (0.0025 to 0.005 in B). It is at p*ₕ at B = 0.155 (both h) and 0.16
     (h = 0.01), and 0.076 % to 0.95 % below it at the other B up to 0.2. p*ₕ is a flip of the trapped test and the edge a label
-    boundary of one reader, so the coincidence is a bracket, not a mechanism.
+    boundary of one reader, so the coincidence is a bracket, not a mechanism. *Update from #410*: on #286's 0.001 grid the edge
+    leaves p*ₕ between B = 0.156 and 0.157 (h = 0.005) and 0.160 and 0.161 (h = 0.01), the stall end's intervals at each h.
     *Update from #394* (`wormhole_evolution/settled_mass_prompt_x60.md`; *numerical evidence*): on X = 60 at h = 0.01 the edge does
     not move beyond the 1e-10 bracket. The log law of the second stretch's start extrapolates to 0.4 to 0.9 in x⁺ down to a
     distance of 1e-13 and fails below 1e-15 (starts stay at 26 to 34), where the ET and RC labels interleave.

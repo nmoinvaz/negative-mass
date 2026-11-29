@@ -66,7 +66,9 @@ coordinator's. Status words as in AGENTS.md: every number is **numerical evidenc
   bisection's width (2e-9) of p*ₕ where the gains at the edge read the stall (B = 0.155 at both h, 0.16 at h = 0.01) and 7.6e-4
   to 9.5e-3 below it where they read prompt (B = 0.16 at h = 0.005, B ≥ 0.1625). By the declared rule it first exceeds its
   h-difference at B = 0.1625; per h it leaves p*ₕ between 0.16 and 0.1625 (h = 0.01) and between 0.155 and 0.16 (h = 0.005),
-  the grid intervals of #286's stall end.
+  the grid intervals of #286's stall end. *Update from #410* (`settled_mass_prompt_edge_grid.md`): on #286's 0.001 grid it leaves p*ₕ
+  between B = 0.156 and 0.157 (h = 0.005) and between 0.160 and 0.161 (h = 0.01), the same intervals as the stall's end, and the gains
+  agree with the edge in every cell.
   *Update from #394* (`settled_mass_prompt_x60.md`; *numerical evidence*): the ET edge of G at B = 0.175 and 0.2 is unchanged by
   doubling the square (X = 60, h = 0.01) to 1e-10 in A, and no ET point shows a trapped stretch after x⁺ = 30.
 

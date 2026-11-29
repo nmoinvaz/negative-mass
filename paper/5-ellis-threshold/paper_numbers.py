@@ -101,6 +101,7 @@ SRC = {
     "edge395": read(EV, "settled_mass_prompt_edge_output.txt"),
     "b6static": read(EV, "drift_b6_static_output.txt"),
     "rchain2": read(EV, "settled_mass_restart_chain2_output.txt"),
+    "egrid": read(EV, "settled_mass_prompt_edge_grid_output.txt"),
     "spectrum": read(EV, "ellis_spectrum_output.txt"),
     "route": read(EV, "settled_mass_route_output.txt"),
     "d56": read(EV, "settled_mass_d56_output.txt"),
@@ -688,6 +689,11 @@ mr = [float(x) for x in re.findall(r"^\s+0\.005\s+grid\s+\d+\s+([0-9.]+)\s+[0-9.
 check(m38 is not None and dec387 is not None and len(mr) == 9, f"#387's M(38), dM per decade and nine M / r_th rows ({len(mr)})")
 printed(f"settles at\n${float(m38[1]):.4f}a$, still rising by ${sci(float(dec387[1]), 1)}$ per decade of $\\delta$", "#387's M at t_dep = 38 and its rise per decade")
 printed(f"stays between ${min(mr):.4f}$ and\n${max(mr):.4f}$ (\\#387)", "#387's M / r_th range, t_dep = 22 .. 38")
+
+# #410: the detachment on #286's 0.001 grid (settled_mass_prompt_edge_grid_output.txt)
+dg = {h_: re.search(rf"\[pass\] DET h = {h_}: the edge leaves p\*_h between B = ([0-9.]+) and ([0-9.]+); #286's stall ends between ([0-9.]+) and ([0-9.]+)", SRC["egrid"]) for h_ in ("0.005", "0.01")}
+check(all(dg.values()) and "[pass] CLS h = 0.005" in SRC["egrid"] and "[pass] CLS h = 0.01" in SRC["egrid"], "#410: DET and CLS pass at both h")
+printed(f"between $B={float(dg['0.005'][1]):.3f}$ and ${float(dg['0.005'][2]):.3f}$ at the finer $h$ and between ${float(dg['0.01'][1]):.3f}$\nand ${float(dg['0.01'][2]):.3f}$ at the coarser", "#410's detachment intervals")
 
 # #400: the chain from the second restart's corner (settled_mass_restart_chain2_output.txt, h = 0.005)
 r54 = re.search(r"^\s+0\.005\s+54\s+([0-9.]+)\s+([0-9.]+)\s+([0-9.]+)\s+([0-9.]+)\s+[0-9.e-]+", SRC["rchain2"].split("== Corner-2 members at the gating t_dep", 1)[1], re.M)
