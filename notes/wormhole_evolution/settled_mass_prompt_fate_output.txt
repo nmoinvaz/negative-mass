@@ -1,0 +1,677 @@
+# settled_mass_prompt_fate.py 1285f45, raw /Users/nathan/Source/negative-mass-raw/I382-mac (I382-mac), numpy from ~/Source/negative-mass/.venv
+# commands, from the repository root:
+#   NUMBA_NUM_THREADS=1 /Users/nathan/Source/negative-mass/.venv/bin/python notes/wormhole_evolution/settled_mass_prompt_fate.py analyze --raw=$R ; /Users/nathan/Source/negative-mass/.venv/bin/python notes/wormhole_evolution/settled_mass_prompt_fate.py verdict --raw=$R ; ... gaps --raw=$R ; ... edgescale --raw=$R
+
+## analyze
+settled_mass_prompt_fate.py analyze /Users/nathan/Source/negative-mass-raw/I382-mac: numpy 2.5.4, mutation None
+[pass] P1: planted Schwarzschild (r_h = 4, exact, x+ to 30) at h = 0.01: lasting trapped region  (class LT, X_end 29.990000000000002, stretches [(2.0100000000000002, 29.990000000000002)])
+[pass] P2: planted Schwarzschild h = 0.01: r_-, r and x- on the crossings against the exact horizon (bars 0.002, 0.002, 0.25 h)  (max rel r_- 7.21e-04, rel r 1.09e-04, |x- - xh|/h 0.010)
+[pass] P3: planted Roberts (exact, r_- = const > 0 on r_+ = 0) at h = 0.01: expanding throat  (class ET, reason )
+[pass] P3b: planted Roberts h = 0.01: r_- on the crossings = sqrt(4a^2 - 1)/(2 sqrt a) = 0.308957 (bar 0.01)  (max rel 6.56e-03)
+[pass] P1: planted Schwarzschild (r_h = 4, exact, x+ to 30) at h = 0.005: lasting trapped region  (class LT, X_end 29.995, stretches [(2.005, 29.995)])
+[pass] P2: planted Schwarzschild h = 0.005: r_-, r and x- on the crossings against the exact horizon (bars 0.002, 0.002, 0.25 h)  (max rel r_- 1.77e-04, rel r 2.23e-05, |x- - xh|/h 0.004)
+[pass] P3: planted Roberts (exact, r_- = const > 0 on r_+ = 0) at h = 0.005: expanding throat  (class ET, reason )
+[pass] P3b: planted Roberts h = 0.005: r_- on the crossings = sqrt(4a^2 - 1)/(2 sqrt a) = 0.308957 (bar 0.003)  (max rel 1.65e-03)
+[pass] P3c: planted Roberts: the error ratio h = 0.01 to 0.005 is that of second order (bar 3 to 5)  (ratio 3.97)
+[pass] P4: planted Schwarzschild r_h = 1 at h = 0.01: the crossings end before x+ = 30 with a dead node within 3 cells (the information end)  (class U, X_end 22.29, end dead, cells to the first dead node 3)
+[pass] P4d: planted Schwarzschild r_h = 1 at h = 0.01 is read LTd (U, dead end, one trapped stretch to the last crossing)  (class U, label LTd, end dead, stretches [(2.0100000000000002, 22.29)], X_end 22.29)
+[pass] PF1: planted family 'up' (data switch at 1.2345678901): the scan's first LT is at 1.3 after 1.2, and the bisection brackets the switch to 1e-10  (first 1.3 (LT), lo 1.234567890036851, hi 1.2345678901299835, width 9.313239068831081e-11, switch 1.2345678901)
+[pass] PF2: planted family 'dn' (data switch at 0.6543210987): the scan's first LT is at 0.6 after 0.7, and the bisection brackets the switch to 1e-10  (first 0.6 (LT), lo 0.6543210987001656, hi 0.6543210986070334, width 9.313227966600834e-11, switch 0.6543210987)
+[pass] PF3: planted family, Roberts everywhere: the scan finds no LT or LTd on the grid and reads ET at all 15 points  (first None, labels ['ET'])
+[pass] PF4: planted family 'dn_d' (data switch at 0.7654321098): the scan's first LTd is at 0.7 after 0.8, and the bisection brackets the switch to 1e-10  (first 0.7 (LTd), lo 0.7654321098700165, hi 0.7654321097768843, width 9.313227966600834e-11, switch 0.7654321098)
+[pass] PF5: planted family 'dn': the scan verdict (the HA2 comparison code) is the same at h = 0.02 and 0.01  (h 0.02: LT 0.6, LT/LTd 0.6; h 0.01: LT 0.6, LT/LTd 0.6)
+[pass] G1: synthetic hole of width 0.4 in a trapped run: the default reader reads 1 stretch(es), the unmerged reader two runs with that gap  (merged 1, unmerged 2, gaps [0.40000000000000036])
+[pass] G1: synthetic hole of width 0.6 in a trapped run: the default reader reads 2 stretch(es), the unmerged reader two runs with that gap  (merged 2, unmerged 2, gaps [0.5999999999999996])
+[pass] ES1: planted law start = 3 + (-1) ln(dist) over 17 points from 1e-9 to 1e-5: the fit returns the slope and intercept  (slope -1.000000000, intercept 3.0000000, rms 7.67e-15)
+[pass] ES2: planted law start = 7 + (-0.5) ln(dist) over 17 points from 1e-9 to 1e-5: the fit returns the slope and intercept  (slope -0.500000000, intercept 7.0000000, rms 8.62e-16)
+[pass] R1: B 0.175 h 0.01 side m: the delta = 1e-8 record equals #381's crossings and throat tables bit for bit, and A equals #381's  (tables equal True, A equal True)
+[pass] R1: B 0.175 h 0.01 side p: the delta = 1e-8 record equals #381's crossings and throat tables bit for bit, and A equals #381's  (tables equal True, A equal True)
+[pass] R1: B 0.175 h 0.005 side m: the delta = 1e-8 record equals #381's crossings and throat tables bit for bit, and A equals #381's  (tables equal True, A equal True)
+[pass] R1: B 0.175 h 0.005 side p: the delta = 1e-8 record equals #381's crossings and throat tables bit for bit, and A equals #381's  (tables equal True, A equal True)
+[pass] R1: B 0.2 h 0.01 side m: the delta = 1e-8 record equals #381's crossings and throat tables bit for bit, and A equals #381's  (tables equal True, A equal True)
+[pass] R1: B 0.2 h 0.01 side p: the delta = 1e-8 record equals #381's crossings and throat tables bit for bit, and A equals #381's  (tables equal True, A equal True)
+[pass] R1: B 0.2 h 0.005 side m: the delta = 1e-8 record equals #381's crossings and throat tables bit for bit, and A equals #381's  (tables equal True, A equal True)
+[pass] R1: B 0.2 h 0.005 side p: the delta = 1e-8 record equals #381's crossings and throat tables bit for bit, and A equals #381's  (tables equal True, A equal True)
+[pass] E1: B 0.175 h 0.01 side m: the first event is collapse  (events {'collapse': [355, 392]})
+[pass] E1: B 0.175 h 0.01 side p: the first event is expand  (events {'expand': [888, 888]})
+[pass] E1: B 0.175 h 0.005 side m: the first event is collapse  (events {'collapse': [720, 798]})
+[pass] E1: B 0.175 h 0.005 side p: the first event is expand  (events {'expand': [1766, 1766]})
+[pass] E1: B 0.2 h 0.01 side m: the first event is collapse  (events {'collapse': [347, 393]})
+[pass] E1: B 0.2 h 0.01 side p: the first event is expand  (events {'expand': [859, 859]})
+[pass] E1: B 0.2 h 0.005 side m: the first event is collapse  (events {'collapse': [698, 792]})
+[pass] E1: B 0.2 h 0.005 side p: the first event is expand  (events {'expand': [1716, 1716]})
+[pass] E1: B 0.15 h 0.01 side m: the first event is collapse  (events {'collapse': [1048, 1343]})
+[pass] E1: B 0.15 h 0.01 side p: the first event is expand  (events {'expand': [1683, 1683]})
+[pass] E1: B 0.15 h 0.005 side m: the first event is collapse  (events {'collapse': [2097, 2687]})
+[pass] E1: B 0.15 h 0.005 side p: the first event is expand  (events {'expand': [3366, 3366]})
+[pass] E1: B 0.155 h 0.01 side m: the first event is collapse  (events {'collapse': [1049, 1367]})
+[pass] E1: B 0.155 h 0.01 side p: the first event is expand  (events {'expand': [1714, 1714]})
+[pass] E1: B 0.155 h 0.005 side m: the first event is collapse  (events {'collapse': [2096, 2731]})
+[pass] E1: B 0.155 h 0.005 side p: the first event is expand  (events {'expand': [3428, 3428]})
+[pass] S3a: B 0.15 h 0.01 side m: A and the first event's cell equal #266's stored point (A 0.0355977007489292, cell (j, i) = (1048, 1343))  (A 0.0355977007489292, cell [1048, 1343])
+[pass] S3a: B 0.15 h 0.01 side p: A and the first event's cell equal #266's stored up (A 0.0355977207489292, cell (j, i) = (1683, 1683))  (A 0.0355977207489292, cell [1683, 1683])
+[FAIL] S3: B 0.15 h 0.01: the classes at p*_h -/+ 1e-8 are LT (collapse side) and ET (expansion side), as #266's sides  (RC (RC) and ET)
+[FAIL] (supplementary) S3d: B 0.15 h 0.01: the collapse side is LT or LTd and the expansion side ET (LTd read as the trapped region to the singularity)  (RC and ET)
+[pass] S3a: B 0.15 h 0.005 side m: A and the first event's cell equal #266's stored point (A 0.035582006453166164, cell (j, i) = (2097, 2687))  (A 0.035582006453166164, cell [2097, 2687])
+[pass] S3a: B 0.15 h 0.005 side p: A and the first event's cell equal #266's stored up (A 0.03558202645316617, cell (j, i) = (3366, 3366))  (A 0.03558202645316617, cell [3366, 3366])
+[FAIL] S3: B 0.15 h 0.005: the classes at p*_h -/+ 1e-8 are LT (collapse side) and ET (expansion side), as #266's sides  (RC (RC) and ET)
+[FAIL] (supplementary) S3d: B 0.15 h 0.005: the collapse side is LT or LTd and the expansion side ET (LTd read as the trapped region to the singularity)  (RC and ET)
+[pass] S3a: B 0.155 h 0.01 side m: A and the first event's cell equal #266's stored point (A 0.03827085441874999, cell (j, i) = (1049, 1367))  (A 0.03827085441874999, cell [1049, 1367])
+[pass] S3a: B 0.155 h 0.01 side p: A and the first event's cell equal #266's stored up (A 0.038270874418749996, cell (j, i) = (1714, 1714))  (A 0.038270874418749996, cell [1714, 1714])
+[FAIL] S3: B 0.155 h 0.01: the classes at p*_h -/+ 1e-8 are LT (collapse side) and ET (expansion side), as #266's sides  (RC (RC) and ET)
+[FAIL] (supplementary) S3d: B 0.155 h 0.01: the collapse side is LT or LTd and the expansion side ET (LTd read as the trapped region to the singularity)  (RC and ET)
+[pass] S3a: B 0.155 h 0.005 side m: A and the first event's cell equal #266's stored point (A 0.03825536577042552, cell (j, i) = (2096, 2731))  (A 0.03825536577042552, cell [2096, 2731])
+[pass] S3a: B 0.155 h 0.005 side p: A and the first event's cell equal #266's stored up (A 0.038255385770425525, cell (j, i) = (3428, 3428))  (A 0.038255385770425525, cell [3428, 3428])
+[FAIL] S3: B 0.155 h 0.005: the classes at p*_h -/+ 1e-8 are LT (collapse side) and ET (expansion side), as #266's sides  (RC (RC) and ET)
+[FAIL] (supplementary) S3d: B 0.155 h 0.005: the collapse side is LT or LTd and the expansion side ET (LTd read as the trapped region to the singularity)  (RC and ET)
+[pass] HA1: B 0.175 d0.0001_m: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA1: B 0.175 d0.0001_p: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA1: B 0.175 d0.01_m: the label at h = 0.01 and 0.005  (LTd and LTd)
+[pass] HA1: B 0.175 d0.01_p: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA1: B 0.175 d1e-06_m: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA1: B 0.175 d1e-06_p: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA1: B 0.175 ref_m: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA1: B 0.175 ref_p: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA1: B 0.2 d0.0001_m: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA1: B 0.2 d0.0001_p: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA1: B 0.2 d0.01_m: the label at h = 0.01 and 0.005  (LTd and LTd)
+[pass] HA1: B 0.2 d0.01_p: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA1: B 0.2 d1e-06_m: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA1: B 0.2 d1e-06_p: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA1: B 0.2 ref_m: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA1: B 0.2 ref_p: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA1: B 0.15 ref_m: the label at h = 0.01 and 0.005  (RC and RC)
+[pass] HA1: B 0.15 ref_p: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA1: B 0.155 ref_m: the label at h = 0.01 and 0.005  (RC and RC)
+[pass] HA1: B 0.155 ref_p: the label at h = 0.01 and 0.005  (ET and ET)
+[pass] HA2: B 0.175 scan dn: the first LT and the first LT or LTd are the same at h = 0.01 and 0.005  (h 0.01: LT None, LT/LTd 0.99; h 0.005: LT None, LT/LTd 0.99)
+[pass] HA2: B 0.175 scan up: the first LT and the first LT or LTd are the same at h = 0.01 and 0.005  (h 0.01: LT None, LT/LTd None; h 0.005: LT None, LT/LTd None)
+[pass] HA2: B 0.2 scan dn: the first LT and the first LT or LTd are the same at h = 0.01 and 0.005  (h 0.01: LT None, LT/LTd 0.99; h 0.005: LT None, LT/LTd 0.99)
+[pass] HA2: B 0.2 scan up: the first LT and the first LT or LTd are the same at h = 0.01 and 0.005  (h 0.01: LT None, LT/LTd None; h 0.005: LT None, LT/LTd None)
+[pass] EB1: B 0.175 h 0.01: the ET-edge bracket is at most 1e-10 wide, ET on the inner end and not ET on the outer end  ([0.05013786819286438, 0.05013786813279019] width 6.007e-11, ends ET | RC, 17 new runs)
+[pass] EB1: B 0.175 h 0.005: the ET-edge bracket is at most 1e-10 wide, ET on the inner end and not ET on the outer end  ([0.05012333008249219, 0.05012333002241973] width 6.007e-11, ends ET | RC, 16 new runs)
+[pass] EB1: B 0.2 h 0.01: the ET-edge bracket is at most 1e-10 wide, ET on the inner end and not ET on the outer end  ([0.06763193316262996, 0.06763193308124113] width 8.139e-11, ends ET | RC, 17 new runs)
+[pass] EB1: B 0.2 h 0.005: the ET-edge bracket is at most 1e-10 wide, ET on the inner end and not ET on the outer end  ([0.067618844012869, 0.06761884393148655] width 8.138e-11, ends ET | RC, 18 new runs)
+[pass] (supplementary) GAP1: B 0.175 h 0.01: the first gap between trapped runs is above the merge gap 0.5 at the RC end and at most it at the LTd end of the declared bracket  (in: 2 runs, gap 0.5099999999999998; out: 2 runs, gap 0.5)
+[pass] (supplementary) GAP1: B 0.175 h 0.005: the first gap between trapped runs is above the merge gap 0.5 at the RC end and at most it at the LTd end of the declared bracket  (in: 2 runs, gap 0.5049999999999999; out: 2 runs, gap 0.5)
+[pass] (supplementary) GAP1: B 0.2 h 0.01: the first gap between trapped runs is above the merge gap 0.5 at the RC end and at most it at the LTd end of the declared bracket  (in: 2 runs, gap 0.5100000000000007; out: 2 runs, gap 0.5)
+[pass] (supplementary) GAP1: B 0.2 h 0.005: the first gap between trapped runs is above the merge gap 0.5 at the RC end and at most it at the LTd end of the declared bracket  (in: 2 runs, gap 0.5050000000000008; out: 2 runs, gap 0.5)
+
+92 checks, failed ['S3']; mutation None
+exit 1
+
+## verdict
+fates by A (label per row; class in brackets when it differs):
+B 0.175 h 0.01 p*_h 0.05039488405309386: 77 points
+   dn_0           A 0                      ratio 0.000000  LTd  [U]   stretches 2.20-6.10                X_end 6.1 (dead) rm_end -14.419 throat r_end 0.13 dead 7019783 events ['collapse']
+   dn_0.1         A 0.00503948840530939    ratio 0.100000  LTd  [U]   stretches 2.27-6.26                X_end 6.26 (dead) rm_end -19.0073 throat r_end 0.116 dead 6985240 events ['collapse']
+   dn_0.3         A 0.0151184652159282     ratio 0.300000  LTd  [U]   stretches 2.44-6.64                X_end 6.64 (dead) rm_end -30.0573 throat r_end 0.107 dead 6902902 events ['collapse']
+   dn_0.5         A 0.0251974420265469     ratio 0.500000  LTd  [U]   stretches 2.64-6.49                X_end 6.49 (dead) rm_end -13.641 throat r_end 0.121 dead 6788204 events ['collapse']
+   dn_0.6         A 0.0302369304318563     ratio 0.600000  LTd  [U]   stretches 3.24-6.81                X_end 6.81 (dead) rm_end -19.9404 throat r_end 0.082 dead 6712690 events ['collapse']
+   dn_0.7         A 0.0352764188371657     ratio 0.700000  LTd  [U]   stretches 3.33-7.08                X_end 7.08 (dead) rm_end -23.2824 throat r_end 0.118 dead 6614358 events ['collapse']
+   dn_0.8         A 0.0403159072424751     ratio 0.800000  LTd  [U]   stretches 3.41-7.38                X_end 7.38 (dead) rm_end -23.9381 throat r_end 0.114 dead 6473383 events ['collapse']
+   d0.01_m        A 0.0403948840530939     ratio 0.801567  LTd  [U]   stretches 3.41-7.11                X_end 7.11 (dead) rm_end -12.798 throat r_end 0.119 dead 6470868 events ['collapse']
+   dn_0.85        A 0.0428356514451298     ratio 0.850000  LTd  [U]   stretches 3.45-7.35                X_end 7.35 (dead) rm_end -13.7291 throat r_end 0.124 dead 6371939 events ['collapse']
+   dn_0.9         A 0.0453553956477845     ratio 0.900000  LTd  [U]   stretches 3.50-7.96                X_end 7.96 (dead) rm_end -26.391 throat r_end 0.079 dead 6230463 events ['collapse']
+   dn_0.93        A 0.0468672421693773     ratio 0.930000  LTd  [U]   stretches 3.53-8.33                X_end 8.33 (dead) rm_end -30.5048 throat r_end 0.093 dead 6100816 events ['collapse']
+   dn_0.95        A 0.0478751398504392     ratio 0.950000  LTd  [U]   stretches 3.56-8.30                X_end 8.3 (dead) rm_end -15.4406 throat r_end 0.085 dead 5975316 events ['collapse']
+   dn_0.97        A 0.048883037531501      ratio 0.970000  LTd  [U]   stretches 3.59-9.08                X_end 9.08 (dead) rm_end -29.9184 throat r_end 0.116 dead 5779866 events ['collapse']
+   dn_0.98        A 0.049386986372032      ratio 0.980000  LTd  [U]   stretches 3.61-9.10                X_end 9.1 (dead) rm_end -12.2719 throat r_end 0.055 dead 5609696 events ['collapse']
+   dn_0.99        A 0.0498909352125629     ratio 0.990000  LTd  [U]   stretches 3.63-10.43               X_end 10.43 (dead) rm_end -30.5179 throat r_end 0.083 dead 5249784 events ['collapse']
+   bis_dn_002     A 0.0500169199226956     ratio 0.992500  LTd  [U]   stretches 3.63-10.91               X_end 10.91 (dead) rm_end -23.3536 throat r_end 0.068 dead 5023228 events ['collapse']
+   bis_dn_003     A 0.050079912277762      ratio 0.993750  LTd  [U]   stretches 3.63-11.50               X_end 11.5 (dead) rm_end -21.6901 throat r_end 0.098 dead 4794441 events ['collapse']
+   bis_dn_004     A 0.0501114084552952     ratio 0.994375  LTd  [U]   stretches 3.63-11.95               X_end 11.95 (dead) rm_end -12.816 throat r_end 0.136 dead 4553538 events ['collapse']
+   bis_dn_005     A 0.0501271565440618     ratio 0.994687  LTd  [U]   stretches 3.64-12.76               X_end 12.76 (dead) rm_end -13.5701 throat r_end 0.134 dead 4282171 events ['collapse']
+   bis_dn_007     A 0.0501310935662534     ratio 0.994766  LTd  [U]   stretches 3.64-13.12               X_end 13.12 (dead) rm_end -12.2484 throat r_end 0.105 dead 4148186 events ['collapse']
+   bis_dn_008     A 0.0501330620773493     ratio 0.994805  LTd  [U]   stretches 3.64-13.77               X_end 13.77 (dead) rm_end -26.9497 throat r_end 0.059 dead 4048701 events ['collapse']
+   bis_dn_011     A 0.0501333081412362     ratio 0.994809  LTd  [U]   stretches 3.64-13.73               X_end 13.73 (dead) rm_end -22.4216 throat r_end 0.104 dead 4032460 events ['collapse']
+   bis_dn_013     A 0.050133369657208      ratio 0.994811  LTd  [U]   stretches 3.64-13.60               X_end 13.6 (dead) rm_end -16.2542 throat r_end 0.098 dead 4028506 events ['collapse']
+   bis_dn_015     A 0.0501333850362009     ratio 0.994811  LTd  [U]   stretches 3.64-13.70               X_end 13.7 (dead) rm_end -20.2176 throat r_end 0.135 dead 4028342 events ['collapse']
+   bis_dn_016     A 0.0501333927256974     ratio 0.994811  LTd  [U]   stretches 3.64-13.76               X_end 13.76 (dead) rm_end -23.1722 throat r_end 0.07 dead 4028227 events ['collapse']
+   bis_dn_017     A 0.0501333965704456     ratio 0.994811  LTd  [U]   stretches 3.64-13.79               X_end 13.79 (dead) rm_end -24.7165 throat r_end 0.083 dead 4028140 events ['collapse']
+   bis_dn_019     A 0.0501333975316327     ratio 0.994811  LTd  [U]   stretches 3.64-13.79               X_end 13.79 (dead) rm_end -24.3042 throat r_end 0.087 dead 4028104 events ['collapse']
+   bis_dn_020     A 0.0501333980122262     ratio 0.994811  LTd  [U]   stretches 3.64-13.80               X_end 13.8 (dead) rm_end -25.1559 throat r_end 0.088 dead 4028083 events ['collapse']
+   bis_dn_022     A 0.0501333981323746     ratio 0.994811  LTd  [U]   stretches 3.64-13.80               X_end 13.8 (dead) rm_end -25.099 throat r_end 0.088 dead 4028077 events ['collapse']
+   bis_dn_023     A 0.0501333981924488     ratio 0.994811  RC         stretches 3.64-7.19, 7.70-13.80    X_end 13.8 (dead) rm_end -25.071 throat r_end 0.089 dead 4028074 events ['collapse']
+   bis_dn_021     A 0.050133398252523      ratio 0.994811  RC         stretches 3.64-7.19, 7.70-13.80    X_end 13.8 (dead) rm_end -25.0433 throat r_end 0.089 dead 4028070 events ['collapse']
+   bis_dn_018     A 0.0501333984928198     ratio 0.994811  RC         stretches 3.64-7.19, 7.70-13.80    X_end 13.8 (dead) rm_end -24.9356 throat r_end 0.089 dead 4028054 events ['collapse']
+   bis_dn_014     A 0.0501334004151939     ratio 0.994811  RC         stretches 3.64-7.19, 7.70-13.82    X_end 13.82 (dead) rm_end -26.2655 throat r_end 0.095 dead 4026238 events ['collapse']
+   bis_dn_012     A 0.0501334311731797     ratio 0.994812  RC         stretches 3.64-7.18, 7.72-13.51    X_end 13.51 (dead) rm_end -12.7611 throat r_end 0.093 dead 4024519 events ['collapse']
+   bis_dn_010     A 0.0501335542051232     ratio 0.994814  RC         stretches 3.64-7.14, 7.79-13.79    X_end 13.79 (dead) rm_end -22.8871 throat r_end 0.092 dead 4016072 events ['collapse']
+   bis_dn_009     A 0.0501340463328972     ratio 0.994824  RC         stretches 3.64-7.03, 8.02-13.69    X_end 13.69 (dead) rm_end -14.3459 throat r_end 0.107 dead 3981536 events ['collapse']
+   bis_dn_006     A 0.0501350305884451     ratio 0.994844  RC         stretches 3.64-6.89, 8.46-14.07    X_end 14.07 (dead) rm_end -18.7506 throat r_end 0.128 dead 3896196 events ['collapse']
+   bise_dn_008    A 0.0501369990995409     ratio 0.994883  RC         stretches 3.64-6.72, 9.77-15.01    X_end 15.01 (dead) rm_end -14.3547 throat r_end 0.124 dead 3561894 events ['collapse']
+   bise_dn_010    A 0.0501374912273149     ratio 0.994892  RC         stretches 3.64-6.69, 10.59-15.76   X_end 15.76 (dead) rm_end -14.2602 throat r_end 0.139 dead 3332579 events ['collapse']
+   bise_dn_011    A 0.0501377372912019     ratio 0.994897  RC         stretches 3.64-6.68, 11.60-17.06   X_end 17.06 (dead) rm_end -29.063 throat r_end 0.095 dead 3051345 events ['collapse']
+   bise_dn_012    A 0.0501378603231453     ratio 0.994900  RC         stretches 3.64-6.67, 14.19-19.39   X_end 19.39 (dead) rm_end -16.246 throat r_end 0.134 dead 2342382 events ['collapse']
+   bise_dn_016    A 0.0501378680126418     ratio 0.994900  RC         stretches 3.64-6.67, 17.97-23.36   X_end 23.36 (dead) rm_end -17.9791 throat r_end 0.123 dead 1430250 events ['collapse']
+   bise_dn_022    A 0.0501378681327902     ratio 0.994900  RC         stretches 3.64-6.67, 20.45-25.89   X_end 25.89 (dead) rm_end -15.2384 throat r_end 0.14 dead 923939 events ['collapse']
+   bise_dn_023    A 0.0501378681928644     ratio 0.994900  ET         stretches 3.64-6.67                X_end 24.06 (top) rm_end 0.7065 throat r_end 6.264 dead 0 events ['collapse']
+   bise_dn_021    A 0.0501378682529386     ratio 0.994900  ET         stretches 3.64-6.67                X_end 23.33 (top) rm_end 0.7065 throat r_end 6.853 dead 0 events ['collapse']
+   bise_dn_020    A 0.0501378684932353     ratio 0.994900  ET         stretches 3.64-6.67                X_end 22.26 (top) rm_end 0.7065 throat r_end 7.723 dead 0 events ['collapse']
+   bise_dn_019    A 0.0501378689738289     ratio 0.994900  ET         stretches 3.64-6.67                X_end 21.46 (top) rm_end 0.7064 throat r_end 8.382 dead 0 events ['collapse']
+   bise_dn_018    A 0.0501378699350159     ratio 0.994900  ET         stretches 3.64-6.67                X_end 20.75 (top) rm_end 0.7064 throat r_end 8.965 dead 0 events ['collapse']
+   bise_dn_017    A 0.05013787185739       ratio 0.994900  ET         stretches 3.64-6.67                X_end 20.09 (top) rm_end 0.7063 throat r_end 9.522 dead 0 events ['collapse']
+   bise_dn_015    A 0.0501378757021383     ratio 0.994900  ET         stretches 3.64-6.67                X_end 19.44 (top) rm_end 0.7063 throat r_end 10.064 dead 0 events ['collapse']
+   bise_dn_014    A 0.0501378910811312     ratio 0.994900  ET         stretches 3.64-6.67                X_end 18.43 (top) rm_end 0.7062 throat r_end 10.905 dead 0 events ['collapse']
+   bise_dn_013    A 0.0501379218391171     ratio 0.994901  ET         stretches 3.64-6.67                X_end 17.67 (top) rm_end 0.7061 throat r_end 11.55 dead 0 events ['collapse']
+   bise_dn_009    A 0.0501379833550888     ratio 0.994902  ET         stretches 3.64-6.66                X_end 16.99 (top) rm_end 0.706 throat r_end 12.128 dead 0 events ['collapse']
+   bise_dn_007    A 0.0501389676106367     ratio 0.994922  ET         stretches 3.64-6.61                X_end 14.99 (top) rm_end 0.7057 throat r_end 13.818 dead 0 events ['collapse']
+   bis_dn_001     A 0.0501429046328284     ratio 0.995000  ET         stretches 3.64-6.45                X_end 13.67 (top) rm_end 0.7056 throat r_end 14.947 dead 0 events ['collapse']
+   d0.0001_m      A 0.0502948840530939     ratio 0.998016  ET         stretches 3.64-5.29                X_end 10.73 (top) rm_end 0.7052 throat r_end 17.482 dead 0 events ['collapse']
+   d1e-06_m       A 0.0503938840530939     ratio 0.999980  ET         stretches 3.65-5.06                X_end 10.31 (top) rm_end 0.7051 throat r_end 17.844 dead 0 events ['collapse']
+   ref_m          A 0.0503948740530939     ratio 1.000000  ET         stretches 3.65-5.06                X_end 10.31 (top) rm_end 0.7051 throat r_end 17.846 dead 0 events ['collapse']
+   ref_p          A 0.0503948940530939     ratio 1.000000  ET         stretches 3.65-5.06                X_end 10.31 (top) rm_end 0.7051 throat r_end 17.846 dead 0 events ['expand']
+   d1e-06_p       A 0.0503958840530939     ratio 1.000020  ET         stretches 3.65-5.06                X_end 10.31 (top) rm_end 0.7051 throat r_end 17.849 dead 0 events ['expand']
+   d0.0001_p      A 0.0504948840530939     ratio 1.001984  ET         stretches 3.65-4.90                X_end 10.03 (top) rm_end 0.705 throat r_end 18.086 dead 0 events ['expand']
+   up_1.01        A 0.0508988328936248     ratio 1.010000  ET         stretches 3.67-4.53                X_end 9.4 (top) rm_end 0.705 throat r_end 18.651 dead 0 events ['expand']
+   up_1.02        A 0.0514027817341557     ratio 1.020000  ET         stretches 3.71-4.26                X_end 8.97 (top) rm_end 0.7049 throat r_end 19.039 dead 0 events ['expand']
+   up_1.03        A 0.0519067305746867     ratio 1.030000  ET         stretches 3.76-4.07                X_end 8.69 (top) rm_end 0.7049 throat r_end 19.297 dead 0 events ['expand']
+   up_1.05        A 0.0529146282557486     ratio 1.050000  ET         stretches -                        X_end 8.3 (top) rm_end 0.7048 throat r_end 19.66 dead 0 events ['expand']
+   up_1.07        A 0.0539225259368104     ratio 1.070000  ET         stretches -                        X_end 8.04 (top) rm_end 0.7047 throat r_end 19.913 dead 0 events ['expand']
+   up_1.1         A 0.0554343724584032     ratio 1.100000  ET         stretches -                        X_end 7.75 (top) rm_end 0.7047 throat r_end 20.204 dead 0 events ['expand']
+   up_1.15        A 0.0579541166610579     ratio 1.150000  ET         stretches -                        X_end 7.41 (top) rm_end 0.7046 throat r_end 20.562 dead 0 events ['expand']
+   d0.01_p        A 0.0603948840530939     ratio 1.198433  ET         stretches -                        X_end 7.16 (top) rm_end 0.7046 throat r_end 20.839 dead 0 events ['expand']
+   up_1.2         A 0.0604738608637126     ratio 1.200000  ET         stretches -                        X_end 7.16 (top) rm_end 0.7046 throat r_end 20.845 dead 0 events ['expand']
+   up_1.3         A 0.065513349269022      ratio 1.300000  ET         stretches -                        X_end 6.79 (top) rm_end 0.7045 throat r_end 21.294 dead 0 events ['expand']
+   up_1.5         A 0.0755923260796408     ratio 1.500000  ET         stretches -                        X_end 6.3 (top) rm_end 0.7044 throat r_end 22.002 dead 0 events ['expand']
+   up_1.7         A 0.0856713028902596     ratio 1.700000  ET         stretches -                        X_end 5.96 (top) rm_end 0.7044 throat r_end 22.615 dead 0 events ['expand']
+   up_2           A 0.100789768106188      ratio 2.000000  ET         stretches -                        X_end 5.57 (top) rm_end 0.7044 throat r_end 23.502 dead 0 events ['expand']
+   up_3           A 0.151184652159282      ratio 3.000000  ET         stretches -                        X_end 4.69 (top) rm_end 0.7043 throat r_end 26.702 dead 0 events ['expand']
+   up_5           A 0.251974420265469      ratio 5.000000  ET         stretches -                        X_end 3.32 (top) rm_end 0.7052 throat r_end 25.342 dead 0 events ['expand']
+   up_10          A 0.503948840530939      ratio 10.000000 ET         stretches -                        X_end 2.67 (none) rm_end 0.7056 throat r_end 21.606 dead 0 events ['expand']
+   scan dn: first LT None, first LT or LTd 0.99 of 14 points
+   scan up: first LT None, first LT or LTd None of 15 points
+   bisect dn: bracket (0.050133398192448796, 0.05013339813237461) width 6.007e-11 ratio 0.994811 / 0.994811; ends RC (in) | LTd (out); 23 steps; labels seen ['ET', 'LTd', 'RC']
+     label runs along A inside the first bracket (A low to high): LTd [0.990000, 0.994811]; RC [0.994811, 0.994900]; ET [0.994900, 1.000000]
+   bisect dn ET edge (post hoc): bracket (0.05013786819286438, 0.05013786813279019) width 6.007e-11 ratio 0.994900 / 0.994900; ends ET (in) | RC (out); 23 steps; labels seen ['ET', 'LTd', 'RC']
+     end in: ET class ET, stretches 3.64-6.67, X_end 24.060000000000002 (top)
+     end out: RC class RC, stretches 3.64-6.67, 20.45-25.89, X_end 25.89 (dead)
+     label runs along A inside the first bracket (A low to high): LTd [0.990000, 0.994811]; RC [0.994811, 0.994900]; ET [0.994900, 1.000000]
+B 0.175 h 0.005 p*_h 0.050393424682843045: 76 points
+   dn_0           A 0                      ratio 0.000000  LTd  [U]   stretches 2.19-6.54                X_end 6.545 (dead) rm_end -27.276 throat r_end 0.091 dead 28073702 events ['collapse']
+   dn_0.1         A 0.00503934246828431    ratio 0.100000  LTd  [U]   stretches 2.27-6.59                X_end 6.595 (dead) rm_end -26.2216 throat r_end 0.069 dead 27930994 events ['collapse']
+   dn_0.3         A 0.0151180274048529     ratio 0.300000  LTd  [U]   stretches 2.44-7.14                X_end 7.14 (dead) rm_end -58.3933 throat r_end 0.053 dead 27597945 events ['collapse']
+   dn_0.5         A 0.0251967123414215     ratio 0.500000  LTd  [U]   stretches 2.64-7.16                X_end 7.16 (dead) rm_end -40.1306 throat r_end 0.08 dead 27147251 events ['collapse']
+   dn_0.6         A 0.0302360548097058     ratio 0.600000  LTd  [U]   stretches 3.24-7.18                X_end 7.18 (dead) rm_end -30.6092 throat r_end 0.086 dead 26840962 events ['collapse']
+   dn_0.7         A 0.0352753972779901     ratio 0.700000  LTd  [U]   stretches 3.33-7.52                X_end 7.515 (dead) rm_end -41.3465 throat r_end 0.082 dead 26447681 events ['collapse']
+   dn_0.8         A 0.0403147397462744     ratio 0.800000  LTd  [U]   stretches 3.41-7.84                X_end 7.845 (dead) rm_end -45.2075 throat r_end 0.083 dead 25888284 events ['collapse']
+   d0.01_m        A 0.040393424682843      ratio 0.801561  LTd  [U]   stretches 3.41-7.79                X_end 7.795 (dead) rm_end -40.5122 throat r_end 0.089 dead 25873620 events ['collapse']
+   dn_0.85        A 0.0428344109804166     ratio 0.850000  LTd  [U]   stretches 3.45-8.11                X_end 8.105 (dead) rm_end -49.8055 throat r_end 0.102 dead 25482080 events ['collapse']
+   dn_0.9         A 0.0453540822145587     ratio 0.900000  LTd  [U]   stretches 3.50-8.08                X_end 8.08 (dead) rm_end -23.1228 throat r_end 0.056 dead 24907040 events ['collapse']
+   dn_0.93        A 0.046865884955044      ratio 0.930000  LTd  [U]   stretches 3.53-8.52                X_end 8.515 (dead) rm_end -32.9766 throat r_end 0.094 dead 24389804 events ['collapse']
+   dn_0.95        A 0.0478737534487009     ratio 0.950000  LTd  [U]   stretches 3.56-8.83                X_end 8.825 (dead) rm_end -34.3512 throat r_end 0.054 dead 23891176 events ['collapse']
+   dn_0.97        A 0.0488816219423578     ratio 0.970000  LTd  [U]   stretches 3.58-9.14                X_end 9.14 (dead) rm_end -23.5677 throat r_end 0.056 dead 23096936 events ['collapse']
+   dn_0.98        A 0.0493855561891862     ratio 0.980000  LTd  [U]   stretches 3.60-9.66                X_end 9.66 (dead) rm_end -29.6241 throat r_end 0.096 dead 22410058 events ['collapse']
+   dn_0.99        A 0.0498894904360146     ratio 0.990000  LTd  [U]   stretches 3.62-10.92               X_end 10.915 (dead) rm_end -55.456 throat r_end 0.082 dead 20925571 events ['collapse']
+   bis_dn_002     A 0.0500154714977217     ratio 0.992500  LTd  [U]   stretches 3.63-11.26               X_end 11.255 (dead) rm_end -26.2241 throat r_end 0.104 dead 19943185 events ['collapse']
+   bis_dn_003     A 0.0500784620285753     ratio 0.993750  LTd  [U]   stretches 3.63-11.97               X_end 11.97 (dead) rm_end -25.9171 throat r_end 0.061 dead 18851938 events ['collapse']
+   bis_dn_004     A 0.050109957294002      ratio 0.994375  LTd  [U]   stretches 3.63-13.16               X_end 13.16 (dead) rm_end -35.4076 throat r_end 0.068 dead 17390342 events ['collapse']
+   bis_dn_006     A 0.0501178311103587     ratio 0.994531  LTd  [U]   stretches 3.64-13.76               X_end 13.76 (dead) rm_end -23.2721 throat r_end 0.103 dead 16340737 events ['collapse']
+   bis_dn_009     A 0.0501188153374033     ratio 0.994551  LTd  [U]   stretches 3.64-14.14               X_end 14.145 (dead) rm_end -37.6398 throat r_end 0.095 dead 16113958 events ['collapse']
+   bis_dn_014     A 0.0501188460944985     ratio 0.994551  LTd  [U]   stretches 3.64-14.03               X_end 14.03 (dead) rm_end -28.803 throat r_end 0.092 dead 16106028 events ['collapse']
+   bis_dn_016     A 0.0501188537837722     ratio 0.994551  LTd  [U]   stretches 3.64-14.12               X_end 14.12 (dead) rm_end -35.2094 throat r_end 0.061 dead 16105635 events ['collapse']
+   bis_dn_018     A 0.0501188557060907     ratio 0.994551  LTd  [U]   stretches 3.64-14.14               X_end 14.14 (dead) rm_end -36.5071 throat r_end 0.069 dead 16105510 events ['collapse']
+   bis_dn_020     A 0.0501188561866703     ratio 0.994552  LTd  [U]   stretches 3.64-14.15               X_end 14.15 (dead) rm_end -37.5379 throat r_end 0.071 dead 16105470 events ['collapse']
+   bis_dn_023     A 0.0501188562467428     ratio 0.994552  RC         stretches 3.64-7.20, 7.70-14.15    X_end 14.15 (dead) rm_end -37.4848 throat r_end 0.071 dead 16105462 events ['collapse']
+   bis_dn_022     A 0.0501188563068152     ratio 0.994552  RC         stretches 3.64-7.20, 7.70-14.15    X_end 14.15 (dead) rm_end -37.4329 throat r_end 0.072 dead 16105457 events ['collapse']
+   bis_dn_021     A 0.0501188564269601     ratio 0.994552  RC         stretches 3.64-7.20, 7.70-14.15    X_end 14.15 (dead) rm_end -37.3324 throat r_end 0.072 dead 16105445 events ['collapse']
+   bis_dn_019     A 0.0501188566672499     ratio 0.994552  RC         stretches 3.64-7.20, 7.70-14.16    X_end 14.155 (dead) rm_end -37.8548 throat r_end 0.073 dead 16105419 events ['collapse']
+   bis_dn_017     A 0.0501188576284091     ratio 0.994552  RC         stretches 3.64-7.20, 7.70-14.17    X_end 14.165 (dead) rm_end -38.4809 throat r_end 0.077 dead 16105294 events ['collapse']
+   bis_dn_015     A 0.050118861473046      ratio 0.994552  RC         stretches 3.64-7.20, 7.71-14.22    X_end 14.22 (dead) rm_end -43.3304 throat r_end 0.09 dead 16101549 events ['collapse']
+   bis_dn_013     A 0.0501188768515936     ratio 0.994552  RC         stretches 3.64-7.19, 7.71-13.99    X_end 13.99 (dead) rm_end -24.733 throat r_end 0.089 dead 16100202 events ['collapse']
+   bis_dn_012     A 0.0501189383657839     ratio 0.994553  RC         stretches 3.64-7.17, 7.75-14.18    X_end 14.175 (dead) rm_end -38.1284 throat r_end 0.086 dead 16081214 events ['collapse']
+   bis_dn_011     A 0.0501190613941645     ratio 0.994556  RC         stretches 3.64-7.13, 7.82-14.25    X_end 14.25 (dead) rm_end -42.1702 throat r_end 0.089 dead 16048348 events ['collapse']
+   bis_dn_010     A 0.0501193074509256     ratio 0.994560  RC         stretches 3.64-7.07, 7.93-14.05    X_end 14.055 (dead) rm_end -24.3184 throat r_end 0.079 dead 15979442 events ['collapse']
+   bis_dn_008     A 0.0501197995644479     ratio 0.994570  RC         stretches 3.64-6.99, 8.15-14.27    X_end 14.265 (dead) rm_end -30.3562 throat r_end 0.08 dead 15828483 events ['collapse']
+   bis_dn_007     A 0.0501217680185371     ratio 0.994609  RC         stretches 3.64-6.78, 9.15-15.03    X_end 15.025 (dead) rm_end -32.6656 throat r_end 0.088 dead 14901569 events ['collapse']
+   bise_dn_009    A 0.0501227522455817     ratio 0.994629  RC         stretches 3.64-6.71, 10.18-16.00   X_end 15.995 (dead) rm_end -38.2036 throat r_end 0.092 dead 13796446 events ['collapse']
+   bise_dn_010    A 0.050123244359104      ratio 0.994639  RC         stretches 3.64-6.68, 11.99-17.80   X_end 17.8 (dead) rm_end -37.0813 throat r_end 0.067 dead 11760066 events ['collapse']
+   bise_dn_013    A 0.0501233058732942     ratio 0.994640  RC         stretches 3.64-6.67, 13.16-19.16   X_end 19.165 (dead) rm_end -61.9281 throat r_end 0.067 dead 10470815 events ['collapse']
+   bise_dn_015    A 0.0501233212518418     ratio 0.994640  RC         stretches 3.64-6.67, 14.09-19.80   X_end 19.795 (dead) rm_end -33.1975 throat r_end 0.076 dead 9479622 events ['collapse']
+   bise_dn_016    A 0.0501233289411156     ratio 0.994640  RC         stretches 3.64-6.67, 15.98-21.64   X_end 21.635 (dead) rm_end -24.926 throat r_end 0.088 dead 7554718 events ['collapse']
+   bise_dn_019    A 0.0501233299022748     ratio 0.994640  RC         stretches 3.64-6.67, 17.84-23.60   X_end 23.6 (dead) rm_end -26.2612 throat r_end 0.067 dead 5833125 events ['collapse']
+   bise_dn_022    A 0.0501233300224197     ratio 0.994640  RC         stretches 3.64-6.67, 19.37-25.59   X_end 25.585 (dead) rm_end -54.9768 throat r_end 0.053 dead 4537783 events ['collapse']
+   bise_dn_023    A 0.0501233300824922     ratio 0.994640  ET         stretches 3.64-6.67                X_end 24.535 (top) rm_end 0.7066 throat r_end 5.899 dead 0 events ['collapse']
+   bise_dn_021    A 0.0501233301425646     ratio 0.994640  ET         stretches 3.64-6.67                X_end 23.52 (top) rm_end 0.7065 throat r_end 6.705 dead 0 events ['collapse']
+   bise_dn_020    A 0.0501233303828544     ratio 0.994640  ET         stretches 3.64-6.67                X_end 22.315 (top) rm_end 0.7065 throat r_end 7.682 dead 0 events ['collapse']
+   bise_dn_018    A 0.0501233308634341     ratio 0.994640  ET         stretches 3.64-6.67                X_end 21.485 (top) rm_end 0.7064 throat r_end 8.365 dead 0 events ['collapse']
+   bise_dn_017    A 0.0501233327857525     ratio 0.994640  ET         stretches 3.64-6.67                X_end 20.37 (top) rm_end 0.7064 throat r_end 9.29 dead 0 events ['collapse']
+   bise_dn_014    A 0.0501233366303894     ratio 0.994640  ET         stretches 3.64-6.67                X_end 19.565 (top) rm_end 0.7063 throat r_end 9.959 dead 0 events ['collapse']
+   bise_dn_012    A 0.0501233673874845     ratio 0.994641  ET         stretches 3.64-6.67                X_end 17.995 (top) rm_end 0.7061 throat r_end 11.277 dead 0 events ['collapse']
+   bise_dn_011    A 0.0501234904158651     ratio 0.994643  ET         stretches 3.64-6.67                X_end 16.695 (top) rm_end 0.706 throat r_end 12.378 dead 0 events ['collapse']
+   bise_dn_008    A 0.0501237364726263     ratio 0.994648  ET         stretches 3.64-6.65                X_end 15.87 (top) rm_end 0.7059 throat r_end 13.076 dead 0 events ['collapse']
+   bis_dn_005     A 0.0501257049267154     ratio 0.994687  ET         stretches 3.64-6.55                X_end 14.325 (top) rm_end 0.7057 throat r_end 14.392 dead 0 events ['collapse']
+   bis_dn_001     A 0.0501414525594288     ratio 0.995000  ET         stretches 3.64-6.15                X_end 12.565 (top) rm_end 0.7054 throat r_end 15.894 dead 0 events ['collapse']
+   d0.0001_m      A 0.050293424682843      ratio 0.998016  ET         stretches 3.64-5.26                X_end 10.66 (top) rm_end 0.7051 throat r_end 17.543 dead 0 events ['collapse']
+   d1e-06_m       A 0.050392424682843      ratio 0.999980  ET         stretches 3.65-5.04                X_end 10.275 (top) rm_end 0.7051 throat r_end 17.88 dead 0 events ['collapse']
+   ref_m          A 0.050393414682843      ratio 1.000000  ET         stretches 3.65-5.04                X_end 10.27 (top) rm_end 0.7051 throat r_end 17.885 dead 0 events ['collapse']
+   ref_p          A 0.050393434682843      ratio 1.000000  ET         stretches 3.65-5.04                X_end 10.27 (top) rm_end 0.7051 throat r_end 17.885 dead 0 events ['expand']
+   d1e-06_p       A 0.050394424682843      ratio 1.000020  ET         stretches 3.65-5.04                X_end 10.27 (top) rm_end 0.7051 throat r_end 17.887 dead 0 events ['expand']
+   d0.0001_p      A 0.050493424682843      ratio 1.001984  ET         stretches 3.65-4.88                X_end 10.005 (top) rm_end 0.705 throat r_end 18.116 dead 0 events ['expand']
+   up_1.01        A 0.0508973589296715     ratio 1.010000  ET         stretches 3.67-4.52                X_end 9.385 (top) rm_end 0.7049 throat r_end 18.669 dead 0 events ['expand']
+   up_1.02        A 0.0514012931764999     ratio 1.020000  ET         stretches 3.71-4.26                X_end 8.965 (top) rm_end 0.7049 throat r_end 19.05 dead 0 events ['expand']
+   up_1.03        A 0.0519052274233283     ratio 1.030000  ET         stretches 3.75-4.07                X_end 8.68 (top) rm_end 0.7048 throat r_end 19.306 dead 0 events ['expand']
+   up_1.05        A 0.0529130959169852     ratio 1.050000  ET         stretches -                        X_end 8.3 (top) rm_end 0.7048 throat r_end 19.665 dead 0 events ['expand']
+   up_1.07        A 0.0539209644106421     ratio 1.070000  ET         stretches -                        X_end 8.035 (top) rm_end 0.7047 throat r_end 19.92 dead 0 events ['expand']
+   up_1.1         A 0.0554327671511274     ratio 1.100000  ET         stretches -                        X_end 7.75 (top) rm_end 0.7047 throat r_end 20.208 dead 0 events ['expand']
+   up_1.15        A 0.0579524383852695     ratio 1.150000  ET         stretches -                        X_end 7.41 (top) rm_end 0.7047 throat r_end 20.567 dead 0 events ['expand']
+   d0.01_p        A 0.060393424682843      ratio 1.198439  ET         stretches -                        X_end 7.165 (top) rm_end 0.7046 throat r_end 20.842 dead 0 events ['expand']
+   up_1.2         A 0.0604721096194117     ratio 1.200000  ET         stretches -                        X_end 7.16 (top) rm_end 0.7046 throat r_end 20.85 dead 0 events ['expand']
+   up_1.3         A 0.065511452087696      ratio 1.300000  ET         stretches -                        X_end 6.795 (top) rm_end 0.7045 throat r_end 21.297 dead 0 events ['expand']
+   up_1.5         A 0.0755901370242646     ratio 1.500000  ET         stretches -                        X_end 6.305 (top) rm_end 0.7045 throat r_end 22.004 dead 0 events ['expand']
+   up_1.7         A 0.0856688219608332     ratio 1.700000  ET         stretches -                        X_end 5.965 (top) rm_end 0.7044 throat r_end 22.62 dead 0 events ['expand']
+   up_2           A 0.100786849365686      ratio 2.000000  ET         stretches -                        X_end 5.57 (top) rm_end 0.7044 throat r_end 23.504 dead 0 events ['expand']
+   up_3           A 0.151180274048529      ratio 3.000000  ET         stretches -                        X_end 4.695 (top) rm_end 0.7043 throat r_end 26.705 dead 0 events ['expand']
+   up_5           A 0.251967123414215      ratio 5.000000  ET         stretches -                        X_end 3.325 (top) rm_end 0.7052 throat r_end 25.344 dead 0 events ['expand']
+   up_10          A 0.50393424682843       ratio 10.000000 ET         stretches -                        X_end 2.675 (none) rm_end 0.7057 throat r_end 21.609 dead 0 events ['expand']
+   scan dn: first LT None, first LT or LTd 0.99 of 14 points
+   scan up: first LT None, first LT or LTd None of 15 points
+   bisect dn: bracket (0.050118856246742755, 0.0501188561866703) width 6.007e-11 ratio 0.994552 / 0.994552; ends RC (in) | LTd (out); 23 steps; labels seen ['ET', 'LTd', 'RC']
+     label runs along A inside the first bracket (A low to high): LTd [0.990000, 0.994552]; RC [0.994552, 0.994640]; ET [0.994640, 1.000000]
+   bisect dn ET edge (post hoc): bracket (0.05012333008249219, 0.05012333002241973) width 6.007e-11 ratio 0.994640 / 0.994640; ends ET (in) | RC (out); 23 steps; labels seen ['ET', 'LTd', 'RC']
+     end in: ET class ET, stretches 3.64-6.67, X_end 24.535 (top)
+     end out: RC class RC, stretches 3.64-6.67, 19.37-25.59, X_end 25.585 (dead)
+     label runs along A inside the first bracket (A low to high): LTd [0.990000, 0.994552]; RC [0.994552, 0.994640]; ET [0.994640, 1.000000]
+B 0.2 h 0.01 p*_h 0.06827489937749591: 77 points
+   dn_0           A 0                      ratio 0.000000  LTd  [U]   stretches 2.18-6.46                X_end 6.46 (dead) rm_end -20.1517 throat r_end 0.111 dead 7106275 events ['collapse']
+   dn_0.1         A 0.00682748993774959    ratio 0.100000  LTd  [U]   stretches 2.26-6.68                X_end 6.68 (dead) rm_end -26.6505 throat r_end 0.092 dead 7071427 events ['collapse']
+   dn_0.3         A 0.0204824698132488     ratio 0.300000  LTd  [U]   stretches 2.44-6.79                X_end 6.79 (dead) rm_end -24.5319 throat r_end 0.085 dead 6983997 events ['collapse']
+   dn_0.5         A 0.034137449688748      ratio 0.500000  LTd  [U]   stretches 2.67-7.03                X_end 7.03 (dead) rm_end -25.9794 throat r_end 0.131 dead 6867967 events ['collapse']
+   dn_0.6         A 0.0409649396264975     ratio 0.600000  LTd  [U]   stretches 3.26-7.06                X_end 7.06 (dead) rm_end -18.3315 throat r_end 0.135 dead 6791381 events ['collapse']
+   dn_0.7         A 0.0477924295642471     ratio 0.700000  LTd  [U]   stretches 3.34-7.06                X_end 7.06 (dead) rm_end -14.1094 throat r_end 0.097 dead 6685613 events ['collapse']
+   dn_0.8         A 0.0546199195019967     ratio 0.800000  LTd  [U]   stretches 3.42-7.48                X_end 7.48 (dead) rm_end -18.0421 throat r_end 0.116 dead 6538417 events ['collapse']
+   dn_0.85        A 0.0580336644708715     ratio 0.850000  LTd  [U]   stretches 3.47-7.63                X_end 7.63 (dead) rm_end -15.3846 throat r_end 0.061 dead 6431049 events ['collapse']
+   d0.01_m        A 0.0582748993774959     ratio 0.853533  LTd  [U]   stretches 3.47-7.88                X_end 7.88 (dead) rm_end -24.5048 throat r_end 0.108 dead 6423155 events ['collapse']
+   dn_0.9         A 0.0614474094397463     ratio 0.900000  LTd  [U]   stretches 3.52-8.16                X_end 8.16 (dead) rm_end -22.4998 throat r_end 0.131 dead 6276261 events ['collapse']
+   dn_0.93        A 0.0634956564210712     ratio 0.930000  LTd  [U]   stretches 3.55-8.64                X_end 8.64 (dead) rm_end -29.55 throat r_end 0.094 dead 6133258 events ['collapse']
+   dn_0.95        A 0.0648611544086211     ratio 0.950000  LTd  [U]   stretches 3.58-9.04                X_end 9.04 (dead) rm_end -33.0208 throat r_end 0.086 dead 5991685 events ['collapse']
+   dn_0.97        A 0.066226652396171      ratio 0.970000  LTd  [U]   stretches 3.61-9.18                X_end 9.18 (dead) rm_end -13.368 throat r_end 0.129 dead 5750277 events ['collapse']
+   dn_0.98        A 0.066909401389946      ratio 0.980000  LTd  [U]   stretches 3.63-9.92                X_end 9.92 (dead) rm_end -17.9373 throat r_end 0.101 dead 5517425 events ['collapse']
+   dn_0.99        A 0.0675921503837209     ratio 0.990000  LTd  [U]   stretches 3.65-12.75               X_end 12.75 (dead) rm_end -20.9351 throat r_end 0.084 dead 4539300 events ['collapse']
+   bis_dn_005     A 0.0676134859772764     ratio 0.990312  LTd  [U]   stretches 3.65-13.38               X_end 13.38 (dead) rm_end -16.0975 throat r_end 0.1 dead 4289436 events ['collapse']
+   bis_dn_009     A 0.0676148194518736     ratio 0.990332  LTd  [U]   stretches 3.65-13.50               X_end 13.5 (dead) rm_end -17.6855 throat r_end 0.131 dead 4265897 events ['collapse']
+   bis_dn_011     A 0.0676151528205229     ratio 0.990337  LTd  [U]   stretches 3.65-13.56               X_end 13.56 (dead) rm_end -19.2131 throat r_end 0.13 dead 4259528 events ['collapse']
+   bis_dn_012     A 0.0676153195048476     ratio 0.990339  LTd  [U]   stretches 3.65-13.56               X_end 13.56 (dead) rm_end -16.7807 throat r_end 0.091 dead 4255577 events ['collapse']
+   bis_dn_013     A 0.0676154028470099     ratio 0.990341  LTd  [U]   stretches 3.65-13.48               X_end 13.48 (dead) rm_end -15.8164 throat r_end 0.065 dead 4253372 events ['collapse']
+   bis_dn_015     A 0.0676154236825505     ratio 0.990341  LTd  [U]   stretches 3.65-13.52               X_end 13.52 (dead) rm_end -17.2088 throat r_end 0.086 dead 4253314 events ['collapse']
+   bis_dn_017     A 0.0676154288914357     ratio 0.990341  LTd  [U]   stretches 3.65-13.53               X_end 13.53 (dead) rm_end -17.5744 throat r_end 0.091 dead 4253302 events ['collapse']
+   bis_dn_018     A 0.0676154314958782     ratio 0.990341  LTd  [U]   stretches 3.65-13.53               X_end 13.53 (dead) rm_end -17.4925 throat r_end 0.093 dead 4253296 events ['collapse']
+   bis_dn_020     A 0.0676154321469889     ratio 0.990341  LTd  [U]   stretches 3.65-13.53               X_end 13.53 (dead) rm_end -17.4734 throat r_end 0.094 dead 4253293 events ['collapse']
+   bis_dn_023     A 0.0676154322283777     ratio 0.990341  RC         stretches 3.65-6.84, 7.35-13.53    X_end 13.53 (dead) rm_end -17.471 throat r_end 0.094 dead 4253293 events ['collapse']
+   bis_dn_022     A 0.0676154323097665     ratio 0.990341  RC         stretches 3.65-6.84, 7.35-13.53    X_end 13.53 (dead) rm_end -17.4687 throat r_end 0.094 dead 4253293 events ['collapse']
+   bis_dn_021     A 0.0676154324725442     ratio 0.990341  RC         stretches 3.65-6.84, 7.35-13.53    X_end 13.53 (dead) rm_end -17.464 throat r_end 0.094 dead 4253293 events ['collapse']
+   bis_dn_019     A 0.0676154327980995     ratio 0.990341  RC         stretches 3.65-6.84, 7.35-13.53    X_end 13.53 (dead) rm_end -17.4548 throat r_end 0.094 dead 4253291 events ['collapse']
+   bis_dn_016     A 0.0676154341003208     ratio 0.990341  RC         stretches 3.65-6.84, 7.35-13.53    X_end 13.53 (dead) rm_end -17.4188 throat r_end 0.096 dead 4253287 events ['collapse']
+   bis_dn_014     A 0.0676154445180911     ratio 0.990341  RC         stretches 3.65-6.84, 7.35-13.55    X_end 13.55 (dead) rm_end -18.1265 throat r_end 0.104 dead 4253258 events ['collapse']
+   bis_dn_010     A 0.0676154861891722     ratio 0.990342  RC         stretches 3.65-6.84, 7.36-13.63    X_end 13.63 (dead) rm_end -21.0794 throat r_end 0.134 dead 4253114 events ['collapse']
+   bis_dn_008     A 0.0676161529264709     ratio 0.990352  RC         stretches 3.65-6.77, 7.48-13.85    X_end 13.85 (dead) rm_end -29.8464 throat r_end 0.072 dead 4240163 events ['collapse']
+   bis_dn_007     A 0.0676188198756653     ratio 0.990391  RC         stretches 3.65-6.60, 7.85-14.11    X_end 14.11 (dead) rm_end -33.8536 throat r_end 0.091 dead 4180887 events ['collapse']
+   bis_dn_006     A 0.0676241537740542     ratio 0.990469  RC         stretches 3.65-6.42, 8.60-14.33    X_end 14.33 (dead) rm_end -19.1979 throat r_end 0.071 dead 4014363 events ['collapse']
+   bise_dn_007    A 0.067629487672443      ratio 0.990547  RC         stretches 3.65-6.30, 9.95-15.38    X_end 15.38 (dead) rm_end -14.9715 throat r_end 0.13 dead 3653492 events ['collapse']
+   bise_dn_009    A 0.0676308211470402     ratio 0.990566  RC         stretches 3.65-6.27, 10.80-16.21   X_end 16.21 (dead) rm_end -14.7078 throat r_end 0.139 dead 3412651 events ['collapse']
+   bise_dn_010    A 0.0676314878843389     ratio 0.990576  RC         stretches 3.65-6.26, 11.76-17.27   X_end 17.27 (dead) rm_end -19.2985 throat r_end 0.1 dead 3140843 events ['collapse']
+   bise_dn_011    A 0.0676318212529882     ratio 0.990581  RC         stretches 3.65-6.26, 13.18-18.58   X_end 18.58 (dead) rm_end -14.2618 throat r_end 0.127 dead 2740044 events ['collapse']
+   bise_dn_013    A 0.0676319045951505     ratio 0.990582  RC         stretches 3.65-6.26, 14.59-20.19   X_end 20.19 (dead) rm_end -18.982 throat r_end 0.111 dead 2361207 events ['collapse']
+   bise_dn_015    A 0.0676319254306911     ratio 0.990583  RC         stretches 3.65-6.25, 15.94-21.87   X_end 21.87 (dead) rm_end -29.251 throat r_end 0.13 dead 2014054 events ['collapse']
+   bise_dn_017    A 0.0676319306395762     ratio 0.990583  RC         stretches 3.65-6.25, 17.11-22.91   X_end 22.91 (dead) rm_end -20.2696 throat r_end 0.099 dead 1727268 events ['collapse']
+   bise_dn_019    A 0.0676319319417975     ratio 0.990583  RC         stretches 3.65-6.25, 17.88-23.59   X_end 23.59 (dead) rm_end -15.3136 throat r_end 0.114 dead 1546693 events ['collapse']
+   bise_dn_020    A 0.0676319325929081     ratio 0.990583  RC         stretches 3.65-6.25, 18.70-24.48   X_end 24.48 (dead) rm_end -15.5597 throat r_end 0.129 dead 1362247 events ['collapse']
+   bise_dn_021    A 0.0676319329184635     ratio 0.990583  RC         stretches 3.65-6.25, 19.65-25.83   X_end 25.83 (dead) rm_end -28.3925 throat r_end 0.121 dead 1159588 events ['collapse']
+   bise_dn_022    A 0.0676319330812411     ratio 0.990583  RC         stretches 3.65-6.25, 21.00-27.27   X_end 27.27 (dead) rm_end -27.1398 throat r_end 0.075 dead 885897 events ['collapse']
+   bise_dn_023    A 0.06763193316263       ratio 0.990583  ET         stretches 3.65-6.25                X_end 28.12 (top) rm_end 0.7077 throat r_end 3.377 dead 0 events ['collapse']
+   bise_dn_018    A 0.0676319332440188     ratio 0.990583  ET         stretches 3.65-6.25                X_end 26.15 (top) rm_end 0.7076 throat r_end 4.628 dead 0 events ['collapse']
+   bise_dn_016    A 0.0676319358484614     ratio 0.990583  ET         stretches 3.65-6.25                X_end 22.53 (top) rm_end 0.7073 throat r_end 7.253 dead 0 events ['collapse']
+   bise_dn_014    A 0.0676319462662316     ratio 0.990583  ET         stretches 3.65-6.25                X_end 20.85 (top) rm_end 0.7071 throat r_end 8.546 dead 0 events ['collapse']
+   bise_dn_012    A 0.0676319879373128     ratio 0.990583  ET         stretches 3.65-6.25                X_end 19.35 (top) rm_end 0.7068 throat r_end 9.717 dead 0 events ['collapse']
+   bise_dn_008    A 0.0676321546216375     ratio 0.990586  ET         stretches 3.65-6.25                X_end 17.9 (top) rm_end 0.7066 throat r_end 10.859 dead 0 events ['collapse']
+   bis_dn_004     A 0.0676348215708319     ratio 0.990625  ET         stretches 3.65-6.21                X_end 15.3 (top) rm_end 0.7062 throat r_end 12.939 dead 0 events ['collapse']
+   bis_dn_003     A 0.0676774927579428     ratio 0.991250  ET         stretches 3.65-5.81                X_end 12.59 (top) rm_end 0.7057 throat r_end 15.131 dead 0 events ['collapse']
+   bis_dn_002     A 0.0677628351321647     ratio 0.992500  ET         stretches 3.66-5.46                X_end 11.58 (top) rm_end 0.7055 throat r_end 15.961 dead 0 events ['collapse']
+   bis_dn_001     A 0.0679335198806084     ratio 0.995000  ET         stretches 3.66-5.11                X_end 10.78 (top) rm_end 0.7053 throat r_end 16.62 dead 0 events ['collapse']
+   d0.0001_m      A 0.0681748993774959     ratio 0.998535  ET         stretches 3.67-4.83                X_end 10.22 (top) rm_end 0.7052 throat r_end 17.09 dead 0 events ['collapse']
+   d1e-06_m       A 0.0682738993774959     ratio 0.999985  ET         stretches 3.68-4.75                X_end 10.06 (top) rm_end 0.7052 throat r_end 17.221 dead 0 events ['collapse']
+   ref_m          A 0.0682748893774959     ratio 1.000000  ET         stretches 3.68-4.75                X_end 10.06 (top) rm_end 0.7052 throat r_end 17.222 dead 0 events ['collapse']
+   ref_p          A 0.0682749093774959     ratio 1.000000  ET         stretches 3.68-4.75                X_end 10.06 (top) rm_end 0.7052 throat r_end 17.222 dead 0 events ['expand']
+   d1e-06_p       A 0.0682758993774959     ratio 1.000015  ET         stretches 3.68-4.75                X_end 10.06 (top) rm_end 0.7052 throat r_end 17.223 dead 0 events ['expand']
+   d0.0001_p      A 0.0683748993774959     ratio 1.001465  ET         stretches 3.68-4.68                X_end 9.93 (top) rm_end 0.7052 throat r_end 17.338 dead 0 events ['expand']
+   up_1.01        A 0.0689576483712709     ratio 1.010000  ET         stretches 3.71-4.39                X_end 9.38 (top) rm_end 0.7051 throat r_end 17.811 dead 0 events ['expand']
+   up_1.02        A 0.0696403973650458     ratio 1.020000  ET         stretches 3.76-4.16                X_end 8.98 (top) rm_end 0.705 throat r_end 18.157 dead 0 events ['expand']
+   up_1.03        A 0.0703231463588208     ratio 1.030000  U          stretches -                        X_end 8.7 (top) rm_end 0.7049 throat r_end 18.408 dead 0 events ['expand']
+   up_1.05        A 0.0716886443463707     ratio 1.050000  ET         stretches -                        X_end 8.31 (top) rm_end 0.7049 throat r_end 18.775 dead 0 events ['expand']
+   up_1.07        A 0.0730541423339206     ratio 1.070000  ET         stretches -                        X_end 8.03 (top) rm_end 0.7048 throat r_end 19.049 dead 0 events ['expand']
+   up_1.1         A 0.0751023893152455     ratio 1.100000  ET         stretches -                        X_end 7.71 (top) rm_end 0.7047 throat r_end 19.372 dead 0 events ['expand']
+   d0.01_p        A 0.0782748993774959     ratio 1.146467  ET         stretches -                        X_end 7.36 (top) rm_end 0.7047 throat r_end 19.763 dead 0 events ['expand']
+   up_1.15        A 0.0785161342841203     ratio 1.150000  ET         stretches -                        X_end 7.34 (top) rm_end 0.7047 throat r_end 19.787 dead 0 events ['expand']
+   up_1.2         A 0.0819298792529951     ratio 1.200000  ET         stretches -                        X_end 7.06 (top) rm_end 0.7046 throat r_end 20.124 dead 0 events ['expand']
+   up_1.3         A 0.0887573691907447     ratio 1.300000  ET         stretches -                        X_end 6.64 (top) rm_end 0.7045 throat r_end 20.691 dead 0 events ['expand']
+   up_1.5         A 0.102412349066244      ratio 1.500000  ET         stretches -                        X_end 6.08 (top) rm_end 0.7044 throat r_end 21.642 dead 0 events ['expand']
+   up_1.7         A 0.116067328941743      ratio 1.700000  ET         stretches -                        X_end 5.68 (top) rm_end 0.7044 throat r_end 22.521 dead 0 events ['expand']
+   up_2           A 0.136549798754992      ratio 2.000000  ET         stretches -                        X_end 5.22 (top) rm_end 0.7043 throat r_end 23.861 dead 0 events ['expand']
+   up_3           A 0.204824698132488      ratio 3.000000  ET         stretches -                        X_end 4.22 (top) rm_end 0.7043 throat r_end 26.722 dead 0 events ['expand']
+   up_5           A 0.34137449688748       ratio 5.000000  ET         stretches -                        X_end 2.86 (top) rm_end 0.7057 throat r_end 23.94 dead 0 events ['expand']
+   up_10          A 0.682748993774959      ratio 10.000000 ET         stretches -                        X_end 2.58 (top) rm_end 0.7057 throat r_end 20.495 dead 0 events ['expand']
+   scan dn: first LT None, first LT or LTd 0.99 of 14 points
+   scan up: first LT None, first LT or LTd None of 15 points
+   bisect dn: bracket (0.06761543222837771, 0.06761543214698887) width 8.139e-11 ratio 0.990341 / 0.990341; ends RC (in) | LTd (out); 23 steps; labels seen ['ET', 'LTd', 'RC']
+     label runs along A inside the first bracket (A low to high): LTd [0.990000, 0.990341]; RC [0.990341, 0.990583]; ET [0.990583, 1.000000]
+   bisect dn ET edge (post hoc): bracket (0.06763193316262996, 0.06763193308124113) width 8.139e-11 ratio 0.990583 / 0.990583; ends ET (in) | RC (out); 23 steps; labels seen ['ET', 'LTd', 'RC']
+     end in: ET class ET, stretches 3.65-6.25, X_end 28.12 (top)
+     end out: RC class RC, stretches 3.65-6.25, 21.00-27.27, X_end 27.27 (dead)
+     label runs along A inside the first bracket (A low to high): LTd [0.990000, 0.990341]; RC [0.990341, 0.990583]; ET [0.990583, 1.000000]
+B 0.2 h 0.005 p*_h 0.06826955092764879: 78 points
+   dn_0           A 0                      ratio 0.000000  LTd  [U]   stretches 2.18-6.90                X_end 6.9 (dead) rm_end -28.5879 throat r_end 0.057 dead 28423754 events ['collapse']
+   dn_0.1         A 0.00682695509276488    ratio 0.100000  LTd  [U]   stretches 2.26-7.12                X_end 7.125 (dead) rm_end -40.5522 throat r_end 0.09 dead 28275857 events ['collapse']
+   dn_0.3         A 0.0204808652782946     ratio 0.300000  LTd  [U]   stretches 2.44-7.21                X_end 7.21 (dead) rm_end -36.0728 throat r_end 0.083 dead 27931034 events ['collapse']
+   dn_0.5         A 0.0341347754638244     ratio 0.500000  LTd  [U]   stretches 2.67-7.48                X_end 7.48 (dead) rm_end -41.2787 throat r_end 0.092 dead 27466918 events ['collapse']
+   dn_0.6         A 0.0409617305565893     ratio 0.600000  LTd  [U]   stretches 3.25-7.42                X_end 7.415 (dead) rm_end -27.6807 throat r_end 0.099 dead 27152928 events ['collapse']
+   dn_0.7         A 0.0477886856493542     ratio 0.700000  LTd  [U]   stretches 3.34-7.77                X_end 7.77 (dead) rm_end -38.338 throat r_end 0.099 dead 26741697 events ['collapse']
+   dn_0.8         A 0.054615640742119      ratio 0.800000  LTd  [U]   stretches 3.42-7.92                X_end 7.925 (dead) rm_end -27.5404 throat r_end 0.075 dead 26152229 events ['collapse']
+   dn_0.85        A 0.0580291182885015     ratio 0.850000  LTd  [U]   stretches 3.46-8.44                X_end 8.435 (dead) rm_end -51.1365 throat r_end 0.068 dead 25718567 events ['collapse']
+   d0.01_m        A 0.0582695509276488     ratio 0.853522  LTd  [U]   stretches 3.46-8.34                X_end 8.335 (dead) rm_end -40.8519 throat r_end 0.066 dead 25683057 events ['collapse']
+   dn_0.9         A 0.0614425958348839     ratio 0.900000  LTd  [U]   stretches 3.52-8.61                X_end 8.61 (dead) rm_end -37.3922 throat r_end 0.052 dead 25095428 events ['collapse']
+   dn_0.93        A 0.0634906823627134     ratio 0.930000  LTd  [U]   stretches 3.55-8.89                X_end 8.89 (dead) rm_end -30.44 throat r_end 0.066 dead 24523174 events ['collapse']
+   dn_0.95        A 0.0648560733812664     ratio 0.950000  LTd  [U]   stretches 3.58-9.17                X_end 9.17 (dead) rm_end -30.0091 throat r_end 0.072 dead 23949344 events ['collapse']
+   dn_0.97        A 0.0662214643998193     ratio 0.970000  LTd  [U]   stretches 3.61-9.67                X_end 9.665 (dead) rm_end -24.0273 throat r_end 0.066 dead 22989523 events ['collapse']
+   dn_0.98        A 0.0669041599090958     ratio 0.980000  LTd  [U]   stretches 3.63-10.33               X_end 10.33 (dead) rm_end -27.3375 throat r_end 0.051 dead 22050844 events ['collapse']
+   dn_0.99        A 0.0675868554183723     ratio 0.990000  LTd  [U]   stretches 3.65-13.72               X_end 13.72 (dead) rm_end -61.1245 throat r_end 0.062 dead 17865712 events ['collapse']
+   bis_dn_006     A 0.0675975223794547     ratio 0.990156  LTd  [U]   stretches 3.65-14.21               X_end 14.205 (dead) rm_end -70.4392 throat r_end 0.102 dead 17340099 events ['collapse']
+   bis_dn_008     A 0.0676001891197253     ratio 0.990195  LTd  [U]   stretches 3.65-14.02               X_end 14.02 (dead) rm_end -39.7447 throat r_end 0.077 dead 17166127 events ['collapse']
+   bis_dn_009     A 0.0676015224898606     ratio 0.990215  LTd  [U]   stretches 3.65-14.14               X_end 14.145 (dead) rm_end -44.0633 throat r_end 0.104 dead 17072307 events ['collapse']
+   bis_dn_010     A 0.0676021891749283     ratio 0.990225  LTd  [U]   stretches 3.65-14.38               X_end 14.375 (dead) rm_end -62.0507 throat r_end 0.101 dead 17020948 events ['collapse']
+   bis_dn_013     A 0.0676022725105618     ratio 0.990226  LTd  [U]   stretches 3.65-14.09               X_end 14.085 (dead) rm_end -35.8944 throat r_end 0.075 dead 17013265 events ['collapse']
+   bis_dn_014     A 0.0676023141783785     ratio 0.990226  LTd  [U]   stretches 3.65-14.26               X_end 14.255 (dead) rm_end -49.5683 throat r_end 0.059 dead 17012680 events ['collapse']
+   bis_dn_016     A 0.0676023245953327     ratio 0.990227  LTd  [U]   stretches 3.65-14.30               X_end 14.3 (dead) rm_end -53.3849 throat r_end 0.072 dead 17012483 events ['collapse']
+   bis_dn_017     A 0.0676023298038098     ratio 0.990227  LTd  [U]   stretches 3.65-14.33               X_end 14.325 (dead) rm_end -55.7925 throat r_end 0.078 dead 17012362 events ['collapse']
+   bis_dn_018     A 0.0676023324080483     ratio 0.990227  LTd  [U]   stretches 3.65-14.34               X_end 14.34 (dead) rm_end -57.5937 throat r_end 0.081 dead 17012291 events ['collapse']
+   bis_dn_019     A 0.0676023337101676     ratio 0.990227  LTd  [U]   stretches 3.65-14.35               X_end 14.345 (dead) rm_end -57.8857 throat r_end 0.083 dead 17012246 events ['collapse']
+   bis_dn_020     A 0.0676023343612272     ratio 0.990227  LTd  [U]   stretches 3.65-14.35               X_end 14.345 (dead) rm_end -57.4366 throat r_end 0.083 dead 17012224 events ['collapse']
+   bis_dn_021     A 0.067602334686757      ratio 0.990227  LTd  [U]   stretches 3.65-14.35               X_end 14.35 (dead) rm_end -58.4098 throat r_end 0.084 dead 17012210 events ['collapse']
+   bis_dn_022     A 0.0676023348495219     ratio 0.990227  LTd  [U]   stretches 3.65-14.35               X_end 14.35 (dead) rm_end -58.2916 throat r_end 0.084 dead 17012205 events ['collapse']
+   bis_dn_023     A 0.0676023349309044     ratio 0.990227  RC         stretches 3.65-6.84, 7.35-14.35    X_end 14.35 (dead) rm_end -58.2333 throat r_end 0.084 dead 17012200 events ['collapse']
+   bis_dn_015     A 0.0676023350122869     ratio 0.990227  RC         stretches 3.65-6.84, 7.35-14.35    X_end 14.35 (dead) rm_end -58.1756 throat r_end 0.084 dead 17012196 events ['collapse']
+   bis_dn_012     A 0.0676023558461952     ratio 0.990227  RC         stretches 3.65-6.84, 7.35-14.46    X_end 14.46 (dead) rm_end -69.8407 throat r_end 0.104 dead 17007917 events ['collapse']
+   bis_dn_011     A 0.0676025225174621     ratio 0.990229  RC         stretches 3.65-6.83, 7.38-13.94    X_end 13.935 (dead) rm_end -25.5305 throat r_end 0.108 dead 16992531 events ['collapse']
+   bis_dn_007     A 0.067602855859996      ratio 0.990234  RC         stretches 3.65-6.79, 7.44-14.08    X_end 14.075 (dead) rm_end -32.8616 throat r_end 0.068 dead 16966767 events ['collapse']
+   bis_dn_005     A 0.0676081893405372     ratio 0.990312  RC         stretches 3.65-6.50, 8.17-14.66    X_end 14.655 (dead) rm_end -45.7058 throat r_end 0.107 dead 16448612 events ['collapse']
+   bise_dn_007    A 0.0676135228210784     ratio 0.990391  RC         stretches 3.65-6.36, 9.06-15.44    X_end 15.44 (dead) rm_end -52.9453 throat r_end 0.106 dead 15575692 events ['collapse']
+   bise_dn_008    A 0.067616189561349      ratio 0.990430  RC         stretches 3.65-6.30, 9.86-15.97    X_end 15.975 (dead) rm_end -38.2408 throat r_end 0.052 dead 14709193 events ['collapse']
+   bise_dn_009    A 0.0676175229314843     ratio 0.990449  RC         stretches 3.65-6.28, 10.61-17.07   X_end 17.065 (dead) rm_end -72.7019 throat r_end 0.096 dead 13857652 events ['collapse']
+   bise_dn_010    A 0.067618189616552      ratio 0.990459  RC         stretches 3.65-6.27, 11.36-17.54   X_end 17.54 (dead) rm_end -47.0397 throat r_end 0.1 dead 13014397 events ['collapse']
+   bise_dn_011    A 0.0676185229590858     ratio 0.990464  RC         stretches 3.65-6.27, 12.10-18.02   X_end 18.015 (dead) rm_end -26.9159 throat r_end 0.106 dead 12172780 events ['collapse']
+   bise_dn_012    A 0.0676186896303527     ratio 0.990466  RC         stretches 3.65-6.26, 12.85-18.98   X_end 18.975 (dead) rm_end -39.4857 throat r_end 0.089 dead 11328347 events ['collapse']
+   bise_dn_013    A 0.0676187729659862     ratio 0.990468  RC         stretches 3.65-6.26, 13.64-20.04   X_end 20.035 (dead) rm_end -58.8014 throat r_end 0.101 dead 10448413 events ['collapse']
+   bise_dn_014    A 0.0676188146338029     ratio 0.990468  RC         stretches 3.65-6.26, 14.55-20.88   X_end 20.875 (dead) rm_end -47.3669 throat r_end 0.103 dead 9474300 events ['collapse']
+   bise_dn_015    A 0.0676188354677113     ratio 0.990468  RC         stretches 3.65-6.25, 15.84-22.32   X_end 22.315 (dead) rm_end -54.0835 throat r_end 0.114 dead 8154451 events ['collapse']
+   bise_dn_017    A 0.0676188406761884     ratio 0.990469  RC         stretches 3.65-6.25, 16.82-23.46   X_end 23.455 (dead) rm_end -53.0651 throat r_end 0.094 dead 7187062 events ['collapse']
+   bise_dn_018    A 0.0676188432804269     ratio 0.990469  RC         stretches 3.65-6.25, 18.43-25.27   X_end 25.265 (dead) rm_end -68.6917 throat r_end 0.066 dead 5684732 events ['collapse']
+   bise_dn_020    A 0.0676188439314866     ratio 0.990469  RC         stretches 3.65-6.25, 21.04-28.15   X_end 28.15 (dead) rm_end -73.9939 throat r_end 0.107 dead 3513036 events ['collapse']
+   bise_dn_023    A 0.067618844012869      ratio 0.990469  ET         stretches 3.65-6.25                X_end 27.985 (top) rm_end 0.7077 throat r_end 3.458 dead 0 events ['collapse']
+   bise_dn_022    A 0.0676188440942515     ratio 0.990469  ET         stretches 3.65-6.25                X_end 26.135 (top) rm_end 0.7076 throat r_end 4.646 dead 0 events ['collapse']
+   bise_dn_021    A 0.0676188442570164     ratio 0.990469  ET         stretches 3.65-6.25                X_end 25.07 (top) rm_end 0.7076 throat r_end 5.386 dead 0 events ['collapse']
+   bise_dn_019    A 0.0676188445825462     ratio 0.990469  ET         stretches 3.65-6.25                X_end 24.19 (top) rm_end 0.7075 throat r_end 6.022 dead 0 events ['collapse']
+   bise_dn_016    A 0.0676188458846655     ratio 0.990469  ET         stretches 3.65-6.25                X_end 22.925 (top) rm_end 0.7073 throat r_end 6.964 dead 0 events ['collapse']
+   bise_dn_006    A 0.0676188563016196     ratio 0.990469  ET         stretches 3.65-6.25                X_end 20.92 (top) rm_end 0.7071 throat r_end 8.495 dead 0 events ['collapse']
+   bis_dn_004     A 0.0676295232627021     ratio 0.990625  ET         stretches 3.65-6.11                X_end 14.01 (top) rm_end 0.7059 throat r_end 13.983 dead 0 events ['collapse']
+   bis_dn_003     A 0.0676721911070318     ratio 0.991250  ET         stretches 3.66-5.77                X_end 12.445 (top) rm_end 0.7057 throat r_end 15.257 dead 0 events ['collapse']
+   bis_dn_002     A 0.0677575267956914     ratio 0.992500  ET         stretches 3.66-5.44                X_end 11.525 (top) rm_end 0.7055 throat r_end 16.009 dead 0 events ['collapse']
+   bis_dn_001     A 0.0679281981730105     ratio 0.995000  ET         stretches 3.66-5.09                X_end 10.76 (top) rm_end 0.7053 throat r_end 16.643 dead 0 events ['collapse']
+   d0.0001_m      A 0.0681695509276488     ratio 0.998535  ET         stretches 3.67-4.83                X_end 10.21 (top) rm_end 0.7052 throat r_end 17.101 dead 0 events ['collapse']
+   d1e-06_m       A 0.0682685509276488     ratio 0.999985  ET         stretches 3.68-4.75                X_end 10.055 (top) rm_end 0.7052 throat r_end 17.234 dead 0 events ['collapse']
+   ref_m          A 0.0682695409276488     ratio 1.000000  ET         stretches 3.68-4.75                X_end 10.055 (top) rm_end 0.7052 throat r_end 17.235 dead 0 events ['collapse']
+   ref_p          A 0.0682695609276488     ratio 1.000000  ET         stretches 3.68-4.75                X_end 10.055 (top) rm_end 0.7052 throat r_end 17.235 dead 0 events ['expand']
+   d1e-06_p       A 0.0682705509276488     ratio 1.000015  ET         stretches 3.68-4.75                X_end 10.05 (top) rm_end 0.7052 throat r_end 17.236 dead 0 events ['expand']
+   d0.0001_p      A 0.0683695509276488     ratio 1.001465  ET         stretches 3.68-4.68                X_end 9.92 (top) rm_end 0.7052 throat r_end 17.35 dead 0 events ['expand']
+   up_1.01        A 0.0689522464369253     ratio 1.010000  ET         stretches 3.71-4.39                X_end 9.375 (top) rm_end 0.7051 throat r_end 17.819 dead 0 events ['expand']
+   up_1.02        A 0.0696349419462018     ratio 1.020000  ET         stretches 3.75-4.16                X_end 8.98 (top) rm_end 0.705 throat r_end 18.164 dead 0 events ['expand']
+   up_1.03        A 0.0703176374554783     ratio 1.030000  U          stretches -                        X_end 8.705 (top) rm_end 0.705 throat r_end 18.414 dead 0 events ['expand']
+   up_1.05        A 0.0716830284740312     ratio 1.050000  ET         stretches -                        X_end 8.31 (top) rm_end 0.7049 throat r_end 18.781 dead 0 events ['expand']
+   up_1.07        A 0.0730484194925842     ratio 1.070000  ET         stretches -                        X_end 8.03 (top) rm_end 0.7048 throat r_end 19.054 dead 0 events ['expand']
+   up_1.1         A 0.0750965060204137     ratio 1.100000  ET         stretches -                        X_end 7.715 (top) rm_end 0.7047 throat r_end 19.375 dead 0 events ['expand']
+   d0.01_p        A 0.0782695509276488     ratio 1.146478  ET         stretches -                        X_end 7.36 (top) rm_end 0.7047 throat r_end 19.766 dead 0 events ['expand']
+   up_1.15        A 0.0785099835667961     ratio 1.150000  ET         stretches -                        X_end 7.34 (top) rm_end 0.7047 throat r_end 19.792 dead 0 events ['expand']
+   up_1.2         A 0.0819234611131785     ratio 1.200000  ET         stretches -                        X_end 7.06 (top) rm_end 0.7046 throat r_end 20.129 dead 0 events ['expand']
+   up_1.3         A 0.0887504162059434     ratio 1.300000  ET         stretches -                        X_end 6.645 (top) rm_end 0.7045 throat r_end 20.693 dead 0 events ['expand']
+   up_1.5         A 0.102404326391473      ratio 1.500000  ET         stretches -                        X_end 6.085 (top) rm_end 0.7045 throat r_end 21.644 dead 0 events ['expand']
+   up_1.7         A 0.116058236577003      ratio 1.700000  ET         stretches -                        X_end 5.68 (top) rm_end 0.7044 throat r_end 22.526 dead 0 events ['expand']
+   up_2           A 0.136539101855298      ratio 2.000000  ET         stretches -                        X_end 5.22 (top) rm_end 0.7043 throat r_end 23.863 dead 0 events ['expand']
+   up_3           A 0.204808652782946      ratio 3.000000  ET         stretches -                        X_end 4.22 (top) rm_end 0.7043 throat r_end 26.727 dead 0 events ['expand']
+   up_5           A 0.341347754638244      ratio 5.000000  ET         stretches -                        X_end 2.86 (top) rm_end 0.7057 throat r_end 23.943 dead 0 events ['expand']
+   up_10          A 0.682695509276488      ratio 10.000000 ET         stretches -                        X_end 2.585 (top) rm_end 0.7059 throat r_end 20.498 dead 0 events ['expand']
+   scan dn: first LT None, first LT or LTd 0.99 of 14 points
+   scan up: first LT None, first LT or LTd None of 15 points
+   bisect dn: bracket (0.0676023349309044, 0.06760233484952194) width 8.138e-11 ratio 0.990227 / 0.990227; ends RC (in) | LTd (out); 23 steps; labels seen ['ET', 'LTd', 'RC']
+     label runs along A inside the first bracket (A low to high): LTd [0.990000, 0.990227]; RC [0.990227, 0.990469]; ET [0.990469, 1.000000]
+   bisect dn ET edge (post hoc): bracket (0.067618844012869, 0.06761884393148655) width 8.138e-11 ratio 0.990469 / 0.990469; ends ET (in) | RC (out); 23 steps; labels seen ['ET', 'RC']
+     end in: ET class ET, stretches 3.65-6.25, X_end 27.985 (top)
+     end out: RC class RC, stretches 3.65-6.25, 21.04-28.15, X_end 28.150000000000002 (dead)
+     label runs along A inside the first bracket (A low to high): LTd [0.990000, 0.990227]; RC [0.990227, 0.990469]; ET [0.990469, 1.000000]
+B 0.15 h 0.01 p*_h 0.0355977107489292: 2 points
+   ref_m          A 0.0355977007489292     ratio 1.000000  RC         stretches 3.62-7.21, 12.47-17.46   X_end 17.46 (dead) rm_end -14.397 throat r_end 0.084 dead 2643917 events ['collapse']
+   ref_p          A 0.0355977207489292     ratio 1.000000  ET         stretches 3.62-7.20                X_end 17.63 (top) rm_end 0.7053 throat r_end 12.087 dead 0 events ['expand']
+B 0.15 h 0.005 p*_h 0.035582016453166165: 2 points
+   ref_m          A 0.0355820064531662     ratio 1.000000  RC         stretches 3.62-7.21, 12.47-18.13   X_end 18.13 (dead) rm_end -49.477 throat r_end 0.082 dead 10571807 events ['collapse']
+   ref_p          A 0.0355820264531662     ratio 1.000000  ET         stretches 3.62-7.21                X_end 17.63 (top) rm_end 0.7053 throat r_end 12.089 dead 0 events ['expand']
+B 0.155 h 0.01 p*_h 0.038270864418749995: 2 points
+   ref_m          A 0.03827085441875       ratio 1.000000  RC         stretches 3.62-7.09, 12.76-17.67   X_end 17.67 (dead) rm_end -11.58 throat r_end 0.117 dead 2601279 events ['collapse']
+   ref_p          A 0.03827087441875       ratio 1.000000  ET         stretches 3.62-7.09                X_end 17.91 (top) rm_end 0.7055 throat r_end 11.742 dead 0 events ['expand']
+B 0.155 h 0.005 p*_h 0.03825537577042552: 2 points
+   ref_m          A 0.0382553657704255     ratio 1.000000  RC         stretches 3.62-7.09, 12.76-18.21   X_end 18.215 (dead) rm_end -29.711 throat r_end 0.065 dead 10401355 events ['collapse']
+   ref_p          A 0.0382553857704255     ratio 1.000000  ET         stretches 3.62-7.09                X_end 17.91 (top) rm_end 0.7055 throat r_end 11.744 dead 0 events ['expand']
+exit 0
+
+## gaps
+trapped runs without merging (a gap above 1.5 h splits) and the gaps between them, from the stored tables; the reader's merge gap is 0.5
+B 0.175 h 0.01
+   dn_0             ratio 0.000000  LTd  merged 1 unmerged 1  rm_min -1.4419e+01 (391 crossings below the cut)  runs 2.200-6.100
+   dn_0.1           ratio 0.100000  LTd  merged 1 unmerged 1  rm_min -1.9007e+01 (400 crossings below the cut)  runs 2.270-6.260
+   dn_0.3           ratio 0.300000  LTd  merged 1 unmerged 1  rm_min -3.0057e+01 (421 crossings below the cut)  runs 2.440-6.640
+   dn_0.5           ratio 0.500000  LTd  merged 1 unmerged 2  rm_min -1.3641e+01 (379 crossings below the cut)  runs 2.640-3.000, 3.080-6.490  gaps 0.080
+   dn_0.6           ratio 0.600000  LTd  merged 1 unmerged 1  rm_min -1.9940e+01 (358 crossings below the cut)  runs 3.240-6.810
+   dn_0.7           ratio 0.700000  LTd  merged 1 unmerged 1  rm_min -2.3282e+01 (376 crossings below the cut)  runs 3.330-7.080
+   dn_0.8           ratio 0.800000  LTd  merged 1 unmerged 1  rm_min -2.3938e+01 (398 crossings below the cut)  runs 3.410-7.380
+   d0.01_m          ratio 0.801567  LTd  merged 1 unmerged 1  rm_min -1.2798e+01 (371 crossings below the cut)  runs 3.410-7.110
+   dn_0.85          ratio 0.850000  LTd  merged 1 unmerged 1  rm_min -1.3729e+01 (391 crossings below the cut)  runs 3.450-7.350
+   dn_0.9           ratio 0.900000  LTd  merged 1 unmerged 1  rm_min -2.6391e+01 (447 crossings below the cut)  runs 3.500-7.960
+   dn_0.93          ratio 0.930000  LTd  merged 1 unmerged 1  rm_min -3.0505e+01 (481 crossings below the cut)  runs 3.530-8.330
+   dn_0.95          ratio 0.950000  LTd  merged 1 unmerged 1  rm_min -1.5441e+01 (475 crossings below the cut)  runs 3.560-8.300
+   dn_0.97          ratio 0.970000  LTd  merged 1 unmerged 1  rm_min -2.9918e+01 (550 crossings below the cut)  runs 3.590-9.080
+   dn_0.98          ratio 0.980000  LTd  merged 1 unmerged 1  rm_min -1.2272e+01 (550 crossings below the cut)  runs 3.610-9.100
+   dn_0.99          ratio 0.990000  LTd  merged 1 unmerged 1  rm_min -3.0518e+01 (681 crossings below the cut)  runs 3.630-10.430
+   bisend_dn_out    ratio 0.994811  LTd  merged 1 unmerged 2  rm_min -2.5099e+01 (968 crossings below the cut)  runs 3.640-7.200, 7.700-13.800  gaps 0.500
+   bisend_dn_in     ratio 0.994811  RC   merged 2 unmerged 2  rm_min -2.5071e+01 (967 crossings below the cut)  runs 3.640-7.190, 7.700-13.800  gaps 0.510
+   bisend_dn_et_out ratio 0.994900  RC   merged 2 unmerged 2  rm_min -1.5238e+01 (849 crossings below the cut)  runs 3.640-6.670, 20.450-25.890  gaps 13.780
+   bisend_dn_et_in  ratio 0.994900  ET   merged 1 unmerged 1  rm_min -2.7912e-02 (304 crossings below the cut)  runs 3.640-6.670
+   d0.0001_m        ratio 0.998016  ET   merged 1 unmerged 1  rm_min -2.5794e-02 (166 crossings below the cut)  runs 3.640-5.290
+   d1e-06_m         ratio 0.999980  ET   merged 1 unmerged 1  rm_min -2.4480e-02 (142 crossings below the cut)  runs 3.650-5.060
+   ref_m            ratio 1.000000  ET   merged 1 unmerged 1  rm_min -2.4467e-02 (142 crossings below the cut)  runs 3.650-5.060
+   ref_p            ratio 1.000000  ET   merged 1 unmerged 1  rm_min -2.4467e-02 (142 crossings below the cut)  runs 3.650-5.060
+   d1e-06_p         ratio 1.000020  ET   merged 1 unmerged 1  rm_min -2.4454e-02 (142 crossings below the cut)  runs 3.650-5.060
+   d0.0001_p        ratio 1.001984  ET   merged 1 unmerged 1  rm_min -2.3151e-02 (126 crossings below the cut)  runs 3.650-4.900
+   up_1.01          ratio 1.010000  ET   merged 1 unmerged 1  rm_min -1.7962e-02 (87 crossings below the cut)  runs 3.670-4.530
+   up_1.02          ratio 1.020000  ET   merged 1 unmerged 1  rm_min -1.1691e-02 (56 crossings below the cut)  runs 3.710-4.260
+   up_1.03          ratio 1.030000  ET   merged 1 unmerged 1  rm_min -5.5830e-03 (32 crossings below the cut)  runs 3.760-4.070
+   up_1.05          ratio 1.050000  ET   merged 0 unmerged 0  rm_min +2.1064e-03 (0 crossings below the cut)  runs 
+   up_1.07          ratio 1.070000  ET   merged 0 unmerged 0  rm_min +2.1486e-03 (0 crossings below the cut)  runs 
+   up_1.1           ratio 1.100000  ET   merged 0 unmerged 0  rm_min +2.2118e-03 (0 crossings below the cut)  runs 
+   up_1.15          ratio 1.150000  ET   merged 0 unmerged 0  rm_min +2.3172e-03 (0 crossings below the cut)  runs 
+   d0.01_p          ratio 1.198433  ET   merged 0 unmerged 0  rm_min +2.4193e-03 (0 crossings below the cut)  runs 
+   up_1.2           ratio 1.200000  ET   merged 0 unmerged 0  rm_min +2.4226e-03 (0 crossings below the cut)  runs 
+   up_1.3           ratio 1.300000  ET   merged 0 unmerged 0  rm_min +2.6337e-03 (0 crossings below the cut)  runs 
+   up_1.5           ratio 1.500000  ET   merged 0 unmerged 0  rm_min +3.0564e-03 (0 crossings below the cut)  runs 
+   up_1.7           ratio 1.700000  ET   merged 0 unmerged 0  rm_min +3.4799e-03 (0 crossings below the cut)  runs 
+   up_2             ratio 2.000000  ET   merged 0 unmerged 0  rm_min +4.1167e-03 (0 crossings below the cut)  runs 
+   up_3             ratio 3.000000  ET   merged 0 unmerged 0  rm_min +6.2529e-03 (0 crossings below the cut)  runs 
+   up_5             ratio 5.000000  ET   merged 0 unmerged 0  rm_min +1.0587e-02 (0 crossings below the cut)  runs 
+   up_10            ratio 10.000000 ET   merged 0 unmerged 0  rm_min +2.1790e-02 (0 crossings below the cut)  runs 
+B 0.175 h 0.005
+   dn_0             ratio 0.000000  LTd  merged 1 unmerged 1  rm_min -2.7276e+01 (871 crossings below the cut)  runs 2.195-6.545
+   dn_0.1           ratio 0.100000  LTd  merged 1 unmerged 1  rm_min -2.6222e+01 (866 crossings below the cut)  runs 2.270-6.595
+   dn_0.3           ratio 0.300000  LTd  merged 1 unmerged 1  rm_min -5.8393e+01 (942 crossings below the cut)  runs 2.435-7.140
+   dn_0.5           ratio 0.500000  LTd  merged 1 unmerged 2  rm_min -4.0131e+01 (891 crossings below the cut)  runs 2.640-3.000, 3.075-7.160  gaps 0.075
+   dn_0.6           ratio 0.600000  LTd  merged 1 unmerged 1  rm_min -3.0609e+01 (789 crossings below the cut)  runs 3.240-7.180
+   dn_0.7           ratio 0.700000  LTd  merged 1 unmerged 1  rm_min -4.1347e+01 (839 crossings below the cut)  runs 3.325-7.515
+   dn_0.8           ratio 0.800000  LTd  merged 1 unmerged 1  rm_min -4.5207e+01 (889 crossings below the cut)  runs 3.405-7.845
+   d0.01_m          ratio 0.801561  LTd  merged 1 unmerged 1  rm_min -4.0512e+01 (878 crossings below the cut)  runs 3.410-7.795
+   dn_0.85          ratio 0.850000  LTd  merged 1 unmerged 1  rm_min -4.9805e+01 (932 crossings below the cut)  runs 3.450-8.105
+   dn_0.9           ratio 0.900000  LTd  merged 1 unmerged 1  rm_min -2.3123e+01 (917 crossings below the cut)  runs 3.500-8.080
+   dn_0.93          ratio 0.930000  LTd  merged 1 unmerged 1  rm_min -3.2977e+01 (998 crossings below the cut)  runs 3.530-8.515
+   dn_0.95          ratio 0.950000  LTd  merged 1 unmerged 1  rm_min -3.4351e+01 (1054 crossings below the cut)  runs 3.560-8.825
+   dn_0.97          ratio 0.970000  LTd  merged 1 unmerged 1  rm_min -2.3568e+01 (1112 crossings below the cut)  runs 3.585-9.140
+   dn_0.98          ratio 0.980000  LTd  merged 1 unmerged 1  rm_min -2.9624e+01 (1212 crossings below the cut)  runs 3.605-9.660
+   dn_0.99          ratio 0.990000  LTd  merged 1 unmerged 1  rm_min -5.5456e+01 (1459 crossings below the cut)  runs 3.625-10.915
+   bisend_dn_out    ratio 0.994552  LTd  merged 1 unmerged 2  rm_min -3.7538e+01 (2005 crossings below the cut)  runs 3.635-7.200, 7.700-14.150  gaps 0.500
+   bisend_dn_in     ratio 0.994552  RC   merged 2 unmerged 2  rm_min -3.7485e+01 (2004 crossings below the cut)  runs 3.635-7.195, 7.700-14.150  gaps 0.505
+   bisend_dn_et_out ratio 0.994640  RC   merged 2 unmerged 2  rm_min -5.4977e+01 (1854 crossings below the cut)  runs 3.635-6.675, 19.365-25.585  gaps 12.690
+   bisend_dn_et_in  ratio 0.994640  ET   merged 1 unmerged 1  rm_min -2.7916e-02 (609 crossings below the cut)  runs 3.635-6.675
+   d0.0001_m        ratio 0.998016  ET   merged 1 unmerged 1  rm_min -2.5625e-02 (325 crossings below the cut)  runs 3.640-5.260
+   d1e-06_m         ratio 0.999980  ET   merged 1 unmerged 1  rm_min -2.4313e-02 (280 crossings below the cut)  runs 3.645-5.040
+   ref_m            ratio 1.000000  ET   merged 1 unmerged 1  rm_min -2.4300e-02 (280 crossings below the cut)  runs 3.645-5.040
+   ref_p            ratio 1.000000  ET   merged 1 unmerged 1  rm_min -2.4300e-02 (280 crossings below the cut)  runs 3.645-5.040
+   d1e-06_p         ratio 1.000020  ET   merged 1 unmerged 1  rm_min -2.4287e-02 (279 crossings below the cut)  runs 3.645-5.035
+   d0.0001_p        ratio 1.001984  ET   merged 1 unmerged 1  rm_min -2.2988e-02 (248 crossings below the cut)  runs 3.650-4.885
+   up_1.01          ratio 1.010000  ET   merged 1 unmerged 1  rm_min -1.7805e-02 (171 crossings below the cut)  runs 3.670-4.520
+   up_1.02          ratio 1.020000  ET   merged 1 unmerged 1  rm_min -1.1539e-02 (112 crossings below the cut)  runs 3.705-4.260
+   up_1.03          ratio 1.030000  ET   merged 1 unmerged 1  rm_min -5.4368e-03 (64 crossings below the cut)  runs 3.755-4.070
+   up_1.05          ratio 1.050000  ET   merged 0 unmerged 0  rm_min +2.0327e-03 (0 crossings below the cut)  runs 
+   up_1.07          ratio 1.070000  ET   merged 0 unmerged 0  rm_min +2.0730e-03 (0 crossings below the cut)  runs 
+   up_1.1           ratio 1.100000  ET   merged 0 unmerged 0  rm_min +2.1336e-03 (0 crossings below the cut)  runs 
+   up_1.15          ratio 1.150000  ET   merged 0 unmerged 0  rm_min +2.2345e-03 (0 crossings below the cut)  runs 
+   d0.01_p          ratio 1.198439  ET   merged 0 unmerged 0  rm_min +2.3323e-03 (0 crossings below the cut)  runs 
+   up_1.2           ratio 1.200000  ET   merged 0 unmerged 0  rm_min +2.3354e-03 (0 crossings below the cut)  runs 
+   up_1.3           ratio 1.300000  ET   merged 0 unmerged 0  rm_min +2.5375e-03 (0 crossings below the cut)  runs 
+   up_1.5           ratio 1.500000  ET   merged 0 unmerged 0  rm_min +2.9422e-03 (0 crossings below the cut)  runs 
+   up_1.7           ratio 1.700000  ET   merged 0 unmerged 0  rm_min +3.3476e-03 (0 crossings below the cut)  runs 
+   up_2             ratio 2.000000  ET   merged 0 unmerged 0  rm_min +3.9572e-03 (0 crossings below the cut)  runs 
+   up_3             ratio 3.000000  ET   merged 0 unmerged 0  rm_min +6.0015e-03 (0 crossings below the cut)  runs 
+   up_5             ratio 5.000000  ET   merged 0 unmerged 0  rm_min +1.0147e-02 (0 crossings below the cut)  runs 
+   up_10            ratio 10.000000 ET   merged 0 unmerged 0  rm_min +2.0848e-02 (0 crossings below the cut)  runs 
+B 0.2 h 0.01
+   dn_0             ratio 0.000000  LTd  merged 1 unmerged 1  rm_min -2.0152e+01 (429 crossings below the cut)  runs 2.180-6.460
+   dn_0.1           ratio 0.100000  LTd  merged 1 unmerged 1  rm_min -2.6650e+01 (443 crossings below the cut)  runs 2.260-6.680
+   dn_0.3           ratio 0.300000  LTd  merged 1 unmerged 1  rm_min -2.4532e+01 (436 crossings below the cut)  runs 2.440-6.790
+   dn_0.5           ratio 0.500000  LTd  merged 1 unmerged 2  rm_min -2.5979e+01 (418 crossings below the cut)  runs 2.670-2.930, 3.130-7.030  gaps 0.200
+   dn_0.6           ratio 0.600000  LTd  merged 1 unmerged 1  rm_min -1.8331e+01 (381 crossings below the cut)  runs 3.260-7.060
+   dn_0.7           ratio 0.700000  LTd  merged 1 unmerged 1  rm_min -1.4109e+01 (373 crossings below the cut)  runs 3.340-7.060
+   dn_0.8           ratio 0.800000  LTd  merged 1 unmerged 1  rm_min -1.8042e+01 (407 crossings below the cut)  runs 3.420-7.480
+   dn_0.85          ratio 0.850000  LTd  merged 1 unmerged 1  rm_min -1.5385e+01 (417 crossings below the cut)  runs 3.470-7.630
+   d0.01_m          ratio 0.853533  LTd  merged 1 unmerged 1  rm_min -2.4505e+01 (442 crossings below the cut)  runs 3.470-7.880
+   dn_0.9           ratio 0.900000  LTd  merged 1 unmerged 1  rm_min -2.2500e+01 (465 crossings below the cut)  runs 3.520-8.160
+   dn_0.93          ratio 0.930000  LTd  merged 1 unmerged 1  rm_min -2.9550e+01 (510 crossings below the cut)  runs 3.550-8.640
+   dn_0.95          ratio 0.950000  LTd  merged 1 unmerged 1  rm_min -3.3021e+01 (547 crossings below the cut)  runs 3.580-9.040
+   dn_0.97          ratio 0.970000  LTd  merged 1 unmerged 1  rm_min -1.3368e+01 (558 crossings below the cut)  runs 3.610-9.180
+   dn_0.98          ratio 0.980000  LTd  merged 1 unmerged 1  rm_min -1.7937e+01 (630 crossings below the cut)  runs 3.630-9.920
+   dn_0.99          ratio 0.990000  LTd  merged 1 unmerged 1  rm_min -2.0935e+01 (911 crossings below the cut)  runs 3.650-12.750
+   bisend_dn_out    ratio 0.990341  LTd  merged 1 unmerged 2  rm_min -1.7473e+01 (940 crossings below the cut)  runs 3.650-6.850, 7.350-13.530  gaps 0.500
+   bisend_dn_in     ratio 0.990341  RC   merged 2 unmerged 2  rm_min -1.7471e+01 (939 crossings below the cut)  runs 3.650-6.840, 7.350-13.530  gaps 0.510
+   bisend_dn_et_out ratio 0.990583  RC   merged 2 unmerged 2  rm_min -2.7140e+01 (889 crossings below the cut)  runs 3.650-6.250, 21.000-27.270  gaps 14.750
+   bisend_dn_et_in  ratio 0.990583  ET   merged 1 unmerged 1  rm_min -3.3940e-02 (261 crossings below the cut)  runs 3.650-6.250
+   d0.0001_m        ratio 0.998535  ET   merged 1 unmerged 1  rm_min -2.6970e-02 (117 crossings below the cut)  runs 3.670-4.830
+   d1e-06_m         ratio 0.999985  ET   merged 1 unmerged 1  rm_min -2.5730e-02 (108 crossings below the cut)  runs 3.680-4.750
+   ref_m            ratio 1.000000  ET   merged 1 unmerged 1  rm_min -2.5717e-02 (108 crossings below the cut)  runs 3.680-4.750
+   ref_p            ratio 1.000000  ET   merged 1 unmerged 1  rm_min -2.5717e-02 (108 crossings below the cut)  runs 3.680-4.750
+   d1e-06_p         ratio 1.000015  ET   merged 1 unmerged 1  rm_min -2.5704e-02 (108 crossings below the cut)  runs 3.680-4.750
+   d0.0001_p        ratio 1.001465  ET   merged 1 unmerged 1  rm_min -2.4464e-02 (101 crossings below the cut)  runs 3.680-4.680
+   up_1.01          ratio 1.010000  ET   merged 1 unmerged 1  rm_min -1.7304e-02 (69 crossings below the cut)  runs 3.710-4.390
+   up_1.02          ratio 1.020000  ET   merged 1 unmerged 1  rm_min -9.1080e-03 (41 crossings below the cut)  runs 3.760-4.160
+   up_1.03          ratio 1.030000  U    merged 0 unmerged 0  rm_min -1.0783e-03 (4 crossings below the cut)  runs 
+   up_1.05          ratio 1.050000  ET   merged 0 unmerged 0  rm_min +2.8692e-03 (0 crossings below the cut)  runs 
+   up_1.07          ratio 1.070000  ET   merged 0 unmerged 0  rm_min +2.9264e-03 (0 crossings below the cut)  runs 
+   up_1.1           ratio 1.100000  ET   merged 0 unmerged 0  rm_min +3.0124e-03 (0 crossings below the cut)  runs 
+   d0.01_p          ratio 1.146467  ET   merged 0 unmerged 0  rm_min +3.1456e-03 (0 crossings below the cut)  runs 
+   up_1.15          ratio 1.150000  ET   merged 0 unmerged 0  rm_min +3.1557e-03 (0 crossings below the cut)  runs 
+   up_1.2           ratio 1.200000  ET   merged 0 unmerged 0  rm_min +3.2992e-03 (0 crossings below the cut)  runs 
+   up_1.3           ratio 1.300000  ET   merged 0 unmerged 0  rm_min +3.5863e-03 (0 crossings below the cut)  runs 
+   up_1.5           ratio 1.500000  ET   merged 0 unmerged 0  rm_min +4.1618e-03 (0 crossings below the cut)  runs 
+   up_1.7           ratio 1.700000  ET   merged 0 unmerged 0  rm_min +4.7387e-03 (0 crossings below the cut)  runs 
+   up_2             ratio 2.000000  ET   merged 0 unmerged 0  rm_min +5.6070e-03 (0 crossings below the cut)  runs 
+   up_3             ratio 3.000000  ET   merged 0 unmerged 0  rm_min +8.5257e-03 (0 crossings below the cut)  runs 
+   up_5             ratio 5.000000  ET   merged 0 unmerged 0  rm_min +1.4478e-02 (0 crossings below the cut)  runs 
+   up_10            ratio 10.000000 ET   merged 0 unmerged 0  rm_min +3.0037e-02 (0 crossings below the cut)  runs 
+B 0.2 h 0.005
+   dn_0             ratio 0.000000  LTd  merged 1 unmerged 1  rm_min -2.8588e+01 (946 crossings below the cut)  runs 2.175-6.900
+   dn_0.1           ratio 0.100000  LTd  merged 1 unmerged 1  rm_min -4.0552e+01 (974 crossings below the cut)  runs 2.260-7.125
+   dn_0.3           ratio 0.300000  LTd  merged 1 unmerged 1  rm_min -3.6073e+01 (955 crossings below the cut)  runs 2.440-7.210
+   dn_0.5           ratio 0.500000  LTd  merged 1 unmerged 2  rm_min -4.1279e+01 (925 crossings below the cut)  runs 2.670-2.930, 3.125-7.480  gaps 0.195
+   dn_0.6           ratio 0.600000  LTd  merged 1 unmerged 1  rm_min -2.7681e+01 (833 crossings below the cut)  runs 3.255-7.415
+   dn_0.7           ratio 0.700000  LTd  merged 1 unmerged 1  rm_min -3.8338e+01 (887 crossings below the cut)  runs 3.340-7.770
+   dn_0.8           ratio 0.800000  LTd  merged 1 unmerged 1  rm_min -2.7540e+01 (902 crossings below the cut)  runs 3.420-7.925
+   dn_0.85          ratio 0.850000  LTd  merged 1 unmerged 1  rm_min -5.1136e+01 (995 crossings below the cut)  runs 3.465-8.435
+   d0.01_m          ratio 0.853522  LTd  merged 1 unmerged 1  rm_min -4.0852e+01 (975 crossings below the cut)  runs 3.465-8.335
+   dn_0.9           ratio 0.900000  LTd  merged 1 unmerged 1  rm_min -3.7392e+01 (1020 crossings below the cut)  runs 3.515-8.610
+   dn_0.93          ratio 0.930000  LTd  merged 1 unmerged 1  rm_min -3.0440e+01 (1069 crossings below the cut)  runs 3.550-8.890
+   dn_0.95          ratio 0.950000  LTd  merged 1 unmerged 1  rm_min -3.0009e+01 (1120 crossings below the cut)  runs 3.575-9.170
+   dn_0.97          ratio 0.970000  LTd  merged 1 unmerged 1  rm_min -2.4027e+01 (1212 crossings below the cut)  runs 3.610-9.665
+   dn_0.98          ratio 0.980000  LTd  merged 1 unmerged 1  rm_min -2.7337e+01 (1341 crossings below the cut)  runs 3.630-10.330
+   dn_0.99          ratio 0.990000  LTd  merged 1 unmerged 1  rm_min -6.1124e+01 (2015 crossings below the cut)  runs 3.650-13.720
+   bisend_dn_out    ratio 0.990227  LTd  merged 1 unmerged 2  rm_min -5.8292e+01 (2042 crossings below the cut)  runs 3.650-6.845, 7.345-14.350  gaps 0.500
+   bisend_dn_in     ratio 0.990227  RC   merged 2 unmerged 2  rm_min -5.8233e+01 (2041 crossings below the cut)  runs 3.650-6.845, 7.350-14.350  gaps 0.505
+   bisend_dn_et_out ratio 0.990469  RC   merged 2 unmerged 2  rm_min -7.3994e+01 (1946 crossings below the cut)  runs 3.650-6.255, 21.035-28.150  gaps 14.780
+   bisend_dn_et_in  ratio 0.990469  ET   merged 1 unmerged 1  rm_min -3.3945e-02 (522 crossings below the cut)  runs 3.650-6.255
+   d0.0001_m        ratio 0.998535  ET   merged 1 unmerged 1  rm_min -2.6882e-02 (233 crossings below the cut)  runs 3.670-4.830
+   d1e-06_m         ratio 0.999985  ET   merged 1 unmerged 1  rm_min -2.5639e-02 (216 crossings below the cut)  runs 3.675-4.750
+   ref_m            ratio 1.000000  ET   merged 1 unmerged 1  rm_min -2.5627e-02 (216 crossings below the cut)  runs 3.675-4.750
+   ref_p            ratio 1.000000  ET   merged 1 unmerged 1  rm_min -2.5627e-02 (216 crossings below the cut)  runs 3.675-4.750
+   d1e-06_p         ratio 1.000015  ET   merged 1 unmerged 1  rm_min -2.5614e-02 (216 crossings below the cut)  runs 3.675-4.750
+   d0.0001_p        ratio 1.001465  ET   merged 1 unmerged 1  rm_min -2.4378e-02 (201 crossings below the cut)  runs 3.680-4.680
+   up_1.01          ratio 1.010000  ET   merged 1 unmerged 1  rm_min -1.7219e-02 (137 crossings below the cut)  runs 3.710-4.390
+   up_1.02          ratio 1.020000  ET   merged 1 unmerged 1  rm_min -9.0309e-03 (82 crossings below the cut)  runs 3.755-4.160
+   up_1.03          ratio 1.030000  U    merged 0 unmerged 0  rm_min -1.0029e-03 (2 crossings below the cut)  runs 
+   up_1.05          ratio 1.050000  ET   merged 0 unmerged 0  rm_min +2.7636e-03 (0 crossings below the cut)  runs 
+   up_1.07          ratio 1.070000  ET   merged 0 unmerged 0  rm_min +2.8185e-03 (0 crossings below the cut)  runs 
+   up_1.1           ratio 1.100000  ET   merged 0 unmerged 0  rm_min +2.9008e-03 (0 crossings below the cut)  runs 
+   d0.01_p          ratio 1.146478  ET   merged 0 unmerged 0  rm_min +3.0283e-03 (0 crossings below the cut)  runs 
+   up_1.15          ratio 1.150000  ET   merged 0 unmerged 0  rm_min +3.0380e-03 (0 crossings below the cut)  runs 
+   up_1.2           ratio 1.200000  ET   merged 0 unmerged 0  rm_min +3.1753e-03 (0 crossings below the cut)  runs 
+   up_1.3           ratio 1.300000  ET   merged 0 unmerged 0  rm_min +3.4502e-03 (0 crossings below the cut)  runs 
+   up_1.5           ratio 1.500000  ET   merged 0 unmerged 0  rm_min +4.0010e-03 (0 crossings below the cut)  runs 
+   up_1.7           ratio 1.700000  ET   merged 0 unmerged 0  rm_min +4.5531e-03 (0 crossings below the cut)  runs 
+   up_2             ratio 2.000000  ET   merged 0 unmerged 0  rm_min +5.3840e-03 (0 crossings below the cut)  runs 
+   up_3             ratio 3.000000  ET   merged 0 unmerged 0  rm_min +8.1762e-03 (0 crossings below the cut)  runs 
+   up_5             ratio 5.000000  ET   merged 0 unmerged 0  rm_min +1.3866e-02 (0 crossings below the cut)  runs 
+   up_10            ratio 10.000000 ET   merged 0 unmerged 0  rm_min +2.8714e-02 (0 crossings below the cut)  runs 
+exit 0
+
+## edgescale
+start x+ of the second trapped run of the RC reads of the ET-edge bisection against the distance to the edge (the bracket's midpoint); window 2 widths <= dist <= 0.0001 A
+B 0.175 h 0.01: edge A = 0.05013786816282728 (bracket width 6.01e-11), 5 reads
+   bise_dn_008  ratio 0.9948827156  dist 8.6906e-07  ln dist -13.9558  start 9.770
+   bise_dn_010  ratio 0.9948924810  dist 3.7694e-07  ln dist -14.7912  start 10.590
+   bise_dn_011  ratio 0.9948973638  dist 1.3087e-07  ln dist -15.8490  start 11.600
+   bise_dn_012  ratio 0.9948998051  dist 7.8397e-09  ln dist -18.6641  start 14.190
+   bise_dn_016  ratio 0.9948999577  dist 1.5019e-10  ln dist -22.6192  start 17.970
+   least squares start = c + s ln(dist): s = -0.9430 per e-fold, c = -3.373, rms of the residuals 0.024 (a spread about the line, not an error of s); start 9.77 at dist 8.69e-07 to 17.97 at 1.50e-10
+B 0.175 h 0.005: edge A = 0.050123330052455964 (bracket width 6.01e-11), 6 reads
+   bise_dn_009  ratio 0.9946288144  dist 5.7781e-07  ln dist -14.3640  start 10.175
+   bise_dn_010  ratio 0.9946385798  dist 8.5693e-08  ln dist -16.2725  start 11.990
+   bise_dn_013  ratio 0.9946398005  dist 2.4179e-08  ln dist -17.5378  start 13.155
+   bise_dn_015  ratio 0.9946401057  dist 8.8006e-09  ln dist -18.5484  start 14.085
+   bise_dn_016  ratio 0.9946402583  dist 1.1113e-09  ln dist -20.6177  start 15.980
+   bise_dn_019  ratio 0.9946402773  dist 1.5018e-10  ln dist -22.6192  start 17.835
+   least squares start = c + s ln(dist): s = -0.9255 per e-fold, c = -3.091, rms of the residuals 0.017 (a spread about the line, not an error of s); start 10.18 at dist 5.78e-07 to 17.84 at 1.50e-10
+B 0.2 h 0.01: edge A = 0.06763193312193555 (bracket width 8.14e-11), 10 reads
+   bise_dn_007  ratio 0.9905468670  dist 2.4454e-06  ln dist -12.9213  start 9.950
+   bise_dn_009  ratio 0.9905663980  dist 1.1120e-06  ln dist -13.7094  start 10.800
+   bise_dn_010  ratio 0.9905761634  dist 4.4524e-07  ln dist -14.6247  start 11.760
+   bise_dn_011  ratio 0.9905810462  dist 1.1187e-07  ln dist -16.0059  start 13.180
+   bise_dn_013  ratio 0.9905822669  dist 2.8527e-08  ln dist -17.3724  start 14.590
+   bise_dn_015  ratio 0.9905825720  dist 7.6912e-09  ln dist -18.6832  start 15.940
+   bise_dn_017  ratio 0.9905826483  dist 2.4824e-09  ln dist -19.8141  start 17.110
+   bise_dn_019  ratio 0.9905826674  dist 1.1801e-09  ln dist -20.5576  start 17.880
+   bise_dn_020  ratio 0.9905826769  dist 5.2903e-10  ln dist -21.3600  start 18.700
+   bise_dn_021  ratio 0.9905826817  dist 2.0347e-10  ln dist -22.3155  start 19.650
+   least squares start = c + s ln(dist): s = -1.0324 per e-fold, c = -3.356, rms of the residuals 0.018 (a spread about the line, not an error of s); start 9.95 at dist 2.45e-06 to 19.65 at 2.03e-10
+B 0.2 h 0.005: edge A = 0.06761884397217777 (bracket width 8.14e-11), 11 reads
+   bise_dn_007  ratio 0.9903906193  dist 5.3212e-06  ln dist -12.1438  start 9.065
+   bise_dn_008  ratio 0.9904296812  dist 2.6544e-06  ln dist -12.8393  start 9.855
+   bise_dn_009  ratio 0.9904492122  dist 1.3210e-06  ln dist -13.5371  start 10.610
+   bise_dn_010  ratio 0.9904589777  dist 6.5436e-07  ln dist -14.2396  start 11.355
+   bise_dn_011  ratio 0.9904638604  dist 3.2101e-07  ln dist -14.9518  start 12.095
+   bise_dn_012  ratio 0.9904663018  dist 1.5434e-07  ln dist -15.6841  start 12.850
+   bise_dn_013  ratio 0.9904675224  dist 7.1006e-08  ln dist -16.4605  start 13.645
+   bise_dn_014  ratio 0.9904681328  dist 2.9338e-08  ln dist -17.3444  start 14.555
+   bise_dn_015  ratio 0.9904684380  dist 8.5045e-09  ln dist -18.5827  start 15.835
+   bise_dn_017  ratio 0.9904685143  dist 3.2960e-09  ln dist -19.5306  start 16.815
+   bise_dn_018  ratio 0.9904685524  dist 6.9175e-10  ln dist -21.0918  start 18.430
+   least squares start = c + s ln(dist): s = -1.0407 per e-fold, c = -3.498, rms of the residuals 0.030 (a spread about the line, not an error of s); start 9.06 at dist 5.32e-06 to 18.43 at 6.92e-10
+exit 0
