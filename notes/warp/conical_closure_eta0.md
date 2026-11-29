@@ -44,7 +44,9 @@ E + wB and m̂ ∧ dm̂ = (g²/4)η⁴(E − wB) are:
 | closure on η ≠ 0 near 0, analytic family | fails on 0 < |η| < η₁ for every (f, g): F is analytic (Picard–Lindelöf and analytic dependence on F″ = G(η, F, F′), #185 §3), h > 0, S₁₁ < 0, w² > 0 there, so O± are Laurent series with the leading terms above | coefficients **checked symbolically**; analyticity by hand (**proved** from #185 §3) |
 | closure beyond η₁, analytic family | fails on every open subset of the interval (0, η_a) (and, by the mirror, (−η_b, 0)) on which F is real-analytic, h S₁₁ ≠ 0 and w² > 0 (a real pair): the sum S = O₊ + O₋ = 4hE and the product P = O₊O₋ = 4h²(E² − w²B²) are rational in (η, F, F′, F″, F‴), F‴ is analytic by implicit differentiation of N = 0 where ∂N/∂F″ ≠ 0, so S is analytic there and its leading term −8g(f² − 1)/η is nonzero near 0; the zeros of a nonzero analytic function on an interval are isolated, and closure needs S = P = 0 on an open set | **proved** (by hand, identity theorem) from the checked-symbolic leading term; S is meromorphic on the real-analytic interval of the member, so F′ = 0 and S₁₁ = 0 are poles of S, not ends of the argument; it stops at the end of the real member (a fold, an F → 0 end, a pole of F″), which on 188 members and both sides is also the first degeneration (#374, [`conical_degeneration.md`](conical_degeneration.md), **proved**; the ends **numerical evidence**) |
 | closure near 0, F(0) = ±1 families and the even solution | fails on 0 < |η| < η₁ for any solution that is C^∞ at 0 with these jets; whether one exists is #167's question (the series are formal here; #375 gives numerical evidence of a positive radius) | **conditional** (existence); coefficients **checked symbolically** |
-| orders of F needed | the leading coefficient of O₋ needs F through η³ (a₃) on the analytic and F(0) = ±1 families, of O₊ through η⁶ and η⁵; on the even solution η⁶ and η¹⁰. One more order changes nothing (runs with F through a_m, m = 3 … 11 or 14, agree on every common coefficient) | **checked symbolically** (`truncation`) |
+| orders of F needed | the leading coefficient of O₋ needs F through η³ (a₃) on the analytic and F(0) = ±1 families, of O₊ through η⁶ and η⁵; on the even solution η⁶ and η¹⁰. These are the first truncations at which this code's series class certifies the coefficient
+(precision above its power), an upper bound: #428 finds the leading coefficient of O₊ known and final from a₃ (F(0) = ±1) and a₆ (even); the generic
+family is not covered. One more order changes nothing (runs with F through a_m, m = 3 … 11 or 14, agree on every common coefficient) | **checked symbolically** (`truncation`) |
 | the numbers | at (f, g) = (2, 1), η = 0.01, ρ = 1/2: O₊ = −2.5488e-5, O₋ = −1.9473e4, from the coordinate components with numerical derivatives at 40 digits; the series agrees to 1.7e-9 and 8e-17 relative | **numerical evidence** (`coord_num`) |
 
 #172 covers |η| > η₀ of every member with a limit; this note covers |η| < η₁ of the shifts regular at η = 0. The interval between is not covered, and #167 found no
@@ -80,6 +82,9 @@ coefficient by coefficient through the tracked precision, for a truncated and fo
 (`coord_O` of #172), against the series at 12 points on all four families. `symmetry`: F → −F maps O± to −O± (16 coefficients), the mirror η → −η maps sum and
 product to their values at −η, the F(0) = −1 series is the F(0) = 1 series at −g with the sign. What is shared with #172: the hats, `pair`, `EB`. An independent
 rederivation of the pair is #347's.
+#428 ([`conical_closure_eta0_ind2.md`](conical_closure_eta0_ind2.md)) recomputed the F(0) = ±1 families and the even solution with #347's pair and its own
+Taylor recursions: O₊ η²…η⁸, O₋ η⁰…η⁸, h η²…η¹², S₁₁ η⁻²…η⁸ (F(0) = ±1) and O₊ η⁶…η¹⁰, O₋ η²…η¹⁰, h η⁴…η¹⁶, S₁₁ η⁻²…η¹⁰ (even) equal the printed
+series exactly, at five values of g and as identities in ℚ(g) for F(0) = ±1 (*checked symbolically*). It shares only the metric, the normalization and N.
 
 ## 4. Checks and controls
 
