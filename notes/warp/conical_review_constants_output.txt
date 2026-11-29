@@ -1,0 +1,35 @@
+conical_review_constants.py (#488), mutation: none
+PASS eps_form (0.4 s): sympy diff I1: 0, I2: 0; max rel diff to mp.quad 1.16e-50
+PASS eps_deriv (0.1 s): derivative identity residual 0; non-decreasing steps 0
+PASS k1_plant (0.0 s): eta0 32: sup 1.0; eta0 1000: sup 1.0
+PASS eta1_plant (0.0 s): N=7: 7; N=7: 7; N=100: 100; N=100: 100; N=12345: 12345; N=12345: 12345; N=1000000: 1000000; N=1000000: 1000000; mixed(5,100): 4 vs 4; mixed(30000.0,2000000000.0): 481 vs 481
+PASS eta1_eight (0.0 s): eta1 = 79, 137, 114, 323, 3596, 474767, 9526, 2936833 (= #418's)
+PASS lower_hand (0.0 s): real g=0.001: 15.001; plant g=0.001: 15.001; real k_g at zeta=1/2: 4.500000026; plant k_g at zeta=1/2: 4.5 (10 readings)
+PASS root_xcheck (0.2 s): max |e_newton - e_poly| 1.78e-61 (mp), float64 relative 4.20e-16
+PASS lip_plant (0.1 s): 295075 pairs, max ratio 0.999995, fraction above 0.9: 0.0609
+PASS lip_real (0.1 s): 295042 pairs, max ratio 0.951038, fraction above 0.9: 0.0288
+PASS class_chain (0.2 s): 33 trajectories, 123 pairs: max |z|/(k1(1+t)) 0.8772, max Theorem A (c) ratio 0.9337, max (R4) ratio 0.8024
+PASS kp_plant (0.0 s): sup over t of the planted ratio, eight cases: min 1.000000000000, max 1.000000000000
+PASS kpp_plant (0.0 s): sup of the planted ratio, eight cases: min 0.999999999999, max 0.999999999999
+
+F_inf  C  eta_R  g_hi  k_zeta  k1  k'  k''  eps(eta_R)  eta1  eps(eta1)  eta1/eta_R  #418's eta1
+0.001 0 32 1e-06 16 65.35093 1061.615 9.48e-6 2.574072 79 0.4992064 2.469 79
+0.5 -100 56 0.25 16.2525 177.8502 2906.764 2.37 2.560729 137 0.4971327 2.446 137
+1 0 45 1 17.01 120.0677 2059.362 9.48 2.698355 114 0.4940978 2.533 114
+3 0 101 9 25.09 570.2515 14332.7 85.32 4.295961 323 0.4999013 3.198 323
+12 0 381 144 161.44 8265.256 1334504.0 1365.12 34.21184 3596 0.4998801 9.438 3596
+128 0 4048 16384 16563.8 933945.3 1.546974e+10 155320.3 4628.74 474767 0.4999985 117.3 474767
+0.1 -100000 4173 0.01 16.0101 531572.6 8510547.0 0.0948 2.403624 9526 0.4999609 2.283 9526
+0.001 -100000000 1319640 1e-06 16 3.288395e+10 5.261432e+11 9.48e-6 2.355533 2936833 0.4999997 2.225 2936833
+
+bracket (k_zeta = 15 + g_hi, k_g = 9/2) and the eta_R = 100 variant at F_inf = 3:
+  F_inf 0.001 C 0 eta_R 32: eta1(bracket) = 77
+  F_inf 0.5 C -100 eta_R 56: eta1(bracket) = 132
+  F_inf 1 C 0 eta_R 45: eta1(bracket) = 110
+  F_inf 3 C 0 eta_R 101: eta1(bracket) = 316   eta_R = 100: eta1 = 323
+  F_inf 12 C 0 eta_R 381: eta1(bracket) = 3567
+  F_inf 128 C 0 eta_R 4048: eta1(bracket) = 472315
+  F_inf 0.1 C -100000 eta_R 4173: eta1(bracket) = 9209
+  F_inf 0.001 C -100000000 eta_R 1319640: eta1(bracket) = 2840688
+
+12 of 12 checks pass

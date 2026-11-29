@@ -1,0 +1,43 @@
+conical_review_constants_484.py (#484), mutation: none
+PASS plant (6.3 s): 4th(1-th): [1.0000000, 1.0000025] PROVED/REFUTED; KE-shape: [0.5725737, 0.5725737] PROVED/REFUTED; 4x/(1+x2) y/(1+y2): [1.0000000, 1.0024999] PROVED/REFUTED; -(x-1/3)^2: [-0.0000017, 0.0000000] PROVED/REFUTED
+PASS m4 (0.3 s): m4_kappa_hi:PROVED; m4_kappa_lo:PROVED; m4_mu:PROVED; m4_c_hi:PROVED; m4_M:PROVED; m4_A:PROVED; m4_B:PROVED; m4_P2:PROVED; m4_Pm2:PROVED; m4_Pp2:PROVED; m4_D:PROVED; m4_E0:PROVED; m4_Ep:PROVED; m4_Em:PROVED
+PASS m5 (0.1 s): m5_c2:PROVED; m5_c1:PROVED; m5_c0:PROVED
+PASS m6 (0.0 s): ce=57.6; cf=49.05; ub=0.00100451; B=0.450902; H=0.1288292; eH=1.137496; s1=-0.4644444
+PASS m13 (0.0 s): m13_R2:PROVED; m13_R1:PROVED; m13_R0:PROVED
+PASS m14 (0.0 s): m14:PROVED
+PASS m15 (0.0 s): m15_a:PROVED; m15_b:PROVED; m15_c:PROVED; U'<=-0.49796
+PASS eb (0.0 s): eb_neg:PROVED; eb_pos:PROVED
+PASS eb_rational (0.0 s): 51/25 + 181/175 = 538/175 = 3.074286 < 77/25 = 3.08
+PASS hand (33.2 s): 25 hand values inside their enclosures, widest gap 5.18e-07
+PASS lemma1_roots (2.7 s): 1500 points: root counts and locations as in Lemma 1
+PASS ehat_roots (1.9 s): 1200 points: max |ehat|/bound 0.8611; 616 with y in [7/2, 9/2]: E equals (E3) to 1e-25, max |e|/u 1.5306, max |E|/u^2 0.5612 (<= 2000/3493 = 0.5726)
+
+claim | stated | hand | mine: certified bound (sup: U, inf: lower end) and point value | relation | cells | verdict
+m4_kappa_hi  sup kappa <= 1.002                                      stated 1.002 hand        1.002 mine 1.002 (point 1.002) equal cells 3 PROVED
+m4_kappa_lo  inf kappa >= 0.998                                      stated 0.998 hand        0.998 mine 0.998 (point 0.998) equal cells 3 PROVED
+m4_mu        inf mu >= 0.99                                          stated 0.99 hand        0.998 mine 0.99799991 (point 0.998) stronger by 0.008 cells 29 PROVED
+m4_c_hi      sup c <= 1.01                                           stated 1.01 hand        1.004 mine 1.004 (point 1.004) stronger by 0.006 cells 3 PROVED
+m4_M         inf M >= 0.798                                          stated 0.798 hand        0.798 mine 0.79799995 (point 0.798) equal cells 55 PROVED
+m4_A         inf (4M - 3kappa) >= 0.1859                             stated 0.1859 hand        0.198 mine 0.19799998 (point 0.198) stronger by 0.0121 cells 123 PROVED
+m4_B         sup 32a^2 P(-1/(4a)) <= -0.594                          stated -0.594 hand       -0.598 mine -0.59799995 (point -0.598) stronger by 0.004 cells 119 PROVED
+m4_P2        sup P(2) <= -2.1                                        stated -2.1 hand    -2.991984 mine -2.9919837 (point -2.991984) stronger by 0.892 cells 4017 PROVED
+m4_Pm2       sup P(-2) <= -2.1                                       stated -2.1 hand    -2.984016 mine -2.9840157 (point -2.984016) stronger by 0.884 cells 4131 PROVED
+m4_Pp2       sup P'(2) < 0                                           stated 0 hand       -3.192 mine -3.1919998 (point -3.192) stronger by 3.19 cells 141 PROVED
+m4_D         sup c^2 + 16 a kappa + 8 a c <= 1.0321                  stated 1.0321 hand      1.03208 mine 1.03208 (point 1.03208) stronger by 2e-05 cells 3 PROVED
+m4_E0        inf P(0) >= 0.496 (|w| <= 1/2)                          stated 0.496 hand         0.75 mine 0.75 (point 0.75) stronger by 0.254 cells 3 PROVED
+m4_Ep        inf P(1/2) >= 0.496                                     stated 0.496 hand          0.5 mine 0.49999995 (point 0.5) stronger by 0.004 cells 393 PROVED
+m4_Em        inf P(-1/2) >= 0.496                                    stated 0.496 hand      0.49825 mine 0.49824995 (point 0.49825) stronger by 0.00225 cells 393 PROVED
+m5_c2        sup y^2 coefficient / u <= 2.0362                       stated 2.0362 hand            2 mine 2.0000005 (point 2) stronger by 0.0362 cells 40001 PROVED
+m5_c1        sup y coefficient / u <= 2.0041                         stated 2.0041 hand     2.004008 mine 2.004008 (point 2.004008) stronger by 9.2e-05 cells 3 PROVED
+m5_c0        sup constant / u <= 0.03206                             stated 0.03206 hand  0.032000032 mine 0.032000039 (point 0.032000032) stronger by 6e-05 cells 40001 PROVED
+m13_R2       sup R2 <= 0.01208                                       stated 0.01208 hand  0.012036008 mine 0.012036009 (point 0.012036008) stronger by 4.4e-05 cells 115 PROVED
+m13_R1       sup R1^2 <= (3e-5)^2                                    stated 9e-10 hand    8.032e-10 mine 8.0320005e-10 (point 8.032e-10) stronger by 9.68e-11 cells 407 PROVED
+m13_R0       sup R0^3 <= 0.0035^3                                    stated 4.2875e-08 hand 4.0076152e-08 mine 4.0076156e-08 (point 4.0076152e-08) stronger by 2.8e-09 cells 107 PROVED
+m14          sup (2 sigma + 4a)/|w| <= 0.016 on |w| >= 1/2           stated 0.016 hand        0.016 mine 0.016 (point 0.016) equal cells 3 PROVED
+m15_a        inf L(y) >= 1.4923 on [1/50, 1]                         stated 1.4923 hand      1.49234 mine 1.49234 (point 1.49234) stronger by 4e-05 cells 3 PROVED
+m15_b        inf y L(y) >= 0.1062 on [1, 15/4]                       stated 0.1062 hand    0.3983625 mine 0.39836247 (point 0.3983625) stronger by 0.292 cells 107 PROVED
+m15_c        sup U(y) <= -0.1042 on [17/4, 9/2] (U' < 0 on all y)    stated -0.1042 hand     -0.11271 mine -0.11270999 (point -0.11271) stronger by 0.00851 cells 57 PROVED
+eb_neg       sup(-E/u^2) <= 0.6140 (K_E = 1)                         stated 0.614 hand   0.57257372 mine 0.57257376 (point 0.57257372) stronger by 0.0414 cells 271 PROVED
+eb_pos       sup(E/u^2) <= 0.6140                                    stated 0.614 hand            - mine -0.19510222 (point -0.19510235) stronger by 0.809 cells 40001 PROVED
+
+12 of 12 checks pass

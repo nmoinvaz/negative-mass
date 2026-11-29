@@ -1,5 +1,8 @@
 # Independent review of the constants behind Theorems D and E (#488, #484)
 
+
+Outputs of record (the runs of record copied from the raw folders by the coordinator's review): `conical_review_constants_output.txt`
+(#488, `I488-mac/logs/main_20261129T101540.log`) and `conical_review_constants_484_output.txt` (#484, `I484-mac/logs/main_20261129T104835.log`).
 November 2026, issues [#488](https://github.com/nmoinvaz/negative-mass/issues/488) (this note's §1–§4) and
 [#484](https://github.com/nmoinvaz/negative-mass/issues/484) (§5 onward, written after #488 closes). The reviewer wrote none of
 #168, #180, #416 or #418. Status words as in AGENTS.md: *proved* (by hand), *certified* (interval or exact arithmetic, trusted
