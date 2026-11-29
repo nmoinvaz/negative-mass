@@ -211,7 +211,12 @@ Paper V (`paper/5-ellis-threshold/main.tex`), after line 482 ("... and the chain
 1. Bisect the ET edge on a taller square (X = 60) at B = 0.175 and 0.2. It tests the `dead` and `top` ends and the log law.
 2. Scan B between 0.155 and 0.175, at A just below p*ₕ and at the ET edge. It finds where the edge detaches from p*ₕ and
    whether RC turns LTd there.
-3. Read the trapped region's radius and mass at the edge, first and second stretch, to see whether a mass gap exists.
+3. Read the trapped region's radius and mass at the edge, first and second stretch, to see whether a mass gap exists. Done in #396
+   ([`settled_mass_prompt_gap.md`](settled_mass_prompt_gap.md); *numerical evidence*): below the ET edge of G at B = 0.175 and 0.2 the
+   Misner–Sharp mass M = r_AH/2 of the last trapped stretch rises toward the edge, by 0.06 to 0.14 between the flat part (0.54 to 0.55,
+   d = 1e-7 to 1e-3) and d = 1e-13, in the lowest three decades at both h and at both X (30, 60). A logarithm (0.012 per decade at
+   B = 0.175; 0.015 to 0.020 at B = 0.2) and a power d^−0.009 (d^−0.014) fit equally. It does not tend to a limit by the declared test
+   and does not fall as a power. M_max ≥ 0.52 over all reads.
 4. A third h (0.0025) or a Richardson pair for the edge's h dependence.
 5. Vary `rcut` and the reader's cut and gap at the four edges.
 6. Follow up the B = 0.2, f = 1.03 U read, a stretch-rule miss.

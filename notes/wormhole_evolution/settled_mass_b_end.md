@@ -71,6 +71,9 @@ coordinator's. Status words as in AGENTS.md: every number is **numerical evidenc
   agree with the edge in every cell.
   *Update from #394* (`settled_mass_prompt_x60.md`; *numerical evidence*): the ET edge of G at B = 0.175 and 0.2 is unchanged by
   doubling the square (X = 60, h = 0.01) to 1e-10 in A, and no ET point shows a trapped stretch after x⁺ = 30.
+  *Update from #396* (`settled_mass_prompt_gap.md`; *numerical evidence*): below the ET edge the mass of the last trapped stretch is not
+  a settled mass: it rises toward the edge (M = 0.61 at d = 1e-13, B = 0.175; 0.69 at B = 0.2; a logarithm and a small negative power fit
+  equally) and is at least 0.52 everywhere. At the stall edge B = 0.155 it reads 0.529 over 6 decades, a slope not told from zero.
 
 ## Proposed text (coordinator)
 
