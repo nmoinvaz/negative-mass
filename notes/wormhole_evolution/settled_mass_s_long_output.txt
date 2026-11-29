@@ -1,0 +1,13 @@
+settled_mass_s_long.py analyze_a1: raw I247-win, #41 I41-rpi5, numpy 2.5.4, mutation None, 2026-11-28 21:08:41
+  h       status  e^-f end   v end   PREF max diff  PLc K34 - #41   FLAT max |M(v) - M(8)|, v in [8, 15]   M(8)
+  0.02    limit   2.541e+10  15.24   0.0e+00        -4.60e-06        1.39e-04                             0.223121168
+  0.01    limit   2.561e+10  15.24   0.0e+00        -1.11e-06        3.16e-05                             0.223092364
+  0.005   limit   2.571e+10  15.25   0.0e+00        +4.46e-08        7.86e-06                             0.223086885
+  0.0025  limit   2.576e+10  15.25   0.0e+00        -5.26e-08        3.84e-06                             0.223084698
+[pass] LIM34: h 0.02 ok, h 0.01 ok, h 0.005 ok, h 0.0025 ok
+[pass] PREF: h 0.02 ok, h 0.01 ok, h 0.005 ok, h 0.0025 ok
+[pass] PLc: h 0.02 ok, h 0.01 ok, h 0.005 ok, h 0.0025 ok
+[pass] FLAT: h 0.02 ok, h 0.01 ok, h 0.005 ok, h 0.0025 ok
+[pass] PT34: planted Schwarzschild at K = 34: h 0.02 limit, e_M 1.44e-04, F_end 2.483e+10; h 0.01 limit, e_M 3.46e-05, F_end 2.568e+10; h 0.005 limit, e_M 8.90e-06, F_end 2.557e+10; h 0.0025 limit, e_M 2.27e-06, F_end 2.577e+10
+
+failed []; mutation None
