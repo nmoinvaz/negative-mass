@@ -1,0 +1,92 @@
+# conical_params_constants.py, run of record 20261129T085313 (raw: negative-mass-raw/I418-mac/logs, issue #418)
+# script sha256: e54ce5a283903641aabf763fefd8a925805ea403ca96ac58d539940d2be6e795
+# run: cd notes/warp && bash conical_params_constants_run.sh <log dir>   (nice 10, two detached processes)
+
+## main_20261129T085313.log  (python -I conical_params_constants.py)
+conical_params_constants.py sha256 e54ce5a283903641
+mutations: none
+bars: FACTOR 21/20, FACTOR_MP 11/10, FACTOR_AFF 23/20, TARGET 1/2; declared A 16, B 101/100, k_g 237/50; box |zeta| <= 1/2, u <= 1/500, |eps| <= 77/25
+PASS iv_fuzz 4000 random intervals (raw 100-bit endpoints), points at the endpoints and inside; containment failures per op {'add': 0, 'sub': 0, 'mul': 0, 'mulneg': 0, 'sq': 0, 'recip': 0, 'mulint': 0, 'of': 0, 'tight': 0}
+  [iv_fuzz: 0.1 s]
+PASS symbolic 24 exact points: sympy 4a^2 P(-x) and its three partials inside the code's enclosures; bad []; widest enclosure 3.9443e-29
+  [symbolic: 0.3 s]
+PASS planted_ratio_plant1_g0.001 truth 15.001 in [15.001, 15.5195], U/L 1.0346, cells 7
+PASS planted_ratio_plant1_g1 truth 16 in [16, 16.7777778], U/L 1.0486, cells 119
+PASS planted_ratio_plant1_g100 truth 115 in [115, 120.211914], U/L 1.0453, cells 55
+PASS planted_ratio_plant1_g16384 truth 16399 in [16399, 17063.0952], U/L 1.0405, cells 59
+PASS planted_affine_plant1 truth 15 in [15, 15.7497793], cells 45923
+PASS planted_kg_plant1 truth 4.5 in [4.5, 4.62857143], cells 11
+PASS planted_ratio_plant2_g0.001 truth 15.001 in [15.001, 15.5226961], U/L 1.0348, cells 7
+PASS planted_ratio_plant2_g1 truth 16 in [16, 16.7794107], U/L 1.0487, cells 119
+PASS planted_ratio_plant2_g100 truth 115 in [115, 120.317174], U/L 1.0462, cells 55
+PASS planted_ratio_plant2_g16384 truth 16399 in [16399, 17080.3833], U/L 1.0416, cells 59
+PASS planted_affine_plant2 truth 15 in [15, 15.749466], cells 47147
+PASS planted_kg_plant2 truth 4.5 in [4.5, 4.66089303], cells 11
+  [planted: 13.1 s]
+PASS planted_root six planted roots inside, widest 5.52203e-30
+PASS planted_noroot root at 16/5 outside [-77/25, 77/25]: Newton returned [None, None]
+PASS planted_double double root: Newton returned [None, None]
+  [planted_newton: 0.0 s]
+PASS mp_root 150 points: the unique root of P with |e| <= 77u/25 (polyroots, no start value) is in the Newton enclosure; bad 0 [], not unique 0, widest enclosure 1.73549e-29
+  [mp_root: 0.2 s]
+PASS mp_deriv 120 points: f_zeta = -zeta + D and f_g = sigma (y^2/2) e_b inside mpmath.diff of f built from the cubic (h 1e-25); bad 0 []; widest enclosure 1.49884e-29
+  [mp_deriv: 0.1 s]
+PASS kzeta_affine sup over g of [ratio - B g] in [15.001996, 15.7520823] with B = 101/100, declared A = 16, cells 198815
+  [kzeta_aff: 102.0 s]
+PASS kzeta_g0.001 g_hi 0.001: enclosure [15.00299, 15.5423115], sampled max (mpmath) 15.00299, declared 16.00101, cells 7
+PASS kzeta_g1 g_hi 1: enclosure [16, 16.7822376], sampled max (mpmath) 16, declared 17.01, cells 123
+PASS kzeta_g100 g_hi 100: enclosure [115.194468, 120.881299], sampled max (mpmath) 115.194468, declared 117, cells 55
+PASS kzeta_g16384 g_hi 16384: enclosure [16431.8277, 17164.84], sampled max (mpmath) 16431.8277, declared 16563.84, cells 59
+  [kzeta: 0.3 s]
+PASS kg k_g enclosure [4.51805414, 4.7339151], sampled max (mpmath) 4.51805412, declared 4.74, cells 27
+  [kg: 0.1 s]
+PASS class_numeric 36 integrations (eta0 45 and 381): max |z|/(k1 (1+t)) = 0.8772; (8) at 8712 points: max |xi'|/(k' sigma (1+t)|xi| + k''|lam|) = 0.8429; bad []
+PASS class_fz same integrations: max |f_zeta|/(k_zeta (|zeta| + sigma)) = 0.9856 along the trajectories (central difference of f, relative step 1e-6); bad []
+  [class_numeric: 0.1 s]
+PASS eps_quad eps(t) = k' sigma (2t+3)/4 + k'' sigma^2/16 against mpmath.quad of k' int sigma(1+s) ds + k'' int sigma^2/4 ds at four t: worst relative difference 1.9497e-30
+  F_inf 0.001   C 0          eta0 32       g_hi 1e-06    k_zeta 16        k_g 4.74 k1 65.351     k' 1061.6     k'' 9.48e-06  eps(eta0) 2.574     eta1 79       (declared 79) eps(eta1) 0.4992
+  F_inf 0.5     C -100       eta0 56       g_hi 0.25     k_zeta 16.253    k_g 4.74 k1 177.85     k' 2906.8     k'' 2.37      eps(eta0) 2.561     eta1 137      (declared 137) eps(eta1) 0.4971
+  F_inf 1       C 0          eta0 45       g_hi 1        k_zeta 17.01     k_g 4.74 k1 120.07     k' 2059.4     k'' 9.48      eps(eta0) 2.698     eta1 114      (declared 114) eps(eta1) 0.4941
+  F_inf 3       C 0          eta0 101      g_hi 9        k_zeta 25.09     k_g 4.74 k1 570.25     k' 14333      k'' 85.32     eps(eta0) 4.296     eta1 323      (declared 323) eps(eta1) 0.4999
+  F_inf 12      C 0          eta0 381      g_hi 144      k_zeta 161.44    k_g 4.74 k1 8265.3     k' 1.3345e+06 k'' 1365.1    eps(eta0) 34.21     eta1 3596     (declared 3596) eps(eta1) 0.4999
+  F_inf 128     C 0          eta0 4048     g_hi 1.638e+04 k_zeta 16564     k_g 4.74 k1 9.3395e+05 k' 1.547e+10  k'' 1.5532e+05 eps(eta0) 4629      eta1 474767   (declared 474767) eps(eta1) 0.5
+  F_inf 0.1     C -100000    eta0 4173     g_hi 0.01     k_zeta 16.01     k_g 4.74 k1 5.3157e+05 k' 8.5105e+06 k'' 0.0948    eps(eta0) 2.404     eta1 9526     (declared 9526) eps(eta1) 0.5
+  F_inf 0.001   C -100000000 eta0 1319640  g_hi 1e-06    k_zeta 16        k_g 4.74 k1 3.2884e+10 k' 5.2614e+11 k'' 9.48e-06  eps(eta0) 2.356     eta1 2936833  (declared 2936833) eps(eta1) 0.5
+PASS contraction 8 cases of the eta_R table: sigma0 (1 + F^2) <= 1/1000 and u_bar <= 1/500, eps(eta1) <= 1/2 < eps(eta1 - 1) for the least integer eta1 >= eta0, eps decreasing on a grid beyond
+PASS contraction_pin eta1 within 2 % of the declared value in all 8 cases (pins the table of record)
+  [contraction: 0.2 s]
+
+TABLE  constant | declared bound | enclosure [rigorous point lower bound, certified upper bound] | sampled maximum (mpmath) | cells | what the code proves
+  k_zeta(g_hi) - B g_hi, all g_hi | A = 16 (B = 101/100) | [15.001996, 15.752082] | - | 198815 | sup_g [ratio - B g] <= A; cells with theta = 0 via |d| <= B (1 - theta_hi)
+  k_zeta(g_hi = 0.001) | 16.00101 | [15.00299, 15.542312] | 15.00299 | 7 | sup |f_zeta|/(|zeta| + sigma) over |zeta| <= 1/2, u <= 1/500, g <= g_hi
+  k_zeta(g_hi = 1) | 17.01 | [16, 16.782238] | 16 | 123 | sup |f_zeta|/(|zeta| + sigma) over |zeta| <= 1/2, u <= 1/500, g <= g_hi
+  k_zeta(g_hi = 100) | 117 | [115.19447, 120.8813] | 115.19447 | 55 | sup |f_zeta|/(|zeta| + sigma) over |zeta| <= 1/2, u <= 1/500, g <= g_hi
+  k_zeta(g_hi = 16384) | 16563.84 | [16431.828, 17164.84] | 16431.828 | 59 | sup |f_zeta|/(|zeta| + sigma) over |zeta| <= 1/2, u <= 1/500, g <= g_hi
+  k_g | 4.74 | [4.5180541, 4.7339151] | 4.5180541 | 27 | sup (y^2/2)|e_b| = |f_g|/sigma over |zeta| <= 1/2, u <= 1/500, all g
+  case F_inf=0.001 C=0 eta0=32 | k'=1061.6 k''=9.48e-06 | eps(eta0)=2.574, eta1=79 | - | - | eps(t) <= 1/2 on t >= ln 79 (eps(eta1) = 0.4992); from the declared k_zeta, k_g, k1
+  case F_inf=0.5 C=-100 eta0=56 | k'=2906.8 k''=2.37 | eps(eta0)=2.561, eta1=137 | - | - | eps(t) <= 1/2 on t >= ln 137 (eps(eta1) = 0.4971); from the declared k_zeta, k_g, k1
+  case F_inf=1 C=0 eta0=45 | k'=2059.4 k''=9.48 | eps(eta0)=2.698, eta1=114 | - | - | eps(t) <= 1/2 on t >= ln 114 (eps(eta1) = 0.4941); from the declared k_zeta, k_g, k1
+  case F_inf=3 C=0 eta0=101 | k'=14333 k''=85.32 | eps(eta0)=4.296, eta1=323 | - | - | eps(t) <= 1/2 on t >= ln 323 (eps(eta1) = 0.4999); from the declared k_zeta, k_g, k1
+  case F_inf=12 C=0 eta0=381 | k'=1.3345e+06 k''=1365.1 | eps(eta0)=34.21, eta1=3596 | - | - | eps(t) <= 1/2 on t >= ln 3596 (eps(eta1) = 0.4999); from the declared k_zeta, k_g, k1
+  case F_inf=128 C=0 eta0=4048 | k'=1.547e+10 k''=1.5532e+05 | eps(eta0)=4629, eta1=474767 | - | - | eps(t) <= 1/2 on t >= ln 474767 (eps(eta1) = 0.5); from the declared k_zeta, k_g, k1
+  case F_inf=0.1 C=-100000 eta0=4173 | k'=8.5105e+06 k''=0.0948 | eps(eta0)=2.404, eta1=9526 | - | - | eps(t) <= 1/2 on t >= ln 9526 (eps(eta1) = 0.5); from the declared k_zeta, k_g, k1
+  case F_inf=0.001 C=-100000000 eta0=1319640 | k'=5.2614e+11 k''=9.48e-06 | eps(eta0)=2.356, eta1=2936833 | - | - | eps(t) <= 1/2 on t >= ln 2936833 (eps(eta1) = 0.5); from the declared k_zeta, k_g, k1
+checks: 30 run, 0 failed: []
+exit code: 0
+
+## controls_20261129T085313.log  (python -I conical_params_constants.py --controls)
+nominal run of groups class_numeric,contraction,iv_fuzz,kg,kzeta,kzeta_aff,mp_deriv,mp_root,planted,planted_newton,symbolic: exit 0, all PASS
+FIRED  iv-nearest       groups iv_fuzz                    must fail iv_fuzz                            failed iv_fuzz
+FIRED  phi-sign         groups symbolic,mp_root           must fail symbolic,mp_root                   failed symbolic,mp_root
+FIRED  deriv-sign       groups mp_deriv                   must fail mp_deriv                           failed mp_deriv
+FIRED  newton-nocheck   groups planted_newton             must fail planted_noroot                     failed planted_noroot
+FIRED  newton-midderiv  groups planted_newton             must fail planted_root                       failed planted_root
+FIRED  newton-nozero    groups planted_newton             must fail planted_double                     failed planted_double
+FIRED  bnb-drop         groups planted                    must fail planted_ratio,planted_affine       failed planted_ratio_plant1_g1,planted_ratio_plant1_g100,planted_ratio_plant1_g16384,planted_affine_plant1,planted_ratio_plant2_g1,planted_ratio_plant2_g100,planted_ratio_plant2_g16384,planted_affine_plant2
+FIRED  halve-kz         groups kzeta_aff,kzeta,contraction,class_numeric must fail kzeta_affine,kzeta_g,contraction_pin,class_fz failed kzeta_affine,kzeta_g0.001,kzeta_g1,kzeta_g100,kzeta_g16384,class_fz,contraction_pin
+FIRED  halve-kg         groups kg,class_numeric           must fail kg,class_numeric                   failed kg,class_numeric
+FIRED  halve-k1         groups contraction,class_numeric  must fail contraction_pin,class_numeric      failed class_numeric,contraction_pin
+FIRED  eps-t1           groups contraction                must fail eps_quad,contraction_pin           failed eps_quad,contraction_pin
+FIRED  eps-drop2        groups contraction                must fail eps_quad                           failed eps_quad
+controls: 12 mutations, 0 missed: []
+exit code: 0
