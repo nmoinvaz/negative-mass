@@ -301,11 +301,18 @@ CLD's `matter/LITERATURE.md` §8 already lists μ(D) as a "cheap side test".
   - [MGG99] show that all non-spherical perturbations of the coupled problem decay at D = 4. The ghost's ℓ ≥ 1 test
     field is a different operator.
   - It is expected to decay faster than ℓ = 0 (**conjecture**).
-  - Done in float64 at D = 4, 5, 6 ([`ghost_l1.md`](wormhole_next/ghost_l1.md), issue #36), on CLD's background with the
-    ℓ term added in new code (CLD's kernel has none). The ℓ = 0 control to 10⁻⁹ is met at D = 4 only. At D = 5 and 6 no
-    ℓ = 1 or 2 mode with |Im λ| < ω/2 has Re λ > μ₀ − 0.08, and the real axis has none down to about −2. At D = 4 the count
-    depends on the truncation, so the conjecture is not resolved there (**numerical evidence**). The rates are not located.
-    The double-double port is #350.
+  - Done in double-double at D = 4, 5, 6, 10 ([`ghost_dd.md`](wormhole_next/ghost_dd.md), issue #350; the float64 run is
+    [`ghost_l1.md`](wormhole_next/ghost_l1.md), #36), with the ℓ term added in a Rust copy of CLD's test field (CLD's kernel has
+    none). The ℓ = 0 control reproduces §1.3 to 10⁻⁹ at all four D on the M 64 layout; at D = 4 the M 48 background misses by
+    3.3e-8. ℓ = 1 and 2 have no zero with Re λ > μ₀ − 0.08 and |Im λ| < ω/2 at any of them (counts 0 at two layouts, planted
+    pairs counted). In the other half of the period (ω/2 < |Im λ| < 3ω/2) there is none either at D = 5, 6, 10 (one layout);
+    at D = 4 it holds the nearest ℓ ≥ 1 zero, the ℓ = 1 pair −0.37127 ± 1.41470 i, 0.0061 left of μ₀, then the ℓ = 2 pair
+    −0.64069 ± 0.86358 i in the lower half. So the conjecture holds for Re λ from μ₀ − 0.08 up to aL (0.08 at D = 4, 5; 0.30 at D = 6;
+    0.26 at D = 10) and, at D = 4, up to Re λ = 6.7 (**numerical evidence**, double-double, no bound). Rates located: `ghost_dd.md`
+    §2.3. Not done: ℓ ≥ 3, other D, and the one unlocated image pair left of μ₀ − 0.08 in the wide upper strip at D = 5
+    (ℓ = 1), D = 6 (ℓ = 1, 2) and D = 10 (ℓ = 2), which blocks a "least damped" statement there. The wide-strip counts at
+    D = 6 and 10 differ at CLD's M 48 layout from M 32 and M 64. #36's D = 4 brackets are not confirmed (its ℓ = 1 B pair
+    lies at −2.398, outside (−2.0, −1.2)). The independent check is #365.
 
 ## 3. Ranked list
 
@@ -314,7 +321,7 @@ CLD's `matter/LITERATURE.md` §8 already lists μ(D) as a "cheap side test".
 | 1 | Correct BW §3 and §6.2, CG §2.3, §4.3 and §5.3, and PLAN with CLD's counts and the pilot's μ (draft in §5) | the stale "untested" | an hour of editing, no CPU | §1.2, §1.3 |
 | 2 | Finish the ghost sector on CLD's code (§4) | the escape, as numerical evidence on all of 4 ≤ D ≤ 78; BW's exponent and δ_Q as functions of D; a test of μ∞ = −1 | about 10 h of CPU at 2–4 threads; no new code | `ghost_mu.py`, CLD's `modecount_test.py` and `modecount_test_axis.py`, states at D = 4–67 in CLD's `hp/data` |
 | 3 | One unstable mode in every D for the symmetric wormhole (§2.1) | Paper III's type I reading on a proof | about a day, analytic with sympy checks | Paper III's master equation, [CPS20]'s D = 4 argument |
-| 4 | Non-spherical ghost modes, ℓ ≥ 1 (§2.6) | whether a non-spherical admixture also fades | float64 done (#36); double-double is #350 | `ghost_l1.py` (float64) |
+| 4 | Non-spherical ghost modes, ℓ ≥ 1 (§2.6) | whether a non-spherical admixture also fades | double-double done (#350); independent check #365 | `ghost_dd/` (Rust, double-double) with `ghost_dd.py`; float64 `ghost_l1.py` superseded |
 | 5 | μ∞ from the inner problem's linear Stokes condition (§1.5) | **done (#34)**: −1.0020 ± 0.0026 at M = 5, consistent with −1; its truncation sequence has two terms | new code `mu_inf_stokes.py` on CLD's `solver/inner_stokes` | the refined inner background |
 | 6 | Paper III: Ω₁ derived, Ω₂ computed and identified (§2.2) | the next order | a day each | `matched.py`, `order3.py` |
 | 7 | The charged pair's merge, ε₂*(D − 2)² → 1, at leading order (§2.4) | a closed form for the merge | hours | `wip/wormhole-general` (its session) |

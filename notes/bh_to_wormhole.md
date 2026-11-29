@@ -194,9 +194,9 @@ own. The reverse, black hole into wormhole, needs negative energy, which is §5.
    eleven values of D from 4 to 67 nothing but the boost lies to the right of the real-axis rate, which is therefore
    the least-damped mode. The rates at D = 4–70.5 are in its §1.3 and §6.3, with D = 4 matching [GMG96] and D = 5
    differing from [MGM26] (§1.4 there). Still open: D > 73, where the determinant meets a double-double precision
-   wall; the value at D = ∞, which the data put near −1 (a conjecture); and non-spherical ghost modes (float64 at D = 4, 5, 6:
-   no ℓ = 1 or 2 mode right of the ℓ = 0 rate in |Im λ| < ω/2 at D = 5, 6; not resolved at D = 4;
-   `wormhole_next/ghost_l1.md`, #36; the double-double redo is #350).
+   wall; the value at D = ∞, which the data put near −1 (a conjecture); and, for non-spherical ghost modes (ℓ = 1, 2 in double-double at D = 4, 5, 6, 10: no
+   zero right of μ₀ in |Im λ| < 3ω/2 up to Re λ = 0.08 or more; the nearest, at D = 4, is 0.0061 left of μ₀;
+   `wormhole_next/ghost_dd.md`, #350), the region above that Re λ away from D = 4, ℓ ≥ 3 and the other D.
 3. **Large ghost content.** The arguments here are for a small admixture. Regular-centre data with comparable normal and
    ghost fields show transient throats [NRM12]; whether a sharp boundary separates black holes from throats there is
    open (CG §4.4). Item 1 says where to look: on spheres that are about to be trapped.

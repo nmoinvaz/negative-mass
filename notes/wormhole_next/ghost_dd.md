@@ -240,4 +240,5 @@ Supersedes the text proposed in [`ghost_l1.md`](ghost_l1.md) §4 (also not appli
 
 ## Coordinator's review
 
-(not yet)
+Accepted (#350's closing review). The proposed text was applied with two changes: the ℓ = 0 control is stated per layout
+(at D = 4 the M 48 background misses by 3.3e-8), and only the float64 sub-bullet of §2.6 was replaced.
