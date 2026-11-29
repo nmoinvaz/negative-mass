@@ -25,7 +25,10 @@ FAILS = []
 
 
 def say(tag, ok, text):
-    OUT.append(f"{'PASS' if ok else ('FAIL' if ok is not None else 'n/a ')}  {tag}: {text}")
+    line = f"{'PASS' if ok else ('FAIL' if ok is not None else 'n/a ')}  {tag}: {text}"
+    if line in OUT:      # the same zero read from the rerun's record (shared cache)
+        return
+    OUT.append(line)
     if ok is False:
         FAILS.append(tag)
 
@@ -230,23 +233,31 @@ def main():
                     say(f"C5 (zero, l = {r['ell']}, D = {r['D']:g}, {r['state']}, box {r['box']}{', planted run' if pl else ''})",
                         z["status"] == "converged" and z["inside"] and z["moved"] < 1e-3,
                         f"{zc.real:+.12f}{zc.imag:+.12f}i, {z['status']} in {z['its']}, power-sum estimate moved by {z['moved']:.1e}, inside {z['inside']}")
-    for name, what, lim in (("pol_D4_M48_l1_U", "layout 2 (M 48)", None), ("pol_D4_M80_l1_U", "layout 3 (M 80)", None),
-                            ("pol_D4_M64_kt60_l1_U", "kt = 60", 1e-9), ("pol_D4_M48_l1_B", "layout 2 (M 48)", None),
-                            ("pol_D4_M64_kt60_l1_B", "kt = 60", 1e-9)):
+    POLS = (("pol_D4_M48_l1_U", "layout 2 (M 48)", None), ("pol_D4_M80_l1_U", "layout 3 (M 80)", None),
+            ("pol_D4_M64_kt60_l1_U", "kt = 60", 1e-9), ("pol_D4_M48_l1_B", "layout 2 (M 48)", None),
+            ("pol_D4_M64_kt60_l1_B", "kt = 60", 1e-9),
+            ("pol_D4_M48_l2", "layout 2 (M 48)", None), ("pol_D4_M80_l2", "layout 3 (M 80)", None), ("pol_D4_M64_kt60_l2", "kt = 60", 1e-9),
+            ("pol_D5_M64_l2", "layout 2 (M 64)", None), ("pol_D5_M48_kt60_l2", "kt = 60", 1e-9),
+            ("pol_D10_M32_l1", "layout 2 (M 32)", None), ("pol_D10_M48_kt60_l1", "kt = 60", 1e-9))
+    WHICH = {"pol_D4_M48_l1_U": "U (l = 1, in U0)", "pol_D4_M80_l1_U": "U (l = 1, in U0)", "pol_D4_M64_kt60_l1_U": "U (l = 1, in U0)",
+             "pol_D4_M48_l1_B": "B (l = 1, in B with aLL = -2.5)", "pol_D4_M64_kt60_l1_B": "B (l = 1, in B with aLL = -2.5)"}
+    for name, what, lim in POLS:
         t = log(name)
         if t is None:
             continue
         mm = re.search(r"polish from \((\S+?)([+-]\S+?)j\): zero (\S+) (\S+)i, (\w+) in (\d+) iterations \(last step (\S+)\), moved (\S+)", t)
+        mD = re.match(r"pol_D(\d+)_", name)
+        Dn, ln = int(mD.group(1)), re.search(r"_l(\d)", name).group(1)
         if not mm:
             say(f"C5b/C6 ({name})", False, "no polish line")
             continue
-        which = "U (l = 1, in U0)" if name.endswith("_U") else "B (l = 1, in B with aLL = -2.5)"
+        which = WHICH.get(name, f"(l = {ln}, D = {Dn})")
         zz = f"{float(mm.group(3)):+.12f}{float(mm.group(4)):+.12f}i"
         mv = float(mm.group(8))
         if lim is None:
-            say(f"C5b (zero {which}, {what}, D = 4)", mm.group(5) == "converged", f"{zz}, converged in {mm.group(6)}, differs from layout 1 by {mv:.2e} (an estimator range, not a bound)")
+            say(f"C5b (zero {which}, {what}, D = {Dn})", mm.group(5) == "converged", f"{zz}, converged in {mm.group(6)}, differs from layout 1 by {mv:.2e} (an estimator range, not a bound)")
         else:
-            say(f"C6 (zero {which}, {what}, D = 4)", mm.group(5) == "converged" and mv < lim, f"{zz}, shifted by {mv:.1e} (limit {lim:.0e})")
+            say(f"C6 (zero {which}, {what}, D = {Dn})", mm.group(5) == "converged" and mv < lim, f"{zz}, shifted by {mv:.1e} (limit {lim:.0e})")
     # ---- floor
     for name in sorted(glob.glob(os.path.join(RAW, "logs", "floor_*.log"))):
         n = os.path.basename(name)[:-4]
