@@ -126,7 +126,7 @@ whole X = 34 triangle, the new one stops at its event, and the series' last wind
 
 **`drift_b6.md`**
 - The JOB6 row and discrepancy 2: B = 0.15 and 0.2 are met in #326 (fates (−1, +1), T = 27.12, 38.80 and 33.67, 50.03; the pairs reach t = 70); "Not repaired" → repaired by #326, ṙ(8, 10, 12) of both equal to 2.8e-8 or better.
-- The exponent table's "resolution part": 0.1 → 0.15 is now −0.0001 (h = 0.00125 minus 0.0025; ṙ(8) at B = 0.15 is 0.163159 at h = 0.00125, 0.163174 at 0.0025, both ∓ 1e-8); 0.15 → 0.2 stays "none".
+- The exponent table's "resolution part": 0.1 → 0.15 is now −0.0001 (h = 0.00125 minus 0.0025; ṙ(8) at B = 0.15 is 0.163159 at h = 0.00125, 0.163174 at 0.0025, both ∓ 1e-8); 0.15 → 0.2 stays "none". *Update from #444, #445* ([`drift_b6_h2.md`](drift_b6_h2.md)): +0.0000 at t = 8.
   Discrepancy 9: B = 0.15 has two h (the second from a bisection to 2e-9 and a pair at ∓ 1e-8). Recommended task 3 is done (#326).
 
 **`throat_drift.md`**

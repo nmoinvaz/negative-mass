@@ -1,0 +1,19 @@
+drift_b6_h2.py: raw /Users/nathan/Source/negative-mass-raw, mutation None
+[pass] BIS #445 B = 0.15: hi - lo 9.456e-13 (bar 1e-12), stopped None, 40 runs, p* 3.379532949516932e-02
+[pass] JOB #445 B = 0.15 h 0.00125 d 1e-10: fates (-1, 1), T = 27.17, 38.74, X = 60.0, p_mid 3.379532949516932e-02
+[pass] RD #445 B = 0.15: h 0.00125 (d 1e-10, this run) against h 0.0025 (d 1e-10, #326): t = 8: 0.163160 vs 0.163174 (-1.38e-05); t = 10: 0.141383 vs 0.141387 (-3.25e-06); t = 12: 0.122994 vs 0.122990 (+3.54e-06) (bar 1e-4)
+  (reported) against #326's h 0.00125 pair at d 1e-8: +5.08e-07, +3.18e-06, +1.71e-05
+[pass] NO #445 B = 0.15 h 0.00125: max |odd| over t <= 12 3.26e-06 (bar 3e-4); over #326's window 6.5 .. 12 3.26e-06
+[pass] BIS #444 B = 0.2: hi - lo 4.304e-10 (bar 5e-10), stopped None, 32 runs, p* 7.658660195953138e-02
+[pass] JOB #444 B = 0.2 h 0.00125 d 3e-9 (reported): fates (-1, 1), T = 26.43, 40.91, X = 60.0, p_mid 7.658660195953138e-02
+[pass] JOB #444 B = 0.2 h 0.0025 d 3e-9 (reported): fates (-1, 1), T = 26.47, 40.81, X = 60.0, p_mid 7.681202535064943e-02
+[pass] RD #444 B = 0.2: h 0.00125 against h 0.0025 (both d 3e-9, this run): t = 8: 0.202872 vs 0.202887 (-1.53e-05); t = 10: 0.175238 vs 0.175240 (-1.20e-06); t = 12: 0.151397 vs 0.151396 (+1.60e-06) (bar 1e-4)
+  (reported) h 0.0025 d 3e-9 against #326's h 0.0025 d 1e-10: -5.79e-10, -2.74e-09, -1.22e-08
+[pass] NO #444 B = 0.2 h 0.00125: max |odd| over t <= 12 2.78e-05 (bar 3e-4); over #326's window 6.5 .. 12 2.78e-05
+[pass] NO #444 B = 0.2 h 0.0025: max |odd| over t <= 12 2.80e-05 (bar 3e-4); over #326's window 6.5 .. 12 2.80e-05
+  (reported) the center-offset pair (p*_h + w/2) was not run: not a step of the lane kit
+  (reported) exponent of rdot between B = 0.15 and 0.2 at h = 0.0025, t = 8, 10, 12: 0.7572, 0.7462, 0.7223
+  (reported) exponent of rdot between B = 0.15 and 0.2 at h = 0.00125, t = 8, 10, 12: 0.7572, 0.7462, 0.7222
+  (reported) resolution part (h = 0.00125 minus 0.0025): +0.0000, +0.0001, -0.0001
+
+failed []; mutation None

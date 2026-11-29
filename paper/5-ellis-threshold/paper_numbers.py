@@ -36,6 +36,7 @@ MUTATIONS = {
     "k_D4": ("expansion", "1/H linear in tau: k = 2.0000, tau_s = 17.8902", "1/H linear in tau: k = 2.0001, tau_s = 17.8902"),
     "settled_G": ("settled_g", "delta = 1e-8: 0.235548", "delta = 1e-8: 0.235648"),
     "mf_e1": ("modefree", "EXP [0.01, 0.014]: exponent 2.167", "EXP [0.01, 0.014]: exponent 2.267"),
+    "b6h2_res": ("drift_h2", "resolution part (h = 0.00125 minus 0.0025): +0.0000", "resolution part (h = 0.00125 minus 0.0025): +0.0100"),
     "dl_a6": ("deplife", "(7 windows: -0.0112, +0.0041", "(7 windows: -0.0212, +0.0041"),
     "c2_M54": ("rchain2", "1.055615  0.248481  0.235390    0.2237", "1.055615  0.249481  0.235390    0.2237"),
     "b6_nul": ("b6static", "(-1.3335e-04 against", "(-1.4335e-04 against"),
@@ -86,6 +87,7 @@ SRC = {
     "refit24": read(EV, "settled_mass_refit24_output.txt"),
     "rnpost": read(EV, "settled_mass_rn_post_output.txt"),
     "drift6": read(EV, "drift_b6_output.txt"),
+    "drift_h2": read(EV, "drift_b6_h2_output.txt"),
     "check": read(EV, "threshold_check_output.txt"),
     "locus": read(EV, "throat_locus_output.txt"),
     "settled": read(EV, "settled_mass_output.txt"),
@@ -538,6 +540,12 @@ rd = {k: float(v) for k, v in re.findall(r"EXP B ([0-9.]+ to [0-9.]+): .*?rd8 ([
 r01 = float(find("drift6", r"EXP B 0\.01 to 0\.014: .*?rd8 [0-9.]+ \(h = [0-9.]+; window [0-9.]+; resolution [-+0-9.]+; Richardson ([0-9.]+)\)")[0])
 check(len(rd) == 8, f"#325: eight local exponents of rdot(8) ({len(rd)})")
 printed(f"from ${r01:.1f}$ ($B=0.01$ to $0.014$, where the linear value is $2$) to ${rd['0.04 to 0.07']:.1f}$ ($0.04$ to $0.07$) and falls to ${rd['0.15 to 0.2']:.2f}$ ($0.15$ to $0.2$)", "#325 exponents")
+
+print("Sec. 3.3: the D = 6 exponent 0.15 -> 0.2 at a second h (drift_b6_h2_output.txt, #444, #445)")
+res = float(find("drift_h2", r"resolution part \(h = 0\.00125 minus 0\.0025\): ([-+0-9.]+),")[0])
+e125 = float(find("drift_h2", r"between B = 0\.15 and 0\.2 at h = 0\.00125, t = 8, 10, 12: ([0-9.]+),")[0])
+check(abs(res) < 1e-4 and f"{e125:.2f}" == f"{rd['0.15 to 0.2']:.2f}", f"#444: resolution part {res} below 1e-4 at t = 8, exponent {e125} prints as the table's")
+printed("leaves the exponent between $B=0.15$ and $0.2$ unchanged to $10^{-4}$ at $t=8$", "#444 resolution part")
 
 print("Sec. 3.1: the roundoff floor (extended_bisect_output.txt, #227)")
 sr = find("extended", r"SR-F: .*?\((\d+) points, e from ([0-9.]+) to ([0-9.]+)\)")

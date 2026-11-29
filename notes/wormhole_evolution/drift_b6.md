@@ -14,7 +14,7 @@ Raw output, with the criteria written before the runs of record and the post hoc
 |---|---|---|---|---|---|---|---|---|
 | α, finest h | 2.250 | 2.272 | 2.415 | 2.617 | 2.724 | 2.220 | 1.365 | 0.757 |
 | window part | 0.000 | 0.000 | 0.000 | 0.001 | 0.004 | 0.001 | 0.005 | 0.002 |
-| resolution part (h = 0.00125 minus 0.0025) | −0.598 | −0.242 | −0.100 | −0.044 | −0.016 | −0.003 | none | none |
+| resolution part (h = 0.00125 minus 0.0025) | −0.598 | −0.242 | −0.100 | −0.044 | −0.016 | −0.003 | −0.0001 (#326) | +0.0000 (#444) |
 
 *Update from #352* ([`drift_b6_static.md`](drift_b6_static.md)): the resolution part of ṙ(8) at B ≤ 0.03 is the static wormhole's own.
 At B = 0, tuned to p*ₕ(0, h) = 89.3, 88.9, 88.8 h², ṙ(8) = −5.83e-4, −1.33e-4, −3.25e-5 at h = 0.005, 0.0025, 0.00125 (order 2.16; extrapolated
@@ -156,7 +156,8 @@ and at l. 585: "and in $D=5$ the lifetime is not one logarithm (\#255, \#267)" �
 7. ṙ(10) at δ = 1e-10 is outside the linear window at B ≤ 0.04 (t_L = 9.90 to 10.19), so LIN3 reads the pairs at δ = 1e-11 (an amendment written before any pair, README 2b). Their mean carries up to 5 % of their odd part; DLT: ṙ(8) of the two δ agree to 1.7e-4 or better at five B.
    ṙ(12) is outside the window at every B ≤ 0.07.
 8. The Richardson exponents assume second order in h; the observed order of ṙ(8) at B = 0.01, 0.014, 0.03 is 2.16, 2.16, 2.19 (ṙ(10): 2.17, 1.98, 2.29; post hoc) and the exponent from the observed-order extrapolation, 2.124, differs from the Richardson 2.105 by 0.02.
-9. B = 0.2's p*ₕ is #228's, read from its stopped bisection (bracket 7.0e-12); B = 0.2 has one h in #228's record and B = 0.15 here, so the exponents 0.1 → 0.15 → 0.2 have no resolution part; B = 0.02 got its second h as an extra.
+9. B = 0.2's p*ₕ is #228's, read from its stopped bisection (bracket 7.0e-12); B = 0.2 has one h in #228's record and B = 0.15 here, so the exponents 0.1 → 0.15 → 0.2 had no resolution part; B = 0.02 got its second h as an extra. *Update*: #326 and #444, #445
+   ([`drift_b6_h2.md`](drift_b6_h2.md)) give them: −0.0001 and +0.0000.
 
 ## Coordinator's review (2026-11-28)
 
