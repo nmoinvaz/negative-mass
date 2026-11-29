@@ -460,7 +460,7 @@ def check_ckpt10():
 # ---------------------------------------------------------------------------------------------------------------
 # the evaluations and their checks
 # ---------------------------------------------------------------------------------------------------------------
-GRIDS = {"G1": (460, (1, 4), 60, 712), "G2": (488, (3, 10), 60, 714)}                       # w as a fraction (num, den), evaluated at the working precision; declared in the raw README
+GRIDS = {"G1": (700, (3, 4), 61, 755), "G2": (590, (1, 2), 62, 750)}                       # w as a fraction (num, den), evaluated at the working precision; declared in the raw README
 REPORT_GRIDS = {"B1": (60, (2, 5), 26, 100), "B2": (100, (1, 4), 32, 170), "B3": (170, (1, 4), 40, 285)}
 CGRIDS = {"G1": (90, (1, 4), 32, 160), "G2": (85, (3, 10), 31, 150)}
 
