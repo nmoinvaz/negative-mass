@@ -1,0 +1,15 @@
+settled_mass_route_speed.py: raw /Users/nathan/Source/negative-mass-raw/I320-win, numpy 2.5.4, mutation None, 2026-11-28 17:29:40
+[pass] RUNS: 6 groups, hi - lo 6.98e-15; off []
+
+  member  h      gamma_1    r_th       rdot_th      M (plateau)  M - P4      (M - P4)/rdot_th   FITQ
+  Z1      0.005  0.011969   0.998196   -8.7654e-04  0.2248766    +7.89e-05    -0.0900            6.4e-05
+  Z1      0.01   0.011969   0.998197   -8.7662e-04  0.2248856    +8.78e-05    -0.1002            6.4e-05
+  Z2      0.005  0.047826   0.998938   -2.0312e-03  0.2331607    +2.47e-04    -0.1216            3.6e-04
+  Z2      0.01   0.047827   0.998940   -2.0313e-03  0.2331765    +2.62e-04    -0.1292            3.6e-04
+  Z3      0.005  0.074911   1.005552   -1.5546e-03  0.2422849    +2.61e-04    -0.1677            4.7e-04
+  Z3      0.01   0.074912   1.005554   -1.5547e-03  0.2422959    +2.71e-04    -0.1743            4.7e-04
+[FAIL] RANGE: (M - P4)/rdot_th at h = 0.005: Z1 -0.0900, Z2 -0.1216, Z3 -0.1677 (declared [-0.085, -0.04])
+
+  the member at two h (h = 0.01 minus 0.005): Z1: gamma_1 +4.9e-07, r_th +3.1e-07, rdot_th -8.2e-08; Z2: gamma_1 +8.3e-07, r_th +1.4e-06, rdot_th -9.8e-08; Z3: gamma_1 +1.3e-06, r_th +1.8e-06, rdot_th -1.7e-07
+
+2 checks, 1 failed ['RANGE']; 4 s; mutation None
