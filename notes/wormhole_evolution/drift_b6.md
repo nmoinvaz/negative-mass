@@ -15,6 +15,11 @@ Raw output, with the criteria written before the runs of record and the post hoc
 | α, finest h | 2.250 | 2.272 | 2.415 | 2.617 | 2.724 | 2.220 | 1.365 | 0.757 |
 | window part | 0.000 | 0.000 | 0.000 | 0.001 | 0.004 | 0.001 | 0.005 | 0.002 |
 | resolution part (h = 0.00125 minus 0.0025) | −0.598 | −0.242 | −0.100 | −0.044 | −0.016 | −0.003 | none | none |
+
+*Update from #352* ([`drift_b6_static.md`](drift_b6_static.md)): the resolution part of ṙ(8) at B ≤ 0.03 is the static wormhole's own.
+At B = 0, tuned to p*ₕ(0, h) = 89.3, 88.9, 88.8 h², ṙ(8) = −5.83e-4, −1.33e-4, −3.25e-5 at h = 0.005, 0.0025, 0.00125 (order 2.16; extrapolated
+to h = 0: −3e-6), and ṙ(8) of B = 0.01, 0.014, 0.03 minus it is h-independent to 0.5 %, 0.4 %, 0.08 %. With it subtracted the exponent is
+2.11 (0.01 to 0.014) and 2.30 (0.014 to 0.03) at each of the three h (Richardson without it: 2.105, 2.299).
 | Richardson (second order) | 2.105 | 2.202 | 2.384 | 2.602 | 2.719 | 2.219 | | |
 
 The window part is the spread over τ ± 0.25, 0.5, 1 where the pair is linear; "none": one h only at one of the B. The Richardson exponent between B = 0.01 and 0.014, 2.105, lies in the declared linear band [1.8, 2.3] (LIN4 met);
@@ -170,7 +175,7 @@ and at l. 585: "and in $D=5$ the lifetime is not one logarithm (\#255, \#267)" �
 
 1. **The pulses' stress as a source of #272's linear problem at D = 6.** What: put the stress of the ghost pulse (first order in A) and of the normal pulse (second order in B) into Y_tt = DY + S and evolve with `ellis_spectrum.evolve`'s code at n = 4. Why: the speed is 1.235 P and P is not
    known; the amplitude law (B²) is met at B = 0.01 to 0.014 and the flat speed is not. Acceptance (can fail): ṙ(8) at B = 0.01 within 30 % of the Richardson 3.76e-4 and ṙ(10)/ṙ(8) − 1 within 0.03 of 0.054; a flipped source sign must fail. Depends on: #272 (its task 1), this note.
-2. **A planted null for the h² part of ṙ.** What: the pair around A = p*ₕ(0, h) on the static wormhole (B = 0), by a bisection from a hand bracket (0.3, 3) × 89 h² (the declared bracket is degenerate at B = 0), at h = 0.005, 0.0025, 0.00125. Why: ṙ(8) at B = 0.01 is −2.1e-4, +2.4e-4, +3.4e-4 at
+2. **A planted null for the h² part of ṙ.** (Done in #352.) What: the pair around A = p*ₕ(0, h) on the static wormhole (B = 0), by a bisection from a hand bracket (0.3, 3) × 89 h² (the declared bracket is degenerate at B = 0), at h = 0.005, 0.0025, 0.00125. Why: ṙ(8) at B = 0.01 is −2.1e-4, +2.4e-4, +3.4e-4 at
    those h against 3.7e-4 extrapolated: an additive h² part of about −1.3e-4 at h = 0.0025. Acceptance (can fail): ṙ(8) at B = 0 equal to −5.8e-4, −1.3e-4, −2.9e-5 (the difference of the ṙ(8) of B = 0.01 from its extrapolation) within 30 %. Depends on: this note.
 3. **B = 0.15 and 0.2 with a longer triangle.** What: #228's task 3 (and #326, B = 0.2), extended to B = 0.15 (JOB6 fails there too): the pair run to t = 70. Why: JOB6 at B = 0.15 and 0.2. Acceptance: JOB6 met; ṙ(8, 10, 12) reproduced to 1e-6 (the triangle does not change t ≤ 12). Depends on: #326.
 

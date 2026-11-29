@@ -19,7 +19,7 @@ compares numbers that saturate. What the locus does give is the mechanism: the u
 while r_th grows by 26 % (1.267 → 1.593) at a speed ṙ = dr_th/dτ ≈ 0.09. The collapse-side lifetime is the time at which the mode reaches 10 % of r_th plus −0.42 ± 0.02
 (e ≥ 4.5), and its slope per decade rises from 0.71 to 1.05 over e = 3 to 11 as r_th/W does: G's fitted 0.99 is that average, not one e-fold.
 
-**The drift** is not a constant speed at B = 0.1: ṙ falls 0.0938, 0.0872, 0.0790 at t = 8, 10, 12 (two h agree to 1e-5, window part 5e-4) and #255's fit does not converge (κ → 0).
+**The drift** is not a constant speed at B = 0.1: ṙ falls 0.0938, 0.0872, 0.0790 at t = 8, 10, 12 (two h agree to 1e-5, window part 5e-4) and #255's fit does not converge (κ → 0). At B ≤ 0.03 the resolution part of ṙ(8) is removed by subtracting the B = 0 value at the same h (#352); B = 0.04 and above are not tested.
 Where it converges (B ≤ 0.07) ṙ∞ ∝ B^2.7 (0.02 to 0.04) and B^2.4 (0.04 to 0.07), against B^3.16 at D = 5; the local ṙ(8) ∝ B^2.7 (0.04 to 0.07), B^2.2 (0.07 to 0.1) and B^1.1 (0.1 to 0.2).
 ṙ∞ / E_net^(3/2), constant at D = 5 (0.110), is 0.136, 0.112, 0.083 at B = 0.02, 0.04, 0.07 (post hoc).
 

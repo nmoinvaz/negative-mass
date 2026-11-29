@@ -35,6 +35,7 @@ LD = os.path.join(HERE, "..", "..", "notes", "wormhole_largeD")
 MUTATIONS = {
     "k_D4": ("expansion", "1/H linear in tau: k = 2.0000, tau_s = 17.8902", "1/H linear in tau: k = 2.0001, tau_s = 17.8902"),
     "settled_G": ("settled_g", "delta = 1e-8: 0.235548", "delta = 1e-8: 0.235648"),
+    "b6_nul": ("b6static", "(-1.3335e-04 against", "(-1.4335e-04 against"),
     "edge_0175": ("edge395", "0.175  -5.100039e-03", "0.175  -6.100039e-03"),
     "eb_Y3": ("epsbelow", "+6.29e-05  +2.03e-04  +2.73e-04", "+6.29e-05  +2.03e-04  +3.73e-04"),
     "d56_M11": ("delta56", "11  2   15.833  1.269752", "11  2   15.833  1.369752"),
@@ -97,6 +98,7 @@ SRC = {
     "delta56": read(EV, "settled_mass_delta_d56_output.txt"),
     "epsbelow": read(EV, "settled_mass_eps_below_output.txt"),
     "edge395": read(EV, "settled_mass_prompt_edge_output.txt"),
+    "b6static": read(EV, "drift_b6_static_output.txt"),
     "spectrum": read(EV, "ellis_spectrum_output.txt"),
     "route": read(EV, "settled_mass_route_output.txt"),
     "d56": read(EV, "settled_mass_d56_output.txt"),
@@ -684,6 +686,18 @@ mr = [float(x) for x in re.findall(r"^\s+0\.005\s+grid\s+\d+\s+([0-9.]+)\s+[0-9.
 check(m38 is not None and dec387 is not None and len(mr) == 9, f"#387's M(38), dM per decade and nine M / r_th rows ({len(mr)})")
 printed(f"settles at\n${float(m38[1]):.4f}a$, still rising by ${sci(float(dec387[1]), 1)}$ per decade of $\\delta$", "#387's M at t_dep = 38 and its rise per decade")
 printed(f"stays between ${min(mr):.4f}$ and\n${max(mr):.4f}$ (\\#387)", "#387's M / r_th range, t_dep = 22 .. 38")
+
+# #352: the static wormhole's own drift at D = 6 (drift_b6_static_output.txt)
+nul = [float(x) for x in re.findall(r"NUL\[h=[0-9.]+\]: .*?\((-?[0-9.]+e-0[0-9]) against", SRC["b6static"])]
+ordm = re.search(r"\[pass\] ORD: .*?order ([0-9.]+);", SRC["b6static"])
+ex1 = re.search(r"exponent B 0.01 to 0.014: .*?after the subtraction \[([0-9.]+), ([0-9.]+), ([0-9.]+)\]", SRC["b6static"])
+ex2 = re.search(r"exponent B 0.014 to 0.03: .*?after the subtraction \[([0-9.]+), ([0-9.]+), ([0-9.]+)\]", SRC["b6static"])
+check(len(nul) == 3 and ordm is not None and ex1 is not None and ex2 is not None, "#352's NUL values, order and subtracted exponents")
+printed(f"$\\dot r={sci_s(f'{nul[0]:.4e}')}$, ${sci_s(f'{nul[1]:.4e}')}$ and ${sci_s(f'{nul[2]:.4e}')}$ at $t=8$", "#352's B = 0 drift at three h")
+printed(f"(order ${float(ordm[1]):.2f}$)", "#352's order")
+e2 = sorted(f"{float(x):.2f}" for x in ex2.groups())
+check({f"{float(x):.2f}" for x in ex1.groups()} == {"2.11"}, "#352: the subtracted exponent 0.01 to 0.014 is 2.11 at each h")
+printed(f"the exponents are $2.11$ ($0.01$ to $0.014$) and ${e2[0]}$ to ${e2[-1]}$ ($0.014$ to $0.03$)", "#352's subtracted exponents")
 
 # #382, #395: the ET edge above the stall (the table of settled_mass_prompt_edge_output.txt, e = edge / p*_h - 1)
 etab = {float(m_[0]): (float(m_[1]), float(m_[2]), float(m_[3]), float(m_[4])) for m_ in
