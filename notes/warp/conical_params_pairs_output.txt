@@ -1,0 +1,47 @@
+[PASS] anchor_table: pair_eta_R on 252 values of the table printed in conical_params.md section 6 (28 F_inf x 9 C): 252 equal, mismatches [] (2 s)
+  (2 s)
+[PASS] planted_pairs: planted model (G_inf = G_0 e^{2 s0}, closed-form c), the certificate function of the pairs, at f = 1, 1/3, 2, eta_0 = 100, zeta_0 = +-0.2 (inside) and +-0.3 (outside): inside certified True, outside refused True, planted integrator recovers (G_0, zeta_0) to 1e-8 True; (f, zeta_0, certified, found) [(1.0, 0.2, True, True), (1.0, -0.2, True, True), (1.0, 0.3, False, None), (1.0, -0.3, False, None), (0.3333333333333333, 0.2, True, True), (0.3333333333333333, -0.2, True, True), (0.3333333333333333, 0.3, False, None), (0.3333333333333333, -0.3, False, None), (2.0, 0.2, True, True), (2.0, -0.2, True, True), (2.0, 0.3, False, None), (2.0, -0.3, False, None)]
+  (0 s)
+[PASS] pair_eta_R: eta_R by the driver, below 1000, equal to the box floor ceil(sqrt(1000 (1 + f^2))), certified there, c* of (f, C) = c* of (-f, -C): (1, 0) -> (1, 0): eta_R = 45, box floor 45; (-1, 2) -> (1, -2): eta_R = 45, box floor 45; (1/3, -1) -> (1/3, -1): eta_R = 34, box floor 34; (2, 1/2) -> (2, 1/2): eta_R = 71, box floor 71
+  (0 s)
+[PASS] pair_scan: every integer 3 <= m < 3 eta_R through `certificate`: (1, 0): first certified integer 45, all of [45, 134] certified True, certified below 0, the 5 integers below fail by the box only True; (-1, 2): first certified integer 45, all of [45, 134] certified True, certified below 0, the 5 integers below fail by the box only True; (1/3, -1): first certified integer 34, all of [34, 101] certified True, certified below 0, the 5 integers below fail by the box only True; (2, 1/2): first certified integer 71, all of [71, 212] certified True, certified below 0, the 5 integers below fail by the box only True
+  (0 s)
+[PASS] cert_agree: `certificate` against the retyped five conditions at 873 (f, C, n) (every integer 3 <= n < 3 eta_R of the four pairs, 300 random): truth values of the six flags differ at 0 []; max relative difference of R, up, dn at n >= 20 7.18e-32 (<= 1e-20)
+  (1 s)
+[PASS] pair_closed: Proposition 7's closed form certifies at eta_*, 2 eta_*, 10 eta_* and eta_R <= eta_*: (1, 0): eta_* = 65, eta_R = 45; (-1, 2): eta_* = 65, eta_R = 45; (1/3, -1): eta_* = 49, eta_R = 34; (2, 1/2): eta_* = 101, eta_R = 71
+  (0 s)
+[PASS] pair_remainder: |I| <= R and the limit test at the four corners (G_0 in {G_a, G_b}, zeta_0 = +-1/4) of the box at eta_R and 2 eta_R, I from the integrator; max |I|/R = 0.777; (1, 0) eta 45: max |I|/R 0.641; (1, 0) eta 90: max |I|/R 0.771; (-1, 2) eta 45: max |I|/R 0.641; (-1, 2) eta 90: max |I|/R 0.771; (1/3, -1) eta 34: max |I|/R 0.621; (1/3, -1) eta 68: max |I|/R 0.764; (2, 1/2) eta 71: max |I|/R 0.661; (2, 1/2) eta 142: max |I|/R 0.777
+  (0 s)
+[PASS] pair_realize: Newton on the integrator for the target (F_inf, c*) at eta_R and at #372's start eta = 1000: (1, 0) eta_0 = 45: (G_0, zeta_0) = (0.9990197038, -0.05158057) after 1 steps, in box True, second start same True, face signs 12/12; (1, 0) eta_0 = 1000: (G_0, zeta_0) = (0.9999980001, -0.00020504) after 1 steps, in box True, second start same True, face signs 12/12; (-1, 2) eta_0 = 45: (G_0, zeta_0) = (0.9990192250, -0.04772743) after 1 steps, in box True, second start same True, face signs 12/12; (-1, 2) eta_0 = 1000: (G_0, zeta_0) = (0.9999980001, -0.00019704) after 1 steps, in box True, second start same True, face signs 12/12; (1/3, -1) eta_0 = 34: (G_0, zeta_0) = (0.3327620772, -0.06235754) after 2 steps, in box True, second start same True, face signs 12/12; (1/3, -1) eta_0 = 1000: (G_0, zeta_0) = (0.3333326667, -0.00016937) after 1 steps, in box True, second start same True, face signs 12/12; (2, 1/2) eta_0 = 71: (G_0, zeta_0) = (1.9992101943, -0.03334409) after 2 steps, in box True, second start same True, face signs 12/12; (2, 1/2) eta_0 = 1000: (G_0, zeta_0) = (1.9999960002, -0.00028592) after 1 steps, in box True, second start same True, face signs 12/12
+  (2 s)
+[PASS] pair_direct: N = 0 integrated directly (RK4, h = 1e-3 in ln eta, the printed a-form, F < 0 by the start negated) from the preimage at eta_R to eta = 200, against the order-9 series of the realized pair (diff <= 1e-13) and of the exact pair (diff <= 1e-10): (1, 0): (G_inf, C) of the preimage (1.00000000000000, -0.000000000) vs (1, 0), hit True; F(200) direct 0.999950026473874 vs series 0.999950026473875, diff 1.2e-15; vs the series of the exact pair diff 7.8e-16; (-1, 2): (G_inf, C) of the preimage (-1.00000000000000, 2.000000000) vs (-1, 2), hit True; F(200) direct -0.999950025225546 vs series -0.999950025225546, diff 1.1e-16; vs the series of the exact pair diff 2.3e-15; (1/3, -1): (G_inf, C) of the preimage (0.33333333333333, -1.000000000) vs (1/3, -1), hit True; F(200) direct 0.333316673887153 vs series 0.333316673887155, diff 2.7e-15; vs the series of the exact pair diff 2.7e-15; (2, 1/2): (G_inf, C) of the preimage (2.00000000000000, 0.500000000) vs (2, 1/2), hit True; F(200) direct 1.999900073094425 vs series 1.999900073094435, diff 1.0e-14; vs the series of the exact pair diff 1.0e-14
+  (5 s)
+[PASS] mirror_series: the series of (-f, -C) is the exact negative of the series of (f, C), kmax 9: (1, 0) vs (-1, 0): 9 coefficients, negatives True; (1, -2) vs (-1, 2): 10 coefficients, negatives True; (1/3, -1) vs (-1/3, 1): 10 coefficients, negatives True; (2, 1/2) vs (-2, -1/2): 10 coefficients, negatives True
+  (2 s)
+[PASS] deps: conical_params.py --no-controls: exit 0, 17 passed, 0 failed
+  (21 s)
+
+checks: 11 passed, 0 failed []. 34 s
+
+== Controls: each mutation must make its target checks fail, and no others ==
+[FIRED] --mutate=faces-swap (conical_params: the two c-face inequalities exchanged): exit 1, failed ['anchor_table', 'planted_pairs', 'pair_eta_R', 'pair_scan', 'cert_agree', 'pair_closed', 'pair_remainder', 'pair_realize', 'pair_direct']
+[FIRED] --mutate=Gb-low (conical_params: G_b = F_inf (1 - 2 sigma_0) in place of (1 - 3 sigma_0/2)): exit 1, failed ['anchor_table', 'planted_pairs', 'pair_eta_R', 'pair_scan', 'cert_agree', 'pair_closed', 'pair_remainder', 'pair_realize', 'pair_direct']
+[FIRED] --mutate=c-nozeta (conical_params: the face values without the eta_0^2/4 term): exit 1, failed ['anchor_table', 'planted_pairs', 'pair_eta_R', 'pair_scan', 'cert_agree', 'pair_closed', 'pair_remainder', 'pair_realize', 'pair_direct']
+[FIRED] --mutate=driver-nomirror (F_inf < 0 handed to eta_R without (-F, -C)): exit 1, failed ['pair_eta_R', 'pair_scan', 'pair_closed', 'pair_remainder', 'pair_realize', 'pair_direct']
+[FIRED] --mutate=R-drop3 (conical_params: R without the zeta z/2 term): exit 1, failed ['anchor_table', 'cert_agree', 'pair_remainder']
+[FIRED] --mutate=KE-half (conical_params: K_E = 1/2 in place of 1): exit 1, failed ['cert_agree']
+[FIRED] --mutate=int-zeta (conical_params: the integrator's f with an extra zeta/10): exit 1, failed ['pair_remainder', 'pair_direct']
+[FIRED] --mutate=phi-noz (conical_params: the integrator starts at z_0 = 0 whatever zeta_0): exit 1, failed ['planted_pairs', 'pair_remainder', 'pair_realize', 'pair_direct']
+[FIRED] --mutate=phi1-6 (conical_params: phi_1 = -4 (g + 6) in the extraction of c): exit 1, failed ['planted_pairs', 'pair_remainder', 'pair_direct']
+[FIRED] --mutate=plant-const (conical_params: the planted certificate with G_inf in [G_0 e^{sigma_0}, G_0 e^{sigma_0}]): exit 1, failed ['planted_pairs']
+[FIRED] --mutate=plant-E1 (conical_params: the planted closed form with E1(2 sigma_0) in place of E1(4 sigma_0)): exit 1, failed ['planted_pairs']
+[FIRED] --mutate=a-form-typo (conical_params: a_2 of the a-form with an extra F F' eta): exit 1, failed ['pair_direct']
+[FIRED] --mutate=link-15 (C = F (F^2 + 14 - c)/4 in the link of the preimage to the pair): exit 1, failed ['pair_direct']
+[FIRED] --mutate=link-C-sign (the series of (F_inf, -C) compared with the direct run): exit 1, failed ['pair_direct']
+[FIRED] --mutate=c2-box-1100 (the retyped box condition with 1/1100 in place of 1/1000): exit 1, failed ['cert_agree']
+[FIRED] --mutate=eta-star-half (Proposition 7's eta_* halved): exit 1, failed ['pair_closed']
+[FIRED] --mutate=box-shift (the box of the realization shifted by 1/(1 + 2 sigma_0)): exit 1, failed ['pair_realize']
+[FIRED] --mutate=mirror-C (the series of (-f, +C) compared with the negative of (f, C)): exit 1, failed ['mirror_series']
+[FIRED] --mutate=scan-hole (the certificate refused at the integers m = 5 mod 17 above 45): exit 1, failed ['pair_scan']
+[FIRED] --mutate=deps-mut (conical_params.py run with --mutate=faces-swap on its three exact checks): exit 1, failed ['deps']
+controls: all fired on target only
