@@ -1,0 +1,52 @@
+# solvers built in 0.2 s; free at weight 7: old ['lt^3*th*K2', 'lt^4*P12', 'lt^4*D3', 'lt^4*th*C'], extended ['lt^4*D3', 'lt^4*th*C']
+CHECK D1 PASS typed derivatives of th, C, D3, G4, K2, P12, Q14, Q23 equal the solver's table (exact)
+CHECK D2 PASS G = th C + P12 - D3/2: G' = 0 by the typed table
+CHECK D3a PASS typed values at pi/2 equal the solver's (exact)
+CHECK D3b PASS G(pi/2) = z3/8, G(0) = z3/8, both zeta(3)/8
+CHECK D4 PASS |G - zeta(3)/8| <= 2.18e-121 at th = 0.3, 0.7, 1.1, 1.4 from the definitions (Clausen, S12 by its Nielsen form; form vs integral definition 8.73e-122), 120 digits
+CHECK B1 PASS typed <lt^4>, <lt^2 th^2>, <th^4> equal the solver's Beta table (exact)
+CHECK B2 PASS mp.quad of the three integrals vs the typed closed forms: <= 5.04e-116 (120 digits)
+CHECK H1 PASS typed f, L2, L4, S12 (re, im) equal the solver's holomorphic blocks (exact)
+CHECK R1 PASS the 10 typed rows (4 mean value, 6 IBP) equal the solver's rows (exact)
+CHECK R2 PASS sum of the 10 rows with the typed multipliers = <lt^2 th^2 G> + 2/3 f0 - 1/6 f1 - 1/3 f3 - cE (exact; residual 0)
+CHECK R3 PASS G = zeta(3)/8 times lt^4 and lt^2 th^2 with the certificate: solving for f0, f1 gives the typed B, C and A (exact; differences 0, 0, 0)
+CHECK R4 PASS the extended ring's S.known for lt^3 th K2 and lt^4 P12 equals the typed A and B (exact); free there: ['lt^4*D3', 'lt^4*th*C']
+CHECK R5 PASS with #377's four closed forms the typed A, B and C are identities (exact; residuals 0, 0, 0)
+CHECK R6a PASS the 10 typed rows against masters_145.json: largest residual 1.2e-117
+CHECK R6b PASS A, B, C against masters_145.json: residuals A 1.35e-119, B 8.37e-121, C 1.37e-119; <lt^2 th^2 G> - (zeta(3)/8)<lt^2 th^2>: 7.6e-121
+CHECK N1 PASS the six typed rows F = (th C | P12 | D3) x (Q23 | Q14) equal the solver's (exact)
+CHECK N2 PASS rows (1, 1, -1/2) of each family sum to Q' G with G' = 0 (exact; residuals 0, 0)
+CHECK N3 PASS rows N1 = <Re f^4 G> = 0 and N2 = <P13 G> = 0 with the old ring's values give A and C (exact; differences 0, 0); f1 drops out of N1
+CHECK N4 PASS <(lt^4 - 6 lt^2 th^2 + th^4) G> and <P13 G> against masters_145.json: 5.53e-120, 1.83e-121
+CHECK N6 PASS the six typed rows of the extended ring against masters_145.json: largest residual 1.4e-118
+CHECK N5 PASS the typed A and B are independent, so with them the old ring's four free masters reduce to the extended ring's two
+CHECK R7 PASS direct quadrature of the definitions of the four masters (36 digits, no solver, no JSON): residuals of A, B, C A 7.23e-35, B 1.98e-35, C 7.73e-35; 4 s
+TRACE derivatives: {'th': '1', 'C': '2*lt', 'D3': '2*C', 'G4': '2*D3', 'K2': 'lt**2', 'P12': '-2*lt*th', 'Q14': 'lt**4/12 - lt**2*th**2/2 + th**4/12', 'Q23': '2*P13'}
+TRACE G = C*th - D3/2 + P12; G' = 0; G(pi/2) = z3/8; G(0) = z3/8
+TRACE Beta <lt^4> = 19*pi_**5/480
+TRACE Beta <lt^2*th^2> = 11*pi_**5/1440
+TRACE Beta <th^4> = pi_**5/160
+TRACE row MV f^4*S12^1: lambda = -1/6; <-4*K2*lt**3*th + 4*K2*lt*th**3 + P12*lt**4 - 6*P12*lt**2*th**2 + P12*th**4 + 4*lt**3*th**4/3 - 4*lt*th**6/3> = 0
+TRACE row MV f^3*L4^1: lambda = 1/6; <-3*G4*lt**2*th + G4*th**3 - 7*lt**3*pi_**4/720 + lt**3*pi_**2*th**2/6 - lt**3*th**4/3 + 9*lt**2*th**2*z3/2 + 7*lt*pi_**4*th**2/240 - lt*pi_**2*th**4/2 + lt*th**6 - 3*th**4*z3/2> = 0
+TRACE row MV f^0*L4^1*S12^1: lambda = 1/2; <-G4*K2 + G4*th**3/3 + 3*K2*th*z3/2 - 7*P12*pi_**4/720 + P12*pi_**2*th**2/6 - P12*th**4/3 - th**4*z3/2> = 0
+TRACE row MV f^5*L2^1: lambda = -1/15; <5*C*lt**4*th - 10*C*lt**2*th**3 + C*th**5 - lt**5*pi_**2/12 + lt**5*th**2 + 5*lt**3*pi_**2*th**2/6 - 10*lt**3*th**4 - 5*lt*pi_**2*th**4/12 + 5*lt*th**6> = 0
+TRACE row IBP th*G4*K2: lambda = 1/2; <2*D3*K2*th + G4*K2 + G4*lt**2*th> = pi_**5*z3/64
+TRACE row IBP th^2*D3*K2: lambda = -1/2; <2*C*K2*th**2 + 2*D3*K2*th + D3*lt**2*th**2> = 7*pi_**5*z3/384
+TRACE row IBP th^3*C*K2: lambda = 1/3; <3*C*K2*th**2 + C*lt**2*th**3 + 2*K2*lt*th**3> = 0
+TRACE row IBP th^4*G4: lambda = -1/12; <2*D3*th**4 + 4*G4*th**3> = 3*pi_**5*z3/64
+TRACE row IBP th^5*P12: lambda = 1/15; <5*P12*th**4 - 2*lt*th**6> = pi_**5*z3/32
+TRACE row IBP th^5*D3: lambda = 1/30; <2*C*th**5 + 5*D3*th**4> = 7*pi_**5*z3/128
+TRACE row IBP th*C*Q23: <2*C*P13*th + C*Q23 + 2*Q23*lt*th> = 0
+TRACE row IBP P12*Q23: <2*P12*P13 - 2*Q23*lt*th> = 0
+TRACE row IBP D3*Q23: <2*C*Q23 + 2*D3*P13> = 0
+TRACE row IBP th*C*Q14: <C*Q14 + C*lt**4*th/12 - C*lt**2*th**3/2 + C*th**5/12 + 2*Q14*lt*th> = 0
+TRACE row IBP P12*Q14: <P12*lt**4/12 - P12*lt**2*th**2/2 + P12*th**4/12 - 2*Q14*lt*th> = 0
+TRACE row IBP D3*Q14: <2*C*Q14 + D3*lt**4/12 - D3*lt**2*th**2/2 + D3*th**4/12> = 0
+TRACE <lt^4 G> = -lt^4*D3/2 + lt^4*P12 + lt^4*th*C
+TRACE <lt^2 th^2 G> = -2*lt^3*th*K2/3 + lt^4*P12/6 + lt^4*th*C/3 + 47*pi_**5*z3/11520 + pi_**3*z5/12 - 3*pi_*z7
+TRACE N1 = <(lt^4 - 6 lt^2 th^2 + th^4) G> = 4*lt^3*th*K2 - lt^4*D3/2 - lt^4*th*C - 91*pi_**5*z3/3840 - pi_**3*z5/2 + 18*pi_*z7
+TRACE N2 = <P13 G> = 2*lt^3*th*K2/3 - lt^4*P12/6 - lt^4*th*C/3 - pi_**5*z3/320 - pi_**3*z5/12 + 3*pi_*z7
+TRACE A: lt^3*th*K2 = lt^4*D3/8 + lt^4*th*C/4 + 91*pi_**5*z3/15360 + pi_**3*z5/8 - 9*pi_*z7/2
+TRACE B: lt^4*P12 = lt^4*D3/2 - lt^4*th*C + 19*pi_**5*z3/3840
+TRACE C: lt^3*th*K2 = lt^4*P12/4 + lt^4*th*C/2 + 3*pi_**5*z3/640 + pi_**3*z5/8 - 9*pi_*z7/2
+SUMMARY mutate=None checks=22 pass=22 fail=0 failed=-
