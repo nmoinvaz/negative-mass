@@ -1,0 +1,150 @@
+## status of every Singular run
+K22_p2147483629                    rc none         wall None       peak   None MB  
+K22_p2147483629_std                rc 0            wall 2:06.00    peak    156 MB  STD_SECONDS 126 | G1 u0+1073741814*u1 size 4 dim 3
+PLANT2_p0                          rc 0            wall 0:00.10    peak     11 MB  LIFTSTD_SECONDS 0 | G1 122209735390541805134829108560367442046754847027004475027
+PLANT2_p2147482231                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482237                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482273                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482291                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482327                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482343                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482349                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482361                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482367                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482409                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482417                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482481                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482501                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482507                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482577                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482583                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482591                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482621                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482661                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482663                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482681                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482693                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482697                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482739                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482763                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482801                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482811                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482817                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482819                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482859                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482867                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482873                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482877                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482921                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482937                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482943                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482949                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147482951                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483029                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483033                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483053                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483059                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483069                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483077                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483123                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483137                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483171                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483179                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483237                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483249                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483269                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483323                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483353                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483399                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483423                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483477                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483489                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483497                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483543                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483549                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483563                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483579                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483587                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT2_p2147483629                 rc 0            wall 0:00.10    peak     10 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT_p2147483353                  rc 0            wall 0:00.10    peak     11 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT_p2147483399                  rc 0            wall 0:00.10    peak     11 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT_p2147483423                  rc 0            wall 0:00.10    peak     11 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT_p2147483477                  rc 0            wall 0:00.10    peak     11 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT_p2147483489                  rc 0            wall 0:00.10    peak     11 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT_p2147483497                  rc 0            wall 0:00.10    peak     11 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT_p2147483543                  rc 0            wall 0:00.10    peak     11 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT_p2147483549                  rc 0            wall 0:00.10    peak     11 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT_p2147483563                  rc 0            wall 0:00.10    peak     11 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT_p2147483579                  rc 0            wall 0:00.10    peak     11 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT_p2147483587                  rc 0            wall 0:00.10    peak     11 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+PLANT_p2147483629                  rc 0            wall 0:00.10    peak     11 MB  LIFTSTD_SECONDS 0 | G1 1 size 1
+R2_p2147483629_std                 rc 0            wall 7:10.05    peak    379 MB  STD_SECONDS 430 | G1 1 size 1 dim -1
+R3_p2147483629                     rc none         wall 50:21.01   peak   6857 MB  
+R3_p2147483629_std                 rc 0            wall 5:35.49    peak    348 MB  STD_SECONDS 335 | G1 1 size 1 dim -1
+
+## check --case=PLANT,PLANT2,R2,R3,K22
+three_scalars_cert.py, issue #175. sympy 1.14.0, python 3.14.10, mutation: none. raw: /home/nathan/Source/negative-mass-raw/I175-rpi5
+
+== PLANT ==
+[PASS] gens_hash: regenerated generators (4; terms [10, 26, 47, 48]) sha256 1e627eb08161d2c2, the ones given to Singular 1e627eb08161d2c2
+[PASS] runs: 12 finished runs; liftstd seconds min/med/max 0/0/0; peak MB max 11; kappa_p values ['1']; G[1] ['1']
+[PASS] support_agree: 12 runs fall into 1 support group(s) of sizes [12]; the cofactor term counts of the largest group's first run: [118, 47, 19, 7]
+[PASS] stabilize: 12 primes (11 to 12): reconstruction from 11 primes equals the one from 12; coefficients without a reconstruction 0 and 0; cofactor terms [118, 47, 19, 7]; max digits numerator 21, denominator 36; modulus 112 digits
+[PASS] too_few: R(k) equals R(12) from k0 = 8 primes on; the 6 reconstructions from fewer primes all differ from it, and none of them verifies (undetected: []); coefficients without a reconstruction at k = 2, k0 - 1: 80, 143
+[PASS] cert_verify: sum c_i f_i = kappa = 1 over Q in sympy, 191 cofactor terms, generators regenerated (0.0 s)
+[PASS] plant_known: the hand-written certificate gives kappa = -449002547053867306022171640881487770/835194598958816027; the reconstructed one gives kappa = 1 after normalization, so reconstructed_i = known_i / kappa: True
+  (PLANT: 0.4 s)
+
+== PLANT2 ==
+[PASS] gens_hash: regenerated generators (5; terms [5, 5, 5, 5, 5]) sha256 22157f9fc126c761, the ones given to Singular 22157f9fc126c761
+[PASS] runs: 64 finished runs; liftstd seconds min/med/max 0/0/0; peak MB max 10; kappa_p values ['1']; G[1] ['1']
+[PASS] support_agree: 64 runs fall into 1 support group(s) of sizes [64]; the cofactor term counts of the largest group's first run: [47, 47, 47, 47, 42]
+[PASS] stabilize: 64 primes (63 to 64): reconstruction from 63 primes equals the one from 64; coefficients without a reconstruction 0 and 0; cofactor terms [47, 47, 47, 47, 42]; max digits numerator 186, denominator 186; modulus 598 digits
+[PASS] too_few: R(k) equals R(64) from k0 = 40 primes on; the 38 reconstructions from fewer primes all differ from it, and none of them verifies (undetected: []); coefficients without a reconstruction at k = 2, k0 - 1: 93, 64
+[PASS] cert_verify: sum c_i f_i = kappa = 1 over Q in sympy, 230 cofactor terms, generators regenerated (0.0 s)
+[PASS] plant_ref: Singular's liftstd over Q (kappa = 122209735390541805134829108560...) divided by kappa equals the reconstruction from 64 primes, coefficient for coefficient
+  (PLANT2: 3.1 s)
+
+== R2 ==
+numerators N_ab / (1 - c^2)^k: terms [1669, 1456, 1368, 1140, 964, 746] (25 s)
+[PASS] gens_hash: regenerated generators (11; terms [188, 160, 87, 108, 466, 412, 430, 360, 350, 283, 2]) sha256 642a19cc6c837168, the ones given to Singular 642a19cc6c837168
+[PASS] modp_std: std modulo 2147483629: G1 1 size 1 dim -1 in 430 s; the ideal is the unit ideal there (expected: unit). Numerical evidence
+[FAIL] runs: no finished liftstd run (`status` lists every run with its exit status)
+
+== R3 ==
+numerators N_ab / (1 - c^2)^k: terms [1669, 1456, 1368, 1140, 964, 746] (24 s)
+[PASS] gens_hash: regenerated generators (34; terms [188, 329, 369, 343, 267, 173, 187, 320, 342, 295, 206, 106, 160, 294, 319, 283, 206, 87, 183, 289, 273, 202, 106, 150, 261, 250, 198, 105, 108, 205, 199, 152, 82, 2]) sha256 f831ffd08245fe8a, the ones given to Singular f831ffd08245fe8a
+[PASS] modp_std: std modulo 2147483629: G1 1 size 1 dim -1 in 335 s; the ideal is the unit ideal there (expected: unit). Numerical evidence
+[FAIL] runs: no finished liftstd run (`status` lists every run with its exit status)
+
+== K22 ==
+numerators N_ab / (1 - c^2)^k: terms [1669, 1456, 1368, 1140, 964, 746] (24 s)
+[PASS] gens_hash: regenerated generators (6; terms [108, 205, 199, 152, 82, 2]) sha256 07df55ac2035d820, the ones given to Singular 07df55ac2035d820
+[PASS] modp_std: std modulo 2147483629: G1 u0+1073741814*u1 size 4 dim 3 in 126 s; the ideal is not the unit ideal there (expected: not unit). Numerical evidence
+[FAIL] runs: no finished liftstd run (`status` lists every run with its exit status)
+
+20 of 23 checks pass; failed: ['runs', 'runs', 'runs'] (78 s)
+exit 1
+
+## controls --case=PLANT,PLANT2,R2,R3,K22
+[FIRED] --mutate=cert-corrupt on PLANT (1 is added to the last coefficient of the first nonzero cofactor): exit 1, failed ['cert_verify']
+[FIRED] --mutate=cert-corrupt on PLANT2 (1 is added to the last coefficient of the first nonzero cofactor): exit 1, failed ['cert_verify', 'plant_ref']
+[FIRED] --mutate=cert-satoff on PLANT (the verification drops the last generator (1 - s u1 for the wall cases)): exit 1, failed ['cert_verify']
+[FIRED] --mutate=cert-satoff on PLANT2 (the verification drops the last generator (1 - s u1 for the wall cases)): exit 1, failed ['cert_verify']
+[FIRED] --mutate=gen-corrupt on PLANT (the constant term of the first regenerated generator is shifted by 1): exit 1, failed ['gens_hash', 'cert_verify', 'plant_known']
+[FIRED] --mutate=gen-corrupt on PLANT2 (the constant term of the first regenerated generator is shifted by 1): exit 1, failed ['gens_hash', 'cert_verify']
+[FIRED] --mutate=run-scaled on PLANT (one run's cofactors are off by a factor 2 (kappa_p mis-normalized)): exit 1, failed ['stabilize', 'cert_verify']
+[FIRED] --mutate=run-scaled on PLANT2 (one run's cofactors are off by a factor 2 (kappa_p mis-normalized)): exit 1, failed ['stabilize', 'cert_verify', 'plant_ref']
+[FIRED] --mutate=wrong-prime on PLANT (the last run is filed under another prime: its output is read modulo it): exit 1, failed ['stabilize', 'cert_verify']
+[FIRED] --mutate=wrong-prime on PLANT2 (the last run is filed under another prime: its output is read modulo it): exit 1, failed ['stabilize', 'cert_verify', 'plant_ref']
+[FIRED] --mutate=few-primes on PLANT (the reconstruction uses a third of the primes): exit 1, failed ['stabilize', 'cert_verify']
+[FIRED] --mutate=few-primes on PLANT2 (the reconstruction uses a third of the primes): exit 1, failed ['stabilize', 'cert_verify', 'plant_ref']
+[FIRED] --mutate=support-mix on PLANT (one run in the group has a changed support (one cofactor gets an extra term)): exit 1, failed ['support_agree']
+[FIRED] --mutate=support-mix on PLANT2 (one run in the group has a changed support (one cofactor gets an extra term)): exit 1, failed ['support_agree']
+[FIRED] --mutate=ref-corrupt on PLANT2 (the char 0 reference cofactor has 1 added to its last coefficient): exit 1, failed ['plant_ref']
+[FIRED] --mutate=std-wrongcase on R2 (the mod-p std evidence is read from another case's file (K22's, or R2's for K22)): exit 1, failed ['modp_std', 'runs']
+[FIRED] --mutate=std-wrongcase on R3 (the mod-p std evidence is read from another case's file (K22's, or R2's for K22)): exit 1, failed ['modp_std', 'runs']
+[FIRED] --mutate=std-wrongcase on K22 (the mod-p std evidence is read from another case's file (K22's, or R2's for K22)): exit 1, failed ['modp_std', 'runs']
+[FIRED] --mutate=known-corrupt on PLANT (the hand-written certificate has 1 added to the last coefficient): exit 1, failed ['plant_known']
+controls: all fired
+exit 0
