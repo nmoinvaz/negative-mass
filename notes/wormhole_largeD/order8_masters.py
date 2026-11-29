@@ -309,8 +309,17 @@ def part_mzv():
     if MUTATE == "zeta_closed":
         c7 = (4, 3)
         VAL[c7] = VAL[c7] + Z.Poly.sym("Z7").scale(Fraction(1, 7))
+        VAL[(6, 1)] = VAL[(6, 1)] + Z.Poly.sym("Z7").scale(Fraction(1, 7))
         worst = abs(Z.mzv_numeric(c7) - VAL[c7].num(zv))
         check("MZ3z", worst < mp.mpf(10) ** -40, f"one closed form of weight 7 changed on purpose: error {mp.nstr(worst, 3)}")
+    # MZ5: the reduction against Euler's formula zeta(q, 1) = (q/2) zeta(q + 1) - (1/2) sum_{k=1}^{q-2} zeta(k + 1) zeta(q - k), q = 2 .. 6 (a classical result, compared and not used)
+    bad5 = []
+    for q in range(2, 7):
+        euler = mp.mpf(q) / 2 * mp.zeta(q + 1) - sum(mp.zeta(k + 1) * mp.zeta(q - k) for k in range(1, q - 1)) / 2
+        e = abs(VAL[(q, 1)].num(zv) - euler)
+        if e > mp.mpf(10) ** -50:
+            bad5.append((q, mp.nstr(e, 3)))
+    check("MZ5", not bad5, f"zeta(q, 1) for q = 2 .. 6 against Euler's formula: mismatches {bad5}")
     print(f"mzv part {time.time() - t0:.0f} s", flush=True)
     return VAL
 
@@ -328,6 +337,7 @@ def table():
     VAL = MZVTAB["VAL"]
     if VAL is not None and MUTATE == "zeta_closed" and not MZVTAB.get("mut"):
         VAL[(4, 3)] = VAL[(4, 3)] + Z.Poly.sym("Z7").scale(Fraction(1, 7))
+        VAL[(6, 1)] = VAL[(6, 1)] + Z.Poly.sym("Z7").scale(Fraction(1, 7))
         MZVTAB["mut"] = True
     return VAL
 
@@ -800,7 +810,7 @@ def main():
     MUTATE = kv.get("mutate")
     Z.MUTATE = MUTATE
     if not parts:
-        parts = ["mzv", "series", "masters"]            # masters = low, w7, final (final last)
+        parts = ["mzv", "series", "masters", "table"]   # masters = es, quad, low, w7, final (final last)
     print(f"order8_masters.py {' '.join(args)}  mutate={MUTATE}", flush=True)
     if "mzv" in parts:
         part_mzv()
