@@ -263,6 +263,24 @@ def real_checks(raw, B, h, ci):
     smin, smax = min(x[1] for x in sens + [("e382", s_, 0)]), max(x[1] for x in sens + [("e382", s_, 0)])
     check(f"Z7{ci}", f"{tag}: the edge inside the common bracket moves the six-read line by at most {BAR_S:g} (#382's s {s_:+.4f}); the edge alone does not explain the gap",
           smax - smin <= BAR_S, ", ".join(f"{nm} {ss:+.4f} ({n} reads)" for nm, ss, n in sens) + f"; range {smax - smin:.4f}", gate=False)
+    # post hoc (written after the first run of the checks above; supplementary): the edge budget of the six-read line
+    far = [r for r in rows_of(raw, "I382-mac", B, h, ("bise",)) if len(r["stretches"]) >= 2]
+    ev_list = [("e382", e2), ("e395", e5), ("common lo", com_lo), ("common hi", com_hi)]
+    if h == 0.01:
+        j4 = json.load(open(os.path.join(raw, "I394-mac", "bisect", f"X30_B{B:g}_h{h:g}_fine.json")))
+        ev_list.append(("I394 fine", 0.5 * (j4["lo"] + j4["hi"]) if "lo" in j4 else j4["edge"]))
+    sec = []
+    for nm, ev in ev_list:
+        sset = {}
+        for lab, dmin in (("all", WIN_LO * w2), ("d >= 10 widths", 10.0 * w2)):
+            rr2 = [(ev - r["A"], st2(r)) for r in far if dmin <= ev - r["A"] <= pf.ES_REL * ev]
+            ss, _, rs = lsfit([x[0] for x in rr2], [x[1] for x in rr2])
+            sset[lab] = (ss, len(rr2))
+        sec.append((nm, sset))
+    print("   post hoc, the line over #382's bise reads by edge: " + "; ".join(f"{nm}: all {v['all'][0]:+.4f} ({v['all'][1]}), d >= 10 widths {v['d >= 10 widths'][0]:+.4f} ({v['d >= 10 widths'][1]})" for nm, v in sec), flush=True)
+    far_s = [v["d >= 10 widths"][0] for nm, v in sec]
+    check(f"Z8{ci}", f"{tag}: post hoc: dropping the reads closer than 10 bracket widths, the line over #382's bise reads moves by at most {BAR_S:g} across the edges (and meets #395's secant {sobs:+.4f} to {BAR_S:g})",
+          max(far_s) - min(far_s) <= BAR_S and all(abs(x - sobs) <= BAR_S for x in far_s), "range " + f"{max(far_s) - min(far_s):.4f}; " + ", ".join(f"{nm} {v['d >= 10 widths'][0]:+.4f}" for nm, v in sec), gate=False)
     # window of the quadratic (supplementary)
     sw = []
     for hi_ in (1.6e-6, 2e-6, 3e-6, 5e-6):
