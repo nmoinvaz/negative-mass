@@ -9,11 +9,11 @@ A thin driver. It imports settled_mass_d56.py (#246; and through it settled_mass
 settled_mass_member.py (#267), throat_locus.py (#225) and throat_drift.py (#255), all unchanged.
 
     python3 settled_mass_delta_d56.py pstar   --n=N --k=K --out=DIR                 copy #246's p*_h of G (D = N + 2, h index K) into DIR, in both layouts
-    python3 settled_mass_delta_d56.py job     --n=N --k=K --e=E --out=DIR            #246's chain at p*_h - 10^-E (series of M_AH)
+    python3 settled_mass_delta_d56.py job     --n=N --k=K --e=E --out=DIR [--dxp=X]  #246's chain at p*_h - 10^-E (series of M_AH)
     python3 settled_mass_delta_d56.py member  --n=N --k=K --e=E --out=DIR            the pair p*_h -/+ 10^-E kept whole: locus, profile slices, member rows
     python3 settled_mass_delta_d56.py read    --n=N --root=DIR --pstar=DIR [--k=K --e=E]   the member at departure and the plateau of the stored runs (development)
-    python3 settled_mass_delta_d56.py planted [--mutate=NAME]                       planted cases (Tangherlini through the chain, member extraction, departure time, function tests)
-    python3 settled_mass_delta_d56.py analyze --root=DIR --pstar=DIR [--mutate=NAME]   every check and table from the stored runs
+    python3 settled_mass_delta_d56.py planted [--cases=5G,5W,6G,6W] [--mutate=NAME] planted cases (Tangherlini through the chain, member extraction, departure time, function tests)
+    python3 settled_mass_delta_d56.py analyze --root=DIR[,DIR2] --pstar=DIR [--mutate=NAME]   every check and table from the stored runs (a run is read from the first root that holds it)
 
 Units: a = 1 is the throat radius of the initial static wormhole, 8 pi G = 1, D = n + 2, M = r^(n-1)/2 on the apparent horizon (r_+ = 0), t = (x+ + x-)/sqrt2.
 Status words as in AGENTS.md: every mass and every member parameter is numerical evidence.
@@ -37,10 +37,13 @@ dn, sm, smg, th, tl = d56.dn, d56.sm, d56.smg, d56.th, b.tl
 
 SQ2 = math.sqrt(2.0)
 MUT = None
+CMD = None
 FAM, B0 = "G", 0.1
 NS = (3, 4)                                                  # D = 5, 6
-KS = (1, 2)                                                  # #246's finest two h per D (k = 0, 1, 2 coarse to fine)
-E_ALL = (11, 10, 9, 8, 6, 4)                                 # delta = 10^-e: the coordinator's six (>= 10 x the roundoff floor of p*_h, #227), fine to coarse
+KS = (1, 2)                                                  # #246's finest two h per D (k = 0, 1, 2 coarse to fine): the two of the relation and of the acceptance
+KALL = (0, 1, 2)                                             # k = 0, the coarsest h of #246, is read only for the observed order in h
+E_ALL = (11, 10, 9, 8, 7, 6)                                 # delta = 10^-e, fine to coarse: the coordinator's six (>= 10 x the roundoff floor of p*_h, #227); 1e-4 (e = 4) has no stall and is a development record only
+DXP = {(4, 11): 18.0}                                        # the horizon's x+ span after formation (#246's dxp = 14 ends D = 6, delta = 1e-11 at e^{-f} = 3.4e8, 'columns exhausted')
 I246 = os.path.expanduser("~/Source/negative-mass-raw/I246-dh610")
 I267 = os.path.expanduser("~/Source/negative-mass-raw/I267-mac")
 EPS_DEP, EPS_ALT = 1e-3, 1e-2                                # #267's departure definition and its post hoc alternative
@@ -84,9 +87,10 @@ def pstar_of(pdir, n, k):
     return json.load(open(os.path.join(pdir, f"pstar_D{n + 2}_G_k{k}.json")))
 
 
-def job_cmd(n, k, e, out, pdir):
-    """The chain at A = p*_h - 10^-e: #246's `job_cmd` unchanged (fates at p*_h -/+ delta, then #41's chain to e^{-f} = 4.0e8 on the horizon)."""
-    d56.job_cmd(n, FAM, k, delta_of(e), out, pdir)
+def job_cmd(n, k, e, out, pdir, dxp=None):
+    """The chain at A = p*_h - 10^-e: #246's `job_cmd` unchanged (fates at p*_h -/+ delta, then #41's chain to e^{-f} = 4.0e8 on the horizon), with dxp from DXP unless given."""
+    dxp = DXP.get((n, e)) if dxp is None else dxp
+    d56.job_cmd(n, FAM, k, delta_of(e), out, pdir, **({} if dxp is None else dict(dxp=float(dxp))))
 
 
 def member_cmd(n, k, e, out, pdir):
@@ -183,7 +187,7 @@ def finish(t0):
     print(f"\n{len(results)} checks ({sum(1 for _, _, ph in results if ph)} post hoc, gating nothing), {nfail} gating checks failed, {nph} post hoc checks failed; {time.time() - t0:.0f} s")
     if MUT is not None:
         fired = sorted({c for c, ok, ph in results if ok is False})
-        want = sorted(MUTATIONS.get(MUT, []))
+        want = sorted(MUTATIONS.get(MUT, {}).get(CMD, []))
         print(f"mutation {MUT}: fired {fired}, declared {want}: {'MATCH' if fired == want else 'DIFFERENT'}")
         return 0 if fired == want else 1
     return 1 if nfail else 0
@@ -205,12 +209,24 @@ def func_a(r, M, ur):
     return ok, res, same
 
 
+def hst_ok(a, b):
+    """HST: two readings of the member at the two h agree to hst_bar relative."""
+    bar = 1e-3 if mut("hst_loose") else CRIT["hst_bar"]
+    return abs(a - b) / abs(b) <= bar
+
+
+def prop_spread(y):
+    """PROP: the relative spread (max - min) / mean of M / r_th^(n-1) over the delta, and whether it is within prop_bar."""
+    sp = (np.max(y) - np.min(y)) / np.mean(y)
+    return sp, sp <= (0.5 if mut("prop_loose") else CRIT["prop_bar"])
+
+
 def func_b(x, M, bar):
     """FUNC-b. x, M: the pooled points of the two h; the least-squares quadratic M = c0 + c1 x + c2 x^2; returns (ok, coefficients, max residual)."""
     A = np.stack([np.ones_like(x), x, x * x], 1)
     c = np.linalg.lstsq(A, M, rcond=None)[0]
     res = float(np.max(np.abs(A @ c - M)))
-    return res <= bar, c, res
+    return res <= bar * (1e3 if mut("func_loose") else 1.0), c, res
 
 
 def func_loo(x, M, k):
@@ -234,22 +250,34 @@ def member_of(base, h, n, eps):
     return member_reading(base, h, n, eps)
 
 
-def load_all(root, pdir):
+def run_base(roots, n, k, e, part):
+    """The first root that holds a finished (rc 0) job of `part` ('job' or 'member') for (n, k, e), else the first root."""
+    for r in roots:
+        base = os.path.join(r, tag_of(n, k), f"e{e}")
+        try:
+            if int(open(f"{base}/logs/{part}.rc").read()) == 0:
+                return base
+        except Exception:
+            pass
+    return os.path.join(roots[0], tag_of(n, k), f"e{e}")
+
+
+def load_all(roots, pdir):
     D = {}
     for n in NS:
-        for k in KS:
+        for k in KALL:
             pj = pstar_of(pdir, n, k)
             h = pj["h"]
             for e in E_ALL:
-                base = os.path.join(root, tag_of(n, k), f"e{e}")
-                d = dict(n=n, k=k, e=e, h=h, ps=pj["ps"], base=base)
+                bj, bm = run_base(roots, n, k, e, "job"), run_base(roots, n, k, e, "member")
+                d = dict(n=n, k=k, e=e, h=h, ps=pj["ps"], base=bj, base_member=bm)
                 try:
-                    d["rc"] = (int(open(base + "/logs/job.rc").read()), int(open(base + "/logs/member.rc").read()))
-                    d["S"], d["I"], d["Q"] = load_chain(base + "/chain", n, h)
-                    d["m3"] = member_of(base + "/member", h, n, EPS_ALT * 10 if mut("eps_dep") else EPS_DEP)
-                    d["m2"] = member_of(base + "/member", h, n, EPS_ALT)
-                    d["loc"] = dict(np.load(base + "/member/locus.npz"))
-                    d["msum"] = json.load(open(base + "/member/summary.json"))
+                    d["rc"] = (int(open(bj + "/logs/job.rc").read()), int(open(bm + "/logs/member.rc").read()))
+                    d["S"], d["I"], d["Q"] = load_chain(bj + "/chain", n, h)
+                    d["m3"] = member_of(bm + "/member", h, n, EPS_ALT * 10 if mut("eps_dep") else EPS_DEP)
+                    d["m2"] = member_of(bm + "/member", h, n, EPS_ALT)
+                    d["loc"] = dict(np.load(bm + "/member/locus.npz"))
+                    d["msum"] = json.load(open(bm + "/member/summary.json"))
                 except Exception as ex:
                     d["err"] = repr(ex)
                 D[(n, k, e)] = d
@@ -283,9 +311,9 @@ def series_s246(n, k, delta, fam="G"):
     return s, i
 
 
-def analyze_cmd(root, pdir):
+def analyze_cmd(roots, pdir):
     t0 = time.time()
-    D = load_all(root, pdir)
+    D = load_all(roots, pdir)
     errs = {key: d["err"] for key, d in D.items() if "err" in d}
     ok_runs = [key for key, d in D.items() if "err" not in d]
     bad = [key for key in ok_runs if D[key]["rc"] != (0, 0)]
@@ -328,11 +356,11 @@ def analyze_cmd(root, pdir):
     # tables and the readings --------------------------------------------------------------------------------------------
     A = {}
     for n in NS:
-        print(f"\n== D = {n + 2}: family G, B = 0.1; delta = 10^-e; k = 2 is the finest h ({pstar_of(pdir, n, 2)['h']:.6g}), k = 1 the next ({pstar_of(pdir, n, 1)['h']:.6g})")
+        print(f"\n== D = {n + 2}: family G, B = 0.1; delta = 10^-e; k = 2 is the finest h ({pstar_of(pdir, n, 2)['h']:.6g}), k = 1 the next ({pstar_of(pdir, n, 1)['h']:.6g}), k = 0 the coarsest ({pstar_of(pdir, n, 0)['h']:.6g}, the order in h only)")
         print("    e   k   t_dep    r_th      gamma_1   rdot_th   fit rms  | M plateau  M/r_th^(n-1)  local exponent dlnM/dlnr_th | T- / T+ ")
-        for k in (2, 1):
+        for k in (2, 1, 0):
             rows = []
-            for e in E_ALL[::-1]:          # coarse delta first: e = 4, 6, 8, 9, 10, 11
+            for e in E_ALL[::-1]:          # coarse delta first: e = 6, 7, 8, 9, 10, 11
                 d = D.get((n, k, e))
                 if d is None:
                     continue
@@ -362,10 +390,12 @@ def analyze_cmd(root, pdir):
                 detg.append(f"e{e}: n/a")
                 continue
             m1, m2 = D[(n, 1, e)]["m3"], D[(n, 2, e)]["m3"]
-            dr = abs(m1["r_th"] - m2["r_th"]) / m2["r_th"] + (3e-4 if mut("h_off") else 0.0)
-            dg = abs(m1["g1"] - m2["g1"]) / m2["g1"] + (3e-4 if mut("g_off") else 0.0)
-            okr &= dr <= CRIT["hst_bar"]
-            okg &= dg <= CRIT["hst_bar"]
+            r1 = m1["r_th"] * (1.0 + (3e-4 if mut("h_off") else 0.0))
+            g1_ = m1["g1"] * (1.0 + (3e-4 if mut("g_off") else 0.0))
+            dr = abs(r1 - m2["r_th"]) / m2["r_th"]
+            dg = abs(g1_ - m2["g1"]) / m2["g1"]
+            okr &= hst_ok(r1, m2["r_th"])
+            okg &= hst_ok(g1_, m2["g1"])
             detr.append(f"e{e}: {dr:.1e}")
             detg.append(f"e{e}: {dg:.1e}")
         check(cid("HST-r", n), f"D = {n + 2}: r_th at departure agrees at the two h to {CRIT['hst_bar']:g} relative, every delta where it is defined", okr, "; ".join(detr))
@@ -407,8 +437,8 @@ def analyze_cmd(root, pdir):
         okP, detP = True, []
         for k in KS:
             y = np.array([D[(n, k, e)]["Q"]["plat1"] / D[(n, k, e)]["m3"]["r_th"] ** (n if mut("prop_exp") else n - 1) for e in es])
-            sp = (y.max() - y.min()) / y.mean()
-            okP &= sp <= CRIT["prop_bar"]
+            sp, okk = prop_spread(y)
+            okP &= okk
             detP.append(f"k{k}: M/r_th^(n-1) {y.min():.5f} to {y.max():.5f}, spread {sp:.2e}")
         check(cid("PROP", n), f"D = {n + 2}: M follows the member's scale, M / r_th^(n-1) constant over the delta to {CRIT['prop_bar']:g} relative", okP, "; ".join(detP))
 
@@ -446,6 +476,24 @@ def analyze_cmd(root, pdir):
                     A_ = np.stack(cols, 1)
                     c = np.linalg.lstsq(A_, y, rcond=None)[0]
                     print(f"    post hoc relation (#266, #283 form), D = {n + 2}, k = {k}: M/r_th^(n-1) - M_S = {name}, M_S = {M0:.6f} (S, delta = 1e-8, same h), {len(es)} points: coefficients {np.round(c, 4).tolist()}, max residual {np.max(np.abs(A_ @ c - y)):.2e}")
+    # the observed order in h from the three h of #246 (k = 0, 1, 2; h falls by 2): post hoc, the coarsest h is used for nothing else ------------------------------
+    def order3(x0, x1, x2):
+        d01, d12 = abs(x0 - x1), abs(x1 - x2)
+        return math.log2(d01 / d12) if d01 > 0 and d12 > 0 else float("nan")
+    for n in NS:
+        allo = []
+        for e in E_ALL[::-1]:
+            if not all((n, k, e) in D and defined(D[(n, k, e)]) for k in KALL):
+                continue
+            q = {name: [D[(n, k, e)]["m3"][name] for k in KALL] for name in ("t_dep", "r_th", "g1")}
+            q["M"] = [D[(n, k, e)]["Q"]["plat1"] for k in KALL]
+            od = {name: order3(*v) for name, v in q.items()}
+            allo.append(od)
+            print(f"    order in h (D = {n + 2}, e = {e}; three h, differences {', '.join(f'{name} {abs(q[name][0] - q[name][1]):.1e}/{abs(q[name][1] - q[name][2]):.1e}' for name in ('r_th', 'M'))}): "
+                  + ", ".join(f"{name} {od[name]:+.2f}" for name in ("t_dep", "r_th", "g1", "M")))
+        inb = [lo <= x <= hi for od in allo for name, x in od.items() for lo, hi in [(1.5, 2.5)] if name in ("r_th", "M")]
+        check(cid("ORD-ph", n), f"D = {n + 2}: the observed order in h of r_th(dep) and of M over the three h (k = 0, 1, 2) lies in (1.5, 2.5), every delta", all(inb) if inb else None,
+              f"{sum(inb)} of {len(inb)} orders in the band", ph=True)
     return finish(t0)
 
 
@@ -516,12 +564,26 @@ def check_pfun():
           oka and okb and (not okn) and (not okc), f"quadratic: FUNC-a {oka}, FUNC-b {okb} (residual {resb:.1e}); relaxing: FUNC-a {okn}; cubic: FUNC-b {okc} (residual {resc:.1e})")
 
 
+def check_phst_pprop():
+    """The two-h agreement and the proportionality tests on planted readings: agreement to 2e-5 passes and to 3e-4 fails; M exactly proportional to r_th^(n-1) passes and a 3 % drift fails."""
+    n = 4
+    r = np.linspace(1.3, 2.0, 6)
+    ok_eq = hst_ok(1.5 * (1.0 + 2e-5), 1.5) and hst_ok(0.2 * (1.0 + 2e-5), 0.2)
+    ok_off = hst_ok(1.5 * (1.0 + 3e-4), 1.5)
+    check("PHST", "planted pairs of readings through the two-h agreement test: a difference of 2e-5 relative passes, 3e-4 fails", ok_eq and not ok_off, f"2e-5: {ok_eq}; 3e-4: {ok_off}")
+    y0 = np.full(6, 0.2)
+    y1 = 0.2 * (1.0 + 0.03 * np.linspace(0.0, 1.0, 6))
+    s0, k0 = prop_spread(y0)
+    s1, k1 = prop_spread(y1)
+    check("PPROP", "planted M / r_th^(n-1): constant passes the proportionality test, a 3 % drift fails", k0 and not k1, f"constant: spread {s0:.1e} {k0}; drift: spread {s1:.1e} {k1}")
+
+
 PLANTED_MUTS = ("pmem_sign", "dep_eps", "fa_nosign", "mass_exponent", "tang_kappa")
 
 
 def planted_cmd(cases=None):
     t0 = time.time()
-    if MUT in ("mass_exponent", "tang_kappa"):
+    if MUT in ("mass_exponent", "tang_kappa", "flux_sign"):
         d56.MUT = MUT
         sm.MUT = smg.MUT = MUT
         dn.MUT = None
@@ -529,6 +591,10 @@ def planted_cmd(cases=None):
         tl.LMUT = "asym_sign"
     if MUT == "dep_eps":
         b.MUT = "dep_eps"
+    for n_, lam, kp in ((3, 0.79, 1.74), (4, 1.43, 1.45)):          # W: the horizon radius and stretching of the delta = 1e-11 runs (M = 0.31, 1.46), where the settled mass is largest
+        if not any(c["name"] == "W" for c in d56.PLANTED[n_]):
+            d56.PLANTED[n_].append(dict(name="W", lam=lam, kp=kp, xh=5.0))
+    cases = [(3, "G"), (3, "W"), (4, "G"), (4, "W")] if cases is None else [c for c in cases if c is not None]
     d56.flux_planted()
     d56.pt0_check()
     d56.planted_checks(cases=cases)
@@ -537,20 +603,43 @@ def planted_cmd(cases=None):
     check_pmem()
     check_pdep()
     check_pfun()
+    check_phst_pprop()
     return finish(t0)
 
 
 # --------------------------------------------------------------------------------------------------------------------
 # mutations: name -> the checks that must fire (computed on the development set, raw I298-dh610 dev/mut, declared in its README before the runs of record)
 # --------------------------------------------------------------------------------------------------------------------
-MUTATIONS = {}
+MUTATIONS = {
+    "dep_eps": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=['PDEP']),
+    "e_swap": dict(analyze=['FUNC-a-5', 'FUNC-a-6', 'FUNC-b-5', 'FUNC-b-6', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=[]),
+    "eps_dep": dict(analyze=['FUNC-b-5', 'FUNC-b-6', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=[]),
+    "fa_nosign": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=['PFUN']),
+    "flux_sign": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=['FLX']),
+    "func_loose": dict(analyze=['HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=['PFUN']),
+    "g_off": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=[]),
+    "h_off": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=[]),
+    "hst_loose": dict(analyze=['FUNC-b-5', 'HST-g-6', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=['PHST']),
+    "mass_exponent": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=['PT1-5G']),
+    "n_exp": dict(analyze=['FUNC-b-5', 'FUNC-b-6', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=[]),
+    "pmem_sign": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=['PMEM']),
+    "prop_exp": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=[]),
+    "prop_loose": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6'], planted=['PPROP']),
+    "rc_fake": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6', 'RUNS'], planted=[]),
+    "rep_shift": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6', 'REP'], planted=[]),
+    "rth_side": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'PROP-5', 'PROP-6'], planted=[]),
+    "short_limit": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6', 'SETT-5', 'SETT-6'], planted=[]),
+    "t_floor": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6', 'SIX-5', 'SIX-6'], planted=[]),
+    "tang_kappa": dict(analyze=['FUNC-b-5', 'HST-g-5', 'HST-g-6', 'HST-r-5', 'HST-r-6', 'ORD-ph-5', 'ORD-ph-6', 'PROP-5', 'PROP-6'], planted=['PT0', 'PT1-5G']),
+}
 
 
 def main():
-    global MUT
+    global MUT, CMD
     argv = sys.argv[1:]
     opts = dict(a.lstrip("-").split("=", 1) if "=" in a else (a.lstrip("-"), True) for a in argv[1:])
     cmd = argv[0] if argv else "help"
+    CMD = {"analyze": "analyze", "planted": "planted"}.get(cmd)
     if "mutate" in opts:
         MUT = opts["mutate"]
     import platform
@@ -561,15 +650,15 @@ def main():
     if cmd == "pstar":
         pstar_cmd(int(opts["n"]), int(opts["k"]), opts["out"])
     elif cmd == "job":
-        job_cmd(int(opts["n"]), int(opts["k"]), int(opts["e"]), opts["out"], opts["pstar"])
+        job_cmd(int(opts["n"]), int(opts["k"]), int(opts["e"]), opts["out"], opts["pstar"], dxp=float(opts["dxp"]) if "dxp" in opts else None)
     elif cmd == "member":
         member_cmd(int(opts["n"]), int(opts["k"]), int(opts["e"]), opts["out"], opts["pstar"])
     elif cmd == "read":
         read_cmd(int(opts["n"]), opts["root"], opts["pstar"], ks=(int(opts["k"]),) if "k" in opts else KS, es=(int(opts["e"]),) if "e" in opts else E_ALL)
     elif cmd == "planted":
-        sys.exit(planted_cmd())
+        sys.exit(planted_cmd(cases=([] if opts["cases"] == "none" else d56.parse_cases(opts["cases"])) if "cases" in opts else None))
     elif cmd == "analyze":
-        sys.exit(analyze_cmd(opts["root"], opts["pstar"]))
+        sys.exit(analyze_cmd(opts["root"].split(","), opts["pstar"]))
     else:
         raise SystemExit(__doc__)
 
