@@ -14,6 +14,7 @@ Member: family G of #287 (D = 4, a = 1; ghost pulse A, normal pulse B) on the sq
 p*_h + 1e-8; e = edge/p*_h - 1 with edge the midpoint of a bracket of width <= 1e-10. T is `threshold.point`'s first-event time as in #286's stall scan.
 Rules and bars are in the raw README (I395-mac), written before the runs of record.
 """
+import glob
 import json
 import math
 import os
@@ -42,6 +43,7 @@ GBAND = dict(stall=(4.4, 5.8), prompt=(0.0, 0.26))        # #286's gains of the 
 PSTOL = 1e-11                                             # stored p*_h sources agree
 SG_NRMS = 3.0                                             # SG2: the gain within 3 sqrt 2 rms of #382's fit residuals
 HSV = HS                                                  # the h of the analysis (development: --hs=0.02)
+RAWROOT = None                                            # --raw of the command: its stallscan/B*/ folders hold the p*_h of the refinement B
 
 
 def mut(name):
@@ -57,7 +59,8 @@ jd = pl.jd
 def ps_rows(B, h, root=I266):
     """The stall-scan rows of (B, h) in a raw runs folder: (file, row)."""
     out = []
-    for rel in (f"stallscan_h{h:g}.json", os.path.join("stallscan_extra", f"stallscan_h{h:g}.json")):
+    own = sorted(glob.glob(os.path.join(RAWROOT, "stallscan", "B*", f"stallscan_h{h:g}.json"))) if (RAWROOT and root == I266) else []   # this folder's refinement scans
+    for rel in (f"stallscan_h{h:g}.json", os.path.join("stallscan_extra", f"stallscan_h{h:g}.json"), *own):
         p = os.path.join(root, rel)
         if os.path.exists(p):
             out += [(rel, r) for r in json.load(open(p)) if abs(r["B"] - B) < 1e-9 and abs(r["h"] - h) < 1e-12]
@@ -607,7 +610,7 @@ def analyze_cmd(raw, planted=True, bs=BS):
 
 # --------------------------------------------------------------------------------------------------------------------
 def main():
-    global MUT, PSSRC, HSV
+    global MUT, PSSRC, HSV, RAWROOT
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     o = dict(a.lstrip("-").split("=", 1) if "=" in a else (a.lstrip("-"), True) for a in sys.argv[2:])
     MUT = o.get("mutate")
@@ -616,6 +619,7 @@ def main():
     b.MUT = None
     bs = tuple(float(v) for v in o["bs"].split(",")) if "bs" in o else BS
     PSSRC = o.get("ps", "266")
+    RAWROOT = o.get("raw")
     HSV = tuple(float(v) for v in o["hs"].split(",")) if "hs" in o else HS
     if cmd == "edge":
         edge_cmd(o["raw"], float(o["B"]), float(o["h"]), float(o.get("X", 30.0)))
