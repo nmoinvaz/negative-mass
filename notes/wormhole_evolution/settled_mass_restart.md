@@ -136,8 +136,9 @@ r_th(20) + 1.26e-3 (τ − τ₂₀). `-`: the pair's |odd| is above 3e-4 (r_th,
    0.005.
    The scatter of A* + c about its mean is sd 1.3e-14 (h = 0.01) and 3.8e-14 (h = 0.005; 2.6e-14 over |c| ≤ 1e-12),
    against the declared bar of 3e-14 (1 % of c). The c = −3e-12 base sits 7.6e-14 (2 sd) above the mean. The scatter
-   grows by 3 from h = 0.01 to 0.005 as #285's t_dep scatter at δ = 1e-12 does by 2.1, so it is the rounding realization
-   of the base evolution (not the data path).
+   grows by 2.9 from h = 0.01 to 0.005 as #285's t_dep scatter at δ = 1e-12 does by 2.15. #285's σ(t_dep)/1.15 × δ is
+   1.7e-14 and 3.7e-14 (0.020 and 0.043 at δ = 1e-12), against 1.3e-14 and 3.8e-14 here: the scatter is the rounding
+   realization of the base evolution (not the data path).
    The mean of A* + c, the offset of #267's p*ₕ from the tuned threshold, is −1.9e-14 ± 3.3e-15 (h = 0.01) and +4.6e-14
    ± 9.9e-15 (h = 0.005), 3 and 8 of #267's brackets (5.7e-15 each); the e12 offset of R20c (−5.4e-15, +4.9e-14) is of
    the same size and sign at h = 0.005.
