@@ -5,6 +5,7 @@ definitions and the criteria are CRIT and MUTATIONS below, as declared in negati
     python3 ct_convergence.py job --kind=normal --ms=0,1,2,3 --out=DIR [--A=0.05]   streamed runs of the normal pulse A (default 0.05) at h = H0 / 2^m
     python3 ct_convergence.py job --kind=ghost --ms=0,1,2,3 --out=DIR       the S ghost pulse A = -0.05
     python3 ct_convergence.py job --kind=static --ms=0,1,2,3 --out=DIR      no pulse (A = 0): the static wormhole's own truncation collapse
+    (job also takes --D=4|6 and --X=: another D with its W_exact, and the square's size; #454)
     python3 ct_convergence.py analyze --raw=DIR [--i213=DIR]                every check and table, from the stored runs (exit 1 if a check fails)
     python3 ct_convergence.py mutate --mutate=NAME [--suite=six] [--i213=DIR]   the reduced suite with one input broken; the checks in MUTATIONS must fire
     python3 ct_convergence.py dev [--suite=six] [--i213=DIR]                the reduced suite, nothing broken (six: the normal pulse at m = 0..5, so that PRE runs)
@@ -372,6 +373,12 @@ def job(argv):
     ms = [int(x) for x in a["ms"].split(",")]
     if "A" in a and kind in ("normal", "ghost"):                 # #453: the pulse amplitude other than #213's
         CRIT["A_normal" if kind == "normal" else "A_ghost"] = float(a["A"])
+    global N_DEG, W_D5
+    if "D" in a:                                                 # #454: another D (n = D - 2), its W_exact
+        N_DEG = int(round(float(a["D"]))) - 2
+        W_D5 = checks.W_EXACT[N_DEG]
+    if "X" in a:                                                 # #454: a larger square for the later events at D = 4
+        CRIT["X"] = float(a["X"])
     os.makedirs(out, exist_ok=True)
     for m in ms:
         h = H0 / 2 ** m
@@ -383,7 +390,7 @@ def job(argv):
         t1 = time.time()
         sw = sweep(d, CRIT["tols"], CRIT["tol_ref"], CRIT["margin"], log=print)
         secs = time.time() - t0
-        meta = dict(kind=kind, m=m, h=h, N=sw["N"], rows=sw["rows"], X=CRIT["X"], expand_row=sw["expand_row"], secs=secs, secs_data=t1 - t0, commit=commit(),
+        meta = dict(kind=kind, m=m, h=h, D=N_DEG + 2, N=sw["N"], rows=sw["rows"], X=CRIT["X"], expand_row=sw["expand_row"], secs=secs, secs_data=t1 - t0, commit=commit(),
                     A={"normal": CRIT["A_normal"], "ghost": CRIT["A_ghost"], "static": 0.0}[kind], tols=list(CRIT["tols"]), margin=CRIT["margin"])
         save_sweep(path, sw, meta)
         ev = cell_event(sw, CRIT["tol_ref"])
