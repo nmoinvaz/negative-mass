@@ -99,8 +99,9 @@ Each new check was broken once on purpose in a development run before its target
   The Ser class, the Ricci block, the pencil roots and the Frobenius coefficient are #347's, used by `resid13` to
   `explains_372` and by #372's `pair_planted`.
 - Independent of the solver: `resid13`. det R₃ = 0 comes from #347's Ricci tensor and N from `conical_limit.md`; the
-  typed coefficients satisfy it to ν¹⁹, and at the sampled point the rank test says each a_{n,*} is fixed by it given
-  the lower orders. That is a check at one point (F, C) = (3/2, −5/7) and within the T-degrees of the typed ansatz.
+  typed coefficients satisfy it to ν¹⁹, and the rank test says each a_{n,*}, n = 6, 8, 10, 12, is fixed by it
+  given the lower orders: det M_n = (−16 n (n − 4))^(n/2) F^(3n/2), independent of C and of the T-degree of the ansatz (*checked
+  symbolically*, #483; n = 4 is the free constant C). `resid13` itself still tests one point.
 - Blind by construction to a wrong a_{n,j}: `direct13` and `pair_planted13` compare a series computed from the input
   with a function computed from the same input (`direct13` passed under every table mutation). They test the Taylor and
   pencil-root machinery at K = 13.
@@ -114,7 +115,7 @@ Each new check was broken once on purpose in a development run before its target
 
 - That the K = 13 series is the O series of an actual solution: that step stays as in #372 (*numerical evidence*) and
   #168 Theorem B (*conditional*).
-- That #159's solver is right at n = 10 and 12 beyond what `resid13` shows at one point and what #372's integrator
+- That #159's solver is right at n = 10 and 12 beyond what `resid13` shows and what #372's integrator
   shows at the four pairs and two values of η.
 - Anything about η < 100.
 
@@ -182,7 +183,7 @@ Status: *checked symbolically* (exact arithmetic over Q(F, C), two routes plus a
   D(−2F + 1) − D(−2F) = 8 (2F − 1)³ in place of the derivative λ₀(2, F) = 64 F³. The rank of M_2 is 0 at F = 1/2 for
   that reason (one of the 21 points has F = 1/2). Nothing in the K = 13 statements above depends on n = 2.
 
-Proposed text, not applied. In "What the checks do not show" and where `resid13` is described as a one-point check
+Proposed text (applied by the coordinator's review of #483). In "What the checks do not show" and where `resid13` is described as a one-point check
 (lines 101 to 103 and 117), "at the sampled point the rank test says each a_{n,*} is fixed by it given the lower
 orders. That is a check at one point (F, C) = (3/2, −5/7) and within the T-degrees of the typed ansatz" would become
 "the rank test says each a_{n,*}, n = 6, 8, 10, 12, is fixed by it given the lower orders: det M_n = (−16 n (n − 4))^(n/2)
