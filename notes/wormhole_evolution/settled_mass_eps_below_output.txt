@@ -1,0 +1,262 @@
+settled_mass_eps_below.py analyze ['--part=record']: numpy 2.5.4, mutation None, part record, 2026-11-28 22:00:11
+== part record: 24 members (the fifteen and the held-out nine) and B0, h = 0.005; control grid 0.001, 0.002, 0.005, 0.01; new grid 0.0003, 0.0001; fit sets: fifteen (15), fourteen (14, e12 out)
+[pass] CFG: M_0 = 0.223086, the frozen P4 of #295, the fifteen are #295's, the fourteen are the fifteen without e12 only, the held-out nine are N1-N3, X1-X3, Y1-Y3, bar 6e-5, the issue's grid  (M_0 0.223086, P4 (0.2296318924, 0.2834170383, 0.7657657062), fifteen 15, fourteen 14)
+[pass] RUNS: every member and B0 reads at every eps with finite (t_dep, gamma_1, r_th, rdot_th) under REF and WJ
+[pass] DEPIN: at every new eps every member's and B0's departure lies inside the stored rows and locus: t_dep - 6 >= 1 (clear of #266's t >= 6 clip), t_dep - first row >= 0.5 and last row - t_dep >= 0.5 (both bracketing slices and the speed window), 1 clear of the locus ends  (earliest t_dep 9.602, smallest margins: clip 3.602, first row 6.600, last row 5.395, locus 9.595; outside [])
+[pass] DEPX: the departure time written in `settled_mass_speed` (ln-linear in |odd|/r = eps) equals #266's `departure_time` to 3e-6 at every member, B0 and eps read  (max 1.8e-06)
+[pass] MONO: t_dep rises with eps between every adjacent pair of eps read, at 1.9 to 2.4 per decade, at every member and B0  (per decade 1.947 to 2.067; outside [])
+[pass] B0CTRL: B0's t_dep, r_th - 1 and rdot_th at eps = 1e-3, 2e-3, 5e-3, 1e-2 equal #296's printed table to half a unit of the last printed digit  (differing [])
+[pass] CTRL323: at eps = 1e-3, 2e-3, 5e-3, 1e-2 and all four readings the refit over the fifteen reproduces #323's printed row: (a, b, c), in-sample and leave-one-out maxima and the nine residuals (14 numbers x 16 rows), to half a unit of the last printed digit  (224 numbers compared; differing [])
+[pass] CTRLIND: at eps = 1e-3, 2e-3, 5e-3, 1e-2 the REF-V3 refit over the fifteen and over the fourteen reproduces the coordinator's independent reader (`ind323`, printed to three digits): X1 to X3 (both fits) and the fifteen's largest N, Y residual, to 2e-6  (worst 9.51e-07 (bar 2e-6); over [])
+[pass] FRZ: the refit over the fifteen at eps = 1e-3 (REF) returns the frozen (a, b, c) of #295 to 1e-9  (max 3.4e-11)
+
+== planted cases
+[pass] PRD_REF: planted pairs with a second-order part and drift (4 trajectories, h = 0.01 and 0.005) through the REF reader at eps = 0.001, 0.0003, 0.0001: departure time, gamma_1, r_th and rdot_th equal the expected reading of an independent implementation  (max |reading - expected|: t_dep 7.2e-06 (bar 2e-05), gamma_1 4.8e-10 (1e-05), r_th 8.9e-09 (1e-07), rdot_th 4.6e-07 (5e-06))
+[pass] PRD_WJ: planted pairs with a second-order part and drift (4 trajectories, h = 0.01 and 0.005) through the WJ reader at eps = 0.001, 0.0003, 0.0001: gamma_1 and r_th equal the expected reading  (max error gamma_1 4.3e-10 (bar 1e-05), r_th 8.9e-09 (bar 1e-07))
+    PRD against the exact analytic values (reported, gates nothing): the reading's interpolation between rows every 0.5 in t and the speed's window
+      eps  0.001: |r_th(REF) - exact| 2.06e-05, |r_th(WJ) - exact| 2.06e-05, |rdot_th(REF) - exact| 1.95e-06; the second-order part is 1.41e-06 in r_th
+      eps 0.0003: |r_th(REF) - exact| 1.13e-05, |r_th(WJ) - exact| 1.13e-05, |rdot_th(REF) - exact| 8.70e-06; the second-order part is 1.27e-07 in r_th
+      eps 0.0001: |r_th(REF) - exact| 1.12e-05, |r_th(WJ) - exact| 1.12e-05, |rdot_th(REF) - exact| 8.51e-06; the second-order part is 1.41e-08 in r_th
+    PL2 eps  0.001: REF expected max |M - pred| 8.21e-07, scan - expected 3.8e-08; WJ expected max |M - pred| 8.21e-07, scan - expected 3.8e-08; REF-V3 expected max |M - pred| 1.43e-06, scan - expected 3.4e-08; WJ-V3 expected max |M - pred| 1.43e-06, scan - expected 3.4e-08
+    PL2 eps 0.0003: REF expected max |M - pred| 3.76e-04, scan - expected 4.8e-07; WJ expected max |M - pred| 3.76e-04, scan - expected 4.8e-07; REF-V3 expected max |M - pred| 3.75e-04, scan - expected 4.8e-07; WJ-V3 expected max |M - pred| 3.75e-04, scan - expected 4.8e-07
+    PL2 eps 0.0001: REF expected max |M - pred| 1.68e-03, scan - expected 6.0e-07; WJ expected max |M - pred| 1.68e-03, scan - expected 6.0e-07; REF-V3 expected max |M - pred| 1.68e-03, scan - expected 6.0e-07; WJ-V3 expected max |M - pred| 1.68e-03, scan - expected 6.0e-07
+[pass] PL2: 24 planted members with drift and a second-order part (alpha = -1.41) through the readers, the refit and the prediction, REF, WJ, REF-V3, WJ-V3 at eps = 1e-3, 2e-3, 5e-3, 1e-2: M - predicted of the nine equals the analytic expectation (an independent implementation: root-found departure, interpolated rows, #267's estimator, normal equations, the planted B0's offset)  (max |scan - expected| 6.0e-07 (bar 1e-06); the expected misses reach 1.7e-03 (bar 6e-05))
+[pass] B0PL: a planted static member with a second-order part (alpha = -1.41) through the reference reader at eps = 1e-3, 3e-4, 1e-4 and a dense sweep (1e-4 to 1e-2, 41 values): r_th and rdot_th equal the expected reading of an independent implementation (root-found departure, interpolated rows, #314's S0; r_th to 2e-9, rdot_th to 1 % relative)  (max |r_th - expected| 6.4e-10 (bar 2e-9), max relative |rdot_th - expected| 4.5e-03 (bar 1e-2))
+    B0PL against the exact planted second-order part (reported): gain on (r_th - 1) 1.010 to 1.176 (mean 1.114), gain on rdot_th 1.1493 to 1.1512; the planted reading's (r_th - 1)/eps^2 at 3e-4, 1e-4: -1.547, -1.609; rdot_th/eps^2: -3.844, -3.848
+[pass] PL4: 24 planted members with an eps-independent offset at X1 to X3 (9e-5, 2.1e-4, 2.0e-4) and a first-order contamination (kappa eps) of one fit member's speed: over the fourteen N, Y residuals are 0 and X equals the offset; over the fifteen the scan equals the normal equations, the deviation from the fourteen falls monotonically with eps (1e-4 / 1e-3 below 0.2), X's miss does not move over the fourteen and moves over the fifteen  (max |scan - expected| 2.8e-17 (bar 1e-10), fourteen vs the planted offsets 4.0e-17 (bar 1e-10); fifteen's deviation from the fourteen 1.57e-04, 4.17e-05, 1.33e-05 (ratio 0.085); largest X 8.75e-05, 1.71e-04, 1.97e-04 (fifteen, moves True), 2.10e-04, 2.10e-04, 2.10e-04 (fourteen, moves False))
+
+== the members at departure, reference reading, at eps = 0.0003, 0.0001 and 1e-3 (gamma_1, r_th, rdot_th; t_dep)
+    member    | eps 0.0003: gamma_1   r_th       rdot_th      t_dep  | eps 0.0001: gamma_1   r_th       rdot_th      t_dep  | eps  0.001: gamma_1   r_th       rdot_th      t_dep  
+    B0.025    | +0.002938 0.999552 -1.1255e-04  12.283  | +0.002940 0.999666 -1.3379e-04  11.353  | +0.002936 0.999446 -9.6904e-05  13.303  
+    B0.05     | +0.011851 0.998699 -3.7529e-04  12.332  | +0.011860 0.999086 -4.6244e-04  11.398  | +0.011844 0.998356 -3.0256e-04  13.355  
+    B0.1      | +0.048410 1.002965 -2.5510e-04  12.567  | +0.048511 1.003371 -6.2838e-04  11.610  | +0.048316 1.002878 +6.5048e-05  13.615  
+    B0.125    | +0.075770 1.014494 +1.0797e-03  12.786  | +0.076094 1.013751 +4.7661e-04  11.803  | +0.075449 1.015883 +1.5945e-03  13.864  
+    e7        | +0.048587 1.004265 -1.1588e-03  10.561  | +0.048425 1.005632 -1.7981e-03   9.602  | +0.048511 1.003370 -6.3158e-04  11.610  
+    e9        | +0.048239 1.003056 +3.0358e-04  14.571  | +0.048316 1.002880 +6.8253e-05  13.615  | +0.048159 1.003477 +5.0940e-04  15.618  
+    e10       | +0.048089 1.004030 +6.6794e-04  16.575  | +0.048159 1.003478 +5.1276e-04  15.619  | +0.048013 1.004787 +8.0517e-04  17.624  
+    e11       | +0.047945 1.005593 +9.1542e-04  18.579  | +0.048013 1.004788 +8.0884e-04  17.622  | +0.047870 1.006583 +1.0109e-03  19.628  
+    e12       | +0.047805 1.007525 +1.0692e-03  20.562  | +0.047872 1.006553 +1.0054e-03  19.603  | +0.047732 1.008642 +1.0957e-03  21.613  
+    W1        | +0.011984 0.995527 -6.2686e-04  12.326  | +0.011924 0.996171 -7.7528e-04  11.393  | +0.012003 0.994956 -5.0483e-04  13.348  
+    W2        | +0.048032 0.990082 -1.1648e-03  12.528  | +0.048004 0.991417 -1.7604e-03  11.577  | +0.047982 0.989179 -6.6526e-04  13.568  
+    W3        | +0.075308 0.993511 -2.9084e-04  12.712  | +0.075547 0.994194 -1.2331e-03  11.740  | +0.075022 0.993634 +4.9885e-04  13.776  
+    C1        | +0.012006 1.000068 -4.8877e-04  12.342  | +0.012000 1.000575 -6.1205e-04  11.407  | +0.011989 0.999623 -3.8877e-04  13.365  
+    C2        | +0.048150 1.006822 -7.1218e-04  12.592  | +0.048211 1.007715 -1.2175e-03  11.634  | +0.048006 1.006321 -2.9163e-04  13.640  
+    C3        | +0.075227 1.018670 +3.2630e-04  12.814  | +0.075508 1.018723 -4.7650e-04  11.832  | +0.074833 1.019366 +9.9490e-04  13.891  
+    N1        | +0.011995 0.997954 -5.4420e-04  12.338  | +0.011955 0.998517 -6.7890e-04  11.404  | +0.011993 0.997459 -4.3483e-04  13.361  
+    N2        | +0.048095 0.999361 -8.6563e-04  12.578  | +0.048089 1.000405 -1.4038e-03  11.624  | +0.047988 0.998724 -4.1769e-04  13.623  
+    N3        | +0.075373 1.008003 +1.6025e-04  12.796  | +0.075606 1.008229 -6.8543e-04  11.818  | +0.075017 1.008541 +8.6492e-04  13.867  
+    X1        | +0.012282 0.994990 -1.4482e-03  12.352  | +0.012609 0.996485 -1.7882e-03  11.416  | +0.011999 0.993694 -1.1304e-03  13.376  
+    X2        | +0.047776 0.987069 -3.8912e-03  12.604  | +0.048641 0.991255 -5.2522e-03  11.646  | +0.047545 0.983798 -2.7326e-03  13.649  
+    X3        | +0.074898 0.987226 -4.1716e-03  12.811  | +0.075451 0.991980 -6.2964e-03  11.831  | +0.074911 0.983968 -2.4390e-03  13.879  
+    Y1        | +0.011894 1.000478 -8.0516e-04  12.337  | +0.010322 1.001321 -1.0176e-03  11.401  | +0.011968 0.999756 -6.2134e-04  13.361  
+    Y2        | +0.047768 1.006647 -1.9180e-03  12.560  | +0.042896 1.008837 -2.7838e-03  11.600  | +0.047984 1.005090 -1.1834e-03  13.609  
+    Y3        | +0.074111 1.015982 -1.5394e-03  12.744  | +0.069003 1.018050 -2.8978e-03  11.762  | +0.074387 1.015009 -4.0479e-04  13.818  
+    B0 (static): 0.0003: r_th - 1 -2.095e-07 (WJ +8.400e-07), rdot_th -3.151e-07, gamma_1 -1.2e-08, t_dep 12.268; 0.0001: r_th - 1 -7.450e-08 (WJ +1.821e-06), rdot_th -5.645e-08, gamma_1 -1.9e-08, t_dep 11.339; 0.001: r_th - 1 -1.496e-06 (WJ +5.094e-07), rdot_th -3.261e-06, gamma_1 -8.5e-09, t_dep 13.287
+
+== refit over the fifteen (15) and over the fourteen (14, e12 out) at each eps and reading: (a, b, c), in-sample and leave-one-out maxima of the fit set, M - predicted at N1 N2 N3 | X1 X2 X3 | Y1 Y2 Y3 | e12 (bar 6e-05)
+    eps      fit reading   a          b          c          in-sample  LOO        | N1          N2          N3          |  X1          X2          X3          |  Y1          Y2          Y3          |  e12
+    0.0001   15  REF      +0.22865  +0.49648  +0.84228  7.36e-05  1.01e-04  | -1.01e-05  -4.84e-06  +1.21e-05  |  -6.51e-05  +5.85e-05  +4.07e-04  |  +4.34e-04  +1.59e-03  +1.97e-03  |  +5.90e-05
+    0.0001   15  WJ       +0.22773  +0.51050  +0.85512  6.30e-05  9.20e-05  | -1.72e-05  -1.07e-05  +1.55e-05  |  -2.98e-04  -4.60e-04  +2.96e-05  |  +2.97e-04  +1.35e-03  +1.87e-03  |  +5.53e-05
+    0.0001   15  REF-V3   +0.22864  +0.49650  +0.84229  7.36e-05  1.01e-04  | -1.01e-05  -4.82e-06  +1.21e-05  |  -6.51e-05  +5.85e-05  +4.07e-04  |  +4.34e-04  +1.59e-03  +1.97e-03  |  +5.90e-05
+    0.0001   15  WJ-V3    +0.22775  +0.51035  +0.85510  6.29e-05  9.20e-05  | -1.70e-05  -1.08e-05  +1.55e-05  |  -2.98e-04  -4.60e-04  +2.94e-05  |  +2.98e-04  +1.35e-03  +1.87e-03  |  +5.52e-05
+    0.0001   14  REF      +0.22791  +0.50542  +0.83107  6.81e-05  9.40e-05  | -1.02e-05  -5.83e-06  +8.97e-06  |  -7.73e-05  +1.47e-05  +3.42e-04  |  +4.29e-04  +1.57e-03  +1.95e-03  |  +8.52e-05
+    0.0001   14  WJ       +0.22703  +0.51901  +0.84458  5.78e-05  8.51e-05  | -1.72e-05  -1.17e-05  +1.26e-05  |  -3.09e-04  -5.01e-04  -3.08e-05  |  +2.93e-04  +1.33e-03  +1.84e-03  |  +7.99e-05
+    0.0001   14  REF-V3   +0.22791  +0.50544  +0.83107  6.81e-05  9.40e-05  | -1.02e-05  -5.82e-06  +8.96e-06  |  -7.73e-05  +1.47e-05  +3.42e-04  |  +4.29e-04  +1.57e-03  +1.95e-03  |  +8.52e-05
+    0.0001   14  WJ-V3    +0.22705  +0.51885  +0.84456  5.78e-05  8.50e-05  | -1.70e-05  -1.17e-05  +1.26e-05  |  -3.09e-04  -5.01e-04  -3.09e-05  |  +2.93e-04  +1.33e-03  +1.84e-03  |  +7.99e-05
+    0.0003   15  REF      +0.22890  +0.39323  +0.82216  5.37e-05  8.46e-05  | -5.09e-06  -6.10e-06  -4.39e-06  |  +4.76e-05  +2.73e-04  +4.07e-04  |  +6.29e-05  +2.03e-04  +2.73e-04  |  +4.15e-05
+    0.0003   15  WJ       +0.22844  +0.39935  +0.82788  5.58e-05  9.15e-05  | -6.78e-06  -6.78e-06  -3.09e-06  |  -8.68e-05  +2.94e-05  +3.03e-04  |  +1.61e-05  +1.22e-04  +2.41e-04  |  +3.98e-05
+    0.0003   15  REF-V3   +0.22889  +0.39335  +0.82218  5.38e-05  8.46e-05  | -5.24e-06  -6.04e-06  -4.42e-06  |  +4.75e-05  +2.73e-04  +4.08e-04  |  +6.27e-05  +2.03e-04  +2.73e-04  |  +4.15e-05
+    0.0003   15  WJ-V3    +0.22843  +0.39938  +0.82789  5.58e-05  9.14e-05  | -6.82e-06  -6.77e-06  -3.10e-06  |  -8.69e-05  +2.94e-05  +3.03e-04  |  +1.61e-05  +1.22e-04  +2.41e-04  |  +3.98e-05
+    0.0003   14  REF      +0.22836  +0.40101  +0.81223  5.41e-05  7.91e-05  | -5.17e-06  -6.84e-06  -6.52e-06  |  +3.87e-05  +2.43e-04  +3.63e-04  |  +6.02e-05  +1.92e-04  +2.54e-04  |  +6.01e-05
+    0.0003   14  WJ       +0.22792  +0.40686  +0.81835  5.37e-05  8.36e-05  | -6.84e-06  -7.50e-06  -5.13e-06  |  -9.54e-05  +3.52e-07  +2.61e-04  |  +1.35e-05  +1.11e-04  +2.23e-04  |  +5.76e-05
+    0.0003   14  REF-V3   +0.22835  +0.40113  +0.81226  5.42e-05  7.91e-05  | -5.32e-06  -6.78e-06  -6.55e-06  |  +3.86e-05  +2.43e-04  +3.63e-04  |  +6.00e-05  +1.92e-04  +2.54e-04  |  +6.02e-05
+    0.0003   14  WJ-V3    +0.22792  +0.40689  +0.81836  5.37e-05  8.36e-05  | -6.87e-06  -7.48e-06  -5.13e-06  |  -9.54e-05  +3.80e-07  +2.61e-04  |  +1.35e-05  +1.11e-04  +2.23e-04  |  +5.77e-05
+    0.001    15  REF      +0.22963  +0.28342  +0.76577  5.51e-05  7.90e-05  | -4.77e-07  -2.15e-06  +1.21e-06  |  +9.00e-05  +2.13e-04  +1.98e-04  |  +2.87e-05  +5.28e-05  +1.83e-05  |  +5.51e-05
+    0.001    15  WJ       +0.22932  +0.28692  +0.76841  5.16e-05  7.84e-05  | -1.24e-06  -2.56e-06  +1.64e-06  |  +3.92e-05  +1.43e-04  +1.83e-04  |  +9.54e-06  +2.51e-05  +1.26e-05  |  +5.16e-05
+    0.001    15  REF-V3   +0.22951  +0.28454  +0.76611  5.52e-05  7.91e-05  | -1.86e-06  -1.58e-06  +9.17e-07  |  +8.89e-05  +2.14e-04  +1.99e-04  |  +2.74e-05  +5.37e-05  +1.85e-05  |  +5.52e-05
+    0.001    15  WJ-V3    +0.22922  +0.28787  +0.76869  5.16e-05  7.82e-05  | -2.41e-06  -2.07e-06  +1.39e-06  |  +3.83e-05  +1.44e-04  +1.84e-04  |  +8.42e-06  +2.58e-05  +1.28e-05  |  +5.16e-05
+    0.001    14  REF      +0.22890  +0.29615  +0.74967  3.96e-05  6.31e-05  | -4.96e-07  -2.93e-06  -1.41e-06  |  +7.89e-05  +1.76e-04  +1.43e-04  |  +2.57e-05  +3.96e-05  -4.30e-06  |  +7.90e-05
+    0.001    14  WJ       +0.22863  +0.29891  +0.75330  3.97e-05  6.73e-05  | -1.25e-06  -3.30e-06  -8.10e-07  |  +2.88e-05  +1.08e-04  +1.32e-04  |  +6.70e-06  +1.28e-05  -8.35e-06  |  +7.40e-05
+    0.001    14  REF-V3   +0.22878  +0.29726  +0.74999  3.99e-05  6.28e-05  | -1.85e-06  -2.37e-06  -1.70e-06  |  +7.77e-05  +1.77e-04  +1.44e-04  |  +2.44e-05  +4.05e-05  -4.15e-06  |  +7.91e-05
+    0.001    14  WJ-V3    +0.22853  +0.29986  +0.75357  3.99e-05  6.70e-05  | -2.39e-06  -2.82e-06  -1.06e-06  |  +2.78e-05  +1.09e-04  +1.33e-04  |  +5.60e-06  +1.35e-05  -8.22e-06  |  +7.41e-05
+    0.002    15  REF      +0.23065  +0.21611  +0.72832  8.59e-05  1.20e-04  | +4.73e-06  -3.82e-06  +4.66e-06  |  +8.53e-05  +1.79e-04  +1.97e-04  |  +2.06e-05  +1.83e-05  -6.11e-06  |  +8.59e-05
+    0.002    15  WJ       +0.23032  +0.21975  +0.72942  7.86e-05  1.10e-04  | +3.79e-06  -4.24e-06  +4.70e-06  |  +6.16e-05  +1.48e-04  +1.92e-04  |  +1.14e-05  +5.29e-06  -8.87e-06  |  +7.86e-05
+    0.002    15  REF-V3   +0.23019  +0.22018  +0.72986  8.61e-05  1.20e-04  | -4.39e-07  -1.62e-06  +3.56e-06  |  +8.11e-05  +1.84e-04  +2.01e-04  |  +1.56e-05  +2.15e-05  -5.41e-06  |  +8.61e-05
+    0.002    15  WJ-V3    +0.22990  +0.22355  +0.73084  7.88e-05  1.10e-04  | -1.01e-06  -2.20e-06  +3.68e-06  |  +5.76e-05  +1.53e-04  +1.95e-04  |  +6.80e-06  +8.27e-06  -8.22e-06  |  +7.88e-05
+    0.002    14  REF      +0.22950  +0.23772  +0.70171  2.97e-05  4.94e-05  | +4.94e-06  -4.25e-06  +9.71e-07  |  +6.95e-05  +1.26e-04  +1.19e-04  |  +1.66e-05  +4.91e-07  -3.81e-05  |  +1.20e-04
+    0.002    14  WJ       +0.22927  +0.23964  +0.70502  3.12e-05  5.29e-05  | +4.00e-06  -4.64e-06  +1.33e-06  |  +4.70e-05  +9.94e-05  +1.20e-04  |  +7.79e-06  -1.10e-05  -3.79e-05  |  +1.10e-04
+    0.002    14  REF-V3   +0.22905  +0.24171  +0.70315  3.09e-05  4.83e-05  | -5.22e-08  -2.11e-06  -1.02e-07  |  +6.54e-05  +1.31e-04  +1.22e-04  |  +1.18e-05  +3.58e-06  -3.75e-05  |  +1.20e-04
+    0.002    14  WJ-V3    +0.22885  +0.24336  +0.70634  3.11e-05  5.19e-05  | -6.46e-07  -2.66e-06  +3.27e-07  |  +4.32e-05  +1.04e-04  +1.23e-04  |  +3.35e-06  -8.14e-06  -3.74e-05  |  +1.10e-04
+    0.005    15  REF      +0.23431  +0.10769  +0.66511  1.90e-04  2.44e-04  | +2.54e-05  -2.09e-05  +9.67e-06  |  +8.87e-05  +1.42e-04  +2.02e-04  |  +3.52e-05  -3.01e-06  +7.96e-06  |  +1.90e-04
+    0.005    15  WJ       +0.23379  +0.11394  +0.66370  1.71e-04  2.19e-04  | +2.31e-05  -1.97e-05  +9.00e-06  |  +7.66e-05  +1.29e-04  +1.95e-04  |  +2.98e-05  -7.33e-06  +4.21e-06  |  +1.71e-04
+    0.005    15  REF-V3   +0.23172  +0.12846  +0.67879  1.92e-04  2.45e-04  | -3.85e-06  -7.01e-06  +3.70e-06  |  +6.67e-05  +1.79e-04  +2.29e-04  |  +7.62e-06  +1.83e-05  +1.50e-05  |  +1.92e-04
+    0.005    15  WJ-V3    +0.23138  +0.13339  +0.67641  1.72e-04  2.20e-04  | -4.21e-06  -6.77e-06  +3.42e-06  |  +5.61e-05  +1.62e-04  +2.19e-04  |  +4.04e-06  +1.25e-05  +1.07e-05  |  +1.72e-04
+    0.005    14  REF      +0.23186  +0.15526  +0.61370  4.81e-05  4.85e-05  | +2.73e-05  -1.51e-05  +3.93e-06  |  +6.44e-05  +6.24e-05  +7.49e-05  |  +3.07e-05  -2.45e-05  -4.22e-05  |  +2.44e-04
+    0.005    14  WJ       +0.23159  +0.15684  +0.61746  4.50e-05  4.54e-05  | +2.48e-05  -1.45e-05  +3.86e-06  |  +5.47e-05  +5.68e-05  +8.05e-05  |  +2.58e-05  -2.66e-05  -4.06e-05  |  +2.19e-04
+    0.005    14  REF-V3   +0.22944  +0.17472  +0.62653  2.42e-05  3.52e-05  | +1.47e-07  -1.91e-06  -1.61e-06  |  +4.40e-05  +9.66e-05  +9.98e-05  |  +5.07e-06  -4.35e-06  -3.55e-05  |  +2.45e-04
+    0.005    14  WJ-V3    +0.22932  +0.17512  +0.62938  2.46e-05  3.79e-05  | -6.00e-07  -2.22e-06  -1.34e-06  |  +3.56e-05  +8.86e-05  +1.04e-04  |  +1.76e-06  -7.90e-06  -3.45e-05  |  +2.20e-04
+    0.01     15  REF      +0.24050  +0.03445  +0.51004  3.74e-04  4.31e-04  | +6.67e-05  -9.34e-05  +1.24e-05  |  +7.65e-05  -8.80e-05  -1.01e-05  |  +6.47e-05  -1.20e-04  -5.82e-05  |  +3.74e-04
+    0.01     15  WJ       +0.23948  +0.04452  +0.51346  3.30e-04  3.80e-04  | +6.27e-05  -8.61e-05  +1.16e-05  |  +6.85e-05  -8.46e-05  -5.31e-06  |  +5.94e-05  -1.14e-04  -5.77e-05  |  +3.30e-04
+    0.01     15  REF-V3   +0.23301  +0.07186  +0.60134  3.86e-04  4.43e-04  | -2.01e-05  -3.65e-05  -1.37e-06  |  +3.26e-05  +1.02e-04  +1.67e-04  |  -1.24e-05  -2.09e-05  +8.36e-07  |  +3.86e-04
+    0.01     15  WJ-V3    +0.23253  +0.07917  +0.59877  3.41e-04  3.91e-04  | -1.80e-05  -3.29e-05  -1.17e-06  |  +2.78e-05  +9.33e-05  +1.60e-04  |  -1.23e-05  -2.18e-05  -2.56e-06  |  +3.41e-04
+    0.01     14  REF      +0.23654  +0.09954  +0.46733  1.55e-04  1.64e-04  | +7.90e-05  -5.85e-05  +9.97e-06  |  +6.96e-05  -1.17e-04  -1.02e-04  |  +7.24e-05  -1.04e-04  -9.12e-05  |  +4.31e-04
+    0.01     14  WJ       +0.23598  +0.10208  +0.47574  1.45e-04  1.53e-04  | +7.36e-05  -5.53e-05  +9.49e-06  |  +6.24e-05  -1.10e-04  -8.58e-05  |  +6.62e-05  -1.01e-04  -8.65e-05  |  +3.80e-04
+    0.01     14  REF-V3   +0.22961  +0.13155  +0.55873  2.05e-05  2.97e-05  | +7.32e-08  -2.12e-06  -1.79e-06  |  +3.35e-05  +7.32e-05  +7.73e-05  |  +3.22e-06  -5.80e-06  -3.02e-05  |  +4.43e-04
+    0.01     14  WJ-V3    +0.22951  +0.13202  +0.56109  2.06e-05  3.11e-05  | -1.92e-07  -2.64e-06  -1.51e-06  |  +2.86e-05  +6.75e-05  +8.17e-05  |  +1.51e-06  -8.56e-06  -2.98e-05  |  +3.91e-04
+
+[pass] PN_REF_15@0.0003: REF, fit over the fifteen, eps = 0.0003: N1 to N3 predicted within 6e-5  (M - pred -5.09e-06, -6.10e-06, -4.39e-06)
+[FAIL] PX_REF_15@0.0003: REF, fit over the fifteen, eps = 0.0003: X1 to X3 predicted within 6e-5  (M - pred +4.76e-05, +2.73e-04, +4.07e-04)
+[FAIL] PY_REF_15@0.0003: REF, fit over the fifteen, eps = 0.0003: Y1 to Y3 predicted within 6e-5  (M - pred +6.29e-05, +2.03e-04, +2.73e-04)
+[pass] PN_WJ_15@0.0003: WJ, fit over the fifteen, eps = 0.0003: N1 to N3 predicted within 6e-5  (M - pred -6.78e-06, -6.78e-06, -3.09e-06)
+[FAIL] PX_WJ_15@0.0003: WJ, fit over the fifteen, eps = 0.0003: X1 to X3 predicted within 6e-5  (M - pred -8.68e-05, +2.94e-05, +3.03e-04)
+[FAIL] PY_WJ_15@0.0003: WJ, fit over the fifteen, eps = 0.0003: Y1 to Y3 predicted within 6e-5  (M - pred +1.61e-05, +1.22e-04, +2.41e-04)
+[pass] PN_REF-V3_15@0.0003: REF-V3, fit over the fifteen, eps = 0.0003: N1 to N3 predicted within 6e-5  (M - pred -5.24e-06, -6.04e-06, -4.42e-06)
+[FAIL] PX_REF-V3_15@0.0003: REF-V3, fit over the fifteen, eps = 0.0003: X1 to X3 predicted within 6e-5  (M - pred +4.75e-05, +2.73e-04, +4.08e-04)
+[FAIL] PY_REF-V3_15@0.0003: REF-V3, fit over the fifteen, eps = 0.0003: Y1 to Y3 predicted within 6e-5  (M - pred +6.27e-05, +2.03e-04, +2.73e-04)
+[pass] PN_WJ-V3_15@0.0003: WJ-V3, fit over the fifteen, eps = 0.0003: N1 to N3 predicted within 6e-5  (M - pred -6.82e-06, -6.77e-06, -3.10e-06)
+[FAIL] PX_WJ-V3_15@0.0003: WJ-V3, fit over the fifteen, eps = 0.0003: X1 to X3 predicted within 6e-5  (M - pred -8.69e-05, +2.94e-05, +3.03e-04)
+[FAIL] PY_WJ-V3_15@0.0003: WJ-V3, fit over the fifteen, eps = 0.0003: Y1 to Y3 predicted within 6e-5  (M - pred +1.61e-05, +1.22e-04, +2.41e-04)
+[pass] PN_REF_14@0.0003: REF, fit over the fourteen, eps = 0.0003: N1 to N3 predicted within 6e-5  (M - pred -5.17e-06, -6.84e-06, -6.52e-06)
+[FAIL] PX_REF_14@0.0003: REF, fit over the fourteen, eps = 0.0003: X1 to X3 predicted within 6e-5  (M - pred +3.87e-05, +2.43e-04, +3.63e-04)
+[FAIL] PY_REF_14@0.0003: REF, fit over the fourteen, eps = 0.0003: Y1 to Y3 predicted within 6e-5  (M - pred +6.02e-05, +1.92e-04, +2.54e-04)
+[pass] PN_WJ_14@0.0003: WJ, fit over the fourteen, eps = 0.0003: N1 to N3 predicted within 6e-5  (M - pred -6.84e-06, -7.50e-06, -5.13e-06)
+[FAIL] PX_WJ_14@0.0003: WJ, fit over the fourteen, eps = 0.0003: X1 to X3 predicted within 6e-5  (M - pred -9.54e-05, +3.52e-07, +2.61e-04)
+[FAIL] PY_WJ_14@0.0003: WJ, fit over the fourteen, eps = 0.0003: Y1 to Y3 predicted within 6e-5  (M - pred +1.35e-05, +1.11e-04, +2.23e-04)
+[pass] PN_REF-V3_14@0.0003: REF-V3, fit over the fourteen, eps = 0.0003: N1 to N3 predicted within 6e-5  (M - pred -5.32e-06, -6.78e-06, -6.55e-06)
+[FAIL] PX_REF-V3_14@0.0003: REF-V3, fit over the fourteen, eps = 0.0003: X1 to X3 predicted within 6e-5  (M - pred +3.86e-05, +2.43e-04, +3.63e-04)
+[FAIL] PY_REF-V3_14@0.0003: REF-V3, fit over the fourteen, eps = 0.0003: Y1 to Y3 predicted within 6e-5  (M - pred +6.00e-05, +1.92e-04, +2.54e-04)
+[pass] PN_WJ-V3_14@0.0003: WJ-V3, fit over the fourteen, eps = 0.0003: N1 to N3 predicted within 6e-5  (M - pred -6.87e-06, -7.48e-06, -5.13e-06)
+[FAIL] PX_WJ-V3_14@0.0003: WJ-V3, fit over the fourteen, eps = 0.0003: X1 to X3 predicted within 6e-5  (M - pred -9.54e-05, +3.80e-07, +2.61e-04)
+[FAIL] PY_WJ-V3_14@0.0003: WJ-V3, fit over the fourteen, eps = 0.0003: Y1 to Y3 predicted within 6e-5  (M - pred +1.35e-05, +1.11e-04, +2.23e-04)
+[pass] PN_REF_15@0.0001: REF, fit over the fifteen, eps = 0.0001: N1 to N3 predicted within 6e-5  (M - pred -1.01e-05, -4.84e-06, +1.21e-05)
+[FAIL] PX_REF_15@0.0001: REF, fit over the fifteen, eps = 0.0001: X1 to X3 predicted within 6e-5  (M - pred -6.51e-05, +5.85e-05, +4.07e-04)
+[FAIL] PY_REF_15@0.0001: REF, fit over the fifteen, eps = 0.0001: Y1 to Y3 predicted within 6e-5  (M - pred +4.34e-04, +1.59e-03, +1.97e-03)
+[pass] PN_WJ_15@0.0001: WJ, fit over the fifteen, eps = 0.0001: N1 to N3 predicted within 6e-5  (M - pred -1.72e-05, -1.07e-05, +1.55e-05)
+[FAIL] PX_WJ_15@0.0001: WJ, fit over the fifteen, eps = 0.0001: X1 to X3 predicted within 6e-5  (M - pred -2.98e-04, -4.60e-04, +2.96e-05)
+[FAIL] PY_WJ_15@0.0001: WJ, fit over the fifteen, eps = 0.0001: Y1 to Y3 predicted within 6e-5  (M - pred +2.97e-04, +1.35e-03, +1.87e-03)
+[pass] PN_REF-V3_15@0.0001: REF-V3, fit over the fifteen, eps = 0.0001: N1 to N3 predicted within 6e-5  (M - pred -1.01e-05, -4.82e-06, +1.21e-05)
+[FAIL] PX_REF-V3_15@0.0001: REF-V3, fit over the fifteen, eps = 0.0001: X1 to X3 predicted within 6e-5  (M - pred -6.51e-05, +5.85e-05, +4.07e-04)
+[FAIL] PY_REF-V3_15@0.0001: REF-V3, fit over the fifteen, eps = 0.0001: Y1 to Y3 predicted within 6e-5  (M - pred +4.34e-04, +1.59e-03, +1.97e-03)
+[pass] PN_WJ-V3_15@0.0001: WJ-V3, fit over the fifteen, eps = 0.0001: N1 to N3 predicted within 6e-5  (M - pred -1.70e-05, -1.08e-05, +1.55e-05)
+[FAIL] PX_WJ-V3_15@0.0001: WJ-V3, fit over the fifteen, eps = 0.0001: X1 to X3 predicted within 6e-5  (M - pred -2.98e-04, -4.60e-04, +2.94e-05)
+[FAIL] PY_WJ-V3_15@0.0001: WJ-V3, fit over the fifteen, eps = 0.0001: Y1 to Y3 predicted within 6e-5  (M - pred +2.98e-04, +1.35e-03, +1.87e-03)
+[pass] PN_REF_14@0.0001: REF, fit over the fourteen, eps = 0.0001: N1 to N3 predicted within 6e-5  (M - pred -1.02e-05, -5.83e-06, +8.97e-06)
+[FAIL] PX_REF_14@0.0001: REF, fit over the fourteen, eps = 0.0001: X1 to X3 predicted within 6e-5  (M - pred -7.73e-05, +1.47e-05, +3.42e-04)
+[FAIL] PY_REF_14@0.0001: REF, fit over the fourteen, eps = 0.0001: Y1 to Y3 predicted within 6e-5  (M - pred +4.29e-04, +1.57e-03, +1.95e-03)
+[pass] PN_WJ_14@0.0001: WJ, fit over the fourteen, eps = 0.0001: N1 to N3 predicted within 6e-5  (M - pred -1.72e-05, -1.17e-05, +1.26e-05)
+[FAIL] PX_WJ_14@0.0001: WJ, fit over the fourteen, eps = 0.0001: X1 to X3 predicted within 6e-5  (M - pred -3.09e-04, -5.01e-04, -3.08e-05)
+[FAIL] PY_WJ_14@0.0001: WJ, fit over the fourteen, eps = 0.0001: Y1 to Y3 predicted within 6e-5  (M - pred +2.93e-04, +1.33e-03, +1.84e-03)
+[pass] PN_REF-V3_14@0.0001: REF-V3, fit over the fourteen, eps = 0.0001: N1 to N3 predicted within 6e-5  (M - pred -1.02e-05, -5.82e-06, +8.96e-06)
+[FAIL] PX_REF-V3_14@0.0001: REF-V3, fit over the fourteen, eps = 0.0001: X1 to X3 predicted within 6e-5  (M - pred -7.73e-05, +1.47e-05, +3.42e-04)
+[FAIL] PY_REF-V3_14@0.0001: REF-V3, fit over the fourteen, eps = 0.0001: Y1 to Y3 predicted within 6e-5  (M - pred +4.29e-04, +1.57e-03, +1.95e-03)
+[pass] PN_WJ-V3_14@0.0001: WJ-V3, fit over the fourteen, eps = 0.0001: N1 to N3 predicted within 6e-5  (M - pred -1.70e-05, -1.17e-05, +1.26e-05)
+[FAIL] PX_WJ-V3_14@0.0001: WJ-V3, fit over the fourteen, eps = 0.0001: X1 to X3 predicted within 6e-5  (M - pred -3.09e-04, -5.01e-04, -3.09e-05)
+[FAIL] PY_WJ-V3_14@0.0001: WJ-V3, fit over the fourteen, eps = 0.0001: Y1 to Y3 predicted within 6e-5  (M - pred +2.93e-04, +1.33e-03, +1.84e-03)
+[FAIL] E12_REF@0.0003: REF, eps = 0.0003: e12 is predicted within 6e-5 by the fit over the fourteen (the fit that does not hold it)  (M - pred +6.01e-05)
+[pass] E12_WJ@0.0003: WJ, eps = 0.0003: e12 is predicted within 6e-5 by the fit over the fourteen (the fit that does not hold it)  (M - pred +5.76e-05)
+[FAIL] E12_REF-V3@0.0003: REF-V3, eps = 0.0003: e12 is predicted within 6e-5 by the fit over the fourteen (the fit that does not hold it)  (M - pred +6.02e-05)
+[pass] E12_WJ-V3@0.0003: WJ-V3, eps = 0.0003: e12 is predicted within 6e-5 by the fit over the fourteen (the fit that does not hold it)  (M - pred +5.77e-05)
+[FAIL] E12_REF@0.0001: REF, eps = 0.0001: e12 is predicted within 6e-5 by the fit over the fourteen (the fit that does not hold it)  (M - pred +8.52e-05)
+[FAIL] E12_WJ@0.0001: WJ, eps = 0.0001: e12 is predicted within 6e-5 by the fit over the fourteen (the fit that does not hold it)  (M - pred +7.99e-05)
+[FAIL] E12_REF-V3@0.0001: REF-V3, eps = 0.0001: e12 is predicted within 6e-5 by the fit over the fourteen (the fit that does not hold it)  (M - pred +8.52e-05)
+[FAIL] E12_WJ-V3@0.0001: WJ-V3, eps = 0.0001: e12 is predicted within 6e-5 by the fit over the fourteen (the fit that does not hold it)  (M - pred +7.99e-05)
+[FAIL] XCLOSE_REF_15: REF, fit over the fifteen: at some new eps all nine are within 6e-5 and the fit set's in-sample error is at most 6e-5  (eps with all nine within and in-sample <= 6e-5: []; largest X miss 0.0003: 4.07e-04, 0.0001: 4.07e-04)
+[FAIL] XCLOSE_WJ_15: WJ, fit over the fifteen: at some new eps all nine are within 6e-5 and the fit set's in-sample error is at most 6e-5  (eps with all nine within and in-sample <= 6e-5: []; largest X miss 0.0003: 3.03e-04, 0.0001: 4.60e-04)
+[FAIL] XCLOSE_REF-V3_15: REF-V3, fit over the fifteen: at some new eps all nine are within 6e-5 and the fit set's in-sample error is at most 6e-5  (eps with all nine within and in-sample <= 6e-5: []; largest X miss 0.0003: 4.08e-04, 0.0001: 4.07e-04)
+[FAIL] XCLOSE_WJ-V3_15: WJ-V3, fit over the fifteen: at some new eps all nine are within 6e-5 and the fit set's in-sample error is at most 6e-5  (eps with all nine within and in-sample <= 6e-5: []; largest X miss 0.0003: 3.03e-04, 0.0001: 4.60e-04)
+[FAIL] XCLOSE_REF_14: REF, fit over the fourteen: at some new eps all nine are within 6e-5 and the fit set's in-sample error is at most 6e-5  (eps with all nine within and in-sample <= 6e-5: []; largest X miss 0.0003: 3.63e-04, 0.0001: 3.42e-04)
+[FAIL] XCLOSE_WJ_14: WJ, fit over the fourteen: at some new eps all nine are within 6e-5 and the fit set's in-sample error is at most 6e-5  (eps with all nine within and in-sample <= 6e-5: []; largest X miss 0.0003: 2.61e-04, 0.0001: 5.01e-04)
+[FAIL] XCLOSE_REF-V3_14: REF-V3, fit over the fourteen: at some new eps all nine are within 6e-5 and the fit set's in-sample error is at most 6e-5  (eps with all nine within and in-sample <= 6e-5: []; largest X miss 0.0003: 3.63e-04, 0.0001: 3.42e-04)
+[FAIL] XCLOSE_WJ-V3_14: WJ-V3, fit over the fourteen: at some new eps all nine are within 6e-5 and the fit set's in-sample error is at most 6e-5  (eps with all nine within and in-sample <= 6e-5: []; largest X miss 0.0003: 2.61e-04, 0.0001: 5.01e-04)
+
+== B0's second-order part against #296's -1.41 eps^2 and -3.24 eps^2 (REF; WJ for r_th)
+    eps 0.0003: (r_th - 1)/eps^2 -2.3274 (WJ +9.3328), rdot_th/eps^2 -3.5013, r_th - 1 -2.095e-07, rdot_th -3.151e-07
+    eps 0.0001: (r_th - 1)/eps^2 -7.4498 (WJ +182.1288), rdot_th/eps^2 -5.6451, r_th - 1 -7.450e-08, rdot_th -5.645e-08
+    eps  0.001: (r_th - 1)/eps^2 -1.4961 (WJ +0.5094), rdot_th/eps^2 -3.2608, r_th - 1 -1.496e-06, rdot_th -3.261e-06
+    eps  0.002: (r_th - 1)/eps^2 -1.3579 (WJ -0.5053), rdot_th/eps^2 -3.2409, r_th - 1 -5.432e-06, rdot_th -1.296e-05
+    eps  0.005: (r_th - 1)/eps^2 -1.4106 (WJ -0.6944), rdot_th/eps^2 -3.2390, r_th - 1 -3.527e-05, rdot_th -8.097e-05
+    eps   0.01: (r_th - 1)/eps^2 -1.4116 (WJ -0.7545), rdot_th/eps^2 -3.2397, r_th - 1 -1.412e-04, rdot_th -3.240e-04
+[FAIL] B0R_0.0003: B0 at eps = 0.0003: (r_th - 1)/eps^2 within 10 % of #296's -1.41  (-2.3274, r_th - 1 = -2.095e-07)
+[FAIL] B0V_0.0003: B0 at eps = 0.0003: rdot_th/eps^2 within 2 % of #296's -3.24  (-3.5013, rdot_th = -3.151e-07)
+[FAIL] B0R_0.0001: B0 at eps = 0.0001: (r_th - 1)/eps^2 within 10 % of #296's -1.41  (-7.4498, r_th - 1 = -7.450e-08)
+[FAIL] B0V_0.0001: B0 at eps = 0.0001: rdot_th/eps^2 within 2 % of #296's -3.24  (-5.6451, rdot_th = -5.645e-08)
+
+== X's largest miss against eps (1e-3 first; moves = changes by more than 25 % of its 1e-3 value at some eps read): per reading and fit
+    15 REF     0.001: 2.13e-04, 0.0003: 4.07e-04, 0.0001: 4.07e-04  -> moves
+    15 WJ      0.001: 1.83e-04, 0.0003: 3.03e-04, 0.0001: 4.60e-04  -> moves
+    15 REF-V3  0.001: 2.14e-04, 0.0003: 4.08e-04, 0.0001: 4.07e-04  -> moves
+    15 WJ-V3   0.001: 1.84e-04, 0.0003: 3.03e-04, 0.0001: 4.60e-04  -> moves
+    14 REF     0.001: 1.76e-04, 0.0003: 3.63e-04, 0.0001: 3.42e-04  -> moves
+    14 WJ      0.001: 1.32e-04, 0.0003: 2.61e-04, 0.0001: 5.01e-04  -> moves
+    14 REF-V3  0.001: 1.77e-04, 0.0003: 3.63e-04, 0.0001: 3.42e-04  -> moves
+    14 WJ-V3   0.001: 1.33e-04, 0.0003: 2.61e-04, 0.0001: 5.01e-04  -> moves
+
+== POST HOC (gates nothing): the speed that would close the miss at X1 to X3 under REF, fifteen (+(M - pred)/(r_th c)), % of |rdot_th|
+    0.001   X1 +1.18e-04 (+10.5 %); X2 +2.82e-04 (+10.3 %); X3 +2.63e-04 (+10.8 %)
+    0.0003  X1 +5.82e-05 (+4.0 %); X2 +3.37e-04 (+8.7 %); X3 +5.02e-04 (+12.0 %)
+    0.0001  X1 -7.76e-05 (-4.3 %); X2 +7.01e-05 (+1.3 %); X3 +4.88e-04 (+7.7 %)
+
+== POST HOC: the fine grid 1e-4 x 10^(k/8) (k = 0..8) and 1e-3 to 1e-2 of #323: the largest |M - predicted| of N, X, Y per reading and fit set
+    eps        | 15 REF    N         X         Y         | 15 REF-V3 N         X         Y         | 14 REF    N         X         Y         | 14 REF-V3 N         X         Y        
+    0.0001     | 1.21e-05  4.07e-04  1.97e-03 | 1.21e-05  4.07e-04  1.97e-03 | 1.02e-05  3.42e-04  1.95e-03 | 1.02e-05  3.42e-04  1.95e-03
+    0.0001334  | 8.12e-06  4.35e-04  8.47e-04 | 8.17e-06  4.35e-04  8.47e-04 | 8.89e-06  3.79e-04  8.33e-04 | 8.87e-06  3.79e-04  8.33e-04
+    0.0001778  | 9.14e-06  4.67e-04  4.96e-04 | 9.11e-06  4.67e-04  4.96e-04 | 9.94e-06  4.17e-04  4.75e-04 | 9.91e-06  4.17e-04  4.75e-04
+    0.0002371  | 7.62e-06  4.53e-04  3.32e-04 | 7.58e-06  4.54e-04  3.32e-04 | 8.39e-06  4.07e-04  3.13e-04 | 8.34e-06  4.07e-04  3.13e-04
+    0.0003     | 6.10e-06  4.07e-04  2.73e-04 | 6.04e-06  4.08e-04  2.73e-04 | 6.84e-06  3.63e-04  2.54e-04 | 6.78e-06  3.63e-04  2.54e-04
+    0.0003162  | 5.90e-06  4.00e-04  2.61e-04 | 5.84e-06  4.00e-04  2.61e-04 | 6.65e-06  3.56e-04  2.43e-04 | 6.58e-06  3.56e-04  2.43e-04
+    0.0004217  | 4.40e-06  3.36e-04  1.94e-04 | 4.29e-06  3.36e-04  1.94e-04 | 6.02e-06  2.92e-04  1.76e-04 | 6.08e-06  2.92e-04  1.76e-04
+    0.0005623  | 3.10e-06  2.72e-04  1.27e-04 | 2.91e-06  2.73e-04  1.27e-04 | 3.86e-06  2.28e-04  1.15e-04 | 3.67e-06  2.29e-04  1.16e-04
+    0.0007499  | 2.51e-06  2.36e-04  8.35e-05 | 2.18e-06  2.36e-04  8.39e-05 | 3.29e-06  2.02e-04  7.13e-05 | 3.41e-06  2.02e-04  7.18e-05
+    0.001      | 2.15e-06  2.13e-04  5.28e-05 | 1.86e-06  2.14e-04  5.37e-05 | 2.93e-06  1.76e-04  3.96e-05 | 2.37e-06  1.77e-04  4.05e-05
+    0.001334   | 2.43e-06  1.95e-04  3.28e-05 | 1.44e-06  1.97e-04  3.43e-05 | 3.17e-06  1.52e-04  2.78e-05 | 2.20e-06  1.54e-04  2.75e-05
+    0.001778   | 3.23e-06  1.90e-04  2.10e-05 | 2.35e-06  1.92e-04  2.35e-05 | 3.65e-06  1.32e-04  3.70e-05 | 1.95e-06  1.36e-04  3.65e-05
+    0.002      | 4.73e-06  1.97e-04  2.06e-05 | 3.56e-06  2.01e-04  2.15e-05 | 4.94e-06  1.26e-04  3.81e-05 | 2.11e-06  1.31e-04  3.75e-05
+    0.002371   | 6.29e-06  1.96e-04  2.03e-05 | 2.37e-06  2.00e-04  1.93e-05 | 6.63e-06  1.16e-04  3.99e-05 | 2.10e-06  1.23e-04  3.90e-05
+    0.003162   | 1.08e-05  2.07e-04  2.30e-05 | 3.50e-06  2.16e-04  1.87e-05 | 1.15e-05  1.04e-04  4.04e-05 | 2.01e-06  1.12e-04  3.86e-05
+    0.004217   | 1.90e-05  2.09e-04  2.98e-05 | 5.22e-06  2.26e-04  1.81e-05 | 2.04e-05  8.95e-05  3.96e-05 | 2.34e-06  1.05e-04  3.57e-05
+    0.005      | 2.54e-05  2.02e-04  3.52e-05 | 7.01e-06  2.29e-04  1.83e-05 | 2.73e-05  7.49e-05  4.22e-05 | 1.91e-06  9.98e-05  3.55e-05
+    0.005623   | 3.10e-05  1.98e-04  4.02e-05 | 9.45e-06  2.34e-04  1.84e-05 | 3.36e-05  6.64e-05  4.34e-05 | 2.10e-06  9.95e-05  3.39e-05
+    0.007499   | 5.11e-05  1.40e-04  5.47e-05 | 1.92e-05  2.19e-04  1.83e-05 | 5.41e-05  7.22e-05  5.60e-05 | 2.78e-06  8.70e-05  3.17e-05
+    0.01       | 9.34e-05  8.80e-05  1.20e-04 | 3.65e-05  1.67e-04  2.09e-05 | 7.90e-05  1.17e-04  1.04e-04 | 2.12e-06  7.73e-05  3.02e-05
+    0.02       | 2.11e-04  7.40e-04  3.78e-04 | 1.38e-04  3.94e-04  2.29e-04 | 1.46e-04  6.73e-04  3.03e-04 | 6.85e-06  5.50e-05  3.41e-05
+    0.05       | 2.07e-04  7.47e-04  3.65e-04 | 2.12e-04  9.56e-04  3.98e-04 | 1.53e-04  7.30e-04  3.09e-04 | 5.45e-05  6.07e-05  7.40e-05
+
+== POST HOC: the form over all 24 members (and over the 23 without e12): in-sample maximum and the member of it; the fit over the 21 (20) that are not X predicts X (#343's ALL and X21 at the new eps)
+    0.001   REF     ALL24 in-sample 9.93e-05 (e12); ALL23 in-sample 5.99e-05 (X2); X21: X +7.69e-05, +1.78e-04, +1.60e-04; X20: X +7.01e-05, +1.54e-04, +1.24e-04
+    0.001   WJ      ALL24 in-sample 8.95e-05 (e12); ALL23 in-sample 5.20e-05 (e11); X21: X +3.32e-05, +1.26e-04, +1.63e-04; X20: X +2.71e-05, +1.05e-04, +1.32e-04
+    0.001   REF-V3  ALL24 in-sample 9.95e-05 (e12); ALL23 in-sample 6.06e-05 (X2); X21: X +7.57e-05, +1.79e-04, +1.60e-04; X20: X +6.90e-05, +1.56e-04, +1.25e-04
+    0.001   WJ-V3   ALL24 in-sample 8.97e-05 (e12); ALL23 in-sample 5.23e-05 (e11); X21: X +3.22e-05, +1.27e-04, +1.64e-04; X20: X +2.61e-05, +1.06e-04, +1.32e-04
+    0.0003  REF     ALL24 in-sample 1.25e-04 (e12); ALL23 in-sample 1.11e-04 (e11); X21: X -2.12e-05, +6.19e-05, +1.33e-04; X20: X -3.19e-05, +2.36e-05, +7.38e-05
+    0.0003  WJ      ALL24 in-sample 1.25e-04 (Y3); ALL23 in-sample 1.21e-04 (Y3); X21: X -1.34e-04, -1.23e-04, +9.61e-05; X20: X -1.43e-04, -1.56e-04, +4.61e-05
+    0.0003  REF-V3  ALL24 in-sample 1.25e-04 (e12); ALL23 in-sample 1.11e-04 (e11); X21: X -2.13e-05, +6.20e-05, +1.33e-04; X20: X -3.20e-05, +2.37e-05, +7.38e-05
+    0.0003  WJ-V3   ALL24 in-sample 1.25e-04 (Y3); ALL23 in-sample 1.21e-04 (Y3); X21: X -1.34e-04, -1.23e-04, +9.61e-05; X20: X -1.43e-04, -1.56e-04, +4.61e-05
+    0.0001  REF     ALL24 in-sample 1.56e-03 (Y3); ALL23 in-sample 1.55e-03 (Y3); X21: X -6.10e-04, -1.61e-03, -1.70e-03; X20: X -6.55e-04, -1.79e-03, -2.00e-03
+    0.0001  WJ      ALL24 in-sample 1.62e-03 (Y3); ALL23 in-sample 1.62e-03 (Y3); X21: X -7.82e-04, -1.95e-03, -1.86e-03; X20: X -8.23e-04, -2.12e-03, -2.13e-03
+    0.0001  REF-V3  ALL24 in-sample 1.56e-03 (Y3); ALL23 in-sample 1.55e-03 (Y3); X21: X -6.10e-04, -1.61e-03, -1.70e-03; X20: X -6.55e-04, -1.79e-03, -2.00e-03
+    0.0001  WJ-V3   ALL24 in-sample 1.62e-03 (Y3); ALL23 in-sample 1.62e-03 (Y3); X21: X -7.82e-04, -1.95e-03, -1.86e-03; X20: X -8.23e-04, -2.12e-03, -2.13e-03
+
+== POST HOC: e12's own residual under the fit over the fourteen, REF and REF-V3, against eps (the first-order mode's contamination falls as eps)
+    0.0001     REF +8.52e-05; REF-V3 +8.52e-05
+    0.0001334  REF +7.32e-05; REF-V3 +7.32e-05
+    0.0001778  REF +6.58e-05; REF-V3 +6.58e-05
+    0.0002371  REF +6.22e-05; REF-V3 +6.22e-05
+    0.0003     REF +6.01e-05; REF-V3 +6.02e-05
+    0.0003162  REF +6.01e-05; REF-V3 +6.01e-05
+    0.0004217  REF +6.16e-05; REF-V3 +6.17e-05
+    0.0005623  REF +6.42e-05; REF-V3 +6.42e-05
+    0.0007499  REF +7.05e-05; REF-V3 +7.05e-05
+    0.001      REF +7.90e-05; REF-V3 +7.91e-05
+    0.001334   REF +9.25e-05; REF-V3 +9.26e-05
+    0.001778   REF +1.11e-04; REF-V3 +1.11e-04
+    0.002      REF +1.20e-04; REF-V3 +1.20e-04
+    0.002371   REF +1.36e-04; REF-V3 +1.36e-04
+    0.003162   REF +1.69e-04; REF-V3 +1.70e-04
+    0.004217   REF +2.13e-04; REF-V3 +2.14e-04
+    0.005      REF +2.44e-04; REF-V3 +2.45e-04
+    0.005623   REF +2.71e-04; REF-V3 +2.72e-04
+    0.007499   REF +3.43e-04; REF-V3 +3.47e-04
+    0.01       REF +4.31e-04; REF-V3 +4.43e-04
+    0.02       REF +5.69e-04; REF-V3 +7.91e-04
+    0.05       REF +5.29e-04; REF-V3 +1.50e-03
+
+82 checks (0 post hoc, gating nothing), 50 gating checks failed, 0 post hoc checks failed; 807 s
