@@ -127,7 +127,11 @@ kind of threshold from the type I stall (finite lifetime on both sides at p*ₕ 
 (`settled_mass_prompt.md`): that horizon does not last. Along r₊ = 0 the trapped stretch ends at x⁺ ≈ 4.7 to 5.4 for B = 0.165 to
 0.2, and r₋ grows positive after it to the end of level 0, so the collapse side has no lasting apparent horizon at δ = 1e-8. *Update from #381*
 (`settled_mass_prompt_late.md`): both sides at B = 0.175, 0.2 are an expanding throat to x⁺ = x⁻ = 30 (and to 100, #386). p*ₕ there is
-where dn's trapped-cell test (r₊, r₋ < −1e-2) first fires on a transient trapped region, not a change of fate.
+where dn's trapped-cell test (r₊, r₋ < −1e-2) first fires on a transient trapped region, not a change of fate. *Update from #382*
+(`settled_mass_prompt_fate.md`; *numerical evidence*): at B = 0.175 and 0.2 the reads at p*ₕ ∓ 1e-4 are ET and the lasting-fate
+edge lies below p*ₕ, at A/p*ₕ = 0.99490 and 0.99464 (B = 0.175, h = 0.01, 0.005) and 0.99058 and 0.99047 (B = 0.2). Below it the
+reads are RC, then LTd (trapped to the dead cells; no LT on X = 30). At B = 0.15 and 0.155 p*ₕ ∓ 1e-8 read RC and ET. Where the
+edge leaves p*ₕ between B = 0.155 and 0.175 is #395.
 
 ## The planted member, and why the chain cannot start from one
 

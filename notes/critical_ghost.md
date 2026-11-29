@@ -325,6 +325,14 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     *Update from #381, #386* (`wormhole_evolution/settled_mass_prompt_late.md`; *numerical evidence*): both sides at B = 0.175, 0.2
     expand, to x⁺ = x⁻ = 30 and 100. The threshold p*ₕ above the stall is where dn's trapped-cell test (|r±| > 1e-2) first fires, not
     a change of fate. Whether a black-hole threshold exists elsewhere above the stall is #382.
+    *Update from #382* (`wormhole_evolution/settled_mass_prompt_fate.md`; *numerical evidence*): at B = 0.175 and 0.2 the
+    lasting-fate edge lies 0.5 % and 0.9 % below p*ₕ, not at it: ET above, a thin RC window, then a trapped region to the dead
+    cells (LTd), on X = 30 at two h. Below the edge the start of a second trapped stretch moves out as x⁺ = c + s ln(distance to the
+    edge), s = −0.93 to −1.04 (a *conjecture* from 4 to 6 e-folds). Follow-ups #394 to #398.
+    *Update from #395* (`wormhole_evolution/settled_mass_prompt_edge.md`; *numerical evidence*): the ET edge leaves p*ₕ in the
+    same grid interval of B as the stall ends at each h (0.0025 to 0.005 in B). It is at p*ₕ at B = 0.155 (both h) and 0.16
+    (h = 0.01), and 0.076 % to 0.95 % below it at the other B up to 0.2. p*ₕ is a flip of the trapped test and the edge a label
+    boundary of one reader, so the coincidence is a bracket, not a mechanism.
 - *Update from #267* (`wormhole_evolution/settled_mass_member.md`; *numerical evidence*):
   - Along the stall of family G at D = 4 the member at departure is one curve in time, the same for every δ. A decade of δ moves the
     departure by 2.0 in t.
@@ -397,6 +405,13 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     subtraction (−1.0e-5), where the refit's own error on the fifteen is 3.7e-4.
   - The coordinator's check: over the fifteen the miss is flat in ε, but without e12 (#318's pair with a first-order mode) it falls
     with ε, from 1.8e-4 to 7.4e-5 at X2. Either way the definition of departure does not remove #305's miss.
+- *Update from #344* (`wormhole_evolution/settled_mass_eps_below.md`; *numerical evidence*):
+  - Refitting the frozen form at ε = 3e-4 and 1e-4, with and without e12, N1–N3 stay within the bar (≤ 1.7e-5); Y1–Y3 leave it
+    (2.7e-4 at 3e-4, 2.0e-3 at 1e-4) and the largest X miss rises from 2.1e-4 (1e-3) to 4.1e-4, X3 at +3.4e-4 to +4.1e-4.
+  - In the stored rows the late-pulse routes (X, Y) are still settling at the earlier departures (Y2: γ₁ = 0.031, 0.035, 0.042,
+    0.048 at t = 9.5 to 12.5), and the speed of X3 at the departure triples.
+  - So lowering ε does not remove #305's miss; the relation holds for N and Y only from ε ≈ 1e-3 to 7.5e-3. B0's reading is
+    −1.41 ε², −3.24 ε² only from 1e-3 up; below, the runs' h² offset dominates it.
 - *Update from #343* (`wormhole_evolution/settled_mass_refit24.md`; *numerical evidence*):
   - The form was refitted at ε = 1e-3 over all 24 members, over the 21 that are not X1–X3, and with each of the seven routes
     left out, under four readings, each with and without e12.
@@ -419,7 +434,13 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
   - r_th rises to 1.0196 a at t = 30 and 1.0344 a at t = 40, and γ₁ falls to 0.0464. The radius's speed is not constant:
     1.04e-3 at t = 20, 1.52e-3 at t = 36.
   - The extrapolation r_th(20) + 1.26e-3 (τ − τ₂₀) holds at t = 30 (+3.4e-4) and fails beyond. No limit of the radius is seen.
-    That the settled mass follows it is a *conjecture*; no chain was run from the restart.
+    Whether the settled mass follows it: #387, next bullet.
+- *Update from #387* (`wormhole_evolution/settled_mass_restart_chain.md`; *numerical evidence*):
+  - The chain run from #284's restart corner at t_dep = 26 … 38 (δ′ down to 9e-21) gives a settled mass 0.2390 … 0.2430 a
+    that keeps rising, by 6.7e-4 per decade of δ, with no limit in sight.
+  - It does not follow the throat radius with slope 0.277: dM/dr_th falls from 0.257 (t_dep = 24) to 0.2275 (38), and
+    M / r_th stays at 0.2357 to 1e-4, so the 0.277 line misses by 1.3e-4 … 8.9e-4 (bar 6e-5). #284's 0.245 a at
+    δ ≈ 1e-21 is not supported (extrapolated: 0.2437 a, a *conjecture*).
 - *Update from #340, #341, #306* (`wormhole_evolution/settled_mass_mode1.md`, `settled_mass_projected.md`, `settled_mass_fourth.md`;
   *numerical evidence*):
   - e12's first-order mode (m1 = −4.5 % of the pair's odd part) is roundoff: σ_D = 8.8e-14, and the Mac's offset is 0.5 σ (#340).
@@ -441,7 +462,15 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     twice V₄). The horizon's mass at its first trapped cell is 0.984 and 0.980 of it: a formation value, as at D = 4.
   - The one-sided family G settles higher, 0.2640 a² and 0.8629 a³ at δ = 1e-8 (0.118 a² and 0.755 a³ above S), and depends
     strongly on δ (0.2350 and 0.5679 at δ = 1e-6, the same at all three h). The gap grows with D.
-  - That G's mass follows the stall member's size at departure is a *conjecture* at D = 5, 6.
+- *Update from #298* (`wormhole_evolution/settled_mass_delta_d56.md`; *numerical evidence*):
+  - Family G at D = 5 and 6, δ = 1e-6 to 1e-11, two h each. The member the data stall near is one curve in time, the same for every
+    δ (to 1e-7). Its throat radius at departure rises from 1.08 a to 1.27 a (D = 5) and from 1.29 a to 2.02 a (D = 6) as δ falls,
+    at a throat speed that tends to 0.0255 (D = 5, as in #255) and falls from 0.093 to 0.062 (D = 6).
+  - The settled mass is a single-valued, smooth function of that radius (0.235 a² to 0.315 a² and 0.567 a³ to 1.462 a³), not
+    proportional to r_th^(n−1): M / r_th^(n−1) varies by 3 % (D = 5) and 40 % (D = 6). A quadratic in r_th^(n−1) holds to the
+    declared bar at D = 6 and not at D = 5.
+  - The static member's fit leaves 3e-3 (D = 5) and 3e-2 (D = 6): the stall member drifts, and γ₁ is a poor label. The two h
+    differ in r_th at departure by 1.5e-4 (D = 5) and 1.2e-3 (D = 6), second order in h.
 
 **Type II?** Nobody reports a power law, and none is expected: the critical solution is static and has a scale.
 

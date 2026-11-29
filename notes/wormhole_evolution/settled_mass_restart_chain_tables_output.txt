@@ -1,0 +1,39 @@
+== The issue's test, grid arm: residual M - [M(1e-12) + 0.277 (r_th - r_th(1e-12))] (bar 6e-5)
+  t_dep   h = 0.01   r_th(t_dep)  M          residual   issue-literal   h = 0.005  r_th(t_dep)  M          residual   issue-literal   verdict
+     26   1.014095       0.239009  -1.37e-04  -1.80e-04         1.014113       0.239005  -1.33e-04  -1.45e-04      NOT met
+     30   1.019575       0.240316  -3.48e-04  -3.90e-04         1.019603       0.240316  -3.43e-04  -3.54e-04      NOT met
+     34   1.025376       0.241669  -6.02e-04  -6.44e-04         1.025382       0.241656  -6.03e-04  -6.14e-04      NOT met
+     38   1.031298       0.243019  -8.93e-04  -9.35e-04         1.031331       0.243018  -8.89e-04  -9.01e-04      NOT met
+
+== References (#267's e12 at the same h): h = 0.01: t_dep 21.664, r_th 1.008753, M 0.237667; h = 0.005: t_dep 21.613, r_th 1.008642, M 0.237622
+
+== Arms: resolve minus grid, M and r_th (gating members; the resolve arm at 38 is post hoc)
+  h = 0.01: t = 26: dM +8.9e-07, dr +8.9e-06, t = 30: dM +9.2e-06, dr +1.7e-05, t = 34: dM -8.0e-06, dr -6.0e-06, t = 38: dM +1.2e-04, dr +3.6e-04
+  h = 0.005: t = 26: dM +9.9e-07, dr -1.1e-06, t = 30: dM -1.5e-06, dr -1.5e-06, t = 34: dM -4.6e-06, dr -2.0e-05, t = 38: dM +8.7e-06, dr +2.0e-05
+
+== h-difference of the plateau (0.01 minus 0.005) and of r_th(t_dep), grid arm, all t_dep
+  t_dep    22: dM +6.62e-06, dr_th -1.79e-06, residuals -1.35e-05 / -6.69e-06
+  t_dep    24: dM +1.15e-05, dr_th -4.06e-06, residuals -5.70e-05 / -5.57e-05
+  t_dep    26: dM +4.78e-06, dr_th -1.73e-05, residuals -1.37e-04 / -1.33e-04
+  t_dep    28: dM +3.82e-06, dr_th -2.29e-05, residuals -2.34e-04 / -2.31e-04
+  t_dep    30: dM +8.25e-07, dr_th -2.80e-05, residuals -3.48e-04 / -3.43e-04
+  t_dep    32: dM +3.13e-06, dr_th -3.33e-05, residuals -4.70e-04 / -4.68e-04
+  t_dep    34: dM +1.29e-05, dr_th -6.08e-06, residuals -6.02e-04 / -6.03e-04
+  t_dep    36: dM +6.71e-06, dr_th -6.30e-06, residuals -7.47e-04 / -7.41e-04
+  t_dep    38: dM +1.14e-06, dr_th -3.25e-05, residuals -8.93e-04 / -8.89e-04
+
+== Pair reads to the target, and the first delta' (from #284's final bracket) against the converged one
+  h = 0.01, grid: reads 1 .. 3; first-guess t_dep - target: +0.96, +1.03, +1.04, +1.05, +1.53, -0.00, +1.02, +1.03, +1.04
+  h = 0.01, resolve: reads 4 .. 6; first-guess t_dep - target: +nan, +nan, +nan, +2.21, +nan, +nan, +nan, +nan, +nan
+  h = 0.005, grid: reads 2 .. 3; first-guess t_dep - target: +2.71, +2.73, +2.74, +2.65, +1.69, +2.52, +2.72, +2.73, +2.74
+  h = 0.005, resolve: reads 4 .. 6; first-guess t_dep - target: +nan, +nan, +nan, +2.55, +nan, +nan, +nan, +nan, +nan
+
+== Run time per member (s) and the chain's columns / levels (grid arm)
+  h = 0.01: t = 26: 7 s (1066 columns, 21 levels), t = 30: 9 s (1070 columns, 21 levels), t = 34: 15 s (1077 columns, 21 levels), t = 38: 20 s (1082 columns, 21 levels)
+  h = 0.005: t = 26: 22 s (2133 columns, 21 levels), t = 30: 28 s (2143 columns, 21 levels), t = 34: 47 s (2155 columns, 21 levels), t = 38: 66 s (2168 columns, 21 levels)
+
+== Least-squares line M = a + b r_th over the restart members t_dep = 26 .. 38 (grid arm; post hoc), and the mean dM/dt_dep
+  h = 0.01: slope 0.2330 (the four t_dep), 0.2329 (t_dep = 26 .. 38, seven members); dM/dt_dep 3.346e-04 per unit t, i.e. 6.69e-04 per decade of delta; the line's rms 1.3e-05
+    extending the last local slope (0.2276) to r_th = 1.0344 (#284's pair at t = 40): M = 0.24372 (an extrapolation, not measured); #284's 0.245 is the 0.277 line at r_th = 1.0344: 0.24477
+  h = 0.005: slope 0.2329 (the four t_dep), 0.2329 (t_dep = 26 .. 38, seven members); dM/dt_dep 3.347e-04 per unit t, i.e. 6.69e-04 per decade of delta; the line's rms 1.2e-05
+    extending the last local slope (0.2275) to r_th = 1.0344 (#284's pair at t = 40): M = 0.24372 (an extrapolation, not measured); #284's 0.245 is the 0.277 line at r_th = 1.0344: 0.24476

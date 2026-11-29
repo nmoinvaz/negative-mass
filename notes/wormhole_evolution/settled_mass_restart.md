@@ -33,7 +33,8 @@ and 1.03436 at t = 40 (h = 0.005, grid arm), γ₁ = 0.04713 at t = 30 and 0.046
 The extrapolation r_th(20) + 1.26e-3 (τ − τ₂₀) is met at t = 30 (residual +3.4e-4 against 5e-4) and then fails by the
 change of speed (+1.7e-3 at t = 36, +2.8e-3 at t = 40).
 No limit of the radius is seen. If the settled mass follows r_th as it does at t < 22 (dM/dr_th = 0.277, #267's post
-hoc), the plateau at δ ≈ 1e-21 would be about 0.245 a: a *conjecture*, not tested (no chain was run from the restart).
+hoc), the plateau at δ ≈ 1e-21 would be about 0.245 a. *Measured in #387* (`settled_mass_restart_chain.md`): the chain
+from this restart gives 0.2430 a at t_dep = 38 (δ′ = 9e-21), with dM/dr_th falling to 0.2275, so the 0.245 a is not supported.
 Eight of the 45 checks fail (the reference's own offset, the re-solve's change of the data, and the noise of a base
 realization; below); none of them touches the extrapolation or the speed.
 
@@ -162,8 +163,8 @@ r_th(20) + 1.26e-3 (τ − τ₂₀). `-`: the pair's |odd| is above 3e-4 (r_th,
   removed (grid arm), and its own planted cases to the scheme's truncation error; #267's p*ₕ is offset from the
   restart's threshold by −1.9e-14 (h = 0.01) and +4.6e-14 (0.005), 3 and 8 of its own brackets (post hoc).
 - *Not shown:* any limit of r_th or of the speed (the pair ends at t ≈ 38 to 43; a second restart from t ≈ 34 would
-  carry it to t ≈ 60); that the settled mass follows r_th beyond t = 22 (no chain was run from the restart; the 0.245 a
-  above is a *conjecture*);
+  carry it to t ≈ 60; #388); that the settled mass follows r_th with #267's slope beyond t = 22 (#387: it rises with
+  slope 0.233, not 0.277);
   the mechanism of the rising speed (#272, #273); D = 5, 6; the second order in h of the restart itself (two h only, and
   the h-difference of 5e-6 is the size of the data construction's systematic of 1e-6 to 6e-6); that the planted shift is
   recovered to 1 % at h = 0.005 (it is recovered to the base's noise).
@@ -218,12 +219,12 @@ at $10^{-12}$"): append "; the throat radius of the tuned member, followed by re
 
 ## Recommended tasks
 
-1. *Does the settled mass follow the radius beyond t = 22?* What: #41's chain from the restart data (the pair A_lo − δ″
+1. *Does the settled mass follow the radius beyond t = 22?* (Done in #387, `settled_mass_restart_chain.md`: no, slope 0.233.) What: #41's chain from the restart data (the pair A_lo − δ″
    … , δ″ from 1e-3 of r to the floor) at departure states t_dep = 26, 30, 34, 38, with the member read as in #266. Why:
    the 0.245 a above is a *conjecture* from dM/dr_th = 0.277 at t < 22. Acceptance (can fail): M at each t_dep within
    6e-5 of M(1e-12) + 0.277 (r_th − 1.0086), or the failure reported. Depends on: this note; new chain code from
    characteristic data at a corner.
-2. *A second restart.* What: restart the pair at t₂ = 34 (|odd| ≈ 1e-7) with the same code (`rays_of`, `Restart` take
+2. *A second restart.* (#388.) What: restart the pair at t₂ = 34 (|odd| ≈ 1e-7) with the same code (`rays_of`, `Restart` take
    any corner) and follow the stall to t ≈ 55. Why: the speed is still rising at t = 36 and the pair ends at t ≈ 38 to
    42. Acceptance: r_th(t) of the second restart equals this note's for t ≤ 36 to 1e-5 (grid arm), and the speed at t =
    40 to 55 is reported with the end of its pair. Depends on: this note.
