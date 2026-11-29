@@ -1,0 +1,40 @@
+conical_closure_ind_k13_rank.py: sympy 1.14.0, mutation None, points 21
+[PASS] planted_rank: planted matrices of known rank through rank_at and sym_det: P1 6x6 det = 2(F-C)(2F+C-1): True; rank at its zero set [5, 5, 5]; rank = #nonzero diagonal at 20 of 20 points; P2 6x6 with a zero last diagonal entry: det identically 0: True; rank [5] at 20 points; P3 5x6 minor F(C-2F)(F+C+1): True; zero last column True; rank = #nonzero diagonal at 20 of 20; P3d the same with a zero diagonal entry: minor 0: True; rank = #nonzero diagonal at 20 of 20 (4 at generic points)
+  (2 s)
+[PASS] matrices_A: route A, symbolic: n = 2: first orders [8] (n + 6), C absent True, lower triangular (T-degree <= j) True, diagonal nonzero True: True; n = 4: first orders [12, 10] (n + 6 except a_{4,0}), C absent True, lower triangular (T-degree <= j) True, diagonal zero, sub-diagonal nonzero True: True; n = 6: first orders [12, 12, 12] (n + 6), C absent True, lower triangular (T-degree <= j) True, diagonal nonzero True: True; n = 8: first orders [14, 14, 14, 14] (n + 6), C absent True, lower triangular (T-degree <= j) True, diagonal nonzero True: True; n = 10: first orders [16, 16, 16, 16, 16] (n + 6), C absent True, lower triangular (T-degree <= j) True, diagonal nonzero True: True; n = 12: first orders [18, 18, 18, 18, 18, 18] (n + 6), C absent True, lower triangular (T-degree <= j) True, diagonal nonzero True: True
+  (26 s)
+[PASS] known_ranks: route B (the pipeline run at the point, exact), rank of M_n at the 21 points (index 0 is #433's point): n = 2: ranks [0, 1] of 1 rows, expected 1, and 0 where det M_2 = 0; n = 4: ranks [1] of 2 rows, expected 1; n = 6: ranks [3] of 3 rows, expected 3; n = 8: ranks [4] of 4 rows, expected 4; n = 2 has rank 0 at F in ['1/2']
+  (73 s)
+[PASS] rank20: route B, rank of M_n at 20 random points (seed 483) and #433's point: n = 10: ranks [5] at 21 points (predicted 5, rows 5); n = 12: ranks [6] at 21 points (predicted 6, rows 6); points (F, C): (3/2, -5/7) [433]; (9/2, -20); (-3, -6/11); (-4/5, 6/5); (-17/3, -2/5); (-15/7, 6); (-4/11, -16/3); (-20/11, 9/4); (4/5, -9); (-16/9, -3); (-4/3, -14/11); (14/5, -8); (-5/11, 4/9); (14/9, -2); (4/9, 3/7); (7/6, 1/2); (-5/3, -13/4); (1/2, 2/11); (11/8, 5/2); (-2, 15/8); (-8, 2)
+  (79 s)
+[PASS] routes_AB: route A evaluated at the point equals route B (series specialized before the arithmetic, so a number in the place of C) entry by entry, n = 2..12, 126 matrices at 21 points: differing []
+  (0 s)
+[PASS] sym_det: determinant of the J_n x J_n matrix (columns T^0..T^{J_n - 1}) over Q(F, C), route A: n = 2: det M_n = 8*(2*F - 1)**3; not identically zero True, equals the product of the diagonal True; real roots in F of the numerator: [1/2]: True; n = 4: det = 0, rank over Q(F, C) = 1 (predicted 0 and 1): True; n = 6: det M_n = -7077888*F**9; not identically zero True, equals the product of the diagonal True; real roots in F of the numerator: [0]: True; n = 8: det M_n = 68719476736*F**12; not identically zero True, equals the product of the diagonal True; real roots in F of the numerator: [0]: True; n = 10: det M_n = -815372697600000*F**15; not identically zero True, equals the product of the diagonal True; real roots in F of the numerator: [0]: True; n = 12: det M_n = 13132496513412366336*F**18; not identically zero True, equals the product of the diagonal True; real roots in F of the numerator: [0]: True
+  (0 s)
+[PASS] route_C: lambda_0(n, F) by explicit differentiation in (x, rho), order nu^6 found (predicted 6): lambda_0 = -16*F**3*n*(n - 4); formula rows differ from route A at [] (n = 4..12, all j, all six columns); n = 2: the exact cubic D(a) = -8*a**3*(2*F + a) gives D(-2F + 1) - D(-2F) = 8*(2*F - 1)**3, route A's entry equal to it: True, while the derivative lambda_0(2, F) = 64*F**3; lambda_0(4, F) = 0 (predicted 0); det of the formula's M_n equals lambda_0^(n/2) for n = 6, 8, 10, 12: True; real roots in F of lambda_0(10, F), lambda_0(12, F): {10: [0], 12: [0]}; lambda_0(n, F) at odd n = 9, 11, 13 nonzero as polynomials: [True, True, True]
+  (1 s)
+[PASS] rank_dup_fires: #433's conical_closure_ind_k13.py --only=resid13: exit 0, failed []: True; with --mutate=rank-dup: exit 1, failed ['resid13'] (must be exactly ['resid13']): True
+  (41 s)
+[PASS] deps: no diff against HEAD: {'conical_closure_ind_k13.py': True, 'conical_closure_ind.py': True, 'conical_actual_ind.py': True, 'conical_limit.py': True}
+  (0 s)
+
+checks: 9 passed, 0 failed []. 220 s
+FAILED: 
+
+== Controls: each mutation must make exactly its declared checks fail ==
+[FIRED] --mutate=plant-wrong (planted_rank expects the P1 determinant 2(F-C)(2F+C+1)): exit 1, failed ['planted_rank'], declared ['planted_rank'] (179 s)
+[FIRED] --mutate=det-bug (sym_det with the entry (0,0) set to 0): exit 1, failed ['planted_rank', 'sym_det', 'route_C'], declared ['planted_rank', 'sym_det', 'route_C'] (180 s)
+[FIRED] --mutate=dup-row (the n = 12 rows 1 and 0 made equal in route A's and route B's rank/determinant readers): exit 1, failed ['rank20', 'sym_det'], declared ['rank20', 'sym_det'] (177 s)
+[FIRED] --mutate=dup-row-pt (the n = 12 row 1 made equal to row 0 in route B's rank reader only): exit 1, failed ['rank20'], declared ['rank20'] (179 s)
+[FIRED] --mutate=dup-row-sym (the n = 12 row 1 made equal to row 0 in route A's determinant reader only): exit 1, failed ['sym_det'], declared ['sym_det'] (179 s)
+[FIRED] --mutate=ma-order (matrices_A expects the first order n + 7): exit 1, failed ['matrices_A'], declared ['matrices_A'] (179 s)
+[FIRED] --mutate=n2-zero (the n = 2 row zeroed in route B's rank reader): exit 1, failed ['known_ranks'], declared ['known_ranks'] (179 s)
+[FIRED] --mutate=n2-lin (route_C expects the n = 2 entry to be the derivative lambda_0(2, F)): exit 1, failed ['route_C'], declared ['route_C'] (181 s)
+[FIRED] --mutate=n4-fill (the n = 4 row of a_{4,0} replaced by (0, 1, 0, ...) in route B's rank reader): exit 1, failed ['known_ranks'], declared ['known_ranks'] (178 s)
+[FIRED] --mutate=pt-shift (routes_AB compares route A at the point with route B at F + 1/1000): exit 1, failed ['routes_AB'], declared ['routes_AB'] (339 s)
+[FIRED] --mutate=c-jets (route C with the sign of u_rho,rho flipped): exit 1, failed ['route_C'], declared ['route_C'] (179 s)
+[FIRED] --mutate=ser-a2 (#347's own: a_{2,0} = -F in the series input): exit 1, failed ['matrices_A', 'known_ranks', 'sym_det', 'route_C'], declared ['matrices_A', 'known_ranks', 'sym_det', 'route_C'] (186 s)
+[FIRED] --mutate=jets-urr (#347's own: u_rho,rho = (2 eta F' - eta^2 F'')/rho^2 in the chain rule): exit 1, failed ['matrices_A', 'known_ranks', 'sym_det', 'route_C'], declared ['matrices_A', 'known_ranks', 'sym_det', 'route_C'] (187 s)
+[FIRED] --mutate=dup-expect (rank_dup_fires expects #433's --mutate=rank-dup to pass): exit 1, failed ['rank_dup_fires'], declared ['rank_dup_fires'] (219 s)
+[FIRED] --mutate=deps-ref (deps compares against the commit before conical_closure_ind_k13.py was added): exit 1, failed ['deps'], declared ['deps'] (179 s)
+controls: 15 of 15 fired as declared
