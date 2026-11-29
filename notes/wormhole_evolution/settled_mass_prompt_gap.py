@@ -30,6 +30,7 @@ jd = pl.jd
 
 # declared constants (raw README)
 DEC = dict(es_min=2.0,            # a point enters the series at distance >= es_min bracket widths from the edge
+           d_floor=1e-13,         # and at distance >= d_floor (#394: below 1e-13 the stretch-start law fails and ET and RC labels interleave; those points are read, reported apart)
            dmax=1e-2,             # and at distance <= dmax in A
            min_cols=5,            # and with at least this many columns on its last stretch
            frac=0.05,             # LIMIT: (max - min) / mean of M over the last three decades <= frac
@@ -175,7 +176,7 @@ def dist_of(A, edge, ps):
 
 
 def included(row, edge, ps, width, dec=DEC):
-    """Does a read row enter the series: label RC or LTd, the last trapped stretch ends at dead cells, distance in [es_min widths, dmax], >= min_cols columns."""
+    """Does a read row enter the series: label RC or LTd, the last trapped stretch ends at dead cells, distance in [max(es_min widths, d_floor), dmax], >= min_cols columns."""
     d = dist_of(row["A"], edge, ps)
     why = None
     if row["label"] not in ("RC", "LTd"):
@@ -184,6 +185,8 @@ def included(row, edge, ps, width, dec=DEC):
         why = "end"
     elif not mut("es_off") and d < dec["es_min"] * width:
         why = "near"
+    elif not mut("floor_off") and d < dec["d_floor"]:
+        why = "floor"
     elif d > dec["dmax"]:
         why = "far"
     elif row.get("ncol", 0) < dec["min_cols"]:
@@ -291,7 +294,7 @@ def read_point(raw, B, h, X, A, src, tag, stored_label=None, stored_st=None, edg
             row.update(quantities(P))
             pd = os.path.join(raw, "prof", series_name(B, h, X))
             os.makedirs(pd, exist_ok=True)
-            np.savez_compressed(os.path.join(pd, f"{src}_{tag}.npz"), i=P["i"], x=P["x"], r=P["r"], rm=P["rm"], mult=P["mult"])
+            np.savez_compressed(os.path.join(pd, f"{src}_{tag}{'_' + MUT if MUT else ''}.npz"), i=P["i"], x=P["x"], r=P["r"], rm=P["rm"], mult=P["mult"])
     os.makedirs(os.path.dirname(series_path(raw, B, h, X)), exist_ok=True)
     with open(series_path(raw, B, h, X), "a") as f:
         f.write(json.dumps(jd(row)) + "\n")
@@ -305,7 +308,7 @@ def ps_of(B, h):
     return F.pstar_any(B, h)[0]
 
 
-def read_cmd(raw, B, h, X, limit=None, stop_wall=None, fill=False, As=None, edge_json=None):
+def read_cmd(raw, B, h, X, limit=None, stop_wall=None, fill=False, As=None, edge_json=None, order="incl_first"):
     """Read the stored points below the edge that enter the series (ascending distance, the deepest and slowest first); a point already read is not run again.
     `edge_json` (development only): an edge file {edge, width} of a grid with no stored points."""
     if edge_json:
@@ -338,7 +341,7 @@ def read_cmd(raw, B, h, X, limit=None, stop_wall=None, fill=False, As=None, edge
                         break
                     dd = d_lo * 10 ** (q + fr)
                     A = edge - dd
-                    if A in tried or dd < DEC["es_min"] * width:
+                    if A in tried or dd < max(DEC["es_min"] * width, DEC["d_floor"]):
                         continue
                     todo.append((dd, "fill", f"fill_{q}_{int(fr * 100):02d}", A, None, None, "fill"))
                     tried.add(A)
@@ -353,7 +356,7 @@ def read_cmd(raw, B, h, X, limit=None, stop_wall=None, fill=False, As=None, edge
                 continue
             todo.append((d, src, r["tag"], r["A"], r["label"], r.get("stretches"), "stored"))
     todo = [t for t in todo if (t[1], t[2]) not in done]
-    todo.sort(key=lambda t: t[0])
+    todo.sort(key=lambda t: t[0] if order == "asc" else (t[0] < DEC["d_floor"], t[0]))     # incl_first: the points of the verdict first, then those below the floor
     print(f"series {series_name(B, h, X)}: edge {edge!r} (width {width:.2e}, {esrc}), p*_h {ps!r}, {len(todo)} points to read (limit {limit})", flush=True)
     t0 = time.time()
     n = 0
@@ -465,15 +468,21 @@ def planted_checks(out, h):
     # PA: the rows through `assemble` (distance, the inclusion rule): a law in the true distance, junk where the rule excludes
     edge, ps, width = 0.05, 0.0505, 1e-12
     rows = []
-    for k, dd in enumerate(np.logspace(-11, -2.3, 28)):
+    for k, dd in enumerate(np.logspace(-11.5, -2.3, 28)):
         rows.append(dict(tag=f"p{k}", A=edge - dd, label="RC" if dd < 1e-6 else "LTd", end="dead", ncol=50, M_max=2.0 * dd ** 0.1))
-    rows += [dict(tag="n0", A=edge - 0.5 * width, label="RC", end="dead", ncol=50, M_max=99.0), dict(tag="n1", A=edge - 1e-9, label="RC", end="top", ncol=50, M_max=99.0),
+    rows += [dict(tag="n0", A=edge - 1.5 * width, label="RC", end="dead", ncol=50, M_max=99.0), dict(tag="n1", A=edge - 1e-9, label="RC", end="top", ncol=50, M_max=99.0),
              dict(tag="n2", A=edge - 1e-9 * 1.1, label="ET", end="dead", ncol=50, M_max=99.0), dict(tag="n3", A=edge - 0.5, label="LTd", end="dead", ncol=50, M_max=99.0),
              dict(tag="n4", A=edge - 1e-9 * 1.2, label="RC", end="dead", ncol=2, M_max=99.0)]
     da, ma, tg = assemble(rows, edge, ps, width)
     ta = series_test(da, ma)
     chk("PA1", "rows through `assemble` (law M = 2 d^0.1 in the true distance, five junk rows the rule excludes: inside 2 widths, end top, label ET, beyond dmax, 2 columns): 28 rows kept, POWER, "
         "exponent 0.1 within 1e-6", len(da) == 28 and ta["outcome"] == "power" and abs(ta["gam6"] - 0.1) < 1e-6, f"kept {len(da)}, {ta['outcome']}, gam {ta.get('gam6')}")
+    rows2 = [dict(tag=f"q{k}", A=edge - dd, label="RC", end="dead", ncol=50, M_max=2.0 * dd ** 0.1) for k, dd in enumerate(np.logspace(-12.5, -2.3, 30))]
+    rows2 += [dict(tag="f0", A=edge - 1e-14, label="RC", end="dead", ncol=50, M_max=99.0), dict(tag="f1", A=edge - 3e-16, label="RC", end="dead", ncol=50, M_max=99.0)]
+    d2, m2, _ = assemble(rows2, edge, ps, 1e-16)
+    t2a = series_test(d2, m2)
+    chk("PA2", "rows through `assemble` with a bracket width of 1e-16 (law M = 2 d^0.1 from 3e-13, two rows at 1e-14 and 3e-16 below d_floor = 1e-13): 30 rows kept (the floor, not the bracket, "
+        "cuts), POWER, exponent 0.1 within 1e-6", len(d2) == 30 and t2a["outcome"] == "power" and abs(t2a["gam6"] - 0.1) < 1e-6, f"kept {len(d2)}, {t2a['outcome']}, gam {t2a.get('gam6')}")
     ok_all = all(ok for _, ok in res)
     if out:
         os.makedirs(out, exist_ok=True)
@@ -490,8 +499,31 @@ GRIDS = [(0.175, 0.01, 30.0), (0.175, 0.005, 30.0), (0.2, 0.01, 30.0), (0.2, 0.0
 KEYS = ("M_max", "M_start", "M_end")
 
 
+def mutated_rows(raw, B, h, X):
+    """The stored rows of the series (not read under a mutation), with the analysis mutations applied (development: `synth`)."""
+    rows = [dict(r) for r in load_series(raw, B, h, X) if r.get("mutation") is None]
+    if not rows:
+        return rows
+    edge, width, esrc = edge_of(B, h, X)
+    for r in rows:
+        dd = edge - r["A"]
+        if mut("h_shift") and h == 0.005 and "M_max" in r:
+            r["M_max"] *= 1.2
+        if mut("x60_shift") and X == 60.0 and "M_start" in r:
+            r["M_start"] *= 1 + 1e-6
+        if mut("x60_flip") and X == 60.0 and "M_max" in r:
+            r["M_max"] *= 1.0 + 0.5 * math.log10(max(dd, 1e-16) / 1e-13) / 10.0
+    if mut("lab_flip") and rows and rows[0].get("same_label") is not None:
+        rows[0]["same_label"] = False
+    if mut("drop_dec"):
+        inc = sorted(edge - r["A"] for r in rows if included(r, edge, None, width)[0])
+        if inc:
+            rows = [r for r in rows if not (2.0 <= math.log10(max(edge - r["A"], 1e-300) / inc[0]) < 3.0)]
+    return rows
+
+
 def analyze_grid(raw, B, h, X):
-    rows = [r for r in load_series(raw, B, h, X) if r.get("mutation") is None]
+    rows = mutated_rows(raw, B, h, X)
     if not rows:
         return None
     edge, width, esrc = edge_of(B, h, X)
@@ -585,8 +617,8 @@ def analyze_cmd(raw, planted=True, outdir=None):
     for B in (0.175, 0.2):
         a, b_ = G.get(series_name(B, 0.01, 30.0)), G.get(series_name(B, 0.01, 60.0))
         if a and b_:
-            ra = {r["A"]: r for r in load_series(raw, B, 0.01, 30.0) if r.get("mutation") is None and "M_start" in r}
-            rb = {r["A"]: r for r in load_series(raw, B, 0.01, 60.0) if r.get("mutation") is None and "M_start" in r}
+            ra = {r["A"]: r for r in mutated_rows(raw, B, 0.01, 30.0) if "M_start" in r}
+            rb = {r["A"]: r for r in mutated_rows(raw, B, 0.01, 60.0) if "M_start" in r}
             com = [A for A in ra if A in rb and ra[A]["x_end"] < 29.0]
             n_eq = sum(1 for A in com if abs(ra[A]["M_start"] - rb[A]["M_start"]) <= 1e-12 * ra[A]["M_start"] and ra[A]["x_start"] == rb[A]["x_start"])
             if com:
@@ -602,6 +634,41 @@ def analyze_cmd(raw, planted=True, outdir=None):
         os.makedirs(outdir, exist_ok=True)
         json.dump(jd(res), open(os.path.join(outdir, f"analysis_{MUT or 'real'}.json"), "w"), indent=1)
     return 0 if res["ok"] else 1
+
+
+def synth_root(root):
+    """Development only: a synthetic raw root (edge brackets and series rows for the eight grids) with a planted plateau M_max = 0.45 (noise 2e-3), M_start = 0.6, the X = 60 rows equal
+    to the X = 30 rows at h = 0.01, and an analysis that must give LIMIT with M_gap 0.45 on every grid."""
+    rng = np.random.default_rng(4396)
+    jw = lambda p, o: (os.makedirs(os.path.dirname(p), exist_ok=True), json.dump(o, open(p, "w")))     # noqa: E731
+    edges = {}
+    for B in (0.175, 0.2, 0.155):
+        for h in HS:
+            for X in (30.0, 60.0):
+                if X == 60.0 and (h != 0.01 or B == 0.155):
+                    continue
+                e = {0.175: 0.0501, 0.2: 0.0676, 0.155: 0.0382}[B] * (1.0 if h == 0.01 else 0.9998)
+                w = 5.6e-17 if (h == 0.01 and B != 0.155) else 8e-11
+                edges[(B, h, X)] = (e, w)
+                if B == 0.155:
+                    jw(os.path.join(root, "I395-mac", "edge", f"B{B:g}_h{h:g}.json"), dict(edge=e, width=w, ps=e + 4e-11))
+                elif h == 0.01:
+                    jw(os.path.join(root, "I394-mac", "bisect", f"X{X:g}_B{B:g}_h{h:g}_fine.json"), dict(lo=e + w / 2, hi=e - w / 2))
+                else:
+                    jw(os.path.join(root, "I382-mac", "bisect", f"B{B:g}_h{h:g}_dn_et.json"), dict(lo=e + w / 2, hi=e - w / 2))
+    pl.RAWROOT = root
+    for (B, h, X), (e, w) in edges.items():
+        d_lo = 1e-13 if (h == 0.01 and B != 0.155) else (1.2e-10 if B != 0.155 else 2.7e-10)
+        ds = np.concatenate([np.logspace(np.log10(d_lo), -2.1, 8 * int(round(-2.1 - np.log10(d_lo)))), [4e-17]]) if h == 0.01 and B != 0.155 else np.logspace(np.log10(d_lo), -2.1, 40)
+        rs = np.random.default_rng(int(B * 1000) + int(h * 1e4))
+        for k, dd in enumerate(ds):
+            noise = float(np.exp(2e-3 * rs.standard_normal()))
+            row = dict(series=series_name(B, h, X), kind="stored", src="synth", tag=f"s{k:03d}", B=B, h=h, X=X, A=e - dd, edge=e, ps=e + 4e-11, width=w, mutation=None,
+                       label="RC" if dd < 1e-5 else "LTd", end="dead", stretches=[[3.6, 6.0], [10.0, 20.0]], M_start=0.6, M_max=0.45 * noise if dd >= 1e-13 else 0.9, M_end=0.3, r_max=0.9 * noise,
+                       x_start=10.0, x_end=20.0, x_max=10.0, ncol=100, nmulti=0, same_label=True, same_stretches=True, bit_equal=True, secs=1.0, maxrss_MB=100)
+            os.makedirs(os.path.join(root, "series"), exist_ok=True)
+            with open(series_path(root, B, h, X), "a") as f:
+                f.write(json.dumps(row) + "\n")
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -620,8 +687,13 @@ def main():
     elif cmd == "read":
         As = [float(v) for v in o["As"].split(",")] if "As" in o else None
         read_cmd(o["raw"], float(o["B"]), float(o["h"]), float(o.get("X", 30.0)), int(o["limit"]) if "limit" in o else None,
-                 float(o["stop_wall"]) if "stop_wall" in o else None, "fill" in o, As, o.get("edge_json"))
+                 float(o["stop_wall"]) if "stop_wall" in o else None, "fill" in o, As, o.get("edge_json"), o.get("order", "incl_first"))
     elif cmd == "analyze":
+        if "synth" in o:                                  # development: the synthetic root is built once, later calls read it
+            if os.path.exists(os.path.join(o["raw"], "series")):
+                pl.RAWROOT = o["raw"]
+            else:
+                synth_root(o["raw"])
         sys.exit(analyze_cmd(o["raw"], "noplanted" not in o, o.get("out")))
     else:
         raise SystemExit(__doc__)
