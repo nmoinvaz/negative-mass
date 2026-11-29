@@ -86,12 +86,14 @@ from development runs before the runs of record (raw README A1). Step F has thre
 Made last. `omega7_g9_stepF.py` parses Ω₇ and f₈ from the run log and from #315's `omega7.md` (a04a7a3) and subtracts monomial
 by monomial: **Ω₇ 37 of 37 coefficients equal, f₈ 13 of 13, difference 0**, and the coefficient of ζ(5, 3) is −413696 =
 −2¹²·101 as in #315. `omega7_g9_stepF_num.py` evaluates the reduction's Ω₇ at 200 and 570 digits against #315's printed
-value (576 decimals, `order9_output.txt`): 215.7 digits (200-digit evaluation) and 585.2 digits (570), the latter limited by
-the printed decimals. #315's own agreement with its grids is 593 digits.
+value (576 decimals, `order9_output.txt`): 215.7 digits (200-digit evaluation, bar 195) and 585.2 digits (570, bar 565), the latter
+limited by the printed decimals. The numeric comparison also fixes the convention of ζ(5, 3): evaluated as ζ(3, 5) it agrees to
+2.6 digits. #315's own agreement with its grids is 593 digits.
 
-Three mutations of the comparison fire: #315's ζ(5, 3) coefficient raised by 1 (both formulas differ in one monomial), a term of
-#315's Ω₇ display dropped (one monomial differs), the reduction's coefficient lowered by 1 (one differs). The comparison prints
-the monomial and both coefficients.
+Three mutations of the symbolic comparison (`--mutate=md_coeff|md_drop|log_coeff`) each fire, exit 1 with the differing monomial and both
+coefficients printed: #315's ζ(5, 3) coefficient raised by 1 (both displays differ, 2 monomials), a term of #315's Ω₇ display
+dropped (1 monomial), the reduction's coefficient lowered by 1 (1 monomial). The base run exits 0 (`stepF_06_*`). The numeric script has `--mutate=shift|z53conv`, both exit 1 (147.4 and 2.6 digits;
+`stepF_07_*`).
 
 What the two share: the order equations E0 and the lower-order Ω_j as inputs (#315's use of them was not traced here). What they do not share:
 #315 reaches Ω₇ by PSLQ on grid values at 560 digits; this reduction substitutes derived masters in a by-hand chain and uses
