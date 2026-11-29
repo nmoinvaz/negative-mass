@@ -162,6 +162,50 @@ def main():
                 if c2 is not None:
                     say(f"C4 (layouts {layouts[D][0]} and {layouts[D][1]}, B0 l = {l}, D = {D})", c2[1] and c2[0] == c1[0],
                         f"{c1[0]} and {c2[0]}")
+    # ---- wide boxes (aLL = -2.5), the candidate box (C7), U0 and full
+    def rec(tag, prefix=False):
+        """the record of a tag, or with prefix the planted record whose key starts tag + "_plant" """
+        if prefix:
+            return next((recs[k] for k in recs if k.startswith(tag + "_plant")), None)
+        return recs.get(tag)
+
+    def cnum(r, box):
+        b = r["boxes"][box]
+        return b["winding_g_int"], b["resolved"], b["winding_g"], r["evaluations"]
+
+    for D in (4, 5, 6, 10):
+        for l in (1, 2):
+            got = []
+            for lay in layouts[D]:
+                r = rec(f"cnt_D{D}_{lay}_wide_l{l}")
+                if r is not None:
+                    got.append((lay, cnum(r, "B0")))
+            if got:
+                same = len(got) == 2 and got[0][1][0] == got[1][1][0] and all(g[1][1] for g in got)
+                say(f"count (B0 with aLL = -2.5, l = {l}, D = {D}; layouts " + " and ".join(g[0] for g in got) + ")",
+                    same if len(got) == 2 else None,
+                    " and ".join(f"{g[1][0]} (winding {g[1][2]:+.4f}, {g[1][3]} det.)" for g in got) + ("" if len(got) == 2 else " (one layout)"))
+    for l in (1,):
+        got = [(lay, cnum(rec(f"cnt_D4_{lay}_cand_l{l}"), "B0")) for lay in ("M64", "M48") if rec(f"cnt_D4_{lay}_cand_l{l}")]
+        if got:
+            say("C7 (candidate near 0.16 + 0.81 i, D = 4, l = 1: B0 type box (-0.4451, 0.30) x (-omega/2, omega/2); " + " and ".join(g[0] for g in got) + ")",
+                len(got) == 2 and all(g[1][1] for g in got) and got[0][1][0] == got[1][1][0],
+                " and ".join(f"count {g[1][0]} (winding {g[1][2]:+.4f})" for g in got) + (": absent" if all(g[1][0] == 0 for g in got) else ": PRESENT"))
+    for box, tag in (("U0", "U0"), ("full", "full")):
+        for l in (0, 1, 2):
+            base = f"cnt_D4_M64_{tag}_l{l}"
+            r = rec(base)
+            if r is None or box not in r["boxes"]:
+                continue
+            c = cnum(r, box)
+            truth = {("U0", 0): 1, ("full", 0): 0}.get((box, l))
+            ok = c[1] and (truth is None or c[0] == truth)
+            say(f"{'C2' if l == 0 else 'count'} ({box}, l = {l}, D = 4, M64)", ok if truth is not None else (True if c[1] else False),
+                f"{c[0]} (winding {c[2]:+.4f}), {'resolved' if c[1] else 'UNRESOLVED'}, {c[3]} determinants" + (f"; expected {truth}" if truth is not None else ""))
+            rp = rec(base, prefix=True)
+            if rp is not None and box in rp["boxes"]:
+                cp = cnum(rp, box)
+                say(f"C3 (planted in {box}, l = {l}, D = 4)", cp[1] and cp[0] - c[0] == 2, f"{c[0]} -> {cp[0]} (winding {cp[2]:+.4f}), {'resolved' if cp[1] else 'UNRESOLVED'}")
     # ---- floor
     for name in sorted(glob.glob(os.path.join(RAW, "logs", "floor_*.log"))):
         n = os.path.basename(name)[:-4]
