@@ -87,6 +87,9 @@ evaluated on
 | ν⁸, T¹ | −16F²(F² + 7)(56C − 15F³ − 149F) | 16(F² + 7)(16C + 3F³ − 23F) |
 | ν⁸, T² | −448F³(F² + 7)² | 128F(F² + 7)² |
 
+The table to K = 13 (typed series through n = 12; ρ³O₊ known through ν¹³, ρ³O₋ through ν¹⁵), typed from #159's solver output,
+is in [`conical_closure_ind_k13_table.txt`](conical_closure_ind_k13_table.txt) (#433; *checked symbolically*: det R₃ = 0 through ν¹⁹).
+
 These are #172's coefficients; `compare172` checks equality as polynomials in F, C, T with the table typed from #172
 §3. The labels: k₊ is the covector with k_x/k_ρ ~ η (the larger x component), k₋ the one with k_x/k_ρ ~ ν. The
 product, `obstruction`:

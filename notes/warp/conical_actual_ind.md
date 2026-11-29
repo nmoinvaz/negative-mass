@@ -82,7 +82,9 @@ see.
 ## 5. Discrepancies
 
 - **K = 8 acceptance fails** (section 2). The issue's wording "the series order is K = 8" is met by the start, not by
-  the O series.
+  the O series. Resolved by #433 ([`conical_closure_ind_k13.md`](conical_closure_ind_k13.md)): with #347's typed O table extended to
+  K = 13 (ρ³O₊ known through ν¹³, ρ³O₋ through ν¹⁵), this check, unmodified, passes at 6.06e-11 (*numerical evidence*), and the 16 cells
+  of section 2 are reproduced to three digits from the two typed series.
 - **#172's printed O₋ relative-difference column.** Its O₊ column equals mine at its two digits in 16 of 16 rows; its O₋
   column is 2 to 3 orders larger than mine in 16 of 16 rows (for example 3.6e-15 against 4.1e-18 at (1, 0), η = 200;
   1.8e-12 against 6.8e-15 at η = 100). No printed O or series digit differs, because those carry 10 digits. #172's
