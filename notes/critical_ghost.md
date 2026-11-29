@@ -401,6 +401,13 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     subtraction (−1.0e-5), where the refit's own error on the fifteen is 3.7e-4.
   - The coordinator's check: over the fifteen the miss is flat in ε, but without e12 (#318's pair with a first-order mode) it falls
     with ε, from 1.8e-4 to 7.4e-5 at X2. Either way the definition of departure does not remove #305's miss.
+- *Update from #344* (`wormhole_evolution/settled_mass_eps_below.md`; *numerical evidence*):
+  - Refitting the frozen form at ε = 3e-4 and 1e-4, with and without e12, N1–N3 stay within the bar (≤ 1.7e-5); Y1–Y3 leave it
+    (2.7e-4 at 3e-4, 2.0e-3 at 1e-4) and the largest X miss rises from 2.1e-4 (1e-3) to 4.1e-4, X3 at +3.4e-4 to +4.1e-4.
+  - In the stored rows the late-pulse routes (X, Y) are still settling at the earlier departures (Y2: γ₁ = 0.031, 0.035, 0.042,
+    0.048 at t = 9.5 to 12.5), and the speed of X3 at the departure triples.
+  - So lowering ε does not remove #305's miss; the relation holds for N and Y only from ε ≈ 1e-3 to 7.5e-3. B0's reading is
+    −1.41 ε², −3.24 ε² only from 1e-3 up; below, the runs' h² offset dominates it.
 - *Update from #343* (`wormhole_evolution/settled_mass_refit24.md`; *numerical evidence*):
   - The form was refitted at ε = 1e-3 over all 24 members, over the 21 that are not X1–X3, and with each of the seven routes
     left out, under four readings, each with and without e12.

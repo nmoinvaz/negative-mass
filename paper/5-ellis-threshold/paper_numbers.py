@@ -35,6 +35,7 @@ LD = os.path.join(HERE, "..", "..", "notes", "wormhole_largeD")
 MUTATIONS = {
     "k_D4": ("expansion", "1/H linear in tau: k = 2.0000, tau_s = 17.8902", "1/H linear in tau: k = 2.0001, tau_s = 17.8902"),
     "settled_G": ("settled_g", "delta = 1e-8: 0.235548", "delta = 1e-8: 0.235648"),
+    "eb_Y3": ("epsbelow", "+6.29e-05  +2.03e-04  +2.73e-04", "+6.29e-05  +2.03e-04  +3.73e-04"),
     "d56_M11": ("delta56", "11  2   15.833  1.269752", "11  2   15.833  1.369752"),
     "chain_M38": ("rchain", "1.530e-03  0.243018", "1.530e-03  0.244018"),
     "member_M12": ("member", "      12  0.237622   0.047732", "      12  0.237722   0.047732"),
@@ -91,6 +92,7 @@ SRC = {
     "rchain": read(EV, "settled_mass_restart_chain_output.txt"),
     "rchain_t": read(EV, "settled_mass_restart_chain_tables_output.txt"),
     "delta56": read(EV, "settled_mass_delta_d56_output.txt"),
+    "epsbelow": read(EV, "settled_mass_eps_below_output.txt"),
     "spectrum": read(EV, "ellis_spectrum_output.txt"),
     "route": read(EV, "settled_mass_route_output.txt"),
     "d56": read(EV, "settled_mass_d56_output.txt"),
@@ -679,6 +681,17 @@ mr = [float(x) for x in re.findall(r"^\s+0\.005\s+grid\s+\d+\s+([0-9.]+)\s+[0-9.
 check(m38 is not None and dec387 is not None and len(mr) == 9, f"#387's M(38), dM per decade and nine M / r_th rows ({len(mr)})")
 printed(f"settles at\n${float(m38[1]):.4f}a$, still rising by ${sci(float(dec387[1]), 1)}$ per decade of $\\delta$", "#387's M at t_dep = 38 and its rise per decade")
 printed(f"stays between ${min(mr):.4f}$ and\n${max(mr):.4f}$ (\\#387)", "#387's M / r_th range, t_dep = 22 .. 38")
+
+# #344: the refit below eps = 1e-3 (REF over the fifteen; N, X, Y residuals at 3e-4 and 1e-4)
+ebr = {}
+for e_ in ("0.0003", "0.0001"):
+    m_ = re.search(rf"^\s+{e_}\s+15\s+REF\s+(?:\S+\s+){{5}}\|" + r"\s+\|".join([r"\s+(\S+)\s+(\S+)\s+(\S+)"] * 3), SRC["epsbelow"], re.M)
+    ebr[e_] = [float(x) for x in m_.groups()] if m_ else None
+check(all(ebr.values()), "#344's REF rows over the fifteen at 3e-4 and 1e-4")
+check(all(max(abs(x) for x in v[0:3]) <= 6e-5 for v in ebr.values()), "#344: N within the bar at both eps")
+printed(f"by up to ${sci(max(ebr['0.0003'][6:9]), 1)}$ and ${sci(max(ebr['0.0001'][6:9]), 1)}$", "#344: Y's largest miss at 3e-4 and 1e-4")
+check(f"{max(ebr['0.0003'][3:6]):.1e}" == f"{max(ebr['0.0001'][3:6]):.1e}", "#344: X's largest miss is the same at both eps to two digits")
+printed(f"grows\nto ${sci(max(ebr['0.0003'][3:6]), 1)}$", "#344: X's largest miss")
 
 # #298: G's settled mass against the stall member at D = 5, 6 (finest h, k = 2; delta = 1e-6 and 1e-11)
 d56r = {}
