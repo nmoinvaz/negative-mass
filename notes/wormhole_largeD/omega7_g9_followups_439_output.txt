@@ -1,0 +1,50 @@
+closed forms: Jmx = -49*pi_**5/1440; Jn2 = -c0 + pi_**4/240; Jn3 = -c3 - pi_**2*z3/16 + 105*z5/128; control: None
+PASS    PL1: planted: items [('A', ('13/2', '13/4')), ('B', ('-21/4', '7/4')), ('C', ('15/4', '0'))], masters [('m1', ('-7/4', '7/2')), ('m2', ('27/4', '3/2'))]; hand-computed per item and per master; sums (a, q, b, q) = (5, 5, 5, 5), 5 expected in each
+FAIL    T0: table of 270 entries: zeta(5,3) in 98 entries, by weight {8: 98}; weight-8 entries 124; first power; rational coefficients as declared: 0 of 98 (#378: 98 of 124, none below weight 8)
+PASS    T0b: the coefficient of zeta(5,3) of each of the 98 carriers is alpha pi with alpha rational and nonzero (q-part 0): 98 of 98; alpha from -81/10 to 81/5
+  I_final 76 monomials; 102 pivots; 38 monomials remain (142 s)
+  INFO control targets chosen from the unmutated pass: monomial lt^4*C^2 (|a| = 9732096/5), master lt^4*C^2 (|b| = 9732096/5)
+PASS    T5: masters used by the translation (even) 45, of them with zeta(5,3) in the table 18; missing from the table none; weights of those with zeta(5,3) [8]
+PASS    PL2: planted: zeta(5,3) coefficients of the 98 carriers replaced by prime * pi on every second one (0 on the others); layer A sum 1012363264/15 (q-part 0), layer B sum 1012363264/15 (q-part 0), assembled total 1012363264/15 (q-part 0)
+PASS    T1: layer A: sum of a_m over the 38 monomials (10 nonzero) = -413696 (target -413696 = -2^12 * 101)
+PASS    T2: layer B: sum of b_n over the 18 even masters carrying zeta(5,3) = -413696 (target -413696)
+PASS    T3: assembled route: [zeta(5,3)] of Omega_7 from the full total = -413696 (q-part 0); equals layer A -413696 and layer B -413696; -2^12 * 101 = -413696
+PASS    T4: the q-terms cancel: sum of the q-parts over layer A 0, over layer B 0, in the assembled total 0; the zeta(5,3) part of the total is alpha pi + beta q with alpha/4 = -413696, beta/4 = 0 and nothing else (split_pq asserts that form for every item)
+
+layer A: the 10 monomials of I_final with a zeta(5,3) part (a_m = alpha/4, q-part beta/4, share of -413696, numerator factorized)
+| monomial | masters used (alpha/4) | a_m | q-part | share | factorization of the numerator |
+|---|---|---|---|---|---|
+| lt^4*C^2 | lt^4*C^2: 9732096/5 | 9732096/5 | 0 | -2376/505 | 2^15*3^3*11 / 5 |
+| lt^3*C*K2 | lt^3*C*K2: -1769472 | -1769472 | 0 | 432/101 | -2^16*3^3 / 1 |
+| lt^3*th*K3 | lt^3*th*G4: 30720, lt^3*th*Q13: -122880, lt^3*th^2*D3: 245760, lt^3*th^3*C: -614400 | -460800 | 0 | 225/202 | -2^11*3^2*5^2 / 1 |
+| lt^5*D3 | lt^5*D3: -940032/5 | -940032/5 | 0 | 459/1010 | -2^11*3^3*17 / 5 |
+| lt^4*N2 | lt^4*P22: 165888/5, lt^4*th*K2: 165888/5 | 331776/5 | 0 | -81/505 | 2^12*3^4 / 5 |
+| lt*th*C^3 | lt*th*C^3: -98304/5 | -98304/5 | 0 | 24/505 | -2^15*3 / 5 |
+| lt*th*C*N2 | lt*th*C*P13: 8192, lt*th*C*P22: 4096, lt*th^2*C*K2: 4096 | 16384 | 0 | -4/101 | 2^14 / 1 |
+| lt^2*th^2*C^2 | lt^2*th^2*C^2: -49152/5 | -49152/5 | 0 | 12/505 | -2^14*3 / 5 |
+| lt^2*D3^2 | lt^2*D3^2: 45056/5 | 45056/5 | 0 | -11/505 | 2^12*11 / 5 |
+| lt*th^2*C*K2 | lt*th^2*C*K2: -4096 | -4096 | 0 | 1/101 | -2^12 / 1 |
+
+layer B: the 17 even masters with a zeta(5,3) contribution (table coefficient [zeta(5,3)]tab[n], b_n, share, numerator factorized)
+| master | weight | [zeta(5,3)] in the table | b_n | q-part | share | factorization of the numerator |
+|---|---|---|---|---|---|---|
+| lt^4*C^2 | 8 | 81*pi_/5 | 9732096/5 | 0 | -2376/505 | 2^15*3^3*11 / 5 |
+| lt^3*C*K2 | 8 | 81*pi_/16 | -1769472 | 0 | 432/101 | -2^16*3^3 / 1 |
+| lt^3*th^3*C | 8 | 9*pi_/4 | -614400 | 0 | 150/101 | -2^13*3*5^2 / 1 |
+| lt^2*th^2*C^2 | 8 | 3*pi_/5 | -2015232/5 | 0 | 492/505 | -2^14*3*41 / 5 |
+| lt^2*C*Q13 | 8 | pi_/4 | 327680 | 0 | -80/101 | 2^16*5 / 1 |
+| lt^3*th^2*D3 | 8 | 9*pi_/10 | 245760 | 0 | -60/101 | 2^14*3*5 / 1 |
+| lt^5*D3 | 8 | 27*pi_/4 | -940032/5 | 0 | 459/1010 | -2^11*3^3*17 / 5 |
+| lt^3*th*Q13 | 8 | -9*pi_/40 | -122880 | 0 | 30/101 | -2^13*3*5 / 1 |
+| lt^2*th*C*D3 | 8 | 7*pi_/40 | 114688 | 0 | -28/101 | 2^14*7 / 1 |
+| lt^2*C*G4 | 8 | 3*pi_/20 | -49152 | 0 | 12/101 | -2^14*3 / 1 |
+| lt^4*P22 | 8 | -81*pi_/10 | 165888/5 | 0 | -81/1010 | 2^11*3^4 / 5 |
+| lt^4*th*K2 | 8 | 81*pi_/20 | 165888/5 | 0 | -81/1010 | 2^11*3^4 / 5 |
+| lt^3*th*G4 | 8 | -9*pi_/40 | 30720 | 0 | -15/202 | 2^11*3*5 / 1 |
+| lt*th*C^3 | 8 | 9*pi_/20 | -98304/5 | 0 | 24/505 | -2^15*3 / 5 |
+| lt^2*D3^2 | 8 | 11*pi_/10 | 45056/5 | 0 | -11/505 | 2^12*11 / 5 |
+| lt*th*C*P13 | 8 | -pi_/8 | 8192 | 0 | -2/101 | 2^13 / 1 |
+| lt*th*C*P22 | 8 | -pi_/8 | 4096 | 0 | -1/101 | 2^12 / 1 |
+PASS    T6: the printed listings sum to the layer sums: layer A -413696 over 10 rows, layer B -413696 over 17 rows
+
+10 checks, 1 failed: T0 (144 s)

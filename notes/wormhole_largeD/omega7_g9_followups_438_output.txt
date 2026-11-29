@@ -1,0 +1,14 @@
+declared closed forms: Jmx = -49*pi_**5/1440; Jn2 = -c0 + pi_**4/240; Jn3 = -c3 - pi_**2*z3/16 + 105*z5/128; control: None
+PASS    JT: Jmx = 2 tab[C^2] - tab[lt^4] = -49*pi_**5/1440 against the declared -49*pi_**5/1440: difference 0
+PASS    JT2: Jn2 = value at pi/2 of the translation of N2 - c0 = -c0 + pi_**4/240, Jn3 = -c3 - pi_**2*z3/16 + 105*z5/128, against the declared forms: differences 0, 0
+PASS    PL1: planted (Jmx + 49 pi^5/1440)(q + 1) -> 0 (0 expected); the same plus (q + 1) pi^5/1000 -> pi_**5*q/1000 + pi_**5/1000 ((q + 1) pi^5/1000 expected)
+PASS    K1: closed forms against mp.quad of Jmx = int (2C^2 - lt^4), Jn2 = int K2, Jn3 = int (pi/2 - phi) lt^3 at 60 digits: Jmx 53.7, Jn2 61.0, Jn3 59.9 digits (bar 45; 16 s)
+  chain 197 s; Laurent integrand 321 monomials; 190 integrations by parts; I_final 76 monomials (205 s)
+PASS    SB1: sum of the 190 boundary terms (12 terms before the substitution, constants Jn2, Jn3, Jnl, Jmx) with the declared closed forms: 0; free symbols none
+PASS    SBS: sum B - (Jmx - Jmx*) P with P = d(sum B)/dJmx = -512*q*(-16*pi_**2*q - 16*pi_**2 - 121*q**3 - 288*q**2 - 384*q + 480*z3)/3: remainder 0; P != 0, free symbols of P ['pi_', 'q', 'z3']
+  INFO coefficients of the constants in the total (#379's C0 declared them 0): Jn2: -100352*pi_**5/45; Jn3: 0; Jnl: 0; Jmx: -1024*(3*pi_**4 - 40*pi_**2*q**2 - 48*pi_**2*q - 752*q**4 - 1984*q**3 - 4224*q**2 + 480*q*z3 - 8832*q - 20160)/3
+PASS    JNL0: coefficient of Jnl in sum B: 0; in the total: 0
+PASS    C0r: total with the declared closed forms: Jn symbols left none; coefficient of c0 0, of c3 0; free symbols ['pi_', 'q', 'w7', 'z3', 'z5', 'z53', 'z7']
+  INFO slope in w7 of the total: -4*pi_ (-4 pi expected); terms of Omega_7 37, of f8 13; coefficient of z53 in f8 -413696
+PASS    LN2r: f8 = Omega_7 + sum Omega_j (4 ln 2)^(7-j)/(7-j)! + (4 ln 2)^8/8! from the total with the declared closed forms: d f8/d(ln 2) = 0
+9 checks, 0 failed (223 s)

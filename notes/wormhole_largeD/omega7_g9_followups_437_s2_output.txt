@@ -1,0 +1,52 @@
+control: None; part: all; chain ready (141 s)
+  N 32 V 14 at 140 digits: RD6 30.47, diff/u_V 3.001e-65 (7 s)
+  N 32 V 16 at 140 digits: RD6 29.13, diff/u_V 6.094e-77 (8 s)
+  N 32 V 18 at 140 digits: RD6 14.26, diff/u_V 7.767e-77 (8 s)
+  N 32 V 20 at 140 digits: RD6 0.00, diff/u_V 9.635e-77 (9 s)
+  N 32 V 24 at 140 digits: RD6 0.00, diff/u_V 1.395e-76 (11 s)
+  N 40 V 14 at 140 digits: RD6 30.47, diff/u_V 2.999e-65 (9 s)
+  N 40 V 16 at 140 digits: RD6 41.53, diff/u_V 2.429e-89 (10 s)
+  N 40 V 18 at 140 digits: RD6 28.40, diff/u_V -5.588e-91 (11 s)
+  N 40 V 20 at 140 digits: RD6 11.72, diff/u_V -8.385e-91 (12 s)
+  N 40 V 24 at 140 digits: RD6 -0.00, diff/u_V -1.703e-90 (14 s)
+  N 48 V 14 at 140 digits: RD6 30.47, diff/u_V 2.999e-65 (11 s)
+  N 48 V 16 at 140 digits: RD6 42.53, diff/u_V 2.453e-90 (12 s)
+  N 48 V 18 at 140 digits: RD6 47.02, diff/u_V -1.349e-109 (13 s)
+  N 48 V 20 at 140 digits: RD6 30.34, diff/u_V -2.028e-109 (14 s)
+  N 48 V 24 at 140 digits: RD6 -0.00, diff/u_V -4.125e-109 (18 s)
+  N 56 V 14 at 140 digits: RD6 30.47, diff/u_V 2.999e-65 (13 s)
+  N 56 V 16 at 140 digits: RD6 42.53, diff/u_V 2.453e-90 (15 s)
+  N 56 V 18 at 140 digits: RD6 56.43, diff/u_V 5.24e-119 (16 s)
+  N 56 V 20 at 140 digits: RD6 49.17, diff/u_V -3.022e-128 (18 s)
+  N 56 V 24 at 140 digits: RD6 10.64, diff/u_V -6.23e-128 (21 s)
+PASS    NS0: RD6 at N 40: V 14: 30.5 (#379 30.5), V 16: 41.5 (#379 41.5), V 18: 28.4 (#379 28.4), V 20: 11.7 (#379 11.7), V 24: -0.0 (#379 0.0); bar 0.15
+PASS    NS1: ratio of |diff/u_V| for N -> N + 8: V 18 N 32->40: 7.2e-15; V 18 N 40->48: 2.41e-19; V 18 N 48->56: 3.88e-10; V 20 N 32->40: 8.7e-15; V 20 N 40->48: 2.42e-19; V 20 N 48->56: 1.49e-19; V 24 N 32->40: 1.22e-14; V 24 N 40->48: 2.42e-19; V 24 N 48->56: 1.51e-19 (bar 1e-6 each)
+PASS    NS2: RD6 N 48 V 18: 47.02, N 56 V 18: 56.43, N 56 V 20: 49.17 (bar 30); for reference N 40 V 18: 28.40
+PASS    NS3: RD6 N 48 / N 56: V 14: 30.47 / 30.47, V 16: 42.53 / 42.53 (bar 0.15)
+  INFO V 24, N 40: max end error 8.86e-49, |diff/u_V| over its square 2.17e+6
+  INFO V 24, N 48: max end error 4.2e-58, |diff/u_V| over its square 2.34e+6
+  INFO V 24, N 56: max end error 1.22e-67, |diff/u_V| over its square 4.16e+6
+  N 40 V 18 at 200 digits: RD6 28.40, diff/u_V -5.588e-91 (16 s)
+  N 40 V 20 at 200 digits: RD6 11.72, diff/u_V -8.385e-91 (17 s)
+PASS    DPS: diff/u_V at N 40, 140 against 200 digits: relative differences V 18: 1.03e-41, V 20: 1.09e-41 (bar 1e-3)
+PASS    IND0: digits of g_ind against nested mp.quad at v = 1.5: K2 80.45, K3 78.49, N2 80.69, N3 78.93, NL 80.73, MX 77.19, D4 80.0 (bar 50; 26 s)
+PASS    IND0g: digits of the end integrals of the 3-panel grid (N 40) against nested mp.quad at v = 1.5: K2 49.36, K3 48.74, N2 49.15, N3 48.99, NL 48.64, MX 48.61, D4 50.48 (bar 25)
+  N 40 V 18 at 200 digits: diff -1.2676e-20, E2_grid -1.2676e-20, E2_ind 1.1879e-48, E1 = diff - E2_grid -4.9058e-41 (54 s)
+    INFO end errors g_grid - g_ind: K2 -1.22e-50, K3 1.57e-49, N2 -1.19e-50, N3 2.85e-49, NL 2.65e-49, MX -8.86e-49, D4 -1.98e-49
+    INFO E2 with only g at its grid value (J symbols follow): K2 -1.12e-20, K3 5.56e-34, N2 1.19e-48, N3 1.19e-48, NL 1.19e-48, MX 1.19e-48, D4 1.19e-48
+    INFO E2 with g_ind end values and the grid's J symbols: -4.2548e-36
+  N 40 V 20 at 200 digits: diff -0.00060593, E2_grid -0.00060593, E2_ind 2.2227e-64, E1 = diff - E2_grid -3.6164e-39 (3 s)
+    INFO end errors g_grid - g_ind: K2 -1.22e-50, K3 1.57e-49, N2 -1.19e-50, N3 2.85e-49, NL 2.65e-49, MX -8.86e-49, D4 -1.98e-49
+    INFO E2 with only g at its grid value (J symbols follow): K2 -0.000547, K3 1.61e-33, N2 2.22e-64, N3 2.22e-64, NL 2.22e-64, MX 2.22e-64, D4 2.22e-64
+    INFO E2 with g_ind end values and the grid's J symbols: -9.8921e-36
+  N 48 V 18 at 260 digits: RD6 47.02, diff/u_V -1.349e-109 (27 s)
+  N 48 V 18 at 260 digits: diff -3.0593e-39, E2_grid -3.0593e-39, E2_ind 1.1879e-48, E1 = diff - E2_grid -2.2404e-50 (132 s)
+    INFO end errors g_grid - g_ind: K2 -6.02e-60, K3 7.2e-59, N2 -9.52e-60, N3 1.23e-58, NL 1.25e-58, MX -4.2e-58, D4 -9.16e-59
+    INFO E2 with only g at its grid value (J symbols follow): K2 -2.72e-39, K3 2.55e-43, N2 1.19e-48, N3 1.19e-48, NL 1.19e-48, MX 1.19e-48, D4 1.19e-48
+    INFO E2 with g_ind end values and the grid's J symbols: -2.0144e-45
+PASS    INDA: |E2_ind|/|E2_grid| at N 40: V 18: 9.37e-29, V 20: 3.67e-61 (bar 1e-6)
+PASS    INDB: E2_ind at V 18: N 40 at 200 digits 1.1878937e-48, N 48 at 260 digits 1.1878937e-48: relative difference 2.64e-73 (bar 1e-6)
+PASS    INDC: E2_ind at V 18 1.1878937e-48 against diff(N 56, V 18) 1.1885097e-48: relative difference 0.000518 (bar 1e-3)
+PASS    QLAW: E2(1/2)/E2(1), E2(2)/E2(1) at N 40: V 18: 0.25, 4.0, V 20: 0.25, 4.0 (bar 1/4 and 4 within 1e-3)
+
+11 checks, 0 failed (643 s)

@@ -1,0 +1,37 @@
+control: None; I 321 monomials, I_final 76, Phi 190 monomials over 190 steps (137 s)
+PASS    ID: I - I_final - d(sum of the 190 recorded F): 0 monomials left
+  INFO FP_pi/2 Phi - FP_0 Phi - sum B[F] in the parameter ring: 0 terms left; divergent parts of Phi at pi/2: 0 entries (x^n L^k), at 0: 0 entries
+  V 8: u_V 7.8963e+13, RD6 digits 5.825507984456737 (6 s)
+  V 10: u_V 5.1847e+21, RD6 digits 12.044855152606251 (6 s)
+  V 12: u_V 1.8587e+31, RD6 digits 20.29013867485632 (7 s)
+  V 14: u_V 3.638e+42, RD6 digits 30.46870230820288 (8 s)
+  V 16: u_V 3.8877e+55, RD6 digits 41.53139380089714 (9 s)
+  V 18: u_V 2.2683e+70, RD6 digits 28.40352833423306 (10 s)
+  V 20: u_V 7.226e+86, RD6 digits 11.7241006888096 (11 s)
+  V 22: u_V 1.2568e+105, RD6 digits -9.143277842770647e-08 (12 s)
+  V 24: u_V 1.1935e+125, RD6 digits -6.861186622577903e-28 (13 s)
+PASS    H0: RD6 digits (smaller of Omega_7 = 0, 1/2) at V 8: 5.8, 10: 12.0, 12: 20.3, 14: 30.5, 16: 41.5, 18: 28.4, 20: 11.7, 24: -0.0; #379: 5.8, 12.0, 20.3, 30.5, 41.5, 28.4, 11.7, 0.0; outside 0.15: none
+  planted e_g / u_V (quad(dF) - F(theta_V)) / u_V, F = u g:
+  | g | V 14 | V 16 | V 18 | V 20 |
+  | 1 | 3.607e-41 | 2.722e-39 | 1.311e-37 | 4.324e-36 |
+  | lt | -4.758e-39 | -4.411e-37 | -2.57e-35 | -1.012e-33 |
+  | lt^2 | 6.263e-37 | 7.137e-35 | 5.032e-33 | 2.365e-31 |
+  | lt^3 | -8.226e-35 | -1.153e-32 | -9.845e-31 | -5.524e-29 |
+  | lt^4 | 1.078e-32 | 1.861e-30 | 1.924e-28 | 1.29e-26 |
+  | th | 5.666e-41 | 4.276e-39 | 2.059e-37 | 6.793e-36 |
+  | C | -1.657e-92 | -1.55e-105 | -2.657e-120 | -8.34e-137 |
+  | lt*C | -2.543e-92 | -2.38e-105 | -4.079e-120 | -1.28e-136 |
+  | D3 | 7.588e-41 | 5.727e-39 | 2.758e-37 | 9.097e-36 |
+  | K2 | 4.66e-41 | 3.517e-39 | 1.694e-37 | 5.587e-36 |
+  | K3 | -1.022e-40 | -7.711e-39 | -3.713e-37 | -1.225e-35 |
+  | N2 | 1.5e-41 | 1.132e-39 | 5.453e-38 | 1.799e-36 |
+  | N3 | 4.456e-42 | 3.363e-40 | 1.619e-38 | 5.342e-37 |
+  | MX | -3.756e-40 | -2.835e-38 | -1.365e-36 | -4.503e-35 |
+  | NL | -8.003e-42 | -6.04e-40 | -2.908e-38 | -9.594e-37 |
+FAIL    PLANT: max over g of |e_g/u_V| V 18: 1.924e-28, V 20: 1.29e-26 (bar 1e-100; the real defect is 5.6e-91 at V 18)
+PASS    SP: V 14: diff 1.091e-22, E1 -4.9058e-41, E2 1.091e-22, |E1+E2-diff|/|diff| 9.08e-112; V 16: diff 9.4434e-34, E1 -4.9058e-41, E2 9.4434e-34, |E1+E2-diff|/|diff| 3.64e-100; V 18: diff -1.2676e-20, E1 -4.9058e-41, E2 -1.2676e-20, |E1+E2-diff|/|diff| 1.81e-113; V 20: diff -0.00060593, E1 -3.6164e-39, E2 -0.00060593, |E1+E2-diff|/|diff| 1.7e-130; V 22: diff -1.5248e+15, E1 -2.0429e-19, E2 -1.5248e+15, |E1+E2-diff|/|diff| 0.0 (bar 1e-6 at V 18, 20, 22)
+  LOC V 18: |E1|/|diff| 3.87e-21, |E2|/|diff| 1.0; Phi(theta_V) -1.2676323e-20, FP_pi/2 Phi 0.0; reading: E2 (tail treatment)
+  LOC V 20: |E1|/|diff| 5.9684e-36, |E2|/|diff| 1.0; Phi(theta_V) -0.00060592788, FP_pi/2 Phi 0.0; reading: E2 (tail treatment)
+  LOC V 22: |E1|/|diff| 1.3398e-34, |E2|/|diff| 1.0; Phi(theta_V) -1.5247691e+15, FP_pi/2 Phi 0.0; reading: E2 (tail treatment)
+
+4 checks, 1 failed: PLANT (219 s)

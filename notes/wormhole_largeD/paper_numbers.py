@@ -19,6 +19,7 @@ L2 = math.log(2)
 OM0 = -4 * L2
 OM1_CLOSED = 2 * math.pi**2 / 3 + 8 * L2**2
 bad = 0
+MUT = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--mutate=")), None)   # rd6_n48: the N 48 reading + 0.1
 
 
 def check(cond, what):
@@ -169,6 +170,21 @@ check(len(om7) >= 1 and f"$\\Omega_7={om7[0][:17]}$" in TEX, f"#315: Omega7 = {o
 z53 = re.search(r"coefficient of zeta\(5,3\) in f8: (-?[0-9]+);", O9)
 check(z53 is not None and f"coefficient ${z53.group(1)}$" in TEX, f"#315: the zeta(5,3) coefficient of f8 ({z53.group(1) if z53 else None}) printed")
 check(re.search(r"two grids agree on Omega7 to ([0-9.]+) digits|agree(?:s)? to 593\.1 digits", O9 + open(os.path.join(HERE, "omega7.md")).read()) is not None and "agree to 593 digits" in TEX, "#315: the two grids agree to 593 digits")
+# #437-#439 (omega7_g9_followups_*_output.txt): the boundary sum, the zeta(5,3) coefficient by three routes, RD6 on the nominal grid and at N 48, 56
+F438 = open(os.path.join(HERE, "omega7_g9_followups_438_output.txt")).read()
+F439 = open(os.path.join(HERE, "omega7_g9_followups_439_output.txt")).read()
+F437 = open(os.path.join(HERE, "omega7_g9_followups_437_s2_output.txt")).read()
+sb1 = re.search(r"^PASS\s+SB1: sum of the 190 boundary terms .*?: 0; free symbols none", F438, re.M)
+t3 = re.search(r"^PASS\s+T3: assembled route: \[zeta\(5,3\)\] of Omega_7 from the full total = (-?[0-9]+) \(q-part 0\); equals layer A (-?[0-9]+) and layer B (-?[0-9]+)", F439, re.M)
+ns2 = re.search(r"NS2: RD6 N 48 V 18: ([0-9.]+), N 56 V 18: ([0-9.]+), N 56 V 20: [0-9.]+ \(bar 30\); for reference N 40 V 18: ([0-9.]+)", F437)
+r48, r56, r40 = (float(ns2.group(k)) for k in (1, 2, 3)) if ns2 else (float("nan"),) * 3
+r48 += 0.1 if MUT == "rd6_n48" else 0.0
+print(f"\n  #437-#439: SB1 {'0' if sb1 else None}; zeta(5,3) routes {t3.groups() if t3 else None}; RD6 at V 18, N 40, 48, 56: {r40}, {r48}, {r56}")
+check(sb1 is not None and "190 integrations by parts sum to zero exactly" in TEX, "#438: the boundary sum is 0 exactly, printed")
+check(t3 is not None and len(set(t3.groups())) == 1 and z53 is not None and t3.group(1) == z53.group(1) and "recomputed three ways" in TEX,
+      f"#439: the zeta(5,3) coefficient equal on three routes {t3.groups() if t3 else None} and to #315's")
+check(ns2 is not None and f"${r40:.1f}$ digits" in TEX and f"${r48:.1f}$" in TEX and f"${r56:.1f}$ digits" in TEX,
+      f"#437: RD6 at V 18 printed as {r40:.1f} (N 40), {r48:.1f} (N 48), {r56:.1f} (N 56)")
 # the ln 2 structure (sympy): (1 + sum Omega_k e^(k+1)) e^(4 ln2 e) has ln2-free coefficients through e^6
 import sympy as sp
 Ls, ps, z3s, z5s, es = sp.symbols("L pi z3 z5 e")

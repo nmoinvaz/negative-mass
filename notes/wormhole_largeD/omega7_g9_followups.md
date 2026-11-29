@@ -2,7 +2,9 @@
 
 Runner `negative-mass-mac-i437-me`, branch `wip/i437-g9-followups` (from main e56e5c7, which carries #379). Raw output in
 `negative-mass-raw`: `I438-mac`, `I439-mac`, `I437-mac`. Each section below gives the result, the checks that stand behind it
-and proposed text for `omega7_g9.md` and Paper III. The proposals are not applied.
+and proposed text for `omega7_g9.md` and Paper III. The proposals were applied by the coordinator's review. Outputs of record
+(the runs of record copied from the raw folders): `omega7_g9_followups_438_output.txt`, `omega7_g9_followups_439_output.txt`,
+`omega7_g9_followups_437_output.txt` (stage 1) and `omega7_g9_followups_437_s2_output.txt` (stages 2 and 3).
 
 ## #438. SB and C0 with the constants at their closed forms
 

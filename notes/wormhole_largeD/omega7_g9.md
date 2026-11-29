@@ -5,7 +5,9 @@ coefficients, difference 0) and equal to #315's printed Ω₇ to its 576 decimal
 270 masters (`table_270.json`, no PSLQ in this task). Three declared checks **failed** and are reported as failed, not
 repaired: SB (as declared), C0 (as declared) and RD6 (28.5 digits against a bar of 30 on the nominal grid). SB and C0
 fail because the declared form leaves the constant Jmx (and Jn2) as a free symbol; with their true values they close
-exactly, post hoc. The cause of RD6's shortfall is **not established**.
+exactly, post hoc, and #438 restated both with the constants at their closed forms (SB1, C0r pass). The shortfall of RD6 is the
+quadrature error of the grid's cumulative end integrals amplified by u at the cutoff (#437); it is gone at 48 and 56 nodes per
+panel (47.0, 56.4 digits at V 18). Follow-ups: [`omega7_g9_followups.md`](omega7_g9_followups.md).
 
 The inputs that are not re-derived here: README.md's order equations (E0), the closed forms of Y₀ … Y₃, L₀ … L₃ and of Ω₀ … Ω₅,
 #264's L and Y rules, #316's scripts (`order8_reduce*.py`, copied and extended to `omega7_g9*.py`) and #378's table of masters.
@@ -26,9 +28,12 @@ Raw folder `negative-mass-raw/I379-mac` (README first). Every number is in `run_
 | integrand | Laurent polynomial in u | RD1 | 49.5 digits |
 | 190 integrations by parts | removal of u^e, 1/u^n | RD2 | I_final + ΣdF − I = 0 exactly; 76 monomials |
 | boundary terms | ΣB[F] = 0 | **SB** | **fails as declared**: 12 terms, six carry Jmx; 0 exactly with Jmx = −49π⁵/1440 (post hoc) |
+| boundary terms | ΣB[F] = 0 with Jn2, Jn3, Jmx at their closed forms | SB1, SBS | 0 exactly (sympy), no free symbol; ΣB = (Jmx − Jmx\*)P, P ≠ 0 (#438) |
 | constants | coefficients of Jn2, Jn3, Jnl, Jmx in the total | **C0** | **fails as declared** (Jn2, Jmx coefficients nonzero); C0c: the constants c₀, c₃ of N₂, N₃ cancel |
+| constants | no Jn symbol, coefficients of c₀, c₃ zero in the total | C0r | exact (#438); #379's C0 stays failed |
 | slope | d(ΣB + I_final)/dΩ₇ | RD3, RD3n | −4π exactly (true constants); 48.3 digits numerically |
-| numerical identity | ∫I = ΣB + ∫I_final | **RD6** | **28.5 digits, bar 30: fails** |
+| numerical identity | ∫I = ΣB + ∫I_final | **RD6** | **28.5 digits, bar 30: fails**; cause and removal by N ≥ 48: #437 (NS2: 47.02, 56.43) |
+| ζ(5,3) coefficient | −413696 by three routes (I_final, masters, assembled total) | T1–T3 | exact (#439); T0's clause "rational coefficients" failed as declared, the coefficients are α·π |
 | relations among masters | 102 odd lt-free relations, 60 independent; 38 of 76 monomials remain | REL0, REL | 48.7 digits |
 | masters | 38 monomials against quadrature | MQ | 116.3 (N 80, 145 digits) and 110.7 (N 76) against a bar of 100 |
 | Ω₇ | from the reduction against the hierarchy's own | RD7 | 48.7 digits (bar 40) |
@@ -65,7 +70,12 @@ checked from series (BND, RD4).
 The graph is `rd6_by_V.svg` (raw folder). The rise to V = 16 is consistent with the neglected tail beyond the cutoff; from V = 18 the difference grows ∝ u at the
 cutoff (u ~ e^{V²/2}) with a coefficient near 1e-90, independent of the working precision (100, 140, 200, 300 digits) and
 nearly of N (28.4 at N 40, 29.4 at N 60). The constants Jn2, Jn3, Jmx taken from the grid's own quadrature agree with their
-closed forms to 49.5, 47.6, 49.1 digits, and RD6 with the closed forms gives the same 28.5. The cause is not established.
+closed forms to 49.5, 47.6, 49.1 digits, and RD6 with the closed forms gives the same 28.5.
+*Update from #437* ([`omega7_g9_followups.md`](omega7_g9_followups.md)): from V = 18 the difference is the grid's end-integral
+error, which enters Φ(θ_V) at second order and is multiplied by u ≈ e^{V²/2}. It falls with the order of the rule (RD6 at V 18:
+28.4, 47.0, 56.4 at N 40, 48, 56, 140 digits) and is independent of the working precision only where it lies above the roundoff
+floor dps − log10 u (29.6 at 100 digits, which is why N 60 read 29.4 at 100 digits). The independent tail is 1.2e-48 at V 18.
+The planted case of #437 did not reproduce the V scan to a digit (PLANT fails). The nominal grid is unchanged and RD6 on it stays failed.
 #316's RD6 on the same grid (N 40, w 1/2, V 18) read 30.4 digits against the same bar of 30, one digit above it.
 
 **SB and C0 (declared, failed).** SB sums the 190 boundary terms with Jn2, Jn3, Jnl, Jmx as free symbols and declares 0; six of the
@@ -73,7 +83,9 @@ closed forms to 49.5, 47.6, 49.1 digits, and RD6 with the closed forms gives the
 declared checks of the form "the result does not depend on the constants", and the form is wrong: the constants are true
 numbers with known values, and the relations hold with them. Post hoc (`omega7_g9_diag_sb.py`, raw `diag_05_sb`): with
 Jmx = −49π⁵/1440 the sum of the 12 terms is 0 exactly, and RD3 (which uses the true values) gives the slope −4π with no free
-symbol left. The failed forms stay failed.
+symbol left. The failed forms stay failed. #438 restated both with the constants declared at their closed forms
+(Jn2 = π⁴/240 − c₀, Jn3 = −c₃ − π²ζ(3)/16 + 105ζ(5)/128, Jmx = −49π⁵/1440, checked against `mp.quad` to 53.7, 61.0, 59.9 digits).
+ΣB is then 0 exactly and C0r holds; ΣB = (Jmx − Jmx\*)P shows that ΣB = 0 holds at that value of Jmx only.
 
 ## Controls
 
@@ -109,7 +121,9 @@ boundary terms agrees to 28.5 digits on the grid used, below the 30 declared, an
 the use of AI goes in the opening line of that section in plain words, as AGENTS.md says.
 
 For the order-by-order notes: Ω₇ and f₈ above are *derived* from #378's table (modulo that table, not independently reviewed),
-equal to the *identified* forms of #315. f₈ contains ζ(5, 3) with coefficient −2¹²·101.
+equal to the *identified* forms of #315. The coefficient of ζ(5, 3) is −413696 = −2¹²·101. It is the sum of 10
+contributions of the monomials of I_final (and of 17 of the masters of the translation); ζ(5, 3) enters through weight-8 masters
+only, 98 of the 124 of #378's table, with coefficients α·π, α rational; no single contribution carries the factor 101 (#439).
 
 ## Files
 
