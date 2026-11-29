@@ -125,7 +125,9 @@ and the chain of #41 with dxp = 12 ends by "columns exhausted" at e^{−f} ≈ 9
 a horizon at T = 5.3 with M = 0.556 a, r = 1.11 a (B = 0.2), not a horizon that grows out of the throat after a stall, and the expansion side is at T = 12 to 14.7 with no growth toward p*ₕ. That is a different
 kind of threshold from the type I stall (finite lifetime on both sides at p*ₕ ± 1e-8), and is not studied here. *Update from #287*
 (`settled_mass_prompt.md`): that horizon does not last. Along r₊ = 0 the trapped stretch ends at x⁺ ≈ 4.7 to 5.4 for B = 0.165 to
-0.2, and r₋ grows positive after it to the end of level 0, so the collapse side has no lasting apparent horizon at δ = 1e-8.
+0.2, and r₋ grows positive after it to the end of level 0, so the collapse side has no lasting apparent horizon at δ = 1e-8. *Update from #381*
+(`settled_mass_prompt_late.md`): both sides at B = 0.175, 0.2 are an expanding throat to x⁺ = x⁻ = 30 (and to 100, #386). p*ₕ there is
+where dn's trapped-cell test (r₊, r₋ < −1e-2) first fires on a transient trapped region, not a change of fate.
 
 ## The planted member, and why the chain cannot start from one
 

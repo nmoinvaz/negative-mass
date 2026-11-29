@@ -44,7 +44,9 @@ settled mass does not exist at δ = 1e-8.**
   not last. What #40's fate test calls collapse there is the first trapped cell, not a black hole.
 - #286's end of the stall (between B = 0.155 and 0.16) is bracketed by that fate test. Whether the bisected p*ₕ above it separates
   black-hole formation from expansion is now open.
-- Level 0 ends at x⁺ ≈ 8.3 to 9.2. Whether a trapped region forms again later is not measured.
+- Level 0 ends at x⁺ ≈ 8.3 to 9.2. *Update from #381 and #386* (`settled_mass_prompt_late.md`; *numerical evidence*): at B = 0.175,
+  0.2, p*ₕ ∓ 1e-8, squares to x⁺ = x⁻ = 30 (h = 0.01, 0.005) and 100 (h = 0.02) have one trapped stretch, then r₋ ≈ +0.705 on r₊ = 0
+  to the top of the grid, and a throat radius that grows. Both sides are an expanding throat.
 
 ## Recommended tasks
 

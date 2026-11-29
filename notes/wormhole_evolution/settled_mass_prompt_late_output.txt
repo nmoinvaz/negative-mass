@@ -1,0 +1,88 @@
+settled_mass_prompt_late.py analyze /Users/nathan/Source/negative-mass-raw/I381-mac: numpy 2.5.4, B (0.175, 0.2), h (0.01, 0.005), mutation None
+[pass] P1: planted Schwarzschild (r_h = 4, exact, x+ to 30) at h = 0.01: lasting trapped region  (class LT, X_end 29.990000000000002, stretches [(2.0100000000000002, 29.990000000000002)])
+[pass] P2: planted Schwarzschild h = 0.01: r_-, r and x- on the crossings against the exact horizon (bars 0.002, 0.002, 0.25 h)  (max rel r_- 7.21e-04, rel r 1.09e-04, |x- - xh|/h 0.010)
+[pass] P3: planted Roberts (exact, r_- = const > 0 on r_+ = 0) at h = 0.01: expanding throat  (class ET, reason )
+[pass] P3b: planted Roberts h = 0.01: r_- on the crossings = sqrt(4a^2 - 1)/(2 sqrt a) = 0.308957 (bar 0.01)  (max rel 6.56e-03)
+[pass] P1: planted Schwarzschild (r_h = 4, exact, x+ to 30) at h = 0.005: lasting trapped region  (class LT, X_end 29.995, stretches [(2.005, 29.995)])
+[pass] P2: planted Schwarzschild h = 0.005: r_-, r and x- on the crossings against the exact horizon (bars 0.002, 0.002, 0.25 h)  (max rel r_- 1.77e-04, rel r 2.23e-05, |x- - xh|/h 0.004)
+[pass] P3: planted Roberts (exact, r_- = const > 0 on r_+ = 0) at h = 0.005: expanding throat  (class ET, reason )
+[pass] P3b: planted Roberts h = 0.005: r_- on the crossings = sqrt(4a^2 - 1)/(2 sqrt a) = 0.308957 (bar 0.003)  (max rel 1.65e-03)
+[pass] P3c: planted Roberts: the error ratio h = 0.01 to 0.005 is that of second order (bar 3 to 5)  (ratio 3.97)
+[pass] P4: planted Schwarzschild r_h = 1 at h = 0.01: the crossings end before x+ = 30 with a dead node within 3 cells (the information end)  (class U, X_end 22.29, end dead, cells to the first dead node 3)
+  B      h       side  class  stretches (x+)                       X_end    r_- after (min)   r_- at X_end  throat: slope, r_min -> r_end (t)        dead cells
+  0.175  0.01    m     ET     3.650-5.060                          10.310   +0.0153           +0.7051      +6.619e-01, 14.5374 -> 17.8462 (32.2-37.2) 0 (0.00%)
+  0.175  0.005   m     ET     3.645-5.040                          10.270   +0.0156           +0.7051      +6.619e-01, 14.5762 -> 17.8850 (32.2-37.2) 0 (0.00%)
+  0.175  0.01    p     ET     3.650-5.060                          10.310   +0.0153           +0.7051      +6.619e-01, 14.5375 -> 17.8462 (32.2-37.2) 0 (0.00%)
+  0.175  0.005   p     ET     3.645-5.040                          10.270   +0.0156           +0.7051      +6.619e-01, 14.5762 -> 17.8850 (32.2-37.2) 0 (0.00%)
+  0.2    0.01    m     ET     3.680-4.750                          10.060   +0.0225           +0.7052      +6.493e-01, 13.9763 -> 17.2221 (31.1-36.1) 0 (0.00%)
+  0.2    0.005   m     ET     3.675-4.750                          10.055   +0.0226           +0.7052      +6.493e-01, 13.9887 -> 17.2345 (31.1-36.1) 0 (0.00%)
+  0.2    0.01    p     ET     3.680-4.750                          10.060   +0.0225           +0.7052      +6.493e-01, 13.9763 -> 17.2221 (31.1-36.1) 0 (0.00%)
+  0.2    0.005   p     ET     3.675-4.750                          10.055   +0.0226           +0.7052      +6.493e-01, 13.9887 -> 17.2346 (31.1-36.1) 0 (0.00%)
+[pass] E1: B 0.175 h 0.01 side m: the first event is collapse  (events {'collapse': [355, 392]})
+   crossings end: B 0.175 h 0.01 side m: top; last crossing x+ 10.31, x- 29.803508788291076, cells to the first dead node in its column None
+[pass] E1: B 0.175 h 0.01 side p: the first event is expand  (events {'expand': [888, 888]})
+   crossings end: B 0.175 h 0.01 side p: top; last crossing x+ 10.31, x- 29.805525728305952, cells to the first dead node in its column None
+[pass] E1: B 0.175 h 0.005 side m: the first event is collapse  (events {'collapse': [720, 798]})
+   crossings end: B 0.175 h 0.005 side m: top; last crossing x+ 10.27, x- 29.85343814216772, cells to the first dead node in its column None
+[pass] E1: B 0.175 h 0.005 side p: the first event is expand  (events {'expand': [1766, 1766]})
+   crossings end: B 0.175 h 0.005 side p: top; last crossing x+ 10.27, x- 29.855362785963866, cells to the first dead node in its column None
+[pass] E1: B 0.2 h 0.01 side m: the first event is collapse  (events {'collapse': [347, 393]})
+   crossings end: B 0.2 h 0.01 side m: top; last crossing x+ 10.06, x- 29.773207259265877, cells to the first dead node in its column None
+[pass] E1: B 0.2 h 0.01 side p: the first event is expand  (events {'expand': [859, 859]})
+   crossings end: B 0.2 h 0.01 side p: top; last crossing x+ 10.06, x- 29.774072342001887, cells to the first dead node in its column None
+[pass] E1: B 0.2 h 0.005 side m: the first event is collapse  (events {'collapse': [698, 792]})
+   crossings end: B 0.2 h 0.005 side m: top; last crossing x+ 10.055, x- 29.95249262228125, cells to the first dead node in its column None
+[pass] E1: B 0.2 h 0.005 side p: the first event is expand  (events {'expand': [1716, 1716]})
+   crossings end: B 0.2 h 0.005 side p: top; last crossing x+ 10.055, x- 29.953353034697866, cells to the first dead node in its column None
+[pass] C1: B 0.175 h 0.01: the first trapped stretch against #287's map (bar 2h + 1 %)  (mine (3.65, 5.0600000000000005), map (3.645, 5.055))
+[pass] C2: B 0.175 h 0.01: r_- > 0 on every crossing from the stretch's end + 0.5 to x+ = 8  (min +0.0150 over 245 crossings)
+[pass] C1: B 0.175 h 0.005: the first trapped stretch against #287's map (bar 2h + 1 %)  (mine (3.645, 5.04), map (3.6475, 5.0375))
+[pass] C2: B 0.175 h 0.005: r_- > 0 on every crossing from the stretch's end + 0.5 to x+ = 8  (min +0.0154 over 493 crossings)
+[pass] C1: B 0.2 h 0.01: the first trapped stretch against #287's map (bar 2h + 1 %)  (mine (3.68, 4.75), map (3.675, 4.755))
+[pass] C2: B 0.2 h 0.01: r_- > 0 on every crossing from the stretch's end + 0.5 to x+ = 8  (min +0.0219 over 276 crossings)
+[pass] C1: B 0.2 h 0.005: the first trapped stretch against #287's map (bar 2h + 1 %)  (mine (3.6750000000000003, 4.75), map (3.6775, 4.7475))
+[pass] C2: B 0.2 h 0.005: r_- > 0 on every crossing from the stretch's end + 0.5 to x+ = 8  (min +0.0223 over 551 crossings)
+[pass] HA1: B 0.175 side m: the class at h = 0.01 and 0.005  (ET and ET)
+[pass] HA2: B 0.175 side m: the stretch ends at h = 0.01 against 0.005 (bar max(2 %, 0.03))  (largest 0.20 of the bar; stretches [(3.65, 5.0600000000000005)] and [(3.645, 5.04)])
+[pass] HA3: B 0.175 side m: the end of the crossings (top) at h = 0.01 against 0.005 (bar max(2 %, 0.1))  (x+ 10.310 and 10.270)
+[pass] HA1: B 0.175 side p: the class at h = 0.01 and 0.005  (ET and ET)
+[pass] HA2: B 0.175 side p: the stretch ends at h = 0.01 against 0.005 (bar max(2 %, 0.03))  (largest 0.20 of the bar; stretches [(3.65, 5.0600000000000005)] and [(3.645, 5.04)])
+[pass] HA3: B 0.175 side p: the end of the crossings (top) at h = 0.01 against 0.005 (bar max(2 %, 0.1))  (x+ 10.310 and 10.270)
+[pass] HA1: B 0.2 side m: the class at h = 0.01 and 0.005  (ET and ET)
+[pass] HA2: B 0.2 side m: the stretch ends at h = 0.01 against 0.005 (bar max(2 %, 0.03))  (largest 0.07 of the bar; stretches [(3.68, 4.75)] and [(3.6750000000000003, 4.75)])
+[pass] HA3: B 0.2 side m: the end of the crossings (top) at h = 0.01 against 0.005 (bar max(2 %, 0.1))  (x+ 10.060 and 10.055)
+[pass] HA1: B 0.2 side p: the class at h = 0.01 and 0.005  (ET and ET)
+[pass] HA2: B 0.2 side p: the stretch ends at h = 0.01 against 0.005 (bar max(2 %, 0.03))  (largest 0.07 of the bar; stretches [(3.68, 4.75)] and [(3.6750000000000003, 4.75)])
+[pass] HA3: B 0.2 side p: the end of the crossings (top) at h = 0.01 against 0.005 (bar max(2 %, 0.1))  (x+ 10.060 and 10.055)
+[pass] HA4: B 0.175 side m: the throat radius at the last common t = 37.22, h = 0.01 against 0.005 (bar 0.02 relative)  (17.84615 and 17.87793, relative 1.78e-03)
+[pass] HA5: B 0.175 side m: the t at which the throat radius first exceeds 1.5 agrees (bar max(2 %, 0.1)), or is absent at both  (11.13030863728957 and 11.082597475732413)
+[pass] HA4: B 0.175 side p: the throat radius at the last common t = 37.22, h = 0.01 against 0.005 (bar 0.02 relative)  (17.84620 and 17.87797, relative 1.78e-03)
+[pass] HA5: B 0.175 side p: the t at which the throat radius first exceeds 1.5 agrees (bar max(2 %, 0.1)), or is absent at both  (11.130233738782792 and 11.082526072421423)
+[pass] HA4: B 0.2 side m: the throat radius at the last common t = 36.14, h = 0.01 against 0.005 (bar 0.02 relative)  (17.22209 and 17.22994, relative 4.56e-04)
+[pass] HA5: B 0.2 side m: the t at which the throat radius first exceeds 1.5 agrees (bar max(2 %, 0.1)), or is absent at both  (10.355909979540707 and 10.343905908256444)
+[pass] HA4: B 0.2 side p: the throat radius at the last common t = 36.14, h = 0.01 against 0.005 (bar 0.02 relative)  (17.22211 and 17.22997, relative 4.56e-04)
+[pass] HA5: B 0.2 side p: the t at which the throat radius first exceeds 1.5 agrees (bar max(2 %, 0.1)), or is absent at both  (10.355878439364941 and 10.343874734372138)
+
+46 checks, failed []; mutation None
+
+# post hoc (README section 'Post hoc'), code commit 2b888ad: settled_mass_prompt_late.py depth --bs=0.175,0.2 --hs=0.01,0.005
+  B      h       side  q = min max(r_+, r_-)   q + tol      cell x+, x-     trapped cells   cells < -tol   dn events    predicted
+  0.175  0.01    m     -0.010000060         -5.988e-08    3.93,  3.56   535             1              collapse     collapse  [pass]
+  0.175  0.01    p     -0.009999940         +5.988e-08    3.93,  3.56   535             0              expand       no collapse  [pass]
+  0.175  0.005   m     -0.010000064         -6.431e-08    3.99,  3.60   1799            1              collapse     collapse  [pass]
+  0.175  0.005   p     -0.009999936         +6.432e-08    3.99,  3.60   1799            0              expand       no collapse  [pass]
+  0.2    0.01    m     -0.010000056         -5.638e-08    3.94,  3.48   463             1              collapse     collapse  [pass]
+  0.2    0.01    p     -0.009999944         +5.638e-08    3.94,  3.48   463             0              expand       no collapse  [pass]
+  0.2    0.005   m     -0.010000058         -5.786e-08    3.96,  3.49   1530            1              collapse     collapse  [pass]
+  0.2    0.005   p     -0.009999942         +5.785e-08    3.96,  3.49   1530            0              expand       no collapse  [pass]
+DP: dn's collapse event equals q < -tol on every side, and side m collapses, side p does not: pass; mutation None
+
+# post hoc, code commit 48ef4c1: settled_mass_prompt_late.py sides --raw=<RAW>/I381-mac --bs=0.175,0.2 --hs=0.01,0.005
+  B      h       max|dx-|      max|dr|      max|dr_-|     max|de^-f|    throat max|dr|   columns equal
+  0.175  0.01    2.017e-03    1.449e-03    2.135e-05    2.158e-05    5.015e-05        True
+  0.175  0.005   1.925e-03    1.383e-03    2.032e-05    2.053e-05    4.772e-05        True
+  0.2    0.01    8.651e-04    6.205e-04    8.671e-06    8.404e-06    2.103e-05        True
+  0.2    0.005   8.604e-04    6.171e-04    8.569e-06    8.302e-06    2.078e-05        True
+  control, side m, h = 0.01 against 0.005 (r_- on r_+ = 0, x+ in [2, 9]):
+  0.175  max|dr_-| between h = 0.01 and 0.005: 1.355e-02
+  0.2    max|dr_-| between h = 0.01 and 0.005: 3.280e-03
