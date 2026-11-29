@@ -1,0 +1,145 @@
+### run 1: planted checks (no weight-8 master)
+omega7_weight8_review.py parts=tab,alg,alg6,id,plant,plant7 mutate=none  2026-11-29 05:31:53
+== tab: the Data Mine table and my own duality, evaluator ==
+PASS TAB1 sha256 of mzvlow.h  eb5a2bc80b975ff3
+PASS TAB1 entries per weight 2..8 = 1,1,3,4,10,16,36  [1, 1, 3, 4, 10, 16, 36]
+PASS TAB2 every admissible word of weight 2..8 is direct or dual to a direct one (127 = 71 + 56)  direct 71, by duality 56, missing 0
+PASS TAB3 evaluator against 7 classical values  1.58e-45
+PASS TAB3b evaluator against brute-force partial sums (N = 4000), 7 values with outer power >= 4  5.63e-12
+PASS TAB4 all 127 admissible values (table or my duality) against the evaluator, 40 digits  4.94e-40
+PASS TAB6 stuffle products of table values at weight 8 (7 products, exact)
+PASS TAB7 shuffle products of table values at weight 8 (7 products, exact)
+== alg: stuffle, shuffle, Taylor coefficients, the n-th term, G ==
+PASS ALG1 stuffle products against exact nested sums, N = 7, 11 (776 products)  bad 0
+PASS ALG2 shuffle products against Cauchy convolutions of the series, n <= 14 (1872)  bad 0
+PASS ALG3 Taylor coefficients of the monomials of weight <= 8 against the series of the definitions, n <= 14 (490)  bad 0
+PASS ALG4 the n-th term (v/n) exp(E) against direct expansion of the product, n <= 6, degree <= 7 (210 coefficients)  bad 0
+PASS ALG5 G(b, eps) through degree 8 against Gamma ratio at (0.013, 0.021)  2.75e-18
+== alg6: the generating function against quadrature of its definition ==
+PASS ALG6 F_H from the series (degree <= 8 - weight) against quadrature of the definition: residual scales as t^(D+1)  f D=7 r=250.5/256; L D=6 r=125.5/128; Li3 D=5 r=62.8/64; S D=5 r=62.7/64; fL D=5 r=62.6/64; L Li3 D=3 r=15.7/16; L^2 D=4 r=31.4/32; f^2 D=6 r=124.9/128; L S D=3 r=15.6/16; f Li3 D=4 r=31.3/32; Li3 S D=2 r=7.8/8
+== id: the polynomial forms of the generators against the definitions (numerical) ==
+PASS ID C  0
+PASS ID D3  4.59e-41
+PASS ID P12  4.63e-41
+PASS ID K2  4.73e-41
+PASS ID f=lt+i th  1.15e-41
+PASS ID L = Re L - iC  5.74e-42
+PASS ID Li3 = Re + i Im  1.62e-41
+PASS ID conj f  0
+PASS ID conj L  2.87e-41
+PASS ID conj Li3  8.04e-41
+PASS ID conj S  4.63e-41
+PASS ID K2(pi/2) = pi^3/24  2.09e-39
+== plant: exact controls with known answers (no master of weight 7 or 8 enters) ==
+PASS PL-F f^m against (lt + i th)^m, all lt^j th^k with j + k + m <= 8 (120 integrals, exact)  bad 0 []
+PASS PL-L even k: engine(lt^j th^k L) = integral of lt^j th^k (th^2 - z2/2)  (16, exact)  bad 0
+PASS PL-Li3 odd k: engine(lt^j th^k Li3) = i integral of lt^j th^k (-z2 th + 2 th^3/3)  (9, exact)  bad 0
+PASS PL-CONJ  int(lt^j th^k H) = (-1)^k int(lt^j th^k conj H) for every monomial H of weight <= 8, W = 5..8 (404 identities, exact; W: 5:42 6:72 7:115 8:175)  bad 0 [] [0 s]
+== plant7: the five weight-7 masters of #377 (closed forms from omega6_masters.md, planted truth) ==
+   <lt^4 D3>: A = ('-43/384', '1/8', '315/16')  B = ('-43/384', '1/8', '315/16')  expected ('-43/384', '1/8', '315/16')
+PASS PL7-A <lt^4 D3> route A (inversion identities) = #377 exactly
+PASS PL7-B <lt^4 D3> route B (Re/Im, no inversion) = #377 exactly
+PASS PL7-Z <lt^4 D3> imaginary / parity-odd parts vanish
+PASS PL7-Q <lt^4 D3> own quadrature of the definition vs the closed form  8.63e-20 [0 s]
+   <lt^4 th C>: A = ('-43/320', '-1/16', '135/8')  B = ('-43/320', '-1/16', '135/8')  expected ('-43/320', '-1/16', '135/8')
+PASS PL7-A <lt^4 th C> route A (inversion identities) = #377 exactly
+PASS PL7-B <lt^4 th C> route B (Re/Im, no inversion) = #377 exactly
+PASS PL7-Z <lt^4 th C> imaginary / parity-odd parts vanish
+PASS PL7-Q <lt^4 th C> own quadrature of the definition vs the closed form  1.36e-26 [0 s]
+   <lt^3 th K2>: A = ('-1/24', '1/8', '279/128')  B = ('-1/24', '1/8', '279/128')  expected ('-1/24', '1/8', '279/128')
+PASS PL7-A <lt^3 th K2> route A (inversion identities) = #377 exactly
+PASS PL7-B <lt^3 th K2> route B (Re/Im, no inversion) = #377 exactly
+PASS PL7-Z <lt^3 th K2> imaginary / parity-odd parts vanish
+PASS PL7-Q <lt^3 th K2> own quadrature of the definition vs the closed form  1.37e-21 [0 s]
+   <lt^2 C K2>: A = ('-19/960', '1/8', '35/32')  B = ('-19/960', '1/8', '35/32')  expected ('-19/960', '1/8', '35/32')
+PASS PL7-A <lt^2 C K2> route A (inversion identities) = #377 exactly
+PASS PL7-B <lt^2 C K2> route B (Re/Im, no inversion) = #377 exactly
+PASS PL7-Z <lt^2 C K2> imaginary / parity-odd parts vanish
+PASS PL7-Q <lt^2 C K2> own quadrature of the definition vs the closed form  2.93e-28 [1 s]
+   <lt^4 P12>: A = ('1/12', '1/8', '-225/32')  B = ('1/12', '1/8', '-225/32')  expected ('1/12', '1/8', '-225/32')
+PASS PL7-A <lt^4 P12> route A (inversion identities) = #377 exactly
+PASS PL7-B <lt^4 P12> route B (Re/Im, no inversion) = #377 exactly
+PASS PL7-Z <lt^4 P12> imaginary / parity-odd parts vanish
+PASS PL7-Q <lt^4 P12> own quadrature of the definition vs the closed form  4.93e-20 [1 s]
+== summary: 50 checks, 0 FAIL  [92 s] ==
+exit 0
+### run 2: six masters, routes A and B, own quadrature
+omega7_weight8_review.py parts=masters,quad mutate=none  2026-11-29 05:33:24
+== masters: the six free weight-8 masters, two routes ==
+   <lt^2 th C P12>: A = ('12049/54432000', '-15/64', '17/16', '-41/80')
+   <lt^2 th C P12>: B = ('12049/54432000', '-15/64', '17/16', '-41/80')   [0 s]
+PASS M-AB <lt^2 th C P12> route A = route B (exact)
+PASS M-Z <lt^2 th C P12> imaginary / parity-odd parts vanish
+   <lt^3 C K2>: A = ('-21821/7257600', '27/64', '285/16', '81/16')
+   <lt^3 C K2>: B = ('-21821/7257600', '27/64', '285/16', '81/16')   [0 s]
+PASS M-AB <lt^3 C K2> route A = route B (exact)
+PASS M-Z <lt^3 C K2> imaginary / parity-odd parts vanish
+   <lt^3 th^3 C>: A = ('-587/483840', '9/16', '9/4', '9/4')
+   <lt^3 th^3 C>: B = ('-587/483840', '9/16', '9/4', '9/4')   [0 s]
+PASS M-AB <lt^3 th^3 C> route A = route B (exact)
+PASS M-Z <lt^3 th^3 C> imaginary / parity-odd parts vanish
+   <lt^4 th K2>: A = ('-42937/18144000', '15/32', '141/8', '81/20')
+   <lt^4 th K2>: B = ('-42937/18144000', '15/32', '141/8', '81/20')   [0 s]
+PASS M-AB <lt^4 th K2> route A = route B (exact)
+PASS M-Z <lt^4 th K2> imaginary / parity-odd parts vanish
+   <lt^5 D3>: A = ('-19337/1814400', '55/32', '465/16', '27/4')
+   <lt^5 D3>: B = ('-19337/1814400', '55/32', '465/16', '27/4')   [0 s]
+PASS M-AB <lt^5 D3> route A = route B (exact)
+PASS M-Z <lt^5 D3> imaginary / parity-odd parts vanish
+   <lt^5 th C>: A = ('-57803/7257600', '15/8', '75/2', '27/4')
+   <lt^5 th C>: B = ('-57803/7257600', '15/8', '75/2', '27/4')   [0 s]
+PASS M-AB <lt^5 th C> route A = route B (exact)
+PASS M-Z <lt^5 th C> imaginary / parity-odd parts vanish
+== quad: own quadrature of the definitions against the derived closed forms (weight 8) ==
+PASS M-Q <lt^2 th C P12> quadrature vs closed form (route A)  9.15e-28 [2 s]
+PASS M-Q <lt^3 C K2> quadrature vs closed form (route A)  5.42e-28 [1 s]
+PASS M-Q <lt^3 th^3 C> quadrature vs closed form (route A)  4.05e-27 [0 s]
+PASS M-Q <lt^4 th K2> quadrature vs closed form (route A)  8.32e-20 [0 s]
+PASS M-Q <lt^5 D3> quadrature vs closed form (route A)  5.23e-18 [0 s]
+PASS M-Q <lt^5 th C> quadrature vs closed form (route A)  2.15e-26 [0 s]
+== summary: 18 checks, 0 FAIL  [3 s] ==
+exit 0
+### run 3: comparison with #378
+omega7_weight8_review.py parts=cmp mutate=none  2026-11-29 05:33:28
+== masters: the six free weight-8 masters, two routes ==
+   <lt^2 th C P12>: A = ('12049/54432000', '-15/64', '17/16', '-41/80')
+   <lt^2 th C P12>: B = ('12049/54432000', '-15/64', '17/16', '-41/80')   [0 s]
+PASS M-AB <lt^2 th C P12> route A = route B (exact)
+PASS M-Z <lt^2 th C P12> imaginary / parity-odd parts vanish
+   <lt^3 C K2>: A = ('-21821/7257600', '27/64', '285/16', '81/16')
+   <lt^3 C K2>: B = ('-21821/7257600', '27/64', '285/16', '81/16')   [0 s]
+PASS M-AB <lt^3 C K2> route A = route B (exact)
+PASS M-Z <lt^3 C K2> imaginary / parity-odd parts vanish
+   <lt^3 th^3 C>: A = ('-587/483840', '9/16', '9/4', '9/4')
+   <lt^3 th^3 C>: B = ('-587/483840', '9/16', '9/4', '9/4')   [0 s]
+PASS M-AB <lt^3 th^3 C> route A = route B (exact)
+PASS M-Z <lt^3 th^3 C> imaginary / parity-odd parts vanish
+   <lt^4 th K2>: A = ('-42937/18144000', '15/32', '141/8', '81/20')
+   <lt^4 th K2>: B = ('-42937/18144000', '15/32', '141/8', '81/20')   [0 s]
+PASS M-AB <lt^4 th K2> route A = route B (exact)
+PASS M-Z <lt^4 th K2> imaginary / parity-odd parts vanish
+   <lt^5 D3>: A = ('-19337/1814400', '55/32', '465/16', '27/4')
+   <lt^5 D3>: B = ('-19337/1814400', '55/32', '465/16', '27/4')   [0 s]
+PASS M-AB <lt^5 D3> route A = route B (exact)
+PASS M-Z <lt^5 D3> imaginary / parity-odd parts vanish
+   <lt^5 th C>: A = ('-57803/7257600', '15/8', '75/2', '27/4')
+   <lt^5 th C>: B = ('-57803/7257600', '15/8', '75/2', '27/4')   [0 s]
+PASS M-AB <lt^5 th C> route A = route B (exact)
+PASS M-Z <lt^5 th C> imaginary / parity-odd parts vanish
+== cmp: comparison with #378 (omega7_weight8.md), made after the derivation ==
+   omega7_weight8.md sha256 116a39119d75aff292be7b6ebc79c9abef852c24442e6d6789de7cd75d47ade3
+PASS CMP0 all six rows of #378 parsed from the note  6
+   <lt^2 th C P12>: mine ('12049/54432000', '-15/64', '17/16', '-41/80') | #378 ('12049/54432000', '-15/64', '17/16', '-41/80')
+PASS CMP <lt^2 th C P12> mine (route A and B) equal #378 exactly
+   <lt^3 C K2>: mine ('-21821/7257600', '27/64', '285/16', '81/16') | #378 ('-21821/7257600', '27/64', '285/16', '81/16')
+PASS CMP <lt^3 C K2> mine (route A and B) equal #378 exactly
+   <lt^3 th^3 C>: mine ('-587/483840', '9/16', '9/4', '9/4') | #378 ('-587/483840', '9/16', '9/4', '9/4')
+PASS CMP <lt^3 th^3 C> mine (route A and B) equal #378 exactly
+   <lt^4 th K2>: mine ('-42937/18144000', '15/32', '141/8', '81/20') | #378 ('-42937/18144000', '15/32', '141/8', '81/20')
+PASS CMP <lt^4 th K2> mine (route A and B) equal #378 exactly
+   <lt^5 D3>: mine ('-19337/1814400', '55/32', '465/16', '27/4') | #378 ('-19337/1814400', '55/32', '465/16', '27/4')
+PASS CMP <lt^5 D3> mine (route A and B) equal #378 exactly
+   <lt^5 th C>: mine ('-57803/7257600', '15/8', '75/2', '27/4') | #378 ('-57803/7257600', '15/8', '75/2', '27/4')
+PASS CMP <lt^5 th C> mine (route A and B) equal #378 exactly
+== summary: 19 checks, 0 FAIL  [0 s] ==
+exit 0

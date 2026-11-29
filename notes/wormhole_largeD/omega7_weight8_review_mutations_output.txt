@@ -1,0 +1,533 @@
+### mutation compare_perturb
+omega7_weight8_review.py parts=cmp mutate=compare_perturb  2026-11-29 05:33:28
+== masters: the six free weight-8 masters, two routes ==
+   <lt^2 th C P12>: A = ('12049/54432000', '-15/64', '17/16', '-41/80')
+   <lt^2 th C P12>: B = ('12049/54432000', '-15/64', '17/16', '-41/80')   [0 s]
+PASS M-AB <lt^2 th C P12> route A = route B (exact)
+PASS M-Z <lt^2 th C P12> imaginary / parity-odd parts vanish
+   <lt^3 C K2>: A = ('-21821/7257600', '27/64', '285/16', '81/16')
+   <lt^3 C K2>: B = ('-21821/7257600', '27/64', '285/16', '81/16')   [0 s]
+PASS M-AB <lt^3 C K2> route A = route B (exact)
+PASS M-Z <lt^3 C K2> imaginary / parity-odd parts vanish
+   <lt^3 th^3 C>: A = ('-587/483840', '9/16', '9/4', '9/4')
+   <lt^3 th^3 C>: B = ('-587/483840', '9/16', '9/4', '9/4')   [0 s]
+PASS M-AB <lt^3 th^3 C> route A = route B (exact)
+PASS M-Z <lt^3 th^3 C> imaginary / parity-odd parts vanish
+   <lt^4 th K2>: A = ('-42937/18144000', '15/32', '141/8', '81/20')
+   <lt^4 th K2>: B = ('-42937/18144000', '15/32', '141/8', '81/20')   [0 s]
+PASS M-AB <lt^4 th K2> route A = route B (exact)
+PASS M-Z <lt^4 th K2> imaginary / parity-odd parts vanish
+   <lt^5 D3>: A = ('-19337/1814400', '55/32', '465/16', '27/4')
+   <lt^5 D3>: B = ('-19337/1814400', '55/32', '465/16', '27/4')   [0 s]
+PASS M-AB <lt^5 D3> route A = route B (exact)
+PASS M-Z <lt^5 D3> imaginary / parity-odd parts vanish
+   <lt^5 th C>: A = ('-57803/7257600', '15/8', '75/2', '27/4')
+   <lt^5 th C>: B = ('-57803/7257600', '15/8', '75/2', '27/4')   [0 s]
+PASS M-AB <lt^5 th C> route A = route B (exact)
+PASS M-Z <lt^5 th C> imaginary / parity-odd parts vanish
+== cmp: comparison with #378 (omega7_weight8.md), made after the derivation ==
+   omega7_weight8.md sha256 116a39119d75aff292be7b6ebc79c9abef852c24442e6d6789de7cd75d47ade3
+PASS CMP0 all six rows of #378 parsed from the note  6
+   <lt^2 th C P12>: mine ('12049/54432000', '-15/64', '17/16', '-41/80') | #378 ('12049/54432000', '-15/64', '17/16', '-41/80')
+PASS CMP <lt^2 th C P12> mine (route A and B) equal #378 exactly
+   <lt^3 C K2>: mine ('-21821/7257600', '27/64', '285/16', '81/16') | #378 ('-21821/7257600', '27/64', '285/16', '81/16')
+PASS CMP <lt^3 C K2> mine (route A and B) equal #378 exactly
+   <lt^3 th^3 C>: mine ('-587/483840', '9/16', '9/4', '9/4') | #378 ('-587/483840', '9/16', '2251/1000', '9/4')
+FAIL CMP <lt^3 th^3 C> mine (route A and B) equal #378 exactly
+   <lt^4 th K2>: mine ('-42937/18144000', '15/32', '141/8', '81/20') | #378 ('-42937/18144000', '15/32', '141/8', '81/20')
+PASS CMP <lt^4 th K2> mine (route A and B) equal #378 exactly
+   <lt^5 D3>: mine ('-19337/1814400', '55/32', '465/16', '27/4') | #378 ('-19337/1814400', '55/32', '465/16', '27/4')
+PASS CMP <lt^5 D3> mine (route A and B) equal #378 exactly
+   <lt^5 th C>: mine ('-57803/7257600', '15/8', '75/2', '27/4') | #378 ('-57803/7257600', '15/8', '75/2', '27/4')
+PASS CMP <lt^5 th C> mine (route A and B) equal #378 exactly
+== summary: 19 checks, 1 FAIL  [0 s] ==
+FAILED CMP <lt^3 th^3 C> mine (route A and B) equal #378 exactly
+exit 1
+### mutation table_z53
+omega7_weight8_review.py parts=masters,quad mutate=table_z53  2026-11-29 05:33:28
+== masters: the six free weight-8 masters, two routes ==
+   <lt^2 th C P12>: A = ('12049/54432000', '-15/64', '17/16', '-3/2')
+   <lt^2 th C P12>: B = ('12049/54432000', '-15/64', '17/16', '-53/80')   [0 s]
+FAIL M-AB <lt^2 th C P12> route A = route B (exact)
+PASS M-Z <lt^2 th C P12> imaginary / parity-odd parts vanish
+   <lt^3 C K2>: A = ('-21821/7257600', '27/64', '285/16', '87/20')
+   <lt^3 C K2>: B = ('-21821/7257600', '27/64', '285/16', '399/80')   [0 s]
+FAIL M-AB <lt^3 C K2> route A = route B (exact)
+PASS M-Z <lt^3 C K2> imaginary / parity-odd parts vanish
+   <lt^3 th^3 C>: A = ('-587/483840', '9/16', '9/4', '81/40')
+   <lt^3 th^3 C>: B = ('-587/483840', '9/16', '9/4', '93/40')   [0 s]
+FAIL M-AB <lt^3 th^3 C> route A = route B (exact)
+PASS M-Z <lt^3 th^3 C> imaginary / parity-odd parts vanish
+   <lt^4 th K2>: A = ('-42937/18144000', '15/32', '141/8', '21/5')
+   <lt^4 th K2>: B = ('-42937/18144000', '15/32', '141/8', '15/4')   [0 s]
+FAIL M-AB <lt^4 th K2> route A = route B (exact)
+PASS M-Z <lt^4 th K2> imaginary / parity-odd parts vanish
+   <lt^5 D3>: A = ('-19337/1814400', '55/32', '465/16', '15/2')
+   <lt^5 D3>: B = ('-19337/1814400', '55/32', '465/16', '15/2')   [0 s]
+PASS M-AB <lt^5 D3> route A = route B (exact)
+PASS M-Z <lt^5 D3> imaginary / parity-odd parts vanish
+   <lt^5 th C>: A = ('-57803/7257600', '15/8', '75/2', '45/8')
+   <lt^5 th C>: B = ('-57803/7257600', '15/8', '75/2', '-9/8')   [0 s]
+FAIL M-AB <lt^5 th C> route A = route B (exact)
+PASS M-Z <lt^5 th C> imaginary / parity-odd parts vanish
+== quad: own quadrature of the definitions against the derived closed forms (weight 8) ==
+FAIL M-Q <lt^2 th C P12> quadrature vs closed form (route A)  0.0372 [2 s]
+FAIL M-Q <lt^3 C K2> quadrature vs closed form (route A)  0.0269 [1 s]
+FAIL M-Q <lt^3 th^3 C> quadrature vs closed form (route A)  0.00848 [0 s]
+FAIL M-Q <lt^4 th K2> quadrature vs closed form (route A)  0.00566 [0 s]
+FAIL M-Q <lt^5 D3> quadrature vs closed form (route A)  0.0283 [0 s]
+FAIL M-Q <lt^5 th C> quadrature vs closed form (route A)  0.0424 [0 s]
+== summary: 18 checks, 11 FAIL  [3 s] ==
+FAILED M-AB <lt^2 th C P12> route A = route B (exact)
+FAILED M-AB <lt^3 C K2> route A = route B (exact)
+FAILED M-AB <lt^3 th^3 C> route A = route B (exact)
+FAILED M-AB <lt^4 th K2> route A = route B (exact)
+FAILED M-AB <lt^5 th C> route A = route B (exact)
+FAILED M-Q <lt^2 th C P12> quadrature vs closed form (route A)
+FAILED M-Q <lt^3 C K2> quadrature vs closed form (route A)
+FAILED M-Q <lt^3 th^3 C> quadrature vs closed form (route A)
+FAILED M-Q <lt^4 th K2> quadrature vs closed form (route A)
+FAILED M-Q <lt^5 D3> quadrature vs closed form (route A)
+FAILED M-Q <lt^5 th C> quadrature vs closed form (route A)
+exit 1
+### mutation dual_noswap
+omega7_weight8_review.py parts=masters,quad mutate=dual_noswap  2026-11-29 05:33:32
+== masters: the six free weight-8 masters, two routes ==
+FAIL CRASH-masters  KeyError: 'no value for word 00100111'
+== quad: own quadrature of the definitions against the derived closed forms (weight 8) ==
+== summary: 1 checks, 1 FAIL  [0 s] ==
+FAILED CRASH-masters
+exit 1
+### mutation stuffle_diag
+omega7_weight8_review.py parts=masters,quad mutate=stuffle_diag  2026-11-29 05:33:32
+== masters: the six free weight-8 masters, two routes ==
+   <lt^2 th C P12>: A = ('3287/54432000', '-215/192', '89/8', '41/40')
+   <lt^2 th C P12>: B = ('1249/907200', '95/192', '-33/2', '63/16')   [0 s]
+FAIL M-AB <lt^2 th C P12> route A = route B (exact)
+PASS M-Z <lt^2 th C P12> imaginary / parity-odd parts vanish
+   <lt^3 C K2>: A = ('-83749/7257600', '-413/64', '1295/8', '-95/16')
+   <lt^3 C K2>: B = ('-96709/15552000', '-123/64', '555/8', '-227/40')   [0 s]
+FAIL M-AB <lt^3 C K2> route A = route B (exact)
+PASS M-Z <lt^3 C K2> imaginary / parity-odd parts vanish
+   <lt^3 th^3 C>: A = ('-323/1728000', '23/16', '-63/4', '-147/80')
+   <lt^3 th^3 C>: B = ('9953/21772800', '-11/6', '43/4', '-21/4')   [0 s]
+FAIL M-AB <lt^3 th^3 C> route A = route B (exact)
+PASS M-Z <lt^3 th^3 C> imaginary / parity-odd parts vanish
+   <lt^4 th K2>: A = ('-348407/54432000', '-53/32', '287/4', '-37/5')
+   <lt^4 th K2>: B = ('-60031/6804000', '-29/96', '76', '-117/20')   [0 s]
+FAIL M-AB <lt^4 th K2> route A = route B (exact)
+PASS M-Z <lt^4 th K2> imaginary / parity-odd parts vanish
+   <lt^5 D3>: A = ('-2131/108864', '-355/96', '2565/16', '-5')
+   <lt^5 D3>: B = ('-2131/108864', '-355/96', '2565/16', '-5')   [0 s]
+PASS M-AB <lt^5 D3> route A = route B (exact)
+PASS M-Z <lt^5 D3> imaginary / parity-odd parts vanish
+   <lt^5 th C>: A = ('-356627/21772800', '-25/24', '134', '-91/8')
+   <lt^5 th C>: B = ('561979/7257600', '155/48', '-2855/4', '-21/4')   [0 s]
+FAIL M-AB <lt^5 th C> route A = route B (exact)
+PASS M-Z <lt^5 th C> imaginary / parity-odd parts vanish
+== quad: own quadrature of the definitions against the derived closed forms (weight 8) ==
+FAIL M-Q <lt^2 th C P12> quadrature vs closed form (route A)  1.55 [2 s]
+FAIL M-Q <lt^3 C K2> quadrature vs closed form (route A)  0.143 [1 s]
+FAIL M-Q <lt^3 th^3 C> quadrature vs closed form (route A)  0.374 [0 s]
+FAIL M-Q <lt^4 th K2> quadrature vs closed form (route A)  1.55 [0 s]
+FAIL M-Q <lt^5 D3> quadrature vs closed form (route A)  1.29 [0 s]
+FAIL M-Q <lt^5 th C> quadrature vs closed form (route A)  1.84 [0 s]
+== summary: 18 checks, 11 FAIL  [3 s] ==
+FAILED M-AB <lt^2 th C P12> route A = route B (exact)
+FAILED M-AB <lt^3 C K2> route A = route B (exact)
+FAILED M-AB <lt^3 th^3 C> route A = route B (exact)
+FAILED M-AB <lt^4 th K2> route A = route B (exact)
+FAILED M-AB <lt^5 th C> route A = route B (exact)
+FAILED M-Q <lt^2 th C P12> quadrature vs closed form (route A)
+FAILED M-Q <lt^3 C K2> quadrature vs closed form (route A)
+FAILED M-Q <lt^3 th^3 C> quadrature vs closed form (route A)
+FAILED M-Q <lt^4 th K2> quadrature vs closed form (route A)
+FAILED M-Q <lt^5 D3> quadrature vs closed form (route A)
+FAILED M-Q <lt^5 th C> quadrature vs closed form (route A)
+exit 1
+### mutation shuffle_drop
+omega7_weight8_review.py parts=masters,quad mutate=shuffle_drop  2026-11-29 05:33:35
+== masters: the six free weight-8 masters, two routes ==
+   <lt^2 th C P12>: A = ('-105347/108864000', '-23/64', '169/16', '109/80')
+   <lt^2 th C P12>: B = ('-8093/6048000', '-41/192', '99/8', '233/80')   [0 s]
+FAIL M-AB <lt^2 th C P12> route A = route B (exact)
+PASS M-Z <lt^2 th C P12> imaginary / parity-odd parts vanish
+   <lt^3 C K2>: A = ('67309/18144000', '-55/64', '-279/16', '-219/40')
+   <lt^3 C K2>: B = ('11437/7257600', '3/64', '-93/8', '-39/16')   [0 s]
+FAIL M-AB <lt^3 C K2> route A = route B (exact)
+PASS M-Z <lt^3 C K2> imaginary / parity-odd parts vanish
+   <lt^3 th^3 C>: A = ('-587/483840', '9/16', '9/4', '9/4')
+   <lt^3 th^3 C>: B = ('34753/36288000', '-1/4', '-33/4', '-27/20')   [0 s]
+FAIL M-AB <lt^3 th^3 C> route A = route B (exact)
+PASS M-Z <lt^3 th^3 C> imaginary / parity-odd parts vanish
+   <lt^4 th K2>: A = ('-42937/18144000', '15/32', '141/8', '81/20')
+   <lt^4 th K2>: B = ('-42937/18144000', '15/32', '141/8', '81/20')   [0 s]
+PASS M-AB <lt^4 th K2> route A = route B (exact)
+PASS M-Z <lt^4 th K2> imaginary / parity-odd parts vanish
+   <lt^5 D3>: A = ('-19337/1814400', '55/32', '465/16', '27/4')
+   <lt^5 D3>: B = ('-19337/1814400', '55/32', '465/16', '27/4')   [0 s]
+PASS M-AB <lt^5 D3> route A = route B (exact)
+PASS M-Z <lt^5 D3> imaginary / parity-odd parts vanish
+   <lt^5 th C>: A = ('-57803/7257600', '15/8', '75/2', '27/4')
+   <lt^5 th C>: B = ('-1303/483840', '-5/16', '-45/4', '0')   [0 s]
+FAIL M-AB <lt^5 th C> route A = route B (exact)
+PASS M-Z <lt^5 th C> imaginary / parity-odd parts vanish
+== quad: own quadrature of the definitions against the derived closed forms (weight 8) ==
+FAIL M-Q <lt^2 th C P12> quadrature vs closed form (route A)  1.15 [2 s]
+FAIL M-Q <lt^3 C K2> quadrature vs closed form (route A)  1.12 [1 s]
+PASS M-Q <lt^3 th^3 C> quadrature vs closed form (route A)  4.05e-27 [0 s]
+PASS M-Q <lt^4 th K2> quadrature vs closed form (route A)  8.32e-20 [0 s]
+PASS M-Q <lt^5 D3> quadrature vs closed form (route A)  5.23e-18 [0 s]
+PASS M-Q <lt^5 th C> quadrature vs closed form (route A)  2.15e-26 [0 s]
+== summary: 18 checks, 6 FAIL  [3 s] ==
+FAILED M-AB <lt^2 th C P12> route A = route B (exact)
+FAILED M-AB <lt^3 C K2> route A = route B (exact)
+FAILED M-AB <lt^3 th^3 C> route A = route B (exact)
+FAILED M-AB <lt^5 th C> route A = route B (exact)
+FAILED M-Q <lt^2 th C P12> quadrature vs closed form (route A)
+FAILED M-Q <lt^3 C K2> quadrature vs closed form (route A)
+exit 1
+### mutation en_shift
+omega7_weight8_review.py parts=masters,quad mutate=en_shift  2026-11-29 05:33:38
+== masters: the six free weight-8 masters, two routes ==
+   <lt^2 th C P12>: A = ('-5123/10886400', '-319/192', '353/16', '-21/16')
+   <lt^2 th C P12>: B = ('-24721/108864000', '-7/32', '33/8', '11/40')   [0 s]
+FAIL M-AB <lt^2 th C P12> route A = route B (exact)
+PASS M-Z <lt^2 th C P12> imaginary / parity-odd parts vanish
+   <lt^3 C K2>: A = ('-691/192000', '-1/4', '135/4', '111/20')
+   <lt^3 C K2>: B = ('-31219/9072000', '45/32', '69/8', '303/40')   [0 s]
+FAIL M-AB <lt^3 C K2> route A = route B (exact)
+PASS M-Z <lt^3 C K2> imaginary / parity-odd parts vanish
+   <lt^3 th^3 C>: A = ('-5137/4032000', '63/32', '-135/8', '18/5')
+   <lt^3 th^3 C>: B = ('-18271/9072000', '23/16', '-9/8', '81/20')   [0 s]
+FAIL M-AB <lt^3 th^3 C> route A = route B (exact)
+PASS M-Z <lt^3 th^3 C> imaginary / parity-odd parts vanish
+   <lt^4 th K2>: A = ('-2809/432000', '23/16', '339/8', '333/40')
+   <lt^4 th K2>: B = ('-59077/9072000', '13/8', '141/4', '207/20')   [0 s]
+FAIL M-AB <lt^4 th K2> route A = route B (exact)
+PASS M-Z <lt^4 th K2> imaginary / parity-odd parts vanish
+   <lt^5 D3>: A = ('-11521/907200', '65/32', '525/16', '27/4')
+   <lt^5 D3>: B = ('-11521/907200', '65/32', '525/16', '27/4')   [0 s]
+PASS M-AB <lt^5 D3> route A = route B (exact)
+PASS M-Z <lt^5 D3> imaginary / parity-odd parts vanish
+   <lt^5 th C>: A = ('-39269/2419200', '135/32', '255/4', '81/8')
+   <lt^5 th C>: B = ('13577/2419200', '5/8', '-165/4', '-27/2')   [0 s]
+FAIL M-AB <lt^5 th C> route A = route B (exact)
+PASS M-Z <lt^5 th C> imaginary / parity-odd parts vanish
+== quad: own quadrature of the definitions against the derived closed forms (weight 8) ==
+FAIL M-Q <lt^2 th C P12> quadrature vs closed form (route A)  0.772 [2 s]
+FAIL M-Q <lt^3 C K2> quadrature vs closed form (route A)  4.68 [1 s]
+FAIL M-Q <lt^3 th^3 C> quadrature vs closed form (route A)  4.31 [0 s]
+FAIL M-Q <lt^4 th K2> quadrature vs closed form (route A)  5.58 [0 s]
+FAIL M-Q <lt^5 D3> quadrature vs closed form (route A)  10.2 [0 s]
+FAIL M-Q <lt^5 th C> quadrature vs closed form (route A)  12.2 [0 s]
+== summary: 18 checks, 11 FAIL  [3 s] ==
+FAILED M-AB <lt^2 th C P12> route A = route B (exact)
+FAILED M-AB <lt^3 C K2> route A = route B (exact)
+FAILED M-AB <lt^3 th^3 C> route A = route B (exact)
+FAILED M-AB <lt^4 th K2> route A = route B (exact)
+FAILED M-AB <lt^5 th C> route A = route B (exact)
+FAILED M-Q <lt^2 th C P12> quadrature vs closed form (route A)
+FAILED M-Q <lt^3 C K2> quadrature vs closed form (route A)
+FAILED M-Q <lt^3 th^3 C> quadrature vs closed form (route A)
+FAILED M-Q <lt^4 th K2> quadrature vs closed form (route A)
+FAILED M-Q <lt^5 D3> quadrature vs closed form (route A)
+FAILED M-Q <lt^5 th C> quadrature vs closed form (route A)
+exit 1
+### mutation G_coef
+omega7_weight8_review.py parts=masters,quad mutate=G_coef  2026-11-29 05:33:42
+== masters: the six free weight-8 masters, two routes ==
+   <lt^2 th C P12>: A = ('12049/54432000', '97/64', '65/16', '-41/80')
+   <lt^2 th C P12>: B = ('12049/54432000', '1/64', '-19/16', '-41/80')   [0 s]
+FAIL M-AB <lt^2 th C P12> route A = route B (exact)
+PASS M-Z <lt^2 th C P12> imaginary / parity-odd parts vanish
+   <lt^3 C K2>: A = ('-21821/7257600', '75/64', '129/16', '81/16')
+   <lt^3 C K2>: B = ('-21821/7257600', '19/64', '309/16', '81/16')   [0 s]
+FAIL M-AB <lt^3 C K2> route A = route B (exact)
+PASS M-Z <lt^3 C K2> imaginary / parity-odd parts vanish
+   <lt^3 th^3 C>: A = ('-587/483840', '3/16', '9', '9/4')
+   <lt^3 th^3 C>: B = ('-587/483840', '1/16', '51/4', '9/4')   [0 s]
+FAIL M-AB <lt^3 th^3 C> route A = route B (exact)
+PASS M-Z <lt^3 th^3 C> imaginary / parity-odd parts vanish
+   <lt^4 th K2>: A = ('-42937/18144000', '-9/32', '153/8', '81/20')
+   <lt^4 th K2>: B = ('-42937/18144000', '31/32', '81/8', '81/20')   [0 s]
+FAIL M-AB <lt^4 th K2> route A = route B (exact)
+PASS M-Z <lt^4 th K2> imaginary / parity-odd parts vanish
+   <lt^5 D3>: A = ('-19337/1814400', '5/32', '1065/16', '27/4')
+   <lt^5 D3>: B = ('-19337/1814400', '5/32', '1065/16', '27/4')   [0 s]
+PASS M-AB <lt^5 D3> route A = route B (exact)
+PASS M-Z <lt^5 D3> imaginary / parity-odd parts vanish
+   <lt^5 th C>: A = ('-57803/7257600', '0', '255/4', '27/4')
+   <lt^5 th C>: B = ('-57803/7257600', '-15/8', '615/4', '27/4')   [0 s]
+FAIL M-AB <lt^5 th C> route A = route B (exact)
+PASS M-Z <lt^5 th C> imaginary / parity-odd parts vanish
+== quad: own quadrature of the definitions against the derived closed forms (weight 8) ==
+FAIL M-Q <lt^2 th C P12> quadrature vs closed form (route A)  28.7 [2 s]
+FAIL M-Q <lt^3 C K2> quadrature vs closed form (route A)  1.46 [1 s]
+FAIL M-Q <lt^3 th^3 C> quadrature vs closed form (route A)  3.07 [0 s]
+FAIL M-Q <lt^4 th K2> quadrature vs closed form (route A)  8.83 [0 s]
+FAIL M-Q <lt^5 D3> quadrature vs closed form (route A)  24.5 [0 s]
+FAIL M-Q <lt^5 th C> quadrature vs closed form (route A)  5.98 [0 s]
+== summary: 18 checks, 11 FAIL  [3 s] ==
+FAILED M-AB <lt^2 th C P12> route A = route B (exact)
+FAILED M-AB <lt^3 C K2> route A = route B (exact)
+FAILED M-AB <lt^3 th^3 C> route A = route B (exact)
+FAILED M-AB <lt^4 th K2> route A = route B (exact)
+FAILED M-AB <lt^5 th C> route A = route B (exact)
+FAILED M-Q <lt^2 th C P12> quadrature vs closed form (route A)
+FAILED M-Q <lt^3 C K2> quadrature vs closed form (route A)
+FAILED M-Q <lt^3 th^3 C> quadrature vs closed form (route A)
+FAILED M-Q <lt^4 th K2> quadrature vs closed form (route A)
+FAILED M-Q <lt^5 D3> quadrature vs closed form (route A)
+FAILED M-Q <lt^5 th C> quadrature vs closed form (route A)
+exit 1
+### mutation sign_sum
+omega7_weight8_review.py parts=masters,quad mutate=sign_sum  2026-11-29 05:33:45
+== masters: the six free weight-8 masters, two routes ==
+   <lt^2 th C P12>: A = ('2693/7776000', '269/192', '-257/16', '41/80')
+   <lt^2 th C P12>: B = ('-12049/54432000', '15/64', '-17/16', '41/80')   [0 s]
+FAIL M-AB <lt^2 th C P12> route A = route B (exact)
+PASS M-Z <lt^2 th C P12> imaginary / parity-odd parts vanish
+   <lt^3 C K2>: A = ('21821/7257600', '-31/64', '-297/16', '-81/16')
+   <lt^3 C K2>: B = ('21821/7257600', '-27/64', '-285/16', '-81/16')   [0 s]
+FAIL M-AB <lt^3 C K2> route A = route B (exact)
+PASS M-Z <lt^3 C K2> imaginary / parity-odd parts vanish
+   <lt^3 th^3 C>: A = ('587/483840', '-9/16', '-9/4', '-9/4')
+   <lt^3 th^3 C>: B = ('5527/2419200', '-41/16', '-45/4', '-9/4')   [0 s]
+FAIL M-AB <lt^3 th^3 C> route A = route B (exact)
+PASS M-Z <lt^3 th^3 C> imaginary / parity-odd parts vanish
+   <lt^4 th K2>: A = ('5249/2268000', '-39/32', '-165/8', '-81/20')
+   <lt^4 th K2>: B = ('21941/9072000', '9/32', '-117/8', '-81/20')   [0 s]
+FAIL M-AB <lt^4 th K2> route A = route B (exact)
+PASS M-Z <lt^4 th K2> imaginary / parity-odd parts vanish
+   <lt^5 D3>: A = ('19337/1814400', '-85/32', '-735/16', '-27/4')
+   <lt^5 D3>: B = ('19337/1814400', '-85/32', '-735/16', '-27/4')   [0 s]
+PASS M-AB <lt^5 D3> route A = route B (exact)
+PASS M-Z <lt^5 D3> imaginary / parity-odd parts vanish
+   <lt^5 th C>: A = ('57803/7257600', '-15/8', '-75/2', '-27/4')
+   <lt^5 th C>: B = ('-80257/7257600', '-45/8', '-150', '-27/4')   [0 s]
+FAIL M-AB <lt^5 th C> route A = route B (exact)
+PASS M-Z <lt^5 th C> imaginary / parity-odd parts vanish
+== quad: own quadrature of the definitions against the derived closed forms (weight 8) ==
+FAIL M-Q <lt^2 th C P12> quadrature vs closed form (route A)  3.2 [2 s]
+FAIL M-Q <lt^3 C K2> quadrature vs closed form (route A)  1.59 [1 s]
+FAIL M-Q <lt^3 th^3 C> quadrature vs closed form (route A)  1.2 [0 s]
+FAIL M-Q <lt^4 th K2> quadrature vs closed form (route A)  27.6 [0 s]
+FAIL M-Q <lt^5 D3> quadrature vs closed form (route A)  45.9 [0 s]
+FAIL M-Q <lt^5 th C> quadrature vs closed form (route A)  3.67 [0 s]
+== summary: 18 checks, 11 FAIL  [3 s] ==
+FAILED M-AB <lt^2 th C P12> route A = route B (exact)
+FAILED M-AB <lt^3 C K2> route A = route B (exact)
+FAILED M-AB <lt^3 th^3 C> route A = route B (exact)
+FAILED M-AB <lt^4 th K2> route A = route B (exact)
+FAILED M-AB <lt^5 th C> route A = route B (exact)
+FAILED M-Q <lt^2 th C P12> quadrature vs closed form (route A)
+FAILED M-Q <lt^3 C K2> quadrature vs closed form (route A)
+FAILED M-Q <lt^3 th^3 C> quadrature vs closed form (route A)
+FAILED M-Q <lt^4 th K2> quadrature vs closed form (route A)
+FAILED M-Q <lt^5 D3> quadrature vs closed form (route A)
+FAILED M-Q <lt^5 th C> quadrature vs closed form (route A)
+exit 1
+### mutation theta_phase
+omega7_weight8_review.py parts=masters,quad mutate=theta_phase  2026-11-29 05:33:49
+== masters: the six free weight-8 masters, two routes ==
+   <lt^2 th C P12>: A = ('-1039/3628800', '-25/64', '103/16', '-11/16')
+   <lt^2 th C P12>: B = ('-12049/54432000', '15/64', '-17/16', '41/80')   [0 s]
+FAIL M-AB <lt^2 th C P12> route A = route B (exact)
+PASS M-Z <lt^2 th C P12> imaginary / parity-odd parts vanish
+   <lt^3 C K2>: A = ('-11771/7257600', '-13/64', '237/16', '33/16')
+   <lt^3 C K2>: B = ('-5317/2419200', '3/64', '261/16', '57/16')   [0 s]
+FAIL M-AB <lt^3 C K2> route A = route B (exact)
+PASS M-Z <lt^3 C K2> imaginary / parity-odd parts vanish
+   <lt^3 th^3 C>: A = ('587/483840', '-9/16', '-9/4', '-9/4')
+   <lt^3 th^3 C>: B = ('-587/483840', '9/16', '9/4', '9/4')   [0 s]
+FAIL M-AB <lt^3 th^3 C> route A = route B (exact)
+PASS M-Z <lt^3 th^3 C> imaginary / parity-odd parts vanish
+   <lt^4 th K2>: A = ('2819/2268000', '25/32', '-93/8', '-81/20')
+   <lt^4 th K2>: B = ('21941/9072000', '9/32', '-117/8', '-81/20')   [0 s]
+FAIL M-AB <lt^4 th K2> route A = route B (exact)
+PASS M-Z <lt^4 th K2> imaginary / parity-odd parts vanish
+   <lt^5 D3>: A = ('-19337/1814400', '55/32', '465/16', '27/4')
+   <lt^5 D3>: B = ('-19337/1814400', '55/32', '465/16', '27/4')   [0 s]
+PASS M-AB <lt^5 D3> route A = route B (exact)
+PASS M-Z <lt^5 D3> imaginary / parity-odd parts vanish
+   <lt^5 th C>: A = ('57803/7257600', '-15/8', '-75/2', '-27/4')
+   <lt^5 th C>: B = ('-57803/7257600', '15/8', '75/2', '27/4')   [0 s]
+FAIL M-AB <lt^5 th C> route A = route B (exact)
+PASS M-Z <lt^5 th C> imaginary / parity-odd parts vanish
+== quad: own quadrature of the definitions against the derived closed forms (weight 8) ==
+FAIL M-Q <lt^2 th C P12> quadrature vs closed form (route A)  0.352 [2 s]
+FAIL M-Q <lt^3 C K2> quadrature vs closed form (route A)  0.374 [1 s]
+FAIL M-Q <lt^3 th^3 C> quadrature vs closed form (route A)  1.2 [0 s]
+FAIL M-Q <lt^4 th K2> quadrature vs closed form (route A)  1.94 [0 s]
+PASS M-Q <lt^5 D3> quadrature vs closed form (route A)  5.23e-18 [0 s]
+FAIL M-Q <lt^5 th C> quadrature vs closed form (route A)  3.67 [0 s]
+== summary: 18 checks, 10 FAIL  [3 s] ==
+FAILED M-AB <lt^2 th C P12> route A = route B (exact)
+FAILED M-AB <lt^3 C K2> route A = route B (exact)
+FAILED M-AB <lt^3 th^3 C> route A = route B (exact)
+FAILED M-AB <lt^4 th K2> route A = route B (exact)
+FAILED M-AB <lt^5 th C> route A = route B (exact)
+FAILED M-Q <lt^2 th C P12> quadrature vs closed form (route A)
+FAILED M-Q <lt^3 C K2> quadrature vs closed form (route A)
+FAILED M-Q <lt^3 th^3 C> quadrature vs closed form (route A)
+FAILED M-Q <lt^4 th K2> quadrature vs closed form (route A)
+FAILED M-Q <lt^5 th C> quadrature vs closed form (route A)
+exit 1
+### mutation conjS_sign
+omega7_weight8_review.py parts=masters,quad mutate=conjS_sign  2026-11-29 05:33:52
+== masters: the six free weight-8 masters, two routes ==
+   <lt^2 th C P12>: A = ('12049/54432000', '-11/64', '3/16', '-41/80')
+   <lt^2 th C P12>: B = ('12049/54432000', '-15/64', '17/16', '-41/80')   [0 s]
+FAIL M-AB <lt^2 th C P12> route A = route B (exact)
+PASS M-Z <lt^2 th C P12> imaginary / parity-odd parts vanish
+   <lt^3 C K2>: A = ('-21821/7257600', '27/64', '285/16', '81/16')
+   <lt^3 C K2>: B = ('-21821/7257600', '27/64', '285/16', '81/16')   [0 s]
+PASS M-AB <lt^3 C K2> route A = route B (exact)
+PASS M-Z <lt^3 C K2> imaginary / parity-odd parts vanish
+   <lt^3 th^3 C>: A = ('-587/483840', '9/16', '9/4', '9/4')
+   <lt^3 th^3 C>: B = ('-587/483840', '9/16', '9/4', '9/4')   [0 s]
+PASS M-AB <lt^3 th^3 C> route A = route B (exact)
+PASS M-Z <lt^3 th^3 C> imaginary / parity-odd parts vanish
+   <lt^4 th K2>: A = ('-42937/18144000', '15/32', '141/8', '81/20')
+   <lt^4 th K2>: B = ('-42937/18144000', '15/32', '141/8', '81/20')   [0 s]
+PASS M-AB <lt^4 th K2> route A = route B (exact)
+PASS M-Z <lt^4 th K2> imaginary / parity-odd parts vanish
+   <lt^5 D3>: A = ('-19337/1814400', '55/32', '465/16', '27/4')
+   <lt^5 D3>: B = ('-19337/1814400', '55/32', '465/16', '27/4')   [0 s]
+PASS M-AB <lt^5 D3> route A = route B (exact)
+PASS M-Z <lt^5 D3> imaginary / parity-odd parts vanish
+   <lt^5 th C>: A = ('-57803/7257600', '15/8', '75/2', '27/4')
+   <lt^5 th C>: B = ('-57803/7257600', '15/8', '75/2', '27/4')   [0 s]
+PASS M-AB <lt^5 th C> route A = route B (exact)
+PASS M-Z <lt^5 th C> imaginary / parity-odd parts vanish
+== quad: own quadrature of the definitions against the derived closed forms (weight 8) ==
+FAIL M-Q <lt^2 th C P12> quadrature vs closed form (route A)  0.199 [2 s]
+PASS M-Q <lt^3 C K2> quadrature vs closed form (route A)  5.42e-28 [1 s]
+PASS M-Q <lt^3 th^3 C> quadrature vs closed form (route A)  4.05e-27 [0 s]
+PASS M-Q <lt^4 th K2> quadrature vs closed form (route A)  8.32e-20 [0 s]
+PASS M-Q <lt^5 D3> quadrature vs closed form (route A)  5.23e-18 [0 s]
+PASS M-Q <lt^5 th C> quadrature vs closed form (route A)  2.15e-26 [0 s]
+== summary: 18 checks, 2 FAIL  [3 s] ==
+FAILED M-AB <lt^2 th C P12> route A = route B (exact)
+FAILED M-Q <lt^2 th C P12> quadrature vs closed form (route A)
+exit 1
+### mutation conjLi3_sign
+omega7_weight8_review.py parts=masters,quad mutate=conjLi3_sign  2026-11-29 05:33:56
+== masters: the six free weight-8 masters, two routes ==
+   <lt^2 th C P12>: A = ('12049/54432000', '-15/64', '17/16', '-41/80')
+   <lt^2 th C P12>: B = ('12049/54432000', '-15/64', '17/16', '-41/80')   [0 s]
+PASS M-AB <lt^2 th C P12> route A = route B (exact)
+PASS M-Z <lt^2 th C P12> imaginary / parity-odd parts vanish
+   <lt^3 C K2>: A = ('-21821/7257600', '27/64', '285/16', '81/16')
+   <lt^3 C K2>: B = ('-21821/7257600', '27/64', '285/16', '81/16')   [0 s]
+PASS M-AB <lt^3 C K2> route A = route B (exact)
+PASS M-Z <lt^3 C K2> imaginary / parity-odd parts vanish
+   <lt^3 th^3 C>: A = ('-587/483840', '9/16', '9/4', '9/4')
+   <lt^3 th^3 C>: B = ('-587/483840', '9/16', '9/4', '9/4')   [0 s]
+PASS M-AB <lt^3 th^3 C> route A = route B (exact)
+PASS M-Z <lt^3 th^3 C> imaginary / parity-odd parts vanish
+   <lt^4 th K2>: A = ('-42937/18144000', '15/32', '141/8', '81/20')
+   <lt^4 th K2>: B = ('-42937/18144000', '15/32', '141/8', '81/20')   [0 s]
+PASS M-AB <lt^4 th K2> route A = route B (exact)
+PASS M-Z <lt^4 th K2> imaginary / parity-odd parts vanish
+   <lt^5 D3>: A = ('-19337/1814400', '55/32', '465/16', '27/4')
+   <lt^5 D3>: B = ('-19337/1814400', '55/32', '465/16', '27/4')   [0 s]
+PASS M-AB <lt^5 D3> route A = route B (exact)
+PASS M-Z <lt^5 D3> imaginary / parity-odd parts vanish
+   <lt^5 th C>: A = ('-57803/7257600', '15/8', '75/2', '27/4')
+   <lt^5 th C>: B = ('-57803/7257600', '15/8', '75/2', '27/4')   [0 s]
+PASS M-AB <lt^5 th C> route A = route B (exact)
+PASS M-Z <lt^5 th C> imaginary / parity-odd parts vanish
+== quad: own quadrature of the definitions against the derived closed forms (weight 8) ==
+PASS M-Q <lt^2 th C P12> quadrature vs closed form (route A)  9.15e-28 [2 s]
+PASS M-Q <lt^3 C K2> quadrature vs closed form (route A)  5.42e-28 [1 s]
+PASS M-Q <lt^3 th^3 C> quadrature vs closed form (route A)  4.05e-27 [0 s]
+PASS M-Q <lt^4 th K2> quadrature vs closed form (route A)  8.32e-20 [0 s]
+PASS M-Q <lt^5 D3> quadrature vs closed form (route A)  5.23e-18 [0 s]
+PASS M-Q <lt^5 th C> quadrature vs closed form (route A)  2.15e-26 [0 s]
+== summary: 18 checks, 0 FAIL  [3 s] ==
+exit 0
+### mutation K2_third
+omega7_weight8_review.py parts=masters,quad mutate=K2_third  2026-11-29 05:33:59
+== masters: the six free weight-8 masters, two routes ==
+   <lt^2 th C P12>: A = ('12049/54432000', '-15/64', '17/16', '-41/80')
+   <lt^2 th C P12>: B = ('12049/54432000', '-15/64', '17/16', '-41/80')   [0 s]
+PASS M-AB <lt^2 th C P12> route A = route B (exact)
+PASS M-Z <lt^2 th C P12> imaginary / parity-odd parts vanish
+   <lt^3 C K2>: A = ('-46577/14515200', '33/64', '291/16', '87/16')
+   <lt^3 C K2>: B = ('-21821/7257600', '27/64', '285/16', '81/16')   [0 s]
+FAIL M-AB <lt^3 C K2> route A = route B (exact)
+PASS M-Z <lt^3 C K2> imaginary / parity-odd parts vanish
+   <lt^3 th^3 C>: A = ('-587/483840', '9/16', '9/4', '9/4')
+   <lt^3 th^3 C>: B = ('-587/483840', '9/16', '9/4', '9/4')   [0 s]
+PASS M-AB <lt^3 th^3 C> route A = route B (exact)
+PASS M-Z <lt^3 th^3 C> imaginary / parity-odd parts vanish
+   <lt^4 th K2>: A = ('-170803/72576000', '21/32', '147/8', '81/20')
+   <lt^4 th K2>: B = ('-42937/18144000', '15/32', '141/8', '81/20')   [0 s]
+FAIL M-AB <lt^4 th K2> route A = route B (exact)
+PASS M-Z <lt^4 th K2> imaginary / parity-odd parts vanish
+   <lt^5 D3>: A = ('-19337/1814400', '55/32', '465/16', '27/4')
+   <lt^5 D3>: B = ('-19337/1814400', '55/32', '465/16', '27/4')   [0 s]
+PASS M-AB <lt^5 D3> route A = route B (exact)
+PASS M-Z <lt^5 D3> imaginary / parity-odd parts vanish
+   <lt^5 th C>: A = ('-57803/7257600', '15/8', '75/2', '27/4')
+   <lt^5 th C>: B = ('-57803/7257600', '15/8', '75/2', '27/4')   [0 s]
+PASS M-AB <lt^5 th C> route A = route B (exact)
+PASS M-Z <lt^5 th C> imaginary / parity-odd parts vanish
+== quad: own quadrature of the definitions against the derived closed forms (weight 8) ==
+PASS M-Q <lt^2 th C P12> quadrature vs closed form (route A)  9.15e-28 [2 s]
+FAIL M-Q <lt^3 C K2> quadrature vs closed form (route A)  0.1 [1 s]
+PASS M-Q <lt^3 th^3 C> quadrature vs closed form (route A)  4.05e-27 [0 s]
+FAIL M-Q <lt^4 th K2> quadrature vs closed form (route A)  3.73 [0 s]
+PASS M-Q <lt^5 D3> quadrature vs closed form (route A)  5.23e-18 [0 s]
+PASS M-Q <lt^5 th C> quadrature vs closed form (route A)  2.15e-26 [0 s]
+== summary: 18 checks, 4 FAIL  [4 s] ==
+FAILED M-AB <lt^3 C K2> route A = route B (exact)
+FAILED M-AB <lt^4 th K2> route A = route B (exact)
+FAILED M-Q <lt^3 C K2> quadrature vs closed form (route A)
+FAILED M-Q <lt^4 th K2> quadrature vs closed form (route A)
+exit 1
+### mutation half_factor
+omega7_weight8_review.py parts=masters,quad mutate=half_factor  2026-11-29 05:34:03
+== masters: the six free weight-8 masters, two routes ==
+   <lt^2 th C P12>: A = ('12049/27216000', '-15/32', '17/8', '-41/40')
+   <lt^2 th C P12>: B = ('12049/27216000', '-15/32', '17/8', '-41/40')   [0 s]
+PASS M-AB <lt^2 th C P12> route A = route B (exact)
+PASS M-Z <lt^2 th C P12> imaginary / parity-odd parts vanish
+   <lt^3 C K2>: A = ('-21821/3628800', '27/32', '285/8', '81/8')
+   <lt^3 C K2>: B = ('-21821/3628800', '27/32', '285/8', '81/8')   [0 s]
+PASS M-AB <lt^3 C K2> route A = route B (exact)
+PASS M-Z <lt^3 C K2> imaginary / parity-odd parts vanish
+   <lt^3 th^3 C>: A = ('-587/241920', '9/8', '9/2', '9/2')
+   <lt^3 th^3 C>: B = ('-587/241920', '9/8', '9/2', '9/2')   [0 s]
+PASS M-AB <lt^3 th^3 C> route A = route B (exact)
+PASS M-Z <lt^3 th^3 C> imaginary / parity-odd parts vanish
+   <lt^4 th K2>: A = ('-42937/9072000', '15/16', '141/4', '81/10')
+   <lt^4 th K2>: B = ('-42937/9072000', '15/16', '141/4', '81/10')   [0 s]
+PASS M-AB <lt^4 th K2> route A = route B (exact)
+PASS M-Z <lt^4 th K2> imaginary / parity-odd parts vanish
+   <lt^5 D3>: A = ('-19337/907200', '55/16', '465/8', '27/2')
+   <lt^5 D3>: B = ('-19337/907200', '55/16', '465/8', '27/2')   [0 s]
+PASS M-AB <lt^5 D3> route A = route B (exact)
+PASS M-Z <lt^5 D3> imaginary / parity-odd parts vanish
+   <lt^5 th C>: A = ('-57803/3628800', '15/4', '75', '27/2')
+   <lt^5 th C>: B = ('-57803/3628800', '15/4', '75', '27/2')   [0 s]
+PASS M-AB <lt^5 th C> route A = route B (exact)
+PASS M-Z <lt^5 th C> imaginary / parity-odd parts vanish
+== quad: own quadrature of the definitions against the derived closed forms (weight 8) ==
+FAIL M-Q <lt^2 th C P12> quadrature vs closed form (route A)  0.063 [2 s]
+FAIL M-Q <lt^3 C K2> quadrature vs closed form (route A)  0.119 [1 s]
+FAIL M-Q <lt^3 th^3 C> quadrature vs closed form (route A)  0.6 [0 s]
+FAIL M-Q <lt^4 th K2> quadrature vs closed form (route A)  6.35 [0 s]
+FAIL M-Q <lt^5 D3> quadrature vs closed form (route A)  40.1 [0 s]
+FAIL M-Q <lt^5 th C> quadrature vs closed form (route A)  1.84 [0 s]
+== summary: 18 checks, 6 FAIL  [3 s] ==
+FAILED M-Q <lt^2 th C P12> quadrature vs closed form (route A)
+FAILED M-Q <lt^3 C K2> quadrature vs closed form (route A)
+FAILED M-Q <lt^3 th^3 C> quadrature vs closed form (route A)
+FAILED M-Q <lt^4 th K2> quadrature vs closed form (route A)
+FAILED M-Q <lt^5 D3> quadrature vs closed form (route A)
+FAILED M-Q <lt^5 th C> quadrature vs closed form (route A)
+exit 1
+ALLDONE

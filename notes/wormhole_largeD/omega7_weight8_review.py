@@ -1361,13 +1361,17 @@ def part_cmp(store):
     txt = open(NOTE378).read()
     sha = hashlib.sha256(open(NOTE378, 'rb').read()).hexdigest()
     out('   omega7_weight8.md sha256 %s' % sha)
-    # table rows: | master | c1 | c2 | c3 | c4 | with the four coefficients as rationals
-    rows = []
+    # table rows: | master | c1 | c2 | c3 | c4 | ... | with the four coefficients as rationals (unicode minus)
+    names = {'\u27e8lt\u00b2\u03b8C P\u2081\u2082\u27e9': '<lt^2 th C P12>', '\u27e8lt\u00b3C K\u2082\u27e9': '<lt^3 C K2>',
+             '\u27e8lt\u00b3\u03b8\u00b3C\u27e9': '<lt^3 th^3 C>', '\u27e8lt\u2074\u03b8K\u2082\u27e9': '<lt^4 th K2>',
+             '\u27e8lt\u2075D\u2083\u27e9': '<lt^5 D3>', '\u27e8lt\u2075\u03b8C\u27e9': '<lt^5 th C>'}
+    tab378 = {}
     for line in txt.splitlines():
-        if line.startswith('|') and line.count('|') >= 6:
+        if line.startswith('|'):
             cells = [c.strip() for c in line.strip().strip('|').split('|')]
-            rows.append(cells)
-    tab378 = json.load(open(os.path.join(HERE, 'omega7_weight8_review_378table.json')))
+            if cells[0] in names:
+                tab378[names[cells[0]]] = [c.replace('\u2212', '-') for c in cells[1:5]]
+    check('CMP0 all six rows of #378 parsed from the note', sorted(tab378) == sorted(names.values()), str(len(tab378)))
     allok = True
     for label, (name, j, cA, cB) in store.items():
         ref = tuple(Fr(x) for x in tab378[label])
