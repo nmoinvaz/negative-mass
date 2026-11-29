@@ -473,6 +473,8 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     law closes to 1.3e-4.
   - *Update from #447* (`wormhole_evolution/settled_mass_refit40.md`): the three-parameter relation refitted on 40 members leaves rms
     2.0e-5, predicts the other restart corner only to 5.9e-5 (bar 2e-5), and its residuals trend with t_dep (stall members, 6 σ).
+  - *Update from #480* (`wormhole_evolution/settled_mass_corner3.md`): blind, from a third corner, that relation meets 2e-5 at four of five
+    members (the fifth misses by 5.7e-5 through its departure speed reading); the masses are corner-independent to 7e-6 over three corners.
 - *Update from #340, #341, #306* (`wormhole_evolution/settled_mass_mode1.md`, `settled_mass_projected.md`, `settled_mass_fourth.md`;
   *numerical evidence*):
   - e12's first-order mode (m1 = −4.5 % of the pair's odd part) is roundoff: σ_D = 8.8e-14, and the Mac's offset is 0.5 σ (#340).

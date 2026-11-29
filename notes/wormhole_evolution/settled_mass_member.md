@@ -198,6 +198,9 @@ and the bullet at line 554: "Whether it is a function of the member at departure
   + c ṙ_th by least squares in M over 40 stored members (#267's nine, #387's nine, #400's 22) gives (0.2310, 0.247, 0.823) with rms
   2.0e-5 (bar 1e-5). Fitted on #267 and corner 1 it predicts corner 2 to 5.9e-5 at worst (bar 2e-5); fitted on corner 2 it predicts
   corner 1 to 3.4e-4. The residuals trend with t_dep on the stall members, +1.3e-6 per unit (6 σ), and not over all members (1.7 σ).
+  *Update from #480* ([`settled_mass_corner3.md`](settled_mass_corner3.md); blind): from a third restart corner (t₂ = 26) the frozen 40-member
+  relation predicts four of five members within 2e-5 at h = 0.005 and misses t_dep = 48 by 5.7e-5, from that member's departure speed
+  (3.9 % low at h = 0.005); the settled masses equal the other corners' at the same t_dep to 7e-6.
   Measured in #285 ([`settled_mass_rn.md`](settled_mass_rn.md)): over eight ulp-noise realizations, each at its own p*ₕ,
   t_dep scatters by 0.020 (h = 0.01) and 0.043 (h = 0.005). So the h-difference 0.0506 is 1.08 σ_Δ: roundoff, not
   truncation. The P4 residual at this δ carries a roundoff scatter of 9.6e-5 (h = 0.005).

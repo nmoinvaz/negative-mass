@@ -96,17 +96,17 @@ def analyze(raw):
             if m["M_pred"] is not None:
                 m["M_pred"] = rel(m["h"], m["r_th"], m["g1"], m["speed"])
     plate, blind_ok, runs_ok = {}, True, True
+    gate = [int(k) for k, v in P["gate"].items() if v]
     for key, m in members.items():
         p = os.path.join(W, "runs", f"h{m['h']:g}", f"t{m['target']}", "member.json")
         if not os.path.exists(p):
-            runs_ok = False
+            runs_ok &= m["target"] not in gate           # the README's RUNS: every gating member chained (a non-gating one is not)
             continue
         J = json.load(open(p))
         plate[key] = J["M_end"]
         blind_ok &= J.get("pred_sha256") == sha(pj)
-    gate = [int(k) for k, v in P["gate"].items() if v]
     ok = runs_ok and len(gate) >= 4
-    print(f"[{'pass' if ok else 'FAIL'}] RUNS: member.json for every predicted member {runs_ok}; gating targets {gate} (bar: at least 4)")
+    print(f"[{'pass' if ok else 'FAIL'}] RUNS: member.json for every gating member {runs_ok}; gating targets {gate} (bar: at least 4)")
     bad += [] if ok else ["RUNS"]
     print(f"[{'pass' if blind_ok else 'FAIL'}] BLIND: every chain recorded the sha256 of the pushed prediction.json")
     bad += [] if blind_ok else ["BLIND"]
@@ -138,6 +138,12 @@ def analyze(raw):
                     J = json.load(open(pth))
                     cmp.append((m["target"], src, plate[key] - J["M_end"], m["t_dep"] - J["t_dep"]))
         print(f"  (reported) CORNER at h = {h:g}: M (corner 26) - M (other corner) at the same target: " + ", ".join(f"t {t} vs {s}: {d:+.2e} (dt_dep {dt:+.3f})" for t, s, d, dt in sorted(cmp)))
+    # post hoc (gates nothing): the departure speeds per h, and the h = 0.005 prediction with each member's speed from h = 0.01
+    for k in gate:
+        a, b_ = members.get(f"h0.01_t{k}"), members.get(f"h0.005_t{k}")
+        if a and b_ and f"h0.005_t{k}" in plate:
+            alt = rel(0.005, b_["r_th"], b_["g1"], a["speed"])
+            print(f"  (post hoc) t {k}: speed h 0.01 {a['speed']:.4e}, h 0.005 {b_['speed']:.4e} ({b_['speed'] / a['speed'] - 1:+.2%}); h 0.005 miss with h 0.01's speed {plate[f'h0.005_t{k}'] - alt:+.2e}")
     print(f"\nfailed {bad}; mutation {MUT}")
     return 1 if bad else 0
 

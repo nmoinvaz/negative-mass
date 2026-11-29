@@ -1,0 +1,16 @@
+[pass] PL: planted misses +1e-5, -3e-5 recovered: [(32, 1.0000000000010001e-05), (36, -3.0000000000030003e-05)]; relation at (1, 0, 0) = M0
+[pass] RUNS: member.json for every gating member True; gating targets [32, 36, 40, 44, 48] (bar: at least 4)
+[pass] BLIND: every chain recorded the sha256 of the pushed prediction.json
+  (reported) PRED h = 0.01: misses M - M_pred t 32: +7.75e-06, t 36: -1.98e-06, t 40: +2.24e-05, t 44: +3.29e-05, t 48: +2.24e-05; worst 3.29e-05 (bar 2e-05); trend +1.61e-06 per unit t_dep
+  (reported) #400's relation at h = 0.01: t 32: +6.37e-05, t 36: +5.65e-05, t 40: +8.26e-05, t 44: +9.43e-05, t 48: +8.51e-05
+  (reported) CORNER at h = 0.01: M (corner 26) - M (other corner) at the same target: t 32 vs #387: +1.29e-05 (dt_dep +0.018), t 36 vs #387: -2.27e-05 (dt_dep -0.002), t 36 vs #400: -1.78e-05 (dt_dep -0.001), t 40 vs #400: -5.71e-06 (dt_dep -0.002), t 44 vs #400: +7.29e-06 (dt_dep -0.005), t 48 vs #400: -3.94e-06 (dt_dep +0.008)
+[FAIL] PRED h = 0.005: misses M - M_pred t 32: -1.61e-05, t 36: -5.87e-06, t 40: +4.94e-06, t 44: +4.77e-06, t 48: +5.67e-05; worst 5.67e-05 (bar 2e-05); trend +3.91e-06 per unit t_dep
+  (reported) #400's relation at h = 0.005: t 32: +3.98e-05, t 36: +5.26e-05, t 40: +6.52e-05, t 44: +6.63e-05, t 48: +1.17e-04
+  (reported) CORNER at h = 0.005: M (corner 26) - M (other corner) at the same target: t 32 vs #387: -5.68e-06 (dt_dep -0.000), t 36 vs #387: -7.02e-06 (dt_dep +0.000), t 36 vs #400: -6.95e-06 (dt_dep -0.001), t 40 vs #400: -1.33e-06 (dt_dep -0.001), t 44 vs #400: -3.00e-06 (dt_dep +0.006), t 48 vs #400: -6.82e-06 (dt_dep +0.020)
+  (post hoc) t 32: speed h 0.01 1.4764e-03, h 0.005 1.4767e-03 (+0.02%); h 0.005 miss with h 0.01's speed -1.59e-05
+  (post hoc) t 36: speed h 0.01 1.5177e-03, h 0.005 1.5180e-03 (+0.02%); h 0.005 miss with h 0.01's speed -5.66e-06
+  (post hoc) t 40: speed h 0.01 1.5405e-03, h 0.005 1.5407e-03 (+0.01%); h 0.005 miss with h 0.01's speed +5.13e-06
+  (post hoc) t 44: speed h 0.01 1.5516e-03, h 0.005 1.5526e-03 (+0.06%); h 0.005 miss with h 0.01's speed +5.59e-06
+  (post hoc) t 48: speed h 0.01 1.5620e-03, h 0.005 1.5018e-03 (-3.86%); h 0.005 miss with h 0.01's speed +4.82e-06
+
+failed ['PRED']; mutation None
