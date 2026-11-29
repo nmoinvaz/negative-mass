@@ -1,0 +1,82 @@
+A. M = r_AH / 2 at the start, maximum and end of the last trapped stretch, at the smallest included d (r_AH = 2 M)
+series                 n  RC LTd      d_lo      d_hi  M_start    M_max    M_end r_AH max min M_max      at d
+B 0.175 h 0.01 X 30   54  27  27  6.97e-13  9.82e-03   0.6010   0.6010   0.3232   1.2020    0.5222  9.82e-03
+B 0.175 h 0.005 X 30  50  29  21  1.23e-10  9.81e-03   0.5723   0.5723   0.3117   1.1445    0.5222  9.81e-03
+B 0.2 h 0.01 X 30     39  22  17  2.38e-11  9.60e-03   0.6420   0.6420   0.3621   1.2840    0.5375  9.60e-03
+B 0.2 h 0.005 X 30    40  17  23  6.92e-10  9.59e-03   0.6123   0.6123   0.3425   1.2245    0.5375  9.59e-03
+B 0.175 h 0.01 X 60   56  33  23  1.00e-13  9.82e-03   0.6112   0.6112   0.3364   1.2225    0.5222  9.82e-03
+B 0.2 h 0.01 X 60     53  36  17  1.00e-13  9.60e-03   0.6910   0.6910   0.3807   1.3821    0.5375  9.60e-03
+B 0.155 h 0.01 X 30   20  12   8  2.73e-10  3.83e-04   0.5373   0.5373   0.2905   1.0746    0.5169  1.00e-06
+B 0.155 h 0.005 X 30  20  12   8  2.73e-10  3.83e-04   0.5373   0.5373   0.2837   1.0746    0.5169  1.00e-06
+
+B. Verdict quantity M_max: the declared test, the logarithmic fit M = c + kappa ln d over d <= 1e6 d_lo, and the local slopes
+series               outcome     S1   M_gap   kappa6      c6   rrel6     gam3     rms3 dM/decade
+B 0.175 h 0.01 X 30      log  0.064  0.5810 -0.00516  0.4551  0.0019 -0.00950  4.2e-05    0.0119
+B 0.175 h 0.005 X 30     log  0.060  0.5540 -0.00264  0.5017  0.0152 -0.00915  4.4e-04    0.0061
+B 0.2 h 0.01 X 30        log  0.081  0.6161 -0.00655  0.4737  0.0134 -0.01406  1.7e-04    0.0151
+B 0.2 h 0.005 X 30       log  0.095  0.5805 -0.00464  0.5003  0.0153 -0.01382  4.7e-04    0.0107
+B 0.175 h 0.01 X 60      log  0.054  0.6007 -0.00542  0.4491  0.0010 -0.00930  9.2e-04    0.0125
+B 0.2 h 0.01 X 60        log  0.086  0.6714 -0.00873  0.4287  0.0007 -0.01338  5.1e-04    0.0201
+B 0.155 h 0.01 X 30    limit  0.029  0.5289 -0.00002  0.5283  0.0099 -0.00543  2.6e-04    0.0001
+B 0.155 h 0.005 X 30   limit  0.029  0.5290 -0.00002  0.5283  0.0099 -0.00543  2.6e-04    0.0001
+kappa6: dM/d ln d over the six lowest decades (negative: M rises toward the edge); dM/decade = -kappa6 ln 10; gam3: log-log slope over the three lowest decades;
+S1: (max - min) / mean of M_max over the three lowest decades (bar 0.05 for LIMIT); rrel6: rms of the log fit over the mean.
+
+C. Error bars on M_max
+(1) reader bias on planted Schwarzschild, bar_r = 0.5 (h x+ / r^2)^2 + 2e-4 on r_AH / r, evaluated at the point of the smallest d (x_max, r_max); M error = M_max x bar
+series                 x_max   r_max     bar_r     M err
+B 0.175 h 0.01 X 30   22.900  1.2020  1.28e-02  7.67e-03
+B 0.175 h 0.005 X 30  18.020  1.1445  2.57e-03  1.47e-03
+B 0.2 h 0.01 X 30     22.090  1.2840  9.18e-03  5.89e-03
+B 0.2 h 0.005 X 30    18.430  1.2245  2.09e-03  1.28e-03
+B 0.175 h 0.01 X 60   24.660  1.2225  1.38e-02  8.44e-03
+B 0.2 h 0.01 X 60     28.430  1.3821  1.13e-02  7.79e-03
+B 0.155 h 0.01 X 30   15.670  1.0746  9.41e-03  5.06e-03
+B 0.155 h 0.005 X 30  15.665  1.0746  2.50e-03  1.34e-03
+(2) the h difference: |M_max(h = 0.005) - M_max(h = 0.01)|, the h = 0.01 series interpolated in ln d at the h = 0.005 distances (X = 30); `agree`: both neighbors carry the same label,
+    `boundary`: a neighbor has the other label (RC against LTd at the merge gap, where the label flips between the h)
+B        n agree       max    median  n bdry       max      d of boundary points    d from      d to
+0.175         45  6.39e-05  5.46e-06       5  1.53e-02      4.47e-06 .. 4.47e-06  1.23e-10  9.81e-03
+0.2           38  4.84e-04  7.21e-06       2  1.55e-02      1.65e-05 .. 1.65e-05  6.92e-10  9.59e-03
+0.155         19  8.16e-06  3.33e-06       1  4.71e-06      3.83e-06 .. 3.83e-06  2.73e-10  3.83e-04
+(3) the X difference: |M_max(X = 60) - M_max(X = 30)| at the same A (the same d), h = 0.01, where the X = 30 stretch ends before x+ = 29
+B              max    median  n common  n gated
+0.175     0.00e+00  0.00e+00        39       39
+0.2       0.00e+00  0.00e+00        20       20
+
+D. Sliding three-decade windows of the log-log slope gam of M_max against d (window k covers d_lo 10^(k-1) to d_lo 10^(k+2); negative: M rises toward the edge)
+series                     w0       w1       w2       w3       w4       w5       w6       w7   (n points in the window)
+B 0.175 h 0.01 X 30   -0.0095  -0.0095  -0.0093  -0.0085  -0.0032   0.0024   0.0048  -0.0023   (7 7 8 9 28 31 30 14)
+B 0.175 h 0.005 X 30  -0.0091  -0.0080  -0.0032   0.0037   0.0048   (12 12 28 29 26)
+B 0.2 h 0.01 X 30     -0.0141  -0.0141  -0.0136  -0.0077  -0.0030   0.0026   (7 6 6 24 23 23)
+B 0.2 h 0.005 X 30    -0.0138  -0.0128  -0.0051   0.0031  -0.0004   (8 9 27 25 27)
+B 0.175 h 0.01 X 60   -0.0093  -0.0095  -0.0094  -0.0092  -0.0082  -0.0024   0.0028   0.0032   (16 6 6 6 7 23 24 24)
+B 0.2 h 0.01 X 60     -0.0134  -0.0137  -0.0141  -0.0142  -0.0139  -0.0125  -0.0055   0.0015   (15 6 7 7 7 7 24 23)
+B 0.155 h 0.01 X 30   -0.0054  -0.0043   0.0031   0.0039   (10 8 6 9)
+B 0.155 h 0.005 X 30  -0.0054  -0.0043   0.0031   0.0039   (10 8 6 9)
+window row layout in the analysis: [d_from, d_to, n, gam, intercept, rms]
+
+E. M_max against the start x+ of the stretch over the six lowest decades (d <= 1e6 d_lo): linear fit M_max = a + b x_start, and x_start against ln d (the #382 law, slope s)
+series                 n         b       rms        s     rms   x_start range
+B 0.175 h 0.01 X 30   16   0.00555   9.8e-04  -0.9287   0.023   10.38 .. 22.90
+B 0.175 h 0.005 X 30  41   0.00157   1.0e-02  -1.1793   1.461    3.63 .. 18.02
+B 0.2 h 0.01 X 30     31   0.00444   1.5e-02  -1.2674   1.574    3.65 .. 22.09
+B 0.2 h 0.005 X 30    33   0.00242   1.2e-02  -1.4187   1.603    3.65 .. 18.43
+B 0.175 h 0.01 X 60   22   0.00580   2.4e-04  -0.9351   0.081   12.81 .. 24.66
+B 0.2 h 0.01 X 60     22   0.00797   4.3e-04  -1.0946   0.103   14.59 .. 28.43
+B 0.155 h 0.01 X 30   19  -0.00006   5.2e-03  -0.9955   0.941    3.61 .. 15.67
+B 0.155 h 0.005 X 30  19  -0.00006   5.2e-03  -0.9954   0.940    3.60 .. 15.67
+b: dM_max per unit x+ of the start; s: d x_start / d ln d; the rms are the spreads about each line (not errors of b or s)
+
+F. The rise against the flat part, the reader bias, and the two rise forms extrapolated to M_max = 1 (r_AH = 2 a); flat = median M_max over 1e-7 <= d <= 1e-3
+series                  flat  M(d_lo)    rise rise/flat bias M err bias/rise rms6 ln-ln rrel6 log  d(M=1) log  d(M=1) pow
+B 0.175 h 0.01 X 30   0.5413   0.6010  0.0597     0.110    7.7e-03     0.128    1.2e-03   1.9e-03     1.3e-46     3.6e-36
+B 0.175 h 0.005 X 30  0.5331   0.5723  0.0392     0.073    1.5e-03     0.037    1.5e-02   1.5e-02     1.1e-82     3.9e-37
+B 0.2 h 0.01 X 30     0.5543   0.6420  0.0877     0.158    5.9e-03     0.067    1.3e-02   1.3e-02     1.3e-35     4.8e-25
+B 0.2 h 0.005 X 30    0.5558   0.6123  0.0564     0.102    1.3e-03     0.023    1.5e-02   1.5e-02     1.6e-47     2.7e-25
+B 0.175 h 0.01 X 60   0.5413   0.6112  0.0700     0.129    8.4e-03     0.121    8.2e-04   9.8e-04     7.6e-45     1.0e-36
+B 0.2 h 0.01 X 60     0.5543   0.6910  0.1367     0.247    7.8e-03     0.057    7.9e-04   7.0e-04     3.8e-29     1.0e-25
+B 0.155 h 0.01 X 30   0.5313   0.5373  0.0060     0.011    5.1e-03     0.845    1.0e-02   9.9e-03         nan     6.1e-60
+B 0.155 h 0.005 X 30  0.5313   0.5373  0.0060     0.011    1.3e-03     0.224    1.0e-02   9.9e-03         nan     6.2e-60
+rise: M_max at d_lo minus the flat part; bias M err: the planted-Schwarzschild bar (section C) times M_max at d_lo; rms6 ln-ln: rms of the growth-power fit, rrel6 log: relative rms of the log fit (both over six decades);
+d(M=1): where each form fitted over the lowest decades reaches M_max = 1 (log: c6 + kappa6 ln d; power: M(d_lo) (d / d_lo)^gam3). Rows with a bend inside the six decades (h = 0.005) extrapolate the wrong slope.

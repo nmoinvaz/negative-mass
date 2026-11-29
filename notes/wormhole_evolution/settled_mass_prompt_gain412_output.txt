@@ -1,0 +1,37 @@
+[pass] ZP1: planted line start = -3 + (-0.95) ln d on the six reads: the fit returns s, the interpolation and the quadratic return the gain 4.3749 from 1e-6 to 1e-8  (s -0.950000000, rms 3.2e-15, gain by interpolation 4.374911677, by quadratic 4.374911677)
+[pass] ZP2: planted curved law (slope -0.95, curvature 0.02 per e-fold^2): the line over the six reads has s = -1.0473 (explicit sums -1.0473); the quadratic returns the gain 4.3749; the interpolation is within q x gap^2 / 4  (line -1.0473, quadratic gain 4.374912 (want 4.374912), q +0.02000, interpolation error 0.00262 <= 0.01004)
+[pass] ZP3: planted line read with the edge moved by 2.07e-11: the slope moves by -0.01284 (explicit sums -0.01284), more than 1e-3  (slope -0.96284)
+
+B 0.175 h 0.005: edge #382 0.050123330052455964 (bracket width 6.01e-11), edge #395 0.050123330073165176 (width 9.61e-11), difference +2.071e-11
+   common bracket 0.050123330025106265 to 0.05012333008249219, width 5.74e-11, midpoint 0.05012333005379922
+[pass] Z1a: B 0.175 h 0.005: #382's fit reproduced by its code: s = -0.9255, rms 0.017, 6 reads  (s -0.9255, c -3.091, rms 0.0168, 6 reads, dist 5.778e-07 to 1.502e-10)
+   #382's reads: bise_dn_009 d 5.778e-07 start 10.175, bise_dn_010 d 8.569e-08 start 11.990, bise_dn_013 d 2.418e-08 start 13.155, bise_dn_015 d 8.801e-09 start 14.085, bise_dn_016 d 1.111e-09 start 15.980, bise_dn_019 d 1.502e-10 start 17.835
+[pass] Z2a: B 0.175 h 0.005: #395's start gain reproduced: 4.345 (implied s = gain / ln 100 = -0.9435)  (gain 4.3450, starts 9.625 at 0.050122330073165175, 13.970 at 0.050123320073165174; implied s -0.9435)
+   SG2 as stored: line predicts 4.262, observed 4.345, difference +0.083, bar 3 sqrt2 rms = 0.071
+[pass] Z3a: B 0.175 h 0.005: #382's 7 records within 2 widths <= d <= 2e-06, interpolated in ln d, predict #395's gain within 0.046 (0.01 in s)  (predicted starts 9.612, 13.969 against 9.625, 13.970; gain 4.357 against 4.345, difference +0.012)
+[pass] Z4a: B 0.175 h 0.005: the quadratic in ln d over the same records gives the secant slope from 1e-6 to 1e-8 within 0.01 of #395's -0.9431  (quadratic: c 11.819, s -0.9475, q -0.0038 per e-fold^2, rms 0.0227; secant -0.9475, gain 4.365; the line over the six reads: -0.9255)
+   line over the same 7 records: s -0.9338 (rms 0.040); over #382's six reads -0.9255; quadratic secant -0.9475; #395 -0.9431
+[pass] Z6a: B 0.175 h 0.005: at the two reference points the records of #382 and #395 are the same (A, label, every stretch)  (ref_m: A equal True, label ET/ET, stretches equal True; ref_p: A equal True, label ET/ET, stretches equal True)
+[FAIL] (supplementary) Z7a: B 0.175 h 0.005: the edge inside the common bracket moves the six-read line by at most 0.01 (#382's s -0.9255); the edge alone does not explain the gap  (e395 -0.9380 (6 reads), common lo -0.9064 (6 reads), common hi -0.9432 (6 reads), common mid -0.9263 (6 reads); range 0.0369)
+   post hoc, the line over #382's bise reads by edge: e382: all -0.9255 (6), d >= 10 widths -0.9273 (5); e395: all -0.9380 (6), d >= 10 widths -0.9298 (5); common lo: all -0.9064 (6), d >= 10 widths -0.9239 (5); common hi: all -0.9432 (6), d >= 10 widths -0.9309 (5)
+[FAIL] (supplementary) Z8a: B 0.175 h 0.005: post hoc: dropping the reads closer than 10 bracket widths, the line over #382's bise reads moves by at most 0.01 across the edges (and meets #395's secant -0.9431 to 0.01)  (range 0.0071; e382 -0.9273, e395 -0.9298, common lo -0.9239, common hi -0.9309)
+   quadratic secant against the upper limit of the window: d <= 1.6e-06: 7 reads, secant -0.9475; d <= 2.0e-06: 7 reads, secant -0.9475; d <= 3.0e-06: 7 reads, secant -0.9475; d <= 5.0e-06: 18 reads, secant -1.0104
+   secant slopes of adjacent records by decade of d: 1e-10: +0.927 (n 1); 1e-9: +0.916 (n 1); 1e-8: +0.920 (n 2); 1e-7: +0.988 (n 2)
+
+B 0.175 h 0.01: edge #382 0.05013786816282728 (bracket width 6.01e-11), edge #395 0.05013786815472639 (width 9.61e-11), difference -8.101e-12
+   common bracket 0.05013786813279019 to 0.05013786819286438, width 6.01e-11, midpoint 0.05013786816282728
+[pass] Z1b: B 0.175 h 0.01: #382's fit reproduced by its code: s = -0.9430, rms 0.024, 5 reads  (s -0.9430, c -3.373, rms 0.0238, 5 reads, dist 8.691e-07 to 1.502e-10)
+   #382's reads: bise_dn_008 d 8.691e-07 start 9.770, bise_dn_010 d 3.769e-07 start 10.590, bise_dn_011 d 1.309e-07 start 11.600, bise_dn_012 d 7.840e-09 start 14.190, bise_dn_016 d 1.502e-10 start 17.970
+[pass] Z2b: B 0.175 h 0.01: #395's start gain reproduced: 4.340 (implied s = gain / ln 100 = -0.9424)  (gain 4.3400, starts 9.630 at 0.050136868154726386, 13.970 at 0.050137858154726385; implied s -0.9424)
+   SG2 as stored: line predicts 4.343, observed 4.340, difference -0.003, bar 3 sqrt2 rms = 0.101
+[FAIL] Z3b: B 0.175 h 0.01: #382's records, interpolated in ln d, predict #395's starts at 1e-6 and 1e-8  (no bracketing reads (the reads span 1.50e-10 to 8.69e-07; sg at 1.000e-06, 1.001e-08))
+[pass] Z4b: B 0.175 h 0.01: the quadratic in ln d over the same records gives the secant slope from 1e-6 to 1e-8 within 0.01 of #395's -0.9426  (quadratic: c 11.820, s -0.9388, q +0.0009 per e-fold^2, rms 0.0228; secant -0.9388, gain 4.323; the line over the six reads: -0.9430)
+   line over the same 5 records: s -0.9430 (rms 0.024); over #382's six reads -0.9430; quadratic secant -0.9388; #395 -0.9426
+[pass] Z6b: B 0.175 h 0.01: at the two reference points the records of #382 and #395 are the same (A, label, every stretch)  (ref_m: A equal True, label ET/ET, stretches equal True; ref_p: A equal True, label ET/ET, stretches equal True)
+[FAIL] (supplementary) Z7b: B 0.175 h 0.01: the edge inside the common bracket moves the six-read line by at most 0.01 (#382's s -0.9430); the edge alone does not explain the gap  (e395 -0.9373 (5 reads), common lo -0.9203 (5 reads), common hi -0.9622 (5 reads), common mid -0.9430 (5 reads); range 0.0419)
+   post hoc, the line over #382's bise reads by edge: e382: all -0.9430 (5), d >= 10 widths -0.9360 (4); e395: all -0.9373 (5), d >= 10 widths -0.9358 (4); common lo: all -0.9203 (5), d >= 10 widths -0.9352 (4); common hi: all -0.9622 (5), d >= 10 widths -0.9368 (4); I394 fine: all -0.9277 (5), d >= 10 widths -0.9355 (4)
+[pass] (supplementary) Z8b: B 0.175 h 0.01: post hoc: dropping the reads closer than 10 bracket widths, the line over #382's bise reads moves by at most 0.01 across the edges (and meets #395's secant -0.9426 to 0.01)  (range 0.0016; e382 -0.9360, e395 -0.9358, common lo -0.9352, common hi -0.9368, I394 fine -0.9355)
+   quadratic secant against the upper limit of the window: d <= 3.0e-06: 6 reads, secant -0.9704; d <= 5.0e-06: 13 reads, secant -1.0242
+   secant slopes of adjacent records by decade of d: 1e-9: +0.956 (n 1); 1e-8: +0.920 (n 1); 1e-7: +0.968 (n 2)
+
+17 checks (13 gate): FAILED: Z3b

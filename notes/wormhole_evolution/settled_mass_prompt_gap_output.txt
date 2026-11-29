@@ -1,0 +1,80 @@
+-- planted, h = 0.01
+[pass] PG1: planted Schwarzschild r_h = 4 (exact, D = 4, h = 0.01): r_AH at the start, maximum and end = r_h and M = r_h / 2, every column within bar_r(h, x+, r_h)  (r start/max/end 4.000014/4.000434/4.000434, M 2.000007/2.000217/2.000217, worst (|r/L - 1| - bar) -1.97e-04 (max |r/L - 1| 1.09e-04), stretch 2.01-29.99, cols 2799, multi 0)
+[pass] PG2: planted Schwarzschild r_h = 1 (exact, D = 4, h = 0.01): r_AH at the start, maximum and end = r_h and M = r_h / 2, every column within bar_r(h, x+, r_h)  (r start/max/end 1.000220/1.014131/1.014131, M 0.500110/0.507065/0.507065, worst (|r/L - 1| - bar) -1.82e-04 (max |r/L - 1| 1.41e-02), stretch 2.01-22.29, cols 2029, multi 0)
+[pass] PT1: synthetic table (two stretches, inner crossing r = 0.3 in every column, a gap of 0.3, h = 0.01): the last stretch's r_AH start/max/end = (0.9, 1.3, 0.7), M = r/2, 2 stretches  (got (0.9, 1.3, 0.7000000000000001), stretches 2, multi columns 272)
+[pass] PT1: synthetic table (two stretches, inner crossing r = 0.3 in every column, a gap of 0.3, h = 0.005): the last stretch's r_AH start/max/end = (0.9, 1.3, 0.7), M = r/2, 2 stretches  (got (0.9, 1.3, 0.7000000000000001), stretches 2, multi columns 542)
+[pass] PS1: planted plateau M = 0.45 (noise 2e-3 multiplicative) over 13 decades: LIMIT, M_gap = 0.45 within 1 %  (limit, M_gap 0.4500891466303025)
+[pass] PS2: planted power law M = 2 d^0.1 (noise 2e-3) over 13 decades: POWER, exponent within 0.005 and prefactor within 3 %  (power, gam 0.10001868089640112, a 2.000396104638513)
+[pass] PS3: planted plateau plus power M = 0.3 + 0.5 d^0.25 (noise 2e-3): LIMIT in the last three decades with M_gap = 0.3 within 1 %  (limit, M_gap 0.29981157236881684)
+[pass] PS4: planted logarithm M = 0.05 + 0.04 ln(d / 1e-15) (noise 2e-3, M falls toward the edge): LOG, kappa within 1e-3 and the intercept 0.05 + 0.04 ln(1e15) within 3e-3  (log, kappa 0.039984717443758665, c 1.4310109686260102, rms6 0.20881980199674857)
+[pass] PS5: planted growth M = 0.45 (d / 1e-15)^-0.1 (M rises toward the edge as a power): not LIMIT, not POWER (gam < 0)  (neither, gam6 -0.10001019145774241)
+[pass] PS8: planted logarithmic rise M = 0.5 - 0.02 ln(d / 1e-9) (noise 2e-3, M rises toward the edge): LOG, kappa within 5e-4 and M_min at the largest d  (log, kappa -0.020028060786073328, M_min 0.17791190049066738 at 0.01)
+[pass] PS9: planted oscillation M = 0.45 (1 + 0.3 sin(2 pi log10(d) / 1.5)): NEITHER  (neither, S1 0.5903707553880087, rms6 0.21390755606049328, rrel6 0.20867506893347823)
+[pass] PS6: planted power law below the resolution, M = 2 d^0.004: LIMIT (an exponent under gam_min = 0.007 cannot be told from a plateau by three decades)  (limit, S1 0.025503028374816626)
+[pass] PS7: planted weak power law M = 2 d^0.03 (noise 2e-3), spread 0.2 over the last three decades: POWER (not LIMIT), exponent within 0.005  (power, gam 0.029897008770830506, S1 0.1796047569948792)
+[pass] PA1: rows through `assemble` (law M = 2 d^0.1 in the true distance, five junk rows the rule excludes: inside 2 widths, end top, label ET, beyond dmax, 2 columns): 28 rows kept, POWER, exponent 0.1 within 1e-6  (kept 28, power, gam 0.09999999959678983)
+[pass] PA2: rows through `assemble` with a bracket width of 1e-16 (law M = 2 d^0.1 from 3e-13, two rows at 1e-14 and 3e-16 below d_floor = 1e-13): 30 rows kept (the floor, not the bracket, cuts), POWER, exponent 0.1 within 1e-6  (kept 30, power, gam 0.09999999635483323)
+planted: 15 of 15 checks pass
+[pass] G0.h0.01: the planted checks (Schwarzschild r_h = 4 and 1, synthetic table, synthetic series and rows) all pass at h = 0.01
+-- planted, h = 0.005
+[pass] PG1: planted Schwarzschild r_h = 4 (exact, D = 4, h = 0.005): r_AH at the start, maximum and end = r_h and M = r_h / 2, every column within bar_r(h, x+, r_h)  (r start/max/end 4.000003/4.000089/4.000089, M 2.000001/2.000045/2.000045, worst (|r/L - 1| - bar) -1.99e-04 (max |r/L - 1| 2.23e-05), stretch 2.00-30.00, cols 5599, multi 0)
+[pass] PG2: planted Schwarzschild r_h = 1 (exact, D = 4, h = 0.005): r_AH at the start, maximum and end = r_h and M = r_h / 2, every column within bar_r(h, x+, r_h)  (r start/max/end 1.000045/1.004532/1.004532, M 0.500022/0.502266/0.502266, worst (|r/L - 1| - bar) -2.05e-04 (max |r/L - 1| 4.53e-03), stretch 2.00-30.00, cols 5599, multi 0)
+[pass] PT1: synthetic table (two stretches, inner crossing r = 0.3 in every column, a gap of 0.3, h = 0.01): the last stretch's r_AH start/max/end = (0.9, 1.3, 0.7), M = r/2, 2 stretches  (got (0.9, 1.3, 0.7000000000000001), stretches 2, multi columns 272)
+[pass] PT1: synthetic table (two stretches, inner crossing r = 0.3 in every column, a gap of 0.3, h = 0.005): the last stretch's r_AH start/max/end = (0.9, 1.3, 0.7), M = r/2, 2 stretches  (got (0.9, 1.3, 0.7000000000000001), stretches 2, multi columns 542)
+[pass] PS1: planted plateau M = 0.45 (noise 2e-3 multiplicative) over 13 decades: LIMIT, M_gap = 0.45 within 1 %  (limit, M_gap 0.4500891466303025)
+[pass] PS2: planted power law M = 2 d^0.1 (noise 2e-3) over 13 decades: POWER, exponent within 0.005 and prefactor within 3 %  (power, gam 0.10001868089640112, a 2.000396104638513)
+[pass] PS3: planted plateau plus power M = 0.3 + 0.5 d^0.25 (noise 2e-3): LIMIT in the last three decades with M_gap = 0.3 within 1 %  (limit, M_gap 0.29981157236881684)
+[pass] PS4: planted logarithm M = 0.05 + 0.04 ln(d / 1e-15) (noise 2e-3, M falls toward the edge): LOG, kappa within 1e-3 and the intercept 0.05 + 0.04 ln(1e15) within 3e-3  (log, kappa 0.039984717443758665, c 1.4310109686260102, rms6 0.20881980199674857)
+[pass] PS5: planted growth M = 0.45 (d / 1e-15)^-0.1 (M rises toward the edge as a power): not LIMIT, not POWER (gam < 0)  (neither, gam6 -0.10001019145774241)
+[pass] PS8: planted logarithmic rise M = 0.5 - 0.02 ln(d / 1e-9) (noise 2e-3, M rises toward the edge): LOG, kappa within 5e-4 and M_min at the largest d  (log, kappa -0.020028060786073328, M_min 0.17791190049066738 at 0.01)
+[pass] PS9: planted oscillation M = 0.45 (1 + 0.3 sin(2 pi log10(d) / 1.5)): NEITHER  (neither, S1 0.5903707553880087, rms6 0.21390755606049328, rrel6 0.20867506893347823)
+[pass] PS6: planted power law below the resolution, M = 2 d^0.004: LIMIT (an exponent under gam_min = 0.007 cannot be told from a plateau by three decades)  (limit, S1 0.025503028374816626)
+[pass] PS7: planted weak power law M = 2 d^0.03 (noise 2e-3), spread 0.2 over the last three decades: POWER (not LIMIT), exponent within 0.005  (power, gam 0.029897008770830506, S1 0.1796047569948792)
+[pass] PA1: rows through `assemble` (law M = 2 d^0.1 in the true distance, five junk rows the rule excludes: inside 2 widths, end top, label ET, beyond dmax, 2 columns): 28 rows kept, POWER, exponent 0.1 within 1e-6  (kept 28, power, gam 0.09999999959678983)
+[pass] PA2: rows through `assemble` with a bracket width of 1e-16 (law M = 2 d^0.1 from 3e-13, two rows at 1e-14 and 3e-16 below d_floor = 1e-13): 30 rows kept (the floor, not the bracket, cuts), POWER, exponent 0.1 within 1e-6  (kept 30, power, gam 0.09999999635483323)
+planted: 15 of 15 checks pass
+[pass] G0.h0.005: the planted checks (Schwarzschild r_h = 4 and 1, synthetic table, synthetic series and rows) all pass at h = 0.005
+-- X30_B0.175_h0.01: edge 0.05013786814193556 (width 5.55e-17, I394 fine), read 61, included 54, excluded {'end': 7}
+[pass] G1.X30_B0.175_h0.01: every rerun point has its stored label  (61 of 61 labels, 61 of 61 stretch lists, 9 of 9 bit-equal crossings)
+[pass] G3.X30_B0.175_h0.01: coverage: span >= 6 decades and >= 2 points in each of the six lowest decades above d_lo  (span 10.15, per decade [2, 2, 3, 2, 3, 4], d_lo 6.97e-13, d_hi 9.82e-03)
+-- X30_B0.175_h0.005: edge 0.050123330052455964 (width 6.01e-11, I382 et), read 50, included 50, excluded {}
+[pass] G1.X30_B0.175_h0.005: every rerun point has its stored label  (50 of 50 labels, 50 of 50 stretch lists, 9 of 9 bit-equal crossings)
+[pass] G3.X30_B0.175_h0.005: coverage: span >= 6 decades and >= 2 points in each of the six lowest decades above d_lo  (span 7.90, per decade [5, 3, 4, 5, 19, 5], d_lo 1.23e-10, d_hi 9.81e-03)
+-- X30_B0.2_h0.01: edge 0.0676319331457008 (width 8.33e-17, I394 fine), read 43, included 39, excluded {'end': 4}
+[pass] G1.X30_B0.2_h0.01: every rerun point has its stored label  (43 of 43 labels, 43 of 43 stretch lists, 8 of 8 bit-equal crossings)
+[pass] G3.X30_B0.2_h0.01: coverage: span >= 6 decades and >= 2 points in each of the six lowest decades above d_lo  (span 8.61, per decade [3, 2, 2, 2, 2, 20], d_lo 2.38e-11, d_hi 9.60e-03)
+-- X30_B0.2_h0.005: edge 0.06761884397217777 (width 8.14e-11, I382 et), read 40, included 40, excluded {}
+[pass] G1.X30_B0.2_h0.005: every rerun point has its stored label  (38 of 38 labels, 38 of 38 stretch lists, 8 of 8 bit-equal crossings)
+[pass] G3.X30_B0.2_h0.005: coverage: span >= 6 decades and >= 2 points in each of the six lowest decades above d_lo  (span 7.14, per decade [2, 2, 4, 3, 20, 2], d_lo 6.92e-10, d_hi 9.59e-03)
+-- X60_B0.175_h0.01: edge 0.05013786814193556 (width 5.55e-17, I394 fine), read 75, included 56, excluded {'floor': 19}
+[pass] G1.X60_B0.175_h0.01: every rerun point has its stored label  (69 of 69 labels, 69 of 69 stretch lists, 4 of 4 bit-equal crossings)
+[pass] G3.X60_B0.175_h0.01: coverage: span >= 6 decades and >= 2 points in each of the six lowest decades above d_lo  (span 10.99, per decade [12, 2, 2, 2, 2, 2], d_lo 1.00e-13, d_hi 9.82e-03)
+-- X60_B0.2_h0.01: edge 0.06763193314570577 (width 8.33e-17, I394 fine), read 68, included 53, excluded {'floor': 15}
+[pass] G1.X60_B0.2_h0.01: every rerun point has its stored label  (66 of 66 labels, 66 of 66 stretch lists, 4 of 4 bit-equal crossings)
+[pass] G3.X60_B0.2_h0.01: coverage: span >= 6 decades and >= 2 points in each of the six lowest decades above d_lo  (span 10.98, per decade [11, 2, 2, 2, 3, 2], d_lo 1.00e-13, d_hi 9.60e-03)
+-- X30_B0.155_h0.01: edge 0.03827086437981991 (width 7.81e-11, I395 edge), read 20, included 20, excluded {}
+[pass] G1.X30_B0.155_h0.01: every rerun point has its stored label  (19 of 19 labels, 19 of 19 stretch lists, 2 of 2 bit-equal crossings)
+[pass] G3.X30_B0.155_h0.01: coverage: span >= 6 decades and >= 2 points in each of the six lowest decades above d_lo  (span 6.15, per decade [4, 4, 2, 2, 2, 5], d_lo 2.73e-10, d_hi 3.83e-04)
+-- X30_B0.155_h0.005: edge 0.038255375731614846 (width 7.81e-11, I395 edge), read 20, included 20, excluded {}
+[pass] G1.X30_B0.155_h0.005: every rerun point has its stored label  (19 of 19 labels, 19 of 19 stretch lists, 2 of 2 bit-equal crossings)
+[pass] G3.X30_B0.155_h0.005: coverage: span >= 6 decades and >= 2 points in each of the six lowest decades above d_lo  (span 6.15, per decade [4, 4, 2, 2, 2, 5], d_lo 2.73e-10, d_hi 3.83e-04)
+
+verdicts on M_max (last three decades: d <= 1e3 d_lo; six decades: d <= 1e6 d_lo)
+series                       n      d_lo      S1    M_gap     gam6    rms6     kap6   rrel6  outcome
+X30_B0.175_h0.01            54  6.97e-13   0.064   0.5810  -0.0091  0.0012  -0.0052  0.0019  log
+X30_B0.175_h0.005           50  1.23e-10   0.060   0.5540  -0.0048  0.0152  -0.0026  0.0152  log
+X30_B0.2_h0.01              39  2.38e-11   0.081   0.6161  -0.0112  0.0132  -0.0065  0.0134  log
+X30_B0.2_h0.005             40  6.92e-10   0.095   0.5805  -0.0081  0.0151  -0.0046  0.0153  log
+X60_B0.175_h0.01            56  1.00e-13   0.054   0.6007  -0.0094  0.0008  -0.0054  0.0010  log
+X60_B0.2_h0.01              53  1.00e-13   0.086   0.6714  -0.0137  0.0008  -0.0087  0.0007  log
+X30_B0.155_h0.01            20  2.73e-10   0.029   0.5289  -0.0000  0.0100  -0.0000  0.0099  limit
+X30_B0.155_h0.005           20  2.73e-10   0.029   0.5290  -0.0000  0.0100  -0.0000  0.0099  limit
+[pass] G5.B0.175: B = 0.175: the two h give the same outcome and the same M_gap (to 0.05) or exponent (to 0.02)  (outcomes log, log)
+[pass] G5.B0.2: B = 0.2: the two h give the same outcome and the same M_gap (to 0.05) or exponent (to 0.02)  (outcomes log, log)
+[pass] G5.B0.155: B = 0.155: the two h give the same outcome and the same M_gap (to 0.05) or exponent (to 0.02)  (M_gap 0.5289 (h 0.01), 0.5290 (h 0.005), rel diff 0.000)
+[pass] G6.B0.175: X = 30 and X = 60 give the same start of the last stretch (x+ and M_start, 1e-12) at the common A, where the X = 30 stretch ends before x+ = 29  (39 of 39 common points)
+[pass] G7.B0.175: X = 30 and X = 60 give the same outcome on M_max  (log (X 30), log (X 60))
+[pass] G6.B0.2: X = 30 and X = 60 give the same start of the last stretch (x+ and M_start, 1e-12) at the common A, where the X = 30 stretch ends before x+ = 29  (39 of 39 common points)
+[pass] G7.B0.2: X = 30 and X = 60 give the same outcome on M_max  (log (X 30), log (X 60))
+
+analyze: 25 checks, 0 fail
