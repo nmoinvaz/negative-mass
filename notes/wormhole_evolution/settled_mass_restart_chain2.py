@@ -232,7 +232,7 @@ def gate_ok(blob, cur, pushed):
 def verify_pred(pred, commit, raw=None):
     """True if `pred` (a file inside the raw repository) is the content of the commit `commit` at its path and the commit is contained in a remote branch."""
     raw = raw or subprocess.run(["git", "-C", os.path.dirname(os.path.abspath(pred)), "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
-    rel = os.path.relpath(os.path.abspath(pred), raw)
+    rel = os.path.relpath(os.path.abspath(pred), raw).replace(os.sep, "/")   # git's <commit>:<path> takes / on every OS (#480)
     blob = subprocess.run(["git", "-C", raw, "show", f"{commit}:{rel}"], capture_output=True).stdout
     pushed = subprocess.run(["git", "-C", raw, "branch", "-r", "--contains", commit], capture_output=True, text=True).stdout.strip()
     return gate_ok(blob, open(pred, "rb").read(), pushed), raw, rel
