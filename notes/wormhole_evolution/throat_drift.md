@@ -12,7 +12,10 @@ Status words as in AGENTS.md: every number below is *numerical evidence*; no sen
 scales as p*ₕ ∝ B^2.04 and B^2.11 (h = 0.00354, 0.00177), so the normal pulse does enter the threshold at second order. The throat radius does not: r_th − 1 at t = 8, 10, 12 scales as B^2.6 to B^2.9 between 0.04 and 0.1, and the speed
 ṙ∞ that dr_th/dτ approaches scales as B^3.16 (declared band 1.8 to 2.4 for both). The extra scan (post hoc) puts the local exponent of r_th − 1 at 2.2 to 2.4 (B = 0.02 to 0.04), 2.5 to 2.8 (0.04 to 0.07), 2.8 to 3.0 (0.07 to 0.1) and 2.2
 to 2.4 (0.1 to 0.2), and ṙ∞ ≈ 0.110 E_net^(3/2) to 0.3 % at B = 0.02, 0.07 and 0.1 (0.093, −15 %, at B = 0.04), with E_net = (B² − A*²) I₂ the energy the two pulses leave. E_net^(3/2) ∝ |B|³: an odd power of B, which an
-expansion in B² excludes, so the speed of the radius is not a perturbative response to the pulse (not established beyond that). What the runs do show:
+expansion in B² excludes, so the speed of the radius is not a perturbative response to the pulse (not established beyond that). *Update from #273*
+(`throat_drift_b3.md`): below B = 0.04 this fit does not converge (B = 0.01, 0.014), and ṙ∞ from it depends on where its window ends
+(+3.9 % at B = 0.04 from t = 11.9 to 14.6). The model-free mean speed over t = 8 to 14 scales as B^2.6 to B^2.7 between 0.01 and 0.04,
+with its local exponent falling to 2.2 to 2.5 at the smallest B, so the |B|³ law is not confirmed there. What the runs do show:
 
 - The tuned throat is quasi-static: on the locus the ghost's energy density is that of a static throat of the same radius, |ρ_g/ρ_eq − 1| ≤ 3e-4 (B = 0.04) and 3.6e-3 (B = 0.1) over t = 8 to 12 (QS met), 1.0e-2 at B = 0.2 (not met).
 - It is not driven by the normal pulse (ρ_n/|ρ_g| = 2e-7 at B = 0.04 and 1e-5 at B = 0.1 at t = 10) and not by the unstable mode (the pair's odd part is at most 7e-5 at B = 0.1 and 3.4e-4 at B = 0.04 for t ≤ 12).
