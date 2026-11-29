@@ -1,0 +1,17 @@
+throat_drift_delta10.py: raw /Users/nathan/Source/negative-mass-raw, mutation None
+[pass] RUNS B = 0: hi - lo 9.31e-13, stopped None, p* 3.604197921231389e-05 equal to I392-win's: True
+[pass] RUNS B = 0.01: hi - lo 5.39e-13, stopped None, p* 1.291556523473181e-04 equal to I273-win's: True
+[pass] RUNS B = 0.014: hi - lo 5.28e-13, stopped None, p* 2.187677560047320e-04 equal to I273-win's: True
+  (reported) ALPHA B = 0: alpha at delta 1e-10 -0.03558 (1e-12: -0.3729); |odd| at t = 14 1.35e-02; |odd| > 3e-4 from t = 11.80
+[FAIL] ALPHA B = 0.01: alpha at delta 1e-10 -0.03107 (1e-12: -0.6975); |odd| at t = 14 1.34e-02; |odd| > 3e-4 from t = 11.80
+  (reported) ALPHA B = 0.014: alpha at delta 1e-10 -0.02933 (1e-12: -0.6647); |odd| at t = 14 1.31e-02; |odd| > 3e-4 from t = 11.81
+[FAIL] VM: the mode-removed V at B = 0.01, delta 1e-10: 4.287123e-05 against #393's 4.292260e-05 (difference -5.14e-08, bar 1e-8)
+
+  post hoc (gates nothing): the same fit with an odd^2 term (the mode's second order), window t = 8 .. 14
+  B = 0: alpha -0.01038, beta(odd^2) -1.721; alpha / alpha(1e-12) = +0.0278
+  B = 0.01: alpha -0.00700, beta(odd^2) -1.657; alpha / alpha(1e-12) = +0.0100
+  B = 0.014: alpha -0.00671, beta(odd^2) -1.589; alpha / alpha(1e-12) = +0.0101
+  B = 0.01: V with alpha odd + beta odd^2 removed, delta 1e-10: 4.308399e-05; delta 1e-12 (alpha odd): 4.292257e-05; difference +1.61e-07
+  B = 0.014: V with alpha odd + beta odd^2 removed, delta 1e-10: 8.930799e-05; delta 1e-12 (alpha odd): 8.898617e-05; difference +3.22e-07
+
+failed ['ALPHA', 'VM']; mutation None
