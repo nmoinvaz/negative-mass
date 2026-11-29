@@ -2,7 +2,7 @@
 """Event-time convergence of #213's collapse control at D = 5 (#231). Uses dn.py, checks.py and expansion.py unchanged. The runs, the
 definitions and the criteria are CRIT and MUTATIONS below, as declared in negative-mass-raw I231-dh610/README.md before the runs of record.
 
-    python3 ct_convergence.py job --kind=normal --ms=0,1,2,3 --out=DIR      streamed runs of the normal pulse A = 0.05 at h = H0 / 2^m
+    python3 ct_convergence.py job --kind=normal --ms=0,1,2,3 --out=DIR [--A=0.05]   streamed runs of the normal pulse A (default 0.05) at h = H0 / 2^m
     python3 ct_convergence.py job --kind=ghost --ms=0,1,2,3 --out=DIR       the S ghost pulse A = -0.05
     python3 ct_convergence.py job --kind=static --ms=0,1,2,3 --out=DIR      no pulse (A = 0): the static wormhole's own truncation collapse
     python3 ct_convergence.py analyze --raw=DIR [--i213=DIR]                every check and table, from the stored runs (exit 1 if a check fails)
@@ -370,6 +370,8 @@ def job(argv):
     a = dict(x.lstrip("-").split("=", 1) for x in argv)
     kind, out = a["kind"], a["out"]
     ms = [int(x) for x in a["ms"].split(",")]
+    if "A" in a and kind in ("normal", "ghost"):                 # #453: the pulse amplitude other than #213's
+        CRIT["A_normal" if kind == "normal" else "A_ghost"] = float(a["A"])
     os.makedirs(out, exist_ok=True)
     for m in ms:
         h = H0 / 2 ** m
