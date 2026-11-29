@@ -530,6 +530,24 @@ def verdict_cmd(raw):
                 v = verdict(rows, dirn)
                 if v["n"]:
                     print(f"   scan {dirn}: first LT {v['first_lt']}, first LT or LTd {v['first_bh']} of {v['n']} points")
+            for dirn in ("dn", "up"):
+                bp = os.path.join(raw, "bisect", f"B{B:g}_h{h:g}_{dirn}.json")
+                if not os.path.exists(bp):
+                    continue
+                bj = json.load(open(bp))
+                lo, hi = sorted((bj["inner0"], bj["outer0"]))
+                span = sorted((r for r in rows if lo <= r["A"] <= hi), key=lambda r: r["A"])
+                runs = []                                   # label runs along A inside the first bracket, lowest A first
+                for r in span:
+                    if runs and runs[-1][0] == r["label"]:
+                        runs[-1][2], runs[-1][4] = r["A"], r["ratio"]
+                    else:
+                        runs.append([r["label"], r["A"], r["A"], r["ratio"], r["ratio"]])
+                e = bj["ends"]
+                print(f"   bisect {dirn}: bracket ({bj['lo']!r}, {bj['hi']!r}) width {bj['width']:.3e} ratio {bj['ratio_lo']:.6f} / {bj['ratio_hi']:.6f}; "
+                      f"ends {e['in']['label']} (in) | {e['out']['label']} (out); {bj['n_runs']} runs; labels seen {bj['labels_seen']}")
+                print("     label runs along A inside the first bracket (A low to high): "
+                      + "; ".join(f"{a} [{r0:.6f}, {r1:.6f}]" for a, _, _, r0, r1 in runs))
     return 0
 
 
