@@ -7,6 +7,7 @@
     python3 settled_mass_prompt_late.py data_id  --B=0.2 --h=0.01              the data against #287's (settled_mass_g.run_real_g)
     python3 settled_mass_prompt_late.py throat_id                              the throat reader against dn.throat_min and throat_locus.sweep
     python3 settled_mass_prompt_late.py analyze  --raw=ROOT [--mutate=NAME]    the checks and the table of outcomes from the stored runs
+    python3 settled_mass_prompt_late.py depth    --bs=0.2 --hs=0.01 [--X=10]       post hoc: trapped depth against dn's event tolerance, per side
 
 The figure (r_- on r_+ = 0 and the throat radius against x+) is made by graph_prompt_late.py in the raw folder I381-mac, which
 imports this module: python graph_prompt_late.py RAWROOT OUT.svg [h] [Bs].
@@ -739,6 +740,35 @@ def analyze_cmd(raw, bs=None, hs=None, planted=True):
     return 1 if bad else 0
 
 
+def depth_cmd(Bs, hs, X=10.0, tol=1e-2):
+    """Post hoc (not in the README's declared table): the depth of the trapped region against dn's event tolerance, per side.
+    q = min over alive cells of max(r_+, r_-) (cell-centred, as dn.cell_fields); dn's collapse event needs q < -tol."""
+    tl = tol * (1.05 if mut("tol_off") else 1.0)
+    ok_all = True
+    print("  B      h       side  q = min max(r_+, r_-)   q + tol      cell x+, x-     trapped cells   cells < -tol   dn events    predicted")
+    for B in Bs:
+        for h in hs:
+            for side in ("m", "p"):
+                d = member_data(B, h, side, X=X)
+                res = dn.evolve(d, store=True, stop=False, rcut=0.05, fcut=1e300)
+                c, up, um, alive = dn.cell_fields(res)
+                q = np.where(alive, np.maximum(up[0], um[0]), np.inf)
+                k = np.unravel_index(np.argmin(q), q.shape)
+                qmin = float(q[k])
+                ntr = int(np.sum(alive & (up[0] < 0) & (um[0] < 0)))
+                ntol = int(np.sum(alive & (up[0] < -tl) & (um[0] < -tl)))
+                ev = sorted(res.events)
+                pred = "collapse" if qmin < -tl else "no collapse"
+                xp, xm = d.x0p + (k[0] + 0.5) * h, d.x0m + (k[1] + 0.5) * h
+                want = (side == "m")
+                got = ("collapse" in ev)
+                ok = (pred == "collapse") == got and got == want
+                ok_all &= ok
+                print(f"  {B:<6g} {h:<7g} {side:<5} {qmin:+.9f}         {qmin + tol:+.3e}   {xp:5.2f}, {xm:5.2f}   {ntr:<15d} {ntol:<14d} {','.join(ev):<12} {pred}  [{'pass' if ok else 'FAIL'}]", flush=True)
+    print(f"DP: dn's collapse event equals q < -tol on every side, and side m collapses, side p does not: {'pass' if ok_all else 'FAIL'}; mutation {MUT}")
+    return 0 if ok_all else 1
+
+
 def main():
     global MUT
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
@@ -755,6 +785,8 @@ def main():
         sys.exit(data_id_cmd(float(o["B"]), float(o["h"])))
     elif cmd == "throat_id":
         sys.exit(throat_id_cmd())
+    elif cmd == "depth":
+        sys.exit(depth_cmd([float(v) for v in o["bs"].split(",")], [float(v) for v in o["hs"].split(",")], float(o.get("X", 10.0))))
     elif cmd == "analyze":
         sys.exit(analyze_cmd(o["raw"], [float(v) for v in o["bs"].split(",")] if "bs" in o else None, [float(v) for v in o["hs"].split(",")] if "hs" in o else None,
                              "noplanted" not in o))
