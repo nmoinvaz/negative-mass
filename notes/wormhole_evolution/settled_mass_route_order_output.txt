@@ -1,0 +1,24 @@
+settled_mass_route_order.py: raw /Users/nathan/Source/negative-mass-raw/I297-win, raw283 /Users/nathan/Source/negative-mass-raw/I283-mac, numpy 2.5.4, mutation None, 2026-11-28 16:05:14
+[pass] RUNS: 8 groups; off []
+[pass] CTRL: laptop minus #283 at h = 0.01, 0.005: gamma_1 1.3e-10 (bar 2e-6), r_th 1.1e-08 (1e-6), rdot_th 1.4e-08 (1e-7)
+[pass] PLANT: pure h^2: order 2.000000000000, Richardson 0.050000000000000 (q0 0.05); with an h^3 term: order 2.0111
+
+Observed order in h (from h = 0.02, 0.01, 0.005 and from 0.01, 0.005, 0.0025) and Richardson values (finest two h)
+  point  quantity  h = 0.02        0.01            0.005           0.0025          order (coarse)  order (fine)  Richardson
+  W1     g1        0.012000683     0.0120013698    0.0120026382    0.0120027804    -0.885          3.157         0.0120027983
+  W1     r_th      0.994956163     0.994956134     0.994956111     0.994956166     0.391           nan           0.994956184  (order 2 used)
+  W1     rdot      -0.000505183622  -0.000504874678  -0.000504833261  -0.000504786321  2.899           -0.181        -0.000504770675  (order 2 used)
+  W1     M         0.224416886     0.224377314     0.224366417     0.224363944     1.860           2.140         0.224363217
+  C1     g1        0.0119876954    0.0119888299    0.011988646     0.0119886403    nan             5.008         0.0119886384  (order 2 used)
+  C1     r_th      0.999623798     0.99962354      0.99962348      0.999623502     2.094           nan           0.99962351  (order 2 used)
+  C1     rdot      -0.000389165879  -0.000388838965  -0.000388762025  -0.000388732647  2.087           1.389         -0.0003887145
+  C1     M         0.225549968     0.225499308     0.225489846     0.225487678     2.421           2.126         0.225487033
+[FAIL] ORDER: the observed order of gamma_1 at W1 from h = 0.01, 0.005, 0.0025 is 3.157 (band [1.5, 2.5])
+
+#283's P3 (M = r_th (M_0 + a g + b g^2 + c rdot), (a, b, c) = (0.2300, 0.2724, 0.7835), fitted at h = 0.005), M - P3:
+  W1 h = 0.005 : M 0.2243664, predicted 0.2243530, M - P3 +1.35e-05
+  W1 Richardson: M 0.2243632, predicted 0.2243531, M - P3 +1.01e-05
+  C1 h = 0.005 : M 0.2254898, predicted 0.2254930, M - P3 -3.16e-06
+  C1 Richardson: M 0.2254870, predicted 0.2254931, M - P3 -6.02e-06
+
+4 checks, 1 failed ['ORDER']; 4 s; mutation None
