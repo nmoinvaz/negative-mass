@@ -126,3 +126,88 @@ clause "rational coefficients" failed as declared, the coefficients are α·π |
 
 "The coefficient of ζ(5, 3) in f₈, −2¹²·101, was recomputed three ways from the reduction (from the monomials of the reduced
 integrand, from the masters, and from the assembled total) and agrees exactly; ζ(5, 3) enters only through weight-8 masters."
+
+## #437. The cause of #379's RD6 shortfall at cutoff V ≥ 18
+
+Scripts `omega7_g9_followups_437.py` (stage 1, b812046) and `omega7_g9_followups_437_s2.py` (stages 2 and 3, 40b1944), graph
+`omega7_g9_followups_437_graph.py` (`omega7_g9_followups_437_rd6.svg`), raw `I437-mac`. Run from this directory:
+`python omega7_g9_followups_437.py` (219 s, fresh chain, exit 1: PLANT fails as declared, 3 of 4 pass) and
+`python omega7_g9_followups_437_s2.py` (643 s, fresh chain, exit 0, 11 of 11). Controls: `--mutate=NAME`, optional
+`--chain-cache=<pickle>`; 11 controls, each fires exactly the set declared in A1 and A3 of the raw README. The post hoc looks
+`omega7_g9_followups_437_explore*.py` (no bars) are in the same folder.
+
+**Result.** The shortfall is the quadrature error of the grid's own cumulative end integrals, which enter Φ(θ_V) and are
+amplified at second order by u_V ≈ e^{V²/2}; it is not the treatment of the tail. With independent end values the tail
+Φ(θ_V) − FP_{π/2}Φ is 1.19e-48 at V 18 (2.2e-64 at V 20), against −1.27e-20 from the grid's end values at N 40. Raising the
+rule's order removes the shortfall: RD6 at V 18 is 28.40, 47.02, 56.43 at N 40, 48, 56 (140 digits). A planted antiderivative with the same
+u-growth does produce an error ∝ u_V on this grid, but the plants do not reproduce the scan to a digit (PLANT fails by its bar).
+
+![RD6 and the floor against V](omega7_g9_followups_437_rd6.svg)
+
+| acceptance clause | result |
+|---|---|
+| a planted case reproduces the V scan to a digit | **not met**: PLANT fails (1.3e-37 to 1.9e-28 of u_V at V 18 for g = 1 … lt⁴, 3e-120 for g = C, lt·C; the real floor at N 40 is 5.6e-91) |
+| RD6 ≥ 30 on a grid at V 18 after the cause is removed | met, NS2: 47.02 (N 48), 56.43 (N 56), and 49.17 at V 20 (N 56) |
+| a mutation that reintroduces the cause fires | met: `n_low` (N 48, 56 replaced by 40) fires NS1 and NS2 |
+
+**Decomposition** (exact algebra, SP in stage 1): diff = E1 + E2 with E1 = quad(I − I_final) − [Φ(θ_V) − FP₀Φ], the rule's error
+on dΦ, and E2 = Φ(θ_V) − FP_{π/2}Φ. At N 40: E1 + E2 = diff to 3.6e-100 relative at V 14, 16, 18 (E1 = −4.9e-41 at V 14–18, −3.6e-39 at V 20).
+E2 uses the grid's end integrals of K2, K3, N2, N3, NL, MX, D4. K2 alone carries it (E2 with only K2 at its grid value:
+−1.12e-20 of −1.27e-20 at N 40, V 18; K3 5.6e-34; with any other single generator E2 stays at the tail, 1.19e-48). The J symbols of the parameter ring follow the end
+values of N2, N3, NL, MX; K2 and K3 have none.
+
+Stage 2 and 3 checks, run of record (`run_02_stage2.log`; V = 18, 20 and N as stated; bars from A2, A2b):
+
+| check | bar | reading | |
+|---|---|---|---|
+| NS0 | RD6 of #379 at N 40, V 14…24 within 0.15 | 30.5, 41.5, 28.4, 11.7, −0.0 | pass |
+| NS1 | per step N → N + 8 the floor falls ≥ 1e6 | ratios 7.2e-15, 2.4e-19, 3.9e-10 (V 18); worst 3.88e-10 | pass |
+| NS2 | RD6 ≥ 30 at (48, 18), (56, 18), (56, 20) | 47.02, 56.43, 49.17 | pass |
+| NS3 | N 48, 56 agree below the floor (V 14, 16) | 30.47 / 30.47, 42.53 / 42.53 | pass |
+| DPS | 140 against 200 digits at N 40 | 1.0e-41, 1.1e-41 | pass |
+| IND0 | g_ind against nested `mp.quad`, ≥ 50 digits | 77.2 to 80.7 | pass |
+| IND0g | grid end integrals against the same, ≥ 25 digits | 48.6 to 50.5 | pass |
+| INDA | \|E2_ind\| ≤ 1e-6 \|E2_grid\| at N 40 | 9.4e-29 (V 18), 3.7e-61 (V 20) | pass |
+| INDB | E2_ind from N 40 (200 digits) and N 48 (260), ≤ 1e-6 | 2.6e-73 | pass |
+| INDC | E2_ind against diff(N 56, V 18), ≤ 1e-3 | 5.18e-4 | pass, thin |
+| QLAW | E2(½), E2(2) over E2(1) = ¼, 4 within 1e-3 | 0.25, 4.0 at V 18, 20 | pass |
+
+Stage 1: ID 0 monomials left (pass), H0 reproduces #379's RD6 at V 8…24 (pass), SP (pass), **PLANT fail**.
+
+**Disagreements and blind spots, kept.**
+
+1. **#379's "nearly independent of N" (29.4 at N 60) is not the end-integral floor.** That run used 100 working digits
+   (`diag_02`), where RD6 cannot exceed dps − log10 u_V = 29.6. `explore_05` (post hoc, no bar), V 18: N 48, 56, 60 at 100
+   digits give 29.04, 29.35, 29.45; at 140 digits N 48 gives 47.02 and N 60 gives 56.43. At N 40 the end-integral floor lies above both,
+   so #379's independence of the precision (100 to 300 digits) at N 40 stands.
+2. **The second-order law holds at N 40 and 48 only.** `explore_04`: at N 48 E2(½), E2(2) are 0.2499 and 4.0011 of E2(1) (quadratic); at
+   N 56 they are 0.50000018 and 1.9999985 (linear), and K2 and K3 at their grid end values (−2.4e-69 and 1.5e-68) account for the whole
+   6.16e-52 gap to E2_ind, the INDC margin. QLAW tests N 40 only. The first-order response to K2 and K3 is not cancelled by a J symbol.
+3. **NS1 at V 18, N 48 → 56 is 3.88e-10**, not 1e-19: the floor there is the tail and the K2, K3 response, not the end-integral error.
+4. **Stage-1 controls are blind.** `plant_pert` and `split_swap` fire only PLANT, which fails anyway; H0 fires under no control; `id_step` is
+   seen by ID, PLANT, SP. Stage-2 blind spots are listed per control in A3 (e.g. `ind_nl` is seen by IND0 only, `ind_hi` by INDB only).
+5. **E2_ind shares with the grid** the algebra Φ (190 steps), `value_end` and `pr_value`, the closed forms of #438 and
+   `mast.constants_zero`; it shares no node value and no `cum_left`. IND0g ties `direct()` to `Nodes8`.
+6. **What is not shown:** RD6 itself with independent end values in the production quadrature (no grid run); the exponent of the second-order
+   law rests on three points (2.2e6, 2.3e6, 4.2e6 times the square of the largest end error at V 24, N 40, 48, 56, whose largest
+   error is MX's, not K2's).
+
+### Proposed text for `omega7_g9.md`
+
+Status line: replace "The cause of RD6's shortfall is **not established**." by "The shortfall of RD6 is the quadrature error of the grid's
+cumulative end integrals amplified by u at the cutoff (#437); it is gone at 48 and 56 nodes per panel (47.0, 56.4 digits at V 18)."
+
+Paragraph "RD6 (28.5 < 30), not repaired": replace the last four sentences (from "The rise to V = 16 …" to "The cause is not established.") by:
+"The rise to V = 16 is consistent with the neglected tail beyond the cutoff. From V = 18 the difference is the grid's end-integral
+error, which enters Φ(θ_V) at second order and is multiplied by u ≈ e^{V²/2}; it falls with the order of the rule (RD6 at V 18:
+28.4, 47.0, 56.4 at N 40, 48, 56, 140 digits) and is independent of the working precision only where it lies above the roundoff
+floor dps − log10 u (29.6 at 100 digits, which is why N 60 read 29.4 at 100 digits). The independent tail is 1.2e-48 at V 18
+(#437, E2_ind). The nominal grid is unchanged and RD6 on it stays failed."
+
+Table of checks, RD6 row: append "; cause and removal by N ≥ 48: #437 (NS2: 47.02, 56.43)".
+
+### Proposed text for Paper III
+
+"On the nominal quadrature grid the numerical identity ∫I = ΣB + ∫I_final holds to 28.4 digits at cutoff V = 18, short of the 30
+digits asked. The shortfall comes from the cumulative end integrals of the grid, whose error enters the antiderivative at second
+order and is multiplied by e^{V²/2}; with 48 and 56 nodes per panel the identity holds to 47.0 and 56.4 digits (numerical evidence)."
