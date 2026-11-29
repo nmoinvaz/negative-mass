@@ -52,8 +52,8 @@ trapped region, not a change of fate.**
   %. HA5 the t at which the throat radius first exceeds 1.5 is 11.13 and 11.08 (B = 0.175), 10.356 and 10.344 (B = 0.2)
   against max(2 %, 0.1).
 - **Cost.** Each record took 7 to 44 s wall. Peak resident set size (`/usr/bin/time -l`, GiB): 1.69 at h = 0.01, 5.3 to
-  6.3 at h = 0.005 (6.27 for the pilot; the issue's 6.73 GB is the same number in decimal GB). The planned 4 to 6 h was
-  not needed.
+  6.3 at h = 0.005 (6.27 for the pilot; the issue's 6.73 GB is the same number in decimal GB). The pilot's 120 min stop
+  condition was not reached.
 
 ## Checks and controls
 
