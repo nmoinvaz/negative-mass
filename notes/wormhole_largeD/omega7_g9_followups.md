@@ -53,8 +53,8 @@ integrations by parts and differ in where the sum is cut: layer A (the 38 monomi
 carry ζ(5,3)), layer B (the 45 even masters of the translation; 18 carry ζ(5,3) in the table, 17 with a nonzero net), and the
 assembled total. All three equal −413696 exactly, with q-part 0 (T1–T4). ζ(5,3) enters only through weight-8 masters: 98 of
 the 124 weight-8 entries of #378's table, none below weight 8 (T5: all 18 carriers used are of weight 8). The 101 does not
-sit in any row. Each contribution is 2¹² times a rational with denominator dividing 505 or 202, and the factor 101 appears only
-in the sum of the rationals.
+sit in any row. Each contribution is 2¹² times a rational whose denominator divides 10, and no numerator is divisible by 101;
+the factor 101 appears only in the sum of the rationals, −101 (checked from `contrib_A.csv`, `contrib_B.csv`).
 
 Layer A, monomials of I_final; `a_m` is the contribution to the coefficient, `share` is `a_m` over −413696
 (`contrib_A.csv`):
@@ -97,10 +97,10 @@ Layer B, even masters used by the translation; `[ζ(5,3)]` is the table's coeffi
 | `lt*th*C*P22` | −π/8 | 4096 | −1/101 |
 | sum | | −413696 | 1 |
 
-The two layers split the same total differently: `lt^4*C^2` carries the most in both (−2376/505 of the total, 9732096/5) and the
-shares of one monomial of I_final or master can exceed 1 in size and cancel against others. Layers A and B list different
-objects (monomials of I_final against masters of the table), so a row of one is not a row of the other except where the names
-coincide (`lt^4*C^2`, `lt^3*C*K2`, `lt^5*D3`, `lt*th*C^3`, `lt^2*D3^2`, where the contributions are equal).
+The two layers split the same total differently. `lt^4*C^2` carries the most in both (9732096/5, share −2376/505), and single
+shares exceed 1 in size and cancel against others. Six names occur in both layers; five have equal contributions (`lt^4*C^2`,
+`lt^3*C*K2`, `lt^5*D3`, `lt*th*C^3`, `lt^2*D3^2`) and `lt^2*th^2*C^2` does not (−49152/5 in A, −2015232/5 in B). Four monomials of
+layer A are not masters (`lt^3*th*K3`, `lt^4*N2`, `lt*th*C*N2`, `lt*th^2*C*K2`); eleven masters of layer B are not monomials of I_final.
 
 **Declared clause that failed (T0).** #439's premise read "98 of 124 weight-8 masters carry ζ(5,3) with rational
 coefficients". The counts hold (98 of 124, none below weight 8). The coefficients do not: each is α·π with α rational and
