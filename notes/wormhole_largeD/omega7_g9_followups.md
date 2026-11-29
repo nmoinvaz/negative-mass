@@ -40,3 +40,89 @@ Paragraph "SB and C0": replace the last two sentences by: "#438 restated both wi
 
 "The boundary terms of the 190 integrations by parts sum to zero exactly (checked symbolically) once the three constants
 N₂(π/2), N₃(π/2), MX(π/2) are given their closed forms; the sum is linear in the last, with a nonzero slope, so it vanishes at that value only."
+
+## #439. Which masters carry ζ(5,3) into f₈'s coefficient −2¹²·101
+
+Script `omega7_g9_followups_439.py` (commit 01296ba), raw `I439-mac`. Run from this directory:
+`python omega7_g9_followups_439.py --out=<folder>` (144 s, fresh chain, exit 1 because T0 fails as declared, 9 of 10 pass).
+Controls: `--mutate=NAME`, optional `--chain-cache=<pickle>`; eleven controls, each fires exactly the set declared in A1 of the
+raw README (`ctl_summary_01.txt`).
+
+**Result.** The coefficient of ζ(5,3) is −413696 = −2¹²·101 by three routes that share the table and the 190 recorded
+integrations by parts and differ in where the sum is cut: layer A (the 38 monomials of I_final after #378's odd relations; 10
+carry ζ(5,3)), layer B (the 45 even masters of the translation; 18 carry ζ(5,3) in the table, 17 with a nonzero net), and the
+assembled total. All three equal −413696 exactly, with q-part 0 (T1–T4). ζ(5,3) enters only through weight-8 masters: 98 of
+the 124 weight-8 entries of #378's table, none below weight 8 (T5: all 18 carriers used are of weight 8). The 101 does not
+sit in any row. Each contribution is 2¹² times a rational with denominator dividing 505 or 202, and the factor 101 appears only
+in the sum of the rationals.
+
+Layer A, monomials of I_final; `a_m` is the contribution to the coefficient, `share` is `a_m` over −413696
+(`contrib_A.csv`):
+
+| monomial of I_final | a_m | share |
+|---|---|---|
+| `lt^4*C^2` | 9732096/5 | −2376/505 |
+| `lt^3*C*K2` | −1769472 | 432/101 |
+| `lt^3*th*K3` | −460800 | 225/202 |
+| `lt^5*D3` | −940032/5 | 459/1010 |
+| `lt^4*N2` | 331776/5 | −81/505 |
+| `lt*th*C^3` | −98304/5 | 24/505 |
+| `lt*th*C*N2` | 16384 | −4/101 |
+| `lt^2*th^2*C^2` | −49152/5 | 12/505 |
+| `lt^2*D3^2` | 45056/5 | −11/505 |
+| `lt*th^2*C*K2` | −4096 | 1/101 |
+| sum | −413696 | 1 |
+
+Layer B, even masters used by the translation; `[ζ(5,3)]` is the table's coefficient, `b_n` the contribution
+(`contrib_B.csv`):
+
+| master | [ζ(5,3)] in the table | b_n | share |
+|---|---|---|---|
+| `lt^4*C^2` | 81π/5 | 9732096/5 | −2376/505 |
+| `lt^3*C*K2` | 81π/16 | −1769472 | 432/101 |
+| `lt^3*th^3*C` | 9π/4 | −614400 | 150/101 |
+| `lt^2*th^2*C^2` | 3π/5 | −2015232/5 | 492/505 |
+| `lt^2*C*Q13` | π/4 | 327680 | −80/101 |
+| `lt^3*th^2*D3` | 9π/10 | 245760 | −60/101 |
+| `lt^5*D3` | 27π/4 | −940032/5 | 459/1010 |
+| `lt^3*th*Q13` | −9π/40 | −122880 | 30/101 |
+| `lt^2*th*C*D3` | 7π/40 | 114688 | −28/101 |
+| `lt^2*C*G4` | 3π/20 | −49152 | 12/101 |
+| `lt^4*P22` | −81π/10 | 165888/5 | −81/1010 |
+| `lt^4*th*K2` | 81π/20 | 165888/5 | −81/1010 |
+| `lt^3*th*G4` | −9π/40 | 30720 | −15/202 |
+| `lt*th*C^3` | 9π/20 | −98304/5 | 24/505 |
+| `lt^2*D3^2` | 11π/10 | 45056/5 | −11/505 |
+| `lt*th*C*P13` | −π/8 | 8192 | −2/101 |
+| `lt*th*C*P22` | −π/8 | 4096 | −1/101 |
+| sum | | −413696 | 1 |
+
+The two layers split the same total differently: `lt^4*C^2` carries the most in both (−2376/505 of the total, 9732096/5) and the
+shares of one monomial of I_final or master can exceed 1 in size and cancel against others. Layers A and B list different
+objects (monomials of I_final against masters of the table), so a row of one is not a row of the other except where the names
+coincide (`lt^4*C^2`, `lt^3*C*K2`, `lt^5*D3`, `lt*th*C^3`, `lt^2*D3^2`, where the contributions are equal).
+
+**Declared clause that failed (T0).** #439's premise read "98 of 124 weight-8 masters carry ζ(5,3) with rational
+coefficients". The counts hold (98 of 124, none below weight 8). The coefficients do not: each is α·π with α rational and
+nonzero (−81/10 … 81/5, T0b, 98 of 98), as Ω₇ = total/(4π) turns α·π into the rational contribution a = α/4 times the
+rational weight of the master. T0 is kept as declared and fails in every run, including the controls; T0b states the
+corrected form.
+
+**Blind spots (declared).** T0 separates no control (it fails in every run). `red_coef` (a changed reduction coefficient) is seen
+only by T3, because it changes the layers and not the assembled total. `item_dup` (a layer-A item duplicated) is not seen by T2,
+and `drop_master` (a layer-B master removed) is not seen by T1. PL1 and PL2 run on planted inputs and fire only under `agg_dup`.
+The tables are exact listings of what the three routes sum; they do not say why the total has the prime factor 101.
+
+### Proposed text for `omega7_g9.md`
+
+Replace the last sentence of the f₈ bullet by: "The coefficient of ζ(5, 3) is −413696 = −2¹²·101. It is the sum of 10
+contributions of the monomials of I_final (and of 17 of the masters of the translation); ζ(5, 3) enters through weight-8 masters
+only, 98 of the 124 of #378's table, with coefficients α·π, α rational; no single contribution carries the factor 101 (#439)."
+
+Add to the table of checks: | ζ(5,3) coefficient | −413696 by three routes (I_final, masters, assembled total) | T1–T3 | exact (#439); T0's
+clause "rational coefficients" failed as declared, the coefficients are α·π |
+
+### Proposed text for Paper III
+
+"The coefficient of ζ(5, 3) in f₈, −2¹²·101, was recomputed three ways from the reduction (from the monomials of the reduced
+integrand, from the masters, and from the assembled total) and agrees exactly; ζ(5, 3) enters only through weight-8 masters."
