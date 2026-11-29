@@ -512,7 +512,9 @@ def gaps_cmd(raw):
             for _, tag, r in sorted(ent, key=lambda e: e[0]):
                 cr, thr, info = pl.load_run(os.path.join(base, tag))
                 st, gp = unmerged(cr["xp"], cr["rm"], h)
-                print(f"   {tag:<16} ratio {r['ratio'] if r else float('nan'):<9.6f} {r['label'] if r else '-':<4} merged {len(pl.stretches(cr['xp'], cr['rm']))} unmerged {len(st)}  runs "
+                m_ = cr["xp"] > pl.CLS["xmin"]
+                print(f"   {tag:<16} ratio {r['ratio'] if r else float('nan'):<9.6f} {r['label'] if r else '-':<4} merged {len(pl.stretches(cr['xp'], cr['rm']))} unmerged {len(st)}  "
+                      f"rm_min {cr['rm'][m_].min():+.4e} ({int((cr['rm'][m_] < -pl.CLS['bar']).sum())} crossings below the cut)  runs "
                       + ", ".join(f"{a:.3f}-{c:.3f}" for a, c in st[:4]) + ("  gaps " + ", ".join(f"{g:.3f}" for g in gp[:3]) if gp else ""))
 
 
