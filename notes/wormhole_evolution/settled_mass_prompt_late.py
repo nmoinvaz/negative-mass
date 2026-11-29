@@ -8,6 +8,7 @@
     python3 settled_mass_prompt_late.py throat_id                              the throat reader against dn.throat_min and throat_locus.sweep
     python3 settled_mass_prompt_late.py analyze  --raw=ROOT [--mutate=NAME]    the checks and the table of outcomes from the stored runs
     python3 settled_mass_prompt_late.py depth    --bs=0.2 --hs=0.01 [--X=10]       post hoc: trapped depth against dn's event tolerance, per side
+    python3 settled_mass_prompt_late.py sides    --raw=ROOT --bs=... --hs=...      post hoc: the m and p tables against each other (and h against h)
 
 The figure (r_- on r_+ = 0 and the throat radius against x+) is made by graph_prompt_late.py in the raw folder I381-mac, which
 imports this module: python graph_prompt_late.py RAWROOT OUT.svg [h] [Bs].
@@ -769,6 +770,31 @@ def depth_cmd(Bs, hs, X=10.0, tol=1e-2):
     return 0 if ok_all else 1
 
 
+def sides_cmd(raw, Bs, hs):
+    """Post hoc: how far the stored tables of side m and side p differ (same columns, same h), against the h-to-h difference of side m
+    read by the same code (r_- on r_+ = 0 interpolated on a common x+ grid over [2, 9], where the curve is a single-valued graph)."""
+    print("  B      h       max|dx-|      max|dr|      max|dr_-|     max|de^-f|    throat max|dr|   columns equal")
+    for B in Bs:
+        for h in hs:
+            cm, tm, _ = load_run(run_dir(raw, B, h, "m"))
+            cp, tp, _ = load_run(run_dir(raw, B, h, "p"))
+            n = min(len(cm["i"]), len(cp["i"]))
+            same = bool(len(cm["i"]) == len(cp["i"]) and np.array_equal(cm["i"], cp["i"]))
+            f = lambda k: float(np.max(np.abs(cm[k][:n] - cp[k][:n])))
+            nt = min(len(tm["r"]), len(tp["r"]))
+            print(f"  {B:<6g} {h:<7g} {f('xm'):.3e}    {f('r'):.3e}    {f('rm'):.3e}    {f('F'):.3e}    {float(np.max(np.abs(tm['r'][:nt] - tp['r'][:nt]))):.3e}        {same}")
+    print("  control, side m, h = 0.01 against 0.005 (r_- on r_+ = 0, x+ in [2, 9]):")
+    xg = np.linspace(2.0, 9.0, 701)
+    for B in Bs:
+        a, _, _ = load_run(run_dir(raw, B, hs[0], "m"))
+        c, _, _ = load_run(run_dir(raw, B, hs[-1], "m"))
+        oa, oc = np.argsort(a["xp"], kind="stable"), np.argsort(c["xp"], kind="stable")
+        ya = np.interp(xg, a["xp"][oa], a["rm"][oa])
+        yc = np.interp(xg, c["xp"][oc], c["rm"][oc])
+        print(f"  {B:<6g} max|dr_-| between h = {hs[0]:g} and {hs[-1]:g}: {float(np.max(np.abs(ya - yc))):.3e}")
+    return 0
+
+
 def main():
     global MUT
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
@@ -785,6 +811,8 @@ def main():
         sys.exit(data_id_cmd(float(o["B"]), float(o["h"])))
     elif cmd == "throat_id":
         sys.exit(throat_id_cmd())
+    elif cmd == "sides":
+        sys.exit(sides_cmd(o["raw"], [float(v) for v in o["bs"].split(",")], [float(v) for v in o["hs"].split(",")]))
     elif cmd == "depth":
         sys.exit(depth_cmd([float(v) for v in o["bs"].split(",")], [float(v) for v in o["hs"].split(",")], float(o.get("X", 10.0))))
     elif cmd == "analyze":
