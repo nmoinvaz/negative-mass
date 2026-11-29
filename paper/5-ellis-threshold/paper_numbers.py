@@ -38,6 +38,7 @@ MUTATIONS = {
     "edge_0175": ("edge395", "0.175  -5.100039e-03", "0.175  -6.100039e-03"),
     "eb_Y3": ("epsbelow", "+6.29e-05  +2.03e-04  +2.73e-04", "+6.29e-05  +2.03e-04  +3.73e-04"),
     "d56_M11": ("delta56", "11  2   15.833  1.269752", "11  2   15.833  1.369752"),
+    "r2_v55": ("restart2", "dr_th/dtau = +1.5542e-03", "dr_th/dtau = +1.6542e-03"),
     "chain_M38": ("rchain", "1.530e-03  0.243018", "1.530e-03  0.244018"),
     "member_M12": ("member", "      12  0.237622   0.047732", "      12  0.237722   0.047732"),
     "spectrum_zero": ("spectrum", "zero at W = -2.61874 +0.15269i", "zero at W = -1.61874 +0.15269i"),
@@ -90,6 +91,7 @@ SRC = {
     "massb": read(EV, "settled_mass_b_output.txt"),
     "member": read(EV, "settled_mass_member_output.txt"),
     "restart": read(EV, "settled_mass_restart_output.txt"),
+    "restart2": read(EV, "settled_mass_restart2_output.txt"),
     "rchain": read(EV, "settled_mass_restart_chain_output.txt"),
     "rchain_t": read(EV, "settled_mass_restart_chain_tables_output.txt"),
     "delta56": read(EV, "settled_mass_delta_d56_output.txt"),
@@ -672,11 +674,10 @@ check(all(f"{x:.1f}" == "2.0" for x in td), f"t_dep gains 2.0 per decade at h = 
 printed("moves the departure by $2.0$ in $t$", "t_dep per decade")
 
 # #284, #387: the restart past the roundoff floor and the chain from its corner (h = 0.005, grid arm)
-rso = SRC["restart"].split("EXT[0.005,grid]", 1)[1]
-r40 = re.search(r"grid: gamma_1 at t = 24: .*?r_th at 40 = ([0-9.]+);", rso)
-v36 = re.search(r"grid: dr_th/dtau at t = 18: .*?36: \+([0-9.e-]+)", rso)
-check(r40 is not None and v36 is not None, "#284's r_th(40) and speed at t = 36 (h = 0.005, grid)")
-printed(f"rising at $t=40$ (${float(r40[1]):.3f}a$, speed\n${sci(float(v36[1]), 2)}$ at $t=36$; \\#284)", "#284's r_th(40) and speed(36)")
+r2 = {int(m_[0]): (float(m_[1]), float(m_[2])) for m_ in re.findall(r"h = 0\.005, grid arm: t = (\d+): r_th = ([0-9.]+), dr_th/dtau = \+([0-9.e-]+)", SRC["restart2"])}
+check({45, 55} <= set(r2), f"#388's r_th and speed at t = 45 and 55 (h = 0.005, grid) among {sorted(r2)}")
+printed(f"${sci(r2[45][1], 3)}$ at $t=45$ and ${sci(r2[55][1], 3)}$ at $t=55$ (${r2[55][0]:.3f}a$ there; \\#284, \\#388)", "#388's speed at t = 45, 55 and r_th(55)")
+check(abs(r2[55][1] / r2[45][1] - 1) < 0.01, "#388: the speed changes by less than 1 % from t = 45 to 55 (nearly constant)")
 m38 = re.search(r"^\s+0\.005\s+grid\s+38\s+\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+([0-9.]+)\s", SRC["rchain"], re.M)
 dec387 = re.search(r"h = 0\.005: slope .*?i\.e\. ([0-9.e-]+) per decade of delta", SRC["rchain_t"])
 mr = [float(x) for x in re.findall(r"^\s+0\.005\s+grid\s+\d+\s+([0-9.]+)\s+[0-9.]+\s+[0-9.e-]+\s", SRC["rchain"].split("== Post hoc (gates nothing): M / r_th", 1)[1], re.M)]

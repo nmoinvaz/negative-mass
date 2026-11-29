@@ -176,7 +176,8 @@ and the bullet at line 554: "Whether it is a function of the member at departure
 - At δ = 1e-12 the pair is at the roundoff floor (LIN2): t_dep carries ±0.03, and HST fails there by a factor of 1.6.
   *Update from #284* (`settled_mass_restart.md`): a restart of the pair 1e-11 at t = 18, with the mode's amplitude bisected to
   the rounding of the data, holds the stall to t ≈ 38 to 43. At h = 0.005, r_th = 1.0196 at t = 30 and 1.0344 at t = 40, and
-  dr_th/dτ = 1.04e-3 at t = 20 and 1.52e-3 at t = 36, still rising. #267's pair 1e-12 is offset from the tuned member by 0.5 %
+  dr_th/dτ = 1.04e-3 at t = 20 and 1.52e-3 at t = 36; it levels off at 1.557e-3 from t ≈ 45 to 55 (#388; fit
+  a + c e^{−κτ}, κ = 0.30, t = 36 to 56). #267's pair 1e-12 is offset from the tuned member by 0.5 %
   (h = 0.01) and 4.9 % (h = 0.005) of δ.
   Measured in #387 ([`settled_mass_restart_chain.md`](settled_mass_restart_chain.md)): #41's chain from #284's restart corner at
   t_dep = 26, 30, 34, 38 (δ′ = 7e-15 … 9e-21, h = 0.01 and 0.005) gives M = 0.2390, 0.2403, 0.2417, 0.2430 a at

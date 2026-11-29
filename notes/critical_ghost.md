@@ -435,6 +435,12 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     1.04e-3 at t = 20, 1.52e-3 at t = 36.
   - The extrapolation r_th(20) + 1.26e-3 (τ − τ₂₀) holds at t = 30 (+3.4e-4) and fails beyond. No limit of the radius is seen.
     Whether the settled mass follows it: #387, next bullet.
+- *Update from #388* (`wormhole_evolution/settled_mass_restart2.md`; *numerical evidence*):
+  - A second restart of #284's pair at t = 34, with the mode's amplitude bisected again to the rounding of the data, carries the
+    tuned member of family G (D = 4, B = 0.1) to t = 59 to 60.
+  - r_th = 1.0343 a at t = 40, 1.0495 a at t = 50, 1.0571 a at t = 55 (h = 0.005); γ₁ = 0.04643, 0.04574, 0.04541. The speed of
+    the radius rises from 1.52e-3 at t = 36 to 1.556e-3 at t = 45 and stays there to t = 55.
+  - No limit of the radius is seen. Whether the settled mass follows it beyond t_dep = 38 is #400.
 - *Update from #387* (`wormhole_evolution/settled_mass_restart_chain.md`; *numerical evidence*):
   - The chain run from #284's restart corner at t_dep = 26 … 38 (δ′ down to 9e-21) gives a settled mass 0.2390 … 0.2430 a
     that keeps rising, by 6.7e-4 per decade of δ, with no limit in sight.
