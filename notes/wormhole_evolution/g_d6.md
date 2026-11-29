@@ -45,7 +45,7 @@ dh610-fedora, one thread per run, `nice -n 10`, at most 4 threads, systemd units
 | locus series, 4 parts each, and the stall pair at p*ₕ ∓ 1e-9 | 0.0025; 0.00125 | 8 to 16 min per part and 2 min; 58 to 70 min per part and 17 min |
 | drift bisections B = 0.04, 0.07 (1e-12) | 0.00125 | 3228 s (37 runs), 3937 s (38 runs) |
 | drift bisections B = 0.02, 0.04, 0.07 | 0.0025 | 1028 s, 965 s, 954 s |
-| drift bisection B = 0.2 | 0.0025 | stopped by its 2 h limit after 36 runs (rc 124): bracket 7.0e-12 |
+| drift bisection B = 0.2 | 0.0025 | stopped by its 2 h limit after 36 runs (rc 124): bracket 7.0e-12; finished in #326: 3 more runs at X = 72, hi − lo = 8.71e-13, p*ₕ = 0.07681202535064943 (the stopped midpoint was 0.07681202535369897) |
 | drift pairs p*ₕ ∓ 1e-10 | B = 0.02, 0.04, 0.07, 0.1, 0.2 at 0.0025; 0.04, 0.07, 0.1 at 0.00125 | 2 to 4 min; 10 to 23 min |
 | development at h = 0.005 | 0.005 | not a run of record (`dev/`) |
 
@@ -167,7 +167,7 @@ p*ₕ at B ≠ 0.1 moves with h (order 2.008, 2.007 at B = 0.04, 0.07 over h = 0
 | FA, ED (#225's, h = 0.0025, 0.00125) | fail | the locus levels are not a lifetime at D = 6 (above) |
 | CMP1 (both h) | fail | −3.1 % at t = 6, bar 2 % |
 | NO6 at B = 0.02 (0.0025), 0.04 (both h), 0.07 (both h) | fail | max \|odd\| 2.4e-2, 1.1e-2, 1.1e-3 against 3e-4: the pair leaves its linear window before t = 12 (as #255's NO at B = 0.04 by 13 %) |
-| JOB6 at B = 0.2 (h = 0.0025) | fail | the + side's #40 event is beyond the triangle t ≤ 34 (fates (−1, 0)); the bisection was stopped at 7.0e-12 |
+| JOB6 at B = 0.2 (h = 0.0025) | fail; met in #326 | the + side's #40 event is beyond the triangle t ≤ 34 (fates (−1, 0)); the bisection was stopped at 7.0e-12. #326: fates (−1, +1), T = 33.67, 50.03 on X = 70, ṙ(8, 10, 12) unchanged to 2.8e-8 |
 
 Passing: P246 (2), JOB (2), CTL (2), CTLN (2), RA, LRAx, CMP2 (2), CMP3 (2), DR (2), JOB6 (7), NO6 (B = 0.1 at both h, 0.2), PL1_6, PL2_6, PL3_6. With #40's analysis: 115 checks, 103 pass, 12 fail (SL at G for D = 4, 5, 6, ED D = 4, BR D = 5, SL D = 6 S).
 
@@ -182,7 +182,7 @@ grew between the baseline and the mutated analysis; only PL2_6 changes on the fr
 2. The job ran without `--cons --stall`; the tail ran after it (32.1 GB peak, 15 min), byte-identical to #40's on #40's own bracket. #40's flags in one job would have put the 32 GB step after 1.9 h of results.
 3. The job took 1.9 h against the issue's estimate of about 4 h; the 5 h waiver was not used.
 4. FA, ED, CMP1, NO6 and JOB6 failures above, and #255's fit not converging at B ≥ 0.1: the D = 5 declarations do not carry to D = 6 at B ≥ 0.07 or on the collapse side.
-5. B = 0.2 at h = 0.0025: the bisection hit its 2 h limit (36 runs, bracket 7.0e-12 against the declared 1e-12); its pair used p* = 0.07681202535369897 from the stopped points (`pstar_stopped.json`), which straddles at δ = 1e-10. B = 0.2 at h = 0.00125 was not run (each run would take about 25 min).
+5. B = 0.2 at h = 0.0025: the bisection hit its 2 h limit (36 runs, bracket 7.0e-12 against the declared 1e-12); its pair used p* = 0.07681202535369897 from the stopped points (`pstar_stopped.json`), which straddles at δ = 1e-10. B = 0.2 at h = 0.00125 was not run (each run would take about 25 min). *Update from #326*: B = 0.2's p*ₕ is now to 8.71e-13, and its pair is #326's.
 6. Two pair runs (B = 0.07, h = 0.0025 and 0.00125) failed at once (rc 1): the queue's WAIT line is per lane, so another lane took the RUN line before its dependency existed. They were rerun as `_run2` (the failed logs are kept) with the dependency inside the run.
 7. During development the planted evolutions PL1 and PL2 with #255's h = 0.02 … 0.005 missed their bars at n = 4 (3.6e-4 against 2e-4, second order); they are run at D = 6's own h with the bars unchanged. README part 2 records it.
 8. README part 2 gave its writing time as 02:00; it was written at about 01:40 (corrected in the README; pushed before any analysis of record).
@@ -224,7 +224,7 @@ grew between the baseline and the mutated analysis; only PL2_6 changes on the fr
 2. **The D = 6 half of #273 (why ṙ∞ has the exponent it has).** What: B = 0.01, 0.014, 0.03 and 0.15 at h = 0.0025 with p*ₕ to 1e-12, local ṙ at t = 8, 10 and the fit where it converges. Why: the exponent falls from 2.7 to 1.1 between B = 0.02 and 0.15 at D = 6
    (3.16 at D = 5) and ṙ∞/E_net^(3/2) is not constant. Acceptance: the local exponent against B with its window and resolution parts; the model of #272's resolvent against ṙ∞ at B = 0.02. Depends on: this note, #272, #273.
    Done in #325 ([drift_b6.md](drift_b6.md)); B = 0.02 now has two h (ṙ∞ = 0.001817 at h = 0.00125 against 0.001727, 5 %).
-3. **B = 0.2 at D = 6 with a longer triangle.** What: p*ₕ to 1e-12 at h = 0.0025 with a 3 h limit and the triangle of the pair run to t = 70. Why: the + side event lies beyond t = 34 and the bisection hit its 2 h limit. Acceptance: JOB6 met at B = 0.2; a pair at two h. Needs a waiver of the 2 h stop. Depends on: this note.
+3. **B = 0.2 at D = 6 with a longer triangle.** (Done in #326.) What: p*ₕ to 1e-12 at h = 0.0025 with a 3 h limit and the triangle of the pair run to t = 70. Why: the + side event lies beyond t = 34 and the bisection hit its 2 h limit. Acceptance: JOB6 met at B = 0.2; a pair at two h. Needs a waiver of the 2 h stop. Depends on: this note.
 4. **`threshold.py`'s `not_run` entry.** What: delete `not_run` from `CRIT` (one line) so `threshold.py analyze` takes the third h. Why: the driver clears it today. Acceptance: `threshold.py analyze --raw=…/runs40` reproduces `threshold_output.txt`. Depends on: this note.
 
 ## Coordinator's review (2026-11-28)

@@ -176,7 +176,9 @@ Review of branch `wip/i255-g-drift` at 572cde0 (declared code 6f060f4) and raw `
   second-order Richardson; the linear value is 2), 2.6 (0.03 → 0.04), 2.7 (0.04 → 0.07), 2.2 (0.07 → 0.1), 1.4 (0.1 → 0.15) and 0.76
   (0.15 → 0.2). ṙ∞ converges for B ≤ 0.07 and not for B ≥ 0.1. At h = 0.0025 ṙ(8) is low by 1.0e-4 at B ≤ 0.04 (an h² part), so
   exponents below B = 0.04 need the second h. The part is the static wormhole's own (−1.3e-4 at B = 0, h = 0.0025, #352) and is
-  additive in B for B ≤ 0.03.
+  additive in B for B ≤ 0.03. At B = 0.15 and 0.2 the speed keeps falling to the end of the pair's linear window (ṙ(16) = 0.0981 and
+  0.1195; ṙ(20) = 0.0826 at B = 0.15; post hoc ṙ ∝ t^−0.74 to −0.76 over t = 8 to 16 and 20), and B = 0.15's ṙ(8) has a resolution part
+  of 1.4e-5 (h = 0.00125 against 0.0025; #326).
 - **Scope.** The branch adds the script, its output and this note, nothing else.
 - **Rerun.** `analyze` on the stored runs gives the same 48 verdicts (37 pass, 11 fail, as listed). Every verdict line equals the output of
   record.
