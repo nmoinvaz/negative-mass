@@ -1,0 +1,78 @@
+C1 eprime
+  ok   C1a E = 8D = a1^2 E', 12 monomials
+  ok   C1b typed coefficients equal
+  ok   C1c A^2 E' = U1 U2 - U3^2
+  ok   C1d v absorbed: E'(B, v) = E'(B + v, 0)
+  ok   C1e gauge identity
+  ok   C1f reflection invariance
+  ok   C1g 8D from derivatives of an explicit u = R'^2 E' at 3 exact points
+  ok   C1h degrees of f8, f9, f10 in the B-jets: [4, 3, 2]
+   C1 0.5 s
+C2 dichotomy
+  ok   C2a S-degree 2, lc_S = -A0**4 free of R,P,S; S-monomials [(0, 0, 1), (0, 0, 2), (1, 0, 1)]
+  ok   C2b f(P^2)/f(S^2) = -A0**2, x-derivative -2*A0*A1 (zero iff A1 = 0 for A0 != 0)
+  ok   C2c additive family: two prime factors of S-degree 1, sigma = ['-PP - 2*c**2', 'PP + 2*c**2']
+   C2 0.1 s
+C3 sigma
+  ok   C3a H weight 4, S-linear weight 1, d <= 2, sigma in [(0, 0), (0, 1), (1, 0), (2, 0)]
+  ok   C3b weight-4 equations are the three top ones; weight-6 part = -A^4 sigma_top^2 != 0
+  ok   C3c s3^2 = A0**2 from the P^2 coefficient of E'(R, P, sigma); sigma is x-independent so d/dx = 2*A0*A1 must vanish: A1 = 0
+  ok   C3d certificate: A^2 (4AA'' - 5A'^2)^2 = 4 e3 - A^2 [e2 (e2 + 18A'^2) - 4 s2^2 e1], e_i read off the equations
+  ok   C3e nine equations + t A A' - 1: groebner basis [1] in 21.2 s; the additive point solves the nine equations: True
+   C3 21.4 s
+C4 poles
+  ok   C4a exponent formula iγ + j(2γ-2) + k(γ-2) for every monomial of the support
+  ok   C4b P^2 strictly least on gamma < 0; coefficient A0**6
+  ok   C4c leading terms of P and S at 15 finite poles (rho0 = 0, 1, 5/2)
+  ok   C4d1 P ~ c^2 g^2 rho^(2g-2), S ~ c g^2 rho^(g-2) at 7 poles at infinity
+  ok   C4d2 gamma > 0: R^4 strictly greatest, coefficient c^4 f12
+  ok   C4e1 0 < gamma < 2 (f12 = 0): R^3 strictly greatest, so f11 = 0
+  ok   C4e2 gamma > 2: R^2 P strictly greatest, coefficient 9*A0**4*A1**2 != 0
+  ok   C4e3 gamma = 2: tie [(2, 1, 0), (3, 0, 0)], coefficients {(2, 1, 0): (6, 4*c**4), (3, 0, 0): (6, c**3)}; so f11 c^3 + 4 c^4 f(R^2P) = 0, f11 = -4c f(R^2P)
+   C4 0.3 s
+C5 xside
+  ok   C5a identities (A^2)'' and (A^(-5/2))''; f12(x^s) = 2*s**2*x**(2*s)*(2*s - 1)*(5*s + 2) x^(4s-4), roots [-2/5, 0, 1/2]
+  ok   C5b A = x^(1/2): B2-coefficient 9*sqrt(x)/2, f11[x^a] = 9*(2*a - 1)*(2*a + 1)/8 x^(a-3/2); A = x^(-2/5): B2-coefficient -72/(25*x**4), f11[x^a] = -72*(5*a + 1)*(5*a + 2)/625 x^(a-6)
+  ok   C5c f11(k x^(5/2)) = 12k f(R^2P), f11(k x^(8/5)) = -(36/5)k f(R^2P), exactly in x
+   C5 0.2 s
+C6 classes
+  ok   C6a distinct powers of x: 12 and 18
+  ok   C6b top classes 205*k**4 and 704*k**4/125; the k^4 part of f8 at B = k x^(5/2) is 205 k^4 x^7
+  ok   C6c at k = 0 the class of y^6 (resp. y^-12) is P^2
+  ok   C6d classes + t P - 1: half: [1] (0.0 s), m25: [1] (0.0 s)
+   C6 0.5 s
+C7 plant
+  ok   C7a E' at A = 1, B = cx is (P + 2c^2)^2 - S^2, free of B0
+  ok   C7b sigma-system at c = 3/10: basis [s0 - 9*s3/50, s1, s2, s3**2 - 1]
+  ok   C7c perturbed X = cx + x^2/10 at x = 1: sigma-system basis [1]
+  ok   C7d perturbed R + rho^3/10: E' != 0 at 3 exact points, both eps
+   C7 0.0 s
+C8 strata
+  ok   C8a d_G for gamma = 2, 1, 2/3, 1/2, 3: [5, 7, 8, 10, 11]
+   C8 0.0 s
+ITEMS 36, FAILED [], 23.0 s
+CONTROL m-d-sign         failing ['C1b', 'C1c'] expected ['C1b', 'C1c'] ok
+CONTROL m-compact-sign   failing ['C1c'] expected ['C1c'] ok
+CONTROL m-v-shift        failing ['C1d'] expected ['C1d'] ok
+CONTROL m-gauge-pow      failing ['C1e'] expected ['C1e'] ok
+CONTROL m-reflect-one    failing ['C1f'] expected ['C1f'] ok
+CONTROL m-s2-R           failing ['C1c', 'C1e', 'C1g', 'C2a', 'C2c', 'C3b', 'C3d', 'C3e', 'C7a', 'C7b'] expected ['C1c', 'C1e', 'C1g', 'C2a', 'C2c', 'C3b', 'C3d', 'C3e', 'C7a', 'C7b'] ok
+CONTROL m-p2-const       failing ['C1b', 'C1c', 'C1e', 'C1g', 'C2b', 'C3b', 'C3c', 'C3d', 'C3e', 'C6c'] expected ['C1b', 'C1c', 'C1e', 'C1g', 'C2b', 'C3b', 'C3c', 'C3d', 'C3e', 'C6c'] ok
+CONTROL m-p3-extra       failing ['C1c', 'C1e', 'C1g', 'C2c', 'C3a', 'C3b', 'C3e', 'C4b', 'C4d2', 'C4e2', 'C4e3', 'C6a', 'C7a', 'C7b'] expected ['C1c', 'C1e', 'C1g', 'C2c', 'C3a', 'C3b', 'C3e', 'C4b', 'C4d2', 'C4e2', 'C4e3', 'C6a', 'C7a', 'C7b'] ok
+CONTROL m-f12-6          failing ['C1b', 'C1c', 'C1g', 'C3d', 'C3e', 'C5a', 'C6a'] expected ['C1b', 'C1c', 'C1g', 'C3d', 'C3e', 'C5a', 'C6a'] ok
+CONTROL m-f11-22         failing ['C1b', 'C1c', 'C1g', 'C5b', 'C5c', 'C6a'] expected ['C1b', 'C1c', 'C1g', 'C5b', 'C5c', 'C6a'] ok
+CONTROL m-fam-lam        failing ['C5c'] expected ['C5c'] ok
+CONTROL m-p2-zero        failing ['C1b', 'C1c', 'C1g', 'C2b', 'C2c', 'C3b', 'C3c', 'C3d', 'C3e', 'C4b', 'C6c', 'C7a', 'C7b'] expected ['C1b', 'C1c', 'C1g', 'C2b', 'C2c', 'C3b', 'C3c', 'C3d', 'C3e', 'C4b', 'C6c', 'C7a', 'C7b'] ok
+CONTROL m-r2p-zero       failing ['C1b', 'C1c', 'C1g', 'C3b', 'C3d', 'C3e', 'C4e2', 'C4e3', 'C5c'] expected ['C1b', 'C1c', 'C1g', 'C3b', 'C3d', 'C3e', 'C4e2', 'C4e3', 'C5c'] ok
+CONTROL m-val-exp        failing ['C4a', 'C4c'] expected ['C4a', 'C4c'] ok
+CONTROL m-plant-c        failing ['C7b'] expected ['C7b'] ok
+CONTROL m-fam-exp        failing ['C5c', 'C6a', 'C6b'] expected ['C5c', 'C6a', 'C6b'] ok
+CONTROL m-dg-s           failing ['C8a'] expected ['C8a'] ok
+CONTROL m-d-drop-h3      failing ['C1a', 'C1b', 'C1c', 'C2b', 'C2c', 'C3b', 'C3c', 'C3d', 'C3e', 'C4b', 'C6c', 'C7a', 'C7b'] expected ['C1a', 'C1b', 'C1c', 'C2b', 'C2c', 'C3b', 'C3c', 'C3d', 'C3e', 'C4b', 'C6c', 'C7a', 'C7b'] ok
+CONTROL m-f9-quartic     failing ['C1c', 'C1e', 'C1g', 'C1h', 'C2c', 'C3e', 'C6a', 'C6b', 'C7a', 'C7b'] expected ['C1c', 'C1e', 'C1g', 'C1h', 'C2c', 'C3e', 'C6a', 'C6b', 'C7a', 'C7b'] ok
+CONTROL m-inf-exp        failing ['C4d1'] expected ['C4d1'] ok
+CONTROL m-r5-extra       failing ['C1c', 'C1e', 'C1g', 'C2c', 'C3a', 'C3e', 'C4b', 'C4d2', 'C4e1', 'C4e2', 'C4e3', 'C6a', 'C7a', 'C7b'] expected ['C1c', 'C1e', 'C1g', 'C2c', 'C3a', 'C3e', 'C4b', 'C4d2', 'C4e1', 'C4e2', 'C4e3', 'C6a', 'C7a', 'C7b'] ok
+CONTROL m-no-tAA1        failing ['C3e'] expected ['C3e'] ok
+CONTROL m-no-tP          failing ['C6d'] expected ['C6d'] ok
+CONTROL m-pert-zero      failing ['C7c'] expected ['C7c'] ok
+CONTROL m-pert-r0        failing ['C7d'] expected ['C7d'] ok
