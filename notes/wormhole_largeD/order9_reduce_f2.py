@@ -39,3 +39,5 @@ print("2-adic valuation of the coefficients: min", min(v(2, c.p) - v(2, c.q) for
 print("coefficients with an odd numerator prime above 41 :", sum(1 for _, c in rows if any(p > 41 for p in sp.factorint(c.p))))
 print("coefficients divisible by 101 in the numerator:", sum(1 for _, c in rows if c.p % 101 == 0))
 print("coefficients with the numerator a power of 2 times 101:", sum(1 for _, c in rows if c.p % 101 == 0 and (c.p // 101) & ((c.p // 101) - 1) == 0))
+print("smallest coefficient", min(c for _, c in rows), "; largest", max(c for _, c in rows),
+      "; negative:", sum(1 for _, c in rows if c < 0), "positive:", sum(1 for _, c in rows if c > 0))
