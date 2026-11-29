@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="746" viewBox="0 0 760 746" font-family="system-ui, sans-serif">
+<style>@media (prefers-color-scheme: dark){[fill="#fcfcfb"]{fill:#201f1d}[stroke="#fcfcfb"]{stroke:#201f1d}[fill="#0b0b0b"]{fill:#e8e6e3}[stroke="#0b0b0b"]{stroke:#e8e6e3}[fill="#52514e"]{fill:#a8a49d}[stroke="#52514e"]{stroke:#a8a49d}[fill="#e7e6e2"]{fill:#343230}[stroke="#e7e6e2"]{stroke:#343230}[fill="#c98500"]{fill:#d69a2d}[stroke="#c98500"]{stroke:#d69a2d}[fill="#eb6834"]{fill:#dd5c26}[stroke="#eb6834"]{stroke:#dd5c26}[fill="#eda100"]{fill:#c08800}[stroke="#eda100"]{stroke:#c08800}[fill="#e87ba4"]{fill:#d1678f}[stroke="#e87ba4"]{stroke:#d1678f}[fill="#4a3aa7"]{fill:#7263cf}[stroke="#4a3aa7"]{stroke:#7263cf}[fill="#a6339a"]{fill:#c257b5}[stroke="#a6339a"]{stroke:#c257b5}[fill="#7a7668"]{fill:#948e82}[stroke="#7a7668"]{stroke:#948e82}}</style>
+<rect width="760" height="746" fill="#fcfcfb"/>
+<text x="16.0" y="28.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">RD6 against the cutoff V: the shortfall at V &gt;= 18 falls with the grid order</text>
+<text x="16.0" y="44.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">RD6 = smaller of the digits at Omega_7 = 0, 1/2; 140 digits, w = 1/2, N nodes per panel. Dashed: 30 digits (NS2's bar).</text>
+<line x1="185.3" y1="74.0" x2="185.3" y2="304.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="185.3" y="319.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">15</text>
+<line x1="418.7" y1="74.0" x2="418.7" y2="304.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="418.7" y="319.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">20</text>
+<line x1="652.0" y1="74.0" x2="652.0" y2="304.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="652.0" y="319.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">25</text>
+<line x1="92.0" y1="304.0" x2="652.0" y2="304.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="308.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0</text>
+<line x1="92.0" y1="227.3" x2="652.0" y2="227.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="231.3" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">20</text>
+<line x1="92.0" y1="150.7" x2="652.0" y2="150.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="154.7" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">40</text>
+<line x1="92.0" y1="74.0" x2="652.0" y2="74.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="78.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">60</text>
+<line x1="92.0" y1="304.0" x2="652.0" y2="304.0" stroke="#52514e" stroke-width="1"/>
+<line x1="92.0" y1="74.0" x2="92.0" y2="304.0" stroke="#52514e" stroke-width="1"/>
+<text x="372.0" y="338.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">cutoff V</text>
+<text x="61.2" y="189.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 61.2 189.0)">RD6 (digits)</text>
+<line x1="92" y1="189.0" x2="652" y2="189.0" stroke="#52514e" stroke-width="1" stroke-dasharray="5 4"/>
+<polyline fill="none" stroke="#2a78d6" stroke-width="1.5" points="138.7,187.2 232.0,192.3 325.3,249.3 418.7,304.0 605.3,304.0"/>
+<polyline fill="none" stroke="#eb6834" stroke-width="1.5" points="138.7,187.2 232.0,144.8 325.3,195.1 418.7,259.1 605.3,304.0"/>
+<polyline fill="none" stroke="#1baf7a" stroke-width="1.5" points="138.7,187.2 232.0,141.0 325.3,123.8 418.7,187.7 605.3,304.0"/>
+<polyline fill="none" stroke="#eda100" stroke-width="1.5" points="138.7,187.2 232.0,141.0 325.3,87.7 418.7,115.5 605.3,263.2"/>
+<g><circle cx="128.2" cy="187.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>N 32, V 14: RD6 30.47</title></g>
+<g><circle cx="232.0" cy="192.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>N 32, V 16: RD6 29.13</title></g>
+<g><circle cx="325.3" cy="249.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>N 32, V 18: RD6 14.26</title></g>
+<g><circle cx="418.7" cy="304.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>N 32, V 20: RD6 0.00</title></g>
+<g><circle cx="598.3" cy="304.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>N 32, V 24: RD6 0.00</title></g>
+<g><rect x="129.7" y="181.7" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>N 40, V 14: RD6 30.47</title></g>
+<g><rect x="226.5" y="139.3" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>N 40, V 16: RD6 41.53</title></g>
+<g><rect x="319.8" y="189.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>N 40, V 18: RD6 28.40</title></g>
+<g><rect x="413.2" y="253.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>N 40, V 20: RD6 11.72</title></g>
+<g><rect x="599.8" y="298.5" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>N 40, V 24: RD6 -0.00</title></g>
+<g><polygon points="142.2,180.7 148.7,187.2 142.2,193.7 135.7,187.2" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>N 48, V 14: RD6 30.47</title></g>
+<g><polygon points="228.5,134.5 235.0,141.0 228.5,147.5 222.0,141.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>N 48, V 16: RD6 42.53</title></g>
+<g><polygon points="325.3,117.3 331.8,123.8 325.3,130.3 318.8,123.8" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>N 48, V 18: RD6 47.02</title></g>
+<g><polygon points="418.7,181.2 425.2,187.7 418.7,194.2 412.2,187.7" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>N 48, V 20: RD6 30.34</title></g>
+<g><polygon points="612.3,297.5 618.8,304.0 612.3,310.5 605.8,304.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>N 48, V 24: RD6 -0.00</title></g>
+<g><polygon points="149.2,180.7 155.7,192.7 142.7,192.7" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>N 56, V 14: RD6 30.47</title></g>
+<g><polygon points="235.5,134.5 242.0,146.5 229.0,146.5" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>N 56, V 16: RD6 42.53</title></g>
+<g><polygon points="325.3,81.2 331.8,93.2 318.8,93.2" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>N 56, V 18: RD6 56.43</title></g>
+<g><polygon points="418.7,109.0 425.2,121.0 412.2,121.0" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>N 56, V 20: RD6 49.17</title></g>
+<g><polygon points="605.3,256.7 611.8,268.7 598.8,268.7" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>N 56, V 24: RD6 10.64</title></g>
+<text x="652.0" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">N 56</text>
+<circle cx="616.5" cy="60" r="4.5" fill="#eda100"/>
+<text x="600.5" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">N 48</text>
+<circle cx="565.0" cy="60" r="4.5" fill="#1baf7a"/>
+<text x="549.0" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">N 40</text>
+<circle cx="513.4" cy="60" r="4.5" fill="#eb6834"/>
+<text x="497.4" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">N 32</text>
+<circle cx="461.9" cy="60" r="4.5" fill="#2a78d6"/>
+<circle cx="325.3" cy="195.1" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="319.2" y1="203.1" x2="265.3" y2="273.1" stroke="#0b0b0b" stroke-width="1"/>
+<text x="261.3" y="277.1" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="bold">28.4: #379's shortfall (N 40, V 18)</text>
+<g opacity="0.35"><line x1="670.0" y1="166.0" x2="670.0" y2="110.0" stroke="#52514e" stroke-width="2"/><polygon points="670.0,104.0 674.0,113.0 666.0,113.0" fill="#52514e"/><text x="670.0" y="128.0" font-size="11" fill="#52514e" text-anchor="middle" transform="rotate(-90.0 670.0 135.0)">more digits</text></g>
+<text x="16.0" y="374.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">The floor |diff/u_V| against V: the grid's end-integral error, then the tail</text>
+<text x="16.0" y="390.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">u_V = sqrt(e^(V^2) - 1). Cross: the independent tail E2_ind/u_V (200 digits).</text>
+<line x1="185.3" y1="420.0" x2="185.3" y2="650.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="185.3" y="665.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">15</text>
+<line x1="418.7" y1="420.0" x2="418.7" y2="650.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="418.7" y="665.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">20</text>
+<line x1="652.0" y1="420.0" x2="652.0" y2="650.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="652.0" y="665.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">25</text>
+<line x1="92.0" y1="613.7" x2="652.0" y2="613.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="617.7" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">-140</text>
+<line x1="92.0" y1="565.3" x2="652.0" y2="565.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="569.3" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">-120</text>
+<line x1="92.0" y1="516.8" x2="652.0" y2="516.8" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="520.8" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">-100</text>
+<line x1="92.0" y1="468.4" x2="652.0" y2="468.4" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="472.4" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">-80</text>
+<line x1="92.0" y1="420.0" x2="652.0" y2="420.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="424.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">-60</text>
+<line x1="92.0" y1="650.0" x2="652.0" y2="650.0" stroke="#52514e" stroke-width="1"/>
+<line x1="92.0" y1="420.0" x2="92.0" y2="650.0" stroke="#52514e" stroke-width="1"/>
+<text x="372.0" y="684.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">cutoff V</text>
+<text x="48.5" y="535.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 48.5 535.0)">log10 |diff/u_V|</text>
+<polyline fill="none" stroke="#2a78d6" stroke-width="1.5" points="138.7,430.9 232.0,459.3 325.3,459.0 418.7,458.8 605.3,458.4"/>
+<polyline fill="none" stroke="#eb6834" stroke-width="1.5" points="138.7,431.0 232.0,489.3 325.3,493.2 418.7,492.8 605.3,492.1"/>
+<polyline fill="none" stroke="#1baf7a" stroke-width="1.5" points="138.7,431.0 232.0,491.7 325.3,538.3 418.7,537.9 605.3,537.1"/>
+<polyline fill="none" stroke="#eda100" stroke-width="1.5" points="138.7,431.0 232.0,491.7 325.3,561.1 418.7,583.5 605.3,582.7"/>
+<g><circle cx="128.2" cy="430.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>N 32, V 14: |diff/u_V| 3.001e-65</title></g>
+<g><circle cx="232.0" cy="459.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>N 32, V 16: |diff/u_V| 6.094e-77</title></g>
+<g><circle cx="325.3" cy="459.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>N 32, V 18: |diff/u_V| 7.767e-77</title></g>
+<g><circle cx="418.7" cy="458.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>N 32, V 20: |diff/u_V| 9.635e-77</title></g>
+<g><circle cx="605.3" cy="458.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>N 32, V 24: |diff/u_V| 1.395e-76</title></g>
+<g><rect x="129.7" y="425.5" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>N 40, V 14: |diff/u_V| 2.999e-65</title></g>
+<g><rect x="219.5" y="483.8" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>N 40, V 16: |diff/u_V| 2.429e-89</title></g>
+<g><rect x="319.8" y="487.7" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>N 40, V 18: |diff/u_V| 5.588e-91</title></g>
+<g><rect x="413.2" y="487.3" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>N 40, V 20: |diff/u_V| 8.385e-91</title></g>
+<g><rect x="599.8" y="486.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>N 40, V 24: |diff/u_V| 1.703e-90</title></g>
+<g><polygon points="142.2,424.5 148.7,431.0 142.2,437.5 135.7,431.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>N 48, V 14: |diff/u_V| 2.999e-65</title></g>
+<g><polygon points="232.0,485.2 238.5,491.7 232.0,498.2 225.5,491.7" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>N 48, V 16: |diff/u_V| 2.453e-90</title></g>
+<g><polygon points="325.3,531.8 331.8,538.3 325.3,544.8 318.8,538.3" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>N 48, V 18: |diff/u_V| 1.349e-109</title></g>
+<g><polygon points="418.7,531.4 425.2,537.9 418.7,544.4 412.2,537.9" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>N 48, V 20: |diff/u_V| 2.028e-109</title></g>
+<g><polygon points="605.3,530.6 611.8,537.1 605.3,543.6 598.8,537.1" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>N 48, V 24: |diff/u_V| 4.125e-109</title></g>
+<g><polygon points="149.2,424.5 155.7,436.5 142.7,436.5" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>N 56, V 14: |diff/u_V| 2.999e-65</title></g>
+<g><polygon points="239.0,485.2 245.5,497.2 232.5,497.2" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>N 56, V 16: |diff/u_V| 2.453e-90</title></g>
+<g><polygon points="325.3,554.6 331.8,566.6 318.8,566.6" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>N 56, V 18: |diff/u_V| 5.240e-119</title></g>
+<g><polygon points="418.7,577.0 425.2,589.0 412.2,589.0" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>N 56, V 20: |diff/u_V| 3.022e-128</title></g>
+<g><polygon points="605.3,576.2 611.8,588.2 598.8,588.2" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>N 56, V 24: |diff/u_V| 6.230e-128</title></g>
+<g><polygon points="323.1,554.6 327.5,554.6 327.5,558.9 331.8,558.9 331.8,563.3 327.5,563.3 327.5,567.6 323.1,567.6 323.1,563.3 318.8,563.3 318.8,558.9 323.1,558.9" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>E2_ind/u_V at V 18: 5.237e-119</title></g>
+<g><polygon points="416.5,632.6 420.9,632.6 420.9,636.9 425.2,636.9 425.2,641.3 420.9,641.3 420.9,645.6 416.5,645.6 416.5,641.3 412.2,641.3 412.2,636.9 416.5,636.9" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>E2_ind/u_V at V 20: 3.076e-151</title></g>
+<circle cx="325.3" cy="561.1" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="316.7" y1="566.1" x2="255.3" y2="601.1" stroke="#0b0b0b" stroke-width="1"/>
+<text x="251.3" y="605.1" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="bold">5.2e-119: the tail at V 18</text>
+<g opacity="0.35"><line x1="670.0" y1="450.0" x2="670.0" y2="506.0" stroke="#52514e" stroke-width="2"/><polygon points="670.0,512.0 666.0,503.0 674.0,503.0" fill="#52514e"/><text x="670.0" y="474.0" font-size="11" fill="#52514e" text-anchor="middle" transform="rotate(90.0 670.0 481.0)">smaller floor</text></g>
+<text x="16.0" y="734.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">Apple M5, 32 GB, macOS 27.0.1</text>
+<text x="16.0" y="720.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">omega7_g9_followups_437_graph.py at negative-mass 188547d  ·  run_02_stage2.log (raw I437-mac), omega7_g9_followups_437_s2.py</text>
+<a href="https://github.com/nmoinvaz/negative-mass"><text x="744" y="734" font-size="10" fill="#52514e" text-anchor="end" text-decoration="underline">github.com/nmoinvaz/negative-mass</text></a>
+</svg>
