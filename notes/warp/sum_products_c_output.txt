@@ -1,0 +1,43 @@
+[PASS] engine: E at R2 = 1 is a1^2 E' with 12 monomials in (R, P, S): True; the 12 x-coefficients f_k equal the typed forms (S^2: -A^4, P^2: A^6, RS: -6A^2A'^2, R^2 P: 9A^4A'^2, R^4: -2A^2(AA''+A'^2)(2AA''-7A'^2), ...): True; v absorbed (E'(B, v) = E'(B + v, 0)): True; compact form A^2 E' = U1 U2 - U3^2: True; gauge E'(kappa A; R, P, S) = kappa^2 E'(A; kappa R, kappa^2 P, kappa S): True; reflection x -> -x: True; 8D from derivatives of u = A R + B + v at 3 exact points equals a1^2 E': True
+  (0.7 s)
+[PASS] plant: additive jets (A = 1, B = c x): E' = (P + 2c^2)^2 - S^2 identically: True; sigma-system at c = 3/10 has exactly sigma = eps (P + 2c^2): True; perturbed X = c x + x^2/10 gives the unit ideal (rejected): True; perturbed R + rho^3/10 has E' != 0 at three exact points, both eps: True
+  (0.2 s)
+[PASS] case_i: S-support {S^2, S, RS} and H-support (9 monomials) as used: True; weights (R, P) = (1, 2): h = 4, d <= 2, sigma-monomials [(0, 0), (0, 1), (1, 0), (2, 0)]: True; the 9 coefficient equations with t A A' - 1: unit ideal over Q by Singular: True, by sympy: True; without saturation by A' the ideal is proper and the additive point is a zero: True; sigma with the extra monomial R P: unit ideal: True
+  (36.9 s)
+[PASS] case_ii_p: leading coefficients of S (c gamma^2 at 0/infinity, c gamma (gamma - 1) at a finite pole), P (c^2 gamma^2): True; gamma < 0: P^2 strictly least exponent (no pole at a finite rho, f4 = A^6 != 0): True; gamma > 0: R^4 strictly greatest (f12 = 0): True; then 0 < gamma < 2: R^3 strictly greatest (f11 = 0): True; gamma > 2: R^2 P strictly greatest (f7 = 0, contradiction): True; gamma = 2: exactly R^3 and R^2 P at exponent 6: True, c^3 f11 + 4 c^4 f7 = 0: True
+  (0.6 s)
+[PASS] case_ii_x: f12 = -2A^2 (A A'' + A'^2)(2 A A'' - 7 A'^2): True; (A^2)''/2 = A A'' + A'^2: True; (A^(-5/2))'' = -(5/4) A^(-9/2)(2 A A'' - 7 A'^2): True; f12 = 0 on A = x^(1/2) and on A = x^(-2/5): True; A = x^(1/2): homogeneous B = x^a with a in [-1/2, 1/2] (indicial roots), B = k x^p + b1 x^q1 + b2 x^q2 has f11 = lam f7 with lam = 12 k: True, the 12 class coefficients with t P - 1: unit ideal (Singular True, sympy True); A = x^(-2/5): homogeneous B = x^a with a in [-2/5, -1/5] (indicial roots), B = k x^p + b1 x^q1 + b2 x^q2 has f11 = lam f7 with lam = -36/5 k: True, the 18 class coefficients with t P - 1: unit ideal (Singular True, sympy True)
+  (2.7 s)
+[PASS] strata: exact d_G of R = c rho^gamma (monomial rho-functions; d_G = number of distinct exponents) and the bound d_F <= 12 - d_G: gamma = 2: d_G = 5, d_F <= 7; gamma = 1: d_G = 7, d_F <= 5; gamma = 2/3: d_G = 8, d_F <= 4; gamma = 1/2: d_G = 10, d_F <= 2; gamma = 3: d_G = 11, d_F <= 1; for A = x^(1/2) and x^(-2/5) the four f1, f3, f4, f7 are distinct powers of x, so d_F >= 4: True
+  (0.0 s)
+[PASS] cross: R = rho^gamma, E' expanded in the Laurent monomials of rho (no valuation or Zariski argument): gamma = 2: 5 classes (d_G = 5), unit ideal with t A A' - 1: True; gamma = 3: 11 classes (d_G = 11), unit ideal with t A A' - 1: True; gamma = 1: 7 classes (d_G = 7), unit ideal with t A A' - 1: True; gamma = 1/2: 10 classes (d_G = 10), unit ideal with t A A' - 1: True; gamma = 2/3: 8 classes (d_G = 8), unit ideal with t A A' - 1: True; gamma = 3/2: 11 classes (d_G = 11), unit ideal with t A A' - 1: True; gamma = 4: 9 classes (d_G = 9), unit ideal with t A A' - 1: True; gamma = 1/3: 11 classes (d_G = 11), unit ideal with t A A' - 1: True; gamma = 5/2: 11 classes (d_G = 11), unit ideal with t A A' - 1: True
+  (5.5 s)
+
+verdicts:
+  engine (E', the 12 f_k, v absorbed, compact form): established
+  planted additive family (A = 1): found; perturbed X and R rejected exactly
+  trdeg 2 (S = sigma(R, P)): no solution with A A' != 0 (unit ideal)
+  trdeg 1 (R algebraic): no solution (no finite pole; pole at infinity forces f12 = 0, f11 = lambda f7, A and B explicit, unit ideal)
+
+checks: 7 passed, 0 failed []. 47 s
+
+== Controls: each mutation must make exactly its target check fail ==
+[FIRED] --mutate=c-compact-sign (U3 = A^3 S - A' y in the compact form): exit 1, failed ['engine']
+[FIRED] --mutate=c-v-shift (v absorbed as B -> B - v in place of B -> B + v): exit 1, failed ['engine']
+[FIRED] --mutate=c-engine-lap (u_rho_rho without u_rho/rho in the explicit-u derivative check): exit 1, failed ['engine']
+[FIRED] --mutate=c-gauge-pow (kappa^3 in place of kappa^2 in the gauge identity E'(kappa A, R) = kappa^2 E'(A, kappa R)): exit 1, failed ['engine']
+[FIRED] --mutate=c-reflect (the reflection x -> -x taken as A' -> -A' only (B' unchanged)): exit 1, failed ['engine']
+[FIRED] --mutate=c-plant-const (the planted relation S = eps (P + c^2) in place of eps (P + 2 c^2)): exit 1, failed ['plant']
+[FIRED] --mutate=c-plant-xpert (the planted jets with B'' = 1/5 (X = c x + x^2/10) in place of B'' = 0): exit 1, failed ['plant']
+[FIRED] --mutate=c-pert-zero (the perturbation delta = 0 in the perturbed-R test): exit 1, failed ['plant']
+[FIRED] --mutate=c-case1-nosat (saturation by A only (A' = 0 allowed): the additive family is in the variety): exit 1, failed ['case_i']
+[FIRED] --mutate=c-case1-weight (weights (R, P) = (1, 1) in place of (1, 2) in the weighted-degree bound (allowed sigma-monomials 1, R, P, R^2, R P, P^2)): exit 1, failed ['case_i']
+[FIRED] --mutate=c-pole-lap (S = R'' only (no R'/rho) in the leading coefficient of S): exit 1, failed ['case_ii_p']
+[FIRED] --mutate=c-pole-expo (the exponent of P taken as 2 gamma in place of 2 gamma - 2): exit 1, failed ['case_ii_p']
+[FIRED] --mutate=c-x-exp (A = x^(-1/5) in place of x^(-2/5)): exit 1, failed ['case_ii_x']
+[FIRED] --mutate=c-x-part (particular solution of f11 = lambda f7 with the wrong exponent (x^3 resp. x^2 in place of x^(5/2) resp. x^(8/5))): exit 1, failed ['case_ii_x']
+[FIRED] --mutate=c-strata-s (the leading exponent of S taken as gamma - 1 in place of gamma - 2 in the exponent table): exit 1, failed ['strata']
+[FIRED] --mutate=c-cross-s (S = R'' only (no R'/rho) in the explicit power-law rho-sides): exit 1, failed ['cross']
+[SILENT (declared in README A1, not counted)] --mutate=c-case1-drop (the R^3 coefficient equation dropped from the system (the other 8 equations are already the unit ideal)): exit 0, failed []
+[SILENT (declared in README A1, not counted)] --mutate=c-x-part-scale (particular solution with 2k in place of k (a reparametrization of k: lambda = 24k)): exit 0, failed []
+controls: all fired on their target only
