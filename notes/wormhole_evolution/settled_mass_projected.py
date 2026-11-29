@@ -113,7 +113,7 @@ def fit_s(row, name, rth):
     return E.tl.fit_asym(b.ND, rth * (1.001 if mut("s_fit_radius") else 1.0), rr, np.array(row[f"Mp_{name}"]), np.array(row[f"Mm_{name}"]))[0]
 
 
-def read_proj(e, eps, m1, weight_tau=True):
+def read_proj(e, eps, m1, weight_tau=True, weight_loc=True):
     """The member at departure (eps), with the pair's first-order mode m1 projected out of the locus and the rows; the throat's speed there. m1 = 0 is es.ref_read bit for bit.
     Returns dict(t_dep, g1, rth, rdot, s)."""
     nan = dict(t_dep=float("nan"), g1=float("nan"), rth=float("nan"), rdot=float("nan"), s=float("nan"))
@@ -123,7 +123,7 @@ def read_proj(e, eps, m1, weight_tau=True):
     ia, ib = np.searchsorted(sa, common), np.searchsorted(sb, common)
     ra, rb = loc["r_a"][ia], loc["r_b"][ib]
     odd = 0.5 * (rb - ra)
-    wa, wb = weights(m1_eff(m1, "loc"))
+    wa, wb = weights(m1_eff(m1, "loc")) if weight_loc else (0.5, 0.5)
     td_ = b.departure_time(loc["t_a"][ia], wa * ra + wb * rb, odd, eps)
     rows = e["m"]["rows"]
     ts = np.array([x["t"] for x in rows])
@@ -667,6 +667,8 @@ def ph_tau_and_eps(P, B0, Mv, m1v, byname):
         e = byname[n]["e"]
         a, b_ = read_proj(e, EPS, m1v[n]), read_proj(e, EPS, m1v[n], weight_tau=False)
         print(f"    {n}: rdot at eps = 1e-2 with tau projected {a['rdot']:+.8e}, tau unweighted {b_['rdot']:+.8e}; difference {a['rdot'] - b_['rdot']:+.1e}")
+        c_ = read_proj(e, EPS, m1v[n], weight_loc=False)
+        print(f"    {n}: t_dep with the locus weighted {a['t_dep']:.6f}, unweighted {c_['t_dep']:.6f}; difference {a['t_dep'] - c_['t_dep']:+.1e}; r_th {a['rth'] - c_['rth']:+.1e}, rdot {a['rdot'] - c_['rdot']:+.1e}")
     names = r24.FIFTEEN
     for eps in es.GRID:
         Rb = R_ref_v3(P, B0, eps)
@@ -675,7 +677,20 @@ def ph_tau_and_eps(P, B0, Mv, m1v, byname):
         print(f"    eps {eps:g}: e12 in-sample {fmt(ub['e12'])} -> {fmt(pq['e12'])}; max |in-sample| {float(np.max(np.abs(ub['ins']))):.2e} -> {float(np.max(np.abs(pq['ins']))):.2e}")
 
 
-MUTATIONS = {}
+# Effects computed in the development sweep (raw dev/mut/<name>.3.log, baseline dev/analyze_dev.3.log), declared before the record. A mutation's effect is the set of checks it newly fails, reported
+# ones included. ACC2 and ACC3 act on real e11/e12 with m1 != 0, which the development partition refuses: their effects are declared equal to PLREC2 and PLREC3's, on the planted record.
+# locus_off is blind: the locus weights move only the departure time, by about m1 eps (4e-4 in t at e12), below every bar of the planted checks.
+_PL = ["PLP1", "PLP2", "PLREC2", "PLREC3", "PLREC_N"]
+MUTATIONS = {
+    "cfg_off": ["CFG"],
+    "m1_sign": _PL, "m1_half": _PL, "proj_off": _PL, "rdot_off": _PL, "rows_off": _PL, "w_swap": _PL, "plant_scale": _PL,
+    "locus_off": [],
+    "s_off": ["PLP1"], "s_sign": ["PLP1", "PLREC3"], "plant_kappa": ["PLP1"],
+    "s_fit_radius": ["PLP0", "PROJ0"], "w_bias": ["PROJ0"],
+    "m1_trend_off": ["PLP2"], "m1_lam_off": ["PLP2", "PLREC_N"], "m1_plant_scale": ["PLP2", "PLREC_N"],
+    "plant_off": ["PLREC2", "PLREC3", "PLREC_N", "PLREC_U"], "plateau_kick": ["PLREC0"],
+    "rep15_drop": ["REP15"], "rep343_ref": ["REP343"], "rep296_ref": ["REP296V3"],
+}
 
 
 def main():
