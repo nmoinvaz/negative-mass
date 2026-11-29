@@ -69,7 +69,8 @@ def predict(raw):
     os.makedirs(os.path.join(W, "blind"), exist_ok=True)
     json.dump(out, open(os.path.join(W, "blind", "prediction.json"), "w"), indent=1, sort_keys=True)
     for key, m in sorted(members.items()):
-        print(f"  {key}: t_dep {m['t_dep']:.4f} (corner {m['t_c']}), r_th {m['r_th']:.6f}, g1 {m['g1']:.6f}, speed {m['speed']:.4e} -> M_pred {m['M_pred']:.6f} (#400's {m['M_pred_400']:.6f})")
+        mp = "none (no finite state)" if m["M_pred"] is None else f"{m['M_pred']:.6f} (#400's {m['M_pred_400']:.6f})"
+        print(f"  {key}: t_dep {m['t_dep']} (corner {m['t_c']}), r_th {m['r_th']}, g1 {m['g1']}, speed {m['speed']} -> M_pred {mp}")
     print(f"gating targets: {[k for k, v in gate.items() if v]}; written {os.path.join(W, 'blind', 'prediction.json')}")
 
 
