@@ -134,8 +134,8 @@ The prediction's residual (9e-4 at 1e-12) is 20 times the sum of the first two r
 - *Shown (numerical evidence):* at D = 4, B = 0.1, the member that G leaves drifts along the stall (r_th: 1.00337 at δ = 1e-7, minimum 1.00287 at t = 13.5, 1.00864 at 1e-12; γ₁: 0.04851, 0.04832, 0.04773), and the settled mass
   rises with it (0.235198, 0.235548, 0.237622) at 5.7e-4 per decade from 1e-11 to 1e-12; the member as a function of t is the same for every δ. #266's relation (found along B at δ = 1e-8) does not predict the scan: it misses by
   −5.2e-4 to +8.9e-4, assigning about half of the rise. The D = 4 drift speed is +0.00126 per unit τ, 20 times smaller than #255's D = 5 value, and #255's D = 4 fit extrapolates to t = 20.
-- *Not shown:* any limit as δ → 0 (the pair is at the roundoff floor at 1e-12; the member's speed still tends to a constant at t = 22 (#284: past the floor it keeps rising, to 1.52e-3 at t = 36), and if M keeps following r_th the plateau keeps rising by about 5e-4 per decade: a
-  *conjecture*, not tested); that the throat's speed carries the part the relation misses (post hoc, nine points); anything at δ = 1e-12 beyond the realization scatter of the pair; D = 5, 6 (#246); whether the stall ends.
+- *Not shown:* any limit as δ → 0 (the pair is at the roundoff floor at 1e-12; the member's speed still tends to a constant at t = 22 (#284: past the floor it keeps rising, to 1.52e-3 at t = 36), and the plateau keeps rising: #387 measures 6.7e-4 per decade of δ at t_dep = 26 to 38,
+  with slope 0.233 against r_th, not 0.277); that the throat's speed carries the part the relation misses (post hoc, nine points); anything at δ = 1e-12 beyond the realization scatter of the pair; D = 5, 6 (#246); whether the stall ends.
 - Not a failure of the chain: the chain, its first law and its planted cases are #41's and pass; the reproduction of #253's scan to 4.7e-6 at every δ and both h shows the chain and p*ₕ are the same on this machine.
 
 ## Stale or conflicting text found (for the coordinator; none was edited)
@@ -178,11 +178,16 @@ and the bullet at line 554: "Whether it is a function of the member at departure
   the rounding of the data, holds the stall to t ≈ 38 to 43. At h = 0.005, r_th = 1.0196 at t = 30 and 1.0344 at t = 40, and
   dr_th/dτ = 1.04e-3 at t = 20 and 1.52e-3 at t = 36, still rising. #267's pair 1e-12 is offset from the tuned member by 0.5 %
   (h = 0.01) and 4.9 % (h = 0.005) of δ.
+  Measured in #387 ([`settled_mass_restart_chain.md`](settled_mass_restart_chain.md)): #41's chain from #284's restart corner at
+  t_dep = 26, 30, 34, 38 (δ′ = 7e-15 … 9e-21, h = 0.01 and 0.005) gives M = 0.2390, 0.2403, 0.2417, 0.2430 a at
+  r_th(t_dep) = 1.0141, 1.0196, 1.0254, 1.0313 a. The line M(1e-12) + 0.277 (r_th − 1.0086) misses by −1.3e-4 … −8.9e-4
+  (bar 6e-5): dM/dr_th falls to 0.2275, and M / r_th stays at 0.2357 to 1e-4.
   Measured in #285 ([`settled_mass_rn.md`](settled_mass_rn.md)): over eight ulp-noise realizations, each at its own p*ₕ,
   t_dep scatters by 0.020 (h = 0.01) and 0.043 (h = 0.005). So the h-difference 0.0506 is 1.08 σ_Δ: roundoff, not
   truncation. The P4 residual at this δ carries a roundoff scatter of 9.6e-5 (h = 0.005).
 - The settled mass is the plateau at e^{−f} = 1.57e6 on the apparent horizon (not the event horizon); the chain is #41's, unchanged. The roundoff scatter of the plateau is #253's.
-- The post hoc third parameter and the decay of the excess were suggested by the scan and are not tests. The planted cases test the extraction, the departure time, the prediction test and the drift fit, not the evolution.
+- The post hoc third parameter and the decay of the excess were suggested by the scan and are not tests. The excess changes
+  sign near t_dep = 31 (#387). The planted cases test the extraction, the departure time, the prediction test and the drift fit, not the evolution.
 - The drift is the pair's mean throat radius, the minimum of r on a slice (#225); D = 5 values are #255's, read from its output, not rerun.
 
 ## Recommended tasks

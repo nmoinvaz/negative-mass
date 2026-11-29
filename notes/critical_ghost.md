@@ -419,7 +419,13 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
   - r_th rises to 1.0196 a at t = 30 and 1.0344 a at t = 40, and γ₁ falls to 0.0464. The radius's speed is not constant:
     1.04e-3 at t = 20, 1.52e-3 at t = 36.
   - The extrapolation r_th(20) + 1.26e-3 (τ − τ₂₀) holds at t = 30 (+3.4e-4) and fails beyond. No limit of the radius is seen.
-    That the settled mass follows it is a *conjecture*; no chain was run from the restart.
+    Whether the settled mass follows it: #387, next bullet.
+- *Update from #387* (`wormhole_evolution/settled_mass_restart_chain.md`; *numerical evidence*):
+  - The chain run from #284's restart corner at t_dep = 26 … 38 (δ′ down to 9e-21) gives a settled mass 0.2390 … 0.2430 a
+    that keeps rising, by 6.7e-4 per decade of δ, with no limit in sight.
+  - It does not follow the throat radius with slope 0.277: dM/dr_th falls from 0.257 (t_dep = 24) to 0.2275 (38), and
+    M / r_th stays at 0.2357 to 1e-4, so the 0.277 line misses by 1.3e-4 … 8.9e-4 (bar 6e-5). #284's 0.245 a at
+    δ ≈ 1e-21 is not supported (extrapolated: 0.2437 a, a *conjecture*).
 - *Update from #340, #341, #306* (`wormhole_evolution/settled_mass_mode1.md`, `settled_mass_projected.md`, `settled_mass_fourth.md`;
   *numerical evidence*):
   - e12's first-order mode (m1 = −4.5 % of the pair's odd part) is roundoff: σ_D = 8.8e-14, and the Mac's offset is 0.5 σ (#340).
