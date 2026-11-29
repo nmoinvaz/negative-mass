@@ -15,6 +15,15 @@ case $1 in
       zerD zer_D10_M48_l1 zer_D10_M48_l1 $S10_48 1 0.2593 1.2461
       zerD zer_D10_M48_l1_plant zer_D10_M48_l1 $S10_48 1 0.2593 1.2461 --plant=-0.15+0.5j
       mkdir -p "$RAW/results"
-      job kt_D4_M64 0 $PY $HERE/ghost_dd_kt.py $S4_64 --out=$RAW/results/kt_constraint_D4_M64.jsonl --kts=36,48,60 ;;
+      job kt_D4_M64 0 $PY $HERE/ghost_dd_kt.py $S4_64 --out=$RAW/results/kt_constraint_D4_M64.jsonl --kts=36,48,60
+      # the strip above omega/2 where D = 4's l = 1 zero is: l = 2 with the wide left edge (the least-damped l = 2 zero may lie there), then U0 at
+      # the other D, layout 1, both l (aLL = mu_0 - 0.08 as for B0)
+      cnt cnt_D4_M64_U0wide_l2 $S4_64 2 U0 --aLL=-2.5
+      cnt cnt_D5_M48_U0_l1 $S5_48 1 U0 --aLL=-0.5230
+      cnt cnt_D5_M48_U0_l2 $S5_48 2 U0 --aLL=-0.5230
+      cnt cnt_D6_M48_U0_l1 $S6_48 1 U0 --aLL=-0.5852
+      cnt cnt_D6_M48_U0_l2 $S6_48 2 U0 --aLL=-0.5852
+      cnt cnt_D10_M48_U0_l1 $S10_48 1 U0 --aLL=-0.7061
+      cnt cnt_D10_M48_U0_l2 $S10_48 2 U0 --aLL=-0.7061 ;;
   *)  echo "unknown queue $1"; exit 2;;
 esac
