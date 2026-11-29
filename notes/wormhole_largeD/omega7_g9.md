@@ -76,6 +76,10 @@ error, which enters Φ(θ_V) at second order and is multiplied by u ≈ e^{V²/2
 28.4, 47.0, 56.4 at N 40, 48, 56, 140 digits) and is independent of the working precision only where it lies above the roundoff
 floor dps − log10 u (29.6 at 100 digits, which is why N 60 read 29.4 at 100 digits). The independent tail is 1.2e-48 at V 18.
 The planted case of #437 did not reproduce the V scan to a digit (PLANT fails). The nominal grid is unchanged and RD6 on it stays failed.
+*Update from #474*: a planted shift of the grid's cumulative end integrals, run through the production quadrature at N 40,
+reproduces the algebra of the recorded integrations by parts from the end values alone, to 1e-4 in log10, at V = 14 … 24, and the
+quadratic dependence of the difference on the end error to 1e-3. With #437's independent end values the algebra gives RD6 = 56.4 at
+V 18; the plant itself reads 46.1 there, the floor of the plant (a 1/θ² term created at θ = 0 by the constant shift), not of the grid.
 #316's RD6 on the same grid (N 40, w 1/2, V 18) read 30.4 digits against the same bar of 30, one digit above it.
 
 **SB and C0 (declared, failed).** SB sums the 190 boundary terms with Jn2, Jn3, Jnl, Jmx as free symbols and declares 0; six of the
