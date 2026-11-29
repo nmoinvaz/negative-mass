@@ -1,0 +1,17 @@
+settled_mass_prompt.py summary /Users/nathan/Source/negative-mass-raw/I287-win: numpy 2.5.4, mutation None
+  B      h       crossings  trapped stretch x+      max r on it  r_- at the last crossing (x+)   status of #41's tracker
+  0.165  0.02    459        3.6300 to 5.7500      1.0731       +0.3914 (9.19)              level 0: horizon lost at x+ = 5.2100, F = 0.848
+  0.165  0.01    883        3.6350 to 5.4350      1.0733       +0.4613 (8.84)              level 0: horizon lost at x+ = 5.0150, F = 0.8445
+  0.165  0.005   1751       3.6325 to 5.3625      1.0734       +0.4724 (8.75)              level 0: horizon lost at x+ = 4.9675, F = 0.8436
+  0.175  0.02    434        3.6500 to 5.2100      1.0840       +0.5061 (8.69)              level 0: horizon lost at x+ = 4.8900, F = 0.8247
+  0.175  0.01    845        3.6450 to 5.0550      1.0843       +0.5219 (8.46)              level 0: horizon lost at x+ = 4.7750, F = 0.8222
+  0.175  0.005   1691       3.6475 to 5.0375      1.0844       +0.5337 (8.45)              level 0: horizon lost at x+ = 4.7625, F = 0.8217
+  0.2    0.02    414        3.6900 to 4.7700      1.1145       +0.5784 (8.29)              level 0: horizon lost at x+ = 4.5900, F = 0.7722
+  0.2    0.01    825        3.6750 to 4.7550      1.1146       +0.5774 (8.26)              level 0: horizon lost at x+ = 4.5850, F = 0.7717
+  0.2    0.005   1653       3.6775 to 4.7475      1.1147       +0.5818 (8.26)              level 0: horizon lost at x+ = 4.5825, F = 0.7715
+[pass] TS B = 0.165: the stretch's ends at h = 0.01 against 0.005 differ by 1.35% at most (bar 2 %)
+[pass] TS B = 0.175: the stretch's ends at h = 0.01 against 0.005 differ by 0.35% at most (bar 2 %)
+[pass] TS B = 0.2: the stretch's ends at h = 0.01 against 0.005 differ by 0.16% at most (bar 2 %)
+[pass] UT: r_- > 0 at every crossing from the stretch's end + 0.5 to the end of level 0, all nine maps
+
+failed []; mutation None

@@ -320,6 +320,8 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     four B, with B = 0.125 added post hoc, holds to 5.5e-6.
   - That is a relation along one family; that the mass depends on the member alone is still a *conjecture* (#267).
   - The stall ends between B = 0.155 and 0.165. Above that the threshold is prompt and there is no member to read.
+    *Update from #287* (`wormhole_evolution/settled_mass_prompt.md`; *numerical evidence*): the prompt collapse side forms a trapped
+    region that ends at x⁺ ≈ 4.7 to 5.4 (B = 0.2 to 0.165, three h, checked independently), so it has no settled mass at δ = 1e-8.
 - *Update from #267* (`wormhole_evolution/settled_mass_member.md`; *numerical evidence*):
   - Along the stall of family G at D = 4 the member at departure is one curve in time, the same for every δ. A decade of δ moves the
     departure by 2.0 in t.
