@@ -209,3 +209,87 @@ status *proved* (by hand) from Theorem A, "independently re-derived (#488)".
 `conical_attraction.md`: no change. Theorem A (c) is used as stated, with |ζ₀| ≤ 1/4.
 
 (§5 onward: #484.)
+
+## 5. #484: the interval constants of #168 and #180, derived by hand
+
+Written before `conical_attraction.py`, `conical_params.py` and the coordinator's `ind168.py` (raw `I168-mac`, it re-enclosed
+most of M4–M6, M13–M15 for #168; it did not cover `E_bound`, which is #180's) were opened. What the reviewer read:
+`conical_attraction.md` §1 (κ, μ, c, M, P), §2 (Lemmas 1, 2), §3 (Theorem A and its chain), §5 (Theorem C: Regime B, small and
+huge sides), §9's table, §10; `conical_params.md` §1 (Lemma 3, Lemma 4, (2), (3)), §10, §11.
+
+**Shared by statement:** P, κ, μ, c, M as defined in `conical_attraction.md` §1; the boxes and the stated bounds (the thing under
+review); Lemma 3's identities, which §5.2 re-derives by hand. Notation as there: σ, b ≥ 0, a² = σb, u = σ + b, c = 1 + 2σ, κ = 1 − b + σ,
+μ = 1 + 3σ − b + 2σ² − 6bσ, M = μ + (b − σ)ω, P(w) = −2aκw³ − Mw² + 4acw + c² − ω².
+
+**Boxes.** M4 is stated on the cube 𝔠 = {σ, b ∈ [0, 1/500], a ∈ [0, 1/1000], |ω| ≤ 100} with a, σ, b independent. The lemma's
+hypotheses (σ + b ≤ 1/500, a² = σb) describe a subset of 𝔠, so a bound on 𝔠 is the stronger statement. All sups below are on 𝔠.
+
+### 5.1 Hand values of the constants (*proved*, by hand; each is the extreme of an explicit function)
+
+M4, Lemma 1 on 𝔠. κ, μ, c, M are affine or quadratic in (σ, b, ω), monotone in each of σ, b on the box (μ_σ = 3 + 4σ − 6b > 0,
+μ_b = −1 − 6σ < 0), so their extremes are at corners:
+
+| item | function | hand extreme | stated |
+|---|---|---|---|
+| κ | 1 − b + σ | [0.998, 1.002] | [0.998, 1.002] |
+| μ | | min 0.998 at (σ, b) = (0, 1/500) | ≥ 0.99 |
+| c | 1 + 2σ | [1, 1.004] | [1, 1.01] |
+| M | μ + (b − σ)ω | min 1 − 101/500 = 0.798 at (0, 1/500, ω = −100) | ≥ 0.79, ≥ 0.798 |
+| (A) 4M − 3κ | 1 + 9σ − b + 8σ² − 24bσ + 4(b − σ)ω | min 0.198 at the same corner (1 − 401/500) | ≥ 0.1859 |
+| (B) 32a²P(−1/(4a)) | κ − 2M + 32a²(c² − c − ω²) | max −1 + 201b − 205σ − 4σ² + 12bσ = −0.598 at a → 0, (0, 1/500, ω = −100) | ≤ −0.594 |
+| (C) P′(2) | −24aκ − 4M + 4ac | ≤ −4·0.798 = −3.192 | < 0 |
+| (C) P(2), P(−2) | ∓16aκ − 4M ± 8ac + c² − ω² | −ω² − 4(b − σ)ω ≤ 4(b − σ)², c² − 4μ = −3 − 8σ + 4b − 4σ² + 24bσ ≤ −2.992: P(2) ≤ −2.9920, P(−2) ≤ −2.984 | ≤ −2.1 |
+| (D) c² + 16aκ + 8ac | increasing in σ, decreasing in b | 1.03208 at (1/500, 0, 1/1000) | ≤ 1.0321 ≤ 1.05² |
+| (E) P(0) = c² − ω² | | ≥ 3/4 | > 0 |
+| (E) P(±1/2), \|ω\| ≤ 1/2 | | ≥ 1 − 1/4 − (1.006008 + 0.001)/4 − aκ/4 ≥ 0.4979 (crude) | ≥ 0.496 |
+
+The stated (A), (B), (C) numbers are weaker than the hand values: valid, not tight.
+
+M5, Lemma 2. From P(−x) = 0 divided by x²: κ(1 − 2ax) = (κ − M) − 4ac/x − (ω² − c²)/x², κ − M = −(2σ + 2σ² − 6bσ) − (b − σ)ω.
+With 1/x ≤ 4a and ω = 2/y: |ê| ≤ y²[(2σ + 2σ² + 6bσ) + 16a²(c + c²)]/κ + y·2|b − σ|/κ + 64a²/κ. On the simplex σ = uf,
+b = u(1 − f) (a² = σb): the three coefficients divided by u are (2f + 2uf² + 6uf(1 − f) + 16uf(1 − f)(c + c²))/(1 + u(2f − 1)),
+2|1 − 2f|/(1 + u(2f − 1)) and 64uf(1 − f)/(1 + u(2f − 1)).
+- y² coefficient: at f = 1 it is (2 + 2u)/(1 + u) = 2; for f < 1 it is smaller (first-order expansion at f = 1: 2 − 1.92(1 − f)). Sup 2.
+- y coefficient: at f = 0, 2/(1 − u) = 1000/499 = 2.004008 at u = 1/500. Sup 1000/499.
+- constant: at f ≈ 1/2: 16u(1 + O(u²)) = 0.0320001. Sup ≈ 0.0320001.
+
+Stated: 2.0362, 2.0041, 0.03206 (α = 51/25 = 2.04, β = 181/50 used afterwards). All valid; the y² coefficient is loose (2 against 2.0362).
+Also |e| ≤ u(α + β/y) ≤ u(51/25 + 181/175) = (538/175)u = 3.0743u < (77/25)u for y ≥ 7/2.
+
+M6, Theorem A's chain (closed forms). c_e = α(9/2)² + β(9/2) = 4131/100 + 1629/100 = 57.6. c_f ≥ c_e/2 + (9/2)² = 49.05 (49.25 with
+c_e = 58) ≤ 50. σ₀ ≤ u₀ ≤ 1/1000 gives ū ≤ e^{9/2000}/1000 = 1.0045101·10⁻³. B = 1/4 + 4c_fū = 1/4 + 200ū ≤ 0.450902, H = B/(2·7/4) =
+B/3.5 ≤ 0.128829, e^H ≤ 1.13750. Step 1: w₀ ≤ (1/y₀² − 1)/(2a₀) ≤ (1/14.0625 − 1)/(2a₀) = −0.46444/a₀ ≤ −1/(4a₀).
+
+M13, Regime B. In |y| ≤ 1/50 with p = ay: Θ's three ratios divided by |p| are R₂ = |c₂/c₃|/|p| = |(b − σ) + yμ/2|/κ (since
+G(G² − 1)σ² = a(b − σ), p/(2a) = y/2), R₁ = |c₁/c₃|^{1/2}/|p| = |p|(2c/κ)^{1/2}, R₀ = |c₀/c₃|^{1/3}/|p| = (a²|y|·|4 − c²y²|/(2κ))^{1/3}.
+- R₂ ≤ (|b − σ| + |y|μ/2)/κ: max at (σ, b, y) = (1/500, 0, −1/50): (0.002 + 0.01·1.006008)/1.002 = 0.012036. Stated 0.01208.
+- R₁ ≤ (a/50)(2c/κ)^{1/2} ≤ 2·10⁻⁵·1.4170 = 2.834·10⁻⁵. Stated 3·10⁻⁵.
+- R₀ ≤ ((10⁻⁶)(1/50)(4)/(2·0.998))^{1/3} = 3.4229·10⁻³. Stated 0.0035.
+- 3 max ≤ 0.036108. Stated 0.0363 ≤ 0.037.
+
+M14, small side. (ln|ω|)′ = p/G − 2 − pw (ω = 2a/p, p′ = p²w). For |w| ≤ 2, |ω| ≥ 1/2: |p|(1/G + 2) = (2a/|ω|)(σ/a + 2) = 2σ/|ω| + 4a/|ω| ≤ 4σ + 8a ≤ 0.016, so (ln|ω|)′ ≤ −1.984 exactly at σ = 1/500, a = 1/1000. Stated −1.98.
+
+M15, huge side. By (1) and Lemma 2, y′ = y(4 − y)/2 − σy² + ê/2 and, with σ, u ≤ 1/500, y′/y ≥ L(y) := (4 − y)/2 − σy − (u/2)(αy + β) and
+y′/y ≤ U(y) := (4 − y)/2 + (u/2)(αy + β). U′(y) = −1/2 + αu/2 < 0, L′ < 0.
+- y ∈ [1/50, 1]: inf L = L(1) = 1.5 − 0.002 − 0.001(2.04 + 3.62) = 1.49234. Stated 1.4923 (the note's 1.49).
+- y ∈ [1, 15/4]: y′ ≥ y L(y) ≥ min(1.49234, 3.75·L(15/4)) = 3.75·0.10623 = 0.39836 (L(15/4) = 0.10623). Stated y′ ≥ 1/10 (from L(15/4) alone).
+- y ≥ 17/4: sup U = U(17/4) = −0.125 + 0.00204·4.25 + 0.00362 = −0.11271. Stated −0.104.
+
+E_bound (Lemma 4). Lemma 3 re-derived: from (a) (1 − e)²(κ(1 − e) − M) = 4a²Q, Q = ω² + 2c(1 − e) − c², and κ − M above, with E = e +
+2σ + (b − σ)ω: κE = (κ − M) − 4a²Q/(1 − e)² + 2σκ + κ(b − σ)ω = 4a² − 4a²Q/(1 − e)² − (b − σ)²ω (the σ-terms sum to 4bσ = 4a²; 1 − κ = b −
+σ). And (1 − e)² − Q = (1 − e − c)² − ω² = (e + 2σ)² − ω². With σ = θu, b = (1 − θ)u, e = εu, 4a² = 4θ(1 − θ)u²:
+
+    E/u² = [4θ(1 − θ)(u²(ε + 2θ)² − ω²)/(1 − εu)² − (1 − 2θ)²ω]/(1 − u(1 − 2θ)),    (E3)
+
+equal to the printed (3). Bound by hand: for |ε| ≤ 77/25, u ≤ 1/500, ω ∈ [4/9, 4/7]: u²(ε + 2θ)² ≤ (5.08/500)² < ω², so the bracket
+is negative; with s = θ(1 − θ) ∈ [0, 1/4] and (1 − εu)⁻² ≤ 1.01243: |E|/u² ≤ [4sω²·1.01243 + (1 − 4s)ω]/(1 − u(1 − 2θ)) = [ω − 4sω(1 − 1.01243ω)]/(1 − u(1 − 2θ)) ≤
+ω/(1 − u(1 − 2θ)) ≤ (4/7)/(1 − 1/500) = 2000/3493 = 0.572573, attained at θ = 0 (any ε, u = 1/500, ω = 4/7: E/u² = −ω/(1 − u)).
+**So |E| ≤ (2000/3493)u² on the box, *proved* by hand, and K_E = 1 holds with margin 1.75.** The printed "true supremum 0.5714" is the
+limit u → 0 (4/7 = 0.571429) and a sample maximum; the supremum on the box is 0.572573.
+
+### 5.2 What the second implementation encloses
+
+Each stated bound is an inequality sup/inf f ≤/≥ s over an explicit box. The code (own branch and bound over `mpmath.iv`, 50 digits)
+returns for each: a certified bound U (the largest cell upper end) and a rigorous point value L (an interval evaluation at a cell
+midpoint), so that L ≤ sup ≤ U; the verdict is **proved** if U ≤ s, **refuted** if L > s. A mutation tightens s past the true sup (to
+L's neighborhood) and must give **refuted**. (§6 onward: the checks, results and verdict.)
