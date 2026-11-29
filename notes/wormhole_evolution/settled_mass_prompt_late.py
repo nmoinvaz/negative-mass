@@ -691,7 +691,9 @@ def analyze_cmd(raw, bs=None, hs=None, planted=True):
                           f"largest {max(dev) if dev else 0:.2f} of the bar; stretches {c1['stretches']} and {c2['stretches']}")
                 else:
                     check("HA2", f"B {B:g} side {side}: the stretch ends agree", False, "the classes or the number of stretches differ")
-                if c1["end"] == c2["end"] and c1["end"] != "reaches":
+                if c1["X_end"] is None or c2["X_end"] is None:
+                    check("HA3", f"B {B:g} side {side}: the end of the crossings exists at both h", False, f"X_end {c1['X_end']} and {c2['X_end']}")
+                elif c1["end"] == c2["end"] and c1["end"] != "reaches":
                     xa, xb = c1["X_end"] * (1.03 if MUT == "ha_shift" else 1.0), c2["X_end"]
                     check("HA3", f"B {B:g} side {side}: the end of the crossings ({c1['end']}) at h = {HS[0]:g} against {HS[1]:g} (bar max(2 %, 0.1))",
                           abs(xa - xb) <= max(0.02 * xb, 0.1), f"x+ {xa:.3f} and {xb:.3f}")
