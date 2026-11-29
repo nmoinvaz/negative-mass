@@ -53,18 +53,18 @@ MUTATIONS = {
     "s-f3": (["planted_S"], "the third derivative of F in S = 4 h E has the opposite sign"),
     "f1l-coef": (["f1_locus"], "a3 with the coefficient 3 in place of 2 in the comparison"),
     "an-run": (["planted_analyzer"], "the flat-run length is infinite"),
-    "real-f1": (["members_C"], "route A's F' = 0 event is F' - 0.05"),
-    "crate-sig": (["members_C"], "route C's Sigma uses the square's F'^2 eta in place of 2 F'^2 eta"),
+    "real-f1": (["members_C"], "route A's F' = 0 event is |F'| - 0.05 (symmetric in the sign of g)"),
+    "crate-f1": (["members_C"], "route C's F' = 0 event is |F'| - 0.05"),
     "real-end": (["members_C"], "route A's end eta* is shifted by 1e-6"),
     "real-state": (["members_C"], "route A's F' is scaled by 1 + 1e-5 in the state comparison"),
-    "real-stab": (["members_A"], "route A without the N = 0 stabilization (stab = 0)"),
+    "real-stab": (["members_A", "members_C"], "route A without the N = 0 stabilization (stab = 0): its N drifts and its states leave the crate's"),
     "sym-mirror": (["members_A"], "the minus side of (f, g) is compared with the plus side of (f, g) in place of (f, -g)"),
     "scan-zero": (["S_scan"], "S is set to 0 for |eta| > 1 before the scan"),
     "scan-pole": (["S_scan"], "S changes sign at |eta| = 1 (a pole at no F'=0 or S11=0 event)"),
     "near0-term": (["near0"], "S2 with the sign of its second term flipped"),
     "coord-u": (["coord_s"], "the coordinate components k_t = alpha - beta u"),
 }
-REAL_MUTS = ("real-f1", "crate-sig", "real-end", "real-state", "real-stab", "sym-mirror", "scan-zero", "scan-pole", "near0-term", "coord-u")
+REAL_MUTS = ("real-f1", "crate-f1", "real-end", "real-state", "real-stab", "sym-mirror", "scan-zero", "scan-pole", "near0-term", "coord-u")
 
 RESULTS = []
 OPTS = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in _argv[1:] if a.startswith("--"))
@@ -171,7 +171,7 @@ def flow(eq, y0, direction=1.0, eta_max=200.0, rtol=1e-13, atol=1e-16, big=BIG, 
         return fn
 
     def ev_f1(s, y):
-        return y[2] - (1e-3 if mut == "ev-f1" else 0.05 if mut == "real-f1" else 0.0)
+        return (abs(y[2]) - 0.05 if mut == "real-f1" else y[2] - (1e-3 if mut == "ev-f1" else 0.0))
 
     def ev_sig(s, y):
         return float((_np_sigma_bad if mut == "ev-sig" else _np_sigma)(*y))
@@ -584,7 +584,8 @@ M100 = [(f, g) for f in (0.1, 0.25, 0.5, 0.75, 1.5, 2.0, 3.0, 5.0, -0.5, -2.0) f
 MG = [(f, g) for f in (0.2, 0.4, 0.6, 0.8, 0.9, 1.1, 1.25, 1.75, 2.5, 4.0, 8.0) for g in (0.03, 0.3, 3.0, 30.0, -0.03, -0.3, -3.0, -30.0)]
 MEMBERS = M100 + MG
 # the control subset: member-sides on which a mutated run of the member checks is made (listed before any member run)
-CTL_SIDES = [(2.0, 1.0, 1), (2.0, -1.0, -1), (3.0, 0.1, 1), (3.0, -0.1, -1), (0.6, 3.0, 1), (0.6, -3.0, -1)]
+CTL_SIDES = [(2.0, 1.0, 1), (2.0, -1.0, -1), (2.0, -1.0, 1), (3.0, 0.1, 1), (3.0, -0.1, -1), (3.0, -0.1, 1), (0.6, 3.0, 1), (0.6, -3.0, -1),
+             (0.6, -3.0, 1), (3.0, 100.0, 1), (3.0, -100.0, -1), (3.0, -100.0, 1)]
 COORD_MEMBERS = [(2.0, 1.0), (0.5, -0.1), (3.0, 10.0), (-2.0, 0.1), (1.5, -1.0), (5.0, 0.01),
                  (0.4, 0.3), (0.9, 3.0), (1.1, -3.0), (4.0, 30.0), (8.0, 0.03), (0.2, -30.0)]
 BIN = os.path.join(HERE, "conical_global", "target", "release", "conical_global")
@@ -674,29 +675,25 @@ class Chain:
             return self.sts[i]
         return crate_walk(self.xs[i], self.sts[i], x, self.f)["st"]
 
-    def series(self, which):
-        """The value of F' (which = 'f1') or Sigma ('sig') at every grid state."""
-        out = []
-        sg = _mp_sigma_bad if self.mut == "crate-sig" else _mp_sigma
-        for x, st in zip(self.xs[1:], self.sts[1:]):
-            out.append(st[1] if which == "f1" else sg(mp.mpf(x), *st))
-        return out
+    def _val(self, which, x, st):
+        """The event function at a state: F' (|F'| - 0.05 under the control crate-f1) or Sigma."""
+        if which == "f1":
+            return abs(st[1]) - 0.05 if self.mut == "crate-f1" else st[1]
+        return _mp_sigma(mp.mpf(x), *st)
 
     def events(self):
         """All sign changes of F' (against its sign at 0) and of Sigma (negative at 0) on the grid, each bisected to 1e-13 relative."""
         res = []
         for which in ("f1", "sig"):
-            v = self.series(which)
             sg0 = -1 if which == "sig" else (1 if self.g > 0 else -1)  # the value at 0 is g (F') and -f^2 g^2 (Sigma)
-            v = [x_ * sg0 for x_ in v]
+            v = [self._val(which, x, st) * sg0 for x, st in zip(self.xs[1:], self.sts[1:])]
             for i in range(len(v) - 1):
                 if v[i] * v[i + 1] < 0:
                     a, b = self.xs[i + 1], self.xs[i + 2]
                     fa = v[i]
                     for _ in range(60):
                         m = 0.5 * (a + b)
-                        st = self.state_at(m)
-                        fm = (st[1] if which == "f1" else (_mp_sigma_bad if self.mut == "crate-sig" else _mp_sigma)(mp.mpf(m), *st)) * sg0
+                        fm = self._val(which, m, self.state_at(m)) * sg0
                         if fa * fm <= 0:
                             b = m
                         else:
@@ -705,7 +702,6 @@ class Chain:
                             break
                     res.append(("F'=0" if which == "f1" else "S11=0", 0.5 * (a + b)))
         return sorted(res, key=lambda t: abs(t[1]))
-
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -740,7 +736,7 @@ def side_A(f, g, sgn, mut=None):
 
 
 def side_C(f, g, sgn, mut=None):
-    ch = Chain(f, g, sgn, mut="crate-sig" if mut == "crate-sig" else None)
+    ch = Chain(f, g, sgn, mut="crate-f1" if mut == "crate-f1" else None)
     ev = ch.events()
     e = ch.end
     if e["kind"] == "NonFinite":
@@ -1100,7 +1096,7 @@ def main():
     recs = None
     if "records" in OPTS:
         recs = load_records(OPTS["records"].split(","))
-    elif MUT in REAL_MUTS and any(wanted(n) for n in ("members_A", "members_C", "S_scan")):
+    elif MUT in REAL_MUTS and any(t in ("members_A", "members_C", "S_scan") for t in MUTATIONS[MUT][0]):
         t1 = time.time()
         recs = {}
         for f, g, sg in CTL_SIDES:
@@ -1114,7 +1110,7 @@ def main():
                 print(f"  ({time.time() - t1:.0f} s)", flush=True)
         if MUT is None:
             summary(recs)
-    if recs is not None or "members" in OPTS:
+    if recs is not None or "members" in OPTS or MUT in REAL_MUTS:
         for name, fn in (("near0", c_near0), ("coord_s", c_coord_s)):
             if wanted(name) and (MUT is None or MUT in MUTATIONS and name in MUTATIONS[MUT][0] or MUT not in REAL_MUTS):
                 t1 = time.time()
