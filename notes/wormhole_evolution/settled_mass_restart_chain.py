@@ -557,7 +557,8 @@ AB3 = (0.2300, 0.272, 0.78)                          # #267's post hoc three-par
 def posthoc_report(M, refs, hs_u):
     """Reported, gating nothing: M / r_th, the local slope dM / dr_th along t_dep, and #267's post hoc three-parameter relation (gamma_1, speed) at its published coefficients."""
     print("\n== Post hoc (gates nothing): M / r_th, dM/dr_th between consecutive t_dep, and #267's three-parameter relation (coefficients fixed from its note)")
-    print("  h       arm      t_dep   M/r_th    gamma_1   speed     dM/dr_th (from previous)   M3 - M  (three-parameter relation, M0 of #267)")
+    print("  h       arm      t_dep   M/r_th    gamma_1   speed     dM/dr_th (from previous)   excess      M3 - M  (three-parameter relation, M0 of #267)")
+    print("          (excess = dM - (M/r_th) dr_th over the interval from the previous t_dep, the quantity of #267's post hoc decay: +4.65e-4, +3.02e-4, +1.97e-4, +1.32e-4, +0.86e-4 per decade of delta)")
     for h in hs_u:
         for arm in ("grid", "resolve"):
             prev = None
@@ -566,8 +567,9 @@ def posthoc_report(M, refs, hs_u):
                 if m is None or m.get("plat1") is None:
                     continue
                 sl = (m["plat1"] - prev["plat1"]) / (m["r_th"] - prev["r_th"]) if prev is not None else float("nan")
+                ex = (m["plat1"] - prev["plat1"]) - 0.5 * (m["plat1"] / m["r_th"] + prev["plat1"] / prev["r_th"]) * (m["r_th"] - prev["r_th"]) if prev is not None else float("nan")
                 m3 = m["r_th"] * (M0_H.get(h, float("nan")) + AB3[0] * m["g1"] + AB3[1] * m["g1"] ** 2 + AB3[2] * m["speed"])
-                print(f"  {h:<7g} {arm:<8} {t:5g}  {m['plat1'] / m['r_th']:.6f}  {m['g1']:.6f}  {m['speed']:.3e}  {sl:8.4f}                  {m3 - m['plat1']:+.2e}")
+                print(f"  {h:<7g} {arm:<8} {t:5g}  {m['plat1'] / m['r_th']:.6f}  {m['g1']:.6f}  {m['speed']:.3e}  {sl:8.4f}            {ex:+.2e}   {m3 - m['plat1']:+.2e}")
                 prev = m
 
 
