@@ -39,9 +39,9 @@ N. Moinvaziri, *Stability of a negative-mass boson star* —
 N. Moinvaziri, *The instability of ghost-scalar wormholes at large dimension* —
 [`paper/3-wormhole-largeD/main.pdf`](paper/3-wormhole-largeD/main.pdf)
 - **Growth rate.** The Ellis–Bronnikov wormhole's single unstable radial mode has
-  W²a² = 2(D − 3) − 4 ln 2 + (π²/3 + 4 ln²2)/(D − 3) + … to eighth order, by matched asymptotics, with every
-  coefficient through (D − 3)⁻⁶ in closed form. The last two are derived by hand reductions (#316, #377, #379) and agree
-  with a numerical computation of the same order to 430 and 576 digits (#282, #315). The eighth is the first to contain a
+  W²a² = 2(D − 3) − 4 ln 2 + (π²/3 + 4 ln²2)/(D − 3) + … to ninth order, by matched asymptotics, with every
+  coefficient through (D − 3)⁻⁷ in closed form. The last two, Ω₆ and Ω₇, are derived by hand reductions (#316, #377, #379)
+  and agree with a numerical computation of the same order to 430 and 576 digits (#282, #315). Ω₇ is the first to contain a
   multiple zeta value that is not a product, ζ(5, 3). The table of master integrals it rests on awaits an independent review
   (#413). All the ln 2 comes from one factor, W²a² = 2(D − 3)·2^(−2/(D−3))·F,
   with F free of ln 2.
