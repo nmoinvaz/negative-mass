@@ -32,6 +32,8 @@ Both are nonzero for every real F_∞ ≠ 0 and every C, at the same order η⁻
 | what the order rests on | the series through η⁻⁴; a₂,₀ = −2F_∞ alone for O₋; also the logarithm's coefficient a₄,₁ = F_∞(F_∞² + 7) for O₊; K = 4, 6, 9, 13, 17 agree | **checked symbolically** |
 | closure fails on η > η₀ for an actual solution with a limit | O± ≠ 0 there, so no χ exists on any open subset | **conditional** on #168's Theorem B read for F′, F″, F‴; **numerical evidence** below |
 | closure on all of η ∈ ℝ | not asked: #167 found no global solution | — |
+| closure near η = 0, shifts regular there | fails on 0 < \|η\| < η₁ for the analytic family (every (f, g)), and for the F(0) = ±1 family and the even solution of #167 | **checked symbolically** (#349, [`conical_closure_eta0.md`](conical_closure_eta0.md); #376 recomputed the analytic family with #347's pair); *conditional* on a C^∞ solution for the last two (#375: numerical evidence of a positive radius) |
+| closure on a member between η₁ and η₀ | fails on every open subset of its real-analytic interval, up to a fold, an F → 0 end or a pole of F″ (the first degeneration of 188 members and both sides) | **proved** from #349's leading term (#374, [`conical_degeneration.md`](conical_degeneration.md)); the ends **numerical evidence** |
 
 So `det_classify.md` §10's "closure on the conical family: not tested" is decided for every solution with a limit
 (F_∞ ≠ 0 is all of them, #168 Theorem C, except the constants, where R = 0). It needs no global solution: closure is
@@ -214,8 +216,8 @@ sympy 1.14.0 and mpmath 1.3.0.
 
 Not tested: `two_scalars.closure` on the conical family (no branch left to run, and no exact jet on N = 0 with F‴ at hand);
 non-axisymmetric or time-dependent deformations; whether a given pair (F_∞, C) is realized by an actual solution; closure on all
-of η ∈ ℝ (#167: no global solution found); the region η < η₁ on a member (closure there is a different question, and the
-asymptotic series says nothing).
+of η ∈ ℝ (#167: no global solution found); the continuation of a member past an a₃ → 0 end (#374; the region η < η₁ is
+decided by #349 and #374).
 
 ## 8. Lemmas for Lean (#135)
 
@@ -239,7 +241,7 @@ Statements only; ℝ throughout.
   series to actual solutions (§5, *conditional*) is not rederived there.
 - **Applied.** `det_classify.md` (the table row, an update after #159's paragraph, §10 and §12), `conical_limit.md` §6 (c), and
   `two_scalars.md`'s "Not covered" bullet; `conical_global.md`'s answer names the result.
-- **Follow-ups.** Recommended tasks 1 and 2 are #348 and #349.
+- **Follow-ups.** Recommended tasks 1 and 2 are #348 and #349 (done).
 
 ## 9. What `det_classify.md`, `conical_limit.md` and `two_scalars.md` should now say
 
