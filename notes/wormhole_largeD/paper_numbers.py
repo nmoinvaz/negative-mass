@@ -19,7 +19,7 @@ L2 = math.log(2)
 OM0 = -4 * L2
 OM1_CLOSED = 2 * math.pi**2 / 3 + 8 * L2**2
 bad = 0
-MUT = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--mutate=")), None)   # rd6_n48: the N 48 reading + 0.1
+MUT = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--mutate=")), None)   # rd6_n48: the N 48 reading + 0.1; w8_differ: one weight-8 master differing
 
 
 def check(cond, what):
@@ -185,6 +185,12 @@ check(t3 is not None and len(set(t3.groups())) == 1 and z53 is not None and t3.g
       f"#439: the zeta(5,3) coefficient equal on three routes {t3.groups() if t3 else None} and to #315's")
 check(ns2 is not None and f"${r40:.1f}$ digits" in TEX and f"${r48:.1f}$" in TEX and f"${r56:.1f}$ digits" in TEX,
       f"#437: RD6 at V 18 printed as {r40:.1f} (N 40), {r48:.1f} (N 48), {r56:.1f} (N 56)")
+# #413, #475 (omega7_weight8_review_all_output.txt): all 124 weight-8 masters equal by a second code
+F475 = open(os.path.join(HERE, "omega7_weight8_review_all_output.txt")).read()
+ag = re.search(r"^agree (\d+), differ (\d+)$", F475, re.M)
+n475 = (int(ag.group(1)), int(ag.group(2))) if ag else None
+n475 = (n475[0] - 1, n475[1] + 1) if MUT == "w8_differ" and n475 else n475
+check(n475 == (124, 0) and "All $124$ master integrals of weight 8 were derived again" in TEX, f"#475: weight-8 masters agree/differ {n475} printed as All 124")
 # the ln 2 structure (sympy): (1 + sum Omega_k e^(k+1)) e^(4 ln2 e) has ln2-free coefficients through e^6
 import sympy as sp
 Ls, ps, z3s, z5s, es = sp.symbols("L pi z3 z5 e")

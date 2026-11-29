@@ -47,7 +47,12 @@ polynomials, reduction by the Data Mine table `mzvlow.h`) gives all 24 coefficie
 agrees with a 25-digit quadrature of each definition to 5·10⁻¹⁸ or better. The reviewer had read the table before computing (not
 blind). The route shares the Beta integral and the Euler-sum idea with this note, not its code, relation solver or MZV module. The
 coordinator's 45-digit quadrature of ⟨lt⁵θC⟩ and ⟨lt³θ³C⟩ agrees with the closed forms to 44.6 and 46.0 digits (raw `I413-mac-review`).
-The other 118 weight-8 entries, which come from the relation system, await #475.
+*Update from #475* (same note, #475 section): all 124 weight-8 masters were evaluated again with the engine of #413 extended to
+G₄ … G₇ and the Nielsen parts, and agree exactly with this table (the four rational coefficients of each); ζ(5, 3) appears in 98 of
+them in both. The evaluation shares with this note the Beta integral and the idea of the Euler sum, not its code, relation solver or
+MZV module; it is not blind for ten entries (four rows seen by accident, the six of #413), and its forms were committed before the
+other values were read. Every entry also agrees with an independent 40-digit quadrature of its definition (1.5e-29 or better). The
+coordinator's sympy comparison of the committed forms with `table_270.json` agrees on 124 of 124 (raw `I475-mac-review`).
 
 ## The derivation
 
