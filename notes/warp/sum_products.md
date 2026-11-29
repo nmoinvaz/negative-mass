@@ -21,7 +21,10 @@ decided:
 | W_x W_ρ ≠ 0, 1 ∈ V_X and 1 ∈ V_R (α ≡ 0 and δ ≡ 0) | u = a + bX + cR + dXR: one product plus a constant (d ≠ 0, #160) or additive (d = 0, #80 Theorem A) | **proved** (§2), algebra **checked symbolically** |
 | W_x W_ρ ≠ 0 and the ρ-side has constant ODE coefficients (r″ = γr′ + δr, γ, δ constants) | no solution, every v, with or without (N3) | **proved** (§5), identities **checked symbolically** |
 | W_xW_ρ ≠ 0 and the x-side is X₁ = e^{k₁x}, X₂ = e^{k₂x}, k₁ ≠ k₂ real (one may be 0) | no solution, every v | **proved** (§5b: top frequency, then eight unit ideals); identities and unit ideals **checked symbolically** |
-| W_xW_ρ ≠ 0 otherwise: (b) α ≡ 0, δ ≠ 0; (c) α ≠ 0, δ ≡ 0; (d) both ≠ 0; in particular the x-side with constant coefficients and complex exponents (X = e^{ax}cos bx, e^{ax}sin bx) or a double root (e^{kx}, xe^{kx}) | **not decided** | — |
+| W_xW_ρ ≠ 0 and the x-side has constant ODE coefficients with complex roots (e^{ax}cos bx, e^{ax}sin bx), or a double root k ≠ 0 (e^{kx}, xe^{kx}) | no solution, every v | **proved** ([`sum_products_cc.md`](sum_products_cc.md), #181; top class, then the classes (i, 0) as unit ideals) |
+| the double root k = 0, X = (1, x) | R₂ constant: the additive family (excluded form), closure fails (#162) | **proved** (#181) |
+| (c) α ≠ 0, δ ≡ 0 (R₂ = 1) | no solution, every v and every B (D = 0 forces A′ ≡ 0 or R′ ≡ 0) | **proved** ([`sum_products_c.md`](sum_products_c.md), #182; the hand steps await an independent read, #460) |
+| W_xW_ρ ≠ 0 otherwise: (b) α ≡ 0, δ ≠ 0; (d) both ≠ 0 | **not decided** | — |
 | planted additive family u = c x + g(ρ), c ≥ 3/10 | found through the same E; perturbed X rejected by the rank bound, perturbed R by an exact test | **checked symbolically**, **numerical evidence** at 130 digits (§4) |
 
 So the issue's second criterion (a proof under the nondegeneracy, or an explicit solution that passes closure) is **not
@@ -185,9 +188,8 @@ added (k₁ = qk₂) and, with t·c₁k₂b₁ − 1, generate the unit ideal in
 ideal has no complex zero, so no values c₁ ≠ 0, k₂ ≠ 0, b₁ ≠ 0, b₀, b₂, v exist: contradiction. ∎
 
 The unit ideals are Gröbner bases over ℚ computed in sympy, with no Singular and no certificate to verify separately.
-What stays open on the x-side with constant coefficients: complex exponents (X = e^{ax}cos bx, e^{ax}sin bx; in the
-basis e^{(a ± ib)x} the coefficient c₆₀ can vanish with R̃₁′ = ±2ik₁R̃₁ or ±i√5k₁R̃₁, an exponential in ρ, so step (1)
-does not close) and the double root (e^{kx}, xe^{kx}).
+Complex exponents and the double root are decided in [`sum_products_cc.md`](sum_products_cc.md) (#181): no solution, except the
+additive family at k = 0.
 
 ## 6. What was tried, what failed, what is open
 
@@ -212,12 +214,11 @@ equations against 30 unknowns, with degrees growing to about 12. This is a count
   A₀^iB₀^{6−i}/8, which forces A₀ = B₀ = 0 and so W_x = 0. This is a rank statement in the style of #160 and is as weak
   as it looks: the strata with relations among the ρ-monomials are all that matter.
 
-**Natural next steps (recommended tasks).** (i) The remaining x-sides with constant coefficients: complex exponents and
-the double root (§5b); the lexicographic top frequency of Theorem E generalizes with a case analysis of the branches
-R̃₁′ = ±2ik₁R̃₁, ±i√5k₁R̃₁. (ii) Case (c), where #160's d_G ≥ 5 argument applies to the 12 ρ-functions (R′⁴, R²R′², R⁴,
-RR′², R³, S², R′², RS, R², S, R, 1) and the x-side has two functions: not done. (iii) A fast differential-elimination
-engine on the prolongation, with certificates that sympy checks. (iv) The strata (b), (c), (d) named in the table of the
-Answer.
+**Natural next steps (recommended tasks).** (i) Done in #181. Open: x-sides of the form pᵢ(x)e^{kᵢx} with polynomial pᵢ
+(#461), and ρ-sides that are not constant-coefficient (Bessel and power-law pairs, #462). (ii) Done in #182 (case (c), where #160's d_G ≥ 5 argument applies to the 12 ρ-functions (R′⁴, R²R′², R⁴,
+RR′², R³, S², R′², RS, R², S, R, 1) and the x-side has two functions). (iii) A fast differential-elimination
+engine on the prolongation, with certificates that sympy checks. (iv) The strata (b) and (d) named in the table of the
+Answer (#463).
 
 ## 7. Checks and controls
 

@@ -251,7 +251,10 @@ and a profile with f(r_s) C² on ℝ³. The bubble moves at a constant v ≠ 0, 
   for every planar shift b(t, x) (*proved*), which can be localized in x but is constant in ρ. Traveling planar shifts
   fail closure unless flat, whether or not they cross |u| = 1 (*proved*, [`planar_closure.md`](planar_closure.md),
   #161). A non-traveling planar shift from −2 exp(2H(p)J(q)) dp dq with H′, J′ ≥ 0 passes closure and is localized in
-  x with unequal limits (*proved*); with equal limits it is *not decided*. Within the additive-separable reduction every shift that
+  x with unequal limits (*proved*); with equal limits on an interval of slices it exists at linear order (*proved*, #170,
+  [`planar_equal_limits.md`](planar_equal_limits.md)) and to 2.8e-9 after a 44-bump correction (*numerical evidence*); exact existence
+  is a *conjecture*. Sums of two separable products are decided for x-sides with constant ODE coefficients (#169, #181) and for R₂ = 1
+  (#182): no solution, except the additive family. Within the additive-separable reduction every shift that
   depends on ρ and solves D = 0 is u = c x + d + g(ρ) with g from a Bessel equation, which is not localized in x and
   fails closure on every open set ([`bessel_closure.md`](bessel_closure.md), #162, *proved*). Conical shifts b = F(x/ρ): the ODE N = 0 has
   limits F_∞ ≠ 0 at x/ρ → ±∞, a two-parameter family with a logarithm ([`conical_limit.md`](conical_limit.md), #159),
