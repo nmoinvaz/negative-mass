@@ -26,7 +26,7 @@ import order8 as o8  # noqa: E402
 import order4 as o4  # noqa: E402
 
 MUTATIONS = tuple(["e1_sign", "l8_alpha", "cS_drop", "c9_sign"] + [f"{k}{m}_{v}" for m in (8, 7, 6, 5, 4) for k in ("P", "W") for v in ("const", "drop")]
-                  + ["cf_Y3", "cf_L3", "rd_B", "rd_step", "rd_Om6", "rd_kit", "tr_N2", "tr_K3", "rd_master", "tab_entry", "c0_N2", "ln2_leak", "rel_row"])
+                  + ["cf_Y3", "cf_L3", "rd_B", "rd_step", "rd_Om6", "rd_kit", "tr_N2", "tr_K3", "rd_master", "tab_entry", "c0_N2", "c0_wrong", "ln2_leak", "rel_row"])
 MUTATE = None
 CGRID_ON = False
 PARTS = []
