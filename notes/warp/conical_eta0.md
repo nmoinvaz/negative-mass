@@ -21,9 +21,9 @@ the solution crosses the curve analytically.
 | F(0) = f ∉ {0, ±1}, F′(0) = g ≠ 0, F ∈ C¹ | F″ → −g²/f; the analytic two-parameter family is the only one. The other two roots of the cubic are a double root F″ ≈ −g/η at leading order, which makes F′ ~ −g ln η unbounded; closure fails on 0 < \|η\| < η₁ (#349: O₋ = −8g(f² − 1)/η + …, O₊ = −2g³(f² + 1)/(f² − 1) η³ + …) | **proved** (leading coefficients **checked symbolically**) |
 | exponents of F − f = ce^{pt}Tʳ, f ∉ {0, ±1} | face g(p) = 2f(f² − 1)p⁵(p − 1): p = 1 (F′(0) ≠ 0, branch A) or p = 0 (slower, next row); no p > 1 with or without logarithms | **checked symbolically**; **conditional** on H_EL |
 | slower approach F → f (f ∉ {0, ±1}) | F − f = cT⁻¹, c = 2(1 − f²)/f, T = −ln η; P = ηF′ = cT⁻²; exists for every such f (one root of B). Orbits start at t = −13.8 and reach T = 4·10⁵ with the balance to 0.3% | balance **checked symbolically**; orbits **numerical evidence** |
-| f = 0 | p = ½ (F ~ √η, branch A) or an algebraic class F = ±(3/2)T^{−1/2}; no other p | **checked symbolically**; **conditional** on H_EL; the algebraic class is not integrated |
+| f = 0 | p = ½ (F ~ √η, branch A) or an algebraic class F = ±(3/2)T^{−1/2}; no other p. The algebraic class is a saddle of the leading system (eigenvalues 3/4 and −1), one orbit per sign, the separatrix between F − f ~ c/\|ln η\| (f > 0) and the fold; shooting on P₀ gives F, P, Q within 0.55 % of the balance at T = 10⁵ (#346, [`conical_classes.md`](conical_classes.md)) | **checked symbolically**; **conditional** on H_EL; orbit of branch II **numerical evidence**, its existence **proved** (by hand, stable manifold; independent review pending) |
 | f = ±1 | p = 1, and p = 2 with c = ±2/5 (the even solution of #167); no algebraic balance; closure fails on 0 < \|η\| < η₁ (#349: O₋ = −4(24g² + 1)/3 + …, O₊ = −g²η²/3 + … on F(0) = 1; −3712/125 η² and −288/3125 η⁶ on the even solution) | **checked symbolically**; **conditional** on H_EL |
-| F → ∞ | F ~ cη^{−2/5} (g(p) = 2p⁴(2p + 1)(5p − 2)); not regular | **checked symbolically**; not integrated |
+| F → ∞ | F ~ cη^{−2/5} (g(p) = 2p⁴(2p + 1)(5p − 2)), c free (translation); an open set of orbits (a sink as t → −∞ with rates η^{1/2}, η^{4/5}); five starts reach T = 10⁵ with F/(cη^{−2/5}) = 1 to 1e-5 (#346); not regular | **checked symbolically**; orbits **numerical evidence** |
 | P = ηF′ → p₀ ≠ 0 (F ~ p₀ ln η), and F ~ ln T, ln ln-type growth | no admissible balance: the only tie has Q ~ T^{−1/2}, which a bounded P cannot have; the dominant monomial F²P⁴ stands alone for Q ~ T^{−θ}, θ ≥ 1 and for P = aT^{−m}, 0 < m ≤ 1 | **checked symbolically**; **conditional** on H_EL |
 | #167's 15 FLOOR flows | below η = 10⁻⁶ each stays on branch II (B = 0 to 4.7e-13 at the floor, neglected terms ≤ 1.3e-14), with P^{−1/2} linear in t at slope √κ/2 (κ = 2F/(1 − F²)) to 0.23%, and reaches the fold of B at t_fold from −16.4 (η = 7.6e-8) to −299.2 (η = 1e-130); none reaches η = 0 | **numerical evidence** |
 | the three `a3->0` ends of #167 | the solution crosses F² = η² + 1 at η_κ = η* + 3.62e-9 (1.5, 3000), η* + 9.76e-9 (±2, ±3000), with F, F′, F″ finite (F″ = −5607.75, ∓4547.85) and F′ = η/(2F) + y_∞, y_∞ = 1.95e-5, ±4.39e-5. No log end | normal form **checked symbolically**; crossing **numerical evidence** |
@@ -66,7 +66,7 @@ On N (`table`):
 | F = ce^{−pt} large | g(p) = 2p⁴(2p + 1)(5p − 2): p = 2/5 |
 
 A balance is a necessary condition. Existence is established only for p = 1 (the analytic family), p = ½ at f = 0 and p = 2 at f = ±1 (the series of #167, checked symbolically there)
-and for the class F − f ~ cT⁻¹ (below). The classes at f = 0 (algebraic), F ~ η^{−2/5} and the log-type growth are balances, not integrated solutions.
+and for the class F − f ~ cT⁻¹ (below). The classes at f = 0 (algebraic) and F ~ η^{−2/5} are integrated on branch II in #346; the log-type growth is a balance only.
 
 ## 3. A C¹ solution through η = 0
 
@@ -174,7 +174,7 @@ changes one input and fires on its target check only:
 Checked symbolically (sympy): the reduction and factorization, the balance table, the leading coefficients of §3, the identities of §5. By hand, not coded: the Picard–Lindelöf step of §3; the exact solution of the
 scaled flow's Y equation is checked symbolically, the statement that the truncation to leading order governs the crossing is **conditional** (errors are O(ε), not bounded here). Numerical evidence: every integration. Assumed:
 N from #65's D as in #159; H_EL for the balance rows; the s-terms dropped in the floor continuation (bounded numerically). Not covered: periodic orbits of branch II, flat and oscillating approaches, the 188 floor points of #183 and the 126 κ-curve
-ends of #183 (#203), the continuation below the crossing past the discriminant, existence of the classes at f = 0 (algebraic) and F ~ η^{−2/5}; closure at the middle interval (#374).
+ends of #183 (#203), the continuation below the crossing past the discriminant, their existence in the full N = 0 (with the η²N₂ + η⁴N₄ terms); closure at the middle interval (#374).
 
 Raw folder `I185-mac` of negative-mass-raw: README with the criteria written before the run of record (and amendment A1), the dev logs and probe scripts, `record/run_01` and the run of record `record/run_02` with the controls' logs. The crate's libraries are used
 as published; no library change was needed.
