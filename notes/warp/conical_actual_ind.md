@@ -90,7 +90,8 @@ see.
   does not affect any acceptance line.
 - #172 §5's statement "agree with the series to 1e-8 relative (worst 6.1e-11, at η = 100; at η = 200 the worst is
   1.2e-13)" is reproduced (6.06e-11; 1.25e-13) when the series is read as K = 13.
-- η_R: (1, 0) is on #180's grid with η_R = 45, below the start η = 1000. The other three pairs are not on #180's grid.
+- η_R (#434, [`conical_params_pairs.md`](conical_params_pairs.md)): 45, 45, 34, 71 for (1, 0), (−1, 2), (1/3, −1), (2, 1/2), all below
+  the start η = 1000 (*certified*, conditional on `conical_params.md` §10; the box condition alone binds, η_R = ⌈√(1000(1 + F_∞²))⌉).
 
 ## 6. Proposed text (not applied)
 
