@@ -33,7 +33,8 @@ of 0.25 against the bar of 0.1.**
 
 ## Recommended task
 
-1. *A third h at small B.* What: #273's B = 0.01 and 0.014 and this B = 0 at hk = 3 (h = 0.000884; about 2.5 h per job on the
+1. *A third h at small B.* (Done in #393, [`throat_drift_h3.md`](throat_drift_h3.md): the declared three-h test fails because the pair
+   means carry the unstable mode at p*ₕ's roundoff offset; with it removed post hoc the exponent is 2.17.) What: #273's B = 0.01 and 0.014 and this B = 0 at hk = 3 (h = 0.000884; about 2.5 h per job on the
    laptop), and the subtracted speed's Richardson value in h. Why: the subtracted speed at B = 0.01 moves by 31 % between the two h,
    and its order in h is unknown. Accept: the observed order from three h, and the Richardson exponent [0.01, 0.014] with an error
    below 0.1. Depends: #392.

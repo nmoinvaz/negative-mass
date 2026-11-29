@@ -50,7 +50,9 @@ the declared 16.
 
 The |B|³ law of #255 (from B ≥ 0.04 with a window ending at t = 12) is not confirmed below B = 0.04. The speed's exponent there lies
 between 2.2 and 2.8 and falls toward smaller B, consistent with a crossover to the linear theory's B² (#272, #325) at small B. It is
-not established at the precision here.
+not established at the precision here. *Update from #393* ([`throat_drift_h3.md`](throat_drift_h3.md)): these pair means carry the unstable mode at
+p*ₕ's roundoff offset (α = −0.77 … +0.71 of the odd part); with it removed post hoc, the speed converges at second order over three h
+and the exponent between B = 0.01 and 0.014 is 2.17.
 
 ## Recommended tasks
 
