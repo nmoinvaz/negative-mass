@@ -27,7 +27,7 @@ is not the unit ideal. What finished:
 So: **conditional on I₂₂ = (a, b², 1 − s u1) over ℚ** (hypothesis H), no C⁴ profile closes on an open off-axis box of the
 constant-speed wall at λ = 0. Without H the outcome is the third one the issue allows: the elimination does not finish. The
 unit ideal after saturating by r w′ alone is not what the computation gives, since V(I₂₂) = L ≠ ∅. The λ ≠ 0 branches are
-not touched.
+[`three_scalars_lambda.md`](three_scalars_lambda.md) (#176): L_K M = 0 fails for every C³ profile with w′ ≠ 0, as *numerical evidence* modulo four primes.
 
 ## The reduction (proved)
 
@@ -214,7 +214,7 @@ profile": "*conditionally excluded at λ = 0*, see `three_scalars_ideal.md`".
 ## Not covered
 
 - The exact certificate of H, that is membership of a and b² in I₂₂ over ℚ (recommended task in the closing comment).
-- The λ ≠ 0 branches of #77 (task B there).
+- The λ ≠ 0 branches: #176, numerical evidence modulo four primes (no certificate over ℚ).
 - Boxes that meet the axis, profiles that are not C⁴, and the accelerating bubble.
 - Rank ≤ 2 remainders (#78).
 

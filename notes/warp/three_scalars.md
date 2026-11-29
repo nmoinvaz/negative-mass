@@ -33,7 +33,7 @@ The λ ≠ 0 branches pass the algebraic stage too: 27 admissible rank-3 roots a
 the equator c = 0 (see "The λ ≠ 0 branches"). The accelerating bubble does not change the answer at the 6 exact
 points tested (**checked symbolically** at those points).
 
-What is not decided: **an arbitrary C⁴ profile.** The exact-point results are not an ODE argument. No profile for which
+What is not decided: **an arbitrary C⁴ profile at λ = 0** (at λ ≠ 0 see #176, numerical evidence). The exact-point results are not an ODE argument. No profile for which
 the orbit-space metric is flat on an open set was found, but one is not excluded. The ideal step did not finish
 (C5, "Not decided" below). The verdict for an arbitrary profile is therefore **numerical evidence**, not proved.
 
@@ -191,6 +191,13 @@ written. **C7 as written: PASS**, because L_K M ≠ 0 at those four roots too. T
 The λ ≠ 0 result is **numerical evidence**: 27 roots at 25 exact points, with roots that are algebraic numbers (their
 inertia comes from 60-digit eigenvalues). The equator is not a special locus of the verdict: L_K M ≠ 0 there too.
 
+**Update from #176.** The sub-test L_K M = 0 is decided for an arbitrary profile in [`three_scalars_lambda.md`](three_scalars_lambda.md).
+At one angle the conditions are 12 equations in the 9 unknowns u0..u3, λ, ∇λ and the kernel K, and have at most 12 solutions modulo four
+primes, 2 of them real (*numerical evidence*); none is one of the 27 roots above. The solution sets of angles with different c² are
+disjoint, and by the weights the jets of a profile would have to stay in one finite set while r varies, so L_K M = 0 on an open off-axis
+box forces w′ = 0. So no C³ profile with w′ ≠ 0 closes at a root λ ≠ 0 with rank M = 3, as *numerical evidence* (modular, no certificate
+over ℚ, boxes that meet the axis or the equator not covered).
+
 ## The accelerating bubble
 
 For b = −v_s(t) f(r_s) the block of route D of phantom_source.py, at z = 0, y > 0 and unit lapse, gives the same h on
@@ -275,7 +282,7 @@ shift, and the identities (I1), (I2) of #57.
 
 ## Not covered
 
-- An arbitrary C⁴ profile: closure is checked at exact points, not by an ODE argument (C5, not decided).
+- An arbitrary C⁴ profile at λ = 0 (C5, #157, conditional); at λ ≠ 0 numerical evidence (#176).
 - Two scalars of one sign (#78), reached here as a³ = 0.
 - Four or more scalars, and a target metric that is not constant.
 - Non-minimal coupling and matter other than scalars.
