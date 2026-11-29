@@ -1,0 +1,23 @@
+settled_mass_d56_fine.py analyze: D = 5, raw I300-win, #246 I246-dh610, numpy 2.5.4, mutation None, 2026-11-28 20:48:13
+
+== D = 5, S: h = 0.00353553, 0.00176777, 0.000883883; p*(k=3) = 4.50511971486688e-06, hi - lo 6.29e-15, stopped None
+[pass] RUNS-5S: bisection hi - lo <= 1e-14 with no stop, and the 6 chains at their limit: ['limit', 'limit', 'limit', 'limit', 'limit', 'limit']
+  window x+ - x+_f   E(k=1 vs 2)  E(k=2 vs 3)  order  scatter u=1   u=64        2^20        R = scatter(1, 64) / E(2 vs 3)
+  [0, 1.5]           2.83e-04     7.32e-05     1.95   3.43e-05     3.03e-05    2.83e-03    0.469
+  [1.5, 3]           2.81e-04     7.31e-05     1.94   3.43e-05     3.03e-05    2.83e-03    0.469
+  [3, 99]           2.95e-05     7.36e-06     2.00   6.20e-07     4.12e-07    5.08e-04    0.084
+  R-5S (reported): R = 0.469, floor approached at k = 3 (#246's rule: >= 1 reached, 0.1 to 1 approached, < 0.1 not reached)
+[pass] RNR-5S: the 2^20 dose over the 2^-52 scatter per window: 82.5, 82.4, 819.1 (each >= 10)
+  Order-5S (reported): plateau over the last 1.0 of x+: k = 1 0.145837524, k = 2 0.145859036, k = 3 0.145864525; differences -2.15e-05, -5.49e-06; observed order 1.971
+
+== D = 5, G: h = 0.00353553, 0.00176777, 0.000883883; p*(k=3) = 0.0106898269709905, hi - lo 6.02e-15, stopped None
+[pass] RUNS-5G: bisection hi - lo <= 1e-14 with no stop, and the 6 chains at their limit: ['limit', 'limit', 'limit', 'limit', 'limit', 'limit']
+  window x+ - x+_f   E(k=1 vs 2)  E(k=2 vs 3)  order  scatter u=1   u=64        2^20        R = scatter(1, 64) / E(2 vs 3)
+  [0, 1.5]           6.24e-04     1.54e-04     2.02   3.95e-05     1.96e-06    4.77e-03    0.257
+  [1.5, 3]           6.25e-04     1.54e-04     2.02   3.96e-05     1.97e-06    4.82e-03    0.257
+  [3, 99]           9.50e-05     2.30e-05     2.04   2.04e-06     3.70e-07    1.23e-03    0.089
+  R-5G (reported): R = 0.257, floor approached at k = 3 (#246's rule: >= 1 reached, 0.1 to 1 approached, < 0.1 not reached)
+[pass] RNR-5G: the 2^20 dose over the 2^-52 scatter per window: 121.0, 121.8, 603.2 (each >= 10)
+  Order-5G (reported): plateau over the last 1.0 of x+: k = 1 0.263842956, k = 2 0.263923719, k = 3 0.263943710; differences -8.08e-05, -2.00e-05; observed order 2.014
+
+failed []; mutation None

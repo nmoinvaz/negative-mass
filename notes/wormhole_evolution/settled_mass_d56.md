@@ -22,7 +22,9 @@ each D, and the mass on the horizon at its first trapped cell is 0.984 (D = 5) a
 | G against S per D, with the δ dependence | **done**; G differs | \|G − S\| = 0.118 > bar 0.029 (D = 5), 0.754 > 0.297 (D = 6); δ dependence +2.89e-2 and +2.95e-1, the same at all three h |
 
 Controls: 69 counted checks, 65 pass, the 4 failing are RC8a of the four cases. PL1 to PL3 (#41's, through the driver) pass and are printed by #253's helper outside the count (see "Disagreements"). 26 of 26 mutations fire their
-declared sets in the runs of record (`mut/`, exit 0 each). The roundoff floor of #226 is **not reached** by M_AH's convergence at D = 5 and 6 (ratios 0.003 to 0.12, below).
+declared sets in the runs of record (`mut/`, exit 0 each). The roundoff floor of #226 is **not reached** by M_AH's convergence at D = 5 and 6 (ratios 0.003 to 0.12, below). *Update from #300*
+(`settled_mass_d56_fine.md`): at half the finest h (k = 3) the D = 5 floor is approached, R = 0.47 (S) and 0.26 (G), and the plateau
+still converges at second order (1.97, 2.01).
 
 ## What was run
 
