@@ -87,6 +87,7 @@ h = 0.005; M the plateau mean over the last 1.0 of x⁺; family B at the same γ
   family B: P2's miss is a miss of the function M(γ₁, r_th) of #266, not of a point of its curve.
 - **HST (not met at W1).** γ₁ of W1 differs by 1.1e-4 between h = 0.01 and 0.005 (1.3e-6 absolute), against the issue's 1e-4; the other five γ₁ agree to 5.1e-5 and the REP point to 2.2e-5; r_th to 3.7e-6; ṙ_th to 8.2e-7 (bar 2e-5).
   The bar is the issue's and was not moved. Three h would say whether W1's difference is the second-order truncation of a small γ₁ (a relative measure is hardest where γ₁ is smallest on route W, where B is largest).
+  *Update from #297* ([`settled_mass_route_order.md`](settled_mass_route_order.md)): at four h it is not second-order truncation. γ₁ of W1 moves by +6.9e-7, +1.27e-6, +1.4e-7 between h = 0.02, 0.01, 0.005, 0.0025 (observed order 3.16 from the finest three, none from the coarsest), r_th and ṙ_th scatter at 5e-8, and the plateau is second order. P3 with Richardson values moves by at most 3.4e-6.
 - **REP (met).** The default pulse through this driver gives #266's B = 0.1 point bit for bit at h = 0.005 and 0.01: p*ₕ, M, γ₁, r_th, ṙ_th, differences 0.0. With the bracket scan's bisection path in place of #266's, p*ₕ differs by 1.7e-15 and M by 1.5e-6, which is
   the roundoff realization of the chain (see the next section), so the reproduction point starts from #266's bracket.
 
