@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Where the ET edge of family G leaves p*_h, B = 0.155 to 0.17 (#395): the ladder, the bracket and the bisection of the ET edge, the lifetime gain at the edge.
 
-    python3 settled_mass_prompt_edge.py edge        --raw=ROOT --B=0.16 --h=0.01 [--ps=382] [--mutate=NAME]  ladder below p*_h, bracket, bisection to 1e-10
+    python3 settled_mass_prompt_edge.py edge        --raw=ROOT --B=0.16 --h=0.01 [--ps=382] [--tol=1e-10] [--mutate=NAME]  ladder below p*_h, bracket, bisection to tol
     python3 settled_mass_prompt_edge.py gain        --raw=ROOT --B=0.16 --h=0.01 --center=ps|edge|edge382     T at center -/+ 1e-6, 1e-8 (#286's measure, th.point)
     python3 settled_mass_prompt_edge.py second      --raw=ROOT --B=0.16 --h=0.01 --center=edge|edge382        start x+ of the second trapped run at the edge -/+ 1e-6, 1e-8 (reader)
     python3 settled_mass_prompt_edge.py planted_edge --kind=at|det|nonmono --h=0.02 --out=DIR [--mutate=NAME]  a planted edge through the ladder, bracket and bisection
@@ -167,7 +167,7 @@ def edge_path(raw, B, h):
     return os.path.join(raw, "edge", f"B{B:g}_h{h:g}.json")
 
 
-def edge_cmd(raw, B, h, X=30.0):
+def edge_cmd(raw, B, h, X=30.0, tol=TOL):
     S = pf.Store(raw, B, h, X)
     held = {}
 
@@ -178,8 +178,8 @@ def edge_cmd(raw, B, h, X=30.0):
         return row
     src = ps_edge(B, h)[1] if PSSRC != "382" else dict(src="I287/I286 pstar summary (#382's)", hi_lo=None)
     print(f"edge B {B:g} h {h:g} p*_h {S.ps!r} (source {src['src']}) X {X:g} mutation {MUT}", flush=True)
-    res = edge_procedure(get, S.ps)
-    res.update(B=B, h=h, X=X, mutation=MUT, ps_src=src["src"], ps_hi_lo=src["hi_lo"])
+    res = edge_procedure(get, S.ps, tol)                 # #470: tol below TOL resumes a stored bisection from its points
+    res.update(B=B, h=h, X=X, mutation=MUT, ps_src=src["src"], ps_hi_lo=src["hi_lo"], tol=tol)
     if res["status"] == "ok":
         for nm, A in (("et", res["a_et"]), ("non", res["a_non"])):
             if A not in held:                              # a resumed run: the end was stored without its tables, run it again for them
@@ -656,7 +656,7 @@ def main():
     RAWROOT = o.get("raw")
     HSV = tuple(float(v) for v in o["hs"].split(",")) if "hs" in o else HS
     if cmd == "edge":
-        edge_cmd(o["raw"], float(o["B"]), float(o["h"]), float(o.get("X", 30.0)))
+        edge_cmd(o["raw"], float(o["B"]), float(o["h"]), float(o.get("X", 30.0)), float(o.get("tol", TOL)))
     elif cmd == "gain":
         gain_cmd(o["raw"], float(o["B"]), float(o["h"]), o["center"])
     elif cmd == "second":

@@ -26,6 +26,7 @@ import settled_mass_prompt_fate as F                      # noqa: E402
 pl, np = F.pl, F.np
 MUT = None
 RAWROOT = pl.RAWROOT
+EXTRA = [x for x in os.environ.get("PROMPT_GAP_EXTRA", "").split(",") if x]   # #470: raw folders (under RAWROOT) whose fine edges and points come first
 jd = pl.jd
 
 # declared constants (raw README)
@@ -212,6 +213,16 @@ def read_json(p):
 def edge_of(B, h, X):
     """(edge, width, source): the bracket's midpoint of the ET | not ET edge, the finest stored one for the grid (X, h)."""
     R = pl.RAWROOT
+    for ex in EXTRA:                                       # #470: a finer edge of the grid in an extra folder (fine30's bracket, or the edge driver's record)
+        p = os.path.join(R, ex, "bisect", f"X{X:g}_B{B:g}_h{h:g}_fine.json")
+        if os.path.exists(p):
+            j = json.load(open(p))
+            return 0.5 * (j["lo"] + j["hi"]), abs(j["hi"] - j["lo"]), f"{ex} fine"
+        p = os.path.join(R, ex, "edge", f"B{B:g}_h{h:g}.json")
+        if os.path.exists(p) and X == 30.0:
+            j = json.load(open(p))
+            if j.get("status") == "ok":
+                return j["edge"], j["width"], f"{ex} edge"
     if B in SERIES_BS:
         if h == 0.01:
             p = os.path.join(R, "I394-mac", "bisect", f"X{X:g}_B{B:g}_h{h:g}_fine.json")
@@ -228,6 +239,10 @@ def stored_rows(B, h, X):
     """Every stored point of the grid, as (source, row), most reliable source first; mutated rows and rows of another X are dropped; one row per A."""
     R = pl.RAWROOT
     cands = []
+    for ex in EXTRA:                                       # #470: the extra folders' points first (fine30's X30_ file, the edge driver's file)
+        cands += [(ex, os.path.join(R, ex, "points", f"X{X:g}_B{B:g}_h{h:g}.jsonl"))]
+        if X == 30.0:
+            cands += [(ex, os.path.join(R, ex, "points", f"B{B:g}_h{h:g}.jsonl"))]
     if X == 30.0:
         cands += [("I394", os.path.join(R, "I394-mac", "points", f"X30_B{B:g}_h{h:g}.jsonl"))]
         cands += [("I382", os.path.join(R, "I382-mac", "points", f"B{B:g}_h{h:g}.jsonl"))]
@@ -251,6 +266,9 @@ def stored_rows(B, h, X):
 
 def stored_run_dir(src, B, h, X, tag):
     R = pl.RAWROOT
+    if src in EXTRA:                                       # #470: fine30 keeps X-prefixed run folders, the edge driver plain ones
+        d = os.path.join(R, src, "runs", f"X{X:g}_B{B:g}_h{h:g}", tag)
+        return d if os.path.isdir(d) else os.path.join(R, src, "runs", f"B{B:g}_h{h:g}", tag)
     if src == "I382":
         return os.path.join(R, "I382-mac", "runs", f"B{B:g}_h{h:g}", tag)
     if src == "I395":
@@ -682,6 +700,9 @@ def main():
     pl.MUT = MUT
     F.MUT = MUT
     F.b.MUT = None
+    if os.name == "nt":                                    # #470: no `resource` on Windows
+        import settled_mass_b_x40
+        settled_mass_b_x40.win_resource()
     if cmd == "planted":
         sys.exit(planted_checks(o.get("out"), float(o.get("h", 0.01))))
     elif cmd == "read":

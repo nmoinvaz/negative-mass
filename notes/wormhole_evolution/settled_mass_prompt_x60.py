@@ -960,6 +960,9 @@ def main():
     MUT = o.get("mutate")
     F.MUT = pl.MUT = MUT
     b.MUT = None
+    if os.name == "nt":                                    # #470: no `resource` on Windows
+        import settled_mass_b_x40
+        settled_mass_b_x40.win_resource()
     raw = o.get("raw")
     i382 = o.get("i382", I382)
     global I382_ACTIVE
