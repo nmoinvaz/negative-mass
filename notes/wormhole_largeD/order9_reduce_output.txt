@@ -1,0 +1,465 @@
+# order9_reduce_output.txt: the runs of record of #378 (raw folder negative-mass-raw/I378-mac), concatenated; the first line of each log is its command
+
+==================== masters_145 (exit status 0) ====================
+  clausen generators and K2 202 s
+nodes ready (136 panels, 10880 nodes) 224 s
+saved 270 masters to /Users/nathan/Source/negative-mass-raw/I378-mac/masters_145.json (242 s)
+
+==================== masters_150 (exit status 0) ====================
+  clausen generators and K2 200 s
+nodes ready (108 panels, 10368 nodes) 223 s
+saved 270 masters to /Users/nathan/Source/negative-mass-raw/I378-mac/masters_150.json (239 s)
+
+==================== run_01_exact (exit status 0) ====================
+order9_reduce.py exact w7 --nq=45  mutate=None
+  MZV weight 3: unknowns 2, relations 2, rank 1, free []
+  MZV weight 4: unknowns 4, relations 5, rank 4, free []
+  MZV weight 5: unknowns 8, relations 16, rank 7, free []
+  MZV weight 6: unknowns 16, relations 36, rank 16, free []
+  MZV weight 7: unknowns 32, relations 96, rank 31, free []
+  MZV weight 8: unknowns 64, relations 208, rank 63, free []
+CHECK MZ1 PASS consistent and determined through weight 8; weight 8: 64 unknowns, rank 63 (zeta(5,3) the one free value)
+CHECK MZ2 PASS 127 admissible values of weight 2 .. 8 against the iterated-integral evaluator: worst relative difference 1.44e-67 (2 s)
+CHECK TB1 PASS A_n, B_n (n = 1 .. 8) of the exact tables against clcos, clsin at three angles: 7.46e-41
+CHECK TB2 PASS the derivative law of every generator (mp.diff of the direct function) at theta = 0.9: worst 4.59e-41 (G5)
+CHECK TB3 PASS the value of every generator at theta = pi/2 against the direct evaluators: 1.92e-38
+CHECK TB4 PASS the holomorphic blocks f, L_2 .. L_8, six Nielsen functions (real and imaginary parts of the tables) at three angles: 7.46e-41
+  weight 0: 0 masters, 1 relations, rank 0, free 0: []
+  weight 1: 1 masters, 2 relations, rank 1, free 0: []
+  weight 2: 0 masters, 4 relations, rank 0, free 0: []
+  weight 3: 3 masters, 10 relations, rank 3, free 0: []
+  weight 4: 7 masters, 18 relations, rank 7, free 0: []
+  weight 5: 18 masters, 31 relations, rank 18, free 0: []
+  weight 6: 34 masters, 52 relations, rank 34, free 0: []
+  weight 7: 64 masters, 89 relations, rank 62, free 2: ['lt^4*D3', 'lt^4*th*C']
+  weight 8: 119 masters, 151 relations, rank 113, free 6: ['lt^2*th*C*P12', 'lt^3*C*K2', 'lt^3*th^3*C', 'lt^4*th*K2', 'lt^5*D3', 'lt^5*th*C']
+  masters left free without Euler sums: [(7, 'lt^4*D3'), (7, 'lt^4*th*C'), (8, 'lt^2*th*C*P12'), (8, 'lt^3*C*K2'), (8, 'lt^3*th^3*C'), (8, 'lt^4*th*K2'), (8, 'lt^5*D3'), (8, 'lt^5*th*C')]
+  per weight (unknowns, relations, rank, free): {0: (0, 1, 0, 0), 1: (1, 2, 1, 0), 2: (0, 4, 0, 0), 3: (3, 10, 3, 0), 4: (7, 18, 7, 0), 5: (18, 31, 18, 0), 6: (34, 52, 34, 0), 7: (64, 89, 62, 2), 8: (119, 151, 113, 6)}
+  weight 0: 0 masters, 1 relations, rank 0, free 0: []
+  weight 1: 1 masters, 2 relations, rank 1, free 0: []
+  weight 2: 0 masters, 5 relations, rank 0, free 0: []
+  weight 3: 3 masters, 13 relations, rank 3, free 0: []
+  weight 4: 7 masters, 25 relations, rank 7, free 0: []
+  weight 5: 18 masters, 46 relations, rank 18, free 0: []
+  weight 6: 34 masters, 81 relations, rank 34, free 0: []
+  weight 7: 64 masters, 140 relations, rank 64, free 0: []
+  weight 8: 119 masters, 237 relations, rank 119, free 0: []
+CHECK CONS PASS no relation inconsistent (Beta, MV, IBP, ES) through weight 8 (1 s)
+CHECK FULL PASS with the Euler-sum relations 0 masters of weight <= 8 stay free (unknowns, relations, rank by weight: {0: (0, 1, 0), 1: (1, 2, 1), 2: (0, 5, 0), 3: (3, 13, 3), 4: (7, 25, 7), 5: (18, 46, 18), 6: (34, 81, 34), 7: (64, 140, 64), 8: (119, 237, 119)})
+CHECK RES0 PASS without Euler sums: 358 relations (Beta, MV, IBP) with the solution substituted, 0 nonzero residuals (1 s) 
+CHECK RES1 PASS with Euler sums: 550 relations (Beta, MV, IBP and ES) with the solution substituted, 0 nonzero residuals (1 s) 
+CHECK PL8 PASS 74 weight-8 relations (MV, ES; every holomorphic factor f, L_2 .. L_8, S_12 .. S_32 among them) against mp.quad of the defining integrand: worst 2.45e-37 at ES j=1 f^3*S22^1; by kind {'pure': '3.49e-39', 'S': '2.45e-37'} (1192 s)
+CHECK W7A PASS the old ring without Euler sums: 4 free masters ['lt^3*th*K2', 'lt^4*P12', 'lt^4*D3', 'lt^4*th*C'] (#316: 4); 109 masters of weight <= 7 (105 determined in #316), 0 differ from order8_reduce_mv2.py after substituting its free masters
+CHECK W7B PASS old ring with Euler sums: all 109 masters of weight <= 7 determined (free 0); 63 of #316's identified closed forms (2 zero) compared exactly, 0 differ
+CHECK W7C PASS #377's 5 derived weight-7 masters equal the closed forms of this system exactly (0 differ)
+CHECK W7E PASS the extended ring without Euler sums leaves 2 masters of weight 7 free (lt^4*D3, lt^4*th*C); all 5 of #377's weight-7 masters, with the Euler-sum values of the free masters substituted, equal #377's closed forms (0 differ)
+CHECK W7D PASS the extended ring (Li_8, G8 and the six Nielsen functions added) leaves the 109 masters of weight <= 7 of the old ring unchanged (0 differ)
+SUMMARY all checks pass
+
+==================== run_02_num (exit status 0) ====================
+order9_reduce.py num pslq table --masters=/Users/nathan/Source/negative-mass-raw/I378-mac/masters_145.json --masters2=/Users/nathan/Source/negative-mass-raw/I378-mac/masters_150.json --digits=100 --out=/Users/nathan/Source/negative-mass-raw/I378-mac/table_270.json --stats=/Users/nathan/Source/negative-mass-raw/I378-mac/stats_270.json  mutate=None
+CHECK ND4 PASS 4 interior nodes, every generator at the node against the direct evaluator (clcos, clsin, mp.quad of the integral representation) at 40 digits: worst 5.05e-41 (Q14) (5 s)
+CHECK ND6 PASS K2 at the last node against pi^3/24: 3.53e-121; <1> against pi/2: 3.49e-122; <lt^2> against pi^3/24: 5.06e-121
+CHECK BETA PASS 24 Beta moments (exact series) against the file: 5.18e-119; seven weight-7 and 8 planted moments against mp.quad at 60 digits: 5.27e-58
+CHECK REL PASS 550 relations (Beta, MV, IBP, ES) against the quadrature: fewest digits of agreement 116.5 at IBP
+CHECK REL0 PASS 358 relations (Beta, MV, IBP) against the quadrature: fewest digits of agreement 116.5 at IBP
+  digits of agreement of the derived masters with the quadrature, worst by weight: {0: 121.7, 1: 121.0, 2: 120.4, 3: 119.9, 4: 119.4, 5: 119.0, 6: 118.3, 7: 118.0, 8: 117.3}
+CHECK SOL PASS 270 masters of weight <= 8 (closed forms, Euler-sum closure) against the quadrature: fewest digits 117.3 at lt^4*C^2
+CHECK GRID PASS the masters on two grids ([80, [1, 4], 34, 145] and [96, [1, 3], 36, 150]) agree to 117.3 digits
+CHECK PC1 PASS planted: a weight-8 combination with coefficients of height 6e6 and a divisor 2835 x 10^4 is found in the basis ['pi^8', 'pi^2 z3^2', 'z3 z5', 'z53'] at 97 digits: [-28350000, 13791394, -213615360, 17548876800, -1098083385]
+  PSLQ at 97 digits: 6 free masters of weight 8
+CHECK PS:lt^2*th*C*P12 PASS found True equal to the derived coefficients True (derived: [12049/54432000, -15/64, 17/16, -41/80] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [-54432000, 12049, -12757500, 57834000, -27896400]
+CHECK PS:lt^3*C*K2 PASS found True equal to the derived coefficients True (derived: [-21821/7257600, 27/64, 285/16, 81/16] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [7257600, 21821, -3061800, -129276000, -36741600]
+CHECK PS:lt^3*th^3*C PASS found True equal to the derived coefficients True (derived: [-587/483840, 9/16, 9/4, 9/4] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [483840, 587, -272160, -1088640, -1088640]
+CHECK PS:lt^4*th*K2 PASS found True equal to the derived coefficients True (derived: [-42937/18144000, 15/32, 141/8, 81/20] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [-18144000, -42937, 8505000, 319788000, 73483200]
+CHECK PS:lt^5*D3 PASS found True equal to the derived coefficients True (derived: [-19337/1814400, 55/32, 465/16, 27/4] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [1814400, 19337, -3118500, -52731000, -12247200]
+CHECK PS:lt^5*th*C PASS found True equal to the derived coefficients True (derived: [-57803/7257600, 15/8, 75/2, 27/4] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [7257600, 57803, -13608000, -272160000, -48988800]
+CHECK PS PASS 6 free masters of weight 8 identified in pi x (pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); zeta(5,3) enters 6 of them
+CHECK ZW PASS zeta(5,3) enters 98 of the 124 masters of weight 8 and none of weight <= 7 (by weight {8: 98})
+  masters of weight 8 with a zeta(5,3) term (coefficient of pi zeta(5,3)):
+    C*D3*K2: -11/40
+    C*K2*P12: 23/80
+    C^2*P13: -3/10
+    C^2*P22: 1/20
+    C^4: -18/5
+    K2*Q14: -3/40
+    K2*Q23: -3/40
+    K2*Q32: -1/10
+    P12*P14: -3/40
+    P12*P23: -3/40
+    P12*P32: -1/10
+    P13*P22: -3/40
+    P13^2: -3/5
+    P22^2: -1/10
+    Q13*Q22: -3/40
+    Q13^2: -3/5
+    Q22^2: -1/10
+    lt*C*Q14: -1/4
+    lt*C*Q23: 3/20
+    lt*C*Q32: -1/40
+    lt*C^2*D3: 6/5
+    lt*C^2*P12: 3/20
+    lt*D3*P13: 9/40
+    lt*D3*P22: -7/20
+    lt*G4*K2: 1/5
+    lt*K2*Q13: 11/16
+    lt*K2*Q22: -11/40
+    lt*P12*P13: 19/80
+    lt*P12*P22: -1/20
+    lt*th*C*P13: -1/8
+    lt*th*C*P22: -1/8
+    lt*th*C^3: 9/20
+    lt*th*D3*K2: 19/40
+    lt*th*K2*P12: 7/40
+    lt*th^2*C*K2: 1/16
+    lt*th^2*G5: 1/10
+    lt*th^2*P14: 7/40
+    lt*th^2*P23: -9/40
+    lt*th^2*P32: -3/40
+    lt*th^3*G4: -9/40
+    lt*th^3*Q13: 9/40
+    lt*th^3*Q22: -27/40
+    lt*th^4*D3: 9/20
+    lt*th^4*P12: -21/40
+    lt*th^5*C: 3/4
+    lt^2*C*G4: 3/20
+    lt^2*C*Q13: 1/4
+    lt^2*C*Q22: -1/40
+    lt^2*D3*P12: 3/8
+    lt^2*D3^2: 11/10
+    lt^2*P12^2: 7/10
+    lt^2*th*C*D3: 7/40
+    lt^2*th*C*P12: -41/80
+    lt^2*th*Q14: 3/20
+    lt^2*th*Q23: 6/5
+    lt^2*th*Q32: 3/20
+    lt^2*th^2*C^2: 3/5
+    lt^2*th^2*P13: 3/10
+    lt^2*th^2*P22: -21/20
+    lt^2*th^3*K2: 33/40
+    lt^3*C*K2: 81/16
+    lt^3*G5: 3/10
+    lt^3*P14: 39/40
+    lt^3*P23: 117/40
+    lt^3*P32: 9/40
+    lt^3*th*G4: -9/40
+    lt^3*th*Q13: -9/40
+    lt^3*th*Q22: -9/8
+    lt^3*th^2*D3: 9/10
+    lt^3*th^2*P12: -9/5
+    lt^3*th^3*C: 9/4
+    lt^4*C^2: 81/5
+    lt^4*P22: -81/10
+    lt^4*th*K2: 81/20
+    lt^5*D3: 27/4
+    lt^5*P12: -27/8
+    lt^5*th*C: 27/4
+    th*C*P14: 3/40
+    th*C*P23: 3/40
+    th*C*P32: 1/10
+    th*C^2*K2: -17/40
+    th*D3*Q13: 3/40
+    th*D3*Q22: 1/10
+    th*G4*P12: -1/10
+    th*K2*P13: -9/16
+    th*K2*P22: -1/40
+    th*P12*Q13: 3/16
+    th*P12*Q22: 1/40
+    th^2*C*G4: 1/10
+    th^2*C*Q13: -3/20
+    th^2*C*Q22: 1/40
+    th^2*D3*P12: -1/8
+    th^2*D3^2: -1/10
+    th^2*K2^2: -11/20
+    th^2*P12^2: -7/10
+    th^3*C*D3: 3/40
+    th^3*C*P12: 51/80
+    th^4*C^2: -3/5
+table of 270 derived masters written to /Users/nathan/Source/negative-mass-raw/I378-mac/table_270.json
+per-master digits of 270 masters written to /Users/nathan/Source/negative-mass-raw/I378-mac/stats_270.json
+SUMMARY all checks pass
+
+==================== run_03_num (exit status 0) ====================
+order9_reduce.py num pslq table --masters=/Users/nathan/Source/negative-mass-raw/I378-mac/masters_145.json --masters2=/Users/nathan/Source/negative-mass-raw/I378-mac/masters_150.json --digits=100 --out=/Users/nathan/Source/negative-mass-raw/I378-mac/table_270_run03.json --stats=/Users/nathan/Source/negative-mass-raw/I378-mac/stats_270_run03.json  mutate=None
+CHECK ND4 PASS 4 interior nodes, every generator at the node against the direct evaluator (clcos, clsin, mp.quad of the integral representation) at 40 digits: worst 5.05e-41 (Q14) (5 s)
+CHECK ND6 PASS K2 at the last node against pi^3/24: 3.53e-121; <1> against pi/2: 3.49e-122; <lt^2> against pi^3/24: 5.06e-121
+CHECK BETA PASS 24 Beta moments (exact series) against the file: 5.18e-119; seven weight-7 and 8 planted moments against mp.quad at 60 digits: 5.27e-58
+CHECK REL PASS 550 relations (Beta, MV, IBP, ES) against the quadrature: fewest digits of agreement 116.5 at IBP
+CHECK REL0 PASS 358 relations (Beta, MV, IBP) against the quadrature: fewest digits of agreement 116.5 at IBP
+  digits of agreement of the derived masters with the quadrature, worst by weight: {0: 121.7, 1: 121.0, 2: 120.4, 3: 119.9, 4: 119.4, 5: 119.0, 6: 118.3, 7: 118.0, 8: 117.3}
+CHECK SOL PASS 270 masters of weight <= 8 (closed forms, Euler-sum closure) against the quadrature: fewest digits 117.3 at lt^4*C^2
+CHECK GRID PASS the masters on two grids ([80, [1, 4], 34, 145] and [96, [1, 3], 36, 150]) agree to 117.3 digits
+CHECK PC1 PASS planted: a weight-8 combination with coefficients of height 3.5e6 and a divisor 1575 x 10^4 is found in the basis ['pi^8', 'pi^2 z3^2', 'z3 z5', 'z53'] at 97 digits: [15750000, -4818371, 20344275, -5539342725, 610046325]
+  PSLQ at 97 digits: 6 free masters of weight 8
+CHECK PS:lt^2*th*C*P12 PASS found True equal to the derived coefficients True (derived: [12049/54432000, -15/64, 17/16, -41/80] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [-54432000, 12049, -12757500, 57834000, -27896400]
+CHECK PS:lt^3*C*K2 PASS found True equal to the derived coefficients True (derived: [-21821/7257600, 27/64, 285/16, 81/16] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [7257600, 21821, -3061800, -129276000, -36741600]
+CHECK PS:lt^3*th^3*C PASS found True equal to the derived coefficients True (derived: [-587/483840, 9/16, 9/4, 9/4] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [483840, 587, -272160, -1088640, -1088640]
+CHECK PS:lt^4*th*K2 PASS found True equal to the derived coefficients True (derived: [-42937/18144000, 15/32, 141/8, 81/20] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [-18144000, -42937, 8505000, 319788000, 73483200]
+CHECK PS:lt^5*D3 PASS found True equal to the derived coefficients True (derived: [-19337/1814400, 55/32, 465/16, 27/4] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [1814400, 19337, -3118500, -52731000, -12247200]
+CHECK PS:lt^5*th*C PASS found True equal to the derived coefficients True (derived: [-57803/7257600, 15/8, 75/2, 27/4] on pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); perturbed basis fails True; basis without zeta(5,3) fails True; relation [7257600, 57803, -13608000, -272160000, -48988800]
+CHECK PS PASS 6 free masters of weight 8 identified in pi x (pi^8, pi^2 z3^2, z3 z5, zeta(5,3)); zeta(5,3) enters 6 of them
+CHECK ZW PASS zeta(5,3) enters 98 of the 124 masters of weight 8 and none of weight <= 7 (by weight {8: 98})
+  masters of weight 8 with a zeta(5,3) term (coefficient of pi zeta(5,3)):
+    C*D3*K2: -11/40
+    C*K2*P12: 23/80
+    C^2*P13: -3/10
+    C^2*P22: 1/20
+    C^4: -18/5
+    K2*Q14: -3/40
+    K2*Q23: -3/40
+    K2*Q32: -1/10
+    P12*P14: -3/40
+    P12*P23: -3/40
+    P12*P32: -1/10
+    P13*P22: -3/40
+    P13^2: -3/5
+    P22^2: -1/10
+    Q13*Q22: -3/40
+    Q13^2: -3/5
+    Q22^2: -1/10
+    lt*C*Q14: -1/4
+    lt*C*Q23: 3/20
+    lt*C*Q32: -1/40
+    lt*C^2*D3: 6/5
+    lt*C^2*P12: 3/20
+    lt*D3*P13: 9/40
+    lt*D3*P22: -7/20
+    lt*G4*K2: 1/5
+    lt*K2*Q13: 11/16
+    lt*K2*Q22: -11/40
+    lt*P12*P13: 19/80
+    lt*P12*P22: -1/20
+    lt*th*C*P13: -1/8
+    lt*th*C*P22: -1/8
+    lt*th*C^3: 9/20
+    lt*th*D3*K2: 19/40
+    lt*th*K2*P12: 7/40
+    lt*th^2*C*K2: 1/16
+    lt*th^2*G5: 1/10
+    lt*th^2*P14: 7/40
+    lt*th^2*P23: -9/40
+    lt*th^2*P32: -3/40
+    lt*th^3*G4: -9/40
+    lt*th^3*Q13: 9/40
+    lt*th^3*Q22: -27/40
+    lt*th^4*D3: 9/20
+    lt*th^4*P12: -21/40
+    lt*th^5*C: 3/4
+    lt^2*C*G4: 3/20
+    lt^2*C*Q13: 1/4
+    lt^2*C*Q22: -1/40
+    lt^2*D3*P12: 3/8
+    lt^2*D3^2: 11/10
+    lt^2*P12^2: 7/10
+    lt^2*th*C*D3: 7/40
+    lt^2*th*C*P12: -41/80
+    lt^2*th*Q14: 3/20
+    lt^2*th*Q23: 6/5
+    lt^2*th*Q32: 3/20
+    lt^2*th^2*C^2: 3/5
+    lt^2*th^2*P13: 3/10
+    lt^2*th^2*P22: -21/20
+    lt^2*th^3*K2: 33/40
+    lt^3*C*K2: 81/16
+    lt^3*G5: 3/10
+    lt^3*P14: 39/40
+    lt^3*P23: 117/40
+    lt^3*P32: 9/40
+    lt^3*th*G4: -9/40
+    lt^3*th*Q13: -9/40
+    lt^3*th*Q22: -9/8
+    lt^3*th^2*D3: 9/10
+    lt^3*th^2*P12: -9/5
+    lt^3*th^3*C: 9/4
+    lt^4*C^2: 81/5
+    lt^4*P22: -81/10
+    lt^4*th*K2: 81/20
+    lt^5*D3: 27/4
+    lt^5*P12: -27/8
+    lt^5*th*C: 27/4
+    th*C*P14: 3/40
+    th*C*P23: 3/40
+    th*C*P32: 1/10
+    th*C^2*K2: -17/40
+    th*D3*Q13: 3/40
+    th*D3*Q22: 1/10
+    th*G4*P12: -1/10
+    th*K2*P13: -9/16
+    th*K2*P22: -1/40
+    th*P12*Q13: 3/16
+    th*P12*Q22: 1/40
+    th^2*C*G4: 1/10
+    th^2*C*Q13: -3/20
+    th^2*C*Q22: 1/40
+    th^2*D3*P12: -1/8
+    th^2*D3^2: -1/10
+    th^2*K2^2: -11/20
+    th^2*P12^2: -7/10
+    th^3*C*D3: 3/40
+    th^3*C*P12: 51/80
+    th^4*C^2: -3/5
+table of 270 derived masters written to /Users/nathan/Source/negative-mass-raw/I378-mac/table_270_run03.json
+per-master digits of 270 masters written to /Users/nathan/Source/negative-mass-raw/I378-mac/stats_270_run03.json
+SUMMARY all checks pass
+
+==================== zeta62_01 (exit status 0, the last line of its log) ====================
+python3 order9_reduce_zeta62.py  (from notes/wormhole_largeD, commit db6a12c plus this uncommitted script)
+zeta(2,6) = +2/5*Z53^1 -2*Z3^1*Z5^1 +374/875*Z2^4   |difference from the evaluator| = 4.53e-71
+zeta(3,5) = -1*Z53^1 +1*Z3^1*Z5^1 -24/175*Z2^4   |difference from the evaluator| = 1.36e-71
+zeta(4,4) = +2/175*Z2^4   |difference from the evaluator| = 1.13e-72
+zeta(5,3) = +1*Z53^1   |difference from the evaluator| = 5.66e-73
+zeta(6,2) = -2/5*Z53^1 +2*Z3^1*Z5^1 -42/125*Z2^4   |difference from the evaluator| = 2.86e-71
+zeta(7,1) = -1*Z3^1*Z5^1 +6/35*Z2^4   |difference from the evaluator| = 1.32e-71
+ZETA62 PASS
+rc=0
+
+==================== factor_01 (exit status 0) ====================
+zeta(5,3) enters 98 of 270 derived masters; its coefficient in master/pi (a rational):
+  free  lt^2*th*C*P12            -41/80  = {41: 1, -1: 1, 2: -4, 5: -1}
+  free  lt^3*C*K2                 81/16  = {3: 4, 2: -4}
+  free  lt^3*th^3*C                 9/4  = {3: 2, 2: -2}
+  free  lt^4*th*K2                81/20  = {3: 4, 2: -2, 5: -1}
+  free  lt^5*D3                    27/4  = {3: 3, 2: -2}
+  free  lt^5*th*C                  27/4  = {3: 3, 2: -2}
+primes in the numerators and denominators of the 98 coefficients (count of coefficients each divides): {2: 91, 3: 58, 5: 81, 7: 8, 11: 6, 13: 2, 17: 2, 19: 2, 23: 1, 41: 1}
+distinct numerators: 18 ; largest numerator: 117 = {3: 2, 13: 1}
+denominators dividing 2^a 3^b 5^c only: True
+coefficients divisible by 101 in the numerator: 0
+
+==================== f2_02 (exit status 0) ====================
+98 masters carry zeta(5,3); coefficient c of pi*zeta(5,3), sorted by |numerator|:
+  lt*C*Q14                           -1/4  = {-1: 1, 2: -2}
+  lt^2*C*Q13                          1/4  = {2: -2}
+  lt*G4*K2                            1/5  = {5: -1}
+  lt*th*C*P13                        -1/8  = {-1: 1, 2: -3}
+  lt*th*C*P22                        -1/8  = {-1: 1, 2: -3}
+  th^2*D3*P12                        -1/8  = {-1: 1, 2: -3}
+  K2*Q32                            -1/10  = {-1: 1, 2: -1, 5: -1}
+  P12*P32                           -1/10  = {-1: 1, 2: -1, 5: -1}
+  P22^2                             -1/10  = {-1: 1, 2: -1, 5: -1}
+  Q22^2                             -1/10  = {-1: 1, 2: -1, 5: -1}
+  lt*th^2*G5                         1/10  = {2: -1, 5: -1}
+  th*C*P32                           1/10  = {2: -1, 5: -1}
+  th*D3*Q22                          1/10  = {2: -1, 5: -1}
+  th*G4*P12                         -1/10  = {-1: 1, 2: -1, 5: -1}
+  th^2*C*G4                          1/10  = {2: -1, 5: -1}
+  th^2*D3^2                         -1/10  = {-1: 1, 2: -1, 5: -1}
+  lt*th^2*C*K2                       1/16  = {2: -4}
+  C^2*P22                            1/20  = {2: -2, 5: -1}
+  lt*P12*P22                        -1/20  = {-1: 1, 2: -2, 5: -1}
+  lt*C*Q32                          -1/40  = {-1: 1, 2: -3, 5: -1}
+  lt^2*C*Q22                        -1/40  = {-1: 1, 2: -3, 5: -1}
+  th*K2*P22                         -1/40  = {-1: 1, 2: -3, 5: -1}
+  th*P12*Q22                         1/40  = {2: -3, 5: -1}
+  th^2*C*Q22                         1/40  = {2: -3, 5: -1}
+  lt*th^5*C                           3/4  = {3: 1, 2: -2}
+  P13^2                              -3/5  = {3: 1, -1: 1, 5: -1}
+  Q13^2                              -3/5  = {3: 1, -1: 1, 5: -1}
+  lt^2*th^2*C^2                       3/5  = {3: 1, 5: -1}
+  th^4*C^2                           -3/5  = {3: 1, -1: 1, 5: -1}
+  lt^2*D3*P12                         3/8  = {3: 1, 2: -3}
+  C^2*P13                           -3/10  = {3: 1, -1: 1, 2: -1, 5: -1}
+  lt^2*th^2*P13                      3/10  = {3: 1, 2: -1, 5: -1}
+  lt^3*G5                            3/10  = {3: 1, 2: -1, 5: -1}
+  th*P12*Q13                         3/16  = {3: 1, 2: -4}
+  lt*C*Q23                           3/20  = {3: 1, 2: -2, 5: -1}
+  lt*C^2*P12                         3/20  = {3: 1, 2: -2, 5: -1}
+  lt^2*C*G4                          3/20  = {3: 1, 2: -2, 5: -1}
+  lt^2*th*Q14                        3/20  = {3: 1, 2: -2, 5: -1}
+  lt^2*th*Q32                        3/20  = {3: 1, 2: -2, 5: -1}
+  th^2*C*Q13                        -3/20  = {3: 1, -1: 1, 2: -2, 5: -1}
+  K2*Q14                            -3/40  = {3: 1, -1: 1, 2: -3, 5: -1}
+  K2*Q23                            -3/40  = {3: 1, -1: 1, 2: -3, 5: -1}
+  P12*P14                           -3/40  = {3: 1, -1: 1, 2: -3, 5: -1}
+  P12*P23                           -3/40  = {3: 1, -1: 1, 2: -3, 5: -1}
+  P13*P22                           -3/40  = {3: 1, -1: 1, 2: -3, 5: -1}
+  Q13*Q22                           -3/40  = {3: 1, -1: 1, 2: -3, 5: -1}
+  lt*th^2*P32                       -3/40  = {3: 1, -1: 1, 2: -3, 5: -1}
+  th*C*P14                           3/40  = {3: 1, 2: -3, 5: -1}
+  th*C*P23                           3/40  = {3: 1, 2: -3, 5: -1}
+  th*D3*Q13                          3/40  = {3: 1, 2: -3, 5: -1}
+  th^3*C*D3                          3/40  = {3: 1, 2: -3, 5: -1}
+  lt*C^2*D3                           6/5  = {2: 1, 3: 1, 5: -1}
+  lt^2*th*Q23                         6/5  = {2: 1, 3: 1, 5: -1}
+  lt^2*P12^2                         7/10  = {7: 1, 2: -1, 5: -1}
+  th^2*P12^2                        -7/10  = {7: 1, -1: 1, 2: -1, 5: -1}
+  lt*D3*P22                         -7/20  = {7: 1, -1: 1, 2: -2, 5: -1}
+  lt*th*K2*P12                       7/40  = {7: 1, 2: -3, 5: -1}
+  lt*th^2*P14                        7/40  = {7: 1, 2: -3, 5: -1}
+  lt^2*th*C*D3                       7/40  = {7: 1, 2: -3, 5: -1}
+  lt^3*th^3*C                         9/4  = {3: 2, 2: -2}
+  lt^3*th^2*P12                      -9/5  = {3: 2, -1: 1, 5: -1}
+  lt^3*th*Q22                        -9/8  = {3: 2, -1: 1, 2: -3}
+  lt^3*th^2*D3                       9/10  = {3: 2, 2: -1, 5: -1}
+  th*K2*P13                         -9/16  = {3: 2, -1: 1, 2: -4}
+  lt*th*C^3                          9/20  = {3: 2, 2: -2, 5: -1}
+  lt*th^4*D3                         9/20  = {3: 2, 2: -2, 5: -1}
+  lt*D3*P13                          9/40  = {3: 2, 2: -3, 5: -1}
+  lt*th^2*P23                       -9/40  = {3: 2, -1: 1, 2: -3, 5: -1}
+  lt*th^3*G4                        -9/40  = {3: 2, -1: 1, 2: -3, 5: -1}
+  lt*th^3*Q13                        9/40  = {3: 2, 2: -3, 5: -1}
+  lt^3*P32                           9/40  = {3: 2, 2: -3, 5: -1}
+  lt^3*th*G4                        -9/40  = {3: 2, -1: 1, 2: -3, 5: -1}
+  lt^3*th*Q13                       -9/40  = {3: 2, -1: 1, 2: -3, 5: -1}
+  lt^2*D3^2                         11/10  = {11: 1, 2: -1, 5: -1}
+  lt*K2*Q13                         11/16  = {11: 1, 2: -4}
+  th^2*K2^2                        -11/20  = {11: 1, -1: 1, 2: -2, 5: -1}
+  C*D3*K2                          -11/40  = {11: 1, -1: 1, 2: -3, 5: -1}
+  lt*K2*Q22                        -11/40  = {11: 1, -1: 1, 2: -3, 5: -1}
+  th*C^2*K2                        -17/40  = {17: 1, -1: 1, 2: -3, 5: -1}
+  C^4                               -18/5  = {2: 1, 3: 2, -1: 1, 5: -1}
+  lt*th*D3*K2                       19/40  = {19: 1, 2: -3, 5: -1}
+  lt*P12*P13                        19/80  = {19: 1, 2: -4, 5: -1}
+  lt^2*th^2*P22                    -21/20  = {3: 1, 7: 1, -1: 1, 2: -2, 5: -1}
+  lt*th^4*P12                      -21/40  = {3: 1, 7: 1, -1: 1, 2: -3, 5: -1}
+  C*K2*P12                          23/80  = {23: 1, 2: -4, 5: -1}
+  lt^5*D3                            27/4  = {3: 3, 2: -2}
+  lt^5*th*C                          27/4  = {3: 3, 2: -2}
+  lt^5*P12                          -27/8  = {3: 3, -1: 1, 2: -3}
+  lt*th^3*Q22                      -27/40  = {3: 3, -1: 1, 2: -3, 5: -1}
+  lt^2*th^3*K2                      33/40  = {3: 1, 11: 1, 2: -3, 5: -1}
+  lt^3*P14                          39/40  = {3: 1, 13: 1, 2: -3, 5: -1}
+  lt^2*th*C*P12                    -41/80  = {41: 1, -1: 1, 2: -4, 5: -1}
+  th^3*C*P12                        51/80  = {3: 1, 17: 1, 2: -4, 5: -1}
+  lt^4*C^2                           81/5  = {3: 4, 5: -1}
+  lt^4*P22                         -81/10  = {3: 4, -1: 1, 2: -1, 5: -1}
+  lt^3*C*K2                         81/16  = {3: 4, 2: -4}
+  lt^4*th*K2                        81/20  = {3: 4, 2: -2, 5: -1}
+  lt^3*P23                         117/40  = {3: 2, 13: 1, 2: -3, 5: -1}
+2-adic valuation of the coefficients: min -4 max 1 ; largest power of 2 in a numerator 1 in a denominator 4
+coefficients with an odd numerator prime above 41 : 0
+coefficients divisible by 101 in the numerator: 0
+coefficients with the numerator a power of 2 times 101: 0
+smallest coefficient -81/10 ; largest 81/5 ; negative: 46 positive: 52
+
+==================== controls of record: ctl_summary.py ctl declared_sets.json (24 jobs; the logs are ctl_*.log in the raw folder) ====================
+ab_B4          rc=1 stderr=    0 fired=['CONS', 'PL8', 'TB1', 'TB2', 'TB4', 'W7A'] declared=['TB1', 'TB4'] on_target=True also_fired=['CONS', 'PL8', 'TB2', 'W7A']
+ab_eta         rc=1 stderr=    0 fired=['CONS', 'PL8', 'TB1', 'TB2', 'TB4', 'W7A'] declared=['TB1', 'TB4'] on_target=True also_fired=['CONS', 'PL8', 'TB2', 'W7A']
+base           rc=0 stderr=    0 fired=[] declared=[] on_target=True also_fired=[]
+beta           rc=1 stderr=    0 fired=['CONS', 'PL8', 'W7A'] declared=['W7A'] on_target=True also_fired=['CONS', 'PL8']
+der_P22        rc=1 stderr=    0 fired=['CONS', 'PL8', 'TB2'] declared=['TB2'] on_target=True also_fired=['CONS', 'PL8']
+der_Q14        rc=1 stderr=    0 fired=['CONS', 'PL8', 'TB2'] declared=['TB2'] on_target=True also_fired=['CONS', 'PL8']
+es_G           rc=1 stderr=    0 fired=['CONS', 'PL8', 'W7B', 'W7C'] declared=['W7B'] on_target=True also_fired=['CONS', 'PL8', 'W7C']
+es_S22         rc=1 stderr=    0 fired=['CONS', 'PL8'] declared=['PL8'] on_target=True also_fired=['CONS']
+es_f_sign      rc=1 stderr=    0 fired=['CONS', 'PL8', 'W7B', 'W7C'] declared=['W7B'] on_target=True also_fired=['CONS', 'PL8', 'W7C']
+es_rho_h5      rc=1 stderr=    0 fired=['CONS', 'PL8', 'W7B', 'W7C'] declared=['W7B'] on_target=True also_fired=['CONS', 'PL8', 'W7C']
+hoffman_sign   rc=1 stderr=    0 fired=['FULL', 'MZ1', 'MZ2', 'W7B', 'W7C', 'W7D', 'W7E'] declared=['MZ1'] on_target=True also_fired=['FULL', 'MZ2', 'W7B', 'W7C', 'W7D', 'W7E']
+ibp            rc=1 stderr=    0 fired=['CONS', 'PL8', 'W7A'] declared=['CONS'] on_target=True also_fired=['PL8', 'W7A']
+mean           rc=1 stderr=    0 fired=['CONS', 'PL8', 'TB4', 'W7A'] declared=['PL8'] on_target=True also_fired=['CONS', 'TB4', 'W7A']
+mid_split      rc=1 stderr=    0 fired=['MZ2', 'PL8'] declared=['MZ2'] on_target=True also_fired=['PL8']
+nd_G6          rc=1 stderr=    0 fired=['ND4', 'REL', 'REL0', 'SOL'] declared=['ND4', 'REL', 'SOL'] on_target=True also_fired=['REL0']
+nd_S22         rc=1 stderr=    0 fired=['ND4', 'REL', 'REL0', 'SOL'] declared=['ND4', 'REL', 'SOL'] on_target=True also_fired=['REL0']
+no_hoffman     rc=1 stderr=    0 fired=['FULL', 'MZ1', 'MZ2', 'W7B', 'W7C', 'W7D', 'W7E'] declared=['MZ1'] on_target=True also_fired=['FULL', 'MZ2', 'W7B', 'W7C', 'W7D', 'W7E']
+pslq_noz53     rc=1 stderr=    0 fired=['PS', 'PS:lt^2*th*C*P12', 'PS:lt^3*C*K2', 'PS:lt^3*th^3*C', 'PS:lt^4*th*K2', 'PS:lt^5*D3', 'PS:lt^5*th*C'] declared=['PS'] on_target=True also_fired=['PS:lt^2*th*C*P12', 'PS:lt^3*C*K2', 'PS:lt^3*th^3*C', 'PS:lt^4*th*K2', 'PS:lt^5*D3', 'PS:lt^5*th*C']
+pslq_value     rc=1 stderr=    0 fired=['PS', 'PS:lt^2*th*C*P12', 'PS:lt^3*C*K2', 'PS:lt^3*th^3*C', 'PS:lt^4*th*K2', 'PS:lt^5*D3', 'PS:lt^5*th*C'] declared=['PS'] on_target=True also_fired=['PS:lt^2*th*C*P12', 'PS:lt^3*C*K2', 'PS:lt^3*th^3*C', 'PS:lt^4*th*K2', 'PS:lt^5*D3', 'PS:lt^5*th*C']
+shuffle_drop   rc=1 stderr=    0 fired=['FULL', 'MZ1', 'MZ2', 'W7B', 'W7C', 'W7D', 'W7E'] declared=['MZ1'] on_target=True also_fired=['FULL', 'MZ2', 'W7B', 'W7C', 'W7D', 'W7E']
+sol_perturb    rc=1 stderr=    0 fired=['RES0', 'RES1'] declared=['RES0', 'RES1'] on_target=True also_fired=[]
+stuffle_diag   rc=1 stderr=    0 fired=['FULL', 'MZ1', 'MZ2', 'W7B', 'W7C', 'W7D', 'W7E'] declared=['MZ1'] on_target=True also_fired=['FULL', 'MZ2', 'W7B', 'W7C', 'W7D', 'W7E']
+val_P22        rc=1 stderr=    0 fired=['CONS', 'PL8', 'TB3'] declared=['TB3'] on_target=True also_fired=['CONS', 'PL8']
+val_P23        rc=1 stderr=    0 fired=['CONS', 'PL8', 'TB3'] declared=['TB3'] on_target=True also_fired=['CONS', 'PL8']
+24 of 24 on target
+
+==================== controls repeated after A11: ctl_summary.py ctl03 declared_sets.json ====================
+pslq_noz53     rc=1 stderr=    0 fired=['PS', 'PS:lt^2*th*C*P12', 'PS:lt^3*C*K2', 'PS:lt^3*th^3*C', 'PS:lt^4*th*K2', 'PS:lt^5*D3', 'PS:lt^5*th*C'] declared=['PS'] on_target=True also_fired=['PS:lt^2*th*C*P12', 'PS:lt^3*C*K2', 'PS:lt^3*th^3*C', 'PS:lt^4*th*K2', 'PS:lt^5*D3', 'PS:lt^5*th*C']
+pslq_value     rc=1 stderr=    0 fired=['PS', 'PS:lt^2*th*C*P12', 'PS:lt^3*C*K2', 'PS:lt^3*th^3*C', 'PS:lt^4*th*K2', 'PS:lt^5*D3', 'PS:lt^5*th*C'] declared=['PS'] on_target=True also_fired=['PS:lt^2*th*C*P12', 'PS:lt^3*C*K2', 'PS:lt^3*th^3*C', 'PS:lt^4*th*K2', 'PS:lt^5*D3', 'PS:lt^5*th*C']
+2 of 2 on target
