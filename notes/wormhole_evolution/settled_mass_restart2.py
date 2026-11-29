@@ -480,6 +480,11 @@ def analyze_arm(h, arm, D):
     else:
         print(f"    (reported) {tag}: r_th(second) - r_th(first) up to t = {t_b[-1] if len(t_b) else float('nan'):.2f}: max |d| = {fmt(float(np.abs(d3b).max()) if len(d3b) else float('nan'))}; against alpha* odd_1: max |d - alpha* odd_1| = {fmt(res3b)} "
               f"(the re-solve changes the data by O(h^2), so the removed mode is not all of the difference; alpha* = {tj['alpha_star']:+.4f}, bracket x{tj['bracket_mult']:g})")
+    # post hoc (added after the runs of record were read; gates nothing): the first restart's own contamination bound against the difference
+    t_p, d_p, o_p = common_diff(ra["loc"], s_c1, loc2, s_c2, t_c2 + 0.5, P["t3"], with_odd=True)
+    if len(d_p):
+        print(f"    (post hoc) {tag}: |odd_1(36)| = {fmt(abs(o_p[-1]))} (the first restart's pair: its mean may carry the mode up to this); |r_2 - r_1| / |odd_1| = {abs(d_p[-1] / o_p[-1]):.3f} at t = 36, "
+              f"max {float(np.max(np.abs(d_p) / np.abs(o_p))):.3f} over t = {t_p[0]:.2f} .. 36; alpha* = {tj['alpha_star']:+.4f}")
     t2, tau2, r2, odd2 = loc2["t"] + 0.0, loc2["tau"], loc2["r"], loc2["odd"]
     end2 = r1.valid_end(t2, odd2, r2, P["odd_max"], t_c2)
     reach = float(t2[-1])
@@ -502,6 +507,15 @@ def analyze_arm(h, arm, D):
     for x, s_, g_ in zip(P["ts"], sp, gm):
         k = int(np.argmin(np.abs(t2 - x)))
         print(f"    (reported) {tag}: t = {x:g}: r_th = {float(np.interp(x, t2, r2)):.7f}, dr_th/dtau = {s_:+.4e} (the mean may carry the mode: speed within 1.15 |odd| = {fmt(1.15 * abs(odd2[k]))}), gamma_1 = {g_:.6f}, |odd| = {fmt(abs(odd2[k]))}")
+    try:
+        fz = td.fit_rdot(t2, tau2, r2, odd2, win=(36.0, min(end2_eff, 56.0)), odd_max=1e-5)
+        print(f"    (post hoc) {tag}: dr_th/dtau = a + c exp(-kappa (tau - tau_0)) on t = 36 .. {min(end2_eff, 56.0):.1f} where |odd| <= 1e-5: a = {fz['inf']:+.4e} +- {fz['se_inf']:.1e}, c = {fz['c']:+.3e}, kappa = {fz['kappa']:.3f} +- {fz['se_kappa']:.3f} (rms {fz['rms']:.1e}, n = {fz['n']})")
+        rd_all = td.rdot_local(tau2, r2)
+        mk = np.isfinite(rd_all) & (t2 >= 36.0) & (np.abs(odd2) <= 1e-5)
+        kmax = int(np.argmax(np.where(mk, rd_all, -np.inf)))
+        print(f"    (post hoc) {tag}: the speed's maximum where |odd| <= 1e-5 is {rd_all[kmax]:+.4e} at t = {t2[kmax]:.2f}")
+    except Exception as ex:                                  # pragma: no cover
+        print(f"    (post hoc) {tag}: speed fit failed: {ex!r}")
     print(f"    (reported) {tag}: first restart's dr_th/dtau at t = 36, 40: {sp1[0]:+.4e}, {sp1[1]:+.4e}; second restart's at 36: {sp[0]:+.4e}")
     g1d = []
     for rw in rows:
