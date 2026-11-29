@@ -129,6 +129,9 @@ The machine was shared (load 16 to 20), so the walls are upper bounds; the pilot
 +4. **CT at D = 5.** Done in #231 ([ct_convergence.md](ct_convergence.md)).
 ```
 
+*Update from #453* ([`ct_seed_amp.md`](ct_seed_amp.md)): at A = 0.025, 0.1, 0.2 the seed model misses the coarse-h shift by
+factors 1.65 to 4.2, and t_∞ is not linear in ln A. SEED is a description at A = 0.05, not a law; the shift stays second order at every A.
+
 ## Recommended tasks
 
 1. **The amplitude of the pulse's seed.** What: the normal pulse at A = 0.025, 0.1, 0.2 at m = 0 … 3, the same sweep. Why: SEED says the event shift is ln(1 + (truncation seed)/(pulse seed))/W; the pulse seed should scale as a power of A, and

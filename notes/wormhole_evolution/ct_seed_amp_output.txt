@@ -1,0 +1,13 @@
+ct_seed_amp.py: raw /Users/nathan/Source/negative-mass-raw, tol 0.01, mutation None
+[pass] RUNS A = 0.025: interpolated event at m = 0..4: 4.325711, 4.517442, 4.567370, 4.580251, 4.583503; t_inf (limit4, m = 1..4) 4.584589
+[pass] RUNS A = 0.05: interpolated event at m = 0..4: 3.806121, 3.886529, 3.912360, 3.919399, 3.921201; t_inf (limit4, m = 1..4) 3.921806
+[pass] RUNS A = 0.1: interpolated event at m = 0..4: 3.485573, 3.504334, 3.509019, 3.510187, 3.510480; t_inf (limit4, m = 1..4) 3.510577
+[pass] RUNS A = 0.2: interpolated event at m = 0..4: 3.275381, 3.284748, 3.287068, 3.287645, 3.287790; t_inf (limit4, m = 1..4) 3.287838
+[FAIL] LIN: t_inf against ln A: slope -0.620573 (so q/W = 0.620573, q = 1.0722 with W = 1.727703368738905), intercept 2.182207; max residual 1.19e-01 (bar 1e-3)
+  static run (A = 0, #231): t_dep at m = [0, 1, 2, 3, 4]: 4.68317, 5.48563, 6.28805, 7.09045, 7.89283
+[FAIL] SEED A = 0.025: m 0: observed 0.25888, predicted 0.35400, rel 0.367; m 1: observed 0.06715, predicted 0.11073, rel 0.649; m 2: observed 0.01722, predicted 0.02973, rel 0.726; m 3: observed 0.00434, predicted 0.00758, rel 0.746; m 4: observed 0.00109, predicted 0.00190, rel 0.752 (worst 0.752, bar 0.30)
+[pass] SEED A = 0.05: m 0: observed 0.11568, predicted 0.13760, rel 0.189; m 1: observed 0.03528, predicted 0.03758, rel 0.065; m 2: observed 0.00945, predicted 0.00963, rel 0.019; m 3: observed 0.00241, predicted 0.00242, rel 0.006; m 4: observed 0.00060, predicted 0.00061, rel 0.003 (worst 0.189, bar 0.30)
+[FAIL] SEED A = 0.1: m 0: observed 0.02500, predicted 0.07170, rel 1.867; m 1: observed 0.00624, predicted 0.01877, rel 2.007; m 2: observed 0.00156, predicted 0.00475, rel 2.048; m 3: observed 0.00039, predicted 0.00119, rel 2.054; m 4: observed 0.00010, predicted 0.00030, rel 2.055 (worst 2.055, bar 0.30)
+[FAIL] SEED A = 0.2: m 0: observed 0.01246, predicted 0.04975, rel 2.994; m 1: observed 0.00309, predicted 0.01284, rel 3.156; m 2: observed 0.00077, predicted 0.00324, rel 3.205; m 3: observed 0.00019, predicted 0.00081, rel 3.210; m 4: observed 0.00005, predicted 0.00020, rel 3.210 (worst 3.210, bar 0.30)
+
+failed ['LIN', 'SEED A0.025', 'SEED A0.1', 'SEED A0.2']; mutation None
