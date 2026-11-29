@@ -1,0 +1,72 @@
+# omega7_g9_followups_474.py, run of record (I474-mac/run_01_nominal.log), commit b8f996c, exit 0, 2026-11-29T07:33:07 to 2026-11-29T07:43:55
+
+  chain weights loaded from /Users/nathan/Source/negative-mass-raw/I379-mac/chain_weights_cache.pkl
+control: None; part: all; V list: (14, 16, 18, 20, 22, 24); chain ready (6 s)
+
+== plant: observed (production quadrature on the shifted nodes) against predicted (algebra), N 40, J end ==
+  V 14: grid and independent end values at 140 digits (27 s)
+  V 14: artifact A(mu = 1) = 2.77681e-38 (c = 1.44615e-42)
+  V 14 mu    0: RD6 observed    30.47 predicted    30.47; q1 - q2 observed 1.09099e-22 predicted 1.09099e-22, log10 ratio -0.0000; perturbed: mu*1.25 -0.000, K2 dropped -0.000 (6 s)
+  V 14 mu  1/2: RD6 observed    30.47 predicted    30.47; q1 - q2 observed 1.09099e-22 predicted 1.09099e-22, log10 ratio 0.0000; perturbed: mu*1.25 0.000, K2 dropped -0.000 (6 s)
+  V 14 mu    1: RD6 observed    30.47 predicted    30.47; q1 - q2 observed 1.09099e-22 predicted 1.09099e-22, log10 ratio 0.0000; perturbed: mu*1.25 0.000, K2 dropped -0.000 (6 s)
+  V 14 mu    2: RD6 observed    30.47 predicted    30.47; q1 - q2 observed 1.09099e-22 predicted 1.09099e-22, log10 ratio 0.0000; perturbed: mu*1.25 0.000, K2 dropped -0.000 (6 s)
+  V 14 mu   -1: RD6 observed    30.47 predicted    30.47; q1 - q2 observed 1.09099e-22 predicted 1.09099e-22, log10 ratio -0.0000; perturbed: mu*1.25 -0.000, K2 dropped 0.000 (6 s)
+  V 16: grid and independent end values at 140 digits (8 s)
+  V 16: artifact A(mu = 1) = 2.77681e-38 (c = 1.44615e-42)
+  V 16 mu    0: RD6 observed    41.53 predicted    41.53; q1 - q2 observed 9.44339e-34 predicted 9.44339e-34, log10 ratio -0.0000; perturbed: mu*1.25 -0.000, K2 dropped -0.000 (7 s)
+  V 16 mu  1/2: RD6 observed    41.79 predicted    41.79; q1 - q2 observed 5.23326e-34 predicted 5.23312e-34, log10 ratio 0.0000; perturbed: mu*1.25 0.099, K2 dropped -0.216 (7 s)
+  V 16 mu    1: RD6 observed    42.53 predicted    42.53; q1 - q2 observed 9.53859e-35 predicted 9.53582e-35, log10 ratio 0.0001; perturbed: mu*1.25 -0.104, K2 dropped -0.911 (7 s)
+  V 16 mu    2: RD6 observed    41.61 predicted    41.61; q1 - q2 observed -7.81273e-34 predicted -7.81328e-34, log10 ratio -0.0000; perturbed: mu*1.25 -0.197, K2 dropped 0.107 (7 s)
+  V 16 mu   -1: RD6 observed    41.26 predicted    41.26; q1 - q2 observed 1.76559e-33 predicted 1.76561e-33, log10 ratio -0.0000; perturbed: mu*1.25 -0.047, K2 dropped 0.201 (7 s)
+  V 18: grid and independent end values at 140 digits (8 s)
+  V 18: artifact A(mu = 1) = 2.77681e-38 (c = 1.44615e-42)
+  V 18 mu    0: RD6 observed    28.40 predicted    28.40; q1 - q2 observed -1.26763e-20 predicted -1.26763e-20, log10 ratio 0.0000; perturbed: mu*1.25 0.000, K2 dropped 0.000 (8 s)
+  V 18 mu  1/2: RD6 observed    29.01 predicted    29.01; q1 - q2 observed -3.16908e-21 predicted -3.16908e-21, log10 ratio -0.0000; perturbed: mu*1.25 0.250, K2 dropped -0.576 (8 s)
+  V 18 mu    1 (floor): RD6 observed    46.06 predicted    56.43; q1 - q2 observed 2.77196e-38 predicted 1.18789e-48, log10 ratio 10.3680; perturbed: mu*1.25 -16.456, K2 dropped -17.606 (8 s)
+  V 18 mu    2: RD6 observed    28.40 predicted    28.40; q1 - q2 observed -1.26763e-20 predicted -1.26763e-20, log10 ratio -0.0000; perturbed: mu*1.25 -0.352, K2 dropped 0.117 (8 s)
+  V 18 mu   -1: RD6 observed    27.80 predicted    27.80; q1 - q2 observed -5.07053e-20 predicted -5.07053e-20, log10 ratio 0.0000; perturbed: mu*1.25 -0.102, K2 dropped 0.554 (8 s)
+  V 20: grid and independent end values at 140 digits (8 s)
+  V 20: artifact A(mu = 1) = 2.77681e-38 (c = 1.44615e-42)
+  V 20 mu    0: RD6 observed    11.72 predicted    11.72; q1 - q2 observed -0.000605928 predicted -0.000605928, log10 ratio 0.0000; perturbed: mu*1.25 0.000, K2 dropped 0.000 (9 s)
+  V 20 mu  1/2: RD6 observed    12.33 predicted    12.33; q1 - q2 observed -0.000151482 predicted -0.000151482, log10 ratio -0.0000; perturbed: mu*1.25 0.250, K2 dropped -0.580 (9 s)
+  V 20 mu    1 (floor): RD6 observed    46.06 predicted    52.16; q1 - q2 observed 2.77196e-38 predicted 2.22442e-44, log10 ratio 6.0956; perturbed: mu*1.25 -33.136, K2 dropped -34.295 (9 s)
+  V 20 mu   -1: RD6 observed    11.12 predicted    11.12; q1 - q2 observed -0.00242371 predicted -0.00242371, log10 ratio 0.0000; perturbed: mu*1.25 -0.102, K2 dropped 0.562 (9 s)
+  V 22: grid and independent end values at 300 digits (234 s)
+  V 22: artifact A(mu = 1) = 2.77681e-38 (c = 1.44615e-42)
+  V 22 mu    0: RD6 observed    -0.00 predicted    -0.00; q1 - q2 observed -1.52477e+15 predicted -1.52477e+15, log10 ratio 0.0000; perturbed: mu*1.25 0.000, K2 dropped 0.000 (16 s)
+  V 22 mu  1/2: RD6 observed    -0.00 predicted    -0.00; q1 - q2 observed -3.81192e+14 predicted -3.81192e+14, log10 ratio 0.0000; perturbed: mu*1.25 0.250, K2 dropped -0.584 (16 s)
+  V 22 mu    1 (floor): RD6 observed    46.06 predicted    89.69; q1 - q2 observed 2.77196e-38 predicted 6.48354e-82, log10 ratio 43.6310; perturbed: mu*1.25 -51.536, K2 dropped -52.703 (16 s)
+  V 22 mu   -1: RD6 observed    -0.00 predicted    -0.00; q1 - q2 observed -6.09908e+15 predicted -6.09908e+15, log10 ratio 0.0000; perturbed: mu*1.25 -0.102, K2 dropped 0.568 (16 s)
+  V 24: grid and independent end values at 300 digits (45 s)
+  V 24: artifact A(mu = 1) = 2.77681e-38 (c = 1.44615e-42)
+  V 24 mu    0: RD6 observed    -0.00 predicted    -0.00; q1 - q2 observed -2.03192e+35 predicted -2.03192e+35, log10 ratio 0.0000; perturbed: mu*1.25 0.000, K2 dropped 0.000 (17 s)
+  V 24 mu  1/2: RD6 observed    -0.00 predicted    -0.00; q1 - q2 observed -5.0798e+34 predicted -5.0798e+34, log10 ratio 0.0000; perturbed: mu*1.25 0.250, K2 dropped -0.587 (18 s)
+  V 24 mu    1 (floor): RD6 observed    46.06 predicted   109.03; q1 - q2 observed 2.77196e-38 predicted 3.03018e-101, log10 ratio 62.9613; perturbed: mu*1.25 -71.661, K2 dropped -72.834 (17 s)
+  V 24 mu   -1: RD6 observed    -0.00 predicted    -0.00; q1 - q2 observed -8.12768e+35 predicted -8.12768e+35, log10 ratio 0.0000; perturbed: mu*1.25 -0.102, K2 dropped 0.573 (17 s)
+PASS    PL0: production RD6 at N 40: V 14: 30.47 (recorded 30.47), V 16: 41.53 (recorded 41.53), V 18: 28.40 (recorded 28.4), V 20: 11.72 (recorded 11.72), V 22: -0.00 (recorded 0.0), V 24: -0.00 (recorded 0.0); bar 0.1
+PASS    PL1: plant at mu = 0, observed / predicted RD6: V 14: 30.47 / 30.47 (log10 diff ratio -0.0000), V 16: 41.53 / 41.53 (log10 diff ratio -0.0000), V 18: 28.40 / 28.40 (log10 diff ratio +0.0000), V 20: 11.72 / 11.72 (log10 diff ratio +0.0000), V 22: -0.00 / -0.00 (log10 diff ratio +0.0000), V 24: -0.00 / -0.00 (log10 diff ratio +0.0000); bar 0.1 digit on both
+PASS    PL2: 17 cells with mu != 0 above the floor (4 floor cells left out); out of bar: none; bar 0.1 digit on RD6 and on log10 of the diff ratio
+PASS    PL3: 13 cells V >= 16, mu != 0, above the floor; a perturbed predictor (mu*1.25 'pp', K2 at the grid value 'pk') fails the PL2 bar when some cell is out of it; cells out of the bar: pp 11, pk 13; |log10 diff ratio| per cell: pp [((16, '1/2'), 0.099), ((16, 1), 0.104), ((16, 2), 0.197), ((16, -1), 0.047), ((18, '1/2'), 0.25), ((18, 2), 0.352), ((18, -1), 0.102), ((20, '1/2'), 0.25), ((20, -1), 0.102), ((22, '1/2'), 0.25), ((22, -1), 0.102), ((24, '1/2'), 0.25), ((24, -1), 0.102)], pk [((16, '1/2'), 0.216), ((16, 1), 0.911), ((16, 2), 0.107), ((16, -1), 0.201), ((18, '1/2'), 0.576), ((18, 2), 0.117), ((18, -1), 0.554), ((20, '1/2'), 0.58), ((20, -1), 0.562), ((22, '1/2'), 0.584), ((22, -1), 0.568), ((24, '1/2'), 0.587), ((24, -1), 0.573)]
+PASS    PL4: observed diff(mu) / [diff(0) (1 - mu)^2]: V 18 mu 1/2: 1.0; V 18 mu 2: 1.0; V 18 mu -1: 1.0; V 20 mu 1/2: 1.0; V 20 mu -1: 1.0; bar 1e-3
+PASS    PA1: (observed - predicted) / A at mu = 1: V 18: 0.998251, V 20: 0.998251, V 22: 0.998251, V 24: 0.998251; bar 0.01 (A from the first node)
+PASS    PA2: observed diff at mu = 1 relative to V 18: V 20: 1.0000001, V 22: 1.0, V 24: 1.0; bar 1e-3
+
+== production: RD6 at N 40, V 18 ==
+PASS    PR0: production RD6 with the grid's end values: 28.40 (#437 28.40; bar 0.15)
+PASS    PR1: RD6 on the nodes shifted to the independent end values, J at theta_V: 46.06 (bar 40); q1 - q2 = 2.77196e-38
+PASS    PR1b: same with J at the pi/2 values: 46.06 (bar 40); q1 - q2 = 2.77196e-38
+PASS    PR2: RD6 from E2 at the independent end values by algebra: J theta_V 56.43 (E2 1.18789e-48), J pi/2 56.49 (E2 1.04101e-48); bar 40
+INFO    observed minus algebraic RD6 at the independent end values: -10.37 digits; the plant's start artifact A = 2.77681e-38
+
+11 checks, 0 failed (647 s)
+
+# Controls (I474-mac/ctl_*.log): exit code and the line of failed checks; V 18 (V 18, 20 for dps_low_pa2)
+ctl_n_low: exit 1; 10 checks, 4 failed: PL0, PR0, PR1, PR1b (73 s)
+ctl_pert_mu: exit 1; 10 checks, 6 failed: PL2, PL3, PL4, PA1, PR1, PR1b (91 s)
+ctl_shift_k2_sign: exit 1; 10 checks, 5 failed: PL2, PL4, PA1, PR1, PR1b (89 s)
+ctl_drop_k2_shift: exit 1; 10 checks, 6 failed: PL2, PL3, PL4, PA1, PR1, PR1b (87 s)
+ctl_no_shift: exit 1; 10 checks, 5 failed: PL2, PL4, PA1, PR1, PR1b (90 s)
+ctl_pert_off: exit 1; 10 checks, 1 failed: PL3 (88 s)
+ctl_dps_low: exit 1; 10 checks, 6 failed: PL2, PL4, PA1, PR1, PR1b, PR2 (67 s)
+ctl_ind_k3: exit 1; 10 checks, 4 failed: PL4, PR1, PR1b, PR2 (85 s)
+ctl_dps_low_pa2: exit 1; 11 checks, 7 failed: PL2, PL4, PA1, PA2, PR1, PR1b, PR2 (106 s)

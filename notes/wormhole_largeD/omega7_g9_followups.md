@@ -1,10 +1,12 @@
-# Follow-ups of #379 (G₉ reduction toward Ω₇): #438, #439, #437
+# Follow-ups of #379 (G₉ reduction toward Ω₇): #438, #439, #437, #474
 
 Runner `negative-mass-mac-i437-me`, branch `wip/i437-g9-followups` (from main e56e5c7, which carries #379). Raw output in
 `negative-mass-raw`: `I438-mac`, `I439-mac`, `I437-mac`. Each section below gives the result, the checks that stand behind it
 and proposed text for `omega7_g9.md` and Paper III. The proposals were applied by the coordinator's review. Outputs of record
 (the runs of record copied from the raw folders): `omega7_g9_followups_438_output.txt`, `omega7_g9_followups_439_output.txt`,
 `omega7_g9_followups_437_output.txt` (stage 1) and `omega7_g9_followups_437_s2_output.txt` (stages 2 and 3).
+The last section, #474 (runner `negative-mass-mac-i474-me`, branch `wip/i474-rd6-plant`, raw `I474-mac`, output
+`omega7_g9_followups_474_output.txt`), follows #437; its proposed text is **not applied**.
 
 ## #438. SB and C0 with the constants at their closed forms
 
@@ -213,3 +215,83 @@ Table of checks, RD6 row: append "; cause and removal by N ≥ 48: #437 (NS2: 47
 "On the nominal quadrature grid the numerical identity ∫I = ΣB + ∫I_final holds to 28.4 digits at cutoff V = 18, short of the 30
 digits asked. The shortfall comes from the cumulative end integrals of the grid, whose error enters the antiderivative at second
 order and is multiplied by e^{V²/2}; with 48 and 56 nodes per panel the identity holds to 47.0 and 56.4 digits (numerical evidence)."
+
+## #474. A planted shift for RD6's end-integral cause, and RD6 with the independent end values in the production quadrature
+
+Script `omega7_g9_followups_474.py` (b8f996c), imports #379's modules and `omega7_g9_followups_437*.py` unchanged. Raw
+`I474-mac`. Run from this directory: `python omega7_g9_followups_474.py --chain-cache=<pickle>` (647 s, stored chain,
+exit 0, 11 of 11 checks). Controls `--mutate=NAME` (`n_low`, `pert_mu`, `shift_k2_sign`, `drop_k2_shift`, `no_shift`,
+`pert_off`, `dps_low`, `ind_k3`), each at `--vs=18` and each firing exactly the set declared in the raw README (9 of 9
+runs, `dps_low` also at `--vs=18,20` for PA2).
+
+**Result.** The node values of the grid's cumulative generators (K2, K3, D4, MX and, through the derivative relations,
+N2, N3, NL) are shifted by constants so that their end values at θ_V are g_μ = g_grid + μ (g_ind − g_grid), the
+derivative relations exact, so I − I_final = dΦ~ holds pointwise on the shifted nodes (a "planted shift" built from the
+grid's own cumulative end integrals). The production quadrature of RD6 on these nodes reproduces the algebra E2(g_μ) of
+the 190 integrations by parts, computed from end values alone, to 1e-4 in log10 over V = 14 … 24 at N 40, at every μ
+above the plant's floor, and it follows the quadratic law diff(μ) = diff(0)(1 − μ)² to 1e-3. Perturbing the prediction
+(1.25 μ, or K2 kept at the grid's value) leaves the bar in every V ≥ 18 cell. At μ = 1 the plant itself reads 46.06
+digits at V 18 (algebra: 56.43), the floor of the plant, not of the grid (disagreement 1).
+
+| V | RD6 at μ = 0 (observed = predicted) | q1 − q2 at μ = 0 | q1 − q2 at μ = 1, observed | E2_ind (algebra, J at θ_V) | RD6 at μ = 1: observed / algebraic |
+|---|---|---|---|---|---|
+| 14 | 30.47 | 1.09099e-22 | 1.09099e-22 | 1.09099e-22 | 30.47 / 30.47 |
+| 16 | 41.53 | 9.44339e-34 | 9.53859e-35 | 9.53582e-35 | 42.53 / 42.53 |
+| 18 | 28.40 | −1.26763e-20 | 2.77196e-38 | 1.18789e-48 | 46.06 / 56.43 |
+| 20 | 11.72 | −6.05928e-4 | 2.77196e-38 | 2.22442e-44 | 46.06 / 52.16 |
+| 22 | −0.00 | −1.52477e+15 | 2.77196e-38 | 6.48354e-82 | 46.06 / 89.69 |
+| 24 | −0.00 | −2.03192e+35 | 2.77196e-38 | 3.03018e-101 | 46.06 / 109.03 |
+
+V 14 is the tail's (E2 does not see μ there); V 22 and 24 run at 300 digits, where q1 itself is off against q2 and RD6
+reads 0 at μ = 0.
+
+| acceptance clause | result |
+|---|---|
+| plant reproduces RD6 over V = 14 … 24 at N 40 within 0.1 digit | **met at μ = 0 and at μ ≠ 0 above the floor** (PL1, PL2: 6 and 17 cells, worst |log10 ratio| 1e-4); not met at μ = 1, where the plant reads 46.06 against 56.43 and the excess is the start artifact (PA1) |
+| a perturbed plant fails | met, PL3: the 1.25 μ predictor leaves the bar in 11 of 13 cells (V ≥ 16), K2 at the grid's value in 13 of 13; `pert_mu`, `shift_k2_sign`, `drop_k2_shift`, `no_shift` fire PL2 |
+| RD6 at N 40, V 18 with E2_ind ≥ 40 digits | met by the observation (PR1, PR1b: 46.06) and by the algebra (PR2: 56.43, 56.49); the observation is the plant's floor (disagreement 1) |
+| with the grid's values 28.4 as before | met, PR0: 28.40 |
+| stored chain, under 30 min | met: 647 s for the nominal run |
+
+**The start artifact (disagreement 1).** A constant shift from θ = 0 gives Φ~ − Φ ≈ −c/θ near 0 (the u-powers of Φ), so
+the shifted integrand has a non-integrable c/θ² term; the production Gauss rule over the first panel integrates it to A
+= c Σ_j W_j/θ_j², with c = −θ₀(Φ~ − Φ)(θ₀) = 1.446e-42 at the first node. A = 2.77681e-38 against the observed excess
+2.77196e-38 (PA1: 0.998251 at V 18, 20, 22, 24; the 0.2 % is c varying along θ). It is linear in μ and independent of V
+(PA2: 1.0000001, 1.0, 1.0 against V 18). The real grid has no such term, so RD6 on the plant cannot exceed about 46
+digits at μ = 1: the observed PR1 is read there, and PR2 (56.43) is the algebra's.
+
+**Disagreements and blind spots, kept.**
+
+1. **The plant does not reproduce RD6 at μ = 1** (46.06 against 56.43 at V 18; against 52.16, 89.69, 109.03 at V 20, 22,
+   24): explained by A above, not repaired.
+2. **PR1 is not an observation of the real grid.** The plant shifts each generator by a constant from θ = 0; the grid's
+   error accumulates along θ. The plant tests the algebra E2(g) and the production quadrature's handling of dΦ~, not the
+   real error profile. #437's blind spot 6 (RD6 with independent end values in the production quadrature) is met only
+   through this shifted copy.
+3. **V 14 does not see μ** (the tail is larger than the end error), so its μ ≠ 0 cells are insensitive; PL3 uses V ≥ 16.
+4. **PL3 is thin for the 1.25 μ predictor**: it is within the bar at 2 of 13 cells, both at V 16 (0.099, 0.047), and at
+   μ = −1 it leaves the bar by 0.002 (0.102) at every V ≥ 18; the K2-at-the-grid-value predictor misses by 0.107 or more.
+5. **Shared machinery, recorded.** Observation and prediction share Φ (190 steps), `value_end`, `pr_value`, `fp_phi`,
+   the closed forms of #438, `mast.constants_zero` and the end values g_ind of #437; they do not share the quadrature:
+   the prediction takes no node value of I and no `integral`. The J symbols at θ_V or at π/2 change E2 by 12 % at V 18
+   (1.19e-48, 1.04e-48) and do not change PR1.
+6. **Controls.** `ind_k3` is silent on PL2 (observation and prediction use the same perturbed g_ind) and fires PL4, PR1,
+   PR1b, PR2; `pert_off` fires PL3 only; PA2 fires only with two V ≥ 18 (`dps_low --vs=18,20`). `tail_skip` of #437's s2
+   fired nothing in development (`devB_tail_skip`: E2_ind 2.4e-49 still gives RD6 57.12 ≥ 40) and was dropped from the
+   controls.
+7. **Not run:** N 48 and 56 plants; the plant with the real cumulative error profile (task proposed in the closing
+   comment of #474).
+
+### Proposed text for `omega7_g9.md` (not applied)
+
+Paragraph "RD6 (28.5 < 30), not repaired", append: "A planted shift of the grid's cumulative end integrals (#474), run
+through the production quadrature at N 40, reproduces the algebra of the recorded integrations by parts from the end
+values alone, to 1e-4 in log10, at V = 14 … 24, and the quadratic dependence of the difference on the end error to 1e-3.
+With #437's independent end values the algebra gives RD6 = 56.4 at V 18; the plant itself reads 46.1 there, the floor of
+the plant (a 1/θ² term created at θ = 0 by the constant shift), not of the grid."
+
+### Proposed text for Paper III (not applied)
+
+No change to the text proposed under #437. If a sentence on the numerical check is wanted: "The residual of the identity
+at cutoff V = 18 follows the second-order dependence on the end integrals of the quadrature grid, which a synthetic
+shift of those integrals reproduces (numerical evidence)."
