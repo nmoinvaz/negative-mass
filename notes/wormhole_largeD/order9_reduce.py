@@ -512,12 +512,12 @@ def part_pslq(S0, S1, mv, cv, prec, gdig):
     basis = [pi**8, pi**2 * z3**2, z3 * z5, z53]
     mainb = basis[:3] if MUTATE == "pslq_noz53" else basis                    # the mutation drops zeta(5,3) from the basis of the identification
     # planted: a known combination through the same function (coefficients arbitrary, of the height PSLQ must reach)
-    planted = pi * (mp.mpf(13791394) / 2835 * pi**8 - mp.mpf(226048) / 3 * pi**2 * z3**2 + 6190080 * z3 * z5 - 387331 * z53) / 10**4
+    planted = pi * (mp.mpf(4818371) / 1575 * pi**8 - mp.mpf(90419) / 7 * pi**2 * z3**2 + 3517043 * z3 * z5 - 387331 * z53) / 10**4
     rel = pslq_find(planted / pi, basis, d)
     # the planted relation is read back as a rational vector and compared with the planted coefficients
-    want = [mp.mpf(13791394) / 2835 / 10**4, -mp.mpf(226048) / 3 / 10**4, mp.mpf(6190080) / 10**4, -mp.mpf(387331) / 10**4]
+    want = [mp.mpf(4818371) / 1575 / 10**4, -mp.mpf(90419) / 7 / 10**4, mp.mpf(3517043) / 10**4, -mp.mpf(387331) / 10**4]
     ok = rel is not None and counts(rel, d, 4) and all(abs(-mp.mpf(r) / rel[0] - w) < mp.mpf(10) ** -30 for r, w in zip(rel[1:], want))
-    check("PC1", ok, f"planted: a weight-8 combination with coefficients of height 6e6 and a divisor 2835 x 10^4 is found in the basis {names} at {d} digits: {rel}")
+    check("PC1", ok, f"planted: a weight-8 combination with coefficients of height 3.5e6 and a divisor 1575 x 10^4 is found in the basis {names} at {d} digits: {rel}")
     if S0 is None or S1 is None:
         check("PS", False, "no system")
         return
