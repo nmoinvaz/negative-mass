@@ -4,7 +4,7 @@
 for g = Li3, ln(1 - x) Li2, S12, ln(1 - x) S12 (and ln(1 - x) Li3 as a second route).  The b-expansion gives sums of n^-p times nested harmonic sums of n - 1; the stuffle
 product turns them into multiple zeta values, which order8_masters_mzv.py reduces exactly to Z2 = zeta(2), zeta(3), zeta(5), zeta(7).
 
-    python3 order8_masters.py [mzv] [series] [es] [low] [w7] [final] [masters = es low w7 final] [table] [--mutate=NAME] [--out=FILE]
+    python3 order8_masters.py [mzv] [series] [es] [quad] [low] [w7] [final] [masters = es quad low w7 final] [table] [--mutate=NAME] [--out=FILE]
 
 Every check prints `CHECK id PASS|FAIL detail`; the exit status is 1 if any fails.  --mutate=NAME breaks one step on purpose (names in the raw README).
 Run from notes/wormhole_largeD with the project's .venv; the raw clone beside the checkout (negative-mass-raw/I316-mac holds the target of check F)."""
@@ -51,12 +51,28 @@ def nested_sum(c, m):
     return sum((Fraction(1, j ** c[0]) * nested_sum(c[1:], j - 1) for j in range(1, m + 1)), Fraction(0))
 
 
+@functools.lru_cache(maxsize=None)
+def _stuffle_nomerge(a, b):
+    """the stuffle product without its merge term (the mutation conv_stuffle)"""
+    if not a:
+        return ((b, 1),)
+    if not b:
+        return ((a, 1),)
+    d = {}
+    for c, m in _stuffle_nomerge(a[1:], b):
+        d[(a[0],) + c] = d.get((a[0],) + c, 0) + m
+    for c, m in _stuffle_nomerge(a, b[1:]):
+        d[(b[0],) + c] = d.get((b[0],) + c, 0) + m
+    return tuple(d.items())
+
+
 def nh_mul(A, B):
     """product of two elements {(p, comp): coeff} (n^-p S_comp(n - 1)) in the stuffle algebra"""
     out = {}
+    st = _stuffle_nomerge if MUTATE == "conv_stuffle" else Z.stuffle
     for (p1, c1), v1 in A.items():
         for (p2, c2), v2 in B.items():
-            for c, m in Z.stuffle(c1, c2):
+            for c, m in st(c1, c2):
                 k = (p1 + p2, c)
                 out[k] = out.get(k, 0) + v1 * v2 * m
     return {k: v for k, v in out.items() if v != 0}
@@ -143,6 +159,8 @@ def rho_poly(imax=4):
     """r_n = -beta N/(1 + beta N) exp(-2 beta h1 - (2/3) beta^3 h3 - ...) through beta^imax: list of polynomials in N, h1, h3 (index i = power of beta)"""
     ex = -2 * _beta * _h1 - (0 if MUTATE == "rho_h3" else sp.Rational(2, 3) * _beta**3 * _h3)
     r = -_beta * _N / (1 + _beta * _N) * sp.exp(ex)
+    if MUTATE == "beta_sign":                                                      # (b/2)_n/(1 + b/2)_n = (b/2)/(n + b/2) in place of (-b/2)_n/(1 + b/2)_n
+        r = _beta * _N / (1 + _beta * _N)
     ser = sp.series(r, _beta, 0, imax + 1).removeO()
     return [sp.expand(ser.coeff(_beta, i)) for i in range(imax + 1)]
 
@@ -249,15 +267,6 @@ def beta_table(wmax=7):
 def part_mzv():
     mp.mp.dps = DPS
     t0 = time.time()
-    VAL, infos = Z.reduce_all(7)
-    ok_cons = all(i["consistent"] for i in infos.values())
-    # at odd weight w one unknown (zeta(w)) stays free and is the base symbol, at even weight none; weight 2 is the base Z2
-    exp_free = all(i.get("determined", False) and (w == 2 or i["unknowns"] - i["rank"] == (w % 2)) for w, i in infos.items())
-    check("MZ4", ok_cons and exp_free and 7 in infos and "rank" in infos[7],
-          "; ".join(f"w{w}: {i['unknowns']} unknowns, {i['relations']} relations, rank {i.get('rank')}, free {i.get('free')}, consistent {i['consistent']}" for w, i in infos.items()))
-    if not (ok_cons and exp_free) or len(VAL) < sum(len(Z.admissible(w)) for w in range(2, 8)):
-        check("MZ3", False, "reduction incomplete, no closed forms")
-        return None
     # MZ1: stuffle expansions against exact nested sums
     bad = 0
     cases = 0
@@ -272,12 +281,21 @@ def part_mzv():
     check("MZ1", bad == 0, f"{cases} products of nested sums at m = 12, 25 against their stuffle expansions: {bad} differ")
     # MZ2: the numeric evaluator on known values
     zv = Z.zeta_numeric_consts(DPS)
-    Z2_, Z3_, Z5_, Z7_ = zv
     known = {(2,): mp.pi**2 / 6, (3,): mp.zeta(3), (2, 1): mp.zeta(3), (3, 1): mp.pi**4 / 360, (2, 2): mp.pi**4 / 120, (4, 1): 2 * mp.zeta(5) - mp.zeta(2) * mp.zeta(3),
              (2, 1, 1): mp.pi**4 / 90, (4, 2): mp.zeta(3) ** 2 - mp.mpf(4) / 3 * mp.zeta(6)}
     worst = max(abs(Z.mzv_numeric(c) - v) for c, v in known.items())
     check("MZ2", worst < mp.mpf(10) ** -40, f"{len(known)} classical values, worst error {mp.nstr(worst, 3)}")
-    # MZ3: every admissible value, the exact reduction against the numeric evaluator
+    # MZ4 and MZ3: the reduction
+    VAL, infos = Z.reduce_all(7)
+    ok_cons = all(i["consistent"] for i in infos.values())
+    # at odd weight w one unknown (zeta(w)) stays free and is the base symbol, at even weight none; weight 2 is the base Z2
+    exp_free = all(i.get("determined", False) and (w == 2 or i["unknowns"] - i["rank"] == (w % 2)) for w, i in infos.items())
+    complete = len(VAL) == sum(len(Z.admissible(w)) for w in range(2, 8))
+    check("MZ4", ok_cons and exp_free and complete,
+          "; ".join(f"w{w}: {i['unknowns']} unknowns, {i['relations']} relations, rank {i.get('rank')}, free {i.get('free')}, consistent {i['consistent']}" for w, i in infos.items()))
+    if not complete:
+        check("MZ3", False, "reduction incomplete, no closed forms")
+        return None
     t1 = time.time()
     worst, wc, n = mp.mpf(0), None, 0
     for w in range(2, 8):
@@ -301,11 +319,17 @@ MZVTAB = {}
 
 
 def table():
+    """closed forms of the MZVs (cached); None when the reduction is incomplete (a broken relation set)"""
     if not MZVTAB:
         VAL, infos = Z.reduce_all(7)
-        MZVTAB["VAL"] = VAL
+        complete = len(VAL) == sum(len(Z.admissible(w)) for w in range(2, 8))
+        MZVTAB["VAL"] = VAL if complete else None
         MZVTAB["infos"] = infos
-    return MZVTAB["VAL"]
+    VAL = MZVTAB["VAL"]
+    if VAL is not None and MUTATE == "zeta_closed" and not MZVTAB.get("mut"):
+        VAL[(4, 3)] = VAL[(4, 3)] + Z.Poly.sym("Z7").scale(Fraction(1, 7))
+        MZVTAB["mut"] = True
+    return VAL
 
 
 def dump_table():
@@ -345,7 +369,7 @@ def series_value(name, b, nmax):
     bb = mp.mpf(b)
     r = mp.mpf(1)
     for n in range(1, nmax + 1):
-        r = r * (n - 1 - bb / 2) / (n + bb / 2)
+        r = r * (n - 1 + (1 if MUTATE == "beta_sign" else -1) * bb / 2) / (n + bb / 2)
         if r == 0:
             break
         an = nh_eval(A, n)
@@ -488,7 +512,7 @@ def part_series():
             s = mp.mpf(0)
             parts = []
             for n in range(1, 3001):
-                r = r * (n - 1 - mp.mpf(bv) / 2) / (n + mp.mpf(bv) / 2)
+                r = r * (n - 1 + (1 if MUTATE == "beta_sign" else -1) * mp.mpf(bv) / 2) / (n + mp.mpf(bv) / 2)
                 s += an[n - 1] * r
                 if n >= 400 and n % 200 == 0:
                     parts.append((n, s))
@@ -557,7 +581,7 @@ def direct_partials(name, nmax, checkpoints, order=4):
     parts = {i: [] for i in range(1, order + 1)}
     for n in range(1, nmax + 1):
         nn = mp.mpf(n)
-        num = [nn - 1, mp.mpf(-1)] + [mp.mpf(0)] * (order - 1)
+        num = [nn - 1, mp.mpf(1 if MUTATE == "beta_sign" else -1)] + [mp.mpf(0)] * (order - 1)
         den = [(-1) ** m / nn ** (m + 1) for m in range(order + 1)]
         r = _pmul(_pmul(r, num, order), den, order)
         for i in range(1, order + 1):
@@ -573,8 +597,9 @@ def part_es():
     mp.mp.dps = DPS
     t0 = time.time()
     VAL = table()
-    if MUTATE == "zeta_closed":
-        VAL[(4, 3)] = VAL[(4, 3)] + Z.Poly.sym("Z7").scale(Fraction(1, 7))
+    if VAL is None:
+        check("ES", False, "no closed forms (the reduction is incomplete)")
+        return
     zv = Z.zeta_numeric_consts(DPS)
     cps = set(range(300, 3001, 150))
     rows = []
@@ -602,12 +627,10 @@ _CTX = {}
 
 def ctx():
     """the shared inputs of the masters parts: closed forms of the MZVs, the Beta moments, the exact system of #316 and its relation for <lt^2 C K2>"""
-    if _CTX:
+    if "VAL" in _CTX:
         return _CTX
     mp.mp.dps = DPS
     VAL = table()
-    if MUTATE == "zeta_closed":
-        VAL[(4, 3)] = VAL[(4, 3)] + Z.Poly.sym("Z7").scale(Fraction(1, 7))
     tab = beta_table(7)
     import order8_reduce_mv2 as mv
     known, free = mv.solve(7)
@@ -629,11 +652,55 @@ def ctx():
     return _CTX
 
 
+def part_quad():
+    """ID, MVq: the generators' definitions against the polylogarithm forms, and the five masters by one-dimensional quadrature of their definitions through mpmath's
+    polylogarithms (independent of the Euler sums and of #316's files); the relation for <lt^2 C K2> against them"""
+    t0 = time.time()
+    mp.mp.dps = 45
+    th_ = mp.mpf("0.4"), mp.mpf("1.1")
+    errs = []
+    for th in th_:
+        x = -mp.exp(2j * th)
+        S = poly_g("S12", th)
+        K2 = mp.quad(lambda p: mp.log(2 * mp.cos(p)) ** 2, [0, th])
+        P12 = mp.zeta(3) / 8 - 2 * mp.quad(lambda p: p * mp.log(2 * mp.cos(p)), [0, th])
+        errs += [abs(mp.im(S) - (K2 - th**3 / 3)), abs(mp.re(S) - P12),
+                 abs(-mp.im(mp.polylog(2, x)) - mp.clsin(2, mp.pi - 2 * th)), abs(mp.re(mp.polylog(3, x)) + 3 * mp.zeta(3) / 4 - mp.clcos(3, mp.pi - 2 * th) - 3 * mp.zeta(3) / 4)]
+    check("ID", max(errs) < mp.mpf(10) ** -35, f"Im S12(-e^(2 i th)) = K2 - th^3/3, Re S12 = zeta(3)/8 - 2 int ph lt, C = -Im Li2, D3 = Re Li3 + 3 zeta(3)/4 at th = 0.4, 1.1: worst error {mp.nstr(max(errs), 3)}")
+
+    def parts(th):
+        x = -mp.exp(2j * th)
+        lt = mp.log(2 * mp.cos(th))
+        C = -mp.im(mp.polylog(2, x))
+        D3 = mp.re(mp.polylog(3, x)) + 3 * mp.zeta(3) / 4
+        S = poly_g("S12", th)
+        return lt, C, D3, mp.re(S), mp.im(S) + th**3 / 3
+    defs = {"lt4D3": lambda th: (lambda p: p[0] ** 4 * p[2])(parts(th)), "lt4thC": lambda th: (lambda p: p[0] ** 4 * th * p[1])(parts(th)),
+            "lt3thK2": lambda th: (lambda p: p[0] ** 3 * th * p[4])(parts(th)), "lt4P12": lambda th: (lambda p: p[0] ** 4 * p[3])(parts(th)),
+            "lt2CK2": lambda th: (lambda p: p[0] ** 2 * p[1] * p[4])(parts(th))}
+    Q = {}
+    for k, f in defs.items():
+        Q[k] = mp.quad(f, [0, mp.pi / 4, mp.pi / 2])
+        print(f"QUAD <{k}> = {mp.nstr(Q[k], 40)}", flush=True)
+    _CTX["QUAD"] = Q
+    C = ctx()
+    rel = C["rel"]
+    F = {n: sp.Symbol("F_" + n) for n in ("lt4D3", "lt4thC", "lt3thK2", "lt4P12")}
+    rhs = num_of(rel.subs({F[n]: sp.Float(str(Q[n]), 45) for n in F}), 45)
+    err = abs(rhs - Q["lt2CK2"])
+    check("MVq", err < mp.mpf(10) ** -30, f"<lt^2 C K2> from the exact relation and the four quadrature values against its own quadrature: error {mp.nstr(err, 3)}")
+    print(f"quad part {time.time() - t0:.0f} s", flush=True)
+
+
 def part_low():
     """MV and LOW: the exact system of #316, and the orders j <= 3 of the same code against it (planted truth, declared before the weight-7 orders)"""
     t0 = time.time()
     C = ctx()
     VAL, tab, mvk, sym, free, rel = C["VAL"], C["tab"], C["mvk"], C["sym"], C["free"], C["rel"]
+    if VAL is None:
+        check("MV", len(free) == 4 and all(v is not None for v in sym.values()), "the exact system re-solved")
+        check("LOW", False, "no closed forms (the reduction is incomplete)")
+        return
     bm = lambda n, j: tab.get((n, j), sp.Integer(0))                                                         # noqa: E731
     lt_mean = lambda n: bm(n, 0)                                                         # noqa: E731
     ok_free = all(v is not None for v in sym.values()) and len(free) == 4
@@ -664,6 +731,10 @@ def part_w7(out=None):
     t0 = time.time()
     C = ctx()
     VAL, tab, rel = C["VAL"], C["tab"], C["rel"]
+    if VAL is None:
+        for cid in ("QD", "XR"):
+            check(cid, False, "no closed forms (the reduction is incomplete)")
+        return None
     bm = lambda n, j: tab.get((n, j), sp.Integer(0))                                                         # noqa: E731
     lt_mean = lambda n: bm(n, 0)                                                         # noqa: E731
     A3 = -sp.Rational(3, 4) * z3
@@ -674,6 +745,11 @@ def part_w7(out=None):
     m_thK2 = sp.expand(m_P12 + third - mean_lt_re(VAL, "fS12", 3))
     F = {n: sp.Symbol("F_" + n) for n in ("lt4D3", "lt4thC", "lt3thK2", "lt4P12")}
     m_CK2 = sp.expand(rel.subs({F["lt4D3"]: m_D3, F["lt4thC"]: m_thC, F["lt3thK2"]: m_thK2, F["lt4P12"]: m_P12}))
+    Q = _CTX.get("QUAD")
+    if Q is not None:
+        with mp.workdps(45):
+            qd = {k: digits(num_of({"lt4D3": m_D3, "lt4thC": m_thC, "lt3thK2": m_thK2, "lt2CK2": m_CK2, "lt4P12": m_P12}[k], 45) - Q[k], abs(Q[k])) for k in Q}
+        check("QD", min(qd.values()) >= 30, "the derived masters against the quadrature of their definitions through polylogarithms (not #316's files), digits: " + ", ".join(f"{k} {v:.1f}" for k, v in qd.items()))
     xr = sp.expand(mean_lt_re(VAL, "fL3", 3) + (-A3) * lt_mean(4) + sp.Rational(2, 3) * bm(3, 4) - pi_**2 / 6 * bm(3, 2))
     check("XR", sp.expand(xr - m_D3) == 0, f"<lt^4 D3> from f Li3 at b^3 minus <lt^4 D3> from Li3 at b^4 = {sp.expand(xr - m_D3)}")
     masters = {"lt4D3": m_D3, "lt4thC": m_thC, "lt3thK2": m_thK2, "lt2CK2": m_CK2, "lt4P12": m_P12}
@@ -707,9 +783,9 @@ def part_final(masters):
             idv += sp.Rational(cf, ent["den"]) * pi_ ** (2 * a) * z3**bb * z5**cc * z7**dd
         idv = sp.expand(pi_ * idv)
         exact = sp.expand(masters[name] - idv) == 0
-        dv = num_of(masters[name], 140)
-        qv = mp.mpf(quad[k])
-        with mp.workdps(140):
+        with mp.workdps(140):                                                          # the quadrature strings are parsed at the working precision
+            dv = num_of(masters[name], 140)
+            qv = mp.mpf(quad[k])
             dg = digits(dv - qv, abs(qv))
         allok = allok and exact and dg >= 100
         print(f"F {name}: exact equal to #316's identified closed form: {exact}; derived value against the 119-digit quadrature: {dg:.1f} digits", flush=True)
@@ -732,12 +808,17 @@ def main():
         part_series()
     if "es" in parts or "masters" in parts:
         part_es()
+    if "quad" in parts or "masters" in parts:
+        part_quad()
     if "low" in parts or "masters" in parts:
         part_low()
     if "w7" in parts or "masters" in parts:
         masters = part_w7(kv.get("out"))
         if "final" in parts or "masters" in parts:
-            part_final(masters)
+            if masters is None:
+                check("F", False, "no derived masters (the reduction is incomplete)")
+            else:
+                part_final(masters)
     if "table" in parts:
         dump_table()
     fails = [c for c, ok, _ in RESULTS if not ok]
