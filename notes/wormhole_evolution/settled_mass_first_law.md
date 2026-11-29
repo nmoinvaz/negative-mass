@@ -39,8 +39,13 @@ HX is a result, not changed. Six members exceed the bar: #387 t_dep = 32 (4.4e-4
 In each, M_start and I_flux move by the same amount in opposite directions (M_start + I_flux differs by ≤ 2.0e-5, the plateau by ≤ 4.5e-5). The cause is where the first trapped column is:
 for 15 of 31 members it is 0.03 .. 0.09 in x+ (3 to 9 columns of h = 0.01) away at the other h (median over the 31: 0.0075; #400 t_dep = 50, 52, 56: 0.0575 = 5.8 columns; #387 t_dep = 32: 3.3 columns),
 and M_start changes by the flux density there (0.0088 .. 0.0096 per unit x+) times that shift. The bar allowed 3.5 columns of h = 0.01 (density 8.5e-3 × 0.01 × 3.5); the shifts were up to 9. The README's
-reading that the grid flags the first trapped cell within one cell is wrong at the records. Why the onset column depends on h this strongly is not diagnosed (a slow zero crossing of r_+ there is a candidate, untested).
-The F = 2 split, which does not use the onset, agrees between the h to 5.5e-5 (M_ref) and 3.7e-5 (I_late) (post hoc).
+reading that the grid flags the first trapped cell within one cell is wrong at the records. *Update from #478* ([`settled_mass_first_law_split.md`](settled_mass_first_law_split.md); *numerical evidence*): the onset shift between h is
+not the difference of r_- on the horizon between the h: r_- converges at second order and its difference is thirty times too small to move
+the first column by three columns. Eight of 27 pairs have the horizon translated in x+ between the h (up to 0.074), the same at every F; in the
+rest the first trapped cell sits at a different point of the same curve, a threshold effect of the cell test (r_+, r_- < −1e-2) whose cell
+values are not stored (ONSET, the level model on r_-, fails: 1 of 5 within 20 %).
+The F = 2 split, which does not use the onset, agrees between the h to 5.5e-5 (M_ref) and 3.7e-5 (I_late) (post hoc). The split at a horizon
+label F_ref ≥ 1.01 agrees between the h to 7.4e-5 (M_ref) and 5.2e-5 (I_late) (#478): the onset's quantization is not in it.
 
 ## What the two splits are
 

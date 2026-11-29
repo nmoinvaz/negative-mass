@@ -37,6 +37,7 @@ MUTATIONS = {
     "settled_G": ("settled_g", "delta = 1e-8: 0.235548", "delta = 1e-8: 0.235648"),
     "mf_e1": ("modefree", "EXP [0.01, 0.014]: exponent 2.167", "EXP [0.01, 0.014]: exponent 2.267"),
     "fl_u": ("firstlaw", "0.494836", "0.524836"),
+    "fl_split3": ("flsplit", "flux +0.76", "flux +0.36"),
     "b6h2_res": ("drift_h2", "resolution part (h = 0.00125 minus 0.0025): +0.0000", "resolution part (h = 0.00125 minus 0.0025): +0.0100"),
     "dl_a6": ("deplife", "(7 windows: -0.0112, +0.0041", "(7 windows: -0.0212, +0.0041"),
     "c2_M54": ("rchain2", "1.055615  0.248481  0.235390    0.2237", "1.055615  0.249481  0.235390    0.2237"),
@@ -90,6 +91,7 @@ SRC = {
     "drift6": read(EV, "drift_b6_output.txt"),
     "drift_h2": read(EV, "drift_b6_h2_output.txt"),
     "firstlaw": read(EV, "settled_mass_first_law_output.txt"),
+    "flsplit": read(EV, "settled_mass_first_law_split_output.txt"),
     "check": read(EV, "threshold_check_output.txt"),
     "locus": read(EV, "throat_locus_output.txt"),
     "settled": read(EV, "settled_mass_output.txt"),
@@ -555,7 +557,17 @@ print(f"  per h (n, mean M_start - r_th/2, mean u) over #387 and #400: {flh}; FL
 check(set(flh) == {"0.01", "0.005"} and all(n == 21 and f"{d:.3f}" == "-0.005" and f"{u:.3f}" == "0.495" for n, d, u in flh.values()), f"#401: M_start - r_th/2 and u per h {flh} print as -0.005 and 0.495")
 check(len(fl20) == 2 and f"{max(fl20):.1e}" == "1.3e-04", f"#401: the first law closes to {max(fl20):.2e}")
 printed("the first trapped cell is $r_{\\rm th}/2-0.005a$, a nearly constant fraction $0.495$ of", "#401 M_start")
-printed("to $1.3\\times10^{-4}$; \\#401)", "#401 first law")
+printed("closes to $1.3\\times10^{-4}$; \\#401, \\#478)", "#401 first law")
+vd = {}
+for hh in ("0.01", "0.005"):
+    for fr, fl, v in re.findall(r"^\s+F_ref ([0-9.]+)\s+h = " + re.escape(hh) + r": \d+ members; ln \(M_end/r_th\) slope [^:]*: formation [-+0-9.]+ \[[^]]*\], flux ([-+0-9.]+) \[[^]]*\], closure [-+0-9.]+; verdict (\w+)", SRC["flsplit"], re.M):
+        vd[(hh, float(fr))] = (float(fl), v)
+okv = all(vd.get((hh, f_)) and vd[(hh, f_)][1] == "flux" and vd[(hh, f_)][0] > 0.5 for hh in ("0.01", "0.005") for f_ in (1.01, 1.05, 1.1, 1.2, 1.5, 2.0, 3.0)) \
+    and all(vd.get((hh, 5.0)) and vd[(hh, 5.0)][1] != "flux" for hh in ("0.01", "0.005"))
+print(f"  #478 verdicts of the fall of ln(M/r_th) per label: {vd}")
+check(okv, "#478: flux carries the fall of M/r_th up to F = 3 at both h and not at F = 5")
+printed("or at a horizon label $F=e^{-f}$ up to $3$", "#478 label 3")
+printed("read from $F\\approx5$ on, the mass at formation carries it", "#478 label 5")
 
 print("Sec. 3.3: the D = 6 exponent 0.15 -> 0.2 at a second h (drift_b6_h2_output.txt, #444, #445)")
 res = float(find("drift_h2", r"resolution part \(h = 0\.00125 minus 0\.0025\): ([-+0-9.]+),")[0])

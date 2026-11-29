@@ -468,7 +468,8 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
   - #267's three-parameter relation, committed before the chains, misses by +6.2e-5 … +7.6e-5 (bar 6e-5) at t_dep = 42 … 54;
     M / r_th falls from 0.23564 to 0.23539 and dM/dr_th from 0.2266 to 0.2237.
   - *Update from #401* (`wormhole_evolution/settled_mass_first_law.md`): along t_dep = 30 … 54 the part of the settled mass that falls
-    relative to r_th is the flux after formation; the mass at the first trapped cell is r_th / 2 − 0.0052 (u = 0.4950, flat; h = 0.005, members within 2e-4,
+    relative to r_th is the flux after formation, with formation read at a horizon label F = e^{−f} up to 3 (from F ≈ 5 on, formation
+    carries it; #478); the mass at the first trapped cell is r_th / 2 − 0.0052 (u = 0.4950, flat; h = 0.005, members within 2e-4,
     −0.00535 and 0.4948 at h = 0.01). The first
     law closes to 1.3e-4.
   - *Update from #447* (`wormhole_evolution/settled_mass_refit40.md`): the three-parameter relation refitted on 40 members leaves rms
