@@ -400,8 +400,10 @@ def analyze_cmd():
         for k in READ4:
             v = [gmax(tab[(e_, fk, k)]["res"], NAMES_X) for e_ in seq]
             print(f"    {fk} {k:7s} " + ", ".join(f"{elab(e_)}: {x:.2e}" for e_, x in zip(seq, v)) + f"  -> {'moves' if S.moves(v) else 'does not move'}")
-    if PART == "record":
+    if PART == "record" and MUT is None:          # a mutated run does not run the post hoc block (it reads eps x 10 beyond the stored rows under dep_eps)
         post_hoc(P, B0, Mv, RS, tab, REFS)
+    elif PART == "record":
+        print("\n== post hoc blocks are not run under a mutation")
     else:
         print("\n== post hoc blocks (finer grid below 1e-3, the 24-member refit, the speed the miss needs) read eps < 1e-3 and are skipped in the development partition")
     return finish(t0)
