@@ -660,7 +660,7 @@ times (256/224)³, since the box's memory goes as N³. Scaled the same way from 
 | criterion | σR = 8 | σR = 16 |
 |---|---|---|
 | `conv` moves the leading eigenvalue by less than 10⁻⁸ | pass at P = 200, N = 160: 1.1×10⁻⁹ (P = 160 fails at 5.2×10⁻⁸) | pass at P = 340, N = 320: 7.2×10⁻⁹ (P = 320 fails at 2.4×10⁻⁸) |
-| planted and shift checks pass at the sizes used | pass, 7.3×10⁻¹⁵ and 1.6×10⁻¹¹, at their own fixed sizes, not at P = 200 | pass, 7.3×10⁻¹⁵ and 1.6×10⁻¹¹ (`real_identity` of `planted` 1.0×10⁻¹⁶), at their own fixed sizes, not at P = 340 |
+| planted and shift checks pass at the sizes used | pass at P = 200, 160 panels (#141): 7.1×10⁻¹⁵ and 2.7×10⁻¹⁴ | pass at P = 340, 320 panels (#141): 7.7×10⁻¹⁵ and 3.1×10⁻¹⁴ |
 | A and B agree on ρ(T₁)v_c to 10⁻⁶ | pass, 1.4×10⁻¹¹ (at most 6.5×10⁻¹⁰ relative over the 11 leading eigenvalues) | pass, 1.5×10⁻¹⁰ (at most 5.3×10⁻⁹ relative over the 11 leading eigenvalues) |
 | ρ(T₁)v_c against the box at the largest affordable L, the difference against the box error | pass as the issue words it: 0.29951080 against 0.29912 at L = 3.5, +3.9×10⁻⁴; box error left 1.9×10⁻⁴ to 3.7×10⁻⁴ by model; unaccounted 2×10⁻⁵ to 2.0×10⁻⁴, not decided at dx = 1/32 (Reading notes 8) | fail, not run: the coordinator decided not to run L = 2, N = 256 at dx = 1/64, estimated at 31 GiB (34 GiB from the Mac), over the 24 GiB rule. No box value |
 | windows and real eigenvalues reported, the identity on each | pass: window 0.1045, \|v\| > 9.57 v_c = 14.95; no real eigenvalue in any window of 11 sectors; identity 0 on 135 to 146 eigenfunctions a sector | pass: window 0.1128, \|v\| > 8.87 v_c = 8.74; no real eigenvalue in any window of 11 sectors (194 A and 216 B eigenvalues in them); identity 0 on 122 to 124 eigenfunctions a sector, 74 to 76 of them real |
@@ -699,6 +699,12 @@ Findings, not fixed in the text above:
 - The acceptance cells "planted and shift checks pass at the sizes used" are marked pass above. The coordinator counts
   them as not met: the criterion meant the sector sizes, and the checks ran at p = 60. That makes 7 of the 10 cells,
   not 9.
+  *Update from #141* (raw `I141-dh610`): #141 ran the two checks at both sizes (`--part=planted` and `--part=shift` with
+  `--sigmas=8 --p=8:200 --npan=160` and `--sigmas=16 --p=16:340 --npan=320`; dh610, one thread). `planted` returns ρ = 1.000000000000
+  with worst level error 7.1×10⁻¹⁵ (σR = 8) and 7.7×10⁻¹⁵ (σR = 16); `shift` returns the levels to 2.7×10⁻¹⁴ and 3.1×10⁻¹⁴.
+  `--mutate=half` (planted, error 2.3) fails the check at both sizes; `--mutate=lscale` (shift, error 1.3×10⁻²) at σR = 8 over all
+  three m and at σR = 16 for m = ½ only. Both cells are now met, 9 of 10. The checks run at dK = 12 and 22, not the tanh sectors'
+  28 and 38, and do not test whether P resolves the wall (that is `conv`).
 
 What this section does not show: that the box error accounts for the 3.9×10⁻⁴ at σR = 8, any box value at σR = 16, a
 cause of the rise of the eigenfunction residual with m, that `planted` and `shift` pass at P = 200 or 340 (they run at
@@ -723,7 +729,7 @@ every number is *numerical evidence*. No novelty is claimed.
   a *conjecture*, and the window does not reach large v.
 - At the thin walls σR = 8 and 16 (§7), ρ(T₁)v_c = 0.29951080 and 0.22508330, and no real eigenvalue lies in a window up to
   9.57 v_c and 8.87 v_c, under the same condition on m > 21/2, there assumed. The box comparison is not closed at σR = 8
-  (3.9×10⁻⁴ at L = 3.5) and absent at σR = 16, and the planted and shift checks ran only at their own sizes.
+  (3.9×10⁻⁴ at L = 3.5) and absent at σR = 16. The planted and shift checks pass at the sector sizes (#141).
 - The identity ∫τ₁|ψ|² = ∫τ₁|χ|² = 0 was evaluated on 80 to 112 eigenfunctions per sector and is zero identically, by
   the inversion symmetry of the odd weight. It has no real candidate to test and cannot exclude one for this profile.
 - Nothing here changes #63's theorem or the existence statements. They depend on §5 to §7 of frank_loss.md, which this
@@ -792,8 +798,8 @@ reaches |μ|v_c = 0.083 at σR = 2 and 0.097 at σR = 4. Depends on #75.
 
 ### Task 3, the thin walls σR = 8 and 16
 
-Done in #96 (§7). Not met: agreement with the box within its error at σR = 8, any box value at σR = 16, and the
-planted checks at the sizes used.
+Done in #96 (§7). Not met: agreement with the box within its error at σR = 8 and any box value at σR = 16. The
+planted checks at the sizes used were run in #141 and pass.
 
 
 The same code with the radial basis enlarged until `conv` shows 10⁻⁸ (a shell of width 1/σ = 0.06 at σR = 16). Why: the
