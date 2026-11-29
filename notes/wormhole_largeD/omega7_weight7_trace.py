@@ -417,6 +417,15 @@ check("N3", zero(cA) and zero(cC),
 # numerics of the two combinations
 bn = (abs(numeval(sp.expand((lt**4 - 6 * lt**2 * th**2 + th**4) * G))), abs(numeval(sp.expand(P13 * G))))
 check("N4", max(bn) < mp.mpf(10) ** -100, f"<(lt^4 - 6 lt^2 th^2 + th^4) G> and <P13 G> against masters_145.json: {mp.nstr(bn[0], 3)}, {mp.nstr(bn[1], 3)}")
+worst, bad = mp.mpf(0), []
+for key, F in IBP_E.items():
+    rhs = sp.expand(F.subs({g: VAL_HALF[g] for g in F.free_symbols if g in VAL_HALF}))
+    res = abs(numeval(dF(F)) - sp.lambdify(CS, rhs, "mpmath")(*[MPC[c] for c in CS]))
+    worst = max(worst, res)
+    if res > mp.mpf(10) ** -100:
+        bad.append(key)
+check("N6", not bad, f"the six typed rows of the extended ring against masters_145.json: largest residual {mp.nstr(worst, 3)}"
+      f"{'; fail: ' + str(bad) if bad else ''}")
 # rank: the old ring with B and C leaves exactly the two masters of the extended ring free
 rows_BC = sp.Matrix([[sp.diff(rel, s) for s in (f0, f1, f2, f3)] for rel in (REL_A, REL_B)])
 check("N5", rows_BC.rank() == 2 and [str(s) for s in free_ext] == ["lt^4*D3", "lt^4*th*C"],
@@ -468,7 +477,23 @@ rq = {n: abs(sp.N(evalrel(rel), 40)) for n, rel in (("A", REL_A), ("B", REL_B), 
 check("R7", max(rq.values()) < 1e-28, "direct quadrature of the definitions of the four masters (36 digits, no solver, "
       f"no JSON): residuals of A, B, C {', '.join(f'{k} {float(v):.2e}' for k, v in rq.items())}; {time.time() - t1:.0f} s")
 
+# ------------------------------------------------------------------ trace: the typed objects, as the note quotes them
+print("TRACE derivatives:", {str(g): str(d) for g, d in DERt.items()})
+print(f"TRACE G = {G}; G' = {dF(G)}; G(pi/2) = {G_half}; G(0) = {G_zero}")
+for nm, ex in BETA_T.items():
+    print(f"TRACE Beta <{nm}> = {ex}")
+for tag, (L, r) in typed_rows.items():
+    print(f"TRACE row {tag}: lambda = {LAM[tag]}; <{L}> = {r}")
+for key, F in IBP_E.items():
+    print(f"TRACE row IBP {key}: <{dF(F)}> = {sp.expand(F.subs({g: VAL_HALF[g] for g in F.free_symbols if g in VAL_HALF}))}")
+print(f"TRACE <lt^4 G> = {E_lt4}")
+print(f"TRACE <lt^2 th^2 G> = {E_lt2th2}")
+print(f"TRACE N1 = <(lt^4 - 6 lt^2 th^2 + th^4) G> = {n1}")
+print(f"TRACE N2 = <P13 G> = {n2}")
+for nm, rel, var in (("A", REL_A, f0), ("B", REL_B, f1), ("C", REL_C, f0)):
+    print(f"TRACE {nm}: {var} = {sp.solve(rel, var)[0]}")
+
 # ------------------------------------------------------------------ summary
-fails = [c for c, ok in RESULTS if not ok]
+fails =[c for c, ok in RESULTS if not ok]
 print(f"SUMMARY mutate={MUT} checks={len(RESULTS)} pass={len(RESULTS) - len(fails)} fail={len(fails)} failed={','.join(fails) or '-'}")
 sys.exit(1 if fails else 0)
