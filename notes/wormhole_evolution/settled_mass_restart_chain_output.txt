@@ -1,0 +1,405 @@
+
+== Planted cases
+    PLC corner (1.5, 2.0) h = 0.02: status limit, columns 432, F to 1.557e+06, max |M - 0.3| 1.081e-04, max |x- - x_h| 2.702e-04, max |ln F - kp (x+ - xs)| 2.002e-03
+    PLC corner (1.5, 2.0) h = 0.01: status limit, columns 863, F to 1.543e+06, max |M - 0.3| 2.658e-05, max |x- - x_h| 6.868e-05, max |ln F - kp (x+ - xs)| 4.922e-04
+    PLC corner (1.5, 2.0) h = 0.005: status limit, columns 1727, F to 1.567e+06, max |M - 0.3| 6.039e-06, max |x- - x_h| 1.759e-05, max |ln F - kp (x+ - xs)| 1.174e-04
+    PLC corner (1.5, 2.0) h = 0.0025: status limit, columns 3454, F to 1.571e+06, max |M - 0.3| 1.531e-06, max |x- - x_h| 4.381e-06, max |ln F - kp (x+ - xs)| 2.906e-05
+    PLC corner (2.5, 3.5) h = 0.02: status limit, columns 382, F to 1.557e+06, max |M - 0.3| 9.529e-05, max |x- - x_h| 3.586e-04, max |ln F - kp (x+ - xs)| 1.626e-03
+    PLC corner (2.5, 3.5) h = 0.01: status limit, columns 763, F to 1.544e+06, max |M - 0.3| 2.490e-05, max |x- - x_h| 9.079e-05, max |ln F - kp (x+ - xs)| 4.075e-04
+    PLC corner (2.5, 3.5) h = 0.005: status limit, columns 1527, F to 1.567e+06, max |M - 0.3| 5.863e-06, max |x- - x_h| 2.311e-05, max |ln F - kp (x+ - xs)| 9.645e-05
+    PLC corner (2.5, 3.5) h = 0.0025: status limit, columns 3054, F to 1.571e+06, max |M - 0.3| 1.497e-06, max |x- - x_h| 5.763e-06, max |ln F - kp (x+ - xs)| 2.448e-05
+[pass] PLC1: exact Schwarzschild (M = 0.3) restricted to the rays through an interior corner, through the corner chain: M recovered, second order, limit reached  (corner (1.5, 2.0): max |M - 0.3| at h = 0.005: 6.04e-06 (bar 0.0001); orders [2.024, 2.138, 1.98] in (1.75, 2.25); status ['limit']; F to [1556575, 1543415, 1567328, 1571390]; corner (2.5, 3.5): max |M - 0.3| at h = 0.005: 5.86e-06 (bar 0.0001); orders [1.936, 2.086, 1.969] in (1.75, 2.25); status ['limit']; F to [1557159, 1543545, 1567361, 1571397])
+[pass] PLC2: the same: the horizon's x- to 5e-05 and ln F(x+) to 0.0003 of the exact values (the corner's offsets)  (corner (1.5, 2.0): |dx-| 1.76e-05, |d ln F| 1.17e-04 at h = 0.005; corner (2.5, 3.5): |dx-| 2.31e-05, |d ln F| 9.64e-05 at h = 0.005)
+    PLD target 26: delta' 6.4636e-15, t_dep 25.999999, r_th 1.0161197 (1.0161197), gamma_1 0.047550 (0.047550)
+    PLD target 30: delta' 6.4971e-17, t_dep 29.999998, r_th 1.0184105 (1.0184105), gamma_1 0.047310 (0.047310)
+    PLD target 34: delta' 6.5308e-19, t_dep 33.999999, r_th 1.0202209 (1.0202209), gamma_1 0.047070 (0.047070)
+    PLD target 38: delta' 6.5646e-21, t_dep 37.999999, r_th 1.0217888 (1.0217888), gamma_1 0.046830 (0.046830)
+[pass] PLD: planted pair of known amplitude: delta' from a pair of half-width 1e-18 puts the departure at the target, and the reader returns the planted r_th and gamma_1  (max error t_dep 1.8e-06 (bar 2e-05), r_th 9.1e-10 (bar 5e-05), gamma_1 1.1e-10 (bar 1e-05))
+[pass] PLP: planted members on the line M(1e-12) + 0.277 (r_th - r_ref): residuals zero to 1e-12  (max |residual| 0.0e+00)
+[pass] PLN: a planted member 1.5e-4 off the line is outside the bar (the test can fail)  (residuals ['0.0e+00', '0.0e+00', '0.0e+00', '1.5e-04'])
+
+== Restart members: departure, the member at departure, the settled mass, against M(1e-12) + 0.277 (r_th - r_th(1e-12))
+  h       arm      t_dep(target)  delta'      t_dep    r_th       gamma_1   speed     plateau M  M_pred     M - M_pred   issue-literal   status
+  0.005   grid         22        6.696e-13  21.9894  1.009120  0.047671  1.176e-03  0.237748  0.237755  -6.69e-06   -1.84e-05   limit
+  0.005   grid         24        6.732e-14  24.0000  1.011539  0.047561  1.276e-03  0.238369  0.238424  -5.57e-05   -6.74e-05   limit
+  0.005   grid         26        6.886e-15  25.9999  1.014113  0.047419  1.349e-03  0.239005  0.239137  -1.33e-04   -1.45e-04   limit
+  0.005   grid         28        7.083e-16  27.9999  1.016811  0.047277  1.404e-03  0.239654  0.239885  -2.31e-04   -2.42e-04   limit
+  0.005   grid         30        7.330e-17  29.9999  1.019603  0.047134  1.445e-03  0.240316  0.240658  -3.43e-04   -3.54e-04   limit
+  0.005   grid         32        7.631e-18  31.9999  1.022465  0.046993  1.477e-03  0.240983  0.241451  -4.68e-04   -4.80e-04   limit
+  0.005   grid         34        7.993e-19  34.0000  1.025382  0.046851  1.501e-03  0.241656  0.242259  -6.03e-04   -6.14e-04   limit
+  0.005   grid         36        8.427e-20  35.9992  1.028339  0.046709  1.520e-03  0.242337  0.243078  -7.41e-04   -7.53e-04   limit
+  0.005   grid         38        8.947e-21  38.0044  1.031331  0.046568  1.530e-03  0.243018  0.243907  -8.89e-04   -9.01e-04   limit
+  0.005   resolve      22        6.616e-13  21.9999  1.009132  0.047671  1.177e-03  0.237752  0.237758  -5.88e-06   -1.76e-05   limit
+  0.005   resolve      24        6.732e-14  23.9999  1.011538  0.047561  1.276e-03  0.238370  0.238424  -5.43e-05   -6.60e-05   limit
+  0.005   resolve      26        6.886e-15  25.9999  1.014112  0.047419  1.349e-03  0.239006  0.239137  -1.32e-04   -1.43e-04   limit
+  0.005   resolve      28        7.084e-16  27.9999  1.016810  0.047277  1.404e-03  0.239655  0.239885  -2.30e-04   -2.42e-04   limit
+  0.005   resolve      30        7.331e-17  29.9998  1.019601  0.047135  1.445e-03  0.240314  0.240658  -3.44e-04   -3.55e-04   limit
+  0.005   resolve      32        7.631e-18  31.9999  1.022464  0.046993  1.477e-03  0.240982  0.241451  -4.68e-04   -4.80e-04   limit
+  0.005   resolve      34        8.105e-19  33.9894  1.025362  0.046852  1.497e-03  0.241652  0.242254  -6.02e-04   -6.13e-04   limit
+  0.005   resolve      36        8.568e-20  35.9884  1.028310  0.046711  1.506e-03  0.242328  0.243070  -7.42e-04   -7.54e-04   limit
+  0.005   resolve      38        8.777e-21  38.5067  1.031350  0.046560  6.659e-04  0.243026  0.243912  -8.86e-04   -8.98e-04   limit
+  0.01    grid         22        6.698e-13  21.9905  1.009118  0.047669  1.176e-03  0.237754  0.237768  -1.35e-05   -5.58e-05   limit
+  0.01    grid         24        6.745e-14  23.9996  1.011535  0.047560  1.276e-03  0.238380  0.238437  -5.70e-05   -9.93e-05   limit
+  0.01    grid         26        6.976e-15  25.9898  1.014095  0.047418  1.349e-03  0.239009  0.239147  -1.37e-04   -1.80e-04   limit
+  0.01    grid         28        7.203e-16  27.9865  1.016788  0.047277  1.404e-03  0.239658  0.239892  -2.34e-04   -2.77e-04   limit
+  0.01    grid         30        7.477e-17  29.9836  1.019575  0.047135  1.445e-03  0.240316  0.240664  -3.48e-04   -3.90e-04   limit
+  0.01    grid         32        7.809e-18  31.9806  1.022432  0.046992  1.476e-03  0.240986  0.241456  -4.70e-04   -5.12e-04   limit
+  0.01    grid         34        8.003e-19  34.0000  1.025376  0.046850  1.500e-03  0.241669  0.242271  -6.02e-04   -6.44e-04   limit
+  0.01    grid         36        8.435e-20  36.0005  1.028333  0.046708  1.518e-03  0.242344  0.243090  -7.47e-04   -7.89e-04   limit
+  0.01    grid         38        8.989e-21  37.9913  1.031298  0.046568  1.523e-03  0.243019  0.243912  -8.93e-04   -9.35e-04   limit
+  0.01    resolve      22        6.626e-13  21.9999  1.009128  0.047668  1.176e-03  0.237762  0.237771  -9.12e-06   -5.14e-05   limit
+  0.01    resolve      24        6.743e-14  23.9999  1.011532  0.047560  1.275e-03  0.238374  0.238437  -6.25e-05   -1.05e-04   limit
+  0.01    resolve      26        6.897e-15  25.9999  1.014104  0.047418  1.349e-03  0.239010  0.239149  -1.39e-04   -1.81e-04   limit
+  0.01    resolve      28        7.095e-16  27.9998  1.016801  0.047276  1.404e-03  0.239660  0.239896  -2.36e-04   -2.78e-04   limit
+  0.01    resolve      30        7.342e-17  29.9998  1.019592  0.047134  1.445e-03  0.240326  0.240669  -3.43e-04   -3.86e-04   limit
+  0.01    resolve      32        7.641e-18  31.9999  1.022454  0.046991  1.476e-03  0.240993  0.241462  -4.69e-04   -5.12e-04   limit
+  0.01    resolve      34        7.997e-19  34.0014  1.025370  0.046850  1.498e-03  0.241661  0.242270  -6.08e-04   -6.50e-04   limit
+  0.01    resolve      36        8.443e-20  35.9985  1.028334  0.046708  1.531e-03  0.242344  0.243091  -7.46e-04   -7.89e-04   limit
+  0.01    resolve      38        9.206e-21  38.0057  1.031656  0.046555  1.929e-03  0.243143  0.244011  -8.68e-04   -9.10e-04   limit
+    reference #267 e12 at h = 0.005: t_dep 21.613, r_th 1.008642, gamma_1 0.047732, speed 1.096e-03, M 0.237622
+    reference #267 e12 at h = 0.01: t_dep 21.664, r_th 1.008753, gamma_1 0.047724, speed 1.164e-03, M 0.237667
+[pass] REPC[0.005]: h = 0.005: the base member a's own rays as restart data, through the corner chain, equal #267's e11 chain series (every array but the node counts, 1e-12; first trapped cell + corner = #267's)  (columns 2112 / 2112, max |d| 3.55e-15, |dM| 0.00e+00, event [505, 598] + corner [2693, 2398] against [2903, 3291])
+[pass] REPD[0.005]: h = 0.005: the grid arm's data(A = -delta) through the corner chain: M_AH(x+) equals #267's e11 chain to 5e-05  (columns 2112 / 2112, max |dM| 6.58e-09, max |d| 6.50e-02)
+[pass] REPC[0.01]: h = 0.01: the base member a's own rays as restart data, through the corner chain, equal #267's e11 chain series (every array but the node counts, 1e-12; first trapped cell + corner = #267's)  (columns 1057 / 1057, max |d| 3.55e-15, |dM| 0.00e+00, event [252, 298] + corner [1347, 1199] against [1451, 1645])
+[pass] REPD[0.01]: h = 0.01: the grid arm's data(A = -delta) through the corner chain: M_AH(x+) equals #267's e11 chain to 5e-05  (columns 1057 / 1057, max |dM| 6.75e-08, max |d| 6.69e-01)
+[pass] FATE[0.005,grid,22]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 24.25 / 28.76)
+[pass] DEPT[0.005,grid,22]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 2 reads)  (t_dep 21.9894, target 22.0000, delta' 6.696e-13, mode rate 1.147)
+[pass] TRAJ[0.005,grid,22]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0091202 against 1.0091213: -1.02e-06)
+[pass] CHL[0.005,grid,22]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1563152, edge 398/960)
+[pass] CHF[0.005,grid,22]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.74e-05)
+[pass] CHS[0.005,grid,22]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.9e-06, flux 2.0e-07)
+[pass] FATE[0.005,grid,24]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 26.28 / 30.65)
+[pass] DEPT[0.005,grid,24]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 3 reads)  (t_dep 24.0000, target 24.0000, delta' 6.732e-14, mode rate 1.145)
+[pass] TRAJ[0.005,grid,24]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0115389 against 1.0115401: -1.20e-06)
+[pass] CHL[0.005,grid,24]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1566014, edge 398/960)
+[pass] CHF[0.005,grid,24]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.17e-05)
+[pass] CHS[0.005,grid,24]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +2.0e-06, flux 2.0e-07)
+[pass] FATE[0.005,grid,26]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 28.27 / 32.97)
+[pass] DEPT[0.005,grid,26]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 3 reads)  (t_dep 25.9999, target 26.0000, delta' 6.886e-15, mode rate 1.143)
+[pass] TRAJ[0.005,grid,26]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0141127 against 1.0141139: -1.21e-06)
+[pass] CHL[0.005,grid,26]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1561453, edge 399/960)
+[pass] CHF[0.005,grid,26]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.39e-05)
+[pass] CHS[0.005,grid,26]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.8e-06, flux 2.0e-07)
+[pass] FATE[0.005,grid,28]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 30.30 / 35.26)
+[pass] DEPT[0.005,grid,28]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 3 reads)  (t_dep 27.9999, target 28.0000, delta' 7.083e-16, mode rate 1.140)
+[pass] TRAJ[0.005,grid,28]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0168110 against 1.0168122: -1.21e-06)
+[pass] CHL[0.005,grid,28]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1566100, edge 398/960)
+[pass] CHF[0.005,grid,28]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.71e-05)
+[pass] CHS[0.005,grid,28]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.5e-06, flux 2.0e-07)
+[pass] FATE[0.005,grid,30]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 32.30 / 37.55)
+[pass] DEPT[0.005,grid,30]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 3 reads)  (t_dep 29.9999, target 30.0000, delta' 7.330e-17, mode rate 1.137)
+[pass] TRAJ[0.005,grid,30]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0196029 against 1.0196041: -1.22e-06)
+[pass] CHL[0.005,grid,30]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1568776, edge 397/960)
+[pass] CHF[0.005,grid,30]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.83e-05)
+[pass] CHS[0.005,grid,30]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.3e-07, flux 2.0e-07)
+[pass] FATE[0.005,grid,32]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 34.28 / 39.82)
+[pass] DEPT[0.005,grid,32]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 3 reads)  (t_dep 31.9999, target 32.0000, delta' 7.631e-18, mode rate 1.134)
+[pass] TRAJ[0.005,grid,32]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0224655 against 1.0224667: -1.20e-06)
+[pass] CHL[0.005,grid,32]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1570001, edge 398/960)
+[pass] CHF[0.005,grid,32]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.06e-05)
+[pass] CHS[0.005,grid,32]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.7e-06, flux 2.0e-07)
+[pass] FATE[0.005,grid,34]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 36.32 / 42.09)
+[pass] DEPT[0.005,grid,34]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 3 reads)  (t_dep 34.0000, target 34.0000, delta' 7.993e-19, mode rate 1.131)
+[pass] TRAJ[0.005,grid,34]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0253818 against 1.0253829: -1.04e-06)
+[pass] CHL[0.005,grid,34]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1569885, edge 398/960)
+[pass] CHF[0.005,grid,34]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.10e-05)
+[pass] CHS[0.005,grid,34]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +2.0e-06, flux 2.0e-07)
+[pass] FATE[0.005,grid,36]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 38.33 / 44.35)
+[pass] DEPT[0.005,grid,36]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 3 reads)  (t_dep 35.9992, target 36.0000, delta' 8.427e-20, mode rate 1.128)
+[pass] TRAJ[0.005,grid,36]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0283390 against 1.0283384: +5.21e-07)
+[pass] CHL[0.005,grid,36]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1567992, edge 397/960)
+[pass] CHF[0.005,grid,36]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.78e-05)
+[pass] CHS[0.005,grid,36]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change -3.3e-07, flux 2.0e-07)
+[pass] FATE[0.005,grid,38]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 40.33 / 46.61)
+[pass] DEPT[0.005,grid,38]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 3 reads)  (t_dep 38.0044, target 38.0000, delta' 8.947e-21, mode rate 1.125)
+[pass] TRAJ[0.005,grid,38]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0313308 against 1.0313354: -4.64e-06)
+[pass] CHL[0.005,grid,38]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1561930, edge 397/960)
+[pass] CHF[0.005,grid,38]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.85e-05)
+[pass] CHS[0.005,grid,38]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.7e-06, flux 2.0e-07)
+[pass] FATE[0.005,grid,link]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 23.88 / 28.39)
+[pass] DEPT[0.005,grid,link]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 2 reads)  (t_dep 21.5972, target 21.6130, delta' 1.049e-12, mode rate 1.147)
+[pass] TRAJ[0.005,grid,link]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0086738 against 1.0086740: -1.61e-07)
+[pass] CHL[0.005,grid,link]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1569648, edge 398/960)
+[pass] CHF[0.005,grid,link]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (3.06e-05)
+[pass] CHS[0.005,grid,link]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +2.1e-06, flux 2.0e-07)
+[pass] FATE[0.005,resolve,22]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 24.25 / 28.77)
+[pass] DEPT[0.005,resolve,22]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 5 reads)  (t_dep 21.9999, target 22.0000, delta' 6.616e-13, mode rate 1.147)
+[pass] TRAJ[0.005,resolve,22]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0091320 against 1.0091332: -1.16e-06)
+[pass] CHL[0.005,resolve,22]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1567102, edge 399/960)
+[pass] CHF[0.005,resolve,22]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.95e-05)
+[pass] CHS[0.005,resolve,22]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +7.0e-07, flux 2.0e-07)
+[pass] FATE[0.005,resolve,24]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 26.28 / 30.65)
+[pass] DEPT[0.005,resolve,24]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 5 reads)  (t_dep 23.9999, target 24.0000, delta' 6.732e-14, mode rate 1.145)
+[pass] TRAJ[0.005,resolve,24]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0115381 against 1.0115393: -1.20e-06)
+[pass] CHL[0.005,resolve,24]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1566042, edge 398/960)
+[pass] CHF[0.005,resolve,24]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.80e-05)
+[pass] CHS[0.005,resolve,24]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change -2.5e-07, flux 2.0e-07)
+[pass] FATE[0.005,resolve,26]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 28.27 / 32.97)
+[pass] DEPT[0.005,resolve,26]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 5 reads)  (t_dep 25.9999, target 26.0000, delta' 6.886e-15, mode rate 1.143)
+[pass] TRAJ[0.005,resolve,26]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0141116 against 1.0141128: -1.21e-06)
+[pass] CHL[0.005,resolve,26]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1561491, edge 399/960)
+[pass] CHF[0.005,resolve,26]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.02e-05)
+[pass] CHS[0.005,resolve,26]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +9.0e-07, flux 2.0e-07)
+[pass] FATE[0.005,resolve,28]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 30.30 / 35.26)
+[pass] DEPT[0.005,resolve,28]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 5 reads)  (t_dep 27.9999, target 28.0000, delta' 7.084e-16, mode rate 1.140)
+[pass] TRAJ[0.005,resolve,28]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0168097 against 1.0168109: -1.21e-06)
+[pass] CHL[0.005,resolve,28]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1566180, edge 398/960)
+[pass] CHF[0.005,resolve,28]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.75e-05)
+[pass] CHS[0.005,resolve,28]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.7e-06, flux 2.0e-07)
+[pass] FATE[0.005,resolve,30]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 32.30 / 37.55)
+[pass] DEPT[0.005,resolve,30]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 5 reads)  (t_dep 29.9998, target 30.0000, delta' 7.331e-17, mode rate 1.137)
+[pass] TRAJ[0.005,resolve,30]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0196014 against 1.0196026: -1.20e-06)
+[pass] CHL[0.005,resolve,30]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1568864, edge 397/960)
+[pass] CHF[0.005,resolve,30]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.46e-05)
+[pass] CHS[0.005,resolve,30]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +2.7e-06, flux 2.0e-07)
+[pass] FATE[0.005,resolve,32]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 34.28 / 39.82)
+[pass] DEPT[0.005,resolve,32]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 5 reads)  (t_dep 31.9999, target 32.0000, delta' 7.631e-18, mode rate 1.134)
+[pass] TRAJ[0.005,resolve,32]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0224640 against 1.0224650: -9.63e-07)
+[pass] CHL[0.005,resolve,32]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1569855, edge 398/960)
+[pass] CHF[0.005,resolve,32]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.59e-05)
+[pass] CHS[0.005,resolve,32]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +2.2e-06, flux 2.0e-07)
+[pass] FATE[0.005,resolve,34]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 36.29 / 42.08)
+[pass] DEPT[0.005,resolve,34]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 4 reads)  (t_dep 33.9894, target 34.0000, delta' 8.105e-19, mode rate 1.131)
+[pass] TRAJ[0.005,resolve,34]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0253621 against 1.0253642: -2.13e-06)
+[pass] CHL[0.005,resolve,34]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1570056, edge 398/960)
+[pass] CHF[0.005,resolve,34]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.88e-05)
+[pass] CHS[0.005,resolve,34]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.8e-06, flux 2.0e-07)
+[pass] FATE[0.005,resolve,36]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 38.29 / 44.35)
+[pass] DEPT[0.005,resolve,36]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 6 reads)  (t_dep 35.9884, target 36.0000, delta' 8.568e-20, mode rate 1.128)
+[pass] TRAJ[0.005,resolve,36]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0283097 against 1.0283068: +2.95e-06)
+[pass] CHL[0.005,resolve,36]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1571079, edge 396/960)
+[pass] CHF[0.005,resolve,36]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.84e-05)
+[pass] CHS[0.005,resolve,36]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.7e-06, flux 2.0e-07)
+[pass] FATE[0.005,resolve,38]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 40.37 / 48.42)
+[FAIL] DEPT[0.005,resolve,38]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 6 reads)  (t_dep 38.5067, target 38.0000, delta' 8.777e-21, mode rate 1.124)
+[FAIL] TRAJ[0.005,resolve,38]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0313505 against 1.0318514: -5.01e-04)
+[pass] CHL[0.005,resolve,38]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1571839, edge 396/960)
+[pass] CHF[0.005,resolve,38]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.55e-05)
+[pass] CHS[0.005,resolve,38]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +2.4e-06, flux 2.1e-07)
+[pass] FATE[0.005,resolve,link]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 23.88 / 28.40)
+[pass] DEPT[0.005,resolve,link]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 5 reads)  (t_dep 21.6130, target 21.6130, delta' 1.030e-12, mode rate 1.147)
+[pass] TRAJ[0.005,resolve,link]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0086916 against 1.0086917: -4.88e-08)
+[pass] CHL[0.005,resolve,link]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1563970, edge 400/960)
+[pass] CHF[0.005,resolve,link]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.85e-05)
+[pass] CHS[0.005,resolve,link]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +2.2e-06, flux 2.0e-07)
+[pass] FATE[0.01,grid,22]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 24.28 / 28.76)
+[pass] DEPT[0.01,grid,22]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 2 reads)  (t_dep 21.9905, target 22.0000, delta' 6.698e-13, mode rate 1.147)
+[pass] TRAJ[0.01,grid,22]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0091185 against 1.0091195: -1.07e-06)
+[pass] CHL[0.01,grid,22]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1567502, edge 200/480)
+[pass] CHF[0.01,grid,22]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.25e-04)
+[pass] CHS[0.01,grid,22]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +6.6e-06, flux 2.0e-07)
+[pass] FATE[0.01,grid,24]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 26.33 / 30.65)
+[pass] DEPT[0.01,grid,24]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 1 reads)  (t_dep 23.9996, target 24.0000, delta' 6.745e-14, mode rate 1.145)
+[pass] TRAJ[0.01,grid,24]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0115348 against 1.0115360: -1.20e-06)
+[pass] CHL[0.01,grid,24]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1549463, edge 199/480)
+[pass] CHF[0.01,grid,24]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (6.47e-05)
+[pass] CHS[0.01,grid,24]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change -4.1e-07, flux 2.0e-07)
+[pass] FATE[0.01,grid,26]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 28.28 / 32.94)
+[pass] DEPT[0.01,grid,26]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 2 reads)  (t_dep 25.9898, target 26.0000, delta' 6.976e-15, mode rate 1.143)
+[pass] TRAJ[0.01,grid,26]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0140954 against 1.0140966: -1.16e-06)
+[pass] CHL[0.01,grid,26]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1563024, edge 199/480)
+[pass] CHF[0.01,grid,26]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (7.55e-05)
+[pass] CHS[0.01,grid,26]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.5e-06, flux 2.0e-07)
+[pass] FATE[0.01,grid,28]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 30.29 / 35.25)
+[pass] DEPT[0.01,grid,28]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 2 reads)  (t_dep 27.9865, target 28.0000, delta' 7.203e-16, mode rate 1.140)
+[pass] TRAJ[0.01,grid,28]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0167882 against 1.0167893: -1.14e-06)
+[pass] CHL[0.01,grid,28]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1561951, edge 200/480)
+[pass] CHF[0.01,grid,28]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.22e-04)
+[pass] CHS[0.01,grid,28]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +2.6e-06, flux 2.0e-07)
+[pass] FATE[0.01,grid,30]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 32.31 / 37.53)
+[pass] DEPT[0.01,grid,30]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 2 reads)  (t_dep 29.9836, target 30.0000, delta' 7.477e-17, mode rate 1.137)
+[pass] TRAJ[0.01,grid,30]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0195749 against 1.0195760: -1.14e-06)
+[pass] CHL[0.01,grid,30]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1558243, edge 198/480)
+[pass] CHF[0.01,grid,30]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.23e-04)
+[pass] CHS[0.01,grid,30]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +6.7e-06, flux 2.0e-07)
+[pass] FATE[0.01,grid,32]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 34.32 / 39.80)
+[pass] DEPT[0.01,grid,32]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 2 reads)  (t_dep 31.9806, target 32.0000, delta' 7.809e-18, mode rate 1.134)
+[pass] TRAJ[0.01,grid,32]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0224321 against 1.0224334: -1.21e-06)
+[pass] CHL[0.01,grid,32]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1553490, edge 199/480)
+[pass] CHF[0.01,grid,32]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.13e-04)
+[pass] CHS[0.01,grid,32]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change -5.4e-07, flux 2.0e-07)
+[pass] FATE[0.01,grid,34]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 36.32 / 42.09)
+[pass] DEPT[0.01,grid,34]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 3 reads)  (t_dep 34.0000, target 34.0000, delta' 8.003e-19, mode rate 1.131)
+[pass] TRAJ[0.01,grid,34]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0253758 against 1.0253770: -1.26e-06)
+[pass] CHL[0.01,grid,34]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1553074, edge 199/480)
+[pass] CHF[0.01,grid,34]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.22e-04)
+[pass] CHS[0.01,grid,34]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change -3.4e-06, flux 2.0e-07)
+[pass] FATE[0.01,grid,36]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 38.34 / 44.34)
+[pass] DEPT[0.01,grid,36]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 3 reads)  (t_dep 36.0005, target 36.0000, delta' 8.435e-20, mode rate 1.128)
+[pass] TRAJ[0.01,grid,36]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0283327 against 1.0283337: -1.01e-06)
+[pass] CHL[0.01,grid,36]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1563307, edge 200/480)
+[pass] CHF[0.01,grid,36]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (7.09e-05)
+[pass] CHS[0.01,grid,36]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.3e-06, flux 2.0e-07)
+[pass] FATE[0.01,grid,38]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 40.34 / 46.61)
+[pass] DEPT[0.01,grid,38]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 3 reads)  (t_dep 37.9913, target 38.0000, delta' 8.989e-21, mode rate 1.125)
+[pass] TRAJ[0.01,grid,38]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0312983 against 1.0313050: -6.70e-06)
+[pass] CHL[0.01,grid,38]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1555434, edge 200/480)
+[pass] CHF[0.01,grid,38]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.13e-04)
+[pass] CHS[0.01,grid,38]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +4.8e-06, flux 2.0e-07)
+[pass] FATE[0.01,grid,link]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 23.96 / 28.45)
+[pass] DEPT[0.01,grid,link]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 2 reads)  (t_dep 21.6547, target 21.6637, delta' 9.835e-13, mode rate 1.147)
+[pass] TRAJ[0.01,grid,link]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0087363 against 1.0087361: +1.66e-07)
+[pass] CHL[0.01,grid,link]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1551868, edge 200/480)
+[pass] CHF[0.01,grid,link]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (8.70e-05)
+[pass] CHS[0.01,grid,link]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +4.3e-06, flux 2.0e-07)
+[pass] FATE[0.01,resolve,22]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 24.28 / 28.77)
+[pass] DEPT[0.01,resolve,22]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 4 reads)  (t_dep 21.9999, target 22.0000, delta' 6.626e-13, mode rate 1.147)
+[pass] TRAJ[0.01,resolve,22]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0091281 against 1.0091293: -1.16e-06)
+[pass] CHL[0.01,resolve,22]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1549615, edge 199/480)
+[pass] CHF[0.01,resolve,22]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.27e-04)
+[pass] CHS[0.01,resolve,22]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +5.3e-08, flux 1.9e-07)
+[pass] FATE[0.01,resolve,24]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 26.33 / 30.65)
+[pass] DEPT[0.01,resolve,24]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 4 reads)  (t_dep 23.9999, target 24.0000, delta' 6.743e-14, mode rate 1.145)
+[pass] TRAJ[0.01,resolve,24]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0115323 against 1.0115335: -1.20e-06)
+[pass] CHL[0.01,resolve,24]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1572474, edge 199/480)
+[pass] CHF[0.01,resolve,24]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.19e-04)
+[pass] CHS[0.01,resolve,24]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +2.6e-06, flux 2.0e-07)
+[pass] FATE[0.01,resolve,26]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 28.28 / 32.96)
+[pass] DEPT[0.01,resolve,26]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 4 reads)  (t_dep 25.9999, target 26.0000, delta' 6.897e-15, mode rate 1.143)
+[pass] TRAJ[0.01,resolve,26]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0141043 against 1.0141055: -1.21e-06)
+[pass] CHL[0.01,resolve,26]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1567958, edge 200/480)
+[pass] CHF[0.01,resolve,26]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.20e-04)
+[pass] CHS[0.01,resolve,26]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +2.4e-06, flux 2.0e-07)
+[pass] FATE[0.01,resolve,28]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 30.29 / 35.26)
+[pass] DEPT[0.01,resolve,28]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 4 reads)  (t_dep 27.9998, target 28.0000, delta' 7.095e-16, mode rate 1.140)
+[pass] TRAJ[0.01,resolve,28]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0168012 against 1.0168024: -1.20e-06)
+[pass] CHL[0.01,resolve,28]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1560788, edge 200/480)
+[pass] CHF[0.01,resolve,28]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.25e-04)
+[pass] CHS[0.01,resolve,28]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +3.3e-06, flux 2.0e-07)
+[pass] FATE[0.01,resolve,30]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 32.31 / 37.54)
+[pass] DEPT[0.01,resolve,30]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 4 reads)  (t_dep 29.9998, target 30.0000, delta' 7.342e-17, mode rate 1.137)
+[pass] TRAJ[0.01,resolve,30]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0195919 against 1.0195931: -1.19e-06)
+[pass] CHL[0.01,resolve,30]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1551700, edge 198/480)
+[pass] CHF[0.01,resolve,30]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.13e-04)
+[pass] CHS[0.01,resolve,30]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change -2.8e-06, flux 2.0e-07)
+[pass] FATE[0.01,resolve,32]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 34.32 / 39.82)
+[pass] DEPT[0.01,resolve,32]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 4 reads)  (t_dep 31.9999, target 32.0000, delta' 7.641e-18, mode rate 1.134)
+[pass] TRAJ[0.01,resolve,32]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0224536 against 1.0224550: -1.43e-06)
+[pass] CHL[0.01,resolve,32]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1564683, edge 199/480)
+[pass] CHF[0.01,resolve,32]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.02e-04)
+[pass] CHS[0.01,resolve,32]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change -1.8e-06, flux 2.0e-07)
+[pass] FATE[0.01,resolve,34]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 36.32 / 42.09)
+[pass] DEPT[0.01,resolve,34]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 4 reads)  (t_dep 34.0014, target 34.0000, delta' 7.997e-19, mode rate 1.131)
+[pass] TRAJ[0.01,resolve,34]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0253698 against 1.0253737: -3.97e-06)
+[pass] CHL[0.01,resolve,34]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1552802, edge 199/480)
+[pass] CHF[0.01,resolve,34]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.19e-04)
+[pass] CHS[0.01,resolve,34]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +3.0e-06, flux 2.0e-07)
+[pass] FATE[0.01,resolve,36]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 38.34 / 44.34)
+[pass] DEPT[0.01,resolve,36]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 6 reads)  (t_dep 35.9985, target 36.0000, delta' 8.443e-20, mode rate 1.128)
+[pass] TRAJ[0.01,resolve,36]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0283336 against 1.0283374: -3.81e-06)
+[pass] CHL[0.01,resolve,36]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1549767, edge 199/480)
+[pass] CHF[0.01,resolve,36]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.13e-04)
+[pass] CHS[0.01,resolve,36]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.2e-06, flux 2.0e-07)
+[pass] FATE[0.01,resolve,38]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 40.73 / 46.32)
+[pass] DEPT[0.01,resolve,38]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 5 reads)  (t_dep 38.0057, target 38.0000, delta' 9.206e-21, mode rate 1.125)
+[FAIL] TRAJ[0.01,resolve,38]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0316555 against 1.0314497: +2.06e-04)
+[pass] CHL[0.01,resolve,38]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1551730, edge 198/480)
+[pass] CHF[0.01,resolve,38]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.16e-04)
+[pass] CHS[0.01,resolve,38]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.9e-06, flux 2.0e-07)
+[pass] FATE[0.01,resolve,link]: collapse at A* - delta', expansion at A* + delta' (#40's events on the rectangle to t = 60)  (T 23.96 / 28.46)
+[pass] DEPT[0.01,resolve,link]: the pair A* -/+ delta' departs at the target (|t_dep - target| <= 0.05; 4 reads)  (t_dep 21.6636, target 21.6637, delta' 9.736e-13, mode rate 1.147)
+[pass] TRAJ[0.01,resolve,link]: r_th(t_dep) of the restart pair equals #284's final-bracket pair's r_th at the same t to 5e-05  (1.0087456 against 1.0087454: +2.23e-07)
+[pass] CHL[0.01,resolve,link]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1558884, edge 201/480)
+[pass] CHF[0.01,resolve,link]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (9.14e-05)
+[pass] CHS[0.01,resolve,link]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +5.2e-06, flux 2.0e-07)
+[pass] PRED[0.005,grid,22]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -6.69e-06; r_th 1.009120, M 0.237748)
+[pass] PRED[0.005,grid,24]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -5.57e-05; r_th 1.011539, M 0.238369)
+[FAIL] PRED[0.005,grid,26]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -1.33e-04; r_th 1.014113, M 0.239005)
+[FAIL] PRED[0.005,grid,28]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -2.31e-04; r_th 1.016811, M 0.239654)
+[FAIL] PRED[0.005,grid,30]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -3.43e-04; r_th 1.019603, M 0.240316)
+[FAIL] PRED[0.005,grid,32]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -4.68e-04; r_th 1.022465, M 0.240983)
+[FAIL] PRED[0.005,grid,34]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -6.03e-04; r_th 1.025382, M 0.241656)
+[FAIL] PRED[0.005,grid,36]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -7.41e-04; r_th 1.028339, M 0.242337)
+[FAIL] PRED[0.005,grid,38]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -8.89e-04; r_th 1.031331, M 0.243018)
+[pass] LINK[0.005,grid,link]: restart at #267's own t_dep(1e-12) = 21.613: M against #267's e12 through the relation, M - [M12 + 0.277 (r_th - r_th12)] within 6e-05  (M 0.237630 against 0.237622, r_th 1.008674 against 1.008642: residual -1.24e-06)
+[pass] PRED[0.005,resolve,22]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -5.88e-06; r_th 1.009132, M 0.237752)
+[pass] PRED[0.005,resolve,24]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -5.43e-05; r_th 1.011538, M 0.238370)
+[FAIL] PRED[0.005,resolve,26]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -1.32e-04; r_th 1.014112, M 0.239006)
+[FAIL] PRED[0.005,resolve,28]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -2.30e-04; r_th 1.016810, M 0.239655)
+[FAIL] PRED[0.005,resolve,30]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -3.44e-04; r_th 1.019601, M 0.240314)
+[FAIL] PRED[0.005,resolve,32]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -4.68e-04; r_th 1.022464, M 0.240982)
+[FAIL] PRED[0.005,resolve,34]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -6.02e-04; r_th 1.025362, M 0.241652)
+[FAIL] PRED[0.005,resolve,36]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -7.42e-04; r_th 1.028310, M 0.242328)
+[FAIL] PRED[0.005,resolve,38]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -8.86e-04; r_th 1.031350, M 0.243026)
+[pass] LINK[0.005,resolve,link]: restart at #267's own t_dep(1e-12) = 21.613: M against #267's e12 through the relation, M - [M12 + 0.277 (r_th - r_th12)] within 6e-05  (M 0.237633 against 0.237622, r_th 1.008692 against 1.008642: residual -2.50e-06)
+[pass] PRED[0.01,grid,22]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -1.35e-05; r_th 1.009118, M 0.237754)
+[pass] PRED[0.01,grid,24]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -5.70e-05; r_th 1.011535, M 0.238380)
+[FAIL] PRED[0.01,grid,26]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -1.37e-04; r_th 1.014095, M 0.239009)
+[FAIL] PRED[0.01,grid,28]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -2.34e-04; r_th 1.016788, M 0.239658)
+[FAIL] PRED[0.01,grid,30]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -3.48e-04; r_th 1.019575, M 0.240316)
+[FAIL] PRED[0.01,grid,32]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -4.70e-04; r_th 1.022432, M 0.240986)
+[FAIL] PRED[0.01,grid,34]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -6.02e-04; r_th 1.025376, M 0.241669)
+[FAIL] PRED[0.01,grid,36]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -7.47e-04; r_th 1.028333, M 0.242344)
+[FAIL] PRED[0.01,grid,38]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -8.93e-04; r_th 1.031298, M 0.243019)
+[pass] LINK[0.01,grid,link]: restart at #267's own t_dep(1e-12) = 21.664: M against #267's e12 through the relation, M - [M12 + 0.277 (r_th - r_th12)] within 6e-05  (M 0.237658 against 0.237667, r_th 1.008736 against 1.008753: residual -3.77e-06)
+[pass] PRED[0.01,resolve,22]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -9.12e-06; r_th 1.009128, M 0.237762)
+[FAIL] PRED[0.01,resolve,24]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -6.25e-05; r_th 1.011532, M 0.238374)
+[FAIL] PRED[0.01,resolve,26]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -1.39e-04; r_th 1.014104, M 0.239010)
+[FAIL] PRED[0.01,resolve,28]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -2.36e-04; r_th 1.016801, M 0.239660)
+[FAIL] PRED[0.01,resolve,30]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -3.43e-04; r_th 1.019592, M 0.240326)
+[FAIL] PRED[0.01,resolve,32]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -4.69e-04; r_th 1.022454, M 0.240993)
+[FAIL] PRED[0.01,resolve,34]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -6.08e-04; r_th 1.025370, M 0.241661)
+[FAIL] PRED[0.01,resolve,36]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -7.46e-04; r_th 1.028334, M 0.242344)
+[FAIL] PRED[0.01,resolve,38]: M within 6e-05 of M(1e-12) + 0.277 (r_th - r_th(1e-12)) (#267's e12 at this h)  (residual -8.68e-04; r_th 1.031656, M 0.243143)
+[pass] LINK[0.01,resolve,link]: restart at #267's own t_dep(1e-12) = 21.664: M against #267's e12 through the relation, M - [M12 + 0.277 (r_th - r_th12)] within 6e-05  (M 0.237657 against 0.237667, r_th 1.008746 against 1.008753: residual -7.69e-06)
+[pass] HDM[grid,26]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+4.78e-06; r_th -1.73e-05)
+[pass] HDM[grid,30]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+8.25e-07; r_th -2.80e-05)
+[pass] HDM[grid,34]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+1.29e-05; r_th -6.08e-06)
+[pass] HDM[grid,38]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+1.14e-06; r_th -3.25e-05)
+[pass] HDM[grid,22]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+6.62e-06; r_th -1.79e-06)
+[pass] HDM[grid,24]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+1.15e-05; r_th -4.06e-06)
+[pass] HDM[grid,28]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+3.82e-06; r_th -2.29e-05)
+[pass] HDM[grid,32]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+3.13e-06; r_th -3.33e-05)
+[pass] HDM[grid,36]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+6.71e-06; r_th -6.30e-06)
+[pass] HDM[resolve,26]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+4.67e-06; r_th -7.32e-06)
+[pass] HDM[resolve,30]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+1.15e-05; r_th -9.45e-06)
+[pass] HDM[resolve,34]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+9.57e-06; r_th +7.66e-06)
+[FAIL] HDM[resolve,38]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+1.17e-04; r_th +3.05e-04)
+[pass] HDM[resolve,22]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+9.59e-06; r_th -3.93e-06)
+[pass] HDM[resolve,24]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+4.13e-06; r_th -5.83e-06)
+[pass] HDM[resolve,28]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+5.41e-06; r_th -8.47e-06)
+[pass] HDM[resolve,32]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+1.02e-05; r_th -1.04e-05)
+[pass] HDM[resolve,36]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+1.65e-05; r_th +2.39e-05)
+
+== Post hoc (gates nothing): M / r_th, dM/dr_th between consecutive t_dep, and #267's three-parameter relation (coefficients fixed from its note)
+  h       arm      t_dep   M/r_th    gamma_1   speed     dM/dr_th (from previous)   excess      M3 - M  (three-parameter relation, M0 of #267)
+          (excess = dM - (M/r_th) dr_th over the interval from the previous t_dep, the quantity of #267's post hoc decay: +4.65e-4, +3.02e-4, +1.97e-4, +1.32e-4, +0.86e-4 per decade of delta)
+  0.005   grid        22  0.235599  0.047671  1.176e-03       nan            +nan   -1.31e-05
+  0.005   grid        24  0.235650  0.047561  1.276e-03    0.2568            +5.11e-05   -1.42e-05
+  0.005   grid        26  0.235679  0.047419  1.349e-03    0.2470            +2.92e-05   -2.24e-05
+  0.005   grid        28  0.235692  0.047277  1.404e-03    0.2408            +1.38e-05   -2.98e-05
+  0.005   grid        30  0.235695  0.047134  1.445e-03    0.2369            +3.25e-06   -3.74e-05
+  0.005   grid        32  0.235688  0.046993  1.477e-03    0.2330            -7.65e-06   -4.20e-05
+  0.005   grid        34  0.235675  0.046851  1.501e-03    0.2310            -1.35e-05   -4.67e-05
+  0.005   grid        36  0.235659  0.046709  1.520e-03    0.2301            -1.64e-05   -5.16e-05
+  0.005   grid        38  0.235635  0.046568  1.530e-03    0.2275            -2.45e-05   -5.64e-05
+  0.005   resolve     22  0.235600  0.047671  1.177e-03       nan            +nan   -1.43e-05
+  0.005   resolve     24  0.235651  0.047561  1.276e-03    0.2569            +5.11e-05   -1.56e-05
+  0.005   resolve     26  0.235680  0.047419  1.349e-03    0.2470            +2.91e-05   -2.37e-05
+  0.005   resolve     28  0.235693  0.047277  1.404e-03    0.2405            +1.30e-05   -3.03e-05
+  0.005   resolve     30  0.235694  0.047135  1.445e-03    0.2363            +1.68e-06   -3.63e-05
+  0.005   resolve     32  0.235688  0.046993  1.477e-03    0.2334            -6.50e-06   -4.20e-05
+  0.005   resolve     34  0.235675  0.046852  1.497e-03    0.2310            -1.35e-05   -4.91e-05
+  0.005   resolve     36  0.235656  0.046711  1.506e-03    0.2293            -1.87e-05   -6.02e-05
+  0.005   resolve     38  0.235639  0.046560  6.659e-04    0.2297            -1.81e-05   -7.58e-04
+  0.01    grid        22  0.235606  0.047669  1.176e-03       nan            +nan   -1.19e-05
+  0.01    grid        24  0.235662  0.047560  1.276e-03    0.2590            +5.65e-05   -1.81e-05
+  0.01    grid        26  0.235687  0.047418  1.349e-03    0.2457            +2.56e-05   -2.27e-05
+  0.01    grid        28  0.235701  0.047277  1.404e-03    0.2410            +1.42e-05   -3.03e-05
+  0.01    grid        30  0.235703  0.047135  1.445e-03    0.2362            +1.45e-06   -3.61e-05
+  0.01    grid        32  0.235699  0.046992  1.476e-03    0.2343            -4.11e-06   -4.44e-05
+  0.01    grid        34  0.235689  0.046850  1.500e-03    0.2322            -1.02e-05   -5.25e-05
+  0.01    grid        36  0.235667  0.046708  1.518e-03    0.2280            -2.26e-05   -5.29e-05
+  0.01    grid        38  0.235643  0.046568  1.523e-03    0.2276            -2.39e-05   -6.20e-05
+  0.01    resolve     22  0.235611  0.047668  1.176e-03       nan            +nan   -1.72e-05
+  0.01    resolve     24  0.235656  0.047560  1.275e-03    0.2548            +4.61e-05   -1.30e-05
+  0.01    resolve     26  0.235686  0.047418  1.349e-03    0.2473            +3.00e-05   -2.18e-05
+  0.01    resolve     28  0.235700  0.047276  1.404e-03    0.2409            +1.40e-05   -2.92e-05
+  0.01    resolve     30  0.235708  0.047134  1.445e-03    0.2386            +7.99e-06   -4.14e-05
+  0.01    resolve     32  0.235700  0.046991  1.476e-03    0.2330            -7.61e-06   -4.63e-05
+  0.01    resolve     34  0.235682  0.046850  1.498e-03    0.2294            -1.85e-05   -4.72e-05
+  0.01    resolve     36  0.235667  0.046708  1.531e-03    0.2304            -1.56e-05   -4.30e-05
+  0.01    resolve     38  0.235682  0.046555  1.929e-03    0.2404            +1.57e-05   +2.21e-04
+
+307 checks (165 post hoc, gating nothing), 7 gating checks failed; 36 s
+FAILING ["PRED:grid:26", "PRED:grid:30", "PRED:grid:34", "PRED:grid:38", "PRED:resolve:26", "PRED:resolve:30", "PRED:resolve:34"]
