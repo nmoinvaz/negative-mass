@@ -128,6 +128,22 @@ apply.":
 > (\texttt{notes/wormhole\_evolution/settled\_mass\_prompt\_late.md}). The bisected threshold there is the depth at
 > which a trapped cell passes $|\partial_\pm r|>10^{-2}$, not a change of fate.
 
+## Wider squares (#386)
+
+Script `settled_mass_prompt_wide.py` (coordinator), output `settled_mass_prompt_wide_output.txt`; runs on surface-laptop-4, raw
+`I386-win` (215914ea). At h = 0.02, the squares X = 30, 60, 100 for B = 0.175, 0.2 and both sides:
+
+| B | curve end x⁺ (X = 30, 60, 100) | r₋ at the end (X = 100) | class |
+|---|---|---|---|
+| 0.175 | 10.60, 11.28, 11.80 | +0.7068 | ET at every X and side |
+| 0.2 | 10.08, 10.80, 11.36 | +0.7068 | ET at every X and side |
+
+- The r₊ = 0 curve runs nearly along x⁻ and leaves every square through its top edge, with r₋ ≈ +0.705 and no dead cell.
+- On the common square the X = 60 and 100 crossings equal X = 30's exactly (OV, 8 of 8). The planted Schwarzschild at X = 100 is LT.
+  The mutation `ov_shift` fails OV.
+- Coordinator's independent check (`I381-mac-review/ind381.py`, dn's numpy kernel): the X = 30, h = 0.02 crossings agree with
+  #386's to 1.1e-11 to 4.6e-11 in r₋, and every run has one trapped stretch, then r₋ > 0.
+
 ## Discrepancies and limits
 
 - The r₊ = 0 curve leaves the grid at x⁺ ≈ 10.1 to 10.3, so the acceptance wording "the outcome at x⁺ = 30" is carried

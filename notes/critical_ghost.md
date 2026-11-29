@@ -322,6 +322,9 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
   - The stall ends between B = 0.155 and 0.165. Above that the threshold is prompt and there is no member to read.
     *Update from #287* (`wormhole_evolution/settled_mass_prompt.md`; *numerical evidence*): the prompt collapse side forms a trapped
     region that ends at x⁺ ≈ 4.7 to 5.4 (B = 0.2 to 0.165, three h, checked independently), so it has no settled mass at δ = 1e-8.
+    *Update from #381, #386* (`wormhole_evolution/settled_mass_prompt_late.md`; *numerical evidence*): both sides at B = 0.175, 0.2
+    expand, to x⁺ = x⁻ = 30 and 100. The threshold p*ₕ above the stall is where dn's trapped-cell test (|r±| > 1e-2) first fires, not
+    a change of fate. Whether a black-hole threshold exists elsewhere above the stall is #382.
 - *Update from #267* (`wormhole_evolution/settled_mass_member.md`; *numerical evidence*):
   - Along the stall of family G at D = 4 the member at departure is one curve in time, the same for every δ. A decade of δ moves the
     departure by 2.0 in t.
