@@ -7,6 +7,7 @@
     python3 settled_mass_prompt_edge.py planted_edge --kind=at|det|nonmono --h=0.02 --out=DIR [--mutate=NAME]  a planted edge through the ladder, bracket and bisection
     python3 settled_mass_prompt_edge.py planted     --kind=schw|roberts --h=0.01 --out=DIR [--L=4]            #381's planted solutions, unchanged
     python3 settled_mass_prompt_edge.py table       --raw=ROOT                                                 edge/p*_h - 1 per B and h, the h-difference, the detachment (no checks)
+    python3 settled_mass_prompt_edge.py report      --raw=ROOT [--bs=B,...]                                    the rule at each h, the lifetime gains per center (stored records, no checks)
     python3 settled_mass_prompt_edge.py analyze     --raw=ROOT [--mutate=NAME] [--noplanted] [--bs=B,...] [--hs=h,...]
 
 Member: family G of #287 (D = 4, a = 1; ghost pulse A, normal pulse B) on the square [0, X]^2 via dn.evolve, labels ET, RC, LTd, LT, U of #382's `settled_mass_prompt_fate`
@@ -401,6 +402,36 @@ def table_cmd(raw, bs=BS):
     return 0
 
 
+def report_cmd(raw, bs=BS):
+    """Readings of the stored records, no checks: the rule at each h, then the lifetime gains at each center."""
+    tab = real_table(raw, bs)
+    flags, bdet, first = detect(tab)
+    print("the rule at each h: |e_h| > D(B) and |e_h| > 2 w_h; a B is detached when both h are")
+    print("   B        h        e_h           D(B)        2 w_h    |e_h|>D  |e_h|>2w  detached at h   detached at B")
+    for B in sorted(tab):
+        D = abs(tab[B][HS[0]][0] - tab[B][HS[1]][0])
+        for h in HS:
+            e, w = tab[B][h]
+            a, c = abs(e) > D, abs(e) > 2.0 * w
+            print(f"  {B:<7g} {h:<6g} {e:+.6e}  {D:.3e}  {2.0 * w:.2e}  {'yes' if a else 'no':<7}  {'yes' if c else 'no':<7}  {'yes' if a and c else 'no':<14}  {'yes' if flags[B] else 'no'}")
+    print(f"B_det {bdet}; lowest detached B {first}")
+    print("\nlifetime gains, T(c -/+ 1e-8) - T(c -/+ 1e-6) (#286's measure; stall bands 4.4-5.8, prompt 0.00-0.25), class stall when both >= 2")
+    print("   B        h      center    gain_m   gain_p  class    T(m6)    T(m8)    T(p6)    T(p8)")
+    for B in sorted(set(bs) | set(BS382)):
+        for h in HS:
+            p = gains_path(raw, B, h)
+            if not os.path.exists(p):
+                continue
+            have = {(r["center"], r["A"]): r for r in map(json.loads, filter(str.strip, open(p)))}
+            for center in ("ps", "edge", "edge382"):
+                if not any(k[0] == center for k in have):
+                    continue
+                g = gains(lambda A: have[(center, A)]["T"], center_A(raw, B, h, center))
+                t = g["T"]
+                print(f"  {B:<7g} {h:<6g} {center:<8} {g['gain_m']:8.4f} {g['gain_p']:8.4f}  {g['cls']:<7} {t['m6']:8.4f} {t['m8']:8.4f} {t['p6']:8.4f} {t['p8']:8.4f}")
+    return 0
+
+
 # --------------------------------------------------------------------------------------------------------------------
 # checks
 # --------------------------------------------------------------------------------------------------------------------
@@ -633,6 +664,8 @@ def main():
         pl.planted_cmd(o["kind"], float(o["h"]), o["out"], float(o.get("X", 30.0)), float(o["L"]) if "L" in o else None)
     elif cmd == "table":
         sys.exit(table_cmd(o["raw"], bs))
+    elif cmd == "report":
+        sys.exit(report_cmd(o["raw"], bs))
     elif cmd == "analyze":
         sys.exit(analyze_cmd(o["raw"], "noplanted" not in o, bs))
     else:
