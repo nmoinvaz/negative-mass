@@ -326,6 +326,8 @@ def subs_omegas(x, upto=7):
         x = x.subs_param(f"w{i}", om[i])
     assert all(v.degree(PG[fpm.PNAMES.index("w8")]) == 0 for v in x.d.values()), "w8 occurs: it must cancel in E1"
     x = x.subs_param("w8", PR.zero)
+    if MUTATE == "rd_w7":
+        x = x.subs_param("w7", 2 * PG[fpm.PNAMES.index("w7")])
     return x
 
 

@@ -26,9 +26,11 @@ import order8 as o8  # noqa: E402
 import order4 as o4  # noqa: E402
 
 MUTATIONS = tuple(["e1_sign", "l8_alpha", "cS_drop", "c9_sign"] + [f"{k}{m}_{v}" for m in (8, 7, 6, 5, 4) for k in ("P", "W") for v in ("const", "drop")]
-                  + ["cf_Y3", "cf_L3", "rd_B", "rd_step", "rd_Om6", "rd_kit", "tr_N2", "tr_K3", "rd_master", "tab_entry", "c0_N2", "c0_wrong", "ln2_leak", "rel_row"])
+                  + ["cf_Y3", "cf_L3", "rd_B", "rd_step", "rd_Om6", "rd_kit", "tr_N2", "tr_K3", "rd_master", "tab_entry", "c0_N2", "c0_wrong", "ln2_leak", "rel_row",
+                                                          "cmg_sign", "e0_hk", "ns_sign", "rd_w7", "ma_drop", "c0c_shift"])
 MUTATE = None
 CGRID_ON = False
+MGRID2_ON = False                  # the second master grid (N 76): the quadrature against itself
 PARTS = []
 RESULTS = []
 CGRID = (24, (1, 1), 12, 60)
@@ -42,7 +44,7 @@ def report(cid, ok, text):
 
 
 def parse(argv):
-    global MUTATE, CGRID_ON, PARTS
+    global MUTATE, CGRID_ON, MGRID2_ON, PARTS
     parts = []
     for a in argv:
         if a.startswith("--mutate="):
@@ -50,6 +52,8 @@ def parse(argv):
             assert MUTATE in MUTATIONS, f"unknown mutation {MUTATE}; known: {MUTATIONS}"
         elif a == "--cgrid":
             CGRID_ON = True
+        elif a == "--mgrid2":
+            MGRID2_ON = True
         elif a.startswith("--chain-cache="):
             import omega7_g9_red as red
             red.CACHE = a.split("=", 1)[1]
@@ -100,7 +104,7 @@ def check_sym():
     t0 = time.time()
     l, R = sp.symbols("l R")
     Om = sp.symbols("Omega0:9")
-    res = [sp.simplify(sp.expand(ch8.cc_gen(m, Om, l, R) - nm._cc8(m, Om, l, R))) for m in range(1, 9)]
+    res = [sp.simplify(sp.expand(ch8.cc_gen(m, Om, l, R, mutate=(MUTATE == "cmg_sign" and m == 5)) - nm._cc8(m, Om, l, R))) for m in range(1, 9)]
     report("CMG", all(x == 0 for x in res), f"the generic c_m = sum_j Om_j l^(m-1-j)/(m-1-j)! + (1 - (-1)^m/2) l^m/m! - (-1)^(m-1) l^(m-1)/(m-1)! (1 - 1/R) against order8.cc, "
            f"m = 1 .. 8 (planted, no input of #315): residuals {[str(x) for x in res if x != 0] or '0'} ({time.time() - t0:.1f} s)")
     t0 = time.time()
@@ -119,7 +123,7 @@ def check_sym():
     yser = sp.expand(eps * L * r)
     res = []
     for k in range(kk + 1):
-        res.append(sp.simplify(ser.coeff(eps, k) - Ls[k] / 2 - o8.hk(k, Om, l, R, Ys, Ls)))
+        res.append(sp.simplify(ser.coeff(eps, k) - Ls[k] / 2 - o8.hk(k, Om, l, R, Ys, Ls) - (Ls[k] if MUTATE == "e0_hk" and k == 9 else 0)))
         if k >= 1:
             res.append(sp.simplify(yser.coeff(eps, k) - o8.Fsum(k, Ls, l)))
     report("E0_9", all(x == 0 for x in res), f"h_k (k = 0 .. 9) and dY_k/dl (k = 1 .. 9) from the epsilon-expansion of the master equation against the table (c_9 generic): "
@@ -253,10 +257,14 @@ def main(argv):
                 import omega7_g9_mast as mast
                 mast.D = sys.modules[__name__]
                 mast.MUTATE = MUTATE
-                sc = mast.stage_c(bc)
-                mast.stage_c_numeric(bc, sc)
-                if "mq" in PARTS:
-                    mast.check_mq(bc, sc)
+                if not all(ge[red.ibp.IDX["u"]] == 0 and ge[red.ibp.IDX["ui"]] == 0 for ge in bc.If.d):
+                    print("  stage C not run: I_final still has u or 1/u (RD2 fails), its monomials are outside the ring of the table", flush=True)
+                else:
+                    sc = mast.stage_c(bc)
+                    if "nonum" not in PARTS:
+                        mast.stage_c_numeric(bc, sc)
+                    if "mq" in PARTS:
+                        mast.check_mq(bc, sc)
     bad = [c for c, ok in RESULTS if not ok]
     print(f"{len(RESULTS)} checks, {len(bad)} failed{': ' + ', '.join(bad) if bad else ''} ({time.time() - t0:.0f} s)")
     return 1 if bad else 0

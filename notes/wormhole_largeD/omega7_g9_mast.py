@@ -187,8 +187,8 @@ def reduce_by_relations(I_final, kit=None, wF=9, wm=8):
     """eliminate the primitives from I_final with the exact relations; returns (red {monomial: PR}, const PR, pivots, independent monomials, rows)"""
     rows = rel.relations(wF, kit)
     if MUTATE == "rel_row":
-        ge, a, b = rows[5][2], rows[5][1], rows[5][0]
-        rows[5] = (b, a + fpm.rq(1, 3) * fpm.PPI**4, ge)
+        ge, a, b = rows[34][2], rows[34][1], rows[34][0]            # F = C^3: the rows that feed I_final's constant (54 of 102) include this one
+        rows[34] = (b, a + fpm.rq(1, 3) * fpm.PPI**4, ge)
     mons = rel.enum(wm, 0)
     piv, indep = rel.eliminate(rows, mons)
     red = {}
@@ -228,7 +228,7 @@ def nielsen(n, p, x, dps):
     with mp.workdps(dps + 10):
         f = lambda t: (mp.log(t) ** (n - 1) if n > 1 else 1) * mp.log(1 - x * t) ** p / t  # noqa: E731
         v = mp.quad(f, [0, mp.mpf(1) / 2, 1])
-        return (-1) ** (n + p - 1) * v / (mp.factorial(n - 1) * mp.factorial(p))
+        return (-1) ** (n + p - (0 if MUTATE == "ns_sign" else 1)) * v / (mp.factorial(n - 1) * mp.factorial(p))
 
 
 def check_ns(dps):
@@ -278,11 +278,13 @@ def stage_c(bc):
     tab = load_table()
     if MUTATE == "tab_entry":
         tab["lt^8"] = tab["lt^8"] + sp.Rational(1, 7) * PI_
+    if MUTATE == "ma_drop":
+        del tab["lt^8"]
     red, const, piv, indep, rows = reduce_by_relations(bc.If, bc.kit)
-    D.report("REL0", True, f"{len(rows)} relations <F'> = B[F] (odd lt-free F of weight <= 9) over {len(rel.enum(8, 0))} even monomials of weight <= 8: {len(piv)} pivots, {len(indep)} independent; "
-             f"I_final has {len(bc.If)} monomials, {len(red)} remain after the relations ({time.time() - t0:.0f} s)")
+    print(f"  INFO REL0: {len(rows)} relations <F'> = B[F] (odd lt-free F of weight <= 9) over {len(rel.enum(8, 0))} even monomials of weight <= 8: {len(piv)} pivots, {len(indep)} independent; "
+             f"I_final has {len(bc.If)} monomials, {len(red)} remain after the relations ({time.time() - t0:.0f} s)", flush=True)
     # the masters used, and the constants
-    jn2 = value_pi2(tr["N2"]) - C0_                                                # N2(pi/2) = N2_tr(pi/2) - c0
+    jn2 = value_pi2(tr["N2"]) - (2 if MUTATE == "c0c_shift" else 1) * C0_                                                # N2(pi/2) = N2_tr(pi/2) - c0
     jn3 = value_pi2(tr["N3"]) - C3_
     jmx = 2 * tab["C^2"] - tab["lt^4"]
     if MUTATE == "c0_N2":
@@ -349,6 +351,10 @@ def stage_c_numeric(bc, sc):
         D.report("REL", all(v[2] >= bar for v in dl.values()), "quadrature of I_final against const + sum red x quadrature of the remaining monomials (Omega_7 = 0, 1/2): "
                  + ", ".join(f"{nm.nd(v[0], 20)} / {nm.nd(v[1], 20)}: {float(v[2]):.1f}" for v in dl.values()) + f" digits (bar {bar}; {time.time() - t0:.0f} s)")
         Om, _, _, _ = nm.omega_chain(B, 9)
+        left = sc["om7"].free_symbols - {Q_, PI_, Z3_, Z5_, Z7_, Z53_, C0_, C3_}
+        if left:
+            D.report("RD7", False, f"Omega_7 of the reduction not evaluated: free symbols left {sorted(map(str, left))} (the constants of integration do not cancel)")
+            return
         with mp.workdps(60):
             v7 = mp.mpf(str(num_consts(sc["om7"], 60)))
             d7 = dg(Om[7], v7)
@@ -360,7 +366,7 @@ def stage_c_numeric(bc, sc):
 def check_mq(bc, sc):
     """MQ: every master of I_final (its closed form from the table, translated, true primitives) and the constants Jn2, Jn3, Jmx against the quadrature of the master grid"""
     t0 = time.time()
-    N, w, V, dps = D.CGRID if D.CGRID_ON else MGRID
+    N, w, V, dps = D.CGRID if D.CGRID_ON else ((76,) + MGRID[1:] if D.MGRID2_ON else MGRID)
     bar = 12 if D.CGRID_ON else 100
     tr, tab = sc["tr"], sc["tab"]
     check_ns(dps)
