@@ -238,10 +238,10 @@ M4, Lemma 1 on 𝔠. κ, μ, c, M are affine or quadratic in (σ, b, ω), monoto
 | (A) 4M − 3κ | 1 + 9σ − b + 8σ² − 24bσ + 4(b − σ)ω | min 0.198 at the same corner (1 − 401/500) | ≥ 0.1859 |
 | (B) 32a²P(−1/(4a)) | κ − 2M + 32a²(c² − c − ω²) | max −1 + 201b − 205σ − 4σ² + 12bσ = −0.598 at a → 0, (0, 1/500, ω = −100) | ≤ −0.594 |
 | (C) P′(2) | −24aκ − 4M + 4ac | ≤ −4·0.798 = −3.192 | < 0 |
-| (C) P(2), P(−2) | ∓16aκ − 4M ± 8ac + c² − ω² | −ω² − 4(b − σ)ω ≤ 4(b − σ)², c² − 4μ = −3 − 8σ + 4b − 4σ² + 24bσ ≤ −2.992: P(2) ≤ −2.9920, P(−2) ≤ −2.984 | ≤ −2.1 |
+| (C) P(2), P(−2) | −16aκ − 4M + 8ac + c² − ω², 16aκ − 4M − 8ac + c² − ω² | −ω² − 4(b − σ)ω ≤ 4(b − σ)² (at ω = −2(b − σ)), c² − 4μ = −3 − 8σ + 4b − 4σ² + 24bσ; at σ = 0, b = 1/500 (a = 0 for P(2), a = 1/1000 for P(−2)): sup P(2) = −3 + 4b + 4b² = −2.991984, sup P(−2) = −2.984016 | ≤ −2.1 |
 | (D) c² + 16aκ + 8ac | increasing in σ, decreasing in b | 1.03208 at (1/500, 0, 1/1000) | ≤ 1.0321 ≤ 1.05² |
 | (E) P(0) = c² − ω² | | ≥ 3/4 | > 0 |
-| (E) P(±1/2), \|ω\| ≤ 1/2 | | ≥ 1 − 1/4 − (1.006008 + 0.001)/4 − aκ/4 ≥ 0.4979 (crude) | ≥ 0.496 |
+| (E) P(±1/2), \|ω\| ≤ 1/2 | −aκ/4 − M/4 + 2ac + c² − ω², aκ/4 − M/4 − 2ac + c² − ω² | concave in ω, minimum at ω = ±1/2: c² − (μ + \|b − σ\|/2)/4 − 1/4 + a(2c − κ/4) (resp. a(κ/4 − 2c)), increasing in σ and b: inf P(1/2) = 1/2 (σ = b = a = 0), inf P(−1/2) = 1/2 − (7/4)(1/1000) = 0.49825 (a = 1/1000) | ≥ 0.496 |
 
 The stated (A), (B), (C) numbers are weaker than the hand values: valid, not tight.
 
@@ -251,7 +251,7 @@ b = u(1 − f) (a² = σb): the three coefficients divided by u are (2f + 2uf² 
 2|1 − 2f|/(1 + u(2f − 1)) and 64uf(1 − f)/(1 + u(2f − 1)).
 - y² coefficient: at f = 1 it is (2 + 2u)/(1 + u) = 2; for f < 1 it is smaller (first-order expansion at f = 1: 2 − 1.92(1 − f)). Sup 2.
 - y coefficient: at f = 0, 2/(1 − u) = 1000/499 = 2.004008 at u = 1/500. Sup 1000/499.
-- constant: at f ≈ 1/2: 16u(1 + O(u²)) = 0.0320001. Sup ≈ 0.0320001.
+- constant: stationary at t = 1 − 2f with ut² − 2t + u = 0, t = (1 − √(1 − u²))/u ≈ u/2, value 16u(1 − t²)/(1 − ut) = 0.032000032 at u = 1/500. Sup 0.032000032.
 
 Stated: 2.0362, 2.0041, 0.03206 (α = 51/25 = 2.04, β = 181/50 used afterwards). All valid; the y² coefficient is loose (2 against 2.0362).
 Also |e| ≤ u(α + β/y) ≤ u(51/25 + 181/175) = (538/175)u = 3.0743u < (77/25)u for y ≥ 7/2.
@@ -293,3 +293,49 @@ Each stated bound is an inequality sup/inf f ≤/≥ s over an explicit box. The
 returns for each: a certified bound U (the largest cell upper end) and a rigorous point value L (an interval evaluation at a cell
 midpoint), so that L ≤ sup ≤ U; the verdict is **proved** if U ≤ s, **refuted** if L > s. A mutation tightens s past the true sup (to
 L's neighborhood) and must give **refuted**. (§6 onward: the checks, results and verdict.)
+
+## 6. #484: results
+
+`conical_review_constants_484.py` (own branch and bound over `mpmath.iv`, 50 digits; imports nothing of #168 or #180). Columns: the
+stated bound; the hand value (§5.1); mine: the certified bound (sup: upper end U; inf: lower end), with the point value L in the log;
+"stronger" means my certified bound is a better valid bound than the stated one. Every verdict is PROVED (U ≤ stated). Run of record
+`I484-mac/logs/main_*.log`.
+
+| constant | box | stated | hand | mine (certified) | relation |
+|---|---|---|---|---|---|
+| M4 κ ≤ , ≥ | cube | 1.002, 0.998 | 1.002, 0.998 | 1.002, 0.998 | equal |
+| M4 μ ≥ | cube | 0.99 | 0.998 | 0.99799991 | stronger by 0.008 |
+| M4 c ≤ | cube | 1.01 | 1.004 | 1.004 | stronger by 0.006 |
+| M4 M ≥ | cube | 0.798 (0.79 in Lemma 1) | 0.798 | 0.79799995 | equal |
+| M4 (A) 4M − 3κ ≥ | cube | 0.1859 | 0.198 | 0.19799998 | stronger by 0.0121 |
+| M4 (B) 32a²P(−1/(4a)) ≤ | cube | −0.594 | −0.598 | −0.59799995 | stronger by 0.004 |
+| M4 (C) P(2) ≤, P(−2) ≤ | cube | −2.1 | −2.991984, −2.984016 | −2.9919837, −2.9840157 | stronger by 0.89, 0.88 |
+| M4 (C) P′(2) < 0 | cube | 0 | −3.192 | −3.1919998 | stronger |
+| M4 (D) c² + 16aκ + 8ac ≤ | cube | 1.0321 | 1.03208 | 1.03208 | stronger by 2e-5 |
+| M4 (E) P(0), P(1/2), P(−1/2) ≥ | \|ω\| ≤ 1/2 | 0.496 | 0.75, 0.5, 0.49825 | 0.75, 0.49999995, 0.49824995 | stronger by 0.254, 0.004, 0.00225 |
+| M5 y², y, constant coefficient ≤ | simplex | 2.0362, 2.0041, 0.03206 | 2, 1000/499 = 2.004008, 0.032000032 | 2.0000005, 2.004008, 0.032000039 | stronger by 0.036, 9e-5, 6e-5 |
+| M6 c_e, c_f, ū, B, H, e^H, Step 1 | exact | 58, 50, 1.0046e-3, 0.451, 0.129, 1.14, −0.464 | 57.6, 49.05, 1.00451e-3, 0.450902, 0.128829, 1.137496, −0.46444 | same (closed forms) | equal (stated bounds rounded up) |
+| M13 R₂, R₁, R₀ ≤ | \|y\| ≤ 1/50 | 0.01208, 3e-5, 0.0035 | 0.012036008, 2.834e-5, 3.4228e-3 | 0.012036009, (R₁² 8.0320005e-10), (R₀³ 4.0076156e-8) | stronger |
+| M13 3 max ≤ | | 0.0363 | 0.036108 | 0.036108 | stronger by 1.9e-4 |
+| M14 (2σ + 4a)/\|ω\| ≤, so (ln\|ω\|)′ ≤ −2 + that | \|ω\| ≥ 1/2 | 0.016, −1.984 | 0.016 | 0.016 | equal |
+| M15 inf y′/y ≥ on [1/50, 1] | | 1.4923 | 1.49234 | 1.49234 | equal (stronger by 4e-5) |
+| M15 inf y′ ≥ on [1, 15/4] | | 0.1062 (1/10) | 0.3983625 | 0.39836247 | stronger by 0.29 |
+| M15 sup y′/y ≤ on [17/4, ∞) | | −0.1042 | −0.11271 | −0.11270999 | stronger by 0.0085 |
+| E_bound sup \|E\|/u² ≤ (K_E = 1) | box of (E3) | 0.6140 | 2000/3493 = 0.57257372 | 0.57257376 | stronger by 0.041; margin to K_E = 1 is 1.75 |
+
+None is weaker. The enclosure is tight in every row (point value L within 1e-6 relative of U), so these are the true extrema, equal
+to the hand values (`hand`: 25 of 25 inside their enclosures, widest gap 5.2e-7).
+
+## 7. #484: checks
+
+Twelve checks, fifteen mutations. Bars, mutations and the development record are in `negative-mass-raw/I484-mac/README.md`, written
+before the run of record (script sha256 ff2f6ca4…). `logs/main_*.log`: 12 of 12 pass, exit 0. `logs/controls_*.log`: see §8.
+
+| check | result | status |
+|---|---|---|
+| `plant` | the prover on four functions with known sup: [1.0000000, 1.0000025] (sup 1), [0.5725737, 0.5725737] (2000/3493), [1.0000000, 1.0024999] (sup 1), [−1.7e-6, 0] (sup 0); each PROVED at sup + 3 gap and REFUTED at sup − 3 gap | planted |
+| `m4`, `m5`, `m13`, `m14`, `m15`, `eb` | all 14, 3, 3, 1, 3 + U′, 2 claims PROVED | certified |
+| `m6`, `eb_rational` | the chain's closed forms with `iv.exp`; 538/175 < 77/25 | certified, exact |
+| `hand` | 25 hand values inside their enclosures, gap ≤ 5.2e-7 relative | certified, two-way |
+| `lemma1_roots` | 1500 `mp.polyroots` points: one real root ≤ −1/(4a); the others in (−2, 2), none for \|ω\| > 1.05; two in (−2, −1/2), (1/2, 2) for \|ω\| ≤ 1/2 | numerical evidence |
+| `ehat_roots` | 1200 points: \|ê\| ≤ u(αy² + βy) with max ratio 0.8611; the three y′ bounds hold; 616 points with y ∈ [7/2, 9/2]: E from the root equals (E3) to 1e-25, max \|e\|/u = 1.5306 (bound 3.08), max \|E\|/u² = 0.5612 (≤ 0.5726) | numerical evidence |
