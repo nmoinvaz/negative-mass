@@ -7,7 +7,9 @@
     python3 settled_mass_prompt_late.py data_id  --B=0.2 --h=0.01              the data against #287's (settled_mass_g.run_real_g)
     python3 settled_mass_prompt_late.py throat_id                              the throat reader against dn.throat_min and throat_locus.sweep
     python3 settled_mass_prompt_late.py analyze  --raw=ROOT [--mutate=NAME]    the checks and the table of outcomes from the stored runs
-    python3 settled_mass_prompt_late.py graph    --raw=ROOT --out=SVG          r_- on r_+ = 0 and the throat radius against x+
+
+The figure (r_- on r_+ = 0 and the throat radius against x+) is made by graph_prompt_late.py in the raw folder I381-mac, which
+imports this module: python graph_prompt_late.py RAWROOT OUT.svg [h] [Bs].
 
 side: m = p*_h - 1e-8 (collapse side), p = p*_h + 1e-8 (expansion side); p*_h from #266's bisections copied to I287-win.
 The member is #287's (family G, D = 4, a = 1): dn.ellis_rays with th.family at B, on a square grid of side X.
