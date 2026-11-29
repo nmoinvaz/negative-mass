@@ -59,8 +59,19 @@ def parse(argv):
     ch8.MUTATE = MUTATE
 
 
+_CHAIN_MEMO = {}
+
+
 def build_chain(levels=(8, 7, 6, 5, 4), upto=None, verbose=False):
-    """the chain after E1 and the rules at the given levels; returns (chain, stages) with stages = [(name, snapshot of the weights)]"""
+    """the chain after E1 and the rules at the given levels; returns (chain, stages) with stages = [(name, snapshot of the weights)]; built once per process
+    (the checks of one run share it; a mutation is fixed for the process)"""
+    key = (tuple(levels), upto)
+    if key not in _CHAIN_MEMO:
+        _CHAIN_MEMO[key] = _build_chain(levels, upto, verbose)
+    return _CHAIN_MEMO[key]
+
+
+def _build_chain(levels=(8, 7, 6, 5, 4), upto=None, verbose=False):
     ch = ch8.Chain(9, lambda kind, tg, m: ch8.make_prim(kind, tg, m, verbose=verbose))
     stages = [("E1", dict(alpha=dict(ch.alpha), beta=dict(ch.beta)))]
     for m in levels:
