@@ -705,6 +705,10 @@ Findings, not fixed in the text above:
   `--mutate=half` (planted, error 2.3) fails the check at both sizes; `--mutate=lscale` (shift, error 1.3×10⁻²) at σR = 8 over all
   three m and at σR = 16 for m = ½ only. Both cells are now met, 9 of 10. The checks run at dK = 12 and 22, not the tanh sectors'
   28 and 38, and do not test whether P resolves the wall (that is `conv`).
+  *Update from #472* (raw `I472-win`, surface-laptop-4): the drop of `shift`'s worst level error from 1.6×10⁻¹¹ (p = 60) to
+  2.7×10⁻¹⁴ (p = 200, 160 panels) is carried by p. With p = 60 and 160 panels it reads 1.6×10⁻¹¹ (590 times #141's), with p = 200 and
+  120 panels 3.2×10⁻¹⁴ (1.2 times). The criterion, a factor above 10, was declared in the raw README before the runs. The error is
+  in the m = ½ sector only; m = 3/2 and 5/2 sit at 3 to 4×10⁻¹⁵ at every size.
 
 What this section does not show: that the box error accounts for the 3.9×10⁻⁴ at σR = 8, any box value at σR = 16, a
 cause of the rise of the eigenfunction residual with m, that `planted` and `shift` pass at P = 200 or 340 (they run at
