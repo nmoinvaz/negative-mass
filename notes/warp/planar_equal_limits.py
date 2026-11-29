@@ -8,7 +8,7 @@ L'(t) = int A_t ds = b_- - b_+, L''(t) = int K A ds.  Equal limits on an interva
 Checks (each has a --mutate= control whose effect was computed before the first real run):
   P0 profile derivative     P1 planted Theorem E     P2 A against a finite-difference Jacobian
   P3 late-time identity     P4 focusing time         P5 linear cancellation (no ODE)
-  P6 O(eps^4) residual      P7 corrected live interval
+  P6 O(eps^4) residual      P7 corrected live interval     P8 band margin of the s-integration (amendment A1)
 
 usage: planar_equal_limits.py [--mutate=NAME] [--only=P1,P2] [--skip=P7] [--no-controls] [--list]
 exit status 0 iff every selected check passes (controls: iff every control fires).
@@ -50,6 +50,7 @@ MUTATIONS = {
     "dead-window": ("P7", ("P7.live",), "the verification window is the gap before the cross rectangles, where K = 0"),
     "lam-zero": ("P7", ("P7.amp",), "the Tikhonov parameter is 1e-9 in place of 1e-3 (the correction grows)"),
     "coarse-b": ("P7", ("P7.spread",), "the two verification quadratures use 24 and 36 panels in place of 96 and 144"),
+    "band-narrow": ("P8", ("P8.band",), "the wide band has margin -0.3: it shrinks inside the supports of H' and J'"),
     "chart-early": ("P7", ("P7.chart",), "the chart is examined at t = 6.5, inside the cross rectangles, where K != 0"),
 }
 
@@ -87,6 +88,9 @@ TOL_B_SPREAD = 1e-10  # P7   |L'(96 panels) - L'(144 panels)| on the verificatio
 TOL_LPP = 1e-6  # P7   max |L''| = max |int K dx| on the verification grid (the uncorrected value is printed)
 LIVE_B = 1e-3  # P7   min over the window of int |K| A ds, in units of eps^2
 AMP_B = 0.25  # P7   max |correction to H| in units of eps
+TOL_BAND = 1e-10  # P8   |L'(margin 0.05) - L'(margin 0.5)| on the verification points of P7
+MARGIN_WIDE = 0.5  # P8
+MARGIN_NARROW = -0.3  # P8 control
 N_B = 44  # P7   correction bumps
 LAM_B = 1e-3  # P7   Tikhonov parameter relative to the largest singular value of the linear response
 ITER_B = 4  # P7   Gauss-Newton steps with the frozen linear response
@@ -240,8 +244,8 @@ def band(H, J, margin=0.05):
     return (a_j - b_h) / R2 - margin, (b_j - a_h) / R2 + margin
 
 
-def Lprime(H, J, tgrid, panels, order=10):
-    lo, hi = band(H, J)
+def Lprime(H, J, tgrid, panels, order=10, margin=0.05):
+    lo, hi = band(H, J, margin)
     s, w = gl_nodes(lo, hi, panels, order)
     G = geodesics(H, J, s, tgrid)
     K = kern(H, J, G["p"], G["q"])
@@ -476,9 +480,9 @@ def P5():
           f"min int |F||G| = {ab.min():.3e} = {ab.min() / eps ** 2:.3f} eps^2 (bound {LIVE_LIN:g} eps^2)")
 
 
-def window_Lp(eps, panels, tg, x=(), j2=1.0):
+def window_Lp(eps, panels, tg, x=(), j2=1.0, margin=0.05):
     H, J = live_data(eps, x=x, j2=j2)
-    return Lprime(H, J, tg, panels)
+    return Lprime(H, J, tg, panels, margin=margin)
 
 
 def P6():
@@ -510,17 +514,13 @@ def lin_response(J, c, m, eps):
     return B
 
 
-def P7():
-    eps = EPS_B
-    lam_rel = 1e-9 if mut("lam-zero") else LAM_B
-    n_par = 0 if mut("no-correction") else N_B
-    win = DEAD if mut("dead-window") else WINDOW
-    pan_a, pan_b = (24, 36) if mut("coarse-b") else (PAN_A, PAN_B)
+def fit_x(eps, win, lam_rel, n_par):
+    """Frozen-Jacobian Tikhonov Gauss-Newton: the correction x (units eps^3) of H on the fit grid of the window."""
     cfit = np.linspace(*win, 41)
     tfit = (cfit + 2) / R2
-    tver = cgrid(*win, 103)[1:-1]
     x = np.zeros(n_par)
     hist = []
+    lpp0 = float("nan")
     if n_par:
         _, J = live_data(eps)
         B = lin_response(J, cfit, n_par, eps)
@@ -536,6 +536,17 @@ def P7():
             if it < ITER_B:
                 x = x - Vt.T @ (filt * (U.T @ r))
         print("       max |L'| on the fit grid by Gauss-Newton step: " + ", ".join(f"{h:.2e}" for h in hist), flush=True)
+    return x, hist, lpp0
+
+
+def P7():
+    eps = EPS_B
+    lam_rel = 1e-9 if mut("lam-zero") else LAM_B
+    n_par = 0 if mut("no-correction") else N_B
+    win = DEAD if mut("dead-window") else WINDOW
+    pan_a, pan_b = (24, 36) if mut("coarse-b") else (PAN_A, PAN_B)
+    tver = cgrid(*win, 103)[1:-1]
+    x, hist, lpp0 = fit_x(eps, win, lam_rel, n_par)
     a = window_Lp(eps, pan_a, tver, x=x)
     b = window_Lp(eps, pan_b, tver, x=x)
     resid = np.abs(b["Lp"]).max()
@@ -565,7 +576,24 @@ def P7():
           f"first focusing time {t_late:.1f} (window t in [{(win[0] + 2) / R2:.2f}, {(win[1] + 2) / R2:.2f}])")
 
 
-CHECKS = {"P0": P0, "P1": P1, "P2": P2, "P3": P3, "P4": P4, "P5": P5, "P6": P6, "P7": P7}
+def P8():
+    eps = EPS_B
+    x, _, _ = fit_x(eps, WINDOW, LAM_B, N_B)
+    tver = cgrid(*WINDOW, 103)[1:-1]
+    H, J = live_data(eps, x=x)
+    lo0, hi0 = band(H, J)
+    m = MARGIN_NARROW if mut("band-narrow") else MARGIN_WIDE
+    lo1, hi1 = band(H, J, m)
+    pan = int(np.ceil(PAN_B * (hi1 - lo1) / (hi0 - lo0)))
+    a = window_Lp(eps, PAN_B, tver, x=x)
+    b = window_Lp(eps, pan, tver, x=x, margin=m)
+    d = np.abs(a["Lp"] - b["Lp"]).max()
+    check("P8.band", d <= TOL_BAND, f"max |L'(margin 0.05, {PAN_B} panels) - L'(margin {m:g}, {pan} panels)| over {len(tver)} points "
+          f"= {d:.3e} (tol {TOL_BAND:g}); s in [{lo0:.3f}, {hi0:.3f}] against [{lo1:.3f}, {hi1:.3f}]; "
+          f"max |L'| = {np.abs(a['Lp']).max():.3e}, {np.abs(b['Lp']).max():.3e}")
+
+
+CHECKS = {"P0": P0, "P1": P1, "P2": P2, "P3": P3, "P4": P4, "P5": P5, "P6": P6, "P7": P7, "P8": P8}
 
 
 def main():
