@@ -42,8 +42,8 @@ N. Moinvaziri, *The instability of ghost-scalar wormholes at large dimension* �
   W²a² = 2(D − 3) − 4 ln 2 + (π²/3 + 4 ln²2)/(D − 3) + … to ninth order, by matched asymptotics, with every
   coefficient through (D − 3)⁻⁷ in closed form. The last two, Ω₆ and Ω₇, are derived by hand reductions (#316, #377, #379)
   and agree with a numerical computation of the same order to 430 and 576 digits (#282, #315). Ω₇ is the first to contain a
-  multiple zeta value that is not a product, ζ(5, 3). The table of master integrals it rests on awaits an independent review
-  (#413). All the ln 2 comes from one factor, W²a² = 2(D − 3)·2^(−2/(D−3))·F,
+  multiple zeta value that is not a product, ζ(5, 3). Its six free master integrals of weight 8 were derived again by a second
+  code (#413); the other entries of the table await #475. All the ln 2 comes from one factor, W²a² = 2(D − 3)·2^(−2/(D−3))·F,
   with F free of ln 2.
 - **Mode.** At large D the throat moves rigidly and the mode is (r/a) e^{1 − r²/a²} in the nearly flat region outside.
 - **Threshold.** 1/W is the slope of the type I lifetime law between collapse and expansion; published runs in D = 4, 5, 6

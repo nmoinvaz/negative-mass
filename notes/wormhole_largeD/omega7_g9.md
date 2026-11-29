@@ -120,7 +120,7 @@ the closed form identified by PSLQ term by term. The reduction's check of the id
 boundary terms agrees to 28.5 digits on the grid used, below the 30 declared, and the cause is not known."* The disclosure of
 the use of AI goes in the opening line of that section in plain words, as AGENTS.md says.
 
-For the order-by-order notes: Ω₇ and f₈ above are *derived* from #378's table (modulo that table, not independently reviewed),
+For the order-by-order notes: Ω₇ and f₈ above are *derived* from #378's table (modulo that table, whose six free weight-8 masters #413 re-derived independently; the rest await #475),
 equal to the *identified* forms of #315. The coefficient of ζ(5, 3) is −413696 = −2¹²·101. It is the sum of 10
 contributions of the monomials of I_final (and of 17 of the masters of the translation); ζ(5, 3) enters through weight-8 masters
 only, 98 of the 124 of #378's table, with coefficients α·π, α rational; no single contribution carries the factor 101 (#439).

@@ -41,6 +41,14 @@ The ζ(5, 3) coefficients of the 98 masters (the coefficient of πζ(5, 3)) are 
 **Where ζ(5, 3) enters.** In the multiple zeta values, at weight 8 (the relations leave it free there: 63 of 64). In the masters, at integrand weight 8 (value weight 9), the weight of the masters of G₉: all six free masters carry it, so Ω₇ (from G₉) is the first order in which it can appear. Whether it does is G₉'s question (#379), not this task's.
 
 
+**Independent review (#413,** [`omega7_weight8_review.md`](omega7_weight8_review.md)**).** The six closed forms were derived again,
+independently of this note's code: a separate implementation of the Beta-integral and Euler-sum route (generators as holomorphic
+polynomials, reduction by the Data Mine table `mzvlow.h`) gives all 24 coefficients exactly as above, by two routes of its own, and
+agrees with a 25-digit quadrature of each definition to 5·10⁻¹⁸ or better. The reviewer had read the table before computing (not
+blind). The route shares the Beta integral and the Euler-sum idea with this note, not its code, relation solver or MZV module. The
+coordinator's 45-digit quadrature of ⟨lt⁵θC⟩ and ⟨lt³θ³C⟩ agrees with the closed forms to 44.6 and 46.0 digits (raw `I413-mac-review`).
+The other 118 weight-8 entries, which come from the relation system, await #475.
+
 ## The derivation
 
 Notation as `omega6_masters.md`: lt = ln(2 cos θ), C = Cl₂(π − 2θ), D₃ = Cl₃(π − 2θ) + ¾ζ(3), K₂ = ∫₀^θ lt², P₁₂ = Re S₁,₂(−e^{2iθ}), ⟨f⟩ = ∫₀^{π/2}f dθ; z = e^{2iθ}, f = ln(1 + z) = lt + iθ, S_{n,p} the Nielsen polylogarithms of −z; a master has the weight of its integrand and the value π × (a constant of that weight).
