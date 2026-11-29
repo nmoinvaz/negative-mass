@@ -21,7 +21,7 @@ COMMANDS
         --lines=RE,RE        the zeros on the line (to --linetol, default 1e-8), real parts (P4)
         --npairs=N           the number of off-line pairs (P5)
         --ptol=1e-9          the planted zeros' tolerance (P3); --symtol=1e-9 the image tolerance (P5)
-        --mutate=NAME        noimage | wrongimage | shiftref | lineshift | coarse (README section 6)
+        --mutate=NAME        noimage | wrongimage | shiftref | lineshift | coarse | fakepole (README section 6)
   --refine=TAG --data=DIR --tag=T [--which=off|all] [--samebar=1e-8] [--half=0.02] [--kt60] [--kt60bar=1e-9] [--symtol=1e-9]
         the zeros of the plain run TAG (an M 32 record in DIR/pairs.jsonl) at this layout: H1 polish (same zero within --samebar), H2 a small box around each
         (N = 1, the box's zero equals the polish to 1e-9), H3 the image offset of the pair, H4 the polish at kt 60
@@ -35,7 +35,7 @@ Checks (a `CHECK` line each; the exit status is 1 if one fails):
   P4 lines    the zeros on the line (|Im - omega| <= 1e-7): their number is len(--lines), each equals one of --lines to --linetol
   P5 pairs    the zeros off the line are --npairs pairs, each member the image of the other to --symtol
   P6 poles    no zero within 1e-3 of a candidate pole (a cancelled pole, not a zero of det)
-  P7 account  N = zeros on the line + 2 x pairs
+  P7 account  N = zeros on the line + 2 x pairs (skipped with --noaccount, as in the small boxes of --refine)
 """
 import cmath
 import json
@@ -49,7 +49,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import ghost_dd as G  # noqa: E402
 
-MUTS = ("noimage", "wrongimage", "shiftref", "lineshift", "coarse")
+MUTS = ("noimage", "wrongimage", "shiftref", "lineshift", "coarse", "fakepole")
 
 
 def load_cache(path, layout):
@@ -113,9 +113,10 @@ def analyse(rec, om, plants_in_box, opts, log, refs=()):
     # P6
     near = [(complex(*q["z"]), q["nearest_candidate_pole"]) for q in rec["zeros"] if q["nearest_candidate_pole"] < 1e-3]
     out.append(("P6 poles", not near, "none within 1e-3 of a candidate pole" if not near else f"within 1e-3 of a candidate pole: {near}"))
-    # P7
+    # P7 (not for the small boxes of --refine, which hold one member of a pair)
     acc = len(line) + 2 * max(npairs, 0)
-    out.append(("P7 account", rec["N"] == acc and npairs >= 0, f"N = {rec['N']} = {len(line)} on the line + 2 x {max(npairs, 0)} pairs = {acc}"))
+    if "noaccount" not in opts:
+        out.append(("P7 account", rec["N"] == acc and npairs >= 0, f"N = {rec['N']} = {len(line)} on the line + 2 x {max(npairs, 0)} pairs = {acc}"))
     summary = dict(line=[[z.real, z.imag] for z in sorted(line, key=lambda z: z.real)],
                    lower=[[z.real, z.imag] for z in lo], upper=[[z.real, z.imag] for z in hi], image_offsets=offs, npairs=npairs)
     return out, summary
@@ -159,6 +160,8 @@ def cmd_locate(st, det, opts, multi, log, refs=()):
     rf = open(raw_path, "a")
     ymax = max(abs(i0), abs(i1))
     Q = [p for _, p in horizon_poles(st) if abs(p.imag) < ymax + 3 * om]
+    if mut == "fakepole":
+        Q = Q + [complex(0.5 * (r0 + r1), 0.5 * (i0 + i1) + 0.1234)]    # a factor (lambda - q) that is no pole of det: a spurious zero of g inside the box
     nev = [0, 0.0]
     t0 = time.time()
 
@@ -256,6 +259,7 @@ def cmd_refine(st, det, opts, log):
         for key in ("lines", "npairs", "plantpair", "plantline"):
             o.pop(key, None)
         o["ptol"] = "1e-9"
+        o["noaccount"] = "1"
         sub = G_box(st, det, o, log, [z])
         checks.append((f"H2 box z{k}", sub == 0, f"half-width {half}: N = 1, the zero within {opts.get('reftol', 1e-9)} of the polish (the run's CHECK lines above)"))
     if len(zs) >= 2 and opts.get("which") != "all":
