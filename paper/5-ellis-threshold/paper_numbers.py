@@ -35,6 +35,7 @@ LD = os.path.join(HERE, "..", "..", "notes", "wormhole_largeD")
 MUTATIONS = {
     "k_D4": ("expansion", "1/H linear in tau: k = 2.0000, tau_s = 17.8902", "1/H linear in tau: k = 2.0001, tau_s = 17.8902"),
     "settled_G": ("settled_g", "delta = 1e-8: 0.235548", "delta = 1e-8: 0.235648"),
+    "d56_M11": ("delta56", "11  2   15.833  1.269752", "11  2   15.833  1.369752"),
     "chain_M38": ("rchain", "1.530e-03  0.243018", "1.530e-03  0.244018"),
     "member_M12": ("member", "      12  0.237622   0.047732", "      12  0.237722   0.047732"),
     "spectrum_zero": ("spectrum", "zero at W = -2.61874 +0.15269i", "zero at W = -1.61874 +0.15269i"),
@@ -89,6 +90,7 @@ SRC = {
     "restart": read(EV, "settled_mass_restart_output.txt"),
     "rchain": read(EV, "settled_mass_restart_chain_output.txt"),
     "rchain_t": read(EV, "settled_mass_restart_chain_tables_output.txt"),
+    "delta56": read(EV, "settled_mass_delta_d56_output.txt"),
     "spectrum": read(EV, "ellis_spectrum_output.txt"),
     "route": read(EV, "settled_mass_route_output.txt"),
     "d56": read(EV, "settled_mass_d56_output.txt"),
@@ -677,6 +679,18 @@ mr = [float(x) for x in re.findall(r"^\s+0\.005\s+grid\s+\d+\s+([0-9.]+)\s+[0-9.
 check(m38 is not None and dec387 is not None and len(mr) == 9, f"#387's M(38), dM per decade and nine M / r_th rows ({len(mr)})")
 printed(f"settles at\n${float(m38[1]):.4f}a$, still rising by ${sci(float(dec387[1]), 1)}$ per decade of $\\delta$", "#387's M at t_dep = 38 and its rise per decade")
 printed(f"stays between ${min(mr):.4f}$ and\n${max(mr):.4f}$ (\\#387)", "#387's M / r_th range, t_dep = 22 .. 38")
+
+# #298: G's settled mass against the stall member at D = 5, 6 (finest h, k = 2; delta = 1e-6 and 1e-11)
+d56r = {}
+for D_ in (5, 6):
+    blk_ = SRC["delta56"].split(f"== D = {D_}:", 1)[1].split("\n==", 1)[0]
+    for e_ in (6, 11):
+        m_ = re.search(rf"^\s+{e_}\s+2\s+[0-9.]+\s+([0-9.]+)\s+[0-9.]+\s+[-+0-9.]+\s+[0-9.e-]+\s+\|\s+([0-9.]+)\s", blk_, re.M)
+        d56r[(D_, e_)] = (float(m_[1]), float(m_[2])) if m_ else None
+check(all(v is not None for v in d56r.values()), "#298's rows e = 6, 11 at the finest h, D = 5, 6")
+printed(f"(${d56r[(5, 6)][1]:.3f}a^{{2}}$ to ${d56r[(5, 11)][1]:.3f}a^{{2}}$ and ${d56r[(6, 6)][1]:.3f}a^{{3}}$ to ${d56r[(6, 11)][1]:.3f}a^{{3}}$ as\n"
+        f"$r_{{\\rm th}}$ goes from ${d56r[(5, 6)][0]:.2f}a$ to ${d56r[(5, 11)][0]:.2f}a$ and from ${d56r[(6, 6)][0]:.2f}a$ to ${d56r[(6, 11)][0]:.2f}a$)", "#298's M and r_th range")
+check(re.search(r"\[FAIL\] PROP-5", SRC["delta56"]) is not None and re.search(r"\[FAIL\] PROP-6", SRC["delta56"]) is not None, "#298: PROP fails at D = 5 and 6 (not proportional)")
 
 # #272: the linear spectrum beyond the unstable mode (notes/wormhole_evolution/ellis_spectrum_output.txt)
 so = SRC["spectrum"]
