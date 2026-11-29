@@ -217,6 +217,81 @@ def main():
             if a is not None and b is not None and "U0" in a["boxes"] and "U0" in b["boxes"]:
                 ca, cb = cnum(a, "U0"), cnum(b, "U0")
                 say(f"C4 (layouts {layouts[D][0]} and {layouts[D][1]}, U0 l = {l}, D = {D})", ca[1] and cb[1] and ca[0] == cb[0], f"{ca[0]} and {cb[0]}")
+    for D in (4, 5, 6, 10):
+        for l in (1, 2):
+            lays = sorted((m.group(1) for k in recs for m in [re.fullmatch(rf"cnt_D{D}_(M\d+)_U0wide_l{l}", k)] if m and "U0" in recs[k]["boxes"]),
+                          key=lambda m: int(m[1:]))
+            if len(lays) < 2:
+                continue
+            cs = [(lay, cnum(recs[f"cnt_D{D}_{lay}_U0wide_l{l}"], "U0")) for lay in lays]
+            same = all(c[1][1] for c in cs) and len({c[1][0] for c in cs}) == 1
+            say(f"C4 (layouts {', '.join(lays)}; U0 with aLL = -2.5, l = {l}, D = {D})", same,
+                ", ".join(f"{lay}: {c[0]}" for lay, c in cs) + ("" if same else "; the layouts DISAGREE: not a count at this D"))
+    # ---- line scans on Im = omega (ghost_dd_line.py): a zero or a pole is a jump of pi in the phase of the raw determinant
+    LZ = {}                # (D, l) -> zeros on the line, from the layout-1 scan of the wide U0 box
+    for name in sorted(glob.glob(os.path.join(RAW, "logs", "line_D*.log"))):
+        n = os.path.basename(name)[:-4]
+        t = log(n)
+        mD = re.fullmatch(r"line_D(\d+)_(M\d+)_l(\d)(_\w+)?", n)
+        if t is None or not mD:
+            continue
+        D, lay, l = int(mD.group(1)), mD.group(2), int(mD.group(3))
+        zs = [(float(a), float(b)) for a, b in re.findall(r"a zero on the line at (\S+) \+ i omega \((\S+)\)", t)]
+        mj = re.search(r"^(\d+) jumps of pi: (\d+) at candidate poles \((\d+) on the line in the range\), (\d+) zeros", t, re.M)
+        ex = exit_code(t)
+        mdr = re.search(r"phase drift (\S+) rad per unit Re \(mod pi\); largest deviation of a step from it (\S+) rad", t)
+        info = (f"{mj.group(3)} poles and {mj.group(4)} zeros ({', '.join(f'{z[0]:.10f}' for z in zs) or 'none'}); drift {mdr.group(1)} rad per unit Re, "
+                f"largest step deviation {mdr.group(2)} rad") if mj and mdr else "no summary line"
+        if n == "line_D4_M64_l0_qy":
+            say(f"line scan control ({n}, l = 0, (q,y) form, grid on the zero)", None, f"exit {ex}: the grid point Re = 0 is on the zero of det T, random phase, step test fails (declared; rerun shifted)")
+        elif n == "line_D4_M64_l0_pm":
+            say(f"C5 line control ({n}: CLD's (p,m) form, l = 0: the pole -0.2277 and no zero)", ex == 0 and mj is not None and mj.group(3) == "1" and mj.group(4) == "0", info)
+        elif n == "line_D4_M64_l0_qy_shift":
+            say(f"C5 line control ({n}: (q,y) form, l = 0: the pole -0.2277 and the zero of det T at 0 to 1e-9)",
+                ex == 0 and mj is not None and mj.group(3) == "1" and mj.group(4) == "1" and abs(zs[0][0]) < 1e-9, info)
+        else:
+            say(f"line scan ({n}, D = {D}, l = {l}, {lay})", ex == 0 and mj is not None and mj.group(2) == mj.group(3), info)
+            suffix = n[len(f"line_D{D}_{lay}_l{l}"):]
+            if lay in ("M48", "M64") and ex == 0 and suffix in ("", "_h025") and not (suffix == "" and (D, l) in LZ):
+                LZ[(D, l)] = [z[0] for z in zs]      # sorted order of the logs puts the finer scan (_h025) after the base one: it replaces it
+    t = log("dev_line_D4_M64_l0_qy_signT")
+    if t is not None:
+        mj = re.search(r"^(\d+) jumps of pi: (\d+) at candidate poles .*, (\d+) zeros", t, re.M)
+        say("C9 line scan, --mutate=signT (dev_line_D4_M64_l0_qy_signT)", None,
+            f"exit {exit_code(t)}, {mj.group(2)} pole and {mj.group(3)} zero found as unmutated: the scan is BLIND to signT (jump positions do not depend on the sign of T)" if mj else "no summary")
+    t = mutation("line_D4_M64_l0_pm_poleshift", "candidate list moved by +0.3")
+    if t is not None:
+        mm = re.search(r"poles without a jump: (\[.*\])", t)
+        say("C9 line_D4_M64_l0_pm_poleshift reading", mm is not None and "a zero on the line" in t, f"candidate without a jump {mm.group(1) if mm else 'none'}; the unlisted jump read as a zero: {'a zero on the line' in t}")
+    a, b = (log(f"line_D4_{lay}_l2") for lay in ("M64", "M48"))
+    if a is not None and b is not None:
+        ja, jb = (re.findall(r"jump of pi in \(\S+ \S+\): (a zero|the candidate pole)", t) for t in (a, b))
+        say("C4 (layouts M64 and M48, line scan l = 2, D = 4)", ja == jb and len(ja) > 0, f"{len(ja)} jumps ({ja.count('a zero')} zero) at both")
+    # accounting of the wide U0 counts: count = zeros on the line + an even number off it (a zero and its image under lambda -> conj(lambda) + 2 i omega)
+    for key in sorted(k for k in recs if re.fullmatch(r"cnt_D\d+_M\d+_U0wide_l\d", k)):
+        m = re.fullmatch(r"cnt_D(\d+)_(M\d+)_U0wide_l(\d)", key)
+        D, lay, l = int(m.group(1)), m.group(2), int(m.group(3))
+        if "U0" not in recs[key]["boxes"] or lay == "M64":
+            continue
+        c = cnum(recs[key], "U0")
+        zl = LZ.get((D, l))
+        if zl is None:
+            say(f"wide U0 accounting (D = {D}, l = {l}, {lay})", None if c[0] != 0 else True, f"count {c[0]}; line scan not available: {'odd, at least one zero on the line' if c[0] % 2 else 'even'}")
+            continue
+        left = c[0] - len(zl)
+        bad = left < 0 or left % 2 == 1
+        say(f"wide U0 accounting (D = {D}, l = {l}, {lay})", False if bad else (None if left > 0 else True),
+            f"count {c[0]} = {len(zl)} on the line + {left} off it" + ("" if bad else f" ({left // 2} image pairs, " + ("not located)" if left > 0 else "none)"))
+            + ("; parity VIOLATED: off-line zeros come in image pairs" if bad else "; parity ok"))
+    # ---- the candidate poles on Im = omega (ghost_dd_poleprobe.py): S = -1 a pole, 0 regular
+    for l in (1, 2):
+        t = log(f"probe_D4_M64_l{l}")
+        if t is None:
+            continue
+        for m in re.finditer(r"^\s+(pole|regular point[^:]*?) (\S+) \+ i omega: S = (\S+): (.*)$", t, re.M):
+            say(f"probe (D = 4, l = {l}, {m.group(1)} {float(m.group(2)):+.4f} + i omega)", None, f"S = {m.group(3)}: {m.group(4)}")
+        mc = re.search(r"^controls .*: (ok|FAIL)", t, re.M)
+        say(f"probe controls (D = 4, l = {l})", mc is not None and mc.group(1) == "ok", mc.group(0) if mc else "no controls line")
     # ---- located zeros (C5), the same zero at other layouts (C5b) and at kt = 60 (C6)
     zp = os.path.join(RAW, "counts", "zeros.jsonl")
     if os.path.exists(zp):
@@ -238,9 +313,19 @@ def main():
             ("pol_D4_M64_kt60_l1_B", "kt = 60", 1e-9),
             ("pol_D4_M48_l2", "layout 2 (M 48)", None), ("pol_D4_M80_l2", "layout 3 (M 80)", None), ("pol_D4_M64_kt60_l2", "kt = 60", 1e-9),
             ("pol_D5_M64_l2", "layout 2 (M 64)", None), ("pol_D5_M48_kt60_l2", "kt = 60", 1e-9),
-            ("pol_D10_M32_l1", "layout 2 (M 32)", None), ("pol_D10_M48_kt60_l1", "kt = 60", 1e-9))
+            ("pol_D10_M32_l1", "layout 2 (M 32)", None), ("pol_D10_M48_kt60_l1", "kt = 60", 1e-9),
+            ("pol_D4_M48_l2_line", "layout 2 (M 48)", None), ("pol_D4_M80_l2_line", "layout 3 (M 80)", None),
+            ("pol_D4_M64_kt60_l2_line", "kt = 60", 1e-9),
+            ("pol_D5_M48_kt60_l2_line", "kt = 60", 1e-9), ("pol_D5_M48_kt60_l1_line_a", "kt = 60", 1e-9), ("pol_D5_M48_kt60_l1_line_b", "kt = 60", 1e-9),
+            ("pol_D6_M48_kt60_l1_line_a", "kt = 60", 1e-9), ("pol_D6_M48_kt60_l1_line_b", "kt = 60", 1e-9), ("pol_D6_M48_kt60_l2_line", "kt = 60", 1e-9),
+            ("pol_D10_M48_kt60_l1_line_a", "kt = 60", 1e-9), ("pol_D10_M48_kt60_l1_line_b", "kt = 60", 1e-9), ("pol_D10_M48_kt60_l2_line", "kt = 60", 1e-9))
     WHICH = {"pol_D4_M48_l1_U": "U (l = 1, in U0)", "pol_D4_M80_l1_U": "U (l = 1, in U0)", "pol_D4_M64_kt60_l1_U": "U (l = 1, in U0)",
-             "pol_D4_M48_l1_B": "B (l = 1, in B with aLL = -2.5)", "pol_D4_M64_kt60_l1_B": "B (l = 1, in B with aLL = -2.5)"}
+             "pol_D4_M48_l1_B": "B (l = 1, in B with aLL = -2.5)", "pol_D4_M64_kt60_l1_B": "B (l = 1, in B with aLL = -2.5)",
+             "pol_D4_M48_l2_line": "L (l = 2, on Im = omega)", "pol_D4_M80_l2_line": "L (l = 2, on Im = omega)",
+             "pol_D4_M64_kt60_l2_line": "L (l = 2, on Im = omega)"}
+    for nm in ("pol_D5_M48_kt60_l2_line", "pol_D5_M48_kt60_l1_line_a", "pol_D5_M48_kt60_l1_line_b", "pol_D6_M48_kt60_l1_line_a", "pol_D6_M48_kt60_l1_line_b",
+               "pol_D6_M48_kt60_l2_line", "pol_D10_M48_kt60_l1_line_a", "pol_D10_M48_kt60_l1_line_b", "pol_D10_M48_kt60_l2_line"):
+        WHICH[nm] = f"L{nm[-1] if nm[-2] == '_' else ''} (l = {nm[nm.index('_l') + 2]}, on Im = omega)"
     for name, what, lim in POLS:
         t = log(name)
         if t is None:
