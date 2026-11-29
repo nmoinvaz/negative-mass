@@ -31,7 +31,7 @@ Not covered (§5): the parts of (F_∞, C) space off the grid, solutions that ar
 approach to η = 0 that is not a leading power (since #185: flat, oscillating or non-monomial approaches, H_EL). Closure on a global
 solution is moot: there is none to close. Closure on η > η₀ fails for every solution with a limit (#172).
 The pairs of the scan are all realized as germs at infinity (#180: every (F_∞ ≠ 0, C) is, for η₀ ≥ η_R(F_∞, C), and the germ
-is unique; *certified*, independent review pending, #416). The answer No is about the continuation of those germs to η = 0. For
+is unique; *certified*, independently reviewed, #416). The answer No is about the continuation of those germs to η = 0. For
 the pairs whose η_R exceeds 200 the scan's start at η = 200 is outside what #180 certifies (#417).
 
 ## 1. The equation and how it is integrated

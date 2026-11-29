@@ -5,8 +5,10 @@ November 2026, issue [#180](https://github.com/nmoinvaz/negative-mass/issues/180
 continues [`conical_attraction.md`](conical_attraction.md) (#168: Theorems A and B, Lemmas 1 and 2, the link M10) and
 answers its "Not claimed" line. Status words as in AGENTS.md: **proved** (every step written here), **certified**
 (computer-assisted: an exact rational computation whose code is named), **checked symbolically**, **numerical
-evidence**, **conditional**. The computer-assisted parts need an independent review before they are relied on; it has
-not been done (§10).
+evidence**, **conditional**. The computer-assisted parts need an independent review before they are relied on; it was
+done for Proposition 6 and Theorem D by #416 ([`conical_params_review.md`](conical_params_review.md)): the five bounds re-derived by
+hand and equal to §2's, Theorem D's conditions reimplemented in exact rationals and equal to the certificate's at every η_R of the
+table; the interval code of `E_bound` and #168's constants are not covered.
 
 ## Answer
 
@@ -229,7 +231,9 @@ statement behind injectivity.
 
 ## 6. The η_R table
 
-`eta_R(F_inf, C)` is the first integer η₀ at which the five conditions of Theorem D hold in exact rationals (F_∞ > 0;
+`eta_R(F_inf, C)` is an integer η₀ at which the five conditions of Theorem D hold in exact rationals, and the first one except at
+the 27 pairs (F_∞ = 1.5: 57 against the table's 58; F_∞ = 3: 100 against 101) where the box condition holds one integer below the
+search's start `isqrt(1000(1 + f²)) + 1` (#416; checked with this script's `certificate`) (F_∞ > 0;
 F_∞ < 0 is (−F_∞, −C)). The full table (980 pairs, with the recheck at 1.5 η_R and 2 η_R) is `eta_table.csv` in the raw
 folder; the printout below is columns of it.
 
@@ -268,7 +272,8 @@ folder; the printout below is columns of it.
 
 Reading the table (numbers from `table_stats.py` on `eta_table.csv`, raw folder `logs/table_stats.txt`). Two regimes.
 (a) The box condition σ₀(1 + F_∞²) ≤ 1/1000 gives η₀ ≥ ⌈√(1000(1 + F_∞²))⌉, and η_R equals it at C = 0 for 27 of the 28
-values of F_∞ (F_∞ = 3: 101 against 100); it is the floor of the whole table (32 at F_∞ = 0.001). (b) Where |C| is
+values of F_∞ (F_∞ = 3: 101 against 100, because the search starts at `isqrt(1000(1 + f²)) + 1`; the first integer is 100, and at
+F_∞ = 1.5 it is 57 where the table has 58, #416); it is the floor of the whole table (32 at F_∞ = 0.001). (b) Where |C| is
 large, c* = F_∞² + 15 − 4C/F_∞ is large and the c-faces need η₀²/4 ≳ |c*|, so η_R ≈ 4√(|C|/F_∞): over the 300 pairs with
 F_∞ ≤ 1 and |C| ≥ 3000 the ratio of η_R to 4√(|C|/F_∞) is in [1.040, 1.054]. This is why η_R is largest at small F_∞ and
 large |C|.
@@ -359,7 +364,8 @@ The hypotheses of J5 that stay assumed: Theorem A and Lemma 2 of #168, the conti
 4. The continuity of Φ on B: argued in §3 (uniform tails), not computed.
 5. In Theorem E, the existence of finite constants k, k′, k″ (suprema of analytic functions on a compact set). Not explicit.
 6. The hand estimates (i)–(v) of Proposition 6. The code evaluates R and tests |I| ≤ R on eight data (max ratio 0.761); it does not
-   prove the estimate. The proof is the five integrals written in §2, and it needs the independent review of §10's opening line.
+   prove the estimate. The proof is the five integrals written in §2, and it needs the independent review of §10's opening line. Reviewed by #416: the five integrals re-derived by hand,
+   K_E = 1 re-derived by hand with a margin of 1.7; the table is blind to R_i, R_iv, R_v (breaking any of them moves 0 of 980 pairs).
 7. For F_∞ < 0: Theorem C. The evenness of N is checked (`symmetry`); the transfer of C ↦ −C uses the uniqueness of the series (item 1).
 
 **Shared machinery** (the checks are not independent of these): P's coefficients and `Iv` (`ca.cubic_params`, #168),
@@ -368,7 +374,7 @@ its own RK4 and its own Newton on the printed a-form, so it shares N (through `s
 (1), the fixed-point e or the link (5). `phase` extraction is shared by the planted and real integrators, so a slip in
 it fires many checks (see `phi1-6` in §11).
 
-**Error bars.** η_R is the first integer at which an exact-rational certificate holds: a rigorous sufficient value, not a
+**Error bars.** η_R is an integer at which an exact-rational certificate holds (the first, except at 27 pairs, §6): a rigorous sufficient value, not a
 threshold. The truth can be smaller. R is an upper bound for I, not an estimate. Any "ratio" printed (|I|/R) is a measured
 ratio of the true I to that bound, not an error.
 

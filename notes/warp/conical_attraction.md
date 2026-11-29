@@ -26,11 +26,11 @@ O(u) on the "huge root" of the cubic N = 0 in F″. A Gronwall bootstrap with ex
 | η → −∞ | mirror image (N contains η only as η²) | **checked symbolically** (#159) |
 | cited theorem (Aulbach, LNM 1058) | not used; the book's data confirmed, theorem number and hypotheses *(unverified)* (§6) | *(unverified)* |
 | numerical comparison | the inequalities of Theorem A hold along 15 integrations; the direct integration of N = 0 agrees to 9e-12 | **numerical evidence** |
-| every pair realized (#180) | η₀ ≥ η_R(F_∞, C), exact rationals | **certified** (independent review pending, #416) |
+| every pair realized (#180) | η₀ ≥ η_R(F_∞, C), exact rationals | **certified** (independently reviewed, #416) |
 
 **Realized (#180, [`conical_params.md`](conical_params.md)):** every pair (F_∞ ≠ 0, C ∈ ℝ) is the limit data of a
 solution of N = 0 on [η₀, ∞) for every integer η₀ ≥ η_R(F_∞, C) (Theorem D there: **certified** in exact rational
-arithmetic, independent review pending (#416); conditional on Theorem A, Lemma 2 and Theorem B above, on Poincaré–Miranda, and
+arithmetic, independently reviewed (#416); conditional on Theorem A, Lemma 2 and Theorem B above, on Poincaré–Miranda, and
 on N = 8ρ⁶D). The solution is unique in Theorem A's class (Theorem E there: **proved**, with non-explicit analytic constants),
 and (F_∞, C) is a complete invariant of the germ at infinity. η_R is ≤ 200 for 263 of the 980 tabulated pairs; for small
 |F_∞| and large |C| it is larger (maximum 1319640 (F_∞ = 0.001, C = −10⁸)). Not claimed: anything about solutions without a
