@@ -17,7 +17,7 @@ The third h runs in 1.9 h, not 4 h, and closes the three-h order: p*ₕ = 1.2657
 e ≥ 10 both sides cross r_min = 2 at the same τ = 15.75 ± 0.03: the tuned throat's own radius grows through 2. FA and ED fail, and RA (7.1e-4, expansion side alone 1.3e-3)
 compares numbers that saturate. What the locus does give is the mechanism: the unstable mode's growth rate follows r_th(t)/W to −0.8 … +1.5 % over t = 7 to 11 (CMP3, both h)
 while r_th grows by 26 % (1.267 → 1.593) at a speed ṙ = dr_th/dτ ≈ 0.09. The collapse-side lifetime is the time at which the mode reaches 10 % of r_th plus −0.42 ± 0.02
-(e ≥ 4.5), and its slope per decade rises from 0.71 to 1.05 over e = 3 to 11 as r_th/W does: G's fitted 0.99 is that average, not one e-fold.
+(e ≥ 4.5), and its slope per decade rises from 0.71 to 1.05 over e = 3 to 11 as r_th/W does: G's fitted 0.99 is that average, not one e-fold. *Update from #324* (`departure_lifetime.md`): the departure here is ε = 0.1 in units of a (|odd| = ε δ₀/δ), not of r_th. In windows of two decades the slopes of τ_dep at h = 0.00125 are 0.584 … 0.997 against r_th/W 0.591 … 0.975, so 1/λ equals r_th(τ_dep)/W within −1.1 … +2.2 %.
 
 **The drift** is not a constant speed at B = 0.1: ṙ falls 0.0938, 0.0872, 0.0790 at t = 8, 10, 12 (two h agree to 1e-5, window part 5e-4) and #255's fit does not converge (κ → 0). At B ≤ 0.03 the resolution part of ṙ(8) is removed by subtracting the B = 0 value at the same h (#352); B = 0.04 and above are not tested.
 Where it converges (B ≤ 0.07) ṙ∞ ∝ B^2.7 (0.02 to 0.04) and B^2.4 (0.04 to 0.07), against B^3.16 at D = 5; the local ṙ(8) ∝ B^2.7 (0.04 to 0.07), B^2.2 (0.07 to 0.1) and B^1.1 (0.1 to 0.2).

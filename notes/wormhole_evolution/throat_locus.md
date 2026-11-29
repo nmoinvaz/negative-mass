@@ -64,6 +64,11 @@ locus t slope 0.87088 (+2.9 %: the lapse e^{f/2} = 1.025 at the locus), diagonal
 
 ## The slope in the locus's proper time
 
+*Update from #324* ([`departure_lifetime.md`](departure_lifetime.md)): for D = 6 the lifetime is defined by the departure time of the
+mode. Its slope in windows of two decades is r_th(τ_dep)/W within −1.1 … +2.2 % for the deviation ε of the tuned throat (in units of a),
+and +3.4 … +5.6 % above it for ε r_th. At D = 4, #225's level lifetime on the expansion side is τ_dep + 2.046 (±0.003, e = 3 to 11), on
+the collapse side + 1.257 … 1.274; at D = 5 the offset drifts (expansion +1.44 → +1.30).
+
 | D | h | locus τ slope ± OLS SE | collapse, expansion | fit spread | rel. to 1/W | locus t slope | diagonal t (#40) |
 |---|---|---|---|---|---|---|---|
 | 4 | 0.02 | 0.849542 ± 0.000249 | 0.849923, 0.849160 | [0.848178, 0.852161] | +4.13e-3 | 0.870881 | 0.898291 |
@@ -175,7 +180,7 @@ t = 11 to 15; the h = 0.02, 0.01, 0.005 pairs agree to 3 digits) with the e-fold
    Why: it plants #151's T(γ₁) r_th in the evolution (#39's recommended task 1, #42), and supplies T(γ₁) at D = 5, where CMP1 sits at −1.9 %. Acceptance: static at second order; λ within 1 % of T(γ₁) r_th (D = 4); at D = 5 λ against W/r_th and the asymmetric correction reported. Depends on: this note.
 3. **The scale drift at D = 5.** What: find what sets dr_th/dt ≈ +0.02 per unit t at D = 5 (and the relaxation at D = 4) from the pulse's normal and ghost energy, and whether it persists as h falls and as B changes. Why: it makes the lifetime a non-log law at D = 5 and 6.
    Acceptance: r_th(t) of the member against a prediction from the data's energies, or the dependence on B (0.04, 0.1, 0.2) measured at D = 5. Depends on: this note.
-4. **G at D = 6 on the locus** (with #228's third h): the locus slope and the member's drift at D = 6. Acceptance: the pair rate against W/r_th(t); RA at the two finest h. Depends on: #228.
+4. **G at D = 6 on the locus** (with #228's third h; done in #228 and #324): the locus slope and the member's drift at D = 6. Acceptance: the pair rate against W/r_th(t); RA at the two finest h. Depends on: #228.
    Done by #228: the pair rate follows r_th(t)/W to −0.8 … +1.5 % over t = 7 to 11; RA at the two finest h is 7.1e-4.
 5. **The class bound of the expanding side.** What: rerun D = 5 A = 0.05 with X large enough for the locus to reach τ_s/τ_end ≤ 1.2 (X ≈ 160), to see whether KX's FT class holds. Acceptance: class and k at two h. Depends on: this note.
 

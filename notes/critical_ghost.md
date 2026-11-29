@@ -217,6 +217,12 @@ generic family, the lifetime against ln|p − p*|, and comparison with the linea
   - A planted drift of 0.1 makes the diagonal read +7.8 %.
   - At D = 5 the throat radius grows during the stall (1.07 to 1.20 a). The mode's rate follows W/r_th(t), so the
     series' slope (+21 %) averages over a drifting member.
+  - *Update from #324* (`wormhole_evolution/departure_lifetime.md`; *numerical evidence*): G's lifetime read as the departure time of its
+    mode (deviation ε of the tuned throat, from pairs at two δ by linearity). At D = 4 the slope over e = 3–11 is 0.8492 (#225: 0.8495)
+    and the level lifetime is τ_dep + 2.046; at D = 5 the slope in windows of two decades is r_th(τ_dep)/W within −0.8 … 0.0 %; at
+    D = 6 within −1.1 … +2.2 %, with r_th(τ_dep)/W growing from 0.54 to 1.05 over e = 3 to 11. With the deviation ε r_th the D = 6 slope
+    is 3.4 … 5.6 % higher because the threshold grows with the throat. The pair means carry the mode at their roundoff offset (c = 0.47 …
+    1.44 at D = 6), as #393 found at D = 5.
 - **Update from #255** (`wormhole_evolution/throat_drift.md`; *numerical evidence*; the coordinator's rerun gives the same
   48 verdicts):
   - At D = 5 the tuned state's throat radius grows at a speed that approaches ṙ∞ = 0.026 a per unit proper time at B = 0.1

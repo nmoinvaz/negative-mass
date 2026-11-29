@@ -35,6 +35,7 @@ LD = os.path.join(HERE, "..", "..", "notes", "wormhole_largeD")
 MUTATIONS = {
     "k_D4": ("expansion", "1/H linear in tau: k = 2.0000, tau_s = 17.8902", "1/H linear in tau: k = 2.0001, tau_s = 17.8902"),
     "settled_G": ("settled_g", "delta = 1e-8: 0.235548", "delta = 1e-8: 0.235648"),
+    "dl_a6": ("deplife", "(7 windows: -0.0112, +0.0041", "(7 windows: -0.0212, +0.0041"),
     "c2_M54": ("rchain2", "1.055615  0.248481  0.235390    0.2237", "1.055615  0.249481  0.235390    0.2237"),
     "b6_nul": ("b6static", "(-1.3335e-04 against", "(-1.4335e-04 against"),
     "edge_0175": ("edge395", "0.175  -5.100039e-03", "0.175  -6.100039e-03"),
@@ -102,6 +103,7 @@ SRC = {
     "b6static": read(EV, "drift_b6_static_output.txt"),
     "rchain2": read(EV, "settled_mass_restart_chain2_output.txt"),
     "egrid": read(EV, "settled_mass_prompt_edge_grid_output.txt"),
+    "deplife": read(EV, "departure_lifetime_output.txt"),
     "spectrum": read(EV, "ellis_spectrum_output.txt"),
     "route": read(EV, "settled_mass_route_output.txt"),
     "d56": read(EV, "settled_mass_d56_output.txt"),
@@ -689,6 +691,14 @@ mr = [float(x) for x in re.findall(r"^\s+0\.005\s+grid\s+\d+\s+([0-9.]+)\s+[0-9.
 check(m38 is not None and dec387 is not None and len(mr) == 9, f"#387's M(38), dM per decade and nine M / r_th rows ({len(mr)})")
 printed(f"settles at\n${float(m38[1]):.4f}a$, still rising by ${sci(float(dec387[1]), 1)}$ per decade of $\\delta$", "#387's M at t_dep = 38 and its rise per decade")
 printed(f"stays between ${min(mr):.4f}$ and\n${max(mr):.4f}$ (\\#387)", "#387's M / r_th range, t_dep = 22 .. 38")
+
+# #324: the departure-time lifetime (departure_lifetime_output.txt, the ABS reading: eps in units of a)
+def _win(tag):
+    m_ = re.search(rf"\] {tag}: .*?\(7 windows: ([^)]+)\)", SRC["deplife"])
+    return [float(x) for x in m_[1].split(",")] if m_ else None
+wa6, wa5 = _win("MAINa6"), _win("MAINa5")
+check(wa6 is not None and wa5 is not None, "#324's ABS windows at D = 5, 6")
+printed(f"within ${100 * min(wa6):.1f}\\%$ to ${100 * max(wa6):+.1f}\\%$ in $D=6$ and ${100 * min(wa5):.2f}\\%$ to ${100 * max(wa5):.2f}\\%$ in $D=5$ (\\#324)", "#324's departure slopes")
 
 # #410: the detachment on #286's 0.001 grid (settled_mass_prompt_edge_grid_output.txt)
 dg = {h_: re.search(rf"\[pass\] DET h = {h_}: the edge leaves p\*_h between B = ([0-9.]+) and ([0-9.]+); #286's stall ends between ([0-9.]+) and ([0-9.]+)", SRC["egrid"]) for h_ in ("0.005", "0.01")}
