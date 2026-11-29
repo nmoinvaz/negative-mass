@@ -18,7 +18,7 @@ is a polynomial or a smooth weight in y. The matrices are real, so eigenvalues a
 
     python notes/warp/tanh_spectrum.py [--part=reduce,angular,radial,vc,planted,shift,window,tanh,conv] [--sigmas=2,4]
                                        [--ms=0.5,1.5,...] [--procs=4] [--raw=DIR] [--quick]
-                                       [--p=SIG:P,...] [--npan=N] [--convtol=1e-7]
+                                       [--p=SIG:P,...] [--npan=N] [--convtol=1e-7] [--planted_ms=1.5,2.5]
     python notes/warp/tanh_spectrum.py --controls          every --mutate control, each must make its checks fail
 
 Parts:
@@ -915,6 +915,7 @@ def main():
     ap.add_argument("--p", default="", help="radial size p of discretisation A per sigma R, e.g. 8:200,16:400")
     ap.add_argument("--npan", type=int, default=0, help="radial panels of discretisation A (default 160)")
     ap.add_argument("--convtol", type=float, default=1e-7, help="the conv check's threshold")
+    ap.add_argument("--planted_ms", default="", help="the m of planted and shift, e.g. 1.5,2.5 (default 0.5,1.5,2.5; #473)")
     args = ap.parse_args()
     MUT = args.mutate
     if MUT and MUT not in MUTATIONS:
@@ -927,6 +928,8 @@ def main():
         cfg["npan"] = args.npan
         cfg["pnpan"] = args.npan
     cfg["psized"] = bool(args.p or args.npan)
+    if args.planted_ms:                                   # #473: one sector of planted or shift at a time
+        cfg["planted_ms"] = [float(x) for x in args.planted_ms.split(",")]
     cfg["psigmas"] = [float(s_) for s_ in args.sigmas.split(",")] if args.p else []
     if MUT == "trunc":
         cfg.update({"dK": 2, "p": 8})
