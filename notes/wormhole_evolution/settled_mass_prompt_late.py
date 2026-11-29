@@ -537,7 +537,7 @@ HS = (0.01, 0.005)
 PH = (0.01, 0.005)
 SIDES = ("m", "p")
 results = []
-PL = dict(rel_rm=2e-3, rel_r=2e-3, dxm=0.25, rob_rel={0.01: 1e-2, 0.005: 3e-3}, rob_order=(3.0, 5.0), dead_cells=3)
+PL = dict(thr_rel=2e-2, thr_x=1.5, rel_rm=2e-3, rel_r=2e-3, dxm=0.25, rob_rel={0.01: 1e-2, 0.005: 3e-3}, rob_order=(3.0, 5.0), dead_cells=3)
 
 
 def check(cid, text, ok, detail="", gate=True):
@@ -566,6 +566,19 @@ def info_end(cr, info, first_j, h):
 
 
 ROBERR = {}
+
+
+def throat_cross(thr, tscale=1.0):
+    """First t (times tscale; a mutation hook) at which the throat radius exceeds PL.thr_x, interpolated linearly; None if it never does."""
+    r = thr["r"]
+    k = np.where(r > PL["thr_x"])[0]
+    if len(k) == 0:
+        return None
+    k = int(k[0])
+    if k == 0:
+        return float(thr["t"][0]) * tscale
+    t0, t1, r0, r1 = thr["t"][k - 1], thr["t"][k], r[k - 1], r[k]
+    return float(t0 + (PL["thr_x"] - r0) / (r1 - r0) * (t1 - t0)) * tscale
 
 
 def planted_checks(raw):
@@ -699,6 +712,22 @@ def analyze_cmd(raw, bs=None, hs=None, planted=True):
                           abs(xa - xb) <= max(0.02 * xb, 0.1), f"x+ {xa:.3f} and {xb:.3f}")
                 elif c1["end"] != c2["end"]:
                     check("HA3", f"B {B:g} side {side}: the end of the crossings has the same cause at both h", False, f"{c1['end']} and {c2['end']}")
+    for B in BS:
+        for side in SIDES:
+            if (B, HS[0], side) in S and (B, HS[1], side) in S:
+                ta, tb = S[(B, HS[0], side)]["thr"], S[(B, HS[1], side)]["thr"]
+                if len(ta["t"]) < 2 or len(tb["t"]) < 2:
+                    check("HA4", f"B {B:g} side {side}: the throat series exists at both h", False, f"slices {len(ta['t'])} and {len(tb['t'])}")
+                    continue
+                sh = 1.03 if MUT == "ha_shift" else 1.0
+                tc = min(ta["t"][-1], tb["t"][-1])
+                ra, rb = float(np.interp(tc, ta["t"], ta["r"])) * sh, float(np.interp(tc, tb["t"], tb["r"]))
+                check("HA4", f"B {B:g} side {side}: the throat radius at the last common t = {tc:.2f}, h = {HS[0]:g} against {HS[1]:g} (bar {PL['thr_rel']:g} relative)",
+                      abs(ra - rb) <= PL["thr_rel"] * abs(rb), f"{ra:.5f} and {rb:.5f}, relative {abs(ra - rb) / abs(rb):.2e}")
+                xa, xb = throat_cross(ta, sh), throat_cross(tb, 1.0)
+                same = (xa is None) == (xb is None) and (xa is None or abs(xa - xb) <= max(0.02 * xb, 0.1))
+                check("HA5", f"B {B:g} side {side}: the t at which the throat radius first exceeds {PL['thr_x']:g} agrees (bar max(2 %, 0.1)), or is absent at both", same,
+                      f"{xa} and {xb}")
     bad = [r for r in results if not r[1] and r[2]]
     print(f"\n{len(results)} checks, failed {[r[0] for r in bad]}; mutation {MUT}")
     return 1 if bad else 0
