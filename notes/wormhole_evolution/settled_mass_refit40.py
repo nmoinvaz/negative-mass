@@ -126,7 +126,7 @@ def trend(ms, res):
 
 def specs(inp, hs):
     """The member subsets: P40 is the issue's (S267 and S387 at the finer h, S400 at both); the others are declared variants (reported, they gate nothing)."""
-    h5, h1 = max(hs), min(hs)
+    h5, h1 = min(hs), max(hs)               # h5: the finer h (0.005), h1: the coarser (0.01)
     sel = lambda name, h=None, drop=(): [m for m in inp if m["set"] == name and (h is None or m["h"] == h) and m["label"] not in drop]       # noqa: E731
     odd = ("t36", "t38", "t56")          # gamma_1 on 3 and 4 radii at 36, 38; the data's floor at 56 (#400's note)
     sp = {"P40": dict(S267=sel("S267", h5), S387=sel("S387", h5), S400=sel("S400")),
@@ -209,7 +209,7 @@ def planted_inputs(inp, M0c, extra=None, noise=0.0, seed=3):
 
 def planted_checks(inp, M0, hs):
     """Planted truth through the same code path (`specs`, `run_fits`): the relation itself, with noise, with an offset on one corner (the fold that holds that corner out must miss), with a drift in t_dep."""
-    h5 = max(hs)
+    h5 = min(hs)
     M0c = M0[h5]
     M0p = {h: M0c for h in hs}                      # one M_0 for all h, so the fixed and the free fit have the same truth
     bar = CRIT["bar_held"]
