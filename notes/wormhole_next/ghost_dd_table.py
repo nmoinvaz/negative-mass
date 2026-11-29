@@ -246,6 +246,8 @@ def main():
             say(f"line scan control ({n}, l = 0, (q,y) form, grid on the zero)", None, f"exit {ex}: the grid point Re = 0 is on the zero of det T, random phase, step test fails (declared; rerun shifted)")
         elif n == "line_D4_M64_l0_pm":
             say(f"C5 line control ({n}: CLD's (p,m) form, l = 0: the pole -0.2277 and no zero)", ex == 0 and mj is not None and mj.group(3) == "1" and mj.group(4) == "0", info)
+        elif n == "line_D4_M64_l0_pm_poleshift":
+            continue                                     # a mutation, read in the C9 rows below
         elif n == "line_D4_M64_l0_qy_shift":
             say(f"C5 line control ({n}: (q,y) form, l = 0: the pole -0.2277 and the zero of det T at 0 to 1e-9)",
                 ex == 0 and mj is not None and mj.group(3) == "1" and mj.group(4) == "1" and abs(zs[0][0]) < 1e-9, info)
@@ -271,7 +273,7 @@ def main():
     for key in sorted(k for k in recs if re.fullmatch(r"cnt_D\d+_M\d+_U0wide_l\d", k)):
         m = re.fullmatch(r"cnt_D(\d+)_(M\d+)_U0wide_l(\d)", key)
         D, lay, l = int(m.group(1)), m.group(2), int(m.group(3))
-        if "U0" not in recs[key]["boxes"] or lay == "M64":
+        if "U0" not in recs[key]["boxes"]:
             continue
         c = cnum(recs[key], "U0")
         zl = LZ.get((D, l))
