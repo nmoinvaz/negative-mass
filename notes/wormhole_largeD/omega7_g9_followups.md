@@ -146,7 +146,7 @@ u-growth does produce an error ∝ u_V on this grid, but the plants do not repro
 
 | acceptance clause | result |
 |---|---|
-| a planted case reproduces the V scan to a digit | **not met**: PLANT fails (1.3e-37 to 1.9e-28 of u_V at V 18 for g = 1 … lt⁴, 3e-120 for g = C, lt·C; the real floor at N 40 is 5.6e-91) |
+| a planted case reproduces the V scan to a digit | **not met**: PLANT fails (1.3e-37 to 1.9e-28 of u_V at V 18 for g = 1 … lt⁴, 2.7e-120 and 4.1e-120 for g = C, lt·C; the real floor at N 40 is 5.6e-91) |
 | RD6 ≥ 30 on a grid at V 18 after the cause is removed | met, NS2: 47.02 (N 48), 56.43 (N 56), and 49.17 at V 20 (N 56) |
 | a mutation that reintroduces the cause fires | met: `n_low` (N 48, 56 replaced by 40) fires NS1 and NS2 |
 
@@ -163,7 +163,7 @@ Stage 2 and 3 checks, run of record (`run_02_stage2.log`; V = 18, 20 and N as st
 | NS0 | RD6 of #379 at N 40, V 14…24 within 0.15 | 30.5, 41.5, 28.4, 11.7, −0.0 | pass |
 | NS1 | per step N → N + 8 the floor falls ≥ 1e6 | ratios 7.2e-15, 2.4e-19, 3.9e-10 (V 18); worst 3.88e-10 | pass |
 | NS2 | RD6 ≥ 30 at (48, 18), (56, 18), (56, 20) | 47.02, 56.43, 49.17 | pass |
-| NS3 | N 48, 56 agree below the floor (V 14, 16) | 30.47 / 30.47, 42.53 / 42.53 | pass |
+| NS3 | N 48, 56 agree within 0.15 digit (V 14, 16) | 30.47 / 30.47, 42.53 / 42.53 | pass |
 | DPS | 140 against 200 digits at N 40 | 1.0e-41, 1.1e-41 | pass |
 | IND0 | g_ind against nested `mp.quad`, ≥ 50 digits | 77.2 to 80.7 | pass |
 | IND0g | grid end integrals against the same, ≥ 25 digits | 48.6 to 50.5 | pass |
