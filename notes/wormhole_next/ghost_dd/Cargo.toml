@@ -1,0 +1,29 @@
+[package]
+name = "ghost_dd"
+version = "0.1.0"
+edition = "2021"
+description = "Double-double test field with angular momentum l on choptuik-large-d's critical solution (issue #350): a copy of hp/modecount_cx's test field with the l(l + n - 1) term"
+
+[lib]
+name = "ghostdd"
+crate-type = ["cdylib"]
+
+[workspace]
+
+[dependencies]
+# choptuik-large-d's hp/ at 794247c8, extracted beside this checkout (negative-mass-i350-cld); read-only
+hpk = { package = "hpkernel", path = "../../../../negative-mass-i350-cld/hp", default-features = false }
+# the versions CLD's modecount_cx pins
+multidouble = "=5.1.0"
+multishoot = "=4.1.0"
+pyo3 = { version = "0.30", features = ["extension-module"] }
+numpy = "0.30"
+rayon = "1.10"
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "fat"
+debug = false
+# not stripped: the stripped Mach-O fails to load on macOS 27 (as hp/Cargo.toml)
+strip = false

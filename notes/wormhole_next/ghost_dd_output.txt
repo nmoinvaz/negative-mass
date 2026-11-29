@@ -1,0 +1,240 @@
+PASS  C0a (l = 0 (p,m) = CLD, D = 4 M 64, 4 rates): 4 of 4 rates equal bit for bit (exit 1: the kt = 36 structure spread, amendment A1)
+PASS  C9 ctl0_D4_M64_shift: CLD's rate moved by 1e-13: exit 1 (the check must fail)
+PASS  C0b (q,y)/(p,m) = det T x const, D = 4 M 48 kt 60: spread of ln 6.2e-13, of the phase 1.0e-10; without det T 1.93e-01
+PASS  C0c (flat r^l, D = 4, l = 1): worst 1.0e-27
+PASS  C0c (flat r^l, D = 4, l = 2): worst 1.3e-27
+PASS  C0c (flat r^l, D = 4, l = 3): worst 1.5e-27
+PASS  C0c (flat r^l, D = 5, l = 1): worst 6.0e-28
+PASS  C0c (flat r^l, D = 5, l = 2): worst 7.1e-28
+PASS  C0c (flat r^l, D = 5, l = 3): worst 8.2e-28
+PASS  C0c (flat r^l, D = 6, l = 1): worst 1.1e-27
+PASS  C0c (flat r^l, D = 6, l = 2): worst 1.2e-27
+PASS  C0c (flat r^l, D = 6, l = 3): worst 1.4e-27
+PASS  C0c (flat r^l, D = 10, l = 1): worst 1.5e-27
+PASS  C0c (flat r^l, D = 10, l = 2): worst 1.7e-27
+PASS  C0c (flat r^l, D = 10, l = 3): worst 1.8e-27
+PASS  C9 flat_D4_l1_noL: noL: exit 1 (the check must fail) (worst 1.00e+00)
+PASS  C9 flat_D4_l1_signL: signL: exit 1 (the check must fail) (worst 7.05e+00)
+PASS  C9 flat_D4_l1_noqrec: noqrec: exit 1 (the check must fail) (worst 1.51e-01)
+PASS  C9 flat_D4_l1_noterm: noterm: exit 1 (the check must fail) (worst 9.90e-01)
+PASS  C9 flat_D4_l2_signT: signT l = 2: exit 1 (the check must fail) (worst 5.53e+00)
+PASS  C9 flat_D4_l3_signT: signT l = 3: exit 1 (the check must fail) (worst 8.07e-01)
+PASS  C0d (kc + 20, ks + 50, D = 4, l = 1): worst change 0.0e+00
+PASS  C0d (kc + 20, ks + 50, D = 4, l = 2): worst change 0.0e+00
+PASS  C0d (kc + 20, ks + 50, D = 5, l = 1): worst change 0.0e+00
+PASS  C0d (kc + 20, ks + 50, D = 5, l = 2): worst change 0.0e+00
+PASS  C0d (kc + 20, ks + 50, D = 6, l = 1): worst change 0.0e+00
+PASS  C0d (kc + 20, ks + 50, D = 6, l = 2): worst change 0.0e+00
+PASS  C0d (kc + 20, ks + 50, D = 10, l = 1): worst change 0.0e+00
+PASS  C0d (kc + 20, ks + 50, D = 10, l = 2): worst change 0.0e+00
+PASS  C9 serc_D4_l1_kc8: kc = 8: exit 1 (the check must fail)
+PASS  C0e (against #36's float64 code, kt 60, D = 4, l = 1): worst 6.4e-13
+PASS  C0e (against #36's float64 code, kt 60, D = 4, l = 2): worst 6.2e-13
+PASS  C0e (against #36's float64 code, kt 60, D = 5, l = 1): worst 5.2e-13
+PASS  C0e (against #36's float64 code, kt 60, D = 5, l = 2): worst 5.5e-13
+PASS  C0e (against #36's float64 code, kt 60, D = 6, l = 1): worst 5.2e-11
+PASS  C0e (against #36's float64 code, kt 60, D = 6, l = 2): worst 7.1e-10
+PASS  C0e (against #36's float64 code, kt 60, D = 10, l = 1): worst 3.7e-11
+PASS  C0e (against #36's float64 code, kt 60, D = 10, l = 2): worst 1.4e-10
+PASS  C9 xchk_D4_l1_noL: noL: exit 1 (the check must fail) (worst 1.60e-01)
+PASS  C9 xchk_D4_l1_signL: signL: exit 1 (the check must fail) (worst 2.76e-01)
+PASS  C9 xchk_D4_l1_noterm: noterm: exit 1 (the check must fail) (worst 9.88e-01)
+PASS  C1 (mu_0, D = 4, M64): -0.3651202372007, difference from section 1.3 -1.33e-15
+FAIL  C1 (mu_0, D = 4, M48): -0.3651202704690, difference from section 1.3 -3.33e-08
+PASS  C1 (mu_0, D = 5, M48): -0.4430361582119, difference from section 1.3 -1.67e-16
+PASS  C1 (mu_0, D = 5, M64): -0.4430361582136, difference from section 1.3 -1.63e-12
+PASS  C1 (mu_0, D = 6, M48): -0.5052240827037, difference from section 1.3 -8.88e-16
+PASS  C1 (mu_0, D = 6, M64): -0.5052240827037, difference from section 1.3 +4.88e-15
+PASS  C1 (mu_0, D = 10, M48): -0.6761242034300, difference from section 1.3 -1.01e-12
+PASS  C1 (mu_0, D = 10, M32): -0.6761242034300, difference from section 1.3 -9.91e-13
+PASS  C9 mu0_D4_M64_signT: T -> -T at l = 0: exit 1 (the check must fail)
+PASS  C1b (planted real zero -0.17): difference +0.0e+00
+PASS  C9 mu0_D4_M64_zplant_tol: the finder's tolerance 1e-3: exit 1 (the check must fail)
+PASS  C2 (B0 count, l = 0, D = 4, M64): 2 (winding +2.0000), resolved, 84 determinants
+PASS  C3 (planted pair in B0, l = 0, D = 4): 2 -> 4 (winding +4.0000), resolved
+PASS  C4 (layouts M64 and M48, B0 l = 0, D = 4): 2 and 2
+PASS  count (B0, l = 1, D = 4, M64): 0 (winding -0.0000), resolved, 14 determinants
+PASS  C3 (planted pair in B0, l = 1, D = 4): 0 -> 2 (winding +2.0000), resolved
+PASS  C4 (layouts M64 and M48, B0 l = 1, D = 4): 0 and 0
+PASS  count (B0, l = 2, D = 4, M64): 0 (winding -0.0000), resolved, 15 determinants
+PASS  C3 (planted pair in B0, l = 2, D = 4): 0 -> 2 (winding +2.0000), resolved
+PASS  C4 (layouts M64 and M48, B0 l = 2, D = 4): 0 and 0
+PASS  C2 (B0 count, l = 0, D = 5, M48): 2 (winding +2.0000), resolved, 94 determinants
+PASS  C3 (planted pair in B0, l = 0, D = 5): 2 -> 4 (winding +4.0000), resolved
+PASS  count (B0, l = 1, D = 5, M48): 0 (winding -0.0000), resolved, 14 determinants
+PASS  C3 (planted pair in B0, l = 1, D = 5): 0 -> 2 (winding +2.0000), resolved
+PASS  C4 (layouts M48 and M64, B0 l = 1, D = 5): 0 and 0
+PASS  count (B0, l = 2, D = 5, M48): 0 (winding -0.0000), resolved, 13 determinants
+PASS  C3 (planted pair in B0, l = 2, D = 5): 0 -> 2 (winding +2.0000), resolved
+PASS  C4 (layouts M48 and M64, B0 l = 2, D = 5): 0 and 0
+PASS  C2 (B0 count, l = 0, D = 6, M48): 2 (winding +2.0000), resolved, 67 determinants
+PASS  C3 (planted pair in B0, l = 0, D = 6): 2 -> 4 (winding +4.0000), resolved
+PASS  count (B0, l = 1, D = 6, M48): 0 (winding -0.0000), resolved, 17 determinants
+PASS  C3 (planted pair in B0, l = 1, D = 6): 0 -> 2 (winding +2.0000), resolved
+PASS  C4 (layouts M48 and M64, B0 l = 1, D = 6): 0 and 0
+PASS  count (B0, l = 2, D = 6, M48): 0 (winding -0.0000), resolved, 15 determinants
+PASS  C3 (planted pair in B0, l = 2, D = 6): 0 -> 2 (winding +2.0000), resolved
+PASS  C4 (layouts M48 and M64, B0 l = 2, D = 6): 0 and 0
+PASS  C2 (B0 count, l = 0, D = 10, M48): 2 (winding +2.0000), resolved, 69 determinants
+PASS  C3 (planted pair in B0, l = 0, D = 10): 2 -> 4 (winding +4.0000), resolved
+PASS  count (B0, l = 1, D = 10, M48): 0 (winding -0.0000), resolved, 16 determinants
+PASS  C3 (planted pair in B0, l = 1, D = 10): 0 -> 2 (winding +2.0000), resolved
+PASS  C4 (layouts M48 and M32, B0 l = 1, D = 10): 0 and 0
+PASS  count (B0, l = 2, D = 10, M48): 0 (winding -0.0000), resolved, 16 determinants
+PASS  C3 (planted pair in B0, l = 2, D = 10): 0 -> 2 (winding +2.0000), resolved
+PASS  C4 (layouts M48 and M32, B0 l = 2, D = 10): 0 and 0
+PASS  count (B0 with aLL = -2.5, l = 1, D = 4; layouts M64 and M48): 2 (winding +2.0000, 51 det.) and 2 (winding +2.0000, 51 det.)
+PASS  count (B0 with aLL = -2.5, l = 2, D = 4; layouts M64 and M48): 2 (winding +2.0000, 66 det.) and 2 (winding +2.0000, 67 det.)
+PASS  count (B0 with aLL = -2.5, l = 1, D = 5; layouts M48 and M64): 0 (winding -0.0000, 35 det.) and 0 (winding -0.0000, 35 det.)
+PASS  count (B0 with aLL = -2.5, l = 2, D = 5; layouts M48 and M64): 2 (winding +2.0000, 36 det.) and 2 (winding +2.0000, 36 det.)
+PASS  count (B0 with aLL = -2.5, l = 1, D = 6; layouts M48 and M64): 0 (winding -0.0000, 59 det.) and 0 (winding -0.0000, 47 det.)
+PASS  count (B0 with aLL = -2.5, l = 2, D = 6; layouts M48 and M64): 0 (winding -0.0000, 54 det.) and 0 (winding -0.0000, 36 det.)
+PASS  count (B0 with aLL = -2.5, l = 1, D = 10; layouts M48 and M32): 2 (winding +2.0000, 48 det.) and 2 (winding +2.0000, 43 det.)
+PASS  count (B0 with aLL = -2.5, l = 2, D = 10; layouts M48 and M32): 0 (winding -0.0000, 47 det.) and 0 (winding +0.0000, 43 det.)
+PASS  C7 (candidate near 0.16 + 0.81 i, D = 4, l = 1: B0 type box (-0.4451, 0.30) x (-omega/2, omega/2); M64 and M48): count 0 (winding -0.0000) and count 0 (winding -0.0000): absent
+PASS  count (U0wide, l = 1, D = 10, M32): 2 (winding +2.0000), resolved, 103 determinants
+PASS  count (U0wide, l = 2, D = 10, M32): 3 (winding +3.0000), resolved, 94 determinants
+PASS  count (U0, l = 1, D = 10, M48): 0 (winding +0.0000), resolved, 40 determinants
+PASS  count (U0, l = 2, D = 10, M48): 0 (winding +0.0000), resolved, 39 determinants
+PASS  count (U0wide, l = 1, D = 10, M48): 3 (winding +3.0000), resolved, 105 determinants
+PASS  count (U0wide, l = 2, D = 10, M48): 4 (winding +4.0000), resolved, 124 determinants
+PASS  count (U0wide, l = 1, D = 10, M64): 2 (winding +2.0000), resolved, 103 determinants
+PASS  count (U0wide, l = 2, D = 10, M64): 3 (winding +3.0000), resolved, 96 determinants
+PASS  count (U0, l = 1, D = 4, M48): 2 (winding +2.0000), resolved, 66 determinants
+PASS  count (U0wide, l = 2, D = 4, M48): 1 (winding +1.0000), resolved, 143 determinants
+PASS  C2 (U0, l = 0, D = 4, M64): 1 (winding +1.0000), resolved, 62 determinants; expected 1
+PASS  C3 (planted in U0, l = 0, D = 4, M64): 1 -> 3 (winding +3.0000), resolved
+PASS  count (U0, l = 1, D = 4, M64): 2 (winding +2.0000), resolved, 66 determinants
+PASS  C3 (planted in U0, l = 1, D = 4, M64): 2 -> 4 (winding +4.0000), resolved
+PASS  count (U0, l = 2, D = 4, M64): 0 (winding +0.0000), resolved, 35 determinants
+PASS  C3 (planted in U0, l = 2, D = 4, M64): 0 -> 2 (winding +2.0000), resolved
+PASS  count (U0wide, l = 2, D = 4, M64): 1 (winding +1.0000), resolved, 143 determinants
+PASS  C2 (full, l = 0, D = 4, M64): 0 (winding +0.0000), resolved, 74 determinants; expected 0
+PASS  C3 (planted in full, l = 0, D = 4, M64): 0 -> 2 (winding +2.0000), resolved
+PASS  count (full, l = 1, D = 4, M64): 0 (winding +0.0000), resolved, 57 determinants
+PASS  C3 (planted in full, l = 1, D = 4, M64): 0 -> 2 (winding +2.0000), resolved
+PASS  count (full, l = 2, D = 4, M64): 0 (winding +0.0000), resolved, 50 determinants
+PASS  C3 (planted in full, l = 2, D = 4, M64): 0 -> 2 (winding +2.0000), resolved
+PASS  count (U0, l = 1, D = 5, M48): 0 (winding +0.0000), resolved, 57 determinants
+PASS  count (U0, l = 2, D = 5, M48): 0 (winding +0.0000), resolved, 31 determinants
+PASS  count (U0wide, l = 1, D = 5, M48): 4 (winding +4.0000), resolved, 112 determinants
+PASS  count (U0wide, l = 2, D = 5, M48): 1 (winding +1.0000), resolved, 79 determinants
+PASS  count (U0wide, l = 1, D = 5, M64): 4 (winding +4.0000), resolved, 112 determinants
+PASS  count (U0wide, l = 2, D = 5, M64): 1 (winding +1.0000), resolved, 79 determinants
+PASS  count (U0wide, l = 1, D = 6, M32): 4 (winding +4.0000), resolved, 106 determinants
+PASS  count (U0wide, l = 2, D = 6, M32): 3 (winding +3.0000), resolved, 95 determinants
+PASS  count (U0, l = 1, D = 6, M48): 0 (winding +0.0000), resolved, 53 determinants
+PASS  count (U0, l = 2, D = 6, M48): 0 (winding +0.0000), resolved, 42 determinants
+PASS  count (U0wide, l = 1, D = 6, M48): 6 (winding +6.0000), resolved, 149 determinants
+PASS  count (U0wide, l = 2, D = 6, M48): 5 (winding +5.0000), resolved, 134 determinants
+PASS  count (U0wide, l = 1, D = 6, M64): 4 (winding +4.0000), resolved, 108 determinants
+PASS  count (U0wide, l = 2, D = 6, M64): 3 (winding +3.0000), resolved, 84 determinants
+PASS  C4 (layouts M64 and M48, U0 l = 1, D = 4): 2 and 2
+PASS  C4 (layouts M48, M64; U0 with aLL = -2.5, l = 2, D = 4): M48: 1, M64: 1
+PASS  C4 (layouts M48, M64; U0 with aLL = -2.5, l = 1, D = 5): M48: 4, M64: 4
+PASS  C4 (layouts M48, M64; U0 with aLL = -2.5, l = 2, D = 5): M48: 1, M64: 1
+FAIL  C4 (layouts M32, M48, M64; U0 with aLL = -2.5, l = 1, D = 6): M32: 4, M48: 6, M64: 4; the layouts DISAGREE: not a count at this D
+FAIL  C4 (layouts M32, M48, M64; U0 with aLL = -2.5, l = 2, D = 6): M32: 3, M48: 5, M64: 3; the layouts DISAGREE: not a count at this D
+FAIL  C4 (layouts M32, M48, M64; U0 with aLL = -2.5, l = 1, D = 10): M32: 2, M48: 3, M64: 2; the layouts DISAGREE: not a count at this D
+FAIL  C4 (layouts M32, M48, M64; U0 with aLL = -2.5, l = 2, D = 10): M32: 3, M48: 4, M64: 3; the layouts DISAGREE: not a count at this D
+PASS  line scan (line_D10_M48_l1, D = 10, l = 1, M48): 4 poles and 2 zeros (-1.9935644962, -0.9997960375); drift -0.7199 rad per unit Re, largest step deviation 0.161 rad
+PASS  line scan (line_D10_M48_l1_h025, D = 10, l = 1, M48): 4 poles and 2 zeros (-1.9935644962, -0.9997960375); drift -0.7764 rad per unit Re, largest step deviation 0.039 rad
+PASS  line scan (line_D10_M48_l2, D = 10, l = 2, M48): 4 poles and 1 zeros (-1.9999913965); drift -0.7039 rad per unit Re, largest step deviation 0.168 rad
+PASS  line scan (line_D10_M48_l2_h025, D = 10, l = 2, M48): 4 poles and 1 zeros (-1.9999913965); drift -0.7601 rad per unit Re, largest step deviation 0.041 rad
+PASS  line scan (line_D4_M48_l2, D = 4, l = 2, M48): 3 poles and 1 zeros (-2.1159374828); drift +0.2613 rad per unit Re, largest step deviation 0.025 rad
+PASS  C5 line control (line_D4_M64_l0_pm: CLD's (p,m) form, l = 0: the pole -0.2277 and no zero): 1 poles and 0 zeros (none); drift +0.1080 rad per unit Re, largest step deviation 0.001 rad
+n/a   line scan control (line_D4_M64_l0_qy, l = 0, (q,y) form, grid on the zero): exit 1: the grid point Re = 0 is on the zero of det T, random phase, step test fails (declared; rerun shifted)
+PASS  C5 line control (line_D4_M64_l0_qy_shift: (q,y) form, l = 0: the pole -0.2277 and the zero of det T at 0 to 1e-9): 1 poles and 1 zeros (-0.0000000000); drift +0.0956 rad per unit Re, largest step deviation 0.001 rad
+PASS  line scan (line_D4_M64_l2, D = 4, l = 2, M64): 3 poles and 1 zeros (-2.1159374776); drift +0.1711 rad per unit Re, largest step deviation 0.004 rad
+PASS  line scan (line_D5_M48_l1, D = 5, l = 1, M48): 4 poles and 2 zeros (-1.9283364990, -1.0095223058); drift +0.1431 rad per unit Re, largest step deviation 0.003 rad
+PASS  line scan (line_D5_M48_l2, D = 5, l = 2, M48): 4 poles and 1 zeros (-2.0281069587); drift +0.1533 rad per unit Re, largest step deviation 0.003 rad
+PASS  line scan (line_D6_M48_l1, D = 6, l = 1, M48): 5 poles and 2 zeros (-1.9541094601, -1.0023984724); drift -0.2299 rad per unit Re, largest step deviation 0.075 rad
+PASS  line scan (line_D6_M48_l2, D = 6, l = 2, M48): 5 poles and 1 zeros (-2.0091659889); drift -0.2175 rad per unit Re, largest step deviation 0.078 rad
+n/a   C9 line scan, --mutate=signT (dev_line_D4_M64_l0_qy_signT): exit 0, 1 pole and 1 zero found as unmutated: the scan is BLIND to signT (jump positions do not depend on the sign of T)
+PASS  C9 line_D4_M64_l0_pm_poleshift: candidate list moved by +0.3: exit 1 (the check must fail)
+PASS  C9 line_D4_M64_l0_pm_poleshift reading: candidate without a jump [0.07228945061818404]; the unlisted jump read as a zero: True
+PASS  C4 (layouts M64 and M48, line scan l = 2, D = 4): 4 jumps (1 zero) at both
+PASS  wide U0 accounting (D = 10, l = 1, M32): count 2 = 2 on the line + 0 off it (0 image pairs, none); parity ok
+n/a   wide U0 accounting (D = 10, l = 2, M32): count 3 = 1 on the line + 2 off it (1 image pairs, not located); parity ok
+FAIL  wide U0 accounting (D = 10, l = 1, M48): count 3 = 2 on the line + 1 off it; parity VIOLATED: off-line zeros come in image pairs
+FAIL  wide U0 accounting (D = 10, l = 2, M48): count 4 = 1 on the line + 3 off it; parity VIOLATED: off-line zeros come in image pairs
+PASS  wide U0 accounting (D = 10, l = 1, M64): count 2 = 2 on the line + 0 off it (0 image pairs, none); parity ok
+n/a   wide U0 accounting (D = 10, l = 2, M64): count 3 = 1 on the line + 2 off it (1 image pairs, not located); parity ok
+PASS  wide U0 accounting (D = 4, l = 2, M48): count 1 = 1 on the line + 0 off it (0 image pairs, none); parity ok
+PASS  wide U0 accounting (D = 4, l = 2, M64): count 1 = 1 on the line + 0 off it (0 image pairs, none); parity ok
+n/a   wide U0 accounting (D = 5, l = 1, M48): count 4 = 2 on the line + 2 off it (1 image pairs, not located); parity ok
+PASS  wide U0 accounting (D = 5, l = 2, M48): count 1 = 1 on the line + 0 off it (0 image pairs, none); parity ok
+n/a   wide U0 accounting (D = 5, l = 1, M64): count 4 = 2 on the line + 2 off it (1 image pairs, not located); parity ok
+PASS  wide U0 accounting (D = 5, l = 2, M64): count 1 = 1 on the line + 0 off it (0 image pairs, none); parity ok
+n/a   wide U0 accounting (D = 6, l = 1, M32): count 4 = 2 on the line + 2 off it (1 image pairs, not located); parity ok
+n/a   wide U0 accounting (D = 6, l = 2, M32): count 3 = 1 on the line + 2 off it (1 image pairs, not located); parity ok
+n/a   wide U0 accounting (D = 6, l = 1, M48): count 6 = 2 on the line + 4 off it (2 image pairs, not located); parity ok
+n/a   wide U0 accounting (D = 6, l = 2, M48): count 5 = 1 on the line + 4 off it (2 image pairs, not located); parity ok
+n/a   wide U0 accounting (D = 6, l = 1, M64): count 4 = 2 on the line + 2 off it (1 image pairs, not located); parity ok
+n/a   wide U0 accounting (D = 6, l = 2, M64): count 3 = 1 on the line + 2 off it (1 image pairs, not located); parity ok
+n/a   probe (D = 4, l = 1, pole -2.0693 + i omega): S = -1.0007: a pole
+n/a   probe (D = 4, l = 1, pole -1.4554 + i omega): S = -1.0001: a pole
+n/a   probe (D = 4, l = 1, pole -0.8416 + i omega): S = -1.0004: a pole
+n/a   probe (D = 4, l = 1, pole -0.2277 + i omega): S = -0.9997: a pole
+n/a   probe (D = 4, l = 1, regular point (midpoint of two poles) -1.7623 + i omega): S = -0.0006: regular
+PASS  probe controls (D = 4, l = 1): controls (pole -0.2277, midpoint): ok
+n/a   probe (D = 4, l = 2, pole -2.0693 + i omega): S = -1.0102: a pole
+n/a   probe (D = 4, l = 2, pole -1.4554 + i omega): S = -0.9999: a pole
+n/a   probe (D = 4, l = 2, pole -0.8416 + i omega): S = -0.9998: a pole
+n/a   probe (D = 4, l = 2, pole -0.2277 + i omega): S = -0.9999: a pole
+n/a   probe (D = 4, l = 2, regular point (midpoint of two poles) -1.7623 + i omega): S = +0.0003: regular
+PASS  probe controls (D = 4, l = 2): controls (pole -0.2277, midpoint): ok
+PASS  C5 (zero, l = 1, D = 4, lowDn_D4.0000_M64.npz, box [-2.5, 0.08, 0.0, 0.9118], planted run): -2.398026579562+0.445420020347i, converged in 2, power-sum estimate moved by 2.0e-07, inside True
+PASS  C5 control (planted (-0.15+0.5j), l = 1, D = 4, box [-2.5, 0.08, 0.0, 0.9118]): found -0.150000000000+0.500000000000i, estimate moved by 6.7e-10
+PASS  C5 (zero, l = 1, D = 4, lowDn_D4.0000_M64.npz, box [-0.4451, 0.08, 0.9118, 2.7354]): -0.371265760051+2.232536085703i, converged in 2, power-sum estimate moved by 8.1e-09, inside True
+PASS  C5 (zero, l = 1, D = 4, lowDn_D4.0000_M64.npz, box [-0.4451, 0.08, 0.9118, 2.7354]): -0.371265760050+1.414697757800i, converged in 2, power-sum estimate moved by 8.2e-09, inside True
+PASS  C5 (zero, l = 1, D = 4, lowDn_D4.0000_M64.npz, box [-0.4451, 0.08, 0.9118, 2.7354], planted run): -0.371265760051+2.232536085703i, converged in 2, power-sum estimate moved by 8.2e-09, inside True
+PASS  C5 control (planted (-0.2+1.2j), l = 1, D = 4, box [-0.4451, 0.08, 0.9118, 2.7354]): found -0.200000000000+1.200000000000i, estimate moved by 2.0e-08
+PASS  C5 (zero, l = 1, D = 4, lowDn_D4.0000_M64.npz, box [-0.4451, 0.08, 0.9118, 2.7354], planted run): -0.371265760050+1.414697757800i, converged in 2, power-sum estimate moved by 8.3e-09, inside True
+PASS  C5 (zero, l = 1, D = 4, lowDn_D4.0000_M64.npz, box [-2.5, 0.08, 0.0, 0.9118]): -2.398026579562+0.445420020347i, converged in 2, power-sum estimate moved by 2.0e-07, inside True
+PASS  C5 (zero, l = 2, D = 5, down_D5.0000.npz, box [-2.5, 0.08, 0.0, 0.9751]): -1.250319846341+0.784632275012i, converged in 2, power-sum estimate moved by 2.3e-09, inside True
+PASS  C5 control (planted (-0.15+0.5j), l = 2, D = 5, box [-2.5, 0.08, 0.0, 0.9751]): found -0.150000000000+0.500000000000i, estimate moved by 3.4e-10
+PASS  C5 (zero, l = 2, D = 5, down_D5.0000.npz, box [-2.5, 0.08, 0.0, 0.9751], planted run): -1.250319846341+0.784632275012i, converged in 2, power-sum estimate moved by 2.3e-09, inside True
+PASS  C5 (zero, l = 1, D = 10, up_D10.0000.npz, box [-2.5, 0.2593, 0.0, 1.2461]): -1.065425807770+0.788066258198i, converged in 2, power-sum estimate moved by 1.6e-09, inside True
+PASS  C5 control (planted (-0.15+0.5j), l = 1, D = 10, box [-2.5, 0.2593, 0.0, 1.2461]): found -0.150000000000+0.500000000000i, estimate moved by 3.0e-09
+PASS  C5 (zero, l = 1, D = 10, up_D10.0000.npz, box [-2.5, 0.2593, 0.0, 1.2461], planted run): -1.065425807770+0.788066258198i, converged in 2, power-sum estimate moved by 4.3e-09, inside True
+PASS  C5 (zero, l = 2, D = 4, lowDn_D4.0000_M64.npz, box [-2.5, 0.08, 0.0, 0.9118]): -0.640689550604+0.863581773322i, converged in 2, power-sum estimate moved by 2.7e-09, inside True
+PASS  C5 control (planted (-0.15+0.5j), l = 2, D = 4, box [-2.5, 0.08, 0.0, 0.9118]): found -0.150000000000+0.500000000000i, estimate moved by 7.1e-10
+PASS  C5 (zero, l = 2, D = 4, lowDn_D4.0000_M64.npz, box [-2.5, 0.08, 0.0, 0.9118], planted run): -0.640689550604+0.863581773322i, converged in 2, power-sum estimate moved by 2.7e-09, inside True
+PASS  C5b (zero U (l = 1, in U0), layout 2 (M 48), D = 4): -0.371265837411+1.414697590305i, converged in 2, differs from layout 1 by 1.84e-07 (an estimator range, not a bound)
+PASS  C5b (zero U (l = 1, in U0), layout 3 (M 80), D = 4): -0.371265759540+1.414697759014i, converged in 2, differs from layout 1 by 1.32e-09 (an estimator range, not a bound)
+PASS  C6 (zero U (l = 1, in U0), kt = 60, D = 4): -0.371265760050+1.414697757800i, shifted by 2.3e-13 (limit 1e-09)
+PASS  C5b (zero B (l = 1, in B with aLL = -2.5), layout 2 (M 48), D = 4): -2.398026632609+0.445419972080i, converged in 2, differs from layout 1 by 7.17e-08 (an estimator range, not a bound)
+PASS  C6 (zero B (l = 1, in B with aLL = -2.5), kt = 60, D = 4): -2.398026579562+0.445420020347i, shifted by 5.5e-13 (limit 1e-09)
+PASS  C5b (zero (l = 2, D = 4), layout 2 (M 48), D = 4): -0.640689697616+0.863581822092i, converged in 2, differs from layout 1 by 1.55e-07 (an estimator range, not a bound)
+PASS  C5b (zero (l = 2, D = 4), layout 3 (M 80), D = 4): -0.640689549635+0.863581772954i, converged in 2, differs from layout 1 by 1.04e-09 (an estimator range, not a bound)
+PASS  C6 (zero (l = 2, D = 4), kt = 60, D = 4): -0.640689550604+0.863581773322i, shifted by 5.6e-13 (limit 1e-09)
+PASS  C5b (zero (l = 2, D = 5), layout 2 (M 64), D = 5): -1.250319846345+0.784632275008i, converged in 1, differs from layout 1 by 5.50e-12 (an estimator range, not a bound)
+PASS  C6 (zero (l = 2, D = 5), kt = 60, D = 5): -1.250319846341+0.784632275012i, shifted by 3.6e-13 (limit 1e-09)
+PASS  C5b (zero (l = 1, D = 10), layout 2 (M 32), D = 10): -1.065425807770+0.788066258198i, converged in 1, differs from layout 1 by 3.94e-13 (an estimator range, not a bound)
+PASS  C6 (zero (l = 1, D = 10), kt = 60, D = 10): -1.065425807770+0.788066258198i, shifted by 3.9e-13 (limit 1e-09)
+PASS  C5b (zero L (l = 2, on Im = omega), layout 2 (M 48), D = 4): -2.115937482803+1.823616785460i, converged in 2, differs from layout 1 by 1.36e-07 (an estimator range, not a bound)
+PASS  C5b (zero L (l = 2, on Im = omega), layout 3 (M 80), D = 4): -2.115937477574+1.823616922728i, converged in 2, differs from layout 1 by 9.73e-10 (an estimator range, not a bound)
+PASS  C6 (zero L (l = 2, on Im = omega), kt = 60, D = 4): -2.115937477609+1.823616921755i, shifted by 3.3e-14 (limit 1e-09)
+PASS  C6 (zero L (l = 2, on Im = omega), kt = 60, D = 5): -2.028106958724+1.950268961931i, shifted by 7.0e-11 (limit 1e-09)
+PASS  C6 (zero La (l = 1, on Im = omega), kt = 60, D = 5): -1.928336498994+1.950268961931i, shifted by 7.0e-11 (limit 1e-09)
+PASS  C6 (zero Lb (l = 1, on Im = omega), kt = 60, D = 5): -1.009522305820+1.950268961931i, shifted by 7.0e-11 (limit 1e-09)
+PASS  C6 (zero La (l = 1, on Im = omega), kt = 60, D = 6): -1.954109460097+2.087795427599i, shifted by 4.0e-10 (limit 1e-09)
+PASS  C6 (zero Lb (l = 1, on Im = omega), kt = 60, D = 6): -1.002398472395+2.087795427599i, shifted by 4.0e-10 (limit 1e-09)
+PASS  C6 (zero L (l = 2, on Im = omega), kt = 60, D = 6): -2.009165988924+2.087795427599i, shifted by 4.0e-10 (limit 1e-09)
+PASS  C6 (zero La (l = 1, on Im = omega), kt = 60, D = 10): -1.993564496172+2.492260459768i, shifted by 2.3e-10 (limit 1e-09)
+PASS  C6 (zero Lb (l = 1, on Im = omega), kt = 60, D = 10): -0.999796037470+2.492260459768i, shifted by 2.3e-10 (limit 1e-09)
+PASS  C6 (zero L (l = 2, on Im = omega), kt = 60, D = 10): -1.999991396483+2.492260459768i, shifted by 2.3e-10 (limit 1e-09)
+PASS  C8 (floor_D10_M48_l0): 0 sign flips in all draws; largest phase change 0.0e+00
+PASS  C8 (floor_D10_M48_l1): 0 sign flips in all draws; largest phase change 0.0e+00
+PASS  C8 (floor_D4_M64_l0): 0 sign flips in all draws; largest phase change 0.0e+00
+n/a   C8 sensitivity (floor_D4_M64_l0_sens): sensitivity per unit relative change 2.53e+06, 3.61e+06
+PASS  C8 (floor_D4_M64_l1_B): 0 sign flips in all draws; largest phase change 0.0e+00
+PASS  C8 (floor_D4_M64_l1_U): 0 sign flips in all draws; largest phase change 0.0e+00
+PASS  C8 (floor_D4_M64_l2): 0 sign flips in all draws; largest phase change 0.0e+00
+PASS  C8 (floor_D4_M64_l2_line): 0 sign flips in all draws; largest phase change 0.0e+00
+PASS  C8 (floor_D5_M48_l0): 0 sign flips in all draws; largest phase change 0.0e+00
+PASS  C8 (floor_D5_M48_l2): 0 sign flips in all draws; largest phase change 0.0e+00
+PASS  C8 (floor_D6_M48_l0): 0 sign flips in all draws; largest phase change 0.0e+00
+
+7 FAIL: C1 (mu_0, D = 4, M48); C4 (layouts M32, M48, M64; U0 with aLL = -2.5, l = 1, D = 6); C4 (layouts M32, M48, M64; U0 with aLL = -2.5, l = 2, D = 6); C4 (layouts M32, M48, M64; U0 with aLL = -2.5, l = 1, D = 10); C4 (layouts M32, M48, M64; U0 with aLL = -2.5, l = 2, D = 10); wide U0 accounting (D = 10, l = 1, M48); wide U0 accounting (D = 10, l = 2, M48)
