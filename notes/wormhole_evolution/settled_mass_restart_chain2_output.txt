@@ -1,0 +1,328 @@
+
+== Planted cases
+    PLCP corners (1.5, 2.0) -> (2.5, 3.5) h = 0.02: status limit, columns 382, F to 1.557e+06, max |M - 0.3| 1.081e-04, max |x- - x_h| 2.702e-04, max |ln F - kp (x+ - xs)| 2.002e-03
+    PLCP corners (1.5, 2.0) -> (2.5, 3.5) h = 0.01: status limit, columns 763, F to 1.543e+06, max |M - 0.3| 2.658e-05, max |x- - x_h| 6.868e-05, max |ln F - kp (x+ - xs)| 4.922e-04
+    PLCP corners (1.5, 2.0) -> (2.5, 3.5) h = 0.005: status limit, columns 1527, F to 1.567e+06, max |M - 0.3| 6.039e-06, max |x- - x_h| 1.759e-05, max |ln F - kp (x+ - xs)| 1.174e-04
+    PLCP corners (1.5, 2.0) -> (2.5, 3.5) h = 0.0025: status limit, columns 3054, F to 1.571e+06, max |M - 0.3| 1.531e-06, max |x- - x_h| 4.381e-06, max |ln F - kp (x+ - xs)| 2.906e-05
+[pass] PLC1P: exact Schwarzschild (M = 0.3) on the rays through corner 1, evolved to corner 2 and run through the corner chain from there: M recovered, second order, limit reached  (max |M - 0.3| at h = 0.005: 6.04e-06 (bar 0.0001); orders [2.024, 2.138, 1.98] in (1.75, 2.25); status ['limit']; F to [1556575, 1543415, 1567328, 1571390])
+[pass] PLC2P: the same: the horizon's x- to 5e-05 and ln F(x+) to 0.0003 of the exact values  (|dx-| 1.76e-05, |d ln F| 1.17e-04 at h = 0.005)
+    PLD2 target 38: first guess 6.5646e-21 departs at 38.0000; 1 reads, t_dep 37.999998, r_th 1.0217888 (1.0217888), gamma_1 0.046830 (0.046830)
+    PLD2 target 42: first guess 6.5987e-23 departs at 42.0000; 1 reads, t_dep 41.999999, r_th 1.0232252 (1.0232252), gamma_1 0.046590 (0.046590)
+    PLD2 target 46: first guess 6.6329e-25 departs at 46.0000; 1 reads, t_dep 45.999999, r_th 1.0245850 (1.0245850), gamma_1 0.046350 (0.046350)
+    PLD2 target 50: first guess 6.6672e-27 departs at 50.0000; 1 reads, t_dep 50.000000, r_th 1.0258978 (1.0258978), gamma_1 0.046110 (0.046110)
+    PLD2 target 54: first guess 6.7018e-29 departs at 54.0000; 1 reads, t_dep 54.000006, r_th 1.0271802 (1.0271802), gamma_1 0.045870 (0.045870)
+[pass] PLD2: planted pair from a corner at t = 34, first pair readable to 42.5: delta'' from the first pair's odd part puts the first read within 0.1 of every target to t_dep = 54, the loop converges (<= 6 reads, 0.02), and the reader returns the planted r_th and gamma_1 at the measured t_dep  (first guess off by <= 5.65e-06 (bar 0.1), reads <= 1, r_th error 3.4e-12 (bar 5e-05), gamma_1 error 3.4e-12 (bar 1e-05))
+[pass] PLB1: planted members whose M is the frozen relation's value at their departure state: prediction residuals zero to 1e-12  (max |residual| 0.0e+00)
+[pass] PLB2: a planted member 1.5e-4 off the relation is outside the bar and the others inside (the test can fail)  (residuals ['0.0e+00', '0.0e+00', '0.0e+00', '1.5e-04'])
+[pass] PLG: the chain's gate opens only when the file equals its pushed commit's content (equal and pushed: open; edited, absent or unpushed: closed)  (opened [True, False, False, False], wanted [True, False, False, False])
+
+== Members (grid arm, corner 2 at t = 34): departure state, plateau, prediction; t_dep = 54 gating (readable at both h)
+  h       t_dep(target)  delta''     t_dep    r_th       gamma_1   speed     plateau M  M_pred     M - M_pred   npts  status
+  0.005       36        3.858e-21  36.0000  1.028338  0.046554  1.518e-03  0.242335  0.242243  +9.23e-05   [0, 3]  limit
+  0.005       38        4.093e-22  38.0000  1.031325  0.046522  1.531e-03  0.243016  0.242948  +6.79e-05   [4, 4, 5]  limit
+  0.005       40        4.370e-23  39.9999  1.034334  0.046429  1.541e-03  0.243699  0.243640  +5.94e-05   [5, 5]  limit
+  0.005       42        4.699e-24  41.9993  1.037358  0.046290  1.547e-03  0.244383  0.244321  +6.22e-05   [5, 5]  limit
+  0.005       44        5.113e-25  43.9938  1.040385  0.046152  1.552e-03  0.245068  0.245001  +6.66e-05   [5, 5]  limit
+  0.005       46        5.518e-26  46.0015  1.043439  0.046014  1.554e-03  0.245753  0.245686  +6.73e-05   [5, 5]  limit
+  0.005       48        6.100e-27  47.9932  1.046472  0.045879  1.555e-03  0.246434  0.246364  +6.96e-05   [5, 5]  limit
+  0.005       50        6.766e-28  49.9876  1.049510  0.045744  1.555e-03  0.247116  0.247043  +7.23e-05   [5, 5]  limit
+  0.005       52        7.559e-29  51.9811  1.052546  0.045611  1.554e-03  0.247795  0.247721  +7.39e-05   [5, 5]  limit
+  0.005       54        8.280e-30  53.9994  1.055615  0.045477  1.551e-03  0.248481  0.248405  +7.61e-05   [5, 5]  limit
+  0.005       56        9.343e-31  56.0021  1.058643  0.045346  1.534e-03  0.249156  0.249068  +8.76e-05   [5, 5]  limit
+  0.01        36        2.626e-20  36.0000  1.028332  0.046552  1.518e-03  0.242343  0.242250  +9.34e-05   [3]  limit
+  0.01        38        2.786e-21  38.0000  1.031318  0.046520  1.531e-03  0.243028  0.242955  +7.24e-05   [4]  limit
+  0.01        40        2.974e-22  40.0000  1.034327  0.046428  1.540e-03  0.243707  0.243647  +5.97e-05   [5]  limit
+  0.01        42        3.195e-23  42.0003  1.037351  0.046289  1.547e-03  0.244389  0.244328  +6.04e-05   [5, 5]  limit
+  0.01        44        3.445e-24  44.0029  1.040391  0.046150  1.551e-03  0.245077  0.245011  +6.56e-05   [5, 5]  limit
+  0.01        46        3.766e-25  45.9989  1.043427  0.046013  1.554e-03  0.245758  0.245692  +6.65e-05   [5, 5]  limit
+  0.01        48        4.186e-26  47.9856  1.046452  0.045878  1.555e-03  0.246445  0.246369  +7.62e-05   [5, 5]  limit
+  0.01        50        4.542e-27  50.0000  1.049520  0.045742  1.555e-03  0.247130  0.247054  +7.58e-05   [5]  limit
+  0.01        52        5.039e-28  52.0004  1.052566  0.045608  1.554e-03  0.247813  0.247735  +7.84e-05   [5]  limit
+  0.01        54        5.635e-29  53.9962  1.055605  0.045476  1.558e-03  0.248490  0.248417  +7.24e-05   [5, 5]  limit
+  0.01        56        6.400e-30  55.9917  1.058660  0.045344  1.584e-03  0.249170  0.249122  +4.80e-05   [5, 5]  limit
+[pass] REPC2[0.005]: h = 0.005: #387's member t_dep = 38 (its A_1* - delta') evolved to corner 2 and used unchanged as the chain's data: every array of the chain series but the node counts equals #387's to 1e-12, M to 1e-12, first trapped cell (+ corner) equal  (columns 2168 / 2168, max |d| 7.11e-15, |dM| 0.00e+00, event [816, 973] + corner [5152, 4465] against [2883, 3432] + corner [2693, 2398])
+[pass] REPC2[0.01]: h = 0.01: #387's member t_dep = 38 (its A_1* - delta') evolved to corner 2 and used unchanged as the chain's data: every array of the chain series but the node counts equals #387's to 1e-12, M to 1e-12, first trapped cell (+ corner) equal  (columns 1082 / 1082, max |d| 7.11e-15, |dM| 0.00e+00, event [409, 487] + corner [2576, 2232] against [1442, 1716] + corner [1347, 1199])
+[pass] FATE[0.005,36]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 38.33 / 42.91)
+[pass] DEPT[0.005,36]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 1 reads)  (t_dep 36.0000, delta'' 3.858e-21, mode rate 1.126)
+[pass] TRAJ[0.005,36]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0283384 against 1.0283394: -9.79e-07)
+[pass] CHL[0.005,36]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1569260, edge 397/960)
+[pass] CHF[0.005,36]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.31e-05)
+[pass] CHS[0.005,36]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.9e-06, flux 2.0e-07)
+[pass] PREDREP[0.005,36]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.242242704 against 0.242242704; state equal True)
+[pass] BLINDORD[0.005,36]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.005,36]: M within 6e-05 of the frozen relation's prediction from the departure state (t_dep <= 38: not new, post hoc)  (M 0.242335, predicted 0.242243: +9.23e-05; with the issue's M_0: +9.23e-05)
+[pass] CIND[0.005,36]: M of the corner-2 member equals #387's (corner 1) at the same t_dep and h within 3e-05  (M 0.242335 against 0.242337: -1.98e-06; t_dep 36.0000 against 35.9992)
+[pass] CINDr[0.005,36]: r_th(t_dep) of the corner-2 member equals #387's within 2e-05  (1.0283384 against 1.0283390: -5.31e-07)
+[pass] FATE[0.005,38]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 40.33 / 44.79)
+[pass] DEPT[0.005,38]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 1 reads)  (t_dep 38.0000, delta'' 4.093e-22, mode rate 1.125)
+[pass] TRAJ[0.005,38]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0313249 against 1.0313261: -1.20e-06)
+[pass] CHL[0.005,38]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1568787, edge 398/960)
+[pass] CHF[0.005,38]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.45e-05)
+[pass] CHS[0.005,38]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +2.7e-06, flux 2.0e-07)
+[pass] PREDREP[0.005,38]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.242948351 against 0.242948351; state equal True)
+[pass] BLINDORD[0.005,38]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.005,38]: M within 6e-05 of the frozen relation's prediction from the departure state (t_dep <= 38: not new, post hoc)  (M 0.243016, predicted 0.242948: +6.79e-05; with the issue's M_0: +6.79e-05)
+[pass] CIND[0.005,38]: M of the corner-2 member equals #387's (corner 1) at the same t_dep and h within 3e-05  (M 0.243016 against 0.243018: -1.32e-06; t_dep 38.0000 against 38.0044)
+[pass] CINDr[0.005,38]: r_th(t_dep) of the corner-2 member equals #387's within 2e-05  (1.0313249 against 1.0313308: -5.85e-06)
+[pass] FATE[0.005,40]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 42.34 / 46.82)
+[pass] DEPT[0.005,40]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 1 reads)  (t_dep 39.9999, delta'' 4.370e-23, mode rate 1.122)
+[pass] TRAJ[0.005,40]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0343338 against 1.0343350: -1.23e-06)
+[pass] CHL[0.005,40]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1567891, edge 397/960)
+[pass] CHF[0.005,40]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.47e-05)
+[pass] CHS[0.005,40]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +2.6e-06, flux 2.1e-07)
+[pass] PREDREP[0.005,40]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.243640093 against 0.243640093; state equal True)
+[pass] BLINDORD[0.005,40]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[pass] BLIND[0.005,40]: M within 6e-05 of the frozen relation's prediction from the departure state (t_dep <= 38: not new, post hoc)  (M 0.243699, predicted 0.243640: +5.94e-05; with the issue's M_0: +5.94e-05)
+[pass] FATE[0.005,42]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 44.34 / 49.14)
+[pass] DEPT[0.005,42]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 1 reads)  (t_dep 41.9993, delta'' 4.699e-24, mode rate 1.118)
+[pass] TRAJ[0.005,42]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0373577 against 1.0373589: -1.24e-06)
+[pass] CHL[0.005,42]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1567915, edge 396/960)
+[pass] CHF[0.005,42]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.45e-05)
+[pass] CHS[0.005,42]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +2.2e-06, flux 2.1e-07)
+[pass] PREDREP[0.005,42]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.244320958 against 0.244320958; state equal True)
+[pass] BLINDORD[0.005,42]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.005,42]: M within 6e-05 of the frozen relation's prediction from the departure state  (M 0.244383, predicted 0.244321: +6.22e-05; with the issue's M_0: +6.22e-05)
+[pass] FATE[0.005,44]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 46.34 / 51.43)
+[pass] DEPT[0.005,44]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 1 reads)  (t_dep 43.9938, delta'' 5.113e-25, mode rate 1.115)
+[pass] TRAJ[0.005,44]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0403851 against 1.0403863: -1.25e-06)
+[pass] CHL[0.005,44]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1565336, edge 396/960)
+[pass] CHF[0.005,44]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.20e-05)
+[pass] CHS[0.005,44]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change -3.5e-07, flux 2.1e-07)
+[pass] PREDREP[0.005,44]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.245000929 against 0.245000929; state equal True)
+[pass] BLINDORD[0.005,44]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.005,44]: M within 6e-05 of the frozen relation's prediction from the departure state (t_dep <= 38: not new, post hoc)  (M 0.245068, predicted 0.245001: +6.66e-05; with the issue's M_0: +6.66e-05)
+[pass] FATE[0.005,46]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 48.34 / 53.73)
+[pass] DEPT[0.005,46]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 2 reads)  (t_dep 46.0015, delta'' 5.518e-26, mode rate 1.112)
+[pass] TRAJ[0.005,46]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0434392 against 1.0434404: -1.25e-06)
+[pass] CHL[0.005,46]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1562128, edge 397/960)
+[pass] CHF[0.005,46]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.76e-05)
+[pass] CHS[0.005,46]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.7e-06, flux 2.1e-07)
+[pass] PREDREP[0.005,46]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.245685536 against 0.245685536; state equal True)
+[pass] BLINDORD[0.005,46]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.005,46]: M within 6e-05 of the frozen relation's prediction from the departure state  (M 0.245753, predicted 0.245686: +6.73e-05; with the issue's M_0: +6.73e-05)
+[pass] FATE[0.005,48]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 50.34 / 56.00)
+[pass] DEPT[0.005,48]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 2 reads)  (t_dep 47.9932, delta'' 6.100e-27, mode rate 1.109)
+[pass] TRAJ[0.005,48]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0464723 against 1.0464736: -1.25e-06)
+[pass] CHL[0.005,48]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1565239, edge 396/960)
+[pass] CHF[0.005,48]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.91e-05)
+[pass] CHS[0.005,48]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.9e-06, flux 2.1e-07)
+[pass] PREDREP[0.005,48]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.246364309 against 0.246364309; state equal True)
+[pass] BLINDORD[0.005,48]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.005,48]: M within 6e-05 of the frozen relation's prediction from the departure state (t_dep <= 38: not new, post hoc)  (M 0.246434, predicted 0.246364: +6.96e-05; with the issue's M_0: +6.96e-05)
+[pass] FATE[0.005,50]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 52.35 / 58.26)
+[pass] DEPT[0.005,50]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 2 reads)  (t_dep 49.9876, delta'' 6.766e-28, mode rate 1.106)
+[pass] TRAJ[0.005,50]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0495105 against 1.0495117: -1.20e-06)
+[pass] CHL[0.005,50]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1563562, edge 396/960)
+[pass] CHF[0.005,50]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.59e-05)
+[pass] CHS[0.005,50]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +5.1e-07, flux 2.1e-07)
+[pass] PREDREP[0.005,50]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.247043361 against 0.247043361; state equal True)
+[pass] BLINDORD[0.005,50]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.005,50]: M within 6e-05 of the frozen relation's prediction from the departure state  (M 0.247116, predicted 0.247043: +7.23e-05; with the issue's M_0: +7.23e-05)
+[pass] FATE[0.005,52]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 54.35 / 60.51)
+[pass] DEPT[0.005,52]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 2 reads)  (t_dep 51.9811, delta'' 7.559e-29, mode rate 1.102)
+[pass] TRAJ[0.005,52]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0525459 against 1.0525467: -8.36e-07)
+[pass] CHL[0.005,52]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1563594, edge 394/960)
+[pass] CHF[0.005,52]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.65e-05)
+[pass] CHS[0.005,52]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change -2.4e-07, flux 2.1e-07)
+[pass] PREDREP[0.005,52]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.247721338 against 0.247721338; state equal True)
+[pass] BLINDORD[0.005,52]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.005,52]: M within 6e-05 of the frozen relation's prediction from the departure state (t_dep <= 38: not new, post hoc)  (M 0.247795, predicted 0.247721: +7.39e-05; with the issue's M_0: +7.39e-05)
+[pass] FATE[0.005,54]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 56.36 / 62.79)
+[pass] DEPT[0.005,54]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 3 reads)  (t_dep 53.9994, delta'' 8.280e-30, mode rate 1.099)
+[pass] TRAJ[0.005,54]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0556147 against 1.0556163: -1.66e-06)
+[pass] CHL[0.005,54]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1566636, edge 394/960)
+[pass] CHF[0.005,54]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.74e-05)
+[pass] CHS[0.005,54]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.5e-06, flux 2.1e-07)
+[pass] PREDREP[0.005,54]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.248405241 against 0.248405241; state equal True)
+[pass] BLINDORD[0.005,54]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.005,54]: M within 6e-05 of the frozen relation's prediction from the departure state  (M 0.248481, predicted 0.248405: +7.61e-05; with the issue's M_0: +7.61e-05)
+[pass] FATE[0.005,56]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 58.37 / 65.05)
+[pass] DEPT[0.005,56]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 5 reads)  (t_dep 56.0021, delta'' 9.343e-31, mode rate 1.096)
+[pass] TRAJ[0.005,56]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0586426 against 1.0586597: -1.71e-05)
+[pass] CHL[0.005,56]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1571189, edge 395/960)
+[pass] CHF[0.005,56]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (2.41e-05)
+[pass] CHS[0.005,56]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +9.5e-07, flux 2.1e-07)
+[pass] PREDREP[0.005,56]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.249067959 against 0.249067959; state equal True)
+[pass] BLINDORD[0.005,56]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.005,56]: M within 6e-05 of the frozen relation's prediction from the departure state (t_dep <= 38: not new, post hoc)  (M 0.249156, predicted 0.249068: +8.76e-05; with the issue's M_0: +8.76e-05)
+[pass] FATE[0.01,36]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 38.34 / 42.91)
+[pass] DEPT[0.01,36]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 1 reads)  (t_dep 36.0000, delta'' 2.626e-20, mode rate 1.126)
+[pass] TRAJ[0.01,36]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0283321 against 1.0283330: -9.78e-07)
+[pass] CHL[0.01,36]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1564032, edge 200/480)
+[pass] CHF[0.01,36]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.14e-04)
+[pass] CHS[0.01,36]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.9e-06, flux 2.0e-07)
+[pass] PREDREP[0.01,36]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.242249875 against 0.242249875; state equal True)
+[pass] BLINDORD[0.01,36]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.01,36]: M within 6e-05 of the frozen relation's prediction from the departure state (t_dep <= 38: not new, post hoc)  (M 0.242343, predicted 0.242250: +9.34e-05; with the issue's M_0: +1.03e-04)
+[pass] CIND[0.01,36]: M of the corner-2 member equals #387's (corner 1) at the same t_dep and h within 3e-05  (M 0.242343 against 0.242344: -4.60e-07; t_dep 36.0000 against 36.0005)
+[pass] CINDr[0.01,36]: r_th(t_dep) of the corner-2 member equals #387's within 2e-05  (1.0283321 against 1.0283327: -6.12e-07)
+[pass] FATE[0.01,38]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 40.34 / 44.80)
+[pass] DEPT[0.01,38]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 1 reads)  (t_dep 38.0000, delta'' 2.786e-21, mode rate 1.125)
+[pass] TRAJ[0.01,38]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0313181 against 1.0313193: -1.20e-06)
+[pass] CHL[0.01,38]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1551979, edge 198/480)
+[pass] CHF[0.01,38]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.17e-04)
+[pass] CHS[0.01,38]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change -3.8e-06, flux 2.0e-07)
+[pass] PREDREP[0.01,38]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.242955335 against 0.242955335; state equal True)
+[pass] BLINDORD[0.01,38]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.01,38]: M within 6e-05 of the frozen relation's prediction from the departure state (t_dep <= 38: not new, post hoc)  (M 0.243028, predicted 0.242955: +7.24e-05; with the issue's M_0: +8.17e-05)
+[pass] CIND[0.01,38]: M of the corner-2 member equals #387's (corner 1) at the same t_dep and h within 3e-05  (M 0.243028 against 0.243019: +9.07e-06; t_dep 38.0000 against 37.9913)
+[pass] CINDr[0.01,38]: r_th(t_dep) of the corner-2 member equals #387's within 2e-05  (1.0313181 against 1.0312983: +1.98e-05)
+[pass] FATE[0.01,40]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 42.34 / 46.82)
+[pass] DEPT[0.01,40]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 1 reads)  (t_dep 40.0000, delta'' 2.974e-22, mode rate 1.122)
+[pass] TRAJ[0.01,40]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0343266 against 1.0343279: -1.23e-06)
+[pass] CHL[0.01,40]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1562505, edge 198/480)
+[pass] CHF[0.01,40]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.15e-04)
+[pass] CHS[0.01,40]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.8e-06, flux 2.1e-07)
+[pass] PREDREP[0.01,40]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.243647312 against 0.243647312; state equal True)
+[pass] BLINDORD[0.01,40]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[pass] BLIND[0.01,40]: M within 6e-05 of the frozen relation's prediction from the departure state (t_dep <= 38: not new, post hoc)  (M 0.243707, predicted 0.243647: +5.97e-05; with the issue's M_0: +6.90e-05)
+[pass] FATE[0.01,42]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 44.34 / 49.14)
+[pass] DEPT[0.01,42]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 1 reads)  (t_dep 42.0003, delta'' 3.195e-23, mode rate 1.118)
+[pass] TRAJ[0.01,42]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0373515 against 1.0373527: -1.24e-06)
+[pass] CHL[0.01,42]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1572764, edge 199/480)
+[pass] CHF[0.01,42]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (7.59e-05)
+[pass] CHS[0.01,42]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +9.1e-06, flux 2.1e-07)
+[pass] PREDREP[0.01,42]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.244328385 against 0.244328385; state equal True)
+[pass] BLINDORD[0.01,42]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.01,42]: M within 6e-05 of the frozen relation's prediction from the departure state  (M 0.244389, predicted 0.244328: +6.04e-05; with the issue's M_0: +6.98e-05)
+[pass] FATE[0.01,44]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 46.34 / 51.44)
+[pass] DEPT[0.01,44]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 1 reads)  (t_dep 44.0029, delta'' 3.445e-24, mode rate 1.115)
+[pass] TRAJ[0.01,44]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0403907 against 1.0403919: -1.24e-06)
+[pass] CHL[0.01,44]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1555407, edge 199/480)
+[pass] CHF[0.01,44]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (9.54e-05)
+[pass] CHS[0.01,44]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +1.6e-06, flux 2.1e-07)
+[pass] PREDREP[0.01,44]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.245010901 against 0.245010901; state equal True)
+[pass] BLINDORD[0.01,44]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.01,44]: M within 6e-05 of the frozen relation's prediction from the departure state (t_dep <= 38: not new, post hoc)  (M 0.245077, predicted 0.245011: +6.56e-05; with the issue's M_0: +7.50e-05)
+[pass] FATE[0.01,46]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 48.34 / 53.72)
+[pass] DEPT[0.01,46]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 2 reads)  (t_dep 45.9989, delta'' 3.766e-25, mode rate 1.112)
+[pass] TRAJ[0.01,46]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0434267 against 1.0434279: -1.26e-06)
+[pass] CHL[0.01,46]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1550416, edge 198/480)
+[pass] CHF[0.01,46]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (6.44e-05)
+[pass] CHS[0.01,46]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +3.3e-06, flux 2.0e-07)
+[pass] PREDREP[0.01,46]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.245691573 against 0.245691573; state equal True)
+[pass] BLINDORD[0.01,46]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.01,46]: M within 6e-05 of the frozen relation's prediction from the departure state  (M 0.245758, predicted 0.245692: +6.65e-05; with the issue's M_0: +7.59e-05)
+[pass] FATE[0.01,48]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 50.35 / 55.98)
+[pass] DEPT[0.01,48]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 2 reads)  (t_dep 47.9856, delta'' 4.186e-26, mode rate 1.109)
+[pass] TRAJ[0.01,48]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0464518 against 1.0464530: -1.26e-06)
+[pass] CHL[0.01,48]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1562385, edge 198/480)
+[pass] CHF[0.01,48]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.04e-04)
+[pass] CHS[0.01,48]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change -6.0e-06, flux 2.1e-07)
+[pass] PREDREP[0.01,48]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.246368577 against 0.246368577; state equal True)
+[pass] BLINDORD[0.01,48]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.01,48]: M within 6e-05 of the frozen relation's prediction from the departure state (t_dep <= 38: not new, post hoc)  (M 0.246445, predicted 0.246369: +7.62e-05; with the issue's M_0: +8.57e-05)
+[pass] FATE[0.01,50]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 52.42 / 58.27)
+[pass] DEPT[0.01,50]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 3 reads)  (t_dep 50.0000, delta'' 4.542e-27, mode rate 1.106)
+[pass] TRAJ[0.01,50]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0495198 against 1.0495210: -1.23e-06)
+[pass] CHL[0.01,50]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1570732, edge 198/480)
+[pass] CHF[0.01,50]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (9.31e-05)
+[pass] CHS[0.01,50]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change -4.4e-06, flux 2.1e-07)
+[pass] PREDREP[0.01,50]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.247054230 against 0.247054230; state equal True)
+[pass] BLINDORD[0.01,50]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.01,50]: M within 6e-05 of the frozen relation's prediction from the departure state  (M 0.247130, predicted 0.247054: +7.58e-05; with the issue's M_0: +8.52e-05)
+[pass] FATE[0.01,52]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 54.43 / 60.54)
+[pass] DEPT[0.01,52]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 3 reads)  (t_dep 52.0004, delta'' 5.039e-28, mode rate 1.102)
+[pass] TRAJ[0.01,52]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0525656 against 1.0525661: -5.09e-07)
+[pass] CHL[0.01,52]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1557916, edge 198/480)
+[pass] CHF[0.01,52]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (6.73e-05)
+[pass] CHS[0.01,52]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change -7.1e-07, flux 2.1e-07)
+[pass] PREDREP[0.01,52]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.247734799 against 0.247734799; state equal True)
+[pass] BLINDORD[0.01,52]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.01,52]: M within 6e-05 of the frozen relation's prediction from the departure state (t_dep <= 38: not new, post hoc)  (M 0.247813, predicted 0.247735: +7.84e-05; with the issue's M_0: +8.78e-05)
+[pass] FATE[0.01,54]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 56.36 / 62.78)
+[pass] DEPT[0.01,54]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 3 reads)  (t_dep 53.9962, delta'' 5.635e-29, mode rate 1.099)
+[pass] TRAJ[0.01,54]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0556052 against 1.0556007: +4.55e-06)
+[pass] CHL[0.01,54]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1570102, edge 199/480)
+[pass] CHF[0.01,54]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (5.56e-05)
+[pass] CHS[0.01,54]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change -5.3e-07, flux 2.1e-07)
+[pass] PREDREP[0.01,54]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.248417442 against 0.248417442; state equal True)
+[pass] BLINDORD[0.01,54]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[FAIL] BLIND[0.01,54]: M within 6e-05 of the frozen relation's prediction from the departure state  (M 0.248490, predicted 0.248417: +7.24e-05; with the issue's M_0: +8.19e-05)
+[pass] FATE[0.01,56]: collapse at A_2* - delta'', expansion at A_2* + delta'' (#40's events on the rectangle to t = 80)  (T 58.44 / 65.00)
+[pass] DEPT[0.01,56]: the pair A_2* -/+ delta'' departs at the target (|t_dep - target| <= 0.05; 6 reads)  (t_dep 55.9917, delta'' 6.400e-30, mode rate 1.096)
+[FAIL] TRAJ[0.01,56]: r_th(t_dep) of the pair equals #388's final-bracket pair's r_th at the same t to 2e-05  (1.0586597 against 1.0586285: +3.12e-05)
+[pass] CHL[0.01,56]: chain ends at the declared limit (F in [786432, 1.57286e+06), horizon at least Nc/8 from the box edges)  (status limit, F_end 1551664, edge 197/480)
+[pass] CHF[0.01,56]: first law on the horizon from the first trapped cell to F = 20 (relative 0.02)  (1.04e-04)
+[pass] CHS[0.01,56]: M_AH has settled: plateau change <= 0.0001, horizon flux <= 1e-05  (plateau change +7.5e-06, flux 2.1e-07)
+[pass] PREDREP[0.01,56]: the committed prediction is the frozen relation on this member's departure state: the state (t_dep, r_th, gamma_1, speed, delta'') in dep.json is the one the prediction was made on, and the relation recomputed from it equals the committed value to 1e-12  (0.249122162 against 0.249122162; state equal True)
+[pass] BLINDORD[0.01,56]: the chain ran under a prediction committed and pushed before it: the file at the recorded commit is the one used and the commit precedes the member's output  (prediction commit 53ca6dd8, member first committed in 3df6df39)
+[pass] BLIND[0.01,56]: M within 6e-05 of the frozen relation's prediction from the departure state (t_dep <= 38: not new, post hoc)  (M 0.249170, predicted 0.249122: +4.80e-05; with the issue's M_0: +5.75e-05)
+[pass] HDM[36]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+8.23e-06; r_th -6.38e-06)
+[pass] HDM[38]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+1.15e-05; r_th -6.82e-06)
+[pass] HDM[40]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+7.48e-06; r_th -7.13e-06)
+[pass] HDM[42]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+5.67e-06; r_th -6.23e-06)
+[pass] HDM[44]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+8.95e-06; r_th +5.60e-06)
+[pass] HDM[46]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+5.27e-06; r_th -1.25e-05)
+[pass] HDM[48]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+1.09e-05; r_th -2.06e-05)
+[pass] HDM[50]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+1.44e-05; r_th +9.30e-06)
+[pass] HDM[52]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+1.79e-05; r_th +1.97e-05)
+[pass] HDM[54]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+8.45e-06; r_th -9.48e-06)
+[pass] HDM[56]: plateau at h = 0.01 and 0.005 agree within 5e-05  (+1.46e-05; r_th +1.70e-05)
+
+== Reported (gates nothing): the members with #387's, M / r_th, dM/dr_th from the previous member, the relation's residual
+  h       corner  t_dep    r_th       M          M/r_th     gamma_1   speed     dM/dr_th   dM/dt_dep   M - M_pred(rel)
+  0.005   1          22  1.009120  0.237748  0.235599  0.047671  1.176e-03       nan  nan   +1.31e-05
+  0.005   1          24  1.011539  0.238369  0.235650  0.047561  1.276e-03    0.2568  3.089e-04   +1.42e-05
+  0.005   1          26  1.014113  0.239005  0.235679  0.047419  1.349e-03    0.2470  3.179e-04   +2.24e-05
+  0.005   1          28  1.016811  0.239654  0.235692  0.047277  1.404e-03    0.2408  3.249e-04   +2.98e-05
+  0.005   1          30  1.019603  0.240316  0.235695  0.047134  1.445e-03    0.2369  3.306e-04   +3.74e-05
+  0.005   1          32  1.022465  0.240983  0.235688  0.046993  1.477e-03    0.2330  3.335e-04   +4.20e-05
+  0.005   1          34  1.025382  0.241656  0.235675  0.046851  1.501e-03    0.2310  3.369e-04   +4.67e-05
+  0.005   1          36  1.028339  0.242337  0.235659  0.046709  1.520e-03    0.2301  3.404e-04   +5.16e-05
+  0.005   1          38  1.031331  0.243018  0.235635  0.046568  1.530e-03    0.2275  3.394e-04   +5.64e-05
+  0.005   2          36  1.028338  0.242335  0.235657  0.046554  1.518e-03    0.2281  3.405e-04   +9.23e-05
+  0.005   2          38  1.031325  0.243016  0.235635  0.046522  1.531e-03    0.2281  3.406e-04   +6.79e-05
+  0.005   2          40  1.034334  0.243699  0.235610  0.046429  1.541e-03    0.2271  3.416e-04   +5.94e-05
+  0.005   2          42  1.037358  0.244383  0.235582  0.046290  1.547e-03    0.2261  3.419e-04   +6.22e-05
+  0.005   2          44  1.040385  0.245068  0.235555  0.046152  1.552e-03    0.2261  3.431e-04   +6.66e-05
+  0.005   2          46  1.043439  0.245753  0.235522  0.046014  1.554e-03    0.2244  3.413e-04   +6.73e-05
+  0.005   2          48  1.046472  0.246434  0.235490  0.045879  1.555e-03    0.2246  3.420e-04   +6.96e-05
+  0.005   2          50  1.049510  0.247116  0.235458  0.045744  1.555e-03    0.2244  3.418e-04   +7.23e-05
+  0.005   2          52  1.052546  0.247795  0.235425  0.045611  1.554e-03    0.2239  3.409e-04   +7.39e-05
+  0.005   2          54  1.055615  0.248481  0.235390  0.045477  1.551e-03    0.2236  3.399e-04   +7.61e-05
+  0.005   2          56  1.058643  0.249156  0.235354  0.045346  1.534e-03    0.2227  3.367e-04   +8.76e-05
+  0.01    1          22  1.009118  0.237754  0.235606  0.047669  1.176e-03       nan  nan   +1.19e-05
+  0.01    1          24  1.011535  0.238380  0.235662  0.047560  1.276e-03    0.2590  3.115e-04   +1.81e-05
+  0.01    1          26  1.014095  0.239009  0.235687  0.047418  1.349e-03    0.2457  3.161e-04   +2.27e-05
+  0.01    1          28  1.016788  0.239658  0.235701  0.047277  1.404e-03    0.2410  3.250e-04   +3.03e-05
+  0.01    1          30  1.019575  0.240316  0.235703  0.047135  1.445e-03    0.2362  3.296e-04   +3.61e-05
+  0.01    1          32  1.022432  0.240986  0.235699  0.046992  1.476e-03    0.2343  3.352e-04   +4.44e-05
+  0.01    1          34  1.025376  0.241669  0.235689  0.046850  1.500e-03    0.2322  3.385e-04   +5.25e-05
+  0.01    1          36  1.028333  0.242344  0.235667  0.046708  1.518e-03    0.2280  3.371e-04   +5.29e-05
+  0.01    1          38  1.031298  0.243019  0.235643  0.046568  1.523e-03    0.2276  3.391e-04   +6.20e-05
+  0.01    2          36  1.028332  0.242343  0.235666  0.046552  1.518e-03    0.2277  3.392e-04   +9.34e-05
+  0.01    2          38  1.031318  0.243028  0.235648  0.046520  1.531e-03    0.2292  3.423e-04   +7.24e-05
+  0.01    2          40  1.034327  0.243707  0.235619  0.046428  1.540e-03    0.2258  3.396e-04   +5.97e-05
+  0.01    2          42  1.037351  0.244389  0.235589  0.046289  1.547e-03    0.2254  3.409e-04   +6.04e-05
+  0.01    2          44  1.040391  0.245077  0.235562  0.046150  1.551e-03    0.2263  3.434e-04   +6.56e-05
+  0.01    2          46  1.043427  0.245758  0.235530  0.046013  1.554e-03    0.2245  3.415e-04   +6.65e-05
+  0.01    2          48  1.046452  0.246445  0.235505  0.045878  1.555e-03    0.2270  3.457e-04   +7.62e-05
+  0.01    2          50  1.049520  0.247130  0.235470  0.045742  1.555e-03    0.2233  3.402e-04   +7.58e-05
+  0.01    2          52  1.052566  0.247813  0.235437  0.045608  1.554e-03    0.2243  3.415e-04   +7.84e-05
+  0.01    2          54  1.055605  0.248490  0.235400  0.045476  1.558e-03    0.2226  3.390e-04   +7.24e-05
+  0.01    2          56  1.058660  0.249170  0.235364  0.045344  1.584e-03    0.2227  3.410e-04   +4.80e-05
+
+== Post hoc summaries (added after the runs of record were read; gate nothing)
+  h = 0.005, corner-2 members t_dep 38 .. 54 (9): dM/dt_dep = 0.00034173 (rms 1.7e-06); dM/dr_th = 0.22493 (rms 4.3e-06); dM/dlog10 delta'' = -0.00071059 (rms 4.5e-06)
+    relation's residual over t_dep 42 .. 54: from +6.22e-05 to +7.61e-05, mean +6.97e-05, slope +1.10e-06 per unit t_dep (rms about the line 6.4e-07)
+  h = 0.01, corner-2 members t_dep 38 .. 54 (9): dM/dt_dep = 0.0003419 (rms 3.1e-06); dM/dr_th = 0.22504 (rms 4.0e-06); dM/dlog10 delta'' = -0.00071088 (rms 6.1e-06)
+    relation's residual over t_dep 42 .. 54: from +6.04e-05 to +7.24e-05, mean +7.08e-05, slope +1.26e-06 per unit t_dep (rms about the line 3.6e-06)
+
+== Corner-2 members at the gating t_dep (post hoc table; gates nothing): the quantities the note quotes, slopes between consecutive gating t_dep
+  h       t_dep   r_th       M          M/r_th     dM/dr_th   dM/dt_dep   dlog10(delta'')  M - M_pred
+  0.005      38  1.031325  0.243016  0.235635       nan   nan   +nan          +6.79e-05
+  0.005      42  1.037358  0.244383  0.235582    0.2266   3.418e-04   -1.940          +6.22e-05
+  0.005      46  1.043439  0.245753  0.235522    0.2252   3.422e-04   -1.930          +6.73e-05
+  0.005      50  1.049510  0.247116  0.235458    0.2245   3.419e-04   -1.911          +7.23e-05
+  0.005      54  1.055615  0.248481  0.235390    0.2237   3.404e-04   -1.912          +7.61e-05
+  0.01       38  1.031318  0.243028  0.235648       nan   nan   +nan          +7.24e-05
+  0.01       42  1.037351  0.244389  0.235589    0.2256   3.402e-04   -1.941          +6.04e-05
+  0.01       46  1.043427  0.245758  0.235530    0.2254   3.424e-04   -1.929          +6.65e-05
+  0.01       50  1.049520  0.247130  0.235470    0.2252   3.429e-04   -1.919          +7.58e-05
+  0.01       54  1.055605  0.248490  0.235400    0.2234   3.403e-04   -1.906          +7.24e-05
+  blind test (#402) at h = 0.005: first failing new t_dep 42.0 (bar 6e-05)
+  blind test (#402) at h = 0.01: first failing new t_dep 42.0 (bar 6e-05)
+
+225 checks (120 post hoc, gating nothing), 4 gating checks failed; 13 s
+FAILING ["BLIND:42", "BLIND:46", "BLIND:50", "BLIND:54"]
