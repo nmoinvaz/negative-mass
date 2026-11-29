@@ -131,7 +131,8 @@ The kind of each is named; no rigorous enclosure is involved.
    at B = 0.2 for d >= 1.2e-10 and 6.9e-10 (x+ of the start up to about 18). Below that the bar is the only bound.
 3. **h difference** (the h = 0.01 series interpolated in ln d at the h = 0.005 distances, X = 30): where both neighbors
    carry the same label, max 6.4e-5 (median 5.5e-6) at B = 0.175, max 4.8e-4 (median 7.2e-6) at B = 0.2, max 8.2e-6 at
-   B = 0.155. Across the label boundary (caveat 1) the difference is 1.5e-2.
+   B = 0.155. At the points beside the RC | LTd flip the interpolated difference is 1.5e-2, an interpolation artifact
+   (caveat 1).
 4. **X difference** (X = 60 against X = 30, h = 0.01, at the same A, where the X = 30 stretch ends before x+ = 29):
    exactly 0 at 39 points (B = 0.175) and 20 points (B = 0.2). The stretch is the same; X = 60 only reaches deeper
    (down to d = 1e-13).
@@ -142,13 +143,17 @@ The kind of each is named; no rigorous enclosure is involved.
 
 ## Caveats
 
-1. **The merge gap decides RC against LTd, and its crossing sits at slightly different d at the two h.** The RC | LTd
-   boundary is at d = 4.4700e-6 (h = 0.01) and 4.4739e-6 (h = 0.005) at B = 0.175, and 1.6501e-5 and 1.6509e-5 at B =
-   0.2, so the labels differ over a sliver of 0.09 % and 0.05 % in d. M_max jumps by 1.5e-2 across the boundary, in
-   each h: the last stretch is a different object (the second of two, or the merged one). The reader merges trapped
-   stretches whose gap is <= 0.5, and #382 found that the declared RC | LTd boundary is this crossing, not a change of
-   fate. The verdict is not affected: the lowest three decades hold RC points only (7, 12, 7, 8 and 10 points), but the
-   RC / LTd counts of table A are.
+1. **The RC | LTd boundary sits at slightly different d at the two h.** The last RC and first LTd point are at d =
+   4.46995e-6 and 4.47001e-6 (h = 0.01) and 4.47381e-6 and 4.47387e-6 (h = 0.005) at B = 0.175, and 1.650092e-5 and
+   1.650100e-5 against 1.650904e-5 and 1.650912e-5 at B = 0.2: offsets of 3.9e-9 (0.09 %) and 8.1e-9 (0.05 %) in d.
+   M_max jumps from 0.5263 to 0.5415 (B = 0.175) and from 0.5404 to 0.5558 (B = 0.2) across it, equally at both h, so
+   the 1.5e-2 in error bar 3 is an interpolation across the label flip, not a difference of M between the h. RC means
+   two or more trapped stretches and LTd one (#381's reader merges stretches whose gap is <= 0.5), so above the flip
+   the last stretch is the merged one. The lowest three decades of every series hold RC points only (7 to 16 points per
+   series), so the declared three-decade tests do not cross the flip. The six-decade fits (kappa6, rrel6, rms6 and the
+   d(M = 1) of table F) of five X = 30 series do cross it (LTd points in the six decades: 12 of 41 at B = 0.175 h =
+   0.005, 9 of 31 and 16 of 33 at B = 0.2 h = 0.01 and 0.005, 7 of 19 at B = 0.155), so those fits mix both labels.
+   Whether the flip causes the bend that lowers their slopes was not tested.
 2. **B = 0.155 has only 6.15 decades** (d_lo = 2.7e-10) and the ET edge is the stall edge there. The declared test
    gives LIMIT (S1 = 0.029, M_gap 0.529). The three-decade slope is -0.0054, the next window -0.0043, then +0.0031 and
    +0.0039 above. A rise at half B = 0.175's rate (gam = -0.005) gives a factor 10^(3 x 0.005) = 1.035 over three
