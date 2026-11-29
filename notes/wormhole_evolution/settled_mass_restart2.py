@@ -562,6 +562,9 @@ def analyze_cmd(raw, i284, hs=H_REC, baseline=None, emit=None):
 
 
 def main():
+    if os.name == "nt":                                    # #480: no `resource` on Windows
+        import settled_mass_b_x40
+        settled_mass_b_x40.win_resource()
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd")
     ap.add_argument("--h", type=float)
