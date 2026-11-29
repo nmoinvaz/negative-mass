@@ -1,0 +1,24 @@
+ct_static_slope.py: raw /Users/nathan/Source/negative-mass-raw, W_exact {4: 1.1819697264877418, 6: 2.1648603980671512}, mutation None
+[pass] PL: planted t0 + m ln4/1.5 gives the slope ln4/1.5 at every pair
+[pass] RUNS D = 4: static t_dep at m = 0..6: 9.372328, 10.545209, 11.718081, 12.890944, 14.063330, 15.229302, 16.538847
+  D = 4 m 0 -> 1: slope 1.172881, relative to ln4/W = 1.172868: +1.09e-05
+  D = 4 m 1 -> 2: slope 1.172872, relative to ln4/W = 1.172868: +3.81e-06
+  D = 4 m 2 -> 3: slope 1.172863, relative to ln4/W = 1.172868: -3.94e-06
+  D = 4 m 3 -> 4: slope 1.172386, relative to ln4/W = 1.172868: -4.11e-04
+  D = 4 m 4 -> 5: slope 1.165972, relative to ln4/W = 1.172868: -5.88e-03
+  D = 4 m 5 -> 6: slope 1.309545, relative to ln4/W = 1.172868: +1.17e-01
+[FAIL] SLOPE D = 4: m 5 -> 6 slope 1.309545 against ln4/W_exact 1.172868 (relative +1.17e-01, bar 1e-3)
+  (reported) D = 4 normal: event at m = 0..4 4.418040, 4.419325, 4.419647, 4.419727, 4.419748; limit4 4.419754
+  (reported) D = 4 ghost: event at m = 0..4 3.135708, 3.135835, 3.135876, 3.135885, 3.135887; limit4 3.135888
+[pass] RUNS D = 6: static t_dep at m = 0..6: 3.164855, 3.805524, 4.446009, 5.086412, 5.726788, 6.367124, 7.004071
+  D = 6 m 0 -> 1: slope 0.640669, relative to ln4/W = 0.640362: +4.79e-04
+  D = 6 m 1 -> 2: slope 0.640486, relative to ln4/W = 0.640362: +1.93e-04
+  D = 6 m 2 -> 3: slope 0.640402, relative to ln4/W = 0.640362: +6.26e-05
+  D = 6 m 3 -> 4: slope 0.640376, relative to ln4/W = 0.640362: +2.20e-05
+  D = 6 m 4 -> 5: slope 0.640336, relative to ln4/W = 0.640362: -4.08e-05
+  D = 6 m 5 -> 6: slope 0.636947, relative to ln4/W = 0.640362: -5.33e-03
+[FAIL] SLOPE D = 6: m 5 -> 6 slope 0.636947 against ln4/W_exact 0.640362 (relative -5.33e-03, bar 1e-3)
+  (reported) D = 6 normal: event at m = 0..4 3.148359, 3.529324, 3.668869, 3.714168, 3.726809; limit4 3.731155
+  (reported) D = 6 ghost: event at m = 0..4 2.776593, 2.843621, 2.859593, 2.863536, 2.864519; limit4 2.864846
+
+failed ['SLOPE D4', 'SLOPE D6']; mutation None

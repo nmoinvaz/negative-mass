@@ -132,6 +132,9 @@ The machine was shared (load 16 to 20), so the walls are upper bounds; the pilot
 *Update from #453* ([`ct_seed_amp.md`](ct_seed_amp.md)): at A = 0.025, 0.1, 0.2 the seed model misses the coarse-h shift by
 factors 1.65 to 4.2, and t_∞ is not linear in ln A. SEED is a description at A = 0.05, not a law; the shift stays second order at every A.
 
+*Update from #454* ([`ct_static_slope.md`](ct_static_slope.md)): the static run's slope ln 4/W_exact per halving holds at D = 4 (to 1e-5,
+m ≤ 3) and D = 6 (to 5e-4, m ≤ 5) and departs at the finest pair at both D (+11.7 %, −0.53 %); declared test failed, cause open.
+
 ## Recommended tasks
 
 1. **The amplitude of the pulse's seed.** What: the normal pulse at A = 0.025, 0.1, 0.2 at m = 0 … 3, the same sweep. Why: SEED says the event shift is ln(1 + (truncation seed)/(pulse seed))/W; the pulse seed should scale as a power of A, and
