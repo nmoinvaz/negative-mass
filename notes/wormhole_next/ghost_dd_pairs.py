@@ -22,7 +22,7 @@ COMMANDS
         --npairs=N           the number of off-line pairs (P5)
         --ptol=1e-9          the planted zeros' tolerance (P3); --symtol=1e-9 the image tolerance (P5)
         --mutate=NAME        noimage | wrongimage | shiftref | lineshift | coarse | fakepole (README section 6)
-  --refine=TAG --data=DIR --tag=T [--which=off|all] [--samebar=1e-8] [--half=0.02] [--kt60] [--kt60bar=1e-9] [--symtol=1e-9]
+  --refine=TAG --data=DIR --tag=T [--which=pairs|unpaired|all] [--pairtol=1e-6] [--samebar=1e-8] [--half=0.02] [--kt60] [--kt60bar=1e-9] [--symtol=1e-9]
         the zeros of the plain run TAG (an M 32 record in DIR/pairs.jsonl) at this layout: H1 polish (same zero within --samebar), H2 a small box around each
         (N = 1, the box's zero equals the polish to 1e-9), H3 the image offset of the pair, H4 the polish at kt 60
   --period=RE,IM                 polishes z = RE + IM i and its image conj(z) + 2 i omega at this layout (--data, --tag) and prints the offset
@@ -162,6 +162,7 @@ def cmd_locate(st, det, opts, multi, log, refs=()):
     Q = [p for _, p in horizon_poles(st) if abs(p.imag) < ymax + 3 * om]
     if mut == "fakepole":
         Q = Q + [complex(0.5 * (r0 + r1), 0.5 * (i0 + i1) + 0.1234)]    # a factor (lambda - q) that is no pole of det: a spurious zero of g inside the box
+    Qset = set(Q)
     nev = [0, 0.0]
     t0 = time.time()
 
@@ -182,6 +183,8 @@ def cmd_locate(st, det, opts, multi, log, refs=()):
         for pz in plants:
             if lam in (pz, pz.conjugate()):
                 return complex(-math.inf, 0.0)
+        if lam in Qset:         # on a factor multiplied out (only the `fakepole` mutation: Newton can land on it): g = 0
+            return complex(-math.inf, 0.0)
         v = complex(r["lnabs"], r["arg"]) + sum(cmath.log(lam - p) for p in Q)
         for pz in plants:
             v += cmath.log(lam - pz) + cmath.log(lam - pz.conjugate())
@@ -233,14 +236,28 @@ def last_record(path, tag):
 
 
 def cmd_refine(st, det, opts, log):
-    """The zeros of a plain M 32 record (--refine=TAG; --which=off: the zeros off the line, all: every zero) at this layout:
+    """The zeros of a plain M 32 record (--refine=TAG; the members of its image pairs, matched to --pairtol; --which=unpaired adds the unmatched off-line zeros, all the line zeros) at this layout:
       H1 the polish of each from its M 32 value converges and stays within --samebar of it (the same zero);
       H2 a box of half-width --half around the polished zero: N = 1 and its own Delves-Lyness + Newton zero equals the polish to --reftol (P8);
       H3 each member of an off-line pair is the image of the other, conj(z) + 2 i omega, to --symtol;
       H4 the polish at --kt60 = 60 moves the first zero by at most --kt60bar."""
     rec = last_record(os.path.join(opts["data"], "pairs.jsonl"), opts["refine"])
     sm = rec["summary"]
-    zs0 = [complex(*z) for z in sm["lower"] + sm["upper"]] + ([complex(*z) for z in sm["line"]] if opts.get("which") == "all" else [])
+    lo0, hi0 = [complex(*z) for z in sm["lower"]], [complex(*z) for z in sm["upper"]]
+    om0 = rec["omega"]
+    ptol = float(opts.get("pairtol", 1e-6))
+    pairs, unpaired, used = [], [], set()
+    for z in lo0:      # the members of a pair: z below the line and a zero within --pairtol of conj(z) + 2 i omega above it
+        best = min(((abs(w - (z.conjugate() + 2j * om0)), j) for j, w in enumerate(hi0) if j not in used), default=(9.0, None))
+        if best[1] is not None and best[0] <= ptol:
+            used.add(best[1])
+            pairs += [z, hi0[best[1]]]
+        else:
+            unpaired.append(z)
+    unpaired += [w for j, w in enumerate(hi0) if j not in used]
+    if unpaired:
+        log(f"unpaired off-line zeros of the M {rec['M']} record (not refined; --which=unpaired adds them): {[f'{z:.9f}' for z in unpaired]}")
+    zs0 = pairs + (unpaired if opts.get("which") == "unpaired" else []) + ([complex(*z) for z in sm["line"]] if opts.get("which") == "all" else [])
     om = st.omega
     samebar, symtol = float(opts.get("samebar", 1e-8)), float(opts.get("symtol", 1e-9))
     half, kt60bar = float(opts.get("half", 0.02)), float(opts.get("kt60bar", 1e-9))
@@ -262,7 +279,7 @@ def cmd_refine(st, det, opts, log):
         o["noaccount"] = "1"
         sub = G_box(st, det, o, log, [z])
         checks.append((f"H2 box z{k}", sub == 0, f"half-width {half}: N = 1, the zero within {opts.get('reftol', 1e-9)} of the polish (the run's CHECK lines above)"))
-    if len(zs) >= 2 and opts.get("which") != "all":
+    if len(zs) >= 2 and opts.get("which") not in ("all", "unpaired"):
         lo = [z for z in zs if z.imag < om]
         hi = [z for z in zs if z.imag > om]
         offs = [min([abs(w - (z.conjugate() + 2j * om)) for w in hi] + [9.0]) for z in lo]
