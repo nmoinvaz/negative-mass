@@ -1,0 +1,49 @@
+drift_b6_long.py analyze {}: numba 0.68.1, numpy 2.5.4, python 3.14.10, dh610-fedora, load average at start 13.69 13.33 13.48, 2026-11-28 10:39:17
+
+---- B = 0.2 ----
+[pass] BIS[B=0.2]: the bisection reaches hi - lo <= 1e-12, not stopped, total cost <= 10800 s  (hi - lo 8.713e-13, 41 runs counted (stored points included), total cost 7918 s, p* 7.681202535064943e-02)
+[pass] RP[B=0.2]: the controls (fate runs of stored points at X = T + 2) reproduce fate, T and cell bit for bit  (4 of 4 equal)
+[pass] JOB6L[B=0.2]: the pair p* -/+ 1e-10 has fates (-1, +1), both events inside the triangle  (fates (-1, 1), T = 33.672424920103396, 50.029572535901195, X = 70.00, runs 252 s and 394 s, p* 7.681202535064943e-02)
+[pass] RDOT[B=0.2]: rdot at t = 8, 10, 12 equals the stored pair's to 1e-06  (t=8: 0.202887 vs 0.202887 (-1.5e-09); t=10: 0.175240 vs 0.175240 (-7.0e-09); t=12: 0.151396 vs 0.151396 (-2.8e-08))
+[pass] NO6L[B=0.2]: max |odd| over t in (6.5, 12.0) is at most 0.0003: the pair's mean is the tuned member  (max |odd| 9.32e-07)
+  post hoc, B = 0.2: the pair's mean series ends at t = 16.89 (stored pair: 16.89); T of the events 33.67 (-), 50.03 (+)
+       t    r_th - 1    rdot(new)   rdot(stored)    max|odd| to t
+      8.0    0.886255    0.202887      0.202887      3.38e-08
+     10.0    1.181789    0.175240      0.175240      1.96e-07
+     12.0    1.450199    0.151396      0.151396      9.32e-07
+     14.0    1.691350    0.133296      0.133296      3.84e-06
+     16.0    1.909239    0.119457      0.119457      1.42e-05
+  slices in common 9554: max |dr| 7.34e-07, max |dtau| 6.59e-07, p* shift -3.05e-12
+
+---- B = 0.15 ----
+[pass] BIS[B=0.15]: the bisection reaches hi - lo <= 1e-12, not stopped, total cost <= 10800 s  (hi - lo 9.802e-13, 40 runs counted (stored points included), total cost 3848 s, p* 3.412239114915812e-02)
+[pass] RP[B=0.15]: the controls (fate runs of stored points at X = T + 2) reproduce fate, T and cell bit for bit  (2 of 2 equal)
+[pass] JOB6L[B=0.15]: the pair p* -/+ 1e-10 has fates (-1, +1), both events inside the triangle  (fates (-1, 1), T = 27.12461612631596, 38.80071685065883, X = 70.00, runs 312 s and 295 s, p* 3.412239114915812e-02)
+[pass] RDOT[B=0.15]: rdot at t = 8, 10, 12 equals the stored pair's to 1e-06  (t=8: 0.163174 vs 0.163174 (+0.0e+00); t=10: 0.141387 vs 0.141387 (+0.0e+00); t=12: 0.122990 vs 0.122990 (+0.0e+00))
+[pass] NO6L[B=0.15]: max |odd| over t in (6.5, 12.0) is at most 0.0003: the pair's mean is the tuned member  (max |odd| 3.23e-06)
+  post hoc, B = 0.15: the pair's mean series ends at t = 21.49 (stored pair: 21.59); T of the events 27.12 (-), 38.80 (+)
+       t    r_th - 1    rdot(new)   rdot(stored)    max|odd| to t
+      8.0    0.686942    0.163174      0.163174      6.87e-08
+     10.0    0.941988    0.141387      0.141387      5.26e-07
+     12.0    1.170860    0.122990      0.122990      3.23e-06
+     14.0    1.375930    0.108909      0.108909      1.70e-05
+     16.0    1.561225    0.098064      0.098064      7.89e-05
+     18.0    1.730709    0.089503      0.089503      3.34e-04
+     20.0    1.887404    0.082558      0.082558      1.32e-03
+  slices in common 12153: max |dr| 0.00e+00, max |dtau| 7.58e-06, p* shift +0.00e+00
+
+---- the resolution check HC at B = 0.15 ----
+[pass] HCBIS[B=0.15]: hi - lo <= 2e-09, not stopped, within 7200 s  (hi - lo 1.937e-09, 29 runs, 5867 s, p* 3.379532903984374e-02)
+    h = 0.0025: p_mid 3.412239114915812e-02, fates (-1, 1), T = 19.75, 29.52, X = 45.0, max |odd| 3.24e-04 at t = 12.00
+    h = 0.00125: p_mid 3.379532903984374e-02, fates (-1, 1), T = 19.69, 29.63, X = 45.0, max |odd| 3.21e-04 at t = 12.00
+[pass] HCJOB[B=0.15]: the pairs at delta = 1e-8, both h: fates (-1, +1), events inside the triangle
+[FAIL] HCNO[B=0.15]: max |odd| over t in (6.5, 12.0) at most 0.0003, both h  (3.24e-04 (h = 0.0025), 3.21e-04 (h = 0.00125))
+[pass] HCDEL[B=0.15]: rdot of the pair at p* -/+ 1e-8 equals the pair of record's (1e-10), h = 0.0025, to 1e-05  (t=8: 0.163174 vs 0.163174 (+9.6e-10); t=10: 0.141387 vs 0.141387 (-1.8e-09); t=12: 0.122990 vs 0.122990 (-2.3e-07))
+[FAIL] HCOFF[B=0.15]: rdot of the pair at p* + 1e-9 -/+ 1e-8 equals the centered pair's, h = 0.0025, to 1e-05  (t=8: 0.163175 vs 0.163174 (+1.1e-06); t=10: 0.141394 vs 0.141387 (+6.8e-06); t=12: 0.123026 vs 0.122990 (+3.6e-05))
+[pass] HC[B=0.15]: rdot at h = 0.00125 equals h = 0.0025 (both -/+ 1e-8) to 0.0001  (t=8: 0.163159 vs 0.163174 (-1.4e-05); t=10: 0.141380 vs 0.141387 (-6.4e-06); t=12: 0.122977 vs 0.122990 (-1.3e-05))
+    post hoc: exponent of rdot between B = 0.1 and 0.15 at h = 0.0025, t = 8, 10, 12: 1.3650, 1.1908, 1.0912
+    post hoc: exponent of rdot between B = 0.1 and 0.15 at h = 0.00125, t = 8, 10, 12: 1.3649, 1.1909, 1.0913
+    post hoc: resolution part (h = 0.00125 minus 0.0025): -0.0001, +0.0001, +0.0000
+
+14 of 16 checks pass, 0 skipped, 2 fail: HCNO[B=0.15], HCOFF[B=0.15]
+7.1 s
