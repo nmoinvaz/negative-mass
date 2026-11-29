@@ -104,6 +104,7 @@ SRC = {
     "rchain2": read(EV, "settled_mass_restart_chain2_output.txt"),
     "egrid": read(EV, "settled_mass_prompt_edge_grid_output.txt"),
     "deplife": read(EV, "departure_lifetime_output.txt"),
+    "sh02b": read(EV, "sh02_second_code_output.txt"),
     "spectrum": read(EV, "ellis_spectrum_output.txt"),
     "route": read(EV, "settled_mass_route_output.txt"),
     "d56": read(EV, "settled_mass_d56_output.txt"),
@@ -691,6 +692,14 @@ mr = [float(x) for x in re.findall(r"^\s+0\.005\s+grid\s+\d+\s+([0-9.]+)\s+[0-9.
 check(m38 is not None and dec387 is not None and len(mr) == 9, f"#387's M(38), dM per decade and nine M / r_th rows ({len(mr)})")
 printed(f"settles at\n${float(m38[1]):.4f}a$, still rising by ${sci(float(dec387[1]), 1)}$ per decade of $\\delta$", "#387's M at t_dep = 38 and its rise per decade")
 printed(f"stays between ${min(mr):.4f}$ and\n${max(mr):.4f}$ (\\#387)", "#387's M / r_th range, t_dep = 22 .. 38")
+
+# #245: [SH02]'s data read by a second code on their grid size (sh02_second_code_output.txt, N = 9600)
+blkA = SRC["sh02b"].split("A. [SH02]'s grid size, N = 9600", 1)[1].split("B. M_c against N", 1)[0]
+mc = [(float(m_[0]), float(m_[1])) for m_ in re.findall(r"^\s+\d\s+-?[0-9.]+\s+\d\s+[0-9.]+\s+[0-9.]+\s+([0-9.]+)\s+\[[^\]]+\]\s+\d+ nodes\s+[0-9.e-]+\s+([0-9.]+)", blkA, re.M)]
+check(len(mc) == 6 and all(a < 0.95 * b for a, b in mc), f"#245: six rows, none within 5 % of [SH02] ({len(mc)})")
+printed(f"it finds ${min(a for a, _ in mc):.3f}a$ to ${max(a for a, _ in mc):.3f}a$ against their ${min(b for _, b in mc):.3f}a$ to\n${max(b for _, b in mc):.2f}a$", "#245's M_c range against [SH02]'s")
+ov = re.search(r"N = 9600: \+([0-9.]+) \+([0-9.]+) \+([0-9.]+);", SRC["sh02b"])
+printed(f"reads ${100 * float(ov[1]):.0f}\\%$\nto ${100 * float(ov[3]):.0f}\\%$ high", "#245's planted overshoot at N = 9600")
 
 # #324: the departure-time lifetime (departure_lifetime_output.txt, the ABS reading: eps in units of a)
 def _win(tag):

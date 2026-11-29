@@ -468,7 +468,11 @@ value, which is why it does not depend on the injected energy~\cite{ST2017}. Shi
 $0.30a$~\cite{SH2002} is not reproduced. Run through the same chain, their own initial data give their injected energy
 to within $3.8\%$ and their horizon coordinate to within $4.3\%$, but a settled mass of $0.22316a$ for their smallest
 pulse against their $0.296a$. For their six runs this code's $M_\AH$ equals their printed values $1.5a$ to $2.5a$ of
-$x^+$ after formation, while the mass is still falling (Fig.~\ref{fig:mass}).
+$x^+$ after formation, while the mass is still falling (Fig.~\ref{fig:mass}). A second code, written from the field
+equations and sharing no code with the first, read their data on a uniform grid of their size (9601 points) at the point where
+$E(x^+,x^-)$ for $x^+=12$, $16$ and $20$ meet, as their Fig.~7 does: it finds $0.215a$ to $0.250a$ against their $0.296a$ to
+$0.42a$. On such a grid the horizon is not resolved at those $x^+$, and the energy at the last grid node before it reads $15\%$
+to $24\%$ high in a planted Schwarzschild of known mass, but the point where the three curves meet lies before that node.
 
 \paragraph{Reading.} The black hole at the symmetric threshold has a finite mass, as type~I requires, and it is about a
 quarter of the throat radius rather than half: the horizon forms at the throat, then swallows the ghost field's
@@ -680,9 +684,8 @@ $r_{\rm th}$ goes from $1.08a$ to $1.27a$ and from $1.29a$ to $2.02a$), but it i
 to the event horizon or to null infinity; the horizon flux had returned once before it died, so a later change is not
 excluded by the data.
 \item \emph{Shinkai and Hayward's $0.30a$ remains unexplained.} A reading soon after formation would give it, and they
-report reading later. That their uniform grid does not resolve the horizon at the times they read is a
-\emph{conjecture}: a uniform grid of their size, run with this code's kernel, loses the horizon before their reading
-time and reads high, but by less than the difference.
+report reading later. That their uniform grid does not resolve the horizon is not the cause either: a second code on a
+uniform grid of their size reads $0.215a$ to $0.250a$ where the three curves meet.
 \item \emph{The expanding throat diverges in finite proper time on the fitted law}, with $k=2.0000$ and $3.99$; whether
 it reaches $\tau_s$ is not measured, the observer is the symmetric throat only, and $k=2(n-1)$ is \emph{conditional}
 on H1 (\#230).

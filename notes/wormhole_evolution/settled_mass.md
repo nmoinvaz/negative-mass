@@ -133,10 +133,13 @@ against 8.42, 6.98, 5.64, 4.46, 4.82, 4.90. The masses rise with E₀ as theirs 
   here and in their table, but their small-E₀ values (0.296 to 0.325) are above the plateau of this code at the same E₀.
 - *The time of reading.* This is the one difference the three papers have, and M_AH(t) above shows its size. The e^{−f} at which this code's M_AH equals SH02's printed M is 4.5, 3.8, 3.4, 2.1, 2.7, 3.4
   (1.5 to 2.5 time units after formation) for the six rows: their numbers equal a horizon mass read about two time units after formation, the kind of reading [ST17] makes at x⁺ = 5. SH02 say they read at x⁺ = 12, 16,
-  20, 5 to 17 time units after formation. **Conjecture:** at those x⁺ their uniform grid (9601 points over x⁺ = [0, 20], h = 2.1e-3) cannot resolve a horizon with e^{−f} of 1e3 or more (the cell
-  changes r₊ by e^{−f}h/2r ≈ 1 or more), and the E they read there is not a resolved horizon's. Test: this code's kernel on one uniform grid of that size (`sh02_uniform`) loses the horizon at
-  e^{−f} = 101 to 138 (x⁺ = 7.3 to 10.6, before their x⁺ = 12) and the last mass it finds there is 0.229, 0.272, 0.264, 0.267, 0.269, 0.289, against 0.225 to 0.226 for the chain at that e^{−f}: an
-  unresolved horizon reads high, by 0.004 to 0.065, but not to their 0.296 to 0.42. So the test shows the direction and not the size, and it is not their scheme. The discrepancy with SH02 therefore **remains**.
+  20, 5 to 17 time units after formation. *Tested in #245* ([`sh02_second_code.md`](sh02_second_code.md); *numerical evidence*): a second double-null code, written from the
+  field equations and sharing no code with `dn.py`, on [SH02]'s data on a uniform grid of their size (9601 points over x⁺ ∈ [0, 20], no
+  zoom) finds the common point of E(x⁺, x⁻) at x⁺ = 12, 16, 20 in all six rows, with M_c = 0.216, 0.215, 0.218, 0.250, 0.241, 0.236 a
+  against their 0.296 … 0.42 (0 of 6 within 5 %). Its values stay below this chain's settled M_AH (by 0.007 to 0.011 at their N, 0.002
+  to 0.008 from N = 19200 to 76800), and the highest E at which the curves agree within 1 % is within 1 % of it. The unresolved horizon
+  does make E at the last live node read 15 % to 24 % high at their N (planted Schwarzschild), but not as a common point. The
+  conjecture that their value is a resolution-limited reading of the common point is not supported; the discrepancy remains.
 
 ## What critical_ghost.md §1.3 should now say (proposal for the coordinator)
 
@@ -156,7 +159,7 @@ and in §4 item 1 and the Summary, "0.30 a [SH02] against 0.22 a [GGS09b]" becom
 - D = 4 and family S (plus SH02's data) only. D = 5, 6 are measured in #246 ([settled_mass_d56.md](settled_mass_d56.md)): S settles at 0.14587 a² and 0.10792 a³, G at 0.2640 a² and 0.8629 a³ (δ = 1e-8). The asymmetric static members that one-sided families may approach (#42, #225) are not run. Family G is measured in #253 ([settled_mass_g.md](settled_mass_g.md)): 0.2355 a at δ = 1e-8, 0.0125 a above S's, and it depends on δ.
 - "Settled" means to e^{−f} = 1.57e6 (9.4 time units after formation). The mass is not followed to the event horizon or to I⁺.
 - The AN control uses one h (0.02) and bar 3e-4, set above the observed 2.0e-4 after the development run. The RC6 band [1.5, 2.5] is wider than #39's, as the raw README explains.
-- The tail of the SH02 explanation (their grid's resolution) is a conjecture. The uniform-grid test uses this code's kernel and not theirs.
+- The SH02 explanation by their grid's resolution is not supported (#245, a second code on their grid size); the discrepancy is unexplained.
 - A log was overwritten by a launcher slip (the first `sh02` stdout at h = 0.01, `runs/sh02_h0.01.log`); its content is in `runs/sh02_h0.01.json` and the rerun log.
 
 ## Recommended tasks
