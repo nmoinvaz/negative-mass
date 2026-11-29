@@ -642,6 +642,9 @@ def analyze_cmd(raw, planted=True, bs=BS):
 # --------------------------------------------------------------------------------------------------------------------
 def main():
     global MUT, PSSRC, HSV, RAWROOT
+    if os.name == "nt":                                    # no `resource` on Windows: #285's peak-working-set stub
+        import settled_mass_b_x40
+        settled_mass_b_x40.win_resource()
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     o = dict(a.lstrip("-").split("=", 1) if "=" in a else (a.lstrip("-"), True) for a in sys.argv[2:])
     MUT = o.get("mutate")
