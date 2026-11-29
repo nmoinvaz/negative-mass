@@ -66,7 +66,7 @@ SPEC_Z = (("Z1", (0.06225, 4.0, 1.0)), ("Z2", (0.1196, 4.0, 1.0)), ("Z3", (0.146
 SPEC_T = (("T1", (0.05128, 5.0, 1.0)), ("T2", (0.09842, 5.0, 1.0)), ("T3", (0.1202, 5.0, 1.0)))
 I342 = os.path.join(s3.RAW_ROOT, "I342-mac")
 I320 = os.path.join(s3.RAW_ROOT, "I320-win")
-SELECTED = None                              # the fourth column fixed by the development partition and declared in the raw README (filled before the record)
+SELECTED = "rm1"                             # the fourth column fixed by the development partition (dev.2.log) and declared in the raw README before the record
 # plan sizes (fit set), declared literally: (set, kind, route) -> (with e12, without e12)
 SIZES = {
     "S15": {("ALL", None): (15, 14), ("LO", "B"): (11, 10), ("LO", "delta"): (10, 10), ("LO", "W"): (12, 11), ("LO", "C"): (12, 11)},
@@ -100,9 +100,35 @@ def check(cid, text, ok, detail="", ph=False):
 
 
 OUTCOME = ("BAR15_", "BAR14_", "HO_", "P30_", "PMM30_", "PLO30_", "PX21_")      # outcome checks (a result, not a control): a mutation may flip them; not declared
-REC_ONLY = ("CTRL343", "CTRL342", "CTRL320", "CTRL323R", "CTRL341P", "LEV342")       # controls that read the held-out routes (or e11, e12 projected): not computable in the development partition
-MUTATIONS = {}                   # mutation -> the controls and planted checks it newly fires on the development partition; computed in I306-mac/dev before the record
-MUT_REC = {}                     # mutation -> the record-only controls it is expected to fire: declared in the raw README before the record, by reasoning
+REC_ONLY = ("CTRL343", "CTRL342", "CTRL320", "CTRL323R", "CTRL341", "CTRL341P", "LEV342")       # controls that read the held-out routes (or e11, e12 projected): not computable in the development partition
+MUTATIONS = {                    # mutation -> the controls and planted checks it newly fires on the development partition (computed in the dev sweep, I306-mac/mutations_dev)
+    "m0_shift": ["CTRL323", "FRZ", "PL_EXACT", "PL_OFF", "PL_SEL", "PL_SEL_REAL"],
+    "td_off": ["MMX", "PL_EXACT", "PL_OFF"],
+    "col_gv": ["PL_EXACT", "PL_OFF", "PL_SEL_REAL"],
+    "coef_drop": ["PL_EXACT", "PL_OFF", "PL_SEL", "PL_SEL_REAL"],
+    "no_rscale": ["CTRL323", "PL_EXACT", "PL_OFF", "PL_SEL", "PL_SEL_REAL", "SEL"],
+    "keep_e12": ["PLAN_PLANTED_HO", "PLAN_PLANTED_S15", "PLAN_PLANTED_S24", "PLAN_PLANTED_S30", "PLAN_S15", "PL_OFF"],
+    "route_leak": ["PLAN_PLANTED_HO", "PLAN_PLANTED_S15", "PLAN_PLANTED_S24", "PLAN_PLANTED_S30", "PLAN_S15", "PL_OFF"],
+    "sign_res": ["PL_OFF"],
+    "max_skip": ["PL_OFF"],
+    "loo_no_refit": ["CTRL323", "PL_OFF"],
+    "wj_as_ref": ["CTRL323"],
+    "v3_off": ["CTRL323"],
+    "proj_off": [],
+    "drop_e12_ctrl": ["CTRL323", "FRZ"],
+    "sel_worst": ["PL_SEL", "PL_SEL_REAL", "SEL"],
+    "sel_leak": ["PLAN_SEL", "PLAN_SEL_PLANTED"],
+    "bar_loose": ["CFG"],
+    "mmx_l2": ["MMX"],
+    "lev_off": [],
+    "z_as_t": [],
+}
+MUT_REC = {                      # mutation -> the record-only controls it is expected to fire (declared in the raw README before the record, by reasoning; the others are reported as observed)
+    "proj_off": ["CTRL341P"],
+    "lev_off": ["CTRL342", "LEV342"],
+    "z_as_t": ["CTRL320", "CTRL342", "LEV342"],
+    "sign_res": ["CTRL320", "CTRL323R", "CTRL341", "CTRL341P", "CTRL342", "CTRL343"],
+}
 
 
 def finish(t0):
@@ -217,7 +243,7 @@ def scan_fit(R, M, col, fit, pred=(), extra=()):
     s = np.linalg.norm(X, axis=0)
     Xs = X / s
     sv = np.linalg.svd(Xs, compute_uv=False)
-    kk = 3 if mut("lev_off") else Xs.shape[1]
+    kk = 2 if mut("lev_off") else Xs.shape[1]
     AtAi = np.linalg.inv(Xs[:, :kk].T @ Xs[:, :kk])
     lev = {}
     for n in tuple(pred) + tuple(extra):
@@ -395,20 +421,39 @@ def run_plan(plan, R, M, col, members):
 # --------------------------------------------------------------------------------------------------------------------
 # the selection rule (development partition: the fifteen alone, REF, e12 out of the fit and of the score)
 # --------------------------------------------------------------------------------------------------------------------
-def sel_scores(R, M, routes):
-    """model -> the largest |M - predicted| over the routes B, delta, W, C left out in turn (e12 neither fitted nor scored)."""
+def sel_scores(R, M, routes, log=None, models=MODELS):
+    """model -> the largest |M - predicted| over the routes B, delta, W, C left out in turn (e12 neither fitted nor scored). `log` collects (route, fit, pred) of every fit."""
     allnames = tuple(n for r in routes.values() for n in r)
     out = {}
-    for model in MODELS:
+    for model in models:
         worst = 0.0
         for rn, names in routes.items():
             fit = tuple(n for n in allnames if n not in names and n != E12)
             pred = tuple(n for n in names if n != E12)
             if mut("sel_leak"):
                 fit = fit + (pred[0],)
+            if log is not None:
+                log.append((rn, fit, pred))
             worst = max(worst, amax(scan_fit(R, M, model, fit, pred)["res"]))
         out[model] = worst
     return out
+
+
+SEL_SIZES = {"B": (10, 4), "delta": (10, 4), "W": (11, 3), "C": (11, 3)}      # (fit, predicted) of the selection's fits, declared
+
+
+def check_plan_sel(R, M, routes, label):
+    """PLAN_SEL: each of the selection's fits (every model, the four routes) has a fit set and a predicted set that are disjoint, neither holding e12, together the fifteen without e12, the predicted set the route
+    without e12, and the sizes (10, 4), (10, 4), (11, 3), (11, 3) of B, delta, W, C."""
+    log = []
+    sel_scores(R, M, routes, log)
+    allnames = {n for r in routes.values() for n in r} - {E12}
+    bad = []
+    for rn, fit, pred in log:
+        if set(fit) & set(pred) or E12 in fit or E12 in pred or set(fit) | set(pred) != allnames or set(pred) != set(routes[rn]) - {E12} or (len(fit), len(pred)) != SEL_SIZES[rn]:
+            bad.append(f"{rn} ({len(fit)}, {len(pred)})")
+    check(f"PLAN_SEL{label}", f"the selection's {len(log)} fits (seven models, B, delta, W, C left out): fit and predicted sets disjoint, e12 in neither, together the fifteen without e12, sizes as declared", not bad and len(log) == 28,
+          f"{len(log)} fits; bad {bad[:3]}")
 
 
 def select(sc):
@@ -521,7 +566,7 @@ def check_pl_off():
             worst_sum = max(worst_sum, max(abs(sm[k] - exp[k]) for k in sm))
         sc = out["LO_X.noe12"]
         want = np.array([PLANT_OFF.get(n, 0.0) for n in sc["pred"]])
-        dex = max(dex, float(np.max(np.abs(sc["res"] - want))), amax(sc["ins"]), float(np.max(np.abs(sc["ext"] - PLANT_OFF[E12]))))
+        dex = max(dex, float(np.max(np.abs(sc["res"] - want))), amax(sc["ins"]), float(np.max(np.abs(sc["ext"] - PLANT_OFF[E12]))) if len(sc["ext"]) else 1.0)
     ok = worst <= CRIT["bar_off"] and worst_sum <= CRIT["bar_off"] and dex <= CRIT["bar_exact"]
     check("PL_OFF", f"30 planted members with offsets (X +9.0e-5, +2.13e-4, +1.98e-4; e12 +1.5e-4) and each column planted: all {len(plan)} fits of S30 per column equal an independent implementation in coefficients and "
           f"in-sample, leave-one-out and predicted residuals ({CRIT['bar_off']:g}), their summary maxima agree, and the fit that leaves out X and e12 returns the planted offsets ({CRIT['bar_exact']:g})", ok,
@@ -717,6 +762,8 @@ def git_declared():
 def controls_planted():
     print("\n== planted cases (a made-up design with the real route structure: 30 members; no member is read)")
     check_planted_plan()
+    R_p = plant_R(FIFTEEN)
+    check_plan_sel(R_p, planted_M(R_p, FIFTEEN), {k: ROUTES[k] for k in SETROUTES["S15"]}, "_PLANTED")
     check_pl_exact()
     check_pl_off()
     check_pl_sel()
@@ -782,25 +829,15 @@ def analyze_cmd(controls_only=False, json_out=None):
                 bad.append(f"{k} {key} {v:.3e} vs {pr[key][0]}")
     check("CTRL323", "at eps = 1e-3 the refit over the fifteen, REF, WJ, REF-V3 and WJ-V3, through this code has #323's printed (a, b, c), in-sample maximum and leave-one-out maximum, to half a unit of the last "
           "printed digit (20 numbers)", not bad and nc == 20, f"{nc} numbers compared; differing {bad[:4]}")
-    # #341: leave delta out, REF-V3 unprojected (and projected in the record)
-    p341 = parse341()
-    lo_d = tuple(n for n in FIFTEEN if n not in ROUTES["delta"])
-    bad, nc = [], 0
-    sc = scan_fit(R5["REF-V3"], Mv, "P4", lo_d, ROUTES["delta"])
-    for nm, v in zip(sc["pred"], sc["res"]):
-        nc += 1
-        if not within(v, p341["unprojected"][nm]):
-            bad.append(f"{nm} {v:+.3e} vs {p341['unprojected'][nm][0]}")
-    check("CTRL341", "the fifteen without the delta route (REF-V3, e12 unprojected) predicts e7, e9, e10, e11, e12 as #341 printed at eps = 1e-3 (5 numbers), to half a unit of the last printed digit",
-          not bad and nc == 5, f"{nc} numbers compared; differing {bad[:4]}")
+    # #341: the 19 outside the delta route (the 24 minus delta) predict the delta members, REF-V3 unprojected and PROJ projected
     if PART == "record":
-        sc = scan_fit(R5["PROJ"], Mv, "P4", lo_d, ROUTES["delta"])
-        bad, nc = [], 0
-        for nm, v in zip(sc["pred"], sc["res"]):
-            nc += 1
-            if not within(v, p341["projected"][nm]):
-                bad.append(f"{nm} {v:+.3e} vs {p341['projected'][nm][0]}")
-        check("CTRL341P", "with e11 and e12 projected (PROJ) the same fit predicts the delta members as #341 printed at eps = 1e-3 (5 numbers)", not bad and nc == 5, f"{nc} numbers compared; differing {bad[:4]}")
+        p341 = parse341()
+        lo_d = tuple(n for n in plans["S24"][1] if n not in ROUTES["delta"])
+        for lab, rd, key, what in (("CTRL341", "REF-V3", "unprojected", "e12 unprojected"), ("CTRL341P", "PROJ", "projected", "e11 and e12 projected")):
+            sc = scan_fit(R5[rd], Mv, "P4", lo_d, ROUTES["delta"])
+            bad = [f"{nm} {v:+.3e} vs {p341[key][nm][0]}" for nm, v in zip(sc["pred"], sc["res"]) if not within(v, p341[key][nm])]
+            check(lab, f"the 19 outside the delta route ({rd}, {what}) predict e7, e9, e10, e11, e12 as #341 printed at eps = 1e-3 (5 numbers), to half a unit of the last printed digit", not bad and len(sc["res"]) == 5,
+                  f"5 numbers compared; differing {bad[:4]}")
     if full and PART == "record":
         t343 = parse343()
         bad, nc = [], 0
@@ -852,7 +889,7 @@ def analyze_cmd(controls_only=False, json_out=None):
                     bad.append(f"{k} {nm} {v:+.3e} vs {pn[0]:+.2e}")
         check("CTRL323R", "the fifteen's refit predicts N1 to N3, X1 to X3, Y1 to Y3 as #323 printed, REF, WJ, REF-V3 and WJ-V3 (36 numbers), to half a unit of the last printed digit", not bad and nc == 36, f"{nc} numbers compared; differing {bad[:6]}")
     else:
-        print("[----] CTRL343, CTRL342, CTRL320, CTRL323R, CTRL341P: read members of the held-out routes (or e11, e12 projected): the record only")
+        print("[----] CTRL341, CTRL341P, CTRL343, CTRL342, CTRL320, CTRL323R, LEV342: read members of the held-out routes (or e11, e12 projected): the record only")
     # the leverage of the held-out members is checked inside CTRL342; LEV342 repeats it with the model's own design
     if full and PART == "record":
         p342 = parse342()
@@ -860,6 +897,7 @@ def analyze_cmd(controls_only=False, json_out=None):
         bad = [nm for nm in sc["pred"] if not within(sc["lev"][nm], p342[nm][0])]
         check("LEV342", "the leverage of Z1 to Z3 in the fifteen's P4 design equals #342's printed (0.1090, 0.5171, 0.7124)", not bad, f"differing {bad}")
     controls_real = len(results)
+    check_plan_sel({n: R5["REF"][n] for n in FIFTEEN}, {n: Mv[n] for n in FIFTEEN}, plans["S15"][2], "")
     if PART in ("dev", "record"):
         R_real = {n: R5["REF"][n] for n in FIFTEEN}
         check_pl_sel(R_real, "_REAL")
@@ -973,13 +1011,7 @@ def analyze_cmd(controls_only=False, json_out=None):
 
 
 def sel_scores_one(R, Mv, routes, model):
-    allnames = tuple(n for r in routes.values() for n in r)
-    worst = 0.0
-    for rn, names in routes.items():
-        fit = tuple(n for n in allnames if n not in names and n != E12)
-        pred = tuple(n for n in names if n != E12)
-        worst = max(worst, amax(scan_fit(R, Mv, model, fit, pred)["res"]))
-    return worst
+    return sel_scores(R, Mv, routes, models=(model,))[model]
 
 
 def post_hoc(R5, Mv, byname, members, tabs, use):
