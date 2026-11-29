@@ -31,8 +31,10 @@ def say(tag, ok, text):
 
 
 def log(name):
+    """the job's log, None if it has not run or has not finished (a log without its closing `== tag exit N` line)"""
     p = os.path.join(RAW, "logs", name + ".log")
-    return open(p).read() if os.path.exists(p) else None
+    t = open(p).read() if os.path.exists(p) else None
+    return t if t is not None and exit_code(t) is not None else None
 
 
 def exit_code(txt):
@@ -63,7 +65,7 @@ def main():
         say("C0a", None, "not run")
     else:
         n = len(re.findall(r"\| \(p,m\)[^|]*EQUAL", t))
-        say("C0a (l = 0 (p,m) = CLD, D = 4 M 64, 4 rates)", n == 4 and exit_code(t) == 0, f"{n} of 4 rates equal bit for bit")
+        say("C0a (l = 0 (p,m) = CLD, D = 4 M 64, 4 rates)", n == 4, f"{n} of 4 rates equal bit for bit (exit {exit_code(t)}: the kt = 36 structure spread, amendment A1)")
     t = mutation("ctl0_D4_M64_shift", "CLD's rate moved by 1e-13")
     t = log("ctl0_D4_M48_kt60")
     if t is not None:
@@ -108,7 +110,8 @@ def main():
     for name in ("xchk_D4_l1_noL", "xchk_D4_l1_signL", "xchk_D4_l1_noterm"):
         t = mutation(name, name.split("_l1_")[1])
         if t:
-            OUT[-1] += f" (worst {num(r'^worst (\\S+) \\(limit', t, re.M):.2e})"
+            w = num(r"^worst (\S+) \(limit", t, re.M)
+            OUT[-1] += f" (worst {w:.2e})" if w is not None else ""
     # ---- C1 mu_0
     for D, layouts in ((4, ("M64", "M48")), (5, ("M48", "M64")), (6, ("M48", "M64")), (10, ("M48", "M32"))):
         for lay in layouts:

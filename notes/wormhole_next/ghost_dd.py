@@ -445,6 +445,44 @@ def cmd_zeros(st, det, opts, plants, log):
     return 1 if fails else 0
 
 
+def cmd_polish(st, det, z0, opts, log):
+    """Newton on det (CLD's `polish`: the step -g / g' with g' by the central difference at h = 1e-7, on ln g) from z0; the
+    candidate poles are multiplied out. Returns (zero, status, iterations, last step)."""
+    from modecount_test_zeros import polish, wrap
+    from modecount_common import horizon_poles
+    Q = [p for _, p in horizon_poles(st) if abs(p.imag) < abs(z0.imag) + 3 * st.omega]
+    data = opts["data"]
+    os.makedirs(data, exist_ok=True)
+    raw_path = os.path.join(data, f"{opts['tag']}_raw.jsonl")
+    raw = {}
+    if os.path.exists(raw_path):
+        for line in open(raw_path):
+            r = json.loads(line)
+            raw[(r["re"], r["im"])] = r
+    rf = open(raw_path, "a")
+
+    def lng(lam):
+        key = (float(lam.real), float(lam.imag))
+        if key not in raw:
+            t = time.time()
+            la, arg, pmin, pmax = det(key[0], key[1])
+            r = dict(re=key[0], im=key[1], lnabs=la, arg=arg, pmin=pmin, pmax=pmax, sec=round(time.time() - t, 2))
+            raw[key] = r
+            rf.write(json.dumps(r) + "\n")
+            rf.flush()
+        r = raw[key]
+        v = complex(r["lnabs"], r["arg"]) + sum(cmath.log(lam - p) for p in Q)
+        return complex(v.real, wrap(v.imag))
+
+    z, status, its, last = polish(lng, z0)
+    log(f"polish from {z0}: zero {z.real:+.13f} {z.imag:+.13f}i, {status} in {its} iterations (last step {last:.1e}), moved {abs(z - z0):.2e}")
+    with open(os.path.join(data, "polish.jsonl"), "a") as fo:
+        fo.write(json.dumps(dict(state=opts["state"], D=st.D, M=st.M, ell=det.ell, kt=opts.get("kt"), start=[z0.real, z0.imag],
+                                 zero=[z.real, z.imag], status=status, iterations=its, last_step=last, tag=opts["tag"],
+                                 time=time.strftime("%Y-%m-%d %H:%M:%S"))) + "\n")
+    return z, status
+
+
 def main():
     boot()
     args, opts, multi = parse(sys.argv[1:])
@@ -538,6 +576,10 @@ def main():
             + [(complex(p.replace(" ", "")), False) for p in multi.get("plantu", [])]
         copts = dict(opts, state=os.path.basename(state))
         cmd_count(st, det, copts, plants, log)
+    if "polish" in opts:
+        re_, im_ = (float(v) for v in opts["polish"].split(","))
+        z, status = cmd_polish(st, det, complex(re_, im_), dict(opts, state=os.path.basename(state)), log)
+        rc |= 0 if status == "converged" else 1
     if "zeros" in opts:
         plants = [complex(p.replace(" ", "")) for p in multi.get("plant", [])]
         rc |= cmd_zeros(st, det, dict(opts, state=os.path.basename(state)), plants, log)
