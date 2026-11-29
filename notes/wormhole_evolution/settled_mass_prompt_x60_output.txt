@@ -1,0 +1,392 @@
+# settled_mass_prompt_x60.py 5881c09, raw /Users/nathan/Source/negative-mass-raw/I394-mac (I394-mac), numpy from ~/Source/negative-mass/.venv
+# commands, from the repository root, after the records of run_records.sh:
+#   NUMBA_NUM_THREADS=1 /Users/nathan/Source/negative-mass/.venv/bin/python notes/wormhole_evolution/settled_mass_prompt_x60.py analyze --raw=$R ; ... report --raw=$R
+# graph (stdout below): python3 graph_x60.py . . from $R
+
+## analyze
+settled_mass_prompt_x60.py analyze /Users/nathan/Source/negative-mass-raw/I394-mac: numpy 2.5.4, B (0.175, 0.2), h 0.01, groups logic,px1,px3,control,reads,bisect,law,shift, mutation None
+[pass] PX1: planted roberts on X = 60 at h = 0.01 (N = 6000) reads ET (and on X = 30 ET)  (X = 60: ET, X = 30: ET)
+[pass] PX1b: planted roberts: the control equalities hold on exact data (K1, K2, K3, K4a, K5)  (K1 True, K2 True, K3 True, K4a True, K5 True)
+[pass] PX1: planted schwL4 on X = 60 at h = 0.01 (N = 6000) reads LT (and on X = 30 LT)  (X = 60: LT, X = 30: LT)
+[pass] PX1b: planted schwL4: the control equalities hold on exact data (K1, K2, K3, K4a, K5)  (K1 True, K2 True, K3 True, K4a True, K5 True)
+[pass] PX1: planted schwL1 on X = 60 at h = 0.01 (N = 6000) reads LTd (and on X = 30 LTd)  (X = 60: LTd, X = 30: LTd)
+[pass] PX1b: planted schwL1: the control equalities hold on exact data (K1, K2, K3, K4a, K5)  (K1 True, K2 True, K3 True, K4a True, K5 True)
+[pass] PX3: planted family 'dn' (data switch at 0.6543210987) through the real pipeline on X = 60 at h = 0.01: the bracket (ET | LT) holds the switch to 1e-09, records on X = 60 with N = 6000, new runs 20  ([0.6543210983276366, 0.6543210990726946] width 7.45e-10, ends ET | LT)
+[pass] PX3b: planted family 'dn': the shift between the stored X = 30 edge and the X = 60 edge is zero within the widths (|shift| 2.42e-05 <= 0.5 x (7.81e-04 + 7.45e-10))  (shift 2.422e-05, resolved False)
+[pass] PX3c: planted family 'dn': every tier-1 read's restricted stretches equal the stored X = 30 stretches (K6's code on exact data)  (0 differ)
+pipeline X 60: declared bracket [0.40000153450018844, 0.40000153449946085] width 7.276e-13, ends ET | RC, 21 bisection runs
+[pass] PX2a: synthetic labels, X = 30 edge 0.4000012345, X = 60 edge 3e-07 above it: the X = 60 bracket holds the edge to 1e-12 (ET above, not ET below), the shift is 3e-07 +- 2e-12, resolved yes  (bracket [0.40000153449946085, 0.40000153450018844] holds 0.40000153450000003, shift 3.000e-07, resolved True, bisection runs 21)
+pipeline X 60: declared bracket [0.40000123450008684, 0.40000123449935926] width 7.276e-13, ends ET | RC, 0 bisection runs
+[pass] PX2b: synthetic labels, X = 30 edge 0.4000012345, X = 60 edge 0 above it: the X = 60 bracket holds the edge to 1e-12 (ET above, not ET below), the shift is 0 +- 2e-12, resolved no  (bracket [0.40000123449935926, 0.40000123450008684] holds 0.4000012345, shift 0.000e+00, resolved False, bisection runs 0)
+[pass] PX2c: synthetic records: the monotonicity check passes ET, ET, RC, RC, LTd and flags an ET planted below the first RC  (clean [], planted ['dip'])
+[pass] PX4: planted law start = -3.4 - 0.95 ln(dist), 21 points from 1e-10 to 1e-5: the fit returns it, and the frozen prediction gives the starts at distances 1e-12 to 1e-15 to 1e-6  (s -0.950000000, c -3.4000000, rms 5.8e-15, max |residual| 7.11e-15)
+/Users/nathan/Source/negative-mass-i394/notes/wormhole_evolution/settled_mass_prompt_x60.py:457: RuntimeWarning: divide by zero encountered in log
+  return float(np.sum((st - (law["c"] + s_ * np.log(amax + np.exp(u) - A))) ** 2))
+[pass] PX4b: planted ladder records through K10's code: K10 passes (origin the measured edge) and K10lit fails (origin #382's ae, 3e-11 away)  (K10 True, K10lit False, K10o True, K10b True)
+[pass] PX5: classifier on 7 synthetic X = 60 tables (RC beyond 30, ET cut at 30, ET, LT, LTd, top end)
+[pass] K1: B 0.175 h 0.01 b0.175_et (A 0.05013786819286438): the rays Sp, Sm of the X = 60 run equal the X = 30 run's on the common nodes, bit for bit
+[pass] K2: B 0.175 h 0.01 b0.175_et (A 0.05013786819286438): G of the X = 60 run on [0, 30]^2 equals the X = 30 run's bit for bit  (max |dG| 0.0, G scale 21.2)
+[pass] K3: B 0.175 h 0.01 b0.175_et (A 0.05013786819286438): the dead mask on [0, 30]^2 is equal  (dead nodes 0 and 0)
+[pass] K4a: B 0.175 h 0.01 b0.175_et (A 0.05013786819286438): the X = 60 crossings with i <= 2999 and x- <= 29.99 equal the X = 30 rerun's table bit for bit  (rows 2405 (X = 30), 2405 (restricted), 2502 (X = 60 all))
+[pass] K5: B 0.175 h 0.01 b0.175_et (A 0.05013786819286438): the throat rows with s <= 3000 are equal bit for bit  (rows [2999, 2999])
+[pass] K4b: B 0.175 h 0.01 b0.175_et (A 0.05013786819286438): the X = 30 rerun's crossing and throat tables equal #382's stored tables bit for bit  (/Users/nathan/Source/negative-mass-raw/I382-mac/runs/B0.175_h0.01/bisend_dn_et_in)
+[pass] (supplementary) K3b: B 0.175 h 0.01 b0.175_et (A 0.05013786819286438): the first events (from the grid's first trapped cell) are equal on X = 30 and X = 60  (X = 30 {'collapse': [350, 385]}; X = 60 {'collapse': [350, 385]})
+[pass] K1: B 0.175 h 0.01 b0.175_rc (A 0.05013786813279019): the rays Sp, Sm of the X = 60 run equal the X = 30 run's on the common nodes, bit for bit
+[pass] K2: B 0.175 h 0.01 b0.175_rc (A 0.05013786813279019): G of the X = 60 run on [0, 30]^2 equals the X = 30 run's bit for bit  (max |dG| 0.0, G scale 21.2)
+[pass] K3: B 0.175 h 0.01 b0.175_rc (A 0.05013786813279019): the dead mask on [0, 30]^2 is equal  (dead nodes 923939 and 923939)
+[pass] K4a: B 0.175 h 0.01 b0.175_rc (A 0.05013786813279019): the X = 60 crossings with i <= 2999 and x- <= 29.99 equal the X = 30 rerun's table bit for bit  (rows 2588 (X = 30), 2588 (restricted), 2588 (X = 60 all))
+[pass] K5: B 0.175 h 0.01 b0.175_rc (A 0.05013786813279019): the throat rows with s <= 3000 are equal bit for bit  (rows [2999, 2999])
+[pass] K4b: B 0.175 h 0.01 b0.175_rc (A 0.05013786813279019): the X = 30 rerun's crossing and throat tables equal #382's stored tables bit for bit  (/Users/nathan/Source/negative-mass-raw/I382-mac/runs/B0.175_h0.01/bisend_dn_et_out)
+[pass] (supplementary) K3b: B 0.175 h 0.01 b0.175_rc (A 0.05013786813279019): the first events (from the grid's first trapped cell) are equal on X = 30 and X = 60  (X = 30 {'collapse': [350, 385]}; X = 60 {'collapse': [350, 385]})
+[pass] K7: B 0.175 h 0.01: all 125 X = 60 records carry X = 60 and N = 6000  (bad [])
+[pass] K11: B 0.175 h 0.01: no X = 60 record is an error  (errors [])
+[pass] K6: B 0.175 h 0.01: for all 77 re-reads the stretches of the X = 60 crossings restricted to the X = 30 reader's range equal the stored X = 30 stretches exactly  (differ: [])
+[pass] K13: B 0.175 h 0.01: tier 1 has at least 3 ET, 3 RC and 1 LTd re-reads  (ET 3, RC 3, LTd 1)
+[FAIL] (supplementary) K9: B 0.175 h 0.01: along A the X = 60 labels are ET down to one A and not ET below it (no ET below the first not-ET)  (ET below: ['lad_06', 'lad_07', 'lad_09', 'lad_11', 'lad_13'])
+[pass] K8: B 0.175 h 0.01: the declared X = 60 bracket is at most 1e-10 wide, ET on the high end and not ET on the low end  ([0.05013786813279019, 0.05013786819286438] width 6.007e-11, ends ET | RC, 0 new runs)
+[pass] (supplementary) K8f: B 0.175 h 0.01: the fine X = 60 bracket is at most 1e-16 wide, ET on the high end and not ET on the low end  ([0.050137868141935535, 0.05013786814193559] width 5.551e-17, ends ET | RC, 20 new runs)
+[pass] LAW0: B 0.175: the frozen (c, s, rms) equal the fit recomputed from #382's stored rows  (frozen s -0.9430, c -3.3729, rms 0.0238; recomputed s -0.9430, c -3.3729, rms 0.0238)
+[FAIL] (supplementary) K10lit: B 0.175: origin = #382's ae: the 8 new X = 60 RC records with start > 27 are predicted to 0.0714  (max |residual| 13.953; dist 2.09e-11 to 2.09e-11)
+[FAIL] (supplementary) K10b: B 0.175: origin = the X = 60 fine edge 0.05013786814193556: all 29 new RC records with dist >= 7.34e-16, any start, against the same bar  (max |residual| 4.5719; starts 22.08 to 33.77)
+[FAIL] (supplementary) K10o: B 0.175: (c, s) frozen, the origin refit to the 3 records of K10: the residuals stay within 0.0714  (origin 0.05013786814193457 = fine edge -9.923e-16; max |residual| 2.6146, rms 1.5182)
+[FAIL] K10: B 0.175: the frozen law, origin the X = 60 fine edge 0.05013786814193556 (width 5.6e-17), predicts the second stretch's start at the 3 new X = 60 RC records with start > 27 and dist >= 7.34e-16 to 0.0714 (= 3 x #382's rms 0.0238)  (max |residual| 4.5719; starts 27.60 to 33.77; dist 9.99e-16 to 3.16e-15)
+[pass] (supplementary) SH0: B 0.175: the declared X = 60 bracket overlaps or lies above the X = 30 bracket (the edge does not move down)  (shift +0.000e+00 (midpoints), widths 6.01e-11 and 6.01e-11, resolved False)
+[FAIL] (supplementary) SH: B 0.175: the fine edge's shift X = 30 to X = 60 is 0.000e+00 (widths 5.6e-17, 5.6e-17); the frozen law predicts 4.269e-16 (within a factor 4)  (ratio 0.000, resolved False)
+[pass] K1: B 0.2 h 0.01 b0.2_et (A 0.06763193316262996): the rays Sp, Sm of the X = 60 run equal the X = 30 run's on the common nodes, bit for bit
+[pass] K2: B 0.2 h 0.01 b0.2_et (A 0.06763193316262996): G of the X = 60 run on [0, 30]^2 equals the X = 30 run's bit for bit  (max |dG| 0.0, G scale 21.2)
+[pass] K3: B 0.2 h 0.01 b0.2_et (A 0.06763193316262996): the dead mask on [0, 30]^2 is equal  (dead nodes 0 and 0)
+[pass] K4a: B 0.2 h 0.01 b0.2_et (A 0.06763193316262996): the X = 60 crossings with i <= 2999 and x- <= 29.99 equal the X = 30 rerun's table bit for bit  (rows 2811 (X = 30), 2811 (restricted), 2926 (X = 60 all))
+[pass] K5: B 0.2 h 0.01 b0.2_et (A 0.06763193316262996): the throat rows with s <= 3000 are equal bit for bit  (rows [2999, 2999])
+[pass] K4b: B 0.2 h 0.01 b0.2_et (A 0.06763193316262996): the X = 30 rerun's crossing and throat tables equal #382's stored tables bit for bit  (/Users/nathan/Source/negative-mass-raw/I382-mac/runs/B0.2_h0.01/bisend_dn_et_in)
+[pass] (supplementary) K3b: B 0.2 h 0.01 b0.2_et (A 0.06763193316262996): the first events (from the grid's first trapped cell) are equal on X = 30 and X = 60  (X = 30 {'collapse': [340, 382]}; X = 60 {'collapse': [340, 382]})
+[pass] K1: B 0.2 h 0.01 b0.2_rc (A 0.06763193308124113): the rays Sp, Sm of the X = 60 run equal the X = 30 run's on the common nodes, bit for bit
+[pass] K2: B 0.2 h 0.01 b0.2_rc (A 0.06763193308124113): G of the X = 60 run on [0, 30]^2 equals the X = 30 run's bit for bit  (max |dG| 0.0, G scale 21.2)
+[pass] K3: B 0.2 h 0.01 b0.2_rc (A 0.06763193308124113): the dead mask on [0, 30]^2 is equal  (dead nodes 885897 and 885897)
+[pass] K4a: B 0.2 h 0.01 b0.2_rc (A 0.06763193308124113): the X = 60 crossings with i <= 2999 and x- <= 29.99 equal the X = 30 rerun's table bit for bit  (rows 2726 (X = 30), 2726 (restricted), 2726 (X = 60 all))
+[pass] K5: B 0.2 h 0.01 b0.2_rc (A 0.06763193308124113): the throat rows with s <= 3000 are equal bit for bit  (rows [2999, 2999])
+[pass] K4b: B 0.2 h 0.01 b0.2_rc (A 0.06763193308124113): the X = 30 rerun's crossing and throat tables equal #382's stored tables bit for bit  (/Users/nathan/Source/negative-mass-raw/I382-mac/runs/B0.2_h0.01/bisend_dn_et_out)
+[pass] (supplementary) K3b: B 0.2 h 0.01 b0.2_rc (A 0.06763193308124113): the first events (from the grid's first trapped cell) are equal on X = 30 and X = 60  (X = 30 {'collapse': [340, 382]}; X = 60 {'collapse': [340, 382]})
+[pass] K7: B 0.2 h 0.01: all 126 X = 60 records carry X = 60 and N = 6000  (bad [])
+[pass] K11: B 0.2 h 0.01: no X = 60 record is an error  (errors [])
+[pass] K6: B 0.2 h 0.01: for all 77 re-reads the stretches of the X = 60 crossings restricted to the X = 30 reader's range equal the stored X = 30 stretches exactly  (differ: [])
+[pass] K13: B 0.2 h 0.01: tier 1 has at least 3 ET, 3 RC and 1 LTd re-reads  (ET 3, RC 3, LTd 1)
+[FAIL] (supplementary) K9: B 0.2 h 0.01: along A the X = 60 labels are ET down to one A and not ET below it (no ET below the first not-ET)  (ET below: ['lad_01', 'lad_02', 'lad_03', 'lad_04', 'lad_05', 'lad_06'])
+[pass] K8: B 0.2 h 0.01: the declared X = 60 bracket is at most 1e-10 wide, ET on the high end and not ET on the low end  ([0.06763193308124113, 0.06763193316262996] width 8.139e-11, ends ET | RC, 0 new runs)
+[pass] (supplementary) K8f: B 0.2 h 0.01: the fine X = 60 bracket is at most 1e-16 wide, ET on the high end and not ET on the low end  ([0.06763193314570573, 0.06763193314570581] width 8.327e-17, ends ET | RC, 20 new runs)
+[pass] LAW0: B 0.2: the frozen (c, s, rms) equal the fit recomputed from #382's stored rows  (frozen s -1.0324, c -3.3556, rms 0.0176; recomputed s -1.0324, c -3.3556, rms 0.0176)
+[FAIL] (supplementary) K10b: B 0.2: origin = the X = 60 fine edge 0.06763193314570577: all 26 new RC records with dist >= 1.63e-15, any start, against the same bar  (max |residual| 2.0429; starts 22.09 to 32.86)
+[FAIL] (supplementary) K10o: B 0.2: (c, s) frozen, the origin refit to the 18 records of K10: the residuals stay within 0.0527  (origin 0.0676319331457029 = fine edge -2.873e-15; max |residual| 1.4997, rms 0.8652)
+[FAIL] K10: B 0.2: the frozen law, origin the X = 60 fine edge 0.06763193314570577 (width 8.3e-17), predicts the second stretch's start at the 18 new X = 60 RC records with start > 27 and dist >= 1.63e-15 to 0.0527 (= 3 x #382's rms 0.0176)  (max |residual| 2.0429; starts 27.29 to 32.86; dist 4.22e-15 to 2.44e-13)
+[pass] (supplementary) SH0: B 0.2: the declared X = 60 bracket overlaps or lies above the X = 30 bracket (the edge does not move down)  (shift +0.000e+00 (midpoints), widths 8.14e-11 and 8.14e-11, resolved False)
+[pass] (supplementary) SH: B 0.2: the fine edge's shift X = 30 to X = 60 is 4.968e-15 (widths 8.3e-17, 8.3e-17); the frozen law predicts 9.309e-15 (within a factor 4)  (ratio 0.534, resolved True)
+
+70 checks, failed ['K10']; mutation None
+
+## report
+
+B 0.175 h 0.01: X = 30 edge midpoint 0.05013786816282728 (bracket [0.05013786813279019, 0.05013786819286438], width 6.007e-11); 125 X = 60 records
+step 2: re-reads, A descending (dist = X = 30 edge midpoint - A; labels X = 30 -> X = 60; stretches X = 60 [x+]; end causes)
+  stored tag    role  A                            dist  30   60   end30   end60    X_end60  stretches X = 60
+  up_10         rest  0.5039488405309386     -4.538e-01  ET   ET   none    top        2.740  -
+  up_5          rest  0.2519744202654693     -2.018e-01  ET   ET   top     top        4.060  -
+  up_3          rest  0.1511846521592816     -1.010e-01  ET   ET   top     top        5.200  -
+  up_2          rest  0.1007897681061877     -5.065e-02  ET   ET   top     top        6.130  -
+  up_1.7        rest  0.08567130289025955    -3.553e-02  ET   ET   top     top        6.550  -
+  up_1.5        rest  0.07559232607964078    -2.545e-02  ET   ET   top     top        6.900  -
+  up_1.3        rest  0.06551334926902201    -1.538e-02  ET   ET   top     top        7.410  -
+  up_1.2        rest  0.06047386086371263    -1.034e-02  ET   ET   top     top        7.780  -
+  d0.01_p       rest  0.06039488405309386    -1.026e-02  ET   ET   top     top        7.790  -
+  up_1.15       rest  0.05795411666105793    -7.816e-03  ET   ET   top     top        8.030  -
+  up_1.1        rest  0.05543437245840325    -5.297e-03  ET   ET   top     top        8.380  -
+  up_1.07       rest  0.05392252593681043    -3.785e-03  ET   ET   top     top        8.680  -
+  up_1.05       rest  0.05291462825574855    -2.777e-03  ET   ET   top     top        8.950  -
+  up_1.03       rest  0.05190673057468667    -1.769e-03  ET   ET   top     top        9.340  3.76-4.07
+  up_1.02       rest  0.05140278173415574    -1.265e-03  ET   ET   top     top        9.620  3.71-4.26
+  up_1.01       rest  0.0508988328936248     -7.610e-04  ET   ET   top     top       10.060  3.67-4.53
+  d0.0001_p     rest  0.05049488405309386    -3.570e-04  ET   ET   top     top       10.700  3.65-4.90
+  d1e-06_p      rest  0.05039588405309386    -2.580e-04  ET   ET   top     top       10.980  3.65-5.06
+  ref_p         rest  0.05039489405309386    -2.570e-04  ET   ET   top     top       10.990  3.65-5.06
+  ref_m         rest  0.05039487405309385    -2.570e-04  ET   ET   top     top       10.990  3.65-5.06
+  d1e-06_m      rest  0.05039388405309386    -2.560e-04  ET   ET   top     top       10.990  3.65-5.06
+  d0.0001_m     rest  0.05029488405309385    -1.570e-04  ET   ET   top     top       11.410  3.64-5.29
+  bis_dn_001    rest  0.05014290463282839    -5.036e-06  ET   ET   top     top       14.400  3.64-6.45
+  bise_dn_007   rest  0.05013896761063674    -1.099e-06  ET   ET   top     top       15.750  3.64-6.61
+  bise_dn_009   rest  0.05013798335508883    -1.152e-07  ET   ET   top     top       17.780  3.64-6.66
+  bise_dn_013   rest  0.05013792183911708    -5.368e-08  ET   ET   top     top       18.470  3.64-6.67
+  bise_dn_014   rest  0.05013789108113122    -2.292e-08  ET   ET   top     top       19.260  3.64-6.67
+  bise_dn_015   rest  0.05013787570213828    -7.539e-09  ET   ET   top     top       20.280  3.64-6.67
+  bise_dn_017   rest  0.05013787185739004    -3.695e-09  ET   ET   top     top       20.950  3.64-6.67
+  bise_dn_018   rest  0.05013786993501593    -1.772e-09  ET   ET   top     top       21.630  3.64-6.67
+  bise_dn_019   rest  0.05013786897382887    -8.110e-10  ET   ET   top     top       22.350  3.64-6.67
+  bise_dn_020   ET    0.05013786849323534    -3.304e-10  ET   ET   top     top       23.170  3.64-6.67
+  bise_dn_021   ET    0.05013786825293857    -9.011e-11  ET   ET   top     top       24.280  3.64-6.67
+  bise_dn_023   ET    0.05013786819286438    -3.004e-11  ET   ET   top     top       25.030  3.64-6.67
+  bise_dn_022   control 0.05013786813279019     3.004e-11  RC   RC   dead    dead      25.890  3.64-6.67, 20.45-25.89
+  bise_dn_016   RC    0.05013786801264181     1.502e-10  RC   RC   dead    dead      23.360  3.64-6.67, 17.97-23.36
+  bise_dn_012   RC    0.05013786032314534     7.840e-09  RC   RC   dead    dead      19.390  3.64-6.67, 14.19-19.39
+  bise_dn_011   rest  0.05013773729120186     1.309e-07  RC   RC   dead    dead      17.060  3.64-6.68, 11.60-17.06
+  bise_dn_010   rest  0.05013749122731487     3.769e-07  RC   RC   dead    dead      15.760  3.64-6.69, 10.59-15.76
+  bise_dn_008   rest  0.05013699909954092     8.691e-07  RC   RC   dead    dead      15.010  3.64-6.72, 9.77-15.01
+  bis_dn_006    rest  0.0501350305884451      2.838e-06  RC   RC   dead    dead      14.070  3.64-6.89, 8.46-14.07
+  bis_dn_009    rest  0.05013404633289718     3.822e-06  RC   RC   dead    dead      13.690  3.64-7.03, 8.02-13.69
+  bis_dn_010    rest  0.05013355420512323     4.314e-06  RC   RC   dead    dead      13.790  3.64-7.14, 7.79-13.79
+  bis_dn_012    rest  0.05013343117317974     4.437e-06  RC   RC   dead    dead      13.510  3.64-7.18, 7.72-13.51
+  bis_dn_014    rest  0.05013340041519387     4.468e-06  RC   RC   dead    dead      13.820  3.64-7.19, 7.70-13.82
+  bis_dn_018    rest  0.05013339849281975     4.470e-06  RC   RC   dead    dead      13.800  3.64-7.19, 7.70-13.80
+  bis_dn_021    rest  0.05013339825252298     4.470e-06  RC   RC   dead    dead      13.800  3.64-7.19, 7.70-13.80
+  bis_dn_023    rest  0.0501333981924488      4.470e-06  RC   RC   dead    dead      13.800  3.64-7.19, 7.70-13.80
+  bis_dn_022    LTd   0.05013339813237461     4.470e-06  LTd  LTd  dead    dead      13.800  3.64-13.80
+  bis_dn_020    rest  0.05013339801222622     4.470e-06  LTd  LTd  dead    dead      13.800  3.64-13.80
+  bis_dn_019    rest  0.05013339753163269     4.471e-06  LTd  LTd  dead    dead      13.790  3.64-13.79
+  bis_dn_017    rest  0.05013339657044563     4.472e-06  LTd  LTd  dead    dead      13.790  3.64-13.79
+  bis_dn_016    rest  0.0501333927256974      4.475e-06  LTd  LTd  dead    dead      13.760  3.64-13.76
+  bis_dn_015    rest  0.05013338503620093     4.483e-06  LTd  LTd  dead    dead      13.700  3.64-13.70
+  bis_dn_013    rest  0.05013336965720799     4.499e-06  LTd  LTd  dead    dead      13.600  3.64-13.60
+  bis_dn_011    rest  0.05013330814123625     4.560e-06  LTd  LTd  dead    dead      13.730  3.64-13.73
+  bis_dn_008    rest  0.05013306207734927     4.806e-06  LTd  LTd  dead    dead      13.770  3.64-13.77
+  bis_dn_007    rest  0.05013109356625345     6.775e-06  LTd  LTd  dead    dead      13.120  3.64-13.12
+  bis_dn_005    rest  0.05012715654406179     1.071e-05  LTd  LTd  dead    dead      12.760  3.64-12.76
+  bis_dn_004    rest  0.0501114084552952      2.646e-05  LTd  LTd  dead    dead      11.950  3.63-11.95
+  bis_dn_003    rest  0.05007991227776202     5.796e-05  LTd  LTd  dead    dead      11.500  3.63-11.50
+  bis_dn_002    rest  0.05001691992269565     1.209e-04  LTd  LTd  dead    dead      10.910  3.63-10.91
+  dn_0.99       rest  0.04989093521256292     2.469e-04  LTd  LTd  dead    dead      10.430  3.63-10.43
+  dn_0.98       rest  0.04938698637203198     7.509e-04  LTd  LTd  dead    dead       9.100  3.61-9.10
+  dn_0.97       rest  0.04888303753150104     1.255e-03  LTd  LTd  dead    dead       9.080  3.59-9.08
+  dn_0.95       rest  0.04787513985043916     2.263e-03  LTd  LTd  dead    dead       8.300  3.56-8.30
+  dn_0.93       rest  0.04686724216937729     3.271e-03  LTd  LTd  dead    dead       8.330  3.53-8.33
+  dn_0.9        rest  0.04535539564778447     4.782e-03  LTd  LTd  dead    dead       7.960  3.50-7.96
+  dn_0.85       rest  0.04283565144512978     7.302e-03  LTd  LTd  dead    dead       7.350  3.45-7.35
+  d0.01_m       rest  0.04039488405309385     9.743e-03  LTd  LTd  dead    dead       7.110  3.41-7.11
+  dn_0.8        rest  0.04031590724247509     9.822e-03  LTd  LTd  dead    dead       7.380  3.41-7.38
+  dn_0.7        rest  0.03527641883716569     1.486e-02  LTd  LTd  dead    dead       7.080  3.33-7.08
+  dn_0.6        rest  0.03023693043185631     1.990e-02  LTd  LTd  dead    dead       6.810  3.24-6.81
+  dn_0.5        rest  0.02519744202654693     2.494e-02  LTd  LTd  dead    dead       6.490  2.64-6.49
+  dn_0.3        rest  0.01511846521592816     3.502e-02  LTd  LTd  dead    dead       6.640  2.44-6.64
+  dn_0.1        rest  0.005039488405309386    4.510e-02  LTd  LTd  dead    dead       6.260  2.27-6.26
+  dn_0          rest  0                       5.014e-02  LTd  LTd  dead    dead       6.100  2.20-6.10
+step 3 (declared): X = 60 bracket [0.05013786813279019, 0.05013786819286438] width 6.007e-11, ends ET | RC, 0 new runs; midpoint 0.05013786816282728
+step 3 (fine, post hoc): X = 60 bracket [0.050137868141935535, 0.05013786814193559] width 5.551e-17, ends ET | RC, 20 new runs; midpoint 0.05013786814193556
+  shift of the edge X = 30 -> X = 60 (midpoints): +0.000e+00; widths 6.007e-11, 6.007e-11; resolved apart: False
+step 4: frozen law start = -3.3729 + (-0.9430) ln(dist), rms 0.0238, bar 0.0714; origin the X = 60 fine edge 0.05013786814193556 (width 5.551115123125783e-17); dist >= 7.34e-16 counts; new X = 60 RC records below the origin: 34
+   bise_fine_003    fine    dist 1.6361e-12  start  22.080  predicted  22.219  residual -0.1390
+   lad_28           ladder  dist 1.0000e-12  start  22.560  predicted  22.683  residual -0.1233
+   lad_27           ladder  dist 7.4989e-13  start  22.800  predicted  22.955  residual -0.1547
+   bise_fine_006    fine    dist 6.9744e-13  start  22.900  predicted  23.023  residual -0.1231
+   lad_26           ladder  dist 5.6234e-13  start  23.100  predicted  23.226  residual -0.1261
+   lad_25           ladder  dist 4.2170e-13  start  23.430  predicted  23.498  residual -0.0675
+   lad_24           ladder  dist 3.1623e-13  start  23.670  predicted  23.769  residual -0.0989
+   lad_23           ladder  dist 2.3714e-13  start  24.030  predicted  24.040  residual -0.0104
+   bise_fine_007    fine    dist 2.2811e-13  start  24.130  predicted  24.077  residual +0.0530
+   lad_22           ladder  dist 1.7783e-13  start  24.180  predicted  24.312  residual -0.1318
+   lad_21           ladder  dist 1.3335e-13  start  24.530  predicted  24.583  residual -0.0532
+   bise_fine_009    fine    dist 1.1077e-13  start  24.370  predicted  24.758  residual -0.3881
+   lad_20           ladder  dist 1.0000e-13  start  24.660  predicted  24.855  residual -0.1946
+   lad_19           ladder  dist 7.4989e-14  start  24.810  predicted  25.126  residual -0.3160
+   lad_18           ladder  dist 5.6233e-14  start  25.280  predicted  25.397  residual -0.1175
+   bise_fine_010    fine    dist 5.2111e-14  start  25.750  predicted  25.469  residual +0.2807
+   lad_17           ladder  dist 4.2168e-14  start  25.860  predicted  25.669  residual +0.1911
+   lad_16           ladder  dist 3.1621e-14  start  26.260  predicted  25.940  residual +0.3196
+   lad_15           ladder  dist 2.3717e-14  start  26.110  predicted  26.212  residual -0.1016
+   bise_fine_011    fine    dist 2.2773e-14  start  26.510  predicted  26.250  residual +0.2601
+   lad_14           ladder  dist 1.7784e-14  start  26.480  predicted  26.483  residual -0.0030
+   lad_12           ladder  dist 9.9989e-15  start  25.670  predicted  27.026  residual -1.3561
+   bise_fine_012    fine    dist 8.1046e-15  start  26.450  predicted  27.224  residual -0.7741
+   lad_10           ladder  dist 5.6205e-15  start  26.410  predicted  27.569  residual -1.1593
+   lad_08           ladder  dist 3.1641e-15  start  28.210  predicted  28.111  residual +0.0989  (start > 27)
+   lad_05           ladder  dist 1.3323e-15  start  27.600  predicted  28.927  residual -1.3268  (start > 27)
+   lad_04           ladder  dist 9.9920e-16  start  33.770  predicted  29.198  residual +4.5719  (start > 27)
+   bise_fine_013    fine    dist 7.7716e-16  start  26.480  predicted  29.435  residual -2.9551
+   lad_03           ladder  dist 7.4940e-16  start  26.400  predicted  29.469  residual -3.0694
+   lad_02           ladder  dist 5.6205e-16  start  27.110  predicted  29.741  residual -2.6306  (start > 27)  (dist < limit)
+   lad_01           ladder  dist 4.2327e-16  start  27.310  predicted  30.008  residual -2.6980  (start > 27)  (dist < limit)
+   bise_fine_017    fine    dist 3.1919e-16  start  28.000  predicted  30.274  residual -2.2742  (start > 27)  (dist < limit)
+   bise_fine_018    fine    dist 9.0206e-17  start  29.330  predicted  31.466  residual -2.1359  (start > 27)  (dist < limit)
+   bise_fine_020    fine    dist 2.7756e-17  start  29.050  predicted  32.577  residual -3.5273  (start > 27)  (dist < limit)
+step 5: end causes and late stretches on X = 60
+   ET   end top      48 records
+   LTd  end dead     29 records
+   RC   end dead     48 records
+   ET records with a trapped stretch ending after x+ = 30: 0 []
+
+B 0.2 h 0.01: X = 30 edge midpoint 0.06763193312193555 (bracket [0.06763193308124113, 0.06763193316262996], width 8.139e-11); 126 X = 60 records
+step 2: re-reads, A descending (dist = X = 30 edge midpoint - A; labels X = 30 -> X = 60; stretches X = 60 [x+]; end causes)
+  stored tag    role  A                            dist  30   60   end30   end60    X_end60  stretches X = 60
+  up_10         rest  0.6827489937749591     -6.151e-01  ET   ET   top     top        2.630  -
+  up_5          rest  0.3413744968874796     -2.737e-01  ET   ET   top     top        3.010  -
+  up_3          rest  0.2048246981324877     -1.372e-01  ET   ET   top     top        4.680  -
+  up_2          rest  0.1365497987549918     -6.892e-02  ET   ET   top     top        5.780  -
+  up_1.7        rest  0.116067328941743      -4.844e-02  ET   ET   top     top        6.270  -
+  up_1.5        rest  0.1024123490662439     -3.478e-02  ET   ET   top     top        6.690  -
+  up_1.3        rest  0.08875736919074469    -2.113e-02  ET   ET   top     top        7.280  -
+  up_1.2        rest  0.08192987925299509    -1.430e-02  ET   ET   top     top        7.710  -
+  up_1.15       rest  0.07851613428412028    -1.088e-02  ET   ET   top     top        7.990  -
+  d0.01_p       rest  0.0782748993774959     -1.064e-02  ET   ET   top     top        8.020  -
+  up_1.1        rest  0.0751023893152455     -7.470e-03  ET   ET   top     top        8.380  -
+  up_1.07       rest  0.07305414233392063    -5.422e-03  ET   ET   top     top        8.700  -
+  up_1.05       rest  0.07168864434637071    -4.057e-03  ET   ET   top     top        8.990  -
+  up_1.03       rest  0.0703231463588208     -2.691e-03  U    U    top     top        9.390  -
+  up_1.02       rest  0.06964039736504583    -2.008e-03  ET   ET   top     top        9.670  3.76-4.16
+  up_1.01       rest  0.06895764837127087    -1.326e-03  ET   ET   top     top       10.070  3.71-4.39
+  d0.0001_p     rest  0.06837489937749591    -7.430e-04  ET   ET   top     top       10.630  3.68-4.68
+  d1e-06_p      rest  0.06827589937749591    -6.440e-04  ET   ET   top     top       10.770  3.68-4.75
+  ref_p         rest  0.0682749093774959     -6.430e-04  ET   ET   top     top       10.770  3.68-4.75
+  ref_m         rest  0.06827488937749591    -6.430e-04  ET   ET   top     top       10.770  3.68-4.75
+  d1e-06_m      rest  0.06827389937749591    -6.420e-04  ET   ET   top     top       10.770  3.68-4.75
+  d0.0001_m     rest  0.06817489937749591    -5.430e-04  ET   ET   top     top       10.930  3.67-4.83
+  bis_dn_001    rest  0.06793351988060843    -3.016e-04  ET   ET   top     top       11.500  3.66-5.11
+  bis_dn_002    rest  0.06776283513216469    -1.309e-04  ET   ET   top     top       12.310  3.66-5.46
+  bis_dn_003    rest  0.06767749275794283    -4.556e-05  ET   ET   top     top       13.350  3.65-5.81
+  bis_dn_004    rest  0.06763482157083189    -2.888e-06  ET   ET   top     top       16.110  3.65-6.21
+  bise_dn_008   rest  0.06763215462163746    -2.215e-07  ET   ET   top     top       18.770  3.65-6.25
+  bise_dn_012   rest  0.06763198793731282    -5.482e-08  ET   ET   top     top       20.250  3.65-6.25
+  bise_dn_014   rest  0.06763194626623165    -1.314e-08  ET   ET   top     top       21.790  3.65-6.25
+  bise_dn_016   ET    0.06763193584846136    -2.727e-09  ET   ET   top     top       23.510  3.65-6.25
+  bise_dn_018   ET    0.06763193324401878    -1.221e-10  ET   ET   top     top       27.240  3.65-6.25
+  bise_dn_023   ET    0.06763193316262996    -4.069e-11  ET   ET   top     top       29.270  3.65-6.25
+  bise_dn_022   control 0.06763193308124113     4.069e-11  RC   RC   dead    dead      27.270  3.65-6.25, 21.00-27.27
+  bise_dn_021   RC    0.06763193291846346     2.035e-10  RC   RC   dead    dead      25.830  3.65-6.25, 19.65-25.83
+  bise_dn_020   RC    0.06763193259290814     5.290e-10  RC   RC   dead    dead      24.480  3.65-6.25, 18.70-24.48
+  bise_dn_019   rest  0.06763193194179751     1.180e-09  RC   RC   dead    dead      23.590  3.65-6.25, 17.88-23.59
+  bise_dn_017   rest  0.06763193063957622     2.482e-09  RC   RC   dead    dead      22.910  3.65-6.25, 17.11-22.91
+  bise_dn_015   rest  0.06763192543069108     7.691e-09  RC   RC   dead    dead      21.870  3.65-6.25, 15.94-21.87
+  bise_dn_013   rest  0.06763190459515049     2.853e-08  RC   RC   dead    dead      20.190  3.65-6.26, 14.59-20.19
+  bise_dn_011   rest  0.06763182125298817     1.119e-07  RC   RC   dead    dead      18.580  3.65-6.26, 13.18-18.58
+  bise_dn_010   rest  0.06763148788433886     4.452e-07  RC   RC   dead    dead      17.270  3.65-6.26, 11.76-17.27
+  bise_dn_009   rest  0.06763082114704025     1.112e-06  RC   RC   dead    dead      16.210  3.65-6.27, 10.80-16.21
+  bise_dn_007   rest  0.06762948767244303     2.445e-06  RC   RC   dead    dead      15.380  3.65-6.30, 9.95-15.38
+  bis_dn_006    rest  0.06762415377405416     7.779e-06  RC   RC   dead    dead      14.330  3.65-6.42, 8.60-14.33
+  bis_dn_007    rest  0.06761881987566529     1.311e-05  RC   RC   dead    dead      14.110  3.65-6.60, 7.85-14.11
+  bis_dn_008    rest  0.06761615292647086     1.578e-05  RC   RC   dead    dead      13.850  3.65-6.77, 7.48-13.85
+  bis_dn_010    rest  0.06761548618917225     1.645e-05  RC   RC   dead    dead      13.630  3.65-6.84, 7.36-13.63
+  bis_dn_014    rest  0.06761544451809109     1.649e-05  RC   RC   dead    dead      13.550  3.65-6.84, 7.35-13.55
+  bis_dn_016    rest  0.06761543410032081     1.650e-05  RC   RC   dead    dead      13.530  3.65-6.84, 7.35-13.53
+  bis_dn_019    rest  0.06761543279809952     1.650e-05  RC   RC   dead    dead      13.530  3.65-6.84, 7.35-13.53
+  bis_dn_021    rest  0.0676154324725442      1.650e-05  RC   RC   dead    dead      13.530  3.65-6.84, 7.35-13.53
+  bis_dn_022    rest  0.06761543230976653     1.650e-05  RC   RC   dead    dead      13.530  3.65-6.84, 7.35-13.53
+  bis_dn_023    rest  0.06761543222837771     1.650e-05  RC   RC   dead    dead      13.530  3.65-6.84, 7.35-13.53
+  bis_dn_020    LTd   0.06761543214698887     1.650e-05  LTd  LTd  dead    dead      13.530  3.65-13.53
+  bis_dn_018    rest  0.06761543149587823     1.650e-05  LTd  LTd  dead    dead      13.530  3.65-13.53
+  bis_dn_017    rest  0.06761542889143565     1.650e-05  LTd  LTd  dead    dead      13.530  3.65-13.53
+  bis_dn_015    rest  0.06761542368255051     1.651e-05  LTd  LTd  dead    dead      13.520  3.65-13.52
+  bis_dn_013    rest  0.06761540284700993     1.653e-05  LTd  LTd  dead    dead      13.480  3.65-13.48
+  bis_dn_012    rest  0.06761531950484759     1.661e-05  LTd  LTd  dead    dead      13.560  3.65-13.56
+  bis_dn_011    rest  0.06761515282052294     1.678e-05  LTd  LTd  dead    dead      13.560  3.65-13.56
+  bis_dn_009    rest  0.06761481945187364     1.711e-05  LTd  LTd  dead    dead      13.500  3.65-13.50
+  bis_dn_005    rest  0.06761348597727643     1.845e-05  LTd  LTd  dead    dead      13.380  3.65-13.38
+  dn_0.99       rest  0.06759215038372095     3.978e-05  LTd  LTd  dead    dead      12.750  3.65-12.75
+  dn_0.98       rest  0.06690940138994599     7.225e-04  LTd  LTd  dead    dead       9.920  3.63-9.92
+  dn_0.97       rest  0.06622665239617102     1.405e-03  LTd  LTd  dead    dead       9.180  3.61-9.18
+  dn_0.95       rest  0.06486115440862111     2.771e-03  LTd  LTd  dead    dead       9.040  3.58-9.04
+  dn_0.93       rest  0.0634956564210712      4.136e-03  LTd  LTd  dead    dead       8.640  3.55-8.64
+  dn_0.9        rest  0.06144740943974632     6.185e-03  LTd  LTd  dead    dead       8.160  3.52-8.16
+  d0.01_m       rest  0.05827489937749591     9.357e-03  LTd  LTd  dead    dead       7.880  3.47-7.88
+  dn_0.85       rest  0.05803366447087152     9.598e-03  LTd  LTd  dead    dead       7.630  3.47-7.63
+  dn_0.8        rest  0.05461991950199673     1.301e-02  LTd  LTd  dead    dead       7.480  3.42-7.48
+  dn_0.7        rest  0.04779242956424713     1.984e-02  LTd  LTd  dead    dead       7.060  3.34-7.06
+  dn_0.6        rest  0.04096493962649755     2.667e-02  LTd  LTd  dead    dead       7.060  3.26-7.06
+  dn_0.5        rest  0.03413744968874795     3.349e-02  LTd  LTd  dead    dead       7.030  2.67-7.03
+  dn_0.3        rest  0.02048246981324877     4.715e-02  LTd  LTd  dead    dead       6.790  2.44-6.79
+  dn_0.1        rest  0.006827489937749591    6.080e-02  LTd  LTd  dead    dead       6.680  2.26-6.68
+  dn_0          rest  0                       6.763e-02  LTd  LTd  dead    dead       6.460  2.18-6.46
+step 3 (declared): X = 60 bracket [0.06763193308124113, 0.06763193316262996] width 8.139e-11, ends ET | RC, 0 new runs; midpoint 0.06763193312193555
+step 3 (fine, post hoc): X = 60 bracket [0.06763193314570573, 0.06763193314570581] width 8.327e-17, ends ET | RC, 20 new runs; midpoint 0.06763193314570577
+  shift of the edge X = 30 -> X = 60 (midpoints): +0.000e+00; widths 8.139e-11, 8.139e-11; resolved apart: False
+step 4: frozen law start = -3.3556 + (-1.0324) ln(dist), rms 0.0176, bar 0.0527; origin the X = 60 fine edge 0.06763193314570577 (width 8.326672684688674e-17); dist >= 1.63e-15 counts; new X = 60 RC records below the origin: 29
+   bise_fine_001    fine    dist 2.3770e-11  start  22.090  predicted  21.900  residual +0.1897
+   bise_fine_002    fine    dist 3.4230e-12  start  24.220  predicted  23.901  residual +0.3189
+   lad_28           ladder  dist 1.0000e-12  start  25.610  predicted  25.172  residual +0.4385
+   bise_fine_005    fine    dist 8.7962e-13  start  25.800  predicted  25.304  residual +0.4960
+   lad_27           ladder  dist 7.4990e-13  start  25.930  predicted  25.469  residual +0.4613
+   lad_26           ladder  dist 5.6234e-13  start  26.220  predicted  25.766  residual +0.4542
+   lad_25           ladder  dist 4.2169e-13  start  26.510  predicted  26.063  residual +0.4470
+   lad_24           ladder  dist 3.1623e-13  start  26.900  predicted  26.360  residual +0.5399
+   bise_fine_007    fine    dist 2.4376e-13  start  27.290  predicted  26.629  residual +0.6611  (start > 27)
+   lad_23           ladder  dist 2.3714e-13  start  27.310  predicted  26.657  residual +0.6527  (start > 27)
+   lad_22           ladder  dist 1.7783e-13  start  27.680  predicted  26.954  residual +0.7255  (start > 27)
+   lad_21           ladder  dist 1.3335e-13  start  28.060  predicted  27.252  residual +0.8084  (start > 27)
+   lad_20           ladder  dist 1.0000e-13  start  28.430  predicted  27.549  residual +0.8812  (start > 27)
+   bise_fine_009    fine    dist 8.4807e-14  start  28.530  predicted  27.719  residual +0.8111  (start > 27)
+   lad_19           ladder  dist 7.4996e-14  start  28.520  predicted  27.846  residual +0.6741  (start > 27)
+   lad_18           ladder  dist 5.6233e-14  start  28.890  predicted  28.143  residual +0.7469  (start > 27)
+   lad_17           ladder  dist 4.2175e-14  start  29.020  predicted  28.440  residual +0.5799  (start > 27)
+   lad_16           ladder  dist 3.1627e-14  start  29.300  predicted  28.737  residual +0.5627  (start > 27)
+   lad_15           ladder  dist 2.3717e-14  start  30.000  predicted  29.034  residual +0.9656  (start > 27)
+   lad_14           ladder  dist 1.7777e-14  start  29.780  predicted  29.332  residual +0.4479  (start > 27)
+   lad_13           ladder  dist 1.3337e-14  start  31.370  predicted  29.629  residual +1.7412  (start > 27)
+   lad_12           ladder  dist 1.0006e-14  start  30.170  predicted  29.925  residual +0.2445  (start > 27)
+   lad_11           ladder  dist 7.4940e-15  start  31.680  predicted  30.224  residual +1.4561  (start > 27)
+   lad_10           ladder  dist 5.6205e-15  start  29.760  predicted  30.521  residual -0.7609  (start > 27)
+   bise_fine_010    fine    dist 5.3152e-15  start  29.990  predicted  30.579  residual -0.5886  (start > 27)
+   lad_09           ladder  dist 4.2188e-15  start  32.860  predicted  30.817  residual +2.0429  (start > 27)
+   bise_fine_014    fine    dist 3.4694e-16  start  31.180  predicted  33.396  residual -2.2162  (start > 27)  (dist < limit)
+   lad_00           ladder  dist 3.1919e-16  start  32.810  predicted  33.482  residual -0.6723  (start > 27)  (dist < limit)
+   bise_fine_018    fine    dist 4.1633e-17  start  34.110  predicted  35.585  residual -1.4753  (start > 27)  (dist < limit)
+step 5: end causes and late stretches on X = 60
+   ET   end top      51 records
+   LTd  end dead     24 records
+   RC   end dead     50 records
+   U    end top      1 records
+   ET records with a trapped stretch ending after x+ = 30: 0 []
+
+## graph_x60.py (post hoc slopes, cost, tables)
+B      X      n   ET   RC  LTd   LT    U
+0.175  30    97   43   25   29    0    0
+0.175  60   125   48   48   29    0    0
+0.2    30    97   44   26   24    0    3
+0.2    60   126   51   50   24    0    1
+
+labels at the same A on X = 30 and X = 60 (stored rows, then fine30 rows); differing pairs listed
+B      compared differ   A  (A - X=60 edge)  X=30 -> X=60
+0.175        97      0
+0.2          91      2
+        0.06763193314570046  -5.315e-15  U -> RC  (x+ start 29.990000000000002, end60 dead 37.11)
+        0.06763193314570543  -3.469e-16  ET -> RC  (x+ start 31.18, end60 dead 38.02)
+
+B      p*_h                   edge      lo (ET end)            hi (not-ET end)        midpoint               width      A/p*_h - 1
+0.175  0.05039488405309386    X30 decl  0.05013786819286438    0.05013786813279019    0.05013786816282728    6.01e-11   -0.005100039321
+0.175  0.05039488405309386    X30 fine  0.05013786814193559    0.050137868141935535   0.05013786814193556    5.55e-17   -0.005100039736
+0.175  0.05039488405309386    X60 decl  0.05013786819286438    0.05013786813279019    0.05013786816282728    6.01e-11   -0.005100039321
+0.175  0.05039488405309386    X60 fine  0.05013786814193559    0.050137868141935535   0.05013786814193556    5.55e-17   -0.005100039736
+0.175  shift X30 -> X60 fine midpoints: +0.000e+00 (widths 5.55e-17, 5.55e-17)
+0.2    0.06827489937749591    X30 decl  0.06763193316262996    0.06763193308124113    0.06763193312193555    8.14e-11   -0.009417315315
+0.2    0.06827489937749591    X30 fine  0.06763193314570085    0.06763193314570076    0.0676319331457008     8.33e-17   -0.009417314967
+0.2    0.06827489937749591    X60 decl  0.06763193316262996    0.06763193308124113    0.06763193312193555    8.14e-11   -0.009417315315
+0.2    0.06827489937749591    X60 fine  0.06763193314570581    0.06763193314570573    0.06763193314570577    8.33e-17   -0.009417314967
+0.2    shift X30 -> X60 fine midpoints: +4.968e-15 (widths 8.33e-17, 8.33e-17)
+
+new X = 60 RC records vs the frozen law, by decade of dist below the X = 60 fine edge (bar = 3 x #382 rms)
+B          bar   decade   n  mean res   min res   max res   starts
+0.175   0.0714    1e-12   1    -0.139    -0.139    -0.139   22.08..22.08
+0.175   0.0714    1e-13  12    -0.118    -0.388    +0.053   22.56..24.66
+0.175   0.0714    1e-14   8    +0.064    -0.316    +0.320   24.81..26.51
+0.175   0.0714    1e-15   5    -0.903    -1.356    +0.099   25.67..28.21
+0.175   0.0714    1e-16   6    -1.509    -3.069    +4.572   26.40..33.77
+0.175   0.0714   <1e-16   2    -2.832    -3.527    -2.136   29.05..29.33
+0.2     0.0527    1e-12   2    +0.379    +0.319    +0.438   24.22..25.61
+0.2     0.0527    1e-13  10    +0.613    +0.447    +0.881   25.80..28.43
+0.2     0.0527    1e-14   9    +0.753    +0.245    +1.741   28.52..31.37
+0.2     0.0527    1e-15   4    +0.537    -0.761    +2.043   29.76..32.86
+0.2     0.0527    1e-16   2    -1.444    -2.216    -0.672   31.18..32.81
+0.2     0.0527   <1e-16   1    -1.475    -1.475    -1.475   34.11..34.11
+
+post hoc, descriptive (no gate): least-squares start = c + s ln(dist) over the new X = 60 RC records with 1e-14 <= dist <= 1e-11
+B        n         s         c     rms   frozen s, c (from #382's stored rows, dist 1.5e-10 and up)
+0.175   21   -1.0020   -5.1679  0.1612   -0.9430, -3.3729
+0.2     21   -1.1193   -5.2775  0.2724   -1.0324, -3.3556
+
+records on X = 60 (all kinds): count, evolve + read seconds, peak resident MB (the `secs` and `maxrss_MB` fields)
+0.175  n  125  secs total     1086  max secs  16.9  max RSS    7793 MB
+0.2    n  126  secs total      931  max secs  14.1  max RSS    6866 MB
+
+wrote ./labels_x30_x60.svg ; points outside the drawn range in the top row: {0.175: {'ET': 20}, 0.2: {'ET': 20}}
+wrote ./start_vs_dist.svg
+
+## mutations on the real records (analysis side; --groups=logic,law,shift,reads,bisect; logs/mut_real_*.log)
+none: 33 checks, failed ['K10']; mutation none
+fate_swap: 33 checks, failed ['K10', 'PX5']; mutation fate_swap
+edge_flip: 33 checks, failed ['K10', 'PX2a', 'PX2b']; mutation edge_flip
+bracket_swap: 33 checks, failed ['K10', 'PX2a', 'PX2b']; mutation bracket_swap
+shift_sign: 33 checks, failed ['K10', 'PX2a']; mutation shift_sign
+law_s: 33 checks, failed ['K10', 'PX4', 'PX4b']; mutation law_s
+es_lin: 33 checks, failed ['K10', 'LAW0', 'PX4']; mutation es_lin
+store_xless: 33 checks, failed ['K10']; mutation store_xless
