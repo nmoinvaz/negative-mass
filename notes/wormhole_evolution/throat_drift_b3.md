@@ -54,7 +54,7 @@ not established at the precision here.
 
 ## Recommended tasks
 
-1. *The static throat's drift at B = 0.* What: the pair at B = 0 (and its h-dependence) at h = 0.00354, 0.00177, subtracted from
+1. *The static throat's drift at B = 0* (done in #392, `throat_drift_b0.md`: the subtraction fixes the offset, not the slope; the h-difference at B = 0.01 grows to 31 %). What: the pair at B = 0 (and its h-dependence) at h = 0.00354, 0.00177, subtracted from
    each B's r(t) before the speed is read; then the model-free exponent with the truncation part removed. Why: at B = 0.01 the two h
    differ by 9 % in the speed. Accept: the subtracted speeds at the two h within 2 %, and the exponent [0.01, 0.014] with an error
    below 0.1. Depends: #273.
