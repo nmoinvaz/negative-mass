@@ -158,3 +158,108 @@ words "not blind" and "same method family".
 - `notes/wormhole_largeD/omega7_weight8_review.py`: engine, checks, `--mutate=`; parts `tab alg alg6 id plant plant7 masters quad cmp`.
 - `omega7_weight8_review_output.txt`: runs 1–3 of record. `omega7_weight8_review_mutations_output.txt`: the 13 mutation runs on real data.
 - Raw `negative-mass-raw/I413-mac`: README (checks, bars, mutations, amendments), `dev/` (planted-data development runs, mutation effects).
+
+## #475: all 124 weight-8 masters
+
+Task: evaluate every weight-8 master of #378's table (`I378-mac/table_270.json`, 124 entries) with this engine and compare with
+#378's closed forms. This tests #378's relation system, its rank 63 of 64 and the count "98 of 124 carry ζ(5, 3)", which #413's six
+masters did not. Raw folder `negative-mass-raw/I475-mac` (README first: every check, bar and mutation with its development-run
+effect, written before any value of the table; `real/forms_all124.json` committed before the table was opened). Output of record:
+`omega7_weight8_review_all_output.txt`.
+
+### Result
+
+| stage | entries | agree | differ | ζ(5, 3) in |
+|---|---|---|---|---|
+| 1: only lt, θ, C, D₃, K₂, P₁₂ | 43 | 43 | 0 | 36 |
+| 2: the 17 masters of `I439-mac/contrib_B.csv` (10 are in stage 1) | 7 new | 7 | 0 | 7 |
+| 3: the rest | 74 | 74 | 0 | 55 |
+| all | 124 | **124** | **0** | **98** |
+
+- **Exact equality** of the four rational coefficients of ⟨m⟩/π in (π⁸, π²ζ(3)², ζ(3)ζ(5), ζ(5, 3)) for each of the 124 entries.
+  The table of the 124 entries (master, my form, #378's form, agree) is in the output file.
+- **ζ(5, 3) count**: 98 entries have a nonzero ζ(5, 3) coefficient in my forms, 98 in #378's, the 98 of `omega7_weight8.md`.
+- **Controls.** One coefficient shifted by 1/1000, every entry and position in turn: the comparison fires in 496 of 496.
+  `--mutate=cmp_perturb8` (the ζ(3)ζ(5) coefficient of `lt^2*C*Q13` + 1/1000) fires CMP8 on that entry. The five weight-7 masters of
+  #377 (PLANT7, both routes) pass in the regression run.
+- **Two routes.** 98 entries have at most one Nielsen-type factor (K₂, P₁₂, P₁₃, Q₁₃, P₂₂, Q₂₂, P₁₄, Q₁₄, P₂₃, Q₂₃, P₃₂, Q₃₂, counted
+  with multiplicity): route A (every generator through conjugation maps) and route B (no conjugation for the Nielsen factor, the
+  polylog types from Bernoulli polynomials) are equal exactly. The other 26 have route A only; their checks are PL-CONJ8 (exact), ID8
+  (numeric) and the quadrature.
+- **Quadrature.** All 124 entries are integrated numerically from their definitions (own code: `clsin`/`clcos`, the Nielsen integral,
+  s = π/2 − θ; 40 digits) and compared with my forms: 124 of 124 agree to 1.5·10⁻²⁹ or better (`lt^8`; the log singularity at θ = π/2 is the likely cause, not tested; the next is 3.0·10⁻³³ and all others are below 1.4·10⁻³⁴; bar 10⁻²⁵). The ten drawn with `random.Random(475).sample(sorted(keys), 10)`
+  (seed declared in the raw README before the draw) agree to 2.4·10⁻³⁷ or better (worst `lt^4*P13`; 40-digit quadrature):
+  `D3*P23, C*D3*K2, th*G4*P12, lt^3*th^2*D3, lt^2*th^3*K2, lt^4*P13, lt^2*C*G4, th*D3*G4, th^4*P22, th^2*C*G4`.
+
+Commands, from `notes/wormhole_largeD` with `python -I` (about 40 s for the first, about 10 min for the second):
+
+    python3 omega7_weight8_review.py --part=id8,plant8,cmp8,spot --stage=all --out=omega7_weight8_review_all_output.txt
+    python3 omega7_weight8_review.py --part=quadall --stage=all
+
+### Named changes to the #413 engine
+
+#413's code is unchanged except for these, which t2x approved (an input loop alone does not reach G₄..G₇ or the Nielsen parts):
+
+| id | change |
+|---|---|
+| C1 | holomorphic variables 4 → 13: f, L, Li₃, S, Li₄..Li₇, S₁₃, S₂₂, S₁₄, S₂₃, S₃₂ |
+| C2 | `gen_conj`: conjugation maps of the new variables, from D′ₙ,ₚ = −2i Dₙ₋₁,ₚ with the constant at θ = π/2 (`zeta_poly`); the maps for L, Li₃, S equal #413's hand-coded ones (ID8-REG, exact) |
+| C3 | route A real generators G₄..G₇, Pₙₚ, Qₙₚ; route B polylog generators from Bernoulli polynomials; `entry_forms` |
+| C4 | parts `id8 plant8 all8 quadall spot cmp8`, flags `--stage=`, `--json=` |
+| C5 | mutations `conjgen_const conjgen_anti bern_sign G5_eta PQ_swap quad_G4_sign cmp_perturb8` |
+
+Regression: the unchanged #413 parts (`tab alg alg6 id plant plant7 masters quad`) give the same 68 checks, all PASS, as #413's run of record
+(`I475-mac/dev/regression_413_parts.txt`), and 13 of the 14 #413 mutations (all but `compare_perturb`, which needs #378's note) fire as before. The new mutations fire (README, `dev/`).
+`conjgen_anti` fires through the derivation's own guard (the value at π/2 must be real), not through a numerical check.
+
+### What was read, and in what order
+
+- **Keys before values: held for my forms.** The 124 forms were computed from the keys alone and committed (`I475-mac/real/forms_all124.json`,
+  RAW 16df9f4e) before any value of the table was opened. The code loads the JSON file for its keys in `weight8_keys` and keeps only
+  those; values are used only in part `cmp8`.
+- **Not blind**: (1) four rows of #378's table seen by an accidental grep of `omega7_g9_followups.md` before I started
+  (`lt^2*C*Q13`, `lt^3*th*Q13`, `lt^2*C*G4`, `lt^3*th*G4`); (2) the six masters of #413, whose #378 forms stand in #413's note;
+  (3) after the forms were committed, the format of the values, from a dozen entries of weight 0–7, and, in a grep of `I378-mac/README.md`
+  for the ζ(5, 3) symbol, its lines on the range of the ζ(5, 3) coefficients (−81/10 … 81/5, 46 negative, 52 positive) and the
+  planted control A11 (not a table value). None of these entered a form.
+- **Generator lines read** (t2x's rule: definitions only): `order9_reduce_num.py` lines 1–95 (`eta`, `_nielsen_x`, `direct_K2`, `direct_gens`, the
+  docstring); `order8_reduce_mvr.py` line 28 (a weight-4 relation among generators, seen in a grep, unused); `I378-mac/README.md` lines 1–30.
+  Each adopted definition was checked against its derivative or a direct `mp.quad` at three nodes (`I475-mac/dev/gen_defs_check.py`, agreement
+  to 1e-31; repeated as ID8 in the engine at 35 digits, bar 1e-27). I did not read the relation system, the solver, the MZV module or any other table value.
+
+### What the code proves, and what it assumes
+
+The comparison is equality of rationals in a fixed basis. It assumes the Data Mine table (`mzvlow.h`, sha256 eb5a2bc8…) and my duality, tested as in
+#413 (TAB1–TAB7). It does not use the irreducibility of ζ(5, 3) or the independence of the basis. It shares with #378 the Beta integral,
+the idea of the Euler sum and the definitions of the generators; it shares no code, relation solver or MZV module. The quadrature is numerical
+evidence at 37 digits and more, not a proof. The agreement of routes A and B is an exact check only for the 98 entries that have both.
+
+### Defects and discrepancies
+
+None in the values: 124 of 124 agree. Slips of the process: the accidental grep above; `CMP8-CTL` shifts the parsed #378 coefficients and
+compares them with themselves (equal to my forms whenever the entry agrees, which all do); the first version of the conj mutations
+crashed instead of firing a check, and was changed to mutate the last step only.
+
+### Proposed text (not applied)
+
+For `omega7_weight8.md`, after the table in "Result":
+
+> All 124 weight-8 masters were evaluated again in #475, with the engine of #413 extended to G₄..G₇ and the Nielsen parts, and
+> agree exactly with this table: the four rational coefficients of each, in the basis (π⁸, π²ζ(3)², ζ(3)ζ(5), ζ(5, 3)).
+> ζ(5, 3) appears in 98 of them in both. The evaluation shares with this note the Beta integral and the idea of the Euler sum,
+> not its code, relation solver or MZV module; it is not blind for ten entries (four rows seen by accident, the six of #413).
+> Every entry also agrees with an independent 40-digit quadrature of its definition.
+
+For the "Computations and checks" section of Paper III: one sentence naming #413, #475 and the folder `negative-mass-raw/I475-mac`,
+with the words "ten entries not blind" and "same method family", and the agreement count 124 of 124.
+
+### Recommended tasks
+
+1. Apply the proposed text, or decline it.
+2. A review of #379's step from G₉ to the masters, which this evaluation does not touch.
+
+### Files
+
+- `omega7_weight8_review.py`: parts `id8 plant8 all8 quadall spot cmp8` and the mutations above, besides those of #413.
+- `omega7_weight8_review_all_output.txt`: the table of the 124 entries, the ζ(5, 3) count, the spot quadrature, ID8 and PLANT8.
+- Raw `negative-mass-raw/I475-mac`: README, `dev/` (development runs, mutation effects), `real/` (forms, stage outputs, quadrature).
