@@ -174,6 +174,10 @@ and the bullet at line 554: "Whether it is a function of the member at departure
 - D = 4, B = 0.1, family G; h = 0.01 and 0.005 (0.02 post hoc); δ = 1e-7 … 1e-12 gating. p*ₕ is bisected here and equals #266's bit for bit.
 - The member is read at ε = 1e-3, definitions #266's; the relation of #266 was chosen after its own development runs. The prediction is its four-B fit, at the same h.
 - At δ = 1e-12 the pair is at the roundoff floor (LIN2): t_dep carries ±0.03, and HST fails there by a factor of 1.6.
+  *Update from #284* (`settled_mass_restart.md`): a restart of the pair 1e-11 at t = 18, with the mode's amplitude bisected to
+  the rounding of the data, holds the stall to t ≈ 38 to 43. At h = 0.005, r_th = 1.0196 at t = 30 and 1.0344 at t = 40, and
+  dr_th/dτ = 1.04e-3 at t = 20 and 1.52e-3 at t = 36, still rising. #267's pair 1e-12 is offset from the tuned member by 0.5 %
+  (h = 0.01) and 4.9 % (h = 0.005) of δ.
   Measured in #285 ([`settled_mass_rn.md`](settled_mass_rn.md)): over eight ulp-noise realizations, each at its own p*ₕ,
   t_dep scatters by 0.020 (h = 0.01) and 0.043 (h = 0.005). So the h-difference 0.0506 is 1.08 σ_Δ: roundoff, not
   truncation. The P4 residual at this δ carries a roundoff scatter of 9.6e-5 (h = 0.005).
@@ -186,7 +190,7 @@ and the bullet at line 554: "Whether it is a function of the member at departure
 1. *Done in #283.* *The throat's speed as a parameter of the departure state, tested blind.* What: a second family of departure states in which r_th, γ₁ and ṙ_th at departure vary independently of B and δ (for example #266's recommended task 1, the normal pulse's
    width or centre varied at tuned amplitude, at δ = 1e-8, h = 0.01 and 0.005), with the chain and the member of this note, and ṙ_th read as here. Why: B and δ each trace one curve; the three-parameter relation fitted post hoc on nine points
    (residual 4.3e-5) needs a point set it was not fitted on. Acceptance (can fail): y = M/r_th − M₀ = 0.2300 γ₁ + 0.272 γ₁² + 0.78 ṙ_th predicts every new member within 6e-5, or the failure is reported. Depends on: this note, #266 task 1.
-2. *Does the stall of G at D = 4 have a mass limit?* What: the tuned pair's throat radius r_th(t) and γ₁(t) to t = 40, past the roundoff floor of the pair (the mode projected out at each row, or a higher-precision march; new method code), at
+2. *Does the stall of G at D = 4 have a mass limit?* (Done in #284, `settled_mass_restart.md`: the radius is still rising at t = 40, no limit seen.) What: the tuned pair's throat radius r_th(t) and γ₁(t) to t = 40, past the roundoff floor of the pair (the mode projected out at each row, or a higher-precision march; new method code), at
    two h, and the departure state at t = 22 … 40 through the same extraction. Why: the speed ṙ∞ = +0.00126 still tends to a constant at t = 22; if M follows r_th with the excess decaying at κ = 0.244, G's settled mass keeps rising by about 5e-4 per decade
    of δ with no limit. Acceptance: r_th(t) at two h against the extrapolation r_th(20) + 1.26e-3 (τ − τ₂₀) within 5e-4 at t = 30, or the speed's change reported. Depends on: this note, new method code (not a runner task without a ruling).
 3. *The late scatter at δ ≤ 1e-9.* What: the pair at 1e-11, 1e-12 with three roundoff realizations (a 64 × 2⁻⁵² noise on the data, as #253's RN runs), and the departure time and plateau read in each. Why: HST fails at 1e-12 and the order in h is lost below 1e-8

@@ -413,6 +413,13 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
   - On the route (5.0, 1.0), at leverage up to 1.85, P4 misses by 7.9e-5 to 2.6e-4.
   - (M − P4)/ṙ_th is −0.090, −0.122, −0.168: outside the declared [−0.085, −0.040], and growing with leverage. So the residual
     is not a fixed multiple of the speed.
+- *Update from #284* (`wormhole_evolution/settled_mass_restart.md`; *numerical evidence*):
+  - Restarting #267's pair at t = 18 and bisecting the unstable mode's amplitude to the rounding of the data carries the tuned
+    member of family G (D = 4, B = 0.1) from t = 22 to t = 38 to 42.
+  - r_th rises to 1.0196 a at t = 30 and 1.0344 a at t = 40, and γ₁ falls to 0.0464. The radius's speed is not constant:
+    1.04e-3 at t = 20, 1.52e-3 at t = 36.
+  - The extrapolation r_th(20) + 1.26e-3 (τ − τ₂₀) holds at t = 30 (+3.4e-4) and fails beyond. No limit of the radius is seen.
+    That the settled mass follows it is a *conjecture*; no chain was run from the restart.
 - *Update from #340, #341, #306* (`wormhole_evolution/settled_mass_mode1.md`, `settled_mass_projected.md`, `settled_mass_fourth.md`;
   *numerical evidence*):
   - e12's first-order mode (m1 = −4.5 % of the pair's odd part) is roundoff: σ_D = 8.8e-14, and the Mac's offset is 0.5 σ (#340).
