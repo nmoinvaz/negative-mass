@@ -134,6 +134,10 @@ def read_crossings(G, dead, h, x0p, x0m, blk=256):
         e = min(a + blk, N)
         rp = (R[a + 1:e + 1, 1:N] - R[a - 1:e - 1, 1:N]) / (2 * h)
         rm = (R[a:e, 2:N + 1] - R[a:e, 0:N - 1]) / (2 * h)
+        if mut("rm_onesided"):
+            rm = (R[a:e, 2:N + 1] - R[a:e, 1:N]) / h
+        if mut("rm_order1"):
+            rm = rm * (1.0 + 0.5 * h)
         if mut("alive_off"):
             alive = np.ones(rp.shape, bool)
         else:
