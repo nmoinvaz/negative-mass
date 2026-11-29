@@ -35,6 +35,7 @@ LD = os.path.join(HERE, "..", "..", "notes", "wormhole_largeD")
 MUTATIONS = {
     "k_D4": ("expansion", "1/H linear in tau: k = 2.0000, tau_s = 17.8902", "1/H linear in tau: k = 2.0001, tau_s = 17.8902"),
     "settled_G": ("settled_g", "delta = 1e-8: 0.235548", "delta = 1e-8: 0.235648"),
+    "edge_0175": ("edge395", "0.175  -5.100039e-03", "0.175  -6.100039e-03"),
     "eb_Y3": ("epsbelow", "+6.29e-05  +2.03e-04  +2.73e-04", "+6.29e-05  +2.03e-04  +3.73e-04"),
     "d56_M11": ("delta56", "11  2   15.833  1.269752", "11  2   15.833  1.369752"),
     "chain_M38": ("rchain", "1.530e-03  0.243018", "1.530e-03  0.244018"),
@@ -93,6 +94,7 @@ SRC = {
     "rchain_t": read(EV, "settled_mass_restart_chain_tables_output.txt"),
     "delta56": read(EV, "settled_mass_delta_d56_output.txt"),
     "epsbelow": read(EV, "settled_mass_eps_below_output.txt"),
+    "edge395": read(EV, "settled_mass_prompt_edge_output.txt"),
     "spectrum": read(EV, "ellis_spectrum_output.txt"),
     "route": read(EV, "settled_mass_route_output.txt"),
     "d56": read(EV, "settled_mass_d56_output.txt"),
@@ -681,6 +683,16 @@ mr = [float(x) for x in re.findall(r"^\s+0\.005\s+grid\s+\d+\s+([0-9.]+)\s+[0-9.
 check(m38 is not None and dec387 is not None and len(mr) == 9, f"#387's M(38), dM per decade and nine M / r_th rows ({len(mr)})")
 printed(f"settles at\n${float(m38[1]):.4f}a$, still rising by ${sci(float(dec387[1]), 1)}$ per decade of $\\delta$", "#387's M at t_dep = 38 and its rise per decade")
 printed(f"stays between ${min(mr):.4f}$ and\n${max(mr):.4f}$ (\\#387)", "#387's M / r_th range, t_dep = 22 .. 38")
+
+# #382, #395: the ET edge above the stall (the table of settled_mass_prompt_edge_output.txt, e = edge / p*_h - 1)
+etab = {float(m_[0]): (float(m_[1]), float(m_[2]), float(m_[3]), float(m_[4])) for m_ in
+        re.findall(r"^\s+(0\.[0-9]+)\s+([-+0-9.e]+)\s+([-+0-9.e]+)\s+([0-9.e-]+)\s+([0-9.e-]+)\s+[0-9.e-]+\s+(?:yes|no)$", SRC["edge395"].split("== report", 1)[0], re.M)}
+check(sorted(etab) == [0.155, 0.16, 0.1625, 0.165, 0.17, 0.175, 0.2], f"#395's edge table ({sorted(etab)})")
+r175 = sorted(f"{1 + x:.4f}" for x in etab[0.175][:2]); r200 = sorted(f"{1 + x:.4f}" for x in etab[0.2][:2])
+printed(f"${r175[0]}$ to ${r175[1]}\\,p^*_h$ and ${r200[0]}$ to ${r200[1]}\\,p^*_h$ (the two $h$)", "#382's ET edge at B = 0.175, 0.2")
+check(max(abs(x) for x in etab[0.155][:2]) <= max(etab[0.155][2:]) and f"{max(etab[0.155][2:]):.0e}" == "2e-09", "#395: at B = 0.155 the edge is at p*_h to the bracket width 2e-9")
+p1625 = sorted(f"{-100 * x:.2f}" for x in etab[0.1625][:2])
+printed(f"$B=0.1625$ it is ${p1625[0]}$ to ${p1625[1]}\\,\\%$ below it", "#395's edge at B = 0.1625")
 
 # #344: the refit below eps = 1e-3 (REF over the fifteen; N, X, Y residuals at 3e-4 and 1e-4)
 ebr = {}

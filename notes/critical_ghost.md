@@ -329,6 +329,10 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     lasting-fate edge lies 0.5 % and 0.9 % below p*ₕ, not at it: ET above, a thin RC window, then a trapped region to the dead
     cells (LTd), on X = 30 at two h. Below the edge the start of a second trapped stretch moves out as x⁺ = c + s ln(distance to the
     edge), s = −0.93 to −1.04 (a *conjecture* from 4 to 6 e-folds). Follow-ups #394 to #398.
+    *Update from #395* (`wormhole_evolution/settled_mass_prompt_edge.md`; *numerical evidence*): the ET edge leaves p*ₕ in the
+    same grid interval of B as the stall ends at each h (0.0025 to 0.005 in B). It is at p*ₕ at B = 0.155 (both h) and 0.16
+    (h = 0.01), and 0.076 % to 0.95 % below it at the other B up to 0.2. p*ₕ is a flip of the trapped test and the edge a label
+    boundary of one reader, so the coincidence is a bracket, not a mechanism.
 - *Update from #267* (`wormhole_evolution/settled_mass_member.md`; *numerical evidence*):
   - Along the stall of family G at D = 4 the member at departure is one curve in time, the same for every δ. A decade of δ moves the
     departure by 2.0 in t.

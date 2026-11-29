@@ -62,6 +62,11 @@ coordinator's. Status words as in AGENTS.md: every number is **numerical evidenc
   *Update from #382* (`settled_mass_prompt_fate.md`; *numerical evidence*): above the end p*ₕ is not the fate threshold. The ET
   edge is 0.5 % (B = 0.175) and 0.9 % (B = 0.2) below it, and below the edge a trapped region lasts to the dead cells on X = 30
   (RC, then LTd).
+  *Update from #395* (`settled_mass_prompt_edge.md`; *numerical evidence*): the ET edge of G (D = 4, X = 30) is within the
+  bisection's width (2e-9) of p*ₕ where the gains at the edge read the stall (B = 0.155 at both h, 0.16 at h = 0.01) and 7.6e-4
+  to 9.5e-3 below it where they read prompt (B = 0.16 at h = 0.005, B ≥ 0.1625). By the declared rule it first exceeds its
+  h-difference at B = 0.1625; per h it leaves p*ₕ between 0.16 and 0.1625 (h = 0.01) and between 0.155 and 0.16 (h = 0.005),
+  the grid intervals of #286's stall end.
 
 ## Proposed text (coordinator)
 
