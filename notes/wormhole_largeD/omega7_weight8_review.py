@@ -13,6 +13,15 @@ Route (own code; shares with #377/#378 only the Beta integral, the idea of an Eu
 
 Parts:  tab alg alg6 id plant plant7 masters quad cmp        (default: all but cmp)
 Usage:  python3 omega7_weight8_review.py [--part=tab,alg,...] [--mutate=NAME] [--out=FILE]
+
+#475 (all 124 weight-8 masters of #378): the engine above is unchanged except for named changes C1-C5 (see I475-mac/README.md):
+  C1  13 holomorphic variables f, L, Li3, S, Li4..Li7, S13, S22, S14, S23, S32 (HV, HW, HWORD, HSIGN, NH);
+  C2  gen_conj / conj_map_ext: conjugation maps of the new variables by integrating D' = -2 i D_{n-1,p} (constant at th = pi/2);
+  C3  build_gens_A (route A: G4..G7, P_np, Q_np through the maps), build_gens_B (route B: C, D3, G4..G7 from Bernoulli
+      polynomials), entry_forms (one master by routes A and B; at most one Nielsen factor in route B);
+  C4  parts id8 plant8 all8 quadall spot cmp8; flags --stage=1|2|3|all, --json=FILE;
+  C5  mutations conjgen_const conjgen_anti bern_sign G5_eta PQ_swap quad_G4_sign cmp_perturb8.
+Parts of #475:  id8 plant8 all8 quadall spot cmp8
 """
 import sys, re, hashlib, itertools, json, time, os
 from fractions import Fraction as Fr
@@ -60,13 +69,14 @@ def check(cid, ok, detail=''):
 # ---------------------------------------------------------------------------------------------------------
 # polynomial ring in I (I^2 = -1), z2 z3 z5 z7 z53 (constants), th lt (reals), f L Li3 S (holomorphic)
 # ---------------------------------------------------------------------------------------------------------
-VARS = ('I', 'z2', 'z3', 'z5', 'z7', 'z53', 'th', 'lt', 'f', 'L', 'Li3', 'S')
+HV = ('f', 'L', 'Li3', 'S', 'Li4', 'Li5', 'Li6', 'Li7', 'S13', 'S22', 'S14', 'S23', 'S32')      # #475: 4 -> 13 holomorphic variables
+HW = (1, 2, 3, 3, 4, 5, 6, 7, 4, 4, 5, 5, 5)
+NH = len(HV)
+VARS = ('I', 'z2', 'z3', 'z5', 'z7', 'z53', 'th', 'lt') + HV
 IX = {n: i for i, n in enumerate(VARS)}
 NV = len(VARS)
 ZV = ('z2', 'z3', 'z5', 'z7', 'z53')
 ZW = (2, 3, 5, 7, 8)          # weights of z2 z3 z5 z7 z53
-HV = ('f', 'L', 'Li3', 'S')
-HW = (1, 2, 3, 3)
 
 
 def mono(**e):
@@ -425,8 +435,9 @@ def e_sum(el):
 
 
 # Taylor coefficients of a monomial in the holomorphic functions.  Words: f = -H(1), L = H(01), Li3 = H(001), S = H(011)
-HWORD = {'f': '1', 'L': '01', 'Li3': '001', 'S': '011'}
-HSIGN = {'f': -1, 'L': 1, 'Li3': 1, 'S': 1}
+HWORD = {'f': '1', 'L': '01', 'Li3': '001', 'S': '011', 'Li4': '0001', 'Li5': '00001', 'Li6': '000001', 'Li7': '0000001',
+         'S13': '0111', 'S22': '0011', 'S14': '01111', 'S23': '00111', 'S32': '00011'}
+HSIGN = {'f': -1, 'L': 1, 'Li3': 1, 'S': 1, 'Li4': 1, 'Li5': 1, 'Li6': 1, 'Li7': 1, 'S13': 1, 'S22': 1, 'S14': 1, 'S23': 1, 'S32': 1}
 
 
 @lru_cache(None)
@@ -615,7 +626,7 @@ def integ(pol, jextra=0):
         eI = m[0]
         zexp = m[1:6]
         mth, mlt = m[6], m[7]
-        hexps = tuple(m[8:12])
+        hexps = tuple(m[8:8 + NH])
         j = mlt + jextra
         D = j + mth
         wH = hweight(hexps)
@@ -756,6 +767,217 @@ def conj_map():
 
 
 # ---------------------------------------------------------------------------------------------------------
+# #475: conjugation maps and real generators of the weight-8 ring, derived (change C2, C3)
+#   S_{n,p}(x) = H(0^n 1^p), x = -e^{2 i th}, d/dth S_{n,p} = 2 i S_{n-1,p}, S_{0,p} = (-f)^p/p!, S_{n,1} = Li_{n+1}.
+#   conj S_{n,p} = S_{n,p}(1/x) =: D_{n,p} obeys D' = -2 i D_{n-1,p}, D_{0,p} = (-conj f)^p/p!, conj f = f - 2 i th.
+#   Integrate by parts: int th^m S_{k,q} = sum_j (-1)^j m!/(m-j)! th^(m-j) S_{k+j+1,q} / (2 i)^(j+1);
+#   the constant is fixed at th = pi/2 (x = 1), where D_{n,p} = S_{n,p}(1) = zeta(n+1, 1^(p-1)) for n >= 1.
+# ---------------------------------------------------------------------------------------------------------
+SNAME = {(1, 1): 'L', (2, 1): 'Li3', (3, 1): 'Li4', (4, 1): 'Li5', (5, 1): 'Li6', (6, 1): 'Li7', (1, 2): 'S', (1, 3): 'S13',
+         (2, 2): 'S22', (1, 4): 'S14', (2, 3): 'S23', (3, 2): 'S32'}
+INVS = {v: k for k, v in SNAME.items()}
+Z5 = pc(1, z5=1)
+Z7 = pc(1, z7=1)
+
+
+def zpow(zp, e):
+    r = zconst(1)
+    for _ in range(e):
+        r = zmul(r, zp)
+    return r
+
+
+def zp_to_ring(zp):
+    res = {}
+    for k, c in zp.items():
+        if c:
+            res[mono(z2=k[0], z3=k[1], z5=k[2], z7=k[3], z53=k[4])] = Fr(c)
+    return res
+
+
+def Sfun(n, p):
+    """S_{n,p} as a ring polynomial (n >= 1: the variable; n = 0: (-f)^p/p!; p = 0: 1)"""
+    if p == 0:
+        return pc(1)
+    if n == 0:
+        return pscale(ppow(F_, p), Fr((-1) ** p, factorial(p)))
+    return pc(1, **{SNAME[(n, p)]: 1})
+
+
+def anti_theta(poly, last=False):
+    """antiderivative in th of a polynomial linear in S_{k,q} (or without holomorphic factor) with polynomial coefficients"""
+    inv2i = pscale(I_, Fr(-1, 2))
+    res = {}
+    for m, c in poly.items():
+        mth = m[6]
+        hex_ = m[8:8 + NH]
+        rest = list(m)
+        rest[6] = 0
+        for i in range(NH):
+            rest[8 + i] = 0
+        rest = {tuple(rest): c}
+        nh = sum(hex_)
+        if nh == 0:
+            res = padd(res, pmul(rest, pscale(th_pow(mth + 1), Fr(1, mth + 1))))
+            continue
+        assert nh == 1 or (nh == hex_[0] and nh >= 1), 'not linear in one S_{k,q}: %s' % (m,)
+        if hex_[0] == nh:                       # f^q = (-1)^q q! S_{0,q}
+            k, q = 0, nh
+            rest = pscale(rest, Fr((-1) ** q * factorial(q)))
+        else:
+            k, q = INVS[HV[hex_.index(1)]]
+        pw = pc(1)
+        for j in range(mth + 1):
+            pw = pmul(pw, inv2i)
+            coef = Fr((1 if ('conjgen_anti' in MUT and last) else (-1) ** j) * (factorial(mth) // factorial(mth - j)))
+            res = padd(res, pmul(rest, pmul(pscale(pw, coef), pmul(th_pow(mth - j), Sfun(k + j + 1, q)))))
+    return res
+
+
+def at_pi2(poly):
+    """value of a polynomial (linear in S_{k,q}, k >= 1) at th = pi/2, S_{k,q} -> zeta(k+1, 1^(q-1)): a real ring polynomial;
+    odd powers of pi and imaginary parts must cancel (raises otherwise)"""
+    real = {}
+    junk = {}
+    for m, c in poly.items():
+        eI, zexp, mth, mlt, hex_ = m[0], m[1:6], m[6], m[7], m[8:8 + NH]
+        assert mlt == 0 and hex_[0] == 0
+        hz = zconst(1)
+        for name, e in zip(HV, hex_):
+            if e:
+                k, q = INVS[name]
+                hz = zmul(hz, zpow(zeta_poly(k + 1, (1,) * (q - 1)), e))
+        hz = zmul(hz, {tuple(zexp): Fr(c)})
+        if mth % 2 == 0:
+            hz = zmul(hz, {(mth // 2, 0, 0, 0, 0): Fr(6 ** (mth // 2), 2 ** mth)})
+            if eI == 0:
+                real = padd(real, zp_to_ring(hz))
+            else:
+                junk = padd(junk, {(1,) + k_[1:]: v for k_, v in zp_to_ring(hz).items()})
+        else:                                   # pi^(mth + 2 e) / (2^mth 6^e), formal: key (eI, pi power, z3.., z53)
+            for zk, zc in hz.items():
+                e2 = zk[0]
+                key = (eI, mth + 2 * e2) + tuple(zk[1:])
+                junk = padd(junk, {key: Fr(zc) / (Fr(2) ** mth * Fr(6) ** e2)})
+    if junk:
+        raise ValueError('value at pi/2 not real: %s' % (list(junk.items())[:2],))
+    return real
+
+
+_CONJ_GEN = {}
+
+
+def gen_conj(n, p):
+    """conj S_{n,p} (n >= 1, p >= 1) as a ring polynomial, by the recursion above"""
+    if (n, p) in _CONJ_GEN:
+        return _CONJ_GEN[(n, p)]
+    # D_{0,p} = sum_k S_{0,k} (2 i th)^(p-k)/(p-k)!   (conj f = f - 2 i th)
+    D = {}
+    for k in range(p + 1):
+        D = padd(D, pmul(Sfun(0, k), pscale(pmul(ppow(I_, p - k), th_pow(p - k)), Fr(2 ** (p - k), factorial(p - k)))))
+    for nn in range(1, n + 1):
+        D = pscale(pmul(I_, anti_theta(D, nn == n)), -2)      # -2 i * antiderivative
+        const = padd(zp_to_ring(zeta_poly(nn + 1, (1,) * (p - 1))), pscale(at_pi2(D), -1))
+        if 'conjgen_const' in MUT and nn == n:
+            const = pscale(const, 2)
+        D = padd(D, const)
+    _CONJ_GEN[(n, p)] = D
+    return D
+
+
+def conj_map_ext():
+    """conjugation of every holomorphic variable: the hand-coded maps of #413 (f, L, Li3, S) plus the derived ones"""
+    cm = conj_map()
+    for (n, p), name in SNAME.items():
+        if name not in cm:
+            cm[name] = gen_conj(n, p)
+    return cm
+
+
+def bernoulli_numbers(N):
+    B = [Fr(0)] * (N + 1)
+    B[0] = Fr(1)
+    for m in range(1, N + 1):
+        B[m] = -sum(comb(m + 1, k) * B[k] for k in range(m)) / (m + 1)
+    return B
+
+
+_BN = bernoulli_numbers(10)
+
+
+def bern_part(n):
+    """Re Li_n (n even) or Im Li_n (n odd) of Li_n(-e^{2 i th}) = Li_n(e^{i phi}), phi = pi + 2 th, from the Bernoulli polynomial
+    (-1)^(k-1) (2 pi)^n B_n(phi/2 pi) / (2 n!), k = floor(n/2); B_m(1/2) = (2^(1-m) - 1) B_m; pi^2 = 6 z2"""
+    k = n // 2
+    pref = Fr((-1) ** (k - 1), 2 * factorial(n))
+    if 'bern_sign' in MUT:
+        pref = -pref
+    poly = {}
+    for j in range(n + 1):
+        mm = n - j
+        if mm % 2:
+            continue
+        bm = _BN[mm] * (Fr(2) ** (1 - mm) - 1)
+        poly = padd(poly, pscale(pmul(th_pow(j), ppow(Z2, mm // 2)), pref * comb(n, j) * bm * 2 ** n * 6 ** (mm // 2)))
+    return poly
+
+
+NIELSEN_GENS = {'K2': (1, 2, 'Q'), 'P12': (1, 2, 'P'), 'P13': (1, 3, 'P'), 'Q13': (1, 3, 'Q'), 'P22': (2, 2, 'P'), 'Q22': (2, 2, 'Q'),
+                'P14': (1, 4, 'P'), 'Q14': (1, 4, 'Q'), 'P23': (2, 3, 'P'), 'Q23': (2, 3, 'Q'), 'P32': (3, 2, 'P'), 'Q32': (3, 2, 'Q')}
+POLYLOG_GENS = ('C', 'D3', 'G4', 'G5', 'G6', 'G7')
+GEN_WEIGHT = {'lt': 1, 'th': 1, 'C': 2, 'D3': 3, 'K2': 3, 'P12': 3, 'G4': 4, 'G5': 5, 'G6': 6, 'G7': 7, 'G8': 8,
+              'P13': 4, 'Q13': 4, 'P22': 4, 'Q22': 4, 'P14': 5, 'Q14': 5, 'P23': 5, 'Q23': 5, 'P32': 5, 'Q32': 5}
+
+
+def build_gens_A():
+    """route A: every real generator as a polynomial in the holomorphic variables through the conjugation maps"""
+    g = build_gens()
+    cm = conj_map_ext()
+    inv2i = pscale(I_, Fr(-1, 2))
+    half = Fr(1, 2)
+
+    def re_of(var):
+        return pscale(padd(pc(1, **{var: 1}), cm[var]), half)
+
+    def im_of(var):
+        return pmul(inv2i, padd(pc(1, **{var: 1}), pscale(cm[var], -1)))
+    g['G4'] = padd(im_of('Li4'), pscale(pmul(Z3, TH), Fr(3, 2)))
+    g['G5'] = padd(re_of('Li5'), pscale(Z5, Fr(15, 16) if 'G5_eta' not in MUT else Fr(7, 8)))
+    g['G6'] = im_of('Li6')
+    g['G7'] = padd(re_of('Li7'), pscale(Z7, Fr(63, 64)))
+    for name, (n, p, kind) in NIELSEN_GENS.items():
+        if name in g:
+            continue
+        var = SNAME[(n, p)]
+        g[name] = re_of(var) if kind == 'P' else im_of(var)
+    if 'PQ_swap' in MUT:
+        g['P13'], g['Q13'] = g['Q13'], g['P13']
+    return g
+
+
+def build_gens_B():
+    """route B: the polylog-type generators from the Bernoulli polynomials (no conjugation map); the Nielsen-type ones are
+    returned as (variable, kind, extra polynomial) to be taken as Re / Im of a single holomorphic function"""
+    ni = pscale(I_, -1)
+    g = {}
+    R = {n: bern_part(n) for n in (2, 4, 6)}
+    J = {n: bern_part(n) for n in (3, 5, 7)}
+
+    def imag_even(Lv, n):
+        return pmul(ni, padd(Lv, pscale(R[n], -1)))
+
+    def real_odd(Lv, n):
+        return padd(Lv, pscale(pmul(I_, J[n]), -1))
+    g['C'] = pscale(imag_even(L_, 2), -1)
+    g['D3'] = padd(real_odd(LI3, 3), pscale(Z3, Fr(3, 4)))
+    g['G4'] = padd(imag_even(pc(1, Li4=1), 4), pscale(pmul(Z3, TH), Fr(3, 2)))
+    g['G5'] = padd(real_odd(pc(1, Li5=1), 5), pscale(Z5, Fr(15, 16)))
+    g['G6'] = imag_even(pc(1, Li6=1), 6)
+    g['G7'] = padd(real_odd(pc(1, Li7=1), 7), pscale(Z7, Fr(63, 64)))
+    return g
+
+
+# ---------------------------------------------------------------------------------------------------------
 # numerical definitions (mpmath); independent of the derivation
 # ---------------------------------------------------------------------------------------------------------
 def S12(x):
@@ -791,6 +1013,171 @@ def holvals(th):
          'z2': mp.zeta(2), 'z3': mp.zeta(3), 'z5': mp.zeta(5), 'z7': mp.zeta(7), 'z53': mp.mpf(0) + zeta_num('00001001'),
          'f': mp.log(1 - x), 'L': mp.polylog(2, x), 'Li3': mp.polylog(3, x), 'S': S12(x)}
     return v
+
+
+# ---------------------------------------------------------------------------------------------------------
+# #475 numerical definitions (mpmath only, from the definitions: clcos / clsin, polylog, the integral of the Nielsen function)
+# ---------------------------------------------------------------------------------------------------------
+def eta_(n):
+    return (1 - mp.mpf(2) ** (1 - n)) * mp.zeta(n)
+
+
+def nielsen_x(n, p, x):
+    """S_{n,p}(x) = (-1)^(n+p-1)/((n-1)! p!) int_0^1 ln^(n-1)(t) ln^p(1 - x t) dt/t"""
+    f = lambda t: mp.log(t) ** (n - 1) * mp.log(1 - x * t) ** p / t
+    return (-1) ** (n + p - 1) * mp.quad(f, [0, mp.mpf(1) / 2, 1]) / (factorial(n - 1) * factorial(p))
+
+
+def nielsen_s(n, p, s):
+    """S_{n,p}(e^{-2 i s}) = S_{n,p}(-e^{2 i th}), s = pi/2 - th, written so that nothing cancels as s -> 0:
+    1 - x t = (1 - x) + x tau with tau = 1 - t on t in [1/2, 1], 1 - x = 2 i sin(s) e^{-i s}"""
+    x = mp.expj(-2 * s)
+    w = 2j * mp.sin(s) * mp.expj(-s)
+    lo = lambda t: mp.log(t) ** (n - 1) * mp.log(1 - x * t) ** p / t
+    hi = lambda tau: mp.log1p(-tau) ** (n - 1) * mp.log(w + x * tau) ** p / (1 - tau)
+    cut = [0, min(2 * s, mp.mpf(1) / 4), mp.mpf(1) / 2] if s < mp.mpf(1) / 8 else [0, mp.mpf(1) / 2]
+    return (-1) ** (n + p - 1) * (mp.quad(lo, [0, mp.mpf(1) / 2]) + mp.quad(hi, cut)) / (factorial(n - 1) * factorial(p))
+
+
+def K2_s(s):
+    """K2 = int_0^th ln^2(2 cos t) dt at th = pi/2 - s, from s (pi^3/24 - int_0^s ln^2(2 sin u) du for s <= pi/4)"""
+    if s <= mp.pi / 4:
+        return mp.pi ** 3 / 24 - mp.quad(lambda u: mp.log(2 * mp.sin(u)) ** 2, [0, s])
+    return mp.quad(lambda t: mp.log(2 * mp.cos(t)) ** 2, [0, mp.pi / 2 - s])
+
+
+def numgens_s(s, need):
+    """real generators at th = pi/2 - s from mpmath alone, every function built from s"""
+    s = mp.mpf(s)
+    th = mp.pi / 2 - s
+    a = 2 * s
+    d = {'th': th, 'lt': mp.log(2 * mp.sin(s))}
+    if 'C' in need:
+        d['C'] = mp.clsin(2, a)
+    if 'D3' in need:
+        d['D3'] = mp.clcos(3, a) + eta_(3)
+    if 'G4' in need:
+        d['G4'] = -mp.clsin(4, a) + 2 * eta_(3) * th * (-1 if 'quad_G4_sign' in MUT else 1)
+    if 'G5' in need:
+        d['G5'] = mp.clcos(5, a) + eta_(5)
+    if 'G6' in need:
+        d['G6'] = -mp.clsin(6, a)
+    if 'G7' in need:
+        d['G7'] = mp.clcos(7, a) + eta_(7)
+    if 'K2' in need:
+        d['K2'] = K2_s(s)
+    for name, (n, p, kind) in NIELSEN_GENS.items():
+        if name in need and name != 'K2':
+            S = nielsen_s(n, p, s)
+            d[name] = S.real if kind == 'P' else S.imag
+    return d
+
+
+def holvals_ext(th):
+    """values of every ring variable at th (direct definitions)"""
+    th = mp.mpf(th)
+    x = -mp.exp(2j * th)
+    v = holvals(th)
+    for n in (4, 5, 6, 7):
+        v['Li%d' % n] = mp.polylog(n, x)
+    for (n, p), name in SNAME.items():
+        if p > 1 and name not in v:
+            v[name] = nielsen_x(n, p, x)
+    return v
+
+
+def numgens_th(th, need):
+    th = mp.mpf(th)
+    return numgens_s(mp.pi / 2 - th, need)
+
+
+def parse_key(k):
+    out_ = {}
+    if k == '1':
+        return out_
+    for tok in k.split('*'):
+        m = re.fullmatch(r'([A-Za-z]+\d*)(?:\^(\d+))?', tok)
+        if not m:
+            raise ValueError('cannot parse key ' + k)
+        out_[m.group(1)] = out_.get(m.group(1), 0) + int(m.group(2) or 1)
+    return out_
+
+
+def key_weight(mon):
+    return sum(GEN_WEIGHT[g] * e for g, e in mon.items())
+
+
+def n_nielsen(mon):
+    return sum(e for g, e in mon.items() if g in NIELSEN_GENS)
+
+
+OLD_GENS = ('lt', 'th', 'C', 'D3', 'K2', 'P12')
+_GA = {}
+_GB = {}
+
+
+def gens_A():
+    if not _GA:
+        _GA.update(build_gens_A())
+    return _GA
+
+
+def gens_B():
+    if not _GB:
+        _GB.update(build_gens_B())
+    return _GB
+
+
+def entry_forms(key):
+    """closed forms of the master <key> = int_0^{pi/2} key dth, as coefficients of value/pi in (pi^8, pi^2 z3^2, z3 z5, z53):
+    route A (every generator through the conjugation maps), route B (polylog types from Bernoulli polynomials, at most one
+    Nielsen type taken as Re / Im of its holomorphic function); also the parts that must vanish"""
+    mon = parse_key(key)
+    j = mon.get('lt', 0)
+    a = mon.get('th', 0)
+    gA, gB = gens_A(), gens_B()
+    half = Fr(1, 2)
+    polA = th_pow(a)
+    polB = th_pow(a)
+    for g, e in mon.items():
+        if g in ('lt', 'th'):
+            continue
+        polA = pmul(polA, ppow(gA[g], e))
+        if g in POLYLOG_GENS:
+            polB = pmul(polB, ppow(gB[g], e))
+    vA = integ(polA, j)
+    imA = im_part(vA)
+    hf = 1 if 'half_factor' in MUT else half
+    cA = coef8(ipoly_scale(re_part(vA), hf))
+    nN = n_nielsen(mon)
+    cB = None
+    extra = [imA]
+    if nN == 0:
+        vB = integ(polB, j)
+        cB = coef8(ipoly_scale(re_part(vB), hf))
+        extra.append(im_part(vB))
+    elif nN == 1:
+        N = [g for g in mon if g in NIELSEN_GENS][0]
+        n_, p_, kind = NIELSEN_GENS[N]
+        e = integ(pmul(polB, pc(1, **{SNAME[(n_, p_)]: 1})), j)
+        if kind == 'P':
+            B_re = re_part(e)
+            extra.append(im_part(e))
+        else:
+            B_re = im_part(e)
+            extra.append(re_part(e))
+        if N == 'K2':
+            e3 = integ(pmul(polB, th_pow(3)), j)
+            B_re = ipoly_add(B_re, ipoly_scale(re_part(e3), Fr(1, 3)))
+            extra.append(im_part(e3))
+        cB = coef8(ipoly_scale(B_re, hf))
+    return cA, cB, all(not x for x in extra)
+
+
+def fmt_c8(c):
+    names = ('π⁸', 'π²ζ₃²', 'ζ₃ζ₅', 'ζ(5,3)')
+    t = ['%s %s' % (str(x), n) for x, n in zip(c, names) if x]
+    return ' + '.join(t) if t else '0'
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -1349,6 +1736,194 @@ def part_id():
 
 
 # ---------------------------------------------------------------------------------------------------------
+# #475 parts: id8, plant8, all8, spot, cmp8
+# ---------------------------------------------------------------------------------------------------------
+TABLE378 = os.path.expanduser('~/Source/negative-mass-raw/I378-mac/table_270.json')
+STAGE2 = ['lt^4*C^2', 'lt^3*C*K2', 'lt^3*th^3*C', 'lt^2*th^2*C^2', 'lt^2*C*Q13', 'lt^3*th^2*D3', 'lt^5*D3', 'lt^3*th*Q13',
+          'lt^2*th*C*D3', 'lt^2*C*G4', 'lt^4*P22', 'lt^4*th*K2', 'lt^3*th*G4', 'lt*th*C^3', 'lt^2*D3^2', 'lt*th*C*P13',
+          'lt*th*C*P22']          # master column of I439-mac/contrib_B.csv (the other columns were not read)
+SPOT_SEED = 475
+SPOT_N = 10
+KEYS = None
+JSONOUT = None
+MINE = None
+for _a in ARGS:
+    if _a.startswith('--stage='):
+        KEYS = _a.split('=', 1)[1]
+    elif _a.startswith('--json='):
+        JSONOUT = _a.split('=', 1)[1]
+    elif _a.startswith('--mine='):
+        MINE = _a.split('=', 1)[1].split(',')
+
+
+def weight8_keys():
+    """the weight-8 keys of #378's table.  The values are dropped at once: only the names are used before the comparison"""
+    d = json.load(open(TABLE378))
+    keys = list(d.keys())
+    del d
+    w8 = [k for k in keys if key_weight(parse_key(k)) == 8]
+    return keys, w8
+
+
+def stage_keys(w8, stage):
+    old = [k for k in w8 if all(g in OLD_GENS for g in parse_key(k))]
+    if stage == '1':
+        return old
+    if stage == '2':
+        return [k for k in STAGE2 if k not in old]
+    if stage == '3':
+        return [k for k in w8 if k not in old and k not in STAGE2]
+    return list(w8)
+
+
+def hmonos_new(maxw):
+    res = []
+
+    def rec(i, rem, cur):
+        if i == NH:
+            if sum(cur) and any(cur[4:]):
+                res.append(tuple(cur))
+            return
+        for e in range(rem // HW[i] + 1):
+            rec(i + 1, rem - e * HW[i], cur + [e])
+    rec(0, maxw, [])
+    return res
+
+
+def part_id8():
+    out('== id8: conjugation maps and new real generators against their definitions (numerical, 3 nodes, 35 digits) ==')
+    mp.mp.dps = 35
+    cm = conj_map_ext()
+    gA, gB = gens_A(), gens_B()
+    need = ('C', 'D3', 'G4', 'G5', 'G6', 'G7', 'K2', 'P12') + tuple(k for k in NIELSEN_GENS if k not in ('K2', 'P12'))
+    worst = {}
+    for th in ('0.31', '0.77', '1.45'):
+        v = holvals_ext(th)
+        d = numgens_th(th, need)
+        for nm in HV:
+            e = abs(mp.conj(v[nm]) - peval(cm[nm], v))
+            worst['conj ' + nm] = max(worst.get('conj ' + nm, 0), e)
+        for k in need:
+            e = abs(peval(gA[k], v) - d[k])
+            worst['A ' + k] = max(worst.get('A ' + k, 0), e)
+            if k in gB:
+                e = abs(peval(gB[k], v) - d[k])
+                worst['B ' + k] = max(worst.get('B ' + k, 0), e)
+    hand = conj_map()
+    for (n, p), name in ((1, 1), 'L'), ((2, 1), 'Li3'), ((1, 2), 'S'):
+        check('ID8-REG generated conjugation of %s equals the hand-coded map of #413 (exact)' % name, gen_conj(n, p) == hand[name])
+    for key, e in worst.items():
+        check('ID8 %s' % key, e < mp.mpf(10) ** -27, mp.nstr(e, 3))
+    mp.mp.dps = 40
+
+
+def part_plant8():
+    out('== plant8: exact conjugation identities for every monomial H with a new variable (weight <= 8) ==')
+    cm = conj_map_ext()
+    bad = 0
+    tot = 0
+    by_w = {}
+    first = []
+    t0 = time.time()
+    monos = hmonos_new(8)
+    for hexps in monos:
+        wH = hweight(hexps)
+        H = monomial_pol(hexps)
+        Hbar = psubst(H, cm)
+        for W in range(max(wH, 5), 9):
+            for k in range(0, W - wH + 1):
+                j = W - wH - k
+                base = pmul(ppow(LT, j), ppow(TH, k))
+                v1 = integ(pmul(base, H))
+                v2 = integ(pmul(base, Hbar))
+                rel = ipoly_add(v1, v2, -1 if k % 2 == 0 else 1)
+                tot += 1
+                by_w[W] = by_w.get(W, 0) + 1
+                if rel:
+                    bad += 1
+                    if len(first) < 4:
+                        first.append((hexps, j, k, fmt_ipoly(rel)[:60]))
+    check('PL-CONJ8 int(lt^j th^k H) = (-1)^k int(lt^j th^k conj H), %d monomials H with a new variable, W = 5..8 (%d identities, exact; W: %s)'
+          % (len(monos), tot, ' '.join('%d:%d' % (w, by_w[w]) for w in sorted(by_w))), bad == 0,
+          'bad %d %s [%.0f s]' % (bad, first, time.time() - t0))
+
+
+def part_all8(store):
+    keys, w8 = weight8_keys()
+    check('KEYS 270 keys, 124 of weight 8 (weights from my own table of generator weights)', len(keys) == 270 and len(w8) == 124,
+          '%d, %d' % (len(keys), len(w8)))
+    sel = stage_keys(w8, KEYS or 'all')
+    out('== all8: stage %s, %d entries (keys only; no value of #378 has been read) ==' % (KEYS or 'all', len(sel)))
+    for key in sel:
+        t0 = time.time()
+        try:
+            cA, cB, zero = entry_forms(key)
+        except Exception as ex:
+            check('CRASH-entry %s' % key, False, '%s: %s' % (type(ex).__name__, str(ex)[:100]))
+            continue
+        mon = parse_key(key)
+        nN = n_nielsen(mon)
+        out('   <%s>  nN=%d  A = %s  B = %s  [%.1f s]' % (key, nN, fr_tuple(cA), fr_tuple(cB) if cB else '-', time.time() - t0))
+        check('E-Z <%s> imaginary / parity-odd parts vanish' % key, zero)
+        if cB is not None:
+            check('E-AB <%s> route A = route B (exact)' % key, cA == cB)
+        store[key] = (cA, cB, nN)
+    if JSONOUT:
+        rec = {k: {'A': fr_tuple(v[0]), 'B': fr_tuple(v[1]) if v[1] else None, 'nN': v[2]} for k, v in store.items()}
+        json.dump(rec, open(JSONOUT, 'w'), indent=1, sort_keys=True)
+        out('   wrote %s' % JSONOUT)
+
+
+def quad_entry(key, dps):
+    mon = parse_key(key)
+    need = tuple(g for g in mon if g not in ('lt', 'th'))
+    mp.mp.dps = dps
+
+    def f(s):
+        d = numgens_s(s, need)
+        r = mp.mpf(1)
+        for g, e in mon.items():
+            r *= d[g] ** e
+        return r
+    v = mp.quad(f, [0, mp.pi / 4, mp.pi / 2]) / mp.pi
+    mp.mp.dps = 40
+    return v
+
+
+def part_quadall(store):
+    keys, w8 = weight8_keys()
+    sel = stage_keys(w8, KEYS or 'all')
+    out('== quadall: independent quadrature (40 digits) of the %d entries of stage %s against my closed forms ==' % (len(sel), KEYS or 'all'))
+    worst = 0
+    for key in sel:
+        if key not in store:
+            cA, cB, zero = entry_forms(key)
+            store[key] = (cA, cB, n_nielsen(parse_key(key)))
+        t0 = time.time()
+        q = quad_entry(key, 40)
+        d = abs(q - cnum(store[key][0], 8))
+        worst = max(worst, d)
+        check('QUAD <%s>' % key, d < mp.mpf(10) ** -25 * max(1, abs(q)), '%s  value/pi %s [%.0f s]' % (mp.nstr(d, 3), mp.nstr(q, 22), time.time() - t0))
+
+
+def part_spot(store):
+    keys, w8 = weight8_keys()
+    rng = __import__('random').Random(SPOT_SEED)
+    pick = rng.sample(sorted(w8), SPOT_N)
+    out('== spot: quadrature of %d entries drawn with random.Random(%d).sample(sorted(weight-8 keys), %d): %s ==' %
+        (SPOT_N, SPOT_SEED, SPOT_N, ', '.join(pick)))
+    for key in pick:
+        if key not in store:
+            cA, cB, zero = entry_forms(key)
+            store[key] = (cA, cB, n_nielsen(parse_key(key)))
+        t0 = time.time()
+        q = quad_entry(key, 40)
+        d = abs(q - cnum(store[key][0], 8))
+        check('SPOT <%s> quadrature (40 digits) vs closed form' % key, d < mp.mpf(10) ** -25 * max(1, abs(q)),
+              '%s  value/pi %s [%.0f s]' % (mp.nstr(d, 3), mp.nstr(q, 28), time.time() - t0))
+
+
+# ---------------------------------------------------------------------------------------------------------
 # comparison with #378's closed forms: read from the note at the end, after my values exist
 # ---------------------------------------------------------------------------------------------------------
 NOTE378 = os.path.join(HERE, 'omega7_weight8.md')
@@ -1419,6 +1994,17 @@ def main():
         run('quad', part_quad, store)
     if 'cmp' in parts:
         run('cmp', part_cmp, store)
+    store8 = {}
+    if 'id8' in parts:
+        run('id8', part_id8)
+    if 'plant8' in parts:
+        run('plant8', part_plant8)
+    if 'all8' in parts or 'spot' in parts or 'quadall' in parts:
+        run('all8', part_all8, store8)
+    if 'quadall' in parts:
+        run('quadall', part_quadall, store8)
+    if 'spot' in parts:
+        run('spot', part_spot, store8)
     nfail = [c for c, ok in RESULTS if not ok]
     out('== summary: %d checks, %d FAIL  [%.0f s] ==' % (len(RESULTS), len(nfail), time.time() - t0))
     for c in nfail:
