@@ -187,7 +187,7 @@ effect, written before any value of the table; `real/forms_all124.json` committe
   polylog types from Bernoulli polynomials) are equal exactly. The other 26 have route A only; their checks are PL-CONJ8 (exact), ID8
   (numeric) and the quadrature.
 - **Quadrature.** All 124 entries are integrated numerically from their definitions (own code: `clsin`/`clcos`, the Nielsen integral,
-  s = π/2 − θ; 40 digits) and compared with my forms: 124 of 124 agree to 1.5·10⁻²⁹ or better (`lt^8`, whose integrand is singular at the endpoint; the next is 3.0·10⁻³³ and all others are below 1.4·10⁻³⁴; bar 10⁻²⁵). The ten drawn with `random.Random(475).sample(sorted(keys), 10)`
+  s = π/2 − θ; 40 digits) and compared with my forms: 124 of 124 agree to 1.5·10⁻²⁹ or better (`lt^8`; the log singularity at θ = π/2 is the likely cause, not tested; the next is 3.0·10⁻³³ and all others are below 1.4·10⁻³⁴; bar 10⁻²⁵). The ten drawn with `random.Random(475).sample(sorted(keys), 10)`
   (seed declared in the raw README before the draw) agree to 2.4·10⁻³⁷ or better (worst `lt^4*P13`; 40-digit quadrature):
   `D3*P23, C*D3*K2, th*G4*P12, lt^3*th^2*D3, lt^2*th^3*K2, lt^4*P13, lt^2*C*G4, th*D3*G4, th^4*P22, th^2*C*G4`.
 
