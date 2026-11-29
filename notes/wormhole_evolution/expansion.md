@@ -21,7 +21,9 @@ by ≤ 5e-5 at D = 4 and 4e-4 at D = 5).
   (X = 200, D = 4, tuned member) by the flux of the ghost field's negative-energy radiation T₋₋ < 0 through x⁺ = X.
 - **Anti-trapped region.** It contains the diagonal from t ≈ 3 (t ≈ 11 for the tuned member) to the end of every run. No trapped cell forms and no cell is excised.
 - **Control.** A positive-energy (normal-field) pulse and the S pulse of the other sign collapse at both h at D = 4 and 5. The declared bar on the event times at two h is **not met for the D = 5 normal pulse**
-  (|Δt| = 0.0725 against 0.040); a third h shows the event time converging (3.815, 3.887, 3.914). CT is reported as not met.
+  (|Δt| = 0.0725 against 0.040). #231 (h = 0.00707 … 0.00011) shows the event time converges at second order to 3.9218 (interpolated within its row: ratios of successive differences 3.11, 3.67, 3.91, 3.98, 4.01),
+  that the bar is met from the pair h = 0.00177, 0.00088 on (0.0069 against 0.0100), and that the coarse-h difference is the static wormhole's truncation seed (27 % of g at h = 0.00707) amplified by the unstable
+  mode. CT is reported as not met at the declared h.
 - **Checks:** 12 of 13 pass (CT fails). All 15 mutations fire exactly their declared sets.
 
 ## What was run
@@ -221,7 +223,8 @@ exactly by the ghost flux through it. Nothing here says the ends' masses are con
 All four collapse at every h; the M at the first trapped cell is 0.496 to 0.499 a^{D−3}, close to the threshold-run values of #40 (0.494, 0.492), as a formation value in a stretching grid and not a settled mass (#41).
 CT as declared requires the event times at the two h to agree within 4√2 h: met at D = 4 (7e-3 against 0.113) and for the D = 5 ghost (2.5e-3 against 0.040), **not met for the D = 5 normal pulse (0.0725 against 0.040)**. The third h (not part of the declared check,
 run after the runs of record, `runs/extra/`) gives 0.0263, a ratio of 2.8 between successive differences; its pair with the second h is also outside 4√2 h (0.020). The collapse and the mass at the horizon are robust; the event time of the D = 5 normal pulse
-converges slowly. CT is reported as not met.
+converges slowly. [ct_convergence.md](ct_convergence.md) (#231) runs h = 0.00707 … 0.00011: the first trapped cell sits on a lattice of √2 h in t, the interpolated time has ratios 3.11, 3.67, 3.91, 3.98, 4.01, and the
+slow convergence is a pre-asymptotic term, not a different order. CT is reported as not met at the declared h.
 S(+0.05) and S(−0.05) have the same E₀ = −0.012 (D = 4) and opposite fates: for this φ-Gaussian family E₀ does not set the fate (the sign of the overlap with the unstable mode does). #39's F1 note on [SH02]'s sign rule concerned the derivative-form pulse.
 
 ## Mutations
@@ -232,7 +235,7 @@ Two of the first-run mutation logs (`runs/mut_run1/`, `mirror_parity`, `scalar_c
 
 ## Discrepancies and things that failed
 
-1. **CT not met** (D = 5 normal pulse, event times at two h: 0.0725 against 0.040). Not changed.
+1. **CT not met** (D = 5 normal pulse, event times at two h: 0.0725 against 0.040). Not changed; #231: second order with a truncation seed, met from h = 0.00177 on.
 2. **The brief's w criterion cannot be met by this observer** (*proved*, W2): reported to the coordinator before the runs; the criterion was kept as declared.
 3. Two mutation logs crashed in report-only code (above); the logs are kept and the mutations rerun.
 4. MB1's residual does not show second order at D = 5 (ratios 1.7, 2.7); it is 6e-9 of the mass change.
@@ -269,7 +272,7 @@ Two of the first-run mutation logs (`runs/mut_run1/`, `mirror_parity`, `scalar_c
    and determine k(n). Why: the data give (n, k, c) = (2, 2.0000, 4.0000) and (3, 3.99, 6.75) and no formula. Acceptance (can fail): a closed-form or numerical scaling solution whose k and c match the stored runs to 1e-3; its prediction for D = 6 is then tested by a run at h ≤ 0.003 (#39's K2 resolution), k within 1e-2. Depends on: this note.
 2. **Closer to τ_s.** What: the D = 4 tuned member at X = 800 (t = 1130, N = 8×10⁴ at h = 0.01, about 50 min at one thread) to reach τ_s − τ ≈ 0.15, and a check that K(τ_s − τ)² stays at 4.000. Acceptance: τ_s from the new fit within 1e-3 of 17.8902; k = 2.000 ± 1e-3. Depends on: none.
 3. **One-sided and generic families (#42).** What: the same observer-and-criteria on a family that does not start at the static wormhole (G of #40), whose throat locus drifts. Acceptance: the declared classes on the minimum-r locus's proper time, a boosted static planted case recovering its boost. Depends on: #40's review.
-4. **CT at D = 5.** What: the event-time convergence of the normal-pulse collapse at D = 5 (h = 0.00177 and 0.00088) and the dependence on the trapped tolerance (1e-2). Acceptance: the three-h ratio of differences near 4 or the cause named. Depends on: none.
+4. **CT at D = 5.** (Done in #231.) What: the event-time convergence of the normal-pulse collapse at D = 5 (h = 0.00177 and 0.00088) and the dependence on the trapped tolerance (1e-2). Acceptance: the three-h ratio of differences near 4 or the cause named. Depends on: none.
 5. **A figure in the notes.** `figures/expansion_H.svg` (raw folder; H/W against r/a and k(r)) can be copied next to this note; it was not written into the repository because the brief restricts the files.
 
 ## Files
