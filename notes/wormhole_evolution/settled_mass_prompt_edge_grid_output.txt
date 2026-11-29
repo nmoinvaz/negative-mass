@@ -1,0 +1,25 @@
+settled_mass_prompt_edge_grid.py: raw /Users/nathan/Source/negative-mass-raw, mutation None
+[pass] PL: planted table detaching at 0.158: (0.157, 0.158)
+
+  h = 0.005: B, e = edge/p*_h - 1, w, detached (e < -2w), gains at p*_h (m, p), class, stall scan hi - lo
+  0.155   I395-mac  e -1.021098e-09  w 2.042e-09  at p*_h   gains 4.4831, 5.6215 stall   hi-lo 5.82e-13  RUNS (#395)
+  0.156   I410-win  e -1.006662e-09  w 2.013e-09  at p*_h   gains 4.4866, 5.6498 stall   hi-lo 5.82e-13  RUNS FAIL
+  0.157   I410-win  e -1.344490e-04  w 1.526e-09  detached  gains 0.0000, 0.2121 prompt  hi-lo 5.82e-13  RUNS pass
+  0.158   I410-win  e -5.685008e-04  w 1.335e-09  detached  gains 0.0000, 0.0566 prompt  hi-lo 5.82e-13  RUNS pass
+  0.159   I410-win  e -6.371860e-04  w 1.335e-09  detached  gains 0.0000, 0.0495 prompt  hi-lo 5.82e-13  RUNS pass
+  0.16    I395-mac  e -7.572248e-04  w 1.335e-09  detached  gains 0.0000, 0.0354 prompt  hi-lo 5.82e-13  RUNS (#395)
+[pass] DET h = 0.005: the edge leaves p*_h between B = 0.156 and 0.157; #286's stall ends between 0.156 and 0.157
+[pass] CLS h = 0.005: gain class and edge agree in every cell; disagreeing cells []
+  (reported) e of the detached cells in B order: 0.157: -1.34e-04, 0.158: -5.69e-04, 0.159: -6.37e-04, 0.16: -7.57e-04; monotone in B: True
+
+  h = 0.01: B, e = edge/p*_h - 1, w, detached (e < -2w), gains at p*_h (m, p), class, stall scan hi - lo
+  0.155   I395-mac  e -1.020685e-09  w 2.041e-09  at p*_h   gains 4.4548, 5.6286 stall   hi-lo 5.82e-13  RUNS (#395)
+  0.16    I395-mac  e -9.513402e-10  w 1.903e-09  at p*_h   gains 4.5396, 5.7558 stall   hi-lo 2.33e-12  RUNS (#395)
+  0.161   I410-win  e -1.643302e-03  w 1.907e-09  detached  gains 0.0000, 0.0141 prompt  hi-lo 5.82e-13  RUNS pass
+  0.162   I410-win  e -9.753846e-04  w 1.335e-09  detached  gains 0.0000, 0.0283 prompt  hi-lo 5.82e-13  RUNS pass
+  0.1625  I395-mac  e -1.859769e-03  w 1.907e-09  detached  gains 0.0000, 0.0141 prompt  hi-lo 5.82e-13  RUNS (#395)
+[pass] DET h = 0.01: the edge leaves p*_h between B = 0.16 and 0.161; #286's stall ends between 0.16 and 0.161
+[pass] CLS h = 0.01: gain class and edge agree in every cell; disagreeing cells []
+  (reported) e of the detached cells in B order: 0.161: -1.64e-03, 0.162: -9.75e-04, 0.1625: -1.86e-03; monotone in B: False
+
+failed ['RUNS B0.156 h0.005']; mutation None
