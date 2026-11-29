@@ -731,6 +731,31 @@ def posthoc_report(M, hs_u, pred, i387, t54):
             rel = relation(h, rth, g1, sp) if np.isfinite(g1) else float("nan")
             print(f"  {h:<7g} {cn}       {t:5g}  {rth:.6f}  {Mv:.6f}  {Mv / rth:.6f}  {g1:.6f}  {sp:.3e}  {sl:8.4f}  {st:.3e}   {Mv - rel:+.2e}")
             prev = (cn, t, td, rth, Mv)
+    # post hoc summaries (added after the runs of record were read; gate nothing): straight-line fits over the corner-2 members t_dep = 38 .. 54 and the relation's residual over 42 .. 54
+    print("\n== Post hoc summaries (added after the runs of record were read; gate nothing)")
+    for h in hs_u:
+        sel = [(t, M[(h, t)]) for t in (38.0, 40.0, 42.0, 44.0, 46.0, 48.0, 50.0, 52.0, 54.0) if (h, t) in M and M[(h, t)]["m"] and M[(h, t)]["m"].get("plat1") is not None]
+        if len(sel) < 4:
+            continue
+        td = np.array([m["m"]["t_dep"] for _, m in sel])
+        rr = np.array([m["m"]["r_th"] for _, m in sel])
+        Mv = np.array([m["m"]["plat1"] for _, m in sel])
+        ld = np.log10(np.array([m["m"]["delta"] for _, m in sel]))
+        out = []
+        for name, x in (("t_dep", td), ("r_th", rr), ("log10 delta''", ld)):
+            c = np.polyfit(x, Mv, 1)
+            out.append(f"dM/d{name} = {c[0]:.5g} (rms {float(np.sqrt(np.mean((Mv - np.polyval(c, x)) ** 2))):.1e})")
+        print(f"  h = {h:g}, corner-2 members t_dep {sel[0][0]:g} .. {sel[-1][0]:g} ({len(sel)}): " + "; ".join(out))
+        if pred:
+            rs_ = []
+            for t, m in sel:
+                key = f"h{h:g}/t{t:g}"
+                if t >= 42.0 and key in pred["members"] and pred["members"][key]["M_pred"] is not None:
+                    rs_.append((m["m"]["t_dep"], m["m"]["plat1"] - pred["members"][key]["M_pred"]))
+            if len(rs_) >= 3:
+                a_ = np.array(rs_)
+                c = np.polyfit(a_[:, 0], a_[:, 1], 1)
+                print(f"    relation's residual over t_dep {a_[0, 0]:.0f} .. {a_[-1, 0]:.0f}: from {a_[0, 1]:+.2e} to {a_[-1, 1]:+.2e}, mean {a_[:, 1].mean():+.2e}, slope {c[0]:+.2e} per unit t_dep (rms about the line {float(np.sqrt(np.mean((a_[:, 1] - np.polyval(c, a_[:, 0])) ** 2))):.1e})")
     if pred:
         for h in hs_u:
             first = None
