@@ -1,0 +1,89 @@
+conical_closure_ind_k13.py: mpmath 1.3.0, sympy 1.14.0, mutation None, sercache /home/nathan/Source/negative-mass-raw/I433-rpi5/logs/ser13.txt
+[PASS] planted_k8: #347's own checks run unchanged on the table extended to n = 12 (K = 8 input, so the new entries are not used): series_resid True, series_pair True, obstruction True, compare172 True, truncation True
+  (5 s)
+[PASS] transcription: 21 typed entries (n = 2..12) against the solver's 21 (n <= 12): entries only typed [], only in the solver [], differing [] (sympy cancel of the difference); no odd n in the solver output through n = 13: True
+  (76 s)
+[PASS] resid13: det R_3 of the typed K = 13 series (own Ricci tensor) has no nonzero coefficient below nu^20 (known True); N of conical_limit.md on it, no nonzero coefficient below nu^20: True; first order of det R_3 after a_{n,j} + 1 (predicted n + 6): a_{10,0}: 16, a_{10,1}: 16, a_{10,2}: 16, a_{10,3}: 16, a_{10,4}: 16, a_{12,0}: 18, a_{12,1}: 18, a_{12,2}: 18, a_{12,3}: 18, a_{12,4}: 18, a_{12,5}: 18, a_{9,0}: 15, a_{11,0}: 17, a_{13,0}: 19: True; the perturbation polynomials at nu^(n+6) at (F, C) = (3/2, -5/7) are linearly independent, so det R_3 = 0 fixes the a_{n,*} order by order: n = 12: rank 6 of 6; n = 10: rank 5 of 5: True
+  (19 s)
+[PASS] series_pair13: Delta = 16F^4 nu^6 + ... with sqrt 4F^2 nu^3 + ... (a square): True; k_x/k_rho ~ nu^-1 (k+), nu^1 (k-): True; R_ab - (k+_a k-_b + k-_a k+_b)/4 has no known nonzero coefficient, known orders (tt 14, tx 14, t rho 15, xx 16, x rho 15, rho rho 16), each >= 14: True
+  (1 s)
+[PASS] obstruction13: rho^3 O+ = -64F^3 nu^4 + ..., rho^3 O- = 64F nu^4 + ..., rho^6 O+O- = -4096F^4 nu^8 + ..., no C: True; O+ known through nu^13, O- through nu^15, product through nu^17 (predicted 13, 15, 17): True; coefficients nu^4, nu^6, nu^8 equal #172's table: True
+  (0 s)
+[PASS] trunc13: O+- of the truncated inputs equal those of K = 13 wherever both are known: K = 4: O+ through nu^4, O- through nu^6: True; K = 6: O+ through nu^6, O- through nu^8: True; K = 8: O+ through nu^8, O- through nu^10: True; K = 10: O+ through nu^10, O- through nu^12: True; K = 12: O+ through nu^12, O- through nu^14: True
+  (4 s)
+[PASS] direct13: explicit K = 13 function at (F, C) = (3/2, -5/7), 900 digits, full (x, rho) differentiation, against the series, D = 8: O+ (known through nu^13): q = |r|/nu^14 = 1.14e+17, 7.93e+18, 5.29e+20 at nu = 1e-10, 1e-20, 1e-40, ratios 69.6, 66.7 <= (T_2/T_1)^D = 256.0, 256.0: [True, True]; with 1e-3 nu^13 planted the last ratio is 1.25e+18 and breaks the bound as it must: True; O- (known through nu^15): q = |r|/nu^16 = 2.35e+17, 1.61e+19, 1.07e+21 at nu = 1e-10, 1e-20, 1e-40, ratios 68.5, 66.2 <= (T_2/T_1)^D = 256.0, 256.0: [True, True]; with 1e-3 nu^15 planted the last ratio is 6.25e+17 and breaks the bound as it must: True
+  (5 s)
+[PASS] pair_planted13: #372's pair_planted (exact jets of the typed K = 13 series, dual numbers, 60 digits) against the typed O series: O+- from exact jets agree with the K = 13 series, differences fall with eta; eta = 100: worst 3.3e-10 (tolerance 1.0e-9) ok; eta = 200: worst 9.49e-13 (tolerance 1.0e-9) ok; eta = 1000: worst 6.79e-19 (tolerance 1.0e-15) ok; eta = 10000: worst 5.03e-28 (tolerance 1.0e-22) ok
+  (2 s)
+[PASS] explains_372: |O(K = 13) - O(K = 8)| / |O(K = 8)| from the two typed series equals #372's integrated 'vs K = 8 series' column to its three digits plus its 'vs K = 13' column, 16 of 16 cells (largest relative gap 0.00364); 8 table rows parsed
+  (0 s)
+    (1, 0) eta 200 O+: series K = 13 vs K = 8 1.11e-8, #372 vs K = 8 series 1.11e-8 (its K = 13 column 2.27e-14) ok
+    (1, 0) eta 200 O-: series K = 13 vs K = 8 3.13e-12, #372 vs K = 8 series 3.13e-12 (its K = 13 column 2.76e-16) ok
+    (1, 0) eta 100 O+: series K = 13 vs K = 8 4.54e-7, #372 vs K = 8 series 4.54e-7 (its K = 13 column 1.06e-11) ok
+    (1, 0) eta 100 O-: series K = 13 vs K = 8 4.43e-10, #372 vs K = 8 series 4.43e-10 (its K = 13 column 5.67e-15) ok
+    (-1, 2) eta 200 O+: series K = 13 vs K = 8 9.51e-9, #372 vs K = 8 series 9.51e-9 (its K = 13 column 1.75e-14) ok
+    (-1, 2) eta 200 O-: series K = 13 vs K = 8 2.55e-12, #372 vs K = 8 series 2.55e-12 (its K = 13 column 2.37e-16) ok
+    (-1, 2) eta 100 O+: series K = 13 vs K = 8 3.78e-7, #372 vs K = 8 series 3.78e-7 (its K = 13 column 7.84e-12) ok
+    (-1, 2) eta 100 O-: series K = 13 vs K = 8 3.5e-10, #372 vs K = 8 series 3.5e-10 (its K = 13 column 3.78e-15) ok
+    (1/3, -1) eta 200 O+: series K = 13 vs K = 8 5.87e-9, #372 vs K = 8 series 5.87e-9 (its K = 13 column 7.75e-15) ok
+    (1/3, -1) eta 200 O-: series K = 13 vs K = 8 1.32e-12, #372 vs K = 8 series 1.32e-12 (its K = 13 column 1.28e-16) ok
+    (1/3, -1) eta 100 O+: series K = 13 vs K = 8 2.28e-7, #372 vs K = 8 series 2.28e-7 (its K = 13 column 3.3e-12) ok
+    (1/3, -1) eta 100 O-: series K = 13 vs K = 8 1.74e-10, #372 vs K = 8 series 1.74e-10 (its K = 13 column 1.13e-15) ok
+    (2, 1/2) eta 200 O+: series K = 13 vs K = 8 3.04e-8, #372 vs K = 8 series 3.04e-8 (its K = 13 column 1.25e-13) ok
+    (2, 1/2) eta 200 O-: series K = 13 vs K = 8 1.25e-11, #372 vs K = 8 series 1.25e-11 (its K = 13 column 1.07e-15) ok
+    (2, 1/2) eta 100 O+: series K = 13 vs K = 8 1.26e-6, #372 vs K = 8 series 1.26e-6 (its K = 13 column 6.06e-11) ok
+    (2, 1/2) eta 100 O-: series K = 13 vs K = 8 1.8e-9, #372 vs K = 8 series 1.8e-9 (its K = 13 column 5.21e-14) ok
+[PASS] actual_k8: #372's actual_k8, unmodified, reference O series read from the typed table of this module: K = 8 start, reference series typed to K = 13 (ca's text says K = 8): worst relative difference 6.06e-11 (acceptance 1e-8)
+  (10 s)
+    (F_inf, C) = (1, 0), eta = 200: O+ = -3.986391885e-8 (series -3.986391885e-8), O- = 3.993650473e-8 (series 3.993650473e-8), relative differences 2.27e-14, 2.76e-16
+    (F_inf, C) = (1, 0), eta = 100: O+ = -6.325666974e-7 (series -6.325666974e-7), O- = 6.364793833e-7 (series 6.364793833e-7), relative differences 1.06e-11, 5.67e-15
+    (F_inf, C) = (-1, 2), eta = 200: O+ = 3.987089199e-8 (series 3.987089199e-8), O- = -3.993949672e-8 (series -3.993949672e-8), relative differences 1.75e-14, 2.37e-16
+    (F_inf, C) = (-1, 2), eta = 100: O+ = 6.330088472e-7 (series 6.330088472e-7), O- = -6.366696234e-7 (series -6.366696234e-7), relative differences 7.84e-12, 3.78e-15
+    (F_inf, C) = (1/3, -1), eta = 200: O+ = -1.477392111e-9 (series -1.477392111e-9), O- = 1.331634657e-8 (series 1.331634657e-8), relative differences 7.75e-15, 1.28e-16
+    (F_inf, C) = (1/3, -1), eta = 100: O+ = -2.348365986e-8 (series -2.348365986e-8), O- = 2.12406134e-7 (series 2.12406134e-7), relative differences 3.3e-12, 1.13e-15
+    (F_inf, C) = (2, 1/2), eta = 200: O+ = -3.184943195e-7 (series -3.184943195e-7), O- = 7.98179915e-8 (series 7.98179915e-8), relative differences 1.25e-13, 1.07e-15
+    (F_inf, C) = (2, 1/2), eta = 100: O+ = -5.037823891e-6 (series -5.037823891e-6), O- = 1.269858555e-6 (series 1.269858555e-6), relative differences 6.06e-11, 5.21e-14
+[PASS] matches_372: the integrated O+- of the K = 8 start against the typed K = 13 series, 16 of 16 numbers equal #372's printed 'vs K = 13 series' column to three digits
+  (1 s)
+    (1, 0) eta 200 O+: 2.27e-14 against #372's printed 2.27e-14 ok
+    (1, 0) eta 200 O-: 2.76e-16 against #372's printed 2.76e-16 ok
+    (1, 0) eta 100 O+: 1.06e-11 against #372's printed 1.06e-11 ok
+    (1, 0) eta 100 O-: 5.67e-15 against #372's printed 5.67e-15 ok
+    (-1, 2) eta 200 O+: 1.75e-14 against #372's printed 1.75e-14 ok
+    (-1, 2) eta 200 O-: 2.37e-16 against #372's printed 2.37e-16 ok
+    (-1, 2) eta 100 O+: 7.84e-12 against #372's printed 7.84e-12 ok
+    (-1, 2) eta 100 O-: 3.78e-15 against #372's printed 3.78e-15 ok
+    (1/3, -1) eta 200 O+: 7.75e-15 against #372's printed 7.75e-15 ok
+    (1/3, -1) eta 200 O-: 1.28e-16 against #372's printed 1.28e-16 ok
+    (1/3, -1) eta 100 O+: 3.3e-12 against #372's printed 3.30e-12 ok
+    (1/3, -1) eta 100 O-: 1.13e-15 against #372's printed 1.13e-15 ok
+    (2, 1/2) eta 200 O+: 1.25e-13 against #372's printed 1.25e-13 ok
+    (2, 1/2) eta 200 O-: 1.07e-15 against #372's printed 1.07e-15 ok
+    (2, 1/2) eta 100 O+: 6.06e-11 against #372's printed 6.06e-11 ok
+    (2, 1/2) eta 100 O-: 5.21e-14 against #372's printed 5.21e-14 ok
+[PASS] deps: the three imported scripts are unmodified against HEAD: {'conical_closure_ind.py': True, 'conical_actual_ind.py': True, 'conical_limit.py': True}; conical_actual_ind.py --only=actual_k8 as committed: exit 1, worst relative difference 1.26e-6 (fails by design at the K = 8 O series, above 1e-8): True; conical_actual_ind.py --mutate=start-coef --only=start_series,actual as committed: exit 1, failed ['actual', 'start_series']: True
+  (26 s)
+
+checks: 12 passed, 0 failed []. 149 s
+FAILED: 
+table written to /home/nathan/Source/negative-mass-raw/I433-rpi5/logs/table.txt
+
+== Controls: each mutation must make exactly its declared checks fail ==
+[FIRED] --mutate=a10-typo (the typed (10,3) with 287F in place of 286F): exit 1, failed ['transcription', 'resid13', 'series_pair13', 'explains_372', 'actual_k8', 'matches_372'], declared ['actual_k8', 'explains_372', 'matches_372', 'resid13', 'series_pair13', 'transcription'] (48 s)
+[FIRED] --mutate=a10-lead (the typed (10,0) with 8640001 C^4 in place of 8640000 C^4): exit 1, failed ['transcription', 'resid13', 'series_pair13', 'matches_372'], declared ['matches_372', 'resid13', 'series_pair13', 'transcription'] (47 s)
+[FIRED] --mutate=a12-tail (the typed (12,4) with 399F in place of 398F): exit 1, failed ['transcription', 'resid13', 'series_pair13', 'matches_372'], declared ['matches_372', 'resid13', 'series_pair13', 'transcription'] (48 s)
+[FIRED] --mutate=a12-sign (the typed (12,5) with the opposite sign): exit 1, failed ['transcription', 'resid13', 'series_pair13', 'explains_372', 'actual_k8', 'matches_372'], declared ['actual_k8', 'explains_372', 'matches_372', 'resid13', 'series_pair13', 'transcription'] (48 s)
+[FIRED] --mutate=a12-drop (the n = 12 entries left out of the table): exit 1, failed ['transcription', 'resid13', 'series_pair13', 'explains_372', 'actual_k8', 'matches_372'], declared ['actual_k8', 'explains_372', 'matches_372', 'resid13', 'series_pair13', 'transcription'] (45 s)
+[FIRED] --mutate=odd-11 (a typed a_{11,0} = F (odd n vanish in #159)): exit 1, failed ['transcription', 'resid13', 'series_pair13', 'matches_372'], declared ['matches_372', 'resid13', 'series_pair13', 'transcription'] (48 s)
+[FIRED] --mutate=ser-a2 (#347's own: a_{2,0} = -F in the series input): exit 1, failed ['planted_k8', 'resid13', 'series_pair13', 'obstruction13', 'pair_planted13', 'explains_372', 'actual_k8', 'matches_372'], declared ['actual_k8', 'explains_372', 'matches_372', 'obstruction13', 'pair_planted13', 'planted_k8', 'resid13', 'series_pair13'] (51 s)
+[FIRED] --mutate=pair-vieta (#347's own: the small pencil root as a product in place of a quotient): exit 1, failed ['planted_k8', 'series_pair13', 'obstruction13', 'direct13', 'pair_planted13', 'explains_372', 'actual_k8', 'matches_372'], declared ['actual_k8', 'direct13', 'explains_372', 'matches_372', 'obstruction13', 'pair_planted13', 'planted_k8', 'series_pair13'] (48 s)
+[FIRED] --mutate=frob-rho (#347's own: the factor eta dropped in d_rho of the Frobenius coefficient): exit 1, failed ['planted_k8', 'obstruction13', 'direct13', 'pair_planted13', 'explains_372', 'actual_k8', 'matches_372'], declared ['actual_k8', 'direct13', 'explains_372', 'matches_372', 'obstruction13', 'pair_planted13', 'planted_k8'] (54 s)
+[FIRED] --mutate=start-coef (#372's own: a_{4,1} = F (F^2 + 8) in the integrator's start series): exit 1, failed ['pair_planted13', 'actual_k8', 'matches_372'], declared ['actual_k8', 'matches_372', 'pair_planted13'] (48 s)
+[FIRED] --mutate=f3-sign (#372's own: the sign of the F' N_F term of F''' flipped): exit 1, failed ['actual_k8', 'matches_372'], declared ['actual_k8', 'matches_372'] (48 s)
+[FIRED] --mutate=rank-dup (resid13's rank test with one perturbation polynomial of n = 12 repeated): exit 1, failed ['resid13'], declared ['resid13'] (48 s)
+[FIRED] --mutate=trunc-skew (the K = 10 and 12 truncations built from a table with 287F in place of 286F in (10,3)): exit 1, failed ['trunc13'], declared ['trunc13'] (48 s)
+[FIRED] --mutate=dir-wrong (direct13 judges the series with 1e-3 nu^(p-1) planted in it): exit 1, failed ['direct13'], declared ['direct13'] (47 s)
+[FIRED] --mutate=ref-k8 (the reference series of actual_k8 left at K = 8 (the table not used)): exit 1, failed ['actual_k8'], declared ['actual_k8'] (47 s)
+[FIRED] --mutate=digit-1pct (my numbers scaled by 1.01 before the digit comparison with #372's table): exit 1, failed ['explains_372', 'matches_372'], declared ['explains_372', 'matches_372'] (48 s)
+[FIRED] --mutate=deps-expect (deps expects the committed actual_k8 to pass): exit 1, failed ['deps'], declared ['deps'] (73 s)
+controls: 17 of 17 fired as declared
