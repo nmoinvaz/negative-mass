@@ -1,0 +1,67 @@
+[PASS] ricci_guard: R(phi, .) = 0: True; only second derivatives of u, no undefined function left: True; symmetric: True; frame block = [[P - h, Q, Z], [Q, -P - h, Y], [Z, Y, h]] of det_classify.md: True
+  (1 s)
+[PASS] conical_guard: jets of F(x/rho) by the chain rule = sympy differentiation at 4 exact points, 2 functions: True; rho^2 R_3 = the printed P, Q, Z, Y, h of conical_closure.md section 1: True; 8 det R_3 = A0 + nu^2 A1 + nu^4 A2 of conical_limit.md: True
+  (1 s)
+[PASS] homog_guard: (7/3, 5/11) root 0: rho^3 O = -1.5676767e+08, rho = 1 formula -1.5676767e+08: True; (7/3, 5/11) root 1: rho^3 O = -24566395, rho = 1 formula -24566395: True; (9/5, 3/5) root 0: rho^3 O = -1819509.8, rho = 1 formula -1819509.8: True; (9/5, 3/5) root 1: rho^3 O = -94575.057, rho = 1 formula -94575.057: True; (1/3, 5/7) root 0: rho^3 O = 0.078500142, rho = 1 formula 0.078500142: True; (1/3, 5/7) root 1: rho^3 O = -12.701587, rho = 1 formula -12.701587: True; (7/2, 3/11) root 0: rho^3 O = -22.176625, rho = 1 formula -22.176625: True; (7/2, 3/11) root 1: rho^3 O = -9.1248959, rho = 1 formula -9.1248959: True
+  (4 s)
+[PASS] planted_bessel_guard: eps = +1: det R_3 = 0 on the ODE: True; Delta = g'^2 (g'^2 + 2c^2)/4: True; O+ + O- = 2 g'(g'^2 + 4c^2): True; {O+, O-} = {O_k, O_m} of #162 in closed form: True; 5 exact jets against the table of #162: True; eps = -1: det R_3 = 0 on the ODE: True; Delta = g'^2 (g'^2 + 2c^2)/4: True; O+ + O- = 2 g'(g'^2 + 4c^2): True; {O+, O-} = {O_k, O_m} of #162 in closed form: True; 5 exact jets against the table of #162: True
+  (3 s)
+[PASS] planted_eta: closed-1: O = 0 through eta^10: True; closed-2: O = 0 through eta^8: True; delta: O = 2/eta - 1 - 28 eta - 36 eta^2 through eta^10: True; block: pair recovered (True, True), Delta = 4 + ..., (O_k, O_m) = (0, -4/eta + 12 eta) through eta^10: True, True
+  (0 s)
+[PASS] jets_typed: symbolic (f, g): a_2 = -g^2/(2f): True; slope of a_(j+2) = 2g^2 f (f^2-1)(j+2)(j+1), j <= 6: True; N(F) = 0 through eta^6: True
+  (84 s)
+[PASS] link376: (2, 1): a_0..a_8 = #376's: True; O+ eta^0..7, O- eta^-1..5 = #376's K = 12: True; symbolic run evaluated there: True; (1/2, 1/3): a_0..a_8 = #376's: True; O+ eta^0..7, O- eta^-1..5 = #376's K = 12: True; symbolic run evaluated there: True; (-3, 1/2): a_0..a_8 = #376's: True; O+ eta^0..7, O- eta^-1..5 = #376's K = 12: True; symbolic run evaluated there: True; (3, -2): a_0..a_8 = #376's: True; O+ eta^0..7, O- eta^-1..5 = #376's K = 12: True; symbolic run evaluated there: True; (5/4, 7/3): a_0..a_8 = #376's: True; O+ eta^0..7, O- eta^-1..5 = #376's K = 12: True; symbolic run evaluated there: True
+  (14 s)
+[PASS] planted_order: sym, plant a_3 x 2/3: order 4 (planted 4): True; sym, plant a_5 x 2/3: order 5 (planted 5): True, exact slope 2/3: True; sym, plant a_7 x -5/4: order 7 (planted 7): True, exact slope -5/4: True; sym, plant a_5 x 0: order 4 (planted 4): True; (2,1), plant a_3 x 2/3: order 4 (planted 4): True; (2,1), plant a_5 x 2/3: order 5 (planted 5): True, exact slope 2/3: True; (2,1), plant a_7 x -5/4: order 7 (planted 7): True, exact slope -5/4: True; (2,1), plant a_5 x 0: order 4 (planted 4): True
+  (21 s)
+  (f, g) symbolic, O+ and O- leading coefficients from F through a_m, K = 8:
+    m = 1: O+ val 2, lead tails {a2,a3}, = full: False; O- val -1, lead tails {}, = full: True
+    m = 2: O+ val 2, lead tails {a3}, = full: False; O- val -1, lead tails {}, = full: True
+    m = 3: O+ val 3, lead tails {a4}, = full: False; O- val -1, lead tails {}, = full: True
+    m = 4: O+ val 3, lead tails {}, = full: True; O- val -1, lead tails {}, = full: True
+    m = 5: O+ val 3, lead tails {}, = full: True; O- val -1, lead tails {}, = full: True
+    m = 6: O+ val 3, lead tails {}, = full: True; O- val -1, lead tails {}, = full: True
+    m = 7: O+ val 3, lead tails {}, = full: True; O- val -1, lead tails {}, = full: True
+    m = 8: O+ val 3, lead tails {}, = full: True; O- val -1, lead tails {}, = full: True
+[PASS] order_sym: order of O+ = 4, of O- = 1; full leading coefficients are #349's: True; m = 3: eta^3 coefficient - full = 24 g (f^2-1)/f (T_4 - a_4) exactly: True; valuation of O+ at m = 1, 2: 2, 2
+  (0 s)
+[PASS] order_points: (2, 1): order O+ 4, O- 1; full leading = #376's K = 12 (-10/3, -24): True; m = 3 difference = slope 36 x (T_4 - a_4): True; (1/2, 1/3): order O+ 4, O- 1; full leading = #376's K = 12 (10/81, 2): True; m = 3 difference = slope -12 x (T_4 - a_4): True; (-3, 1/2): order O+ 4, O- 1; full leading = #376's K = 12 (-5/16, -32): True; m = 3 difference = slope -32 x (T_4 - a_4): True; (3, -2): order O+ 4, O- 1; full leading = #376's K = 12 (20, 128): True; m = 3 difference = slope -128 x (T_4 - a_4): True; (5/4, 7/3): order O+ 4, O- 1; full leading = #376's K = 12 (-28126/243, -21/2): True; m = 3 difference = slope 126/5 x (T_4 - a_4): True
+  (7 s)
+[PASS] order_law: sym: 84 coefficients, O+ eta^n on exactly a_j with m < j <= n + 1, O- on m < j <= n + 2: True; (2,1): 84 coefficients, O+ eta^n on exactly a_j with m < j <= n + 1, O- on m < j <= n + 2: True; (1/2,1/3): 84 coefficients, O+ eta^n on exactly a_j with m < j <= n + 1, O- on m < j <= n + 2: True; (-3,1/2): 84 coefficients, O+ eta^n on exactly a_j with m < j <= n + 1, O- on m < j <= n + 2: True; (3,-2): 84 coefficients, O+ eta^n on exactly a_j with m < j <= n + 1, O- on m < j <= n + 2: True; (5/4,7/3): 84 coefficients, O+ eta^n on exactly a_j with m < j <= n + 1, O- on m < j <= n + 2: True
+  (0 s)
+[PASS] bookkeeping: sym: layer knows O+ eta^3 from K = 4 (final: True), O- eta^-1 from K = 2 (final: True); orders by free tails 4 and 1: True; (2,1): layer knows O+ eta^3 from K = 4 (final: True), O- eta^-1 from K = 2 (final: True); orders by free tails 4 and 1: True
+  (18 s)
+[PASS] direct_indep: a_1..a_4 true, a_5..a_8 random: O+/eta^3 = -2.992249199 (eta = 1e-3), -3.332992609 (1e-6) vs -10/3 = -3.333333333; remainders 0.341, 0.000341, ratio 0.000999 < 3e-3: True; true-tail remainder at 1e-3 0.0153, random > 5 x that: True; shift seen: True; a_4 + 1/3, a_5..a_8 random: O+/eta^3 = 9.022701977 (eta = 1e-3), 8.667022391 (1e-6) vs 26/3 = 8.666666667; remainders 0.356, 0.000356, ratio 0.000999 < 3e-3: True; true-tail remainder at 1e-3 0.0302, random > 5 x that: True; shift seen: True
+  (41 s)
+[PASS] vs349: #349's note states the orders ('the leading coefficient of O₋ needs F through η³ (a₃) on the...'): True; measured O+ 4 <= 6, O- 1 <= 3: sharper by 2 and 2
+  (0 s)
+
+checks: 14 passed, 0 failed []. 193 s
+FAILED: 
+
+== Controls: each mutation must make exactly its declared checks fail ==
+[FIRED] --mutate=ric-gamma (own Ricci tensor (#347) with the sign of the last quadratic Christoffel term flipped (#376)): exit 1, failed ['ricci_guard', 'conical_guard', 'planted_bessel_guard', 'jets_typed', 'link376', 'planted_order', 'order_sym', 'order_points', 'order_law', 'bookkeeping', 'direct_indep', 'vs349'], declared ('ricci_guard', 'conical_guard', 'planted_bessel_guard', 'jets_typed', 'link376', 'planted_order', 'order_sym', 'order_points', 'order_law', 'bookkeeping', 'direct_indep', 'vs349') (17 s)
+[FIRED] --mutate=jets-urr (u_rho,rho = (2 eta F' - eta^2 F'')/rho^2 in the chain rule (#347, #376)): exit 1, failed ['conical_guard', 'homog_guard', 'direct_indep'], declared ('conical_guard', 'homog_guard', 'direct_indep') (196 s)
+[FIRED] --mutate=frob-rho (d_rho f = -f - f' (the factor eta dropped) in the rho = 1 evaluation of O (#347, #376)): exit 1, failed ['homog_guard', 'planted_eta', 'order_sym', 'order_points', 'order_law', 'bookkeeping'], declared ('homog_guard', 'planted_eta', 'order_sym', 'order_points', 'order_law', 'bookkeeping') (202 s)
+[FIRED] --mutate=plant-pass (#376's planted closed pair spoiled: k_x + eta): exit 1, failed ['planted_eta'], declared ('planted_eta',) (193 s)
+[FIRED] --mutate=plant-fail (#376's planted non-integrable delta replaced by 0): exit 1, failed ['planted_eta'], declared ('planted_eta',) (192 s)
+[FIRED] --mutate=deta-prec (d/d eta keeps the known order of its argument in place of lowering it by 1 (#376)): exit 1, failed ['jets_typed', 'bookkeeping'], declared ('jets_typed', 'bookkeeping') (295 s)
+[FIRED] --mutate=jets-a3 (a_3 + 1 in #376's own jets, not in this script's): exit 1, failed ['link376', 'order_points', 'direct_indep'], declared ('link376', 'order_points', 'direct_indep') (194 s)
+[FIRED] --mutate=own-slope (the slopes this script's jets routine reports with 1 added to each, the recursion unchanged): exit 1, failed ['jets_typed'], declared ('jets_typed',) (194 s)
+[FIRED] --mutate=own-a4 (this script's true a_4 + 1): exit 1, failed ['jets_typed', 'link376', 'order_sym', 'order_points'], declared ('jets_typed', 'link376', 'order_sym', 'order_points') (283 s)
+[FIRED] --mutate=tails-off (the free tails T_j replaced by the true a_j): exit 1, failed ['planted_order', 'order_sym', 'order_points', 'order_law'], declared ('planted_order', 'order_sym', 'order_points', 'order_law') (199 s)
+[FIRED] --mutate=tails-first (only the next coefficient a_(m+1) free, the later ones true): exit 1, failed ['order_law'], declared ('order_law',) (227 s)
+[FIRED] --mutate=plant-idx (the planted term reads a_(P+1) in place of a_P): exit 1, failed ['planted_order'], declared ('planted_order',) (194 s)
+[FIRED] --mutate=min-lenient (the order search compares only the valuation of the leading coefficient): exit 1, failed ['planted_order', 'order_sym', 'order_points'], declared ('planted_order', 'order_sym', 'order_points') (196 s)
+[FIRED] --mutate=law-shift (the expected set of O+ coefficients m < j <= n + 2 in place of n + 1): exit 1, failed ['order_law'], declared ('order_law',) (192 s)
+[FIRED] --mutate=typed-lead (the typed leading coefficient of O+ with the opposite sign): exit 1, failed ['order_sym'], declared ('order_sym',) (194 s)
+[FIRED] --mutate=typed-slope (the typed slope 25 g (f^2-1)/f in place of 24): exit 1, failed ['order_sym', 'order_points', 'direct_indep'], declared ('order_sym', 'order_points', 'direct_indep') (194 s)
+[FIRED] --mutate=dir-delta0 (the explicit-function shift of a_4 set to 0, the expected shift kept): exit 1, failed ['direct_indep'], declared ('direct_indep',) (176 s)
+[FIRED] --mutate=dir-tails-true (the explicit-function case with random a_5..a_8 run with the true a_5..a_8): exit 1, failed ['direct_indep'], declared ('direct_indep',) (187 s)
+[FIRED] --mutate=typed-a2 (the typed a_2 = +g^2/(2 f) in place of -g^2/(2 f)): exit 1, failed ['jets_typed'], declared ('jets_typed',) (195 s)
+[FIRED] --mutate=link-a (the comparison of this script's a_3 with #376's offset by 1): exit 1, failed ['link376'], declared ('link376',) (195 s)
+[FIRED] --mutate=pts-full (the comparison of the full leading coefficient of O+ at the five points with #376's offset by 1): exit 1, failed ['order_points'], declared ('order_points',) (194 s)
+[FIRED] --mutate=bk-offset (the layer's expected known order of O+ eta^3 set to K = 5 in place of 4): exit 1, failed ['bookkeeping'], declared ('bookkeeping',) (196 s)
+[FIRED] --mutate=bound349 (#349's stated order of O+ typed as 3 in place of 6): exit 1, failed ['vs349'], declared ('vs349',) (193 s)
+[FIRED] --mutate=quote349 (the typed sentence of #349's note with eta^7 in place of eta^6): exit 1, failed ['vs349'], declared ('vs349',) (194 s)
+controls: 24 of 24 fired as declared
