@@ -191,31 +191,73 @@ def main():
             say("C7 (candidate near 0.16 + 0.81 i, D = 4, l = 1: B0 type box (-0.4451, 0.30) x (-omega/2, omega/2); " + " and ".join(g[0] for g in got) + ")",
                 len(got) == 2 and all(g[1][1] for g in got) and got[0][1][0] == got[1][1][0],
                 " and ".join(f"count {g[1][0]} (winding {g[1][2]:+.4f})" for g in got) + (": absent" if all(g[1][0] == 0 for g in got) else ": PRESENT"))
-    for box, tag in (("U0", "U0"), ("full", "full")):
-        for l in (0, 1, 2):
-            base = f"cnt_D4_M64_{tag}_l{l}"
-            r = rec(base)
-            if r is None or box not in r["boxes"]:
-                continue
-            c = cnum(r, box)
-            truth = {("U0", 0): 1, ("full", 0): 0}.get((box, l))
-            ok = c[1] and (truth is None or c[0] == truth)
-            say(f"{'C2' if l == 0 else 'count'} ({box}, l = {l}, D = 4, M64)", ok if truth is not None else (True if c[1] else False),
-                f"{c[0]} (winding {c[2]:+.4f}), {'resolved' if c[1] else 'UNRESOLVED'}, {c[3]} determinants" + (f"; expected {truth}" if truth is not None else ""))
-            rp = rec(base, prefix=True)
-            if rp is not None and box in rp["boxes"]:
-                cp = cnum(rp, box)
-                say(f"C3 (planted in {box}, l = {l}, D = 4)", cp[1] and cp[0] - c[0] == 2, f"{c[0]} -> {cp[0]} (winding {cp[2]:+.4f}), {'resolved' if cp[1] else 'UNRESOLVED'}")
+    for key in sorted(k for k in recs if re.fullmatch(r"cnt_D\d+_M\d+_(U0|U0wide|full)_l\d", k)):
+        m = re.fullmatch(r"cnt_D(\d+)_(M\d+)_(U0|U0wide|full)_l(\d)", key)
+        D, lay, kind, l = int(m.group(1)), m.group(2), m.group(3), int(m.group(4))
+        box = "full" if kind == "full" else "U0"
+        r = recs[key]
+        if box not in r["boxes"]:
+            continue
+        c = cnum(r, box)
+        truth = {("U0", 0): 1, ("full", 0): 0}.get((box, l)) if kind != "U0wide" else None
+        ok = c[1] and (truth is None or c[0] == truth)
+        say(f"{'C2' if l == 0 else 'count'} ({kind}, l = {l}, D = {D}, {lay})", ok if truth is not None else (True if c[1] else False),
+            f"{c[0]} (winding {c[2]:+.4f}), {'resolved' if c[1] else 'UNRESOLVED'}, {c[3]} determinants" + (f"; expected {truth}" if truth is not None else ""))
+        rp = rec(key, prefix=True)
+        if rp is not None and box in rp["boxes"]:
+            cp = cnum(rp, box)
+            say(f"C3 (planted in {kind}, l = {l}, D = {D}, {lay})", cp[1] and cp[0] - c[0] == 2, f"{c[0]} -> {cp[0]} (winding {cp[2]:+.4f}), {'resolved' if cp[1] else 'UNRESOLVED'}")
+    for D in (4, 5, 6, 10):
+        k1, k2 = (f"cnt_D{D}_{lay}_U0_l1" for lay in layouts[D][:2])
+        for l in (1, 2):
+            a, b = (recs.get(f"cnt_D{D}_{lay}_U0_l{l}") for lay in layouts[D][:2])
+            if a is not None and b is not None and "U0" in a["boxes"] and "U0" in b["boxes"]:
+                ca, cb = cnum(a, "U0"), cnum(b, "U0")
+                say(f"C4 (layouts {layouts[D][0]} and {layouts[D][1]}, U0 l = {l}, D = {D})", ca[1] and cb[1] and ca[0] == cb[0], f"{ca[0]} and {cb[0]}")
+    # ---- located zeros (C5), the same zero at other layouts (C5b) and at kt = 60 (C6)
+    zp = os.path.join(RAW, "counts", "zeros.jsonl")
+    if os.path.exists(zp):
+        for line in open(zp):
+            r = json.loads(line)
+            pl = [complex(*q) for q in r["plants"]]
+            for z in r["zeros"]:
+                zc = complex(*z["z"])
+                if any(abs(zc - q) < 1e-6 for q in pl):
+                    q = min(pl, key=lambda q: abs(zc - q))
+                    say(f"C5 control (planted {q}, l = {r['ell']}, D = {r['D']:g}, box {r['box']})", abs(zc - q) < 1e-8 and z["status"] == "converged",
+                        f"found {zc.real:+.12f}{zc.imag:+.12f}i, estimate moved by {z['moved']:.1e}")
+                else:
+                    say(f"C5 (zero, l = {r['ell']}, D = {r['D']:g}, {r['state']}, box {r['box']}{', planted run' if pl else ''})",
+                        z["status"] == "converged" and z["inside"] and z["moved"] < 1e-3,
+                        f"{zc.real:+.12f}{zc.imag:+.12f}i, {z['status']} in {z['its']}, power-sum estimate moved by {z['moved']:.1e}, inside {z['inside']}")
+    for name, what, lim in (("pol_D4_M48_l1_U", "layout 2 (M 48)", None), ("pol_D4_M80_l1_U", "layout 3 (M 80)", None),
+                            ("pol_D4_M64_kt60_l1_U", "kt = 60", 1e-9), ("pol_D4_M48_l1_B", "layout 2 (M 48)", None),
+                            ("pol_D4_M64_kt60_l1_B", "kt = 60", 1e-9)):
+        t = log(name)
+        if t is None:
+            continue
+        mm = re.search(r"polish from \((\S+?)([+-]\S+?)j\): zero (\S+) (\S+)i, (\w+) in (\d+) iterations \(last step (\S+)\), moved (\S+)", t)
+        if not mm:
+            say(f"C5b/C6 ({name})", False, "no polish line")
+            continue
+        which = "U (l = 1, in U0)" if name.endswith("_U") else "B (l = 1, in B with aLL = -2.5)"
+        zz = f"{float(mm.group(3)):+.12f}{float(mm.group(4)):+.12f}i"
+        mv = float(mm.group(8))
+        if lim is None:
+            say(f"C5b (zero {which}, {what}, D = 4)", mm.group(5) == "converged", f"{zz}, converged in {mm.group(6)}, differs from layout 1 by {mv:.2e} (an estimator range, not a bound)")
+        else:
+            say(f"C6 (zero {which}, {what}, D = 4)", mm.group(5) == "converged" and mv < lim, f"{zz}, shifted by {mv:.1e} (limit {lim:.0e})")
     # ---- floor
     for name in sorted(glob.glob(os.path.join(RAW, "logs", "floor_*.log"))):
         n = os.path.basename(name)[:-4]
         t = log(n)
         fl = num(r"^floor: (\d+) sign flips", t, re.M)
+        dph = [float(v) for v in re.findall(r"max \|d arg\| (\S+),", t)]
         sens = re.findall(r"sensitivity \|d ln\|det\|\|/rel (\S+)", t)
         if "sens" in n:
             say(f"C8 sensitivity ({n})", None, f"sensitivity per unit relative change {', '.join(sens)}")
         else:
-            say(f"C8 ({n})", fl == 0, f"{fl:.0f} sign flips in all draws")
+            say(f"C8 ({n})", fl == 0 and all(v < 1e-6 for v in dph), f"{fl:.0f} sign flips in all draws; largest phase change {max(dph) if dph else float('nan'):.1e}")
     print("\n".join(OUT))
     print(f"\n{len(FAILS)} FAIL" + (": " + "; ".join(FAILS) if FAILS else ""))
     sys.exit(1 if FAILS else 0)
