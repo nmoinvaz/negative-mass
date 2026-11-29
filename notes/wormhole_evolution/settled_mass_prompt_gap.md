@@ -194,7 +194,8 @@ against d, three B, both h and X, with r_AH = 2 M on the right axis).
 
 ## Recommended tasks
 
-1. Bisect the h = 0.005 ET edge at B = 0.175 and 0.2 to 1e-14 (as #394 did at h = 0.01) and read the series to d =
+1. *(Done in #470, [`settled_mass_prompt_gap470.md`](settled_mass_prompt_gap470.md), with task 2: the h comparison holds in the edge's last decades;
+   X = 30 stops the h = 0.005 series at 6.9e-13 and 2.2e-11.)* Bisect the h = 0.005 ET edge at B = 0.175 and 0.2 to 1e-14 (as #394 did at h = 0.01) and read the series to d =
    1e-13 at h = 0.005. It removes the one open h comparison below 1.2e-10 and tests the 6.1-decade slope of the stall
    at B = 0.155.
 2. Extend B = 0.155 to d = 1e-13 at h = 0.01 (its bracket is 7.8e-11 wide: bisect it to 1e-14 first, with #395's

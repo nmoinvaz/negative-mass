@@ -74,6 +74,8 @@ coordinator's. Status words as in AGENTS.md: every number is **numerical evidenc
   *Update from #396* (`settled_mass_prompt_gap.md`; *numerical evidence*): below the ET edge the mass of the last trapped stretch is not
   a settled mass: it rises toward the edge (M = 0.61 at d = 1e-13, B = 0.175; 0.69 at B = 0.2; a logarithm and a small negative power fit
   equally) and is at least 0.52 everywhere. At the stall edge B = 0.155 it reads 0.529 over 6 decades, a slope not told from zero.
+  *Update from #470* (`settled_mass_prompt_gap470.md`): read to d = 1.9e-13 at B = 0.155 it is still LIMIT by the declared bar, but at
+  0.551, 0.022 above the earlier window; at B = 0.175 and 0.2 the two h give the same M_gap to 1.1e-3 and 2e-4 in the edge's last decades.
 
 ## Proposed text (coordinator)
 

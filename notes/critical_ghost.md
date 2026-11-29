@@ -346,7 +346,8 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     *Update from #396* (`wormhole_evolution/settled_mass_prompt_gap.md`; *numerical evidence*): the apparent horizon of the lasting
     trapped region below the ET edge has r_AH = 1.1 to 1.4 a (M = 0.52 to 0.69 a) and no mass gap in the sense of a limit: M rises
     toward the edge (0.012 per decade at B = 0.175 if logarithmic) over d = 1e-13 to 1e-8. It is the mass of the last trapped stretch
-    at dead cells, not the settled mass of #41.
+    at dead cells, not the settled mass of #41. *Update from #470* (`wormhole_evolution/settled_mass_prompt_gap470.md`): at h = 0.005,
+    with the edge bisected to 1e-14, the rise is the same (LOG) and M_gap agrees with h = 0.01 to 1.1e-3 (B = 0.175, from d = 6.9e-13).
 - *Update from #267* (`wormhole_evolution/settled_mass_member.md`; *numerical evidence*):
   - Along the stall of family G at D = 4 the member at departure is one curve in time, the same for every δ. A decade of δ moves the
     departure by 2.0 in t.
