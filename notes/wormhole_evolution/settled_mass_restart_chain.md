@@ -150,7 +150,8 @@ append "; the settled mass of the member that departs at $t=38$ ($\delta'\approx
 
 ## Recommended tasks
 
-1. *The order in h of the plateau at the restart members.* What: this note's members t_dep = 26 and 38 at h = 0.02 and 0.0025 beside the two h (the base and tune of #284 at 0.02 exist; 0.0025 needs a base and a tune). Why: the h-difference
+1. *(Done in #399, [`settled_mass_restart_order.md`](settled_mass_restart_order.md): from h = 0.01 down the plateau is converged to roundoff,
+   the finest differences 1e-6 to 5e-6 below #253's scatter.)* *The order in h of the plateau at the restart members.* What: this note's members t_dep = 26 and 38 at h = 0.02 and 0.0025 beside the two h (the base and tune of #284 at 0.02 exist; 0.0025 needs a base and a tune). Why: the h-difference
    of the plateau is 1.3e-5 at two h, which does not give an order. Acceptance: the observed order of M(h) in (1.5, 2.5) or the h-differences shown to be roundoff scatter (#253's 6.6e-6 at 0.005). Depends on: #284's `run_h.sh` at 0.0025.
 2. *M beyond t_dep = 38 and the corner independence.* What: #388's second restart (corner t = 34) with this note's chain from a corner at t_dep = 38 … 50, and the t_dep = 30 and 34 members from both corners. Why: the plateau rises by 6.7e-4 per
    decade with no limit, and one corner is used. Acceptance: M at t_dep = 30 and 34 from the second corner within 3e-5 of this note's (the h-difference scale); M(t_dep) and M / r_th to t_dep = 50 reported. Depends on: #388.

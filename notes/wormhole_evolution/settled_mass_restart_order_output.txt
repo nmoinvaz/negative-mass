@@ -1,0 +1,12 @@
+settled_mass_restart_order.py: raw /Users/nathan/Source/negative-mass-raw, mutation None
+[pass] PL: planted M0 + 3 h^2 at h = 0.01, 0.005, 0.0025 gives order 2.000000 (2)
+[pass] RUNS t_dep = 26: h 0.02: t_dep 25.9861, h 0.01: t_dep 25.9898, h 0.005: t_dep 25.9999, h 0.0025: t_dep 25.9999
+  plat1: h 0.02: 0.2390757534, h 0.01: 0.2390093622, h 0.005: 0.2390045843, h 0.0025: 0.2390023595; differences +6.639e-05, +4.778e-06, +2.225e-06
+  M_end (reported): h 0.02: 0.2391641244, h 0.01: 0.2390217590, h 0.005: 0.2390104045, h 0.0025: 0.2390028256
+[pass] ORDER t_dep = 26: finest three 1.103 (bar (1.5, 2.5)); coarsest three 3.797; finest differences +4.78e-06, +2.22e-06 (roundoff scatter if both below 6.6e-06: True); Richardson (order 2) 0.2390016179
+[pass] RUNS t_dep = 38: h 0.02: t_dep 38.0019, h 0.01: t_dep 37.9913, h 0.005: t_dep 38.0044, h 0.0025: t_dep 38.0271
+  plat1: h 0.02: 0.2430843968, h 0.01: 0.2430187003, h 0.005: 0.2430175642, h 0.0025: 0.2430148837; differences +6.570e-05, +1.136e-06, +2.680e-06
+  M_end (reported): h 0.02: 0.2431631837, h 0.01: 0.2430276909, h 0.005: 0.2430207603, h 0.0025: 0.2430157951
+[pass] ORDER t_dep = 38: finest three -1.238 (bar (1.5, 2.5)); coarsest three 5.854; finest differences +1.14e-06, +2.68e-06 (roundoff scatter if both below 6.6e-06: True); Richardson (order 2) 0.2430139902
+
+failed []; mutation None
