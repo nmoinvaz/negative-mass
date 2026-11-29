@@ -128,10 +128,10 @@ line. Geodesics. For g₂ the nonzero Christoffel symbols are Γ^p_pp = 2σ_p, �
 −2σ_p ṗ² and (1/ṗ)˙ = 2σ_p = 2H′(p)J(q) ≥ 0: ṗ stays positive and finite for all τ (ṗ never increases); the same for
 q. The unit normal geodesic through (p₀, q₀) = (−1 − s/√2, −1 + s/√2) has ṗ = q̇ = 1/√2 initially and satisfies
 2e^{2σ}ṗq̇ = 1. For τ < 0 it stays in {p + q < −2} ⊂ W, a straight line. So E(τ, s) is defined on ℝ². Jacobi field.
-The separation A = e^{σ}√(−2p_s q_s) equals p_s/ṗ, and A_ττ = K A follows from the geodesic equations, the
+The separation A = e^{σ}√(−2p_s q_s) equals −p_s/ṗ (p_s = −1/√2 at τ = 0; sign corrected by #170), and A_ττ = K A follows from the geodesic equations, the
 normalization and the orthogonality p_s q̇ + ṗ q_s = 0 alone (`exterior` (ii), **checked symbolically** on jets). A(0)
 = 1, A_τ(0) = 0, K ≥ 0 give A_τ ≥ 0 and A ≥ 1 for τ ≥ 0, and A = 1 for τ ≤ 0 (K = 0 on W). The Jacobian of E is p_τ
-q_s − p_s q_τ = −A e^{−2σ} ≠ 0, so E is a local diffeomorphism. Properness. If E(τ_n, s_n) stays in a compact set,
+q_s − p_s q_τ = +A e^{−2σ} ≠ 0 (sign corrected by #170), so E is a local diffeomorphism. Properness. If E(τ_n, s_n) stays in a compact set,
 then p and q increase along each geodesic, so the starting point (p₀, q₀) = (−1 − s/√2, −1 + s/√2) satisfies p₀ ≤ P,
 q₀ ≤ Q, which bounds |s_n|; and (p + q)˙ ≥ 2√(ṗq̇) = √2 e^{−σ} ≥ c > 0 (σ ≤ H₁J₁), so τ_n is bounded. For τ_n < 0 the
 geodesics are straight lines of W, with s = (q − p)/√2 and τ = (p + q + 2)/√2, both bounded. A proper local
@@ -196,9 +196,16 @@ Consequences:
    G ≡ 0 (**proved**, by hand). Data that are not compactly supported (band-limited with disjoint spectra) escape
    this.
 
-The full nonlinear question with K of both signs is **not decided**: a lump whose ∫K dx vanishes on every slice would
-be a localized bubble with equal limits, and neither a construction nor an exclusion is available here. No argument at
-the onset of the lump is made here.
+4. *Leading order, an interval of times* (#170). Equal limits on an interval do not contradict Paley–Wiener. For
+   H = H₁(p) − H₁(p − D), J = J₁(q) + J₁(q − D) one has F∗G = Ψ(c) − Ψ(c − 2D), which is 0 for c ∈ (d + 2, 2D) although
+   K ≠ 0 for c ∈ [D, D + d + 2] ([`planar_equal_limits.md`](planar_equal_limits.md) §4, `P5`, **proved** at linear order).
+5. *Beyond linear order* the leading-order data leave max |L′| = 7.0 ε⁴ on the window, and a Tikhonov Gauss–Newton
+   correction of H on 44 bumps reduces it to 2.8e-9 at ε = 0.05 (`P6`, `P7`, **numerical evidence**). Exact existence is a
+   **conjecture**.
+6. *Global chart* ([`planar_equal_limits.md`](planar_equal_limits.md) §2, Theorem A, **proved**): E is a diffeomorphism of ℝ²
+   iff A > 0 along every geodesic until it leaves the supports and Φ′ ≥ 0, where A_τ(∞, s) = 2Φ′(s) and ∫A_τ(∞, s)ds = 2ΔHΔJ.
+   A family (εH̃, εJ̃) with ΔH̃ΔJ̃ = 0 has no global chart for small ε unless K ≡ 0 (Corollary A2). For the corrected data the
+   chart is a slab chart: first focusing time 92.9.
 
 ## 5. What is decided
 
@@ -211,7 +218,10 @@ the onset of the lump is made here.
 | non-traveling shift, limits at ±∞ (L1), all t | exists: Theorem E, with b_− = 0, b_+ → −2ΔHΔJ | **proved**; the example is **numerical evidence** |
 | equal limits (L2), K ≥ 0 | impossible on any interval where K ≢ 0 | **proved** |
 | equal limits (L2), linear order, compact support | impossible | **proved** (Paley–Wiener) |
-| equal limits (L2), K of both signs, nonlinear | — | **not decided** |
+| equal limits (L2) on an interval of t, K of both signs, linear order | exists: F∗G = Ψ(c) − Ψ(c − 2D) = 0 on (d + 2, 2D) with K ≢ 0 on [D, D + d + 2] (#170) | **proved** |
+| the same, nonlinear | residual 7.0 ε⁴ before and 2.8e-9 after a 44-bump correction at ε = 0.05 (#170) | **numerical evidence**; exact existence a **conjecture** |
+| global PG chart for K of both signs | iff A > 0 until exit and Φ′ ≥ 0 (Theorem A); none for a family with ΔH̃ΔJ̃ = 0 (#170) | **proved** |
+| equal limits (L2) for every t ∈ ℝ, nonlinear | needs ΔHΔJ = 0 and, for a global chart, Φ ≡ 0; excluded at linear order | **not decided** |
 | Theorem E for H′, J′ of both signs, or unbounded supports | — | **not decided** |
 | C¹ shifts with K unbounded at a horizon | — | **not decided** (α = 0: u′ → ∞, by hand) |
 
