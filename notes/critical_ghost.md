@@ -325,6 +325,10 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     *Update from #381, #386* (`wormhole_evolution/settled_mass_prompt_late.md`; *numerical evidence*): both sides at B = 0.175, 0.2
     expand, to x⁺ = x⁻ = 30 and 100. The threshold p*ₕ above the stall is where dn's trapped-cell test (|r±| > 1e-2) first fires, not
     a change of fate. Whether a black-hole threshold exists elsewhere above the stall is #382.
+    *Update from #382* (`wormhole_evolution/settled_mass_prompt_fate.md`; *numerical evidence*): at B = 0.175 and 0.2 the
+    lasting-fate edge lies 0.5 % and 0.9 % below p*ₕ, not at it: ET above, a thin RC window, then a trapped region to the dead
+    cells (LTd), on X = 30 at two h. Below the edge the start of a second trapped stretch moves out as x⁺ = c + s ln(distance to the
+    edge), s = −0.93 to −1.04 (a *conjecture* from 4 to 6 e-folds). Follow-ups #394 to #398.
 - *Update from #267* (`wormhole_evolution/settled_mass_member.md`; *numerical evidence*):
   - Along the stall of family G at D = 4 the member at departure is one curve in time, the same for every δ. A decade of δ moves the
     departure by 2.0 in t.
