@@ -1,0 +1,164 @@
+# conical_params_review_output.txt: output of the runs of record for #416 (raw folder I416-mac, logs/)
+# Assembled by cat from the logs named below; commands run from notes/warp with ~/Source/negative-mass/.venv/bin/python -I.
+# Script sha256 (conical_params_review.py) a2193e68c294c6bb78499f2685b0533fa4610b444d7863e25d0055bded42b541
+
+==============================================================================
+== 1. checks and my 980-pair table: conical_params_review.py --grid=full --gridfile=grid_pairs.csv --logdir=logs
+== log: main_20261129T055552.log   exit: 0
+==============================================================================
+conical_params_review.py sha256 a2193e68c294c6bb
+mutations: none
+PASS ln_enclosure 166 n, two routes + mpmath; max width 1.50e-53 (bar 2^-150 = 7.01e-46)
+PASS exp_enclosure 155 x; u >= e^x and relative excess <= 1.46e-49 (bar 2^-120)
+PASS integrals int tau^k e^-2tau = [1/2, 1/4, 1/4], int tau^k e^-4tau = [1/4, 1/16, 1/32] (sympy)
+PASS hand_quad R_i..R_v vs quadrature of the integrand bounds at 6 data; worst rel diff 2.0e-41, 2.1e-41, 2.8e-41, 3.5e-41, 2.2e-41 (bar 1e-25)
+PASS algebra L3a=True L3b=True L3c=True L3d=True L2id=True L5f=True L5z=True
+PASS E_hand hand bound 0.5726, 20000 exact points max 0.5709, true sup 4/7/(1) = 0.5714, claim K_E = 1
+PASS planted A1 127 (hand 127); A2 179 (hand 179); B1 142 (hand 142); B2 190 (hand 190); C1 122 (hand 122); C2 183 (hand 183); E1 127 (hand 127); E2 178 (hand 178); E3 179 (hand 179); F1 4048 (hand 4048); D1 127 (hand 127); D2 128 (hand 128)
+PASS probe planted windows, nominal first integer n0 + 1 = 701 at all 20 probes; R_i/side4/f1: 701; R_i/side5/f1: 701; R_ii/side4/f1: 701; R_ii/side5/f1: 701 ...
+  datum eta0=45 G0=1 zeta0=1/4: T/R = 0.901 0.748 0.557 0.647 0.197 |I|/R = 0.566, c routes differ 1.9e-08 (h) 3.0e-07 (2h)
+  datum eta0=45 G0=1 zeta0=-1/4: T/R = 0.873 0.849 0.716 0.749 0.197 |I|/R = 0.641, c routes differ 7.9e-08 (h) 1.3e-06 (2h)
+  datum eta0=100 G0=3 zeta0=1/5: T/R = 0.899 0.748 0.553 0.647 0.330 |I|/R = 0.557, c routes differ 2.9e-08 (h) 4.7e-07 (2h)
+  datum eta0=300 G0=5 zeta0=-1/4: T/R = 0.874 0.883 0.779 0.782 0.355 |I|/R = 0.774, c routes differ 4.6e-08 (h) 7.5e-07 (2h)
+  datum eta0=1000 G0=30 zeta0=1/4: T/R = 0.902 0.775 0.596 0.670 0.406 |I|/R = 0.597, c routes differ 3.5e-08 (h) 5.8e-07 (2h)
+  datum eta0=60 G0=1/10 zeta0=1/4: T/R = 0.902 0.814 0.663 0.707 0.399 |I|/R = 0.667, c routes differ 3.0e-08 (h) 4.8e-07 (2h)
+  datum eta0=50 G0=1/2 zeta0=-1/10: T/R = 0.882 0.834 0.690 0.731 0.267 |I|/R = 0.559, c routes differ 1.4e-07 (h) 2.3e-06 (2h)
+  datum eta0=4048 G0=128 zeta0=1/4: T/R = 0.902 0.767 0.584 0.663 0.407 |I|/R = 0.585, c routes differ 3.4e-08 (h) 5.5e-07 (2h)
+PASS terms max T_x/R_x = 0.902, 0.883, 0.779, 0.782, 0.407; max |I|/R = 0.774; Theorem A (c) max ratio 0.890, |ehat|/(58u) 0.461, |E|/u^2 0.4999 (bar 1), y in [3.7918, 4.2021]; (d) vs definition 6.5e-34 (bar 1e-20); c routes differ 1.4e-07 at h (bar 1e-6), 2.3e-06 at 2h, min ratio 16.3 (bar 8)
+computing the table for 28 F_inf x 35 C ...
+  F_inf 0.001  done in  189.5 s, max eta_R 1319640
+  F_inf 0.002  done in  132.7 s, max eta_R 933127
+  F_inf 0.005  done in   88.4 s, max eta_R 590161
+  F_inf 0.01   done in   57.5 s, max eta_R 417307
+  F_inf 0.02   done in   35.2 s, max eta_R 295081
+  F_inf 0.03   done in   26.3 s, max eta_R 240933
+  F_inf 0.05   done in   22.5 s, max eta_R 186626
+  F_inf 0.07   done in   18.1 s, max eta_R 157728
+  F_inf 0.1    done in   19.1 s, max eta_R 131964
+  F_inf 0.15   done in   17.7 s, max eta_R 107749
+  F_inf 0.2    done in   15.4 s, max eta_R 93313
+  F_inf 0.25   done in   14.5 s, max eta_R 83462
+  F_inf 0.5    done in    9.8 s, max eta_R 59017
+  F_inf 0.75   done in    8.0 s, max eta_R 48187
+  F_inf 1.0    done in    6.8 s, max eta_R 41731
+  F_inf 1.5    done in    5.7 s, max eta_R 34073
+  F_inf 2.0    done in    4.7 s, max eta_R 29509
+  F_inf 3.0    done in    4.0 s, max eta_R 24094
+  F_inf 4.0    done in    3.3 s, max eta_R 20866
+  F_inf 5.0    done in    3.1 s, max eta_R 18663
+  F_inf 6.0    done in    3.7 s, max eta_R 17037
+  F_inf 8.0    done in    2.4 s, max eta_R 14755
+  F_inf 12.0   done in    1.8 s, max eta_R 12048
+  F_inf 16.0   done in    1.6 s, max eta_R 10435
+  F_inf 24.0   done in    1.3 s, max eta_R 8525
+  F_inf 32.0   done in    1.2 s, max eta_R 7389
+  F_inf 64.0   done in    0.6 s, max eta_R 5281
+  F_inf 128.0  done in    0.1 s, max eta_R 4048
+table done in 695.0 s
+PASS scan_equiv 980 pairs; literal conditions hold at eta_R, fail at eta_R - 1, hold at 44100 integers above; bad: []
+checks: 10 run, 0 failed: []
+
+==============================================================================
+== 2. comparison with the reference eta_R: --compare=logs/eta_review.csv --ref=I180-rpi5/logs/eta_table.csv
+== log: compare_20261129T055552.log   exit: 1
+==============================================================================
+FAIL eta_equal 953 of 980 pairs equal to the reference eta_R; first differences: [(('1.5', '-300'), 57, 58), (('1.5', '-100'), 57, 58), (('1.5', '-30'), 57, 58), (('1.5', '-10'), 57, 58), (('1.5', '-3'), 57, 58), (('1.5', '-1'), 57, 58)]
+info: reference column recheck_1.5_2 equals my eta_R at 0 of 980 pairs; equals the reference eta_R at 0
+checks: 1 run, 1 failed: ['eta_equal']
+
+==============================================================================
+== 3. mutation controls: --controls
+== log: controls_20261129T055552.log   exit: 0
+==============================================================================
+nominal run of the declared checks: exit 0; all PASS
+FIRED R-half-i     declared probe,terms            failed probe,terms
+FIRED R-half-ii    declared probe,terms            failed probe,terms
+FIRED R-half-iii   declared probe,terms            failed probe,terms
+FIRED R-half-iv    declared probe,terms            failed probe,terms
+FIRED R-half-v     declared probe                  failed probe
+FIRED R-drop-i     declared probe,terms            failed probe,terms
+FIRED R-drop-ii    declared probe,terms            failed probe,terms
+FIRED R-drop-iii   declared probe,terms            failed probe,terms
+FIRED R-drop-iv    declared probe,terms            failed probe,terms
+FIRED R-drop-v     declared probe,terms            failed probe,terms
+FIRED R-sign       declared planted,probe          failed planted,probe
+FIRED cstar-14     declared planted                failed planted
+FIRED no-log       declared planted                failed planted
+FIRED box-500      declared planted                failed planted
+FIRED Gb-low       declared planted                failed planted
+FIRED Ga-high      declared planted                failed planted
+FIRED ge4          declared planted                failed planted
+FIRED ge5          declared planted                failed planted
+FIRED plant-off1   declared planted                failed planted
+FIRED int-typo     declared integrals,hand_quad    failed integrals,hand_quad
+FIRED int-zeta     declared terms                  failed terms
+FIRED E-int-sign   declared terms                  failed terms
+FIRED E-sign       declared algebra                failed algebra
+FIRED E-bound-low  declared E_hand                 failed E_hand
+FIRED ln-bias      declared ln_enclosure           failed ln_enclosure
+FIRED exp-low      declared exp_enclosure          failed exp_enclosure
+FIRED scan-off1    declared scan_equiv             failed scan_equiv
+controls: 27 mutations, 0 missed: []
+
+==============================================================================
+== 4. post hoc cross-check, nominal (reference certificate at my eta_R): conical_params_review_xcheck.py
+== log: xcheck_nominal_20261129T065543.log   exit: 0
+==============================================================================
+[PASS] X1 reference certificate holds at my eta_R: 980 of 980 pairs; failures []
+[PASS] X2 reference certificate fails at my eta_R - 1: 980 of 980 pairs; failures []
+[PASS] X3 pairs with my eta_R below the reference search start n0 = 27; pairs where my eta_R differs from the reference's = 27; equal sets: True
+  F_inf 1.5: 12 pairs, C from -300 to 100, mine [57], reference [58], n0 = 58, sqrt(1000(1 + f^2)) = 57.0088
+  F_inf 3.0: 15 pairs, C from -1000 to 1000, mine [100], reference [101], n0 = 101, sqrt(1000(1 + f^2)) = 100.0000
+info mine: eta_R <= 200 for 263, <= 1000 for 479 of 980; max 1319640 at F_inf 0.001, C -100000000
+info reference: eta_R <= 200 for 263, <= 1000 for 479 of 980; max 1319640 at F_inf 0.001, C -100000000
+info mine: eta_R at C = 0 equals ceil(sqrt(1000 (1 + F^2))) for 27 of 28 F_inf; unequal at [1.5]
+info reference: eta_R at C = 0 equals ceil(sqrt(1000 (1 + F^2))) for 27 of 28 F_inf; unequal at [3.0]
+checks: 3 passed, 0 failed []
+
+==============================================================================
+== 5. cross-check --mutate=off1 (must fail X1)
+== log: xcheck_off1_20261129T065543.log   exit: 1
+==============================================================================
+[FAIL] X1 reference certificate holds at my eta_R: 0 of 980 pairs; failures [(('0.001', '-100000000'), 1319640), (('0.001', '-30000000'), 722797), (('0.001', '-10000000'), 417307), (('0.001', '-3000000'), 228569)]
+[PASS] X2 reference certificate fails at my eta_R - 1: 980 of 980 pairs; failures []
+[PASS] X3 pairs with my eta_R below the reference search start n0 = 27; pairs where my eta_R differs from the reference's = 27; equal sets: True
+  F_inf 1.5: 12 pairs, C from -300 to 100, mine [57], reference [58], n0 = 58, sqrt(1000(1 + f^2)) = 57.0088
+  F_inf 3.0: 15 pairs, C from -1000 to 1000, mine [100], reference [101], n0 = 101, sqrt(1000(1 + f^2)) = 100.0000
+info mine: eta_R <= 200 for 263, <= 1000 for 479 of 980; max 1319640 at F_inf 0.001, C -100000000
+info reference: eta_R <= 200 for 263, <= 1000 for 479 of 980; max 1319640 at F_inf 0.001, C -100000000
+info mine: eta_R at C = 0 equals ceil(sqrt(1000 (1 + F^2))) for 27 of 28 F_inf; unequal at [1.5]
+info reference: eta_R at C = 0 equals ceil(sqrt(1000 (1 + F^2))) for 27 of 28 F_inf; unequal at [3.0]
+checks: 2 passed, 1 failed ['X1']
+
+==============================================================================
+== 6. cross-check --mutate=n0-ceil (must fail X3)
+== log: xcheck_n0-ceil_20261129T065543.log   exit: 1
+==============================================================================
+[PASS] X1 reference certificate holds at my eta_R: 980 of 980 pairs; failures []
+[PASS] X2 reference certificate fails at my eta_R - 1: 980 of 980 pairs; failures []
+[FAIL] X3 pairs with my eta_R below the reference search start n0 = 0; pairs where my eta_R differs from the reference's = 27; equal sets: False
+  F_inf 1.5: 12 pairs, C from -300 to 100, mine [57], reference [58], n0 = 57, sqrt(1000(1 + f^2)) = 57.0088
+  F_inf 3.0: 15 pairs, C from -1000 to 1000, mine [100], reference [101], n0 = 100, sqrt(1000(1 + f^2)) = 100.0000
+info mine: eta_R <= 200 for 263, <= 1000 for 479 of 980; max 1319640 at F_inf 0.001, C -100000000
+info reference: eta_R <= 200 for 263, <= 1000 for 479 of 980; max 1319640 at F_inf 0.001, C -100000000
+info mine: eta_R at C = 0 equals ceil(sqrt(1000 (1 + F^2))) for 27 of 28 F_inf; unequal at [1.5]
+info reference: eta_R at C = 0 equals ceil(sqrt(1000 (1 + F^2))) for 27 of 28 F_inf; unequal at [3.0]
+checks: 2 passed, 1 failed ['X3']
+
+==============================================================================
+== 7. the ten R-breaks on the full grid: conical_params_review_rbreaks.py
+== log: rbreaks_20261129T074954.log   exit: 0
+==============================================================================
+unbroken: 27 of 980 pairs differ from the reference
+break        pairs moved max |d eta| differ from ref
+R-half-i               0           0              27
+R-half-ii              5           1              32
+R-half-iii           637       28233             664
+R-half-iv              0           0              27
+R-half-v               0           0              27
+R-drop-i               0           0              27
+R-drop-ii             10           1              37
+R-drop-iii           637       54728             664
+R-drop-iv              0           0              27
+R-drop-v               0           0              27
+
