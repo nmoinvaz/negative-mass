@@ -343,10 +343,14 @@ def table():
 
 
 def dump_table():
+    """the closed form of every admissible MZV of weight 2 .. 7 in pi, zeta(3), zeta(5), zeta(7)"""
     VAL = table()
+    if VAL is None:
+        print("TABLE no closed forms (the reduction is incomplete)")
+        return
     for w in range(2, 8):
         for c in Z.admissible(w):
-            print(f"ZETA{c} = {sp.factor(sp.sympify(str(VAL[c])))}")
+            print(f"ZETA{c} = {sp.factor(poly_sympy(VAL[c]))}")
 
 
 # ============================================================ part SERIES
