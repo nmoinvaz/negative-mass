@@ -277,6 +277,9 @@ Of the 980 pairs, 263 have η_R ≤ 200 and 479 have η_R ≤ 1000. For the F_�
 3000, η_R ≤ 200 for 126 of 136 pairs: the ten above 200 are F_∞ ∈ {0.25, 0.5, 0.75, 1} at C = ±3000 and F_∞ = 0.25 at C
 = ±1000; the maximum is 458 (F_∞ = 0.25, C = 3000).
 
+Figure: `I180-rpi5/eta_R_vs_C.svg` in the raw repository (script `graph_eta_table.py`, numbers in `logs/graph_eta_table.txt`)
+draws η_R against |C| for F_∞ ∈ {0.001, 0.25, 1, 8, 128} and both signs of C, with η = 200 marked. C = 0 is not drawn.
+
 ## 7. Germs only: what this does not say about the throat
 
 Theorem D realizes (F_∞, C) as a **germ at infinity**: a solution on [η_R, ∞) in Theorem A's class. It says nothing about the
@@ -442,7 +445,7 @@ exception as a failed check, and the logs of the first batch are kept (`dev/ctl/
 | command | `systemd-run --user --unit=nm-i180-run01 … nice -n 10 python conical_params.py --logdir=<raw>/I180-rpi5/logs` from `notes/warp` |
 | result | exit 0; 17 checks passed, 0 failed; 18 controls fired on target only; stdout is `conical_params_output.txt` |
 | cost | 8 min 20 s wall (the checks take 20 s, the controls the rest), maximum resident 122 MB, one process, nice 10, one thread |
-| raw | [negative-mass-raw](https://github.com/nmoinvaz/negative-mass-raw) `I180-rpi5/`: README (route, check table, amendments A1–A12), `logs/` (stdout, stderr, `time -v`, 18 control logs and exit codes, `eta_table.csv`, `table_stats.txt`), `dev/` (exploration and development control logs), `table_stats.py` |
+| raw | [negative-mass-raw](https://github.com/nmoinvaz/negative-mass-raw) `I180-rpi5/`: README (route, check table, amendments A1–A12), `logs/` (stdout, stderr, `time -v`, 18 control logs and exit codes, `eta_table.csv`, `table_stats.txt`, `graph_eta_table.txt`), `dev/` (exploration and development control logs), `table_stats.py`, `graph_eta_table.py`, `data_graphs.py`, `eta_R_vs_C.svg` |
 | shared with #168 | `ca.cubic_params`, `Iv`, `exp_upper`, `ca.solve_series`, `ca.N_TH`, `ca.rk4`, `ca.G`, `ca.p`, `ca.q`, `ca.nu`; Theorem A, Lemma 2 and Theorem B are assumed |
 
 Follow-ups (proposed, not opened): §8 lists the text for the two notes; §9 the lemmas for #135.
