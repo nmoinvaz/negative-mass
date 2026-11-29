@@ -146,6 +146,12 @@ rate in x⁺ is 1/|s|, about 1, and the later trapped stretch starts when the mo
 log-delay threshold and a taller square moves it by about exp(−ΔX/|s|) in distance, below the bracket width. This is a
 prediction, not a result. The reads stop at x⁺ = 20 to 28 on a square of 30.
 
+*Update from #394* ([`settled_mass_prompt_x60.md`](settled_mass_prompt_x60.md); *numerical evidence*): on X = 60 at h = 0.01 the edge
+is the same to the 1e-10 bracket at both B (shift 0), and to 1e-16 it moves by 0 (B = 0.175) and +5.0e-15 (B = 0.2), against the log
+law's 4.3e-16 and 9.3e-15. The law's prediction of the second stretch's start fails (K10, max residual 4.6 and 2.0 against bars of
+0.071 and 0.053), and below 1e-15 the starts stay at 26 to 34. The ET and RC labels interleave within 1.3e-14 of the edge, the same on
+dn's two kernels (coordinator's review, `I394-mac-review`).
+
 ## What it changes
 
 - "No lasting apparent horizon at δ = 1e-8" (#287) stands for δ ≤ 1e-4. At δ = 1e-2 the collapse side is LTd, and below the
@@ -190,7 +196,9 @@ Paper V (`paper/5-ellis-threshold/main.tex`), after line 482 ("... and the chain
    were added after the declared records were read, and `edgescale` after the h = 0.01 edge records.
 4. The nearest RC reads start their second stretch at x⁺ = 17.8 to 19.7 on a square of 30. A trapped stretch that starts
    beyond the grid reads ET, so LTd, RC and the edge are statements about X = 30. An LT or LTd claim with end `dead` is
-   weaker than `reaches`.
+   weaker than `reaches`. *Update from #394*: on X = 60 the nearest RC reads start their second stretch at x⁺ = 22 to 34 and
+   end `dead`. LTd, RC and the edge hold on X = 60 at every stored point; two fine points within 5.3e-15 of the edge at
+   B = 0.2 change label from U or ET to RC.
 5. Two h only (no h = 0.02, no third h). The boundaries shift with h by 8.8e-5 to 2.6e-4 in A/p*ₕ, and the end of a dead-cell
    stretch by 0.5 to 0.7 in x⁺. No convergence claim.
 6. `rcut` = 0.05 was not varied. #381's reader cuts (r₋ < −1e-3, gap 0.5, minimum length 0.1) were not varied. The B = 0.2,

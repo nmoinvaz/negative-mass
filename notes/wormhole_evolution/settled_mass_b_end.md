@@ -67,6 +67,8 @@ coordinator's. Status words as in AGENTS.md: every number is **numerical evidenc
   to 9.5e-3 below it where they read prompt (B = 0.16 at h = 0.005, B ≥ 0.1625). By the declared rule it first exceeds its
   h-difference at B = 0.1625; per h it leaves p*ₕ between 0.16 and 0.1625 (h = 0.01) and between 0.155 and 0.16 (h = 0.005),
   the grid intervals of #286's stall end.
+  *Update from #394* (`settled_mass_prompt_x60.md`; *numerical evidence*): the ET edge of G at B = 0.175 and 0.2 is unchanged by
+  doubling the square (X = 60, h = 0.01) to 1e-10 in A, and no ET point shows a trapped stretch after x⁺ = 30.
 
 ## Proposed text (coordinator)
 
