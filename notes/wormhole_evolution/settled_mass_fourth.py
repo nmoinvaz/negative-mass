@@ -629,9 +629,10 @@ def load_members(part):
     P, B0 = es.load("record" if part == "record" else "dev")
     if part == "record":
         for grp, root, specs in (("Z", os.path.join(I342, "runs"), SPEC_Z), ("T", os.path.join(I320, "runs"), SPEC_T)):
+            names = [n for n, _ in specs]
             if mut("z_as_t"):
                 root, specs = (os.path.join(I320, "runs"), SPEC_T) if grp == "Z" else (os.path.join(I342, "runs"), SPEC_Z)
-            for nm, spec in specs:
+            for nm, (_, spec) in zip(names, specs):
                 e = rte.load_point(root, spec, H)
                 x = rte.read_point(e)
                 P.append(dict(name=nm, grp=grp, e=e, M=x["M"], mem=x["mem"], sp=x["sp"]))
