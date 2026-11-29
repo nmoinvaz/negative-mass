@@ -698,3 +698,25 @@ run of `ind274.py`, with one amendment (A1) after run 1.
   and a search by l alone matched boxes that share a region to the wrong star.
 - `onesided` not firing on s2_l2 stays as reported. The thinnest margin, 5.15e-5 rad, is 16 times the stored phase error there.
 - Paper II gains one sentence: the same code in double precision reproduces all 35 counts.
+
+## #197: dd against qd at the capped row (5, 6000)
+
+Script `taylor_qd197.py` (coordinator), run on dh610-fedora (x86-64), raw `I197-dh610` (9cb7d38f). Status: *numerical evidence*.
+
+#114's capped row (l, γ) = (5, 6000), all five variants, from the crate in quad-double (Taylor tol 1.5e-62) against double-double
+(tol 1.2e-30), order 30 in both:
+
+| variant | \|D_qd/D_dd − 1\| |
+|---|---|
+| base | 6.9e-26 |
+| tol | 1.0e-26 |
+| phi | 6.5e-25 |
+| r90 | 1.6e-25 |
+| r0 | 5.4e-26 |
+
+- For the tol variant (1e-12, the same steps in both lanes) the difference is the arithmetic alone.
+- dd's strings on x86-64 equal #187's stored ones.
+- The control, dd at tol 1e-12 against qd's base, is 1.4e-14. A 1e-18 scale of D_qd fails the 1e-20 bar, so the check can fail.
+- dd's roundoff and tol truncation at this γ are therefore at most 6.5e-25 relative, below #187's E2 (1.3e-24).
+- qd's own error is not bounded separately, and both lanes run the same method. This tests precision, not the method.
+- Coordinator's review: `analyze` rerun on the Mac from the raw jsonl is equal to dh610's log apart from the reference's path.
