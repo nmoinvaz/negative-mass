@@ -61,6 +61,7 @@ MUTATIONS = {
     "jets-a6": (['taylor', 'pair', 'obstruction', 'points'], "a_6 + 1"),
     "tgt-sign": (['obstruction', 'points'], "the typed eta^0 coefficient of #349's printed rho^3 O- with the opposite sign"),
     "deta-prec": (['taylor', 'pair', 'truncation'], "d/d eta keeps the known order of its argument in place of lowering it by 1"),
+    "tgt-prod": (['product'], "the typed eta^3 coefficient of #349's printed rho^3 O+ with the opposite sign, in the closed-form product"),
 }
 
 # the mutations that act inside conical_closure_ind.py (#347): passed to it through its argv
@@ -597,6 +598,8 @@ def product():
     f, g = FS, GS
     op = {a: TG["Op"]["c"][a] for a in range(3, 9)}
     om = {b: TG["Om"]["c"][b] for b in range(-1, 5)}
+    if MUT == "tgt-prod":
+        op[3] = -op[3]  # mutation: a typo in one typed target
     out = {}
     for mpow in range(2, 8):
         out[mpow] = sp.factor(sp.cancel(sum(op[a] * om[mpow - a] for a in range(3, mpow + 2))))
