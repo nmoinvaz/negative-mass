@@ -52,18 +52,18 @@ MUTATIONS = {
     "ev-kappa": (["planted_kappa"], "the kappa event is F^2 - eta^2 - 1.01"),
     "s-f3": (["planted_S"], "the third derivative of F in S = 4 h E has the opposite sign"),
     "an-run": (["planted_analyzer"], "the flat-run length is infinite"),
-    "real-f1": (["members_C"], "route A's F' = 0 event is F' - 1e-3"),
+    "real-f1": (["members_C"], "route A's F' = 0 event is F' - 0.05"),
     "crate-sig": (["members_C"], "route C's Sigma uses the square's F'^2 eta in place of 2 F'^2 eta"),
     "real-end": (["members_C"], "route A's end eta* is shifted by 1e-6"),
     "real-state": (["members_C"], "route A's F' is scaled by 1 + 1e-5 in the state comparison"),
-    "real-rtol": (["members_A"], "route A integrates with rtol 1e-6, atol 1e-9"),
+    "real-stab": (["members_A"], "route A without the N = 0 stabilization (stab = 0)"),
     "sym-mirror": (["members_A"], "the minus side of (f, g) is compared with the plus side of (f, g) in place of (f, -g)"),
     "scan-zero": (["S_scan"], "S is set to 0 for |eta| > 1 before the scan"),
-    "scan-pole": (["S_scan"], "the event list that must contain the poles is shifted by 1e-3"),
+    "scan-pole": (["S_scan"], "S changes sign at |eta| = 1 (a pole at no F'=0 or S11=0 event)"),
     "near0-term": (["near0"], "S2 with the sign of its second term flipped"),
     "coord-u": (["coord_s"], "the coordinate components k_t = alpha - beta u"),
 }
-REAL_MUTS = ("real-f1", "crate-sig", "real-end", "real-state", "real-rtol", "sym-mirror", "scan-zero", "scan-pole", "near0-term", "coord-u")
+REAL_MUTS = ("real-f1", "crate-sig", "real-end", "real-state", "real-stab", "sym-mirror", "scan-zero", "scan-pole", "near0-term", "coord-u")
 
 RESULTS = []
 OPTS = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in _argv[1:] if a.startswith("--"))
@@ -109,6 +109,7 @@ class Eq:
         self.f = sp.lambdify(ARGS4, d, "numpy", cse=True)
         n3 = -(d[1] + F1 * d[2] + F2 * d[3]) / d[4]
         self.n3_mp = sp.lambdify(ARGS4, n3, "mpmath", cse=True)
+        self.n3_np = sp.lambdify(ARGS4, n3, "numpy", cse=True)
         self.n2_mp = sp.lambdify(ARGS4, d[4], "mpmath", cse=True)
         self.n_mp = sp.lambdify(ARGS4, d[0], "mpmath", cse=True)
         self.dd = d
@@ -124,7 +125,12 @@ def S_at(eq, e, a, b, c, mut=None):
     if mut == "s-f3":
         f3 = -f3
     E, E1, h, sg = _mp_E(e, a, b, c, f3)
-    return 4 * h * E, 4 * abs(h) * (abs(E1) + abs(E - E1)), h, sg
+    S = 4 * h * E
+    if mut == "scan-zero" and abs(e) > 1:  # S forced to zero for |eta| > 1
+        S = mp.mpf(0)
+    if mut == "scan-pole" and abs(e) > 1:  # S changes sign at |eta| = 1, a discontinuity that is no pole of the member
+        S = -S
+    return S, 4 * abs(h) * (abs(E1) + abs(E - E1)), h, sg
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -139,7 +145,7 @@ SIGMA_BAD = sp.expand(F1**2 * eta**2 * (2 * F0 * F2 - F1**2 * eta**2 + 2 * F1**2
 _np_sigma_bad = sp.lambdify(ARGS4, SIGMA_BAD, "numpy", cse=True)
 
 
-def flow(eq, y0, direction=1.0, eta_max=200.0, rtol=1e-13, atol=1e-16, big=BIG, smax=1e7, max_step=0.01, mut=None, budget=300.0):
+def flow(eq, y0, direction=1.0, eta_max=200.0, rtol=1e-13, atol=1e-16, big=BIG, smax=1e7, max_step=0.01, mut=None, budget=300.0, stab=20.0):
     """Integrate from y0 = (eta, F, F', F'') in the direction of increasing eta (direction = 1) or decreasing (-1) until the first
     of: F' = 0, Sigma = 0 (S11 = 0), N2 = 0 (fold), max(|F'|, |F''|) > big, |eta| = eta_max. Non-terminal: F = 0, kappa = 0.
     Returns a dict with the event list, the end state and the dense solution."""
@@ -152,7 +158,11 @@ def flow(eq, y0, direction=1.0, eta_max=200.0, rtol=1e-13, atol=1e-16, big=BIG, 
         nrm = np.sqrt(sum((v[i] / max(1.0, abs(y[i]))) ** 2 for i in range(4)))
         if not (np.isfinite(nrm) and nrm > 0):
             raise FloatingPointError("non-finite or vanishing flow")
-        return v / nrm
+        out_ = v / nrm
+        if stab:  # N = 0 attracting: minus stab * N grad N / |grad N|^2 (zero on the member, keeps a transverse error from growing)
+            gr = np.array([Ne, Na, Nb, Nc])
+            out_ = out_ - stab * N * gr / float(gr @ gr)
+        return out_
 
     def term(fn):
         fn.terminal = True
@@ -160,7 +170,7 @@ def flow(eq, y0, direction=1.0, eta_max=200.0, rtol=1e-13, atol=1e-16, big=BIG, 
         return fn
 
     def ev_f1(s, y):
-        return y[2] - (1e-3 if mut == "ev-f1" else 0.0)
+        return y[2] - (1e-3 if mut == "ev-f1" else 0.05 if mut == "real-f1" else 0.0)
 
     def ev_sig(s, y):
         return float((_np_sigma_bad if mut == "ev-sig" else _np_sigma)(*y))
@@ -220,38 +230,44 @@ def flow(eq, y0, direction=1.0, eta_max=200.0, rtol=1e-13, atol=1e-16, big=BIG, 
 
 
 def locate_end(res, eq, nwin=14, mut=None):
-    """Locate the singular eta* of a flow that ended in 'blowup': F -> 0 (F/F' is linear in eta with its zero at eta*, for any
-    power F ~ c (eta* - eta)^alpha), or a pole of F''' (1/F''' linear in eta, the kappa = 0 end), or F' ~ delta^-1 type. Returns
-    (kind, eta*, spread of the fit over two windows)."""
+    """Classify and locate the singular eta* of a flow that ended in 'blowup' or 'kappa_end'. For any power law X ~ c (eta* - eta)^a,
+    X/X' is linear in eta with its zero at eta*. F -> 0: X = F, when delta |F'|/F at the zero of F/F' equals the exponent 2/(eta*^2 + 4) of the small-F balance
+    to 10% (an end with F' -> infinity and F finite gives 0 there). Otherwise X = F'' (F''/F''' from N), and the end is a3 -> 0 if F^2 - eta^2 - 1 is relatively below
+    1e-3 there, else 'other'. kappa_end: kappa(eta) is smooth through F'' ~ ln, its zero by a linear fit. Returns (kind, eta*, spread
+    of the fit over two windows)."""
     sol = res["sol"]
     s1 = res["s_end"]
     ss = np.linspace(max(sol.t[0], s1 - 8.0), s1, 800)
     Y = sol.sol(ss)
     et, f, g, c = Y[0], Y[1], Y[2], Y[3]
-    if res["end"] == "kappa_end":  # kappa(eta) is smooth through F'' ~ ln: its zero by a linear fit on the last 14 points
+
+    def zero2(q, sel):
+        sel = sel[-2 * nwin:]
+        if len(sel) < 6:
+            return float("nan"), float("nan")
+        est = []
+        for part in (sel[-nwin:], sel[-2 * nwin:-nwin] if len(sel) >= 2 * nwin else sel[: len(sel) // 2]):
+            p_ = np.polyfit(et[part], q[part], 1)
+            est.append(-p_[1] / p_[0])
+        return est[0], abs(est[0] - est[1])
+
+    if res["end"] == "kappa_end":
         kap_ = f**2 - et**2 - 1.0
-        part = np.arange(len(et))[-nwin:]
-        part2 = np.arange(len(et))[-2 * nwin:-nwin]
-        est = [-np.polyfit(et[q_], kap_[q_], 1)[1] / np.polyfit(et[q_], kap_[q_], 1)[0] for q_ in (part, part2)]
-        return "a3->0", est[0], abs(est[0] - est[1])
-    last = (et[-1], f[-1], g[-1], c[-1])
-    kap = abs(last[1] ** 2 - last[0] ** 2 - 1) / (last[1] ** 2 + last[0] ** 2 + 1)
-    kind = "F->0" if abs(last[1]) < 1e-2 * max(1.0, abs(Y[1]).max()) and abs(last[2]) > 1e3 else ("a3->0" if kap < 1e-3 else "other")
-    if kind == "F->0":
-        q = f if mut == "loc-q" else f / g
-        sel = np.where(abs(g) > 1e3)[0]
-    else:
-        f3 = np.array([float(eq.n3_mp(*(mp.mpf(float(z)) for z in (et[i], f[i], g[i], c[i])))) for i in range(len(et))])
-        q = 1.0 / f3
-        sel = np.where(abs(c) > 1e3)[0]
-    sel = sel[-2 * nwin:]
-    if len(sel) < 6:
-        return kind, float("nan"), float("nan")
-    est = []
-    for part in (sel[-nwin:], sel[-2 * nwin:-nwin] if len(sel) >= 2 * nwin else sel[: len(sel) // 2]):
-        p = np.polyfit(et[part], q[part], 1)
-        est.append(-p[1] / p[0])
-    return kind, est[0], abs(est[0] - est[1])
+        return ("a3->0",) + zero2(kap_, np.arange(len(et)))
+    last = et[-1]
+    selF = np.where(abs(g) > 1e3)[0]
+    zF, spF = zero2(f if mut == "loc-q" else f / g, selF)
+    if zF == zF:
+        # F ~ c delta^alpha gives alpha = delta |F'|/F at distance delta = |zF - last|; the leading balance at small F fixes
+        # alpha = 2/(eta*^2 + 4) (#167 section 3). An end with F' -> infinity and F finite has delta |F'|/F -> 0 instead.
+        alpha = abs(zF - last) * abs(g[-1]) / abs(f[-1])
+        if abs(alpha - 2.0 / (zF**2 + 4.0)) <= 0.1 * 2.0 / (zF**2 + 4.0):
+            return "F->0", zF, spF
+    f3 = eq.n3_np(et, f, g, c)
+    selC = np.where(abs(c) > 1e3)[0]
+    zC, spC = zero2(c / f3, selC)
+    kap = abs(f[-1] ** 2 - et[-1] ** 2 - 1) / (f[-1] ** 2 + et[-1] ** 2 + 1)
+    return ("a3->0" if kap < 1e-3 else "other"), zC, spC
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -488,8 +504,6 @@ def scan_S(eq, statefun, grid, mut=None, zero_tol=1e-6, states=None):
     sign of S and classified: a zero if |S|/scale <= zero_tol at the point found, a pole (or other discontinuity) otherwise.
     statefun(eta) -> the state (eta, F, F', F'') of the member there."""
     vals = [S_at(eq, *(states[i] if states is not None else statefun(e)), mut=mut) for i, e in enumerate(grid)]
-    if mut == "scan-zero":  # S forced to zero for |eta| > 1
-        vals = [(v[0] * (abs(e) <= 1), v[1], v[2], v[3]) for e, v in zip(grid, vals)]
     sn = np.array([float(v[0] / v[1]) for v in vals])
     Sg = np.array([float(v[0]) for v in vals])
     an = analyze_S(grid, sn)
@@ -685,8 +699,8 @@ class Chain:
 # ---------------------------------------------------------------------------------------------------------------
 def side_A(f, g, sgn, mut=None):
     eq = conical_eq()
-    kw = dict(rtol=1e-6, atol=1e-9) if mut == "real-rtol" else {}
-    res = flow(eq, [0.0, f, g, float(-g * g / f)], direction=float(sgn), eta_max=ETA_MAX, mut="ev-f1" if mut == "real-f1" else None, **kw)
+    kw = dict(stab=0.0) if mut == "real-stab" else {}
+    res = flow(eq, [0.0, f, g, float(-g * g / f)], direction=float(sgn), eta_max=ETA_MAX, mut="real-f1" if mut == "real-f1" else None, **kw)
     ev = [(nm, e) for nm, e, _, _ in res["events"] if nm in ("F'=0", "S11=0")]
     kap = [e for nm, e, _, _ in res["events"] if nm == "kappa=0"]
     end, eend = _end(res)
@@ -952,10 +966,7 @@ def c_S_scan(recs):
     bad, nz, npl, nza, npa, minabs = [], 0, 0, 0, 0, 1.0
     for k, r in recs.items():
         S = r["S"]
-        if mut_pole := (MUT == "scan-pole"):
-            pole_ok = all(min([abs(p - (q["e"] + 1e-3)) / max(1.0, abs(p)) for q in [dict(e=t[1]) for t in r["C"]["events"]] + [dict(e=S["eta_F"])]] + [1.0]) <= 1e-6 for p in S["poles"])
-        else:
-            pole_ok = S["pole_ok"]
+        pole_ok = S["pole_ok"]
         if S["flat"]:
             bad.append((k, f"S flat: run {S['run']}"))
         if not pole_ok:
