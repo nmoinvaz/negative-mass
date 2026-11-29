@@ -149,3 +149,48 @@ table:
 
 A rerun of the baseline as quoted reproduces `conical_closure_ind_k13_output.txt` apart from timings. The script has to
 run from a git checkout (`deps` calls `git diff`).
+
+## Rank of the perturbation matrices at 21 points and over Q(F, C) (#483)
+
+`conical_closure_ind_k13_rank.py` imports this module unchanged and repeats `resid13`'s rank statement. Row j of M_n
+holds the coefficients of T^0..T^5 in the ν^(n+6) coefficient of det R₃ after a_{n,j} + 1 (rows j = 0..n/2 − 1). It ran
+at #433's point and 20 random rational (F, C) (seed 483, F ≠ 0), and over Q(F, C), by three routes. Route A is
+`perturbed_det` on the symbolic series, route B the same function with the point put in before the arithmetic, route C
+a derivation of the ν^(n+6) response from an explicit function of (x, ρ) that shares only #347's Ricci block and
+a_{2,0} = −2F with A and B.
+
+| statement | result (`conical_closure_ind_k13_rank_output.txt`) |
+|---|---|
+| rank of M_10 and M_12 at 21 points | 5 of 5 and 6 of 6 at every point (route B, exact) |
+| route A at the point = route B | equal entry by entry, n = 2..12, 126 matrices |
+| the entries | contain F and T only; no C; lower triangular in the T basis (T-degree ≤ j); first order ν^(n+6) except a_{4,0} |
+| det M_n over Q(F, C), n = 6, 8, 10, 12 | −7077888 F⁹, 68719476736 F¹², −815372697600000 F¹⁵, 13132496513412366336 F¹⁸ |
+| closed form (route C, symbolic n) | λ₀(n, F) = −16 F³ n (n − 4); det M_n = λ₀^(n/2); rows equal route A for n = 4..12 |
+| n = 4 | λ₀(4, F) = 0: M_4 has rank 1 of 2, a_{4,0} = C is the free constant of #159 |
+| `rank-dup` of this module | `--only=resid13 --mutate=rank-dup` still fails `resid13` alone |
+| controls | 15 of 15 fire on exactly their declared checks, each check has a sole-target mutation |
+
+Status: *checked symbolically* (exact arithmetic over Q(F, C), two routes plus an independent derivation).
+
+- The determinant is a nonzero constant times a power of F, so it is not identically zero as a polynomial in F, C, and
+  it vanishes only at F = 0, the flat case, which the points exclude. It does not depend on C.
+- Because M_n is lower triangular in the T basis, the full-rank statement does not depend on the T-degree of the ansatz.
+- The n = 12 and n = 10 statements come from route A over Q(F, C) and route B at the points. The closed form for other
+  n comes from route C and was compared with route A for n = 4..12 only.
+- For n = 4..12 route A's response to the step of 1 equals the linearization (route C), so the step is in the linear
+  range there. At n = 2 it is not: a_{2,0} is the background, det R₃ at ν⁸ is D(a) = −8 a³ (2F + a), and `perturbed_det`'s step of 1 gives
+  D(−2F + 1) − D(−2F) = 8 (2F − 1)³ in place of the derivative λ₀(2, F) = 64 F³. The rank of M_2 is 0 at F = 1/2 for
+  that reason (one of the 21 points has F = 1/2). Nothing in the K = 13 statements above depends on n = 2.
+
+Proposed text, not applied. In "What the checks do not show" and where `resid13` is described as a one-point check
+(lines 101 to 103 and 117), "at the sampled point the rank test says each a_{n,*} is fixed by it given the lower
+orders. That is a check at one point (F, C) = (3/2, −5/7) and within the T-degrees of the typed ansatz" would become
+"the rank test says each a_{n,*}, n = 6, 8, 10, 12, is fixed by it given the lower orders: det M_n = (−16 n (n − 4))^(n/2)
+F^(3n/2), independent of C and of the T-degree of the ansatz (*checked symbolically*, #483; n = 4 is the free
+constant C). `resid13` itself still tests one point", and "beyond what `resid13` shows at one point" would drop
+"at one point".
+
+Run from `notes/warp`, from a git checkout (the baseline takes about 4 minutes; with the 15 controls about 55):
+
+    ~/Source/negative-mass-venv314/bin/python conical_closure_ind_k13_rank.py --no-controls
+    ~/Source/negative-mass-venv314/bin/python conical_closure_ind_k13_rank.py --logdir=DIR
