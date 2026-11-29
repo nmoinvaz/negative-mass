@@ -22,13 +22,17 @@ not counted, as in #159.
 | first singular η of each grid point | F → 0, F′ → ∞ at 166 points, η* from 4.6e-5 to 109.4, F ~ (η − η*)^α with α = 2/(η*² + 4) (measured to 1.2e-3 relative); F″ ~ ln\|η − η*\| at the curve F² = η² + 1 at 3 points; an F″ pole at η* ≈ 1e-6 to 4e-6 at 3 points | **numerical evidence**; the exponent's formula by hand from the printed N |
 | inward flows that reach η = 10⁻⁶ | 15 points (F_∞ = 0.25, 0.5, 0.75 and their mirror, large \|C\|): F′ ≈ p₀/η with p₀ = ηF′ of 9e-5 to 6e-2, falling as \|C\| grows; p₀ → 0 only as C → ∞, where F tends to the constant F_∞ | **numerical evidence** |
 | solutions through η = 0 | with F′(0) ≠ 0 and F(0) ∉ {0, ±1}: an analytic two-parameter family, F″(0) = −F′(0)²/F(0). F′(0) = 0 and F(0) ∉ {0, ±1}: only F ≡ const. F(0) = 0: none but F ≡ 0. F(0) = ±1: a one-parameter family with F′(0) ≠ 0, and one even solution, F″(0) = ±4/5 | **checked symbolically**; the exclusions rest on **hypothesis H₀** (a leading term c η^p), so they are **conditional** |
-| the even solution through F(0) = 1 | F = 1 + 2/5 η² − 22/125 η⁴ + 998/10625 η⁶ − …; walked from η = 1/20 to 200 with no singularity, and there F ~ ln ln η grows without a limit | exact series **checked symbolically**; the growth **numerical evidence** |
+| radius of the F(0) = 1 family and the even solution | the series through η⁶⁰ (η¹²⁰) have estimated radius R = 0.371, 0.932, 1.002, 0.687, 0.524, 0.252, 0.125 (η) at F′(0) = 1/10, 1/4, 1/2, 3/4, 1, 2, 4 and 0.926 for the even solution, from a Domb–Sykes fit (g = 2, 4) or a Padé pole (the others); nearest singularity on the negative axis for g = 1, 2, 4, a complex pair for the rest | **numerical evidence** (#375, [`conical_series_radius.md`](conical_series_radius.md)) |
+| the even solution through F(0) = 1 | F = 1 + 2/5 η² − 22/125 η⁴ + 998/10625 η⁶ − …; walked from η = 1/20 to 200 with no singularity, and there F ~ ln ln η grows without a limit; its series has estimated radius 0.926, set by complex singularities at η = ±0.926 e^{±0.59 i}, so the real-axis walk is consistent with it (**numerical evidence**, #375) | exact series **checked symbolically**; the growth **numerical evidence** |
 | forward map from η = 0 | 100 solutions (F(0), F′(0)) walked to ±200: singular, or log-log growth; none FAMILY on either side | **numerical evidence** |
 | the regime F ~ ln ln η | an exact solution of the ν⁰ part A₀ = p²(p² − q)(p² + q) = 0, q = −p² (p = 1/(ln η + t₀)); unbounded, so outside #159's family and outside its assumption H (F − F_∞ → 0) | exact solution by hand; the approach of regular solutions to it **numerical evidence** |
 
 Not covered (§5): the parts of (F_∞, C) space off the grid, solutions that are only C² or C¹ near the singular curves, and any
 approach to η = 0 that is not a leading power (since #185: flat, oscillating or non-monomial approaches, H_EL). Closure on a global
 solution is moot: there is none to close. Closure on η > η₀ fails for every solution with a limit (#172).
+The pairs of the scan are all realized as germs at infinity (#180: every (F_∞ ≠ 0, C) is, for η₀ ≥ η_R(F_∞, C), and the germ
+is unique; *certified*, independent review pending, #416). The answer No is about the continuation of those germs to η = 0. For
+the pairs whose η_R exceeds 200 the scan's start at η = 200 is outside what #180 certifies (#417).
 
 ## 1. The equation and how it is integrated
 

@@ -15,6 +15,11 @@ Raw output, with the criteria written before the runs of record and the post hoc
 | α, finest h | 2.250 | 2.272 | 2.415 | 2.617 | 2.724 | 2.220 | 1.365 | 0.757 |
 | window part | 0.000 | 0.000 | 0.000 | 0.001 | 0.004 | 0.001 | 0.005 | 0.002 |
 | resolution part (h = 0.00125 minus 0.0025) | −0.598 | −0.242 | −0.100 | −0.044 | −0.016 | −0.003 | none | none |
+
+*Update from #352* ([`drift_b6_static.md`](drift_b6_static.md)): the resolution part of ṙ(8) at B ≤ 0.03 is the static wormhole's own.
+At B = 0, tuned to p*ₕ(0, h) = 89.3, 88.9, 88.8 h², ṙ(8) = −5.83e-4, −1.33e-4, −3.25e-5 at h = 0.005, 0.0025, 0.00125 (order 2.16; extrapolated
+to h = 0: −3e-6), and ṙ(8) of B = 0.01, 0.014, 0.03 minus it is h-independent to 0.5 %, 0.4 %, 0.08 %. With it subtracted the exponent is
+2.11 (0.01 to 0.014) and 2.30 (0.014 to 0.03) at each of the three h (Richardson without it: 2.105, 2.299).
 | Richardson (second order) | 2.105 | 2.202 | 2.384 | 2.602 | 2.719 | 2.219 | | |
 
 The window part is the spread over τ ± 0.25, 0.5, 1 where the pair is linear; "none": one h only at one of the B. The Richardson exponent between B = 0.01 and 0.014, 2.105, lies in the declared linear band [1.8, 2.3] (LIN4 met);
@@ -87,7 +92,7 @@ h² part of ṙ.
 | check | verdict | numbers |
 |---|---|---|
 | BIS (11: the 8 of record and the 3 post hoc at h = 0.005) | all pass | hi − lo 5.3e-13 to 9.8e-13, not stopped |
-| JOB6 (16 pairs at δ = 1e-10) | 14 pass, **2 fail** | B = 0.15 and B = 0.2: fates (−1, 0), the + side's event lies beyond t = 34 |
+| JOB6 (16 pairs at δ = 1e-10) | 14 pass, **2 fail** (met in #326) | B = 0.15 and B = 0.2: fates (−1, 0), the + side's event lies beyond t = 34. #326: fates (−1, +1), T = 27.12, 38.80 and 33.67, 50.03 on X = 70 |
 | WIN8 (16) | all pass | t_L = 9.89 to 13.27 (B = 0.15: 17.85, B = 0.2: beyond the series); ṙ(8) is inside the window at every B |
 | JOB6d, DLT (10 pairs at δ = 1e-11) | all pass | fates (−1, 1); ṙ(8) of the two δ agrees to 4.4e-4 (B = 0.01, h = 0.00125) or better |
 | LIN1, LIN2 | pass | W² 4.0e-8; v/P(n = 3) 5.3e-5 from #272's; |d ln v/dt| = 9.7e-5 at n = 4 |
@@ -140,7 +145,8 @@ and at l. 585: "and in $D=5$ the lifetime is not one logarithm (\#255, \#267)" �
 
 1. **LIN3 is not met** by its declared bar: ρ(B = 0.01) = 0.078 against 0.05 (h = 0.0025, δ = 1e-11). It falls strictly with B (the other half of the criterion). Post hoc at h = 0.00125 it is 0.058 (Richardson 0.054); the bar is not moved.
 2. **JOB6 fails at B = 0.15** (and, as in #228, at B = 0.2): fates (−1, 0), the + side's event of #40 lies beyond the triangle t ≤ 34 at δ = 1e-10. Only B = 0.2 was declared to fail. The speed is read at t ≤ 12 and the pair is linear to t_L = 17.85, so ṙ is not affected;
-   B = 0.15's bisection used its own cap (to hi − lo = 9.8e-13). Not repaired.
+   B = 0.15's bisection used its own cap (to hi − lo = 9.8e-13). Repaired by #326: the pairs reach t = 70, and ṙ(8, 10, 12) of both B equal
+   their values here to 2.8e-8 or better.
 3. README part 2a's cost estimate for the pilot (10 to 20 min) was wrong (3848 s); the extra B = 0.15 at h = 0.00125 was therefore dropped (3.3 × 3848 s exceeds the 2 h stop); the resolution part was defined with the opposite sign in part 2a and changed to #228's before any pair;
    the times written into parts 2a, 2b and 2d were first estimates and are corrected in place (README says so).
 4. **#272's wording** "no bounded secular solution exists, so the drift is not a Jordan block" is a statement at D = 4 and 5 (its Z2, Z3 at n = 2, 3). The same code at n = 4 gives a constant speed. In the canonical variable Y₁ ∼ l^{−1} at n = 4 and ∫u² converges (by hand, not checked here), the
@@ -170,9 +176,9 @@ and at l. 585: "and in $D=5$ the lifetime is not one logarithm (\#255, \#267)" �
 
 1. **The pulses' stress as a source of #272's linear problem at D = 6.** What: put the stress of the ghost pulse (first order in A) and of the normal pulse (second order in B) into Y_tt = DY + S and evolve with `ellis_spectrum.evolve`'s code at n = 4. Why: the speed is 1.235 P and P is not
    known; the amplitude law (B²) is met at B = 0.01 to 0.014 and the flat speed is not. Acceptance (can fail): ṙ(8) at B = 0.01 within 30 % of the Richardson 3.76e-4 and ṙ(10)/ṙ(8) − 1 within 0.03 of 0.054; a flipped source sign must fail. Depends on: #272 (its task 1), this note.
-2. **A planted null for the h² part of ṙ.** What: the pair around A = p*ₕ(0, h) on the static wormhole (B = 0), by a bisection from a hand bracket (0.3, 3) × 89 h² (the declared bracket is degenerate at B = 0), at h = 0.005, 0.0025, 0.00125. Why: ṙ(8) at B = 0.01 is −2.1e-4, +2.4e-4, +3.4e-4 at
+2. **A planted null for the h² part of ṙ.** (Done in #352.) What: the pair around A = p*ₕ(0, h) on the static wormhole (B = 0), by a bisection from a hand bracket (0.3, 3) × 89 h² (the declared bracket is degenerate at B = 0), at h = 0.005, 0.0025, 0.00125. Why: ṙ(8) at B = 0.01 is −2.1e-4, +2.4e-4, +3.4e-4 at
    those h against 3.7e-4 extrapolated: an additive h² part of about −1.3e-4 at h = 0.0025. Acceptance (can fail): ṙ(8) at B = 0 equal to −5.8e-4, −1.3e-4, −2.9e-5 (the difference of the ṙ(8) of B = 0.01 from its extrapolation) within 30 %. Depends on: this note.
-3. **B = 0.15 and 0.2 with a longer triangle.** What: #228's task 3 (and #326, B = 0.2), extended to B = 0.15 (JOB6 fails there too): the pair run to t = 70. Why: JOB6 at B = 0.15 and 0.2. Acceptance: JOB6 met; ṙ(8, 10, 12) reproduced to 1e-6 (the triangle does not change t ≤ 12). Depends on: #326.
+3. **B = 0.15 and 0.2 with a longer triangle.** (Done in #326; B = 0.15 also got a second h, ṙ(8) 0.163159 at h = 0.00125 against 0.163174 at 0.0025, so the resolution part at 0.1 → 0.15 is −0.0001.) What: #228's task 3 (and #326, B = 0.2), extended to B = 0.15 (JOB6 fails there too): the pair run to t = 70. Why: JOB6 at B = 0.15 and 0.2. Acceptance: JOB6 met; ṙ(8, 10, 12) reproduced to 1e-6 (the triangle does not change t ≤ 12). Depends on: #326.
 
 ## Files
 

@@ -139,9 +139,10 @@ Outcome checks flip under some mutations (printed apart in `record/mut/*.log`); 
 ## What this says, and does not
 
 - *Shown (numerical evidence):* at D = 4, δ = 1e-8, h = 0.005, refitting P4 over the fifteen at ε = 1e-3, 2e-3, 5e-3, 1e-2, X2 and X3 miss by 8.5e-5 to 2.3e-4 under the reference reading, WJ and each with B0's second-order part subtracted at every ε, except X3 at 1e-2 (−1.0e-5, −5.3e-6) where the fifteen's in-sample error is 3.7e-4; N1–N3 and Y1–Y3 stay within 6e-5 to 5e-3 and, with the subtraction, to 1e-2.
+- *Tested in #344* ([`settled_mass_eps_below.md`](settled_mass_eps_below.md)): refitting the fifteen (and the fourteen without e12) at ε = 3e-4 and 1e-4 predicts N1–N3 within the bar (≤ 1.7e-5) and misses Y1–Y3 (up to 2.7e-4 and 2.0e-3) and X3 (+4.1e-4 at both); the largest X miss rises from 2.13e-4 at 1e-3 to 4.07e-4. The relation holds, for N and Y, for ε from about 1e-3 to 7.5e-3.
 - *Shown:* the fifteen's in-sample error is within the bar only at ε = 1e-3 (5.5e-5) among the four, and the subtraction does not change it (3.9e-4 at 1e-2).
 - *Shown:* the definition of departure, over this grid and these two readings, does not remove #305's miss. It was the reading #314 left open as able to matter at the miss's size.
-- *Not shown:* where the miss belongs. The form outside its data (leverage up to 3.06) remains, and so does a reading not varied: h (only 0.005 here), the static member's second-order part per member (B0's value is used for all, measured to 4 % at γ₁ = 0.048 only), the locus's own throat radius, τ, ε below 1e-3 (not read), other routes, D = 5, 6.
+- *Not shown:* where the miss belongs. The form outside its data (leverage up to 3.06) remains, and so does a reading not varied: h (only 0.005 here), the static member's second-order part per member (B0's value is used for all, measured to 4 % at γ₁ = 0.048 only), the locus's own throat radius, τ, ε below 1e-3 (#344, below), other routes, D = 5, 6.
 
 ## Stale or conflicting text found (for the coordinator; none was edited)
 
@@ -193,7 +194,7 @@ Outcome checks flip under some mutations (printed apart in `record/mut/*.log`); 
 ## Recommended tasks
 
 1. *Does P4 describe the 24 members at all?* What: from the same stored readings at ε = 1e-3 (REF and WJ), refit P4 over all 24 and report the in-sample errors at X1–X3 and at the fifteen; refit over the fifteen, N and Y (21) and predict X; leave out one route (B, δ, W, C, N, X, Y) at a time and predict it. Why: the scan excludes ε as the cause; what remains is the form outside its data, and a refit that includes X shows whether three parameters can describe X to the bar at any coefficients. Acceptance (can fail): in-sample maximum over the 24 at most 6e-5 and X predicted from the 21 within 6e-5, or the residuals reported; the planted data of #314's PPRED through the same code first. Depends on: this note. Stored runs only.
-2. *The scan below ε = 1e-3.* What: the same scan at ε = 3e-4 and 1e-4 for the 24 and B0 (the rows start at t = 3, and the departures are at t ≥ 9.6). Why: X's miss is flat from 1e-3 to 5e-3 under the subtraction; whether it converges as ε → 0, where the second-order part vanishes, is the one direction of ε not read. Acceptance: X1–X3 residuals reported at both ε; N and Y within 6e-5; the control at 1e-3 reproduces this note's rows. Depends on: this note. Stored runs only.
+2. *The scan below ε = 1e-3.* (Done in #344.) What: the same scan at ε = 3e-4 and 1e-4 for the 24 and B0 (the rows start at t = 3, and the departures are at t ≥ 9.6). Why: X's miss is flat from 1e-3 to 5e-3 under the subtraction; whether it converges as ε → 0, where the second-order part vanishes, is the one direction of ε not read. Acceptance: X1–X3 residuals reported at both ε; N and Y within 6e-5; the control at 1e-3 reproduces this note's rows. Depends on: this note. Stored runs only.
 3. *The member dependence of the second-order part* (#296's recommended task 3, four pairs, new runs): V3 changes the exits of N and Y; its assumption (B0's −1.41 ε² for every member) is measured to 4 % at γ₁ = 0.048 only.
 
 ## Files

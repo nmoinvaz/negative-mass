@@ -35,6 +35,11 @@ LD = os.path.join(HERE, "..", "..", "notes", "wormhole_largeD")
 MUTATIONS = {
     "k_D4": ("expansion", "1/H linear in tau: k = 2.0000, tau_s = 17.8902", "1/H linear in tau: k = 2.0001, tau_s = 17.8902"),
     "settled_G": ("settled_g", "delta = 1e-8: 0.235548", "delta = 1e-8: 0.235648"),
+    "b6_nul": ("b6static", "(-1.3335e-04 against", "(-1.4335e-04 against"),
+    "edge_0175": ("edge395", "0.175  -5.100039e-03", "0.175  -6.100039e-03"),
+    "eb_Y3": ("epsbelow", "+6.29e-05  +2.03e-04  +2.73e-04", "+6.29e-05  +2.03e-04  +3.73e-04"),
+    "d56_M11": ("delta56", "11  2   15.833  1.269752", "11  2   15.833  1.369752"),
+    "r2_v55": ("restart2", "dr_th/dtau = +1.5542e-03", "dr_th/dtau = +1.6542e-03"),
     "chain_M38": ("rchain", "1.530e-03  0.243018", "1.530e-03  0.244018"),
     "member_M12": ("member", "      12  0.237622   0.047732", "      12  0.237722   0.047732"),
     "spectrum_zero": ("spectrum", "zero at W = -2.61874 +0.15269i", "zero at W = -1.61874 +0.15269i"),
@@ -87,8 +92,13 @@ SRC = {
     "massb": read(EV, "settled_mass_b_output.txt"),
     "member": read(EV, "settled_mass_member_output.txt"),
     "restart": read(EV, "settled_mass_restart_output.txt"),
+    "restart2": read(EV, "settled_mass_restart2_output.txt"),
     "rchain": read(EV, "settled_mass_restart_chain_output.txt"),
     "rchain_t": read(EV, "settled_mass_restart_chain_tables_output.txt"),
+    "delta56": read(EV, "settled_mass_delta_d56_output.txt"),
+    "epsbelow": read(EV, "settled_mass_eps_below_output.txt"),
+    "edge395": read(EV, "settled_mass_prompt_edge_output.txt"),
+    "b6static": read(EV, "drift_b6_static_output.txt"),
     "spectrum": read(EV, "ellis_spectrum_output.txt"),
     "route": read(EV, "settled_mass_route_output.txt"),
     "d56": read(EV, "settled_mass_d56_output.txt"),
@@ -666,17 +676,61 @@ check(all(f"{x:.1f}" == "2.0" for x in td), f"t_dep gains 2.0 per decade at h = 
 printed("moves the departure by $2.0$ in $t$", "t_dep per decade")
 
 # #284, #387: the restart past the roundoff floor and the chain from its corner (h = 0.005, grid arm)
-rso = SRC["restart"].split("EXT[0.005,grid]", 1)[1]
-r40 = re.search(r"grid: gamma_1 at t = 24: .*?r_th at 40 = ([0-9.]+);", rso)
-v36 = re.search(r"grid: dr_th/dtau at t = 18: .*?36: \+([0-9.e-]+)", rso)
-check(r40 is not None and v36 is not None, "#284's r_th(40) and speed at t = 36 (h = 0.005, grid)")
-printed(f"rising at $t=40$ (${float(r40[1]):.3f}a$, speed\n${sci(float(v36[1]), 2)}$ at $t=36$; \\#284)", "#284's r_th(40) and speed(36)")
+r2 = {int(m_[0]): (float(m_[1]), float(m_[2])) for m_ in re.findall(r"h = 0\.005, grid arm: t = (\d+): r_th = ([0-9.]+), dr_th/dtau = \+([0-9.e-]+)", SRC["restart2"])}
+check({45, 55} <= set(r2), f"#388's r_th and speed at t = 45 and 55 (h = 0.005, grid) among {sorted(r2)}")
+printed(f"${sci(r2[45][1], 3)}$ at $t=45$ and ${sci(r2[55][1], 3)}$ at $t=55$ (${r2[55][0]:.3f}a$ there; \\#284, \\#388)", "#388's speed at t = 45, 55 and r_th(55)")
+check(abs(r2[55][1] / r2[45][1] - 1) < 0.01, "#388: the speed changes by less than 1 % from t = 45 to 55 (nearly constant)")
 m38 = re.search(r"^\s+0\.005\s+grid\s+38\s+\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+([0-9.]+)\s", SRC["rchain"], re.M)
 dec387 = re.search(r"h = 0\.005: slope .*?i\.e\. ([0-9.e-]+) per decade of delta", SRC["rchain_t"])
 mr = [float(x) for x in re.findall(r"^\s+0\.005\s+grid\s+\d+\s+([0-9.]+)\s+[0-9.]+\s+[0-9.e-]+\s", SRC["rchain"].split("== Post hoc (gates nothing): M / r_th", 1)[1], re.M)]
 check(m38 is not None and dec387 is not None and len(mr) == 9, f"#387's M(38), dM per decade and nine M / r_th rows ({len(mr)})")
 printed(f"settles at\n${float(m38[1]):.4f}a$, still rising by ${sci(float(dec387[1]), 1)}$ per decade of $\\delta$", "#387's M at t_dep = 38 and its rise per decade")
 printed(f"stays between ${min(mr):.4f}$ and\n${max(mr):.4f}$ (\\#387)", "#387's M / r_th range, t_dep = 22 .. 38")
+
+# #352: the static wormhole's own drift at D = 6 (drift_b6_static_output.txt)
+nul = [float(x) for x in re.findall(r"NUL\[h=[0-9.]+\]: .*?\((-?[0-9.]+e-0[0-9]) against", SRC["b6static"])]
+ordm = re.search(r"\[pass\] ORD: .*?order ([0-9.]+);", SRC["b6static"])
+ex1 = re.search(r"exponent B 0.01 to 0.014: .*?after the subtraction \[([0-9.]+), ([0-9.]+), ([0-9.]+)\]", SRC["b6static"])
+ex2 = re.search(r"exponent B 0.014 to 0.03: .*?after the subtraction \[([0-9.]+), ([0-9.]+), ([0-9.]+)\]", SRC["b6static"])
+check(len(nul) == 3 and ordm is not None and ex1 is not None and ex2 is not None, "#352's NUL values, order and subtracted exponents")
+printed(f"$\\dot r={sci_s(f'{nul[0]:.4e}')}$, ${sci_s(f'{nul[1]:.4e}')}$ and ${sci_s(f'{nul[2]:.4e}')}$ at $t=8$", "#352's B = 0 drift at three h")
+printed(f"(order ${float(ordm[1]):.2f}$)", "#352's order")
+e2 = sorted(f"{float(x):.2f}" for x in ex2.groups())
+check({f"{float(x):.2f}" for x in ex1.groups()} == {"2.11"}, "#352: the subtracted exponent 0.01 to 0.014 is 2.11 at each h")
+printed(f"the exponents are $2.11$ ($0.01$ to $0.014$) and ${e2[0]}$ to ${e2[-1]}$ ($0.014$ to $0.03$)", "#352's subtracted exponents")
+
+# #382, #395: the ET edge above the stall (the table of settled_mass_prompt_edge_output.txt, e = edge / p*_h - 1)
+etab = {float(m_[0]): (float(m_[1]), float(m_[2]), float(m_[3]), float(m_[4])) for m_ in
+        re.findall(r"^\s+(0\.[0-9]+)\s+([-+0-9.e]+)\s+([-+0-9.e]+)\s+([0-9.e-]+)\s+([0-9.e-]+)\s+[0-9.e-]+\s+(?:yes|no)$", SRC["edge395"].split("== report", 1)[0], re.M)}
+check(sorted(etab) == [0.155, 0.16, 0.1625, 0.165, 0.17, 0.175, 0.2], f"#395's edge table ({sorted(etab)})")
+r175 = sorted(f"{1 + x:.4f}" for x in etab[0.175][:2]); r200 = sorted(f"{1 + x:.4f}" for x in etab[0.2][:2])
+printed(f"${r175[0]}$ to ${r175[1]}\\,p^*_h$ and ${r200[0]}$ to ${r200[1]}\\,p^*_h$ (the two $h$)", "#382's ET edge at B = 0.175, 0.2")
+check(max(abs(x) for x in etab[0.155][:2]) <= max(etab[0.155][2:]) and f"{max(etab[0.155][2:]):.0e}" == "2e-09", "#395: at B = 0.155 the edge is at p*_h to the bracket width 2e-9")
+p1625 = sorted(f"{-100 * x:.2f}" for x in etab[0.1625][:2])
+printed(f"$B=0.1625$ it is ${p1625[0]}$ to ${p1625[1]}\\,\\%$ below it", "#395's edge at B = 0.1625")
+
+# #344: the refit below eps = 1e-3 (REF over the fifteen; N, X, Y residuals at 3e-4 and 1e-4)
+ebr = {}
+for e_ in ("0.0003", "0.0001"):
+    m_ = re.search(rf"^\s+{e_}\s+15\s+REF\s+(?:\S+\s+){{5}}\|" + r"\s+\|".join([r"\s+(\S+)\s+(\S+)\s+(\S+)"] * 3), SRC["epsbelow"], re.M)
+    ebr[e_] = [float(x) for x in m_.groups()] if m_ else None
+check(all(ebr.values()), "#344's REF rows over the fifteen at 3e-4 and 1e-4")
+check(all(max(abs(x) for x in v[0:3]) <= 6e-5 for v in ebr.values()), "#344: N within the bar at both eps")
+printed(f"by up to ${sci(max(ebr['0.0003'][6:9]), 1)}$ and ${sci(max(ebr['0.0001'][6:9]), 1)}$", "#344: Y's largest miss at 3e-4 and 1e-4")
+check(f"{max(ebr['0.0003'][3:6]):.1e}" == f"{max(ebr['0.0001'][3:6]):.1e}", "#344: X's largest miss is the same at both eps to two digits")
+printed(f"grows\nto ${sci(max(ebr['0.0003'][3:6]), 1)}$", "#344: X's largest miss")
+
+# #298: G's settled mass against the stall member at D = 5, 6 (finest h, k = 2; delta = 1e-6 and 1e-11)
+d56r = {}
+for D_ in (5, 6):
+    blk_ = SRC["delta56"].split(f"== D = {D_}:", 1)[1].split("\n==", 1)[0]
+    for e_ in (6, 11):
+        m_ = re.search(rf"^\s+{e_}\s+2\s+[0-9.]+\s+([0-9.]+)\s+[0-9.]+\s+[-+0-9.]+\s+[0-9.e-]+\s+\|\s+([0-9.]+)\s", blk_, re.M)
+        d56r[(D_, e_)] = (float(m_[1]), float(m_[2])) if m_ else None
+check(all(v is not None for v in d56r.values()), "#298's rows e = 6, 11 at the finest h, D = 5, 6")
+printed(f"(${d56r[(5, 6)][1]:.3f}a^{{2}}$ to ${d56r[(5, 11)][1]:.3f}a^{{2}}$ and ${d56r[(6, 6)][1]:.3f}a^{{3}}$ to ${d56r[(6, 11)][1]:.3f}a^{{3}}$ as\n"
+        f"$r_{{\\rm th}}$ goes from ${d56r[(5, 6)][0]:.2f}a$ to ${d56r[(5, 11)][0]:.2f}a$ and from ${d56r[(6, 6)][0]:.2f}a$ to ${d56r[(6, 11)][0]:.2f}a$)", "#298's M and r_th range")
+check(re.search(r"\[FAIL\] PROP-5", SRC["delta56"]) is not None and re.search(r"\[FAIL\] PROP-6", SRC["delta56"]) is not None, "#298: PROP fails at D = 5 and 6 (not proportional)")
 
 # #272: the linear spectrum beyond the unstable mode (notes/wormhole_evolution/ellis_spectrum_output.txt)
 so = SRC["spectrum"]

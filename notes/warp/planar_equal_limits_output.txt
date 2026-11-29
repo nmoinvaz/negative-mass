@@ -1,0 +1,118 @@
+# planar_equal_limits.py: stdout of the runs of record (raw folder I170-rpi5 of negative-mass-raw)
+# run_02_full: script c220346, no argument (checks P0 to P7, then 22 controls); wall time about 50 min
+== P0 ==
+[PASS] P0.deriv: max |H' - central difference| = 7.482e-10 (tol 1e-08)
+== P1 ==
+[PASS] P1.value: L'(10) - 2 h j = 3.553e-14 (tol 1e-09); L' = [0.         0.98739521 4.49017593 4.5        4.5        4.5       ]
+[PASS] P1.spread: max |L'(48 panels) - L'(96 panels)| = 6.928e-14 (tol 1e-10)
+[PASS] P1.monotone: min diff L' = 0.000e+00; L'' after the lump = 0.000e+00
+[PASS] P1.Amin: min A = 1.000000000000 (A >= 1 for K >= 0)
+== P2 ==
+[PASS] P2.jacobian: max |A - (-p_s / pdot)| = 3.802e-04, 2.401e-05, 1.486e-06 at delta = 0.01, 0.005, 0.0025 (tol 1e-05 at the last); |A| in [0.275, 9.913], K in [-3.337, 1.417]
+[PASS] P2.order: error ratio delta 0.005 / 0.0025 = 16.15 in [12, 20] (stencil truncation, fourth order)
+== P3 ==
+[PASS] P3.sum: L'(13) - 2 DH DJ = 1.255e-14 (tol 1e-09); DH = 0.4, DJ = 0.35, L' = 0.280000000; min A = -0.9833; K in [-0.283, 0.551]
+[PASS] P3.theta: max |A_t(T,s) - 2 Phi'(s)| = 1.750e-07 (tol 1e-06); theta in [-0.1560, 0.6459]
+== P4 ==
+[PASS] P4.estimator: first zero - pi / (2 sqrt k) = -3.698e-13 (tol 1e-08)
+[PASS] P4.closed[NEG (h = 0.8, J = -0.8)]: first focusing time 2.4559 >= pi/(2 sqrt kappa) = 0.3660 (kappa_cf = 18.415, ratio 6.709); measured max K_- = 8.821
+[PASS] P4.geodesic[NEG (h = 0.8, J = -0.8)]: 130 of 240 geodesics focus before t = 12; min T_f / (tau_a + pi/(2 sqrt kappa_s)) = 1.1600
+[PASS] P4.closed[DIP (eps = 0.5)]: first focusing time 3.8771 >= pi/(2 sqrt kappa) = 0.6737 (kappa_cf = 5.437, ratio 5.755); measured max K_- = 2.841
+[PASS] P4.geodesic[DIP (eps = 0.5)]: 49 of 240 geodesics focus before t = 12; min T_f / (tau_a + pi/(2 sqrt kappa_s)) = 1.0687
+== P5 ==
+[PASS] P5.cancel: max |F*G| = 6.939e-18 over c in (6.6, 8.4), max int |F||G| = 3.276e-02 (rel tol 1e-12); 256 vs 128 panels differ by 6.94e-18
+[PASS] P5.live: min int |F||G| = 7.293e-03 = 0.729 eps^2 (bound 0.1 eps^2)
+== P6 ==
+       eps = 0.05: max |L'| over the window = 4.3719e-05, min A = 0.9477
+       eps = 0.1: max |L'| over the window = 7.0219e-04, min A = 0.7918
+[PASS] P6.slope: log2 R(0.1)/R(0.05) = 4.0055 in [3.8, 4.2]; R/eps^4 = 6.995, 7.022; resolution spread 5.39e-12
+[PASS] P6.nonzero: R(0.1) = 7.022e-04 >= 1e-07: the linear data are not an exact chart
+== P7 ==
+       max |L'| on the fit grid by Gauss-Newton step: 4.37e-05, 5.24e-08, 2.80e-09, 2.85e-09, 2.86e-09
+[PASS] P7.residual: max |L'| on 101 fresh points in c in (6.6, 8.4) = 2.762e-09 (tol 1e-07), N = 44, uncorrected 4.372e-05
+[PASS] P7.spread: max |L'(96 panels) - L'(144 panels)| = 8.698e-12 (tol 1e-10)
+[PASS] P7.lpp: max |L''| = max |int K dx| on the same points = 1.849e-07 (tol 1e-06); uncorrected on the fit grid 1.510e-04
+[PASS] P7.live: min int |K| A ds = 5.081e-03 = 2.0323 eps^2 (bound 0.001 eps^2)
+[PASS] P7.amp: max |correction to H| = 0.0523 eps (bound 0.25 eps); max |x| = 20.93 eps^3
+[PASS] P7.chart: min A over t <= 13 = 0.8999 > 0, L'(13) = 5.771e-13 (sum rule: 0), max_s |K(13)| = 0.0e+00 (0: every geodesic is past the support, A affine); min_s A_t = -1.155e-02, max_s = 1.157e-02; first focusing time 92.9 (window t in [6.08, 7.35])
+== 24 of 24 checks passed in 671 s ==
+[FIRED] --mutate=bump-deriv (P0): Prof.d drops the Chebyshev-derivative term of every bump with k >= 1
+         [FAIL] P0.deriv: max |H' - central difference| = 1.338e-01 (tol 1e-08)
+[FIRED] --mutate=plant-h (P1): the planted data use h = 1.4 while the target stays 2 h j = 4.5
+         [FAIL] P1.value: L'(10) - 2 h j = -3.000e-01 (tol 1e-09); L' = [0.         0.92670677 4.19614591 4.2        4.2        4.2       ]
+[FIRED] --mutate=kernel-sign (P1): K -> -K in the Jacobi equation
+         [FAIL] P1.value: L'(10) - 2 h j = -6.034e+00 (tol 1e-09); L' = [ 0.         -0.85078375 -1.53524351 -1.53361495 -1.53361495 -1.53361495]
+         [FAIL] P1.monotone: min diff L' = -8.508e-01; L'' after the lump = 0.000e+00
+         [FAIL] P1.Amin: min A = -20.013277106750 (A >= 1 for K >= 0)
+[FIRED] --mutate=coarse-quad (P1): the planted check compares 4 and 8 panels in s in place of 48 and 96
+         [FAIL] P1.value: L'(10) - 2 h j = 1.411e-07 (tol 1e-09); L' = [0.         0.98739521 4.49015943 4.50000014 4.50000014 4.50000014]
+         [FAIL] P1.spread: max |L'(4 panels) - L'(8 panels)| = 9.749e-05 (tol 1e-10)
+[FIRED] --mutate=kernel-exp (P2): the factor exp(-2 H J) is dropped from K in the Jacobi equation
+         [FAIL] P2.jacobian: max |A - (-p_s / pdot)| = 3.239e-01, 3.241e-01, 3.241e-01 at delta = 0.01, 0.005, 0.0025 (tol 1e-05 at the last); |A| in [0.232, 10.025], K in [-3.310, 1.478]
+         [FAIL] P2.order: error ratio delta 0.005 / 0.0025 = 1.00 in [12, 20] (stencil truncation, fourth order)
+[FIRED] --mutate=jacobi-factor (P2): K = H' J' exp(-2 H J) (the factor 2 is dropped)
+         [FAIL] P2.jacobian: max |A - (-p_s / pdot)| = 5.072e+00, 5.072e+00, 5.072e+00 at delta = 0.01, 0.005, 0.0025 (tol 1e-05 at the last); |A| in [0.060, 4.841], K in [-1.669, 0.708]
+         [FAIL] P2.order: error ratio delta 0.005 / 0.0025 = 1.00 in [12, 20] (stencil truncation, fourth order)
+[FIRED] --mutate=stencil-2nd (P2): the finite-difference derivative is the second-order central difference
+         [FAIL] P2.jacobian: max |A - (-p_s / pdot)| = 1.095e-02, 2.756e-03, 6.901e-04 at delta = 0.01, 0.005, 0.0025 (tol 1e-05 at the last); |A| in [0.275, 9.913], K in [-3.337, 1.417]
+         [FAIL] P2.order: error ratio delta 0.005 / 0.0025 = 3.99 in [12, 20] (stencil truncation, fourth order)
+[FIRED] --mutate=theta-half (P3): the identity is tested as theta = Phi' (factor 2 dropped)
+         [FAIL] P3.theta: max |A_t(T,s) - 1 Phi'(s)| = 3.230e-01 (tol 1e-06); theta in [-0.1560, 0.6459]
+[FIRED] --mutate=sum-rule-half (P3): the sum rule is tested as L'(inf) = Delta H Delta J
+         [FAIL] P3.sum: L'(13) - 1 DH DJ = 1.400e-01 (tol 1e-09); DH = 0.4, DJ = 0.35, L' = 0.280000000; min A = -0.9833; K in [-0.283, 0.551]
+[FIRED] --mutate=zero-linear (P4): the first zero is the linear interpolation between grid points
+         [FAIL] P4.estimator: first zero - pi / (2 sqrt k) = -4.467e-08 (tol 1e-08)
+[FIRED] --mutate=bound-pi (P4): the focusing bound uses pi / sqrt(kappa) in place of pi / (2 sqrt(kappa))
+         [FAIL] P4.geodesic[NEG (h = 0.8, J = -0.8)]: 130 of 240 geodesics focus before t = 12; min T_f / (tau_a + pi/(2 sqrt kappa_s)) = 0.9021
+         [FAIL] P4.geodesic[DIP (eps = 0.5)]: 49 of 240 geodesics focus before t = 12; min T_f / (tau_a + pi/(2 sqrt kappa_s)) = 0.8474
+[FIRED] --mutate=kappa-scale (P4): the closed-form kappa is multiplied by 0.01
+         [FAIL] P4.closed[NEG (h = 0.8, J = -0.8)]: first focusing time 2.4559 >= pi/(2 sqrt kappa) = 3.6605 (kappa_cf = 0.184, ratio 0.671); measured max K_- = 8.821
+         [FAIL] P4.closed[DIP (eps = 0.5)]: first focusing time 3.8771 >= pi/(2 sqrt kappa) = 6.7369 (kappa_cf = 0.054, ratio 0.576); measured max K_- = 2.841
+[FIRED] --mutate=shift-D (P5): the second J lobe sits at D + 0.3, so the cross rectangles no longer cancel
+         [FAIL] P5.cancel: max |F*G| = 1.223e-02 over c in (6.6, 8.4), max int |F||G| = 2.723e-02 (rel tol 1e-12); 256 vs 128 panels differ by 2.03e-15
+[FIRED] --mutate=lin-asym (P5): the second J lobe has amplitude 1.2 eps
+         [FAIL] P5.cancel: max |F*G| = 3.276e-03 over c in (6.6, 8.4), max int |F||G| = 3.604e-02 (rel tol 1e-12); 256 vs 128 panels differ by 2.89e-16
+[FIRED] --mutate=dead-lin (P5): the window is c in (3.9, 5.7), the gap before the cross rectangles, where K = 0
+         [FAIL] P5.live: min int |F||G| = 0.000e+00 = 0.000 eps^2 (bound 0.1 eps^2)
+[FIRED] --mutate=eps-flat (P6): the second J lobe has amplitude 1.2 eps (residual O(eps^2) instead of O(eps^4))
+         [FAIL] P6.slope: log2 R(0.1)/R(0.05) = 2.0237 in [3.8, 4.2]; R/eps^4 = 156.420, 39.752; resolution spread 6.44e-12
+[FIRED] --mutate=dead-nonzero (P6): the window is c in (3.9, 5.7), where the data are an exact chart (L' = 0)
+         [FAIL] P6.slope: log2 R(0.1)/R(0.05) = 1.1734 in [3.8, 4.2]; R/eps^4 = 0.000, 0.000; resolution spread 4.10e-13
+         [FAIL] P6.nonzero: R(0.1) = 2.304e-14 >= 1e-07: the linear data are not an exact chart
+[FIRED] --mutate=no-correction (P7): the corrected solve uses N = 0 parameters
+         [FAIL] P7.residual: max |L'| on 101 fresh points in c in (6.6, 8.4) = 4.375e-05 (tol 1e-07), N = 0, uncorrected nan
+         [FAIL] P7.lpp: max |L''| = max |int K dx| on the same points = 1.512e-04 (tol 1e-06); uncorrected on the fit grid nan
+[FIRED] --mutate=dead-window (P7): the verification window is the gap before the cross rectangles, where K = 0
+         [FAIL] P7.live: min int |K| A ds = 0.000e+00 = 0.0000 eps^2 (bound 0.001 eps^2)
+[FIRED] --mutate=lam-zero (P7): the Tikhonov parameter is 1e-9 in place of 1e-3 (the correction grows)
+         [FAIL] P7.lpp: max |L''| = max |int K dx| on the same points = 2.590e-06 (tol 1e-06); uncorrected on the fit grid 1.510e-04
+         [FAIL] P7.amp: max |correction to H| = 9.1260 eps (bound 0.25 eps); max |x| = 3650.41 eps^3
+[FIRED] --mutate=coarse-b (P7): the two verification quadratures use 24 and 36 panels in place of 96 and 144
+         [FAIL] P7.spread: max |L'(24 panels) - L'(36 panels)| = 2.530e-07 (tol 1e-10)
+         [FAIL] P7.lpp: max |L''| = max |int K dx| on the same points = 4.276e-06 (tol 1e-06); uncorrected on the fit grid 1.510e-04
+[FIRED] --mutate=chart-early (P7): the chart is examined at t = 6.5, inside the cross rectangles, where K != 0
+         [FAIL] P7.chart: min A over t <= 6.5 = 0.9576 > 0, L'(6.5) = 7.500e-10 (sum rule: 0), max_s |K(6.5)| = 1.8e-02 (0: every geodesic is past the support, A affine); min_s A_t = -1.156e-02, max_s = 1.159e-02; first focusing time 89.3 (window t 
+== controls: 22 of 22 fired ==
+exit 0
+
+# run_03_P7P8: script 1e59af0 (amendment A1), --only=P7,P8 --no-controls
+== P7 ==
+       max |L'| on the fit grid by Gauss-Newton step: 4.37e-05, 5.24e-08, 2.80e-09, 2.85e-09, 2.86e-09
+[PASS] P7.residual: max |L'| on 101 fresh points in c in (6.6, 8.4) = 2.762e-09 (tol 1e-07), N = 44, uncorrected 4.372e-05
+[PASS] P7.spread: max |L'(96 panels) - L'(144 panels)| = 8.698e-12 (tol 1e-10)
+[PASS] P7.lpp: max |L''| = max |int K dx| on the same points = 1.849e-07 (tol 1e-06); uncorrected on the fit grid 1.510e-04
+[PASS] P7.live: min int |K| A ds = 5.081e-03 = 2.0323 eps^2 (bound 0.001 eps^2)
+[PASS] P7.amp: max |correction to H| = 0.0523 eps (bound 0.25 eps); max |x| = 20.93 eps^3
+[PASS] P7.chart: min A over t <= 13 = 0.8999 > 0, L'(13) = 5.771e-13 (sum rule: 0), max_s |K(13)| = 0.0e+00 (0: every geodesic is past the support, A affine); min_s A_t = -1.155e-02, max_s = 1.157e-02; first focusing time 92.9 (window t in [6.08, 7.35])
+== P8 ==
+       max |L'| on the fit grid by Gauss-Newton step: 4.37e-05, 5.24e-08, 2.80e-09, 2.85e-09, 2.86e-09
+[PASS] P8.band: max |L'(margin 0.05, 144 panels) - L'(margin 0.5, 156 panels)| over 101 points = 3.681e-12 (tol 1e-10); s in [-6.226, 5.000] against [-6.676, 5.450]; max |L'| = 2.762e-09, 2.760e-09
+== 7 of 7 checks passed in 1119 s ==
+exit 0
+
+# run_04_band-narrow: script 1e59af0, --mutate=band-narrow (expected exit 1 with P8.band FAIL)
+== P8 ==
+       max |L'| on the fit grid by Gauss-Newton step: 4.37e-05, 5.24e-08, 2.80e-09, 2.85e-09, 2.86e-09
+[FAIL] P8.band: max |L'(margin 0.05, 144 panels) - L'(margin -0.3, 136 panels)| over 101 points = 1.425e-05 (tol 1e-10); s in [-6.226, 5.000] against [-5.876, 4.650]; max |L'| = 2.762e-09, 1.425e-05
+== 0 of 1 checks passed in 495 s ==
+exit 1

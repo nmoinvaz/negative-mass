@@ -138,7 +138,7 @@ By hand: the equality of this route and #172's Schur route off shell (§1); clos
 §1); the homogeneity reduction; that the sign of √Δ only swaps k and m.
 
 Not tested here: that an actual solution of N = 0 follows the formal series in F′, F″, F‴ (#172 §5 is *conditional* on
-#168 Theorem B for these, with numerical tests of its own; this script has no numerical solution of N = 0); the region
+#168 Theorem B for these, with numerical tests of its own; [`conical_actual_ind.md`](conical_actual_ind.md) (#372) integrates N = 0 numerically from the K = 8 and K = 13 starts and agrees with this note's O series at K = 13 to 6.1e-11; at K = 8 the series differs by up to 1.3e-6); the region
 of small
 |x/ρ|; non-axisymmetric or time-dependent deformations. #172's conditional step stands as it is.
 

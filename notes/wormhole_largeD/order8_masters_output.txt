@@ -1,0 +1,256 @@
+order8_masters.py: runs of record (raw folder negative-mass-raw/I377-mac). run_01 and run_02 are earlier nominal runs kept for the record; run_03 and the controls are at commit 2bacd42.
+
+===== run_01_nominal (commit 3d6dc14): F numeric part marked FAIL by a precision bug in the check, the exact part held =====
+order8_masters.py --out=/Users/nathan/Source/negative-mass-raw/I377-mac/masters_derived_01.json  mutate=None
+CHECK MZ4 PASS w2: 1 unknowns, 0 relations, rank 0, free [], consistent True; w3: 2 unknowns, 2 relations, rank 1, free [], consistent True; w4: 4 unknowns, 5 relations, rank 4, free [], consistent True; w5: 8 unknowns, 16 relations, rank 7, free [], consistent True; w6: 16 unknowns, 36 relations, rank 16, free [], consistent True; w7: 32 unknowns, 96 relations, rank 31, free [], consistent True
+CHECK MZ1 PASS 30 products of nested sums at m = 12, 25 against their stuffle expansions: 0 differ
+CHECK MZ2 PASS 8 classical values, worst error 3.11e-61
+CHECK MZ3 PASS 63 admissible values of weight 2 .. 7 against the evaluator: worst error 2.98e-60 at (2, 2, 3) (1 s)
+mzv part 1 s
+CHECK BT4 PASS G(b) through b^7 against mpmath at b = 1e-3, 1e-2: error / b^8 = 0.318
+CHECK BT3 PASS coefficients of beta^0 .. beta^4 of (-beta)_n/(1 + beta)_n at n = 1, 2, 7, 12 against the stuffle-algebra form: mismatches []
+CHECK BT2 PASS a_n exact against explicit convolutions, n <= 100: mismatches []; generating functions at |x| = 0.4, 100 terms: L3 8.4e-47, fL2 1.5e-42, S12 4.4e-44, fS12 1.3e-42, fL3 1.0e-42
+CHECK BT1 PASS terminating series (b = 2, 4, 6) against quadrature, absolute errors: L3 b2 0.0; L3 b4 6.2e-61; L3 b6 2.5e-60; fL2 b2 5.1e-66; fL2 b4 0.0; fL2 b6 1.2e-60; S12 b2 1.8e-66; S12 b4 0.0; S12 b6 3.1e-61; fS12 b2 3.1e-66; fS12 b4 7.0e-66; fS12 b6 3.9e-62; fL3 b2 6.3e-66; fL3 b4 0.0; fL3 b6 0.0 (46 s)
+CHECK BT1odd PASS b = 1, 3 (series to n = 3000 and a tail fit) against quadrature, absolute errors: L3 b1 7.1e-20; L3 b3 1.9e-28; fL2 b1 3.4e-20; fL2 b3 1.2e-27; S12 b1 4.8e-20; S12 b3 2.5e-29; fS12 b1 8.8e-19; fS12 b3 7.5e-27; fL3 b1 1.2e-19; fL3 b3 3.9e-28
+CHECK BETA PASS 19 moments against order8_reduce_mv2.beta_family: mismatches []; against quadrature, digits: 52.3, 53.7, 52.3, 55.2, 55.3, 56.9
+series part 80 s
+T[L3,1] (weight 4, 1 MZVs) = -pi_**4/90
+T[L3,2] (weight 5, 2 MZVs) = -pi_**2*z3/3 + 5*z5
+T[L3,3] (weight 6, 4 MZVs) = -67*pi_**6/11340 + 3*z3**2
+T[L3,4] (weight 7, 8 MZVs) = -7*pi_**4*z3/45 - 2*pi_**2*z5/3 + 105*z7/4
+T[fL2,1] (weight 4, 2 MZVs) = pi_**4/72
+T[fL2,2] (weight 5, 6 MZVs) = -pi_**2*z3/2 + z5/2
+T[fL2,3] (weight 6, 14 MZVs) = 109*pi_**6/22680 + 6*z3**2
+T[fL2,4] (weight 7, 30 MZVs) = -17*pi_**4*z3/60 - pi_**2*z5 + 15*z7
+T[S12,1] (weight 4, 1 MZVs) = -pi_**4/360
+T[S12,2] (weight 5, 3 MZVs) = pi_**2*z3/6 - z5
+T[S12,3] (weight 6, 7 MZVs) = pi_**6/3240 - 3*z3**2/2
+T[S12,4] (weight 7, 15 MZVs) = 7*pi_**4*z3/90 + pi_**2*z5/3 - 75*z7/8
+T[fS12,1] (weight 5, 2 MZVs) = z5/2
+T[fS12,2] (weight 6, 8 MZVs) = pi_**6/11340 - 2*z3**2
+T[fS12,3] (weight 7, 22 MZVs) = 19*pi_**4*z3/72 - pi_**2*z5/4 - 313*z7/16
+T[fL3,1] (weight 5, 3 MZVs) = -pi_**2*z3/6 + 3*z5
+T[fL3,2] (weight 6, 9 MZVs) = -31*pi_**6/3780 + 5*z3**2/2
+T[fL3,3] (weight 7, 22 MZVs) = -4*pi_**4*z3/15 - pi_**2*z5/6 + 85*z7/2
+CHECK ES PASS Euler sums, digits of (closed form vs evaluator) / (closed form vs partial sums to n = 3000 with a tail fit): L31: 61/16.6; L32: 61/16.5; L33: 61/15.7; L34: 60/16.3; fL21: 999/16.5; fL22: 61/18.3; fL23: 999/16.7; fL24: 999/10.7; S121: 61/16.2; S122: 61/17.0; S123: 999/16.5; S124: 61/10.0; fS121: 999/16.3; fS122: 61/15.8; fS123: 61/10.1; fL31: 61/16.5; fL32: 61/15.8; fL33: 61/16.4 (3 s)
+CHECK MV PASS exact system of #316 re-solved: free masters ['lt4D3', 'lt4thC', 'lt3thK2', 'lt4P12']; <lt^2 C K2> = 2*F_lt3thK2/3 + F_lt4D3/18 - F_lt4P12/6 - F_lt4thC/18 + 713*pi_**5*z3/34560 + 5*pi_**3*z5/96 - 27*pi_*z7/16
+CHECK LOW PASS 14 masters of weight <= 6 from the Euler sums against the exact system of #316 (no free master below weight 7): mismatches []
+low part 7 s
+CHECK XR PASS <lt^4 D3> from f Li3 at b^3 minus <lt^4 D3> from Li3 at b^4 = 0
+DERIVED <lt4D3> = -pi_*(43*pi_**4*z3 - 48*pi_**2*z5 - 7560*z7)/384
+DERIVED <lt4thC> = -pi_*(43*pi_**4*z3 + 20*pi_**2*z5 - 5400*z7)/320
+DERIVED <lt3thK2> = -pi_*(16*pi_**4*z3 - 48*pi_**2*z5 - 837*z7)/384
+DERIVED <lt2CK2> = -pi_*(19*pi_**4*z3 - 120*pi_**2*z5 - 1050*z7)/960
+DERIVED <lt4P12> = pi_*(8*pi_**4*z3 + 12*pi_**2*z5 - 675*z7)/96
+w7 part 0 s
+F lt4D3: exact equal to #316's identified closed form: True; derived value against the 119-digit quadrature: 61.6 digits
+F lt4thC: exact equal to #316's identified closed form: True; derived value against the 119-digit quadrature: 62.6 digits
+F lt3thK2: exact equal to #316's identified closed form: True; derived value against the 119-digit quadrature: 62.1 digits
+F lt2CK2: exact equal to #316's identified closed form: True; derived value against the 119-digit quadrature: 61.4 digits
+CHECK F FAIL the four derived masters against #316's identified closed forms (exact) and quadrature (digits above)
+SUMMARY FAIL: F
+exit status: 1
+
+===== run_02_nominal (commit d3f4a16, 18 checks) =====
+order8_masters.py --out=/Users/nathan/Source/negative-mass-raw/I377-mac/masters_derived_02.json  mutate=None
+CHECK MZ1 PASS 30 products of nested sums at m = 12, 25 against their stuffle expansions: 0 differ
+CHECK MZ2 PASS 8 classical values, worst error 3.11e-61
+CHECK MZ4 PASS w2: 1 unknowns, 0 relations, rank 0, free [], consistent True; w3: 2 unknowns, 2 relations, rank 1, free [], consistent True; w4: 4 unknowns, 5 relations, rank 4, free [], consistent True; w5: 8 unknowns, 16 relations, rank 7, free [], consistent True; w6: 16 unknowns, 36 relations, rank 16, free [], consistent True; w7: 32 unknowns, 96 relations, rank 31, free [], consistent True
+CHECK MZ3 PASS 63 admissible values of weight 2 .. 7 against the evaluator: worst error 2.98e-60 at (2, 2, 3) (1 s)
+mzv part 1 s
+CHECK BT4 PASS G(b) through b^7 against mpmath at b = 1e-3, 1e-2: error / b^8 = 0.318
+CHECK BT3 PASS coefficients of beta^0 .. beta^4 of (-beta)_n/(1 + beta)_n at n = 1, 2, 7, 12 against the stuffle-algebra form: mismatches []
+CHECK BT2 PASS a_n exact against explicit convolutions, n <= 100: mismatches []; generating functions at |x| = 0.4, 100 terms: L3 8.4e-47, fL2 1.5e-42, S12 4.4e-44, fS12 1.3e-42, fL3 1.0e-42
+CHECK BT1 PASS terminating series (b = 2, 4, 6) against quadrature, absolute errors: L3 b2 0.0; L3 b4 6.2e-61; L3 b6 2.5e-60; fL2 b2 5.1e-66; fL2 b4 0.0; fL2 b6 1.2e-60; S12 b2 1.8e-66; S12 b4 0.0; S12 b6 3.1e-61; fS12 b2 3.1e-66; fS12 b4 7.0e-66; fS12 b6 3.9e-62; fL3 b2 6.3e-66; fL3 b4 0.0; fL3 b6 0.0 (40 s)
+CHECK BT1odd PASS b = 1, 3 (series to n = 3000 and a tail fit) against quadrature, absolute errors: L3 b1 7.1e-20; L3 b3 1.9e-28; fL2 b1 3.4e-20; fL2 b3 1.2e-27; S12 b1 4.8e-20; S12 b3 2.5e-29; fS12 b1 8.8e-19; fS12 b3 7.5e-27; fL3 b1 1.2e-19; fL3 b3 3.9e-28
+CHECK BETA PASS 19 moments against order8_reduce_mv2.beta_family: mismatches []; against quadrature, digits: 52.3, 53.7, 52.3, 55.2, 55.3, 56.9
+series part 74 s
+T[L3,1] (weight 4, 1 MZVs) = -pi_**4/90
+T[L3,2] (weight 5, 2 MZVs) = -pi_**2*z3/3 + 5*z5
+T[L3,3] (weight 6, 4 MZVs) = -67*pi_**6/11340 + 3*z3**2
+T[L3,4] (weight 7, 8 MZVs) = -7*pi_**4*z3/45 - 2*pi_**2*z5/3 + 105*z7/4
+T[fL2,1] (weight 4, 2 MZVs) = pi_**4/72
+T[fL2,2] (weight 5, 6 MZVs) = -pi_**2*z3/2 + z5/2
+T[fL2,3] (weight 6, 14 MZVs) = 109*pi_**6/22680 + 6*z3**2
+T[fL2,4] (weight 7, 30 MZVs) = -17*pi_**4*z3/60 - pi_**2*z5 + 15*z7
+T[S12,1] (weight 4, 1 MZVs) = -pi_**4/360
+T[S12,2] (weight 5, 3 MZVs) = pi_**2*z3/6 - z5
+T[S12,3] (weight 6, 7 MZVs) = pi_**6/3240 - 3*z3**2/2
+T[S12,4] (weight 7, 15 MZVs) = 7*pi_**4*z3/90 + pi_**2*z5/3 - 75*z7/8
+T[fS12,1] (weight 5, 2 MZVs) = z5/2
+T[fS12,2] (weight 6, 8 MZVs) = pi_**6/11340 - 2*z3**2
+T[fS12,3] (weight 7, 22 MZVs) = 19*pi_**4*z3/72 - pi_**2*z5/4 - 313*z7/16
+T[fL3,1] (weight 5, 3 MZVs) = -pi_**2*z3/6 + 3*z5
+T[fL3,2] (weight 6, 9 MZVs) = -31*pi_**6/3780 + 5*z3**2/2
+T[fL3,3] (weight 7, 22 MZVs) = -4*pi_**4*z3/15 - pi_**2*z5/6 + 85*z7/2
+CHECK ES PASS Euler sums, digits of (closed form vs evaluator) / (closed form vs partial sums to n = 3000 with a tail fit): L31: 61/16.6; L32: 61/16.5; L33: 61/15.7; L34: 60/16.3; fL21: 999/16.5; fL22: 61/18.3; fL23: 999/16.7; fL24: 999/10.7; S121: 61/16.2; S122: 61/17.0; S123: 999/16.5; S124: 61/10.0; fS121: 999/16.3; fS122: 61/15.8; fS123: 61/10.1; fL31: 61/16.5; fL32: 61/15.8; fL33: 61/16.4 (3 s)
+CHECK ID PASS Im S12(-e^(2 i th)) = K2 - th^3/3, Re S12 = zeta(3)/8 - 2 int ph lt, C = -Im Li2, D3 = Re Li3 + 3 zeta(3)/4 at th = 0.4, 1.1: worst error 2.3e-46
+QUAD <lt4D3> = 25.19353691319336294407920967981012502298
+QUAD <lt4thC> = 2.017296556211842507153728398267595980102
+QUAD <lt3thK2> = -4.403439330100705981627643600974240986904
+QUAD <lt4P12> = 12.39957825907716763558230703302577758123
+QUAD <lt2CK2> = 0.2032892329330897214783485697189740001612
+CHECK MVq PASS <lt^2 C K2> from the exact relation and the four quadrature values against its own quadrature: error 1.55e-40
+quad part 33 s
+CHECK MV PASS exact system of #316 re-solved: free masters ['lt4D3', 'lt4thC', 'lt3thK2', 'lt4P12']; <lt^2 C K2> = 2*F_lt3thK2/3 + F_lt4D3/18 - F_lt4P12/6 - F_lt4thC/18 + 713*pi_**5*z3/34560 + 5*pi_**3*z5/96 - 27*pi_*z7/16
+CHECK LOW PASS 14 masters of weight <= 6 from the Euler sums against the exact system of #316 (no free master below weight 7): mismatches []
+low part 1 s
+CHECK QD PASS the derived masters against the quadrature of their definitions through polylogarithms (not #316's files), digits: lt4D3 39.9, lt4thC 44.3, lt3thK2 41.2, lt4P12 39.8, lt2CK2 44.3
+CHECK XR PASS <lt^4 D3> from f Li3 at b^3 minus <lt^4 D3> from Li3 at b^4 = 0
+DERIVED <lt4D3> = -pi_*(43*pi_**4*z3 - 48*pi_**2*z5 - 7560*z7)/384
+DERIVED <lt4thC> = -pi_*(43*pi_**4*z3 + 20*pi_**2*z5 - 5400*z7)/320
+DERIVED <lt3thK2> = -pi_*(16*pi_**4*z3 - 48*pi_**2*z5 - 837*z7)/384
+DERIVED <lt2CK2> = -pi_*(19*pi_**4*z3 - 120*pi_**2*z5 - 1050*z7)/960
+DERIVED <lt4P12> = pi_*(8*pi_**4*z3 + 12*pi_**2*z5 - 675*z7)/96
+w7 part 0 s
+F lt4D3: exact equal to #316's identified closed form: True; derived value against the 119-digit quadrature: 120.7 digits
+F lt4thC: exact equal to #316's identified closed form: True; derived value against the 119-digit quadrature: 119.4 digits
+F lt3thK2: exact equal to #316's identified closed form: True; derived value against the 119-digit quadrature: 119.6 digits
+F lt2CK2: exact equal to #316's identified closed form: True; derived value against the 119-digit quadrature: 117.9 digits
+CHECK F PASS the four derived masters against #316's identified closed forms (exact) and quadrature (digits above)
+SUMMARY all checks pass
+exit status: 0
+
+===== run_03_nominal (commit 2bacd42, 19 checks): the nominal run of record =====
+order8_masters.py --out=/Users/nathan/Source/negative-mass-raw/I377-mac/masters_derived_03.json  mutate=None
+CHECK MZ1 PASS 30 products of nested sums at m = 12, 25 against their stuffle expansions: 0 differ
+CHECK MZ2 PASS 8 classical values, worst error 3.11e-61
+CHECK MZ4 PASS w2: 1 unknowns, 0 relations, rank 0, free [], consistent True; w3: 2 unknowns, 2 relations, rank 1, free [], consistent True; w4: 4 unknowns, 5 relations, rank 4, free [], consistent True; w5: 8 unknowns, 16 relations, rank 7, free [], consistent True; w6: 16 unknowns, 36 relations, rank 16, free [], consistent True; w7: 32 unknowns, 96 relations, rank 31, free [], consistent True
+CHECK MZ3 PASS 63 admissible values of weight 2 .. 7 against the evaluator: worst error 2.98e-60 at (2, 2, 3) (1 s)
+CHECK MZ5 PASS zeta(q, 1) for q = 2 .. 6 against Euler's formula: mismatches []
+mzv part 1 s
+CHECK BT4 PASS G(b) through b^7 against mpmath at b = 1e-3, 1e-2: error / b^8 = 0.318
+CHECK BT3 PASS coefficients of beta^0 .. beta^4 of (-beta)_n/(1 + beta)_n at n = 1, 2, 7, 12 against the stuffle-algebra form: mismatches []
+CHECK BT2 PASS a_n exact against explicit convolutions, n <= 100: mismatches []; generating functions at |x| = 0.4, 100 terms: L3 8.4e-47, fL2 1.5e-42, S12 4.4e-44, fS12 1.3e-42, fL3 1.0e-42
+CHECK BT1 PASS terminating series (b = 2, 4, 6) against quadrature, absolute errors: L3 b2 0.0; L3 b4 6.2e-61; L3 b6 2.5e-60; fL2 b2 5.1e-66; fL2 b4 0.0; fL2 b6 1.2e-60; S12 b2 1.8e-66; S12 b4 0.0; S12 b6 3.1e-61; fS12 b2 3.1e-66; fS12 b4 7.0e-66; fS12 b6 3.9e-62; fL3 b2 6.3e-66; fL3 b4 0.0; fL3 b6 0.0 (56 s)
+CHECK BT1odd PASS b = 1, 3 (series to n = 3000 and a tail fit) against quadrature, absolute errors: L3 b1 7.1e-20; L3 b3 1.9e-28; fL2 b1 3.4e-20; fL2 b3 1.2e-27; S12 b1 4.8e-20; S12 b3 2.5e-29; fS12 b1 8.8e-19; fS12 b3 7.5e-27; fL3 b1 1.2e-19; fL3 b3 3.9e-28
+CHECK BETA PASS 19 moments against order8_reduce_mv2.beta_family: mismatches []; against quadrature, digits: 52.3, 53.7, 52.3, 55.2, 55.3, 56.9
+series part 99 s
+T[L3,1] (weight 4, 1 MZVs) = -pi_**4/90
+T[L3,2] (weight 5, 2 MZVs) = -pi_**2*z3/3 + 5*z5
+T[L3,3] (weight 6, 4 MZVs) = -67*pi_**6/11340 + 3*z3**2
+T[L3,4] (weight 7, 8 MZVs) = -7*pi_**4*z3/45 - 2*pi_**2*z5/3 + 105*z7/4
+T[fL2,1] (weight 4, 2 MZVs) = pi_**4/72
+T[fL2,2] (weight 5, 6 MZVs) = -pi_**2*z3/2 + z5/2
+T[fL2,3] (weight 6, 14 MZVs) = 109*pi_**6/22680 + 6*z3**2
+T[fL2,4] (weight 7, 30 MZVs) = -17*pi_**4*z3/60 - pi_**2*z5 + 15*z7
+T[S12,1] (weight 4, 1 MZVs) = -pi_**4/360
+T[S12,2] (weight 5, 3 MZVs) = pi_**2*z3/6 - z5
+T[S12,3] (weight 6, 7 MZVs) = pi_**6/3240 - 3*z3**2/2
+T[S12,4] (weight 7, 15 MZVs) = 7*pi_**4*z3/90 + pi_**2*z5/3 - 75*z7/8
+T[fS12,1] (weight 5, 2 MZVs) = z5/2
+T[fS12,2] (weight 6, 8 MZVs) = pi_**6/11340 - 2*z3**2
+T[fS12,3] (weight 7, 22 MZVs) = 19*pi_**4*z3/72 - pi_**2*z5/4 - 313*z7/16
+T[fL3,1] (weight 5, 3 MZVs) = -pi_**2*z3/6 + 3*z5
+T[fL3,2] (weight 6, 9 MZVs) = -31*pi_**6/3780 + 5*z3**2/2
+T[fL3,3] (weight 7, 22 MZVs) = -4*pi_**4*z3/15 - pi_**2*z5/6 + 85*z7/2
+CHECK ES PASS Euler sums, digits of (closed form vs evaluator) / (closed form vs partial sums to n = 3000 with a tail fit): L31: 61/16.6; L32: 61/16.5; L33: 61/15.7; L34: 60/16.3; fL21: 999/16.5; fL22: 61/18.3; fL23: 999/16.7; fL24: 999/10.7; S121: 61/16.2; S122: 61/17.0; S123: 999/16.5; S124: 61/10.0; fS121: 999/16.3; fS122: 61/15.8; fS123: 61/10.1; fL31: 61/16.5; fL32: 61/15.8; fL33: 61/16.4 (3 s)
+CHECK ID PASS Im S12(-e^(2 i th)) = K2 - th^3/3, Re S12 = zeta(3)/8 - 2 int ph lt, C = -Im Li2, D3 = Re Li3 + 3 zeta(3)/4 at th = 0.4, 1.1: worst error 2.3e-46
+QUAD <lt4D3> = 25.19353691319336294407920967981012502298
+QUAD <lt4thC> = 2.017296556211842507153728398267595980102
+QUAD <lt3thK2> = -4.403439330100705981627643600974240986904
+QUAD <lt4P12> = 12.39957825907716763558230703302577758123
+QUAD <lt2CK2> = 0.2032892329330897214783485697189740001612
+CHECK MVq PASS <lt^2 C K2> from the exact relation and the four quadrature values against its own quadrature: error 1.55e-40
+quad part 43 s
+CHECK MV PASS exact system of #316 re-solved: free masters ['lt4D3', 'lt4thC', 'lt3thK2', 'lt4P12']; <lt^2 C K2> = 2*F_lt3thK2/3 + F_lt4D3/18 - F_lt4P12/6 - F_lt4thC/18 + 713*pi_**5*z3/34560 + 5*pi_**3*z5/96 - 27*pi_*z7/16
+CHECK LOW PASS 14 masters of weight <= 6 from the Euler sums against the exact system of #316 (no free master below weight 7): mismatches []
+low part 2 s
+CHECK QD PASS the derived masters against the quadrature of their definitions through polylogarithms (not #316's files), digits: lt4D3 39.9, lt4thC 44.3, lt3thK2 41.2, lt4P12 39.8, lt2CK2 44.3
+CHECK XR PASS <lt^4 D3> from f Li3 at b^3 minus <lt^4 D3> from Li3 at b^4 = 0
+DERIVED <lt4D3> = -pi_*(43*pi_**4*z3 - 48*pi_**2*z5 - 7560*z7)/384
+DERIVED <lt4thC> = -pi_*(43*pi_**4*z3 + 20*pi_**2*z5 - 5400*z7)/320
+DERIVED <lt3thK2> = -pi_*(16*pi_**4*z3 - 48*pi_**2*z5 - 837*z7)/384
+DERIVED <lt2CK2> = -pi_*(19*pi_**4*z3 - 120*pi_**2*z5 - 1050*z7)/960
+DERIVED <lt4P12> = pi_*(8*pi_**4*z3 + 12*pi_**2*z5 - 675*z7)/96
+w7 part 1 s
+F lt4D3: exact equal to #316's identified closed form: True; derived value against the 119-digit quadrature: 120.7 digits
+F lt4thC: exact equal to #316's identified closed form: True; derived value against the 119-digit quadrature: 119.4 digits
+F lt3thK2: exact equal to #316's identified closed form: True; derived value against the 119-digit quadrature: 119.6 digits
+F lt2CK2: exact equal to #316's identified closed form: True; derived value against the 119-digit quadrature: 117.9 digits
+CHECK F PASS the four derived masters against #316's identified closed forms (exact) and quadrature (digits above)
+ZETA(2,) = pi_**2/6
+ZETA(2, 1) = z3
+ZETA(3,) = z3
+ZETA(2, 1, 1) = pi_**4/90
+ZETA(2, 2) = pi_**4/120
+ZETA(3, 1) = pi_**4/360
+ZETA(4,) = pi_**4/90
+ZETA(2, 1, 1, 1) = z5
+ZETA(2, 1, 2) = -(2*pi_**2*z3 - 27*z5)/6
+ZETA(2, 2, 1) = (pi_**2*z3 - 11*z5)/2
+ZETA(2, 3) = -(2*pi_**2*z3 - 27*z5)/6
+ZETA(3, 1, 1) = -(pi_**2*z3 - 12*z5)/6
+ZETA(3, 2) = (pi_**2*z3 - 11*z5)/2
+ZETA(4, 1) = -(pi_**2*z3 - 12*z5)/6
+ZETA(5,) = z5
+ZETA(2, 1, 1, 1, 1) = pi_**6/945
+ZETA(2, 1, 1, 2) = -(-5*pi_**6 + 2268*z3**2)/2268
+ZETA(2, 1, 2, 1) = (-pi_**6 + 945*z3**2)/1890
+ZETA(2, 1, 3) = (-13*pi_**6 + 15120*z3**2)/15120
+ZETA(2, 2, 1, 1) = (-4*pi_**6 + 2835*z3**2)/2835
+ZETA(2, 2, 2) = pi_**6/5040
+ZETA(2, 3, 1) = -(-53*pi_**6 + 34020*z3**2)/22680
+ZETA(2, 4) = -(-5*pi_**6 + 2268*z3**2)/2268
+ZETA(3, 1, 1, 1) = -(-pi_**6 + 630*z3**2)/1260
+ZETA(3, 1, 2) = -(-53*pi_**6 + 34020*z3**2)/22680
+ZETA(3, 2, 1) = (-29*pi_**6 + 19440*z3**2)/6480
+ZETA(3, 3) = (-pi_**6 + 945*z3**2)/1890
+ZETA(4, 1, 1) = -(-23*pi_**6 + 15120*z3**2)/15120
+ZETA(4, 2) = (-4*pi_**6 + 2835*z3**2)/2835
+ZETA(5, 1) = -(-pi_**6 + 630*z3**2)/1260
+ZETA(6,) = pi_**6/945
+ZETA(2, 1, 1, 1, 1, 1) = z7
+ZETA(2, 1, 1, 1, 2) = -(pi_**4*z3 + 30*pi_**2*z5 - 450*z7)/45
+ZETA(2, 1, 1, 2, 1) = (pi_**4*z3 + 150*pi_**2*z5 - 1620*z7)/90
+ZETA(2, 1, 1, 3) = (7*pi_**4*z3 - 330*pi_**2*z5 + 2745*z7)/360
+ZETA(2, 1, 2, 1, 1) = -(5*pi_**2*z5 - 51*z7)/3
+ZETA(2, 1, 2, 2) = -(4*pi_**4*z3 - 480*pi_**2*z5 + 4365*z7)/240
+ZETA(2, 1, 3, 1) = (pi_**4*z3 - 90*z7)/360
+ZETA(2, 1, 4) = (7*pi_**4*z3 - 330*pi_**2*z5 + 2745*z7)/360
+ZETA(2, 2, 1, 1, 1) = (2*pi_**4*z3 + 75*pi_**2*z5 - 990*z7)/90
+ZETA(2, 2, 1, 2) = -(22*pi_**2*z5 - 225*z7)/24
+ZETA(2, 2, 2, 1) = (2*pi_**4*z3 - 100*pi_**2*z5 + 785*z7)/80
+ZETA(2, 2, 3) = -(4*pi_**4*z3 - 480*pi_**2*z5 + 4365*z7)/240
+ZETA(2, 3, 1, 1) = -(pi_**4*z3 - 10*pi_**2*z5 - 15*z7)/24
+ZETA(2, 3, 2) = -(22*pi_**2*z5 - 225*z7)/24
+ZETA(2, 4, 1) = -(2*pi_**4*z3 - 120*pi_**2*z5 + 981*z7)/144
+ZETA(2, 5) = -(pi_**4*z3 + 30*pi_**2*z5 - 450*z7)/45
+ZETA(3, 1, 1, 1, 1) = -(pi_**4*z3 + 15*pi_**2*z5 - 270*z7)/90
+ZETA(3, 1, 1, 2) = -(2*pi_**4*z3 - 120*pi_**2*z5 + 981*z7)/144
+ZETA(3, 1, 2, 1) = -(6*pi_**2*z5 - 61*z7)/8
+ZETA(3, 1, 3) = (pi_**4*z3 - 90*z7)/360
+ZETA(3, 2, 1, 1) = (28*pi_**4*z3 + 660*pi_**2*z5 - 9945*z7)/720
+ZETA(3, 2, 2) = (2*pi_**4*z3 - 100*pi_**2*z5 + 785*z7)/80
+ZETA(3, 3, 1) = -(6*pi_**2*z5 - 61*z7)/8
+ZETA(3, 4) = (pi_**4*z3 + 150*pi_**2*z5 - 1620*z7)/90
+ZETA(4, 1, 1, 1) = -(pi_**4*z3 + 24*pi_**2*z5 - 360*z7)/72
+ZETA(4, 1, 2) = -(pi_**4*z3 - 10*pi_**2*z5 - 15*z7)/24
+ZETA(4, 2, 1) = (28*pi_**4*z3 + 660*pi_**2*z5 - 9945*z7)/720
+ZETA(4, 3) = -(5*pi_**2*z5 - 51*z7)/3
+ZETA(5, 1, 1) = -(pi_**4*z3 + 24*pi_**2*z5 - 360*z7)/72
+ZETA(5, 2) = (2*pi_**4*z3 + 75*pi_**2*z5 - 990*z7)/90
+ZETA(6, 1) = -(pi_**4*z3 + 15*pi_**2*z5 - 270*z7)/90
+ZETA(7,) = z7
+SUMMARY all checks pass
+exit status: 0
+
+===== controls of record (commit 2bacd42): set of checks that fired against the declared set (declared_sets.json, README A2) =====
+G_coef           rc=1 stderr=    0 fired=['BT4', 'F', 'QD', 'XR'] declared=['BT4', 'F', 'QD', 'XR'] on_target=True
+an_S12           rc=1 stderr=    0 fired=['BT1', 'BT1odd', 'BT2', 'F', 'LOW', 'QD'] declared=['BT1', 'BT1odd', 'BT2', 'F', 'LOW', 'QD'] on_target=True
+an_fL2           rc=1 stderr=    0 fired=['BT1', 'BT1odd', 'BT2', 'F', 'LOW', 'QD'] declared=['BT1', 'BT1odd', 'BT2', 'F', 'LOW', 'QD'] on_target=True
+an_fS12          rc=1 stderr=    0 fired=['BT1', 'BT1odd', 'BT2', 'F', 'LOW', 'QD'] declared=['BT1', 'BT1odd', 'BT2', 'F', 'LOW', 'QD'] on_target=True
+assemble_third   rc=1 stderr=    0 fired=['F', 'QD'] declared=['F', 'QD'] on_target=True
+beta_moment      rc=1 stderr=    0 fired=['BETA', 'F', 'QD'] declared=['BETA', 'F', 'QD'] on_target=True
+beta_sign        rc=1 stderr=    0 fired=['BT1', 'BT1odd', 'BT3', 'F', 'LOW', 'QD', 'XR'] declared=['BT1', 'BT1odd', 'BT3', 'F', 'LOW', 'QD', 'XR'] on_target=True
+conv_stuffle     rc=1 stderr=    0 fired=['BT3', 'ES', 'F', 'LOW', 'QD', 'XR'] declared=['BT3', 'ES', 'F', 'LOW', 'QD', 'XR'] on_target=True
+hoffman_sign     rc=1 stderr=    0 fired=['ES', 'F', 'LOW', 'MZ3', 'MZ4', 'QD', 'XR'] declared=['ES', 'F', 'LOW', 'MZ3', 'MZ4', 'QD', 'XR'] on_target=True
+mid_split        rc=1 stderr=    0 fired=['ES', 'MZ2', 'MZ3'] declared=['ES', 'MZ2', 'MZ3'] on_target=True
+mv_coef          rc=1 stderr=    0 fired=['F', 'MVq', 'QD'] declared=['F', 'MVq', 'QD'] on_target=True
+no_hoffman       rc=1 stderr=    0 fired=['ES', 'F', 'LOW', 'MZ3', 'MZ4', 'QD', 'XR'] declared=['ES', 'F', 'LOW', 'MZ3', 'MZ4', 'QD', 'XR'] on_target=True
+rho_h3           rc=1 stderr=    0 fired=['BT3', 'ES', 'F', 'QD', 'XR'] declared=['BT3', 'ES', 'F', 'QD', 'XR'] on_target=True
+shuffle_drop     rc=1 stderr=    0 fired=['ES', 'F', 'LOW', 'MZ3', 'MZ4', 'QD', 'XR'] declared=['ES', 'F', 'LOW', 'MZ3', 'MZ4', 'QD', 'XR'] on_target=True
+stuffle_diag     rc=1 stderr=    0 fired=['BT3', 'ES', 'F', 'LOW', 'MZ1', 'MZ3', 'MZ4', 'QD', 'XR'] declared=['BT3', 'ES', 'F', 'LOW', 'MZ1', 'MZ3', 'MZ4', 'QD', 'XR'] on_target=True
+xr_term          rc=1 stderr=    0 fired=['BT1', 'BT1odd', 'BT2', 'LOW', 'XR'] declared=['BT1', 'BT1odd', 'BT2', 'LOW', 'XR'] on_target=True
+zeta_closed      rc=1 stderr=    0 fired=['ES', 'F', 'MZ3z', 'MZ5', 'QD', 'XR'] declared=['ES', 'F', 'MZ3z', 'MZ5', 'QD', 'XR'] on_target=True
+17 of 17 on target

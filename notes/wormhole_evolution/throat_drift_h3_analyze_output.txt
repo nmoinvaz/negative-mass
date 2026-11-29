@@ -1,0 +1,36 @@
+throat_drift_h3_analyze.py: h = 0.00353553, 0.00176777, 0.000883883, numpy 2.5.4, mutation None
+[pass] PL: planted V0 + c h^2: order 2.000000, Richardson 3.000000e-05 (V0 3e-05)
+[pass] RUNS B = 0, hk = 3: hi - lo 8.06e-13, stopped None, pair stored True, p* 9.010248163e-06
+[pass] RUNS B = 0.01, hk = 3: hi - lo 8.05e-13, stopped None, pair stored True, p* 1.021329818e-04
+[pass] RUNS B = 0.014, hk = 3: hi - lo 8.05e-13, stopped None, pair stored True, p* 1.917538247e-04
+
+  B       h            subtracted speed   dr at t = 8      unsubtracted
+  0.01    0.00353553   5.475003e-05       4.3755e-04       3.354964e-05
+  0.01    0.00176777   4.162137e-05       4.3777e-04       3.069299e-05
+  0.01    0.000883883  4.784102e-05       4.3782e-04       5.331097e-05
+  0.014   0.00353553   9.253938e-05       8.6646e-04       7.133387e-05
+  0.014   0.00176777   8.304693e-05       8.6688e-04       7.211588e-05
+  0.014   0.000883883  6.742061e-05       8.6698e-04       7.289180e-05
+  ORD (reported) B = 0.01: V at hk 1, 2, 3 = 5.475003e-05, 4.162137e-05, 4.784102e-05; differences +1.313e-05, -6.220e-06; observed order nan; Richardson (order 2) hk 1,2 3.724515e-05, hk 2,3 4.991424e-05
+  ORD (reported) B = 0.014: V at hk 1, 2, 3 = 9.253938e-05, 8.304693e-05, 6.742061e-05; differences +9.492e-06, +1.563e-05; observed order -0.719; Richardson (order 2) hk 1,2 7.988279e-05, hk 2,3 6.221184e-05
+[FAIL] REXP: the exponent of the Richardson speed between B = 0.01 and 0.014: 0.655 (hk 2, 3), 2.268 (hk 1, 2), error 1.613 (bar 0.1); against 2 (linear) and 3
+  exponent at hk = 1 (h = 0.00353553) alone: 1.560
+  exponent at hk = 2 (h = 0.00176777) alone: 2.053
+  exponent at hk = 3 (h = 0.000883883) alone: 1.020
+  post hoc (gates nothing): Richardson hk 2, 3 at each B's observed order: nan, nan; exponent nan
+
+  post hoc (gates nothing): the mode in the pair means, r = a + b tau + c tau^2 + alpha odd on t = 8 .. 14
+  B 0      hk 1: alpha -0.7707; fit rms without / with the odd term 8.45e-06 / 2.78e-08
+  B 0      hk 2: alpha -0.3729; fit rms without / with the odd term 5.05e-06 / 7.64e-09
+  B 0      hk 3: alpha +0.1610; fit rms without / with the odd term 3.01e-06 / 3.68e-09
+  B 0.01   hk 1: alpha -0.1790; fit rms without / with the odd term 2.32e-06 / 5.03e-07
+  B 0.01   hk 2: alpha -0.6975; fit rms without / with the odd term 5.75e-06 / 5.24e-07
+  B 0.01   hk 3: alpha +0.7067; fit rms without / with the odd term 5.59e-06 / 5.29e-07
+  B 0.014  hk 1: alpha -0.5300; fit rms without / with the odd term 6.64e-06 / 1.02e-06
+  B 0.014  hk 2: alpha -0.6647; fit rms without / with the odd term 8.20e-06 / 1.04e-06
+  B 0.014  hk 3: alpha -0.6472; fit rms without / with the odd term 8.29e-06 / 1.05e-06
+  mode removed, B = 0.01: V at hk 1, 2, 3 = 4.289923e-05, 4.292257e-05, 4.292816e-05; observed order 2.063; Richardson (order 2) hk 1,2 4.293035e-05, hk 2,3 4.293002e-05
+  mode removed, B = 0.014: V at hk 1, 2, 3 = 8.893815e-05, 8.898617e-05, 8.899810e-05; observed order 2.009; Richardson (order 2) hk 1,2 8.900218e-05, hk 2,3 8.900208e-05
+  mode removed: exponent of the Richardson speed between B = 0.01 and 0.014: 2.167 (hk 2, 3), 2.167 (hk 1, 2), difference 0.000; at each h alone 2.167, 2.167, 2.167
+
+failed ['REXP']; mutation None

@@ -1,0 +1,74 @@
+conical_series_radius.py sha256 bf6c9b9d080b9cdb29e339eea1d4ed8e1a65ecaacffd73dfdb19f217487421c3; python 3.14.10, sympy 1.14.0, mpmath 1.3.0, numpy 2.5.4, scipy 1.18.1; K = 60; mutate = None
+[PASS] n_printed: 32 monomials; the coefficients of F''^3, F''^2, F'', 1 equal the printed a_3, a_2, a_1, a_0 of conical_global.md section 1: differ at powers []
+    (n_printed: 0 s)
+[PASS] planted_series: 7 planted series through the same L1, L2 and verdict code, tolerance 0.02:
+    real+ (1-x/R)^(-1/2), R = 3/2: true 1.5; L1 1.5 [1.5, 1.5] signs True half 1.1e-14; L2 1.5015 [1.5011, 1.5022] half 0.00035 n_ok 9; verdict L1 (want L1); error 3e-16, L2 error 0.001; exponent -0.5 [-0.5, -0.5] (true -0.5, tolerance 0.05): True
+    real- (1+x/R)^(-1/2), R = 10/19: true 0.52632; L1 0.52632 [0.52632, 0.52632] signs True half 1.1e-14; L2 0.52686 [0.52672, 0.52709] half 0.00035 n_ok 9; verdict L1 (want L1); error 4.2e-16, L2 error 0.001; exponent -0.5 [-0.5, -0.5] (true -0.5, tolerance 0.05): True
+    real- (1+x/R)^(+2/5), R = 1/2: true 0.5; L1 0.5 [0.5, 0.5] signs True half 8e-15; L2 0.50188 [0.50139, 0.50268] half 0.0013 n_ok 9; verdict L1 (want L1); error 1.1e-15, L2 error 0.0038; exponent 0.4 [0.4, 0.4] (true 0.4, tolerance 0.05): True
+    pair near -axis, Re(1 - x e^{i th}/R)^(-1/2), R = 1, th = pi - 0.2838: true 1; L1 3.5062 [0.0021546, 3.5062] signs False half inf; L2 1.0014 [1.001, 1.002] half 0.00049 n_ok 9; verdict L2 (want L2); error 0.0014, L2 error 0.0014; exponent 447.2 [-11.87, 447.2] (true None, tolerance 0.05): True
+    pair near +axis, R = 0.37, th = 0.2838: true 0.37; L1 1.2973 [0.00079721, 1.2973] signs False half inf; L2 0.37052 [0.37038, 0.37074] half 0.00049 n_ok 9; verdict L2 (want L2); error 0.0014, L2 error 0.0014; exponent 447.2 [-11.87, 447.2] (true None, tolerance 0.05): True
+    pair R = 0.85 th = pi - 0.927 beside real- at 1 (the even solution's picture): true 0.85; L1 0.0069198 [0.0011174, 2.6888] signs False half inf; L2 0.85158 [0.85115, 0.8524] half 0.00073 n_ok 9; verdict L2 (want L2); error 0.0019, L2 error 0.0019; exponent 89.38 [-190.3, 380.3] (true None, tolerance 0.05): True
+    real- R = 10/19 under a farther pair R = 0.7: true 0.52632; L1 0.52639 [0.5253, 0.52992] signs True half 0.0044; L2 0.52749 [0.52199, 0.5281] half 0.0058 n_ok 9; verdict L1 (want L1); error 0.00015, L2 error 0.0022; exponent -0.5133 [-1.258, -0.2256] (true None, tolerance 0.05): True
+    planted collapse (seeded pseudo-random coefficients): L1 signs False half inf; L2 n_ok 2 half inf; verdict COLLAPSED (want COLLAPSED): True
+    planted even map: 1/(1 + 4 z), z = eta^2: R_z 0.25, R_eta = sqrt(R_z) = 0.5 (true 1/2): True
+    (planted_series: 90 s)
+[PASS] planted_ode: cubic N_p = (F F'' - 3 F'^2)(F'' + 1 + eta)(F'' + 4F), exact F = (1 - 19/10 eta)^(-1/2): engine coefficients equal the binomial series through eta^60: True; N_p = 0 through eta^58: True; linear at every step: True; L1 R = 0.52632, L2 R = 0.52686 (true 0.52632), verdict L1: True; integration from +-0.01 to +-0.2632 against the closed form: max |dF|, |dF'| = 3.16e-13 (tolerance 1e-10); roots near the path: [3] real, closest other root 0.87: True
+    (planted_ode: 21 s)
+[PASS] taylor: 8 members, K = 60
+    even: 1, 2/5, -22/125, 998/10625 (conical_global.md): True; coefficients to z^60; N = 0 exactly through eta^120: True; linear at every step: True; 53 s: True
+    1/10: a_2 = 47/600 (target 1/12 - g^2/2 = 47/600): True; slope of order j in a_(j+1) is 12 j (j+1) g^3 for j = 1 .. 59: True; N = 0 exactly through eta^59: True; linear at every step: True; 34 s: True
+    1/4: a_2 = 5/96 (target 1/12 - g^2/2 = 5/96): True; slope of order j in a_(j+1) is 12 j (j+1) g^3 for j = 1 .. 59: True; N = 0 exactly through eta^59: True; linear at every step: True; 32 s: True
+    1/2: a_2 = -1/24 (target 1/12 - g^2/2 = -1/24): True; slope of order j in a_(j+1) is 12 j (j+1) g^3 for j = 1 .. 59: True; N = 0 exactly through eta^59: True; linear at every step: True; 30 s: True
+    3/4: a_2 = -19/96 (target 1/12 - g^2/2 = -19/96): True; slope of order j in a_(j+1) is 12 j (j+1) g^3 for j = 1 .. 59: True; N = 0 exactly through eta^59: True; linear at every step: True; 36 s: True
+    1: a_2 = -5/12 (target 1/12 - g^2/2 = -5/12): True; slope of order j in a_(j+1) is 12 j (j+1) g^3 for j = 1 .. 59: True; N = 0 exactly through eta^59: True; linear at every step: True; 33 s: True
+    2: a_2 = -23/12 (target 1/12 - g^2/2 = -23/12): True; slope of order j in a_(j+1) is 12 j (j+1) g^3 for j = 1 .. 59: True; N = 0 exactly through eta^59: True; linear at every step: True; 36 s: True
+    4: a_2 = -95/12 (target 1/12 - g^2/2 = -95/12): True; slope of order j in a_(j+1) is 12 j (j+1) g^3 for j = 1 .. 59: True; N = 0 exactly through eta^59: True; linear at every step: True; 38 s: True
+    (taylor: 294 s)
+[PASS] symmetry: g = 1: (F(0), F'(0)) = (1, -g), (-1, g), (-1, -g) computed independently equal F(-eta), -F(-eta), -F(eta) of (1, g) through eta^30: True; g = 1/2: (F(0), F'(0)) = (1, -g), (-1, g), (-1, -g) computed independently equal F(-eta), -F(-eta), -F(eta) of (1, g) through eta^30: True
+    (symmetry: 20 s)
+[PASS] pade_precision: tolerance 1e-12
+    even: stable estimates at n = [22, 23, 24] (150 digits) and n = [22, 23, 24] (300 digits): max relative difference 0.0e+00: True
+    1/10: stable estimates at n = [22, 23, 24] (150 digits) and n = [22, 23, 24] (300 digits): max relative difference 0.0e+00: True
+    1/4: stable estimates at n = [22, 23, 24] (150 digits) and n = [22, 23, 24] (300 digits): max relative difference 0.0e+00: True
+    1/2: stable estimates at n = [22, 23, 24] (150 digits) and n = [22, 23, 24] (300 digits): max relative difference 0.0e+00: True
+    3/4: stable estimates at n = [22, 23, 24] (150 digits) and n = [22, 23, 24] (300 digits): max relative difference 0.0e+00: True
+    1: stable estimates at n = [22, 23, 24] (150 digits) and n = [22, 23, 24] (300 digits): max relative difference 0.0e+00: True
+    2: stable estimates at n = [22, 23, 24] (150 digits) and n = [22, 23, 24] (300 digits): max relative difference 0.0e+00: True
+    4: stable estimates at n = [22, 23, 24] (150 digits) and n = [22, 23, 24] (300 digits): max relative difference 0.0e+00: True
+    (pade_precision: 92 s)
+[PASS] radius: 
+    even (series in z = eta^2): L1 R = 0.85852 [0.20198, 0.95049] half-range 0.44 (settled: False), singularity at x < 0, exponent 8.5 [0.712, 110]; L2 R = 0.85724 [0.84426, 0.86832] half-range 0.014 from 9 of 9 n (settled: True), angle of the pole -1.175; verdict L2; L1 against L2: None; R_eta = 0.92587 [0.91883, 0.93184]: True (8 s)
+    1/10 (series in eta): L1 ratios change sign over the last 20 (no estimate); L2 R = 0.37111 [0.37013, 0.37609] half-range 0.008 from 9 of 9 n (settled: True), angle of the pole 0.116; verdict L2; L1 against L2: None; R_eta = 0.37111 [0.37013, 0.37609]: True (11 s)
+    1/4 (series in eta): L1 ratios change sign over the last 20 (no estimate); L2 R = 0.93246 [0.92234, 0.94276] half-range 0.011 from 9 of 9 n (settled: True), angle of the pole 0.143; verdict L2; L1 against L2: None; R_eta = 0.93246 [0.92234, 0.94276]: True (9 s)
+    1/2 (series in eta): L1 ratios change sign over the last 20 (no estimate); L2 R = 1.0017 [0.99084, 1.0155] half-range 0.012 from 9 of 9 n (settled: True), angle of the pole 2.798; verdict L2; L1 against L2: None; R_eta = 1.0017 [0.99084, 1.0155]: True (8 s)
+    3/4 (series in eta): L1 R = 0.71808 [0.59709, 1.9149] half-range 0.92 (settled: False), singularity at x < 0, exponent -0.347 [-219, 33.3]; L2 R = 0.68724 [0.68523, 0.69678] half-range 0.0084 from 9 of 9 n (settled: True), angle of the pole -2.825; verdict L2; L1 against L2: None; R_eta = 0.68724 [0.68523, 0.69678]: True (9 s)
+    1 (series in eta): L1 R = 0.51601 [0.51187, 0.56606] half-range 0.053 (settled: False), singularity at x < 0, exponent 0.901 [-12, 1.98]; L2 R = 0.52449 [0.52353, 0.53201] half-range 0.0081 from 9 of 9 n (settled: True), angle of the pole 3.142; verdict L2; L1 against L2: None; R_eta = 0.52449 [0.52353, 0.53201]: True (10 s)
+    2 (series in eta): L1 R = 0.25231 [0.252, 0.25308] half-range 0.0021 (settled: True), singularity at x < 0, exponent 0.515 [0.0796, 0.674]; L2 R = 0.25413 [0.25253, 0.25526] half-range 0.0054 from 9 of 9 n (settled: True), angle of the pole 3.142; verdict L1; L1 against L2: True; R_eta = 0.25231 [0.252, 0.25308]; #167's alpha = 2/(eta*^2 + 4) at eta* = -0.25231: 0.4922: True (13 s)
+    4 (series in eta): L1 R = 0.1253 [0.12527, 0.12534] half-range 0.00027 (settled: True), singularity at x < 0, exponent 0.5 [0.452, 0.527]; L2 R = 0.12603 [0.12583, 0.1265] half-range 0.0026 from 9 of 9 n (settled: True), angle of the pole 3.142; verdict L1; L1 against L2: True; R_eta = 0.1253 [0.12527, 0.12534]; #167's alpha = 2/(eta*^2 + 4) at eta* = -0.1253: 0.498: True (16 s)
+    (radius: 84 s)
+[PASS] integrate: DOP853 rtol 1e-13, F'' the real root nearest the series' F'', tolerance 1e-10
+    even: eta from +-0.01 to +-0.4594 (= R_lo/2), 6 points per side: max |dF|, |dF'| = 5.95e-15 at 0.0849; real roots on the path [3], closest other root (relative) 0.38; series tail at the end 3.7e-43: True
+    1/10: eta from +-0.01 to +-0.1851 (= R_lo/2), 6 points per side: max |dF|, |dF'| = 2.69e-12 at 0.1267; real roots on the path [1], closest other root (relative) inf; series tail at the end 1.5e-25: True
+    1/4: eta from +-0.01 to +-0.4612 (= R_lo/2), 6 points per side: max |dF|, |dF'| = 2.19e-14 at -0.3108; real roots on the path [1], closest other root (relative) inf; series tail at the end 1.1e-25: True
+    1/2: eta from +-0.01 to +-0.4954 (= R_lo/2), 6 points per side: max |dF|, |dF'| = 2.71e-13 at -0.0909; real roots on the path [1], closest other root (relative) inf; series tail at the end 2.8e-25: True
+    3/4: eta from +-0.01 to +-0.3426 (= R_lo/2), 6 points per side: max |dF|, |dF'| = 1.67e-13 at 0.06544; real roots on the path [1], closest other root (relative) inf; series tail at the end 7.2e-23: True
+    1: eta from +-0.01 to +-0.2618 (= R_lo/2), 6 points per side: max |dF|, |dF'| = 1.65e-13 at -0.1359; real roots on the path [1], closest other root (relative) inf; series tail at the end 1.0e-21: True
+    2: eta from +-0.01 to +-0.126 (= R_lo/2), 6 points per side: max |dF|, |dF'| = 2.34e-13 at -0.04867; real roots on the path [1], closest other root (relative) inf; series tail at the end 4.9e-22: True
+    4: eta from +-0.01 to +-0.06263 (= R_lo/2), 6 points per side: max |dF|, |dF'| = 6.39e-13 at -0.03632; real roots on the path [1], closest other root (relative) inf; series tail at the end 5.2e-22: True
+    (integrate: 1 s)
+8 checks, 0 failed []; 601 s
+[PASS] control n-c33: runs n_printed on 1; declared to fail ['n_printed'], failed ['n_printed']; N built with c33 = 3 instead of 2 (a wrong coefficient of N); 1 s
+[PASS] control ds-index: runs planted_series,planted_ode,radius on even,1/2,2; declared to fail ['planted_ode', 'planted_series', 'radius'], failed ['planted_ode', 'planted_series', 'radius']; L1 ratio c_k / c_(k-2) instead of c_k / c_(k-1) (R^2 instead of R); 257 s
+[PASS] control ds-window: runs planted_series,planted_ode,radius on even,1/2,2; declared to fail ['planted_series', 'radius'], failed ['planted_series', 'radius']; L1 fits k >= 4..12 instead of 20..40; 255 s
+[PASS] control ds-settle: runs planted_series,radius on even,1/2,2; declared to fail ['planted_series', 'radius'], failed ['planted_series', 'radius']; L1 settles without the sign test and the half-range; 235 s
+[PASS] control pade-scale: runs planted_series,planted_ode,radius on even,1/2,2; declared to fail ['planted_ode', 'planted_series', 'radius'], failed ['planted_ode', 'planted_series', 'radius']; Pade input c_k 2^k (radius halved); 267 s
+[PASS] control pade-stable: runs planted_series,radius on even,1/2,2; declared to fail ['planted_series', 'radius'], failed ['planted_series', 'radius']; Pade accepts any nearest pole (no stability filter); 235 s
+[PASS] control pade-double: runs planted_series,pade_precision on even,1/2,2; declared to fail ['pade_precision', 'planted_series'], failed ['pade_precision', 'planted_series']; Pade input coefficients rounded to double precision (the 300-digit reference is not mutated); 215 s
+[PASS] control even-map: runs planted_series on -; declared to fail ['planted_series'], failed ['planted_series']; R_eta = R_z instead of sqrt(R_z) for a series in z = eta^2; 91 s
+[PASS] control plant-series: runs planted_ode on -; declared to fail ['planted_ode'], failed ['planted_ode']; planted ODE series c_7 scaled by 1.001; 21 s
+[PASS] control ode-coef: runs planted_ode,integrate on even,1/2,2; declared to fail ['integrate', 'planted_ode'], failed ['integrate', 'planted_ode']; one coefficient of the integrated ODE scaled by 1 + 1e-4; 167 s
+[PASS] control tay-a2: runs taylor on 1,1/2; declared to fail ['taylor'], failed ['taylor']; typed target a_2 = 1/12 - g^2 instead of 1/12 - g^2/2; 64 s
+[PASS] control tay-slope: runs taylor on 1,1/2; declared to fail ['taylor'], failed ['taylor']; typed slope 12 j (j+2) g^3 instead of 12 j (j+1) g^3; 64 s
+[PASS] control tay-even: runs taylor on even; declared to fail ['taylor'], failed ['taylor']; typed even coefficient -21/125 instead of -22/125; 53 s
+[PASS] control sym-sign: runs symmetry on -; declared to fail ['symmetry'], failed ['symmetry']; mirror targets with the sign of the F(0) = -1 images flipped; 20 s
+14 of 14 controls fire on target

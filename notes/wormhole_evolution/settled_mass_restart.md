@@ -34,7 +34,9 @@ The extrapolation r_th(20) + 1.26e-3 (τ − τ₂₀) is met at t = 30 (residua
 change of speed (+1.7e-3 at t = 36, +2.8e-3 at t = 40).
 No limit of the radius is seen. If the settled mass follows r_th as it does at t < 22 (dM/dr_th = 0.277, #267's post
 hoc), the plateau at δ ≈ 1e-21 would be about 0.245 a. *Measured in #387* (`settled_mass_restart_chain.md`): the chain
-from this restart gives 0.2430 a at t_dep = 38 (δ′ = 9e-21), with dM/dr_th falling to 0.2275, so the 0.245 a is not supported.
+from this restart gives 0.2430 a at t_dep = 38 (δ′ = 9e-21), with dM/dr_th falling to 0.2275, so the 0.245 a is not supported. A second restart at t = 34 (#388, `settled_mass_restart2.md`)
+removes the mode this pair's mean carried (+2.5e-5 in r_th at t = 40, h = 0.005): r_th(40) = 1.03434, and the speed levels off at
+1.557e-3 from t ≈ 45 (grid arm, h = 0.01 and 0.005); the pair reads to t = 59 to 60.
 Eight of the 45 checks fail (the reference's own offset, the re-solve's change of the data, and the noise of a base
 realization; below); none of them touches the extrapolation or the speed.
 

@@ -256,8 +256,12 @@ and a profile with f(r_s) C² on ℝ³. The bubble moves at a constant v ≠ 0, 
   fails closure on every open set ([`bessel_closure.md`](bessel_closure.md), #162, *proved*). Conical shifts b = F(x/ρ): the ODE N = 0 has
   limits F_∞ ≠ 0 at x/ρ → ±∞, a two-parameter family with a logarithm ([`conical_limit.md`](conical_limit.md), #159),
   so localization in x is not excluded; closure fails on η > η₀ of every member ([`conical_closure.md`](conical_closure.md), #172,
-  *checked symbolically*, *conditional* on #168's Theorem B for the derivatives); whether a global bubble exists is not decided (#167:
-  none found).
+  *checked symbolically*, *conditional* on #168's Theorem B for the derivatives), on 0 < |η| < η₁ of every shift regular at η = 0
+  ([`conical_closure_eta0.md`](conical_closure_eta0.md), #349, *checked symbolically*; *conditional* on existence for the F(0) = ±1
+  family and the even solution) and, on 0 < |η| < η_end of every analytic member through η = 0, up to its first degeneration (a fold,
+  an F → 0 end, an a₃ → 0 end), for the 188 members of #167's forward map and a grid, by the meromorphy of S
+  ([`conical_degeneration.md`](conical_degeneration.md), #374, *proved* on the real-analytic interval, the ends *numerical evidence*);
+  whether a global bubble exists is not decided (#167: none found).
   Multiplicative separable shifts u = X(x)R(ρ) + v have no solution with X X′ R R′ ≠ 0
   ([`mult_classify.md`](mult_classify.md), #160, *proved*). Sums of two separable products are decided only in the
   strata of [`sum_products.md`](sum_products.md) (#169: no solution with constant ρ-coefficients or a real exponential

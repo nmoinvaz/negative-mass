@@ -129,7 +129,7 @@ Quantity: plateau mean of M_AH over the last 1.0 of x⁺ at e^{−f} = 4.0e8 (`p
 The difference from S grows steeply with D: 0.0125 a, 0.118 a², 0.754 a³. G's mass also depends on δ much more than at D = 4, and the same at the three h (DEP: 2.89e-2 at each h at D = 5; 0.291, 0.294, 0.295 at D = 6), so it is not truncation. G's
 formation radius depends on δ too (1.172 against 1.098 at D = 5; 1.736 against 1.451 at D = 6): its near-critical state is not the static throat of radius a, and the stall member drifts (#255: at D = 5 the throat radius of G's stall member
 exceeds a and grows with B; the drift has a longer time to act at smaller δ). The ratio of the settled r_AH to the formation r_AH is 0.620 and 0.624 at D = 5 for G (δ = 1e-8, 1e-6) and 0.691 and 0.719 at D = 6, against 0.544 and 0.604 for S at either δ (arithmetic on the printed first rows
-and plateaus, finest h). *Conjecture, not tested here:* the settled mass follows the stall member's size at departure, as #253 and #267 test at D = 4; D = 5, 6 are the case where it would be visible, because the δ dependence is 50 times (D = 5) and 500 times (D = 6) larger than at D = 4.
+and plateaus, finest h). *Tested in #298* ([`settled_mass_delta_d56.md`](settled_mass_delta_d56.md)): at δ = 1e-6 to 1e-11 G's settled mass is a single-valued, smooth function of the stall member's throat radius at departure (0.2350 a² to 0.3150 a² as r_th goes from 1.0815 a to 1.2698 a at D = 5; 0.5674 a³ to 1.4624 a³ from 1.288 a to 2.018 a at D = 6), not proportional to r_th^(n−1).
 G at D = 6, h = 0.00125 uses the p*ₕ bisected here; at the two other h the settled value is the same function of h (second order, RC6).
 
 ## The comparison with [ST17]
@@ -236,7 +236,7 @@ and in the "Reading" paragraph: "…and the dependence on the distance from thre
 
 ## Recommended tasks
 
-1. *G's settled mass against δ and the stall member at D = 5, 6 (#255, #267).* What: M_settled(δ) for δ = 1e-12 … 1e-4 at the two finest h, with the stall member's radius at departure (`throat_drift.py`'s measure) at each δ. Why: the dependence is 50 to 500 times larger than at D = 4.
+1. *G's settled mass against δ and the stall member at D = 5, 6 (#255, #267).* (Done in #298.) What: M_settled(δ) for δ = 1e-12 … 1e-4 at the two finest h, with the stall member's radius at departure (`throat_drift.py`'s measure) at each δ. Why: the dependence is 50 to 500 times larger than at D = 4.
    Acceptance: M_settled is one function of the member's radius at departure for six δ at both D, or the failure is reported. Depends on: #255, #267, this note.
 2. *[ST17]'s own data through the chain at n = 5, 6.* What: their pulse π₊ = c₁ exp(−c₂(x⁺ − c₃)²), c₂ = 16, c₃ = 0.7, c₁ = 0.25, 0.5, on the static Ellis wormhole of radius a₀, run through this chain; E at x⁺ = 5 and at formation, and x_H⁻. Why: their Table I columns E_i, x_H⁻.
    Acceptance: their x_H⁻ (2.26, 1.66 at n = 5; 1.92, 1.46 at n = 6) within 5 %, their E_f/E_throat = 1.00 against ours at their reading; a planted Tangherlini recovered. Depends on: this note.

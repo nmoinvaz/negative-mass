@@ -383,7 +383,11 @@ $B^{2.9}$ and $\dot r_\infty$ as $B^{3.16}$, close to an odd power, which an exp
 quasi-static, carries no flux of the normal field, and is not moved by the unstable mode; the cause of the drift is not
 established (\texttt{notes/wormhole\_evolution/throat\_drift.md}). In $D=6$ the exponent of the throat speed against $B$ rises
 from $2.1$ ($B=0.01$ to $0.014$, where the linear value is $2$) to $2.7$ ($0.04$ to $0.07$) and falls to $0.76$ ($0.15$ to $0.2$), so
-the $B^{3.16}$ of $D=5$ is a value in the middle of a curve, not a law (\texttt{notes/wormhole\_evolution/drift\_b6.md}). The linear
+the $B^{3.16}$ of $D=5$ is a value in the middle of a curve, not a law (\texttt{notes/wormhole\_evolution/drift\_b6.md}).
+The part of that speed which depends on the spacing is the static wormhole's own: tuned to $\pst(0,h)$ with no normal pulse,
+the throat radius drifts at $\dot r=-5.8330\times10^{-4}$, $-1.3335\times10^{-4}$ and $-3.2488\times10^{-5}$ at $t=8$ for $h=0.005$, $0.0025$
+and $0.00125$ (order $2.16$), and with it subtracted the exponents are $2.11$ ($0.01$ to $0.014$) and $2.30$ to $2.31$ ($0.014$ to $0.03$) at
+the three $h$ (\texttt{notes/wormhole\_evolution/drift\_b6\_static.md}). The linear
 problem constrains it. The static wormhole's
 spectrum beyond the unstable mode has no pole near the transient's fitted rate; its nearest zeros decay at rates $2.62$
 and more. The linear response of the throat radius is a power law: in $D=5$ the speed falls only as $t^{-0.21}$, from a
@@ -480,7 +484,12 @@ $M/r_{\rm th}-M_0$ is fitted by $a\gamma_1+b\gamma_1^2$ with $a=0.203$ and $b=0.
 ($7.9\times10^{-5}$ against $6\times10^{-5}$), and one over four $B$, with $B=0.125$ added afterwards, holds to $5.5\times10^{-6}$. This
 is a relation along one family, not a test that the mass depends on the member alone
 (\texttt{notes/wormhole\_evolution/settled\_mass\_b.md}). Above $B\approx0.16$ the threshold has no stall, and the chain does not
-apply.
+apply. There the bisected $p^*_h$ is not where the lasting fate changes. At $B=0.175$ and $0.2$ the data at
+$p^*_h\mp10^{-4}$ both end in an expanding throat, and a trapped region that lasts to the singularity forms only below
+$0.9946$ to $0.9949\,p^*_h$ and $0.9905$ to $0.9906\,p^*_h$ (the two $h$). This edge leaves $p^*_h$ where the stall ends: at
+$B=0.155$ it is at $p^*_h$ to the bisection's width, $2\times10^{-9}$, and at $B=0.1625$ it is $0.19$ to $0.20\,\%$ below it
+(numerical evidence on $x^\pm\le30$ at two $h$; \texttt{notes/wormhole\_evolution/settled\_mass\_prompt\_fate.md},
+\texttt{settled\_mass\_prompt\_edge.md}).
 
 Along the stall at $B=0.1$ the member the data leave is one curve in time, the same for every $\delta$, and a decade of
 $\delta$ moves the departure by $2.0$ in $t$. Its throat radius falls to $1.0029a$ at $t=14$ and then rises, at a speed that
@@ -525,6 +534,10 @@ the miss (\texttt{notes/wormhole\_evolution/settled\_mass\_second.md}). Nor does
 part subtracted and the form refitted at $10^{-3}$, $2\times10^{-3}$, $5\times10^{-3}$ and $10^{-2}$, the held-out members of the
 other two routes stay within the bar at all four, and the two of largest leverage stay beyond it at all four
 (\texttt{notes/wormhole\_evolution/settled\_mass\_eps\_scan.md}).
+Below $10^{-3}$ the miss does not go away either. At $3\times10^{-4}$ and $10^{-4}$ the third route stays within the bar, the route
+of width $0.7$ leaves it, by up to $2.7\times10^{-4}$ and $2.0\times10^{-3}$, and the largest miss on the route of width $1.5$ grows
+to $4.1\times10^{-4}$. The members of the two late routes are then read while they are still settling
+(\texttt{notes/wormhole\_evolution/settled\_mass\_eps\_below.md}).
 Refitting the form over all $24$ members, no three coefficients describe them within the bar: the smallest possible largest error is
 $7.0\times10^{-5}$, and the least-squares fit's is $9.9\times10^{-5}$, at the member closest to threshold ($\delta=10^{-12}$). That
 member's own roundoff moves its residual by $9.6\times10^{-5}$ (one standard deviation over eight ulp-noise realizations,
@@ -647,11 +660,14 @@ $0.71$ to $0.91$ over $|p-p_*|=10^{-3}$ to $10^{-9}$, as $r_{\rm th}/W$ at the d
 \item \emph{The threshold mass is finite and non-universal.} It is $0.2231a$ for S, the value of Ref.~\cite{GGS2009b},
 and $0.2355a$ for G at $\delta=10^{-8}$, still changing with $\delta$ at $10^{-12}$. It is not a function of the
 member's $(\gamma_1,r_{\rm th})$ at departure alone (\#267, \#283), and no limit as $\delta\to0$ is seen.
-Followed past the roundoff floor by restart, the tuned member's radius is still rising at $t=40$ ($1.034a$, speed
-$1.52\times10^{-3}$ at $t=36$; \#284), and the member that departs at $t=38$ ($\delta'\approx10^{-20}$) settles at
+Followed past the roundoff floor by two restarts, the tuned member's radius rises at a nearly constant speed,
+$1.556\times10^{-3}$ at $t=45$ and $1.554\times10^{-3}$ at $t=55$ ($1.057a$ there; \#284, \#388), and the member that departs at $t=38$ ($\delta'\approx10^{-20}$) settles at
 $0.2430a$, still rising by $6.7\times10^{-4}$ per decade of $\delta$, while $M/r_{\rm th}$ stays between $0.2356$ and
 $0.2357$ (\#387). The gap between the one-sided and the symmetric family grows with $D$:
 $0.0125a$, $0.118a^{2}$ and $0.755a^{3}$ in $D=4$, $5$ and $6$.
+In $D=5$ and $6$ the settled mass of the one-sided family is a single-valued, smooth function of the throat radius of the
+member it leaves at departure over $\delta=10^{-6}$ to $10^{-11}$ ($0.235a^{2}$ to $0.315a^{2}$ and $0.567a^{3}$ to $1.462a^{3}$ as
+$r_{\rm th}$ goes from $1.08a$ to $1.27a$ and from $1.29a$ to $2.02a$), but it is not proportional to $r_{\rm th}^{D-3}$ (\#298).
 \item \emph{``Settled'' means to $e^{-f}=1.57\times10^6$ on the apparent horizon}, $9.4a$ of $x^+$ after formation, not
 to the event horizon or to null infinity; the horizon flux had returned once before it died, so a later change is not
 excluded by the data.

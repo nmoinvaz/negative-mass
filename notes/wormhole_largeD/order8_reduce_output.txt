@@ -1,0 +1,203 @@
+# order8_reduce_output.txt (issue #316): the runs of record. Raw folder negative-mass-raw/I316-mac; commands in omega6_reduction.md.
+## run_05_nominal: python3 order8_reduce.py (nominal grid N = 40, w = 1/2, V = 18, 100 digits), exit status 0
+order8_reduce.py  mutate=None  parts=['sym', 'show', 'rules', 'stageA', 'cf', 'rd4', 'reduce', 'masters', 'rel', 'x1']  cgrid=False  mpmath 1.3.0  sympy 1.14.0
+PASS    TB: c_m/S (Laurent in u, 1/S = 1 + ui^2, 1/(R S) = ui^2) times S = c_m of order8.py's table, m = 1 .. 8: residuals 0 (1.8 s)
+  E1 at k = 8: alpha_7 = 4, alpha_{7-j} = 2 l^j/j! (j = 1 .. 7), beta_j = 2 c_{8-j}/S (j = 1 .. 7), beta_0 = 2 (c_8 - Omega_7)/S, l = -2 (lt - ln 2)
+  P_7: 2 terms in lt = -4*lt + 4*q
+  W_7: 3 terms in lt, ui = 2*lt*ui - 2*q*ui - 2*ui*w0
+  P_6: 2 terms in lt = -4*lt*w0 + 4*q*w0
+  W_6: 11 terms in C, lt, th, ui = 16*C + 22*lt**2*ui - 44*lt*q*ui - 8*lt*ui*w0 + 16*pi_*q + 4*pi_*w0 + 22*q**2*ui - 32*q*th + 8*q*ui*w0 - 8*th*w0 - 2*ui*w1
+  P_5: 24 terms in C, D3, lt, th, u
+  W_5: 42 terms in C, D3, K2, lt, th, ui
+  P_4: 77 terms in C, D3, K2, N2, lt, th, u
+  W_4: 124 terms in C, D3, K2, K3, N2, lt, th, ui
+  weights on L_0: 346 terms; on Y_0: 1589 terms
+  weights on L_1: 271 terms; on Y_1: 1098 terms
+  weights on L_2: 194 terms; on Y_2: 669 terms
+  weights on L_3: 113 terms; on Y_3: 378 terms
+  hypotheses of the rules: G_4 = ... = G_7 = 0 (L rule at levels 7 .. 4); Omega_0 and Omega_1 at their roots for the constants of W (W(pi/2) = 0)
+PASS    XS: the primitives P' = alpha u (L rule) and W' = beta (Y rule) at levels 7 .. 4: sympy residual 0 for each of the 8 (8 rules)
+PASS    BND: the boundary terms vanish: P7: P(0) = 0, lowest power of theta 2, lowest power of x at pi/2 0; W7: W(pi/2) = 0, lowest power of theta -1, lowest power of x 1; P6: P(0) = 0, lowest power of theta 2, lowest power of x at pi/2 0; W6: W(pi/2) = 0, lowest power of theta -1, lowest power of x 1; P5: P(0) = 0, lowest power of theta 2, lowest power of x at pi/2 0; W5: W(pi/2) = 0, lowest power of theta -1, lowest power of x 1; P4: P(0) = 0, lowest power of theta 2, lowest power of x at pi/2 0; W4: W(pi/2) = 0, lowest power of theta -1, lowest power of x 1 (20 s)
+  grid N = 40, w = 1/2, V = 18, dps 100, 36 panels; its Omega0 .. Omega5 meet the closed forms to 48.7, 48.2, 48.2, 48.9, 48.3, 48.0 digits; Omega6 = 3672259.16259439048965785936962 (28 s)
+  Omega6 = root: G8 = 2.806828601099239931338345e-87 (61 s)
+  Omega6 = 0: G8 = 46146969.62913737282121146 (75 s)
+  Omega6 = 1/2: G8 = 46146963.34595206564162498 (89 s)
+PASS    E1_8: G_8 of the hierarchy against E1's functional 4 int L_7 + 2 int (F_7 - L_7) + 2 int (S_8 - Omega_7)/S (c_m/S in its Laurent form): 49.2 digits at Omega6 = root, 50.0 digits at Omega6 = 0, 50.0 digits at Omega6 = 1/2 (bar 30, relative to the largest term)
+PASS    R_L7: L rule (E2) at level 7, the functional after against before: 49.1, 49.4, 49.4 digits at Omega6 = root, 0, 1/2 (bar 30)
+PASS    S_L7: the functional after this rule against G_8: 49.2, 49.4, 49.4 digits
+PASS    R_Y7: Y rule (E3) at level 7, the functional after against before: 50.7, 50.7, 50.7 digits at Omega6 = root, 0, 1/2 (bar 30)
+PASS    S_Y7: the functional after this rule against G_8: 49.2, 49.4, 49.4 digits
+PASS    R_L6: L rule (E2W) at level 6, the functional after against before: 49.9, 49.9, 49.9 digits at Omega6 = root, 0, 1/2 (bar 30)
+PASS    S_L6: the functional after this rule against G_8: 49.2, 49.5, 49.5 digits
+PASS    R_Y6: Y rule (E4/E5) at level 6, the functional after against before: 50.3, 50.3, 50.3 digits at Omega6 = root, 0, 1/2 (bar 30)
+PASS    S_Y6: the functional after this rule against G_8: 49.1, 49.4, 49.4 digits
+PASS    R_L5: L rule (E2W) at level 5, the functional after against before: 49.3, 49.3, 49.3 digits at Omega6 = root, 0, 1/2 (bar 30)
+PASS    S_L5: the functional after this rule against G_8: 49.5, 50.2, 50.2 digits
+PASS    R_Y5: Y rule (E4/E5) at level 5, the functional after against before: 43.4, 43.4, 43.4 digits at Omega6 = root, 0, 1/2 (bar 30)
+PASS    S_Y5: the functional after this rule against G_8: 43.4, 43.4, 43.4 digits
+PASS    R_L4: L rule (E2W) at level 4, the functional after against before: 49.7, 49.7, 49.7 digits at Omega6 = root, 0, 1/2 (bar 30)
+PASS    S_L4: the functional after this rule against G_8: 43.4, 43.4, 43.4 digits
+PASS    R_Y4: Y rule (E4/E5) at level 4, the functional after against before: 42.9, 42.9, 42.9 digits at Omega6 = root, 0, 1/2 (bar 30)
+PASS    S_Y4: the functional after this rule against G_8: 42.7, 42.7, 42.7 digits
+  (89 s)
+PASS    CF: the closed forms Y_0 .. Y_3 and L_0 .. L_3 (lt, u, th, C, D3, K2, S) against the hierarchy at the 736 of 1440 nodes with l <= l_max - 8 bar (the neglected tail beyond V): worst 100.0, 100.7, 51.5, 51.5, 100.0, 48.5, 49.5, 34.2 digits (bar 30; 11 s)
+PASS    RD4: the series (order 12) of lt, u, 1/u, th, C, D3, K2, K3, N2, D4, N3 at pi/2 (x, ln x) and at 0 against the functions at x = theta = 1/200: worst 32.4 digits (bar 25)
+  chain, integrand (171 monomials), 99 integrations by parts, boundary terms: 22 s
+PASS    RD2: 99 integrations by parts I <- I - dF (u^e, e >= 2; u; 1/u^n, n >= 2): I_final + sum dF - I has 0 terms; no u or 1/u in I_final: True; I_final has 40 monomials (22 s)
+PASS    RD1: the Laurent integrand (S = u^2/(1+u^2), exact division by 1 + u^2, Omega_0 .. Omega_5 at their closed forms, Omega_6 = 3/10) against the sum of alpha_m L_m + beta_m Y_m with the closed forms at theta = 0.2, 0.7, 1.1, 1.4: worst 49.1 digits (bar 30)
+PASS    PQ: PSLQ controls for every basis of the masters (weights 0 .. 7): w0 (1): planted recovered, perturbed nothing; w2 (1): planted recovered, perturbed nothing; w3 (1): planted recovered, perturbed nothing; w4 (1): planted recovered, perturbed nothing; w5 (2): planted recovered, perturbed nothing; w6 (2): planted recovered, perturbed nothing; w7 (3): planted recovered, perturbed nothing
+PASS    RD5: the 40 masters of I_final (u-free monomials, N2 as N2~ = N2 - c0): PSLQ at 100 digits in pi x (monomials of pi^2, z3, z5, z7 of the weight), closed form against the 145-digit value of the panel quadrature: worst 116.8 digits over 38 nonzero masters (bar 100); 2 masters are zero (<lt>, <lt C^2>: |value| <= 9.29e-120, bar 1e-85); not identified: none (0 s)
+PASS    RD3: the slope of sum B[F] + <I_final> in Omega_6 is -4*pi_ (exact; -4 pi expected); sum B[F] over the 99 steps = 0
+PASS    LN2: f7 = Omega_6 + sum Omega_j (4 ln 2)^(6-j)/(6-j)! + (4 ln 2)^7/7! from the reduction: d f7/d(ln 2) = 0; f7 = 7656704*pi_**6/2835 + 328672*pi_**4*z3/45 - 74752*pi_**4/5 + 30720*pi_**2*z3 - 2176*pi_**2*z5 + 36864*z3**2 + 565248*z3 - 307200*z5 + 974336*z7
+PASS    RD7: Omega_6 of the reduction = 3672259.162594390489657859369620626570276 against the hierarchy's own Omega_6 = 3672259.162594390489657859369620626570276 (grid N = 40, w = 1/2, V = 18): 49.0 digits (bar 38)
+PASS    RD6: G_8(Omega_6 = 0) = quadrature of the Laurent integrand 46146969.6291373728212114557204 against sum B[F] + quadrature of I_final 46146969.6291373728212114557204: 30.4 digits (bar 30)
+PASS    BETA: J~_n = int ln^n(2 cos th) = n! [a^n] (pi/2) Gamma(a+1)/Gamma(a/2+1)^2 (sympy, exact; Beta function) against PSLQ's closed form of <lt^n>, n = 0 .. 7: differ at none
+PASS    C0: the terms N2 lt^k of I_final (lt^3, lt^2, lt^1, lt^0) have the coefficient Q = sum c_k J~_k of the alternating constant c0 = Jn2 - pi^4/160 in <I_final>: Q = 0 (sympy, with J~_0 .. J~_3 of the Beta function)
+PASS    REL: 44 exact IBP relations <F'> = B[F] (F odd, lt-free, weight <= 8) among the 78 even monomials of weight <= 7: every pivot row holds on the panel quadrature values to 99.0 digits; I_final reduces to 20 independent masters plus a constant, and the reduced sum equals the original to 130.0 digits (bar 85, relative to the largest term or to 1; 0 s)
+PASS    MVR: 105 masters of the generators lt, th, C, D3, D4, A5, B6, A7, K2, S12, S13 of weight <= 7 from the exact relations (complex Beta function; mean values of f^a prod L_n^k S12^i S13^j; IBP of odd lt-free F): 54 masters of the data are derived (no free symbol) and agree with the 145-digit quadrature to 118.2 digits (bar 100); 16 depend on the four free weight-7 masters lt^3*th*K2, lt^4*D3, lt^4*P12, lt^4*th*C; the coefficients of the free masters in Omega_6 x pi are rational numbers ['98304', '69632/3', '-24576', '-147456'] (4 s)
+  identified (PSLQ, 100 digits, basis pi x {pi^4 z3, pi^2 z5, z7}): F1: den -384 {'(2, 1, 0, 0)': 43, '(1, 0, 1, 0)': -48, '(0, 0, 0, 1)': -7560}; F2: den -320 {'(2, 1, 0, 0)': 43, '(1, 0, 1, 0)': 20, '(0, 0, 0, 1)': -5400}; F3: den 384 {'(2, 1, 0, 0)': -16, '(1, 0, 1, 0)': 48, '(0, 0, 0, 1)': 837}; F5: den 960 {'(2, 1, 0, 0)': -19, '(1, 0, 1, 0)': 120, '(0, 0, 0, 1)': 1050}
+  Omega_6 with the four masters as symbols: 98304*M_3_1_0_0_0_0_0_0_1_0_0_0/pi_ - 24576*M_4_0_0_0_0_0_0_0_0_1_0_0/pi_ + 69632*M_4_0_0_1_0_0_0_0_0_0_0_0/(3*pi_) - 147456*M_4_1_1_0_0_0_0_0_0_0_0_0/pi_ + 155248*pi_**6*q/315 + 7656704*pi_**6/2835 - 704*pi_**4*q**3/135 - 19456*pi_**4*q**2/45 - 157696*pi_**4*q/45 - 56512*pi_**4*z3/15 - 74752*pi_**4/5 - 256*pi_**2*q**5/45 - 1280*pi_**2*q**2*z3 + 1024*pi_**2*q*z3/3 + 30720*pi_**2*z3 - 70528*pi_**2*z5/3 - 1024*q**7/315 + 2560*q**4*z3/3 + 4096*q**3*z3 + 24576*q**2*z3 - 83456*q**2*z5 - 12800*q*z3**2 + 147456*q*z3 - 296960*q*z5 + 36864*z3**2 + 565248*z3 - 307200*z5 + 2618624*z7
+  the independent masters of I_final after the IBP relations (value; provenance):
+    <lt*th^2> (weight 3) = -pi_*z3/4;  complex Beta function
+    <lt*th*C> (weight 4) = -pi_**5/1440;  exact relations (mean values, IBP, Beta)
+    <lt^2*th^2> (weight 4) = 11*pi_**5/1440;  complex Beta function
+    <lt^4> (weight 4) = 19*pi_**5/480;  complex Beta function
+    <lt^2*D3> (weight 5) = -5*pi_**3*z3/96 + 5*pi_*z5/4;  exact relations (mean values, IBP, Beta)
+    <lt^2*th*C> (weight 5) = -pi_**3*z3/16 + 7*pi_*z5/8;  exact relations (mean values, IBP, Beta)
+    <lt^3*th^2> (weight 5) = -pi_**3*z3/8 - 3*pi_*z5/4;  complex Beta function
+    <lt^5> (weight 5) = -5*pi_**3*z3/8 - 45*pi_*z5/4;  complex Beta function
+    <lt^2*C^2> (weight 6) = -19*pi_**7/18144 + 3*pi_*z3**2/4;  exact relations (mean values, IBP, Beta)
+    <lt^2*th*K2> (weight 6) = 23*pi_**7/181440 + 3*pi_*z3**2/16;  exact relations (mean values, IBP, Beta)
+    <lt^3*D3> (weight 6) = -11*pi_**7/3780 + 9*pi_*z3**2/16;  exact relations (mean values, IBP, Beta)
+    <lt^6> (weight 6) = 275*pi_**7/2688 + 45*pi_*z3**2/4;  complex Beta function
+    <lt*th*C*D3> (weight 7) = -pi_**5*z3/1920 + 11*pi_**3*z5/48 - 157*pi_*z7/64;  exact relations + identified free masters
+    <lt*th^2*C^2> (weight 7) = pi_**3*z5/8 - 43*pi_*z7/32;  exact relations + identified free masters
+    <lt^2*C*K2> (weight 7) = -19*pi_**5*z3/960 + pi_**3*z5/8 + 35*pi_*z7/32;  exact relations + identified free masters
+    <lt^2*th*K3> (weight 7) = -41*pi_**5*z3/1920 + 5*pi_**3*z5/64 + 81*pi_*z7/64;  exact relations + identified free masters
+    <lt^3*C^2> (weight 7) = -13*pi_**5*z3/80 + 5*pi_**3*z5/8 + 399*pi_*z7/32;  exact relations + identified free masters
+    <lt^3*th*K2> (weight 7) = -pi_**5*z3/24 + pi_**3*z5/8 + 279*pi_*z7/128;  exact relations + identified free masters
+    <lt^4*D3> (weight 7) = -43*pi_**5*z3/384 + pi_**3*z5/8 + 315*pi_*z7/16;  exact relations + identified free masters
+    <lt^7> (weight 7) = -133*pi_**5*z3/64 - 315*pi_**3*z5/16 - 2835*pi_*z7/8;  complex Beta function
+  X1 on the Omega_6 of the relations route:
+PASS    X1b: the Omega_6 assembled from the exact relations with four identified masters minus #282's closed form: 0
+PASS    X1: the reduction's Omega_6 and f7 against #282's closed forms (omega6.md): (a) exact: Omega_6 difference = 0, f7 difference = 0; (b) numerical at 125 digits: Omega_6 130.0, f7 130.0 digits (bar 100); Omega_6 = 3672259.16259439048965785936962062657027623668409099035239493
+
+36 passed, 0 failed of 36 checks; 254 s
+
+## masters_119_ident.txt
+# the 78 even masters <lt^a th^j C^c D3^d K2^k K3^m N2~^n> of weight <= 7, PSLQ at 100 digits (grid N = 80, w = 1/4, V = 34, 150 digits): value/pi = sum coef b / den, b = pi^(2a) z3^b z5^c z7^d as (a, b, c, d)
+1: weight 0, den 2, {'(0, 0, 0, 0)': 1}
+lt: zero
+th^2: weight 2, den -24, {'(1, 0, 0, 0)': -1}
+lt^2: weight 2, den -24, {'(1, 0, 0, 0)': -1}
+D3: weight 3, den -8, {'(0, 1, 0, 0)': -3}
+th*C: weight 3, den -4, {'(0, 1, 0, 0)': -1}
+lt*th^2: weight 3, den 4, {'(0, 1, 0, 0)': -1}
+lt^3: weight 3, den -4, {'(0, 1, 0, 0)': 3}
+N2~: weight 4, den -576, {'(2, 0, 0, 0)': -1}
+C^2: weight 4, den -360, {'(2, 0, 0, 0)': -1}
+th*K2: weight 4, den -720, {'(2, 0, 0, 0)': -1}
+th^4: weight 4, den -160, {'(2, 0, 0, 0)': -1}
+lt*D3: weight 4, den 360, {'(2, 0, 0, 0)': -1}
+lt*th*C: weight 4, den 1440, {'(2, 0, 0, 0)': -1}
+lt^2*th^2: weight 4, den -1440, {'(2, 0, 0, 0)': -11}
+lt^4: weight 4, den 480, {'(2, 0, 0, 0)': 19}
+C*K2: weight 5, den -16, {'(1, 1, 0, 0)': -1, '(0, 0, 1, 0)': 10}
+th*K3: weight 5, den -32, {'(1, 1, 0, 0)': 1, '(0, 0, 1, 0)': -12}
+th^2*D3: weight 5, den 32, {'(1, 1, 0, 0)': 1, '(0, 0, 1, 0)': 8}
+th^3*C: weight 5, den -16, {'(1, 1, 0, 0)': -1, '(0, 0, 1, 0)': 6}
+lt*N2~: weight 5, den 32, {'(1, 1, 0, 0)': -1, '(0, 0, 1, 0)': 10}
+lt*C^2: zero
+lt*th*K2: weight 5, den 8, {'(0, 0, 1, 0)': -1}
+lt*th^4: weight 5, den 8, {'(1, 1, 0, 0)': -1, '(0, 0, 1, 0)': 6}
+lt^2*D3: weight 5, den 96, {'(1, 1, 0, 0)': -5, '(0, 0, 1, 0)': 120}
+lt^2*th*C: weight 5, den 16, {'(1, 1, 0, 0)': -1, '(0, 0, 1, 0)': 14}
+lt^3*th^2: weight 5, den 8, {'(1, 1, 0, 0)': -1, '(0, 0, 1, 0)': -6}
+lt^5: weight 5, den -8, {'(1, 1, 0, 0)': 5, '(0, 0, 1, 0)': 90}
+K2^2: weight 6, den -362880, {'(3, 0, 0, 0)': -223, '(0, 2, 0, 0)': 136080}
+D3^2: weight 6, den 30240, {'(3, 0, 0, 0)': 8, '(0, 2, 0, 0)': 8505}
+C*K3: weight 6, den 15120, {'(3, 0, 0, 0)': 22, '(0, 2, 0, 0)': -14175}
+th*C*D3: weight 6, den -15120, {'(3, 0, 0, 0)': 1, '(0, 2, 0, 0)': -4725}
+th^2*N2~: weight 6, den 241920, {'(3, 0, 0, 0)': 23, '(0, 2, 0, 0)': 15120}
+th^2*C^2: weight 6, den -18144, {'(3, 0, 0, 0)': -5}
+th^3*K2: weight 6, den -2016, {'(3, 0, 0, 0)': -1, '(0, 2, 0, 0)': 378}
+th^6: weight 6, den -896, {'(3, 0, 0, 0)': -1}
+lt*C*K2: weight 6, den 72576, {'(3, 0, 0, 0)': 19, '(0, 2, 0, 0)': -13608}
+lt*th*K3: weight 6, den 34560, {'(3, 0, 0, 0)': -1, '(0, 2, 0, 0)': 3240}
+lt*th^2*D3: weight 6, den 90720, {'(3, 0, 0, 0)': -19, '(0, 2, 0, 0)': -28350}
+lt*th^3*C: weight 6, den 24192, {'(3, 0, 0, 0)': -5}
+lt^2*N2~: weight 6, den 725760, {'(3, 0, 0, 0)': -257, '(0, 2, 0, 0)': 272160}
+lt^2*C^2: weight 6, den -18144, {'(3, 0, 0, 0)': 19, '(0, 2, 0, 0)': -13608}
+lt^2*th*K2: weight 6, den 181440, {'(3, 0, 0, 0)': 23, '(0, 2, 0, 0)': 34020}
+lt^2*th^4: weight 6, den -8064, {'(3, 0, 0, 0)': -5, '(0, 2, 0, 0)': -6048}
+lt^3*D3: weight 6, den -15120, {'(3, 0, 0, 0)': 44, '(0, 2, 0, 0)': -8505}
+lt^3*th*C: weight 6, den -120960, {'(3, 0, 0, 0)': 169, '(0, 2, 0, 0)': -90720}
+lt^4*th^2: weight 6, den -4480, {'(3, 0, 0, 0)': -33, '(0, 2, 0, 0)': -6720}
+lt^6: weight 6, den 2688, {'(3, 0, 0, 0)': 275, '(0, 2, 0, 0)': 30240}
+K2*K3: weight 7, den 1920, {'(2, 1, 0, 0)': 91, '(1, 0, 1, 0)': -390, '(0, 0, 0, 1)': -6615}
+D3*N2~: weight 7, den 11520, {'(2, 1, 0, 0)': 31, '(1, 0, 1, 0)': 360, '(0, 0, 0, 1)': -5040}
+C^2*D3: weight 7, den 480, {'(2, 1, 0, 0)': 1, '(1, 0, 1, 0)': -80, '(0, 0, 0, 1)': 840}
+th*D3*K2: weight 7, den -960, {'(2, 1, 0, 0)': 1, '(1, 0, 1, 0)': 40, '(0, 0, 0, 1)': -720}
+th*C*N2~: weight 7, den -5760, {'(2, 1, 0, 0)': -11, '(1, 0, 1, 0)': -30, '(0, 0, 0, 1)': 900}
+th*C^3: weight 7, den -32, {'(1, 0, 1, 0)': 12, '(0, 0, 0, 1)': -129}
+th^2*C*K2: weight 7, den -576, {'(2, 1, 0, 0)': -7, '(1, 0, 1, 0)': 84, '(0, 0, 0, 1)': -99}
+th^3*K3: weight 7, den 128, {'(2, 1, 0, 0)': 1, '(1, 0, 1, 0)': 6, '(0, 0, 0, 1)': -180}
+th^4*D3: weight 7, den -640, {'(2, 1, 0, 0)': -3, '(1, 0, 1, 0)': -80, '(0, 0, 0, 1)': 480}
+th^5*C: weight 7, den 64, {'(2, 1, 0, 0)': 1, '(1, 0, 1, 0)': -20, '(0, 0, 0, 1)': 120}
+lt*K2^2: weight 7, den -960, {'(2, 1, 0, 0)': -19, '(1, 0, 1, 0)': 120, '(0, 0, 0, 1)': 1050}
+lt*D3^2: weight 7, den -240, {'(2, 1, 0, 0)': 1, '(1, 0, 1, 0)': -80, '(0, 0, 0, 1)': 840}
+lt*C*K3: weight 7, den 640, {'(2, 1, 0, 0)': 26, '(1, 0, 1, 0)': -100, '(0, 0, 0, 1)': -1995}
+lt*th*C*D3: weight 7, den 1920, {'(2, 1, 0, 0)': -1, '(1, 0, 1, 0)': 440, '(0, 0, 0, 1)': -4710}
+lt*th^2*N2~: weight 7, den -5760, {'(2, 1, 0, 0)': 46, '(1, 0, 1, 0)': -390, '(0, 0, 0, 1)': -405}
+lt*th^2*C^2: weight 7, den 32, {'(1, 0, 1, 0)': 4, '(0, 0, 0, 1)': -43}
+lt*th^3*K2: weight 7, den 1920, {'(2, 1, 0, 0)': -4, '(0, 0, 0, 1)': -135}
+lt*th^6: weight 7, den 64, {'(2, 1, 0, 0)': -3, '(1, 0, 1, 0)': 60, '(0, 0, 0, 1)': -360}
+lt^2*C*K2: weight 7, den 960, {'(2, 1, 0, 0)': -19, '(1, 0, 1, 0)': 120, '(0, 0, 0, 1)': 1050}
+lt^2*th*K3: weight 7, den 1920, {'(2, 1, 0, 0)': -41, '(1, 0, 1, 0)': 150, '(0, 0, 0, 1)': 2430}
+lt^2*th^2*D3: weight 7, den 5760, {'(2, 1, 0, 0)': -23, '(1, 0, 1, 0)': 2160, '(0, 0, 0, 1)': -10620}
+lt^2*th^3*C: weight 7, den -960, {'(2, 1, 0, 0)': 31, '(1, 0, 1, 0)': -420, '(0, 0, 0, 1)': 360}
+lt^3*N2~: weight 7, den -384, {'(2, 1, 0, 0)': 20, '(1, 0, 1, 0)': -78, '(0, 0, 0, 1)': -1323}
+lt^3*C^2: weight 7, den -160, {'(2, 1, 0, 0)': 26, '(1, 0, 1, 0)': -100, '(0, 0, 0, 1)': -1995}
+lt^3*th*K2: weight 7, den 384, {'(2, 1, 0, 0)': -16, '(1, 0, 1, 0)': 48, '(0, 0, 0, 1)': 837}
+lt^3*th^4: weight 7, den -64, {'(2, 1, 0, 0)': 5, '(1, 0, 1, 0)': 12, '(0, 0, 0, 1)': -360}
+lt^4*D3: weight 7, den -384, {'(2, 1, 0, 0)': 43, '(1, 0, 1, 0)': -48, '(0, 0, 0, 1)': -7560}
+lt^4*th*C: weight 7, den -320, {'(2, 1, 0, 0)': 43, '(1, 0, 1, 0)': 20, '(0, 0, 0, 1)': -5400}
+lt^5*th^2: weight 7, den -192, {'(2, 1, 0, 0)': 41, '(1, 0, 1, 0)': 300, '(0, 0, 0, 1)': 1080}
+lt^7: weight 7, den -64, {'(2, 1, 0, 0)': 133, '(1, 0, 1, 0)': 1260, '(0, 0, 0, 1)': 22680}
+
+## controls of record (ctl_*, --cgrid): checks that fire, against declared_targets.json (README amendment A1)
+P4_const     rc=1 stderr=    0  fired: BND R_L4 S_L4 S_Y4   ON TARGET
+P4_drop      rc=1 stderr=    0  fired: BND R_L4 S_L4 S_Y4 XS   ON TARGET
+P5_const     rc=1 stderr=    0  fired: BND R_L5 S_L4 S_L5 S_Y4 S_Y5   ON TARGET
+P5_drop      rc=1 stderr=    0  fired: R_L5 R_Y4 R_Y5 S_L4 S_L5 S_Y4 S_Y5 XS   ON TARGET
+P6_const     rc=1 stderr=    0  fired: BND R_L6 S_L4 S_L5 S_L6 S_Y4 S_Y5 S_Y6   ON TARGET
+P6_drop      rc=1 stderr=    0  fired: BND R_L6 S_L4 S_L5 S_L6 S_Y4 S_Y5 S_Y6 XS   ON TARGET
+P7_const     rc=1 stderr=    0  fired: BND R_L7 S_L4 S_L5 S_L6 S_L7 S_Y4 S_Y5 S_Y6 S_Y7   ON TARGET
+P7_drop      rc=1 stderr=    0  fired: BND R_L7 S_L4 S_L5 S_L6 S_L7 S_Y4 S_Y5 S_Y6 S_Y7 XS   ON TARGET
+W4_const     rc=1 stderr=    0  fired: BND R_Y4 S_Y4   ON TARGET
+W4_drop      rc=1 stderr=    0  fired: BND R_Y4 S_Y4 XS   ON TARGET
+W5_const     rc=1 stderr=    0  fired: BND R_L4 R_Y4 R_Y5 S_L4 S_Y4 S_Y5   ON TARGET
+W5_drop      rc=1 stderr=    0  fired: R_Y5 S_L4 S_Y4 S_Y5 XS   ON TARGET
+W6_const     rc=1 stderr=    0  fired: BND R_L4 R_L5 R_Y4 R_Y5 R_Y6 S_L4 S_L5 S_Y4 S_Y5 S_Y6   ON TARGET
+W6_drop      rc=1 stderr=    0  fired: R_Y6 S_L4 S_L5 S_Y4 S_Y5 S_Y6 XS   ON TARGET
+W7_const     rc=1 stderr=    0  fired: BND R_L4 R_L5 R_L6 R_Y4 R_Y5 R_Y6 R_Y7 S_L4 S_L5 S_L6 S_Y4 S_Y5 S_Y6 S_Y7   ON TARGET
+W7_drop      rc=1 stderr=    0  fired: R_Y7 S_L4 S_L5 S_L6 S_Y4 S_Y5 S_Y6 S_Y7 XS   ON TARGET
+c0_N2        rc=1 stderr=    0  fired: C0 RD2 RD6 RD7 X1 X1b   ON TARGET
+cS_drop      rc=1 stderr=    0  fired: E1_8 R_L4 R_L5 R_L6 R_L7 S_L4 S_L5 S_L6 S_L7 S_Y4 S_Y5 S_Y6 S_Y7 TB   ON TARGET
+cf_L3        rc=1 stderr=    0  fired: C0 CF LN2 RD6 RD7 X1 X1b   ON TARGET
+cf_Y3        rc=1 stderr=    0  fired: CF RD2 RD5   ON TARGET
+e1_sign      rc=1 stderr=    0  fired: E1_8 S_L4 S_L5 S_L6 S_L7 S_Y4 S_Y5 S_Y6 S_Y7   ON TARGET
+l7_alpha     rc=1 stderr=    0  fired: E1_8 S_L4 S_L5 S_L6 S_L7 S_Y4 S_Y5 S_Y6 S_Y7   ON TARGET
+ln2_leak     rc=1 stderr=    0  fired: LN2 RD7 X1   ON TARGET
+mv_beta      rc=1 stderr=    0  fired: MVR   ON TARGET
+mv_ibp       rc=1 stderr=    0  fired: MVR   ON TARGET
+mv_mean      rc=1 stderr=    0  fired: MVR   ON TARGET
+nominal      rc=0 stderr=    0  fired: (none)   ON TARGET
+rd_B         rc=1 stderr=    0  fired: LN2 RD6 RD7 X1   ON TARGET
+rd_J7        rc=1 stderr=    0  fired: BETA   ON TARGET
+rd_Om5       rc=1 stderr=    0  fired: LN2 RD1 RD7 X1 X1b   ON TARGET
+rd_kit       rc=1 stderr=    0  fired: RD4   ON TARGET
+rd_master    rc=1 stderr=    0  fired: RD5 RD7 X1 X1b   ON TARGET
+rd_step      rc=1 stderr=    0  fired: LN2 RD2 RD6 RD7 X1   ON TARGET
+rel_rhs      rc=1 stderr=    0  fired: REL X1b   ON TARGET
+34 of 34 on target

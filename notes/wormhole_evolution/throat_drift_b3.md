@@ -43,14 +43,16 @@ the declared 16.
 - **B04.** ṙ∞(0.04) at the three h (δ = 1e-10) is 1.41614e-3, 1.43420e-3 and 1.43554e-3: observed order 3.8, Richardson 1.43565e-3.
   So #255's B = 0.04 point is reproduced at a third h. At h = 0.00707 the δ = 1e-12 pair's longer window (to t = 14.6 against 11.9)
   gives 1.4712e-3, 3.9 % higher. That is a window effect, so #255's ṙ∞ depends on where its window ends: the speed is not yet constant
-  by t = 12. At D = 4, #284 found the same: the speed still rising to t = 36.
+  by t = 12. At D = 4, #284 found the same: the speed still rising to t = 36 (#388: it levels off at 1.557e-3 from t ≈ 45).
 - The mutation `inf_scale` (×2 on B = 0.03's ṙ∞) moves the [0.03, 0.04] exponent by −2.41, as computed.
 
 ## What it changes
 
 The |B|³ law of #255 (from B ≥ 0.04 with a window ending at t = 12) is not confirmed below B = 0.04. The speed's exponent there lies
 between 2.2 and 2.8 and falls toward smaller B, consistent with a crossover to the linear theory's B² (#272, #325) at small B. It is
-not established at the precision here.
+not established at the precision here. *Update from #393* ([`throat_drift_h3.md`](throat_drift_h3.md)): these pair means carry the unstable mode at
+p*ₕ's roundoff offset (α = −0.77 … +0.71 of the odd part); with it removed post hoc, the speed converges at second order over three h
+and the exponent between B = 0.01 and 0.014 is 2.17.
 
 ## Recommended tasks
 
