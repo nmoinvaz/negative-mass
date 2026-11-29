@@ -53,7 +53,7 @@ V is #392's subtracted speed, (dr(14) − dr(8))/(τ(14) − τ(8)) with dr = r_
 
 ## Recommended tasks
 
-1. *The mode-removed reading, declared.* What: fit and remove α·odd (the form above, window t = 8 to 14) at B = 0.01, 0.014, 0.03,
+1. *The mode-removed reading, declared.* (Done in #431, [`throat_drift_modefree.md`](throat_drift_modefree.md): passes; exponents 2.167, 2.442, 2.874.) What: fit and remove α·odd (the form above, window t = 8 to 14) at B = 0.01, 0.014, 0.03,
    0.04 and at hk = 1, 2, 3 where stored; a planted pair with a known α and a known drift through the same fit first. Why: here it was
    found after the declared test failed. Acceptance: the observed order in (1.5, 2.5) at each B with three h; the exponent between
    adjacent B with error below 0.05; the planted α and drift recovered to 1e-3 relative. Stored runs only.

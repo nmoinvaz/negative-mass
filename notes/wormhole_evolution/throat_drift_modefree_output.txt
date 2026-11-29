@@ -1,0 +1,21 @@
+throat_drift_modefree.py: raw /Users/nathan/Source/negative-mass-raw, mutation None
+[pass] PL: planted alpha 0.5, drift 2e-5: recovered alpha 0.50000000, b 2.00000000e-05
+
+  B       hk  h            alpha_B     alpha_0     V (mode removed, B = 0 subtracted)
+  0.01    1   0.00353553   -0.1790     -0.7707     4.289923e-05
+  0.01    2   0.00176777   -0.6975     -0.3729     4.292257e-05
+  0.01    3   0.000883883  +0.7067     +0.1610     4.292816e-05
+  0.014   1   0.00353553   -0.5300     -0.7707     8.893815e-05
+  0.014   2   0.00176777   -0.6647     -0.3729     8.898617e-05
+  0.014   3   0.000883883  -0.6472     +0.1610     8.899810e-05
+  0.03    1   0.00353553   -0.3944     -0.7707     5.721298e-04
+  0.03    2   0.00176777   +0.1235     -0.3729     5.723907e-04
+  0.04    1   0.00353553   -0.0340     -0.7707     1.307947e-03
+  0.04    2   0.00176777   -0.0424     -0.3729     1.308445e-03
+[pass] ORD B = 0.01: observed order over hk 1, 2, 3: 2.063 (V 4.289923e-05, 4.292257e-05, 4.292816e-05); Richardson hk 1,2 4.293035e-05, hk 2,3 4.293002e-05
+[pass] ORD B = 0.014: observed order over hk 1, 2, 3: 2.009 (V 8.893815e-05, 8.898617e-05, 8.899810e-05); Richardson hk 1,2 8.900218e-05, hk 2,3 8.900208e-05
+[pass] EXP [0.01, 0.014]: exponent 2.167, error 0.000 (bar 0.05; Richardson hk 2,3; error against hk 1,2)
+[pass] EXP [0.014, 0.03]: exponent 2.442, error 0.000 (bar 0.05; hk 2; error against hk 1)
+[pass] EXP [0.03, 0.04]: exponent 2.874, error 0.000 (bar 0.05; hk 2; error against hk 1)
+
+failed []; mutation None
