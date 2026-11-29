@@ -35,6 +35,7 @@ LD = os.path.join(HERE, "..", "..", "notes", "wormhole_largeD")
 MUTATIONS = {
     "k_D4": ("expansion", "1/H linear in tau: k = 2.0000, tau_s = 17.8902", "1/H linear in tau: k = 2.0001, tau_s = 17.8902"),
     "settled_G": ("settled_g", "delta = 1e-8: 0.235548", "delta = 1e-8: 0.235648"),
+    "chain_M38": ("rchain", "1.530e-03  0.243018", "1.530e-03  0.244018"),
     "member_M12": ("member", "      12  0.237622   0.047732", "      12  0.237722   0.047732"),
     "spectrum_zero": ("spectrum", "zero at W = -2.61874 +0.15269i", "zero at W = -1.61874 +0.15269i"),
     "route_W3": ("route", "-7.55e-04   0.240723      +7.11e-05", "-7.55e-04   0.240723      +5.11e-05"),
@@ -85,6 +86,9 @@ SRC = {
     "scaling": read(EV, "throat_scaling_output.txt"),
     "massb": read(EV, "settled_mass_b_output.txt"),
     "member": read(EV, "settled_mass_member_output.txt"),
+    "restart": read(EV, "settled_mass_restart_output.txt"),
+    "rchain": read(EV, "settled_mass_restart_chain_output.txt"),
+    "rchain_t": read(EV, "settled_mass_restart_chain_tables_output.txt"),
     "spectrum": read(EV, "ellis_spectrum_output.txt"),
     "route": read(EV, "settled_mass_route_output.txt"),
     "d56": read(EV, "settled_mass_d56_output.txt"),
@@ -660,6 +664,19 @@ tdv = {int(e): float(t) for e, t in re.findall(r"e = (\d+): T [0-9./]+, t_dep ([
 td = [round(tdv[e + 1] - tdv[e], 3) for e in range(7, 12)]
 check(all(f"{x:.1f}" == "2.0" for x in td), f"t_dep gains 2.0 per decade at h = 0.005 (delta = 1e-7 ... 1e-12): {td}")
 printed("moves the departure by $2.0$ in $t$", "t_dep per decade")
+
+# #284, #387: the restart past the roundoff floor and the chain from its corner (h = 0.005, grid arm)
+rso = SRC["restart"].split("EXT[0.005,grid]", 1)[1]
+r40 = re.search(r"grid: gamma_1 at t = 24: .*?r_th at 40 = ([0-9.]+);", rso)
+v36 = re.search(r"grid: dr_th/dtau at t = 18: .*?36: \+([0-9.e-]+)", rso)
+check(r40 is not None and v36 is not None, "#284's r_th(40) and speed at t = 36 (h = 0.005, grid)")
+printed(f"rising at $t=40$ (${float(r40[1]):.3f}a$, speed\n${sci(float(v36[1]), 2)}$ at $t=36$; \\#284)", "#284's r_th(40) and speed(36)")
+m38 = re.search(r"^\s+0\.005\s+grid\s+38\s+\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+([0-9.]+)\s", SRC["rchain"], re.M)
+dec387 = re.search(r"h = 0\.005: slope .*?i\.e\. ([0-9.e-]+) per decade of delta", SRC["rchain_t"])
+mr = [float(x) for x in re.findall(r"^\s+0\.005\s+grid\s+\d+\s+([0-9.]+)\s+[0-9.]+\s+[0-9.e-]+\s", SRC["rchain"].split("== Post hoc (gates nothing): M / r_th", 1)[1], re.M)]
+check(m38 is not None and dec387 is not None and len(mr) == 9, f"#387's M(38), dM per decade and nine M / r_th rows ({len(mr)})")
+printed(f"settles at\n${float(m38[1]):.4f}a$, still rising by ${sci(float(dec387[1]), 1)}$ per decade of $\\delta$", "#387's M at t_dep = 38 and its rise per decade")
+printed(f"stays between ${min(mr):.4f}$ and\n${max(mr):.4f}$ (\\#387)", "#387's M / r_th range, t_dep = 22 .. 38")
 
 # #272: the linear spectrum beyond the unstable mode (notes/wormhole_evolution/ellis_spectrum_output.txt)
 so = SRC["spectrum"]
