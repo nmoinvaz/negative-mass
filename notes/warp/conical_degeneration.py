@@ -19,6 +19,7 @@ is conical_closure's `pair` and `EB`, evaluated at 40 digits on the states of th
 Checks (a failed check is a result; --mutate=NAME runs one control): see CHECKS below and the README of the raw folder.
 Usage: conical_degeneration.py [--no-controls] [--mutate=NAME] [--only=check1,check2] [--controls=n1,n2 [--skip-baseline]] [--logdir=DIR]
 Exit 1 if a check fails or a control does not fire on its target only."""
+import json
 import os
 import subprocess
 import sys
@@ -51,7 +52,18 @@ MUTATIONS = {
     "ev-kappa": (["planted_kappa"], "the kappa event is F^2 - eta^2 - 1.01"),
     "s-f3": (["planted_S"], "the third derivative of F in S = 4 h E has the opposite sign"),
     "an-run": (["planted_analyzer"], "the flat-run length is infinite"),
+    "real-f1": (["members_C"], "route A's F' = 0 event is F' - 1e-3"),
+    "crate-sig": (["members_C"], "route C's Sigma uses the square's F'^2 eta in place of 2 F'^2 eta"),
+    "real-end": (["members_C"], "route A's end eta* is shifted by 1e-6"),
+    "real-state": (["members_C"], "route A's F' is scaled by 1 + 1e-5 in the state comparison"),
+    "real-rtol": (["members_A"], "route A integrates with rtol 1e-6, atol 1e-9"),
+    "sym-mirror": (["members_A"], "the minus side of (f, g) is compared with the plus side of (f, g) in place of (f, -g)"),
+    "scan-zero": (["S_scan"], "S is set to 0 for |eta| > 1 before the scan"),
+    "scan-pole": (["S_scan"], "the event list that must contain the poles is shifted by 1e-3"),
+    "near0-term": (["near0"], "S2 with the sign of its second term flipped"),
+    "coord-u": (["coord_s"], "the coordinate components k_t = alpha - beta u"),
 }
+REAL_MUTS = ("real-f1", "crate-sig", "real-end", "real-state", "real-rtol", "sym-mirror", "scan-zero", "scan-pole", "near0-term", "coord-u")
 
 RESULTS = []
 OPTS = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in _argv[1:] if a.startswith("--"))
@@ -127,7 +139,7 @@ SIGMA_BAD = sp.expand(F1**2 * eta**2 * (2 * F0 * F2 - F1**2 * eta**2 + 2 * F1**2
 _np_sigma_bad = sp.lambdify(ARGS4, SIGMA_BAD, "numpy", cse=True)
 
 
-def flow(eq, y0, direction=1.0, eta_max=200.0, rtol=1e-13, atol=1e-16, big=BIG, smax=1e7, max_step=0.01, mut=None):
+def flow(eq, y0, direction=1.0, eta_max=200.0, rtol=1e-13, atol=1e-16, big=BIG, smax=1e7, max_step=0.01, mut=None, budget=300.0):
     """Integrate from y0 = (eta, F, F', F'') in the direction of increasing eta (direction = 1) or decreasing (-1) until the first
     of: F' = 0, Sigma = 0 (S11 = 0), N2 = 0 (fold), max(|F'|, |F''|) > big, |eta| = eta_max. Non-terminal: F = 0, kappa = 0.
     Returns a dict with the event list, the end state and the dense solution."""
@@ -138,6 +150,8 @@ def flow(eq, y0, direction=1.0, eta_max=200.0, rtol=1e-13, atol=1e-16, big=BIG, 
         N, Ne, Na, Nb, Nc = eq.f(*y)
         v = np.array([Nc, y[2] * Nc, y[3] * Nc, -(Ne + y[2] * Na + y[3] * Nb)]) * sg
         nrm = np.sqrt(sum((v[i] / max(1.0, abs(y[i]))) ** 2 for i in range(4)))
+        if not (np.isfinite(nrm) and nrm > 0):
+            raise FloatingPointError("non-finite or vanishing flow")
         return v / nrm
 
     def term(fn):
@@ -174,11 +188,23 @@ def flow(eq, y0, direction=1.0, eta_max=200.0, rtol=1e-13, atol=1e-16, big=BIG, 
     ev_f0.direction = 0
     ev_kappa.terminal = False
     ev_kappa.direction = 0
-    terms = [("fold", term(ev_n2)), ("blowup", term(ev_blow)), ("eta_max", term(ev_eta))]
+    def ev_kend(s, y):  # F^2 - eta^2 - 1 relatively below 1e-7 with |F''| above 100: the walk's a3 -> 0 end (F'' ~ ln creeps)
+        rel = abs(y[1] ** 2 - y[0] ** 2 - 1.0) / (y[1] ** 2 + y[0] ** 2 + 1.0)
+        return max(np.log10(max(rel, 1e-300)) + 7.0, 2.0 - np.log10(max(abs(y[3]), 1.0)))
+
+    deadline = time.time() + budget
+
+    def ev_budget(s, y):
+        return 1.0 if time.time() < deadline else -1.0
+
+    terms = [("fold", term(ev_n2)), ("blowup", term(ev_blow)), ("eta_max", term(ev_eta)), ("kappa_end", term(ev_kend)), ("budget", term(ev_budget))]
     nonterm = [("F'=0", ev_f1), ("S11=0", ev_sig), ("F=0", ev_f0), ("kappa=0", ev_kappa)]
     fns = [t[1] for t in terms] + [t[1] for t in nonterm]
-    sol = solve_ivp(rhs, (0.0, smax), np.array(y0, float), method="DOP853", rtol=rtol, atol=atol, events=fns, dense_output=True,
-                    max_step=max_step)
+    try:
+        sol = solve_ivp(rhs, (0.0, smax), np.array(y0, float), method="DOP853", rtol=rtol, atol=atol, events=fns, dense_output=True,
+                        max_step=max_step)
+    except FloatingPointError as ex:
+        return dict(status=-2, message=str(ex), sol=None, events=[], nfev=0, y_end=None, s_end=None, end=None, direction=direction, sg=sg)
     out = dict(status=sol.status, message=sol.message, sol=sol, events=[], nfev=sol.nfev, y_end=sol.y[:, -1], s_end=sol.t[-1],
                end=None, direction=direction, sg=sg)
     names = [t[0] for t in terms] + [t[0] for t in nonterm]
@@ -202,6 +228,12 @@ def locate_end(res, eq, nwin=14, mut=None):
     ss = np.linspace(max(sol.t[0], s1 - 8.0), s1, 800)
     Y = sol.sol(ss)
     et, f, g, c = Y[0], Y[1], Y[2], Y[3]
+    if res["end"] == "kappa_end":  # kappa(eta) is smooth through F'' ~ ln: its zero by a linear fit on the last 14 points
+        kap_ = f**2 - et**2 - 1.0
+        part = np.arange(len(et))[-nwin:]
+        part2 = np.arange(len(et))[-2 * nwin:-nwin]
+        est = [-np.polyfit(et[q_], kap_[q_], 1)[1] / np.polyfit(et[q_], kap_[q_], 1)[0] for q_ in (part, part2)]
+        return "a3->0", est[0], abs(est[0] - est[1])
     last = (et[-1], f[-1], g[-1], c[-1])
     kap = abs(last[1] ** 2 - last[0] ** 2 - 1) / (last[1] ** 2 + last[0] ** 2 + 1)
     kind = "F->0" if abs(last[1]) < 1e-2 * max(1.0, abs(Y[1]).max()) and abs(last[2]) > 1e3 else ("a3->0" if kap < 1e-3 else "other")
@@ -369,7 +401,7 @@ TOL_PLANT = 1e-10
 def _end(res):
     """The terminal event of a flow: (kind, eta)."""
     for nm, e, s_e, y in res["events"]:
-        if nm in ("fold", "blowup", "eta_max"):
+        if nm in ("fold", "blowup", "eta_max", "kappa_end", "budget"):
             return nm, e
     return None, None
 
@@ -451,19 +483,22 @@ def c_planted_kappa():
     check("planted_kappa", ok, f"a3 = 0 crossed and recorded to {TOL_PLANT:g}, not an end: {ok}")
 
 
-def scan_S(eq, statefun, grid, mut=None, zero_tol=1e-6):
+def scan_S(eq, statefun, grid, mut=None, zero_tol=1e-6, states=None):
     """S along a member on a grid of eta: S/scale at the grid points, the sign-change cells, and each cell refined by bisection on the
     sign of S and classified: a zero if |S|/scale <= zero_tol at the point found, a pole (or other discontinuity) otherwise.
     statefun(eta) -> the state (eta, F, F', F'') of the member there."""
-    vals = [S_at(eq, *statefun(e), mut=mut) for e in grid]
+    vals = [S_at(eq, *(states[i] if states is not None else statefun(e)), mut=mut) for i, e in enumerate(grid)]
+    if mut == "scan-zero":  # S forced to zero for |eta| > 1
+        vals = [(v[0] * (abs(e) <= 1), v[1], v[2], v[3]) for e, v in zip(grid, vals)]
     sn = np.array([float(v[0] / v[1]) for v in vals])
+    Sg = np.array([float(v[0]) for v in vals])
     an = analyze_S(grid, sn)
     zeros, poles = [], []
     for i in an["cells"]:
         z = refine_zero(lambda t: float(S_at(eq, *statefun(t), mut=mut)[0]), grid[i], grid[i + 1])
         Sz, scz = S_at(eq, *statefun(z), mut=mut)[:2]
         (zeros if abs(Sz / scz) <= zero_tol else poles).append(z)
-    an.update(zeros=zeros, poles=poles, sn=sn)
+    an.update(zeros=zeros, poles=poles, sn=sn, S=Sg)
     return an
 
 
@@ -513,6 +548,508 @@ def c_planted_analyzer():
     check("planted_analyzer", ok, f"two simple zeros counted and not flat; the interval and the noise flagged flat: {ok}")
 
 
+
+# ---------------------------------------------------------------------------------------------------------------
+# The members, and route C (the crate through `walkstate`)
+# ---------------------------------------------------------------------------------------------------------------
+M100 = [(f, g) for f in (0.1, 0.25, 0.5, 0.75, 1.5, 2.0, 3.0, 5.0, -0.5, -2.0) for g in (0.01, 0.1, 1.0, 10.0, 100.0, -0.01, -0.1, -1.0, -10.0, -100.0)]
+MG = [(f, g) for f in (0.2, 0.4, 0.6, 0.8, 0.9, 1.1, 1.25, 1.75, 2.5, 4.0, 8.0) for g in (0.03, 0.3, 3.0, 30.0, -0.03, -0.3, -3.0, -30.0)]
+MEMBERS = M100 + MG
+# the control subset: member-sides on which a mutated run of the member checks is made (listed before any member run)
+CTL_SIDES = [(2.0, 1.0, 1), (2.0, -1.0, -1), (3.0, 0.1, 1), (3.0, -0.1, -1), (0.6, 3.0, 1), (0.6, -3.0, -1)]
+COORD_MEMBERS = [(2.0, 1.0), (0.5, -0.1), (3.0, 10.0), (-2.0, 0.1), (1.5, -1.0), (5.0, 0.01),
+                 (0.4, 0.3), (0.9, 3.0), (1.1, -3.0), (4.0, 30.0), (8.0, 0.03), (0.2, -30.0)]
+BIN = os.path.join(HERE, "conical_global", "target", "release", "conical_global")
+ETA_MAX = 200.0
+CONICAL = None
+
+
+def conical_eq():
+    global CONICAL
+    if CONICAL is None:
+        CONICAL = Eq(NCON, "conical N")
+    return CONICAL
+
+
+_mp_sigma = sp.lambdify(ARGS4, SIGMA, "mpmath", cse=True)
+_mp_sigma_bad = sp.lambdify(ARGS4, SIGMA_BAD, "mpmath", cse=True)
+_NP = sp.Poly(NCON, eta, F0, F1, F2)
+_NEXP = np.array([m for m, c in _NP.terms()], float)
+_NCOF = np.array([abs(float(c)) for m, c in _NP.terms()])
+
+
+def n_rel(eq_f, y):
+    """|N| / sum of the absolute values of N's terms at the state y = (eta, F, F', F'')."""
+    N = eq_f(*y)[0]
+    sc = float(np.sum(_NCOF * np.prod(np.abs(np.array(y, float)) ** _NEXP, axis=1)))
+    return abs(N) / sc if sc > 0 else 0.0
+
+
+def dd_str(x):
+    hi = float(x)
+    return f"{hi!r}:{float(mp.mpf(x) - mp.mpf(hi))!r}"
+
+
+def crate_walk(x0, st, x1, f0):
+    """One `walkstate` call: from (x0, st = (F, F', F'') as mp numbers) to x1. Returns the parsed JSON, with 'st' as mp numbers."""
+    args = [BIN, "walkstate", repr(float(x0)), dd_str(st[0]), dd_str(st[1]), dd_str(st[2]), repr(float(x1)), repr(float(f0)), "--rstop=1e-8"]
+    p = subprocess.run(args, capture_output=True, text=True, timeout=900)
+    if p.returncode != 0 or not p.stdout.strip():
+        raise RuntimeError(f"crate failed {args}: {p.stderr[-500:]}")
+    j = json.loads(p.stdout.strip().splitlines()[-1])
+    j["st"] = tuple(mp.mpf(a) + mp.mpf(b) for a, b in j["state"])
+    return j
+
+
+def start_state_mp(f, g):
+    f, g = mp.mpf(f), mp.mpf(g)
+    return (f, g, -g * g / f)
+
+
+def c_values(x, st):
+    """(F', Sigma, N2) at a state, mp."""
+    eq = conical_eq()
+    return st[1], _mp_sigma(mp.mpf(x), *st), eq.n2_mp(mp.mpf(x), *st)
+
+
+class Chain:
+    """The crate's states on the geometric grid |eta| = 1e-6 * 1.02^j (and the end), chained from the last state."""
+
+    def __init__(self, f, g, sgn, ratio=1.02, x_first=1e-6, mut=None):
+        self.f, self.g, self.sgn, self.mut = f, g, sgn, mut
+        self.xs, self.sts = [0.0], [start_state_mp(f, g)]
+        self.end = None
+        j = 0
+        while True:
+            xn = sgn * min(x_first * ratio**j, ETA_MAX)
+            out = crate_walk(self.xs[-1], self.sts[-1], xn, f)
+            if out["outcome"] != "End":
+                self.end = dict(kind=out["outcome"], x=out["x"], bar=(out["sing"] or {}).get("bar"), xstar=(out["sing"] or {}).get("xstar"),
+                                ckind=(out["sing"] or {}).get("kind"))
+                if out["x"] != self.xs[-1]:
+                    self.xs.append(out["x"])
+                    self.sts.append(out["st"])
+                break
+            self.xs.append(xn)
+            self.sts.append(out["st"])
+            if abs(xn) >= ETA_MAX:
+                self.end = dict(kind="End", x=xn, bar=None, xstar=None, ckind=None)
+                break
+            j += 1
+
+    def state_at(self, x):
+        """State at x (inside the chain's range) from the nearest lower grid state."""
+        a = np.abs(self.xs)
+        i = int(np.searchsorted(a, abs(x), side="right")) - 1
+        i = max(0, min(i, len(self.xs) - 1))
+        if self.xs[i] == x:
+            return self.sts[i]
+        return crate_walk(self.xs[i], self.sts[i], x, self.f)["st"]
+
+    def series(self, which):
+        """The value of F' (which = 'f1') or Sigma ('sig') at every grid state."""
+        out = []
+        sg = _mp_sigma_bad if self.mut == "crate-sig" else _mp_sigma
+        for x, st in zip(self.xs[1:], self.sts[1:]):
+            out.append(st[1] if which == "f1" else sg(mp.mpf(x), *st))
+        return out
+
+    def events(self):
+        """All sign changes of F' (against its sign at 0) and of Sigma (negative at 0) on the grid, each bisected to 1e-13 relative."""
+        res = []
+        for which in ("f1", "sig"):
+            v = self.series(which)
+            sg0 = -1 if which == "sig" else (1 if self.g > 0 else -1)  # the value at 0 is g (F') and -f^2 g^2 (Sigma)
+            v = [x_ * sg0 for x_ in v]
+            for i in range(len(v) - 1):
+                if v[i] * v[i + 1] < 0:
+                    a, b = self.xs[i + 1], self.xs[i + 2]
+                    fa = v[i]
+                    for _ in range(60):
+                        m = 0.5 * (a + b)
+                        st = self.state_at(m)
+                        fm = (st[1] if which == "f1" else (_mp_sigma_bad if self.mut == "crate-sig" else _mp_sigma)(mp.mpf(m), *st)) * sg0
+                        if fa * fm <= 0:
+                            b = m
+                        else:
+                            a, fa = m, fm
+                        if abs(b - a) <= 1e-13 * max(1.0, abs(a)):
+                            break
+                    res.append(("F'=0" if which == "f1" else "S11=0", 0.5 * (a + b)))
+        return sorted(res, key=lambda t: abs(t[1]))
+
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# One member-side: route A, route C, S along C's states
+# ---------------------------------------------------------------------------------------------------------------
+def side_A(f, g, sgn, mut=None):
+    eq = conical_eq()
+    kw = dict(rtol=1e-6, atol=1e-9) if mut == "real-rtol" else {}
+    res = flow(eq, [0.0, f, g, float(-g * g / f)], direction=float(sgn), eta_max=ETA_MAX, mut="ev-f1" if mut == "real-f1" else None, **kw)
+    ev = [(nm, e) for nm, e, _, _ in res["events"] if nm in ("F'=0", "S11=0")]
+    kap = [e for nm, e, _, _ in res["events"] if nm == "kappa=0"]
+    end, eend = _end(res)
+    rec = dict(status=int(res["status"]), nfev=int(res["nfev"]), events=ev, kappa=kap, end=end, eta_end=eend, end_kind=None)
+    if res["sol"] is None:
+        rec.update(end="nonfinite", eta_end=float("nan"), drift=0.0, spread=0.0)
+        rec["_res"] = None
+        return rec
+    if end in ("blowup", "kappa_end"):
+        kind, est, spread = locate_end(res, eq)
+        rec.update(end_kind=kind, eta_end=est, spread=spread)
+    elif end == "eta_max":
+        rec["eta_end"] = sgn * ETA_MAX
+    top = abs(rec["eta_end"]) if rec["eta_end"] == rec["eta_end"] and end is not None else ETA_MAX
+    drift = 0.0
+    for e in np.geomspace(1e-6, 0.9 * top, 50):
+        y = flow_state_at_eta(res, sgn * e)
+        if abs(y[3]) <= 1e6:
+            drift = max(drift, n_rel(eq.f, y))
+    rec["drift"] = drift
+    rec["_res"] = res
+    return rec
+
+
+def side_C(f, g, sgn, mut=None):
+    ch = Chain(f, g, sgn, mut="crate-sig" if mut == "crate-sig" else None)
+    ev = ch.events()
+    e = ch.end
+    if e["kind"] == "NonFinite":
+        st = ch.sts[-1]
+        r3 = abs(st[0] ** 2 - e["x"] ** 2 - 1) / (st[0] ** 2 + e["x"] ** 2 + 1)
+        e["ckind"] = "kappa" if r3 <= 1e-6 else "other"
+    return ch, dict(events=ev, end=e)
+
+
+def end_class_C(e):
+    """The comparison class of a crate end: End, fold, F->0, a3->0 (also NonFinite at kappa), other."""
+    if e["kind"] == "End":
+        return "End"
+    if e["kind"] == "StepLimit":
+        return "StepLimit"
+    ck = e.get("ckind")
+    return {"fold": "fold", "F->0": "F->0", "a3->0": "a3->0", "kappa": "a3->0", "F->inf": "other", "other": "other"}.get(ck, "other")
+
+
+def eta_F_C(e):
+    return e["xstar"] if e["kind"] == "Singular" and e["xstar"] is not None else e["x"]
+
+
+def side_S(ch, rec_C, mut=None):
+    """scan_S on the crate's states: the grid, the closing points, the zeros and poles, counted before eta_a and eta_F."""
+    eq = conical_eq()
+    e = ch.end
+    xs, sts = list(ch.xs[1:]), list(ch.sts[1:])
+    etaF = eta_F_C(e)
+    if e["kind"] != "End":
+        for d in (1e-2, 1e-3, 1e-4):
+            xc = etaF * (1 - d)
+            if abs(xc) > abs(xs[-1]):
+                continue
+            xs.append(xc)
+            sts.append(ch.state_at(xc))
+        order = np.argsort(np.abs(xs))
+        xs = [xs[i] for i in order]
+        sts = [sts[i] for i in order]
+    grid = np.array(xs, float)
+    an = scan_S(eq, lambda t: (t, *ch.state_at(t)), grid, mut=mut, states=[(x, *st) for x, st in zip(xs, sts)])
+    events = [t[1] for t in rec_C["events"]]
+    pole_ok = all(min([abs(p - q) / max(1.0, abs(p)) for q in events + [etaF]] + [1.0]) <= 1e-6 for p in an["poles"])
+    etaa = min([abs(q) for q in events] + [abs(etaF)])
+    out = dict(flat=bool(an["flat"]), run=int(an["run"]), minabs=float(an["minabs"]), nzero=len(an["zeros"]), npole=len(an["poles"]),
+               zeros=[float(z) for z in an["zeros"]], poles=[float(p) for p in an["poles"]], pole_ok=bool(pole_ok),
+               nzero_a=sum(abs(z) < etaa for z in an["zeros"]), npole_a=sum(abs(p) < etaa for p in an["poles"]),
+               eta_a=float(etaa), eta_F=float(etaF), npts=len(grid),
+               grid=[float(x) for x in grid], S=[float(v) for v in an["S"]], sn=[float(v) for v in an["sn"]])
+    return out
+
+
+def process_side(f, g, sgn, mut=None):
+    """All three parts of one member-side, as a JSON-able record."""
+    t0 = time.time()
+    A = side_A(f, g, sgn, mut)
+    res = A.pop("_res")
+    ch, C = side_C(f, g, sgn, mut)
+    if res is None:
+        S = side_S(ch, C, mut)
+        return dict(f=f, g=g, sgn=sgn, A=A, C=dict(events=C["events"], end=dict(C["end"]), nstate=len(ch.xs), state_worst=[float("inf")] * 3), S=S, sec=time.time() - t0)
+    # states of A against C at 20 grid points up to 0.9 eta_F (iv)
+    etaF = eta_F_C(ch.end)
+    idx = [i for i in range(1, len(ch.xs)) if abs(ch.xs[i]) <= 0.9 * abs(etaF)]
+    pick = [idx[int(round(k))] for k in np.linspace(0, len(idx) - 1, 20)] if idx else []
+    worst = [0.0, 0.0, 0.0]
+    for i in pick:
+        ya = flow_state_at_eta(res, ch.xs[i])
+        if mut == "real-state":
+            ya = ya * np.array([1, 1 + 1e-5, 1, 1])
+        for k in range(3):
+            c = float(ch.sts[i][k])
+            worst[k] = max(worst[k], abs(ya[k + 1] - c) / max(abs(c), 1e-300))
+    S = side_S(ch, C, mut)
+    C_out = dict(events=C["events"], end={k: v for k, v in C["end"].items()}, nstate=len(ch.xs), state_worst=worst)
+    return dict(f=f, g=g, sgn=sgn, A=A, C=C_out, S=S, sec=time.time() - t0)
+
+
+def _jd(o):
+    if isinstance(o, np.integer):
+        return int(o)
+    if isinstance(o, np.floating):
+        return float(o)
+    if isinstance(o, np.bool_):
+        return bool(o)
+    raise TypeError(type(o))
+
+
+def side_key(f, g, sgn):
+    return f"{f!r}|{g!r}|{sgn}"
+
+
+def run_sides(which, out, mut=None):
+    """Append one JSON line per member-side to `out` (resumable)."""
+    done = set()
+    if os.path.exists(out):
+        with open(out) as fh:
+            for ln in fh:
+                r = json.loads(ln)
+                done.add(side_key(r["f"], r["g"], r["sgn"]))
+    todo = [(f, g, sg) for (f, g) in MEMBERS for sg in ((1, -1) if which == "all" else (1,) if which == "plus" else (-1,))]
+    for f, g, sg in todo:
+        if side_key(f, g, sg) in done:
+            continue
+        r = process_side(f, g, sg, mut)
+        with open(out, "a") as fh:
+            fh.write(json.dumps(r, default=_jd) + "\n")
+        print(f"side f={f} g={g} sgn={sg}: A end {r['A']['end']} {r['A']['eta_end']:.10g}, C end {r['C']['end']['kind']} {eta_F_C(r['C']['end']):.10g}, "
+              f"{len(r['A']['events'])} events, S zeros {r['S']['nzero']} poles {r['S']['npole']}, {r['sec']:.1f} s", flush=True)
+
+
+def load_records(paths):
+    recs = {}
+    for pth in paths:
+        with open(pth) as fh:
+            for ln in fh:
+                r = json.loads(ln)
+                recs[side_key(r["f"], r["g"], r["sgn"])] = r
+    return recs
+
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The checks on the members
+# ---------------------------------------------------------------------------------------------------------------
+def tolx(x, t=1e-8):
+    return t * max(1.0, abs(x))
+
+
+def c_members_A(recs):
+    bad = []
+    for k, r in recs.items():
+        A = r["A"]
+        if A["status"] < 0 or A["end"] in (None, "nonfinite", "budget"):
+            bad.append((k, f"no terminal event, status {A['status']}"))
+        if A["drift"] > 1e-9:
+            bad.append((k, f"N drift {A['drift']:.1e}"))
+    npair = 0
+
+    def same(a, b):
+        if a["end"] != b["end"] or a["end_kind"] != b["end_kind"] or len(a["events"]) != len(b["events"]):
+            return "end kind or event count differs"
+        if a["end"] != "eta_max" and abs(abs(a["eta_end"]) - abs(b["eta_end"])) > 1e-9 * max(1.0, abs(a["eta_end"])):
+            return f"eta_end {a['eta_end']!r} against {b['eta_end']!r}"
+        for (k1, e1), (k2, e2) in zip(a["events"], b["events"]):
+            if k1 != k2 or abs(abs(e1) - abs(e2)) > 1e-9 * max(1.0, abs(e1)):
+                return f"event {k1} {e1!r} against {k2} {e2!r}"
+        return None
+
+    for k, r in recs.items():
+        f, g, sg = r["f"], r["g"], r["sgn"]
+        if sg == -1:
+            part = recs.get(side_key(f, g if MUT == "sym-mirror" else -g, 1))
+            if part is not None:
+                npair += 1
+                m = same(r["A"], part["A"])
+                if m:
+                    bad.append((k, "mirror: " + m))
+        if sg == 1 and f < 0:
+            part = recs.get(side_key(-f, -g, 1))
+            if part is not None:
+                npair += 1
+                m = same(r["A"], part["A"])
+                if m:
+                    bad.append((k, "F -> -F: " + m))
+    ends = {}
+    for r in recs.values():
+        key = r["A"]["end"] + (":" + r["A"]["end_kind"] if r["A"]["end_kind"] else "")
+        ends[key] = ends.get(key, 0) + 1
+    for b in bad[:12]:
+        print("    bad:", b)
+    check("members_A", not bad, f"route A on {len(recs)} member-sides: every flow ends at a terminal event, N drift <= 1e-9 (worst {max(r['A']['drift'] for r in recs.values()):.1e}), "
+          f"{npair} symmetry pairs equal to 1e-9; ends {ends}; {len(bad)} failures: {not bad}")
+
+
+def c_members_C(recs):
+    bad, n_kappa, worst_ev, worst_end, n_end_tight, n_end = [], 0, 0.0, 0.0, 0, 0
+    wst = [0.0, 0.0, 0.0]
+    for k, r in recs.items():
+        A, C = r["A"], r["C"]
+        ce = C["end"]
+        etaF = eta_F_C(ce)
+        cc_ = end_class_C(ce)
+        if cc_ == "StepLimit":
+            bad.append((k, "crate StepLimit"))
+            continue
+        # (i) events up to the end
+        lim = abs(etaF) * (1 - 1e-9)
+        ea = sorted([(kd, e) for kd, e in A["events"] if abs(e) < lim], key=lambda t: abs(t[1]))
+        ec = sorted([(kd, e) for kd, e in C["events"] if abs(e) < lim], key=lambda t: abs(t[1]))
+        if [t[0] for t in ea] != [t[0] for t in ec]:
+            bad.append((k, f"events A {ea} against C {ec}"))
+        else:
+            for (k1, e1), (k2, e2) in zip(ea, ec):
+                d = abs(e1 - e2) / max(1.0, abs(e1))
+                worst_ev = max(worst_ev, d)
+                if d > 1e-8:
+                    bad.append((k, f"event {k1} A {e1!r} C {e2!r}"))
+        # (ii), (iii) the end
+        bar = ce.get("bar") or 0.0
+        if cc_ == "End":
+            if A["end"] != "eta_max":
+                bad.append((k, f"C End, A {A['end']}"))
+        elif cc_ == "a3->0":
+            n_kappa += 1
+            tol = 1e-6 + 3 * bar
+            near = [e for e in A["kappa"] if abs(e - etaF) <= tol]
+            if A["end"] in ("blowup", "kappa_end") and A["end_kind"] == "a3->0":
+                near.append(A["eta_end"] + (1e-6 if MUT == "real-end" else 0))
+                near = [e for e in near if abs(e - etaF) <= tol]
+            if not near:
+                bad.append((k, f"C a3->0 at {etaF!r}, A kappa events {A['kappa']}, A end {A['end']} {A['end_kind']} {A['eta_end']!r}"))
+        else:
+            want = {"fold": ("fold", None), "F->0": ("blowup", "F->0"), "other": ("blowup", "other")}[cc_]
+            if (A["end"], A["end_kind"]) != want:
+                bad.append((k, f"C {cc_} at {etaF!r}, A {A['end']} {A['end_kind']} {A['eta_end']!r}"))
+            else:
+                ea_ = A["eta_end"] + (1e-6 if MUT == "real-end" else 0)
+                d = abs(ea_ - etaF)
+                n_end += 1
+                n_end_tight += d <= 1e-8 and bar <= 3e-9
+                worst_end = max(worst_end, d)
+                if d > 1e-8 + 3 * bar:
+                    bad.append((k, f"end {cc_}: A {ea_!r} C {etaF!r} bar {bar:.1e}"))
+        for i in range(3):
+            wst[i] = max(wst[i], C["state_worst"][i])
+        if C["state_worst"][0] > 1e-7 or C["state_worst"][1] > 1e-7 or C["state_worst"][2] > 1e-6:
+            bad.append((k, f"states {C['state_worst']}"))
+    for b in bad[:15]:
+        print("    bad:", b)
+    check("members_C", not bad, f"route C against route A on {len(recs)} member-sides: events within 1e-8 (worst {worst_ev:.1e}); {n_end} fold/F->0/other ends within 1e-8 + 3 bar "
+          f"(worst {worst_end:.1e}, {n_end_tight} with bar <= 3e-9 and 1e-8); {n_kappa} a3->0 ends (continuation beyond not compared); states at 20 points up to 0.9 eta_F within "
+          f"({wst[0]:.1e}, {wst[1]:.1e}, {wst[2]:.1e}); {len(bad)} failures: {not bad}")
+
+
+def c_S_scan(recs):
+    bad, nz, npl, nza, npa, minabs = [], 0, 0, 0, 0, 1.0
+    for k, r in recs.items():
+        S = r["S"]
+        if mut_pole := (MUT == "scan-pole"):
+            pole_ok = all(min([abs(p - (q["e"] + 1e-3)) / max(1.0, abs(p)) for q in [dict(e=t[1]) for t in r["C"]["events"]] + [dict(e=S["eta_F"])]] + [1.0]) <= 1e-6 for p in S["poles"])
+        else:
+            pole_ok = S["pole_ok"]
+        if S["flat"]:
+            bad.append((k, f"S flat: run {S['run']}"))
+        if not pole_ok:
+            bad.append((k, f"poles {S['poles']} not at events {[t[1] for t in r['C']['events']]} or {S['eta_F']}"))
+        nz += S["nzero"]
+        npl += S["npole"]
+        nza += S["nzero_a"]
+        npa += S["npole_a"]
+        minabs = min(minabs, S["minabs"])
+    for b in bad[:12]:
+        print("    bad:", b)
+    check("S_scan", not bad, f"S on the crate's states of {len(recs)} member-sides on (0, eta_F): no flat run (|S|/scale <= 1e-9 at 3 consecutive points) on any; zeros {nz} (before eta_a: {nza}), poles {npl} "
+          f"(before eta_a: {npa}), every pole at an F'=0 or S11=0 event or at eta_F; smallest |S|/scale away from a sign change {minabs:.2e}; {len(bad)} failures: {not bad}")
+
+
+def c_near0(recs=None):
+    eq = conical_eq()
+    worst, bad = 0.0, []
+    members = MEMBERS if recs is None or MUT not in REAL_MUTS else sorted({(r["f"], r["g"]) for r in recs.values()})
+    for f, g in members:
+        e = 1e-5 / (1 + abs(g))
+        st = crate_walk(0.0, start_state_mp(f, g), e, f)["st"]
+        S = S_at(eq, e, *st)[0]
+        fm, gm = mp.mpf(f), mp.mpf(g)
+        t2 = -4 * gm**2 * (3 * fm**2 + 5) / fm
+        S2 = -8 * gm * (fm**2 - 1) / e + (-t2 if MUT == "near0-term" else t2)
+        d = abs(S - S2) / abs(S)
+        worst = max(worst, float(d))
+        if d > 1e-6:
+            bad.append((f, g, float(d)))
+    for b in bad[:10]:
+        print("    bad:", b)
+    check("near0", not bad, f"S at eta = 1e-5/(1 + |g|) on the plus side of {len(members)} members against #349's two-term series -8 g (f^2 - 1)/eta - 4 g^2 (3 f^2 + 5)/f: worst "
+          f"relative difference {worst:.2e} (<= 1e-6): {not bad}")
+
+
+def explicit_cubic(f0, f1, f2, f3, x0):
+    """u(x, rho) = cubic Taylor polynomial of F about eta = x0 evaluated at x/rho, with exact derivatives, as a callable for coord_O."""
+    X, Rr = cc.x, cc.rho
+    d = X / Rr - x0
+    u = f0 + f1 * d + f2 * d**2 / 2 + f3 * d**3 / 6
+    ders = [u, sp.diff(u, X), sp.diff(u, Rr), sp.diff(u, X, 2), sp.diff(u, X, Rr), sp.diff(u, Rr, 2)]
+    return sp.lambdify((X, Rr), ders, "mpmath")
+
+
+def c_coord_s(recs=None):
+    eq = conical_eq()
+    worst, bad, rows = 0.0, [], []
+    for f, g in COORD_MEMBERS:
+        ch = Chain(f, g, 1)
+        ev = [abs(t[1]) for t in ch.events()]
+        top = min(min(ev + [abs(eta_F_C(ch.end))]), 50.0)
+        for t in (0.1, 0.4, 0.8):
+            x = t * top
+            st = ch.state_at(x)
+            S, sc, h, sg = S_at(eq, x, *st)
+            f3 = eq.n3_mp(mp.mpf(x), *st)
+            fu = explicit_cubic(st[0], st[1], st[2], f3, mp.mpf(x))
+            bad_u = MUT == "coord-u"
+            Sc = cc.coord_O(fu, mp.mpf(x), mp.mpf(1), 1, bad_u) + cc.coord_O(fu, mp.mpf(x), mp.mpf(1), -1, bad_u)
+            d = abs(Sc - S) / sc
+            worst = max(worst, float(d))
+            rows.append(f"({f}, {g}) eta = {x:.4g}: S = {mp.nstr(S, 10)}, coord {mp.nstr(Sc, 10)}, difference/scale {mp.nstr(d, 2)}")
+            if d > 1e-8:
+                bad.append(rows[-1])
+    for r_ in rows[:6]:
+        print("   ", r_)
+    check("coord_s", not bad, f"S from numerical derivatives of u(x, rho) (40 digits, no E, no B) against S from E at 36 points of 12 members: worst difference {worst:.2e} of the scale (<= 1e-8): {not bad}")
+
+
+def summary(recs):
+    """Tables of the runs (not checks)."""
+    print("\n== Summary of the member-sides ==")
+    rows = {}
+    for r in recs.values():
+        ce = r["C"]["end"]
+        cl = end_class_C(ce)
+        evs = [t for t in r["C"]["events"]]
+        etaF = abs(eta_F_C(ce))
+        first = min([abs(t[1]) for t in evs] + [etaF])
+        kind1 = "end" if first == etaF else min(evs, key=lambda t: abs(t[1]))[0]
+        key = (r["sgn"], cl, kind1)
+        rows.setdefault(key, []).append((first, etaF))
+    print("side  end of the member (C)  first degeneration  count  eta_a range  eta_F range")
+    for key in sorted(rows):
+        v = rows[key]
+        print(f"{key[0]:+d}   {key[1]:8s} {key[2]:8s}  {len(v):4d}  [{min(x[0] for x in v):.3g}, {max(x[0] for x in v):.3g}]  [{min(x[1] for x in v):.3g}, {max(x[1] for x in v):.3g}]")
+    n_beyond = sum(1 for r in recs.values() if r["S"]["eta_a"] < r["S"]["eta_F"] * (1 - 1e-9))
+    print(f"member-sides on which eta_a < eta_F (F' = 0 or S11 = 0 before the member ends): {n_beyond} of {len(recs)}")
+    print(f"zeros of S before eta_a: {sum(r['S']['nzero_a'] for r in recs.values())}, on (0, eta_F): {sum(r['S']['nzero'] for r in recs.values())}; "
+          f"poles before eta_a: {sum(r['S']['npole_a'] for r in recs.values())}, on (0, eta_F): {sum(r['S']['npole'] for r in recs.values())}")
+
+
+MEMBER_CHECKS = [("members_A", c_members_A), ("members_C", c_members_C), ("S_scan", c_S_scan)]
 CHECKS = [("geom", c_geom), ("planted_f1", c_planted_f1), ("planted_sig", c_planted_sig), ("planted_fold", c_planted_fold),
           ("planted_f0", c_planted_f0), ("planted_kappa", c_planted_kappa), ("planted_S", c_planted_S), ("planted_analyzer", c_planted_analyzer)]
 
@@ -527,6 +1064,29 @@ def main():
             t1 = time.time()
             fn()
             print(f"  ({time.time() - t1:.0f} s)", flush=True)
+    recs = None
+    if "records" in OPTS:
+        recs = load_records(OPTS["records"].split(","))
+    elif MUT in REAL_MUTS and any(wanted(n) for n in ("members_A", "members_C", "S_scan")):
+        t1 = time.time()
+        recs = {}
+        for f, g, sg in CTL_SIDES:
+            recs[side_key(f, g, sg)] = process_side(f, g, sg, MUT)
+        print(f"  (control subset of {len(recs)} member-sides: {time.time() - t1:.0f} s)", flush=True)
+    if recs is not None:
+        for name, fn in MEMBER_CHECKS:
+            if wanted(name):
+                t1 = time.time()
+                fn(recs)
+                print(f"  ({time.time() - t1:.0f} s)", flush=True)
+        if MUT is None:
+            summary(recs)
+    if recs is not None or "members" in OPTS:
+        for name, fn in (("near0", c_near0), ("coord_s", c_coord_s)):
+            if wanted(name) and (MUT is None or MUT in MUTATIONS and name in MUTATIONS[MUT][0] or MUT not in REAL_MUTS):
+                t1 = time.time()
+                fn(recs)
+                print(f"  ({time.time() - t1:.0f} s)", flush=True)
     failed = [n for n, ok in RESULTS if not ok]
     print(f"\nchecks: {len(RESULTS) - len(failed)} passed, {len(failed)} failed {failed}. {time.time() - t0:.0f} s")
     if MUT is not None:
@@ -536,5 +1096,30 @@ def main():
 
 
 if __name__ == "__main__":
-    failed = main()
-    sys.exit(0 if not failed else 1)
+    if "run-sides" in OPTS:
+        run_sides(OPTS["run-sides"], OPTS["out"], MUT)
+        sys.exit(0)
+    failed = [] if "skip-baseline" in OPTS else main()
+    controls_ok = True
+    if MUT is None and "no-controls" not in OPTS and ONLY is None:
+        names = OPTS["controls"].split(",") if "controls" in OPTS else list(MUTATIONS)
+        print("\n== Controls: each mutation must make its target checks fail, and no others ==", flush=True)
+        for name in names:
+            want, what = MUTATIONS[name]
+            args = [sys.executable, __file__, f"--mutate={name}"]
+            p = subprocess.run(args, capture_output=True, text=True)
+            if "logdir" in OPTS:
+                with open(os.path.join(OPTS["logdir"], f"ctl_{name}.log"), "w") as fh:
+                    fh.write(p.stdout + p.stderr)
+                with open(os.path.join(OPTS["logdir"], f"ctl_{name}.rc"), "w") as fh:
+                    fh.write(f"{p.returncode}\n")
+            fails = [ln.split(":")[0][7:] for ln in p.stdout.splitlines() if ln.startswith("[FAIL]")]
+            fired = all(w in fails for w in want) and p.returncode == 1
+            extra = [f for f in fails if f not in want and f not in failed]
+            controls_ok &= fired and not extra
+            print(f"[{'FIRED' if fired and not extra else 'SILENT' if not fired else 'EXTRA'}] --mutate={name} ({what}): exit "
+                  f"{p.returncode}, failed {fails}", flush=True)
+            if p.returncode not in (0, 1):
+                print(p.stderr[-2000:])
+        print(f"controls: {'all fired on target only' if controls_ok else 'SOME DID NOT FIRE ON TARGET ONLY'}")
+    sys.exit(0 if not failed and controls_ok else 1)
