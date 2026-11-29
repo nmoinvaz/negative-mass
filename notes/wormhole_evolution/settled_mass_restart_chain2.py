@@ -756,6 +756,23 @@ def posthoc_report(M, hs_u, pred, i387, t54):
                 a_ = np.array(rs_)
                 c = np.polyfit(a_[:, 0], a_[:, 1], 1)
                 print(f"    relation's residual over t_dep {a_[0, 0]:.0f} .. {a_[-1, 0]:.0f}: from {a_[0, 1]:+.2e} to {a_[-1, 1]:+.2e}, mean {a_[:, 1].mean():+.2e}, slope {c[0]:+.2e} per unit t_dep (rms about the line {float(np.sqrt(np.mean((a_[:, 1] - np.polyval(c, a_[:, 0])) ** 2))):.1e})")
+    print("\n== Corner-2 members at the gating t_dep (post hoc table; gates nothing): the quantities the note quotes, slopes between consecutive gating t_dep")
+    print("  h       t_dep   r_th       M          M/r_th     dM/dr_th   dM/dt_dep   dlog10(delta'')  M - M_pred")
+    for h in hs_u:
+        prev = None
+        for t in (38.0, 42.0, 46.0, 50.0, 54.0):
+            e = M.get((h, t))
+            if not (e and e["m"] and e["m"].get("plat1") is not None):
+                continue
+            m = e["m"]
+            key = f"h{h:g}/t{t:g}"
+            res = m["plat1"] - pred["members"][key]["M_pred"] if pred and key in pred["members"] and pred["members"][key]["M_pred"] is not None else float("nan")
+            if prev is not None:
+                sl, st, dl = (m["plat1"] - prev["plat1"]) / (m["r_th"] - prev["r_th"]), (m["plat1"] - prev["plat1"]) / (m["t_dep"] - prev["t_dep"]), math.log10(m["delta"] / prev["delta"])
+            else:
+                sl = st = dl = float("nan")
+            print(f"  {h:<7g} {t:5g}  {m['r_th']:.6f}  {m['plat1']:.6f}  {m['plat1'] / m['r_th']:.6f}  {sl:8.4f}   {st:.3e}   {dl:+.3f}          {res:+.2e}")
+            prev = m
     if pred:
         for h in hs_u:
             first = None
