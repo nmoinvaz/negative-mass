@@ -413,6 +413,14 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
   - On the route (5.0, 1.0), at leverage up to 1.85, P4 misses by 7.9e-5 to 2.6e-4.
   - (M − P4)/ṙ_th is −0.090, −0.122, −0.168: outside the declared [−0.085, −0.040], and growing with leverage. So the residual
     is not a fixed multiple of the speed.
+- *Update from #340, #341, #306* (`wormhole_evolution/settled_mass_mode1.md`, `settled_mass_projected.md`, `settled_mass_fourth.md`;
+  *numerical evidence*):
+  - e12's first-order mode (m1 = −4.5 % of the pair's odd part) is roundoff: σ_D = 8.8e-14, and the Mac's offset is 0.5 σ (#340).
+  - With m1 projected out, e12 joins the fifteen. Its in-sample residual is +2.0e-6 at ε = 1e-2 (V3), and the fourteen move by at
+    most 8.5e-7. Left out at ε = 1e-3, e12 and e11 still miss, by 9.8e-5 and 8.8e-5 (#341).
+  - No fourth column fixed beforehand rescues the form. r_th − 1, chosen on the fifteen alone, gives 5.23e-5 in sample and 7.52e-5
+    leaving one out (bars 1e-5, 2e-5), and predicts the held-out routes no better than P4. The best single column over all 30
+    members, t_dep, reaches 6.31e-5, beyond the 6e-5 bar (#306).
 - *Update from #325* (`wormhole_evolution/drift_b6.md`; *numerical evidence*): at D = 6 the local exponent of the throat speed ṙ(8)
   against B is 2.1 (B = 0.01 to 0.014, second-order Richardson; the linear value is 2), 2.6 (0.03 to 0.04), 2.7 (0.04 to 0.07), 2.2
   (0.07 to 0.1), 1.4 (0.1 to 0.15) and 0.76 (0.15 to 0.2); the fitted ṙ∞ converges for B ≤ 0.07 only. #272's code at n = 4 gives a
