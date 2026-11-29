@@ -1,0 +1,35 @@
+throat_drift_b3.py: I273 I273-win, I255 I255-dh610, window (6.5, 16.0), numpy 2.5.4, mutation None
+[pass] PL: planted rdot_inf 0.0002, kappa 0.5 at window (6.5, 16.0): recovered 2.000000e-04, kappa 0.50000 (n 181)
+
+  B      h          delta   rdot_inf       se          kappa    n     window t
+  0.01   0.00353553 1e-12   -4.157169e-03  1.08e+02    -0.0000  159   6.50 to 14.40   the fit is degenerate (kappa <= 0.05 or se >= |rdot_inf|)
+  0.01   0.00176777 1e-12   -9.329805e-01  9.39e+02    0.0000   164   6.50 to 14.65   the fit is degenerate (kappa <= 0.05 or se >= |rdot_inf|)
+  0.014  0.00353553 1e-12   -2.619156e-01  4.59e+02    0.0000   159   6.50 to 14.40   the fit is degenerate (kappa <= 0.05 or se >= |rdot_inf|)
+  0.014  0.00176777 1e-12   +7.080964e-05  1.89e-06    -2.1943  159   6.50 to 14.40   the fit is degenerate (kappa <= 0.05 or se >= |rdot_inf|)
+  0.03   0.00353553 1e-12   +6.644482e-04  4.49e-06    0.4385   161   6.50 to 14.50
+  0.03   0.00176777 1e-12   +9.002272e-04  4.65e-05    0.1969   160   6.50 to 14.45
+  0.04   0.00707107 1e-12   +1.471189e-03  3.78e-06    0.4378   163   6.51 to 14.61
+  0.04   0.00707107 1e-10   +1.416139e-03  6.41e-06    0.4951   109   6.51 to 11.91
+  0.04   0.00353553 1e-10   +1.434204e-03  6.47e-06    0.4945   109   6.51 to 11.91
+  0.04   0.00176777 1e-10   +1.435541e-03  6.41e-06    0.4970   109   6.50 to 11.90
+
+  exponents of rdot_inf (fit error propagated from se); B = 0.04 is #255's pair at delta = 1e-10 at the same h
+  h = 0.00353553: [0.01, 0.014] nan +- nan, [0.014, 0.03] nan +- nan, [0.03, 0.04] 2.675 +- 0.028, [0.01, 0.04] nan +- nan
+    BAND (reported): the exponent between B = 0.01 and 0.04 is nan +- nan: not evaluable: a fit is degenerate
+  h = 0.00176777: [0.01, 0.014] nan +- nan, [0.014, 0.03] nan +- nan, [0.03, 0.04] 1.622 +- 0.180, [0.01, 0.04] nan +- nan
+    BAND (reported): the exponent between B = 0.01 and 0.04 is nan +- nan: not evaluable: a fit is degenerate
+
+  post hoc, model-free (not declared): the mean speed (r(14) - r(8)) / (tau(14) - tau(8)) and r - 1 at t = 8, per B and h, and its exponents
+  h = 0.00353553: B 0.01 speed 3.3550e-05 (r-1 at 8: 3.4616e-04), B 0.014 speed 7.1334e-05 (r-1 at 8: 7.7506e-04), B 0.03 speed 5.5936e-04 (r-1 at 8: 4.1865e-03), B 0.04 speed 1.2445e-03 (r-1 at 8: 8.0455e-03)
+    exponents: [0.01, 0.014] 2.242, [0.014, 0.03] 2.702, [0.03, 0.04] 2.780, [0.01, 0.04] 2.607
+  h = 0.00176777: B 0.01 speed 3.0693e-05 (r-1 at 8: 4.1498e-04), B 0.014 speed 7.2116e-05 (r-1 at 8: 8.4409e-04), B 0.03 speed 5.7392e-04 (r-1 at 8: 4.2572e-03), B 0.04 speed 1.2343e-03 (r-1 at 8: 8.1180e-03)
+    exponents: [0.01, 0.014] 2.539, [0.014, 0.03] 2.722, [0.03, 0.04] 2.662, [0.01, 0.04] 2.665
+  B 0.01: the speed at h = 0.00353553 against 0.00176777: +9.31%; r - 1 at t = 8: -16.58%
+  B 0.014: the speed at h = 0.00353553 against 0.00176777: -1.08%; r - 1 at t = 8: -8.18%
+  B 0.03: the speed at h = 0.00353553 against 0.00176777: -2.54%; r - 1 at t = 8: -1.66%
+  B 0.04: the speed at h = 0.00353553 against 0.00176777: +0.83%; r - 1 at t = 8: -0.89%
+
+  B04 (reported): rdot_inf(0.04) at h = 0.00707107, 0.00353553, 0.00176777 (delta 1e-10): +1.416139e-03, +1.434204e-03, +1.435541e-03; observed order 3.755; Richardson +1.435648e-03
+    at h = 0.00707107, delta 1e-12 against 1e-10: +1.471189e-03 against +1.416139e-03, difference +5.50e-05
+
+1 gated check (PL), 0 failed; mutation None
