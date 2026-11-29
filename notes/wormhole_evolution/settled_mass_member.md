@@ -134,7 +134,7 @@ The prediction's residual (9e-4 at 1e-12) is 20 times the sum of the first two r
 - *Shown (numerical evidence):* at D = 4, B = 0.1, the member that G leaves drifts along the stall (r_th: 1.00337 at δ = 1e-7, minimum 1.00287 at t = 13.5, 1.00864 at 1e-12; γ₁: 0.04851, 0.04832, 0.04773), and the settled mass
   rises with it (0.235198, 0.235548, 0.237622) at 5.7e-4 per decade from 1e-11 to 1e-12; the member as a function of t is the same for every δ. #266's relation (found along B at δ = 1e-8) does not predict the scan: it misses by
   −5.2e-4 to +8.9e-4, assigning about half of the rise. The D = 4 drift speed is +0.00126 per unit τ, 20 times smaller than #255's D = 5 value, and #255's D = 4 fit extrapolates to t = 20.
-- *Not shown:* any limit as δ → 0 (the pair is at the roundoff floor at 1e-12; the member's speed still tends to a constant at t = 22, and if M keeps following r_th the plateau keeps rising by about 5e-4 per decade: a
+- *Not shown:* any limit as δ → 0 (the pair is at the roundoff floor at 1e-12; the member's speed still tends to a constant at t = 22 (#284: past the floor it keeps rising, to 1.52e-3 at t = 36), and if M keeps following r_th the plateau keeps rising by about 5e-4 per decade: a
   *conjecture*, not tested); that the throat's speed carries the part the relation misses (post hoc, nine points); anything at δ = 1e-12 beyond the realization scatter of the pair; D = 5, 6 (#246); whether the stall ends.
 - Not a failure of the chain: the chain, its first law and its planted cases are #41's and pass; the reproduction of #253's scan to 4.7e-6 at every δ and both h shows the chain and p*ₕ are the same on this machine.
 
