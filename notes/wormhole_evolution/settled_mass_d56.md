@@ -150,7 +150,9 @@ twice V_4 and gives E_throat = 2π² = 19.74 at n = 6, against the table's 9.87 
 
 [ST17]'s E_f/E_throat = 1.00 matches the formation value of S (0.984, 0.980; r_AH = 0.992 a, 0.993 a at the first trapped cell) to 2 %, not the settled one (0.292, 0.216, which is 3.4 and 4.6 times smaller), as at D = 4 (0.988 and 0.446). They read E at the
 end of a grid x⁺ = 5, 2 to 3 a₀ after their x_H⁻; M_AH is still falling then (D = 5: 0.167 at x⁺ − x⁺_f = 2 and 0.149 at 2.5, against 0.14586 settled). Their pulse (c₁, c₂, c₃ = 0.25 or 0.5, 16, 0.7) is not the threshold family, so the comparison is of
-the quantity read and when, not of data. Not compared: their x_H⁻ column.
+the quantity read and when, not of data. Not compared: their x_H⁻ column. *Update from #299* (`settled_mass_st17.md`): with their own
+pulse, the formation value equals their E_f to 0.1 % to 0.9 % and the horizon settles at 0.23 to 0.33 of it; their x_H⁻ is not
+reproduced within 5 % under any of three calibrated coordinate conventions (misses 4.6 % to 29 %).
 
 ## Is M_AH's convergence at the roundoff floor of #226?
 
