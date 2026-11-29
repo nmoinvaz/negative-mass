@@ -1,0 +1,49 @@
+[PASS] engine: E expanded on the x-jets (double root k = 3/7, the pair (1, x) at k = 0, conjugate pair a = 1/3, b = 3/2) against 8D from sympy derivatives of explicit u, 3 points each, 60 digits: largest relative difference 2.2e-191 (needs < 1e-40)
+  (8.1 s)
+[PASS] pl_real: Theorem E recovered on (e^(k1 x), e^(k2 x)): z1^6 coefficient = a1^2 (a1^2 + 4 k1^2 a0^2)(a1^2 + 5 k1^2 a0^2): True; support i + j <= 6: True; 6q = iq + j has no other solution with |q| >= 1, q != 1: True; R1 = c1 gives E = z2^2 b1^2 E'': True, E = 0 at b1 = 0 (planar family, the planted solution): True; 14 coefficients with the saturation: unit ideal (generic frequencies): True; resonant ratios ['-1', '4/3', '3/2', '-2', '2', '3', '4'] (as in #169: True), merged classes unit: [True, True, True, True, True, True, True]
+  (3.6 s)
+[PASS] pl_planar: planted system: E with the u_rho/rho term removed (planar), known solution u = c e^(k (x + 2 i rho)) with v = 0 (R1' = 2 i k1 R1): exact D_planar = 0: True; D with the 1/rho term is nonzero: True; the engine on the same branches (one complex product, z1^i, i = 3..6): lam^2 = -4 k1^2: basis [4*k1**3*t + lam, k1*lam*t - 1, 4*k1**2 + lam**2, v]; lam^2 = -5 k1^2: unit ideal; found: ideal contains v and lam^2 + 4 k1^2 on the branch 2 i k1 and is the unit ideal on i sqrt5 k1: True; the planted jets are a common zero: True
+  (0.3 s)
+[PASS] pl_additive: planted known solution on the branch b1 = 0 (R2 = c): u = c x + R(rho) with R = -eps ln psi, psi'' + psi'/rho + 2c^2 psi = 0: S = eps (R'^2 + 2 c^2) exactly for eps = +-1: True; the engine's E (k = 0, R2 = c) on Bessel members c in {3/10, 1/2, 1, 3/2, 2}, eps = +-1, 3 points each, 60 digits: largest scaled residual 2.05e-59 (needs < 1e-40); R' != 0 there so W_rho = -c R' != 0: True
+  (1.1 s)
+[PASS] cc_top: z1^6 coefficient of E for complex k1 = a1^2 (a1 - 2i k1 a0)(a1 + 2i k1 a0)(a1 - i sqrt5 k1 a0)(a1 + i sqrt5 k1 a0): True; z2^6 coefficient is the same with (a0, a1, k1) -> (b0, b1, k2): True; the roots a1/a0 besides 0 are +-2i k1, +-i sqrt5 k1: True
+  (0.1 s)
+[PASS] cc_freq: the 22 monomials z1^i z2^j of E (3 <= i + j <= 6): frequency i k1 + j k2 = (i + j) a + i (i - j) b, so for a != 0, b != 0 the classes are the pairs (i + j, i - j): 22 classes, all distinct: True, the class of (6,0) alone: True; for a = 0 the classes are i - j: the class 6 is (6,0) alone: True, the class 4 is (4,0) and (5,1): True; Re = (i + j) a and Im = (i - j) b: True
+  (0.0 s)
+[PASS] cc_branch: z1^i coefficients present for i in [3, 4, 5, 6], each homogeneous of degree i in (a0, a1, a2): True; branch R1 = c e^(lam rho), a0 = 1, a1 = lam, a2 = lam^2 + lam iota (iota = 1/rho): the coefficients of iota^m in the z1^i coefficients of E (i = 3..6) with the relation and t lam k1 - 1 in Q[t, lam, k1, v]: lam^2 = -4 k1^2: unit ideal True; lam^2 = -5 k1^2: unit ideal True
+  (0.0 s)
+[PASS] cc_wronskian: R1 = c e^(lam rho), (P, Q) = (2 Re R1, -2 Im R1): W_rho = P Q' - Q P' = -4 Im(lam) |c|^2 e^(2 Re(lam) rho): True; it is 0 for real lam: True; at a = 0 every branch exponent +-2i k1, +-i sqrt5 k1 is real (k1 = ib): True; for a != 0 the imaginary parts are ['2*a', '-2*a', 'sqrt(5)*a', '-sqrt(5)*a'] (a times a nonzero constant), so W_rho != 0 there
+  (0.1 s)
+[PASS] dr_top: E on (e^(kx), x e^(kx)): the z^6 x^6 coefficient = b1^2 (b1^2 + 4 k^2 b0^2)(b1^2 + 5 k^2 b0^2): True; support z^n x^m with m <= n <= 6, 22 monomials: True; with R2 = c constant the z^6 x^4 coefficient is 20 a1^2 c^4 k^4: True; all 14 coefficients with t c a1 k - 1 generate the unit ideal in Q[t, a0, a1, a2, c, v, k]: True
+  (0.3 s)
+[PASS] dr_zero: E on (1, x): degree 6 in x, x^6 coefficient = b1^6: True; with R2 = c, b1 = b2 = 0 only x^0 survives and E = a1^2 ((a1^2 + 2c^2)^2 - a2^2) = a1^2 (a1^2 - a2 + 2c^2)(a1^2 + a2 + 2c^2): True; E = 4 a1^2 E_add(c x + v, c, 0, a0, a1, a2) with det_classify.E_add_poly: True; so a2 = eps (a1^2 + 2 c^2), eps = +-1, the ODE of #162
+  (0.0 s)
+[PASS] singular: Singular 4.4.1 over Q, std of the ideals of cc_branch and dr_top: cc_branch lam^2 = -4 k1^2: std = 1: True; cc_branch lam^2 = -5 k1^2: std = 1: True; dr_top: std = 1: True
+  (0.1 s)
+
+verdicts:
+  planted (Theorem E real case recovered; planar analog branch solution found; additive family found at k = 0): found
+  complex exponents, a != 0: no solution (top class forces R1 = c e^(lam rho), lam in {0, +-2i k1, +-i sqrt5 k1}; lam = 0 has W_rho = 0, the other four give the unit ideal)
+  trigonometric (a = 0): no solution (every branch exponent is real, so W_rho = 0)
+  double root k != 0: no solution (b1 = 0 from the z^6 x^6 class, then z^6 x^4 = 20 a1^2 c^4 k^4 != 0)
+  double root k = 0: R2 = c constant (x^6 coefficient b1^6), E = a1^2((a1^2 + 2c^2)^2 - a2^2): exactly the additive family of #80, 1 in V_R, closure fails on every member (#162)
+  independent confirmation of the unit ideals by Singular: std = 1 in each
+
+checks: 11 passed, 0 failed []. 14 s
+
+== Controls: each mutation must make exactly its target check fail ==
+[FIRED] --mutate=s-xjet (double-root jet B1 = k x e^(kx) in place of (1 + k x) e^(kx)): exit 1, failed ['engine']
+[FIRED] --mutate=s-plreal-coef (6 k1^2 a0^2 in place of 5 k1^2 a0^2 in the second factor of the z1^6 coefficient): exit 1, failed ['pl_real']
+[FIRED] --mutate=s-plreal-planar (unit ideal of the coefficients of E, not E'' = E/(z2^2 b1^2): the planar family is in the variety): exit 1, failed ['pl_real']
+[FIRED] --mutate=s-plplanar-iota (the branch ideal built with the u_rho/rho term (cylindrical E) in place of the planar one): exit 1, failed ['pl_planar']
+[FIRED] --mutate=s-pladd-sign (S = eps (R'^2 - 2 c^2) in place of eps (R'^2 + 2 c^2) for the known solution): exit 1, failed ['pl_additive']
+[FIRED] --mutate=s-cctop-coef (6 k1^2 a0^2 in place of 5 k1^2 a0^2 in the second factor): exit 1, failed ['cc_top']
+[FIRED] --mutate=s-ccfreq-real (the exponent of z1^i z2^j taken as i + j (k2 = k1: no imaginary part) in place of (i + j, i - j)): exit 1, failed ['cc_freq']
+[FIRED] --mutate=s-ccbranch-iota (a2 = lam^2 a0 (the u_rho/rho term dropped) in place of lam^2 a0 + lam a0/rho): exit 1, failed ['cc_branch']
+[FIRED] --mutate=s-ccbranch-sat (no saturation by lam k1): exit 1, failed ['cc_branch']
+[FIRED] --mutate=s-ccwr-lam (the trig branch lam = +-2 k1 (no i) in place of +-2 i k1): exit 1, failed ['cc_wronskian']
+[FIRED] --mutate=s-drtop-coef (6 k^2 b0^2 in place of 5 k^2 b0^2 in the second factor of the z^6 x^6 coefficient): exit 1, failed ['dr_top']
+[FIRED] --mutate=s-drtop-sat (no saturation by c a1 k): exit 1, failed ['dr_top']
+[FIRED] --mutate=s-drzero-sign (E = a1^2 ((a1^2 - 2 c^2)^2 - a2^2) expected in place of (a1^2 + 2 c^2)^2): exit 1, failed ['dr_zero']
+[FIRED] --mutate=s-singular-sat (the cc_branch ideals given to Singular without the saturation polynomial): exit 1, failed ['singular']
+controls: all fired on their target only
