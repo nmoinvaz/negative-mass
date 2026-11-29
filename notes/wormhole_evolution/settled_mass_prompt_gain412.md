@@ -20,7 +20,7 @@ estimator difference: #395's number is a secant of two records at 1e-8 and 1e-6,
 | Z6: reference records of the two folders equal | pass | pass |
 | ZP1 to ZP3: planted laws | pass | |
 | Z7 (supplementary): edge inside the common bracket moves the six-read line by <= 0.01 | **fails**: range 0.0369 | **fails**: range 0.0419 |
-| Z8 (supplementary, post hoc): reads closer than 10 widths dropped | range over edges 0.0071; -0.9273 to -0.9309; 0.013 to 0.017 above #395's secant: fails the 0.01 bar | range 0.0016, -0.9352 to -0.9368: pass |
+| Z8 (supplementary, post hoc): reads closer than 10 widths dropped | range over edges 0.0071; -0.9239 to -0.9309; 0.012 to 0.019 above #395's secant: fails the 0.01 bar | range 0.0016, -0.9352 to -0.9368: pass |
 
 Z3 at h = 0.01 is a failed declared gate: #382's records stop at d = 8.7e-7 in the window, so #395's upper point (1e-6) lies outside them. It is reported, not repaired.
 
