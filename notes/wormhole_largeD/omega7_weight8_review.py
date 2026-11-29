@@ -1890,6 +1890,96 @@ def quad_entry(key, dps):
     return v
 
 
+BASIS8 = {(9, 0, 0, 0): 0, (3, 2, 0, 0): 1, (1, 1, 1, 0): 2, (1, 0, 0, 1): 3}      # exponents of (pi_, z3, z5, z53) of value = pi * (...)
+
+
+def parse378(sv):
+    """#378's value string (sympy style, symbols pi_ z3 z5 z53: 'a*pi_**9/b - c*pi_*z3*z5/d + ...') -> the four coefficients
+    of value/pi in (pi^8, pi^2 z3^2, z3 z5, z53) as Fractions"""
+    sv = sv.strip().replace(' ', '')
+    if sv in ('0', ''):
+        return (Fr(0),) * 4
+    terms = re.findall(r'[+-]?[^+-]+(?:\*\*[+-]?\d+)?[^+-]*', sv)
+    assert ''.join(terms) == sv, 'cannot split ' + sv
+    c = [Fr(0)] * 4
+    for t in terms:
+        sg = -1 if t[0] == '-' else 1
+        t = t.lstrip('+-')
+        val = Fr(1)
+        ex = {'pi_': 0, 'z3': 0, 'z5': 0, 'z53': 0}
+        op = '*'
+        for tok in re.split(r'([*/](?!\*))', t.replace('**', '^')):
+            if tok in ('*', '/'):
+                op = tok
+                continue
+            if not tok:
+                continue
+            nm, _, e = tok.partition('^')
+            e = int(e) if e else 1
+            if re.fullmatch(r'\d+', nm):
+                f = Fr(int(nm)) ** e
+                val = val * f if op == '*' else val / f
+            elif nm in ex:
+                ex[nm] += e if op == '*' else -e
+            else:
+                raise ValueError('unknown symbol %r in %r' % (nm, sv))
+        key = (ex['pi_'], ex['z3'], ex['z5'], ex['z53'])
+        if key not in BASIS8:
+            raise ValueError('monomial %s outside the weight-8 basis in %r' % (key, sv))
+        c[BASIS8[key]] += sg * val
+    return tuple(c)
+
+
+def compare8(mine, theirs):
+    """positions where the coefficient tuples differ"""
+    return [i for i in range(4) if Fr(mine[i]) != Fr(theirs[i])]
+
+
+def part_cmp8(store):
+    keys, w8 = weight8_keys()
+    sel = stage_keys(w8, KEYS or 'all')
+    d = json.load(open(TABLE378))          # the values of #378 are opened here, after forms_all124.json was committed
+    out('== cmp8: stage %s, %d entries against #378 (values opened now) ==' % (KEYS or 'all', len(sel)))
+    out('| master | mine (value / pi) | #378 (value / pi) | agree |')
+    out('|---|---|---|---|')
+    nd = 0
+    nz_mine = nz_theirs = 0
+    differ = []
+    parsed = {}
+    for key in sel:
+        mine = store[key][0]
+        if 'cmp_perturb8' in MUT and key == 'lt^2*C*Q13':
+            mine = (mine[0], mine[1], mine[2] + Fr(1, 1000), mine[3])
+        try:
+            theirs = parse378(d[key])
+        except Exception as ex:
+            check('CMP8-PARSE <%s>' % key, False, '%s: %s' % (type(ex).__name__, ex))
+            continue
+        parsed[key] = theirs
+        dif = compare8(mine, theirs)
+        nz_mine += bool(mine[3])
+        nz_theirs += bool(theirs[3])
+        out('| <%s> | %s | %s | %s |' % (key, fmt_c8(mine), fmt_c8(theirs), 'yes' if not dif else 'NO (positions %s; #378 string %s)' % (dif, d[key])))
+        check('CMP8 <%s> my four coefficients equal #378\'s' % key, not dif,
+              '' if not dif else 'mine %s ; #378 %s' % (fr_tuple(mine), fr_tuple(theirs)))
+        if dif:
+            differ.append(key)
+    # control: one coefficient of my form shifted by 1/1000, every entry and every position in turn
+    fired = tot = 0
+    for key, theirs in parsed.items():
+        for i in range(4):
+            m2 = list(theirs)
+            m2[i] = m2[i] + Fr(1, 1000)
+            tot += 1
+            fired += compare8(m2, theirs) == [i]
+    check('CMP8-CTL one coefficient shifted by 1/1000, every entry and position: the comparison fires on exactly that position (%d of %d)'
+          % (fired, tot), fired == tot and tot > 0)
+    out('zeta(5,3) count in this stage: mine %d, #378 %d of %d entries' % (nz_mine, nz_theirs, len(parsed)))
+    if (KEYS or 'all') == 'all':
+        check('CMP8-Z53 entries carrying zeta(5,3): mine %d, #378 %d, declared 98' % (nz_mine, nz_theirs), nz_mine == 98 and nz_theirs == 98)
+    out('agree %d, differ %d%s' % (len(parsed) - len(differ), len(differ), (': ' + ', '.join(differ)) if differ else ''))
+
+
 def part_quadall(store):
     keys, w8 = weight8_keys()
     sel = stage_keys(w8, KEYS or 'all')
@@ -1999,8 +2089,10 @@ def main():
         run('id8', part_id8)
     if 'plant8' in parts:
         run('plant8', part_plant8)
-    if 'all8' in parts or 'spot' in parts or 'quadall' in parts:
+    if 'all8' in parts or 'spot' in parts or 'quadall' in parts or 'cmp8' in parts:
         run('all8', part_all8, store8)
+    if 'cmp8' in parts:
+        run('cmp8', part_cmp8, store8)
     if 'quadall' in parts:
         run('quadall', part_quadall, store8)
     if 'spot' in parts:
