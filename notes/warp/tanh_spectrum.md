@@ -709,6 +709,9 @@ Findings, not fixed in the text above:
   2.7×10⁻¹⁴ (p = 200, 160 panels) is carried by p. With p = 60 and 160 panels it reads 1.6×10⁻¹¹ (590 times #141's), with p = 200 and
   120 panels 3.2×10⁻¹⁴ (1.2 times). The criterion, a factor above 10, was declared in the raw README before the runs. The error is
   in the m = ½ sector only; m = 3/2 and 5/2 sit at 3 to 4×10⁻¹⁵ at every size.
+  *Update from #473* (raw `I473-win`): `--mutate=lscale` at σR = 16 (P = 340, 320 panels) now fails `shift` in the m = 3/2 and 5/2
+  sectors too (1.0×10⁻² and 8.2×10⁻³, run one sector at a time with `--planted_ms`), and the unmutated m = 3/2 sector reproduces #141's
+  top |μ| = 0.6000000000 with worst error 4.4×10⁻¹⁵ against 2.9×10⁻¹⁵ (another machine). The mutation now fires at all three m at both sizes.
 
 What this section does not show: that the box error accounts for the 3.9×10⁻⁴ at σR = 8, any box value at σR = 16, a
 cause of the rise of the eigenfunction residual with m, that `planted` and `shift` pass at P = 200 or 340 (they run at
