@@ -7,6 +7,7 @@
     python3 settled_mass_prompt_fate.py planted --kind=schw|roberts --h=0.01 --out=DIR [--L=4] [--X=30]     (#381's, unchanged)
     python3 settled_mass_prompt_fate.py planted_fam --kind=up|dn|none|dn_d --h=0.02 --out=DIR [--edge=et] [--mutate=NAME]  a planted family through scan and bisection
     python3 settled_mass_prompt_fate.py gaps    --raw=ROOT                                                    the unmerged trapped runs and their gaps (post hoc), no checks
+    python3 settled_mass_prompt_fate.py edgescale --raw=ROOT                                                  start of the second trapped run against the distance to the ET edge (post hoc)
     python3 settled_mass_prompt_fate.py analyze --raw=ROOT [--mutate=NAME] [--noplanted] [--bs3=B,...]
     python3 settled_mass_prompt_fate.py verdict --raw=ROOT                                                    the tables of fates, no checks
 
@@ -515,6 +516,63 @@ def gaps_cmd(raw):
                       + ", ".join(f"{a:.3f}-{c:.3f}" for a, c in st[:4]) + ("  gaps " + ", ".join(f"{g:.3f}" for g in gp[:3]) if gp else ""))
 
 
+ES_REL = 1e-4                                             # the window of the edge reading: distance to the edge <= ES_REL A
+ES_MIN = 2.0                                              # and at least ES_MIN bracket widths from it
+
+
+def es_fit(dist, start):
+    """Least-squares line start = c + s ln(dist): (s, c, rms of the residuals). The mutation es_lin fits against dist itself."""
+    x = np.asarray(dist, float) if mut("es_lin") else np.log(np.asarray(dist, float))
+    s_, c_ = np.polyfit(x, np.asarray(start, float), 1)
+    return float(s_), float(c_), float(np.sqrt(np.mean((np.asarray(start, float) - (c_ + s_ * x)) ** 2)))
+
+
+def es_planted():
+    """ES1, ES2 (post hoc): synthetic start = c + s ln(dist) laws recovered by the fit of the real reading (slope to 1e-9, rms below 1e-9)."""
+    d = np.logspace(-9.0, -5.0, 17)
+    for cid, sl, c0 in (("ES1", -1.0, 3.0), ("ES2", -0.5, 7.0)):
+        s_, c_, r_ = es_fit(d, c0 + sl * np.log(d))
+        check(cid, f"planted law start = {c0:g} + ({sl:g}) ln(dist) over 17 points from 1e-9 to 1e-5: the fit returns the slope and intercept", abs(s_ - sl) < 1e-9 and abs(c_ - c0) < 1e-7 and r_ < 1e-9,
+              f"slope {s_:+.9f}, intercept {c_:.7f}, rms {r_:.2e}")
+
+
+def es_rows(raw, B, h):
+    """The records of the ET-edge bisection's side below the edge that have a second trapped run, inside the window: (dist, start of run 2, ratio, tag); the edge is the bracket's midpoint."""
+    p = os.path.join(raw, "bisect", f"B{B:g}_h{h:g}_dn_et.json")
+    if not os.path.exists(p):
+        return None
+    j = json.load(open(p))
+    ae = 0.5 * (j["lo"] + j["hi"])
+    out = []
+    for r in load_pts(raw, B, h):
+        if r.get("kind") != "bise" or r.get("mutation") is not None or not r.get("stretches") or len(r["stretches"]) < 2:
+            continue
+        dist = ae - r["A"]
+        if ES_MIN * j["width"] <= dist <= ES_REL * ae:
+            out.append((dist, r["stretches"][1][0], r["ratio"], r["tag"]))
+    return ae, j["width"], sorted(out, reverse=True)
+
+
+def edgescale_cmd(raw):
+    """Post hoc reading, no bar on the real data: the start x+ of the second trapped run of the RC reads between the RC | LTd merge boundary and the ET edge, against the distance to the ET edge."""
+    print(f"start x+ of the second trapped run of the RC reads of the ET-edge bisection against the distance to the edge (the bracket's midpoint); window {ES_MIN:g} widths <= dist <= {ES_REL:g} A")
+    for B in BS1:
+        for h in HS:
+            r = es_rows(raw, B, h)
+            if r is None:
+                continue
+            ae, wd, rows = r
+            print(f"B {B:g} h {h:g}: edge A = {ae!r} (bracket width {wd:.2e}), {len(rows)} reads")
+            for dist, st, ra, tag in rows:
+                print(f"   {tag:<12} ratio {ra:.10f}  dist {dist:.4e}  ln dist {math.log(dist):+.4f}  start {st:.3f}")
+            if len(rows) >= 3:
+                s_, c_, r_ = es_fit([x[0] for x in rows], [x[1] for x in rows])
+                lo_, hi_ = rows[-1], rows[0]
+                print(f"   least squares start = c + s ln(dist): s = {s_:+.4f} per e-fold, c = {c_:.3f}, rms of the residuals {r_:.3f} (a spread about the line, not an error of s); "
+                      f"start {hi_[1]:.2f} at dist {hi_[0]:.2e} to {lo_[1]:.2f} at {lo_[0]:.2e}")
+    return 0
+
+
 def fam_agree(raw):
     pa, pb = (os.path.join(raw, "planted", f"fam_dn_h{h}", "fam.json") for h in ("0.02", "0.01"))
     if os.path.exists(pa) and os.path.exists(pb):
@@ -622,6 +680,7 @@ def analyze_cmd(raw, planted=True):
         fam_agree(raw)
         fam_edge_checks(raw)
         gap_planted()
+        es_planted()
     ref_checks(raw)
     s3_checks(raw)
     ha1_checks(raw)
@@ -699,6 +758,8 @@ def main():
         pl.planted_cmd(o["kind"], float(o["h"]), o["out"], float(o.get("X", 30.0)), float(o["L"]) if "L" in o else None)
     elif cmd == "planted_fam":
         planted_fam_cmd(o["kind"], float(o["h"]), o["out"], float(o.get("X", 30.0)), edge=o.get("edge") == "et")
+    elif cmd == "edgescale":
+        sys.exit(edgescale_cmd(o["raw"]) or 0)
     elif cmd == "gaps":
         sys.exit(gaps_cmd(o["raw"]) or 0)
     elif cmd == "analyze":
