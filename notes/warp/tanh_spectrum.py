@@ -38,7 +38,9 @@ Parts:
 Sizes: --p sets discretisation A's radial size p per sigma R (B has p + 10), for example --p=8:200,16:400; the defaults
 are 80 at sigma R = 2 and 100 at 4, and another sigma R needs --p. --npan sets A's radial panels (default 160; B has
 1.5 times as many) and the conv part's base (160 without it, also with --quick), whose variants are npan / 2 and 2 npan. --convtol is the conv check's
-largest relative move of the leading eigenvalue (default 1e-7).
+largest relative move of the leading eigenvalue (default 1e-7). With --p, planted and shift (#141) run at A's radial
+size for each sigma R of --sigmas, and --npan sets their panels too; without the options they keep their own sizes
+(p = 60, 120 panels).
 
 Mutations (each must make its checks fail): g0block, ladder, dterm, half, lscale, sobolev, rot, trunc, abscut.
 Exits 1 when any check fails.
@@ -560,13 +562,13 @@ def compare_levels(muall, m, nmax):
     return worst, np.array(sorted(muall, key=lambda z: -abs(z))[:len(exp)])
 
 
-def run_planted(kind, cfg, kw, label):
+def run_planted(kind, cfg, kw, label, p, npan):
     wt = Weight(kind, **kw)
     worst, worst_re, ev_rho = 0.0, 0.0, 0.0
     cands = 0
     qworst = 0.0
     for m in cfg["planted_ms"]:
-        rec = solve_sector(wt, m, cfg["pdK"] if kind == "fl" else cfg["sdK"], cfg["pp"], 2.0, cfg["pnpan"], diag=False)
+        rec = solve_sector(wt, m, cfg["pdK"] if kind == "fl" else cfg["sdK"], p, 2.0, npan, diag=False)
         muall = np.concatenate([d["mu"] for d in rec])
         err, got = compare_levels(muall, m, cfg["pn"])
         worst = max(worst, err)
@@ -578,22 +580,39 @@ def run_planted(kind, cfg, kw, label):
     return worst, worst_re, ev_rho, cands
 
 
+def planted_sizes(cfg):
+    """[(p, panels, tag)] that planted and shift run at (#141): their own fixed size, with tag None. With --p each
+    sigma R of --sigmas gives the radial size of A there (the weights do not depend on sigma R, so the tag only names
+    the size), and --npan sets the panels; each is taken when given and the other stays."""
+    if cfg["psigmas"]:
+        return [(pfor(cfg, s_), cfg["pnpan"], f"sigma R = {s_:g}") for s_ in cfg["psigmas"]]
+    return [(cfg["pp"], cfg["pnpan"], None if not cfg["psized"] else "own p")]
+
+
 def part_planted(cfg):
     print("== planted: tau1 = 6/(1 + r^2), mu = +-i/l_n, l_n = 1 + 2n/3, the first levels of each m > 0")
-    worst, worst_re, rho, cands = run_planted("fl", cfg, {}, "FL")
-    check("planted", worst < cfg["ptol"] and abs(rho - 1) < cfg["ptol"],
-          f"rho(T1) = {rho:.12f} (exact 1), worst error over the levels {worst:.1e}")
-    check("real_identity", worst_re < 1e-8 and cands == 0,
-          f"Re(v) int tau1 |psi|^2 = 0 with int tau1 |psi|^2 > 0 forces Re mu = 0: max |Re mu|/|mu| {worst_re:.1e}, "
-          f"real candidates {cands}")
+    for p, npan, tag in planted_sizes(cfg):
+        if tag:
+            print(f"  size ({tag}): p = {p}, {npan} panels", flush=True)
+        at = f"p = {p}, {npan} panels: " if tag else ""
+        worst, worst_re, rho, cands = run_planted("fl", cfg, {}, "FL", p, npan)
+        check("planted", worst < cfg["ptol"] and abs(rho - 1) < cfg["ptol"],
+              f"{at}rho(T1) = {rho:.12f} (exact 1), worst error over the levels {worst:.1e}")
+        check("real_identity", worst_re < 1e-8 and cands == 0,
+              f"{at}Re(v) int tau1 |psi|^2 = 0 with int tau1 |psi|^2 > 0 forces Re mu = 0: max |Re mu|/|mu| "
+              f"{worst_re:.1e}, real candidates {cands}")
 
 
 def part_shift(cfg):
     print("== shift: tau1 = 6 s/(1 + s^2 |x - a e_z|^2), the Mobius image of the planted weight, same spectrum")
     kw = {"s": 1.2, "a": 0.5, "Lw": cfg["Lw"]}
-    worst, worst_re, rho, cands = run_planted("flshift", cfg, kw, f"s = {kw['s']}, a = {kw['a']}")
-    check("shift", worst < cfg["stol"],
-          f"worst error over the levels {worst:.1e}, rho = {rho:.10f}, max |Re mu|/|mu| {worst_re:.1e}")
+    for p, npan, tag in planted_sizes(cfg):
+        if tag:
+            print(f"  size ({tag}): p = {p}, {npan} panels", flush=True)
+        at = f"p = {p}, {npan} panels: " if tag else ""
+        worst, worst_re, rho, cands = run_planted("flshift", cfg, kw, f"s = {kw['s']}, a = {kw['a']}", p, npan)
+        check("shift", worst < cfg["stol"],
+              f"{at}worst error over the levels {worst:.1e}, rho = {rho:.10f}, max |Re mu|/|mu| {worst_re:.1e}")
 
 
 # ------------------------------------------------------------------------------------------------ tanh
@@ -906,6 +925,9 @@ def main():
                     **{float(k): int(v) for k, v in (x.split(":") for x in args.p.split(","))}}
     if args.npan:
         cfg["npan"] = args.npan
+        cfg["pnpan"] = args.npan
+    cfg["psized"] = bool(args.p or args.npan)
+    cfg["psigmas"] = [float(s_) for s_ in args.sigmas.split(",")] if args.p else []
     if MUT == "trunc":
         cfg.update({"dK": 2, "p": 8})
     parts = args.part.split(",")
