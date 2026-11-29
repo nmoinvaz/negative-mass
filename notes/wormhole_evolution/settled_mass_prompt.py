@@ -4,6 +4,7 @@
     python3 settled_mass_prompt.py job     --B=0.2 --h=0.01 --out=DIR --pstar=ROOT       #266's job (settled_mass_b.py) with track_prompt
     python3 settled_mass_prompt.py map     --B=0.2 --h=0.01 --out=DIR --raw266=I266     every r_+ = 0 crossing of level 0, with r_- and e^-f
     python3 settled_mass_prompt.py mapall  --raw=ROOT --raw266=I266                    map at B = 0.165, 0.175, 0.2 and h = 0.02, 0.01, 0.005
+    python3 settled_mass_prompt.py summary --raw=ROOT [--mutate=h_mix]                 #287's table and its checks TS, UT from the maps
     python3 settled_mass_prompt.py planted                                               #41's planted Schwarzschild with track_prompt
     python3 settled_mass_prompt.py lanes   --raw=ROOT --jobs=FILE --lane=L --nlanes=N    groups "B H": job into ROOT/runs/G_B<B>/h<H>/chain
 
@@ -147,6 +148,39 @@ def map_cmd(B, h, out, raw266):
     print(json.dumps(summ), flush=True)
 
 
+def summary_cmd(root, mutate=None):
+    """#287's table from the maps of `mapall`: per (B, h) the trapped stretch of the r_+ = 0 crossings after x+ = 2 (r_- < -1e-3), the
+    largest r on it, and r_- at the last crossing of level 0. Check TS (declared in I287-win's README): the stretch's ends within 2 %
+    between h = 0.01 and 0.005 at each B. Check UT: r_- > 0 at every crossing from the stretch's end + 0.5 to the end of level 0.
+    Mutation h_mix: B = 0.2's h = 0.005 map read for B = 0.165 (TS fails)."""
+    print(f"settled_mass_prompt.py summary {root}: numpy {np.__version__}, mutation {mutate}")
+    print("  B      h       crossings  trapped stretch x+      max r on it  r_- at the last crossing (x+)   status of #41's tracker")
+    st, bad = {}, []
+    for B in (0.165, 0.175, 0.2):
+        for h in (0.02, 0.01, 0.005):
+            src = (0.2 if (mutate == "h_mix" and B == 0.165 and h == 0.005) else B)
+            d = os.path.join(root, "runs", f"G_B{src:g}_h{h:g}")
+            z, m = np.load(os.path.join(d, "zeros.npz")), json.load(open(os.path.join(d, "map.json")))
+            t = (z["xp"] > 2.0) & (z["rm"] < -1e-3)
+            a, b_ = float(z["xp"][t].min()), float(z["xp"][t].max())
+            st[(B, h)] = (a, b_)
+            after = z["xp"] >= b_ + 0.5
+            ut = bool(after.any() and (z["rm"][after] > 0).all())
+            if not ut:
+                bad.append(f"UT B{B:g} h{h:g}")
+            print(f"  {B:<6g} {h:<7g} {len(z['xp']):<10d} {a:.4f} to {b_:.4f}      {float(z['r'][t].max()):.4f}       {float(z['rm'][-1]):+.4f} ({float(z['xp'][-1]):.2f})"
+                  f"              {m['status']}")
+    for B in (0.165, 0.175, 0.2):
+        rel = max(abs(x / y - 1) for x, y in zip(st[(B, 0.01)], st[(B, 0.005)]))
+        ok = rel <= 0.02
+        print(f"[{'pass' if ok else 'FAIL'}] TS B = {B:g}: the stretch's ends at h = 0.01 against 0.005 differ by {rel:.2%} at most (bar 2 %)")
+        if not ok:
+            bad.append(f"TS B{B:g}")
+    print(f"[{'pass' if not any(x.startswith('UT') for x in bad) else 'FAIL'}] UT: r_- > 0 at every crossing from the stretch's end + 0.5 to the end of level 0, all nine maps")
+    print(f"\nfailed {bad}; mutation {mutate}")
+    return 1 if bad else 0
+
+
 def main():
     if os.name == "nt":
         import settled_mass_b_x40
@@ -172,6 +206,8 @@ def main():
                     os.makedirs(d, exist_ok=True)
                     json.dump(dict(error=repr(e)), open(os.path.join(d, "error.json"), "w"))
                     print(f"B {B:g} h {h:g}: {e!r}", flush=True)
+    elif cmd == "summary":
+        sys.exit(summary_cmd(o["raw"], o.get("mutate")))
     elif cmd == "map":
         map_cmd(float(o["B"]), float(o["h"]), o["out"], o["raw266"])
     elif cmd == "planted":
