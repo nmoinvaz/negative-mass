@@ -459,13 +459,19 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
   - The chain run from #284's restart corner at t_dep = 26 … 38 (δ′ down to 9e-21) gives a settled mass 0.2390 … 0.2430 a
     that keeps rising, by 6.7e-4 per decade of δ, with no limit in sight.
   - It does not follow the throat radius with slope 0.277: dM/dr_th falls from 0.257 (t_dep = 24) to 0.2275 (38), and
-    M / r_th stays at 0.2357 to 1e-4, so the 0.277 line misses by 1.3e-4 … 8.9e-4 (bar 6e-5). #284's 0.245 a at
+    M / r_th stays at 0.2357 to 1e-4 (to t_dep = 38), so the 0.277 line misses by 1.3e-4 … 8.9e-4 (bar 6e-5). #284's 0.245 a at
     δ ≈ 1e-21 is not supported (extrapolated: 0.2437 a, a *conjecture*).
 - *Update from #400, #402* (`wormhole_evolution/settled_mass_restart_chain2.md`; *numerical evidence*):
   - The chain run from #388's second corner at t_dep = 38 … 54 gives a settled mass 0.2430 … 0.2485 a that equals #387's from the
     first corner at t_dep = 38 (to 9.1e-6) and keeps rising, straight in t_dep (7.1e-4 per decade of δ″), with no limit in sight.
   - #267's three-parameter relation, committed before the chains, misses by +6.2e-5 … +7.6e-5 (bar 6e-5) at t_dep = 42 … 54;
     M / r_th falls from 0.23564 to 0.23539 and dM/dr_th from 0.2266 to 0.2237.
+  - *Update from #401* (`wormhole_evolution/settled_mass_first_law.md`): along t_dep = 30 … 54 the part of the settled mass that falls
+    relative to r_th is the flux after formation; the mass at the first trapped cell is r_th / 2 − 0.0052 (u = 0.4950, flat; h = 0.005, members within 2e-4,
+    −0.00535 and 0.4948 at h = 0.01). The first
+    law closes to 1.3e-4.
+  - *Update from #447* (`wormhole_evolution/settled_mass_refit40.md`): the three-parameter relation refitted on 40 members leaves rms
+    2.0e-5, predicts the other restart corner only to 5.9e-5 (bar 2e-5), and its residuals trend with t_dep (stall members, 6 σ).
 - *Update from #340, #341, #306* (`wormhole_evolution/settled_mass_mode1.md`, `settled_mass_projected.md`, `settled_mass_fourth.md`;
   *numerical evidence*):
   - e12's first-order mode (m1 = −4.5 % of the pair's odd part) is roundoff: σ_D = 8.8e-14, and the Mac's offset is 0.5 σ (#340).

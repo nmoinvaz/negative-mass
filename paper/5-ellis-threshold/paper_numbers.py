@@ -36,6 +36,7 @@ MUTATIONS = {
     "k_D4": ("expansion", "1/H linear in tau: k = 2.0000, tau_s = 17.8902", "1/H linear in tau: k = 2.0001, tau_s = 17.8902"),
     "settled_G": ("settled_g", "delta = 1e-8: 0.235548", "delta = 1e-8: 0.235648"),
     "mf_e1": ("modefree", "EXP [0.01, 0.014]: exponent 2.167", "EXP [0.01, 0.014]: exponent 2.267"),
+    "fl_u": ("firstlaw", "0.494836", "0.524836"),
     "b6h2_res": ("drift_h2", "resolution part (h = 0.00125 minus 0.0025): +0.0000", "resolution part (h = 0.00125 minus 0.0025): +0.0100"),
     "dl_a6": ("deplife", "(7 windows: -0.0112, +0.0041", "(7 windows: -0.0212, +0.0041"),
     "c2_M54": ("rchain2", "1.055615  0.248481  0.235390    0.2237", "1.055615  0.249481  0.235390    0.2237"),
@@ -88,6 +89,7 @@ SRC = {
     "rnpost": read(EV, "settled_mass_rn_post_output.txt"),
     "drift6": read(EV, "drift_b6_output.txt"),
     "drift_h2": read(EV, "drift_b6_h2_output.txt"),
+    "firstlaw": read(EV, "settled_mass_first_law_output.txt"),
     "check": read(EV, "threshold_check_output.txt"),
     "locus": read(EV, "throat_locus_output.txt"),
     "settled": read(EV, "settled_mass_output.txt"),
@@ -540,6 +542,20 @@ rd = {k: float(v) for k, v in re.findall(r"EXP B ([0-9.]+ to [0-9.]+): .*?rd8 ([
 r01 = float(find("drift6", r"EXP B 0\.01 to 0\.014: .*?rd8 [0-9.]+ \(h = [0-9.]+; window [0-9.]+; resolution [-+0-9.]+; Richardson ([0-9.]+)\)")[0])
 check(len(rd) == 8, f"#325: eight local exponents of rdot(8) ({len(rd)})")
 printed(f"from ${r01:.1f}$ ($B=0.01$ to $0.014$, where the linear value is $2$) to ${rd['0.04 to 0.07']:.1f}$ ($0.04$ to $0.07$) and falls to ${rd['0.15 to 0.2']:.2f}$ ($0.15$ to $0.2$)", "#325 exponents")
+
+print("Sec. 4: the mass at the first trapped cell along the stall (settled_mass_first_law_output.txt, #401)")
+blk = SRC["firstlaw"].split("== The member's mass at departure")[1].split("\n== ")[0]
+hparts = re.split(r"^\s+h = ([0-9.]+)\s*$", blk, flags=re.M)
+flh = {}
+for k in range(1, len(hparts), 2):
+    rr = re.findall(r"^\s+(?:387|400)\s+\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+(-0\.\d+)\s+\S+\s+\S+\s+\S+\s+\S+\s+\S+\s+(0\.\d+)\s+\S+\s+\S+\s*$", hparts[k + 1], re.M)
+    flh[hparts[k]] = (len(rr), sum(float(a) for a, _ in rr) / max(len(rr), 1), sum(float(b) for _, b in rr) / max(len(rr), 1))
+fl20 = [float(x) for x in re.findall(r"\[pass\] FL20\[[0-9.]+\]: .*?\(max ([0-9.e+-]+) \(bar 0\.02\)", SRC["firstlaw"])]
+print(f"  per h (n, mean M_start - r_th/2, mean u) over #387 and #400: {flh}; FL20 max {fl20}")
+check(set(flh) == {"0.01", "0.005"} and all(n == 21 and f"{d:.3f}" == "-0.005" and f"{u:.3f}" == "0.495" for n, d, u in flh.values()), f"#401: M_start - r_th/2 and u per h {flh} print as -0.005 and 0.495")
+check(len(fl20) == 2 and f"{max(fl20):.1e}" == "1.3e-04", f"#401: the first law closes to {max(fl20):.2e}")
+printed("the first trapped cell is $r_{\\rm th}/2-0.005a$, a nearly constant fraction $0.495$ of", "#401 M_start")
+printed("to $1.3\\times10^{-4}$; \\#401)", "#401 first law")
 
 print("Sec. 3.3: the D = 6 exponent 0.15 -> 0.2 at a second h (drift_b6_h2_output.txt, #444, #445)")
 res = float(find("drift_h2", r"resolution part \(h = 0\.00125 minus 0\.0025\): ([-+0-9.]+),")[0])

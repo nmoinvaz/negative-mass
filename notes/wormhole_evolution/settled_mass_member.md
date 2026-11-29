@@ -182,10 +182,22 @@ and the bullet at line 554: "Whether it is a function of the member at departure
   Measured in #387 ([`settled_mass_restart_chain.md`](settled_mass_restart_chain.md)): #41's chain from #284's restart corner at
   t_dep = 26, 30, 34, 38 (δ′ = 7e-15 … 9e-21, h = 0.01 and 0.005) gives M = 0.2390, 0.2403, 0.2417, 0.2430 a at
   r_th(t_dep) = 1.0141, 1.0196, 1.0254, 1.0313 a. The line M(1e-12) + 0.277 (r_th − 1.0086) misses by −1.3e-4 … −8.9e-4
-  (bar 6e-5): dM/dr_th falls to 0.2275, and M / r_th stays at 0.2357 to 1e-4.
+  (bar 6e-5): dM/dr_th falls to 0.2275, and M / r_th stays at 0.2357 to 1e-4 (to t_dep = 38; beyond it falls, to 0.23535 at t_dep = 56,
+  #401).
   Measured in #400, #402 ([`settled_mass_restart_chain2.md`](settled_mass_restart_chain2.md)): the three-parameter relation, frozen
   and committed before the chains, misses the members t_dep = 42, 46, 50, 54 of the second corner by +6.2e-5, +6.7e-5, +7.2e-5,
   +7.6e-5 (h = 0.005; bar 6e-5, first failing t_dep 42): the offset is nearly constant, growing by 1.1e-6 per unit t_dep.
+  *Update from #401* ([`settled_mass_first_law.md`](settled_mass_first_law.md); *numerical evidence*): the first law along the horizon
+  closes to 1.3e-4 (h = 0.01) and 3.1e-5 (0.005) for every member of #267, #387 and #400 (bar 2e-2). The settled mass is the mass at the
+  first trapped cell, M_start = r_th / 2 − 0.0052 (mean at h = 0.005 over #387 and #400; the members range −0.0054 … −0.0050, and the mean
+  at h = 0.01 is −0.00535), plus the flux accreted after it. Over t_dep = 30 … 54 the falling M / r_th (−5.9e-5
+  per unit t_dep) is carried by that flux (share 0.96 [0.89, 1.08] at F = e^{−f} = 2; 1.1 to 1.2 at the first trapped cell), while
+  M_start / r_th = 0.4950 (h = 0.005; 0.4946 … 0.4951, and 0.4948 at h = 0.01) is flat. The falling dM / dr_th is undetermined at the first trapped cell (M_start moves by up to 4.4e-4
+  between h, so HX fails) and sits on the mass at F = 2 (share 2.3), with the later flux opposing it.
+  *Update from #447* ([`settled_mass_refit40.md`](settled_mass_refit40.md); *numerical evidence*): refitting y = M/r_th − M₀ = a γ₁ + b γ₁²
+  + c ṙ_th by least squares in M over 40 stored members (#267's nine, #387's nine, #400's 22) gives (0.2310, 0.247, 0.823) with rms
+  2.0e-5 (bar 1e-5). Fitted on #267 and corner 1 it predicts corner 2 to 5.9e-5 at worst (bar 2e-5); fitted on corner 2 it predicts
+  corner 1 to 3.4e-4. The residuals trend with t_dep on the stall members, +1.3e-6 per unit (6 σ), and not over all members (1.7 σ).
   Measured in #285 ([`settled_mass_rn.md`](settled_mass_rn.md)): over eight ulp-noise realizations, each at its own p*ₕ,
   t_dep scatters by 0.020 (h = 0.01) and 0.043 (h = 0.005). So the h-difference 0.0506 is 1.08 σ_Δ: roundoff, not
   truncation. The P4 residual at this δ carries a roundoff scatter of 9.6e-5 (h = 0.005).
