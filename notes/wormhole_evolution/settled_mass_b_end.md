@@ -57,7 +57,8 @@ coordinator's. Status words as in AGENTS.md: every number is **numerical evidenc
 - The relation is a one-parameter family in B (#266). B = 0.15 and 0.155 test its extrapolation along that curve, not its
   dependence on γ₁ and r_th separately.
 - Above the end the threshold is prompt: a horizon forms at T ≈ 5.4 on the collapse side. #266 noted that this is a different
-  kind of threshold, and it is not studied here.
+  kind of threshold, and it is not studied here. *Update from #287* (`settled_mass_prompt.md`): the trapped region there does not
+  last at δ = 1e-8, so whether the bisected p*ₕ above the end separates black-hole formation from expansion is open.
 
 ## Proposed text (coordinator)
 

@@ -123,7 +123,9 @@ limit with X = 40, are predicted by the relation within 4.0e-5.
 The development scan at h = 0.02 over B = 0.1, 0.125, 0.15, 0.175, 0.2 had the same pattern. At B = 0.15 the bisection of the pipeline to 1e-14 ends at 9e-14 to 2e-13 ("static through X", X = 28; development)
 and the chain of #41 with dxp = 12 ends by "columns exhausted" at e^{−f} ≈ 9e5, so the stall regime reached by the chain to its limit is B ≤ 0.125. Above the end the threshold is prompt: the collapse side forms
 a horizon at T = 5.3 with M = 0.556 a, r = 1.11 a (B = 0.2), not a horizon that grows out of the throat after a stall, and the expansion side is at T = 12 to 14.7 with no growth toward p*ₕ. That is a different
-kind of threshold from the type I stall (finite lifetime on both sides at p*ₕ ± 1e-8), and is not studied here.
+kind of threshold from the type I stall (finite lifetime on both sides at p*ₕ ± 1e-8), and is not studied here. *Update from #287*
+(`settled_mass_prompt.md`): that horizon does not last. Along r₊ = 0 the trapped stretch ends at x⁺ ≈ 4.7 to 5.4 for B = 0.165 to
+0.2, and r₋ grows positive after it to the end of level 0, so the collapse side has no lasting apparent horizon at δ = 1e-8.
 
 ## The planted member, and why the chain cannot start from one
 
@@ -194,7 +196,7 @@ asymmetry of the member at departure; a relation along one family, not a test th
    for B = 0.15 (γ₁ ≈ 0.107) within 6e-5. Depends on: this note.
 3. *The end of the stall.* What: bisect B at which T(p*ₕ ∓ 1e-8) − T(p*ₕ ∓ 1e-6) falls below 2.0, at h = 0.02, 0.01, 0.005, 0.0025. Why: the scan puts the end in (0.155, 0.16), (0.16, 0.165) and (0.155, 0.16) at the three h.
    Acceptance: B_c(h) bracketed to 1e-3 at four h and its trend stated. Depends on: this note.
-4. *The mass of the prompt branch.* What: a horizon finder for e^{−f} < 1 on the horizon (B ≥ 0.165), then the settled mass of the prompt collapse at B = 0.175, 0.2. Why: #41's chain stops at "horizon lost" there. Acceptance: M_AH(x⁺)
+4. *The mass of the prompt branch* (done in #287, `settled_mass_prompt.md`: no lasting horizon, so no settled mass). What: a horizon finder for e^{−f} < 1 on the horizon (B ≥ 0.165), then the settled mass of the prompt collapse at B = 0.175, 0.2. Why: #41's chain stops at "horizon lost" there. Acceptance: M_AH(x⁺)
    second order at three h and a planted Schwarzschild in the same gauge. Depends on: this note; new method code.
 
 ## Files
