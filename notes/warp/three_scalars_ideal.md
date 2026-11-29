@@ -123,6 +123,10 @@ identically on L (`det_on_L`), and the exact point u = (1/2, 1, −1, 0, 0) lies
 **What is not established.** That no point with u1 ≠ 0 lies outside L, that is, a ∈ I₂₂ and b² ∈ I₂₂ over ℚ. A point off L
 would have rank M ≤ 1 for the 5 × 2 matrix M(u) of the α_j, β_j, and a b² ≠ 0 vector in its kernel. The local rank-2
 statement does not exclude it; only the global Gröbner basis does, and that is H.
+A modular-cofactor route to a certificate over ℚ (#175, [`three_scalars_cert.md`](three_scalars_cert.md)) did not finish: `liftstd`
+of R2 modulo 2147483629 stopped at 1 h (4.8 GiB), R3 = J_all was killed by the kernel at 50 min (6.7 GiB), and K22 = I₂₂ was killed
+twice (33 min beside R2, 4.3 GiB; 41 min alone, 6.8 GiB). The pipeline itself reconstructs and verifies planted certificates exactly.
+The unit ideal for R2 and R3 is still *numerical evidence* (two primes, 32003 and 2147483629), and H is still open over ℚ (#464–#466).
 
 ## The ODE step (certified)
 
