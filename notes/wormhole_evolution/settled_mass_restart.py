@@ -35,7 +35,7 @@ SQ2 = math.sqrt(2.0)
 MUT = None
 ND = 2
 FAM, B0 = "G", 0.1
-I267 = os.path.expanduser("~/Source/negative-mass-raw/I267-mac")
+I267 = os.path.expanduser(os.environ.get("SETTLED_I267", "~/Source/negative-mass-raw/I267-mac"))   # #399: a #267-layout root of new h
 RCUT, FCUT = th.CRIT["rcut"], th.CRIT["fcut"]
 
 
@@ -766,6 +766,9 @@ def re_id(cid):
 # command line
 # --------------------------------------------------------------------------------------------------------------------
 def main():
+    if os.name == "nt":                                    # #399: no `resource` on Windows
+        import settled_mass_b_x40
+        settled_mass_b_x40.win_resource()
     global MUT
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd")
