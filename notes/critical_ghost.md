@@ -451,7 +451,15 @@ apparent-horizon mass with a second code to 1.2e-4 up to e^{−f} ≈ 12):
     twice V₄). The horizon's mass at its first trapped cell is 0.984 and 0.980 of it: a formation value, as at D = 4.
   - The one-sided family G settles higher, 0.2640 a² and 0.8629 a³ at δ = 1e-8 (0.118 a² and 0.755 a³ above S), and depends
     strongly on δ (0.2350 and 0.5679 at δ = 1e-6, the same at all three h). The gap grows with D.
-  - That G's mass follows the stall member's size at departure is a *conjecture* at D = 5, 6.
+- *Update from #298* (`wormhole_evolution/settled_mass_delta_d56.md`; *numerical evidence*):
+  - Family G at D = 5 and 6, δ = 1e-6 to 1e-11, two h each. The member the data stall near is one curve in time, the same for every
+    δ (to 1e-7). Its throat radius at departure rises from 1.08 a to 1.27 a (D = 5) and from 1.29 a to 2.02 a (D = 6) as δ falls,
+    at a throat speed that tends to 0.0255 (D = 5, as in #255) and falls from 0.093 to 0.062 (D = 6).
+  - The settled mass is a single-valued, smooth function of that radius (0.235 a² to 0.315 a² and 0.567 a³ to 1.462 a³), not
+    proportional to r_th^(n−1): M / r_th^(n−1) varies by 3 % (D = 5) and 40 % (D = 6). A quadratic in r_th^(n−1) holds to the
+    declared bar at D = 6 and not at D = 5.
+  - The static member's fit leaves 3e-3 (D = 5) and 3e-2 (D = 6): the stall member drifts, and γ₁ is a poor label. The two h
+    differ in r_th at departure by 1.5e-4 (D = 5) and 1.2e-3 (D = 6), second order in h.
 
 **Type II?** Nobody reports a power law, and none is expected: the critical solution is static and has a scale.
 
