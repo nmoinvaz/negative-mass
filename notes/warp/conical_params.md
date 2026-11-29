@@ -198,11 +198,11 @@ neighborhood of every pair that Theorem D realizes).
 σ(ζ₁ − ζ₂) = σ²ξ (the prime is d/dt up to the factor 1 of dt = dτ), and z′ = Z(σ, z, g) := f(σz, σ, g)/σ, which is
 analytic in (σ, z, g) near σ = 0 (Lemma 5: f(ζ, σ, g) + ζ²/2 = σh(ζ, σ, g), h analytic, f(ζ, 0, g) = −ζ²/2). Write the
 partial derivatives through f: Z_z = f_ζ(σz, σ, g), Z_g = f_g(σz, σ, g)/σ. By `f_shape`, f_ζ(0, 0, g) = 0 and f_g(ζ, 0,
-g) = 0 for all ζ. Hence, on the compact set of Theorem A (|ζ| ≤ 1, g ≤ g_hi, σ ≤ 1/1000) there are constants k, k₁ with
+g) = 0 for all ζ. Hence, on the box |ζ| ≤ 1/2, u = σ(1 + g) ≤ 1/500 (Theorem A (a), (d); #418) there are constants k, k₁ with
 |f_ζ(ζ, σ, g)| ≤ k(|ζ| + σ) and |f_g(ζ, σ, g)| ≤ kσ, so
 
     |Z_z| ≤ kσ(1 + |z|),    |Z_g| ≤ k,    and |z| ≤ k₁(1 + t) along both solutions (z′ → φ₁ bounded),
-    |ξ′| ≤ k′σ(1 + t)|ξ| + k″|λ|    (mean value theorem; |g₁ − g₂| ≤ 2g_hi|λ|^{1}·e^{|λ|}).                    (8)
+    |ξ′| ≤ k′σ(1 + t)|ξ| + k″|λ|    (mean value theorem; |g₁ − g₂| ≤ 2g_hi|λ|, since G_i ≤ F_∞ along both solutions; #418).                    (8)
 
 Now the common limits give λ → 0 and ξ → 0 as t → ∞ (c₁ = c₂ and g_∞ equal, so z_i − φ₁t → c with the same φ₁). Hence
 λ(t) = −∫_t^∞ σ²ξ and |λ(t)| ≤ (σ(t)²/4)Ξ(t), Ξ(t) := sup_{s ≥ t}|ξ(s)|. From (8), ξ(t) = −∫_t^∞ ξ′:
@@ -220,9 +220,10 @@ Brouwer's invariance of domain (Brouwer 1912, "Beweis der Invarianz des n-dimens
 *(unverified)*) Φ maps the interior of B onto an open set. The zero of Poincaré–Miranda has strict signs on the faces,
 so it is an interior point. ∎
 
-The constants k, k′, k″ are *not explicit*: they are suprema of analytic functions on a compact set. Theorem E needs
-only that they are finite. Explicit values would be needed for a statement about how large |ξ| can be at finite t; none
-is made.
+The constants are explicit (#418, [`conical_params_constants.md`](conical_params_constants.md)). On the box: k_ζ(g_hi) ≤ 16 + 1.01 g_hi,
+k_g ≤ 4.74 (*certified*, fixed-point interval arithmetic); k₁ = 1.14η₀² max((1/4)/(1 + ln η₀), 50ū), k′ = k_ζ(1 + k₁), k″ = 2g_hi k_g
+with g_hi = F_∞² (*conditional* on Theorem A (c)). Then ε(t) ≤ 1/2 for t ≥ ln η₁, with η₁ = 79, 137, 114, 323, 3596, 474767, 9526,
+2936833 for the eight cases of #418 (2.2 to 117 times η_R); ODE uniqueness extends the agreement down to η₀.
 
 **Numerical evidence for the openness (`jacobian`).** The Jacobian determinant of Φ at η₀ = 100 on a 5 × 5 grid of (G₀,
 ζ₀) ∈ [G_a, G_b] × [−0.24, 0.24] at F_∞ = 1, by central differences of the integrator at relative step 1e-6, divided by
@@ -353,6 +354,7 @@ The hypotheses of J5 that stay assumed: Theorem A and Lemma 2 of #168, the conti
 | `certificate`, `eta_table`, `suff` | the five conditions of Theorem D hold at the stated η₀; R ≤ 0.0225η₀² + K₁(f); η_* works | **certified** (Fractions only) |
 | `E_numeric`, `remainder`, `realize`, `jacobian`, `direct_n`, `link_m11`, `deps` | the same facts against 40-digit points, the true I, Newton on the integrator, the Jacobian, an independent integration of N = 0, and M11 | **numerical evidence** |
 | `planted_map`, `planted_cert`, `planted_neg` | the whole argument (R, faces, Newton preimage) on the model (ln G)′ = 4σ, ζ′ = −2ζ − 4σ(g + 7) with a closed-form map; and the rate-1 plant is rejected | planted truth |
+| `conical_params_constants.py` (#418) | enclosures of k_ζ, k_g on the box; ε(η₁) ≤ 1/2 for the eight cases | **certified** (fixed-point interval arithmetic) given the declared constants; `class_numeric`, `class_fz` **numerical evidence** |
 
 **What the proof assumes (not checked by the code):**
 
@@ -362,7 +364,8 @@ The hypotheses of J5 that stay assumed: Theorem A and Lemma 2 of #168, the conti
 3. Poincaré–Miranda (Miranda 1940, Boll. Un. Mat. Ital. 3, 5–7 *(unverified)*) and Brouwer's invariance of domain (Math. Ann. 71,
    305–313 *(unverified)*). Both are classical; neither is formalized here.
 4. The continuity of Φ on B: argued in §3 (uniform tails), not computed.
-5. In Theorem E, the existence of finite constants k, k′, k″ (suprema of analytic functions on a compact set). Not explicit.
+5. In Theorem E, the derivation of k₁, k′, k″ from Theorem A (c) and the proof up to (8) (hand); k_ζ and k_g are enclosed by
+   `conical_params_constants.py` (#418).
 6. The hand estimates (i)–(v) of Proposition 6. The code evaluates R and tests |I| ≤ R on eight data (max ratio 0.761); it does not
    prove the estimate. The proof is the five integrals written in §2, and it needs the independent review of §10's opening line. Reviewed by #416: the five integrals re-derived by hand,
    K_E = 1 re-derived by hand with a margin of 1.7; the table is blind to R_i, R_iv, R_v (breaking any of them moves 0 of 980 pairs).
@@ -372,7 +375,8 @@ The hypotheses of J5 that stay assumed: Theorem A and Lemma 2 of #168, the conti
 `exp_upper`, `ca.solve_series`, `ca.N_TH`, `ca.rk4`, `ca.G`, `ca.p`, `ca.q`, `ca.nu`. `direct_n` integrates N = 0 with
 its own RK4 and its own Newton on the printed a-form, so it shares N (through `symmetry`) but not the reduced system
 (1), the fixed-point e or the link (5). `phase` extraction is shared by the planted and real integrators, so a slip in
-it fires many checks (see `phi1-6` in §11).
+it fires many checks (see `phi1-6` in §11). `conical_params_constants.py` (#418) shares only P's coefficients, formula (1) and
+the η_R table with `conical_params.py` (as printed text); its interval arithmetic and Newton are its own.
 
 **Error bars.** η_R is an integer at which an exact-rational certificate holds (the first, except at 27 pairs, §6): a rigorous sufficient value, not a
 threshold. The truth can be smaller. R is an upper bound for I, not an estimate. Any "ratio" printed (|I|/R) is a measured
