@@ -1,0 +1,101 @@
+# Issue #365: acceptance table (numerical evidence, float64, own solver)
+
+## 1. Checks of the solver (logs/*.json); first runs that failed are in the README, section 7, with their numbers
+K1 is six or seven rows per run: only the worst value over its bar is shown. A failing row counts once per (D, check).
+| run | check | value | bar | verdict |
+|---|---|---|---|---|
+| D 4, kf 63, u0 0.1 K 40 | K1 6 rows, worst: node-to-node integration, p and m | 2.300e-11 | 1e-9 | pass |
+| D 4, kf 63, u0 0.1 K 40 | K2 boost solves the (psi, s) system at l = 0, mu = 0, all nodes | 8.170e-12 | 1e-11 | pass |
+| D 4, kf 63, u0 0.1 K 40 | K2b boost lies in span(Y_c) and span(Y_h) at x = 0.50 (max relativ | 7.919e-14 | 1e-10 | pass |
+| D 4, kf 63, u0 0.1 K 40 | K4 l = 0, D = 4, kf = 63: real zero against section 1.3 mu_0 | 5.660e-13 | 1e-8 | pass |
+| D 4, kf 63, u0 0.1 K 40 | K4 l = 0 boost zero at mu = 0 (reported) | 1.041e-14 | 1e-8 | pass |
+| D 5, kf 47, u0 0.1 K 40 (declared) | K1 6 rows, worst: node-to-node integration, p and m | 4.388e-11 | 1e-9 | pass |
+| D 5, kf 47, u0 0.1 K 40 (declared) | K2 boost solves the (psi, s) system at l = 0, mu = 0, all nodes | 1.494e-11 | 1e-11 | FAIL |
+| D 5, kf 47, u0 0.1 K 40 (declared) | K2b boost lies in span(Y_c) and span(Y_h) at x = 0.50 (max relativ | 8.983e-13 | 1e-10 | pass |
+| D 5, kf 47, u0 0.1 K 40 (declared) | K4 l = 0, D = 5, kf = 47: real zero against section 1.3 mu_0 | 1.207e-11 | 1e-8 | pass |
+| D 5, kf 47, u0 0.1 K 40 (declared) | K4 l = 0 boost zero at mu = 0 (reported) | 1.946e-14 | 1e-8 | pass |
+| D 6, kf 47, u0 0.1 K 40 (declared) | K1 6 rows, worst: node-to-node integration, p and m | 3.802e-11 | 1e-9 | pass |
+| D 6, kf 47, u0 0.1 K 40 (declared) | K2 boost solves the (psi, s) system at l = 0, mu = 0, all nodes | 1.040e-11 | 1e-11 | FAIL |
+| D 6, kf 47, u0 0.1 K 40 (declared) | K2b boost lies in span(Y_c) and span(Y_h) at x = 0.50 (max relativ | 5.319e-12 | 1e-10 | pass |
+| D 6, kf 47, u0 0.1 K 40 (declared) | K4 l = 0, D = 6, kf = 47: real zero against section 1.3 mu_0 | 9.682e-12 | 1e-8 | pass |
+| D 6, kf 47, u0 0.1 K 40 (declared) | K4 l = 0 boost zero at mu = 0 (reported) | 7.562e-14 | 1e-8 | pass |
+| D 10, kf 47, u0 0.1 K 40 (declared) | K1 6 rows, worst: light-cone series vs last node (p, m, a, | 4.552e-15 | 1e-12 | pass |
+| D 10, kf 47, u0 0.1 K 40 (declared) | K2 boost solves the (psi, s) system at l = 0, mu = 0, all nodes | 7.978e-12 | 1e-11 | pass |
+| D 10, kf 47, u0 0.1 K 40 (declared) | K2b boost lies in span(Y_c) and span(Y_h) at x = 0.50 (max relativ | 2.369e-09 | 1e-10 | FAIL |
+| D 10, kf 47, u0 0.1 K 40 (declared) | K4 l = 0, D = 10, kf = 47: real zero against section 1.3 mu_0 | 9.684e-09 | 1e-8 | pass |
+| D 10, kf 47, u0 0.1 K 40 (declared) | K4 l = 0 boost zero at mu = 0 (reported) | 1.640e-11 | 1e-8 | pass |
+| D 5, kf 47, u0 0.2 K 60 (post hoc, A6) | K1 6 rows, worst: node-to-node integration, p and m | 4.388e-11 | 1e-9 | pass |
+| D 5, kf 47, u0 0.2 K 60 (post hoc, A6) | K2 boost solves the (psi, s) system at l = 0, mu = 0, all nodes | 1.494e-11 | 1e-11 | FAIL |
+| D 5, kf 47, u0 0.2 K 60 (post hoc, A6) | K2b boost lies in span(Y_c) and span(Y_h) at x = 0.50 (max relativ | 1.433e-13 | 1e-10 | pass |
+| D 5, kf 47, u0 0.2 K 60 (post hoc, A6) | K4 l = 0, D = 5, kf = 47: real zero against section 1.3 mu_0 | 1.153e-11 | 1e-8 | pass |
+| D 5, kf 47, u0 0.2 K 60 (post hoc, A6) | K4 l = 0 boost zero at mu = 0 (reported) | 1.079e-14 | 1e-8 | pass |
+| D 6, kf 47, u0 0.2 K 60 (post hoc, A6) | K1 6 rows, worst: node-to-node integration, p and m | 3.802e-11 | 1e-9 | pass |
+| D 6, kf 47, u0 0.2 K 60 (post hoc, A6) | K2 boost solves the (psi, s) system at l = 0, mu = 0, all nodes | 1.040e-11 | 1e-11 | FAIL |
+| D 6, kf 47, u0 0.2 K 60 (post hoc, A6) | K2b boost lies in span(Y_c) and span(Y_h) at x = 0.50 (max relativ | 5.021e-13 | 1e-10 | pass |
+| D 6, kf 47, u0 0.2 K 60 (post hoc, A6) | K4 l = 0, D = 6, kf = 47: real zero against section 1.3 mu_0 | 3.740e-12 | 1e-8 | pass |
+| D 6, kf 47, u0 0.2 K 60 (post hoc, A6) | K4 l = 0 boost zero at mu = 0 (reported) | 4.275e-14 | 1e-8 | pass |
+| D 10, kf 47, u0 0.2 K 60 (post hoc, A6) | K1 6 rows, worst: light-cone series vs last node (p, m, a, | 4.552e-15 | 1e-12 | pass |
+| D 10, kf 47, u0 0.2 K 60 (post hoc, A6) | K2 boost solves the (psi, s) system at l = 0, mu = 0, all nodes | 7.978e-12 | 1e-11 | pass |
+| D 10, kf 47, u0 0.2 K 60 (post hoc, A6) | K2b boost lies in span(Y_c) and span(Y_h) at x = 0.50 (max relativ | 9.546e-12 | 1e-10 | pass |
+| D 10, kf 47, u0 0.2 K 60 (post hoc, A6) | K4 l = 0, D = 10, kf = 47: real zero against section 1.3 mu_0 | 1.298e-10 | 1e-8 | pass |
+| D 10, kf 47, u0 0.2 K 60 (post hoc, A6) | K4 l = 0 boost zero at mu = 0 (reported) | 6.790e-13 | 1e-8 | pass |
+| D 4, kf 63, box count and planted zero | K4 l = 0 count in B0 = (mu_0 - 0.08, 0.08) x (-w/2, w/2), zeros | 2.000e+00 | 2 | pass |
+| D 4, kf 63, box count and planted zero | K5 planted zero (mu + 0.17) through the same finder | 0.000e+00 | 1e-9 | pass |
+| D 4, kf 63, box count and planted zero | K5 mu_0 recovered in the same planted run | 6.987e-13 | 1e-8 | pass |
+| flat D 5 | K6 flat D = 5, l = 1: zeros at -d + i w, d = l, l+1, l+2 (max err | 1.142e-12 | 1e-9 | pass |
+| flat D 5 | K6 flat D = 5, l = 2: zeros at -d + i w, d = l, l+1, l+2 (max err | 1.294e-11 | 1e-9 | pass |
+| flat D 5 | K6 flat D = 5, l = 3: zeros at -d + i w, d = l, l+1, l+2 (max err | 5.068e-11 | 1e-9 | pass |
+| flat D 5 | K9 flat l = 1: winding -1 around each computed horizon pole (3 po | 0.000e+00 | 0.05 | pass |
+
+## 2. K7: spread of a zero over solver choices (a spread over choices, not an enclosure; bar 1e-7)
+| D | l | zero (base) | variations used | spread | verdict |
+|---|---|---|---|---|---|
+| 4 | 2 | -0.640689550605 +0.863581773323 i | 9 of 10 | 3.68e-09 | pass |
+|  |  | not used: u0=0.3,K80 (horizon tail 4.0e-07 > 1e-12) | | | |
+| 5 | 2 | -1.250319846359 +0.784632275009 i | 10 of 10 | 1.38e-10 | pass |
+
+## 2b. Searches (box = Re range x |Im| < 0.9118, which is omega/2 at D = 4 but not at D = 5 where omega/2 = 0.9751; counts by the winding of the box edge, refinement by Muller)
+| search | box | zeros in the upper half | unresolved cells | evaluations | max horizon tail |
+|---|---|---|---|---|---|
+| D 4, l = 0, kf 63 | (-0.5, -0.2) | -0.3651202372 -0.0000000000 i | 0 | 149 | 7.4e-18 |
+| D 4, l = 2, kf 63 | (-0.70, -0.40) | -0.6406895506 +0.8635817733 i | 0 | 322 | 7.1e-18 |
+| D 4, l = 1, kf 63 | (-1.9, 0.1) | none | 0 | 131 | 7.5e-18 |
+| D 5, l = 2, kf 47 | (-2.0, -0.5) | -1.2503198463 +0.7846322750 i | 0 | 425 | 3.0e-21 |
+Not searched: l = 1 left of Re = -1.9 at D = 4; l = 2 at D = 4 outside Re in (-0.70, -0.40); l = 1 at D = 5; D = 6 and 10; D = 5 for 0.9118 < |Im| < 0.9751; the strip Im > omega/2.
+
+Real axis (signed smallest singular value of the matching matrix; a sign change with both neighbors below 1e-10 is f64 noise, README A5):
+| scan | grid | resolved (|sigma| >= 1e-10) down to | sign changes with a resolved bracket |
+|---|---|---|---|
+| D 4, l = 1, kf 63 | 0.10 to -3.00 | -1.90 | 0 |
+| D 4, l = 2, kf 63 | 0.10 to -2.40 | -1.90 | 0 |
+
+## 3. K8: the l term scaled by 1.001 must move the zero by more than 10 times the K7 spread
+moved 2.781e-03 = 7.56e+05 times the D = 4 K7 spread 3.68e-09: fires
+
+## 4. Mutations: each must make its check fail (a mutation 'fires' when some row of its run fails)
+| run | mutation | rows failing | fires |
+|---|---|---|---|
+| mut_gap_D4 | gap | 2 of 7 | yes |
+| mut_gap_D5 | gap | 2 of 7 | yes |
+| mut_lscale_K6_INVALID_preload | lscale=1.01 | 0 of 1 | invalid run (cache without the mutation), not counted |
+| mut_lscale_K6_nopreload | lscale=1.01 | 1 of 1 | yes |
+| mut_noh_K2 | noh | 1 of 1 | yes |
+| mut_noh_K2b | noh | 1 of 1 | yes |
+| mut_noh_K4 | noh | 2 of 2 | yes |
+| mut_omega | omega=1.000001 | 5 of 6 | yes |
+| mut_pf | pf=0.18 | 1 of 5 | yes |
+| mut_pshift | pshift=0.3 | 1 of 1 | yes |
+| mut_signT_K2 | signT | 1 of 1 | yes |
+| mut_signT_K2b | signT | 1 of 1 | yes |
+| mut_signT_K4 | signT | 2 of 2 | yes |
+
+## 5. Comparison with #350 (its table read only after both zeros here existed), bar 1e-06
+| D | l | this run | #350 | difference | verdict |
+|---|---|---|---|---|---|
+| 4 | 2 | -0.640689550605 +0.863581773323 i | -0.640689550604 +0.863581773322 i | 1.07e-12 | pass |
+| 5 | 2 | -1.250319846359 +0.784632275009 i | -1.250319846341 +0.784632275012 i | 1.83e-11 | pass |
+
+exit 1 (3 failing rows)
+  FAIL: check D 5.0 K2 (D 5, kf 47, u0 0.1 K 40 (declared): 1.494e-11 against 1e-11)
+  FAIL: check D 6.0 K2 (D 6, kf 47, u0 0.1 K 40 (declared): 1.040e-11 against 1e-11)
+  FAIL: check D 10.0 K2b (D 10, kf 47, u0 0.1 K 40 (declared): 2.369e-09 against 1e-10)
