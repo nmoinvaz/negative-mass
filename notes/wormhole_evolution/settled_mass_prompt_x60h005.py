@@ -7,6 +7,7 @@
     python3 settled_mass_prompt_x60h005.py x30 --raw=ROOT --B=0.2 [--h=0.005] --from=FILE                                  #394's `standin`: the X = 30 reader on this machine at every A of FILE (a stored points file)
     python3 settled_mass_prompt_x60h005.py xm --raw=ROOT --B=0.2 [--h=0.005] --other=FILE[,FILE]                    this machine's X = 30 rows against another machine's stored rows at the same A (report)
     python3 settled_mass_prompt_x60h005.py planted [--mutate=NAME]                                                   the planted checks of the new code (no stored data)
+    python3 settled_mass_prompt_x60h005.py detail [--raw=I481-dh610] [--h=0.005]                                       report, no bar: edges, K9's interleaved records, G6H by source and decade, steps of M_max, cost
     python3 settled_mass_prompt_x60h005.py analyze --raw=I481-dh610 --i382=DIR [--h=0.005] [--href=0.01] [--dev] [--noplanted] [--parts=g396,x394,new] [--mutate=NAME] [--out=DIR]
 
 Memory guard: before every X = 60 evolution the process waits until MemAvailable >= minfree x (N / 12000)^2 GB (25 GB at X = 60, h = 0.005). It never stops or kills anything.
@@ -15,6 +16,7 @@ Memory guard: before every X = 60 evolution the process waits until MemAvailable
 the new X = 60 points at h; new = this script's checks D1, G5X, G5X396, G6H, G7H and the planted PX481a-d. Rules, bars and mutations are in the raw README (I481-dh610), declared before
 any X = 60 record at h = 0.005. Exit code 1 if a gated check fails.
 """
+import collections
 import json
 import math
 import os
@@ -353,6 +355,56 @@ def analyze_cmd(raw_name, o):
     return 1 if (rc or bad) else 0
 
 
+def detail_cmd(o):
+    """Report, no bar: the edge brackets of both machines, the records K9 flags, G6H by source of the X = 30 row and by decade of d, the steps of M_max in d at the two h, and the cost of the reads."""
+    h = float(o.get("h", H))
+    raw = os.path.join(pl.RAWROOT, o.get("raw", "I481-dh610"))
+    root, _, bs = build_root(False, h)
+    for B in bs:
+        print(f"== B {B:g}, h {h:g}")
+        mid = {}
+        for X, folder in ((30, "I470-win"), (30, "I481-dh610"), (60, "I481-dh610")):
+            p = os.path.join(pl.RAWROOT, folder, "bisect", f"X{X}_B{B:g}_h{h:g}_fine.json")
+            if os.path.exists(p):
+                j = json.load(open(p))
+                mid[(X, folder)] = 0.5 * (j["lo"] + j["hi"])
+                print(f"  edge bracket X = {X}, {folder}: [{j['lo']!r}, {j['hi']!r}], width {abs(j['hi'] - j['lo']):.3e}")
+        if (30, "I470-win") in mid and (30, "I481-dh610") in mid:
+            print(f"  X = 30 midpoint, I481-dh610 minus I470-win: {mid[(30, 'I481-dh610')] - mid[(30, 'I470-win')]:+.3e}")
+        rows = [json.loads(ln) for ln in open(os.path.join(raw, "points", f"X60_B{B:g}_h{h:g}.jsonl")) if ln.strip()]
+        edge, width, _ = g.edge_of(B, h, 60.0)
+        cap = rows[0]["ps"] if rows[0].get("ps") else 1e9
+        seq = sorted({r["A"]: r for r in rows if r["A"] <= cap}.values(), key=lambda r: -r["A"])
+        first = next(r for r in seq if r["label"] != "ET")
+        print(f"  K9: the highest not-ET record {first['tag']} ({first['label']}) is at d = {edge - first['A']:+.3e} ({(edge - first['A']) / width:+.1f} bracket widths of {width:.3e})")
+        by_tag = {r["tag"]: r for r in seq}
+        for t in x.mono_violations(rows, cap):
+            print(f"    ET below it: {t} ({by_tag[t].get('role')}) at d = {edge - by_tag[t]['A']:+.3e} ({(edge - by_tag[t]['A']) / width:+.1f} widths)")
+        ra = {r["A"]: r for r in g.mutated_rows(root, B, h, 30.0) if "M_start" in r}
+        rb = {r["A"]: r for r in g.mutated_rows(root, B, h, 60.0) if "M_start" in r}
+        com = [A for A in ra if A in rb and ra[A]["x_end"] < 29.0]
+
+        def same(A):
+            return abs(ra[A]["M_start"] - rb[A]["M_start"]) <= 1e-12 * ra[A]["M_start"] and ra[A]["x_start"] == rb[A]["x_start"]
+        print(f"  G6H: {len(com)} common A where the X = 30 stretch ends before x+ = 29, {sum(1 for A in com if same(A))} equal (x+ and M_start to 1e-12); the X = 30 rows come from {dict(collections.Counter(ra[A]['src'] for A in com))}")
+        print("    decade of d    n  differ  max |x+ start 30 - 60|  max rel |M_start 30 - 60|   X = 30 source of the differing rows")
+        for k in sorted({math.floor(math.log10(ra[A]["dist"])) for A in com}):
+            S = [A for A in com if math.floor(math.log10(ra[A]["dist"])) == k]
+            D = [A for A in S if not same(A)]
+            print(f"    1e{k:<4d}      {len(S):3d}  {len(D):4d}  {max(abs(ra[A]['x_start'] - rb[A]['x_start']) for A in S):22.3f}  "
+                  f"{max(abs(ra[A]['M_start'] - rb[A]['M_start']) / ra[A]['M_start'] for A in S):22.1e}   {dict(collections.Counter(ra[A]['src'] for A in D))}")
+        for hh in (HREF, h):
+            rr = sorted((r for r in g.mutated_rows(root, B, hh, 60.0) if "M_max" in r and r.get("label") in ("RC", "LTd")), key=lambda r: r["dist"])
+            for a, b_ in zip(rr, rr[1:]):
+                if abs(b_["M_max"] - a["M_max"]) > 0.01 and b_["dist"] < 1.05 * a["dist"]:
+                    print(f"  step of M_max at h = {hh:g}: d {a['dist']:.4e} M_max {a['M_max']:.4f} ({a['tag']}, {a['label']}) to d {b_['dist']:.4e} M_max {b_['M_max']:.4f} ({b_['tag']}, {b_['label']})")
+        sr = [r for r in g.mutated_rows(root, B, h, 60.0) if "secs" in r]
+        for name, rs in (("records (points file)", rows), ("series reads", sr)):
+            sec = [r["secs"] for r in rs if r.get("secs")]
+            mem = [r["maxrss_MB"] for r in rs if r.get("maxrss_MB")]
+            print(f"  X = 60 {name}: {len(rs)}, secs median {np.median(sec):.1f} max {max(sec):.1f} sum {sum(sec) / 3600:.2f} h, peak RSS max {max(mem) / 1024:.2f} GiB ({max(mem) / 1000:.2f} GB)")
+
+
 def main():
     global MUT
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
@@ -373,6 +425,8 @@ def main():
         g.MUT = MUT
         planted_cmd()
         sys.exit(1 if any(not c[1] and c[2] for c in RES) else 0)
+    elif cmd == "detail":
+        detail_cmd(o)
     elif cmd == "analyze":
         sys.exit(analyze_cmd(o.get("raw", "I481-dh610"), o))
     else:
