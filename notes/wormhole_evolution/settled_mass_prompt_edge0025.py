@@ -389,6 +389,9 @@ def tables(raw, h, bs, b2, triple, gains_tab):
         if not os.path.exists(p):
             continue
         j = json.load(open(p))
+        if j.get("status") != "ok":
+            print(f"  {B:<6g} ps {j['ps']:.10e}  edge status: {j.get('status')}")
+            continue
         g = gains_tab.get(B)
         o = {hh: e_any(raw, B, hh) for hh in (0.005, 0.01)}
         print(f"  {B:<6g} ps {j['ps']:.10e}  e {j['e']:+.6e}  w {j['w_rel']:.2e}  {'detached' if j['e'] < -2 * j['w_rel'] else 'at p*_h':<9s}  " +
