@@ -133,7 +133,8 @@ The machine was shared (load 16 to 20), so the walls are upper bounds; the pilot
 factors 1.65 to 4.2, and t_∞ is not linear in ln A. SEED is a description at A = 0.05, not a law; the shift stays second order at every A.
 
 *Update from #454* ([`ct_static_slope.md`](ct_static_slope.md)): the static run's slope ln 4/W_exact per halving holds at D = 4 (to 1e-5,
-m ≤ 3) and D = 6 (to 5e-4, m ≤ 5) and departs at the finest pair at both D (+11.7 %, −0.53 %); declared test failed, cause open.
+m ≤ 3) and D = 6 (to 5e-4, m ≤ 5) and departs at the finest pair at both D (+11.7 %, −0.53 %); declared test failed. #490: at D = 4 the departure is roundoff (three
+realizations spread by more than it); at D = 6 about 1.3e-3 remains beside a roundoff spread of the same size.
 
 ## Recommended tasks
 

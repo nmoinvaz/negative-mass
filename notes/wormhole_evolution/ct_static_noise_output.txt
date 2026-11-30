@@ -1,0 +1,7 @@
+ct_static_noise.py: raw /Users/nathan/Source/negative-mass-raw, mutation None
+D = 4: t_dep(m = 6) over realizations 0, 1, 2: 16.538847, 16.397461, 16.379887; spread 0.158959; #454's departure +0.136677; ROUNDOFF: roundoff
+  m 5 -> 6 slope per realization (m = 5 from #454): 1.309545 (+1.17e-01), 1.168159 (-4.01e-03), 1.150585 (-1.90e-02); ln 4/W 1.172868
+D = 6: t_dep(m = 6) over realizations 0, 1, 2: 7.004071, 7.006616, 7.006686; spread 0.002615; #454's departure -0.003415; ROUNDOFF: not roundoff of this kind
+  m 5 -> 6 slope per realization (m = 5 from #454): 0.636947 (-5.33e-03), 0.639493 (-1.36e-03), 0.639562 (-1.25e-03); ln 4/W 0.640362
+  (reported) D = 6 t_dep(m = 5) over realizations: 6.367124, 6.367172, 6.367199; spread 0.000075
+  (reported) D = 6 m 5 -> 6 slope with both runs of the same realization: 0.636947 (-5.33e-03), 0.639445 (-1.43e-03), 0.639487 (-1.37e-03)
