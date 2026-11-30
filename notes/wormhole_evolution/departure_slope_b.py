@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """#451: the D = 6 departure slope at B = 0.04, 0.07, 0.2 against #324's model (coordinator's reading of I451-win).
 
-    python3 departure_slope_b.py [--raw=<negative-mass-raw>] [--folder=I451-win] [--tcap=B:X,...] [--mutate=NAME]
+    python3 departure_slope_b.py [--raw=<negative-mass-raw>] [--folder=I451-win] [--tcap=B:X,...] [--tlo=T] [--mutate=NAME]
+
+--tlo=T (post hoc, #493): #324's growth branch starts at t >= T instead of CRIT['t_lo'] = 4. At h = 0.00125, B = 0.04 and 0.2, ln u dips once
+just after t = 4 and the declared reader keeps no slice; T = 5 reads them. A run with --tlo gates nothing new: it is a post hoc reading.
 
 #493: --folder=I493-win --tcap=0.2:75 reads that folder's pairs (a pair missing there is read from I451-win and marked so), checks its own
 bisections (runs/bisect: hi - lo <= 1e-12, not stopped, the final lo and hi run on that machine, not taken from the stored points) and
@@ -38,6 +41,9 @@ def main():
     folder = o.get("folder", "I451-win")
     tcaps = {float(k): float(v) for k, v in (x.split(":") for x in o.get("tcap", "").split(",") if x)}
     dl.LMUT = o.get("mutate")
+    if "tlo" in o:
+        dl.CRIT["t_lo"] = float(o["tlo"])
+        print(f"POST HOC: growth branch from t >= {dl.CRIT['t_lo']:g} (declared 4)")
     print(f"departure_slope_b.py: raw {raw}, folder {folder}, tcap {tcaps or 28}, mutation {dl.LMUT}")
     bad = []
     bdir = os.path.join(raw, folder, "runs", "bisect")

@@ -1,0 +1,43 @@
+departure_slope_b.py: raw /Users/nathan/Source/negative-mass-raw, folder I493-win, tcap {0.2: 75.0}, mutation None
+[pass] RUNS bisection D6_B0.04_h0.00125: hi - lo 5.38e-13, stopped None, final lo and hi run here True, 12 runs here, 23 stored
+[pass] XS D6_B0.04_h0.00125: #451's runs at this (B, h) against this bracket: A - p*_h -2.34e-11 fate -1 (bracket says -1); A - p*_h -3.45e-12 fate -1 (bracket says -1); A - p*_h -1.44e-11 fate -1 (bracket says -1); A - p*_h -1.24e-11 fate -1 (bracket says -1)
+  XM (reported) D6_B0.04_h0.00125: p*_h here 0.0014614439116179844, I228-dh610's 0.001461443898168885: difference +1.345e-11 (brackets 5.4e-13, 5.4e-13)
+[pass] RUNS bisection D6_B0.04_h0.0025: hi - lo 5.58e-13, stopped None, final lo and hi run here True, 13 runs here, 22 stored
+[pass] XS D6_B0.04_h0.0025: #451's runs at this (B, h) against this bracket: A - p*_h -8.88e-12 fate -1 (bracket says -1); A - p*_h +1.11e-11 fate 1 (bracket says 1); A - p*_h +1.15e-13 fate 1 (bracket says None); A - p*_h +2.12e-12 fate 1 (bracket says 1)
+  XM (reported) D6_B0.04_h0.0025: p*_h here 0.0018753606075609152, I228-dh610's 0.0018753606086761754: difference -1.115e-12 (brackets 5.6e-13, 5.6e-13)
+[pass] RUNS bisection D6_B0.07_h0.00125: hi - lo 8.24e-13, stopped None, final lo and hi run here True, 12 runs here, 24 stored
+[pass] XS D6_B0.07_h0.00125: #451's runs at this (B, h) against this bracket: A - p*_h -1.25e-11 fate -1 (bracket says -1); A - p*_h +7.53e-12 fate 1 (bracket says 1); A - p*_h -3.47e-12 fate -1 (bracket says -1); A - p*_h -1.47e-12 fate -1 (bracket says -1)
+  XM (reported) D6_B0.07_h0.00125: p*_h here 0.004564392951855713, I228-dh610's 0.004564392949384441: difference +2.471e-12 (brackets 8.2e-13, 8.2e-13)
+[pass] RUNS bisection D6_B0.2_h0.0025: hi - lo 8.71e-13, stopped None, final lo and hi run here True, 12 runs here, 27 stored
+[pass] XS D6_B0.2_h0.0025: #451's runs at this (B, h) against this bracket: A - p*_h -1.09e-11 fate 0 (bracket says -1); A - p*_h +9.13e-12 fate 0 (bracket says 1); A - p*_h -1.87e-12 fate 0 (bracket says -1); A - p*_h +1.29e-13 fate 0 (bracket says None)
+  XM (reported) D6_B0.2_h0.0025: p*_h here 0.07681202535152074, I326-dh610's 0.07681202535064943: difference +8.713e-13 (brackets 8.7e-13, 8.7e-13)
+    PLR rdot = 0.09, r0 = 1.2: splice c = u_A/u_B = 0.76900 (planted (1 + -0.0003)/(1 + 0.3) = 0.76900), spread 5.7e-05, splice at t = 13.82
+    PLR rdot = 0, r0 = 1.2: splice c = u_A/u_B = 0.76900 (planted (1 + -0.0003)/(1 + 0.3) = 0.76900), spread 5.6e-05, splice at t = 9.59
+[pass] PLR: planted pairs (drifting radius rdot = 0.09 and constant, roundoff shifts -3e-4 and +30%, nonlinearity 7 rho^2) through the splice and the reader: REL window slopes against the exact ones, ABS window slopes against the mean of r_th/W (the planted rate recovered)  (worst REL 2.3e-03, worst ABS 1.6e-03, bar 0.005; windows evaluated >= 5 at each eps)
+  RUNS B = 0.04 h = 0.0025 delta = 1e-11: fates [-1, 1], T40 [13.221, 16.318] -> usable
+  RUNS B = 0.04 h = 0.0025 delta = 1e-12: fates [-1, 1], T40 [14.252, 17.414] -> usable
+  RUNS B = 0.04 h = 0.00125 delta = 1e-11: fates [-1, 1], T40 [13.222, 16.321] -> usable
+  RUNS B = 0.04 h = 0.00125 delta = 1e-12: fates [-1, 1], T40 [14.208, 17.194] -> usable
+  RUNS B = 0.07 h = 0.0025 delta = 1e-11 (from I451-win): fates [-1, 1], T40 [15.982, 20.374] -> usable
+  RUNS B = 0.07 h = 0.0025 delta = 1e-12 (from I451-win): fates [-1, 1], T40 [17.149, 21.915] -> usable
+  RUNS B = 0.07 h = 0.00125 delta = 1e-11: fates [-1, 1], T40 [16.034, 20.482] -> usable
+  RUNS B = 0.07 h = 0.00125 delta = 1e-12: fates [-1, 1], T40 [16.967, 23.624] -> usable
+  RUNS B = 0.2 h = 0.0025 delta = 1e-11: fates [-1, 1], T40 [39.073, 56.641] -> usable
+  RUNS B = 0.2 h = 0.0025 delta = 1e-12: fates [-1, 1], T40 [44.668, 63.67] -> usable
+  RUNS B = 0.2 h = 0.00125 delta = 1e-11: fates [-1, 1], T40 [39.097, 56.69] -> usable
+  RUNS B = 0.2 h = 0.00125 delta = 1e-12: fates [-1, 1], T40 [44.151, 62.095] -> usable
+[pass] RUNS: 12 of 12 pairs with fates (-1, +1) inside t <= tcap
+[pass] SLOPE B = 0.04 h = 0.0025 (spliced 1e-11 | 1e-12) REL r_th/(W - rdot): e 3-5 -0.0015; e 4-6 +0.0026; e 5-7 +0.0029; e 6-8 +0.0031; e 7-9 +0.0034; e 8-10 +0.0036; e 9-11 +0.0035 (bar 0.02)
+[pass] SLOPE B = 0.04 h = 0.0025 (spliced 1e-11 | 1e-12) ABS r_th/W: e 3-5 -0.0016; e 4-6 +0.0025; e 5-7 +0.0029; e 6-8 +0.0031; e 7-9 +0.0033; e 8-10 +0.0036; e 9-11 +0.0034 (bar 0.02)
+[FAIL] SLOPE B = 0.04 h = 0.00125 (spliced 1e-11 | 1e-12) REL r_th/(W - rdot): no window (bar 0.02)
+[FAIL] SLOPE B = 0.04 h = 0.00125 (spliced 1e-11 | 1e-12) ABS r_th/W: no window (bar 0.02)
+[pass] SLOPE B = 0.07 h = 0.0025 (spliced 1e-11 | 1e-12) REL r_th/(W - rdot): e 3-5 -0.0002; e 4-6 +0.0061; e 5-7 +0.0080; e 6-8 +0.0101; e 7-9 +0.0118; e 8-10 +0.0130; e 9-11 +0.0134 (bar 0.02)
+[pass] SLOPE B = 0.07 h = 0.0025 (spliced 1e-11 | 1e-12) ABS r_th/W: e 3-5 -0.0005; e 4-6 +0.0057; e 5-7 +0.0077; e 6-8 +0.0097; e 7-9 +0.0114; e 8-10 +0.0126; e 9-11 +0.0131 (bar 0.02)
+[pass] SLOPE B = 0.07 h = 0.00125 (spliced 1e-11 | 1e-12) REL r_th/(W - rdot): e 3-5 -0.0007; e 4-6 +0.0061; e 5-7 +0.0081; e 6-8 +0.0102; e 7-9 +0.0119; e 8-10 +0.0126; e 9-11 +0.0096 (bar 0.02)
+[pass] SLOPE B = 0.07 h = 0.00125 (spliced 1e-11 | 1e-12) ABS r_th/W: e 3-5 -0.0009; e 4-6 +0.0058; e 5-7 +0.0078; e 6-8 +0.0098; e 7-9 +0.0115; e 8-10 +0.0124; e 9-11 +0.0104 (bar 0.02)
+[FAIL] SLOPE B = 0.2 h = 0.0025 (spliced 1e-11 | 1e-12) REL r_th/(W - rdot): e 3-5 -0.0327; e 4-6 +0.0118; e 5-7 +0.0258; e 6-8 +0.0289; e 7-9 +0.0284; e 8-10 +0.0268; e 9-11 +0.0250 (bar 0.02)
+[FAIL] SLOPE B = 0.2 h = 0.0025 (spliced 1e-11 | 1e-12) ABS r_th/W: e 3-5 -0.0528; e 4-6 +0.0009; e 5-7 +0.0206; e 6-8 +0.0268; e 7-9 +0.0278; e 8-10 +0.0268; e 9-11 +0.0253 (bar 0.02)
+[FAIL] SLOPE B = 0.2 h = 0.00125 (spliced 1e-11 | 1e-12) REL r_th/(W - rdot): no window (bar 0.02)
+[FAIL] SLOPE B = 0.2 h = 0.00125 (spliced 1e-11 | 1e-12) ABS r_th/W: no window (bar 0.02)
+
+8 (B, h, model) cases with windows; failed ['SLOPE B0.04 hk2 REL', 'SLOPE B0.04 hk2 ABS', 'SLOPE B0.2 hk1 REL', 'SLOPE B0.2 hk1 ABS', 'SLOPE B0.2 hk2 REL', 'SLOPE B0.2 hk2 ABS']; mutation None

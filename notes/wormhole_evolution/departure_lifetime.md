@@ -157,6 +157,9 @@ within $-1.1\%$ to $+2.2\%$ ($-0.8\%$ to $0.0\%$ in $D=5$, $-0.1\%$ in $D=4$)." 
 
 *Update from #451* ([`departure_slope_b.md`](departure_slope_b.md)): where pairs separate, the departure slope matches r_th/(W − ṙ) and r_th/W to
 1.4 % at B = 0.04 (h = 0.0025) and B = 0.07 (both h); B = 0.2 and the finest-h pairs at B = 0.04 did not separate (kit cap, cross-machine p*_h).
+*Update from #493*: with thresholds bisected on the machine that runs the pairs, every pair separates. The model holds to 2 % up to B = 0.07
+(worst window +0.4 % at B = 0.04, +1.3 % at 0.07) and misses by up to +2.9 % at B = 0.2, the same at h = 0.0025 and 0.00125; #324's B = 0.1
+reached +2.5 %. The REL excess over r_th/(W − ṙ) grows with B.
 
 ## Recommended tasks
 

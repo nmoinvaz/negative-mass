@@ -31,6 +31,35 @@ On the Mac, #228's last two stored points at B = 0.04, h = 0.00125 (p*_h − 2.7
 bit at both. The laptop's run at the same amplitude and X = 28 collapsed. So the triangle does not set the fate and the machine does: the Mac
 agrees with dh610 to within 1e-11 here and the laptop does not. CHK (the replay of the bisection) fails under `--mutate=fate_flip`.
 
+## #493: the pairs again, on thresholds bisected on the laptop
+
+Runs: surface-laptop-4, raw `I493-win` (3d165d6f), kit and criteria declared before the runs (`I493-win/README.md`). Output of record
+`departure_slope_b_493_output.txt` (`python3 departure_slope_b.py --folder=I493-win --tcap=0.2:75`); post hoc `departure_slope_b_493_tlo5_output.txt`
+(the same with `--tlo=5`).
+
+**As declared: RUNS and XS pass, SLOPE fails at B = 0.2 and has no window at h = 0.00125 for B = 0.04 and 0.2. Post hoc, a reading from
+t = 5 gives those windows, equal to h = 0.0025's to about 1e-4, so the step size is not the cause. The model r_th/(W − ṙ) holds to 2 % up to
+B = 0.07 and misses by up to 2.9 % at B = 0.2, converged in h.**
+
+- RUNS: four bisections on the laptop, hi − lo 5.4e-13 to 8.7e-13, each ending on the laptop's own runs. All 12 pairs (10 new, B = 0.07 at
+  h = 0.0025 from #451) separate, with events inside their caps (T40 13.2 to 63.7).
+- XS: every #451 run at a bisected (B, h) has the fate the laptop's new bracket gives it (4 of 4 bisections). One machine is self-consistent.
+- XM (reported): the laptop's p*_h minus dh610's is +1.345e-11 (B = 0.04, h = 0.00125), −1.115e-12 (B = 0.04, h = 0.0025), +2.471e-12
+  (B = 0.07, h = 0.00125) and +8.71e-13 (B = 0.2, h = 0.0025), against brackets of 5.4e-13 to 8.7e-13. In each bisection one amplitude dh610 also
+  ran has the opposite fate on the laptop.
+- No window: at h = 0.00125, B = 0.04 and 0.2, ln u dips once at t ≈ 4.01, just after the reader's start t = 4, and #324's growth branch
+  ends at the first slice where ln u stops rising. The declared reader keeps no slice there.
+
+| B | worst REL window, h = 0.0025 | h = 0.00125 (post hoc, t ≥ 5) | source |
+|---|---|---|---|
+| 0.04 | +0.36 % | +0.43 % | #493 |
+| 0.07 | +1.34 % | +1.26 % | #451, #493 |
+| 0.1 | — | +2.48 % | #324 |
+| 0.2 | +2.89 % | +2.89 % | #493 |
+
+At B = 0.2 the h = 0.0025 and 0.00125 windows agree to 1e-4 (e = 4 … 11: +1.18 … +2.89 % against +1.20 … +2.89 %), and the first window
+(e = 3 … 5) is −3.3 % at both h. The excess over the model grows with B and is not discretization.
+
 ## What it changes
 
 `departure_lifetime.md`'s model is confirmed at B = 0.04 and 0.07 where pairs separate. B = 0.2 needs the pairs again with t ≤ 70, and the
