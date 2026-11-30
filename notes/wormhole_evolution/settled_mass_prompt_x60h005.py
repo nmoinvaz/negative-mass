@@ -398,6 +398,10 @@ def detail_cmd(o):
             for a, b_ in zip(rr, rr[1:]):
                 if abs(b_["M_max"] - a["M_max"]) > 0.01 and b_["dist"] < 1.05 * a["dist"]:
                     print(f"  step of M_max at h = {hh:g}: d {a['dist']:.4e} M_max {a['M_max']:.4f} ({a['tag']}, {a['label']}) to d {b_['dist']:.4e} M_max {b_['M_max']:.4f} ({b_['tag']}, {b_['label']})")
+        ps_ = rows[0].get("ps")
+        cut = sorted((inc[2], r) for r in g.mutated_rows(root, B, h, 60.0) for inc in [g.included(r, edge, ps_, width)] if inc[1] == "floor")
+        print(f"  rows read below d_floor (cut by the floor, not by `end`): {len(cut)}; d, label, M_max, M_start, x+ start, bracket widths: "
+              + "; ".join(f"{d:.2e} {r['label']} {r['M_max']:.4f} {r['M_start']:.4f} {r['x_start']:.3f} ({d / width:.1f})" for d, r in cut))
         sr = [r for r in g.mutated_rows(root, B, h, 60.0) if "secs" in r]
         for name, rs in (("records (points file)", rows), ("series reads", sr)):
             sec = [r["secs"] for r in rs if r.get("secs")]

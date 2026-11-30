@@ -21,6 +21,7 @@
     1e-3          7     1                   0.000                 1.0e-12   {'I382': 1}
   step of M_max at h = 0.01: d 4.4699e-06 M_max 0.5263 (rd2_bis_dn_023, RC) to d 4.4700e-06 M_max 0.5415 (rd1_bis_dn_022, LTd)
   step of M_max at h = 0.005: d 4.4738e-06 M_max 0.5263 (rd2_sc_59, RC) to d 4.4739e-06 M_max 0.5415 (rd1_sc_56, LTd)
+  rows read below d_floor (cut by the floor, not by `end`): 6; d, label, M_max, M_start, x+ start, bracket widths: 1.83e-14 RC 0.6208 0.6208 26.330 (2.5); 3.16e-14 RC 0.6147 0.6147 25.265 (4.3); 4.22e-14 RC 0.6140 0.6140 25.145 (5.7); 4.77e-14 RC 0.6146 0.6146 25.235 (6.5); 5.62e-14 RC 0.6119 0.6119 24.765 (7.7); 7.50e-14 RC 0.6111 0.6111 24.630 (10.2)
   X = 60 records (points file): 118, secs median 50.3 max 103.8 sum 1.70 h, peak RSS max 21.82 GiB (22.35 GB)
   X = 60 series reads: 58, secs median 34.3 max 87.6 sum 0.70 h, peak RSS max 21.81 GiB (22.34 GB)
 == B 0.2, h 0.005
@@ -48,5 +49,6 @@
     1e-3          6     0                   0.000                 6.6e-13   {}
   step of M_max at h = 0.01: d 1.6501e-05 M_max 0.5404 (rd2_bis_dn_023, RC) to d 1.6501e-05 M_max 0.5558 (rd1_bis_dn_020, LTd)
   step of M_max at h = 0.005: d 1.6509e-05 M_max 0.5404 (rd2_sc_59, RC) to d 1.6509e-05 M_max 0.5558 (rd1_sc_58, LTd)
+  rows read below d_floor (cut by the floor, not by `end`): 6; d, label, M_max, M_start, x+ start, bracket widths: 2.37e-14 RC 0.6933 0.6933 28.745 (2.4); 3.16e-14 RC 0.6898 0.6898 28.255 (3.2); 4.22e-14 RC 0.6995 0.6995 29.575 (4.2); 5.47e-14 RC 0.6948 0.6948 28.935 (5.5); 5.62e-14 RC 0.6890 0.6890 28.150 (5.7); 7.50e-14 RC 0.6871 0.6871 27.900 (7.5)
   X = 60 records (points file): 120, secs median 50.4 max 97.6 sum 1.73 h, peak RSS max 21.82 GiB (22.35 GB)
   X = 60 series reads: 60, secs median 34.8 max 78.7 sum 0.71 h, peak RSS max 21.78 GiB (22.31 GB)
