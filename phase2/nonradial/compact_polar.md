@@ -256,9 +256,11 @@ where the 100-point grid misses two of them.
 
 *Update from #366, in progress (coordinator; `compact_polar_zero366.py`, output `compact_polar_zero366_output.txt`; **numerical evidence**,
 not yet independent):* the polar determinant D(s) of the α₀ = 1.30 star at l = 2 has a zero off the real axis with a positive real part,
-s = 9.92681e-5 + 0.0190681 i (and its conjugate), found where #366's box n1 (left edge Re s = 1e-4) passed 7e-7 from it. It is the same
+s₁ = 9.92681e-5 + 0.0190681 i (and its conjugate), found where #366's box n1 (left edge Re s = 1e-4) passed 7e-7 from it, and a
+second, s₂ = 6.8925e-7 + 0.2154688 i, found from box n3b's count of 2 (both zeros lie in Re s ∈ [0, 2e-4], none in [−1e-3, 0]). It is the same
 to 7 digits under #6's five convergence variants and to 2e-10 with the Zerilli start moved 2, 4 and 8 times farther out, and winding2
-counts exactly one zero in Re s ∈ [5e-5, 1.5e-4], Im s ∈ [0.018, 0.020] (planted check passes). It would be an oscillatory l = 2 polar
-instability with growth rate 9.9e-5 and frequency 0.019 (units of the scalar mass), in the small-s range where κ_eff < κ_c at this star
+counts exactly one zero in Re s ∈ [5e-5, 1.5e-4], Im s ∈ [0.018, 0.020] (planted check passes). s₂ is equally stable under the variants and the Zerilli start, but at its tiny Re s the growing and decaying Zerilli
+solutions differ by only e^0.004 at the start radius, so its sign rests on the solver's continuation of the outgoing condition. They would be
+oscillatory l = 2 polar instabilities with growth rates 9.9e-5 and 6.9e-7 at frequencies 0.019 and 0.215 (units of the scalar mass), in the small-s range where κ_eff < κ_c at this star
 (§κ_eff). The real-axis scans of #6, #369, #370 stand (no real zero); the statement "no growing polar mode" at this star does not. The
 solver is #6's (polar_solver), so an independent code is needed before this is relied on.

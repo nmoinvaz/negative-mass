@@ -1,17 +1,33 @@
-compact_polar_zero366.py: alpha_0 = 1.30, l = 2, mutation None
-  variant base          : zero s = +9.9268143423e-05 +1.906807305621e-02i, |D| 7.9e-12, r_m 51.69  (13 s)
-  variant rtol 1e-12    : zero s = +9.9268143427e-05 +1.906807305644e-02i, |D| 1.2e-12, r_m 51.69  (21 s)
-  variant phi_cut 1e-12 : zero s = +9.9268166213e-05 +1.906807312576e-02i, |D| 2.4e-11, r_m 59.85  (23 s)
-  variant R x1.25       : zero s = +9.9268143428e-05 +1.906807305635e-02i, |D| 5.8e-12, r_m 51.69  (15 s)
-  variant r0 = 3e-3     : zero s = +9.9268143425e-05 +1.906807305643e-02i, |D| 3.4e-13, r_m 51.68  (16 s)
+compact_polar_zero366.py: alpha_0 = 1.30, l = 2, start (0.0001+0.019068j), mutation None
+  variant base          : zero s = +9.9268143423e-05 +1.906807305621e-02i, |D| 7.9e-12, r_m 51.69  (16 s)
+  variant rtol 1e-12    : zero s = +9.9268143427e-05 +1.906807305644e-02i, |D| 1.2e-12, r_m 51.69  (27 s)
+  variant phi_cut 1e-12 : zero s = +9.9268166213e-05 +1.906807312576e-02i, |D| 2.4e-11, r_m 59.85  (28 s)
+  variant R x1.25       : zero s = +9.9268143428e-05 +1.906807305635e-02i, |D| 5.8e-12, r_m 51.69  (17 s)
+  variant r0 = 3e-3     : zero s = +9.9268143425e-05 +1.906807305643e-02i, |D| 3.4e-13, r_m 51.68  (20 s)
   Zerilli start x2 (r = 8493, 2 Re s r = 1.69): zero s = +9.9268389761e-05 +1.906807302913e-02i, |D| 3.1e-12
   Zerilli start x4 (r = 16883, 2 Re s r = 3.35): zero s = +9.9268377917e-05 +1.906807302378e-02i, |D| 3.9e-12
   Zerilli start x8 (r = 33665, 2 Re s r = 6.68): zero s = +9.9268377817e-05 +1.906807302345e-02i, |D| 1.3e-13
+compact_polar_zero366.py: alpha_0 = 1.30, l = 2, start (1e-06+0.215469j), mutation None
+  variant base          : zero s = +6.8925299932e-07 +2.154687552305e-01i, |D| 2.4e-10, r_m 51.69  (39 s)
+  variant rtol 1e-12    : zero s = +6.8925299961e-07 +2.154687552305e-01i, |D| 4.3e-11, r_m 51.69  (73 s)
+  variant phi_cut 1e-12 : zero s = +6.8925623848e-07 +2.154687552278e-01i, |D| 2.2e-10, r_m 59.85  (48 s)
+  variant R x1.25       : zero s = +6.8925300275e-07 +2.154687552304e-01i, |D| 1.7e-09, r_m 51.69  (36 s)
+  variant r0 = 3e-3     : zero s = +6.8925299922e-07 +2.154687552303e-01i, |D| 4.8e-11, r_m 51.68  (17 s)
+  Zerilli start x2 (r = 844, 2 Re s r = 0.00): zero s = +6.8925452623e-07 +2.154687552293e-01i, |D| 2.5e-09
+  Zerilli start x4 (r = 1587, 2 Re s r = 0.00): zero s = +6.8925489679e-07 +2.154687552294e-01i, |D| 4.3e-10
+  Zerilli start x8 (r = 3072, 2 Re s r = 0.00): zero s = +6.8925486163e-07 +2.154687552293e-01i, |D| 1.9e-09
 
-# winding2.py 2 0.00005 0.00015 0.02 --y0=0.018 --star=a1.30 --plant=0.00012,0.0195   (the box around the zero)
+# winding2.py 2 0.00005 0.00015 0.02 --y0=0.018 --star=a1.30 --plant=0.00012,0.0195   (the box around s1)
 RESULT a1.30_eps-1_w0.43282712109766114_l2_5e-05_0.00015_0.02_y00.018: zeros in Re s∈[5e-05,0.00015], Im s∈[0.018,0.02]: winding = +1.0000  (max phase step 0.37 rad, min|D| 3.16e-03)
 PLANTED a1.30_eps-1_w0.43282712109766114_l2_5e-05_0.00015_0.02_y00.018: s0 = (0.00012+0.0195j), expected 1 planted zeros inside; count with the factor +2.0000, without +1.0000, difference +1.0000  (max phase step 0.40 rad)  PASS
 
-# python compact_polar_zero366.py --mutate=shift_ell   (l = 3: no zero near 1e-4 + 0.019i; first two variants shown)
+# winding2.py 2 0.0 0.0002 0.23 --y0=0.01 --star=a1.30 --plant=0.00015,0.12   and   2 -0.001 0.0 0.23 --y0=0.01 ... --plant=-0.0005,0.12
+# (n3b_l2's box split at Re s = 0; both planted checks fail on resolution: the shared edge passes 7e-7 from s2)
+RESULT a1.30_eps-1_w0.43282712109766114_l2_0.0_0.0002_0.23_y00.01: zeros in Re s∈[0.0,0.0002], Im s∈[0.01,0.23]: winding = +2.0000  (max phase step 1.36 rad, min|D| 3.06e-03)
+PLANTED a1.30_eps-1_w0.43282712109766114_l2_0.0_0.0002_0.23_y00.01: s0 = (0.00015+0.12j), expected 1 planted zeros inside; count with the factor +3.0000, without +2.0000, difference +1.0000  (max phase step 1.36 rad)  FAIL
+RESULT a1.30_eps-1_w0.43282712109766114_l2_-0.001_0.0_0.23_y00.01: zeros in Re s∈[-0.001,0.0], Im s∈[0.01,0.23]: winding = -0.0000  (max phase step 1.36 rad, min|D| 2.95e-03)
+PLANTED a1.30_eps-1_w0.43282712109766114_l2_-0.001_0.0_0.23_y00.01: s0 = (-0.0005+0.12j), expected 1 planted zeros inside; count with the factor +1.0000, without -0.0000, difference +1.0000  (max phase step 1.36 rad)  FAIL
+
+# python compact_polar_zero366.py --mutate=shift_ell   (l = 3: no zero near 1e-4 + 0.019i; first two variants shown, run before s2 was added)
   variant base          : secant ends at s = +6.36e-03 -4.10e-02i with |D| 9.9e-02 (not a zero)
   variant rtol 1e-12    : secant ends at s = -5.90e-01 -1.17e-02i with |D| 7.2e-03 (not a zero)

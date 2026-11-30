@@ -1,12 +1,13 @@
 #!/usr/bin/env python
 """#366: the zero of the polar determinant D(s) of the compact phantom star (alpha_0 = 1.30, l = 2) near s = 1e-4 + 0.019i
-(coordinator; found where box n1_l2's left edge Re s = 1e-4 passed within 7e-7 of it).
+and 7e-7 + 0.215i (coordinator; the first found where box n1_l2's left edge Re s = 1e-4 passed within 7e-7 of it, the second from box
+n3b_l2's count of 2).
 
     CP_SNAP=<I6-mac/stars/snap> python compact_polar_zero366.py [--mutate=shift_ell]
 
 D(s) is #6's polar_solver.PolarProblem on the T10 star (compact_polar.make_star, problem; rtol 1e-10, phi_cut 1e-9). The zero is found by
 the secant method from 1e-4 + 0.019068i, then again under #6's convergence variants (compact_polar.VARIANTS) and with the Zerilli Riccati
-start moved 2, 4 and 8 times farther out (winding2's --zfac; at the zero, 2 Re s r_start = 1.3 at zfac 1 and 10 at zfac 8). The winding
+start moved 2, 4 and 8 times farther out (winding2's --zfac). The winding
 count of the box Re s in [5e-5, 1.5e-4], Im s in [0.018, 0.020] is winding2.py's (command in the note). Mutation shift_ell (l = 3 in place
 of 2): the zero is not there. Numerical evidence; the solver is #6's, so this is not an independent check.
 """
@@ -17,7 +18,7 @@ sys_argv, sys.argv = sys.argv, sys.argv[:1]
 import compact_polar as CP                                # noqa: E402
 sys.argv = sys_argv
 
-S0 = 1e-4 + 0.019068j
+STARTS = (1e-4 + 0.019068j, 1e-6 + 0.215469j)          # s1 (found from box n1) and s2 (from box n3b, #366 lane 4)
 
 
 def secant(P, s0, tol=1e-14, nmax=40):
@@ -35,8 +36,13 @@ def secant(P, s0, tol=1e-14, nmax=40):
 def main():
     mut = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--mutate=")), None)
     l = 3 if mut == "shift_ell" else 2
-    print(f"compact_polar_zero366.py: alpha_0 = 1.30, l = {l}, mutation {mut}", flush=True)
     st = CP.make_star("a1.30", 1e-10)[0]
+    for S0 in STARTS:
+        print(f"compact_polar_zero366.py: alpha_0 = 1.30, l = {l}, start {S0}, mutation {mut}", flush=True)
+        one(st, l, S0)
+
+
+def one(st, l, S0):
     for name, v in CP.VARIANTS.items():
         v = dict(v)
         rf = v.pop("rfac", 1.0)
