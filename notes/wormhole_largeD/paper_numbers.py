@@ -19,7 +19,7 @@ L2 = math.log(2)
 OM0 = -4 * L2
 OM1_CLOSED = 2 * math.pi**2 / 3 + 8 * L2**2
 bad = 0
-MUT = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--mutate=")), None)   # rd6_n48: the N 48 reading + 0.1; w8_differ: one weight-8 master differing
+MUT = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--mutate=")), None)   # rd6_n48: the N 48 reading + 0.1; w8_differ: one weight-8 master differing; omega8_digit: Omega8's last printed digit changed
 
 
 def check(cond, what):
@@ -170,6 +170,15 @@ check(len(om7) >= 1 and f"$\\Omega_7={om7[0][:17]}$" in TEX, f"#315: Omega7 = {o
 z53 = re.search(r"coefficient of zeta\(5,3\) in f8: (-?[0-9]+);", O9)
 check(z53 is not None and f"coefficient ${z53.group(1)}$" in TEX, f"#315: the zeta(5,3) coefficient of f8 ({z53.group(1) if z53 else None}) printed")
 check(re.search(r"two grids agree on Omega7 to ([0-9.]+) digits|agree(?:s)? to 593\.1 digits", O9 + open(os.path.join(HERE, "omega7.md")).read()) is not None and "agree to 593 digits" in TEX, "#315: the two grids agree to 593 digits")
+# #440 (order10_output.txt): Omega8 on two grids, and the PSLQ precision
+O10 = open(os.path.join(HERE, "order10_output.txt")).read()
+om8 = re.findall(r"^\s+Omega8 = (-[0-9.]+)$", O10, re.M)
+m8 = re.search(r"PASS\s+M8: Omega8 of G1 against G2 \(two grids, two precisions\): ([0-9.]+) digits", O10)
+from decimal import Decimal, ROUND_HALF_EVEN
+o8 = str(Decimal(om8[0]).quantize(Decimal("1e-9"), rounding=ROUND_HALF_EVEN)) if om8 else ""   # the paper prints Omega8 rounded to 9 decimals
+o8 = (o8[:-1] + "9") if MUT == "omega8_digit" and o8 else o8
+check(len(om8) >= 2 and len(set(x[:40] for x in om8)) == 1 and f"$\\Omega_8={o8}$" in TEX, f"#440: Omega8 = {o8} printed in Paper III, both grids")
+check(m8 is not None and f"agree to {int(float(m8.group(1)))} digits, gives\n$\\Omega_8" in TEX and "PSLQ at 640 digits" in O10 and "integer-relation search at 640 digits" in TEX, f"#440: the grids agree to {m8.group(1) if m8 else None} digits and the PSLQ ran at 640")
 # #437-#439 (omega7_g9_followups_*_output.txt): the boundary sum, the zeta(5,3) coefficient by three routes, RD6 on the nominal grid and at N 48, 56
 F438 = open(os.path.join(HERE, "omega7_g9_followups_438_output.txt")).read()
 F439 = open(os.path.join(HERE, "omega7_g9_followups_439_output.txt")).read()
