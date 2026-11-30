@@ -1,0 +1,17 @@
+settled_mass_prompt_edge0025_ind.py: raw /Users/nathan/Source/negative-mass-raw, mutation None
+[pass] REC B = 0.155: e +5.106009e-10 (record +5.106009e-10), w 1.021e-09 (record 1.021e-09), status ok
+[pass] REC B = 0.156: e -5.033810e-10 (record -5.033810e-10), w 1.007e-09 (record 1.007e-09), status ok
+[pass] REC B = 0.157: e -1.092922e-04 (record -1.092922e-04), w 7.629e-10 (record 7.629e-10), status ok
+[pass] REC B = 0.158: e -1.291393e-04 (record -1.291393e-04), w 7.629e-10 (record 7.629e-10), status ok
+[pass] REC B = 0.175: e -5.509987e-03 (record -5.509987e-03), w 9.537e-10 (record 9.537e-10), status ok
+[pass] REC B = 0.2: e -9.572031e-03 (record -9.572031e-03), w 7.153e-10 (record 7.153e-10), status ok
+[pass] DET: detached cells [0.157, 0.158]; the edge leaves p*_h in (0.156, 0.157) = #286's stall end at h = 0.0025: True
+  B = 0.155: gains 4.4742, 5.6215 -> stall; edge at p*_h; agree True
+  B = 0.156: gains 4.4954, 5.6462 -> stall; edge at p*_h; agree True
+  B = 0.157: gains 0.0000, 0.2546 -> prompt; edge detached; agree True
+  B = 0.158: gains 0.0124, 0.2157 -> prompt; edge detached; agree True
+[pass] CLS: class and edge agree in every cell
+[pass] E3 B = 0.175: e(0.0025, 0.005, 0.01) = -5.50999e-03, -5.35972e-03, -5.10004e-03; |fine| 1.503e-04 < |coarse| 2.597e-04
+[pass] E3 B = 0.2: e(0.0025, 0.005, 0.01) = -9.57203e-03, -9.53144e-03, -9.41732e-03; |fine| 4.059e-05 < |coarse| 1.141e-04
+
+failed []; mutation None

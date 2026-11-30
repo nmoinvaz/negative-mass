@@ -149,7 +149,8 @@ boundary of one reader.
 
 - Refine B between 0.16 and 0.1625 at h = 0.01, and between 0.155 and 0.16 at h = 0.005, on #286's 0.001 grid, to place
   the detachment against the stall end at each h.
-- Run h = 0.0025 at B = 0.155 to 0.16 to see whether the detachment follows #286's finest-h stall end (0.156 to 0.157).
+- Run h = 0.0025 at B = 0.155 to 0.16 to see whether the detachment follows #286's finest-h stall end (0.156 to 0.157). *Done in #411 for
+  B = 0.155 to 0.158 (`settled_mass_prompt_edge0025.md`): the detachment is between 0.156 and 0.157, as the stall end.*
 - Recompute #382's h = 0.005 start-gain fit at B = 0.175 (s = −0.9255 against −0.9435 here).
 
 ## Reproduce

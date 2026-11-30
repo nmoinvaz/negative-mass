@@ -69,6 +69,11 @@ coordinator's. Status words as in AGENTS.md: every number is **numerical evidenc
   the grid intervals of #286's stall end. *Update from #410* (`settled_mass_prompt_edge_grid.md`): on #286's 0.001 grid it leaves p*ₕ
   between B = 0.156 and 0.157 (h = 0.005) and between 0.160 and 0.161 (h = 0.01), the same intervals as the stall's end, and the gains
   agree with the edge in every cell.
+  *Update from #411* (`settled_mass_prompt_edge0025.md`; *numerical evidence*): at h = 0.0025 the ET edge of G (D = 4, X = 30) is within
+  1.0e-9 of p*ₕ at B = 0.155 and 0.156 (gains 4.47, 5.62 and 4.50, 5.65: stall) and 1.09e-4 and 1.29e-4 below it at B = 0.157 and 0.158
+  (gains 0.00, 0.25 and 0.01, 0.22: prompt). It leaves p*ₕ between B = 0.156 and 0.157, the interval of the stall end at that h, and the
+  gain class agrees with the edge in every cell. *Update from #397*: at B = 0.175 and 0.2 the edge lies 5.51e-3 and 9.57e-3 below p*ₕ at
+  h = 0.0025, and the change from h = 0.005 (1.50e-4, 4.06e-5) is smaller than from h = 0.01 to 0.005 (2.60e-4, 1.14e-4).
   *Update from #394* (`settled_mass_prompt_x60.md`; *numerical evidence*): the ET edge of G at B = 0.175 and 0.2 is unchanged by
   doubling the square (X = 60, h = 0.01) to 1e-10 in A, and no ET point shows a trapped stretch after x⁺ = 30.
   *Update from #396* (`settled_mass_prompt_gap.md`; *numerical evidence*): below the ET edge the mass of the last trapped stretch is not
