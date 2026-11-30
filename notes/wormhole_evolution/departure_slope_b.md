@@ -60,6 +60,11 @@ B = 0.07 and misses by up to 2.9 % at B = 0.2, converged in h.**
 At B = 0.2 the h = 0.0025 and 0.00125 windows agree to 1e-4 (e = 4 … 11: +1.18 … +2.89 % against +1.20 … +2.89 %), and the first window
 (e = 3 … 5) is −3.3 % at both h. The excess over the model grows with B and is not discretization.
 
+*Update from #329* ([`extended_bisect.md`](extended_bisect.md), the finest-h section): on one machine the float64 floor of p*ₕ (family S) is
+1.08e-12 at D = 6, h = 0.00125 (rms over 8 brackets, all of one sign). The cross-machine offset found here, up to 1.3e-11, is 12 times that
+(8.5 times the √2 of two independent machines), so one machine's roundoff does not account for it. Whether it is the machines or family G
+is #503's question.
+
 ## What it changes
 
 `departure_lifetime.md`'s model is confirmed at B = 0.04 and 0.07 where pairs separate. B = 0.2 needs the pairs again with t ≤ 70, and the
