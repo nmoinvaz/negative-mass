@@ -61,7 +61,7 @@ CONV_SPREAD = 1e-3       # same-r_m spread of D over the variants (weak field: 2
 ID_TOL = 1e-7            # kappa_eff - kappa_c = s^2/(q_int - g)
 PLANT_TOL = 1e-6         # planted root recovered, relative
 MINIBS = (0.119519, -5.35e-5)   # mini_bs_output.txt: sigma, to 1e-5 in the real part and 1e-5 absolute in the imaginary part
-GRID = {2: (1e-3, 300.0, 100), 3: (1e-3, 300.0, 100)}
+GRID = {l: (1e-3, 300.0, 100) for l in (2, 3, 4, 5, 6)}      # l = 4, 5, 6 added for #370 (the same grid; reach checked per l)
 KGRID = np.logspace(-4, np.log10(150.0), 31)
 CONV_GAMMAS = [1e-3, 0.03, 0.3, 1.0, 3.0, 10.0, 40.0, 137.0]
 DCMP_GAMMAS = [1.0, 10.0, 100.0]
