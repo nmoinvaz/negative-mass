@@ -304,6 +304,77 @@ So at D = 5, 6, 10 every ℓ = 1, 2 zero in one period (|Im λ| < 3ω/2) with �
 > (**numerical evidence**, double-double). Not done: ℓ ≥ 3, D > 10 and other D. At D = 5 (ℓ = 1) the M 32 layout at Taylor order 36 holds one unpaired zero near a candidate pole that is absent at kt = 60 and at M 64; the wide-strip counts at D = 6 and 10
 > differ at CLD's M 48 layout from M 32 and M 64 (cause open, #485).
 
+## 6. The M 48 layout: the D = 4 background and the wide counts at D = 6, 10 (issue #485)
+
+Issue [#485](https://github.com/nmoinvaz/negative-mass/issues/485), 2026-11-29 and 30 on the coordinator's Mac, after #350's recommended tasks 1 and 2: why CLD's M 48 layout differs in §2.1 (D = 4: μ₀ misses §1.3 by −3.3e-8,
+the zeros sit 7e-8 to 2e-7 from M 64's) and in §2.4 (D = 6, 10: the wide U0 counts are 6, 5 and 3, 4 against 4, 3 and 2, 3 at M 32 and M 64). Status: **numerical evidence**, double-double. The crate, `ghost_dd.py` and `ghost_dd.sh` are
+#350's, unchanged; the box location script is #486's `ghost_dd_pairs.py` (byte copy `ghost_dd_m48_locate.py`, not run for a result).
+
+- **Scripts** (`notes/wormhole_next/`). `ghost_dd_m48.py` (rebuild of a background at another M by CLD's `setup`, written to the raw folder, compared with a native state), `ghost_dd_m48_plan.py` (the Taylor segment plan:
+  `--sens`, `--swap`), `ghost_dd_m48_lib.sh`, queues `ghost_dd_m48_dev0.sh` … `_dev6.sh` (development) and `ghost_dd_m48_run1.sh` … `_run6.sh` (runs of record), `ghost_dd_m48_table.py` (the checks, exit 1 on a FAIL;
+  output `ghost_dd_m48_output.txt`; run it as `cd notes/wormhole_next && python3 ghost_dd_m48_table.py` with the raw clone beside the checkout, `--mutate=cr_m64|refshift|kt35` for the mutations).
+- **Raw.** [`negative-mass-raw/I485-mac`](https://github.com/nmoinvaz/negative-mass-raw/tree/main/I485-mac): README (the declared checks, bars, predictions and the computed effect of every mutation, before the runs of record), `logs/`,
+  `counts/` (evaluation caches), `states/` (the rebuilt backgrounds: nothing is written in CLD's data), `results/`, the graph script and `plan_sensitivity.svg`.
+- **Environment.** As in §1: CLD pin 794247c8 read-only, crate rebuilt in this checkout (digests in each log's `-- env:` line; the build reproduces #350's ln|det| at (1.0, 0) to 1e-12), Python 3.13.15, Apple M5, two processes at nice 10.
+
+### 6.1 D = 4: the M 48 background is the M 48 solution; the miss is the truncation in M
+
+The M 48 state rebuilt by `setup(M=48)` from the M 64 state and, independently, from the M 80 state equals CLD's native `lowDn_D4.0000_M48` to 3.2e-26 and 1.5e-26 (max |z − z_native|; Δ identical, same nodes, |F| < 6e-30). Nothing was wrong
+with that state. On it the declared checks come out as predicted, and fail:
+
+| quantity | rebuilt M 48 | M 64 | M 80 | M 48 − M 80 over M 64 − M 80 |
+|---|---|---|---|---|
+| Δ | 3.445452661587 | 3.445452404078 | 3.445452402241 | 141 |
+| μ₀ | −0.3651202704690 (−3.33e-8 from §1.3) | −0.3651202372007 | −0.3651202369891 | 158 |
+| ℓ = 1 pair (U0) −0.37127 + 1.41470 i | moved 1.84e-7 | | | 141 |
+| ℓ = 1 pair (wide B0) −2.39803 + 0.44542 i | moved 7.2e-8 | | | no M 80 value |
+| ℓ = 2 pair (wide B0) −0.64069 + 0.86358 i | moved 1.55e-7 | | | 150 |
+| ℓ = 2 line zero −2.11594 + iω | moved 1.36e-7 | | | 141 |
+
+Acceptance (a) (μ₀ within 1e-9 of §1.3) and (b) (every zero within 1e-9 of M 64's) are **not met**: the rebuilt state gives the native state's μ₀ and zeros to the last printed digit (CR: 0.0). The cause: every quantity converges
+geometrically in M with a ratio of 141 to 158 per 16 modes (K1; the bar [50, 500] was set after reading #350's numbers, so K1 restates them with the rebuilt state), and the blind M 32 background follows the same law: |Δ(32) − Δ(80)| = 3.85e-5
+(declared range [1e-5, 1e-4]), |μ₀(32) − μ₀(80)| = 5.45e-6 ([1.5e-6, 1.5e-5]). M 48 is under-resolved at D = 4 by 2.6e-7 in Δ; M 64 differs from M 80 by 1.8e-9 in Δ and 2.1e-10 in μ₀ (the §1.3 value is M 64's, 1.3e-15 from it).
+
+### 6.2 D = 6, 10: not the state; the kt = 36 determinant follows the Taylor segment plan
+
+The M 48 states rebuilt from M 64 and from M 32 equal the native ones to 1.3e-21 or better at D = 6 and 10 (Δ identical). The count of the rebuilt D = 10, ℓ = 1 box at kt 36 is nevertheless 2, not #350's 3 (my prediction that
+it reproduces #350's counts failed, as at D = 6: 4, not 6), and its determinants differ from #350's at every shared point of the box by up to 2.46 in ln|det| and 3.1 rad. What differs is the Taylor segment plan that CLD's `setup`
+computes (`Solver.plan(zh, zl, 1e-32, 0.05)`): native steps per block [2 2 2 2 3 4 4 5 6], rebuilt [2 2 2 3 3 4 5 5 6], segment points moved by up to 2.7e-3. Development results (`ghost_dd_m48_plan.py`):
+
+- re-planning the same state repeats the plan; a relative perturbation of the state's low parts by 1e-30 already changes it (total steps 30 → 31), by 1e-26 → 35 or 36, 1e-24 → 41, 1e-22 → 47, 1e-20 → 51 or 52 (`plan_sensitivity.svg`, left): the plan follows
+  the noise floor of the stored state, the tolerance 1e-32 being double-double's rounding level. CLD's `plan_floor.py` (#945) asks the same question of the background's residual floor (read the docstring only).
+- the native plan set on the rebuilt state reproduces the native ln|det| and phase **to 0.0** at kt 36 at two points (the rebuilt state's own plan differs by 0.80 and 2.46); at kt 60 the two plans agree to 0.0 and 2.3e-13.
+- over the 105 shared points of the D = 10, ℓ = 1 box, the native and the rebuilt determinant differ by 2.46 at most (median 0.92) at kt 36 and by 1.4e-12 at most (median 4.6e-13) at kt 60 (`plan_sensitivity.svg`, right).
+
+So at kt 36 the determinant, and the winding count of a box, depend on the plan, i.e. on the last bits of the state; at kt 60 they do not. Wide U0 counts (all with a planted pair counted +2, same path; N from the box's winding):
+
+| D, ℓ | #350 native M 48, kt 36 (plan A) | rebuilt M 48, kt 36 | native M 48, kt 60 | rebuilt M 48, kt 60 | M 32 kt 36 / kt 60 | M 64 kt 36 |
+|---|---|---|---|---|---|---|
+| 10, 1 | **3** | 2 (route a), 2 (route b) | 2 | 2 | 2 / 2 | 2 |
+| 10, 2 | **4** | not run | 3 | 3 | 3 / 3 | 3 |
+| 6, 1 | **6** | 4 | 4 | 4 | 4 / 4 | 4 |
+| 6, 2 | **5** | not run | 3 | 3 | 3 / not run | 3 |
+
+Acceptance (c): the wide counts of the M 48 states, native and rebuilt, equal M 32's and M 64's at kt 60 at D = 6 and 10 for ℓ = 1, 2 (eight counts, each with its planted pair counted +2; table: 47 PASS, 7 FAIL, 1 n/a, `ghost_dd_m48_output.txt`; the seven FAIL rows are the declared C1R and four ZR of §6.1 and the two W2 of this section); the extra zeros of §2.4 are not a property of the M 48 layout but of kt = 36 on one realization of the plan.
+The same holds for #486's D = 5, ℓ = 1 box at M 32 (§5.2): the M 32 background rebuilt from the M 64 state (equal to #486's M 32 state to 1.5e-25, another plan) counts 4 at kt 36, not 5.
+
+### 6.3 What these results do not show
+
+- The extra zeros were not located (L1 was not run): that they are artifacts rests on the counts (3 → 2, 6 → 4 at kt 36 from one plan to another; the same state at kt 60 gives the reference) and on the plan swap, not on a zero at a place. Why a plan error makes a zero (a zero–pole dipole, as in §5.2) was not tested.
+- M 64 at kt 60 was not counted, nor was M 32 at ℓ = 2, D = 6; the references are M 32 and M 64 at kt 36 (#350) and M 32 at kt 60 where listed. The smallest kt at which the determinant is plan-independent was not searched (kt 60 is: 1.4e-12).
+- The plan effect was shown on states of D = 5, 6, 10 only; #350's other kt 36 counts (the narrow boxes, the D = 4 boxes) were not rerun at kt 60. #350's located zeros are unaffected to 5.6e-13 (the kt 60 polish, §2.3), and the narrow B0 counts agree at two layouts.
+- D = 4 beyond M 80, ℓ ≥ 3, other D: as in §3. An error bar is a spread over states, plans and Taylor orders, never a bound.
+
+### 6.4 Proposed text (not applied)
+
+**`wormhole_next.md` §2.6, third bullet**, replace "The wide-strip counts at D = 6 and 10 differ at CLD's M 48 layout from M 32 and M 64." by:
+
+> The wide-strip counts at D = 6 and 10 that differed at CLD's M 48 states are not a property of that layout: the same states rebuilt from M 64 equal the native ones to 1e-21, the Taylor segment plan of CLD's `setup` follows the state's last bits, the
+> determinant at the production order kt = 36 follows the plan (ln|det| by up to 2.5, phase by 3 rad) and the counts with it, and at kt = 60 the native and the rebuilt M 48 states give M 32's and M 64's counts (`ghost_dd.md` §6, #485;
+> **numerical evidence**). At D = 4 the M 48 background is the M 48 solution but under-resolved (Δ 2.6e-7 off M 64, μ₀ −3.3e-8 off §1.3, a geometric law in M with ratio about 150 per 16 modes): use M ≥ 64.
+
+**Recommended for CLD** (not applied): a determinant at kt ≥ 60 for counts, or a plan that does not depend on the state's last bits.
+
 ## Coordinator's review
 
 Accepted (#350's closing review). The proposed text was applied with two changes: the ℓ = 0 control is stated per layout
