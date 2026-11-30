@@ -18,12 +18,15 @@ import argparse
 import json
 import math
 import os
-import resource
 import sys
 import time
 import types
 import warnings
 
+try:
+    import resource                      # POSIX only; on Windows rss_mb() returns nan
+except ImportError:
+    resource = None
 import numpy as np
 from scipy.integrate import solve_bvp
 from scipy.interpolate import CubicHermiteSpline
@@ -37,6 +40,8 @@ HMIN = 1e-6
 
 
 def rss_mb():
+    if resource is None:
+        return float("nan")
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
 
 
