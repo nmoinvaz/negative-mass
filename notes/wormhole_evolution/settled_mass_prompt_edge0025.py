@@ -74,6 +74,9 @@ E.ps_rows = ps_rows
 # memory guard: waits, never kills
 # --------------------------------------------------------------------------------------------------------------------
 def meminfo_gb():
+    """MemAvailable in GB from /proc/meminfo (Linux); inf where there is none (Windows, macOS), so the guard never waits there."""
+    if not os.path.exists("/proc/meminfo"):
+        return float("inf")
     for ln in open("/proc/meminfo"):
         if ln.startswith("MemAvailable"):
             return int(ln.split()[1]) / 1048576.0
