@@ -382,7 +382,7 @@ def cmd_scan(a):
             for g, d in pool.imap_unordered(_D, [float(grid[i]) for i in todo], chunksize=1):
                 i = int(np.argmin(np.abs(grid - g)))
                 done[i] = d
-                fp.write(f"{i},{grid[i]!r},{d!r}\n"); fp.flush()
+                fp.write(f"{i},{float(grid[i])!r},{float(d)!r}\n"); fp.flush()
                 say(f"   gamma={g:.4g}: D={d:+.6e}  ({len(done)}/{len(grid)}, {time.time() - T0:.0f}s)")
     vals = np.array([done[i] for i in range(len(grid))])
     np.savetxt(os.path.join(DATA, f"scan_{tag}.csv"), np.c_[grid, vals], delimiter=",", header="gamma,D", comments="")
