@@ -9,6 +9,7 @@ quantity integrated is HOLOMORPHIC in s up to a zero-free holomorphic factor:
 D(conj s) = conj D(s) and D is real of one sign on the real axis (scan_growing.py), so
   #zeros in {x0<Re s<x1, |Im s|<y1} = 2 * Δarg(D along x1 -> x1+iy1 -> x0+iy1 -> x0) / 2π.
 Per-evaluation cache (restart-safe).  Usage: python winding2.py eps w l x0 x1 y1 [options]
+                                     or: python winding2.py l x0 x1 y1 --star=a1.30 [options]   (#366: a compact star)
 
 Options (the defaults give the behaviour of the first version):
   --y0=Y0         lower edge. Y0 > 0 counts the upper box x0<Re s<x1, Y0<Im s<y1 on its four edges, counter-
@@ -21,6 +22,9 @@ Options (the defaults give the behaviour of the first version):
   --plant=RE,IM   planted-zero check.  Counts D and D*(s-s0)[*(s-conj s0) if Y0 = 0] on the same cached
                   evaluations, and exits 1 unless the two counts differ by the number of planted zeros inside
                   the box (2 for a pair in the symmetric box, 1 in an upper box, 0 outside) within 0.05.
+  --star=SPEC     #366: the background is compact_polar.py's star SPEC (a1.10, a1.20, a1.30: #6's T10 star, BVP tolerance 1e-10,
+                  from I6-mac's snapshots or env CP_SNAP), with eps and w its own, and the polar problem at rtol 1e-10 (env RTOL)
+                  and phi_cut 1e-9 as in #6's scans. Without it the weak-field star solve_star(w, eps) is used, as before.
   --guard=1       deepest bisection level at which a step is accepted only if its two half steps agree with it;
                   `all` applies the half-step guard at every level. The default 1 is the rule of #54.
   --mutate=NAME   breaks the counter so that the --plant check must fail:
@@ -36,11 +40,18 @@ from polar_solver import PolarProblem
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 opts = dict(a[2:].split('=', 1) for a in sys.argv[1:] if a.startswith('--') and '=' in a)
-unknown = set(opts) - {'y0', 'rsmult', 'zfac', 'nseg', 'cachedir', 'plant', 'mutate', 'guard'}
-if unknown or len(args) != 6:
+unknown = set(opts) - {'y0', 'rsmult', 'zfac', 'nseg', 'cachedir', 'plant', 'mutate', 'guard', 'star'}
+star = opts.get('star')
+if unknown or len(args) != (4 if star else 6):
     sys.exit(__doc__ + f"\nunknown options {sorted(unknown)} or wrong argument count")
-eps, w, l = int(args[0]), float(args[1]), int(args[2])
-x0, x1, y1 = (float(a) for a in args[3:6])
+if star:
+    import compact_polar as CP
+    st = CP.make_star(star, 1e-10)[0]
+    eps, w, l = int(st.eps), float(st.w), int(args[0])
+    x0, x1, y1 = (float(a) for a in args[1:4])
+else:
+    eps, w, l = int(args[0]), float(args[1]), int(args[2])
+    x0, x1, y1 = (float(a) for a in args[3:6])
 y0 = float(opts.get('y0', 0.0)); rsmult = float(opts.get('rsmult', 40.0)); zfac = float(opts.get('zfac', 1.0)); nseg = int(opts.get('nseg', 10))
 cachedir = opts.get('cachedir', HERE); mutate = opts.get('mutate')
 guard = np.inf if opts.get('guard', '1') == 'all' else int(opts.get('guard', '1'))
@@ -49,8 +60,11 @@ assert mutate in (None, 'reverse', 'wrongdouble', 'misplant', 'onesided'), mutat
 assert x0 < x1 and 0 <= y0 < y1
 sym = (y0 == 0.0)
 
-st = B.solve_star(w, eps)
-P = PolarProblem(st, l, rtol=float(os.environ.get('RTOL', '1e-8')))
+if star:
+    P = PolarProblem(st, l, rtol=float(os.environ.get('RTOL', '1e-10')), phi_cut=CP.PHICUT)
+else:
+    st = B.solve_star(w, eps)
+    P = PolarProblem(st, l, rtol=float(os.environ.get('RTOL', '1e-8')))
 if zfac != 1.0:
     _zq = P.zerilli_q
     P.zerilli_q = lambda s, r_start=None: _zq(s, r_start=P.rm + zfac * (40.0 + 20.0 * l) / abs(s) + 50.0)
@@ -61,7 +75,7 @@ if not sym:
     cands += [x1 + 1j*y for y in np.linspace(y0, y1, 200)] + [x + 1j*y0 for x in np.linspace(x0, x1, 200)]
 kmin = min(min(k.real for k in ks(c)) for c in cands)
 P.Rs_fixed = P.rm + rsmult / kmin
-tag = f"eps{eps:+d}_w{w}_l{l}_{x0}_{x1}_{y1}" + ("" if sym else f"_y0{y0}") + ("" if rsmult == 40.0 else f"_rs{rsmult:g}") + ("" if zfac == 1.0 else f"_z{zfac:g}")
+tag = (f"{star}_" if star else "") + f"eps{eps:+d}_w{w}_l{l}_{x0}_{x1}_{y1}" + ("" if sym else f"_y0{y0}") + ("" if rsmult == 40.0 else f"_rs{rsmult:g}") + ("" if zfac == 1.0 else f"_z{zfac:g}")
 cf = os.path.join(cachedir, f"winding2_cache_{tag}.pkl")
 cache = pickle.load(open(cf, 'rb')) if os.path.exists(cf) else {}
 T0 = time.time()
