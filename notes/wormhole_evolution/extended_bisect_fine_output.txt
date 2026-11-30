@@ -1,0 +1,103 @@
+== python3 extended_bisect_fine.py fcontrols --Ds 5 (run from wip/i329-floor-fine 782af5c; log: <negative-mass-raw>/I329-rpi5/runs/ctl/D5.txt)
+[pass] FK1-D5: float64 sweep = numba row kernel (fate, event cell, T) at D = 5, h = 0.00176777  (6 of 6 equal)
+[pass] FK3-D5: binary128 variant-F data against float64 data: r within 1e-13, phi within 1e-14, '+' and '-' rays mirror exactly  (r 6.6e-15 phi 1.1e-16 (bars 1e-13, 1e-14); mirror 0e+00)
+[pass] FK4-D5: binary128 sweep on the float64 data = the float64 events at e = 3, 4, 5, 6 (D = 5, finest h)  (8 of 8 equal)
+[pass] FX-D5: float64 fate and event cell at #40's bracket ends do not change with X = (18.0, 20.0, 24.0)  (2 of 2 ends equal; latest event column 8101)
+[pass] FPL1-D5: planted threshold recovered to 1e-24, every point on its side, T monotone, slope within 3e-3 (q = 0.0025)  (|p* - p0| = 5.9e-26, wrong side 0, T decreases 0, slope 0.84605 against 0.84605)
+[pass] FPL3-D5-3e-12: a planted floor of 3e-12 puts the first wrong-side point at e in [10.5, 13.5]  (first wrong e over 8 draws: [12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0])
+[pass] FPL3-D5-3e-11: a planted floor of 3e-11 puts the first wrong-side point at e in [9.5, 12.5]  (first wrong e over 8 draws: [11.0, 11.0, 11.0, 12.0, 11.0, 11.0, 11.0, 12.0])
+7 checks, 0 fail
+exit 0
+
+== python3 extended_bisect_fine.py fcontrols --Ds 6 (runs/ctl/D6.txt)
+[pass] FK1-D6: float64 sweep = numba row kernel (fate, event cell, T) at D = 6, h = 0.00125  (6 of 6 equal)
+[pass] FK3-D6: binary128 variant-F data against float64 data: r within 1e-13, phi within 1e-14, '+' and '-' rays mirror exactly  (r 6.1e-15 phi 1.1e-16 (bars 1e-13, 1e-14); mirror 0e+00)
+[pass] FK4-D6: binary128 sweep on the float64 data = the float64 events at e = 3, 4, 5, 6 (D = 6, finest h)  (8 of 8 equal)
+[pass] FX-D6: float64 fate and event cell at #40's bracket ends do not change with X = (15.0, 16.0, 20.0)  (2 of 2 ends equal; latest event column 7506)
+[pass] FPL1-D6: planted threshold recovered to 1e-24, every point on its side, T monotone, slope within 3e-3 (q = 0.001768)  (|p* - p0| = 5.9e-26, wrong side 0, T decreases 0, slope 0.84604 against 0.84605)
+[pass] FPL3-D6-3e-12: a planted floor of 3e-12 puts the first wrong-side point at e in [10.5, 13.5]  (first wrong e over 8 draws: [12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0])
+[pass] FPL3-D6-3e-11: a planted floor of 3e-11 puts the first wrong-side point at e in [9.5, 12.5]  (first wrong e over 8 draws: [11.0, 11.0, 11.0, 12.0, 11.0, 11.0, 11.0, 12.0])
+7 checks, 0 fail
+exit 0
+
+== mutations of the controls: fcontrols --Ds <D> --only <checks> --mutate=<name> (each must fail, exit 1; runs/ctl/D<D>_<name>.txt)
+-- D5 --mutate=quad_h
+[FAIL] FK1-D5: float64 sweep = numba row kernel (fate, event cell, T) at D = 5, h = 0.00176777  (0 of 6 equal)
+[FAIL] FK4-D5: binary128 sweep on the float64 data = the float64 events at e = 3, 4, 5, 6 (D = 5, finest h)  (0 of 8 equal)
+2 checks, 2 fail
+-- D6 --mutate=quad_h
+[FAIL] FK1-D6: float64 sweep = numba row kernel (fate, event cell, T) at D = 6, h = 0.00125  (0 of 6 equal)
+[FAIL] FK4-D6: binary128 sweep on the float64 data = the float64 events at e = 3, 4, 5, 6 (D = 6, finest h)  (0 of 8 equal)
+2 checks, 2 fail
+-- D5 --mutate=x_small
+[FAIL] FX-D5: float64 fate and event cell at #40's bracket ends do not change with X = (8.0, 20.0, 24.0)  (0 of 2 ends equal; latest event column 8101)
+1 checks, 1 fail
+-- D6 --mutate=x_small
+[FAIL] FX-D6: float64 fate and event cell at #40's bracket ends do not change with X = (8.0, 16.0, 20.0)  (0 of 2 ends equal; latest event column 7506)
+1 checks, 1 fail
+-- D5 --mutate=floor_off
+[pass] FPL1-D5: planted threshold recovered to 1e-24, every point on its side, T monotone, slope within 3e-3 (q = 0.0025)  (|p* - p0| = 5.9e-26, wrong side 0, T decreases 0, slope 0.84605 against 0.84605)
+[FAIL] FPL3-D5-3e-12: a planted floor of 3e-12 puts the first wrong-side point at e in [10.5, 13.5]  (first wrong e over 8 draws: [None, None, None, None, None, None, None, None])
+[FAIL] FPL3-D5-3e-11: a planted floor of 3e-11 puts the first wrong-side point at e in [9.5, 12.5]  (first wrong e over 8 draws: [None, None, None, None, None, None, None, None])
+3 checks, 2 fail
+-- D6 --mutate=floor_off
+[pass] FPL1-D6: planted threshold recovered to 1e-24, every point on its side, T monotone, slope within 3e-3 (q = 0.001768)  (|p* - p0| = 5.9e-26, wrong side 0, T decreases 0, slope 0.84604 against 0.84605)
+[FAIL] FPL3-D6-3e-12: a planted floor of 3e-12 puts the first wrong-side point at e in [10.5, 13.5]  (first wrong e over 8 draws: [None, None, None, None, None, None, None, None])
+[FAIL] FPL3-D6-3e-11: a planted floor of 3e-11 puts the first wrong-side point at e in [9.5, 12.5]  (first wrong e over 8 draws: [None, None, None, None, None, None, None, None])
+3 checks, 2 fail
+-- D5 --mutate=amp_scale
+[FAIL] FK3-D5: binary128 variant-F data against float64 data: r within 1e-13, phi within 1e-14, '+' and '-' rays mirror exactly  (r 6.4e-14 phi 1.8e-13 (bars 1e-13, 1e-14); mirror 0e+00)
+1 checks, 1 fail
+-- D6 --mutate=amp_scale
+[FAIL] FK3-D6: binary128 variant-F data against float64 data: r within 1e-13, phi within 1e-14, '+' and '-' rays mirror exactly  (r 5.1e-14 phi 6.9e-13 (bars 1e-13, 1e-14); mirror 0e+00)
+1 checks, 1 fail
+
+== python3 extended_bisect_fine.py fps --D=<D> --h=<finest h> --pc=<#226 p*> --shift=<1e-12 | 5e-12> [--mutate=ps_shift2] (runs/ps1/D5.txt, D6.txt; D5_mut.txt, D6_mut.txt)
+[pass] PS1-D5: planted stall projection: a planted p-shift of 1.0e-12 returns eps = shift within 0.05  (eps/shift = 1.0000 ('-' side), 1.0000 ('+' side); 16 diagonals in the window)
+[pass] PS1-D6: planted stall projection: a planted p-shift of 5.0e-12 returns eps = shift within 0.05  (eps/shift = 1.0000 ('-' side), 1.0000 ('+' side); 13 diagonals in the window)
+[FAIL] PS1-D5: planted stall projection: a planted p-shift of 1.0e-12 returns eps = shift within 0.05  (eps/shift = 2.0000 ('-' side), 2.0000 ('+' side); 16 diagonals in the window)
+[FAIL] PS1-D6: planted stall projection: a planted p-shift of 5.0e-12 returns eps = shift within 0.05  (eps/shift = 2.0000 ('-' side), 2.0000 ('+' side); 13 diagonals in the window)
+
+== python3 extended_bisect_fine.py fanalyze --raw=<negative-mass-raw>/I329-rpi5 (analysis/fanalyze.txt; exit 1: 6 checks fail)
+[pass] KF-D5: float64 bisections from K >= 8 different brackets (X = 20.0), each stopped with hi - lo <= 1e-16  (K = 8 of 8 files, widest bracket 7.11e-17)
+[pass] KF-D6: float64 bisections from K >= 8 different brackets (X = 16.0), each stopped with hi - lo <= 1e-16  (K = 8 of 8 files, widest bracket 7.11e-17)
+== fine h: #227's analyze_stall (S0-S3) on this folder
+[pass] S0-D5: the pair's profile Q grows as W = 1.727703 over t in [5.79, 9.84] (W t in (10.0, 17.0); the window is in the linear regime)  (1.72900 (+7.53e-04, bar 2e-02), 8 pairs)
+[pass] S1-D5: |r_float64 - r_binary128| (rms over |l| <= 4) on the stall grows as W over t in [5.79, 9.84] (W t in (10.0, 17.0))  (rate 1.72919 +- 0.00057 (sd 0.0023), +8.60e-04 against W, bar 2e-02; size extrapolated to t = 0: rms 2.55e-15; max/e^(Wt) 7.79e-15; offset in p: rms 9.73e-13, mean +9.22e-13; residual after the Q projection 0.00; 16 (pair, side) draws)
+[pass] S0-D6: the pair's profile Q grows as W = 2.164860 over t in [4.62, 7.85] (W t in (10.0, 17.0); the window is in the linear regime)  (2.18542 (+9.50e-03, bar 2e-02), 8 pairs)
+[pass] S1-D6: |r_float64 - r_binary128| (rms over |l| <= 4) on the stall grows as W over t in [4.62, 7.85] (W t in (10.0, 17.0))  (rate 2.14779 +- 0.01554 (sd 0.0621), -7.88e-03 against W, bar 2e-02; size extrapolated to t = 0: rms 1.05e-15; max/e^(Wt) 4.31e-15; offset in p: rms 1.73e-12, mean -1.43e-12; residual after the Q projection 0.04; 16 (pair, side) draws)
+[pass] S2-D5: the floor in p* predicted from the seed (offset equivalent to |r_f64 - r_b128|) is within a factor 3 of the float64 bisections' offsets from the binary128 p*  (predicted rms 9.73e-13 (6+ stall draws), measured rms 6.14e-13 (K = 8 brackets): ratio 1.58)
+[pass] S3-D5: the mean offset predicted from the seed has the measured mean's sign and is within a factor 3 of it (p*_float64 - p*_binary128 = -eps)  (predicted -9.22e-13, measured -6.05e-13 (sd of the measured 1.2e-13))
+[pass] S2-D6: the floor in p* predicted from the seed (offset equivalent to |r_f64 - r_b128|) is within a factor 3 of the float64 bisections' offsets from the binary128 p*  (predicted rms 1.73e-12 (6+ stall draws), measured rms 1.08e-12 (K = 8 brackets): ratio 1.60)
+[pass] S3-D6: the mean offset predicted from the seed has the measured mean's sign and is within a factor 3 of it (p*_float64 - p*_binary128 = -eps)  (predicted +1.43e-12, measured +1.03e-12 (sd of the measured 3.6e-13))
+== the checks of #329
+[pass] H1-D5: #227's coarse ratio predicted/measured rms (0.82) reproduced from its raw files within 0.005  (predicted 1.696e-13, measured 2.067e-13, ratio 0.820)
+[FAIL] H2-D5: the exponent of the seed-predicted offset in h agrees with the measured one within 0.25  (measured a = 0.786 (bootstrap sd 0.075, K = 8, 8), predicted a = 1.260; rms fine 6.143e-13 (mean -6.05e-13, sd 1.2e-13), coarse 2.067e-13)
+[pass] N1-D5: a planted noise of 2^-52 on every node reproduces the measured offset rms within a factor 3 at the finest h  (noise run rms 8.529e-13 (mean -6.29e-14, 16 draws) against measured 6.143e-13: ratio 1.39)
+[pass] N2-D5: a planted noise of 2^-52 on every node reproduces the measured offset rms within a factor 3 at the coarsest h  (noise run rms 1.700e-13 (mean -6.88e-14, 16 draws) against measured 2.067e-13: ratio 0.82)
+[FAIL] H3-D5: the exponent of the planted-noise offset agrees with the measured one within 0.25  (noise a = 1.163, measured a = 0.786)
+[pass] H1-D6: #227's coarse ratio predicted/measured rms (0.77) reproduced from its raw files within 0.005  (predicted 7.459e-13, measured 9.716e-13, ratio 0.768)
+[FAIL] H2-D6: the exponent of the seed-predicted offset in h agrees with the measured one within 0.25  (measured a = 0.077 (bootstrap sd 0.091, K = 8, 8), predicted a = 0.608; rms fine 1.081e-12 (mean +1.03e-12, sd 3.6e-13), coarse 9.716e-13)
+[FAIL] N1-D6: a planted noise of 2^-52 on every node reproduces the measured offset rms within a factor 3 at the finest h  (noise run rms 5.890e-12 (mean -9.39e-14, 16 draws) against measured 1.081e-12: ratio 5.45)
+[pass] N2-D6: a planted noise of 2^-52 on every node reproduces the measured offset rms within a factor 3 at the coarsest h  (noise run rms 1.331e-12 (mean -3.47e-13, 16 draws) against measured 9.716e-13: ratio 1.37)
+[FAIL] H3-D6: the exponent of the planted-noise offset agrees with the measured one within 0.25  (noise a = 1.073, measured a = 0.077)
+[FAIL] X1: the one-machine floor (rms of float64 minus binary128 p*) at D = 6, h = 0.00125 accounts for #451/#493's cross-machine offset 1.3e-11 (family G, B = 0.04): offset <= 3 rms  (offset/rms = 12.03 (rms 1.081e-12; seed-predicted 1.732e-12, noise 5.890e-12))
+21 checks, 15 pass, 6 fail, 0 skipped
+exit 1
+
+== python3 scripts/plot_floor.py <negative-mass-raw>/I329-rpi5 (analysis/plot_table.txt)
+ D series                                            h        rms   exponent a
+ 5 measured (float64 bisections, K = 8)     0.00176777  6.143e-13   a = 0.786
+ 5 measured (float64 bisections, K = 8)     0.00707107  2.067e-13
+ 5 seed-predicted (binary128 stall pairs)   0.00176777  9.734e-13   a = 1.260
+ 5 seed-predicted (binary128 stall pairs)   0.00707107  1.696e-13
+ 5 planted 2^-52 noise per node             0.00176777  8.529e-13   a = 1.163
+ 5 planted 2^-52 noise per node             0.00707107  1.700e-13
+ 6 measured (float64 bisections, K = 8)        0.00125  1.081e-12   a = 0.077
+ 6 measured (float64 bisections, K = 8)          0.005  9.716e-13
+ 6 seed-predicted (binary128 stall pairs)      0.00125  1.732e-12   a = 0.608
+ 6 seed-predicted (binary128 stall pairs)        0.005  7.459e-13
+ 6 planted 2^-52 noise per node                0.00125  5.890e-12   a = 1.073
+ 6 planted 2^-52 noise per node                  0.005  1.331e-12
+ 6 cross-machine offset (#451/#493, family G)    0.00125  1.300e-11
+wrote floor_vs_h.svg
