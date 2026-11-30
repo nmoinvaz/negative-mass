@@ -3,7 +3,7 @@
 Uses dn.py, threshold.py, throat_locus.py, throat_drift.py and g_d6.py of #39, #40, #225, #255 and #228 unchanged (imported, never modified).
 
     python3 departure_lifetime.py pilot                       the reader on #228's stored D = 6 pair, the control against #228's PH lines, the planted case
-    python3 departure_lifetime.py pair --D=6 --hk=2 --delta=1e-11 --tcap=28 --out=DIR [--side=-1|1]   the pair p*_h -/+ delta of G kept as a locus series
+    python3 departure_lifetime.py pair --D=6 --hk=2 --delta=1e-11 --tcap=28 --out=DIR [--side=-1|1] [--B=0.04 --bis=DIR]   the pair p*_h -/+ delta of G kept as a locus series (#451: another B, p*_h from DIR)
     python3 departure_lifetime.py planted --v=0.1 --h=0.02 --out=DIR      PLX: family S in the drifting coordinates of #225, bisected, and its pair
     python3 departure_lifetime.py analyze --raw=DIR [--mutate=NAME]       every check and table from the stored pairs
 
@@ -406,17 +406,22 @@ def cmd_pair(a):
     D, hk, delta, tcap, out = int(a["D"]), int(a["hk"]), float(a["delta"]), float(a["tcap"]), a["out"]
     n, h = D - 2, hval(D, hk)
     tl.RAW40 = gd.MERGED
-    ps, s40 = tl.pstar_raw40(D, "G", hk)
+    B = float(a["B"]) if "B" in a else None                     # #451: another normal amplitude B, p*_h from a stored bisection (--bis)
+    if B is None:
+        ps, s40 = tl.pstar_raw40(D, "G", hk)
+    else:
+        import throat_drift as td
+        ps = td.pstar_of(D, B, hk, a["bis"])
     smax = tl.tcap_smax(h, tcap)
     os.makedirs(out, exist_ok=True)
     for sd in ((-1, 1) if "side" not in a else (int(a["side"]),)):
         A = ps + sd * delta
         t0 = time.time()
-        d = tl.make_data(n, "G", h, smax, A, bare=True)
+        d = tl.make_data(n, "G", h, smax, A, bare=True) if B is None else td.make_data_B(n, h, smax, A, B)
         L = tl.sweep(d, smax=smax, stop=False, col_levels=tl.LEVELS["col"], exp_levels=tl.LEVELS["exp"], log=lambda m: print(m, flush=True))
         tl.locus_series(L)
-        meta = dict(D=D, family="G", h=h, A=A, side=sd, delta=delta, pstar=ps, smax=smax, tcap=tcap, secs=time.time() - t0, rec=tl.record(L))
-        tl.save_run(os.path.join(out, f"pair_D{D}_h{h:g}_d{delta:g}_side{sd}.npz"), L, meta)
+        meta = dict(D=D, family="G", B=0.1 if B is None else B, h=h, A=A, side=sd, delta=delta, pstar=ps, smax=smax, tcap=tcap, secs=time.time() - t0, rec=tl.record(L))
+        tl.save_run(os.path.join(out, f"pair_D{D}_h{h:g}_d{delta:g}_side{sd}.npz" if B is None else f"pair_D{D}_B{B:g}_h{h:g}_d{delta:g}_side{sd}.npz"), L, meta)
         print(f"pair D={D} h={h:g} delta={delta:g} side={sd}: {time.time() - t0:.0f} s, slices {len(L['s'])}, last t {L['t'][-1]:.2f}, cross {L['cross']}", flush=True)
     return True
 
