@@ -21,6 +21,7 @@ import ghost_indep as gi  # noqa: E402
 from ghost_indep_check import STATES, MU0  # noqa: E402
 
 RAW = os.path.expanduser("~/Source/negative-mass-raw/I365-mac")
+FLOOR = 1e-10   # f64 floor of the signed sigma (README A5)
 
 
 def emit(path, **kw):
@@ -81,15 +82,22 @@ def cmd_real(a):
         emit(ev_path, ev="scan", mu=float(mu), sigma=float(v), D=a.D, ell=a.ell, kf=a.kf, **kw)
         print("  %.4f  % .4e  (%.1f s)" % (mu, v, time.time() - t), flush=True)
     f = lambda mu: G.signed_sigma(mu, **kw)
+    pl = [(k, m) for k, m in G.poles(40) if abs(m.imag) < 1e-9 and a.lo - 0.1 <= m.real <= a.hi + 0.1]
     for i in range(len(grid) - 1):
         if vals[i] * vals[i + 1] < 0:
             z = brentq(f, grid[i + 1], grid[i], xtol=1e-14, rtol=1e-14)
             s = abs(f(z))
-            kind = "zero" if s < 1e-9 else "pole"
-            emit(ev_path, ev="root", mu=float(z), sigma=float(s), kind=kind, D=a.D, ell=a.ell, kf=a.kf, **kw)
-            print("ROOT %.12f |sigma| %.2e %s" % (z, s, kind), flush=True)
-    pl = [(k, m) for k, m in G.poles(40) if abs(m.imag) < 1e-9 and a.lo - 0.1 <= m.real <= a.hi + 0.1]
+            nb = max(abs(vals[i]), abs(vals[i + 1]))
+            # README A5: both neighbors below the f64 floor 1e-10 of sigma -> noise; else pole if a computed pole is
+            # within 1e-6; else a zero candidate (counted only by the winding and Muller of section 4a)
+            kind = "noise" if nb < FLOOR else ("pole" if any(abs(m.real - z) < 1e-6 for k, m in pl) else "candidate")
+            emit(ev_path, ev="root", mu=float(z), sigma=float(s), neighbors=float(nb), kind=kind, D=a.D, ell=a.ell,
+                 kf=a.kf, **kw)
+            print("ROOT %.12f |sigma| %.2e neighbors %.2e %s" % (z, s, nb, kind), flush=True)
     print("computed real poles in range:", sorted("%.6f" % m.real for k, m in pl), flush=True)
+    resolved = [float(g) for g, v in zip(grid, vals) if abs(v) >= FLOOR]
+    print("sigma >= %.0e on the grid from %.3f down to %.3f" % (FLOOR, max(resolved), min(resolved)) if resolved else "none",
+          flush=True)
 
 
 def cmd_find(a):
