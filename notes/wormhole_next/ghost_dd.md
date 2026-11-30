@@ -365,7 +365,7 @@ The same holds for #486's D = 5, ℓ = 1 box at M 32 (§5.2): the M 32 backgroun
 - The plan effect was shown on states of D = 5, 6, 10 only; #350's other kt 36 counts (the narrow boxes, the D = 4 boxes) were not rerun at kt 60. #350's located zeros are unaffected to 5.6e-13 (the kt 60 polish, §2.3), and the narrow B0 counts agree at two layouts.
 - D = 4 beyond M 80, ℓ ≥ 3, other D: as in §3. An error bar is a spread over states, plans and Taylor orders, never a bound.
 
-### 6.4 Proposed text (not applied)
+### 6.4 Proposed text (applied by the coordinator's review of #485)
 
 **`wormhole_next.md` §2.6, third bullet**, replace "The wide-strip counts at D = 6 and 10 differ at CLD's M 48 layout from M 32 and M 64." by:
 

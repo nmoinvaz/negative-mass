@@ -314,7 +314,12 @@ CLD's `matter/LITERATURE.md` §8 already lists μ(D) as a "cheap side test".
     D = 10: −1.89588 ± 1.50666 i, each 0.25 or more left of μ₀, so at D = 5, 6, 10 the least damped ℓ = 1, 2 zero with Re λ < aL in one
     period is located (**numerical evidence**, double-double). Not done: ℓ ≥ 3, D > 10 and other D. At D = 5 (ℓ = 1) the M 32 layout at
     Taylor order 36 holds one unpaired zero near a candidate pole that is absent at kt = 60 and at M 64; the wide-strip counts at D = 6 and
-    10 differ at CLD's M 48 layout from M 32 and M 64 (cause open, #485). #36's D = 4 brackets are not confirmed (its ℓ = 1 B pair
+    10 that differed at CLD's M 48 states are not a property of that layout: the same states rebuilt from M 64 equal the native ones to
+    1e-21, the Taylor segment plan of CLD's `setup` follows the state's last bits, the determinant at the production order kt = 36 follows
+    the plan (ln|det| by up to 2.5, phase by 3 rad) and the counts with it, and at kt = 60 the native and the rebuilt M 48 states give M 32's
+    and M 64's counts (`ghost_dd.md` §6, #485; **numerical evidence**); the D = 5 M 32 stray zero of #486 has the same cause. At D = 4 the M 48
+    background is the M 48 solution but under-resolved (Δ 2.6e-7 off M 64, μ₀ −3.3e-8 off §1.3, a geometric law in M with ratio about 150
+    per 16 modes): use M ≥ 64. #36's D = 4 brackets are not confirmed (its ℓ = 1 B pair
     lies at −2.398, outside (−2.0, −1.2)). The independent check is #365.
 
 ## 3. Ranked list
