@@ -4,6 +4,8 @@
     python3 settled_mass_prompt_x60h005.py root    --out=DIR --B=0.2 [--h=0.005] --pts=FILE[,FILE] --bracket=FILE    #394's `--i382` input: X = 30 rows and the X = 30 fine edge
     python3 settled_mass_prompt_x60h005.py x60 CMD ... [--minfree=25]                                               #394's command under the memory guard
     python3 settled_mass_prompt_x60h005.py gap CMD ... [--minfree=25]                                               #396's command under the memory guard
+    python3 settled_mass_prompt_x60h005.py x30 --raw=ROOT --B=0.2 [--h=0.005] --from=FILE                                  #394's `standin`: the X = 30 reader on this machine at every A of FILE (a stored points file)
+    python3 settled_mass_prompt_x60h005.py xm --raw=ROOT --B=0.2 [--h=0.005] --other=FILE[,FILE]                    this machine's X = 30 rows against another machine's stored rows at the same A (report)
     python3 settled_mass_prompt_x60h005.py planted [--mutate=NAME]                                                   the planted checks of the new code (no stored data)
     python3 settled_mass_prompt_x60h005.py analyze --raw=I481-dh610 --i382=DIR [--h=0.005] [--href=0.01] [--dev] [--noplanted] [--parts=g396,x394,new] [--mutate=NAME] [--out=DIR]
 
@@ -112,6 +114,44 @@ def root_cmd(o):
     for r in rows:
         lab[r["label"]] = lab.get(r["label"], 0) + 1
     print(f"root {out}: B {B:g} h {h:g}: {len(rows)} X = 30 rows ({lab}) from {o['pts']}; bracket {o['bracket']}: ET end {j['lo']!r}, not-ET end {j['hi']!r}, width {j['width']:.3e}")
+
+
+def read_rows(paths):
+    rows = []
+    for p in paths:
+        for ln in open(p):
+            if ln.strip():
+                r = json.loads(ln)
+                if r.get("mutation") is None and r.get("X", 30.0) == 30.0:
+                    rows.append(r)
+    return rows
+
+
+def x30_cmd(o):
+    """The X = 30 reader of #394 (`standin_cmd`, the member of #382 at X = 30) at every distinct A of the stored points file(s) `from`, written to raw/points/B<B>_h<h>.jsonl."""
+    B, h = float(o["B"]), float(o.get("h", H))
+    As = list(dict.fromkeys(r["A"] for r in read_rows(o["from"].split(","))))
+    install_guard(float(o.get("minfree", MINFREE_GB)))
+    x.standin_cmd(o["raw"], B, h, As)
+
+
+def xm_cmd(o):
+    """Report: this machine's X = 30 rows (raw/points/B<B>_h<h>.jsonl standin rows and raw/points/X30_B<B>_h<h>.jsonl fine30 rows) against another machine's rows at the same A
+    (label, end, stretch list), by distance to this machine's X = 30 fine edge."""
+    B, h, raw = float(o["B"]), float(o.get("h", H)), o["raw"]
+    mine = {r["A"]: r for r in read_rows([os.path.join(raw, "points", f"B{B:g}_h{h:g}.jsonl"), os.path.join(raw, "points", f"X30_B{B:g}_h{h:g}.jsonl")])}
+    oth = {r["A"]: r for r in read_rows(o["other"].split(","))}
+    fj = json.load(open(os.path.join(raw, "bisect", f"X30_B{B:g}_h{h:g}_fine.json")))
+    edge = 0.5 * (fj["lo"] + fj["hi"])
+    com = sorted(set(mine) & set(oth), key=lambda A: abs(edge - A))
+    bad = [A for A in com if mine[A]["label"] != oth[A]["label"] or mine[A].get("stretches") != oth[A].get("stretches")]
+    print(f"xm B {B:g} h {h:g}: this machine's {len(mine)} X = 30 rows, the other machine's {len(oth)}, {len(com)} at the same A, {len(bad)} differ in label or stretch list; this machine's fine edge {edge!r} (width {fj['width']:.2e})")
+    print(f"  {'dist to edge':>13} {'this machine':<6} {'other':<6}  stretches (this machine | other)")
+    for A in bad:
+        a, b_ = mine[A], oth[A]
+        print(f"  {edge - A:>13.4e} {a['label']:<6} {b_['label']:<6}  {a.get('stretches')} | {b_.get('stretches')}")
+    nearest = [A for A in com if abs(edge - A) <= 1e-13]
+    print(f"  within 1e-13 of the edge: {len(nearest)} common rows, {sum(1 for A in nearest if A in bad)} differ; beyond: {len(com) - len(nearest)} common rows, {sum(1 for A in bad if abs(edge - A) > 1e-13)} differ")
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -325,6 +365,10 @@ def main():
         run_inner(g, rest)
     elif cmd == "root":
         root_cmd(o)
+    elif cmd == "x30":
+        x30_cmd(o)
+    elif cmd == "xm":
+        xm_cmd(o)
     elif cmd == "planted":
         g.MUT = MUT
         planted_cmd()
