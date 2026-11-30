@@ -1,0 +1,26 @@
+compact_polar_370.py: raw /Users/nathan/Source/negative-mass-raw, mutation None
+== #370, l = 4, 5, 6 (100 points)
+[pass] S1 l=4: 100 points, reach 65 x gamma_PM (4.614), max |d ln|D|| 0.38; sign changes 0 (root-like 0); signs -1..-1
+[pass] C1 l=4: sign unchanged over the variants at 8 gamma; largest same-r_m spread 2.0e-04 (bar 0.001)
+[pass] K1 l=4: identity to 8.8e-11; kappa_c = -g to 4.4e-16
+  (reported) K l=4: kappa_eff - kappa_c > 0 at 31 of 31 gamma; kappa_eff - kappa_ext min +5.131e-05 (#6's K2 asks > 0)
+[pass] S1 l=5: 100 points, reach 27.9 x gamma_PM (10.77), max |d ln|D|| 0.38; sign changes 0 (root-like 0); signs -1..-1
+[pass] C1 l=5: sign unchanged over the variants at 8 gamma; largest same-r_m spread 2.0e-04 (bar 0.001)
+[pass] K1 l=5: identity to 2.0e-09; kappa_c = -g to 2.2e-16
+  (reported) K l=5: kappa_eff - kappa_c > 0 at 31 of 31 gamma; kappa_eff - kappa_ext min +2.259e-04 (#6's K2 asks > 0)
+[pass] S1 l=6: 100 points, reach 13.9 x gamma_PM (21.53), max |d ln|D|| 0.38; sign changes 0 (root-like 0); signs -1..-1
+[pass] C1 l=6: sign unchanged over the variants at 8 gamma; largest same-r_m spread 2.0e-04 (bar 0.001)
+[pass] K1 l=6: identity to 8.8e-10; kappa_c = -g to 2.2e-16
+  (reported) K l=6: kappa_eff - kappa_c > 0 at 31 of 31 gamma; kappa_eff - kappa_ext min +8.290e-04 (#6's K2 asks > 0)
+[pass] MUT jump: max |d ln|D|| 7.03 > 1.0 (JUMP fires)
+[pass] MUT gmax: reach 0.5 < 1.25 (REACH fires)
+
+== #369, l = 2, 3 (397 points)
+[pass] LEV l=2: sign changes at 100, 199, 397 points: 0, 0, 0
+[pass] REP l=2: gamma equal bit for bit True; D against #6's stored scan: max |relative difference| 8.55e-08 (bar 1e-06, another machine)
+[pass] PLP l=2: pair at 0.009984, 0.01081: sign changes 2 at 397, 0 at 100; pair at 1.011, 1.095: sign changes 2 at 397, 0 at 100; pair at 102.4, 110.9: sign changes 2 at 397, 2 at 100
+[pass] LEV l=3: sign changes at 100, 199, 397 points: 0, 0, 0
+[pass] REP l=3: gamma equal bit for bit True; D against #6's stored scan: max |relative difference| 2.67e-09 (bar 1e-06, another machine)
+[pass] PLP l=3: pair at 0.009984, 0.01081: sign changes 2 at 397, 0 at 100; pair at 1.011, 1.095: sign changes 2 at 397, 0 at 100; pair at 102.4, 110.9: sign changes 2 at 397, 2 at 100
+
+failed []; mutation None
