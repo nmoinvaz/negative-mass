@@ -29,6 +29,8 @@ to 0.551: the "limit" depends on the window.**
 
 ## What it changes
 
-#396's "the one open h comparison below 1.2e-10" is closed at B = 0.175 to 6.9e-13 and at B = 0.2 to 2.2e-11. Reading h = 0.005 below that
-needs X = 60 at h = 0.005, about 22 GB per point, a dh610-sized job. The B = 0.155 LIMIT is a statement about the declared bar, not a
+#396's "the one open h comparison below 1.2e-10" is closed at B = 0.175 to 6.9e-13 and at B = 0.2 to 2.2e-11. Done in #481
+([`settled_mass_prompt_x60h005.md`](settled_mass_prompt_x60h005.md); *numerical evidence*): X = 60 at h = 0.005 reads the series to
+d = 1.0e-13 at both B, LOG at both (S1 0.055, 0.081), and its M_gap (0.6006, 0.6723) equals the h = 0.01 series' to 1e-4 and 1.3e-3 over
+the common window. The B = 0.155 LIMIT is a statement about the declared bar, not a
 settled mass: M_gap rose by 0.022 over three more decades.

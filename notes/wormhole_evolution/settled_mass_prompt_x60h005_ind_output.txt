@@ -1,0 +1,7 @@
+settled_mass_prompt_x60h005_ind.py: raw /Users/nathan/Source/negative-mass-raw, mutation None
+[pass] IND B = 0.175: {'n': 52, 'd_lo': '1.00e-13', 'S1': '0.055', 'M_gap': '0.6006', 'kappa6': '-0.0055', 'rrel6': '0.0020'} against the record {'n': 52, 'd_lo': '1.00e-13', 'S1': '0.055', 'M_gap': '0.6006', 'kappa6': '-0.0055', 'rrel6': '0.0020'}
+[pass] LOGV B = 0.175: S1 0.0553 > 0.05, kappa6 -0.00548 < 0, rrel6 0.00197 <= 0.03 -> LOG (15 points in the last three decades, 21 in six; 6 rows not included)
+[pass] IND B = 0.2: {'n': 54, 'd_lo': '1.00e-13', 'S1': '0.081', 'M_gap': '0.6723', 'kappa6': '-0.0087', 'rrel6': '0.0014'} against the record {'n': 54, 'd_lo': '1.00e-13', 'S1': '0.081', 'M_gap': '0.6723', 'kappa6': '-0.0087', 'rrel6': '0.0014'}
+[pass] LOGV B = 0.2: S1 0.0805 > 0.05, kappa6 -0.00866 < 0, rrel6 0.00144 <= 0.03 -> LOG (15 points in the last three decades, 21 in six; 6 rows not included)
+
+failed []; mutation None
