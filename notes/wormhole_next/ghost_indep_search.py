@@ -35,9 +35,9 @@ def base_kw(a):
 
 
 def make(a, mutate=None, kf=None, rtol=None, **over):
-    bg = gi.Background(STATES[a.D])
     kw = base_kw(a)
     kw.update({k: v for k, v in over.items() if k in ("xm", "u0", "K", "x0")})
+    bg = gi.Background(STATES[a.D], Kh=max(80, kw["K"] + 2))   # the horizon start reads K + 2 series coefficients
     r = rtol if rtol is not None else a.rtol
     G = gi.Ghost(bg, a.ell, kf=kf if kf is not None else a.kf, mutate=mutate, rtol=r, atol=r / 10.0)
     return bg, G, kw
@@ -127,11 +127,27 @@ def cmd_k7(a):
                   ("rtol1e-13", dict(rtol=1e-13)), ("kf51", dict(kf=51)), ("kf57", dict(kf=57))]
     if a.lscale != 1.0:
         variations = [("base", {})]
+    if a.D >= 5:   # README A6: base u0 0.2 / K 60; variations in place of u0 0.3 and kf 51, 57
+        variations = [("base", {}), ("xm0.4", dict(xm=0.4)), ("xm0.6", dict(xm=0.6)), ("u0=0.1,K40", dict(u0=0.1, K=40)),
+                      ("K80", dict(K=80)), ("x0=1e-7", dict(x0=1e-7)), ("rtol1e-11", dict(rtol=1e-11)),
+                      ("rtol1e-13", dict(rtol=1e-13)), ("kf39", dict(kf=39)), ("kf43", dict(kf=43))]
     res = []
+    done = {}
+    if a.resume and os.path.exists(ev_path):   # variations already run under this tag are reused, not recomputed
+        for line in open(ev_path):
+            r = json.loads(line)
+            if r.get("ev") == "k7" and r.get("z") is not None:
+                done[r["name"]] = (complex(*r["z"]), bool(r.get("used")))
     for name, over in variations:
+        if name in done:
+            zz, used = done[name]
+            if used:
+                res.append((name, zz))
+            print("  %-12s %.12f %+.12fi  reused, %s" % (name, zz.real, zz.imag, "used" if used else "NOT USED"), flush=True)
+            continue
         t = time.time()
         mut = {"lscale": a.lscale} if a.lscale != 1.0 else None
-        bg, G, kw = make(a, mutate=mut, kf=over.get("kf"), rtol=over.get("rtol"), **over)
+        bg, G, kw = make(a, mutate=mut, **over)
         z, it, tail = refine(G, kw, z0, evlog=os.path.join(a.raw, "zeros", tag + "_evals.jsonl"), tag=name)
         ok = z is not None and (tail is None or tail <= 1e-12)
         emit(ev_path, ev="k7", name=name, z=None if z is None else [z.real, z.imag], tail=tail, used=bool(ok),
@@ -167,6 +183,7 @@ def main():
     ap.add_argument("--lscale", type=float, default=1.0)
     ap.add_argument("--min-size", dest="min_size", type=float, default=0.04)
     ap.add_argument("--tag")
+    ap.add_argument("--resume", action="store_true", help="k7: reuse the variations already in the tag's jsonl")
     ap.add_argument("--raw", default=RAW)
     a = ap.parse_args()
     os.makedirs(os.path.join(a.raw, "zeros"), exist_ok=True)

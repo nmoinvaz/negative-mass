@@ -37,7 +37,8 @@ case ${1:-} in
     chk mut_noh_K4 --check K4 --no-box --D 4 --kf 63 --mutate noh
     chk mut_signT_K4 --check K4 --no-box --D 4 --kf 63 --mutate signT
     chk mut_pf --check K4,K5 --D 4 --kf 63 --mutate pf=0.18 --preload "$L/chk_K1245_D4_kf63_evals.jsonl"
-    chk mut_lscale_K6 --check K6 --ells 1 --kf 63 --mutate lscale=1.01 --preload "$L/chk_K6_kf63_shift_evals.jsonl"
     chk mut_pshift --check K9 --kf 63 --mutate pshift=0.3 --preload "$L/chk_K69_kf63_evals.jsonl" ;;
-  *) echo "usage: $0 controls|controls_u02|mutations"; exit 2 ;;
+  lscale_k6)   # no preload: the cache key of the first run (with a preload) did not include the mutation, so it tested nothing
+    chk mut_lscale_K6_nopreload --check K6 --ells 1 --kf 63 --mutate lscale=1.01 ;;
+  *) echo "usage: $0 controls|controls_u02|mutations|lscale_k6"; exit 2 ;;
 esac

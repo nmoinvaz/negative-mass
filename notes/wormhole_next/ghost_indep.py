@@ -533,12 +533,17 @@ class Evaluator:
         for path in PRELOAD:
             self.preload(path)
 
+    def mutkey(self):
+        """The mutations of the background and the test field: a cached value is only valid for the same ones."""
+        return json.dumps(sorted((str(k), str(v)) for k, v in {**self.G.bg.mutate, **self.G.mutate}.items()))
+
     def preload(self, path):
         """Fill the cache from a jsonl written by an Evaluator of the same problem and parameters."""
         n = 0
         for line in open(path):
             r = json.loads(line)
-            if (r["ell"], r["kf"], r["D"]) == (self.G.ell, self.G.kf, self.G.bg.D) and all(r[k] == v for k, v in self.kw.items()):
+            if ((r["ell"], r["kf"], r["D"], r.get("mut", "[]")) == (self.G.ell, self.G.kf, self.G.bg.D, self.mutkey())
+                    and all(r[k] == v for k, v in self.kw.items())):
                 self.cache[complex(*r["mu"])] = complex(*r["ld"])
                 n += 1
         return n
@@ -571,7 +576,7 @@ class Evaluator:
             if self.log:
                 with open(self.log, "a") as fh:
                     fh.write(json.dumps(dict(tag=self.tag, ell=self.G.ell, kf=self.G.kf, D=self.G.bg.D, mu=[key.real, key.imag],
-                                             ld=[v.real, v.imag], tail=float(det["tail"]), **self.kw)) + "\n")
+                                             ld=[v.real, v.imag], tail=float(det["tail"]), mut=self.mutkey(), **self.kw)) + "\n")
         v = self.cache[key]
         v = v.conjugate() if flip else v
         return v - self.gshift * mu
