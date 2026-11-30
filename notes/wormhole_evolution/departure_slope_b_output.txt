@@ -1,4 +1,4 @@
-departure_slope_b.py: raw /Users/nathan/Source/negative-mass-raw, mutation None
+departure_slope_b.py: raw /Users/nathan/Source/negative-mass-raw, folder I451-win, tcap 28, mutation None
     PLR rdot = 0.09, r0 = 1.2: splice c = u_A/u_B = 0.76900 (planted (1 + -0.0003)/(1 + 0.3) = 0.76900), spread 5.7e-05, splice at t = 13.82
     PLR rdot = 0, r0 = 1.2: splice c = u_A/u_B = 0.76900 (planted (1 + -0.0003)/(1 + 0.3) = 0.76900), spread 5.6e-05, splice at t = 9.59
 [pass] PLR: planted pairs (drifting radius rdot = 0.09 and constant, roundoff shifts -3e-4 and +30%, nonlinearity 7 rho^2) through the splice and the reader: REL window slopes against the exact ones, ABS window slopes against the mean of r_th/W (the planted rate recovered)  (worst REL 2.3e-03, worst ABS 1.6e-03, bar 0.005; windows evaluated >= 5 at each eps)
@@ -14,7 +14,7 @@ departure_slope_b.py: raw /Users/nathan/Source/negative-mass-raw, mutation None
   RUNS B = 0.2 h = 0.0025 delta = 1e-12: fates [0, 0], T40 [None, None] -> not usable
   RUNS B = 0.2 h = 0.00125 delta = 1e-11: fates [0, 0], T40 [None, None] -> not usable
   RUNS B = 0.2 h = 0.00125 delta = 1e-12: fates [0, 0], T40 [None, None] -> not usable
-[FAIL] RUNS: 4 of 12 pairs with fates (-1, +1) inside t <= 28
+[FAIL] RUNS: 4 of 12 pairs with fates (-1, +1) inside t <= tcap
 [pass] SLOPE B = 0.04 h = 0.0025 (single 1e-11) REL r_th/(W - rdot): e 3-5 -0.0009; e 4-6 +0.0026; e 5-7 +0.0029; e 6-8 +0.0031; e 7-9 +0.0034; e 8-10 +0.0039 (bar 0.02)
 [pass] SLOPE B = 0.04 h = 0.0025 (single 1e-11) ABS r_th/W: e 3-5 -0.0010; e 4-6 +0.0026; e 5-7 +0.0029; e 6-8 +0.0031; e 7-9 +0.0034; e 8-10 +0.0038 (bar 0.02)
   B = 0.04 hk = 2: no usable pair

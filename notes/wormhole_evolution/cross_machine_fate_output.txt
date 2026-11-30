@@ -1,0 +1,10 @@
+# python3 cross_machine_fate.py --B=0.04 --hk=2 --bis=$RAW/I228-dh610/runs/bisect --last=2 --A=0.001461443908168885,0.001461443888168885 --tcap=28,27   (MacBook Air M5, 2026-11-30, before the mutation was renamed; same code path)
+cross_machine_fate.py: D = 6, B = 0.04, h = 0.00125, W = 2.164860, 35 stored points in $RAW/I228-dh610/runs/bisect/D6_B0.04_h0.00125, mutation None
+[pass] CHK: the replayed midpoints equal the stored amplitudes; final bracket 0.0014614438978999029, 0.0014614438984378668
+  stored point 33: A = 0.0014614438973619389, X = 26.4094 (smax 29878): stored fate -1 T 13.958287860622448; here fate -1 T 13.404092920867491; identical False (43 s)
+  stored point 34: A = 0.0014614438978999029, X = 26.7296 (smax 30241): stored fate -1 T 14.36487425980471; here fate -1 T 13.490713501562842; identical False (43 s)
+  A = 0.001461443908168885 (p*_h + 1.000e-11), X = 28 (smax 31678): fate 1 T 16.571931300583223 (63 s)
+  A = 0.001461443908168885 (p*_h + 1.000e-11), X = 27 (smax 30547): fate 1 T 16.571931300583223 (69 s)
+  A = 0.001461443888168885 (p*_h - 1.000e-11), X = 28 (smax 31678): fate -1 T 13.118598557963423 (58 s)
+  A = 0.001461443888168885 (p*_h - 1.000e-11), X = 27 (smax 30547): fate -1 T 13.118598557963423 (57 s)
+rc 0
