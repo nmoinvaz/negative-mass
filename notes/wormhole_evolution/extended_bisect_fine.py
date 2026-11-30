@@ -370,7 +370,7 @@ def cmd_fanalyze(a):
     ok, ratio = accounts(FB["xm_D6"], summ[6]["rms_meas_fine"])
     eb.check("X1", f"the one-machine floor (rms of float64 minus binary128 p*) at D = 6, h = 0.00125 accounts for #451/#493's cross-machine offset 1.3e-11 (family G, B = 0.04): offset <= {FB['xm_bar']:g} rms",
              ok, f"offset/rms = {ratio:.2f} (rms {summ[6]['rms_meas_fine']:.3e}; seed-predicted {summ[6]['rms_seed_fine']:.3e}, noise {summ[6]['rms_noise_fine']:.3e})")
-    json.dump(summ, open(os.path.join(raw, "fine_summary.json"), "w"), indent=1)
+    json.dump(summ, open(os.path.join(raw, "fine_summary.json" if not eb.MUT else f"fine_summary_{eb.MUT}.json"), "w"), indent=1)
     nfail = sum(1 for _, ok in eb.RESULTS if ok is False)
     print(f"{len(eb.RESULTS)} checks, {sum(1 for _, ok in eb.RESULTS if ok)} pass, {nfail} fail, {sum(1 for _, ok in eb.RESULTS if ok is None)} skipped", flush=True)
     return 1 if nfail else 0
