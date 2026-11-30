@@ -329,6 +329,10 @@ def cmd_fanalyze(a):
         bj = json.load(open(os.path.join(raw, "runs", f"D{D}F", "bisect.json")))
         pst[D] = eb.pstar_of(bj["lo"], bj["hi"])
         f64f[D] = eb.f64_offsets(raw, f"f64_D{D}", pst[D])
+        recs = [json.load(open(os.path.join(raw, "runs", f"f64_D{D}", f))) for f in sorted(os.listdir(os.path.join(raw, "runs", f"f64_D{D}"))) if f.startswith("f64_bisect_k")]
+        wid = max((r["hi"] - r["lo"] for r in recs), default=float("nan"))
+        eb.check(f"KF-D{D}", f"float64 bisections from K >= 8 different brackets (X = {recs[0]['X'] if recs else None}), each stopped with hi - lo <= 1e-16",
+                 len(f64f[D]) >= 8 and len(recs) >= 8 and wid <= 1e-16 and all(r["stopped"] is None for r in recs), f"K = {len(f64f[D])} of {len(recs)} files, widest bracket {wid:.2e}")
         bc = json.load(open(os.path.join(RAW227, "runs", f"D{D}F", "bisect.json")))
         f64c[D] = eb.f64_offsets(RAW227, f"f64_D{D}", eb.pstar_of(bc["lo"], bc["hi"])) * (1.1 if eb.mut("coarse_off") else 1.0)
     print("== fine h: #227's analyze_stall (S0-S3) on this folder", flush=True)
