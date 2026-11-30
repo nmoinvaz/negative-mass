@@ -246,7 +246,7 @@ the zeros sit 7e-8 to 2e-7 from M 64's) and in §2.4 (D = 6, 10: the wide U0 cou
 
 - **Scripts** (`notes/wormhole_next/`). `ghost_dd_m48.py` (rebuild of a background at another M by CLD's `setup`, written to the raw folder, compared with a native state), `ghost_dd_m48_plan.py` (the Taylor segment plan:
   `--sens`, `--swap`), `ghost_dd_m48_lib.sh`, queues `ghost_dd_m48_dev0.sh` … `_dev6.sh` (development) and `ghost_dd_m48_run1.sh` … `_run6.sh` (runs of record), `ghost_dd_m48_table.py` (the checks, exit 1 on a FAIL;
-  output `ghost_dd_m48_output.txt`).
+  output `ghost_dd_m48_output.txt`; run it as `cd notes/wormhole_next && python3 ghost_dd_m48_table.py` with the raw clone beside the checkout, `--mutate=cr_m64|refshift|kt35` for the mutations).
 - **Raw.** [`negative-mass-raw/I485-mac`](https://github.com/nmoinvaz/negative-mass-raw/tree/main/I485-mac): README (the declared checks, bars, predictions and the computed effect of every mutation, before the runs of record), `logs/`,
   `counts/` (evaluation caches), `states/` (the rebuilt backgrounds: nothing is written in CLD's data), `results/`, the graph script and `plan_sensitivity.svg`.
 - **Environment.** As in §1: CLD pin 794247c8 read-only, crate rebuilt in this checkout (digests in each log's `-- env:` line; the build reproduces #350's ln|det| at (1.0, 0) to 1e-12), Python 3.13.15, Apple M5, two processes at nice 10.
