@@ -1,0 +1,180 @@
+== analyze (python3 settled_mass_prompt_edge0025.py analyze --raw=I397-dh610; I397-dh610/logs/analyze_record.log, none exit 0)
+settled_mass_prompt_edge0025.py analyze /home/nathan/Source/negative-mass-raw/I397-dh610: numpy 2.5.4, h 0.0025, block 1 (0.155, 0.156, 0.157, 0.158), block 2 (0.175, 0.2), triple (0.0025, 0.005, 0.01), stall end 0.156, mutation None
+[pass] PL0: the three planted edge records of #395 (at, det, nonmono at h = 0.02) exist  (missing [])
+[pass] PE1: planted edge between the two references (p*_h + 3.7e-9): one bracket of width <= 1e-10 holds the switch, e equals the planted value to 1e-10, ends ET | LT, ladder monotone  (status ok, width 7.812506197524272e-11, e 3.71093733519956e-09 vs 3.7e-09, monotone True, ref_m LT)
+[pass] PE2: planted edge between ladder points 3e-3 and 5e-3 (p*_h (1 - 3.21e-3)): one bracket of width <= 1e-10 holds the switch, e equals the planted value to 1e-10, ends ET | LT, ladder monotone  (status ok, width 5.960465454535324e-11, e -0.0032100000083445934 vs -0.00321, monotone True, ref_m ET)
+[pass] PE3: planted edge with ET again below 1 - 6.4e-3: the ladder is reported not monotone and the bracket is the topmost transition  (monotone False, status ok, bracket [0.996789999961853, 0.9967900000214577] switch 0.99679)
+[pass] DET1: planted table (e at four B and two h): the detachment rule flags B = 0.165 and 0.17 only, and B_det = lowest detached B = 0.165  (flags {0.155: False, 0.16: False, 0.165: True, 0.17: True}, B_det 0.165, lowest 0.165)
+[pass] DET2: planted table with a gap (B = 0.16 detached, 0.165 not, 0.17 detached): the lowest detached B is 0.16 and B_det is 0.17  (flags {0.155: False, 0.16: True, 0.165: False, 0.17: True}, B_det 0.17, lowest 0.16)
+[pass] GN1: planted stall law T = 10 + ln(1/|dA|): gains T(-/+ 1e-8) - T(-/+ 1e-6) = (ln 100, ln 100), (0, 0) or (ln 100, 0), and the class is stall  (gains 4.60517018648769, 4.605170180992083, class stall)
+[pass] GN2: planted prompt law T = 5.4: gains T(-/+ 1e-8) - T(-/+ 1e-6) = (ln 100, ln 100), (0, 0) or (ln 100, 0), and the class is prompt  (gains 0.0, 0.0, class prompt)
+[pass] GN3: planted mixed law (stall below, flat above): gains T(-/+ 1e-8) - T(-/+ 1e-6) = (ln 100, ln 100), (0, 0) or (ln 100, 0), and the class is mixed  (gains 4.60517018648769, 0.0, class mixed)
+[pass] SG1: planted law start = -3 + s ln(dist), s = -0.95: the second run's start gain from 1e-6 to 1e-8 is |s| ln 100  (gain 4.37491167668869, expected 4.374911676688687)
+[pass] PD1: planted table (e = -1e-9, -1e-9, -1.34e-4, -5.69e-4 at B = 0.155 .. 0.158): the leave-interval is (0.156, 0.157) and equals the stall end 0.156  (interval (0.156, 0.157))
+[pass] PD2: planted table with a gap (detached at 0.156, at p*_h at 0.157, detached at 0.158): the interval is the last run, (0.157, 0.158), and differs from the stall end 0.156  (interval (0.157, 0.158))
+[pass] PC1: planted cells: agreement at c1 (stall at p*_h, prompt detached) and the named disagreeing cells 0.156 (stall, detached) and 0.158 (mixed) at c2  (c1 [], c2 [0.156, 0.158])
+[pass] PO1: planted e(h) = -5e-3 - 2.6 h^2: E3 holds and the observed order is 2  (4.8750e-05 < 1.9500e-04, order 1.9999999999999936)
+[pass] PO2: planted e(h) = -5e-3 - 4e-3 h: E3 holds and the observed order is 1  (1.0000e-05 < 2.0000e-05, order 0.9999999999999374)
+[pass] PO3: planted e(h) = -5e-3 - 1e-6 / h (the edge moves more at each refinement): E3 fails, as it must  (2.0000e-04 vs 1.0000e-04, order -1.0000000000000124)
+[pass] PR1: planted edge records: RUNS holds at w = 1.3e-9 and fails at w = 2.1e-9 and at status no bracket  (bar 2e-09)
+[pass] PR2: planted stall-scan rows: RUNS holds at hi - lo = 5.8e-13 and fails at 2.3e-12, a stop, a wrong fate and rc != 0  ([True, False, False, False, False])
+[pass] CTRL: the stall-scan code run here at (B = 0.175, h = 0.02) reproduces #266's stored row bit for bit (p*_h, hi - lo, four T, fates)  (p*_h 0.050378386467054954 vs 0.050378386467054954; T m6 5.416437943888954 vs 5.416437943888954)
+[pass] RUNS: B 0.155 h 0.0025: edge status ok and bracket width <= 2e-09 of p*_h  (status ok, width 3.906e-11 in A, w 1.021e-09)
+[pass] PS2: B 0.155 h 0.0025: the p*_h of the edge record equals the stored stall scan's, bit for bit  (0.038251503492065256 vs 0.038251503492065256 (I286-win/stallscan_B0.155_h0.0025); record's source I286-win/stallscan_B0.155_h0.0025)
+[pass] EP0: B 0.155 h 0.0025: the reference p*_h + 1e-8 reads ET (the edge lies below it)  (ref_p ET, ref_m RC)
+[pass] E1: B 0.155 h 0.0025 side p: the first event is expand  (events {'expand': [6856, 6856]})
+[pass] E1: B 0.155 h 0.0025 side m: the first event is collapse  (events {'collapse': [4190, 5459]})
+[pass] EB1: B 0.155 h 0.0025: the ET-edge bracket is at most 5e-11 wide, ET on the upper end and RC, LTd, LT or U on the lower end  ([0.038251503492065256, 0.03825150353112776] width 3.906e-11, ends RC | ET, 9 steps)
+[pass] EM1: B 0.155 h 0.0025: the labels on the ladder are ET and then not ET, none ET below the first non-ET  (labels ET RC RC RC LTd LTd LTd LTd LTd LTd LTd LTd)
+[pass] GR1: B 0.155 h 0.0025: T at p*_h -/+ 1e-6 and 1e-8 equals the stored scan's (I286-win/stallscan_B0.155_h0.0025) to 1e-06 in T, same fates  (m6 12.584732938167578 vs 12.584732938167578 (+0.0e+00); m8 17.05895109612546 vs 17.05895109612546 (+0.0e+00); p6 18.61988931559476 vs 18.61988931559476 (+0.0e+00); p8 24.241388226027812 vs 24.241388226027812 (+0.0e+00))
+[pass] (supplementary) GC1: B 0.155 h 0.0025: the gains at p*_h are #286's stall (both in (4.4, 5.8)) or prompt (both in (0.0, 0.26))  (gain_m 4.4742, gain_p 5.6215, class stall)
+[pass] RUNS: B 0.156 h 0.0025: edge status ok and bracket width <= 2e-09 of p*_h  (status ok, width 3.906e-11 in A, w 1.007e-09)
+[pass] PS2: B 0.156 h 0.0025: the p*_h of the edge record equals the stored stall scan's, bit for bit  (0.03880012520792662 vs 0.03880012520792662 (I286-win/stallscan_B0.156_h0.0025); record's source I286-win/stallscan_B0.156_h0.0025)
+[pass] EP0: B 0.156 h 0.0025: the reference p*_h + 1e-8 reads ET (the edge lies below it)  (ref_p ET, ref_m RC)
+[pass] E1: B 0.156 h 0.0025 side p: the first event is expand  (events {'expand': [6881, 6881]})
+[pass] E1: B 0.156 h 0.0025 side m: the first event is collapse  (events {'collapse': [4191, 5479]})
+[pass] EB1: B 0.156 h 0.0025: the ET-edge bracket is at most 5e-11 wide, ET on the upper end and RC, LTd, LT or U on the lower end  ([0.03880012516886412, 0.03880012520792662] width 3.906e-11, ends RC | ET, 9 steps)
+[pass] EM1: B 0.156 h 0.0025: the labels on the ladder are ET and then not ET, none ET below the first non-ET  (labels ET RC RC RC LTd LTd LTd LTd LTd LTd LTd LTd)
+[pass] GR1: B 0.156 h 0.0025: T at p*_h -/+ 1e-6 and 1e-8 equals the stored scan's (I286-win/stallscan_B0.156_h0.0025) to 1e-06 in T, same fates  (m6 12.600642840744277 vs 12.600642840744277 (+0.0e+00); m8 17.096074202137753 vs 17.096074202137753 (+0.0e+00); p6 18.683528925901552 vs 18.683528925901552 (+0.0e+00); p8 24.32977657367613 vs 24.32977657367613 (+0.0e+00))
+[pass] (supplementary) GC1: B 0.156 h 0.0025: the gains at p*_h are #286's stall (both in (4.4, 5.8)) or prompt (both in (0.0, 0.26))  (gain_m 4.4954, gain_p 5.6462, class stall)
+[pass] RUNS: B 0.157 h 0.0025: edge status ok and bracket width <= 2e-09 of p*_h  (status ok, width 3.003e-11 in A, w 7.629e-10)
+[pass] PS2: B 0.157 h 0.0025: the p*_h of the edge record equals the stored stall scan's, bit for bit  (0.039357719054969494 vs 0.039357719054969494 (I286-win/stallscan_B0.157_h0.0025); record's source I286-win/stallscan_B0.157_h0.0025)
+[pass] EP0: B 0.157 h 0.0025: the reference p*_h + 1e-8 reads ET (the edge lies below it)  (ref_p ET, ref_m ET)
+[pass] E1: B 0.157 h 0.0025 side p: the first event is expand  (events {'expand': [4795, 4795]})
+[pass] E1: B 0.157 h 0.0025 side m: the first event is collapse  (events {'collapse': [1460, 1588]})
+[pass] EB1: B 0.157 h 0.0025: the ET-edge bracket is at most 5e-11 wide, ET on the upper end and RC, LTd, LT or U on the lower end  ([0.03935341754742397, 0.039353417577451526] width 3.003e-11, ends RC | ET, 18 steps)
+[pass] EM1: B 0.157 h 0.0025: the labels on the ladder are ET and then not ET, none ET below the first non-ET  (labels ET ET ET ET ET LTd LTd LTd LTd LTd LTd LTd)
+[pass] GR1: B 0.157 h 0.0025: T at p*_h -/+ 1e-6 and 1e-8 equals the stored scan's (I286-win/stallscan_B0.157_h0.0025) to 1e-06 in T, same fates  (m6 5.389921439594459 vs 5.389921439594459 (+0.0e+00); m8 5.389921439594459 vs 5.389921439594459 (+0.0e+00); p6 16.700094404673283 vs 16.700094404673283 (+0.0e+00); p8 16.95465284590044 vs 16.95465284590044 (+0.0e+00))
+[pass] (supplementary) GC1: B 0.157 h 0.0025: the gains at p*_h are #286's stall (both in (4.4, 5.8)) or prompt (both in (0.0, 0.26))  (gain_m 0.0000, gain_p 0.2546, class prompt)
+[pass] RUNS: B 0.158 h 0.0025: edge status ok and bracket width <= 2e-09 of p*_h  (status ok, width 3.045e-11 in A, w 7.629e-10)
+[pass] PS2: B 0.158 h 0.0025: the p*_h of the edge record equals the stored stall scan's, bit for bit  (0.03991654478973942 vs 0.03991654478973942 (I286-win/stallscan_B0.158_h0.0025); record's source I286-win/stallscan_B0.158_h0.0025)
+[pass] EP0: B 0.158 h 0.0025: the reference p*_h + 1e-8 reads ET (the edge lies below it)  (ref_p ET, ref_m ET)
+[pass] E1: B 0.158 h 0.0025 side p: the first event is expand  (events {'expand': [4748, 4748]})
+[pass] E1: B 0.158 h 0.0025 side m: the first event is collapse  (events {'collapse': [1463, 1594]})
+[pass] EB1: B 0.158 h 0.0025: the ET-edge bracket is at most 5e-11 wide, ET on the upper end and RC, LTd, LT or U on the lower end  ([0.039911389978742114, 0.039911390009196024] width 3.045e-11, ends RC | ET, 18 steps)
+[pass] EM1: B 0.158 h 0.0025: the labels on the ladder are ET and then not ET, none ET below the first non-ET  (labels ET ET ET ET ET LTd LTd LTd LTd LTd LTd LTd)
+[pass] GR1: B 0.158 h 0.0025: T at p*_h -/+ 1e-6 and 1e-8 equals the stored scan's (I286-win/stallscan_B0.158_h0.0025) to 1e-06 in T, same fates  (m6 5.393456973500391 vs 5.393456973500391 (+0.0e+00); m8 5.4058313421711555 vs 5.4058313421711555 (+0.0e+00); p6 16.572815184059706 vs 16.572815184059706 (+0.0e+00); p8 16.788482752321602 vs 16.788482752321602 (+0.0e+00))
+[pass] (supplementary) GC1: B 0.158 h 0.0025: the gains at p*_h are #286's stall (both in (4.4, 5.8)) or prompt (both in (0.0, 0.26))  (gain_m 0.0124, gain_p 0.2157, class prompt)
+[pass] DET: h = 0.0025: the 0.001 interval of B where the edge first leaves p*_h by more than 2w (every larger B tested also detached) is (0.156, 0.157); #286's stall end is (0.156, 0.157)  (e < -2w at 0.155: no, 0.156: no, 0.157: yes, 0.158: yes; offset of the interval from the stall end: +0.000 in B)
+[pass] CLS: h = 0.0025: the gain class at p*_h and the edge (at p*_h or detached) agree in every cell; disagreeing cells []  (0.155: stall/at p*_h, 0.156: stall/at p*_h, 0.157: prompt/detached, 0.158: prompt/detached)
+[pass] RUNS: B 0.175 h 0.0025: the new stall scan has rc 0, hi - lo <= 1e-12, no stop and the collapse and expansion fates  (hi - lo 5.82e-13, stopped None, p*_h 0.05039738442137604, gains 0.0000, 0.0035, 372.0 s)
+[pass] RUNS: B 0.175 h 0.0025: edge status ok and bracket width <= 2e-09 of p*_h  (status ok, width 4.806e-11 in A, w 9.537e-10)
+[pass] PS2: B 0.175 h 0.0025: the p*_h of the edge record equals the stored stall scan's, bit for bit  (0.05039738442137604 vs 0.05039738442137604 (I397-dh610/stallscan_B0.175_h0.0025); record's source I397-dh610/stallscan_B0.175_h0.0025)
+[pass] EP0: B 0.175 h 0.0025: the reference p*_h + 1e-8 reads ET (the edge lies below it)  (ref_p ET, ref_m ET)
+[pass] E1: B 0.175 h 0.0025 side p: the first event is expand  (events {'expand': [3521, 3521]})
+[pass] E1: B 0.175 h 0.0025 side m: the first event is collapse  (events {'collapse': [1431, 1583]})
+[pass] EB1: B 0.175 h 0.0025: the ET-edge bracket is at most 5e-11 wide, ET on the upper end and RC, LTd, LT or U on the lower end  ([0.050119695446494195, 0.05011969549455689] width 4.806e-11, ends RC | ET, 21 steps)
+[pass] EM1: B 0.175 h 0.0025: the labels on the ladder are ET and then not ET, none ET below the first non-ET  (labels ET ET ET ET ET ET ET ET ET ET LTd LTd)
+[pass] E3a: B 0.175: an ET edge exists below p*_h within the ladder at h = 0.0025 (e < -2w)  (e -5.509987e-03, 2w 1.91e-09)
+[pass] E3: B 0.175: |e(0.0025) - e(0.005)| < |e(0.005) - e(0.01)|  (e -5.509987e-03 (this), -5.359720e-03 (I382-mac), -5.100039e-03 (I382-mac); |.| 1.5027e-04 vs 2.5968e-04; observed order 0.789)
+[pass] RUNS: B 0.2 h 0.0025: the new stall scan has rc 0, hi - lo <= 1e-12, no stop and the collapse and expansion fates  (hi - lo 5.82e-13, stopped None, p*_h 0.06826904506451684, gains 0.0000, 0.0035, 420.9 s)
+[pass] RUNS: B 0.2 h 0.0025: edge status ok and bracket width <= 2e-09 of p*_h  (status ok, width 4.883e-11 in A, w 7.153e-10)
+[pass] PS2: B 0.2 h 0.0025: the p*_h of the edge record equals the stored stall scan's, bit for bit  (0.06826904506451684 vs 0.06826904506451684 (I397-dh610/stallscan_B0.2_h0.0025); record's source I397-dh610/stallscan_B0.2_h0.0025)
+[pass] EP0: B 0.2 h 0.0025: the reference p*_h + 1e-8 reads ET (the edge lies below it)  (ref_p ET, ref_m ET)
+[pass] E1: B 0.2 h 0.0025 side p: the first event is expand  (events {'expand': [3430, 3430]})
+[pass] E1: B 0.2 h 0.0025 side m: the first event is collapse  (events {'collapse': [1402, 1593]})
+[pass] EB1: B 0.2 h 0.0025: the ET-edge bracket is at most 5e-11 wide, ET on the upper end and RC, LTd, LT or U on the lower end  ([0.06761557164737717, 0.067615571696207] width 4.883e-11, ends RC | ET, 22 steps)
+[pass] EM1: B 0.2 h 0.0025: the labels on the ladder are ET and then not ET, none ET below the first non-ET  (labels ET ET ET ET ET ET ET ET ET ET ET LTd)
+[pass] E3a: B 0.2: an ET edge exists below p*_h within the ladder at h = 0.0025 (e < -2w)  (e -9.572031e-03, 2w 1.43e-09)
+[pass] E3: B 0.2: |e(0.0025) - e(0.005)| < |e(0.005) - e(0.01)|  (e -9.572031e-03 (this), -9.531437e-03 (I382-mac), -9.417315e-03 (I382-mac); |.| 4.0593e-05 vs 1.1412e-04; observed order 1.491)
+[pass] PIL1: the pilot point (B 0.156, A 0.03880008640780141) and the lane's record of the same A agree in label, stretches and events  (pilot RC [[3.62, 7.077500000000001], [11.645, 17.837500000000002]]; lane RC [[3.62, 7.077500000000001], [11.645, 17.837500000000002]])
+
+[reading] block 1 at h = 0.0025: B, p*_h, e = edge/p*_h - 1, w, e < -2w, gains at p*_h (m, p), class; e at h = 0.005 and 0.01 where stored (I410-win, I395-mac)
+  0.155  ps 3.8251503492e-02  e +5.106009e-10  w 1.02e-09  at p*_h    gains 4.4742, 5.6215 stall   e(0.005) -1.021e-09 (I395-mac)  e(0.01) -1.021e-09 (I395-mac)
+  0.156  ps 3.8800125208e-02  e -5.033810e-10  w 1.01e-09  at p*_h    gains 4.4954, 5.6462 stall   e(0.005) -1.007e-09 (I410-win)  e(0.01) -
+  0.157  ps 3.9357719055e-02  e -1.092922e-04  w 7.63e-10  detached   gains 0.0000, 0.2546 prompt   e(0.005) -1.344e-04 (I410-win)  e(0.01) -
+  0.158  ps 3.9916544790e-02  e -1.291393e-04  w 7.63e-10  detached   gains 0.0124, 0.2157 prompt   e(0.005) -5.685e-04 (I410-win)  e(0.01) -
+
+[reading] block 2: e at h = 0.0025, 0.005, 0.01 (this folder's edge record, else #382's), the differences and the observed order
+  0.175  e(0.0025) -5.509987e-03  e(0.005) -5.359720e-03  e(0.01) -5.100039e-03  |d fine| 1.5027e-04  |d coarse| 2.5968e-04  order 0.789  w 9.54e-10
+  0.2    e(0.0025) -9.572031e-03  e(0.005) -9.531437e-03  e(0.01) -9.417315e-03  |d fine| 4.0593e-05  |d coarse| 1.1412e-04  order 1.491  w 7.15e-10
+
+78 checks, failed []; mutation None
+
+== the new p*_h scans of #286's code at h = 0.0025 (I397-dh610/runs/stallscan_B<B>_h0.0025/stallscan.log) and the control at h = 0.02
+-- runs/stallscan_B0.175_h0.0025 (rc 0)
+B = 0.175: p* 5.0397384421e-02 (hi - lo 5.8e-13, None); T(-1e-6) 5.330 T(-1e-8) 5.330 gain +0.00; T(+1e-6) 12.447 T(+1e-8) 12.450 gain +0.00
+-- runs/stallscan_B0.2_h0.0025 (rc 0)
+B = 0.2: p* 6.8269045065e-02 (hi - lo 5.8e-13, None); T(-1e-6) 5.296 T(-1e-8) 5.296 gain +0.00; T(+1e-6) 12.125 T(+1e-8) 12.129 gain +0.00
+-- runs/stallscan_B0.175_h0.02 (rc 0)
+B = 0.175: p* 5.0378386467e-02 (hi - lo 5.8e-13, None); T(-1e-6) 5.416 T(-1e-8) 5.416 gain +0.00; T(+1e-6) 13.025 T(+1e-8) 13.025 gain +0.00
+
+== failing checks of the analysis under each mutation on the real records (I397-dh610/logs/real_<MUT>.log)
+-- shift_e: 2 failing lines; last line: 78 checks, failed ['DET', 'PD1']; mutation shift_e
+      1    DET 
+      1    PD1 
+-- det_one_h: 2 failing lines; last line: 78 checks, failed ['DET1', 'DET2']; mutation det_one_h
+      1    DET1 
+      1    DET2 
+-- det_noD: 2 failing lines; last line: 78 checks, failed ['DET1', 'DET2']; mutation det_noD
+      1    DET1 
+      1    DET2 
+-- e3_swap: 5 failing lines; last line: 78 checks, failed ['E3', 'PO1', 'PO2', 'PO3']; mutation e3_swap
+      2    E3 
+      1    PO1 
+      1    PO2 
+      1    PO3 
+-- runs_bar: 10 failing lines; last line: 78 checks, failed ['PR1', 'PR2', 'RUNS']; mutation runs_bar
+      1    PR1 
+      1    PR2 
+      1    RUNS B 0.155 h 0.0025
+      1    RUNS B 0.156 h 0.0025
+      1    RUNS B 0.157 h 0.0025
+      1    RUNS B 0.158 h 0.0025
+      2    RUNS B 0.175 h 0.0025
+      2    RUNS B 0.2 h 0.0025
+-- cls_swap: 2 failing lines; last line: 78 checks, failed ['CLS', 'PC1']; mutation cls_swap
+      1    CLS 
+      1    PC1 
+-- gr1_T: 4 failing lines; last line: 78 checks, failed ['GR1']; mutation gr1_T
+      1    GR1 B 0.155 h 0.0025
+      1    GR1 B 0.156 h 0.0025
+      1    GR1 B 0.157 h 0.0025
+      1    GR1 B 0.158 h 0.0025
+-- ctrl_T: 1 failing lines; last line: 78 checks, failed ['CTRL']; mutation ctrl_T
+      1    CTRL 
+-- ps_next: 9 failing lines; last line: 74 checks, failed ['CLS', 'GR1', 'PS2']; mutation ps_next
+      1    CLS 
+      1    GR1 B 0.155 h 0.0025
+      1    GR1 B 0.156 h 0.0025
+      1    GR1 B 0.157 h 0.0025
+      1    GR1 B 0.158 h 0.0025
+      1    PS2 B 0.155 h 0.0025
+      1    PS2 B 0.156 h 0.0025
+      1    PS2 B 0.157 h 0.0025
+      1    PS2 B 0.158 h 0.0025
+
+== costs of the steps (logs/*.time: wall, peak RSS) and the points' wall times
+edge_B0.155.1: 25:31.56 wall, 22980032 kB peak RSS, rc 0
+edge_B0.156.1:  wall,  kB peak RSS, rc 137
+edge_B0.156.2: 4:51.11 wall, 22844688 kB peak RSS, rc 0
+edge_B0.157.1: 39:43.71 wall, 22884328 kB peak RSS, rc 0
+edge_B0.158.1: 38:33.60 wall, 22931692 kB peak RSS, rc 0
+edge_B0.175.1: 44:19.55 wall, 23005288 kB peak RSS, rc 0
+edge_B0.2.1: 36:05.15 wall, 23013924 kB peak RSS, rc 0
+gain_ps_B0.155.1: 1:06.04 wall, 194788 kB peak RSS, rc 0
+gain_ps_B0.156.1: 1:21.39 wall, 194724 kB peak RSS, rc 0
+gain_ps_B0.157.1: 0:47.88 wall, 193020 kB peak RSS, rc 0
+gain_ps_B0.158.1: 0:45.18 wall, 194872 kB peak RSS, rc 0
+scan_B0.175.1: 6:12.86 wall, 196484 kB peak RSS, rc 0
+scan_B0.2.1: 7:01.40 wall, 196840 kB peak RSS, rc 0
+pilot_20261130T011817: 0:56.88 wall, 22854204 kB peak RSS, rc -
+edge points (all cells): n 169, median wall 76.8 s, min 41.1 s, max 116.3 s, max maxrss_MB 22474.5
+memory log: 437 samples every 30 s, minimum MemAvailable 0.38 GB
+
+== graph numbers (graph_edge0025.py)
+     B       h        e              w          |e| > 2w   source      gains at p*_h (m, p) class
+  0.155   0.01     -1.020685e-09  2.04e-09   no        I395-mac    -
+  0.155   0.005    -1.021098e-09  2.04e-09   no        I395-mac    -
+  0.156   0.005    -1.006662e-09  2.01e-09   no        I410-win    -
+  0.157   0.005    -1.344490e-04  1.53e-09   yes       I410-win    -
+  0.158   0.005    -5.685008e-04  1.34e-09   yes       I410-win    -
+  0.155   0.0025   +5.106009e-10  1.02e-09   no        this        4.4742, 5.6215 stall
+  0.156   0.0025   -5.033810e-10  1.01e-09   no        this        4.4954, 5.6462 stall
+  0.157   0.0025   -1.092922e-04  7.63e-10   yes       this        0.0000, 0.2546 prompt
+  0.158   0.0025   -1.291393e-04  7.63e-10   yes       this        0.0124, 0.2157 prompt
+
+  B      e(h_fine)        e(h_mid)         e(h_coarse)      |d fine|    |d coarse|  observed order
+  0.175  -5.50998735e-03  -5.35971969e-03  -5.10003932e-03  1.503e-04  2.597e-04  0.789
+  0.2    -9.57203066e-03  -9.53143747e-03  -9.41731532e-03  4.059e-05  1.141e-04  1.491
+wrote /home/nathan/Source/negative-mass-raw/I397-dh610/edge_vs_B_h.svg /home/nathan/Source/negative-mass-raw/I397-dh610/e_vs_h.svg
