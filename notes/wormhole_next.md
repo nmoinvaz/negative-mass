@@ -321,6 +321,12 @@ CLD's `matter/LITERATURE.md` §8 already lists μ(D) as a "cheap side test".
     background is the M 48 solution but under-resolved (Δ 2.6e-7 off M 64, μ₀ −3.3e-8 off §1.3, a geometric law in M with ratio about 150
     per 16 modes): use M ≥ 64. #36's D = 4 brackets are not confirmed (its ℓ = 1 B pair
     lies at −2.398, outside (−2.0, −1.2)). The independent check is #365.
+  - Independent check ([`ghost_indep.md`](wormhole_next/ghost_indep.md), issue #365): a second float64 solver sharing only CLD's
+    stored background states reproduces #350's ℓ = 2 zeros at D = 4 and D = 5 to 2e-11 (−0.6406895506 ± 0.8635817733 i and
+    −1.2503198463 ± 0.7846322750 i) and the ℓ = 0 rate at D = 4 to 6e-13; the ℓ-term mutation moves the D = 4 zero 7.6e5 times its
+    spread. No ℓ = 1 zero is found in (−1.9, 0.1) × |Im| < 0.9118 at D = 4. Three declared checks of the solver fail
+    (K2 at D = 5, 6 by 1.5× and 1.04×; K2b at D = 10 by 24×); #350's ℓ = 1 zeros (−0.37127 + 1.41470 i and −2.398 + 0.445 i) lie outside
+    the boxes searched and were not reproduced (**numerical evidence**).
 
 ## 3. Ranked list
 
@@ -329,7 +335,7 @@ CLD's `matter/LITERATURE.md` §8 already lists μ(D) as a "cheap side test".
 | 1 | Correct BW §3 and §6.2, CG §2.3, §4.3 and §5.3, and PLAN with CLD's counts and the pilot's μ (draft in §5) | the stale "untested" | an hour of editing, no CPU | §1.2, §1.3 |
 | 2 | Finish the ghost sector on CLD's code (§4) | the escape, as numerical evidence on all of 4 ≤ D ≤ 78; BW's exponent and δ_Q as functions of D; a test of μ∞ = −1 | about 10 h of CPU at 2–4 threads; no new code | `ghost_mu.py`, CLD's `modecount_test.py` and `modecount_test_axis.py`, states at D = 4–67 in CLD's `hp/data` |
 | 3 | One unstable mode in every D for the symmetric wormhole (§2.1) | Paper III's type I reading on a proof | about a day, analytic with sympy checks | Paper III's master equation, [CPS20]'s D = 4 argument |
-| 4 | Non-spherical ghost modes, ℓ ≥ 1 (§2.6) | whether a non-spherical admixture also fades | double-double done (#350); independent check #365 | `ghost_dd/` (Rust, double-double) with `ghost_dd.py`; float64 `ghost_l1.py` superseded |
+| 4 | Non-spherical ghost modes, ℓ ≥ 1 (§2.6) | whether a non-spherical admixture also fades | double-double done (#350); independent check #365: ℓ = 2 reproduced, ℓ = 1 not reached | `ghost_dd/` (Rust, double-double) with `ghost_dd.py`; float64 `ghost_l1.py` superseded |
 | 5 | μ∞ from the inner problem's linear Stokes condition (§1.5) | **done (#34)**: −1.0020 ± 0.0026 at M = 5, consistent with −1; its truncation sequence has two terms | new code `mu_inf_stokes.py` on CLD's `solver/inner_stokes` | the refined inner background |
 | 6 | Paper III: Ω₁ derived, Ω₂ computed and identified (§2.2) | the next order | a day each | `matched.py`, `order3.py` |
 | 7 | The charged pair's merge, ε₂*(D − 2)² → 1, at leading order (§2.4) | a closed form for the merge | hours | `wip/wormhole-general` (its session) |
