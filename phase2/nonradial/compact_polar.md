@@ -253,3 +253,12 @@ Reviewed on the Mac (raw `I6-mac-review`, 392f8f71), with criteria declared befo
 passing and κ_eff − κ_c > 0 at all 31 γ. At l = 2, 3 the 397-point grid (step quartered) has no sign change at 100, 199 or 397 points,
 reproduces #6's stored D to 8.6e-8 and 2.7e-9 on another machine, and finds a planted root pair 2.5 steps wide at three places
 where the 100-point grid misses two of them.
+
+*Update from #366, in progress (coordinator; `compact_polar_zero366.py`, output `compact_polar_zero366_output.txt`; **numerical evidence**,
+not yet independent):* the polar determinant D(s) of the α₀ = 1.30 star at l = 2 has a zero off the real axis with a positive real part,
+s = 9.92681e-5 + 0.0190681 i (and its conjugate), found where #366's box n1 (left edge Re s = 1e-4) passed 7e-7 from it. It is the same
+to 7 digits under #6's five convergence variants and to 2e-10 with the Zerilli start moved 2, 4 and 8 times farther out, and winding2
+counts exactly one zero in Re s ∈ [5e-5, 1.5e-4], Im s ∈ [0.018, 0.020] (planted check passes). It would be an oscillatory l = 2 polar
+instability with growth rate 9.9e-5 and frequency 0.019 (units of the scalar mass), in the small-s range where κ_eff < κ_c at this star
+(§κ_eff). The real-axis scans of #6, #369, #370 stand (no real zero); the statement "no growing polar mode" at this star does not. The
+solver is #6's (polar_solver), so an independent code is needed before this is relied on.
