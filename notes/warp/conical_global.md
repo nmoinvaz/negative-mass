@@ -31,8 +31,12 @@ Not covered (§5): the parts of (F_∞, C) space off the grid, solutions that ar
 approach to η = 0 that is not a leading power (since #185: flat, oscillating or non-monomial approaches, H_EL). Closure on a global
 solution is moot: there is none to close. Closure on η > η₀ fails for every solution with a limit (#172).
 The pairs of the scan are all realized as germs at infinity (#180: every (F_∞ ≠ 0, C) is, for η₀ ≥ η_R(F_∞, C), and the germ
-is unique; *certified*, independently reviewed, #416). The answer No is about the continuation of those germs to η = 0. For
-the pairs whose η_R exceeds 200 the scan's start at η = 200 is outside what #180 certifies (#417).
+is unique; *certified*, independently reviewed, #416). The answer No is about the continuation of those germs to η = 0. The
+scans start at the smallest rung 200·4^k at which the series satisfies N = 0 to 1e-20. For 1636 of the 1638 pairs whose η_R exceeds
+200 that start is at or beyond η_R, inside #180's certified region; the 2 others (F_∞ = ±8, C = ∓3000, η_R = 255) start at 200. At all
+3068 (pair, start) points the series start agrees with #180's certified state within the truncation estimate abs(S₁₇ − S₁₅) (largest
+ratio 0.0098, which at small F_∞ is the 44-digit computation's floor: a 70-digit integration of N = 0 puts it below 2e-5 there;
+**numerical evidence**, #417, [`conical_params_starts.md`](conical_params_starts.md)).
 
 ## 1. The equation and how it is integrated
 

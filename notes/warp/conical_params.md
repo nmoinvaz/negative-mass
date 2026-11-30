@@ -302,10 +302,12 @@ premise behind the scans: every pair they sampled is realized (for η₀ ≥ η_
 thin. The obstruction is the continuation, not the existence of the germ.
 
 Caveat on the scans' start. For 717 of the 980 pairs of the table of §6 the certificate needs η₀ > 200, up to 1319640
-(F_∞ = 0.001, C = −10⁸). The scans started at η = 200 from the formal series (order 36), not from a certified point of
-the class. For those pairs this note does not show that the scans' starting state lies on the realized solution, only
-that a solution with that (F_∞, C) exists beyond η_R and is unique there (Theorem E). Whether the series at 200 is
-within the asymptotic regime for such pairs is #183's question (its κ-curve and floor ends), not decided here.
+(F_∞ = 0.001, C = −10⁸). The scans started at the smallest rung of 200·4^k where the series satisfies N = 0 to 1e-20, not always at 200. For
+1636 of the 1638 scanned pairs with η_R > 200 that rung is at or beyond η_R, so the start lies in the certified region
+and agrees with #180's state within the series' truncation estimate (#417, [`conical_params_starts.md`](conical_params_starts.md),
+**numerical evidence**). For the remaining 2 it is 200 < η_R = 255 and agrees too. Below η_R nothing is certified: the
+certified state continued inward from η_R stops in #180's reduced variables for 452 of those pairs (η* from 205.3 to 20000; F
+itself was not examined), and the series is not a solution of N = 0 at 200 for any of the 1131 that reach it.
 
 ## 8. Proposed text for the other notes (not applied)
 
