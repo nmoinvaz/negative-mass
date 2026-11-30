@@ -8,8 +8,9 @@ p*_h from #228's bisections (B = 0.04, 0.07), #326's (B = 0.2, h = 0.0025) and B
 r_th/(W − ṙ) (REL) and r_th/W (ABS) to 1.4 % or better (bar 2 %), at B = 0.04 (h = 0.0025) and B = 0.07 (both h). RUNS fails as declared:
 4 of 12 pairs separate. B = 0.2 has none, because the kit's t ≤ 28 (#324's value at B = 0.1) is shorter than its events (t ≈ 44 to 66),
 the coordinator's error. B = 0.04 at h = 0.00125 (both δ) and B = 0.07 at h = 0.00125, δ = 1e-12, give (−1, −1), and B = 0.04 at h = 0.0025,
-δ = 1e-12, gives (+1, +1): #228's p*_h, bisected on dh610, is off by more than δ on the laptop, as #227's roundoff floor (about 1e-12 at
-D = 6, measured at the coarsest h) allows; at the finest h the floor is #329's question.**
+δ = 1e-12, gives (+1, +1): #228's p*_h, bisected on dh610, is off by more than δ on the laptop. At B = 0.04, h = 0.00125 the laptop's
+threshold lies above p*_h + 1e-11 (the plus side at δ = 1e-11, 9.7e-12 above #228's hi, collapses), ten times #227's roundoff floor of about
+1e-12, which was measured on one machine. The cross-machine offset grows from h = 0.0025 to 0.00125; its cause is open.**
 
 | B | h | pairs used | REL, worst window | ABS, worst window |
 |---|---|---|---|---|
