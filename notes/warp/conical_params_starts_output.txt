@@ -1,0 +1,37 @@
+universe: 2256 pairs, 3068 (pair, start) points; eta_R > 200 for 1638 pairs; sha256 of the series table 58a82bb71f93247d9a42809fd29967378f9f4fbf4a0c689419fde5b4f9a4a3e4  (15 s)
+[PASS] port: e-hat of the mpmath port against conical_params.huge_state (float64) at 6 states: worst relative difference 1.79e-16 (bar 1e-12)
+[PASS] phi_f64: Phi of the mpmath integrator against conical_params.phi (float64) at 3 data: G_inf 9.89e-16 (bar 1e-12), c 5.04e-12 (bar 1e-9; float64's tail)
+[PASS] state_def: N(F, F', F''; eta) of the state built from (G, zeta, eta) at 4 data: worst |N| / sum |terms| 1.17e-45 (bar 1e-30)
+[PASS] series_odd: series at (F, C) and (-F, -C): sum / value, 3 pairs x 2 L: worst 0.0 (bar 1e-38)
+[PASS] series_on_N: 27346 stored |N|/sum|terms| of the scans (at the start and at each rung) against the recomputed one, mpmath: 0 differ (bar: relative 1e-3 where the stored value is >= 1e-26, else <= 1e-20); worst relative difference 1.35e-6; 
+[FAIL] start_rule: smallest rung of 200 4^k with |N|/sum|terms| <= 1e-20 against the stored start (the last rung of the stored residual list where there is one), 6109 records: 4 differ [('rung', 0.001, 100000.0, 819200.0, 819200.0, 204800), ('rung', 0.001, 100000.0, 819200.0, 819200.0, 204800), ('rung', 1.0, 100000000.0, 819200.0, 819200.0, 204800)]; 812 records start above that rung (runs with --lk extra rungs)
+[PASS] grid167: #167's 187 grid points: 187 in the scans' dumps; recomputed starts {200: 115, 800: 58, 3200: 14}, #167 logged {200: 115, 800: 58, 3200: 14}
+[PASS] planted_noise: offsets 0.5 and 2 times the allowed difference in each of F, F', F'' of the certified state of (F 0.001, C -1.0), same compare(): r equals the offset to 1e-3 and the verdict follows (pass below 1, fail above): 0 of 6 wrong []
+[PASS] prec: certified (F, F', F'') of 3 sample pairs at 44 and 52 digits: worst relative difference 3.09e-36 (bar 1e-28)
+[PASS] indep: F(L) of the germ by direct float64 RK4 on N = 0 (conical_params.direct_run, h = 1e-3) against the reduced system, 4 sample pairs: worst relative difference 1.91e-15 (bar 1e-11)
+[PASS] stall_guard: y' = y^2, y(0) = 1, pole at t = 1, integrated to t = 2 with the controller of Phi: ContinuationStop at t = 0.999999997946 in 0.7 s (bar: stops with |t - 1| < 1e-6 within 8 s)
+[PASS] cap_timer: arm(1) around a 4 s busy loop: PairTimeout after 1.00 s (bar: PairTimeout between 0.9 and 2 s)
+[PASS] coverage: 2256 of 2256 pairs have a result, 0 raised []
+[PASS] germ_resid: 2256 germs: Phi(germ) = (F_inf, c*) with relative residuals G 9.8e-33, c 9.7e-33 (bar 1e-30)
+[PASS] planted_pairs: pairs with eta_R <= 200 (the scan's start inside the certified region by the issue's own reckoning): 755 (pair, start) points, ratio r = |cert - series| / (|S17 - S15| + 1e-30 |S|) per component F, F', F'': max r [0.0031, 0.0034, 0.0038]; points with r > 1: [0, 0, 0]; largest [(5.0, '-6256764444071811/35184372088832', 200.0, 0.0038), (-0.1, '-10', 200.0, 0.0037), (0.1, '10', 200.0, 0.0037)]; max relative |cert - series| ['1.1e-25', '1.9e-20', '1.1e-19']
+[PASS] scan_starts: pairs with eta_R > 200 and the scan's start L >= eta_R: 2311 (pair, start) points, ratio r = |cert - series| / (|S17 - S15| + 1e-30 |S|) per component F, F', F'': max r [0.0098, 0.0088, 0.0072]; points with r > 1: [0, 0, 0]; largest [(0.01, '-1000', 51200.0, 0.0098), (0.002, '30', 12800.0, 0.0094), (-0.01, '1000', 12800.0, 0.0093)]; max relative |cert - series| ['6.3e-27', '1.7e-20', '1.0e-19']
+[PASS] outside: pairs with eta_R > L, the start below the certified region (cert continued inward): 2 (pair, start) points, ratio r = |cert - series| / (|S17 - S15| + 1e-30 |S|) per component F, F', F'': max r [0.0016, 0.0016, 0.0017]; points with r > 1: [0, 0, 0]; largest [(8.0, '-3000', 200.0, 0.0017), (-8.0, '3000', 200.0, 0.0017)]; max relative |cert - series| ['7.4e-29', '1.4e-23', '9.9e-23']
+  at 200 (descriptive, no bar): 1131 pairs with eta_R > 200 and every scan start above 200, certified state continued inward to 200 (below eta_R, not certified); 505 inward continuations did not reach 200
+    the reduced continuation stops (ContinuationStop), pair class scan: 452 pairs, F > 0: 279, F < 0: 173; eta* (where the reduced continuation stops) min 205.3, median 1224.7, max 20000.0
+    other error, pair class scan: 53 pairs, F > 0: 32, F < 0: 21
+    series |N|/sum|terms| at 200 <= 1e-20: 0 of 1131; those with max r > 1: 0
+    series at 200 not within 1e-20 of N = 0: 1131; cert-vs-series relative difference in F: min 9.18e-26, median 4.35e-08, max 1.00e+00
+  the difference in F as an equivalent shift of C (|dF| L^4, absolute): max 2.80e-10, median 6.69e-18 over 3068 points
+[PASS] control port-km (the sign of km in the mpmath port): fires ['coverage', 'indep', 'phi_f64', 'planted_pairs', 'port', 'prec', 'scan_starts', 'state_def'], declared ['coverage', 'indep', 'phi_f64', 'planted_pairs', 'port', 'prec', 'scan_starts', 'state_def']  (304 s)
+[PASS] control phi-z (z_0 = zeta_0 eta_0 instead of zeta_0 eta_0^2 in Phi): fires ['coverage', 'germ_resid', 'indep', 'phi_f64', 'planted_noise', 'planted_pairs', 'prec', 'scan_starts'], declared ['coverage', 'germ_resid', 'indep', 'phi_f64', 'planted_noise', 'planted_pairs', 'prec', 'scan_starts']  (226 s)
+[PASS] control q-sign (q = +x p^2 instead of -x p^2 in the state): fires ['planted_pairs', 'scan_starts', 'state_def'], declared ['planted_pairs', 'scan_starts', 'state_def']  (133 s)
+[PASS] control start-bar (start rule bar 1e-10 instead of 1e-20): fires ['grid167', 'start_rule'], declared ['grid167', 'start_rule']  (133 s)
+[PASS] control ser-k13 (series through eta^-13 in place of 17): fires ['grid167', 'planted_pairs', 'scan_starts', 'series_on_N', 'start_rule'], declared ['grid167', 'planted_pairs', 'scan_starts', 'series_on_N', 'start_rule']  (133 s)
+[PASS] control shift-C (C + 1 in the series of the comparison): fires ['planted_pairs', 'scan_starts', 'series_odd'], declared ['planted_pairs', 'scan_starts', 'series_odd']  (135 s)
+[PASS] control mirror-sign (the certified state of F < 0 pairs not negated): fires ['planted_pairs', 'scan_starts'], declared ['planted_pairs', 'scan_starts']  (135 s)
+[PASS] control cmp-F-only (compare() looks at F only): fires ['planted_noise'], declared ['planted_noise']  (133 s)
+[PASS] control prec-low (integration to infinity stopped at sigma = 1e-12): fires ['planted_pairs', 'prec', 'scan_starts'], declared ['planted_pairs', 'prec', 'scan_starts']  (121 s)
+[PASS] control no-guard (no floor on an accepted step in integrate()): fires ['stall_guard'], declared ['stall_guard']  (141 s)
+[PASS] control no-cap (arm() does nothing: no wall cap): fires ['cap_timer'], declared ['cap_timer']  (136 s)
+controls: 11 of 11 fire on the declared targets only
+27 of 28 checks pass  (2008 s)
