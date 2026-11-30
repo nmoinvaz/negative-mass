@@ -1,0 +1,56 @@
+| S1   | rebuild D4_from64                                            | |dDelta| 0.0e+00, max|dz| 3.2e-26, |F| 2.9e-30 | 1e-14 x scale | PASS |
+| S1   | rebuild D4_from80                                            | |dDelta| 0.0e+00, max|dz| 1.5e-26, |F| 5.5e-30 | 1e-14 x scale | PASS |
+| S1   | rebuild D6_from64                                            | |dDelta| 0.0e+00, max|dz| 2.9e-24, |F| 4.2e-30 | 1e-14 x scale | PASS |
+| S1   | rebuild D6_from32                                            | |dDelta| 0.0e+00, max|dz| 1.8e-24, |F| 4.9e-31 | 1e-14 x scale | PASS |
+| S1   | rebuild D10_from64                                           | |dDelta| 0.0e+00, max|dz| 1.3e-21, |F| 4.5e-31 | 1e-14 x scale | PASS |
+| S1   | rebuild D10_from32                                           | |dDelta| 0.0e+00, max|dz| 2.6e-21, |F| 1.6e-27 | 1e-14 x scale | PASS |
+| C1R  | mu_0 on the rebuilt M 48 against section 1.3                 | -0.3651202704690, difference -3.33e-08 | 1e-9 | FAIL | predicted FAIL
+| ZR   | D = 4 zero l1_U against M 64's                               | 1.84e-07 (-0.371265837411+1.414697590305j) | 1e-9 | FAIL | predicted FAIL
+| CR   | D = 4 zero l1_U: rebuilt equals native M 48                  | 0.00e+00 | 1e-10 | PASS |
+| ZR   | D = 4 zero l1_B against M 64's                               | 7.17e-08 (-2.398026632609+0.445419972080j) | 1e-9 | FAIL | predicted FAIL
+| CR   | D = 4 zero l1_B: rebuilt equals native M 48                  | 0.00e+00 | 1e-10 | PASS |
+| ZR   | D = 4 zero l2 against M 64's                                 | 1.55e-07 (-0.640689697616+0.863581822092j) | 1e-9 | FAIL | predicted FAIL
+| CR   | D = 4 zero l2: rebuilt equals native M 48                    | 0.00e+00 | 1e-10 | PASS |
+| ZR   | D = 4 zero l2_line against M 64's                            | 1.36e-07 (-2.115937482803+1.823616785460j) | 1e-9 | FAIL | predicted FAIL
+| CR   | D = 4 zero l2_line: rebuilt equals native M 48               | 0.00e+00 | 1e-10 | PASS |
+| CR   | mu_0: rebuilt equals native M 48                             | 0.00e+00 | 1e-10 | PASS |
+| K1   | rho = |Q(48) - Q(80)| / |Q(64) - Q(80)|, Q = Delta           | 141 | [50, 500] | PASS |
+| K1   | rho = |Q(48) - Q(80)| / |Q(64) - Q(80)|, Q = mu_0            | 158 | [50, 500] | PASS |
+| K1   | rho = |Q(48) - Q(80)| / |Q(64) - Q(80)|, Q = zero l1_U       | 141 | [50, 500] | PASS |
+| K1   | rho = |Q(48) - Q(80)| / |Q(64) - Q(80)|, Q = zero l2         | 150 | [50, 500] | PASS |
+| K1   | rho = |Q(48) - Q(80)| / |Q(64) - Q(80)|, Q = zero l2_line    | 141 | [50, 500] | PASS |
+| K2   | |Delta(32) - Delta(80)|                                      | 3.85e-05 | [1e-5, 1e-4] | PASS | blind
+| K2   | |mu_0(32) - mu_0(80)|                                        | 5.45e-06 | [1.5e-6, 1.5e-5] | PASS | blind
+| W0   | build reproduces #350's ln|det| at (1.0, 0)                  | -380.420604406350 against -380.420604406350 | 1e-10 | PASS |
+| W1   | planted pair, D10 l = 1, R48a kt 36                          | N 2, planted 4 | N + 2 | PASS |
+| W2   | count D10 l = 1, rebuilt M 48 (route a, plan C), kt 36       | N 2 | 3 (#350's M 48) | FAIL | predicted PASS (wrong: section 5a)
+| W1   | planted pair, D10 l = 1, R48a kt 60                          | N 2, planted 4 | N + 2 | PASS |
+| W3b  | count D10 l = 1, rebuilt M 48 (route a, plan C), kt 60       | N 2 | 2 (M 32 and M 64) | PASS | H_plan predicts PASS
+| W1   | planted pair, D10 l = 1, M 32 kt 60                          | N 2, planted 4 | N + 2 | PASS |
+| W4   | count D10 l = 1, M 32, kt 60                                 | N 2 | 2 (its kt 36 count) | PASS |
+| W1   | planted pair, D10 l = 1, N48 kt 60                           | N 2, planted 4 | N + 2 | PASS |
+| W3a  | count D10 l = 1, native M 48 (plan A), kt 60                 | N 2 | 2 (M 32 and M 64) | PASS | H_plan predicts PASS
+| W1   | planted pair, D10 l = 1, R48b kt 36                          | N 2, planted 4 | N + 2 | PASS |
+| W5   | count D10 l = 1, rebuilt M 48 (route b, plan D), kt 36       | N 2 | no bar (reference 2, #350 native 3) | n/a | third plan sample
+| W1   | planted pair, D10 l = 2, R48a kt 60                          | N 3, planted 5 | N + 2 | PASS |
+| W3b  | count D10 l = 2, rebuilt M 48 (route a, plan C), kt 60       | N 3 | 3 (M 32 and M 64) | PASS | H_plan predicts PASS
+| W1   | planted pair, D10 l = 2, M 32 kt 60                          | N 3, planted 5 | N + 2 | PASS |
+| W4   | count D10 l = 2, M 32, kt 60                                 | N 3 | 3 (its kt 36 count) | PASS |
+| W1   | planted pair, D10 l = 2, N48 kt 60                           | N 3, planted 5 | N + 2 | PASS |
+| W3a  | count D10 l = 2, native M 48 (plan A), kt 60                 | N 3 | 3 (M 32 and M 64) | PASS | H_plan predicts PASS
+| W1   | planted pair, D6 l = 1, R48a kt 36                           | N 4, planted 6 | N + 2 | PASS |
+| W2   | count D6 l = 1, rebuilt M 48 (route a, plan C), kt 36        | N 4 | 6 (#350's M 48) | FAIL | predicted PASS (wrong: section 5a)
+| W1   | planted pair, D6 l = 1, R48a kt 60                           | N 4, planted 6 | N + 2 | PASS |
+| W3b  | count D6 l = 1, rebuilt M 48 (route a, plan C), kt 60        | N 4 | 4 (M 32 and M 64) | PASS | H_plan predicts PASS
+| W1   | planted pair, D6 l = 1, M 32 kt 60                           | N 4, planted 6 | N + 2 | PASS |
+| W4   | count D6 l = 1, M 32, kt 60                                  | N 4 | 4 (its kt 36 count) | PASS |
+| W1   | planted pair, D6 l = 1, N48 kt 60                            | N 4, planted 6 | N + 2 | PASS |
+| W3a  | count D6 l = 1, native M 48 (plan A), kt 60                  | N 4 | 4 (M 32 and M 64) | PASS | H_plan predicts PASS
+| W1   | planted pair, D6 l = 2, R48a kt 60                           | N 3, planted 5 | N + 2 | PASS |
+| W3b  | count D6 l = 2, rebuilt M 48 (route a, plan C), kt 60        | N 3 | 3 (M 32 and M 64) | PASS | H_plan predicts PASS
+| W1   | planted pair, D6 l = 2, N48 kt 60                            | N 3, planted 5 | N + 2 | PASS |
+| W3a  | count D6 l = 2, native M 48 (plan A), kt 60                  | N 3 | 3 (M 32 and M 64) | PASS | H_plan predicts PASS
+| S1d5 | rebuilt D = 5 M 32 equals #486's M 32 state                  | |dDelta| 0.0e+00, max|dz| 1.5e-25 | 1e-14 x scale | PASS |
+| W6   | planted pair, D5 l = 1, rebuilt M 32 kt 36                   | N 4, planted 6 | N + 2 | PASS |
+| W7   | count D5 l = 1, rebuilt M 32 (plan of the M 64 state), kt 36 | N 4 | 4 (#486's M 32 state: 5; M 48, M 64: 4) | PASS | not predicted
+55 rows, 47 PASS, 7 FAIL, 1 n/a

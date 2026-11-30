@@ -169,6 +169,16 @@ for D in ("D10", "D6"):
                 row("W5", f"count {D} l = {l}, rebuilt M 48 (route b, plan D), kt 36", f"N {n}", f"no bar (reference {ref}, #350 native {N48[(D, l)]})", None, "third plan sample")
             else:
                 row("W4", f"count {D} l = {l}, M 32, kt 60", f"N {n}", f"{ref} (its kt 36 count)", n == ref)
+# --- D = 5, M 32 rebuilt from the M 64 state (queue E): W6 planted, W7 the plain count at kt 36 (#486's M 32 state of another plan: 5)
+n5, p5 = count_of(os.path.join(L, "m48_D5_R32_kt36_l1.log")), count_of(os.path.join(L, "m48_D5_R32_kt36_l1_plant.log"))
+rb5 = jsonl(os.path.join(RAW, "states", "D5_M32_from64", "rebuild.jsonl"))
+if rb5:
+    r = rb5[-1]
+    row("S1d5", "rebuilt D = 5 M 32 equals #486's M 32 state", f"|dDelta| {r['dDelta']:.1e}, max|dz| {r['dz']:.1e}", "1e-14 x scale", r["equal"])
+if n5 is not None and p5 is not None:
+    row("W6", "planted pair, D5 l = 1, rebuilt M 32 kt 36", f"N {n5}, planted {p5}", "N + 2", p5 == n5 + 2)
+if n5 is not None:
+    row("W7", "count D5 l = 1, rebuilt M 32 (plan of the M 64 state), kt 36", f"N {n5}", "4 (#486's M 32 state: 5; M 48, M 64: 4)", n5 == 4, "not predicted")
 # --- L1, E1, E2 (records of the locator)
 for rec in jsonl(os.path.join(C, "pairs.jsonl")):
     if rec.get("tag", "").startswith("m48loc") or rec.get("tag", "").startswith("m48ext"):
