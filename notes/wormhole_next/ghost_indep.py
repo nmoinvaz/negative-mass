@@ -14,7 +14,8 @@ First-order form in (psi, s = x psi_x), chi = (T psi + s)/c, h = (n - 1)(a^2 - 1
 Matching: columns regular at x = 0 (psi ~ x^l) and analytic at x = 1 (Frobenius series in u = 1 - x), integrated to
 x_m with segment-wise QR; the log determinant is analytic in mu.
 
-Mutations (--mutate=NAME in ghost_indep_check.py): lscale=F, noh, signT, omega=F (background check only).
+Mutations (--mutate=NAME in ghost_indep_check.py): lscale=F, noh, signT, omega=F (background check only), gap
+(drop the last centre piece).
 """
 import json
 import numpy as np
@@ -295,6 +296,10 @@ class Background:
         out = []
         for e in range(-8, -2):
             out.append((10.0 ** e, 10.0 ** (e + 1), ('flat',) if self.flat else ('cs',)))
+        if self.nodes[0] > 1e-2 * (1 + 1e-12):   # the first node of D >= 5 states is 0.02: the series reaches it (K1)
+            out.append((1e-2, float(self.nodes[0]), ('flat',) if self.flat else ('cs',)))
+        if "gap" in self.mutate:                 # mutation: drop the last centre piece
+            out.pop()
         for i in range(len(self.nodes) - 1):
             out.append((self.nodes[i], self.nodes[i + 1], ('flat',) if self.flat else ('ch', i)))
         for lo, hi in [(0.7, 0.8), (0.8, 0.9), (0.9, 1.0)]:
@@ -456,6 +461,12 @@ class Ghost:
             if b > a * (1 + 1e-14) and b - a > 0:
                 segs.append((a, b, pc))
         segs.sort(key=lambda t: t[0])
+        if "gap" not in self.bg.mutate:
+            for (a0, b0, _), (a1, b1, _) in zip(segs, segs[1:]):
+                if abs(a1 - b0) > 1e-14 * max(a1, 1e-300):
+                    raise RuntimeError("background pieces leave a gap in [%.6g, %.6g]" % (b0, a1))
+            if segs and (segs[0][0] > lo * (1 + 1e-12) or segs[-1][1] < hi * (1 - 1e-12)):
+                raise RuntimeError("background pieces do not cover [%.6g, %.6g]" % (lo, hi))
         if xa > xb:
             segs = [(b, a, pc) for (a, b, pc) in reversed(segs)]
         return segs
@@ -506,6 +517,7 @@ class Ghost:
 # evaluation cache, argument-principle counts, Muller refinement
 # ---------------------------------------------------------------------------------------------
 EVLOG = None   # default jsonl path for every Evaluator that is not given its own
+PRELOAD = []   # jsonl files of earlier runs, loaded into every new Evaluator's cache (matching problem and parameters)
 
 
 class Evaluator:
@@ -514,9 +526,36 @@ class Evaluator:
 
     def __init__(self, G, xm=0.5, u0=0.1, K=40, x0=1e-6, log=None, tag=""):
         self.G, self.kw, self.log, self.tag = G, dict(xm=xm, u0=u0, K=K, x0=x0), log or EVLOG, tag
-        self.cache = {}
+        self.cache = {}     # raw log det (before the shift), keyed by mu with Im >= 0
         self.neval = 0
         self.maxtail = 0.0
+        self.gshift = 0.0   # ld() returns raw - gshift * mu: the entire zero-free factor exp(g mu) divided out
+        for path in PRELOAD:
+            self.preload(path)
+
+    def preload(self, path):
+        """Fill the cache from a jsonl written by an Evaluator of the same problem and parameters."""
+        n = 0
+        for line in open(path):
+            r = json.loads(line)
+            if (r["ell"], r["kf"], r["D"]) == (self.G.ell, self.G.kf, self.G.bg.D) and all(r[k] == v for k, v in self.kw.items()):
+                self.cache[complex(*r["mu"])] = complex(*r["ld"])
+                n += 1
+        return n
+
+    def set_gshift(self, re0, re1, y):
+        """g = d Re ld / d Re mu between Re = re0 and re1 at height y > 0 (any real g is valid; this one makes the
+        phase gradient small, so edges need few points)."""
+        g = ((self.raw(complex(re1, y)) - self.raw(complex(re0, y))) / (re1 - re0)).real
+        self.gshift = float(g)
+        return self.gshift
+
+    def raw(self, mu):
+        g, self.gshift = self.gshift, 0.0
+        try:
+            return self.ld(mu)
+        finally:
+            self.gshift = g
 
     def ld(self, mu):
         mu = complex(mu)
@@ -534,16 +573,18 @@ class Evaluator:
                     fh.write(json.dumps(dict(tag=self.tag, ell=self.G.ell, kf=self.G.kf, D=self.G.bg.D, mu=[key.real, key.imag],
                                              ld=[v.real, v.imag], tail=float(det["tail"]), **self.kw)) + "\n")
         v = self.cache[key]
-        return v.conjugate() if flip else v
+        v = v.conjugate() if flip else v
+        return v - self.gshift * mu
 
     def H(self, mu, ref):
         """exp(ld(mu) - ref): analytic, finite range near a chosen reference."""
         return np.exp(self.ld(mu) - ref)
 
 
-def edge_phase(ev, a, b, la=None, lb=None, dphi=0.6, dre=2.5, hmax=0.025, hmin=2e-4, depth=0):
+def edge_phase(ev, a, b, la=None, lb=None, dphi=0.6, dre=2.5, hmax=0.05, hmin=2e-4, depth=0):
     """Change of Im ld along the segment a -> b by adaptive bisection (principal-value steps).  A segment longer than
-    hmax is always split: the phase gradient is ~80 rad per unit, so two far endpoints can agree mod 2 pi by chance."""
+    hmax is always split: the phase gradient is ~80 rad per unit, so two far endpoints can agree mod 2 pi by chance (after the shift the residual
+    gradient is ~15 rad per unit)."""
     la = ev.ld(a) if la is None else la
     lb = ev.ld(b) if lb is None else lb
     d = np.angle(np.exp(1j * (lb.imag - la.imag)))
@@ -556,15 +597,23 @@ def edge_phase(ev, a, b, la=None, lb=None, dphi=0.6, dre=2.5, hmax=0.025, hmin=2
             + edge_phase(ev, m, b, lm, lb, dphi, dre, hmax, hmin, depth + 1))
 
 
-def count_rect(ev, re0, re1, im0, im1, **kw):
-    """Zeros (minus poles) of exp(ld) inside the rectangle, counterclockwise.  Returns (W, W_float)."""
+def auto_shift(ev, re0, re1, im0, im1):
+    y = 0.5 * (im0 + im1) if im0 + im1 > 0 else 0.4 * im1
+    return ev.set_gshift(re0, re1, y)
+
+
+def count_rect(ev, re0, re1, im0, im1, shift=True, **kw):
+    """Zeros (minus poles) of exp(ld) inside the rectangle, counterclockwise.  Returns (W, W_float).  With shift, the
+    factor exp(g mu) (g from the rectangle's own width) is divided out first, which leaves the count unchanged."""
+    if shift:
+        auto_shift(ev, re0, re1, im0, im1)
     c = [complex(re0, im0), complex(re1, im0), complex(re1, im1), complex(re0, im1)]
     tot = sum(edge_phase(ev, c[i], c[(i + 1) % 4], **kw) for i in range(4))
     w = tot / (2 * np.pi)
     return int(round(w)), w
 
 
-def edge_moment(ev, a, b, la=None, lb=None, dphi=0.6, dre=2.5, hmax=0.025, hmin=2e-4, depth=0):
+def edge_moment(ev, a, b, la=None, lb=None, dphi=0.6, dre=2.5, hmax=0.05, hmin=2e-4, depth=0):
     """Sum of z d(ld) along a -> b, over the same adaptive split as edge_phase (all points cached): midpoint rule with the
     continuous change d(ld) = (change of Re ld) + i (principal-value change of Im ld)."""
     la = ev.ld(a) if la is None else la
