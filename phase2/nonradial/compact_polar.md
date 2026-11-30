@@ -247,3 +247,9 @@ Reviewed on the Mac (raw `I6-mac-review`, 392f8f71), with criteria declared befo
 - **Applied.** The proposed text is in `RESULTS.md` §4 and §7, in `phase2/RESULTS.md` and in Paper II (Sec. 5 and the
   Discussion).
 - **Follow-ups.** The thin-wall bracket is #355. Recommended tasks 1 to 6 are #366 to #371.
+
+*Update from #369 and #370* (`compact_polar_370.py`, output `compact_polar_370_output.txt`; raw `I370-win`; *numerical evidence*): at
+α₀ = 1.30 the scans at l = 4, 5, 6 have no sign change of D, reaching 65, 27.9 and 13.9 times γ_PM, with C1 (spread 2e-4) and K1
+passing and κ_eff − κ_c > 0 at all 31 γ. At l = 2, 3 the 397-point grid (step quartered) has no sign change at 100, 199 or 397 points,
+reproduces #6's stored D to 8.6e-8 and 2.7e-9 on another machine, and finds a planted root pair 2.5 steps wide at three places
+where the 100-point grid misses two of them.
