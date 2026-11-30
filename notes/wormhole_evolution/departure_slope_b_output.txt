@@ -1,0 +1,28 @@
+departure_slope_b.py: raw /Users/nathan/Source/negative-mass-raw, mutation None
+    PLR rdot = 0.09, r0 = 1.2: splice c = u_A/u_B = 0.76900 (planted (1 + -0.0003)/(1 + 0.3) = 0.76900), spread 5.7e-05, splice at t = 13.82
+    PLR rdot = 0, r0 = 1.2: splice c = u_A/u_B = 0.76900 (planted (1 + -0.0003)/(1 + 0.3) = 0.76900), spread 5.6e-05, splice at t = 9.59
+[pass] PLR: planted pairs (drifting radius rdot = 0.09 and constant, roundoff shifts -3e-4 and +30%, nonlinearity 7 rho^2) through the splice and the reader: REL window slopes against the exact ones, ABS window slopes against the mean of r_th/W (the planted rate recovered)  (worst REL 2.3e-03, worst ABS 1.6e-03, bar 0.005; windows evaluated >= 5 at each eps)
+  RUNS B = 0.04 h = 0.0025 delta = 1e-11: fates [-1, 1], T40 [13.272, 16.308] -> usable
+  RUNS B = 0.04 h = 0.0025 delta = 1e-12: fates [1, 1], T40 [20.586, 17.322] -> not usable
+  RUNS B = 0.04 h = 0.00125 delta = 1e-11: fates [-1, -1], T40 [12.815, 13.782] -> not usable
+  RUNS B = 0.04 h = 0.00125 delta = 1e-12: fates [-1, -1], T40 [13.073, 13.093] -> not usable
+  RUNS B = 0.07 h = 0.0025 delta = 1e-11: fates [-1, 1], T40 [15.982, 20.374] -> usable
+  RUNS B = 0.07 h = 0.0025 delta = 1e-12: fates [-1, 1], T40 [17.149, 21.915] -> usable
+  RUNS B = 0.07 h = 0.00125 delta = 1e-11: fates [-1, 1], T40 [15.811, 20.664] -> usable
+  RUNS B = 0.07 h = 0.00125 delta = 1e-12: fates [-1, -1], T40 [16.862, 18.014] -> not usable
+  RUNS B = 0.2 h = 0.0025 delta = 1e-11: fates [0, 0], T40 [None, None] -> not usable
+  RUNS B = 0.2 h = 0.0025 delta = 1e-12: fates [0, 0], T40 [None, None] -> not usable
+  RUNS B = 0.2 h = 0.00125 delta = 1e-11: fates [0, 0], T40 [None, None] -> not usable
+  RUNS B = 0.2 h = 0.00125 delta = 1e-12: fates [0, 0], T40 [None, None] -> not usable
+[FAIL] RUNS: 4 of 12 pairs with fates (-1, +1) inside t <= 28
+[pass] SLOPE B = 0.04 h = 0.0025 (single 1e-11) REL r_th/(W - rdot): e 3-5 -0.0009; e 4-6 +0.0026; e 5-7 +0.0029; e 6-8 +0.0031; e 7-9 +0.0034; e 8-10 +0.0039 (bar 0.02)
+[pass] SLOPE B = 0.04 h = 0.0025 (single 1e-11) ABS r_th/W: e 3-5 -0.0010; e 4-6 +0.0026; e 5-7 +0.0029; e 6-8 +0.0031; e 7-9 +0.0034; e 8-10 +0.0038 (bar 0.02)
+  B = 0.04 hk = 2: no usable pair
+[pass] SLOPE B = 0.07 h = 0.0025 (spliced 1e-11 | 1e-12) REL r_th/(W - rdot): e 3-5 -0.0002; e 4-6 +0.0061; e 5-7 +0.0080; e 6-8 +0.0101; e 7-9 +0.0118; e 8-10 +0.0130; e 9-11 +0.0134 (bar 0.02)
+[pass] SLOPE B = 0.07 h = 0.0025 (spliced 1e-11 | 1e-12) ABS r_th/W: e 3-5 -0.0005; e 4-6 +0.0057; e 5-7 +0.0077; e 6-8 +0.0097; e 7-9 +0.0114; e 8-10 +0.0126; e 9-11 +0.0131 (bar 0.02)
+[pass] SLOPE B = 0.07 h = 0.00125 (single 1e-11) REL r_th/(W - rdot): e 3-5 +0.0007; e 4-6 +0.0062; e 5-7 +0.0081; e 6-8 +0.0101; e 7-9 +0.0118; e 8-10 +0.0123 (bar 0.02)
+[pass] SLOPE B = 0.07 h = 0.00125 (single 1e-11) ABS r_th/W: e 3-5 +0.0004; e 4-6 +0.0058; e 5-7 +0.0077; e 6-8 +0.0097; e 7-9 +0.0114; e 8-10 +0.0121 (bar 0.02)
+  B = 0.2 hk = 1: no usable pair
+  B = 0.2 hk = 2: no usable pair
+
+6 (B, h, model) cases with windows; failed ['RUNS']; mutation None

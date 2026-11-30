@@ -155,6 +155,9 @@ within $-1.1\%$ to $+2.2\%$ ($-0.8\%$ to $0.0\%$ in $D=5$, $-0.1\%$ in $D=4$)." 
 - p*ₕ is #40's, to the bisection's bracket (5.68e-15 at D = 6, h = 0.00125, #228); the pairs at 1e-12 are about 180 times larger.
 - The planted drifts are gauge maps (#225), not physical boosts; PLR is a synthetic series, not an evolution.
 
+*Update from #451* ([`departure_slope_b.md`](departure_slope_b.md)): where pairs separate, the departure slope matches r_th/(W − ṙ) and r_th/W to
+1.4 % at B = 0.04 (h = 0.0025) and B = 0.07 (both h); B = 0.2 and the finest-h pairs at B = 0.04 did not separate (kit cap, cross-machine p*_h).
+
 ## Recommended tasks
 
 1. **The mode's rate on a drifting throat (the 2 % at D = 6).** What: λ(τ) of the unstable mode on a quasi-static throat whose radius grows at ṙ, as a function of r_th and ṙ, from a linearized evolution about a
