@@ -91,6 +91,10 @@ at a time (76.8 s median per point beside the neighbor's load; 56.9 s alone in t
   series is not a single power law at B = 0.175.
 - The edge at the 1e-14 level is machine dependent (#481), far below w here (7e-10 to 1e-9).
 
+*Update from #498* ([`settled_mass_prompt_edge_h5.md`](settled_mass_prompt_edge_h5.md)): at h = 0.02 and 0.0125 e is −3.62e-3, −4.38e-3
+(B = 0.175) and −9.09e-3, −8.44e-3 (B = 0.2). One power law does not fit the five h, and at B = 0.2 e is not monotone in h; the three finest
+h converge monotonically, so the coarse h are outside the asymptotic range and no order is quoted.
+
 ## Proposed text (not applied)
 
 **`settled_mass_b_end.md`**, after the *Update from #410* sentence:

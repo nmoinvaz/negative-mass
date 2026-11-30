@@ -1,0 +1,13 @@
+settled_mass_prompt_edge_h5.py: raw /Users/nathan/Source/negative-mass-raw, mutation None
+[pass] PL: planted e0 -0.0058, c 0.06, p 1.5, noise 1e-8: fit p 1.5002, e0 -5.799977e-03, rms 4.4e-09
+[pass] PL: planted e0 -0.0097, c 0.2, p 2.0, noise 1e-8: fit p 2.0012, e0 -9.699992e-03, rms 9.9e-09
+
+  B = 0.175: h 0.02: e -3.620134e-03 (w 9.5e-10, ok, I498-win); h 0.0125: e -4.384172e-03 (w 9.5e-10, ok, I498-win); h 0.01: e -5.100039e-03 (w 1.2e-09, ok, I382-mac); h 0.005: e -5.359720e-03 (w 1.2e-09, ok, I382-mac); h 0.0025: e -5.509987e-03 (w 9.5e-10, ok, I397-dh610)
+[pass] MONO B = 0.175: differences along decreasing h -7.640e-04, -7.159e-04, -2.597e-04, -1.503e-04
+[FAIL] FIT B = 0.175: e = e0 + c h^p over 5 h: p 1.442, e0 -5.641170e-03, c +5.775e-01, rms 1.37e-04 (bar 1e-6); four finest: p 4.000, e0 -5.469498e-03, rms 5.80e-05
+
+  B = 0.2: h 0.02: e -9.094213e-03 (w 7.2e-10, ok, I498-win); h 0.0125: e -8.443648e-03 (w 7.2e-10, ok, I498-win); h 0.01: e -9.417315e-03 (w 1.2e-09, ok, I382-mac); h 0.005: e -9.531437e-03 (w 1.2e-09, ok, I382-mac); h 0.0025: e -9.572031e-03 (w 7.2e-10, ok, I397-dh610)
+[FAIL] MONO B = 0.2: differences along decreasing h +6.506e-04, -9.737e-04, -1.141e-04, -4.059e-05
+[FAIL] FIT B = 0.2: e = e0 + c h^p over 5 h: p 0.200, e0 -1.108458e-02, c +4.877e-03, rms 3.24e-04 (bar 1e-6); four finest: p 4.000, e0 -9.636095e-03, rms 1.34e-04
+
+failed ['FIT 0.175', 'MONO 0.2', 'FIT 0.2']; mutation None
