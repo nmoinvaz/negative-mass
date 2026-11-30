@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Checks K1, K2, K4, K5, K6, K9 of issue #365 (bars in negative-mass-raw I365-mac/README.md, section 4).
+"""Checks K1, K2, K2b, K4, K5, K6, K9 of issue #365 (bars in negative-mass-raw I365-mac/README.md, section 4).
 
     python3 ghost_indep_check.py --check K1,K2,K4,K5,K6,K9 [--D 4] [--kf 63] [--mutate=NAME[=F]] [--out FILE]
 
 Each check prints its numbers, the bar and a verdict.  Exit 0 when every requested check passes; with --mutate the
 exit is 0 when at least one requested check fails ("fires") and 1 when none does.
-Mutations: omega=F (background frequency scaled, K1), noh and signT (test-field equation, K2, K4, K9),
+Mutations: omega=F (background frequency scaled, K1), gap (last centre piece dropped, K1, K2b),
+noh and signT (test-field equation, K2, K2b, K4, K9),
 lscale=F (ell term scaled, K6), pf=F (planted factor mu + F instead of mu + 0.17, K5), pshift=F (K9 pole centre moved).
 K3 (symbolic) is ghost_indep_sym.py.
 """
@@ -51,13 +52,22 @@ def parse_mut(items):
 
 # ---------------------------------------------------------------------------------------------
 def check_k1(path, mut):
-    bg = gi.Background(path, mutate={k: v for k, v in mut.items() if k == "omega"})
+    bg = gi.Background(path, mutate={k: v for k, v in mut.items() if k in ("omega", "gap")})
     nd, M, nodes = bg.st["nd"], bg.M, bg.nodes
     S = bg.centre_series(40)
     pw = nodes[0] ** np.arange(41)
     e = [np.abs(pw @ S[f] - nd[0][j]).max() for j, f in enumerate("pmac")]
     report("K1", "centre series vs node 0 (p, m, a, c: max)", float(max(e)), "1e-13", max(e) <= 1e-13,
            "p %.1e m %.1e a %.1e c %.1e" % tuple(e))
+    ac, cc = bg.ac(nodes[0], ('cs',))
+    e = max(np.abs(ac - nd[0][2]).max(), np.abs(cc - nd[0][3]).max())
+    report("K1", "centre piece as the integrators use it (Kc terms) at node 0, a and c", float(e), "1e-13", e <= 1e-13)
+    pcs = bg.pieces()
+    gaps = [abs(pcs[i + 1][0] - pcs[i][1]) for i in range(len(pcs) - 1)]
+    ends = max(pcs[0][0] - 1e-8, 1.0 - pcs[-1][1], 0.0)
+    gmax = max(gaps + [ends])
+    report("K1", "pieces cover [1e-8, 1] without a gap (largest gap)", float(gmax), "1e-14", gmax <= 1e-14,
+           "%d pieces, first node %.3g" % (len(pcs), nodes[0]))
     H = bg.horizon_series(bg.Kh)
     pw = (1.0 - nodes[-1]) ** np.arange(bg.Kh + 1)
     e = [np.abs(pw @ H[f] - nd[-1][j]).max() for j, f in enumerate("pmac")]
@@ -108,6 +118,38 @@ def check_k2(path, mut, kf):
             worst, wi = res, i
     report("K2", "boost solves the (psi, s) system at l = 0, mu = 0, all nodes", float(worst), "1e-11", worst <= 1e-11,
            "worst node %d (x = %.2f)" % (wi, nodes[wi]))
+
+
+def check_k2b(path, mut, kf, xm=0.5, u0=0.1, K=40, x0=1e-6):
+    """The exact boost (the background scalar at mu = 0, l = 0) lies in both matching spans at x_m: relative distance of
+    its (psi, s) vector from span(Y_c) and from span(Y_h), the columns the solver integrates from x0 and from 1 - u0."""
+    bg = gi.Background(path, mutate={k: v for k, v in mut.items() if k == "gap"})
+    G = gi.Ghost(bg, 0, kf=kf, mutate={k: v for k, v in mut.items() if k in ("noh", "signT")})
+    M, om, nodes, nd = bg.M, bg.omega, bg.nodes, bg.st["nd"]
+    kk = np.fft.fftfreq(2 * M, d=1.0 / (2 * M))
+
+    def inv_dtau(f):
+        F = np.fft.fft(np.concatenate([f, -f]))
+        out = np.zeros_like(F)
+        nz = np.abs(kk) > 0.5
+        out[nz] = F[nz] / (1j * om * kk[nz])
+        return np.fft.ifft(out).real[:M]
+    i = int(np.argmin(np.abs(nodes - xm)))
+    x = nodes[i]
+    p, m, a, c = nd[i]
+    v = np.concatenate([G.Q.T @ inv_dtau(c * (p - m) / x - (p + m)), G.Q.T @ (p + m)])
+    Yc, _ = G.propagate(G.centre_start(0.0), 0.0, x0, x)
+    Yh0, _, tail = G.horizon_start(0.0, u0, K)
+    Yh0, _ = np.linalg.qr(Yh0)
+    Yh, _ = G.propagate(Yh0, 0.0, 1.0 - u0, x)
+
+    def dist(Y):
+        Qm, _ = np.linalg.qr(Y)
+        return float(np.linalg.norm(v - Qm @ (Qm.T @ v)) / np.linalg.norm(v))
+    dc, dh = dist(Yc), dist(Yh)
+    worst = max(dc, dh)
+    report("K2b", "boost lies in span(Y_c) and span(Y_h) at x = %.2f (max relative distance)" % x, worst, "1e-10", worst <= 1e-10,
+           "centre %.1e horizon %.1e (horizon tail %.0e)" % (dc, dh, tail))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -164,7 +206,7 @@ def check_k5(D, kf, mut, kw, ev):
             self.cache = ev.cache
 
         def ld(self, mu):
-            return ev.ld(mu) + np.log(complex(mu) + pf)
+            return ev.raw(mu) + np.log(complex(mu) + pf) - self.gshift * complex(mu)
     pe = Planted()
     zs, bad = gi.find_zeros(pe, mu0 - 0.08, 0.08, -bg_om / 2, bg_om / 2, poles=ev.G.poles_in(mu0 - 0.08, 0.08, -bg_om / 2, bg_om / 2),
                             verbose=False)
@@ -177,13 +219,19 @@ def check_k5(D, kf, mut, kw, ev):
     report("K5", "mu_0 recovered in the same planted run", float(dm), "1e-8", dm <= 1e-8)
 
 
+def k6_box(ell, om):
+    """Search box of K6 (amendment A2): the section 4a box shifted by (+0.175, -0.125) so that no planted zero or pole lies
+    within 0.025 of a quadtree split line (Im = w was the first split line of the original box)."""
+    return (-ell - 2.5 + 0.175, 0.1 + 0.175, om - 0.3 - 0.125, om + 0.3 - 0.125)
+
+
 def check_k6(kf, mut, kw, ells=(1, 2, 3), Df=5.0):
     om = OMEGA_D4
     bg = gi.Background(flat=True, D=Df, M=64, omega=om)
     for ell in ells:
         G = gi.Ghost(bg, ell, kf=kf, mutate={k: v for k, v in mut.items() if k == "lscale"})
         ev = gi.Evaluator(G, **kw)
-        box = (-ell - 2.5, 0.1, om - 0.3, om + 0.3)
+        box = k6_box(ell, om)
         pl = G.poles_in(*box)
         zs, bad = gi.find_zeros(ev, *box, poles=[m for k, m in pl], verbose=False, min_size=0.2)
         zr = sorted([z for z, *_ in zs], key=lambda z: -z.real)
@@ -222,10 +270,14 @@ def main():
     ap.add_argument("--u0", type=float, default=0.1)
     ap.add_argument("--K", type=int, default=40)
     ap.add_argument("--mutate", action="append")
+    ap.add_argument("--no-box", dest="no_box", action="store_true", help="K4: skip the B0 count (controls at other D)")
+    ap.add_argument("--ells", default="1,2,3", help="K6: which l to run")
     ap.add_argument("--out")
     ap.add_argument("--evlog", help="append every evaluation (jsonl) to this file")
+    ap.add_argument("--preload", action="append", default=[], help="jsonl of earlier evaluations to reuse")
     a = ap.parse_args()
     gi.EVLOG = a.evlog
+    gi.PRELOAD = a.preload
     mut = parse_mut(a.mutate)
     kw = dict(xm=a.xm, u0=a.u0, K=a.K)
     todo = a.check.split(",")
@@ -236,12 +288,14 @@ def main():
         check_k1(STATES[a.D], mut)
     if "K2" in todo:
         check_k2(STATES[a.D], mut, a.kf)
+    if "K2b" in todo:
+        check_k2b(STATES[a.D], mut, a.kf, xm=a.xm, u0=a.u0, K=a.K)
     if "K4" in todo or "K5" in todo:
-        ev = check_k4(a.D, a.kf, mut, kw, box=True)
-    if "K5" in todo:
+        ev = check_k4(a.D, a.kf, mut, kw, box=not a.no_box)
+    if "K5" in todo and ev is not None:
         check_k5(a.D, a.kf, mut, kw, ev)
     if "K6" in todo:
-        check_k6(a.kf, mut, kw)
+        check_k6(a.kf, mut, kw, ells=tuple(int(t) for t in a.ells.split(',')))
     if "K9" in todo:
         check_k9(a.kf, mut, kw)
     bad = [r for r in RESULTS if not r["ok"]]
