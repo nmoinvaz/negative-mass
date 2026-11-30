@@ -1,0 +1,54 @@
+== B 0.175, h 0.005
+  edge bracket X = 30, I470-win: [0.05012333005126801, 0.050123330051260684], width 7.327e-15
+  edge bracket X = 30, I481-dh610: [0.05012333005133401, 0.05012333005132667], width 7.334e-15
+  edge bracket X = 60, I481-dh610: [0.05012333005133401, 0.05012333005132667], width 7.334e-15
+  X = 30 midpoint, I481-dh610 minus I470-win: +6.599e-14
+  K9: the highest not-ET record lad_00 (RC) is at d = +3.192e-16 (+0.0 bracket widths of 7.334e-15)
+    ET below it: lad_06 (None) at d = +1.776e-15 (+0.2 widths)
+    ET below it: lad_14 (None) at d = +1.778e-14 (+2.4 widths)
+    ET below it: lad_15 (None) at d = +2.372e-14 (+3.2 widths)
+  G6H: 40 common A where the X = 30 stretch ends before x+ = 29, 17 equal (x+ and M_start to 1e-12); the X = 30 rows come from {'I470-win': 3, 'I382': 37}
+    decade of d    n  differ  max |x+ start 30 - 60|  max rel |M_start 30 - 60|   X = 30 source of the differing rows
+    1e-12         2     2                   0.020                 2.3e-04   {'I470-win': 2}
+    1e-11         2     2                   0.005                 2.0e-05   {'I470-win': 1, 'I382': 1}
+    1e-10         1     1                   0.000                 4.7e-06   {'I382': 1}
+    1e-9          2     2                   0.000                 2.7e-07   {'I382': 2}
+    1e-8          2     2                   0.000                 2.7e-08   {'I382': 2}
+    1e-7          1     1                   0.000                 8.9e-10   {'I382': 1}
+    1e-6         18    12                   0.000                 1.9e-10   {'I382': 12}
+    1e-5          2     0                   0.000                 2.6e-13   {}
+    1e-4          3     0                   0.000                 6.8e-13   {}
+    1e-3          7     1                   0.000                 1.0e-12   {'I382': 1}
+  step of M_max at h = 0.01: d 4.4699e-06 M_max 0.5263 (rd2_bis_dn_023, RC) to d 4.4700e-06 M_max 0.5415 (rd1_bis_dn_022, LTd)
+  step of M_max at h = 0.005: d 4.4738e-06 M_max 0.5263 (rd2_sc_59, RC) to d 4.4739e-06 M_max 0.5415 (rd1_sc_56, LTd)
+  rows read below d_floor (cut by the floor, not by `end`): 6; d, label, M_max, M_start, x+ start, bracket widths: 1.83e-14 RC 0.6208 0.6208 26.330 (2.5); 3.16e-14 RC 0.6147 0.6147 25.265 (4.3); 4.22e-14 RC 0.6140 0.6140 25.145 (5.7); 4.77e-14 RC 0.6146 0.6146 25.235 (6.5); 5.62e-14 RC 0.6119 0.6119 24.765 (7.7); 7.50e-14 RC 0.6111 0.6111 24.630 (10.2)
+  X = 60 records (points file): 118, secs median 50.3 max 103.8 sum 1.70 h, peak RSS max 21.82 GiB (22.35 GB)
+  X = 60 series reads: 58, secs median 34.3 max 87.6 sum 0.70 h, peak RSS max 21.81 GiB (22.34 GB)
+== B 0.2, h 0.005
+  edge bracket X = 30, I470-win: [0.06761884399370557, 0.06761884399369564], width 9.936e-15
+  edge bracket X = 30, I481-dh610: [0.06761884399369564, 0.0676188439936857], width 9.936e-15
+  edge bracket X = 60, I481-dh610: [0.06761884399369564, 0.0676188439936857], width 9.936e-15
+  X = 30 midpoint, I481-dh610 minus I470-win: -9.936e-15
+  K9: the highest not-ET record lad_00 (RC) is at d = +3.192e-16 (+0.0 bracket widths of 9.936e-15)
+    ET below it: lad_01 (None) at d = +4.163e-16 (+0.0 widths)
+    ET below it: lad_02 (None) at d = +5.690e-16 (+0.1 widths)
+    ET below it: lad_04 (None) at d = +9.992e-16 (+0.1 widths)
+    ET below it: lad_05 (None) at d = +1.332e-15 (+0.1 widths)
+    ET below it: lad_10 (None) at d = +5.621e-15 (+0.6 widths)
+    ET below it: lad_12 (None) at d = +1.001e-14 (+1.0 widths)
+  G6H: 39 common A where the X = 30 stretch ends before x+ = 29, 21 equal (x+ and M_start to 1e-12); the X = 30 rows come from {'I382': 39}
+    decade of d    n  differ  max |x+ start 30 - 60|  max rel |M_start 30 - 60|   X = 30 source of the differing rows
+    1e-11         1     1                   0.005                 2.1e-05   {'I382': 1}
+    1e-10         1     1                   0.000                 2.4e-06   {'I382': 1}
+    1e-9          2     2                   0.000                 4.4e-07   {'I382': 2}
+    1e-8          2     2                   0.000                 2.2e-08   {'I382': 2}
+    1e-7          3     3                   0.000                 2.5e-09   {'I382': 3}
+    1e-6          3     3                   0.000                 9.9e-10   {'I382': 3}
+    1e-5         20     6                   0.000                 6.9e-11   {'I382': 6}
+    1e-4          1     0                   0.000                 1.9e-13   {}
+    1e-3          6     0                   0.000                 6.6e-13   {}
+  step of M_max at h = 0.01: d 1.6501e-05 M_max 0.5404 (rd2_bis_dn_023, RC) to d 1.6501e-05 M_max 0.5558 (rd1_bis_dn_020, LTd)
+  step of M_max at h = 0.005: d 1.6509e-05 M_max 0.5404 (rd2_sc_59, RC) to d 1.6509e-05 M_max 0.5558 (rd1_sc_58, LTd)
+  rows read below d_floor (cut by the floor, not by `end`): 6; d, label, M_max, M_start, x+ start, bracket widths: 2.37e-14 RC 0.6933 0.6933 28.745 (2.4); 3.16e-14 RC 0.6898 0.6898 28.255 (3.2); 4.22e-14 RC 0.6995 0.6995 29.575 (4.2); 5.47e-14 RC 0.6948 0.6948 28.935 (5.5); 5.62e-14 RC 0.6890 0.6890 28.150 (5.7); 7.50e-14 RC 0.6871 0.6871 27.900 (7.5)
+  X = 60 records (points file): 120, secs median 50.4 max 97.6 sum 1.73 h, peak RSS max 21.82 GiB (22.35 GB)
+  X = 60 series reads: 60, secs median 34.8 max 78.7 sum 0.71 h, peak RSS max 21.78 GiB (22.31 GB)
