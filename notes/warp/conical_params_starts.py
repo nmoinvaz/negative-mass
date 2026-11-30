@@ -12,6 +12,7 @@ import json
 import math
 import os
 import pickle
+import signal
 import subprocess
 import sys
 import time
@@ -39,6 +40,36 @@ KMAX = 10
 RAW = os.path.expanduser(OPTS.get("raw", "~/Source/negative-mass-raw/I183-rpi5"))
 LADDER = [200 * 4 ** k for k in range(7)]
 RESULTS = []
+STEP_MIN = mp.mpf(10) ** -10   # an accepted step below this stops the integration (ContinuationStop)
+CAP = float(OPTS.get("cap", 600))       # wall seconds for one pair; a pair over it is a "timeout" row, not covered
+CAP200 = float(OPTS.get("cap200", 120))  # wall seconds for the inward continuation to 200 (no bar); over it is stored as inward_error
+
+
+class PairTimeout(Exception):
+    pass
+
+
+class ContinuationStop(RuntimeError):
+    """the reduced system's integration cannot advance: the controller shrinks the accepted step with the distance to a
+    divergence of the reduced variables (z = zeta/sigma) and never arrives. A statement about the reduced continuation
+    (below eta_R, uncertified), not about F."""
+
+    def __init__(self, t, y):
+        super().__init__(f"step below {mp.nstr(STEP_MIN, 2)} at t = {mp.nstr(t, 15)}, y = {[mp.nstr(v, 5) for v in y]}")
+        self.t = t
+
+
+def _on_alarm(sig, frm):
+    raise PairTimeout("wall cap")
+
+
+signal.signal(signal.SIGALRM, _on_alarm)
+
+
+def arm(sec):
+    """raise PairTimeout in the main thread after sec wall seconds (0 disarms); --mutate=no-cap makes it a no-op."""
+    if MUT != "no-cap":
+        signal.setitimer(signal.ITIMER_REAL, max(sec, 0))
 
 
 def check(name, ok, detail):
@@ -135,7 +166,8 @@ def integrate(f, t0, y0, t1, tol, kmax=KMAX, H0=mp.mpf("0.5"), Hmax=mp.mpf(3), l
     sgn = 1 if t1 > t else -1
     H = H0
     while sgn * (t1 - t) > 0:
-        Hs = H if H < sgn * (t1 - t) else sgn * (t1 - t)
+        clipped = not (H < sgn * (t1 - t))
+        Hs = sgn * (t1 - t) if clipped else H
         while True:
             ynew, err = gbs_step(f, t, y, sgn * Hs, kmax, log)
             if err <= tol:
@@ -147,6 +179,8 @@ def integrate(f, t0, y0, t1, tol, kmax=KMAX, H0=mp.mpf("0.5"), Hmax=mp.mpf(3), l
         log.steps += 1
         log.maxerr = max(log.maxerr, err)
         t, y = t + sgn * Hs, ynew
+        if Hs < STEP_MIN and not clipped and MUT != "no-guard":
+            raise ContinuationStop(t, y)
         fac = mp.mpf("0.8") * (tol / err) ** (mp.mpf(1) / (2 * kmax - 1)) if err > 0 else 2
         H = min(Hmax, Hs * min(mp.mpf(2), max(mp.mpf("0.5"), fac)))
     return y, log
@@ -400,20 +434,33 @@ def process_pair(t, extra200=True, log=None):
     fa, Ca = abs(f), sg * C
     log = log if log is not None else IntLog()
     t0 = time.time()
+    arm(CAP)
+    try:
+        return _process_pair(t, extra200, log, t0, f, C, eta0, sg, fa, Ca)
+    finally:
+        arm(0)
+
+
+def _process_pair(t, extra200, log, t0, f, C, eta0, sg, fa, Ca):
     g = germ(fa, Ca, eta0, log)
     Ls = list(t["Ls"])
     inward200 = extra200 and eta0 > 200 and 200 not in Ls
     want = Ls + ([200] if inward200 else [])
     st, log = sweep(g["G0"], g["zeta0"], eta0, Ls, log)
     err = None
+    eta_stop = None
     if inward200:
+        arm(min(CAP200, max(CAP - (time.time() - t0), 1)))
         try:   # the continuation below eta_R is not certified and may leave the regular region
             st2, log = sweep(g["G0"], g["zeta0"], eta0, [200], log)
             st.update(st2)
         except Exception as e:
             err = f"{type(e).__name__}: {e}"
+            if isinstance(e, ContinuationStop):
+                eta_stop = float(mp.mpf(eta0) * mp.exp(e.t))
+        arm(max(CAP - (time.time() - t0), 1))
     out = dict(fi=float(f), C=str(C), etaR=eta0, germ_iters=g["iters"], resG=float(g["resG"]), resc=float(g["resc"]), steps=log.steps, evals=log.evals,
-               rejected=log.rejected, secs=round(time.time() - t0, 2), points=[], inward_error=err)
+               rejected=log.rejected, secs=round(time.time() - t0, 2), points=[], inward_error=err, inward_eta_stop=eta_stop)
     for L in want:
         if L not in st:
             continue
@@ -528,6 +575,42 @@ def c_grid167(tab):
     check("grid167", miss == 0 and cnt == want, f"#167's 187 grid points: {187 - miss} in the scans' dumps; recomputed starts {dict(sorted(cnt.items()))}, #167 logged {want}")
 
 
+def c_stall_guard():
+    """planted pole: y' = y^2, y(0) = 1 has y = 1/(1 - t); integrating to t = 2 must stop with ContinuationStop near t = 1, not hang."""
+    mp.mp.dps = DPS
+    f = lambda t, y: [y[0] * y[0]]
+    stop = None
+    t0 = time.time()
+    arm(8)
+    try:
+        integrate(f, 0, [mp.mpf(1)], 2, GBS_TOL)
+        what = "returned without stopping"
+    except ContinuationStop as e:
+        stop, what = e.t, f"ContinuationStop at t = {mp.nstr(e.t, 12)}"
+    except PairTimeout:
+        what = "still running after 8 s (no guard)"
+    finally:
+        arm(0)
+    check("stall_guard", stop is not None and abs(stop - 1) < 1e-6,
+          f"y' = y^2, y(0) = 1, pole at t = 1, integrated to t = 2 with the controller of Phi: {what} in {time.time() - t0:.1f} s (bar: stops with |t - 1| < 1e-6 within 8 s)")
+
+
+def c_cap_timer():
+    """the wall cap: arm(1) must interrupt a 4 s busy loop after about 1 s with PairTimeout."""
+    t0 = time.time()
+    hit = False
+    arm(1)
+    try:
+        while time.time() - t0 < 4:
+            pass
+    except PairTimeout:
+        hit = True
+    finally:
+        arm(0)
+    dt = time.time() - t0
+    check("cap_timer", hit and 0.9 <= dt <= 2.0, f"arm(1) around a 4 s busy loop: {'PairTimeout' if hit else 'no interruption'} after {dt:.2f} s (bar: PairTimeout between 0.9 and 2 s)")
+
+
 def c_planted_noise(tab):
     """the comparison on a state with a known offset: S = cert + s allowed in one component; r must come out s, and the verdict follow."""
     t = [x for x in tab if klass(x["etaR"], x["Ls"][0]) == "planted" and x["f"] > 0][0]
@@ -619,9 +702,22 @@ def c_pairs(rows):
 
 def report_at200(rows):
     pts = [(r, p) for r in rows for p in r["points"] if p["cls"] == "at200"]
-    errs = sum(1 for r in rows if r.get("inward_error"))
+    bad = [r for r in rows if r.get("inward_error")]
     print(f"  at 200 (descriptive, no bar): {len(pts)} pairs with eta_R > 200 and every scan start above 200, certified state continued inward to 200 "
-          f"(below eta_R, not certified); {errs} inward continuations raised")
+          f"(below eta_R, not certified); {len(bad)} inward continuations did not reach 200")
+    for kind, sel in (("the reduced continuation stops (ContinuationStop)", lambda r: r["inward_error"].startswith("ContinuationStop")),
+                      ("wall cap of the continuation", lambda r: r["inward_error"].startswith("PairTimeout")),
+                      ("other error", lambda r: not r["inward_error"].startswith(("ContinuationStop", "PairTimeout")))):
+        sub = [r for r in bad if sel(r)]
+        if not sub:
+            continue
+        for pc in ("scan", "outside"):
+            ss = [r for r in sub if (any(p["cls"] == "outside" for p in r["points"]) == (pc == "outside"))]
+            if not ss:
+                continue
+            et = sorted(r["inward_eta_stop"] for r in ss if r.get("inward_eta_stop") is not None)
+            rng = f"; eta* (where the reduced continuation stops) min {et[0]:.1f}, median {et[len(et) // 2]:.1f}, max {et[-1]:.1f}" if et else ""
+            print(f"    {kind}, pair class {pc}: {len(ss)} pairs, F > 0: {sum(1 for r in ss if r['fi'] > 0)}, F < 0: {sum(1 for r in ss if r['fi'] < 0)}{rng}")
     ok = [p for _, p in pts if p["nser"] <= 1e-20]
     print(f"    series |N|/sum|terms| at 200 <= 1e-20: {len(ok)} of {len(pts)}; those with max r > 1: {sum(1 for p in ok if max(p['r']) > 1)}")
     big = [p for _, p in pts if p["nser"] > 1e-20]
@@ -653,6 +749,8 @@ MUTATIONS = {
     "mirror-sign": ("the certified state of F < 0 pairs not negated", ["planted_pairs", "scan_starts"]),
     "cmp-F-only": ("compare() looks at F only", ["planted_noise"]),
     "prec-low": ("integration to infinity stopped at sigma = 1e-12", ["prec", "planted_pairs", "scan_starts"]),
+    "no-guard": ("no floor on an accepted step in integrate()", ["stall_guard"]),
+    "no-cap": ("arm() does nothing: no wall cap", ["cap_timer"]),
 }
 
 
@@ -692,7 +790,7 @@ def library_checks(tab, U, sample, full):
     sub = tab if full else (sample + tab[::56])
     for names, fn, args in [("port", c_port, ()), ("phi_f64", c_phi_f64, ()), ("state_def", c_state_def, ()), ("series_odd", c_series_odd, ()),
                             ("series_on_N,start_rule", c_records, (sub, U)), ("grid167", c_grid167, (tab,)), ("planted_noise", c_planted_noise, (tab,)),
-                            ("prec", c_prec, (sample,)), ("indep", c_indep, (sample,))]:
+                            ("prec", c_prec, (sample,)), ("indep", c_indep, (sample,)), ("stall_guard", c_stall_guard, ()), ("cap_timer", c_cap_timer, ())]:
         if any(wanted(n) for n in names.split(",")):
             guard(names, fn, *args)
 
