@@ -274,7 +274,7 @@ def cmd_kappa(a):
 BOX_MIN_RE = 1e-5         # a side box (edge at Re s = 0) is run only if |Re s*| >= this: #366's n1 box, edge 7e-7 from a zero, failed on resolution
 
 
-def boxes(track, sb_all=False, prefix=""):
+def boxes(track, sb_all=False, prefix="", nd=2):
     """job lines (name|command) of winding2 --star= boxes: CB (continuity: encloses the root and the previous root, expected 1), at the two stars
     that bracket the sign change also SB_R = [0, X] and SB_L = [-X, 0] (X = max(4|Re s*|, 1e-4), Im s* +- 1e-3; expected 1 in R iff growing, in L iff decaying)."""
     jobs = []
@@ -292,12 +292,12 @@ def boxes(track, sb_all=False, prefix=""):
         x0, x1 = min(x, xp) - m, max(x, xp) + m
         y0, y1 = min(y, yp) - h, max(y, yp) + h
         px, py = x0 + 0.25 * (x1 - x0), y1 - 0.25 * (y1 - y0)
-        jobs.append((f"{tag}_a{al:.2f}_CB", f"$PY -u $NR/winding2.py 2 {x0:.6e} {x1:.6e} {y1:.6f} --y0={y0:.6f} --star={spec} --plant={px:.6e},{py:.6f} --cachedir=$R502/cache"))
+        jobs.append((f"{tag}_a{al:.{nd}f}_CB", f"$PY -u $NR/winding2.py 2 {x0:.6e} {x1:.6e} {y1:.6f} --y0={y0:.6f} --star={spec} --plant={px:.6e},{py:.6f} --cachedir=$R502/cache"))
         if (sb_all or (br and al in br)) and abs(x) >= BOX_MIN_RE:
             X = max(4 * abs(x), 1e-4)
             yl, yh = y - 1e-3, y + 1e-3
             for side, (xa, xb), (qx) in (("R", (0.0, X), 0.5 * X), ("L", (-X, 0.0), -0.5 * X)):
-                jobs.append((f"{tag}_a{al:.2f}_SB{side}", f"$PY -u $NR/winding2.py 2 {xa:.6e} {xb:.6e} {yh:.6f} --y0={yl:.6f} --star={spec} "
+                jobs.append((f"{tag}_a{al:.{nd}f}_SB{side}", f"$PY -u $NR/winding2.py 2 {xa:.6e} {xb:.6e} {yh:.6f} --y0={yl:.6f} --star={spec} "
                                                          f"--plant={qx:.6e},{y + 0.5e-3:.6f} --cachedir=$R502/cache"))
     return jobs
 
@@ -305,7 +305,7 @@ def boxes(track, sb_all=False, prefix=""):
 def cmd_boxes(a):
     lines = []
     for f in a.tracks.split(","):
-        for name, cmd in boxes(json.load(open(f)), a.sb_all, a.prefix):
+        for name, cmd in boxes(json.load(open(f)), a.sb_all, a.prefix, a.digits):
             lines.append(f"{name}|{cmd}")
     txt = "\n".join(lines) + "\n"
     if a.out:
@@ -413,7 +413,7 @@ def cmd_boxcheck(a):
     for f in a.tracks.split(","):
         tr = json.load(open(f))
         cls = {st["spec"]: st["class"] for st in tr["stars"]}
-        for name, cmd in boxes(tr, a.sb_all, a.prefix):
+        for name, cmd in boxes(tr, a.sb_all, a.prefix, a.digits):
             spec = re.search(r"--star=(\S+)", cmd).group(1)
             kind = name.rsplit("_", 1)[1]
             c = cls[spec]
@@ -469,11 +469,13 @@ def main():
     b.add_argument("--tracks", required=True)
     b.add_argument("--sb-all", dest="sb_all", action="store_true", help="side boxes at every star with |Re s| >= 1e-5 (dev), not only at bracket stars")
     b.add_argument("--prefix", default="", help="job-name prefix (dev runs use dev_ so they never collide with a run of record)")
+    b.add_argument("--digits", type=int, default=2, help="decimals of alpha_0 in the job names (4 for the stars of the fine part)")
     b.add_argument("--out", default=None)
     c = sp.add_parser("boxcheck")
     c.add_argument("--tracks", required=True)
     c.add_argument("--sb-all", dest="sb_all", action="store_true")
     c.add_argument("--prefix", default="")
+    c.add_argument("--digits", type=int, default=2)
     c.add_argument("--mutate", default=None)
     p = sp.add_parser("report")
     p.add_argument("--tracks", default=None)
