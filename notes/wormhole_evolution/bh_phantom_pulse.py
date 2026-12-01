@@ -3,6 +3,7 @@
 
     python3 bh_phantom_pulse.py run --hk=K [--h=H] --dA=0.05 --C=0.05 --eps3=-1 [--B=0.1] [--fcut=25] [--xc3=12] [--w3=1] [--X=30] --out=FILE.json [--mutate=NAME]
     python3 bh_phantom_pulse.py analyze --raw=DIR [--mutate=NAME]
+    python3 bh_phantom_pulse.py run ... --cols         (#513: also store per x+ column the trapped count, the r minimum and the excision edge)
 
 The black hole: family G of #40 at D = 4 (ghost pulse A on field 0, normal pulse B = 0.1 on field 1, both at x+ = 3 on the '+' ray), with
 A = p*_h (1 - dA) on the collapse side of #40's threshold (its bisection's lo), so the throat collapses early. A third field (eps3 = -1: a ghost, the phantom pulse; +1: a normal
@@ -63,6 +64,31 @@ def horizon(res):
     return out
 
 
+def columns(res, every):
+    """Per x+ column (every `every` columns): the number of trapped live cells (r_+ < -TOL and r_- < -TOL), the minimum of r over the
+    column's live cells and its x-, r_- just past an interior minimum (> 0 there: an untrapped throat), r_+ at the minimum, the number of
+    live cells, and the first dead x- (excision: r < rcut or e^-f > fcut)."""
+    r = res.G[0]
+    h = res.d.h
+    dead = res.dead.astype(bool)
+    rp = np.gradient(r, h, axis=0, edge_order=2)
+    rm = np.gradient(r, h, axis=1, edge_order=2)
+    out = []
+    for i in range(0, r.shape[0], every):
+        al = ~dead[i]
+        if not al.any():
+            out.append(dict(i=i, live=0))
+            continue
+        tr = int(np.sum(al & (rp[i] < -TOL) & (rm[i] < -TOL)))
+        jj = np.where(al)[0]
+        k = jj[np.argmin(r[i, jj])]
+        interior = bool(0 < k < jj[-1])
+        out.append(dict(i=i, live=int(al.sum()), trapped=tr, rmin=float(r[i, k]), xm_min=float(k * h), interior_min=interior,
+                        rm_after_min=float(rm[i, min(k + 1, r.shape[1] - 1)]) if interior else None,
+                        rp_at_min=float(rp[i, k]), first_dead_xm=float(np.argmax(dead[i]) * h) if dead[i].any() else None))
+    return out
+
+
 def cmd_run(o):
     hk = int(o["hk"])
     h = float(o["h"]) if "h" in o else th.CRIT["H"][2][hk]      # --h: a finer h than #40's, with hk's p*_h (dA keeps A well inside collapse)
@@ -99,7 +125,8 @@ def cmd_run(o):
                events={k: list(map(float, v)) if hasattr(v, "__len__") else v for k, v in res.events.items()},
                first_ah_xp=float(first_ah), last_ah_xp=float(last), M_before=Mb, M_after=Ma, dM_AH=Ma - Mb, dM_ray=dMp, lost_cols=lost,
                M_ray_end=float(M0[-1]), secs=time.time() - t0,
-               rah_xp=[float(x) for x in xp[::max(1, int(round(0.1 / h)))]], rah=[None if not math.isfinite(v) else float(v) for v in rah[::max(1, int(round(0.1 / h)))]])
+               rah_xp=[float(x) for x in xp[::max(1, int(round(0.1 / h)))]], rah=[None if not math.isfinite(v) else float(v) for v in rah[::max(1, int(round(0.1 / h)))]],
+               cols=columns(res, max(1, int(round(0.1 / h)))) if "cols" in o else None)
     json.dump(rec, open(o["out"], "w"), indent=1)
     print(f"run hk {hk} h {h:g} dA {rec['dA']:g} C {C:g} eps3 {eps3:+g}: first AH x+ {first_ah:.2f}, last {last:.2f}; M_before {Mb:.6f} "
           f"M_after {Ma:.6f} dM_AH {Ma - Mb:+.6f}; dM_ray {dMp:+.6f}; lost cols {lost}; {rec['secs']:.0f} s", flush=True)
