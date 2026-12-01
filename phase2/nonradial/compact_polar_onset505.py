@@ -6,7 +6,7 @@ compact_polar_track502.py, compact_polar.py, compact_polar_zero366.py) unchanged
     python compact_polar_onset505.py stars   [--mutate=star_shift]                                  S1: own stars against #6's rows and phantom_family.txt
     python compact_polar_onset505.py sim     --plant=P4|P5|P6 [--hmax=0.01] [--refine]              expected sequence of a planted zero (pure arithmetic)
     python compact_polar_onset505.py track   --dir=down|up --start-json=I502/runs/fine_s1.json --start-alpha=1.25 --end=1.10 [--out=F.json]
-                                             [--plant=P4|P5|P6 --ref0=2e-3] [--hmax=0.01] [--refine] [--tail=3] [--variants=v8|none] [--mutate=NAME]
+                                             [--plant=P4|P5|P6 --ref0=2e-3] [--hmax=0.01] [--refine] [--tail=3] [--variants=v8|none] [--predict] [--mutate=NAME]
     python compact_polar_onset505.py guard   [--mutate=wim_const] [--out=F.json]                    P7: a planted zero outside the per-star window
     python compact_polar_onset505.py l3      --start=RE,IM | --plant=RE,IM [--mutate=NAME] [--out=F.json]   l = 3 zero near the axis at 1.30: secant, bars, 8 variants
     python compact_polar_onset505.py boxes   --tracks=F1.json,F2.json [--out=lists/boxes.txt] [--sb-all]
@@ -15,7 +15,7 @@ compact_polar_track502.py, compact_polar.py, compact_polar_zero366.py) unchanged
 
 Env: CP_SNAP = $R505/stars505/snap (own stars, built by `compact_polar.py stars`; I6-mac and I502-rpi5 are only read), R505 = the raw folder.
 Rules and bars: raw README, "Declaration".  Mutations (each fires the checks named there): star_shift, no_window, timeout, secant_cap, sign_flip,
-bracket_shift, variant_noop, wim_const, box_swap.
+bracket_shift, variant_noop, wim_const, box_swap, predict_sign (with --predict).
 """
 import argparse
 import json
@@ -217,12 +217,24 @@ def cmd_track(a):
     save()
 
     s_prev, al_prev, h, prev_move, tail_left, cls_prev = complex(*rec["s"]), a.start_alpha, a.hmax, None, None, rec["class"]
+    if plant:                                                                       # the root before s_prev, for --predict
+        al_pp = a.start_alpha - dirn * STEP0
+        s_pp = plant(al_pp)
+    else:
+        al_pp, s_pp = nb["alpha"], complex(*nb["s"])
     while (al_prev - a.end) * dirn < -1e-9:
         al = target_of(al_prev, h, dirn, a.end)
         ref = ref0 if prev_move is None else max(prev_move, REF_FLOOR)
         t = __import__("time").time()
-        rec, P = attempt(l, al, s_prev, plant, a.mutate, limit, False)
+        s_guess = s_prev
+        if a.predict:                                                               # the secant starts at the linear extrapolation of the last two roots
+            step = (s_prev - s_pp) * (abs(al - al_prev) / abs(al_prev - al_pp))
+            s_guess = s_prev - step if a.mutate == "predict_sign" else s_prev + step
+        rec, P = attempt(l, al, s_guess, plant, a.mutate, limit, False)
         z = complex(*rec["s"])
+        rec.update(prev=[s_prev.real, s_prev.imag], move=float(abs(z - s_prev)))    # move and ratio are measured from the previous root, not from the start point
+        if a.predict:
+            rec.update(guess=[s_guess.real, s_guess.imag], start_err=float(abs(z - s_guess)))
         rec.update(h=float(abs(al_prev - al)), hnom=h, ref=ref, ratio=rec["move"] / ref, jump=rec["move"], a_from=al_prev)
         at_min = h <= HMIN + 1e-12
         if rec["status"] in ("timeout", "window"):
@@ -262,6 +274,7 @@ def cmd_track(a):
         res["stars"].append(rec)
         save()
         CP._cache.clear()
+        s_pp, al_pp = s_prev, al_prev
         s_prev, al_prev, prev_move = z, al, rec["move"]
         h = min(2 * h, a.hmax)
         if (rec["class"] == "growing") != (cls_prev == "growing") and tail_left is None:
@@ -478,6 +491,12 @@ def checks_track(tr):
     stopped_on_bracket = bool(tr.get("bracket")) and p.get("TAIL") is not None and not tr["lost_at"] and not tr["given_up_at"]
     out.append((f"F4 {z} reaches {p['A_END']} ({tr['dir']}) or stops after its tail past the bracket", tr["lost_at"] is None and tr["given_up_at"] is None and (reached_ok or stopped_on_bracket),
                 f"reached {tr['reached']}" + (f"; lost at {tr['lost_at']}: {tr['reason']}" if tr["lost_at"] else "") + (f"; stopped after the bracket {tr['bracket']}" if stopped_on_bracket and not reached_ok else "")))
+    pr = [s for s in acc if "start_err" in s and not s.get("start") and not s.get("refine")]
+    if pr:
+        worst = max(pr, key=lambda s: s["start_err"] / s["move"])
+        out.append((f"P8 {z} predictor starts nearer to the root than the previous root", all(s["start_err"] < s["move"] for s in pr),
+                    f"{len(pr)} accepted stars, worst start_err/move {worst['start_err'] / worst['move']:.3f} at {worst['alpha']:.4f}, "
+                    f"max start_err {max(s['start_err'] for s in pr):.2e}"))
     gu = tr["given_up_at"]
     last = tr["attempts"][-1] if tr["attempts"] else None
     out.append((f"F5 {z} no star given up at the limit", gu is None,
@@ -589,6 +608,7 @@ def main():
         q.add_argument("--ref0", type=float, default=F.FIRST_REF)
         q.add_argument("--hmax", type=float, default=STEP0)
         q.add_argument("--refine", action="store_true")
+        q.add_argument("--predict", action="store_true", help="start each secant at the linear extrapolation of the last two roots")
         q.add_argument("--tail", type=int, default=3, help="accepted stars after the first class change, before the bracket is refined")
 
     s = sp.add_parser("stars")
