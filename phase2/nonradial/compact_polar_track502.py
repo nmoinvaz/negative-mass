@@ -20,11 +20,12 @@ with the Zerilli start moved 2, 4 and 8 times farther out (#366).  class of a st
 undetermined; bracket: the adjacent pair of stars between which the class changes from growing to something else.
 Planted (--plant): D(s) is multiplied by (s - p(alpha)), p known (PLANTS); the zero p is tracked through the same code.
 Mutations (each makes one check fire, effects in RAW/README.md): wrong_l, star_shift, secant_cap, track_offset, no_jump_check, variant_noop,
-sign_flip, bracket_shift, kappa_l3, kappa_star.
+sign_flip, bracket_shift, box_swap, kappa_l3, kappa_star, kappa_ident.
 """
 import argparse
 import json
 import os
+import re
 import sys
 import time
 
@@ -42,8 +43,8 @@ BAR_JUMP = 0.05           # |s - s_prev| between adjacent stars: a quarter of |s
 BAR_SPREAD = 1e-8         # max |s_variant - s_base| over the 8 variants (#366 at 1.30: <= 2.5e-10)
 BAR_PLANT = 1e-9          # planted root recovered, absolute
 PLANT_OFFSET = 2e-4 * (1 + 1j)   # the planted start is this far (2.8e-4, a quarter of the basin of D's zeros) from p(alpha_0 = 1.30)
-BAR_ID = 1e-7             # kappa_eff - kappa_c = s^2/(q_int - g) (#6's ID_TOL)
-BAR_REPRO = 1e-6          # #6's stored kappa table reproduced, relative (#6's CTRL_K)
+BAR_ID = CP.ID_TOL        # kappa_eff - kappa_c = s^2/(q_int - g), absolute (#6's ID_TOL, 1e-7)
+BAR_REPRO = CP.CTRL_K     # #6's stored kappa table reproduced, relative (#6's CTRL_K, 1e-6)
 BAR_W = 1e-6              # star identity: w against follow.jsonl
 KGAMMA = CP.KGRID[:14]    # gamma from 1e-4 to 4.8e-2: covers the sign change of kappa_eff - kappa_c (4.4e-3 to 7.1e-3 at 1.30)
 REF = {                   # #366's printed base-variant roots at alpha_0 = 1.30 (compact_polar_zero366_output.txt)
@@ -58,6 +59,9 @@ PLANTS = {
     "P2": lambda a: complex(5e-4 - 1e-3 * (1.30 - a), 0.14),
     "P3": lambda a: complex(2e-4, 0.11 if a > 1.2 - 1e-9 else 0.30),
 }
+R502 = os.environ.get("R502", os.path.expanduser("~/Source/negative-mass-raw/I502-rpi5"))
+W_RE = re.compile(r"winding = ([+-][0-9.]+)")
+D_RE = re.compile(r"difference ([+-][0-9.]+)")
 FOLLOW = os.path.join(CP.SNAP, "..", "follow.jsonl")
 
 
@@ -209,7 +213,8 @@ def cmd_track(a):
         if a.out:
             json.dump(res, open(a.out, "w"), indent=1)
     res["bracket"] = bracket(res["stars"], a.mutate)
-    say(f"bracket of the Re s sign change (alpha_hi growing, alpha_lo not): {res['bracket']}")
+    res["changes"] = class_changes(res["stars"])
+    say(f"bracket of the Re s sign change (alpha_hi growing, alpha_lo not): {res['bracket']}; all class changes {res['changes']}")
     if a.out:
         json.dump(res, open(a.out, "w"), indent=1)
     return 0
@@ -218,9 +223,15 @@ def cmd_track(a):
 def bracket(stars, mutate=None):
     """the adjacent pair (alpha_hi, alpha_lo) with class growing at alpha_hi and not growing at alpha_lo; None if the class never changes"""
     for s1, s2 in zip(stars[:-1], stars[1:]):
-        if s1["class"] == "growing" and s2["class"] != "growing":
+        if s1["class"] == "growing" and s2["class"] not in ("growing", "lost"):      # a lost star has no class
             return (s1["alpha"], s2["alpha"] + (0.05 if mutate == "bracket_shift" else 0.0))
     return None
+
+
+def class_changes(stars):
+    """every adjacent pair of followed stars (both not lost) whose class differs, as (alpha_hi, class_hi, alpha_lo, class_lo)"""
+    return [(a["alpha"], a["class"], b["alpha"], b["class"]) for a, b in zip(stars[:-1], stars[1:])
+            if "lost" not in (a["class"], b["class"]) and a["class"] != b["class"]]
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -247,7 +258,7 @@ def cmd_kappa(a):
             kap = lambda q: ((sM * sM + Vc - Gxc) - Gc * q) / (q - Gc)         # noqa: E731
             ki, ke = kap(q_int), kap(q_ext)
             rows.append(dict(gamma=float(gam), q_int=float(q_int), q_ext=float(q_ext), kappa_eff=float(ki), kappa_ext=float(ke), kappa_c=float(kc(R)),
-                             diff=float(ki - kc(R)), ident=float(sM * sM / (q_int - Gc)), eff_minus_ext=float(ki - ke)))
+                             diff=float(ki - kc(R)), ident=float(sM * sM / ((q_ext if a.mutate == 'kappa_ident' else q_int) - Gc)), eff_minus_ext=float(ki - ke)))
         neg = [r["gamma"] for r in rows if r["diff"] < 0]
         say(f"alpha_0 = {al:.2f} ({spec}) l = {l}: R = {R:.3f} r_m = {P.rm:.2f}  kappa_eff - kappa_c at gamma 1e-4: {rows[0]['diff']:+.3e}; negative at {len(neg)} of {len(rows)} gamma"
             + (f" (up to {max(neg):.3e})" if neg else "") + f"; min(kappa_eff - kappa_ext) {min(r['eff_minus_ext'] for r in rows):+.3e}")
@@ -263,11 +274,11 @@ def cmd_kappa(a):
 BOX_MIN_RE = 1e-5         # a side box (edge at Re s = 0) is run only if |Re s*| >= this: #366's n1 box, edge 7e-7 from a zero, failed on resolution
 
 
-def boxes(track):
+def boxes(track, sb_all=False, prefix=""):
     """job lines (name|command) of winding2 --star= boxes: CB (continuity: encloses the root and the previous root, expected 1), at the two stars
     that bracket the sign change also SB_R = [0, X] and SB_L = [-X, 0] (X = max(4|Re s*|, 1e-4), Im s* +- 1e-3; expected 1 in R iff growing, in L iff decaying)."""
     jobs = []
-    tag = track["zero"]
+    tag = prefix + track["zero"]
     br = track.get("bracket")
     for st in track["stars"]:
         if not st["ok"]:
@@ -282,7 +293,7 @@ def boxes(track):
         y0, y1 = min(y, yp) - h, max(y, yp) + h
         px, py = x0 + 0.25 * (x1 - x0), y1 - 0.25 * (y1 - y0)
         jobs.append((f"{tag}_a{al:.2f}_CB", f"$PY -u $NR/winding2.py 2 {x0:.6e} {x1:.6e} {y1:.6f} --y0={y0:.6f} --star={spec} --plant={px:.6e},{py:.6f} --cachedir=$R502/cache"))
-        if br and al in br and abs(x) >= BOX_MIN_RE:
+        if (sb_all or (br and al in br)) and abs(x) >= BOX_MIN_RE:
             X = max(4 * abs(x), 1e-4)
             yl, yh = y - 1e-3, y + 1e-3
             for side, (xa, xb), (qx) in (("R", (0.0, X), 0.5 * X), ("L", (-X, 0.0), -0.5 * X)):
@@ -294,7 +305,7 @@ def boxes(track):
 def cmd_boxes(a):
     lines = []
     for f in a.tracks.split(","):
-        for name, cmd in boxes(json.load(open(f))):
+        for name, cmd in boxes(json.load(open(f)), a.sb_all, a.prefix):
             lines.append(f"{name}|{cmd}")
     txt = "\n".join(lines) + "\n"
     if a.out:
@@ -395,6 +406,44 @@ def cmd_report(a):
     return 1 if bad else 0
 
 
+def cmd_boxcheck(a):
+    """T5: read the winding2 logs of the jobs `boxes` made for these tracks; CB expects 1, SBR 1 iff the star's class is growing, SBL 1 iff decaying;
+    every box's planted difference is 1; rc 0.  --mutate=box_swap swaps the SBR and SBL expectations."""
+    out = []
+    for f in a.tracks.split(","):
+        tr = json.load(open(f))
+        cls = {st["spec"]: st["class"] for st in tr["stars"]}
+        for name, cmd in boxes(tr, a.sb_all, a.prefix):
+            spec = re.search(r"--star=(\S+)", cmd).group(1)
+            kind = name.rsplit("_", 1)[1]
+            c = cls[spec]
+            exp = {"CB": 1, "SBR": 1 if c == "growing" else 0, "SBL": 1 if c == "decaying" else 0}[kind]
+            if a.mutate == "box_swap" and kind in ("SBR", "SBL"):
+                exp = 1 - exp
+            logf, rcf = os.path.join(R502, "logs", name + ".log"), os.path.join(R502, "done", name + ".rc")
+            if not (os.path.exists(logf) and os.path.exists(rcf)):
+                out.append((f"T5 {name}", False, "NOT RUN"))
+                continue
+            txt = open(logf).read()
+            w, d = W_RE.findall(txt), D_RE.findall(txt)
+            rc = open(rcf).read().strip()
+            if not w or not d:
+                out.append((f"T5 {name}", False, f"no RESULT/PLANTED line, rc {rc}"))
+                continue
+            w, d = float(w[-1]), float(d[-1])
+            ok = abs(w - exp) <= 0.05 and abs(d - 1) <= 0.05 and rc == "0"
+            out.append((f"T5 {name}", ok, f"winding {w:+.4f} (expected {exp}, class {c}), planted difference {d:+.4f} (expected 1), rc {rc}"))
+        br = tr.get("bracket")
+        for st in tr["stars"]:
+            if br and st["alpha"] in br and abs(st["s"][0]) < BOX_MIN_RE:
+                say(f"note {tr['zero']} {st['alpha']:.2f}: |Re s| = {abs(st['s'][0]):.2e} < {BOX_MIN_RE:g}, no side boxes (an edge at Re s = 0 would pass inside the resolution of the count)")
+    for name, ok, msg in out:
+        say(f"{'PASS' if ok else 'FAIL'}  {name}: {msg}")
+    bad = sum(not ok for _, ok, _ in out)
+    say(f"{len(out) - bad} of {len(out)} box checks pass")
+    return 1 if bad else 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -418,12 +467,19 @@ def main():
     k.add_argument("--mutate", default=None)
     b = sp.add_parser("boxes")
     b.add_argument("--tracks", required=True)
+    b.add_argument("--sb-all", dest="sb_all", action="store_true", help="side boxes at every star with |Re s| >= 1e-5 (dev), not only at bracket stars")
+    b.add_argument("--prefix", default="", help="job-name prefix (dev runs use dev_ so they never collide with a run of record)")
     b.add_argument("--out", default=None)
+    c = sp.add_parser("boxcheck")
+    c.add_argument("--tracks", required=True)
+    c.add_argument("--sb-all", dest="sb_all", action="store_true")
+    c.add_argument("--prefix", default="")
+    c.add_argument("--mutate", default=None)
     p = sp.add_parser("report")
     p.add_argument("--tracks", default=None)
     p.add_argument("--kappa", default=None)
     a = ap.parse_args()
-    return {"root": cmd_root, "track": cmd_track, "kappa": cmd_kappa, "boxes": cmd_boxes, "report": cmd_report}[a.cmd](a)
+    return {"root": cmd_root, "track": cmd_track, "kappa": cmd_kappa, "boxes": cmd_boxes, "boxcheck": cmd_boxcheck, "report": cmd_report}[a.cmd](a)
 
 
 if __name__ == "__main__":
