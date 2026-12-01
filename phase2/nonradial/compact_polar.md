@@ -264,3 +264,11 @@ solutions differ by only e^0.004 at the start radius, so its sign rests on the s
 oscillatory l = 2 polar instabilities with growth rates 9.9e-5 and 6.9e-7 at frequencies 0.019 and 0.215 (units of the scalar mass), in the small-s range where κ_eff < κ_c at this star
 (§κ_eff). The real-axis scans of #6, #369, #370 stand (no real zero); the statement "no growing polar mode" at this star does not. The
 solver is #6's (polar_solver), so an independent code is needed before this is relied on.
+
+*Update from #502 (numerical evidence, same solver; `compact_polar_track502.md`):* s₁ is followed from α₀ = 1.30 to 1.25 in steps of 0.01 and is a
+growing oscillatory mode at every star (Re s from 9.93×10⁻⁵ to 1.09×10⁻⁴, Im s from 0.0191 to 0.0229, growing at all 8 variants, spread ≤
+2.9×10⁻¹⁰; a winding2 count with a planted zero finds exactly one zero in the box around it at each of 1.29 … 1.25). κ_eff − κ_c at γ = 10⁻⁴ is
+negative only at α₀ = 1.30 among these stars (+8.4×10⁻⁹ at 1.29, +3.0×10⁻⁷ at 1.25), so the sign of κ_eff − κ_c at small γ does not mark where
+s₁ grows. Re s does not reach 0 on this interval; where it does is not known. s₂ (Re s = 6.9×10⁻⁷ at 1.30) was not followed: its determinant has
+a zero narrower than 10⁻⁵ on a plateau of 4×10⁻³, and the secant is lost within a step of 0.0025. The coordinator's Mac reproduces s₁ at α₀ =
+1.25 from #6's own snapshot to 7×10⁻¹⁰.
