@@ -101,7 +101,8 @@ lower alpha_0. F4 of `down_s1` stays failed.
 - Part 2a of the README said each mutation fires "the checks of the table and no other"; three fire more (erratum in the README, table of
   part 2b). The first P5 design, P7 designs 1 and 2 and `diag_timeD_b` (rc 127, a `cd` in the nice command) failed and are kept.
 - `data_graphs.py` `host_specs()` returns "" on this aarch64 board; the graph script reads `/proc/device-tree/model`, the vendored copy is unchanged.
-- Every number rests on one determinant, #6's `polar_solver`. The winding2 counts share D but not the secant.
+- Every number rests on one determinant, #6's `polar_solver`. The winding2 counts share D but not the secant. #501 (an independent code)
+  is the check this needs.
 
 ## Proposed text (not applied)
 
@@ -130,9 +131,6 @@ For `compact_polar.md`, after the #502 update:
    to a planted needle first; count poles and zeros separately in the l = 3 box. Why: N = 2 rests on a winding number and one zero is not
    polished. Acceptance: the planted needle recovered to 1e-9 through the same fit; the zero polished to |D| <= 1e-8 or the failure stated; a
    count of zeros that excludes poles. Depends on: #506's method for s2.
-4. **An independent code for s1.** What: a determinant with no shared machinery with `polar_solver`, run at alpha_0 = 1.10, 1.30 and 1.51.
-   Why: every number here, and #366's s1, is one solver's. Acceptance: a planted zero recovered first; Re s and Im s at the three stars agree
-   with this table to 1e-3 relative, or the disagreement is reported with both sets. Depends on: none.
 
 ## Files
 
