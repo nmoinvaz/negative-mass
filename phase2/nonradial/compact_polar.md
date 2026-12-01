@@ -254,7 +254,7 @@ passing and κ_eff − κ_c > 0 at all 31 γ. At l = 2, 3 the 397-point grid (st
 reproduces #6's stored D to 8.6e-8 and 2.7e-9 on another machine, and finds a planted root pair 2.5 steps wide at three places
 where the 100-point grid misses two of them.
 
-*Update from #366, in progress (coordinator; `compact_polar_zero366.py`, output `compact_polar_zero366_output.txt`; **numerical evidence**,
+*Update from #366 (coordinator; `compact_polar_zero366.py`, output `compact_polar_zero366_output.txt`; **numerical evidence**,
 not yet independent):* the polar determinant D(s) of the α₀ = 1.30 star at l = 2 has a zero off the real axis with a positive real part,
 s₁ = 9.92681e-5 + 0.0190681 i (and its conjugate), found where #366's box n1 (left edge Re s = 1e-4) passed 7e-7 from it, and a
 second, s₂ = 6.8925e-7 + 0.2154688 i, found from box n3b's count of 2 (both zeros lie in Re s ∈ [0, 2e-4], none in [−1e-3, 0]). It is the same
@@ -272,3 +272,9 @@ negative only at α₀ = 1.30 among these stars (+8.4×10⁻⁹ at 1.29, +3.0×1
 s₁ grows. Re s does not reach 0 on this interval; where it does is not known. s₂ (Re s = 6.9×10⁻⁷ at 1.30) was not followed: its determinant has
 a zero narrower than 10⁻⁵ on a plateau of 4×10⁻³, and the secant is lost within a step of 0.0025. The coordinator's Mac reproduces s₁ at α₀ =
 1.25 from #6's own snapshot to 7×10⁻¹⁰.
+
+*#366's box coverage (raw `I366-win`, c5968373):* on the laptop, winding2 at α₀ = 1.30 finished only the boxes near the axis: n1b_l2
+(Re s ∈ [2e-4, 0.1], |Im s| ≤ 0.23) has no zero, n3b_l2 (Re s ∈ [−1e-3, 2e-4], Im s ∈ [0.01, 0.23]) has two (s₁ and s₂), and the box
+around s₁ has one; their planted checks pass. The large boxes (Re s up to 2, Im s up to 2.5 at ℓ = 2, 3, and Im s up to 10) and the strips
+reaching Im s = 2.5 did not finish an edge in 8 h each (R_s up to 1300 near the scalar thresholds Im s = 1 ∓ w), so this star has **no
+statement about complex modes away from the axis**; the `--guard=all` reruns and winding2's mutations were not run on this star.
