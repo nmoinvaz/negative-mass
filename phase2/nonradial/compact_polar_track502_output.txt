@@ -1,0 +1,83 @@
+# compact_polar_track502_output.txt: #502, written by the commands below from the raw folder I502-rpi5 (raw commit: see the note). Run from phase2/nonradial with R502=<raw>/I502-rpi5.
+
+$ /home/nathan/Source/negative-mass-venv314/bin/python compact_polar_track502_fine.py report --tracks=$R502/runs/fine_s1.json,$R502/runs/fine_s2.json --kappa=$R502/runs/kappa.json,$R502/runs/kappa_fine.json
+== s1 (plant None, mutate None), l = 2, params {'STEP0': 0.01, 'HMIN': 0.0025, 'RATIO': 10.0, 'FIRST_REF': 0.002, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_IM': 0.5, 'A_END': 1.25}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.3000 +9.926814342e-05   +0.019068073056  6.5e-12  1.13e-13    nan     5     start       growing  2.48e-10  ok
+  1.2900 +1.012430318e-04   +0.019753186854  3.5e-13  6.85e-04    0.3    17  accepted       growing  2.56e-10  ok
+  1.2800 +1.032071108e-04   +0.020477914672  7.5e-12  7.25e-04    1.1    31  accepted       growing  2.63e-10  ok
+  1.2700 +1.051627543e-04   +0.021246467781  3.1e-12  7.69e-04    1.1    22  accepted       growing  2.72e-10  ok
+  1.2600 +1.071128061e-04   +0.022063682656  1.9e-11  8.17e-04    1.1    14  accepted       growing  2.80e-10  ok
+  1.2500 +1.090606512e-04   +0.022935143767  6.4e-12  8.71e-04    1.1    12  accepted       growing  2.89e-10  ok
+lost at None; given up at None (None); bracket None; class changes []
+== s2 (plant None, mutate None), l = 2, params {'STEP0': 0.01, 'HMIN': 0.0025, 'RATIO': 10.0, 'FIRST_REF': 0.002, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_IM': 0.5, 'A_END': 1.25}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.3000 +6.892530001e-07   +0.215468755230  3.2e-10  5.29e-14    nan    23     start       growing  4.23e-12  ok
+  1.2900 -2.349657380e-02   +0.357082850574  1.0e-06  1.44e-01   71.8    42   nonconv             -         -  ok
+  1.2950 +1.528272693e-01   +0.797432303360  3.6e-03  6.02e-01  300.8    15    window             -         -  ok
+  1.2975 -8.458536573e-02   +0.298696271462  4.4e-03  1.19e-01   59.3    42   nonconv             -         -  ok
+lost at 1.2975; given up at None (nonconv); bracket None; class changes []
+kappa_eff - kappa_c at gamma 1e-4: 1.10 +2.892e-06  1.15 +1.453e-06  1.20 +7.605e-07  1.25 +3.013e-07  1.26 +2.233e-07  1.27 +1.490e-07  1.28 +7.727e-08  1.29 +8.392e-09  1.30 -5.830e-08
+kappa_eff - kappa_c first goes negative (alpha_0 increasing) between (1.29, 1.3)
+  s1: Re s bracket (alpha_hi, alpha_lo) None; kappa bracket (1.29, 1.3); the two intervals do not overlap
+  s2: Re s bracket (alpha_hi, alpha_lo) None; kappa bracket (1.29, 1.3); the two intervals do not overlap
+PASS  F3 s1 window rule holds on every accepted step: 5 accepted steps
+PASS  F4 s1 reaches 1.25: reached 1.25
+PASS  F5 s1 no star given up at the limit: no star passed the limit
+PASS  F6 s1 star identity at every star: dac max 0.0e+00, dw max 5.5e-10
+PASS  F7 s1 1.2900 variants: spread 2.56e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.2800 variants: spread 2.63e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.2700 variants: spread 2.72e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.2600 variants: spread 2.80e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.2500 variants: spread 2.89e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F3 s2 window rule holds on every accepted step: 0 accepted steps
+FAIL  F4 s2 reaches 1.25: reached 1.3; lost at 1.2975: nonconv
+PASS  F5 s2 no star given up at the limit: no star passed the limit
+PASS  F6 s2 star identity at every star: dac max 0.0e+00, dw max 2.3e-10
+PASS  K1 1.10 identity: max |kappa_eff - kappa_c - s^2/(q_int - g)| 1.0e-15 (bar 1e-07)
+PASS  K2 1.10 reproduces #6's stored table: max relative difference 1.0e-11 over 14 gamma (bar 1e-06), file kappa_a1.10_l2.csv
+PASS  K1 1.15 identity: max |kappa_eff - kappa_c - s^2/(q_int - g)| 1.9e-16 (bar 1e-07)
+PASS  K1 1.20 identity: max |kappa_eff - kappa_c - s^2/(q_int - g)| 8.3e-16 (bar 1e-07)
+PASS  K2 1.20 reproduces #6's stored table: max relative difference 1.4e-11 over 14 gamma (bar 1e-06), file kappa_a1.20_l2.csv
+PASS  K1 1.25 identity: max |kappa_eff - kappa_c - s^2/(q_int - g)| 3.3e-16 (bar 1e-07)
+PASS  K1 1.30 identity: max |kappa_eff - kappa_c - s^2/(q_int - g)| 1.6e-15 (bar 1e-07)
+PASS  K2 1.30 reproduces #6's stored table: max relative difference 2.4e-10 over 14 gamma (bar 1e-06), file kappa_a1.30_l2.csv
+PASS  K1 1.26 identity: max |kappa_eff - kappa_c - s^2/(q_int - g)| 1.5e-16 (bar 1e-07)
+PASS  K1 1.27 identity: max |kappa_eff - kappa_c - s^2/(q_int - g)| 1.1e-15 (bar 1e-07)
+PASS  K1 1.28 identity: max |kappa_eff - kappa_c - s^2/(q_int - g)| 3.3e-16 (bar 1e-07)
+PASS  K1 1.29 identity: max |kappa_eff - kappa_c - s^2/(q_int - g)| 7.8e-16 (bar 1e-07)
+24 of 25 checks pass
+rc=1
+
+$ /home/nathan/Source/negative-mass-venv314/bin/python compact_polar_track502.py boxcheck --tracks=$R502/runs/fine_s1.json,$R502/runs/fine_s2.json --digits=4 --prefix=fine_
+FAIL  T5 fine_s1_a1.3000_CB: NOT RUN
+PASS  T5 fine_s1_a1.2900_CB: winding +1.0000 (expected 1, class growing), planted difference +1.0000 (expected 1), rc 0
+PASS  T5 fine_s1_a1.2800_CB: winding +1.0000 (expected 1, class growing), planted difference +1.0000 (expected 1), rc 0
+PASS  T5 fine_s1_a1.2700_CB: winding +1.0000 (expected 1, class growing), planted difference +1.0000 (expected 1), rc 0
+PASS  T5 fine_s1_a1.2600_CB: winding +1.0000 (expected 1, class growing), planted difference +1.0000 (expected 1), rc 0
+PASS  T5 fine_s1_a1.2500_CB: winding +1.0000 (expected 1, class growing), planted difference +1.0000 (expected 1), rc 0
+FAIL  T5 fine_s2_a1.3000_CB: NOT RUN
+5 of 7 box checks pass
+rc=1
+(the two NOT RUN rows are the 1.30 start stars: their boxes are the record's s1_a1.30_CB and s2_a1.30_CB, next command)
+
+$ /home/nathan/Source/negative-mass-venv314/bin/python compact_polar_track502.py boxcheck --tracks=$R502/runs/track_s1.json,$R502/runs/track_s2.json
+PASS  T5 s1_a1.30_CB: winding +1.0000 (expected 1, class growing), planted difference +1.0000 (expected 1), rc 0
+PASS  T5 s2_a1.30_CB: winding +1.0000 (expected 1, class growing), planted difference +1.0000 (expected 1), rc 0
+2 of 2 box checks pass
+rc=0
+
+$ /home/nathan/Source/negative-mass-venv314/bin/python compact_polar_track502_graph.py --commit=ccf108b
+| alpha_0 | zero | Re s | Im s | move | class | spread over 8 | kappa_eff - kappa_c at gamma 1e-4 | gamma negative |
+|---|---|---|---|---|---|---|---|---|
+| 1.3000 | s1 | +9.9268e-05 | +0.019068073 | - | growing | 2.5e-10 | -5.830e-08 | 9 of 14 |
+| 1.2900 | s1 | +1.0124e-04 | +0.019753187 | 6.85e-04 | growing | 2.6e-10 | +8.392e-09 | 0 of 14 |
+| 1.2800 | s1 | +1.0321e-04 | +0.020477915 | 7.25e-04 | growing | 2.6e-10 | +7.727e-08 | 0 of 14 |
+| 1.2700 | s1 | +1.0516e-04 | +0.021246468 | 7.69e-04 | growing | 2.7e-10 | +1.490e-07 | 0 of 14 |
+| 1.2600 | s1 | +1.0711e-04 | +0.022063683 | 8.17e-04 | growing | 2.8e-10 | +2.233e-07 | 0 of 14 |
+| 1.2500 | s1 | +1.0906e-04 | +0.022935144 | 8.71e-04 | growing | 2.9e-10 | +3.013e-07 | 0 of 14 |
+| 1.3000 | s2 | +6.8925e-07 | +0.215468755 | - | growing | 4.2e-12 | -5.830e-08 | 9 of 14 |
+| 1.2975 | s2 | -8.4585e-02 | +0.298696271 | 1.19e-01 | nonconv (lost or given up) | - | - | - |
+kappa_eff - kappa_c at gamma 1e-4 first goes negative between alpha_0 1.2900 and 1.3000
+wrote /home/nathan/Source/negative-mass-i502/phase2/nonradial/compact_polar_track502.svg
+rc=0
