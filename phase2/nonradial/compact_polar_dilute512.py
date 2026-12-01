@@ -17,17 +17,20 @@ the bars, the 8 variants, the window rule, the star limit, the planted-zero mach
     python compact_polar_dilute512.py boxes    --tracks=F1.json [--out=lists/boxes.txt] [--sb-all]            CB/SB jobs against $R512
     python compact_polar_dilute512.py boxcheck --tracks=F1.json [--sb-all] [--mutate=box_swap]
     python compact_polar_dilute512.py guard | l3                                                              as #505's (P7, the l = 3 secant)
-    python compact_polar_dilute512.py needle   --start=RE,IM | --plant=RE,IM [--mutate=...]                  the l = 3 upper zero: scan-and-fit polish, secant, 8 variants
+    python compact_polar_dilute512.py needle   --start=RE,IM | --plant=RE,IM [--cone] [--mutate=...]         the l = 3 upper zero: scan-and-fit polish, secant, 8 variants
+    python compact_polar_dilute512.py dilute   [--root=DIR] [--track=F1.json] [--mutate=s1_in|n5_off]         B3, B4, B6: the dilute star's boxes (the logs of lists/real2.txt)
 
 Env: CP_SNAP = $R512/stars512/snap (own stars; I6-mac, I502-rpi5 and I505-rpi5 are only read), R512 = the raw folder.
 Mutations new here (each must fire the checks named in the raw README): short_R, star_off, omega_shift, end_shift, mid_shift, round_end.  #505's: star_shift, no_window,
 timeout, secant_cap, sign_flip, bracket_shift, variant_noop, wim_const, box_swap, predict_sign.  `needle`: plant_shift, scan_off, fit_sign, box_out, variant_noop.
+`dilute`: s1_in, n5_off.
 """
 import argparse
 import fcntl
 import json
 import math
 import os
+import re
 import shutil
 import sys
 import time
@@ -313,27 +316,49 @@ NEEDLE_H0, NEEDLE_M0, NEEDLE_M, NEEDLE_ROUNDS = 4e-7, 3, 2, 5      # grid spacin
 NEEDLE_POLE = complex(-6e-7, 8e-7)                                # planted pole q - p, |q - p| = 1e-6
 NEEDLE_OFF = complex(2e-7, 2.2e-6)                                # planted zero minus planted start, read off the diagnostic's compass samples
 BAR_SCAN = 1e-8                                                   # the secant moves the scan's estimate by at most this
+BAR_FIT, FIT_FLOOR = 0.5, 1e-11                                   # NP-fit: |zero of the model - root| <= BAR_FIT |grid point - root| in every round whose grid point is >= FIT_FLOOR from the root
 BAR_NBOX = 1e-5                                                   # planted box half-width
+NEEDLE_K, NEEDLE_NU = 7.8e-3, 1e-6                                # --cone: D = i K g / sqrt(|g|^2 + nu^2), the saturating non-analytic shape read off the diagnostic
+
+
+class ConeD:
+    """--cone: a synthetic D without the solver, D(s) = i K g/sqrt(|g|^2 + nu^2), g = s - z; far from z |D| = K and the phase is that of g (the plateau of the
+    l = 3 upper zero, D ~ i K delta/|delta|), within nu of z D is linear in g.  Not holomorphic."""
+
+    def __init__(self, z):
+        self.z = z
+
+    def D(self, s):
+        g = complex(s) - self.z
+        return 1j * NEEDLE_K * g / (abs(g) ** 2 + NEEDLE_NU ** 2) ** 0.5
 
 
 def cmd_needle(a):
     """scan-and-fit polish of a zero on a plateau, then #366's secant and the 8 variants (as `l3`).  Per round: D on a (2m+1)^2 grid of spacing h around c,
     the grid point of least |D|, a least-squares complex-linear model D = d0 + d1 (s - s_k) on the 3 x 3 block about it, c = s_k - d0/d1, h = h/4.
     --plant RE,IM multiplies D by (s - p)/(s - q), q = p + NEEDLE_POLE (a zero beside a pole, the needle), and starts at p - NEEDLE_OFF.
-    mutations: plant_shift (the factor's zero is moved 1e-6, the expectation is not), scan_off (the start is 1e-5 off), fit_sign (c = s_k + d0/d1),
+    --cone (with --plant) replaces D by ConeD(p), the saturating non-analytic shape, no solver (the same start, scan and secant).
+    mutations: plant_shift (the factor's zero is moved 1e-6, the expectation is not), scan_off (the start is 1e-5 off), fit_sign (c = s_k + d0/d1; fires NP-fit),
     box_out (the counted box is moved 1e-3), variant_noop (T.run_variants)"""
     import numpy as np
     mut = a.mutate
-    F.ensure_star(O.L3_ALPHA)
-    spec = F.spec_of(O.L3_ALPHA, mut)
-    st, _ = CP.make_star(spec, 1e-10)
-    F.WIN_IM = O.wim_of(float(st.w), mut)
-    P = CP.problem(st, 3, rtol=CP.RTOL, phi_cut=CP.PHICUT)
     p = factor = None
+    if a.cone:
+        spec = "cone"
+        F.WIN_IM = 0.5
+    else:
+        F.ensure_star(O.L3_ALPHA)
+        spec = F.spec_of(O.L3_ALPHA, mut)
+        st, _ = CP.make_star(spec, 1e-10)
+        F.WIN_IM = O.wim_of(float(st.w), mut)
+        P = CP.problem(st, 3, rtol=CP.RTOL, phi_cut=CP.PHICUT)
     if a.plant:
         p = complex(*[float(x) for x in a.plant.split(",")])
         pz, q = p + (1e-6 if mut == "plant_shift" else 0.0), p + NEEDLE_POLE
-        factor = lambda s: (s - pz) / (s - q)                                  # noqa: E731
+        if a.cone:
+            P = ConeD(pz)
+        else:
+            factor = lambda s: (s - pz) / (s - q)                              # noqa: E731
         c = p - NEEDLE_OFF
     else:
         c = complex(*[float(x) for x in a.start.split(",")])
@@ -390,7 +415,11 @@ def cmd_needle(a):
     rec = dict(alpha=O.L3_ALPHA, spec=spec, status=r["status"], s=[z.real, z.imag], absD=r["absD"], last=r["last"], nD=r["n"], sec=r["sec"], move=float(abs(z - c)),
                bars=bool(r["status"] == "converged" and r["absD"] <= T.BAR_D and r["last"] <= T.BAR_STEP))
     say(f"l = 3, alpha_0 = {O.L3_ALPHA}: scan estimate -> s = {z.real:+.12e} {z.imag:+.14e}i  |D| {rec['absD']:.1e}  last {rec['last']:.1e}  evals {rec['nD']}  status {rec['status']}  ({rec['sec']:.0f} s)")
+    fr = [(q["round"], abs(complex(*q["zhat"]) - z) / abs(complex(*q["best"]) - z)) for q in rounds if not q.get("edge") and abs(complex(*q["best"]) - z) >= FIT_FLOOR]
+    fmax = max([x for _, x in fr], default=float("inf"))
     out = [("NP-scan the secant moves the scan's estimate by at most the scan bar", (not edge) and rec["move"] <= BAR_SCAN, f"|s - estimate| = {rec['move']:.2e} (bar {BAR_SCAN:g})"),
+           ("NP-fit every round's linear model lands nearer the root than its grid point", bool(fr) and fmax <= BAR_FIT,
+            f"ratios |zhat - s|/|s_k - s| by round {[(n, round(x, 3)) for n, x in fr]} (rounds with |s_k - s| >= {FIT_FLOOR:g}; bar {BAR_FIT:g}, at least one round)"),
            ("L3-root converges to the root bars", rec["bars"], f"|D| {rec['absD']:.1e} (bar {T.BAR_D:g}), last step {rec['last']:.1e} (bar {T.BAR_STEP:g}), status {rec['status']}")]
     res = dict(l=3, alpha=O.L3_ALPHA, plant=a.plant, mutate=mut, start=[start.real, start.imag], rounds=rounds, estimate=[c.real, c.imag], rec=rec, evals=log)
     if a.plant:
@@ -418,6 +447,69 @@ def cmd_needle(a):
     if a.out:
         json.dump(res, open(a.out, "w"), indent=1)
     return 0 if all(ok for _, ok, _ in out) else 1
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# the dilute star's boxes: B3 (each box's planted count and its misplant), B4 (consistency with the tracked s1), B6 (#5's counts)
+# ---------------------------------------------------------------------------------------------------------------
+W_RE, D_RE = re.compile(r"winding = ([+-][0-9.]+)"), re.compile(r"difference ([+-][0-9.]+)")
+# #5's boxes (phase2/nonradial/i5_boxes_output.txt, jobs n1_l2 and n3_l2): Re range, Im range, symmetric?, planted zeros expected inside, #5's printed count
+BOXES5 = {"n1_l2": dict(re=(1e-4, 0.1), im=(0.0, 0.23), sym=True, planted=2, n5=0.0),
+          "n3_l2": dict(re=(-1e-3, 1e-4), im=(0.01, 0.23), sym=False, planted=1, n5=0.0)}
+FORMS = {"dil5": "#5's command unchanged (solve_star(0.7603), the weak-field star of #5)", "dils": "--star=a1.0096 (this task's chain star)"}
+BAR_COUNT = 0.05
+
+
+def cmd_dilute(a):
+    """B3: each of the four boxes has rc 0, a count within 0.05 of an integer and a planted difference equal to the number of planted zeros inside (2 in the
+    symmetric box n1_l2, 1 in the upper box n3_l2); its misplant run (same cache) has rc 1, planted difference 0 and the same count.  B4: a box that holds
+    the tracked s1 at the dilute star (--track) counts at least 1.  B6: the unchanged #5 commands count what #5 printed.  Mutations: s1_in (B4 expects a zero
+    in every box), n5_off (B6 expects #5's count + 1)."""
+    root, mut = a.root or R512, a.mutate
+    s1 = None
+    if a.track:
+        tr = json.load(open(a.track))
+        end = [x for x in tr["stars"] if x.get("ok") and abs(x["alpha"] - ALPHA_DILUTE) < 1e-12 and not x.get("refine")]
+        s1 = complex(*end[0]["s"]) if end else None
+        say(f"tracked s1 at the dilute star: " + (f"{s1.real:+.10e} {s1.imag:+.12f}i" if s1 is not None else "none (the track does not reach it)"))
+
+    def read(name):
+        lf, rf = os.path.join(root, "logs", name + ".log"), os.path.join(root, "done", name + ".rc")
+        if not (os.path.exists(lf) and os.path.exists(rf)):
+            return None
+        t = open(lf).read()
+        w, d = W_RE.findall(t), D_RE.findall(t)
+        return dict(rc=open(rf).read().strip(), w=float(w[-1]) if w else None, d=float(d[-1]) if d else None)
+
+    out, counts = [], {}
+    for form, what in FORMS.items():
+        for box, b in BOXES5.items():
+            name = f"{form}_{box}"
+            r, m = read(name), read(name + "_m_misplant")
+            if r is None or m is None:
+                out.append((f"B3 {name}", False, "NOT RUN"))
+                continue
+            n = None if r["w"] is None else round(r["w"])
+            ok = (r["rc"] == "0" and r["w"] is not None and abs(r["w"] - n) <= BAR_COUNT and r["d"] is not None and abs(r["d"] - b["planted"]) <= BAR_COUNT)
+            okm = (m["rc"] == "1" and m["d"] is not None and abs(m["d"]) <= BAR_COUNT and m["w"] is not None and r["w"] is not None and abs(m["w"] - r["w"]) <= BAR_COUNT)
+            out.append((f"B3 {name} ({what}), Re {b['re']}, Im {b['im']}", ok and okm,
+                        f"count {r['w']}, planted difference {r['d']} (expected {b['planted']}), rc {r['rc']}; misplant: rc {m['rc']} (expected 1), difference {m['d']} (expected 0), count {m['w']}"))
+            if ok and okm:
+                counts[name] = n
+                if form == "dil5":
+                    want = b["n5"] + (1.0 if mut == "n5_off" else 0.0)
+                    out.append((f"B6 {name} reproduces #5's count {b['n5']:+.0f}", abs(n - want) <= BAR_COUNT, f"count {n:+d} here against {want:+.0f}"))
+            if s1 is not None and name in counts:
+                im_in = (b["im"][0] <= abs(s1.imag) < b["im"][1]) if b["sym"] else (b["im"][0] < s1.imag < b["im"][1])
+                inside = b["re"][0] < s1.real < b["re"][1] and im_in
+                need = 1 if (inside or mut == "s1_in") else 0
+                out.append((f"B4 {name} agrees with the tracked s1 ({'inside' if inside else 'outside'} the box{', forced by s1_in' if mut == 's1_in' and not inside else ''})",
+                            counts[name] >= need, f"count {counts[name]} against at least {need}"))
+    for n, ok, d in out:
+        say(f"{'PASS' if ok else 'FAIL'}  {n}: {d}")
+    bad = sum(not ok for _, ok, _ in out)
+    say(f"{len(out) - bad} of {len(out)} dilute checks pass; counts {counts}")
+    return 1 if bad else 0
 
 
 def main():
@@ -465,6 +557,7 @@ def main():
     nd = sp.add_parser("needle")
     nd.add_argument("--start", default=None, help="RE,IM")
     nd.add_argument("--plant", default=None, help="RE,IM")
+    nd.add_argument("--cone", action="store_true", help="synthetic saturating D (with --plant), no solver")
     nd.add_argument("--limit", type=float, default=O.LIMIT)
     nd.add_argument("--out", default=None)
     nd.add_argument("--mutate", default=None)
@@ -480,10 +573,16 @@ def main():
     c.add_argument("--mutate", default=None)
     r = sp.add_parser("report")
     r.add_argument("--tracks", required=True)
+    di = sp.add_parser("dilute")
+    di.add_argument("--root", default=None, help="folder with logs/ and done/ (default $R512)")
+    di.add_argument("--track", default=None, help="the s1 track json (B4 needs the tracked s1 at the dilute star)")
+    di.add_argument("--mutate", default=None)
     a = ap.parse_args()
     MUTATE = getattr(a, "mutate", None)
     if MUTATE == "round_end" and hasattr(a, "end"):                               # the end of the track is the star of alpha_0 rounded to 4 digits, 1.0096
         a.end = round(a.end, 4)
+    if a.cmd == "needle" and a.cone and not a.plant:
+        ap.error("--cone needs --plant")
     if a.cmd in ("l3", "needle") and not (a.start or a.plant):
         ap.error(f"{a.cmd} needs --start or --plant")
     if a.cmd in ("build", "track", "stars", "guard", "l3", "needle") and not os.path.realpath(STARS).startswith(os.path.realpath(R512)):
@@ -491,7 +590,7 @@ def main():
     if a.cmd == "track" and not a.plant and not a.start_json:
         ap.error("a real track needs --start-json")
     return {"build": cmd_build, "stars": O.cmd_stars, "sim": O.cmd_sim, "track": O.cmd_track, "guard": O.cmd_guard, "l3": O.cmd_l3, "needle": cmd_needle, "boxes": O.cmd_boxes,
-            "boxcheck": O.cmd_boxcheck, "report": O.cmd_report}[a.cmd](a)
+            "boxcheck": O.cmd_boxcheck, "report": O.cmd_report, "dilute": cmd_dilute}[a.cmd](a)
 
 
 if __name__ == "__main__":
