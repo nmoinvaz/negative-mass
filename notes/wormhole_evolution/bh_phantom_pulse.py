@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """#508: a phantom scalar pulse sent into a black hole, and the apparent horizon's mass (coordinator's driver).
 
-    python3 bh_phantom_pulse.py run --hk=K --dA=0.05 --C=0.05 --eps3=-1 [--B=0.1] [--fcut=25] [--xc3=12] [--w3=1] [--X=30] --out=FILE.json [--mutate=NAME]
+    python3 bh_phantom_pulse.py run --hk=K [--h=H] --dA=0.05 --C=0.05 --eps3=-1 [--B=0.1] [--fcut=25] [--xc3=12] [--w3=1] [--X=30] --out=FILE.json [--mutate=NAME]
     python3 bh_phantom_pulse.py analyze --raw=DIR [--mutate=NAME]
 
 The black hole: family G of #40 at D = 4 (ghost pulse A on field 0, normal pulse B = 0.1 on field 1, both at x+ = 3 on the '+' ray), with
@@ -65,10 +65,10 @@ def horizon(res):
 
 def cmd_run(o):
     hk = int(o["hk"])
-    h = th.CRIT["H"][2][hk]
+    h = float(o["h"]) if "h" in o else th.CRIT["H"][2][hk]      # --h: a finer h than #40's, with hk's p*_h (dA keeps A well inside collapse)
     X = float(o.get("X", 30.0))
     N = int(round(X / h))
-    ps = tl.pstar_raw40(4, "G", hk)[0]
+    ps = tl.pstar_raw40(4, "G", min(hk, 2))[0]
     A = ps * (1.0 - float(o.get("dA", 0.05)))          # below p*_h: the collapse side of #40's bisection (lo)
     mut = o.get("mutate")
     C = 0.0 if mut == "no_third" else float(o["C"])
