@@ -4,7 +4,7 @@ that escape and those that do not (coordinator's driver).
 
     python3 bh_phantom_endstate.py run --C=0.2 --eps3=-1 [--h=0.000625] [--XP=14] [--YM=3] [--rcut=0.02] [--R=16] [--levels=6] --out=FILE.json
     python3 bh_phantom_endstate.py planted [--mutate=NAME]       exact Schwarzschild through the same march and zoom (criteria PL)
-    python3 bh_phantom_endstate.py analyze --raw=DIR [--mutate=rmin_scale]   the checks declared in the raw README (I513-win)
+    python3 bh_phantom_endstate.py analyze --raw=DIR [--raw508=DIR] [--mutate=rmin_scale]   the checks declared in the raw README (I513-win)
 
 Data as #508 (bh_phantom_pulse.py): family G at D = 4, A = p*_h (1 - dA) on the collapse side, normal pulse B, and a third field
 (eps3 = -1 phantom, +1 normal control) with a Gaussian of amplitude C at x+ = xc3 on the '+' ray, which falls in after the hole forms.
@@ -339,6 +339,16 @@ def cmd_analyze(o):
     ph = sorted([r for r in runs if r["e"] == -1 and r["C"] > 0 and r["rcut"] == rc0 and r["h"] == hb], key=lambda r: r["C"])
     E = [r["C"] for r in ph if r["cls"] == "E"]
     H = [r["C"] for r in ph if r["cls"] == "H"]
+    if "raw508" in o:                                             # reported, not gated: the energy budget against #508's runs (h = 0.0025)
+        b0 = json.load(open(os.path.join(o["raw508"], "runs", "hk3_C0.json")))
+        m0 = [rmin(r) for r in runs if r["C"] == 0 and r["h"] == hb and r["rcut"] == rc0][0] / 2
+        print(f"BUDGET (reported): #508 at h 0.0025: M_AH before the pulse {b0['M_before']:.4f}; C = 0 here: r_min/2 = {m0:.4f}; r_min at h {hb:g}")
+        print("  C      E (#508)    r_min     r_min/2   M_before - 0.97|E|   r_min(0)/2 - 0.97|E|")
+        for r in ph:
+            fn = os.path.join(o["raw508"], "runs", f"hk3_C{r['C']:g}_e-1.json")
+            if os.path.exists(fn):
+                En = json.load(open(fn))["dM_ray"] - b0["dM_ray"]
+                print(f"  {r['C']:<6g} {En:+.4f}     {rmin(r):.5f}   {rmin(r) / 2:.5f}   {b0['M_before'] - 0.97 * abs(En):+.5f}             {m0 - 0.97 * abs(En):+.5f}")
     print(f"BRACKET (reported): at h {hb:g}, phantom H at C = {H}; E at C = {E}; U at C = {[r['C'] for r in ph if r['cls'] == 'U']}")
     print(f"analyze: {'PASS' if ok else 'FAIL'}" + (f" (mutation {mutate})" if mutate else ""))
     return 0 if ok else 1

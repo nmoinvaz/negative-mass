@@ -35,8 +35,10 @@ Status words as in CG: **literature** (with a reference), **checked here** (symp
 
 *Update from #508* ([`wormhole_evolution/bh_phantom_pulse.md`](wormhole_evolution/bh_phantom_pulse.md); *numerical evidence*): a black hole
 formed by family G's collapse loses mass by 97 % of an infalling phantom scalar pulse's energy (antisymmetric with a normal pulse to 3×10⁻⁵),
-and the horizon shrinks; for pulses of at least 0.33 against M_AH ≈ 0.53 it moves past the code's excision edge, where it is not followed,
-so what happens to it is not read yet (#513).
+and the horizon shrinks. A strong pulse does not remove it. Read ray by ray, the horizon survives every phantom pulse up to C = 0.5
+(energy −3.95 against a hole of mass 0.59), and its least radius levels at 0.07 to 0.10 because a strong pulse is mostly not absorbed
+(#513, [`wormhole_evolution/bh_phantom_endstate.md`](wormhole_evolution/bh_phantom_endstate.md); *numerical evidence*). No wormhole opens
+in this setup.
 
 ## 1. One equation decides black hole or wormhole
 

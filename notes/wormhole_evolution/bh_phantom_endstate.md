@@ -1,0 +1,75 @@
+# What a phantom pulse leaves of a black hole (#513)
+
+Script `bh_phantom_endstate.py` (coordinator), output of record `bh_phantom_endstate_output.txt`
+(`python3 bh_phantom_endstate.py analyze --raw=$RAW/I513-win --raw508=$RAW/I508-win`). Runs: surface-laptop-4, raw `I513-win`
+(696bea78), 53 steps at h = 0.000625, 0.0003125 and a subset at 0.00015625, criteria declared in its README before the runs. Independent
+check: `bh_endstate_second.py` (a second double-null code), output `bh_endstate_second_output.txt`
+(`python3 bh_endstate_second.py compare --c1=$RAW/I513-win/runs --c2=$RAW/I513-mac-review/runs`), raw `I513-mac-review`, criteria
+declared there before its runs. Status: *numerical evidence*, D = 4, spherical symmetry.
+
+**No phantom pulse with C ≤ 0.5 removes the black hole's horizon, though its energy reaches −3.95 against a hole of mass 0.59. The pulse
+shrinks the hole: the horizon's least radius falls from 0.99 with no pulse to 0.41 at C = 0.15 and 0.12 at C = 0.2, then stays at 0.07 to
+0.10 for C = 0.25 to 0.5. A second code with a different discretization reads a horizon in every case it ran. The least radius of the
+small holes (C ≥ 0.19) is uncertain by up to 20 %.**
+
+Setup: #508's black hole and pulses (family G, A = 0.95 p*_h, B = 0.3; a third field with a Gaussian of amplitude C at x+ = 5.5, width
+0.4). The run marches the rectangle x+ ∈ [0, 14], x− ∈ [0, 3] and reads each outgoing ray x− = const whole: it escapes (alive at x+ = 14,
+r_+ > 0), stays trapped (alive, r_+ ≤ 0) or crashes (r < rcut on it or in its past) at x+ = T. Six boxes, each 16× finer in x− only, zoom
+on the boundary x_c between escaping and non-escaping rays, to a gap of h/16⁶. With a horizon, T diverges there as T = a − b ln(x− − x_c),
+or the rays next to it stay trapped to the box's end; without one, T stays finite. The escaping rays' least r tends to the event horizon's
+least radius r_min; there r_+ = 0, so the Misner–Sharp mass on it is r_min/2. #508's reader lost the horizon because the uniform grid
+excises the whole causal future of every r < rcut cell (`fcut` does not matter); following rays avoids that.
+
+| C (phantom) | class | r_min, h = 0.000625 | 0.0003125 | 0.00015625 | b, h = 0.0003125 |
+|---|---|---|---|---|---|
+| 0 | H | 0.99365 | 0.99357 | 0.99352 | (trapped to the end) |
+| 0.10 | H | 0.72950 | 0.72938 | | 1.33 |
+| 0.12 | H | 0.61588 | 0.61514 | | 1.08 |
+| 0.14 | H | 0.48263 | 0.48239 | | 0.85 |
+| 0.15 | H | 0.41112 | 0.41038 | 0.41292 | 0.69 |
+| 0.16 | H | 0.33761 | 0.33749 | | 0.56 |
+| 0.17 | H | 0.26779 | 0.27114 | | 0.47 |
+| 0.18 | H | 0.20386 | 0.20394 | | 0.40 |
+| 0.19 | H | 0.18594 | 0.16521 | | 0.23 |
+| 0.20 | H | 0.12409 | 0.12348 | 0.12274 | 0.14 |
+| 0.22 | H | 0.09880 | 0.10023 | | 0.090 |
+| 0.25 | H | 0.07914 | 0.08890 | | 0.054 |
+| 0.30 | H | 0.07157 | 0.07175 | 0.07135 | 0.032 |
+| 0.35 | H | 0.07023 | 0.07082 | | 0.027 |
+| 0.40 | H | 0.07786 | 0.07759 | | 0.027 |
+| 0.50 | H | 0.09271 | 0.09377 | 0.09661 | 0.029 |
+
+H: a horizon remains, by the rule declared in the raw README. The normal controls C = 0.15 and 0.2 are H with the escaping rays never
+dipping below the initial throat (r_min = 1.0); the hole grows.
+
+- **The energy budget** (reported, from #508's pulse energies at h = 0.0025). The hole has M_AH = 0.588 before the pulse and keeps shrinking
+  from its own phantom field to r_min/2 = 0.497 with no pulse. For C ≤ 0.15, r_min/2 lies between these two bases less 0.97 |E|, #508's
+  small-C absorbed share: 0.365 against 0.354 and 0.445 at C = 0.1, 0.205 against 0.175 and 0.266 at C = 0.15. At C = 0.2 the budget
+  leaves 0.012 or −0.079 and the hole keeps r_min/2 = 0.062; for C = 0.3 and 0.5 the budget is negative by 0.7 to 3.3 and r_min/2 stays
+  at 0.036 and 0.047. So a strong pulse is mostly not absorbed. That the share falls as the hole shrinks below the pulse's width is a
+  *conjecture* here (follow-up below).
+- **The log coefficient** b falls with C from 1.33 to about 0.03 and stays there for C ≥ 0.3: the rays just inside the boundary crash
+  sooner as the hole gets smaller.
+- **r_min is not monotone in C** past C = 0.35 (0.070 to 0.097 up to C = 0.5). Within the uncertainty below this is not a firm reading.
+
+Checks (declared before the runs):
+- PL passes: exact Schwarzschild through the same march and zoom recovers the horizon (first order in h: −2.7×10⁻⁵, −1.5×10⁻⁵ at
+  h = 0.005, 0.0025), the radius to 10⁻⁶ and b = 0.508 against 1/κ = 0.5. The mutations `hm_coarse`, `row_off` and `cls_flip` each fail it,
+  and `analyze --mutate=rmin_scale` fails CONV. b's +1.6 % bias is the same at three h; its cause is open.
+- CTL passes (C = 0 is H at three h, r_min 0.9935). RCUT passes (rcut 0.01 against 0.02: class and r_min unchanged).
+- **NRM fails** at the normal control C = 0.3: it reads U at both h because every ray in the box, from x− = 0.000625 on, is trapped at
+  x+ = 14. The pulse (E = +1.28) makes a hole whose horizon lies at x− < 0, outside the box. That is consistent with a hole larger than
+  the box, not a smaller one, but the declared check fails.
+- **CONV fails** for r_min alone: between consecutive h it moves −11 % at C = 0.19, +12 % at 0.25 and +3 % at 0.5. The class never changes.
+- Independent check (I513-mac-review, h = 0.000625, five cases): the class agrees in all five (IC1), and so do the boundary to 8×10⁻⁵
+  (IC3) and the least r of the coarse rays to 4×10⁻⁴ (IC4). **IC2 fails**: r_min is +20 % (0.149 against 0.124) at C = 0.2 and +5 % at
+  C = 0.3, within 2 % at C = 0 and 0.15. **IC5 fails** at C = 0 (crash x+ 0.116 apart) and C = 0.15 (0.054, bar 0.05) for rays that crash
+  near x+ = 14, where a small difference in the data grows exponentially. A diagnostic run of the second code at h = 0.0003125 moves
+  r_min to 0.135 at C = 0.2 (toward the first code) and to 0.078 at C = 0.3 (away from it).
+
+What this does not settle: r_min of the small holes better than about 20 %; the hole's mass after x+ = 14 (the late horizon of a small
+hole is exponentially thin in x− and is not resolved); whether a pulse narrower than the hole, or C > 0.5, removes the horizon.
+
+Prior work: Hayward & Koyama 2004 (PRD 70, 101502) turn a Schwarzschild black hole into a wormhole with impulsive phantom null dust, a shell
+of zero width whose energy all falls in (`notes/bh_to_wormhole.md`). Here the pulse is a scalar wave of width 0.4 that partly scatters. No
+claim of priority is made.

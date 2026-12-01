@@ -1,0 +1,30 @@
+C 0.15 eps3 -1: sc_C0.15_e-1.json against hA run
+  IC1 PASS: class: under test H (deepest first non-ESC ray alive and trapped at XP); second H (deepest first non-ESC ray alive and trapped at XP)
+  IC2 PASS: r_min within 2 %: 0.41112 vs 0.41723 (+1.48 %)
+  IC3 PASS: boundary within 2h: 2.2881334 vs 2.2880767 (diff -5.68e-05)
+  IC4 PASS: least r of level-0 rays within 0.01 below the boundary, within 2e-3: 2 rays, max diff 4.23e-05
+  IC5 FAIL: crash x+ of level-0 rays within 0.01 above the boundary, within 0.05: 2 rays, max diff 0.054
+C 0.2 eps3 -1: sc_C0.2_e-1.json against hA run
+  IC1 PASS: class: under test H (b = 0.1446 (far 0.1249, near 0.1630) over 48 rays); second H (b = 0.2619 (far 0.1484, near 0.3614) over 280 rays)
+  IC2 FAIL: r_min within 2 %: 0.12409 vs 0.14914 (+20.19 %)
+  IC3 PASS: boundary within 2h: 2.3173176 vs 2.3172348 (diff -8.28e-05)
+  IC4 PASS: least r of level-0 rays within 0.01 below the boundary, within 2e-3: 2 rays, max diff 4.33e-04
+  IC5 PASS: crash x+ of level-0 rays within 0.01 above the boundary, within 0.05: 2 rays, max diff 0.007
+C 0.2 eps3 +1: sc_C0.2_e1.json against hA run
+  IC1 PASS: class: under test H (deepest first non-ESC ray alive and trapped at XP); second H (deepest first non-ESC ray alive and trapped at XP)
+  IC2 PASS: r_min within 2 %: 1.00000 vs 1.00000 (-0.00 %)
+  IC3 PASS: boundary within 2h: 1.3854719 vs 1.3854717 (diff -2.41e-07)
+  IC4 PASS: least r of level-0 rays within 0.01 below the boundary, within 2e-3: 2 rays, max diff 1.21e-08
+C 0.3 eps3 -1: sc_C0.3_e-1.json against hA run
+  IC1 PASS: class: under test H (b = 0.0341 (far 0.0347, near 0.0402) over 54 rays); second H (b = 0.0362 (far 0.0355, near 0.0402) over 273 rays)
+  IC2 FAIL: r_min within 2 %: 0.07157 vs 0.07519 (+5.06 %)
+  IC3 PASS: boundary within 2h: 2.3452805 vs 2.3452466 (diff -3.39e-05)
+  IC4 PASS: least r of level-0 rays within 0.01 below the boundary, within 2e-3: 2 rays, max diff 4.77e-05
+  IC5 PASS: crash x+ of level-0 rays within 0.01 above the boundary, within 0.05: 2 rays, max diff 0.026
+C 0 eps3 -1: sc_C0.json against hA run
+  IC1 PASS: class: under test H (deepest first non-ESC ray alive and trapped at XP); second H (deepest first non-ESC ray alive and trapped at XP)
+  IC2 PASS: r_min within 2 %: 0.99365 vs 0.99117 (-0.25 %)
+  IC3 PASS: boundary within 2h: 2.1469013 vs 2.1468814 (diff -1.99e-05)
+  IC4 PASS: least r of level-0 rays within 0.01 below the boundary, within 2e-3: 2 rays, max diff 7.23e-08
+  IC5 FAIL: crash x+ of level-0 rays within 0.01 above the boundary, within 0.05: 2 rays, max diff 0.116
+compare: FAIL

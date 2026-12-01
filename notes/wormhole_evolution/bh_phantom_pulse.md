@@ -7,7 +7,7 @@ Script `bh_phantom_pulse.py` (coordinator), output of record `bh_phantom_pulse_o
 **A black hole that swallows a phantom (negative-energy) scalar pulse loses mass by 97 % of the pulse's energy, the mirror image of a normal
 pulse of the same amplitude (antisymmetric to 3×10⁻⁵ for C ≤ 0.03). The rest of the pulse's energy scatters back out. For a phantom pulse
 with C ≥ 0.15 (|E| ≥ 0.33 against M_AH ≈ 0.53) the reader loses the apparent horizon soon after the pulse falls in, but that is the reader's
-view, not a removal: see "Correction" below. What happens to the horizon is #513.**
+view, not a removal: see "Correction" below. #513 (`bh_phantom_endstate.md`) follows the rays: the horizon survives every C ≤ 0.5, smaller.**
 
 Setup: family G collapses (A = 0.95 p*_h, B = 0.3); the apparent horizon appears at x+ = 2.4 with M_AH ≈ 0.59 and falls as the wormhole's own
 phantom field keeps falling in (to 0.51 by x+ = 7.5). A third field brings a Gaussian pulse of amplitude C at x+ = 5.5 (width 0.4): a ghost
@@ -35,7 +35,8 @@ ends at a frozen excision edge x− ≈ 2.1 to 2.3: cells excised early (r < rcu
 with no third pulse also loses its horizon there at x+ = 12.2. A phantom pulse shrinks the hole, so its horizon moves inward past that edge
 sooner; a normal pulse grows it outward and keeps it in the live region. So the horizon's loss is not shown to be physical. At C = 0.2 the
 pulse's energy (−0.59) exceeds the hole's mass, so some change of the horizon is required; reading it needs an evolution that follows the
-horizon past the excision edge (#41's re-gridded chain), which is #513.
+horizon past the excision edge, which is #513: read ray by ray with a zoom on the escape boundary, the horizon survives every phantom
+C ≤ 0.5 (`bh_phantom_endstate.md`).
 
 Prior work: Hayward & Koyama 2004 (PRD 70, 101502) turn a Schwarzschild black hole into a wormhole with impulsive phantom null dust
 (`notes/bh_to_wormhole.md`); the steady phantom-accretion argument (Babichev et al.) predicts mass loss for a test fluid. This is the scalar
