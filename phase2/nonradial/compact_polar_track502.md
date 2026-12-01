@@ -1,7 +1,7 @@
 # #502: the two growing l = 2 zeros of the compact phantom star, followed from alpha_0 = 1.30 toward 1.25
 
 Status words as in AGENTS.md. Everything below is **numerical evidence**; the determinant D is #6's `polar_solver`, shared with #6 and #366.
-Output of record: `compact_polar_track502_output.txt` (commands at its top). Graph: `compact_polar_track502.svg`. Raw: `negative-mass-raw/I502-rpi5`.
+Output of record: `compact_polar_track502_output.txt` (commands at its top). Graph: `compact_polar_track502.svg`. Raw: `negative-mass-raw/I502-rpi5` (commit 397e190c).
 
 ## Answer
 
