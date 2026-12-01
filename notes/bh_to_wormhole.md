@@ -32,6 +32,11 @@ Status words as in CG: **literature** (with a reference), **checked here** (symp
   closest the literature comes to "a dispersing black hole becomes a wormhole". It creates no second exit, and the
   near-threshold black holes it would act on fastest reach the Planck scale, where neither calculation holds.
 
+
+*Update from #508* ([`wormhole_evolution/bh_phantom_pulse.md`](wormhole_evolution/bh_phantom_pulse.md); *numerical evidence*): a black hole
+formed by family G's collapse loses mass by 97 % of an infalling phantom scalar pulse's energy (antisymmetric with a normal pulse to 3×10⁻⁵),
+and a phantom pulse carrying at least 0.33 of energy against M_AH ≈ 0.53 removes the apparent horizon soon after; the end state is #513.
+
 ## 1. One equation decides black hole or wormhole
 
 Spherical symmetry in D = n + 2 dimensions, in dual-null form
