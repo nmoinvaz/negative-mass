@@ -278,3 +278,13 @@ a zero narrower than 10⁻⁵ on a plateau of 4×10⁻³, and the secant is lost
 around s₁ has one; their planted checks pass. The large boxes (Re s up to 2, Im s up to 2.5 at ℓ = 2, 3, and Im s up to 10) and the strips
 reaching Im s = 2.5 did not finish an edge in 8 h each (R_s up to 1300 near the scalar thresholds Im s = 1 ∓ w), so this star has **no
 statement about complex modes away from the axis**; the `--guard=all` reruns and winding2's mutations were not run on this star.
+
+*Update from #505 (numerical evidence, same solver; `compact_polar_onset505.md`):* s₁ is followed on α₀ ∈ [1.10, 1.51] (59 stars; at the 53
+stars of this task a winding2 count with a planted zero finds exactly one zero in the box around it). It is a growing oscillatory mode at every
+star, growing at all 8 variants (spread ≤ 5.0×10⁻¹⁰): Re s is 1.44×10⁻⁴ at 1.10, 1.09×10⁻⁴ at 1.25, 9.93×10⁻⁵ at 1.30 and 5.41×10⁻⁵ at 1.51,
+and Im s falls from 0.0528 to 0.0098. Re s does not change sign on this interval, so the onset is not located; above 1.51 one D evaluation
+takes 145 to 340 s and the track was given up at 1.56. A line through the top stars reaches Re s = 0 near α₀ = 1.75; that is an extrapolation
+of a slope that is not constant. The statement "no growing polar mode" does not stand at 1.10, 1.20 or 1.30 for complex s; the real-axis
+scans stand. At ℓ = 3, α₀ = 1.30, winding2 finds N = 2 zeros in Re s ∈ [−10⁻³, 10⁻³], Im s ∈ [0.005, 0.3] (planted check passes, `misplant`
+fails it); the lower, s = 4.18×10⁻⁵ + 0.0397 i, is polished and growing, the upper (Im s ≈ 0.259) is not polished. The coordinator's Mac
+reproduces s₁ at α₀ = 1.10 from #6's own snapshot to 3×10⁻⁹.
