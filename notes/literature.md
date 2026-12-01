@@ -95,6 +95,18 @@
     carry that error; no csv digit there goes beyond the printed ones. README.md's quoted [TS13] values are roundings of
     Table I.
 
+- **[CCP26] G. Caridi, F. Corelli, P. Pani 2026**, "Challenging the Weak Cosmic Censorship with Phantom Fields", arXiv:2603.13210 (gr-qc;
+  v2, 6 Nov 2026; abstract, setup, breakdown section and conclusions read from the PDF, 2026-12-01, #507). Spherical collapse of a massless
+  phantom (and, as control, canonical) scalar wave packet from flat data, fourth-order finite differences in Schwarzschild-like coordinates
+  (areal radius r, so a throat with dr = 0 cannot be represented). The canonical field shows Choptuik's threshold (A* → 0.566 M̃). The
+  phantom packets disperse at every amplitude studied; the evolution breaks down above an amplitude A_break that moves with the CFL factor, and
+  the authors judge the breakdown numerical. No trapped surface or naked singularity is found. Bears on #509; not on Paper V's claims.
+- **[WOLK26] J. Wysong, S. Overvaag, H. Lim, J.-H. Kimn 2026**, "Metastability Landscapes in Nonlinear Ghost-Normal Scalar Fields",
+  arXiv:2604.25635 (math.DS; v3, 5 Nov 2026; earlier title "Numerical Investigations of Stable Dynamics in the Presence of Ghosts"; abstract
+  and setup read, 2026-12-01, #507). Flat space, no gravity: one ghost and one normal scalar coupled by a quartic (and a lifted φ⁶) potential,
+  spacetime finite elements; maps the time to growth against amplitude, wavenumber and spectral tilt. The coupling is a direct potential, not
+  gravity, so it differs from family G (ghost and normal pulses coupled only through gravity). Bears on #510; not on Paper V's claims.
+
 ## Warp drives: matter sources, energy conditions, ADM quantities
 Read for #60 on 2026-11-13. Journal data checked against INSPIRE, arXiv identifiers against arXiv. The comparison with
 `notes/warp/phantom_source.md` and `notes/warp/mass_bounds.md`, the search log and what was not read are in
@@ -267,6 +279,19 @@ its reference list.
   - Does not contain: the word "inflation" in its text (it appears only in the title of [SH02] in the reference list); a
     Hubble rate, an equation of state or any cosmological reading of the expansion; the energy of the expanding state; a
     run beyond the proper time of Fig. 10.
+
+- **[Shi26] N. M. Shirokov 2026**, "Wormhole Dynamics: Nonlinear Collapse and Gravitational-Wave Emission", arXiv:2604.00071 (gr-qc;
+  v1, 31 Mar 2026; read in full from the PDF, 2026-12-01, #507). The same author as Paper II's phantom boson stars.
+  - 3D numerical relativity (GRTeclyn, CCZ4, moving-puncture gauge) of the massless-phantom Ellis–Bronnikov wormhole, D = 4 only.
+  - The unperturbed run expands from truncation noise; a fit to the throat's departure gives λ ≈ 9.012/M.
+  - The collapse run is forced by scaling the phantom stress-energy by S_support = 0.5 in the evolution's source terms (T_μν → 0.5 T_μν) and
+    adding a quadrupolar field perturbation, so it starts from constraint-violating data and evolves a modified coupling. It forms a trapped
+    surface (a proxy on 4 coordinate spheres, no elliptic horizon finder), and after horizon formation a "phantom bounce" grows at λ ≈ 0.1283/M.
+  - Ψ4 is extracted at several radii; a 10³ M_⊙ source at 1 Mpc falls slightly below Advanced LIGO's design sensitivity.
+  - Not in it: any threshold between the fates, a lifetime law or its slope, D > 4, the settled black-hole mass, the expansion's late law
+    H(τ), or a convergence study of the rates. Paper V's results (type I law with slope 1/W in D = 4, 5, 6; settled mass; H = k/(τ_s − τ)) are
+    not anticipated by it. Its λ ≈ 9.012/M is a fit to a nonlinear runaway in coordinate time, not the linear rate W (Wa = 1.182 at D = 4), and
+    its 0.1283/M belongs to the modified (S_support = 0.5) system, so neither compares directly with Paper IV or V.
 
 ### Phantom black universes
 - **[BF06] Bronnikov & Fabris 2006**, "Regular phantom black holes", PRL 96, 251101, arXiv:gr-qc/0511109 v1,
