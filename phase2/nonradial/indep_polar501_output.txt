@@ -1,0 +1,155 @@
+raw folder commit d4eacd9f
+
+== python3 scripts/eval_t10_grid.py logs/t10
+run                                      Re s             Im s  |s - s_ref|      cres
+G_L50_N451                   9.9268376437e-05 1.9068072864e-02    2.714e-08  5.18e-09
+G_L50_N601                   9.9268376645e-05 1.9068072889e-02    2.711e-08  3.83e-11
+G_L60_N541                   9.9268385441e-05 1.9068072966e-02    2.704e-08  5.41e-08
+G_L60_N721                   9.9268376613e-05 1.9068072885e-02    2.712e-08  7.07e-11
+G_L70_N631                   9.9268386247e-05 1.9068072920e-02    2.708e-08  7.58e-08
+G_L70_N841                   9.9268376889e-05 1.9068072896e-02    2.711e-08  1.71e-10
+X_L60_N541_drop350           9.9268376756e-05 1.9068072893e-02    2.711e-08  5.39e-08
+X_L60_N541_rfar1000          9.9268385441e-05 1.9068072966e-02    2.704e-08  5.41e-08
+X_L60_N541_rfar4000          9.9268385442e-05 1.9068072966e-02    2.704e-08  5.41e-08
+X_L60_N541_start_c1          9.9268385441e-05 1.9068072966e-02    2.704e-08  5.41e-08
+X_L60_N541_start_c2          9.9268385442e-05 1.9068072966e-02    2.704e-08  5.41e-08
+X_L60_N541_start_c3          9.9268385441e-05 1.9068072966e-02    2.704e-08  5.41e-08
+X_L60_N541_start_c4          9.9268385444e-05 1.9068072966e-02    2.704e-08  5.41e-08
+X_L60_N541_start_ctr         9.9268385442e-05 1.9068072966e-02    2.704e-08  5.41e-08
+G: 6/6 runs with a root; Re s in [9.9268376437e-05, 9.9268386247e-05] spread 9.81e-12 (bar 9.93e-06); Im s spread 1.02e-10 (bar 1e-6)
+  fixed L = 50: N-difference |ds| = 2.47e-11
+  fixed L = 60: N-difference |ds| = 8.16e-11
+  fixed L = 70: N-difference |ds| = 2.57e-11
+  N = 9 L: L-spread Re 9.81e-12, Im 1.02e-10
+  N = 12 L: L-spread Re 2.76e-13, Im 1.07e-11
+A5: drop350 7.32e-11, rfar1000 1.00e-17, rfar4000 9.90e-16  (bar 1e-7)
+A7: start_c1 3.60e-16, start_c2 1.01e-14, start_c3 2.20e-16, start_c4 1.04e-14, start_ctr 1.36e-15  (bar 1e-7)
+
+A1: MET
+A2: MET
+A3: MET
+A5: MET
+A6: MET
+A7: MET
+confirmed (A0-A3, A6): YES
+exit 0
+
+== python3 scripts/eval_t10_t1.py logs/t10
+base (rfar 2000): s = 9.926838544073e-05+1.906807296608e-02j; base (rfar 100): s = 1.262565912495e-04+1.899442795633e-02j
+mutation           dRe         dIm       |ds|      cres  last Newton |ds|  verdict
+qsign        5.190e-05  -2.283e-01  2.283e-01  1.02e-03          1.94e-10  FIRES (root moved or constraint residual)
+omega        9.215e-06   3.085e-04  3.087e-04  1.94e-03          2.43e-15  FIRES (root moved or constraint residual)
+ell         -8.998e-03  -4.380e-02  4.471e-02  1.55e-06          8.09e-07  FIRES, no root (Newton not converged)
+kappa       -3.110e-15  -9.999e-15  1.047e-14  5.41e-08          5.19e-14  NOT SEEN: T10 cannot see this ingredient
+moncrief    -5.762e-06   3.261e-05  3.312e-05  5.41e-08          2.26e-13  FIRES (root moved or constraint residual)
+lead         2.731e-04   7.861e-05  2.842e-04  5.41e-08          3.69e-15  FIRES (root moved or constraint residual)
+T1: at least one mutation not seen (reported, bar not changed)
+exit 1
+
+== python3 scripts/eval_h110.py logs/t10
+run                                    Re s             Im s      cres  last |ds|
+H_L40_N361                 1.4414601400e-04 5.2830939567e-02  4.59e-07   8.28e-15
+H_L40_N481                 1.4414747011e-04 5.2830942715e-02  1.49e-09   9.97e-15
+H_L50_N451                 1.4415022635e-04 5.2830946426e-02  2.47e-07   1.64e-14
+H_L50_N601                 1.4414743907e-04 5.2830942707e-02  5.30e-09   1.79e-14
+H_L60_N541                 1.4414839715e-04 5.2830943497e-02  6.24e-07   1.35e-13
+H_L60_N721                 1.4414739332e-04 5.2830942712e-02  5.81e-09   2.33e-14
+HX_L50_N451_drop350        1.4414747284e-04 5.2830945114e-02  2.50e-07   1.66e-14
+HX_L50_N451_rfar1000       1.4415022635e-04 5.2830946426e-02  2.47e-07   1.60e-14
+HX_L50_N451_rfar4000       1.4415022635e-04 5.2830946426e-02  2.47e-07   1.71e-14
+HX_L50_N451_start_c1       1.4415022635e-04 5.2830946426e-02  2.47e-07   8.52e-12
+HX_L50_N451_start_c2       1.4415022635e-04 5.2830946426e-02  2.47e-07   8.34e-12
+HX_L50_N451_start_c3       1.4415022635e-04 5.2830946426e-02  2.47e-07   8.72e-12
+HX_L50_N451_start_c4       1.4415022635e-04 5.2830946426e-02  2.47e-07   8.52e-12
+HX_L50_N451_start_ctr      1.4415022635e-04 5.2830946426e-02  2.47e-07   1.70e-14
+H: 6/6 converged; Re s in [1.4414601400e-04, 1.4415022635e-04] spread 4.21e-09 (bar 1.44e-05); Im s spread 6.86e-09 (bar 1e-6); worst |Re - ref| 3.99e-09 (bar 1e-7), worst |Im - ref| 3.09e-05 (bar 1e-4)
+  fixed L = 40: N-difference |ds| = 3.47e-09
+  fixed L = 50: N-difference |ds| = 4.65e-09
+  fixed L = 60: N-difference |ds| = 1.27e-09
+F5: rfar1000 3.00e-16, rfar4000 9.00e-16, drop350 3.05e-09  (bar 1e-7)
+F7: start_c1 1.00e-16, start_c2 7.00e-16, start_c3 9.00e-16, start_c4 3.00e-16, start_ctr 5.00e-16  (bar 1e-7)
+controls U1 (against H_L50_N451; bar: shift >= 1e-7 or cres >= 1e-6; no root counted separately):
+  qsign     dRe -7.255e-03 dIm  8.604e-03 |ds| 1.125e-02 cres 5.80e-03  FIRES, no root (Newton not converged)
+  omega     dRe  3.865e-07 dIm -2.772e-04 |ds| 2.772e-04 cres 6.90e-04  FIRES
+  ell       dRe -9.613e-03 dIm -2.938e-01 |ds| 2.939e-01 cres 1.40e-03  FIRES, no root (Newton not converged)
+  moncrief  dRe -1.077e-06 dIm  1.053e-06 |ds| 1.506e-06 cres 2.47e-07  FIRES
+
+F1: MET
+F2: MET
+F3: MET
+F5: MET
+F6: MET
+F7: MET
+controls: all fire
+confirmed at 1.10 (F1-F3, F6; F0 and the noise test are read from their logs): YES
+exit 0
+
+== background ODE residuals (B1; bar 1e-5, controls >= 1e-3)
+logs/background/t10_none.log:  1.590e-12 6.184e-14 5.919e-13 4.945e-12
+logs/background/t10_bgq.log:  1.590e-12 5.799e-02 2.000e+00 5.771e-01
+logs/background/t10_bglam.log:  1.590e-12 1.059e+01 4.191e+00 1.679e+01
+logs/background/s110_none.log:  6.374e-13 5.110e-14 2.618e-13 3.733e-12
+logs/background/s110_bgq.log:  6.374e-13 3.102e-02 2.000e+00 8.269e-01
+logs/background/s110_bglam.log:  6.374e-13 8.544e+00 3.557e+00 1.125e+01
+
+== noise tests (T2, T2b) and the float32-rounded runs
+-- logs/noise/mini_L50_N441.log
+RESULT case=mini N=441 L=50.0 float32-rounded entries: s = -3.063565332687e-03 +1.182299818060e-01i constraint residual 1.82e-03  [71.1s]
+PROJECTED float64 shift: Re 5.54e-11  Im 4.54e-11  (eps 1e-10, scale 1.0e-06; bar 1e-06)
+LINEARITY: float32 shift actual 3.27e-03, projected 1.83e-02, ratio 0.18  ok
+noise test: PASS
+exit 0
+-- logs/noise/mini_L50_N441_epsscale.log
+RESULT case=mini N=441 L=50.0 float32-rounded entries: s = -3.063565332687e-03 +1.182299818060e-01i constraint residual 1.82e-03  [66.9s]
+PROJECTED float64 shift: Re 6.86e-09  Im 3.67e-08  (eps 1e-10, scale 1.0e-06; bar 1e-06)
+LINEARITY: float32 shift actual 3.27e-03, projected 1.23e+01, ratio 0.00  FAIL
+noise test: FAIL
+exit 1
+-- logs/noise/T10_L60_N541.log
+RESULT case=t10 N=541 L=60.0 float32-rounded entries: s = 9.927026619602e-05 +1.906818037817e-02i constraint residual 7.01e-08  [86.1s]
+PROJECTED float64 shift: Re 1.71e-15  Im 9.72e-16  (eps 1e-10, scale 1.0e-06; bar 1e-06)
+LINEARITY: float32 shift actual 1.07e-07, projected 4.44e-07, ratio 0.24  ok
+noise test: PASS
+exit 0
+-- logs/noise/H_L50_N451.log
+RESULT case=t10 N=451 L=50.0 float32-rounded entries: s = 1.441502578168e-04 +5.283094762180e-02i constraint residual 2.48e-07  [60.2s]
+PROJECTED float64 shift: Re 3.57e-16  Im 4.76e-16  (eps 1e-10, scale 1.0e-06; bar 1e-06)
+LINEARITY: float32 shift actual 1.20e-09, projected 1.28e-07, ratio 0.01  FAIL
+noise test: FAIL
+exit 1
+
+== T2c (2 BLAS threads vs 1) and T1b
+RESULT case=t10 N=541 L=60.0 rfar=2000.0 mutate=None: s = 9.926838544164e-05 +1.906807296608e-02i constraint residual 5.41e-08  [19.4s]
+RESULT case=mini N=441 L=50.0 rfar=2000.0 mutate=None: s = -5.353520596907e-05 +1.195191192099e-01i constraint residual 7.39e-10  [13.3s]
+RESULT case=t10 N=361 L=40.0 rfar=2000.0 mutate=None: s = 9.931367257583e-05 +1.907041332817e-02i constraint residual 4.70e-11  [12.2s]
+RESULT case=t10 N=361 L=40.0 rfar=2000.0 mutate=kappa: s = 1.142275779408e-04 +1.981715159119e-02i constraint residual 4.56e-11  [14.9s]
+
+== regression: G_L60_N541 (99f79e6) against R_L60_N541_37ccfaa
+G 9.926838544073e-05+1.906807296608e-02j  R 9.926838544073e-05+1.906807296608e-02j  |diff| 0.00e+00  (bar 1e-12)
+
+== T2b diagnostic, 1.10 (Addenda 4 and 4b)
+-- logs/noise/H_L50_N451_scan_epsscale_dev.log
+logged: r_ref(1e-10) = 3.775, float32 shift 1.196e-09, clean s = 1.441502263494e-04+5.283094642579e-02j
+Q1 table (multiplicative complex noise) [mutate epsscale]
+ 1.0e-10  3.767e-04 3767034.028 997901.430  OUT
+Q1: NOT MET
+exit 1
+-- logs/noise/H_L50_N451_scan.log
+logged: r_ref(1e-10) = 3.775, float32 shift 1.196e-09, clean s = 1.441502263494e-04+5.283094642579e-02j
+Q1 table (multiplicative complex noise)
+ 1.0e-10  3.775e-10    3.775    1.000  ok
+ 1.0e-09  3.775e-09    3.775    1.000  ok
+ 1.0e-08  3.775e-08    3.775    1.000  ok
+ 3.4e-08  1.283e-07    3.775    1.000  ok
+Q1: MET
+Q2: rms shift at 3.4e-8 1.283e-07 / float32 shift 1.196e-09 = 107.3  -> structural
+Q3: componentwise rms shift at 3.4e-8 1.062e-07 / float32 shift 1.196e-09 = 88.76  -> not supported
+exit 0
+-- logs/noise/H_L50_N451_mask_dev.log
+logged: float32 shift 1.196e-09, clean s = 1.441502263494e-04+5.283094642579e-02j
+Q4: rms shift 1.062e-07 / float32 shift 1.196e-09 = 88.76  ->  NOT MET, (c) not supported [mutate allentries]
+exit 1
+-- logs/noise/H_L50_N451_mask.log
+logged: float32 shift 1.196e-09, clean s = 1.441502263494e-04+5.283094642579e-02j
+Q4: rms shift 1.062e-07 / float32 shift 1.196e-09 = 88.76  ->  NOT MET, (c) not supported
+exit 1
