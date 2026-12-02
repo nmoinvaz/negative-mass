@@ -44,7 +44,7 @@ def main():
     lo = max((r for r in r513 if r["C"] <= Ct), key=lambda r: r["C"])
     hi = min((r for r in r513 if r["C"] >= Ct), key=lambda r: r["C"])
     rm = lo["rmin"] + (Ct - lo["C"]) / (hi["C"] - lo["C"]) * (hi["rmin"] - lo["rmin"])
-    rows.append((0.4, rm, f"interpolated in C between C = {lo['C']:g} ({lo['rmin']:.5f}) and {hi['C']:g} ({hi['rmin']:.5f}) at C = {Ct:.4f}, h 0.0003125, rcut 0.02"))
+    rows.append((0.4, rm, f"interpolated in C between C = {lo['C']:g} ({lo['rmin']:.5f}) and {hi['C']:g} ({hi['rmin']:.5f}) at C = {Ct:.4f}, h 0.0003125, rcut 0.02", 0.0003125))
     for folder in ("I515-win", "I519-win", "I523-win"):
         if not os.path.isdir(os.path.join(R, folder, "runs")):
             continue
@@ -63,8 +63,12 @@ def main():
                 continue
             hmin = min(r["h"] for r, _ in ph)
             r, E = min(((r, E) for r, E in ph if r["h"] == hmin), key=lambda t: t[0]["rcut"])
-            rows.append((w, r["rmin"], f"{folder}: C {r['C']:g}, E {E:+.4f}, h {hmin:g}, smallest cut {r['rcut']:g}"))
-    rows.sort(key=lambda t: -t[0])
+            prev = [t for t in rows if t[0] == w]
+            if prev and prev[0][3] <= hmin:                      # one row per width: the finest h across folders
+                continue
+            rows = [t for t in rows if t[0] != w]
+            rows.append((w, r["rmin"], f"{folder}: C {r['C']:g}, E {E:+.4f}, h {hmin:g}, smallest cut {r['rcut']:g}", hmin))
+    rows = [t[:3] for t in sorted(rows, key=lambda t: -t[0])]
     print("w3       r_min      r_min/w3   source")
     for w, rm, src in rows:
         print(f"{w:<8g} {rm:.5f}    {rm / w:.4f}     {src}")
