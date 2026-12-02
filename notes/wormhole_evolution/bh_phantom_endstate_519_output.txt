@@ -1,0 +1,72 @@
+$ python3 bh_phantom_endstate.py analyze515 --raw=$RAW/I519-win --width=0.025 --cuts=0.02,0.005,0.0025,0.00125 --targets=-0.6,-1.2,-2.4 --pred=0.025,-1.2,0.0038,0.0058
+  w3     C      sign  E         h           rcut   class  r_min      x+ at r_min  b        b_near   T (last 3 levels)
+  0.025  0      -1    +0.0000   0.00015625  0.02   H      0.993523   14.0000      nan      nan      [None, None, None]
+  0.025  0      -1    +0.0000   7.8125e-05  0.02   H      0.993511   13.9998      nan      nan      [None, None, None]
+  0.025  0.0506 -1    -0.5981   0.00015625  0.02   E      0.020000   5.5462       0.0023   0.0006   [5.546, 5.546, 5.546]
+  0.025  0.0506 -1    -0.5981   7.8125e-05  0.02   E      0.020000   5.5464       0.0022   0.0005   [5.546, 5.546, 5.546]
+  0.025  0.0506 -1    -0.5981   7.8125e-05  0.005  U      0.011377   5.5740       0.0065   0.0077   [5.596, 5.641, 5.661]
+  0.025  0.0506 -1    -0.5981   7.8125e-05  0.0025 U      0.011377   5.5740       0.0066   0.0078   [5.597, 5.642, 5.662]
+  0.025  0.0506 -1    -0.5981   7.8125e-05  0.00125 U      0.011377   5.5740       0.0066   0.0078   [5.598, 5.643, 5.663]
+  0.025  0.0716 -1    -1.1986   0.00015625  0.02   E      0.020000   5.5084       0.0009   0.0000   [5.508, 5.508, 5.508]
+  0.025  0.0716 -1    -1.1986   7.8125e-05  0.02   E      0.020000   5.5084       0.0006   0.0000   [5.508, 5.508, 5.508]
+  0.025  0.0716 -1    -1.1986   7.8125e-05  0.005  E      0.005260   5.5126       0.0009   0.0007   [5.512, 5.515, 5.518]
+  0.025  0.0716 -1    -1.1986   7.8125e-05  0.0025 E      0.005260   5.5126       0.0010   0.0008   [5.513, 5.516, 5.519]
+  0.025  0.0716 -1    -1.1986   7.8125e-05  0.00125 E      0.005260   5.5126       0.0010   0.0008   [5.514, 5.516, 5.519]
+  0.025  0.1012 -1    -2.3983   0.00015625  0.02   E      0.020000   5.4977       0.0016   0.0004   [5.497, 5.498, 5.498]
+  0.025  0.1012 -1    -2.3983   7.8125e-05  0.02   E      0.020000   5.4982       0.0013   0.0002   [5.498, 5.498, 5.498]
+  0.025  0.1012 -1    -2.3983   7.8125e-05  0.005  E      0.013315   5.5076       0.0020   0.0015   [5.508, 5.51, 5.514]
+  0.025  0.1012 -1    -2.3983   7.8125e-05  0.0025 E      0.013315   5.5076       0.0021   0.0015   [5.508, 5.51, 5.514]
+  0.025  0.1012 -1    -2.3983   7.8125e-05  0.00125 E      0.013315   5.5076       0.0021   0.0015   [5.508, 5.51, 5.514]
+  0.025  0.0506 +1    +0.5972   0.00015625  0.02   H      1.000000   1.3455       nan      nan      [None, None, None]
+  0.025  0.0506 +1    +0.5972   7.8125e-05  0.02   H      1.000000   1.3454       nan      nan      [None, None, None]
+CTL PASS: C = 0 is H at every (w3, h) with r_min >= 0.9: w3 0.025 h 7.8125e-05: H 0.9935, w3 0.025 h 0.00015625: H 0.9935
+NRM PASS: each normal control is H with r_min >= r_min(C = 0) - 0.01: w3 0.025 h 7.8125e-05: H 1.0000, w3 0.025 h 0.00015625: H 1.0000
+ENERGY PASS: each pulse's measured E within 10 % of its target (-0.6, -1.2, -2.4), normal +0.6: all
+CONV PASS: class equal at the two h, and r_min within 2 % where H: all pairs agree
+RCUT-H PASS: where rcut 0.02 reads H, rcut 0.01 and 0.005 read H with r_min within 2 %: all agree
+TRACK (reported): w3 0.025 C 0.0506 E -0.598: rcut 0.02 E r_min 0.02000; rcut 0.005 U r_min 0.01138, ratio 0.569 (follows the cut)
+TRACK (reported): w3 0.025 C 0.0506 E -0.598: rcut 0.02 E r_min 0.02000; rcut 0.0025 U r_min 0.01138, ratio 0.569 (follows the cut)
+TRACK (reported): w3 0.025 C 0.0506 E -0.598: rcut 0.02 E r_min 0.02000; rcut 0.00125 U r_min 0.01138, ratio 0.569 (follows the cut)
+TRACK (reported): w3 0.025 C 0.0716 E -1.199: rcut 0.02 E r_min 0.02000; rcut 0.005 E r_min 0.00526, ratio 0.263 (follows the cut)
+TRACK (reported): w3 0.025 C 0.0716 E -1.199: rcut 0.02 E r_min 0.02000; rcut 0.0025 E r_min 0.00526, ratio 0.263 (follows the cut)
+TRACK (reported): w3 0.025 C 0.0716 E -1.199: rcut 0.02 E r_min 0.02000; rcut 0.00125 E r_min 0.00526, ratio 0.263 (follows the cut)
+TRACK (reported): w3 0.025 C 0.1012 E -2.398: rcut 0.02 E r_min 0.02000; rcut 0.005 E r_min 0.01331, ratio 0.666 (follows the cut)
+TRACK (reported): w3 0.025 C 0.1012 E -2.398: rcut 0.02 E r_min 0.02000; rcut 0.0025 E r_min 0.01331, ratio 0.666 (follows the cut)
+TRACK (reported): w3 0.025 C 0.1012 E -2.398: rcut 0.02 E r_min 0.02000; rcut 0.00125 E r_min 0.01331, ratio 0.666 (follows the cut)
+CLASS (reported): w3 0.025, h 7.8125e-05: E -0.598 S (r_min 0.0200, 0.0114, 0.0114, 0.0114); E -1.199 S (r_min 0.0200, 0.0053, 0.0053, 0.0053); E -2.398 S (r_min 0.0200, 0.0133, 0.0133, 0.0133)
+PRED PASS: w3 0.025, E -1.2: final class S with r_min in [0.0038, 0.0058]: class S, r_min [0.020000003010506417, 0.005259672473705888, 0.005259672473705888, 0.005259672473705888]
+RULE PASS: the final rule reads synthetic E, S, U, H, and with four cuts E and S: ['E', 'S', 'U', 'H', 'E', 'S']
+analyze515: PASS
+(exit code 0)
+
+$ python3 bh_phantom_endstate.py analyze515 --raw=$RAW/I519-win --width=0.0125 --cuts=0.02,0.0025,0.00125,0.000625 --targets=-1.2,-2.4   (reported, not gated)
+  w3     C      sign  E         h           rcut   class  r_min      x+ at r_min  b        b_near   T (last 3 levels)
+  0.0125 0      -1    +0.0000   7.8125e-05  0.02   H      0.993511   13.9998      nan      nan      [None, None, None]
+  0.0125 0.0506 -1    -1.1963   7.8125e-05  0.02   E      0.020000   5.5037       0.0003   0.0000   [5.504, 5.504, 5.504]
+  0.0125 0.0506 -1    -1.1963   7.8125e-05  0.0025 E      0.002932   5.5048       0.0004   0.0003   [5.506, 5.506, 5.508]
+  0.0125 0.0506 -1    -1.1963   7.8125e-05  0.00125 E      0.002932   5.5048       0.0005   0.0003   [5.506, 5.507, 5.508]
+  0.0125 0.0506 -1    -1.1963   7.8125e-05  0.000625 E      0.002932   5.5048       0.0005   0.0003   [5.506, 5.507, 5.508]
+  0.0125 0.0716 -1    -2.3972   7.8125e-05  0.02   E      0.020000   5.4946       0.0004   0.0000   [5.495, 5.495, 5.495]
+CTL PASS: C = 0 is H at every (w3, h) with r_min >= 0.9: w3 0.0125 h 7.8125e-05: H 0.9935
+NRM FAIL: each normal control is H with r_min >= r_min(C = 0) - 0.01: 
+ENERGY PASS: each pulse's measured E within 10 % of its target (-1.2, -2.4), normal +0.6: all
+CONV PASS: class equal at the two h, and r_min within 2 % where H: all pairs agree
+RCUT-H PASS: where rcut 0.02 reads H, rcut 0.01 and 0.005 read H with r_min within 2 %: all agree
+TRACK (reported): w3 0.0125 C 0.0506 E -1.196: rcut 0.02 E r_min 0.02000; rcut 0.0025 E r_min 0.00293, ratio 0.147 (follows the cut)
+TRACK (reported): w3 0.0125 C 0.0506 E -1.196: rcut 0.02 E r_min 0.02000; rcut 0.00125 E r_min 0.00293, ratio 0.147 (follows the cut)
+TRACK (reported): w3 0.0125 C 0.0506 E -1.196: rcut 0.02 E r_min 0.02000; rcut 0.000625 E r_min 0.00293, ratio 0.147 (follows the cut)
+CLASS (reported): w3 0.0125, h 7.8125e-05: E -1.196 S (r_min 0.0200, 0.0029, 0.0029, 0.0029); E -2.397 U (r_min 0.0200, -, -, -)
+RULE PASS: the final rule reads synthetic E, S, U, H, and with four cuts E and S: ['E', 'S', 'U', 'H', 'E', 'S']
+analyze515: FAIL
+(exit code 1)
+
+$ python3 bh_phantom_width_scaling.py --raw=$RAW
+w3       r_min      r_min/w3   source
+0.4      0.07662    0.1915     interpolated in C between C = 0.25 (0.08890) and 0.3 (0.07175) at C = 0.2858, h 0.0003125, rcut 0.02
+0.2      0.03786    0.1893     I515-win: C 0.202, E -1.2070, h 0.0003125, smallest cut 0.005
+0.1      0.01890    0.1890     I515-win: C 0.143, E -1.2013, h 0.0003125, smallest cut 0.005
+0.05     0.00999    0.1998     I515-win: C 0.101, E -1.1945, h 0.00015625, smallest cut 0.005
+0.025    0.00526    0.2104     I519-win: C 0.0716, E -1.1986, h 7.8125e-05, smallest cut 0.00125
+0.0125   0.00293    0.2346     I519-win: C 0.0506, E -1.1963, h 7.8125e-05, smallest cut 0.000625
+fit r_min = a w3 + b: a = 0.1900, b = 0.00032; relative residuals +0.004, -0.012, -0.023, +0.017, +0.036, +0.080; largest 0.080
+(exit code 0)

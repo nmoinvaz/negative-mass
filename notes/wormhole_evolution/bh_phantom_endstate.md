@@ -136,3 +136,31 @@ zoom depth, as in #514. So both codes agree that a small horizon survives; its s
 
 What this does not settle: the width at which a pulse of given energy first removes the horizon, if any; the zero-width limit, where
 Hayward & Koyama's null dust opens a wormhole; and the least radius of these small holes (#516).
+
+## #519: toward zero width
+
+Output of record `bh_phantom_endstate_519_output.txt` (the two `analyze515` commands of the raw README and
+`python3 bh_phantom_width_scaling.py --raw=$RAW`). Runs: surface-laptop-4, raw `I519-win` (46842098), 29 steps: w3 = 0.025 at two h with
+cuts down to 0.00125, and w3 = 0.0125 at one h with cuts down to 0.000625 (reported only); criteria and a prediction declared in its README
+before the runs.
+
+**The prediction holds: at E = −1.2 and w3 = 0.025 a horizon survives with least radius 0.00526, inside the declared 0.0038 to 0.0058
+(0.19 w3 ± 20 %). Over a factor of 32 in width, from 0.4 to 0.0125, that radius follows r_min = 0.190 w3 + 0.0003 to within 8 %.** A
+pulse of fixed energy shrinks the hole in proportion to its width; no finite width tested removes the horizon. The offset (0.0003, four
+grid steps at the finest h) is not resolved from zero, and r_min/w3 rises from 0.19 to 0.23 at the two narrowest widths; a line through
+the origin leaves an 18.5 % residual there (`--mutate=drop_offset`). Whether the horizon vanishes only at zero width, where Hayward &
+Koyama's null dust opens a wormhole, or keeps a finite floor, is not settled.
+
+| w3 | 0.4 | 0.2 | 0.1 | 0.05 | 0.025 | 0.0125 |
+|---|---|---|---|---|---|---|
+| r_min at E = −1.2 | 0.0766 (interpolated) | 0.0379 | 0.0189 | 0.0100 | 0.00526 | 0.00293 |
+| r_min/w3 | 0.192 | 0.189 | 0.189 | 0.200 | 0.210 | 0.235 |
+
+- At w3 = 0.025 all three phantom energies read S, with floors 0.0114 (E = −0.6), 0.0053 (−1.2) and 0.0133 (−2.4), each the same at rcut
+  0.005, 0.0025 and 0.00125. At every width from 0.2 down, the least radius is smallest near E = −1.2, about twice the hole's mass, and
+  larger for the stronger pulse.
+- Checks at w3 = 0.025: PRED, PL, CTL, NRM, ENERGY, CONV (class at both h), RCUT-H and RULE pass; the PRED mutation (band 0.006 to 0.008)
+  fails. At w3 = 0.0125 (one h, reported): E = −1.2 reads S with floor 0.00293 at all three cuts; NRM fails there for want of a normal
+  control, as declared.
+- Independent check (`I519-mac-review`, declared in 9fabad93 before its runs): the second code at w3 = 0.025, E = −1.2 reads S too, floor
+  0.00668 at rcut 0.005 and 0.0025 (IC1 passes); its radius is 27 % above the first code's, the small-hole offset of #514 (#516).
