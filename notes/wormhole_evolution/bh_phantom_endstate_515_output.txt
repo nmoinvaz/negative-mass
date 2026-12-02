@@ -49,7 +49,7 @@
   0.05   0.072  +1    +0.6041   0.00015625  0.02   H      1.000000   1.3323       nan      nan      [None, None, None]
 CTL PASS: C = 0 is H at every (w3, h) with r_min >= 0.9: w3 0.05 h 0.00015625: H 0.9935, w3 0.05 h 0.0003125: H 0.9936, w3 0.1 h 0.0003125: H 0.9936, w3 0.1 h 0.000625: H 0.9936, w3 0.2 h 0.0003125: H 0.9936, w3 0.2 h 0.000625: H 0.9936
 NRM PASS: each normal control is H with r_min >= r_min(C = 0) - 0.01: w3 0.05 h 0.00015625: H 1.0000, w3 0.05 h 0.0003125: H 1.0000, w3 0.1 h 0.0003125: H 1.0000, w3 0.1 h 0.000625: H 1.0000, w3 0.2 h 0.0003125: H 1.0000, w3 0.2 h 0.000625: H 1.0000
-ENERGY PASS: each pulse's measured E within 10 % of its target (-0.3, -0.6, -1.2, -2.4; normal +0.6): all
+ENERGY PASS: each pulse's measured E within 10 % of its target (-0.3, -0.6, -1.2, -2.4), normal +0.6: all
 CONV FAIL: class equal at the two h, and r_min within 2 % where H: w3 0.1 C 0.101 -1: H->H, r_min 0.04079->0.03897
 RCUT-H PASS: where rcut 0.02 reads H, rcut 0.01 and 0.005 read H with r_min within 2 %: all agree
 TRACK (reported): w3 0.2 C 0.202 E -1.207: rcut 0.02 U r_min 0.03786; rcut 0.01 U r_min 0.03786, ratio 1.000 (does not follow the cut)
@@ -67,5 +67,5 @@ TRACK (reported): w3 0.05 C 0.143 E -2.402: rcut 0.02 E r_min 0.02126; rcut 0.00
 CLASS (reported): w3 0.2, h 0.0003125: E -0.299 H (r_min 0.4612, -, -); E -0.601 H (r_min 0.0680, -, -); E -1.207 S (r_min 0.0379, 0.0379, 0.0379); E -2.450 S (r_min 0.0487, 0.0487, 0.0487)
 CLASS (reported): w3 0.1, h 0.0003125: E -0.303 H (r_min 0.4528, -, -); E -0.597 H (r_min 0.0390, -, -); E -1.201 S (r_min 0.0200, 0.0189, 0.0189); E -2.412 S (r_min 0.0290, 0.0290, 0.0290)
 CLASS (reported): w3 0.05, h 0.00015625: E -0.304 H (r_min 0.4516, -, -); E -0.606 U (r_min 0.0200, -, -); E -1.194 U (r_min 0.0200, 0.0100, 0.0100); E -2.402 S (r_min 0.0213, 0.0213, 0.0213)
-RULE PASS: the final rule reads synthetic cut-following E, a floor S, a mixed U and H: ['E', 'S', 'U', 'H']
+RULE PASS: the final rule reads synthetic E, S, U, H, and with four cuts E and S: ['E', 'S', 'U', 'H', 'E', 'S']
 analyze515: FAIL

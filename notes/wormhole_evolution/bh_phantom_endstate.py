@@ -4,7 +4,8 @@ that escape and those that do not (coordinator's driver).
 
     python3 bh_phantom_endstate.py run --C=0.2 --eps3=-1 [--h=0.000625] [--XP=14] [--YM=3] [--rcut=0.02] [--R=16] [--levels=6] --out=FILE.json
     python3 bh_phantom_endstate.py planted [--mutate=NAME]       exact Schwarzschild through the same march and zoom (criteria PL)
-    python3 bh_phantom_endstate.py analyze515 --raw=DIR [--mutate=rmin_scale]   the checks declared in I515-win (pulse widths)
+    python3 bh_phantom_endstate.py analyze515 --raw=DIR [--cuts=0.02,0.01,0.005] [--targets=-0.3,-0.6,-1.2,-2.4] [--mutate=rmin_scale]
+                                                                 the checks declared in I515-win (pulse widths) and its follow-ups
     python3 bh_phantom_endstate.py energy --C=0.1 [--eps3=-1] [--w3=0.4] [--h=0.0003125]   the third pulse's energy on the initial ray
     python3 bh_phantom_endstate.py analyze --raw=DIR [--raw508=DIR] [--mutate=rmin_scale]   the checks declared in the raw README (I513-win)
 
@@ -397,17 +398,18 @@ TARGET515 = {-1: (-0.3, -0.6, -1.2, -2.4), 1: (0.6,)}
 CUTS515 = (0.02, 0.01, 0.005)
 
 
-def final_class(cls02, rms):
-    """#515's class from the rcut 0.02 class and the least r at rcut 0.02, 0.01, 0.005 (None where not run). H as #513. Otherwise:
-    E (no horizon seen from outside) if the least r sits at the cut each time (rcut <= r_min <= 1.5 rcut); S (a horizon too small for
-    the log slope: b < 0.02) if r_min at 0.01 and 0.005 agree within 5 % and r_min >= 0.01; U otherwise."""
+def final_class(cls02, rms, cuts=CUTS515):
+    """The class from the first cut's class and the least r at each cut (None where not run). H as #513. Otherwise: E (no horizon seen
+    from outside) if the least r sits at the cut each time (rcut <= r_min <= 1.5 rcut); S (a horizon too small for the log slope:
+    b < 0.02) if r_min at the two smallest cuts agree within 5 % and r_min >= twice the smallest cut; U otherwise. With #515's cuts
+    (0.02, 0.01, 0.005) the S floor is 0.01."""
     if cls02 == "H":
         return "H"
     if any(v is None or not math.isfinite(v) for v in rms):
         return "U"
-    if all(c <= v <= 1.5 * c for c, v in zip(CUTS515, rms)):
+    if all(c <= v <= 1.5 * c for c, v in zip(cuts, rms)):
         return "E"
-    if abs(rms[2] / rms[1] - 1) <= 0.05 and rms[2] >= 0.01:
+    if abs(rms[-1] / rms[-2] - 1) <= 0.05 and rms[-1] >= 2 * cuts[-1]:
         return "S"
     return "U"
 
@@ -417,6 +419,8 @@ def cmd_analyze515(o):
     E per run = its ray_jump less the C = 0 run's at the same w3 and h. Mutation `rmin_scale` (the finer h's r_min x 1.05: CONV fails)."""
     import glob
     mutate = o.get("mutate")
+    cuts = tuple(float(v) for v in o["cuts"].split(",")) if "cuts" in o else CUTS515
+    targets = {-1: tuple(float(v) for v in o["targets"].split(",")), 1: (0.6,)} if "targets" in o else TARGET515
     runs = []
     for fn in sorted(glob.glob(os.path.join(o["raw"], "runs", "*.json"))):
         r = json.load(open(fn))
@@ -445,7 +449,7 @@ def cmd_analyze515(o):
         nonlocal ok
         ok &= bool(cond)
         print(f"{cid} {'PASS' if cond else 'FAIL'}: {text}: {detail}")
-    rc0 = 0.02
+    rc0 = cuts[0]
     ctl = [r for r in runs if r["C"] == 0 and r["rcut"] == rc0]
     check("CTL", "C = 0 is H at every (w3, h) with r_min >= 0.9", ctl and all(r["cls"] == "H" and rmin(r) >= 0.9 for r in ctl),
           ", ".join(f"w3 {r['w']:g} h {r['h']:g}: {r['cls']} {rmin(r):.4f}" for r in ctl))
@@ -457,10 +461,10 @@ def cmd_analyze515(o):
     for r in runs:
         if r["C"] == 0:
             continue
-        t = min(TARGET515[r["e"]], key=lambda v: abs(v - r["E"]))
+        t = min(targets[r["e"]], key=lambda v: abs(v - r["E"]))
         if not abs(r["E"] / t - 1) <= 0.10:
             bad.append(f"w3 {r['w']:g} C {r['C']:g} h {r['h']:g}: E {r['E']:+.4f} vs {t:+g}")
-    check("ENERGY", "each pulse's measured E within 10 % of its target (-0.3, -0.6, -1.2, -2.4; normal +0.6)", not bad, "; ".join(bad) if bad else "all")
+    check("ENERGY", f"each pulse's measured E within 10 % of its target {targets[-1]}, normal +0.6", not bad, "; ".join(bad) if bad else "all")
     bad = []
     for r in runs:
         hs = hs_w[r["w"]]
@@ -495,12 +499,14 @@ def cmd_analyze515(o):
         ph = sorted([r for r in runs if r["w"] == w and r["e"] == -1 and r["C"] > 0 and r["rcut"] == rc0 and r["h"] == hb], key=lambda r: r["E"], reverse=True)
         parts = []
         for r in ph:
-            rms = [rmin(key[(w, r["C"], -1, hb, c)]) if (w, r["C"], -1, hb, c) in key else None for c in CUTS515]
-            parts.append(f"E {r['E']:+.3f} {final_class(r['cls'], rms)} (r_min {', '.join('-' if v is None else f'{v:.4f}' for v in rms)})")
+            rms = [rmin(key[(w, r["C"], -1, hb, c)]) if (w, r["C"], -1, hb, c) in key else None for c in cuts]
+            parts.append(f"E {r['E']:+.3f} {final_class(r['cls'], rms, cuts)} (r_min {', '.join('-' if v is None else f'{v:.4f}' for v in rms)})")
         print(f"CLASS (reported): w3 {w:g}, h {hb:g}: " + "; ".join(parts))
     syn = [final_class("E", [0.0201, 0.0102, 0.0051]), final_class("E", [0.0200, 0.0193, 0.0192]), final_class("U", [0.03, 0.02, 0.008]),
            final_class("H", [None, None, None])]
-    check("RULE", "the final rule reads synthetic cut-following E, a floor S, a mixed U and H", syn == ["E", "S", "U", "H"], f"{syn}")
+    syn.append(final_class("U", [0.0101, 0.0051, 0.0026, 0.0013], (0.01, 0.005, 0.0025, 0.00125)))
+    syn.append(final_class("U", [0.0101, 0.0062, 0.0061, 0.0061], (0.01, 0.005, 0.0025, 0.00125)))
+    check("RULE", "the final rule reads synthetic E, S, U, H, and with four cuts E and S", syn == ["E", "S", "U", "H", "E", "S"], f"{syn}")
     print(f"analyze515: {'PASS' if ok else 'FAIL'}" + (f" (mutation {mutate})" if mutate else ""))
     return 0 if ok else 1
 
