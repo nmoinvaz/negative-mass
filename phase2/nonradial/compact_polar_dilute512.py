@@ -516,22 +516,31 @@ def cmd_dilute(a):
 
 LB_STARS = ("a1.0575", "a1.0550", "a1.0525")        # anchor (the last accepted star of the track), the lost star, one further
 LB_BOX = dict(re=(-5e-4, 1.5e-3), im=(0.065, 0.125), plant=(-1.0e-6, 0.100))   # upper box of winding2 (--y0); s1 extrapolates to about 1.7e-4 + 0.090i at 1.055
+# localization boxes on the lost star (declared in the raw README, amendment 8, after the counts at 1.0575 and 1.0550 were read): name, star, Re range, Im range, planted zero
+LN_BOXES = (("ln1_a1.0550", "a1.0550", (-3e-4, 7e-4), (0.085, 0.095), (-1.0e-6, 0.0870)),
+            ("ln2_a1.0550", "a1.0550", (-1e-4, 5e-4), (0.0885, 0.0910), (-1.0e-6, 0.0890)))
 
 
-def lb_jobs():
-    """the loss-box jobs of lists/real3b.txt: a wide upper box on the anchor, the lost star and one further, each with its misplant run (same cache)"""
-    (x0, x1), (y0, y1), (pr, pi) = LB_BOX["re"], LB_BOX["im"], LB_BOX["plant"]
+def lb_boxes():
+    """every loss box: (name, star, Re range, Im range, planted zero)"""
+    return [(f"lb_{sp}", sp, LB_BOX["re"], LB_BOX["im"], LB_BOX["plant"]) for sp in LB_STARS] + list(LN_BOXES)
+
+
+def lb_jobs(names=None):
+    """the loss-box jobs: a box on a star with its misplant run (same cache); lists/real3b.txt has the three wide ones, lists/real3c.txt the localization boxes"""
     out = []
-    for sp in LB_STARS:
+    for name, sp, (x0, x1), (y0, y1), (pr, pi) in lb_boxes():
+        if names and not name.startswith(names):
+            continue
         c = f"$PY -u $NR/winding2.py 2 {x0:g} {x1:g} {y1:g} --y0={y0:g} --star={sp} --plant={pr:g},{pi:g} --cachedir=$R512/cache"
-        out += [(f"lb_{sp}", c), (f"lb_{sp}_m_misplant", c + " --mutate=misplant")]
+        out += [(name, c), (name + "_m_misplant", c + " --mutate=misplant")]
     return out
 
 
 def cmd_lossbox(a):
     """LB1: each loss box has rc 0, a count within 0.05 of an integer and planted difference 1; its misplant run (same cache) has rc 1, difference 0 and the
     same count.  LB2: the anchor box counts at least 1 (s1 is a converged root of the track at the anchor).  The counts of the lost star and the further star are
-    read against the anchor's: equal, fallen or risen.  Mutation anchor_off: LB2 expects at least 2."""
+    read against the anchor's: equal, fallen or risen.  The localization boxes (ln*) are only counted, no reading rule beyond LB1.  Mutation anchor_off: LB2 expects at least 2."""
     root, mut = a.root or R512, a.mutate
     out, cnt = [], {}
 
@@ -543,34 +552,37 @@ def cmd_lossbox(a):
         w, d = W_RE.findall(t), D_RE.findall(t)
         return dict(rc=open(rf).read().strip(), w=float(w[-1]) if w else None, d=float(d[-1]) if d else None)
 
-    for sp in LB_STARS:
-        r, m = read(f"lb_{sp}"), read(f"lb_{sp}_m_misplant")
+    for name, sp, rr, ii, pl in lb_boxes():
+        if name.startswith("ln") and a.wide_only:
+            continue
+        r, m = read(name), read(name + "_m_misplant")
         if r is None or m is None:
-            out.append((f"LB1 {sp}", False, "NOT RUN"))
+            out.append((f"LB1 {name}", False, "NOT RUN"))
             continue
         n = None if r["w"] is None else round(r["w"])
         ok = r["rc"] == "0" and r["w"] is not None and abs(r["w"] - n) <= BAR_COUNT and r["d"] is not None and abs(r["d"] - 1) <= BAR_COUNT
         okm = m["rc"] == "1" and m["d"] is not None and abs(m["d"]) <= BAR_COUNT and m["w"] is not None and r["w"] is not None and abs(m["w"] - r["w"]) <= BAR_COUNT
-        out.append((f"LB1 {sp}", ok and okm, f"count {r['w']}, planted difference {r['d']} (expected 1), rc {r['rc']}; misplant: rc {m['rc']} (expected 1), difference {m['d']} (expected 0), count {m['w']}"))
+        out.append((f"LB1 {name}", ok and okm, f"Re {rr}, Im {ii}: count {r['w']}, planted difference {r['d']} (expected 1), rc {r['rc']}; misplant: rc {m['rc']} (expected 1), difference {m['d']} (expected 0), count {m['w']}"))
         if ok and okm:
-            cnt[sp] = n
-    if LB_STARS[0] in cnt:
+            cnt[name] = n
+    anchor = "lb_" + LB_STARS[0]
+    if anchor in cnt:
         need = 2 if mut == "anchor_off" else 1
-        out.append((f"LB2 anchor {LB_STARS[0]} holds the tracked s1", cnt[LB_STARS[0]] >= need, f"count {cnt[LB_STARS[0]]} against at least {need}"))
+        out.append((f"LB2 anchor {LB_STARS[0]} holds the tracked s1", cnt[anchor] >= need, f"count {cnt[anchor]} against at least {need}"))
     for n_, ok, d in out:
         say(f"{'PASS' if ok else 'FAIL'}  {n_}: {d}")
     bad = sum(not ok for _, ok, _ in out)
     say(f"{len(out) - bad} of {len(out)} loss-box checks pass; counts {cnt}")
-    if LB_STARS[0] in cnt:
+    if anchor in cnt:
         for sp in LB_STARS[1:]:
-            if sp in cnt:
-                d = cnt[sp] - cnt[LB_STARS[0]]
-                say(f"READING {sp}: count {cnt[sp]} against the anchor's {cnt[LB_STARS[0]]}: " + ("equal (a zero count unchanged in the box)" if d == 0 else f"{'fallen' if d < 0 else 'risen'} by {abs(d)}"))
+            if "lb_" + sp in cnt:
+                d = cnt["lb_" + sp] - cnt[anchor]
+                say(f"READING {sp}: count {cnt['lb_' + sp]} against the anchor's {cnt[anchor]}: " + ("equal (a zero count unchanged in the box)" if d == 0 else f"{'fallen' if d < 0 else 'risen'} by {abs(d)}"))
     return 1 if bad else 0
 
 
 def cmd_lbjobs(a):
-    txt = "".join(f"{n}|{c}\n" for n, c in lb_jobs())
+    txt = "".join(f"{n}|{c}\n" for n, c in lb_jobs(tuple(a.only.split(",")) if a.only else None))
     if a.out:
         open(a.out, "w").write(txt)
     print(txt, end="")
@@ -644,9 +656,11 @@ def main():
     di.add_argument("--mutate", default=None)
     lj = sp.add_parser("lbjobs")
     lj.add_argument("--out", default=None)
+    lj.add_argument("--only", default=None, help="name prefixes, comma-separated (lb_, ln)")
     lb = sp.add_parser("lossbox")
     lb.add_argument("--root", default=None, help="folder with logs/ and done/ (default $R512)")
     lb.add_argument("--mutate", default=None)
+    lb.add_argument("--wide-only", dest="wide_only", action="store_true", help="skip the localization boxes (ln*)")
     a = ap.parse_args()
     MUTATE = getattr(a, "mutate", None)
     if MUTATE == "round_end" and hasattr(a, "end"):                               # the end of the track is the star of alpha_0 rounded to 4 digits, 1.0096
