@@ -2,8 +2,10 @@
 """Box-free s_min(v) of the Alcubierre Witten operator to 40 v_c, per J_z sector, with a certificate for every v (#97).
 
     python3 zero_modes_sectors.py planted [--mutate=NAME]
-    python3 zero_modes_sectors.py scan --sigma=2 --m=0.5 --sign=-1 --out=FILE.json [--to=40]   the certified scan of one sector and sign
+    python3 zero_modes_sectors.py scan --sigma=2 --m=0.5 --sign=-1 --out=FILE.json [--to=40] [--at=40,70] [--rout=800] [--nth=24]
+                                                                   the certified scan of one sector and sign
     python3 zero_modes_sectors.py report --raw=DIR [--mutate=NAME]                               the checks declared in the raw README
+    python3 zero_modes_sectors.py report526 --raw=RAWROOT [--mutate=swap_m|res_off]              #526: sectors 7/2, 9/2 and m = 1/2 to 100 v_c
     python3 zero_modes_sectors.py qep --sigma=2 --m=0.5 --out=FILE.json [--mu=1e-6]            the quadratic-problem certificate (small n only)
 
 s_min(v) = inf ||(S - v M) psi|| / ||S psi|| over psi in H^1-dot, S = sigma.grad, M = tau/2, tau = -f'(r) cos(theta), f the tanh warp
@@ -199,7 +201,8 @@ def cmd_scan(o):
     Lc = L / 20 if MUT == "lip" else L
     V = float(o.get("to", 40.0)) * vc
     rng = np.random.default_rng(97)
-    extra = [t * vc for t in (1, 4, 10) if t * vc <= V]
+    at = [float(x) for x in str(o.get("at", "")).split(",") if x]           # further speeds sampled exactly (v / v_c)
+    extra = sorted(t * vc for t in {1.0, 4.0, 10.0, *at} if t * vc <= V)
     rows, v, k = [], 0.0, 0
     while True:
         Q = np.eye(n) - (sgn * v) * A + v * v * Gt
@@ -349,6 +352,32 @@ def cmd_report(o):
                 worst = min(worst, s_ - min(lows))
         check("SECT", f"sigma R {sR:g}: the top sector m = {ms[-1]:g} exceeds the lower sectors' least s_min by {MARGIN:g} at every sampled v",
               worst >= MARGIN, f"least margin {worst:.4f}")
+        # post hoc, not gated: s_min = 1 in every sector at v = 0, so the declared SECT cannot hold there
+        worst1, tw, order = 9.0, None, []
+        for rt in top:
+            for t, s_, _ in rt["rows"]:
+                if t < 1:
+                    continue
+                lows = [np.interp(t, [x[0] for x in rl["rows"]], [x[1] for x in rl["rows"]]) for rl in low]
+                if s_ - min(lows) < worst1:
+                    worst1, tw = s_ - min(lows), t
+        for r in scans:
+            if r["sigma"] != sR:
+                continue
+            for rl in scans:
+                if rl["sigma"] != sR or rl["sign"] != r["sign"] or rl["m"] >= r["m"]:
+                    continue
+                for t, s_, _ in r["rows"]:
+                    if t > 0 and s_ <= np.interp(t, [x[0] for x in rl["rows"]], [x[1] for x in rl["rows"]]):
+                        order.append(f"m {r['m']:g} {r['sign']:+d} at v/vc {t:.3f}")
+                        break
+        print(f"SECT-POST (post hoc, not gated): sigma R {sR:g}: least margin of m = {ms[-1]:g} over sampled v >= v_c {worst1:.4f} "
+              f"at v/vc {tw:.3f}; s_min rises with m at every sampled v > 0 in each sign: {'yes' if not order else 'no, ' + '; '.join(order)}")
+    print("s_min at v/vc = 1, 4, 10 (sampled) and 40 (last sample):")
+    for r in sorted(scans, key=lambda r: (r["sigma"], r["m"], r["sign"])):
+        at = {round(t, 9): s_ for t, s_, _ in r["rows"]}
+        print(f"  sigma {r['sigma']:g} m {r['m']:g} {r['sign']:+d}: " + "  ".join(f"{t:g}: {at.get(t, float('nan')):.6f}" for t in (1, 4, 10))
+              + f"  {r['rows'][-1][0]:g}: {r['rows'][-1][1]:.6f}")
     if scans:
         g = min(scans, key=lambda r: r["smin_min"])
         print(f"MIN (reported): least s_min {g['smin_min']:.6f} at sigma R {g['sigma']:g}, m {g['m']:g}, sign {g['sign']:+d}, v/vc {g['t_at_min']:.3f}")
@@ -356,11 +385,125 @@ def cmd_report(o):
     return 0 if ok else 1
 
 
+RES_TOL = 0.01                                             # #526's declared relative bar between discretizations
+RES_AT = (10.0, 40.0, 70.0, 100.0)
+
+
+def cmd_report526(o):
+    """#526's checks (declared in I526-win/README.md): RAW/I526-win/{runs7,runs100,res_rout,res_nth}, with RAW/I97-win/runs
+    for m = 1/2 to 5/2. Mutations: `swap_m` relabels m = 1/2 as 9/2 (ORDER fails), `res_off` raises the finer scans by 2 % (RES fails)."""
+    import glob
+    root = o["raw"]
+
+    def load(sub):
+        return [json.load(open(f)) for f in sorted(glob.glob(os.path.join(root, sub, "scan_*.json")))]
+    old, s7, s100, srout, snth = (load("I97-win/runs"), load("I526-win/runs7"), load("I526-win/runs100"),
+                                  load("I526-win/res_rout"), load("I526-win/res_nth"))
+    if MUT == "res_off":
+        for r in srout + snth:
+            r["rows"] = [[t, s_ * 1.02, d] for t, s_, d in r["rows"]]
+    ok = True
+
+    def check(cid, text, cond, detail):
+        nonlocal ok
+        ok &= bool(cond)
+        print(f"{cid} {'PASS' if cond else 'FAIL'}: {text}: {detail}")
+    new = s7 + s100 + srout + snth
+    print("set       sigma  m    sign  n      L       samples  reached  to     least s    at v/vc")
+    for name, rs in (("runs7", s7), ("runs100", s100), ("res_rout", srout), ("res_nth", snth)):
+        for r in sorted(rs, key=lambda r: (r["sigma"], r["m"], r["sign"])):
+            print(f"{name:<9} {r['sigma']:<6g} {r['m']:<4g} {r['sign']:+d}    {r['n']:<6d} {r['lip']:.4f}  {len(r['rows']):<8d} "
+                  f"{str(r['reached']):<8} {r['V'] / r['vc']:<6g} {r['smin_min']:.6f}   {r['t_at_min']:.3f}")
+    bad = []
+    for r in new:
+        rows = r["rows"]
+        if not r["reached"] or abs(rows[-1][0] * r["vc"] - r["V"]) > 1e-9 * r["V"]:
+            bad.append(f"sigma {r['sigma']:g} m {r['m']:g} {r['sign']:+d}: ends at v/vc {rows[-1][0]:.3f}")
+        for (t0, s0, _), (t1, s1, _) in zip(rows[:-1], rows[1:]):
+            if s0 <= r["target"] or (t1 - t0) * r["vc"] > (s0 - r["target"]) / r["lip_claimed"] * (1 + 1e-12) + 1e-12:
+                bad.append(f"sigma {r['sigma']:g} m {r['m']:g} {r['sign']:+d}: step at v/vc {t0:.4f}")
+                break
+    check("CERT", f"each of the {len(new)} scans reaches its end and every step lies inside its certified cone (s_min > {TARGET:g})",
+          len(new) == 16 and not bad, "; ".join(bad) or f"{len(new)} scans")
+    bad = [f"sigma {r['sigma']:g} m {r['m']:g} {r['sign']:+d}" for r in new
+           if max(abs(s1 - s0) / ((t1 - t0) * r["vc"]) for (t0, s0, _), (t1, s1, _) in zip(r["rows"][:-1], r["rows"][1:])) > r["lip_claimed"] * (1 + 1e-9)]
+    check("LIP", "no measured slope between samples exceeds the claimed L", not bad, "; ".join(bad) or "all")
+    diffs = [abs(row[1] - row[2]) for r in new for row in r["rows"] if row[2] is not None]
+    check("LZ", "Lanczos equals the dense solver within 1e-9 where both ran", diffs and max(diffs) <= 1e-9,
+          f"{len(diffs)} samples, max diff {max(diffs) if diffs else float('nan'):.1e}")
+    sect = [dict(r) for r in old + s7]
+    if MUT == "swap_m":
+        for r in sect:
+            if r["m"] == 0.5:
+                r["m"] = 4.5
+            elif r["m"] == 4.5:
+                r["m"] = 0.5
+
+    def curve(r):
+        return [x[0] for x in r["rows"]], [x[1] for x in r["rows"]]
+    bad, marg = [], {}
+    for sR in (2.0, 4.0):
+        for sgn in (-1, 1):
+            rs = sorted((r for r in sect if r["sigma"] == sR and r["sign"] == sgn), key=lambda r: r["m"])
+            if [r["m"] for r in rs] != [0.5, 1.5, 2.5, 3.5, 4.5]:
+                bad.append(f"sigma {sR:g} {sgn:+d}: sectors {[r['m'] for r in rs]}")
+                continue
+            ts = sorted({t for r in rs for t in curve(r)[0] if 1.0 <= t <= 40.0})
+            for t in ts:
+                vals = [float(np.interp(t, *curve(r))) for r in rs]
+                if any(b <= a for a, b in zip(vals[:-1], vals[1:])):
+                    bad.append(f"sigma {sR:g} {sgn:+d} at v/vc {t:.3f}")
+                    break
+                marg[(sR, sgn)] = min(marg.get((sR, sgn), 9.0), min(vals[3:]) - vals[0])
+    check("ORDER", "s_min rises strictly with m = 1/2, 3/2, 5/2, 7/2, 9/2 at every sampled v in [v_c, 40 v_c], each sigma R and sign",
+          not bad, "; ".join(bad) or "all four (sigma R, sign)")
+    low = min(marg.values()) if marg else float("nan")
+    check("MARG", "m = 7/2 and 9/2 exceed m = 1/2 of the same sign by 0.05 at every sampled v in [v_c, 40 v_c]", marg and low >= 0.05,
+          ", ".join(f"sigma {k[0]:g} {k[1]:+d}: {v:.4f}" for k, v in sorted(marg.items())))
+    o97 = {(r["sigma"], r["m"], r["sign"]): r for r in old}
+    bad = []
+    for r in s100:
+        ref = o97.get((r["sigma"], r["m"], r["sign"]))
+        at = {round(t, 9): s_ for t, s_, _ in r["rows"]}
+        if ref is None or 40.0 not in at or abs(at[40.0] - ref["rows"][-1][1]) > 1e-9:
+            bad.append(f"sigma {r['sigma']:g}: {at.get(40.0, float('nan')):.9f} against {ref['rows'][-1][1] if ref else float('nan'):.9f}")
+    check("X40", "each 100 v_c scan's sample at 40 v_c equals #97's within 1e-9", len(s100) == 2 and not bad,
+          "; ".join(bad) or f"{len(s100)} scans")
+    base = {(r["sigma"], r["m"], r["sign"]): r for r in s100}
+    lines, bad = [], []
+    for name, rs in (("rout 1600", srout), ("nth 32", snth)):
+        for r in rs:
+            b = base.get((r["sigma"], r["m"], r["sign"]))
+            atr = {round(t, 9): s_ for t, s_, _ in r["rows"]}
+            atb = {round(t, 9): s_ for t, s_, _ in b["rows"]} if b else {}
+            for t in [float(x) for x in str(o.get("res_at", "")).split(",") if x] or RES_AT:    # --res_at: dry runs only
+                if t not in atr or t not in atb:
+                    bad.append(f"{name}: no sample at {t:g}")
+                    continue
+                rel = atr[t] / atb[t] - 1
+                lines.append(f"{name} sigma {r['sigma']:g} at {t:g}: {atr[t]:.6f} vs {atb[t]:.6f} ({rel:+.2e})")
+                if abs(rel) > RES_TOL:
+                    bad.append(f"{name} at {t:g}: {rel:+.2e}")
+    check("RES", f"the rout 1600 and nth 32 scans equal the default within {RES_TOL:.0%} at v/vc = 10, 40, 70, 100",
+          len(srout) == 1 and len(snth) == 1 and not bad, "; ".join(bad) or "all")
+    for x in lines:
+        print("  " + x)
+    print("s_min at v/vc = 40, 70, 100 (runs100):")
+    for r in s100:
+        at = {round(t, 9): s_ for t, s_, _ in r["rows"]}
+        print(f"  sigma {r['sigma']:g} m {r['m']:g} {r['sign']:+d}: " + "  ".join(f"{t:g}: {at.get(t, float('nan')):.6f}" for t in (40, 70, 100)))
+    g = min(new, key=lambda r: r["smin_min"]) if new else None
+    if g:
+        print(f"MIN (reported): least s_min {g['smin_min']:.6f} at sigma R {g['sigma']:g}, m {g['m']:g}, sign {g['sign']:+d}, v/vc {g['t_at_min']:.3f}")
+    print(f"report526: {'PASS' if ok else 'FAIL'}" + (f" (mutation {MUT})" if MUT else ""))
+    return 0 if ok else 1
+
+
 def main():
     global MUT
     o = dict(a.lstrip("-").split("=", 1) if "=" in a else (a.lstrip("-"), True) for a in sys.argv[2:])
     MUT = o.get("mutate")
-    return {"planted": cmd_planted, "samples": cmd_samples, "qep": cmd_qep, "scan": cmd_scan, "report": cmd_report}[sys.argv[1]](o)
+    return {"planted": cmd_planted, "samples": cmd_samples, "qep": cmd_qep, "scan": cmd_scan, "report": cmd_report, "report526": cmd_report526}[sys.argv[1]](o)
 
 
 if __name__ == "__main__":
