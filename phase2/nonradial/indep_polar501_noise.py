@@ -12,6 +12,8 @@ rounding rms 3.4e-8) must move s by 0.1 to 10 times the projected rms shift for 
 Run:  python indep_polar501_noise.py --case mini|t10 --N 541 --L 60 [--eps 1e-10] [--seeds 1,2,3] [--s0 S]
 Prints one RESULT line per seed (eps = 0 first), the float32 run, a PROJECTED line and a LINEARITY line.
 Exit 1 when the projected Re s shift exceeds --bar (default 1e-6) or the linearity check fails.
+--mutate=epsscale  applies the noise at 1e6 times the stated eps while the projection still divides by the stated eps
+                   (a bookkeeping error in the noise amplitude); the linearity check must then fail.
 """
 import argparse, sys, time
 import numpy as np
@@ -22,6 +24,7 @@ class NoisyProblem(ip.Problem):
     eps = 0.0
     xi = None
     round32 = False
+    amp = 1.0
 
     def assemble(self, s):
         M = super().assemble(s)
@@ -32,7 +35,7 @@ class NoisyProblem(ip.Problem):
                 rng = np.random.default_rng(self.seed)
                 self.xi = rng.normal(size=M.shape) + 1j * rng.normal(size=M.shape)
             nz = M != 0
-            M = np.where(nz, M * (1 + self.eps * self.xi), 0)
+            M = np.where(nz, M * (1 + self.amp * self.eps * self.xi), 0)
         return M
 
 
@@ -47,6 +50,7 @@ def main():
     ap.add_argument('--s0', type=complex, default=None)
     ap.add_argument('--bar', type=float, default=1e-6)
     ap.add_argument('--drop', default='3,5,1')
+    ap.add_argument('--mutate', default=None, choices=['epsscale'])
     a = ap.parse_args()
     bg = ip.load_bg(a.case)
     drop = tuple(int(v) for v in a.drop.split(','))
@@ -55,6 +59,7 @@ def main():
     for seed in [0] + [int(v) for v in a.seeds.split(',')]:
         P = NoisyProblem(bg, ell=2, N=a.N, L=a.L, rfar=a.rfar, drop=drop)
         P.eps = 0.0 if seed == 0 else a.eps
+        P.amp = 1e6 if a.mutate == 'epsscale' else 1.0
         P.seed = seed
         t0 = time.time()
         s, z, hist = P.solve(s0, verbose=False)
