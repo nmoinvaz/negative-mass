@@ -224,7 +224,8 @@ def load_bg(case, **kw):
         return bg
     if case == 't10':
         import os
-        return bgm.SnapBG(os.path.expanduser('~/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz'))
+        snap = os.environ.get('I501_SNAP', '~/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz')
+        return bgm.SnapBG(os.path.expanduser(snap))
     raise ValueError(case)
 
 
