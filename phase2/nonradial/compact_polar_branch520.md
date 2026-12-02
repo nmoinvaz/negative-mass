@@ -15,7 +15,8 @@ cut Re s = 0 onto the other sheet of k- and decays (Re s = -2.61e-2 at 1.0100). 
 
 On the physical sheet the box counts agree: +1 at 1.0128 (and in the wide W box at 1.0131), and 0 at every star from 1.0125 to 1.0100
 (CB boxes at 1.0125, 1.0122, 1.0119, 1.0118, 1.0112, 1.0106, 1.0100; W boxes at 1.0118 and 1.0100). The old (theta = 0) D, which is
-the physical sheet, has a zero at the ray root of 1.0128 (|ray - old| 5.10e-10) and none at 1.0118, 1.0112 and 1.0100.
+the physical sheet, vanishes at the ray root of 1.0128 (|ray - old| 5.10e-10, ratio 6.7e-07) and does not at the ray roots of 1.0118, 1.0112 and 1.0100
+(ratio 1.26, 1.03, 0.79; its secant ends at |D_0| 4.9e-03 to 1.1e-02, not converged).
 
 ## What ran
 
@@ -27,7 +28,7 @@ the physical sheet, has a zero at the ray root of 1.0128 (|ray - old| 5.10e-10) 
 | noise probe, projected D | the frozen D is noise at Im s >= 0.320, Re s ~ 7e-4; reroot of the 8 frozen roots 8 of 8 (max 1.5e-13) | 0 | |
 | refinement track 1.0131 to 1.0118 (projected D, steps 0.0003) | 6 stars; 13 of 14 checks | 0 (report 1) | 2 h 36 |
 | X1 (old D at the ray root) 1.0300 to 1.0128 | 7 of 7 pass; 1.0128 took 24 min | 0 | up to 24 min |
-| X1 at 1.0118, 1.0112, 1.0100 | old D has no zero (expected on the other sheet); 1.0125 not run (R_s about 4e5) | 1 | up to 19 min |
+| X1 at 1.0118, 1.0112, 1.0100 | old D does not vanish at the ray root (expected on the other sheet); 1.0125 not run (R_s about 4e5) | 1 | up to 19 min |
 | `boxcheck` p_ (7 CB, 3 W) and q_ (4 CB), each box with `misplant` and `reverse` | 10 of 10 and 4 of 4; `cb_off` leaves 3 of 10 and 0 of 4, `w_off` leaves 7 of 10 | 0; mutations 1 | q_ plain runs 9 to 23 min |
 | K1 on both tracks | 4 of 8 and 2 of 6 (reading at Re s < 0, below) | 1 | 1 min |
 
@@ -40,7 +41,7 @@ the physical sheet, has a zero at the ray root of 1.0128 (|ray - old| 5.10e-10) 
 | F7 | 8 variants at every accepted star, spread bar 1e-8 | pass at 11 of 12 stars; **fail** at 1.0131 of the frozen track (6.21e-06, unprojected noise, theta 0.9) |
 | NP-scan | the secant moves the scan's estimate by at most 1e-8 | **fail**: grid edges at 1.0137, 1.0118, 1.0112 (frozen); 1.0128 at 1.53e-08 (refinement) |
 | T1' | start root equals #502's | pass, 7.77e-16 (refinement), 6.10e-10 (frozen) |
-| X1 | old D has the ray root where the physical sheet has one | pass at 1.0128; **fail** at 1.0118, 1.0112, 1.0100 (no zero on the physical sheet) |
+| X1 | old D has the ray root where the physical sheet has one | pass at 1.0128; **fail** at 1.0118, 1.0112, 1.0100 (old D does not vanish at the ray root) |
 | K1 | Re(k- e^(-i theta)) > 0 on the physical branch | pass at 1.0131, 1.0128; **fail** at every star with Re s < 0 (-0.087 to -0.198): a reading, the root is on the continued branch |
 | B1, B3 | box counts as expected, plant +1, `misplant` and `reverse` fire | pass, 14 of 14 (10 p_, 4 q_) |
 | end state | s1 at the dilute star, or the star where it leaves the physical sheet, or the star where it is lost | the crossing is in [1.0125, 1.0128]; no star lost, none given up |
@@ -93,5 +94,5 @@ Re kappa = 0. The projected and the frozen D agree where both are valid (1.0118:
 For the l = 2 polar determinant of the compact phantom star the growing zero s1 can be followed from alpha_0 = 1.0575 to 1.0128
 (numerical evidence). There Im s exceeds 1 - w, the height of the branch point of k- = sqrt(1 + (s + iw)^2). Between 1.0128 and
 1.0125 Re s changes sign: the zero crosses the cut Re s = 0 onto the other sheet of k- and decays. From 1.0125 to 1.0100 the
-physical-sheet boxes (Re s >= 1e-4) count no zero, and the physical-sheet determinant has no zero at the ray root. The
+physical-sheet boxes (Re s >= 1e-4) count no zero, and the physical-sheet determinant does not vanish at the ray root. The
 growing zero therefore does not reach the dilute star alpha_c = 1.0095759485.
