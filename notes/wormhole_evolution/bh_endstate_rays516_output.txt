@@ -1,0 +1,24 @@
+D1 PASS: each dump's least r inside the window and equal to the run's r_min within 1e-6: all 8
+D2 PASS: each r_min equals the stored value of the same code, h and C (I514-win, I516-win) within 1e-6: all 8
+reported:
+  C 0.2 h 0.000156 code 1: least r 0.12274 at x+ 6.5786; e^-f there 4.69e+04
+  C 0.2 h 0.000156 code 2: least r 0.13954 at x+ 6.4087; e^-f there 1.06e+04
+  C 0.2 h 0.000156: the codes part (> 1 %) at x+ 5.8755; |r2 - r1|/r1 at 5.0, 5.5, 6.0: 1.2e-04, 6.4e-04, 2.1e-02
+  C 0.2 h 7.81e-05 code 1: least r 0.12167 at x+ 6.6295; e^-f there 6.97e+04
+  C 0.2 h 7.81e-05 code 2: least r 0.13945 at x+ 6.4386; e^-f there 1.32e+04
+  C 0.2 h 7.81e-05: the codes part (> 1 %) at x+ 5.9235; |r2 - r1|/r1 at 5.0, 5.5, 6.0: 7.5e-05, 4.2e-04, 1.7e-02
+  C 0.2 code 1: its two h part (> 1 %) at x+ 6.6480; at 5.5, 6.0: 5.7e-06, 3.9e-04
+  C 0.2 code 2: its two h part (> 1 %) at x+ 6.5310; at 5.5, 6.0: 2.3e-04, 4.5e-03
+  C 0.2 h 0.000156 code 2: |r_+ field - dr/dx+| max on [4.5, 5.5] 9.4e-06, at the least r 4.2e-02
+  C 0.2 h 7.81e-05 code 2: |r_+ field - dr/dx+| max on [4.5, 5.5] 2.4e-06, at the least r 5.4e-02
+  C 0.3 h 0.000156 code 1: least r 0.07135 at x+ 5.7273; e^-f there 2.29e+04
+  C 0.3 h 0.000156 code 2: least r 0.07847 at x+ 5.7067; e^-f there 8.62e+03
+  C 0.3 h 0.000156: the codes part (> 1 %) at x+ 5.5525; |r2 - r1|/r1 at 5.0, 5.5, 6.0: 1.9e-04, 4.9e-03, 3.4e-01
+  C 0.3 h 7.81e-05 code 1: least r 0.07125 at x+ 5.7367; e^-f there 3.2e+04
+  C 0.3 h 7.81e-05 code 2: least r 0.08370 at x+ 5.6902; e^-f there 4.26e+03
+  C 0.3 h 7.81e-05: the codes part (> 1 %) at x+ 5.5510; |r2 - r1|/r1 at 5.0, 5.5, 6.0: 1.8e-04, 4.8e-03, 1.1e+00
+  C 0.3 code 1: its two h part (> 1 %) at x+ 5.7995; at 5.5, 6.0: 1.0e-04, 1.6e-02
+  C 0.3 code 2: its two h part (> 1 %) at x+ 5.6335; at 5.5, 6.0: 4.8e-05, 5.2e-01
+  C 0.3 h 0.000156 code 2: |r_+ field - dr/dx+| max on [4.5, 5.5] 7.0e-04, at the least r 6.9e-02
+  C 0.3 h 7.81e-05 code 2: |r_+ field - dr/dx+| max on [4.5, 5.5] 2.3e-04, at the least r 1.1e-01
+rays516: PASS

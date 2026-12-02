@@ -103,6 +103,15 @@ Output of record `bh_endstate_converge_output.txt` (`python3 bh_endstate_second.
   code 2 at h = 0.000078125 reads 0.13945 (−0.1 %, settled) and 0.08370 (+6.7 %). At their finest h the codes are 13 % apart at both C.
   CONV1 and XC fail at both C, CONV2 at C = 0.3; every run reads H. So r_min of a small hole scatters by a few per cent with h in each
   code and differs by about 13 % between the codes; the class does not change. The cause is open (#516, part 2).
+- *#516, part 2* (raw `I516b-win` 21d24648; output `bh_endstate_rays516_output.txt` from `python3 bh_endstate_rays516.py
+  --raw=$RAW/I516b-win`; D1 and D2 pass, `--mutate=same_ray` fails). Both codes dumped the ray r_min is read from (the deepest last
+  escaping ray) over x+ in [4.5, 9] at the same two h. They agree to 1×10⁻⁴ at x+ = 5.0 and 5×10⁻⁴ at 5.5, and part beyond 1 % at
+  x+ = 5.9 (C = 0.2) and 5.55 (C = 0.3), where the ray dives to r ≲ 0.17 just after the pulse and e^−f there is 10⁴ to 7×10⁴. Code 1 agrees
+  with itself between h to 4×10⁻⁴ at x+ = 6.0 (C = 0.2). Code 2's carried r_+ field matches the x+ derivative of its own r to 10⁻⁵ before
+  the pulse and departs from it by 0.04 to 0.11 at the least r, more at the finer h. So the 13 % gap is code 2's: its two-route update loses
+  consistency in that strong-field region, and its r_min there is not used. r_min is read from code 1, with its own scatter over its
+  finest three h (1 to 4 %) as the error bar; the second code's checks of the class (horizon or not) stand, since they rest on the
+  boundary and the cut test, not on r_min.
 
 ## #515: pulses narrower than the hole
 
