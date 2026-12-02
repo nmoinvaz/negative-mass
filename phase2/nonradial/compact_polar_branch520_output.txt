@@ -1,0 +1,268 @@
+
+==== planted continuation P12 (runs/plant12_report.txt) ====
+== P12: alpha_0, w, 1 - w, s, Im s / (1 - w), class
+  1.0175  w 0.612321  1-w 0.387679  s = +2.000000e-04 +0.200000000i  Im/(1-w) 0.5159  below the branch point  growing
+  1.015  w 0.645438  1-w 0.354562  s = +2.063750e-04 +0.234560058i  Im/(1-w) 0.6615  below the branch point  growing
+  1.0125  w 0.689155  1-w 0.310845  s = +2.115000e-04 +0.277088921i  Im/(1-w) 0.8914  below the branch point  growing
+  1.0112  w 0.717624  1-w 0.282376  s = +2.136710e-04 +0.302887180i  Im/(1-w) 1.0726  above the branch point  growing
+  1.01  w 0.748315  1-w 0.251685  s = +2.153750e-04 +0.329216161i  Im/(1-w) 1.3080  above the branch point  growing
+  1.009575948  w 0.760300  1-w 0.239700  s = +2.159083e-04 +0.339137008i  Im/(1-w) 1.4148  above the branch point  growing
+== P12 down (plant P12, mutate None), l = 2, params {'STEP0': 0.01, 'HMIN': 0.000625, 'HMAX': 0.0025, 'H0': 0.0025, 'RATIO': 10.0, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_IM': 0.5, 'ref0': 0.028045443497480133, 'A_START': 1.0175, 'A_END': 1.0095759485, 'TAIL': 3, 'REFINE': False, 'PRED': 'cubic through the last four roots', 'METHOD': 'ray', 'THETA': 0.6, 'NSC': 40.0, 'SCAN': {'H0': 0.0001, 'M0': 2, 'M': 2, 'ROUNDS': 5, 'BAR_SCAN': 1e-08, 'BAR_FIT': 0.5}}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.0175 +2.000000000e-04   +0.200000000000  0.0e+00  2.83e-04    nan     4     start       growing         -  ok
+  1.0150 +2.063750000e-04   +0.234560057539  7.2e-22  3.46e-02    1.2     4  accepted       growing         -  ok
+  1.0125 +2.115000000e-04   +0.277088920625  0.0e+00  4.25e-02    1.2     5  accepted       growing         -  ok
+  1.0100 +2.153750000e-04   +0.329216160664  0.0e+00  5.21e-02    1.2     5      jump             -         -  ok
+  1.0112 +2.136710000e-04   +0.302887180439  0.0e+00  2.58e-02    0.6     5  accepted       growing         -  ok
+  1.0100 +2.153750000e-04   +0.329216160664  0.0e+00  2.63e-02    1.0     5  accepted       growing         -  ok
+  1.0096 +2.159082850e-04   +0.339137007619  7.4e-21  9.92e-03    0.4     4  accepted       growing         -  ok
+lost at None; given up at None (None); bracket (alpha_lo, alpha_hi, growing side) None
+PASS  F1 P12 recovered, sequence and rejections: accepted [1.0175, 1.015, 1.0125, 1.0112, 1.01, 1.0095759485] (expected [1.0175, 1.015, 1.0125, 1.0112, 1.01, 1.0095759485]), max error 1.57e-18 (bar 1e-09), rejected [(1.0125, 1.01, 'jump')] (expected [(1.0125, 1.01, 'jump')])
+PASS  F2 P12 bracket: bracket None (expected None)
+PASS  F3 P12 window rule holds on every accepted step: 5 accepted steps
+PASS  F4 P12 reaches 1.0095759485 (down) or stops after its tail past the bracket: reached 1.0095759485
+PASS  P8 P12 predictor starts nearer to the root than the previous root: 5 accepted stars, worst start_err/move 0.005 at 1.0150, max start_err 1.75e-04
+PASS  F5 P12 no star given up at the limit: no star passed the limit
+PASS  F6 P12 star identity at every star: dac max 0.0e+00, dw max 1.1e-10
+PASS  F10 P12 the end of the track is #5's dilute star (alpha_0 = 1.0095759485, w = 0.7603): last accepted star alpha_0 = 1.0095759485, w = 0.760300000 (|dw| 1.1e-10, bar 1e-06)
+PASS  F1 P12 simulator equals the declared sequence (1.015 .. 1.0095759485, 6 stars, rejections [(1.0125, 1.01, 'jump')], bracket None): simulated [1.0175, 1.015, 1.0125, 1.0112, 1.01, 1.0095759485] [(1.0125, 1.01, 'jump')] None
+PASS  NP-scan P12 the secant moves the scan's estimate by at most 1e-08 at every scanned star: 6 scanned stars, max |s - estimate| 5.02e-10
+PASS  NP-fit P12 every round's linear model lands nearer the root than its grid point (ratio <= 0.5) at every scanned star: 25 qualifying rounds (grid point >= 1e-11 and >= 3 resid h from the root), 5 excluded
+PASS  F8' P12 window guard |Im s| <= 0.5 at every attempt: 7 attempts, all equal
+12 of 12 checks pass
+
+==== NPA, NPB (runs/nparith.txt, runs/npb_B.txt); arm A grid-edge result is in runs/nprepeat_A.json ====
+ alpha_0       h  #517 start_err  quadratic err   cubic err  |quad - stored guess|
+  1.0400  0.0050       6.471e-04      6.471e-04   1.957e-04                0.0e+00
+  1.0350  0.0050       1.010e-03      1.010e-03   3.626e-04                0.0e+00
+  1.0300  0.0050       1.654e-03      1.654e-03   6.447e-04                0.0e+00
+  1.0250  0.0050       2.856e-03      2.856e-03   1.202e-03                0.0e+00
+  1.0225  0.0025       1.467e-03      1.467e-03   5.744e-04                0.0e+00
+  1.0200  0.0025       1.179e-03      1.179e-03   3.966e-04                0.0e+00
+  1.0175  0.0025       1.103e-03      1.103e-03   2.192e-04                0.0e+00
+PASS  NPA the recomputed quadratic guess equals #517's stored guess to 1e-12 and its error equals #517's start_err at 7 stars
+PASS  NPB 1.0300 root equals #517's: |s - s_517| 4.14e-15 (bar 1e-08)
+PASS  NPB 1.0250 root equals #517's: |s - s_517| 2.97e-15 (bar 1e-08)
+PASS  NPB 1.0225 root equals #517's: |s - s_517| 3.14e-16 (bar 1e-08)
+PASS  NPB 1.0200 root equals #517's: |s - s_517| 6.94e-16 (bar 1e-08)
+4 of 4 NPB checks pass
+
+==== reroot of the frozen track, projected reading, noproj control, read_shift mutation (runs/reroot_*.json) ====
+reroot_proj: proj True mutate None; 8 of 8 ok; max |new - stored| 1.48e-13
+reroot_noproj: proj False mutate None; 8 of 8 ok; max |new - stored| 1.84e-13
+reroot_noproj_read_shift: proj False mutate read_shift; 0 of 8 ok; max |new - stored| 3.00e-08
+
+==== frozen-D track and its report (runs/real_track_report.txt) ====
+== s1: alpha_0, w, 1 - w, s, Im s / (1 - w), class
+  1.0175  w 0.612321  1-w 0.387679  s = +2.314443e-04 +0.253683780i  Im/(1-w) 0.6544  below the branch point  growing
+  1.015  w 0.645438  1-w 0.354562  s = +2.353376e-04 +0.287599215i  Im/(1-w) 0.8111  below the branch point  growing
+  1.0137  w 0.666580  1-w 0.333420  s = +2.308106e-04 +0.306804514i  Im/(1-w) 0.9202  below the branch point  growing
+  1.0131  w 0.677464  1-w 0.322536  s = +2.232024e-04 +0.315380079i  Im/(1-w) 0.9778  below the branch point  growing
+  1.0118  w 0.703916  1-w 0.296084  s = -2.890909e-03 +0.329658226i  Im/(1-w) 1.1134  above the branch point  decaying
+  1.0112  w 0.717624  1-w 0.282376  s = -7.970225e-03 +0.335014816i  Im/(1-w) 1.1864  above the branch point  decaying
+  1.0106  w 0.732396  1-w 0.267604  s = -1.564698e-02 +0.340001632i  Im/(1-w) 1.2705  above the branch point  decaying
+  1.01  w 0.748315  1-w 0.251685  s = -2.613427e-02 +0.344481652i  Im/(1-w) 1.3687  above the branch point  decaying
+== s1 down (plant None, mutate None), l = 2, params {'STEP0': 0.01, 'HMIN': 0.000625, 'HMAX': 0.0025, 'H0': 0.0025, 'RATIO': 10.0, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_IM': 0.5, 'ref0': 0.02803578200320231, 'A_START': 1.0175, 'A_END': 1.0095759485, 'TAIL': 3, 'REFINE': False, 'PRED': 'cubic through the last four roots', 'METHOD': 'ray', 'THETA': 0.6, 'NSC': 40.0, 'SCAN': {'H0': 0.0001, 'M0': 2, 'M': 2, 'ROUNDS': 5, 'BAR_SCAN': 1e-08, 'BAR_FIT': 0.5}}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.0175 +2.314443011e-04   +0.253683779657  2.4e-13  6.10e-10    nan     6     start       growing         -  ok
+  1.0150 +2.353375811e-04   +0.287599215431  7.0e-14  3.39e-02    1.2     5  accepted       growing  6.76e-13  ok
+  1.0125 -3.479407784e-03   +0.328433748585  3.9e-03  4.10e-02    1.2    42   nonconv             -         -  ok
+  1.0137 +2.308105575e-04   +0.306804514490  1.9e-14  1.92e-02    0.6    13  accepted       growing  4.21e-12  ok
+  1.0112 -3.092198057e-02   +0.344592049578  3.5e-05  4.90e-02    2.5    42   nonconv             -         -  ok
+  1.0125 -2.156995428e-03   +0.325193620746  2.8e-03  1.85e-02    1.0    42   nonconv             -         -  ok
+  1.0131 +2.232023892e-04   +0.315380079233  3.9e-14  8.58e-03    0.4     6  accepted       growing  6.21e-06  ok
+  1.0118 -2.890908883e-03   +0.329658225903  5.2e-16  1.46e-02    1.7    32  accepted      decaying  5.23e-10  ok
+  1.0100 -5.550471074e-02   +0.325263191307  5.5e-07  5.28e-02    3.6    42   nonconv             -         -  ok
+  1.0106 -4.487575305e-02   +0.330853718024  2.9e-06  4.20e-02    2.9    42   nonconv             -         -  ok
+  1.0112 -7.970224625e-03   +0.335014816338  3.4e-16  7.38e-03    0.5    16  accepted      decaying  1.15e-09  ok
+  1.0100 -6.142293556e-02   +0.330706141980  2.7e-07  5.36e-02    7.3    42   nonconv             -         -  ok
+  1.0106 -1.564698434e-02   +0.340001632112  3.3e-16  9.15e-03    1.2     7  accepted      decaying  2.69e-09  ok
+  1.0100 -2.613427267e-02   +0.344481651816  1.9e-15  1.14e-02    1.2    19  accepted      decaying  7.12e-09  ok
+lost at None; given up at None (None); bracket (alpha_lo, alpha_hi, growing side) [1.0118, 1.0131, 'hi']
+PASS  F3 s1 window rule holds on every accepted step: 7 accepted steps
+PASS  F4 s1 reaches 1.0095759485 (down) or stops after its tail past the bracket: reached 1.01; stopped after the bracket [1.0118, 1.0131, 'hi']
+PASS  P8 s1 predictor starts nearer to the root than the previous root: 7 accepted stars, worst start_err/move 0.319 at 1.0112, max start_err 4.06e-03
+PASS  F5 s1 no star given up at the limit: no star passed the limit
+PASS  F6 s1 star identity at every star: dac max 0.0e+00, dw max 1.0e-10
+PASS  T1' s1 start root re-solved on my star equals #502's: |s - s_502| = 6.10e-10 (bar 1e-08)
+PASS  F7 s1 1.0150 variants: spread 6.76e-13 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.0137 variants: spread 4.21e-12 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+FAIL  F7 s1 1.0131 variants: spread 6.21e-06 (bar 1e-08), 1 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.0118 variants: spread 5.23e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class decaying
+PASS  F7 s1 1.0112 variants: spread 1.15e-09 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class decaying
+PASS  F7 s1 1.0106 variants: spread 2.69e-09 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class decaying
+PASS  F7 s1 1.0100 variants: spread 7.12e-09 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class decaying
+FAIL  NP-scan s1 the secant moves the scan's estimate by at most 1e-08 at every scanned star: 7 scanned stars, failing: 1.0137: |s - estimate| 4.38e-04 (grid edge); 1.0118: |s - estimate| 2.38e-03 (grid edge); 1.0112: |s - estimate| 8.84e-04 (grid edge)
+PASS  NP-fit s1 every round's linear model lands nearer the root than its grid point (ratio <= 0.5) at every scanned star: 17 qualifying rounds (grid point >= 1e-11 and >= 3 resid h from the root), 6 excluded
+PASS  F8' s1 window guard |Im s| <= 0.5 at every attempt: 14 attempts, all equal
+14 of 16 checks pass
+
+==== refinement track report (logs/refine_report.log, rc 1) ====
+== s1: alpha_0, w, 1 - w, s, Im s / (1 - w), class
+  1.0131  w 0.677464  1-w 0.322536  s = +2.232024e-04 +0.315380079i  Im/(1-w) 0.9778  below the branch point  growing
+  1.0128  w 0.683204  1-w 0.316796  s = +2.102034e-04 +0.319314852i  Im/(1-w) 1.0080  above the branch point  growing
+  1.0125  w 0.689155  1-w 0.310845  s = -5.965903e-05 +0.322748512i  Im/(1-w) 1.0383  above the branch point  decaying
+  1.0122  w 0.695326  1-w 0.304674  s = -8.751348e-04 +0.325836915i  Im/(1-w) 1.0695  above the branch point  decaying
+  1.0119  w 0.701729  1-w 0.298271  s = -2.285889e-03 +0.328726116i  Im/(1-w) 1.1021  above the branch point  decaying
+  1.0118  w 0.703916  1-w 0.296084  s = -2.890909e-03 +0.329658226i  Im/(1-w) 1.1134  above the branch point  decaying
+== s1 down (plant None, mutate None), l = 2, params {'STEP0': 0.01, 'HMIN': 0.000625, 'HMAX': 0.0003, 'H0': 0.0003, 'RATIO': 10.0, 'REF_FLOOR': 1e-05, 'LIMIT': 7200.0, 'WIN_RE': 0.2, 'WIN_IM': 0.5, 'ref0': 0.008575568117571734, 'A_START': 1.0131, 'A_END': 1.0118, 'TAIL': 3, 'REFINE': False, 'PRED': 'cubic through the last four roots', 'METHOD': 'ray', 'THETA': 0.6, 'NSC': 40.0, 'SCAN': {'H0': 0.0001, 'M0': 2, 'M': 2, 'ROUNDS': 5, 'BAR_SCAN': 1e-08, 'BAR_FIT': 0.5}}
+ alpha_0             Re s              Im s      |D|      move  ratio evals    reason         class    spread  ident
+  1.0131 +2.232023892e-04   +0.315380079233  1.4e-14  7.77e-16    nan     4     start       growing         -  ok
+  1.0128 +2.102034428e-04   +0.319314851523  4.8e-16  3.93e-03    0.5     6  accepted       growing  5.85e-11  ok
+  1.0125 -5.965902687e-05   +0.322748512194  1.4e-15  3.44e-03    0.9     6  accepted      decaying  1.69e-10  ok
+  1.0122 -8.751348458e-04   +0.325836915475  5.4e-16  3.19e-03    0.9     5  accepted      decaying  2.95e-10  ok
+  1.0119 -2.285889338e-03   +0.328726115874  9.8e-16  3.22e-03    1.0     5  accepted      decaying  4.57e-10  ok
+  1.0118 -2.890908883e-03   +0.329658225903  2.2e-16  1.11e-03    0.3     5  accepted      decaying  5.23e-10  ok
+lost at None; given up at None (None); bracket (alpha_lo, alpha_hi, growing side) [1.0125, 1.0128, 'hi']
+PASS  F3 s1 window rule holds on every accepted step: 5 accepted steps
+PASS  F4 s1 reaches 1.0118 (down) or stops after its tail past the bracket: reached 1.0118
+PASS  P8 s1 predictor starts nearer to the root than the previous root: 5 accepted stars, worst start_err/move 0.116 at 1.0122, max start_err 3.69e-04
+PASS  F5 s1 no star given up at the limit: no star passed the limit
+PASS  F6 s1 star identity at every star: dac max 0.0e+00, dw max 1.0e-10
+PASS  T1' s1 start root re-solved on my star equals #502's: |s - s_502| = 7.77e-16 (bar 1e-08)
+PASS  F7 s1 1.0128 variants: spread 5.85e-11 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+PASS  F7 s1 1.0125 variants: spread 1.69e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class decaying
+PASS  F7 s1 1.0122 variants: spread 2.95e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class decaying
+PASS  F7 s1 1.0119 variants: spread 4.57e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class decaying
+PASS  F7 s1 1.0118 variants: spread 5.23e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class decaying
+FAIL  NP-scan s1 the secant moves the scan's estimate by at most 1e-08 at every scanned star: 5 scanned stars, failing: 1.0128: |s - estimate| 1.53e-08
+PASS  NP-fit s1 every round's linear model lands nearer the root than its grid point (ratio <= 0.5) at every scanned star: 15 qualifying rounds (grid point >= 1e-11 and >= 3 resid h from the root), 10 excluded
+PASS  F8' s1 window guard |Im s| <= 0.5 at every attempt: 6 attempts, all equal
+13 of 14 checks pass
+
+==== K1, frozen track (runs/kmin_real.txt) ====
+alpha_0 = 1.0175  Im s/(1-w) 0.6544  k- = +5.0004e-01 +0.000401i  k+ = +0.933477 -8.892e-05i  Re(k- e^-i th) +0.41292  Re(k+ e^-i th) +0.77038  T_s 93.3 rate 0.42882 T_z 607.8  ok
+alpha_0 = 1.015  Im s/(1-w) 0.8111  k- = +3.5978e-01 +0.000610i  k+ = +0.933783 -9.018e-05i  Re(k- e^-i th) +0.29728  Re(k+ e^-i th) +0.77063  T_s 127.3 rate 0.31411 T_z 542.1  ok
+alpha_0 = 1.0137  Im s/(1-w) 0.9202  k- = +2.2918e-01 +0.000980i  k+ = +0.933039 -8.900e-05i  Re(k- e^-i th) +0.18970  Re(k+ e^-i th) +0.77002  T_s 192.0 rate 0.20828 T_z 511.3  ok
+alpha_0 = 1.0131  Im s/(1-w) 0.9778  k- = +1.1943e-01 +0.001855i  k+ = +0.932146 -8.670e-05i  Re(k- e^-i th) +0.09962  Re(k+ e^-i th) +0.76928  T_s 327.1 rate 0.12229 T_z 498.8  ok
+alpha_0 = 1.0118  Im s/(1-w) 1.1134  k- = +1.1425e-02 -0.261530i  k+ = +0.927330 +1.167e-03i  Re(k- e^-i th) -0.13824  Re(k+ e^-i th) +0.76602  T_s 268.7 rate 0.14886 T_z 485.4  FAIL
+alpha_0 = 1.0112  Im s/(1-w) 1.1864  k- = +2.5455e-02 -0.329595i  k+ = +0.923951 +3.300e-03i  Re(k- e^-i th) -0.16509  Re(k+ e^-i th) +0.76443  T_s 226.9 rate 0.17630 T_z 488.2  FAIL
+alpha_0 = 1.0106  Im s/(1-w) 1.2705  k- = +4.3089e-02 -0.389420i  k+ = +0.919954 +6.674e-03i  Re(k- e^-i th) -0.18432  Re(k+ e^-i th) +0.76304  T_s 204.2 rate 0.19587 T_z 496.8  FAIL
+alpha_0 = 1.01  Im s/(1-w) 1.3687  k- = +6.4240e-02 -0.444576i  k+ = +0.915278 +1.153e-02i  Re(k- e^-i th) -0.19801  Re(k+ e^-i th) +0.76192  T_s 190.7 rate 0.20979 T_z 512.6  FAIL
+4 of 8 K1 checks pass
+
+==== K1, refinement (logs/refine_kmin.log, rc 1) and k_sign mutation ====
+alpha_0 = 1.0131  Im s/(1-w) 0.9778  k- = +1.1943e-01 +0.001855i  k+ = +0.932146 -8.670e-05i  Re(k- e^-i th) +0.09962  Re(k+ e^-i th) +0.76928  T_s 327.1 rate 0.12229 T_z 498.8  ok
+alpha_0 = 1.0128  Im s/(1-w) 1.0080  k- = +2.9647e-03 +0.071080i  k+ = +0.931442 -8.212e-05i  Re(k- e^-i th) +0.04258  Re(k+ e^-i th) +0.76871  T_s 896.2 rate 0.04463 T_z 493.3  ok
+alpha_0 = 1.0125  Im s/(1-w) 1.0383  k- = +3.9010e-04 -0.154752i  k+ = +0.930455 +2.349e-05i  Re(k- e^-i th) -0.08706  Re(k+ e^-i th) +0.76795  T_s 418.1 rate 0.09567 T_z 489.1  FAIL
+alpha_0 = 1.0122  Im s/(1-w) 1.0695  k- = +4.3200e-03 -0.206863i  k+ = +0.929235 +3.480e-04i  Re(k- e^-i th) -0.11324  Re(k+ e^-i th) +0.76713  T_s 324.9 rate 0.12310 T_z 486.5  FAIL
+alpha_0 = 1.0119  Im s/(1-w) 1.1021  k- = +9.4659e-03 -0.248840i  k+ = +0.927834 +9.190e-04i  Re(k- e^-i th) -0.13269  Re(k+ e^-i th) +0.76629  T_s 279.4 rate 0.14317 T_z 485.4  FAIL
+alpha_0 = 1.0118  Im s/(1-w) 1.1134  k- = +1.1425e-02 -0.261530i  k+ = +0.927330 +1.167e-03i  Re(k- e^-i th) -0.13824  Re(k+ e^-i th) +0.76602  T_s 268.7 rate 0.14886 T_z 485.4  FAIL
+2 of 6 K1 checks pass
+alpha_0 = 1.0131  Im s/(1-w) 0.9778  k- = +1.1943e-01 +0.001855i  k+ = +0.932146 -8.670e-05i  Re(k- e^-i th) +0.09752  Re(k+ e^-i th) +0.76938  ok
+alpha_0 = 1.0128  Im s/(1-w) 1.0080  k- = +2.9647e-03 +0.071080i  k+ = +0.931442 -8.212e-05i  Re(k- e^-i th) -0.03769  Re(k+ e^-i th) +0.76880  FAIL
+alpha_0 = 1.0125  Im s/(1-w) 1.0383  k- = +3.9010e-04 -0.154752i  k+ = +0.930455 +2.349e-05i  Re(k- e^-i th) +0.08770  Re(k+ e^-i th) +0.76792  ok
+alpha_0 = 1.0122  Im s/(1-w) 1.0695  k- = +4.3200e-03 -0.206863i  k+ = +0.929235 +3.480e-04i  Re(k- e^-i th) +0.12037  Re(k+ e^-i th) +0.76673  ok
+alpha_0 = 1.0119  Im s/(1-w) 1.1021  k- = +9.4659e-03 -0.248840i  k+ = +0.927834 +9.190e-04i  Re(k- e^-i th) +0.14832  Re(k+ e^-i th) +0.76526  ok
+alpha_0 = 1.0118  Im s/(1-w) 1.1134  k- = +1.1425e-02 -0.261530i  k+ = +0.927330 +1.167e-03i  Re(k- e^-i th) +0.15710  Re(k+ e^-i th) +0.76470  ok
+5 of 6 K1 checks pass (mutation k_sign)
+
+==== X1: 1.0128 and its mutations (logs/x1_1.0128*.log) ====
+PASS  X1 1.0128: |ray - old| 5.10e-10 (bar 1e-08); |old - s0| 5.10e-10; |D_0(s0)|/|D_0(s0 + 0.001)| 6.7e-07 (bar 0.01); |D| ray 2.9e-15 old 4.7e-16; last step ray 1.0e-17 old 1.9e-15
+1 of 1 X1 checks pass
+FAIL  X1 1.0128: |ray - old| 3.04e-08 (bar 1e-08); |old - s0| 5.10e-10; |D_0(s0)|/|D_0(s0 + 0.001)| 6.7e-07 (bar 0.01); |D| ray 2.9e-15 old 4.7e-16; last step ray 1.0e-17 old 1.9e-15
+0 of 1 X1 checks pass (mutation x1_shift)
+FAIL  X1 1.0128: |ray - old| 5.10e-10 (bar 1e-08); |old - s0| 5.10e-10; |D_0(s0)|/|D_0(s0 + 0.001)| 1.0e+00 (bar 0.01); |D| ray 2.9e-15 old 4.7e-16; last step ray 1.0e-17 old 1.9e-15
+0 of 1 X1 checks pass (mutation x1_ref)
+
+==== X1 tables of the other stars, noise probe (runs/part4_tables.md, runs/noise_probe.txt) ====
+### Real track (ray D, `--variants=v8`)
+
+| alpha_0 | Re s | Im s | 1 - w | Im s / (1 - w) | class | F7 spread |
+|---------|------|------|-------|----------------|-------|-----------|
+| 1.0175 | +2.3144e-04 | 0.253684 | 0.3877 | 0.6544 | growing |  |
+| 1.0150 | +2.3534e-04 | 0.287599 | 0.3546 | 0.8111 | growing | 6.76e-13 |
+| 1.0137 | +2.3081e-04 | 0.306805 | 0.3334 | 0.9202 | growing | 4.21e-12 |
+| 1.0131 | +2.2320e-04 | 0.315380 | 0.3225 | 0.9778 | growing | 6.21e-06 |
+| 1.0118 | -2.8909e-03 | 0.329658 | 0.2961 | 1.1134 | decaying | 5.23e-10 |
+| 1.0112 | -7.9702e-03 | 0.335015 | 0.2824 | 1.1864 | decaying | 1.15e-09 |
+| 1.0106 | -1.5647e-02 | 0.340002 | 0.2676 | 1.2705 | decaying | 2.69e-09 |
+| 1.0100 | -2.6134e-02 | 0.344482 | 0.2517 | 1.3687 | decaying | 7.12e-09 |
+
+bracket [1.0118, 1.0131, 'hi'], reached 1.01, lost_at None, given_up_at None, reason None
+
+### X1: ray root against the old (theta = 0) D
+
+| alpha_0 | abs(ray - old) | abs(old - s0) | abs(D_0(s0)) / abs(D_0(s0 + 1e-3)) | old secant evals | old secant seconds | old abs(D_0) at its end |
+|---------|----------------|---------------|--------------------------------------|------------------|--------------------|-------------------------|
+| 1.0150 | 5.84e-10 | 5.84e-10 | 2.65e-06 | 7 | 28 | 5.6e-13 |
+| 1.0137 | 5.55e-10 | 5.55e-10 | 1.70e-06 | 5 | 25 | 4.7e-14 |
+| 1.0131 | 5.31e-10 | 5.31e-10 | 1.05e-06 | 5 | 41 | 2.6e-14 |
+| 1.0118 | 2.65e-04 | 2.65e-04 | 1.26e+00 | 42 | 2658 | 4.9e-03 |
+| 1.0112 | 3.67e-04 | 3.67e-04 | 1.03e+00 | 42 | 1116 | 8.5e-03 |
+| 1.0100 | 2.41e-03 | 2.41e-03 | 7.93e-01 | 42 | 431 | 1.1e-02 |
+
+### K1: k- on the physical branch and the rotated rates
+
+| alpha_0 | Re k- | Im k- | Re(k+ e^(-i theta)) | Re(k- e^(-i theta)) | ray length T (scalar) |
+|---------|-------|-------|---------------------|---------------------|-----------------------|
+| 1.0175 | +0.5000 | +0.0004 | +0.7704 | +0.4129 | 93.3 |
+| 1.0150 | +0.3598 | +0.0006 | +0.7706 | +0.2973 | 127.3 |
+| 1.0137 | +0.2292 | +0.0010 | +0.7700 | +0.1897 | 192.0 |
+| 1.0131 | +0.1194 | +0.0019 | +0.7693 | +0.0996 | 327.1 |
+| 1.0118 | +0.0114 | -0.2615 | +0.7660 | -0.1382 | 268.7 |
+| 1.0112 | +0.0255 | -0.3296 | +0.7644 | -0.1651 | 226.9 |
+| 1.0106 | +0.0431 | -0.3894 | +0.7630 | -0.1843 | 204.2 |
+| 1.0100 | +0.0642 | -0.4446 | +0.7619 | -0.1980 | 190.7 |
+
+a1.0131 w 0.677464057 1 - w 0.3225359; the smooth control, then the noisy window of the cache, in steps of 1e-7 and 1e-6
+base           Im 0.3100000  D +4.456386194e-03 -3.480691285e-03i  |D| 5.6546e-03 arg -0.6631  Re k- 0.1579  Ts 260.9 rate 0.1533  (6 s)
+base           Im 0.3200000  D -1.638077926e-03 +7.346266575e-03i  |D| 7.5267e-03 arg +1.7902  Re k- 0.0718  Ts 437.9 rate 0.0913  (8 s)
+base           Im 0.3205000  D +3.645783370e-04 +7.407494195e-03i  |D| 7.4165e-03 arg +1.5216  Re k- 0.0647  Ts 460.3 rate 0.0869  (8 s)
+base           Im 0.3208000  D -1.696777320e-02 +6.657852617e-03i  |D| 1.8227e-02 arg +2.7677  Re k- 0.0600  Ts 475.5 rate 0.0841  (9 s)
+base           Im 0.3208001  D +5.280715081e-03 +1.133882763e-02i  |D| 1.2508e-02 arg +1.1349  Re k- 0.0600  Ts 475.5 rate 0.0841  (9 s)
+base           Im 0.3208002  D -9.667178476e-04 +1.871199407e-02i  |D| 1.8737e-02 arg +1.6224  Re k- 0.0600  Ts 475.5 rate 0.0841  (9 s)
+base           Im 0.3208500  D +1.058506700e-02 -2.267864801e-02i  |D| 2.5027e-02 arg -1.1341  Re k- 0.0592  Ts 478.2 rate 0.0836  (9 s)
+base           Im 0.3208510  D -2.012847642e-02 +8.682207053e-04i  |D| 2.0147e-02 arg +3.0985  Re k- 0.0592  Ts 478.3 rate 0.0836  (9 s)
+base           Im 0.3215000  D -1.652266152e-02 -1.794496799e-02i  |D| 2.4393e-02 arg -2.3150  Re k- 0.0478  Ts 518.3 rate 0.0772  (9 s)
+variants at Im 0.3208 and 0.32085
+rtol 1e-12     Im 0.3208000  D -4.296220146e-03 -2.236488962e-02i  |D| 2.2774e-02 arg -1.7606  Re k- 0.0600  Ts 475.5 rate 0.0841  (14 s)
+rtol 1e-12     Im 0.3208500  D -7.783846629e-04 -2.394744375e-02i  |D| 2.3960e-02 arg -1.6033  Re k- 0.0592  Ts 478.2 rate 0.0836  (14 s)
+theta 0.3      Im 0.3208000  D -4.818151838e-03 +5.700687910e-03i  |D| 7.4641e-03 arg +2.2725  Re k- 0.0600  Ts 424.4 rate 0.0943  (8 s)
+theta 0.3      Im 0.3208500  D -4.724208164e-03 +5.775092135e-03i  |D| 7.4612e-03 arg +2.2564  Re k- 0.0592  Ts 427.0 rate 0.0937  (8 s)
+nsc 60         Im 0.3208000  D -1.369251837e-02 +1.919564101e-02i  |D| 2.3579e-02 arg +2.1904  Re k- 0.0600  Ts 713.3 rate 0.0841  (12 s)
+nsc 60         Im 0.3208500  D +2.249794624e-02 -7.227738449e-03i  |D| 2.3630e-02 arg -0.3108  Re k- 0.0592  Ts 717.3 rate 0.0836  (12 s)
+zscale 2       Im 0.3208000  D -1.696777320e-02 +6.657852617e-03i  |D| 1.8227e-02 arg +2.7677  Re k- 0.0600  Ts 475.5 rate 0.0841  (9 s)
+zscale 2       Im 0.3208500  D +1.058506700e-02 -2.267864801e-02i  |D| 2.5027e-02 arg -1.1341  Re k- 0.0592  Ts 478.2 rate 0.0836  (9 s)
+rc=0
+
+==== star table (scripts/kappa_table.py --md) ====
+| alpha_0 | Re s | Im s | 1 - w | Im s/(1-w) | kappa a | kappa b | track |
+|---|---|---|---|---|---|---|---|
+| 1.0131 | +2.2320e-04 | 0.315380 | 0.322536 | 0.9778 | +1.1943e-01 | +0.00186 | refine |
+| 1.0128 | +2.1020e-04 | 0.319315 | 0.316796 | 1.0080 | +2.9647e-03 | +0.07108 | refine |
+| 1.0125 | -5.9659e-05 | 0.322749 | 0.310845 | 1.0383 | -3.9010e-04 | +0.15475 | refine |
+| 1.0122 | -8.7513e-04 | 0.325837 | 0.304674 | 1.0695 | -4.3200e-03 | +0.20686 | refine |
+| 1.0119 | -2.2859e-03 | 0.328726 | 0.298271 | 1.1021 | -9.4659e-03 | +0.24884 | refine |
+| 1.0118 | -2.8909e-03 | 0.329658 | 0.296084 | 1.1134 | -1.1425e-02 | +0.26153 | refine |
+| 1.0112 | -7.9702e-03 | 0.335015 | 0.282376 | 1.1864 | -2.5455e-02 | +0.32960 | real |
+| 1.0106 | -1.5647e-02 | 0.340002 | 0.267604 | 1.2705 | -4.3089e-02 | +0.38942 | real |
+| 1.0100 | -2.6134e-02 | 0.344482 | 0.251685 | 1.3687 | -6.4240e-02 | +0.44458 | real |
+
+|refine 1.0118 - real track 1.0118| = 4.49e-16 (bar 1e-8, a reading: the noise estimate of the declaration)
+
+==== boxcheck p_ plain (logs/boxcheck_p.log) ====
+PASS  B1 p_s1_a1.0150_CB: count 1.0, planted difference 1.0 (expected 1), rc 0; misplant: rc 1 (expected 1), difference 0.0 (expected 0), count 1.0; r
+PASS  B1 p_s1_a1.0137_CB: count 1.0, planted difference 1.0 (expected 1), rc 0; misplant: rc 1 (expected 1), difference 0.0 (expected 0), count 1.0; r
+PASS  B1 p_s1_a1.0131_CB: count 1.0, planted difference 1.0 (expected 1), rc 0; misplant: rc 1 (expected 1), difference 0.0 (expected 0), count 1.0; r
+PASS  B1 p_s1_a1.0118_CB: count -0.0, planted difference 1.0 (expected 1), rc 0; misplant: rc 1 (expected 1), difference -0.0 (expected 0), count -0.0
+PASS  B1 p_s1_a1.0112_CB: count -0.0, planted difference 1.0 (expected 1), rc 0; misplant: rc 1 (expected 1), difference 0.0 (expected 0), count -0.0;
+PASS  B1 p_s1_a1.0106_CB: count -0.0, planted difference 1.0 (expected 1), rc 0; misplant: rc 1 (expected 1), difference -0.0 (expected 0), count -0.0
+PASS  B1 p_s1_a1.0100_CB: count -0.0, planted difference 1.0 (expected 1), rc 0; misplant: rc 1 (expected 1), difference 0.0 (expected 0), count -0.0;
+PASS  B3 p_s1_a1.0131_W: count 1.0, planted difference 1.0 (expected 1), rc 0; misplant: rc 1 (expected 1), difference -0.0 (expected 0), count 1.0; r
+PASS  B3 p_s1_a1.0118_W: count 0.0, planted difference 1.0 (expected 1), rc 0; misplant: rc 1 (expected 1), difference -0.0 (expected 0), count 0.0; r
+PASS  B3 p_s1_a1.0100_W: count -0.0, planted difference 1.0 (expected 1), rc 0; misplant: rc 1 (expected 1), difference 0.0 (expected 0), count -0.0; 
+10 of 10 box checks pass; counts {'p_s1_a1.0150_CB': 1, 'p_s1_a1.0137_CB': 1, 'p_s1_a1.0131_CB': 1, 'p_s1_a1.0118_CB': 0, 'p_s1_a1.0112_CB': 0, 'p_s1_
+B2 reading p_s1_a1.0118_CB_m_wrongpair: rc 0, count 3.0, planted difference 1.0 (the plain box counts 0)
+
+==== boxcheck p_ cb_off, w_off (mutations) ====
+3 of 10 box checks pass; counts {'p_s1_a1.0150_CB': 1, 'p_s1_a1.0137_CB': 1, 'p_s1_a1.0131_CB': 1, 'p_s1_a1.0118_CB': 0, 'p_s1_a1.0112_CB': 0, 'p_s1_a
+7 of 10 box checks pass; counts {'p_s1_a1.0150_CB': 1, 'p_s1_a1.0137_CB': 1, 'p_s1_a1.0131_CB': 1, 'p_s1_a1.0118_CB': 0, 'p_s1_a1.0112_CB': 0, 'p_s1_a
+
+==== boxcheck q_ plain (logs/boxcheck_q.log) and cb_off ====
+4 of 4 box checks pass; counts {'q_s1_a1.0128_CB': 1, 'q_s1_a1.0125_CB': 0, 'q_s1_a1.0122_CB': 0, 'q_s1_a1.0119_CB': 0}
+0 of 4 box checks pass; counts {'q_s1_a1.0128_CB': 1, 'q_s1_a1.0125_CB': 0, 'q_s1_a1.0122_CB': 0, 'q_s1_a1.0119_CB': 0}
+PASS  B1 q_s1_a1.0128_CB: count 1.0, planted difference 1.0 (expected 1), rc 0; misplant: 
+PASS  B1 q_s1_a1.0125_CB: count -0.0, planted difference 1.0 (expected 1), rc 0; misplant:
+PASS  B1 q_s1_a1.0122_CB: count -0.0, planted difference 1.0 (expected 1), rc 0; misplant:
+PASS  B1 q_s1_a1.0119_CB: count 0.0, planted difference 1.0 (expected 1), rc 0; misplant: 
