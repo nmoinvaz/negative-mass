@@ -178,3 +178,30 @@ Koyama's null dust opens a wormhole, or keeps a finite floor, is not settled.
   control, as declared.
 - Independent check (`I519-mac-review`, declared in 9fabad93 before its runs): the second code at w3 = 0.025, E = −1.2 reads S too, floor
   0.00668 at rcut 0.005 and 0.0025 (IC1 passes); its radius is 27 % above the first code's, the small-hole offset of #514 (#516).
+
+## #523: width 0.00625, and whether the floor keeps an offset
+
+Output of record `bh_phantom_endstate_523_output.txt` (the README's two `analyze515` commands and `bh_phantom_width_scaling.py`, with its
+`drop_offset` mutation). Runs: surface-laptop-4, raw `I523-win` (6db3a7b6), code 1 at h = 0.0000390625; criteria and a decision rule
+declared in its README before the runs.
+
+**Strict proportionality, r_min ∝ w3, is ruled out at small widths. At E = −1.2 and w3 = 0.00625 a horizon survives with least radius
+0.00176, above the declared decision line 0.00135 (no-offset prediction 0.00119, offset-line prediction 0.00151).** The ratio r_min/w3
+climbs as the pulse narrows:
+
+| w3 | 0.4 | 0.2 | 0.1 | 0.05 | 0.025 | 0.0125 | 0.00625 |
+|---|---|---|---|---|---|---|---|
+| r_min | 0.0766 | 0.0379 | 0.0189 | 0.0100 | 0.00526 | 0.00300 | 0.00176 |
+| r_min/w3 | 0.19 | 0.19 | 0.19 | 0.20 | 0.21 | 0.24 | 0.28 |
+
+- Both pulses read S (the least r is the same at the two smallest cuts, 0.000625 and 0.0003125 at w3 = 0.00625). At w3 = 0.0125 the floor at
+  this h is 0.00300, 2.4 % above #519's 0.00293 at twice the h (CONV12 passes, bar 4 %): the floors are not a grid effect at that level.
+- The line fit over all seven widths is r_min = 0.190 w3 + 0.0004 with residuals up to 10 % (largest at the narrowest); a line through the
+  origin leaves 32 %. The last three widths fit either a line with offset 0.0005 (a horizon that survives a zero-width pulse) or a power
+  law r_min ∝ w3^0.8 (a horizon that vanishes at zero width, more slowly than linearly). This range does not separate them: they differ
+  by a third only at w3 ≈ 0.0016, which needs h ≈ 10⁻⁵ (about 37 h per run on the laptop with this code).
+- CTL, ENERGY and RULE pass; NRM fails for want of a normal control, as declared (not gated); CONV has one h here and is vacuous.
+
+So the zero-width limit, where Hayward & Koyama's null dust opens a wormhole, is not reached by this scaling: what is shown is that a
+phantom pulse of energy about twice the hole's mass leaves a horizon at every width down to 0.00625, and that its size falls more slowly
+than the width there.

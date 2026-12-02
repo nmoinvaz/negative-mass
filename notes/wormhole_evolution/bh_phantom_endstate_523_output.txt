@@ -1,0 +1,51 @@
+$ python3 bh_phantom_endstate.py analyze515 --raw=$RAW/I523-win --width=0.00625 --cuts=0.02,0.000625,0.0003125 --targets=-1.2
+  w3     C      sign  E         h           rcut   class  r_min      x+ at r_min  b        b_near   T (last 3 levels)
+  0.00625 0      -1    +0.0000   3.90625e-05 0.02   H      0.993509   13.9999      nan      nan      [None, None, None]
+  0.00625 0.0358 -1    -1.1972   3.90625e-05 0.02   E      0.020000   5.5014       0.0003   0.0000   [5.501, 5.501, 5.501]
+  0.00625 0.0358 -1    -1.1972   3.90625e-05 0.000625 E      0.001756   5.5030       0.0003   0.0001   [5.503, 5.503, 5.503]
+  0.00625 0.0358 -1    -1.1972   3.90625e-05 0.0003125 E      0.001756   5.5030       0.0003   0.0001   [5.503, 5.503, 5.503]
+CTL PASS: C = 0 is H at every (w3, h) with r_min >= 0.9: w3 0.00625 h 3.90625e-05: H 0.9935
+NRM FAIL: each normal control is H with r_min >= r_min(C = 0) - 0.01: 
+ENERGY PASS: each pulse's measured E within 10 % of its target (-1.2,), normal +0.6: all
+CONV PASS: class equal at the two h, and r_min within 2 % where H: all pairs agree
+RCUT-H PASS: where rcut 0.02 reads H, rcut 0.01 and 0.005 read H with r_min within 2 %: all agree
+TRACK (reported): w3 0.00625 C 0.0358 E -1.197: rcut 0.02 E r_min 0.02000; rcut 0.000625 E r_min 0.00176, ratio 0.088 (follows the cut)
+TRACK (reported): w3 0.00625 C 0.0358 E -1.197: rcut 0.02 E r_min 0.02000; rcut 0.0003125 E r_min 0.00176, ratio 0.088 (follows the cut)
+CLASS (reported): w3 0.00625, h 3.90625e-05: E -1.197 S (r_min 0.0200, 0.0018, 0.0018)
+RULE PASS: the final rule reads synthetic E, S, U, H, and with four cuts E and S: ['E', 'S', 'U', 'H', 'E', 'S']
+analyze515: FAIL
+(exit code 1)
+
+$ python3 bh_phantom_endstate.py analyze515 --raw=$RAW/I523-win --width=0.0125 --cuts=0.02,0.00125,0.000625 --targets=-1.2
+  w3     C      sign  E         h           rcut   class  r_min      x+ at r_min  b        b_near   T (last 3 levels)
+  0.0125 0      -1    +0.0000   3.90625e-05 0.02   H      0.993509   13.9999      nan      nan      [None, None, None]
+  0.0125 0.0506 -1    -1.1963   3.90625e-05 0.02   E      0.020000   5.5036       0.0004   0.0000   [5.504, 5.504, 5.504]
+  0.0125 0.0506 -1    -1.1963   3.90625e-05 0.00125 E      0.002997   5.5048       0.0004   0.0003   [5.507, 5.507, 5.508]
+  0.0125 0.0506 -1    -1.1963   3.90625e-05 0.000625 E      0.002997   5.5048       0.0004   0.0003   [5.507, 5.507, 5.508]
+CTL PASS: C = 0 is H at every (w3, h) with r_min >= 0.9: w3 0.0125 h 3.90625e-05: H 0.9935
+NRM FAIL: each normal control is H with r_min >= r_min(C = 0) - 0.01: 
+ENERGY PASS: each pulse's measured E within 10 % of its target (-1.2,), normal +0.6: all
+CONV PASS: class equal at the two h, and r_min within 2 % where H: all pairs agree
+RCUT-H PASS: where rcut 0.02 reads H, rcut 0.01 and 0.005 read H with r_min within 2 %: all agree
+TRACK (reported): w3 0.0125 C 0.0506 E -1.196: rcut 0.02 E r_min 0.02000; rcut 0.00125 E r_min 0.00300, ratio 0.150 (follows the cut)
+TRACK (reported): w3 0.0125 C 0.0506 E -1.196: rcut 0.02 E r_min 0.02000; rcut 0.000625 E r_min 0.00300, ratio 0.150 (follows the cut)
+CLASS (reported): w3 0.0125, h 3.90625e-05: E -1.196 S (r_min 0.0200, 0.0030, 0.0030)
+RULE PASS: the final rule reads synthetic E, S, U, H, and with four cuts E and S: ['E', 'S', 'U', 'H', 'E', 'S']
+analyze515: FAIL
+(exit code 1)
+
+$ python3 bh_phantom_width_scaling.py --raw=$RAW
+w3       r_min      r_min/w3   source
+0.4      0.07662    0.1915     interpolated in C between C = 0.25 (0.08890) and 0.3 (0.07175) at C = 0.2858, h 0.0003125, rcut 0.02
+0.2      0.03786    0.1893     I515-win: C 0.202, E -1.2070, h 0.0003125, smallest cut 0.005
+0.1      0.01890    0.1890     I515-win: C 0.143, E -1.2013, h 0.0003125, smallest cut 0.005
+0.05     0.00999    0.1998     I515-win: C 0.101, E -1.1945, h 0.00015625, smallest cut 0.005
+0.025    0.00526    0.2104     I519-win: C 0.0716, E -1.1986, h 7.8125e-05, smallest cut 0.00125
+0.0125   0.00300    0.2398     I523-win: C 0.0506, E -1.1963, h 3.90625e-05, smallest cut 0.000625
+0.00625  0.00176    0.2810     I523-win: C 0.0358, E -1.1972, h 3.90625e-05, smallest cut 0.0003125
+fit r_min = a w3 + b: a = 0.1897, b = 0.00040; relative residuals +0.004, -0.013, -0.025, +0.011, +0.023, +0.076, +0.099; largest 0.099
+(exit code 0)
+
+$ python3 bh_phantom_width_scaling.py --raw=$RAW --mutate=drop_offset
+fit r_min = a w3 + b: a = 0.1912, b = 0.00000; relative residuals +0.002, -0.010, -0.012, +0.043, +0.091, +0.203, +0.319; largest 0.319 (mutation drop_offset)
+(exit code 0)
