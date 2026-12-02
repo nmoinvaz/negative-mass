@@ -14,11 +14,12 @@ the secant, the bars, the 8 variants, the window rule, the star limit, the plant
     python compact_polar_restart517.py report  --tracks=F1.json
     python compact_polar_restart517.py boxes | boxcheck --tracks=F1.json [--mutate=cb_off]                CB boxes against $R517
     python compact_polar_restart517.py step1jobs [--out=lists/step1.txt]  |  step1 [--mutate=plant_off]  step 1: the boxes around -8.7e-3 + 0.118i
+    python compact_polar_restart517.py sweepjobs --track=F1.json [--out=lists/sweep.txt]  |  sweep --track=F1.json [--mutate=sum_off|pc_off|tile_off]     step 3 sweep
     python compact_polar_restart517.py dilute  --root=I512-rpi5 --track=F1.json                              #5's boxes against the tracked s1 (#512's reader)
 
 Env: CP_SNAP = $R517/stars517/snap (own stars; #512's are copied there), R517 = the raw folder.
 Mutations new here: fit_sign, scan_stop (the scan fires NP-fit, NP-scan), predict_sign (as #505's, on the quadratic predictor), start_offset (T1'), ref_shift (restart),
-cb_off (boxcheck), plant_off (step1).  Those of #505 and #512 stay: timeout, no_window, sign_flip, variant_noop, star_shift, wim_const.
+cb_off (boxcheck), plant_off (step1), sum_off, pc_off, tile_off (sweep).  Those of #505 and #512 stay: timeout, no_window, sign_flip, variant_noop, star_shift, wim_const.
 """
 import argparse
 import json
@@ -483,24 +484,31 @@ def read_log(name):
     return dict(rc=open(rf).read().strip(), w=float(w[-1]) if w else None, d=float(d[-1]) if d else None)
 
 
+def check3(name, need=1):
+    """one box on one cache: the plain run (rc 0, a count within 0.05 of an integer, planted difference `need`), its misplant run (rc 1, difference 0, the same count)
+    and its reverse run (rc 1, difference -1, the count of opposite sign).  Returns (ok, message, count or None)"""
+    r, m, v = read_log(name), read_log(name + "_m_misplant"), read_log(name + "_m_reverse")
+    if r is None or m is None or v is None:
+        return False, "NOT RUN", None
+    n = None if r["w"] is None else round(r["w"])
+    ok = r["rc"] == "0" and r["w"] is not None and abs(r["w"] - n) <= BAR_COUNT and r["d"] is not None and abs(r["d"] - need) <= BAR_COUNT
+    okm = m["rc"] == "1" and m["d"] is not None and abs(m["d"]) <= BAR_COUNT and m["w"] is not None and r["w"] is not None and abs(m["w"] - r["w"]) <= BAR_COUNT
+    okv = v["rc"] == "1" and v["d"] is not None and abs(v["d"] + 1) <= BAR_COUNT and v["w"] is not None and r["w"] is not None and abs(v["w"] + r["w"]) <= BAR_COUNT
+    msg = (f"count {r['w']}, planted difference {r['d']} (expected {need}), rc {r['rc']}; misplant: rc {m['rc']} (expected 1), difference {m['d']} (expected 0), count {m['w']}; "
+           f"reverse: rc {v['rc']} (expected 1), difference {v['d']} (expected -1), count {v['w']}")
+    good = ok and okm and okv
+    return good, msg, (n if good else None)
+
+
 def cmd_step1(a):
     """S1: each box has rc 0, a count within 0.05 of an integer and planted difference 1; its misplant run (same cache) has rc 1, difference 0 and the same count;
     its reverse run has rc 1, difference -1 and the count of opposite sign.  S2: the positive control PC counts 1 (#512's s1 at 1.08 is inside).  Mutation plant_off: expects difference 2"""
     out, cnt = [], {}
     for name, sp, rr, ii, pl, exp in STEP1:
-        r, m, v = read_log(f"s1_{name}"), read_log(f"s1_{name}_m_misplant"), read_log(f"s1_{name}_m_reverse")
-        if r is None or m is None or v is None:
-            out.append((f"S1 {name}", False, "NOT RUN"))
-            continue
-        n = None if r["w"] is None else round(r["w"])
         need = 2 if a.mutate == "plant_off" else 1
-        ok = r["rc"] == "0" and r["w"] is not None and abs(r["w"] - n) <= BAR_COUNT and r["d"] is not None and abs(r["d"] - need) <= BAR_COUNT
-        okm = m["rc"] == "1" and m["d"] is not None and abs(m["d"]) <= BAR_COUNT and m["w"] is not None and r["w"] is not None and abs(m["w"] - r["w"]) <= BAR_COUNT
-        okv = v["rc"] == "1" and v["d"] is not None and abs(v["d"] + 1) <= BAR_COUNT and v["w"] is not None and r["w"] is not None and abs(v["w"] + r["w"]) <= BAR_COUNT
-        out.append((f"S1 {name} on {sp}, Re {rr}, Im {ii}", ok and okm and okv,
-                    f"count {r['w']}, planted difference {r['d']} (expected {need}), rc {r['rc']}; misplant: rc {m['rc']} (expected 1), difference {m['d']} (expected 0), count {m['w']}; "
-                    f"reverse: rc {v['rc']} (expected 1), difference {v['d']} (expected -1), count {v['w']}"))
-        if ok and okm and okv:
+        ok, msg, n = check3(f"s1_{name}", need)
+        out.append((f"S1 {name}" + ("" if msg == "NOT RUN" else f" on {sp}, Re {rr}, Im {ii}"), ok, msg))
+        if ok:
             cnt[name] = n
     if "PC_a1.0800" in cnt:
         out.append(("S2 positive control PC_a1.0800 counts #512's s1", cnt["PC_a1.0800"] == 1, f"count {cnt['PC_a1.0800']} (expected 1)"))
@@ -511,6 +519,85 @@ def cmd_step1(a):
     for name in ("A_a1.0550", "A_a1.0800"):
         if name in cnt:
             say(f"READING {name}: count {cnt[name]} in Re [-1.2e-2, -6e-3], Im [0.112, 0.124] " + ("(a zero inside, or cancelling pairs)" if cnt[name] != 0 else "(no net zero; the winding does not exclude a cancelling pair)"))
+    return 1 if bad else 0
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# step 3: the box sweep over Re -1e-2 .. 0.1, Im 0.01 .. 0.23 at the last star the track reached (run only if s1 is lost, or if it ends inside a box of #5 that counted 0)
+# ---------------------------------------------------------------------------------------------------------------
+SW_RE = (-1e-2, -1e-3, 1e-4, 1e-2, 0.1)         # column edges; -1e-3 and 1e-4 are the edges of #5's n3_l2 and n1_l2
+SW_IM = (0.01, 0.06, 0.12, 0.23)                # row edges
+SW_PC = (3e-3, 6e-3)                            # half widths (Re, Im) of the positive-control box around the tracked root
+
+
+def sweep_last(track):
+    """the last accepted star of a track: (alpha, spec, s) -- the star the sweep runs on"""
+    tr = json.load(open(track))
+    ok = [x for x in tr["stars"] if x.get("ok")]
+    x = ok[-1]
+    return x["alpha"], x["spec"], complex(*x["s"])
+
+
+def sweep_boxes(s1):
+    """(name, Re range, Im range, planted zero): PC around the tracked root s1, the 12 tiles of the grid SW_RE x SW_IM, ALL = their union"""
+    out = [("PC", (s1.real - SW_PC[0], s1.real + SW_PC[0]), (s1.imag - SW_PC[1], s1.imag + SW_PC[1]), (s1.real - 0.5 * SW_PC[0], s1.imag + 0.5 * SW_PC[1]))]
+    for i in range(len(SW_RE) - 1):
+        for j in range(len(SW_IM) - 1):
+            x0, x1, y0, y1 = SW_RE[i], SW_RE[i + 1], SW_IM[j], SW_IM[j + 1]
+            out.append((f"t{i}{j}", (x0, x1), (y0, y1), (x0 + 0.37 * (x1 - x0), y0 + 0.41 * (y1 - y0))))
+    x0, x1, y0, y1 = SW_RE[0], SW_RE[-1], SW_IM[0], SW_IM[-1]
+    out.append(("ALL", (x0, x1), (y0, y1), (x0 + 0.37 * (x1 - x0), y0 + 0.41 * (y1 - y0))))
+    return out
+
+
+def sweep_jobs(spec, s1):
+    out = []
+    for name, (x0, x1), (y0, y1), (pr, pi) in sweep_boxes(s1):
+        c = f"$PY -u $NR/winding2.py 2 {x0:.6e} {x1:.6e} {y1:.6f} --y0={y0:.6f} --star={spec} --plant={pr:.6e},{pi:.6f} --cachedir=$R517/cache"
+        out += [(f"sw_{name}", c), (f"sw_{name}_m_misplant", c + " --mutate=misplant"), (f"sw_{name}_m_reverse", c + " --mutate=reverse")]
+    return out
+
+
+def cmd_sweepjobs(a):
+    al, spec, s1 = sweep_last(a.track)
+    say(f"# last accepted star alpha_0 = {al:.10f} (spec {spec}), root {s1.real:+.10e} {s1.imag:+.12f}i")
+    txt = "".join(f"{n}|{c}\n" for n, c in sweep_jobs(spec, s1))
+    if a.out:
+        open(a.out, "w").write(txt)
+    print(txt, end="")
+    return 0
+
+
+def cmd_sweep(a):
+    """SW1: every box (PC, the 12 tiles, ALL) passes check3.  SW2: the 12 tile counts add up to the count of ALL.  SW3: PC counts at least 1 (the tracked root is inside).
+    SW4: the tile that holds the tracked root counts at least 1.  Mutations: sum_off (SW2 expects the sum + 1), pc_off (SW3 expects at least 2), tile_off (SW4 expects at least 2)"""
+    al, spec, s1 = sweep_last(a.track)
+    say(f"sweep on alpha_0 = {al:.10f} (spec {spec}); tracked root {s1.real:+.10e} {s1.imag:+.12f}i")
+    out, cnt = [], {}
+    for name, rr, ii, pl in sweep_boxes(s1):
+        ok, msg, n = check3(f"sw_{name}")
+        out.append((f"SW1 {name}" + ("" if msg == "NOT RUN" else f", Re ({rr[0]:.4g}, {rr[1]:.4g}), Im ({ii[0]:.4g}, {ii[1]:.4g})"), ok, msg))
+        if ok:
+            cnt[name] = n
+    tiles = [n for n, *_ in sweep_boxes(s1) if n.startswith("t")]
+    if "ALL" in cnt and all(t in cnt for t in tiles):
+        s = sum(cnt[t] for t in tiles)
+        want = cnt["ALL"] + (1 if a.mutate == "sum_off" else 0)
+        out.append(("SW2 the tile counts add up to the count of ALL", s == want, f"sum of {len(tiles)} tiles {s}, ALL {want}"))
+    if "PC" in cnt:
+        need = 2 if a.mutate == "pc_off" else 1
+        out.append(("SW3 PC around the tracked root counts it", cnt["PC"] >= need, f"count {cnt['PC']} against at least {need}"))
+    inside = [n for n, (x0, x1), (y0, y1), _ in sweep_boxes(s1) if n.startswith("t") and x0 < s1.real < x1 and y0 < s1.imag < y1]
+    if inside and inside[0] in cnt:
+        need = 2 if a.mutate == "tile_off" else 1
+        out.append((f"SW4 tile {inside[0]} holds the tracked root", cnt[inside[0]] >= need, f"count {cnt[inside[0]]} against at least {need}"))
+    for n_, ok, d in out:
+        say(f"{'PASS' if ok else 'FAIL'}  {n_}: {d}")
+    bad = sum(not ok for _, ok, _ in out)
+    say(f"{len(out) - bad} of {len(out)} sweep checks pass; counts {cnt}")
+    nz = {t: cnt[t] for t in tiles if cnt.get(t)}
+    say(f"READING tiles with a nonzero count: {nz if nz else 'none'}; the tracked root lies in " + (f"tile {inside[0]}" if inside else "no tile (outside Re -1e-2..0.1, Im 0.01..0.23)")
+        + (f"; ALL counts {cnt['ALL']}" if "ALL" in cnt else ""))
     return 1 if bad else 0
 
 
@@ -557,6 +644,12 @@ def main():
     sj.add_argument("--out", default=None)
     s1 = sp.add_parser("step1")
     s1.add_argument("--mutate", default=None)
+    sw = sp.add_parser("sweepjobs")
+    sw.add_argument("--track", required=True)
+    sw.add_argument("--out", default=None)
+    sk = sp.add_parser("sweep")
+    sk.add_argument("--track", required=True)
+    sk.add_argument("--mutate", default=None)
     di = sp.add_parser("dilute")
     di.add_argument("--root", default=None, help="folder with #5's box logs (I512-rpi5)")
     di.add_argument("--track", default=None)
@@ -569,7 +662,7 @@ def main():
     if a.cmd == "dilute" and not a.root:
         ap.error("dilute needs --root (the folder with #512's dil5_*/dils_* logs)")
     return {"sim": cmd_sim, "track": cmd_track, "restart": cmd_restart, "report": O.cmd_report, "boxes": O.cmd_boxes, "boxcheck": cmd_boxcheck, "step1jobs": cmd_step1jobs,
-            "step1": cmd_step1, "dilute": D.cmd_dilute}[a.cmd](a)
+            "step1": cmd_step1, "sweepjobs": cmd_sweepjobs, "sweep": cmd_sweep, "dilute": D.cmd_dilute}[a.cmd](a)
 
 
 if __name__ == "__main__":
