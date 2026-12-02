@@ -288,3 +288,14 @@ of a slope that is not constant. The statement "no growing polar mode" does not 
 scans stand. At ℓ = 3, α₀ = 1.30, winding2 finds N = 2 zeros in Re s ∈ [−10⁻³, 10⁻³], Im s ∈ [0.005, 0.3] (planted check passes, `misplant`
 fails it); the lower, s = 4.18×10⁻⁵ + 0.0397 i, is polished and growing, the upper (Im s ≈ 0.259) is not polished. The coordinator's Mac
 reproduces s₁ at α₀ = 1.10 from #6's own snapshot to 3×10⁻⁹.
+
+*Update from #512 (numerical evidence, same solver; `compact_polar_dilute512.md`):* s₁ is followed from α₀ = 1.10 down to 1.0575 (15 stars
+after the start). It is growing at all 8 variants at every star (spread ≤ 6.6×10⁻¹⁰): Re s rises from 1.44×10⁻⁴ at 1.10 to 1.66×10⁻⁴ at
+1.0575, Im s from 0.0528 to 0.0862. A winding2 count with a planted zero finds +1 in the box around s₁ at each of the 15 stars (`misplant`
+fails it). The track is lost at 1.055 (secant, at the minimum step); boxes at 1.0575, 1.0550 and 1.0525 count +1, and a box of width
+6×10⁻⁴ in Re s and 2.5×10⁻³ in Im s at 1.0550 holds a zero, so the loss looks like the secant's. The secant's basin around s₁ is narrow:
+at α₀ = 1.08 starts 10⁻⁴ away converge to s₁ (the coordinator's Mac reproduces the root to 3×10⁻¹⁴), starts 3×10⁻⁴ away can escape. The
+dilute star (α₀ = 1.00958) is not reached. #5's two boxes at the dilute star count 0 again (#5's commands, and this task's star); a line
+through the lowest stars puts s₁ at Re s ≈ 2×10⁻⁴, Im s ≈ 0.13 to 0.19, inside one of them, so the extrapolation fails or s₁ leaves before
+the dilute star; this is not decided. At ℓ = 3, α₀ = 1.30, the upper zero is polished, s = 1.3609×10⁻⁶ + 0.258711 i (|D| 1.2×10⁻⁹, spread
+over 8 variants 7.6×10⁻¹², growing).
