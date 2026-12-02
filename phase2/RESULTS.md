@@ -118,8 +118,9 @@ by an independent FD pencil including complex eigenvalues.
   [10⁻³, 300] (29 to 975 times the point-mass rate); κ_eff − κ_ext > 0 at all 31 γ. κ_eff − κ_c is negative at small γ
   for α₀ = 1.30, l = 2 (through a pole of q_int), so "κ_eff > κ_c" is a weak-field statement. *Numerical evidence.*
   These scans are on real γ only. Counting zeros of the polar determinant in the complex plane finds a slowly growing oscillatory
-  l = 2 mode s₁ at every compact star from α₀ = 1.0575 to 1.51 (Re s = 5.4×10⁻⁵ to 1.66×10⁻⁴, Im s = 0.0098 to 0.086), and two growing
-  l = 3 zeros at α₀ = 1.30 (#366, #505, #512; `nonradial/compact_polar_dilute512.md`). So the compact stars are not shown stable. All of it
+  l = 2 mode s₁ at every star from α₀ = 1.0175 to 1.51 (Re s = 5.4×10⁻⁵ to 2.3×10⁻⁴, Im s = 0.0098 to 0.254), and two growing
+  l = 3 zeros at α₀ = 1.30 (#366, #505, #512, #517; `nonradial/compact_polar_restart517.md`). s₁ is not followed to the dilute star
+  (α₀ = 1.0096); by α₀ = 1.0175 its Im s has risen above the near-axis region counted there. So the compact stars are not shown stable. All of it
   rests on one determinant; an independent code is #501. *Numerical evidence.*
 - Open: l ≥ 4, slow modes Re s < 0.1, |Im s| > 2.5, compact stars beyond |2m/r| = 0.38 and complex s there, closely
   spaced real-root pairs.

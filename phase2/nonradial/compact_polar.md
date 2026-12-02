@@ -299,3 +299,10 @@ dilute star (α₀ = 1.00958) is not reached. #5's two boxes at the dilute star 
 through the lowest stars puts s₁ at Re s ≈ 2×10⁻⁴, Im s ≈ 0.13 to 0.19, inside one of them, so the extrapolation fails or s₁ leaves before
 the dilute star; this is not decided. At ℓ = 3, α₀ = 1.30, the upper zero is polished, s = 1.3609×10⁻⁶ + 0.258711 i (|D| 1.2×10⁻⁹, spread
 over 8 variants 7.6×10⁻¹², growing).
+
+*Update from #517 (numerical evidence, same solver; `compact_polar_restart517.md`):* the zero of the lost star 1.0550 is s₁: s = +1.675×10⁻⁴ +
+0.08971 i (spread over 8 variants 6.9×10⁻¹⁰). The restart follows s₁ to α₀ = 1.0175, s = +2.314×10⁻⁴ + 0.2537 i, 10 stars with a CB box counting
++1 at each and a spread of at most 1.2×10⁻⁹. s₁ is growing at every star. Im s₁ crosses 0.23 at α₀ ≈ 1.0196, so #512's extrapolation of s₁ into
+#5's `n1_l2` is not supported. The star 1.0125 is given up at 7200 s: the dilute star is not reached and s₁'s position there is not known, so
+#5's count of 0 there is neither confirmed nor contradicted. A box sweep at 1.0175 over Re −10⁻² to 0.1, Im 0.01 to 0.23 counts +1, in Re −10⁻²
+to −10⁻³, Im 0.12 to 0.23; that zero is not s₁ and is not identified. The coordinator's Mac reproduces s₁ at 1.0175 and 1.03 to 10⁻¹⁴.
