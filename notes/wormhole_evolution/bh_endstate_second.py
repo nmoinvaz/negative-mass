@@ -5,6 +5,7 @@ fields of either sign, on family G's data with a third pulse, read ray by ray.
     python3 bh_endstate_second.py planted [--mutate=NAME]                  K = 1 regression against sh02_second_code.py, and controls
     python3 bh_endstate_second.py run --C=0.2 --eps3=-1 --h=0.000625 [--XP=14] [--YM=3] [--rcut=0.02] [--R=16] [--levels=6] --out=FILE.json
     python3 bh_endstate_second.py compare --c1=I513-win/runs --c2=I513-mac-review/runs      IC1 to IC5 of the raw README
+    python3 bh_endstate_second.py converge --raw=$RAW                                        #514: r_min against h in both codes
 
 Shares with dn.py and bh_phantom_endstate.py: the field equations (derive.py Part B, read as equations), the definition of family G's
 data (the static Ellis wormhole r = sqrt(1 + l^2), phi = sqrt2 arctan l in 8 pi G = 1, f = 0 on both rays, Gaussian pulses in phi that
@@ -456,11 +457,71 @@ def cmd_compare(o):
     return 0 if ok else 1
 
 
+def cmd_converge(o):
+    """#514 (raw I514-win, criteria in its README): r_min against h in both codes for phantom C = 0.19, 0.2, 0.25, 0.3, 0.5, with
+    I513-win (code 1, h = 0.000625, 0.0003125) and I513-mac-review (code 2, h = 0.000625 and its h = 0.0003125 diagnostic) as context.
+    Checks CONV1, CONV2, XC, CLS; exits 1 when one fails. Also r_min per zoom level at each code's finest h."""
+    import glob
+    sys.path.insert(0, HERE)
+    argv, sys.argv = sys.argv, sys.argv[:1]
+    import bh_phantom_endstate as be
+    sys.argv = argv
+    R = o["raw"]
+    tab = {}
+    src1 = glob.glob(f"{R}/I514-win/runs/*.json") + glob.glob(f"{R}/I513-win/runs/h[AB]_C*_e-1_rc0.02.json")
+    src2 = glob.glob(f"{R}/I514-win/runs2/*.json") + glob.glob(f"{R}/I513-mac-review/runs/sc_C0.*_e-1.json") + glob.glob(f"{R}/I513-mac-review/diag/sc_hB_*.json")
+    for code, files in (("1", src1), ("2", src2)):
+        for fn in files:
+            r = json.load(open(fn))
+            lev = r["levels"] if code == "1" else as_first(r["levels"])
+            rd = be.readings(lev)
+            tab.setdefault((code, r["C"]), {})[r["h"]] = (rd["rmin_seq"], be.classify(rd)[0], os.path.relpath(fn, R))
+    Cs = (0.19, 0.2, 0.25, 0.3, 0.5)
+    ok = True
+
+    def check(cid, text, cond, detail):
+        nonlocal ok
+        ok &= bool(cond)
+        print(f"{cid} {'PASS' if cond else 'FAIL'}: {text}: {detail}")
+    print("code  C      r_min (class) by h")
+    for C in Cs:
+        for code in ("1", "2"):
+            d = tab.get((code, C), {})
+            print(f"  {code}   {C:<5g}  " + "  ".join(f"h {h:g}: {v[0][-1]:.5f} {v[1]}" for h, v in sorted(d.items(), reverse=True)))
+    print("r_min per zoom level at each code's finest h")
+    for C in Cs:
+        for code in ("1", "2"):
+            d = tab.get((code, C), {})
+            h = min(d)
+            print(f"  {code}   {C:<5g}  h {h:g}: " + " ".join(f"{v:.5f}" for v in d[h][0]))
+
+    def pair(code, h1, h2):
+        out = []
+        for C in Cs:
+            d = tab.get((code, C), {})
+            if h1 in d and h2 in d:
+                out.append((C, d[h1][0][-1], d[h2][0][-1]))
+        return out
+    p1 = pair("1", 0.00015625, 0.000078125)
+    check("CONV1", "code 1's r_min at h = 0.00015625 and 0.000078125 within 2 %", len(p1) == 5 and all(abs(b / a - 1) <= 0.02 for _, a, b in p1),
+          ", ".join(f"C {C:g} {100 * (b / a - 1):+.1f} %" for C, a, b in p1))
+    p2 = pair("2", 0.0003125, 0.00015625)
+    check("CONV2", "code 2's r_min at h = 0.0003125 and 0.00015625 within 2 %", len(p2) == 5 and all(abs(b / a - 1) <= 0.02 for _, a, b in p2),
+          ", ".join(f"C {C:g} {100 * (b / a - 1):+.1f} %" for C, a, b in p2))
+    xc = [(C, tab[("1", C)][0.000078125][0][-1], tab[("2", C)][0.00015625][0][-1]) for C in Cs if 0.000078125 in tab.get(("1", C), {}) and 0.00015625 in tab.get(("2", C), {})]
+    check("XC", "the two codes at their finest h within 2 %", len(xc) == 5 and all(abs(b / a - 1) <= 0.02 for _, a, b in xc),
+          ", ".join(f"C {C:g} code 2 {100 * (b / a - 1):+.1f} %" for C, a, b in xc))
+    cls = [v[1] for C in Cs for code in ("1", "2") for v in tab.get((code, C), {}).values()]
+    check("CLS", "every run reads H", cls and all(c == "H" for c in cls), f"{len(cls)} runs: {sorted(set(cls))}")
+    print(f"converge: {'PASS' if ok else 'FAIL'}")
+    return 0 if ok else 1
+
+
 def main():
     global MUT
     o = dict(a.lstrip("-").split("=", 1) if "=" in a else (a.lstrip("-"), True) for a in sys.argv[2:])
     MUT = o.get("mutate")
-    return {"run": cmd_run, "planted": cmd_planted, "compare": cmd_compare}[sys.argv[1]](o)
+    return {"run": cmd_run, "planted": cmd_planted, "compare": cmd_compare, "converge": cmd_converge}[sys.argv[1]](o)
 
 
 if __name__ == "__main__":

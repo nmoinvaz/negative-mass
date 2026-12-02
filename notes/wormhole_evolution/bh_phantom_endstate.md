@@ -10,7 +10,7 @@ declared there before its runs. Status: *numerical evidence*, D = 4, spherical s
 **No phantom pulse with C ≤ 0.5 removes the black hole's horizon, though its energy reaches −3.95 against a hole of mass 0.59. The pulse
 shrinks the hole: the horizon's least radius falls from 0.99 with no pulse to 0.41 at C = 0.15 and 0.12 at C = 0.2, then stays at 0.07 to
 0.10 for C = 0.25 to 0.5. A second code with a different discretization reads a horizon in every case it ran. The least radius of the
-small holes (C ≥ 0.19) is uncertain by up to 20 %.**
+small holes (C ≥ 0.19) is known only to within about 15 % (#514, below).**
 
 Setup: #508's black hole and pulses (family G, A = 0.95 p*_h, B = 0.3; a third field with a Gaussian of amplitude C at x+ = 5.5, width
 0.4). The run marches the rectangle x+ ∈ [0, 14], x− ∈ [0, 3] and reads each outgoing ray x− = const whole: it escapes (alive at x+ = 14,
@@ -73,3 +73,28 @@ hole is exponentially thin in x− and is not resolved); whether a pulse narrowe
 Prior work: Hayward & Koyama 2004 (PRD 70, 101502) turn a Schwarzschild black hole into a wormhole with impulsive phantom null dust, a shell
 of zero width whose energy all falls in (`notes/bh_to_wormhole.md`). Here the pulse is a scalar wave of width 0.4 that partly scatters. No
 claim of priority is made.
+
+## #514: the least radius of the small holes, in both codes
+
+Output of record `bh_endstate_converge_output.txt` (`python3 bh_endstate_second.py converge --raw=$RAW`). Runs: surface-laptop-4, raw
+`I514-win` (63b954ec), code 1 at h = 0.00015625 and 0.000078125, code 2 at h = 0.0003125 and 0.00015625, phantom C = 0.19, 0.2, 0.25, 0.3,
+0.5; criteria declared in its README before the runs.
+
+- **The class is H in all 32 runs** of both codes, down to h = 0.000078125: the horizon's survival stands.
+- **r_min is not converged to 2 %.** Code 1 moves −2.6 % (C = 0.19) and −3.0 % (0.5) between its two finest h. At C = 0.2 it drifts
+  0.1241, 0.1235, 0.1227, 0.1217 over four h, and the steps do not shrink. Code 2 moves up to 17.5 % between its two h and sits 3 to 15 %
+  above code 1 at their finest h. CONV1, CONV2 and XC fail; CLS passes. The mutation `analyze --mutate=rmin_scale` adds two CONV failures.
+- Both codes converge in zoom depth at fixed h (code 1 to 10⁻⁵, code 2 to 0.7 %). So the spread lies in each code's solution near the
+  horizon at that h, not in the zoom.
+- As declared, r_min is quoted with the spread over the finest h and both codes as its error bar:
+
+| C | r_min range | of which code 1 (two finest h) | code 2 (finest h) |
+|---|---|---|---|
+| 0.19 | 0.153 to 0.159 | 0.1575, 0.1534 | 0.1586 |
+| 0.20 | 0.122 to 0.140 | 0.1227, 0.1217 | 0.1395 |
+| 0.25 | 0.088 to 0.097 | 0.0875, 0.0890 | 0.0968 |
+| 0.30 | 0.071 to 0.078 | 0.0714, 0.0713 | 0.0785 |
+| 0.50 | 0.094 to 0.105 | 0.0966, 0.0937 | 0.1048 |
+
+  In both codes the least radius levels off near 0.07 to 0.1 for C ≥ 0.25. Why it converges slowly, and why the codes differ, is open
+  (#516).
