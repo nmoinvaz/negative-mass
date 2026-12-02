@@ -129,9 +129,12 @@ def zoom(M, Sp, YM, R, levels, xmin=1.0, log=print):
         log(f"  level {k}: hm {hm:.3e}, x_esc {b['x_esc']:.15f}, ESC rmin {e[1]:.6f} at x+ {e[2]:.4f}, r(XP) {e[4]:.4f}, r_+(XP) {e[5]:+.2e}; "
             f"non-ESC {'ESC TRAP CRASH'.split()[n[0]]} T {n[3]:.4f}  ({time.time() - t0:.0f} s)", flush=True)
         if k == levels:
+            out[-1]["_row"] = b["row"]                           # the deepest level's last ESC row (all fields), for --dump
             break
         hm = hm / R
         rays, b = M.box(b["row"], b["x_esc"], hm, R + 4, xmin=xmin)
+        if b is not None:
+            out[-1]["_row"] = None
     return out
 
 
@@ -260,7 +263,18 @@ def cmd_run(o):
     lev = zoom(M, d.Sp[:, :Np + 1], YM, R, levels)
     rd = readings(lev)
     rd["class"], rd["why"] = classify(rd)
-    rec = dict(meta, h=h, XP=XP, YM=YM, R=R, levels_n=levels, rcut=rcut, secs=time.time() - t0, readings=rd, ray_jump=jump, ray_M_before=m_lo,
+    dump = None
+    if "dump" in o and lev[-1].get("_row") is not None:          # #516: r and r_+ along the deepest last ESC ray, x+ in [XLO, XHI]
+        xlo, xhi = (float(v) for v in o["dump"].split(","))
+        row = lev[-1]["_row"]
+        i0, i1 = int(round(xlo / h)), min(Np, int(round(xhi / h)))
+        rr = row[0]
+        rp = np.gradient(rr, h, edge_order=2)
+        dump = dict(x_esc=lev[-1]["boundary"]["x_esc"], xp0=i0 * h, dxp=h, r=[float(v) for v in rr[i0:i1 + 1]], rp=[float(v) for v in rp[i0:i1 + 1]],
+                    f=[float(v) for v in row[1][i0:i1 + 1]])
+    for L in lev:
+        L.pop("_row", None)
+    rec = dict(meta, h=h, XP=XP, YM=YM, R=R, levels_n=levels, rcut=rcut, secs=time.time() - t0, readings=rd, ray_jump=jump, ray_M_before=m_lo, dump=dump,
                level0_rays=lev[0]["rays"][::max(1, int(round(0.005 / h)))], levels=[dict(L, rays=L["rays"] if L["level"] else []) for L in lev])
     json.dump(rec, open(o["out"], "w"), indent=0, default=float)
     f = rd.get("fit", {})

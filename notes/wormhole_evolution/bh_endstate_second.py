@@ -322,8 +322,14 @@ def cmd_run(o):
             L["boundary"] = dict(x_esc=float(xz[jz - 1]), x_non=float(xz[jz]), rmin_esc=float(outz[jz - 1, 0]), xpmin_esc=float(outz[jz - 1, 1]),
                                  T_non=float(outz[jz, 2]))
             x0 = xz[jz - 1]
+    dump = None
+    if "dump" in o and jn is not None and jn >= 1:                # #516: r and r_+ (= a) along the deepest last ESC ray, x+ in [XLO, XHI]
+        xlo, xhi = (float(v) for v in o["dump"].split(","))
+        i0, i1 = int(round(xlo / h)), min(Np, int(round(xhi / h)))
+        dump = dict(x_esc=float(x0), xp0=i0 * h, dxp=h, r=[float(v) for v in row[R_, i0:i1 + 1]], rp=[float(v) for v in row[A_, i0:i1 + 1]],
+                    f=[float(v) for v in row[F_, i0:i1 + 1]])
     rec = dict(C=C, eps3=eps3, w3=float(o.get("w3", 0.4)), h=h, XP=XP, YM=YM, rcut=rcut, pstar=ps, mutation=MUT, secs_data=t1 - t0,
-               secs=time.time() - t0, levels=levels)
+               secs=time.time() - t0, levels=levels, dump=dump)
     json.dump(rec, open(o["out"], "w"))
     for L in levels:
         b = L.get("boundary")
