@@ -4,7 +4,7 @@ that escape and those that do not (coordinator's driver).
 
     python3 bh_phantom_endstate.py run --C=0.2 --eps3=-1 [--h=0.000625] [--XP=14] [--YM=3] [--rcut=0.02] [--R=16] [--levels=6] --out=FILE.json
     python3 bh_phantom_endstate.py planted [--mutate=NAME]       exact Schwarzschild through the same march and zoom (criteria PL)
-    python3 bh_phantom_endstate.py analyze515 --raw=DIR [--cuts=0.02,0.01,0.005] [--targets=-0.3,-0.6,-1.2,-2.4] [--mutate=rmin_scale]
+    python3 bh_phantom_endstate.py analyze515 --raw=DIR [--cuts=0.02,0.01,0.005] [--targets=-0.3,-0.6,-1.2,-2.4] [--width=W3] [--pred=W3,E,LO,HI] [--mutate=rmin_scale]
                                                                  the checks declared in I515-win (pulse widths) and its follow-ups
     python3 bh_phantom_endstate.py energy --C=0.1 [--eps3=-1] [--w3=0.4] [--h=0.0003125]   the third pulse's energy on the initial ray
     python3 bh_phantom_endstate.py analyze --raw=DIR [--raw508=DIR] [--mutate=rmin_scale]   the checks declared in the raw README (I513-win)
@@ -424,6 +424,8 @@ def cmd_analyze515(o):
     runs = []
     for fn in sorted(glob.glob(os.path.join(o["raw"], "runs", "*.json"))):
         r = json.load(open(fn))
+        if "width" in o and abs(r["w3"] - float(o["width"])) > 1e-12:
+            continue
         rd = readings(r["levels"])
         cls, why = classify(rd)
         runs.append(dict(w=r["w3"], C=r["C"], e=int(r["eps3"]), h=r["h"], rcut=r["rcut"], jump=r["ray_jump"], cls=cls, why=why, rd=rd))
@@ -504,6 +506,18 @@ def cmd_analyze515(o):
         print(f"CLASS (reported): w3 {w:g}, h {hb:g}: " + "; ".join(parts))
     syn = [final_class("E", [0.0201, 0.0102, 0.0051]), final_class("E", [0.0200, 0.0193, 0.0192]), final_class("U", [0.03, 0.02, 0.008]),
            final_class("H", [None, None, None])]
+    if "pred" in o:                                               # a declared prediction: --pred=W3,E,LO,HI (final class S, floor in [LO, HI])
+        pw, pe, lo, hi = (float(v) for v in o["pred"].split(","))
+        hb = hs_w.get(pw, [None])[-1]
+        cand = [r for r in runs if r["w"] == pw and r["e"] == -1 and r["rcut"] == rc0 and r["h"] == hb and abs(r["E"] / pe - 1) <= 0.1]
+        if not cand:
+            check("PRED", f"w3 {pw:g}, E {pe:g}: final class S with r_min in [{lo:g}, {hi:g}]", False, "no such run")
+        else:
+            r = cand[0]
+            rms = [rmin(key[(pw, r["C"], -1, hb, c)]) if (pw, r["C"], -1, hb, c) in key else None for c in cuts]
+            fc = final_class(r["cls"], rms, cuts)
+            check("PRED", f"w3 {pw:g}, E {pe:g}: final class S with r_min in [{lo:g}, {hi:g}]",
+                  fc == "S" and rms[-1] is not None and lo <= rms[-1] <= hi, f"class {fc}, r_min {rms}")
     syn.append(final_class("U", [0.0101, 0.0051, 0.0026, 0.0013], (0.01, 0.005, 0.0025, 0.00125)))
     syn.append(final_class("U", [0.0101, 0.0062, 0.0061, 0.0061], (0.01, 0.005, 0.0025, 0.00125)))
     check("RULE", "the final rule reads synthetic E, S, U, H, and with four cuts E and S", syn == ["E", "S", "U", "H", "E", "S"], f"{syn}")
