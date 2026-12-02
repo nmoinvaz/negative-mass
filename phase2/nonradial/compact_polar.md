@@ -306,3 +306,12 @@ over 8 variants 7.6×10⁻¹², growing).
 #5's `n1_l2` is not supported. The star 1.0125 is given up at 7200 s: the dilute star is not reached and s₁'s position there is not known, so
 #5's count of 0 there is neither confirmed nor contradicted. A box sweep at 1.0175 over Re −10⁻² to 0.1, Im 0.01 to 0.23 counts +1, in Re −10⁻²
 to −10⁻³, Im 0.12 to 0.23; that zero is not s₁ and is not identified. The coordinator's Mac reproduces s₁ at 1.0175 and 1.03 to 10⁻¹⁴.
+
+
+*Update from #520 (numerical evidence, same solver continued along a complex-rotated ray; `compact_polar_branch520.md`):* s₁ stays
+a growing zero of the physical-sheet D down to α₀ = 1.0128, s = +2.102×10⁻⁴ + 0.31931 i, where Im s is 1.008 (1 − ω), above the branch point
+of k₋ = √(1 + (s + iω)²). Between 1.0128 and 1.0125 Re s changes sign (−5.97×10⁻⁵ at 1.0125): the zero crosses the cut Re s = 0 onto the other
+sheet of k₋ and decays (Re s = −2.61×10⁻² at 1.0100). The physical-sheet boxes count +1 at 1.0128 and 0 at every star from 1.0125 to 1.0100
+(Re s ≥ 10⁻⁴), and the θ = 0 determinant vanishes at the ray root of 1.0128 only. So s₁ does not reach the dilute star (α₀ = 1.0096), which
+is consistent with #5's count of 0 there. The coordinator's Mac reproduces both roots to 10⁻¹⁵ and both box counts with fresh caches
+(`negative-mass-raw/I520-mac-review`). An independent code is #501.
