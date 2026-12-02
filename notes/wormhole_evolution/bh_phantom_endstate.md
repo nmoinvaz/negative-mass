@@ -113,7 +113,7 @@ too small for the log slope to show.**
 The final class (H: the slope shows a horizon; S: no slope, but the escaping rays' least r stays put when rcut is lowered, so a small
 horizon; E: the least r follows the cut, no horizon; U otherwise) and r_min at each width's finer h:
 
-| E | w3 = 0.4 (#513) | w3 = 0.2 | w3 = 0.1 | w3 = 0.05 |
+| E | w3 = 0.4 (#513's nearest run: E −0.29, −0.59, −1.36, −2.36) | w3 = 0.2 | w3 = 0.1 | w3 = 0.05 |
 |---|---|---|---|---|
 | −0.3 | H, 0.48 (C = 0.14) | H, 0.461 | H, 0.453 | H, 0.452 |
 | −0.6 | H, 0.123 (C = 0.2) | H, 0.068 | H, 0.039 | U, 0.020 (no cut repeats) |
