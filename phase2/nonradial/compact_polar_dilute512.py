@@ -19,11 +19,13 @@ the bars, the 8 variants, the window rule, the star limit, the planted-zero mach
     python compact_polar_dilute512.py guard | l3                                                              as #505's (P7, the l = 3 secant)
     python compact_polar_dilute512.py needle   --start=RE,IM | --plant=RE,IM [--cone] [--mutate=...]         the l = 3 upper zero: scan-and-fit polish, secant, 8 variants
     python compact_polar_dilute512.py dilute   [--root=DIR] [--track=F1.json] [--mutate=s1_in|n5_off]         B3, B4, B6: the dilute star's boxes (the logs of lists/real2.txt)
+    python compact_polar_dilute512.py lbjobs   [--out=lists/real3b.txt]                                       the loss boxes (a wide upper box at 1.0575, 1.0550, 1.0525)
+    python compact_polar_dilute512.py lossbox  [--root=DIR] [--mutate=anchor_off]                             LB1, LB2 and the reading of the counts
 
 Env: CP_SNAP = $R512/stars512/snap (own stars; I6-mac, I502-rpi5 and I505-rpi5 are only read), R512 = the raw folder.
 Mutations new here (each must fire the checks named in the raw README): short_R, star_off, omega_shift, end_shift, mid_shift, round_end.  #505's: star_shift, no_window,
 timeout, secant_cap, sign_flip, bracket_shift, variant_noop, wim_const, box_swap, predict_sign.  `needle`: plant_shift, scan_off, fit_sign, box_out, variant_noop.
-`dilute`: s1_in, n5_off.
+`dilute`: s1_in, n5_off.  `lossbox`: anchor_off.
 """
 import argparse
 import fcntl
@@ -512,6 +514,69 @@ def cmd_dilute(a):
     return 1 if bad else 0
 
 
+LB_STARS = ("a1.0575", "a1.0550", "a1.0525")        # anchor (the last accepted star of the track), the lost star, one further
+LB_BOX = dict(re=(-5e-4, 1.5e-3), im=(0.065, 0.125), plant=(-1.0e-6, 0.100))   # upper box of winding2 (--y0); s1 extrapolates to about 1.7e-4 + 0.090i at 1.055
+
+
+def lb_jobs():
+    """the loss-box jobs of lists/real3b.txt: a wide upper box on the anchor, the lost star and one further, each with its misplant run (same cache)"""
+    (x0, x1), (y0, y1), (pr, pi) = LB_BOX["re"], LB_BOX["im"], LB_BOX["plant"]
+    out = []
+    for sp in LB_STARS:
+        c = f"$PY -u $NR/winding2.py 2 {x0:g} {x1:g} {y1:g} --y0={y0:g} --star={sp} --plant={pr:g},{pi:g} --cachedir=$R512/cache"
+        out += [(f"lb_{sp}", c), (f"lb_{sp}_m_misplant", c + " --mutate=misplant")]
+    return out
+
+
+def cmd_lossbox(a):
+    """LB1: each loss box has rc 0, a count within 0.05 of an integer and planted difference 1; its misplant run (same cache) has rc 1, difference 0 and the
+    same count.  LB2: the anchor box counts at least 1 (s1 is a converged root of the track at the anchor).  The counts of the lost star and the further star are
+    read against the anchor's: equal, fallen or risen.  Mutation anchor_off: LB2 expects at least 2."""
+    root, mut = a.root or R512, a.mutate
+    out, cnt = [], {}
+
+    def read(name):
+        lf, rf = os.path.join(root, "logs", name + ".log"), os.path.join(root, "done", name + ".rc")
+        if not (os.path.exists(lf) and os.path.exists(rf)):
+            return None
+        t = open(lf).read()
+        w, d = W_RE.findall(t), D_RE.findall(t)
+        return dict(rc=open(rf).read().strip(), w=float(w[-1]) if w else None, d=float(d[-1]) if d else None)
+
+    for sp in LB_STARS:
+        r, m = read(f"lb_{sp}"), read(f"lb_{sp}_m_misplant")
+        if r is None or m is None:
+            out.append((f"LB1 {sp}", False, "NOT RUN"))
+            continue
+        n = None if r["w"] is None else round(r["w"])
+        ok = r["rc"] == "0" and r["w"] is not None and abs(r["w"] - n) <= BAR_COUNT and r["d"] is not None and abs(r["d"] - 1) <= BAR_COUNT
+        okm = m["rc"] == "1" and m["d"] is not None and abs(m["d"]) <= BAR_COUNT and m["w"] is not None and r["w"] is not None and abs(m["w"] - r["w"]) <= BAR_COUNT
+        out.append((f"LB1 {sp}", ok and okm, f"count {r['w']}, planted difference {r['d']} (expected 1), rc {r['rc']}; misplant: rc {m['rc']} (expected 1), difference {m['d']} (expected 0), count {m['w']}"))
+        if ok and okm:
+            cnt[sp] = n
+    if LB_STARS[0] in cnt:
+        need = 2 if mut == "anchor_off" else 1
+        out.append((f"LB2 anchor {LB_STARS[0]} holds the tracked s1", cnt[LB_STARS[0]] >= need, f"count {cnt[LB_STARS[0]]} against at least {need}"))
+    for n_, ok, d in out:
+        say(f"{'PASS' if ok else 'FAIL'}  {n_}: {d}")
+    bad = sum(not ok for _, ok, _ in out)
+    say(f"{len(out) - bad} of {len(out)} loss-box checks pass; counts {cnt}")
+    if LB_STARS[0] in cnt:
+        for sp in LB_STARS[1:]:
+            if sp in cnt:
+                d = cnt[sp] - cnt[LB_STARS[0]]
+                say(f"READING {sp}: count {cnt[sp]} against the anchor's {cnt[LB_STARS[0]]}: " + ("equal (a zero count unchanged in the box)" if d == 0 else f"{'fallen' if d < 0 else 'risen'} by {abs(d)}"))
+    return 1 if bad else 0
+
+
+def cmd_lbjobs(a):
+    txt = "".join(f"{n}|{c}\n" for n, c in lb_jobs())
+    if a.out:
+        open(a.out, "w").write(txt)
+    print(txt, end="")
+    return 0
+
+
 def main():
     global MUTATE
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -577,6 +642,11 @@ def main():
     di.add_argument("--root", default=None, help="folder with logs/ and done/ (default $R512)")
     di.add_argument("--track", default=None, help="the s1 track json (B4 needs the tracked s1 at the dilute star)")
     di.add_argument("--mutate", default=None)
+    lj = sp.add_parser("lbjobs")
+    lj.add_argument("--out", default=None)
+    lb = sp.add_parser("lossbox")
+    lb.add_argument("--root", default=None, help="folder with logs/ and done/ (default $R512)")
+    lb.add_argument("--mutate", default=None)
     a = ap.parse_args()
     MUTATE = getattr(a, "mutate", None)
     if MUTATE == "round_end" and hasattr(a, "end"):                               # the end of the track is the star of alpha_0 rounded to 4 digits, 1.0096
@@ -590,7 +660,7 @@ def main():
     if a.cmd == "track" and not a.plant and not a.start_json:
         ap.error("a real track needs --start-json")
     return {"build": cmd_build, "stars": O.cmd_stars, "sim": O.cmd_sim, "track": O.cmd_track, "guard": O.cmd_guard, "l3": O.cmd_l3, "needle": cmd_needle, "boxes": O.cmd_boxes,
-            "boxcheck": O.cmd_boxcheck, "report": O.cmd_report, "dilute": cmd_dilute}[a.cmd](a)
+            "boxcheck": O.cmd_boxcheck, "report": O.cmd_report, "dilute": cmd_dilute, "lbjobs": cmd_lbjobs, "lossbox": cmd_lossbox}[a.cmd](a)
 
 
 if __name__ == "__main__":
