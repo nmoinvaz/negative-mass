@@ -205,3 +205,19 @@ climbs as the pulse narrows:
 So the zero-width limit, where Hayward & Koyama's null dust opens a wormhole, is not reached by this scaling: what is shown is that a
 phantom pulse of energy about twice the hole's mass leaves a horizon at every width down to 0.00625, and that its size falls more slowly
 than the width there.
+
+## #524: the pulse energy at width 0.0125
+
+Output of record `bh_phantom_endstate_524_output.txt` (the README's `analyze515` command). Runs: surface-laptop-4, raw `I524-win` (041ee7af),
+code 1 at w3 = 0.0125, h = 0.000078125; criteria and a prediction declared in its README before the runs.
+
+**No pulse removes the horizon at this width, up to E = −9.6, sixteen times the hole's mass. The surviving horizon is smallest at
+E = −1.2, as declared (PRED-MIN passes).**
+
+| E | −0.6 | −1.2 (#519) | −2.4 | −4.8 | −9.6 |
+|---|---|---|---|---|---|
+| floor r_min (class S) | 0.00702 | 0.00293 | 0.00898 | 0.01248 | 0.01116 |
+
+- Each floor is the same at rcut 0.00125 and 0.000625; CTL, ENERGY and RULE pass; NRM fails for want of a normal control, as declared.
+- A pulse of about twice the hole's mass shrinks it most. A stronger one leaves a larger hole, as at widths 0.2, 0.1 and 0.025: the
+  hole takes up a smaller share of a stronger pulse. Between E = −4.8 and −9.6 the floor no longer grows.
