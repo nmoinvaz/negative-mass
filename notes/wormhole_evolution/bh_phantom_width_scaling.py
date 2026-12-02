@@ -45,7 +45,9 @@ def main():
     hi = min((r for r in r513 if r["C"] >= Ct), key=lambda r: r["C"])
     rm = lo["rmin"] + (Ct - lo["C"]) / (hi["C"] - lo["C"]) * (hi["rmin"] - lo["rmin"])
     rows.append((0.4, rm, f"interpolated in C between C = {lo['C']:g} ({lo['rmin']:.5f}) and {hi['C']:g} ({hi['rmin']:.5f}) at C = {Ct:.4f}, h 0.0003125, rcut 0.02"))
-    for folder in ("I515-win", "I519-win"):
+    for folder in ("I515-win", "I519-win", "I523-win"):
+        if not os.path.isdir(os.path.join(R, folder, "runs")):
+            continue
         rs = runs_of(os.path.join(R, folder))
         for w in sorted({r["w"] for r in rs}, reverse=True):
             ws = [r for r in rs if r["w"] == w]
