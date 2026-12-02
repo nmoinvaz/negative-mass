@@ -157,8 +157,8 @@ Koyama's null dust opens a wormhole, or keeps a finite floor, is not settled.
 | r_min/w3 | 0.192 | 0.189 | 0.189 | 0.200 | 0.210 | 0.235 |
 
 - At w3 = 0.025 all three phantom energies read S, with floors 0.0114 (E = −0.6), 0.0053 (−1.2) and 0.0133 (−2.4), each the same at rcut
-  0.005, 0.0025 and 0.00125. At every width from 0.2 down, the least radius is smallest near E = −1.2, about twice the hole's mass, and
-  larger for the stronger pulse.
+  0.005, 0.0025 and 0.00125. At w3 = 0.2, 0.1 and 0.025 the least radius is smallest at E = −1.2 of the three energies, about twice the
+  hole's mass, and larger for the stronger pulse (at w3 = 0.05 the E = −0.6 floor was not cut-tested).
 - Checks at w3 = 0.025: PRED, PL, CTL, NRM, ENERGY, CONV (class at both h), RCUT-H and RULE pass; the PRED mutation (band 0.006 to 0.008)
   fails. At w3 = 0.0125 (one h, reported): E = −1.2 reads S with floor 0.00293 at all three cuts; NRM fails there for want of a normal
   control, as declared.
