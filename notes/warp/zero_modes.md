@@ -12,6 +12,10 @@ fires. Follows [frank_loss.md](frank_loss.md) (#63).
 No real zero mode of D̃ = D + ½(tr K)γ⁰ was found for the tanh profile at σR = 2 and 4 for 0 < v ≤ 10 v_c. Status:
 *numerical evidence*. That E is empty for these data stays a *conjecture*, and nothing here reaches beyond 10 v_c.
 
+**Update (#97).** On the box-free B-spline subspace of this issue's review (check69.py), s_min > 10⁻³ for every real v with
+|v| ≤ 40 v_c in the sectors m = ½, 3/2, 5/2, certified between samples, least value 0.120113 at σR = 2, m = ½, −40 v_c
+([zero_modes_sectors.md](zero_modes_sectors.md)). s_min still falls at 40 v_c; its decay is #98's.
+
 The smallest singular value s_min(v) of D̃D⁻¹ falls smoothly from 1 at v = 0 to 0.236 (σR = 2) and 0.275 (σR = 4) at
 10 v_c, at the finest grid of the larger box, with no dip. Every one of the 40 steps of 0.25 v_c is certified by a
 Lipschitz bound (§1), the smallest lower bound being 0.128 and 0.176, so the grid operator has no real zero mode in the

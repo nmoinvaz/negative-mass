@@ -1,0 +1,37 @@
+sigma  m    sign  n      L       samples  reached  least s    at v/vc
+2      0.5  -1    4784   0.2403  215      True     0.120113   40.000
+2      0.5  +1    4784   0.2403  100      True     0.267109   40.000
+2      1.5  -1    4600   0.1107  45       True     0.279461   40.000
+2      1.5  +1    4600   0.1107  34       True     0.406843   40.000
+2      2.5  -1    4600   0.0756  24       True     0.411135   40.000
+2      2.5  +1    4600   0.0756  21       True     0.513719   40.000
+4      0.5  -1    7124   0.3425  170      True     0.145838   40.000
+4      0.5  +1    7124   0.3425  93       True     0.282931   40.000
+4      1.5  -1    6850   0.1679  43       True     0.306845   40.000
+4      1.5  +1    6850   0.1679  33       True     0.420866   40.000
+4      2.5  -1    6850   0.1192  24       True     0.430901   40.000
+4      2.5  +1    6850   0.1192  21       True     0.522264   40.000
+CERT PASS: every scan reaches 40 v_c and each step lies inside its certified cone (s_min > 0.001 throughout): all 12 scans
+LIP PASS: no measured slope between samples exceeds the claimed L: all
+LZ PASS: Lanczos equals the dense solver within 1e-9 where both ran: 58 samples, max diff 8.8e-13
+C69 PASS: sigma R 2: min over m = 1/2, 3/2, 5/2 and sign at v/vc = 1, 4, 10 equals check69's within 1e-3: 1: 0.65682 vs 0.6568, 4: 0.34757 vs 0.3476, 10: 0.22172 vs 0.2217
+C69 PASS: sigma R 4: min over m = 1/2, 3/2, 5/2 and sign at v/vc = 1, 4, 10 equals check69's within 1e-3: 1: 0.68254 vs 0.6825, 4: 0.37728 vs 0.3773, 10: 0.25274 vs 0.2527
+SECT FAIL: sigma R 2: the top sector m = 2.5 exceeds the lower sectors' least s_min by 0.05 at every sampled v: least margin 0.0000
+SECT-POST (post hoc, not gated): sigma R 2: least margin of m = 2.5 over sampled v >= v_c 0.2721 at v/vc 1.000; s_min rises with m at every sampled v > 0 in each sign: yes
+SECT FAIL: sigma R 4: the top sector m = 2.5 exceeds the lower sectors' least s_min by 0.05 at every sampled v: least margin 0.0000
+SECT-POST (post hoc, not gated): sigma R 4: least margin of m = 2.5 over sampled v >= v_c 0.2436 at v/vc 1.000; s_min rises with m at every sampled v > 0 in each sign: yes
+s_min at v/vc = 1, 4, 10 (sampled) and 40 (last sample):
+  sigma 2 m 0.5 -1: 1: 0.656817  4: 0.347574  10: 0.221724  40: 0.120113
+  sigma 2 m 0.5 +1: 1: 0.778377  4: 0.592808  10: 0.453223  40: 0.267109
+  sigma 2 m 1.5 -1: 1: 0.867676  4: 0.657884  10: 0.489499  40: 0.279461
+  sigma 2 m 1.5 +1: 1: 0.907424  4: 0.772719  10: 0.638893  40: 0.406843
+  sigma 2 m 2.5 -1: 1: 0.928874  4: 0.794337  10: 0.651334  40: 0.411135
+  sigma 2 m 2.5 +1: 1: 0.945993  4: 0.854503  10: 0.744350  40: 0.513719
+  sigma 4 m 0.5 -1: 1: 0.682542  4: 0.377281  10: 0.252738  40: 0.145838
+  sigma 4 m 0.5 +1: 1: 0.753511  4: 0.554227  10: 0.446011  40: 0.282931
+  sigma 4 m 1.5 -1: 1: 0.869871  4: 0.668614  10: 0.511422  40: 0.306845
+  sigma 4 m 1.5 +1: 1: 0.891520  4: 0.747285  10: 0.632461  40: 0.420866
+  sigma 4 m 2.5 -1: 1: 0.926172  4: 0.794634  10: 0.660750  40: 0.430901
+  sigma 4 m 2.5 +1: 1: 0.932817  4: 0.834214  10: 0.737793  40: 0.522264
+MIN (reported): least s_min 0.120113 at sigma R 2, m 0.5, sign -1, v/vc 40.000
+report: FAIL

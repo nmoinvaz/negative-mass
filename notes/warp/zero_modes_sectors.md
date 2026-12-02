@@ -1,0 +1,80 @@
+# The box-free s_min of the Alcubierre Witten operator to 40 v_c, per J_z sector (#97)
+
+Issue #97. Script [zero_modes_sectors.py](zero_modes_sectors.py) (the coordinator's), output of record
+[zero_modes_sectors_output.txt](zero_modes_sectors_output.txt), raw runs in
+[negative-mass-raw](https://github.com/nmoinvaz/negative-mass-raw) `I97-win/` at 81d150fc (surface-laptop-4, 12 scans,
+`planted` and two mutation scans, 67 min on four lanes). The criteria were declared in `I97-win/README.md` before the runs.
+The review's independent check is `I97-mac-review/`. Follows [zero_modes.md](zero_modes.md) (#69), whose review's box-free
+check (`check69.py`, #69's closing comment) gave the assembly this reuses. Run from `notes/warp/`:
+
+    python3 zero_modes_sectors.py report --raw=../../../negative-mass-raw/I97-win > zero_modes_sectors_output.txt
+
+## Answer
+
+On the cubic B-spline subspace of check69.py, s_min(v) > 10⁻³ for every real v with |v| ≤ 40 v_c, in each J_z sector
+m = ½, 3/2, 5/2, at σR = 2 and 4 (*numerical evidence*, certified on the subspace). Every v, not only the samples, is
+covered: from each sample the next is placed where the Lipschitz bound s_min(v′) ≥ s_min(v) − L|v′ − v| keeps s_min above
+10⁻³, with L = √λ_max(G̃) exact on the subspace (the script's docstring).
+
+The least value is 0.120113, at σR = 2, m = ½, v = −40 v_c, the last sample. In every scan s_min is still falling at
+40 v_c. A value on the subspace bounds the continuum s_min from above, so this does not show the continuum operator has no
+real zero mode; it shows the discretization that reproduces #69's box-free values has none to 40 v_c. That E is empty for
+these data stays a *conjecture*. The decay beyond 10 v_c is #98's.
+
+| σR | m | sign | L | samples | s at 1 v_c | 4 v_c | 10 v_c | 40 v_c |
+|---|---|---|---|---|---|---|---|---|
+| 2 | ½ | − | 0.2403 | 215 | 0.656817 | 0.347574 | 0.221724 | 0.120113 |
+| 2 | ½ | + | 0.2403 | 100 | 0.778377 | 0.592808 | 0.453223 | 0.267109 |
+| 2 | 3/2 | − | 0.1107 | 45 | 0.867676 | 0.657884 | 0.489499 | 0.279461 |
+| 2 | 3/2 | + | 0.1107 | 34 | 0.907424 | 0.772719 | 0.638893 | 0.406843 |
+| 2 | 5/2 | − | 0.0756 | 24 | 0.928874 | 0.794337 | 0.651334 | 0.411135 |
+| 2 | 5/2 | + | 0.0756 | 21 | 0.945993 | 0.854503 | 0.744350 | 0.513719 |
+| 4 | ½ | − | 0.3425 | 170 | 0.682542 | 0.377281 | 0.252738 | 0.145838 |
+| 4 | ½ | + | 0.3425 | 93 | 0.753511 | 0.554227 | 0.446011 | 0.282931 |
+| 4 | 3/2 | − | 0.1679 | 43 | 0.869871 | 0.668614 | 0.511422 | 0.306845 |
+| 4 | 3/2 | + | 0.1679 | 33 | 0.891520 | 0.747285 | 0.632461 | 0.420866 |
+| 4 | 5/2 | − | 0.1192 | 24 | 0.926172 | 0.794634 | 0.660750 | 0.430901 |
+| 4 | 5/2 | + | 0.1192 | 21 | 0.932817 | 0.834214 | 0.737793 | 0.522264 |
+
+v_c = 3.744900 (σR = 2) and 2.470971 (σR = 4). The discretization is check69.py's: h = 0.1 (σR = 2) or 0.05 (σR = 4) to
+r = 4, then ×1.15 to r = 800, 24 θ intervals; n = 4600 to 7124.
+
+## Checks declared before the runs
+
+| check | result |
+|---|---|
+| PL, planted τ = 6/(1 + r²) | pass: s_min(±i) = 1.1e-4, real-axis s_min 0.7520, the quadratic certificate finds roots within 4e-4 of ±i and none real in [−3, 3] |
+| CERT | pass: all 12 scans reach 40 v_c, every step inside its cone |
+| LIP | pass: no measured slope exceeds the claimed L |
+| LZ | pass: Lanczos equals the dense solver to 8.8e-13 at 58 samples |
+| C69 | pass: the minimum over m and sign at 1, 4, 10 v_c is 0.65682, 0.34757, 0.22172 (σR = 2) and 0.68254, 0.37728, 0.25274 (σR = 4), check69's values to 5e-5 |
+| SECT | **fails as declared** at both σR, least margin 0.0000 |
+| `mut_half` (τ doubled) | fails C69, as it must: 0.48794, 0.24740, 0.15782 |
+| `mut_lip` (L shrunk 20-fold) | fails LIP, as it must: measured slope 0.0916 against the claimed 0.0120 |
+
+**SECT.** The declared check asked the top sector m = 5/2 to exceed the lower sectors' least s_min by 0.05 at every sampled
+v. At v = 0 every sector has s_min = 1 exactly, so the check could not pass as written; the declaration should have
+excluded small v. The README's rule for a failed SECT stands: sector 7/2 is computed before any statement about all
+sectors (#526). Post hoc, not gated (the report's `SECT-POST` lines): over the sampled v ≥ v_c the margin of m = 5/2 is
+at least 0.2721 (σR = 2) and 0.2436 (σR = 4), both at v = v_c, and s_min rises with m at every sampled v > 0 in each sign.
+
+## Review (coordinator)
+
+- The report and both mutation reports were rerun on the Mac from `I97-win`; the output of record is that rerun.
+- Independent check (`I97-mac-review/ind97.py` at ca292b7b, criteria declared in its README before it ran). It shares
+  the assembly (the subspace, C, G̃, the profile) and nothing else: own parse of the stored rows, the certificate
+  inequality tested at points between samples, numpy's syevd against the run's ARPACK and syevr, and another machine.
+
+| check | result | mutation, which must fail it |
+|---|---|---|
+| K1, own parse: every step inside its cone, s > 10⁻³, 0 to 40 v_c | pass, 12 scans | `step` (one step 1 % too long): fails |
+| K2, s(v′) ≥ s(v_k) − L(v′ − v_k) at 8 points between samples (σR = 2, m = ½, −v) | pass, least slack 0.0445 | `lip20` (L/20 in the bound): fails at 2 points |
+| K3, the Mac's dense s at 40 v_c against the laptop's | −5.1e-13 (σR = 2), −6.9e-14 (σR = 4) | `offset` (+1e-8): fails |
+
+## What this does and does not show
+
+- It covers |v| ≤ 40 v_c and the sectors m = ½, 3/2, 5/2 only. Higher sectors are #526's; the claim for all m needs them.
+- The certificate holds on the subspace. The continuum s_min is at most the subspace value; #69's grid study and check69's
+  agreement bound the discretization error only empirically.
+- s_min falls in every scan to the end: s_min √(v/v_c) rises from 0.66 at v_c to 0.70 at 10 v_c and 0.76 at 40 v_c
+  (σR = 2, m = ½, −v). The fit and any extrapolation are #98's.
