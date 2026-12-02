@@ -315,3 +315,9 @@ sheet of k₋ and decays (Re s = −2.61×10⁻² at 1.0100). The physical-sheet
 (Re s ≥ 10⁻⁴), and the θ = 0 determinant vanishes at the ray root of 1.0128 only. So s₁ does not reach the dilute star (α₀ = 1.0096), which
 is consistent with #5's count of 0 there. The coordinator's Mac reproduces both roots to 10⁻¹⁵ and both box counts with fresh caches
 (`negative-mass-raw/I520-mac-review`). An independent code is #501.
+
+*Update from #501 (numerical evidence; `indep_polar501.md`):* an independently written solver (own derivation, Chebyshev collocation,
+bordered Newton) finds the ℓ = 2 zero at α₀ = 1.30, s = 9.926839×10⁻⁵ + 0.01906807 i (2.7×10⁻⁸ from #366's), and s₁ at 1.10,
+s = 1.441502×10⁻⁴ + 0.05283095 i, with Re s > 0 at six grids each. It shares the model, the snapshots, the gauge and the Moncrief
+form of the outgoing condition, and makes no winding count. The coordinator's Mac reproduces both roots to 10⁻¹⁵ and a finer grid
+to 5×10⁻¹¹ (`negative-mass-raw/I501-mac-review`).

@@ -122,6 +122,8 @@ by an independent FD pencil including complex eigenvalues.
   l = 3 zeros at α₀ = 1.30 (#366, #505, #512, #517, #520; `nonradial/compact_polar_branch520.md`). Between α₀ = 1.0128 and 1.0125 s₁ crosses
   the continuum's cut Re s = 0 above the branch point s = i(1 − ω) onto the other sheet and decays, so it does not reach the dilute star
   (α₀ = 1.0096), consistent with #5's count of 0 there. So the compact stars with α₀ ≥ 1.0128 are not shown stable. All of it
-  rests on one determinant; an independent code is #501. *Numerical evidence.*
+  rests on one determinant, except that an independently written solver (#501, `nonradial/indep_polar501.md`) finds the l = 2
+  zero at α₀ = 1.30 (within 3×10⁻⁸ of #366's) and at 1.10, Re s > 0 at every grid; it shares the model, backgrounds, gauge and
+  outgoing-condition form, and finds one zero each without counting. *Numerical evidence.*
 - Open: l ≥ 4, slow modes Re s < 0.1, |Im s| > 2.5, compact stars beyond |2m/r| = 0.38 and complex s there, closely
   spaced real-root pairs.

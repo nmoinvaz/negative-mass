@@ -215,8 +215,12 @@ it resolves a planted pair of real roots that the original grid misses
 Counting zeros of the polar determinant in the complex plane changes this. At every star of the family from $\alpha_0=1.0128$
 to $1.51$ it has a zero with $\Re s>0$ at $\ell=2$, a slowly growing oscillatory mode with $\Re s$ between $5.4\times10^{-5}$ and
 $2.4\times10^{-4}$ and $\Im s$ between $0.010$ and $0.319$; at $\alpha_0=1.30$ there are two more at $\ell=3$
-(\texttt{phase2/nonradial/compact\_polar\_branch520.md}). So the compact stars are not shown stable. These zeros come from one
-determinant and have not yet been checked by an independent code.
+(\texttt{phase2/nonradial/compact\_polar\_branch520.md}). So the compact stars are not shown stable. A second
+frequency-domain solver, written independently of the first, finds the $\ell=2$ zero on the stored backgrounds at
+$\alpha_0=1.30$ ($s=9.92684\times10^{-5}+0.0190681\,i$, within $3\times10^{-8}$ of the first) and at $\alpha_0=1.10$
+($s=1.44150\times10^{-4}+0.0528309\,i$), with $\Re s>0$ at every outer radius and resolution tried
+(\texttt{phase2/nonradial/indep\_polar501.md}). The two codes share the model, the backgrounds, the Regge--Wheeler gauge and
+the form of the outgoing condition; the second finds one zero each and does not count zeros.
 
 \section{Discussion}\label{sec:discussion}
 
