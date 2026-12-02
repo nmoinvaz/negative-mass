@@ -18,7 +18,8 @@ B.RayProblem = R2.RayProblem2
 B.WIN = "$PY -u $NR/compact_polar_branch520_winding_proj.py"
 _box_cmd = B.box_cmd
 BOX_TIMEOUT = "timeout 14400 "
-BOX_X0_FIX = {"1.0118": ("1.000000e-06", "1.000000e-04")}      # alpha_0: (old left edge, new left edge) of the CB box
+BOX_X0_FIX = {a: ("1.000000e-06", "1.000000e-04") for a in ("1.0118", "1.0125", "1.0122", "1.0119")}   # alpha_0: (old left edge, new left edge) of the CB box
+# 1.0125, 1.0122, 1.0119 (README part 5): applied only where the generated left edge is 1e-6, i.e. the star has Re s <= 0
 
 
 def box_cmd(spec, x0, x1, y0, y1, px, py, extra=""):
