@@ -461,7 +461,8 @@ def cmd_compare(o):
 def cmd_converge(o):
     """#514 (raw I514-win, criteria in its README): r_min against h in both codes for phantom C = 0.19, 0.2, 0.25, 0.3, 0.5, with
     I513-win (code 1, h = 0.000625, 0.0003125) and I513-mac-review (code 2, h = 0.000625 and its h = 0.0003125 diagnostic) as context.
-    Checks CONV1, CONV2, XC, CLS; exits 1 when one fails. Also r_min per zoom level at each code's finest h."""
+    Checks CONV1, CONV2, XC, CLS (#514's pairs); exits 1 when one fails. Also r_min per zoom level at each code's finest h, and #516 part 1
+    (I516-win: code 1 at h = 0.0000390625, code 2 at 0.000078125 for C = 0.2, 0.3) with its own CONV and XC lines."""
     import glob
     sys.path.insert(0, HERE)
     argv, sys.argv = sys.argv, sys.argv[:1]
@@ -469,8 +470,9 @@ def cmd_converge(o):
     sys.argv = argv
     R = o["raw"]
     tab = {}
-    src1 = glob.glob(f"{R}/I514-win/runs/*.json") + glob.glob(f"{R}/I513-win/runs/h[AB]_C*_e-1_rc0.02.json")
-    src2 = glob.glob(f"{R}/I514-win/runs2/*.json") + glob.glob(f"{R}/I513-mac-review/runs/sc_C0.*_e-1.json") + glob.glob(f"{R}/I513-mac-review/diag/sc_hB_*.json")
+    src1 = glob.glob(f"{R}/I514-win/runs/*.json") + glob.glob(f"{R}/I513-win/runs/h[AB]_C*_e-1_rc0.02.json") + glob.glob(f"{R}/I516-win/runs/*.json")
+    src2 = (glob.glob(f"{R}/I514-win/runs2/*.json") + glob.glob(f"{R}/I513-mac-review/runs/sc_C0.*_e-1.json") + glob.glob(f"{R}/I513-mac-review/diag/sc_hB_*.json")
+            + glob.glob(f"{R}/I516-win/runs2/*.json"))
     for code, files in (("1", src1), ("2", src2)):
         for fn in files:
             r = json.load(open(fn))
@@ -512,6 +514,14 @@ def cmd_converge(o):
     xc = [(C, tab[("1", C)][0.000078125][0][-1], tab[("2", C)][0.00015625][0][-1]) for C in Cs if 0.000078125 in tab.get(("1", C), {}) and 0.00015625 in tab.get(("2", C), {})]
     check("XC", "the two codes at their finest h within 2 %", len(xc) == 5 and all(abs(b / a - 1) <= 0.02 for _, a, b in xc),
           ", ".join(f"C {C:g} code 2 {100 * (b / a - 1):+.1f} %" for C, a, b in xc))
+    for C in (0.2, 0.3):                                       # #516 part 1 (criteria in I516-win/README.md)
+        d1, d2 = tab.get(("1", C), {}), tab.get(("2", C), {})
+        if 0.0000390625 in d1 and 0.000078125 in d2:
+            a1, b1 = d1[0.000078125][0][-1], d1[0.0000390625][0][-1]
+            a2, b2 = d2[0.00015625][0][-1], d2[0.000078125][0][-1]
+            check("516-CONV1", f"C {C:g}: code 1 at h = 0.0000390625 within 1 % of 0.000078125", abs(b1 / a1 - 1) <= 0.01, f"{a1:.5f} -> {b1:.5f} ({100 * (b1 / a1 - 1):+.1f} %)")
+            check("516-CONV2", f"C {C:g}: code 2 at h = 0.000078125 within 2 % of 0.00015625", abs(b2 / a2 - 1) <= 0.02, f"{a2:.5f} -> {b2:.5f} ({100 * (b2 / a2 - 1):+.1f} %)")
+            check("516-XC", f"C {C:g}: the codes at their finest h within 5 %", abs(b2 / b1 - 1) <= 0.05, f"code 1 {b1:.5f}, code 2 {b2:.5f} ({100 * (b2 / b1 - 1):+.1f} %)")
     cls = [v[1] for C in Cs for code in ("1", "2") for v in tab.get((code, C), {}).values()]
     check("CLS", "every run reads H", cls and all(c == "H" for c in cls), f"{len(cls)} runs: {sorted(set(cls))}")
     print(f"converge: {'PASS' if ok else 'FAIL'}")

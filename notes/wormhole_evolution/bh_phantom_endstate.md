@@ -98,6 +98,11 @@ Output of record `bh_endstate_converge_output.txt` (`python3 bh_endstate_second.
 
   In both codes the least radius levels off near 0.07 to 0.1 for C ≥ 0.25. Why it converges slowly, and why the codes differ, is open
   (#516).
+- *#516, part 1* (raw `I516-win` 8d705e54; same output of record; criteria in its README). One more h at C = 0.2 and 0.3: code 1 at
+  h = 0.0000390625 reads 0.12351 and 0.07379 (from 0.12167 and 0.07125: +1.5 %, +3.6 %, so code 1's sequence over five h is not monotone);
+  code 2 at h = 0.000078125 reads 0.13945 (−0.1 %, settled) and 0.08370 (+6.7 %). At their finest h the codes are 13 % apart at both C.
+  CONV1 and XC fail at both C, CONV2 at C = 0.3; every run reads H. So r_min of a small hole scatters by a few per cent with h in each
+  code and differs by about 13 % between the codes; the class does not change. The cause is open (#516, part 2).
 
 ## #515: pulses narrower than the hole
 
