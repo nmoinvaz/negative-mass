@@ -43,7 +43,9 @@ ANCHOR = 1.0575                                     # #512's last accepted star
 H0, HMAX = 0.0025, 0.005                            # first step, later steps (a move > 10 x the last accepted move still halves it, down to HMIN)
 SCAN_H0, SCAN_M0, SCAN_M, SCAN_ROUNDS = 1e-4, 2, 2, 5   # grid spacing of round 1, half-widths of the grid (round 1, later), rounds (h / 4 each)
 BAR_SCAN = 1e-8                                     # the secant moves the scan's estimate by at most this
-BAR_FIT, FIT_FLOOR = 0.5, 1e-11                     # NP-fit: |zero of the model - root| <= BAR_FIT |grid point - root| in every round whose grid point is >= FIT_FLOOR from the root
+BAR_FIT, FIT_FLOOR = 0.5, 1e-11                     # NP-fit: |zero of the model - root| <= BAR_FIT |grid point - root| in every qualifying round (below)
+FIT_RESID = 3.0                                     # a round qualifies if |grid point - root| >= FIT_FLOOR and >= FIT_RESID resid h: the model's own truncation error is then below the bar
+                                                    # (error in z about sqrt(2) resid h, so BAR_FIT |grid point - root| >= sqrt(2) resid h needs the factor 2 sqrt(2) = 2.83; README amendment 1)
 BAR_RS = 1e-8                                       # restart: root against #512's s1
 W_RE, D_RE = re.compile(r"winding = ([+-][0-9.]+)"), re.compile(r"difference ([+-][0-9.]+)")
 BAR_COUNT = 0.05
@@ -327,7 +329,16 @@ def cmd_track(a):
 def fit_ratios(rec):
     z = complex(*rec["s"])
     sc = rec.get("scan") or {}
-    return [(q["round"], abs(complex(*q["zhat"]) - z) / abs(complex(*q["best"]) - z)) for q in sc.get("rounds", []) if not q.get("edge") and abs(complex(*q["best"]) - z) >= FIT_FLOOR]
+    return [(q["round"], abs(complex(*q["zhat"]) - z) / abs(complex(*q["best"]) - z)) for q in sc.get("rounds", []) if fit_qualifies(q, z)]
+
+
+def fit_qualifies(q, z):
+    """a scan round is judged by NP-fit if its model could locate the root better than the grid point: not on the edge, grid point >= FIT_FLOOR from the root, and
+    farther from it than FIT_RESID times the model's residual scale resid h"""
+    if q.get("edge"):
+        return False
+    d = abs(complex(*q["best"]) - z)
+    return d >= FIT_FLOOR and d >= FIT_RESID * q["resid"] * q["h"]
 
 
 _checks_512 = D.checks_track
@@ -353,7 +364,7 @@ def checks_track(tr):
         nr += len(fr)
         bad_f += [f"{s['alpha']:.4f} round {n}: {x:.2f}" for n, x in fr if x > BAR_FIT]
     out.append((f"NP-fit {z} every round's linear model lands nearer the root than its grid point (ratio <= {BAR_FIT}) at every scanned star", bool(nr) and not bad_f,
-                f"{nr} rounds with a grid point >= {FIT_FLOOR:g} from the root" + (f", failing: {'; '.join(bad_f)}" if bad_f else "")))
+                f"{nr} qualifying rounds (grid point >= {FIT_FLOOR:g} and >= {FIT_RESID:g} resid h from the root), {sum(len((s.get('scan') or {}).get('rounds', [])) for s in sc) - nr} excluded" + (f", failing: {'; '.join(bad_f)}" if bad_f else "")))
     return out
 
 
