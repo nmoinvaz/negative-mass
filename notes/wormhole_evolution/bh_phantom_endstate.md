@@ -98,3 +98,41 @@ Output of record `bh_endstate_converge_output.txt` (`python3 bh_endstate_second.
 
   In both codes the least radius levels off near 0.07 to 0.1 for C ≥ 0.25. Why it converges slowly, and why the codes differ, is open
   (#516).
+
+## #515: pulses narrower than the hole
+
+Output of record `bh_phantom_endstate_515_output.txt` (`python3 bh_phantom_endstate.py analyze515 --raw=$RAW/I515-win`). Runs:
+surface-laptop-4, raw `I515-win` (e35e2f58), 52 steps: widths w3 = 0.2, 0.1, 0.05 at E = −0.3, −0.6, −1.2, −2.4 and a normal control at
++0.6, two h each, rcut 0.01 and 0.005 repeats at E = −1.2, −2.4; criteria declared in its README before the runs. Each pulse's E is measured
+on the initial ray (`energy`; −0.1469 at w3 = 0.4, C = 0.1, equal to #508's).
+
+**No pulse down to width 0.05 and energy −2.4 (four times the hole's mass) removes the horizon. A narrower pulse shrinks the hole further,
+and the strongest pulses leave holes whose least radius, 0.02 to 0.05, does not move when the excision radius is cut fourfold: a horizon
+too small for the log slope to show.**
+
+The final class (H: the slope shows a horizon; S: no slope, but the escaping rays' least r stays put when rcut is lowered, so a small
+horizon; E: the least r follows the cut, no horizon; U otherwise) and r_min at each width's finer h:
+
+| E | w3 = 0.4 (#513) | w3 = 0.2 | w3 = 0.1 | w3 = 0.05 |
+|---|---|---|---|---|
+| −0.3 | H, 0.48 (C = 0.14) | H, 0.461 | H, 0.453 | H, 0.452 |
+| −0.6 | H, 0.123 (C = 0.2) | H, 0.068 | H, 0.039 | U, 0.020 (no cut repeats) |
+| −1.2 | H, 0.072 (C = 0.3) | S, 0.038 | S, 0.019 | U: 0.0200, 0.0100, 0.00999 at rcut 0.02, 0.01, 0.005 |
+| −2.4 | H, 0.078 (C = 0.4) | S, 0.049 | S, 0.029 | S, 0.021 |
+
+- At E = −0.3 the width does not matter (0.45 to 0.48): a weak pulse is absorbed whatever its width.
+- At E ≤ −0.6 the hole's least radius falls with the width, and for E ≤ −1.2 below 0.05. At w3 = 0.05, E = −1.2 the least r follows the
+  cut from 0.02 to 0.01, then stops at 0.00999, 0.1 % under the declared S floor of 0.01, so the rule reads U; the reading is a floor
+  near 0.010.
+- r_min is larger at E = −2.4 than at −1.2 for every width, as at w3 = 0.4 beyond C = 0.35: the stronger pulse is absorbed less.
+
+Checks: PL (`planted`, its three mutations fail), CTL, NRM, ENERGY (each E within 10 % of its target), RCUT-H and RULE pass. **CONV fails** at
+w3 = 0.1, E = −0.6: class H at both h, r_min 0.0408 and 0.0390 (−4.5 %), the convergence of small holes' r_min that #514 found and #516
+takes up. `analyze515 --mutate=rmin_scale` fails CONV on ten pairs.
+
+Independent check (`I515-mac-review`, criteria declared in 791a4bd0 before its runs): the second code at w3 = 0.05, E = −2.4 reads S too
+(least r 0.0323 at all three cuts; IC1 passes). Its least radius is 52 % above the first code's (IC2 fails, bar 20 %) and still drifts with
+zoom depth, as in #514. So both codes agree that a small horizon survives; its size is not settled.
+
+What this does not settle: the width at which a pulse of given energy first removes the horizon, if any; the zero-width limit, where
+Hayward & Koyama's null dust opens a wormhole; and the least radius of these small holes (#516).

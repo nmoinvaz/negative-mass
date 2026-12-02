@@ -3,7 +3,7 @@
 fields of either sign, on family G's data with a third pulse, read ray by ray.
 
     python3 bh_endstate_second.py planted [--mutate=NAME]                  K = 1 regression against sh02_second_code.py, and controls
-    python3 bh_endstate_second.py run --C=0.2 --eps3=-1 --h=0.000625 [--XP=14] [--YM=3] [--rcut=0.02] [--R=16] [--levels=6] --out=FILE.json
+    python3 bh_endstate_second.py run --C=0.2 --eps3=-1 --h=0.000625 [--XP=14] [--YM=3] [--rcut=0.02] [--R=16] [--levels=6] [--w3=0.4] --out=FILE.json
     python3 bh_endstate_second.py compare --c1=I513-win/runs --c2=I513-mac-review/runs      IC1 to IC5 of the raw README
     python3 bh_endstate_second.py converge --raw=$RAW                                        #514: r_min against h in both codes
 
@@ -272,7 +272,7 @@ def cmd_run(o):
         rcut *= 10
     Np, Nm = int(round(XP / h)), int(round(YM / h))
     ps = tl.pstar_raw40(4, "G", 1)[0]
-    pulses, eps = g_pulses(C, eps3, ps)
+    pulses, eps = g_pulses(C, eps3, ps, w3=float(o.get("w3", 0.4)))
     if MUT == "normal_sign":
         eps = -eps
     t0 = time.time()
@@ -322,7 +322,8 @@ def cmd_run(o):
             L["boundary"] = dict(x_esc=float(xz[jz - 1]), x_non=float(xz[jz]), rmin_esc=float(outz[jz - 1, 0]), xpmin_esc=float(outz[jz - 1, 1]),
                                  T_non=float(outz[jz, 2]))
             x0 = xz[jz - 1]
-    rec = dict(C=C, eps3=eps3, h=h, XP=XP, YM=YM, rcut=rcut, pstar=ps, mutation=MUT, secs_data=t1 - t0, secs=time.time() - t0, levels=levels)
+    rec = dict(C=C, eps3=eps3, w3=float(o.get("w3", 0.4)), h=h, XP=XP, YM=YM, rcut=rcut, pstar=ps, mutation=MUT, secs_data=t1 - t0,
+               secs=time.time() - t0, levels=levels)
     json.dump(rec, open(o["out"], "w"))
     for L in levels:
         b = L.get("boundary")
