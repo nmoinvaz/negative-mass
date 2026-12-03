@@ -1,0 +1,695 @@
+raw folder commit 135527e0
+code commit of the runs: b5f481924fb1a437afa2cc060057fe416b5e8ee5
+
+== logs/exit_codes.txt
+2026-12-03T05:19:37Z exit 0 wall 29 s: eqs 
+2026-12-03T05:20:05Z exit 1 wall 28 s: eqs --mutate=hand_q
+2026-12-03T05:20:34Z exit 1 wall 29 s: eqs --mutate=kg_half
+2026-12-03T05:21:04Z exit 1 wall 30 s: eqs --mutate=a2
+2026-12-03T05:21:33Z exit 1 wall 29 s: eqs --mutate=gen
+2026-12-03T05:21:39Z exit 0 wall 6 s: planted 
+2026-12-03T05:21:54Z exit 1 wall 15 s: planted --mutate=bgq
+2026-12-03T05:22:26Z exit 1 wall 32 s: planted --mutate=bglam
+2026-12-03T05:22:33Z exit 1 wall 7 s: planted --mutate=komar_half
+2026-12-03T05:22:36Z exit 1 wall 3 s: planted --mutate=shoot_mu
+2026-12-03T05:22:41Z exit 1 wall 5 s: planted --mutate=n_coarse
+2026-12-03T05:22:47Z exit 0 wall 6 s: real --alpha=1.10
+2026-12-03T05:22:56Z exit 0 wall 9 s: real --alpha=1.30
+2026-12-03T05:22:57Z exit 1 wall 1 s: real --alpha=1.10 --mutate=qeps
+2026-12-03T05:22:59Z exit 1 wall 2 s: real --alpha=1.10 --mutate=lameps
+2026-12-03T05:23:01Z exit 1 wall 2 s: real --alpha=1.10 --mutate=bgq
+2026-12-03T05:23:03Z exit 1 wall 2 s: real --alpha=1.10 --mutate=bglam
+2026-12-03T05:23:09Z exit 1 wall 6 s: real --alpha=1.10 --mutate=fl_sign
+2026-12-03T05:23:16Z exit 1 wall 7 s: real --alpha=1.10 --mutate=scale_q
+2026-12-03T05:23:52Z exit 1 wall 36 s: real --alpha=1.10 --mutate=bvp_q
+2026-12-03T05:23:58Z exit 1 wall 6 s: real --alpha=1.10 --mutate=komar_half
+2026-12-03T05:24:05Z exit 0 wall 7 s: real --alpha=1.10 --mutate=rich_odd
+2026-12-03T05:24:11Z exit 1 wall 6 s: real --alpha=1.10 --mutate=r_short
+2026-12-03T05:24:27Z exit 1 wall 16 s: real --alpha=1.10 --mutate=seed_big
+2026-12-03T05:24:33Z exit 1 wall 6 s: real --alpha=1.10 --mutate=n_coarse
+2026-12-03T05:24:36Z exit 1 wall 3 s: real --alpha=1.30 --mutate=qeps
+2026-12-03T05:24:39Z exit 1 wall 3 s: real --alpha=1.30 --mutate=lameps
+2026-12-03T05:24:42Z exit 1 wall 3 s: real --alpha=1.30 --mutate=bgq
+2026-12-03T05:24:46Z exit 1 wall 4 s: real --alpha=1.30 --mutate=bglam
+2026-12-03T05:24:54Z exit 1 wall 8 s: real --alpha=1.30 --mutate=fl_sign
+2026-12-03T05:25:02Z exit 1 wall 8 s: real --alpha=1.30 --mutate=scale_q
+2026-12-03T05:26:10Z exit 1 wall 68 s: real --alpha=1.30 --mutate=bvp_q
+2026-12-03T05:26:18Z exit 1 wall 8 s: real --alpha=1.30 --mutate=komar_half
+2026-12-03T05:26:26Z exit 1 wall 8 s: real --alpha=1.30 --mutate=rich_odd
+2026-12-03T05:26:34Z exit 1 wall 8 s: real --alpha=1.30 --mutate=r_short
+2026-12-03T05:26:52Z exit 1 wall 18 s: real --alpha=1.30 --mutate=seed_big
+2026-12-03T05:26:59Z exit 1 wall 7 s: real --alpha=1.30 --mutate=n_coarse
+2026-12-03T05:27:00Z exit 1 wall 1 s: compare --alpha=1.10
+2026-12-03T05:27:01Z exit 1 wall 1 s: compare --alpha=1.30
+2026-12-03T05:27:02Z exit 1 wall 1 s: compare --alpha=1.10 --mutate=qeps
+2026-12-03T05:27:03Z exit 1 wall 1 s: compare --alpha=1.10 --mutate=lameps
+2026-12-03T05:27:35Z exit 1 wall 32 s: compare --alpha=1.10 --mutate=bgq
+2026-12-03T05:27:36Z exit 1 wall 1 s: compare --alpha=1.10 --mutate=bglam
+2026-12-03T05:27:38Z exit 1 wall 2 s: compare --alpha=1.30 --mutate=qeps
+2026-12-03T05:27:39Z exit 1 wall 1 s: compare --alpha=1.30 --mutate=lameps
+2026-12-03T05:27:53Z exit 1 wall 14 s: compare --alpha=1.30 --mutate=bgq
+2026-12-03T05:27:54Z exit 1 wall 1 s: compare --alpha=1.30 --mutate=bglam
+2026-12-03T05:27:54Z DONE
+
+== eqs (E1-E4: derivation against the hand form, theta-theta, series)
+-- logs/eqs/eqs_20261203T051908Z.log
+CHECK E1 PASS: derived minus hand form, four components: [0, 0, 0, 0]
+CHECK E2 PASS: theta-theta residual after the system: 0
+CHECK E3 PASS: series residual at 13 orders: 0 nonzero
+CHECK E4 PASS: generated rhs, jac, series against sympy at 6 random states: worst relative 4.1e-13 (bar 1e-11)
+SUMMARY E1=pass E2=pass E3=pass E4=pass
+-- logs/eqs/eqs_mut_a2_20261203T052034Z.log
+CHECK E1 PASS: derived minus hand form, four components: [0, 0, 0, 0]
+CHECK E2 PASS: theta-theta residual after the system: 0
+CHECK E3 FAIL: series residual at 13 orders: 4 nonzero, first ((0, 0), (-omega**2 + (-lam*exp(2*pc) + mu*exp(4*pc) + 1)*exp(nc))*exp(-nc)/1000)
+CHECK E4 PASS: generated rhs, jac, series against sympy at 6 random states: worst relative 4.1e-13 (bar 1e-11)
+SUMMARY E1=pass E2=pass E3=FAIL E4=pass
+-- logs/eqs/eqs_mut_gen_20261203T052105Z.log
+CHECK E1 PASS: derived minus hand form, four components: [0, 0, 0, 0]
+CHECK E2 PASS: theta-theta residual after the system: 0
+CHECK E3 PASS: series residual at 13 orders: 0 nonzero
+CHECK E4 FAIL: generated rhs, jac, series against sympy at 6 random states: worst relative 1.0e-06 (bar 1e-11)
+SUMMARY E1=pass E2=pass E3=pass E4=FAIL
+-- logs/eqs/eqs_mut_hand_q_20261203T051937Z.log
+CHECK E1 FAIL: derived minus hand form, four components: [0, 0, 0, Q*r*(3*lam*r*exp(nu + 2*psi) - 12*m*u**2*exp(nu) - 2*mu*r*exp(nu + 4*psi) + 6*omega**2*r + 6*r*u**2*exp(nu) - 6*r*exp(nu))*exp(-nu + 2*psi)/(6*(-2*m + r)
+CHECK E2 PASS: theta-theta residual after the system: 0
+CHECK E3 PASS: series residual at 13 orders: 0 nonzero
+CHECK E4 PASS: generated rhs, jac, series against sympy at 6 random states: worst relative 4.1e-13 (bar 1e-11)
+SUMMARY E1=FAIL E2=pass E3=pass E4=pass
+-- logs/eqs/eqs_mut_kg_half_20261203T052006Z.log
+CHECK E1 PASS: derived minus hand form, four components: [0, 0, 0, 0]
+CHECK E2 FAIL: theta-theta residual after the system: Q*lam*r**3*u*(Q*r*u*exp(2*psi) + 4)*exp(4*psi)/16
+CHECK E3 PASS: series residual at 13 orders: 0 nonzero
+CHECK E4 PASS: generated rhs, jac, series against sympy at 6 random states: worst relative 4.1e-13 (bar 1e-11)
+SUMMARY E1=pass E2=FAIL E3=pass E4=pass
+
+== planted (P1-P5)
+-- logs/planted/planted_20261203T052134Z.log
+--- planted eps=+1 omega=0.75  (Lam = 10240, mu = 2.18453e+07)
+CHECK P1 PASS: eps=+1: phi_c rel -7.80e-08 (bar 1e-05), M rel -2.88e-06 (bar 0.0001)
+CHECK P4 PASS: eps=+1: Komar mass minus m(R) = 1.28e-15 (bar 1e-09)
+CHECK P5 PASS: eps=+1: |R3-R2| relative phi_c 0.0e+00, M 1.2e-16 (bar 1e-09)
+--- planted eps=-1 omega=0.7603  (Lam = 10240, mu = 2.18453e+07)
+CHECK P2 PASS: eps=-1: phi_c rel -7.55e-08 (bar 1e-05), M rel -2.30e-07 (bar 0.0001)
+CHECK P4 PASS: eps=-1: Komar mass minus m(R) = -8.67e-18 (bar 1e-09)
+CHECK P5 PASS: eps=-1: |R3-R2| relative phi_c 0.0e+00, M 0.0e+00 (bar 1e-09)
+--- flat space (Q = 0), omega = 0.75
+CHECK P3 PASS: phi_c collocation 0.0197323682810 shooting 0.0197323682808 rel 9.24e-12 (bar 1e-09)
+SUMMARY P1=pass P4=pass P5=pass P2=pass P4=pass P5=pass P3=pass
+ALL PASS
+-- logs/planted/planted_mut_bglam_20261203T052155Z.log
+--- planted eps=+1 omega=0.75  (Lam = 10240, mu = 2.18453e+07)
+CHECK P1 FAIL: Newton did not converge at every level (N = (1000, 2000, 4000, 8000)); no star found
+--- planted eps=-1 omega=0.7603  (Lam = 10240, mu = 2.18453e+07)
+CHECK P2 FAIL: Newton did not converge at every level (N = (1000, 2000, 4000, 8000)); no star found
+--- flat space (Q = 0), omega = 0.75
+CHECK P3 FAIL: flat-space collocation did not converge
+SUMMARY P1=FAIL P2=FAIL P3=FAIL
+-- logs/planted/planted_mut_bgq_20261203T052140Z.log
+--- planted eps=+1 omega=0.75  (Lam = 10240, mu = 2.18453e+07)
+CHECK P1 FAIL: Newton did not converge at every level (N = (1000, 2000, 4000, 8000)); no star found
+--- planted eps=-1 omega=0.7603  (Lam = 10240, mu = 2.18453e+07)
+CHECK P2 FAIL: eps=-1: phi_c rel -1.65e-03 (bar 1e-05), M rel -1.95e+00 (bar 0.0001)
+CHECK P4 PASS: eps=-1: Komar mass minus m(R) = 3.25e-12 (bar 1e-09)
+CHECK P5 PASS: eps=-1: |R3-R2| relative phi_c 3.6e-13, M 1.1e-12 (bar 1e-09)
+--- flat space (Q = 0), omega = 0.75
+CHECK P3 PASS: phi_c collocation 0.0197323682810 shooting 0.0197323682808 rel 9.24e-12 (bar 1e-09)
+SUMMARY P1=FAIL P2=FAIL P4=pass P5=pass P3=pass
+-- logs/planted/planted_mut_komar_half_20261203T052227Z.log
+--- planted eps=+1 omega=0.75  (Lam = 10240, mu = 2.18453e+07)
+CHECK P1 PASS: eps=+1: phi_c rel -7.80e-08 (bar 1e-05), M rel -2.88e-06 (bar 0.0001)
+CHECK P4 FAIL: eps=+1: Komar mass minus m(R) = -7.31e-03 (bar 1e-09)
+CHECK P5 PASS: eps=+1: |R3-R2| relative phi_c 0.0e+00, M 1.2e-16 (bar 1e-09)
+--- planted eps=-1 omega=0.7603  (Lam = 10240, mu = 2.18453e+07)
+CHECK P2 PASS: eps=-1: phi_c rel -7.55e-08 (bar 1e-05), M rel -2.30e-07 (bar 0.0001)
+CHECK P4 FAIL: eps=-1: Komar mass minus m(R) = 7.29e-03 (bar 1e-09)
+CHECK P5 PASS: eps=-1: |R3-R2| relative phi_c 0.0e+00, M 0.0e+00 (bar 1e-09)
+--- flat space (Q = 0), omega = 0.75
+CHECK P3 PASS: phi_c collocation 0.0197323682810 shooting 0.0197323682808 rel 9.24e-12 (bar 1e-09)
+SUMMARY P1=pass P4=FAIL P5=pass P2=pass P4=FAIL P5=pass P3=pass
+-- logs/planted/planted_mut_n_coarse_20261203T052237Z.log
+--- planted eps=+1 omega=0.75  (Lam = 10240, mu = 2.18453e+07)
+CHECK P1 PASS: eps=+1: phi_c rel -6.76e-08 (bar 1e-05), M rel -2.58e-06 (bar 0.0001)
+CHECK P4 PASS: eps=+1: Komar mass minus m(R) = 9.90e-12 (bar 1e-09)
+CHECK P5 FAIL: eps=+1: |R3-R2| relative phi_c 2.3e-08, M 2.3e-07 (bar 1e-09)
+--- planted eps=-1 omega=0.7603  (Lam = 10240, mu = 2.18453e+07)
+CHECK P2 PASS: eps=-1: phi_c rel -6.32e-08 (bar 1e-05), M rel 7.12e-08 (bar 0.0001)
+CHECK P4 PASS: eps=-1: Komar mass minus m(R) = -2.71e-10 (bar 1e-09)
+CHECK P5 FAIL: eps=-1: |R3-R2| relative phi_c 2.1e-08, M 2.3e-07 (bar 1e-09)
+--- flat space (Q = 0), omega = 0.75
+CHECK P3 PASS: phi_c collocation 0.0197323682810 shooting 0.0197323682808 rel 9.24e-12 (bar 1e-09)
+SUMMARY P1=pass P4=pass P5=FAIL P2=pass P4=pass P5=FAIL P3=pass
+-- logs/planted/planted_mut_shoot_mu_20261203T052233Z.log
+--- planted eps=+1 omega=0.75  (Lam = 10240, mu = 2.18453e+07)
+CHECK P1 PASS: eps=+1: phi_c rel -7.80e-08 (bar 1e-05), M rel -2.88e-06 (bar 0.0001)
+CHECK P4 PASS: eps=+1: Komar mass minus m(R) = 1.28e-15 (bar 1e-09)
+CHECK P5 PASS: eps=+1: |R3-R2| relative phi_c 0.0e+00, M 1.2e-16 (bar 1e-09)
+--- planted eps=-1 omega=0.7603  (Lam = 10240, mu = 2.18453e+07)
+CHECK P2 PASS: eps=-1: phi_c rel -7.55e-08 (bar 1e-05), M rel -2.30e-07 (bar 0.0001)
+CHECK P4 PASS: eps=-1: Komar mass minus m(R) = -8.67e-18 (bar 1e-09)
+CHECK P5 PASS: eps=-1: |R3-R2| relative phi_c 0.0e+00, M 0.0e+00 (bar 1e-09)
+--- flat space (Q = 0), omega = 0.75
+CHECK P3 FAIL: shooting bracket around collocation phi_c 0.019732368281 does not straddle
+SUMMARY P1=pass P4=pass P5=pass P2=pass P4=pass P5=pass P3=FAIL
+
+== real, clean (R1-R8) and the own values
+-- logs/real/real_1.1000_20261203T052241Z.log
+mesh {'R': np.float64(47.62004231690426), 'rw': np.float64(15.620042316904263), 'sig': 3.0, 'hw': 0.25}
+  omega    raw 0.431265206284 0.431255809887 0.431253460652 0.431252873323  R3 0.4312526775443 |R3-R2| 2.8e-13
+  M        raw -0.950335571207 -0.950382577593 -0.950394330322 -0.95039726862  R3 -0.9503982480637 |R3-R2| 1.0e-12
+CHECK R1 PASS: |R3-R2| omega 2.8e-13, M 1.0e-12 (bar 2e-10)
+CHECK R2 PASS: Komar mass -0.950398248124 minus m(R) -0.950398248064 = -6.00e-11 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega 1.8e-11, M 6.4e-11 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -1.0e-11, M -3.9e-11 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 3.4e-11 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -2.47e-06 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 7.03e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 3.1e-15 M 1.2e-14 alpha_c 0.0e+00 lnphi 4.4e-16 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (4238 nodes, status 0): d omega 1.8e-11, d M 6.4e-11 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.1000_mut_bglam_20261203T052301Z.log
+CHECK M1 FAIL: bglam: Newton did not converge from the clean seed (|F| 3.46e-02); the mutated equations have no solution near the star
+SUMMARY M1=FAIL
+-- logs/real/real_1.1000_mut_bgq_20261203T052259Z.log
+CHECK M1 FAIL: bgq: Newton did not converge from the clean seed (|F| 4.36e-03); the mutated equations have no solution near the star
+SUMMARY M1=FAIL
+-- logs/real/real_1.1000_mut_bvp_q_20261203T052316Z.log
+mesh {'R': np.float64(47.62004231690426), 'rw': np.float64(15.620042316904263), 'sig': 3.0, 'hw': 0.25}
+  omega    raw 0.431265206284 0.431255809887 0.431253460652 0.431252873323  R3 0.4312526775443 |R3-R2| 2.8e-13
+  M        raw -0.950335571207 -0.950382577593 -0.950394330322 -0.95039726862  R3 -0.9503982480637 |R3-R2| 1.0e-12
+CHECK R1 PASS: |R3-R2| omega 2.8e-13, M 1.0e-12 (bar 2e-10)
+CHECK R2 PASS: Komar mass -0.950398248124 minus m(R) -0.950398248064 = -6.00e-11 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega 1.8e-11, M 6.4e-11 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -1.0e-11, M -3.9e-11 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 3.4e-11 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -2.47e-06 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 7.03e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 3.1e-15 M 1.2e-14 alpha_c 0.0e+00 lnphi 4.4e-16 (bar 1e-09)
+CHECK R8 FAIL: solve_bvp tol 1e-10 (486001 nodes, status 2): d omega -1.7e+01, d M 4.9e-01 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=FAIL
+-- logs/real/real_1.1000_mut_fl_sign_20261203T052303Z.log
+mesh {'R': np.float64(47.62004231690426), 'rw': np.float64(15.620042316904263), 'sig': 3.0, 'hw': 0.25}
+  omega    raw 0.431265206284 0.431255809887 0.431253460652 0.431252873323  R3 0.4312526775443 |R3-R2| 2.8e-13
+  M        raw -0.950335571207 -0.950382577593 -0.950394330322 -0.95039726862  R3 -0.9503982480637 |R3-R2| 1.0e-12
+CHECK R1 PASS: |R3-R2| omega 2.8e-13, M 1.0e-12 (bar 2e-10)
+CHECK R2 PASS: Komar mass -0.950398248124 minus m(R) -0.950398248064 = -6.00e-11 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega 1.8e-11, M 6.4e-11 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -1.0e-11, M -3.9e-11 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 3.4e-11 (bar 1e-10, at least 2 converge)
+CHECK R6 FAIL: dM = eps omega dN: rel residual -2.00e+00 at delta 0.00125 (bar 1e-05), delta^2 ratio 1.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 7.03e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 3.1e-15 M 1.2e-14 alpha_c 0.0e+00 lnphi 4.4e-16 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (4238 nodes, status 0): d omega 1.8e-11, d M 6.4e-11 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=FAIL R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.1000_mut_komar_half_20261203T052352Z.log
+mesh {'R': np.float64(47.62004231690426), 'rw': np.float64(15.620042316904263), 'sig': 3.0, 'hw': 0.25}
+  omega    raw 0.431265206284 0.431255809887 0.431253460652 0.431252873323  R3 0.4312526775443 |R3-R2| 2.8e-13
+  M        raw -0.950335571207 -0.950382577593 -0.950394330322 -0.95039726862  R3 -0.9503982480637 |R3-R2| 1.0e-12
+CHECK R1 PASS: |R3-R2| omega 2.8e-13, M 1.0e-12 (bar 2e-10)
+CHECK R2 FAIL: Komar mass -0.475199124062 minus m(R) -0.950398248064 = 4.75e-01 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega 1.8e-11, M 6.4e-11 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -1.0e-11, M -3.9e-11 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 3.4e-11 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -2.47e-06 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 7.03e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 3.1e-15 M 1.2e-14 alpha_c 0.0e+00 lnphi 4.4e-16 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (4238 nodes, status 0): d omega 1.8e-11, d M 6.4e-11 (bar 2e-09)
+SUMMARY R1=pass R2=FAIL R3=pass R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.1000_mut_lameps_20261203T052258Z.log
+CHECK M1 FAIL: lameps: shift of omega -2.73e-06, of M -4.14e-06 (bar 1e-08 each)
+SUMMARY M1=FAIL
+-- logs/real/real_1.1000_mut_n_coarse_20261203T052427Z.log
+mesh {'R': np.float64(47.62004231690426), 'rw': np.float64(15.620042316904263), 'sig': 3.0, 'hw': 0.25}
+  omega    raw 0.431265206284 0.431255809887 0.431253460652 0.431252873323  R3 0.4312526775443 |R3-R2| 2.8e-13
+  M        raw -0.950335571207 -0.950382577593 -0.950394330322 -0.95039726862  R3 -0.9503982480637 |R3-R2| 1.0e-12
+CHECK R1 PASS: |R3-R2| omega 2.8e-13, M 1.0e-12 (bar 2e-10)
+CHECK R2 PASS: Komar mass -0.950398248124 minus m(R) -0.950398248064 = -6.00e-11 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega 1.8e-11, M 6.4e-11 (bar 5e-10)
+CHECK R4 FAIL: other mesh family: shift of omega 1.6e-10, M 9.0e-10 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 3.4e-11 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -2.47e-06 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 7.03e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 3.1e-15 M 1.2e-14 alpha_c 0.0e+00 lnphi 4.4e-16 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (4238 nodes, status 0): d omega 1.8e-11, d M 6.4e-11 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=FAIL R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.1000_mut_qeps_20261203T052256Z.log
+CHECK M1 FAIL: qeps: shift of omega 5.82e-08, of M 6.82e-07 (bar 1e-08 each)
+SUMMARY M1=FAIL
+-- logs/real/real_1.1000_mut_r_short_20261203T052405Z.log
+mesh {'R': np.float64(47.62004231690426), 'rw': np.float64(15.620042316904263), 'sig': 3.0, 'hw': 0.25}
+  omega    raw 0.431265206284 0.431255809887 0.431253460652 0.431252873323  R3 0.4312526775443 |R3-R2| 2.8e-13
+  M        raw -0.950335571207 -0.950382577593 -0.950394330322 -0.95039726862  R3 -0.9503982480637 |R3-R2| 1.0e-12
+CHECK R1 PASS: |R3-R2| omega 2.8e-13, M 1.0e-12 (bar 2e-10)
+CHECK R2 PASS: Komar mass -0.950398248124 minus m(R) -0.950398248064 = -6.00e-11 (bar 1e-09 relative)
+CHECK R3 FAIL: R -30: shift of omega 1.2e-03, M 6.8e-03 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -1.0e-11, M -3.9e-11 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 3.4e-11 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -2.47e-06 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 7.03e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 3.1e-15 M 1.2e-14 alpha_c 0.0e+00 lnphi 4.4e-16 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (4238 nodes, status 0): d omega 1.8e-11, d M 6.4e-11 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=FAIL R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.1000_mut_rich_odd_20261203T052359Z.log
+mesh {'R': np.float64(47.62004231690426), 'rw': np.float64(15.620042316904263), 'sig': 3.0, 'hw': 0.25}
+  omega    raw 0.431265206284 0.431255809887 0.431253460652 0.431252873323  R3 0.4312526775367 |R3-R2| 1.8e-11
+  M        raw -0.950335571207 -0.950382577593 -0.950394330322 -0.95039726862  R3 -0.950398248034 |R3-R2| 1.7e-10
+CHECK R1 PASS: |R3-R2| omega 1.8e-11, M 1.7e-10 (bar 2e-10)
+CHECK R2 PASS: Komar mass -0.950398248329 minus m(R) -0.950398248034 = -2.95e-10 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega 5.3e-11, M 2.7e-10 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -1.9e-11, M -5.2e-11 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 3.4e-11 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -2.47e-06 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 7.03e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 3.1e-15 M 1.2e-14 alpha_c 0.0e+00 lnphi 4.4e-16 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (4238 nodes, status 0): d omega 2.5e-11, d M 3.4e-11 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.1000_mut_scale_q_20261203T052310Z.log
+mesh {'R': np.float64(47.62004231690426), 'rw': np.float64(15.620042316904263), 'sig': 3.0, 'hw': 0.25}
+  omega    raw 0.431265206284 0.431255809887 0.431253460652 0.431252873323  R3 0.4312526775443 |R3-R2| 2.8e-13
+  M        raw -0.950335571207 -0.950382577593 -0.950394330322 -0.95039726862  R3 -0.9503982480637 |R3-R2| 1.0e-12
+CHECK R1 PASS: |R3-R2| omega 2.8e-13, M 1.0e-12 (bar 2e-10)
+CHECK R2 PASS: Komar mass -0.950398248124 minus m(R) -0.950398248064 = -6.00e-11 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega 1.8e-11, M 6.4e-11 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -1.0e-11, M -3.9e-11 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 3.4e-11 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -2.47e-06 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a FAIL: c = 2.0: scaled model at the scaled solution: max |F| 1.71e-03 (bar 1e-11)
+CHECK R7b FAIL: c = 1.02: omega 1.2e-03 M 1.3e-02 alpha_c 0.0e+00 lnphi 2.1e-04 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (4238 nodes, status 0): d omega 1.8e-11, d M 6.4e-11 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=pass R7a=FAIL R7b=FAIL R8=pass
+-- logs/real/real_1.1000_mut_seed_big_20261203T052411Z.log
+mesh {'R': np.float64(47.62004231690426), 'rw': np.float64(15.620042316904263), 'sig': 3.0, 'hw': 0.25}
+  omega    raw 0.431265206284 0.431255809887 0.431253460652 0.431252873323  R3 0.4312526775443 |R3-R2| 2.8e-13
+  M        raw -0.950335571207 -0.950382577593 -0.950394330322 -0.95039726862  R3 -0.9503982480637 |R3-R2| 1.0e-12
+CHECK R1 PASS: |R3-R2| omega 2.8e-13, M 1.0e-12 (bar 2e-10)
+CHECK R2 PASS: Komar mass -0.950398248124 minus m(R) -0.950398248064 = -6.00e-11 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega 1.8e-11, M 6.4e-11 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -1.0e-11, M -3.9e-11 (bar 5e-10)
+CHECK R5 FAIL: 1 of 3 perturbed seeds converge, max shift 1.1e-16 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -2.47e-06 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 7.03e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 3.1e-15 M 1.2e-14 alpha_c 0.0e+00 lnphi 4.4e-16 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (4238 nodes, status 0): d omega 1.8e-11, d M 6.4e-11 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=FAIL R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.3000_20261203T052248Z.log
+mesh {'R': np.float64(64.18384741836766), 'rw': np.float64(32.18384741836767), 'sig': 4.82757711275515, 'hw': 0.25}
+  omega    raw 0.432846525789 0.432831972527 0.432828333971 0.432827424316  R3 0.4328271210967 |R3-R2| 5.9e-15
+  M        raw -6.50080137245 -6.50135527678 -6.50149377359 -6.5015283991  R3 -6.501539941048 |R3-R2| 1.9e-13
+CHECK R1 PASS: |R3-R2| omega 5.9e-15, M 1.9e-13 (bar 2e-10)
+CHECK R2 PASS: Komar mass -6.501539941047 minus m(R) -6.501539941048 = 8.70e-13 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega -4.9e-14, M -1.6e-12 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -3.5e-14, M -1.1e-12 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 9.1e-12 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -6.64e-07 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 9.02e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 2.5e-13 M 8.0e-12 alpha_c 0.0e+00 lnphi 3.4e-14 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (5012 nodes, status 0): d omega 5.8e-14, d M 3.3e-14 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.3000_mut_bglam_20261203T052443Z.log
+CHECK M1 FAIL: bglam: Newton did not converge from the clean seed (|F| 5.88e-02); the mutated equations have no solution near the star
+SUMMARY M1=FAIL
+-- logs/real/real_1.3000_mut_bgq_20261203T052439Z.log
+CHECK M1 FAIL: bgq: Newton did not converge from the clean seed (|F| 3.70e-02); the mutated equations have no solution near the star
+SUMMARY M1=FAIL
+-- logs/real/real_1.3000_mut_bvp_q_20261203T052502Z.log
+mesh {'R': np.float64(64.18384741836766), 'rw': np.float64(32.18384741836767), 'sig': 4.82757711275515, 'hw': 0.25}
+  omega    raw 0.432846525789 0.432831972527 0.432828333971 0.432827424316  R3 0.4328271210967 |R3-R2| 5.9e-15
+  M        raw -6.50080137245 -6.50135527678 -6.50149377359 -6.5015283991  R3 -6.501539941048 |R3-R2| 1.9e-13
+CHECK R1 PASS: |R3-R2| omega 5.9e-15, M 1.9e-13 (bar 2e-10)
+CHECK R2 PASS: Komar mass -6.501539941047 minus m(R) -6.501539941048 = 8.70e-13 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega -4.9e-14, M -1.6e-12 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -3.5e-14, M -1.1e-12 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 9.1e-12 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -6.64e-07 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 9.02e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 2.5e-13 M 8.0e-12 alpha_c 0.0e+00 lnphi 3.4e-14 (bar 1e-09)
+CHECK R8 FAIL: solve_bvp tol 1e-10 (486001 nodes, status 1): d omega -5.9e-01, d M 5.2e+00 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=FAIL
+-- logs/real/real_1.3000_mut_fl_sign_20261203T052446Z.log
+mesh {'R': np.float64(64.18384741836766), 'rw': np.float64(32.18384741836767), 'sig': 4.82757711275515, 'hw': 0.25}
+  omega    raw 0.432846525789 0.432831972527 0.432828333971 0.432827424316  R3 0.4328271210967 |R3-R2| 5.9e-15
+  M        raw -6.50080137245 -6.50135527678 -6.50149377359 -6.5015283991  R3 -6.501539941048 |R3-R2| 1.9e-13
+CHECK R1 PASS: |R3-R2| omega 5.9e-15, M 1.9e-13 (bar 2e-10)
+CHECK R2 PASS: Komar mass -6.501539941047 minus m(R) -6.501539941048 = 8.70e-13 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega -4.9e-14, M -1.6e-12 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -3.5e-14, M -1.1e-12 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 9.1e-12 (bar 1e-10, at least 2 converge)
+CHECK R6 FAIL: dM = eps omega dN: rel residual -2.00e+00 at delta 0.00125 (bar 1e-05), delta^2 ratio 1.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 9.02e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 2.5e-13 M 8.0e-12 alpha_c 0.0e+00 lnphi 3.4e-14 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (5012 nodes, status 0): d omega 5.8e-14, d M 3.3e-14 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=FAIL R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.3000_mut_komar_half_20261203T052611Z.log
+mesh {'R': np.float64(64.18384741836766), 'rw': np.float64(32.18384741836767), 'sig': 4.82757711275515, 'hw': 0.25}
+  omega    raw 0.432846525789 0.432831972527 0.432828333971 0.432827424316  R3 0.4328271210967 |R3-R2| 5.9e-15
+  M        raw -6.50080137245 -6.50135527678 -6.50149377359 -6.5015283991  R3 -6.501539941048 |R3-R2| 1.9e-13
+CHECK R1 PASS: |R3-R2| omega 5.9e-15, M 1.9e-13 (bar 2e-10)
+CHECK R2 FAIL: Komar mass -3.250769970524 minus m(R) -6.501539941048 = 3.25e+00 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega -4.9e-14, M -1.6e-12 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -3.5e-14, M -1.1e-12 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 9.1e-12 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -6.64e-07 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 9.02e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 2.5e-13 M 8.0e-12 alpha_c 0.0e+00 lnphi 3.4e-14 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (5012 nodes, status 0): d omega 5.8e-14, d M 3.3e-14 (bar 2e-09)
+SUMMARY R1=pass R2=FAIL R3=pass R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.3000_mut_lameps_20261203T052436Z.log
+CHECK M1 FAIL: lameps: shift of omega -3.28e-06, of M -3.68e-05 (bar 1e-08 each)
+SUMMARY M1=FAIL
+-- logs/real/real_1.3000_mut_n_coarse_20261203T052652Z.log
+mesh {'R': np.float64(64.18384741836766), 'rw': np.float64(32.18384741836767), 'sig': 4.82757711275515, 'hw': 0.25}
+  omega    raw 0.432846525789 0.432831972527 0.432828333971 0.432827424316  R3 0.4328271210967 |R3-R2| 5.9e-15
+  M        raw -6.50080137245 -6.50135527678 -6.50149377359 -6.5015283991  R3 -6.501539941048 |R3-R2| 1.9e-13
+CHECK R1 PASS: |R3-R2| omega 5.9e-15, M 1.9e-13 (bar 2e-10)
+CHECK R2 PASS: Komar mass -6.501539941047 minus m(R) -6.501539941048 = 8.70e-13 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega -4.9e-14, M -1.6e-12 (bar 5e-10)
+CHECK R4 FAIL: other mesh family: shift of omega 1.3e-09, M 7.3e-08 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 9.1e-12 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -6.64e-07 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 9.02e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 2.5e-13 M 8.0e-12 alpha_c 0.0e+00 lnphi 3.4e-14 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (5012 nodes, status 0): d omega 5.8e-14, d M 3.3e-14 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=FAIL R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.3000_mut_qeps_20261203T052433Z.log
+CHECK M1 FAIL: qeps: shift of omega 3.03e-08, of M 4.18e-06 (bar 1e-08 each)
+SUMMARY M1=FAIL
+-- logs/real/real_1.3000_mut_r_short_20261203T052627Z.log
+mesh {'R': np.float64(64.18384741836766), 'rw': np.float64(32.18384741836767), 'sig': 4.82757711275515, 'hw': 0.25}
+  omega    raw 0.432846525789 0.432831972527 0.432828333971 0.432827424316  R3 0.4328271210967 |R3-R2| 5.9e-15
+  M        raw -6.50080137245 -6.50135527678 -6.50149377359 -6.5015283991  R3 -6.501539941048 |R3-R2| 1.9e-13
+CHECK R1 PASS: |R3-R2| omega 5.9e-15, M 1.9e-13 (bar 2e-10)
+CHECK R2 PASS: Komar mass -6.501539941047 minus m(R) -6.501539941048 = 8.70e-13 (bar 1e-09 relative)
+CHECK R3 FAIL: R -30: shift of omega 3.4e-03, M 1.2e-01 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -3.5e-14, M -1.1e-12 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 9.1e-12 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -6.64e-07 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 9.02e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 2.5e-13 M 8.0e-12 alpha_c 0.0e+00 lnphi 3.4e-14 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (5012 nodes, status 0): d omega 5.8e-14, d M 3.3e-14 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=FAIL R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.3000_mut_rich_odd_20261203T052619Z.log
+mesh {'R': np.float64(64.18384741836766), 'rw': np.float64(32.18384741836767), 'sig': 4.82757711275515, 'hw': 0.25}
+  omega    raw 0.432846525789 0.432831972527 0.432828333971 0.432827424316  R3 0.4328271211177 |R3-R2| 4.0e-11
+  M        raw -6.50080137245 -6.50135527678 -6.50149377359 -6.5015283991  R3 -6.501539939219 |R3-R2| 3.5e-09
+CHECK R1 FAIL: |R3-R2| omega 4.0e-11, M 3.5e-09 (bar 2e-10)
+CHECK R2 PASS: Komar mass -6.501539942437 minus m(R) -6.501539939219 = -3.22e-09 (bar 1e-09 relative)
+CHECK R3 FAIL: R +20: shift of omega 1.7e-11, M 1.5e-09 (bar 5e-10)
+CHECK R4 FAIL: other mesh family: shift of omega 4.5e-12, M 7.8e-10 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 9.1e-12 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -6.64e-07 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 9.02e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 2.5e-13 M 8.0e-12 alpha_c 0.0e+00 lnphi 3.4e-14 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (5012 nodes, status 0): d omega -2.1e-11, d M -1.8e-09 (bar 2e-09)
+SUMMARY R1=FAIL R2=pass R3=FAIL R4=FAIL R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.3000_mut_scale_q_20261203T052454Z.log
+mesh {'R': np.float64(64.18384741836766), 'rw': np.float64(32.18384741836767), 'sig': 4.82757711275515, 'hw': 0.25}
+  omega    raw 0.432846525789 0.432831972527 0.432828333971 0.432827424316  R3 0.4328271210967 |R3-R2| 5.9e-15
+  M        raw -6.50080137245 -6.50135527678 -6.50149377359 -6.5015283991  R3 -6.501539941048 |R3-R2| 1.9e-13
+CHECK R1 PASS: |R3-R2| omega 5.9e-15, M 1.9e-13 (bar 2e-10)
+CHECK R2 PASS: Komar mass -6.501539941047 minus m(R) -6.501539941048 = 8.70e-13 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega -4.9e-14, M -1.6e-12 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -3.5e-14, M -1.1e-12 (bar 5e-10)
+CHECK R5 PASS: 3 of 3 perturbed seeds converge, max shift 9.1e-12 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -6.64e-07 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a FAIL: c = 2.0: scaled model at the scaled solution: max |F| 1.01e-02 (bar 1e-11)
+CHECK R7b FAIL: c = 1.02: omega 6.0e-04 M 8.2e-02 alpha_c 0.0e+00 lnphi 8.4e-05 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (5012 nodes, status 0): d omega 5.8e-14, d M 3.3e-14 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=pass R7a=FAIL R7b=FAIL R8=pass
+-- logs/real/real_1.3000_mut_seed_big_20261203T052635Z.log
+mesh {'R': np.float64(64.18384741836766), 'rw': np.float64(32.18384741836767), 'sig': 4.82757711275515, 'hw': 0.25}
+  omega    raw 0.432846525789 0.432831972527 0.432828333971 0.432827424316  R3 0.4328271210967 |R3-R2| 5.9e-15
+  M        raw -6.50080137245 -6.50135527678 -6.50149377359 -6.5015283991  R3 -6.501539941048 |R3-R2| 1.9e-13
+CHECK R1 PASS: |R3-R2| omega 5.9e-15, M 1.9e-13 (bar 2e-10)
+CHECK R2 PASS: Komar mass -6.501539941047 minus m(R) -6.501539941048 = 8.70e-13 (bar 1e-09 relative)
+CHECK R3 PASS: R +20: shift of omega -4.9e-14, M -1.6e-12 (bar 5e-10)
+CHECK R4 PASS: other mesh family: shift of omega -3.5e-14, M -1.1e-12 (bar 5e-10)
+CHECK R5 FAIL: 1 of 3 perturbed seeds converge, max shift 9.3e-14 (bar 1e-10, at least 2 converge)
+CHECK R6 PASS: dM = eps omega dN: rel residual -6.64e-07 at delta 0.00125 (bar 1e-05), delta^2 ratio 4.00 (window 3.0 to 5.0)
+CHECK R7a PASS: c = 2.0: scaled model at the scaled solution: max |F| 9.02e-15 (bar 1e-11)
+CHECK R7b PASS: c = 1.02: omega 2.5e-13 M 8.0e-12 alpha_c 0.0e+00 lnphi 3.4e-14 (bar 1e-09)
+CHECK R8 PASS: solve_bvp tol 1e-10 (5012 nodes, status 0): d omega 5.8e-14, d M 3.3e-14 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=FAIL R6=pass R7a=pass R7b=pass R8=pass
+
+== real, mutated (the checks each mutation fires)
+-- logs/real/real_1.1000_mut_bglam_20261203T052301Z.log
+CHECK M1 FAIL: bglam: Newton did not converge from the clean seed (|F| 3.46e-02); the mutated equations have no solution near the star
+SUMMARY M1=FAIL
+-- logs/real/real_1.1000_mut_bgq_20261203T052259Z.log
+CHECK M1 FAIL: bgq: Newton did not converge from the clean seed (|F| 4.36e-03); the mutated equations have no solution near the star
+SUMMARY M1=FAIL
+-- logs/real/real_1.1000_mut_bvp_q_20261203T052316Z.log
+CHECK R8 FAIL: solve_bvp tol 1e-10 (486001 nodes, status 2): d omega -1.7e+01, d M 4.9e-01 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=FAIL
+-- logs/real/real_1.1000_mut_fl_sign_20261203T052303Z.log
+CHECK R6 FAIL: dM = eps omega dN: rel residual -2.00e+00 at delta 0.00125 (bar 1e-05), delta^2 ratio 1.00 (window 3.0 to 5.0)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=FAIL R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.1000_mut_komar_half_20261203T052352Z.log
+CHECK R2 FAIL: Komar mass -0.475199124062 minus m(R) -0.950398248064 = 4.75e-01 (bar 1e-09 relative)
+SUMMARY R1=pass R2=FAIL R3=pass R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.1000_mut_lameps_20261203T052258Z.log
+CHECK M1 FAIL: lameps: shift of omega -2.73e-06, of M -4.14e-06 (bar 1e-08 each)
+SUMMARY M1=FAIL
+-- logs/real/real_1.1000_mut_n_coarse_20261203T052427Z.log
+CHECK R4 FAIL: other mesh family: shift of omega 1.6e-10, M 9.0e-10 (bar 5e-10)
+SUMMARY R1=pass R2=pass R3=pass R4=FAIL R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.1000_mut_qeps_20261203T052256Z.log
+CHECK M1 FAIL: qeps: shift of omega 5.82e-08, of M 6.82e-07 (bar 1e-08 each)
+SUMMARY M1=FAIL
+-- logs/real/real_1.1000_mut_r_short_20261203T052405Z.log
+CHECK R3 FAIL: R -30: shift of omega 1.2e-03, M 6.8e-03 (bar 5e-10)
+SUMMARY R1=pass R2=pass R3=FAIL R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.1000_mut_rich_odd_20261203T052359Z.log
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=pass
+MUTATION rich_odd: NOT FIRED
+-- logs/real/real_1.1000_mut_scale_q_20261203T052310Z.log
+CHECK R7a FAIL: c = 2.0: scaled model at the scaled solution: max |F| 1.71e-03 (bar 1e-11)
+CHECK R7b FAIL: c = 1.02: omega 1.2e-03 M 1.3e-02 alpha_c 0.0e+00 lnphi 2.1e-04 (bar 1e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=pass R7a=FAIL R7b=FAIL R8=pass
+-- logs/real/real_1.1000_mut_seed_big_20261203T052411Z.log
+CHECK R5 FAIL: 1 of 3 perturbed seeds converge, max shift 1.1e-16 (bar 1e-10, at least 2 converge)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=FAIL R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.3000_mut_bglam_20261203T052443Z.log
+CHECK M1 FAIL: bglam: Newton did not converge from the clean seed (|F| 5.88e-02); the mutated equations have no solution near the star
+SUMMARY M1=FAIL
+-- logs/real/real_1.3000_mut_bgq_20261203T052439Z.log
+CHECK M1 FAIL: bgq: Newton did not converge from the clean seed (|F| 3.70e-02); the mutated equations have no solution near the star
+SUMMARY M1=FAIL
+-- logs/real/real_1.3000_mut_bvp_q_20261203T052502Z.log
+CHECK R8 FAIL: solve_bvp tol 1e-10 (486001 nodes, status 1): d omega -5.9e-01, d M 5.2e+00 (bar 2e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=FAIL
+-- logs/real/real_1.3000_mut_fl_sign_20261203T052446Z.log
+CHECK R6 FAIL: dM = eps omega dN: rel residual -2.00e+00 at delta 0.00125 (bar 1e-05), delta^2 ratio 1.00 (window 3.0 to 5.0)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=FAIL R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.3000_mut_komar_half_20261203T052611Z.log
+CHECK R2 FAIL: Komar mass -3.250769970524 minus m(R) -6.501539941048 = 3.25e+00 (bar 1e-09 relative)
+SUMMARY R1=pass R2=FAIL R3=pass R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.3000_mut_lameps_20261203T052436Z.log
+CHECK M1 FAIL: lameps: shift of omega -3.28e-06, of M -3.68e-05 (bar 1e-08 each)
+SUMMARY M1=FAIL
+-- logs/real/real_1.3000_mut_n_coarse_20261203T052652Z.log
+CHECK R4 FAIL: other mesh family: shift of omega 1.3e-09, M 7.3e-08 (bar 5e-10)
+SUMMARY R1=pass R2=pass R3=pass R4=FAIL R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.3000_mut_qeps_20261203T052433Z.log
+CHECK M1 FAIL: qeps: shift of omega 3.03e-08, of M 4.18e-06 (bar 1e-08 each)
+SUMMARY M1=FAIL
+-- logs/real/real_1.3000_mut_r_short_20261203T052627Z.log
+CHECK R3 FAIL: R -30: shift of omega 3.4e-03, M 1.2e-01 (bar 5e-10)
+SUMMARY R1=pass R2=pass R3=FAIL R4=pass R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.3000_mut_rich_odd_20261203T052619Z.log
+CHECK R1 FAIL: |R3-R2| omega 4.0e-11, M 3.5e-09 (bar 2e-10)
+CHECK R3 FAIL: R +20: shift of omega 1.7e-11, M 1.5e-09 (bar 5e-10)
+CHECK R4 FAIL: other mesh family: shift of omega 4.5e-12, M 7.8e-10 (bar 5e-10)
+SUMMARY R1=FAIL R2=pass R3=FAIL R4=FAIL R5=pass R6=pass R7a=pass R7b=pass R8=pass
+-- logs/real/real_1.3000_mut_scale_q_20261203T052454Z.log
+CHECK R7a FAIL: c = 2.0: scaled model at the scaled solution: max |F| 1.01e-02 (bar 1e-11)
+CHECK R7b FAIL: c = 1.02: omega 6.0e-04 M 8.2e-02 alpha_c 0.0e+00 lnphi 8.4e-05 (bar 1e-09)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=pass R6=pass R7a=FAIL R7b=FAIL R8=pass
+-- logs/real/real_1.3000_mut_seed_big_20261203T052635Z.log
+CHECK R5 FAIL: 1 of 3 perturbed seeds converge, max shift 9.3e-14 (bar 1e-10, at least 2 converge)
+SUMMARY R1=pass R2=pass R3=pass R4=pass R5=FAIL R6=pass R7a=pass R7b=pass R8=pass
+
+== compare: snapshot against own (C1, C2) and the polishes of the snapshot (D1, D2)
+-- logs/compare/compare_1.1000_20261203T052700Z.log
+snapshot /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.1000.npz: R 60.000000 x 0.001..60.000000 nodes 1973
+snapshot omega 0.431252677178 M -0.950398275307
+own      omega 0.431252677544 M -0.950398248064
+snapshot minus own: omega -3.665e-10 (relative -8.498e-10), M -2.724e-08 (relative -2.866e-08)
+CHECK C1 PASS: alpha 1.1: omega snapshot minus own -3.665e-10 (bar 1e-08 absolute)
+CHECK C2 FAIL: alpha 1.1: M snapshot minus own -2.724e-08 (bar 1e-08 absolute)
+solve_bvp from the snapshot nodes (alpha_c 1.100000, R 60.0000): tol 1e-8 status 0 1973 nodes: d omega -8.88e-16 d M -4.63e-14
+  tol 1e-10 status 0 4436 nodes: omega minus own 1.48e-11 M minus own -1.05e-10
+CHECK D1 PASS: polish at the snapshot tolerance leaves it in place: d omega -8.9e-16, d M -4.6e-14 (bar 0.1 of the gap or 1e-10)
+CHECK D2 PASS: polish at tol 1e-10 lands on the own value: 1.1e-10 (bar 5e-09)
+SUMMARY C1=pass C2=FAIL D1=pass D2=pass
+-- logs/compare/compare_1.1000_mut_bglam_20261203T052735Z.log
+snapshot /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.1000.npz: R 60.000000 x 0.001..60.000000 nodes 1973
+snapshot omega 0.431252677178 M -0.950398275307
+own      omega 0.431252677544 M -0.950398248064
+snapshot minus own: omega -3.665e-10 (relative -8.498e-10), M -2.724e-08 (relative -2.866e-08)
+CHECK C1 FAIL: alpha 1.1: omega snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+CHECK C2 FAIL: alpha 1.1: M snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+solve_bvp from the snapshot nodes (alpha_c 1.100000, R 60.0000): tol 1e-8 status 2 5917 nodes: d omega 5.75e-01 d M 3.25e-01
+  tol 1e-10 status 2 5917 nodes: omega minus own 5.75e-01 M minus own 3.25e-01
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega 5.7e-01, d M 3.2e-01 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 5.7e-01 (bar 5e-09)
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+-- logs/compare/compare_1.1000_mut_bgq_20261203T052703Z.log
+snapshot /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.1000.npz: R 60.000000 x 0.001..60.000000 nodes 1973
+snapshot omega 0.431252677178 M -0.950398275307
+own      omega 0.431252677544 M -0.950398248064
+snapshot minus own: omega -3.665e-10 (relative -8.498e-10), M -2.724e-08 (relative -2.866e-08)
+CHECK C1 FAIL: alpha 1.1: omega snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+CHECK C2 FAIL: alpha 1.1: M snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+solve_bvp from the snapshot nodes (alpha_c 1.100000, R 60.0000): tol 1e-8 status 2 159733 nodes: d omega -5.30e+00 d M -3.76e-01
+  tol 1e-10 status 2 159733 nodes: omega minus own -5.30e+00 M minus own -3.76e-01
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega -5.3e+00, d M -3.8e-01 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 5.3e+00 (bar 5e-09)
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+-- logs/compare/compare_1.1000_mut_lameps_20261203T052703Z.log
+snapshot /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.1000.npz: R 60.000000 x 0.001..60.000000 nodes 1973
+snapshot omega 0.431252677178 M -0.950398275307
+own      omega 0.431252677544 M -0.950398248064
+snapshot minus own: omega -3.665e-10 (relative -8.498e-10), M -2.724e-08 (relative -2.866e-08)
+CHECK C1 FAIL: alpha 1.1: omega snapshot minus own 2.732e-06 (bar 1e-08 absolute)
+CHECK C2 FAIL: alpha 1.1: M snapshot minus own 4.108e-06 (bar 1e-08 absolute)
+solve_bvp from the snapshot nodes (alpha_c 1.100000, R 60.0000): tol 1e-8 status 0 1973 nodes: d omega -2.73e-06 d M -4.14e-06
+  tol 1e-10 status 0 4436 nodes: omega minus own -2.73e-06 M minus own -4.14e-06
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega -2.7e-06, d M -4.1e-06 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 4.1e-06 (bar 5e-09)
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+-- logs/compare/compare_1.1000_mut_qeps_20261203T052702Z.log
+snapshot /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.1000.npz: R 60.000000 x 0.001..60.000000 nodes 1973
+snapshot omega 0.431252677178 M -0.950398275307
+own      omega 0.431252677544 M -0.950398248064
+snapshot minus own: omega -3.665e-10 (relative -8.498e-10), M -2.724e-08 (relative -2.866e-08)
+CHECK C1 FAIL: alpha 1.1: omega snapshot minus own -5.856e-08 (bar 1e-08 absolute)
+CHECK C2 FAIL: alpha 1.1: M snapshot minus own -7.090e-07 (bar 1e-08 absolute)
+solve_bvp from the snapshot nodes (alpha_c 1.100000, R 60.0000): tol 1e-8 status 0 1973 nodes: d omega 5.82e-08 d M 6.82e-07
+  tol 1e-10 status 0 4436 nodes: omega minus own 5.82e-08 M minus own 6.82e-07
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega 5.8e-08, d M 6.8e-07 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 6.8e-07 (bar 5e-09)
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+-- logs/compare/compare_1.3000_20261203T052701Z.log
+snapshot /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz: R 72.430740 x 0.001..72.430740 nodes 4492
+snapshot omega 0.432827121298 M -6.501539990528
+own      omega 0.432827121097 M -6.501539941048
+snapshot minus own: omega 2.012e-10 (relative 4.650e-10), M -4.948e-08 (relative -7.611e-09)
+CHECK C1 PASS: alpha 1.3: omega snapshot minus own 2.012e-10 (bar 1e-08 absolute)
+CHECK C2 FAIL: alpha 1.3: M snapshot minus own -4.948e-08 (bar 1e-08 absolute)
+solve_bvp from the snapshot nodes (alpha_c 1.300000, R 72.4307): tol 1e-8 status 0 4492 nodes: d omega 0.00e+00 d M 0.00e+00
+  tol 1e-10 status 0 7273 nodes: omega minus own 9.47e-13 M minus own -2.32e-10
+CHECK D1 PASS: polish at the snapshot tolerance leaves it in place: d omega 0.0e+00, d M 0.0e+00 (bar 0.1 of the gap or 1e-10)
+CHECK D2 PASS: polish at tol 1e-10 lands on the own value: 2.3e-10 (bar 5e-09)
+SUMMARY C1=pass C2=FAIL D1=pass D2=pass
+-- logs/compare/compare_1.3000_mut_bglam_20261203T052753Z.log
+snapshot /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz: R 72.430740 x 0.001..72.430740 nodes 4492
+snapshot omega 0.432827121298 M -6.501539990528
+own      omega 0.432827121097 M -6.501539941048
+snapshot minus own: omega 2.012e-10 (relative 4.650e-10), M -4.948e-08 (relative -7.611e-09)
+CHECK C1 FAIL: alpha 1.3: omega snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+CHECK C2 FAIL: alpha 1.3: M snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+solve_bvp from the snapshot nodes (alpha_c 1.300000, R 72.4307): tol 1e-8 status 2 13474 nodes: d omega 5.78e-01 d M 4.66e+00
+  tol 1e-10 status 2 13474 nodes: omega minus own 5.78e-01 M minus own 4.66e+00
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega 5.8e-01, d M 4.7e+00 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 4.7e+00 (bar 5e-09)
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+-- logs/compare/compare_1.3000_mut_bgq_20261203T052739Z.log
+snapshot /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz: R 72.430740 x 0.001..72.430740 nodes 4492
+snapshot omega 0.432827121298 M -6.501539990528
+own      omega 0.432827121097 M -6.501539941048
+snapshot minus own: omega 2.012e-10 (relative 4.650e-10), M -4.948e-08 (relative -7.611e-09)
+CHECK C1 FAIL: alpha 1.3: omega snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+CHECK C2 FAIL: alpha 1.3: M snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+solve_bvp from the snapshot nodes (alpha_c 1.300000, R 72.4307): tol 1e-8 status 2 121258 nodes: d omega -6.18e+00 d M 4.61e+00
+  tol 1e-10 status 2 121258 nodes: omega minus own -6.18e+00 M minus own 4.61e+00
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega -6.2e+00, d M 4.6e+00 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 6.2e+00 (bar 5e-09)
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+-- logs/compare/compare_1.3000_mut_lameps_20261203T052738Z.log
+snapshot /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz: R 72.430740 x 0.001..72.430740 nodes 4492
+snapshot omega 0.432827121298 M -6.501539990528
+own      omega 0.432827121097 M -6.501539941048
+snapshot minus own: omega 2.012e-10 (relative 4.650e-10), M -4.948e-08 (relative -7.611e-09)
+CHECK C1 FAIL: alpha 1.3: omega snapshot minus own 3.279e-06 (bar 1e-08 absolute)
+CHECK C2 FAIL: alpha 1.3: M snapshot minus own 3.674e-05 (bar 1e-08 absolute)
+solve_bvp from the snapshot nodes (alpha_c 1.300000, R 72.4307): tol 1e-8 status 0 4492 nodes: d omega -3.28e-06 d M -3.68e-05
+  tol 1e-10 status 0 7274 nodes: omega minus own -3.28e-06 M minus own -3.68e-05
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega -3.3e-06, d M -3.7e-05 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 3.7e-05 (bar 5e-09)
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+-- logs/compare/compare_1.3000_mut_qeps_20261203T052737Z.log
+snapshot /home/nathan/Source/negative-mass-raw/I6-mac/stars/snap/star_a1.3000.npz: R 72.430740 x 0.001..72.430740 nodes 4492
+snapshot omega 0.432827121298 M -6.501539990528
+own      omega 0.432827121097 M -6.501539941048
+snapshot minus own: omega 2.012e-10 (relative 4.650e-10), M -4.948e-08 (relative -7.611e-09)
+CHECK C1 FAIL: alpha 1.3: omega snapshot minus own -3.007e-08 (bar 1e-08 absolute)
+CHECK C2 FAIL: alpha 1.3: M snapshot minus own -4.233e-06 (bar 1e-08 absolute)
+solve_bvp from the snapshot nodes (alpha_c 1.300000, R 72.4307): tol 1e-8 status 0 4492 nodes: d omega 3.03e-08 d M 4.18e-06
+  tol 1e-10 status 0 7273 nodes: omega minus own 3.03e-08 M minus own 4.18e-06
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega 3.0e-08, d M 4.2e-06 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 4.2e-06 (bar 5e-09)
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+
+== compare, mutated (C1, C2 under bgq/bglam/qeps/lameps against the snapshot)
+-- logs/compare/compare_1.1000_mut_bglam_20261203T052735Z.log
+CHECK C1 FAIL: alpha 1.1: omega snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+CHECK C2 FAIL: alpha 1.1: M snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega 5.7e-01, d M 3.2e-01 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 5.7e-01 (bar 5e-09)
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+-- logs/compare/compare_1.1000_mut_bgq_20261203T052703Z.log
+CHECK C1 FAIL: alpha 1.1: omega snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+CHECK C2 FAIL: alpha 1.1: M snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega -5.3e+00, d M -3.8e-01 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 5.3e+00 (bar 5e-09)
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+-- logs/compare/compare_1.1000_mut_lameps_20261203T052703Z.log
+CHECK C1 FAIL: alpha 1.1: omega snapshot minus own 2.732e-06 (bar 1e-08 absolute)
+CHECK C2 FAIL: alpha 1.1: M snapshot minus own 4.108e-06 (bar 1e-08 absolute)
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega -2.7e-06, d M -4.1e-06 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 4.1e-06 (bar 5e-09)
+mutated lameps: omega 0.431249945262 M -0.950402383559; versus the snapshot -2.73e-06, -4.11e-06
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+-- logs/compare/compare_1.1000_mut_qeps_20261203T052702Z.log
+CHECK C1 FAIL: alpha 1.1: omega snapshot minus own -5.856e-08 (bar 1e-08 absolute)
+CHECK C2 FAIL: alpha 1.1: M snapshot minus own -7.090e-07 (bar 1e-08 absolute)
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega 5.8e-08, d M 6.8e-07 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 6.8e-07 (bar 5e-09)
+mutated qeps: omega 0.431252735737 M -0.950397566315; versus the snapshot 5.86e-08, 7.09e-07
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+-- logs/compare/compare_1.3000_mut_bglam_20261203T052753Z.log
+CHECK C1 FAIL: alpha 1.3: omega snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+CHECK C2 FAIL: alpha 1.3: M snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega 5.8e-01, d M 4.7e+00 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 4.7e+00 (bar 5e-09)
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+-- logs/compare/compare_1.3000_mut_bgq_20261203T052739Z.log
+CHECK C1 FAIL: alpha 1.3: omega snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+CHECK C2 FAIL: alpha 1.3: M snapshot minus own nan (bar 1e-08 absolute) (the mutated equations have no star near the clean one)
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega -6.2e+00, d M 4.6e+00 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 6.2e+00 (bar 5e-09)
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+-- logs/compare/compare_1.3000_mut_lameps_20261203T052738Z.log
+CHECK C1 FAIL: alpha 1.3: omega snapshot minus own 3.279e-06 (bar 1e-08 absolute)
+CHECK C2 FAIL: alpha 1.3: M snapshot minus own 3.674e-05 (bar 1e-08 absolute)
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega -3.3e-06, d M -3.7e-05 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 3.7e-05 (bar 5e-09)
+mutated lameps: omega 0.432823842097 M -6.501576733190; versus the snapshot -3.28e-06, -3.67e-05
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+-- logs/compare/compare_1.3000_mut_qeps_20261203T052737Z.log
+CHECK C1 FAIL: alpha 1.3: omega snapshot minus own -3.007e-08 (bar 1e-08 absolute)
+CHECK C2 FAIL: alpha 1.3: M snapshot minus own -4.233e-06 (bar 1e-08 absolute)
+CHECK D1 FAIL: polish at the snapshot tolerance leaves it in place: d omega 3.0e-08, d M 4.2e-06 (bar 0.1 of the gap or 1e-10)
+CHECK D2 FAIL: polish at tol 1e-10 lands on the own value: 4.2e-06 (bar 5e-09)
+mutated qeps: omega 0.432827151369 M -6.501535757878; versus the snapshot 3.01e-08, 4.23e-06
+SUMMARY C1=FAIL C2=FAIL D1=FAIL D2=FAIL
+
+== gap table and graph (indep_star529_graph.py)
+ alpha     kind        own omega       snap omega  |d omega|             own M            snap M      |d M|  <= bar
+  1.10 official   0.431252677544   0.431252677178  3.665e-10   -0.950398248064   -0.950398275307  2.724e-08   omega
+  1.15      dev   0.422838321886   0.422838321969  8.272e-11   -1.932161482514   -1.932161486188  3.674e-09     yes
+  1.20      dev   0.422998999422   0.422998999632  2.096e-10   -3.192547237268   -3.192547272617  3.535e-08   omega
+  1.25      dev   0.426907126298   0.426907126787  4.891e-10   -4.717834838225   -4.717834972055  1.338e-07   omega
+  1.30 official   0.432827121097   0.432827121298  2.012e-10   -6.501539941048   -6.501539990528  4.948e-08   omega
+svg /home/nathan/Source/negative-mass-raw/I529-rpi5/graph/indep_star529_gap.svg
+exit 0
