@@ -17,9 +17,15 @@ Reported: p and, where s would reach 1e-3, t* = the speed at which the fitted fo
 p and t* is the spread over windows and forms; nothing is claimed beyond the largest converged speed but the arithmetic of t*.
 
 planted (declared before any real fit, 2026-12-03): the same code on synthetic s = 0.70 t^(-1/2) at t = 10, 20, 40, 70, 100 with the real
-spreads' sizes (2.8e-6, 3e-6, 5.4e-5, 6.6e-4, 3e-3) added as deterministic alternating errors. Pass: every window and form returns p within
-0.02 of 0.5 and form A's c within 2 % of 0.70. Mutations: `p06` plants p = 0.6 and must fail the p check; `nospread` drops the weights
-(all spreads equal), which is reported, not required to fail.
+spreads' sizes (2.8e-6, 3e-6, 5.4e-5, 6.6e-4, 3e-3) added as deterministic alternating errors.
+  v1 (commit f3e78f6) required every window and form to return p within 0.02 of 0.5 and form A's c within 2 % of 0.70. It FAILED
+  on the clean plant (`zero_modes_decay98_planted_v1_output.txt`): form B on 20..100 gives p 0.476 and form A on 40..100 c 0.726, windows
+  that rest on the 1 to 4 % spreads at 70 and 100. The fixed bar did not match #98's acceptance ("within the stated error bar").
+  v2 (declared after v1's failure, before any real fit): each fit states 1-sigma errors of c and p from its spread-weighted covariance
+  (absolute sigma); pass when every fit's p is within 2 sigma_p of 0.5 and form A's c within 2 sigma_c of 0.70. The real fit reports
+  each p with its sigma_p, and the range of p and t* over fits.
+Mutations: `p06` plants p = 0.6 and must fail the p check; `nospread` drops the weights (all spreads equal), reported, not required to
+fail.
 """
 import glob
 import json
@@ -48,21 +54,23 @@ def fits(t, s, e):
     for i in range(n):
         for j in range(i + 3, n + 1):
             tw, sw, ew = t[i:j], s[i:j], sig[i:j]
-            pa, _ = curve_fit(form_a, tw, sw, p0=(0.7, 0.5), sigma=ew, absolute_sigma=True, maxfev=20000)
+            pa, ca = curve_fit(form_a, tw, sw, p0=(0.7, 0.5), sigma=ew, absolute_sigma=True, maxfev=20000)
             ta = (pa[0] / TARGET) ** (1 / pa[1])
             out.append(dict(win=(tw[0], tw[-1]), form="A", c=pa[0], p=pa[1], d=0.0, tstar=ta,
+                            sc=float(np.sqrt(ca[0, 0])), sp=float(np.sqrt(ca[1, 1])),
                             rms=float(np.sqrt(np.mean(((form_a(tw, *pa) - sw) / ew) ** 2)))))
             if j - i >= 4:
-                pb, _ = curve_fit(form_b, tw, sw, p0=(pa[0], pa[1], 0.0), sigma=ew, absolute_sigma=True, maxfev=20000)
+                pb, cb = curve_fit(form_b, tw, sw, p0=(pa[0], pa[1], 0.0), sigma=ew, absolute_sigma=True, maxfev=20000)
                 tb = ((pb[0] / (TARGET - pb[2])) ** (1 / pb[1])) if pb[2] < TARGET and pb[1] > 0 else float("inf")
                 out.append(dict(win=(tw[0], tw[-1]), form="B", c=pb[0], p=pb[1], d=pb[2], tstar=tb,
+                                sc=float(np.sqrt(cb[0, 0])), sp=float(np.sqrt(cb[1, 1])),
                                 rms=float(np.sqrt(np.mean(((form_b(tw, *pb) - sw) / ew) ** 2)))))
     return out
 
 
 def show(rows):
     for r in rows:
-        print(f"  window {r['win'][0]:g}..{r['win'][1]:g}  form {r['form']}: c {r['c']:.5f}  p {r['p']:.4f}  d {r['d']:+.2e}  "
+        print(f"  window {r['win'][0]:g}..{r['win'][1]:g}  form {r['form']}: c {r['c']:.5f} ({r['sc']:.1e})  p {r['p']:.4f} ({r['sp']:.1e})  d {r['d']:+.2e}  "
               f"t* {r['tstar']:.3g}  rms/spread {r['rms']:.2f}")
 
 
@@ -75,10 +83,10 @@ def cmd_planted(mut):
         e = np.full_like(e, 1e-3)
     rows = fits(t, s, e)
     show(rows)
-    okp = all(abs(r["p"] - 0.5) <= 0.02 for r in rows)
-    okc = all(abs(r["c"] / 0.70 - 1) <= 0.02 for r in rows if r["form"] == "A")
-    print(f"PL-p {'PASS' if okp else 'FAIL'}: every fit's p within 0.02 of 0.5")
-    print(f"PL-c {'PASS' if okc else 'FAIL'}: form A's c within 2 % of 0.70")
+    okp = all(abs(r["p"] - 0.5) <= 2 * r["sp"] for r in rows)
+    okc = all(abs(r["c"] - 0.70) <= 2 * r["sc"] for r in rows if r["form"] == "A")
+    print(f"PL-p {'PASS' if okp else 'FAIL'}: every fit's p within 2 sigma_p of 0.5")
+    print(f"PL-c {'PASS' if okc else 'FAIL'}: form A's c within 2 sigma_c of 0.70")
     print(f"planted: {'PASS' if okp and okc else 'FAIL'}" + (f" (mutation {mut})" if mut else ""))
     return 0 if okp and okc else 1
 
@@ -121,6 +129,7 @@ def cmd_fit(raw):
         rows = fits(t, s, e)
         show(rows)
         ps = [r["p"] for r in rows]
+        print("  p with sigma_p: " + ", ".join(f"{r['p']:.4f} +- {r['sp']:.4f} ({r['form']} {r['win'][0]:g}..{r['win'][1]:g})" for r in rows))
         ts = [r["tstar"] for r in rows]
         print(f"RESULT sigma {sR:g}: p in [{min(ps):.4f}, {max(ps):.4f}] over {len(rows)} fits; t* in [{min(ts):.3g}, {max(ts):.3g}] "
               f"(v/v_c where the fit reaches 1e-3; the data end at {t[-1]:g})")

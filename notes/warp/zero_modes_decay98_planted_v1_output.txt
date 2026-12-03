@@ -1,0 +1,12 @@
+  window 10..40  form A: c 0.70008  p 0.5000  d +0.00e+00  t* 4.9e+05  rms/spread 0.64
+  window 10..70  form A: c 0.70008  p 0.5000  d +0.00e+00  t* 4.9e+05  rms/spread 0.74
+  window 10..70  form B: c 0.70076  p 0.5016  d +5.68e-04  t* 2.51e+06  rms/spread 0.58
+  window 10..100  form A: c 0.70008  p 0.5000  d +0.00e+00  t* 4.9e+05  rms/spread 0.80
+  window 10..100  form B: c 0.70080  p 0.5017  d +5.98e-04  t* 2.89e+06  rms/spread 0.67
+  window 20..70  form A: c 0.69864  p 0.4994  d +0.00e+00  t* 4.96e+05  rms/spread 0.64
+  window 20..100  form A: c 0.69860  p 0.4993  d +0.00e+00  t* 4.97e+05  rms/spread 0.74
+  window 20..100  form B: c 0.67825  p 0.4762  d -6.36e-03  t* 1.33e+04  rms/spread 0.66
+  window 40..100  form A: c 0.72640  p 0.5099  d +0.00e+00  t* 4.09e+05  rms/spread 0.72
+PL-p FAIL: every fit's p within 0.02 of 0.5
+PL-c FAIL: form A's c within 2 % of 0.70
+planted: FAIL
