@@ -627,6 +627,7 @@ def cmd_polish(a):
     """--moment=JSON --box=SPEC: run; --recheck=JSON: evaluate the checks on a saved run (mutation box_off moves the box by ten widths)"""
     if a.recheck:
         rec = json.load(open(a.recheck))
+        rec = rec["stars"][0] if "stars" in rec else rec
     else:
         mom = json.load(open(a.moment))[a.box]
         g = complex(*mom["moment"])
