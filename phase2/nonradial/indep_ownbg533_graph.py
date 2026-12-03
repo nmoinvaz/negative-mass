@@ -76,7 +76,7 @@ caption(svg, 16, 22, "shift of the l = 2 zero when #501 reads #529's own star",
         "*smaller is better in the top three rows only")
 # whitespace tick labels reserve the width the row labels need, so the y title clears them
 xmap, ymap = axes(svg, X0, Y0, PW, PH, (1e-10, 1e-5, "log"), (0, NROW), "|s - s_reference| (units of s)",
-                  "background change", xfmt=lambda v: f"{v:.0e}", yfmt=lambda v: " " * 36)
+                  "background change", xfmt=lambda v: f"{v:.0e}" if f"{v:.0e}".startswith("1e") else "", yfmt=lambda v: " " * 36)
 
 
 def row_y(r):
@@ -98,7 +98,7 @@ for r, star, v, shape, dy, desc in pts:
 t1 = next(p for p in pts if p[0] == 1 and p[1] == "1.10")
 callout(svg, xmap(t1[2]), row_y(1) + t1[4], "below the registered range", dx=-14, dy=26)
 lam = next(p for p in pts if p[0] == 5 and p[1] == "1.30")
-callout(svg, xmap(lam[2]), row_y(5) + lam[4], f"lameps 1.30: {lam[2]:.1e}", dx=-30, dy=-26)
+callout(svg, xmap(lam[2]), row_y(5) + lam[4], f"{lam[2]:.1e}", dx=-20, dy=-26)
 better_hint(svg, X0, Y0, PW, PH, where="axis", label="smaller*", reverse=True)
 legend(svg, X0 + PW, Y0 - 12, [("1.30", SERIES[0]), ("1.10", SERIES[1])])
 svg.text(X0, Y0 - 12, "thin line: registered range", size=11, fill=INK)
