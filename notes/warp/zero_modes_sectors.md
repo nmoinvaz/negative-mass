@@ -99,6 +99,27 @@ A finer subspace can only lower s_min, so the continuum s_min is below these val
 stands as stated; the 1e-3 margin is wide (0.087 at 100 v_c with 32 intervals), but a converged value beyond 10 v_c is #536's. By the
 kit's rule, #98's fit waits for #536.
 
+## The θ ladder at 20 to 100 v_c (#536)
+
+Raw `I536-win` at 5ac601d8 (9 steps, rc 0, 30 min); output of record [zero_modes_sectors_536_output.txt](zero_modes_sectors_536_output.txt)
+(`report536 --raw=<raw root>`); criteria declared in `I536-win/README.md`. LZ, X (9 points equal #526's within 1e-9), XMUT and ORD48 pass;
+the Mac reproduces two points to 9e-12 and 1.4e-13 (`I536-mac-review`). s_min of m = ½, −v by number of θ intervals:
+
+| σR | v/v_c | 24 | 32 | 48 | 64 | reading (declared rule) |
+|---|---|---|---|---|---|---|
+| 2 | 20 | 0.157817 | 0.157314 | 0.157257 | 0.157254 | converged, last step 3.0e-6 |
+| 2 | 40 | 0.120113 | 0.112414 | 0.111029 | 0.110975 | converged, 5.4e-5 |
+| 2 | 70 | 0.097660 | 0.095382 | 0.084225 | 0.083563 | converged, 6.6e-4 |
+| 2 | 100 | 0.124143 | 0.087381 | 0.073303 | 0.069959 | not converged, 3.3e-3 |
+| 4 | 20 | 0.187774 | 0.187175 | 0.187111 | | converged, 6.4e-5 |
+| 4 | 40 | 0.145838 | 0.139063 | 0.137168 | | not converged, 1.9e-3 |
+| 4 | 70 | 0.126346 | 0.117353 | 0.106729 | | not converged, 1.1e-2 |
+| 4 | 100 | 0.200136 | 0.102159 | 0.094506 | | not converged, 7.7e-3 |
+
+At 48 intervals m = 3/2 exceeds m = ½ by 0.164 (40 v_c) and 0.107 (100 v_c), so the least sector stays m = ½ on the finer grid. The
+θ intervals needed grow with v: the converged σR = 2 values give s_min √(v/v_c) = 0.703, 0.702, 0.699 at 20, 40, 70 v_c, so #69's slowly
+rising s_min √(v/v_c) (0.67 to 0.75) was the coarse grid. The fit is #98's.
+
 ## What this does and does not show
 
 - It covers |v| ≤ 40 v_c and the sectors m = ½, 3/2, 5/2 only. Higher sectors are #526's; the claim for all m needs them.
