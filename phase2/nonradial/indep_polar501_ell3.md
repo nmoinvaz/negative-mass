@@ -73,11 +73,11 @@ scanned. It was not tested in higher precision.
 
 ## Proposed text for Paper II's compact-star paragraph (not applied)
 
-> The independent solver's bordered Newton iteration was also run after row and column equilibration of the collocation
-> matrix. It reproduces the raw zeros of the mini boson star's l = 3 modes at (L, N) = (50, 441) to 1.8e-10 and 1.2e-9
-> and changes nothing at L = 70, 80 and 90, where neither version converges: at L = 70 the smallest singular value of the
-> matrix is at the double-precision rounding floor over a band of about 1e-3 in s. The planted l = 3 check was therefore not met, and no
-> l = 3 zero of the compact star is claimed from this solver.
+> The independent solver's bordered Newton iteration was also run after row and column equilibration of the
+> collocation matrix. It reproduces the raw zeros of the mini boson star's l = 3 modes at (L, N) = (50, 441) to 1.8e-10
+> and 1.2e-9 and changes nothing at L = 70, 80 and 90, where neither version converges: at L = 70 the smallest
+> singular value of the matrix is at the double-precision rounding floor over a band of about 1e-3 in s. The planted
+> l = 3 check was therefore not met, and no l = 3 zero of the compact star is claimed from this solver.
 
 ## What this does and does not show
 
