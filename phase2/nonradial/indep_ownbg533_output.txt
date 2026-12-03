@@ -1,0 +1,522 @@
+raw folder commit bb2712fc
+
+== logs/code_commit.txt (the code commit of each stage)
+2026-12-03T06:23:06Z stage1_planted.sh 40d5a2f
+2026-12-03T06:27:13Z stage2_real.sh 40d5a2f
+2026-12-03T06:33:30Z stage3_counts.sh 40d5a2f
+2026-12-03T07:16:15Z stage4_posthoc.sh dc19374
+
+== logs/exits.txt
+logs/stage1/build_mini_R60 exit 0 want 0
+logs/stage1/build_mini_R60_nonest exit 1 want 1
+logs/stage1/build_mini_R60_qeps exit 1 want 1
+logs/stage1/build_mini_R60_deg3 exit 1 want 1
+logs/stage1/build_mini_R60_rich_odd exit 0 want 0
+logs/stage1/b1_130 exit 0 want 0
+logs/stage1/b1_130_L50 exit 0 want 0
+logs/stage1/b1_110 exit 0 want 0
+logs/stage1/b1_110_L60 exit 0 want 0
+logs/stage1/b1_110_snap2 exit 1 want 1
+logs/stage1/b1_130_snap2 exit 1 want 1
+logs/stage1/zero_mini_R60 exit 0 want 0
+logs/stage1/zero_mini_R60_roll exit 1 want 1
+logs/stage1/zero_mini_R60_nonest exit 1 want 1
+logs/stage1/zero_mini_R60_qeps exit 0 want 0
+stage1 done gate=PASS
+logs/stage2/build_own110 exit 0 want 0
+logs/stage2/build_own130 exit 0 want 0
+logs/stage2/build_st110 exit 0 want 0
+logs/stage2/build_st130 exit 0 want 0
+logs/stage2/build_own110_qeps exit 1 want 1
+logs/stage2/build_own130_qeps exit 1 want 1
+logs/stage2/build_own110_lameps exit 1 want 1
+logs/stage2/build_own130_lameps exit 1 want 1
+logs/stage2/build_own110_rich_odd exit 1 want 1
+logs/stage2/build_own130_rich_odd exit 1 want 1
+logs/stage2/build_own110_nonest exit 1 want 1
+logs/stage2/build_own130_nonest exit 1 want 1
+logs/stage2/build_own110_deg3 exit 1 want 1
+logs/stage2/build_own130_deg3 exit 1 want 1
+logs/stage2/bgcheck_110 exit 0 want 0
+logs/stage2/bgcheck_110_bgq exit 1 want 1
+logs/stage2/bgcheck_110_bglam exit 1 want 1
+logs/stage2/bgcheck_130 exit 0 want 0
+logs/stage2/bgcheck_130_bgq exit 1 want 1
+logs/stage2/bgcheck_130_bglam exit 1 want 1
+logs/stage2/diff_110_L50_N451 exit 0 want 0
+logs/stage2/diff_130_L60_N541 exit 0 want 0
+logs/stage2/z130_L60_N541 exit 0 want 0
+logs/stage2/z130_L50_N451 exit 0 want 0
+logs/stage2/z110_L50_N451 exit 0 want 0
+logs/stage2/z110_L60_N541 exit 0 want 0
+logs/stage2/z130_L60_N541_qeps exit 0 want 0
+logs/stage2/z130_L60_N541_lameps exit 1 want 1
+logs/stage2/z110_L50_N451_qeps exit 0 want 0
+logs/stage2/z110_L50_N451_lameps exit 1 want 1
+logs/stage2/z130_L60_N541_raw16000 exit 0 want 0
+logs/stage2/z110_L50_N451_raw16000 exit 0 want 0
+logs/stage2/z130_L60_N541_stored exit 0 want 0
+logs/stage2/z110_L50_N451_stored exit 0 want 0
+logs/stage2/z110_L50_N451_stored_flat exit 0 want 0
+logs/stage2/z110_L50_N451_stored_nolog exit 0 want 0
+logs/stage2/A4_130_qeps exit 0 want 0
+logs/stage2/A4_110_qeps exit 0 want 0
+logs/stage2/A4_130_lameps exit 0 want 0
+logs/stage2/A4_110_lameps exit 0 want 0
+logs/stage2/A4_130_identity exit 1 want 1
+logs/stage2/A4_110_identity exit 1 want 1
+logs/stage2/D_130_raw16000 exit 0 want 0
+logs/stage2/D_110_raw16000 exit 0 want 0
+logs/stage2/T1_130 exit 0 want 0
+logs/stage2/T1_110 exit 0 want 0
+logs/stage2/T1_110_flat exit 0 want 0
+logs/stage2/T1_110_nolog exit 0 want 0
+stage2 done
+logs/stage3/K130_L60_N541 exit 0 want 0
+logs/stage3/K130_L50_N451 exit 0 want 0
+logs/stage3/K110_L50_N451 exit 0 want 0
+logs/stage3/K110_L60_N541 exit 0 want 0
+logs/stage3/E130_L50_N451 exit 0 want 0
+logs/stage3/E110_L50_N451 exit 0 want 0
+logs/stage3/K130_L60_N541_orient exit 1 want 1
+logs/stage3/C3_130_L60_N541 exit 0 want 0
+logs/stage3/C3_130_L50_N451 exit 0 want 0
+logs/stage3/C3_110_L50_N451 exit 0 want 0
+logs/stage3/C3_110_L60_N541 exit 0 want 0
+logs/stage3/T130_L50_N451_trace exit 0 want 0
+logs/stage3/T110_L50_N451_trace exit 0 want 0
+stage3 done
+logs/stage4/diff_raw16000_130_L60_N541 exit 0 want 0
+logs/stage4/diff_raw16000_110_L50_N451 exit 0 want 0
+stage4 done
+
+== stage 1: gate
+-- logs/stage1/GATE
+PASS
+
+== stage 1: mini stars (X0-X6 on the planted star, mutations)
+-- logs/stage1/build_mini_R60.log
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 7.3e-15 6.0e-14 5.1e-14 4.3e-14 (bar 1e-10); omega 0.0e+00
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 9.4e-15 6.0e-14 5.1e-14 4.3e-14 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 1.04e-11 7.68e-13 2.25e-13 1.08e-11 (bar 1e-07)
+CHECK P1 PASS: mini profile against #501's own mini star at the nodes (psi, u, m, nu), relative 7.7e-13 1.0e-11 3.0e-12 7.5e-12 (bar 1e-08); M 0.6330008427 vs 0.6330008427
+SUMMARY X2=pass X4=pass X5=pass X6=pass P1=pass
+-- logs/stage1/build_mini_R60_deg3.log
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 7.3e-15 6.0e-14 5.1e-14 4.3e-14 (bar 1e-10); omega 0.0e+00
+CHECK X5 FAIL: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 1.2e-11 4.4e-10 1.3e-10 4.9e-11 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 2.55e-08 8.60e-08 1.00e-09 1.11e-09 (bar 1e-07)
+CHECK P1 PASS: mini profile against #501's own mini star at the nodes (psi, u, m, nu), relative 7.7e-13 1.0e-11 3.0e-12 7.5e-12 (bar 1e-08); M 0.6330008427 vs 0.6330008427
+SUMMARY X2=pass X4=pass X5=FAIL X6=pass P1=pass
+MUTATION deg3: FIRED on X5
+-- logs/stage1/build_mini_R60_nonest.log
+CHECK X2 FAIL: node radius of the finer levels at their stride against level 0: max relative 1.8e-02 (bar 1e-12)
+CHECK X4 FAIL: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 4.9e-07 3.1e-06 4.1e-06 2.9e-06 (bar 1e-10); omega 0.0e+00
+CHECK X5 FAIL: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 4.3e-05 2.7e-04 3.6e-04 2.5e-04 (bar 1e-10)
+CHECK X6 FAIL: ODE residual of the spline at the node midpoints (psi, u, m, nu) 2.19e-04 8.06e-03 2.03e-03 9.87e-04 (bar 1e-07)
+CHECK P1 FAIL: mini profile against #501's own mini star at the nodes (psi, u, m, nu), relative 4.3e-05 2.7e-04 3.6e-04 2.5e-04 (bar 1e-08); M 0.6330008427 vs 0.6330008427
+SUMMARY X2=FAIL X4=FAIL X5=FAIL X6=FAIL P1=FAIL
+MUTATION nonest: FIRED on X2,X4,X5,X6,P1
+-- logs/stage1/build_mini_R60_qeps.log
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 6.7e-15 5.6e-14 4.8e-14 4.0e-14 (bar 1e-10); omega 0.0e+00
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 1.0e-14 5.6e-14 4.8e-14 4.0e-14 (bar 1e-10)
+CHECK X6 FAIL: ODE residual of the spline at the node midpoints (psi, u, m, nu) 1.28e-11 1.74e-07 1.00e-06 2.89e-07 (bar 1e-07)
+CHECK P1 FAIL: mini profile against #501's own mini star at the nodes (psi, u, m, nu), relative 1.5e-08 1.0e-11 3.0e-12 7.5e-12 (bar 1e-08); M 0.6330008427 vs 0.6330008427
+SUMMARY X2=pass X4=pass X5=pass X6=FAIL P1=FAIL
+MUTATION qeps: FIRED on X6,P1
+-- logs/stage1/build_mini_R60_rich_odd.log
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 3.0e-12 2.8e-11 1.5e-11 1.3e-11 (bar 1e-10); omega 0.0e+00
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 3.0e-12 2.8e-11 1.5e-11 1.3e-11 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 1.34e-11 7.43e-11 2.86e-11 1.18e-10 (bar 1e-07)
+CHECK P1 PASS: mini profile against #501's own mini star at the nodes (psi, u, m, nu), relative 1.6e-12 9.9e-12 8.9e-12 7.7e-12 (bar 1e-08); M 0.6330008427 vs 0.6330008427
+SUMMARY X2=pass X4=pass X5=pass X6=pass P1=pass
+MUTATION rich_odd: NOT FIRED
+
+== stage 1: B1 (the default path reproduces #501's base roots)
+-- logs/stage1/b1_110.log
+CHECK B1_110 PASS: 4 lines of the default path against 4 of H_L50_N451.log
+   RESULT case=t10 N=451 L=50.0 rfar=2000.0 mutate=None: s = 1.441502263494e-04 +5.283094642579e-02i constraint residual 2.47e-07
+SUMMARY B1_110=pass
+-- logs/stage1/b1_110_L60.log
+CHECK B1_110b PASS: 4 lines of the default path against 4 of H_L60_N541.log
+   RESULT case=t10 N=541 L=60.0 rfar=2000.0 mutate=None: s = 1.441483971453e-04 +5.283094349710e-02i constraint residual 6.24e-07
+SUMMARY B1_110b=pass
+-- logs/stage1/b1_110_snap2.log
+CHECK B1_110 FAIL: 4 lines of the default path against 4 of H_L50_N451.log; first difference: '  it 0: s = 1.441064194942e-04 +5.283094192244e-02i  |ds| = 3.09e-05' vs '  it 0: s = 1.441064190567e-04 +5.283094220504e-02i  |ds| = 3.09e-05'
+   RESULT case=t10 N=451 L=50.0 rfar=2000.0 mutate=None: s = 1.441502259544e-04 +5.283094614311e-02i constraint residual 2.47e-07
+SUMMARY B1_110=FAIL
+MUTATION snap2: FIRED on B1_110
+-- logs/stage1/b1_130.log
+CHECK B1_130 PASS: 3 lines of the default path against 3 of G_L60_N541.log
+   RESULT case=t10 N=541 L=60.0 rfar=2000.0 mutate=None: s = 9.926838544073e-05 +1.906807296608e-02i constraint residual 5.41e-08
+SUMMARY B1_130=pass
+-- logs/stage1/b1_130_L50.log
+CHECK B1_130b PASS: 3 lines of the default path against 3 of G_L50_N451.log
+   RESULT case=t10 N=451 L=50.0 rfar=2000.0 mutate=None: s = 9.926837643706e-05 +1.906807286389e-02i constraint residual 5.18e-09
+SUMMARY B1_130b=pass
+-- logs/stage1/b1_130_snap2.log
+CHECK B1_130 FAIL: 3 lines of the default path against 3 of G_L60_N541.log; first difference: '  it 0: s = 9.926838519461e-05 +1.906807294524e-02i  |ds| = 2.71e-08' vs '  it 0: s = 9.926838543685e-05 +1.906807296611e-02i  |ds| = 2.70e-08'
+   RESULT case=t10 N=541 L=60.0 rfar=2000.0 mutate=None: s = 9.926838519878e-05 +1.906807294520e-02i constraint residual 5.41e-08
+SUMMARY B1_130=FAIL
+MUTATION snap2: FIRED on B1_130
+
+== stage 1: P2 (planted zero on the mini star)
+-- logs/stage1/zero_mini_R60.log
+RESULT bg=mini_R60.npz N=441 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = -5.353578764500e-05 +1.195191191819e-01i constraint residual 3.09e-10  [18.2s]
+CHECK P2 PASS: |s - s_ref| = 7.382e-10 (d Re -7.362e-10, d Im -5.385e-11) against -5.353505141368e-05 +1.195191192358e-01i from mini_L50_N441.log (bar 1e-07)
+SUMMARY P2=pass
+-- logs/stage1/zero_mini_R60_nonest.log
+RESULT bg=mini_R60_nonest.npz N=441 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = -5.338484107282e-05 +1.195240577105e-01i constraint residual 2.23e-05  [18.3s]
+CHECK P2 FAIL: |s - s_ref| = 4.941e-06 (d Re +1.502e-07, d Im +4.938e-06) against -5.353505141368e-05 +1.195191192358e-01i from mini_L50_N441.log (bar 1e-07)
+SUMMARY P2=FAIL
+FAILED: P2
+-- logs/stage1/zero_mini_R60_qeps.log
+RESULT bg=mini_R60_qeps.npz N=441 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = -5.353578360391e-05 +1.195191191457e-01i constraint residual 5.41e-09  [18.2s]
+CHECK P2 PASS: |s - s_ref| = 7.377e-10 (d Re -7.322e-10, d Im -9.012e-11) against -5.353505141368e-05 +1.195191192358e-01i from mini_L50_N441.log (bar 1e-07)
+SUMMARY P2=pass
+-- logs/stage1/zero_mini_R60_roll.log
+RESULT bg=mini_R60.npz N=441 L=50.0 rfar=2000.0 tail=yukawa mutate=roll: s = -5.557424917377e-05 +1.194536043655e-01i constraint residual 3.01e-04  [19.8s]
+CHECK P2 FAIL: |s - s_ref| = 6.555e-05 (d Re -2.039e-06, d Im -6.551e-05) against -5.353505141368e-05 +1.195191192358e-01i from mini_L50_N441.log (bar 1e-07)
+SUMMARY P2=FAIL
+MUTATION roll: FIRED on P2
+
+== stage 2: own stars and the stored-radius stars (X0-X6, mutations)
+-- logs/stage2/build_own110.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['6.7e-15', '7.1e-15', '6.9e-15', '3.2e-14'] [1s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 2.2e-14 5.9e-13 1.5e-13 1.4e-14 (bar 1e-10); omega 3.0e-14
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 2.2e-14 5.9e-13 1.5e-13 1.4e-14 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 5.16e-12 8.52e-11 4.99e-11 8.89e-11 (bar 1e-07)
+CHECK X3 PASS: profile omega 0.4312526775601, m(R) -0.950398248007 against #529's stored extrapolated values: |d omega| 1.6e-11, |d M| 5.7e-11 (bar 1e-09)
+omega 0.4312526775601  M -0.950398248007  R 60.00000  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=pass X3=pass
+-- logs/stage2/build_own110_deg3.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['6.7e-15', '7.1e-15', '6.9e-15', '3.2e-14'] [1s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 2.2e-14 5.9e-13 1.5e-13 1.4e-14 (bar 1e-10); omega 3.0e-14
+CHECK X5 FAIL: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 2.1e-10 1.7e-08 2.3e-11 1.0e-13 (bar 1e-10)
+CHECK X6 FAIL: ODE residual of the spline at the node midpoints (psi, u, m, nu) 2.43e-07 9.65e-07 4.61e-10 1.10e-10 (bar 1e-07)
+CHECK X3 PASS: profile omega 0.4312526775601, m(R) -0.950398248007 against #529's stored extrapolated values: |d omega| 1.6e-11, |d M| 5.7e-11 (bar 1e-09)
+omega 0.4312526775601  M -0.950398248007  R 60.00000  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=FAIL X6=FAIL X3=pass
+MUTATION deg3: FIRED on X5,X6
+-- logs/stage2/build_own110_lameps.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['6.8e-15', '7.0e-15', '6.7e-15', '3.2e-14'] [1s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 2.2e-14 5.9e-13 1.5e-13 1.4e-14 (bar 1e-10); omega 3.0e-14
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 2.2e-14 5.9e-13 1.5e-13 1.4e-14 (bar 1e-10)
+CHECK X6 FAIL: ODE residual of the spline at the node midpoints (psi, u, m, nu) 7.35e-12 8.54e-06 3.56e-06 1.13e-05 (bar 1e-07)
+omega 0.4312499452779  M -0.950402383502  R 60.00000  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=FAIL
+MUTATION lameps: FIRED on X6
+-- logs/stage2/build_own110_nonest.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['6.7e-15', '7.1e-15', '6.9e-15', '3.2e-14'] [1s]
+CHECK X2 FAIL: node radius of the finer levels at their stride against level 0: max relative 2.6e-02 (bar 1e-12)
+CHECK X4 FAIL: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 8.9e-07 3.9e-06 1.7e-06 1.8e-07 (bar 1e-10); omega 3.0e-14
+CHECK X5 FAIL: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 7.8e-05 3.4e-04 1.5e-04 1.5e-05 (bar 1e-10)
+CHECK X6 FAIL: ODE residual of the spline at the node midpoints (psi, u, m, nu) 5.60e-04 5.55e-05 1.21e-04 4.82e-04 (bar 1e-07)
+CHECK X3 PASS: profile omega 0.4312526775601, m(R) -0.950398248007 against #529's stored extrapolated values: |d omega| 1.6e-11, |d M| 5.7e-11 (bar 1e-09)
+omega 0.4312526775601  M -0.950398248007  R 59.95029  nodes 2000
+SUMMARY X0=pass X2=FAIL X4=FAIL X5=FAIL X6=FAIL X3=pass
+MUTATION nonest: FIRED on X2,X4,X5,X6
+-- logs/stage2/build_own110_qeps.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['6.8e-15', '6.8e-15', '7.0e-15', '3.2e-14'] [1s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 2.2e-14 5.9e-13 1.5e-13 1.4e-14 (bar 1e-10); omega 3.0e-14
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 2.2e-14 5.9e-13 1.5e-13 1.4e-14 (bar 1e-10)
+CHECK X6 FAIL: ODE residual of the spline at the node midpoints (psi, u, m, nu) 7.24e-12 1.56e-08 1.00e-06 4.13e-07 (bar 1e-07)
+omega 0.4312527357529  M -0.950397566257  R 60.00000  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=FAIL
+MUTATION qeps: FIRED on X6
+-- logs/stage2/build_own110_rich_odd.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['6.7e-15', '7.1e-15', '6.9e-15', '3.2e-14'] [1s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 FAIL: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 3.7e-12 2.0e-10 8.6e-11 2.7e-12 (bar 1e-10); omega 1.9e-12
+CHECK X5 FAIL: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 3.7e-12 2.0e-10 8.6e-11 2.7e-12 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 1.50e-10 6.31e-10 3.95e-10 6.36e-10 (bar 1e-07)
+omega 0.4312526775593  M -0.950398248003  R 60.00000  nodes 2001
+SUMMARY X0=pass X2=pass X4=FAIL X5=FAIL X6=pass
+MUTATION rich_odd: FIRED on X4,X5
+-- logs/stage2/build_own130.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['5.8e-13', '7.0e-15', '6.7e-15', '3.3e-13'] [1s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 1.9e-13 3.8e-12 8.2e-13 1.6e-13 (bar 1e-10); omega 1.0e-13
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 1.9e-13 3.8e-12 8.2e-13 1.6e-13 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 1.95e-11 6.21e-10 3.60e-10 7.96e-10 (bar 1e-07)
+CHECK X3 PASS: profile omega 0.4328271210900, m(R) -6.501539941258 against #529's stored extrapolated values: |d omega| 6.7e-12, |d M| 2.1e-10 (bar 1e-09)
+omega 0.4328271210900  M -6.501539941258  R 72.43074  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=pass X3=pass
+-- logs/stage2/build_own130_deg3.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['5.8e-13', '7.0e-15', '6.7e-15', '3.3e-13'] [1s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 1.9e-13 3.8e-12 8.2e-13 1.6e-13 (bar 1e-10); omega 1.0e-13
+CHECK X5 FAIL: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 3.7e-09 2.9e-07 2.9e-11 3.2e-13 (bar 1e-10)
+CHECK X6 FAIL: ODE residual of the spline at the node midpoints (psi, u, m, nu) 2.74e-06 1.54e-05 1.14e-09 5.17e-10 (bar 1e-07)
+CHECK X3 PASS: profile omega 0.4328271210900, m(R) -6.501539941258 against #529's stored extrapolated values: |d omega| 6.7e-12, |d M| 2.1e-10 (bar 1e-09)
+omega 0.4328271210900  M -6.501539941258  R 72.43074  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=FAIL X6=FAIL X3=pass
+MUTATION deg3: FIRED on X5,X6
+-- logs/stage2/build_own130_lameps.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['5.8e-13', '6.9e-15', '7.0e-15', '3.3e-13'] [1s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 1.9e-13 3.8e-12 8.2e-13 1.6e-13 (bar 1e-10); omega 1.0e-13
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 1.9e-13 3.8e-12 8.2e-13 1.6e-13 (bar 1e-10)
+CHECK X6 FAIL: ODE residual of the spline at the node midpoints (psi, u, m, nu) 2.07e-11 1.06e-05 4.19e-06 1.68e-05 (bar 1e-07)
+omega 0.4328238420904  M -6.501576733400  R 72.43074  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=FAIL
+MUTATION lameps: FIRED on X6
+-- logs/stage2/build_own130_nonest.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['5.8e-13', '7.0e-15', '6.7e-15', '3.3e-13'] [1s]
+CHECK X2 FAIL: node radius of the finer levels at their stride against level 0: max relative 3.4e-02 (bar 1e-12)
+CHECK X4 FAIL: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 1.4e-06 5.0e-06 1.5e-06 3.5e-07 (bar 1e-10); omega 1.0e-13
+CHECK X5 FAIL: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 1.2e-04 4.8e-04 1.3e-04 3.0e-05 (bar 1e-10)
+CHECK X6 FAIL: ODE residual of the spline at the node midpoints (psi, u, m, nu) 4.28e-04 3.44e-05 8.65e-05 4.60e-04 (bar 1e-07)
+CHECK X3 PASS: profile omega 0.4328271210900, m(R) -6.501539941258 against #529's stored extrapolated values: |d omega| 6.7e-12, |d M| 2.1e-10 (bar 1e-09)
+omega 0.4328271210900  M -6.501539941258  R 72.36563  nodes 2000
+SUMMARY X0=pass X2=FAIL X4=FAIL X5=FAIL X6=FAIL X3=pass
+MUTATION nonest: FIRED on X2,X4,X5,X6
+-- logs/stage2/build_own130_qeps.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['5.8e-13', '6.6e-15', '7.0e-15', '3.3e-13'] [1s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 1.9e-13 3.8e-12 8.2e-13 1.6e-13 (bar 1e-10); omega 1.0e-13
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 1.9e-13 3.8e-12 8.2e-13 1.6e-13 (bar 1e-10)
+CHECK X6 FAIL: ODE residual of the spline at the node midpoints (psi, u, m, nu) 2.06e-11 2.94e-08 1.00e-06 2.89e-07 (bar 1e-07)
+omega 0.4328271513626  M -6.501535758088  R 72.43074  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=FAIL
+MUTATION qeps: FIRED on X6
+-- logs/stage2/build_own130_rich_odd.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['5.8e-13', '7.0e-15', '6.7e-15', '3.3e-13'] [1s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 FAIL: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 3.4e-11 1.1e-09 3.7e-10 1.3e-11 (bar 1e-10); omega 1.5e-12
+CHECK X5 FAIL: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 3.4e-11 1.1e-09 3.7e-10 1.3e-11 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 2.29e-09 1.10e-08 2.68e-09 5.63e-09 (bar 1e-07)
+omega 0.4328271210843  M -6.501539941342  R 72.43074  nodes 2001
+SUMMARY X0=pass X2=pass X4=FAIL X5=FAIL X6=pass
+MUTATION rich_odd: FIRED on X4,X5
+-- logs/stage2/build_st110.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['5.9e-15', '6.8e-15', '5.2e-13', '1.6e-14'] [1s]
+CHECK X1 PASS: omega, M, M_komar, N of the regenerated levels N = [2000, 4000, 8000] against #529's stored values: max |diff| 7.9e-14 (bar 1e-09)
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 3.4e-13 7.0e-12 1.7e-12 1.6e-13 (bar 1e-10); omega 3.5e-13
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 3.4e-13 7.0e-12 1.7e-12 1.6e-13 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 1.17e-11 2.11e-10 1.23e-10 2.20e-10 (bar 1e-07)
+CHECK X3 PASS: profile omega 0.4312526775667, m(R) -0.950398247983 against #529's stored extrapolated values: |d omega| 2.2e-11, |d M| 8.1e-11 (bar 1e-09)
+omega 0.4312526775667  M -0.950398247983  R 47.62004  nodes 2001
+SUMMARY X0=pass X1=pass X2=pass X4=pass X5=pass X6=pass X3=pass
+-- logs/stage2/build_st130.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['3.4e-15', '3.4e-15', '3.4e-15', '2.4e-13'] [1s]
+CHECK X1 PASS: omega, M, M_komar, N of the regenerated levels N = [2000, 4000, 8000] against #529's stored values: max |diff| 5.7e-11 (bar 1e-09)
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 1.8e-13 3.0e-12 6.3e-13 1.2e-13 (bar 1e-10); omega 8.0e-14
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 1.8e-13 3.0e-12 6.3e-13 1.2e-13 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 1.97e-11 4.77e-10 2.77e-10 6.14e-10 (bar 1e-07)
+CHECK X3 PASS: profile omega 0.4328271210916, m(R) -6.501539941209 against #529's stored extrapolated values: |d omega| 5.1e-12, |d M| 1.6e-10 (bar 1e-09)
+omega 0.4328271210916  M -6.501539941209  R 64.18385  nodes 2001
+SUMMARY X0=pass X1=pass X2=pass X4=pass X5=pass X6=pass X3=pass
+
+== stage 2: A0 (background ODE residual)
+-- logs/stage2/bgcheck_110.log
+residual (psi, u, m, nu): 5.163e-12 8.516e-11 4.989e-11 8.886e-11
+background ODE residual: PASS (bar 1e-05)
+-- logs/stage2/bgcheck_110_bglam.log
+residual (psi, u, m, nu): 5.163e-12 8.544e+00 3.557e+00 1.125e+01
+background ODE residual: FAIL (bar 1e-05)
+-- logs/stage2/bgcheck_110_bgq.log
+residual (psi, u, m, nu): 5.163e-12 3.102e-02 2.000e+00 8.269e-01
+background ODE residual: FAIL (bar 1e-05)
+-- logs/stage2/bgcheck_130.log
+residual (psi, u, m, nu): 1.954e-11 6.209e-10 3.603e-10 7.962e-10
+background ODE residual: PASS (bar 1e-05)
+-- logs/stage2/bgcheck_130_bglam.log
+residual (psi, u, m, nu): 1.954e-11 1.059e+01 4.191e+00 1.679e+01
+background ODE residual: FAIL (bar 1e-05)
+-- logs/stage2/bgcheck_130_bgq.log
+residual (psi, u, m, nu): 1.954e-11 5.798e-02 2.000e+00 5.771e-01
+background ODE residual: FAIL (bar 1e-05)
+
+== stage 2: own star against the snapshot at the collocation nodes
+-- logs/stage2/diff_110_L50_N451.log
+DIFF own110.npz vs star_a1.1000.npz at the 226 nodes of (L, N) = (50.0, 451): max |dA/A| 3.98e-09, max |dB/B| 5.39e-09, max |du| / max|u| 7.87e-08, max |dF2| / max F2 7.74e-08; omega +3.82e-10, M +2.73e-08
+-- logs/stage2/diff_130_L60_N541.log
+DIFF own130.npz vs star_a1.3000.npz at the 271 nodes of (L, N) = (60.0, 541): max |dA/A| 2.44e-09, max |dB/B| 1.97e-09, max |du| / max|u| 3.48e-08, max |dF2| / max F2 3.57e-08; omega -2.08e-10, M +4.93e-08
+
+== stage 2: A2 (zeros on the own and mutated stars)
+-- logs/stage2/z110_L50_N451.log
+RESULT bg=own110.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = 1.441502271200e-04 +5.283094725089e-02i constraint residual 2.47e-07  [17.5s]
+CHECK A2 PASS: |s - s_ref| = 8.251e-10 (d Re +7.706e-13, d Im +8.251e-10) against 1.441502263494e-04 +5.283094642579e-02i from H_L50_N451.log (bar 1e-06)
+CHECK A2+ PASS: Re s = 1.441502e-04 > 0
+SUMMARY A2=pass A2+=pass
+-- logs/stage2/z110_L50_N451_lameps.log
+RESULT bg=own110_lameps.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = 1.441642761886e-04 +5.283474547037e-02i constraint residual 8.11e-07  [17.2s]
+CHECK A2 FAIL: |s - s_ref| = 3.799e-06 (d Re +1.405e-08, d Im +3.799e-06) against 1.441502263494e-04 +5.283094642579e-02i from H_L50_N451.log (bar 1e-06)
+SUMMARY A2=FAIL
+FAILED: A2
+-- logs/stage2/z110_L50_N451_qeps.log
+RESULT bg=own110_qeps.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = 1.441503179374e-04 +5.283100187545e-02i constraint residual 2.48e-07  [17.2s]
+CHECK A2 PASS: |s - s_ref| = 5.545e-08 (d Re +9.159e-11, d Im +5.545e-08) against 1.441502263494e-04 +5.283094642579e-02i from H_L50_N451.log (bar 1e-06)
+SUMMARY A2=pass
+-- logs/stage2/z110_L50_N451_raw16000.log
+RESULT bg=own110_raw16000.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = 1.441497845657e-04 +5.283083525819e-02i constraint residual 2.39e-07  [17.5s]
+SUMMARY 
+-- logs/stage2/z110_L50_N451_stored.log
+RESULT bg=st110.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = 1.441510097336e-04 +5.283094737569e-02i constraint residual 2.45e-07  [17.4s]
+SUMMARY 
+-- logs/stage2/z110_L50_N451_stored_flat.log
+RESULT bg=st110.npz N=451 L=50.0 rfar=2000.0 tail=flat mutate=None: s = 1.442812558560e-04 +5.283088225981e-02i constraint residual 2.42e-05  [17.3s]
+SUMMARY 
+-- logs/stage2/z110_L50_N451_stored_nolog.log
+RESULT bg=st110.npz N=451 L=50.0 rfar=2000.0 tail=nolog mutate=None: s = 1.440247969267e-04 +5.283088750883e-02i constraint residual 5.39e-07  [17.4s]
+SUMMARY 
+-- logs/stage2/z110_L60_N541.log
+RESULT bg=own110.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None: s = 1.441483976417e-04 +5.283094434880e-02i constraint residual 6.24e-07  [28.3s]
+CHECK A2 PASS: |s - s_ref| = 8.517e-10 (d Re +4.964e-13, d Im +8.517e-10) against 1.441483971453e-04 +5.283094349710e-02i from H_L60_N541.log (bar 1e-06)
+CHECK A2+ PASS: Re s = 1.441484e-04 > 0
+SUMMARY A2=pass A2+=pass
+-- logs/stage2/z130_L50_N451.log
+RESULT bg=own130.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = 9.926840118489e-05 +1.906807428664e-02i constraint residual 5.25e-09  [17.0s]
+CHECK A2 PASS: |s - s_ref| = 1.423e-09 (d Re +2.475e-11, d Im +1.423e-09) against 9.926837643706e-05 +1.906807286389e-02i from G_L50_N451.log (bar 1e-06)
+CHECK A2+ PASS: Re s = 9.926840e-05 > 0
+SUMMARY A2=pass A2+=pass
+-- logs/stage2/z130_L60_N541.log
+RESULT bg=own130.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None: s = 9.926840804536e-05 +1.906807430485e-02i constraint residual 5.40e-08  [27.9s]
+CHECK A2 PASS: |s - s_ref| = 1.339e-09 (d Re +2.260e-11, d Im +1.339e-09) against 9.926838544073e-05 +1.906807296608e-02i from G_L60_N541.log (bar 1e-06)
+CHECK A2+ PASS: Re s = 9.926841e-05 > 0
+SUMMARY A2=pass A2+=pass
+-- logs/stage2/z130_L60_N541_lameps.log
+RESULT bg=own130_lameps.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None: s = 9.943446124870e-05 +1.907737964063e-02i constraint residual 2.63e-06  [29.9s]
+CHECK A2 FAIL: |s - s_ref| = 9.308e-06 (d Re +1.661e-07, d Im +9.307e-06) against 9.926838544073e-05 +1.906807296608e-02i from G_L60_N541.log (bar 1e-06)
+SUMMARY A2=FAIL
+FAILED: A2
+-- logs/stage2/z130_L60_N541_qeps.log
+RESULT bg=own130_qeps.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None: s = 9.926917892908e-05 +1.906813094660e-02i constraint residual 5.60e-08  [27.9s]
+CHECK A2 PASS: |s - s_ref| = 5.799e-08 (d Re +7.935e-10, d Im +5.798e-08) against 9.926838544073e-05 +1.906807296608e-02i from G_L60_N541.log (bar 1e-06)
+SUMMARY A2=pass
+-- logs/stage2/z130_L60_N541_raw16000.log
+RESULT bg=own130_raw16000.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None: s = 9.926174382425e-05 +1.906770370386e-02i constraint residual 6.70e-08  [27.9s]
+SUMMARY 
+-- logs/stage2/z130_L60_N541_stored.log
+RESULT bg=st130.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None: s = 9.926840304852e-05 +1.906807402468e-02i constraint residual 5.40e-08  [27.9s]
+SUMMARY 
+
+== stage 2: A4 (mutation moves the zero more than the shift found)
+-- logs/stage2/A4_110_identity.log
+CHECK A4_110_identity FAIL: |s(a) - s(b)| = 0.000e+00 against the shift found |s(b) - s(c)| = 8.251e-10 (ratio 0.00)
+SUMMARY A4_110_identity=FAIL
+-- logs/stage2/A4_110_lameps.log
+CHECK A4_110_lameps PASS: |s(a) - s(b)| = 3.798e-06 against the shift found |s(b) - s(c)| = 8.251e-10 (ratio 4603.38)
+SUMMARY A4_110_lameps=pass
+-- logs/stage2/A4_110_qeps.log
+CHECK A4_110_qeps PASS: |s(a) - s(b)| = 5.462e-08 against the shift found |s(b) - s(c)| = 8.251e-10 (ratio 66.20)
+SUMMARY A4_110_qeps=pass
+-- logs/stage2/A4_130_identity.log
+CHECK A4_130_identity FAIL: |s(a) - s(b)| = 0.000e+00 against the shift found |s(b) - s(c)| = 1.339e-09 (ratio 0.00)
+SUMMARY A4_130_identity=FAIL
+-- logs/stage2/A4_130_lameps.log
+CHECK A4_130_lameps PASS: |s(a) - s(b)| = 9.307e-06 against the shift found |s(b) - s(c)| = 1.339e-09 (ratio 6950.78)
+SUMMARY A4_130_lameps=pass
+-- logs/stage2/A4_130_qeps.log
+CHECK A4_130_qeps PASS: |s(a) - s(b)| = 5.665e-08 against the shift found |s(b) - s(c)| = 1.339e-09 (ratio 42.31)
+SUMMARY A4_130_qeps=pass
+
+== stage 2: D and T1 (diagnostics, no bar)
+-- logs/stage2/D_110_raw16000.log
+DIAG D_110_raw16000: |s(a) - s(b)| = 1.120e-07 (d Re -4.426e-10, d Im -1.120e-07)
+-- logs/stage2/D_130_raw16000.log
+DIAG D_130_raw16000: |s(a) - s(b)| = 3.707e-07 (d Re -6.664e-09, d Im -3.706e-07)
+-- logs/stage2/T1_110.log
+DIAG T1_110: |s(a) - s(b)| = 7.925e-10 (d Re +7.826e-10, d Im +1.248e-10)
+-- logs/stage2/T1_110_flat.log
+DIAG T1_110_flat: |s(a) - s(b)| = 1.456e-07 (d Re +1.302e-07, d Im -6.512e-08)
+-- logs/stage2/T1_110_nolog.log
+DIAG T1_110_nolog: |s(a) - s(b)| = 1.397e-07 (d Re -1.262e-07, d Im -5.987e-08)
+-- logs/stage2/T1_130.log
+DIAG T1_130: |s(a) - s(b)| = 2.802e-10 (d Re -4.997e-12, d Im -2.802e-10)
+
+== stage 3: counts (A3) and controls
+-- logs/stage3/E110_L50_N451.log
+COUNT E110_L50_N451 case=t10 ell=2 N=451 L=50.0 rfar=2000.0 box=9.4e-5,1.94e-4,0.0558,0.0578 mutate=None: winding = -0.000000 (nearest integer +0) max step 0.004 max guard 0.000 points 64 [89s]
+LUCHECK E110_L50_N451: at 24 points the used phase differs from the permuted-LU phase by at most 2.95e-11 rad and from the unequilibrated-LU phase by at most 7.03e-11 rad
+ok
+-- logs/stage3/E130_L50_N451.log
+COUNT E130_L50_N451 case=t10 ell=2 N=451 L=50.0 rfar=2000.0 box=5e-5,1.5e-4,0.021,0.023 mutate=None: winding = +0.000000 (nearest integer +0) max step 0.003 max guard 0.000 points 64 [85s]
+LUCHECK E130_L50_N451: at 24 points the used phase differs from the permuted-LU phase by at most 1.40e-11 rad and from the unequilibrated-LU phase by at most 7.62e-09 rad
+ok
+-- logs/stage3/K110_L50_N451.log
+COUNT K110_L50_N451 case=t10 ell=2 N=451 L=50.0 rfar=2000.0 box=9.4e-5,1.94e-4,0.0518,0.0538 mutate=None: winding = +1.000000 (nearest integer +1) max step 0.563 max guard 0.000 points 76 [105s]
+LUCHECK K110_L50_N451: at 24 points the used phase differs from the permuted-LU phase by at most 1.09e-09 rad and from the unequilibrated-LU phase by at most 6.65e-10 rad
+ok
+-- logs/stage3/K110_L60_N541.log
+COUNT K110_L60_N541 case=t10 ell=2 N=541 L=60.0 rfar=2000.0 box=9.4e-5,1.94e-4,0.0518,0.0538 mutate=None: winding = +1.000000 (nearest integer +1) max step 0.563 max guard 0.000 points 76 [171s]
+LUCHECK K110_L60_N541: at 24 points the used phase differs from the permuted-LU phase by at most 6.84e-10 rad and from the unequilibrated-LU phase by at most 2.10e-08 rad
+ok
+-- logs/stage3/K130_L50_N451.log
+COUNT K130_L50_N451 case=t10 ell=2 N=451 L=50.0 rfar=2000.0 box=5e-5,1.5e-4,0.018,0.020 mutate=None: winding = +1.000000 (nearest integer +1) max step 0.593 max guard 0.000 points 72 [99s]
+LUCHECK K130_L50_N451: at 24 points the used phase differs from the permuted-LU phase by at most 1.81e-09 rad and from the unequilibrated-LU phase by at most 2.51e-07 rad
+ok
+-- logs/stage3/K130_L60_N541.log
+COUNT K130_L60_N541 case=t10 ell=2 N=541 L=60.0 rfar=2000.0 box=5e-5,1.5e-4,0.018,0.020 mutate=None: winding = +1.000000 (nearest integer +1) max step 0.593 max guard 0.000 points 72 [170s]
+LUCHECK K130_L60_N541: at 24 points the used phase differs from the permuted-LU phase by at most 4.85e-09 rad and from the unequilibrated-LU phase by at most 8.08e-08 rad
+ok
+-- logs/stage3/K130_L60_N541_orient.log
+COUNT K130_L60_N541_orient case=t10 ell=2 N=541 L=60.0 rfar=2000.0 box=5e-5,1.5e-4,0.018,0.020 mutate=orient: winding = -1.000000 (nearest integer -1) max step 0.593 max guard 0.000 points 72 [158s]
+LUCHECK K130_L60_N541_orient: at 24 points the used phase differs from the permuted-LU phase by at most 1.72e-09 rad and from the unequilibrated-LU phase by at most 7.67e-08 rad
+-- logs/stage3/T110_L50_N451_trace.log
+TRACE T110_L50_N451_trace case=t10 ell=2 N=451 L=50.0 rfar=2000.0 box=9.4e-5,1.94e-4,0.0518,0.0538 mutate=None: count = +1.000000 -6.33e-11i (nearest integer +1) evaluations 528 [2515s]
+ok
+-- logs/stage3/T130_L50_N451_trace.log
+TRACE T130_L50_N451_trace case=t10 ell=2 N=451 L=50.0 rfar=2000.0 box=5e-5,1.5e-4,0.018,0.020 mutate=None: count = +1.000000 -1.83e-08i (nearest integer +1) evaluations 528 [2420s]
+ok
+
+== stage 3: C3 (each zero lies in its box)
+-- logs/stage3/C3_110_L50_N451.log
+CHECK C3_110_L50_N451 PASS: s = 1.441502271200e-04 +5.283094725089e-02i in Re [9.4e-05, 0.000194] x Im [0.0518, 0.0538]
+SUMMARY C3_110_L50_N451=pass
+-- logs/stage3/C3_110_L60_N541.log
+CHECK C3_110_L60_N541 PASS: s = 1.441483976417e-04 +5.283094434880e-02i in Re [9.4e-05, 0.000194] x Im [0.0518, 0.0538]
+SUMMARY C3_110_L60_N541=pass
+-- logs/stage3/C3_130_L50_N451.log
+CHECK C3_130_L50_N451 PASS: s = 9.926840118489e-05 +1.906807428664e-02i in Re [5e-05, 0.00015] x Im [0.018, 0.02]
+SUMMARY C3_130_L50_N451=pass
+-- logs/stage3/C3_130_L60_N541.log
+CHECK C3_130_L60_N541 PASS: s = 9.926840804536e-05 +1.906807430485e-02i in Re [5e-05, 0.00015] x Im [0.018, 0.02]
+SUMMARY C3_130_L60_N541=pass
+
+== stage 4 (post hoc, not registered): profile distance of the raw 16000-cell star from the extrapolated one
+-- logs/stage4/diff_raw16000_110_L50_N451.log
+DIFF own110_raw16000.npz vs own110.npz at the 226 nodes of (L, N) = (50.0, 451): max |dA/A| 4.15e-08, max |dB/B| 3.46e-08, max |du| / max|u| 1.30e-06, max |dF2| / max F2 1.31e-06; omega +6.39e-08, M +3.20e-07
+-- logs/stage4/diff_raw16000_130_L60_N541.log
+DIFF own130_raw16000.npz vs own130.npz at the 271 nodes of (L, N) = (60.0, 541): max |dA/A| 1.60e-07, max |dB/B| 1.75e-07, max |du| / max|u| 3.27e-06, max |dF2| / max F2 3.44e-06; omega +8.64e-08, M +3.29e-06
+
+== shifts table and graph (indep_ownbg533_graph.py)
+row  star    |shift|  what
+  0  1.30  1.339e-09  own star vs #501 (A2), own
+  0  1.10  8.251e-10  own star vs #501 (A2), own
+  1  1.30  2.802e-10  #529's mesh radius vs own (T1), _stored
+  1  1.10  7.925e-10  #529's mesh radius vs own (T1), _stored
+  2  1.30  3.707e-07  raw 16000-cell profile vs own (D), _raw16000
+  2  1.10  1.120e-07  raw 16000-cell profile vs own (D), _raw16000
+  3  1.10  1.456e-07  1.10 tail: flat, nolog vs yukawa (T1), _stored_flat
+  3  1.10  1.397e-07  1.10 tail: flat, nolog vs yukawa (T1), _stored_nolog
+  4  1.30  5.799e-08  qeps star vs #501 (A2 passes), _qeps
+  4  1.10  5.545e-08  qeps star vs #501 (A2 passes), _qeps
+  5  1.30  9.308e-06  lameps star vs #501 (A2 fires), _lameps
+  5  1.10  3.799e-06  lameps star vs #501 (A2 fires), _lameps
+svg /home/nathan/Source/negative-mass-raw/I533-rpi5/graph/indep_ownbg533_shift.svg
+exit 0
