@@ -339,3 +339,8 @@ code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
 1.30 values and the gap in every printed digit (`negative-mass-raw/I529-mac-review`). #501's solver on these backgrounds is #533; a
 refresh of the snapshots is #534.
+
+*Update from #533 (numerical evidence; `indep_ownbg533.md`):* on #529's own stars #501's ℓ = 2 zeros move by at most 1.4×10⁻⁹
+(Re s > 0), and #528's four boxes count +1 with both control boxes 0. The coordinator's Mac rebuilds the α₀ = 1.30 star and reproduces
+its zero to 7×10⁻¹⁶ (`negative-mass-raw/I533-mac-review`). The two polar codes now share the model and the scalar outer condition
+u = −k − 1/r, whose variants move s by 1.4×10⁻⁷; the true tail is #535.
