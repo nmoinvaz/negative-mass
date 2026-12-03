@@ -105,8 +105,8 @@ star solver's action-generated ODE with the Riccati form. #6's s6 is a printed n
 * C6b and C7b cannot tell a true-tail zero from #6's below about 5e-9; true1 and true2 are both 4.9e-9 to 5.0e-9 there,
   so the floor is the print or the solvers' common discretization, not the tail. `true2` is the better planted form by
   C7a (ratio 0.002 to 0.005) and C7c, and is not needed at the real stars.
-* The graph `graph/indep_tail535_planted.svg` was not viewed in a browser (no renderer on the machine; a headless Firefox
-  timed out).
+* The graph `graph/indep_tail535_planted.svg` was viewed in light mode in headless Firefox after the results were written;
+  a callout overlapped two series and was moved. Dark mode was not viewed.
 * A correction on the issue: the progress post gave 1.45 to 2.45 for the C7a ratios of `msign`; the log has 0.99 to 2.45.
   The post was edited in place with a note.
 * Mistakes in the session: a stray `rm -f` of a constant path in a development shell; a development launcher that waited on

@@ -57,12 +57,12 @@ for i, (tag, label, color, shape) in enumerate(FORMS):
         x, y = dodged[i][r]
         marker(svg, shape, x, y, color, f"{label}, R = {r}: {dist[tag][r]:.3e}")
 callout(svg, *pix[0][45], f"{dist['yukawa'][45]:.1e}", dx=26, dy=-8)
-callout(svg, *pix[1][60], "#6 prints 6 digits (about 5e-9)", dx=-150, dy=-48)
+callout(svg, *pix[1][60], "#6 prints 6 digits (about 5e-9)", dx=-14, dy=-24)
 better_hint(svg, X0, Y0, PW, PH, where="right", label="smaller*", reverse=True)
 legend(svg, X0 + PW, Y0 - 12, [(label, color) for _, label, color, _ in FORMS[:3]])
 legend(svg, X0 + PW, Y0 + PH + 52, [(label, color) for _, label, color, _ in FORMS[3:]])
 H = footnote(svg, [f"indep_tail535.py and indep_ownbg533.py {COMMIT}", "#6 zero from S6 in indep_tail535.py"],
-             host_specs(), [], Y0 + PH + 76, repo_url="https://github.com/nmoinvaz/negative-mass")
+             host_specs() or "rpi5-ubuntu, Raspberry Pi 5, 4 cores", [], Y0 + PH + 76, repo_url="https://github.com/nmoinvaz/negative-mass")
 os.makedirs(os.path.dirname(SVG), exist_ok=True)
 open(SVG, "w").write(svg.finish(H))
 
