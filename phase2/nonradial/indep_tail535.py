@@ -15,12 +15,13 @@ indep_polar501_bg.tail_coef.  Subcommands (each prints CHECK lines; exit 1 when 
   default  B2: with the default tail the star residual and Jacobian and the polar matrix are bit-identical to commit
            6df592d.
   starbc   C5: planted mini star: the profile on a short mesh with each tail against a long mesh (R = 120, tail true2).
-  scan     C6: the planted mini zero against the outer radius L for the stored zero files.
+  scan     C6, C7: the planted mini zero against the polar outer radius L (C6) and the star's outer radius R (C7,
+           the analytic exterior continues the star to L = 50) for the stored zero files.
+  same     B3: a rebuilt star (npz) or zero (json) against a stored one, bit for bit.
 
 Mutations (--mutate): sym: sym_eq (the equation's Om^2/f^2 becomes Om^2/f), msign, nok (coded forms, see tail_coef);
 ricc: ric_f (f = 1 + 2 M/r in the integration), msign, nok; ode: ode_om (the Riccati with Om = 1.01 w); jac: jac_dm
-(the difference quotient is taken of the msign residual); default: default_true1; scan: scan_flip (a shifted
-reference).
+(the difference quotient is taken of the msign residual); default: default_true1; scan: scan_flip (s6 shifted by 1e-4 i); same: same_ulp (one ulp added to the zero's Im s or the profile's first entry).
 """
 import os
 import sys
@@ -347,29 +348,54 @@ def cmd_starbc(a):
 
 
 def cmd_scan(a):
-    """Zero files z_<tag>_L<L>.json from indep_ownbg533.py zero --json: d(L) = |s(L) - s6| per tag."""
+    """Zero files <dir>/<tag>_<var><x>.json (indep_ownbg533.py zero --json) at x = L (polar outer radius) or x = R
+    (star outer radius). tags[0] is the old tail, the others the true ones. For each true tag: (a) the distance to
+    #6's s6 does not rise with x beyond --floor, (b) it is within --floor at the last x (s6 is printed to six digits,
+    which is the floor's scale), (c) the spread over x, relative to the last x, is smaller than the old tail's by
+    --factor."""
     ck = Checks()
-    Ls = [float(v) for v in a.L.split(',')]
+    xs = [float(v) for v in a.x.split(',')]
     tags = a.tags.split(',')
-    s6 = S6 + (1e-4 if a.mutate == 'scan_flip' else 0)
+    s6 = S6 + (1e-4j if a.mutate == 'scan_flip' else 0)
     res = {}
     for tag in tags:
-        res[tag] = np.array([complex(*(lambda d: (d['s_re'], d['s_im']))(json.load(open(f'{a.dir}/{tag}_L{L:g}.json'))))
-                             for L in Ls])
-        d6 = np.abs(res[tag] - s6)
-        print(f'  {tag}: ' + ' '.join(f'L={L:g}: {x:.2e}' for L, x in zip(Ls, d6)))
-    for tag in tags:
-        d6 = np.abs(res[tag] - s6)
-        dfin = np.abs(res[tag] - res[tag][-1])[:-1]
-        print(f'  {tag}: spread to the last radius ' + ' '.join(f'{x:.2e}' for x in dfin))
-    if len(tags) == 2 and a.floor:
-        o, t = tags
-        d_o, d_t = np.abs(res[o] - s6), np.abs(res[t] - s6)
-        mono = all(d_t[i + 1] <= max(d_t[i], a.floor) for i in range(len(Ls) - 1))
-        sp_o = np.max(np.abs(res[o] - res[o][-1])[:-1])
-        sp_t = np.max(np.abs(res[t] - res[t][-1])[:-1])
-        ck.check('C6a', mono, f'|s_{t}(L) - s6| non-increasing in L (floor {a.floor:g}): {" ".join(f"{x:.2e}" for x in d_t)}')
-        ck.check('C6b', sp_t * a.factor <= sp_o, f'spread over L of {t} {sp_t:.2e} times {a.factor:g} <= that of {o} {sp_o:.2e}')
+        res[tag] = np.array([complex(*(lambda d: (d['s_re'], d['s_im']))(json.load(open(f'{a.dir}/{tag}_{a.var}{x:g}.json'))))
+                             for x in xs])
+        print(f'  {tag}: |s - s6| ' + ' '.join(f'{a.var}={x:g}: {y:.2e}' for x, y in zip(xs, np.abs(res[tag] - s6))))
+        print(f'  {tag}: |s - s(last)| ' + ' '.join(f'{y:.2e}' for y in np.abs(res[tag] - res[tag][-1])[:-1]))
+    spread = {t: np.max(np.abs(res[t] - res[t][-1])[:-1]) for t in tags}
+    for t in tags[1:]:
+        d = np.abs(res[t] - s6)
+        ck.check(f'{a.id}a[{t}]', all(d[i + 1] <= max(d[i], a.floor) for i in range(len(xs) - 1)),
+                 f'|s_{t} - s6| does not rise with {a.var} beyond {a.floor:g}: {" ".join(f"{y:.2e}" for y in d)}')
+        ck.check(f'{a.id}b[{t}]', d[-1] <= a.floor, f'|s_{t} - s6| at {a.var} = {xs[-1]:g}: {d[-1]:.2e} (bar {a.floor:g})')
+        ck.check(f'{a.id}c[{t}]', spread[t] * a.factor <= spread[tags[0]],
+                 f'spread over {a.var} of {t} {spread[t]:.2e} times {a.factor:g} <= that of {tags[0]} {spread[tags[0]]:.2e}')
+    return ck.finish(a.mutate)
+
+
+def cmd_same(a):
+    """B3: the default path reproduces a stored file bit for bit: every array of the reference npz (--b), or the
+    zero (s_re, s_im) of a reference json."""
+    ck = Checks()
+    if a.a.endswith('.json'):
+        x, y = json.load(open(a.a)), json.load(open(a.b))
+        if a.mutate == 'same_ulp':
+            x['s_im'] = float(np.nextafter(x['s_im'], np.inf))
+        ok = x['s_re'] == y['s_re'] and x['s_im'] == y['s_im']
+        ck.check(a.id, ok, f'zero {a.a} against {a.b}: identical {ok}; s = {x["s_re"]:.12e} {x["s_im"]:+.12e}i, '
+                 f'|d s| {abs(complex(x["s_re"], x["s_im"]) - complex(y["s_re"], y["s_im"])):.2e}')
+    else:
+        x, y = np.load(a.a), np.load(a.b)
+        bad = []
+        for k in y.files:
+            u, v = np.array(x[k]), np.array(y[k])
+            if a.mutate == 'same_ulp' and k == 'Y':
+                u = u.copy()
+                u.flat[0] = np.nextafter(u.flat[0], np.inf)
+            if not np.array_equal(u, v):
+                bad.append(k)
+        ck.check(a.id, not bad, f'{a.a} against {a.b}: {len(y.files)} arrays compared, differing: {bad or "none"}')
     return ck.finish(a.mutate)
 
 
@@ -379,15 +405,21 @@ def main():
     for name, fn, muts in (('sym', cmd_sym, ('sym_eq',) + bgm.TAIL_MUT), ('ricc', cmd_ricc, ('ric_f',) + bgm.TAIL_MUT),
                            ('ode', cmd_ode, ('ode_om',)), ('jac', cmd_jac, ('jac_dm',)),
                            ('default', cmd_default, ('default_true1',)), ('starbc', cmd_starbc, bgm.TAIL_MUT),
-                           ('scan', cmd_scan, ('scan_flip',))):
+                           ('scan', cmd_scan, ('scan_flip',)), ('same', cmd_same, ('same_ulp',))):
         p = sub.add_parser(name)
         p.add_argument('--mutate', default=None, choices=muts)
         if name == 'scan':
             p.add_argument('--dir', required=True)
-            p.add_argument('--tags', required=True, help='comma list; two tags are compared: old,new')
-            p.add_argument('--L', required=True)
-            p.add_argument('--floor', type=float, default=0.0)
-            p.add_argument('--factor', type=float, default=10.0)
+            p.add_argument('--tags', required=True, help='comma list: the old tail first, then the true ones')
+            p.add_argument('--x', required=True, help='comma list of L or R')
+            p.add_argument('--var', choices=('L', 'R'), required=True)
+            p.add_argument('--id', required=True)
+            p.add_argument('--floor', type=float, required=True)
+            p.add_argument('--factor', type=float, required=True)
+        if name == 'same':
+            p.add_argument('--a', required=True)
+            p.add_argument('--b', required=True, help='the reference')
+            p.add_argument('--id', default='B3')
         p.set_defaults(f=fn)
     a = ap.parse_args()
     sys.exit(a.f(a))
