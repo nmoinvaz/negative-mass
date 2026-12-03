@@ -10,11 +10,16 @@ Method (shares nothing with polar_solver.py; see indep_polar501.md for the recor
   * three outer conditions at r = L: Robin conditions for a and b (decaying Yukawa branch) and the outgoing Zerilli
     condition on (K, H1/s) with Z'/Z from an inward Riccati integration started from the asymptotic series at r_far;
   * the eigenvalue s: bordered Newton on M(s) z = 0.
-Usage:  python indep_polar501.py --case mini|t10 --N 161 --L 40 --rfar 2000 [--s0 S] [--drop 3,5,1] [--mutate=NAME]
+Usage:  python indep_polar501.py --case mini|t10 --N 161 --L 40 --rfar 2000 [--s0 S] [--drop 3,5,1] [--equil] [--mutate=NAME]
 Mutations (each breaks one ingredient, for the planted checks):
   qsign   Q -> -Q in the perturbation equations only        moncrief  3 lam M r -> 2 lam M r in the exterior map
   kappa   decaying -> growing Yukawa branch                  omega     omega -> 1.01 omega in the perturbation equations
   lead    Riccati start from the leading outgoing term only  ell      equations of l+1 with the l scalings and conditions
+  eqcol   (with --equil) the column scaling is not undone in the Newton step
+  eqrow   (with --equil) the right-hand side is not row-scaled
+--equil  solve the bordered Newton system after positive row and column scalings (max |entry| = 1, rows first), and
+         start from the smallest right singular vector of the scaled M. Same zeros, better conditioned. Off by default;
+         the default path is unchanged.
 """
 import argparse, sys, time, json
 import numpy as np
@@ -23,7 +28,15 @@ from scipy.integrate import solve_ivp
 import indep_polar501_coef as cf
 import indep_polar501_bg as bgm
 
-MUTATIONS = ('qsign', 'moncrief', 'kappa', 'omega', 'lead', 'ell')
+MUTATIONS = ('qsign', 'moncrief', 'kappa', 'omega', 'lead', 'ell', 'eqcol', 'eqrow')
+
+
+def equilibration(A):
+    """(rs, cs) with B = diag(rs) A diag(cs): rows scaled to max |entry| = 1, then columns. Positive and real, so the
+    phase of det A and the zeros of det A(s) are unchanged."""
+    r = np.abs(A).max(axis=1); r[r == 0] = 1.0
+    c = np.abs(A / r[:, None]).max(axis=0); c[c == 0] = 1.0
+    return 1.0 / r, 1.0 / c
 
 
 def cheb_half(N):
@@ -170,15 +183,20 @@ class Problem:
         put(d2, {2: (beta + L * R) * L**n[2], 1: -(alpha + fS * R) / s * L**n[1]})
         return M
 
-    def solve(self, s0, tol=1e-9, maxit=30, verbose=True):
+    def solve(self, s0, tol=1e-9, maxit=30, verbose=True, equil=False):
         s = complex(s0)
         nh = self.nh
         rng = np.random.default_rng(1)
         cvec = rng.normal(size=7 * nh) + 1j * rng.normal(size=7 * nh)
         M = self.assemble(s)
         # initial vector: smallest right singular vector
-        _, sv, Vh = sla.svd(M)
-        z = Vh[-1].conj()
+        if equil:
+            rs, cs = equilibration(M)
+            _, sv, Vh = sla.svd((rs[:, None] * M) * cs[None, :])
+            z = cs * Vh[-1].conj()                              # M (cs y) = 0 for the null vector y of the scaled M
+        else:
+            _, sv, Vh = sla.svd(M)
+            z = Vh[-1].conj()
         z = z / (cvec.conj() @ z)
         hist = []
         for it in range(maxit):
@@ -192,7 +210,14 @@ class Problem:
             rhs = np.zeros(7 * nh + 1, dtype=complex)
             rhs[:7 * nh] = -(M @ z)
             rhs[7 * nh] = 1 - cvec.conj() @ z
-            dz = sla.solve(big, rhs)
+            if equil:
+                rs, cs = equilibration(big)
+                rr = rhs if self.mut == 'eqrow' else rs * rhs
+                dz = sla.solve((rs[:, None] * big) * cs[None, :], rr)
+                if self.mut != 'eqcol':
+                    dz = cs * dz
+            else:
+                dz = sla.solve(big, rhs)
             z = z + dz[:7 * nh]; s = s + dz[7 * nh]
             hist.append(s)
             if verbose:
@@ -239,14 +264,16 @@ def main():
     ap.add_argument('--s0', type=complex, default=None, help='default: -5.36e-5+0.11952j (mini), 9.92681e-5+0.0190681j (t10)')
     ap.add_argument('--mutate', default=None, choices=MUTATIONS)
     ap.add_argument('--drop', default='3,5,1')
+    ap.add_argument('--equil', action='store_true', help='bordered Newton system after row and column scaling')
     a = ap.parse_args()
     bg = load_bg(a.case)
     drop = tuple(int(v) for v in a.drop.split(','))
     P = Problem(bg, ell=a.ell, N=a.N, L=a.L, rfar=a.rfar, mutate=a.mutate, drop=drop)
     s0 = a.s0 if a.s0 is not None else {'mini': -5.36e-5 + 0.11952j, 't10': 9.92681e-5 + 0.0190681j}[a.case]
     t0 = time.time()
-    s, z, hist = P.solve(s0)
-    print(f"RESULT case={a.case} N={a.N} L={a.L} rfar={a.rfar} mutate={a.mutate}: s = {s.real:.12e} {s.imag:+.12e}i "
+    s, z, hist = P.solve(s0, equil=a.equil)
+    print(f"RESULT case={a.case} N={a.N} L={a.L} rfar={a.rfar} mutate={a.mutate}{' equil=True' if a.equil else ''}: "
+          f"s = {s.real:.12e} {s.imag:+.12e}i "
           f"constraint residual {P.constraint_residual(s, z):.2e}  [{time.time() - t0:.1f}s]")
 
 

@@ -1,0 +1,32 @@
+PASS B1_mini_L40_N161: default path identical to main 2452c44 (s, history, z, RESULT line)
+PASS B1_t10_L50_N451: default path identical to main 2452c44 (s, history, z, RESULT line)
+PASS B1_mut_equil: mutation fires (identical is False, exit 1)
+PASS B2_C1_130_L50_N451: COUNT and LUCHECK lines identical True; csv byte for byte True
+PASS B2_C1_130_L60_N541: COUNT and LUCHECK lines identical True; csv byte for byte True
+PASS B2_mut_omega: mutation fires (csv differs from the stored one)
+PASS E1_3a: raw converged True (5 its), equil converged True (4 its), |s_equil - s_raw| = 1.75e-10 (bar 1e-8)
+PASS E1_3b: raw converged True (6 its), equil converged True (9 its), |s_equil - s_raw| = 1.18e-09 (bar 1e-8)
+PASS E1_mut_ell: converged True, dist to ref 5.87e-03, exit 1; fires
+PASS E1_mut_qsign: converged True, dist to ref 9.29e-06, exit 1; fires
+PASS E1_mut_omega: converged True, dist to ref 1.17e-03, exit 1; fires
+PASS E1_mut_kappa: converged True, dist to ref 4.40e-04, exit 1; fires
+REPORT E1_mut_moncrief: converged True, dist to ref 8.80e-10, exit 0; does not fire
+REPORT E1_mut_lead: converged True, dist to ref 3.59e-10, exit 0; does not fire
+PASS E1_mut_eqcol: converged False, dist to ref 1.37e-06, exit 1; fires
+PASS E1_mut_eqrow: converged False, dist to ref none, exit 124; fires
+FAIL P1_3a_L70: equil converged False (30 its, last step 5.4e-08), s = -8.412844218e-05 +1.321748613e-01i, offset from #6 1.05e-03 (bar 1e-6)
+PASS P2_3a_L70: raw converged False (30 its, last step 4.5e-07), offset from #6 1.05e-03
+FAIL P1_3a_L80: equil converged False (30 its, last step 1.6e-06), s = 3.987382926e-04 +1.331651487e-01i, offset from #6 4.02e-04 (bar 1e-6)
+PASS P2_3a_L80: raw converged False (30 its, last step 2.5e-06), offset from #6 4.02e-04
+FAIL P1_3a_L90: equil converged False (30 its, last step 2.4e-06), s = 1.246283544e-05 +1.331816964e-01i, offset from #6 3.78e-05 (bar 1e-6)
+PASS P2_3a_L90: raw converged False (30 its, last step 4.0e-06), offset from #6 3.97e-05
+PASS P1_3a_shrink: offsets at L = 70, 80, 90: 1.05e-03, 4.02e-04, 3.78e-05 (must fall strictly)
+FAIL P1_3b_L70: equil converged False (30 its, last step 2.5e-06), s = 4.624515945e-03 +1.385372942e-01i, offset from #6 4.64e-03 (bar 1e-6)
+PASS P2_3b_L70: raw converged False (30 its, last step 2.6e-07), offset from #6 4.64e-03
+FAIL P1_3b_L80: equil converged False (30 its, last step 7.5e-06), s = -2.711290432e-03 +1.382872255e-01i, offset from #6 2.71e-03 (bar 1e-6)
+PASS P2_3b_L80: raw converged False (30 its, last step 1.1e-05), offset from #6 2.71e-03
+FAIL P1_3b_L90: equil converged False (30 its, last step 1.7e-05), s = 1.093056533e-04 +1.391533719e-01i, offset from #6 1.01e-03 (bar 1e-6)
+PASS P2_3b_L90: raw converged False (30 its, last step 2.5e-05), offset from #6 1.03e-03
+PASS P1_3b_shrink: offsets at L = 70, 80, 90: 4.64e-03, 2.71e-03, 1.01e-03 (must fall strictly)
+GATE for part 3 (P1 passes for both zeros at all three L): NOT MET
+FAIL: P1_3a_L70, P1_3a_L80, P1_3a_L90, P1_3b_L70, P1_3b_L80, P1_3b_L90, gate
