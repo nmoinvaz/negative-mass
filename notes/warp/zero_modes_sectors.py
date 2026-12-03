@@ -416,7 +416,10 @@ def cmd_report536(o):
     import glob
     root = o["raw"]
     pts = {}
-    for f in sorted(glob.glob(os.path.join(root, "I536-win", "points", "p_*.json"))):
+    folders = ["I536-win"] + [x for x in str(o.get("also", "")).split(",") if x]      # --also=I537-win: more rungs (#537)
+    for f in sorted(glob.glob(os.path.join(root, "*", "points", "p_*.json"))):
+        if f.split(os.sep)[-3] not in folders:
+            continue
         r = json.load(open(f))
         pts[(r["sigma"], r["m"], r["sign"], r["nth"], r.get("mutation"))] = {round(t, 9): (s_, d) for t, s_, d in r["rows"]}
     ok = True
@@ -425,6 +428,7 @@ def cmd_report536(o):
         nonlocal ok
         ok &= bool(cond)
         print(f"{cid} {'PASS' if cond else 'FAIL'}: {text}: {detail}")
+    print(f"folders: {', '.join(folders)}")
     print("sigma  m    sign  nth  " + "  ".join(f"{t:>10g}" for t in (20, 40, 70, 100)))
     for k in sorted(k for k in pts if k[4] is None):
         print(f"{k[0]:<6g} {k[1]:<4g} {k[2]:+d}    {k[3]:<4d} " + "  ".join(f"{pts[k][t][0]:10.6f}" if t in pts[k] else " " * 10 for t in (20.0, 40.0, 70.0, 100.0)))
