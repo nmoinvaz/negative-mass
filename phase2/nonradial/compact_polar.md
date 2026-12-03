@@ -349,3 +349,9 @@ u = −k − 1/r, whose variants move s by 1.4×10⁻⁷; the true tail is #535.
 solution at solve_bvp tolerance 10⁻⁸, 10⁻⁹, 10⁻¹⁰, 10⁻¹¹ brings M to #529's independent value: gaps −2.4×10⁻⁸, −1.5×10⁻⁹, −1.1×10⁻¹⁰,
 +4×10⁻¹¹ (α₀ = 1.10) and −3.8×10⁻⁸, −3.0×10⁻⁹, −2.4×10⁻¹⁰, −3×10⁻¹¹ (1.30), with ω within 1.5×10⁻¹¹. So #529's M gap is the snapshots'
 tolerance (the prediction declared in the script was met), and the polar runs, which re-solve at 10⁻¹⁰, see backgrounds within 2.4×10⁻¹⁰.
+
+*Update from #527 (numerical evidence, #520's code; `compact_polar_cross527.md`):* at α₀ = 1.01265 s₁ is still growing,
+s = +1.356896×10⁻⁴ + 0.32108883 i (11 variants to 1.1×10⁻¹⁰; the θ = 0 determinant vanishes there to 5×10⁻¹⁰), so the crossing of the cut lies
+in (1.0125, 1.01265). The strip 10⁻⁶ ≤ Re s ≤ 10⁻⁴ counts 0 at 1.0125, 1.0122 and 1.0119 (planted control first), closing #520's limit 2
+down to |Re s| < 10⁻⁶. The coordinator's Mac reproduces the root to 1×10⁻¹⁵ (`negative-mass-raw/I527-mac-review`). The moment estimate
+of a count-1 box was biased by about 10⁻⁴ (cause open); an early non-monotone reading of Re s that came from it is retracted in #527's README.
