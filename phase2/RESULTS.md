@@ -124,6 +124,7 @@ by an independent FD pencil including complex eigenvalues.
   (α₀ = 1.0096), consistent with #5's count of 0 there. So the compact stars with α₀ ≥ 1.0128 are not shown stable. All of it
   rests on one determinant, except that an independently written solver (#501, `nonradial/indep_polar501.md`) finds the l = 2
   zero at α₀ = 1.30 (within 3×10⁻⁸ of #366's) and at 1.10, Re s > 0 at every grid; it shares the model, backgrounds, gauge and
-  outgoing-condition form, and finds one zero each without counting. *Numerical evidence.*
+  outgoing-condition form; it counts exactly one zero in a small box around each (#528, argument principle and a trace
+  integral). Its planted l = 3 check fails (#528), so the l = 3 zeros rest on #6's solver alone. *Numerical evidence.*
 - Open: l ≥ 4, slow modes Re s < 0.1, |Im s| > 2.5, compact stars beyond |2m/r| = 0.38 and complex s there, closely
   spaced real-root pairs.

@@ -321,3 +321,9 @@ bordered Newton) finds the ℓ = 2 zero at α₀ = 1.30, s = 9.926839×10⁻⁵ 
 s = 1.441502×10⁻⁴ + 0.05283095 i, with Re s > 0 at six grids each. It shares the model, the snapshots, the gauge and the Moncrief
 form of the outgoing condition, and makes no winding count. The coordinator's Mac reproduces both roots to 10⁻¹⁵ and a finer grid
 to 5×10⁻¹¹ (`negative-mass-raw/I501-mac-review`).
+
+*Update from #528 (numerical evidence; `indep_polar501_count.md`):* the argument principle of #501's determinant counts +1 in
+Re s ∈ [5×10⁻⁵, 1.5×10⁻⁴], Im s ∈ [0.018, 0.020] at α₀ = 1.30 and in the box of the same shape around s₁ at 1.10, at two resolutions each,
+and a trace integral agrees; the coordinator's Mac reproduces both and counts +1 in a box 20 times taller reaching Re s = 10⁻⁵
+(`negative-mass-raw/I528-mac-review`). The planted ℓ = 3 check of #501's solver fails (5.9×10⁻⁶ and 5.0×10⁻⁴ from #6's mini-star zeros
+at L = 60, falling with L; Newton stalls at L ≥ 70 on conditioning), so #512's ℓ = 3 zeros are not yet checked independently (#531).
