@@ -361,3 +361,8 @@ equation's expansion to 4.8×10⁻¹⁶, moves the independent solver's real zer
 radius) and brings the planted mini-star zero to 5×10⁻⁹ of #6's. The coordinator's Mac reproduces the α₀ = 1.30 true-tail zero to
 5×10⁻¹⁶ (`negative-mass-raw/I535-mac-review`). The scalar outer condition the codes shared does not affect the zeros; the declared A5
 (the wrong sign of M moves the zero further than the true tail) failed at 3 of 4 settings because both shifts sit at rounding level there.
+
+*Update from #538 (numerical evidence, #520's code; `compact_polar_cross538.md`):* at α₀ = 1.012575 s₁ is still growing,
+s = +5.470688×10⁻⁵ + 0.32193081 i (11 variants to 1.4×10⁻¹⁰), so the crossing of the cut lies in (1.0125, 1.012575). A box straddling the
+cut, Re s ∈ [−2×10⁻⁶, 2.6×10⁻⁶], counts 0 there and a wider one counts 1, each with its planted control, as the root says. The coordinator's
+Mac reproduces the root to 8×10⁻¹⁶ (`negative-mass-raw/I538-mac-review`).

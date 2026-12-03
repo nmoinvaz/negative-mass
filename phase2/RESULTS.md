@@ -118,10 +118,10 @@ by an independent FD pencil including complex eigenvalues.
   [10⁻³, 300] (29 to 975 times the point-mass rate); κ_eff − κ_ext > 0 at all 31 γ. κ_eff − κ_c is negative at small γ
   for α₀ = 1.30, l = 2 (through a pole of q_int), so "κ_eff > κ_c" is a weak-field statement. *Numerical evidence.*
   These scans are on real γ only. Counting zeros of the polar determinant in the complex plane finds a slowly growing oscillatory
-  l = 2 mode s₁ at every star from α₀ = 1.01265 to 1.51 (Re s = 5.4×10⁻⁵ to 2.4×10⁻⁴, Im s = 0.0098 to 0.319), and two growing
-  l = 3 zeros at α₀ = 1.30 (#366, #505, #512, #517, #520; `nonradial/compact_polar_branch520.md`). Between α₀ = 1.01265 and 1.0125 s₁ crosses
+  l = 2 mode s₁ at every star from α₀ = 1.012575 to 1.51 (Re s = 5.4×10⁻⁵ to 2.4×10⁻⁴, Im s = 0.0098 to 0.319), and two growing
+  l = 3 zeros at α₀ = 1.30 (#366, #505, #512, #517, #520; `nonradial/compact_polar_branch520.md`). Between α₀ = 1.012575 and 1.0125 s₁ crosses
   the continuum's cut Re s = 0 above the branch point s = i(1 − ω) onto the other sheet and decays, so it does not reach the dilute star
-  (α₀ = 1.0096), consistent with #5's count of 0 there. So the compact stars with α₀ ≥ 1.01265 are not shown stable (#527: s₁ = +1.357×10⁻⁴ + 0.32109 i there; the strip 10⁻⁶ ≤ Re s ≤ 10⁻⁴ counts 0 at 1.0125 to 1.0119). All of it
+  (α₀ = 1.0096), consistent with #5's count of 0 there. So the compact stars with α₀ ≥ 1.012575 are not shown stable (#538: s₁ = +5.47×10⁻⁵ + 0.32193 i there; the strip 10⁻⁶ ≤ Re s ≤ 10⁻⁴ counts 0 at 1.0125 to 1.0119). All of it
   rests on one determinant, except that an independently written solver (#501, `nonradial/indep_polar501.md`) finds the l = 2
   zero at α₀ = 1.30 (within 3×10⁻⁸ of #366's) and at 1.10, Re s > 0 at every grid; it shares the model, backgrounds, gauge and
   outgoing-condition form (an independent star solver, #529, reproduces the two backgrounds' ω to 4×10⁻¹⁰ and M to
