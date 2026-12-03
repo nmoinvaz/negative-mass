@@ -20,6 +20,7 @@ import fcntl
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import time
@@ -50,6 +51,7 @@ STRIP_ALPHAS = (1.0125, 1.0122, 1.0119)
 STRIP_Y = {1.0125: (0.312448, 0.329616), 1.0122: (0.316572, 0.332014), 1.0119: (0.320059, 0.334505)}
 STRIP_X0, STRIP_X1, STRIP_PX = 1e-6, 1e-4, 5e-6
 PLANT_RE, PLANT_DIM, PLANT_MISS = 3e-5, 0.006, complex(-2.1e-4, 5e-5)
+W_BAR = 1e-8                                         # the winding run re-solves the snapshot at BVP tolerance 1e-10 (dev box: 9.4e-11); the next star below differs by 6.4e-3
 S0_BAR = 1e-6                                        # w at 1.01265 against the cubic through the four stars below it; a label off by 5e-5 moves w by 1e-3
 MUTATE = None
 
@@ -245,6 +247,7 @@ def cmd_plant(a):
 # strips
 # ---------------------------------------------------------------------------------------------------------------
 WIN = "timeout 14400 $PY -u $NR/compact_polar_branch520_winding_proj.py"
+WIN5 = "timeout 14400 $PY -u $NR/compact_polar_cross527_winding.py"          # five-decimal star labels: needed for a1.01265
 
 
 def strip_jobs():
@@ -268,6 +271,57 @@ def dev_job():
     return (f"devbox_a{tag(b['alpha'])}", cmd, 0)
 
 
+# the boxes that localize the zero at 1.01265, one on each side of the cut Re s = 0 (the winding integrand's trivial phase factor is not analytic across it)
+LOC_Y = (0.3185, 0.3235)
+LOC_BOXES = {"locR": (1e-6, 2e-3), "locL": (-2e-3, -1e-6)}
+
+
+def loc_jobs():
+    jobs = []
+    for nm, (x0, x1) in LOC_BOXES.items():
+        y0, y1 = LOC_Y
+        cmd = (f"{WIN5} 2 {x0:.6e} {x1:.6e} {y1:.6f} --y0={y0:.6f} --star=a{tag(A0)} --plant={x0 + 0.25 * (x1 - x0):.6e},{y1 - 0.25 * (y1 - y0):.6f} "
+               f"--cachedir=$R527/cache_loc")
+        jobs.append((f"{nm}_a{tag(A0)}", cmd))
+    return jobs
+
+
+def cmd_loc(a):
+    txt = "".join(f"{n}|{c}\n{n}_m_misplant|{c} --mutate=misplant\n{n}_m_reverse|{c} --mutate=reverse\n" for n, c in loc_jobs())
+    if a.out:
+        open(a.out, "w").write(txt)
+    print(txt, end="")
+    return 0
+
+
+def log_w(name):
+    """w the winding run printed in its tag"""
+    path = os.path.join(R527, "logs", name + ".log")
+    m = re.search(r"_w([0-9.]+)_l2_", open(path).read()) if os.path.exists(path) else None
+    return float(m.group(1)) if m else None
+
+
+def cmd_loccheck(a):
+    """L0: the star of the box is the one labeled (w in the log's tag within W_BAR of w of the snapshot).  L1: each box passes check3 (plain rc 0, integer count, planted difference 1;
+    misplant rc 1, difference 0; reverse rc 1, difference -1).  A count is quoted only if both pass.  --dev reads the development box (star 1.0119).
+    Mutations: wrong_w compares with the snapshot of the next star below, need2 expects planted difference 2"""
+    al = DEV_BOX["alpha"] if a.dev else A0
+    names = [dev_job()[0]] if a.dev else [n for n, _ in loc_jobs()]
+    w_exp = w_of(CP.SNAP, 1.0122 if a.mutate == "wrong_w" else al)[0]
+    out, cnt = [], {}
+    for name in names:
+        w = log_w(name)
+        out.append((f"L0 {name}", w is not None and abs(w - w_exp) <= W_BAR, f"|w in the log - w of the snapshot| {abs(w - w_exp) if w is not None else float('nan'):.2e} (bar {W_BAR:g})"))
+        ok, msg, n = R.check3(name, 2 if a.mutate == "need2" else 1)
+        cnt[name] = n
+        out.append((f"L1 {name}", ok, msg))
+    for name, ok, msg in out:
+        say(f"{'PASS' if ok else 'FAIL'}  {name}: {msg}")
+    bad = sum(not ok for _, ok, _ in out)
+    say(f"{len(out) - bad} of {len(out)} localization checks pass; counts {cnt}" + (f" (mutation {a.mutate})" if a.mutate else ""))
+    return 1 if bad else 0
+
+
 def cmd_pc(a):
     """the positive control of the strip at the star 1.01265, by rule: if Re s of the root is in (2e-6, 9.5e-5) the box Re in [1e-6, 1e-4], Im in [Im s - 0.008, Im s + 0.008],
     plant at Re 5e-6 and Im y1 - 0.25 (y1 - y0), counts 1 (the root); otherwise there is none"""
@@ -282,7 +336,7 @@ def cmd_pc(a):
         return 0
     y0, y1 = z.imag - 0.008, z.imag + 0.008
     name = f"strip_PC_a{tag(A0)}"
-    cmd = (f"{WIN} 2 {STRIP_X0:.6e} {STRIP_X1:.6e} {y1:.6f} --y0={y0:.6f} --star=a{tag(A0)} --plant={STRIP_PX:.6e},{y1 - 0.25 * (y1 - y0):.6f} --cachedir=$R527/cache_strip")
+    cmd = (f"{WIN5} 2 {STRIP_X0:.6e} {STRIP_X1:.6e} {y1:.6f} --y0={y0:.6f} --star=a{tag(A0)} --plant={STRIP_PX:.6e},{y1 - 0.25 * (y1 - y0):.6f} --cachedir=$R527/cache_strip")
     txt = f"{name}|{cmd}\n{name}_m_misplant|{cmd} --mutate=misplant\n{name}_m_reverse|{cmd} --mutate=reverse\n"
     if a.out:
         open(a.out, "w").write(txt)
@@ -363,12 +417,12 @@ def cmd_bracket(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for nm, fn in (("merge", cmd_merge), ("star", cmd_star), ("plant", cmd_plant), ("strips", cmd_strips), ("stripcheck", cmd_stripcheck), ("pc", cmd_pc), ("edge", cmd_edge), ("bracket", cmd_bracket)):
+    for nm, fn in (("merge", cmd_merge), ("star", cmd_star), ("plant", cmd_plant), ("strips", cmd_strips), ("stripcheck", cmd_stripcheck), ("pc", cmd_pc), ("loc", cmd_loc), ("loccheck", cmd_loccheck), ("edge", cmd_edge), ("bracket", cmd_bracket)):
         p = sub.add_parser(nm)
         p.set_defaults(fn=fn)
-        if nm in ("star", "plant", "stripcheck"):
+        if nm in ("star", "plant", "stripcheck", "loccheck"):
             p.add_argument("--mutate", default=None)
-        if nm == "stripcheck":
+        if nm in ("stripcheck", "loccheck"):
             p.add_argument("--dev", action="store_true")
         if nm == "pc":
             p.add_argument("--track", required=True)
@@ -377,7 +431,7 @@ def main():
             p.add_argument("--case", required=True, choices=["pos", "neg"])
             p.add_argument("--limit", type=float, default=7200.0)
             p.add_argument("--out", default=None)
-        if nm == "strips":
+        if nm in ("strips", "loc"):
             p.add_argument("--out", default=None)
         if nm == "edge":
             p.add_argument("--alpha", type=float, default=1.0125)
