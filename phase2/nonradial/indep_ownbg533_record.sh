@@ -35,8 +35,10 @@ show "stage 2: D and T1 (diagnostics, no bar)" "logs/stage2/[DT]*.log" '^DIAG'
 show "stage 3: counts (A3) and controls" "logs/stage3/[KTE]*.log" \
   '^COUNT|^LUCHECK|^TRACE|^CHECK|^SUMMARY|^MUTATION|^FAILED|^ok'
 show "stage 3: C3 (each zero lies in its box)" "logs/stage3/C3_*.log" '^CHECK|^SUMMARY'
+show "stage 4 (post hoc, not registered): profile distance of the raw 16000-cell star from the extrapolated one" \
+  "logs/stage4/*.log" '^DIFF'
 echo; echo "== shifts table and graph (indep_ownbg533_graph.py)"
 mkdir -p graph
 $PY "$HERE/indep_ownbg533_graph.py" --raw="$RAW" --svg="$RAW/graph/indep_ownbg533_shift.svg" \
-  --commit="$(tail -n 1 logs/code_commit.txt | awk '{print $3}')"
+  --commit="$(grep stage2_real logs/code_commit.txt | tail -n 1 | awk '{print $3}')"
 echo "exit $?"
