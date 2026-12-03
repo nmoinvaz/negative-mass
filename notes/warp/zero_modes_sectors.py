@@ -385,6 +385,87 @@ def cmd_report(o):
     return 0 if ok else 1
 
 
+def cmd_points(o):
+    """s_min at fixed speeds (no certificate) for one discretization: #536's θ ladder. --at=v/vc list; --nth, --h as disc()."""
+    sR, m, sgn = float(o["sigma"]), float(o["m"]), int(o["sign"])
+    fp, vc = profile(sR)
+    br, nth = disc(o, sR)
+    t0 = time.time()
+    C, Gt = assemble(lambda R, c: -fp(R) * c, m, br, nth)
+    A, n = C + C.T, C.shape[0]
+    rng = np.random.default_rng(536)
+    rows = []
+    for t in [float(x) for x in str(o["at"]).split(",")]:
+        v = sgn * t * vc
+        Q = np.eye(n) - v * A + v * v * Gt
+        s = smin_lanczos(Q, rng)
+        if MUT == "offset":
+            s += 1e-8
+        d = float(np.sqrt(max(sla.eigvalsh(Q, subset_by_index=[0, 0])[0], 0.0))) if n <= 7000 else None
+        rows.append([t, s, d])
+        print(f"  v/vc {t:g}  s {s:.12f}" + (f"  dense {d:.12f}" if d is not None else "") + f"  ({time.time() - t0:.0f} s)", flush=True)
+    rec = dict(sigma=sR, m=m, sign=sgn, vc=vc, n=n, nth=nth, h=float(br[1] - br[0]), rout=float(br[-1]), rows=rows, mutation=MUT,
+               secs=time.time() - t0)
+    json.dump(rec, open(o["out"], "w"))
+    print(f"points sigma {sR:g} m {m:g} sign {sgn:+d} nth {nth} h {rec['h']:g}: n {n}, {len(rows)} speeds; {rec['secs']:.0f} s", flush=True)
+    return 0
+
+
+def cmd_report536(o):
+    """#536's checks (declared in I536-win/README.md) over RAW/I536-win/points/*.json, with RAW/I526-win for the cross-checks."""
+    import glob
+    root = o["raw"]
+    pts = {}
+    for f in sorted(glob.glob(os.path.join(root, "I536-win", "points", "p_*.json"))):
+        r = json.load(open(f))
+        pts[(r["sigma"], r["m"], r["sign"], r["nth"], r.get("mutation"))] = {round(t, 9): (s_, d) for t, s_, d in r["rows"]}
+    ok = True
+
+    def check(cid, text, cond, detail):
+        nonlocal ok
+        ok &= bool(cond)
+        print(f"{cid} {'PASS' if cond else 'FAIL'}: {text}: {detail}")
+    print("sigma  m    sign  nth  " + "  ".join(f"{t:>10g}" for t in (20, 40, 70, 100)))
+    for k in sorted(k for k in pts if k[4] is None):
+        print(f"{k[0]:<6g} {k[1]:<4g} {k[2]:+d}    {k[3]:<4d} " + "  ".join(f"{pts[k][t][0]:10.6f}" if t in pts[k] else " " * 10 for t in (20.0, 40.0, 70.0, 100.0)))
+    diffs = [abs(s_ - d) for k, p in pts.items() if k[4] is None for s_, d in p.values() if d is not None]
+    check("LZ", "Lanczos equals the dense solver within 1e-9 where both ran", diffs and max(diffs) <= 1e-9,
+          f"{len(diffs)} points, max diff {max(diffs) if diffs else float('nan'):.1e}")
+
+    def scan526(sub, sR):
+        r = json.load(open(os.path.join(root, "I526-win", sub, f"scan_s{sR:g}_m0.5_e-1.json")))
+        return {round(t, 9): s_ for t, s_, _ in r["rows"]}
+    bad, n = [], 0
+    for (sR, nth, sub) in ((2.0, 24, "runs100"), (2.0, 32, "res_nth"), (4.0, 24, "runs100")):
+        ref, p = scan526(sub, sR), pts.get((sR, 0.5, -1, nth, None), {})
+        for t in (40.0, 70.0, 100.0):
+            n += 1
+            if t not in p or abs(p[t][0] - ref[t]) > 1e-9:
+                bad.append(f"sigma {sR:g} nth {nth} at {t:g}: {p[t][0] if t in p else float('nan'):.12f} vs {ref[t]:.12f}")
+    check("X", "the nth 24 and 32 points equal #526's scan samples within 1e-9 at 40, 70, 100 v_c", not bad and n == 9, "; ".join(bad) or f"{n} points")
+    mut = pts.get((2.0, 0.5, -1, 24, "offset"), {})
+    ref = scan526("runs100", 2.0)
+    check("XMUT", "the offset point (mutation) differs from #526 by more than 1e-9, as it must", 40.0 in mut and abs(mut[40.0][0] - ref[40.0]) > 1e-9,
+          f"{abs(mut[40.0][0] - ref[40.0]) if 40.0 in mut else float('nan'):.1e}")
+    print("CONV (declared reading): finest value, last step, previous step; converged = last step <= 1 % of s and smaller than the previous")
+    for sR in (2.0, 4.0):
+        ladder = sorted(k[3] for k in pts if k[:3] == (sR, 0.5, -1) and k[4] is None)
+        for t in (20.0, 40.0, 70.0, 100.0):
+            vals = [pts[(sR, 0.5, -1, nt, None)][t][0] for nt in ladder if t in pts[(sR, 0.5, -1, nt, None)]]
+            if len(vals) < 3:
+                print(f"  sigma {sR:g} v/vc {t:g}: fewer than 3 rungs")
+                continue
+            last, prev = abs(vals[-1] - vals[-2]), abs(vals[-2] - vals[-3])
+            conv = last <= 0.01 * vals[-1] and last < prev
+            print(f"  sigma {sR:g} v/vc {t:g}: nth {ladder[-1]} s {vals[-1]:.6f}, last step {last:.2e}, previous {prev:.2e}: {'converged' if conv else 'NOT converged'}")
+    a, b = pts.get((2.0, 0.5, -1, 48, None), {}), pts.get((2.0, 1.5, -1, 48, None), {})
+    marg = [b[t][0] - a[t][0] for t in (40.0, 100.0) if t in a and t in b]
+    check("ORD48", "at nth 48, sigma R 2, -v: m = 3/2 exceeds m = 1/2 by 0.05 at 40 and 100 v_c", len(marg) == 2 and min(marg) >= 0.05,
+          ", ".join(f"{x:.4f}" for x in marg))
+    print(f"report536: {'PASS' if ok else 'FAIL'}")
+    return 0 if ok else 1
+
+
 RES_TOL = 0.01                                             # #526's declared relative bar between discretizations
 RES_AT = (10.0, 40.0, 70.0, 100.0)
 
@@ -503,7 +584,7 @@ def main():
     global MUT
     o = dict(a.lstrip("-").split("=", 1) if "=" in a else (a.lstrip("-"), True) for a in sys.argv[2:])
     MUT = o.get("mutate")
-    return {"planted": cmd_planted, "samples": cmd_samples, "qep": cmd_qep, "scan": cmd_scan, "report": cmd_report, "report526": cmd_report526}[sys.argv[1]](o)
+    return {"planted": cmd_planted, "samples": cmd_samples, "qep": cmd_qep, "scan": cmd_scan, "report": cmd_report, "report526": cmd_report526, "points": cmd_points, "report536": cmd_report536}[sys.argv[1]](o)
 
 
 if __name__ == "__main__":

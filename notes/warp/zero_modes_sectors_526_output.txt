@@ -1,0 +1,33 @@
+set       sigma  m    sign  n      L       samples  reached  to     least s    at v/vc
+runs7     2      3.5  -1    4600   0.0584  16       True     40     0.515670   40.000
+runs7     2      3.5  +1    4600   0.0584  15       True     40     0.596715   40.000
+runs7     2      4.5  -1    4600   0.0478  13       True     40     0.597753   40.000
+runs7     2      4.5  +1    4600   0.0478  13       True     40     0.661635   40.000
+runs7     4      3.5  -1    6850   0.0944  17       True     40     0.527338   40.000
+runs7     4      3.5  +1    6850   0.0944  16       True     40     0.600020   40.000
+runs7     4      4.5  -1    6850   0.0787  14       True     40     0.602865   40.000
+runs7     4      4.5  +1    6850   0.0787  13       True     40     0.660874   40.000
+runs100   2      0.5  -1    4784   0.2403  733      True     100    0.095891   76.475
+runs100   4      0.5  -1    7124   0.3425  533      True     100    0.124764   65.076
+res_rout  2      0.5  -1    5044   0.2404  733      True     100    0.095860   76.470
+res_nth   2      0.5  -1    6256   0.2403  787      True     100    0.087381   100.000
+CERT FAIL: each of the 12 scans reaches its end and every step lies inside its certified cone (s_min > 0.001): 12 scans
+LIP PASS: no measured slope between samples exceeds the claimed L: all
+LZ PASS: Lanczos equals the dense solver within 1e-9 where both ran: 161 samples, max diff 2.3e-11
+ORDER PASS: s_min rises strictly with m = 1/2, 3/2, 5/2, 7/2, 9/2 at every sampled v in [v_c, 40 v_c], each sigma R and sign: all four (sigma R, sign)
+MARG PASS: m = 7/2 and 9/2 exceed m = 1/2 of the same sign by 0.05 at every sampled v in [v_c, 40 v_c]: sigma 2 -1: 0.2987, sigma 2 +1: 0.1863, sigma 4 -1: 0.2693, sigma 4 +1: 0.2004
+X40 PASS: each 100 v_c scan's sample at 40 v_c equals #97's within 1e-9: 2 scans
+RES FAIL: the rout 1600 and nth 32 scans equal the default within 1% at v/vc = 10, 40, 70, 100: nth 32 at 40: -6.41e-02; nth 32 at 70: -2.33e-02; nth 32 at 100: -2.96e-01
+  rout 1600 sigma 2 at 10: 0.221630 vs 0.221724 (-4.26e-04)
+  rout 1600 sigma 2 at 40: 0.120064 vs 0.120113 (-4.01e-04)
+  rout 1600 sigma 2 at 70: 0.097627 vs 0.097660 (-3.47e-04)
+  rout 1600 sigma 2 at 100: 0.124126 vs 0.124143 (-1.40e-04)
+  nth 32 sigma 2 at 10: 0.221705 vs 0.221724 (-8.80e-05)
+  nth 32 sigma 2 at 40: 0.112414 vs 0.120113 (-6.41e-02)
+  nth 32 sigma 2 at 70: 0.095382 vs 0.097660 (-2.33e-02)
+  nth 32 sigma 2 at 100: 0.087381 vs 0.124143 (-2.96e-01)
+s_min at v/vc = 40, 70, 100 (runs100):
+  sigma 2 m 0.5 -1: 40: 0.120113  70: 0.097660  100: 0.124143
+  sigma 4 m 0.5 -1: 40: 0.145838  70: 0.126346  100: 0.200136
+MIN (reported): least s_min 0.087381 at sigma R 2, m 0.5, sign -1, v/vc 100.000
+report526: FAIL
