@@ -191,70 +191,149 @@ class QuadProblem:
                 M[d * nh, comp * nh] = val
         return M
 
-    # ---- mixed-precision bordered Newton
-    def to_q(self, v):
-        return v.astype(CLD)
+    # ---- interface used by mixed_newton
+    @property
+    def n(self):
+        return 7 * self.nh
 
-    def newton(self, s0, z0=None, cseed=1, maxit=60, tol_s=1e-30, h=1e-12, refac=1, verbose=True, equil=True, recenter=True):
-        nh = self.nh; n = 7 * nh
-        rng = np.random.default_rng(cseed)
-        cvec = rng.normal(size=n) + 1j * rng.normal(size=n)
-        cq = cvec.astype(CLD)
-        sd = complex(s0)
-        s = CLD(sd.real + 1j * sd.imag)
-        if recenter:
+    def apply_flat(self, s, zq):
+        Z = zq.reshape(7, self.nh).T.copy()
+        return self.apply(s, Z).T.reshape(-1)
+
+    def recenter(self, sd, tol=1e-9):
+        # the Riccati value is a double; it is re-expanded about the iterate until the iterate is within tol of the
+        # expansion point, after which R(s) is a fixed linear model and the zero of the model is what Newton converges to
+        if abs(sd - self.sc) > tol:
             self.set_R_center(sd)
-        if z0 is None:
-            Md = self.dense_d(s)
-            rs, cs = ip.equilibration(Md)
-            _, sv, Vh = sla.svd((rs[:, None] * Md) * cs[None, :])
-            z = cs * Vh[-1].conj()
-        else:
-            z = z0
-        z = z / (cvec.conj() @ z)
-        zq = self.to_q(z)
-        hist, lu = [], None
-        prev = None
-        for it in range(maxit):
-            Z = zq.reshape(7, nh).T.copy()
-            FM = self.apply(s, Z).T.reshape(n)
-            Fc = cq.conj() @ zq - 1
-            fn = max(float(np.max(np.abs(FM))), float(abs(Fc)))
-            hq = LD(h)
-            col = ((self.apply(s + hq, Z) - self.apply(s - hq, Z)) / (2 * hq)).T.reshape(n)
-            if lu is None or it % refac == 0:
-                Md = self.dense_d(s)
-                B = np.zeros((n + 1, n + 1), dtype=complex)
-                B[:n, :n] = Md; B[:n, n] = col.astype(complex); B[n, :n] = cvec.conj()
-                if equil:
-                    rs, cs = ip.equilibration(B)
-                    lu = sla.lu_factor((rs[:, None] * B) * cs[None, :])
-                else:
-                    rs = cs = np.ones(n + 1); lu = sla.lu_factor(B)
-            f = fn if fn > 0 else 1.0
-            rhs = np.concatenate([FM, [Fc]])
-            rhs_d = (-(rhs / LD(f))).astype(complex)
-            dz = cs * sla.lu_solve(lu, rs * rhs_d)
-            dzq = dz.astype(CLD) * LD(f)
-            zq = zq + dzq[:n]; s = s + dzq[n]
-            ds = abs(dzq[n])
-            hist.append((it, s, float(fn), float(ds)))
-            if verbose:
-                print(f"  it {it}: s = {float(s.real):.18e} {float(s.imag):+.18e}i |F| = {fn:.2e} |ds| = {float(ds):.2e}", flush=True)
-            if float(ds) < tol_s or fn < 1e-34:
-                break
-        self.z = zq
-        return s, zq, hist
 
     def residual(self, s, zq):
-        nh = self.nh
-        Z = zq.reshape(7, nh).T.copy()
-        FM = self.apply(s, Z)
-        return float(np.max(np.abs(FM))) / float(np.max(np.abs(zq)))
+        return float(np.max(np.abs(self.apply_flat(s, zq)))) / float(np.max(np.abs(zq)))
+
+
+class SynthQ:
+    """M(s) = A - s I in binary128 with A = W X diag(lam) X^-1 W^H, X = I + a N (N the upper shift), W unitary: a planted
+    zero lam[0] whose eigenvalue condition number is about a^(n-1) (right vector W e_1, left vector W X^-H e_1)."""
+
+    def __init__(self, n, a, lam):
+        N = np.diag(np.ones(n - 1, dtype=LD), 1)
+        X = np.eye(n, dtype=LD) + LD(a) * N
+        Xi, P = np.eye(n, dtype=LD), np.eye(n, dtype=LD)
+        for _ in range(n):
+            P = -LD(a) * (N @ P)
+            Xi = Xi + P
+        # a random unitary W (double QR, polished to binary128 by Newton-Schulz) hides the structure that entrywise
+        # rounding of X diag(lam) X^-1 would otherwise preserve exactly
+        rng = np.random.default_rng(7)
+        W = np.linalg.qr(rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n)))[0].astype(CLD)
+        for _ in range(4):
+            W = W @ (1.5 * np.eye(n, dtype=LD) - 0.5 * (W.conj().T @ W))
+        self.unitarity = float(np.max(np.abs(W.conj().T @ W - np.eye(n, dtype=LD))))
+        self.A = (W @ ((X * np.array(lam, dtype=CLD)[None, :]) @ Xi) @ W.conj().T).astype(CLD)
+        self.n = n
+        self.lam = [complex(v) for v in lam]
+
+    def apply_flat(self, s, zq):
+        return self.A @ zq - s * zq
+
+    def dense_d(self, s):
+        return (self.A - s * np.eye(self.n, dtype=LD)).astype(complex)
+
+    def recenter(self, sd, tol=1e-9):
+        pass
+
+
+class DoubleView:
+    """The same problem evaluated in double: mixed_newton on this is a plain double-precision bordered Newton."""
+
+    def __init__(self, prob):
+        self.prob, self.n = prob, prob.n
+
+    def apply_flat(self, s, zq):
+        return (self.prob.dense_d(s) @ zq.astype(complex)).astype(CLD)
+
+    def dense_d(self, s):
+        return self.prob.dense_d(s)
+
+    def recenter(self, sd, tol=1e-9):
+        self.prob.recenter(sd, tol)
+
+
+def mixed_newton(prob, s0, cseed=1, maxit=60, h=1e-12, equil=True, mutate=None, verbose=True, tol_s=1e-18, refac=1):
+    """Bordered Newton on F(s, z) = (M(s) z, c^H z - 1): residual and the column M'(s) z in binary128, the bordered
+    Jacobian factored in double (from the double rounding of M(s)), the step scaled by the residual size before it is
+    rounded to double.  mutate='dres' rounds s and z to double after every step (the double floor)."""
+    n = prob.n
+    rng = np.random.default_rng(cseed)
+    cvec = rng.normal(size=n) + 1j * rng.normal(size=n)
+    cq = cvec.astype(CLD)
+    sd = complex(s0)
+    s = CLD(sd.real + 1j * sd.imag)
+    prob.recenter(sd)
+    Md = prob.dense_d(s)
+    rs, cs = ip.equilibration(Md) if equil else (np.ones(n), np.ones(n))
+    _, sv, Vh = sla.svd((rs[:, None] * Md) * cs[None, :])
+    z = cs * Vh[-1].conj()
+    z = z / (cvec.conj() @ z)
+    zq = z.astype(CLD)
+    hist, lu, flat = [], None, 0
+    for it in range(maxit):
+        prob.recenter(complex(s))
+        FM = prob.apply_flat(s, zq)
+        Fc = cq.conj() @ zq - 1
+        fn = max(float(np.max(np.abs(FM))), float(abs(Fc)))
+        hq = LD(h)
+        col = (prob.apply_flat(s + hq, zq) - prob.apply_flat(s - hq, zq)) / (2 * hq)
+        if not np.isfinite(fn):
+            break
+        if lu is None or it % refac == 0:
+            Md = prob.dense_d(s)
+            B = np.zeros((n + 1, n + 1), dtype=complex)
+            B[:n, :n] = Md
+            B[:n, n] = col.astype(complex)
+            B[n, :n] = cvec.conj()
+            if equil:
+                rs, cs = ip.equilibration(B)
+            else:
+                rs = cs = np.ones(n + 1)
+            lu = sla.lu_factor((rs[:, None] * B) * cs[None, :])
+        f = fn if fn > 0 else 1.0
+        rhs = np.concatenate([FM, [Fc]])
+        dz = cs * sla.lu_solve(lu, rs * (-(rhs / LD(f))).astype(complex))
+        dzq = dz.astype(CLD) * LD(f)
+        zq = zq + dzq[:n]
+        s = s + dzq[n]
+        if mutate == 'dres':
+            zq = zq.astype(complex).astype(CLD)
+            s = CLD(complex(s))
+        ds = float(abs(dzq[n]))
+        hist.append((it, s, fn, ds))
+        if verbose:
+            print(f"  it {it}: s = {float(s.real):.18e} {float(s.imag):+.18e}i |F| = {fn:.2e} |ds| = {ds:.2e}", flush=True)
+        # stop at tol_s, or when |ds| has stopped falling (the binary128 floor, about eps * condition) below 1e-10
+        best = min(h_[3] for h_ in hist[:-1]) if len(hist) > 1 else np.inf
+        flat = flat + 1 if (ds < 1e-10 and ds >= 0.5 * best) else 0
+        if ds < tol_s or fn < 1e-34 or flat >= 3:
+            break
+    return s, zq, hist
 
 
 def fmt(s):
     return f"{np.format_float_positional(s.real, precision=24, unique=False, trim='k')} {np.format_float_positional(s.imag, precision=24, unique=False, trim='k', sign=True)}i"
+
+
+def newton_line(a, label, prob, st, ref, fail, tagline=''):
+    t1 = time.time()
+    s, zq, hist = mixed_newton(prob, st, cseed=a.cseed, maxit=a.maxit, refac=a.refac, mutate=a.mutate if a.mutate == 'dres' else None,
+                               verbose=True)
+    conv = hist[-1][3] < 1e-15
+    res = float(np.max(np.abs(prob.apply_flat(s, zq)))) / float(np.max(np.abs(zq))) if not isinstance(prob, DoubleView) else float('nan')
+    line = (f"QNEWTON {a.tag} {label} cseed={a.cseed} start={st.real:.6e}{st.imag:+.6e}i converged={'yes' if conv else 'no'} "
+            f"its={len(hist)} s = {fmt(s)} |ds|={hist[-1][3]:.1e} residual={res:.2e}")
+    if ref is not None:
+        dr = complex(s) - ref
+        line += f" dist_ref={abs(dr):.2e} (dRe {dr.real:+.2e}, dIm {dr.imag:+.2e})"
+    print(line + f" [{time.time() - t1:.0f}s]", flush=True)
+    return s, conv, hist, res
 
 
 def main():
@@ -269,9 +348,13 @@ def main():
     ap.add_argument('--mutate', default=None)
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--s', default='0.1332j', help='point for --check')
-    ap.add_argument('--newton', default=None)
+    ap.add_argument('--newton', default=None, help='starts separated by ;')
+    ap.add_argument('--double', action='store_true', help='plain double bordered Newton on the same system')
+    ap.add_argument('--synthq', default=None, help='n,a: planted synthetic X diag(lam) X^-1 instead of the star')
+    ap.add_argument('--zero', default='0.00025,0.13335', help='planted zero of --synthq')
     ap.add_argument('--ref', default=None)
     ap.add_argument('--bar', type=float, default=1e-6)
+    ap.add_argument('--rbar', type=float, default=1e-20, help='bar on the binary128 residual of a --synthq solve')
     ap.add_argument('--rscale', type=float, default=0.0)
     ap.add_argument('--cseed', type=int, default=1)
     ap.add_argument('--maxit', type=int, default=60)
@@ -279,17 +362,38 @@ def main():
     ap.add_argument('--tag', default='')
     a = ap.parse_args()
     t0 = time.time()
+    fail = []
+    if a.synthq:
+        n, aa = a.synthq.split(',')
+        n, aa = int(n), float(aa)
+        z0 = complex(*(float(v) for v in a.zero.split(',')))
+        rng = np.random.default_rng(3)
+        bulk = [complex(rng.uniform(-1, 1), rng.uniform(0.2, 1.0)) for _ in range(n - 1)]
+        prob = SynthQ(n, aa, [z0] + bulk)
+        label = f"synthq n={n} a={aa:g} planted={a.zero} mutate={a.mutate} {'double' if a.double else 'binary128'}"
+        ref = z0
+        view = DoubleView(prob) if a.double else prob
+        st = z0 + 1e-3 * (1 + 0.5j)
+        s, conv, hist, res = newton_line(a, label, view, st, ref, fail)
+        dist = float(abs(s - CLD(ref.real + 1j * ref.imag)))
+        print(f"  planted distance (long double) = {dist:.3e}", flush=True)
+        if not (conv and dist <= a.bar):
+            fail.append(f'converged={conv} dist={dist:.2e} > bar {a.bar:g}')
+        if not a.double and not res <= a.rbar:
+            fail.append(f'residual {res:.2e} > {a.rbar:g}')
+        print(('FAIL: ' + '; '.join(fail)) if fail else 'ok', flush=True)
+        sys.exit(1 if fail else 0)
     bg = ip.load_bg(a.case)
     if a.bgext == 'yukawa':
         bg = im.ExtBG(bg, a.mutate if a.mutate in im.EXT_MUTATIONS else None)
     smut = a.mutate if a.mutate in ip.MUTATIONS else None
     qmut = a.mutate if a.mutate in QMUT else None
-    if a.mutate and not (smut or qmut or a.mutate in im.EXT_MUTATIONS):
+    if a.mutate and not (smut or qmut or a.mutate in im.EXT_MUTATIONS or a.mutate == 'dres'):
         sys.exit(f'unknown mutation {a.mutate}')
     P = ip.Problem(bg, ell=a.ell, N=a.N, L=a.L, rfar=a.rfar, mutate=smut, drop=tuple(int(v) for v in a.drop.split(',')))
     Qp = QuadProblem(P, mutate=qmut, rscale=a.rscale)
-    label = f"case={a.case} ell={a.ell} N={a.N} L={a.L} bgext={a.bgext} mutate={a.mutate}"
-    fail = []
+    label = (f"case={a.case} ell={a.ell} N={a.N} L={a.L} bgext={a.bgext} mutate={a.mutate} "
+             f"{'double' if a.double else 'binary128'} rscale={a.rscale:g}")
     if a.check:
         sc = complex(a.s.replace(' ', ''))
         Qp.set_R_center(sc)
@@ -320,21 +424,12 @@ def main():
         sys.exit(1 if fail else 0)
     if a.newton:
         ref = complex(*(float(v) for v in a.ref.split(','))) if a.ref else None
+        view = DoubleView(Qp) if a.double else Qp
         for st in [complex(v.replace(' ', '')) for v in a.newton.split(';') if v.strip()]:
-            t1 = time.time()
-            s, zq, hist = Qp.newton(st, cseed=a.cseed, maxit=a.maxit, refac=a.refac, verbose=True)
-            conv = hist[-1][3] < 1e-25
-            res = Qp.residual(s, zq)
-            line = (f"QNEWTON {a.tag} {label} cseed={a.cseed} rscale={a.rscale:g} start={st.real:.6e}{st.imag:+.6e}i "
-                    f"converged={'yes' if conv else 'no'} its={len(hist)} s = {fmt(s)} |ds|={hist[-1][3]:.1e} residual={res:.2e}")
-            if ref is not None:
-                dr = complex(s) - ref
-                line += f" dist_ref={abs(dr):.2e} (dRe {dr.real:+.2e}, dIm {dr.imag:+.2e})"
-                if not (conv and abs(dr) <= a.bar):
-                    fail.append(f'start {st}: converged={conv} dist_ref={abs(dr):.2e}')
-            elif not conv:
-                fail.append(f'start {st}: not converged')
-            print(line + f" [{time.time() - t1:.0f}s]", flush=True)
+            s, conv, hist, res = newton_line(a, label, view, st, ref, fail)
+            dr = abs(complex(s) - ref) if ref is not None else 0.0
+            if not conv or (ref is not None and dr > a.bar):
+                fail.append(f'start {st}: converged={conv}' + (f' dist_ref={dr:.2e}' if ref is not None else ''))
         print(('FAIL: ' + '; '.join(fail)) if fail else 'ok', flush=True)
         sys.exit(1 if fail else 0)
 
