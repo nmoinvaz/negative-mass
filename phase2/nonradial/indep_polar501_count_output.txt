@@ -1,0 +1,231 @@
+raw folder commit 2012e320, 0 uncommitted paths in the folder
+
+== A. counter on synthetic planted zeros (logs/synth_r2)
+-- logs/synth_r2/syn0_r2.log
+COUNT syn0_r2 synth n=400 zeros=2e-4,0.0191 box=5e-5,1.5e-4,0.018,0.020 mutate=None: winding = +0.000000 (nearest integer +0) max step 0.597 max guard 0.000 points 72 [3s]
+-- logs/synth_r2/syn0_trace_r2.log
+TRACE syn0_trace_r2 synth n=400 zeros=2e-4,0.0191 box=5e-5,1.5e-4,0.018,0.020 mutate=None: count = -0.000000 -2.39e-10i (nearest integer +0) evaluations 528 [56s]
+-- logs/synth_r2/syn1_r2.log
+COUNT syn1_r2 synth n=400 zeros=9.9e-5,0.0191 box=5e-5,1.5e-4,0.018,0.020 mutate=None: winding = +1.000000 (nearest integer +1) max step 0.570 max guard 0.000 points 76 [3s]
+-- logs/synth_r2/syn2close_coarse_r2.log
+COUNT syn2close_coarse_r2 synth n=400 zeros=9.9e-5,0.0191;9.93e-5,0.01912 box=5e-5,1.5e-4,0.018,0.020 mutate=coarse: winding = -0.000000 (nearest integer +0) max step 1.592 max guard 0.000 points 32 [1s]
+FAIL: expected 2
+-- logs/synth_r2/syn2close_orient_r2.log
+COUNT syn2close_orient_r2 synth n=400 zeros=9.9e-5,0.0191;9.93e-5,0.01912 box=5e-5,1.5e-4,0.018,0.020 mutate=orient: winding = -2.000000 (nearest integer -2) max step 0.592 max guard 0.000 points 84 [2s]
+FAIL: expected 2
+-- logs/synth_r2/syn2close_r2.log
+COUNT syn2close_r2 synth n=400 zeros=9.9e-5,0.0191;9.93e-5,0.01912 box=5e-5,1.5e-4,0.018,0.020 mutate=None: winding = +2.000000 (nearest integer +2) max step 0.592 max guard 0.000 points 84 [4s]
+-- logs/synth_r2/syn2close_tcoarse_r2.log
+TRACE syn2close_tcoarse_r2 synth n=400 zeros=9.9e-5,0.0191;9.93e-5,0.01912 box=5e-5,1.5e-4,0.018,0.020 mutate=tcoarse: count = +0.573726 +2.27e-03i (nearest integer +1) evaluations 16 [1s]
+FAIL: not an integer within 0.02 (real part) or imaginary part above 0.02; expected 2
+-- logs/synth_r2/syn2close_trace_r2.log
+TRACE syn2close_trace_r2 synth n=400 zeros=9.9e-5,0.0191;9.93e-5,0.01912 box=5e-5,1.5e-4,0.018,0.020 mutate=None: count = +2.000000 -5.05e-10i (nearest integer +2) evaluations 528 [57s]
+-- logs/synth_r2/syn2close_tsign_r2.log
+TRACE syn2close_tsign_r2 synth n=400 zeros=9.9e-5,0.0191;9.93e-5,0.01912 box=5e-5,1.5e-4,0.018,0.020 mutate=tsign: count = -2.000000 +5.05e-10i (nearest integer -2) evaluations 528 [46s]
+FAIL: expected 2
+-- logs/synth_r2/syn3_eqrot_r2.log
+COUNT syn3_eqrot_r2 synth n=400 zeros=6e-5,0.0185;1e-4,0.019;1.4e-4,0.0195 box=5e-5,1.5e-4,0.018,0.020 mutate=eqrot: winding = +3.000000 (nearest integer +3) max step 0.573 max guard 0.000 points 136 [4s]
+LUCHECK syn3_eqrot_r2: at 20 points the used phase differs from the permuted-LU phase by at most 2.98e+00 rad and from the unequilibrated-LU phase by at most 2.98e+00 rad
+FAIL: lucheck permuted 2.98e+00 > 3e-2; lucheck unequilibrated 2.98e+00 > 3e-2
+-- logs/synth_r2/syn3_lucheck_r2.log
+COUNT syn3_lucheck_r2 synth n=400 zeros=6e-5,0.0185;1e-4,0.019;1.4e-4,0.0195 box=5e-5,1.5e-4,0.018,0.020 mutate=None: winding = +3.000000 (nearest integer +3) max step 0.573 max guard 0.000 points 136 [5s]
+LUCHECK syn3_lucheck_r2: at 20 points the used phase differs from the permuted-LU phase by at most 4.01e-09 rad and from the unequilibrated-LU phase by at most 3.18e-09 rad
+-- logs/synth_r2/syn3_nosign_r2.log
+COUNT syn3_nosign_r2 synth n=400 zeros=6e-5,0.0185;1e-4,0.019;1.4e-4,0.0195 box=5e-5,1.5e-4,0.018,0.020 mutate=nosign: winding = +3.000000 (nearest integer +3) max step 0.573 max guard 0.000 points 136 [4s]
+LUCHECK syn3_nosign_r2: at 20 points the used phase differs from the permuted-LU phase by at most 3.14e+00 rad and from the unequilibrated-LU phase by at most 3.18e-09 rad
+FAIL: lucheck permuted 3.14e+00 > 3e-2
+-- logs/synth_r2/syn3_r2.log
+COUNT syn3_r2 synth n=400 zeros=6e-5,0.0185;1e-4,0.019;1.4e-4,0.0195 box=5e-5,1.5e-4,0.018,0.020 mutate=None: winding = +3.000000 (nearest integer +3) max step 0.573 max guard 0.000 points 136 [6s]
+-- logs/synth_r2/syn3_trace_r2.log
+TRACE syn3_trace_r2 synth n=400 zeros=6e-5,0.0185;1e-4,0.019;1.4e-4,0.0195 box=5e-5,1.5e-4,0.018,0.020 mutate=None: count = +2.994887 -6.99e-04i (nearest integer +3) evaluations 528 [57s]
+-- logs/synth_r2/syn_in1e-9_r2.log
+COUNT syn_in1e-9_r2 synth n=400 zeros=5.0001e-5,0.019;9.9e-5,0.0191 box=5e-5,1.5e-4,0.018,0.020 mutate=None: winding = +2.000000 (nearest integer +2) max step 0.590 max guard 0.000 points 148 [6s]
+-- logs/synth_r2/syn_out1e-6_r2.log
+COUNT syn_out1e-6_r2 synth n=400 zeros=4.9e-5,0.019;9.9e-5,0.0191 box=5e-5,1.5e-4,0.018,0.020 mutate=None: winding = +1.000000 (nearest integer +1) max step 0.587 max guard 0.000 points 108 [4s]
+-- logs/synth_r2/syn_out1e-9_coarse_r2.log
+COUNT syn_out1e-9_coarse_r2 synth n=400 zeros=4.9999e-5,0.019;9.9e-5,0.0191 box=5e-5,1.5e-4,0.018,0.020 mutate=coarse: winding = -0.000000 (nearest integer +0) max step 2.681 max guard 0.000 points 32 [1s]
+FAIL: expected 1
+-- logs/synth_r2/syn_out1e-9_r2.log
+COUNT syn_out1e-9_r2 synth n=400 zeros=4.9999e-5,0.019;9.9e-5,0.0191 box=5e-5,1.5e-4,0.018,0.020 mutate=None: winding = +1.000000 (nearest integer +1) max step 0.590 max guard 0.000 points 148 [6s]
+-- logs/synth_r2/syn_out1e-9_trace_r2.log
+TRACE syn_out1e-9_trace_r2 synth n=400 zeros=4.9999e-5,0.019;9.9e-5,0.0191 box=5e-5,1.5e-4,0.018,0.020 mutate=None: count = +1.499869 -1.94e-09i (nearest integer +1) evaluations 528 [57s]
+FAIL: not an integer within 0.02 (real part) or imaginary part above 0.02
+
+== B. counter on the planted mini boson star, l = 2 (logs/planted_r2)
+-- logs/planted_r2/B1_L50_N441.log
+COUNT B1_L50_N441 case=mini ell=2 N=441 L=50.0 rfar=2000.0 box=-1.035e-4,-3.5e-6,0.1185,0.1205 mutate=None: winding = +1.000000 (nearest integer +1) max step 0.425 max guard 0.000 points 84 [101s]
+LUCHECK B1_L50_N441: at 12 points the used phase differs from the permuted-LU phase by at most 6.22e-04 rad and from the unequilibrated-LU phase by at most 1.87e-03 rad
+exit 0
+-- logs/planted_r2/B1_L60_N541.log
+COUNT B1_L60_N541 case=mini ell=2 N=541 L=60.0 rfar=2000.0 box=-1.035e-4,-3.5e-6,0.1185,0.1205 mutate=None: winding = +1.000000 (nearest integer +1) max step 0.595 max guard 0.000 points 82 [204s]
+LUCHECK B1_L60_N541: at 12 points the used phase differs from the permuted-LU phase by at most 2.16e-03 rad and from the unequilibrated-LU phase by at most 1.21e-02 rad
+exit 0
+-- logs/planted_r2/B2_dn_L50_N441.log
+COUNT B2_dn_L50_N441 case=mini ell=2 N=441 L=50.0 rfar=2000.0 box=-1.035e-4,-3.5e-6,0.1085,0.1105 mutate=None: winding = +0.000000 (nearest integer +0) max step 0.006 max guard 0.000 points 64 [75s]
+exit 0
+-- logs/planted_r2/B2_up_L50_N441.log
+COUNT B2_up_L50_N441 case=mini ell=2 N=441 L=50.0 rfar=2000.0 box=-1.035e-4,-3.5e-6,0.1285,0.1305 mutate=None: winding = +0.000000 (nearest integer +0) max step 0.009 max guard 0.000 points 64 [77s]
+exit 0
+-- logs/planted_r2/B3_qsign_L50_N441.log
+COUNT B3_qsign_L50_N441 case=mini ell=2 N=441 L=50.0 rfar=2000.0 box=-1.035e-4,-3.5e-6,0.1185,0.1205 mutate=qsign: winding = -0.000000 (nearest integer +0) max step 0.511 max guard 0.000 points 76 [91s]
+FAIL: expected 1
+exit 1
+-- logs/planted_r2/B4_ell_L50_N441.log
+COUNT B4_ell_L50_N441 case=mini ell=2 N=441 L=50.0 rfar=2000.0 box=-1.035e-4,-3.5e-6,0.1185,0.1205 mutate=ell: winding = -0.000000 (nearest integer +0) max step 0.004 max guard 0.000 points 64 [77s]
+FAIL: expected 1
+exit 1
+
+== B5. planted trace count (logs/dev/dev_mini_trace.log)
+TRACE dev_mini_trace case=mini ell=2 N=441 L=50.0 rfar=2000.0 box=-1.035e-4,-3.5e-6,0.1185,0.1205 mutate=None: count = +1.000237 -3.23e-04i (nearest integer +1) evaluations 528 [2382s]
+exit 0
+
+== C1, C2. phase counts at the real stars (logs/real)
+-- logs/real/C1_130_L50_N451.log
+COUNT C1_130_L50_N451 case=t10 ell=2 N=451 L=50.0 rfar=2000.0 box=5e-5,1.5e-4,0.018,0.020 mutate=None: winding = +1.000000 (nearest integer +1) max step 0.593 max guard 0.000 points 72 [99s]
+LUCHECK C1_130_L50_N451: at 24 points the used phase differs from the permuted-LU phase by at most 3.00e-09 rad and from the unequilibrated-LU phase by at most 4.64e-07 rad
+exit 0
+-- logs/real/C1_130_L60_N541.log
+COUNT C1_130_L60_N541 case=t10 ell=2 N=541 L=60.0 rfar=2000.0 box=5e-5,1.5e-4,0.018,0.020 mutate=None: winding = +1.000000 (nearest integer +1) max step 0.593 max guard 0.000 points 72 [155s]
+LUCHECK C1_130_L60_N541: at 24 points the used phase differs from the permuted-LU phase by at most 3.71e-09 rad and from the unequilibrated-LU phase by at most 1.29e-07 rad
+exit 0
+-- logs/real/C2_110_L50_N451.log
+COUNT C2_110_L50_N451 case=t10 ell=2 N=451 L=50.0 rfar=2000.0 box=9.4e-5,1.94e-4,0.0518,0.0538 mutate=None: winding = +1.000000 (nearest integer +1) max step 0.563 max guard 0.000 points 76 [114s]
+LUCHECK C2_110_L50_N451: at 24 points the used phase differs from the permuted-LU phase by at most 3.55e-10 rad and from the unequilibrated-LU phase by at most 3.00e-09 rad
+exit 0
+-- logs/real/C2_110_L60_N541.log
+COUNT C2_110_L60_N541 case=t10 ell=2 N=541 L=60.0 rfar=2000.0 box=9.4e-5,1.94e-4,0.0518,0.0538 mutate=None: winding = +1.000000 (nearest integer +1) max step 0.563 max guard 0.000 points 76 [178s]
+LUCHECK C2_110_L60_N541: at 24 points the used phase differs from the permuted-LU phase by at most 5.74e-10 rad and from the unequilibrated-LU phase by at most 1.91e-08 rad
+exit 0
+
+== C3. #501's Newton zero at the same (L, N)
+-- logs/real/C3_110_L50_N451.log
+RESULT case=t10 N=451 L=50.0 rfar=2000.0 mutate=None: s = 1.441502263489e-04 +5.283094642579e-02i constraint residual 2.47e-07  [35.9s]
+exit 0
+-- logs/real/C3_110_L60_N541.log
+RESULT case=t10 N=541 L=60.0 rfar=2000.0 mutate=None: s = 1.441483971449e-04 +5.283094349710e-02i constraint residual 6.24e-07  [53.5s]
+exit 0
+-- logs/real/C3_130_L50_N451.log
+RESULT case=t10 N=451 L=50.0 rfar=2000.0 mutate=None: s = 9.926837643696e-05 +1.906807286389e-02i constraint residual 5.18e-09  [25.3s]
+exit 0
+-- logs/real/C3_130_L60_N541.log
+RESULT case=t10 N=541 L=60.0 rfar=2000.0 mutate=None: s = 9.926838544009e-05 +1.906807296608e-02i constraint residual 5.41e-08  [51.2s]
+exit 0
+
+== C4. trace counts
+-- logs/real/C4_110_L50_N451_trace.log
+TRACE C4_110_L50_N451_trace case=t10 ell=2 N=451 L=50.0 rfar=2000.0 box=9.4e-5,1.94e-4,0.0518,0.0538 mutate=None: count = +1.000000 +2.07e-11i (nearest integer +1) evaluations 528 [2195s]
+exit 0
+-- logs/real/C4_130_L50_N451_trace.log
+TRACE C4_130_L50_N451_trace case=t10 ell=2 N=451 L=50.0 rfar=2000.0 box=5e-5,1.5e-4,0.018,0.020 mutate=None: count = +1.000000 -1.33e-09i (nearest integer +1) evaluations 528 [2430s]
+exit 0
+
+== D1, D1b, D2. planted l = 3 (logs/ell3)
+-- logs/ell3/D1_3a_L50_N441.log
+NEWTON D1_3a_L50_N441 case=mini ell=3 N=441 L=50.0 mutate=None start=0.000000e+00+1.335000e-01i converged=yes its=5 s = -1.097318673297e-07 +1.332645117651e-01i |ds|=1.6e-10 dist_start=2.35e-04 near=yes dist_ref=4.71e-05 (dRe -3.50e-09, dIm +4.71e-05) [38s]
+exit 1
+-- logs/ell3/D1_3a_L60_N541.log
+NEWTON D1_3a_L60_N541 case=mini ell=3 N=541 L=60.0 mutate=None start=0.000000e+00+1.335000e-01i converged=yes its=7 s = 2.608527077479e-08 +1.332232368711e-01i |ds|=9.9e-10 dist_start=2.77e-04 near=yes dist_ref=5.85e-06 (dRe +1.32e-07, dIm +5.85e-06) [59s]
+exit 1
+-- logs/ell3/D1b_3b_L50_N441.log
+NEWTON D1b_3b_L50_N441 case=mini ell=3 N=441 L=50.0 mutate=None start=0.000000e+00+1.385000e-01i converged=yes its=6 s = -1.960491824836e-07 +1.396048299043e-01i |ds|=8.5e-10 dist_start=1.10e-03 near=yes dist_ref=1.46e-03 (dRe -1.06e-07, dIm +1.46e-03) [29s]
+exit 1
+-- logs/ell3/D1b_3b_L60_N541.log
+NEWTON D1b_3b_L60_N541 case=mini ell=3 N=541 L=60.0 mutate=None start=0.000000e+00+1.385000e-01i converged=no its=30 s = -5.971093778512e-07 +1.386432795463e-01i |ds|=5.7e-07 dist_start=1.43e-04 near=yes dist_ref=4.97e-04 (dRe -5.07e-07, dIm +4.97e-04) [104s]
+exit 1
+-- logs/ell3/D2_ell_L50_N441.log
+NEWTON D2_ell_L50_N441 case=mini ell=3 N=441 L=50.0 mutate=ell start=0.000000e+00+1.335000e-01i converged=yes its=7 s = 5.164846088503e-11 +1.391309116580e-01i |ds|=9.1e-11 dist_start=5.63e-03 near=no dist_ref=5.91e-03 (dRe +1.06e-07, dIm +5.91e-03) [31s]
+exit 0
+
+== D5, D5b. counter at l = 3 (logs/ell3)
+-- logs/ell3/D5_B3_empty_L50_N441.log
+COUNT D5_B3_empty_L50_N441 case=mini ell=3 N=441 L=50.0 rfar=2000.0 box=-5e-5,5e-5,0.1352,0.1372 mutate=None: winding = +0.000000 (nearest integer +0) max step 0.008 max guard 0.000 points 64 [93s]
+LUCHECK D5_B3_empty_L50_N441: at 24 points the used phase differs from the permuted-LU phase by at most 1.06e-04 rad and from the unequilibrated-LU phase by at most 6.83e-04 rad
+exit 0
+-- logs/ell3/D5_B3_mini_L50_N441.log
+COUNT D5_B3_mini_L50_N441 case=mini ell=3 N=441 L=50.0 rfar=2000.0 box=-5e-5,5e-5,0.1322,0.1342 mutate=None: winding = +1.000000 (nearest integer +1) max step 0.569 max guard 0.000 points 72 [106s]
+LUCHECK D5_B3_mini_L50_N441: at 24 points the used phase differs from the permuted-LU phase by at most 7.56e-04 rad and from the unequilibrated-LU phase by at most 5.28e-03 rad
+exit 0
+-- logs/ell3/D5_B3_mini_qsign_L50_N441.log
+COUNT D5_B3_mini_qsign_L50_N441 case=mini ell=3 N=441 L=50.0 rfar=2000.0 box=-5e-5,5e-5,0.1322,0.1342 mutate=qsign: winding = +1.000000 (nearest integer +1) max step 0.594 max guard 0.000 points 72 [109s]
+LUCHECK D5_B3_mini_qsign_L50_N441: at 12 points the used phase differs from the permuted-LU phase by at most 1.78e-04 rad and from the unequilibrated-LU phase by at most 4.66e-03 rad
+exit 0
+-- logs/ell3/D5b_B3_mini_ell_L50_N441.log
+COUNT D5b_B3_mini_ell_L50_N441 case=mini ell=3 N=441 L=50.0 rfar=2000.0 box=-5e-5,5e-5,0.1322,0.1342 mutate=ell: winding = +0.000000 (nearest integer +0) max step 0.003 max guard 0.000 points 64 [77s]
+LUCHECK D5b_B3_mini_ell_L50_N441: at 12 points the used phase differs from the permuted-LU phase by at most 1.96e-07 rad and from the unequilibrated-LU phase by at most 4.69e-06 rad
+FAIL: expected 1
+exit 1
+
+== D5c. qsign at l = 3
+NEWTON D5c_qsign_L50_N441 case=mini ell=3 N=441 L=50.0 mutate=qsign start=0.000000e+00+1.335000e-01i converged=yes its=5 s = 9.506987680024e-08 +1.332552209119e-01i |ds|=3.1e-10 dist_start=2.45e-04 near=yes [26s]
+exit 0
+
+== D6a, D6b, D6c, D7. tables (python3 scripts/table_d6.py)
+## D6a: spread over starts (largest distance between converged zeros of one cell)
+* D6a_L50_N441: 4 of 4 starts converged, spread 4.74e-10
+* D6a_L60_N541: 3 of 4 starts converged, spread 1.00e-08
+
+| tag | L | N | ref | start | converged (its) | Re s | Im s | dist ref | dRe | dIm |
+|---|---|---|---|---|---|---|---|---|---|---|
+| D6a_L50_N441 | 50 | 441 | 3a | 0.000000e+00+1.333000e-01i | yes (4) | -1.097683e-07 | 0.133264511 | 4.71e-05 | -3.5e-09 | +4.7e-05 |
+| D6a_L50_N441 | 50 | 441 | 3a | 0.000000e+00+1.335000e-01i | yes (5) | -1.097319e-07 | 0.133264512 | 4.71e-05 | -3.5e-09 | +4.7e-05 |
+| D6a_L50_N441 | 50 | 441 | 3a | 0.000000e+00+1.337000e-01i | yes (6) | -1.094885e-07 | 0.133264512 | 4.71e-05 | -3.3e-09 | +4.7e-05 |
+| D6a_L50_N441 | 50 | 441 | 3a | 1.000000e-06+1.334000e-01i | yes (4) | -1.096798e-07 | 0.133264512 | 4.71e-05 | -3.5e-09 | +4.7e-05 |
+| D6a_L60_N541 | 60 | 541 | 3a | 0.000000e+00+1.333000e-01i | yes (22) | +2.647883e-08 | 0.133223235 | 5.85e-06 | +1.3e-07 | +5.9e-06 |
+| D6a_L60_N541 | 60 | 541 | 3a | 0.000000e+00+1.335000e-01i | yes (7) | +2.608527e-08 | 0.133223237 | 5.85e-06 | +1.3e-07 | +5.9e-06 |
+| D6a_L60_N541 | 60 | 541 | 3a | 0.000000e+00+1.337000e-01i | no (30) | +2.565775e-08 | 0.133223237 | 5.85e-06 | +1.3e-07 | +5.9e-06 |
+| D6a_L60_N541 | 60 | 541 | 3a | 1.000000e-06+1.334000e-01i | yes (22) | +3.425256e-08 | 0.133223231 | 5.85e-06 | +1.4e-07 | +5.8e-06 |
+
+## D6b: N scan at L = 50 (plus the D1 and D1b cells of Addendum 4)
+| tag | L | N | ref | start | converged (its) | Re s | Im s | dist ref | dRe | dIm |
+|---|---|---|---|---|---|---|---|---|---|---|
+| D6b_L50_N341 | 50 | 341 | 3a | 0.000000e+00+1.335000e-01i | yes (5) | -1.109506e-07 | 0.133264510 | 4.71e-05 | -4.7e-09 | +4.7e-05 |
+| D1_3a_L50_N441 | 50 | 441 | 3a | 0.000000e+00+1.335000e-01i | yes (5) | -1.097319e-07 | 0.133264512 | 4.71e-05 | -3.5e-09 | +4.7e-05 |  step 1.92e-09
+| D6b_L50_N541 | 50 | 541 | 3a | 0.000000e+00+1.335000e-01i | yes (5) | -1.103222e-07 | 0.133264511 | 4.71e-05 | -4.1e-09 | +4.7e-05 |  step 9.54e-10
+| D6b_L50_N641 | 50 | 641 | 3a | 0.000000e+00+1.335000e-01i | yes (7) | -1.111361e-07 | 0.133264510 | 4.71e-05 | -4.9e-09 | +4.7e-05 |  step 1.30e-09
+| D6b_L50_N741 | 50 | 741 | 3a | 0.000000e+00+1.335000e-01i | yes (6) | -1.105398e-07 | 0.133264511 | 4.71e-05 | -4.3e-09 | +4.7e-05 |  step 8.82e-10
+| D6b_L50_N841 | 50 | 841 | 3a | 0.000000e+00+1.335000e-01i | yes (5) | -1.114329e-07 | 0.133264510 | 4.71e-05 | -5.2e-09 | +4.7e-05 |  step 1.43e-09
+| D6b_L50_N341 | 50 | 341 | 3b | 0.000000e+00+1.385000e-01i | yes (10) | -1.899302e-07 | 0.139604835 | 1.46e-03 | -1.0e-07 | +1.5e-03 |
+| D1b_3b_L50_N441 | 50 | 441 | 3b | 0.000000e+00+1.385000e-01i | yes (6) | -1.960492e-07 | 0.139604830 | 1.46e-03 | -1.1e-07 | +1.5e-03 |  step 7.87e-09
+| D6b_L50_N541 | 50 | 541 | 3b | 0.000000e+00+1.385000e-01i | yes (7) | -1.960290e-07 | 0.139604830 | 1.46e-03 | -1.1e-07 | +1.5e-03 |  step 4.34e-11
+| D6b_L50_N641 | 50 | 641 | 3b | 0.000000e+00+1.385000e-01i | no (30) | -1.841158e-07 | 0.139604831 | 1.46e-03 | -9.4e-08 | +1.5e-03 |  step 1.20e-08
+| D6b_L50_N741 | 50 | 741 | 3b | 0.000000e+00+1.385000e-01i | yes (28) | -1.882622e-07 | 0.139604835 | 1.46e-03 | -9.9e-08 | +1.5e-03 |  step 5.72e-09
+| D6b_L50_N841 | 50 | 841 | 3b | 0.000000e+00+1.385000e-01i | yes (6) | -1.892740e-07 | 0.139604833 | 1.46e-03 | -1.0e-07 | +1.5e-03 |  step 2.20e-09
+
+## D6c: L scan at N = 541 (plus the D1 and D1b cells of Addendum 4)
+| tag | L | N | ref | start | converged (its) | Re s | Im s | dist ref | dRe | dIm |
+|---|---|---|---|---|---|---|---|---|---|---|
+| D6c_L40_N541 | 40 | 541 | 3a | 0.000000e+00+1.335000e-01i | yes (3) | -1.290696e-07 | 0.133513865 | 2.96e-04 | -2.3e-08 | +3.0e-04 |
+| D6c_L50_N541 | 50 | 541 | 3a | 0.000000e+00+1.335000e-01i | yes (5) | -1.103222e-07 | 0.133264511 | 4.71e-05 | -4.1e-09 | +4.7e-05 |  step 2.49e-04
+| D1_3a_L60_N541 | 60 | 541 | 3a | 0.000000e+00+1.335000e-01i | yes (7) | +2.608527e-08 | 0.133223237 | 5.85e-06 | +1.3e-07 | +5.9e-06 |  step 4.13e-05
+| D6c_L70_N541 | 70 | 541 | 3a | 0.000000e+00+1.335000e-01i | no (30) | +2.272141e-03 | 0.133734677 | 2.33e-03 | +2.3e-03 | +5.2e-04 |  step 2.33e-03
+| D6c_L80_N541 | 80 | 541 | 3a | 0.000000e+00+1.335000e-01i | no (30) | -1.445220e-03 | 0.131802879 | 2.02e-03 | -1.4e-03 | -1.4e-03 |  step 4.19e-03
+| D6c_L40_N541 | 40 | 541 | 3b | 0.000000e+00+1.385000e-01i | yes (5) | -3.221009e-07 | 0.142007929 | 3.86e-03 | -2.3e-07 | +3.9e-03 |
+| D6c_L50_N541 | 50 | 541 | 3b | 0.000000e+00+1.385000e-01i | yes (7) | -1.960290e-07 | 0.139604830 | 1.46e-03 | -1.1e-07 | +1.5e-03 |  step 2.40e-03
+| D1b_3b_L60_N541 | 60 | 541 | 3b | 0.000000e+00+1.385000e-01i | no (30) | -5.971094e-07 | 0.138643280 | 4.97e-04 | -5.1e-07 | +5.0e-04 |  step 9.62e-04
+| D6c_L70_N541 | 70 | 541 | 3b | 0.000000e+00+1.385000e-01i | no (30) | -9.973353e-03 | 0.141733343 | 1.06e-02 | -1.0e-02 | +3.6e-03 |  step 1.04e-02
+| D6c_L80_N541 | 80 | 541 | 3b | 0.000000e+00+1.385000e-01i | no (30) | +4.395336e-03 | 0.135787715 | 4.99e-03 | +4.4e-03 | -2.4e-03 |  step 1.56e-02
+
+## D7: L ladder at N = 9 L + 1 (four starts per cell; 3a and 3b by start)
+| tag | L | N | ref | start | converged (its) | Re s | Im s | dist ref | dRe | dIm |
+|---|---|---|---|---|---|---|---|---|---|---|
+| D7_L70_N631 | 70 | 631 | 3a | 0.000000e+00+1.335000e-01i | no (30) | -8.411170e-05 | 0.132174672 | 1.05e-03 | -8.4e-05 | -1.0e-03 |
+| D7_L70_N631 | 70 | 631 | 3b | 0.000000e+00+1.385000e-01i | no (30) | +4.625274e-03 | 0.138536641 | 4.64e-03 | +4.6e-03 | +3.9e-04 |
+| D7_L70_N631 | 70 | 631 | 3a | 0.000000e+00+1.332230e-01i | no (30) | -8.405975e-05 | 0.132175182 | 1.05e-03 | -8.4e-05 | -1.0e-03 |
+| D7_L70_N631 | 70 | 631 | 3b | 0.000000e+00+1.386000e-01i | no (30) | +4.624615e-03 | 0.138537336 | 4.64e-03 | +4.6e-03 | +3.9e-04 |
+| D7_L80_N721 | 80 | 721 | 3a | 0.000000e+00+1.335000e-01i | no (30) | +3.987142e-04 | 0.133165060 | 4.02e-04 | +4.0e-04 | -5.2e-05 |
+| D7_L80_N721 | 80 | 721 | 3b | 0.000000e+00+1.385000e-01i | no (30) | -2.708097e-03 | 0.138285324 | 2.71e-03 | -2.7e-03 | +1.4e-04 |
+| D7_L80_N721 | 80 | 721 | 3a | 0.000000e+00+1.332230e-01i | no (30) | +3.993057e-04 | 0.133164726 | 4.03e-04 | +4.0e-04 | -5.3e-05 |
+| D7_L80_N721 | 80 | 721 | 3b | 0.000000e+00+1.386000e-01i | no (30) | -2.708955e-03 | 0.138288478 | 2.71e-03 | -2.7e-03 | +1.4e-04 |
+| D7_L90_N811 | 90 | 811 | 3a | 0.000000e+00+1.335000e-01i | no (30) | +1.385309e-05 | 0.133180263 | 3.97e-05 | +1.4e-05 | -3.7e-05 |
+| D7_L90_N811 | 90 | 811 | 3b | 0.000000e+00+1.385000e-01i | no (30) | +1.249514e-04 | 0.139168882 | 1.03e-03 | +1.3e-04 | +1.0e-03 |
+| D7_L90_N811 | 90 | 811 | 3a | 0.000000e+00+1.332230e-01i | no (30) | +1.175648e-05 | 0.133182284 | 3.71e-05 | +1.2e-05 | -3.5e-05 |
+| D7_L90_N811 | 90 | 811 | 3b | 0.000000e+00+1.386000e-01i | no (30) | +1.193303e-04 | 0.139196744 | 1.06e-03 | +1.2e-04 | +1.1e-03 |
+exit 0
+
+== D8. conditioning (logs/ell3/D8_cond.log)
+D8 L=40 N=361 n=1267: raw sigma_n/sigma_1 4.44e-16 sigma_(n-1)/sigma_1 7.17e-11 | eq sigma_n/sigma_1 4.82e-13 sigma_(n-1)/sigma_1 6.45e-06 | rd 1.20e-07 [17s]
+D8 L=50 N=451 n=1582: raw sigma_n/sigma_1 9.99e-17 sigma_(n-1)/sigma_1 1.82e-11 | eq sigma_n/sigma_1 9.73e-16 sigma_(n-1)/sigma_1 3.79e-06 | rd 1.20e-07 [53s]
+D8 L=60 N=541 n=1897: raw sigma_n/sigma_1 9.99e-17 sigma_(n-1)/sigma_1 5.54e-12 | eq sigma_n/sigma_1 3.81e-18 sigma_(n-1)/sigma_1 2.49e-06 | rd 1.20e-07 [77s]
+D8 L=70 N=631 n=2212: raw sigma_n/sigma_1 9.99e-17 sigma_(n-1)/sigma_1 1.91e-13 | eq sigma_n/sigma_1 1.86e-17 sigma_(n-1)/sigma_1 4.51e-07 | rd 1.20e-07 [74s]
+D8 L=80 N=721 n=2527: raw sigma_n/sigma_1 9.99e-17 sigma_(n-1)/sigma_1 9.62e-15 | eq sigma_n/sigma_1 1.97e-18 sigma_(n-1)/sigma_1 1.79e-07 | rd 1.20e-07 [105s]
+D8 L=90 N=811 n=2842: raw sigma_n/sigma_1 9.99e-17 sigma_(n-1)/sigma_1 1.58e-15 | eq sigma_n/sigma_1 3.69e-19 sigma_(n-1)/sigma_1 3.17e-08 | rd 1.20e-07 [152s]
