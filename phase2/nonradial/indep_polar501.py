@@ -29,6 +29,17 @@ import indep_polar501_coef as cf
 import indep_polar501_bg as bgm
 
 MUTATIONS = ('qsign', 'moncrief', 'kappa', 'omega', 'lead', 'ell', 'eqcol', 'eqrow')
+TAILS = bgm.TAILS
+TAIL_MUT = bgm.TAIL_MUT
+
+
+def tail_rho(r, M, k, ell, spec, mut=None):
+    """delta phi'/delta phi at r: -k + c1/r + c2/r^2 with the coefficients of indep_polar501_bg.tail_coef ('yukawa' is the
+    earlier -k - 1/r)."""
+    if spec == 'yukawa':
+        return -k - 1.0 / r
+    c1, c2 = bgm.tail_coef(M, k, ell, spec, mut)
+    return -k + c1 / r + c2 / r**2
 
 
 def equilibration(A):
@@ -120,8 +131,10 @@ def zerilli_logderiv(s, M, ell, r_m, r_far, lead=False):
 
 
 class Problem:
-    def __init__(self, bg, ell=2, N=161, L=40.0, rfar=2000.0, mutate=None, drop=(3, 5, 1)):
+    def __init__(self, bg, ell=2, N=161, L=40.0, rfar=2000.0, mutate=None, drop=(3, 5, 1), tail='yukawa', tmut=None):
         self.bg, self.ell, self.N, self.L, self.rfar = bg, ell, N, L, rfar
+        assert tail in TAILS and tmut in (None,) + TAIL_MUT
+        self.tail, self.tmut = tail, tmut
         self.mut = mutate
         self.drop = drop
         x, self.D = cheb_half(N)
@@ -160,7 +173,11 @@ class Problem:
         if kq.real < 0: kq = -kq
         if self.mut == 'kappa':
             kp, kq = -kp, -kq
-        rho_p = -kp - 1.0 / L; rho_q = -kq - 1.0 / L
+        if self.tail == 'yukawa':
+            rho_p = -kp - 1.0 / L; rho_q = -kq - 1.0 / L
+        else:
+            rho_p = tail_rho(L, self.M, kp, ell, self.tail, self.tmut)
+            rho_q = tail_rho(L, self.M, kq, ell, self.tail, self.tmut)
         n = self.nexp
         # a1 + u a - rho a = 0   (y = L^n z)
         def put(row_comp, coefs):
@@ -264,15 +281,18 @@ def main():
     ap.add_argument('--s0', type=complex, default=None, help='default: -5.36e-5+0.11952j (mini), 9.92681e-5+0.0190681j (t10)')
     ap.add_argument('--mutate', default=None, choices=MUTATIONS)
     ap.add_argument('--drop', default='3,5,1')
+    ap.add_argument('--tail', default='yukawa', choices=TAILS, help='outer condition of the scalar pair')
+    ap.add_argument('--tmut', default=None, choices=TAIL_MUT, help='mutation of the tail form')
     ap.add_argument('--equil', action='store_true', help='bordered Newton system after row and column scaling')
     a = ap.parse_args()
     bg = load_bg(a.case)
     drop = tuple(int(v) for v in a.drop.split(','))
-    P = Problem(bg, ell=a.ell, N=a.N, L=a.L, rfar=a.rfar, mutate=a.mutate, drop=drop)
+    P = Problem(bg, ell=a.ell, N=a.N, L=a.L, rfar=a.rfar, mutate=a.mutate, drop=drop, tail=a.tail, tmut=a.tmut)
     s0 = a.s0 if a.s0 is not None else {'mini': -5.36e-5 + 0.11952j, 't10': 9.92681e-5 + 0.0190681j}[a.case]
     t0 = time.time()
     s, z, hist = P.solve(s0, equil=a.equil)
-    print(f"RESULT case={a.case} N={a.N} L={a.L} rfar={a.rfar} mutate={a.mutate}{' equil=True' if a.equil else ''}: "
+    print(f"RESULT case={a.case} N={a.N} L={a.L} rfar={a.rfar} mutate={a.mutate}{' equil=True' if a.equil else ''}"
+          f"{'' if a.tail == 'yukawa' and a.tmut is None else f' tail={a.tail} tmut={a.tmut}'}: "
           f"s = {s.real:.12e} {s.imag:+.12e}i "
           f"constraint residual {P.constraint_residual(s, z):.2e}  [{time.time() - t0:.1f}s]")
 

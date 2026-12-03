@@ -1,0 +1,1180 @@
+raw folder commit 2bc126ff
+
+== logs/code_commit.txt (the code commit of each stage)
+2026-12-03T17:15:06Z dev_effects.sh 23003cb
+2026-12-03T17:40:48Z stage1_planted.sh 9169212
+2026-12-03T17:40:48Z stage1_planted.sh 9169212
+2026-12-03T17:40:48Z stage1_planted.sh 9169212
+2026-12-03T17:56:42Z stage1_gate.sh 9169212
+2026-12-03T17:57:38Z stage2_real.sh 9169212
+2026-12-03T17:57:38Z stage2_real.sh 9169212
+2026-12-03T17:57:38Z stage2_real.sh 9169212
+2026-12-03T18:07:07Z stage2_post.sh 9169212
+2026-12-03T18:08:25Z stage2_extra.sh 9169212
+
+== logs/exits.txt (lines whose exit differs from want are listed first)
+logs/stage2/A5_z110_L50_N451 exit 1 want 0
+logs/stage2/A5_z130_L60_N541 exit 1 want 0
+logs/stage2/A5_z110_L60_N541 exit 1 want 0
+-- all lines
+logs/dev/chk_sym exit 0 want 0
+logs/dev/chk_ricc exit 0 want 0
+logs/dev/chk_ode exit 0 want 0
+logs/dev/chk_jac exit 0 want 0
+logs/dev/chk_default exit 0 want 0
+logs/dev/chk_starbc exit 0 want 0
+logs/dev/sym_sym_eq exit 1 want 1
+logs/dev/sym_msign exit 1 want 1
+logs/dev/sym_nok exit 1 want 1
+logs/dev/ricc_ric_f exit 1 want 1
+logs/dev/ricc_msign exit 1 want 1
+logs/dev/ricc_nok exit 1 want 1
+logs/dev/ode_ode_om exit 1 want 1
+logs/dev/jac_jac_dm exit 1 want 1
+logs/dev/default_default_true1 exit 1 want 1
+logs/dev/starbc_msign exit 1 want 1
+logs/dev/starbc_nok exit 1 want 1
+dev_effects done
+logs/stage1/rscan/build_R30_yukawa exit 0 want 0
+logs/stage1/rscan/build_R30_true1msign exit 0 want 0
+logs/stage1/chk_sym exit 0 want 0
+logs/stage1/chk_ricc exit 0 want 0
+logs/stage1/chk_ode exit 0 want 0
+logs/stage1/chk_jac exit 0 want 0
+logs/stage1/chk_default exit 0 want 0
+logs/stage1/chk_starbc exit 0 want 0
+logs/stage1/sym_sym_eq exit 1 want 1
+logs/stage1/rscan/zero_yukawa_R30 exit 0 want 0
+logs/stage1/rscan/zero_true1msign_R30 exit 0 want 0
+logs/stage1/sym_msign exit 1 want 1
+logs/stage1/rscan/build_R30_true1 exit 0 want 0
+logs/stage1/rscan/build_R30_true1nok exit 0 want 0
+logs/stage1/sym_nok exit 1 want 1
+logs/stage1/ricc_ric_f exit 1 want 1
+logs/stage1/rscan/zero_true1_R30 exit 0 want 0
+logs/stage1/rscan/build_R30_true2 exit 0 want 0
+logs/stage1/rscan/zero_true1nok_R30 exit 0 want 0
+logs/stage1/rscan/build_R35_true1msign exit 0 want 0
+logs/stage1/ricc_msign exit 1 want 1
+logs/stage1/rscan/zero_true2_R30 exit 0 want 0
+logs/stage1/ricc_nok exit 1 want 1
+logs/stage1/ode_ode_om exit 1 want 1
+logs/stage1/rscan/build_R35_yukawa exit 0 want 0
+logs/stage1/jac_jac_dm exit 1 want 1
+logs/stage1/default_default_true1 exit 1 want 1
+logs/stage1/starbc_msign exit 1 want 1
+logs/stage1/starbc_nok exit 1 want 1
+logs/stage1/rscan/zero_yukawa_R35 exit 0 want 0
+logs/stage1/rscan/build_R35_true1 exit 0 want 0
+logs/stage1/b1_130 exit 0 want 0
+logs/stage1/rscan/zero_true1_R35 exit 0 want 0
+logs/stage1/b1_130_L50 exit 0 want 0
+logs/stage1/rscan/build_R35_true2 exit 0 want 0
+logs/stage1/rscan/zero_true1msign_R35 exit 0 want 0
+logs/stage1/rscan/build_R35_true1nok exit 0 want 0
+logs/stage1/rscan/zero_true2_R35 exit 0 want 0
+logs/stage1/b1_110 exit 0 want 0
+logs/stage1/rscan/build_R40_yukawa exit 0 want 0
+logs/stage1/rscan/zero_true1nok_R35 exit 0 want 0
+logs/stage1/rscan/build_R40_true1msign exit 0 want 0
+logs/stage1/b1_110_L60 exit 0 want 0
+logs/stage1/b1_110_snap2 exit 1 want 1
+logs/stage1/b1_130_snap2 exit 1 want 1
+logs/stage1/rscan/zero_yukawa_R40 exit 0 want 0
+logs/stage1/build_mini_R60 exit 0 want 0
+logs/stage1/same_mini_R60 exit 0 want 0
+logs/stage1/rscan/build_R40_true1 exit 0 want 0
+logs/stage1/same_mini_R60_ulp exit 1 want 1
+logs/stage1/same_mini_R60_raw16000 exit 0 want 0
+logs/stage1/same_mini_R60_raw16000_ulp exit 1 want 1
+logs/stage1/rscan/zero_true1msign_R40 exit 0 want 0
+logs/stage1/rscan/build_R40_true1nok exit 0 want 0
+logs/stage1/rscan/zero_true1_R40 exit 0 want 0
+logs/stage1/zero_mini_R60 exit 0 want 0
+logs/stage1/same_zero_mini_R60 exit 0 want 0
+logs/stage1/rscan/build_R40_true2 exit 0 want 0
+logs/stage1/same_zero_mini_R60_ulp exit 1 want 1
+logs/stage1/lscan/yukawa_L20 exit 0 want 0
+logs/stage1/lscan/true1_L20 exit 0 want 0
+logs/stage1/lscan/true2_L20 exit 0 want 0
+logs/stage1/lscan/true1msign_L20 exit 0 want 0
+logs/stage1/rscan/zero_true2_R40 exit 0 want 0
+logs/stage1/rscan/build_R45_yukawa exit 0 want 0
+logs/stage1/lscan/true1nok_L20 exit 0 want 0
+logs/stage1/lscan/yukawa_L25 exit 0 want 0
+logs/stage1/lscan/true1_L25 exit 0 want 0
+logs/stage1/lscan/true2_L25 exit 0 want 0
+logs/stage1/lscan/true1msign_L25 exit 0 want 0
+logs/stage1/lscan/true1nok_L25 exit 0 want 0
+logs/stage1/rscan/zero_true1nok_R40 exit 0 want 0
+logs/stage1/rscan/build_R45_true1msign exit 0 want 0
+logs/stage1/lscan/yukawa_L30 exit 0 want 0
+logs/stage1/lscan/true1_L30 exit 0 want 0
+logs/stage1/lscan/true2_L30 exit 0 want 0
+logs/stage1/rscan/zero_yukawa_R45 exit 0 want 0
+logs/stage1/rscan/build_R45_true1 exit 0 want 0
+logs/stage1/lscan/true1msign_L30 exit 0 want 0
+logs/stage1/lscan/true1nok_L30 exit 0 want 0
+logs/stage1/rscan/zero_true1msign_R45 exit 0 want 0
+logs/stage1/rscan/build_R45_true1nok exit 0 want 0
+logs/stage1/lscan/yukawa_L35 exit 0 want 0
+logs/stage1/rscan/zero_true1_R45 exit 0 want 0
+logs/stage1/rscan/build_R45_true2 exit 0 want 0
+logs/stage1/lscan/true1_L35 exit 0 want 0
+logs/stage1/lscan/true2_L35 exit 0 want 0
+logs/stage1/rscan/zero_true1nok_R45 exit 0 want 0
+logs/stage1/lscan/true1msign_L35 exit 0 want 0
+logs/stage1/rscan/zero_true2_R45 exit 0 want 0
+logs/stage1/rscan/build_R50_true1msign exit 0 want 0
+logs/stage1/rscan/build_R50_yukawa exit 0 want 0
+logs/stage1/lscan/true1nok_L35 exit 0 want 0
+logs/stage1/rscan/zero_true1msign_R50 exit 0 want 0
+logs/stage1/rscan/build_R50_true1nok exit 0 want 0
+logs/stage1/lscan/yukawa_L40 exit 0 want 0
+logs/stage1/rscan/zero_yukawa_R50 exit 0 want 0
+logs/stage1/rscan/build_R50_true1 exit 0 want 0
+logs/stage1/lscan/true1_L40 exit 0 want 0
+logs/stage1/rscan/zero_true1nok_R50 exit 0 want 0
+logs/stage1/rscan/build_R55_true1msign exit 0 want 0
+logs/stage1/lscan/true2_L40 exit 0 want 0
+logs/stage1/rscan/zero_true1_R50 exit 0 want 0
+logs/stage1/rscan/build_R50_true2 exit 0 want 0
+logs/stage1/lscan/true1msign_L40 exit 0 want 0
+logs/stage1/rscan/zero_true1msign_R55 exit 0 want 0
+logs/stage1/rscan/build_R55_true1nok exit 0 want 0
+logs/stage1/lscan/true1nok_L40 exit 0 want 0
+logs/stage1/rscan/zero_true2_R50 exit 0 want 0
+logs/stage1/rscan/build_R55_yukawa exit 0 want 0
+logs/stage1/lscan/yukawa_L45 exit 0 want 0
+logs/stage1/rscan/zero_true1nok_R55 exit 0 want 0
+logs/stage1/rscan/build_R60_true1msign exit 0 want 0
+logs/stage1/rscan/zero_yukawa_R55 exit 0 want 0
+logs/stage1/rscan/build_R55_true1 exit 0 want 0
+logs/stage1/lscan/true1_L45 exit 0 want 0
+logs/stage1/rscan/zero_true1msign_R60 exit 0 want 0
+logs/stage1/rscan/build_R60_true1nok exit 0 want 0
+logs/stage1/lscan/true2_L45 exit 0 want 0
+logs/stage1/rscan/zero_true1_R55 exit 0 want 0
+logs/stage1/rscan/build_R55_true2 exit 0 want 0
+logs/stage1/lscan/true1msign_L45 exit 0 want 0
+logs/stage1/rscan/zero_true1nok_R60 exit 0 want 0
+logs/stage1/rscan/zero_true2_R55 exit 0 want 0
+logs/stage1/lscan/true1nok_L45 exit 0 want 0
+logs/stage1/rscan/build_R60_yukawa exit 0 want 0
+logs/stage1/lscan/yukawa_L50 exit 0 want 0
+logs/stage1/rscan/zero_yukawa_R60 exit 0 want 0
+logs/stage1/rscan/build_R60_true1 exit 0 want 0
+logs/stage1/lscan/true1_L50 exit 0 want 0
+logs/stage1/rscan/zero_true1_R60 exit 0 want 0
+logs/stage1/rscan/build_R60_true2 exit 0 want 0
+logs/stage1/lscan/true2_L50 exit 0 want 0
+logs/stage1/rscan/zero_true2_R60 exit 0 want 0
+logs/stage1/lscan/true1msign_L50 exit 0 want 0
+logs/stage1/lscan/true1nok_L50 exit 0 want 0
+logs/stage1/scan_C6 exit 0 want 0
+logs/stage1/scan_C6_flip exit 1 want 1
+logs/stage1/scan_C6_msign exit 1 want 1
+logs/stage1/scan_C6_nok exit 1 want 1
+logs/stage1/scan_C7 exit 0 want 0
+logs/stage1/scan_C7_flip exit 1 want 1
+logs/stage1/scan_C7_msign exit 1 want 1
+logs/stage1/scan_C7_nok exit 1 want 1
+stage1 done gate=PASS lines=144 unexpected=0
+logs/stage2/build_st110_y exit 0 want 0
+logs/stage2/build_own130_y exit 0 want 0
+logs/stage2/build_own110_y exit 0 want 0
+logs/stage2/same_st110_y exit 0 want 0
+logs/stage2/same_own130_y exit 0 want 0
+logs/stage2/same_own110_y exit 0 want 0
+logs/stage2/same_st110_y_ulp exit 1 want 1
+logs/stage2/same_own130_y_ulp exit 1 want 1
+logs/stage2/same_own110_y_ulp exit 1 want 1
+logs/stage2/build_st110_t1 exit 0 want 0
+logs/stage2/build_own130_t1 exit 0 want 0
+logs/stage2/build_own110_t1 exit 0 want 0
+logs/stage2/build_st130_t1 exit 0 want 0
+logs/stage2/build_own130_t2 exit 0 want 0
+logs/stage2/build_own110_t2 exit 0 want 0
+logs/stage2/bgcheck_own130 exit 0 want 0
+logs/stage2/bgcheck_own110 exit 0 want 0
+logs/stage2/bgcheck_own130_bgq exit 1 want 1
+logs/stage2/bgcheck_own110_bgq exit 1 want 1
+logs/stage2/bgcheck_own130_bglam exit 1 want 1
+logs/stage2/bgcheck_own110_bglam exit 1 want 1
+logs/stage2/z110_st_yy exit 0 want 0
+logs/stage2/same_z110_st_yy exit 0 want 0
+logs/stage2/same_z110_st_yy_ulp exit 1 want 1
+logs/stage2/z110_L50_N451_yy exit 0 want 0
+logs/stage2/same_z110_L50_N451_yy exit 0 want 0
+logs/stage2/same_z110_L50_N451_yy_ulp exit 1 want 1
+logs/stage2/z130_L60_N541_yy exit 0 want 0
+logs/stage2/same_z130_L60_N541_yy exit 0 want 0
+logs/stage2/same_z130_L60_N541_yy_ulp exit 1 want 1
+logs/stage2/z110_st_yy_flat exit 0 want 0
+logs/stage2/same_z110_st_yy_flat exit 0 want 0
+logs/stage2/same_z110_st_yy_flat_ulp exit 1 want 1
+logs/stage2/z110_L50_N451_tt exit 0 want 0
+logs/stage2/z110_st_yy_nolog exit 0 want 0
+logs/stage2/same_z110_st_yy_nolog exit 0 want 0
+logs/stage2/same_z110_st_yy_nolog_ulp exit 1 want 1
+logs/stage2/z110_L50_N451_ty exit 0 want 0
+logs/stage2/z130_L60_N541_tt exit 0 want 0
+logs/stage2/z110_st_tt exit 0 want 0
+logs/stage2/z110_L50_N451_yt exit 0 want 0
+logs/stage2/z130_L60_N541_ty exit 0 want 0
+logs/stage2/z110_st_tt_flat exit 0 want 0
+logs/stage2/z110_L50_N451_22 exit 0 want 0
+logs/stage2/z110_st_tt_nolog exit 0 want 0
+logs/stage2/z110_L50_N451_msign exit 0 want 0
+logs/stage2/z130_L60_N541_yt exit 0 want 0
+logs/stage2/A2t_z110_L50_N451 exit 0 want 0
+logs/stage2/A2s_z110_L50_N451 exit 0 want 0
+logs/stage2/A2t_z110_L50_N451_ctrl exit 1 want 1
+logs/stage2/A2s_z110_L50_N451_ctrl exit 1 want 1
+logs/stage2/A2p_z110_L50_N451_ctrl exit 1 want 1
+logs/stage2/A5_z110_L50_N451 exit 1 want 0
+logs/stage2/A5_z110_L50_N451_identity exit 1 want 1
+logs/stage2/D_z110_L50_N451_tt_yy exit 0 want 0
+logs/stage2/D_z110_L50_N451_ty_yy exit 0 want 0
+logs/stage2/D_z110_L50_N451_yt_yy exit 0 want 0
+logs/stage2/D_z110_L50_N451_22_tt exit 0 want 0
+logs/stage2/D_z110_L50_N451_msign_tt exit 0 want 0
+logs/stage2/z130_st_tt exit 0 want 0
+logs/stage2/z130_L60_N541_22 exit 0 want 0
+logs/stage2/z110_L60_N541_yy exit 0 want 0
+logs/stage2/same_z110_L60_N541_yy exit 0 want 0
+logs/stage2/same_z110_L60_N541_yy_ulp exit 1 want 1
+logs/stage2/z130_L60_N541_msign exit 0 want 0
+logs/stage2/A2t_z130_L60_N541 exit 0 want 0
+logs/stage2/A2s_z130_L60_N541 exit 0 want 0
+logs/stage2/A2t_z130_L60_N541_ctrl exit 1 want 1
+logs/stage2/A2s_z130_L60_N541_ctrl exit 1 want 1
+logs/stage2/A2p_z130_L60_N541_ctrl exit 1 want 1
+logs/stage2/A5_z130_L60_N541 exit 1 want 0
+logs/stage2/A5_z130_L60_N541_identity exit 1 want 1
+logs/stage2/D_z130_L60_N541_tt_yy exit 0 want 0
+logs/stage2/D_z130_L60_N541_ty_yy exit 0 want 0
+logs/stage2/D_z130_L60_N541_yt_yy exit 0 want 0
+logs/stage2/D_z130_L60_N541_22_tt exit 0 want 0
+logs/stage2/D_z130_L60_N541_msign_tt exit 0 want 0
+logs/stage2/z110_L60_N541_tt exit 0 want 0
+logs/stage2/z130_L50_N451_yy exit 0 want 0
+logs/stage2/same_z130_L50_N451_yy exit 0 want 0
+logs/stage2/same_z130_L50_N451_yy_ulp exit 1 want 1
+logs/stage2/z130_L50_N451_tt exit 0 want 0
+logs/stage2/z110_L60_N541_ty exit 0 want 0
+logs/stage2/z130_L50_N451_ty exit 0 want 0
+logs/stage2/z110_L60_N541_yt exit 0 want 0
+logs/stage2/z130_L50_N451_yt exit 0 want 0
+logs/stage2/z130_L50_N451_22 exit 0 want 0
+logs/stage2/z110_L60_N541_22 exit 0 want 0
+logs/stage2/z130_L50_N451_msign exit 0 want 0
+logs/stage2/A2t_z130_L50_N451 exit 0 want 0
+logs/stage2/A2s_z130_L50_N451 exit 0 want 0
+logs/stage2/A2p_z130_L50_N451_ctrl exit 1 want 1
+logs/stage2/A5_z130_L50_N451 exit 0 want 0
+logs/stage2/A5_z130_L50_N451_identity exit 1 want 1
+logs/stage2/D_z130_L50_N451_tt_yy exit 0 want 0
+logs/stage2/D_z130_L50_N451_ty_yy exit 0 want 0
+logs/stage2/D_z130_L50_N451_yt_yy exit 0 want 0
+logs/stage2/D_z130_L50_N451_22_tt exit 0 want 0
+logs/stage2/D_z130_L50_N451_msign_tt exit 0 want 0
+logs/stage2/z110_L60_N541_msign exit 0 want 0
+logs/stage2/A2t_z110_L60_N541 exit 0 want 0
+logs/stage2/A2s_z110_L60_N541 exit 0 want 0
+logs/stage2/A2p_z110_L60_N541_ctrl exit 1 want 1
+logs/stage2/A5_z110_L60_N541 exit 1 want 0
+logs/stage2/A5_z110_L60_N541_identity exit 1 want 1
+logs/stage2/D_z110_L60_N541_tt_yy exit 0 want 0
+logs/stage2/D_z110_L60_N541_ty_yy exit 0 want 0
+logs/stage2/D_z110_L60_N541_yt_yy exit 0 want 0
+logs/stage2/D_z110_L60_N541_22_tt exit 0 want 0
+logs/stage2/D_z110_L60_N541_msign_tt exit 0 want 0
+logs/stage2/F1_flat exit 1 want 1
+logs/stage2/F1_nolog exit 1 want 1
+logs/stage2/F1_self exit 0 want 0
+logs/stage2/D_F1_flat_old exit 0 want 0
+logs/stage2/D_F1_nolog_old exit 0 want 0
+logs/stage2/T1_110 exit 0 want 0
+logs/stage2/T1_110_old exit 0 want 0
+logs/stage2/T1_110_shift exit 0 want 0
+logs/stage2/T1_130 exit 0 want 0
+stage2 done
+logs/stage2/build_st110_ms exit 0 want 0
+logs/stage2/z110_st_msign exit 0 want 0
+logs/stage2/X_st110_msign_tt exit 0 want 0
+logs/stage2/X_st110_msign_yy exit 0 want 0
+
+== stage 1: gate
+-- logs/stage1/GATE
+PASS
+
+== stage 1: tail form, Riccati integration, star ODE, Jacobian, default path, planted star (C1 to C5, B2) and mutations
+-- logs/stage1/chk_default.log
+CHECK B2[star] PASS: star residual (1205 entries) and Jacobian (10813 stored entries) against commit 6df592d: max |dF| 0.0e+00, bit-identical True
+CHECK B2[polar] PASS: polar matrix (217, 217) at s = (-5.3e-05+0.1195j) against commit 6df592d: max |dA| 0.0e+00, bit-identical True
+SUMMARY B2[star]=pass B2[polar]=pass
+-- logs/stage1/chk_jac.log
+CHECK C4[yukawa] PASS: right-boundary rows against central differences: max relative 4.16e-11 (bar 1e-07)
+CHECK C4[true1] PASS: right-boundary rows against central differences: max relative 3.13e-11 (bar 1e-07)
+CHECK C4[true2] PASS: right-boundary rows against central differences: max relative 4.92e-11 (bar 1e-07)
+SUMMARY C4[yukawa]=pass C4[true1]=pass C4[true2]=pass
+-- logs/stage1/chk_ode.log
+CHECK C3 PASS: star solver's u' (generated from the action) against the exterior Riccati form at 8 states: max |diff| 2.78e-16 (bar 1e-09)
+SUMMARY C3=pass
+-- logs/stage1/chk_ricc.log
+CHECK C2[mini bg l=0] PASS: Om = 0.85309, k = 0.5218+0.0000j: c1 -0.447377 vs numerical -0.447377 (|d| 4.0e-10, bar 1e-05); c2 +0.9475 vs +0.9475 (rel 6.0e-08, bar 0.001); error slopes true1 -2.02, true2 -3.03 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 5.6e-03 true1 9.6e-05 true2 1.6e-06; tru
+CHECK C2[mini p l=2] PASS: Om = 0.73357-0.00005j, k = 0.6796+0.0001j: c1 -0.928986 vs numerical -0.928986 (|d| 1.1e-10, bar 1e-05); c2 -4.3714 vs -4.3714 (rel 8.0e-08, bar 0.001); error slopes true1 -2.00, true2 -3.07 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 2.7e-04 true1 4.4e-04 true2 4.7e
+CHECK C2[mini q l=2] PASS: Om = 0.97261+0.00005j, k = 0.2325-0.0002j: c1 +1.428761 vs numerical +1.428761 (|d| 8.7e-10, bar 1e-05); c2 +0.2613 vs +0.2613 (rel 4.2e-07, bar 0.001); error slopes true1 -2.04, true2 -3.16 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 2.4e-02 true1 2.7e-05 true2 6.0e
+CHECK C2[1.10 bg l=0] PASS: Om = 0.43125, k = 0.9022+0.0000j: c1 -0.338429 vs numerical -0.338429 (|d| 4.1e-11, bar 1e-05); c2 -0.0588 vs -0.0588 (rel 1.7e-07, bar 0.001); error slopes true1 -2.08, true2 -2.92 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 6.6e-03 true1 6.3e-06 true2 4.3e-07; tru
+CHECK C2[1.10 p l=2] PASS: Om = 0.37842+0.00014j, k = 0.9256-0.0001j: c1 -0.267314 vs numerical -0.267314 (|d| 8.7e-10, bar 1e-05); c2 -3.5096 vs -3.5096 (rel 6.0e-08, bar 0.001); error slopes true1 -1.97, true2 -2.99 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 7.0e-03 true1 3.4e-04 true2 7.2e
+CHECK C2[1.10 q l=2] PASS: Om = 0.48408-0.00014j, k = 0.8750+0.0001j: c1 -0.422904 vs numerical -0.422904 (|d| 2.0e-09, bar 1e-05); c2 -3.2307 vs -3.2307 (rel 7.4e-08, bar 0.001); error slopes true1 -1.97, true2 -2.99 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 5.5e-03 true1 3.2e-04 true2 6.9e
+CHECK C2[1.30 bg l=0] PASS: Om = 0.43283, k = 0.9015+0.0000j: c1 +3.509879 vs numerical +3.509879 (|d| 1.5e-07, bar 1e-05); c2 -25.7926 vs -25.7932 (rel 2.3e-05, bar 0.001); error slopes true1 -1.94, true2 -3.05 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 4.3e-02 true1 2.5e-03 true2 1.0e-04; t
+CHECK C2[1.30 p l=2] PASS: Om = 0.41376+0.00010j, k = 0.9104-0.0000j: c1 +3.696311 vs numerical +3.696311 (|d| 3.0e-09, bar 1e-05); c2 -32.4288 vs -32.4291 (rel 1.1e-05, bar 0.001); error slopes true1 -1.92, true2 -2.97 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 4.4e-02 true1 3.1e-03 true2 1.
+CHECK C2[1.30 q l=2] PASS: Om = 0.45190-0.00010j, k = 0.8921+0.0001j: c1 +3.311530 vs numerical +3.311530 (|d| 2.3e-07, bar 1e-05); c2 -25.5694 vs -25.5702 (rel 3.0e-05, bar 0.001); error slopes true1 -1.95, true2 -3.13 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 4.1e-02 true1 2.5e-03 true2 8.
+SUMMARY C2[mini bg l=0]=pass C2[mini p l=2]=pass C2[mini q l=2]=pass C2[1.10 bg l=0]=pass C2[1.10 p l=2]=pass C2[1.10 q l=2]=pass C2[1.30 bg l=0]=pass C2[1.30 p l=2]=pass C2[1.30 q l=2]=pass
+-- logs/stage1/chk_starbc.log
+CHECK C5 PASS: planted mini star at R = 40 against R = 120 (true2): error of true1 over that of yukawa 4.28e-02 (bar 0.1), of true2 over true1 4.21e-02 (< 1)  [1s]
+SUMMARY C5=pass
+-- logs/stage1/chk_sym.log
+CHECK C1 PASS: 12 points of (M, k, l): max relative |c1 - sympy| 4.8e-16, |c2 - sympy| 2.6e-16 (polar form), 2.7e-15, 4.8e-15 (star form, l = 0 points); bar 1e-13
+CHECK C1b PASS: sympy c1 equals -(2 M k^2 - M + k)/k (the form of #535): residual 0
+SUMMARY C1=pass C1b=pass
+-- logs/stage1/default_default_true1.log
+CHECK B2[star] FAIL: star residual (1205 entries) and Jacobian (10814 stored entries) against commit 6df592d: max |dF| 1.4e-02, bit-identical False
+CHECK B2[polar] FAIL: polar matrix (217, 217) at s = (-5.3e-05+0.1195j) against commit 6df592d: max |dA| 9.7e+01, bit-identical False
+SUMMARY B2[star]=FAIL B2[polar]=FAIL
+MUTATION default_true1: FIRED on B2[star],B2[polar]
+-- logs/stage1/jac_jac_dm.log
+CHECK C4[yukawa] PASS: right-boundary rows against central differences: max relative 4.16e-11 (bar 1e-07)
+CHECK C4[true1] FAIL: right-boundary rows against central differences: max relative 1.61e-01 (bar 1e-07)
+CHECK C4[true2] FAIL: right-boundary rows against central differences: max relative 1.56e-01 (bar 1e-07)
+SUMMARY C4[yukawa]=pass C4[true1]=FAIL C4[true2]=FAIL
+MUTATION jac_dm: FIRED on C4[true1],C4[true2]
+-- logs/stage1/ode_ode_om.log
+CHECK C3 FAIL: star solver's u' (generated from the action) against the exterior Riccati form at 8 states: max |diff| 2.69e-02 (bar 1e-09)
+SUMMARY C3=FAIL
+MUTATION ode_om: FIRED on C3
+-- logs/stage1/ricc_msign.log
+CHECK C2[mini bg l=0] FAIL: Om = 0.85309, k = 0.5218+0.0000j: c1 -1.552623 vs numerical -0.447377 (|d| 1.1e+00, bar 1e-05); c2 +3.2726 vs +1548.2914 (rel 4.7e+02, bar 0.001); error slopes true1 -1.01, true2 -0.97 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 5.6e-03 true1 1.1e-02 true2 1.1e-02; 
+CHECK C2[mini p l=2] FAIL: Om = 0.73357-0.00005j, k = 0.6796+0.0001j: c1 -1.071014 vs numerical -0.928986 (|d| 1.4e-01, bar 1e-05); c2 -3.0009 vs +194.4683 (rel 6.6e+01, bar 0.001); error slopes true1 -0.15, true2 -0.85 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 2.7e-04 true1 9.8e-04 true2 1.
+CHECK C2[mini q l=2] FAIL: Om = 0.97261+0.00005j, k = 0.2325-0.0002j: c1 -3.428761 vs numerical +1.428761 (|d| 4.9e+00, bar 1e-05); c2 +11.9754 vs +6800.7911 (rel 5.7e+02, bar 0.001); error slopes true1 -1.00, true2 -0.97 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 2.4e-02 true1 4.9e-02 true2 
+CHECK C2[1.10 bg l=0] FAIL: Om = 0.43125, k = 0.9022+0.0000j: c1 -1.661571 vs numerical -0.338429 (|d| 1.3e+00, bar 1e-05); c2 -1.2263 vs +1852.3408 (rel 1.5e+03, bar 0.001); error slopes true1 -1.00, true2 -1.01 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 6.6e-03 true1 1.3e-02 true2 1.3e-02; 
+CHECK C2[1.10 p l=2] FAIL: Om = 0.37842+0.00014j, k = 0.9256-0.0001j: c1 -1.732686 vs numerical -0.267314 (|d| 1.5e+00, bar 1e-05); c2 -4.6189 vs +2048.0111 (rel 4.4e+02, bar 0.001); error slopes true1 -0.97, true2 -1.01 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 7.0e-03 true1 1.4e-02 true2 1
+CHECK C2[1.10 q l=2] FAIL: Om = 0.48408-0.00014j, k = 0.8750+0.0001j: c1 -1.577096 vs numerical -0.422904 (|d| 1.2e+00, bar 1e-05); c2 -4.4720 vs +1612.6377 (rel 3.6e+02, bar 0.001); error slopes true1 -0.96, true2 -1.02 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 5.5e-03 true1 1.1e-02 true2 1
+CHECK C2[1.30 bg l=0] FAIL: Om = 0.43283, k = 0.9015+0.0000j: c1 -5.509879 vs numerical +3.509879 (|d| 9.0e+00, bar 1e-05); c2 -33.7930 vs +12601.8676 (rel 3.7e+02, bar 0.001); error slopes true1 -0.97, true2 -1.02 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 4.3e-02 true1 8.8e-02 true2 9.1e-02
+CHECK C2[1.30 p l=2] FAIL: Om = 0.41376+0.00010j, k = 0.9104-0.0000j: c1 -5.696311 vs numerical +3.696311 (|d| 9.4e+00, bar 1e-05); c2 -40.2733 vs +13117.2412 (rel 3.3e+02, bar 0.001); error slopes true1 -0.96, true2 -1.02 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 4.4e-02 true1 9.1e-02 true2
+CHECK C2[1.30 q l=2] FAIL: Om = 0.45190-0.00010j, k = 0.8921+0.0001j: c1 -5.311530 vs numerical +3.311530 (|d| 8.6e+00, bar 1e-05); c2 -33.7393 vs +12046.7128 (rel 3.6e+02, bar 0.001); error slopes true1 -0.96, true2 -1.02 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 4.1e-02 true1 8.4e-02 true2
+SUMMARY C2[mini bg l=0]=FAIL C2[mini p l=2]=FAIL C2[mini q l=2]=FAIL C2[1.10 bg l=0]=FAIL C2[1.10 p l=2]=FAIL C2[1.10 q l=2]=FAIL C2[1.30 bg l=0]=FAIL C2[1.30 p l=2]=FAIL C2[1.30 q l=2]=FAIL
+MUTATION msign: FIRED on C2[mini bg l=0],C2[mini p l=2],C2[mini q l=2],C2[1.10 bg l=0],C2[1.10 p l=2],C2[1.10 q l=2],C2[1.30 bg l=0],C2[1.30 p l=2],C2[1.30 q l=2]
+-- logs/stage1/ricc_nok.log
+CHECK C2[mini bg l=0] FAIL: Om = 0.85309, k = 0.5218+0.0000j: c1 -0.711659 vs numerical -0.447377 (|d| 2.6e-01, bar 1e-05); c2 +0.9475 vs +370.9416 (rel 3.7e+02, bar 0.001); error slopes true1 -1.05, true2 -1.00 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 5.6e-03 true1 2.7e-03 true2 2.6e-03; t
+CHECK C2[mini p l=2] FAIL: Om = 0.73357-0.00005j, k = 0.6796+0.0001j: c1 -0.951738 vs numerical -0.928986 (|d| 2.3e-02, bar 1e-05); c2 -4.3714 vs +27.4811 (rel 7.3e+00, bar 0.001); error slopes true1 -3.04, true2 -1.01 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 2.7e-04 true1 2.1e-04 true2 2.3
+CHECK C2[mini q l=2] FAIL: Om = 0.97261+0.00005j, k = 0.2325-0.0002j: c1 -0.435411 vs numerical +1.428761 (|d| 1.9e+00, bar 1e-05); c2 +0.2613 vs +2610.1011 (rel 2.6e+03, bar 0.001); error slopes true1 -1.00, true2 -1.00 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 2.4e-02 true1 1.9e-02 true2 1
+CHECK C2[1.10 bg l=0] FAIL: Om = 0.43125, k = 0.9022+0.0000j: c1 -0.403110 vs numerical -0.338429 (|d| 6.5e-02, bar 1e-05); c2 -0.0588 vs +90.4946 (rel 9.1e+01, bar 0.001); error slopes true1 -0.99, true2 -1.00 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 6.6e-03 true1 6.4e-04 true2 6.5e-04; tr
+CHECK C2[1.10 p l=2] FAIL: Om = 0.37842+0.00014j, k = 0.9256-0.0001j: c1 -0.321801 vs numerical -0.267314 (|d| 5.4e-02, bar 1e-05); c2 -3.5096 vs +72.7728 (rel 2.2e+01, bar 0.001); error slopes true1 -0.21, true2 -1.05 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 7.0e-03 true1 2.0e-04 true2 5.5
+CHECK C2[1.10 q l=2] FAIL: Om = 0.48408-0.00014j, k = 0.8750+0.0001j: c1 -0.495029 vs numerical -0.422904 (|d| 7.2e-02, bar 1e-05); c2 -3.2307 vs +97.7435 (rel 3.1e+01, bar 0.001); error slopes true1 +0.68, true2 -1.04 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 5.5e-03 true1 4.1e-04 true2 7.3
+CHECK C2[1.30 bg l=0] FAIL: Om = 0.43283, k = 0.9015+0.0000j: c1 +3.065552 vs numerical +3.509879 (|d| 4.4e-01, bar 1e-05); c2 -25.7926 vs +596.2646 (rel 2.4e+01, bar 0.001); error slopes true1 -0.08, true2 -1.09 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 4.3e-02 true1 2.0e-03 true2 4.5e-03; 
+CHECK C2[1.30 p l=2] FAIL: Om = 0.41376+0.00010j, k = 0.9104-0.0000j: c1 +3.275458 vs numerical +3.696311 (|d| 4.2e-01, bar 1e-05); c2 -32.4288 vs +556.7653 (rel 1.8e+01, bar 0.001); error slopes true1 -0.87, true2 -1.15 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 4.4e-02 true1 1.1e-03 true2 4
+CHECK C2[1.30 q l=2] FAIL: Om = 0.45190-0.00010j, k = 0.8921+0.0001j: c1 +2.846191 vs numerical +3.311530 (|d| 4.7e-01, bar 1e-05); c2 -25.5694 vs +625.9043 (rel 2.5e+01, bar 0.001); error slopes true1 -0.04, true2 -1.07 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 4.1e-02 true1 2.2e-03 true2 4
+SUMMARY C2[mini bg l=0]=FAIL C2[mini p l=2]=FAIL C2[mini q l=2]=FAIL C2[1.10 bg l=0]=FAIL C2[1.10 p l=2]=FAIL C2[1.10 q l=2]=FAIL C2[1.30 bg l=0]=FAIL C2[1.30 p l=2]=FAIL C2[1.30 q l=2]=FAIL
+MUTATION nok: FIRED on C2[mini bg l=0],C2[mini p l=2],C2[mini q l=2],C2[1.10 bg l=0],C2[1.10 p l=2],C2[1.10 q l=2],C2[1.30 bg l=0],C2[1.30 p l=2],C2[1.30 q l=2]
+-- logs/stage1/ricc_ric_f.log
+CHECK C2[mini bg l=0] FAIL: Om = 0.85309, k = 0.5218+0.0000j: c1 -0.447377 vs numerical -1.552623 (|d| 1.1e+00, bar 1e-05); c2 +0.9475 vs -1544.0713 (rel 1.5e+03, bar 0.001); error slopes true1 -0.96, true2 -0.98 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 5.2e-03 true1 1.1e-02 true2 1.1e-02; 
+CHECK C2[mini p l=2] FAIL: Om = 0.73357-0.00005j, k = 0.6796+0.0001j: c1 -0.928986 vs numerical -1.071014 (|d| 1.4e-01, bar 1e-05); c2 -4.3714 vs -201.8405 (rel 4.5e+01, bar 0.001); error slopes true1 -1.20, true2 -0.82 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 1.0e-03 true1 1.7e-03 true2 1.
+CHECK C2[mini q l=2] FAIL: Om = 0.97261+0.00005j, k = 0.2325-0.0002j: c1 +1.428761 vs numerical -3.428760 (|d| 4.9e+00, bar 1e-05); c2 +0.2613 vs -6788.5552 (rel 6.8e+03, bar 0.001); error slopes true1 -0.98, true2 -0.98 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 2.3e-02 true1 4.8e-02 true2 4
+CHECK C2[1.10 bg l=0] FAIL: Om = 0.43125, k = 0.9022+0.0000j: c1 -0.338429 vs numerical -1.661571 (|d| 1.3e+00, bar 1e-05); c2 -0.0588 vs -1853.6260 (rel 1.9e+03, bar 0.001); error slopes true1 -1.01, true2 -1.01 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 6.7e-03 true1 1.3e-02 true2 1.3e-02; 
+CHECK C2[1.10 p l=2] FAIL: Om = 0.37842+0.00014j, k = 0.9256-0.0001j: c1 -0.267314 vs numerical -1.732686 (|d| 1.5e+00, bar 1e-05); c2 -3.5096 vs -2056.1396 (rel 5.8e+02, bar 0.001); error slopes true1 -1.04, true2 -1.01 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 7.8e-03 true1 1.5e-02 true2 1
+CHECK C2[1.10 q l=2] FAIL: Om = 0.48408-0.00014j, k = 0.8750+0.0001j: c1 -0.422904 vs numerical -1.577096 (|d| 1.2e+00, bar 1e-05); c2 -3.2307 vs -1620.3404 (rel 5.0e+02, bar 0.001); error slopes true1 -1.05, true2 -1.01 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 6.2e-03 true1 1.2e-02 true2 1
+CHECK C2[1.30 bg l=0] FAIL: Om = 0.43283, k = 0.9015+0.0000j: c1 +3.509879 vs numerical -5.509879 (|d| 9.0e+00, bar 1e-05); c2 -25.7926 vs -12661.4535 (rel 4.9e+02, bar 0.001); error slopes true1 -1.06, true2 -1.02 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 4.9e-02 true1 9.4e-02 true2 9.1e-02
+CHECK C2[1.30 p l=2] FAIL: Om = 0.41376+0.00010j, k = 0.9104-0.0000j: c1 +3.696311 vs numerical -5.696311 (|d| 9.4e+00, bar 1e-05); c2 -32.4288 vs -13189.9436 (rel 4.1e+02, bar 0.001); error slopes true1 -1.07, true2 -1.02 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 5.1e-02 true1 9.8e-02 true2
+CHECK C2[1.30 q l=2] FAIL: Om = 0.45190-0.00010j, k = 0.8921+0.0001j: c1 +3.311530 vs numerical -5.311530 (|d| 8.6e+00, bar 1e-05); c2 -25.5694 vs -12106.0219 (rel 4.7e+02, bar 0.001); error slopes true1 -1.06, true2 -1.02 (expected -2, -3 +- 0.3); |err| at r = 100 yukawa 4.7e-02 true1 9.0e-02 true2
+SUMMARY C2[mini bg l=0]=FAIL C2[mini p l=2]=FAIL C2[mini q l=2]=FAIL C2[1.10 bg l=0]=FAIL C2[1.10 p l=2]=FAIL C2[1.10 q l=2]=FAIL C2[1.30 bg l=0]=FAIL C2[1.30 p l=2]=FAIL C2[1.30 q l=2]=FAIL
+MUTATION ric_f: FIRED on C2[mini bg l=0],C2[mini p l=2],C2[mini q l=2],C2[1.10 bg l=0],C2[1.10 p l=2],C2[1.10 q l=2],C2[1.30 bg l=0],C2[1.30 p l=2],C2[1.30 q l=2]
+-- logs/stage1/starbc_msign.log
+CHECK C5 FAIL: planted mini star at R = 40 against R = 120 (true2): error of true1 over that of yukawa 1.96e+00 (bar 0.1), of true2 over true1 9.28e-01 (< 1)  [1s]
+SUMMARY C5=FAIL
+MUTATION msign: FIRED on C5
+-- logs/stage1/starbc_nok.log
+CHECK C5 FAIL: planted mini star at R = 40 against R = 120 (true2): error of true1 over that of yukawa 5.01e-01 (bar 0.1), of true2 over true1 9.18e-01 (< 1)  [1s]
+SUMMARY C5=FAIL
+MUTATION nok: FIRED on C5
+-- logs/stage1/sym_msign.log
+CHECK C1 FAIL: 12 points of (M, k, l): max relative |c1 - sympy| 3.8e+00, |c2 - sympy| 2.3e+00 (polar form), 3.4e+00, 2.3e+00 (star form, l = 0 points); bar 1e-13
+CHECK C1b PASS: sympy c1 equals -(2 M k^2 - M + k)/k (the form of #535): residual 0
+SUMMARY C1=FAIL C1b=pass
+MUTATION msign: FIRED on C1
+-- logs/stage1/sym_nok.log
+CHECK C1 FAIL: 12 points of (M, k, l): max relative |c1 - sympy| 1.3e+00, |c2 - sympy| 2.6e-16 (polar form), 1.3e+00, 4.8e-15 (star form, l = 0 points); bar 1e-13
+CHECK C1b PASS: sympy c1 equals -(2 M k^2 - M + k)/k (the form of #535): residual 0
+SUMMARY C1=FAIL C1b=pass
+MUTATION nok: FIRED on C1
+-- logs/stage1/sym_sym_eq.log
+CHECK C1 FAIL: 12 points of (M, k, l): max relative |c1 - sympy| 9.4e+00, |c2 - sympy| 3.0e+01 (polar form), 3.9e+00, 3.0e+01 (star form, l = 0 points); bar 1e-13
+CHECK C1b FAIL: sympy c1 equals -(2 M k^2 - M + k)/k (the form of #535): residual M*k - M/k
+SUMMARY C1=FAIL C1b=FAIL
+MUTATION sym_eq: FIRED on C1,C1b
+
+== stage 1: B1 (the default path reproduces #501's logs) and B3 (the mini star and zero rebuilt bit for bit)
+-- logs/stage1/b1_110.log
+CHECK B1_110 PASS: 4 lines of the default path against 4 of H_L50_N451.log
+SUMMARY B1_110=pass
+-- logs/stage1/b1_110_L60.log
+CHECK B1_110b PASS: 4 lines of the default path against 4 of H_L60_N541.log
+SUMMARY B1_110b=pass
+-- logs/stage1/b1_110_snap2.log
+CHECK B1_110 FAIL: 4 lines of the default path against 4 of H_L50_N451.log; first difference: '  it 0: s = 1.441064194942e-04 +5.283094192244e-02i  |ds| = 3.09e-05' vs '  it 0: s = 1.441064190567e-04 +5.283094220504e-02i  |ds| = 3.09e-05'
+SUMMARY B1_110=FAIL
+MUTATION snap2: FIRED on B1_110
+-- logs/stage1/b1_130.log
+CHECK B1_130 PASS: 3 lines of the default path against 3 of G_L60_N541.log
+SUMMARY B1_130=pass
+-- logs/stage1/b1_130_L50.log
+CHECK B1_130b PASS: 3 lines of the default path against 3 of G_L50_N451.log
+SUMMARY B1_130b=pass
+-- logs/stage1/b1_130_snap2.log
+CHECK B1_130 FAIL: 3 lines of the default path against 3 of G_L60_N541.log; first difference: '  it 0: s = 9.926838519461e-05 +1.906807294524e-02i  |ds| = 2.71e-08' vs '  it 0: s = 9.926838543685e-05 +1.906807296611e-02i  |ds| = 2.70e-08'
+SUMMARY B1_130=FAIL
+MUTATION snap2: FIRED on B1_130
+-- logs/stage1/build_mini_R60.log
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 7.3e-15 6.0e-14 5.1e-14 4.3e-14 (bar 1e-10); omega 0.0e+00
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 9.4e-15 6.0e-14 5.1e-14 4.3e-14 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 1.04e-11 7.68e-13 2.25e-13 1.08e-11 (bar 1e-07)
+CHECK P1 PASS: mini profile against #501's own mini star at the nodes (psi, u, m, nu), relative 7.7e-13 1.0e-11 3.0e-12 7.5e-12 (bar 1e-08); M 0.6330008427 vs 0.6330008427
+SUMMARY X2=pass X4=pass X5=pass X6=pass P1=pass
+-- logs/stage1/same_mini_R60.log
+CHECK B3_mini_R60 PASS: /home/nathan/Source/negative-mass-raw/I535-rpi5/data/stage1/mini_R60.npz against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/stage1/mini_R60.npz: 11 arrays compared, differing: none
+SUMMARY B3_mini_R60=pass
+-- logs/stage1/same_mini_R60_raw16000.log
+CHECK B3_mini_R60_raw16000 PASS: /home/nathan/Source/negative-mass-raw/I535-rpi5/data/stage1/mini_R60_raw16000.npz against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/stage1/mini_R60_raw16000.npz: 5 arrays compared, differing: none
+SUMMARY B3_mini_R60_raw16000=pass
+-- logs/stage1/same_mini_R60_raw16000_ulp.log
+CHECK B3_mini_R60_raw16000 FAIL: /home/nathan/Source/negative-mass-raw/I535-rpi5/data/stage1/mini_R60_raw16000.npz against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/stage1/mini_R60_raw16000.npz: 5 arrays compared, differing: ['Y']
+SUMMARY B3_mini_R60_raw16000=FAIL
+MUTATION same_ulp: FIRED on B3_mini_R60_raw16000
+-- logs/stage1/same_mini_R60_ulp.log
+CHECK B3_mini_R60 FAIL: /home/nathan/Source/negative-mass-raw/I535-rpi5/data/stage1/mini_R60.npz against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/stage1/mini_R60.npz: 11 arrays compared, differing: ['Y']
+SUMMARY B3_mini_R60=FAIL
+MUTATION same_ulp: FIRED on B3_mini_R60
+-- logs/stage1/same_zero_mini_R60.log
+CHECK B3_zero PASS: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/mini_R60.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/mini_R60.json: identical True; s = -5.353578764500e-05 +1.195191191819e-01i, |d s| 0.00e+00
+SUMMARY B3_zero=pass
+-- logs/stage1/same_zero_mini_R60_ulp.log
+CHECK B3_zero FAIL: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/mini_R60.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/mini_R60.json: identical False; s = -5.353578764500e-05 +1.195191191819e-01i, |d s| 1.39e-17
+SUMMARY B3_zero=FAIL
+MUTATION same_ulp: FIRED on B3_zero
+-- logs/stage1/zero_mini_R60.log
+RESULT bg=mini_R60.npz N=441 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = -5.353578764500e-05 +1.195191191819e-01i constraint residual 3.09e-10  [31.2s]
+SUMMARY 
+
+== stage 1: C6 and C7, scans of the planted zero files and their mutations
+-- logs/stage1/scan_C6.log
+CHECK C6a[true1] PASS: |s_true1 - s6| does not rise with L beyond 1e-08: 7.76e-06 1.40e-06 2.32e-07 3.92e-08 9.75e-09 5.55e-09 4.98e-09
+CHECK C6b[true1] PASS: |s_true1 - s6| at L = 50: 4.98e-09 (bar 1e-08)
+CHECK C6c[true1] PASS: spread over L of true1 7.75e-06 times 30 <= that of yukawa 9.15e-04
+CHECK C6a[true2] PASS: |s_true2 - s6| does not rise with L beyond 1e-08: 1.06e-06 1.58e-07 2.52e-08 7.41e-09 5.20e-09 4.98e-09 4.91e-09
+CHECK C6b[true2] PASS: |s_true2 - s6| at L = 50: 4.91e-09 (bar 1e-08)
+CHECK C6c[true2] PASS: spread over L of true2 1.05e-06 times 30 <= that of yukawa 9.15e-04
+SUMMARY C6a[true1]=pass C6b[true1]=pass C6c[true1]=pass C6a[true2]=pass C6b[true2]=pass C6c[true2]=pass
+-- logs/stage1/scan_C6_flip.log
+CHECK C6a[true1] FAIL: |s_true1 - s6| does not rise with L beyond 1e-08: 9.23e-05 9.86e-05 9.98e-05 1.00e-04 1.00e-04 1.00e-04 1.00e-04
+CHECK C6b[true1] FAIL: |s_true1 - s6| at L = 50: 1.00e-04 (bar 1e-08)
+CHECK C6c[true1] PASS: spread over L of true1 7.75e-06 times 30 <= that of yukawa 9.15e-04
+CHECK C6a[true2] FAIL: |s_true2 - s6| does not rise with L beyond 1e-08: 9.90e-05 9.98e-05 1.00e-04 1.00e-04 1.00e-04 1.00e-04 1.00e-04
+CHECK C6b[true2] FAIL: |s_true2 - s6| at L = 50: 1.00e-04 (bar 1e-08)
+CHECK C6c[true2] PASS: spread over L of true2 1.05e-06 times 30 <= that of yukawa 9.15e-04
+SUMMARY C6a[true1]=FAIL C6b[true1]=FAIL C6c[true1]=pass C6a[true2]=FAIL C6b[true2]=FAIL C6c[true2]=pass
+MUTATION scan_flip: FIRED on C6a[true1],C6b[true1],C6a[true2],C6b[true2]
+-- logs/stage1/scan_C6_msign.log
+CHECK C6a[true1msign] PASS: |s_true1msign - s6| does not rise with L beyond 1e-08: 1.42e-03 3.44e-04 7.43e-05 1.43e-05 2.49e-06 4.07e-07 6.60e-08
+CHECK C6b[true1msign] FAIL: |s_true1msign - s6| at L = 50: 6.60e-08 (bar 1e-08)
+CHECK C6c[true1msign] FAIL: spread over L of true1msign 1.42e-03 times 30 <= that of yukawa 9.15e-04
+SUMMARY C6a[true1msign]=pass C6b[true1msign]=FAIL C6c[true1msign]=FAIL
+-- logs/stage1/scan_C6_nok.log
+CHECK C6a[true1nok] PASS: |s_true1nok - s6| does not rise with L beyond 1e-08: 7.54e-04 1.77e-04 3.66e-05 6.78e-06 1.15e-06 1.86e-07 3.19e-08
+CHECK C6b[true1nok] FAIL: |s_true1nok - s6| at L = 50: 3.19e-08 (bar 1e-08)
+CHECK C6c[true1nok] FAIL: spread over L of true1nok 7.54e-04 times 30 <= that of yukawa 9.15e-04
+SUMMARY C6a[true1nok]=pass C6b[true1nok]=FAIL C6c[true1nok]=FAIL
+-- logs/stage1/scan_C7.log
+CHECK C7a[true1] PASS: |s_true1 - s6| over |s_yukawa - s6| at the 4 values of R where the latter exceeds 1e-07: 0.088 0.098 0.051 0.041 (bar 0.15)
+CHECK C7b[true1] PASS: |s_true1 - s6| at R = 60: 4.97e-09 (bar 1e-08)
+CHECK C7c[true1] PASS: spread over R of true1 1.75e-03 times 10 <= that of yukawa 4.29e-02
+CHECK C7a[true2] PASS: |s_true2 - s6| over |s_yukawa - s6| at the 4 values of R where the latter exceeds 1e-07: 0.005 0.005 0.002 0.002 (bar 0.15)
+CHECK C7b[true2] PASS: |s_true2 - s6| at R = 60: 4.92e-09 (bar 1e-08)
+CHECK C7c[true2] PASS: spread over R of true2 8.74e-05 times 10 <= that of yukawa 4.29e-02
+SUMMARY C7a[true1]=pass C7b[true1]=pass C7c[true1]=pass C7a[true2]=pass C7b[true2]=pass C7c[true2]=pass
+-- logs/stage1/scan_C7_flip.log
+CHECK C7a[true1] FAIL: |s_true1 - s6| over |s_yukawa - s6| at the 7 values of R where the latter exceeds 1e-07: 0.102 0.102 0.054 0.042 1.000 1.000 1.000 (bar 0.15)
+CHECK C7b[true1] FAIL: |s_true1 - s6| at R = 60: 1.00e-04 (bar 1e-08)
+CHECK C7c[true1] PASS: spread over R of true1 1.75e-03 times 10 <= that of yukawa 4.29e-02
+CHECK C7a[true2] FAIL: |s_true2 - s6| over |s_yukawa - s6| at the 7 values of R where the latter exceeds 1e-07: 0.056 0.023 0.009 0.003 1.000 1.000 1.000 (bar 0.15)
+CHECK C7b[true2] FAIL: |s_true2 - s6| at R = 60: 1.00e-04 (bar 1e-08)
+CHECK C7c[true2] PASS: spread over R of true2 8.74e-05 times 10 <= that of yukawa 4.29e-02
+SUMMARY C7a[true1]=FAIL C7b[true1]=FAIL C7c[true1]=pass C7a[true2]=FAIL C7b[true2]=FAIL C7c[true2]=pass
+MUTATION scan_flip: FIRED on C7a[true1],C7b[true1],C7a[true2],C7b[true2]
+-- logs/stage1/scan_C7_msign.log
+CHECK C7a[true1msign] FAIL: |s_true1msign - s6| over |s_yukawa - s6| at the 4 values of R where the latter exceeds 1e-07: 1.453 2.450 0.990 1.042 (bar 0.15)
+CHECK C7b[true1msign] FAIL: |s_true1msign - s6| at R = 60: 6.60e-08 (bar 1e-08)
+CHECK C7c[true1msign] FAIL: spread over R of true1msign 4.47e-02 times 10 <= that of yukawa 4.29e-02
+SUMMARY C7a[true1msign]=FAIL C7b[true1msign]=FAIL C7c[true1msign]=FAIL
+-- logs/stage1/scan_C7_nok.log
+CHECK C7a[true1nok] FAIL: |s_true1nok - s6| over |s_yukawa - s6| at the 4 values of R where the latter exceeds 1e-07: 0.620 0.689 0.693 0.466 (bar 0.15)
+CHECK C7b[true1nok] FAIL: |s_true1nok - s6| at R = 60: 3.20e-08 (bar 1e-08)
+CHECK C7c[true1nok] FAIL: spread over R of true1nok 2.00e-02 times 10 <= that of yukawa 4.29e-02
+SUMMARY C7a[true1nok]=FAIL C7b[true1nok]=FAIL C7c[true1nok]=FAIL
+
+== stage 1: the planted zeros (L scan, R scan)
+-- logs/stage1/lscan/true1_L20.log
+RESULT bg=mini_R60.npz N=181 L=20.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=None: s = -5.447656084020e-05 +1.195267818876e-01i constraint residual 1.46e-13  [4.8s]
+-- logs/stage1/lscan/true1_L25.log
+RESULT bg=mini_R60.npz N=225 L=25.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=None: s = -5.371779082304e-05 +1.195204697252e-01i constraint residual 5.30e-14  [5.6s]
+-- logs/stage1/lscan/true1_L30.log
+RESULT bg=mini_R60.npz N=271 L=30.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=None: s = -5.356533825146e-05 +1.195193104085e-01i constraint residual 1.07e-13  [8.0s]
+-- logs/stage1/lscan/true1_L35.log
+RESULT bg=mini_R60.npz N=315 L=35.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=None: s = -5.353969028500e-05 +1.195191189256e-01i constraint residual 8.98e-13  [12.9s]
+-- logs/stage1/lscan/true1_L40.log
+RESULT bg=mini_R60.npz N=361 L=40.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=None: s = -5.353575714184e-05 +1.195190897231e-01i constraint residual 1.37e-11  [19.0s]
+-- logs/stage1/lscan/true1_L45.log
+RESULT bg=mini_R60.npz N=405 L=45.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=None: s = -5.353516228532e-05 +1.195190855491e-01i constraint residual 9.55e-12  [24.5s]
+-- logs/stage1/lscan/true1_L50.log
+RESULT bg=mini_R60.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=None: s = -5.353516311231e-05 +1.195190849796e-01i constraint residual 5.58e-11  [25.2s]
+-- logs/stage1/lscan/true1msign_L20.log
+RESULT bg=mini_R60.npz N=181 L=20.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=msign: s = -7.114485018390e-05 +1.209386340230e-01i constraint residual 9.08e-14  [5.4s]
+-- logs/stage1/lscan/true1msign_L25.log
+RESULT bg=mini_R60.npz N=225 L=25.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=msign: s = -5.882741573495e-05 +1.198629128051e-01i constraint residual 1.16e-14  [6.3s]
+-- logs/stage1/lscan/true1msign_L30.log
+RESULT bg=mini_R60.npz N=271 L=30.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=msign: s = -5.493289222195e-05 +1.195933392785e-01i constraint residual 1.02e-13  [8.9s]
+-- logs/stage1/lscan/true1msign_L35.log
+RESULT bg=mini_R60.npz N=315 L=35.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=msign: s = -5.385383081895e-05 +1.195333553444e-01i constraint residual 7.26e-13  [13.6s]
+-- logs/stage1/lscan/true1msign_L40.log
+RESULT bg=mini_R60.npz N=361 L=40.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=msign: s = -5.359905119759e-05 +1.195215715423e-01i constraint residual 8.57e-13  [18.3s]
+-- logs/stage1/lscan/true1msign_L45.log
+RESULT bg=mini_R60.npz N=405 L=45.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=msign: s = -5.354670068427e-05 +1.195194863879e-01i constraint residual 7.92e-12  [25.3s]
+-- logs/stage1/lscan/true1msign_L50.log
+RESULT bg=mini_R60.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=msign: s = -5.353728959851e-05 +1.195191459841e-01i constraint residual 1.83e-10  [18.9s]
+-- logs/stage1/lscan/true1nok_L20.log
+RESULT bg=mini_R60.npz N=181 L=20.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=nok: s = -6.352058922828e-05 +1.202731914931e-01i constraint residual 6.77e-14  [5.1s]
+-- logs/stage1/lscan/true1nok_L25.log
+RESULT bg=mini_R60.npz N=225 L=25.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=nok: s = -5.645720901187e-05 +1.196960862469e-01i constraint residual 5.96e-14  [6.4s]
+-- logs/stage1/lscan/true1nok_L30.log
+RESULT bg=mini_R60.npz N=271 L=30.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=nok: s = -5.426691592902e-05 +1.195557209413e-01i constraint residual 3.88e-14  [9.4s]
+-- logs/stage1/lscan/true1nok_L35.log
+RESULT bg=mini_R60.npz N=315 L=35.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=nok: s = -5.369367377640e-05 +1.195258609814e-01i constraint residual 9.53e-13  [15.3s]
+-- logs/stage1/lscan/true1nok_L40.log
+RESULT bg=mini_R60.npz N=361 L=40.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=nok: s = -5.356566373903e-05 +1.195202305529e-01i constraint residual 4.51e-12  [20.0s]
+-- logs/stage1/lscan/true1nok_L45.log
+RESULT bg=mini_R60.npz N=405 L=45.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=nok: s = -5.354050409547e-05 +1.195192656345e-01i constraint residual 2.54e-11  [17.4s]
+-- logs/stage1/lscan/true1nok_L50.log
+RESULT bg=mini_R60.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=yukawa tmut=nok: s = -5.353558992956e-05 +1.195191118875e-01i constraint residual 2.75e-10  [19.6s]
+-- logs/stage1/lscan/true2_L20.log
+RESULT bg=mini_R60.npz N=181 L=20.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=yukawa tmut=None: s = -5.373941665959e-05 +1.195201190041e-01i constraint residual 1.44e-13  [3.8s]
+-- logs/stage1/lscan/true2_L25.log
+RESULT bg=mini_R60.npz N=225 L=25.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=yukawa tmut=None: s = -5.357595060753e-05 +1.195192320915e-01i constraint residual 1.27e-13  [5.4s]
+-- logs/stage1/lscan/true2_L30.log
+RESULT bg=mini_R60.npz N=271 L=30.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=yukawa tmut=None: s = -5.354096057655e-05 +1.195191044977e-01i constraint residual 5.56e-13  [8.3s]
+-- logs/stage1/lscan/true2_L35.log
+RESULT bg=mini_R60.npz N=315 L=35.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=yukawa tmut=None: s = -5.353584136802e-05 +1.195190873618e-01i constraint residual 1.93e-12  [14.0s]
+-- logs/stage1/lscan/true2_L40.log
+RESULT bg=mini_R60.npz N=361 L=40.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=yukawa tmut=None: s = -5.353518053188e-05 +1.195190851958e-01i constraint residual 1.85e-12  [19.0s]
+-- logs/stage1/lscan/true2_L45.log
+RESULT bg=mini_R60.npz N=405 L=45.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=yukawa tmut=None: s = -5.353508137251e-05 +1.195190849840e-01i constraint residual 3.54e-11  [26.7s]
+-- logs/stage1/lscan/true2_L50.log
+RESULT bg=mini_R60.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=yukawa tmut=None: s = -5.353547525838e-05 +1.195190848888e-01i constraint residual 2.94e-10  [23.7s]
+-- logs/stage1/lscan/yukawa_L20.log
+RESULT bg=mini_R60.npz N=181 L=20.0 rfar=2000.0 tail=yukawa mutate=None: s = -6.523608978289e-05 +1.204340509393e-01i constraint residual 5.04e-14  [6.7s]
+-- logs/stage1/lscan/yukawa_L25.log
+RESULT bg=mini_R60.npz N=225 L=25.0 rfar=2000.0 tail=yukawa mutate=None: s = -5.700049387227e-05 +1.197355950530e-01i constraint residual 3.46e-14  [7.0s]
+-- logs/stage1/lscan/yukawa_L30.log
+RESULT bg=mini_R60.npz N=271 L=30.0 rfar=2000.0 tail=yukawa mutate=None: s = -5.441664990690e-05 +1.195643539781e-01i constraint residual 2.74e-14  [7.9s]
+-- logs/stage1/lscan/yukawa_L35.log
+RESULT bg=mini_R60.npz N=315 L=35.0 rfar=2000.0 tail=yukawa mutate=None: s = -5.372874414871e-05 +1.195275315232e-01i constraint residual 7.76e-13  [13.5s]
+-- logs/stage1/lscan/yukawa_L40.log
+RESULT bg=mini_R60.npz N=361 L=40.0 rfar=2000.0 tail=yukawa mutate=None: s = -5.357280766139e-05 +1.195205226111e-01i constraint residual 4.75e-12  [22.5s]
+-- logs/stage1/lscan/yukawa_L45.log
+RESULT bg=mini_R60.npz N=405 L=45.0 rfar=2000.0 tail=yukawa mutate=None: s = -5.354181379941e-05 +1.195193128575e-01i constraint residual 2.73e-11  [25.8s]
+-- logs/stage1/lscan/yukawa_L50.log
+RESULT bg=mini_R60.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = -5.353588326248e-05 +1.195191191066e-01i constraint residual 2.36e-10  [23.6s]
+-- logs/stage1/rscan/zero_true1_R30.log
+RESULT bg=mini_R30_true1.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = 1.023064385344e-04 +1.195232233342e-01i constraint residual 1.16e-04  [29.2s]
+-- logs/stage1/rscan/zero_true1_R35.log
+RESULT bg=mini_R35_true1.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = -4.741448071686e-04 +1.194604662967e-01i constraint residual 3.02e-04  [33.8s]
+-- logs/stage1/rscan/zero_true1_R40.log
+RESULT bg=mini_R40_true1.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = -6.339969807255e-04 +1.194034788275e-01i constraint residual 4.13e-04  [33.6s]
+-- logs/stage1/rscan/zero_true1_R45.log
+RESULT bg=mini_R45_true1.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = 1.582216342724e-03 +1.189001699615e-01i constraint residual 1.30e-03  [34.2s]
+-- logs/stage1/rscan/zero_true1_R50.log
+RESULT bg=mini_R50_true1.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = -5.353509855290e-05 +1.195190849953e-01i constraint residual 1.26e-11  [35.8s]
+-- logs/stage1/rscan/zero_true1_R55.log
+RESULT bg=mini_R55_true1.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = -5.353479041164e-05 +1.195190849879e-01i constraint residual 2.28e-10  [36.6s]
+-- logs/stage1/rscan/zero_true1_R60.log
+RESULT bg=mini_R60_true1.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = -5.353516218615e-05 +1.195190849697e-01i constraint residual 5.12e-11  [25.0s]
+-- logs/stage1/rscan/zero_true1msign_R30.log
+RESULT bg=mini_R30_true1msign.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=msign: s = 2.402561642809e-03 +1.187655672543e-01i constraint residual 2.08e-03  [33.3s]
+-- logs/stage1/rscan/zero_true1msign_R35.log
+RESULT bg=mini_R35_true1msign.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=msign: s = -9.098497236856e-03 +1.250318392392e-01i constraint residual 8.21e-03  [119.5s]
+-- logs/stage1/rscan/zero_true1msign_R40.log
+RESULT bg=mini_R40_true1msign.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=msign: s = -1.099845986868e-02 +1.229503800808e-01i constraint residual 8.07e-03  [113.8s]
+-- logs/stage1/rscan/zero_true1msign_R45.log
+RESULT bg=mini_R45_true1msign.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=msign: s = 3.174552969872e-02 +1.509916569010e-01i constraint residual 1.81e-02  [47.0s]
+-- logs/stage1/rscan/zero_true1msign_R50.log
+RESULT bg=mini_R50_true1msign.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=msign: s = -5.353681923832e-05 +1.195191460131e-01i constraint residual 1.66e-10  [34.5s]
+-- logs/stage1/rscan/zero_true1msign_R55.log
+RESULT bg=mini_R55_true1msign.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=msign: s = -5.353692454590e-05 +1.195191459871e-01i constraint residual 9.15e-11  [32.6s]
+-- logs/stage1/rscan/zero_true1msign_R60.log
+RESULT bg=mini_R60_true1msign.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=msign: s = -5.353714592019e-05 +1.195191460137e-01i constraint residual 7.47e-11  [34.1s]
+-- logs/stage1/rscan/zero_true1nok_R30.log
+RESULT bg=mini_R30_true1nok.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=nok: s = 1.033644294579e-03 +1.193772569629e-01i constraint residual 8.55e-04  [31.0s]
+-- logs/stage1/rscan/zero_true1nok_R35.log
+RESULT bg=mini_R35_true1nok.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=nok: s = -2.481788695419e-03 +1.177957994459e-01i constraint residual 1.61e-03  [48.0s]
+-- logs/stage1/rscan/zero_true1nok_R40.log
+RESULT bg=mini_R40_true1nok.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=nok: s = -8.075770898403e-03 +1.198959247694e-01i constraint residual 2.39e-03  [88.1s]
+-- logs/stage1/rscan/zero_true1nok_R45.log
+RESULT bg=mini_R45_true1nok.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=nok: s = 1.729806455851e-02 +1.295178096685e-01i constraint residual 8.78e-03  [47.7s]
+-- logs/stage1/rscan/zero_true1nok_R50.log
+RESULT bg=mini_R50_true1nok.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=nok: s = -5.353585849598e-05 +1.195191119278e-01i constraint residual 8.69e-11  [36.1s]
+-- logs/stage1/rscan/zero_true1nok_R55.log
+RESULT bg=mini_R55_true1nok.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=nok: s = -5.353622024723e-05 +1.195191119049e-01i constraint residual 1.86e-10  [34.1s]
+-- logs/stage1/rscan/zero_true1nok_R60.log
+RESULT bg=mini_R60_true1nok.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=nok: s = -5.353599559801e-05 +1.195191119516e-01i constraint residual 3.33e-11  [33.9s]
+-- logs/stage1/rscan/zero_true2_R30.log
+RESULT bg=mini_R30_true2.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=true2 tmut=None: s = -4.429290438072e-05 +1.195195774101e-01i constraint residual 6.84e-06  [26.2s]
+-- logs/stage1/rscan/zero_true2_R35.log
+RESULT bg=mini_R35_true2.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=true2 tmut=None: s = -7.452763273840e-05 +1.195180837961e-01i constraint residual 1.54e-05  [37.3s]
+-- logs/stage1/rscan/zero_true2_R40.log
+RESULT bg=mini_R40_true2.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=true2 tmut=None: s = -7.906132142579e-05 +1.195177623275e-01i constraint residual 1.87e-05  [28.3s]
+-- logs/stage1/rscan/zero_true2_R45.log
+RESULT bg=mini_R45_true2.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=true2 tmut=None: s = 3.388457279064e-05 +1.195210363011e-01i constraint residual 6.45e-05  [37.0s]
+-- logs/stage1/rscan/zero_true2_R50.log
+RESULT bg=mini_R50_true2.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=true2 tmut=None: s = -5.353471777920e-05 +1.195190849183e-01i constraint residual 2.74e-10  [37.1s]
+-- logs/stage1/rscan/zero_true2_R55.log
+RESULT bg=mini_R55_true2.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=true2 tmut=None: s = -5.353556075102e-05 +1.195190849049e-01i constraint residual 3.48e-10  [31.0s]
+-- logs/stage1/rscan/zero_true2_R60.log
+RESULT bg=mini_R60_true2.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=true2 tmut=None: s = -5.353532724497e-05 +1.195190849082e-01i constraint residual 1.77e-10  [24.2s]
+-- logs/stage1/rscan/zero_yukawa_R30.log
+RESULT bg=mini_R30_yukawa.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = 1.673179637767e-03 +1.191373276044e-01i constraint residual 1.40e-03  [31.7s]
+-- logs/stage1/rscan/zero_yukawa_R35.log
+RESULT bg=mini_R35_yukawa.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = -3.137808300503e-03 +1.164880273340e-01i constraint residual 2.13e-03  [48.0s]
+-- logs/stage1/rscan/zero_yukawa_R40.log
+RESULT bg=mini_R40_yukawa.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = -1.066681262619e-02 +1.241801294618e-01i constraint residual 6.27e-03  [120.0s]
+-- logs/stage1/rscan/zero_yukawa_R45.log
+RESULT bg=mini_R45_yukawa.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = -2.875474488801e-02 +1.514629949395e-01i constraint residual 1.45e-02  [66.2s]
+-- logs/stage1/rscan/zero_yukawa_R50.log
+RESULT bg=mini_R50_yukawa.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = -5.353625883050e-05 +1.195191190799e-01i constraint residual 5.15e-11  [37.1s]
+-- logs/stage1/rscan/zero_yukawa_R55.log
+RESULT bg=mini_R55_yukawa.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = -5.353638464848e-05 +1.195191191021e-01i constraint residual 1.47e-10  [35.3s]
+-- logs/stage1/rscan/zero_yukawa_R60.log
+RESULT bg=mini_R60_yukawa.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = -5.353588326248e-05 +1.195191191066e-01i constraint residual 2.36e-10  [23.8s]
+
+== stage 2: stars (B3r bit for bit against #533, X0 to X6, A0) and the mutations of A0
+-- logs/stage2/bgcheck_own110.log
+residual (psi, u, m, nu): 5.163e-12 8.516e-11 4.989e-11 8.886e-11
+background ODE residual: PASS (bar 1e-05)
+-- logs/stage2/bgcheck_own110_bglam.log
+residual (psi, u, m, nu): 5.163e-12 8.544e+00 3.557e+00 1.125e+01
+background ODE residual: FAIL (bar 1e-05)
+-- logs/stage2/bgcheck_own110_bgq.log
+residual (psi, u, m, nu): 5.163e-12 3.102e-02 2.000e+00 8.269e-01
+background ODE residual: FAIL (bar 1e-05)
+-- logs/stage2/bgcheck_own130.log
+residual (psi, u, m, nu): 2.777e-12 6.209e-10 3.603e-10 7.962e-10
+background ODE residual: PASS (bar 1e-05)
+-- logs/stage2/bgcheck_own130_bglam.log
+residual (psi, u, m, nu): 2.777e-12 1.059e+01 4.191e+00 1.679e+01
+background ODE residual: FAIL (bar 1e-05)
+-- logs/stage2/bgcheck_own130_bgq.log
+residual (psi, u, m, nu): 2.777e-12 5.798e-02 2.000e+00 5.771e-01
+background ODE residual: FAIL (bar 1e-05)
+-- logs/stage2/build_own110_t1.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['6.8e-15', '7.0e-15', '7.0e-15', '3.2e-14'] [2s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 2.2e-14 5.9e-13 1.5e-13 1.4e-14 (bar 1e-10); omega 3.0e-14
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 2.2e-14 5.9e-13 1.5e-13 1.4e-14 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 5.16e-12 8.52e-11 4.99e-11 8.89e-11 (bar 1e-07)
+omega 0.4312526775601  M -0.950398248007  R 60.00000  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=pass
+-- logs/stage2/build_own110_t2.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['6.7e-15', '6.8e-15', '7.0e-15', '3.2e-14'] [2s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 2.2e-14 5.9e-13 1.5e-13 1.4e-14 (bar 1e-10); omega 3.0e-14
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 2.2e-14 5.9e-13 1.5e-13 1.4e-14 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 5.16e-12 8.52e-11 4.99e-11 8.89e-11 (bar 1e-07)
+omega 0.4312526775601  M -0.950398248007  R 60.00000  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=pass
+-- logs/stage2/build_own110_y.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['6.7e-15', '7.1e-15', '6.9e-15', '3.2e-14'] [2s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 2.2e-14 5.9e-13 1.5e-13 1.4e-14 (bar 1e-10); omega 3.0e-14
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 2.2e-14 5.9e-13 1.5e-13 1.4e-14 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 5.16e-12 8.52e-11 4.99e-11 8.89e-11 (bar 1e-07)
+CHECK X3 PASS: profile omega 0.4312526775601, m(R) -0.950398248007 against #529's stored extrapolated values: |d omega| 1.6e-11, |d M| 5.7e-11 (bar 1e-09)
+omega 0.4312526775601  M -0.950398248007  R 60.00000  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=pass X3=pass
+-- logs/stage2/build_own130_t1.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['5.8e-13', '6.8e-15', '6.6e-15', '3.3e-13'] [2s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 1.9e-13 3.8e-12 8.2e-13 1.6e-13 (bar 1e-10); omega 1.0e-13
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 1.9e-13 3.8e-12 8.2e-13 1.6e-13 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 2.78e-12 6.21e-10 3.60e-10 7.96e-10 (bar 1e-07)
+omega 0.4328271210900  M -6.501539941258  R 72.43074  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=pass
+-- logs/stage2/build_own130_t2.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['5.8e-13', '6.4e-15', '6.7e-15', '3.3e-13'] [2s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 1.9e-13 3.8e-12 8.2e-13 1.6e-13 (bar 1e-10); omega 1.0e-13
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 1.9e-13 3.8e-12 8.2e-13 1.6e-13 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 2.55e-12 6.21e-10 3.60e-10 7.96e-10 (bar 1e-07)
+omega 0.4328271210900  M -6.501539941258  R 72.43074  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=pass
+-- logs/stage2/build_own130_y.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['5.8e-13', '7.0e-15', '6.7e-15', '3.3e-13'] [2s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 1.9e-13 3.8e-12 8.2e-13 1.6e-13 (bar 1e-10); omega 1.0e-13
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 1.9e-13 3.8e-12 8.2e-13 1.6e-13 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 1.95e-11 6.21e-10 3.60e-10 7.96e-10 (bar 1e-07)
+CHECK X3 PASS: profile omega 0.4328271210900, m(R) -6.501539941258 against #529's stored extrapolated values: |d omega| 6.7e-12, |d M| 2.1e-10 (bar 1e-09)
+omega 0.4328271210900  M -6.501539941258  R 72.43074  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=pass X3=pass
+-- logs/stage2/build_st110_ms.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['6.7e-15', '6.6e-15', '5.2e-13', '1.6e-14'] [1s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 3.4e-13 7.0e-12 1.7e-12 1.6e-13 (bar 1e-10); omega 3.5e-13
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 3.4e-13 7.0e-12 1.7e-12 1.6e-13 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 3.35e-12 2.11e-10 1.23e-10 2.20e-10 (bar 1e-07)
+omega 0.4312526775667  M -0.950398247983  R 47.62004  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=pass
+-- logs/stage2/build_st110_t1.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['5.4e-15', '6.9e-15', '5.2e-13', '1.7e-14'] [1s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 3.4e-13 7.0e-12 1.7e-12 1.6e-13 (bar 1e-10); omega 3.5e-13
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 3.4e-13 7.0e-12 1.7e-12 1.6e-13 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 1.30e-11 2.11e-10 1.23e-10 2.20e-10 (bar 1e-07)
+omega 0.4312526775667  M -0.950398247983  R 47.62004  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=pass
+-- logs/stage2/build_st110_y.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['5.9e-15', '6.8e-15', '5.2e-13', '1.6e-14'] [2s]
+CHECK X1 PASS: omega, M, M_komar, N of the regenerated levels N = [2000, 4000, 8000] against #529's stored values: max |diff| 7.9e-14 (bar 1e-09)
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 3.4e-13 7.0e-12 1.7e-12 1.6e-13 (bar 1e-10); omega 3.5e-13
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 3.4e-13 7.0e-12 1.7e-12 1.6e-13 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 1.17e-11 2.11e-10 1.23e-10 2.20e-10 (bar 1e-07)
+CHECK X3 PASS: profile omega 0.4312526775667, m(R) -0.950398247983 against #529's stored extrapolated values: |d omega| 2.2e-11, |d M| 8.1e-11 (bar 1e-09)
+omega 0.4312526775667  M -0.950398247983  R 47.62004  nodes 2001
+SUMMARY X0=pass X1=pass X2=pass X4=pass X5=pass X6=pass X3=pass
+-- logs/stage2/build_st130_t1.log
+CHECK X0 PASS: stored N = 8000 radii against the rebuilt mesh: max relative 0.0e+00
+levels (2000, 4000, 8000, 16000): ok [True, True, True, True], max |F| ['3.3e-15', '3.5e-15', '3.4e-15', '2.4e-13'] [2s]
+CHECK X2 PASS: node radius of the finer levels at their stride against level 0: max relative 0.0e+00 (bar 1e-12)
+CHECK X4 PASS: profile |order 8 - order 6| per component (psi, u, m, nu) relative: 1.8e-13 3.0e-12 6.3e-13 1.2e-13 (bar 1e-10); omega 8.0e-14
+CHECK X5 PASS: degree-9 spline on the level-0 nodes against the profile extrapolated from the finer levels at the midpoints, relative (psi, u, m, nu) 1.8e-13 3.0e-12 6.3e-13 1.2e-13 (bar 1e-10)
+CHECK X6 PASS: ODE residual of the spline at the node midpoints (psi, u, m, nu) 9.30e-12 4.77e-10 2.77e-10 6.13e-10 (bar 1e-07)
+omega 0.4328271210916  M -6.501539941209  R 64.18385  nodes 2001
+SUMMARY X0=pass X2=pass X4=pass X5=pass X6=pass
+-- logs/stage2/same_own110_y.log
+CHECK B3r_own110 PASS: /home/nathan/Source/negative-mass-raw/I535-rpi5/data/real/own110_y.npz against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/own110.npz: 12 arrays compared, differing: none
+SUMMARY B3r_own110=pass
+-- logs/stage2/same_own110_y_ulp.log
+CHECK B3r_own110 FAIL: /home/nathan/Source/negative-mass-raw/I535-rpi5/data/real/own110_y.npz against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/own110.npz: 12 arrays compared, differing: ['Y']
+SUMMARY B3r_own110=FAIL
+MUTATION same_ulp: FIRED on B3r_own110
+-- logs/stage2/same_own130_y.log
+CHECK B3r_own130 PASS: /home/nathan/Source/negative-mass-raw/I535-rpi5/data/real/own130_y.npz against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/own130.npz: 12 arrays compared, differing: none
+SUMMARY B3r_own130=pass
+-- logs/stage2/same_own130_y_ulp.log
+CHECK B3r_own130 FAIL: /home/nathan/Source/negative-mass-raw/I535-rpi5/data/real/own130_y.npz against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/own130.npz: 12 arrays compared, differing: ['Y']
+SUMMARY B3r_own130=FAIL
+MUTATION same_ulp: FIRED on B3r_own130
+-- logs/stage2/same_st110_y.log
+CHECK B3r_st110 PASS: /home/nathan/Source/negative-mass-raw/I535-rpi5/data/real/st110_y.npz against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/st110.npz: 12 arrays compared, differing: none
+SUMMARY B3r_st110=pass
+-- logs/stage2/same_st110_y_ulp.log
+CHECK B3r_st110 FAIL: /home/nathan/Source/negative-mass-raw/I535-rpi5/data/real/st110_y.npz against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/real/st110.npz: 12 arrays compared, differing: ['Y']
+SUMMARY B3r_st110=FAIL
+MUTATION same_ulp: FIRED on B3r_st110
+-- logs/stage2/same_z110_L50_N451_yy.log
+CHECK B3r_z110_L50_N451 PASS: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/z110_L50_N451_yy.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/z110_L50_N451.json: identical True; s = 1.441502271200e-04 +5.283094725089e-02i, |d s| 0.00e+00
+SUMMARY B3r_z110_L50_N451=pass
+-- logs/stage2/same_z110_L50_N451_yy_ulp.log
+CHECK B3r_z110_L50_N451 FAIL: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/z110_L50_N451_yy.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/z110_L50_N451.json: identical False; s = 1.441502271200e-04 +5.283094725089e-02i, |d s| 6.94e-18
+SUMMARY B3r_z110_L50_N451=FAIL
+MUTATION same_ulp: FIRED on B3r_z110_L50_N451
+-- logs/stage2/same_z110_L60_N541_yy.log
+CHECK B3r_z110_L60_N541 PASS: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/z110_L60_N541_yy.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/z110_L60_N541.json: identical True; s = 1.441483976417e-04 +5.283094434880e-02i, |d s| 0.00e+00
+SUMMARY B3r_z110_L60_N541=pass
+-- logs/stage2/same_z110_L60_N541_yy_ulp.log
+CHECK B3r_z110_L60_N541 FAIL: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/z110_L60_N541_yy.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/z110_L60_N541.json: identical False; s = 1.441483976417e-04 +5.283094434880e-02i, |d s| 6.94e-18
+SUMMARY B3r_z110_L60_N541=FAIL
+MUTATION same_ulp: FIRED on B3r_z110_L60_N541
+-- logs/stage2/same_z110_st_yy.log
+CHECK B3r_st110z PASS: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/z110_st_yy.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/z110_L50_N451_stored.json: identical True; s = 1.441510097336e-04 +5.283094737569e-02i, |d s| 0.00e+00
+SUMMARY B3r_st110z=pass
+-- logs/stage2/same_z110_st_yy_flat.log
+CHECK B3r_st110z_flat PASS: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/z110_st_yy_flat.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/z110_L50_N451_stored_flat.json: identical True; s = 1.442812558560e-04 +5.283088225981e-02i, |d s| 0.00e+00
+SUMMARY B3r_st110z_flat=pass
+-- logs/stage2/same_z110_st_yy_flat_ulp.log
+CHECK B3r_st110z_flat FAIL: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/z110_st_yy_flat.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/z110_L50_N451_stored_flat.json: identical False; s = 1.442812558560e-04 +5.283088225981e-02i, |d s| 6.94e-18
+SUMMARY B3r_st110z_flat=FAIL
+MUTATION same_ulp: FIRED on B3r_st110z_flat
+-- logs/stage2/same_z110_st_yy_nolog.log
+CHECK B3r_st110z_nolog PASS: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/z110_st_yy_nolog.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/z110_L50_N451_stored_nolog.json: identical True; s = 1.440247969267e-04 +5.283088750883e-02i, |d s| 0.00e+00
+SUMMARY B3r_st110z_nolog=pass
+-- logs/stage2/same_z110_st_yy_nolog_ulp.log
+CHECK B3r_st110z_nolog FAIL: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/z110_st_yy_nolog.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/z110_L50_N451_stored_nolog.json: identical False; s = 1.440247969267e-04 +5.283088750883e-02i, |d s| 6.94e-18
+SUMMARY B3r_st110z_nolog=FAIL
+MUTATION same_ulp: FIRED on B3r_st110z_nolog
+-- logs/stage2/same_z110_st_yy_ulp.log
+CHECK B3r_st110z FAIL: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/z110_st_yy.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/z110_L50_N451_stored.json: identical False; s = 1.441510097336e-04 +5.283094737569e-02i, |d s| 6.94e-18
+SUMMARY B3r_st110z=FAIL
+MUTATION same_ulp: FIRED on B3r_st110z
+-- logs/stage2/same_z130_L50_N451_yy.log
+CHECK B3r_z130_L50_N451 PASS: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/z130_L50_N451_yy.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/z130_L50_N451.json: identical True; s = 9.926840118489e-05 +1.906807428664e-02i, |d s| 0.00e+00
+SUMMARY B3r_z130_L50_N451=pass
+-- logs/stage2/same_z130_L50_N451_yy_ulp.log
+CHECK B3r_z130_L50_N451 FAIL: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/z130_L50_N451_yy.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/z130_L50_N451.json: identical False; s = 9.926840118489e-05 +1.906807428664e-02i, |d s| 3.47e-18
+SUMMARY B3r_z130_L50_N451=FAIL
+MUTATION same_ulp: FIRED on B3r_z130_L50_N451
+-- logs/stage2/same_z130_L60_N541_yy.log
+CHECK B3r_z130_L60_N541 PASS: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/z130_L60_N541_yy.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/z130_L60_N541.json: identical True; s = 9.926840804536e-05 +1.906807430485e-02i, |d s| 0.00e+00
+SUMMARY B3r_z130_L60_N541=pass
+-- logs/stage2/same_z130_L60_N541_yy_ulp.log
+CHECK B3r_z130_L60_N541 FAIL: zero /home/nathan/Source/negative-mass-raw/I535-rpi5/data/zeros/z130_L60_N541_yy.json against /home/nathan/Source/negative-mass-raw/I533-rpi5/data/zeros/z130_L60_N541.json: identical False; s = 9.926840804536e-05 +1.906807430485e-02i, |d s| 3.47e-18
+SUMMARY B3r_z130_L60_N541=FAIL
+MUTATION same_ulp: FIRED on B3r_z130_L60_N541
+
+== stage 2: zeros of the real stars (Newton steps, result, A2p)
+-- logs/stage2/z110_L50_N451_22.log
+  it 0: s = 1.441502271197e-04 +5.283094725089e-02i  |ds| = 2.75e-09
+  it 1: s = 1.441502271202e-04 +5.283094725089e-02i  |ds| = 6.22e-16
+RESULT bg=own110_t2.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=true2 tmut=None: s = 1.441502271202e-04 +5.283094725089e-02i constraint residual 2.47e-07  [39.9s]
+SUMMARY 
+-- logs/stage2/z110_L50_N451_msign.log
+  it 0: s = 1.441502271192e-04 +5.283094725089e-02i  |ds| = 2.75e-09
+  it 1: s = 1.441502271199e-04 +5.283094725089e-02i  |ds| = 7.62e-16
+RESULT bg=own110_t1.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=msign: s = 1.441502271199e-04 +5.283094725089e-02i constraint residual 2.47e-07  [41.4s]
+SUMMARY 
+-- logs/stage2/z110_L50_N451_tt.log
+  it 0: s = 1.441502271194e-04 +5.283094725089e-02i  |ds| = 2.75e-09
+  it 1: s = 1.441502271201e-04 +5.283094725089e-02i  |ds| = 7.11e-16
+RESULT bg=own110_t1.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = 1.441502271201e-04 +5.283094725089e-02i constraint residual 2.47e-07  [35.0s]
+CHECK A2p_z110_L50_N451+ PASS: Re s = 1.441502e-04 > 0
+SUMMARY A2p_z110_L50_N451+=pass
+-- logs/stage2/z110_L50_N451_ty.log
+  it 0: s = 1.441502271193e-04 +5.283094725089e-02i  |ds| = 2.75e-09
+  it 1: s = 1.441502271198e-04 +5.283094725089e-02i  |ds| = 5.17e-16
+RESULT bg=own110_t1.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=yukawa ext=true1 tmut=None: s = 1.441502271198e-04 +5.283094725089e-02i constraint residual 2.47e-07  [40.6s]
+SUMMARY 
+-- logs/stage2/z110_L50_N451_yt.log
+  it 0: s = 1.441502271197e-04 +5.283094725089e-02i  |ds| = 2.75e-09
+  it 1: s = 1.441502271198e-04 +5.283094725089e-02i  |ds| = 3.90e-16
+RESULT bg=own110_y.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = 1.441502271198e-04 +5.283094725089e-02i constraint residual 2.47e-07  [40.0s]
+SUMMARY 
+-- logs/stage2/z110_L50_N451_yy.log
+  it 0: s = 1.441502271198e-04 +5.283094725089e-02i  |ds| = 2.75e-09
+  it 1: s = 1.441502271200e-04 +5.283094725089e-02i  |ds| = 5.41e-16
+RESULT bg=own110_y.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = 1.441502271200e-04 +5.283094725089e-02i constraint residual 2.47e-07  [40.0s]
+SUMMARY 
+-- logs/stage2/z110_L60_N541_22.log
+  it 0: s = 1.441483979879e-04 +5.283094434879e-02i  |ds| = 5.93e-09
+  it 1: s = 1.441483979896e-04 +5.283094434879e-02i  |ds| = 2.11e-15
+RESULT bg=own110_t2.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=true2 tmut=None: s = 1.441483979896e-04 +5.283094434879e-02i constraint residual 6.24e-07  [37.1s]
+SUMMARY 
+-- logs/stage2/z110_L60_N541_msign.log
+  it 0: s = 1.441483979885e-04 +5.283094434879e-02i  |ds| = 5.93e-09
+  it 1: s = 1.441483979902e-04 +5.283094434879e-02i  |ds| = 2.05e-15
+RESULT bg=own110_t1.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=msign: s = 1.441483979902e-04 +5.283094434879e-02i constraint residual 6.24e-07  [33.0s]
+SUMMARY 
+-- logs/stage2/z110_L60_N541_tt.log
+  it 0: s = 1.441483979888e-04 +5.283094434879e-02i  |ds| = 5.93e-09
+  it 1: s = 1.441483979905e-04 +5.283094434879e-02i  |ds| = 1.91e-15
+RESULT bg=own110_t1.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = 1.441483979905e-04 +5.283094434879e-02i constraint residual 6.24e-07  [33.8s]
+CHECK A2p_z110_L60_N541+ PASS: Re s = 1.441484e-04 > 0
+SUMMARY A2p_z110_L60_N541+=pass
+-- logs/stage2/z110_L60_N541_ty.log
+  it 0: s = 1.441483979885e-04 +5.283094434879e-02i  |ds| = 5.93e-09
+  it 1: s = 1.441483979906e-04 +5.283094434879e-02i  |ds| = 2.26e-15
+RESULT bg=own110_t1.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None robin=yukawa ext=true1 tmut=None: s = 1.441483979906e-04 +5.283094434879e-02i constraint residual 6.24e-07  [35.9s]
+SUMMARY 
+-- logs/stage2/z110_L60_N541_yt.log
+  it 0: s = 1.441483976401e-04 +5.283094434880e-02i  |ds| = 5.93e-09
+  it 1: s = 1.441483976418e-04 +5.283094434880e-02i  |ds| = 1.90e-15
+RESULT bg=own110_y.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = 1.441483976418e-04 +5.283094434880e-02i constraint residual 6.24e-07  [36.8s]
+SUMMARY 
+-- logs/stage2/z110_L60_N541_yy.log
+  it 0: s = 1.441483976400e-04 +5.283094434880e-02i  |ds| = 5.93e-09
+  it 1: s = 1.441483976417e-04 +5.283094434880e-02i  |ds| = 2.36e-15
+RESULT bg=own110_y.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None: s = 1.441483976417e-04 +5.283094434880e-02i constraint residual 6.24e-07  [43.9s]
+SUMMARY 
+-- logs/stage2/z110_st_msign.log
+  it 0: s = 1.441517953174e-04 +5.283094774832e-02i  |ds| = 2.76e-09
+  it 1: s = 1.441517953173e-04 +5.283094774832e-02i  |ds| = 1.21e-15
+RESULT bg=st110_ms.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=msign: s = 1.441517953173e-04 +5.283094774832e-02i constraint residual 2.43e-07  [17.8s]
+SUMMARY 
+-- logs/stage2/z110_st_tt.log
+  it 0: s = 1.441502245236e-04 +5.283094700328e-02i  |ds| = 3.00e-09
+  it 1: s = 1.441502245249e-04 +5.283094700328e-02i  |ds| = 1.34e-15
+RESULT bg=st110_t1.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = 1.441502245249e-04 +5.283094700328e-02i constraint residual 2.47e-07  [38.4s]
+SUMMARY 
+-- logs/stage2/z110_st_tt_flat.log
+  it 0: s = 1.442795455639e-04 +5.283088153194e-02i  |ds| = 1.46e-07
+  it 1: s = 1.442795449326e-04 +5.283088153270e-02i  |ds| = 9.92e-13
+RESULT bg=st110_t1.npz N=451 L=50.0 rfar=2000.0 tail=flat mutate=None robin=true1 ext=true1 tmut=None: s = 1.442795449326e-04 +5.283088153270e-02i constraint residual 2.42e-05  [39.5s]
+SUMMARY 
+-- logs/stage2/z110_st_tt_nolog.log
+  it 0: s = 1.441072635283e-04 +5.283092662135e-02i  |ds| = 4.89e-08
+  it 1: s = 1.441072634775e-04 +5.283092662125e-02i  |ds| = 1.11e-13
+RESULT bg=st110_t1.npz N=451 L=50.0 rfar=2000.0 tail=nolog mutate=None robin=true1 ext=true1 tmut=None: s = 1.441072634775e-04 +5.283092662125e-02i constraint residual 3.42e-07  [40.2s]
+SUMMARY 
+-- logs/stage2/z110_st_yy.log
+  it 0: s = 1.441510097336e-04 +5.283094737569e-02i  |ds| = 2.75e-09
+  it 1: s = 1.441510097336e-04 +5.283094737569e-02i  |ds| = 2.83e-16
+RESULT bg=st110_y.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = 1.441510097336e-04 +5.283094737569e-02i constraint residual 2.45e-07  [36.6s]
+SUMMARY 
+-- logs/stage2/z110_st_yy_flat.log
+  it 0: s = 1.442812565119e-04 +5.283088225904e-02i  |ds| = 1.48e-07
+  it 1: s = 1.442812558560e-04 +5.283088225981e-02i  |ds| = 1.01e-12
+RESULT bg=st110_y.npz N=451 L=50.0 rfar=2000.0 tail=flat mutate=None: s = 1.442812558560e-04 +5.283088225981e-02i constraint residual 2.42e-05  [34.1s]
+SUMMARY 
+-- logs/stage2/z110_st_yy_nolog.log
+  it 0: s = 1.440247973962e-04 +5.283088750960e-02i  |ds| = 1.40e-07
+  it 1: s = 1.440247969267e-04 +5.283088750883e-02i  |ds| = 9.01e-13
+RESULT bg=st110_y.npz N=451 L=50.0 rfar=2000.0 tail=nolog mutate=None: s = 1.440247969267e-04 +5.283088750883e-02i constraint residual 5.39e-07  [39.8s]
+SUMMARY 
+-- logs/stage2/z130_L50_N451_22.log
+  it 0: s = 9.926840118084e-05 +1.906807428649e-02i  |ds| = 4.29e-09
+  it 1: s = 9.926840118079e-05 +1.906807428649e-02i  |ds| = 1.77e-16
+RESULT bg=own130_t2.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=true2 tmut=None: s = 9.926840118079e-05 +1.906807428649e-02i constraint residual 5.25e-09  [23.1s]
+SUMMARY 
+-- logs/stage2/z130_L50_N451_msign.log
+  it 0: s = 9.926840118785e-05 +1.906807428680e-02i  |ds| = 4.29e-09
+  it 1: s = 9.926840118767e-05 +1.906807428680e-02i  |ds| = 2.80e-15
+RESULT bg=own130_t1.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=msign: s = 9.926840118767e-05 +1.906807428680e-02i constraint residual 5.25e-09  [21.3s]
+SUMMARY 
+-- logs/stage2/z130_L50_N451_tt.log
+  it 0: s = 9.926840118197e-05 +1.906807428647e-02i  |ds| = 4.29e-09
+  it 1: s = 9.926840118150e-05 +1.906807428647e-02i  |ds| = 2.28e-15
+RESULT bg=own130_t1.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = 9.926840118150e-05 +1.906807428647e-02i constraint residual 5.25e-09  [22.8s]
+CHECK A2p_z130_L50_N451+ PASS: Re s = 9.926840e-05 > 0
+SUMMARY A2p_z130_L50_N451+=pass
+-- logs/stage2/z130_L50_N451_ty.log
+  it 0: s = 9.926840118468e-05 +1.906807428664e-02i  |ds| = 4.29e-09
+  it 1: s = 9.926840118489e-05 +1.906807428664e-02i  |ds| = 2.84e-15
+RESULT bg=own130_t1.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=yukawa ext=true1 tmut=None: s = 9.926840118489e-05 +1.906807428664e-02i constraint residual 5.25e-09  [21.8s]
+SUMMARY 
+-- logs/stage2/z130_L50_N451_yt.log
+  it 0: s = 9.926840118197e-05 +1.906807428647e-02i  |ds| = 4.29e-09
+  it 1: s = 9.926840118150e-05 +1.906807428647e-02i  |ds| = 2.28e-15
+RESULT bg=own130_y.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = 9.926840118150e-05 +1.906807428647e-02i constraint residual 5.25e-09  [22.0s]
+SUMMARY 
+-- logs/stage2/z130_L50_N451_yy.log
+  it 0: s = 9.926840118468e-05 +1.906807428664e-02i  |ds| = 4.29e-09
+  it 1: s = 9.926840118489e-05 +1.906807428664e-02i  |ds| = 2.84e-15
+RESULT bg=own130_y.npz N=451 L=50.0 rfar=2000.0 tail=yukawa mutate=None: s = 9.926840118489e-05 +1.906807428664e-02i constraint residual 5.25e-09  [21.1s]
+SUMMARY 
+-- logs/stage2/z130_L60_N541_22.log
+  it 0: s = 9.926840804360e-05 +1.906807430485e-02i  |ds| = 4.30e-09
+  it 1: s = 9.926840804466e-05 +1.906807430484e-02i  |ds| = 9.30e-15
+RESULT bg=own130_t2.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None robin=true2 ext=true2 tmut=None: s = 9.926840804466e-05 +1.906807430484e-02i constraint residual 5.40e-08  [48.3s]
+SUMMARY 
+-- logs/stage2/z130_L60_N541_msign.log
+  it 0: s = 9.926840804528e-05 +1.906807430485e-02i  |ds| = 4.30e-09
+  it 1: s = 9.926840804399e-05 +1.906807430485e-02i  |ds| = 1.35e-15
+RESULT bg=own130_t1.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=msign: s = 9.926840804399e-05 +1.906807430485e-02i constraint residual 5.40e-08  [34.2s]
+SUMMARY 
+-- logs/stage2/z130_L60_N541_tt.log
+  it 0: s = 9.926840804506e-05 +1.906807430485e-02i  |ds| = 4.30e-09
+  it 1: s = 9.926840804475e-05 +1.906807430485e-02i  |ds| = 2.58e-15
+RESULT bg=own130_t1.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = 9.926840804475e-05 +1.906807430485e-02i constraint residual 5.40e-08  [59.0s]
+CHECK A2p_z130_L60_N541+ PASS: Re s = 9.926841e-05 > 0
+SUMMARY A2p_z130_L60_N541+=pass
+-- logs/stage2/z130_L60_N541_ty.log
+  it 0: s = 9.926840804511e-05 +1.906807430485e-02i  |ds| = 4.30e-09
+  it 1: s = 9.926840804568e-05 +1.906807430485e-02i  |ds| = 1.05e-15
+RESULT bg=own130_t1.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None robin=yukawa ext=true1 tmut=None: s = 9.926840804568e-05 +1.906807430485e-02i constraint residual 5.40e-08  [62.8s]
+SUMMARY 
+-- logs/stage2/z130_L60_N541_yt.log
+  it 0: s = 9.926840804439e-05 +1.906807430485e-02i  |ds| = 4.30e-09
+  it 1: s = 9.926840804462e-05 +1.906807430485e-02i  |ds| = 5.18e-15
+RESULT bg=own130_y.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = 9.926840804462e-05 +1.906807430485e-02i constraint residual 5.40e-08  [61.4s]
+SUMMARY 
+-- logs/stage2/z130_L60_N541_yy.log
+  it 0: s = 9.926840804587e-05 +1.906807430485e-02i  |ds| = 4.30e-09
+  it 1: s = 9.926840804536e-05 +1.906807430485e-02i  |ds| = 1.44e-15
+RESULT bg=own130_y.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None: s = 9.926840804536e-05 +1.906807430485e-02i constraint residual 5.40e-08  [60.2s]
+SUMMARY 
+-- logs/stage2/z130_st_tt.log
+  it 0: s = 9.926840305009e-05 +1.906807402469e-02i  |ds| = 4.02e-09
+  it 1: s = 9.926840305008e-05 +1.906807402468e-02i  |ds| = 8.02e-15
+RESULT bg=st130_t1.npz N=541 L=60.0 rfar=2000.0 tail=yukawa mutate=None robin=true1 ext=true1 tmut=None: s = 9.926840305008e-05 +1.906807402468e-02i constraint residual 5.40e-08  [49.5s]
+SUMMARY 
+
+== stage 2: A2t, A2s, A2p and their controls
+-- logs/stage2/A2p_z110_L50_N451_ctrl.log
+CHECK A2p_z110_L50_N451 FAIL: s = 1.441502271201e-04 +5.283094725089e-02i in Re [-1, 0] x Im [-1, 1]
+SUMMARY A2p_z110_L50_N451=FAIL
+-- logs/stage2/A2p_z110_L60_N541_ctrl.log
+CHECK A2p_z110_L60_N541 FAIL: s = 1.441483979905e-04 +5.283094434879e-02i in Re [-1, 0] x Im [-1, 1]
+SUMMARY A2p_z110_L60_N541=FAIL
+-- logs/stage2/A2p_z130_L50_N451_ctrl.log
+CHECK A2p_z130_L50_N451 FAIL: s = 9.926840118150e-05 +1.906807428647e-02i in Re [-1, 0] x Im [-1, 1]
+SUMMARY A2p_z130_L50_N451=FAIL
+-- logs/stage2/A2p_z130_L60_N541_ctrl.log
+CHECK A2p_z130_L60_N541 FAIL: s = 9.926840804475e-05 +1.906807430485e-02i in Re [-1, 0] x Im [-1, 1]
+SUMMARY A2p_z130_L60_N541=FAIL
+-- logs/stage2/A2s_z110_L50_N451.log
+CHECK A2s_z110_L50_N451 PASS: |s(a) - s(b)| = 8.251e-10 (d Re +7.707e-13, d Im +8.251e-10) (bar 1e-06)
+SUMMARY A2s_z110_L50_N451=pass
+-- logs/stage2/A2s_z110_L50_N451_ctrl.log
+CHECK A2s_z110_L50_N451 FAIL: |s(a) - s(b)| = 3.799e-06 (d Re +1.405e-08, d Im +3.799e-06) (bar 1e-06)
+SUMMARY A2s_z110_L50_N451=FAIL
+-- logs/stage2/A2s_z110_L60_N541.log
+CHECK A2s_z110_L60_N541 PASS: |s(a) - s(b)| = 8.517e-10 (d Re +8.452e-13, d Im +8.517e-10) (bar 1e-06)
+SUMMARY A2s_z110_L60_N541=pass
+-- logs/stage2/A2s_z130_L50_N451.log
+CHECK A2s_z130_L50_N451 PASS: |s(a) - s(b)| = 1.423e-09 (d Re +2.474e-11, d Im +1.423e-09) (bar 1e-06)
+SUMMARY A2s_z130_L50_N451=pass
+-- logs/stage2/A2s_z130_L60_N541.log
+CHECK A2s_z130_L60_N541 PASS: |s(a) - s(b)| = 1.339e-09 (d Re +2.260e-11, d Im +1.339e-09) (bar 1e-06)
+SUMMARY A2s_z130_L60_N541=pass
+-- logs/stage2/A2s_z130_L60_N541_ctrl.log
+CHECK A2s_z130_L60_N541 FAIL: |s(a) - s(b)| = 9.308e-06 (d Re +1.661e-07, d Im +9.307e-06) (bar 1e-06)
+SUMMARY A2s_z130_L60_N541=FAIL
+-- logs/stage2/A2t_z110_L50_N451.log
+CHECK A2t_z110_L50_N451 PASS: |s(a) - s(b)| = 9.162e-16 (d Re +2.252e-17, d Im -9.159e-16) (bar 1e-06)
+SUMMARY A2t_z110_L50_N451=pass
+-- logs/stage2/A2t_z110_L50_N451_ctrl.log
+CHECK A2t_z110_L50_N451 FAIL: |s(a) - s(b)| = 3.798e-06 (d Re +1.405e-08, d Im +3.798e-06) (bar 1e-06)
+SUMMARY A2t_z110_L50_N451=FAIL
+-- logs/stage2/A2t_z110_L60_N541.log
+CHECK A2t_z110_L60_N541 PASS: |s(a) - s(b)| = 3.489e-13 (d Re +3.488e-13, d Im -8.354e-15) (bar 1e-06)
+SUMMARY A2t_z110_L60_N541=pass
+-- logs/stage2/A2t_z130_L50_N451.log
+CHECK A2t_z130_L50_N451 PASS: |s(a) - s(b)| = 1.757e-13 (d Re -3.394e-15, d Im -1.757e-13) (bar 1e-06)
+SUMMARY A2t_z130_L50_N451=pass
+-- logs/stage2/A2t_z130_L60_N541.log
+CHECK A2t_z130_L60_N541 PASS: |s(a) - s(b)| = 3.950e-15 (d Re -6.081e-16, d Im -3.903e-15) (bar 1e-06)
+SUMMARY A2t_z130_L60_N541=pass
+-- logs/stage2/A2t_z130_L60_N541_ctrl.log
+CHECK A2t_z130_L60_N541 FAIL: |s(a) - s(b)| = 9.307e-06 (d Re +1.661e-07, d Im +9.305e-06) (bar 1e-06)
+SUMMARY A2t_z130_L60_N541=FAIL
+
+== stage 2: A5 (the wrong sign of M moves the zero further than the true tail)
+-- logs/stage2/A5_z110_L50_N451.log
+CHECK A5_z110_L50_N451 FAIL: |s(a) - s(b)| = 5.420e-16 against the shift found |s(b) - s(c)| = 9.162e-16 (ratio 0.59)
+SUMMARY A5_z110_L50_N451=FAIL
+-- logs/stage2/A5_z110_L50_N451_identity.log
+CHECK A5_z110_L50_N451 FAIL: |s(a) - s(b)| = 0.000e+00 against the shift found |s(b) - s(c)| = 9.162e-16 (ratio 0.00)
+SUMMARY A5_z110_L50_N451=FAIL
+-- logs/stage2/A5_z110_L60_N541.log
+CHECK A5_z110_L60_N541 FAIL: |s(a) - s(b)| = 1.327e-15 against the shift found |s(b) - s(c)| = 3.489e-13 (ratio 0.00)
+SUMMARY A5_z110_L60_N541=FAIL
+-- logs/stage2/A5_z110_L60_N541_identity.log
+CHECK A5_z110_L60_N541 FAIL: |s(a) - s(b)| = 0.000e+00 against the shift found |s(b) - s(c)| = 3.489e-13 (ratio 0.00)
+SUMMARY A5_z110_L60_N541=FAIL
+-- logs/stage2/A5_z130_L50_N451.log
+CHECK A5_z130_L50_N451 PASS: |s(a) - s(b)| = 3.337e-13 against the shift found |s(b) - s(c)| = 1.757e-13 (ratio 1.90)
+SUMMARY A5_z130_L50_N451=pass
+-- logs/stage2/A5_z130_L50_N451_identity.log
+CHECK A5_z130_L50_N451 FAIL: |s(a) - s(b)| = 0.000e+00 against the shift found |s(b) - s(c)| = 1.757e-13 (ratio 0.00)
+SUMMARY A5_z130_L50_N451=FAIL
+-- logs/stage2/A5_z130_L60_N541.log
+CHECK A5_z130_L60_N541 FAIL: |s(a) - s(b)| = 2.500e-15 against the shift found |s(b) - s(c)| = 3.950e-15 (ratio 0.63)
+SUMMARY A5_z130_L60_N541=FAIL
+-- logs/stage2/A5_z130_L60_N541_identity.log
+CHECK A5_z130_L60_N541 FAIL: |s(a) - s(b)| = 0.000e+00 against the shift found |s(b) - s(c)| = 3.950e-15 (ratio 0.00)
+SUMMARY A5_z130_L60_N541=FAIL
+
+== stage 2: F1 (the flat and nolog exterior mutations)
+-- logs/stage2/D_F1_flat_old.log
+DIAG D_F1_flat_old: |s(a) - s(b)| = 1.456e-07 (d Re +1.302e-07, d Im -6.512e-08)
+-- logs/stage2/D_F1_nolog_old.log
+DIAG D_F1_nolog_old: |s(a) - s(b)| = 1.397e-07 (d Re -1.262e-07, d Im -5.987e-08)
+-- logs/stage2/F1_flat.log
+CHECK F1_flat FAIL: |s(a) - s(b)| = 1.449e-07 (d Re +1.293e-07, d Im -6.547e-08) (bar 1e-08)
+SUMMARY F1_flat=FAIL
+-- logs/stage2/F1_nolog.log
+CHECK F1_nolog FAIL: |s(a) - s(b)| = 4.755e-08 (d Re -4.296e-08, d Im -2.038e-08) (bar 1e-08)
+SUMMARY F1_nolog=FAIL
+-- logs/stage2/F1_self.log
+CHECK F1_self PASS: |s(a) - s(b)| = 0.000e+00 (d Re +0.000e+00, d Im +0.000e+00) (bar 1e-08)
+SUMMARY F1_self=pass
+
+== stage 2: D and T1 (diagnostics, no bar)
+-- logs/stage2/D_F1_flat_old.log
+DIAG D_F1_flat_old: |s(a) - s(b)| = 1.456e-07 (d Re +1.302e-07, d Im -6.512e-08)
+-- logs/stage2/D_F1_nolog_old.log
+DIAG D_F1_nolog_old: |s(a) - s(b)| = 1.397e-07 (d Re -1.262e-07, d Im -5.987e-08)
+-- logs/stage2/D_z110_L50_N451_22_tt.log
+DIAG D_z110_L50_N451_22_tt: |s(a) - s(b)| = 1.064e-16 (d Re +1.006e-16, d Im +3.469e-17)
+-- logs/stage2/D_z110_L50_N451_msign_tt.log
+DIAG D_z110_L50_N451_msign_tt: |s(a) - s(b)| = 5.420e-16 (d Re -1.736e-16, d Im +5.135e-16)
+-- logs/stage2/D_z110_L50_N451_tt_yy.log
+DIAG D_z110_L50_N451_tt_yy: |s(a) - s(b)| = 9.162e-16 (d Re +2.252e-17, d Im -9.159e-16)
+-- logs/stage2/D_z110_L50_N451_ty_yy.log
+DIAG D_z110_L50_N451_ty_yy: |s(a) - s(b)| = 6.117e-16 (d Re -1.856e-16, d Im -5.829e-16)
+-- logs/stage2/D_z110_L50_N451_yt_yy.log
+DIAG D_z110_L50_N451_yt_yy: |s(a) - s(b)| = 9.816e-16 (d Re -1.824e-16, d Im -9.645e-16)
+-- logs/stage2/D_z110_L60_N541_22_tt.log
+DIAG D_z110_L60_N541_22_tt: |s(a) - s(b)| = 1.448e-15 (d Re -8.952e-16, d Im -1.138e-15)
+-- logs/stage2/D_z110_L60_N541_msign_tt.log
+DIAG D_z110_L60_N541_msign_tt: |s(a) - s(b)| = 1.327e-15 (d Re -3.099e-16, d Im -1.291e-15)
+-- logs/stage2/D_z110_L60_N541_tt_yy.log
+DIAG D_z110_L60_N541_tt_yy: |s(a) - s(b)| = 3.489e-13 (d Re +3.488e-13, d Im -8.354e-15)
+-- logs/stage2/D_z110_L60_N541_ty_yy.log
+DIAG D_z110_L60_N541_ty_yy: |s(a) - s(b)| = 3.490e-13 (d Re +3.489e-13, d Im -9.034e-15)
+-- logs/stage2/D_z110_L60_N541_yt_yy.log
+DIAG D_z110_L60_N541_yt_yy: |s(a) - s(b)| = 4.660e-16 (d Re +1.791e-16, d Im +4.302e-16)
+-- logs/stage2/D_z130_L50_N451_22_tt.log
+DIAG D_z130_L50_N451_22_tt: |s(a) - s(b)| = 2.113e-14 (d Re -7.040e-16, d Im +2.112e-14)
+-- logs/stage2/D_z130_L50_N451_msign_tt.log
+DIAG D_z130_L50_N451_msign_tt: |s(a) - s(b)| = 3.337e-13 (d Re +6.174e-15, d Im +3.336e-13)
+-- logs/stage2/D_z130_L50_N451_tt_yy.log
+DIAG D_z130_L50_N451_tt_yy: |s(a) - s(b)| = 1.757e-13 (d Re -3.394e-15, d Im -1.757e-13)
+-- logs/stage2/D_z130_L50_N451_ty_yy.log
+DIAG D_z130_L50_N451_ty_yy: |s(a) - s(b)| = 0.000e+00 (d Re +0.000e+00, d Im +0.000e+00)
+-- logs/stage2/D_z130_L50_N451_yt_yy.log
+DIAG D_z130_L50_N451_yt_yy: |s(a) - s(b)| = 1.757e-13 (d Re -3.394e-15, d Im -1.757e-13)
+-- logs/stage2/D_z130_L60_N541_22_tt.log
+DIAG D_z130_L60_N541_22_tt: |s(a) - s(b)| = 2.503e-15 (d Re -8.985e-17, d Im -2.501e-15)
+-- logs/stage2/D_z130_L60_N541_msign_tt.log
+DIAG D_z130_L60_N541_msign_tt: |s(a) - s(b)| = 2.500e-15 (d Re -7.659e-16, d Im +2.380e-15)
+-- logs/stage2/D_z130_L60_N541_tt_yy.log
+DIAG D_z130_L60_N541_tt_yy: |s(a) - s(b)| = 3.950e-15 (d Re -6.081e-16, d Im -3.903e-15)
+-- logs/stage2/D_z130_L60_N541_ty_yy.log
+DIAG D_z130_L60_N541_ty_yy: |s(a) - s(b)| = 3.046e-15 (d Re +3.203e-16, d Im -3.029e-15)
+-- logs/stage2/D_z130_L60_N541_yt_yy.log
+DIAG D_z130_L60_N541_yt_yy: |s(a) - s(b)| = 8.004e-16 (d Re -7.384e-16, d Im +3.088e-16)
+-- logs/stage2/T1_110.log
+DIAG T1_110: |s(a) - s(b)| = 2.476e-10 (d Re -2.595e-12, d Im -2.476e-10)
+-- logs/stage2/T1_110_old.log
+DIAG T1_110_old: |s(a) - s(b)| = 7.925e-10 (d Re +7.826e-10, d Im +1.248e-10)
+-- logs/stage2/T1_110_shift.log
+DIAG T1_110_shift: |s(a) - s(b)| = 8.690e-10 (d Re -7.852e-10, d Im -3.724e-10)
+-- logs/stage2/T1_130.log
+DIAG T1_130: |s(a) - s(b)| = 2.802e-10 (d Re -4.995e-12, d Im -2.802e-10)
+
+== stage 2: post hoc, added after A5 failed, no bar: the wrong sign of M on the stored-radius 1.10 star
+-- logs/stage2/X_st110_msign_tt.log
+DIAG X_st110_msign_tt: |s(a) - s(b)| = 1.739e-09 (d Re +1.571e-09, d Im +7.450e-10)
+-- logs/stage2/X_st110_msign_yy.log
+DIAG X_st110_msign_yy: |s(a) - s(b)| = 8.695e-10 (d Re +7.856e-10, d Im +3.726e-10)
+
+== graph of the planted R sweep (indep_tail535_graph.py)
+   R       yukawa        true1        true2   true1msign     true1nok
+  30    1.768e-03    1.559e-04    9.255e-06    2.569e-03    1.096e-03
+  35    4.324e-03    4.247e-04    2.102e-05    1.059e-02    2.978e-03
+  40    1.159e-02    5.919e-04    2.556e-05    1.147e-02    8.031e-03
+  45    4.294e-02    1.749e-03    8.744e-05    4.474e-02    2.003e-02
+  50    3.910e-08    4.996e-09    4.926e-09    6.604e-08    3.194e-08
+  55    3.913e-08    4.992e-09    4.937e-09    6.602e-08    3.193e-08
+  60    3.912e-08    4.972e-09    4.919e-09    6.605e-08    3.197e-08
+svg /home/nathan/Source/negative-mass-raw/I535-rpi5/graph/indep_tail535_planted.svg
+exit 0
