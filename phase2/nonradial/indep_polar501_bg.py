@@ -2,6 +2,8 @@
 #501: backgrounds for the independent l = 2 polar solver.
 
   * SnapBG: the stored T10 snapshot (I6-mac/stars/snap/star_a1.3000.npz), cubic Hermite from (x, y, yp).
+  * Star529BG: the profile of #529's star solver (Richardson-extrapolated, written by indep_ownbg533.py), degree-9
+        spline through its nodes with an analytic exterior; SnapBG(path) returns it for a file that has the key 'Y'.
   * own_star(...): own solution of the static star ODEs for any (eps, Lam, mu, w_phys), written here:
         shoot in (phi, phi', m, nu) to bracket phi_c, then polish with solve_bvp in (psi = ln phi, u, m, nu).
     Used for the planted eps = +1, Lam = mu = 0 star (Mini BS I) and for a background-sensitivity re-solve.
@@ -11,7 +13,7 @@ u = f'/f, F2 = f^2, V(z) = z/2 - Lam z^2/4 + mu z^3/6, Q = 8 pi eps.
 """
 import sys, json
 import numpy as np
-from scipy.interpolate import CubicHermiteSpline
+from scipy.interpolate import CubicHermiteSpline, make_interp_spline
 from scipy.integrate import solve_ivp, solve_bvp
 from scipy.optimize import brentq
 
@@ -23,6 +25,13 @@ def make_V(LAM, MU):
 
 
 class SnapBG:
+    def __new__(cls, path=None, *args, **kw):
+        if cls is SnapBG and path is not None:
+            with np.load(path) as d:
+                if 'Y' in d.files:
+                    return object.__new__(Star529BG)
+        return object.__new__(cls)
+
     def __init__(self, path, LAM=10240.0, MU=10240.0**2 / 4.8, Q=-8 * np.pi):
         d = np.load(path)
         self.x, self.y, self.yp = d['x'], d['y'], d['yp']
@@ -31,6 +40,42 @@ class SnapBG:
 
     def arrays(self, r):
         psi, u, m, nu = self.spl(r).T
+        return np.exp(nu), 1.0 / (1.0 - 2.0 * m / r), u, np.exp(2.0 * psi)
+
+
+class Star529BG(SnapBG):
+    """#529's profile (psi, u, m, nu) at the nodes r of its mesh, file keys r, Y (4, n) and omega.
+
+    No ODE-derived derivatives enter the spline, so ode_residual stays an independent check of it.  Beyond the last node
+    the exterior is analytic and has the form of the star's own outer boundary condition: m constant,
+    nu = ln(1 - 2 m / r), u = -k - 1 / r, psi continued with that u.  tail: 'yukawa' (this), 'flat' (m = 0 beyond, a
+    mutation), 'nolog' (u = -k, a mutation).
+    """
+    DEG = 9
+
+    def __init__(self, path, LAM=10240.0, MU=10240.0**2 / 4.8, Q=-8 * np.pi):
+        d = np.load(path)
+        self.x, self.y = d['r'], d['Y']
+        self.yp = None
+        w = float(d['omega'])
+        self.spl = make_interp_spline(self.x, self.y.T, k=self.DEG)
+        self.par = dict(w=w, Q=Q, LAM=LAM, MU=MU, Mext=float(self.y[2, -1]), R=float(self.x[-1]))
+        self.k = np.sqrt(1.0 - w * w)
+        self.tail = 'yukawa'
+
+    def arrays(self, r):
+        r = np.asarray(r, dtype=float)
+        R = self.par['R']
+        if r.min() < self.x[0]:
+            raise ValueError(f"r = {r.min():g} is inside the first node {self.x[0]:g}")
+        psi, u, m, nu = self.spl(np.minimum(r, R)).T
+        out = r > R
+        if out.any():
+            rr = r[out]
+            u[out] = -self.k - (0.0 if self.tail == 'nolog' else 1.0 / rr)
+            psi[out] = psi[out] - self.k * (rr - R) - (0.0 if self.tail == 'nolog' else np.log(rr / R))
+            m[out] = 0.0 if self.tail == 'flat' else m[out]
+            nu[out] = np.log(1.0 - 2.0 * m[out] / rr)
         return np.exp(nu), 1.0 / (1.0 - 2.0 * m / r), u, np.exp(2.0 * psi)
 
 
