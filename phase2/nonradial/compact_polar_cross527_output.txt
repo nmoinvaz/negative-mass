@@ -1,0 +1,425 @@
+
+==== star identity S0 (logs/star_S0.log, rc 0) and its star_label mutation (rc 1) ====
+PASS  S0 w of the star against the cubic through w at 1.0131, 1.0128, 1.0125, 1.0122: |w - cubic| 7.71e-09 (bar 1e-06)
+PASS  S0b alpha_c of the snapshot equals the label: |alpha_c - 1.01265| 0.00e+00 (bar 1e-9)
+2 of 2 star checks pass
+FAIL  S0 w of the star against the cubic through w at 1.0131, 1.0128, 1.0125, 1.0122: |w - cubic| 9.89e-04 (bar 1e-06)
+FAIL  S0b alpha_c of the snapshot equals the label: |alpha_c - 1.01265| 5.00e-05 (bar 1e-9)
+0 of 2 star checks pass (mutation star_label)
+
+==== planted restart with the scan (rc 0 / 0) and its mutations ====
+planted restart pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, predictor +2.400000e-04 +3.2716001524e-01i, miss 2.159e-04
+s = +3.0000000000e-05 +3.2721001523617e-01i  planted error 0.00e+00  |D| 0.0e+00  last 6.9e-15  evals 5  status converged  (1108 s)
+PASS  PR1 the planted root is recovered: |s - p| 0.00e+00 (bar 1e-09), status converged, bars True
+PASS  PR2 the sign of Re s is right: Re s +3.000e-05, Re p +3.000e-05, expected sign +
+PASS  PR3 the secant moves the scan's estimate by at most 1e-8: |root - estimate| 1.04e-09 (bar 1e-08), edge False
+PASS  PR4 the scan's linear fit: ratios [(3, 0.0821), (4, 0.0495), (5, 0.0605)] (bar 0.5)
+PASS  PR5 the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+5 of 5 planted-restart checks pass
+planted restart neg: p(1.01265) = -3.000000e-05 +3.2721001524e-01i, predictor +1.800000e-04 +3.2716001524e-01i, miss 2.159e-04
+s = -3.0000000000e-05 +3.2721001523617e-01i  planted error 0.00e+00  |D| 0.0e+00  last 7.1e-15  evals 5  status converged  (1112 s)
+PASS  PR1 the planted root is recovered: |s - p| 0.00e+00 (bar 1e-09), status converged, bars True
+PASS  PR2 the sign of Re s is right: Re s -3.000e-05, Re p -3.000e-05, expected sign -
+PASS  PR3 the secant moves the scan's estimate by at most 1e-8: |root - estimate| 1.05e-09 (bar 1e-08), edge False
+PASS  PR4 the scan's linear fit: ratios [(3, 0.0827), (4, 0.0496), (5, 0.0605)] (bar 0.5)
+PASS  PR5 the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+5 of 5 planted-restart checks pass
+planted restart pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, predictor +2.400000e-04 +3.2716001524e-01i, miss 2.159e-04
+s = +3.0000000000e-05 +3.2721001523617e-01i  planted error 0.00e+00  |D| 0.0e+00  last 1.0e-20  evals 6  status converged  (1631 s)
+PASS  PR1 the planted root is recovered: |s - p| 0.00e+00 (bar 1e-09), status converged, bars True
+PASS  PR2 the sign of Re s is right: Re s +3.000e-05, Re p +3.000e-05, expected sign +
+FAIL  PR3 the secant moves the scan's estimate by at most 1e-8: |root - estimate| 3.19e-07 (bar 1e-08), edge False
+FAIL  PR4 the scan's linear fit: ratios [(3, 1.9071), (4, 2.0004), (5, 1.996)] (bar 0.5)
+PASS  PR5 the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+3 of 5 planted-restart checks pass (mutation fit_sign)
+planted restart pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, predictor +2.400000e-04 +3.2716001524e-01i, miss 2.159e-04
+s = +3.0000000000e-05 +3.2721001523617e-01i  planted error 0.00e+00  |D| 0.0e+00  last 6.9e-15  evals 5  status converged  (1103 s)
+PASS  PR1 the planted root is recovered: |s - p| 0.00e+00 (bar 1e-09), status converged, bars True
+FAIL  PR2 the sign of Re s is right: Re s +3.000e-05, Re p +3.000e-05, expected sign +
+PASS  PR3 the secant moves the scan's estimate by at most 1e-8: |root - estimate| 1.04e-09 (bar 1e-08), edge False
+PASS  PR4 the scan's linear fit: ratios [(3, 0.0821), (4, 0.0495), (5, 0.0605)] (bar 0.5)
+PASS  PR5 the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+4 of 5 planted-restart checks pass (mutation plant_sign)
+planted restart pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, predictor +2.594787e-04 +3.2346968781e-01i, miss 3.747e-03
+s = -2.0578942377e-03 +3.2574257976305e-01i  planted error 2.55e-03  |D| 9.6e-06  last 8.0e-05  evals 42  status converged  (1320 s)
+FAIL  PR1 the planted root is recovered: |s - p| 2.55e-03 (bar 1e-09), status converged, bars False
+FAIL  PR2 the sign of Re s is right: Re s -2.058e-03, Re p +3.000e-05, expected sign +
+FAIL  PR3 the secant moves the scan's estimate by at most 1e-8: |root - estimate| 1.55e-03 (bar 1e-08), edge True
+FAIL  PR4 the scan's linear fit: ratios [] (bar 0.5)
+PASS  PR5 the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+1 of 5 planted-restart checks pass (mutation predict_sign)
+planted restart pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, predictor +2.400000e-04 +3.2716001524e-01i, miss 2.159e-04
+s = +3.0000000000e-05 +3.2721001523617e-01i  planted error 0.00e+00  |D| 0.0e+00  last 7.2e-15  evals 9  status converged  (322 s)
+PASS  PR1 the planted root is recovered: |s - p| 0.00e+00 (bar 1e-09), status converged, bars True
+PASS  PR2 the sign of Re s is right: Re s +3.000e-05, Re p +3.000e-05, expected sign +
+FAIL  PR3 the secant moves the scan's estimate by at most 1e-8: |root - estimate| 6.67e-05 (bar 1e-08), edge False
+FAIL  PR4 the scan's linear fit: ratios [] (bar 0.5)
+PASS  PR5 the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+3 of 5 planted-restart checks pass (mutation scan_stop)
+
+==== the real restart at 1.01265 with the scan (logs/real527.log, rc 0) ====
+alpha_0 = 1.0128 (start): s = +2.1020344280e-04 +3.193148515231e-01i  |D| 2.9e-15  last 1.0e-17  evals 4  status converged  ident ok  wim 0.5000  (57 s)  |s - s_517| = 1.12e-16 (bar 1e-08)
+  scan round 1: h 1.0e-04, least |D| 9.596e-05 at +1.004640980e-04 +3.210600152362e-01i, zero of the linear model -3.0678951736e-04 +3.2111320582577e-01i (move 5.09e-04, residual 1.01e+00), 25 evaluations
+  scan: 2 rounds, estimate -6.7895173630e-06 +3.2108820582577e-01i, 124 evaluations, 1116 s  (stopped on the grid's edge)
+alpha_0 = 1.01265 (from 1.0128, h 0.0001, nominal 0.0001): s = -5.6197222181e-04 +3.217889459607e-01i  |D| 2.0e-03  last 4.6e-05  move 2.59e-03 = 0.7 x ref 3.9e-03  predictor error 9.88e-04  evals 42  NONCONV  
+  GIVEN UP/LOST at alpha_0 = 1.0127: nonconv at the smallest step 0.000625; last s = -5.6197222181e-04 +3.217889459607e-01i  |D| 2.0e-03  last step 4.6e-05
+reached alpha_0 = 1.0128; lost at 1.01265; given up at None (nonconv); bracket None
+
+==== planted noscan restart, the polish's control (rc 0 / 0 / mutations 1 1 1) ====
+planted restart pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, start +6.000000e-05 +3.2722001524e-01i, miss 3.162e-05 (scan off)
+s = +3.0000000000e-05 +3.2721001523617e-01i  planted error 0.00e+00  |D| 0.0e+00  last 5.9e-19  evals 9  status converged  (67 s)
+PASS  PN1 the planted root is recovered from the offset start: |s - p| 0.00e+00 (bar 1e-09), status converged, bars True, start offset 3.16e-05
+PASS  PN2 the sign of Re s is right: Re s +3.000e-05, Re p +3.000e-05, expected sign +
+PASS  PN3 the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+PASS  PN4 the root lies inside the box that supplied the start: Re s +3.000000e-05 in [-3.000000e-05, 9.000000e-05], Im s 0.32721002 in [0.327190, 0.327230]
+4 of 4 planted-restart checks pass
+planted restart neg: p(1.01265) = -3.000000e-05 +3.2721001524e-01i, start -2.710505e-20 +3.2722001524e-01i, miss 3.162e-05 (scan off)
+s = -3.0000000000e-05 +3.2721001523617e-01i  planted error 0.00e+00  |D| 0.0e+00  last 6.6e-19  evals 9  status converged  (65 s)
+PASS  PN1 the planted root is recovered from the offset start: |s - p| 0.00e+00 (bar 1e-09), status converged, bars True, start offset 3.16e-05
+PASS  PN2 the sign of Re s is right: Re s -3.000e-05, Re p -3.000e-05, expected sign -
+PASS  PN3 the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+PASS  PN4 the root lies inside the box that supplied the start: Re s -3.000000e-05 in [-9.000000e-05, 3.000000e-05], Im s 0.32721002 in [0.327190, 0.327230]
+4 of 4 planted-restart checks pass
+planted restart pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, start +2.130000e-04 +3.2100000000e-01i, miss 6.213e-03 (scan off)
+s = +1.3568958792e-04 +3.2108882571950e-01i  planted error 6.12e-03  |D| 3.3e-18  last 1.6e-15  evals 15  status converged  (138 s)
+FAIL  PN1 the planted root is recovered from the offset start: |s - p| 6.12e-03 (bar 1e-09), status converged, bars True, start offset 6.21e-03
+PASS  PN2 the sign of Re s is right: Re s +1.357e-04, Re p +3.000e-05, expected sign +
+PASS  PN3 the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+FAIL  PN4 the root lies inside the box that supplied the start: Re s +1.356896e-04 in [-3.000000e-05, 9.000000e-05], Im s 0.32108883 in [0.327190, 0.327230]
+2 of 4 planted-restart checks pass (mutation start_other)
+PASS  PN1 the planted root is recovered from the offset start: |s - p| 0.00e+00 (bar 1e-09), status converged, bars True, start offset 3.16e-05
+FAIL  PN2 the sign of Re s is right: Re s +3.000e-05, Re p +3.000e-05, expected sign +
+PASS  PN3 the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+PASS  PN4 the root lies inside the box that supplied the start: Re s +3.000000e-05 in [-3.000000e-05, 9.000000e-05], Im s 0.32721002 in [0.327190, 0.327230]
+3 of 4 planted-restart checks pass (recheck of plantn_pos.json) (mutation plant_sign)
+PASS  PN1 the planted root is recovered from the offset start: |s - p| 0.00e+00 (bar 1e-09), status converged, bars True, start offset 3.16e-05
+PASS  PN2 the sign of Re s is right: Re s +3.000e-05, Re p +3.000e-05, expected sign +
+PASS  PN3 the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+FAIL  PN4 the root lies inside the box that supplied the start: Re s +3.000000e-05 in [1.170000e-03, 1.290000e-03], Im s 0.32721002 in [0.327190, 0.327230]
+3 of 4 planted-restart checks pass (recheck of plantn_pos.json) (mutation box_off)
+
+==== strip boxes 1e-6 <= Re s <= 1e-4 at 1.0125, 1.0122, 1.0119 (logs/strip_a*.log), S1 and their mutations ====
+-- strip_a1.0125 rc 0
+RESULT a1.0125_eps-1_w0.6891546290554326_l2_1e-06_0.0001_0.329616_y00.312448: zeros in Re s∈[1e-06,0.0001], Im s∈[0.312448,0.329616]: winding = -0.0000  (max phase step 0.34 rad, min|D| 9.19e-05)
+PLANTED a1.0125_eps-1_w0.6891546290554326_l2_1e-06_0.0001_0.329616_y00.312448: s0 = (5e-06+0.325324j), expected 1 planted zeros inside; count with the factor +1.0000, without -0.0000, difference +1.0000  (max p
+-- strip_a1.0125_m_misplant rc 1
+RESULT a1.0125_eps-1_w0.6891546290554326_l2_1e-06_0.0001_0.329616_y00.312448: zeros in Re s∈[1e-06,0.0001], Im s∈[0.312448,0.329616]: winding = -0.0000  (max phase step 0.34 rad, min|D| 9.19e-05)
+PLANTED a1.0125_eps-1_w0.6891546290554326_l2_1e-06_0.0001_0.329616_y00.312448: s0 = (5e-06+0.325324j), expected 1 planted zeros inside; count with the factor +0.0000, without -0.0000, difference +0.0000  (max p
+-- strip_a1.0125_m_reverse rc 1
+RESULT a1.0125_eps-1_w0.6891546290554326_l2_1e-06_0.0001_0.329616_y00.312448: zeros in Re s∈[1e-06,0.0001], Im s∈[0.312448,0.329616]: winding = +0.0000  (max phase step 0.34 rad, min|D| 9.19e-05)
+PLANTED a1.0125_eps-1_w0.6891546290554326_l2_1e-06_0.0001_0.329616_y00.312448: s0 = (5e-06+0.325324j), expected 1 planted zeros inside; count with the factor -1.0000, without +0.0000, difference -1.0000  (max p
+-- strip_a1.0122 rc 0
+RESULT a1.0122_eps-1_w0.695326249552415_l2_1e-06_0.0001_0.332014_y00.316572: zeros in Re s∈[1e-06,0.0001], Im s∈[0.316572,0.332014]: winding = -0.0000  (max phase step 0.38 rad, min|D| 8.92e-04)
+PLANTED a1.0122_eps-1_w0.695326249552415_l2_1e-06_0.0001_0.332014_y00.316572: s0 = (5e-06+0.328153j), expected 1 planted zeros inside; count with the factor +1.0000, without -0.0000, difference +1.0000  (max ph
+-- strip_a1.0122_m_misplant rc 1
+RESULT a1.0122_eps-1_w0.695326249552415_l2_1e-06_0.0001_0.332014_y00.316572: zeros in Re s∈[1e-06,0.0001], Im s∈[0.316572,0.332014]: winding = -0.0000  (max phase step 0.38 rad, min|D| 8.92e-04)
+PLANTED a1.0122_eps-1_w0.695326249552415_l2_1e-06_0.0001_0.332014_y00.316572: s0 = (5e-06+0.328153j), expected 1 planted zeros inside; count with the factor -0.0000, without -0.0000, difference -0.0000  (max ph
+-- strip_a1.0122_m_reverse rc 1
+RESULT a1.0122_eps-1_w0.695326249552415_l2_1e-06_0.0001_0.332014_y00.316572: zeros in Re s∈[1e-06,0.0001], Im s∈[0.316572,0.332014]: winding = -0.0000  (max phase step 0.38 rad, min|D| 8.92e-04)
+PLANTED a1.0122_eps-1_w0.695326249552415_l2_1e-06_0.0001_0.332014_y00.316572: s0 = (5e-06+0.328153j), expected 1 planted zeros inside; count with the factor -1.0000, without -0.0000, difference -1.0000  (max ph
+-- strip_a1.0119 rc 0
+RESULT a1.0119_eps-1_w0.7017287412898797_l2_1e-06_0.0001_0.334505_y00.320059: zeros in Re s∈[1e-06,0.0001], Im s∈[0.320059,0.334505]: winding = +0.0000  (max phase step 0.34 rad, min|D| 1.71e-03)
+PLANTED a1.0119_eps-1_w0.7017287412898797_l2_1e-06_0.0001_0.334505_y00.320059: s0 = (5e-06+0.330894j), expected 1 planted zeros inside; count with the factor +1.0000, without +0.0000, difference +1.0000  (max p
+-- strip_a1.0119_m_misplant rc 1
+RESULT a1.0119_eps-1_w0.7017287412898797_l2_1e-06_0.0001_0.334505_y00.320059: zeros in Re s∈[1e-06,0.0001], Im s∈[0.320059,0.334505]: winding = +0.0000  (max phase step 0.34 rad, min|D| 1.71e-03)
+PLANTED a1.0119_eps-1_w0.7017287412898797_l2_1e-06_0.0001_0.334505_y00.320059: s0 = (5e-06+0.330894j), expected 1 planted zeros inside; count with the factor +0.0000, without +0.0000, difference -0.0000  (max p
+-- strip_a1.0119_m_reverse rc 1
+RESULT a1.0119_eps-1_w0.7017287412898797_l2_1e-06_0.0001_0.334505_y00.320059: zeros in Re s∈[1e-06,0.0001], Im s∈[0.320059,0.334505]: winding = -0.0000  (max phase step 0.34 rad, min|D| 1.71e-03)
+PLANTED a1.0119_eps-1_w0.7017287412898797_l2_1e-06_0.0001_0.334505_y00.320059: s0 = (5e-06+0.330894j), expected 1 planted zeros inside; count with the factor -1.0000, without -0.0000, difference -1.0000  (max p
+
+==== localization boxes locR, locL and the bisection (logs/locR*.log, logs/locL*.log) ====
+-- locL_a1.01265 rc 0
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_-0.002_-1e-06_0.3235_y00.3185: zeros in Re s∈[-0.002,-1e-06], Im s∈[0.3185,0.3235]: winding = +0.0000  (max phase step 0.40 rad, min|D| 2.90e-04)
+-- locL_a1.01265_m_misplant rc 1
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_-0.002_-1e-06_0.3235_y00.3185: zeros in Re s∈[-0.002,-1e-06], Im s∈[0.3185,0.3235]: winding = +0.0000  (max phase step 0.40 rad, min|D| 2.90e-04)
+-- locL_a1.01265_m_reverse rc 1
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_-0.002_-1e-06_0.3235_y00.3185: zeros in Re s∈[-0.002,-1e-06], Im s∈[0.3185,0.3235]: winding = -0.0000  (max phase step 0.40 rad, min|D| 2.90e-04)
+-- locR_a1.01265 rc 0
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_1e-06_0.002_0.3235_y00.3185: zeros in Re s∈[1e-06,0.002], Im s∈[0.3185,0.3235]: winding = +1.0000  (max phase step 0.39 rad, min|D| 2.83e-04)
+-- locR_a1.01265_m_misplant rc 1
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_1e-06_0.002_0.3235_y00.3185: zeros in Re s∈[1e-06,0.002], Im s∈[0.3185,0.3235]: winding = +1.0000  (max phase step 0.39 rad, min|D| 2.83e-04)
+-- locR_a1.01265_m_reverse rc 1
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_1e-06_0.002_0.3235_y00.3185: zeros in Re s∈[1e-06,0.002], Im s∈[0.3185,0.3235]: winding = -1.0000  (max phase step 0.39 rad, min|D| 2.83e-04)
+-- locR-A_a1.01265 rc 0
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_1e-06_0.002_0.321_y00.3185: zeros in Re s∈[1e-06,0.002], Im s∈[0.3185,0.321]: winding = -0.0000  (max phase step 0.40 rad, min|D| 1.86e-04)
+-- locR-A_a1.01265_m_misplant rc 1
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_1e-06_0.002_0.321_y00.3185: zeros in Re s∈[1e-06,0.002], Im s∈[0.3185,0.321]: winding = -0.0000  (max phase step 0.40 rad, min|D| 1.86e-04)
+-- locR-A_a1.01265_m_reverse rc 1
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_1e-06_0.002_0.321_y00.3185: zeros in Re s∈[1e-06,0.002], Im s∈[0.3185,0.321]: winding = -0.0000  (max phase step 0.40 rad, min|D| 1.86e-04)
+-- locR-B_a1.01265 rc 0
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_1e-06_0.002_0.3235_y00.321: zeros in Re s∈[1e-06,0.002], Im s∈[0.321,0.3235]: winding = +1.0000  (max phase step 0.40 rad, min|D| 1.86e-04)
+-- locR-B_a1.01265_m_misplant rc 1
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_1e-06_0.002_0.3235_y00.321: zeros in Re s∈[1e-06,0.002], Im s∈[0.321,0.3235]: winding = +1.0000  (max phase step 0.40 rad, min|D| 1.86e-04)
+-- locR-B_a1.01265_m_reverse rc 1
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_1e-06_0.002_0.3235_y00.321: zeros in Re s∈[1e-06,0.002], Im s∈[0.321,0.3235]: winding = -1.0000  (max phase step 0.40 rad, min|D| 1.86e-04)
+-- locR-BA_a1.01265 rc 0
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_1e-06_0.002_0.32225_y00.321: zeros in Re s∈[1e-06,0.002], Im s∈[0.321,0.32225]: winding = +1.0000  (max phase step 0.40 rad, min|D| 1.86e-04)
+-- locR-BA_a1.01265_m_misplant rc 1
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_1e-06_0.002_0.32225_y00.321: zeros in Re s∈[1e-06,0.002], Im s∈[0.321,0.32225]: winding = +1.0000  (max phase step 0.40 rad, min|D| 1.86e-04)
+-- locR-BA_a1.01265_m_reverse rc 1
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_1e-06_0.002_0.32225_y00.321: zeros in Re s∈[1e-06,0.002], Im s∈[0.321,0.32225]: winding = -1.0000  (max phase step 0.40 rad, min|D| 1.86e-04)
+-- locR-BB_a1.01265 rc 0
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_1e-06_0.002_0.3235_y00.32225: zeros in Re s∈[1e-06,0.002], Im s∈[0.32225,0.3235]: winding = -0.0000  (max phase step 0.14 rad, min|D| 2.59e-03)
+-- locR-BB_a1.01265_m_misplant rc 1
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_1e-06_0.002_0.3235_y00.32225: zeros in Re s∈[1e-06,0.002], Im s∈[0.32225,0.3235]: winding = -0.0000  (max phase step 0.14 rad, min|D| 2.59e-03)
+-- locR-BB_a1.01265_m_reverse rc 1
+RESULT a1.01265_eps-1_w0.6861522389431643_l2_1e-06_0.002_0.3235_y00.32225: zeros in Re s∈[1e-06,0.002], Im s∈[0.32225,0.3235]: winding = -0.0000  (max phase step 0.14 rad, min|D| 2.59e-03)
+
+==== check summaries: stripcheck S1, loccheck L0/L1, biscount B1 and its sum_off mutation (logs/stripcheck527.log, loccheck527.log, biscount527*.log) ====
+-- logs/stripcheck527.log
+PASS  S1 strip_a1.0125: count -0.0, planted difference 1.0 (expected 1), rc 0; misplant: rc 1 (expected 1), difference 0
+PASS  S1 strip_a1.0122: count -0.0, planted difference 1.0 (expected 1), rc 0; misplant: rc 1 (expected 1), difference -
+PASS  S1 strip_a1.0119: count 0.0, planted difference 1.0 (expected 1), rc 0; misplant: rc 1 (expected 1), difference -0
+3 of 3 strip checks pass; counts {'strip_a1.0125': 0, 'strip_a1.0122': 0, 'strip_a1.0119': 0}
+-- logs/loccheck527.log
+PASS  L0 locR_a1.01265: |w in the log - w of the snapshot| 9.82e-11 (bar 1e-08)
+PASS  L1 locR_a1.01265: count 1.0, planted difference 1.0 (expected 1), rc 0; misplant: rc 1 (expected 1), difference 0.
+PASS  L0 locL_a1.01265: |w in the log - w of the snapshot| 9.82e-11 (bar 1e-08)
+PASS  L1 locL_a1.01265: count 0.0, planted difference 1.0 (expected 1), rc 0; misplant: rc 1 (expected 1), difference -0
+4 of 4 localization checks pass; counts {'locR_a1.01265': 1, 'locL_a1.01265': 0}
+-- logs/biscount527.log
+PASS  L0+L1 locR_a1.01265: count 1, Re s [1.000000e-06, 2.000000e-03], Im s [0.318500, 0.323500]
+PASS  L0+L1 locR-A_a1.01265: count 0, Re s [1.000000e-06, 2.000000e-03], Im s [0.318500, 0.321000]
+PASS  L0+L1 locR-B_a1.01265: count 1, Re s [1.000000e-06, 2.000000e-03], Im s [0.321000, 0.323500]
+PASS  L0+L1 locR-BA_a1.01265: count 1, Re s [1.000000e-06, 2.000000e-03], Im s [0.321000, 0.322250]
+PASS  L0+L1 locR-BB_a1.01265: count 0, Re s [1.000000e-06, 2.000000e-03], Im s [0.322250, 0.323500]
+PASS  B1 locR-: 0 + 1 against the parent's 1
+PASS  B1 locR-B: 1 + 0 against the parent's 1
+7 of 7 bisection checks pass
+-- logs/biscount527_m_sum_off.log
+PASS  L0+L1 locR_a1.01265: count 1, Re s [1.000000e-06, 2.000000e-03], Im s [0.318500, 0.323500]
+PASS  L0+L1 locR-A_a1.01265: count 0, Re s [1.000000e-06, 2.000000e-03], Im s [0.318500, 0.321000]
+PASS  L0+L1 locR-B_a1.01265: count 1, Re s [1.000000e-06, 2.000000e-03], Im s [0.321000, 0.323500]
+PASS  L0+L1 locR-BA_a1.01265: count 1, Re s [1.000000e-06, 2.000000e-03], Im s [0.321000, 0.322250]
+PASS  L0+L1 locR-BB_a1.01265: count 0, Re s [1.000000e-06, 2.000000e-03], Im s [0.322250, 0.323500]
+FAIL  B1 locR-: 0 + 1 against the parent's 2
+FAIL  B1 locR-B: 1 + 0 against the parent's 2
+5 of 7 bisection checks pass (mutation sum_off)
+
+==== moment checks M0-M3 on the five locR boxes (logs/moment527.log) and mutations reverse, misplant ====
+PASS  M1 locR:: loop winding +1.0000 against the box's count 1, 106 contour points
+FAIL  M2 locR:: moment +2.423910978e-04 +0.320610498i; half-sampled differs by 5.69e-06 (bar 5.0e-06); inside True
+PASS  M3 locR:: planted p 5.0075e-04 0.322250i: |moment(D (s - p)) - moment(D) - p| 1.36e-07 (bar 5.0e-06), winding with the factor +2.0000
+PASS  M1 locR:A: loop winding -0.0000 against the box's count 0, 95 contour points
+FAIL  M0 locR:A: |moment| 4.02e-04 (bar 2.5e-06)
+PASS  M3 locR:A: planted p 5.0075e-04 0.320375i: |moment(D (s - p)) - moment(D) - p| 3.54e-07 (bar 2.5e-06), winding with the factor +1.0000
+PASS  M1 locR:B: loop winding +1.0000 against the box's count 1, 97 contour points
+PASS  M2 locR:B: moment +2.127368257e-04 +0.321011259i; half-sampled differs by 1.06e-06 (bar 2.5e-06); inside True
+PASS  M3 locR:B: planted p 5.0075e-04 0.322875i: |moment(D (s - p)) - moment(D) - p| 2.52e-07 (bar 2.5e-06), winding with the factor +2.0000
+PASS  M1 locR:BA: loop winding +1.0000 against the box's count 1, 98 contour points
+FAIL  M2 locR:BA: moment +1.878531433e-04 +0.320996517i; half-sampled differs by 7.82e-07 (bar 2.0e-06); inside False
+PASS  M3 locR:BA: planted p 5.0075e-04 0.321938i: |moment(D (s - p)) - moment(D) - p| 2.80e-07 (bar 2.0e-06), winding with the factor +2.0000
+PASS  M1 locR:BB: loop winding -0.0000 against the box's count 0, 87 contour points
+FAIL  M0 locR:BB: |moment| 2.89e-05 (bar 2.0e-06)
+PASS  M3 locR:BB: planted p 5.0075e-04 0.323188i: |moment(D (s - p)) - moment(D) - p| 2.61e-07 (bar 2.0e-06), winding with the factor +1.0000
+11 of 15 moment checks pass
+FAIL  M1 locR:: loop winding -1.0000 against the box's count 1, 106 contour points
+FAIL  M2 locR:: moment -2.423910978e-04 -0.320610498i; half-sampled differs by 5.69e-06 (bar 5.0e-06); inside False
+FAIL  M3 locR:: planted p 5.0075e-04 0.322250i: |moment(D (s - p)) - moment(D) - p| 6.45e-01 (bar 5.0e-06), winding with the factor -2.0000
+PASS  M1 locR:A: loop winding +0.0000 against the box's count 0, 95 contour points
+FAIL  M0 locR:A: |moment| 4.02e-04 (bar 2.5e-06)
+FAIL  M3 locR:A: planted p 5.0075e-04 0.320375i: |moment(D (s - p)) - moment(D) - p| 6.41e-01 (bar 2.5e-06), winding with the factor -1.0000
+FAIL  M1 locR:B: loop winding -1.0000 against the box's count 1, 97 contour points
+FAIL  M2 locR:B: moment -2.127368257e-04 -0.321011259i; half-sampled differs by 1.06e-06 (bar 2.5e-06); inside False
+FAIL  M3 locR:B: planted p 5.0075e-04 0.322875i: |moment(D (s - p)) - moment(D) - p| 6.46e-01 (bar 2.5e-06), winding with the factor -2.0000
+FAIL  M1 locR:BA: loop winding -1.0000 against the box's count 1, 98 contour points
+FAIL  M2 locR:BA: moment -1.878531433e-04 -0.320996517i; half-sampled differs by 7.82e-07 (bar 2.0e-06); inside False
+FAIL  M3 locR:BA: planted p 5.0075e-04 0.321938i: |moment(D (s - p)) - moment(D) - p| 6.44e-01 (bar 2.0e-06), winding with the factor -2.0000
+PASS  M1 locR:BB: loop winding -0.0000 against the box's count 0, 87 contour points
+FAIL  M0 locR:BB: |moment| 2.89e-05 (bar 2.0e-06)
+FAIL  M3 locR:BB: planted p 5.0075e-04 0.323188i: |moment(D (s - p)) - moment(D) - p| 6.46e-01 (bar 2.0e-06), winding with the factor -1.0000
+2 of 15 moment checks pass (mutation reverse)
+PASS  M1 locR:: loop winding +1.0000 against the box's count 1, 106 contour points
+FAIL  M2 locR:: moment +2.423910978e-04 +0.320610498i; half-sampled differs by 5.69e-06 (bar 5.0e-06); inside True
+FAIL  M3 locR:: planted p 5.0075e-04 0.322250i: |moment(D (s - p)) - moment(D) - p| 2.00e-02 (bar 5.0e-06), winding with the factor +2.0000
+PASS  M1 locR:A: loop winding -0.0000 against the box's count 0, 95 contour points
+FAIL  M0 locR:A: |moment| 4.02e-04 (bar 2.5e-06)
+FAIL  M3 locR:A: planted p 5.0075e-04 0.320375i: |moment(D (s - p)) - moment(D) - p| 2.00e-02 (bar 2.5e-06), winding with the factor +1.0000
+PASS  M1 locR:B: loop winding +1.0000 against the box's count 1, 97 contour points
+PASS  M2 locR:B: moment +2.127368257e-04 +0.321011259i; half-sampled differs by 1.06e-06 (bar 2.5e-06); inside True
+FAIL  M3 locR:B: planted p 5.0075e-04 0.322875i: |moment(D (s - p)) - moment(D) - p| 2.00e-02 (bar 2.5e-06), winding with the factor +2.0000
+PASS  M1 locR:BA: loop winding +1.0000 against the box's count 1, 98 contour points
+FAIL  M2 locR:BA: moment +1.878531433e-04 +0.320996517i; half-sampled differs by 7.82e-07 (bar 2.0e-06); inside False
+FAIL  M3 locR:BA: planted p 5.0075e-04 0.321938i: |moment(D (s - p)) - moment(D) - p| 2.00e-02 (bar 2.0e-06), winding with the factor +2.0000
+PASS  M1 locR:BB: loop winding -0.0000 against the box's count 0, 87 contour points
+FAIL  M0 locR:BB: |moment| 2.89e-05 (bar 2.0e-06)
+FAIL  M3 locR:BB: planted p 5.0075e-04 0.323188i: |moment(D (s - p)) - moment(D) - p| 2.00e-02 (bar 2.0e-06), winding with the factor +1.0000
+6 of 15 moment checks pass (mutation misplant)
+
+==== moment checks on the development box (no zero) and mutations ====
+PASS  M1 dev: loop winding -0.0000 against the box's count 0, 109 contour points
+PASS  M0 dev: |moment| 1.67e-07 (bar 1.0e-06)
+PASS  M3 dev: planted p 1.0250e-04 0.330750i: |moment(D (s - p)) - moment(D) - p| 1.82e-07 (bar 1.0e-06), winding with the factor +1.0000
+3 of 3 moment checks pass
+PASS  M1 dev: loop winding +0.0000 against the box's count 0, 109 contour points
+PASS  M0 dev: |moment| 1.67e-07 (bar 1.0e-06)
+FAIL  M3 dev: planted p 1.0250e-04 0.330750i: |moment(D (s - p)) - moment(D) - p| 6.62e-01 (bar 1.0e-06), winding with the factor -1.0000
+2 of 3 moment checks pass (mutation reverse)
+PASS  M1 dev: loop winding -0.0000 against the box's count 0, 109 contour points
+PASS  M0 dev: |moment| 1.67e-07 (bar 1.0e-06)
+FAIL  M3 dev: planted p 1.0250e-04 0.330750i: |moment(D (s - p)) - moment(D) - p| 1.00e-04 (bar 1.0e-06), winding with the factor +1.0000
+2 of 3 moment checks pass (mutation misplant)
+
+==== polish at 1.01265 from locR-BA and the 11 variants (logs/polish527.log, rc 0) ====
+polish from locR:BA: start +1.878531433e-04 +3.209965174171e-01i, root +1.356895879201e-04 +3.21088825719500e-01i  |D| 1.6e-15  last 5.9e-16  evals 14  status converged  moved 1.06e-04  (125 s)
+    v:base          : s = +1.3568958792e-04 +3.210888257195e-01i  |D| 5.6e-15  last 3.8e-15  r_m 22.82 R 60.0 r0 0.001  Ts 525.3 Tz 491.0  (37 s)
+    v:rtol 1e-12    : s = +1.3568958792e-04 +3.210888257195e-01i  |D| 4.3e-15  last 1.1e-15  r_m 22.82 R 60.0 r0 0.001  Ts 525.3 Tz 491.0  (56 s)
+    v:phi_cut 1e-12 : s = +1.3568965861e-04 +3.210888258063e-01i  |D| 1.2e-15  last 4.0e-15  r_m 31.86 R 60.0 r0 0.001  Ts 525.3 Tz 491.0  (45 s)
+    v:R x1.25       : s = +1.3568958793e-04 +3.210888257196e-01i  |D| 3.2e-16  last 4.9e-16  r_m 22.82 R 75.0 r0 0.001  Ts 529.5 Tz 491.0  (38 s)
+    v:r0 = 3e-3     : s = +1.3568958794e-04 +3.210888257196e-01i  |D| 2.2e-15  last 9.8e-16  r_m 22.82 R 60.0 r0 0.003  Ts 525.3 Tz 491.0  (36 s)
+    zscale x2       : s = +1.3568958792e-04 +3.210888257195e-01i  |D| 2.9e-15  last 6.7e-16  r_m 22.82 R 60.0 r0 0.001  Ts 525.3 Tz 982.0  (36 s)
+    zscale x4       : s = +1.3568958792e-04 +3.210888257195e-01i  |D| 2.5e-15  last 4.5e-16  r_m 22.82 R 60.0 r0 0.001  Ts 525.3 Tz 1963.9  (37 s)
+    zscale x8       : s = +1.3568958792e-04 +3.210888257195e-01i  |D| 4.1e-15  last 2.2e-16  r_m 22.82 R 60.0 r0 0.001  Ts 525.3 Tz 3927.9  (37 s)
+    theta 0.3       : s = +1.3568958792e-04 +3.210888257195e-01i  |D| 8.7e-16  last 2.3e-15  r_m 22.82 R 60.0 r0 0.001  Ts 812.5 Tz 891.9  (52 s)
+    theta 0.9       : s = +1.3568958792e-04 +3.210888257195e-01i  |D| 1.7e-15  last 2.8e-15  r_m 22.82 R 60.0 r0 0.001  Ts 415.5 Tz 368.0  (30 s)
+    nsc 60          : s = +1.3568958792e-04 +3.210888257195e-01i  |D| 2.5e-15  last 3.3e-16  r_m 22.82 R 60.0 r0 0.001  Ts 787.9 Tz 601.2  (50 s)
+  class growing, spread over the variants 1.12e-10 (bar 1e-08)
+PASS  P1 the root converged with the bars: status converged, |D| 1.6e-15 (bar 1e-08), last step 5.9e-16 (bar 1e-10), 14 evaluations, start +1.878531e-04 +0.320996517i
+PASS  P2 the root lies inside the count-1 box of the start: Re s +1.356895879e-04 in [1.000000e-06, 2.000000e-03], Im s 0.3210888257 in [0.321000, 0.322250], count 1
+PASS  P3 the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+PASS  F7 the variants agree: spread 1.12e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+4 of 4 polish checks pass
+
+==== momentdiag D1-D3 with the polished root (logs/momentdiag527.log) and mutation z0_off ====
+D2  locR:: moment of D +2.423911e-04 +0.32061050i, winding +1.000, |moment - z0| 4.90e-04, 106 points
+       right:  30 steps, longest 2.50e-04, phase step <= 0.115, log modulus step <= 0.038, share +2.230e-02 +9.346e-02i
+         top:  20 steps, longest 1.00e-04, phase step <= 0.028, log modulus step <= 0.012, share -1.227e-02 +2.280e-02i
+        left:  35 steps, longest 2.50e-04, phase step <= 0.367, log modulus step <= 0.433, share -2.496e-02 +1.400e-01i
+      bottom:  20 steps, longest 1.00e-04, phase step <= 0.069, log modulus step <= 0.016, share +1.517e-02 +6.430e-02i
+D2  locR:A: moment of D +3.128794e-05 -0.00040053i, winding -0.000, |moment - z0| 3.21e-01, 95 points
+       right:  20 steps, longest 1.25e-04, phase step <= 0.066, log modulus step <= 0.014, share -8.568e-04 +4.420e-02i
+         top:  26 steps, longest 1.00e-04, phase step <= 0.398, log modulus step <= 0.295, share -1.160e-01 -1.471e-01i
+        left:  28 steps, longest 1.25e-04, phase step <= 0.257, log modulus step <= 0.209, share +1.017e-01 +3.818e-02i
+      bottom:  20 steps, longest 1.00e-04, phase step <= 0.069, log modulus step <= 0.016, share +1.517e-02 +6.430e-02i
+D2  locR:B: moment of D +2.127368e-04 +0.32101126i, winding +1.000, |moment - z0| 1.09e-04, 97 points
+       right:  20 steps, longest 1.25e-04, phase step <= 0.067, log modulus step <= 0.027, share +2.316e-02 +4.926e-02i
+         top:  20 steps, longest 1.00e-04, phase step <= 0.028, log modulus step <= 0.012, share -1.227e-02 +2.280e-02i
+        left:  29 steps, longest 1.25e-04, phase step <= 0.387, log modulus step <= 0.257, share -1.266e-01 +1.019e-01i
+      bottom:  27 steps, longest 1.00e-04, phase step <= 0.290, log modulus step <= 0.295, share +1.160e-01 +1.471e-01i
+D2  locR:BA: moment of D +1.878531e-04 +0.32099652i, winding +1.000, |moment - z0| 1.06e-04, 98 points
+       right:  20 steps, longest 6.25e-05, phase step <= 0.033, log modulus step <= 0.013, share +1.227e-02 +3.088e-02i
+         top:  26 steps, longest 1.00e-04, phase step <= 0.070, log modulus step <= 0.028, share -2.278e-02 +4.185e-02i
+        left:  24 steps, longest 6.25e-05, phase step <= 0.228, log modulus step <= 0.230, share -1.053e-01 +1.012e-01i
+      bottom:  27 steps, longest 1.00e-04, phase step <= 0.290, log modulus step <= 0.295, share +1.160e-01 +1.471e-01i
+D2  locR:BB: moment of D +2.501657e-05 +0.00001453i, winding -0.000, |moment - z0| 3.21e-01, 87 points
+       right:  20 steps, longest 6.25e-05, phase step <= 0.024, log modulus step <= 0.013, share +1.089e-02 +1.838e-02i
+         top:  26 steps, longest 1.00e-04, phase step <= 0.028, log modulus step <= 0.012, share -1.227e-02 +2.280e-02i
+        left:  20 steps, longest 6.25e-05, phase step <= 0.003, log modulus step <= 0.040, share -2.136e-02 +6.843e-04i
+      bottom:  20 steps, longest 1.00e-04, phase step <= 0.070, log modulus step <= 0.028, share +2.278e-02 -4.185e-02i
+PASS  D3 locR:: planted: |moment(s - z0) - z0| 2.09e-06 (bar 5.0e-06), z0 inside, winding +1.000
+FAIL  D1 locR:: D / (s - z0): winding +0.0000, |moment| 4.90e-04 (bar 5.0e-06), largest phase step 0.030
+PASS  D3 locR:A: planted: |moment(s - z0) - 0| 4.27e-07 (bar 2.5e-06), z0 outside, winding +0.000
+PASS  D3 locR:B: planted: |moment(s - z0) - z0| 4.92e-08 (bar 2.5e-06), z0 inside, winding +1.000
+FAIL  D1 locR:B: D / (s - z0): winding -0.0000, |moment| 1.09e-04 (bar 2.5e-06), largest phase step 0.019
+PASS  D3 locR:BA: planted: |moment(s - z0) - z0| 3.28e-07 (bar 2.0e-06), z0 inside, winding +1.000
+FAIL  D1 locR:BA: D / (s - z0): winding -0.0000, |moment| 1.06e-04 (bar 2.0e-06), largest phase step 0.019
+PASS  D3 locR:BB: planted: |moment(s - z0) - 0| 1.04e-07 (bar 2.0e-06), z0 outside, winding -0.000
+z0 = +1.356895879201e-04 +3.21088825719500e-01i
+5 of 8 diagnostic checks pass
+FAIL  D3 locR:: planted: |moment(s - z0) - z0| 1.00e-03 (bar 5.0e-06), z0 inside, winding +1.000
+FAIL  D1 locR:: D / (s - z0): winding -0.0000, |moment| 1.01e-03 (bar 5.0e-06), largest phase step 0.312
+PASS  D3 locR:A: planted: |moment(s - z0) - 0| 4.27e-07 (bar 2.5e-06), z0 outside, winding +0.000
+FAIL  D3 locR:B: planted: |moment(s - z0) - z0| 1.00e-03 (bar 2.5e-06), z0 inside, winding +1.000
+FAIL  D1 locR:B: D / (s - z0): winding -0.0000, |moment| 9.26e-04 (bar 2.5e-06), largest phase step 0.980
+FAIL  D3 locR:BA: planted: |moment(s - z0) - z0| 1.00e-03 (bar 2.0e-06), z0 inside, winding +1.000
+FAIL  D1 locR:BA: D / (s - z0): winding -0.0000, |moment| 9.52e-04 (bar 2.0e-06), largest phase step 0.980
+PASS  D3 locR:BB: planted: |moment(s - z0) - 0| 1.04e-07 (bar 2.0e-06), z0 outside, winding -0.000
+z0 = +1.135689587920e-03 +3.21088825719500e-01i (mutation z0_off: the polished root plus 1e-3)
+2 of 8 diagnostic checks pass
+
+==== polish --recheck and its box_off mutation (logs/polish527_recheck.log, polish527_m_box_off.log; the crash of the first box_off run is kept in polish527_m_box_off_keyerror.log) ====
+-- logs/polish527_recheck.log
+PASS  P1 the root converged with the bars: status converged, |D| 1.6e-15 (bar 1e-08), last step 5.9e-16 (bar 1e-10), 14 evaluations, start +1.878531e-04 +0.320996517i
+PASS  P2 the root lies inside the count-1 box of the start: Re s +1.356895879e-04 in [1.000000e-06, 2.000000e-03], Im s 0.3210888257 in [0.321000, 0.322250], count 1
+PASS  P3 the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+PASS  F7 the variants agree: spread 1.12e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+4 of 4 polish checks pass
+-- logs/polish527_m_box_off.log
+PASS  P1 the root converged with the bars: status converged, |D| 1.6e-15 (bar 1e-08), last step 5.9e-16 (bar 1e-10), 14 evaluations, start +1.878531e-04 +0.320996517i
+FAIL  P2 the root lies inside the count-1 box of the start: Re s +1.356895879e-04 in [1.999100e-02, 2.199000e-02], Im s 0.3210888257 in [0.321000, 0.322250], count 1
+PASS  P3 the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+PASS  F7 the variants agree: spread 1.12e-10 (bar 1e-08), 0 variant roots miss the root bars, liveness failures [], class growing
+3 of 4 polish checks pass (mutation box_off)
+-- keyerror log, last line
+KeyError: 's'
+
+==== X1: the old D vanishes at the ray root (logs/x1_1.01265*.log) ====
+-- logs/x1_1.01265.log
+alpha_0 = 1.0127: s0 +1.3568958792e-04 +3.210888257195e-01i  ray +1.356895879202e-04 +3.210888257195e-01i (36 s)  old +1.356892563431e-04 +3.210888261194e-01i (4068 s)
+    old D: |D_0(s0)| 1.108e-09, |D_0(s0 + 0.001)| 2.020e-03, secant 7 evaluations
+PASS  X1 1.0127: |ray - old| 5.19e-10 (bar 1e-08); |old - s0| 5.19e-10; |D_0(s0)|/|D_0(s0 + 0.001)| 5.5e-07 (bar 0.01); |D| ray 5.6e-15 old 1.2e-15; last step ray 3.8e-15 old 1.4e-15
+1 of 1 X1 checks pass
+-- logs/x1_1.01265_x1_shift.log
+FAIL  X1 1.0127: |ray - old| 3.03e-08 (bar 1e-08); |old - s0| 5.19e-10; |D_0(s0)|/|D_0(s0 + 0.001)| 5.5e-07 (bar 0.01); |D| ray 5.6e-15 old 1.2e-15; last step ray 3.8e-15 old 1.4e-15
+0 of 1 X1 checks pass (mutation x1_shift)
+-- logs/x1_1.01265_x1_ref.log
+FAIL  X1 1.0127: |ray - old| 5.19e-10 (bar 1e-08); |old - s0| 5.19e-10; |D_0(s0)|/|D_0(s0 + 0.001)| 1.0e+00 (bar 0.01); |D| ray 5.6e-15 old 1.2e-15; last step ray 3.8e-15 old 1.4e-15
+0 of 1 X1 checks pass (mutation x1_ref)
+
+==== bracket (logs/bracket527.log) ====
+Re s at 1.01265 = +1.356896e-04, Im s = +0.3210888257: growing (physical sheet); the crossing lies in alpha_0 in (1.0125, 1.01265)
+
+==== jobs: wall time and exit status from queue.log (a job started under another list file shares the file) ====
+44 jobs; name                                  rc wall (min)
+           dev_anchor                             0        1.0
+           dev_anchor_m_start_offset              0        0.9
+           devbox_a1.0119                         0        9.5
+           devbox_a1.0119_m_misplant              1        0.8
+           devbox_a1.0119_m_reverse               1        0.0
+           plant_pos_m_predict_sign               1       22.0
+           plant_pos_m_scan_stop                  1        5.4
+           plant_pos_m_fit_sign                   1       27.2
+           plant_pos_m_plant_sign                 1       18.4
+           strip_a1.0125                          0       22.9
+           strip_a1.0125_m_misplant               1        0.5
+           strip_a1.0125_m_reverse                1        0.0
+           real527                                0       25.8
+           strip_a1.0122                          0       13.0
+           strip_a1.0122_m_misplant               1        0.2
+           strip_a1.0122_m_reverse                1        0.0
+           strip_a1.0119                          0       11.1
+           strip_a1.0119_m_misplant               1        0.0
+           strip_a1.0119_m_reverse                1        0.0
+           locR_a1.01265                          0       15.1
+           locR_a1.01265_m_misplant               1        0.0
+           locR_a1.01265_m_reverse                1        0.0
+           locR-A_a1.01265                        0       14.5
+           locR-A_a1.01265_m_misplant             1        0.0
+           locR-A_a1.01265_m_reverse              1        0.0
+           locR-B_a1.01265                        0       13.9
+           locR-B_a1.01265_m_misplant             1        0.0
+           locR-B_a1.01265_m_reverse              1        0.0
+           locL_a1.01265                          0      107.8
+           locL_a1.01265_m_misplant               1        0.0
+           locL_a1.01265_m_reverse                1        0.0
+           locR-BB_a1.01265                       0       11.7
+           locR-BB_a1.01265_m_misplant            1        0.0
+           locR-BB_a1.01265_m_reverse             1        0.0
+           plantn_pos                             0        1.1
+           locR-BA_a1.01265                       0       13.9
+           locR-BA_a1.01265_m_misplant            1        0.0
+           locR-BA_a1.01265_m_reverse             1        0.0
+           plantn_neg                             0        1.1
+           plantn_pos_m_start_other               1        2.3
+           polish527                              0        9.6
+           x1_1.01265                             0       68.4
+           x1_1.01265_x1_shift                    1        0.0
+           x1_1.01265_x1_ref                      1        0.0
+
+==== graph table (graph/graph_cross527.py prints the plotted numbers; the svg is not rewritten here) ====
+ alpha_0          Re s         Im s  source
+ 1.01310   2.23202e-04   0.31538008  #520 projected D
+ 1.01280   2.10203e-04   0.31931485  #520 projected D
+ 1.01265   1.35690e-04   0.32108883  #527 polished root (secant from the moment, variants agree)
+ 1.01250  -5.96590e-05   0.32274851  #520 projected D
+ 1.01220  -8.75135e-04   0.32583692  #520 projected D
+ 1.01190  -2.28589e-03   0.32872612  #520 projected D
+quadratic through #520's 1.0125, 1.0128, 1.0131 at 1.01265: Re 1.0738e-04 Im 0.3210943; root minus it: Re +2.83e-05 Im -5.50e-06
+linear between #520's 1.0125 and 1.0128 at 1.01265:       Re 7.5272e-05 Im 0.3210317; root minus it: Re +6.04e-05 Im +5.71e-05
+alpha_0 where the line through #520's 1.0125 and the root has Re s = 0: 1.012546 (an estimator, not an enclosure; the bracket is (1.0125, 1.01265))
+strip boxes (Re s in [1e-6, 1e-4]): 1.0125: count 0, 1.0122: count 0, 1.0119: count 0
+box        locR:: Re [1.0000e-06, 2.0000e-03] Im [0.318500, 0.323500] count 1
+box       locR:A: Re [1.0000e-06, 2.0000e-03] Im [0.318500, 0.321000] count 0
+box       locR:B: Re [1.0000e-06, 2.0000e-03] Im [0.321000, 0.323500] count 1
+box      locR:BA: Re [1.0000e-06, 2.0000e-03] Im [0.321000, 0.322250] count 1
+box      locR:BB: Re [1.0000e-06, 2.0000e-03] Im [0.322250, 0.323500] count 0
