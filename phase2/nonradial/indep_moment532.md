@@ -77,11 +77,11 @@ background was an independent error."
 
 ## Recommended tasks
 
-1. **Why u^H M' z is 1e-12.** Find the structure that makes the left null direction nearly stationary in s (a scale
-   of 1e-12 to 1e-16 against |M' z| of 0.95), for instance whether the Robin and
-   Zerilli rows carry it (a hypothesis, not tested). Why: the zero shifts by eps over this slope, so the structure sets every error bar. Criteria: a
-   reformulation (or a scaling of the rows) that raises the slope by at least 1e3 at (70, 631) with the located zero
-   unchanged; planted truth first. Dependencies: none.
+1. **Why u^H M' z is 1e-12.** Find the structure that makes the left null direction nearly stationary in s (a
+   scale of 1e-12 to 1e-16 against |M' z| of 0.95), for instance whether the Robin and Zerilli rows carry it (a
+   hypothesis, not tested). Why: the zero shifts by eps over this slope, so the structure sets every error bar.
+   Criteria: a reformulation (or a scaling of the rows) that raises the slope by at least 1e3 at (70, 631) with the
+   located zero unchanged; planted truth first. Dependencies: none.
 2. **A background good to 1e-13.** Solve the mini star so that R130 and R150 agree to 1e-13 in A, B, u, F2 (the tol
    1e-12 attempt failed on mesh nodes). Why: 1e-11 in the metric moves the zero by 5e-07 to 4e-06. Criteria: the
    replicate spread S(80) falls below 1e-6 on the same grids. Dependencies: none.
