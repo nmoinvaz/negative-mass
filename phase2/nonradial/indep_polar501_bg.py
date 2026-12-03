@@ -18,6 +18,27 @@ from scipy.integrate import solve_ivp, solve_bvp
 from scipy.optimize import brentq
 
 
+TAILS = ('yukawa', 'true1', 'true2')
+TAIL_MUT = ('msign', 'nok')
+
+
+def tail_coef(M, k, ell=0, spec='true2', mut=None):
+    """(c1, c2) of  d ln(phi) / dr = -k + c1/r + c2/r^2 + ...  for a scalar of decay constant k = sqrt(1 - Om^2) and
+    multipole ell on Schwarzschild of mass M (series of the radial equation, indep_tail535.py):
+        c1 = -(2 M k^2 - M + k)/k,  c2 = -(8 M^2 k^4 - 4 M^2 k^2 - M^2 + M k + (ell^2 + ell) k^2)/(2 k^3).
+    spec 'yukawa' returns (-1, 0), the earlier -k - 1/r; 'true1' returns c2 = 0.  Mutations: msign takes M -> -M,
+    nok drops the 1/k of the M term in c1.
+    """
+    if spec == 'yukawa':
+        return -1.0, 0.0
+    Ms = -M if mut == 'msign' else M
+    c1 = -(1.0 + Ms * (2 * k * k - 1) / (1.0 if mut == 'nok' else k))
+    c2 = 0.0
+    if spec == 'true2':
+        c2 = -(8 * Ms**2 * k**4 - 4 * Ms**2 * k**2 - Ms**2 + Ms * k + (ell * ell + ell) * k * k) / (2 * k**3)
+    return c1, c2
+
+
 def make_V(LAM, MU):
     V = lambda z: z / 2 - LAM * z**2 / 4 + MU * z**3 / 6
     dV2 = lambda z: 1 - LAM * z + MU * z**2          # 2 V'(z)
@@ -49,7 +70,8 @@ class Star529BG(SnapBG):
     No ODE-derived derivatives enter the spline, so ode_residual stays an independent check of it.  Beyond the last node
     the exterior is analytic and has the form of the star's own outer boundary condition: m constant,
     nu = ln(1 - 2 m / r), u = -k - 1 / r, psi continued with that u.  tail: 'yukawa' (this), 'flat' (m = 0 beyond, a
-    mutation), 'nolog' (u = -k, a mutation).
+    mutation), 'nolog' (u = -k, a mutation).  ext: 'yukawa' (this), 'true1' or 'true2' replace -1/r by c1/r (+ c2/r^2)
+    of tail_coef with M = Mext, l = 0, Om = omega; 'nolog' then drops the c terms, 'flat' still sets m = 0.
     """
     DEG = 9
 
@@ -62,6 +84,7 @@ class Star529BG(SnapBG):
         self.par = dict(w=w, Q=Q, LAM=LAM, MU=MU, Mext=float(self.y[2, -1]), R=float(self.x[-1]))
         self.k = np.sqrt(1.0 - w * w)
         self.tail = 'yukawa'
+        self.ext, self.tmut = 'yukawa', None
 
     def arrays(self, r):
         r = np.asarray(r, dtype=float)
@@ -72,8 +95,15 @@ class Star529BG(SnapBG):
         out = r > R
         if out.any():
             rr = r[out]
-            u[out] = -self.k - (0.0 if self.tail == 'nolog' else 1.0 / rr)
-            psi[out] = psi[out] - self.k * (rr - R) - (0.0 if self.tail == 'nolog' else np.log(rr / R))
+            if self.ext == 'yukawa':
+                u[out] = -self.k - (0.0 if self.tail == 'nolog' else 1.0 / rr)
+                psi[out] = psi[out] - self.k * (rr - R) - (0.0 if self.tail == 'nolog' else np.log(rr / R))
+            else:
+                c1, c2 = tail_coef(self.par['Mext'], self.k, 0, self.ext, self.tmut)
+                if self.tail == 'nolog':
+                    c1 = c2 = 0.0
+                u[out] = -self.k + c1 / rr + c2 / rr**2
+                psi[out] = psi[out] - self.k * (rr - R) + c1 * np.log(rr / R) + c2 * (1.0 / R - 1.0 / rr)
             m[out] = 0.0 if self.tail == 'flat' else m[out]
             nu[out] = np.log(1.0 - 2.0 * m[out] / rr)
         return np.exp(nu), 1.0 / (1.0 - 2.0 * m / r), u, np.exp(2.0 * psi)
@@ -155,7 +185,7 @@ def ode_residual(bg, mutate=None, rmin=1e-2):
     return np.max(np.abs(res), axis=1) / np.max(np.abs(yp), axis=1)
 
 
-def own_star(w_phys, Q, LAM, MU, R=60.0, rend=25.0, tol=1e-10, verbose=False):
+def own_star(w_phys, Q, LAM, MU, R=60.0, rend=25.0, tol=1e-10, verbose=False, tail='yukawa', tmut=None):
     V, dV2 = make_V(LAM, MU)
     k = np.sqrt(1.0 - w_phys**2)
 
@@ -210,8 +240,13 @@ def own_star(w_phys, Q, LAM, MU, R=60.0, rend=25.0, tol=1e-10, verbose=False):
         phi2 = np.exp(2 * ya[0]); A0 = np.exp(ya[3])
         c = dV2(phi2) - w_phys**2 / A0
         rho_c = 0.5 * w_phys**2 * phi2 / A0 + V(phi2)
+        if tail == 'yukawa':
+            rb = yb[1] + k + 1.0 / R
+        else:
+            c1, c2 = tail_coef(yb[2], k, 0, tail, tmut)
+            rb = yb[1] + k - c1 / R - c2 / R**2
         return np.array([ya[1] - r0 * c / 3.0, ya[2] - 0.5 * Q * rho_c * r0**3 / 3.0,
-                         yb[1] + k + 1.0 / R, yb[3] - np.log(1.0 - 2.0 * yb[2] / R)])
+                         rb, yb[3] - np.log(1.0 - 2.0 * yb[2] / R)])
     bvp = solve_bvp(odes, bcs, x, y0, tol=tol, max_nodes=400000, bc_tol=1e-11)
     if bvp.status != 0:
         raise RuntimeError("bvp failed: " + bvp.message)

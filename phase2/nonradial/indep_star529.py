@@ -8,7 +8,8 @@ the analytic block Jacobian and a sparse LU.
 Closures: mode 'alpha' fixes nu(r0) = 2 ln alpha_c and leaves omega free; mode 'omega' fixes omega and leaves
 nu(r0) free.  Left boundary data: bc 'series1' is u0 = r0 c/3, m0 = Q rho_c r0^3/6 from the state at r0 (the
 leading central series); 'series2' ties the state at r0 to the fourth-order central series with unknown
-(psi_c, nu_c).  Right boundary: u = -k - 1/R, nu = ln(1 - 2m/R), k = sqrt(1 - omega^2).
+(psi_c, nu_c).  Right boundary: u = -k - 1/R (tail 'yukawa'), nu = ln(1 - 2m/R), k = sqrt(1 - omega^2).  The tails
+'true1' and 'true2' use the Schwarzschild expansion u = -k + c1/R (+ c2/R^2) with M = m(R) (see tail_u).
 """
 import numpy as np
 import scipy.sparse as sps
@@ -19,6 +20,27 @@ import indep_star529_gen as G
 
 LAM0, MU0 = 10240.0, 10240.0**2 / 4.8
 Q_PHANTOM = -8 * np.pi
+TAILS = ('yukawa', 'true1', 'true2')
+TAIL_MUT = ('msign', 'nok')
+
+
+def tail_u(spec, R, M, w, mut=None):
+    """Value of u = psi' at the outer node for the scalar of frequency w and l = 0 on Schwarzschild of mass M.
+
+    u = -k + c1/R + c2/R^2 + ..., k = sqrt(1 - w^2), c1 = -(2 M k^2 - M + k)/k, c2 = -(8 M^2 k^4 - 4 M^2 k^2 - M^2 +
+    M k)/(2 k^3).  'yukawa' is u = -k - 1/R.  Mutations: msign takes M -> -M, nok drops the 1/k of the M term in c1.
+    Safe for complex M, w (the Jacobian rows use the complex step).
+    """
+    k = np.sqrt(1 - w * w)
+    if spec == 'yukawa':
+        return -k - 1.0 / R
+    Ms = -M if mut == 'msign' else M
+    c1 = -(1.0 + Ms * (2 * k * k - 1) / (1.0 if mut == 'nok' else k))
+    u = -k + c1 / R
+    if spec == 'true2':
+        c2 = -(8 * Ms**2 * k**4 - 4 * Ms**2 * k**2 - Ms**2 + Ms * k) / (2 * k**3)
+        u = u + c2 / R**2
+    return u
 
 
 def params(eps=-1, mutate=None, lam=LAM0, mu=MU0, scale=1.0):
@@ -86,8 +108,10 @@ def left_series1(ps0, nu0, w, p):
 
 
 class Problem:
-    def __init__(self, mesh, par, mode='alpha', target=1.1, bc='series1', fix_nu_at=None):
+    def __init__(self, mesh, par, mode='alpha', target=1.1, bc='series1', fix_nu_at=None, tail='yukawa', tmut=None):
         self.m, self.p, self.mode, self.target, self.bc = mesh, par, mode, target, bc
+        assert tail in TAILS and tmut in (None,) + TAIL_MUT
+        self.tail, self.tmut = tail, tmut
         self.n = mesh.N + 1
         self.nY = 4 * self.n
         self.iw = self.nY
@@ -140,7 +164,10 @@ class Problem:
         else:
             F[nxt] = w - self.target
         nxt += 1
-        F[nxt] = uN + k + 1 / R
+        if self.tail == 'yukawa':
+            F[nxt] = uN + k + 1 / R
+        else:
+            F[nxt] = uN - tail_u(self.tail, R, mN, w, self.tmut)
         F[nxt + 1] = nuN - np.log(1 - 2 * mN / R)
         assert nxt + 2 == self.size
         if not jac:
@@ -205,9 +232,16 @@ class Problem:
         else:
             add(nxt, self.iw, 1.0)
         nxt += 1
-        dk = -w / k
         add(nxt, 4 * (n - 1) + 1, 1.0)
-        add(nxt, self.iw, dk)
+        if self.tail == 'yukawa':
+            add(nxt, self.iw, -w / k)
+        else:
+            # complex step: exact to rounding, the tail is analytic in (M, w)
+            hc = 1e-30
+            dU_dw = tail_u(self.tail, R, mN, w + 1j * hc, self.tmut).imag / hc
+            dU_dM = tail_u(self.tail, R, mN + 1j * hc, w, self.tmut).imag / hc
+            add(nxt, self.iw, -dU_dw)
+            add(nxt, 4 * (n - 1) + 2, -dU_dM)
         add(nxt + 1, 4 * (n - 1) + 3, 1.0)
         add(nxt + 1, 4 * (n - 1) + 2, 2 / R / (1 - 2 * mN / R))
         Jm = sps.csc_matrix((np.concatenate(V), (np.concatenate(I), np.concatenate(Jc))), shape=(self.size, self.size))
@@ -277,9 +311,10 @@ def initial_guess(mesh, w0, phic, nu0=0.0):
     return Y
 
 
-def solve_planted(eps, w0, phic_guess=0.03, N=2000, R=40.0, rw=5.0, sig=3.0, hw=0.5, bc='series1', mutate=None, log=print):
+def solve_planted(eps, w0, phic_guess=0.03, N=2000, R=40.0, rw=5.0, sig=3.0, hw=0.5, bc='series1', mutate=None, log=print,
+                  tail='yukawa', tmut=None):
     mesh = Mesh(N, R=R, rw=rw, sig=sig, hw=hw)
-    prob = Problem(mesh, params(eps, mutate), mode='omega', target=w0, bc=bc)
+    prob = Problem(mesh, params(eps, mutate), mode='omega', target=w0, bc=bc, tail=tail, tmut=tmut)
     Y = initial_guess(mesh, w0, phic_guess)
     Z = np.concatenate([Y.T.reshape(-1), [w0]])
     if bc == 'series2':
@@ -313,7 +348,7 @@ def interp_guess(mesh_old, Z_old, mesh_new, prob_old):
 
 
 def solve_alpha(alpha, prev, N=1500, hw=0.25, bc='series1', mutate=None, eps=-1, R=None, log=lambda s: None, mode='alpha',
-                mesh_kw=None):
+                mesh_kw=None, tail='yukawa', tmut=None):
     """One continuation step in alpha_c from a previous solution (prob, Z)."""
     prob_o, Z_o = prev
     Yo, wo = prob_o.split(Z_o)
@@ -324,7 +359,7 @@ def solve_alpha(alpha, prev, N=1500, hw=0.25, bc='series1', mutate=None, eps=-1,
     if mesh_kw:
         kw.update(mesh_kw)
     mesh = Mesh(N, **kw)
-    prob = Problem(mesh, params(eps, mutate), mode=mode, target=alpha, bc=bc)
+    prob = Problem(mesh, params(eps, mutate), mode=mode, target=alpha, bc=bc, tail=tail, tmut=tmut)
     Yn, w0 = interp_guess(prob_o.m, Z_o, mesh, prob_o)
     Z = np.concatenate([Yn.T.reshape(-1), [w0]])
     if bc == 'series2':
@@ -347,7 +382,7 @@ def richardson(v, b=4.0):
 
 
 def levels(alpha, base, Ns=(1000, 2000, 4000, 8000), bc='series1', R=None, hw=0.25, mutate=None, eps=-1,
-           mode='alpha', log=lambda s: None, mesh_kw=None):
+           mode='alpha', log=lambda s: None, mesh_kw=None, tail='yukawa', tmut=None):
     """Solve at fixed mesh shape for each N in Ns, each seeded from the previous level.
 
     Returns (list of (prob, Z, ok, nF), mesh keywords used).
@@ -363,7 +398,7 @@ def levels(alpha, base, Ns=(1000, 2000, 4000, 8000), bc='series1', R=None, hw=0.
     out, prev = [], base
     for N in Ns:
         prob, Z, ok, nF = solve_alpha(alpha, prev, N=N, hw=hw, bc=bc, mutate=mutate, eps=eps, mode=mode, log=log,
-                                      mesh_kw=kw)
+                                      mesh_kw=kw, tail=tail, tmut=tmut)
         out.append((prob, Z, ok, nF))
         if not ok:
             break

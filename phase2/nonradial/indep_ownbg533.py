@@ -16,6 +16,10 @@ Mutations (--mutate): build and build-mini: qeps, lameps (1e-6 relative on Q and
 wrong constants and the perturbation equations keep the right ones), rich_odd (extrapolation as if the error were odd
 in the step), nonest (a wrong node subset for the finer levels).  zero: roll (profile rolled by one node), tail=flat
 and tail=nolog (wrong exterior).
+
+#535 adds the outer-condition forms (default path unchanged): build and build-mini take --tail (yukawa|true1|true2) for
+the star's right boundary condition and --tmut (a wrong tail form); zero takes --robin for the scalar condition of the
+polar solver, --ext for the analytic exterior of a profile file (used only for L > R) and --tmut.
 """
 import os
 import sys
@@ -154,30 +158,35 @@ def cmd_build(a):
     ck.check('X0', float(np.max(np.abs(z['r'] - mesh.r) / mesh.r)) <= BAR['X0_mesh'],
              f'stored N = 8000 radii against the rebuilt mesh: max relative {np.max(np.abs(z["r"] - mesh.r) / mesh.r):.1e}')
     prob = S.Problem(mesh, S.params(-1), mode='alpha', target=alpha)
+    tl = dict(tail=a.tail, tmut=a.tmut)
     Z = np.concatenate([z['Y'].T.reshape(-1), [float(z['omega'])]])
     mkw = dict(j['mesh'])
     mkw['R'] = a.R if a.R else mkw['R'] + a.dR
     moved = bool(a.R or a.dR)
     mut = a.mutate if a.mutate in ('qeps', 'lameps') else None
     t0 = time.time()
-    levels, kw = S.levels(alpha, (prob, Z), Ns=NS, mutate=mut, mesh_kw=mkw)
+    levels, kw = S.levels(alpha, (prob, Z), Ns=NS, mutate=mut, mesh_kw=mkw, **tl)
     print(f'levels {NS}: ok {[ok for _, _, ok, _ in levels]}, max |F| {[f"{nF:.1e}" for _, _, _, nF in levels]} [{time.time() - t0:.0f}s]')
     if not all(ok for _, _, ok, _ in levels):
         ck.check('X1', False, 'Newton did not converge at every level')
         return ck.finish(a.mutate)
     obs = [S.observables(p, zz) for p, zz, _, _ in levels]
-    if not moved and mut is None:
+    if not moved and mut is None and a.tail == 'yukawa':
         d, used = 0.0, [N for N in NS if N in NS529]
         for k in ('omega', 'M', 'M_komar', 'N'):
             d = max(d, max(abs(o[k] - j['raw'][k][NS529.index(N)]) for o, N in zip(obs, NS) if N in NS529))
         ck.check('X1', d <= BAR['X1_level'], f'omega, M, M_komar, N of the regenerated levels N = {used} against #529\'s stored '
                  f'values: max |diff| {d:.1e} (bar {BAR["X1_level"]:g})')
-    name = a.name or f'star_{alpha:.4f}' + (f'_{a.mutate}' if a.mutate else '') + (f'_R{a.R:.2f}' if a.R else f'_dR{a.dR:+g}' if a.dR else '')
+    name = a.name or f'star_{alpha:.4f}' + (f'_{a.mutate}' if a.mutate else '') + (f'_R{a.R:.2f}' if a.R else f'_dR{a.dR:+g}' if a.dR else '') + ('' if a.tail == 'yukawa' else f'_{a.tail}')
     par = dict(LAM=S.LAM0, MU=S.MU0, Q=S.Q_PHANTOM)
     Y, w, bg = finish_profile(ck, levels, NS, a.mutate, par, name, a.out_dir,
                               dict(alpha=alpha, mesh=json.dumps({k: float(v) for k, v in kw.items()}),
-                                   star_const=json.dumps(S.params(-1, mut))))
-    if mut is None and a.mutate != 'rich_odd':
+                                   star_const=json.dumps(S.params(-1, mut)), tail=a.tail, tmut=str(a.tmut)))
+    if a.tail != 'yukawa':
+        j0 = json.load(open(f'{R529}/real_{alpha:.4f}.json'))
+        print(f'DIAG tail {a.tail} tmut {a.tmut}: omega {w:.13f} ({w - j0["omega"]:+.2e} from #529\'s), M(R) {Y[2, -1]:.12f} '
+              f'({Y[2, -1] - j0["M"]:+.2e})')
+    if mut is None and a.mutate != 'rich_odd' and a.tail == 'yukawa':
         dw, dM = abs(w - j['omega']), abs(Y[2, -1] - j['M'])
         ck.check('X3', max(dw, dM) <= BAR['X3_same'], f'profile omega {w:.13f}, m(R) {Y[2, -1]:.12f} against #529\'s '
                  f'stored extrapolated values: |d omega| {dw:.1e}, |d M| {dM:.1e} (bar {BAR["X3_same"]:g})')
@@ -196,7 +205,7 @@ def cmd_build_mini(a):
     t0 = time.time()
     for N in NS:
         mesh = S.Mesh(N, **kw)
-        prob = S.Problem(mesh, par, mode='omega', target=W_MINI)
+        prob = S.Problem(mesh, par, mode='omega', target=W_MINI, tail=a.tail, tmut=a.tmut)
         Y0 = old.spl(mesh.r).T
         Z = np.concatenate([Y0.T.reshape(-1), [W_MINI]])
         Z, ok, nF = S.newton(prob, Z)
@@ -205,9 +214,9 @@ def cmd_build_mini(a):
     if not all(ok for _, _, ok, _ in levels):
         ck.check('X1', False, 'Newton did not converge at every level')
         return ck.finish(a.mutate)
-    name = a.name or f'mini_R{a.R:g}' + (f'_{a.mutate}' if a.mutate else '')
+    name = a.name or f'mini_R{a.R:g}' + (f'_{a.mutate}' if a.mutate else '') + ('' if a.tail == 'yukawa' else f'_{a.tail}')
     Y, w, bg = finish_profile(ck, levels, NS, a.mutate, PAR_MINI, name, a.out_dir,
-                              dict(mesh=json.dumps(kw), star_const=json.dumps(par)))
+                              dict(mesh=json.dumps(kw), star_const=json.dumps(par), tail=a.tail, tmut=str(a.tmut)))
     # P1: against #501's own mini star (solve_bvp tol 1e-10), at the nodes below the shorter of the two ends
     r = bg.x[bg.x <= min(old.par['R'], bg.par['R'])]
     Yo = old.spl(r).T
@@ -215,19 +224,22 @@ def cmd_build_mini(a):
     e1 = np.abs(Yn - Yo).max(axis=1) / scale_of(Y)
     msg = ('mini profile against #501\'s own mini star at the nodes (psi, u, m, nu), relative ' + ' '.join(f'{v:.1e}' for v in e1)
            + f' (bar {BAR["P1_prof"]:g}); M {Y[2, -1]:.10f} vs {old.par["Mext"]:.10f}')
-    if a.R == old.par['R']:
+    if a.R == old.par['R'] and a.tail == 'yukawa':
         ck.check('P1', e1.max() <= BAR['P1_prof'], msg)
     else:
-        # the outer condition at a different R changes the tail of psi and u, so the profiles differ by construction
-        print(f'DIAG P1 not applied (R {a.R:g} != #501\'s {old.par["R"]:g}): ' + msg)
+        # the outer condition at a different R, or of another form, changes the tail of psi and u by construction
+        print(f'DIAG P1 not applied (R {a.R:g} vs #501\'s {old.par["R"]:g}, tail {a.tail}): ' + msg)
     return ck.finish(a.mutate)
 
 
-def load_bg(path, const, mutate=None, tail=None):
+def load_bg(path, const, mutate=None, tail=None, ext='yukawa', tmut=None):
     par = PAR_MINI if const == 'mini' else PAR_PHANTOM
     bg = bgm.SnapBG(path, **par)
     if tail:
         bg.tail = tail
+    if ext != 'yukawa' or tmut:
+        assert isinstance(bg, bgm.Star529BG), 'ext needs a Star529BG profile'
+        bg.ext, bg.tmut = ext, tmut
     if mutate == 'roll':
         bg.spl = bgm.make_interp_spline(bg.x, np.roll(bg.y, 1, axis=1).T, k=bgm.Star529BG.DEG)
     return bg
@@ -249,16 +261,17 @@ def read_ref(path):
 
 def cmd_zero(a):
     ck = Checks()
-    bg = load_bg(a.bg, a.const, a.mutate, a.tail)
-    P = ip.Problem(bg, ell=2, N=a.N, L=a.L, rfar=a.rfar)
+    bg = load_bg(a.bg, a.const, a.mutate, a.tail, a.ext, a.tmut)
+    P = ip.Problem(bg, ell=2, N=a.N, L=a.L, rfar=a.rfar, tail=a.robin, tmut=a.tmut)
+    form = '' if (a.robin, a.ext, a.tmut) == ('yukawa', 'yukawa', None) else f' robin={a.robin} ext={a.ext} tmut={a.tmut}'
     t0 = time.time()
     s, zz, hist = P.solve(a.s0)
-    print(f'RESULT bg={os.path.basename(a.bg)} N={a.N} L={a.L} rfar={a.rfar} tail={bg.tail} mutate={a.mutate}: '
+    print(f'RESULT bg={os.path.basename(a.bg)} N={a.N} L={a.L} rfar={a.rfar} tail={bg.tail} mutate={a.mutate}{form}: '
           f's = {s.real:.12e} {s.imag:+.12e}i constraint residual {P.constraint_residual(s, zz):.2e}  [{time.time() - t0:.1f}s]')
     if a.json:
         with open(a.json, 'x') as f:
             json.dump(dict(s_re=s.real, s_im=s.imag, N=a.N, L=a.L, bg=os.path.basename(a.bg), tail=bg.tail,
-                           mutate=a.mutate), f)
+                           mutate=a.mutate, robin=a.robin, ext=a.ext, tmut=a.tmut), f)
     if a.ref:
         sr = read_ref(a.ref)
         d = s - sr
@@ -266,7 +279,7 @@ def cmd_zero(a):
                  f'{sr.real:.12e} {sr.imag:+.12e}i from {os.path.basename(a.ref)} (bar {a.bar:g})')
     if a.positive:
         ck.check(a.id + '+', s.real > 0, f'Re s = {s.real:.6e} > 0')
-    return ck.finish(a.mutate if a.mutate or a.tail else None)
+    return ck.finish(a.mutate if a.mutate or a.tail or a.tmut else None)
 
 
 def cmd_b1(a):
@@ -343,12 +356,16 @@ def main():
     p.add_argument('--dR', type=float, default=0.0, help='added to the outer radius of #529\'s mesh')
     p.add_argument('--R', type=float, default=0.0, help='outer radius of the mesh, in place of #529\'s')
     p.add_argument('--mutate', default=None, choices=('qeps', 'lameps', 'rich_odd', 'nonest', 'deg3'))
+    p.add_argument('--tail', default='yukawa', choices=S.TAILS, help='right boundary condition of the star')
+    p.add_argument('--tmut', default=None, choices=S.TAIL_MUT)
     p.set_defaults(f=cmd_build)
     p = sub.add_parser('build-mini')
     p.add_argument('--R', type=float, default=40.0)
     p.add_argument('--out-dir', required=True)
     p.add_argument('--name', default=None)
     p.add_argument('--mutate', default=None, choices=('qeps', 'lameps', 'rich_odd', 'nonest', 'deg3'))
+    p.add_argument('--tail', default='yukawa', choices=S.TAILS, help='right boundary condition of the star')
+    p.add_argument('--tmut', default=None, choices=S.TAIL_MUT)
     p.set_defaults(f=cmd_build_mini)
     p = sub.add_parser('zero')
     p.add_argument('--bg', required=True)
@@ -364,6 +381,9 @@ def main():
     p.add_argument('--json', default=None)
     p.add_argument('--mutate', default=None, choices=('roll',))
     p.add_argument('--tail', default=None, choices=('flat', 'nolog'))
+    p.add_argument('--robin', default='yukawa', choices=ip.TAILS, help='outer condition of the polar scalar pair')
+    p.add_argument('--ext', default='yukawa', choices=bgm.TAILS, help='analytic exterior of a profile file (L > R only)')
+    p.add_argument('--tmut', default=None, choices=bgm.TAIL_MUT, help='wrong tail form (robin and ext)')
     p.set_defaults(f=cmd_zero)
     p = sub.add_parser('b1')
     p.add_argument('--N', type=int, required=True)
