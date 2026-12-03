@@ -1,0 +1,25 @@
+sigma 2 v/vc 10: rungs [24, 32, 48], finest 0.221702, last step 2.80e-06: used
+sigma 2 v/vc 20: rungs [24, 32, 48, 64], finest 0.157254, last step 2.97e-06: used
+sigma 2 v/vc 40: rungs [24, 32, 48, 64], finest 0.110975, last step 5.41e-05: used
+sigma 2 v/vc 70: rungs [24, 32, 48, 64], finest 0.083563, last step 6.62e-04: used
+sigma 2 v/vc 100: rungs [24, 32, 48, 64, 80, 96], finest 0.069591, last step 5.36e-05: used
+sigma 2: s sqrt(t) = 0.7011 (t 10), 0.7033 (t 20), 0.7019 (t 40), 0.6991 (t 70), 0.6959 (t 100)
+  window 10..40  form A: c 0.69394 (5.8e-05)  p 0.4955 (3.3e-05)  d +0.00e+00  t* 5.42e+05  rms/spread 6.02
+  window 10..70  form A: c 0.69394 (5.8e-05)  p 0.4955 (3.3e-05)  d +0.00e+00  t* 5.42e+05  rms/spread 5.26
+  window 10..70  form B: c 0.68689 (6.2e-04)  p 0.4779 (1.7e-03)  d -6.87e-03  t* 1.15e+04  rms/spread 0.18
+  window 10..100  form A: c 0.69405 (5.7e-05)  p 0.4956 (3.3e-05)  d +0.00e+00  t* 5.41e+05  rms/spread 11.32
+  window 10..100  form B: c 0.68832 (2.2e-04)  p 0.4817 (5.5e-04)  d -5.34e-03  t* 1.68e+04  rms/spread 1.09
+  window 20..70  form A: c 0.70937 (1.5e-03)  p 0.5029 (7.0e-04)  d +0.00e+00  t* 4.67e+05  rms/spread 0.17
+  window 20..100  form A: c 0.71468 (8.5e-04)  p 0.5054 (4.0e-04)  d +0.00e+00  t* 4.44e+05  rms/spread 2.15
+  window 20..100  form B: c 0.69766 (3.9e-03)  p 0.4902 (3.5e-03)  d -3.40e-03  t* 3.08e+04  rms/spread 0.02
+  window 40..100  form A: c 0.72636 (2.9e-03)  p 0.5093 (9.9e-04)  d +0.00e+00  t* 4.15e+05  rms/spread 0.10
+  p with sigma_p: 0.4955 +- 0.0000 (A 10..40), 0.4955 +- 0.0000 (A 10..70), 0.4779 +- 0.0017 (B 10..70), 0.4956 +- 0.0000 (A 10..100), 0.4817 +- 0.0005 (B 10..100), 0.5029 +- 0.0007 (A 20..70), 0.5054 +- 0.0004 (A 20..100), 0.4902 +- 0.0035 (B 20..100), 0.5093 +- 0.0010 (A 40..100)
+RESULT sigma 2: p in [0.4779, 0.5093] over 9 fits; t* in [1.15e+04, 5.42e+05] (v/v_c where the fit reaches 1e-3; the data end at 100)
+sigma 4 v/vc 20: rungs [24, 32, 48], finest 0.187111, last step 6.39e-05: used
+sigma 4 v/vc 40: rungs [24, 32, 48, 64], finest 0.137097, last step 7.13e-05: used
+sigma 4 v/vc 70: rungs [24, 32, 48, 64], finest 0.105715, last step 1.01e-03: used
+sigma 4 v/vc 100: rungs [24, 32, 48, 64], finest 0.089634, last step 4.87e-03: not converged, not used
+sigma 4: s sqrt(t) = 0.8368 (t 20), 0.8671 (t 40), 0.8845 (t 70)
+  window 20..70  form A: c 0.71775 (2.1e-03)  p 0.4488 (8.9e-04)  d +0.00e+00  t* 2.31e+06  rms/spread 0.53
+  p with sigma_p: 0.4488 +- 0.0009 (A 20..70)
+RESULT sigma 4: p in [0.4488, 0.4488] over 1 fits; t* in [2.31e+06, 2.31e+06] (v/v_c where the fit reaches 1e-3; the data end at 70)

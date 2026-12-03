@@ -1,0 +1,27 @@
+folders: I536-win, I537-win
+sigma  m    sign  nth          20          40          70         100
+2      0.5  -1    24     0.157817    0.120113    0.097660    0.124143
+2      0.5  -1    32     0.157314    0.112414    0.095382    0.087381
+2      0.5  -1    48     0.157257    0.111029    0.084225    0.073303
+2      0.5  -1    64     0.157254    0.110975    0.083563    0.069959
+2      0.5  -1    80                                         0.069644
+2      0.5  -1    96                                         0.069591
+2      1.5  -1    48                 0.274995                0.180575
+4      0.5  -1    24     0.187774    0.145838    0.126346    0.200136
+4      0.5  -1    32     0.187175    0.139063    0.117353    0.102159
+4      0.5  -1    48     0.187111    0.137168    0.106729    0.094506
+4      0.5  -1    64                 0.137097    0.105715    0.089634
+LZ PASS: Lanczos equals the dense solver within 1e-9 where both ran: 8 points, max diff 4.4e-12
+X PASS: the nth 24 and 32 points equal #526's scan samples within 1e-9 at 40, 70, 100 v_c: 9 points
+XMUT PASS: the offset point (mutation) differs from #526 by more than 1e-9, as it must: 1.0e-08
+CONV (declared reading): finest value, last step, previous step; converged = last step <= 1 % of s and smaller than the previous
+  sigma 2 v/vc 20: nth 96 s 0.157254, last step 2.97e-06, previous 5.64e-05: converged
+  sigma 2 v/vc 40: nth 96 s 0.110975, last step 5.41e-05, previous 1.39e-03: converged
+  sigma 2 v/vc 70: nth 96 s 0.083563, last step 6.62e-04, previous 1.12e-02: converged
+  sigma 2 v/vc 100: nth 96 s 0.069591, last step 5.36e-05, previous 3.15e-04: converged
+  sigma 4 v/vc 20: nth 64 s 0.187111, last step 6.39e-05, previous 5.99e-04: converged
+  sigma 4 v/vc 40: nth 64 s 0.137097, last step 7.13e-05, previous 1.89e-03: converged
+  sigma 4 v/vc 70: nth 64 s 0.105715, last step 1.01e-03, previous 1.06e-02: converged
+  sigma 4 v/vc 100: nth 64 s 0.089634, last step 4.87e-03, previous 7.65e-03: NOT converged
+ORD48 PASS: at nth 48, sigma R 2, -v: m = 3/2 exceeds m = 1/2 by 0.05 at 40 and 100 v_c: 0.1640, 0.1073
+report536: PASS

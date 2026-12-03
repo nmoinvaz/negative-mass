@@ -120,6 +120,31 @@ At 48 intervals m = 3/2 exceeds m = ½ by 0.164 (40 v_c) and 0.107 (100 v_c), so
 θ intervals needed grow with v: the converged σR = 2 values give s_min √(v/v_c) = 0.703, 0.702, 0.699 at 20, 40, 70 v_c, so #69's slowly
 rising s_min √(v/v_c) (0.67 to 0.75) was the coarse grid. The fit is #98's.
 
+## More rungs (#537) and the decay (#98)
+
+#537 (raw `I537-win` at b1e5d5df, 3 steps rc 0, peaks up to 20.4 GiB) adds σR = 2 at 100 v_c with 80 and 96 θ intervals (0.069644,
+0.069591) and σR = 4 at 40, 70, 100 v_c with 64 intervals (0.137097, 0.105715, 0.089634). `report536 --also=I537-win`
+([zero_modes_sectors_537_output.txt](zero_modes_sectors_537_output.txt)) passes, and the declared reading now calls σR = 2 converged at
+20 to 100 v_c and σR = 4 at 20 to 70 v_c (σR = 4 at 100 v_c: last step 4.9e-3, not converged). No cross-machine recheck: these grids need
+14 to 20 GB, more than the shared Mac can spare; the code path is #536's, rechecked there.
+
+#98's fit, [zero_modes_decay98.py](zero_modes_decay98.py), output of record [zero_modes_decay98_output.txt](zero_modes_decay98_output.txt).
+It uses only the converged speeds at v ≥ 10 v_c, forms s = c t^(−p) (A) and s = c t^(−p) + d (B), every window of three or more
+consecutive speeds, weighted by the last θ step. The planted check (s = 0.70 t^(−1/2) with the real spread sizes as errors) failed its
+first, fixed bars (v1: p within 0.02, c within 2 %, `zero_modes_decay98_planted_v1_output.txt`), because windows resting on the 1 to 4 %
+spreads cannot pin p that well; v2, declared before any real fit, tests each fit against its own 2σ and passes, and the `p06` plant fails
+it as it must.
+
+| σR | converged speeds (v/v_c) | s_min √(v/v_c) | p over windows and forms | t* where a fit reaches 10⁻³ |
+|---|---|---|---|---|
+| 2 | 10, 20, 40, 70, 100 | 0.701, 0.703, 0.702, 0.699, 0.696 | 0.478 to 0.509 (9 fits) | 1.2×10⁴ to 5.4×10⁵ |
+| 4 | 20, 40, 70 | 0.837, 0.867, 0.885 | 0.449 (1 fit) | 2.3×10⁶ |
+
+So at σR = 2, s_min ≈ 0.70 (v/v_c)^(−1/2) from 10 to 100 v_c, which is #69's v^(−1/2) once the θ grid is converged; at σR = 4 the decay
+over 20 to 70 v_c is slower (p ≈ 0.45). Nothing here shows s_min reaching zero: a pure power law never does, and the speeds at which the
+fits would reach 10⁻³ (10⁴ to 10⁶ v_c) are arithmetic far beyond the data, which end at 100 v_c (σR = 2) and 70 v_c (σR = 4). Status:
+*numerical evidence*, on the B-spline subspace (upper bounds on the continuum s_min).
+
 ## What this does and does not show
 
 - It covers |v| ≤ 40 v_c and the sectors m = ½, 3/2, 5/2 only. Higher sectors are #526's; the claim for all m needs them.
