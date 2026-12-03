@@ -20,6 +20,7 @@ import fcntl
 import hashlib
 import json
 import os
+import pickle
 import re
 import shutil
 import sys
@@ -208,9 +209,17 @@ def make_plant(sgn):
     return lambda x: L(x) + c * quart(x) + sh
 
 
-def plant_checks(rec, sgn, mutate):
+def plant_checks(rec, sgn, mutate, noscan=False):
     z, p = complex(*rec["s"]), complex(*rec["p"])
     sc = rec.get("scan") or {}
+    if noscan:                                       # no scan: only the root, its sign, the star and the box
+        x0, x1, y0, y1 = rec["box"]
+        sh = 10 * (x1 - x0) if mutate == "box_off" else 0.0
+        return [("PN1 the planted root is recovered from the offset start", rec["status"] == "converged" and rec["bars"] and abs(z - p) <= T.BAR_PLANT,
+                 f"|s - p| {abs(z - p):.2e} (bar {T.BAR_PLANT:g}), status {rec['status']}, bars {rec['bars']}, start offset {abs(complex(*rec['prev']) - p):.2e}"),
+                ("PN2 the sign of Re s is right", (z.real > 0) == ((-sgn if mutate == "plant_sign" else sgn) > 0), f"Re s {z.real:+.3e}, Re p {p.real:+.3e}, expected sign {'+' if sgn > 0 else '-'}"),
+                ("PN3 the star is the one labeled", bool(rec["ident"]["ok"]), f"dac {rec['ident']['dac']:.1e}, dw {rec['ident']['dw']:.1e}"),
+                ("PN4 the root lies inside the box that supplied the start", x0 + sh < z.real < x1 + sh and y0 < z.imag < y1, f"Re s {z.real:+.6e} in [{x0 + sh:.6e}, {x1 + sh:.6e}], Im s {z.imag:.8f} in [{y0:.6f}, {y1:.6f}]")]
     out = [("PR1 the planted root is recovered", rec["status"] == "converged" and rec["bars"] and abs(z - p) <= T.BAR_PLANT,
             f"|s - p| {abs(z - p):.2e} (bar {T.BAR_PLANT:g}), status {rec['status']}, bars {rec['bars']}"),
            ("PR2 the sign of Re s is right", (z.real > 0) == ((-sgn if mutate == "plant_sign" else sgn) > 0), f"Re s {z.real:+.3e}, Re p {p.real:+.3e}, expected sign {'+' if sgn > 0 else '-'}"),
@@ -223,17 +232,31 @@ def plant_checks(rec, sgn, mutate):
 
 def cmd_plant(a):
     sgn = 1 if a.case == "pos" else -1
+    if a.recheck:                                    # the checks on a saved run, with the mutation applied to the checks only
+        rec = json.load(open(a.recheck))
+        out = plant_checks(rec, sgn, a.mutate, a.noscan)
+        for n_, ok, d in out:
+            say(f"{'PASS' if ok else 'FAIL'}  {n_}: {d}")
+        bad = sum(not ok for _, ok, _ in out)
+        say(f"{len(out) - bad} of {len(out)} planted-restart checks pass (recheck of {os.path.basename(a.recheck)})" + (f" (mutation {a.mutate})" if a.mutate else ""))
+        return 1 if bad else 0
     p = make_plant(sgn)
     hist = [(al, p(al)) for al in HIST_ALPHAS]
     mut = a.mutate if a.mutate in (None, "predict_sign", "scan_stop", "fit_sign") else None
-    g = B.predict4(hist, A0, mut)
-    say(f"planted restart {a.case}: p({tag(A0)}) = {p(A0).real:+.6e} {p(A0).imag:+.10e}i, predictor {g.real:+.6e} {g.imag:+.10e}i, miss {abs(p(A0) - g):.3e}")
+    if a.noscan:                                     # the secant alone from p + offset; start_other starts it at the real zero instead
+        off = complex(*(float(x) for x in a.offset.split(",")))
+        g = complex(*(float(x) for x in a.other.split(","))) if a.mutate == "start_other" else p(A0) + off
+    else:
+        g = B.predict4(hist, A0, mut)
+    say(f"planted restart {a.case}: p({tag(A0)}) = {p(A0).real:+.6e} {p(A0).imag:+.10e}i, start {g.real:+.6e} {g.imag:+.10e}i, miss {abs(p(A0) - g):.3e}" + (" (scan off)" if a.noscan else ""))
     t = time.time()
-    rec, P = R.attempt(2, A0, g, p, mut, a.limit, False)
+    rec, P = R.attempt(2, A0, g, p, mut, a.limit, False, scan=not a.noscan)
     rec.update(guess=[g.real, g.imag], start_err=float(abs(complex(*rec["s"]) - g)), case=a.case)
+    if a.noscan:                                     # the box of a root polished from a box is the box the start came from: here 2 offsets around p
+        rec["box"] = [p(A0).real - 2 * abs(off.real), p(A0).real + 2 * abs(off.real), p(A0).imag - 2 * abs(off.imag), p(A0).imag + 2 * abs(off.imag)]
     z = complex(*rec["s"])
     say(f"s = {z.real:+.10e} {z.imag:+.13e}i  planted error {rec['err']:.2e}  |D| {rec['absD']:.1e}  last {rec['last']:.1e}  evals {rec['nD']}  status {rec['status']}  ({time.time() - t:.0f} s)")
-    out = plant_checks(rec, sgn, a.mutate)
+    out = plant_checks(rec, sgn, a.mutate, a.noscan)
     for n_, ok, d in out:
         say(f"{'PASS' if ok else 'FAIL'}  {n_}: {d}")
     bad = sum(not ok for _, ok, _ in out)
@@ -319,6 +342,81 @@ def cmd_loccheck(a):
         say(f"{'PASS' if ok else 'FAIL'}  {name}: {msg}")
     bad = sum(not ok for _, ok, _ in out)
     say(f"{len(out) - bad} of {len(out)} localization checks pass; counts {cnt}" + (f" (mutation {a.mutate})" if a.mutate else ""))
+    return 1 if bad else 0
+
+
+# bisection of a localization box with count 1: Im, Im, Im, Re, Re, Re; letter A is the lower half, B the upper
+BIS_AXES = "iiirrr"
+
+
+def box_of(root, letters):
+    x0, x1 = LOC_BOXES[root]
+    y0, y1 = LOC_Y
+    for k, c in enumerate(letters):
+        lo = c == "A"
+        if BIS_AXES[k] == "i":
+            ym = 0.5 * (y0 + y1)
+            y0, y1 = (y0, ym) if lo else (ym, y1)
+        else:
+            xm = 0.5 * (x0 + x1)
+            x0, x1 = (x0, xm) if lo else (xm, x1)
+    return x0, x1, y0, y1
+
+
+def box_name(root, letters):
+    return (f"{root}-{letters}" if letters else root) + f"_a{tag(A0)}"
+
+
+def box_job(root, letters):
+    x0, x1, y0, y1 = box_of(root, letters)
+    cmd = (f"{WIN5} 2 {x0:.9e} {x1:.9e} {y1:.9f} --y0={y0:.9f} --star=a{tag(A0)} --plant={x0 + 0.25 * (x1 - x0):.9e},{y1 - 0.25 * (y1 - y0):.9f} "
+           f"--cachedir=$R527/cache_loc")
+    return box_name(root, letters), cmd
+
+
+def cmd_bis(a):
+    """job lines of the two halves of the box root/letters (plain, misplant and reverse runs of each)"""
+    if len(a.letters) >= len(BIS_AXES):
+        say("the bisection ends at six levels")
+        return 1
+    txt = ""
+    for c in "AB":
+        n, cmd = box_job(a.root, a.letters + c)
+        txt += f"{n}|{cmd}\n{n}_m_misplant|{cmd} --mutate=misplant\n{n}_m_reverse|{cmd} --mutate=reverse\n"
+        x0, x1, y0, y1 = box_of(a.root, a.letters + c)
+        say(f"{n}: Re s in [{x0:.6e}, {x1:.6e}], Im s in [{y0:.6f}, {y1:.6f}]")
+    if a.out:
+        open(a.out, "w").write(txt)
+    return 0
+
+
+def cmd_biscount(a):
+    """every box of the tree under root whose runs exist: L0, L1, its count and its position; and B1: the counts of two halves add up to the parent's.
+    Mutation sum_off expects the sum to be the parent's plus one"""
+    out, cnt = [], {}
+    w_exp = w_of(CP.SNAP, A0)[0]
+    todo = [""]
+    while todo:
+        L = todo.pop(0)
+        name = box_name(a.root, L)
+        if not os.path.exists(os.path.join(R527, "done", name + "_m_reverse.rc")):
+            continue
+        w = log_w(name)
+        okw = w is not None and abs(w - w_exp) <= W_BAR
+        ok, msg, n = R.check3(name, 1)
+        cnt[L] = n if (ok and okw) else None
+        x0, x1, y0, y1 = box_of(a.root, L)
+        out.append((f"L0+L1 {name}", ok and okw, f"count {n}, Re s [{x0:.6e}, {x1:.6e}], Im s [{y0:.6f}, {y1:.6f}]" + ("" if okw else f"; L0 FAILED, w {w}")))
+        if len(L) < len(BIS_AXES):
+            todo += [L + "A", L + "B"]
+    for L, n in sorted(cnt.items()):
+        if L + "A" in cnt and L + "B" in cnt and None not in (n, cnt[L + "A"], cnt[L + "B"]):
+            want = n + (1 if a.mutate == "sum_off" else 0)
+            out.append((f"B1 {a.root}-{L}", cnt[L + "A"] + cnt[L + "B"] == want, f"{cnt[L + 'A']} + {cnt[L + 'B']} against the parent's {want}"))
+    for name, ok, msg in out:
+        say(f"{'PASS' if ok else 'FAIL'}  {name}: {msg}")
+    bad = sum(not ok for _, ok, _ in out)
+    say(f"{len(out) - bad} of {len(out)} bisection checks pass" + (f" (mutation {a.mutate})" if a.mutate else ""))
     return 1 if bad else 0
 
 
@@ -414,24 +512,184 @@ def cmd_bracket(a):
     return 0
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# moment: the zero of a count-1 box from the cached contour values, (1/2 pi i) oint s dlog D = sum of the zeros inside
+# ---------------------------------------------------------------------------------------------------------------
+def box_spec(spec):
+    """(job name, cache dir, star alpha, x0, x1, y0, y1) of a box named dev | strip:ALPHA | ROOT:LETTERS (LETTERS may be empty)"""
+    if spec == "dev":
+        b = DEV_BOX
+        return dev_job()[0], "cache_dev", b["alpha"], b["x0"], b["x1"], b["y0"], b["y1"]
+    kind, _, rest = spec.partition(":")
+    if kind == "strip":
+        al = float(rest)
+        y0, y1 = STRIP_Y[al]
+        return f"strip_a{tag(al)}", "cache_strip", al, STRIP_X0, STRIP_X1, y0, y1
+    x0, x1, y0, y1 = box_of(kind, rest)
+    return box_name(kind, rest), "cache_loc", A0, x0, x1, y0, y1
+
+
+def find_cache(cdir, al, x0, x1, y0, y1):
+    import glob
+    for f in sorted(glob.glob(os.path.join(R527, cdir, f"winding2_cache_a{tag(al)}_eps*_l2_*_y0*.pkl"))):
+        m = re.search(r"_l2_([^_]+)_([^_]+)_([^_]+)_y0(.+)\.pkl$", f)
+        if m and all(abs(float(u) - v) <= 1e-9 * max(1.0, abs(v)) for u, v in zip(m.groups(), (x0, x1, y1, y0))):
+            return f
+    return None
+
+
+def contour_values(cache, x0, x1, y0, y1):
+    """the cached D values on the four edges, counterclockwise from (x1, y0): the points the winding run evaluated, sorted along each edge"""
+    e = 1e-11
+    pts = list(cache.items())
+    edge = lambda sel, key: sorted([kv for kv in pts if sel(kv[0])], key=lambda kv: key(kv[0]))
+    ys = lambda k: y0 - e <= k.imag <= y1 + e
+    xs = lambda k: x0 - e <= k.real <= x1 + e
+    loop = (edge(lambda k: abs(k.real - x1) < e and ys(k), lambda k: k.imag) + edge(lambda k: abs(k.imag - y1) < e and xs(k), lambda k: -k.real)[1:]
+            + edge(lambda k: abs(k.real - x0) < e and ys(k), lambda k: -k.imag)[1:] + edge(lambda k: abs(k.imag - y0) < e and xs(k), lambda k: k.real)[1:])
+    return np.array([k for k, _ in loop]), np.array([v for _, v in loop])
+
+
+def moment(z, d, stride=1, pf=None, reverse=False):
+    """(winding, first moment) of d (times pf) along the closed polyline z: the step phases are those of the winding run's accepted steps or finer (<= 0.4 rad),
+    so log(d_b / d_a) is the principal branch; the moment weights each step with the chord midpoint (second order in the step)"""
+    if pf is not None:
+        d = d * pf(z)
+    z, d = z[::stride], d[::stride]
+    if abs(z[-1] - z[0]) > 1e-12:
+        z, d = np.append(z, z[0]), np.append(d, d[0])
+    if reverse:
+        z, d = z[::-1], d[::-1]
+    dl = np.log(d[1:] / d[:-1])
+    return float(dl.imag.sum() / (2 * np.pi)), complex((0.5 * (z[1:] + z[:-1]) * dl).sum() / (2j * np.pi)), float(np.abs(dl.imag).max())
+
+
+def cmd_moment(a):
+    """per box: M1 the loop's winding is the box's logged count (check3); M0 a count-0 box has |moment| <= BAR_M; M2 a count-1 box: the moment at every contour point and at every
+    second one agree to BAR_M and lie inside the box; M3 planted: moment of D (s - p) equals moment of D plus p, p at (x0 + w/4, y1 - h/4), to BAR_M.  BAR_M = 1e-3 of the box's longer side.
+    Mutations: reverse (clockwise loop: M1 and M2 fire), misplant (the expected p moved by ten box widths: M3 fires)"""
+    out, res = [], {}
+    for spec in a.box:
+        name, cdir, al, x0, x1, y0, y1 = box_spec(spec)
+        cf = find_cache(cdir, al, x0, x1, y0, y1)
+        if cf is None:
+            out.append((f"M? {spec}", False, "no cache file"))
+            continue
+        z, d = contour_values(pickle.load(open(cf, "rb")), x0, x1, y0, y1)
+        ok1, msg1, n = R.check3(name, 1)
+        bar = 1e-3 * max(x1 - x0, y1 - y0)
+        rv = a.mutate == "reverse"
+        w1, m1, _ = moment(z, d, 1, reverse=rv)
+        w2, m2, _ = moment(z, d, 2, reverse=rv)
+        p = complex(x0 + 0.25 * (x1 - x0), y1 - 0.25 * (y1 - y0))
+        wp, mp, _ = moment(z, d, 1, pf=lambda s: s - p, reverse=rv)
+        p_exp = p + (10 * (x1 - x0) if a.mutate == "misplant" else 0)
+        out.append((f"M1 {spec}", ok1 and n is not None and abs(w1 - n) <= 0.05, f"loop winding {w1:+.4f} against the box's count {n}, {len(z)} contour points"))
+        if n == 0:
+            out.append((f"M0 {spec}", abs(m1) <= bar, f"|moment| {abs(m1):.2e} (bar {bar:.1e})"))
+        elif n == 1:
+            inside = x0 <= m1.real <= x1 and y0 <= m1.imag <= y1
+            out.append((f"M2 {spec}", abs(m1 - m2) <= bar and inside, f"moment {m1.real:+.9e} {m1.imag:+.9f}i; half-sampled differs by {abs(m1 - m2):.2e} (bar {bar:.1e}); inside {inside}"))
+        out.append((f"M3 {spec}", abs(mp - (m1 + p_exp)) <= bar, f"planted p {p.real:.4e} {p.imag:.6f}i: |moment(D (s - p)) - moment(D) - p| {abs(mp - (m1 + p_exp)):.2e} (bar {bar:.1e}), winding with the factor {wp:+.4f}"))
+        res[spec] = dict(count=n, winding=w1, moment=[m1.real, m1.imag], moment_half=[m2.real, m2.imag], bar=bar, box=[x0, x1, y0, y1], points=len(z), cache=os.path.basename(cf))
+    for n_, ok, msg in out:
+        say(f"{'PASS' if ok else 'FAIL'}  {n_}: {msg}")
+    bad = sum(not ok for _, ok, _ in out)
+    say(f"{len(out) - bad} of {len(out)} moment checks pass" + (f" (mutation {a.mutate})" if a.mutate else ""))
+    if a.out:
+        json.dump(res, open(a.out, "w"), indent=1)
+    return 1 if bad else 0
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# polish: the root from a count-1 box, the secant alone (scan off) from the moment estimate, then the variants
+# ---------------------------------------------------------------------------------------------------------------
+def polish_checks(rec, mutate):
+    z = complex(*rec["s"])
+    x0, x1, y0, y1 = rec["box"]
+    sh = 10 * (x1 - x0) if mutate == "box_off" else 0.0
+    out = [("P1 the root converged with the bars", rec["status"] == "converged" and bool(rec["bars"]),
+            f"status {rec['status']}, |D| {rec['absD']:.1e} (bar {T.BAR_D:g}), last step {rec['last']:.1e} (bar {T.BAR_STEP:g}), {rec['nD']} evaluations, start {rec['prev'][0]:+.6e} {rec['prev'][1]:+.9f}i"),
+           ("P2 the root lies inside the count-1 box of the start", x0 + sh < z.real < x1 + sh and y0 < z.imag < y1,
+            f"Re s {z.real:+.9e} in [{x0 + sh:.6e}, {x1 + sh:.6e}], Im s {z.imag:.10f} in [{y0:.6f}, {y1:.6f}], count {rec['count']}"),
+           ("P3 the star is the one labeled", bool(rec["ident"]["ok"]), f"dac {rec['ident']['dac']:.1e}, dw {rec['ident']['dw']:.1e}")]
+    if rec.get("variants"):
+        vb = [f"{v['name']} |D| {v['absD']:.1e} last {v['last']:.1e}" for v in rec["variants"] if not (v["absD"] <= T.BAR_D and v["last"] <= T.BAR_STEP)]
+        lv = T.live_variants(rec)
+        out.append(("F7 the variants agree", rec["spread"] <= T.BAR_SPREAD and not vb and not lv,
+                    f"spread {rec['spread']:.2e} (bar {T.BAR_SPREAD:g}), {len(vb)} variant roots miss the root bars, liveness failures {lv}, class {rec['class']}"))
+    else:
+        out.append(("F7 the variants agree", False, "variants not run"))
+    return out
+
+
+def cmd_polish(a):
+    """--moment=JSON --box=SPEC: run; --recheck=JSON: evaluate the checks on a saved run (mutation box_off moves the box by ten widths)"""
+    if a.recheck:
+        rec = json.load(open(a.recheck))
+    else:
+        mom = json.load(open(a.moment))[a.box]
+        g = complex(*mom["moment"])
+        t = time.time()
+        rec, P = R.attempt(2, A0, g, None, None, a.limit, False, scan=False)
+        rec.update(box=mom["box"], moment=mom["moment"], count=mom["count"], from_box=a.box, alpha=A0)
+        z = complex(*rec["s"])
+        say(f"polish from {a.box}: start {g.real:+.9e} {g.imag:+.12e}i, root {z.real:+.12e} {z.imag:+.14e}i  |D| {rec['absD']:.1e}  last {rec['last']:.1e}  evals {rec['nD']}  "
+            f"status {rec['status']}  moved {abs(z - g):.2e}  ({time.time() - t:.0f} s)")
+        if rec["status"] == "converged" and rec["bars"]:
+            CP._cache.clear()
+            vs, done = F.limited(lambda: T.run_variants(rec["spec"], 2, z, None), a.limit)
+            if done:
+                rec["variants"] = vs
+                rec["class"], rec["spread"] = T.classify(rec["s"], vs, None)
+                say(f"  class {rec['class']}, spread over the variants {rec['spread']:.2e} (bar {T.BAR_SPREAD:g})")
+            else:
+                say("  the variants passed the limit")
+    out = polish_checks(rec, a.mutate)
+    for n_, ok, d in out:
+        say(f"{'PASS' if ok else 'FAIL'}  {n_}: {d}")
+    bad = sum(not ok for _, ok, _ in out)
+    say(f"{len(out) - bad} of {len(out)} polish checks pass" + (f" (mutation {a.mutate})" if a.mutate else ""))
+    if a.out and not a.recheck:
+        json.dump(dict(zero="s1", stars=[dict(rec, ok=bool(rec["bars"]), reason="polish")], attempts=[rec], checks=[(n_, bool(ok), d) for n_, ok, d in out]), open(a.out, "w"), indent=1)
+    return 1 if bad else 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for nm, fn in (("merge", cmd_merge), ("star", cmd_star), ("plant", cmd_plant), ("strips", cmd_strips), ("stripcheck", cmd_stripcheck), ("pc", cmd_pc), ("loc", cmd_loc), ("loccheck", cmd_loccheck), ("edge", cmd_edge), ("bracket", cmd_bracket)):
+    for nm, fn in (("merge", cmd_merge), ("star", cmd_star), ("plant", cmd_plant), ("strips", cmd_strips), ("stripcheck", cmd_stripcheck), ("pc", cmd_pc), ("loc", cmd_loc), ("loccheck", cmd_loccheck), ("bis", cmd_bis), ("biscount", cmd_biscount), ("edge", cmd_edge), ("bracket", cmd_bracket), ("moment", cmd_moment), ("polish", cmd_polish)):
         p = sub.add_parser(nm)
         p.set_defaults(fn=fn)
-        if nm in ("star", "plant", "stripcheck", "loccheck"):
+        if nm in ("star", "plant", "stripcheck", "loccheck", "biscount", "moment", "polish"):
             p.add_argument("--mutate", default=None)
+        if nm == "moment":
+            p.add_argument("--box", action="append", required=True)
+            p.add_argument("--out", default=None)
+        if nm == "polish":
+            p.add_argument("--moment", default=None)
+            p.add_argument("--box", default=None)
+            p.add_argument("--recheck", default=None)
+            p.add_argument("--limit", type=float, default=7200.0)
+            p.add_argument("--out", default=None)
         if nm in ("stripcheck", "loccheck"):
             p.add_argument("--dev", action="store_true")
+        if nm in ("bis", "biscount"):
+            p.add_argument("--root", default="locR", choices=list(LOC_BOXES))
+        if nm == "bis":
+            p.add_argument("--letters", default="")
         if nm == "pc":
             p.add_argument("--track", required=True)
             p.add_argument("--out", default=None)
         if nm == "plant":
             p.add_argument("--case", required=True, choices=["pos", "neg"])
+            p.add_argument("--noscan", action="store_true")
+            p.add_argument("--offset", default="3.0e-5,1.0e-5")
+            p.add_argument("--other", default="2.13e-4,0.3210")
+            p.add_argument("--recheck", default=None)
             p.add_argument("--limit", type=float, default=7200.0)
             p.add_argument("--out", default=None)
-        if nm in ("strips", "loc"):
+        if nm in ("strips", "loc", "bis"):
             p.add_argument("--out", default=None)
         if nm == "edge":
             p.add_argument("--alpha", type=float, default=1.0125)
