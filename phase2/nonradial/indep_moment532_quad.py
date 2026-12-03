@@ -81,7 +81,7 @@ class QuadProblem:
         raw = bg.bg if ext else bg
         rr = self.r
         if ext:
-            R = LD(raw.x[-1])
+            R = LD(bg.R)
             Y = hermite_q(raw.spl, np.minimum(rr, R))
             psi, u, m, nu = (Y[:, k].copy() for k in range(4))
             out = rr > R
@@ -258,10 +258,14 @@ class DoubleView:
         self.prob.recenter(sd, tol)
 
 
-def mixed_newton(prob, s0, cseed=1, maxit=60, h=1e-12, equil=True, mutate=None, verbose=True, tol_s=1e-18, refac=1):
+def mixed_newton(prob, s0, cseed=1, maxit=60, h=1e-12, equil=True, mutate=None, verbose=True, tol_s=1e-18, refac=1,
+                 maxstep=None, nref=0):
     """Bordered Newton on F(s, z) = (M(s) z, c^H z - 1): residual and the column M'(s) z in binary128, the bordered
     Jacobian factored in double (from the double rounding of M(s)), the step scaled by the residual size before it is
-    rounded to double.  mutate='dres' rounds s and z to double after every step (the double floor)."""
+    rounded to double.  mutate='dres' rounds s and z to double after every step (the double floor).  maxstep caps |ds| of
+    a step (the whole step is scaled), a trust region for starts outside the Newton basin; None leaves the step alone.
+    nref passes of iterative refinement of the step (binary128 residual of the bordered system, the double LU as
+    preconditioner) for a bordered Jacobian whose condition number exceeds 1/eps_double; 0 is a single solve."""
     n = prob.n
     rng = np.random.default_rng(cseed)
     cvec = rng.normal(size=n) + 1j * rng.normal(size=n)
@@ -300,6 +304,16 @@ def mixed_newton(prob, s0, cseed=1, maxit=60, h=1e-12, equil=True, mutate=None, 
         rhs = np.concatenate([FM, [Fc]])
         dz = cs * sla.lu_solve(lu, rs * (-(rhs / LD(f))).astype(complex))
         dzq = dz.astype(CLD) * LD(f)
+        for _ in range(nref):
+            rq = np.empty(n + 1, dtype=CLD)
+            rq[:n] = -FM - prob.apply_flat(s, dzq[:n]) - col * dzq[n]
+            rq[n] = -Fc - cq.conj() @ dzq[:n]
+            fr = float(np.max(np.abs(rq)))
+            if fr == 0.0:
+                break
+            dzq = dzq + (cs * sla.lu_solve(lu, rs * (rq / LD(fr)).astype(complex))).astype(CLD) * LD(fr)
+        if maxstep is not None and float(abs(dzq[n])) > maxstep:
+            dzq = dzq * LD(maxstep / float(abs(dzq[n])))
         zq = zq + dzq[:n]
         s = s + dzq[n]
         if mutate == 'dres':
@@ -324,7 +338,7 @@ def fmt(s):
 def newton_line(a, label, prob, st, ref, fail, tagline=''):
     t1 = time.time()
     s, zq, hist = mixed_newton(prob, st, cseed=a.cseed, maxit=a.maxit, refac=a.refac, mutate=a.mutate if a.mutate == 'dres' else None,
-                               verbose=True)
+                               verbose=True, maxstep=a.maxstep, nref=a.nref)
     conv = hist[-1][3] < 1e-15
     res = float(np.max(np.abs(prob.apply_flat(s, zq)))) / float(np.max(np.abs(zq))) if not isinstance(prob, DoubleView) else float('nan')
     line = (f"QNEWTON {a.tag} {label} cseed={a.cseed} start={st.real:.6e}{st.imag:+.6e}i converged={'yes' if conv else 'no'} "
@@ -344,6 +358,9 @@ def main():
     ap.add_argument('--L', type=float, default=70.0)
     ap.add_argument('--rfar', type=float, default=2000.0)
     ap.add_argument('--drop', default='3,5,1')
+    ap.add_argument('--nref', type=int, default=0, help='refinement passes of the Newton step')
+    ap.add_argument('--bgfile', default=None, help='OwnBG npz (indep_moment532_minibs.py) instead of load_bg(case)')
+    ap.add_argument('--rcut', type=float, default=None, help='start of the analytic exterior (default: last node)')
     ap.add_argument('--bgext', default='yukawa', choices=('none', 'yukawa'))
     ap.add_argument('--mutate', default=None)
     ap.add_argument('--check', action='store_true')
@@ -359,6 +376,7 @@ def main():
     ap.add_argument('--cseed', type=int, default=1)
     ap.add_argument('--maxit', type=int, default=60)
     ap.add_argument('--refac', type=int, default=1)
+    ap.add_argument('--maxstep', type=float, default=None, help='cap on |ds| of a Newton step (trust region)')
     ap.add_argument('--tag', default='')
     a = ap.parse_args()
     t0 = time.time()
@@ -383,9 +401,9 @@ def main():
             fail.append(f'residual {res:.2e} > {a.rbar:g}')
         print(('FAIL: ' + '; '.join(fail)) if fail else 'ok', flush=True)
         sys.exit(1 if fail else 0)
-    bg = ip.load_bg(a.case)
+    bg = im.load_bgfile(a.bgfile) if a.bgfile else ip.load_bg(a.case)
     if a.bgext == 'yukawa':
-        bg = im.ExtBG(bg, a.mutate if a.mutate in im.EXT_MUTATIONS else None)
+        bg = im.ExtBG(bg, a.mutate if a.mutate in im.EXT_MUTATIONS else None, a.rcut)
     smut = a.mutate if a.mutate in ip.MUTATIONS else None
     qmut = a.mutate if a.mutate in QMUT else None
     if a.mutate and not (smut or qmut or a.mutate in im.EXT_MUTATIONS or a.mutate == 'dres'):

@@ -28,6 +28,11 @@ MOMENT_MUTATIONS = ('orient', 'ds', 'dsign', 'nocenter', 'kcoarse')
 EXT_MUTATIONS = ('extk', 'extlog', 'extm')
 
 
+def load_bgfile(path):
+    import indep_polar501_bg as bgm
+    return bgm.OwnBG.load(path)
+
+
 class ExtBG:
     """A stored background (OwnBG, SnapBG) with the analytic Yukawa exterior beyond its last node R = x[-1]; inside R it
     returns the stored spline.  Beyond R the spline's last cubic piece would be extrapolated by CubicHermiteSpline.
@@ -35,10 +40,10 @@ class ExtBG:
     form of the star's own outer boundary condition u(R) = -k - 1 / R (Star529BG's ext = 'yukawa').
     Mutations: extk (k -> 1.01 k), extlog (drops the -1/r), extm (m = 0)."""
 
-    def __init__(self, bg, mutate=None):
+    def __init__(self, bg, mutate=None, rcut=None):
         self.bg, self.par, self.mut = bg, bg.par, mutate
         self.x = bg.x
-        self.R = float(bg.x[-1])
+        self.R = float(bg.x[-1]) if rcut is None else float(rcut)     # rcut < last node: a sensitivity probe
         self.k = float(np.sqrt(1.0 - bg.par['w'] ** 2)) * (1.01 if mutate == 'extk' else 1.0)
 
     def arrays(self, r):
@@ -145,6 +150,8 @@ def main():
     ap.add_argument('--ref', default=None)
     ap.add_argument('--bar', type=float, default=1e-6)
     ap.add_argument('--mutate', default=None)
+    ap.add_argument('--bgfile', default=None, help='OwnBG npz (indep_moment532_minibs.py) instead of load_bg(case)')
+    ap.add_argument('--rcut', type=float, default=None, help='start of the analytic exterior (default: last node)')
     ap.add_argument('--bgext', default='none', choices=('none', 'yukawa'),
                     help="background beyond its last node: 'none' = the spline's extrapolation (#501, #528, #531), "
                          "'yukawa' = ExtBG's analytic exterior")
@@ -161,9 +168,9 @@ def main():
         smut = None
     else:
         import indep_polar501 as ip
-        bg = ip.load_bg(a.case)
+        bg = load_bgfile(a.bgfile) if a.bgfile else ip.load_bg(a.case)
         if a.bgext == 'yukawa':
-            bg = ExtBG(bg, a.mutate if a.mutate in EXT_MUTATIONS else None)
+            bg = ExtBG(bg, a.mutate if a.mutate in EXT_MUTATIONS else None, a.rcut)
         smut = a.mutate if a.mutate in ip.MUTATIONS else None
         P = ip.Problem(bg, ell=a.ell, N=a.N, L=a.L, rfar=a.rfar, mutate=smut,
                        drop=tuple(int(v) for v in a.drop.split(',')))
