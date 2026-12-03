@@ -3,7 +3,7 @@ Polish zeros of D(s) near the imaginary axis by the complex secant method of min
 PolarProblem.D, and report Re s with its spread over integrator tolerances (a spread over fit choices, not an
 enclosure).  Usage:
 
-  python polish_zero.py eps w l RE,IM [RE,IM ...] [--rtol=1e-8,1e-10] [--mini] [--tol=1e-12]
+  python polish_zero.py eps w l RE,IM [RE,IM ...] [--rtol=1e-8,1e-10] [--mini [--l=3]] [--tol=1e-12]
 
 --mini   the control: the Mini BS I star (eps = +1, w = 0.853087, Lambda = mu = 0, as control_winding2.py) with the
          guess 0.0,0.1195 (other guesses RE,IM may be given, only the one near Im 0.1195 is checked); it must return s = -5.353e-5 + 0.1195191 i to 3e-7 (its published value
@@ -25,7 +25,7 @@ if mini:
     import mini_bs as mb
     st = mb.star_from_shoot(0.08)
     for _ in range(3): st = B.solve_star(0.853087, +1, guess=st, R=st.R)
-    mk = dict(LAM=0., MU=0.); l = 2
+    mk = dict(LAM=0., MU=0.); l = int(opts.get('l', 2))      # --l=3: the mini star's l = 3 zeros (the control is l = 2 only)
     guesses = [complex(*(float(v) for v in a.split(','))) for a in args] or [0.0 + 0.1195j]
 else:
     eps, w, l = int(args[0]), float(args[1]), int(args[2])
@@ -50,7 +50,7 @@ for g in guesses:
     s = sols[-1]
     verdict = ('damped' if s.real < 0 else 'growing') if abs(s.real) > 10 * max(spread, 1e-15) else 'sign not resolved'
     print(f"RESULT zero near {g}: s = {s.real:+.6e} {s.imag:+.8f} i, spread of Re s over rtol {spread:.1e}: {verdict}", flush=True)
-    if mini and abs(g.imag - 0.1195) < 0.002:
+    if mini and l == 2 and abs(g.imag - 0.1195) < 0.002:
         target = complex(-5.353e-5 if opts.get('mutate') != 'sign' else 5.353e-5, 0.1195191)
         hit = abs(s - target) < 3e-7 and spread < 1e-8
         print(f"CONTROL Mini BS I: {'PASS' if hit else 'FAIL'}")

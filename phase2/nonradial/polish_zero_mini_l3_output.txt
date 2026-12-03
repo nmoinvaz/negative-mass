@@ -1,0 +1,8 @@
+# python polish_zero.py --mini --l=3 0.0,0.1335 0.0,0.1385  (Mac; rtol 1e-8 and 1e-10)
+guess 0.1335j: rtol 1e-08: s = -1.062289864970e-07 +0.133217383804 i  |D| = 1.68e-16  last step 1.4e-16  9 iterations  28s  converged
+guess 0.1335j: rtol 1e-10: s = -1.062289865119e-07 +0.133217383804 i  |D| = 1.20e-16  last step 2.8e-17  9 iterations  38s  converged
+RESULT zero near 0.1335j: s = -1.062290e-07 +0.13321738 i, spread of Re s over rtol 1.5e-17: damped
+guess 0.1385j: rtol 1e-08: s = -8.968263266224e-08 +0.138146034155 i  |D| = 6.35e-16  last step 2.8e-17  14 iterations  53s  converged
+guess 0.1385j: rtol 1e-10: s = -8.968263266979e-08 +0.138146034155 i  |D| = 2.47e-16  last step 8.3e-17  14 iterations  68s  converged
+RESULT zero near 0.1385j: s = -8.968263e-08 +0.13814603 i, spread of Re s over rtol 7.5e-18: damped
+exit 0
