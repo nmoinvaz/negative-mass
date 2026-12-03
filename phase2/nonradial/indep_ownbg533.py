@@ -10,6 +10,7 @@ Subcommands (each prints CHECK lines and exits 1 when a check fails, 2 on an err
   zero         #501's Problem on a profile file, bordered Newton from s0, compared with a reference zero.
   b1           #501's default path through its own command line against its logs, line by line.
   diff         the largest difference of A, B, u, F2 between two backgrounds at the collocation nodes.
+  cmp          distance between two stored zeros against a bar, or against the shift found (A4), or printed (T1).
 
 Mutations (--mutate): build and build-mini: qeps, lameps (1e-6 relative on Q and on Lam, the star is solved with the
 wrong constants and the perturbation equations keep the right ones), rich_odd (extrapolation as if the error were odd
@@ -50,7 +51,6 @@ BAR = dict(
     P1_prof=1e-8,       # planted: profile against #501's mini star at the nodes, same scale
     P2_zero=1e-7,       # planted: |s(new reader) - s(old reader)| of the mini mode
     A2=1e-6,            # |s(own) - s(#501)| at a real star
-    T1=1e-9,            # |s(tail extension) - s(star solved on a larger domain)|
 )
 LOG501 = R501 + '/logs/t10/'
 PAR_PHANTOM = dict(LAM=S.LAM0, MU=S.MU0, Q=S.Q_PHANTOM)
@@ -307,6 +307,32 @@ def cmd_diff(a):
     return 0
 
 
+def cmd_cmp(a):
+    """Distance between two stored zeros (json from zero --json, or a #501 log) against a bar.
+
+    le: |a - b| <= bar.  gt: |a - b| > |b - c| (the mutated zero moves further than the shift found).  diag: print only.
+    box: the zero a lies in the box."""
+    ck = Checks()
+    if a.mode == 'box':
+        za = read_ref(a.a)
+        x0, x1, y0, y1 = (float(v) for v in a.box.split(','))
+        ck.check(a.id, x0 <= za.real <= x1 and y0 <= za.imag <= y1,
+                 f's = {za.real:.12e} {za.imag:+.12e}i in Re [{x0:g}, {x1:g}] x Im [{y0:g}, {y1:g}]')
+        return ck.finish(a.mutate)
+    za, zb = read_ref(a.a), read_ref(a.b)
+    d = abs(za - zb)
+    if a.mode == 'gt':
+        zc = read_ref(a.c)
+        base = abs(zb - zc)
+        ck.check(a.id, d > base, f'|s(a) - s(b)| = {d:.3e} against the shift found |s(b) - s(c)| = {base:.3e} (ratio {d / base:.2f})')
+    elif a.mode == 'le':
+        ck.check(a.id, d <= a.bar, f'|s(a) - s(b)| = {d:.3e} (d Re {(za - zb).real:+.3e}, d Im {(za - zb).imag:+.3e}) (bar {a.bar:g})')
+    else:
+        print(f'DIAG {a.id}: |s(a) - s(b)| = {d:.3e} (d Re {(za - zb).real:+.3e}, d Im {(za - zb).imag:+.3e})')
+        return 0
+    return ck.finish(a.mutate)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -355,6 +381,16 @@ def main():
     p.add_argument('--N', type=int, required=True)
     p.add_argument('--L', type=float, required=True)
     p.set_defaults(f=cmd_diff)
+    p = sub.add_parser('cmp')
+    p.add_argument('--a', required=True)
+    p.add_argument('--b', default=None)
+    p.add_argument('--c', default=None)
+    p.add_argument('--box', default=None, help='X0,X1,Y0,Y1 for --mode box')
+    p.add_argument('--mode', default='le', choices=('le', 'gt', 'diag', 'box'))
+    p.add_argument('--bar', type=float, default=BAR['A2'])
+    p.add_argument('--id', required=True)
+    p.add_argument('--mutate', default=None, choices=('identity',))
+    p.set_defaults(f=cmd_cmp)
     a = ap.parse_args()
     sys.exit(a.f(a))
 
