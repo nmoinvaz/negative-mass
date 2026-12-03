@@ -153,11 +153,11 @@ def cmd_run(o):
     for L in lev:
         L.pop("_row", None)
     rmin = rd["rmin_seq"][-1] if rd.get("boundary") else float("nan")
-    rec = dict(case=case, h=h, XP=c["XP"], rcut=rcut, Q=Q, M1=M1, target=2 * M1, rmin=rmin, rmin_seq=rd.get("rmin_seq"), x_c=rd.get("x_c"), gap=rd.get("gap"),
+    rec = dict(case=case, h=h, XP=c["XP"], rcut=rcut, Q=Q, M1=M1, target=2 * M1, rmin=rmin, rmin_seq=rd.get("rmin_seq"), xpmin_seq=rd.get("xpmin_seq"), x_c=rd.get("x_c"), gap=rd.get("gap"),
                depth=rd.get("depth"), secs=time.time() - t0)
     if o.get("out"):
         json.dump(rec, open(o["out"], "w"), indent=1, default=float)
-    print(f"run {case} h {h:g}: 2 M1 {2 * M1:.10f}, rmin {rmin:.10f} (rel {rmin / (2 * M1) - 1:+.3e}), x_c {rd.get('x_c')}, depth {rd.get('depth')}; "
+    print(f"run {case} h {h:g}: 2 M1 {2 * M1:.10f}, rmin {rmin:.10f} (rel {rmin / (2 * M1) - 1:+.3e}) at x+ {(rd.get('xpmin_seq') or [float('nan')])[-1]:.4f}, x_c {rd.get('x_c')}, depth {rd.get('depth')}; "
           f"{rec['secs']:.0f} s", flush=True)
     return 0 if rd.get("boundary") else 1
 
