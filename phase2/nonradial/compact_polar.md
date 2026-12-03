@@ -327,3 +327,9 @@ Re s ∈ [5×10⁻⁵, 1.5×10⁻⁴], Im s ∈ [0.018, 0.020] at α₀ = 1.30 a
 and a trace integral agrees; the coordinator's Mac reproduces both and counts +1 in a box 20 times taller reaching Re s = 10⁻⁵
 (`negative-mass-raw/I528-mac-review`). The planted ℓ = 3 check of #501's solver fails (5.9×10⁻⁶ and 5.0×10⁻⁴ from #6's mini-star zeros
 at L = 60, falling with L; Newton stalls at L ≥ 70 on conditioning), so #512's ℓ = 3 zeros are not yet checked independently (#531).
+
+*Update from #531 (numerical evidence; `indep_polar501_ell3.md`):* an equilibrated Newton solve does not rescue the planted ℓ = 3 check:
+it converges at none of L = 70, 80, 90 for either mini-star zero, because σ_n/σ_1 of the collocation matrix sits at the double-precision
+floor (2×10⁻¹⁷ to 3×10⁻¹⁷) over about 10⁻³ in s near the zero; the loss begins between L = 60 and 62. The option leaves the default path
+unchanged (the coordinator's Mac: the α₀ = 1.30 root equal in every digit, `negative-mass-raw/I531-mac-review`). A contour locator or
+extended precision is #532; the ℓ = 3 zeros still rest on #6's solver.
