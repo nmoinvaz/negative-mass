@@ -355,3 +355,9 @@ s = +1.356896×10⁻⁴ + 0.32108883 i (11 variants to 1.1×10⁻¹⁰; the θ =
 in (1.0125, 1.01265). The strip 10⁻⁶ ≤ Re s ≤ 10⁻⁴ counts 0 at 1.0125, 1.0122 and 1.0119 (planted control first), closing #520's limit 2
 down to |Re s| < 10⁻⁶. The coordinator's Mac reproduces the root to 1×10⁻¹⁵ (`negative-mass-raw/I527-mac-review`). The moment estimate
 of a count-1 box was biased by about 10⁻⁴ (cause open); an early non-monotone reading of Re s that came from it is retracted in #527's README.
+
+*Update from #535 (`indep_tail535.md`):* the true Yukawa tail u = −k − (1 − M(2ω² − 1)/k)/r, checked against the field
+equation's expansion to 4.8×10⁻¹⁶, moves the independent solver's real zeros by at most 3.5×10⁻¹³ (8.7×10⁻¹⁰ on the star at its stored
+radius) and brings the planted mini-star zero to 5×10⁻⁹ of #6's. The coordinator's Mac reproduces the α₀ = 1.30 true-tail zero to
+5×10⁻¹⁶ (`negative-mass-raw/I535-mac-review`). The scalar outer condition the codes shared does not affect the zeros; the declared A5
+(the wrong sign of M moves the zero further than the true tail) failed at 3 of 4 settings because both shifts sit at rounding level there.
