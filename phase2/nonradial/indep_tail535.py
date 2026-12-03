@@ -349,10 +349,12 @@ def cmd_starbc(a):
 
 def cmd_scan(a):
     """Zero files <dir>/<tag>_<var><x>.json (indep_ownbg533.py zero --json) at x = L (polar outer radius) or x = R
-    (star outer radius). tags[0] is the old tail, the others the true ones. For each true tag: (a) the distance to
-    #6's s6 does not rise with x beyond --floor, (b) it is within --floor at the last x (s6 is printed to six digits,
-    which is the floor's scale), (c) the spread over x, relative to the last x, is smaller than the old tail's by
-    --factor."""
+    (star outer radius). tags[0] is the old tail, the others the true ones. For each true tag:
+    (a) mode mono: the distance to #6's s6 does not rise with x beyond --floor; mode ratio: wherever the old tail's
+        distance exceeds --res, the true tail's is at most --ratio times it (below R = L the exterior continuation
+        acts and the distance is not monotone in R),
+    (b) the distance is within --floor at the last x (s6 is printed to six digits, which is the floor's scale),
+    (c) the spread over x, relative to the last x, is smaller than the old tail's by --factor."""
     ck = Checks()
     xs = [float(v) for v in a.x.split(',')]
     tags = a.tags.split(',')
@@ -364,10 +366,17 @@ def cmd_scan(a):
         print(f'  {tag}: |s - s6| ' + ' '.join(f'{a.var}={x:g}: {y:.2e}' for x, y in zip(xs, np.abs(res[tag] - s6))))
         print(f'  {tag}: |s - s(last)| ' + ' '.join(f'{y:.2e}' for y in np.abs(res[tag] - res[tag][-1])[:-1]))
     spread = {t: np.max(np.abs(res[t] - res[t][-1])[:-1]) for t in tags}
+    d_old = np.abs(res[tags[0]] - s6)
     for t in tags[1:]:
         d = np.abs(res[t] - s6)
-        ck.check(f'{a.id}a[{t}]', all(d[i + 1] <= max(d[i], a.floor) for i in range(len(xs) - 1)),
-                 f'|s_{t} - s6| does not rise with {a.var} beyond {a.floor:g}: {" ".join(f"{y:.2e}" for y in d)}')
+        if a.mode == 'mono':
+            ck.check(f'{a.id}a[{t}]', all(d[i + 1] <= max(d[i], a.floor) for i in range(len(xs) - 1)),
+                     f'|s_{t} - s6| does not rise with {a.var} beyond {a.floor:g}: {" ".join(f"{y:.2e}" for y in d)}')
+        else:
+            sel = d_old > a.res
+            ck.check(f'{a.id}a[{t}]', bool(sel.any()) and all(d[sel] <= a.ratio * d_old[sel]),
+                     f'|s_{t} - s6| over |s_{tags[0]} - s6| at the {int(sel.sum())} values of {a.var} where the latter exceeds '
+                     f'{a.res:g}: ' + ' '.join(f'{y:.3f}' for y in d[sel] / d_old[sel]) + f' (bar {a.ratio:g})')
         ck.check(f'{a.id}b[{t}]', d[-1] <= a.floor, f'|s_{t} - s6| at {a.var} = {xs[-1]:g}: {d[-1]:.2e} (bar {a.floor:g})')
         ck.check(f'{a.id}c[{t}]', spread[t] * a.factor <= spread[tags[0]],
                  f'spread over {a.var} of {t} {spread[t]:.2e} times {a.factor:g} <= that of {tags[0]} {spread[tags[0]]:.2e}')
@@ -416,6 +425,9 @@ def main():
             p.add_argument('--id', required=True)
             p.add_argument('--floor', type=float, required=True)
             p.add_argument('--factor', type=float, required=True)
+            p.add_argument('--mode', choices=('mono', 'ratio'), default='mono')
+            p.add_argument('--ratio', type=float, default=0.15)
+            p.add_argument('--res', type=float, default=1e-7)
         if name == 'same':
             p.add_argument('--a', required=True)
             p.add_argument('--b', required=True, help='the reference')
