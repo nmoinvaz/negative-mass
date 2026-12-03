@@ -33,8 +33,9 @@ each with planted difference +1. The root is outside N and inside W, as the root
 | box W at 1.012575, plain, `misplant`, `reverse` | count 1, difference +1; `misplant` 0, `reverse` -1 | 0; 1, 1 | 15.6 min |
 | `final` (sign, bracket, `stradcheck` of N and W) | L0 to L3 8 of 8; `wrong_w` 6 of 8, `need2` 4 of 8, `exp_off` 6 of 8 | run in the foreground, no rc file | cached |
 
-Each box count is the winding of D times a holomorphic zero-free factor on the box contour, quoted only after its plain run, `misplant`
-(planted zero not counted) and `reverse` (opposite sign) behaved as declared. The root is the secant alone (scan off, #527's polish route).
+Each box count is the winding of D times the unit-modulus factor exp(-i Im g) on the box contour, g holomorphic and zero-free in the box. Its winding
+equals that of D e^(-g), because e^(Re g) > 0 does not change the argument. A count is quoted only after its plain run, `misplant` (planted zero not
+counted) and `reverse` (opposite sign) behaved as declared. The root is the secant alone (scan off, #527's polish route).
 
 ## Acceptance
 
@@ -76,4 +77,7 @@ line through 1.0125 and 1.01265 at 1.012546. They agree to 1e-5; the bracket (1.
    2.93 rad on the development box that has no zero (continued: count 0, 0.33 rad). The principal k- jumps at Re s = 0, Im s > 1 - w.
 4. The SVG was not viewed (headless Firefox failed on rpi5: "Couldn't open video device"); it parses as XML.
 5. `final` was run in the foreground, so it has no `done/` file. Its log, `logs/final538.log`, holds the 8 checks.
-6. The continued-sheet zero from 1.0100 to alpha_c = 1.0095759485 (the issue's optional part) was not run.
+6. Observation, not tested here: the factor exp(-i Im g) is not holomorphic (it equals e^(-g) e^(Re g)). A contour count reads only the
+   argument, so e^(Re g) does not enter it. A first moment of D times the factor does see e^(Re g). That is a candidate for the bias of #527's
+   moment (1.1e-4 from the polished root). This task did not compute a moment.
+7. The continued-sheet zero from 1.0100 to alpha_c = 1.0095759485 (the issue's optional part) was not run.
