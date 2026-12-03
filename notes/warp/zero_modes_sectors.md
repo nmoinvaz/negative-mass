@@ -71,6 +71,34 @@ at least 0.2721 (σR = 2) and 0.2436 (σR = 4), both at v = v_c, and s_min rises
 | K2, s(v′) ≥ s(v_k) − L(v′ − v_k) at 8 points between samples (σR = 2, m = ½, −v) | pass, least slack 0.0445 | `lip20` (L/20 in the bound): fails at 2 points |
 | K3, the Mac's dense s at 40 v_c against the laptop's | −5.1e-13 (σR = 2), −6.9e-14 (σR = 4) | `offset` (+1e-8): fails |
 
+## Sectors 7/2 and 9/2, and m = ½ to 100 v_c (#526)
+
+Raw `I526-win` at 1ad6149d (12 scans, all rc 0, none at the 14 h cap); output of record
+[zero_modes_sectors_526_output.txt](zero_modes_sectors_526_output.txt) (`report526 --raw=<raw root>`); criteria declared in
+`I526-win/README.md`. The coordinator's θ and h ladder at 10 and 40 v_c is `I526-mac-review` (criteria declared first).
+
+| check | result |
+|---|---|
+| CERT | **fails as coded**: my report requires 16 scans and the kit has 12. All 12 reach their end and every step lies inside its cone; the count in the declaration was mine, and the check stays as declared |
+| LIP, LZ | pass (161 dense samples, 2.3e-11) |
+| ORDER | pass: s_min rises strictly with m = ½ to 9/2 at every sampled v in [v_c, 40 v_c], each σR and sign; `swap_m` fails it |
+| MARG | pass: m = 7/2 and 9/2 exceed m = ½ by at least 0.2987, 0.1863, 0.2693, 0.2004 (σR 2 −, 2 +, 4 −, 4 +) |
+| X40 | pass: the 100 v_c scans equal #97 at 40 v_c within 1e-9 |
+| RES | **fails**: r_out 1600 moves s by at most 4.3e-4, but 32 θ intervals move it by −8.8e-5 at 10 v_c, −6.4 % at 40, −2.3 % at 70, −30 % at 100; `res_off` also fails it |
+
+The θ ladder on the Mac (σR = 2, m = ½, −v; cross-checked against the laptop to 2e-12, `offset` fires):
+
+| v/v_c | 24 | 32 | 48 | step 24→32 | step 32→48 | h 0.05 at 32 |
+|---|---|---|---|---|---|---|
+| 10 | 0.221724 | 0.221705 | 0.221702 | 2.0e-5 | 2.8e-6 | −2.6e-7 |
+| 40 | 0.120113 | 0.112414 | 0.111029 | 7.7e-3 | 1.4e-3 | −2.6e-6 |
+
+So the 24-interval subspace of #97 is accurate to about 1e-4 up to 10 v_c and not beyond: at 40 v_c it sits 8 % above the 48-interval
+value, and its minimum at 76 v_c, with s rising to 0.124 at 100 v_c, is a θ artifact (32 intervals keep falling, to 0.0874 at 100 v_c).
+A finer subspace can only lower s_min, so the continuum s_min is below these values. #97's certificate (s_min > 10⁻³ on its subspace)
+stands as stated; the 1e-3 margin is wide (0.087 at 100 v_c with 32 intervals), but a converged value beyond 10 v_c is #536's. By the
+kit's rule, #98's fit waits for #536.
+
 ## What this does and does not show
 
 - It covers |v| ≤ 40 v_c and the sectors m = ½, 3/2, 5/2 only. Higher sectors are #526's; the claim for all m needs them.
