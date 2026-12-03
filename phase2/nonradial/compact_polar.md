@@ -344,3 +344,8 @@ refresh of the snapshots is #534.
 (Re s > 0), and #528's four boxes count +1 with both control boxes 0. The coordinator's Mac rebuilds the α₀ = 1.30 star and reproduces
 its zero to 7×10⁻¹⁶ (`negative-mass-raw/I533-mac-review`). The two polar codes now share the model and the scalar outer condition
 u = −k − 1/r, whose variants move s by 1.4×10⁻⁷; the true tail is #535.
+
+*Update from #534 (`snap_refresh534.py`, output `snap_refresh534_output.txt`):* re-solving the two snapshots from their stored
+solution at solve_bvp tolerance 10⁻⁸, 10⁻⁹, 10⁻¹⁰, 10⁻¹¹ brings M to #529's independent value: gaps −2.4×10⁻⁸, −1.5×10⁻⁹, −1.1×10⁻¹⁰,
++4×10⁻¹¹ (α₀ = 1.10) and −3.8×10⁻⁸, −3.0×10⁻⁹, −2.4×10⁻¹⁰, −3×10⁻¹¹ (1.30), with ω within 1.5×10⁻¹¹. So #529's M gap is the snapshots'
+tolerance (the prediction declared in the script was met), and the polar runs, which re-solve at 10⁻¹⁰, see backgrounds within 2.4×10⁻¹⁰.
