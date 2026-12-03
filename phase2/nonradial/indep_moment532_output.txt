@@ -1,0 +1,76 @@
+S1                               met            mu0 1.000000+0.000000j, dist 4.06e-16 (bar 1e-9)
+S1 --mutate=orient               fires          exit 1
+S1 --mutate=ds                   fires          exit 1
+S1 --mutate=dsign                fires          exit 1
+S1 --mutate=nocenter             fires          exit 1
+S1 --mutate=kcoarse              fires          exit 1
+X1                               met            X1a max |ExtBG - raw| over 400 points in [1, R] = 0.0e+00 X1b max |ExtBG u + k + 1/r| over 60 points in (R, 90] = 0.0e+00 X1c raw u(70) = -2.9473, -k - 1/70 = -0.5361, difference 2.411 X1d m beyond R:
+X1 --mutate=extk                 fires          exit 1
+X1 --mutate=extlog               fires          exit 1
+X1 --mutate=extm                 fires          exit 1
+C0a none raw                     met            converged=False, its 30, last step 4.5e-07, offset 1.05e-03, s = -8.411170e-05+0.132174672i
+C0a none eq                      met            converged=False, its 30, last step 5.4e-08, offset 1.05e-03, s = -8.412844e-05+0.132174861i
+C0b yukawa raw                   NOT MET        converged=False, its 30, last step 1.3e-05, offset 2.21e-02, s = -7.616391e-03+0.153974010i
+C0b yukawa eq                    NOT MET        converged=False, its 30, last step 1.4e-02, offset 1.33e-02, s = 5.848435e-03+0.145204087i
+C0 reference (60, 541)           converged=True offset 5.85e-06
+C0m --mutate=ell                 fires          moves the zero by 5.47e-03 (bar 1e-6)
+C0m --mutate=qsign               fires          moves the zero by 8.95e-06 (bar 1e-6)
+B0                               met            B0a ode_residual per component (psi, u, m, nu): 3.73e-12 4.73e-13 1.19e-13 5.32e-13 B0b r = 30: u = -0.535565704719, (u + k - c1/r - c2/r^2) r^3 = +1.69635 B0b r = 50: u = -0.530324130516, (u + k - c1/r - c2/r^2) r^3 = +1.64037 B0
+Q1_L50_N451                      met            QCHECK Q1_L50_N451 case=mini ell=3 N=451 L=50.0 bgext=none mutate=None binary128 rscale=0: |M_double - round(M_quad)|max/|M|max = 2.95e-16; structured apply vs dense quad (relative) = 2.53e-37; apply vs double M z = 2.81e-16; FD(1
+Q1_L62_N559                      met            QCHECK Q1_L62_N559 case=mini ell=3 N=559 L=62.0 bgext=none mutate=None binary128 rscale=0: |M_double - round(M_quad)|max/|M|max = 3.97e-16; structured apply vs dense quad (relative) = 6.03e-37; apply vs double M z = 4.07e-16; FD(1
+Q1_L70_N631                      met            QCHECK Q1_L70_N631 case=mini ell=3 N=631 L=70.0 bgext=none mutate=None binary128 rscale=0: |M_double - round(M_quad)|max/|M|max = 3.76e-16; structured apply vs dense quad (relative) = 4.66e-37; apply vs double M z = 6.85e-16; FD(1
+S2_cs1                           met            planted distance (long double) = 3.433e-20
+S2_cs2                           met            planted distance (long double) = 9.475e-20
+S2_cs3                           met            planted distance (long double) = 5.790e-20
+B0_mut_bgq                       fires          FAIL: B0a
+B0_mut_bgw                       fires          FAIL: B0a
+B0_mut_tailk                     fires          FAIL: B0b
+B0_mut_tailm                     fires          FAIL: B0b
+B0_mut_swap60                    fires          FAIL: B0c
+B0_mut_layerk                    fires          FAIL: B0d
+Q1_mut_qpw_L70_N631              fires          FAIL: matrix mismatch 1.62e-04 > 1e-12
+Q1_mut_qd_L70_N631               fires          FAIL: matrix mismatch 1.70e-04 > 1e-12
+Q1_mut_qhalf_L70_N631            fires          FAIL: matrix mismatch 4.24e-07 > 1e-12
+S2_double                        fires          FAIL: converged=False dist=nan > bar 1e-15
+S2_mut_dres                      fires          FAIL: residual 3.18e-09 > 1e-20
+P0 (60, 541) s_3a                converged      its 6, s = -1.012870e-07+0.133223293897i, offset from #6 5.91e-06 (reading)
+P0 --mutate=qsign                fires          moves the zero by 8.97e-06 (bar 1e-6), converged=True
+P0 --mutate=ell                  fires          moves the zero by 5.47e-03 (bar 1e-6), converged=True
+P1 3a (70, 631)                  met            converged=True, its 6, last step 9.1e-26, offset 9.20e-07, s = -4.604005e-08+0.133218302231i
+P1 3a (80, 721)                  NOT MET        converged=True, its 7, last step 1.4e-23, offset 1.88e-06, s = -1.984354e-06+0.133217364370i
+P1 3a (90, 811)                  NOT MET        converged=False, its 60, last step 5.2e-07, offset 7.63e-05, s = -2.200717e-05+0.133290499034i
+P1 3b (70, 631)                  NOT MET        converged=True, its 6, last step 1.2e-24, offset 1.46e-04, s = -1.774587e-06+0.138292131794i
+P1 3b (80, 721)                  NOT MET        converged=False, its 60, last step 3.9e-05, offset 3.58e-03, s = -9.110128e-05+0.141723680954i
+P1 3b (90, 811)                  NOT MET        converged=False, its 60, last step 1.9e-05, offset 2.79e-04, s = 1.461033e-04+0.138383377902i
+P1 planted gate (all six cells)  NOT MET        1 of 6 cells within 1e-6 and converged
+P1s offsets shrink with L        NOT MET        3a False, 3b False
+P2_R150_3a_L70_N631              converged      its 6, s = -1.435001e-07+0.133217801750i, offset 4.20e-07
+P2_R150_3a_L80_N721              converged      its 8, s = -5.989098e-06+0.133217191768i, offset 5.89e-06
+P2_N_3a_L70_N691                 converged      its 6, s = -1.306269e-07+0.133217867888i, offset 4.85e-07
+P2_N_3a_L80_N661                 converged      its 7, s = -1.864061e-06+0.133217368810i, offset 1.76e-06
+P2_N_3a_L80_N801                 converged      its 8, s = -5.288045e-06+0.133217223304i, offset 5.18e-06
+P2 spread S(70) of 3 s_3a zeros  reading        5.10e-07
+P2 spread S(80) of 4 s_3a zeros  reading        4.13e-06
+P1t 3a L = 70                    met            offset 9.20e-07 against 1.25e-06 (S + off_t = 5.10e-07 + 7.39e-07)
+P1t 3a L = 80                    met            offset 1.88e-06 against 4.22e-06 (S + off_t = 4.13e-06 + 9.23e-08)
+P1t 3a L = 90                    NOT MET        offset 7.63e-05 against 4.14e-06 (S + off_t = 4.13e-06 + 1.15e-08)
+P1t 3b L = 70                    met            offset 1.46e-04 against 4.08e-04 (2 x 1.46e-3 x 0.374^((L-50)/10))
+P1t 3b L = 80                    NOT MET        offset 3.58e-03 against 1.53e-04 (2 x 1.46e-3 x 0.374^((L-50)/10))
+P1t 3b L = 90                    NOT MET        offset 2.79e-04 against 5.71e-05 (2 x 1.46e-3 x 0.374^((L-50)/10))
+P1c_3a_L90_N811                  reading        converged=False, its 60, offset 8.45e-03
+P1c_3b_L80_N721                  reading        converged=True, its 26, offset 3.86e-05
+P1c_3b_L90_N811                  reading        converged=False, its 60, offset 7.35e-04
+D1 raw (70, 631)                 met            converged=False, its 30, last step 2.9e-06, offset 1.04e-06
+D1 eq (70, 631)                  met            converged=False, its 30, last step 1.6e-06, offset 5.60e-07
+M1 control                       NOT MET        mu0 = +0.9953-0.0008i, dist 2.90e-06
+M1 3a L = 70                     NOT MET        mu0 = +0.1992+0.7000i, dist 7.55e-04
+M1 3b L = 70                     NOT MET        mu0 = +0.0262+0.0141i, dist 6.97e-04
+M1 3a L = 80                     NOT MET        mu0 = -0.0119+0.0146i, dist 5.42e-04
+M1 3b L = 80                     NOT MET        mu0 = +0.0125+0.0089i, dist 1.53e-03
+M1 3a L = 90                     NOT MET        mu0 = +0.0042+0.0041i, dist 1.81e-03
+M1 3b L = 90                     NOT MET        mu0 = -0.0059+0.0025i, dist 5.91e-04
+R1_L60_N541                      reading        sigma_min = 3.409e-15, next = 9.679e-05, sigma_1 = 3.961e+01 | |Rs M' z| = 9.530e-01, |u^H Rs M' z| = d sigma_min / ds = 6.620e-12, cos = 6.947e-12
+R1_L70_N631                      reading        sigma_min = 3.726e-15, next = 7.232e-05, sigma_1 = 4.316e+01 | |Rs M' z| = 9.423e-01, |u^H Rs M' z| = d sigma_min / ds = 9.023e-14, cos = 9.576e-14
+R1_L80_N721                      reading        sigma_min = 4.007e-15, next = 5.590e-05, sigma_1 = 4.642e+01 | |Rs M' z| = 9.337e-01, |u^H Rs M' z| = d sigma_min / ds = 7.853e-16, cos = 8.410e-16
+R2_L60_N541                      reading        scan d = +1.0e-03 re: sigma_min = 7.3075e-15, sigma_2 = 9.6569e-05, sigma_1 = 3.961e+01 | scan d = -1.0e-03 re: sigma_min = 6.3432e-15, sigma_2 = 9.6971e-05, sigma_1 = 3.961e+01 | scan d = +1.0e-03 im: sigma_min = 3.8318e-15, sigma_2 = 9.7257e-05, sigma_1 = 3.961e+01 | scan d = -1.0e-03 im: sigma_min = 1.0675e-14, sigma_2 = 9.6309e-05, sigma_1 = 3.961e+01 | scan d = +1.0e-02 re: sigma_min = 4.5853e-13, sigma_2 = 9.3377e-05, sigma_1 = 3.961e+01 | scan d = -1.0e-02 re: sigma_min = 1.3358e-13, sigma_2 = 9.7118e-05, sigma_1 = 3.961e+01 | scan d = +1.0e-02 im: sigma_min = 3.4403e-16, sigma_2 = 1.0130e-04, sigma_1 = 3.961e+01 | scan d = -1.0e-02 im: sigma_min = 2.7412e-12, sigma_2 = 9.1760e-05, sigma_1 = 3.961e+01 | scan d = +1.0e-01 re: sigma_min = 5.4098e-06, sigma_2 = 5.7084e-05, sigma_1 = 3.961e+01 | scan d = -1.0e-01 re: sigma_min = 3.6394e-07, sigma_2 = 1.1557e-05, sigma_1 = 3.961e+01 | scan d = +1.0e-01 im: sigma_min = 2.7465e-16, sigma_2 = 1.2792e-04, sigma_1 = 3.961e+01 | scan d = -1.0e-01 im: sigma_min = 2.9495e-06, sigma_2 = 5.1222e-05, sigma_1 = 3.961e+01
+75 lines, 19 not met / not run
