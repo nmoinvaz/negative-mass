@@ -333,3 +333,9 @@ it converges at none of L = 70, 80, 90 for either mini-star zero, because σ_n/�
 floor (2×10⁻¹⁷ to 3×10⁻¹⁷) over about 10⁻³ in s near the zero; the loss begins between L = 60 and 62. The option leaves the default path
 unchanged (the coordinator's Mac: the α₀ = 1.30 root equal in every digit, `negative-mass-raw/I531-mac-review`). A contour locator or
 extended precision is #532; the ℓ = 3 zeros still rest on #6's solver.
+
+*Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
+code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
+10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
+1.30 values and the gap in every printed digit (`negative-mass-raw/I529-mac-review`). #501's solver on these backgrounds is #533; a
+refresh of the snapshots is #534.
