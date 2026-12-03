@@ -29,11 +29,25 @@ import argparse, json, sys, time
 import numpy as np
 import scipy.linalg as sla
 
-COUNTER_MUTATIONS = ('orient', 'coarse', 'nosign', 'tcoarse', 'tsign')
+COUNTER_MUTATIONS = ('orient', 'coarse', 'nosign', 'eqrot', 'tcoarse', 'tsign')
 
 
-def det_phasor(M):
-    """(unit complex number of det M, log |det M|) from an LU factorization of M (M is overwritten)."""
+def equilibrate(M):
+    """M with positive real row and column scalings (max |entry| = 1): the phase of det M is unchanged"""
+    r = np.abs(M).max(axis=1); r[r == 0] = 1.0
+    M = M / r[:, None]
+    c = np.abs(M).max(axis=0); c[c == 0] = 1.0
+    return M / c[None, :]
+
+
+def det_phasor(M, equil=True, rot=False):
+    """(unit complex number of det M, log |det M| of the equilibrated matrix) from an LU factorization.
+    The LU of the raw M carries pivot-order noise in the phase (up to 2.8 rad at N = 541 on the mini star);
+    equilibration brings it below 3e-3 rad. rot (mutation eqrot) rotates row k by 0.3 k / n rad: a constant phase."""
+    if equil:
+        M = equilibrate(M)
+    if rot:
+        M = M * np.exp(0.3j * np.arange(M.shape[0]) / M.shape[0])[:, None]
     lu, piv = sla.lu_factor(M, overwrite_a=True, check_finite=False)
     d = np.diag(lu)
     nswap = int(np.count_nonzero(piv != np.arange(len(piv))))
@@ -55,24 +69,25 @@ def perm_parity(p):
     return 1 if (len(p) - ncyc) % 2 == 0 else -1
 
 
-def lu_check(P, rows, k, seed=3):
-    """phase of det M(s) at k contour points from LU of a row- and column-permuted M (a different pivot sequence),
-    corrected by the permutation signs, against the phase used in the count; returns max |difference| (rad)"""
+def lu_check(P, rows, k, f_used, seed=3):
+    """at k contour points, the phase used in the count against (i) the phase from the LU of a randomly row- and
+    column-permuted M (a different pivot sequence), corrected by the permutation signs, and (ii) the phase from the LU
+    of the unequilibrated M; returns the max |difference| of each (rad)"""
     rng = np.random.default_rng(seed)
     pick = rng.choice(len(rows), size=min(k, len(rows)), replace=False)
-    worst = 0.0
+    wperm = wraw = 0.0
     for i in pick:
         s = rows[i][1]
         M = P.assemble(s)
         n = M.shape[0]
         p, q = rng.permutation(n), rng.permutation(n)
-        sg = perm_parity(p) * perm_parity(q)
-        ph_ref, _ = det_phasor(P.assemble(s))
+        sg = 1 if P_NOSIGN[0] else perm_parity(p) * perm_parity(q)
+        ph_ref = f_used(s)[0]
         ph_perm, _ = det_phasor(M[p][:, q])
-        if P_NOSIGN[0]:
-            sg = 1
-        worst = max(worst, abs(dphi(ph_ref, sg * ph_perm)))
-    return worst
+        ph_raw, _ = det_phasor(M.copy(), equil=False)
+        wperm = max(wperm, abs(dphi(ph_ref, sg * ph_perm)))
+        wraw = max(wraw, abs(dphi(ph_ref, ph_raw)))
+    return wperm, wraw
 
 
 P_NOSIGN = [False]
@@ -192,9 +207,9 @@ def trace_count(P, box, nodes=12, panel=None, hrel=1e-3, mutate=None):
     return total / (2j * np.pi), nev
 
 
-def make_f(P, verbose=False):
+def make_f(P, rot=False):
     def f(s):
-        return det_phasor(P.assemble(s))
+        return det_phasor(P.assemble(s), rot=rot)
     return f
 
 
@@ -242,7 +257,8 @@ def main():
         if a.expect is not None and nint != a.expect: fail.append(f'expected {a.expect}')
         print(('FAIL: ' + '; '.join(fail)) if fail else 'ok', flush=True)
         sys.exit(1 if fail else 0)
-    C = Contour(make_f(P), box, dmax=a.dmax, n0=a.n0, mutate=a.mutate if a.mutate in COUNTER_MUTATIONS else None)
+    f_used = make_f(P, rot=(a.mutate == 'eqrot'))
+    C = Contour(f_used, box, dmax=a.dmax, n0=a.n0, mutate=a.mutate if a.mutate in COUNTER_MUTATIONS else None)
     w, maxstep, maxguard, rows = C.run()
     nint = int(round(w))
     ok = abs(w - nint) <= 0.05 and (a.mutate == 'coarse' or (maxguard <= 0.1 and maxstep <= a.dmax))
@@ -256,9 +272,11 @@ def main():
     fail = []
     if a.lucheck:
         P_NOSIGN[0] = (a.mutate == 'nosign')
-        wl = lu_check(P, rows, a.lucheck)
-        print(f"LUCHECK {a.tag}: permuted-LU phase differs from the used phase by at most {wl:.2e} rad at {a.lucheck} points")
-        if wl > 3e-2: fail.append(f'lucheck {wl:.2e} > 3e-2')
+        wp, wr = lu_check(P, rows, a.lucheck, f_used)
+        print(f"LUCHECK {a.tag}: at {a.lucheck} points the used phase differs from the permuted-LU phase by at most {wp:.2e} rad "
+              f"and from the unequilibrated-LU phase by at most {wr:.2e} rad")
+        if wp > 3e-2: fail.append(f'lucheck permuted {wp:.2e} > 3e-2')
+        if wr > 3e-2: fail.append(f'lucheck unequilibrated {wr:.2e} > 3e-2')
     if not ok: fail.append('not an integer within 0.05, or a step above dmax, or a guard above 0.1')
     if a.expect is not None and nint != a.expect: fail.append(f'expected {a.expect}')
     print(('FAIL: ' + '; '.join(fail)) if fail else 'ok', flush=True)
