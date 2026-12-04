@@ -5,7 +5,8 @@ search.svg: left, every one of the 264 declared starts of the grid ((L, N) = (50
 (rows 0..102 are #547's, 103..131 this task's); right, the distinct converged zeros, Im s against Re s, a circle where the
 N rule counts it as a zero and a square where it does not.
 cells.svg: per candidate (c03, c04), every cell of steps 2 and 3 in the (Re s, Im s) plane, relative to the candidate's
-(50, 451) cell. A circle is #501's solver (colored by L and tail), a square is #6's ladder. The vertical line is Re s = 0;
+(50, 451) cell. A circle is #501's solver (colored by L and tail), a square is #6's ladder, a diamond is #6's needle polish
+(route B, README) when it converged. The vertical line is Re s = 0;
 the bar under it is 10 S(60), the width #6's and #501's cells must stay clear of for the sign to be resolved. A cell
 outside the axes is not drawn and is counted in the warning line.
 
@@ -112,14 +113,15 @@ def search():
 
 def cells():
     c2 = quiet(rec.stage_c)
-    W, PW, PH, Y0 = 760, 270, 300, 108
+    W, PW, PH, Y0 = 760, 270, 300, 124
     svg = Svg(W)
     caption(svg, 16, 22, "Where every cell of c03 and c04 ends, relative to its (50, 451) cell",
-            "circle: #501's solver; square: #6's ladder (rtol x matching radius). Vertical line: Re s = 0. Bar: 10 S(60)")
+            "circle: #501's solver; square: #6's ladder (rtol x matching radius); diamond: #6's needle polish. Vertical line: Re s = 0. Bar: 10 S(60)")
     kinds = [("L = 40", SERIES[0]), ("L = 50", SERIES[1]), ("L = 60, true1", SERIES[2]), ("L = 60, yukawa", SERIES[3]),
-             ("L = 60, own star", SERIES[4]), ("#6's ladder", SERIES[5])]
+             ("L = 60, own star", SERIES[4]), ("#6's ladder", SERIES[5]), ("#6's needle polish", SERIES[6])]
     legend(svg, W - 16, 64, kinds[:3])
-    legend(svg, W - 16, 82, kinds[3:])
+    legend(svg, W - 16, 82, kinds[3:6])
+    legend(svg, W - 16, 100, kinds[6:])
     off, rows = 0, []
     for pi, cid in enumerate(CANDS):
         o = c2[cid]
@@ -130,6 +132,9 @@ def cells():
         pts = [(s, k) for s, k in pts if s is not None]
         r6 = rec.log6("c", cid)
         pts += [(x[0], 5) for x in (r6["cells"] if r6 else [])]
+        nd = rec.logn(cid)
+        if nd and nd["conv"]:
+            pts.append((nd["s"], 6))
         u = 1e-9
         # axes: Re s from 0 to 1.3 x the largest Re s of a cell within 3 S(60) of the median, in units of 1e-9
         res = sorted(s.real for s, _ in pts)
@@ -153,11 +158,11 @@ def cells():
             if not (lo <= px <= hi and -ylim <= py <= ylim):
                 gone += 1
                 continue
-            marker(svg, "square" if k == 5 else "circle", xa(px), ya(py), kinds[k][1],
+            marker(svg, {5: "square", 6: "diamond"}.get(k, "circle"), xa(px), ya(py), kinds[k][1],
                    f"{kinds[k][0]}: s = {s.real:+.6e} {s.imag:+.10f}i")
         rows.append((cid, o, len(pts), gone))
     warn = [f"{cid}: {g} of {n} cells outside the axes (the L = 40 shift in Im s), not drawn" for cid, o, n, g in rows if g]
-    H = footnote(svg, [f"indep_ell3_548.py via indep_ell3_544.py {COMMIT}", "#6's solver: indep_ell3_548_ref6.py"],
+    H = footnote(svg, [f"indep_ell3_548.py via indep_ell3_544.py {COMMIT}", "#6's solver: indep_ell3_548_ref6.py, indep_ell3_548_needle.py"],
                  host_specs() or "rpi5-ubuntu (Pi 5, 8 GB)", warn, Y0 + PH + 44, repo_url=REPO)
     path = os.path.join(OUT, "indep_ell3_548_cells.svg")
     open(path, "w").write(svg.finish(H))
