@@ -25,6 +25,24 @@ REPO = 'https://github.com/nmoinvaz/negative-mass'
 W_, X0, PW, PH = 800, 96, 600, 230
 
 
+def decade(v):
+    """label only the decades of a log axis (the 2 and 5 gridlines stay, unlabeled), so the labels do not collide"""
+    e = int(np.floor(np.log10(v) + 1e-9))
+    return f'1e{e:+03d}'.replace('+0', '+').replace('-0', '-') if abs(v / 10 ** e - 1) < 1e-6 else ''
+
+
+def machine():
+    m = G.host_specs()
+    if m:
+        return m
+    try:
+        name = open('/proc/device-tree/model').read().strip('\0 \n')
+        mem = int(next(l for l in open('/proc/meminfo') if l.startswith('MemTotal')).split()[1]) // (1024 ** 2)
+        return f'{name}, {os.cpu_count()} cores, {mem} GB, Linux {os.uname().release}'
+    except (OSError, StopIteration):
+        return ''
+
+
 def load_jsonl(f):
     return [json.loads(l) for l in open(f)] if os.path.exists(f) else []
 
@@ -47,7 +65,7 @@ def panel_profile(svg, d, y0):
     top = G.caption(svg, 16, y0, f"c04: |D| of #6's determinant on the four profile stages, rtol 1e-12",
                     f"distance measured from {ref_name}; each stage is 21 points on each of Re s and Im s; lower |D| is nearer a root*")
     xmap, ymap = G.axes(svg, X0, top, PW, PH, (xlo, xhi, 'log'), (ylo, yhi, 'log'), 'distance from ' + ref_name + ' (|s - s_ref|)',
-                        '|D(s)|', xfmt=lambda v: f'{v:.0e}', yfmt=lambda v: f'{v:.0e}')
+                        '|D(s)|', xfmt=decade, yfmt=decade)
     G.better_hint(svg, X0, top, PW, PH, 'right', label='lower |D|*', reverse=True)
     names = {'W': 'W h 4e-8', 'N': 'N h 2e-10', 'F': 'F h 1e-11', 'G': 'G h 1e-12'}
     shapes = ['circle', 'square', 'diamond', 'triangle']
@@ -63,7 +81,7 @@ def panel_profile(svg, d, y0):
         rows.append((st, len(stages[st]), min(b for _, b in stages[st]), float(np.median([b for _, b in stages[st]]))))
     G.legend(svg, X0 + PW, top - 8, [(names[s], G.SERIES[i]) for i, s in enumerate('WNFG') if s in stages])
     if best:
-        G.callout(svg, xmap(max(best[1], floor)), ymap(best[0]), f'min |D| {best[0]:.1e} ({best[2]})', dx=40, dy=-40)
+        G.callout(svg, xmap(max(best[1], floor)), ymap(best[0]), f'min |D| {best[0]:.1e} ({best[2]})', dx=30, dy=-90)
     print(f"c04 profile, distance from {ref_name} = {ref!r}, found {res['found']}, min/S {res['ratio']:.3e} in stage {res['minstage']}")
     print(f"{'stage':>6} {'n':>4} {'min |D|':>12} {'median |D|':>12}")
     for st, n, mn, md in rows:
@@ -121,7 +139,7 @@ def main():
     if any(f['floor'] > N.BAR_D / 3 for _, _, _, f in series):
         warn.append('noise floor above a third of the bar at some rtol')
     h = G.footnote(svg, ['#6 polar_solver.py at l = 3, alpha_0 = 1.30 (main 1a73fcb)', 'scripts indep_ell3_549_*.py on wip/i549-c03'],
-                   G.host_specs(), warn, y, REPO)
+                   machine(), warn, y, REPO)
     with open(a.out, 'w') as f:
         f.write(svg.finish(h))
     print('wrote', a.out)

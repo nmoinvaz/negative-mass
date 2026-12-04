@@ -8,7 +8,7 @@ result; a control (C1, C2, R, N1, mutations) that does not behave is an error of
 --mutate exits   the record reads every mutation job as if it had exited 0 (the mutation did not fire): every mutation-backed check
                  must then report FAIL, and the exit is 1.
 """
-import argparse, json, os, re, sys
+import argparse, json, math, os, re, sys
 
 BAR_D, BAR_STEP, BAR_Z = 1e-8, 1e-10, 1e-8
 C04 = complex(2.424469434673e-09, 5.126371315003e-01)
@@ -65,8 +65,9 @@ def floors(r, key):
     out = grep(r.log(key), r'^NOISE549')
     if not out:
         return None
-    m = re.search(r'rtol (\S+) .*sigma_re (\S+) sigma_im (\S+) floor (\S+) max\|res\| (\S+)', out[0])
-    return dict(rtol=float(m.group(1)), sre=float(m.group(2)), sim=float(m.group(3)), floor=float(m.group(4)), maxres=float(m.group(5)))
+    m = re.search(r'rtol (\S+) .*slope (\S+) sigma_re (\S+) sigma_im (\S+) floor (\S+) max\|res\| (\S+)', out[0])
+    return dict(rtol=float(m.group(1)), slope=complex(m.group(2)), sre=float(m.group(3)), sim=float(m.group(4)), floor=float(m.group(5)),
+                maxres=float(m.group(6)))
 
 
 def vline(r, key):
@@ -95,7 +96,8 @@ def main():
         fl[rt] = f
         verdict = 'not informative' if n1 and 'not informative' in n1[0] else 'PASS' if n1 and n1[0].endswith('PASS') else 'FAIL'
         print(f"DATA N rtol {rt}: sigma_re {f['sre']:.3e} sigma_im {f['sim']:.3e} floor {f['floor']:.3e} = {f['floor'] / BAR_D:.2f} bar, "
-              f"max |res| {f['maxres']:.3e}, resolvable (floor <= bar/3) {f['floor'] <= BAR_D / 3}; N1 {verdict}")
+              f"max |res| {f['maxres']:.3e}, resolvable (floor <= bar/3) {f['floor'] <= BAR_D / 3}; N1 {verdict}; |slope| {abs(f['slope']):.3e}, "
+              f"floor/|slope| {f['floor'] / abs(f['slope']):.2e}")
         if verdict == 'FAIL':
             r.check(f'N1 {rt}', False, 'slope differs from #548 stored evals')
     mut = grep(r.log('m/N1_nolin'), r'^N1 ')
@@ -121,6 +123,17 @@ def main():
     passed = [c for c in ('VA', 'VB', 'VC') if vres.get(c)]
     print(f"ACCEPT V: {'met at ' + passed[0] if passed else 'NOT met at ' + ', '.join(vres) if vres else 'not run'}")
 
+    # #548's rtol 1e-10 misses against the measured floor: 7 of its 8 variant roots are at rtol 1e-10 (v:rtol 1e-12 keeps its own)
+    st = r.js('../../I548-rpi5/needle/out/c03.json')
+    if st is not None and '1e-10' in fl:
+        vs = [v for v in st['rec']['variants'] if v['name'] != 'v:rtol 1e-12']
+        miss = sum(v['absD'] > BAR_D for v in vs)
+        pm = math.erfc(BAR_D / (fl['1e-10']['sim'] * math.sqrt(2)))
+        n = len(vs)
+        pge = sum(math.comb(n, k) * pm ** k * (1 - pm) ** (n - k) for k in range(miss, n + 1))
+        print(f"DATA N consistency: #548 stored: {miss} of {n} rtol-1e-10 variant roots above {BAR_D:g}; floor sigma_im {fl['1e-10']['sim']:.3e} "
+              f"gives P(|D| > bar) = {pm:.3f} each, expected {n * pm:.2f}, P(at least {miss}) = {pge:.2f}")
+
     # P
     p = r.js('c04p/result.json')
     pm = r.js('c04p_ell4/result.json')
@@ -142,7 +155,8 @@ def main():
         r.check('Z mutation', None if em is None else em == 1, f'm/Z_ell exit {em} (want 1)')
     f4 = floors(r, 'p/N4_an')
     if f4:
-        print(f"DATA N4: rtol {f4['rtol']:g} sigma_re {f4['sre']:.3e} sigma_im {f4['sim']:.3e} floor {f4['floor']:.3e} = {f4['floor'] / BAR_D:.2f} bar")
+        print(f"DATA N4: rtol {f4['rtol']:g} sigma_re {f4['sre']:.3e} sigma_im {f4['sim']:.3e} floor {f4['floor']:.3e} = {f4['floor'] / BAR_D:.2f} bar, "
+              f"|slope| {abs(f4['slope']):.3e}, floor/|slope| {f4['floor'] / abs(f4['slope']):.2e}")
     ln = vline(r, 'v/C4V')
     if ln:
         print('DATA ' + ln)
