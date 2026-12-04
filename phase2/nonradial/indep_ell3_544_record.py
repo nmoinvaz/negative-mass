@@ -170,6 +170,11 @@ class Rec:
                                 end = f"{v['s'].real:.9e} {v['s'].imag:+.9e}i" if v.get('s') is not None else 'none'
                                 self.say(f"| {N} | {bg} | {'true1' if tl == 't' else 'yukawa'} | {path} | {z} | {v['conv']} | {v['near']} | {end} |")
 
+        a, b = self.log('c', 'snap_y_L30_N361'), self.log('c', 'snap_t_L30_N361')
+        if a and b and 'up' in a and 'up' in b:
+            self.say(f"tail difference of the L = 30, N = 361, snapshot raw end point of the upper start (yukawa against true1): "
+                     f"{abs(a['up']['s'] - b['up']['s']):.2e}")
+
     def spread(self, ss):
         return max((abs(a - b) for a, b in itertools.combinations(ss, 2)), default=0.0)
 
