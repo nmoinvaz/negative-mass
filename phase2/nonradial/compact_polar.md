@@ -381,6 +381,13 @@ growing ℓ = 3 zero at α₀ = 1.30, found by both solvers. Along c04 #6's |D| 
 by #548's declared rule, which uses the complex spread 7.7×10⁻⁹. The two solvers share the star snapshot and the equations; the
 agreement between variants is a spread, not an enclosure.
 
+*Update from #550 (numerical evidence; `indep_ell3_550.md`):* a third α₀ = 1.30 star, from binary128 collocation at R = 80, lies
+3.5×10⁻⁸ from the snapshot and 2.9×10⁻¹⁰ from #533's own star. On it and the other two backgrounds, c03 has Re s = +3.0539×10⁻⁸ and
+c04 has Re s = +2.4245×10⁻⁹ to +2.4248×10⁻⁹, positive in all 8 values. The spread over backgrounds at a fixed grid is at most
+7.8×10⁻¹⁴. So by #550's declared rule (the same sign on all three backgrounds) c04 is growing too. #548's rule, whose spread is set by
+the shift of Im s, still fails for c04. Not met: one variant (`v:phi_cut`) cycles from one of the two new starting offsets, and the
+registered floor mutation did not fire on the new star. The spreads are over choices, not enclosures.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
