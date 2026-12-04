@@ -30,6 +30,9 @@ say = lambda *a, **k: print(*a, **k, flush=True)
 # exp(-i Im G) = exp(-G) exp(Re G); T(s) is not holomorphic, so exp(Re G) is a real nonholomorphic factor of the cached values.
 S2_BOX = dict(x0=4.0e-5, x1=9.0e-4, y0=0.3205, y1=0.3218)       # second contour: an offset rectangle inside locR holding the same zero
 LOCR_BOXES = ("locR:", "locR:A", "locR:B", "locR:BA", "locR:BB")
+NEW_BOXES = dict(                                                # held-out boxes of addendum 2 (fixed before any count of them)
+    N1=dict(x0=1.0e-6, x1=2.0e-3, y0=0.3235, y1=0.32475),
+    N2=dict(x0=1.0e-6, x1=2.0e-3, y0=0.31725, y1=0.3185))
 A0 = X.A0
 
 
@@ -66,12 +69,39 @@ class Gfac:
     def reG(self, s):
         return float(self.G(s).real)
 
+    def f_int(self, s, R, kp, km):
+        """lam1 + lam2 + kp + km at R: lam are the two decaying eigenvalues (most negative Re(e lam)) of the exterior Jacobian"""
+        P = self.P
+        lam = np.linalg.eigvals(P._Jvac(R + 0j, s)[2:, 2:])
+        return lam[np.argsort((P.e * lam).real)[:2]].sum() + kp + km
+
+    def Itil(self, s, Rs, kp, km, n=48, sign=1.0, comp=False):
+        """(I, max |f R|) of gl_integral for the integrand f_int along the ray from R_c to R_s"""
+        return gl_integral(lambda R: self.f_int(s, R, kp, km), self.P.Rc, Rs, n, sign, comp)
+
+
+COMP_BREAKS = [0.0] + [2.0 ** -k for k in range(8, -1, -1)]   # dyadic panels towards R_c: f R varies on the scale of R_c there
+
+
+def gl_integral(f, Rc, Rs, n=48, sign=1.0, comp=False):
+    """(I, max |f R|): I = -sign int_{Rc}^{Rs} f(R) dR on the straight path, n-point Gauss-Legendre (comp: on each dyadic panel of COMP_BREAKS in u)"""
+    t, w = np.polynomial.legendre.leggauss(n)
+    t, w = 0.5 * (t + 1), 0.5 * w
+    br = COMP_BREAKS if comp else [0.0, 1.0]
+    tot, mx = 0j, 0.0
+    for a, b in zip(br[:-1], br[1:]):
+        Rp = Rc + (a + t * (b - a)) * (Rs - Rc)
+        v = np.array([f(R) for R in Rp])
+        tot += (b - a) * complex(w @ v)
+        mx = max(mx, float(np.max(np.abs(v * Rp))))
+    return -sign * (Rs - Rc) * tot, mx
+
 
 def box_geom(spec):
     """(name, alpha, x0, x1, y0, y1) of a box named S2 | dev | strip:ALPHA | locR:LETTERS"""
-    if spec == "S2":
-        b = S2_BOX
-        return "S2_a" + X.tag(A0), A0, b["x0"], b["x1"], b["y0"], b["y1"]
+    if spec == "S2" or spec in NEW_BOXES:
+        b = S2_BOX if spec == "S2" else NEW_BOXES[spec]
+        return f"{spec}_a" + X.tag(A0), A0, b["x0"], b["x1"], b["y0"], b["y1"]
     name, _, al, x0, x1, y0, y1 = X.box_spec(spec)
     return name, al, x0, x1, y0, y1
 
@@ -91,12 +121,14 @@ def bias_of(q, b, n=24):
 WINW = "timeout 14400 $PY -u $NR/compact_polar_moment539_winding.py"
 
 
-def job_lines():
-    """name|command of every evaluation of the real part: this task's wrapper, its own cache folder per box, #527's cache of the same box as OLD527_CACHE"""
+def job_lines(new=False):
+    """name|command of every evaluation of the real part: this task's wrapper, its own cache folder per box, #527's cache of the same box as OLD527_CACHE.
+    new: only the held-out boxes N1, N2 (own contours, a planted zero at the S2 recipe's position)"""
     out = []
-    for spec in ["dev"] + [f"locR:{L}" for L in ("", "A", "B", "BA", "BB")] + ["S2"] + [f"strip:{al}" for al in X.STRIP_ALPHAS]:
+    specs = list(NEW_BOXES) if new else ["dev"] + [f"locR:{L}" for L in ("", "A", "B", "BA", "BB")] + ["S2"] + [f"strip:{al}" for al in X.STRIP_ALPHAS]
+    for spec in specs:
         name, al, x0, x1, y0, y1 = box_geom(spec)
-        if spec == "S2":
+        if spec == "S2" or spec in NEW_BOXES:
             cmd = (f"{WINW} 2 {x0:.9e} {x1:.9e} {y1:.9f} --y0={y0:.9f} --star=a{X.tag(al)} --plant={x0 + 0.25 * (x1 - x0):.9e},{y1 - 0.25 * (y1 - y0):.9f}")
             old = ""
         else:
@@ -116,7 +148,7 @@ def job_lines():
 
 
 def cmd_jobs(a):
-    for n, c in job_lines():
+    for n, c in job_lines(a.new):
         print(f"{n}|{c}")
     return 0
 
@@ -128,13 +160,16 @@ import pickle
 C_AN = 0.4 + 0.2j                    # analytic exponent of the planted function of R5 / R5b
 BAR_FAC = (0.5, 2.0)
 BAR_R0, BAR_R3A = 1e-9, 1e-8
+BAR_X0B = 1e-9
 Z0_REAL = complex(1.3568958792009093e-4, 0.3210888257195005)
 REAL_MUT = ("rate_off", "g_const", "old_off", "lg_off", "lg_90", "z0_off", "reverse", "stride_off", "corr_off")
+PX_MUT = ("x_off", "x_sign", "x_c80", "quad_coarse")                             # mutations of P-X (with --px; corr_off also applies to X5)
+SIX = ("locR:", "locR:A", "locR:B", "locR:BA", "locR:BB", "S2")   # the boxes of the zero at 1.01265 that X1 reads
 
 
 def mom(z, d, q=None, stride=1, reverse=False):
-    """X.moment of d * exp(q) with q real, computed in log space (exp(q) over- or underflows: Re G is of order 1e3): (winding, moment, max |Im dlog|)"""
-    q = np.zeros(len(z)) if q is None else np.asarray(q, float)
+    """X.moment of d * exp(q), computed in log space (exp(q) over- or underflows: Re G is of order 1e3): (winding, moment, max |Im dlog|)"""
+    q = np.zeros(len(z)) if q is None else np.asarray(q, complex)
     z, d, q = z[::stride], d[::stride], q[::stride]
     if abs(z[-1] - z[0]) > 1e-12:
         z, d, q = np.append(z, z[0]), np.append(d, d[0]), np.append(q, q[0])
@@ -158,7 +193,7 @@ def load_rec(name, x0, x1, y0, y1):
     return z, V[:, 0], V[:, 1], V[:, 2].real
 
 
-def real_box(spec, mut, gf):
+def real_box(spec, mut, gf, px=False, quad="gl"):
     name, al, x0, x1, y0, y1 = box_geom(spec)
     z, D, Rs, lg = load_rec(name, x0, x1, y0, y1)
     z0 = Z0_REAL + (5e-5 if mut == "z0_off" else 0)
@@ -180,7 +215,7 @@ def real_box(spec, mut, gf):
     r["R0"] = float(np.max(np.abs(Rs_g - Rs) / np.abs(Rs)))
     # R3a: the re-evaluation against #527's cache at the common nodes
     r["R3a"], r["R3a_n"], r["R3a_nold"] = None, 0, 0
-    if X.box_spec(spec)[1:2] and spec != "S2":
+    if spec != "S2" and spec not in NEW_BOXES and X.box_spec(spec)[1:2]:       # S2, N1, N2 are this task's own contours: no #527 cache to compare
         cf = X.find_cache(X.box_spec(spec)[1], al, x0, x1, y0, y1)
         if cf:
             old = pickle.load(open(cf, "rb"))
@@ -219,23 +254,61 @@ def real_box(spec, mut, gf):
     _, MN, mxN = mom(z, Dc, -qN, stride, rev)
     r["MN"] = [MN.real, MN.imag]
     r["errN"] = abs(MN - ref)
-    r["wind_N"] = _
+    r["wind_N"] = mxN
     r["barM"] = max(0.1 * r["obs"], 2 * r["floor"])
     r["q_range"] = [float(qN.min() - qN[0]), float(qN.max() - qN[0])]
     r["lg_range"] = [float(lg.min()), float(lg.max())]
     r["reG_range"] = [float(qB.min()), float(qB.max())]
+    if px:
+        # P-X: q_X = Re G - lg + Itil, Itil = -int_{R_c}^{R_s} (lam1 + lam2 + k+ + k-) dR, lam the decaying eigenvalues of the exterior Jacobian
+        sg = -1.0 if mut == "x_sign" else 1.0
+        I48, I32, mxf = np.empty(len(z), complex), np.empty(len(z), complex), 0.0
+        n1, n2 = (48, 32) if quad == "gl" else (16, 12)
+        if mut == "quad_coarse":
+            n1, n2 = 4, 3
+        r["quad"], r["quad_n"] = quad, [n1, n2]
+        for i, s_ in enumerate(z):
+            I48[i], m1 = g.Itil(s_, Rs[i], kp[i], km[i], n1, sg, quad == "comp")
+            I32[i], _ = g.Itil(s_, Rs[i], kp[i], km[i], n2, sg, quad == "comp")
+            mxf = max(mxf, m1)
+        r["X0b"] = float(np.max(np.abs(I48 - I32) / np.maximum(np.abs(I48), 1e-300)))
+        r["itil_max_fR"] = mxf
+        r["itil_re_range"] = [float(I48.real.min()), float(I48.real.max())]
+        r["itil_im_range"] = [float(I48.imag.min()), float(I48.imag.max())]
+        if mut == "x_off":
+            I48 = 0 * I48
+        if mut == "x_c80":
+            I48 = 0.8 * I48
+        qX = qN + I48
+        DX = delta_nodes(z, qX)
+        r["dX"] = [DX.real, DX.imag]
+        r["ratioX"] = abs(DX) / abs(obs) if abs(obs) > 0 else float("inf")
+        r["angleX"] = float(np.degrees(np.angle(DX / obs))) if abs(obs) > 0 and abs(DX) > 0 else None
+        _, MX, _ = mom(z, Dc, -qX, stride, rev)
+        r["MX"] = [MX.real, MX.imag]
+        r["errX"] = abs(MX - ref)
+        _, MpX, _ = mom(z, fa(z), qX, stride, rev)
+        _, McX, _ = mom(z, fa(z), qX - sgn * qX, stride, rev)
+        r["X5_plain"], r["X5_corr"] = abs(MpX - (ref + DX)), abs(McX - ref)
+        dTil = delta_nodes(z, I48)
+        r["dItil"] = [dTil.real, dTil.imag]
+        cf = (obs - DN) / delta_nodes(z, np.log(Rs))                # descriptive: the c that P-N's remainder would need (unused by any check)
+        r["c_fit"] = [cf.real, cf.imag]
     return r
 
 
 def cmd_real(a):
-    dev = a.dev
-    specs = a.box or (["dev"] if dev else [f"locR:{L}" for L in ("", "A", "B", "BA", "BB")] + ["S2"] + [f"strip:{al}" for al in X.STRIP_ALPHAS])
+    dev, px = a.dev, a.px
+    if a.mutate in PX_MUT and not px:
+        sys.exit(f"--mutate={a.mutate} needs --px")
+    allb = [f"locR:{L}" for L in ("", "A", "B", "BA", "BB")] + ["S2"] + (list(NEW_BOXES) if px else []) + [f"strip:{al}" for al in X.STRIP_ALPHAS]
+    specs = a.box or (["dev"] if dev else allb)
     gf = {}
     for sp_ in specs:
         al = box_geom(sp_)[1]
         if al not in gf:
             gf[al] = Gfac(al, a.mutate if a.mutate in ("rate_off", "g_const") else None)
-    res = [real_box(sp_, a.mutate, gf) for sp_ in specs]
+    res = [real_box(sp_, a.mutate, gf, px, a.quad) for sp_ in specs]
     say(f"{'dev' if dev else 'real'} boxes, mutation {a.mutate}")
     for r in res:
         say(f"{r['name']:22s} n {r['n']:4d} count {r['wind']:+.4f} inside {int(r['inside'])} maxstep {r['maxstep']:.2f}  floor {r['floor']:.2e}  R0 {r['R0']:.1e}  "
@@ -243,6 +316,11 @@ def cmd_real(a):
         say(f"{'':22s} obs {r['obs']:.4e} ({r['obs_c'][0]:+.3e}{r['obs_c'][1]:+.3e}i)  P-B: |dB_G| {abs(complex(*r['dB_G'])):.3e} ratio {r['ratioB']:.1f}, correction error {r['errB']:.3e}")
         say(f"{'':22s} P-N: dN ({r['dN'][0]:+.3e}{r['dN'][1]:+.3e}i) ratio {r['ratioN']:.3f} angle {r['angleN'] if r['angleN'] is None else round(r['angleN'], 1)} deg, "
             f"correction error {r['errN']:.3e} (bar {r['barM']:.3e}); q_N range {r['q_range'][0]:+.2e}..{r['q_range'][1]:+.2e} (Re G {r['reG_range'][0]:.0f}..{r['reG_range'][1]:.0f}, lg {r['lg_range'][0]:.0f}..{r['lg_range'][1]:.0f})")
+    if px:
+        for r in res:
+            say(f"{r['name']:22s} P-X: dX ({r['dX'][0]:+.3e}{r['dX'][1]:+.3e}i) ratio {r['ratioX']:.3f} angle {r['angleX'] if r['angleX'] is None else round(r['angleX'], 1)} deg, "
+                f"correction error {r['errX']:.3e} (bar {r['barM']:.3e}); Itil Re {r['itil_re_range'][0]:.4f}..{r['itil_re_range'][1]:.4f} Im {r['itil_im_range'][0]:.4f}..{r['itil_im_range'][1]:.4f}, "
+                f"max |f R| {r['itil_max_fR']:.3f}, {r['quad_n'][1]} vs {r['quad_n'][0]} points ({r['quad']}) {r['X0b']:.1e}; c_fit {r['c_fit'][0]:+.3f}{r['c_fit'][1]:+.3f}i")
     checks = []
     checks.append(("R0 G from the star equals the recorded start points", all(r["R0"] <= BAR_R0 for r in res), f"max {max(r['R0'] for r in res):.2e} (bar {BAR_R0:g})"))
     r3a = [r for r in res if r["R3a"] is not None]
@@ -250,7 +328,24 @@ def cmd_real(a):
         checks.append(("R3a the re-evaluation reproduces #527's cached values", all(r["R3a"] <= BAR_R3A for r in r3a), f"max {max(r['R3a'] for r in r3a):.2e} (bar {BAR_R3A:g}), common nodes " + ", ".join(f"{r['R3a_n']}/{r['R3a_nold']}" for r in r3a)))
     checks.append(("R5b planted with the real residual: M = z0 + Delta_N, corrected M = z0", all(r["R5b_plain"] <= r["floor"] * (1 + 1e-6) + 1e-12 and r["R5b_corr"] <= r["floor"] * (1 + 1e-6) + 1e-12 for r in res),
                    "max |M - (ref + dN)| " + f"{max(r['R5b_plain'] for r in res):.2e}, max |corrected - ref| {max(r['R5b_corr'] for r in res):.2e}, vs floor " + ", ".join(f"{r['floor']:.1e}" for r in res)))
-    if not dev:
+    if px:
+        checks.append((f"X0b Itil: {res[0]['quad_n'][1]} against {res[0]['quad_n'][0]} Gauss-Legendre points ({a.quad}) on every node", max(r["X0b"] for r in res) <= BAR_X0B, f"max {max(r['X0b'] for r in res):.2e} (bar {BAR_X0B:g})"))
+        checks.append(("X5 planted on the real nodes: M = z0 + Delta_X, corrected M = z0", all(r["X5_plain"] <= r["floor"] * (1 + 1e-6) + 1e-12 and r["X5_corr"] <= r["floor"] * (1 + 1e-6) + 1e-12 for r in res),
+                       f"max |M - (ref + dX)| {max(r['X5_plain'] for r in res):.2e}, max |corrected - ref| {max(r['X5_corr'] for r in res):.2e}"))
+        six = [r for r in res if r["spec"] in SIX]
+        if six:
+            ok = [r for r in six if r["errX"] <= r["barM"]]
+            checks.append(("X1 P-X correction within bar_M on every box of the zero at 1.01265", len(ok) == len(six), f"{len(ok)} of {len(six)}: " + ", ".join(f"{r['name']} {r['errX']:.1e}/{r['barM']:.1e}" for r in six)))
+        ho = [r for r in res if r["spec"] in NEW_BOXES]
+        if ho:
+            hz = [r for r in ho if abs(r["wind"]) < 0.5]
+            ok = [r for r in hz if r["errX"] <= r["barM"]]
+            checks.append(("X2 P-X correction within bar_M on every held-out box with count 0 (at least one)", bool(hz) and len(ok) == len(hz),
+                           f"{len(ok)} of {len(hz)} count-0 boxes: " + ", ".join(f"{r['name']} {r['errX']:.1e}/{r['barM']:.1e} (count {r['wind']:+.3f}, obs {r['obs']:.2e})" for r in ho)))
+        st = [r for r in res if r["spec"].startswith("strip:")]
+        for r in st:
+            say(f"X4 (reported, not acceptance) {r['name']}: errX {r['errX']:.2e} vs bar {r['barM']:.2e}, floor {r['floor']:.2e}, obs {r['obs']:.2e}")
+    if not dev and not px:
         okB = [r["name"] for r in res if BAR_FAC[0] <= r["ratioB"] <= BAR_FAC[1]]
         okN = [r["name"] for r in res if BAR_FAC[0] <= r["ratioN"] <= BAR_FAC[1]]
         c3 = [r["name"] for r in res if r["errN"] <= r["barM"]]
@@ -260,7 +355,10 @@ def cmd_real(a):
         checks.append(("R3 P-N: |Delta_N| / obs in [0.5, 2] on 2 or more boxes", len(okN) >= 2, f"{len(okN)} of {len(res)}: ratios " + ", ".join(f"{r['ratioN']:.3g}" for r in res)))
         checks.append(("R3c P-N correction within bar_M", len(c3) == len(res), f"{len(c3)} of {len(res)}: " + ", ".join(f"{r['errN']:.1e}/{r['barM']:.1e}" for r in res)))
         both = [r["name"] for r in res if r["inside"] and BAR_FAC[0] <= r["ratioN"] <= BAR_FAC[1] and r["errN"] <= r["barM"]]
-        checks.append(("R4 cause named: R3 and R3c on 2 or more boxes holding the zero", len(both) >= 2, ", ".join(both) or "none"))
+        sec = [r for r in res if r["spec"] == "S2" or r["spec"].startswith("strip:")]
+        checks.append(("R4 second contour: R3c on S2 and on the strips", bool(sec) and all(r["errN"] <= r["barM"] for r in sec),
+                       f"{sum(r['errN'] <= r['barM'] for r in sec)} of {len(sec)}: " + ", ".join(f"{r['name']} {r['errN']:.1e}/{r['barM']:.1e}" for r in sec)))
+        checks.append(("ACC cause named: R3 and R3c on 2 or more boxes holding the zero", len(both) >= 2, ", ".join(both) or "none"))
     for n, ok, m in checks:
         say(f"{'PASS' if ok else 'FAIL'}  {n}: {m}")
     bad = sum(not ok for _, ok, _ in checks)
@@ -268,6 +366,52 @@ def cmd_real(a):
     if a.json:
         json.dump(dict(mutate=a.mutate, boxes=res, checks=[dict(name=n, ok=bool(o), msg=m) for n, o, m in checks]), open(a.json, "w"), indent=1)
     return 1 if bad else 0
+
+
+A_SYN = (-0.98 + 0j, -1.0 + 0.2j)     # synthetic a_j of X0: lam_j = -k_j + a_j / R
+
+
+def cmd_planted_x(a):
+    """X0: the Itil routine (gl_integral, the one the real boxes use) on synthetic lam_j = -k_j + a_j / R against (1.98 - 0.2i) ln(R_s / R_c)"""
+    Rc, sg = 60.0, (-1.0 if a.mutate == "x_sign" else 1.0)
+    asum = A_SYN[0] + A_SYN[1]
+    rows, worst = [], 0.0
+    for Rs in (Rc + 580.0 * np.exp(-0.6j), Rc + 400.0 * np.exp(-0.6j), Rc + 760.0 * np.exp(-0.6j), Rc + 300.0 * np.exp(-0.9j), Rc + 50.0 * np.exp(0.3j)):
+        I, _ = gl_integral(lambda R: asum / R, Rc, Rs, 16 if a.quad == "comp" else 48, sg, a.quad == "comp")
+        ex = -asum * np.log(Rs / Rc)
+        rows.append((Rs, I, ex, abs(I - ex) / abs(ex)))
+        worst = max(worst, rows[-1][3])
+        say(f"R_s {Rs.real:9.3f}{Rs.imag:+9.3f}i  Itil {I.real:+.12f}{I.imag:+.12f}i  exact {ex.real:+.12f}{ex.imag:+.12f}i  relative difference {rows[-1][3]:.2e}")
+    ok = worst <= 1e-10
+    say(f"{'PASS' if ok else 'FAIL'}  X0 Itil routine on synthetic lam_j = -k_j + a_j/R equals (1.98 - 0.2i) ln(R_s/R_c): worst relative difference {worst:.2e} (bar 1e-10)")
+    if a.json:
+        json.dump(dict(mutate=a.mutate, worst=worst, ok=bool(ok), rows=[dict(Rs=[x[0].real, x[0].imag], I=[x[1].real, x[1].imag], exact=[x[2].real, x[2].imag], rel=x[3]) for x in rows]), open(a.json, "w"), indent=1)
+    return 0 if ok else 1
+
+
+def cmd_asym(a):
+    """descriptive, not a check: the decaying eigenvalues of the exterior Jacobian at s = the polished root, lam_j = -k_j + a_j / r + ...; a_j = r (lam_j + k_j) and c = -(a_1 + a_2)"""
+    g = Gfac(A0)
+    P, w, s = g.P, g.w, Z0_REAL
+    kp, km = np.sqrt(1 + (s - 1j * w) ** 2), np.sqrt(1 + (s + 1j * w) ** 2)
+    say(f"alpha_0 {A0}, s = {s.real:.6e}{s.imag:+.6f}i, k+ = {kp.real:.6f}{kp.imag:+.3e}i, k- = {km.real:.6f}{km.imag:+.6f}i")
+    out = []
+    for r in (60.0, 240.0, 960.0, 3840.0, 15360.0, 61440.0):
+        lam = np.linalg.eigvals(P._Jvac(r + 0j, s)[2:, 2:])
+        l1 = lam[np.argmin(abs(lam + kp))]
+        l2 = lam[np.argmin(abs(lam + km))]
+        a1, a2 = r * (l1 + kp), r * (l2 + km)
+        out.append((r, a1, a2))
+        say(f"r {r:9.0f}  a1 = r (lam1 + k+) = {a1.real:+.5f}{a1.imag:+.5f}i   a2 = r (lam2 + k-) = {a2.real:+.5f}{a2.imag:+.5f}i   c = -(a1 + a2) = {-(a1 + a2).real:+.5f}{-(a1 + a2).imag:+.5f}i")
+    r, a1, a2 = out[-1]
+    say(f"at the largest r: a1 {a1.real:+.5f}{a1.imag:+.5f}i, a2 {a2.real:+.5f}{a2.imag:+.5f}i, c_asym = {-(a1 + a2).real:+.5f}{-(a1 + a2).imag:+.5f}i")
+    T = g.T(s)
+    Rs = P.Rc + T * P.e
+    I, mx = g.Itil(s, Rs, kp, km, 48)
+    say(f"exact Itil at s = z0: R_s = {Rs.real:.3f}{Rs.imag:+.3f}i, Itil = {I.real:+.6f}{I.imag:+.6f}i, Itil / ln(R_s/R_c) = {(I / np.log(Rs / P.Rc)).real:+.5f}{(I / np.log(Rs / P.Rc)).imag:+.5f}i, max |f R| {mx:.4f}")
+    if a.json:
+        json.dump(dict(rows=[dict(r=r_, a1=[x.real, x.imag], a2=[y.real, y.imag]) for r_, x, y in out], c_asym=[-(a1 + a2).real, -(a1 + a2).imag]), open(a.json, "w"), indent=1)
+    return 0
 
 
 def cmd_predict(a):
@@ -488,13 +632,24 @@ def main():
     p.add_argument("--json")
     p.set_defaults(fn=cmd_planted)
     p = sp.add_parser("jobs")
+    p.add_argument("--new", action="store_true", help="only the held-out boxes N1, N2")
     p.set_defaults(fn=cmd_jobs)
     p = sp.add_parser("real")
     p.add_argument("--box", nargs="*")
     p.add_argument("--dev", action="store_true")
-    p.add_argument("--mutate", choices=REAL_MUT)
+    p.add_argument("--quad", choices=("gl", "comp"), default="gl", help="Itil integrator: gl = 48/32-point Gauss-Legendre on the straight path (run 1), comp = dyadic panels, 16/12 points each (run 2)")
+    p.add_argument("--px", action="store_true", help="add P-X (checks X0b, X5, X1, X2, X4); the default box list then includes N1, N2")
+    p.add_argument("--mutate", choices=REAL_MUT + PX_MUT)
     p.add_argument("--json")
     p.set_defaults(fn=cmd_real)
+    p = sp.add_parser("planted_x")
+    p.add_argument("--quad", choices=("gl", "comp"), default="gl")
+    p.add_argument("--mutate", choices=("x_sign",))
+    p.add_argument("--json")
+    p.set_defaults(fn=cmd_planted_x)
+    p = sp.add_parser("asym")
+    p.add_argument("--json")
+    p.set_defaults(fn=cmd_asym)
     p = sp.add_parser("predict")
     p.add_argument("--box", nargs="*")
     p.add_argument("--mutate", choices=("g_const", "rate_off"))
