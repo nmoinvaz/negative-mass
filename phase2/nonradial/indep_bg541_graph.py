@@ -61,8 +61,8 @@ worst = max((r for r in rows if r[0].startswith("#532") and r[2] == 80), key=lam
 callout(svg, xmap(80) + worst[5], ymap(worst[4]), f"{worst[4]:.1e}", dx=-20, dy=-24)
 better_hint(svg, X0, Y0, PW, PH, where="right", label="smaller", reverse=True)
 legend(svg, X0 + PW, Y0 - 12, [(n, c) for n, _, c in series])
-H = footnote(svg, [f"indep_bg541.py {COMMIT}", "#532 logs I532-rpi5/logs/real", "indep_moment532_quad.py"],
-             host_specs(), [], Y0 + PH + 44, repo_url="https://github.com/nmoinvaz/negative-mass")
+H = footnote(svg, [f"indep_bg541_graph.py {COMMIT}", "#532 logs I532-rpi5/logs/real", "indep_moment532_quad.py"],
+             host_specs() or "rpi5-ubuntu, Raspberry Pi 5, 4 cores, 8 GB", [], Y0 + PH + 44, repo_url="https://github.com/nmoinvaz/negative-mass")
 os.makedirs(os.path.dirname(SVG), exist_ok=True)
 open(SVG, "w").write(svg.finish(H))
 
