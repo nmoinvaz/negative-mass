@@ -286,9 +286,14 @@ def compute(rec):
         rec.say(f'{sub}: {len(ts)} starts, {sum(ts)} s ({sum(ts) / 3600:.2f} h), longest {max(ts, default=0)} s')
     ex = os.path.join(rec.raw, 'logs', 'exits.txt')
     if os.path.exists(ex):
-        rows = [l.split() for l in open(ex) if l.strip()]
+        lines = [l.strip() for l in open(ex) if l.strip()]
+        rows = [l.split() for l in lines if re.fullmatch(r'\S+ exit \d+', l)]
         bad = [r[0] for r in rows if r[-1] != '0']
-        rec.say(f"jobs {len(rows)}, exit 0: {len(rows) - len(bad)}, nonzero: {', '.join(bad) or 'none'}")
+        ran = {r[0] for r in rows}
+        skipped = sorted({l.split()[0] for l in lines if 'not started' in l} - ran)
+        rec.say(f"jobs {len(rows)}, exit 0: {len(rows) - len(bad)}, nonzero: {', '.join(bad) or 'none'}; "
+                f"not started because of the compute cap: {len(skipped)}"
+                + (f" ({skipped[0]} to {skipped[-1]})" if skipped else ''))
 
 
 def main():
