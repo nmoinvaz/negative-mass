@@ -43,12 +43,13 @@ def main():
     ap.add_argument('--tol', type=float, default=1e-14)
     ap.add_argument('--nmax', type=int, default=20)
     ap.add_argument('--start', default=None, help='complex, default c03 (lib.C03)')
+    ap.add_argument('--start-json', default=None, help="a profile result.json: start at its zG (zfit of stage G)")
     ap.add_argument('--step0', type=float, default=0.0)
     ap.add_argument('--only', default=None)
     ap.add_argument('--mutate', choices=('ell',), default=None)
     a = ap.parse_args()
     CP, T, Z = L.setup()
-    s0 = complex(a.start) if a.start else L.C03
+    s0 = complex(*json.load(open(a.start_json))['zG']) if a.start_json else complex(a.start) if a.start else L.C03
     ell = 4 if a.mutate == 'ell' else 3
     res = json.load(open(a.out)) if os.path.exists(a.out) else dict(cell=a.cell, rtol=a.rtol, tol=a.tol, nmax=a.nmax, step0=a.step0, start=[s0.real, s0.imag], ell=ell, variants=[])
     have = {v['name'] for v in res['variants']}

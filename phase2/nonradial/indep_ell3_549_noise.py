@@ -98,6 +98,7 @@ def main():
     ap.add_argument('--planted', action='store_true')
     ap.add_argument('--pts')
     ap.add_argument('--centre')
+    ap.add_argument('--centre-vcell', help='a vcell.py JSON: centre at the v:base root')
     ap.add_argument('--n1', action='store_true')
     ap.add_argument('--mutate', choices=('nolin', 'double'))
     a = ap.parse_args()
@@ -105,7 +106,7 @@ def main():
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import indep_ell3_549_lib as L
         with open(a.pts, 'w') as f:
-            c = complex(*map(float, a.centre.split(','))) if a.centre else L.C03
+            c = complex(*json.load(open(a.centre_vcell))['variants'][0]['s']) if a.centre_vcell else complex(*map(float, a.centre.split(','))) if a.centre else L.C03
             f.write(f'# segment of record: {c!r} + 1j {H:g} (k + 0.5), k = -10..10\n')
             for k in range(-10, 11):
                 s = c + 1j * H * (k + 0.5)

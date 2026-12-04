@@ -167,6 +167,8 @@ def main():
     r = analyze(data, c)
     print(f"PROFILE549 S (median |D| of stage W, centre excluded) {r['S']:.3e}; smallest |D| over N, F, G {r['ratio'] * r['S']:.3e} in stage {r['minstage']} "
           f"= {r['ratio']:.2e} S (bar {RATIO:g}); zfit(G) = {r['zG']!r}" if r['ratio'] is not None else 'PROFILE549 no stage beyond W')
+    json.dump(dict(found=r['found'], ratio=r['ratio'], S=r['S'], minstage=r['minstage'], zG=[r['zG'].real, r['zG'].imag] if r['zG'] is not None else None),
+              open(os.path.join(a.dir, 'result.json'), 'w'))
     print(f"RESULT profile c04: {'minimum found' if r['found'] else 'none'}")
 
 
