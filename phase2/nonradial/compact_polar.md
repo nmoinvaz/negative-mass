@@ -373,6 +373,14 @@ stable from L = 50 to 60 to 2×10⁻¹³, with Re s = 3.05×10⁻⁸ above ten t
 move by 2.4×10⁻⁷ and 4.9×10⁻⁸ there too), and 4 of its 8 variant roots miss #512's |D| bar. So c03 is a third growing ℓ = 3 candidate
 at α₀ = 1.30, not yet a zero (#549). For c04, #6's solver finds no root on either route, and its sign is not resolved.
 
+*Update from #549 (numerical evidence; `indep_ell3_549.md`):* #6's determinant scatters by 1.1×10⁻⁸ near c03 at integrator
+tolerance 10⁻¹⁰, which is #512's |D| bar and accounts for the four variant roots that missed it. At tolerance 10⁻¹² it scatters by
+1.9×10⁻⁹, and all eight variant roots meet the bar, agreeing to 1.9×10⁻¹³ with Re s > 0. So c03 = 3.0539×10⁻⁸ + 0.387770 i is a third
+growing ℓ = 3 zero at α₀ = 1.30, found by both solvers. Along c04 #6's |D| has a minimum 3×10⁻⁵ times its surroundings. A root lies
+6×10⁻¹⁰ above c04 in Im s, with Re s = +2.42×10⁻⁹ in all eight variants, equal to #501's to 1.6×10⁻¹⁴. Its sign is still not resolved
+by #548's declared rule, which uses the complex spread 7.7×10⁻⁹. The two solvers share the star snapshot and the equations; the
+agreement between variants is a spread, not an enclosure.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
