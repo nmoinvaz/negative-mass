@@ -1,3 +1,5 @@
+# indep_ell3_550_record.sh 2b9f43c raw 3e2f7ff4
+## record, real logs
 #550 record, raw folder /home/nathan/Source/negative-mass-raw/I550-rpi5, evaluator mutation None
 
 == build of the new star, W (wrapper)
@@ -126,13 +128,18 @@ PASS FL: 15 of 15 floors read, all <= 3.33e-09: True
   compute summed from the logs ([Ns], dev/ included, 7200 s of it the bounded unlogged estimate): 13104 s of 21600 s
 
 SUMMARY 21 of 23 checks PASS, 30 of 31 mutation rows fire; FAIL: ['VR B snap', 'VR B new']; MISSED: ['FL']
+record exit 1 (VR B and the FL mutation row are reported failures)
 
-== evaluator mutations (python indep_ell3_550_record.py --mutate NAME; each run is one full record on the mutated values)
+## evaluator mutations (each run is one full record on the mutated values; exit 1 = fires)
 MUTATION sign3: FIRES (failed checks ['S3', 'VR B snap', 'VR B new'], expected one of ('S3',))
+  --mutate sign3 exit 1 (want 1)
 MUTATION spread3: FIRES (failed checks ['S3', 'VR B snap', 'VR B new'], expected one of ('S3',))
+  --mutate spread3 exit 1 (want 1)
 MUTATION sign4: FIRES (failed checks ['S4', 'VR B snap', 'VR B new'], expected one of ('S4',))
+  --mutate sign4 exit 1 (want 1)
 MUTATION r1shift: FIRES (failed checks ['R1', "R1'", 'VR B snap', 'VR B new'], expected one of ('R1', "R1'"))
+  --mutate r1shift exit 1 (want 1)
 MUTATION a4id: FIRES (failed checks ['A4', 'VR B snap', 'VR B new'], expected one of ('A4',))
+  --mutate a4id exit 1 (want 1)
 MUTATION vrshift: FIRES (failed checks ['VR A snap', 'VR A new', 'VR B snap', 'VR B new'], expected one of ('VR',))
-
-Command of record: cd phase2/nonradial && python indep_ell3_550_record.py > indep_ell3_550_output.txt  (exit 1 here: VR B fails and the registered FL mutation row is MISSED; both are reported)
+  --mutate vrshift exit 1 (want 1)
