@@ -1,0 +1,58 @@
+# indep_ell3_549_record.sh 6aa476f raw e2e40410
+## record, real logs
+# indep_ell3_549_record.py raw /home/nathan/Source/negative-mass-raw/I549-rpi5 mutate None
+CHECK C1 PASS noise estimator on planted data: c/C1_planted exit 0, c/C1_nolin exit 1, c/C1_double exit 1 (want 0, then 1 each)
+CHECK C2 PASS profile finder on planted data: c/C2_planted exit 0, c/C2_shift exit 1, c/C2_inject exit 1 (want 0, then 1 each)
+CHECK R PASS #6's |D| at #548's 8 stored c03 variant roots: d/R exit 0, m/R_ell exit 1, m/R_shift exit 1 (want 0, then 1 each)
+DATA N rtol 1e-10: sigma_re 1.151e-10 sigma_im 1.073e-08 floor 1.073e-08 = 1.07 bar, max |res| 2.105e-08, resolvable (floor <= bar/3) False; N1 not informative; |slope| 1.343e+05, floor/|slope| 7.99e-14; sigma_re/sigma_im 0.0107 vs |Im b|/|Re b| 0.00966 (a position error along Im s)
+DATA N rtol 1e-12: sigma_re 2.079e-11 sigma_im 1.923e-09 floor 1.923e-09 = 0.19 bar, max |res| 3.964e-09, resolvable (floor <= bar/3) True; N1 PASS; |slope| 1.475e+05, floor/|slope| 1.30e-14; sigma_re/sigma_im 0.0108 vs |Im b|/|Re b| 0.00974 (a position error along Im s)
+DATA N rtol 1e-13: sigma_re 1.794e-11 sigma_im 1.671e-09 floor 1.671e-09 = 0.17 bar, max |res| 4.013e-09, resolvable (floor <= bar/3) True; N1 PASS; |slope| 1.421e+05, floor/|slope| 1.18e-14; sigma_re/sigma_im 0.0107 vs |Im b|/|Re b| 0.00969 (a position error along Im s)
+CHECK N1 PASS slope check passes at rtol ['1e-12', '1e-13'] (informative segments), and the nolin mutation fires
+CHECK N PASS 1e-10: floor 1.07e-08, 1e-12: floor 1.92e-09, 1e-13: floor 1.67e-09 (a measurement; the estimator is covered by C1)
+DATA V549 VA: 8 variant roots, |D| <= 1e-08: 6/8 (max 1.60e-08), steps <= 1e-10: 8/8, spread 2.04e-13 (bar Re s/10 = 3.05e-09), min Re s +3.0539e-08: FAIL
+DATA V549 VB: 8 variant roots, |D| <= 1e-08: 8/8 (max 7.44e-09), steps <= 1e-10: 8/8, spread 1.89e-13 (bar Re s/10 = 3.05e-09), min Re s +3.0539e-08: PASS
+CHECK V mutation PASS m/V_ell exit 1 (want 1)
+CHECK V VA FAIL a variant misses the bar or the spread (a result)
+CHECK V VB PASS all 8 variant roots meet #512 |D| bar with spread < Re s/10
+ACCEPT V: met at VB
+DATA N consistency: #548 stored: 4 of 7 rtol-1e-10 variant roots above 1e-08; floor sigma_im 1.073e-08 gives P(|D| > bar) = 0.351 each, expected 2.46, P(at least 4) = 0.20
+DATA P: found True, min/S 2.850e-05 in stage G, S 3.181e-03, zG [2.424486564629754e-09, 0.5126371321042343], zG - C04 = +1.71e-14 +6.04e-10i
+CHECK P mutation PASS l = 4 chain found False (want False)
+CHECK P PASS c04 profile: minimum found (a result)
+DATA Z: s = (2.4244850154455852e-09+0.5126371321042369j), |D| 1.962e-09, last step 2.22e-16, conv True, |s - C04| 6.039e-10, s - C04 = +1.56e-14 +6.04e-10i
+CHECK Z PASS secant polish from zfit(G) meets |D|, step and distance bars (a result)
+CHECK Z mutation PASS m/Z_ell exit 1 (want 1)
+DATA N4: rtol 1e-12 sigma_re 5.714e-09 sigma_im 2.749e-10 floor 5.721e-09 = 0.57 bar, |slope| 6.369e+05, floor/|slope| 8.98e-15; sigma_re/sigma_im 20.8 vs |Im b|/|Re b| 20.6 (a position error along Im s)
+DATA N4 consistency: noise alone gives P(|D| > bar) about 0.080 per root (Re D only), 0.64 expected of 8, P(none) = 0.51
+DATA V549 C4V: 8 variant roots, |D| <= 1e-08: 8/8 (max 8.56e-09), steps <= 1e-10: 8/8, spread 1.05e-13 (bar Re s/10 = 2.42e-10), min Re s +2.4245e-09: PASS
+CHECK C4V PASS 8 variant roots of c04 (a result)
+COMPUTE logged [Ns] sum 4818 s of the 14400 s cap
+SUMMARY 13 checks: 12 PASS, 1 FAIL, 0 NOT RUN; controls misbehaving: False
+record exit 0 (want 0)
+## record --mutate exits (every mutation read as not fired: its checks must FAIL)
+CHECK C1 FAIL noise estimator on planted data: c/C1_planted exit 0, c/C1_nolin exit 0, c/C1_double exit 0 (want 0, then 1 each)
+CHECK C2 FAIL profile finder on planted data: c/C2_planted exit 0, c/C2_shift exit 0, c/C2_inject exit 0 (want 0, then 1 each)
+CHECK R FAIL #6's |D| at #548's 8 stored c03 variant roots: d/R exit 0, m/R_ell exit 0, m/R_shift exit 0 (want 0, then 1 each)
+CHECK N1 FAIL slope check passes at rtol ['1e-12', '1e-13'] (informative segments), and the nolin mutation does not fire
+CHECK V mutation FAIL m/V_ell exit 0 (want 1)
+CHECK V VA FAIL a variant misses the bar or the spread (a result)
+CHECK P mutation FAIL l = 4 chain found False (want False)
+CHECK Z mutation FAIL m/Z_ell exit 0 (want 1)
+SUMMARY 13 checks: 5 PASS, 8 FAIL, 0 NOT RUN; controls misbehaving: True
+record --mutate exits exit 1 (want 1)
+## scripts of other tasks unchanged
+changed files outside indep_ell3_549*: none (want none)
+## graph table
+c04 profile, distance from the fitted zero zfit(G) = (2.424486564629754e-09+0.5126371321042343j), found True, min/S 2.850e-05 in stage G
+ stage    n      min |D|   median |D|
+     W   41    3.715e-04    3.181e-03
+     N   41    2.461e-06    7.240e-04
+     F   41    4.889e-06    5.740e-05
+     G   41    9.066e-08    3.189e-06
+
+c03 noise segment, v:base:     rtol   sigma_re   sigma_im      floor  floor/bar  max|res_im|
+                            1e-10   1.15e-10   1.07e-08   1.07e-08       1.07     2.10e-08
+                            1e-12   2.08e-11   1.92e-09   1.92e-09       0.19     3.96e-09
+                            1e-13   1.79e-11   1.67e-09   1.67e-09       0.17     4.01e-09
+wrote indep_ell3_549.svg
+graph exit 0 (want 0)
