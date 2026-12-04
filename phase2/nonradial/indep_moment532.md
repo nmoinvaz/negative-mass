@@ -83,7 +83,8 @@ background was an independent error."
    Criteria: a reformulation (or a scaling of the rows) that raises the slope by at least 1e3 at (70, 631) with the
    located zero unchanged; planted truth first. Dependencies: none.
 2. **A background good to 1e-13.** Solve the mini star so that R130 and R150 agree to 1e-13 in A, B, u, F2 (the tol
-   1e-12 attempt failed on mesh nodes). Why: 1e-11 in the metric moves the zero by 5e-07 to 4e-06. Criteria: the
+   1e-12 attempt failed on mesh nodes). Why: the old backgrounds moved the zero by 5e-07 to 4e-06 (done in #541; see the
+   update below). Criteria: the
    replicate spread S(80) falls below 1e-6 on the same grids. Dependencies: none.
 3. **Check #6's reference.** Recompute #6's s_3a and s_3b on the faithful background and an L ladder, with the
    replicate spread as the error bar. Why: the 1e-6 gate compares to a reference of unknown accuracy. Criteria: the
@@ -93,3 +94,20 @@ background was an independent error."
    the double moment fails here (M1). Criteria: the planted count returns the right number on the mini star at
    L = 70, 80 with the offset bar of task 3. Cost of a binary128 dense LU at n = 4417 is not measured. Dependencies:
    tasks 1 to 3.
+
+## Update from #541 (numerical evidence; `indep_bg541.md`)
+
+On the part-1 backgrounds (R = 120 and R = 150, agreeing to 3.3e-16 in A, B, u, F2) the same recipe gives S(70) = 9.6e-10 and
+S(80) = 1.508e-07, below the 1e-6 bar, against 5.1e-07 and 4.13e-06 on R130 and R150. At L = 80 the new zeros are 1.9e-06 to
+5.8e-06 from the old ones in Re s at the same (L, N), so the old backgrounds caused the L = 80 offsets; they differ from the new
+ones by 7.8e-12 to 8.6e-12. A smooth 1e-11 shift of u moves the zero by 4.5e-12 (the coordinator's run of record,
+`negative-mass-raw/I541-mac-review` K3b), so a smooth shift of that size does not. The same size added with alternating sign at
+the stored nodes sends the Newton to a zero 2.06e-3 away (reading R1 there). The sensitivity is to node-scale structure of the
+background, not to its size. At L = 70 the six zeros lie 6.09e-07 from #6's s_3a with a spread of 9.6e-10. The offset is common
+to the replicates and consistent with the L = 60 truncation offset (5.913e-06) scaled by 8^(-(L-60)/10). The Re s of the L = 80
+zeros scatters over 1.5e-07, the size of Re s, although A and B agree to 3.3e-16; the reruns are bit for bit, so the scatter is
+deterministic.
+
+#6's reference (task 3): s_3a = -1.0622898663e-07 + 0.1332173838042 i and s_3b = -8.968263234e-08 + 0.1381460341550 i, reproduced
+on #6's own stars and on the part-1 backgrounds with spreads of 4.6e-12 and 2.9e-12 over the star, the matching radius (35.1 to
+60) and rtol. The spread holds no estimate of the method's vacuum exterior and integrator error.

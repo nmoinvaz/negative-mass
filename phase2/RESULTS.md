@@ -128,7 +128,8 @@ by an independent FD pencil including complex eigenvalues.
   5×10⁻⁸, and on those stars the zeros move by at most 1.4×10⁻⁹, #533; the true Yukawa tail in place of u = −k − 1/r moves them
   by at most 3.5×10⁻¹³, #535); it counts exactly one zero in a small box around
   each (#528, argument principle and a trace
-  integral). Its planted l = 3 check fails (#528, #531; in binary128 it meets the 10⁻⁶ gate in 1 of 6 cells, and the zero is
-  ill-conditioned in that discretization, #532), so the l = 3 zeros rest on #6's solver alone. *Numerical evidence.*
+  integral). Its planted l = 3 check failed at first (#528, #531, #532). In binary128 on a background good to 10⁻¹³ it now meets
+  it: #6's mini-star zero is reached within 6×10⁻⁷ in all 12 cells (#541). It has not yet been run at α₀ = 1.30 (#544), so the l = 3
+  zeros there rest on #6's solver alone. *Numerical evidence.*
 - Open: l ≥ 4, slow modes Re s < 0.1, |Im s| > 2.5, compact stars beyond |2m/r| = 0.38 and complex s there, closely
   spaced real-root pairs.

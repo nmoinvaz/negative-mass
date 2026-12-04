@@ -346,6 +346,15 @@ background or a 10 % change of N moves it by 5×10⁻⁷ to 4×10⁻⁶. The coo
 background checks and two binary128 cells (`negative-mass-raw/I532-mac-review`). The ℓ = 3 zeros at α₀ = 1.30 still rest on #6's
 solver.
 
+*Update from #541 (numerical evidence; `indep_bg541.md`):* a mini-star background solved by binary128 collocation agrees between
+outer radii 120 and 150 to 3.3×10⁻¹⁶. #6's own star equations, integrated node to node over it, agree to 1.7×10⁻¹⁵ (the coordinator's
+Mac, `negative-mass-raw/I541-mac-review`). On it, #501's binary128 Newton meets the planted gate for s_3a in all 12 cells
+(5.4×10⁻⁸ to 6.1×10⁻⁷ from #6's zero at L = 70 and 80), with replicate spreads 9.6×10⁻¹⁰ (L = 70) and 1.5×10⁻⁷ (L = 80, all in Re s).
+The L = 70 offset of 6.1×10⁻⁷ is common to every replicate and is attributed to the box's truncation. #532's larger spreads came from
+its old backgrounds. A smooth 10⁻¹¹ change of u moves the zero by 4.5×10⁻¹², while the same size alternating at the stored nodes moves
+the Newton's limit by 2×10⁻³, so the zero is sensitive to node-scale structure of the background (#542). #6's own method reproduces its
+s_3a and s_3b to 4.6×10⁻¹² and 2.9×10⁻¹² over star, matching radius and tolerance. The α₀ = 1.30 ℓ = 3 zeros are #544.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
