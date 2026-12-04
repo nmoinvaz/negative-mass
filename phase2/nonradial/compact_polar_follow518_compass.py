@@ -58,7 +58,8 @@ def fit(pts, ds, z0, order=0, scale=None):
     rms = float(np.sqrt(np.sum(resid ** 2) / max(dof, 1)))
     try:
         cov = np.linalg.inv(res.jac.T @ res.jac) * rms ** 2
-        err = float(math.sqrt(cov[0, 0] + cov[1, 1]))
+        v = cov[0, 0] + cov[1, 1]
+        err = float(math.sqrt(v)) if v >= 0 else float("inf")       # one ring leaves c undetermined: the covariance is not positive
     except np.linalg.LinAlgError:
         err = float("inf")
     c = complex(res.x[3], res.x[4]) if order >= 1 else 0j
