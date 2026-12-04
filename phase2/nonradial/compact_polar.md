@@ -355,6 +355,12 @@ its old backgrounds. A smooth 10⁻¹¹ change of u moves the zero by 4.5×10⁻
 the Newton's limit by 2×10⁻³, so the zero is sensitive to node-scale structure of the background (#542). #6's own method reproduces its
 s_3a and s_3b to 4.6×10⁻¹² and 2.9×10⁻¹² over star, matching radius and tolerance. The α₀ = 1.30 ℓ = 3 zeros are #544.
 
+*Update from #544 (numerical evidence; `indep_ell3_544.md`):* #501's independent solver finds both ℓ = 3 zeros at α₀ = 1.30 in double
+precision at L = 50 to 70: s = 4.180438895×10⁻⁵ + 0.03969344329 i and s = 1.360890525×10⁻⁶ + 0.2587111369 i. They lie 3.4×10⁻¹⁰ and
+3.8×10⁻¹⁰ from #6's, both with Re s > 0 in all 32 converged cells, Re s 4.3×10⁴ and 2.8×10³ times the replicate spread. The ℓ = 2 control
+and the `qsign` and `ell` mutations behave as declared. Limits: every start came from #6's values. The snapshot rows share #6's star.
+The 3×10⁻¹⁰ offset, mostly in Im s, does not fall with L and is unexplained. At L = 30 neither zero converges.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the

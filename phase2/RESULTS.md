@@ -129,7 +129,7 @@ by an independent FD pencil including complex eigenvalues.
   by at most 3.5×10⁻¹³, #535); it counts exactly one zero in a small box around
   each (#528, argument principle and a trace
   integral). Its planted l = 3 check failed at first (#528, #531, #532). In binary128 on a background good to 10⁻¹³ it now meets
-  it: #6's mini-star zero is reached within 6×10⁻⁷ in all 12 cells (#541). It has not yet been run at α₀ = 1.30 (#544), so the l = 3
-  zeros there rest on #6's solver alone. *Numerical evidence.*
+  it: #6's mini-star zero is reached within 6×10⁻⁷ in all 12 cells (#541). At α₀ = 1.30 it finds both l = 3 zeros within 4×10⁻¹⁰
+  of #6's, both growing (#544; starts taken from #6's values). *Numerical evidence.*
 - Open: l ≥ 4, slow modes Re s < 0.1, |Im s| > 2.5, compact stars beyond |2m/r| = 0.38 and complex s there, closely
   spaced real-root pairs.
