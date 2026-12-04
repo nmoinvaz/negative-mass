@@ -232,6 +232,11 @@ class Rec:
             sT = max(abs(at[(Ls, k, bg, 'y')] - at[(Ls, k, bg, 't')]) for k in KN for bg in BGS)
             sB = max(abs(at[(Ls, k, 'snap', tl)] - at[(Ls, k, 'own', tl)]) for k in KN for tl in TLS)
             self.say(f"spread at L* by factor: N {sN:.2e}, tail {sT:.2e}, background (snapshot vs own star) {sB:.2e}")
+            allc = [v[0] for v in t.values() if v[0] is not None]
+            hi = [v[0] for (LL, k, bg, tl), v in t.items() if LL >= 50 and v[0] is not None]
+            self.say(f"Re s over all {len(allc)} converged cells: min {min(c.real for c in allc):.4e}, all > 0: "
+                     f"{all(c.real > 0 for c in allc)}; over the {len(hi)} cells at L >= 50: {min(c.real for c in hi):.6e} to "
+                     f"{max(c.real for c in hi):.6e}; Im s {min(c.imag for c in hi):.9f} to {max(c.imag for c in hi):.9f}")
             for bg in BGS:
                 c = at[(Ls, 9, bg, 't')]
                 self.say(f"base cell {bg}: Re s - Re s6 = {c.real - s6.real:+.2e}, Im s - Im s6 = {c.imag - s6.imag:+.2e}")
