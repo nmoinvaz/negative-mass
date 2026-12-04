@@ -1,0 +1,362 @@
+
+==== planted moment checks (compact_polar_moment539.py planted): plain ====
+PASS  P1 analytic: winding 1 and moment = the planted zero: winding +1.000000, |moment - z0| 5.62e-07 (bar 2e-06), 383 nodes
+PASS  P2 exp(Re h), h linear: moment = z0 - conj(h') A / 2 pi: |Delta| 1.112e-04, |moment - prediction| 5.62e-07 (bar 2e-06), measured shift 1.107e-04
+PASS  P2b the contour and the closed form of the predictor agree: |GL - closed form| / |Delta| 1.4e-16
+PASS  P3 exp(q), q real and not harmonic: moment = z0 - (1/pi) area integral of d_sbar q: |Delta| 1.034e-04, |moment - prediction| 5.65e-07 (bar 2e-06), measured shift 1.028e-04
+PASS  P3b the area and the contour predictors agree: |area - contour| / |Delta| 1.2e-15
+PASS  P4 the factor removed (times exp(-q)): moment = z0: |moment - z0| 5.62e-07 (bar 2e-06)
+PASS  P4b the factor removed (times exp(-Re h)): moment = z0: |moment - z0| 5.62e-07 (bar 2e-06)
+PASS  P5 count-0 box (zero outside): winding 0 and moment = the bias alone: winding -0.000000, |moment - Delta| 1.76e-09 (bar 2e-06), |Delta| 1.112e-04
+PASS  P6 half-sampled nodes give the same moment to 0.1 |Delta| (the bias is not a step artifact): |stride 1 - stride 2| 1.90e-06 (bar 1.11e-05)
+PASS  P7 the rule's floor on analytic data at 0.4 rad per step is below 0.2 |Delta|: floor 2.97e-06 (51 nodes), 1.22e-05 (95 nodes), 2.66e-06 (115 nodes) (bar 2.22e-05)
+10 of 10 planted checks pass
+
+==== planted: mutations ====
+-- planted539_change_h                rc 1    8 of 10 planted checks pass (mutation change_h) ; failing: P2 P5 
+-- planted539_drop_factor             rc 1    5 of 10 planted checks pass (mutation drop_factor) ; failing: P2 P3 P4 P4b P5 
+-- planted539_corr_off                rc 1    8 of 10 planted checks pass (mutation corr_off) ; failing: P4 P4b 
+-- planted539_coarse_nodes            rc 1    9 of 10 planted checks pass (mutation coarse_nodes) ; failing: P7 
+-- planted539_reverse                 rc 1    3 of 10 planted checks pass (mutation reverse) ; failing: P1 P2 P3 P4 P4b P5 P7 
+-- planted539_z_off                   rc 1    4 of 10 planted checks pass (mutation z_off) ; failing: P1 P2 P3 P4 P4b P7 
+-- planted539_stride_off              rc 1    9 of 10 planted checks pass (mutation stride_off) ; failing: P6 
+
+==== run 0 of the real boxes, P-B and P-N (logs/real539_none.log; the R4 and ACC labels of this run print as declared after a fix, see the note) ====
+PASS  R0 G from the star equals the recorded start points: max 0.00e+00 (bar 1e-09)
+PASS  R3a the re-evaluation reproduces #527's cached values: max 1.14e-13 (bar 1e-08), common nodes 105/105, 94/94, 96/96, 97/97, 86/86, 136/140, 118/120, 116/116
+PASS  R5b planted with the real residual: M = z0 + Delta_N, corrected M = z0: max |M - (ref + dN)| 6.14e-05, max |corrected - ref| 6.14e-05, vs floor 2.1e-06, 4.3e-07, 4.9e-08, 3.3e-07, 1.0e-07, 1.1e-07, 6.1e-05, 6.1e-05, 3.3e-05
+FAIL  R1 P-B: |Delta_B| / obs in [0.5, 2] on 2 or more boxes: 0 of 9: ratios 145, 111, 244, 139, 412, 115, 304, 61.1, 48.2
+FAIL  R2 P-B correction within bar_M: 0 of 9
+PASS  R3 P-N: |Delta_N| / obs in [0.5, 2] on 2 or more boxes: 9 of 9: ratios 1.28, 1.22, 1.26, 1.13, 1.27, 1.26, 1.75, 1.37, 1.41
+FAIL  R3c P-N correction within bar_M: 3 of 9: 3.5e-04/4.9e-05, 2.1e-04/4.0e-05, 1.4e-04/1.1e-05, 7.6e-05/1.1e-05, 6.5e-05/2.9e-06, 3.8e-05/7.0e-06, 7.6e-05/1.2e-04, 1.8e-05/1.2e-04, 1.2e-05/6.6e-05
+FAIL  R4 second contour: R3c on S2 and on the strips: 3 of 4: S2_a1.01265 3.8e-05/7.0e-06, strip_a1.0125 7.6e-05/1.2e-04, strip_a1.0122 1.8e-05/1.2e-04, strip_a1.0119 1.2e-05/6.6e-05
+FAIL  ACC cause named: R3 and R3c on 2 or more boxes holding the zero: none
+4 of 9 real checks pass
+
+==== run 0: mutations ====
+-- real539_rate_off                   rc 1    3 of 9 real checks pass (mutation rate_off) ; failing: R0 R1 R2 R3c R4 ACC 
+-- real539_g_const                    rc 1    3 of 9 real checks pass (mutation g_const) ; failing: R0 R1 R2 R3c R4 ACC 
+-- real539_old_off                    rc 1    3 of 9 real checks pass (mutation old_off) ; failing: R3a R1 R2 R3c R4 ACC 
+-- real539_lg_off                     rc 1    3 of 9 real checks pass (mutation lg_off) ; failing: R1 R2 R3 R3c R4 ACC 
+-- real539_lg_90                      rc 1    3 of 9 real checks pass (mutation lg_90) ; failing: R1 R2 R3 R3c R4 ACC 
+-- real539_z0_off                     rc 1    4 of 9 real checks pass (mutation z0_off) ; failing: R1 R2 R3c R4 ACC 
+-- real539_reverse                    rc 1    4 of 9 real checks pass (mutation reverse) ; failing: R5b R1 R2 R3c ACC 
+-- real539_stride_off                 rc 1    4 of 9 real checks pass (mutation stride_off) ; failing: R5b R1 R2 R3c R4 
+-- real539_corr_off                   rc 1    3 of 9 real checks pass (mutation corr_off) ; failing: R5b R1 R2 R3c R4 ACC 
+
+==== reproducibility of the real boxes across the change of mom to complex q (scripts/repro539.py; mutation perturb) ====
+PASS  repro: 9 boxes of run 0 against run 2, max |difference| over M, obs_c, dN, wind 0.0e+00 (bar 0)
+FAIL  repro: 9 boxes of run 0 against run 2, max |difference| over M, obs_c, dN, wind 1.0e-12 (bar 0); [('locR:', 'M', 9.999999960041972e-13)]
+
+==== descriptive tables (not checks): logs/describe539_v2.log ====
+box                    cnt      area     |obs|      |dN| ang(dN/obs)     |rho| |rho|/|obs|  |obs|/A  arg obs  |rho|/A
+locR_a1.01265           +1 9.995e-06 4.901e-04 6.295e-04       -33.0 3.452e-04        0.70     49.0    -77.4     34.5
+locR-A_a1.01265         +0 4.998e-06 4.018e-04 4.916e-04       -24.0 2.056e-04        0.51     80.4    -85.5     41.1
+locR-B_a1.01265         +1 4.998e-06 1.093e-04 1.382e-04       -68.5 1.413e-04        1.29     21.9    -45.2     28.3
+locR-BA_a1.01265        +1 2.499e-06 1.060e-04 1.196e-04       -38.9 7.626e-05        0.72     42.4    -60.5     30.5
+locR-BB_a1.01265        +0 2.499e-06 2.893e-05 3.682e-05       163.3 6.507e-05        2.25     11.6     30.2     26.0
+S2_a1.01265             +1 1.118e-06 6.991e-05 8.784e-05       -25.0 3.843e-05        0.55     62.5    -82.6     34.4
+strip_a1.0125           +0 1.700e-06 7.912e-05 1.382e-04       -26.6 7.618e-05        0.96     46.6   -103.6     44.8
+strip_a1.0122           +0 1.529e-06 4.641e-05 6.343e-05        -7.2 1.833e-05        0.39     30.4   -127.9     12.0
+strip_a1.0119           +0 1.430e-06 2.841e-05 3.994e-05        -2.0 1.159e-05        0.41     19.9   -148.1      8.1
+
+per unit area, complex (re im, arg in degrees); the same-star boxes are the six at 1.01265
+locR_a1.01265          rho/A   +32.69  +11.15i (arg    18.8)   obs/A   +10.68  -47.86i   dN/A   -22.01  -59.01i
+locR-A_a1.01265        rho/A   +39.19  +12.55i (arg    17.8)   obs/A    +6.26  -80.15i   dN/A   -32.92  -92.70i
+locR-B_a1.01265        rho/A   +26.52   +9.80i (arg    20.3)   obs/A   +15.42  -15.52i   dN/A   -11.10  -25.32i
+locR-BA_a1.01265       rho/A   +28.74  +10.28i (arg    19.7)   obs/A   +20.88  -36.94i   dN/A    -7.86  -47.23i
+locR-BB_a1.01265       rho/A   +24.34   +9.24i (arg    20.8)   obs/A   +10.01   +5.82i   dN/A   -14.33   -3.43i
+S2_a1.01265            rho/A   +31.89  +12.84i (arg    21.9)   obs/A    +8.00  -62.02i   dN/A   -23.88  -74.85i
+strip_a1.0125          rho/A   +41.54  +16.85i (arg    22.1)   obs/A   -10.96  -45.24i   dN/A   -52.50  -62.09i
+strip_a1.0122          rho/A   +10.74   +5.33i (arg    26.4)   obs/A   -18.66  -23.94i   dN/A   -29.40  -29.27i
+strip_a1.0119          rho/A    +7.35   +3.41i (arg    24.9)   obs/A   -16.87  -10.48i   dN/A   -24.22  -13.89i
+rho/A over the same-star boxes: mean +30.56+10.98i, largest |rho/A - mean| 8.77 (0.27 of |mean|)
+dN/A over the same boxes: mean -18.69-50.42i, largest |dN/A - mean| 47.20 (0.88 of |mean|)
+
+descriptive, written after the boxes were read: rho = c Delta(ln R_s), c = rho / Delta(ln R_s) per box (nodes and recorded R_s of the box)
+locR_a1.01265          Delta(ln R_s) +1.5227e-04+7.3235e-05i   c = +2.028-0.244i (|c| 2.043, arg   -6.8)
+locR-A_a1.01265        Delta(ln R_s) +9.0584e-05+4.2299e-05i   c = +2.040-0.260i (|c| 2.057, arg   -7.3)
+locR-B_a1.01265        Delta(ln R_s) +6.1660e-05+3.0936e-05i   c = +2.035-0.227i (|c| 2.048, arg   -6.4)
+locR-BA_a1.01265       Delta(ln R_s) +3.3252e-05+1.6533e-05i   c = +2.039-0.241i (|c| 2.054, arg   -6.7)
+locR-BB_a1.01265       Delta(ln R_s) +2.8408e-05+1.4404e-05i   c = +2.031-0.217i (|c| 2.043, arg   -6.1)
+S2_a1.01265            Delta(ln R_s) +1.6557e-05+9.0565e-06i   c = +2.022-0.239i (|c| 2.036, arg   -6.7)
+strip_a1.0125          Delta(ln R_s) +3.3792e-05+1.9419e-05i   c = +1.937-0.266i (|c| 1.955, arg   -7.8)
+strip_a1.0122          Delta(ln R_s) +8.4528e-06+4.7440e-06i   c = +1.888-0.095i (|c| 1.891, arg   -2.9)
+strip_a1.0119          Delta(ln R_s) +5.0597e-06+2.7307e-06i   c = +2.012-0.123i (|c| 2.016, arg   -3.5)
+c over the six boxes at 1.01265: mean +2.033-0.238i, largest |c - mean| 0.024 (0.01 of |mean|)
+
+additivity of obs: A + B = +1.0834e-04-4.7810e-04i, locR = +1.0670e-04-4.7833e-04i, |difference| 1.65e-06 (3.4e-03 of |locR|)
+additivity of Delta_N: A + B = -2.2001e-04-5.8978e-04i, locR = -2.2001e-04-5.8979e-04i, |difference| 5.55e-10
+additivity of obs: BA + BB = +7.7180e-05-7.7776e-05i, B = +7.7047e-05-7.7567e-05i, |difference| 2.48e-07 (2.3e-03 of |B|)
+S2 (own nodes, inside locR, holds z0): obs/A = 8.00-62.02j; locR obs/A = 10.67-47.83j
+
+==== asymptotic form of the remainder (logs/asym539.log, rc not recorded (foreground run)) ====
+alpha_0 1.01265, s = 1.356896e-04+0.321089i, k+ = 0.930983-5.321e-05i, k- = 0.001134+0.120565i
+r        60  a1 = r (lam1 + k+) = -1.04423-0.00001i   a2 = r (lam2 + k-) = -1.00694+0.71321i   c = -(a1 + a2) = +2.05117-0.71320i
+r       240  a1 = r (lam1 + k+) = -0.99757-0.00000i   a2 = r (lam2 + k-) = -1.00282+0.31753i   c = -(a1 + a2) = +2.00039-0.31752i
+r       960  a1 = r (lam1 + k+) = -0.98590-0.00000i   a2 = r (lam2 + k-) = -1.00200+0.22537i   c = -(a1 + a2) = +1.98789-0.22537i
+r      3840  a1 = r (lam1 + k+) = -0.98298-0.00000i   a2 = r (lam2 + k-) = -1.00180+0.20253i   c = -(a1 + a2) = +1.98477-0.20253i
+r     15360  a1 = r (lam1 + k+) = -0.98225-0.00000i   a2 = r (lam2 + k-) = -1.00175+0.19683i   c = -(a1 + a2) = +1.98399-0.19683i
+r     61440  a1 = r (lam1 + k+) = -0.98207-0.00000i   a2 = r (lam2 + k-) = -1.00173+0.19541i   c = -(a1 + a2) = +1.98380-0.19541i
+at the largest r: a1 -0.98207-0.00000i, a2 -1.00173+0.19541i, c_asym = +1.98380-0.19541i
+exact Itil at s = z0: R_s = 493.527-296.592i, Itil = +4.415301-1.973034i, Itil / ln(R_s/R_c) = +2.04419-0.38333i, max |f R| 2.1773
+
+==== P-X planted (X0): run 1, gl integrator (planted539x), run 2, composite integrator (planted539y) ====
+-- planted539x_none rc not recorded (foreground run)
+PASS  X0 Itil routine on synthetic lam_j = -k_j + a_j/R equals (1.98 - 0.2i) ln(R_s/R_c): worst relative difference 6.74e-15 (bar 1e-10)
+-- planted539x_x_sign rc not recorded (foreground run)
+FAIL  X0 Itil routine on synthetic lam_j = -k_j + a_j/R equals (1.98 - 0.2i) ln(R_s/R_c): worst relative difference 2.00e+00 (bar 1e-10)
+-- planted539y_none rc 0
+PASS  X0 Itil routine on synthetic lam_j = -k_j + a_j/R equals (1.98 - 0.2i) ln(R_s/R_c): worst relative difference 1.73e-16 (bar 1e-10)
+-- planted539y_x_sign rc 1
+FAIL  X0 Itil routine on synthetic lam_j = -k_j + a_j/R equals (1.98 - 0.2i) ln(R_s/R_c): worst relative difference 2.00e+00 (bar 1e-10)
+
+==== P-X run 1 (addendum 2): real boxes, 48 against 32 point Gauss-Legendre (logs/real539x_*.log) ====
+PASS  R0 G from the star equals the recorded start points: max 0.00e+00 (bar 1e-09)
+PASS  R3a the re-evaluation reproduces #527's cached values: max 1.14e-13 (bar 1e-08), common nodes 105/105, 94/94, 96/96, 97/97, 86/86, 136/140, 118/120, 116/116
+PASS  R5b planted with the real residual: M = z0 + Delta_N, corrected M = z0: max |M - (ref + dN)| 6.14e-05, max |corrected - ref| 6.14e-05, vs floor 2.1e-06, 4.3e-07, 4.9e-08, 3.3e-07, 1.0e-07, 1.1e-07, 3.0e-08, 2.0e-08, 6.1e-05, 6.1e-05, 3.3e-05
+FAIL  X0b Itil: 32 against 48 Gauss-Legendre points on every node: max 2.36e-06 (bar 1e-09)
+PASS  X5 planted on the real nodes: M = z0 + Delta_X, corrected M = z0: max |M - (ref + dX)| 6.14e-05, max |corrected - ref| 6.14e-05
+PASS  X1 P-X correction within bar_M on every box of the zero at 1.01265: 6 of 6: locR_a1.01265 7.5e-07/4.9e-05, locR-A_a1.01265 4.2e-07/4.0e-05, locR-B_a1.01265 5.8e-07/1.1e-05, locR-BA_a1.01265 6.0e-07/1.1e-05, locR-BB_a1.01265 1.6e-07/2.9e-06, S2_a1.01265 8
+PASS  X2 P-X correction within bar_M on every held-out box with count 0 (at least one): 2 of 2 count-0 boxes: N1_a1.01265 1.9e-07/2.2e-06 (count +0.000, obs 2.17e-05), N2_a1.01265 6.4e-07/2.2e-05 (count -0.000, obs 2.16e-04)
+6 of 7 real checks pass
+-- real539x_none                      rc 1    6 of 7 real checks pass ; failing: X0b 
+-- real539x_x_off                     rc 1    4 of 7 real checks pass (mutation x_off) ; failing: X0b X1 X2 
+-- real539x_x_sign                    rc 1    4 of 7 real checks pass (mutation x_sign) ; failing: X0b X1 X2 
+-- real539x_x_c80                     rc 1    4 of 7 real checks pass (mutation x_c80) ; failing: X0b X1 X2 
+-- real539x_corr_off                  rc 1    4 of 7 real checks pass (mutation corr_off) ; failing: R5b X0b X5 
+
+==== X0b diagnosis on strip 1.0125 (logs/x0b_diag539.log, first 6 nodes) and development of the composite integrator (dev/comp_dev539.log) ====
+|32-48|/|I| 2.36e-06  |48-96|/|I| 2.75e-08  |Rs| 1553.5  s 1.000e-06+3.124e-01j
+|32-48|/|I| 2.24e-06  |48-96|/|I| 2.55e-08  |Rs| 1543.3  s 5.950e-06+3.124e-01j
+|32-48|/|I| 2.13e-06  |48-96|/|I| 2.37e-08  |Rs| 1533.3  s 1.090e-05+3.124e-01j
+|32-48|/|I| 2.02e-06  |48-96|/|I| 2.20e-08  |Rs| 1523.3  s 1.585e-05+3.124e-01j
+|32-48|/|I| 1.91e-06  |48-96|/|I| 2.03e-08  |Rs| 1513.3  s 2.080e-05+3.124e-01j
+|32-48|/|I| 1.81e-06  |48-96|/|I| 1.88e-08  |Rs| 1503.5  s 2.575e-05+3.124e-01j
+m  6 n 8/12: worst |n1 - n2|/|I| 6.09e-11  error of n2 vs (m 12, n 40) 1.35e-13  (0.25 s per node)
+m  6 n 12/16: worst |n1 - n2|/|I| 9.44e-14  error of n2 vs (m 12, n 40) 6.67e-14  (0.28 s per node)
+m  6 n 16/24: worst |n1 - n2|/|I| 9.42e-14  error of n2 vs (m 12, n 40) 1.10e-13  (0.33 s per node)
+m  8 n 8/12: worst |n1 - n2|/|I| 2.61e-13  error of n2 vs (m 12, n 40) 1.43e-13  (0.28 s per node)
+m  8 n 12/16: worst |n1 - n2|/|I| 1.07e-13  error of n2 vs (m 12, n 40) 7.23e-14  (0.31 s per node)
+m  8 n 16/24: worst |n1 - n2|/|I| 9.82e-14  error of n2 vs (m 12, n 40) 1.09e-13  (0.37 s per node)
+m 10 n 8/12: worst |n1 - n2|/|I| 2.59e-13  error of n2 vs (m 12, n 40) 1.45e-13  (0.30 s per node)
+m 10 n 12/16: worst |n1 - n2|/|I| 1.07e-13  error of n2 vs (m 12, n 40) 7.48e-14  (0.34 s per node)
+m 10 n 16/24: worst |n1 - n2|/|I| 9.93e-14  error of n2 vs (m 12, n 40) 1.08e-13  (0.42 s per node)
+
+==== P-X run 2 (addendum 3): real boxes, dyadic panels, 12 against 16 points (logs/real539y_*.log) ====
+PASS  R0 G from the star equals the recorded start points: max 0.00e+00 (bar 1e-09)
+PASS  R3a the re-evaluation reproduces #527's cached values: max 1.14e-13 (bar 1e-08), common nodes 105/105, 94/94, 96/96, 97/97, 86/86, 136/140, 118/120, 116/116
+PASS  R5b planted with the real residual: M = z0 + Delta_N, corrected M = z0: max |M - (ref + dN)| 6.14e-05, max |corrected - ref| 6.14e-05, vs floor 2.1e-06, 4.3e-07, 4.9e-08, 3.3e-07, 1.0e-07, 1.1e-07, 3.0e-08, 2.0e-08, 6.1e-05, 6.1e-05, 3.3e-05
+PASS  X0b Itil: 12 against 16 Gauss-Legendre points (comp) on every node: max 3.54e-13 (bar 1e-09)
+PASS  X5 planted on the real nodes: M = z0 + Delta_X, corrected M = z0: max |M - (ref + dX)| 6.14e-05, max |corrected - ref| 6.14e-05
+PASS  X1 P-X correction within bar_M on every box of the zero at 1.01265: 6 of 6: locR_a1.01265 7.5e-07/4.9e-05, locR-A_a1.01265 4.2e-07/4.0e-05, locR-B_a1.01265 5.8e-07/1.1e-05, locR-BA_a1.01265 6.0e-07/1.1e-05, locR-BB_a1.01265 1.6e-07/2.9e-06, S2_a1.01265 8
+PASS  X2 P-X correction within bar_M on every held-out box with count 0 (at least one): 2 of 2 count-0 boxes: N1_a1.01265 1.9e-07/2.2e-06 (count +0.000, obs 2.17e-05), N2_a1.01265 6.4e-07/2.2e-05 (count -0.000, obs 2.16e-04)
+7 of 7 real checks pass
+-- real539y_none                      rc 0    7 of 7 real checks pass ; failing: 
+-- real539y_x_off                     rc 1    5 of 7 real checks pass (mutation x_off) ; failing: X1 X2 
+-- real539y_x_sign                    rc 1    5 of 7 real checks pass (mutation x_sign) ; failing: X1 X2 
+-- real539y_x_c80                     rc 1    5 of 7 real checks pass (mutation x_c80) ; failing: X1 X2 
+-- real539y_corr_off                  rc 1    5 of 7 real checks pass (mutation corr_off) ; failing: R5b X5 
+-- real539y_quad_coarse               rc 1    6 of 7 real checks pass (mutation quad_coarse) ; failing: X0b 
+
+==== run 2 per box: ratio |Delta_X| / obs, angle, corrected error (the P-X lines of logs/real539y_none.log) ====
+locR_a1.01265          P-X: dX (+1.074e-04-4.780e-04i) ratio 1.000 angle 0.1 deg, correction error 7.542e-07 (bar 4.901e-05); max |f R| 2.397, 12 vs 16 points (comp) 7.8e-14; c_fit +2.028-0.244i
+locR-A_a1.01265        P-X: dX (+3.088e-05-4.004e-04i) ratio 1.000 angle -0.1 deg, correction error 4.210e-07 (bar 4.018e-05); max |f R| 2.397, 12 vs 16 points (comp) 8.6e-14; c_fit +2.040-0.260i
+locR-B_a1.01265        P-X: dX (+7.647e-05-7.752e-05i) ratio 0.996 angle -0.2 deg, correction error 5.826e-07 (bar 1.093e-05); max |f R| 2.257, 12 vs 16 points (comp) 7.2e-14; c_fit +2.035-0.227i
+locR-BA_a1.01265       P-X: dX (+5.162e-05-9.206e-05i) ratio 0.995 angle -0.2 deg, correction error 5.985e-07 (bar 1.060e-05); max |f R| 2.257, 12 vs 16 points (comp) 8.4e-14; c_fit +2.039-0.241i
+locR-BB_a1.01265       P-X: dX (+2.486e-05+1.451e-05i) ratio 0.995 angle 0.1 deg, correction error 1.631e-07 (bar 2.893e-06); max |f R| 2.220, 12 vs 16 points (comp) 8.5e-14; c_fit +2.031-0.217i
+S2_a1.01265            P-X: dX (+8.902e-06-6.926e-05i) ratio 0.999 angle -0.0 deg, correction error 8.328e-08 (bar 6.991e-06); max |f R| 2.227, 12 vs 16 points (comp) 8.7e-14; c_fit +2.022-0.239i
+N1_a1.01265            P-X: dX (-7.222e-06+2.056e-05i) ratio 1.003 angle 0.5 deg, correction error 1.948e-07 (bar 2.172e-06); max |f R| 2.194, 12 vs 16 points (comp) 5.4e-14; c_fit +2.030-0.208i
+N2_a1.01265            P-X: dX (-7.497e-06-2.163e-04i) ratio 1.000 angle -0.2 deg, correction error 6.413e-07 (bar 2.165e-05); max |f R| 2.536, 12 vs 16 points (comp) 1.3e-13; c_fit +2.058-0.304i
+strip_a1.0125          P-X: dX (-1.582e-05-7.649e-05i) ratio 0.987 angle 1.9 deg, correction error 2.839e-06 (bar 1.221e-04); max |f R| 2.981, 12 vs 16 points (comp) 3.5e-13; c_fit +1.937-0.266i
+strip_a1.0122          P-X: dX (-2.717e-05-3.653e-05i) ratio 0.981 angle 1.3 deg, correction error 1.369e-06 (bar 1.229e-04); max |f R| 2.125, 12 vs 16 points (comp) 4.4e-14; c_fit +1.888-0.095i
+strip_a1.0119          P-X: dX (-2.409e-05-1.502e-05i) ratio 0.999 angle 0.1 deg, correction error 4.895e-08 (bar 6.575e-05); max |f R| 2.090, 12 vs 16 points (comp) 4.3e-14; c_fit +2.012-0.123i
+
+==== fallback (addendum 4): development runs dev/fb539_dev_*.log ====
+-- dev/fb539_dev_compare.log
+PASS  F3 real zero: the corrected start needs fewer evaluations than the raw start: corrected 6, raw 14 evaluations, both converged within the bars: True
+PASS  F3 planted zero: the corrected start needs fewer evaluations than the raw start: corrected 6, raw 10 evaluations, both converged within the bars: True
+2 of 2 comparison checks pass
+-- dev/fb539_dev_compare_same.log
+FAIL  F3 real zero: the corrected start needs fewer evaluations than the raw start: corrected 14, raw 14 evaluations, both converged within the bars: True
+FAIL  F3 planted zero: the corrected start needs fewer evaluations than the raw start: corrected 10, raw 10 evaluations, both converged within the bars: True
+0 of 2 comparison checks pass (mutation same)
+-- dev/fb539_dev_plant.log
+F2 planted pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, scan start +2.5e-03 +0.0e+00i away, fallback start 5.98e-07 away
+first attempt: s = +3.0000000000e-05 +3.2721001523617e-01i  |s - p| 6.78e-21  evals 32  scan evals 105  edge True  status converged  (994 s)
+PASS  F2a the scan misses the planted zero: the attempt fails the track's acceptance: status converged, bars True, edge True, |s - estimate| 1.32e-03
+PASS  F2b the accepted root is the planted zero (the fallback's): |s - p| 0.00e+00 (bar 1e-09), status converged, bars True, fallback True
+PASS  F2c the fallback secant needs at most 14 evaluations: 6 evaluations
+PASS  F2d the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+4 of 4 planted fallback checks pass
+-- dev/fb539_dev_plant_down.log
+F2 planted pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, scan start +0.0e+00 -2.5e-03i away, fallback start 5.98e-07 away
+first attempt: s = -1.4366984386e-03 +3.2760470906155e-01i  |s - p| 1.52e-03  evals 42  scan evals 98  edge True  status converged  (1137 s)
+PASS  F2a the scan misses the planted zero: the attempt fails the track's acceptance: status converged, bars False, edge True, |s - estimate| 2.12e-03
+PASS  F2b the accepted root is the planted zero (the fallback's): |s - p| 0.00e+00 (bar 1e-09), status converged, bars True, fallback True
+PASS  F2c the fallback secant needs at most 14 evaluations: 6 evaluations
+PASS  F2d the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+4 of 4 planted fallback checks pass
+-- dev/fb539_dev_plant_fboff.log
+F2 planted pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, scan start +0.0e+00 -2.5e-03i away, fallback start 5.98e-07 away (fb_off)
+the first attempt is the record of fb539_dev_plant_down.json, not repeated
+first attempt: s = -1.4366984386e-03 +3.2760470906155e-01i  |s - p| 1.52e-03  evals 42  scan evals 98  edge True  status converged  (0 s)
+PASS  F2a the scan misses the planted zero: the attempt fails the track's acceptance: status converged, bars False, edge True, |s - estimate| 2.12e-03
+FAIL  F2b the accepted root is the planted zero (the fallback's): no accepted root
+FAIL  F2c the fallback secant needs at most 14 evaluations: no fallback run
+PASS  F2d the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+2 of 4 planted fallback checks pass (mutation fb_off)
+-- dev/fb539_dev_plant_other.log
+F2 planted pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, scan start +0.0e+00 -2.5e-03i away, fallback start 6.00e-03 away (start_other)
+the first attempt is the record of fb539_dev_plant_down.json, not repeated
+first attempt: s = -1.4366984386e-03 +3.2760470906155e-01i  |s - p| 1.52e-03  evals 42  scan evals 98  edge True  status converged  (277 s)
+PASS  F2a the scan misses the planted zero: the attempt fails the track's acceptance: status converged, bars False, edge True, |s - estimate| 2.12e-03
+FAIL  F2b the accepted root is the planted zero (the fallback's): |s - p| 8.90e-03 (bar 1e-09), status converged, bars False, fallback True
+FAIL  F2c the fallback secant needs at most 14 evaluations: 42 evaluations
+PASS  F2d the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+2 of 4 planted fallback checks pass (mutation start_other)
+-- dev/fb539_dev_plant_raw.log
+F2 planted pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, scan start +0.0e+00 -2.5e-03i away, fallback start 1.06e-04 away (start_raw)
+the first attempt is the record of fb539_dev_plant_down.json, not repeated
+first attempt: s = -1.4366984386e-03 +3.2760470906155e-01i  |s - p| 1.52e-03  evals 42  scan evals 98  edge True  status converged  (74 s)
+PASS  F2a the scan misses the planted zero: the attempt fails the track's acceptance: status converged, bars False, edge True, |s - estimate| 2.12e-03
+PASS  F2b the accepted root is the planted zero (the fallback's): |s - p| 0.00e+00 (bar 1e-09), status converged, bars True, fallback True
+PASS  F2c the fallback secant needs at most 14 evaluations: 10 evaluations
+PASS  F2d the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+4 of 4 planted fallback checks pass (mutation start_raw)
+-- dev/fb539_dev_plant_up.log
+F2 planted pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, scan start +0.0e+00 +2.5e-03i away, fallback start 5.98e-07 away
+first attempt: s = -2.5475921119e-03 +3.2981440891881e-01i  |s - p| 3.66e-03  evals 42  scan evals 114  edge True  status converged  (1158 s)
+PASS  F2a the scan misses the planted zero: the attempt fails the track's acceptance: status converged, bars False, edge True, |s - estimate| 2.71e-03
+PASS  F2b the accepted root is the planted zero (the fallback's): |s - p| 0.00e+00 (bar 1e-09), status converged, bars True, fallback True
+PASS  F2c the fallback secant needs at most 14 evaluations: 6 evaluations
+PASS  F2d the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+4 of 4 planted fallback checks pass
+-- dev/fb539_dev_real.log
+F1: alpha_0 = 1.01265, the secant alone from +1.3623247246e-04 +3.2108857380265e-01i (corrected), |start - polished root| 5.98e-07
+s = +1.3568958792e-04 +3.2108882571950e-01i  |D| 3.0e-15  last 5.9e-15  evals 6  status converged  (54 s)
+PASS  F1a the root equals the polished root: |s - z0| 6.12e-16 (bar 1e-08), status converged, bars True
+PASS  F1b the secant needs at most 14 evaluations: 6 evaluations
+PASS  F1c the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+3 of 3 fallback checks pass
+-- dev/fb539_dev_real_other.log
+F1: alpha_0 = 1.01265, the secant alone from +1.3623247246e-04 +3.2708857380265e-01i (start_other), |start - polished root| 6.00e-03
+s = -1.7638561672e-03 +3.2850741632402e-01i  |D| 5.6e-03  last 1.1e-04  evals 42  status converged  (302 s)
+FAIL  F1a the root equals the polished root: |s - z0| 7.66e-03 (bar 1e-08), status converged, bars False
+FAIL  F1b the secant needs at most 14 evaluations: 42 evaluations
+PASS  F1c the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+1 of 3 fallback checks pass (mutation start_other)
+-- dev/fb539_dev_real_raw.log
+F1: alpha_0 = 1.01265, the secant alone from +1.8785314327e-04 +3.2099651741712e-01i (start_raw), |start - polished root| 1.06e-04
+s = +1.3568958792e-04 +3.2108882571950e-01i  |D| 3.9e-15  last 6.3e-16  evals 14  status converged  (128 s)
+PASS  F1a the root equals the polished root: |s - z0| 5.00e-16 (bar 1e-08), status converged, bars True
+PASS  F1b the secant needs at most 14 evaluations: 14 evaluations
+PASS  F1c the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+3 of 3 fallback checks pass (mutation start_raw)
+
+==== fallback (addendum 4): official runs logs/fb539_*.log ====
+-- fb539_real rc 0
+F1: alpha_0 = 1.01265, the secant alone from +1.3623247246e-04 +3.2108857380265e-01i (corrected), |start - polished root| 5.98e-07
+s = +1.3568958792e-04 +3.2108882571950e-01i  |D| 3.0e-15  last 5.9e-15  evals 6  status converged  (54 s)
+PASS  F1a the root equals the polished root: |s - z0| 6.12e-16 (bar 1e-08), status converged, bars True
+PASS  F1b the secant needs at most 14 evaluations: 6 evaluations
+PASS  F1c the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+3 of 3 fallback checks pass
+-- fb539_real_start_other rc 1
+F1: alpha_0 = 1.01265, the secant alone from +1.3623247246e-04 +3.2708857380265e-01i (start_other), |start - polished root| 6.00e-03
+s = -1.7638561672e-03 +3.2850741632402e-01i  |D| 5.6e-03  last 1.1e-04  evals 42  status converged  (310 s)
+FAIL  F1a the root equals the polished root: |s - z0| 7.66e-03 (bar 1e-08), status converged, bars False
+FAIL  F1b the secant needs at most 14 evaluations: 42 evaluations
+PASS  F1c the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+1 of 3 fallback checks pass (mutation start_other)
+-- fb539_real_start_raw rc 0
+F1: alpha_0 = 1.01265, the secant alone from +1.8785314327e-04 +3.2099651741712e-01i (start_raw), |start - polished root| 1.06e-04
+s = +1.3568958792e-04 +3.2108882571950e-01i  |D| 3.9e-15  last 6.3e-16  evals 14  status converged  (124 s)
+PASS  F1a the root equals the polished root: |s - z0| 5.00e-16 (bar 1e-08), status converged, bars True
+PASS  F1b the secant needs at most 14 evaluations: 14 evaluations
+PASS  F1c the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+3 of 3 fallback checks pass (mutation start_raw)
+-- fb539_plant_down rc 0
+F2 planted pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, scan start +0.0e+00 -2.5e-03i away, fallback start 5.98e-07 away
+first attempt: s = -1.4366984386e-03 +3.2760470906155e-01i  |s - p| 1.52e-03  evals 42  scan evals 98  edge True  status converged  (1168 s)
+PASS  F2a the scan misses the planted zero: the attempt fails the track's acceptance: status converged, bars False, edge True, |s - estimate| 2.12e-03
+PASS  F2b the accepted root is the planted zero (the fallback's): |s - p| 0.00e+00 (bar 1e-09), status converged, bars True, fallback True
+PASS  F2c the fallback secant needs at most 14 evaluations: 6 evaluations
+PASS  F2d the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+4 of 4 planted fallback checks pass
+-- fb539_plant_down_fb_off rc 1
+F2 planted pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, scan start +0.0e+00 -2.5e-03i away, fallback start 5.98e-07 away (fb_off)
+the first attempt is the record of fb539_plant_down.json, not repeated
+first attempt: s = -1.4366984386e-03 +3.2760470906155e-01i  |s - p| 1.52e-03  evals 42  scan evals 98  edge True  status converged  (0 s)
+PASS  F2a the scan misses the planted zero: the attempt fails the track's acceptance: status converged, bars False, edge True, |s - estimate| 2.12e-03
+FAIL  F2b the accepted root is the planted zero (the fallback's): no accepted root
+FAIL  F2c the fallback secant needs at most 14 evaluations: no fallback run
+PASS  F2d the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+2 of 4 planted fallback checks pass (mutation fb_off)
+-- fb539_plant_down_start_other rc 1
+F2 planted pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, scan start +0.0e+00 -2.5e-03i away, fallback start 6.00e-03 away (start_other)
+the first attempt is the record of fb539_plant_down.json, not repeated
+first attempt: s = -1.4366984386e-03 +3.2760470906155e-01i  |s - p| 1.52e-03  evals 42  scan evals 98  edge True  status converged  (270 s)
+PASS  F2a the scan misses the planted zero: the attempt fails the track's acceptance: status converged, bars False, edge True, |s - estimate| 2.12e-03
+FAIL  F2b the accepted root is the planted zero (the fallback's): |s - p| 8.90e-03 (bar 1e-09), status converged, bars False, fallback True
+FAIL  F2c the fallback secant needs at most 14 evaluations: 42 evaluations
+PASS  F2d the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+2 of 4 planted fallback checks pass (mutation start_other)
+-- fb539_plant_down_start_raw rc 0
+F2 planted pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, scan start +0.0e+00 -2.5e-03i away, fallback start 1.06e-04 away (start_raw)
+the first attempt is the record of fb539_plant_down.json, not repeated
+first attempt: s = -1.4366984386e-03 +3.2760470906155e-01i  |s - p| 1.52e-03  evals 42  scan evals 98  edge True  status converged  (71 s)
+PASS  F2a the scan misses the planted zero: the attempt fails the track's acceptance: status converged, bars False, edge True, |s - estimate| 2.12e-03
+PASS  F2b the accepted root is the planted zero (the fallback's): |s - p| 0.00e+00 (bar 1e-09), status converged, bars True, fallback True
+PASS  F2c the fallback secant needs at most 14 evaluations: 10 evaluations
+PASS  F2d the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+4 of 4 planted fallback checks pass (mutation start_raw)
+-- fb539_plant_up rc 0
+F2 planted pos: p(1.01265) = +3.000000e-05 +3.2721001524e-01i, scan start +0.0e+00 +2.5e-03i away, fallback start 5.98e-07 away
+first attempt: s = -2.5475921119e-03 +3.2981440891881e-01i  |s - p| 3.66e-03  evals 42  scan evals 114  edge True  status converged  (1195 s)
+PASS  F2a the scan misses the planted zero: the attempt fails the track's acceptance: status converged, bars False, edge True, |s - estimate| 2.71e-03
+PASS  F2b the accepted root is the planted zero (the fallback's): |s - p| 0.00e+00 (bar 1e-09), status converged, bars True, fallback True
+PASS  F2c the fallback secant needs at most 14 evaluations: 6 evaluations
+PASS  F2d the star is the one labeled: dac 0.0e+00, dw 9.8e-11
+4 of 4 planted fallback checks pass
+
+==== fallback: comparison F3 (logs/fb539_compare.log, logs/fb539_compare_same.log) ====
+-- fb539_compare
+PASS  F3 real zero: the corrected start needs fewer evaluations than the raw start: corrected 6, raw 14 evaluations, both converged within the bars: True
+PASS  F3 planted zero: the corrected start needs fewer evaluations than the raw start: corrected 6, raw 10 evaluations, both converged within the bars: True
+2 of 2 comparison checks pass
+-- fb539_compare_same
+FAIL  F3 real zero: the corrected start needs fewer evaluations than the raw start: corrected 14, raw 14 evaluations, both converged within the bars: True
+FAIL  F3 planted zero: the corrected start needs fewer evaluations than the raw start: corrected 10, raw 10 evaluations, both converged within the bars: True
+0 of 2 comparison checks pass (mutation same)
+
+==== jobs: wall time and exit status from queue.log (the by-hand and systemd runs are not in it; their wall time is in the logs) ====
+14 jobs; name                                  rc wall (min)
+           devbox_a1.0119                         0        9.3
+           locR-BA_a1.01265                       0       14.0
+           locR-A_a1.01265                        0       14.7
+           locR_a1.01265                          0       15.5
+           locR-BB_a1.01265                       0       11.7
+           locR-B_a1.01265                        0       14.0
+           S2_a1.01265                            0       13.9
+           S2_a1.01265_misplant                   1        0.0
+           S2_a1.01265_reverse                    1        0.0
+           strip_a1.0125                          0       23.0
+           strip_a1.0122                          0       13.2
+           strip_a1.0119                          0       11.4
+           N1_a1.01265                            0       11.5
+           N2_a1.01265                            0       14.3
+
+==== per-box ratios behind graph/ratios539.svg (python3 graph/graph_ratios539.py) ====
+box                count        B        N        X
+locR_a1.01265         +1   145.18    1.284    1.000
+locR-A_a1.01265       +0   110.78    1.224    1.000
+locR-B_a1.01265       +1   243.82    1.264    0.996
+locR-BA_a1.01265      +1   138.99    1.128    0.995
+locR-BB_a1.01265      +0   411.99    1.273    0.995
+S2_a1.01265           +1   114.71    1.257    0.999
+N1_a1.01265           +0   456.16    2.763    1.003
+N2_a1.01265           +0   173.99    1.371    1.000
+strip_a1.0125         +0   303.57    1.747    0.987
+strip_a1.0122         +0    61.07    1.367    0.981
+strip_a1.0119         +0    48.21    1.406    0.999
