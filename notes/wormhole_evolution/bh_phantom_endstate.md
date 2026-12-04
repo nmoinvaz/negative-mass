@@ -204,9 +204,10 @@ climbs as the pulse narrows:
 
 So the zero-width limit, where Hayward & Koyama's null dust opens a wormhole, is not reached by this scaling: what is shown is that a
 phantom pulse of energy about twice the hole's mass leaves a horizon at every width down to 0.00625, and that its size falls more slowly
-than the width there. *Caveat from #522 (below):* code 1 reads a planted hole that shrinks tenfold 2 to 9 % high, without
-converging in h. The hole here shrinks about 340 times, and the bias there is not measured. The excess over strict proportionality
-(0.00176 against 0.00135) needs a bias below 30 % to stand, so the ruling-out is conditional on that bias.
+than the width there. *Caveat from #522 and #546 (below):* code 1 reads shrinking horizons high. Planted holes matched to this
+floor's size and shrink duration read 17 to 25 % high at this h, below the 30 % that would bring 0.00176 down to the decision line
+0.00135. So the ruling-out stands, with a thin margin and an unconverged bias. A floor corrected by those biases would be 0.0014 to
+0.0015.
 
 ## #524: the pulse energy at width 0.0125
 
@@ -249,4 +250,26 @@ bh_vaidya_planted.py check --raw=$RAW/I522-win`; the coordinator's rechecks are 
 Consequences. #516's error bar for r_min (code 1's scatter over its finest three h) is of the size of this bias at a tenfold
 shrink, and all five readings here lie above the truth. The last three floors of #523's width table (w3 = 0.025 to 0.00625) come
 from holes that shrink 110 to 340 times, where the bias is not measured; the claim that strict proportionality fails there is
-conditional on it.
+conditional on it; #546 measures it (below).
+
+## #546: why code 1 reads a shrinking horizon high, and the bias at #523's sizes
+
+Code `bh_vaidya_horizon.py`; raw `I546-mac` (criteria, controls, readings) and `I546-win` (aafd467f, the laptop's tiny-hole runs).
+Output of record: `python3 bh_vaidya_horizon.py checkB --raw=$RAW/I546-win`. *Numerical evidence.*
+
+- **The cause.** The exact event horizon of #522's planted spacetime is computed in ingoing Vaidya form by code that shares only the
+  planted reference ray. Code 1's boundary ray sits 3×10⁻⁷ to 1.3×10⁻⁶ above it early on. Rays outside a horizon leave it at a rate
+  of about (dv/dx+)/(4m), which grows as the hole shrinks, so that offset is amplified into the least-radius bias. Carried by the exact
+  ray equation, it gives the bias of the hole that halves to 1 %. For the tenfold shrink it gives 2.1 to 2.4 times code 1's bias, so
+  code 1 also errs, in the opposite direction, in the strong-field phase (the declared factor-2 test is not met).
+- **The bias at #523's sizes.** Planted holes matched to #523's two smallest floors in shrink (2 M1 = 0.00107, 0.00182 from 0.6) and
+  in shrink duration (dust half-width 0.0056, 0.0112, each halved and doubled) read high at #523's h, 0.0000390625:
+
+| 2 M1 | half the matched width | matched width | twice the matched width |
+|---|---|---|---|
+| 0.00107 | +16.6 % | +24.7 % | +22.1 % |
+| 0.00182 | +14.5 % | +11.4 % | +20.5 % |
+
+  At h = 0.000078125 the same cases read +7.9 to +47.5 %, so the bias changes by up to 27 points between the two h and has not
+  converged. By the rule declared before the runs (below +30 % at all three widths of the smaller hole), #523's ruling-out of
+  strict proportionality stands. The matching of a Vaidya dust to the phantom pulse is an estimate: #523's spacetime is not Vaidya.
