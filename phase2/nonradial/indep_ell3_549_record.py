@@ -70,6 +70,12 @@ def floors(r, key):
                 maxres=float(m.group(6)))
 
 
+def ddir(f):
+    """the noise of D against the direction i D' that a position error along Im s would give: sigma_re/sigma_im vs |Im b|/|Re b|"""
+    b = f['slope']
+    return f"sigma_re/sigma_im {f['sre'] / f['sim']:.3g} vs |Im b|/|Re b| {abs(b.imag) / abs(b.real):.3g} (a position error along Im s)"
+
+
 def vline(r, key):
     out = grep(r.log(key), r'^V549 ')
     return out[0] if out else None
@@ -97,7 +103,7 @@ def main():
         verdict = 'not informative' if n1 and 'not informative' in n1[0] else 'PASS' if n1 and n1[0].endswith('PASS') else 'FAIL'
         print(f"DATA N rtol {rt}: sigma_re {f['sre']:.3e} sigma_im {f['sim']:.3e} floor {f['floor']:.3e} = {f['floor'] / BAR_D:.2f} bar, "
               f"max |res| {f['maxres']:.3e}, resolvable (floor <= bar/3) {f['floor'] <= BAR_D / 3}; N1 {verdict}; |slope| {abs(f['slope']):.3e}, "
-              f"floor/|slope| {f['floor'] / abs(f['slope']):.2e}")
+              f"floor/|slope| {f['floor'] / abs(f['slope']):.2e}; {ddir(f)}")
         if verdict == 'FAIL':
             r.check(f'N1 {rt}', False, 'slope differs from #548 stored evals')
     mut = grep(r.log('m/N1_nolin'), r'^N1 ')
@@ -156,7 +162,7 @@ def main():
     f4 = floors(r, 'p/N4_an')
     if f4:
         print(f"DATA N4: rtol {f4['rtol']:g} sigma_re {f4['sre']:.3e} sigma_im {f4['sim']:.3e} floor {f4['floor']:.3e} = {f4['floor'] / BAR_D:.2f} bar, "
-              f"|slope| {abs(f4['slope']):.3e}, floor/|slope| {f4['floor'] / abs(f4['slope']):.2e}")
+              f"|slope| {abs(f4['slope']):.3e}, floor/|slope| {f4['floor'] / abs(f4['slope']):.2e}; {ddir(f4)}")
     if f4:
         pm4 = math.erfc(BAR_D / (f4['sre'] * math.sqrt(2)))     # noise is along Re D here (sigma_im is 20 times smaller)
         print(f"DATA N4 consistency: noise alone gives P(|D| > bar) about {pm4:.3f} per root (Re D only), {8 * pm4:.2f} expected of 8, "
