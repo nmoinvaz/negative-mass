@@ -193,7 +193,7 @@ EXPECT = [
 # (mutation, check that must fail, extra text that must appear)
 MUT = [('grid_drop', 'GRID', None), ('k_shift', 'K', None), ('n_L40', 'NK', None), ('n_noell', 'NK', None),
        ('z_shift', 'Z60_c03', None), ('sign_neg', 'SIGN_c03', 'DISAGREEMENT'), ('x_ell', 'XK_lo', None), ('xp_shift', 'XP_grow', None),
-       ('xb_ell', 'XB_c04', None), ('xbk_ell', 'XBK_up', None), ('xbp_shift', 'XBP_c04', None), ('xbw_on', 'XBW', None)]
+       ('xb_ell', 'XB_c04', None), ('xb_ell3', 'XB_c03', None), ('xbk_ell', 'XBK_up', None), ('xbp_shift', 'XBP_c04', None), ('xbw_on', 'XBW', None)]
 
 
 def main():

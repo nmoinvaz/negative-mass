@@ -12,7 +12,7 @@ Step 3's route B (README, declared after route A failed X): XB, XBK, XBP, XBW an
 
 Usage:
   python indep_ell3_548_record.py --raw ~/Source/negative-mass-raw --stage A|C|X|all
-         [--mutate grid_drop|k_shift|n_L40|n_noell|z_shift|sign_neg|x_ell|xp_shift|xb_ell|xbk_ell|xbp_shift|xbw_on]
+         [--mutate grid_drop|k_shift|n_L40|n_noell|z_shift|sign_neg|x_ell|xp_shift|xb_ell|xb_ell3|xbk_ell|xbp_shift|xbw_on]
 """
 import argparse, itertools, json, os, re, sys
 
@@ -29,6 +29,7 @@ FIRST_ROW = 103
 XBAR = 1e-8          # X and XK: the ladder cell ends this close
 XPBAR = 1e-10        # XP: the planted zero
 XBPBAR = 1e-9        # XBP: #512's BAR_PLANT
+XBDBAR, XBSTEP = 1e-8, 1e-10     # #512's T.BAR_D and T.BAR_STEP, the root bars of a variant
 TIGHT = 1e-10        # a secant converged: last step below this (the ref6 line says converged=yes)
 REF6 = re.compile(r'^REF6 (?P<tag>\S*) ell=(?P<ell>\d) rtol=(?P<rtol>\S+) rm=(?P<rm>\S+) start=\S+ converged=(?P<conv>yes|no) .*?'
                   r's = (?P<re>[-+0-9.e]+) (?P<im>[-+0-9.e]+)i')
@@ -70,9 +71,11 @@ def readn(log, js):
     if out is None:
         return None
     out['rc'] = rc
-    out['variants'] = []
+    out['variants'], out['vmiss'] = [], 0
     if os.path.exists(js):
-        out['variants'] = [complex(*v['s']) for v in json.load(open(js))['rec'].get('variants', [])]
+        vs = json.load(open(js))['rec'].get('variants', [])
+        out['variants'] = [complex(*v['s']) for v in vs]
+        out['vmiss'] = sum(1 for v in vs if 'absD' in v and not (v['absD'] <= XBDBAR and v['last'] <= XBSTEP))
     return out
 
 
@@ -303,7 +306,7 @@ class Rec(R7.Rec):
         self.check('XBW', n is not None and not n['conv'] and n['status'] == 'window',
                    f"planted cone at c04 with WIN_IM 0.5: status {None if n is None else n['status']}, converged {None if n is None else n['conv']} (want window, not converged)")
         for cid in CANDS:
-            n = self.logn('x_ell_c04' if mutate == 'xb_ell' and cid == 'c04' else cid)
+            n = self.logn('x_ell_c04' if (mutate == 'xb_ell' and cid == 'c04') or (mutate == 'xb_ell3' and cid == 'c03') else cid)
             s60 = c2.get(cid, {}).get('s60')
             d = None if n is None or s60 is None else abs(n['s'] - s60)
             self.check(f'XB_{cid}', n is not None and n['conv'] and d is not None and d <= XBAR,
@@ -318,7 +321,8 @@ class Rec(R7.Rec):
             v5 = c2.get(cid, {}).get('sign')
             g6 = {'growing': 1, 'damped': -1}.get(v6, 0)
             g5 = 1 if v5 == 'resolved, Re s > 0' else -1 if v5 == 'resolved, Re s < 0' else 0
-            self.say(f"XBS {cid}: root Re s {n['s'].real:+.4e}, {len(n['variants'])} variants, spread of Re s {sp:.1e}: #6's needle {v6}; #501 {v5}; "
+            self.say(f"XBS {cid}: root Re s {n['s'].real:+.4e}, {len(n['variants'])} variants ({n['vmiss']} of them miss #512's root bars |D| {XBDBAR:g}, "
+                     f"last step {XBSTEP:g}), spread of Re s {sp:.1e}: #6's needle {v6}; #501 {v5}; "
                      + ('DISAGREEMENT of sign' if g5 * g6 == -1 else 'no disagreement of sign'))
 
     def stage_x_mut_info(self):
@@ -355,7 +359,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--raw', default='~/Source/negative-mass-raw')
     ap.add_argument('--stage', default='all', choices=('A', 'C', 'X', 'all'))
-    ap.add_argument('--mutate', default=None, choices=('grid_drop', 'k_shift', 'n_L40', 'n_noell', 'z_shift', 'sign_neg', 'x_ell', 'xp_shift', 'xb_ell', 'xbk_ell', 'xbp_shift', 'xbw_on'))
+    ap.add_argument('--mutate', default=None, choices=('grid_drop', 'k_shift', 'n_L40', 'n_noell', 'z_shift', 'sign_neg', 'x_ell', 'xp_shift', 'xb_ell', 'xb_ell3', 'xbk_ell', 'xbp_shift', 'xbw_on'))
     a = ap.parse_args()
     r = Rec(a.raw)
     r.mut = a.mutate
