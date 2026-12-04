@@ -215,6 +215,8 @@ def main():
 
     # A4
     R.check('A4', min(dq, da) >= BARS['A4'] * d_new, f"shifts from snap: new80 {d_new:.2e}, qeps {dq:.2e} ({dq / d_new:.0f} x), alpha {da:.2e} ({da / d_new:.0f} x), bar {BARS['A4']:g} x")
+    P("  no bar: wrong-star cells - snap, c03 L=50: " + ', '.join(
+        f"{k} Re s {C[k, 'c03', 50]['s'].real - C['snap', 'c03', 50]['s'].real:+.2e}" for k in ('qeps', 'alpha')))
 
     # ---- #6
     P('\n== #6 roots (rtol 1e-12, tol 1e-14)')
