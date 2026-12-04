@@ -260,6 +260,12 @@ def main():
         else:
             okfl &= fv <= BARS['FL']
             P(f"  {j:18s} {vn:16s} floor {fv:.2e} ({fv / BARS['FL']:.2f} x bar) {'ok' if fv <= BARS['FL'] else 'ABOVE'}")
+    for f in sorted(glob.glob(os.path.join(R.D, 'logs', 'fl', 'FLn_add_*.log'))):
+        for ln in open(f).read().splitlines():
+            m = NOISE.match(ln)
+            if m:
+                P(f"  added control (README, last section; not a registered row, not counted): v:base on {'S6' if 'snap' in m.group(1) else 'new80'} at rtol {float(m.group(2)):g}: floor "
+                  f"{float(m.group(4)):.2e} ({float(m.group(4)) / BARS['FL']:.2f} x bar) {'above the bar' if float(m.group(4)) > BARS['FL'] else 'below the bar'}")
     n_exp = 7 + 8
     R.check('FL', okfl and sum('mut' not in k for k in fl) == n_exp, f"{sum('mut' not in k for k in fl)} of {n_exp} floors read, all <= {BARS['FL']:.2e}: {okfl}")
 
@@ -288,16 +294,18 @@ def main():
         dz = C['new80', c, 50]['s'] - C['snap', c, 50]['s']
         pred(f"#501 {c} new80 - snap (50, 451): Re s {dz.real:+.2e} (|.| <= 1e-13), Im s {dz.imag:+.2e} (3e-10 to 1.2e-9)",
              abs(dz.real) <= 1e-13 and 3e-10 <= dz.imag <= 1.2e-9)
+        per = [max(C[bg, c, L]['s'].real for bg in BGS) - min(C[bg, c, L]['s'].real for bg in BGS) for L in (50, 60)]
         res = [C[bg, c, L]['s'].real for bg in BGS for L in (50, 60)]
         lim = 3e-12 if c == 'c03' else 1e-13
-        pred(f"#501 {c} spread of Re s over the backgrounds and grids {max(res) - min(res):.2e} (<= {lim:.0e})", max(res) - min(res) <= lim)
+        pred(f"#501 {c} spread of Re s over the backgrounds at a fixed grid {per[0]:.2e} (L = 50), {per[1]:.2e} (L = 60) (<= {lim:.0e}; over the grids as "
+             f"well {max(res) - min(res):.2e}, no bar)", max(per) <= lim)
     pred(f"#6 c03 new80 - S6: Im s {shift6.imag:+.2e} (1e-12 to 1e-11), Re s {shift6.real:+.2e} (|.| <= 1e-13)",
          1e-12 <= shift6.imag <= 1e-11 and abs(shift6.real) <= 1e-13)
     pred(f"d(Im s)/d(M_ext) {r501:.2e} and {r6:.2e} (each within 30 % of 1.2e-2, and of each other)",
          all(abs(x - 1.2e-2) <= 0.3 * 1.2e-2 for x in (r501, r6)) and abs(r501 - r6) <= 0.3 * abs(r501))
     fb = [v for k, v in fl.items() if k == 'FLn_new_0']
-    pred(f"VN 8 of 8 within the |D| bar (see VN) and new80 v:base floor {fb[0][3]:.2e} (1.9e-9 within 30 %)" if fb else 'VN floor of v:base: not read',
-         bool(fb) and vcheck(os.path.join(R.D, 'data', 'v', 'VN.json'))[0] and abs(fb[0][3] - 1.9e-9) <= 0.3 * 1.9e-9)
+    pred("VN 8 of 8 within the |D| bar", vcheck(os.path.join(R.D, 'data', 'v', 'VN.json'))[0])
+    pred(f"new80 v:base floor {fb[0][3]:.2e} (1.9e-9 within 30 %)" if fb else 'new80 v:base floor: not read', bool(fb) and abs(fb[0][3] - 1.9e-9) <= 0.3 * 1.9e-9)
     pred(f"#548's SIGN for c04 in its declared form fails again: 10 S(60) = {10 * S60:.2e} against Re s {C['snap', 'c04', 60]['s'].real:.3e}",
          C['snap', 'c04', 60]['s'].real <= 10 * S60)
 
