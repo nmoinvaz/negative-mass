@@ -235,6 +235,17 @@ class Rec(R7.Rec):
                  + '; '.join(f"{cid} yukawa(40) {'n/a' if out[cid]['y40'] is None or out[cid]['s40'] is None else format(abs(out[cid]['y40'] - out[cid]['s40']), '.2e')}, "
                              f"yukawa(60) {'n/a' if out[cid]['y60'] is None or out[cid]['s60'] is None else format(abs(out[cid]['y60'] - out[cid]['s60']), '.2e')}, "
                              f"own(60) {'n/a' if out[cid]['own'] is None or out[cid]['s60'] is None else format(abs(out[cid]['own'] - out[cid]['s60']), '.2e')}" for cid in CANDS))
+        # S(60) is a complex distance; its two components and the range of Re s over every cell, to read SIGN against
+        for cid in CANDS:
+            o = out[cid]
+            r4 = [o[k] for k in ('s541', 's60', 'y60', 'own')]
+            allc = [o[k] for k in ('s40', 's50', 's60', 's541', 'y40', 'y60', 'own')]
+            if None in r4 or None in allc:
+                self.say(f'information: {cid} components of S(60): a cell is missing')
+                continue
+            self.say(f"information: {cid} spread over the four L = 60 cells: Re s {max(s.real for s in r4) - min(s.real for s in r4):.2e}, "
+                     f"Im s {max(s.imag for s in r4) - min(s.imag for s in r4):.2e}; Re s over the {len(allc)} cells of step 2 "
+                     f"from {min(s.real for s in allc):+.3e} to {max(s.real for s in allc):+.3e}")
         return out
 
     # ---- step 3
