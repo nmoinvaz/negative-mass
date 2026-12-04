@@ -1,0 +1,225 @@
+# indep_ell3_548_record.sh d5cdf8f raw 445e43b2
+## record, real logs
+
+## grid: 264 declared starts, 206 from I547-rpi5, 58 from I548-rpi5 (58 declared for this task), (L, N) = (50, 451), snapshot, true1, double raw
+this task: found 58, converged 3, not converged 55; job exits: all 0
+CHECK GRID PASS every declared start has one line (0 missing, 0 not declared)
+not converged (this task): 2.500e-03+7.863e-01i, 7.500e-03+7.863e-01i, 7.500e-03+7.937e-01i, 2.500e-03+8.013e-01i, 7.500e-03+8.013e-01i, 2.500e-03+8.087e-01i, 7.500e-03+8.087e-01i, 2.500e-03+8.163e-01i, 7.500e-03+8.163e-01i, 2.500e-03+8.237e-01i, 7.500e-03+8.237e-01i, 2.500e-03+8.313e-01i, 7.500e-03+8.313e-01i, 2.500e-03+8.387e-01i, 7.500e-03+8.387e-01i, 7.500e-03+8.462e-01i, 7.500e-03+8.538e-01i, 2.500e-03+8.612e-01i, 7.500e-03+8.612e-01i, 2.500e-03+8.688e-01i, 7.500e-03+8.688e-01i, 2.500e-03+8.762e-01i, 7.500e-03+8.762e-01i, 2.500e-03+8.838e-01i, 7.500e-03+8.838e-01i, 2.500e-03+8.912e-01i, 7.500e-03+8.912e-01i, 2.500e-03+8.988e-01i, 7.500e-03+8.988e-01i, 2.500e-03+9.062e-01i, 7.500e-03+9.062e-01i, 2.500e-03+9.137e-01i, 7.500e-03+9.137e-01i, 2.500e-03+9.213e-01i, 7.500e-03+9.213e-01i, 2.500e-03+9.287e-01i, 7.500e-03+9.287e-01i, 2.500e-03+9.363e-01i, 7.500e-03+9.363e-01i, 2.500e-03+9.437e-01i, 7.500e-03+9.437e-01i, 2.500e-03+9.513e-01i, 7.500e-03+9.513e-01i, 2.500e-03+9.587e-01i, 7.500e-03+9.587e-01i, 2.500e-03+9.663e-01i, 7.500e-03+9.663e-01i, 2.500e-03+9.738e-01i, 7.500e-03+9.738e-01i, 2.500e-03+9.812e-01i, 7.500e-03+9.812e-01i, 2.500e-03+9.888e-01i, 7.500e-03+9.888e-01i, 2.500e-03+9.962e-01i, 7.500e-03+9.962e-01i
+
+## K: starts farther than 1e-3 from #6's zeros that end within 1e-8 of #544's (50, 451) cell value
+source: grid of record
+| zero | #544 cell (50, 451) | starts used | hits | nearest hit start | its of the hits |
+|---|---|---|---|---|---|
+| lo | 4.180437873200e-05 +3.969344326172e-02i | 264 | 14 | 0.0042 away | [5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 8, 8, 11, 23]
+| up | 1.360887385624e-06 +2.587111369168e-01i | 264 | 11 | 0.0036 away | [5, 5, 7, 7, 9, 10, 10, 13, 14, 16, 20]
+CHECK K PASS each known zero is found from a start farther than 1e-3 away
+CHECK SZ PASS each known zero is found from at least two starts (the sizing)
+
+## 7 distinct converged zeros (single linkage, radius 1e-07); 0 not within 1e-07 of a #547 cluster
+starts of this task that joined #547 clusters: c05 +2, c07 +1
+
+## N: each distinct zero, stable from L = 50 to (60, 541) within B_STAB = 9.768e-09 (10 x max S(L) of #544 at L = 50, 60: 9.768e-10) and moving under `ell` by more than 0.0001
+| id | n starts | s (50, 451) | Re s | Im s | in region | #544 zero | spread | |s60 - s| | |s_ell - s| | stable | moves | counts as a zero |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| c01 | 14 | 4.180437873229e-05 +3.969344326172e-02i | +4.1804e-05 | 0.039693443 | yes | lo | 3.7e-15 | 6.43e-11 | 2.26e-02 | True | True | yes |
+| c02 | 11 | 1.360887385538e-06 +2.587111369168e-01i | +1.3609e-06 | 0.258711137 | yes | up | 1.0e-15 | 5.26e-12 | n/a | True | True | yes |
+| c03 | 23 | 3.053872822979e-08 +3.877696002731e-01i | +3.0539e-08 | 0.387769600 | yes | - | 1.6e-15 | 6.58e-13 | n/a | True | True | yes |
+| c04 | 15 | 2.424469434673e-09 +5.126371315003e-01i | +2.4245e-09 | 0.512637132 | yes | - | 1.0e-13 | 1.42e-10 | n/a | True | True | yes |
+| c05 | 17 | -7.159000819880e-08 +6.358175610181e-01i | -7.1590e-08 | 0.635817561 | no | - | 1.9e-10 | 1.80e-07 | n/a | False | True | no |
+| c06 | 9 | 9.070978121895e-08 +6.358175610060e-01i | +9.0710e-08 | 0.635817561 | yes | - | 1.2e-10 | 1.80e-07 | n/a | False | True | no |
+| c07 | 5 | -2.242237972799e-08 +7.151323043823e-01i | -2.2422e-08 | 0.715132304 | no | - | 8.4e-10 | n/a | n/a | False | True | no |
+counted as zeros by the N rule: 4 of 7 distinct zeros
+CHECK NK PASS each known zero comes out of the N rule as a zero (the positive control of N)
+CHECK N PASS every new distinct end point has its two confirmation runs (0 new; missing for none)
+
+## step 2: c03 and c04 on L = 40, 50, 60 (#501, snapshot unless the name says own)
+| cand | s(40, 361) | s(50, 451) | s(60, 631) | s(60, 541) #547 | |s40 - s50| | |s60 - s50| | S(60) | S(60) no own | Re s(60, 631) | 10 S(60) | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| c03 | +2.939459042e-08 +0.3877699725i | +3.053872873e-08 +0.3877696003i | +3.053871350e-08 +0.3877696003i | +3.053915576e-08 +0.3877696003i | 3.72e-07 | 2.01e-13 | 6.11e-10 | 5.35e-13 | +3.0539e-08 | 6.11e-09 | resolved, Re s > 0 |
+| c04 | +2.997571024e-09 +0.5126405919i | +2.424468545e-09 +0.5126371315i | +2.424468603e-09 +0.5126371314i | +2.424718121e-09 +0.5126371314i | 3.46e-06 | 1.43e-10 | 7.69e-10 | 2.69e-13 | +2.4245e-09 | 7.69e-09 | not resolved |
+B_STAB = 9.768e-09
+CHECK Z_c03 FAIL max(|s40 - s50|, |s60 - s50|) = 3.72e-07 against B_STAB
+CHECK Z60_c03 PASS |s60 - s50| = 2.01e-13 against B_STAB
+CHECK SIGN_c03 PASS resolved, Re s > 0, Re s +3.054e-08 against 10 S(60) 6.11e-09
+CHECK Z_c04 FAIL max(|s40 - s50|, |s60 - s50|) = 3.46e-06 against B_STAB
+CHECK Z60_c04 PASS |s60 - s50| = 1.43e-10 against B_STAB
+CHECK SIGN_c04 FAIL not resolved, Re s +2.424e-09 against 10 S(60) 7.69e-09
+
+ZK (information): the known zeros under the same Z, #544 cells (snapshot, true1)
+known lo: |s40 - s50| 2.44e-07, |s60(541) - s50| 6.43e-11, B_STAB 9.768e-09
+known up: |s40 - s50| 4.94e-08, |s60(541) - s50| 5.26e-12, B_STAB 9.768e-09
+information: other cells, distance to the candidate's s(60, 631): c03 yukawa(40) 6.10e-07, yukawa(60) 1.22e-16, own(60) 6.11e-10; c04 yukawa(40) 7.35e-06, yukawa(60) 3.29e-14, own(60) 7.69e-10
+information: c03 spread over the four L = 60 cells: Re s 4.42e-13, Im s 6.11e-10; Re s over the 7 cells of step 2 from +2.939e-08 to +3.054e-08
+information: c04 spread over the four L = 60 cells: Re s 2.50e-13, Im s 7.69e-10; Re s over the 7 cells of step 2 from +2.424e-09 to +2.998e-09
+
+## step 3: #6's solver (indep_ell3_548_ref6.py, `polish_zero.py`'s secant on the a1.30 star), ladder rtol {1e-8, 1e-10} x rm {default, 60, 70}
+CHECK XK_lo PASS #6's solver from #544's (60, 541) value ends 5.14e-14 from #6's lo zero (bar 1e-08), cells 6, spread of Re s 1.3e-10, growing
+CHECK XK_up PASS #6's solver from #544's (60, 541) value ends 1.82e-12 from #6's up zero (bar 1e-08), cells 6, spread of Re s 6.7e-12, growing
+CHECK X_c03 FAIL #6's solver converges 8.83e-05 from #501's s(60, 631) (bar 1e-08); ladder 6 cells, converged 0
+  c03 ladder ends: (1e-08, 51.686) +7.709087e-05 +0.3878127502i (not conv), (1e-08, 60.000) +7.657020e-05 +0.3878066933i (not conv), (1e-08, 70.000) +7.923495e-05 +0.3878054240i (not conv), (1e-10, 51.686) +7.709290e-05 +0.3878127504i (not conv), (1e-10, 60.000) +7.657143e-05 +0.3878066932i (not conv), (1e-10, 70.000) +7.923583e-05 +0.3878054240i (not conv)
+  c03 spread of Re s 2.7e-06, spread of Im s 7.3e-06; the RESULT line says growing (not read: cells that did not converge carry no verdict)
+XS c03: #6 None; #501 resolved, Re s > 0; no disagreement of sign
+CHECK X_c04 FAIL #6's solver converges 1.01e-04 from #501's s(60, 631) (bar 1e-08); ladder 6 cells, converged 0
+  c04 ladder ends: (1e-08, 51.686) +1.010928e-04 +0.5126442520i (not conv), (1e-08, 60.000) +1.129490e-04 +0.5126407309i (not conv), (1e-08, 70.000) +2.292109e-04 +0.5126109609i (not conv), (1e-10, 51.686) +1.010968e-04 +0.5126442536i (not conv), (1e-10, 60.000) +1.129771e-04 +0.5126407315i (not conv), (1e-10, 70.000) +2.313866e-04 +0.5126101954i (not conv)
+  c04 spread of Re s 1.3e-04, spread of Im s 3.4e-05; the RESULT line says sign not resolved (not read: cells that did not converge carry no verdict)
+XS c04: #6 None; #501 not resolved; no disagreement of sign
+CHECK XP_grow PASS planted zero (2.4e-09+0.5126j): ends 0.00e+00 away, verdict growing (want growing)
+CHECK XP_damp PASS planted zero (-2.4e-09+0.5126j): ends 0.00e+00 away, verdict damped (want damped)
+CHECK XP_nores PASS planted zero (1e-16+0.5126j): ends 7.66e-26 away, verdict sign not resolved (want sign not resolved)
+
+## step 3, route B: #6's needle polish (indep_ell3_548_needle.py, WIN_IM 0.55), from #501's s(60, 631) of each candidate
+CHECK XBK_up PASS the needle run from #544's (60, 541) cell of the upper zero ends 1.72e-12 from #6's value (bar 1e-08), converged True
+CHECK XBP_c03 PASS planted cone at c03: ends 0.00e+00 from the planted zero (bar 1e-09)
+CHECK XBP_c04 PASS planted cone at c04: ends 0.00e+00 from the planted zero (bar 1e-09)
+CHECK XBW PASS planted cone at c04 with WIN_IM 0.5: status window, converged False (want window, not converged)
+CHECK XB_c03 PASS the needle run ends 5.64e-10 from #501's s(60, 631) (bar 1e-08); status converged, converged True, end +3.053868422e-08 +0.3877696008i
+XBS c03: root Re s +3.0539e-08, 8 variants (4 of them miss #512's root bars |D| 1e-08, last step 1e-10), spread of Re s 2.2e-14: #6's needle growing; #501 resolved, Re s > 0; no disagreement of sign
+CHECK XB_c04 FAIL the needle run ends 4.24e-07 from #501's s(60, 631) (bar 1e-08); status converged, converged False, end -1.570119347e-07 +0.5126375244i
+XBS c04: root Re s -1.5701e-07, 0 variants (0 of them miss #512's root bars |D| 1e-08, last step 1e-10), spread of Re s 0.0e+00: #6's needle not read: not converged; #501 not resolved; no disagreement of sign
+
+information: the `ell` runs (l = 4 in the place of l = 3), one ladder cell each
+  x_ell_lo: not converged at +9.069938e-03 -0.0466476538i
+  x_ell_up: not converged at -1.674335e-02 +0.3393870785i
+  x_ell_c03: not converged at -1.286183e-01 +0.3556169013i
+  x_ell_c04: not converged at -9.723724e-04 +0.5586120762i
+
+## information, compute (the per-start or per-secant times printed in the logs)
+dev: 1 lines, 74 s (0.02 h), longest 74 s
+logs: 70 lines, 10346 s (2.87 h), longest 329 s
+ref6: 40 lines, 6866 s (1.91 h), longest 1445 s
+total 17286 s of the 21600 s cap
+steps 1 and 2: jobs 41, exit 0: 41, nonzero: none
+step 3: jobs 20, exit 0: 11, nonzero: c/c03, c/c04, m/x_ell_lo, m/x_ell_up, m/x_ell_c03, m/x_ell_c04, n/plant_c04_wim05, n/c04, n/x_ell_c04
+SUMMARY FAILED: Z_c03, Z_c04, SIGN_c04, X_c03, X_c04, XB_c04
+record exit 1 (1 on the real data: the failed checks of SUMMARY are results, none is a script error)
+## record --mutate grid_drop, real logs
+CHECK GRID FAIL every declared start has one line (1 missing, 0 not declared)
+SUMMARY FAILED: GRID, Z_c03, Z_c04, SIGN_c04, X_c03, X_c04, XB_c04
+record --mutate grid_drop exit 1 (want 1); CHECK GRID unmutated: PASS
+## record --mutate k_shift, real logs
+CHECK K FAIL each known zero is found from a start farther than 1e-3 away
+SUMMARY FAILED: K, SZ, Z_c03, Z_c04, SIGN_c04, X_c03, X_c04, XB_c04
+record --mutate k_shift exit 1 (want 1); CHECK K unmutated: PASS
+## record --mutate n_L40, real logs
+CHECK NK FAIL each known zero comes out of the N rule as a zero (the positive control of N)
+SUMMARY FAILED: NK, Z_c03, Z_c04, SIGN_c04, X_c03, X_c04, XB_c04
+record --mutate n_L40 exit 1 (want 1); CHECK NK unmutated: PASS
+## record --mutate n_noell, real logs
+CHECK NK FAIL each known zero comes out of the N rule as a zero (the positive control of N)
+SUMMARY FAILED: NK, Z_c03, Z_c04, SIGN_c04, X_c03, X_c04, XB_c04
+record --mutate n_noell exit 1 (want 1); CHECK NK unmutated: PASS
+## record --mutate z_shift, real logs
+CHECK Z60_c03 FAIL |s60 - s50| = 1.00e-06 against B_STAB
+SUMMARY FAILED: Z_c03, Z60_c03, SIGN_c03, Z_c04, Z60_c04, SIGN_c04, X_c03, X_c04, XB_c03, XB_c04
+record --mutate z_shift exit 1 (want 1); CHECK Z60_c03 unmutated: PASS
+## record --mutate sign_neg, real logs
+CHECK SIGN_c03 FAIL resolved, Re s < 0, Re s -3.054e-08 against 10 S(60) 6.11e-09
+SUMMARY FAILED: Z_c03, Z60_c03, SIGN_c03, Z_c04, SIGN_c04, X_c03, X_c04, XB_c03, XB_c04
+record --mutate sign_neg exit 1 (want 1); CHECK SIGN_c03 unmutated: PASS
+## record --mutate x_ell, real logs
+CHECK XK_lo FAIL #6's solver from #544's (60, 541) value ends 8.68e-02 from #6's lo zero (bar 1e-08), cells 6, spread of Re s 1.3e-10, growing
+SUMMARY FAILED: Z_c03, Z_c04, SIGN_c04, XK_lo, XK_up, X_c03, X_c04, XB_c04
+record --mutate x_ell exit 1 (want 1); CHECK XK_lo unmutated: PASS
+## record --mutate xp_shift, real logs
+CHECK XP_grow FAIL planted zero (2.4e-09+0.5126j): ends 1.00e-06 away, verdict growing (want growing)
+SUMMARY FAILED: Z_c03, Z_c04, SIGN_c04, X_c03, X_c04, XP_grow, XP_damp, XP_nores, XB_c04
+record --mutate xp_shift exit 1 (want 1); CHECK XP_grow unmutated: PASS
+## record --mutate xb_ell, real logs
+CHECK XB_c04 FAIL the needle run ends 3.89e-02 from #501's s(60, 631) (bar 1e-08); status window, converged False, end -9.983049351e-03 +0.5502424873i
+SUMMARY FAILED: Z_c03, Z_c04, SIGN_c04, X_c03, X_c04, XB_c04
+record --mutate xb_ell exit 1 (want 1); CHECK XB_c04 unmutated: FAIL
+## record --mutate xb_ell3, real logs
+CHECK XB_c03 FAIL the needle run ends 1.63e-01 from #501's s(60, 631) (bar 1e-08); status window, converged False, end -9.983049351e-03 +0.5502424873i
+SUMMARY FAILED: Z_c03, Z_c04, SIGN_c04, X_c03, X_c04, XB_c03, XB_c04
+record --mutate xb_ell3 exit 1 (want 1); CHECK XB_c03 unmutated: PASS
+## record --mutate xbk_ell, real logs
+CHECK XBK_up FAIL the needle run from #544's (60, 541) cell of the upper zero ends 2.92e-01 from #6's value (bar 1e-08), converged False
+SUMMARY FAILED: Z_c03, Z_c04, SIGN_c04, X_c03, X_c04, XBK_up, XB_c04
+record --mutate xbk_ell exit 1 (want 1); CHECK XBK_up unmutated: PASS
+## record --mutate xbp_shift, real logs
+CHECK XBP_c04 FAIL planted cone at c04: ends 1.00e-06 from the planted zero (bar 1e-09)
+SUMMARY FAILED: Z_c03, Z_c04, SIGN_c04, X_c03, X_c04, XBP_c04, XB_c04
+record --mutate xbp_shift exit 1 (want 1); CHECK XBP_c04 unmutated: PASS
+## record --mutate xbw_on, real logs
+CHECK XBW FAIL planted cone at c04 with WIN_IM 0.5: status converged, converged True (want window, not converged)
+SUMMARY FAILED: Z_c03, Z_c04, SIGN_c04, X_c03, X_c04, XBW, XB_c04
+record --mutate xbw_on exit 1 (want 1); CHECK XBW unmutated: PASS
+## record against planted logs
+record on planted logs: exit 1 (want 1: SIGN_c04 fails by design)
+E1 ok: GRID passes: all 264 declared starts have a line
+E2 ok: K, SZ and NK pass on the merged grid
+E3 ok: eight distinct zeros: lo, up, C3, C4, Z2, Z3 and the new Z4, Z5; two of them new
+E4 ok: the new starts at Im 0.90 to 0.93 joined c04
+E5 ok: N passes: both new end points have their confirmation runs
+E6 ok: Z4 counted, Z5 not (unstable): 5 of 8 counted (lo, up, C3, C4, Z4)
+E7 ok: Z fails for c03 (L = 40 moves 3e-7) and passes for c04
+E8 ok: Z60 passes for both
+E9 ok: SIGN resolved for c03, not resolved for c04
+E10 ok: XK passes for both known zeros
+E11 ok: X passes for both candidates
+E12 ok: XP passes for the three planted secants
+E13 ok: XS: no disagreement of sign
+E14 ok: XBK, XBP and XBW pass
+E15 ok: XB passes for both candidates
+E16 ok: XBS: c03 growing, c04 not resolved from the 9 values of the needle runs
+mutation grid_drop: exit 1 (want 1), CHECK GRID FAIL present True: ok
+mutation k_shift: exit 1 (want 1), CHECK K FAIL present True: ok
+mutation n_L40: exit 1 (want 1), CHECK NK FAIL present True: ok
+mutation n_noell: exit 1 (want 1), CHECK NK FAIL present True: ok
+mutation z_shift: exit 1 (want 1), CHECK Z60_c03 FAIL present True: ok
+mutation sign_neg: exit 1 (want 1), CHECK SIGN_c03 FAIL present True, DISAGREEMENT present True: ok
+mutation x_ell: exit 1 (want 1), CHECK XK_lo FAIL present True: ok
+mutation xp_shift: exit 1 (want 1), CHECK XP_grow FAIL present True: ok
+mutation xb_ell: exit 1 (want 1), CHECK XB_c04 FAIL present True: ok
+mutation xb_ell3: exit 1 (want 1), CHECK XB_c03 FAIL present True: ok
+mutation xbk_ell: exit 1 (want 1), CHECK XBK_up FAIL present True: ok
+mutation xbp_shift: exit 1 (want 1), CHECK XBP_c04 FAIL present True: ok
+mutation xbw_on: exit 1 (want 1), CHECK XBW FAIL present True: ok
+planted work folder /tmp/claude-1000/s/539304141160/scratchpad/i548_planted_1381151
+PLANTED all expectations hold
+planted exit 0 (want 0)
+## check I: imports of the scripts of steps 1 and 2
+data_graphs.py: (no local imports)
+indep_ell3_544.py: indep_polar501
+indep_ell3_544_record.py: (no local imports)
+indep_ell3_547_grid.py: (no local imports)
+indep_ell3_547_record.py: indep_ell3_544_record, indep_ell3_547_grid
+indep_ell3_547_record_planted.py: indep_ell3_547_grid, indep_ell3_547_record
+indep_ell3_548_graph.py: data_graphs, indep_ell3_547_grid, indep_ell3_548_record
+indep_ell3_548_jobs.py: indep_ell3_547_grid
+indep_ell3_548_record.py: indep_ell3_544_record, indep_ell3_547_grid, indep_ell3_547_record, indep_ell3_548_jobs
+indep_ell3_548_record_planted.py: indep_ell3_544_record, indep_ell3_547_grid, indep_ell3_547_record, indep_ell3_547_record_planted, indep_ell3_548_jobs
+indep_polar501.py: indep_polar501_bg, indep_polar501_coef
+indep_polar501_bg.py: (no local imports)
+indep_polar501_coef.py: (no local imports)
+CHECK I PASS 13 local scripts in the closure
+imports exit 0 (want 0)
+FORBIDDEN polar_solver
+CHECK I FAIL 16 local scripts in the closure
+imports --plant polar_solver exit 1 (want 1)
+FORBIDDEN compact_polar
+FORBIDDEN compact_polar_zero366
+FORBIDDEN polar_solver
+CHECK I FAIL 20 local scripts in the closure
+imports --plant compact_polar_zero366 exit 1 (want 1)
+## graph table
+class                          starts
+lower zero of #6                   14
+upper zero of #6                   11
+other zero (N rule)                38
+other converged, not a zero        31
+not converged                     170
+  id   n         Re s         Im s   |s60-s| |s_ell-s| zero
+ c01  14   4.1804e-05  0.039693443  6.43e-11  2.26e-02  yes
+ c02  11   1.3609e-06  0.258711137  5.26e-12       n/a  yes
+ c03  23   3.0539e-08  0.387769600  6.58e-13       n/a  yes
+ c04  15   2.4245e-09  0.512637132  1.42e-10       n/a  yes
+ c05  17  -7.1590e-08  0.635817561  1.80e-07       n/a   no
+ c06   9   9.0710e-08  0.635817561  1.80e-07       n/a   no
+ c07   5  -2.2422e-08  0.715132304       n/a       n/a   no
+svg /home/nathan/Source/negative-mass-raw/I548-rpi5/graph/indep_ell3_548_search.svg
+ cand  Re s(60, 631)     S(60)  10 S(60) cells off axes verdict
+  c03    +3.0539e-08  6.11e-10  6.11e-09    14        6 resolved, Re s > 0
+  c04    +2.4245e-09  7.69e-10  7.69e-09    13        6 not resolved
+svg /home/nathan/Source/negative-mass-raw/I548-rpi5/graph/indep_ell3_548_cells.svg
+graph exit 0 (want 0)
