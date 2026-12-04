@@ -22,40 +22,49 @@ COMMIT = opts.get("commit", "unrecorded")
 FLOORD = 1e-12            # plotted floor for a distance of 0
 
 rec = Rec(RAWROOT)
-zeros = [("lower zero (s6 = 4.18e-5 + 0.0397 i)", "lo", SERIES[0]), ("upper zero (s6 = 1.36e-6 + 0.2587 i)", "up", SERIES[1])]
+zeros = [("lower zero, s6 = 4.18e-5 + 0.0397 i", "lo", SERIES[0]), ("upper zero, s6 = 1.36e-6 + 0.2587 i", "up", SERIES[1])]
 shape = {"y": "circle", "t": "square"}
 cells = [(k, bg, tl) for k in KN for bg in BGS for tl in TLS]
 rows, missing = [], []
 for name, z, col in zeros:
     t = rec.ladder(z)
     for L in LADDER:
-        for i, (k, bg, tl) in enumerate(cells):
+        for (k, bg, tl) in cells:
             s, path = t[(L, k, bg, tl)]
             if s is None:
                 missing.append((z, L, k * L + 1, bg, tl))
                 continue
-            dx = (i - (len(cells) - 1) / 2) * 3.2 + (-9 if z == "lo" else 9)
+            # left to right within an L: N = 9 L + 1 snapshot, own, N = 12 L + 1 snapshot, own; the two tails 4 px apart
+            dx = ((KN.index(k) * 2 + BGS.index(bg)) - 1.5) * 10 + (4 if tl == "t" else -4)
             rows.append((name, z, col, L, k * L + 1, bg, tl, path, s, abs(s - S6[z]), dx))
 
-W, X0, Y0, PW, PH = 680, 90, 72, 500, 320
+W, X0, PW, PH, GAP = 680, 90, 500, 170, 64
 svg = Svg(W)
 caption(svg, 16, 22, "distance of #501's l = 3 zeros from #6's, alpha_0 = 1.30, against L",
-        "one marker per converged cell; circle: yukawa tail, square: true1 tail; 8 cells per L and zero; smaller is better")
-xmap, ymap = axes(svg, X0, Y0, PW, PH, (25, 75), (1e-12, 1e-3, "log"), "box length L (units of r)", "|s - s6| (units of s)",
-                  xfmt=lambda v: f"{v:g}" if v in (30, 40, 50, 60, 70) else "",
-                  yfmt=lambda v: f"{v:.0e}" if f"{v:.0e}".startswith("1e") else "")
-for name, z, col, L, N, bg, tl, path, s, d, dx in rows:
-    marker(svg, shape[tl], xmap(L) + dx, ymap(max(d, FLOORD)), col,
-           f"{z} L = {L}, N = {N}, {bg}, {'true1' if tl == 't' else 'yukawa'}, {path}: s = {s.real:.9e} {s.imag:+.9e}i, {d:.3e}")
-for name, z, col in zeros:
+        "per L, left to right: N = 9 L + 1 snapshot, own star, N = 12 L + 1 snapshot, own star; circle: yukawa, square: true1")
+bottom = 0
+for pi, (name, z, col) in enumerate(zeros):
+    Y0 = 72 + pi * (PH + GAP)
+    xmap, ymap = axes(svg, X0, Y0, PW, PH, (25, 75), (1e-12, 1e-3, "log"),
+                      "box length L (units of r)", f"|s - s6| (units of s), {name.split()[0]}",
+                      xfmt=lambda v: f"{v:g}" if v in (30, 40, 50, 60, 70) else "",
+                      yfmt=lambda v: f"{v:.0e}" if f"{v:.0e}".startswith("1e") else "")
+    for r in rows:
+        if r[1] != z:
+            continue
+        marker(svg, shape[r[6]], xmap(r[3]) + r[10], ymap(max(r[9], FLOORD)), col,
+               f"{z} L = {r[3]}, N = {r[4]}, {r[5]}, {'true1' if r[6] == 't' else 'yukawa'}, {r[7]}: "
+               f"s = {r[8].real:.9e} {r[8].imag:+.9e}i, {r[9]:.3e}")
     base = [r for r in rows if r[1] == z and r[3] == max(LADDER) and r[4] == 9 * max(LADDER) + 1 and r[5] == "snap" and r[6] == "t"]
     if base:
-        callout(svg, xmap(base[0][3]) + base[0][10], ymap(max(base[0][9], FLOORD)), f"{base[0][9]:.1e}", dx=26 if z == "lo" else -26, dy=-26)
-better_hint(svg, X0, Y0, PW, PH, where="right", label="smaller", reverse=True)
-legend(svg, X0 + PW, Y0 - 12, [(n, c) for n, _, c in zeros])
-warn = [f"{len(missing)} cells not converged, not drawn"] if missing else []
+        callout(svg, xmap(base[0][3]) + base[0][10], ymap(max(base[0][9], FLOORD)), f"{base[0][9]:.1e}", dx=-30, dy=-26)
+    svg.text(X0 + 8, Y0 + 14, name, size=11, fill=col)
+    bottom = Y0 + PH
+    if pi == 0:
+        better_hint(svg, X0, Y0, PW, PH, where="right", label="smaller", reverse=True)
+warn = [f"{len(missing)} cells (all of L = 30) not converged, not drawn"] if missing else []
 H = footnote(svg, [f"indep_ell3_544.py {COMMIT}", "#6 zeros: I505-rpi5, I512-rpi5"],
-             host_specs() or "rpi5-ubuntu (Pi 5, 8 GB)", warn, Y0 + PH + 44, repo_url="https://github.com/nmoinvaz/negative-mass")
+             host_specs() or "rpi5-ubuntu (Pi 5, 8 GB)", warn, bottom + 44, repo_url="https://github.com/nmoinvaz/negative-mass")
 os.makedirs(os.path.dirname(SVG), exist_ok=True)
 open(SVG, "w").write(svg.finish(H))
 
