@@ -1,0 +1,291 @@
+# indep_ell3_544_record.sh beb35cd raw c6f25bc9
+## record, real logs
+## C1: l = 2, snapshot, yukawa, against #501's logs at the same cell (bar 1e-8)
+| cell | s here | s #501 | dist | converged |
+|---|---|---|---|---|
+| (50, 451) | 9.926837643743e-05 +1.906807286389e-02i | 9.926837643706e-05 +1.906807286389e-02i | 3.70e-16 | True |
+| (50, 601) | 9.926837664495e-05 +1.906807288861e-02i | 9.926837664484e-05 +1.906807288861e-02i | 1.10e-16 | True |
+| (60, 541) | 9.926838544133e-05 +1.906807296608e-02i | 9.926838544073e-05 +1.906807296608e-02i | 6.00e-16 | True |
+| (60, 721) | 9.926837661459e-05 +1.906807288497e-02i | 9.926837661250e-05 +1.906807288497e-02i | 2.09e-15 | True |
+| (70, 631) | 9.926838624664e-05 +1.906807291961e-02i | 9.926838624731e-05 +1.906807291961e-02i | 6.70e-16 | True |
+| (70, 841) | 9.926837689039e-05 +1.906807289569e-02i | 9.926837688887e-05 +1.906807289569e-02i | 1.52e-15 | True |
+CHECK C1 PASS every control cell within 1e-8 of #501's zero
+C2 (50, 451): 9.926840118485e-05 +1.906807428664e-02i vs 9.926840118489e-05 +1.906807428664e-02i dist 4.00e-17
+C2 (60, 541): 9.926840804518e-05 +1.906807430484e-02i vs 9.926840804536e-05 +1.906807430485e-02i dist 1.00e-14
+CHECK C2 PASS within 1e-8 of the earlier zero at both cells
+C3 (50, 451): 9.926840118116e-05 +1.906807428647e-02i vs 9.926840118150e-05 +1.906807428647e-02i dist 3.40e-16
+C3 (60, 541): 9.926840804451e-05 +1.906807430485e-02i vs 9.926840804475e-05 +1.906807430485e-02i dist 2.40e-16
+CHECK C3 PASS within 1e-8 of the earlier zero at both cells
+CHECK C1m_qsign PASS the C1 test on the mutated run fails as required: converged=True dist 2.28e-01
+CHECK C1m_ell PASS the C1 test on the mutated run fails as required: converged=False dist 4.47e-02
+## information, l = 2, snapshot, yukawa (no #501 value at the cell)
+info (30, 271): 5.168437568511e-04 -2.326409816010e-01i conv True dist from #501 (60, 541) 2.52e-01
+info (30, 361): 7.430525382260e-04 +3.642883614098e-01i conv True dist from #501 (60, 541) 3.45e-01
+info (40, 361): 9.931367257444e-05 +1.907041332816e-02i conv True dist from #501 (60, 541) 2.34e-06
+info (40, 481): 9.931367256710e-05 +1.907041332778e-02i conv True dist from #501 (60, 541) 2.34e-06
+
+## information, L = 30: every attempt, per start (a converged end point that is not near the start is another zero)
+| N | background | tail | path | start | converged | near | end point |
+|---|---|---|---|---|---|---|---|
+| 271 | snap | yukawa | raw | lo | False | False | 1.320099110e-02 +1.909627734e-02i |
+| 271 | snap | yukawa | raw | up | True | False | 3.490668608e-04 +2.766282817e-01i |
+| 271 | snap | yukawa | equil | lo | False | False | -8.022114522e-03 +1.372297458e+00i |
+| 271 | snap | yukawa | equil | up | False | False | -9.253149826e-03 +2.734801526e-01i |
+| 271 | snap | yukawa | quad | lo | False | False | -8.630522248e-03 +1.348574655e+00i |
+| 271 | snap | yukawa | quad | up | True | False | 3.490668608e-04 +2.766282817e-01i |
+| 271 | snap | true1 | raw | lo | False | False | -2.055349895e-02 +9.741573618e-02i |
+| 271 | snap | true1 | raw | up | True | False | 3.874914929e-04 +2.752520581e-01i |
+| 271 | snap | true1 | equil | lo | True | False | 3.874914929e-04 +2.752520581e-01i |
+| 271 | snap | true1 | equil | up | True | False | 3.874914929e-04 +2.752520581e-01i |
+| 271 | own | yukawa | raw | lo | False | False | 1.321195258e-02 +1.909320241e-02i |
+| 271 | own | yukawa | raw | up | True | False | 3.490668753e-04 +2.766282811e-01i |
+| 271 | own | yukawa | equil | lo | False | False | 7.053384989e-03 +1.399001310e+00i |
+| 271 | own | yukawa | equil | up | False | False | -8.002927541e-03 +2.762478472e-01i |
+| 271 | own | true1 | raw | lo | False | False | 1.678872490e-02 +5.722411691e-02i |
+| 271 | own | true1 | raw | up | True | False | 3.874915085e-04 +2.752520574e-01i |
+| 271 | own | true1 | equil | lo | True | False | 3.874915085e-04 +2.752520574e-01i |
+| 271 | own | true1 | equil | up | True | False | 3.874915085e-04 +2.752520574e-01i |
+| 361 | snap | yukawa | raw | lo | False | False | -7.844046849e-03 +1.882980330e-01i |
+| 361 | snap | yukawa | raw | up | True | False | 3.490668613e-04 +2.766282817e-01i |
+| 361 | snap | yukawa | equil | lo | False | False | -8.553616814e-03 +2.717561903e-01i |
+| 361 | snap | yukawa | equil | up | True | False | 3.490668613e-04 +2.766282817e-01i |
+| 361 | snap | yukawa | quad | lo | True | False | 3.490668613e-04 +2.766282817e-01i |
+| 361 | snap | yukawa | quad | up | True | False | 3.490668613e-04 +2.766282817e-01i |
+| 361 | snap | true1 | raw | lo | False | False | -8.437114498e-03 +1.938206646e-01i |
+| 361 | snap | true1 | raw | up | True | False | 3.874914933e-04 +2.752520581e-01i |
+| 361 | snap | true1 | equil | lo | False | False | -8.181275965e-03 +2.303124173e-01i |
+| 361 | snap | true1 | equil | up | True | False | 3.874914933e-04 +2.752520581e-01i |
+| 361 | own | yukawa | raw | lo | False | False | -7.843180086e-03 +1.882308984e-01i |
+| 361 | own | yukawa | raw | up | True | False | 3.490668753e-04 +2.766282811e-01i |
+| 361 | own | yukawa | equil | lo | False | False | -1.035544476e-02 +2.274099244e-01i |
+| 361 | own | yukawa | equil | up | False | False | -7.971504270e-03 +2.790421132e-01i |
+| 361 | own | true1 | raw | lo | False | False | -8.427235171e-03 +1.938449316e-01i |
+| 361 | own | true1 | raw | up | True | False | 3.874915085e-04 +2.752520574e-01i |
+| 361 | own | true1 | equil | lo | False | False | -8.150580730e-03 +2.303422963e-01i |
+| 361 | own | true1 | equil | up | True | False | 3.874915085e-04 +2.752520574e-01i |
+tail difference of the L = 30, N = 361, snapshot raw end point of the upper start (yukawa against true1): 1.38e-03
+
+## lo zero: ladder against s6 = 4.180442908036e-05 +3.969344362699e-02i
+| L | N | background | tail | s | path | dist to s6 |
+|---|---|---|---|---|---|---|
+| 30 | 271 | snap | yukawa | not converged | | |
+| 30 | 271 | snap | true1 | not converged | | |
+| 30 | 271 | own | yukawa | not converged | | |
+| 30 | 271 | own | true1 | not converged | | |
+| 30 | 361 | snap | yukawa | not converged | | |
+| 30 | 361 | snap | true1 | not converged | | |
+| 30 | 361 | own | yukawa | not converged | | |
+| 30 | 361 | own | true1 | not converged | | |
+| 40 | 361 | snap | yukawa | 4.181191983856e-05 +3.969478856203e-02i | raw | 1.34e-06 |
+| 40 | 361 | snap | true1 | 4.180340964270e-05 +3.969319938117e-02i | raw | 2.44e-07 |
+| 40 | 361 | own | yukawa | 4.181192415599e-05 +3.969478952017e-02i | raw | 1.35e-06 |
+| 40 | 361 | own | true1 | 4.180341396148e-05 +3.969320033960e-02i | raw | 2.43e-07 |
+| 40 | 481 | snap | yukawa | 4.181191983602e-05 +3.969478856175e-02i | raw | 1.34e-06 |
+| 40 | 481 | snap | true1 | 4.180340964182e-05 +3.969319938090e-02i | raw | 2.44e-07 |
+| 40 | 481 | own | yukawa | 4.181192415679e-05 +3.969478952021e-02i | raw | 1.35e-06 |
+| 40 | 481 | own | true1 | 4.180341396355e-05 +3.969320033965e-02i | raw | 2.43e-07 |
+| 50 | 451 | snap | yukawa | 4.180437873248e-05 +3.969344326183e-02i | raw | 3.69e-10 |
+| 50 | 451 | snap | true1 | 4.180437873200e-05 +3.969344326172e-02i | raw | 3.69e-10 |
+| 50 | 451 | own | yukawa | 4.180438279936e-05 +3.969344421971e-02i | raw | 5.95e-10 |
+| 50 | 451 | own | true1 | 4.180438279876e-05 +3.969344421959e-02i | raw | 5.94e-10 |
+| 50 | 601 | snap | yukawa | 4.180437865590e-05 +3.969344327775e-02i | raw | 3.53e-10 |
+| 50 | 601 | snap | true1 | 4.180437865563e-05 +3.969344327764e-02i | raw | 3.53e-10 |
+| 50 | 601 | own | yukawa | 4.180438262961e-05 +3.969344421741e-02i | raw | 5.92e-10 |
+| 50 | 601 | own | true1 | 4.180438262795e-05 +3.969344421730e-02i | raw | 5.92e-10 |
+| 60 | 541 | snap | yukawa | 4.180438667274e-05 +3.969344332556e-02i | raw | 3.04e-10 |
+| 60 | 541 | snap | true1 | 4.180438667497e-05 +3.969344332555e-02i | raw | 3.04e-10 |
+| 60 | 541 | own | yukawa | 4.180439015704e-05 +3.969344425135e-02i | raw | 6.26e-10 |
+| 60 | 541 | own | true1 | 4.180439015675e-05 +3.969344425135e-02i | raw | 6.26e-10 |
+| 60 | 721 | snap | yukawa | 4.180437866797e-05 +3.969344327464e-02i | raw | 3.56e-10 |
+| 60 | 721 | snap | true1 | 4.180437866797e-05 +3.969344327464e-02i | raw | 3.56e-10 |
+| 60 | 721 | own | yukawa | 4.180438218988e-05 +3.969344420771e-02i | raw | 5.83e-10 |
+| 60 | 721 | own | true1 | 4.180438218914e-05 +3.969344420771e-02i | raw | 5.83e-10 |
+| 70 | 631 | snap | yukawa | 4.180438895258e-05 +3.969344329375e-02i | raw | 3.36e-10 |
+| 70 | 631 | snap | true1 | 4.180438895030e-05 +3.969344329375e-02i | raw | 3.36e-10 |
+| 70 | 631 | own | yukawa | 4.180439194979e-05 +3.969344424954e-02i | raw | 6.24e-10 |
+| 70 | 631 | own | true1 | 4.180439195047e-05 +3.969344424954e-02i | raw | 6.24e-10 |
+| 70 | 841 | snap | yukawa | 4.180437879327e-05 +3.969344328083e-02i | raw | 3.50e-10 |
+| 70 | 841 | snap | true1 | 4.180437879480e-05 +3.969344328083e-02i | raw | 3.50e-10 |
+| 70 | 841 | own | yukawa | 4.180438164264e-05 +3.969344420186e-02i | raw | 5.77e-10 |
+| 70 | 841 | own | true1 | 4.180438164187e-05 +3.969344420186e-02i | raw | 5.77e-10 |
+
+replicate set complete (8 of 8) by L: 30: False, 40: True, 50: True, 60: True, 70: True
+| L | converged cells | S(L) | S4 (true tail) | base cell s | dist to s6 | move from L - 10 |
+|---|---|---|---|---|---|---|
+| 30 | 0 of 8 | 0.00e+00 | 0.00e+00 | n/a | n/a | n/a |
+| 40 | 8 of 8 | 1.59e-06 | 9.59e-10 | 4.180340964270e-05 +3.969319938117e-02i | 2.44e-07 | n/a |
+| 50 | 8 of 8 | 9.58e-10 | 9.58e-10 | 4.180437873200e-05 +3.969344326172e-02i | 3.69e-10 | 2.44e-07 |
+| 60 | 8 of 8 | 9.77e-10 | 9.77e-10 | 4.180438667497e-05 +3.969344332555e-02i | 3.04e-10 | 6.43e-11 |
+| 70 | 8 of 8 | 9.69e-10 | 9.69e-10 | 4.180438895030e-05 +3.969344329375e-02i | 3.36e-10 | 3.19e-11 |
+
+L* = 70, s* = 4.180438895030e-05 +3.969344329375e-02i, S = 9.688e-10, T = 3.189e-11, |s* - s6| = 3.356e-10, snapshot / yukawa double cells 8
+CHECK Z_lo PASS (a) snapshot/yukawa double cells 8 >= 2; (b) |s* - s6| 3.356e-10 <= S + T = 1.001e-09
+CHECK SIGN_lo PASS Re s* = 4.1804e-05 > 10 S = 9.688e-09
+spread at L* by factor: N 4.88e-11, tail 2.28e-15, background (snapshot vs own star) 9.56e-10
+Re s over all 32 converged cells: min 4.1803e-05, all > 0: True; over the 24 cells at L >= 50: 4.180438e-05 to 4.180439e-05; Im s 0.039693443 to 0.039693444
+base cell snap: Re s - Re s6 = -4.01e-11, Im s - Im s6 = -3.33e-10
+base cell own: Re s - Re s6 = -3.71e-11, Im s - Im s6 = +6.23e-10
+
+## up zero: ladder against s6 = 1.360884921062e-06 +2.587111372966e-01i
+| L | N | background | tail | s | path | dist to s6 |
+|---|---|---|---|---|---|---|
+| 30 | 271 | snap | yukawa | not converged | | |
+| 30 | 271 | snap | true1 | not converged | | |
+| 30 | 271 | own | yukawa | not converged | | |
+| 30 | 271 | own | true1 | not converged | | |
+| 30 | 361 | snap | yukawa | not converged | | |
+| 30 | 361 | snap | true1 | not converged | | |
+| 30 | 361 | own | yukawa | not converged | | |
+| 30 | 361 | own | true1 | not converged | | |
+| 40 | 361 | snap | yukawa | 1.358285294904e-06 +2.587112969910e-01i | raw | 1.60e-07 |
+| 40 | 361 | snap | true1 | 1.357452578263e-06 +2.587111862406e-01i | raw | 4.91e-08 |
+| 40 | 361 | own | yukawa | 1.358285930801e-06 +2.587112974721e-01i | raw | 1.60e-07 |
+| 40 | 361 | own | true1 | 1.357453214312e-06 +2.587111867217e-01i | raw | 4.95e-08 |
+| 40 | 481 | snap | yukawa | 1.358285307383e-06 +2.587112969910e-01i | raw | 1.60e-07 |
+| 40 | 481 | snap | true1 | 1.357452590709e-06 +2.587111862407e-01i | raw | 4.91e-08 |
+| 40 | 481 | own | yukawa | 1.358285931673e-06 +2.587112974721e-01i | raw | 1.60e-07 |
+| 40 | 481 | own | true1 | 1.357453215019e-06 +2.587111867217e-01i | raw | 4.95e-08 |
+| 50 | 451 | snap | yukawa | 1.360887385407e-06 +2.587111369168e-01i | raw | 3.80e-10 |
+| 50 | 451 | snap | true1 | 1.360887385624e-06 +2.587111369168e-01i | raw | 3.80e-10 |
+| 50 | 451 | own | yukawa | 1.360887942336e-06 +2.587111374003e-01i | raw | 1.04e-10 |
+| 50 | 451 | own | true1 | 1.360887941322e-06 +2.587111374002e-01i | raw | 1.04e-10 |
+| 50 | 601 | snap | yukawa | 1.360887489780e-06 +2.587111369191e-01i | raw | 3.77e-10 |
+| 50 | 601 | snap | true1 | 1.360887489793e-06 +2.587111369191e-01i | raw | 3.77e-10 |
+| 50 | 601 | own | yukawa | 1.360888003455e-06 +2.587111374003e-01i | raw | 1.04e-10 |
+| 50 | 601 | own | true1 | 1.360888003527e-06 +2.587111374003e-01i | raw | 1.04e-10 |
+| 60 | 541 | snap | yukawa | 1.360886586404e-06 +2.587111369220e-01i | raw | 3.75e-10 |
+| 60 | 541 | snap | true1 | 1.360886585414e-06 +2.587111369220e-01i | raw | 3.75e-10 |
+| 60 | 541 | own | yukawa | 1.360887129682e-06 +2.587111374026e-01i | raw | 1.06e-10 |
+| 60 | 541 | own | true1 | 1.360887130078e-06 +2.587111374026e-01i | raw | 1.06e-10 |
+| 60 | 721 | snap | yukawa | 1.360887483788e-06 +2.587111369186e-01i | raw | 3.78e-10 |
+| 60 | 721 | snap | true1 | 1.360887485061e-06 +2.587111369186e-01i | raw | 3.78e-10 |
+| 60 | 721 | own | yukawa | 1.360888045135e-06 +2.587111374003e-01i | raw | 1.04e-10 |
+| 60 | 721 | own | true1 | 1.360888044201e-06 +2.587111374003e-01i | raw | 1.04e-10 |
+| 70 | 631 | snap | yukawa | 1.360890525068e-06 +2.587111369165e-01i | raw | 3.80e-10 |
+| 70 | 631 | snap | true1 | 1.360890524638e-06 +2.587111369165e-01i | raw | 3.80e-10 |
+| 70 | 631 | own | yukawa | 1.360891070403e-06 +2.587111374019e-01i | raw | 1.05e-10 |
+| 70 | 631 | own | true1 | 1.360891070626e-06 +2.587111374019e-01i | raw | 1.05e-10 |
+| 70 | 841 | snap | yukawa | 1.360887479560e-06 +2.587111369195e-01i | raw | 3.77e-10 |
+| 70 | 841 | snap | true1 | 1.360887481544e-06 +2.587111369195e-01i | raw | 3.77e-10 |
+| 70 | 841 | own | yukawa | 1.360888096137e-06 +2.587111374002e-01i | raw | 1.04e-10 |
+| 70 | 841 | own | true1 | 1.360888096812e-06 +2.587111374002e-01i | raw | 1.04e-10 |
+
+replicate set complete (8 of 8) by L: 30: False, 40: True, 50: True, 60: True, 70: True
+| L | converged cells | S(L) | S4 (true tail) | base cell s | dist to s6 | move from L - 10 |
+|---|---|---|---|---|---|---|
+| 30 | 0 of 8 | 0.00e+00 | 0.00e+00 | n/a | n/a | n/a |
+| 40 | 8 of 8 | 1.11e-07 | 4.81e-10 | 1.357452578263e-06 +2.587111862406e-01i | 4.91e-08 | n/a |
+| 50 | 8 of 8 | 4.84e-10 | 4.84e-10 | 1.360887385624e-06 +2.587111369168e-01i | 3.80e-10 | 4.94e-08 |
+| 60 | 8 of 8 | 4.84e-10 | 4.84e-10 | 1.360886585414e-06 +2.587111369220e-01i | 3.75e-10 | 5.26e-12 |
+| 70 | 8 of 8 | 4.85e-10 | 4.85e-10 | 1.360890524638e-06 +2.587111369165e-01i | 3.80e-10 | 6.77e-12 |
+
+L* = 70, s* = 1.360890524638e-06 +2.587111369165e-01i, S = 4.854e-10, T = 6.765e-12, |s* - s6| = 3.801e-10, snapshot / yukawa double cells 8
+CHECK Z_up PASS (a) snapshot/yukawa double cells 8 >= 2; (b) |s* - s6| 3.801e-10 <= S + T = 4.922e-10
+CHECK SIGN_up PASS Re s* = 1.3609e-06 > 10 S = 4.854e-09
+spread at L* by factor: N 4.27e-12, tail 1.98e-15, background (snapshot vs own star) 4.85e-10
+Re s over all 32 converged cells: min 1.3575e-06, all > 0: True; over the 24 cells at L >= 50: 1.360887e-06 to 1.360891e-06; Im s 0.258711137 to 0.258711137
+base cell snap: Re s - Re s6 = +5.60e-12, Im s - Im s6 = -3.80e-10
+base cell own: Re s - Re s6 = +6.15e-12, Im s - Im s6 = +1.05e-10
+
+## M3: l = 3 mutations at (60, 541), snapshot, true1
+M3 qsign lo: s = 1.783482e-05 +7.532976e-02i conv True near False dist from the unmutated zero 3.56e-02 bar 1.00e-04 -> fires
+M3 qsign up: s = -1.957245e-05 +2.537592e-01i conv True near True dist from the unmutated zero 4.95e-03 bar 1.00e-04 -> fires
+M3 ell lo: s = 9.562201e-05 +6.221095e-02i conv True near False dist from the unmutated zero 2.25e-02 bar 1.00e-04 -> fires
+M3 ell up: s = 1.390575e-06 +3.010205e-01i conv True near False dist from the unmutated zero 4.23e-02 bar 1.00e-04 -> fires
+CHECK M3 PASS both mutations move both zeros beyond max(1e-4, 10 S)
+
+## Q: binary128 against double at (50, 451), snapshot, yukawa
+Q lo: dist 6.02e-15 (quad converged True)
+Q up: dist 3.16e-14 (quad converged True)
+CHECK Q PASS binary128 within 1e-9 of double at both zeros
+Qm lo: dist 2.94e-01 converged True
+Qm up: dist 4.80e-03 converged True
+CHECK Qm PASS the mutated binary128 run fires
+
+## information, compute
+jobs 70, exit 0: 69, nonzero: d/q_snap_y_L30_N271
+dev: 8 starts, 268 s, longest 99 s
+a: 16 starts, 796 s, longest 128 s
+b: 4 starts, 181 s, longest 53 s
+c: 80 starts, 3834 s, longest 138 s
+d: 24 starts, 1611 s, longest 448 s
+SUMMARY all checks pass
+record exit 0 (want 0)
+## record --mutate z_shift, real logs
+CHECK Z_lo FAIL (a) snapshot/yukawa double cells 8 >= 2; (b) |s* - s6| 1.010e-06 <= S + T = 1.001e-09
+CHECK SIGN_lo PASS Re s* = 4.1804e-05 > 10 S = 9.688e-09
+CHECK Z_up FAIL (a) snapshot/yukawa double cells 8 >= 2; (b) |s* - s6| 1.005e-06 <= S + T = 4.922e-10
+CHECK SIGN_up PASS Re s* = 1.3609e-06 > 10 S = 4.854e-09
+CHECK M3 PASS both mutations move both zeros beyond max(1e-4, 10 S)
+CHECK Q PASS binary128 within 1e-9 of double at both zeros
+CHECK Qm PASS the mutated binary128 run fires
+SUMMARY FAILED: Z_lo, Z_up
+record --mutate z_shift exit 1 (want 1)
+## record --mutate sign_neg, real logs
+CHECK Z_lo FAIL (a) snapshot/yukawa double cells 8 >= 2; (b) |s* - s6| 8.361e-05 <= S + T = 1.001e-09
+CHECK SIGN_lo FAIL Re s* = -4.1804e-05 <= 10 S = 9.688e-09 (not resolved)
+CHECK Z_up FAIL (a) snapshot/yukawa double cells 8 >= 2; (b) |s* - s6| 2.722e-06 <= S + T = 4.922e-10
+CHECK SIGN_up FAIL Re s* = -1.3609e-06 <= 10 S = 4.854e-09 (not resolved)
+CHECK M3 PASS both mutations move both zeros beyond max(1e-4, 10 S)
+CHECK Q PASS binary128 within 1e-9 of double at both zeros
+CHECK Qm PASS the mutated binary128 run fires
+SUMMARY FAILED: Z_lo, SIGN_lo, Z_up, SIGN_up
+record --mutate sign_neg exit 1 (want 1)
+## record --mutate m3_zero, real logs
+CHECK Z_lo FAIL (a) snapshot/yukawa double cells 8 >= 2; (b) |s* - s6| 2.252e-02 <= S + T = 1.001e-09
+CHECK SIGN_lo PASS Re s* = 9.5622e-05 > 10 S = 9.688e-09
+CHECK Z_up FAIL (a) snapshot/yukawa double cells 8 >= 2; (b) |s* - s6| 4.231e-02 <= S + T = 4.922e-10
+CHECK SIGN_up PASS Re s* = 1.3906e-06 > 10 S = 4.854e-09
+CHECK M3 PASS both mutations move both zeros beyond max(1e-4, 10 S)
+CHECK Q PASS binary128 within 1e-9 of double at both zeros
+CHECK Qm PASS the mutated binary128 run fires
+SUMMARY FAILED: Z_lo, Z_up
+record --mutate m3_zero exit 1 (want 1)
+## record against planted logs
+ok   planted tree passes every check: exit 0 (want 0), expects 'SUMMARY all checks pass'
+ok   z_shift mutation (s6 moved by 10 (S + T) + 1e-6) fails Z: exit 1 (want 1), expects 'CHECK Z_lo FAIL'
+ok   sign_neg mutation fails SIGN or Z: exit 1 (want 1), expects 'CHECK SIGN_lo FAIL'
+ok   m3_zero mutation (the ell zero fed as s*) fails Z: exit 1 (want 1), expects 'CHECK Z_lo FAIL'
+ok   one cell not converged removes L = 60 from L*: exit 0 (want 0), expects 'L* = 50'
+ok   mutations that do not move the zeros fail M3: exit 1 (want 1), expects 'CHECK M3 FAIL'
+ok   binary128 1e-6 from double fails Q: exit 1 (want 1), expects 'CHECK Q FAIL'
+ok   negative Re s of the upper zero fails SIGN_up: exit 1 (want 1), expects 'CHECK SIGN_up FAIL'
+planted: all expectations hold
+planted exit 0 (want 0)
+## check I: imports of the scripts run
+indep_ell3_544.py: indep_polar501
+indep_moment532.py: indep_polar501, indep_polar501_bg
+indep_moment532_quad.py: indep_moment532, indep_polar501, indep_polar501_coef
+indep_polar501.py: indep_polar501_bg, indep_polar501_coef
+indep_polar501_bg.py: (no local imports)
+indep_polar501_coef.py: (no local imports)
+CHECK I PASS 6 local scripts in the closure
+imports exit 0 (want 0)
+FORBIDDEN polar_solver
+CHECK I FAIL 9 local scripts in the closure
+imports --plant polar_solver exit 1 (want 1)
+FORBIDDEN compact_polar
+FORBIDDEN compact_polar_zero366
+FORBIDDEN polar_solver
+CHECK I FAIL 13 local scripts in the closure
+imports --plant compact_polar_zero366 exit 1 (want 1)
+## graph table
+zero   L    N   bg   tail  path   |s - s6|
+not converged: lo L=30 N=271 snap yukawa
+not converged: lo L=30 N=271 snap true1
+not converged: lo L=30 N=271 own yukawa
+not converged: lo L=30 N=271 own true1
+not converged: lo L=30 N=361 snap yukawa
+not converged: lo L=30 N=361 snap true1
+not converged: lo L=30 N=361 own yukawa
+not converged: lo L=30 N=361 own true1
+not converged: up L=30 N=271 snap yukawa
+not converged: up L=30 N=271 snap true1
+not converged: up L=30 N=271 own yukawa
+not converged: up L=30 N=271 own true1
+not converged: up L=30 N=361 snap yukawa
+not converged: up L=30 N=361 snap true1
+not converged: up L=30 N=361 own yukawa
+not converged: up L=30 N=361 own true1
+svg /home/nathan/Source/negative-mass-raw/I544-rpi5/graph/indep_ell3_544_ladder.svg
+graph exit 0 (want 0)
