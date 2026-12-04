@@ -13,6 +13,9 @@
   --must-exceed LOG   planted faults: the exit code is 1 unless every converged zero in LOG lies farther than spread_REF
                       from REF (the spread is small enough to see the fault)
   --mutate=wide       the spread is multiplied by 1e3 (the must-exceed check must then fire)
+  --hop X             a post-hoc reading, printed after the declared one and never in the exit code: converged cells farther
+                      than X from REF are listed as having converged to another zero, and the spread over the cells that
+                      stayed on the zero is printed
 """
 import argparse, re, sys
 
@@ -42,6 +45,7 @@ def main():
     ap.add_argument('--probe', nargs='*', default=[])
     ap.add_argument('--must-exceed', nargs='*', default=[])
     ap.add_argument('--mutate', default=None)
+    ap.add_argument('--hop', type=float, default=None)
     a = ap.parse_args()
     cells = [c for p in a.logs for c in read(p, a.zero)]
     ref = [c for c in cells if a.refbg in c['bg'] and c['rung'] == 0 and abs(c['rtol'] - a.refrtol) < 1e-20 and c['conv']]
@@ -61,6 +65,15 @@ def main():
     re_, im_ = [c['s'].real for c in good], [c['s'].imag for c in good]
     print(f"REF = {ref.real:+.15e} {ref.imag:+.15f} i")
     print(f"spread_REF = {spread:.3e}   range of Re s {max(re_) - min(re_):.3e}, range of Im s {max(im_) - min(im_):.3e}")
+    if a.hop is not None:
+        stay = [c for c in good if abs(c['s'] - ref) <= a.hop]
+        for c in good:
+            if abs(c['s'] - ref) > a.hop:
+                print(f"  hop {c['bg']:>22} rung {c['rung']} rm {c['rm']:<8.6g} rtol {c['rtol']:g}: converged to s = "
+                      f"{c['s'].real:+.6e} {c['s'].imag:+.9f} i, {abs(c['s'] - ref):.3e} from REF (post hoc, left out below)")
+        print(f"post hoc (hop > {a.hop:g}): {len(stay)} of {len(good)} converged cells stayed on the zero, spread = "
+              f"{max(abs(c['s'] - ref) for c in stay):.3e}, range of Re s {max(c['s'].real for c in stay) - min(c['s'].real for c in stay):.3e}, "
+              f"range of Im s {max(c['s'].imag for c in stay) - min(c['s'].imag for c in stay):.3e}")
     ok = True
     sp = spread * (1e3 if a.mutate == 'wide' else 1.0)
     for p in a.must_exceed:
