@@ -11,6 +11,7 @@ round has a fit ratio above BAR_FIT (#517's NP-scan and NP-fit).  Without the fa
   plant [--mutate=]    F2: a planted zero (#527's make_plant) with the scan started --miss away: the scan fails, the wrapper starts the secant from the planted
                        zero plus the corrected moment's error of locR-BA, the planted analog of the real start
   starts               the starts used (corrected, raw) and their distance to the polished root
+  compare              F3: evaluations of the secant from the corrected start against the raw start (real, planted); mutation same
 
 mutations  fb_off      the wrapper does not fall back (plant)
            start_raw   the fallback starts from the uncorrected moment of locR-BA
@@ -142,10 +143,31 @@ def cmd_plant(a):
     return 0 if all(ok) else 1
 
 
+def cmd_compare(a):
+    """F3: the secant from the corrected moment needs fewer evaluations than from the raw moment, on the real zero and on the planted zero (both arms converged)"""
+    rc, rr = json.load(open(a.real)), json.load(open(a.real_raw))
+    pc, pr = json.load(open(a.plant))["fallback"], json.load(open(a.plant_raw))["fallback"]
+    if a.mutate == "same":                              # the corrected arm replaced by the raw one
+        rc, pc = rr, pr
+    out = []
+    for nm, c, r in (("real zero", rc, rr), ("planted zero", pc, pr)):
+        conv = all(x["status"] == "converged" and x["bars"] for x in (c, r))
+        out.append((f"F3 {nm}: the corrected start needs fewer evaluations than the raw start", conv and c["nD"] < r["nD"],
+                    f"corrected {c['nD']}, raw {r['nD']} evaluations, both converged within the bars: {conv}"))
+    ok = [report(n, k, d) for n, k, d in out]
+    say(f"{sum(ok)} of {len(ok)} comparison checks pass" + (f" (mutation {a.mutate})" if a.mutate else ""))
+    return 0 if all(ok) else 1
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("starts").set_defaults(fn=cmd_starts)
+    p = sub.add_parser("compare")
+    p.set_defaults(fn=cmd_compare)
+    for k in ("real", "real_raw", "plant", "plant_raw"):
+        p.add_argument("--" + k, required=True)
+    p.add_argument("--mutate", choices=("same",), default=None)
     for nm, fn in (("real", cmd_real), ("plant", cmd_plant)):
         p = sub.add_parser(nm)
         p.set_defaults(fn=fn)
