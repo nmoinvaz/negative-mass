@@ -6,8 +6,10 @@
   S3   #6's solver (indep_ell3_548_ref6.py, logs of ref6/): the known zeros and the candidates, then the `ell` mutation
   P3   planted controls of step 3's secant (no star)
   N    #547's two confirmation runs for each new distinct end point of stage A (reads data/clusters548.json)
+  B    step 3 route B (README, contingent on route A failing X): #6's needle polish from the candidates, planted cone controls
+       first, then the known upper zero (positive control), the candidates, and the `ell` mutation at c04 (needle.py of this folder)
 
-Usage: python indep_ell3_548_jobs.py A|C|S3|P3|N --out DIR     (refuses to overwrite)
+Usage: python indep_ell3_548_jobs.py A|C|S3|P3|N|B --out DIR     (refuses to overwrite)
 """
 import argparse, json, os, sys
 
@@ -15,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import indep_ell3_547_grid as G  # noqa: E402
 
-SCR, REF = 'indep_ell3_544.py', 'indep_ell3_548_ref6.py'
+SCR, REF, NDL = 'indep_ell3_544.py', 'indep_ell3_548_ref6.py', 'indep_ell3_548_needle.py'
 BASE = '--L 50 --N 451 --tail true1'
 OWN = os.path.expanduser('~/Source/negative-mass-raw/I533-rpi5/data/real/own130.npz')
 FIRST_ROW = 103
@@ -74,8 +76,20 @@ def jobs(stage, raw):
             st = fmt12(complex(c['re'], c['im']))
             L.append(f"b|c60_{c['id']}|{SCR}|--ell 3 --L 60 --N 541 --tail true1 --starts {st} --tag c60")
             L.append(f"b|cell_{c['id']}|{SCR}|--ell 3 {BASE} --mutate ell --starts {st} --tag cell")
+    elif stage == 'B':
+        outd = os.path.join(raw, 'needle', 'out')
+        c = lambda z: f'{z.real:.12e},{z.imag:.12e}'                                              # noqa: E731
+        for cid, z in CAND.items():                                                                # planted cone controls (XBP), no star
+            L.append(f'n|plant_{cid}|{NDL}|--tag plant_{cid} --plant {c(z)} --cone --out {outd}/plant_{cid}.json')
+        L.append(f'n|plant_c04_wim05|{NDL}|--tag plant_c04_wim05 --plant {c(CAND["c04"])} --cone --wim 0.5 --out {outd}/plant_c04_wim05.json')
+        L.append(f'n|plant_c04_shift|{NDL}|--tag plant_c04_shift --plant {c(CAND["c04"])} --cone --needle-mutate plant_shift '
+                 f'--out {outd}/plant_c04_shift.json')
+        L.append(f'n|kn_up|{NDL}|--tag kn_up --start {c(KNOWN["up"])} --out {outd}/kn_up.json')
+        for cid, z in CAND.items():
+            L.append(f'n|{cid}|{NDL}|--tag {cid} --start {c(z)} --out {outd}/{cid}.json')
+        L.append(f'n|x_ell_c04|{NDL}|--tag x_ell_c04 --start {c(CAND["c04"])} --mutate ell --out {outd}/x_ell_c04.json')
     else:
-        raise SystemExit('stage A|C|S3|P3|N')
+        raise SystemExit('stage A|C|S3|P3|N|B')
     return L
 
 
