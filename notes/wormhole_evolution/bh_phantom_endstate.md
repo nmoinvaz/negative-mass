@@ -111,7 +111,7 @@ Output of record `bh_endstate_converge_output.txt` (`python3 bh_endstate_second.
   the pulse and departs from it by 0.04 to 0.11 at the least r, more at the finer h. So the 13 % gap is code 2's: its two-route update loses
   consistency in that strong-field region, and its r_min there is not used. r_min is read from code 1, with its own scatter over its
   finest three h (1 to 4 %) as the error bar; the second code's checks of the class (horizon or not) stand, since they rest on the
-  boundary and the cut test, not on r_min.
+  boundary and the cut test, not on r_min. That scatter does not bound code 1's bias on a hole that shrinks tenfold: see #522 below.
 
 ## #515: pulses narrower than the hole
 
@@ -204,7 +204,9 @@ climbs as the pulse narrows:
 
 So the zero-width limit, where Hayward & Koyama's null dust opens a wormhole, is not reached by this scaling: what is shown is that a
 phantom pulse of energy about twice the hole's mass leaves a horizon at every width down to 0.00625, and that its size falls more slowly
-than the width there.
+than the width there. *Caveat from #522 (below):* code 1 reads a planted hole that shrinks tenfold 2 to 9 % high, without
+converging in h. The hole here shrinks about 340 times, and the bias there is not measured. The excess over strict proportionality
+(0.00176 against 0.00135) needs a bias below 30 % to stand, so the ruling-out is conditional on that bias.
 
 ## #524: the pulse energy at width 0.0125
 
@@ -221,3 +223,30 @@ E = −1.2, as declared (PRED-MIN passes).**
 - Each floor is the same at rcut 0.00125 and 0.000625; CTL, ENERGY and RULE pass; NRM fails for want of a normal control, as declared.
 - A pulse of about twice the hole's mass shrinks it most. A stronger one leaves a larger hole, as at widths 0.2, 0.1 and 0.025: the
   hole takes up a smaller share of a stronger pulse. Between E = −4.8 and −9.6 the floor no longer grows.
+
+## #522: a planted horizon that shrinks to a known least radius
+
+Planted data `bh_vaidya_planted.py` (criteria in its docstring, declared before any march). Ingoing negative-energy null dust on
+x+ in [2.5, 3.5] shrinks a hole of radius 0.6 to 2 M1 = 0.3 (`mid`) or 0.06 (`small`). The dust enters only the constraint on the
+initial ray, so code 1 runs unchanged, and after the dust the spacetime is Schwarzschild of mass M1: the planted least radius is
+2 M1. Runs: surface-laptop-4, raw `I522-win` (2a858403), h = 0.000625 to 0.0000390625. Output of record: `python3
+bh_vaidya_planted.py check --raw=$RAW/I522-win`; the coordinator's rechecks are in `I522-mac-review` (*numerical evidence*).
+
+| h | 0.000625 | 0.0003125 | 0.00015625 | 0.000078125 | 0.0000390625 |
+|---|---|---|---|---|---|
+| mid, (r_min − 2 M1)/2 M1 | +1.95e-4 | +2.40e-4 | +7.76e-5 | +2.04e-5 | +1.37e-5 |
+| small, (r_min − 2 M1)/2 M1 | +5.03e-2 | +3.01e-2 | +2.44e-2 | +8.53e-2 | +3.84e-2 |
+
+- **A hole that halves is read to 1.4×10⁻⁵ (V1 passes). A hole that shrinks tenfold is read 2.4 to 8.5 % high at every h, and the
+  reading does not converge (V1 fails, bar 1 %).** Neither case shrinks monotonically with h. The `shift` and `sign` mutations fail as
+  declared.
+- The zoom has converged on the march's own boundary ray: its last level moves r_min by at most 6×10⁻⁴ of the bias. Doubling the
+  outer extent (XP 10 to 14) or quartering rcut changes no digit. So the bias is the march's.
+- The small case's boundary ray reaches its least radius at x+ = 3.33 to 3.40, before the dust ends at 3.5. The exact event horizon
+  shrinks until the dust ends. The mid case's moves toward 3.5 as h falls (3.43 to 3.46). The cause is open.
+- The coordinator's Mac reproduces the h = 0.000625 runs to 9.6×10⁻¹⁰ (mid) and 1.8×10⁻⁷ (small) of 2 M1.
+
+Consequences. #516's error bar for r_min (code 1's scatter over its finest three h) is of the size of this bias at a tenfold
+shrink, and all five readings here lie above the truth. The last three floors of #523's width table (w3 = 0.025 to 0.00625) come
+from holes that shrink 110 to 340 times, where the bias is not measured; the claim that strict proportionality fails there is
+conditional on it.
