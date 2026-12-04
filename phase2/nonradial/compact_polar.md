@@ -367,6 +367,12 @@ the compute cap (rows Im s 0.786 to 0.996 not run). Two further points pass the 
 c03 = 3.05×10⁻⁸ + 0.387770 i and c04 = 2.42×10⁻⁹ + 0.512637 i. Their Re s is 3 and 0.25 times the stability bar 9.8×10⁻⁹, so their
 sign is not resolved, and they rest on two resolutions and one tail. They are candidates, not zeros (#548).
 
+*Update from #548 (numerical evidence; `indep_ell3_548.md`):* #547's grid is complete (264 starts) and finds no further point. c03 is
+stable from L = 50 to 60 to 2×10⁻¹³, with Re s = 3.05×10⁻⁸ above ten times its spread. #6's own needle polish converges to it
+5.6×10⁻¹⁰ away (|D| 8×10⁻¹⁰), growing, while #6's secant ladder does not. Against it: at L = 40 it moves by 3.7×10⁻⁷ (the known zeros
+move by 2.4×10⁻⁷ and 4.9×10⁻⁸ there too), and 4 of its 8 variant roots miss #512's |D| bar. So c03 is a third growing ℓ = 3 candidate
+at α₀ = 1.30, not yet a zero (#549). For c04, #6's solver finds no root on either route, and its sign is not resolved.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
