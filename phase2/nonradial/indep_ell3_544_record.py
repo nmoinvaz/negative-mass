@@ -293,6 +293,22 @@ class Rec:
         self.check('Qm', ok, 'the mutated binary128 run fires')
 
 
+def compute(rec):
+    """Information: job exits and the sum of the per-start times printed in the logs (a failed start prints none)."""
+    ex = os.path.join(rec.raw, 'logs', 'exits.txt')
+    if not os.path.exists(ex):
+        return
+    rows = [l.split() for l in open(ex) if l.strip()]
+    bad = [r[0] for r in rows if r[-1] != '0']
+    rec.say(f"\n## information, compute\njobs {len(rows)}, exit 0: {len(rows) - len(bad)}, nonzero: {', '.join(bad) or 'none'}")
+    for sub in ('dev', 'a', 'b', 'c', 'd'):
+        d = os.path.join(rec.raw, 'dev' if sub == 'dev' else os.path.join('logs', sub))
+        secs = []
+        for f in sorted(os.listdir(d)):
+            secs += [int(m) for m in re.findall(r'^(?:CELL|QNEWTON).*\[(\d+)s\]\s*$', open(os.path.join(d, f)).read(), re.M)]
+        rec.say(f"{sub}: {len(secs)} starts, {sum(secs)} s, longest {max(secs, default=0)} s")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--raw', default='~/Source/negative-mass-raw')
@@ -306,6 +322,7 @@ def main():
         info = r.stage_c(a.mutate)
         r.m3(info)
         r.stage_q()
+        compute(r)
     print('SUMMARY ' + ('all checks pass' if not r.fails else 'FAILED: ' + ', '.join(r.fails)))
     sys.exit(1 if r.fails else 0)
 
