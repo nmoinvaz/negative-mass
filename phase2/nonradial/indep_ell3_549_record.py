@@ -157,6 +157,10 @@ def main():
     if f4:
         print(f"DATA N4: rtol {f4['rtol']:g} sigma_re {f4['sre']:.3e} sigma_im {f4['sim']:.3e} floor {f4['floor']:.3e} = {f4['floor'] / BAR_D:.2f} bar, "
               f"|slope| {abs(f4['slope']):.3e}, floor/|slope| {f4['floor'] / abs(f4['slope']):.2e}")
+    if f4:
+        pm4 = math.erfc(BAR_D / (f4['sre'] * math.sqrt(2)))     # noise is along Re D here (sigma_im is 20 times smaller)
+        print(f"DATA N4 consistency: noise alone gives P(|D| > bar) about {pm4:.3f} per root (Re D only), {8 * pm4:.2f} expected of 8, "
+              f"P(none) = {(1 - pm4) ** 8:.2f}")
     ln = vline(r, 'v/C4V')
     if ln:
         print('DATA ' + ln)
