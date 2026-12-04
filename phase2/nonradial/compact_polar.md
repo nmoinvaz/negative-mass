@@ -361,6 +361,12 @@ precision at L = 50 to 70: s = 4.180438895×10⁻⁵ + 0.03969344329 i and s = 1
 and the `qsign` and `ell` mutations behave as declared. Limits: every start came from #6's values. The snapshot rows share #6's star.
 The 3×10⁻¹⁰ offset, mostly in Im s, does not fall with L and is unexplained. At L = 30 neither zero converges.
 
+*Update from #547 (numerical evidence; `indep_ell3_547.md`):* from a grid of 206 starts at (L, N) = (50, 451) that uses none of #6's
+values, #501's solver finds both zeros, from starts 0.0042 and 0.0036 away, with 14 and 11 hits. The grid was cut 58 starts short by
+the compute cap (rows Im s 0.786 to 0.996 not run). Two further points pass the declared stability rule between L = 50 and 60:
+c03 = 3.05×10⁻⁸ + 0.387770 i and c04 = 2.42×10⁻⁹ + 0.512637 i. Their Re s is 3 and 0.25 times the stability bar 9.8×10⁻⁹, so their
+sign is not resolved, and they rest on two resolutions and one tail. They are candidates, not zeros (#548).
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
