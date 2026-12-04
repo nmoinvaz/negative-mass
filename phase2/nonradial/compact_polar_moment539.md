@@ -39,7 +39,7 @@ recovers a planted zero the scan misses in 6 evaluations on two geometries (each
 | step 4 `compare` (F3), plain; `same` | 2 of 2 (6 against 14, 6 against 10); `same` 0 of 2 | 0; 1 | seconds |
 | `repro539.py` (run 0 against run 2 on the nine common boxes); `perturb` | max difference 0 (bar 0); `perturb` fires (1.0e-12) | 0; 1 | seconds |
 
-Compute: 16:11 to about 20:10 (PST) on 2026-12-03, at most two processes at a time; the longest contour was 23 min, no evaluation approached 4 h, the 10 h limit was not reached.
+Compute: 16:11 to 20:03 (PST) on 2026-12-03, at most two processes at a time; the longest contour was 23 min, no evaluation approached 4 h, the 10 h limit was not reached.
 Contour evaluations: 11 new contours (the nine, N1, N2) plus the development box; #527's cache was read for R3a only. Logs are never overwritten: `logs/*539*.log`, `done/*539*.rc`, `runs/*539*.json`.
 
 ## Acceptance
