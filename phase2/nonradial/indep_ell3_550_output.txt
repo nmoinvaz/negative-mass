@@ -1,0 +1,145 @@
+# indep_ell3_550_record.sh 2b9f43c raw 3e2f7ff4
+## record, real logs
+#550 record, raw folder /home/nathan/Source/negative-mass-raw/I550-rpi5, evaluator mutation None
+
+== build of the new star, W (wrapper)
+PASS P1: exit 0: P1 planted truth (phantom constants): nodes 1.651e-16 (bar 1e-14), dense and Hermite midpoints 1.421e-14 (bar 1e-13), last Newton |dZ| 7.16e-31 [6s]
+  mutation P1/nosrc: fires: exit 1
+  mutation P1/hscale: fires: exit 1
+  mutation P1/bcl: fires: exit 1
+  mutation P1/double: fires: exit 1
+  mutation P1/qrel: fires: exit 1
+  mutation P1/lam: fires: exit 1
+PASS P2: exit 0: P2 max relative |generated - rhs_psi| per component (psi, u, m, nu) = ['0.00e+00', '1.57e-31', '1.37e-33', '1.13e-29'] | P2 binary128 1.129e-29 (bar 1e-24), mutate = None
+  mutation P2/q: fires: exit 1
+  mutation P2/w: fires: exit 1
+  mutation P2/lam: fires: exit 1
+  mutation P2/mu: fires: exit 1
+PASS C1/C2: exit 0: C2 diagnostic, no bar: max|dY| on r <= 60 (the largest L of #501's cells) 4.712e-19 | C1 hp/2: max|dY| 4.029e-24  |d omega| 1.113e-28  |d M| 2.787e-27  (bar 1e-12) pass | C1 p+8: max|dY| 4.029e-24  |d omega| 1.113e-28  |d M| 2.790e-27  (bar 1e-12) pass | C2 R x1.25: max|dY| 2.679e-10  |d omega| 1.288e-31  |d M| 2.594e-30  (bar 1e-09) pass
+  mutation C1/C2/tail: fires: exit 1
+  mutation C1/C2/coarse: fires: exit 1
+PASS E2: exit 0: E2 Hermite midpoint error of new80.npz: 1.021e-13 (bar 1e-12), nodes 55001
+  mutation E2/dx: fires: exit 1
+PASS B0: exit 0: background ODE residual: PASS (bar 1e-05)
+  mutation B0/bgq: fires: exit 1
+  mutation B0/bglam: fires: exit 1
+PASS W1/W2: exit 0: W1 wrapped star against #6's star.bg: max relative difference 0.000e+00 (bar 1e-12) mutate None: ok | W2 D(C03) native np.complex128(1.3626745100578338e-10-1.907348633625379e-08j) wrapped np.complex128(1.3626745100578338e-10-1.907348633625379e-08j): |d
+  mutation W1/W2/wal: fires: exit 1
+  mutation W1/W2/wu: fires: exit 1
+  mutation W1/W2/wm: fires: exit 1
+PASS Q1: exit 0: PLANT zero noise: floor 7.42e-24 (bar < 1e-12), slope -1.570000e+05 (planted -1.570000e+05): PASS | PLANT noise sigma (re 1e-10, im 1e-08), 20 seeds, n 21: median recovered/planted re 0.988 im 0.912 floor 0.912 (bar 0.6 to 1.5): PASS | RESULT noise estimator planted controls: PASS (mutation None)
+  mutation Q1/nolin: fires: exit 1
+  mutation Q1/double: fires: exit 1
+
+== B1, B2: new80 against snap and #529 (new - snap)
+PASS B1 L=60: du 3.49e-08 (bar 7e-08), dM +4.95e-08 (1e-07), domega -2.01e-10 (4e-10)
+  no bar: own130 - new80 at L = 60: du 2.89e-10 domega -6.69e-12 dM -2.11e-10
+  mutation B1 L=60/alpha: fires: du 3.60e-05 domega +1.72e-07 dM -4.97e-05
+  mutation B1 L=60/qeps: fires: du 7.75e-06 domega +3.01e-08 dM +4.23e-06
+PASS B1 L=50: du 3.55e-08 (bar 7e-08), dM +4.95e-08 (1e-07), domega -2.01e-10 (4e-10)
+  no bar: own130 - new80 at L = 50: du 2.87e-10 domega -6.69e-12 dM -2.11e-10
+  mutation B1 L=50/alpha: fires: du 3.65e-05 domega +1.72e-07 dM -4.97e-05
+  mutation B1 L=50/qeps: fires: du 7.89e-06 domega +3.01e-08 dM +4.23e-06
+PASS B2: omega 0.4328271210967118 M -6.501539941047446 against #529's own star 0.432827121097 -6.501539941048: domega -2.88e-13 (bar 1e-10), dM +5.53e-13 (1e-09)
+  mutation B2/nu0: fires: domega -1.58e-11 dM +4.48e-09
+  mutation B2/alpha: fires: domega +1.72e-07 dM -4.97e-05
+  mutation B2/qeps: fires: domega +3.03e-08 dM +4.18e-06
+
+== #501 cells (s, converged); tail true1
+  snap    c03 L=50: Re s +3.053872872985e-08 Im s 0.387769600273 converged True |ds| 1.7e-14
+  snap    c03 L=60: Re s +3.053915576001e-08 Im s 0.387769600273 converged True |ds| 6.6e-13
+  snap    c04 L=50: Re s +2.424468544877e-09 Im s 0.512637131500 converged True |ds| 4.9e-14
+  snap    c04 L=60: Re s +2.424718120929e-09 Im s 0.512637131358 converged True |ds| 1.4e-10
+  own130  c03 L=50: Re s +3.053876664638e-08 Im s 0.387769600885 converged True |ds| 6.1e-10
+  own130  c03 L=60: Re s +3.053923406673e-08 Im s 0.387769600883 converged True |ds| 6.1e-10
+  own130  c04 L=50: Re s +2.424474857878e-09 Im s 0.512637132270 converged True |ds| 7.7e-10
+  own130  c04 L=60: Re s +2.424790595016e-09 Im s 0.512637132127 converged True |ds| 6.3e-10
+  new80   c03 L=50: Re s +3.053871859136e-08 Im s 0.387769600841 converged True |ds| 5.7e-10
+  new80   c03 L=60: Re s +3.053917804195e-08 Im s 0.387769600839 converged True |ds| 5.7e-10
+  new80   c04 L=50: Re s +2.424481256154e-09 Im s 0.512637132251 converged True |ds| 7.5e-10
+  new80   c04 L=60: Re s +2.424796003921e-09 Im s 0.512637132108 converged True |ds| 6.1e-10
+  qeps    c03 L=50: Re s +3.054088593827e-08 Im s 0.387769821221 converged True |ds| 3.6e-13
+  alpha   c03 L=50: Re s +3.053910483532e-08 Im s 0.387768984290 converged True |ds| 2.8e-12
+PASS cells: 12 of 12 converged
+PASS R1: #501 on snap (50, 451) against #548's stored cells: distances c03 0.00e+00, c04 0.00e+00 (bar 1e-13)
+
+== S3, S4
+PASS S3: c03: L=50: Re s +3.0539e-08 +3.0539e-08 +3.0539e-08, spread 4.81e-14 (bar Re s/3 = 1.02e-08); L=60: Re s +3.0539e-08 +3.0539e-08 +3.0539e-08, spread 7.83e-14 (bar Re s/3 = 1.02e-08); #6 v:base: Re s S6 +3.0539e-08 new80 +3.0539e-08, difference +2.39e-17 (bar Re s/3 = 1.02e-08)
+  c04 Re s: #501 snap L=50 +2.4245e-09, snap L=60 +2.4247e-09, own130 L=50 +2.4245e-09, own130 L=60 +2.4248e-09, new80 L=50 +2.4245e-09, new80 L=60 +2.4248e-09; #6 S6 +2.4245e-09 new80 +2.4245e-09
+PASS S4: c04 Re s has the sign + on all 8 values
+  no bar: #548's SIGN in its declared form, 10 S(60) = 7.69e-09 against Re s 2.425e-09: FAILS; in Re s alone, 10 x spread of Re s over backgrounds 7.79e-13: holds
+  no bar: new80 - snap c03 L=50: Re s -1.01e-14 Im s +5.68e-10
+  no bar: new80 - snap c03 L=60: Re s +2.23e-14 Im s +5.67e-10
+  no bar: new80 - snap c04 L=50: Re s +1.27e-14 Im s +7.50e-10
+  no bar: new80 - snap c04 L=60: Re s +7.79e-14 Im s +7.50e-10
+PASS A4: shifts from snap: new80 5.68e-10, qeps 2.21e-07 (389 x), alpha 6.16e-07 (1085 x), bar 10 x
+  no bar: wrong-star cells - snap, c03 L=50: qeps Re s +2.16e-12, alpha Re s +3.76e-13
+
+== #6 roots (rtol 1e-12, tol 1e-14)
+PASS R1': #6 on S6, v:base: c03 0.00e+00, c04 0.00e+00 from #549's stored roots (bar 1e-13)
+  mutation R1'/--bg new: fires: the new80 roots differ from the references by 2.99e-12 (c03), 3.85e-12 (c04)
+  new80 - S6, v:base: c03 Re s +2.39e-17 Im s +2.99e-12; c04 Re s +1.19e-17 Im s +3.85e-12
+PASS VN: 8/8 |D| <= 1e-08 (max 8.80e-10), steps <= 1e-10 8/8, spread 7.56e-14 (bar Re s_base/10 = 3.05e-09), min Re s +3.0539e-08, all conv True
+  mutation VN: fires: l = 4 root |D| 3.75e-03, conv False
+PASS C4VN: 8/8 |D| <= 1e-08 (max 1.23e-09), steps <= 1e-10 8/8, spread 4.84e-15 (bar Re s_base/10 = 2.42e-10), min Re s +2.4245e-09, all conv True
+  mutation C4VN: fires: l = 4 root |D| 2.46e-03, conv False
+PASS VR A snap: 8/8 |D| <= 1e-08 (max 5.54e-09), steps <= 1e-10 8/8, spread 2.60e-13 (bar Re s_base/10 = 3.05e-09), min Re s +3.0539e-08, all conv True; start independence max |s_v - s_v(C03 start)| 5.93e-14 (bar 1e-12)
+PASS VR A new: 8/8 |D| <= 1e-08 (max 1.86e-09), steps <= 1e-10 8/8, spread 8.68e-14 (bar Re s_base/10 = 3.05e-09), min Re s +3.0539e-08, all conv True; start independence max |s_v - s_v(C03 start)| 8.77e-15 (bar 1e-12)
+FAIL VR B snap: 7/8 |D| <= 1e-08 (max 6.27e-03), steps <= 1e-10 7/8, spread 3.86e-07 (bar Re s_base/10 = 3.05e-09), min Re s +1.1461e-08, all conv False; start independence max |s_v - s_v(C03 start)| 3.86e-07 (bar 1e-12)
+FAIL VR B new: 7/8 |D| <= 1e-08 (max 6.27e-03), steps <= 1e-10 7/8, spread 3.86e-07 (bar Re s_base/10 = 3.05e-09), min Re s +1.1316e-08, all conv False; start independence max |s_v - s_v(C03 start)| 3.86e-07 (bar 1e-12)
+
+== FL: |D| floors (noise.py), rtol 1e-12
+  mutation FL: MISSED: v:base at rtol 1e-10 on new80: floor 1.79e-10 (bar 3.33e-09)
+  FL_new_0.jsonl     v:base           floor 2.42e-10 (0.07 x bar) ok
+  FL_new_1.jsonl     v:rtol 1e-12     floor 2.42e-10 (0.07 x bar) ok
+  FL_new_2.jsonl     v:phi_cut 1e-12  floor 1.39e-10 (0.04 x bar) ok
+  FL_new_3.jsonl     v:R x1.25        floor 4.93e-10 (0.15 x bar) ok
+  FL_new_4.jsonl     v:r0 = 3e-3      floor 2.79e-10 (0.08 x bar) ok
+  FL_new_5.jsonl     zerilli x2       floor 4.80e-10 (0.14 x bar) ok
+  FL_new_6.jsonl     zerilli x4       floor 4.81e-10 (0.14 x bar) ok
+  FL_new_7.jsonl     zerilli x8       floor 3.32e-10 (0.10 x bar) ok
+  FL_snap_1.jsonl    v:rtol 1e-12     floor 1.40e-09 (0.42 x bar) ok
+  FL_snap_2.jsonl    v:phi_cut 1e-12  floor 2.73e-09 (0.82 x bar) ok
+  FL_snap_3.jsonl    v:R x1.25        floor 3.02e-09 (0.90 x bar) ok
+  FL_snap_4.jsonl    v:r0 = 3e-3      floor 1.38e-09 (0.41 x bar) ok
+  FL_snap_5.jsonl    zerilli x2       floor 1.57e-09 (0.47 x bar) ok
+  FL_snap_6.jsonl    zerilli x4       floor 1.59e-09 (0.48 x bar) ok
+  FL_snap_7.jsonl    zerilli x8       floor 1.98e-09 (0.60 x bar) ok
+  added control (README, last section; not a registered row, not counted): v:base on new80 at rtol 1e-08: floor 6.63e-10 (0.20 x bar) below the bar
+  added control (README, last section; not a registered row, not counted): v:base on new80 at rtol 1e-09: floor 3.59e-10 (0.11 x bar) below the bar
+  added control (README, last section; not a registered row, not counted): v:base on S6 at rtol 1e-10: floor 1.04e-08 (3.12 x bar) above the bar
+PASS FL: 15 of 15 floors read, all <= 3.33e-09: True
+
+== diagnostics, no bar
+  d(Im s)/d(M_ext): #501 1.147e-02 (+5.68e-10 / +4.95e-08), #6 1.227e-02 (+2.99e-12 / +2.43e-10); agree within 30 %: True
+
+== predictions of the README (hit/missed; the bands are stated here, none is an acceptance)
+  hit    B1 L=60: du 3.490e-08 (3.5e-8 within 10 %), dM +4.950e-08 (4.95e-8 within 5 %), domega -2.010e-10 (2.0e-10 within 10 %)
+  hit    new80 within 3e-10 of own130 in du: 2.89e-10
+  hit    #501 c03 new80 - snap (50, 451): Re s -1.01e-14 (|.| <= 1e-13), Im s +5.68e-10 (3e-10 to 1.2e-9)
+  hit    #501 c03 spread of Re s over the backgrounds at a fixed grid 4.81e-14 (L = 50), 7.83e-14 (L = 60) (<= 3e-12; over the grids as well 5.15e-13, no bar)
+  hit    #501 c04 new80 - snap (50, 451): Re s +1.27e-14 (|.| <= 1e-13), Im s +7.50e-10 (3e-10 to 1.2e-9)
+  hit    #501 c04 spread of Re s over the backgrounds at a fixed grid 1.27e-14 (L = 50), 7.79e-14 (L = 60) (<= 1e-13; over the grids as well 3.27e-13, no bar)
+  hit    #6 c03 new80 - S6: Im s +2.99e-12 (1e-12 to 1e-11), Re s +2.39e-17 (|.| <= 1e-13)
+  hit    d(Im s)/d(M_ext) 1.15e-02 and 1.23e-02 (each within 30 % of 1.2e-2, and of each other)
+  hit    VN 8 of 8 within the |D| bar
+  missed new80 v:base floor 2.42e-10 (1.9e-9 within 30 %)
+  hit    #548's SIGN for c04 in its declared form fails again: 10 S(60) = 7.69e-09 against Re s 2.425e-09
+  compute summed from the logs ([Ns], dev/ included, 7200 s of it the bounded unlogged estimate): 13104 s of 21600 s
+
+SUMMARY 21 of 23 checks PASS, 30 of 31 mutation rows fire; FAIL: ['VR B snap', 'VR B new']; MISSED: ['FL']
+record exit 1 (VR B and the FL mutation row are reported failures)
+
+## evaluator mutations (each run is one full record on the mutated values; exit 1 = fires)
+MUTATION sign3: FIRES (failed checks ['S3', 'VR B snap', 'VR B new'], expected one of ('S3',))
+  --mutate sign3 exit 1 (want 1)
+MUTATION spread3: FIRES (failed checks ['S3', 'VR B snap', 'VR B new'], expected one of ('S3',))
+  --mutate spread3 exit 1 (want 1)
+MUTATION sign4: FIRES (failed checks ['S4', 'VR B snap', 'VR B new'], expected one of ('S4',))
+  --mutate sign4 exit 1 (want 1)
+MUTATION r1shift: FIRES (failed checks ['R1', "R1'", 'VR B snap', 'VR B new'], expected one of ('R1', "R1'"))
+  --mutate r1shift exit 1 (want 1)
+MUTATION a4id: FIRES (failed checks ['A4', 'VR B snap', 'VR B new'], expected one of ('A4',))
+  --mutate a4id exit 1 (want 1)
+MUTATION vrshift: FIRES (failed checks ['VR A snap', 'VR A new', 'VR B snap', 'VR B new'], expected one of ('VR',))
+  --mutate vrshift exit 1 (want 1)
