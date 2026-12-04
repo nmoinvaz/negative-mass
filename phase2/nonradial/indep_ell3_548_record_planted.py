@@ -14,6 +14,10 @@ Planted world (by the Im of the start, the real known zeros at their #544 cell v
           C4 cells s40 = C4 + 1e-9 (Z passes), replicates spread 5e-10 (Re 2e-9 < 10 S: not resolved)
   step 3: known zeros at #6's values + 1e-10 jitter; C3 ladder spread 1e-10, verdict growing; C4 ladder spread 3e-9, not resolved;
           `ell` runs do not converge; planted secants as the README writes them.
+  route B: needle runs (ref6/logs/n/*.log with needle/out/*.json): kn_up ends 2e-10 from #6's upper zero; planted cones at the
+          candidates' start values recovered to 1e-12 (wim 0.55), at c04 with wim 0.5 status `window` (not converged), the shifted
+          plant 1e-6 off; c03 ends 2e-10 and c04 3e-10 from the planted world's s(60, 631), each with 8 variants (c03 spread 1e-10:
+          growing; c04 spread 3e-9: not resolved); x_ell_c04 not converged.
 Expectations are listed in EXPECT; the mutations in MUT.
 
 Usage: python indep_ell3_548_record_planted.py [--raw ~/Source/negative-mass-raw] [--work DIR]
@@ -26,6 +30,7 @@ import indep_ell3_547_grid as G  # noqa: E402
 import indep_ell3_547_record as R7  # noqa: E402
 from indep_ell3_547_record_planted import line, write  # noqa: E402  (unchanged #547 code)
 from indep_ell3_544_record import S6  # noqa: E402
+from indep_ell3_548_jobs import CAND  # noqa: E402
 
 PY = sys.executable
 C3, C4 = complex(3.0e-8, 0.45), complex(2.0e-9, 0.55)
@@ -68,6 +73,38 @@ def ref6(tag, ell, ends, start, verdict=None, conv=True):
         ls.append(f"RESULT {tag} ell={ell} start={start.real:.6e}{start.imag:+.6e}i cells={len(ends)} s = {ends[-1].real:+.6e} "
                   f"{ends[-1].imag:+.12f}i spread of Re s over the ladder {max(re) - min(re):.1e}: {verdict}")
     return ls
+
+
+def nline(tag, s, start, status='converged', wim=0.55, ell=3):
+    conv = status == 'converged'
+    return (f"NEEDLE548 {tag} wim={wim:g} ell={ell} start={start.real:.6e}{start.imag:+.6e}i status={status} converged={'yes' if conv else 'no'} "
+            f"s = {s.real:.12e} {s.imag:.12e}i |D|=0.0e+00 last=0.0e+00 dist_start={abs(s - start):.2e} class=None spread=None checks=NP-scan=P [1s]")
+
+
+def nwrite(d, tag, lines, js=None):
+    write(os.path.join(d, 'ref6', 'logs', 'n', tag + '.log'), lines, rc=0 if 'converged=yes' in lines[-1] else 1)
+    if js is not None:
+        p = os.path.join(d, 'needle', 'out', tag + '.json')
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        json.dump(js, open(p, 'w'))
+
+
+def build_b(b8):
+    """route B logs of the planted world; the planted cones sit at the candidates' real start values (jobs.CAND)."""
+    for cid, c in CAND.items():
+        nwrite(b8, f'plant_{cid}', [nline(f'plant_{cid}', c + 1e-12, c)], dict(rec=dict(s=[c.real, c.imag])))
+    c = CAND['c04']
+    nwrite(b8, 'plant_c04_wim05', [nline('plant_c04_wim05', c, c, status='window', wim=0.5)], dict(rec=dict(s=[c.real, c.imag])))
+    nwrite(b8, 'plant_c04_shift', [nline('plant_c04_shift', c + 1e-6, c)], dict(rec=dict(s=[c.real, c.imag])))
+    up = S6['up']
+    nwrite(b8, 'kn_up', [nline('kn_up', up + 2e-10, up)], dict(rec=dict(s=[up.real, up.imag], variants=[dict(s=[up.real, up.imag])] * 8)))
+    for cid, base, jit in (('c03', C3, [0, 3e-11, -2e-11, 5e-11, 1e-11, -4e-11, 2e-11, 1e-10]),
+                           ('c04', C4, [0, 3e-9, -1e-9, 1e-9, 2e-9, 0.5e-9, -2e-9, 1e-9])):
+        end = base + (2e-10 if cid == 'c03' else 3e-10)
+        vs = [dict(s=[(end + j).real, (end + j).imag]) for j in jit]
+        nwrite(b8, cid, [nline(cid, end, CAND[cid])], dict(rec=dict(s=[end.real, end.imag], variants=vs)))
+    nwrite(b8, 'x_ell_c04', [nline('x_ell_c04', C4 + 0.03j, CAND['c04'], status='secant', ell=4).replace('converged=yes', 'converged=no')],
+           dict(rec=dict(s=[C4.real, C4.imag + 0.03])))
 
 
 def build(work, raw):
@@ -122,6 +159,7 @@ def build(work, raw):
         write(os.path.join(d3, 'p', f'plant_{name}.log'), ref6(f'plant_{name}', 3, [p], p, v))
     p = complex(2.4e-9, 0.5126)
     write(os.path.join(d3, 'p', 'plant_shift.log'), ref6('plant_shift', 3, [p + 1e-6], p, 'growing'))
+    build_b(b8)
     return old
 
 
@@ -145,12 +183,17 @@ EXPECT = [
     ('E10', 'XK passes for both known zeros', lambda o: 'CHECK XK_lo PASS' in o and 'CHECK XK_up PASS' in o),
     ('E11', 'X passes for both candidates', lambda o: 'CHECK X_c03 PASS' in o and 'CHECK X_c04 PASS' in o),
     ('E12', 'XP passes for the three planted secants', lambda o: all(f'CHECK XP_{n} PASS' in o for n in ('grow', 'damp', 'nores'))),
-    ('E13', 'XS: no disagreement of sign', lambda o: 'DISAGREEMENT' not in o and o.count('no disagreement of sign') == 2),
+    ('E13', 'XS: no disagreement of sign', lambda o: 'DISAGREEMENT' not in o and o.count('no disagreement of sign') == 4),
+    ('E14', 'XBK, XBP and XBW pass', lambda o: all(f'CHECK {c} PASS' in o for c in ('XBK_up', 'XBP_c03', 'XBP_c04', 'XBW'))),
+    ('E15', 'XB passes for both candidates', lambda o: 'CHECK XB_c03 PASS' in o and 'CHECK XB_c04 PASS' in o),
+    ('E16', 'XBS: c03 growing, c04 not resolved from the 9 values of the needle runs',
+     lambda o: "XBS c03: root Re s +3.0200e-08" in o and "#6's needle growing" in o and "#6's needle sign not resolved" in o),
 ]
 
 # (mutation, check that must fail, extra text that must appear)
 MUT = [('grid_drop', 'GRID', None), ('k_shift', 'K', None), ('n_L40', 'NK', None), ('n_noell', 'NK', None),
-       ('z_shift', 'Z60_c03', None), ('sign_neg', 'SIGN_c03', 'DISAGREEMENT'), ('x_ell', 'XK_lo', None), ('xp_shift', 'XP_grow', None)]
+       ('z_shift', 'Z60_c03', None), ('sign_neg', 'SIGN_c03', 'DISAGREEMENT'), ('x_ell', 'XK_lo', None), ('xp_shift', 'XP_grow', None),
+       ('xb_ell', 'XB_c04', None), ('xbk_ell', 'XBK_up', None), ('xbp_shift', 'XBP_c04', None), ('xbw_on', 'XBW', None)]
 
 
 def main():

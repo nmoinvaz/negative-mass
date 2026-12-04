@@ -7,10 +7,12 @@ logs only; runs nothing. Exit status 1 if any registered check fails, or, with -
 
 Step 1 and 2 numbers come from #501's solver through indep_ell3_544.py; step 3's from indep_ell3_548_ref6.py (#6's solver).
 Imports #547's record script unchanged (it imports #544's).
+Step 3's route B (README, declared after route A failed X): XB, XBK, XBP, XBW and XBS from the logs of indep_ell3_548_needle.py
+(ref6/logs/n/ and needle/out/), #6's `needle` polish with the window raised to 0.55.
 
 Usage:
   python indep_ell3_548_record.py --raw ~/Source/negative-mass-raw --stage A|C|X|all
-         [--mutate grid_drop|k_shift|n_L40|n_noell|z_shift|sign_neg|x_ell|xp_shift]
+         [--mutate grid_drop|k_shift|n_L40|n_noell|z_shift|sign_neg|x_ell|xp_shift|xb_ell|xbk_ell|xbp_shift|xbw_on]
 """
 import argparse, itertools, json, os, re, sys
 
@@ -20,15 +22,19 @@ import indep_ell3_547_grid as G  # noqa: E402
 import indep_ell3_547_record as R7  # noqa: E402
 from indep_ell3_547_record import CLUSTER, KBAR, MOVE, key, read  # noqa: E402
 from indep_ell3_544_record import S6  # noqa: E402
+from indep_ell3_548_jobs import CAND as PLANT_AT  # noqa: E402     # the planted zeros of route B: the candidates' start strings
 
 CANDS = ('c03', 'c04')
 FIRST_ROW = 103
 XBAR = 1e-8          # X and XK: the ladder cell ends this close
 XPBAR = 1e-10        # XP: the planted zero
+XBPBAR = 1e-9        # XBP: #512's BAR_PLANT
 TIGHT = 1e-10        # a secant converged: last step below this (the ref6 line says converged=yes)
 REF6 = re.compile(r'^REF6 (?P<tag>\S*) ell=(?P<ell>\d) rtol=(?P<rtol>\S+) rm=(?P<rm>\S+) start=\S+ converged=(?P<conv>yes|no) .*?'
                   r's = (?P<re>[-+0-9.e]+) (?P<im>[-+0-9.e]+)i')
 RESULT = re.compile(r'^RESULT .*? spread of Re s over the ladder (?P<spread>\S+): (?P<verdict>.+)$')
+NEEDLE = re.compile(r'^NEEDLE548 (?P<tag>\S+) wim=(?P<wim>\S+) ell=(?P<ell>\d) start=\S+ status=(?P<status>\S+) converged=(?P<conv>yes|no) '
+                    r's = (?P<re>[-+0-9.e]+) (?P<im>[-+0-9.e]+)i')
 VERDICTS = {'c03': 'growing', 'c04': 'sign not resolved'}      # the README's predictions, printed next to the result
 
 
@@ -47,6 +53,27 @@ def read6(path):
         if m:
             v, sp = m['verdict'].strip(), float(m['spread'])
     return dict(cells=cs, verdict=v, spread=sp, rc=rc)
+
+
+def readn(log, js):
+    """{'s', 'conv', 'status', 'wim', 'ell', 'variants': [s], 'rc'} of a needle log (its NEEDLE548 line and, for a converged root, the
+    8 variants of its json), or None if the log or its result line is missing."""
+    if not os.path.exists(log):
+        return None
+    out, rc = None, None
+    for line in open(log):
+        if line.startswith('exit '):
+            rc = int(line.split()[1])
+        m = NEEDLE.match(line)
+        if m:
+            out = dict(s=complex(float(m['re']), float(m['im'])), conv=m['conv'] == 'yes', status=m['status'], wim=float(m['wim']), ell=int(m['ell']))
+    if out is None:
+        return None
+    out['rc'] = rc
+    out['variants'] = []
+    if os.path.exists(js):
+        out['variants'] = [complex(*v['s']) for v in json.load(open(js))['rec'].get('variants', [])]
+    return out
 
 
 class Rec(R7.Rec):
@@ -69,6 +96,9 @@ class Rec(R7.Rec):
 
     def log6(self, sub, tag):
         return read6(os.path.join(self.raw, 'ref6', 'logs', sub, tag + '.log'))
+
+    def logn(self, tag):
+        return readn(os.path.join(self.raw, 'ref6', 'logs', 'n', tag + '.log'), os.path.join(self.raw, 'needle', 'out', tag + '.json'))
 
     # ---- step 1
     def found_all(self):
@@ -236,8 +266,11 @@ class Rec(R7.Rec):
             if r and r['cells']:
                 ss = [x[0] for x in r['cells']]
                 self.say(f"  {cid} ladder ends: " + ', '.join(f"({x[2]:g}, {x[3]}) {x[0].real:+.6e} {x[0].imag:+.10f}i{'' if x[1] else ' (not conv)'}" for x in r['cells']))
-                self.say(f"  {cid} spread of Re s {r['spread']:.1e}, spread of Im s {max(s.imag for s in ss) - min(s.imag for s in ss):.1e}; verdict of #6's solver: {r['verdict']}")
-            v6, v5 = (r or {}).get('verdict'), o.get('sign')
+                allc = all(x[1] for x in r['cells'])
+                self.say(f"  {cid} spread of Re s {r['spread']:.1e}, spread of Im s {max(s.imag for s in ss) - min(s.imag for s in ss):.1e}; "
+                         f"the RESULT line says {r['verdict']}" + ('' if allc else ' (not read: cells that did not converge carry no verdict)'))
+            v6 = r['verdict'] if r and r['cells'] and all(x[1] for x in r['cells']) else None
+            v5 = o.get('sign')
             g6 = {'growing': 1, 'damped': -1}.get(v6, 0)
             g5 = 1 if v5 == 'resolved, Re s > 0' else -1 if v5 == 'resolved, Re s < 0' else 0
             opp = g5 * g6 == -1
@@ -250,6 +283,43 @@ class Rec(R7.Rec):
             c = r['cells'][-1] if r and r['cells'] else None
             ok = c is not None and c[1] and abs(c[0] - p0) <= XPBAR and r['verdict'] == v
             self.check(f'XP_{name}', ok, f"planted zero {p0}: ends {'n/a' if c is None else format(abs(c[0] - p0), '.2e')} away, verdict {None if not r else r['verdict']} (want {v})")
+
+    def stage_b(self, c2, mutate=None):
+        if not os.path.isdir(os.path.join(self.raw, 'ref6', 'logs', 'n')):
+            self.say('\n## step 3, route B: not run')
+            return
+        self.say("\n## step 3, route B: #6's needle polish (indep_ell3_548_needle.py, WIN_IM 0.55), from #501's s(60, 631) of each candidate")
+        f = lambda v: 'n/a' if v is None else format(v, '.2e')   # noqa: E731
+        g = lambda s: 'n/a' if s is None else f'{s.real:+.9e} {s.imag:+.10f}i'   # noqa: E731
+        n = self.logn('x_ell_c04' if mutate == 'xbk_ell' else 'kn_up')
+        d = None if n is None else abs(n['s'] - S6['up'])
+        self.check('XBK_up', n is not None and n['conv'] and d <= XBAR,
+                   f"the needle run from #544's (60, 541) cell of the upper zero ends {f(d)} from #6's value (bar {XBAR:g}), converged {None if n is None else n['conv']}")
+        for cid in CANDS:
+            n = self.logn('plant_c04_shift' if mutate == 'xbp_shift' and cid == 'c04' else f'plant_{cid}')
+            d = None if n is None else abs(n['s'] - complex(PLANT_AT[cid]))
+            self.check(f'XBP_{cid}', n is not None and n['conv'] and d <= XBPBAR, f"planted cone at {cid}: ends {f(d)} from the planted zero (bar {XBPBAR:g})")
+        n = self.logn('plant_c04' if mutate == 'xbw_on' else 'plant_c04_wim05')
+        self.check('XBW', n is not None and not n['conv'] and n['status'] == 'window',
+                   f"planted cone at c04 with WIN_IM 0.5: status {None if n is None else n['status']}, converged {None if n is None else n['conv']} (want window, not converged)")
+        for cid in CANDS:
+            n = self.logn('x_ell_c04' if mutate == 'xb_ell' and cid == 'c04' else cid)
+            s60 = c2.get(cid, {}).get('s60')
+            d = None if n is None or s60 is None else abs(n['s'] - s60)
+            self.check(f'XB_{cid}', n is not None and n['conv'] and d is not None and d <= XBAR,
+                       f"the needle run ends {f(d)} from #501's s(60, 631) (bar {XBAR:g}); status {None if n is None else n['status']}, converged "
+                       f"{None if n is None else n['conv']}, end {g(None if n is None else n['s'])}")
+            if n is None:
+                continue
+            vals = [n['s']] + n['variants']
+            sp = max(v.real for v in vals) - min(v.real for v in vals)
+            v6 = ('not read: not converged' if not n['conv'] else 'no variants' if not n['variants']
+                  else ('growing' if n['s'].real > 0 else 'damped') if abs(n['s'].real) > 10 * max(sp, 1e-15) else 'sign not resolved')
+            v5 = c2.get(cid, {}).get('sign')
+            g6 = {'growing': 1, 'damped': -1}.get(v6, 0)
+            g5 = 1 if v5 == 'resolved, Re s > 0' else -1 if v5 == 'resolved, Re s < 0' else 0
+            self.say(f"XBS {cid}: root Re s {n['s'].real:+.4e}, {len(n['variants'])} variants, spread of Re s {sp:.1e}: #6's needle {v6}; #501 {v5}; "
+                     + ('DISAGREEMENT of sign' if g5 * g6 == -1 else 'no disagreement of sign'))
 
     def stage_x_mut_info(self):
         self.say('\ninformation: the `ell` runs (l = 4 in the place of l = 3), one ladder cell each')
@@ -285,7 +355,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--raw', default='~/Source/negative-mass-raw')
     ap.add_argument('--stage', default='all', choices=('A', 'C', 'X', 'all'))
-    ap.add_argument('--mutate', default=None, choices=('grid_drop', 'k_shift', 'n_L40', 'n_noell', 'z_shift', 'sign_neg', 'x_ell', 'xp_shift'))
+    ap.add_argument('--mutate', default=None, choices=('grid_drop', 'k_shift', 'n_L40', 'n_noell', 'z_shift', 'sign_neg', 'x_ell', 'xp_shift', 'xb_ell', 'xbk_ell', 'xbp_shift', 'xbw_on'))
     a = ap.parse_args()
     r = Rec(a.raw)
     r.mut = a.mutate
@@ -296,6 +366,7 @@ def main():
         c2 = r.stage_c(a.mutate)
     if a.stage in ('X', 'all'):
         r.stage_x(c2, a.mutate)
+        r.stage_b(c2, a.mutate)
         r.stage_x_mut_info()
     if a.stage == 'all':
         compute(r)

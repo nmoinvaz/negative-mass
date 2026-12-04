@@ -11,8 +11,8 @@ echo "## record, real logs"
 base=$($PY indep_ell3_548_record.py --raw "$RAW" --stage all); rc=$?
 echo "$base"
 echo "record exit $rc (want 0)"; [ $rc -eq 0 ] || bad=1
-declare -A WANT=([grid_drop]=GRID [k_shift]=K [n_L40]=NK [n_noell]=NK [z_shift]=Z60_c03 [sign_neg]=SIGN_c03 [x_ell]=XK_lo [xp_shift]=XP_grow)
-for m in grid_drop k_shift n_L40 n_noell z_shift sign_neg x_ell xp_shift; do
+declare -A WANT=([grid_drop]=GRID [k_shift]=K [n_L40]=NK [n_noell]=NK [z_shift]=Z60_c03 [sign_neg]=SIGN_c03 [x_ell]=XK_lo [xp_shift]=XP_grow [xb_ell]=XB_c04 [xbk_ell]=XBK_up [xbp_shift]=XBP_c04 [xbw_on]=XBW)
+for m in grid_drop k_shift n_L40 n_noell z_shift sign_neg x_ell xp_shift xb_ell xbk_ell xbp_shift xbw_on; do
   w=${WANT[$m]}
   echo "## record --mutate $m, real logs"
   out=$($PY indep_ell3_548_record.py --raw "$RAW" --stage all --mutate $m); rc=$?
@@ -26,7 +26,7 @@ echo "## record against planted logs"
 $PY indep_ell3_548_record_planted.py --raw="$RAW" --work="${TMPDIR:-/tmp}/i548_planted_$$"; rc=$?
 echo "planted exit $rc (want 0)"; [ $rc -eq 0 ] || bad=1
 echo "## check I: imports of the scripts of steps 1 and 2"
-R="indep_ell3_544.py indep_ell3_544_record.py indep_ell3_547_grid.py indep_ell3_547_record.py indep_ell3_548_jobs.py indep_ell3_548_record.py indep_ell3_548_graph.py"
+R="indep_ell3_544.py indep_ell3_544_record.py indep_ell3_547_grid.py indep_ell3_547_record.py indep_ell3_548_jobs.py indep_ell3_548_record.py indep_ell3_548_graph.py indep_ell3_548_record_planted.py"
 $PY indep_ell3_544_imports.py $R; rc=$?
 echo "imports exit $rc (want 0)"; [ $rc -eq 0 ] || bad=1
 for n in polar_solver compact_polar_zero366; do
