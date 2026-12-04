@@ -6,6 +6,10 @@
     python3 bh_vaidya_horizon.py ray --case=small --h=H [--out=FILE]       reading D: code 1's deepest last ESC ray against r_EH
     python3 bh_vaidya_horizon.py carry --ray=FILE [--x0=2.5,2.8,3.0] [--mutate=nocarry]
                                        D's named departure: the exact outgoing ray from code 1's r at x0, carried to 3.5
+    python3 bh_vaidya_horizon.py int2                                      control: integrate2 against #522's integrator on `small`
+    python3 bh_vaidya_horizon.py refB --t2=2M1 --wd=W [--mutate=sign]      B0: the tiny case's reference ray and exact horizon
+    python3 bh_vaidya_horizon.py runB --t2=2M1 --wd=W --h=H --out=FILE      code 1 on the tiny case (as bh_vaidya_planted run)
+    python3 bh_vaidya_horizon.py checkB --raw=DIR [--mutate=shift]         B1 and B2 over DIR/runs/*.json
 
 Method. In ingoing Vaidya form the ingoing rays x+ = const are v = const, so x+ labels v everywhere and m(v) is the Misner-Sharp mass
 M(x+) of the reference ray x- = 0. Along that ray dr/dv = (1 - 2M/r)/2 gives dv/dx+ = 2 r_+ / (1 - 2M/r); the event horizon obeys
@@ -27,13 +31,77 @@ sys.argv = argv
 MUT = None
 
 
+def integrate2(Q, case, xs_eval=None, force=False):
+    """bh_vaidya_planted.integrate's equations, with the small step only inside the dust (narrow dust in part 2)."""
+    c = P.CASES[case]
+    if c["wd"] >= 0.1 and not force:
+        return P.integrate(Q, case, xs_eval)
+
+    def rhs(x, y):
+        r, rp, rm = y
+        f, fp = P.gauge_f(x)
+        Tpp = -Q * float(P.bump((x - c["xd"]) / c["wd"])) / (r * r)
+        return [rp, -fp * rp - 0.5 * r * Tpp, -(rp * rm + 0.5 * math.exp(-f)) / r]
+    r0, rp0, rm0, _, _ = P.schw_ray_quants(0.0)
+    edges = [0.0, c["xd"] - c["wd"], c["xd"] + c["wd"], c["XP"]]
+    steps = [0.05, c["wd"] / 50, 0.05]
+    y, sols, ts, ys = [r0, rp0, rm0], [], [], []
+    for a, b, ms in zip(edges[:-1], edges[1:], steps):
+        te = None if xs_eval is None else xs_eval[(xs_eval >= a) & ((xs_eval < b) | (b == edges[-1]))]
+        so = solve_ivp(rhs, (a, b), y, method="DOP853", rtol=1e-13, atol=1e-15, dense_output=True, t_eval=te, max_step=ms)
+        sols.append((a, b, so.sol))
+        if te is not None:
+            ts.append(so.t)
+            ys.append(so.y)
+        y = so.sol(b)
+
+    class Sol:
+        pass
+    out = Sol()
+
+    def dense(x):
+        for a, b, f in sols:
+            if x <= b:
+                return f(x)
+        return sols[-1][2](x)
+    out.sol = dense
+    if xs_eval is not None:
+        out.t, out.y = np.concatenate(ts), np.concatenate(ys, axis=1)
+    return out
+
+
+def masses2(Q, case):
+    c = P.CASES[case]
+    sol = integrate2(Q, case)
+    before = [P.mass(x, sol.sol(x)) for x in np.linspace(0.0, c["xd"] - c["wd"], 7)]
+    after = [P.mass(x, sol.sol(x)) for x in np.linspace(c["xd"] + c["wd"], c["XP"], 7)]
+    return before, after, sol
+
+
+def add_case(t2, wd):
+    name = f"B_{t2:g}_{wd:g}"
+    P.CASES[name] = dict(target=t2 / 2.0, xd=3.0, wd=wd, XP=10.0, YM=2.9)
+    return name
+
+
+def solve_Q2(case):
+    from scipy.optimize import brentq
+    c = P.CASES[case]
+    return brentq(lambda q: masses2(q, case)[1][-1] - c["target"], 0.0, 4.0 * 0.5 / c["wd"], xtol=1e-14 / c["wd"])
+
+
 def ray_fields(Q, case):
-    """Dense reference ray x- = 0: x+ -> (r, r_+, M)."""
-    sol = P.integrate(Q, case)
+    """Dense reference ray x- = 0: x+ -> (r, r_+, M). Outside the dust m(v) is constant in Vaidya, so M there is lam0/2 before
+    and the ray's mean M1 after; the ray's own M carries roundoff near 1e-12 that stalls the stiff horizon march at small M1."""
+    sol = integrate2(Q, case)
+    c = P.CASES[case]
+    lo, hi = c["xd"] - c["wd"], c["xd"] + c["wd"]
+    M1 = float(np.mean([P.mass(x, sol.sol(x)) for x in np.linspace(hi, c["XP"], 7)]))
 
     def at(x):
         y = sol.sol(x)
-        return y[0], y[1], P.mass(x, y)
+        M = P.LAM0 / 2 if x <= lo else (M1 if x >= hi else P.mass(x, y))
+        return y[0], y[1], M
     return at
 
 
@@ -43,15 +111,40 @@ def dvdx(at, x):
 
 
 def horizon(Q, case, M1, xs):
-    """r_EH at the x+ values xs (ascending), from r = 2 M1 at XP backward."""
+    """r_EH at the x+ values xs (ascending), from r = 2 M1 at XP backward; small steps only inside the dust."""
     at = ray_fields(Q, case)
-    XP = P.CASES[case]["XP"]
+    c = P.CASES[case]
 
     def rhs(x, y):
         return [0.5 * dvdx(at, x) * (1.0 - 2.0 * at(x)[2] / y[0])]
-    sol = solve_ivp(rhs, (XP, float(xs[0])), [2.0 * M1], method="DOP853", rtol=1e-13, atol=1e-16, dense_output=True,
-                    max_step=P.CASES[case]["wd"] / 50)
-    return sol.sol(np.asarray(xs, float))[0], at
+    x0 = float(xs[0])
+    lo, hi = c["xd"] - c["wd"], c["xd"] + c["wd"]
+    knots = [c["XP"]] + [k for k in (hi, lo) if x0 < k < c["XP"]] + [x0]
+    y, segs = [2.0 * M1], []
+    for a, b in zip(knots[:-1], knots[1:]):
+        inside = b >= lo - 1e-12 and a <= hi + 1e-12
+        so = solve_ivp(rhs, (a, b), y, method="DOP853", rtol=1e-13, atol=1e-16, dense_output=True,
+                       max_step=min(0.01, c["wd"] / 50) if inside else 0.01)
+        segs.append((b, a, so.sol))
+        y = so.sol(b)
+    xs = np.asarray(xs, float)
+    out = np.empty_like(xs)
+    for i, x in enumerate(xs):
+        for lo, hi, f in segs:
+            if lo - 1e-15 <= x <= hi + 1e-15:
+                out[i] = f(x)[0]
+                break
+    return out, at
+
+
+def carry_least(at, x0, r0, x1):
+    """Least r of the exact outgoing ray from r0 at x0, on [x0, x1]."""
+    def rhs(x, y):
+        return [0.5 * dvdx(at, x) * (1.0 - 2.0 * at(x)[2] / y[0])]
+    so = solve_ivp(rhs, (x0, x1), [r0], method="DOP853", rtol=1e-13, atol=1e-18, dense_output=True, max_step=(x1 - x0) / 400)
+    t = np.linspace(x0, x1, 40001)
+    r = so.sol(t)[0]
+    return float(r.min()), float(t[np.argmin(r)])
 
 
 def cmd_v0(o):
@@ -167,11 +260,125 @@ def cmd_carry(o):
     return 0 if ok else 1
 
 
+def cmd_int2(o):
+    Q = P.solve_Q("small")
+    xs = np.linspace(0.0, 10.0, 2001)
+    a = P.integrate(Q, "small", xs_eval=xs).y
+    b = integrate2(Q, "small", xs, force=True).y
+    if MUT == "q":
+        b = integrate2(Q * (1 + 1e-9), "small", xs, force=True).y
+    err = float(np.max(np.abs(a - b) / np.maximum(1.0, np.abs(a))))
+    ok = err <= 1e-11
+    print(f"int2: max scaled |integrate2 - integrate| on `small`, x+ in [0, 10] = {err:.2e} (bar 1e-11)")
+    print(f"int2 {'PASS' if ok else 'FAIL'}" + (f" (mutation {MUT})" if MUT else ""))
+    return 0 if ok else 1
+
+
+def cmd_refB(o):
+    t2, wd = float(o["t2"]), float(o["wd"])
+    case = add_case(t2, wd)
+    c = P.CASES[case]
+    Q = solve_Q2(case)
+    if MUT == "sign":
+        Q = -Q
+    before, after, _ = masses2(Q, case)
+    M0, M1 = P.LAM0 / 2, float(np.mean(after))
+    d0, d1 = max(abs(m - M0) for m in before), max(abs(m - M1) for m in after)
+    rf = d0 <= 1e-12 and d1 <= 1e-11 and abs(M1 - t2 / 2) <= 1e-10
+    print(f"B0 {case}: Q {Q:.10f}, M0 dev {d0:.1e}, M1 {M1:.13f} (dev {d1:.1e}, target {t2 / 2:.13f}): RF {'PASS' if rf else 'FAIL'}")
+    xe = c["xd"] + c["wd"]
+    xs = np.linspace(0.0, xe, 4001)
+    try:
+        r, _ = horizon(Q, case, M1 if MUT != "sign" else M1, xs)
+        ex = abs(r[-1] - t2) / t2
+        dec = bool(np.all(np.diff(r) <= 1e-13))
+    except Exception as e:                                     # noqa: BLE001
+        print(f"B0 {case}: horizon failed: {e}")
+        ex, dec = float("inf"), False
+    xok = ex <= 1e-6 and dec
+    print(f"B0 {case}: r_EH(xd + wd) against 2 M1 = {t2}: rel {ex:.1e} (bar 1e-6), nonincreasing {dec}: X {'PASS' if xok else 'FAIL'}")
+    ok = rf and xok
+    print(f"B0 {'PASS' if ok else 'FAIL'}" + (f" (mutation {MUT})" if MUT else ""))
+    return 0 if ok else 1
+
+
+def cmd_runB(o):
+    import time
+    import bh_phantom_endstate as be
+    import settled_mass as sm
+    t0 = time.time()
+    t2, wd, h = float(o["t2"]), float(o["wd"]), float(o["h"])
+    case = add_case(t2, wd)
+    c = P.CASES[case]
+    rcut = float(o.get("rcut", 0.0003))
+    Q = solve_Q2(case)
+    M1 = float(np.mean(masses2(Q, case)[1]))
+    Np = int(round(c["XP"] / h))
+    xp = np.arange(Np + 1) * h
+    sol = integrate2(Q, case, xs_eval=xp)
+    Sp = np.zeros((2, Np + 1))
+    Sp[0] = sol.y[0]
+    Sp[1] = np.array([P.gauge_f(x)[0] for x in xp])
+
+    def left(x):
+        r, f = sm.schw_exact(P.LAM0, P.KP, P.XH, 0.0, x, P.XS)
+        return np.array([float(r), float(f)])
+    M = be.March(2, [], h, Np, left, rcut)
+    lev = be.zoom(M, Sp, c["YM"], 16, 6, log=lambda *a, **k: None)
+    rd = be.readings(lev)
+    rmin = rd["rmin_seq"][-1] if rd.get("boundary") else float("nan")
+    rec = dict(case=case, t2=t2, wd=wd, h=h, XP=c["XP"], rcut=rcut, Q=Q, M1=M1, target=2 * M1, rmin=rmin, rmin_seq=rd.get("rmin_seq"),
+               xpmin_seq=rd.get("xpmin_seq"), x_c=rd.get("x_c"), gap=rd.get("gap"), depth=rd.get("depth"), secs=time.time() - t0)
+    json.dump(rec, open(o["out"], "w"), indent=1, default=float)
+    print(f"runB {case} h {h:g}: 2 M1 {2 * M1:.10f}, rmin {rmin:.10f} (rel {rmin / (2 * M1) - 1:+.3e}) at x+ "
+          f"{(rd.get('xpmin_seq') or [float('nan')])[-1]:.5f}, x_c {rd.get('x_c')}, depth {rd.get('depth')}; {rec['secs']:.0f} s", flush=True)
+    return 0 if rd.get("boundary") else 1
+
+
+def amplification(t2, wd, delta=1e-9):
+    case = add_case(t2, wd)
+    c = P.CASES[case]
+    Q = solve_Q2(case)
+    M1 = float(np.mean(masses2(Q, case)[1]))
+    x0 = c["xd"] - c["wd"]
+    r0, at = horizon(Q, case, M1, np.array([x0, x0 + 1e-9]))
+    least, where = carry_least(at, x0, r0[0] + delta, min(c["XP"], c["xd"] + 6 * c["wd"]))
+    return (least - 2 * M1) / delta, where
+
+
+def cmd_checkB(o):
+    runs = [json.load(open(f)) for f in sorted(__import__("glob").glob(os.path.join(o["raw"], "runs", "*.json")))]
+    cases = sorted({(r["t2"], r["wd"]) for r in runs})
+    dec_a = []
+    print("B1 case (2 M1, wd): bias (rmin - 2 M1) / 2 M1 by h; change between the two h; exact amplification A at offset 1e-9")
+    for t2, wd in cases:
+        rs = sorted((r for r in runs if (r["t2"], r["wd"]) == (t2, wd)), key=lambda r: -r["h"])
+        tgt = [r["target"] - (0.0004 if MUT == "shift" else 0.0) for r in rs]
+        b = [(r["rmin"] - t) / t for r, t in zip(rs, tgt)]
+        A, where = amplification(t2, wd)
+        ch = b[-1] - b[-2] if len(b) > 1 else float("nan")
+        print(f"B1 ({t2:g}, {wd:g}): " + ", ".join(f"h {r['h']:g} {x:+.3e}" for r, x in zip(rs, b)) + f"; change {ch:+.2e}; A {A:.3e} (least r at x+ {where:.4f})")
+        if abs(t2 - 0.00107) < 1e-9:
+            dec_a.append(b[-1])
+    if len(dec_a) != 3:
+        print(f"B2: {len(dec_a)} `a` cases, need 3")
+        return 3
+    if all(x < 0.30 for x in dec_a):
+        d, rc = "stands", 0
+    elif all(x >= 0.30 for x in dec_a):
+        d, rc = "withdrawn", 2
+    else:
+        d, rc = "undecided", 3
+    print(f"B2 #523's ruling-out {d}: `a` biases at the finest h {[f'{x:+.3e}' for x in dec_a]} (bar +30 %)" + (f" (mutation {MUT})" if MUT else ""))
+    return rc
+
+
 def main():
     global MUT
     o = dict(a.lstrip("-").split("=", 1) for a in sys.argv[2:] if "=" in a)
     MUT = o.get("mutate")
-    return {"v0": cmd_v0, "exact": cmd_exact, "ray": cmd_ray, "carry": cmd_carry}[sys.argv[1]](o)
+    return {"v0": cmd_v0, "exact": cmd_exact, "ray": cmd_ray, "carry": cmd_carry, "int2": cmd_int2, "refB": cmd_refB, "runB": cmd_runB,
+            "checkB": cmd_checkB}[sys.argv[1]](o)
 
 
 if __name__ == "__main__":
