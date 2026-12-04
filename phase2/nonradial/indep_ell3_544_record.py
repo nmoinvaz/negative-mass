@@ -152,11 +152,31 @@ class Rec:
                         t[(L, k, bg, tl)] = self.cell(zero, bg, tl, L, N)
         return t
 
+    def l30(self):
+        """Information: every attempt at the L = 30 cells (raw, --equil, binary128), per start, with its end point."""
+        self.say('\n## information, L = 30: every attempt, per start (a converged end point that is not near the start is another zero)')
+        self.say('| N | background | tail | path | start | converged | near | end point |')
+        self.say('|---|---|---|---|---|---|---|---|')
+        for k in KN:
+            N = k * 30 + 1
+            for bg in BGS:
+                for tl in TLS:
+                    tag = f'{bg}_{tl}_L30_N{N}'
+                    for path, sub, name in (('raw', 'c', tag), ('equil', 'd', 'eq_' + tag), ('quad', 'd', 'q_' + tag)):
+                        c = self.log(sub, name)
+                        for z in ('lo', 'up'):
+                            if c and z in c:
+                                v = c[z]
+                                end = f"{v['s'].real:.9e} {v['s'].imag:+.9e}i" if v.get('s') is not None else 'none'
+                                self.say(f"| {N} | {bg} | {'true1' if tl == 't' else 'yukawa'} | {path} | {z} | {v['conv']} | {v['near']} | {end} |")
+
     def spread(self, ss):
         return max((abs(a - b) for a, b in itertools.combinations(ss, 2)), default=0.0)
 
     def stage_c(self, mutate=None):
         info = {}
+        if mutate is None:
+            self.l30()
         for zero in ('lo', 'up'):
             s6 = S6[zero]
             t = self.ladder(zero)
