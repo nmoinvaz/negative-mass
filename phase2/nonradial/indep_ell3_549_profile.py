@@ -157,9 +157,10 @@ def main():
         if a.stage not in c:
             sys.exit(f'stage {a.stage} needs the previous stage in {a.dir}')
         with open(os.path.join(a.dir, f'pts_{a.stage}.txt'), 'w') as f:
-            f.write(f'# stage {a.stage} centre {c[a.stage]!r} h {STAGES[a.stage]:g}\n')
-            for s in line_pts(c[a.stage], STAGES[a.stage]):
-                f.write(f'{s.real!r} {s.imag!r}\n')
+            cs = complex(c[a.stage])
+            f.write(f'# stage {a.stage} centre {cs!r} h {STAGES[a.stage]:g}\n')
+            for s in line_pts(cs, STAGES[a.stage]):
+                f.write(f'{float(s.real)!r} {float(s.imag)!r}\n')
         json.dump({k: [v.real, v.imag] for k, v in c.items()}, open(os.path.join(a.dir, 'centres.json'), 'w'))
         print(f"stage {a.stage}: centre {c[a.stage]!r}, {4 * K + 1} points")
         return
