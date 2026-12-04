@@ -1,0 +1,180 @@
+# indep_ell3_547_record.sh 257ec69 raw 268fb8bd
+## record, real logs
+
+## P: planted l = 2 zero through the same pipeline (grid rows of the planted window)
+reference (#501, l = 2, snapshot, (50, 451)): 9.926837643706e-05 +1.906807286389e-02i; starts 8 of 8; hits 8
+
+## N: each distinct zero, stable from L = 50 to (60, 541) within B_STAB = 9.768e-09 (10 x max S(L) of #544 at L = 50, 60: 9.768e-10) and moving under `ell` by more than 0.0001
+| id | n starts | s (50, 451) | Re s | Im s | in region | #544 zero | spread | |s60 - s| | |s_ell - s| | stable | moves | counts as a zero |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pc01 | 8 | 9.926837643402e-05 +1.906807286372e-02i | +9.9268e-05 | 0.019068073 | yes | - | 1.1e-14 | 1.03e-10 | n/a | True | True | yes |
+CHECK P PASS the planted l = 2 zero is found from >= 2 starts (8), all starts present (0 missing), and classified as a zero by the N rule (True)
+
+## grid: 264 declared starts, (L, N) = (50, 451), snapshot, true1, double raw
+found 206, missing 58, not declared 0; converged 91, not converged 115; job exits: none nonzero
+CHECK GRID FAIL every declared start has one line (58 missing, 0 not declared)
+not converged starts: 2.500e-03+1.375e-02i, 7.500e-03+1.375e-02i, 2.500e-03+2.125e-02i, 2.500e-03+2.875e-02i, 2.500e-03+8.125e-02i, 7.500e-03+8.125e-02i, 2.500e-03+8.875e-02i, 7.500e-03+8.875e-02i, 2.500e-03+9.625e-02i, 7.500e-03+9.625e-02i, 2.500e-03+1.037e-01i, 7.500e-03+1.037e-01i, 2.500e-03+1.113e-01i, 7.500e-03+1.113e-01i, 7.500e-03+1.187e-01i, 2.500e-03+1.263e-01i, 7.500e-03+1.263e-01i, 7.500e-03+1.338e-01i, 2.500e-03+1.412e-01i, 2.500e-03+1.487e-01i, 2.500e-03+1.562e-01i, 7.500e-03+1.562e-01i, 2.500e-03+1.638e-01i, 2.500e-03+1.713e-01i, 7.500e-03+1.862e-01i, 2.500e-03+1.938e-01i, 7.500e-03+1.938e-01i, 2.500e-03+2.013e-01i, 2.500e-03+2.162e-01i, 7.500e-03+2.162e-01i, 7.500e-03+2.238e-01i, 2.500e-03+2.313e-01i, 7.500e-03+2.313e-01i, 2.500e-03+2.387e-01i, 7.500e-03+2.387e-01i, 7.500e-03+2.462e-01i, 7.500e-03+2.687e-01i, 2.500e-03+2.762e-01i, 2.500e-03+2.838e-01i, 7.500e-03+2.838e-01i, 2.500e-03+2.913e-01i, 7.500e-03+2.913e-01i, 2.500e-03+2.988e-01i, 7.500e-03+2.988e-01i, 2.500e-03+3.063e-01i, 7.500e-03+3.063e-01i, 2.500e-03+3.137e-01i, 7.500e-03+3.137e-01i, 2.500e-03+3.212e-01i, 2.500e-03+3.287e-01i, 7.500e-03+3.287e-01i, 2.500e-03+3.362e-01i, 7.500e-03+3.362e-01i, 2.500e-03+3.438e-01i, 7.500e-03+3.438e-01i, 2.500e-03+3.513e-01i, 7.500e-03+3.513e-01i, 2.500e-03+3.588e-01i, 7.500e-03+3.588e-01i, 2.500e-03+3.663e-01i, 7.500e-03+3.663e-01i, 2.500e-03+4.113e-01i, 2.500e-03+4.188e-01i, 7.500e-03+4.188e-01i, 2.500e-03+4.263e-01i, 7.500e-03+4.263e-01i, 2.500e-03+4.338e-01i, 7.500e-03+4.338e-01i, 2.500e-03+4.412e-01i, 7.500e-03+4.412e-01i, 2.500e-03+4.487e-01i, 2.500e-03+4.562e-01i, 2.500e-03+4.637e-01i, 2.500e-03+4.713e-01i, 7.500e-03+4.938e-01i, 2.500e-03+5.312e-01i, 2.500e-03+5.463e-01i, 2.500e-03+5.537e-01i, 2.500e-03+5.613e-01i, 7.500e-03+5.613e-01i, 7.500e-03+5.687e-01i, 2.500e-03+5.763e-01i, 7.500e-03+5.763e-01i, 2.500e-03+5.913e-01i, 7.500e-03+6.062e-01i, 2.500e-03+6.512e-01i, 7.500e-03+6.512e-01i, 7.500e-03+6.587e-01i, 2.500e-03+6.663e-01i, 7.500e-03+6.663e-01i, 2.500e-03+6.737e-01i, 7.500e-03+6.737e-01i, 7.500e-03+6.813e-01i, 2.500e-03+6.887e-01i, 2.500e-03+6.963e-01i, 7.500e-03+6.963e-01i, 2.500e-03+7.037e-01i, 2.500e-03+7.113e-01i, 2.500e-03+7.188e-01i, 2.500e-03+7.262e-01i, 7.500e-03+7.262e-01i, 2.500e-03+7.338e-01i, 7.500e-03+7.338e-01i, 2.500e-03+7.412e-01i, 7.500e-03+7.412e-01i, 2.500e-03+7.488e-01i, 7.500e-03+7.488e-01i, 2.500e-03+7.562e-01i, 7.500e-03+7.562e-01i, 2.500e-03+7.638e-01i, 7.500e-03+7.638e-01i, 2.500e-03+7.712e-01i, 7.500e-03+7.712e-01i, 2.500e-03+7.788e-01i, 7.500e-03+7.788e-01i
+
+## K: starts farther than 1e-3 from #6's zeros that end within 1e-8 of #544's (50, 451) cell value
+source: grid of record
+| zero | #544 cell (50, 451) | starts used | hits | nearest hit start | its of the hits |
+|---|---|---|---|---|---|
+| lo | 4.180437873200e-05 +3.969344326172e-02i | 206 | 14 | 0.0042 away | [5, 5, 5, 5, 5, 6, 6, 6, 7, 7, 8, 8, 11, 23]
+| up | 1.360887385624e-06 +2.587111369168e-01i | 206 | 11 | 0.0036 away | [5, 5, 7, 7, 9, 10, 10, 13, 14, 16, 20]
+CHECK K PASS each known zero is found from a start farther than 1e-3 away
+CHECK SZ PASS each known zero is found from at least two starts (the sizing)
+
+## 7 distinct converged zeros (single linkage, radius 1e-07)
+
+## N: each distinct zero, stable from L = 50 to (60, 541) within B_STAB = 9.768e-09 (10 x max S(L) of #544 at L = 50, 60: 9.768e-10) and moving under `ell` by more than 0.0001
+| id | n starts | s (50, 451) | Re s | Im s | in region | #544 zero | spread | |s60 - s| | |s_ell - s| | stable | moves | counts as a zero |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| c01 | 14 | 4.180437873229e-05 +3.969344326172e-02i | +4.1804e-05 | 0.039693443 | yes | lo | 3.7e-15 | 6.43e-11 | 2.26e-02 | True | True | yes |
+| c02 | 11 | 1.360887385538e-06 +2.587111369168e-01i | +1.3609e-06 | 0.258711137 | yes | up | 1.0e-15 | 5.26e-12 | n/a | True | True | yes |
+| c03 | 23 | 3.053872822979e-08 +3.877696002731e-01i | +3.0539e-08 | 0.387769600 | yes | - | 1.6e-15 | 6.58e-13 | n/a | True | True | yes |
+| c04 | 15 | 2.424469434673e-09 +5.126371315003e-01i | +2.4245e-09 | 0.512637132 | yes | - | 1.0e-13 | 1.42e-10 | n/a | True | True | yes |
+| c05 | 15 | -7.158969593853e-08 +6.358175610152e-01i | -7.1590e-08 | 0.635817561 | no | - | 1.9e-10 | 1.80e-07 | n/a | False | True | no |
+| c06 | 9 | 9.070978121895e-08 +6.358175610060e-01i | +9.0710e-08 | 0.635817561 | yes | - | 1.2e-10 | 1.80e-07 | n/a | False | True | no |
+| c07 | 4 | -2.255948088388e-08 +7.151323044755e-01i | -2.2559e-08 | 0.715132304 | no | - | 2.1e-11 | n/a | n/a | False | True | no |
+counted as zeros by the N rule: 4 of 7 distinct zeros
+CHECK NK PASS each known zero comes out of the N rule as a zero (the positive control of N)
+
+other distinct zeros: 5; of them counted as zeros by the N rule: 2; in the region: 3
+other c03: Re s = +3.053873e-08, Im s = 0.387769600, from 23 starts, a zero
+other c04: Re s = +2.424469e-09, Im s = 0.512637132, from 15 starts, a zero
+other c05: Re s = -7.158970e-08, Im s = 0.635817561, from 15 starts, not counted (unstable)
+other c06: Re s = +9.070978e-08, Im s = 0.635817561, from 9 starts, not counted (unstable)
+other c07: Re s = -2.255948e-08, Im s = 0.715132304, from 4 starts, not counted (unstable)
+
+## information, compute (per-start times printed in the logs)
+dev: 46 starts, 2411 s (0.67 h), longest 169 s
+p: 18 starts, 660 s (0.18 h), longest 71 s
+a: 206 starts, 19634 s (5.45 h), longest 222 s
+k: 16 starts, 1149 s (0.32 h), longest 141 s
+b: 14 starts, 1249 s (0.35 h), longest 237 s
+jobs 123, exit 0: 123, nonzero: none; not started because of the compute cap: 29 (a/g_row103 to a/g_row131)
+SUMMARY FAILED: GRID
+record exit 1 (want 0)
+## record --mutate k_shift, real logs
+CHECK P PASS the planted l = 2 zero is found from >= 2 starts (8), all starts present (0 missing), and classified as a zero by the N rule (True)
+CHECK GRID FAIL every declared start has one line (58 missing, 0 not declared)
+CHECK K FAIL each known zero is found from a start farther than 1e-3 away
+CHECK SZ FAIL each known zero is found from at least two starts (the sizing)
+CHECK NK PASS each known zero comes out of the N rule as a zero (the positive control of N)
+SUMMARY FAILED: GRID, K, SZ
+record --mutate k_shift exit 1 (want 1)
+## record --mutate k_ell, real logs
+CHECK P PASS the planted l = 2 zero is found from >= 2 starts (8), all starts present (0 missing), and classified as a zero by the N rule (True)
+CHECK GRID FAIL every declared start has one line (58 missing, 0 not declared)
+CHECK K FAIL each known zero is found from a start farther than 1e-3 away
+CHECK SZ FAIL each known zero is found from at least two starts (the sizing)
+CHECK NK PASS each known zero comes out of the N rule as a zero (the positive control of N)
+SUMMARY FAILED: GRID, K, SZ
+record --mutate k_ell exit 1 (want 1)
+## record --mutate k_qsign, real logs
+CHECK P PASS the planted l = 2 zero is found from >= 2 starts (8), all starts present (0 missing), and classified as a zero by the N rule (True)
+CHECK GRID FAIL every declared start has one line (58 missing, 0 not declared)
+CHECK K FAIL each known zero is found from a start farther than 1e-3 away
+CHECK SZ FAIL each known zero is found from at least two starts (the sizing)
+CHECK NK PASS each known zero comes out of the N rule as a zero (the positive control of N)
+SUMMARY FAILED: GRID, K, SZ
+record --mutate k_qsign exit 1 (want 1)
+## record --mutate p_shift, real logs
+CHECK P FAIL the planted l = 2 zero is found from >= 2 starts (0), all starts present (0 missing), and classified as a zero by the N rule (False)
+CHECK GRID FAIL every declared start has one line (58 missing, 0 not declared)
+CHECK K PASS each known zero is found from a start farther than 1e-3 away
+CHECK SZ PASS each known zero is found from at least two starts (the sizing)
+CHECK NK PASS each known zero comes out of the N rule as a zero (the positive control of N)
+SUMMARY FAILED: P, GRID
+record --mutate p_shift exit 1 (want 1)
+## record --mutate p_ell, real logs
+CHECK P FAIL the planted l = 2 zero is found from >= 2 starts (0), all starts present (0 missing), and classified as a zero by the N rule (False)
+CHECK GRID FAIL every declared start has one line (58 missing, 0 not declared)
+CHECK K PASS each known zero is found from a start farther than 1e-3 away
+CHECK SZ PASS each known zero is found from at least two starts (the sizing)
+CHECK NK PASS each known zero comes out of the N rule as a zero (the positive control of N)
+SUMMARY FAILED: P, GRID
+record --mutate p_ell exit 1 (want 1)
+## record --mutate n_L40, real logs
+CHECK P PASS the planted l = 2 zero is found from >= 2 starts (8), all starts present (0 missing), and classified as a zero by the N rule (True)
+CHECK GRID FAIL every declared start has one line (58 missing, 0 not declared)
+CHECK K PASS each known zero is found from a start farther than 1e-3 away
+CHECK SZ PASS each known zero is found from at least two starts (the sizing)
+CHECK NK FAIL each known zero comes out of the N rule as a zero (the positive control of N)
+SUMMARY FAILED: GRID, NK
+record --mutate n_L40 exit 1 (want 1)
+## record --mutate n_noell, real logs
+CHECK P PASS the planted l = 2 zero is found from >= 2 starts (8), all starts present (0 missing), and classified as a zero by the N rule (True)
+CHECK GRID FAIL every declared start has one line (58 missing, 0 not declared)
+CHECK K PASS each known zero is found from a start farther than 1e-3 away
+CHECK SZ PASS each known zero is found from at least two starts (the sizing)
+CHECK NK FAIL each known zero comes out of the N rule as a zero (the positive control of N)
+SUMMARY FAILED: GRID, NK
+record --mutate n_noell exit 1 (want 1)
+## record --mutate grid_drop, real logs
+CHECK P PASS the planted l = 2 zero is found from >= 2 starts (8), all starts present (0 missing), and classified as a zero by the N rule (True)
+CHECK GRID FAIL every declared start has one line (59 missing, 0 not declared)
+CHECK K PASS each known zero is found from a start farther than 1e-3 away
+CHECK SZ PASS each known zero is found from at least two starts (the sizing)
+CHECK NK PASS each known zero comes out of the N rule as a zero (the positive control of N)
+SUMMARY FAILED: GRID
+record --mutate grid_drop exit 1 (want 1)
+## record against planted logs
+record on planted logs: exit 0 (want 0)
+E1 ok: GRID passes: every declared start has one line
+E2 ok: K and SZ pass on the planted grid
+E3 ok: six distinct zeros (lo, up, Z1, Z1b, Z2, Z3): Z1b is not merged into Z1 (5e-6) and its 5e-8 jitter is merged
+E4 ok: four of the six distinct zeros counted (lo, up, Z1, Z1b); Z2 and Z3 not
+E5 ok: Z2 is reported as unstable and Z3 as not moving
+E6 ok: NK passes: the known zeros come out of the N rule as zeros
+E7 ok: P passes on the planted l = 2 window
+E8 ok: other distinct zeros: 4, of them counted as zeros: 2
+mutation k_shift: exit 1 (want 1), CHECK K FAIL present True: ok
+mutation k_ell: exit 1 (want 1), CHECK K FAIL present True: ok
+mutation k_qsign: exit 1 (want 1), CHECK K FAIL present True: ok
+mutation p_shift: exit 1 (want 1), CHECK P FAIL present True: ok
+mutation p_ell: exit 1 (want 1), CHECK P FAIL present True: ok
+mutation n_L40: exit 1 (want 1), CHECK NK FAIL present True: ok
+mutation n_noell: exit 1 (want 1), CHECK NK FAIL present True: ok
+mutation grid_drop: exit 1 (want 1), CHECK GRID FAIL present True: ok
+planted work folder /tmp/i547_planted_1320416
+PLANTED all expectations hold
+planted exit 0 (want 0)
+## check I: imports of the scripts run
+data_graphs.py: (no local imports)
+indep_ell3_544.py: indep_polar501
+indep_ell3_544_record.py: (no local imports)
+indep_ell3_547_dev.py: indep_ell3_544_record
+indep_ell3_547_graph.py: data_graphs, indep_ell3_547_grid, indep_ell3_547_record
+indep_ell3_547_grid.py: (no local imports)
+indep_ell3_547_record.py: indep_ell3_544_record, indep_ell3_547_grid
+indep_polar501.py: indep_polar501_bg, indep_polar501_coef
+indep_polar501_bg.py: (no local imports)
+indep_polar501_coef.py: (no local imports)
+CHECK I PASS 10 local scripts in the closure
+imports exit 0 (want 0)
+FORBIDDEN polar_solver
+CHECK I FAIL 13 local scripts in the closure
+imports --plant polar_solver exit 1 (want 1)
+FORBIDDEN compact_polar
+FORBIDDEN compact_polar_zero366
+FORBIDDEN polar_solver
+CHECK I FAIL 17 local scripts in the closure
+imports --plant compact_polar_zero366 exit 1 (want 1)
+## graph table
+class                          starts
+lower zero of #6                   14
+upper zero of #6                   11
+other zero (N rule)                38
+other converged, not a zero        28
+not converged                     115
+  id   n         Re s         Im s   |s60-s| |s_ell-s| zero
+ c01  14   4.1804e-05  0.039693443  6.43e-11  2.26e-02  yes
+ c02  11   1.3609e-06  0.258711137  5.26e-12       n/a  yes
+ c03  23   3.0539e-08  0.387769600  6.58e-13       n/a  yes
+ c04  15   2.4245e-09  0.512637132  1.42e-10       n/a  yes
+ c05  15  -7.1590e-08  0.635817561  1.80e-07       n/a   no
+ c06   9   9.0710e-08  0.635817561  1.80e-07       n/a   no
+ c07   4  -2.2559e-08  0.715132304       n/a       n/a   no
+svg /home/nathan/Source/negative-mass-raw/I547-rpi5/graph/indep_ell3_547_search.svg
+graph exit 0 (want 0)
