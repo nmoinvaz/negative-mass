@@ -80,4 +80,6 @@ line through 1.0125 and 1.01265 at 1.012546. They agree to 1e-5; the bracket (1.
 6. Observation, not tested here: the factor exp(-i Im g) is not holomorphic (it equals e^(-g) e^(Re g)). A contour count reads only the
    argument, so e^(Re g) does not enter it. A first moment of D times the factor does see e^(Re g). That is a candidate for the bias of #527's
    moment (1.1e-4 from the polished root). This task did not compute a moment.
+   *(#539: e^(Re g) is part of the cause but overshoots 48 to 456 times; the full factor is exp(Re G − lg + Ĩ). See
+   `compact_polar_moment539.md`.)*
 7. The continued-sheet zero from 1.0100 to alpha_c = 1.0095759485 (the issue's optional part) was not run.

@@ -78,6 +78,8 @@ and this root has Re s = 0 at alpha_0 = 1.012546.
    quadrature is exact on analytic data (D3, 5 of 5) and that the cached D times its factor has a nonzero remainder moment on
    winding-0 boxes, independent of the step (strides 1, 2, 4 agree to 3e-7) and additive over sub-boxes. The cause is not established.
    Untested hypothesis: a non-analytic relative error of D times its factor of order 1e-7. The moment is therefore a starting value.
+   *(#539: the cause is the non-holomorphic factor exp(Re G − lg + Ĩ) of the cached values, not an error of D; dividing it out removes
+   the bias to below 1e-6. See `compact_polar_moment539.md`.)*
    The half-sampled spread (1e-6) is an estimator range, not an error bar. The integer counts are not shown to be safe from an
    error of that size where a zero sits within about that relative distance of a contour.
 3. A count of 0 in a strip excludes a physical-sheet zero with Re s in [1e-6, 1e-4] only. A zero with |Re s| < 1e-6 lies in neither

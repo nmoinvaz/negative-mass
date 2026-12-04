@@ -378,3 +378,12 @@ radius) and brings the planted mini-star zero to 5×10⁻⁹ of #6's. The coordi
 s = +5.470688×10⁻⁵ + 0.32193081 i (11 variants to 1.4×10⁻¹⁰), so the crossing of the cut lies in (1.0125, 1.012575). A box straddling the
 cut, Re s ∈ [−2×10⁻⁶, 2.6×10⁻⁶], counts 0 there and a wider one counts 1, each with its planted control, as the root says. The coordinator's
 Mac reproduces the root to 8×10⁻¹⁶ (`negative-mass-raw/I538-mac-review`).
+
+*Update from #539 (numerical evidence, #520's code; `compact_polar_moment539.md`):* the 10⁻⁴ bias of #527's moment is a non-holomorphic
+factor of the cached ray determinant, D_cached = h e^q with h holomorphic and q = Re G − lg + Ĩ. Here lg is the log of the QR
+normalizations, and Ĩ is the transport of the scalar plane from R_c to its s-dependent start R_s. A winding count reads only the argument,
+so the counts are unaffected; a first moment also reads the modulus. #538's e^(Re G) alone overshoots the bias 48 to 456 times. The full q
+predicts it to 0.98–1.00 on eleven boxes of four stars, and dividing it out brings the moment to 8×10⁻⁸ to 7.5×10⁻⁷ of the root. The form
+was chosen after the first declared candidates failed. The coordinator's Mac tested it out of sample on a count-1 box at α₀ = 1.012575 that
+the runner never saw: ratio 0.999, corrected moment 1.4×10⁻⁷ from #538's root against a raw bias of 1.2×10⁻⁴
+(`negative-mass-raw/I539-mac-review`). A secant started from the corrected moment reaches the root in 6 evaluations (14 from the raw one).
