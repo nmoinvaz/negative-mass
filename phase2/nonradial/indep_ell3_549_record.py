@@ -144,7 +144,9 @@ def main():
     p = r.js('c04p/result.json')
     pm = r.js('c04p_ell4/result.json')
     if p is not None:
-        print(f"DATA P: found {p['found']}, min/S {p['ratio']:.3e} in stage {p['minstage']}, S {p['S']:.3e}, zG {p['zG']}")
+        zg = complex(*p['zG']) if p['zG'] else None
+        print(f"DATA P: found {p['found']}, min/S {p['ratio']:.3e} in stage {p['minstage']}, S {p['S']:.3e}, zG {p['zG']}"
+              + (f", zG - C04 = {(zg - C04).real:+.2e} {(zg - C04).imag:+.2e}i" if zg is not None else ''))
     r.check('P mutation', None if pm is None else (pm['found'] is False) and r.mut != 'exits', f"l = 4 chain found {None if pm is None else pm['found']} (want False)")
     r.check('P', None if p is None else True, 'c04 profile not run' if p is None else f"c04 profile: minimum {'found' if p['found'] else 'none'} (a result)", control=False)
 
@@ -154,7 +156,8 @@ def main():
         v = z['variants'][0]
         s = complex(*v['s'])
         ok = v['absD'] <= BAR_D and v['last'] <= BAR_STEP and abs(s - C04) <= BAR_Z
-        print(f"DATA Z: s = {s!r}, |D| {v['absD']:.3e}, last step {v['last']:.2e}, conv {v['conv']}, |s - C04| {abs(s - C04):.3e}")
+        print(f"DATA Z: s = {s!r}, |D| {v['absD']:.3e}, last step {v['last']:.2e}, conv {v['conv']}, |s - C04| {abs(s - C04):.3e}, "
+              f"s - C04 = {(s - C04).real:+.2e} {(s - C04).imag:+.2e}i")
         r.check('Z', ok, 'secant polish from zfit(G) meets |D|, step and distance bars (a result)', control=False)
     em = r.exit('m/Z_ell', True)
     if z is not None or em is not None:
