@@ -4,7 +4,7 @@ Proposed text for the coordinator; not applied to the paper or the notes. Status
 evidence*. Issue: #550. Code: `phase2/nonradial/indep_ell3_550*` on `wip/i550-background3` (base 0e23c7f, #549's notes commit on main).
 Raw output: `negative-mass-raw/I550-rpi5` (README written before any run of record; one section at its end, dated
 2026-12-04, describes two added controls). Every number below is a line of `indep_ell3_550_output.txt`, which
-`python indep_ell3_550_record.py > indep_ell3_550_output.txt` regenerates from `phase2/nonradial` (it reads the raw
+`./indep_ell3_550_record.sh > indep_ell3_550_output.txt` regenerates from `phase2/nonradial` (it reads the raw
 folder's logs and data, and #548's and #549's stored cells and roots). The exceptions are marked "(JSON)": they are read
 from `data/v/*.json` in the raw folder. #501's solver (`indep_ell3_544.py`), #6's solver (through #549's `vcell`, `eval`
 and `noise` scripts, run unchanged by `indep_ell3_550_run.py`) and #541's collocation (`indep_bg541`, unchanged) are
