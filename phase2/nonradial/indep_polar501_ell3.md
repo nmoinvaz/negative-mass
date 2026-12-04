@@ -8,6 +8,12 @@ default path is bit-identical to main 2452c44. Verdicts below are in `indep_pola
 `scripts/` and the logs in `logs/dev` and `logs/real`. Every check, bar and `--mutate=` was written in that README before
 the runs of record. The D-ladder was declared after P1 failed and before it ran, and has no bar.
 
+*Correction from #532 (`indep_moment532.md`).* At L > 60 the cells of #528 and of this task ran on the mini star solved to R = 60
+with the Yukawa outer condition, which carries a boundary layer and has no background beyond r = 60 (the spline's last cubic
+continues: u(70) = −2.947 against −0.528). On the same star solved to R = 130 the double Newton at (70, 631) still does not
+converge (last steps 2.9×10⁻⁶ raw, 1.6×10⁻⁶ equilibrated), and a binary128 residual with the double LU converges to 9.20×10⁻⁷
+from #6's s_3a. The double-precision floor attribution below holds at (70, 631); the wrong background was an independent error.
+
 ## Result
 
 The planted l = 3 check is **not met**. The equilibrated solve converges at none of the six cells (s_3a and s_3b of the

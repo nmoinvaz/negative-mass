@@ -334,6 +334,18 @@ floor (2×10⁻¹⁷ to 3×10⁻¹⁷) over about 10⁻³ in s near the zero; th
 unchanged (the coordinator's Mac: the α₀ = 1.30 root equal in every digit, `negative-mass-raw/I531-mac-review`). A contour locator or
 extended precision is #532; the ℓ = 3 zeros still rest on #6's solver.
 
+*Update from #532 (numerical evidence; `indep_moment532.md`):* #501's stored mini star (`own_star` solved to R = 60) has no
+background beyond r = 60. The spline's last cubic continues there, so u(70) = −2.947 against −0.528 on the same star solved to
+R = 130, and the outer condition at R = 60 leaves an error of 9.5×10⁻³ in u at r = 60 (3.4×10⁻⁷ at r = 50). Every mini-star cell at
+L > 60 of #528 and #531 therefore ran on a wrong background. On the R = 130 star (its M equals #6's mini star to 4×10⁻¹²) the double
+Newton still does not converge at (L, N) = (70, 631), so #531's floor attribution holds there; a binary128 residual with the double LU
+as preconditioner converges. It reaches #6's s_3a to 9.2×10⁻⁷ at L = 70 and 1.9×10⁻⁶ at L = 80, so the planted gate of 10⁻⁶ holds in
+1 of 6 cells; s_3b and L = 90 do not converge, and the double contour first moment fails at L ≥ 70. The zero is ill-conditioned in
+this discretization: the slope of σ_min along s is 6.6×10⁻¹², 9×10⁻¹⁴ and 8×10⁻¹⁶ at L = 60, 70, 80, and a 10⁻¹¹ change of the
+background or a 10 % change of N moves it by 5×10⁻⁷ to 4×10⁻⁶. The coordinator's Mac and rpi5 reproduce the record table, the
+background checks and two binary128 cells (`negative-mass-raw/I532-mac-review`). The ℓ = 3 zeros at α₀ = 1.30 still rest on #6's
+solver.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
