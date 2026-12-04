@@ -206,6 +206,15 @@ class Rec:
             self.check(f'SIGN_{zero}', sstar.real > 10 * S,
                        f"Re s* = {sstar.real:.4e} {'>' if sstar.real > 10 * S else '<='} 10 S = {10 * S:.3e}"
                        + ('' if sstar.real > 10 * S else ' (not resolved)'))
+            # information: where the replicate spread S(L*) comes from, and where #6's zero sits among the cells
+            at = {k: v[0] for k, v in t.items() if k[0] == Ls}
+            sN = max(abs(at[(Ls, 9, bg, tl)] - at[(Ls, 12, bg, tl)]) for bg in BGS for tl in TLS)
+            sT = max(abs(at[(Ls, k, bg, 'y')] - at[(Ls, k, bg, 't')]) for k in KN for bg in BGS)
+            sB = max(abs(at[(Ls, k, 'snap', tl)] - at[(Ls, k, 'own', tl)]) for k in KN for tl in TLS)
+            self.say(f"spread at L* by factor: N {sN:.2e}, tail {sT:.2e}, background (snapshot vs own star) {sB:.2e}")
+            for bg in BGS:
+                c = at[(Ls, 9, bg, 't')]
+                self.say(f"base cell {bg}: Re s - Re s6 = {c.real - s6.real:+.2e}, Im s - Im s6 = {c.imag - s6.imag:+.2e}")
             info[zero] = dict(Ls=Ls, S=S, T=T, s=sstar, base=t[(60, 9, 'snap', 't')][0])
         return info
 
