@@ -249,6 +249,8 @@ def main():
     P('\n== FL: |D| floors (noise.py), rtol 1e-12')
     fl = {}
     for f in sorted(glob.glob(os.path.join(R.D, 'logs', 'fl', 'FLn_*.log'))):
+        if '_add_' in f:
+            continue
         for ln in open(f).read().splitlines():
             m = NOISE.match(ln)
             if m:
