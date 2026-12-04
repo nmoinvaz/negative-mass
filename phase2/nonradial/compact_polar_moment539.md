@@ -14,7 +14,7 @@ Code: `compact_polar_moment539.py` (subcommands `planted`, `predict`, `real`, `p
 
 #538's hypothesis is right in kind and wrong in size: the cached value is D_cached = h e^q with h holomorphic and q = Re G - lg + I~, where lg is the
 log of the QR normalizations of one D, and I~ = -int_{R_c}^{R_s} (l1 + l2 + k+ + k-) dR is the transport of the scalar plane from R_c to its s-dependent
-start R_s = R_c + T(s) e^(-i theta); e^(Re G) alone (P-B) overshoots the observed bias 48 to 456 times. The parameter-free prediction
+start R_s = R_c + T(s) e^(-i theta); e^(Re G) alone (P-B) overshoots the observed bias 48 to 456 times (48 to 412 on the nine boxes of run 0). The parameter-free prediction
 D_cached e^(-q_X) gives |Delta_X| / observed bias = 0.995 to 1.000 on the six boxes holding the zero at alpha_0 = 1.01265 (0.981 to 1.003 on all eleven boxes, two of
 them held out), removes the bias to 8.3e-8 to 7.5e-7 against bars 2.9e-6 to 4.9e-5, and moves locR-BA's moment from 1.06e-4 to 6.0e-7 from z0.
 The fallback (secant alone from that corrected moment of a count-1 box) reaches #527's polished root in 6 evaluations (14 from the uncorrected moment) and
@@ -47,7 +47,7 @@ Contour evaluations: 11 new contours (the nine, N1, N2) plus the development box
 | id | check | result |
 |---|---|---|
 | step 1 | planted function, analytic and times e^q, bias predicted before the run; mutations drop the factor and change h | pass: 10 of 10, predicted -(1/2 pi i) closed form agrees to 1.4e-16 (P2b) and to 5.6e-7 (P2, bar 2e-6); `drop_factor`, `change_h` fire |
-| step 2 | #538's factor on locR-BA and locR-B | **P-B rejected**: ratio 139 and 244 (R1: 0 of 9, factor 48 to 456); P-N (Re G - lg) gets the size (1.13 to 1.75 on 9 of 9) and not the direction (R3c 3 of 9) |
+| step 2 | #538's factor on locR-BA and locR-B | **P-B rejected**: ratio 139 and 244 (R1: 0 of 9, factor 48 to 412); P-N (Re G - lg) gets the size (1.13 to 1.75 on 9 of 9) and not the direction (R3c 3 of 9) |
 | step 3 | second contour S2 (own nodes, inside locR, holds z0) | pass: S2 P-X ratio 0.999, error 8.3e-8 (bar 7.0e-6); remainder per unit area \|rho\|/A 34.4 on S2, 34.5 on locR (descriptive) |
 | named cause | P-X predicts the bias on two boxes within a factor 2 | pass on run 2 (X0, X0b, X5, X1 6 of 6, X2 2 of 2); run 1 failed X0b, see Limits 3 |
 | fallback | F1 (real zero), F2 (planted zero the scan misses, two misses), F3 (corrected against raw start); each named mutation fires | pass: F1 3 of 3, F2 4 of 4 and 4 of 4, F3 2 of 2; `start_other`, `fb_off`, `same` fire |
