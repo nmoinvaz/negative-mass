@@ -1,6 +1,6 @@
 """#555: the count, the signs and the comparison with the known growing zeros, from the run files of count555_run.py.
 
-Run: count555_compare.py RUNDIR [--out=summary.json]     (RUNDIR holds a<alpha>_l<L>.json and mutation runs mut_*.json)
+Run: count555_compare.py RUNDIR [--out=summary.json] [--md-predict=FILE.md]     (RUNDIR holds a<alpha>_l<L>.json and mutation runs mut_*.json)
 Prints the tables quoted in the closing comment and in count555.md; exit 0 always (the verdicts are in the output, not the exit code).
 Rules (declared in the raw README): P matches each known zero one-to-one, nearest first, to a sign -1 trapped mode with
 |sigma_T - Im s| <= 20 Re s + 2e-8; C compares the number of sign -1 modes with the number of known zeros; a mutation fires when the
@@ -21,6 +21,7 @@ KNOWN = {
     ('1.10', 3): [('upper', 2.712884e-7, 0.4323718535, '#552')],
 }
 P_REL, P_ABS, TOL = 20.0, 2e-8, 1e-4
+CONV = 1e-9           # reported, not a bar: a member with mu <= CONV is a converged closed eigenfrequency
 NEAR = 1e-3           # a polished member with POLISH_MU < mu <= NEAR is reported as a near miss
 
 
@@ -68,10 +69,12 @@ def fires(base, mut):
 
 def main():
     d = sys.argv[1]
-    out = None
+    out = md = None
     for a in sys.argv[2:]:
         if a.startswith('--out='):
             out = a.split('=', 1)[1]
+        if a.startswith('--md-predict='):
+            md = a.split('=', 1)[1]
     summ = {}
     for alpha in ('1.30', '1.10'):
         for ell in (2, 3, 4, 5):
@@ -91,13 +94,14 @@ def main():
                      n_known=len(known), C=(nneg == len(known)) if known else None, P=all(r['matched'] for r in rows) if known else None,
                      control=run['shifted_control'], free_negative=free, matches=rows,
                      modes=[dict(sigma_T=m['sigma_T'], sign=m.get('sign'), n_members=m['n_members'], walls=m['walls'], spread=m['spread'],
-                                 fw_max=m.get('fw_max')) for m in ms], sec=run.get('sec'))
+                                 fw_max=m.get('fw_max'), n_conv=sum(1 for w in m['walls'] if m['members'][str(w)]['mu'] <= CONV)) for m in ms],
+                     sec=run.get('sec'))
             summ['a%s_l%d' % (alpha, ell)] = s
             print('\n== alpha_0 = %s, l = %d   (1 - omega = %.6f)   trapped %d: negative %d, positive %d, undecided %d; known zeros %d; control %s' % (
                 alpha, ell, run['one_minus_omega'], s['count'], s['n_neg'], s['n_pos'], s['n_undecided'], s['n_known'], s['control']))
-            print('   %-12s %-5s %-8s %-10s %-10s' % ('sigma_T', 'sign', 'members', 'spread', 'fw_max'))
+            print('   %-12s %-5s %-8s %-10s %-10s %-10s' % ('sigma_T', 'sign', 'members', 'mu<=1e-9', 'spread', 'fw_max'))
             for m in s['modes']:
-                print('   %-12.9f %-5s %-8d %-10.2e %-10.2e' % (m['sigma_T'], m['sign'], m['n_members'], m['spread'], m['fw_max']))
+                print('   %-12.9f %-5s %-8d %-10d %-10.2e %-10.2e' % (m['sigma_T'], m['sign'], m['n_members'], m['n_conv'], m['spread'], m['fw_max']))
             bar = run['rule']['polish_mu']
             print('   polished members: mu^2 at the vertex beside the bar mu^2 <= %.0e (mu <= %.0e)' % (bar ** 2, bar))
             s['members'], s['near_misses'] = [], []
@@ -129,6 +133,14 @@ def main():
                                                                  '; '.join(why)))
     if out:
         json.dump(dict(runs=summ, mutations=muts), open(out, 'w'), indent=1, default=float)
+    if md:
+        with open(md, 'w') as fh:
+            fh.write('| alpha_0 | l | 1 - omega | trapped modes | sigma_T of each (members, of which mu <= 1e-9; spread over members) |\n|---|---|---|---|---|\n')
+            for key, s in sorted(summ.items()):
+                if s['ell'] in (4, 5):
+                    fh.write('| %s | %d | %.6f | %d (negative %d, positive %d, undecided %d) | %s |\n' % (
+                        s['alpha'], s['ell'], s['one_minus_omega'], s['count'], s['n_neg'], s['n_pos'], s['n_undecided'],
+                        '; '.join('%.7f (%d, %d, %.0e)' % (m['sigma_T'], m['n_members'], m['n_conv'], m['spread']) for m in s['modes'])))
 
 
 if __name__ == '__main__':

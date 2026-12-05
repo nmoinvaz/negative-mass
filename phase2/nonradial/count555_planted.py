@@ -10,7 +10,10 @@ Two oscillators are tuned onto cavity modes of two walls (one of energy sign -1:
 axis at that wall; one of sign +1 at another wall), so that the count must survive a wall where a trapped mode is missing.
 
 Run: count555_planted.py [--mutate=drop|epsflip|onewall|tol50|need2|tau|conj|scale] [--out=FILE.json]
+     count555_planted.py --set=large [--out=FILE.json]
 Exit 0 when every bar holds, 1 when one fails (a mutation must give 1).
+--set=large (limit demonstration, README amendment 7): nine oscillators, eta 1e-5 .. 3e-5 (three) and 1e-4 .. 2e-4 (six), the rule unchanged.
+Exit 0 when the three small-eta oscillators are found with the right sign and frequency and at least one large-eta oscillator is missed.
 """
 import json
 import sys
@@ -107,6 +110,43 @@ def make_osc():
     return osc
 
 
+LARGE = [(0.050, -1, 1e-5), (0.120, -1, 2e-5), (0.200, +1, 3e-5), (0.080, -1, 1e-4), (0.160, -1, 1.4e-4), (0.250, -1, 2e-4),
+         (0.330, -1, 1e-4), (0.410, -1, 1.4e-4), (0.490, -1, 2e-4)]
+
+
+def run_large():
+    t0 = time.time()
+    osc = []
+    for Om, eps, eta in LARGE:
+        d = np.pi / (2 * Om)
+        osc.append(dict(Om=float(Om), eps=eps, d=float(d), lam=float(np.sqrt(2 * Om ** 2 * eta / np.sin(Om * d) ** 2))))
+    mdl = Planted(osc)
+    sg = np.arange(0.004, 0.62, 1e-4)
+    scan = [mdl.wall_pass(s) for s in sg]
+    mu = np.array([r['mu'] for r in scan])
+    res = core.analyze_scan(sg, mu, np.full(mu.shape, np.nan), mdl.wall_pass, mdl.S, log=lambda *a: None)
+    kept = [m for m in res['modes'] if m['kept']]
+    rows, used = [], set()
+    for (Om, eps, eta) in LARGE:
+        bar = BAR['p_rel'] * eta + BAR['p_abs']
+        best = min(((abs(m['sigma_T'] - Om), j) for j, m in enumerate(kept) if j not in used), default=(None, None))
+        got = best[0] is not None and best[0] <= bar
+        if got:
+            used.add(best[1])
+        rows.append(dict(Om=Om, eps=eps, eta=eta, bar=bar, found=bool(got), dsigma=best[0], sign=kept[best[1]].get('sign') if got else None,
+                         n_members=kept[best[1]]['n_members'] if got else None))
+        print('  Omega %.4f eps %+d eta %.1e bar %.1e found %s dsigma %s sign %s members %s' % (
+            Om, eps, eta, bar, got, None if best[0] is None else '%.2e' % best[0], rows[-1]['sign'], rows[-1]['n_members']), flush=True)
+    small = [r for r in rows if r['eta'] <= 3e-5]
+    large = [r for r in rows if r['eta'] >= 1e-4]
+    ok_small = all(r['found'] and r['sign'] == r['eps'] for r in small)
+    n_miss = sum(1 for r in large if not r['found'])
+    ok = ok_small and n_miss >= 1
+    print('PLANTED-LARGE small-eta found %d of %d (signs right: %s), large-eta missed %d of %d, count %d, control %s, sec %.0f' % (
+        sum(r['found'] for r in small), len(small), ok_small, n_miss, len(large), res['count'], res['shifted_control'], time.time() - t0))
+    return dict(set='large', rows=rows, small_ok=bool(ok_small), large_missed=n_miss, analysis=res, passed=bool(ok)), ok
+
+
 def run(mut):
     t0 = time.time()
     osc = make_osc()
@@ -164,14 +204,16 @@ def run(mut):
 
 
 def main():
-    mut, out = None, None
+    mut, out, large = None, None, False
     for a in sys.argv[1:]:
-        if a.startswith('--mutate='):
+        if a == '--set=large':
+            large = True
+        elif a.startswith('--mutate='):
             mut = a.split('=', 1)[1]
             assert mut in MUTS, mut
         elif a.startswith('--out='):
             out = a.split('=', 1)[1]
-    res, ok = run(mut)
+    res, ok = run_large() if large else run(mut)
     if out:
         json.dump(res, open(out, 'w'), indent=1, default=float)
     print('PLANTED', 'PASS' if ok else 'FAIL', 'mutation=%s' % mut, flush=True)
