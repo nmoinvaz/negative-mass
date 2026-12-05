@@ -406,6 +406,15 @@ resolved root, so that star is undetermined. Whether Re s touches zero or crosse
 1.1750, 1.1781 and 1.1875 use a secant start declared after data were read (route 3, planted-checked). The registered rule classes
 only 1.2000.
 
+*Update from #552 (numerical evidence; `compact_polar_upper552.md`):* the upper ℓ = 3 zero stays growing on all 12 stars of
+two chains, 1.0688 to 1.1000 and 1.3000 to 1.5100, with ring winding +1 at rtol 10⁻¹⁰ and 10⁻¹². Up to 1.51, Re s stays between
+1.29×10⁻⁶ and 1.37×10⁻⁶. Going down, Re s falls to +4.2×10⁻⁹ at 1.0750 (Im s 0.5078, 1 − ω 0.5567) and rises again to
++1.1×10⁻⁷ at 1.0688 (Im s 0.5331, 1 − ω 0.5520). So #518's extrapolated sign change near 1.08 does not happen. Between 1.0750
+and 1.0688 there is no star, so a touch or a short crossing there is open. The chain stops at 1.0656, where the guess lies 0.002
+below the branch point, above the compass ring's guard. That makes this a second dip of a growing ℓ = 3 zero toward Re s = 0,
+after c03's near 1.181, both below the scalar threshold. #553's hypothesis allows a touch or a positive minimum there, but not a
+crossing. c04 was not run (compute cap). The step rule below 0.0125 (amendment A6) was approved after 1.0750 was read.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
