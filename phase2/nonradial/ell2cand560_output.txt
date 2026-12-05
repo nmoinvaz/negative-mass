@@ -1,0 +1,146 @@
+record of /home/nathan/Source/negative-mass-raw/I560-rpi5
+CHECK RP                 PASS 0 fail of 96 cases; mutations: conj rc 1, rate2 rc 1, noise rc 1
+  DP: 48 of 216 barred runs fail; failing widths [1e-11], offsets [1e-12, 1e-11, 1e-10]
+CHECK DP                 FAIL declared bar, all 216 runs (expected to fail at w = 1e-11, README amendments)
+CHECK DP-gate            PASS 144 rows, 0 fail, p3_registered fires {'L2a': True, 'L2b': True, 'L2c': True, 'L2d': True}
+CHECK DP-mutation        PASS p3_registered fails 144 barred runs at w <= 4e-10 (the unmutated route fails 48 there)
+CHECK DP2                PASS 0 barred runs fail of 480; mutation: p3_registered rc 1
+CHECK DFP                PASS rc 0; mutations: nolin rc 1, double rc 1
+CHECK IP                 PASS 0 fail of 32 runs; mutation: offp rc 1
+CHECK R1                 PASS L2a ok, L2b ok, L2c ok, L2d ok
+CHECK R1-mut-ell         PASS rc {'L2a': 1, 'L2b': 1, 'L2c': 1, 'L2d': 1}
+CHECK R1-mut-qsign       PASS rc {'L2a': 1, 'L2b': 1, 'L2c': 1, 'L2d': 1} (reported, >= 1 of 4)
+CHECK RV                 PASS L2a eta range 7.69e-15, L2b eta range 6.60e-17, L2c eta range 3.03e-15, L2d eta range 3.30e-14
+CHECK RC                 PASS mutation: c_shift rc 1
+CHECK D1-mut-ell         PASS rc {'L2a': 1, 'L2b': 1, 'L2c': 1, 'L2d': 1}
+CHECK D1-mut-p3_registered PASS rc {'L2a': 0, 'L2b': 1, 'L2c': 0, 'L2d': 0} (reported)
+CHECK DC                 PASS mutation: c_shift rc 1
+CHECK IC                 PASS B_STAB2 3.453e-08; mutation: c_shift rc 1
+CHECK I1-mut-ell         PASS rc {'L2a': 1, 'L2b': 1, 'L2c': 1, 'L2d': 1}
+CHECK I                  PASS imports rc 0, planted import rc 1
+
+ACCEPTANCE (Re s and Im s per solver; error bars are spreads over the variants each solver ran)
+id   #554 |eta| (spread; RV range) #6 class, Re s, Im s               #501 class, Re s, Im s             Z S
+L2a  2.1599e-08 (2.2e-18; 7.7e-15) tau -1 FOUND 2.1599e-08 0.3397396322      FOUND 2.1599e-08 0.3397396317      Z S
+L2b  2.2433e-11 (2.4e-24; 6.6e-17) tau -1 NOT FOUND                          FOUND 2.2432e-11 0.4618904512      - -
+L2c  3.1688e-07 (6.7e-18; 3.0e-15) tau -1 FOUND 3.1688e-07 0.3550801930      FOUND 3.1663e-07 0.3550801908      Z S
+L2d  2.1304e-08 (6.8e-18; 3.3e-14) tau -1 FOUND 2.1304e-08 0.5633232914      NOT FOUND                          - -
+
+Per candidate: sigma_T, P bar, Im s - sigma_T, B_ETA, floor
+L2a  #6    Im s - sigma_T +5.716e-08  P bar 4.520e-07  |Re s - |eta554|| 4.418e-14  B_ETA 4.32e-10  reasons: none
+L2a  #501  Im s - sigma_T +5.667e-08  P bar 4.520e-07  |Re s - |eta554|| 2.740e-14  B_ETA 4.32e-10  reasons: none
+L2a  #6 D floor 1.219e-09, |slope| 8.335e+04, position scale 1.46e-14 (valid True); |D| at the root 2.78e-09
+L2a  #6    box counts {'run': 6, 'converged': 6, 'in_box_bars': 6, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 0}
+L2a  #501  box counts {'starts': 6, 'converged': 6, 'in_box_bars': 6, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 0}
+L2b  #6    no root in B; counts {'run': 18, 'converged': 0, 'in_box_bars': 0, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 18}
+L2b  #501  Im s - sigma_T +2.106e-10  P bar 2.045e-08  |Re s - |eta554|| 1.789e-15  B_ETA 4.49e-13  reasons: none
+L2b  #6    box counts {'run': 18, 'converged': 0, 'in_box_bars': 0, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 18}
+L2b  #501  box counts {'starts': 6, 'converged': 6, 'in_box_bars': 6, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 0}
+L2c  #6    Im s - sigma_T -3.003e-08  P bar 6.358e-06  |Re s - |eta554|| 5.315e-13  B_ETA 6.34e-09  reasons: none
+L2c  #501  Im s - sigma_T -3.225e-08  P bar 6.353e-06  |Re s - |eta554|| 2.491e-10  B_ETA 6.34e-09  reasons: none
+L2c  #6 D floor 9.123e-11, |slope| 1.392e+04, position scale 6.55e-15 (valid True); |D| at the root 1.62e-10
+L2c  #6    box counts {'run': 6, 'converged': 6, 'in_box_bars': 6, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 0}
+L2c  #501  box counts {'starts': 6, 'converged': 6, 'in_box_bars': 6, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 0}
+L2d  #6    Im s - sigma_T +2.736e-08  P bar 4.461e-07  |Re s - |eta554|| 5.829e-14  B_ETA 4.26e-10  reasons: none
+L2d  #501  no root in B; counts {'starts': 6, 'converged': 0, 'in_box_bars': 0, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 6}
+L2d  #6 D floor 2.471e-11, |slope| 2.286e+03, position scale 1.08e-14 (valid True); |D| at the root 1.75e-11
+L2d  #6    box counts {'run': 6, 'converged': 6, 'in_box_bars': 6, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 0}
+L2d  #501  box counts {'starts': 6, 'converged': 0, 'in_box_bars': 0, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 6}
+
+X cross-solver (pairs with a root; |dRe| against the larger B_ETA, |dIm| against the P bar of the first)
+L2a  #554  vs #6    dRe 4.418e-14 (B_ETA 4.32e-10) dIm 4.833e-10 (P bar 4.52e-07) ok
+L2a  #554  vs #501  dRe 2.740e-14 (B_ETA 4.32e-10) dIm 1.093e-12 (P bar 4.52e-07) ok
+L2a  #6    vs #501  dRe 1.678e-14 (B_ETA 4.32e-10) dIm 4.844e-10 (P bar 4.52e-07) ok
+L2b  #554  vs #501  dRe 1.789e-15 (B_ETA 4.49e-13) dIm 2.139e-11 (P bar 2.04e-08) ok
+L2c  #554  vs #6    dRe 5.315e-13 (B_ETA 6.34e-09) dIm 2.900e-09 (P bar 6.36e-06) ok
+L2c  #554  vs #501  dRe 2.491e-10 (B_ETA 6.34e-09) dIm 6.847e-10 (P bar 6.36e-06) ok
+L2c  #6    vs #501  dRe 2.496e-10 (B_ETA 6.34e-09) dIm 2.216e-09 (P bar 6.36e-06) ok
+L2d  #554  vs #6    dRe 5.829e-14 (B_ETA 4.26e-10) dIm 4.499e-09 (P bar 4.46e-07) ok
+CHECK X                  PASS pairs outside bars: []
+
+JOBS (exit status; 0 pass, 1 check failed or reported, 2 crash, 3 gate, 99 skipped, 124 timeout)
+D1_L2a                     rc 0  
+D1_L2a_ell                 rc 1  
+D1_L2a_p3_registered       rc 0  
+D1_L2b                     rc 1  
+D1_L2b_ell                 rc 1  
+D1_L2b_p3_registered       rc 1  
+D1_L2c                     rc 0  
+D1_L2c_ell                 rc 1  
+D1_L2c_p3_registered       rc 0  
+D1_L2d                     rc 0  
+D1_L2d_ell                 rc 1  
+D1_L2d_p3_registered       rc 0  
+DC                         rc 0  
+DC_c_shift                 rc 1  
+DFP                        rc 0  
+DFP_double                 rc 1  
+DFP_nolin                  rc 1  
+DP                         rc 1  
+DP2                        rc 0  
+DP2_p3_registered          rc 1  
+DP_p3_registered           rc 1  
+I                          rc 0  
+I1_L2a                     rc 0  
+I1_L2a_ell                 rc 1  
+I1_L2b                     rc 0  
+I1_L2b_ell                 rc 1  
+I1_L2c                     rc 0  
+I1_L2c_ell                 rc 1  
+I1_L2d                     rc 1  
+I1_L2d_ell                 rc 1  
+IC                         rc 0  
+IC_c_shift                 rc 1  
+IP                         rc 0  
+IP_offp                    rc 1  
+I_plant                    rc 1  
+R1_L2a                     rc 0  
+R1_L2a_ell                 rc 1  
+R1_L2a_qsign               rc 1  
+R1_L2b                     rc 0  
+R1_L2b_ell                 rc 1  
+R1_L2b_qsign               rc 1  
+R1_L2c                     rc 0  
+R1_L2c_ell                 rc 1  
+R1_L2c_qsign               rc 1  
+R1_L2d                     rc 0  
+R1_L2d_ell                 rc 1  
+R1_L2d_qsign               rc 1  
+RC                         rc 0  
+RC_c_shift                 rc 1  
+RP                         rc 0  
+RP_conj                    rc 1  
+RP_noise                   rc 1  
+RP_rate2                   rc 1  
+
+Z: {'L2a': True, 'L2b': False, 'L2c': True, 'L2d': False}
+S: {'L2a': True, 'L2b': False, 'L2c': True, 'L2d': False}
+FAILED CHECKS: DP
+#6 L2b: NOT FOUND, counts {'run': 18, 'converged': 0, 'in_box_bars': 0, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 18}; |eta554| 2.2433e-11, box |Im s - sigma_T| <= 2.04e-08, 0 < Re s <= 2.24e-10
+  S1            Re s -2.9738e-02  Im s - sigma_T +2.119e-02  last step 5.0e-05  geometrically in B False
+  S2            Re s -2.9728e-02  Im s - sigma_T +2.123e-02  last step 6.1e-07  geometrically in B False
+  S3            Re s -3.1541e-02  Im s - sigma_T +6.149e-02  last step 4.0e-05  geometrically in B False
+  S4            Re s -3.1591e-02  Im s - sigma_T +6.081e-02  last step 4.3e-04  geometrically in B False
+  S5            Re s -2.9706e-02  Im s - sigma_T +2.126e-02  last step 4.6e-05  geometrically in B False
+  S6            Re s -1.7748e-02  Im s - sigma_T +1.080e-01  last step 1.0e-03  geometrically in B False
+  S1  step 1e-11 Re s -3.1494e-02  Im s - sigma_T +6.146e-02  last step 7.8e-05  geometrically in B False
+  S2  step 1e-11 Re s -3.1269e-02  Im s - sigma_T +1.975e-02  last step 2.7e-03  geometrically in B False
+  S3  step 1e-11 Re s -2.9728e-02  Im s - sigma_T +2.123e-02  last step 3.6e-07  geometrically in B False
+  S4  step 1e-11 Re s -2.6987e-02  Im s - sigma_T +5.259e-01  last step 2.9e-03  geometrically in B False
+  S5  step 1e-11 Re s -2.2916e-02  Im s - sigma_T -2.267e-03  last step 1.0e-02  geometrically in B False
+  S6  step 1e-11 Re s -3.1535e-02  Im s - sigma_T +6.154e-02  last step 6.4e-06  geometrically in B False
+  S1  step 1e-12 Re s -2.6418e-02  Im s - sigma_T -1.764e-02  last step 3.6e-03  geometrically in B False
+  S2  step 1e-12 Re s -8.0560e-05  Im s - sigma_T +6.456e-06  last step 1.3e-04  geometrically in B False
+  S3  step 1e-12 Re s -2.9728e-02  Im s - sigma_T +2.123e-02  last step 4.4e-10  geometrically in B False
+  S4  step 1e-12 Re s -2.9728e-02  Im s - sigma_T +2.123e-02  last step 1.0e-06  geometrically in B False
+  S5  step 1e-12 Re s +1.4225e-06  Im s - sigma_T -3.254e-06  last step 1.1e-04  geometrically in B False
+  S6  step 1e-12 Re s -3.1534e-02  Im s - sigma_T +6.153e-02  last step 7.8e-06  geometrically in B False
+  no end lies in B
+#501 L2d: NOT FOUND, counts {'starts': 6, 'converged': 0, 'in_box_bars': 0, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 6}; |eta554| 2.1304e-08, box |Im s - sigma_T| <= 4.46e-07, 0 < Re s <= 2.13e-07
+  S1            Re s +2.9713e-08  Im s - sigma_T +2.539e-08  last step 5.7e-09  geometrically in B True
+  S2            Re s +1.9539e-08  Im s - sigma_T +2.333e-08  last step 1.1e-08  geometrically in B True
+  S3            Re s +2.2110e-09  Im s - sigma_T +1.995e-08  last step 2.4e-08  geometrically in B True
+  S4            Re s +2.4115e-08  Im s - sigma_T +1.477e-08  last step 6.5e-09  geometrically in B True
+  S5            Re s +2.2649e-08  Im s - sigma_T +3.712e-09  last step 9.6e-09  geometrically in B True
+  S6            Re s +1.8364e-08  Im s - sigma_T +2.333e-08  last step 2.7e-09  geometrically in B True
+  6 of 6 ends lie in B, none converged; Re s of those ends: min 2.21e-09 max 2.97e-08 mean 1.94e-08 (|eta554| 2.13e-08)
