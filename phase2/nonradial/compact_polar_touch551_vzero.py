@@ -79,7 +79,7 @@ def main():
             d = abs(zv - zb)
             out["secant"] = dict(status=r["status"], s=[zv.real, zv.imag], last=float(r["last"]), n=r["n"], converged=conv, dist_from_base=float(d),
                                  dRe=float(zv.real - zb.real), base_re=zb.real, spread_ok=bool(conv and d < abs(zb.real) / C.SIGN_FRAC))
-            say(f"  route-3 secant from the estimate: {r['status']}  s = {zv.real:+.12e} {zv.imag:+.14e}i  last step {r['last']:.1e}  evals {r['n']}  "
+            say(f"  route-3 secant from the estimate: {'converged' if conv else 'NOT converged (last step > %g)' % C.BAR_LAST}  s = {zv.real:+.12e} {zv.imag:+.14e}i  last step {r['last']:.1e}  evals {r['n']}  "
                 f"distance from the base root {d:.2e}  (base Re s {zb.real:+.3e}; R2's spread clause needs < {abs(zb.real) / C.SIGN_FRAC:.1e}: {'met' if out['secant']['spread_ok'] else 'not met'})")
             ok = ok and conv
             if a.control:

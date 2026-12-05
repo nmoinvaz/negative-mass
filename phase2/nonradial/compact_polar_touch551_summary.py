@@ -3,7 +3,7 @@
 Numbers of record for #551 from the raw folder: the job table with exit codes, the counted compute, and the step-2
 classes with their check ids.  Reads only files of the raw folder; evaluates no D.
 
-  python3 compact_polar_touch551_summary.py [--raw=DIR] [--verdict=runs/verdict.json] [--dev=1800]
+  python3 compact_polar_touch551_summary.py [--raw=DIR] [--verdict=runs/verdict.json] [--verdict-reg=runs/verdict_registered.json] [--dev=1800]
 
 Status: numerical evidence.
 """
@@ -47,6 +47,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default=RAW)
     ap.add_argument("--verdict", default="runs/verdict.json")
+    ap.add_argument("--verdict-reg", default="runs/verdict_registered.json")
     ap.add_argument("--dev", type=float, default=1800.0)
     a = ap.parse_args()
     jobs, running = parse_queue(os.path.join(a.raw, "queue.log"))
@@ -73,14 +74,17 @@ def main():
     if running:
         print("still running:", ", ".join(running))
     print(f"\ncounted compute: {tot:.0f} s logged ({tot / 3600:.2f} h) + {a.dev:.0f} s dev bound = {(tot + a.dev) / 3600:.2f} h of 6 h")
-    vp = os.path.join(a.raw, a.verdict)
-    if os.path.exists(vp):
+    for tag, rel in (("amended: route-3 records, post hoc", a.verdict), ("registered: registered-secant records", a.verdict_reg)):
+        vp = os.path.join(a.raw, rel)
+        if not os.path.exists(vp):
+            continue
         v = json.load(open(vp))
-        print("\n== step 2: classes (verdict.json) ==")
+        print(f"\n== step 2: classes, {tag} ({rel}) ==")
         print(f"{'alpha_0':>8s} {'Re s':>12s} {'Im s':>14s}  class         failed")
         for r in v["rows"]:
             f = ",".join(c["id"] for c in r["checks"] if not c["ok"])
-            print(f"{r['alpha']:8.4f} {r['s'][0]:+12.4e} {r['s'][1]:14.10f}  {r['cls']:13s} {f}")
+            noroot = "  (R1 failed: s is the compass estimate or an unconverged secant point, not a root)" if "R1" in f.split(",") else ""
+            print(f"{r['alpha']:8.4f} {r['s'][0]:+12.4e} {r['s'][1]:14.10f}  {r['cls']:13s} {f}{noroot}")
         print("brackets:", json.dumps(v["brackets"]) if v["brackets"] else "none")
         print("counts:", json.dumps(v["counts"]))
     return 0
