@@ -1,0 +1,229 @@
+== jobs (queue.log) ==
+job                            kind       rc  minutes
+up_anchor110                   real        0      4.0
+selftest                       control     0      0.0
+selftest_waive_all             mutation    1      0.0
+selftest_no_waive              mutation    1      0.0
+qcheck                         control     0      0.1
+qcheck_q_short                 mutation    1      0.1
+qcheck_no_V                    mutation    1      0.1
+synth                          control     0      0.0
+synth_synth_mirror             mutation    1      0.0
+synth_synth_jitter             mutation    1      0.0
+synth_synth_nospread           mutation    1      0.0
+synth_synth_offsetroot         mutation    1      0.0
+synth_box_shift                mutation    1      0.0
+synth_box_conj                 mutation    1      0.0
+synth_box_coarse               mutation    1      0.0
+synth_box_w_fixed              mutation    1      0.0
+up_anchor130                   real        0      8.8
+start_offset                   mutation    1      0.4
+p3                             control     0      2.8
+p3_shift                       mutation    1      0.8
+up_down                        real        1      3.6
+p5                             plant       0     13.0
+p6_seed                        plant       0     12.8
+up_down2                       real        1      7.9
+p5_sign_flip                   mutation    1     12.8
+p6_seed_swap                   mutation    1      3.6
+p5_no_qref                     mutation    0      3.7
+dev_c3scale                    dev       127      0.0
+dev_c3scale_prodq              mutation  127      0.0
+parts_1.1000                   real        0     11.4
+dev_c3scale_b                  dev         0      5.4
+dev_c3scale_prodq_b            mutation    0      2.1
+parts_1.3000                   real        0     12.8
+star_ring_shift                mutation    1      1.3
+star_ring_conj                 mutation    1      1.5
+star_box_shift                 mutation    1      4.5
+star_box_conj                  mutation    1      4.8
+p7                             plant       1     19.7
+p7_ring_off                    mutation  143      0.8
+star_box_coarse                mutation    1      4.4
+up_anchor110_a2                real        1      4.0
+star_box_w_fixed               mutation    1      4.4
+verdict_1.1000                 real        0      0.0
+verdict_root_last              mutation    1      0.0
+verdict_root_far               mutation    1      0.0
+verdict_variant_shift          mutation    1      0.0
+verdict_cls_flip               mutation    1      0.0
+verdict_sign_flip              mutation    1      0.0
+verdict_count_split            mutation    1      0.0
+p7b                            plant       0     12.3
+p7b_ring_off                   mutation    1      8.5
+up_down3                       real        1     15.9
+up_anchor130_a2                real        0      8.7
+p5_a5                          mutation    1      3.7
+p5_a5_flag_off                 mutation    1      3.7
+parts_1.0875                   real        0     12.5
+up_down4                       real        1     15.7
+parts_1.0750                   real        0     15.7
+verdict_1.0875                 real        0      0.0
+verdict_1.0750                 real        0      0.0
+p5_a6                          plant       1      3.7
+p5_a6_hmin_default             mutation    1      3.7
+up_down5                       real        1     32.3
+up_up                          real        0     66.7
+parts_1.3125                   real        0      1.4
+parts_1.3250                   real        0      1.4
+parts_1.3500                   real        0      1.4
+parts_1.4000                   real        0      1.4
+parts_1.4500                   real        0      1.5
+parts_1.5000                   real        0      1.5
+parts_1.0688                   real        0     18.8
+verdict_1.0688                 real        0      0.0
+p5_win88                       mutation    1      3.9
+parts_1.5100                   real        0     13.9
+verdict_up                     real        0      0.0
+verdict_down                   real        0      0.0
+p5_a2                          plant       0     12.7
+counted compute 6.87 h (sum of end - start over every lane) + declared dev bound 1.00 h = 7.87 h of the 8 h cap
+
+== stars of the chains of record (accepted, per chain) ==
+up_anchor110: zero up110, down, start [2.7128836782489997e-07, 0.4323718535234175], reached 1.1, lost_at None, given_up_at None, reason None
+  WIN_FRAC 0.88 WIN_CAP 0.58 WIN_RING 0.97 RING_FIT n/a  seed None
+   alpha_0           Re s           Im s     1 - w  1-w-Im s       |D|        class    spread  compass
+    1.1000  +2.712884e-07   0.4323718535   0.56875   0.13638  4.23e-10      growing  9.94e-13  start
+  checks: 7 of 7 pass
+up_anchor110_a2: zero up110, down, start [2.7128836782489997e-07, 0.4323718535234175], reached 1.1, lost_at None, given_up_at None, reason None
+  WIN_FRAC 0.97 WIN_CAP 0.58 WIN_RING 0.97 RING_FIT 0.8  seed None
+   alpha_0           Re s           Im s     1 - w  1-w-Im s       |D|        class    spread  compass
+    1.1000  +2.712884e-07   0.4323718535   0.56875   0.13638  4.23e-10      growing  9.94e-13  start
+  checks: 10 of 10 pass
+up_anchor130: zero up, up, start [1.360884926695e-06, 0.2587111372968], reached 1.3, lost_at None, given_up_at None, reason None
+  WIN_FRAC 0.88 WIN_CAP 0.58 WIN_RING 0.97 RING_FIT n/a  seed None
+   alpha_0           Re s           Im s     1 - w  1-w-Im s       |D|        class    spread  compass
+    1.3000  +1.360885e-06   0.2587111373   0.56717   0.30846  1.61e-10      growing  7.53e-12  start
+  checks: 7 of 7 pass
+up_anchor130_a2: zero up, up, start [1.360884926695e-06, 0.2587111372968], reached 1.3, lost_at None, given_up_at None, reason None
+  WIN_FRAC 0.97 WIN_CAP 0.58 WIN_RING 0.97 RING_FIT 0.8  seed None
+   alpha_0           Re s           Im s     1 - w  1-w-Im s       |D|        class    spread  compass
+    1.3000  +1.360885e-06   0.2587111373   0.56717   0.30846  1.61e-10      growing  7.53e-12  start
+  checks: 10 of 10 pass
+up_down: zero up110, down, start [2.7128836782489997e-07, 0.4323718535234175], reached 1.1, lost_at 1.0875, given_up_at None, reason nonconv
+  WIN_FRAC 0.88 WIN_CAP 0.58 WIN_RING 0.97 RING_FIT n/a  seed None
+   alpha_0           Re s           Im s     1 - w  1-w-Im s       |D|        class    spread  compass
+    1.1000  +2.712884e-07   0.4323718535   0.56875   0.13638  4.23e-10      growing  9.94e-13  start
+  stopping attempt 1.0875 (nonconv, h 0.01250): guess Re s +2.7129e-07, Im s 0.43237; 1 - w 0.56378, guard wring 0.54687; guess Im s - (1 - w) -0.13141
+  checks: 7 of 10 pass; FAIL: F4 up110 reaches 1.0125 (down): reached 1.1; lost at 1.0875: nonconv | C1 up110 compass estimate equals the secant root: 0 stars with both, max |z_compass - z_secant| nan (bar 1e-09) | C2 up110 accepted stars passed the verification ring: winding +1 and order-0 shift <= 1e-09: 0 of 0 accepted stars fail; 1 attempts stopped by the ver
+up_down2: zero up110, down, start [2.7128836782489997e-07, 0.4323718535234175], reached 1.0875, lost_at 1.075, given_up_at None, reason window
+  WIN_FRAC 0.88 WIN_CAP 0.58 WIN_RING 0.97 RING_FIT n/a  seed [[1.15, [8.857415097524602e-07, 0.3498310833678751]], [1.125, [6.269871774134954e-07, 0.3837613099195088]]]
+   alpha_0           Re s           Im s     1 - w  1-w-Im s       |D|        class    spread  compass
+    1.1000  +2.712884e-07   0.4323718535   0.56875   0.13638  4.23e-10      growing  9.94e-13  start
+    1.0875  +8.562170e-08   0.4655525020   0.56378   0.09823  1.47e-10      growing  6.91e-13  ok
+  stopping attempt 1.0750 (window, h 0.01250): guess Re s -1.0526e-07, Im s 0.50465; 1 - w 0.55665, guard wring 0.53995; guess Im s - (1 - w) -0.05200
+  checks: 10 of 12 pass; FAIL: F4 up110 reaches 1.0125 (down): reached 1.0875; lost at 1.075: window | C3 up110 stage-1 phase fit rms <= 0.20 deg: 1 of 1 attempts fail; max 0.3261 deg
+up_down3: zero up110, down, start [2.7128836782489997e-07, 0.4323718535234175], reached 1.0875, lost_at 1.075, given_up_at None, reason nonconv
+  WIN_FRAC 0.97 WIN_CAP 0.58 WIN_RING 0.97 RING_FIT 0.8  seed [[1.15, [8.857415097524602e-07, 0.3498310833678751]], [1.125, [6.269871774134954e-07, 0.3837613099195088]]]
+   alpha_0           Re s           Im s     1 - w  1-w-Im s       |D|        class    spread  compass
+    1.1000  +2.712884e-07   0.4323718535   0.56875   0.13638  4.23e-10      growing  9.94e-13  start
+    1.0875  +8.562170e-08   0.4655525020   0.56378   0.09823  1.47e-10      growing  6.91e-13  ok
+  stopping attempt 1.0750 (nonconv, h 0.01250): guess Re s -1.0526e-07, Im s 0.50465; 1 - w 0.55665, guard wring 0.53995; guess Im s - (1 - w) -0.05200
+  checks: 13 of 15 pass; FAIL: F4 up110 reaches 1.0125 (down): reached 1.0875; lost at 1.075: nonconv | C3 up110 stage-1 phase fit rms <= 0.20 deg: 3 of 3 attempts fail; max 0.6648 deg
+up_down4: zero up110, down, start [2.7128836782489997e-07, 0.4323718535234175], reached 1.075, lost_at 1.0625, given_up_at None, reason window
+  WIN_FRAC 0.97 WIN_CAP 0.58 WIN_RING 0.97 RING_FIT 0.8  seed [[1.15, [8.857415097524602e-07, 0.3498310833678751]], [1.125, [6.269871774134954e-07, 0.3837613099195088]]]
+   alpha_0           Re s           Im s     1 - w  1-w-Im s       |D|        class    spread  compass
+    1.1000  +2.712884e-07   0.4323718535   0.56875   0.13638  4.23e-10      growing  9.94e-13  start
+    1.0875  +8.562170e-08   0.4655525020   0.56378   0.09823  1.47e-10      growing  6.91e-13  ok
+    1.0750  +4.172553e-09   0.5077789700   0.55665   0.04887  1.52e-11      growing  2.58e-13  A5 shift 2.01e-09 > 1e-9
+  stopping attempt 1.0625 (window, h 0.01250): guess Re s +2.6941e-08, Im s 0.55905; 1 - w 0.54615, guard wring 0.52977; guess Im s - (1 - w) +0.01290
+  checks: 13 of 17 pass; FAIL: F4 up110 reaches 1.0125 (down): reached 1.075; lost at 1.0625: window | C2 up110 accepted stars passed the verification ring: winding +1 and order-0 shift <= 1e-09: 1 of 2 accepted stars fail; 0 attempts stopped by the ver | C3 up110 stage-1 phase fit rms <= 0.20 deg: 2 of 2 attempts fail; max 0.6648 deg | F11 up110 the stage-0 ring stays inside the ring guard: 1.0500: ring top 0.6224 > wring 0.5141; 1.0500: ring top 0.6224 > wring 0.5141; 1.0625: ring t
+up_down5: zero up110, down, start [2.7128836782489997e-07, 0.4323718535234175], reached 1.0688, lost_at 1.0656, given_up_at None, reason window
+  WIN_FRAC 0.97 WIN_CAP 0.58 WIN_RING 0.97 RING_FIT 0.8  seed [[1.15, [8.857415097524602e-07, 0.3498310833678751]], [1.125, [6.269871774134954e-07, 0.3837613099195088]]]
+   alpha_0           Re s           Im s     1 - w  1-w-Im s       |D|        class    spread  compass
+    1.1000  +2.712884e-07   0.4323718535   0.56875   0.13638  4.23e-10      growing  9.94e-13  start
+    1.0875  +8.562170e-08   0.4655525020   0.56378   0.09823  1.47e-10      growing  6.91e-13  ok
+    1.0750  +4.172553e-09   0.5077789700   0.55665   0.04887  1.52e-11      growing  2.58e-13  A5 shift 2.01e-09 > 1e-9
+    1.0688  +1.093724e-07   0.5330517360   0.55197   0.01892  1.39e-12      growing  3.28e-13  ok
+  stopping attempt 1.0656 (window, h 0.00320): guess Re s +2.0144e-07, Im s 0.54722; 1 - w 0.54917, guard wring 0.53269; guess Im s - (1 - w) -0.00195
+  checks: 15 of 19 pass; FAIL: F4 up110 reaches 1.0125 (down): reached 1.0688; lost at 1.0656: window | C2 up110 accepted stars passed the verification ring: winding +1 and order-0 shift <= 1e-09: 1 of 3 accepted stars fail; 0 attempts stopped by the ver | C3 up110 stage-1 phase fit rms <= 0.20 deg: 2 of 3 attempts fail; max 0.6648 deg | F11 up110 the stage-0 ring stays inside the ring guard: 1.0500: ring top 0.6224 > wring 0.5141; 1.0500: ring top 0.6224 > wring 0.5141; 1.0625: ring t
+up_up: zero up, up, start [1.360884926695e-06, 0.2587111372968], reached 1.51, lost_at None, given_up_at None, reason None
+  WIN_FRAC 0.97 WIN_CAP 0.58 WIN_RING 0.97 RING_FIT 0.8  seed None
+   alpha_0           Re s           Im s     1 - w  1-w-Im s       |D|        class    spread  compass
+    1.3000  +1.360885e-06   0.2587111373   0.56717   0.30846  1.61e-10      growing  7.53e-12  start
+    1.3125  +1.366070e-06   0.2548885478   0.56548   0.31059  8.67e-11      growing  7.75e-12  ok
+    1.3250  +1.369141e-06   0.2513548152   0.56372   0.31237  8.11e-11      growing  7.91e-12  ok
+    1.3500  +1.370109e-06   0.2450398939   0.56003   0.31499  1.21e-11      growing  8.03e-12  ok
+    1.4000  +1.357405e-06   0.2348107559   0.55209   0.31728  3.32e-11      growing  8.49e-12  ok
+    1.4500  +1.332706e-06   0.2269577039   0.54358   0.31662  1.87e-11      growing  8.74e-12  ok
+    1.5000  +1.301521e-06   0.2208192195   0.53466   0.31384  1.51e-11      growing  8.59e-12  ok
+    1.5100  +1.294811e-06   0.2197562919   0.53284   0.31308  2.71e-10      growing  8.66e-12  ok
+  checks: 22 of 22 pass
+
+== pass 2 (ring winding at rtol 1e-10 / 1e-12, two boxes, class) ==
+  1.0688  Re s +1.093724e-07  class growing  ring +1.000/+1.000  box 1e-12: R 1.000 L -0.000 (W 4.37e-07)  1e-10: R 1.000 L 0.000 (W 4.37e-07)
+  1.0750  Re s +4.172553e-09  class growing  ring +1.000/+1.000  box 1e-12: R 1.000 L 0.000 (W 1.00e-07)  1e-10: R 1.000 L 0.000 (W 1.00e-07)
+  1.0875  Re s +8.562170e-08  class growing  ring +1.000/+1.000  box 1e-12: R 1.000 L 0.000 (W 3.42e-07)  1e-10: R 1.000 L -0.000 (W 3.42e-07)
+  1.1000  Re s +2.712884e-07  class growing  ring +1.000/+1.000  box 1e-12: R 1.000 L -0.000 (W 1.09e-06)  1e-10: R 1.000 L 0.000 (W 1.09e-06)
+  1.3000  Re s +1.360885e-06  class growing  ring +1.000/+1.000  box 1e-12: R 1.000 L 0.000 (W 5.44e-06)  1e-10: R 1.000 L 0.000 (W 5.44e-06)
+  1.3125  Re s +1.366070e-06  class growing  ring +1.000/+1.000  box -
+  1.3250  Re s +1.369141e-06  class growing  ring +1.000/+1.000  box -
+  1.3500  Re s +1.370109e-06  class growing  ring +1.000/+1.000  box -
+  1.4000  Re s +1.357405e-06  class growing  ring +1.000/+1.000  box -
+  1.4500  Re s +1.332706e-06  class growing  ring +1.000/+1.000  box -
+  1.5000  Re s +1.301521e-06  class growing  ring +1.000/+1.000  box -
+  1.5100  Re s +1.294811e-06  class growing  ring +1.000/+1.000  box 1e-12: R 1.000 L 0.000 (W 5.18e-06)  1e-10: R 1.000 L 0.000 (W 5.18e-06)
+
+== controls and mutations (a mutation must fail its target) ==
+  p3                           control   rc 0
+  p3_shift                     mutation  rc 1
+  p5                           plant     rc 0  11 of 11 checks pass; failing: none
+  p5_a2                        plant     rc 0  16 of 16 checks pass; failing: none
+  p5_a5                        mutation  rc 1  13 of 14 checks pass; failing: C2
+  p5_a5_flag_off               mutation  rc 1  13 of 14 checks pass; failing: F13
+  p5_a6                        plant     rc 1  15 of 15 checks pass; failing: none
+  p5_a6_hmin_default           mutation  rc 1  14 of 15 checks pass; failing: F14
+  p5_no_qref                   mutation  rc 0  10 of 10 checks pass; failing: none
+  p5_sign_flip                 mutation  rc 1  10 of 11 checks pass; failing: F2
+  p5_win88                     mutation  rc 1  14 of 15 checks pass; failing: F9
+  p6_a2                        plant     rc None
+  p6_seed                      plant     rc 0  11 of 11 checks pass; failing: none
+  p6_seed_swap                 mutation  rc 1  6 of 10 checks pass; failing: F1, F4, C1, C2
+  p7                           plant     rc 1  12 of 15 checks pass; failing: F1, F2, F4
+  p7_ring_off                  mutation  rc 143
+  p7b                          plant     rc 0  15 of 15 checks pass; failing: none
+  p7b_ring_off                 mutation  rc 1  10 of 15 checks pass; failing: F1, F4, F10, F11, F12
+  qcheck                       control   rc 0
+  qcheck_no_V                  mutation  rc 1
+  qcheck_q_short               mutation  rc 1
+  selftest                     control   rc 0
+  selftest_no_waive            mutation  rc 1
+  selftest_waive_all           mutation  rc 1
+  star_box_coarse              mutation  rc 1
+  star_box_conj                mutation  rc 1
+  star_box_shift               mutation  rc 1
+  star_box_w_fixed             mutation  rc 1
+  star_ring_conj               mutation  rc 1
+  star_ring_shift              mutation  rc 1
+  start_offset                 mutation  rc 1  5 of 6 checks pass; failing: T1'
+  synth                        control   rc 0
+  synth_box_coarse             mutation  rc 1
+  synth_box_conj               mutation  rc 1
+  synth_box_shift              mutation  rc 1
+  synth_box_w_fixed            mutation  rc 1
+  synth_synth_jitter           mutation  rc 1
+  synth_synth_mirror           mutation  rc 1
+  synth_synth_nospread         mutation  rc 1
+  synth_synth_offsetroot       mutation  rc 1
+  verdict_cls_flip             mutation  rc 1
+  verdict_count_split          mutation  rc 1
+  verdict_root_far             mutation  rc 1
+  verdict_root_last            mutation  rc 1
+  verdict_sign_flip            mutation  rc 1
+  verdict_variant_shift        mutation  rc 1
+
+== A2 re-runs against the pre-A2 records (bar: accepted roots equal to 1e-11) ==
+  up_anchor110 vs up_anchor110_a2: 1 common stars, max |difference| 0.00e+00  PASS
+  up_anchor130 vs up_anchor130_a2: 1 common stars, max |difference| 0.00e+00  PASS
+  p5 vs p5_a2: 5 common stars, max |difference| 0.00e+00  PASS
+  p6_seed vs p6_a2: not both present
+  up_down2 vs up_down3: 2 common stars, max |difference| 0.00e+00  PASS
+  up_down3 vs up_down4: 2 common stars, max |difference| 0.00e+00  PASS
+  up_down4 vs up_down5: 3 common stars, max |difference| 0.00e+00  PASS
+
+== c3scale (stage-1 phase fit about the accepted root against ring radius) ==
+  dev_c3scale: {"alpha": 1.0875, "track": "up_down2.json", "root": [8.562170380375971e-08, 0.4655525020251964], "qmut": null, "rows": [{"r": 0.0003, "rms_deg": 0.0033272633330847295, "shift": 2.9064413413852507e-13, "wind": [1.0, 1.0], "sec": 64.53113746643066}, {"r": 0.001, "rms_deg": 0.03697052022163681, "shift": 1.0826117837460932e-11, "wind": [1.0000000000000002, 1.0], "sec": 64.58635687828064}, {"r": 0.003, "rms_deg": 0.33280447741370234, "shift": 9.053758361937607e-10, "wind": [1.0, 1.0], "sec": 68.08621716499329}, {"r": 0.01, "rms_deg": 3.70709353554476, "shift": 1.1310557413910449e-07, "wind": [1.0, 
+  dev_c3scale_prodq: {"alpha": 1.0875, "track": "up_down2.json", "root": [8.562170380375971e-08, 0.4655525020251964], "qmut": "no_qref", "rows": [{"r": 0.003, "rms_deg": 0.332809180065823, "shift": 9.169784497346124e-10, "wind": [1.0, 1.0], "sec": 62.32040524482727}, {"r": 0.01, "rms_deg": 3.7080962941539597, "shift": 1.135143892454392e-07, "wind": [0.9999999999999999, 1.0000000000000002], "sec": 62.23278546333313}]}
+
+== sign of Re s along the upper zero (bracket) ==
+  no sign change among the accepted stars (1.0688 to 1.5100)
