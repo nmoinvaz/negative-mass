@@ -58,6 +58,21 @@ for f in sorted(glob.glob(f"{RAW}/runs/mrep_*.txt")):
     fired = [cid for res, cid, _ in checks(f) if res == "FAIL" and cid.startswith("B")]
     print(f"{os.path.basename(f)}: B checks failing {fired}")
 
+print("\n== planted and mutation runs (report rc and the checks that FAIL; a mutation run must fire the check registered for it)")
+for f in sorted(glob.glob(f"{RAW}/runs/p4*.report.txt") + glob.glob(f"{RAW}/runs/c03s_*.report.txt")):
+    n = os.path.basename(f)[:-11]
+    rc = open(f"{RAW}/done/{n}.rc").read().strip() if os.path.exists(f"{RAW}/done/{n}.rc") else "?"
+    print(f"{n}: rc {rc}, FAIL {[cid for res, cid, _ in checks(f) if res == 'FAIL']}")
+print("\n== synthetic compass and box runs, near-touch evidence (last result line of each log)")
+for pat in ("synth", "synth_*", "synthbox*", "ring*", "box_dip1812_*"):
+    for f in sorted(glob.glob(f"{RAW}/logs/{pat}.log")):
+        n = os.path.basename(f)[:-4]
+        lines = [l.rstrip() for l in open(f) if l.strip() and not l.startswith(n + " exit")]
+        rc = open(f"{RAW}/done/{n}.rc").read().strip() if os.path.exists(f"{RAW}/done/{n}.rc") else "?"
+        tail = lines[-2:] if n.startswith("ring") else lines[-1:]
+        for l in tail:
+            print(f"{n} (rc {rc}): {l[:250]}")
+
 print("\n== compute (queue.log: summed job times, development bound included)")
 start, tot, ends, open_ = {}, 0.0, 0, {}
 for line in open(f"{RAW}/queue.log"):
