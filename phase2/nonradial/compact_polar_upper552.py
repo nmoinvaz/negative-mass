@@ -429,8 +429,25 @@ def seeds_of(a):
 # A2: the first compass ring is kept inside the ring guard; the declared window parameters are checked
 # ---------------------------------------------------------------------------------------------------------------
 RING = dict(fit=0.0, off=False)
+A5 = dict(on=False, flag_off=False)
 _wcache = {}
 _attempt = M.attempt
+_locate = M.locate
+
+
+def locate_a5(D, center, r1, mutate=None, k=M.RING_K, tag=""):
+    """A5: a verification ring with winding +1 whose order-0 shift is above BAR_C but inside R_VERIFY lets the secant start from the ring centre"""
+    rec = _locate(D, center, r1, mutate, k, tag)
+    if A5["on"] and not rec["ok"]:
+        v = rec["verify"]
+        if abs(v["wind"] - 1) < 1e-9 and v["shift"] <= M.R_VERIFY:
+            rec["a5"] = dict(shift=v["shift"], bar=M.BAR_C, r_verify=M.R_VERIFY)
+            rec["ok"] = True
+            say(f"    A5: winding +1, order-0 shift {v['shift']:.2e} > {M.BAR_C:g} and <= R_VERIFY {M.R_VERIFY:g}: the secant starts from the ring centre")
+    return rec
+
+
+M.locate = locate_a5
 
 
 def star_w(al):
@@ -453,6 +470,8 @@ def attempt_fit(l, al, s_guess, plant, mutate, limit, first, r1, win_frac, win_c
         info["r1_used"] = r1
     rec = _attempt(l, al, s_guess, plant, mutate, limit, first, r1, win_frac, win_cap)
     rec.update(info)
+    if rec.get("compass", {}).get("a5") and not A5["flag_off"]:
+        rec["compass"]["ok"] = False                                    # C2 and the log keep the shortfall; only the rejection is lifted
     return rec
 
 
@@ -482,6 +501,23 @@ def checks_track_552(tr):
         if tr["plant"] in ("P7", "P7b"):
             act = [x for x in at if x["r1_used"] < x["r1_in"] - 1e-12]
             out.append((f"F12 {z} the clamp changed r1 on at least one attempt (liveness of the control)", bool(act), f"{len(act)} of {len(at)} attempts: " + ", ".join(f"{x['alpha']:.4f} {x['r1_in']:.4f} -> {x['r1_used']:.4f}" for x in act)))
+    if "COMPASS_A5" in p:
+        on = bool(p["COMPASS_A5"])
+        cs = [x for x in tr["attempts"] if x.get("compass", {}).get("verify")]
+        bad, n5 = [], []
+        for x in cs:
+            c, v = x["compass"], x["compass"]["verify"]
+            a5 = c.get("a5")
+            if a5:
+                n5.append(x)
+                if not on:
+                    bad.append(f"{x['alpha']:.4f}: A5 record with COMPASS_A5 off")
+                if abs(v["wind"] - 1) > 1e-9 or not (p["BAR_C"] < v["shift"] <= p["R_VERIFY"]) or c.get("ok"):
+                    bad.append(f"{x['alpha']:.4f}: A5 record with winding {v['wind']:+.0f}, shift {v['shift']:.2e}, compass ok {c.get('ok')}")
+            elif x["status"] not in ("compass", "window") and (abs(v["wind"] - 1) > 1e-9 or v["shift"] > p["BAR_C"]):
+                bad.append(f"{x['alpha']:.4f}: secant ran after a verification ring with winding {v['wind']:+.0f}, shift {v['shift']:.2e} without A5")
+        out.append((f"F13 {z} the compass gate is the declared one (COMPASS_A5 {on})", not bad,
+                    "; ".join(bad) if bad else f"{len(cs)} verification rings, {len(n5)} started from the ring centre under A5" + (": " + ", ".join(f"{x['alpha']:.4f} (shift {x['compass']['a5']['shift']:.2e})" for x in n5) if n5 else "")))
     return out
 
 
@@ -492,6 +528,7 @@ def cmd_track(a):
     install(a.qmut)
     M.WIN_RING = a.win_ring
     RING.update(fit=a.ring_fit, off=a.rmut == "ring_off")
+    A5.update(on=a.compass_a5, flag_off=a.amut == "a5_flag_off")
     SEEDS[:] = seeds_of(a)
     ns = types.SimpleNamespace(zero=a.zero, plant=a.plant, dir=a.dir, start_alpha=a.start_alpha, end=a.end, start_json=a.start_json, out=a.out, mutate=a.mutate, variants=a.variants,
                                limit=a.limit, hmax=a.hmax, hmin=a.hmin, h0=a.h0, ref0=a.ref0, r1_first=a.r1_first, win_frac=a.win_frac, win_cap=a.win_cap, refine=a.refine)
@@ -503,6 +540,8 @@ def cmd_track(a):
             tr["smut"] = a.smut
         tr["params"]["RING_FIT"] = a.ring_fit
         tr["rmut"] = a.rmut
+        tr["params"]["COMPASS_A5"] = a.compass_a5
+        tr["amut"] = a.amut
         json.dump(tr, open(a.out, "w"), indent=1)
     return rc
 
@@ -567,6 +606,8 @@ def main():
     t.add_argument("--win-ring", type=float, default=DECL["WIN_RING"], help="the compass ring guard is win_ring (1 - w)")
     t.add_argument("--ring-fit", type=float, default=0.0, help="A2: r1 = max(R1_MIN, min(r1, ring_fit (wring - |Im guess|))); 0 = #518's rule")
     t.add_argument("--rmut", choices=["ring_off"], help="the clamp is skipped while the record says it was applied (F10, F11)")
+    t.add_argument("--compass-a5", action="store_true", help="A5: a verification ring with winding +1 and BAR_C < order-0 shift <= R_VERIFY lets the secant start from the ring centre; C2 keeps the shortfall")
+    t.add_argument("--amut", choices=["a5_flag_off"], help="the A5 start is not flagged in the record (F13)")
     t.add_argument("--refine", action="store_true")
     c3 = sub.add_parser("c3scale")
     c3.add_argument("--track", required=True)
