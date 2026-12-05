@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="1050" viewBox="0 0 780 1050" font-family="system-ui, sans-serif">
+<style>@media (prefers-color-scheme: dark){[fill="#fcfcfb"]{fill:#201f1d}[stroke="#fcfcfb"]{stroke:#201f1d}[fill="#0b0b0b"]{fill:#e8e6e3}[stroke="#0b0b0b"]{stroke:#e8e6e3}[fill="#52514e"]{fill:#a8a49d}[stroke="#52514e"]{stroke:#a8a49d}[fill="#e7e6e2"]{fill:#343230}[stroke="#e7e6e2"]{stroke:#343230}[fill="#c98500"]{fill:#d69a2d}[stroke="#c98500"]{stroke:#d69a2d}[fill="#eb6834"]{fill:#dd5c26}[stroke="#eb6834"]{stroke:#dd5c26}[fill="#eda100"]{fill:#c08800}[stroke="#eda100"]{stroke:#c08800}[fill="#e87ba4"]{fill:#d1678f}[stroke="#e87ba4"]{stroke:#d1678f}[fill="#4a3aa7"]{fill:#7263cf}[stroke="#4a3aa7"]{stroke:#7263cf}[fill="#a6339a"]{fill:#c257b5}[stroke="#a6339a"]{stroke:#c257b5}[fill="#7a7668"]{fill:#948e82}[stroke="#7a7668"]{stroke:#948e82}}</style>
+<rect width="780" height="1050" fill="#fcfcfb"/>
+<text x="16.0" y="26.0" font-size="15" fill="#0b0b0b" text-anchor="start" font-weight="bold">Real-axis resonance of the compact star's growing l = 3 zeros: Re s and the coupling g</text>
+<text x="16.0" y="62.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">Re s of the c03 zero (log scale)</text>
+<text x="16.0" y="78.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">Re s = -eta of the S-pole on the real axis; fit spreads are below the marker size. Circle: delay sign negative at the star.</text>
+<line x1="150.2" y1="94.0" x2="150.2" y2="234.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="150.2" y="249.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.1750</text>
+<line x1="330.8" y1="94.0" x2="330.8" y2="234.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="330.8" y="249.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.1800</text>
+<line x1="511.5" y1="94.0" x2="511.5" y2="234.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="511.5" y="249.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.1850</text>
+<line x1="96.0" y1="234.0" x2="656.0" y2="234.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="238.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-13</text>
+<line x1="96.0" y1="223.5" x2="656.0" y2="223.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="227.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2e-13</text>
+<line x1="96.0" y1="209.5" x2="656.0" y2="209.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="213.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5e-13</text>
+<line x1="96.0" y1="199.0" x2="656.0" y2="199.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="203.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-12</text>
+<line x1="96.0" y1="188.5" x2="656.0" y2="188.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="192.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2e-12</text>
+<line x1="96.0" y1="174.5" x2="656.0" y2="174.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="178.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5e-12</text>
+<line x1="96.0" y1="164.0" x2="656.0" y2="164.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="168.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-11</text>
+<line x1="96.0" y1="153.5" x2="656.0" y2="153.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="157.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2e-11</text>
+<line x1="96.0" y1="139.5" x2="656.0" y2="139.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="143.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5e-11</text>
+<line x1="96.0" y1="129.0" x2="656.0" y2="129.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="133.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-10</text>
+<line x1="96.0" y1="118.5" x2="656.0" y2="118.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="122.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2e-10</text>
+<line x1="96.0" y1="104.5" x2="656.0" y2="104.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="108.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5e-10</text>
+<line x1="96.0" y1="94.0" x2="656.0" y2="94.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="98.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-09</text>
+<line x1="96.0" y1="234.0" x2="656.0" y2="234.0" stroke="#52514e" stroke-width="1"/>
+<line x1="96.0" y1="94.0" x2="96.0" y2="234.0" stroke="#52514e" stroke-width="1"/>
+<text x="376.0" y="268.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">alpha_0</text>
+<text x="46.1" y="164.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 46.1 164.0)">Re s (1/length)</text>
+<line x1="150.2" y1="116.3" x2="262.2" y2="139.6" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="262.2" y1="139.6" x2="374.2" y2="206.5" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="374.2" y1="206.5" x2="601.8" y2="115.0" stroke="#0b0b0b" stroke-width="1"/>
+<g opacity="0.35"><line x1="674.0" y1="186.0" x2="674.0" y2="130.0" stroke="#52514e" stroke-width="2"/><polygon points="674.0,124.0 678.0,133.0 670.0,133.0" fill="#52514e"/><text x="674.0" y="148.0" font-size="11" fill="#52514e" text-anchor="middle" transform="rotate(-90.0 674.0 155.0)">faster growth</text></g>
+<g><circle cx="150.2" cy="116.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>alpha_0 1.1750 (c03 zero): Re s 2.3069e-10 (fit spread 5.9e-19), g +2.5743e-05, delay sign -1, -eta/g^2 0.348</title></g>
+<g><circle cx="262.2" cy="139.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>alpha_0 1.1781 (c03 zero): Re s 4.9786e-11 (fit spread 2.3e-23), g +1.1684e-05, delay sign -1, -eta/g^2 0.365</title></g>
+<g><circle cx="374.2" cy="206.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>alpha_0 1.1812 (c03 zero): Re s 6.1004e-13 (fit spread 1.4e-23), g -1.2868e-06, delay sign -1, -eta/g^2 0.368</title></g>
+<g><circle cx="601.8" cy="115.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>alpha_0 1.1875 (c03 zero): Re s 2.5169e-10 (fit spread 2.8e-18), g -2.5416e-05, delay sign -1, -eta/g^2 0.390</title></g>
+<text x="16.0" y="292.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">Signed coupling g of the c03 zero</text>
+<text x="16.0" y="308.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">g = Re[R exp(-i phi0 / 2) i^k], relative sign along the family. Dashed: g = 0. Shaded: g changes sign.</text>
+<line x1="150.2" y1="324.0" x2="150.2" y2="464.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="150.2" y="479.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.1750</text>
+<line x1="330.8" y1="324.0" x2="330.8" y2="464.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="330.8" y="479.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.1800</text>
+<line x1="511.5" y1="324.0" x2="511.5" y2="464.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="511.5" y="479.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.1850</text>
+<line x1="96.0" y1="437.5" x2="656.0" y2="437.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="441.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">-2.0e-05</text>
+<line x1="96.0" y1="394.0" x2="656.0" y2="394.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="398.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.0e+00</text>
+<line x1="96.0" y1="350.5" x2="656.0" y2="350.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="354.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2.0e-05</text>
+<line x1="96.0" y1="464.0" x2="656.0" y2="464.0" stroke="#52514e" stroke-width="1"/>
+<line x1="96.0" y1="324.0" x2="96.0" y2="464.0" stroke="#52514e" stroke-width="1"/>
+<text x="376.0" y="498.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">alpha_0</text>
+<text x="27.0" y="394.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 27.0 394.0)">g (relative units)</text>
+<line x1="96" y1="394.0" x2="656" y2="394.0" stroke="#0b0b0b" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="150.2" y1="338.0" x2="262.2" y2="368.6" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="262.2" y1="368.6" x2="374.2" y2="396.8" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="374.2" y1="396.8" x2="601.8" y2="449.3" stroke="#0b0b0b" stroke-width="1"/>
+<rect x="262.2" y="324" width="112.0" height="140" fill="#eda100" fill-opacity="0.18"/>
+<circle cx="363.1" cy="394.0" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="371.3" y1="388.3" x2="423.1" y2="352.0" stroke="#0b0b0b" stroke-width="1"/>
+<text x="427.1" y="356.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="bold">g = 0 near 1.1809 (interpolated)</text>
+<g><circle cx="150.2" cy="338.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>alpha_0 1.1750 (c03 zero): Re s 2.3069e-10 (fit spread 5.9e-19), g +2.5743e-05, delay sign -1, -eta/g^2 0.348</title></g>
+<g><circle cx="262.2" cy="368.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>alpha_0 1.1781 (c03 zero): Re s 4.9786e-11 (fit spread 2.3e-23), g +1.1684e-05, delay sign -1, -eta/g^2 0.365</title></g>
+<g><circle cx="374.2" cy="396.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>alpha_0 1.1812 (c03 zero): Re s 6.1004e-13 (fit spread 1.4e-23), g -1.2868e-06, delay sign -1, -eta/g^2 0.368</title></g>
+<g><circle cx="601.8" cy="449.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>alpha_0 1.1875 (c03 zero): Re s 2.5169e-10 (fit spread 2.8e-18), g -2.5416e-05, delay sign -1, -eta/g^2 0.390</title></g>
+<text x="16.0" y="528.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">Re s of the upper zero (log scale)</text>
+<text x="16.0" y="544.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">Re s = -eta of the S-pole on the real axis; fit spreads are below the marker size. Circle: delay sign negative at the star.</text>
+<line x1="179.2" y1="560.0" x2="179.2" y2="700.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="179.2" y="715.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.0700</text>
+<line x1="299.9" y1="560.0" x2="299.9" y2="700.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="299.9" y="715.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.0750</text>
+<line x1="420.7" y1="560.0" x2="420.7" y2="700.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="420.7" y="715.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.0800</text>
+<line x1="541.4" y1="560.0" x2="541.4" y2="700.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="541.4" y="715.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.0850</text>
+<line x1="96.0" y1="700.0" x2="656.0" y2="700.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="704.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-09</text>
+<line x1="96.0" y1="686.0" x2="656.0" y2="686.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="690.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2e-09</text>
+<line x1="96.0" y1="667.4" x2="656.0" y2="667.4" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="671.4" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5e-09</text>
+<line x1="96.0" y1="653.3" x2="656.0" y2="653.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="657.3" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-08</text>
+<line x1="96.0" y1="639.3" x2="656.0" y2="639.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="643.3" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2e-08</text>
+<line x1="96.0" y1="620.7" x2="656.0" y2="620.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="624.7" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5e-08</text>
+<line x1="96.0" y1="606.7" x2="656.0" y2="606.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="610.7" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-07</text>
+<line x1="96.0" y1="592.6" x2="656.0" y2="592.6" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="596.6" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2e-07</text>
+<line x1="96.0" y1="574.0" x2="656.0" y2="574.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="578.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5e-07</text>
+<line x1="96.0" y1="560.0" x2="656.0" y2="560.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="564.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-06</text>
+<line x1="96.0" y1="700.0" x2="656.0" y2="700.0" stroke="#52514e" stroke-width="1"/>
+<line x1="96.0" y1="560.0" x2="96.0" y2="700.0" stroke="#52514e" stroke-width="1"/>
+<text x="376.0" y="734.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">alpha_0</text>
+<text x="46.1" y="630.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 46.1 630.0)">Re s (1/length)</text>
+<line x1="601.8" y1="609.8" x2="299.9" y2="671.0" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="299.9" y1="671.0" x2="150.2" y2="604.9" stroke="#0b0b0b" stroke-width="1"/>
+<g opacity="0.35"><line x1="674.0" y1="652.0" x2="674.0" y2="596.0" stroke="#52514e" stroke-width="2"/><polygon points="674.0,590.0 678.0,599.0 670.0,599.0" fill="#52514e"/><text x="674.0" y="614.0" font-size="11" fill="#52514e" text-anchor="middle" transform="rotate(-90.0 674.0 621.0)">faster growth</text></g>
+<g><circle cx="601.8" cy="609.8" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>alpha_0 1.0875 (upper zero): Re s 8.5622e-08 (fit spread 3.5e-18), g +4.3864e-04, delay sign -1, -eta/g^2 0.445</title></g>
+<g><circle cx="299.9" cy="671.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>alpha_0 1.0750 (upper zero): Re s 4.1726e-09 (fit spread 4.4e-18), g -1.0717e-04, delay sign -1, -eta/g^2 0.363</title></g>
+<g><circle cx="150.2" cy="604.9" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>alpha_0 1.0688 (upper zero): Re s 1.0937e-07 (fit spread 6.7e-18), g -5.9968e-04, delay sign -1, -eta/g^2 0.304</title></g>
+<text x="16.0" y="758.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">Signed coupling g of the upper zero</text>
+<text x="16.0" y="774.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">g = Re[R exp(-i phi0 / 2) i^k], relative sign along the family. Dashed: g = 0. Shaded: g changes sign.</text>
+<line x1="179.2" y1="790.0" x2="179.2" y2="930.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="179.2" y="945.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.0700</text>
+<line x1="299.9" y1="790.0" x2="299.9" y2="930.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="299.9" y="945.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.0750</text>
+<line x1="420.7" y1="790.0" x2="420.7" y2="930.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="420.7" y="945.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.0800</text>
+<line x1="541.4" y1="790.0" x2="541.4" y2="930.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="541.4" y="945.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.0850</text>
+<line x1="96.0" y1="906.7" x2="656.0" y2="906.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="910.7" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">-5.0e-04</text>
+<line x1="96.0" y1="860.0" x2="656.0" y2="860.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="864.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.0e+00</text>
+<line x1="96.0" y1="813.3" x2="656.0" y2="813.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="817.3" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5.0e-04</text>
+<line x1="96.0" y1="930.0" x2="656.0" y2="930.0" stroke="#52514e" stroke-width="1"/>
+<line x1="96.0" y1="790.0" x2="96.0" y2="930.0" stroke="#52514e" stroke-width="1"/>
+<text x="376.0" y="964.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">alpha_0</text>
+<text x="27.0" y="860.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 27.0 860.0)">g (relative units)</text>
+<line x1="96" y1="860.0" x2="656" y2="860.0" stroke="#0b0b0b" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="601.8" y1="819.0" x2="299.9" y2="870.0" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="299.9" y1="870.0" x2="150.2" y2="916.0" stroke="#0b0b0b" stroke-width="1"/>
+<rect x="299.9" y="790" width="301.9" height="140" fill="#eda100" fill-opacity="0.18"/>
+<circle cx="359.2" cy="860.0" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="367.4" y1="854.3" x2="419.2" y2="818.0" stroke="#0b0b0b" stroke-width="1"/>
+<text x="423.2" y="822.0" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="bold">g = 0 near 1.0775 (interpolated)</text>
+<g><circle cx="601.8" cy="819.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>alpha_0 1.0875 (upper zero): Re s 8.5622e-08 (fit spread 3.5e-18), g +4.3864e-04, delay sign -1, -eta/g^2 0.445</title></g>
+<g><circle cx="299.9" cy="870.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>alpha_0 1.0750 (upper zero): Re s 4.1726e-09 (fit spread 4.4e-18), g -1.0717e-04, delay sign -1, -eta/g^2 0.363</title></g>
+<g><circle cx="150.2" cy="916.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>alpha_0 1.0688 (upper zero): Re s 1.0937e-07 (fit spread 6.7e-18), g -5.9968e-04, delay sign -1, -eta/g^2 0.304</title></g>
+<text x="656.0" y="986.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">upper</text>
+<circle cx="614.1" cy="982" r="4.5" fill="#eb6834"/>
+<text x="598.1" y="986.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">c03</text>
+<circle cx="569.0" cy="982" r="4.5" fill="#2a78d6"/>
+<text x="16.0" y="1038.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">Raspberry Pi 5 Model B Rev 1.0, 4 cores, 7 GB, Linux 6.17.0-1021-raspi, one thread, nice 10</text>
+<text x="16.0" y="1024.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">realaxis554_summary.py 3bc2918  ·  realaxis554_run.py, realaxis554_est.py  ·  raw I554-rpi5</text>
+<text x="16.0" y="1008.0" font-size="10" fill="#c98500" text-anchor="start" font-weight="normal">⚠</text>
+<text x="30.0" y="1008.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">numerical evidence · g: the scale is not meaningful, only its sign along a family · g = 0 is interpolated between stars, no star lies there</text>
+<a href="https://github.com/nmoinvaz/negative-mass"><text x="764" y="1038" font-size="10" fill="#52514e" text-anchor="end" text-decoration="underline">github.com/nmoinvaz/negative-mass</text></a>
+</svg>

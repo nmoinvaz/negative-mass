@@ -1,0 +1,135 @@
+## PL (planted string models): unmutated, then each mutation's verdict (raw logs/pl_v2_*.log)
+PL1 eps=+1 clean    eta 2.500000e-09 exact 2.500000e-09 err +8.88e-16 spread 2.4e-23 tau +1 valid True  ok  (1s)
+PL1 eps=+1 noise    eta 2.500000e-09 exact 2.500000e-09 err +8.16e-11 spread 3.2e-19 tau +1 valid True  ok  (2s)
+PL1 eps=+1 bgphase  eta 2.500000e-09 exact 2.500000e-09 err +1.55e-15 spread 8.2e-18 tau +1 valid True  ok  (1s)
+PL1 eps=+1 neighbor eta 2.500000e-09 exact 2.500000e-09 err -4.35e-10 spread 6.2e-15 tau +1 valid True  ok  (2s)
+PL1 eps=-1 clean    eta -2.500000e-09 exact -2.500000e-09 err +6.66e-16 spread 2.4e-23 tau -1 valid True  ok  (1s)
+PL1 eps=-1 noise    eta -2.500000e-09 exact -2.500000e-09 err +7.66e-12 spread 2.3e-19 tau -1 valid True  ok  (1s)
+PL1 eps=-1 bgphase  eta -2.500000e-09 exact -2.500000e-09 err +0.00e+00 spread 8.2e-18 tau -1 valid True  ok  (1s)
+PL1 eps=-1 neighbor eta -2.500000e-09 exact -2.500000e-09 err -4.35e-10 spread 6.2e-15 tau -1 valid True  ok  (2s)
+PL2 touch eps=+1 ref=0 outcome O1 TOUCH k=0 g ratio [1. 1. 1. 1.] const True eta_ok True
+PL2 touch eps=+1 ref=1 outcome O1 TOUCH k=3 g ratio [0.485 0.495 0.505 0.515] const False eta_ok True
+PL2 touch eps=+1 want O1 TOUCH: ok
+PL2 control eps=+1 ref=0 outcome O2 NO SIGN CHANGE k=0 g ratio [1. 1. 1. 1.] const True eta_ok True
+PL2 control eps=+1 ref=1 outcome O2 NO SIGN CHANGE k=3 g ratio [0.4  0.42 0.44 0.46] const False eta_ok True
+PL2 control eps=+1 want O2 NO SIGN CHANGE: ok
+PL2 touch eps=-1 ref=0 outcome O1 TOUCH k=0 g ratio [1. 1. 1. 1.] const True eta_ok True
+PL2 touch eps=-1 ref=1 outcome O1 TOUCH k=3 g ratio [0.485 0.495 0.505 0.515] const False eta_ok True
+PL2 touch eps=-1 want O1 TOUCH: ok
+PL2 control eps=-1 ref=0 outcome O2 NO SIGN CHANGE k=0 g ratio [1. 1. 1. 1.] const True eta_ok True
+PL2 control eps=-1 ref=1 outcome O2 NO SIGN CHANGE k=3 g ratio [0.4  0.42 0.44 0.46] const False eta_ok True
+PL2 control eps=-1 want O2 NO SIGN CHANGE: ok
+PL PASS mutation=None
+conj: MUTATION conj FIRED
+rate2: MUTATION rate2 FIRED
+noise: MUTATION noise FIRED
+branch: MUTATION branch FIRED
+window: MUTATION window MISSED
+window3: MUTATION window3 FIRED
+
+## S-code checks (raw logs/check_*.log)
+CHECK PASS mutation=None
+check_none exit 0
+moncrief: MUTATION moncrief FIRED
+ell: MUTATION ell FIRED
+noreal: MUTATION noreal FIRED
+outgoing: MUTATION outgoing FIRED
+bgshift: MUTATION bgshift FIRED
+kappa: MUTATION kappa MISSED
+
+## kappa against rfar (dev/kappa_relax.log: |S_kappa - S| at the c04 pole and 1e-4 above, rm 20)
+rfar 110.0 sigma 0.5126371315 |S_kappa - S| = 2.241e-09
+rfar 110.0 sigma 0.5127371315 |S_kappa - S| = 1.975e-13
+rfar  40.0 sigma 0.5126371315 |S_kappa - S| = 3.824e-03
+rfar  40.0 sigma 0.5127371315 |S_kappa - S| = 4.982e-04
+rfar  30.0 sigma 0.5126371315 |S_kappa - S| = 7.415e-01
+rfar  30.0 sigma 0.5127371315 |S_kappa - S| = 8.360e-01
+rfar  24.0 sigma 0.5126371315 |S_kappa - S| = 1.827e-03
+rfar  24.0 sigma 0.5127371315 |S_kappa - S| = 1.797e-03
+
+## W (alpha_0 = 1.30)
+| zero | stored Re s | -eta est | spread | rel diff | bar | sigma0 - Im s | delay sign | below 1-omega | |
+|---|---|---|---|---|---|---|---|---|---|
+| c01 | 4.180438e-05 | 4.180417e-05 | 1.1e-07 | -5.11e-06 | 8.4e-07 | -2.9e-12 | -1 | True (0.5672) | ok |
+| c02 | 1.360887e-06 | 1.360887e-06 | 2.0e-15 | +6.96e-08 | 2.7e-08 | +1.9e-12 | -1 | True (0.5672) | ok |
+| c03 | 3.053873e-08 | 3.053873e-08 | 9.5e-19 | +2.01e-09 | 6.1e-10 | -4.5e-13 | -1 | True (0.5672) | ok |
+| c04 | 2.424469e-09 | 2.424488e-09 | 1.3e-17 | +7.82e-06 | 4.8e-11 | -1.4e-10 | -1 | True (0.5672) | ok |
+
+| c04 variant | -eta est | spread | rel diff to stored | delay sign | |
+|---|---|---|---|---|---|
+| gauss10 | 2.424488e-09 | 1.9e-18 | +7.86e-06 | -1 | ok |
+| gauss6 | 2.424489e-09 | 1.2e-17 | +7.92e-06 | -1 | ok |
+| mesh_half | 2.424488e-09 | 3.1e-18 | +7.83e-06 | -1 | ok |
+| r00_1e-3 | 2.424489e-09 | 2.8e-18 | +7.89e-06 | -1 | ok |
+| r00_5e-3 | 2.424489e-09 | 1.2e-17 | +7.88e-06 | -1 | ok |
+| rfar150 | 2.424488e-09 | 5.3e-18 | +7.82e-06 | -1 | ok |
+| rfar80 | 2.424488e-09 | 1.1e-18 | +7.82e-06 | -1 | ok |
+| rm20 | 2.424489e-09 | 1.1e-17 | +7.99e-06 | -1 | ok |
+| rm28 | 2.424488e-09 | 3.1e-18 | +7.73e-06 | -1 | ok |
+| rm44 | 2.424488e-09 | 3.6e-18 | +7.84e-06 | -1 | ok |
+c04 variant spread of -eta (half-range): 3.18e-16 of 2.4245e-09; robust (bars met under every variant): True
+W PASS mutation=None
+
+## W star mutations on c04 (bar of W)
+qsign: MUTATION qsign FIRED
+omega: MUTATION omega FIRED
+kappa: MUTATION kappa MISSED
+swap: MUTATION swap FIRED
+ell: MUTATION ell FIRED
+moncrief: MUTATION moncrief MISSED
+noreal: MUTATION noreal FIRED
+outgoing: MUTATION outgoing FIRED
+bgshift: MUTATION bgshift FIRED
+
+## T c03
+| star | eta est | spread | fit range | rel diff to stored Re s | sigma0 | sigma0 - stored Im s | 1-omega | delay sign | delay pole part | phi0 | g | Im/|R| | eta/g^2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1.1750 | -2.3069e-10 | 5.9e-19 | [-2.307e-10, -2.307e-10] | -2.0e-06 | 0.486381414 | -2.3e-09 | 0.5777 | -1 (valid) | -8.668e+07 | -0.649 | +2.5743e-05 | 1.1e-05 | -3.481e-01 |
+| 1.1781 | -4.9786e-11 | 2.3e-23 | [-4.979e-11, -4.979e-11] | -8.7e-07 | 0.482404253 | -1.2e-09 | 0.5777 | -1 (valid) | -1.003e+08 | -1.034 | +1.1684e-05 | 5.5e-06 | -3.647e-01 |
+| 1.1812 | -6.1004e-13 | 1.4e-23 | [-6.100e-13, -6.100e-13] | +1.2e-05 | 0.478550858 | -1.4e-09 | 0.5777 | -1 (valid) | -1.232e+06 | -1.425 | -1.2868e-06 | 5.9e-07 | -3.684e-01 |
+| 1.1875 | -2.5169e-10 | 2.8e-18 | [-2.517e-10, -2.517e-10] | +2.2e-06 | 0.471078171 | -1.3e-09 | 0.5775 | -1 (valid) | -7.945e+07 | -2.234 | -2.5416e-05 | 1.2e-05 | -3.896e-01 |
+references 0..4 outcomes: ['O1 TOUCH', 'O1 TOUCH', 'O1 TOUCH', 'O1 TOUCH', 'O1 TOUCH'] sign agree True max phi jump 0.809 eta/g^2 half-range / median 0.057
+g = 0 between 1.1781 and 1.1812: linear on the pair 1.18089, polynomial through all 4 stars 1.18088 (interpolations, not stars; no bar)
+
+| variant | outcome | g signs (ref 0) | eta per star |
+|---|---|---|---|
+| default | O1 TOUCH | ++-- | -2.307e-10 -4.979e-11 -6.100e-13 -2.517e-10 |
+| __v_gauss10 | O1 TOUCH | ++-- | -2.307e-10 -4.979e-11 -6.100e-13 -2.517e-10 |
+| __v_gauss6 | O1 TOUCH | ++-- | -2.307e-10 -4.979e-11 -6.100e-13 -2.517e-10 |
+| __v_mesh_half | O1 TOUCH | ++-- | -2.307e-10 -4.979e-11 -6.100e-13 -2.517e-10 |
+| __v_r00_1e-3 | O1 TOUCH | ++-- | -2.307e-10 -4.979e-11 -6.100e-13 -2.517e-10 |
+| __v_r00_5e-3 | O1 TOUCH | ++-- | -2.307e-10 -4.979e-11 -6.100e-13 -2.517e-10 |
+| __v_rfar150 | O1 TOUCH | ++-- | -2.307e-10 -4.979e-11 -6.100e-13 -2.517e-10 |
+| __v_rfar80 | O1 TOUCH | ++-- | -2.307e-10 -4.979e-11 -6.100e-13 -2.517e-10 |
+| __v_rm20 | O1 TOUCH | ++-- | -2.307e-10 -4.979e-11 -6.099e-13 -2.517e-10 |
+| __v_rm28 | O1 TOUCH | ++-- | -2.307e-10 -4.979e-11 -6.100e-13 -2.517e-10 |
+| __v_rm44 | O1 TOUCH | ++-- | -2.307e-10 -4.979e-11 -6.100e-13 -2.517e-10 |
+
+variant spread of eta per star: {'1.1750': '9.87e-16 (n 11)', '1.1781': '1.03e-16 (n 11)', '1.1812': '8.23e-17 (n 11)', '1.1875': '1.63e-15 (n 11)'}
+T c03 default O1 TOUCH; variants ['O1 TOUCH']
+
+## T upper zero
+| star | eta est | spread | fit range | rel diff to stored Re s | sigma0 | sigma0 - stored Im s | 1-omega | delay sign | delay pole part | phi0 | g | Im/|R| | eta/g^2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1.0875 | -8.5622e-08 | 3.5e-18 | [-8.562e-08, -8.562e-08] | +2.4e-06 | 0.465552495 | -7.1e-09 | 0.5638 | -1 (valid) | -2.334e+05 | -3.012 | +4.3864e-04 | 1.3e-05 | -4.450e-01 |
+| 1.0750 | -4.1726e-09 | 4.4e-18 | [-4.173e-09, -4.173e-09] | +7.3e-07 | 0.507778970 | -5.0e-10 | 0.5566 | -1 (valid) | -4.793e+06 | -2.355 | -1.0717e-04 | 3.4e-06 | -3.633e-01 |
+| 1.0688 | -1.0937e-07 | 6.7e-18 | [-1.094e-07, -1.094e-07] | -2.8e-06 | 0.533051732 | -3.8e-09 | 0.5520 | -1 (valid) | -1.826e+05 | -2.049 | -5.9968e-04 | 1.4e-05 | -3.041e-01 |
+references 0..4 outcomes: ['O1 TOUCH', 'O1 TOUCH', 'O1 TOUCH', 'O1 TOUCH', 'O1 TOUCH'] sign agree True max phi jump 0.657 eta/g^2 half-range / median 0.194
+g = 0 between 1.0750 and 1.0875: linear on the pair 1.07745, polynomial through all 3 stars 1.07666 (interpolations, not stars; no bar)
+
+| variant | outcome | g signs (ref 0) | eta per star |
+|---|---|---|---|
+| default | O1 TOUCH | +-- | -8.562e-08 -4.173e-09 -1.094e-07 |
+| __v_gauss10 | O1 TOUCH | +-- | -8.562e-08 -4.173e-09 -1.094e-07 |
+| __v_gauss6 | O1 TOUCH | +-- | -8.562e-08 -4.173e-09 -1.094e-07 |
+| __v_mesh_half | O1 TOUCH | +-- | -8.562e-08 -4.173e-09 -1.094e-07 |
+| __v_r00_1e-3 | O1 TOUCH | +-- | -8.562e-08 -4.173e-09 -1.094e-07 |
+| __v_r00_5e-3 | O1 TOUCH | +-- | -8.562e-08 -4.173e-09 -1.094e-07 |
+| __v_rfar150 | O1 TOUCH | +-- | -8.562e-08 -4.173e-09 -1.094e-07 |
+| __v_rfar80 | O1 TOUCH | +-- | -8.562e-08 -4.173e-09 -1.094e-07 |
+| __v_rm20 | O1 TOUCH | +-- | -8.562e-08 -4.173e-09 -1.094e-07 |
+| __v_rm28 | O1 TOUCH | +-- | -8.562e-08 -4.173e-09 -1.094e-07 |
+| __v_rm44 | O1 TOUCH | +-- | -8.562e-08 -4.173e-09 -1.094e-07 |
+
+variant spread of eta per star: {'1.0875': '1.67e-15 (n 11)', '1.0750': '3.27e-15 (n 11)', '1.0688': '2.81e-13 (n 11)'}
+T up default O1 TOUCH; variants ['O1 TOUCH']
