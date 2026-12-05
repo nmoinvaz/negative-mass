@@ -75,7 +75,7 @@ def report_checks(raw, name):
 
 
 def kind(name, cmd):
-    if "--mutate=" in cmd or "--qmut=" in cmd or "--smut=" in cmd or "--rmut=" in cmd or re.search(r"_(shift|conj|coarse|w_fixed|sign_flip|root_last)$", name):
+    if "--mutate=" in cmd or "--qmut=" in cmd or "--smut=" in cmd or "--rmut=" in cmd or "--amut=" in cmd or "--win-frac=" in cmd or re.search(r"_(shift|conj|coarse|w_fixed|sign_flip|root_last)$", name):
         return "mutation"
     if "--plant=" in cmd:
         return "plant"
