@@ -21,6 +21,7 @@ KNOWN = {
     ('1.10', 3): [('upper', 2.712884e-7, 0.4323718535, '#552')],
 }
 P_REL, P_ABS, TOL = 20.0, 2e-8, 1e-4
+NEAR = 1e-3           # a polished member with POLISH_MU < mu <= NEAR is reported as a near miss
 
 
 def load(path):
@@ -97,6 +98,20 @@ def main():
             print('   %-12s %-5s %-8s %-10s %-10s' % ('sigma_T', 'sign', 'members', 'spread', 'fw_max'))
             for m in s['modes']:
                 print('   %-12.9f %-5s %-8d %-10.2e %-10.2e' % (m['sigma_T'], m['sign'], m['n_members'], m['spread'], m['fw_max']))
+            bar = run['rule']['polish_mu']
+            print('   polished members: mu^2 at the vertex beside the bar mu^2 <= %.0e (mu <= %.0e)' % (bar ** 2, bar))
+            s['members'], s['near_misses'] = [], []
+            for m in run['modes']:
+                for w, p_ in sorted(m['members'].items(), key=lambda kv: int(kv[0])):
+                    row = dict(cluster=m['center'], kept_cluster=m['kept'], wall=int(w), sigma=p_['sigma'], mu=p_['mu'], mu2=p_['mu'] ** 2,
+                               bar_mu2=bar ** 2, passed=bool(p_['mu'] <= bar), rounds=p_['rounds'])
+                    s['members'].append(row)
+                    if row['mu'] > bar and row['mu'] <= NEAR:
+                        s['near_misses'].append(row)
+                    print('     cluster %.7f wall %s sigma %.10f mu^2 %.2e  bar %.0e  %s' % (
+                        m['center'], w, p_['sigma'], row['mu2'], row['bar_mu2'], 'ok' if row['passed'] else 'DROPPED' + (' (near miss)' if row['mu'] <= NEAR else '')))
+            if s['near_misses']:
+                print('   near misses (bar < mu <= %.0e): %d' % (NEAR, len(s['near_misses'])))
             for r in rows:
                 print('   known %-6s Re s %.4e  Im s %.9f  sigma_T %s  dsigma %s  bar %.2e  %s' % (
                     r['zero'], r['re_s'], r['im_s'], '%.9f' % r['sigma_T'] if r['matched'] else '-',
