@@ -26,7 +26,7 @@ The proposed text at the end is not applied to any paper.
 | c04 | both | not run | | | |
 
 c03 down, Re s: +3.054e-8 (1.30), +1.507e-8 (1.25), +1.836e-9 (1.20), +2.307e-10 (1.175), +2.641e-9 (1.1625), +8.898e-9 (1.15). Upper zero down, Re s: +1.361e-6 (1.30)
-to +2.713e-7 (1.10). Straight-line and quadratic extrapolations of the upper zero's last four stars reach Re s = 0 at 1.077 and 1.084. They are extrapolations; the
+to +2.713e-7 (1.10). Straight-line and quadratic extrapolations of the upper zero's three stars in the last 0.05 (1.10, 1.125, 1.15) reach Re s = 0 at 1.077 and 1.084. They are extrapolations; the
 spread over the two is not an error bar on a crossing.
 
 - **Bracket.** The registered rule (`bracket_sorted`, #505) returned (1.1625, 1.175) because the 1.175 star is classed "undetermined" (7 of 8 variants agree on Re s = +2.307e-10; the
