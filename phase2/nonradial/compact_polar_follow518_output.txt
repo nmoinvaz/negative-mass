@@ -1,0 +1,130 @@
+== real tracks (plain, no plant, no mutation)
+track_c03_dip1: c03 down, 1 accepted stars 1.2 .. 1.2, reached 1.2, lost at 1.1875, given up at None (nonconv), bracket None, classes {'growing': 1}
+  F3   1 PASS 0 FAIL
+  F4   0 PASS 1 FAIL
+       c03 reaches 1.1875 (down): reached 1.2; lost at 1.1875: nonconv
+  F5   1 PASS 0 FAIL
+  F6   1 PASS 0 FAIL
+  F8   1 PASS 0 FAIL
+  C1   1 PASS 0 FAIL
+  C2   1 PASS 0 FAIL
+  C3   0 PASS 1 FAIL
+       c03 stage-1 phase fit rms <= 0.20 deg: 1 of 2 attempts fail; max 0.2271 deg
+  F7   0 PASS 1 FAIL
+       c03 1.2000 variants: spread 1.72e-13 (bar 1e-08), 1 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+track_c03_dip2: c03 down, 1 accepted stars 1.2 .. 1.2, reached 1.2, lost at 1.1906, given up at None (nonconv), bracket None, classes {'growing': 1}
+  F3   1 PASS 0 FAIL
+  F4   0 PASS 1 FAIL
+       c03 reaches 1.18125 (down): reached 1.2; lost at 1.1906: nonconv
+  F5   1 PASS 0 FAIL
+  F6   1 PASS 0 FAIL
+  F8   1 PASS 0 FAIL
+  C1   0 PASS 1 FAIL
+       c03 compass estimate equals the secant root: 2 stars with both, max |z_compass - z_secant| 9.14e-07 (bar 1e-09)
+  C2   1 PASS 0 FAIL
+  C3   0 PASS 1 FAIL
+       c03 stage-1 phase fit rms <= 0.20 deg: 1 of 3 attempts fail; max 0.2271 deg
+  F7   0 PASS 1 FAIL
+       c03 1.2000 variants: spread 1.72e-13 (bar 1e-08), 1 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+track_c03_down: c03 down, 8 accepted stars 1.15 .. 1.3, reached 1.15, lost at 1.1375, given up at None (window), bracket [1.1625, 1.175, 'lo'], classes {'growing': 7, 'undetermined': 1}
+  F3   1 PASS 0 FAIL
+  F4   0 PASS 1 FAIL
+       c03 reaches 1.1 (down): reached 1.15; lost at 1.1375: window
+  P8   1 PASS 0 FAIL
+  F5   1 PASS 0 FAIL
+  F6   1 PASS 0 FAIL
+  F8   1 PASS 0 FAIL
+  C1   1 PASS 0 FAIL
+  C2   1 PASS 0 FAIL
+  C3   0 PASS 1 FAIL
+       c03 stage-1 phase fit rms <= 0.20 deg: 4 of 9 attempts fail; max 0.7038 deg
+  T1'  1 PASS 0 FAIL
+  F7   5 PASS 3 FAIL
+       c03 1.2000 variants: spread 1.72e-13 (bar 1e-08), 1 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+       c03 1.1750 variants: spread 9.34e-05 (bar 1e-08), 5 variant roots miss the root bars, liveness failures [], class undetermined, sign resolved False
+       c03 1.1500 variants: spread 1.08e-12 (bar 1e-08), 1 variant roots miss the root bars, liveness failures [], class growing, sign resolved True
+track_c03_up: c03 up, 8 accepted stars 1.3 .. 1.51, reached 1.51, lost at None, given up at None (None), bracket None, classes {'growing': 8}
+  F3   1 PASS 0 FAIL
+  F4   1 PASS 0 FAIL
+  P8   1 PASS 0 FAIL
+  F5   1 PASS 0 FAIL
+  F6   1 PASS 0 FAIL
+  F8   1 PASS 0 FAIL
+  C1   1 PASS 0 FAIL
+  C2   1 PASS 0 FAIL
+  C3   1 PASS 0 FAIL
+  T1'  1 PASS 0 FAIL
+  F7   8 PASS 0 FAIL
+track_up_down: up down, 9 accepted stars 1.1 .. 1.3, reached 1.1, lost at None, given up at None (None), bracket None, classes {'growing': 9}
+  F3   1 PASS 0 FAIL
+  F4   1 PASS 0 FAIL
+  P8   1 PASS 0 FAIL
+  F5   1 PASS 0 FAIL
+  F6   1 PASS 0 FAIL
+  F8   1 PASS 0 FAIL
+  C1   1 PASS 0 FAIL
+  C2   1 PASS 0 FAIL
+  C3   0 PASS 1 FAIL
+       up stage-1 phase fit rms <= 0.20 deg: 2 of 10 attempts fail; max 0.4231 deg
+  T1'  1 PASS 0 FAIL
+  F7   9 PASS 0 FAIL
+
+== box report (registered boxes)
+rep_c03d_boxes.txt
+  PASS B1 count equals the zeros inside (secant root, plus the plant): 1.1750R +1.000000 (expect 1); 1.1750Rp +2.000000 (expect 2); 1.1750L +0.000000 (expect 0); 1.1750Lp +1.000000 (expect 1); 1.1625R +1.000000 (expect 1); 1.1625Rp +2.000000 (expect 2); 1.1625L +0.00000
+  PASS B3 counts are integers and the boundary is resolved: max distance from an integer 4.4e-16, max step 1.045 rad
+  PASS B2 a planted zero adds one to the count of its box: 1.1750R +2.000000 - +1.000000; 1.1750L +1.000000 - +0.000000; 1.1625R +2.000000 - +1.000000; 1.1625L +1.000000 - +0.000000
+  PASS B4 the box on the side of the class holds the zero, the other none: 1.1625 growing side R count +1.000; 1.1625 growing side L count +0.000
+  PASS B5 c03 down boxes on both sides at both bracket stars 1.1625, 1.1750: all four present
+
+== mutation reports: the check each must fire
+mrep_b5.txt: B checks failing ['B5']
+mrep_box_coarse.txt: B checks failing ['B3']
+mrep_box_conj.txt: B checks failing ['B1', 'B2']
+mrep_box_shift.txt: B checks failing ['B1', 'B2']
+mrep_box_shift_p.txt: B checks failing ['B1', 'B2']
+mrep_cls_flip.txt: B checks failing ['B4']
+
+== planted and mutation runs (report rc and the checks that FAIL; a mutation run must fire the check registered for it)
+c03s_start_offset: rc 1, FAIL ["T1'"]
+c03s_variant_shift: rc 1, FAIL ['F7']
+p4a: rc 1, FAIL ['C3']
+p4a_no_window: rc 1, FAIL ['F1', 'F2', 'F3', 'C3']
+p4b: rc 1, FAIL ['C3']
+p4m: rc 0, FAIL []
+p4m_compass_bias: rc 1, FAIL ['C1']
+p4m_compass_conj: rc 1, FAIL ['F1', 'F4', 'C1', 'C2', 'C3']
+p4m_compass_one_ring: rc 1, FAIL ['F1', 'F4', 'C1', 'C2', 'C3']
+p4m_compass_shift: rc 1, FAIL ['F1', 'F4', 'C1', 'C2']
+p4m_no_early_stop: rc 1, FAIL ['C2']
+p4m_predict_sign: rc 1, FAIL ['P8']
+p4m_secant_cap: rc 0, FAIL []
+p4m_sign_flip: rc 1, FAIL ['F2']
+p4s_secant_cap0: rc 1, FAIL ['F1', 'F4']
+p4s_star_shift: rc 1, FAIL ['F6']
+p4s_timeout: rc 1, FAIL ['F1', 'F4', 'F5']
+p4s_wim_const: rc 1, FAIL ['F8']
+
+== synthetic compass and box runs, near-touch evidence (last result line of each log)
+synth (rc 0): 24 of 24 planted recoveries within 1e-11; max error 1.00e-13
+synth_conj (rc 1): 0 of 24 planted recoveries within 1e-11; max error 2.57e-02
+synth_one_ring (rc 1): ValueError: expected a nonnegative input, got -68431.18448884907
+synth_one_ring2 (rc 1): 10 of 24 planted recoveries within 1e-11; max error 3.59e+01
+synth_shift (rc 1): 0 of 24 planted recoveries within 1e-11; max error 1.00e-09
+synthbox (rc 0): 32 of 32 planted box counts within 1e-06 of the integer expected
+synthbox_box_coarse (rc 1): 18 of 32 planted box counts within 1e-06 of the integer expected
+synthbox_box_conj (rc 1): 17 of 32 planted box counts within 1e-06 of the integer expected
+synthbox_box_shift (rc 1): 20 of 32 planted box counts within 1e-06 of the integer expected
+synthbox_near (rc 0): 32 of 32 planted box counts within 1e-06 of the integer expected
+synthbox_near_box_shift (rc 1): 16 of 32 planted box counts within 1e-06 of the integer expected
+ring1812 (rc 0): alpha_0 = 1.1812 ring r 1e-08 about +2.2007454771e-12 +4.785508589723e-01i, 16 points, rtol 1e-10: winding +1.000000, max phase step 0.393 rad, |D| 4.94e-03 .. 5.21e-03  (67 s)
+ring1812 (rc 0): alpha_0 = 1.1812 ring r 1e-08 about +2.2007454771e-12 +4.785508589723e-01i, 16 points, rtol 1e-12: winding +1.000000, max phase step 0.393 rad, |D| 4.94e-03 .. 5.21e-03  (106 s)
+ring1875 (rc 0): alpha_0 = 1.1875 ring r 1e-08 about +2.5169036212e-10 +4.710781717540e-01i, 16 points, rtol 1e-10: winding +1.000000, max phase step 0.393 rad, |D| 4.97e-03 .. 5.25e-03  (67 s)  expect 1: PASS
+ring1875 (rc 0): alpha_0 = 1.1875 ring r 1e-08 about +2.5169036212e-10 +4.710781717540e-01i, 16 points, rtol 1e-12: winding +1.000000, max phase step 0.393 rad, |D| 4.97e-03 .. 5.25e-03  (107 s)  expect 1: PASS
+ring1875_shift (rc 1): alpha_0 = 1.1875 ring r 1e-08 about +1.0002516904e-06 +4.710781717540e-01i, 16 points, rtol 1e-10: winding -0.000000, max phase step 0.004 rad, |D| 5.17e-03 .. 5.17e-03  (68 s)  expect 1: FAIL
+ring1875_shift (rc 1): alpha_0 = 1.1875 ring r 1e-08 about +1.0002516904e-06 +4.710781717540e-01i, 16 points, rtol 1e-12: winding -0.000000, max phase step 0.004 rad, |D| 5.17e-03 .. 5.17e-03  (110 s)  expect 1: FAIL
+box_dip1812_L (rc 0): box alpha_0 = 1.1812 side L: count -0.000000000 (expect 0), 47 samples, 15 refinements, max step 0.950 rad, min |D| 7.58e-06  (196 s)
+box_dip1812_R (rc 0): box alpha_0 = 1.1812 side R: count +1.000000000 (expect 1), 47 samples, 15 refinements, max step 0.950 rad, min |D| 7.58e-06  (199 s)
+
+== compute (queue.log: summed job times, development bound included)
+63 jobs ended, 7.24 h logged + 2.00 h development bound = 9.24 h of 10 h
