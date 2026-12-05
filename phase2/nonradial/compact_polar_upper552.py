@@ -468,15 +468,17 @@ def checks_track_552(tr):
     out.append((f"F9 {z} window parameters are the declared ones", not bad, "; ".join(bad) if bad else ", ".join(f"{k} {p[k]}" for k in want)))
     if "RING_FIT" in p:
         fit = p["RING_FIT"]
-        at = [x for x in tr["attempts"] if "r1_used" in x]
+        nonstart = tr["attempts"][1:]                                    # attempt 0 is the start star, solved from its source value
+        at = [x for x in nonstart if "r1_used" in x]
+        vac = not nonstart                                               # a start-only record has nothing to test
         e10 = []
         for x in at:
             exp = max(p["R1_MIN"], min(x["r1_in"], fit * x["ring_gap"])) if fit > 0 else x["r1_in"]
             if abs(x["r1_used"] - exp) > 1e-12 * max(1.0, exp):
                 e10.append(f"{x['alpha']:.4f}: r1 {x['r1_used']:.4e}, rule {exp:.4e}")
-        out.append((f"F10 {z} ring radius is the declared rule (RING_FIT {fit:g})", not e10 and bool(at), "; ".join(e10) if e10 else f"{len(at)} attempts"))
+        out.append((f"F10 {z} ring radius is the declared rule (RING_FIT {fit:g})", not e10 and len(at) == len(nonstart), "; ".join(e10) if e10 else (f"{len(at)} attempts" if at else "n/a, start only")))
         e11 = [f"{x['alpha']:.4f}: ring top {abs(x['guess'][1]) + x['r1_used']:.4f} > wring {x['wring_fit']:.4f}" for x in at if abs(x["guess"][1]) + x["r1_used"] > x["wring_fit"] + 1e-12]
-        out.append((f"F11 {z} the stage-0 ring stays inside the ring guard", not e11 and bool(at), "; ".join(e11) if e11 else f"{len(at)} attempts, smallest margin {min((x['wring_fit'] - abs(x['guess'][1]) - x['r1_used'] for x in at), default=float('nan')):.4f}"))
+        out.append((f"F11 {z} the stage-0 ring stays inside the ring guard", not e11 and len(at) == len(nonstart), "; ".join(e11) if e11 else ("n/a, start only" if vac else f"{len(at)} attempts, smallest margin {min((x['wring_fit'] - abs(x['guess'][1]) - x['r1_used'] for x in at), default=float('nan')):.4f}")))
         if tr["plant"] in ("P7", "P7b"):
             act = [x for x in at if x["r1_used"] < x["r1_in"] - 1e-12]
             out.append((f"F12 {z} the clamp changed r1 on at least one attempt (liveness of the control)", bool(act), f"{len(act)} of {len(at)} attempts: " + ", ".join(f"{x['alpha']:.4f} {x['r1_in']:.4f} -> {x['r1_used']:.4f}" for x in act)))
