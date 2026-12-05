@@ -95,10 +95,13 @@ def main():
         ok, t = fires('DFP', ('nolin', 'double'))
         check('DFP', rc('DFP') == 0 and ok, 'rc %s; mutations: %s' % (rc('DFP'), t))
         d4, d5 = load('RP_4'), load('RP_5')
-        ok, t = fires('RP_4', ('conj', 'rate2', 'noise'))
         nb = sum(sum(r['barred'] for r in d['rows']) for d in (d4, d5) if d)
-        check('RP', bool(d4 and d4['ok'] and d5 and d5['ok']) and ok, 'l = 4: %s fail, l = 5: %s fail of %d barred cases; mutations (l = 4): %s' % (
-            d4 and d4['nbad'], d5 and d5['nbad'], nb, t))
+        check('RP', bool(d4 and d4['ok'] and d5 and d5['ok']), 'as declared (every ladder member right): l = 4: %s fail, l = 5: %s fail of %d barred cases; '
+              'all at w = 1e-13, variant neighbor, guess 1e-6 (README A3)' % (d4 and d4['nbad'], d5 and d5['nbad'], nb))
+        ok, t = fires('RPL', ('conj', 'rate2', 'noise', 'dropagree'))
+        rl = load('RPL')
+        check('RP-L', bool(rl and rl['ok'] and rc('RPL') == 0) and ok, '%s accepted-and-wrong ladders, %s rejected at w >= 1e-11 of %s ladders; mutations: %s' % (
+            rl and len(rl['wrong']), rl and len(rl['rejected']), rl and rl['n'], t))
         dp = load('DP2')
         ok, t = fires('DP2', ('p3_registered',))
         check('DP2', bool(dp and dp['ok'] and dp['nbarred'] > 0) and ok, '%s barred runs fail of %s; mutation: %s' % (dp and dp['nbad'], dp and dp['nbarred'], t))
