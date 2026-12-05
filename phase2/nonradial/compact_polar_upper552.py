@@ -382,7 +382,7 @@ def cmd_p3(a):
 # ---------------------------------------------------------------------------------------------------------------
 def cmd_track(a):
     install(a.qmut)
-    ns = types.SimpleNamespace(zero=a.zero, plant=a.plant, dir=a.dir, start_alpha=a.start_alpha, end=a.end, start_json=None, out=a.out, mutate=a.mutate, variants=a.variants,
+    ns = types.SimpleNamespace(zero=a.zero, plant=a.plant, dir=a.dir, start_alpha=a.start_alpha, end=a.end, start_json=a.start_json, out=a.out, mutate=a.mutate, variants=a.variants,
                                limit=a.limit, hmax=a.hmax, hmin=a.hmin, h0=a.h0, ref0=a.ref0, r1_first=a.r1_first, win_frac=a.win_frac, win_cap=a.win_cap, refine=a.refine)
     return M.cmd_track(ns)
 
@@ -401,6 +401,7 @@ def main():
     t.add_argument("--plant", choices=["P5"])
     t.add_argument("--dir", choices=["down", "up"], required=True)
     t.add_argument("--start-alpha", type=float, default=1.30)
+    t.add_argument("--start-json", help="a track whose accepted start star starts this one (not re-solved)")
     t.add_argument("--end", type=float, required=True)
     t.add_argument("--out", required=True)
     t.add_argument("--mutate")
