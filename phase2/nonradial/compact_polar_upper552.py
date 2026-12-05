@@ -50,7 +50,7 @@ TARGET = dict(C.TARGET, box_w_fixed="R4")
 STAR_MUT = ("ring_shift", "ring_conj", "box_shift", "box_conj", "box_coarse", "box_w_fixed")
 Q_BAR_START, Q_BAR_PROD = 1e-9, 1e-4
 DECL = dict(WIN_FRAC=0.97, WIN_CAP=0.58, WIN_RING=0.97)      # the window parameters of README item 2; A2 makes them the defaults
-PLANT_WIN_RING = {"P7": 0.42}                                # P7's ring guard is a declared plant geometry
+PLANT_WIN_RING = {"P7": 0.42, "P7b": 0.39}                                # P7's ring guard is a declared plant geometry
 RING_FIT_DECL = 0.8
 
 
@@ -101,11 +101,19 @@ def p7(al):
     return complex(3.0e-5 * (al - 1.2813), 0.06 + 3.2 * d + 600.0 * d ** 3)
 
 
+def p7b(al):
+    """P7 with the cubic coefficient 250 (not 600): the move per step stays below BAR_JUMP (0.0405, 0.0434, 0.0493); the guess misses by 2.9e-3 and 0.39 (1 - w) is 0.0066 above the clamped ring
+    and 0.0136 below the unclamped one at 1.2625"""
+    d = 1.30 - al
+    return complex(3.0e-5 * (al - 1.2813), 0.06 + 3.2 * d + 250.0 * d ** 3)
+
+
 def register():
     st = stored_up()
     M.ZEROS["up110"] = dict(s=st[1.1], src="I518-rpi5 runs/track_up_down.json, the accepted star at 1.10")
     F.PLANTS["P5"] = p5
     F.PLANTS["P7"] = p7
+    F.PLANTS["P7b"] = p7b
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -469,7 +477,7 @@ def checks_track_552(tr):
         out.append((f"F10 {z} ring radius is the declared rule (RING_FIT {fit:g})", not e10 and bool(at), "; ".join(e10) if e10 else f"{len(at)} attempts"))
         e11 = [f"{x['alpha']:.4f}: ring top {abs(x['guess'][1]) + x['r1_used']:.4f} > wring {x['wring_fit']:.4f}" for x in at if abs(x["guess"][1]) + x["r1_used"] > x["wring_fit"] + 1e-12]
         out.append((f"F11 {z} the stage-0 ring stays inside the ring guard", not e11 and bool(at), "; ".join(e11) if e11 else f"{len(at)} attempts, smallest margin {min((x['wring_fit'] - abs(x['guess'][1]) - x['r1_used'] for x in at), default=float('nan')):.4f}"))
-        if tr["plant"] == "P7":
+        if tr["plant"] in ("P7", "P7b"):
             act = [x for x in at if x["r1_used"] < x["r1_in"] - 1e-12]
             out.append((f"F12 {z} the clamp changed r1 on at least one attempt (liveness of the control)", bool(act), f"{len(act)} of {len(at)} attempts: " + ", ".join(f"{x['alpha']:.4f} {x['r1_in']:.4f} -> {x['r1_used']:.4f}" for x in act)))
     return out
@@ -535,7 +543,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("track")
     t.add_argument("--zero", choices=["up", "up110"], default="up")
-    t.add_argument("--plant", choices=["P5", "P7"])
+    t.add_argument("--plant", choices=["P5", "P7", "P7b"])
     t.add_argument("--dir", choices=["down", "up"], required=True)
     t.add_argument("--start-alpha", type=float, default=1.30)
     t.add_argument("--start-json", help="a track whose accepted start star starts this one (not re-solved)")
