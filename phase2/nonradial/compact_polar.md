@@ -441,6 +441,20 @@ reflecting wall. Trapped modes are the real frequencies in (0, 1 − ω) that do
 - Misses: the wall and variant checks fail at 1.30 for ℓ = 2 and 5, the raw shifted-wall control fails at 1.30 ℓ = 2, and the
   mutations `kappa` and `bgshift` (under `lval`) do not fire.
 
+*Update from #560 (numerical evidence; `ell2cand560.md`):* #555's four ℓ = 2 trapped modes with no known zero are growing zeros.
+
+| mode | α₀ | Re s | real-axis code (#554) | #6's D | #501's determinant |
+|---|---|---|---|---|---|
+| L2a | 1.30 | 2.16×10⁻⁸ | growing | found | found |
+| L2b | 1.30 | 2.24×10⁻¹¹ | growing | not found (0 of 18 starts) | found |
+| L2c | 1.10 | 3.17×10⁻⁷ | growing | found | found |
+| L2d | 1.10 | 2.13×10⁻⁸ | growing | found | not found (0 of 6 starts) |
+
+Im s values are 0.33974, 0.46189, 0.35508 and 0.56332. All three codes read the same snapshots, and #554's and #501's share
+`indep_polar501_bg` and `_coef`. L2b's Re s is below the star-to-star move #533 recorded, so its sign rests on the snapshot. With
+these, the ℓ = 2 growing zeros below 1 − ω and the negative-energy trapped modes agree at both stars, apart from s₁, which #555's
+rule cannot see (its width ≈ the clustering tolerance). The two misses go to #561.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
