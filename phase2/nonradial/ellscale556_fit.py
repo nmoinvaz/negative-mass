@@ -28,6 +28,10 @@ def rate_of_record(mid):
         raise SystemExit(f'{mid}: no R1 file')
     d = E.load_json(path)
     m = [x for x in d['ladder'] if x['guess'] == E.LADDER[1]][0]
+    if E.MODE[mid]['ell'] in E.PRED_ELLS:
+        below, bound = E.below_floor(d)
+        if below:
+            return None, 'below floor (|eta| bound %.3e, class undetermined)' % bound
     if m['eta'] < 0 and d['r1']['ok']:
         return abs(m['eta']), 'R1'
     why = '; '.join(d['r1']['reasons'])[:100]
@@ -221,7 +225,9 @@ def law(a):
         for form in FORMS:
             d = math.log(rate[i]) - p['ln_rate'][form]
             res['scoring'][form][i] = dict(ln_ratio=float(d), ratio=float(math.exp(d)), within3=bool(abs(d) <= E.B_PRED), within10=bool(abs(d) <= math.log(10)))
-    npred = sum(1 for p in pred['pred'].values() if p['ln_rate'])
+    floor = [i for i, v in src.items() if v.startswith('below floor')]
+    res['below_floor'] = {i: dict(src=src[i], pred_ln_rate=pred['pred'].get(i, {}).get('ln_rate')) for i in floor}
+    npred = sum(1 for i, p in pred['pred'].items() if p['ln_rate'] and i not in floor)     # a below-floor mode is neither held nor missed
     for form in FORMS:
         s = res['scoring'][form]
         res['hold'][form] = dict(holds=bool(len(s) == npred and all(v['within3'] for v in s.values())), n=len(s), n_registered=npred, n3=sum(v['within3'] for v in s.values()), n10=sum(v['within10'] for v in s.values()))
@@ -232,6 +238,7 @@ def law(a):
     for k, f in res['fits_nofallback'].items():
         print('LAW-nofallback %s %s: FS b %.3f  F1 max %.2f  FR max %.2f R_eff %.3g' % (k, f['ids'], f['FS']['b'], f['F1']['max_resid'], f['FR']['max_resid'], f['FR']['R_eff']), flush=True)
     print('LAW fallback modes (known Re s used): %s' % (sorted(fb),), flush=True)
+    print('LAW below floor (neither confirmed nor missed): %s' % (sorted(floor),), flush=True)
     for star, v in res['pooled'].items():
         for k, r in v.items():
             print('POOL %s %s (%d modes): F1 max %.2f %s, F2 max %.2f %s' % (star, k, r['n'], r['F1']['max_resid'], 'PASS' if r['pass_F1'] else 'FAIL',
@@ -239,9 +246,43 @@ def law(a):
     return res, True
 
 
+def floor(a):
+    """FL: the below-floor class on synthetic R1 files. --mutate=floor_off sets the floor to 1e-30, so the mode under it is no
+    longer below floor and the check must fail."""
+    import shutil
+    import tempfile
+    mut = a.get('mutate')
+    if mut not in (None, 'floor_off'):
+        raise SystemExit(f'unknown mutation {mut}')
+    if mut == 'floor_off':
+        E.ETA_FLOOR = 1e-30
+    tmp = tempfile.mkdtemp(prefix='fl556_')
+    E.RAW = tmp
+    os.makedirs(os.path.join(tmp, 'runs'))
+
+    def put(mid, eta, ok=True, mid_err=False):
+        lad = [dict(guess=g, eta=-eta, spread=eta * 1e-3, sig0=0.1, tau_sign=-1, tau_valid=True) for g in E.LADDER]
+        if mid_err:
+            lad[1] = dict(guess=E.LADDER[1], error='x', eta=float('nan'), spread=float('nan'), sig0=float('nan'), tau_sign=0, tau_valid=False)
+        E.dump(os.path.join(tmp, 'runs', f'R1_{mid}.json'), dict(ladder=lad, r1=dict(ok=ok, reasons=[] if ok else ['planted'])))
+
+    rows = []
+    for mid, eta, kw, want_below in (('130l4n1', 5e-12, {}, True), ('130l4n2', 2e-11, {}, False), ('130l4n3', 9.99e-12, {}, True),
+                                     ('130l4n4', 1.0001e-11, {}, False), ('130l5n1', 3e-14, dict(ok=False), True),
+                                     ('130l5n2', 1e-9, dict(mid_err=True, ok=False), False)):
+        put(mid, eta, **kw)
+        r, src = rate_of_record(mid)
+        below = src.startswith('below floor')
+        rows.append(dict(id=mid, eta=eta, below=below, want=want_below, rate=r, ok=bool(below == want_below and (r is None) == (below or not kw.get('ok', True) or kw.get('mid_err', False)))))
+        print('FL %s eta %.4e: %s (%s), want below %s %s' % (mid, eta, 'below floor' if below else 'resolved' if r is not None else 'no rate', src[:60], want_below, 'ok' if rows[-1]['ok'] else 'FAIL'), flush=True)
+    shutil.rmtree(tmp)
+    nbad = sum(not r['ok'] for r in rows)
+    return dict(mode='floor', mutate=mut, rows=rows, nbad=nbad, ok=nbad == 0), nbad == 0
+
+
 def main():
     a = E.args()
-    out, ok = {'planted': planted, 'register': register, 'law': law}[a['mode']](a)
+    out, ok = {'planted': planted, 'register': register, 'law': law, 'floor': floor}[a['mode']](a)
     if 'out' in a and a['mode'] != 'register':
         E.dump(a['out'], out)
     print('ellscale556_fit %s: %s (mutation %s)' % (a['mode'], 'PASS' if ok else 'FAIL', a.get('mutate')), flush=True)

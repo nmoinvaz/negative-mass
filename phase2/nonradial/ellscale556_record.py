@@ -71,6 +71,11 @@ def confirmed(mid, mut=None):
     return abs(sigma0(mid) - st) <= 20 * eta(mid) + 2e-8
 
 
+def below(mid):
+    d = load(f'R1_{mid}')
+    return E.below_floor(d) if d else (False, None)
+
+
 def pred_sha_ok():
     try:
         sha = hashlib.sha256(open(os.path.join(E.RAW, 'runs', 'PRED.json'), 'rb').read()).hexdigest()
@@ -102,6 +107,8 @@ def main():
         rl = load('RPL')
         check('RP-L', bool(rl and rl['ok'] and rc('RPL') == 0) and ok, '%s accepted-and-wrong ladders, %s rejected at w >= 1e-11 of %s ladders; mutations: %s' % (
             rl and len(rl['wrong']), rl and len(rl['rejected']), rl and rl['n'], t))
+        ok, t = fires('FL', ('floor_off',))
+        check('FL', rc('FL') == 0 and ok, 'rc %s; mutations: %s' % (rc('FL'), t))
         dp = load('DP2')
         ok, t = fires('DP2', ('p3_registered',))
         check('DP2', bool(dp and dp['ok'] and dp['nbarred'] > 0) and ok, '%s barred runs fail of %s; mutation: %s' % (dp and dp['nbad'], dp and dp['nbarred'], t))
@@ -139,12 +146,17 @@ def main():
         ok = bool(mutids) and all(rc(f'R1_{m}_{k}') == 1 for m in mutids for k in ('ell', 'qsign'))
         check('R1-mut', ok, ', '.join('%s ell rc %s qsign rc %s' % (m, rc(f'R1_{m}_ell'), rc(f'R1_{m}_qsign')) for m in mutids))
 
-    # SC: #555's registered counts
+    # SC: #555's registered counts. A mode below the S-code floor is 'class undetermined' (neither confirmed nor missed).
     for (star, ell), cnt in REGC.items():
         ids = [m['id'] for m in E.modes_of((ell,), star)]
         want = cnt + (1 if mut == 'count_plus' else 0)
         conf = [i for i in ids if confirmed(i, mut)]
-        check('SC-%s-l%d' % (star, ell), len(ids) == want and len(conf) == want, 'registered %d, listed %d, confirmed %d (%s)' % (want, len(ids), len(conf), ', '.join(conf) or 'none'))
+        flo = [i for i in ids if below(i)[0]]
+        missed = [i for i in ids if i not in conf and i not in flo]
+        check('SC-%s-l%d' % (star, ell), len(ids) == want and not missed, 'registered %d, listed %d, confirmed %d (%s), below floor %d, missed %d (%s)' % (
+            want, len(ids), len(conf), ', '.join(conf) or 'none', len(flo), len(missed), ', '.join(missed) or 'none'))
+        for i in flo:
+            print('  BF %-8s class undetermined: sigma0 %.9f (sigma_T %.9f), |eta| bound %.3e < %.0e' % (i, sigma0(i), E.MODE[i]['sigma'], below(i)[1], E.ETA_FLOOR))
     if mut:
         print('record (mutated): %d SC checks fail' % len(fails))
         sys.exit(1 if fails else 0)

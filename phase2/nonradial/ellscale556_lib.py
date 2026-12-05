@@ -60,6 +60,7 @@ B_PLANT_C = 0.15                  # planted constant recovered to 15 % (noise 5 
 B_PLANT_PRED = math.log(1.5)
 PLANT_NOISE = 0.05
 FLOOR = 1e-15                     # eta below this is predicted unresolved in float64
+ETA_FLOOR = 1e-11                # S-code floor (README A3): a l = 4, 5 mode whose recorded |eta| is below it is 'below floor, class undetermined'
 D_FLOOR = 1e-13                   # Re s below this sits at #6's D noise floor (position scale 1.1e-14 to 1.5e-14 at l = 2)
 
 
@@ -154,6 +155,16 @@ def pooled(pts_all, R, name='F1', mut=None):
     f = np.array([fn(int(p[0]), p[1], R, mut) for p in pts_all])
     c = float(np.mean(y - f))
     return dict(c=c, resid=(y - f - c).tolist(), max_resid=float(np.max(np.abs(y - f - c))))
+
+
+def below_floor(d):
+    """(below, bound) for the R1 json of a l = 4, 5 mode: the recorded (middle ladder member) |eta| is under ETA_FLOOR. The bound
+    is the largest |eta| among the ladder members that fitted. A ladder with no fitted middle member is not below floor."""
+    mid = [m for m in d['ladder'] if m['guess'] == LADDER[1] and 'error' not in m]
+    ok = [abs(m['eta']) for m in d['ladder'] if 'error' not in m]
+    if not mid or not ok:
+        return False, None
+    return bool(abs(mid[0]['eta']) < ETA_FLOOR), float(max(ok))
 
 
 def load_json(path):
