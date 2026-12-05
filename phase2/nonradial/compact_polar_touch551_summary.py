@@ -57,7 +57,7 @@ def main():
     for n, s, rc in jobs:
         c = cmds.get(n, "")
         mut = "--mutate=" in c or re.search(r"_(ray_real|no_V|pts_rotate)$", n)
-        kind = "mutation" if mut else ("planted" if (" synth" in c or " plant2" in c) else "real")
+        kind = "mutation" if mut else ("planted" if (" synth" in c or " plant2" in c or " plant3" in c) else "real")
         note = ""
         if rc == 143:
             note = "stopped by PID (not a result)"
