@@ -430,7 +430,7 @@ def cmd_synthbox(a):
     rows = []
     for trial in range(a.trials):
         for name in ("holomorphic", "cone"):
-            dre = rng.choice([-1, 1]) * 10 ** rng.uniform(-9, -6.5)
+            dre = rng.choice([-1, 1]) * 10 ** rng.uniform(a.exp_lo, a.exp_hi)
             zc = complex(dre, 0.39 + 0.02 * rng.uniform(-1, 1))
             c = complex(rng.uniform(-150, 150), rng.uniform(-150, 150))
             D0 = synth_functions(zc, c, rng.uniform(-math.pi, math.pi), 1e-6, 0.0, rng)[name]
@@ -705,6 +705,8 @@ def main():
     sb = sub.add_parser("synthbox")
     sb.add_argument("--mutate")
     sb.add_argument("--trials", type=int, default=8)
+    sb.add_argument("--exp-lo", type=float, default=-9.0)          # decimal exponents of the planted zero's distance from the box edge Re s = 0
+    sb.add_argument("--exp-hi", type=float, default=-6.5)
     sb.add_argument("--out")
     a = ap.parse_args()
     if a.cmd in ("track", "box") and os.path.abspath(CP.SNAP) != os.path.abspath(os.path.join(R518, "stars518", "snap")):
