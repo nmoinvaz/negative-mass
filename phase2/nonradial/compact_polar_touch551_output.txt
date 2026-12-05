@@ -1,0 +1,95 @@
+== jobs (queue.log) ==
+job                                kind       rc  seconds  note
+qtable                             real        0        9  
+c3x                                real        0      320  
+qtable_ray_real                    mutation    1       10  fired
+qtable_no_V                        mutation    1        4  fired
+dose_prod                          real        0      425  
+c3x_pts_rotate                     mutation    1      297  fired
+dose_ref                           real        0      419  
+dosecheck                          real        1        1  failed checks of a real run, reported
+c3x_ray_real                       mutation    1      311  fired
+c3x_no_V                           mutation    1      287  fired
+synth                              planted     0        1  
+synth_mirror                       mutation    1        1  fired
+synth_jitter                       mutation    1        1  fired
+synth_nospread                     mutation    1        1  fired
+synth_noisyroot                    mutation    0        1  DID NOT FIRE
+star_1.2000                        real        4        0  gated (no D evaluated)
+star_1.1938                        real        4        0  gated (no D evaluated)
+star_1.1875                        real        4        0  gated (no D evaluated)
+dose_ref_ray_real                  mutation    0      429  mutated data; the check is dosecheck_ray_real
+dosecheck_ray_real                 mutation    1        0  fired
+synth_offsetroot                   mutation    1        1  fired
+bearing                            real        1      223  failed checks of a real run, reported
+bearing_no_V                       mutation    1      449  fired
+star_1.2000                        real        0     1276  
+star_1.1938                        real        1      376  failed checks of a real run, reported
+star_1.1875                        real      143      121  stopped by PID (not a result)
+star_1.1938_r2                     real      143      285  stopped by PID (not a result)
+star_1.1875                        real      143        8  stopped by PID (not a result)
+star_1.1750                        real        1     1717  failed checks of a real run, reported
+star_1.1812                        real        1      266  failed checks of a real run, reported
+star_1.2000_ring_shift             mutation    1       87  fired
+star_1.2000_ring_conj              mutation    1       88  fired
+star_1.2000_box_shift              mutation    1      265  fired
+plant2                             planted     1      794  failed checks of a planted run, reported
+plant2_nocenter                    mutation    1      202  fired
+star_1.2000_box_conj               mutation    1      320  fired
+star_1.2000_box_coarse             mutation    1      264  fired
+star_1.1875                        real        1     1858  failed checks of a real run, reported
+star_1.1812_h3                     real        1      468  failed checks of a real run, reported
+trace_1.1812                       real        0      275  
+plant3_a                           planted     0        1  
+plant3                             planted     0      186  
+plant3_registered                  mutation    1        0  fired
+plant3_shift                       mutation    1      185  fired
+star_1.1781                        real        1     2432  failed checks of a real run, reported
+star_1.1781_r3                     real        0      270  
+vzero_ctl_1.1781                   real        1      134  failed checks of a real run, reported
+vzero_ctl_conj_1.1781              mutation    1      164  fired
+star_1.1812_r3                     real        1     2141  failed checks of a real run, reported
+vzero_ctl2_1.1781                  real        0      140  
+star_1.1875_r3                     real        0      218  
+vzero_ctl2_conj_1.1781             mutation    1      165  fired
+star_1.1750_r3                     real        0      205  
+verdict_amended                    real        0        1  
+verdict_registered                 real        0        1  
+verdict_pass                       real        0        0  
+vm_root_last                       mutation    1        1  fired
+vm_root_far                        mutation    1        1  fired
+vm_variant_shift                   mutation    1        1  fired
+vm_cls_flip                        mutation    1        0  fired
+vm_sign_flip                       mutation    1        1  fired
+vm_count_split                     mutation    1        1  fired
+vma_root_last                      mutation    1        0  fired
+vma_root_far                       mutation    1        1  fired
+vma_variant_shift                  mutation    1        1  fired
+vma_cls_flip                       mutation    1        1  fired
+vma_sign_flip                      mutation    1        0  fired
+vma_count_split                    mutation    1        1  fired
+vzero_phi_1.1812                   real        0      365  
+
+counted compute: 18477 s logged (5.13 h) + 1800 s dev bound = 5.63 h of 6 h
+
+== step 2: classes, amended: route-3 records, post hoc (runs/verdict.json) ==
+ alpha_0         Re s           Im s  class         failed
+  1.1750  +2.3069e-10   0.4863814161  growing       
+  1.1781  +4.9786e-11   0.4824042547  growing       
+  1.1812  +6.1004e-13   0.4785508590  undetermined  R2
+  1.1875  +2.5169e-10   0.4710781718  growing       
+  1.1938  +3.7596e-09   0.4640506445  undetermined  R1,R2,R3,R4,R5  (R1 failed: s is the compass estimate or an unconverged secant point, not a root)
+  1.2000  +1.8358e-09   0.4575321931  growing       
+brackets: none
+counts: {"growing": 4, "decaying": 0, "undetermined": 2}
+
+== step 2: classes, registered: registered-secant records (runs/verdict_registered.json) ==
+ alpha_0         Re s           Im s  class         failed
+  1.1750  +2.3069e-10   0.4863814161  undetermined  R2
+  1.1781  +4.9786e-11   0.4824042547  undetermined  R2
+  1.1812  +1.2041e-06   0.4785521149  undetermined  R1,R2,R3,R4,R5  (R1 failed: s is the compass estimate or an unconverged secant point, not a root)
+  1.1875  +2.5169e-10   0.4710781718  undetermined  R2
+  1.1938  +3.7596e-09   0.4640506445  undetermined  R1,R2,R3,R4,R5  (R1 failed: s is the compass estimate or an unconverged secant point, not a root)
+  1.2000  +1.8358e-09   0.4575321931  growing       
+brackets: none
+counts: {"growing": 1, "decaying": 0, "undetermined": 5}
