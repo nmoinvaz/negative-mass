@@ -74,7 +74,7 @@ def main():
         if vok:
             C.use_route3(True)
             r = F.secant_fine(P, g["est"], None, 40, F.LIMIT)
-            zv = C.cx(r["s"]) if r["s"] is not None else complex("nan")
+            zv = complex(r["s"]) if r["s"] is not None else complex("nan")
             conv = bool(r["status"] == "converged" and r["last"] <= C.BAR_LAST)
             d = abs(zv - zb)
             out["secant"] = dict(status=r["status"], s=[zv.real, zv.imag], last=float(r["last"]), n=r["n"], converged=conv, dist_from_base=float(d),
