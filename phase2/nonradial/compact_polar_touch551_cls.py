@@ -13,6 +13,7 @@ Per star (record runs/star_<alpha>.json):
 
 Commands (bars and mutations: I551-rpi5/README.md, part 2; exit status 1 on a failed check, and for a mutation run when the named check fires):
   star     --alpha A (--from518 | --prev-json J) [--parts root,variants,ring,box] [--record-in J2] [--mutate=...] --out O
+           --record-in J2 --parts route2,variants,ring,box   the secant from J2's compass candidate when its verify ring rejected it (README amendment 3)
   verdict  --records a.json,b.json,... [--mutate=...] --out O
   synth    [--mutate=...] --out O          planted zeros at Re s = +-1e-13 .. 1e-9 through the same ring, box, secant and decide code
 --mutate=  (star) ring_shift ring_conj box_shift box_conj box_coarse    (verdict) root_last root_far variant_shift cls_flip sign_flip count_split    (synth) synth_mirror synth_jitter synth_nospread synth_noisyroot synth_offsetroot
@@ -91,7 +92,8 @@ def decide(rec, mutate=None):
     dist = abs(z - cx(rec["root"]["start"])) if "start" in rec["root"] else 0.0
     dist = 3 * lim if mutate == "root_far" else dist                              # a root three start-radii from the start (another zero)
     ck.append(("R1", bool(rec["root"]["status"] == "converged" and last <= BAR_LAST and dist <= lim),
-               f"status {rec['root']['status']}, last step {last:.1e} (bar {BAR_LAST:g}), {dist:.2e} from the start (within {lim:.1e})"))
+               f"status {rec['root']['status']}, last step {last:.1e} (bar {BAR_LAST:g}), {dist:.2e} from the start (within {lim:.1e})"
+               + (f"; route 2, {rec['root']['d_compass']:.1e} from the rejected compass candidate" if rec["root"].get("route") == 2 else "")))
     vs = [dict(v) for v in rec.get("variants", [])]
     if mutate == "variant_shift" and vs:                                # one variant root 3e-8 off the base
         vs[0]["s"] = [vs[0]["s"][0] + 3e-8, vs[0]["s"][1]]
@@ -175,6 +177,22 @@ def cmd_star(a):
         rec["hist"] = [[h[0], [h[1].real, h[1].imag]] for h in hist] + ([[al, r["s"]]] if r["status"] == "converged" else [])
         say(f"  root: s = {z.real:+.12e} {z.imag:+.14e}i  status {r['status']}  last step {r['last']:.1e}  |D| {r['absD']:.1e} (recorded, not used)  evals {r['nD']}  compass ok {rec['root']['compass_ok']}  ({time.time() - t0:.0f} s)")
         rec["seconds"]["root"] = time.time() - t0
+        save()
+    elif "route2" in parts:                                              # the secant from a compass candidate the verify ring rejected
+        t0 = time.time()
+        old = rec["root"]
+        if old["status"] != "compass":
+            raise SystemExit(f"route 2 needs a record whose compass verify rejected the candidate, not status {old['status']}")
+        s0c = cx(old["s"])
+        r = M.attempt(L, al, s0c, None, None, a.limit, True, FIRST_R, WIN_FRAC, WIN_CAP)
+        z = cx(r["s"])
+        rec["root"] = dict(s=r["s"], status=r["status"], last=r["last"], absD=r["absD"], n=r["nD"], r_m=r["r_m"], compass_ok=False, d_compass=r["d_compass"],
+                           c3_rms_deg=old.get("c3_rms_deg"), start=old["start"], first=False, sec=r["sec"], r1=old["r1"], route=2, candidate=old["s"])
+        rec["hist"] = list(rec["hist"]) + ([[al, r["s"]]] if r["status"] == "converged" else [])
+        say(f"alpha_0 = {al:.4f}: route 2, secant from the rejected candidate {s0c.real:+.10e} {s0c.imag:+.12e}i")
+        say(f"  root: s = {z.real:+.12e} {z.imag:+.14e}i  status {r['status']}  last step {r['last']:.1e}  |D| {r['absD']:.1e} (recorded, not used)  evals {r['nD']}  "
+            f"{abs(z - s0c):.2e} from the candidate  ({time.time() - t0:.0f} s)")
+        rec["seconds"]["route2"] = time.time() - t0
         save()
     if rec["root"]["status"] != "converged":
         say("  no root: the other parts are skipped")
