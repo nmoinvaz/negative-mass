@@ -6,7 +6,8 @@ New here: (1) a q dispatcher on every problem (q_ref where Re s < -2e-3, #6's ze
 W = max(1e-7, 4 |Re s|), (3) pass 2 per star (ring, box, decide) on a track's accepted star, with the box waived only where |Re s| >= 1e-7, (4) controls.
 
 Commands (bars, mutations: I552-rpi5/README.md):
-  track    --zero up|up110 --dir down|up --start-alpha A --end E --ref0 R --r1-first R1 [--plant P5] [--variants v8|none] [--refine] --out O     #518's tracker, route 3, q dispatcher
+  track    --zero up|up110 --dir down|up --start-alpha A --end E --ref0 R --r1-first R1 [--plant P5] [--variants v8|none] [--refine] [--seed A1,A2 [--smut seed_swap]] --out O
+           #518's tracker, route 3, q dispatcher; --seed puts earlier roots (I518's stored ones or the plant's) before the start star, so the first guess is an extrapolation
   report   --tracks a.json,b.json --out O                                                                                                         #518's report
   parts    --track T.json --alpha A --box yes|no [--tols 1e-10,1e-12] [--mutate=...] --out O     ring, box and decide on an accepted star of a track
   plan     --tracks a.json,b.json --out-dir D                                                      lists of pass-2 jobs, the box rule applied to the tracks
@@ -380,11 +381,43 @@ def cmd_p3(a):
 # ---------------------------------------------------------------------------------------------------------------
 # track and report: #518's, through the q dispatcher and route 3
 # ---------------------------------------------------------------------------------------------------------------
+_predict = M.predict
+SEEDS = []
+
+
+def predict_seeded(hist, al, mutate):
+    """with a single accepted star the tracker's guess is that star itself; the seeds put earlier roots in front of it, so the first guess is the Lagrange extrapolation"""
+    if SEEDS and len(hist) == 1:
+        hist[0:0] = SEEDS
+    return _predict(hist, al, mutate)
+
+
+M.predict = predict_seeded
+
+
+def seeds_of(a):
+    if not a.seed:
+        return []
+    als = [round(float(x), 4) for x in a.seed.split(",")]
+    st = None if a.plant else stored_up()
+    vals = [F.PLANTS[a.plant](x) if a.plant else st[x] for x in als]
+    if a.smut == "seed_swap":
+        vals = vals[::-1]
+    return list(zip(als, vals))
+
+
 def cmd_track(a):
     install(a.qmut)
+    SEEDS[:] = seeds_of(a)
     ns = types.SimpleNamespace(zero=a.zero, plant=a.plant, dir=a.dir, start_alpha=a.start_alpha, end=a.end, start_json=a.start_json, out=a.out, mutate=a.mutate, variants=a.variants,
                                limit=a.limit, hmax=a.hmax, hmin=a.hmin, h0=a.h0, ref0=a.ref0, r1_first=a.r1_first, win_frac=a.win_frac, win_cap=a.win_cap, refine=a.refine)
-    return M.cmd_track(ns)
+    rc = M.cmd_track(ns)
+    if a.seed and a.out and os.path.exists(a.out):
+        tr = json.load(open(a.out))
+        tr["seed"] = [[al, [z.real, z.imag]] for al, z in SEEDS]
+        tr["smut"] = a.smut
+        json.dump(tr, open(a.out, "w"), indent=1)
+    return rc
 
 
 def cmd_report(a):
@@ -406,6 +439,8 @@ def main():
     t.add_argument("--out", required=True)
     t.add_argument("--mutate")
     t.add_argument("--qmut", choices=["no_qref", "ray_real", "no_V"])
+    t.add_argument("--seed", help="alphas (farthest first) of earlier roots, #518's stored roots or the plant's values, that make the first guess an extrapolation")
+    t.add_argument("--smut", choices=["seed_swap"], help="the seed roots on each other's alphas")
     t.add_argument("--variants", choices=["v8", "none"], default="v8")
     t.add_argument("--limit", type=float, default=F.LIMIT)
     t.add_argument("--hmax", type=float, default=M.HMAX)
