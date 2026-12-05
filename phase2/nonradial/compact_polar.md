@@ -388,6 +388,14 @@ c04 has Re s = +2.4245×10⁻⁹ to +2.4248×10⁻⁹, positive in all 8 values.
 the shift of Im s, still fails for c04. Not met: one variant (`v:phi_cut`) cycles from one of the two new starting offsets, and the
 registered floor mutation did not fire on the new star. The spreads are over choices, not enclosures.
 
+*Update from #518 (numerical evidence; `compact_polar_follow518.md`):* followed along α₀ with #6's solver, c03 stays growing at 14
+of 15 accepted stars from 1.51 down to 1.15. Its Re s falls from +3.05×10⁻⁸ at 1.30 to +2.3×10⁻¹⁰ at 1.175 (that star's class is
+undetermined), then rises to +8.9×10⁻⁹ at 1.15. No star in (1.175, 1.20) passed the |D| bar, so whether Re s touches or crosses zero
+there is not decided. A ring at 1.1812 puts a zero within 10⁻⁸ of Re s = 0. The upper zero stays growing at 9 stars from 1.30 to 1.10,
+with Re s falling from 1.36×10⁻⁶ to 2.7×10⁻⁷. Extrapolated, it reaches zero near α₀ ≈ 1.08; that is not a result. Caveat: the planted
+continuation P4, which the issue required to pass first, failed its phase check C3 (0.39° and 0.32° against 0.2°), with the cause open
+(#551).
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
