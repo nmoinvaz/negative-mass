@@ -430,6 +430,7 @@ def seeds_of(a):
 # ---------------------------------------------------------------------------------------------------------------
 RING = dict(fit=0.0, off=False)
 A5 = dict(on=False, flag_off=False)
+DECL_HMIN, A6_HMIN = 0.0125, 0.003125                      # A6: the smallest step of the down chain below 1.0750
 _wcache = {}
 _attempt = M.attempt
 _locate = M.locate
@@ -448,6 +449,54 @@ def locate_a5(D, center, r1, mutate=None, k=M.RING_K, tag=""):
 
 
 M.locate = locate_a5
+
+_target_of = M.target_of
+STEP = dict(progress=True)
+
+
+def target_of_a6(al_prev, h, dirn, end):
+    """#518's snapping to multiples of h, one grid point further when its 4-decimal rounding returns al_prev (h 0.003125 maps 1.0719 to 1.0719)"""
+    tgt = _target_of(al_prev, h, dirn, end)
+    if STEP["progress"] and (tgt - al_prev) * dirn < 1e-9 and (al_prev - end) * dirn < -1e-9:
+        tgt = _target_of(al_prev + dirn * h, h, dirn, end)
+    return tgt
+
+
+M.target_of = target_of_a6
+
+
+def cmd_steps(a):
+    """A6: the step snapping equals #518's wherever #518's makes progress (every step of the earlier chains), and makes progress at h = 0.00625 and 0.003125"""
+    STEP["progress"] = a.mutate != "no_progress"
+    ck, bad = [], []
+    n = 0
+    for dirn in (-1, 1):
+        for h in (0.0125, 0.025, 0.05):
+            for k in range(0, 41):
+                for al in (round(1.0125 + 0.0125 * k, 4), round(1.0125 + 0.0125 * k + 0.0031, 4)):
+                    for end in (1.0125, 1.0750, 1.51):
+                        if (al - end) * dirn < -1e-9 and 1.0 <= al <= 1.52:
+                            n += 1
+                            if target_of_a6(al, h, dirn, end) != _target_of(al, h, dirn, end):
+                                bad.append((al, h, dirn, end))
+    ck.append(("S1 the snapping equals #518's wherever #518's makes progress (h 0.0125, 0.025, 0.05, both directions)", not bad, f"{n} cases, {len(bad)} differ" + (f": {bad[:3]}" if bad else "")))
+    bad2 = []
+    for h in (0.00625, 0.003125):
+        for al in (1.075, 1.0719, 1.0688, 1.0656, 1.0625, 1.0594):
+            tgt = target_of_a6(al, h, -1, 1.0125)
+            if not (0.4 * h <= al - tgt <= 1.6 * h):
+                bad2.append(f"h {h}: {al} -> {tgt}")
+    ck.append(("S2 a step of h 0.00625 or 0.003125 moves by 0.4 h to 1.6 h", not bad2, "; ".join(bad2) if bad2 else "12 cases"))
+    al, seq, ok = 1.075, [1.075], True
+    for i in range(12):
+        nxt = target_of_a6(al, 0.003125, -1, 1.0125)
+        ok = ok and 0.4 * 0.003125 <= al - nxt <= 1.6 * 0.003125
+        al = nxt
+        seq.append(al)
+    ck.append(("S3 twelve steps of h 0.003125 from 1.0750 strictly descend", ok, " ".join(f"{x:.4f}" for x in seq)))
+    for name, ok, msg in ck:
+        say(f"{'PASS' if ok else 'FAIL'}  {name}: {msg}")
+    return 0 if all(c[1] for c in ck) else 1
 
 
 def star_w(al):
@@ -518,6 +567,12 @@ def checks_track_552(tr):
                 bad.append(f"{x['alpha']:.4f}: secant ran after a verification ring with winding {v['wind']:+.0f}, shift {v['shift']:.2e} without A5")
         out.append((f"F13 {z} the compass gate is the declared one (COMPASS_A5 {on})", not bad,
                     "; ".join(bad) if bad else f"{len(cs)} verification rings, {len(n5)} started from the ring centre under A5" + (": " + ", ".join(f"{x['alpha']:.4f} (shift {x['compass']['a5']['shift']:.2e})" for x in n5) if n5 else "")))
+    if "A6" in p:
+        want_h = A6_HMIN if p["A6"] else DECL_HMIN
+        bad = [f"HMIN {p.get('HMIN')} (declared {want_h})"] if not abs(p.get("HMIN", float("nan")) - want_h) <= 1e-12 else []
+        if p["A6"] and (tr["dir"] != "down" or z != "up110"):
+            bad.append(f"A6 on a {tr['zero']} {tr['dir']} chain (declared: up110, down)")
+        out.append((f"F14 {z} the smallest step is the declared one (A6 {p['A6']})", not bad, "; ".join(bad) if bad else f"HMIN {p['HMIN']}"))
     return out
 
 
@@ -529,6 +584,8 @@ def cmd_track(a):
     M.WIN_RING = a.win_ring
     RING.update(fit=a.ring_fit, off=a.rmut == "ring_off")
     A5.update(on=a.compass_a5, flag_off=a.amut == "a5_flag_off")
+    if a.a6 and a.amut != "a6_hmin_default":
+        a.hmin = A6_HMIN
     SEEDS[:] = seeds_of(a)
     ns = types.SimpleNamespace(zero=a.zero, plant=a.plant, dir=a.dir, start_alpha=a.start_alpha, end=a.end, start_json=a.start_json, out=a.out, mutate=a.mutate, variants=a.variants,
                                limit=a.limit, hmax=a.hmax, hmin=a.hmin, h0=a.h0, ref0=a.ref0, r1_first=a.r1_first, win_frac=a.win_frac, win_cap=a.win_cap, refine=a.refine)
@@ -541,6 +598,7 @@ def cmd_track(a):
         tr["params"]["RING_FIT"] = a.ring_fit
         tr["rmut"] = a.rmut
         tr["params"]["COMPASS_A5"] = a.compass_a5
+        tr["params"]["A6"] = a.a6
         tr["amut"] = a.amut
         json.dump(tr, open(a.out, "w"), indent=1)
     return rc
@@ -607,7 +665,8 @@ def main():
     t.add_argument("--ring-fit", type=float, default=0.0, help="A2: r1 = max(R1_MIN, min(r1, ring_fit (wring - |Im guess|))); 0 = #518's rule")
     t.add_argument("--rmut", choices=["ring_off"], help="the clamp is skipped while the record says it was applied (F10, F11)")
     t.add_argument("--compass-a5", action="store_true", help="A5: a verification ring with winding +1 and BAR_C < order-0 shift <= R_VERIFY lets the secant start from the ring centre; C2 keeps the shortfall")
-    t.add_argument("--amut", choices=["a5_flag_off"], help="the A5 start is not flagged in the record (F13)")
+    t.add_argument("--amut", choices=["a5_flag_off", "a6_hmin_default"], help="a5_flag_off: the A5 start is not flagged in the record (F13); a6_hmin_default: --a6 is recorded but HMIN stays at the default (F14)")
+    t.add_argument("--a6", action="store_true", help="A6: HMIN 0.003125 (down chain of the upper zero below 1.0750)")
     t.add_argument("--refine", action="store_true")
     c3 = sub.add_parser("c3scale")
     c3.add_argument("--track", required=True)
@@ -638,6 +697,8 @@ def main():
     q.add_argument("--alpha", type=float, default=1.30)
     q.add_argument("--mutate", choices=["q_short", "no_V"])
     q.add_argument("--out")
+    st = sub.add_parser("steps")
+    st.add_argument("--mutate", choices=["no_progress"])
     s = sub.add_parser("selftest")
     s.add_argument("--mutate", choices=["waive_all", "no_waive"])
     y = sub.add_parser("synth")
@@ -653,7 +714,7 @@ def main():
     if a.cmd == "verdict":
         install(None)
         return C.cmd_verdict(a)
-    return {"track": cmd_track, "report": cmd_report, "parts": cmd_parts, "plan": cmd_plan, "qcheck": cmd_qcheck, "selftest": cmd_selftest, "c3scale": cmd_c3scale, "synth": cmd_synth, "p3": cmd_p3}[a.cmd](a)
+    return {"track": cmd_track, "report": cmd_report, "parts": cmd_parts, "plan": cmd_plan, "qcheck": cmd_qcheck, "selftest": cmd_selftest, "c3scale": cmd_c3scale, "synth": cmd_synth, "p3": cmd_p3, "steps": cmd_steps}[a.cmd](a)
 
 
 if __name__ == "__main__":
