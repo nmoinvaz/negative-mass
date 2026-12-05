@@ -102,8 +102,9 @@ def localize(Sfun, sig_c, eta_g, deg=2, rounds=4, offs=OFFS):
     return sig_c, f
 
 
-def ensemble(Sfun, sig_c, f0, Ffuns=(), degs=(1, 2, 3), umaxs=(30, 100, 300), umins=(0.5, 3, 10), per_decade=8, window_mut=False):
-    """E1.3: median eta over fit choices; spread = half the range. One sample set, subsets per fit."""
+def ensemble(Sfun, sig_c, f0, Ffuns=(), degs=(1, 2, 3), umaxs=(30, 100, 300), umins=(0.5, 3, 10), per_decade=8, window_mut=0.0):
+    """E1.3: median eta over fit choices; spread = half the range. One sample set, subsets per fit.
+    window_mut > 0 replaces every u_max by that absolute value (mutation)."""
     eta_p = f0['eta']
     w = width_scale(eta_p)
     ulo = max(0.5 * abs(eta_p), 1e-9)
@@ -115,7 +116,7 @@ def ensemble(Sfun, sig_c, f0, Ffuns=(), degs=(1, 2, 3), umaxs=(30, 100, 300), um
     for d in degs:
         for um in umaxs:
             for un in umins:
-                um_eff = 3e-2 if window_mut else um * w
+                um_eff = float(window_mut) if window_mut else um * w
                 if window_mut and um_eff > 300 * w:
                     # the mutation widens the window beyond the sampled range: resample on demand
                     uu = offsets(ulo, um_eff, per_decade)
@@ -170,7 +171,7 @@ def phase0(fit):
     return float(P.polyval((fit['sig0'] - fit['sref']) / fit['U'], fit['c']))
 
 
-def analyze(Sfun, Ffuns, sig_guess, eta_guess, window_mut=False, deg=2):
+def analyze(Sfun, Ffuns, sig_guess, eta_guess, window_mut=0.0, deg=2):
     """Localize, ensemble, delay sign and residues for each F. Returns a dict (floats and arrays, no samples)."""
     sig_c, f0 = localize(Sfun, sig_guess, eta_guess, deg=deg)
     ens = ensemble(Sfun, sig_c, f0, Ffuns, window_mut=window_mut)

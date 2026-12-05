@@ -2,7 +2,7 @@
 
 PL1: eps (m q'' + K q) = T phi_x(0), S = (i sigma T - eps D) / (i sigma T + eps D), D = K - m sigma^2. Exact rate eps T / (2 m).
 PL2: wall at 0, oscillator at d, coupling lambda, eps (m q'' + K q) = -lambda phi(d). Exact pole by Newton; g ~ lambda sin(Omega d).
-Run: realaxis554_pl.py [--mutate=conj|rate2|noise|branch|window] [--out=file.json]. Exit 1 when a bar fails.
+Run: realaxis554_pl.py [--mutate=conj|rate2|noise|branch|window|window3] [--out=file.json]. Exit 1 when a bar fails.
 """
 import json
 import sys
@@ -12,7 +12,8 @@ import numpy as np
 
 import realaxis554_est as est
 
-MUTS = ('conj', 'rate2', 'noise', 'branch', 'window')
+MUTS = ('conj', 'rate2', 'noise', 'branch', 'window', 'window3')
+WIN = {'window': 3e-2, 'window3': 3.0}   # window3 added after `window` missed its bar
 
 
 # ---------- PL1 ----------
@@ -56,13 +57,14 @@ def run_pl1(mut):
         for var in ('clean', 'noise', 'bgphase', 'neighbor'):
             pl = PL1(eps, var, mut, seed=11 + eps + len(var))
             t0 = time.time()
-            r = est.analyze(pl.S, (), pl.Om + 3e-7, 1e-8, window_mut=(mut == 'window'))
+            r = est.analyze(pl.S, (), pl.Om + 3e-7, 1e-8, window_mut=WIN.get(mut, 0.0))
             ex = pl.pole()
             err = r['eta'] / pl.eta - 1
-            ok = abs(err) <= 0.01 and np.sign(r['eta']) == eps and r['delay']['sign'] == eps and r['delay']['valid']
+            gate = abs(r['eta']) > 3 * r['spread']
+            ok = abs(err) <= 0.01 and np.sign(r['eta']) == eps and r['delay']['sign'] == eps and r['delay']['valid'] and gate
             rows.append(dict(eps=eps, variant=var, eta_exact=pl.eta, eta_pole_exact=ex.imag, eta=r['eta'], spread=r['spread'], rel_err=float(err),
                              sig0=r['sig0'], sig0_exact=float(ex.real), tau_sign=r['delay']['sign'], tau_valid=r['delay']['valid'],
-                             tau_pole=r['delay']['pole'], ok=bool(ok), sec=time.time() - t0))
+                             tau_pole=r['delay']['pole'], gate=bool(gate), ok=bool(ok), sec=time.time() - t0))
             print('PL1 eps=%+d %-8s eta %.6e exact %.6e err %+.2e spread %.1e tau %+d valid %s  %s  (%.0fs)' % (
                 eps, var, r['eta'], pl.eta, err, r['spread'], r['delay']['sign'], r['delay']['valid'], 'ok' if ok else 'FAIL',
                 time.time() - t0), flush=True)
@@ -129,7 +131,7 @@ def run_pl2(eps, xs, mut, label):
         pl = PL2(eps, x, mut)
         p = pl.pole()
         t0 = time.time()
-        r = est.analyze(pl.S, (pl.q, pl.qdot), pl.Om, abs(pl.eta_lo()), window_mut=(mut == 'window'))
+        r = est.analyze(pl.S, (pl.q, pl.qdot), pl.Om, abs(pl.eta_lo()), window_mut=WIN.get(mut, 0.0))
         r['ref'] = 0
         members.append(r)
         exact.append(dict(x=x, pole=[p.real, p.imag], eta_lo=pl.eta_lo(), g_lo=pl.g_lo(), R=[pl.residue().real, pl.residue().imag]))

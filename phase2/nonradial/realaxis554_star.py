@@ -16,13 +16,13 @@ With w1 = H1 / i the system is real for real sigma; the real null vector gives A
 A_out = (c_c + i c_s) / 2, so |S| = 1 holds by construction of the real structure and is checked as a property of the
 numbers (realaxis554_check.py), not of the algebra: the check is that the wave columns really solve the system.
 Time dependence e^{+i sigma t}; Z_out ~ exp(-i sigma r*), r* = r + 2 M ln(r - 2 M).  Delay = -d arg S / d sigma.
-Mutations (MUT env or mut=): qsign moncrief omega ell kappa swap noreal.
+Mutations (mut=): qsign moncrief omega ell kappa swap noreal bgshift outgoing.
 """
 import numpy as np
 import indep_polar501_bg as bgm
 import indep_polar501_coef as cf
 
-MUTS = ('qsign', 'moncrief', 'omega', 'ell', 'kappa', 'swap', 'noreal', 'bgshift')
+MUTS = ('qsign', 'moncrief', 'omega', 'ell', 'kappa', 'swap', 'noreal', 'bgshift', 'outgoing')
 
 
 def gauss_tables(m):
@@ -77,6 +77,8 @@ class Star:
         self.r_edge = float(rr[np.argmax(u < -0.4)])
         self.rm = self.r_edge + 3.0 if rm is None else rm
         self.rref = 0.5 * self.r_edge if rref is None else rref
+        # residue references: the main radius first, then three more (README, E3 profile cross-check)
+        self.rrefs = [self.rref] + [f * self.r_edge for f in (0.25, 0.75, 1.0)]
         self.uR = float(self.bg.arrays(np.array([self.R]))[2][0])
         c1, c2 = bgm.tail_coef(self.M, self.k0, 0, 'true2')
         self._tail0 = lambda r: -self.k0 + c1 / r + c2 / r**2
@@ -124,12 +126,12 @@ class Star:
         r = edges[:-1, None] + h[:, None] * self.gx[None, :]
         A, B, u, F2 = self.bgx(r.ravel())
         T, c = cf.coef(r.ravel(), A, B, u, F2, 1j * sigma, self.wp, self.Qp, self.LL, self.LAM, self.MU)
-        T = T * self.Fct[None]
         if self.mut != 'noreal':
-            im = np.abs(T.imag).max() / max(np.abs(T.real).max(), 1e-300)
-            if im > 1e-12:
-                raise RuntimeError(f'reality structure broken: max|Im T| / max|Re T| = {im:.2e}')
-            T = T.real
+            T = T * self.Fct[None]
+        im = self.last_im = np.abs(T.imag).max() / max(np.abs(T.real).max(), 1e-300)
+        if im > 1e-12:
+            raise RuntimeError(f'reality structure broken: max|Im T| / max|Re T| = {im:.2e}')
+        T = T.real
         return T.reshape(len(h), self.m, 7, 7), h
 
     def _prop(self, sigma, edges):
@@ -167,7 +169,7 @@ class Star:
     def zerilli_out(self, sigma, r_target):
         """(Z_c, Z_s) and their r-derivatives at r_target for Z_out = Z_c - i Z_s ~ exp(-i sigma r*)(1 + ...)."""
         M, lam = self.M, (self.ell - 1) * (self.ell + 2) / 2.0
-        s = 1j * sigma
+        s = (-1j if self.mut == 'outgoing' else 1j) * sigma
         rZ = max(1500.0, 90.0 / sigma)
         g, gu = self._series(s, M, lam, rZ)
         f = 1 - 2 * M / rZ
@@ -263,16 +265,20 @@ class Star:
         Y, _ = np.linalg.qr(self.regular_start(sigma))
         Pint = self._prop(sigma, self._edges_int)
         r_edges = self._edges_int
-        k_ref = min(int(np.searchsorted(r_edges, self.rref)), len(Pint))
-        Qref, rr = Y.copy(), r_edges[0]
-        Rprod = np.eye(3)
+        k_of = {}
+        for i, rr_ in enumerate(self.rrefs):
+            k_of.setdefault(min(int(np.searchsorted(r_edges, rr_)), len(Pint)), []).append(i)
+        saved = [None] * len(self.rrefs)
         for k in range(len(Pint)):
-            if k == k_ref:
-                Qref, rr = Y.copy(), r_edges[k]
-                Rprod = np.eye(3)
+            for i in k_of.get(k, ()):
+                saved[i] = [Y.copy(), np.eye(3), r_edges[k]]
             Y, Rk = np.linalg.qr(Pint[k] @ Y)
-            Rprod = Rk @ Rprod
+            for s_ in saved:
+                if s_ is not None:
+                    s_[1] = Rk @ s_[1]
         Yint = Y
+        for i in k_of.get(len(Pint), ()):
+            saved[i] = [Y.copy(), np.eye(3), r_edges[-1]]
         # exterior columns at rfar
         rf = self.rfar
         (Zc, Zcp), (Zs, Zsp) = self.zerilli_out(sigma, rf)
@@ -315,9 +321,10 @@ class Star:
         Win = cc - 1j * cs_
         Wout = cc + 1j * cs_
         S = Wout / Win
-        yref = Qref @ np.linalg.solve(Rprod, c_int)
+        yrefs = [Qr @ np.linalg.solve(Rp, c_int) for Qr, Rp, _ in saved]
+        yref = yrefs[0]
         out = dict(S=S, Win=Win, a_ref=yref[3] / (0.5 * Win), b_ref=yref[5] / (0.5 * Win),
-                   gap=sv[-2] / sv[0], null=sv[-1] / sv[0], r_ref=rr)
+                   a_refs=[y[3] / (0.5 * Win) for y in yrefs], gap=sv[-2] / sv[0], null=sv[-1] / sv[0], r_ref=saved[0][2])
         if full:
             out.update(sv=sv, c_int=c_int, c_wave=c_wave, yref=yref, Yint=Yint, Yx=Yx)
         return out
