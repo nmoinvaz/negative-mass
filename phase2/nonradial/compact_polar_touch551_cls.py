@@ -16,6 +16,7 @@ Commands (bars and mutations: I551-rpi5/README.md, part 2; exit status 1 on a fa
            --record-in J2 --parts route2,variants,ring,box   the secant from J2's compass candidate when its verify ring rejected it (README amendment 3)
   verdict  --records a.json,b.json,... [--mutate=...] --out O
   plant2   --record star_1.2000.json [--mutate=r2_nocenter]   route 2 from offsets 3e-9 .. 3e-8 of a known root (README amendment 4)
+  plant3   [--mutate=p3_registered|p3_shift] [--skip-real] --out O   the needle secant on a planted needle and on three known roots (README amendment 6)
   synth    [--mutate=...] --out O          planted zeros at Re s = +-1e-13 .. 1e-9 through the same ring, box, secant and decide code
 --mutate=  (star) ring_shift ring_conj box_shift box_conj box_coarse    (verdict) root_last root_far variant_shift cls_flip sign_flip count_split    (synth) synth_mirror synth_jitter synth_nospread synth_noisyroot synth_offsetroot
 """
@@ -128,6 +129,28 @@ def decide(rec, mutate=None):
 # ---------------------------------------------------------------------------------------------------------------
 # star
 # ---------------------------------------------------------------------------------------------------------------
+ROUTE3_STEP = 1e-10                                   # second point of the secant: the zero is a needle about 4e-10 wide (README amendment 6)
+SECANT_REG = Z.secant                                 # #366's secant as it stands
+
+
+def needle_secant(P, s0, tol=1e-14, nmax=40, step=None):
+    """#366's iteration with the second point at s0 + step s0/|s0| instead of s0 (1 + 1e-6), which lies on the plateau of a needle zero"""
+    step = ROUTE3_STEP if step is None else step
+    z0, z1 = s0, s0 + step * s0 / abs(s0)
+    f0, f1 = P.D(z0), P.D(z1)
+    for _ in range(nmax):
+        z2 = z1 - f1 * (z1 - z0) / (f1 - f0)
+        z0, f0, z1 = z1, f1, z2
+        f1 = P.D(z1)
+        if abs(z1 - z0) < tol:
+            break
+    return z1, abs(f1)
+
+
+def use_route3(on=True):
+    Z.secant = needle_secant if on else SECANT_REG    # F.secant_fine and T.find_root both call Z.secant
+
+
 STORED518 = ("track_c03_down.json", "track_c03_dip1.json")          # dip1: #518's one-star run at 1.1875 (secant converged, rejected there on |D| only)
 
 
@@ -201,6 +224,9 @@ def cmd_star(a):
         rec = dict(alpha=al, mutate=a.mutate, parts_rerun=parts, seconds={})
     save = lambda: json.dump(rec, open(out, "w"), indent=1)
     t_all = time.time()
+    if a.route3:
+        use_route3()
+        rec["route3"] = dict(step=ROUTE3_STEP, parts=parts)
     if "root" in parts:
         t0 = time.time()
         if a.from518:
@@ -252,6 +278,8 @@ def cmd_star(a):
             t0 = time.time()
             F.ensure_star(al)
             T.FOLLOW = F.follow_of(al)
+            if a.route3 and rec.get("variants") and "variants_registered" not in rec:
+                rec["variants_registered"] = rec["variants"]                # the registered secant's variants stay in the record
             vs, done = F.limited(lambda: T.run_variants(rec["spec"], L, z, None), a.limit)
             rec["variants"] = vs if done else []
             rec["variants_done"] = bool(done)
@@ -350,6 +378,77 @@ def cmd_plant2(a):
         say(f"mutation {a.mutate}: P2 {'FAILS (fired)' if not p2 else 'did not fire'}")
         return 0 if p2 else 1
     return 0 if p2 else 1
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# route 3 (needle secant) on planted and known zeros
+# ---------------------------------------------------------------------------------------------------------------
+class Needle:
+    """D = K u / sqrt(1 + |u|^2), u = (z - p) / w, plus complex Gaussian noise of relative level `noise` (K) per evaluation; logs the points"""
+
+    def __init__(self, p, w, K, noise, seed):
+        self.p, self.w, self.K, self.noise, self.rng, self.log = p, w, K, noise, random.Random(seed), []
+
+    def D(self, z):
+        self.log.append(z)
+        u = (z - self.p) / self.w
+        g = complex(self.rng.gauss(0, 1), self.rng.gauss(0, 1)) / math.sqrt(2)
+        return self.K * (u / math.sqrt(1 + abs(u) ** 2) + self.noise * g)
+
+
+P3_P = complex(6.1e-13, 0.4785508589688)
+P3_W, P3_K, P3_NOISE = 4e-10, 5.1e-3, 3e-5            # width and plateau read off #551's 1.1812 trace (|D| 3.1e-7 at 2.3e-14 from the root, 5.1e-3 at 4e-7)
+P3_OFFSETS = (1e-12, 1e-11, 1e-10, 1e-9)
+P3_BAR_OFF = 1e-10                                    # offsets up to this must recover the plant
+P3_BAR_ERR = 1e-12
+
+
+def cmd_plant3(a):
+    sec = SECANT_REG if a.mutate == "p3_registered" else needle_secant
+    rowsA = []
+    for dl in P3_OFFSETS:
+        for u, nm in ((1.0, "+Re"), (-1j, "-Im")):
+            for seed in range(3):
+                W = Needle(P3_P, P3_W, P3_K, P3_NOISE, 5510 + seed)
+                try:
+                    z, _ = sec(W, P3_P + dl * u, nmax=40)
+                    err = abs(z - P3_P)
+                    last = abs(W.log[-1] - W.log[-2])
+                except (ArithmeticError, ValueError, RuntimeError):         # a failed iteration is a failed run
+                    err, last = float("inf"), float("inf")
+                ok = bool(err <= P3_BAR_ERR and last <= BAR_LAST)
+                rowsA.append(dict(delta=dl, dir=nm, seed=seed, err=float(err), last=float(last), evals=len(W.log), ok=ok))
+    must = [r for r in rowsA if r["delta"] <= P3_BAR_OFF]
+    ok_a = all(r["ok"] for r in must)
+    rep_ = [r for r in rowsA if r["delta"] > P3_BAR_OFF]
+    say(f"{'PASS' if ok_a else 'FAIL'}  P3a planted needle (w {P3_W:g}, K {P3_K:g}, noise {P3_NOISE:g} K): {sum(r['ok'] for r in must)} of {len(must)} runs from offsets <= "
+        f"{P3_BAR_OFF:g} within {P3_BAR_ERR:g} of the plant with last step <= {BAR_LAST:g}; offset 1e-9 (reported, no bar): {sum(r['ok'] for r in rep_)} of {len(rep_)}")
+    rowsB, ok_b = [], True
+    if not a.skip_real:
+        use_route3(True)
+        for al in (1.2000, 1.1875, 1.1750):
+            rec0 = json.load(open(os.path.join(RAW, "runs", f"star_{al:.4f}.json")))
+            z0 = cx(rec0["root"]["s"])
+            known = z0 + (1e-9 if a.mutate == "p3_shift" else 0.0)
+            P, _ = problem_of(al, 1e-12)
+            for dl, u, nm in ((1e-11, 1.0, "+Re"), (1e-11, -1j, "-Im")):
+                t0 = time.time()
+                r = F.secant_fine(P, z0 + dl * u, None, 40, F.LIMIT)
+                err = abs(r["s"] - known) if r["status"] == "converged" else float("inf")
+                ok = bool(r["status"] == "converged" and err <= P3_BAR_ERR and r["last"] <= BAR_LAST)
+                ok_b = ok_b and ok
+                rowsB.append(dict(alpha=al, delta=dl, dir=nm, status=r["status"], err=float(err), last=float(r["last"]), evals=r["n"], ok=ok, seconds=time.time() - t0))
+                say(f"  P3b alpha_0 {al:.4f} offset {dl:.0e} {nm}: {r['status']}  root error {err:.2e}  last step {r['last']:.1e}  evals {r['n']}  "
+                    f"{'ok' if ok else 'FAIL'}  ({time.time() - t0:.0f} s)")
+        use_route3(False)
+        say(f"{'PASS' if ok_b else 'FAIL'}  P3b the needle secant returns the roots of the registered route from 1e-11 offsets within {P3_BAR_ERR:g}: "
+            f"{sum(r['ok'] for r in rowsB)} of {len(rowsB)}")
+    allok = ok_a and ok_b
+    if a.out:
+        json.dump(dict(mutate=a.mutate, P3a=ok_a, P3b=ok_b, rowsA=rowsA, rowsB=rowsB), open(a.out, "w"), indent=1)
+    if a.mutate:
+        say(f"mutation {a.mutate}: P3 {'FAILS (fired)' if not allok else 'did not fire'}")
+    return 0 if allok else 1
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -452,6 +551,7 @@ def main():
     g.add_argument("--hist-from", help="comma-separated records whose roots form the history, the nearest last")
     s.add_argument("--r1", type=float, help="compass outer radius (default: the step from the previous root, at least 3e-3)")
     s.add_argument("--parts", default="root,variants,ring,box")
+    s.add_argument("--route3", action="store_true", help="the secant's second point at s0 + 1e-10 for the root and the variants (README amendment 6)")
     s.add_argument("--record-in", help="a record whose root is kept; --parts then reruns only the named parts")
     s.add_argument("--tols", default="1e-10,1e-12", help="tolerances of the ring and box parts; a mutation run may name one, the others stay from --record-in")
     s.add_argument("--mutate", choices=STAR_MUT)
@@ -466,6 +566,10 @@ def main():
     q.add_argument("--mutate", choices=("r2_nocenter",))
     q.add_argument("--limit", type=float, default=1800.0)
     q.add_argument("--out")
+    q3 = sub.add_parser("plant3")
+    q3.add_argument("--mutate", choices=("p3_registered", "p3_shift"))
+    q3.add_argument("--skip-real", action="store_true", help="P3a only (no D of a star)")
+    q3.add_argument("--out")
     y = sub.add_parser("synth")
     y.add_argument("--mutate", choices=list(SYNTH_TARGET))
     y.add_argument("--out")
@@ -475,7 +579,7 @@ def main():
             ap.error(f"CP_SNAP must be {RAW}/stars551/snap; it is {CP.SNAP}")
         if not (a.from518 or a.prev_json or a.hist_from or a.record_in):
             ap.error("one of --from518, --prev-json, --hist-from, --record-in is needed")
-    return {"star": cmd_star, "verdict": cmd_verdict, "synth": cmd_synth, "plant2": cmd_plant2}[a.cmd](a)
+    return {"star": cmd_star, "verdict": cmd_verdict, "synth": cmd_synth, "plant2": cmd_plant2, "plant3": cmd_plant3}[a.cmd](a)
 
 
 if __name__ == "__main__":
