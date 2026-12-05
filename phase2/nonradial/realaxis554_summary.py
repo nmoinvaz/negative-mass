@@ -20,6 +20,11 @@ RUNS = os.path.expanduser('~/Source/negative-mass-raw/I554-rpi5/runs')
 STORED = {'c01': (4.180437873229e-05, 0.03969344326172001), 'c02': (1.360887385538182e-06, 0.2587111369168),
           'c03': (3.0538728229786955e-08, 0.3877696002731), 'c04': (2.4244694346732e-09, 0.5126371315002534)}
 ALPHAS = {'c03': ('1.1750', '1.1781', '1.1812', '1.1875'), 'up': ('1.0875', '1.0750', '1.0688')}
+# stored Re s of the stars (I551-rpi5 route-3 roots for c03, I552-rpi5 for the upper zero); the comparison is reported, T declares no bar for it
+STORED_T = {'1.1750': 2.306929128887826e-10, '1.1781': 4.978613241241858e-11, '1.1812': 6.100371010744708e-13, '1.1875': 2.516901113778291e-10,
+            '1.0875': 8.562170380375971e-08, '1.0750': 4.172552825161756e-09, '1.0688': 1.0937240980103109e-07}
+STORED_SIG = {'1.1750': 0.48638141609970464, '1.1781': 0.48240425466009096, '1.1812': 0.47855085896878186, '1.1875': 0.4710781717540283,
+              '1.0875': 0.4655525020251964, '1.0750': 0.5077789700393373, '1.0688': 0.533051736020738}
 PHI_JUMP = 1.5
 
 
@@ -60,8 +65,24 @@ def cmd_w(mut, out):
             r['label'], r['stored_re_s'], r['neg_eta'], r['spread'], r['rel'], r['tol'], r['dsig'], r['tau_sign'], r['below'], r['thr'],
             'ok' if r['ok'] else 'FAIL'))
     ok = all(r['ok'] for r in rows)
+    var = []
+    if not mut:
+        for f in sorted(glob.glob('%s/res_W_a1.3000_c04__v_*.json' % RUNS)):
+            v = os.path.basename(f)[:-5].split('__v_')[1]
+            var.append(dict(w_row('c04', load(os.path.basename(f)[4:-5])), variant=v))
+    if var:
+        print('\n| c04 variant | -eta est | spread | rel diff to stored | delay sign | |')
+        print('|---|---|---|---|---|---|')
+        for r in var:
+            if 'neg_eta' not in r:
+                print('| %s | %s | | | | FAIL |' % (r['variant'], r['why']))
+            else:
+                print('| %s | %.6e | %.1e | %+.2e | %+d | %s |' % (r['variant'], r['neg_eta'], r['spread'], r['rel'], r['tau_sign'], 'ok' if r['ok'] else 'FAIL'))
+        es = [r['neg_eta'] for r in var if 'neg_eta' in r] + [r_['neg_eta'] for r_ in rows if r_['label'] == 'c04' and 'neg_eta' in r_]
+        print('c04 variant spread of -eta (half-range): %.2e of %.4e; robust (bars met under every variant): %s' % (
+            0.5 * (max(es) - min(es)), np.median(es), all(r['ok'] for r in var)))
     if out:
-        json.dump(dict(mutation=mut, rows=rows, ok=bool(ok)), open(out, 'w'), indent=1, default=float)
+        json.dump(dict(mutation=mut, rows=rows, variants=var, ok=bool(ok)), open(out, 'w'), indent=1, default=float)
     print('W', 'PASS' if ok else 'FAIL', 'mutation=%s' % mut)
     if mut:
         print('MUTATION', mut, 'FIRED' if not ok else 'MISSED')
@@ -72,6 +93,22 @@ def member(d):
     r = dict(d['res'])
     r['R'] = [complex(*z) for z in r['R']]
     return r
+
+
+def g_zero(rows):
+    """Where g crosses zero between stars: linear in alpha_0 on the bracketing pair and a polynomial through all members. Interpolations, not stars; no bar."""
+    al = np.array([float(r['alpha']) for r in rows])
+    g = np.array([r['g'] for r in rows])
+    o = np.argsort(al)
+    al, g = al[o], g[o]
+    out = []
+    for i in range(len(al) - 1):
+        if g[i] * g[i + 1] < 0:
+            lin = al[i] - g[i] * (al[i + 1] - al[i]) / (g[i + 1] - g[i])
+            c = np.polynomial.polynomial.polyfit(al - al[0], g, len(al) - 1)
+            rt = [z.real + al[0] for z in np.polynomial.polynomial.polyroots(c) if abs(z.imag) < 1e-12 and al[i] <= z.real + al[0] <= al[i + 1]]
+            out.append(dict(between=[float(al[i]), float(al[i + 1])], linear=float(lin), poly=float(rt[0]) if rt else None))
+    return out
 
 
 def classify(fam, suffix):
@@ -109,8 +146,9 @@ def classify(fam, suffix):
     for (a, d, m), gg, ir in zip(members, g, refs[0]['im_over']):
         rows.append(dict(alpha=a, eta=m['eta'], spread=m['spread'], eta_lo=m['eta_lo'], eta_hi=m['eta_hi'], sig0=m['sig0'], one_minus_omega=d['one_minus_omega'],
                          below=d['below_threshold'], tau_sign=m['delay']['sign'], tau_valid=m['delay']['valid'], tau_pole=m['delay']['pole'],
-                         phi0=m['phi0'], g=float(gg), im_over=float(ir), eta_over_g2=float(m['eta'] / gg ** 2)))
-    return dict(outcome=outcome, refs=refs, members=rows, phi_jump_max=float(np.max(np.abs(np.diff(ph)))) if len(ph) > 1 else 0.0, ambiguous=ambiguous,
+                         phi0=m['phi0'], g=float(gg), im_over=float(ir), eta_over_g2=float(m['eta'] / gg ** 2),
+                         stored=STORED_T[a], rel_stored=float(-m['eta'] / STORED_T[a] - 1), dsig=float(m['sig0'] - STORED_SIG[a])))
+    return dict(outcome=outcome, refs=refs, members=rows, g_zero=g_zero(rows), phi_jump_max=float(np.max(np.abs(np.diff(ph)))) if len(ph) > 1 else 0.0, ambiguous=ambiguous,
                 sign_agree=bool(sign_agree), ratio_spread=float(0.5 * (ratio.max() - ratio.min()) / abs(np.median(ratio)))), ms
 
 
@@ -122,14 +160,18 @@ def cmd_t(fam, out):
         res[suf or 'default'] = c
     base = res.get('default')
     if base and base['members']:
-        print('| star | eta est | spread | fit range | sigma0 | 1-omega | delay sign | delay pole part | phi0 | g | Im/|R| | eta/g^2 |')
-        print('|---|---|---|---|---|---|---|---|---|---|---|---|')
+        print('| star | eta est | spread | fit range | rel diff to stored Re s | sigma0 | sigma0 - stored Im s | 1-omega | delay sign | delay pole part | phi0 | g | Im/|R| | eta/g^2 |')
+        print('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|')
         for r in base['members']:
-            print('| %s | %.4e | %.1e | [%.3e, %.3e] | %.9f | %.4f | %+d (%s) | %.3e | %+.3f | %+.4e | %.1e | %.3e |' % (
-                r['alpha'], r['eta'], r['spread'], r['eta_lo'], r['eta_hi'], r['sig0'], r['one_minus_omega'], r['tau_sign'], 'valid' if r['tau_valid'] else 'INVALID',
+            print('| %s | %.4e | %.1e | [%.3e, %.3e] | %+.1e | %.9f | %+.1e | %.4f | %+d (%s) | %.3e | %+.3f | %+.4e | %.1e | %.3e |' % (
+                r['alpha'], r['eta'], r['spread'], r['eta_lo'], r['eta_hi'], r['rel_stored'], r['sig0'], r['dsig'], r['one_minus_omega'], r['tau_sign'], 'valid' if r['tau_valid'] else 'INVALID',
                 r['tau_pole'], r['phi0'], r['g'], r['im_over'], r['eta_over_g2']))
         print('references 0..4 outcomes:', [v['outcome'] for v in base['refs'].values()], 'sign agree', base['sign_agree'],
               'max phi jump %.3f' % base['phi_jump_max'], 'eta/g^2 half-range / median %.3f' % base['ratio_spread'])
+    if base and base['g_zero']:
+        for z in base['g_zero']:
+            print('g = 0 between %.4f and %.4f: linear on the pair %.5f, polynomial through all %d stars %s (interpolations, not stars; no bar)' % (
+                z['between'][0], z['between'][1], z['linear'], len(base['members']), '%.5f' % z['poly'] if z['poly'] else 'none in the pair'))
     print('\n| variant | outcome | g signs (ref 0) | eta per star |')
     print('|---|---|---|---|')
     for suf, c in res.items():
