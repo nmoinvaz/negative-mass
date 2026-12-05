@@ -67,11 +67,20 @@ def polish(f, x0, h0, rounds):
     return x, shift, used
 
 
-def sign_ladder(Sfun, sig0, etas=LADDER, flip=False):
-    """Energy sign of the open resonance at sig0: the delay sign of the valid ladder entries when at least two are valid and agree."""
+def sign_ladder(Sfun, sig0, etas=LADDER, flip=False, strict=False):
+    """Energy sign of the open resonance at sig0: the delay sign of the valid ladder entries when at least two are valid and agree.
+
+    An entry whose far points (sig0 +- 30 eta) leave the open region (sigma >= 1 - omega, where the scattering matrix is undefined and
+    the SVD fails) is invalid.  strict re-raises instead."""
     rows = []
     for e in etas:
-        d = est.delay_sign(Sfun, sig0, e)
+        try:
+            d = est.delay_sign(Sfun, sig0, e)
+        except np.linalg.LinAlgError as ex:
+            if strict:
+                raise
+            rows.append(dict(eta_trial=float(e), pole=float('nan'), sign=0, valid=False, error=repr(ex)))
+            continue
         rows.append(dict(eta_trial=float(e), pole=d['pole'], sign=-d['sign'] if flip else d['sign'], valid=d['valid']))
     sg = [r['sign'] for r in rows if r['valid']]
     sign = int(sg[0]) if len(sg) >= 2 and len(set(sg)) == 1 else 0

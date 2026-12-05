@@ -8,9 +8,12 @@
   var    the polished trapped frequencies of a run move by <= 3e-8 under rm28, rfar150, gauss10, mesh_half  (--mutate=coarse: hint 4, hext 8)
   lval   #554's reality (1e-12), vacuum (1e-9) and Wronskian (1e-9) checks at l = 2, 4, 5 and both alphas
                                                                                    (--mutate=moncrief|ell|noreal|bgshift|outgoing|...)
+  ladder the sign ladder on a planted pole (est.model, eta = -1e-5 and +1e-5) whose far points leave the domain (LinAlgError beyond
+         sigma0 + 4e-3, as the star's SVD does past 1 - omega): signs -1 and +1, exactly the 2 entries with 30 eta > 4e-3 invalid, none raising
+                                                                                                    (--mutate=ladderstrict: no handling)
   pole   the l = 2 pole s1 of #366/#501 from est.analyze on the star S: eta within 1 % of -Re s, delay sign -1   (--mutate=swap|kappa|...)
 
-Run: count555_check.py --check=s0,zr,wall,var,lval,pole --star=1.30|1.10 [--ell=3] [--run=RUN.json] [--mutate=M] [--out=FILE.json]
+Run: count555_check.py --check=s0,zr,wall,var,lval,pole,ladder --star=1.30|1.10 [--ell=3] [--run=RUN.json] [--mutate=M] [--out=FILE.json]
 Exit 0 when every bar holds, 1 when one fails (a mutation must give 1).
 """
 import json
@@ -32,7 +35,7 @@ BAR = dict(s0=1e-9, zr=1e-12, wall=1e-6, wall_ctrl=1e-3, var=3e-8, reality=1e-12
 VAR_SET = ('rm28', 'rfar150', 'gauss10', 'mesh_half')
 FRAC = (0.24, 0.48, 0.72)                      # sigma / (1 - omega) of the S0, ZR and lval points
 KNOWN_S1 = {'1.30': (9.926839e-5, 0.01906807), '1.10': (1.441502e-4, 0.05283095)}     # (Re s, Im s), #366/#501 and #501
-MUTS = ('s0', 'zr', 'wallswap', 'coarse') + rs.MUTS
+MUTS = ('s0', 'zr', 'wallswap', 'coarse', 'ladderstrict') + rs.MUTS
 
 
 def mk(star, ell, mut=None, **kw):
@@ -147,6 +150,32 @@ def check_pole(star, mut):
                            sigma_known=im_s), bar=BAR['pole_rel'], ok=bool(rel <= BAR['pole_rel'] and sign == -1))
 
 
+def check_ladder(mut):
+    sig0, lim = 0.5, 4e-3
+
+    def mk_S(eta):
+        def Sfun(sig):
+            sig = np.atleast_1d(sig)
+            if np.any(sig > sig0 + lim):
+                raise np.linalg.LinAlgError('SVD did not converge')
+            return est.model(sig, sig0, eta, np.array([0.0]), sig0, 1.0)
+        return Sfun
+
+    out, ok = {}, True
+    for eta, want in ((-1e-5, -1), (1e-5, 1)):
+        try:
+            sign, rows = core.sign_ladder(mk_S(eta), sig0, strict=(mut == 'ladderstrict'))
+        except Exception as e:
+            out['%+.0e' % eta] = dict(error=repr(e), ok=False)
+            ok = False
+            continue
+        n_bad = sum(1 for r in rows if 'error' in r)
+        g = dict(sign=sign, want=want, n_invalid_by_domain=n_bad, n_valid=sum(1 for r in rows if r['valid']), ok=bool(sign == want and n_bad == 2))
+        out['%+.0e' % eta] = g
+        ok &= g['ok']
+    return dict(value=out, ok=bool(ok))
+
+
 def main():
     a = dict(mutate=None, ell='3', run=None, out=None)
     for x in sys.argv[1:]:
@@ -171,6 +200,8 @@ def main():
                 r = check_lval(star, mut)
             elif name == 'pole':
                 r = check_pole(star, mut)
+            elif name == 'ladder':
+                r = check_ladder(mut)
             else:
                 raise ValueError(name)
         except Exception as e:                  # a broken system can fail anywhere: that is a fired check
