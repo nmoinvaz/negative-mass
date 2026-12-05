@@ -128,8 +128,9 @@ def main():
         m = load(p)
         base = load(os.path.join(d, 'a1.30_l3.json'))
         f, why = fires(base, m)
-        muts[os.path.basename(p)[:-5]] = dict(mutation=m.get('mutation'), fired=f, why=why, count=m.get('count'), n_neg=m.get('n_neg'))
-        print('\nMUTATION %-10s %s  count %s negative %s  %s' % (m.get('mutation'), 'FIRED' if f else 'MISSED', m.get('count'), m.get('n_neg'),
+        name = os.path.basename(p)[len('mut_'):-len('.json')]      # a Star mutation is not written to the analysis json, the file name carries it
+        muts[os.path.basename(p)[:-5]] = dict(mutation=name, fired=f, why=why, count=m.get('count'), n_neg=m.get('n_neg'))
+        print('\nMUTATION %-10s %s  count %s negative %s  %s' % (name, 'FIRED' if f else 'MISSED', m.get('count'), m.get('n_neg'),
                                                                  '; '.join(why)))
     if out:
         json.dump(dict(runs=summ, mutations=muts), open(out, 'w'), indent=1, default=float)

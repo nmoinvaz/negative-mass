@@ -1,0 +1,430 @@
+# count555_compare.py /home/nathan/Source/negative-mass-raw/I555-rpi5/runs
+
+== alpha_0 = 1.30, l = 2   (1 - omega = 0.567173)   trapped 3: negative 3, positive 0, undecided 0; known zeros 2; control [0, 0, 1]
+   sigma_T      sign  members  mu<=1e-9   spread     fw_max    
+   0.215468028  -1    4        4          3.67e-06   7.71e-05  
+   0.339739575  -1    5        5          2.00e-06   1.86e-03  
+   0.461890451  -1    5        5          3.70e-11   5.81e-07  
+   polished members: mu^2 at the vertex beside the bar mu^2 <= 1e-12 (mu <= 1e-06)
+     cluster 0.0148339 wall 0 sigma 0.0148188924 mu^2 2.02e-05  bar 1e-12  DROPPED
+     cluster 0.0148339 wall 1 sigma 0.0148479242 mu^2 1.29e-05  bar 1e-12  DROPPED
+     cluster 0.0148339 wall 3 sigma 0.0149026561 mu^2 1.86e-05  bar 1e-12  DROPPED
+     cluster 0.0148339 wall 4 sigma 0.0148505578 mu^2 1.44e-05  bar 1e-12  DROPPED
+     cluster 0.2154678 wall 0 sigma 0.2154857305 mu^2 1.51e-08  bar 1e-12  DROPPED (near miss)
+     cluster 0.2154678 wall 1 sigma 0.2154674249 mu^2 2.64e-24  bar 1e-12  ok
+     cluster 0.2154678 wall 2 sigma 0.2154654952 mu^2 3.12e-24  bar 1e-12  ok
+     cluster 0.2154678 wall 3 sigma 0.2154686317 mu^2 2.36e-24  bar 1e-12  ok
+     cluster 0.2154678 wall 4 sigma 0.2154691660 mu^2 2.28e-24  bar 1e-12  ok
+     cluster 0.3397391 wall 0 sigma 0.3397396191 mu^2 1.48e-24  bar 1e-12  ok
+     cluster 0.3397391 wall 1 sigma 0.3397396319 mu^2 1.42e-24  bar 1e-12  ok
+     cluster 0.3397391 wall 2 sigma 0.3397376283 mu^2 3.82e-23  bar 1e-12  ok
+     cluster 0.3397391 wall 3 sigma 0.3397395749 mu^2 1.73e-24  bar 1e-12  ok
+     cluster 0.3397391 wall 4 sigma 0.3397393933 mu^2 2.84e-24  bar 1e-12  ok
+     cluster 0.4618892 wall 0 sigma 0.4618904512 mu^2 6.79e-25  bar 1e-12  ok
+     cluster 0.4618892 wall 1 sigma 0.4618904512 mu^2 6.80e-25  bar 1e-12  ok
+     cluster 0.4618892 wall 2 sigma 0.4618904512 mu^2 6.79e-25  bar 1e-12  ok
+     cluster 0.4618892 wall 3 sigma 0.4618904512 mu^2 6.80e-25  bar 1e-12  ok
+     cluster 0.4618892 wall 4 sigma 0.4618904512 mu^2 6.82e-25  bar 1e-12  ok
+   near misses (bar < mu <= 1e-03): 1
+   known s1     Re s 9.9268e-05  Im s 0.019068070  sigma_T -  dsigma 1.96e-01  bar 1.99e-03  P FAIL
+   known s2     Re s 6.8925e-07  Im s 0.215468800  sigma_T 0.215468028  dsigma 7.72e-07  bar 1.38e-05  P ok
+   C: negative modes 3, known zeros 2 -> DIFFER;   candidates without a known zero: ['0.339739575', '0.461890451']
+
+== alpha_0 = 1.30, l = 3   (1 - omega = 0.567173)   trapped 4: negative 4, positive 0, undecided 0; known zeros 4; control [0, 0, 0]
+   sigma_T      sign  members  mu<=1e-9   spread     fw_max    
+   0.039690063  -1    4        4          3.42e-05   1.44e-05  
+   0.258710946  -1    5        5          1.14e-06   1.87e-06  
+   0.387769604  -1    5        5          2.28e-08   3.88e-06  
+   0.512637131  -1    4        4          7.26e-09   9.57e-06  
+   polished members: mu^2 at the vertex beside the bar mu^2 <= 1e-12 (mu <= 1e-06)
+     cluster 0.0396919 wall 0 sigma 0.0396785175 mu^2 2.08e-23  bar 1e-12  ok
+     cluster 0.0396919 wall 1 sigma 0.0396881058 mu^2 2.08e-23  bar 1e-12  ok
+     cluster 0.0396919 wall 2 sigma 0.0397693434 mu^2 4.44e-07  bar 1e-12  DROPPED (near miss)
+     cluster 0.0396919 wall 3 sigma 0.0397127574 mu^2 2.08e-23  bar 1e-12  ok
+     cluster 0.0396919 wall 4 sigma 0.0396920194 mu^2 2.08e-23  bar 1e-12  ok
+     cluster 0.2587109 wall 0 sigma 0.2587113427 mu^2 9.49e-25  bar 1e-12  ok
+     cluster 0.2587109 wall 1 sigma 0.2587109461 mu^2 1.12e-24  bar 1e-12  ok
+     cluster 0.2587109 wall 2 sigma 0.2587118869 mu^2 6.40e-25  bar 1e-12  ok
+     cluster 0.2587109 wall 3 sigma 0.2587108012 mu^2 1.18e-24  bar 1e-12  ok
+     cluster 0.2587109 wall 4 sigma 0.2587107485 mu^2 1.20e-24  bar 1e-12  ok
+     cluster 0.3877689 wall 0 sigma 0.3877695937 mu^2 1.17e-24  bar 1e-12  ok
+     cluster 0.3877689 wall 1 sigma 0.3877696038 mu^2 1.12e-24  bar 1e-12  ok
+     cluster 0.3877689 wall 2 sigma 0.3877696082 mu^2 1.04e-24  bar 1e-12  ok
+     cluster 0.3877689 wall 3 sigma 0.3877695958 mu^2 1.16e-24  bar 1e-12  ok
+     cluster 0.3877689 wall 4 sigma 0.3877696165 mu^2 8.90e-25  bar 1e-12  ok
+     cluster 0.5126365 wall 0 sigma 0.5126371362 mu^2 2.72e-25  bar 1e-12  ok
+     cluster 0.5126365 wall 1 sigma 0.5126725337 mu^2 2.42e-05  bar 1e-12  DROPPED
+     cluster 0.5126365 wall 2 sigma 0.5126371325 mu^2 3.83e-25  bar 1e-12  ok
+     cluster 0.5126365 wall 3 sigma 0.5126371296 mu^2 4.85e-25  bar 1e-12  ok
+     cluster 0.5126365 wall 4 sigma 0.5126371290 mu^2 4.92e-25  bar 1e-12  ok
+   near misses (bar < mu <= 1e-03): 1
+   known c01    Re s 4.1804e-05  Im s 0.039693443  sigma_T 0.039690063  dsigma 3.38e-06  bar 8.36e-04  P ok
+   known c02    Re s 1.3609e-06  Im s 0.258711137  sigma_T 0.258710946  dsigma 1.91e-07  bar 2.72e-05  P ok
+   known c03    Re s 3.0539e-08  Im s 0.387769600  sigma_T 0.387769604  dsigma 3.52e-09  bar 6.31e-07  P ok
+   known c04    Re s 2.4245e-09  Im s 0.512637132  sigma_T 0.512637131  dsigma 4.46e-10  bar 6.85e-08  P ok
+   C: negative modes 4, known zeros 4 -> equal;   candidates without a known zero: none
+
+== alpha_0 = 1.30, l = 4   (1 - omega = 0.567173)   trapped 4: negative 4, positive 0, undecided 0; known zeros 0; control [0, 0, 0]
+   sigma_T      sign  members  mu<=1e-9   spread     fw_max    
+   0.062230798  -1    4        4          2.81e-05   8.86e-06  
+   0.301017932  -1    4        4          1.21e-05   5.16e-05  
+   0.434445427  -1    5        5          6.32e-08   2.89e-06  
+   0.561922638  -1    5        5          7.20e-07   2.14e-04  
+   polished members: mu^2 at the vertex beside the bar mu^2 <= 1e-12 (mu <= 1e-06)
+     cluster 0.0622307 wall 0 sigma 0.0622317883 mu^2 7.52e-24  bar 1e-12  ok
+     cluster 0.0622307 wall 1 sigma 0.0622298070 mu^2 7.53e-24  bar 1e-12  ok
+     cluster 0.0622307 wall 2 sigma 0.0622126977 mu^2 7.52e-24  bar 1e-12  ok
+     cluster 0.0622307 wall 3 sigma 0.0622407705 mu^2 7.53e-24  bar 1e-12  ok
+     cluster 0.3010159 wall 0 sigma 0.3010015794 mu^2 1.87e-05  bar 1e-12  DROPPED
+     cluster 0.3010159 wall 1 sigma 0.3010202840 mu^2 2.59e-25  bar 1e-12  ok
+     cluster 0.3010159 wall 2 sigma 0.3010097649 mu^2 1.86e-23  bar 1e-12  ok
+     cluster 0.3010159 wall 3 sigma 0.3010155795 mu^2 4.74e-24  bar 1e-12  ok
+     cluster 0.3010159 wall 4 sigma 0.3010218384 mu^2 1.25e-26  bar 1e-12  ok
+     cluster 0.4344451 wall 0 sigma 0.4344454251 mu^2 8.78e-25  bar 1e-12  ok
+     cluster 0.4344451 wall 1 sigma 0.4344454236 mu^2 8.86e-25  bar 1e-12  ok
+     cluster 0.4344451 wall 2 sigma 0.4344454868 mu^2 4.93e-25  bar 1e-12  ok
+     cluster 0.4344451 wall 3 sigma 0.4344454270 mu^2 8.72e-25  bar 1e-12  ok
+     cluster 0.4344451 wall 4 sigma 0.4344454547 mu^2 5.70e-25  bar 1e-12  ok
+     cluster 0.5619215 wall 0 sigma 0.5619225959 mu^2 6.31e-25  bar 1e-12  ok
+     cluster 0.5619215 wall 1 sigma 0.5619226250 mu^2 4.36e-25  bar 1e-12  ok
+     cluster 0.5619215 wall 2 sigma 0.5619226434 mu^2 3.10e-25  bar 1e-12  ok
+     cluster 0.5619215 wall 3 sigma 0.5619233160 mu^2 3.66e-24  bar 1e-12  ok
+     cluster 0.5619215 wall 4 sigma 0.5619226382 mu^2 3.52e-25  bar 1e-12  ok
+
+== alpha_0 = 1.30, l = 5   (1 - omega = 0.567173)   trapped 3: negative 3, positive 0, undecided 0; known zeros 0; control [0, 0, 0]
+   sigma_T      sign  members  mu<=1e-9   spread     fw_max    
+   0.086187556  -1    4        3          1.01e-04   6.51e-06  
+   0.342617047  -1    5        5          6.18e-06   5.30e-06  
+   0.480059837  -1    5        5          1.11e-07   2.76e-05  
+   polished members: mu^2 at the vertex beside the bar mu^2 <= 1e-12 (mu <= 1e-06)
+     cluster 0.0861877 wall 1 sigma 0.0862188935 mu^2 3.87e-24  bar 1e-12  ok
+     cluster 0.0861877 wall 2 sigma 0.0862487027 mu^2 5.38e-13  bar 1e-12  ok
+     cluster 0.0861877 wall 3 sigma 0.0861562183 mu^2 3.65e-24  bar 1e-12  ok
+     cluster 0.0861877 wall 4 sigma 0.0861479194 mu^2 3.62e-24  bar 1e-12  ok
+     cluster 0.3426166 wall 0 sigma 0.3426152860 mu^2 8.72e-25  bar 1e-12  ok
+     cluster 0.3426166 wall 1 sigma 0.3426172069 mu^2 1.00e-25  bar 1e-12  ok
+     cluster 0.3426166 wall 2 sigma 0.3426147029 mu^2 1.48e-24  bar 1e-12  ok
+     cluster 0.3426166 wall 3 sigma 0.3426170473 mu^2 1.27e-25  bar 1e-12  ok
+     cluster 0.3426166 wall 4 sigma 0.3426208815 mu^2 7.54e-25  bar 1e-12  ok
+     cluster 0.4800592 wall 0 sigma 0.4800598365 mu^2 5.93e-25  bar 1e-12  ok
+     cluster 0.4800592 wall 1 sigma 0.4800597758 mu^2 8.25e-25  bar 1e-12  ok
+     cluster 0.4800592 wall 2 sigma 0.4800598868 mu^2 5.04e-25  bar 1e-12  ok
+     cluster 0.4800592 wall 3 sigma 0.4800598135 mu^2 7.69e-25  bar 1e-12  ok
+     cluster 0.4800592 wall 4 sigma 0.4800598424 mu^2 4.34e-25  bar 1e-12  ok
+
+== alpha_0 = 1.10, l = 2   (1 - omega = 0.568747)   trapped 2: negative 2, positive 0, undecided 0; known zeros 1; control [0, 0, 0]
+   sigma_T      sign  members  mu<=1e-9   spread     fw_max    
+   0.355080223  -1    5        5          1.25e-06   5.30e-06  
+   0.563323264  -1    5        5          4.26e-07   1.32e-04  
+   polished members: mu^2 at the vertex beside the bar mu^2 <= 1e-12 (mu <= 1e-06)
+     cluster 0.3550795 wall 0 sigma 0.3550800885 mu^2 2.62e-24  bar 1e-12  ok
+     cluster 0.3550795 wall 1 sigma 0.3550802227 mu^2 1.76e-24  bar 1e-12  ok
+     cluster 0.3550795 wall 2 sigma 0.3550797114 mu^2 6.15e-24  bar 1e-12  ok
+     cluster 0.3550795 wall 3 sigma 0.3550809646 mu^2 8.37e-26  bar 1e-12  ok
+     cluster 0.3550795 wall 4 sigma 0.3550809059 mu^2 2.67e-26  bar 1e-12  ok
+     cluster 0.5633226 wall 0 sigma 0.5633232810 mu^2 3.75e-26  bar 1e-12  ok
+     cluster 0.5633226 wall 1 sigma 0.5633232368 mu^2 1.25e-27  bar 1e-12  ok
+     cluster 0.5633226 wall 2 sigma 0.5633228549 mu^2 2.55e-24  bar 1e-12  ok
+     cluster 0.5633226 wall 3 sigma 0.5633232641 mu^2 1.12e-26  bar 1e-12  ok
+     cluster 0.5633226 wall 4 sigma 0.5633232793 mu^2 3.40e-26  bar 1e-12  ok
+   known s1     Re s 1.4415e-04  Im s 0.052830950  sigma_T -  dsigma 3.02e-01  bar 2.88e-03  P FAIL
+   C: negative modes 2, known zeros 1 -> DIFFER;   candidates without a known zero: ['0.355080223', '0.563323264']
+
+== alpha_0 = 1.10, l = 3   (1 - omega = 0.568747)   trapped 1: negative 1, positive 0, undecided 0; known zeros 1; control [0, 0, 0]
+   sigma_T      sign  members  mu<=1e-9   spread     fw_max    
+   0.432371925  -1    5        5          1.45e-06   3.14e-06  
+   polished members: mu^2 at the vertex beside the bar mu^2 <= 1e-12 (mu <= 1e-06)
+     cluster 0.0993142 wall 0 sigma 0.0993363382 mu^2 2.33e-05  bar 1e-12  DROPPED
+     cluster 0.0993142 wall 1 sigma 0.0993290950 mu^2 7.92e-25  bar 1e-12  ok
+     cluster 0.0993142 wall 2 sigma 0.0992988819 mu^2 3.54e-25  bar 1e-12  ok
+     cluster 0.0993142 wall 4 sigma 0.0992799225 mu^2 1.64e-25  bar 1e-12  ok
+     cluster 0.4323715 wall 0 sigma 0.4323719251 mu^2 8.38e-25  bar 1e-12  ok
+     cluster 0.4323715 wall 1 sigma 0.4323727008 mu^2 1.69e-23  bar 1e-12  ok
+     cluster 0.4323715 wall 2 sigma 0.4323720800 mu^2 2.19e-24  bar 1e-12  ok
+     cluster 0.4323715 wall 3 sigma 0.4323718925 mu^2 6.45e-25  bar 1e-12  ok
+     cluster 0.4323715 wall 4 sigma 0.4323712541 mu^2 4.54e-24  bar 1e-12  ok
+   known upper  Re s 2.7129e-07  Im s 0.432371854  sigma_T 0.432371925  dsigma 7.16e-08  bar 5.45e-06  P ok
+   C: negative modes 1, known zeros 1 -> equal;   candidates without a known zero: none
+
+== alpha_0 = 1.10, l = 4   (1 - omega = 0.568747)   trapped 1: negative 1, positive 0, undecided 0; known zeros 0; control [0, 0, 0]
+   sigma_T      sign  members  mu<=1e-9   spread     fw_max    
+   0.507233168  -1    5        5          1.32e-07   2.28e-07  
+   polished members: mu^2 at the vertex beside the bar mu^2 <= 1e-12 (mu <= 1e-06)
+     cluster 0.1483964 wall 0 sigma 0.1484438396 mu^2 7.11e-24  bar 1e-12  ok
+     cluster 0.1483964 wall 1 sigma 0.1483953380 mu^2 4.52e-26  bar 1e-12  ok
+     cluster 0.1483964 wall 2 sigma 0.1484681829 mu^2 1.48e-23  bar 1e-12  ok
+     cluster 0.1483964 wall 3 sigma 0.1483458272 mu^2 3.17e-06  bar 1e-12  DROPPED
+     cluster 0.1483964 wall 4 sigma 0.1483296644 mu^2 2.95e-06  bar 1e-12  DROPPED
+     cluster 0.5072328 wall 0 sigma 0.5072331636 mu^2 4.61e-28  bar 1e-12  ok
+     cluster 0.5072328 wall 1 sigma 0.5072332857 mu^2 3.78e-25  bar 1e-12  ok
+     cluster 0.5072328 wall 2 sigma 0.5072332136 mu^2 4.83e-26  bar 1e-12  ok
+     cluster 0.5072328 wall 3 sigma 0.5072331681 mu^2 8.05e-30  bar 1e-12  ok
+     cluster 0.5072328 wall 4 sigma 0.5072331534 mu^2 6.48e-27  bar 1e-12  ok
+
+== alpha_0 = 1.10, l = 5   (1 - omega = 0.568747)   trapped 1: negative 1, positive 0, undecided 0; known zeros 0; control [0, 0, 0]
+   sigma_T      sign  members  mu<=1e-9   spread     fw_max    
+   0.199837937  -1    4        4          2.78e-05   1.81e-06  
+   polished members: mu^2 at the vertex beside the bar mu^2 <= 1e-12 (mu <= 1e-06)
+     cluster 0.1998375 wall 0 sigma 0.1998383773 mu^2 5.41e-24  bar 1e-12  ok
+     cluster 0.1998375 wall 1 sigma 0.1998176547 mu^2 8.49e-24  bar 1e-12  ok
+     cluster 0.1998375 wall 2 sigma 0.1998374974 mu^2 4.40e-24  bar 1e-12  ok
+     cluster 0.1998375 wall 3 sigma 0.1998710955 mu^2 1.03e-04  bar 1e-12  DROPPED
+     cluster 0.1998375 wall 4 sigma 0.1998454470 mu^2 1.72e-23  bar 1e-12  ok
+
+MUTATION kappa      MISSED  count 4 negative 4  
+
+MUTATION need2      FIRED  count 14 negative 4  count 4 -> 14; shifted-wall control [29, 36, 26]
+
+MUTATION onewall    FIRED  count 39 negative 4  count 4 -> 39; shifted-wall control [58, 58, 58]
+
+MUTATION swap       FIRED  count 4 negative 0  negative 4 -> 0
+
+MUTATION tau        FIRED  count 4 negative 0  negative 4 -> 0
+
+MUTATION tol50      FIRED  count 22 negative 0  count 4 -> 22; negative 4 -> 0; 4 baseline modes without counterpart; shifted-wall control [66, 63, 68]
+
+# planted and checks (exit codes in /home/nathan/Source/negative-mass-raw/I555-rpi5/runs/*.rc)
+## planted_conj  exit 1
+PLANTED pl2        FAIL {'value': 0.0034960366997124374, 'bar': 1e-12}
+PLANTED unimodular ok   {'value': 4.440892098500626e-16, 'bar': 1e-12}
+PLANTED count      ok   {'value': 6, 'expected': 6}
+PLANTED signs      FAIL {'value': 2, 'expected': 4, 'undecided': 0}
+PLANTED control    ok   {'value': [0, 0, 0], 'bar': 0}
+PLANTED krein      ok   {'value': [5, 5, 4, 5, 4, 5]}
+PLANTED clusters kept 6 raw 6  polished-away 0  sec 1
+PLANTED FAIL mutation=conj
+MUTATION conj FIRED
+## planted_drop  exit 1
+PLANTED pl2        ok   {'value': 5.551397982323764e-16, 'bar': 1e-12}
+PLANTED unimodular ok   {'value': 4.440892098500626e-16, 'bar': 1e-12}
+PLANTED count      FAIL {'value': 5, 'expected': 6}
+PLANTED signs      ok   {'value': 4, 'expected': 4, 'undecided': 0}
+PLANTED control    ok   {'value': [0, 0, 0], 'bar': 0}
+PLANTED krein      ok   {'value': [5, 4, 5, 4, 5]}
+PLANTED clusters kept 5 raw 5  polished-away 0  sec 1
+PLANTED FAIL mutation=drop
+MUTATION drop FIRED
+## planted_epsflip  exit 1
+PLANTED pl2        ok   {'value': 5.551397982323764e-16, 'bar': 1e-12}
+PLANTED unimodular ok   {'value': 3.3306690738754696e-16, 'bar': 1e-12}
+PLANTED count      ok   {'value': 6, 'expected': 6}
+PLANTED signs      FAIL {'value': 3, 'expected': 4, 'undecided': 0}
+PLANTED control    ok   {'value': [0, 0, 0], 'bar': 0}
+PLANTED krein      ok   {'value': [4, 5, 4, 5, 4, 5]}
+PLANTED clusters kept 6 raw 6  polished-away 0  sec 1
+PLANTED FAIL mutation=epsflip
+MUTATION epsflip FIRED
+## planted_need2  exit 1
+PLANTED pl2        ok   {'value': 5.551397982323764e-16, 'bar': 1e-12}
+PLANTED unimodular ok   {'value': 4.440892098500626e-16, 'bar': 1e-12}
+PLANTED count      FAIL {'value': 9, 'expected': 6}
+PLANTED signs      FAIL {'value': 4, 'expected': 4, 'undecided': 3}
+PLANTED control    FAIL {'value': [16, 6, 13], 'bar': 0}
+PLANTED krein      ok   {'value': [3, 5, 4, 5, 4, 5]}
+PLANTED clusters kept 9 raw 15  polished-away 6  sec 1
+PLANTED FAIL mutation=need2
+MUTATION need2 FIRED
+## planted_none  exit 0
+PLANTED pl2        ok   {'value': 5.551397982323764e-16, 'bar': 1e-12}
+PLANTED unimodular ok   {'value': 4.440892098500626e-16, 'bar': 1e-12}
+PLANTED count      ok   {'value': 6, 'expected': 6}
+PLANTED signs      ok   {'value': 4, 'expected': 4, 'undecided': 0}
+PLANTED control    ok   {'value': [0, 0, 0], 'bar': 0}
+PLANTED krein      ok   {'value': [5, 5, 4, 5, 4, 5]}
+PLANTED clusters kept 6 raw 6  polished-away 0  sec 2
+PLANTED PASS mutation=None
+## planted_onewall  exit 1
+PLANTED pl2        ok   {'value': 5.551397982323764e-16, 'bar': 1e-12}
+PLANTED unimodular ok   {'value': 4.440892098500626e-16, 'bar': 1e-12}
+PLANTED count      FAIL {'value': 43, 'expected': 6}
+PLANTED signs      FAIL {'value': 7, 'expected': 4, 'undecided': 33}
+PLANTED control    FAIL {'value': [55, 55, 55], 'bar': 0}
+PLANTED krein      ok   {'value': [1, 1, 1, 1, 1, 1]}
+PLANTED clusters kept 43 raw 55  polished-away 12  sec 1
+PLANTED FAIL mutation=onewall
+MUTATION onewall FIRED
+## planted_scale  exit 1
+PLANTED pl2        FAIL {'value': 1.000000000461284e-06, 'bar': 1e-12}
+PLANTED unimodular FAIL {'value': 1.0000000003618226e-06, 'bar': 1e-12}
+PLANTED count      ok   {'value': 6, 'expected': 6}
+PLANTED signs      ok   {'value': 4, 'expected': 4, 'undecided': 0}
+PLANTED control    ok   {'value': [0, 0, 0], 'bar': 0}
+PLANTED krein      ok   {'value': [5, 5, 4, 5, 4, 5]}
+PLANTED clusters kept 6 raw 6  polished-away 0  sec 1
+PLANTED FAIL mutation=scale
+MUTATION scale FIRED
+## planted_tau  exit 1
+PLANTED pl2        ok   {'value': 5.551397982323764e-16, 'bar': 1e-12}
+PLANTED unimodular ok   {'value': 4.440892098500626e-16, 'bar': 1e-12}
+PLANTED count      ok   {'value': 6, 'expected': 6}
+PLANTED signs      FAIL {'value': 2, 'expected': 4, 'undecided': 0}
+PLANTED control    ok   {'value': [0, 0, 0], 'bar': 0}
+PLANTED krein      ok   {'value': [5, 5, 4, 5, 4, 5]}
+PLANTED clusters kept 6 raw 6  polished-away 0  sec 1
+PLANTED FAIL mutation=tau
+MUTATION tau FIRED
+## planted_tol50  exit 1
+PLANTED pl2        ok   {'value': 5.551397982323764e-16, 'bar': 1e-12}
+PLANTED unimodular ok   {'value': 4.440892098500626e-16, 'bar': 1e-12}
+PLANTED count      FAIL {'value': 19, 'expected': 6}
+PLANTED signs      FAIL {'value': 5, 'expected': 4, 'undecided': 12}
+PLANTED control    FAIL {'value': [30, 25, 25], 'bar': 0}
+PLANTED krein      ok   {'value': [5, 4, 5, 4, 4]}
+PLANTED clusters kept 19 raw 27  polished-away 8  sec 2
+PLANTED FAIL mutation=tol50
+MUTATION tol50 FIRED
+## chk_ladder  exit 0
+CHECK 1.30 ladder ok   {'-1e-05': {'sign': -1, 'want': -1, 'n_invalid_by_domain': 2, 'n_valid': 13, 'ok': True}, '+1e-05': {'sign': 1, 'want': 1, 'n_invalid_by_domain': 2, 'n_valid': 13, 'ok': True}}
+CHECK PASS mutation=None
+## chk_lval_a1.10  exit 0
+CHECK 1.10 lval   ok   {'2': {'reality': {'value': 0.0, 'error': None, 'ok': True}, 'vacuum': {'value': [1.6212737930190581e-13, 6.643671336778706e-13, 1.4911722400125475e-12], 'ok': True}, 'wronskian': {'value': [[1.3606893389805919e-11, 1.3455681013851972e-11, 1.3027356970951587e-11], [5.35540500834486e-11, 5.2889026491
+CHECK PASS mutation=None
+## chk_lval_a1.30  exit 0
+CHECK 1.30 lval   ok   {'2': {'reality': {'value': 0.0, 'error': None, 'ok': True}, 'vacuum': {'value': [1.2295372073923894e-13, 5.110492644840065e-13, 1.1585919238352143e-12], 'ok': True}, 'wronskian': {'value': [[1.2857492848183938e-11, 1.27666766047696e-11, 1.2439604901715029e-11], [5.07172082109264e-11, 5.027711580396
+CHECK PASS mutation=None
+## chk_mut_bgshift_lval  exit 0
+CHECK 1.30 lval   ok   {'2': {'reality': {'value': 0.0, 'error': None, 'ok': True}, 'vacuum': {'value': [1.2295372073923894e-13, 5.110492644840065e-13, 1.1585919238352143e-12], 'ok': True}, 'wronskian': {'value': [[1.2857492848183938e-11, 1.27666766047696e-11, 1.2439604901715029e-11], [5.07172082109264e-11, 5.027711580396
+CHECK PASS mutation=bgshift
+MUTATION bgshift MISSED
+## chk_mut_coarse_var  exit 1
+CHECK 1.30 var    FAIL {'coarse': 1.1111000000063598e-06}
+CHECK FAIL mutation=coarse
+MUTATION coarse FIRED
+## chk_mut_ell_lval  exit 1
+CHECK 1.30 lval   FAIL {'2': {'reality': {'value': 0.0, 'error': None, 'ok': True}, 'vacuum': {'value': [0.4300041431924742, 0.5257285377348649, 0.650083108808597], 'ok': False}, 'wronskian': {'value': [[1.2857492848183938e-11, 1.27666766047696e-11, 1.2439604901715029e-11], [5.07172082109264e-11, 5.027711580396499e-11, 4.
+CHECK FAIL mutation=ell
+MUTATION ell FIRED
+## chk_mut_ell_pole  exit 1
+CHECK 1.30 pole   FAIL LinAlgError('SVD did not converge')
+CHECK FAIL mutation=ell
+MUTATION ell FIRED
+## chk_mut_kappa_pole  exit 0
+CHECK 1.30 pole   ok   {'sig0': 0.019068056905503023, 'eta': -9.921267285582876e-05, 'eta_known': -9.926839e-05, 'rel': 0.0005612778062708079, 'spread': 0.014634558769752556, 'delay_sign': -1, 'sigma_known': 0.01906807}
+CHECK PASS mutation=kappa
+MUTATION kappa MISSED
+## chk_mut_ladderstrict  exit 1
+CHECK 1.30 ladder FAIL {'-1e-05': {'error': "LinAlgError('SVD did not converge')", 'ok': False}, '+1e-05': {'error': "LinAlgError('SVD did not converge')", 'ok': False}}
+CHECK FAIL mutation=ladderstrict
+MUTATION ladderstrict FIRED
+## chk_mut_moncrief_lval  exit 1
+CHECK 1.30 lval   FAIL {'2': {'reality': {'value': 0.0, 'error': None, 'ok': True}, 'vacuum': {'value': [0.02078119972642044, 0.024354091026069898, 0.04201279276556142], 'ok': False}, 'wronskian': {'value': [[1.2857492848183938e-11, 1.27666766047696e-11, 1.2439604901715029e-11], [5.07172082109264e-11, 5.027711580396499e-1
+CHECK FAIL mutation=moncrief
+MUTATION moncrief FIRED
+## chk_mut_noreal_lval  exit 1
+CHECK 1.30 lval   FAIL {'2': {'reality': {'value': 3.673184528184302, 'error': 'reality structure broken: max|Im T| / max|Re T| = 3.67e+00', 'ok': False}, 'error': "RuntimeError('reality structure broken: max|Im T| / max|Re T| = 3.87e-01')", 'ok': False}, '4': {'reality': {'value': 3.6731878520147316, 'error': 'reality st
+CHECK FAIL mutation=noreal
+MUTATION noreal FIRED
+## chk_mut_omega_pole  exit 1
+CHECK 1.30 pole   FAIL {'sig0': 0.0193003619215385, 'eta': -0.00010671113275905162, 'eta_known': -9.926839e-05, 'rel': 0.07497595920566079, 'spread': 0.01532452666211795, 'delay_sign': -1, 'sigma_known': 0.01906807}
+CHECK FAIL mutation=omega
+MUTATION omega FIRED
+## chk_mut_outgoing_lval  exit 1
+CHECK 1.30 lval   FAIL {'2': {'reality': {'value': 0.0, 'error': None, 'ok': True}, 'vacuum': {'value': [1.2295372073923894e-13, 5.110492644840065e-13, 1.1585919238352143e-12], 'ok': True}, 'wronskian': {'value': [[-2.0000000000128573, -2.0000000000127667, -2.00000000001244], [-2.000000000050717, -2.000000000050277, -2.00
+CHECK FAIL mutation=outgoing
+MUTATION outgoing FIRED
+## chk_mut_qsign_pole  exit 1
+CHECK 1.30 pole   FAIL {'sig0': -0.0008743713553382838, 'eta': 0.00881173410612299, 'eta_known': -9.926839e-05, 'rel': 89.76676760973953, 'spread': 0.024083575750711524, 'delay_sign': 1, 'sigma_known': 0.01906807}
+CHECK FAIL mutation=qsign
+MUTATION qsign FIRED
+## chk_mut_s0_s0  exit 1
+CHECK 1.30 s0     FAIL [2.4e-01 1.9e+00 1.8e-01]
+CHECK FAIL mutation=s0
+MUTATION s0 FIRED
+## chk_mut_swap_pole  exit 1
+CHECK 1.30 pole   FAIL {'sig0': 0.01906805690550273, 'eta': 9.921267285553454e-05, 'eta_known': -9.926839e-05, 'rel': 1.9994387221907655, 'spread': 0.014634558878380234, 'delay_sign': 1, 'sigma_known': 0.01906807}
+CHECK FAIL mutation=swap
+MUTATION swap FIRED
+## chk_mut_wallswap_wall  exit 1
+CHECK 1.30 wall   FAIL 1.00e+00
+CHECK FAIL mutation=wallswap
+MUTATION wallswap FIRED
+## chk_mut_zr_zr  exit 1
+CHECK 1.30 zr     FAIL [4.4e-08 6.1e-08 8.4e-08 1.2e-07 1.6e-07 8.8e-08 1.2e-07 1.7e-07 2.3e-07
+CHECK FAIL mutation=zr
+MUTATION zr FIRED
+## chk_pole_a1.10  exit 0
+CHECK 1.10 pole   ok   {'sig0': 0.052830942139139116, 'eta': -0.0001441446250736256, 'eta_known': -0.0001441502, 'rel': 3.867442691291511e-05, 'spread': 1.458318527299411e-06, 'delay_sign': -1, 'sigma_known': 0.05283095}
+CHECK PASS mutation=None
+## chk_pole_a1.30  exit 0
+CHECK 1.30 pole   ok   {'sig0': 0.01906805690550273, 'eta': -9.921267285553454e-05, 'eta_known': -9.926839e-05, 'rel': 0.000561277809234746, 'spread': 0.014634558765597645, 'delay_sign': -1, 'sigma_known': 0.01906807}
+CHECK PASS mutation=None
+## chk_s0zr_a1.10_l2  exit 0
+CHECK 1.10 s0     ok   [0.0e+00 0.0e+00 0.0e+00]
+CHECK 1.10 zr     ok   [0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00
+CHECK PASS mutation=None
+## chk_s0zr_a1.10_l3  exit 0
+CHECK 1.10 s0     ok   [0.0e+00 0.0e+00 0.0e+00]
+CHECK 1.10 zr     ok   [0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00
+CHECK PASS mutation=None
+## chk_s0zr_a1.10_l4  exit 0
+CHECK 1.10 s0     ok   [0.0e+00 0.0e+00 0.0e+00]
+CHECK 1.10 zr     ok   [0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00
+CHECK PASS mutation=None
+## chk_s0zr_a1.10_l5  exit 0
+CHECK 1.10 s0     ok   [0.0e+00 0.0e+00 0.0e+00]
+CHECK 1.10 zr     ok   [0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00
+CHECK PASS mutation=None
+## chk_s0zr_a1.30_l2  exit 0
+CHECK 1.30 s0     ok   [0.0e+00 0.0e+00 0.0e+00]
+CHECK 1.30 zr     ok   [0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00
+CHECK PASS mutation=None
+## chk_s0zr_a1.30_l3  exit 0
+CHECK 1.30 s0     ok   [0.0e+00 0.0e+00 0.0e+00]
+CHECK 1.30 zr     ok   [0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00
+CHECK PASS mutation=None
+## chk_s0zr_a1.30_l4  exit 0
+CHECK 1.30 s0     ok   [0.0e+00 0.0e+00 0.0e+00]
+CHECK 1.30 zr     ok   [0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00
+CHECK PASS mutation=None
+## chk_s0zr_a1.30_l5  exit 0
+CHECK 1.30 s0     ok   [0.0e+00 0.0e+00 0.0e+00]
+CHECK 1.30 zr     ok   [0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00
+CHECK PASS mutation=None
+## chk_var_a1.10_l2  exit 0
+CHECK 1.10 var    ok   {'rm28': 1.0400014183176154e-12, 'rfar150': 1.6653345369377348e-15, 'gauss10': 1.1803336086302352e-12, 'mesh_half': 4.888311977424564e-13}
+CHECK PASS mutation=None
+## chk_var_a1.10_l3  exit 0
+CHECK 1.10 var    ok   {'rm28': 7.435718707426986e-13, 'rfar150': 9.43689570931383e-16, 'gauss10': 9.497402864155902e-13, 'mesh_half': 4.087286065157514e-13}
+CHECK PASS mutation=None
+## chk_var_a1.10_l4  exit 0
+CHECK 1.10 var    ok   {'rm28': 5.043743200872086e-13, 'rfar150': 1.5543122344752192e-15, 'gauss10': 7.984723993104126e-13, 'mesh_half': 3.8269387658829146e-13}
+CHECK PASS mutation=None
+## chk_var_a1.10_l5  exit 0
+CHECK 1.10 var    ok   {'rm28': 4.315686696898524e-12, 'rfar150': 5.828670879282072e-16, 'gauss10': 2.9186097982858428e-12, 'mesh_half': 1.4153123117921496e-12}
+CHECK PASS mutation=None
+## chk_var_a1.30_l2  exit 0
+CHECK 1.30 var    ok   {'rm28': 9.522660437966124e-13, 'rfar150': 7.216449660063518e-16, 'gauss10': 3.8596903451093567e-13, 'mesh_half': 1.2295719997723609e-13}
+CHECK PASS mutation=None
+## chk_var_a1.30_l3  exit 0
+CHECK 1.30 var    ok   {'rm28': 6.127626184238011e-12, 'rfar150': 8.881784197001252e-16, 'gauss10': 2.20122531313649e-12, 'mesh_half': 8.295239495303974e-13}
+CHECK PASS mutation=None
+## chk_var_a1.30_l4  exit 0
+CHECK 1.30 var    ok   {'rm28': 5.227672461582955e-12, 'rfar150': 9.992007221626409e-16, 'gauss10': 1.6582360484740377e-12, 'mesh_half': 6.303846333821639e-13}
+CHECK PASS mutation=None
+## chk_var_a1.30_l5  exit 1
+CHECK 1.30 var    FAIL {'rm28': 2.629721433111687e-07, 'rfar150': 2.6296646996049056e-07, 'gauss10': 2.6296819190252396e-07, 'mesh_half': 2.629658117647704e-07}
+CHECK FAIL mutation=None
+## chk_wall_a1.10_l2  exit 0
+CHECK 1.10 wall   ok   9.39e-09
+CHECK PASS mutation=None
+## chk_wall_a1.10_l3  exit 0
+CHECK 1.10 wall   ok   5.80e-09
+CHECK PASS mutation=None
+## chk_wall_a1.10_l4  exit 0
+CHECK 1.10 wall   ok   3.50e-09
+CHECK PASS mutation=None
+## chk_wall_a1.10_l5  exit 0
+CHECK 1.10 wall   ok   1.39e-08
+CHECK PASS mutation=None
+## chk_wall_a1.30_l2  exit 1
+CHECK 1.30 wall   FAIL 6.53e-06
+CHECK FAIL mutation=None
+## chk_wall_a1.30_l3  exit 0
+CHECK 1.30 wall   ok   1.05e-07
+CHECK PASS mutation=None
+## chk_wall_a1.30_l4  exit 0
+CHECK 1.30 wall   ok   3.34e-08
+CHECK PASS mutation=None
+## chk_wall_a1.30_l5  exit 1
+CHECK 1.30 wall   FAIL 6.05e-04
+CHECK FAIL mutation=None

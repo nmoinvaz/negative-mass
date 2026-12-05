@@ -7,5 +7,5 @@ cd "$(dirname "$0")" || exit 1
   python3 count555_compare.py "$R/runs" --out="$R/runs/summary.json"
   echo
   echo "# planted and checks (exit codes in $R/runs/*.rc)"
-  for f in "$R"/logs/planted*.log "$R"/logs/chk_*.log; do [ -e "$f" ] && { echo "## $(basename "$f")"; grep -E "^(PLANTED|CHECK|MUTATION)" "$f" | tail -14; }; done
+  for f in "$R"/logs/planted*.log "$R"/logs/chk_*.log; do [ -e "$f" ] && { n=$(basename "$f" .log); echo "## $n  exit $(cat "$R/runs/$n.rc" 2>/dev/null)"; grep -E "^(PLANTED|CHECK|MUTATION)" "$f" | tail -14; }; done
 } > count555_output.txt

@@ -4,9 +4,12 @@
            scan, each polished by the rule's three-point parabola of mu^2), their offset from Im s and the offset over eta = Re s.
   sens     |sin| of the wall check (count555_check.sin_angle) at sigma + d for d in 0, +-1e-12, +-1e-11, +-1e-10, per wall: the width of the
            closed/open structure at a mode, to read a wall-check value that misses its bar (README amendment 7).
+  repol    one member polished again from its stored frequency with finer steps and more rounds (h0 = 1e-8, 10 rounds), with mu and |sin| at the
+           result: whether a member whose mu is just inside the bar is a converged zero or a shallow minimum.
   control  the shifted-wall control run through the whole rule (cluster, polish, mu bar, agreement within tol) instead of the clustering alone.
 
-Run: count555_diag.py --sens --snap=1.30 --ell=2 --sigma=0.4618904512282275 --out=FILE.json
+Run: count555_diag.py --repol --snap=1.30 --ell=5 --wall=2 --sigma=0.08624870269485765 --out=FILE.json
+     count555_diag.py --sens --snap=1.30 --ell=2 --sigma=0.4618904512282275 --out=FILE.json
      count555_diag.py --run=a1.30_l2 --snap=1.30 --ell=2 --zero=0.01906807:9.926839e-5 [--zero=...] [--width=1e-3] --out=FILE.json
      count555_diag.py --control --runs=a1.30_l2,a1.30_l3,... --out=FILE.json
 """
@@ -77,6 +80,27 @@ def sens(star, ell, sigma):
     return out
 
 
+def repol(star, ell, wall, sigma):
+    import count555_check as ck
+    st = rs.Star(SNAP[star], ell=ell)
+    mu_at = make_pass(st)
+    R, kind = cw.WALLS[wall]
+    out = dict(wall=wall, start=sigma, mu_start=float(mu_at(sigma, wall)))
+    x, shift, used = core.polish(lambda s: mu_at(s, wall) ** 2, sigma, 1e-8, 10)
+    out.update(polished=float(x), last_shift=float(shift), rounds=used, mu=float(mu_at(x, wall)), sin=ck.sin_angle(st, float(x), R, kind))
+    # mu along the valley: a closed zero falls to ~1e-12 within the polish; a shallow minimum stays put
+    # the var check's own polish (h0 = 1e-6, 5 rounds) from the stored frequency: its shift is what that check reads as a variant deviation
+    xv, _, _ = core.polish(lambda s: mu_at(s, wall) ** 2, sigma, 1e-6, 5)
+    out['var_polish_shift'] = float(abs(xv - sigma))
+    print('var-check polish (h0 1e-6, 5 rounds) from the stored frequency moves it by %.3e' % out['var_polish_shift'])
+    out['profile'] = [dict(d=d, mu=float(mu_at(x + d, wall))) for d in (-1e-6, -1e-7, -1e-8, 0.0, 1e-8, 1e-7, 1e-6)]
+    print('wall %d  start %.12f mu %.2e -> %.12f mu %.2e (shift %.1e, %d rounds)  |sin| %.2e' % (
+        wall, sigma, out['mu_start'], x, out['mu'], shift, used, out['sin']))
+    for r in out['profile']:
+        print('   d %+.0e  mu %.3e' % (r['d'], r['mu']))
+    return out
+
+
 def control(label):
     sg, mu, fw, run = load(label)
     star = label.split('_')[0][1:]
@@ -112,7 +136,7 @@ def control(label):
 
 def main():
     a = dict(zero=[], width='1e-3', runs='', out=None)
-    ctl = sn = False
+    ctl = sn = rp = False
     for x in sys.argv[1:]:
         if x == '--control':
             ctl = True
@@ -120,12 +144,17 @@ def main():
         if x == '--sens':
             sn = True
             continue
+        if x == '--repol':
+            rp = True
+            continue
         k, v = x[2:].split('=', 1)
         if k == 'zero':
             a['zero'].append(v)
         else:
             a[k] = v
-    if sn:
+    if rp:
+        out = repol(a['snap'], int(a['ell']), int(a['wall']), float(a['sigma']))
+    elif sn:
         out = sens(a['snap'], int(a['ell']), float(a['sigma']))
     elif ctl:
         out = {lab: control(lab) for lab in a['runs'].split(',')}
