@@ -396,6 +396,16 @@ with Re s falling from 1.36×10⁻⁶ to 2.7×10⁻⁷. Extrapolated, it reaches
 continuation P4, which the issue required to pass first, failed its phase check C3 (0.39° and 0.32° against 0.2°), with the cause open
 (#551).
 
+*Update from #551 (numerical evidence; `compact_polar_touch551.md`):* C3's miss has a cause. #6's `q` integrates the Riccati equation
+on the real axis and lands on the wrong branch for Re s below about −4×10⁻³. A ray-integrated `q_ref` brings P4a and P4b to 0.005°,
+and the declared mutation restores the miss. The declared rule C3X was not met in one clause (X10a): the production error is a band in
+Re s, not monotone. It does not move roots near Re s = 0 (they agree to 7×10⁻¹⁴ at 1.30, 1.20, 1.175). It reaches the class only
+through compass rings that dip to Re s ≈ −2×10⁻². On a finer grid c03's Re s is +2.3×10⁻¹⁰ (1.1750), +5.0×10⁻¹¹ (1.1781),
++6.1×10⁻¹³ (1.1812) and +2.5×10⁻¹⁰ (1.1875). Seven of eight variants agree in Re s to 2×10⁻¹⁸ at 1.1812; the eighth (`phi_cut`) has no
+resolved root, so that star is undetermined. Whether Re s touches zero or crosses it twice near α₀ ≈ 1.181 is open. The classes at
+1.1750, 1.1781 and 1.1875 use a secant start declared after data were read (route 3, planted-checked). The registered rule classes
+only 1.2000.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
