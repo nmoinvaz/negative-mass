@@ -15,7 +15,7 @@ Commands (bars and mutations: I551-rpi5/README.md, part 2; exit status 1 on a fa
   star     --alpha A (--from518 | --prev-json J) [--parts root,variants,ring,box] [--record-in J2] [--mutate=...] --out O
   verdict  --records a.json,b.json,... [--mutate=...] --out O
   synth    [--mutate=...] --out O          planted zeros at Re s = +-1e-13 .. 1e-9 through the same ring, box, secant and decide code
---mutate=  (star) ring_shift ring_conj box_shift box_conj box_coarse    (verdict) root_last root_far variant_shift cls_flip sign_flip count_split    (synth) synth_mirror synth_jitter synth_nospread synth_noisyroot
+--mutate=  (star) ring_shift ring_conj box_shift box_conj box_coarse    (verdict) root_last root_far variant_shift cls_flip sign_flip count_split    (synth) synth_mirror synth_jitter synth_nospread synth_noisyroot synth_offsetroot
 """
 import argparse
 import cmath
@@ -278,7 +278,7 @@ def synth_root(f, s0):
     return z, float(abs(W.log[-1] - W.log[-2])), "converged"
 
 
-SYNTH_TARGET = {"synth_mirror": "S1", "synth_jitter": "S2", "synth_nospread": "S3", "synth_noisyroot": "S4"}
+SYNTH_TARGET = {"synth_mirror": "S1", "synth_jitter": "S2", "synth_nospread": "S3", "synth_noisyroot": "S4", "synth_offsetroot": "S4"}
 SYNTH_RE = [1e-9, 1e-10, 1e-11, 3e-12, 1e-12, 3e-13, 1e-13]
 SYNTH_REPEAT = 3
 SYNTH_NOISE = 6e-6                  # relative noise of a ring or box evaluation, as #518's planted compass; the root finder sees the same D without noise
@@ -300,7 +300,10 @@ def cmd_synth(a):
                     clean = lambda q: M.synth_functions(q, c, ph, 1e-6, 0.0, rng)[kind]
                     noisy = lambda q: M.synth_functions(q, c, ph, 1e-6, SYNTH_NOISE, rng)[kind]
                     s0 = p + 3e-10 * cmath.exp(1j * rng.uniform(0, 2 * math.pi))
-                    z, last, st = synth_root(noisy(truth) if a.mutate == "synth_noisyroot" else clean(truth), s0)    # the root finder on a D with noise
+                    f_root = noisy(truth) if a.mutate == "synth_noisyroot" else clean(truth)      # multiplicative noise leaves the zero in place: this mutation does not fire S4
+                    if a.mutate == "synth_offsetroot":                                         # the root finder on D + 1e-10: the zero moves by 1e-10 / slope
+                        f_root = (lambda g: (lambda x: g(x) + 1e-10))(f_root)
+                    z, last, st = synth_root(f_root, s0)
                     rec = dict(alpha=0.0, seconds={}, hist=[], root=dict(s=[z.real, z.imag], status=st, last=last))
                     vs = []
                     for j in range(8):
