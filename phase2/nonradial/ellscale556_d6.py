@@ -235,7 +235,7 @@ def ctrl(a):
     rows, ok = [], True
     for mid in ('130l3n1', '130l3n2'):
         md = E.MODE[mid]
-        ref = complex(md['known'], md['sigma'])
+        ref = complex(*E.ZERO_L3[mid])
         refm = ref + (1e-5 if mut == 'c_shift' else 0)
         P, st, v = T.new_problem('a1.3000', 2 if mut == 'ell' else 3)
         z, r, last, n = T.find_root(P, ref + 1e-7)

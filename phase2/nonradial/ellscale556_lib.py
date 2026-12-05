@@ -45,6 +45,8 @@ MODES = (
     ('110l5n1', '1.10', 5, 0.199837937, None, '#555 sigma_T'),
 )
 MODE = {m[0]: dict(id=m[0], star=m[1], ell=m[2], sigma=m[3], known=m[4], origin=m[5]) for m in MODES}
+# stored l = 3 zeros of #548 (realaxis554_summary.STORED c01, c02): the reference of DC3, not #555's sigma_T
+ZERO_L3 = {'130l3n1': (4.180437873229e-05, 0.03969344326172001), '130l3n2': (1.360887385538182e-06, 0.2587111369168)}
 PRED_ELLS = (4, 5)                # not analyzed before the prediction is registered
 DSIG = 0.10                       # chain rule: largest sigma step between consecutive l
 MIN_PTS = 3                       # series length bar
