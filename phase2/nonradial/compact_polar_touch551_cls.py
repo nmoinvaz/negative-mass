@@ -15,6 +15,7 @@ Commands (bars and mutations: I551-rpi5/README.md, part 2; exit status 1 on a fa
   star     --alpha A (--from518 | --prev-json J) [--parts root,variants,ring,box] [--record-in J2] [--mutate=...] --out O
            --record-in J2 --parts route2,variants,ring,box   the secant from J2's compass candidate when its verify ring rejected it (README amendment 3)
   verdict  --records a.json,b.json,... [--mutate=...] --out O
+  plant2   --record star_1.2000.json [--mutate=r2_nocenter]   route 2 from offsets 3e-9 .. 3e-8 of a known root (README amendment 4)
   synth    [--mutate=...] --out O          planted zeros at Re s = +-1e-13 .. 1e-9 through the same ring, box, secant and decide code
 --mutate=  (star) ring_shift ring_conj box_shift box_conj box_coarse    (verdict) root_last root_far variant_shift cls_flip sign_flip count_split    (synth) synth_mirror synth_jitter synth_nospread synth_noisyroot synth_offsetroot
 """
@@ -49,8 +50,8 @@ SIGN_FRAC = 10.0                   # the sign is resolved if the spread over the
 RING_R, BOX_HALF, BOX_STEP, BOX_INT = M.R_VERIFY, M.BOX_HALF, M.BOX_STEP, M.BOX_INT
 WIN_FRAC, WIN_CAP = 0.97, 0.58     # as #518's c03-down track
 CHECKS = ("R1", "R2", "R3", "R4", "R5")
-TARGET = {"root_last": "R1", "root_far": "R1", "variant_shift": "R2", "cls_flip": "R5", "sign_flip": "R5", "count_split": "R4", "ring_shift": "R3", "ring_conj": "R3", "box_shift": "R4", "box_conj": "R4", "box_coarse": "R4"}
-STAR_MUT = ("ring_shift", "ring_conj", "box_shift", "box_conj", "box_coarse")
+TARGET = {"root_last": "R1", "root_far": "R1", "variant_shift": "R2", "cls_flip": "R5", "sign_flip": "R5", "count_split": "R4", "ring_shift": "R3", "ring_conj": "R3", "box_shift": "R4", "box_conj": "R4", "box_coarse": "R4", "r2_nocenter": "R1"}
+STAR_MUT = ("ring_shift", "ring_conj", "box_shift", "box_conj", "box_coarse", "r2_nocenter")
 VERD_MUT = ("root_last", "root_far", "variant_shift", "cls_flip", "sign_flip", "count_split")
 
 
@@ -141,6 +142,35 @@ def problem_of(al, rtol):
     return CP.problem(st, L, rtol=rtol, phi_cut=CP.PHICUT), ident
 
 
+def recenter(al, zc, mutate=None):
+    """route 2: the order-0 estimate of the verify ring about a rejected compass candidate becomes the center, and the verify ring about
+    it must pass #518's bars (winding +1, order-0 shift <= BAR_C). Returns (ok, z1, info)."""
+    Pc, _ = problem_of(al, M.RTOL_C)
+
+    def ring_fit(zz):
+        p = K.ring(zz, M.R_VERIFY, M.RING_K, 0.1)
+        d = [Pc.D(x) for x in p]
+        return K.fit(np.array(p), np.array(d), zz, 0, scale=M.R_VERIFY), K.winding(d)
+    f0, w0 = ring_fit(zc)
+    z1 = zc if mutate == "r2_nocenter" else f0["z"]                     # the mutation keeps the rejected center
+    f1, w1 = ring_fit(z1) if mutate != "r2_nocenter" else (f0, w0)
+    ok = bool(abs(w1 - 1) < 1e-9 and abs(f1["z"] - z1) <= M.BAR_C)
+    return ok, z1, dict(wind0=float(w0), shift0=float(abs(f0["z"] - zc)), wind1=float(w1), shift1=float(abs(f1["z"] - z1)))
+
+
+def route2_root(al, zc, limit, mutate=None):
+    """recenter, then the secant (M.attempt with first=True: no compass) when the re-centered verify ring passes. Returns M.attempt's record, or a
+    status `compass` record at the re-centered point."""
+    ok, z1, info = recenter(al, zc, mutate)
+    say(f"    route 2: verify ring about the candidate: winding {info['wind0']:+.0f} shift {info['shift0']:.2e}; re-centered: winding {info['wind1']:+.0f} shift {info['shift1']:.2e} "
+        f"(bars: winding +1, shift <= {M.BAR_C:g})  {'ok' if ok else 'FAIL'}")
+    if not ok:
+        return dict(status="compass", s=[z1.real, z1.imag], absD=float("inf"), last=float("inf"), nD=0, r_m=float("nan"), sec=0.0, d_compass=None, route2=info)
+    r = M.attempt(L, al, z1, None, None, limit, True, FIRST_R, WIN_FRAC, WIN_CAP)
+    r["route2"] = info
+    return r
+
+
 def cmd_star(a):
     al = round(a.alpha, 4)
     parts = a.parts.split(",")
@@ -174,7 +204,7 @@ def cmd_star(a):
         rec["root"] = dict(s=r["s"], status=r["status"], last=r["last"], absD=r["absD"], n=r["nD"], r_m=r["r_m"], compass_ok=bool(r["compass"].get("ok")), d_compass=r["d_compass"],
                            c3_rms_deg=[math.degrees(s["rms"]) for s in r["compass"].get("stages", [])], start=[s0.real, s0.imag], first=first, sec=r["sec"],
                            r1=FIRST_R if first else r1)
-        rec["hist"] = [[h[0], [h[1].real, h[1].imag]] for h in hist] + ([[al, r["s"]]] if r["status"] == "converged" else [])
+        rec["hist"] = [[h[0], [h[1].real, h[1].imag]] for h in hist] + ([[al, r["s"]]] if r["status"] == "converged" and r["last"] <= BAR_LAST else [])
         say(f"  root: s = {z.real:+.12e} {z.imag:+.14e}i  status {r['status']}  last step {r['last']:.1e}  |D| {r['absD']:.1e} (recorded, not used)  evals {r['nD']}  compass ok {rec['root']['compass_ok']}  ({time.time() - t0:.0f} s)")
         rec["seconds"]["root"] = time.time() - t0
         save()
@@ -184,17 +214,17 @@ def cmd_star(a):
         if old["status"] != "compass":
             raise SystemExit(f"route 2 needs a record whose compass verify rejected the candidate, not status {old['status']}")
         s0c = cx(old["s"])
-        r = M.attempt(L, al, s0c, None, None, a.limit, True, FIRST_R, WIN_FRAC, WIN_CAP)
+        say(f"alpha_0 = {al:.4f}: route 2 from the rejected candidate {s0c.real:+.10e} {s0c.imag:+.12e}i")
+        r = route2_root(al, s0c, a.limit, a.mutate)
         z = cx(r["s"])
         rec["root"] = dict(s=r["s"], status=r["status"], last=r["last"], absD=r["absD"], n=r["nD"], r_m=r["r_m"], compass_ok=False, d_compass=r["d_compass"],
-                           c3_rms_deg=old.get("c3_rms_deg"), start=old["start"], first=False, sec=r["sec"], r1=old["r1"], route=2, candidate=old["s"])
-        rec["hist"] = list(rec["hist"]) + ([[al, r["s"]]] if r["status"] == "converged" else [])
-        say(f"alpha_0 = {al:.4f}: route 2, secant from the rejected candidate {s0c.real:+.10e} {s0c.imag:+.12e}i")
+                           c3_rms_deg=old.get("c3_rms_deg"), start=old["start"], first=False, sec=r["sec"], r1=old["r1"], route=2, candidate=old["s"], route2=r["route2"])
+        rec["hist"] = list(rec["hist"]) + ([[al, r["s"]]] if r["status"] == "converged" and r["last"] <= BAR_LAST else [])
         say(f"  root: s = {z.real:+.12e} {z.imag:+.14e}i  status {r['status']}  last step {r['last']:.1e}  |D| {r['absD']:.1e} (recorded, not used)  evals {r['nD']}  "
             f"{abs(z - s0c):.2e} from the candidate  ({time.time() - t0:.0f} s)")
         rec["seconds"]["route2"] = time.time() - t0
         save()
-    if rec["root"]["status"] != "converged":
+    if rec["root"]["status"] != "converged" or rec["root"]["last"] > BAR_LAST:          # R1 fails: variants, ring and box about a non-root add nothing
         say("  no root: the other parts are skipped")
     else:
         z = cx(rec["root"]["s"])
@@ -270,6 +300,36 @@ def cmd_verdict(a):
         say(f"mutation {a.mutate}: {tgt} {'FAILS at ' + str(fired) if fired else 'did not fire'}")
         return 1 if fired else 0
     return 0
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# route 2 on a known root
+# ---------------------------------------------------------------------------------------------------------------
+def cmd_plant2(a):
+    """route 2 from a candidate placed at known offsets from a star's accepted root (a root found from another start, with its variants, ring
+    and boxes): it must return that root. P2: from the offsets <= 1e-8 (both directions) the root within 1e-10 with last step <= 1e-10."""
+    rec0 = json.load(open(a.record))
+    al, z0 = round(rec0["alpha"], 4), cx(rec0["root"]["s"])
+    rows = []
+    for dl in (3e-9, 1e-8, 3e-8):
+        for u, nm in ((1.0, "+Re"), (-1j, "-Im")):
+            t0 = time.time()
+            r = route2_root(al, z0 + dl * u, a.limit, a.mutate)
+            err = abs(cx(r["s"]) - z0) if r["status"] == "converged" else float("inf")
+            ok = bool(r["status"] == "converged" and r["last"] <= BAR_LAST and err <= 1e-10)
+            rows.append(dict(delta=dl, dir=nm, ok=ok, status=r["status"], last=r["last"], err=err, route2=r["route2"], seconds=time.time() - t0))
+            say(f"  offset {dl:.0e} {nm}: status {r['status']}  last step {r['last']:.1e}  root error {err:.2e}  {'PASS' if ok else 'FAIL'}  ({time.time() - t0:.0f} s)")
+    must = [r for r in rows if r["delta"] <= 1e-8]
+    p2 = all(r["ok"] for r in must)
+    rep = [r for r in rows if r["delta"] > 1e-8]
+    say(f"{'PASS' if p2 else 'FAIL'}  P2 route 2 returns the known root from the offsets <= 1e-8: {sum(r['ok'] for r in must)} of {len(must)}; "
+        f"offset 3e-8 (reported, no bar): {sum(r['ok'] for r in rep)} of {len(rep)}")
+    if a.out:
+        json.dump(dict(mutate=a.mutate, alpha=al, root=[z0.real, z0.imag], rows=rows, P2=p2), open(a.out, "w"), indent=1)
+    if a.mutate:
+        say(f"mutation {a.mutate}: P2 {'FAILS (fired)' if not p2 else 'did not fire'}")
+        return 0 if p2 else 1
+    return 0 if p2 else 1
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -380,6 +440,11 @@ def main():
     v.add_argument("--records", required=True)
     v.add_argument("--mutate", choices=VERD_MUT)
     v.add_argument("--out")
+    q = sub.add_parser("plant2")
+    q.add_argument("--record", required=True, help="a star record whose root is the known answer")
+    q.add_argument("--mutate", choices=("r2_nocenter",))
+    q.add_argument("--limit", type=float, default=1800.0)
+    q.add_argument("--out")
     y = sub.add_parser("synth")
     y.add_argument("--mutate", choices=list(SYNTH_TARGET))
     y.add_argument("--out")
@@ -389,7 +454,7 @@ def main():
             ap.error(f"CP_SNAP must be {RAW}/stars551/snap; it is {CP.SNAP}")
         if not (a.from518 or a.prev_json or a.record_in):
             ap.error("one of --from518, --prev-json, --record-in is needed")
-    return {"star": cmd_star, "verdict": cmd_verdict, "synth": cmd_synth}[a.cmd](a)
+    return {"star": cmd_star, "verdict": cmd_verdict, "synth": cmd_synth, "plant2": cmd_plant2}[a.cmd](a)
 
 
 if __name__ == "__main__":
