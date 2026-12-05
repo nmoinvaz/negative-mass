@@ -173,7 +173,7 @@ def attempt(l, al, s_guess, plant, mutate, limit, first, r1, win_frac, win_cap):
         P = Pc
     else:
         P = CP.problem(st, l, rtol=RTOL_R, phi_cut=CP.PHICUT)
-        nmax = 2 if (mutate == "secant_cap" and not first) else 40
+        nmax = 2 if (mutate == "secant_cap" and not first) or mutate == "secant_cap0" else 40
         r = F.secant_fine(P, comp["z"], fac, nmax, 1.0 if mutate == "timeout" else limit)
     z = r["s"]
     rec = dict(alpha=al, spec=spec, ident=ident, wim=F.WIN_IM, wring=wring, status=r["status"], s=[z.real, z.imag], absD=r["absD"], last=r["last"], nD=r["n"], r_m=float(P.rm),
@@ -642,6 +642,13 @@ def cmd_report(a):
             out(f"{x['alpha']:8.4f} {x['s'][0]:+16.9e} {x['s'][1]:+17.12f} {x['absD']:8.1e} {x.get('move', 0.0):9.2e} {x.get('ratio', float('nan')):6.1f} {x['nD']:5d} {x['reason']:>9} "
                 f"{(s['class'] if s else '-'):>13} {('%9.2e' % s['spread']) if s and s.get('spread') is not None else '        -'}")
         out(f"lost at {tr['lost_at']}; given up at {tr['given_up_at']} ({tr['reason']}); bracket (alpha_lo, alpha_hi, growing side) {tr.get('bracket')}")
+        dg = [x for x in tr["attempts"] if len(x.get("compass", {}).get("stages") or []) > 1]
+        if dg:
+            out("stage-1 diagnosis (not a check): stage-0 error |z0 - root| against the stage-1 ring radius, and the stage-1 phase rms")
+            for x in dg:
+                st = x["compass"]["stages"]
+                e0 = abs(complex(*st[0]["z"]) - complex(*x["s"]))
+                out(f"  {x['alpha']:8.4f}  |z0 - root| {e0:.2e}  stage-1 r {st[1]['r']:.1e}  ratio {e0 / st[1]['r']:5.2f}  rms1 {math.degrees(st[1]['rms']):.4f} deg")
         allc += checks_track(tr)
     if a.boxes:
         recs = [json.load(open(f)) for f in a.boxes.split(",")]
