@@ -57,16 +57,18 @@ def main():
     for n, s, rc in jobs:
         c = cmds.get(n, "")
         mut = "--mutate=" in c or re.search(r"_(ray_real|no_V|pts_rotate)$", n)
-        kind = "mutation" if mut else ("planted" if " synth" in c else "real")
+        kind = "mutation" if mut else ("planted" if (" synth" in c or " plant2" in c) else "real")
         note = ""
-        if rc == 4:
+        if rc == 143:
+            note = "stopped by PID (not a result)"
+        elif rc == 4:
             note = "gated (no D evaluated)"
         elif n == "dose_ref_ray_real":
             note = "mutated data; the check is dosecheck_ray_real"
         elif kind == "mutation":
             note = "fired" if rc == 1 else "DID NOT FIRE"
         elif rc:
-            note = "failed checks of a real run, reported"
+            note = "failed checks of a %s run, reported" % kind
         print(f"{n:34s} {kind:9s} {rc:3d} {s:8.0f}  {note}")
     if running:
         print("still running:", ", ".join(running))
