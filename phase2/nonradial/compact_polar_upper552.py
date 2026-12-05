@@ -49,6 +49,9 @@ WAIVE_RE = 1e-7                   # the box is waived at or above this |Re s|: R
 TARGET = dict(C.TARGET, box_w_fixed="R4")
 STAR_MUT = ("ring_shift", "ring_conj", "box_shift", "box_conj", "box_coarse", "box_w_fixed")
 Q_BAR_START, Q_BAR_PROD = 1e-9, 1e-4
+DECL = dict(WIN_FRAC=0.97, WIN_CAP=0.58, WIN_RING=0.97)      # the window parameters of README item 2; A2 makes them the defaults
+PLANT_WIN_RING = {"P7": 0.42}                                # P7's ring guard is a declared plant geometry
+RING_FIT_DECL = 0.8
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -91,10 +94,18 @@ def p5(al):
     return complex(3.0e-5 * (al - 1.06), 0.11 + 0.5 * (1.30 - al))
 
 
+def p7(al):
+    """planted zero for the ring clamp: Im p rises 0.04 per 0.0125 and curves (the quadratic predictor misses by about 7e-3), so the guard 0.42 (1 - w) of the track is 0.03 above it at 1.2625;
+    Re p crosses 0 at 1.2813. Far from the real zeros (the upper zero is at Im 0.26 to 0.28 there)"""
+    d = 1.30 - al
+    return complex(3.0e-5 * (al - 1.2813), 0.06 + 3.2 * d + 600.0 * d ** 3)
+
+
 def register():
     st = stored_up()
     M.ZEROS["up110"] = dict(s=st[1.1], src="I518-rpi5 runs/track_up_down.json, the accepted star at 1.10")
     F.PLANTS["P5"] = p5
+    F.PLANTS["P7"] = p7
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -406,18 +417,111 @@ def seeds_of(a):
     return list(zip(als, vals))
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# A2: the first compass ring is kept inside the ring guard; the declared window parameters are checked
+# ---------------------------------------------------------------------------------------------------------------
+RING = dict(fit=0.0, off=False)
+_wcache = {}
+_attempt = M.attempt
+
+
+def star_w(al):
+    if al not in _wcache:
+        F.ensure_star(al)
+        st, _ = CP.make_star(F.spec_of(al, None), 1e-10)
+        _wcache[al] = float(st.w)
+    return _wcache[al]
+
+
+def attempt_fit(l, al, s_guess, plant, mutate, limit, first, r1, win_frac, win_cap):
+    """ring radius r1 <- max(R1_MIN, min(r1, fit (wring - |Im guess|))): the stage-0 ring's top stays below the ring guard wring = WIN_RING (1 - w)"""
+    info = {}
+    if not first:
+        wring = M.WIN_RING * (1.0 - star_w(al))
+        gap = wring - abs(complex(s_guess).imag)
+        info = dict(r1_in=r1, ring_gap=gap, wring_fit=wring)
+        if RING["fit"] > 0 and not RING["off"]:
+            r1 = max(M.R1_MIN, min(r1, RING["fit"] * gap))
+        info["r1_used"] = r1
+    rec = _attempt(l, al, s_guess, plant, mutate, limit, first, r1, win_frac, win_cap)
+    rec.update(info)
+    return rec
+
+
+M.attempt = attempt_fit
+_checks_track = M.checks_track
+
+
+def checks_track_552(tr):
+    out = _checks_track(tr)
+    z, p = tr["zero"], tr["params"]
+    want = dict(DECL, WIN_RING=PLANT_WIN_RING.get(tr["plant"], DECL["WIN_RING"]))
+    bad = [f"{k} {p.get(k)} (declared {v})" for k, v in want.items() if not abs(p.get(k, float("nan")) - v) <= 1e-12]
+    out.append((f"F9 {z} window parameters are the declared ones", not bad, "; ".join(bad) if bad else ", ".join(f"{k} {p[k]}" for k in want)))
+    if "RING_FIT" in p:
+        fit = p["RING_FIT"]
+        at = [x for x in tr["attempts"] if "r1_used" in x]
+        e10 = []
+        for x in at:
+            exp = max(p["R1_MIN"], min(x["r1_in"], fit * x["ring_gap"])) if fit > 0 else x["r1_in"]
+            if abs(x["r1_used"] - exp) > 1e-12 * max(1.0, exp):
+                e10.append(f"{x['alpha']:.4f}: r1 {x['r1_used']:.4e}, rule {exp:.4e}")
+        out.append((f"F10 {z} ring radius is the declared rule (RING_FIT {fit:g})", not e10 and bool(at), "; ".join(e10) if e10 else f"{len(at)} attempts"))
+        e11 = [f"{x['alpha']:.4f}: ring top {abs(x['guess'][1]) + x['r1_used']:.4f} > wring {x['wring_fit']:.4f}" for x in at if abs(x["guess"][1]) + x["r1_used"] > x["wring_fit"] + 1e-12]
+        out.append((f"F11 {z} the stage-0 ring stays inside the ring guard", not e11 and bool(at), "; ".join(e11) if e11 else f"{len(at)} attempts, smallest margin {min((x['wring_fit'] - abs(x['guess'][1]) - x['r1_used'] for x in at), default=float('nan')):.4f}"))
+        if tr["plant"] == "P7":
+            act = [x for x in at if x["r1_used"] < x["r1_in"] - 1e-12]
+            out.append((f"F12 {z} the clamp changed r1 on at least one attempt (liveness of the control)", bool(act), f"{len(act)} of {len(at)} attempts: " + ", ".join(f"{x['alpha']:.4f} {x['r1_in']:.4f} -> {x['r1_used']:.4f}" for x in act)))
+    return out
+
+
+M.checks_track = checks_track_552
+
+
 def cmd_track(a):
     install(a.qmut)
+    M.WIN_RING = a.win_ring
+    RING.update(fit=a.ring_fit, off=a.rmut == "ring_off")
     SEEDS[:] = seeds_of(a)
     ns = types.SimpleNamespace(zero=a.zero, plant=a.plant, dir=a.dir, start_alpha=a.start_alpha, end=a.end, start_json=a.start_json, out=a.out, mutate=a.mutate, variants=a.variants,
                                limit=a.limit, hmax=a.hmax, hmin=a.hmin, h0=a.h0, ref0=a.ref0, r1_first=a.r1_first, win_frac=a.win_frac, win_cap=a.win_cap, refine=a.refine)
     rc = M.cmd_track(ns)
-    if a.seed and a.out and os.path.exists(a.out):
+    if a.out and os.path.exists(a.out):
         tr = json.load(open(a.out))
-        tr["seed"] = [[al, [z.real, z.imag]] for al, z in SEEDS]
-        tr["smut"] = a.smut
+        if a.seed:
+            tr["seed"] = [[al, [z.real, z.imag]] for al, z in SEEDS]
+            tr["smut"] = a.smut
+        tr["params"]["RING_FIT"] = a.ring_fit
+        tr["rmut"] = a.rmut
         json.dump(tr, open(a.out, "w"), indent=1)
     return rc
+
+
+def cmd_c3scale(a):
+    """diagnostic, not a check: the stage-1 joint phase fit of #518's compass (rings r and r/10, order 1) about a track's accepted root, at several r"""
+    install(a.qmut)
+    al = round(a.alpha, 4)
+    tr = json.load(open(a.track))
+    st = next(s for s in tr["stars"] if s.get("ok") and abs(s["alpha"] - al) < 1e-9)
+    z0 = C.cx(st["s"])
+    P, _ = C.problem_of(al, 1e-10)
+    out = dict(alpha=al, track=os.path.basename(a.track), root=[z0.real, z0.imag], qmut=a.qmut, rows=[])
+    say(f"alpha_0 = {al:.4f}: root {z0.real:+.10e} {z0.imag:+.12e}i from {a.track}, q {'production everywhere' if a.qmut == 'no_qref' else 'dispatcher'}")
+    for r in (float(x) for x in a.radii.split(",")):
+        t0 = time.time()
+        pts, ds, wind = [], [], []
+        for rr in (r, r / 10):
+            p = K.ring(z0, rr, M.RING_K, 0.1 + 0.37)
+            d = [P.D(x) for x in p]
+            wind.append(K.winding(d))
+            pts += p
+            ds += d
+        fit = K.fit(np.array(pts), np.array(ds), z0, 1, scale=r / 10)
+        row = dict(r=r, rms_deg=math.degrees(fit["rms"]), shift=float(abs(fit["z"] - z0)), wind=wind, sec=time.time() - t0)
+        out["rows"].append(row)
+        say(f"  r {r:.1e}: rms {row['rms_deg']:.4f} deg  fit shift {row['shift']:.2e}  winding {wind}  ({row['sec']:.0f} s)")
+        json.dump(out, open(a.out, "w"), indent=1)
+    return 0
 
 
 def cmd_report(a):
@@ -431,7 +535,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("track")
     t.add_argument("--zero", choices=["up", "up110"], default="up")
-    t.add_argument("--plant", choices=["P5"])
+    t.add_argument("--plant", choices=["P5", "P7"])
     t.add_argument("--dir", choices=["down", "up"], required=True)
     t.add_argument("--start-alpha", type=float, default=1.30)
     t.add_argument("--start-json", help="a track whose accepted start star starts this one (not re-solved)")
@@ -448,9 +552,18 @@ def main():
     t.add_argument("--h0", type=float, default=M.H0)
     t.add_argument("--ref0", type=float, required=True)
     t.add_argument("--r1-first", type=float, required=True)
-    t.add_argument("--win-frac", type=float, default=M.WIN_FRAC)
-    t.add_argument("--win-cap", type=float, default=0.58)
+    t.add_argument("--win-frac", type=float, default=DECL["WIN_FRAC"])
+    t.add_argument("--win-cap", type=float, default=DECL["WIN_CAP"])
+    t.add_argument("--win-ring", type=float, default=DECL["WIN_RING"], help="the compass ring guard is win_ring (1 - w)")
+    t.add_argument("--ring-fit", type=float, default=0.0, help="A2: r1 = max(R1_MIN, min(r1, ring_fit (wring - |Im guess|))); 0 = #518's rule")
+    t.add_argument("--rmut", choices=["ring_off"], help="the clamp is skipped while the record says it was applied (F10, F11)")
     t.add_argument("--refine", action="store_true")
+    c3 = sub.add_parser("c3scale")
+    c3.add_argument("--track", required=True)
+    c3.add_argument("--alpha", type=float, required=True)
+    c3.add_argument("--radii", default="3e-4,1e-3,3e-3,1e-2,3e-2")
+    c3.add_argument("--qmut", choices=["no_qref"])
+    c3.add_argument("--out", required=True)
     r = sub.add_parser("report")
     r.add_argument("--tracks", required=True)
     r.add_argument("--out")
@@ -484,12 +597,12 @@ def main():
     p3.add_argument("--alphas", default="1.3,1.1")
     p3.add_argument("--out")
     a = ap.parse_args()
-    if a.cmd in ("track", "parts", "qcheck", "p3") and os.path.abspath(CP.SNAP) != os.path.abspath(os.path.join(RAW, "stars552", "snap")):
+    if a.cmd in ("track", "parts", "qcheck", "p3", "c3scale") and os.path.abspath(CP.SNAP) != os.path.abspath(os.path.join(RAW, "stars552", "snap")):
         ap.error(f"CP_SNAP must be {RAW}/stars552/snap; it is {CP.SNAP}")
     if a.cmd == "verdict":
         install(None)
         return C.cmd_verdict(a)
-    return {"track": cmd_track, "report": cmd_report, "parts": cmd_parts, "plan": cmd_plan, "qcheck": cmd_qcheck, "selftest": cmd_selftest, "synth": cmd_synth, "p3": cmd_p3}[a.cmd](a)
+    return {"track": cmd_track, "report": cmd_report, "parts": cmd_parts, "plan": cmd_plan, "qcheck": cmd_qcheck, "selftest": cmd_selftest, "c3scale": cmd_c3scale, "synth": cmd_synth, "p3": cmd_p3}[a.cmd](a)
 
 
 if __name__ == "__main__":
