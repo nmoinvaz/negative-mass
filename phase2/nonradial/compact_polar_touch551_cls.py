@@ -12,7 +12,7 @@ Per star (record runs/star_<alpha>.json):
 |D| <= 1e-8 is recorded, not used.
 
 Commands (bars and mutations: I551-rpi5/README.md, part 2; exit status 1 on a failed check, and for a mutation run when the named check fires):
-  star     --alpha A (--from518 | --prev-json J) [--parts root,variants,ring,box] [--record-in J2] [--mutate=...] --out O
+  star     --alpha A (--from518 | --prev-json J | --hist-from J1,J2,..) [--parts root,variants,ring,box] [--record-in J2] [--mutate=...] --out O
            --record-in J2 --parts route2,variants,ring,box   the secant from J2's compass candidate when its verify ring rejected it (README amendment 3)
   verdict  --records a.json,b.json,... [--mutate=...] --out O
   plant2   --record star_1.2000.json [--mutate=r2_nocenter]   route 2 from offsets 3e-9 .. 3e-8 of a known root (README amendment 4)
@@ -128,10 +128,27 @@ def decide(rec, mutate=None):
 # ---------------------------------------------------------------------------------------------------------------
 # star
 # ---------------------------------------------------------------------------------------------------------------
+STORED518 = ("track_c03_down.json", "track_c03_dip1.json")          # dip1: #518's one-star run at 1.1875 (secant converged, rejected there on |D| only)
+
+
 def stored_root(al):
-    tr = json.load(open(os.path.join(RAW518, "runs", "track_c03_down.json")))
-    x = next(x for x in tr["stars"] + tr["attempts"] if abs(x["alpha"] - al) < 1e-9 and x.get("status") == "converged")
-    return cx(x["s"]), x
+    for f in STORED518:
+        tr = json.load(open(os.path.join(RAW518, "runs", f)))
+        for x in tr["stars"] + tr["attempts"]:
+            if abs(x["alpha"] - al) < 1e-9 and x.get("status") == "converged":
+                return cx(x["s"]), x
+    raise SystemExit(f"no converged root of #518 at alpha_0 = {al}")
+
+
+def hist_from(files):
+    """the accepted roots of earlier records of this task, in the order given (the last is the nearest, as M.r1_of reads it)"""
+    out = []
+    for f in files:
+        r = json.load(open(f))
+        if r["root"]["status"] != "converged" or r["root"]["last"] > BAR_LAST:
+            raise SystemExit(f"{f}: its root does not pass R1's own conditions, not a history point")
+        out.append((round(r["alpha"], 4), cx(r["root"]["s"])))
+    return out
 
 
 def problem_of(al, rtol):
@@ -191,8 +208,11 @@ def cmd_star(a):
             hist, s_prev, first, r1 = [], s0, True, M.R1_MIN
             say(f"alpha_0 = {al:.4f}: start from #518's stored root {s0.real:+.10e} {s0.imag:+.12e}i")
         else:
-            pj = json.load(open(a.prev_json))
-            hist = [(h[0], cx(h[1])) for h in pj["hist"]]
+            if a.hist_from:
+                hist = hist_from(a.hist_from.split(","))
+            else:
+                pj = json.load(open(a.prev_json))
+                hist = [(h[0], cx(h[1])) for h in pj["hist"]]
             s_prev = hist[-1][1]
             s0 = M.predict(hist, al, None)
             first = False
@@ -429,6 +449,7 @@ def main():
     g = s.add_mutually_exclusive_group()
     g.add_argument("--from518", action="store_true", help="start from #518's stored root at this alpha_0 (no compass)")
     g.add_argument("--prev-json", help="the previous star's record in the chain")
+    g.add_argument("--hist-from", help="comma-separated records whose roots form the history, the nearest last")
     s.add_argument("--r1", type=float, help="compass outer radius (default: the step from the previous root, at least 3e-3)")
     s.add_argument("--parts", default="root,variants,ring,box")
     s.add_argument("--record-in", help="a record whose root is kept; --parts then reruns only the named parts")
@@ -452,8 +473,8 @@ def main():
     if a.cmd == "star":
         if os.path.abspath(CP.SNAP) != os.path.abspath(os.path.join(RAW, "stars551", "snap")):
             ap.error(f"CP_SNAP must be {RAW}/stars551/snap; it is {CP.SNAP}")
-        if not (a.from518 or a.prev_json or a.record_in):
-            ap.error("one of --from518, --prev-json, --record-in is needed")
+        if not (a.from518 or a.prev_json or a.hist_from or a.record_in):
+            ap.error("one of --from518, --prev-json, --hist-from, --record-in is needed")
     return {"star": cmd_star, "verdict": cmd_verdict, "synth": cmd_synth, "plant2": cmd_plant2}[a.cmd](a)
 
 
