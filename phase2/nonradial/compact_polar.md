@@ -429,6 +429,18 @@ does not test the energy balance L_GW / (2|E|), since |E| was not computed. Miss
 `window3`, which fires), and the scalar Robin-sign mutation `kappa`, which no check at r_far = 110 can see. The spreads are over
 fit choices and numerical variants, not enclosures.
 
+*Update from #555 (numerical evidence; `count555.md`):* #554's code was run with the gravitational-wave component closed by a
+reflecting wall. Trapped modes are the real frequencies in (0, 1 − ω) that do not move between five walls.
+- At ℓ = 3 the trapped modes match the growing zeros one for one: 4 = 4 at α₀ = 1.30 and 1 = 1 at 1.10, each within its
+  leading-order bar.
+- All 19 trapped modes found for ℓ = 2 to 5 have negative energy (negative delay). None has positive energy.
+- At ℓ = 2 the counts differ. The rule misses s₁, whose width (Re s ≈ 1e-4) equals the clustering tolerance; a planted broad mode
+  reproduces the miss. It also finds two modes per star with no known zero: σ = 0.3397 and 0.4619 at 1.30, 0.3551 and 0.5633
+  at 1.10. Under H each is a growing zero the complex searches missed (#560).
+- Predictions for ℓ = 4 and 5 are registered on #555: 4 and 3 growing zeros at 1.30, 1 and 1 at 1.10, with their Im s.
+- Misses: the wall and variant checks fail at 1.30 for ℓ = 2 and 5, the raw shifted-wall control fails at 1.30 ℓ = 2, and the
+  mutations `kappa` and `bgshift` (under `lval`) do not fire.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
