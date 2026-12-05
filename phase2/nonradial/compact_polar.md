@@ -415,6 +415,20 @@ below the branch point, above the compass ring's guard. That makes this a second
 after c03's near 1.181, both below the scalar threshold. #553's hypothesis allows a touch or a positive minimum there, but not a
 crossing. c04 was not run (compute cap). The step rule below 0.0125 (amendment A6) was approved after 1.0750 was read.
 
+*Update from #554 (numerical evidence; `realaxis554.md`):* a real-frequency resonance code tests #553's hypothesis H. It
+shares with #6 and #501 only the background stars and #501's coefficient module, and uses no determinant or complex root finder.
+- At α₀ = 1.30 the four ℓ = 3 resonances have widths equal to the stored Re s to a relative 8×10⁻⁶ or better, with a negative
+  time delay (growing), all below 1 − ω.
+- At c03's four stars (1.1750 to 1.1875) and the upper zero's three (1.0875 to 1.0688), the delay is negative at every star.
+  The radiative coupling g changes sign: between 1.1781 and 1.1812 (interpolated zero 1.18088) and between 1.0750 and 1.0875
+  (1.0767 to 1.0775).
+- The ratio Re s / g² varies by ±6 % over c03's stars and ±19 % over the upper zero's, while Re s varies about 400-fold.
+
+So both dips are **touches**, Re s ∝ g² ≥ 0, not crossings, as H's P3 predicted for c03. No star lies at g = 0. The width test
+does not test the energy balance L_GW / (2|E|), since |E| was not computed. Misses: the planted `window` mutation (amended with
+`window3`, which fires), and the scalar Robin-sign mutation `kappa`, which no check at r_far = 110 can see. The spreads are over
+fit choices and numerical variants, not enclosures.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the

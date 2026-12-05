@@ -56,6 +56,10 @@ whose width disagrees with Re s beyond the leading-order error.
 
 ## Tests
 
+Results so far are in `compact_polar.md`'s update paragraphs for #552 (P1 not falsified, P2 not triggered) and #554 (both
+dips are touches with Re s ∝ g², which supports P3; the energy balance is untested).
+
+
 - #554 tests H on the real axis: resonance widths, time-delay signs, and the coupling's zero near α₀ = 1.181.
 - #555 counts negative-energy trapped modes against the growing zeros found.
 - #556 predicts the ℓ dependence of Re s.
