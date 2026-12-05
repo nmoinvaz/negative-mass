@@ -42,6 +42,31 @@
   with Shirokov (his phantom violates the NEC).
 - Belletête & Paranjape 2013, arXiv:1304.1566; Mbarek, Savard, Paranjape, arXiv:1910.01774 (stable thin-wall bubbles).
 
+## Radiation-driven instability of negative-energy modes (#553)
+Read for `phase2/nonradial/mechanism553.md` on 2026-12-05.
+- **Comins & Schutz 1978**, Proc. R. Soc. Lond. A 364, 211–226. Read: abstract, §1, the tunnelling passage of §4, and the
+  closing section. A massless scalar field on a rotating ultracompact star with an ergoregion, by WKB at large m. Unstable modes
+  exist for |m| > m₀, with e-folding time τ₀ exp(2βm) and β of order 1. §1 states the mechanism: a small negative-energy
+  perturbation "radiates positive energy to infinity, thereby amplifying itself". The unstable modes are nearly bound states
+  that tunnel out through the potential. Not in it: ghost or phantom matter, a nonrotating star, or gravitational perturbations.
+- **Friedman & Schutz 1978**, ApJ 222, 281–296. Read: abstract and §I. Rotating Newtonian stars: perturbations with large m make
+  the canonical energy E_c negative, so all rotating stars are unstable or marginally unstable to gravitational radiation (the
+  CFS instability). Not in it: matter with negative kinetic energy, or a nonrotating star.
+- **Cuccagna, Pelinovsky & Vougalter 2005**, Comm. Pure Appl. Math. 58, 1–29, doi:10.1002/cpa.20050. Read: abstract, §1, §5 and
+  Proposition 5.1. In linearized NLS, unstable eigenvalues are tied to the negative-energy spectrum. Under a generic perturbation
+  with a nonzero Fermi golden rule, an embedded eigenvalue of negative energy becomes an isolated complex (unstable) eigenvalue,
+  and one of positive energy leaves the point spectrum. It credits Grillakis (his theorem 2.4), Tsai & Yau, and Soffer &
+  Weinstein. Not in it: gravity or radiation to null infinity. The parts read give no explicit rate formula.
+- **Friedman & Morsink 1998**, arXiv:gr-qc/9706073. Read: abstract. Axial (r-mode) perturbations of rotating relativistic stars
+  have negative canonical energy for every m ≥ 2. Not about ghost matter.
+- *Search only, not a novelty claim:* web searches on 2026-12-05 found no work on nonradial or polar perturbations of
+  phantom-field stars, and none on gravitational-wave-driven growth of ghost-matter modes. The nearest hits are perturbations of
+  phantom wormholes and black holes (arXiv:1205.2224, 1806.03282, 2507.02258), seen as titles only. They treat radial or axial
+  sectors and wormholes, not this mechanism.
+- Named, not read: Friedman 1978, Commun. Math. Phys. 62, 247 (generic instability of rotating relativistic stars); Grillakis
+  1990; Tsai & Yau 2002; Moschidis 2018, Commun. Math. Phys. 358, 437 (a proof of Friedman's ergosphere instability for scalar
+  waves).
+
 ## Quantum
 - **Cline, Jeon & Moore 2004**, hep-ph/0311312 — ghost vacuum decay via gravitons; divergent phase space;
   needs a Lorentz-violating cutoff. Carroll, Hoffman & Trodden 2003 (PRD 68, 023509).
