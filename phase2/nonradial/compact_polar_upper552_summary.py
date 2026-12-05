@@ -18,7 +18,7 @@ import re
 RAW = os.path.expanduser("~/Source/negative-mass-raw/I552-rpi5")
 CAP_H = 8.0
 REAL = ("up", "up110", "c04")                    # zero names of the chains of record (plants carry a `plant`)
-PAIRS = [("up_anchor110", "up_anchor110_a2"), ("up_anchor130", "up_anchor130_a2"), ("p5", "p5_a2"), ("p6_seed", "p6_a2"), ("up_down2", "up_down3")]
+PAIRS = [("up_anchor110", "up_anchor110_a2"), ("up_anchor130", "up_anchor130_a2"), ("p5", "p5_a2"), ("p6_seed", "p6_a2"), ("up_down2", "up_down3"), ("up_down3", "up_down4")]
 ROOT_BAR = 1e-11
 
 
@@ -111,9 +111,11 @@ def main():
         p = tr["params"]
         print(f"{name}: zero {tr['zero']}, {tr['dir']}, start {tr['start']}, reached {tr.get('reached')}, lost_at {tr.get('lost_at')}, given_up_at {tr.get('given_up_at')}, reason {tr.get('reason')}")
         print(f"  WIN_FRAC {p['WIN_FRAC']} WIN_CAP {p['WIN_CAP']} WIN_RING {p['WIN_RING']} RING_FIT {p.get('RING_FIT', 'n/a')}  seed {tr.get('seed')}")
-        print(f"  {'alpha_0':>8s} {'Re s':>14s} {'Im s':>14s} {'|D|':>9s} {'class':>12s} {'spread':>9s}")
+        print(f"  {'alpha_0':>8s} {'Re s':>14s} {'Im s':>14s} {'|D|':>9s} {'class':>12s} {'spread':>9s}  compass")
         for s in accepted(tr):
-            print(f"  {s['alpha']:8.4f} {s['s'][0]:+14.6e} {s['s'][1]:14.10f} {s['absD']:9.2e} {str(s.get('class')):>12s} {s.get('spread', float('nan')):9.2e}")
+            c = s.get("compass", {})
+            cm = "start" if s.get("start") else (f"A5 shift {c['a5']['shift']:.2e} > 1e-9" if c.get("a5") else ("ok" if c.get("ok") else "FAIL"))
+            print(f"  {s['alpha']:8.4f} {s['s'][0]:+14.6e} {s['s'][1]:14.10f} {s['absD']:9.2e} {str(s.get('class')):>12s} {s.get('spread', float('nan')):9.2e}  {cm}")
             seen.setdefault(round(s["alpha"], 4), []).append((name, s))
         ck = report_checks(raw, name)
         if ck is not None:
