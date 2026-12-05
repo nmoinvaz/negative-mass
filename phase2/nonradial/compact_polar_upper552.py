@@ -570,8 +570,9 @@ def checks_track_552(tr):
     if "A6" in p:
         want_h = A6_HMIN if p["A6"] else DECL_HMIN
         bad = [f"HMIN {p.get('HMIN')} (declared {want_h})"] if not abs(p.get("HMIN", float("nan")) - want_h) <= 1e-12 else []
-        if p["A6"] and (tr["dir"] != "down" or z != "up110"):
-            bad.append(f"A6 on a {tr['zero']} {tr['dir']} chain (declared: up110, down)")
+        zero_arg = p.get("ZERO_ARG", None if tr.get("plant") else tr["zero"])         # a record before ZERO_ARG: a plant names itself in `zero`, so only its direction is tested
+        if p["A6"] and (tr["dir"] != "down" or (zero_arg is not None and zero_arg != "up110")):
+            bad.append(f"A6 on a {zero_arg} {tr['dir']} chain (declared: up110, down)")
         out.append((f"F14 {z} the smallest step is the declared one (A6 {p['A6']})", not bad, "; ".join(bad) if bad else f"HMIN {p['HMIN']}"))
     return out
 
@@ -599,6 +600,7 @@ def cmd_track(a):
         tr["rmut"] = a.rmut
         tr["params"]["COMPASS_A5"] = a.compass_a5
         tr["params"]["A6"] = a.a6
+        tr["params"]["ZERO_ARG"] = a.zero
         tr["amut"] = a.amut
         json.dump(tr, open(a.out, "w"), indent=1)
     return rc

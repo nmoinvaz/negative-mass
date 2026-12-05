@@ -18,7 +18,7 @@ import re
 RAW = os.path.expanduser("~/Source/negative-mass-raw/I552-rpi5")
 CAP_H = 8.0
 REAL = ("up", "up110", "c04")                    # zero names of the chains of record (plants carry a `plant`)
-PAIRS = [("up_anchor110", "up_anchor110_a2"), ("up_anchor130", "up_anchor130_a2"), ("p5", "p5_a2"), ("p6_seed", "p6_a2"), ("up_down2", "up_down3"), ("up_down3", "up_down4")]
+PAIRS = [("up_anchor110", "up_anchor110_a2"), ("up_anchor130", "up_anchor130_a2"), ("p5", "p5_a2"), ("p6_seed", "p6_a2"), ("up_down2", "up_down3"), ("up_down3", "up_down4"), ("up_down4", "up_down5")]
 ROOT_BAR = 1e-11
 
 
@@ -111,12 +111,18 @@ def main():
         p = tr["params"]
         print(f"{name}: zero {tr['zero']}, {tr['dir']}, start {tr['start']}, reached {tr.get('reached')}, lost_at {tr.get('lost_at')}, given_up_at {tr.get('given_up_at')}, reason {tr.get('reason')}")
         print(f"  WIN_FRAC {p['WIN_FRAC']} WIN_CAP {p['WIN_CAP']} WIN_RING {p['WIN_RING']} RING_FIT {p.get('RING_FIT', 'n/a')}  seed {tr.get('seed')}")
-        print(f"  {'alpha_0':>8s} {'Re s':>14s} {'Im s':>14s} {'|D|':>9s} {'class':>12s} {'spread':>9s}  compass")
+        print(f"  {'alpha_0':>8s} {'Re s':>14s} {'Im s':>14s} {'1 - w':>9s} {'1-w-Im s':>9s} {'|D|':>9s} {'class':>12s} {'spread':>9s}  compass")
         for s in accepted(tr):
             c = s.get("compass", {})
             cm = "start" if s.get("start") else (f"A5 shift {c['a5']['shift']:.2e} > 1e-9" if c.get("a5") else ("ok" if c.get("ok") else "FAIL"))
-            print(f"  {s['alpha']:8.4f} {s['s'][0]:+14.6e} {s['s'][1]:14.10f} {s['absD']:9.2e} {str(s.get('class')):>12s} {s.get('spread', float('nan')):9.2e}  {cm}")
+            omw = s["wring"] / p["WIN_RING"]                                  # 1 - w, the branch point's height; wring = WIN_RING (1 - w)
+            print(f"  {s['alpha']:8.4f} {s['s'][0]:+14.6e} {s['s'][1]:14.10f} {omw:9.5f} {omw - s['s'][1]:9.5f} {s['absD']:9.2e} {str(s.get('class')):>12s} {s.get('spread', float('nan')):9.2e}  {cm}")
             seen.setdefault(round(s["alpha"], 4), []).append((name, s))
+        stop = [x for x in tr["attempts"] if not x.get("ok") and x.get("guess") and x.get("reason") in ("window", "nonconv", "jump", "ratio", "timeout")]
+        if stop and (tr.get("lost_at") or tr.get("given_up_at")):
+            x = stop[-1]
+            omw = x["wring"] / p["WIN_RING"]
+            print(f"  stopping attempt {x['alpha']:.4f} ({x['reason']}, h {x['h']:.5f}): guess Re s {x['guess'][0]:+.4e}, Im s {x['guess'][1]:.5f}; 1 - w {omw:.5f}, guard wring {x['wring']:.5f}; guess Im s - (1 - w) {x['guess'][1] - omw:+.5f}")
         ck = report_checks(raw, name)
         if ck is not None:
             fails = [c[2][:150] for c in ck if c[0] == "FAIL"]
