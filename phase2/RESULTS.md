@@ -120,7 +120,8 @@ by an independent FD pencil including complex eigenvalues.
   These scans are on real γ only. Counting zeros of the polar determinant in the complex plane finds a slowly growing oscillatory
   l = 2 mode s₁ at every star from α₀ = 1.012575 to 1.51 (Re s = 5.4×10⁻⁵ to 2.4×10⁻⁴, Im s = 0.0098 to 0.319), and four growing
   l = 3 zeros at α₀ = 1.30 (#366, #505, #512, #517, #520; the third and fourth, Re s = 3×10⁻⁸ and 2.4×10⁻⁹, from #547 to #550; plus three and two more slowly growing l = 2 zeros at
-  α₀ = 1.30 and 1.10, Re s 2×10⁻¹¹ to 7×10⁻⁷, from #502, #555 and #560; `nonradial/compact_polar_branch520.md`). Between α₀ = 1.012575 and 1.0125 s₁ crosses
+  α₀ = 1.30 and 1.10, Re s 2×10⁻¹¹ to 7×10⁻⁷, from #502, #555 and #560; and at α₀ = 1.30 four and three growing l = 4 and 5 modes, Re s 6×10⁻⁹
+  to 2×10⁻⁵ (#556); `nonradial/compact_polar_branch520.md`). Between α₀ = 1.012575 and 1.0125 s₁ crosses
   the continuum's cut Re s = 0 above the branch point s = i(1 − ω) onto the other sheet and decays, so it does not reach the dilute star
   (α₀ = 1.0096), consistent with #5's count of 0 there. So the compact stars with α₀ ≥ 1.012575 are not shown stable (#538: s₁ = +5.47×10⁻⁵ + 0.32193 i there; the strip 10⁻⁶ ≤ Re s ≤ 10⁻⁴ counts 0 at 1.0125 to 1.0119). All of it
   rests on one determinant, except that an independently written solver (#501, `nonradial/indep_polar501.md`) finds the l = 2

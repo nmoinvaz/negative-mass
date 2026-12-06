@@ -58,7 +58,8 @@ whose width disagrees with Re s beyond the leading-order error.
 
 Results so far are in `compact_polar.md`'s update paragraphs for #552 (P1 not falsified, P2 not triggered) and #554 (both
 dips are touches with Re s ∝ g², which supports P3; the energy balance is untested) and #555 (negative-energy trapped modes match
-the growing ℓ = 3 zeros one for one; ℓ = 2 candidates and ℓ = 4, 5 predictions are open).
+the growing ℓ = 3 zeros one for one), #560 (the four predicted ℓ = 2 modes are growing zeros) and #556 (all nine predicted ℓ = 4, 5
+modes grow; the (σR)^(2ℓ+2) scaling of #556's issue fails).
 
 
 - #554 tests H on the real axis: resonance widths, time-delay signs, and the coupling's zero near α₀ = 1.181.

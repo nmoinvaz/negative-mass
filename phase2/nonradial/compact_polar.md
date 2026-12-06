@@ -455,6 +455,14 @@ Im s values are 0.33974, 0.46189, 0.35508 and 0.56332. All three codes read the 
 these, the ℓ = 2 growing zeros below 1 − ω and the negative-energy trapped modes agree at both stars, apart from s₁, which #555's
 rule cannot see (its width ≈ the clustering tolerance). The two misses go to #561.
 
+*Update from #556 (numerical evidence; `ellscale556.md`):* #555's nine registered ℓ = 4 and 5 modes are all growing in #554's
+code, with negative delay. At α₀ = 1.30 there are four at ℓ = 4 (Re s 2.19×10⁻⁵, 1.81×10⁻⁶, 2.1×10⁻⁸, 1.5×10⁻⁸) and three at
+ℓ = 5 (1.32×10⁻⁵, 2.0×10⁻⁶, 5.7×10⁻⁹). At 1.10 there is one of each (5.2×10⁻⁸, 2.17×10⁻⁵). None is below the 10⁻¹¹ floor.
+#6's D finds the two fastest ℓ = 4 zeros at rtol 10⁻¹², with Re s equal to the real-axis values to a relative 4×10⁻⁶. Float64
+suffices at ℓ = 4. Re s does **not** fall with ℓ: a step in ℓ changes it by a factor of 0.19 to 6.1, so the compact-source law
+(σR)^(2ℓ+2) (#556's issue, not part of H) fails at every registered mode. Misses: RP as declared (A3 adds RP-L, which passes),
+the known-mode control at 1.30 ℓ = 2 n1, and `p3_registered`, which is not needed at these widths.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
