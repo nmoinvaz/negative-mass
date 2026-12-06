@@ -41,7 +41,9 @@ def ell_of(mid):
 
 
 def yfmt(v):
-    return f"1e{int(round(math.log10(v)))}"
+    """label the decades only; the 2 and 5 gridlines stay unlabeled so 13 decades fit the panel"""
+    e = round(math.log10(v))
+    return f"1e{e}" if abs(v / 10 ** e - 1) < 1e-9 else ""
 
 
 svg = Svg(840)
@@ -50,7 +52,7 @@ y = 22
 print("star  series   mode      l  Re s observed  F1 pred       FR pred       observed/F1")
 for star, name, ymax, ph in (("1.30", "alpha_0 = 1.30", 1e2, 300), ("1.10", "alpha_0 = 1.10", 1e2, 230)):
     y = caption(svg, 16, y, f"Growth rate against l, {name}",
-                "circle: rate of record; diamond: registered F1 prediction; square: registered FR prediction; a line joins one series")
+                "circle: rate of record; diamond: registered F1 prediction; square: registered FR prediction; a line joins one series; grey: in no series")
     xm, ym = axes(svg, X0, y, PW, ph, (1.5, 5.5), (1e-11, ymax, "log"), "angular index l", "growth rate Re s", xfmt=lambda v: str(int(v)) if abs(v - round(v)) < 1e-9 else "", yfmt=yfmt)
     names = [k for k in series if k.startswith(star + "-")]
     members = {m for k in names for m in series[k]}
@@ -84,8 +86,8 @@ for star, name, ymax, ph in (("1.30", "alpha_0 = 1.30", 1e2, 300), ("1.10", "alp
             print(f"{star}  none  {mid:8s}  {ell_of(mid)}  {rate[mid]:.4e}")
     better_hint(svg, X0, y, PW, ph, "right", "faster growth")
     if star == "1.30":
-        callout(svg, *spots[("F1", "130l5n1")], "F1 predicted 19 at l = 5", -34, 6)
-        callout(svg, *spots["130l4n1"], "l = 4 as fast as l = 3", -40, -34)
+        callout(svg, *spots[("F1", "130l5n1")], f"F1 predicted {pred['pred']['130l5n1']['rate']['F1']:.0f} at l = 5", -34, 6)
+        callout(svg, *spots["130l4n1"], f"130l4n1 / 130l3n1 = {rate['130l4n1'] / rate['130l3n1']:.2f}", -40, -34)
     y += ph + 56
 height = footnote(svg, [f"ellscale556_graph.py {COMMIT}", "ellscale556_real.py (#554 estimators), ellscale556_fit.py", "raw I556-rpi5"], machine() + ", one thread, nice 10",
                   ["numerical evidence", "the l = 2 rate of 130l2n1 is the known value (R1 fails on the sigma = 0 window, README A1)", "F1 prediction above 1 is outside the model's range"],
