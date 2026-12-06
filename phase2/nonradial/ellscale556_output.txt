@@ -1,0 +1,100 @@
+record of /home/nathan/Source/negative-mass-raw/I556-rpi5 (mutation None)
+CHECK I              PASS I rc 0, --plant polar_solver rc 1
+CHECK FP             PASS rc 0; mutations: exp rc 1, sign rc 1, cshift rc 1, noise rc 1
+CHECK DFP            PASS rc 0; mutations: nolin rc 1, double rc 1
+CHECK RP             FAIL as declared (every ladder member right): l = 4: 10 fail, l = 5: 8 fail of 864 barred cases; all at w = 1e-13, variant neighbor, guess 1e-6 (README A3)
+CHECK RP-L           PASS 0 accepted-and-wrong ladders, 0 rejected at w >= 1e-11 of 432 ladders; mutations: conj rc 1, rate2 rc 1, noise rc 1, dropagree rc 1
+CHECK FL             PASS rc 0; mutations: floor_off rc 1
+CHECK DP2            PASS 0 barred runs fail of 384; mutation: p3_registered rc 1
+CHECK DC3            PASS 130l3n1 diff 3.69e-10, 130l3n2 diff 3.82e-10; mutations: c_shift rc 1, ell rc 1; first run DC3 (sigma_T reference) rc 1, see A2
+CHECK RC             FAIL known modes failing R1: ['130l2n1']; mutations: c_shift rc 1, ell rc 1, qsign rc 1; c_shift rc 1, ell rc 1, qsign rc 1
+  RC 130l2n1  FAIL |eta| 9.92119e-05 known 9.92680e-05 reasons guess 1e-06: sign, spread or delay; guess 1e-09: sign, spread or delay; guess 1e-12: sign, spread or delay
+  RC 130l2n2  ok |eta| 6.89255e-07 known 6.89250e-07 reasons 
+  RC 130l2n3  ok |eta| 2.15988e-08 known 2.15990e-08 reasons 
+  RC 130l2n4  ok |eta| 2.24335e-11 known 2.24330e-11 reasons 
+  RC 130l3n1  ok |eta| 4.18041e-05 known 4.18040e-05 reasons 
+  RC 130l3n2  ok |eta| 1.36089e-06 known 1.36090e-06 reasons 
+  RC 130l3n3  ok |eta| 3.05387e-08 known 3.05390e-08 reasons 
+  RC 130l3n4  ok |eta| 2.42449e-09 known 2.42450e-09 reasons 
+  RC 110l2n1  ok |eta| 1.44145e-04 known 1.44150e-04 reasons 
+  RC 110l2n2  ok |eta| 3.16884e-07 known 3.16880e-07 reasons 
+  RC 110l2n3  ok |eta| 2.13037e-08 known 2.13040e-08 reasons 
+  RC 110l3n1  ok |eta| 2.71289e-07 known 2.71290e-07 reasons 
+CHECK REG            PASS PRED.sha matches eb3e35bae43f; REG_pre rc 3; reg_missing rc 3
+  R1 130l4n1  ok |eta| 2.19111e-05 sigma0-sigma_T -5.26e-06 RV ok range 5.45e-12 resolved True 
+  R1 130l4n2  ok |eta| 1.81066e-06 sigma0-sigma_T +1.67e-06 RV ok range 1.02e-13 resolved True 
+  R1 130l4n3  ok |eta| 2.13991e-08 sigma0-sigma_T +6.45e-09 RV ok range 5.29e-15 resolved True 
+  R1 130l4n4  ok |eta| 1.47927e-08 sigma0-sigma_T +6.48e-09 RV ok range 8.22e-16 resolved True 
+  R1 130l5n1  ok |eta| 1.31959e-05 sigma0-sigma_T -4.48e-06 RV ok range 4.79e-14 resolved True 
+  R1 130l5n2  ok |eta| 2.01644e-06 sigma0-sigma_T -9.93e-07 RV ok range 1.03e-13 resolved True 
+  R1 130l5n3  ok |eta| 5.68553e-09 sigma0-sigma_T +6.81e-09 RV ok range 3.03e-16 resolved True 
+  R1 110l4n1  ok |eta| 5.17125e-08 sigma0-sigma_T +8.18e-10 RV ok range 4.38e-15 resolved True 
+  R1 110l5n1  ok |eta| 2.16916e-05 sigma0-sigma_T -1.15e-05 RV ok range 1.33e-13 resolved True 
+CHECK R1             PASS 9 of 9 modes run; failing: none
+CHECK RV             PASS failing: none
+CHECK R1-mut         PASS 130l4n2 ell rc 1 qsign rc 1
+CHECK SC-1.30-l4     PASS registered 4, listed 4, confirmed 4 (130l4n1, 130l4n2, 130l4n3, 130l4n4), below floor 0, missed 0 (none)
+CHECK SC-1.30-l5     PASS registered 3, listed 3, confirmed 3 (130l5n1, 130l5n2, 130l5n3), below floor 0, missed 0 (none)
+CHECK SC-1.10-l4     PASS registered 1, listed 1, confirmed 1 (110l4n1), below floor 0, missed 0 (none)
+CHECK SC-1.10-l5     PASS registered 1, listed 1, confirmed 1 (110l5n1), below floor 0, missed 0 (none)
+CHECK SC-mut         PASS sigma_shift rc 1, count_plus rc 1
+CHECK D1-130l4n1     PASS FOUND; Re s 2.19112e-05, |eta_554| 2.1911e-05; 
+CHECK D1-mut-130l4n1 FAIL ell rc 1, p3_registered rc 0
+  DF 130l4n1 floor 6.104e-11 position 2.89e-14 sign_resolved True variants range 9.11e-11
+CHECK D1-130l4n2     PASS FOUND; Re s 1.81066e-06, |eta_554| 1.8107e-06; 
+CHECK D1-mut-130l4n2 FAIL ell rc 1, p3_registered rc 0
+  DF 130l4n2 floor 1.030e-10 position 1.47e-14 sign_resolved True variants range 5.64e-12
+PV  mode     PV1(predicted unresolved)  PV2(S code resolved)  PV3(D resolved)
+PV  130l4n1  False                      True                  True
+PV  130l4n2  False                      True                  True
+PV  130l4n3  False                      True                  None
+PV  130l4n4  False                      True                  None
+PV  130l5n1  False                      True                  n/a
+PV  130l5n2  False                      True                  n/a
+PV  130l5n3  False                      True                  n/a
+PV  110l5n1  None                       True                  n/a
+PV  verdict: l = 4 needs binary128 from the start: False
+PR  F1: 0 of 8 scored (8 registered) within a factor 3, 0 within 10, holds False
+PR  F2: 1 of 8 scored (8 registered) within a factor 3, 3 within 10, holds False
+PR  FR: 4 of 8 scored (8 registered) within a factor 3, 6 within 10, holds False
+PR  FS: 5 of 8 scored (8 registered) within a factor 3, 6 within 10, holds False
+record: 4 checks fail: ['RP', 'RC', 'D1-mut-130l4n1', 'D1-mut-130l4n2']
+record exit 1
+series    mode      l  sigma_T     Re s          step ratio   (sigma R)^2
+1.30-C1   130l2n1   2  0.0190681  9.9268e-05  -            -
+1.30-C1   130l3n1   3  0.0396901  4.1804e-05  4.211e-01    1.560e+00
+1.30-C1   130l4n1   4  0.0622308  2.1911e-05  5.241e-01    3.836e+00
+1.30-C1   130l5n1   5  0.0861876  1.3196e-05  6.022e-01    7.358e+00
+1.30-C2   130l2n2   2  0.2154680  6.8925e-07  -            -
+1.30-C2   130l3n2   3  0.2587109  1.3609e-06  1.974e+00    6.630e+01
+1.30-C2   130l4n2   4  0.3010179  1.8107e-06  1.330e+00    8.975e+01
+1.30-C2   130l5n2   5  0.3426170  2.0164e-06  1.114e+00    1.163e+02
+1.30-C3   130l2n3   2  0.3397396  2.1599e-08  -            -
+1.30-C3   130l3n3   3  0.3877696  3.0539e-08  1.414e+00    1.489e+02
+1.30-C3   130l4n3   4  0.4344454  2.1399e-08  7.007e-01    1.870e+02
+1.30-C3   130l5n3   5  0.4800598  5.6855e-09  2.657e-01    2.283e+02
+1.30-C4   130l2n4   2  0.4618905  2.2433e-11  -            -
+1.30-C4   130l3n4   3  0.5126371  2.4245e-09  1.081e+02    2.603e+02
+1.30-C4   130l4n4   4  0.5619226  1.4793e-08  6.101e+00    3.128e+02
+1.10-C1   110l2n2   2  0.3550802  3.1688e-07  -            -
+1.10-C1   110l3n1   3  0.4323719  2.7129e-07  8.561e-01    4.133e+01
+1.10-C1   110l4n1   4  0.5072332  5.1713e-08  1.906e-01    5.688e+01
+
+fits of ln Re s against l over each whole series (max abs ln residual; bar ln 3 = 1.10; README, Laws and series)
+series    n  F1 max   F2 max   FR max   R_eff   FS max   FS slope   pass F1/F2/FR
+1.30-C1   4  8.54     2.20     0.06     1.84    0.10     -0.67      no/no/yes
+1.30-C2   4  8.32     1.55     0.38     2.18    0.18     +0.35      no/no/yes
+1.30-C3   4  10.43    3.66     0.61     1.18    0.46     -0.44      no/no/yes
+1.30-C4   3  3.62     1.50     1.06     6.72    0.96     +3.25      no/no/yes
+1.10-C1   3  6.34     2.11     0.64     0.73    0.50     -0.91      no/no/yes
+
+pooled fits with one constant per star (max abs ln residual; bar ln 10 = 2.30)
+star  members        F1 max   F2 max
+1.30  l = 2, 3       22.07    20.13
+1.30  l = 2 to 5     26.24    20.38
+1.10  l = 2, 3       15.80    14.82
+1.10  l = 2 to 5     18.20    13.99
+record (mutated): 4 SC checks fail
+record --mutate=sigma_shift exit 1 (1 is the pass)
+record (mutated): 4 SC checks fail
+record --mutate=count_plus exit 1 (1 is the pass)

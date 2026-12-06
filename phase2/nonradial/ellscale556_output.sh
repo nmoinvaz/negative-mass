@@ -6,6 +6,7 @@ PY=${PY:-$HOME/Source/negative-mass-venv314/bin/python}
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 $PY ellscale556_record.py
 echo "record exit $?"
+$PY ellscale556_table.py
 for m in sigma_shift count_plus; do
   $PY ellscale556_record.py --mutate=$m | tail -n 1
   echo "record --mutate=$m exit ${PIPESTATUS[0]} (1 is the pass)"
