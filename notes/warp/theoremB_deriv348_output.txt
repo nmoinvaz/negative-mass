@@ -1,0 +1,59 @@
+theoremB_deriv348.py  sympy 1.14.0  mpmath 1.3.0  mutate=None
+[PASS] planted_trunc: sup sigma t^2/(1+t) on t >= ln 50: bound 0.0019648092, grid 0.001246242: True; sup e^-2t (1+t)^8 on t >= ln 2 = 4^8 e^-6 = 162.4475027, bound 162.4475027; sigma t^8: bound 162.4475 >= grid 21.984879: True; integral lemma on W(3, 2) at three t: bound >= quadrature: True
+  (planted_trunc: 0.9 s)
+[PASS] reduce: typed N = conical_limit's A0 + nu^2 A1 + nu^4 A2, and rhoh = N/(sigma^4 G^4) with conical_limit's N at 3 rational points: True; rhoh = N/(sigma^4 G^4) a polynomial in (y, e, sigma, g2) of degree 4 in sigma: True; rhoh(sigma = 0) = -e (y^2 - e)^2/4: True; e* = sigma E1 + ..., E1(y, g2) = -2*y*(g2 + y - 1), E1(4, g2) = -8 (g2 + 3) (#168): True; at (y, e, sigma) = (4, 0, 0): rhoh_e = -64, rhoh_y = rhoh_g = 0: True; rhoh_y(sigma = 0) = -e y (y^2 - e), rhoh_g(sigma = 0) = 0: True; S1 = 16 and Psi = 0 at the base point: True; y' = y(4 - y)/2 - sigma y^2 + e/2 from G' = sigma r, r' = 2r + s: True
+  (reduce: 0.3 s)
+[PASS] series: stages 3..8 solved, no lower-order residue: True; #159's typed table (n <= 6 and a_8,3): True; odd coefficients zero: True; equal to conical_limit.formal_series through nu^8: True; N(F^(8)) has no coefficient below nu^16 ([]), T-degree 4 at nu^16: True; zeta-tilde = sigma (F^2 + 15 - 4C/F - 4 (F^2 + 7) t) + ... (slope in C: -4/F): True
+  (series: 19.2 s)
+[PASS] planted_boot: X = F^(12)(1, 0) as the solution of rhoh(X) = rhoh(X^(12)), comparison F^(8)(1, 0), eta0 = 45, the same bootstrap code: sup_t |X - X-tilde|/W(5, 4) on t in [ln 45, ln 45 + 30] against the bound: F: exact max 1412.0, bound 3.566e+4 (ratio 25.3); p: exact max 1.395e+4, bound 3.263e+5 (ratio 23.4); q: exact max 1.378e+5, bound 1.524e+6 (ratio 11.1); tq: exact max 1.362e+6, bound 1.132e+7 (ratio 8.32)
+  (planted_boot: 8.1 s)
+    Lemma 4 on 300 random points of the box: contained (me 46.93 vs 42.49, piy 4350.0 vs 4354.0, pig 730.7 vs 732.6, S1max 21.15 vs 42.47, dS1y 19.04 vs 76.5, dS1e 3.173 vs 11.5, dS1g 0.005291 vs 0.02341)
+  (F_inf, C, eta0) = (1, 0, 45): box |y - 4| <= 0.285, |e| <= 0.05741, |rhoh_e| >= 42.493; ||z||_(1,1) <= 613.21, ||z||_(4,4) <= 8.8395e+8, ||d||_(4,4) <= 1.4114e+8
+    F : ||X - X^(8)||_(5,4) <= 9.6718e+7;  M_1 = 9.4028, M_2 = 591.0, M_3 = 2.2987e+5
+    p : ||X - X^(8)||_(5,4) <= 8.8503e+8;  M_1 = 46.204, M_2 = 5283.0, M_3 = 2.1033e+6
+    q : ||X - X^(8)||_(5,4) <= 3.8626e+9;  M_1 = 197.5, M_2 = 23671.0, M_3 = 9.1901e+6
+    tq: ||X - X^(8)||_(5,4) <= 6.9315e+10;  M_1 = 1548.1, M_2 = 4.0282e+5, M_3 = 1.6472e+8
+    Lemma 4 on 300 random points of the box: contained (me 46.93 vs 42.49, piy 4350.0 vs 4354.0, pig 730.7 vs 732.6, S1max 21.15 vs 42.47, dS1y 19.04 vs 76.5, dS1e 3.173 vs 11.5, dS1g 0.005291 vs 0.02341)
+  (F_inf, C, eta0) = (1, -2, 45): box |y - 4| <= 0.285, |e| <= 0.05741, |rhoh_e| >= 42.493; ||z||_(1,1) <= 614.95, ||z||_(4,4) <= 8.9325e+8, ||d||_(4,4) <= 1.4272e+8
+    F : ||X - X^(8)||_(5,4) <= 9.7736e+7;  M_1 = 9.8439, M_2 = 601.54, M_3 = 2.3233e+5
+    p : ||X - X^(8)||_(5,4) <= 8.9435e+8;  M_1 = 48.064, M_2 = 5365.5, M_3 = 2.1258e+6
+    q : ||X - X^(8)||_(5,4) <= 3.9033e+9;  M_1 = 205.15, M_2 = 24088.0, M_3 = 9.29e+6
+    tq: ||X - X^(8)||_(5,4) <= 7.0046e+10;  M_1 = 1587.3, M_2 = 4.0812e+5, M_3 = 1.6648e+8
+    Lemma 4 on 300 random points of the box: contained (me 46.95 vs 42.52, piy 3595.0 vs 3599.0, pig 730.2 vs 733.0, S1max 21.16 vs 42.47, dS1y 19.07 vs 76.3, dS1e 3.17 vs 11.49, dS1g 0.009285 vs 0.041)
+  (F_inf, C, eta0) = (1/3, -1, 34): box |y - 4| <= 0.285, |e| <= 0.05597, |rhoh_e| >= 42.52; ||z||_(1,1) <= 365.11, ||z||_(4,4) <= 1.219e+8, ||d||_(4,4) <= 2.2124e+7
+    F : ||X - X^(8)||_(5,4) <= 4.4817e+6;  M_1 = 2.9184, M_2 = 83.549, M_3 = 17641.0
+    p : ||X - X^(8)||_(5,4) <= 4.0722e+7;  M_1 = 13.708, M_2 = 719.92, M_3 = 1.6024e+5
+    q : ||X - X^(8)||_(5,4) <= 1.7815e+8;  M_1 = 58.758, M_2 = 3347.7, M_3 = 7.0434e+5
+    tq: ||X - X^(8)||_(5,4) <= 3.1916e+9;  M_1 = 398.16, M_2 = 52913.0, M_3 = 1.2555e+7
+    Lemma 4 on 300 random points of the box: contained (me 46.92 vs 42.49, piy 6900.0 vs 6908.0, pig 731.0 vs 732.1, S1max 21.14 vs 42.49, dS1y 19.02 vs 76.6, dS1e 3.174 vs 11.49, dS1g 0.002122 vs 0.009394)
+  (F_inf, C, eta0) = (2, 1/2, 71): box |y - 4| <= 0.285, |e| <= 0.05758, |rhoh_e| >= 42.492; ||z||_(1,1) <= 1484.7, ||z||_(4,4) <= 2.7165e+10, ||d||_(4,4) <= 3.8634e+9
+    F : ||X - X^(8)||_(5,4) <= 5.8872e+9;  M_1 = 28.966, M_2 = 6582.0, M_3 = 6.1475e+6
+    p : ||X - X^(8)||_(5,4) <= 5.4356e+10;  M_1 = 154.75, M_2 = 60301.0, M_3 = 5.6758e+7
+    q : ||X - X^(8)||_(5,4) <= 2.3677e+11;  M_1 = 660.39, M_2 = 2.6482e+5, M_3 = 2.4728e+8
+    tq: ||X - X^(8)||_(5,4) <= 4.252e+12;  M_1 = 6485.7, M_2 = 4.6774e+6, M_3 = 4.4398e+9
+[PASS] bounds: every constant finite and positive, |rhoh_e| bounded away from 0 on each box; (1, 0, 45): M_3(theta q) = 1.647e+8; (1, -2, 45): M_3(theta q) = 1.665e+8; (1/3, -1, 34): M_3(theta q) = 1.255e+7; (2, 1/2, 71): M_3(theta q) = 4.44e+9 (the case F_inf < 0 is F -> -F, C -> -C: (-1, 2) is the row (1, -2))
+  (bounds: 17.3 s)
+[PASS] numeric: N = 0 integrated inward from F^(12)(1, 0) at eta = 1000 (mpmath odefun, 30 digits); Theorem A's hypotheses at eta0 = 45: zeta0 = -0.05158, u0 = 0.00098669, e0 = -0.01539: True; max over eta in {45, 60, 100, 200, 400} of |X - X^(2m)|/(eta^(-2m-2) (1 + ln eta)^m) against M_m: F m=1: 6.85 <= 9.4; F m=2: 29.9 <= 591.0; F m=3: 144.0 <= 2.3e+5; p m=1: 26.3 <= 46.2; p m=2: 169.0 <= 5.28e+3; p m=3: 1.08e+3 <= 2.1e+6; q m=1: 100.0 <= 198.0; q m=2: 954.0 <= 2.37e+4; q m=3: 8.05e+3 <= 9.19e+6; tq m=1: 384.0 <= 1.55e+3; tq m=2: 5.38e+3 <= 4.03e+5; tq m=3: 6.0e+4 <= 1.65e+8
+  (numeric: 20.9 s)
+[PASS] o_formula: 2hE, 2hB and w^2 in the theta variables (own code) equal conical_closure.py's hats/pair/EB with d/d eta jets, exactly, at 4 rational points (eta, F, F', F'', F''')
+  (o_formula: 1.6 s)
+[PASS] o_jets: scaled jets J = (G, r, s, s1), p = sigma r, q = sigma s, theta q = sigma s1: X1 = O(nu^2), X2 = O(nu^3), w^2 = O(nu^-2), so rho^3 O+- = sigma Omega2+- with Omega2 regular at J0 = (F, 4F, -8F, 16F), sigma = 0 (denominators nonzero, nu^2 w^2 -> 1/4): True; Omega2+-(J0, 0) = 0, 0; first-order Taylor along the jets of F^(4) with a_4,1 = B free: sigma^2 coefficients 16*(Bs - 5*Fi**3 - 7*Fi) and 64*Fi: True; with the solver's a_4,1 = Fi*(Fi**2 + 7): -64*Fi**3 and 64*Fi (expected -64F^3 and 64F, no C, no T): True
+  (o_jets: 5.4 s)
+[PASS] o_manifold: Xi = rho^3 O/sigma^2 with p = sigma G y, q = sigma G (e - y^2)/2, theta q = sigma G S1(y, e, sigma, G^2), e = sigma e1: even in nu: True; denominators at sigma = 0: [-2*y**9, -y**12, 4*y**4] (nonzero at y = 4): True; nu^2 w^2 -> 1/4; Xi+(G, y, e1, 0) = -Gm*(Gm**2*y**3 - 4*Gm**2*y**2 + 16*Gm**2*y - 3*e1*y + 12*e1 - 6*y**3 + 30*y**2 - 24*y), Xi-(G, y, e1, 0) = 2*Gm*y*(y + 4): at y = 4 they are -64 G^3 and 64 G for every e1: True; the series has e/sigma -> -8*Fi**2 - 24, y -> 4: True; first-order terms along the series: nu^6 coefficients 8*Fi**2*(28*C + 28*Fi**3*T - 11*Fi**3 + 196*Fi*T - 85*Fi) and -24*(4*C + 4*Fi**3*T + 3*Fi**3 + 28*Fi*T - 3*Fi), equal to #172's table row: True
+  (o_manifold: 16.0 s)
+checks: 9 of 9 pass; failed []
+controls (each must exit 1 with its target checks failing):
+[FIRED] --mutate=a41 (takes a_{4,1} = F_inf (F_inf^2 + 8) in the series): exit 1, failed ['series', 'planted_boot', 'bounds', 'numeric', 'o_jets', 'o_manifold'] (beyond the target: ['planted_boot', 'bounds', 'numeric', 'o_manifold'])
+[FIRED] --mutate=a20 (takes a_{2,0} = -F_inf in the series): exit 1, failed ['series', 'planted_boot', 'bounds', 'numeric', 'o_jets', 'o_manifold'] (beyond the target: ['planted_boot', 'bounds', 'numeric', 'o_jets', 'o_manifold'])
+[FIRED] --mutate=rho-sub (builds rhoh with q = sigma G (e + y^2)/2 in place of sigma G (e - y^2)/2): exit 1, failed ['reduce', 'o_manifold'] (beyond the target: ['o_manifold'])
+[FIRED] --mutate=psi-sign (takes e' = +(...)/rhoh_e (wrong sign) in Psi): exit 1, failed ['o_manifold']
+[FIRED] --mutate=o-sign (expects +64 F^3 and -64 F): exit 1, failed ['o_jets', 'o_manifold']
+[FIRED] --mutate=plant-c (the manufactured solution has C + 1/10 while the comparison keeps C): exit 1, failed ['planted_boot']
+[FIRED] --mutate=plant-tr (the truncation bound drops the T^j factor of the sup): exit 1, failed ['planted_trunc', 'planted_boot', 'numeric'] (beyond the target: ['planted_boot', 'numeric'])
+[FIRED] --mutate=boot-lemma (the integral lemma divides by 2k + 40 in place of 2(k - 1) - j/(1 + t0)): exit 1, failed ['planted_trunc', 'planted_boot'] (beyond the target: ['planted_trunc'])
+[FIRED] --mutate=box-c0 (the lower bound of Lemma 4 returns |c0| without subtracting the other terms): exit 1, failed ['bounds']
+[FIRED] --mutate=num-c (starts the integration from F^(12)(1, 1/2) and compares with C = 0): exit 1, failed ['numeric']
+[FIRED] --mutate=o-hat (takes Z = +nu q/2 in the hats): exit 1, failed ['o_formula', 'o_jets', 'o_manifold'] (beyond the target: ['o_jets', 'o_manifold'])
+controls: all fired on their targets
+~/Source/negative-mass/.venv/bin/python notes/warp/theoremB_deriv348.py >  2>  604.56s user 6.28s system 55% cpu 18:19.48 total
+exit 0
