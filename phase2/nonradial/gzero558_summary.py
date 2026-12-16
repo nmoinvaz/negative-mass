@@ -20,7 +20,7 @@ RAW = G.RAW
 MUT_WORDS = ('rate2', 'conj', 'noise', 'synth_mirror', 'synth_jitter', 'synth_nospread', 'synth_noisyroot', 'synth_offsetroot', 'p3_registered', 'p3_shift',
              'drop_cross', 'inL', 'noBW', 'star_off', 'kappa', 'ell', 'qsign', 'reg_missing', 'swapab', 'c2', 'noH0p', 'noi', 'csign', 'drop_H0F', 'Ecut3',
              'root_last', 'root_far', 'variant_shift', 'cls_flip', 'sign_flip', 'count_split', 'ring_shift', 'ring_conj', 'box_shift', 'box_conj', 'box_coarse',
-             'r2_nocenter', 'd_shift', 'dropagree', 'g_scale', 'pred_shift')
+             'r2_nocenter', 'd_shift', 'dropagree', 'same', 'g_scale', 'pred_shift')
 
 
 def is_mutation(name):
@@ -173,6 +173,29 @@ def cmd_s():
     return res
 
 
+K3_RFAR = '28.0'
+K3_CONTRAST = 100.0
+
+
+def cmd_k3(mutate=None, out=None):
+    """K3 (README A5): the contrast of the `kappa` mutation against the unmutated code at r_far = 28, from the stored K2 rows.  Bar: on every
+    row the mutated max |S(28) - S(110)| is at least K3_CONTRAST times the unmutated one.  `same` mutation: the unmutated rows in both roles."""
+    a = json.load(open(os.path.join(G.RUNS, 'K2_none.json')))
+    b = json.load(open(os.path.join(G.RUNS, 'K2_none.json' if mutate == 'same' else 'K2_kappa.json')))
+    ub = {r['key']: r['dev'][K3_RFAR] for r in a['rows']}
+    mt = {r['key']: r['dev'][K3_RFAR] for r in b['rows']}
+    ok = True
+    for k in ub:
+        c = mt[k] / ub[k]
+        good = c >= K3_CONTRAST
+        ok &= good
+        print(f'K3 {k}: r_far 28 mutated {mt[k]:.3e} unmutated {ub[k]:.3e} contrast {c:.3g}  {"ok" if good else "BELOW the bar " + str(K3_CONTRAST)}')
+    print(f'{"PASS" if ok else "FAIL"}  K3 kappa contrast >= {K3_CONTRAST:g} at r_far 28 on {sum(mt[k] / ub[k] >= K3_CONTRAST for k in ub)} of {len(ub)} rows (mutation {mutate})')
+    if out:
+        json.dump(dict(mutate=mutate, contrast={k: mt[k] / ub[k] for k in ub}, ok=ok), open(out, 'w'), indent=1)
+    return 0 if ok else 1
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'checks':
@@ -181,6 +204,9 @@ def main():
         cmd_stars()
     elif cmd == 's':
         cmd_s()
+    elif cmd == 'k3':
+        o = dict(x[2:].split('=', 1) for x in sys.argv[2:] if x.startswith('--') and '=' in x)
+        sys.exit(cmd_k3(o.get('mutate'), o.get('out')))
     else:
         raise SystemExit(__doc__)
 
