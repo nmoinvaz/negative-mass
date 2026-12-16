@@ -6,7 +6,7 @@
   p4                   the scoring of P4 on the c03 stars -> runs/P4.json
   energy               E0 and E1 per E star and the eight E mutations -> runs/ENERGY.md
   g [--fam=F]          g and eta / g^2 of #554's classify_family, reference 0 (reported, no bar) -> runs/G_<fam>.md
-  k3 [--mutate=same]   #558's K3 on runs/K2_none.json and runs/K2_kappa.json
+  k3 [--mutate=same] [--base=K2e]   #558's K3 on runs/K2_none.json and runs/K2_kappa.json (--base=K2e: on K2e_none.json and K2e_kappa.json)
   ladder_keys --fam=F  the ladder stars and the E stars of a family, as JSON
   all                  the tables in this order
 """
@@ -349,9 +349,23 @@ def ladder_keys(fam):
     return sorted(lad, key=lambda k: G.STARS[k]), e
 
 
-def cmd_k3(mutate=None, out=None):
+def cmd_k3(mutate=None, out=None, base='K2'):
     import gzero558_summary as GS
-    return GS.cmd_k3(mutate, out)
+    if base == 'K2':
+        return GS.cmd_k3(mutate, out)
+    a = json.load(open(os.path.join(G.RUNS, f'{base}_none.json')))               # K3 on the rows of another K2 run (K2c04, K2e)
+    b = json.load(open(os.path.join(G.RUNS, f'{base}_none.json' if mutate == 'same' else f'{base}_kappa.json')))
+    ub = {r['key']: r['dev'][GS.K3_RFAR] for r in a['rows']}
+    mt = {r['key']: r['dev'][GS.K3_RFAR] for r in b['rows']}
+    ok = True
+    for k in ub:
+        c = mt[k] / ub[k]
+        ok &= c >= GS.K3_CONTRAST
+        print(f'K3 ({base}) {k}: nominal r_far 28 mutated {mt[k]:.3e} unmutated {ub[k]:.3e} contrast {c:.3g}  {"ok" if c >= GS.K3_CONTRAST else "BELOW the bar " + str(GS.K3_CONTRAST)}')
+    print(f'{"PASS" if ok else "FAIL"}  K3 ({base}) kappa contrast >= {GS.K3_CONTRAST:g} on {sum(mt[k] / ub[k] >= GS.K3_CONTRAST for k in ub)} of {len(ub)} rows (mutation {mutate})')
+    if out:
+        json.dump(dict(mutate=mutate, contrast={k: mt[k] / ub[k] for k in ub}, ok=ok), open(out, 'w'), indent=1)
+    return 0 if ok else 1
 
 
 def main():
@@ -374,7 +388,7 @@ def main():
             cmd_g(f)
         return 0
     if cmd == 'k3':
-        return cmd_k3(o.get('mutate'), o.get('out'))
+        return cmd_k3(o.get('mutate'), o.get('out'), o.get('base', 'K2'))
     if cmd == 'ladder_keys':
         lad, e = ladder_keys(o['fam'])
         print(json.dumps(dict(ladder=lad, energy=e)))

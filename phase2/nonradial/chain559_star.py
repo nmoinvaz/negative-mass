@@ -2,6 +2,7 @@
 
   build --keys=K1,K2 [--mutate=star_off] [--out=F]     S0 and S0b of #558 for the keys; the cubic of S0 runs through the four nearest other snapshots
   kappa --keys=K1,K2 [--k2] [--mutate=kappa] [--out=F] #558's kappa check (K2 with --k2), the reference row is the star 1.1812 of hist/
+  kappa_e --keys=K1 [--mutate=kappa] [--out=F]        K2 with r_m and r_far moved outward by the star's r_edge minus the reference row's
 
 S0's cubic bar applies when two of the four neighbors lie on each side of the star; otherwise it is reported without a bar.  A star filed under
 its label is its own neighbor in #558's `ref_pts`; here it is left out, since the check would compare the star with itself.
@@ -83,8 +84,45 @@ def cmd_build(a):
     return 1 if bad else 0
 
 
+def cmd_kappa_e(a):
+    """K2e: K2 with r_m and the three r_far moved outward by the star's r_edge minus that of the reference row 1.1812 (22.47), so the margins of the
+    reference row hold; the bars and the reference S(110) are K2's.  Rows are keyed by the nominal r_far of K2 so that K3 reads them unchanged."""
+    import numpy as np
+    import realaxis554_star as rs
+    keys = a['keys'].split(',')
+    mut = a.get('mutate')
+    if mut not in (None, 'kappa'):
+        raise SystemExit('mutate: kappa')
+    ref_edge = rs.Star(G.snap_path(1.1812), ell=3).r_edge
+    rows, bad = [], 0
+    for k in keys:
+        al, sg = G.STARS[k], G.start_sigma(k)[0]
+        path = G.snap_path(al)
+        delta = rs.Star(path, ell=3).r_edge - ref_edge
+        sigs = G.K_SIGS + (sg - G.K2_SHIFT,)
+        rm = 20.0 + delta
+        t = time.time()
+        ref = np.array([rs.Star(path, mut=mut, rm=rm, rfar=110.0).scatter(s)['S'] for s in sigs])
+        d, row_ok = {}, True
+        for rf, bar in G.K2_BARS.items():
+            S = np.array([rs.Star(path, mut=mut, rm=rm, rfar=rf + delta).scatter(s)['S'] for s in sigs])
+            d[rf] = float(np.max(np.abs(S - ref)))
+            row_ok = row_ok and d[rf] <= bar
+        rows.append(dict(key=k, alpha=al, sigmas=list(sigs), delta=float(delta), rm=float(rm), dev={str(r): v for r, v in d.items()}, ok=bool(row_ok)))
+        say(f'K2e {k} alpha_0 {al} shift {delta:.4f} r_m {rm:.3f}: ' + ', '.join(f'r_far {r + delta:.2f}: {v:.2e} (bar {G.K2_BARS[r]:g})' for r, v in d.items())
+            + f'  {"both bars met" if row_ok else "a bar FAILS"}  ({time.time() - t:.0f} s)')
+        bad += (not row_ok)
+    if mut:
+        say(f'mutation {mut}: a bar fails (the check fires) on {bad} of {len(rows)} stars; the check is on target when all fire')
+    else:
+        say(f'{"PASS" if not bad else "FAIL"}  K2e unmutated code meets all bars on {len(rows) - bad} of {len(rows)} stars')
+    if a.get('out'):
+        G.dump(a['out'], dict(mutate=mut, check='K2e', bars={str(r): b for r, b in G.K2_BARS.items()}, rows=rows, bad=bad))
+    return 1 if bad else 0
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in ('build', 'kappa'):
+    if len(sys.argv) < 2 or sys.argv[1] not in ('build', 'kappa', 'kappa_e'):
         raise SystemExit(__doc__)
     args = G.args(sys.argv[2:])
-    sys.exit(cmd_build(args) if sys.argv[1] == 'build' else GS.cmd_kappa(args))
+    sys.exit(cmd_build(args) if sys.argv[1] == 'build' else cmd_kappa_e(args) if sys.argv[1] == 'kappa_e' else GS.cmd_kappa(args))
