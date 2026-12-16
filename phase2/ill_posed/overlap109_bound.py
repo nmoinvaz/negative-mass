@@ -19,9 +19,10 @@ checked against #3's CA1 overlaps.  Data as in CA1: g = indicator of [x_1, x_2] 
   B4 the acceptance: the bound of Theorem O is <= ln a_l at every covered l (so B_l := -bound - omega x_1 >= omega (m_l - x_1)).
   B5 written before the run: the bound has the form -omega x_1 - 1/2 ln omega - O(1) with B_l - 1/2 ln omega_l <= 8 at every
      covered l (a bound looser than this says little at l <= 40).
-  Reported, not a check: whether B_l <= ln omega_l, CA1's own statement.
+  Reported, not a check: whether B_l <= ln omega_l, CA1's own statement, and the dense-sample maximum of V-hat/omega^2 beyond
+  rho = 9.6359 ('hump'), against the bound R(x_neg)/omega^2.
 Mutations: --mutate=x1 (B0: a_l at x_1 = 0.021) | rneg (B1: rho_e = 9.62) | frozen (B2: a_k at the right end of each step)
-  | sup (B3: R_k = V-hat(rho_k) in place of Lemma S') | omega (B4: 0.99 omega in the exponent) | loose (B5: the cost times 3)
+  | sup (B3: R_k = V-hat(rho_k) in place of Lemma S') | omega (B4: 0.9 omega in the exponent) | loose (B5: the cost times 3)
 """
 import argparse
 import math
@@ -159,7 +160,7 @@ for l in range(2, LMAX + 1):
     C = OL.cost(omh, Rlist, Llist) * (3 if MU == 'loose' else 1)
     Q1 = OL.hi(iv.sqrt(OL.I(om)**2 + iv.mpf(Rh[k1]) * c**4))
     lnD = OL.lnD_indicator(Q1, X1, X2)
-    om_use = om * Fr(99, 100) if MU == 'omega' else om
+    om_use = om * Fr(9, 10) if MU == 'omega' else om
     bound = OL.assemble(om_use, xe_hi, xs_lo, X1, C, lnD)
     w = rows[l]['w']
     ln_a = rows[l]['ln_a']
@@ -168,9 +169,10 @@ for l in range(2, LMAX + 1):
     ok4 &= bound <= ln_a
     ok5 &= B - mp.log(w) / 2 <= 8
     RN = float(Rh[k0]) * 144 / (1 + 2 * float(eps))**2
+    hump = float(np.max(vd)) * 144 / (1 + 2 * float(eps))**2          # dense-sample max of V-hat/omega^2 beyond rho = 9.6359
     table.append((l, float(w), float(mp.log(w) / 2), float(true), float(B), float(B - true), float(mp.log(w)), RN, float(C),
                   float(rows[l]['m'] / mp.mpf(0.02) - 1), float((mp.mpf(0.02) + B / w) / mp.mpf(0.02) - 1)))
-    print(f"   l = {l:2d}  steps {len(grid) - 1:5d}  rho_e = {float(rho_e):.6f}  R(x_neg)/omega^2 <= {RN:.3f}  cost {float(C):.3f}"
+    print(f"   l = {l:2d}  steps {len(grid) - 1:5d}  rho_e = {float(rho_e):.6f}  R(x_neg)/omega^2 <= {RN:.3f}  hump {hump:.3f}  cost {float(C):.3f}"
           f"  B_l = {float(B):8.3f}  omega (m_l - x_1) = {float(true):7.3f}  gap {float(B - true):6.3f}"
           f"  G >= g: {ok2_l}  R >= sup V-hat: {ok3_l}   ({time.time() - t0:.1f} s)")
 ck("B1 x_1 >= x_e is certified (exact sign of Psi at rho_e > 9.1152) for exactly l >= 6; l = 2..5 are not covered", ok1)

@@ -1,0 +1,33 @@
+overlap109_symbolic.py   unmutated: exit 0  OK  (5 s)
+overlap109_symbolic.py   --mutate=ric     : exit 1  fires  (5 s)  failed: S1 Riccati: W = -psi'/psi has W' = W^2 - (Vh + w^2); g = psi0'/psi0 ha
+overlap109_symbolic.py   --mutate=phi     : exit 1  fires  (4 s)  failed: S2 Phi solves Phi' = a^2 - Phi^2, Phi(0) = G, q = 1 gives a coth(a t),
+overlap109_symbolic.py   --mutate=coth    : exit 1  fires  (5 s)  failed: S3 coth u <= 1 + 1/u (difference e^{2u} - 1 - 2u, series coefficients 
+overlap109_symbolic.py   --mutate=vz      : exit 1  fires  (5 s)  failed: S4 V/c^4 = 8 (2 + eps rho) N_Z/(rho^4 (rho-6)^2) equals the Zerilli V 
+overlap109_symbolic.py   --mutate=nz      : exit 1  fires  (5 s)  failed: S5 N_Z - (1+2 eps) rho^3/8 = -3 rho^2/4 + 9 rho/2 - 9 < 0 for all rho 
+overlap109_symbolic.py   --mutate=deps    : exit 1  fires  (5 s)  failed: S6 V/c^4 increases in eps at fixed rho > 6: N_Z(6 + tau) and d/d eps[(
+overlap109_symbolic.py   --mutate=vplus   : exit 1  fires  (5 s)  failed: S7 V+ = c^2 (c+2)(2+r)/(r (c r - 6)^2) decreases in r on r > r_s (minu
+overlap109_symbolic.py   --mutate=xlow    : exit 1  fires  (5 s)  failed: S8 r^2/(4 (1 + r/2)) <= x(r) <= r^2/4 (derivatives r^2/(2(r+2)) and 2 
+overlap109_symbolic.py   --mutate=om      : exit 1  fires  (4 s)  failed: S9 sqrt(w^2 + R) - w decreases in w; omega x_s >= 3 (1 + 2 eps)/(4 (1 
+overlap109_symbolic.py   --mutate=tail    : exit 1  fires  (5 s)  failed: S10 tail: the two integrals and T = 12 (1+t)/(th^2 (th rT - 6)) + 48 (
+overlap109_symbolic.py   --mutate=P       : exit 1  fires  (4 s)  failed: S11 P(l): V+(s) <= 4 (c+2)(2+s)/s^3 for c s >= 12, and 4 A + 4 B^2 <= 
+overlap109_symbolic.py   --mutate=asm     : exit 1  fires  (4 s)  failed: S12 assembly: -1/2 ln(x_e + 1/(2w)) - w (x_1 - x_s) - C + ln D = -w x_
+overlap109_planted.py    unmutated: exit 0  OK  (5 s)
+overlap109_planted.py    --mutate=frozen  : exit 1  fires  (4 s)  failed: PL1 Lemma S is valid on the planted Riccati solution: G_j >= k/y_j = s
+overlap109_planted.py    --mutate=restart : exit 1  fires  (4 s)  failed: PL2 Lemma S is tight there: G_j <= 1.1 k/y_j for y_j >= 3 y_0
+overlap109_planted.py    --mutate=noR     : exit 1  fires  (4 s)  failed: PL3 Theorem O is valid on the planted ground state: bound <= ln a at o; PL5 the gap varies by < 1 across omega x_1 = 10, 100, 1000 (the bound 
+overlap109_planted.py    --mutate=loose   : exit 1  fires  (4 s)  failed: PL4 the gap ln a - bound is <= 4 at every omega; PL5 the gap varies by < 1 across omega x_1 = 10, 100, 1000 (the bound 
+overlap109_bound.py      unmutated --lmax 16: exit 0  OK  (23 s)
+overlap109_bound.py      --mutate=x1      : exit 1  fires  (23 s)  failed: B0 a_l recomputed equals causal_output.txt at its 8 rows (|m_l - store; B4 acceptance: the bound of Theorem O is <= ln a_l for every covered l
+overlap109_bound.py      --mutate=rneg    : exit 1  fires  (6 s)  failed: B1 x_1 >= x_e is certified (exact sign of Psi at rho_e > 9.1152) for e
+overlap109_bound.py      --mutate=frozen  : exit 1  fires  (24 s)  failed: B2 Lemma S against the exact g: G_k >= g at every grid point with rho_; B3 Lemma S': R_k >= max of V-hat over [y_k, r = 200] (dense sample) at
+overlap109_bound.py      --mutate=sup     : exit 1  fires  (34 s)  failed: B3 Lemma S': R_k >= max of V-hat over [y_k, r = 200] (dense sample) at
+overlap109_bound.py      --mutate=omega   : exit 0  DOES NOT FIRE  (25 s)  failed: 
+overlap109_bound.py      --mutate=loose   : exit 1  fires  (30 s)  failed: B5 B_l - 1/2 ln omega_l <= 8 at every covered l (the bound has the for
+overlap109_uniform.py    unmutated --lmax 16: exit 0  OK  (93 s)
+overlap109_uniform.py    --mutate=loose   : exit 1  fires  (101 s)  failed: U1 K(6) <= 6 (declared before the run)
+overlap109_uniform.py    --mutate=eps     : exit 1  fires  (93 s)  failed: U2 R_U(6) >= R_l at every grid point and K_l <= K(6), l = 6..40
+overlap109_uniform.py    --mutate=omega   : exit 0  DOES NOT FIRE  (92 s)  failed: 
+overlap109_uniform.py    --mutate=P       : exit 1  fires  (108 s)  failed: U4 P(l) = 16 (l^2+l)(2+s)/s^3 + 16/x_1^2 >= sup_{x >= x_1} V-hat for l
+overlap109_uniform.py    --mutate=Ldelta  : exit 1  fires  (87 s)  failed: U5 a_l >= e^{-omega (x_1 + delta)} for every l in [L(delta), 40], delt
+PROBLEMS: [('overlap109_bound.py', 'omega'), ('overlap109_uniform.py', 'omega')]
+exit 1

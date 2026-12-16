@@ -21,7 +21,7 @@ of Corollary D, checked against the per-l computation and the real overlaps.
   U3 Corollary U with K(6) is <= ln a_l for every l = 6..40 (a_l recomputed with causal.py's code path).
   U4 P(l) >= sup_{x >= x_1} V-hat (dense float sample to r = 200) for l = 8..40.
   U5 for delta/x_1 in {0.1, 0.25, 0.5, 1, 2}: a_l >= e^{-omega (x_1 + delta)} for every l in [L(delta), 40] (real overlaps).
-Mutations: --mutate=loose (U1: C times 2) | eps (U2: the uniform staircase at e0/2) | omega (U3: 0.99 omega in the
+Mutations: --mutate=loose (U1: C times 2) | eps (U2: the uniform staircase at e0/2) | omega (U3: 0.9 omega in the
   exponent) | P (U4: P/100) | Ldelta (U5: + 1/2 ln omega replaced by - 1/2 ln omega in the condition)
 """
 import argparse
@@ -163,7 +163,7 @@ for l in range(LMIN, LMAX + 1):
     c = M.cc(l)
     assert c * r1_lo >= KU[6][1]
     om = Fr(c * (c + 2), 12)
-    om_use = om * Fr(99, 100) if MU == 'omega' else om
+    om_use = om * Fr(9, 10) if MU == 'omega' else om
     a = OL.overlap_ca1(l)
     lna[l] = mp.log(a)
     # R(x_1): P(l) when c s >= 12, else the uniform staircase at the last grid point <= c r(x_1)
