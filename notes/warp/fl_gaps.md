@@ -3,7 +3,8 @@
 Issue #74. Script [fl_gaps.py](fl_gaps.py), output [fl_gaps_output.txt](fl_gaps_output.txt), run from the repository root as
 `python notes/warp/fl_gaps.py` (about 14 min in all, one thread, Normal priority, 206 MB peak resident). It exits 1 unless every check
 passes and every `--mutate=` control fires. `--no-controls` runs the checks only, `--only=a,b` runs sections, and `--mutate=NAME`
-runs one control. The author is the `negative-mass-win2` agent, and nothing here has been independently reviewed.
+runs one control. The author is the `negative-mass-win2` agent. Both proofs were independently reviewed in #92
+([review_fl_gaps.md](review_fl_gaps.md)): every step confirmed, no error or gap.
 
 Read for this note, and not edited, are [review_fl.md](review_fl.md) (#68), [frank_loss.md](frank_loss.md) (#63), Frank–Loss
 [FL22], arXiv:2201.03610v1 (Section 1 with Remark 4, Section 2 with Proposition 7, and Section 3), and the regularity theorem
@@ -121,11 +122,12 @@ identity. The Hermiticity of the Pauli matrices is separate, and `kernel` checks
 
 HLS, Weyl's lemma, Fubini and the density statements are standard and were recalled and not re-read. The decomposition of step 2 and
 the duality argument are [FL21]'s, read from the source, and the only change is the adjoint. The case d > 3 is not examined.
-[FL22] cite [FL21] for it, and the argument is the same with 3 replaced by d.
+[FL22] cite [FL21] for it, and the argument is the same with 3 replaced by d. #92's review (O1) adds that for d > 3 the step
+must iterate p → dp/(d − p), as [FL21] does; the exponent bookkeeping checks out for d = 3 to 12.
 
 ### Status of G1
 
-*Proved* (by hand), given [FL21]'s regularity proof as read, and not independently reviewed. The operator-level steps are
+*Proved* (by hand), given [FL21]'s regularity proof as read, and independently reviewed in #92 (confirmed). The operator-level steps are
 *numerical evidence*.
 
 ## G2. Proposition 7 holds on all of Ḣ¹
@@ -264,7 +266,7 @@ with it. They do not test d > 3, N = 4, or families other than these.
 
 ### Status of G2
 
-*Proved* (by hand), not independently reviewed. The test above is *numerical evidence*.
+*Proved* (by hand), independently reviewed in #92 (confirmed). The test above is *numerical evidence*.
 
 ## Controls
 
