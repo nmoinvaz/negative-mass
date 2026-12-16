@@ -1,6 +1,7 @@
 # A radiation-driven mechanism for the slow growing polar modes (#553)
 
-Status: **conjecture**. Nothing here is checked beyond the data the predictions are drawn from.
+Status: **numerical evidence** for E < 0 and for the energy balance at all 21 growing modes found (#557). The threshold predictions
+P2 and P4 are untested, and the sign change above threshold remains a conjecture.
 
 ## The hypothesis
 
@@ -59,7 +60,8 @@ whose width disagrees with Re s beyond the leading-order error.
 Results so far are in `compact_polar.md`'s update paragraphs for #552 (P1 not falsified, P2 not triggered) and #554 (both
 dips are touches with Re s ∝ g², which supports P3; the energy balance is untested) and #555 (negative-energy trapped modes match
 the growing ℓ = 3 zeros one for one), #560 (the four predicted ℓ = 2 modes are growing zeros) and #556 (all nine predicted ℓ = 4, 5
-modes grow; the (σR)^(2ℓ+2) scaling of #556's issue fails).
+modes grow; the (σR)^(2ℓ+2) scaling of #556's issue fails) and #557 (E from the action is negative at all 21 modes, mostly in the
+phantom scalar, and Re s = L/(2|E|) holds to 0.8 %).
 
 
 - #554 tests H on the real axis: resonance widths, time-delay signs, and the coupling's zero near α₀ = 1.181.

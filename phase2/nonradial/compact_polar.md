@@ -463,6 +463,22 @@ suffices at ℓ = 4. Re s does **not** fall with ℓ: a step in ℓ changes it b
 (σR)^(2ℓ+2) (#556's issue, not part of H) fails at every registered mode. Misses: RP as declared (A3 adds RP-L, which passes),
 the known-mode control at 1.30 ℓ = 2 n1, and `p3_registered`, which is not needed at these widths.
 
+*Update from #557 (numerical evidence; `energy557.md`):* the energy of the perturbation is computed from the second-order action,
+independent of the time delay that #555 used for its sign. The Noether current is conserved symbolically. At three complex zeros of
+#6's solver, 2 Re s E(<R) + F(R) = 0 holds at five radii to 9.4×10⁻⁸, 7.8×10⁻⁸ and 2.7×10⁻⁵ (bar 10⁻⁴), and mutations fail it.
+
+| quantity | result at the 21 modes (α₀ = 1.30, 1.10; ℓ = 2 to 5) |
+|---|---|
+| sign of E | negative at all 21 |
+| phantom scalar's share of E | 0.75 to 1.00 (split in #6's gauge) |
+| golden rule −4 L_out/(2E) against Re s | 0.9999 to 1.0079 |
+| A1 (within a factor 3 at 11 of 12 known modes) | met at its limit: 110l2n3 fails only the settled test |
+
+The factor 4 comes from writing the real standing wave as the outgoing mode plus its incoming partner. It was fixed on the planted toy
+after the toy's first P2 failed, and before any real-axis run. The order of the four ℓ = 3 rates at 1.30 is reproduced. They fall
+because the radiated amplitude per unit energy falls ×2.9×10⁶ from n1 to n4, while the flux factor σ² (ℓ+2)!/(ℓ−2)! rises ×167.
+Why it falls is not derived (#563). The polished zeros differ from the stored ones by 1–3×10⁻⁶ relative in Re s.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
