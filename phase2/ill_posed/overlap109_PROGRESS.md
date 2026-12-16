@@ -1,1 +1,2 @@
 - 2026-12-16 23:15 UTC: comparison library, symbolic steps S1-S12 and planted controls PL1-PL5 pass; every mutation fires.
+- 2026-12-16 23:30 UTC: per-l bound (l = 6..40, every CA1 row from l = 8 holds, gap 3.4-3.7 nats) and uniform K(L_0), P(l), L(delta) pass; mutation driver written.
