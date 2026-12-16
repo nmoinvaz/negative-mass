@@ -495,6 +495,19 @@ there are not validated. A `kappa` check now fires (K3 at r_far = 28, a contrast
 fire: P3 `synth_noisyroot`, E `drop_H0F`, E `Ecut3` and M `r2_nocenter`. Whether the minimum is exactly 0 needs the next order in g
 (#564).
 
+*Update from #559 (numerical evidence; `chain559.md`):* c03 below α₀ = 1.15 and c04 both ways from 1.30. Neither has a sign change.
+- **c03:** growing by the root rule and the delay sign at 1.15, 1.1375 and 1.1344. At 1.1344, Im s = 0.5533 is 0.9608 of 1 − ω = 0.5759.
+  The chain stops at its window guard, 0.97 (1 − ω), so P4 holds as far as tested but is not scored to the threshold (#565).
+- **c04:** growing by the delay sign at seven stars from 1.2469 to 1.3031, and by the root rule at 1.3000 only. The other six stars'
+  box counts were skipped for budget. Its g changes sign between 1.2500 and 1.2750 with η < 0 throughout, a third touch.
+
+E < 0 and the golden rule gives 1.0000 at the five stars where #557's code ran. D and S share the snapshots, `tail_coef`, the
+coefficient matrix and the `r_edge` rule. Misses:
+- the chain checks F4, C3, F7 and F11;
+- K2/K3 at c04;
+- the E mutations `drop_H0F` and `Ecut3`, which did not fire;
+- #549's c04 estimate is not a root of D.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
