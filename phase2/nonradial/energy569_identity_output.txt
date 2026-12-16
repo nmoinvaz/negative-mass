@@ -2,38 +2,45 @@ $ python energy569_identity.py --cache=/tmp
 [toy] 557 checks reproduced: P = P^+ YES, Noether identity YES  0s
 [toy] C1 sesquilinear mode identity on all 9 blocks: YES  (0 nonzero entries)  0s
 [toy] C3 x > a: phi-chi entries 0 (need 0); phi block = -sg/2 (phi^2 V + phi_t^2 + phi_x^2) YES; negative at sg = +1: YES  -> YES
-[star] 557 checks reproduced: P = P^+ YES, Noether identity YES  4s
-[star] C1 sesquilinear mode identity on all 9 blocks: YES  (0 nonzero entries)  4s
-C2 centre: j = O(r^5) (need > 0), e = O(r^4) (need > -1) for u = O(r^2), u_r = O(r): YES  6s
+[toy] C5 time reversal (t -> -t, sign flip of fields ()): YES  (0 coefficients change)
+[star] 557 checks reproduced: P = P^+ YES, Noether identity YES  5s
+[star] C1 sesquilinear mode identity on all 9 blocks: YES  (0 nonzero entries)  6s
+C2 centre: j = O(r^5) (need > 0), e = O(r^4) (need > -1) for u = O(r^2), u_r = O(r): YES  10s
 C3 vacuum: metric-scalar entries of E, J 0 (need 0); scalar block of E = eps/2 (positive form) YES; negative at eps = -1, a > w: YES  -> YES
+[star] C5 time reversal (t -> -t, sign flip of fields (1, 5)): YES  (0 coefficients change)
 C4 algebra: |W_out(s_*)/W_out(s0)|^2 = 4 |B(s_*)/B(s0)|^2 YES; S(s0) = -S_bg(s0) YES; eta = F_open/(-2(E + E_cl)) YES  -> YES
-RESULT PASS mutation=None  7s
+RESULT PASS mutation=None  10s
 exit 0
 
 $ python energy569_identity.py --cache=/tmp --mutate=kinE   (lines with NO, and the result)
 [toy] C1 sesquilinear mode identity on all 9 blocks: NO  (2 nonzero entries)  first ((0, 0), 'p**2*q*sg + p*q**2*sg')  0s
-[star] C1 sesquilinear mode identity on all 9 blocks: NO  (5 nonzero entries)  first ((0, 0), '(b*p**2*q*r**2 + b*p*q**2*r**2)/(16*pi*a)')  5s
-RESULT FAIL mutation=kinE  8s
+[star] C1 sesquilinear mode identity on all 9 blocks: NO  (5 nonzero entries)  first ((0, 0), '(b*p**2*q*r**2 + b*p*q**2*r**2)/(16*pi*a)')  7s
+RESULT FAIL mutation=kinE  11s
 exit 1
 
 $ python energy569_identity.py --cache=/tmp --mutate=dropNr   (lines with NO, and the result)
-[star] C1 sesquilinear mode identity on all 9 blocks: NO  (42 nonzero entries)  first ((0, 0), '(-6*pi*Lambda*P0**4*a*b*epsilon*p*r**2 + 6*pi*Lambda*P0**4*a*b*epsilon*q*r**2 + 4*pi*P0**6*a*b*epsil')  5s
-RESULT FAIL mutation=dropNr  7s
+[star] C1 sesquilinear mode identity on all 9 blocks: NO  (42 nonzero entries)  first ((0, 0), '(-6*pi*Lambda*P0**4*a*b*epsilon*p*r**2 + 6*pi*Lambda*P0**4*a*b*epsilon*q*r**2 + 4*pi*P0**6*a*b*epsil')  7s
+RESULT FAIL mutation=dropNr  10s
 exit 1
 
 $ python energy569_identity.py --cache=/tmp --mutate=twoq   (lines with NO, and the result)
 [toy] C1 sesquilinear mode identity on all 9 blocks: NO  (6 nonzero entries)  first ((0, 0), 'V*p*sg/2 - V*q*sg/2 + p**2*q*sg/2 - p*q**2*sg/2')  0s
-[star] C1 sesquilinear mode identity on all 9 blocks: NO  (53 nonzero entries)  first ((0, 0), '(P0**2*b*epsilon*omega**2*p*r**2 - P0**2*b*epsilon*omega**2*q*r**2)/(8*a)')  7s
-RESULT FAIL mutation=twoq  12s
+[star] C1 sesquilinear mode identity on all 9 blocks: NO  (53 nonzero entries)  first ((0, 0), '(P0**2*b*epsilon*omega**2*p*r**2 - P0**2*b*epsilon*omega**2*q*r**2)/(8*a)')  9s
+RESULT FAIL mutation=twoq  13s
 exit 1
 
 $ python energy569_identity.py --cache=/tmp --mutate=epsign   (lines with NO, and the result)
 [toy] C3 x > a: phi-chi entries 0 (need 0); phi block = -sg/2 (phi^2 V + phi_t^2 + phi_x^2) NO; negative at sg = +1: NO  -> NO
 C3 vacuum: metric-scalar entries of E, J 0 (need 0); scalar block of E = eps/2 (positive form) NO; negative at eps = -1, a > w: NO  -> NO
-RESULT FAIL mutation=epsign  7s
+RESULT FAIL mutation=epsign  11s
 exit 1
 
 $ python energy569_identity.py --cache=/tmp --mutate=mirror   (lines with NO, and the result)
 C4 algebra: |W_out(s_*)/W_out(s0)|^2 = 4 |B(s_*)/B(s0)|^2 NO; S(s0) = -S_bg(s0) NO; eta = F_open/(-2(E + E_cl)) YES  -> NO
-RESULT FAIL mutation=mirror  7s
+RESULT FAIL mutation=mirror  11s
+exit 1
+
+$ python energy569_identity.py --cache=/tmp --mutate=noGflip   (lines with NO, and the result)
+[star] C5 time reversal (t -> -t, sign flip of fields (1, 5)): NO  (12 coefficients change)
+RESULT FAIL mutation=noGflip  13s
 exit 1

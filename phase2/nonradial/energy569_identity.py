@@ -20,12 +20,16 @@ C3  Vacuum exterior (P0 = P1 = 0): the metric-scalar entries of E and J vanish, 
 C4  Algebra of the rate formula (energy569.md, theorem B): with W_in = A(s)(s - s_*), W_out = B(s)(s - s_m), s_* = eta + i sig,
     s0 = i sig and the mirror zero s_m = -conj(s_*): |W_out(s_*)|^2 / |W_out(s0)|^2 = 4 |B(s_*)|^2 / |B(s0)|^2, S(s0) = -B(s0)/A(s0),
     and the exact rate eta = F_open / (2 |E(<R) + E_cl(>R)|) from 2 eta E(<R) + F(R) = 0 and F = F_open + 2 eta E_cl(>R).
+C5  Time reversal of the star's rows: t -> -t with H1 -> -H1 and G -> -G maps P to itself, i.e.
+    c[I,J,m,n] (-1)^m sgn_I sgn_J = c[I,J,m,n] for every coefficient (sgn = -1 on H1 and G).  Then u(t) -> T u(-t) maps a mode at
+    s to one at -s, and with complex conjugation a mode at s to one at -conj(s).  Toy: t -> -t alone (no first time derivatives).
 Mutations (each must exit 1):
   kinE    flips the sign of the u_t-u_t block of E (the kinetic part of the energy): C1 fails.
   dropNr  drops the N^r part of j: C1 fails.
   twoq    replaces p + q by 2 q (the factor of e^{2st} in place of e^{(conj s1 + s2)t}): C1 fails.
   epsign  replaces eps by -eps in the C3 sign check (a canonical scalar): the stated negative sign fails.
   mirror  puts the zero of W_out at conj(s_*) instead of -conj(s_*): the factor 4 of C4 fails.
+  noGflip leaves G unflipped in C5: the time-reversal check fails.
 Usage:  python energy569_identity.py [--mutate=NAME] [--rows=FILE] [--cache=DIR] [--only=toy]
 Exit 0 when every check passes, 1 when one fails.
 """
@@ -41,7 +45,7 @@ sys.path.insert(0, HERE)
 import energy557_current as EC
 
 T0 = time.time()
-MUTS = (None, 'kinE', 'dropNr', 'twoq', 'epsign', 'mirror')
+MUTS = (None, 'kinE', 'dropNr', 'twoq', 'epsign', 'mirror', 'noGflip')
 
 
 def tidy(z):
@@ -209,6 +213,15 @@ def check_c3_toy(E, J, syms, mut):
     return ok
 
 
+def check_c5(label, c, flip, mut):
+    sgn = [-1 if (i in flip and not (mut == 'noGflip' and i == max(flip))) else 1 for i in range(max(k[0] for k in c) + 1)]
+    bad = [k for k, v in c.items() if tidy(v*(-1)**k[2]*sgn[k[0]]*sgn[k[1]] - v) != 0]
+    ok = not bad
+    print('[%s] C5 time reversal (t -> -t, sign flip of fields %s): %s  (%d coefficients change)' % (
+        label, flip, 'YES' if ok else 'NO', len(bad)), flush=True)
+    return ok
+
+
 def check_c4(mut):
     eta, sig = sp.symbols('eta sigma', positive=True)
     A, B = sp.Function('A'), sp.Function('B')
@@ -244,6 +257,7 @@ def main(argv):
     o1, c, E, J = check_c1('toy', sysm, rows, bg, mut)
     ok &= o1
     ok &= check_c3_toy(E, J, syms, mut)
+    ok &= check_c5('toy', c, (), None)
     if arg.get('only') != 'toy':
         rp = arg.get('rows')
         if not rp:
@@ -257,6 +271,7 @@ def main(argv):
         ok &= o1
         ok &= check_c2(E, J, syms)
         ok &= check_c3_star(E, J, syms, mut)
+        ok &= check_c5('star', c, (1, 5), mut)
     ok &= check_c4(mut)
     print('RESULT %s mutation=%s  %.0fs' % ('PASS' if ok else 'FAIL', mut, time.time() - T0), flush=True)
     return 0 if ok else 1
