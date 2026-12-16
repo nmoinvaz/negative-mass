@@ -23,6 +23,7 @@ import numpy as np
 R = chain559_lib.R559
 VARIANTS = ('rm20', 'rm28', 'rm44', 'rfar80', 'rfar150', 'gauss6', 'gauss10', 'mesh_half', 'r00_1e-3', 'r00_5e-3')
 ANCHOR = {'c03': 'c03_1.1500', 'c04': 'c04_1.3000'}
+RV_MUTATE = False
 E_MUT = ('swapab', 'c2', 'noH0p', 'noi', 'csign', 'drop_H0F', 'Ecut3', 'noBW')
 
 
@@ -62,6 +63,24 @@ def t_member(d):
                 omega1=d['one_minus_omega'])
 
 
+def rv_of(key, r):
+    """#556's ladder verdict `rv`.  cand writes it only with its in-process variants; without them it is rebuilt from the ten T jobs of the star (same rule)."""
+    if r.get('rv') is not None:
+        return r['rv']
+    tv = [t_member(load(t_file(key, v))) for v in VARIANTS]
+    if any(m is None for m in tv):
+        return None
+    mid = r['ladder'][1]
+    mem = [dict(m) for m in tv]
+    if RV_MUTATE:
+        mem[0]['eta'] += 3 * abs(mid['eta'])
+    cls = {member_class(m) for m in mem}
+    ok = len(cls | {member_class(mid)}) == 1 and cls <= {'growing', 'decaying'}
+    eta = [m['eta'] for m in mem] + [mid['eta']]
+    rng = max(eta) - min(eta)
+    return dict(ok=bool(ok), eta_range=float(rng), resolved=bool(ok and abs(mid['eta']) > 3 * rng), classes=sorted(cls), source='T variants')
+
+
 def ladder_of(key):
     """(S class from the ladder or None, resolved, middle member, notes)"""
     r = load(os.path.join(G.RUNS, f'R1_{key}.json'))
@@ -70,10 +89,10 @@ def ladder_of(key):
     mid = r['ladder'][1]
     c = member_class(mid)
     ok1 = bool(r.get('r1', {}).get('ok'))
-    rv = r.get('rv')
+    rv = rv_of(key, r)
     if rv is None:
         return 'undetermined', False, mid, 'ladder %s, no variants' % ('ok' if ok1 else 'failed')
-    vc = {member_class(v) for v in r['variants']}
+    vc = set(rv['classes']) if rv.get('classes') else {member_class(v) for v in r['variants']}
     resolved = bool(ok1 and rv.get('resolved'))
     robust = vc == {c}
     cls = c if (resolved and robust) else 'undetermined'
@@ -144,7 +163,7 @@ def cmd_stars(fam):
         if u['S'] != w['S']:
             out.append(f'\nBRACKET S ({u["alpha"]:.4f}, {w["alpha"]:.4f}) class {u["S"]} -> {w["S"]}')
     txt = '\n'.join(out) + '\n'
-    open(os.path.join(G.RUNS, f'STARS_{fam}.md'), 'w').write(txt)
+    open(os.path.join(G.RUNS, f'STARS_{fam}{"__m_rv_shift" if RV_MUTATE else ""}.md'), 'w').write(txt)
     print(txt)
     return rows
 
@@ -231,7 +250,8 @@ def cmd_energy():
             continue
         first = first or b
         r1 = load(os.path.join(G.RUNS, f'R1_{b}.json'))
-        resolved = bool(r1 and r1.get('rv', {}).get('resolved') and r1.get('r1', {}).get('ok'))
+        rv = rv_of(b, r1) if r1 else None
+        resolved = bool(rv and rv.get('resolved') and r1.get('r1', {}).get('ok'))
         E = e['E']['E']
         good = abs(e['ratio'] - 1) <= G.GOLDEN_BAR
         e1 = ('pass' if (E < 0 and good) else 'FAIL') if resolved else ('E < 0 ' + ('yes' if E < 0 else 'NO') + '; ratio reported (C-S not resolved)')
@@ -374,6 +394,10 @@ def main():
     if cmd == 'checks':
         return cmd_checks()
     if cmd == 'stars':
+        global RV_MUTATE
+        if o.get('mutate') not in (None, 'rv_shift'):
+            raise SystemExit('mutate: rv_shift')
+        RV_MUTATE = o.get('mutate') == 'rv_shift'
         for f in ([o['fam']] if 'fam' in o else ['c03', 'c04']):
             cmd_stars(f)
         return 0
