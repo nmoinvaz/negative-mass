@@ -33,7 +33,10 @@ import compact_polar_upper552 as U  # noqa: E402
 
 M, F, C, CP, say = U.M, U.F, U.C, U.CP, U.say
 
-SRC_C04 = M.ZEROS["c04"]["s"]
+# c04: the root of #6's D at alpha_0 = 1.30 that #549's polish found (rtol 1e-12, tol 1e-14).  The fit estimate C04 that follow518 carries as the source value
+# lies 6.04e-10 below it in Im s and is not a root of D.
+Z549 = json.load(open(os.path.join(R559, "hist", "Z549_c04.json")))["variants"][0]["s"]
+SRC_C04 = complex(*Z549)
 FAMILY = dict(name="c03")
 WAIVE = U.WAIVE_RE                                  # the box is waived at |Re s| >= 1e-7 (#552)
 A6_ZEROS = ("c03_115", "c04")                       # chains that use the smaller smallest step
@@ -59,6 +62,7 @@ def p9(al):
 
 def register():
     M.ZEROS["c03_115"] = dict(s=stored_c03()[1.15], src="I518-rpi5 runs/track_c03_down.json, the accepted star at 1.15")
+    M.ZEROS["c04"] = dict(s=SRC_C04, src="I549-rpi5 data/c04p/Z.json (root of #6's D at rtol 1e-12), copied to hist/Z549_c04.json")
     F.PLANTS["P5"] = U.p5
     F.PLANTS["P7b"] = U.p7b
     F.PLANTS["P9"] = p9
