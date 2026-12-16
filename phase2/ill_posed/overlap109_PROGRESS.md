@@ -1,0 +1,1 @@
+- 2026-12-16 23:15 UTC: comparison library, symbolic steps S1-S12 and planted controls PL1-PL5 pass; every mutation fires.
