@@ -20,7 +20,7 @@ RAW = G.RAW
 MUT_WORDS = ('rate2', 'conj', 'noise', 'synth_mirror', 'synth_jitter', 'synth_nospread', 'synth_noisyroot', 'synth_offsetroot', 'p3_registered', 'p3_shift',
              'drop_cross', 'inL', 'noBW', 'star_off', 'kappa', 'ell', 'qsign', 'reg_missing', 'swapab', 'c2', 'noH0p', 'noi', 'csign', 'drop_H0F', 'Ecut3',
              'root_last', 'root_far', 'variant_shift', 'cls_flip', 'sign_flip', 'count_split', 'ring_shift', 'ring_conj', 'box_shift', 'box_conj', 'box_coarse',
-             'r2_nocenter', 'd_shift', 'dropagree', 'same', 'g_scale', 'pred_shift')
+             'r2_nocenter', 'd_shift', 'dropagree', 'same', 'g_scale', 'pred_shift', 'ray_import')
 
 
 def is_mutation(name):
@@ -44,10 +44,10 @@ def last_line(name):
 
 def jobs():
     names = []
-    for lst in ('A.txt', 'B2.txt'):
+    for lst in ('A.txt', 'B2.txt', 'B3.txt'):                        # B3 reruns the D side of B2 from D_U1 on (README A6)
         p = os.path.join(RAW, 'lists', lst)
         if os.path.exists(p):
-            names += [x.split('|', 1)[0] for x in open(p) if x.strip()]
+            names += [x.split('|', 1)[0] for x in open(p) if x.strip() and x.split('|', 1)[0] not in names]
     return names
 
 
@@ -58,6 +58,8 @@ def meaning(name, rc):
         return 'blocked (a dependency did not exit 0)'
     if rc in (2, 11, 137, 143) and not name.startswith('K_'):
         return 'CRASH (no verdict)'
+    if name in ('P4_none_r2', 'P4_p3_shift_r2'):
+        return 'superseded: ran the ray D (README A6; see %s)' % name.replace('_r2', '_r3')
     if name in ('P2_rate2', 'P2_conj', 'P2_noise') and rc_of('P2_none') != 0:
         return 'exit %d, not counted (P2_none failed; see P2L_%s)' % (rc, name.split('_', 1)[1])      # README A4
     if is_mutation(name):
