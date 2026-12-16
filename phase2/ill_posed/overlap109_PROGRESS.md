@@ -1,3 +1,4 @@
 - 2026-12-16 23:15 UTC: comparison library, symbolic steps S1-S12 and planted controls PL1-PL5 pass; every mutation fires.
 - 2026-12-16 23:30 UTC: per-l bound (l = 6..40, every CA1 row from l = 8 holds, gap 3.4-3.7 nats) and uniform K(L_0), P(l), L(delta) pass; mutation driver written.
 - 2026-12-16 23:45 UTC: note drafted; first mutation pass: 37 of 39 fire, the two 0.99 omega mutations do not act at l <= 16 and are replaced by 0.9 omega (rerun pending).
+- 2026-12-16 23:51 UTC: note complete (Theorem O, Corollaries U, D, G, N, proposed text); omega mutations at 0.9 omega; bound and uniform outputs rerun, unchanged but for the hump column.
