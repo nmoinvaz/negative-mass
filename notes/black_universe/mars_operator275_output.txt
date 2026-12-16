@@ -1,0 +1,29 @@
+[PASS] K0a: L_xi g = 0 for xi = kappa (V d_V - U d_U), n = 2 and n = 3, general r(Pi), F(Pi)
+[PASS] K0b: -2 e^(-F) dV dU with e^(-F) = A/(2 kappa^2 Pi) is A(-dt^2 + ds^2), ds = d rho/A: g_tt = -A(s), g_ss = A(s), g_ts = 0
+[PASS] K1a: nabla_l l = kappa_l l on U = 0 with kappa_l = kappa (n = 2), kappa (n = 3), other components [0, 0, 0, 0]
+[PASS] K1b: s_l(X_A) = [0, 0] (n = 2), [0, 0, 0] (n = 3)
+[PASS] K1c: <k, tr_h N^l> = 0 (n = 2, from the definition of N with the Riemann tensor of the chart)
+[PASS] K1d: theta_k = -4*r1*exp(F0)/(kappa*r0) (n = 2), -6*r1*exp(F0)/(kappa*r0) (n = 3); expected -2 n e^F0 r1/(kappa r0)
+  Mars side: L psi = 2*psi*r1*exp(F0)/r0 (n = 2), 3*psi*r1*exp(F0)/r0 (n = 3)
+[PASS] K2a: theta_l(eta = 0) = 0; d theta_l/d eta = -2*V0*kappa*r1/r0 (n = 2), -3*V0*kappa*r1/r0 (n = 3), independent of the rescaling q
+  direct side: delta theta_l = 2*psi*r1*exp(F0)/r0 (n = 2), 3*psi*r1*exp(F0)/r0 (n = 3), eta = -psi*exp(F0)/(V0*kappa)
+[PASS] K2b: direct variation minus [Mars12] Eq. (11): n = 2: 0, n = 3: 0
+[PASS] K3a: d_V (L_xi r)|_(U=0) for xi = eta d_U: -eta*r1 = -eta r1, r1 = d_Pi r(0) = R'(rho_h) rho'(0)
+[PASS] K3b: lemma: delta theta_l = n kappa V0 (-eta r1)/r0 at eta = zeta^U gives 2*psi*r1*exp(F0)/r0; minus Mars side: 0
+[PASS] K4a: g(l,k) = -2, Ric_VV|_(U=0) = 0; Ein(l,k) = 2*(-2*r0*r1*exp(F0) + 1)/r0**2; [Mars12] Cor. 1: Scal_h + kappa theta_k = 2*(-2*r0*r1*exp(F0) + 1)/r0**2; difference 0
+  geometry gives W_h = Ein(l,k)/2 = (-2*r0*r1*exp(F0) + 1)/r0**2 = 1/r0^2 - 2 e^F0 r1/r0, and e^F0 r1 = kappa R'(rho_h) in the members
+[PASS] K5 c = -1 p1=1: L psi (psi = 1): Mars 0, direct 0, lemma 0, static 2 kappa R'/R 0; W_h: geometry 1.00000000000000, [BF06] potential 1.00000000000000; chart identities True
+[PASS] K5 c = -1 p1=2/5: L psi (psi = 1): Mars 0, direct 0, lemma 0, static 2 kappa R'/R 0; W_h: geometry 1.00000000000000, [BF06] potential 1.00000000000000; chart identities True
+[PASS] K5 c = -3/2 p1=1: L psi (psi = 1): Mars 0.335970344890629, direct 0.335970344890629, lemma 0.335970344890629, static 2 kappa R'/R 0.335970344890629; W_h: geometry 0.560617408359479, [BF06] potential 0.560617408359479; chart identities True
+[PASS] K5 c = -3/2 p1=2/5: L psi (psi = 1): Mars 0.335970344890629, direct 0.335970344890629, lemma 0.335970344890629, static 2 kappa R'/R 0.335970344890629; W_h: geometry 0.560617408359479, [BF06] potential 0.560617408359479; chart identities True
+[PASS] K5 Schwarzschild (2M = 1) p1=1: L psi (psi = 1): Mars 1.00000000000000, direct 1.00000000000000, lemma 1.00000000000000, static 2 kappa R'/R 1.00000000000000; W_h: geometry 0, [BF06] potential 0; chart identities True
+[PASS] K5 Schwarzschild (2M = 1) p1=2/5: L psi (psi = 1): Mars 1.00000000000000, direct 1.00000000000000, lemma 1.00000000000000, static 2 kappa R'/R 1.00000000000000; W_h: geometry 0, [BF06] potential 0; chart identities True
+
+  member table (psi = 1, n = 2): kappa, R'(rho_h), r_h = R(rho_h), L psi = 2 kappa R'/r_h, W_h = V(phi_h)
+  c = -1                   kappa = 0.636619772368  R' = 0  r_h = 1.00000000000  L psi = 0  W_h = 1.00000000000
+  c = -3/2                 kappa = 0.551681678846  R' = 0.321577746043  r_h = 1.05609648896  L psi = 0.335970344891  W_h = 0.560617408359
+  Schwarzschild (2M = 1)   kappa = 0.500000000000  R' = 1.00000000000  r_h = 1.00000000000  L psi = 1.00000000000  W_h = 0
+[PASS] K6: EF chart (f = 0): nabla_l l components [F1/2, 0, 0, 0], s = [0, 0], theta_l = 0, theta_k = -4*Derivative(R(rr), rr)/R(rr); direct psi d_rho theta_l = F1*psi*Derivative(R(rr), rr)/R(rr), -kappa theta_k psi/2 = F1*psi*Derivative(R(rr), rr)/R(rr)
+[PASS] K6b: EF chart: L psi = 2*kk*psi*Derivative(R(rr), rr)/R(rr) = n kappa R'/R psi (n = 2, f' = 2 kappa), the Kruskal chart's number
+
+19 checks, 19 pass; failed: []; mutation None
