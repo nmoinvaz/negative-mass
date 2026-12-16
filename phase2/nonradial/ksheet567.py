@@ -5,14 +5,16 @@ D of #520's ray (compact_polar_branch520_proj's RayProblem2, imported unchanged 
 is even in k, so the s plane folds the two sheets together and every root path is sqrt-singular at k = 0.  The tracker takes z = k as the unknown.  With k^2 = x + i eta,
 x = a^2 - b^2 and eta = 2 a b = 2 Re s (1 + O(k^2)):  Im s - (1 - w) = -x/2 + O(k^4).
 
-  track --fam=c03|s1 [--alphas=A,B,...] [--end=A] [--limit=SEC] --out=F   follow the zero from the stored roots down in alpha_0 (c03: adaptive from 1.1281, s1: the control list)
+  seed --kind=c03|s1 --out=F                                               the stored roots that start a track (#565's keys; #520's tracks)
+  track --fam=c03|s1 --seeds=F [--alphas=A,B,..] [--end=A] [--limit=SEC] --out=F   follow the zero down in alpha_0 (c03: adaptive from 1.1281; s1: the listed stars)
   report --track=F                                                         the (a, b, x, eta, Re s, Im s / (1 - w)) table and the registered readings of P4 and P2
-  keys --track=F --out=F                                                   the star keys of the T and E jobs (stars with Im s < 1 - w)
-  selftest [--case=A|B|C] [--mutate=M]                                     planted truth: the same tracker on a synthetic D of known zero path (no PDE)
-  ctrl-roots --out=F                                                       the stored roots of s1 (#520, #527, #538) at the control stars
+  keys --track=F --out=F                                                   the star keys of the T and E jobs (determinate stars with Im s < 1 - w)
+  ctrl --track=F --stored=F [--mutate=ctrl_offset]                         the s1 control against #520's stored roots and crossing
+  selftest [--mutate=M]                                                    planted truth: the same tracker on a synthetic D of known zero path (no PDE)
 
 Mutations (--mutate=): eta_sign (class from -Re s), swap_ab (x and eta built from k with a and b exchanged), no_theta (theta fixed at 0.6), s_plane (secant in s),
-start_shift (the start-root check against a root moved by 3e-8), variant_noop (the variants repeat the base), ctrl_offset (the control compared against a root moved by 3e-6).
+start_shift (the start-root check against a root moved by 3e-8), variant_noop (the variants repeat the base), ctrl_offset (the control compared against a root moved by 3e-6;
+ctrl only), swap_ab on ctrl (the stored kind of the control bracket exchanged).
 Environment: scripts/env567.sh of the raw folder (CP_SNAP = stars559/snap for c03; stars567/snap_s1 for s1)."""
 import argparse
 import cmath
@@ -233,7 +235,7 @@ class RealBackend:
         self.T.FOLLOW = X.F.follow_of(alpha)
         ident = self.T.star_identity(alpha, st, ac)
         self.cache[round(alpha, 7)] = st
-        return dict(spec=spec, w=float(st.w), ident=ident, r_m=float(st.R) if False else None)
+        return dict(spec=spec, w=float(st.w), ident=ident)
 
     def problem(self, alpha, theta=THETA0, nsc=NSC0, zscale=1.0, v=None):
         st = self.cache[round(alpha, 7)]
@@ -298,7 +300,7 @@ class PlantedBackend:
         return {"A": None, "B": "a", "C": "b", "D": "a", "E": None}[self.case]
 
     def star(self, alpha):
-        return dict(spec=f"planted{alpha:.5f}", w=self.w_of(alpha), ident=dict(ok=True), r_m=None)
+        return dict(spec=f"planted{alpha:.5f}", w=self.w_of(alpha), ident=dict(ok=True))
 
     def problem(self, alpha, theta=THETA0, nsc=NSC0, **kw):
         return PlantedP(self, alpha, theta, nsc)
@@ -562,8 +564,8 @@ def cmd_track(a):
 # ---------------------------------------------------------------------------------------------------------------
 # seeds, report, keys, control, selftest
 # ---------------------------------------------------------------------------------------------------------------
-R565 = os.environ.get("R565") or os.path.expanduser("~/Source/negative-mass-raw/I565-rpi5")
-R520 = os.environ.get("R520") or os.path.expanduser("~/Source/negative-mass-raw/I520-rpi5")
+R565 = os.path.expanduser("~/Source/negative-mass-raw/I565-rpi5")     # read-only sources of the stored roots (env567.sh points R520 at this task's folder)
+R520 = os.path.expanduser("~/Source/negative-mass-raw/I520-rpi5")
 
 
 def cmd_seed(a):
@@ -658,6 +660,8 @@ def cmd_ctrl(a):
         chk.append((f"C1 root at {x['alpha']}", "PASS" if good else "FAIL", ds, BAR_CTRL))
     br = d.get("brackets", [])
     b = br[0] if br else None
+    if b and a.mutate == "swap_ab":                  # the kind read with a and b exchanged: C3 must fail
+        b = dict(b, kind={"a": "b", "b": "a"}.get(b["kind"], b["kind"]))
     c2 = bool(b and b["class_hi"] == "growing" and b["class_lo"] == "decaying" and 1.0125 <= b["alpha_lo"] and b["alpha_hi"] <= 1.0126 + 1e-9 and b["width"] <= 2e-5 + 1e-9)
     c3 = bool(b and b["kind"] == "a" and b["hi"]["ratio"] > 1 and b["lo"]["ratio"] > 1)
     chk.append(("C2 bracket inside #520/#527 (1.0125, 1.0126), width <= 2e-5", "PASS" if c2 else "FAIL", b["width"] if b else None, 2e-5))
