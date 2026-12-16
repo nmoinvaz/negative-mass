@@ -323,8 +323,10 @@ def cmd_checks():
             m = 'not run'
         elif rc == 4:
             m = 'blocked'
+        elif rc == 5:
+            m = 'budget-skipped (A6)' + ('; released as %s_rel (A8)' % n if f'{n}_rel' in exp else '')
         elif want is None:
-            m = f'exit {rc}; read from the table (E mutation: fires when E0 or E1 fails)'
+            m = f'exit {rc}; no declared code (reported from its own table: README A4, P2 and the E table)'
         elif want == 0:
             m = 'pass' if rc == 0 else ('FAIL' if rc == 1 else 'CRASH')
         else:
