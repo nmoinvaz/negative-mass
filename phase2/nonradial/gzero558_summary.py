@@ -175,6 +175,134 @@ def cmd_s():
     return res
 
 
+KEYS = ('U1', 'U0', 'U2', 'G0')
+
+
+def load(path):
+    return json.load(open(path)) if os.path.exists(path) else None
+
+
+def r1_of(key):
+    """(R1 record of the S ladder, its middle member, resolved flag)"""
+    r = load(os.path.join(G.RUNS, f'R1_{key}.json'))
+    if not r or not r.get('ladder'):
+        return None, None, False
+    return r, r['ladder'][1], bool(r.get('rv', {}).get('resolved')) and bool(r.get('r1', {}).get('ok'))
+
+
+def d_class(key):
+    import gzero558_cls  # noqa: F401
+    import compact_polar_touch551_cls as C
+    r = G.d_record(key)
+    if r is None:
+        return None, None, None
+    cls, ck = C.decide(r, None)
+    return cls, r, ck
+
+
+def cmd_energy():
+    """E1 and E0 per star: E, L_out, the golden-rule Re s against the measured -eta of the S pole.  Bar (README E1): E < 0 and
+    |pred / measured - 1| <= GOLDEN_BAR where C-S is resolved; at G0 the ratio is reported without a bar"""
+    out = ['| star | alpha_0 | C-S resolved | Re s (S, -eta) | E | L_out | Re s pred = -L_out/(2E) | pred / S | E0 checks | E1 |', '|---|---|---|---|---|---|---|---|---|---|']
+    res, ok_all = {}, True
+    for key in KEYS:
+        r1, mid, resolved = r1_of(key)
+        e = load(os.path.join(G.RUNS, f'E_{key}.json'))
+        if e is None:
+            out.append(f'| {key} | {G.STARS[key]} | {"yes" if resolved else "no"} | | | | | | not run | |')
+            continue
+        E = e['E']['E']
+        neg = E < 0
+        good = abs(e['ratio'] - 1) <= G.GOLDEN_BAR
+        barred = resolved and key != 'G0'
+        verdict = ('pass' if (neg and good) else 'FAIL') if barred else ('E < 0 ' + ('yes' if neg else 'NO') + '; ratio reported, no bar')
+        if barred:
+            ok_all &= bool(neg and good)
+        res[key] = dict(E=E, L_out=e['L_out'], re_s_known=e['Re_s_known'], re_s_pred=e['Re_s_pred'], ratio=e['ratio'], ok_checks=e['ok_checks'],
+                        resolved=resolved, E1=verdict)
+        out.append(f'| {key} | {G.STARS[key]} | {"yes" if resolved else "no"} | {e["Re_s_known"]:+.4e} | {E:+.5e} | {e["L_out"]:+.4e} | {e["Re_s_pred"]:.4e} | '
+                   f'{e["ratio"]:.4f} | {"ok" if e["ok_checks"] else "FAIL"} | {verdict} |')
+    txt = '\n'.join(out) + '\n'
+    open(os.path.join(G.RUNS, 'ENERGY.md'), 'w').write(txt)
+    json.dump(res, open(os.path.join(G.RUNS, 'ENERGY.json'), 'w'), indent=1, default=float)
+    print(txt)
+    return res, ok_all
+
+
+def cmd_claims(mutate=None):
+    """C-X, PR, H1, H2, H3 per star from the stored records.  Mutations (each moves one input and its check must fail):
+    d_shift (D's Re s x 1.1: C-X), pred_shift (observed Re s x 10: PR), g_scale (g x 10 at G0 and U0: H2).  Exit 1 when the check of the
+    mutation fails; unmutated, exit 1 when C-X or PR fails (H1 to H3 are the claims; their outcome is the result)"""
+    pred = load(os.path.join(G.RUNS, 'PRED.json'))
+    S = setup_s()
+    fam_g = {}
+    for fam in ('c03', 'up'):
+        try:
+            c, _ = S.classify(fam, '')
+        except Exception as ex:                                              # a family without its runs
+            c = dict(members=[], error=repr(ex))
+        fam_g[fam] = {m['alpha']: m for m in c.get('members', [])}
+    rows, cx_ok, pr_ok, h2_ok = [], True, True, True
+    h1_refuted, h3_ok = [], True
+    for key in KEYS:
+        cls, rec, ck = d_class(key)
+        r1, mid, resolved = r1_of(key)
+        zD = G.cx(rec['root']['s']) if rec else None
+        if zD is not None and mutate == 'd_shift':
+            zD = complex(zD.real * 1.1, zD.imag)
+        row = dict(key=key, alpha=G.STARS[key], D_class=cls, S_resolved=resolved)
+        # C-X
+        if cls in ('growing', 'decaying') and mid:
+            eta, sp, sig = mid['eta'], mid['spread'], mid['sig0']
+            bar_im, bar_re = G.PBAR_ROOT(eta), max(0.02 * abs(zD.real), 3 * sp)
+            dim, dre = abs(sig - zD.imag), abs(-eta - zD.real)
+            ok = bool(dim <= bar_im and dre <= bar_re)
+            cx_ok &= ok
+            row['CX'] = dict(ok=ok, d_im=dim, bar_im=bar_im, d_re=dre, bar_re=bar_re)
+        else:
+            row['CX'] = 'not applicable (D has no class)' if mid else 'not run'
+        # observed Re s, PR
+        obs = zD.real if cls in ('growing', 'decaying') else (-mid['eta'] if resolved else None)
+        if obs is not None and mutate == 'pred_shift':
+            obs *= 10.0
+        pk = pred['stars'][key] if pred else None
+        if obs is None or pk is None:
+            row['PR'] = 'unresolved (no class, S not resolved)' if pk else 'no prediction file'
+        else:
+            lo, hi = pk['lo'] / G.PR_FACTOR, pk['hi'] * G.PR_FACTOR
+            ok = bool(obs <= hi and (pk['includes_zero'] or obs >= lo))
+            pr_ok &= ok
+            row['PR'] = dict(ok=ok, obs=obs, lo=lo, hi=hi, includes_zero=pk['includes_zero'], source='D' if cls in ('growing', 'decaying') else 'S')
+        # H1, H3
+        if cls == 'decaying' or (resolved and mid['eta'] > 0):
+            h1_refuted.append(key)
+        if resolved and not (mid['tau_sign'] == -1 and mid['tau_valid']):
+            h3_ok = False
+        # H2
+        if key in ('G0', 'U0'):
+            fam = G.FAM[key]
+            mem = fam_g[fam].get(G.tag(G.STARS[key]))
+            nb = [fam_g[fam][f'{b:.4f}']['g'] for b in G.NEIGH[fam] if f'{b:.4f}' in fam_g[fam]]
+            if mem is None or not nb:
+                row['H2'] = 'no T run'
+            else:
+                g = mem['g'] * (10.0 if mutate == 'g_scale' else 1.0)
+                ok = bool(abs(g) <= G.H2_FRAC * min(abs(x) for x in nb))
+                h2_ok &= ok
+                row['H2'] = dict(ok=ok, g=g, min_abs_g_neighbors=min(abs(x) for x in nb))
+        rows.append(row)
+    res = dict(mutate=mutate, CX=cx_ok, PR=pr_ok, H1_refuted_by=h1_refuted, H2=h2_ok, H3=h3_ok, rows=rows)
+    txt = json.dumps(res, indent=1, default=float)
+    if not mutate:
+        open(os.path.join(G.RUNS, 'CLAIMS.json'), 'w').write(txt)
+    print(txt)
+    target = dict(d_shift=cx_ok, pred_shift=pr_ok, g_scale=h2_ok)
+    if mutate:
+        print(f'mutation {mutate}: the check {"FIRED" if not target[mutate] else "did not fire"}')
+        return 0 if target[mutate] else 1
+    return 0 if (cx_ok and pr_ok) else 1
+
+
 K3_RFAR = '28.0'
 K3_CONTRAST = 100.0
 
@@ -206,6 +334,12 @@ def main():
         cmd_stars()
     elif cmd == 's':
         cmd_s()
+    elif cmd == 'energy':
+        res, ok = cmd_energy()
+        sys.exit(0 if ok else 1)
+    elif cmd == 'claims':
+        o = dict(x[2:].split('=', 1) for x in sys.argv[2:] if x.startswith('--') and '=' in x)
+        sys.exit(cmd_claims(o.get('mutate')))
     elif cmd == 'k3':
         o = dict(x[2:].split('=', 1) for x in sys.argv[2:] if x.startswith('--') and '=' in x)
         sys.exit(cmd_k3(o.get('mutate'), o.get('out')))
