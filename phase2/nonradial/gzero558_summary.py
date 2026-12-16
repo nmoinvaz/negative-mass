@@ -20,7 +20,7 @@ RAW = G.RAW
 MUT_WORDS = ('rate2', 'conj', 'noise', 'synth_mirror', 'synth_jitter', 'synth_nospread', 'synth_noisyroot', 'synth_offsetroot', 'p3_registered', 'p3_shift',
              'drop_cross', 'inL', 'noBW', 'star_off', 'kappa', 'ell', 'qsign', 'reg_missing', 'swapab', 'c2', 'noH0p', 'noi', 'csign', 'drop_H0F', 'Ecut3',
              'root_last', 'root_far', 'variant_shift', 'cls_flip', 'sign_flip', 'count_split', 'ring_shift', 'ring_conj', 'box_shift', 'box_conj', 'box_coarse',
-             'r2_nocenter', 'd_shift', 'g_scale', 'pred_shift')
+             'r2_nocenter', 'd_shift', 'dropagree', 'g_scale', 'pred_shift')
 
 
 def is_mutation(name):
@@ -58,6 +58,8 @@ def meaning(name, rc):
         return 'blocked (a dependency did not exit 0)'
     if rc in (2, 11, 137, 143) and not name.startswith('K_'):
         return 'CRASH (no verdict)'
+    if name in ('P2_rate2', 'P2_conj', 'P2_noise') and rc_of('P2_none') != 0:
+        return 'exit %d, not counted (P2_none failed; see P2L_%s)' % (rc, name.split('_', 1)[1])      # README A4
     if is_mutation(name):
         return 'fired' if rc != 0 else 'MISSED'
     return 'pass' if rc == 0 else 'FAIL'
