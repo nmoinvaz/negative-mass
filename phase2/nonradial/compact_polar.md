@@ -535,7 +535,11 @@ So P4 holds to 0.986 (1 − ω). The chain stops at its declared guard, 0.994 (1
 - The E mutations `drop_H0F`, `Ecut3` and `noBW` are silent again, as in #558 and #559. `noBW` is caught by E1, but E1 is not in the
   job's exit code.
 
-Crossing the branch point needs the k sheet (#567); the mutation defects go to #568.
+Crossing the branch point needs the k sheet (#567). #568 fixed the mutation defects (`mut568.md`):
+- `box_n4` fires at three anchors and in S2.
+- E1 and SETTLED are now in the E job's exit code, so `noBW` and `Ecut3` fire.
+- `drop_H0F` is retired from the star job, because only the gate and the low-σ modes see it.
+- The nominal outputs are byte-identical across 75 files.
 
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
