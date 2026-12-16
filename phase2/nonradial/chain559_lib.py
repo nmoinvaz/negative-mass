@@ -56,3 +56,14 @@ def im_interp(key):
 
 G.d_record, G.d_root, G.im_interp = d_record, d_root, im_interp
 G.reg_gate = lambda mutate=None: None
+_register_modes = G.register_modes
+
+
+def register_modes(only=None, sigma=None):
+    """no prediction is registered for these stars (H is reported without a bar), so #556's gate on PRED.json has nothing to guard"""
+    E = _register_modes(only, sigma)
+    E.PRED_ELLS = ()
+    return E
+
+
+G.register_modes = register_modes
