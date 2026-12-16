@@ -256,21 +256,49 @@ def find_zero(W, kp, w, W0, mutate=None):
 # backends: the stars of #6 (real) and a planted zero (selftest)
 # ---------------------------------------------------------------------------------------------------------------
 class RealBackend:
+    force_fallback = False       # starcheck only: take the neighbour route even where the star's own mesh works
+    wrong_fallback = False       # mutation build_wrong: return the neighbour's star unsolved
+
     def __init__(self, ell):
         import compact_polar_cross527 as X
         self.X, self.l = X, ell
         self.CP, self.F, self.T, self.say = X.CP, X.F, X.T, X.say
         self.cache = {}
 
+    def star10(self, alpha, spec, rf=1.0):
+        """CP.make_star at tol 1e-10.  The re-solve from the star's own 1e-8 mesh can run out of mesh nodes (1.01258 does); then the same BVP is solved from the
+        1e-10 solution of the nearest other snapshot, a different initial guess.  star_identity still compares w with #6's row."""
+        CP, X = self.CP, self.X
+        if not self.force_fallback:
+            try:
+                return CP.make_star(spec, 1e-10, rf), "own"
+            except RuntimeError as e:
+                if "bvp" not in str(e):
+                    raise
+                self.say(f"  star {spec} at tol 1e-10 from its own mesh failed ({e}); re-solving from a neighbour's")
+        _, ac = X.PF.load_checkpoint(X.snap_path(CP.SNAP, alpha))
+        snaps = sorted(float(f[6:-4]) for f in os.listdir(CP.SNAP) if f.startswith("star_a") and f.endswith(".npz"))
+        for a_nb in sorted((x for x in snaps if abs(x - alpha) > 1e-9), key=lambda x: abs(x - alpha))[:6]:
+            try:
+                nb = CP.make_star(X.spec_of(a_nb), 1e-10)[0]
+            except RuntimeError as e:
+                if "bvp" not in str(e):
+                    raise
+                continue
+            st = nb if self.wrong_fallback else X.PF.solve_lapse(ac, CP.EPS, nb, nb.R * rf, tol=1e-10)
+            CP._cache[(spec, 1e-10, rf)] = (st, ac)
+            return (st, ac), f"neighbor {a_nb:g}"
+        raise RuntimeError(f"no neighbour of alpha_0 = {alpha} gave a tol 1e-10 star")
+
     def star(self, alpha):
         X = self.X
         X.F.ensure_star(alpha)
         spec = X.F.spec_of(alpha, None)
-        st, ac = self.CP.make_star(spec, 1e-10)
+        (st, ac), build = self.star10(alpha, spec)
         self.T.FOLLOW = X.F.follow_of(alpha)
         ident = self.T.star_identity(alpha, st, ac)
         self.cache[round(alpha, 7)] = st
-        return dict(spec=spec, w=float(st.w), ident=ident)
+        return dict(spec=spec, w=float(st.w), ident=ident, build=build)
 
     def problem(self, alpha, theta=THETA0, nsc=NSC0, zscale=1.0, v=None):
         st = self.cache[round(alpha, 7)]
@@ -278,7 +306,7 @@ class RealBackend:
         kw.update(v or {})
         rf = kw.pop("rfac", 1.0)
         if rf != 1.0:
-            st = self.CP.make_star(self.X.F.spec_of(alpha, None), 1e-10, rf)[0]
+            st = self.star10(alpha, self.X.F.spec_of(alpha, None), rf)[0][0]
         return self.CP.problem(st, self.l, theta=theta, nsc=nsc, zscale=zscale, **kw)
 
     def clear(self):
@@ -375,7 +403,7 @@ def star_attempt(be, alpha, kp, W0, mutate=None, variants=VARIANTS_BASE, limit=1
         except TimeoutError as e:
             say(f"    {e}")
             z = dict(status="timeout", k=kp, absD=float("inf"), last_k=float("inf"), last_s=float("inf"), n=len(W.log), Wb=None, stage="timeout")
-    rec = dict(alpha=alpha, spec=info["spec"], ident=info["ident"], omega=w, status=z["status"], absD=z["absD"], last_k=z["last_k"], last_s=z["last_s"], nD=z["n"],
+    rec = dict(alpha=alpha, spec=info["spec"], build=info.get("build", "own"), ident=info["ident"], omega=w, status=z["status"], absD=z["absD"], last_k=z["last_k"], last_s=z["last_s"], nD=z["n"],
                bracket=z["Wb"], stage=z.get("stage", "bracket"), kp=[kp.real, kp.imag], kerr=float(abs(z["k"] - kp)), W0=W0, **k_summary(z["k"], w))
     rec["bars"] = bool(z["status"] == "converged")
     rec["theta"] = theta_of_k(z["k"], mutate)
@@ -489,7 +517,11 @@ def refine_bracket(be, res, allst, r_up, r_dn, mut, limit):
             break
         kp, err = predict_near(allst, mid)
         t = time.time()
-        rec = star_attempt(be, mid, kp, max(W0_MIN, 8 * err), mut, VARIANTS_BASE, limit)
+        try:
+            rec = star_attempt(be, mid, kp, max(W0_MIN, 8 * err), mut, VARIANTS_BASE, limit)
+        except RuntimeError as e:      # a star that cannot be built ends the refinement; the bracket found so far is kept
+            res.setdefault("notes", []).append(f"refine stopped at {mid:.5f}: {e}")
+            break
         rec.update(prev_alpha=r_up["alpha"], h=r_up["alpha"] - mid, pred_err=err, refine=True)
         ok = rec["bars"] and rec.get("var_ok", False) and rec["ident"]["ok"]
         rec["ok"] = bool(ok)
@@ -718,6 +750,29 @@ def cmd_ctrl(a):
     return 0 if ok_all else 1
 
 
+def cmd_starcheck(a):
+    """the neighbour route of RealBackend.star10 against the star's own build: ident ok (w against #6's row, 1e-6) and, where the own build works, |dw| <= 1e-8"""
+    be = RealBackend(2)
+    al = a.alpha
+    be.X.F.ensure_star(al)
+    spec = be.X.F.spec_of(al, None)
+    own = None
+    try:
+        own = be.CP.make_star(spec, 1e-10)[0]
+        say(f"own build: w {own.w!r}")
+    except RuntimeError as e:
+        say(f"own build fails: {e}")
+    be.CP._cache.clear()
+    be.force_fallback, be.wrong_fallback = True, a.mutate == "build_wrong"
+    (st, ac), build = be.star10(al, spec)
+    be.T.FOLLOW = be.X.F.follow_of(al)
+    ident = be.T.star_identity(al, st, ac)
+    dw = abs(float(st.w) - float(own.w)) if own is not None else None
+    ok = ident["ok"] and (dw is None or dw <= 1e-8)
+    say(f"{build}: w {st.w!r}  ident dw {ident['dw']:.2e} ok {ident['ok']}  |w - own| {dw if dw is None else format(dw, '.2e')}  ->  {'PASS' if ok else 'FAIL'}")
+    return 0 if ok else 1
+
+
 def cmd_selftest(a):
     """planted truth: the same tracker on a synthetic D with a known zero path (no PDE); criteria written in the README before the first run"""
     import types
@@ -819,11 +874,14 @@ def main():
     c.add_argument("--out", default=None)
     st = sub.add_parser("selftest")
     st.add_argument("--mutate", default=None)
+    sc = sub.add_parser("starcheck")
+    sc.add_argument("--alpha", type=float, required=True)
+    sc.add_argument("--mutate", default=None)
     st.add_argument("--limit", type=float, default=1800.0)
     st.add_argument("--out", default=None)
     a = p.parse_args()
     sys.exit({"track": lambda a: (cmd_track(a), 0)[1], "seed": lambda a: cmd_seed(a) or 0, "report": lambda a: (cmd_report(a), 0)[1], "keys": lambda a: cmd_keys(a) or 0,
-              "ctrl": cmd_ctrl, "selftest": cmd_selftest}[a.cmd](a))
+              "ctrl": cmd_ctrl, "selftest": cmd_selftest, "starcheck": cmd_starcheck}[a.cmd](a))
 
 
 if __name__ == "__main__":
