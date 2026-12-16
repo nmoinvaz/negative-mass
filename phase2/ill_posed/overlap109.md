@@ -5,8 +5,7 @@ Notation and setting are those of [RESULTS.md](RESULTS.md) §1 and [dg_proof/RES
 Ĥ = −∂ₓ² + V̂ on L²((0, ∞), dx). ψ₀ = χ/(cr − 6), g = ψ₀′/ψ₀ (′ = d/dx), and V is the static Zerilli potential
 (dg_proof §4.2), V/c⁴ = 8(2+ερ)N_Z/(ρ⁴(ρ−6)²), N_Z = (1+2ε)ρ³/8 − 3ρ²/4 + 9ρ/2 − 9. Status words follow AGENTS.md.
 
-The overlap is a_l = ⟨ψ_l, g⟩ for data g ≥ 0 supported in [x₁, ∞). Below, the data are called g only where no confusion
-with g = ψ₀′/ψ₀ can arise; in formulas the data are h.
+The overlap is a_l = ⟨ψ_l, h⟩ for data h ≥ 0 supported in [x₁, ∞). #3 calls the data g; here g is ψ₀′/ψ₀.
 
 ## 0. Result
 
@@ -26,11 +25,11 @@ approaches x₁ *from above*, and the value of the O(1) in ln a_l = −ωx₁ �
 ## 1. Facts used
 
 From dg_proof (status there in brackets):
-- Theorem 1 and L2–L4, L6 [*proved*, reviewed #138, #142]: −ω² is the only negative eigenvalue, simple, with eigenfunction
-  Ψ̂ ∈ D(Ĥ), smooth on (0, ∞), ~ r³ at 0; Ĥ is limit point at both ends.
+- Theorem 1 and L2–L4, L6 [*proved*; L2–L4 and L6 reviewed in #142]: −ω² is the only negative eigenvalue, simple, with
+  eigenfunction Ψ̂ ∈ D(Ĥ), smooth on (0, ∞), ~ r³ at 0; Ĥ is limit point at both ends.
 - (Z) ψ₀,ₓₓ = Vψ₀ (Lemma A(ii)) [*proved*, reviewed #138], so g′ = V − g² on (x_s, ∞), and V̂ = 2g² − V there (§4.2).
 - P1, P2 [*proved*, reviewed #104]: V > 0 and V_x < 0 on (r_s, ∞).
-- §3 [*proved*, reviewed #138]: g = −κ_c > 0 on (r_*, ∞).
+- §3 [*proved*; T1, T2 reviewed in #138]: g = −κ_c > 0 on (r_*, ∞).
 - Theorem 3 [*proved*, reviewed #104]: V̂ < 0 on [r_*, r_neg), V̂ > 0 on (r_neg, ∞).
 - **Theorem 4 [*proved*, independent review pending, #571]: V̂ > 0 on (0, r_low), V̂ < 0 on (r_low, r_*], r_s < r_low.**
   For l = 2..100 the same sign pattern is also the exact count of `shape105_sturm.py` (no zero of V̂ on (0, r_s], one in
@@ -62,8 +61,8 @@ the upper (decay) side. Nothing here is claimed to be new.
 
 *Proof.*
 1. ψ minimises q[u]/‖u‖² (Theorem 1: −ω² is the bottom of the spectrum). |ψ| is in the form domain with q[|ψ|] = q[ψ], so
-   |ψ| is a minimiser, hence an eigenfunction for −ω², hence ±ψ by simplicity. If ψ(x₀) = 0 with x₀ > 0, then |ψ| ≥ 0 is
-   C¹ with a minimum 0 at x₀, so ψ′(x₀) = 0 and ψ ≡ 0 by uniqueness for the ODE. So ψ has no zero, and ψ > 0 by the sign
+   |ψ| is a minimiser, hence an eigenfunction for −ω², so it solves the ODE and is C¹. If ψ(x₀) = 0 with x₀ > 0, then |ψ|
+   has a minimum 0 at x₀, so |ψ|′(x₀) = 0 and |ψ| ≡ 0 by uniqueness for the ODE. So ψ has no zero, and ψ > 0 by the sign
    choice. (For l ≤ 40 this is also `check_modes.py` F: Π and χ/r have no positive root.)
 2. Near 0, ψ ~ x^{3/2}, so ψ′ > 0. On (0, x_low), P > 0. At a first zero x_c ≤ x_low of ψ′, ψ″(x_c) = P(x_c)ψ(x_c) > 0, which
    is impossible after ψ′ > 0 on (0, x_c). So ψ′ > 0 on (0, x_low].
@@ -178,10 +177,11 @@ D ≥ e^{−Q₁η}H_η with Q₁ ≤ ω + P(l)/(2ω), and **a_l ≥ e^{−ω(x�
 
   ω(δ − η) + ½ ln ω ≥ K(L₀) + P(l)η/(2ω) + ln(1/H_η).
 
-The left side grows like l⁴ and the right side like ln l, so this holds for all l ≥ some explicit L(δ). For the CA1 indicator
-(h = 1 on [0.02, 0.05]) the sharper form ωδ ≥ ½ ln ω + K + ½ ln(1 + P/ω²) − ln(1 − e^{−0.03ω}) is used, with the best
-tabulated K(L₀), L₀ ≤ l, in interval arithmetic for l ≤ 10⁴ (beyond, ωδ ≥ 0.002ω exceeds the right side, which is
-≤ ½ ln ω + 9):
+P(l)/ω → 0, so the right side stays bounded, while the left side grows like l⁴ (η < δ) or 2 ln l (η = δ). So the condition
+holds for all l ≥ some explicit L(δ). For the CA1 indicator (h = 1 on [0.02, 0.05]) the sharper form
+ωδ ≥ ½ ln ω + K + ½ ln(1 + P/ω²) − ln(1 − e^{−0.03ω}) is used (D = (1 − e^{−0.03Q₁})/Q₁), with the smallest tabulated
+K(L₀), L₀ ≤ l, in interval arithmetic for l = 8..10⁴. Beyond 10⁴ the right side is < ½ ln ω + 6.01 (K ≤ K(6) < 6,
+P/ω² < 10⁻²), ωδ − ½ ln ω increases in ω for ω > 1/(2δ), and at l = 10⁴, ωδ > 10¹² for δ ≥ 0.002.
 
 | δ/x₁ | 0.1 | 0.25 | 0.5 | 1 | 2 |
 |---|---|---|---|---|---|
@@ -199,16 +199,19 @@ a_l cosh ωt ≤ G_l(t) ≤ √(a_l²cosh²ωt + 1) gives
 
   ln G_l(t) ≥ ω(t − x₁) − ½ ln ω − K − ln 2 + ln(ωD),  G_l(t) ≤ e^{ω(t − x₁ + x_e)} + 1.
 
-So for fixed data and t > x₁, ln G_l(t) ≥ ω(t − x₁) − o(ω) and G_l(t) → ∞ as l → ∞, and the onset of growth lies in
-[x₁ − x_e, x₁ + (½ ln ω + K − ln(ωD) + ln 2)/ω] with ωx_e ≤ (1+2ε)ρ_e²/48. For a smooth bump vanishing to all orders at x₁,
-−ln(ωD) grows with ω (the O(√ω) edge offset of #3 CA2), which is why Corollary D is stated with H_η.
+If inf supp h = x₁, then H_η > 0 for every η > 0, so ln D ≥ −Q₁η + ln H_η gives ln D = o(ω); hence for t > x₁,
+ln G_l(t) ≥ ω(t − x₁) − o(ω) and G_l(t) → ∞ as l → ∞. The onset m_l = −ln a_l/ω lies in
+[x₁ − x_e, x₁ + (½ ln ω + K − ln(ωD))/ω], with ωx_e ≤ (1+2ε)ρ_e²/48 ≤ 2.1 for l ≥ 6. For a smooth bump vanishing to all
+orders at x₁, −ln(ωD) grows with ω (the O(√ω) edge offset of #3 CA2), which is why Corollary D is stated with H_η.
 
 **Corollary N (non-existence after x₁).** Let h ≥ 0 be smooth with compact support and inf supp h = x₁ > 0, and
-u₀ = Σ_{l≥2} e^{−l²}h Y_{l0}, v₀ = 0 (in every 𝓗^s). No weak solution u ∈ C([0, t]; 𝓗^{−s}) exists for any t > x₁ and any s.
+u₀ = Σ_{l≥2} e^{−l²}h Y_{l0}, v₀ = 0 (in every 𝓗^s, since ‖u₀‖_s² = Σ(1+L_l)^s e^{−2l²}‖h‖²). For every t > x₁ and every
+s there is no weak solution u ∈ C([0, t]; 𝓗^{−s}).
 
-*Proof.* As B3 of #3: y(τ) = ⟨u(τ), ψ_lY_{l0}⟩ solves y″ = ω²y, so y(t) = e^{−l²}a_l cosh ωt, while |y(t)| ≤
-‖u(t)‖_{−s}(1+L_l)^{s/2}. Take δ = (t − x₁)/2 and η = δ in Corollary D (H_η > 0): for l ≥ L(δ), y(t) ≥
-½e^{−l² + ω_l(t − x₁ − δ)}, which is not O((1+l)^p) since ω_l ~ l⁴/12. ∎ (*proved*, given Corollary D.)
+*Proof.* As B3 of #3: y(τ) = ⟨u(τ), ψ_lY_{l0}⟩ solves y″ = ω²y, y(0) = e^{−l²}a_l, y′(0) = 0, so y(t) = e^{−l²}a_l cosh ωt,
+while |y(t)| ≤ ‖u(t)‖_{−s}(1+L_l)^{s/2}. Take δ = (t − x₁)/2 and η = δ in Corollary D (H_η > 0; L₀ = 6, and c(l)r(x₁) ≥
+ρ_e(6) and c(l)√(2x₁) ≥ 12 for large l): for l ≥ L(δ), y(t) ≥ ½e^{−l² + ω_l(t − x₁ − δ)}, which is not O((1+l)^p) since
+ω_l ~ l⁴/12. ∎ (*proved*, given Corollary D.)
 
 ## 6. Check against #3's CA1
 
@@ -231,19 +234,32 @@ its eight rows). B_l = −bound − ωx₁ is the proved upper bound of ω(m_l �
 - #3's own statement, ω(m_l − x₁) ≤ ln ω, follows from the proved bound for l ≥ 11 and not for l = 6..10 (table in the
   output).
 - With the uniform K(6) instead of the per-l constant the gap is 5.6 to 7.3 nats (U3).
-- **Rows l = 2 and 4 are not covered.** At x₁ = 0.02, c·r(x₁) = 1.19 and 5.33 are left of c·r_neg = 10.70 and 9.94, so x₁ <
-  x_neg and Theorem O does not apply (l = 2..5; B1). There the support lies left of the mode's maximum, where Lemma R gives
-  nothing (P is unbounded at 0) and a leftward comparison would be needed (§9).
-- Where the gap comes from. On the planted ground state with the exact R (PL3–PL5) Theorem O is within 1.34 to 1.39 nats of
-  the truth. On the real problem Lemma S′ bounds R(x_neg) by 4.45ω² to 4.86ω² (l = 6..40), while the dense-sample maximum of
-  V̂ beyond r_neg is printed as `hump` in `overlap109_bound_output.txt`. The envelope, not the comparison, accounts for most
-  of the gap.
+- **Rows l = 2 and 4 are not covered.** At x₁ = 0.02, c·r(x₁) = 1.19 and 5.33 lie left of c·r_neg ≈ 10.70 and 9.94, so
+  x₁ < x_neg and Theorem O does not apply (l = 2..5; B1). Part of the support then lies left of the mode's maximum, and the
+  rightward comparison from x_m does not reach it; a leftward comparison would be needed (§10). The true values there are
+  ω(m_l − x₁) = 7.842, 4.189, 1.470, 0.909 at l = 2..5.
+- Where the gap comes from. On the planted ground state with the exact R (PL3–PL5) Theorem O is within 1.34 to 1.39 nats
+  of the truth. On the real problem Lemma S′ bounds R(x_neg) by 4.45ω² to 4.86ω² (l = 6..40), while the dense-sample
+  maximum of V̂ beyond ρ = 9.6359 is 1.10ω² (`hump` in `overlap109_bound_output.txt`). The likely source of the extra
+  2 nats is this envelope; the split was not measured.
 
 ## 7. Checks
 
-All run from this directory as `OMP_NUM_THREADS=1 python3 -u X.py > X_output.txt` (Python 3.14, sympy 1.14.0, mpmath 1.3.0);
-each exits non-zero on a failed check, and `overlap109_mutations.py` runs each unmutated and once per mutation
-(`overlap109_mutations_output.txt`: every mutation fires).
+From `phase2/ill_posed` (Python 3.14.7, sympy 1.14.0, mpmath 1.3.0, numpy 2.5.4, scipy 1.18.1):
+
+```
+OMP_NUM_THREADS=1 ~/Source/negative-mass/.venv/bin/python -u overlap109_symbolic.py > overlap109_symbolic_output.txt
+OMP_NUM_THREADS=1 ~/Source/negative-mass/.venv/bin/python -u overlap109_planted.py > overlap109_planted_output.txt
+OMP_NUM_THREADS=1 ~/Source/negative-mass/.venv/bin/python -u overlap109_bound.py > overlap109_bound_output.txt
+OMP_NUM_THREADS=1 ~/Source/negative-mass/.venv/bin/python -u overlap109_uniform.py > overlap109_uniform_output.txt
+OMP_NUM_THREADS=1 ~/Source/negative-mass/.venv/bin/python -u overlap109_mutations.py > overlap109_mutations_output.txt 2>&1
+```
+
+Each script exits non-zero on a failed check. `overlap109_mutations.py` runs each script unmutated and once per mutation
+(bound and uniform with `--lmax 16`) and exits non-zero unless every unmutated run passes and every mutation fires.
+In the first pass (`overlap109_mutations_first_output.txt`) the two `omega` mutations, 0.99ω in the exponent, did not fire:
+at l ≤ 16 they move the bound by 0.01ωx₁ ≤ 1.23 nats, less than the gap of 3.4. They were changed to 0.9ω (12.2 nats at
+l = 16), which fires; no check was changed.
 
 | script | checks | mutations | time (Mac) |
 |---|---|---|---|
@@ -318,8 +334,8 @@ and the facts of §1.
 
 > 2. Overlap lower bound (D). Done in `overlap109.md` (#109): ln a_l ≥ −ω_l x₁ − ½ ln ω_l − K, proved for x₁ ≥ x_neg(l) with
 >    K certified (5.972 for l ≥ 6, 3.788 for l ≥ 1000) and checked against CA1 for l ≤ 40. Open: the case x₁ < x_neg(l) (a
->    leftward comparison from the maximum), a sharper envelope of V̂ (the bound is 3.4 nats loose, mostly from R(x_neg) ≤
->    4.45ω²), and m_l > x₁.
+>    leftward comparison from the maximum), a sharper envelope of V̂ (the bound is 3.4 nats loose, likely mostly from
+>    R(x_neg) ≤ 4.45ω² against a sampled 1.10ω²), and m_l > x₁.
 
 **§8 table**, add a row:
 
@@ -331,8 +347,8 @@ and the facts of §1.
    after #571 reviews Theorem 4.
 2. The case x₁ < x_neg(l) (CA1 rows l = 2, 4): a leftward comparison u = ψ′/ψ ≤ S coth(S(z − a)), S² ≥ sup_{[a,z]}(V̂ + ω²),
    needs certified enclosures of V̂ on (0, r_neg), including across r_s (use Ψ/(ρ − 6)², a polynomial).
-3. A sharper envelope: replace Lemma S′ near the hump by certified enclosures of V̂ itself for each l (expected gain about
-   2 nats, from the planted gap of 1.4).
+3. A sharper envelope: replace Lemma S′ near the hump by certified enclosures of V̂ itself for each l (R(x_neg) ≤ 4.45ω²
+   against a sampled 1.10ω²). The planted gap of 1.34 to 1.39 nats suggests up to about 2 nats to gain.
 4. m_l > x₁ (approach from above). The proved upper bound a_l ≤ ‖h‖e^{−ω(x₁ − x_e)} only gives m_l ≥ x₁ − x_e; the sign of
    m_l − x₁ needs an upper bound on ψ near x₁ sharper by the factor e^{ωx_e}, for instance from a lower bound on w on
    [x_m, x_neg].
