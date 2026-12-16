@@ -42,6 +42,9 @@ MUTATIONS = {
     "plant-c": (["planted_boot"], "the manufactured solution has C + 1/10 while the comparison keeps C"),
     "plant-tr": (["planted_trunc"], "the truncation bound drops the T^j factor of the sup"),
     "boot-lemma": (["planted_boot"], "the integral lemma divides by 2k + 40 in place of 2(k - 1) - j/(1 + t0)"),
+    "box-c0": (["bounds"], "the lower bound of Lemma 4 returns |c0| without subtracting the other terms"),
+    "num-c": (["numeric"], "starts the integration from F^(12)(1, 1/2) and compares with C = 0"),
+    "o-hat": (["o_formula"], "takes Z = +nu q/2 in the hats"),
 }
 
 RESULTS = []
@@ -220,10 +223,10 @@ def supw(a, b, t0):
     if b <= 0:
         return f0
     ts = iv.mpf(b) / (2 * a) - 1
-    if ts.b < t0.a:
+    if up(ts) < lo(t0):
         return f0
     fs = iv.exp(-2 * a * ts) * (iv.mpf(b) / (2 * a)) ** b   # global maximum over t > -1
-    return iv.mpf([min(f0.a, fs.a), max(f0.b, fs.b)])
+    return iv.mpf([min(lo(f0), lo(fs)), max(up(f0), up(fs))])
 
 
 def wnorm_st(P, k, j, t0):
@@ -252,14 +255,14 @@ def wint(k, j, t0):
     if MUT == "boot-lemma":
         return 1 / (iv.mpf(2 * k + 40))
     den = 2 * (k - 1) - iv.mpf(j) / (1 + t0)
-    assert den.a > 0
+    assert lo(den) > 0
     return 1 / den
 
 
 def wtail(k, j, t0):
     """int_t^inf W(k, j) d tau <= W(k, j)(t) * wtail(k, j, t0), k >= 1."""
     den = 2 * k - iv.mpf(j) / (1 + t0)
-    assert den.a > 0
+    assert lo(den) > 0
     return 1 / den
 
 
@@ -289,6 +292,8 @@ def box_lower(P, rad):
     """Lower bound of |P| over the box: |c0| - sum |c_alpha| rad^alpha."""
     c0 = P.coeff_monomial(1)
     rest = box_abs(P, rad) - abs(ivq(Fr(int(c0.p), int(c0.q))))
+    if MUT == "box-c0":
+        return abs(ivq(Fr(int(c0.p), int(c0.q))))
     return abs(ivq(Fr(int(c0.p), int(c0.q)))) - rest
 
 
@@ -302,24 +307,24 @@ def c_planted_trunc():
     b = wnorm_st(P, 2, 1, t0)
     grid = [mp.log(50) + i * mp.mpf(1) / 50 for i in range(2000)]
     act = max(mp.exp(-6 * t) * t**2 / (mp.exp(-4 * t) * (1 + t)) for t in grid)
-    ok1 = b.b >= act and b.b <= act * ((1 + mp.log(50)) / mp.log(50))**2 * (1 + mp.mpf(10)**-20)  # t^2 <= (1 + t)^2 is the only loss
+    ok1 = up(b) >= act and up(b) <= act * ((1 + mp.log(50)) / mp.log(50))**2 * (1 + mp.mpf(10)**-20)  # t^2 <= (1 + t)^2 is the only loss
     # a peaked weight: sup_{t >= ln 2} e^{-2t} (1 + t)^8 is attained at t = 3 (value 4^8 e^-6), and sigma t^8 against W(0, 0)
     t0b = iv.log(iv.mpf(2))
     sw = supw(1, 8, t0b)
     exact = iv.mpf(4)**8 * iv.exp(-6)
     b2 = wnorm_st({(1, 8): Fr(1)}, 0, 0, t0b)
     act2 = max(mp.exp(-2 * t) * t**8 for t in [mp.log(2) + i * mp.mpf(1) / 1000 for i in range(20000)])
-    ok2 = exact.a <= sw.b <= exact.b * (1 + mp.mpf(10)**-30) and b2.b >= act2
+    ok2 = lo(exact) <= up(sw) <= up(exact) * (1 + mp.mpf(10)**-30) and up(b2) >= act2
     # wint on W(3, 2): compare with the exact integral at a few t
     k, j = 3, 2
     ok3 = True
     for tt in (mp.log(50), mp.log(500), mp.mpf(12)):
         ex = mp.e**(-2 * tt) * mp.quad(lambda s: mp.e**(2 * s) * mp.e**(-2 * k * s) * (1 + s)**j, [tt, mp.inf])
-        bd = mp.e**(-2 * k * tt) * (1 + tt)**j * wint(k, j, iv.log(iv.mpf(50))).b
+        bd = mp.e**(-2 * k * tt) * (1 + tt)**j * up(wint(k, j, iv.log(iv.mpf(50))))
         ok3 &= bd >= ex
     check("planted_trunc", ok1 and ok2 and ok3,
           f"sup sigma t^2/(1+t) on t >= ln 50: bound {fmt(b, 8)}, grid {mp.nstr(act, 8)}: {ok1}; "
-          f"sup e^-2t (1+t)^8 on t >= ln 2 = 4^8 e^-6 = {fmt(exact, 10)}, bound {fmt(sw, 10)}; sigma t^8: bound {mp.nstr(b2.b, 8)} >= grid {mp.nstr(act2, 8)}: {ok2}; integral lemma on W(3, 2) "
+          f"sup e^-2t (1+t)^8 on t >= ln 2 = 4^8 e^-6 = {fmt(exact, 10)}, bound {fmt(sw, 10)}; sigma t^8: bound {fmt(b2, 8)} >= grid {mp.nstr(act2, 8)}: {ok2}; integral lemma on W(3, 2) "
           f"at three t: bound >= quadrature: {ok3}")
 
 
@@ -354,8 +359,14 @@ def c_reduce():
     dyv = (2 * rv + sv) / Gv - rv * sig * rv / Gv**2
     oky2 = sp.simplify(dyv - YF.subs({y: yv, e: ev}, simultaneous=True)) == 0
     deg = sp.Poly(RHOH, sig).degree()
+    okN = True
+    for yv, ev, sv, Gv in ((R(37, 9), R(-1, 50), R(1, 1000), R(3, 2)), (R(4), R(1, 7), R(1, 33), R(1, 3)), (R(7, 2), R(0), R(1, 2), R(2))):
+        lhs = RHOH.subs({y: yv, e: ev, sig: sv, g2: Gv**2})
+        rhs = Ncl.subs({G: Gv, p: sv * Gv * yv, q: sv * Gv * (ev - yv**2) / 2, nu: sp.sqrt(sv)}) / (sv**4 * Gv**4)
+        okN &= sp.simplify(lhs - rhs) == 0
+    ok_n = ok_n and okN
     check("reduce", ok_n and poly_ok and ok0 and ok1 and okb and oky and okS and oky2,
-          f"typed N = conical_limit's A0 + nu^2 A1 + nu^4 A2: {ok_n}; rhoh = N/(sigma^4 G^4) a polynomial in (y, e, sigma, g2) "
+          f"typed N = conical_limit's A0 + nu^2 A1 + nu^4 A2, and rhoh = N/(sigma^4 G^4) with conical_limit's N at 3 rational points: {ok_n}; rhoh = N/(sigma^4 G^4) a polynomial in (y, e, sigma, g2) "
           f"of degree {deg} in sigma: {poly_ok}; rhoh(sigma = 0) = -e (y^2 - e)^2/4: {ok0}; e* = sigma E1 + ..., E1(y, g2) = "
           f"{E1}, E1(4, g2) = -8 (g2 + 3) (#168): {ok1}; at (y, e, sigma) = (4, 0, 0): rhoh_e = -64, rhoh_y = rhoh_g = 0: {okb}; "
           f"rhoh_y(sigma = 0) = -e y (y^2 - e), rhoh_g(sigma = 0) = 0: {oky}; S1 = 16 and Psi = 0 at the base point: {okS}; "
@@ -469,7 +480,7 @@ def prior_series(Fn, fi, t0):
     dG = p_add(S["G"], {(0, 0): Fr(fi)}, -1)
     dGs = wnorm_st(dG, 0, 0, t0)
     Gmin, Gmax = ivq(fi) - dGs, ivq(fi) + dGs
-    assert Gmin.a > 0
+    assert lo(Gmin) > 0
     x = dGs / ivq(fi)
     lnG = x / (1 - x)
     return dict(S=S, Gmin=Gmin, Gmax=Gmax, lnG=lnG,
@@ -484,13 +495,13 @@ def prior_theoremA(fi, eta0, Z0=Fr(1, 4)):
     e^{-2 tau}, |e| <= 58 u <= 58 ubar e^{-2 tau}, |ln(G/G_inf)| <= (9/4) sigma, G <= G_inf (G increases)."""
     s0 = ivq(Fr(1, eta0**2))
     u0 = s0 * (1 + ivq(fi)**2)
-    assert u0.b <= mp.mpf(1) / 1000, "u0 > 1/1000: eta0 is below Theorem A's range for this F_inf"
+    assert up(u0) <= mp.mpf(1) / 1000, "u0 > 1/1000: eta0 is below Theorem A's range for this F_inf"
     ub = iv.exp(9 * s0 / 2) * u0
-    assert ub.b <= mp.mpf("1.0046e-3")
+    assert up(ub) <= mp.mpf("1.0046e-3")
     e2 = ivq(eta0**2)
     z0 = mp.mpf(Fr(Z0).numerator) / Fr(Z0).denominator
-    zmax = min(mp.mpf("0.451"), (ivq(Fr(114, 100)) * ivq(Z0)).b) if z0 > 25 * ub.b else mp.mpf("0.451")
-    z11 = ivq(Fr(114, 100)) * e2 * iv.mpf(max(z0, (50 * ub).b))
+    zmax = min(mp.mpf("0.451"), up(ivq(Fr(114, 100)) * ivq(Z0))) if z0 > 25 * up(ub) else mp.mpf("0.451")
+    z11 = ivq(Fr(114, 100)) * e2 * iv.mpf(max(z0, up(50 * ub)))
     return dict(ub=ub, zeta11=z11,
                 zeta_sup=zmax, e10=58 * ub * e2, e_sup=58 * ub, lnG=iv.mpf(9) / 4 * s0,
                 Gmin=ivq(fi) * iv.exp(-iv.mpf(9) / 4 * s0), Gmax=ivq(fi), eps44=iv.mpf(0), epsp44=iv.mpf(0),
@@ -498,11 +509,25 @@ def prior_theoremA(fi, eta0, Z0=Fr(1, 4)):
 
 
 def up(x):
-    return x.b if hasattr(x, "b") else x
+    """Upper end of an iv interval, as a zero-width interval (identity on numbers)."""
+    return x.b if hasattr(x, "_mpi_") else x
+
+
+def lo(x):
+    return x.a if hasattr(x, "_mpi_") else x
+
+
+def upf(x):
+    """Upper end as an mpf, for printing and sampling."""
+    return mp.make_mpf(x._mpi_[1]) if hasattr(x, "_mpi_") else mp.mpf(x)
+
+
+def lof(x):
+    return mp.make_mpf(x._mpi_[0]) if hasattr(x, "_mpi_") else mp.mpf(x)
 
 
 def fmt(x, n=6):
-    return mp.nstr(up(x), n)
+    return mp.nstr(upf(x), n)
 
 
 BOXCACHE = {}
@@ -511,14 +536,15 @@ BOXCACHE = {}
 def box_consts(fi, Ymax, Emax, s0, glo, ghi):
     """Bounds over the box |y - 4| <= Ymax, |e| <= Emax, 0 <= sigma <= s0, g2 in [glo, ghi] (centre fi^2)."""
     gc = sp.Rational(fi)**2
-    rg = max(up(ghi) - mp.mpf(gc.p) / gc.q, mp.mpf(gc.p) / gc.q - glo.a)
+    gci = ivq(Fr(int(gc.p), int(gc.q)))
+    rg = max(up(iv.mpf(ghi) - gci), up(gci - iv.mpf(glo)))
     rad = (iv.mpf(Ymax), iv.mpf(Emax), iv.mpf(s0), iv.mpf(rg))
     me = box_lower(centred(RH_E, gc), rad)
-    assert me.a > 0, ("rhoh_e not bounded away from 0 on the box", me)
+    assert lo(me) > 0, ("rhoh_e not bounded away from 0 on the box", me)
     piy = sp.expand(sp.cancel((RH_Y - RH_Y.subs(sig, 0)) / sig))
     pig = sp.expand(sp.cancel(RH_G / sig))
     out = dict(me=me, piy=box_abs(centred(piy, gc), rad), pig=box_abs(centred(pig, gc), rad),
-               S1max=box_abs(centred(S1_NUM, gc), rad) / (2 * me), rad=rad)
+               S1max=box_abs(centred(S1_NUM, gc), rad) / (2 * me), rad=rad, gc=gc, polys=dict(piy=piy, pig=pig))
     for v, nm in ((y, "dS1y"), (e, "dS1e"), (g2, "dS1g")):
         num = sp.expand(sp.diff(S1_NUM, v) * RH_E - S1_NUM * sp.diff(RH_E, v))
         out[nm] = box_abs(centred(num, gc), rad) / (2 * me**2)
@@ -532,8 +558,8 @@ def bootstrap(fi, eta0, act, ser):
     s0 = ivq(Fr(1, eta0**2))
     Ymax = max(up(act["zeta_sup"]), up(ser["zeta_sup"]))
     Emax = max(up(act["e_sup"]), up(ser["e_sup"]))
-    glo = min(act["Gmin"].a, ser["Gmin"].a)**2
-    ghi = max(up(act["Gmax"]), up(ser["Gmax"]))**2
+    glo = lo(iv.mpf(min(lo(act["Gmin"]), lo(ser["Gmin"])))**2)
+    ghi = up(iv.mpf(max(up(act["Gmax"]), up(ser["Gmax"])))**2)
     B = box_consts(fi, Ymax, Emax, up(s0), iv.mpf(glo), ghi)
     me = B["me"]
     ymax = 4 + iv.mpf(Ymax)
@@ -621,11 +647,38 @@ def c_planted_boot():
     for X in ("F", "p", "q", "tq"):
         D = p_add(T12[X], T8[X], -1)
         worst = max(abs(ev_poly(D, tt)) / (mp.e**(-10 * tt) * (1 + tt)**4) for tt in grid)
-        ok &= worst <= Bs[X].a
-        rows.append(f"{X}: exact max {mp.nstr(worst, 4)}, bound {fmt(Bs[X], 4)} (ratio {mp.nstr(Bs[X].b / worst, 3)})")
+        ok &= worst <= lo(Bs[X])
+        rows.append(f"{X}: exact max {mp.nstr(worst, 4)}, bound {fmt(Bs[X], 4)} (ratio {mp.nstr(upf(Bs[X]) / worst, 3)})")
     check("planted_boot", ok,
           f"X = F^(12)(1, {cx}) as the solution of rhoh(X) = rhoh(X^(12)), comparison F^(8)(1, 0), eta0 = 45, the same bootstrap "
           f"code: sup_t |X - X-tilde|/W(5, 4) on t in [ln 45, ln 45 + 30] against the bound: " + "; ".join(rows))
+
+
+def sample_box(fi, Bs, n=300):
+    """The enclosures of Lemma 4 against the functions at random points of the box (they must contain every value)."""
+    import random
+    rnd = random.Random(348)
+    B = Bs["box"]
+    rad = [upf(r) for r in B["rad"]]
+    gc = B["gc"]
+    fns = {"me": sp.lambdify((y, e, sig, g2), RH_E, "mpmath"),
+           "piy": sp.lambdify((y, e, sig, g2), B["polys"]["piy"], "mpmath"),
+           "pig": sp.lambdify((y, e, sig, g2), B["polys"]["pig"], "mpmath"),
+           "S1max": sp.lambdify((y, e, sig, g2), S1_NUM / (2 * RH_E), "mpmath")}
+    for v, nm in ((y, "dS1y"), (e, "dS1e"), (g2, "dS1g")):
+        fns[nm] = sp.lambdify((y, e, sig, g2), sp.diff(S1_NUM / (2 * RH_E), v), "mpmath")
+    worst = {k: 0 for k in fns}
+    worst["me"] = mp.inf
+    for _ in range(n):
+        pt = (4 + rad[0] * (2 * rnd.random() - 1), rad[1] * (2 * rnd.random() - 1), rad[2] * rnd.random(),
+              mp.mpf(gc.p) / gc.q + rad[3] * (2 * rnd.random() - 1))
+        pt = [mp.mpf(v) for v in pt]
+        for k, f in fns.items():
+            v = abs(f(*pt))
+            worst[k] = min(worst[k], v) if k == "me" else max(worst[k], v)
+    ok = worst["me"] >= lo(B["me"]) and all(worst[k] <= up(B[k]) for k in fns if k != "me")
+    txt = ", ".join(f"{k} {mp.nstr(worst[k], 4)} vs {mp.nstr(lof(B[k]) if k == 'me' else upf(B[k]), 4)}" for k in fns)
+    return ok, f"{'contained' if ok else 'NOT contained'} ({txt})"
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -646,10 +699,12 @@ def c_bounds():
         Bs = bootstrap(fi, eta0, act, ser)
         M = constants(fi, c, eta0, Bs, F8)
         CONSTS[(fi, c, eta0)] = (Bs, M)
-        fin = all(mp.isfinite(v.b) and v.b > 0 for v in M.values()) and Bs["box"]["me"].a > 0
-        ok &= fin
+        fin = all(mp.isfinite(up(v)) and up(v) > 0 for v in M.values()) and lo(Bs["box"]["me"]) > 0
+        smp = sample_box(fi, Bs)
+        ok &= fin and smp[0]
+        print(f"    Lemma 4 on 300 random points of the box: {smp[1]}")
         print(f"  (F_inf, C, eta0) = ({fi}, {c}, {eta0}): box |y - 4| <= {fmt(Bs['Ymax'], 4)}, |e| <= {fmt(Bs['Emax'], 4)}, "
-              f"|rhoh_e| >= {mp.nstr(Bs['box']['me'].a, 5)}; ||z||_(1,1) <= {fmt(Bs['Z1'], 5)}, ||z||_(4,4) <= "
+              f"|rhoh_e| >= {mp.nstr(lof(Bs['box']['me']), 5)}; ||z||_(1,1) <= {fmt(Bs['Z1'], 5)}, ||z||_(4,4) <= "
               f"{fmt(Bs['Z4'], 5)}, ||d||_(4,4) <= {fmt(Bs['Delta4'], 5)}")
         for X in ("F", "p", "q", "tq"):
             print(f"    {X:2s}: ||X - X^(8)||_(5,4) <= {fmt(Bs[X], 5)};  M_1 = {fmt(M[(X, 1)], 5)}, "
@@ -671,7 +726,7 @@ def o_theta():
     if OC:
         return OC
     Ph = -nu**2 * (p**2 + G * (q - p))
-    Qh, Zh, Yh, h = -q / 2, -nu * q / 2, -nu * (p**2 + G * q / 2), p**2 / 2
+    Qh, Zh, Yh, h = -q / 2, (1 if MUT == "o-hat" else -1) * nu * q / 2, -nu * (p**2 + G * q / 2), p**2 / 2
     A, Bh = Ph - h, -Ph - h
 
     def th(f):
@@ -874,7 +929,7 @@ def c_numeric():
         c_bounds_quiet()
     Bs, M = CONSTS[(fi, c, eta0)]
     mp.mp.dps = 30
-    F12 = num_subs(fi, c, 12)
+    F12 = num_subs(fi, c + Fr(1, 2) if MUT == "num-c" else c, 12)
     ser = [(n, j, mp.mpf(sp.Rational(v).p) / sp.Rational(v).q) for (n, j), v in F12.items()]
     Nl = sp.lambdify((G, p, q, nu), NTH, "mpmath")
     Nq = sp.lambdify((G, p, q, nu), sp.diff(NTH, q), "mpmath")
@@ -919,7 +974,7 @@ def c_numeric():
                 val = abs(act[X] - ev_poly(tr, t)) / (mp.e**(-2 * (m + 1) * t) * (1 + t)**m)
                 worst[(X, m)] = max(worst.get((X, m), 0), val)
     mp.mp.dps = 40
-    ok = okA and all(worst[k] <= M[k].a for k in worst)
+    ok = okA and all(worst[k] <= lo(M[k]) for k in worst)
     tab = "; ".join(f"{X} m={m}: {mp.nstr(worst[(X, m)], 3)} <= {fmt(M[(X, m)], 3)}" for X in ("F", "p", "q", "tq") for m in (1, 2, 3))
     check("numeric", ok, f"N = 0 integrated inward from F^(12)(1, 0) at eta = 1000 (mpmath odefun, 30 digits); Theorem A's "
           f"hypotheses at eta0 = 45: {hyp}: {okA}; max over eta in {{45, 60, 100, 200, 400}} of |X - X^(2m)|/(eta^(-2m-2) "
