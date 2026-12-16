@@ -1,0 +1,34 @@
+toy (energy557_plant.py):
+  none       P1 max id 1.3e-14  eta 1.4e-14 | P2 err(g0 = 0.1, 0.05, 0.025) 4.40, 1.75, 1.09 % | literal 0.2610, 0.2544, 0.2527 | E_phi<0 True
+  drop_cross P1 max id 3.3e-04  eta 3.3e-04 | P2 err(g0 = 0.1, 0.05, 0.025) 4.42, 1.75, 1.09 % | literal 0.2610, 0.2544, 0.2527 | E_phi<0 True
+  inL        P1 max id 1.3e-14  eta 1.4e-14 | P2 err(g0 = 0.1, 0.05, 0.025) 204.40, 201.75, 201.09 % | literal 0.2610, 0.2544, 0.2527 | E_phi<0 True
+  noBW       P1 max id 1.3e-14  eta 1.4e-14 | P2 err(g0 = 0.1, 0.05, 0.025) 73.90, 74.56, 74.73 % | literal 0.2610, 0.2544, 0.2527 | E_phi<0 True
+gate (energy557_gate.py), max over five radii of abs(2 Re s E + F) / max(abs(2 Re s E), abs(F)), bar 1e-4:
+  130l2n1                max_rel 9.42e-08  PASS  s_stored 9.926839000e-05 +1.906807000e-02j  s_polished 9.926813539e-05 +1.906807287e-02j  |D| 9.5e-10  split 1.8e-15
+  130l2n1_drop_H0F       max_rel 5.27e-01  FAIL  s_stored 9.926839000e-05 +1.906807000e-02j  s_polished 9.926813539e-05 +1.906807287e-02j  |D| 9.5e-10  split 1.8e-15
+  130l3n1                max_rel 7.76e-08  PASS  s_stored 4.180437873e-05 +3.969344326e-02j  s_polished 4.180442873e-05 +3.969344345e-02j  |D| 1.3e-09  split 1.8e-14
+  130l3n1_drop_H0F       max_rel 1.07e-01  FAIL  s_stored 4.180437873e-05 +3.969344326e-02j  s_polished 4.180442873e-05 +3.969344345e-02j  |D| 1.3e-09  split 1.4e-14
+  130l3n1_noH0p          max_rel 7.97e-01  FAIL  s_stored 4.180437873e-05 +3.969344326e-02j  s_polished 4.180442873e-05 +3.969344345e-02j  |D| 1.3e-09  split 1.1e-14
+  130l3n1_swapFG         max_rel 1.79e+00  FAIL  s_stored 4.180437873e-05 +3.969344326e-02j  s_polished 4.180442873e-05 +3.969344345e-02j  |D| 1.3e-09  split 5.3e-15
+  130l3n3                max_rel 2.73e-05  PASS  s_stored 3.053872823e-08 +3.877696003e-01j  s_polished 3.053868224e-08 +3.877696004e-01j  |D| 1.6e-08  split 4.5e-13
+  130l3n3_drop_H0F       max_rel 1.00e+00  FAIL  s_stored 3.053872823e-08 +3.877696003e-01j  s_polished 3.053868224e-08 +3.877696004e-01j  |D| 1.6e-08  split 3.4e-13
+real-axis checks over the 21 nominal modes (bars R0 1e-6, jH 1e-10, RM 1e-6, R2 1e-6, split 1e-12):
+  R0           max 1.18e-07 at 110l2n1
+  jmax_rel     max 0.00e+00 at 130l5n3
+  RM           max 8.38e-09 at 130l2n4
+  R2           max 3.18e-10 at 130l2n4
+  split_resid  max 1.16e-15 at 130l3n4
+  ok_checks 21 of 21
+field-map mutations at 130l3n1 (must fail):
+  swapab   R0 9.9e-01 jH 0.0e+00 RM 4.1e-09 R2 2.3e-10  ok_checks False
+  c2       R0 3.3e-01 jH 0.0e+00 RM 4.1e-09 R2 2.3e-10  ok_checks False
+  noH0p    R0 2.6e-01 jH 0.0e+00 RM 4.1e-09 R2 3.2e-01  ok_checks False
+  noi      R0 4.6e-01 jH 3.4e+293 RM 4.1e-09 R2 3.7e-01  ok_checks False
+  csign    R0 1.4e-08 jH 0.0e+00 RM 1.5e+00 R2 2.3e-10  ok_checks False
+estimator mutations at the 12 known modes (A1 count, summary_*.json):
+  none      A1 11 of 12  O True  ratio (known modes) min 1.000 max 1.008
+  Ecut3     A1  6 of 12  O False  ratio (known modes) min -1.037 max 5.891
+  noBW      A1  0 of 12  O True  ratio (known modes) min 0.250 max 0.252
+  drop_H0F  A1 11 of 12  O True  ratio (known modes) min 0.999 max 2.095
+unsettled known mode(s): 110l2n3 (spread 1.63e+01, ratio 1.0000)
+ratio over the 21 modes: min 0.9999 max 1.0079; l = 4, 5 (9 modes): min 0.9999 max 1.0033
