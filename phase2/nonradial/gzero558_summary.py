@@ -24,6 +24,7 @@ MUT_WORDS = ('rate2', 'conj', 'noise', 'synth_mirror', 'synth_jitter', 'synth_no
 
 
 def is_mutation(name):
+    name = re.sub(r'_r\d+$', '', name)                                # a rerun keeps its mutation word (README A6)
     tail = name.split('_', 1)[1] if '_' in name else ''
     return any(tail == w or tail.endswith('_' + w) or name.endswith('_' + w) for w in MUT_WORDS) and not name.startswith(('C_U1_none', 'D_'))
 
@@ -62,6 +63,11 @@ def meaning(name, rc):
         return 'superseded: ran the ray D (README A6; see %s)' % name.replace('_r2', '_r3')
     if name in ('P2_rate2', 'P2_conj', 'P2_noise') and rc_of('P2_none') != 0:
         return 'exit %d, not counted (P2_none failed; see P2L_%s)' % (rc, name.split('_', 1)[1])      # README A4
+    m = re.fullmatch(r'E_U1_(\w+)', name)
+    if m and rc == 0:                                                  # exit 0 is E0 only; E1 reads the ratio (cmd_energy)
+        e = load(os.path.join(G.RUNS, f'E_U1__m_{m.group(1)}.json'))
+        if e is not None and (e['E']['E'] >= 0 or abs(e['ratio'] - 1) > G.GOLDEN_BAR):
+            return 'fired (E1; E0 passes)'
     if is_mutation(name):
         return 'fired' if rc != 0 else 'MISSED'
     return 'pass' if rc == 0 else 'FAIL'
