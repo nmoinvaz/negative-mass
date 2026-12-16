@@ -1,0 +1,34 @@
+== 1. (W) 2 V^3 - V_x^2 for the explicit V, symbolic in eps ==
+PASS  W1: (2 V^3 - V_x^2) rho^12 (rho-6)^4 / (2 c^12 (2 + eps rho)^2) is a polynomial P_W(rho, eps)
+   P_W = 4*e**3*rho**8 + 16*e**3*rho**7 - 144*e**3*rho**6 + 4*e**2*rho**8 - 12*e**2*rho**7 + 126*e**2*rho**6 - 144*e**2*rho**5 - 5904*e**2*rho**4 + 20736*e**2*rho**3 - 23328*e**2*rho**2 + e*rho**8 - 6*e*rho**7 + 120*e*rho**6 - 1080*e*rho**5 + 7632*e*rho**4 - 44064*e*rho**3 + 124416*e*rho**2 - 134784*e*rho + 2*rho**7 - 30*rho**6 + 360*rho**5 - 2880*rho**4 + 16416*rho**3 - 69984*rho**2 + 176256*rho - 186624
+   P_W(5 + s, eps): 35 coefficients, min 1, max 1550000
+PASS  W2: every coefficient of P_W(5 + s, eps) is positive, so W > 0 on [5, 6) and (6, oo) for every eps >= 0
+PASS  W3: every coefficient of N_Z(5 + s, eps) is positive, so V > 0 on [5, 6) (and P1 beyond 6)
+PASS  W4: N_Z' = 3(1+2eps)rho^2/8 - 3rho/2 + 9/2 has discriminant -(9/4)(2 + 6 eps) < 0, so N_Z increases in rho
+PASS  W5: N_Z(2) = 2 eps - 2 < 0 for eps < 1, so N_Z < 0 and V < 0 on (0, 2] for every l
+
+== 2. V^(r_s) = c^3 (c+4)/216 ==
+   lim_{rho -> 6} V^/c^4 = (4*e + 1)/216
+PASS  R1: V^(r_s)/c^4 = (1 + 4 eps)/216 for every X with L1's X'(6)/X(6) and X''(6) = 0 (D3, D4, D5 free)
+PASS  R2: V^(r_s) from chi_poly (V^ = g^2 - g_x) equals c^3 (c+4)/216 exactly, l = 2..12
+
+== 3. V^ > 0 on (0, 5] for every l ==
+PASS  A1: a_n(eps) as polynomials in eps equal rescaled.a_dict at eps = 1/c for l = 2..40, n = 1..7 (0 for n >= l+3)
+   a_1..a_5: [3/2, 0, -(2*e + 1)/32, e*(2*e + 1)/96, -(2*e + 1)*(4*e - 1)*(6*e + 1)/6144]
+PASS  A2: N's n-th term is w_n k_n with w_n = a_n rho^n, k_n = 1 + n (6/rho - 1); k_(n+1) - k_n = 6/rho - 1 > 0 on (0, 6)
+PASS  A3: (A k_1)^2 - B^2 = 4 [9 (2 + eps rho) - N_Z] and 9 (2 + eps rho) - N_Z = (6-rho) [(36+rho^2)/8 + eps rho (6+rho)/4]
+PASS  A4: N_5 = X_5 - (rho-6) X_5' (the partial sums are those of X and N)
+PASS  B0: Bernstein routine: rho + eps on the box has min coefficient 2 > 0; a polynomial negative at (3.5, 0.1) gets a negative one (-2.27)
+   Psi_5: degree (13, 7) in (rho, eps), smallest Bernstein coefficient on [2,5] x [0,1/4] = 11.1857
+   N_5:   smallest Bernstein coefficient = 3.76725
+PASS  B1: N_5 > 0 on [2, 5] x [0, 1/4] (all Bernstein coefficients positive)
+PASS  B2: Psi_5 > 0 on [2, 5] x [0, 1/4] (all Bernstein coefficients positive)
+   Hence A N_5 > B X_5 wherever N_Z >= 0 on [2, 5], so A N - B X > 0, Psi = (A N - B X)(A N + B X) > 0, V^ > 0.
+PASS  T1: with the exact X_l (l = 2..30, 50, 100, 300) at 31 points of [2, 5] with N_Z >= 0: A N - B X >= A N_5 - B X_5 > 0 (floating point, a control)
+   smallest A N_5 - B X_5 seen: 0.210921
+
+== 4. planted toy for the barrier lemma: V = 2/y^2 + 1 ==
+PASS  P1: W = 2 V^3 - V_y^2 = 2*(y**4 + 6*y**2 + 12)/y**4 > 0 for y > 0
+PASS  P2: psi_A = e^-y (1 + 1/y) solves psi'' = V psi, g < 0 on y > 0, V^ = 1 + 2/(1+y)^2 > 0 (no zero), V^(0) = 3 = 3 b_0
+   psi_B: minimum at y_* = 1.09583413842, V^(0+) = 2.999992, V^(y_*) = -2.6654835
+PASS  P3: psi_B solves psi'' = V psi and V^ has exactly one sign change on (0, y_*), from + to - (as the lemma predicts)
