@@ -8,7 +8,7 @@ x = a^2 - b^2 and eta = 2 a b = 2 Re s (1 + O(k^2)):  Im s - (1 - w) = -x/2 + O(
   seed --kind=c03|s1 --out=F                                               the stored roots that start a track (#565's keys; #520's tracks)
   track --fam=c03|s1 --seeds=F [--alphas=A,B,..] [--end=A] [--limit=SEC] --out=F   follow the zero down in alpha_0 (c03: adaptive from 1.1281; s1: the listed stars)
   report --track=F                                                         the (a, b, x, eta, Re s, Im s / (1 - w)) table and the registered readings of P4 and P2
-  keys --track=F --out=F                                                   the star keys of the T and E jobs (determinate stars with Im s < 1 - w)
+  keys --track=F --out=F                                                   the star keys of the T, C and E jobs (determinate stars, with their side of 1 - w)
   ctrl --track=F --stored=F [--mutate=ctrl_offset]                         the s1 control against #520's stored roots and crossing
   selftest [--mutate=M]                                                    planted truth: the same tracker on a synthetic D of known zero path (no PDE)
 
@@ -627,14 +627,16 @@ def cmd_report(a):
 
 
 def cmd_keys(a):
-    """keys of the T and E jobs: stars below the threshold with a determinate class, in the format of runs/keys_<fam>.json of #559"""
+    """keys of the T, C (R1 record) and E jobs, in the format of runs/keys_<fam>.json of #559: every star with a determinate class, with its side of 1 - w (the jobs of the
+    delay sign run at all of them; the E side only below 1 - w)"""
     d, st = load_stars(a.track)
     keys = {}
     for r in sorted(st, key=lambda r: -r["alpha"]):
-        if below(r) and r["class"] in ("growing", "decaying") and not r.get("refine", False) or (below(r) and r.get("refine") and r["class"] in ("growing", "decaying")):
-            keys[f"{d['fam']}_{r['alpha']:.5f}"] = dict(alpha=r["alpha"], fam=d["fam"], s=r["s"], track="k567", cls=r["class"], spread=r.get("spread", 0.0))
+        if r["class"] in ("growing", "decaying"):
+            keys[f"{d['fam']}_{r['alpha']:.5f}"] = dict(alpha=r["alpha"], fam=d["fam"], s=r["s"], track="k567", cls=r["class"], spread=r.get("spread", 0.0),
+                                                        ratio=r["ratio"], below=bool(below(r)))
     json.dump(keys, open(a.out, "w"), indent=1)
-    say(f"{len(keys)} keys -> {a.out}: " + " ".join(keys))
+    say(f"{len(keys)} keys ({sum(v['below'] for v in keys.values())} below 1 - w) -> {a.out}: " + " ".join(keys))
 
 
 CTRL_OFFSET = 3e-6
