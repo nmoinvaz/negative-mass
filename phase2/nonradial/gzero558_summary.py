@@ -210,16 +210,27 @@ def d_class(key):
     return cls, r, ck
 
 
+def g_of(key, S=None):
+    """signed g of the star's mode from #554's classify of its family (None without a T run)"""
+    S = S or setup_s()
+    try:
+        c, _ = S.classify(G.FAM[key], '')
+    except Exception:
+        return None
+    m = {x['alpha']: x for x in c.get('members', [])}.get(G.tag(G.STARS[key]))
+    return None if m is None else m['g']
+
+
 def cmd_energy():
     """E1 and E0 per star: E, L_out, the golden-rule Re s against the measured -eta of the S pole.  Bar (README E1): E < 0 and
     |pred / measured - 1| <= GOLDEN_BAR where C-S is resolved; at G0 the ratio is reported without a bar"""
-    out = ['| star | alpha_0 | C-S resolved | Re s (S, -eta) | E | L_out | Re s pred = -L_out/(2E) | pred / S | E0 checks | E1 |', '|---|---|---|---|---|---|---|---|---|---|']
+    out = ['| star | alpha_0 | C-S resolved | Re s (S, -eta) | E | L_out | L_out / g^2 | Re s pred = -L_out/(2E) | pred / S | E0 checks | E1 |', '|---|---|---|---|---|---|---|---|---|---|---|']
     res, ok_all = {}, True
     for key in KEYS:
         r1, mid, resolved = r1_of(key)
         e = load(os.path.join(G.RUNS, f'E_{key}.json'))
         if e is None:
-            out.append(f'| {key} | {G.STARS[key]} | {"yes" if resolved else "no"} | | | | | | not run | |')
+            out.append(f'| {key} | {G.STARS[key]} | {"yes" if resolved else "no"} | | | | | | | not run | |')
             continue
         E = e['E']['E']
         neg = E < 0
@@ -230,7 +241,10 @@ def cmd_energy():
             ok_all &= bool(neg and good)
         res[key] = dict(E=E, L_out=e['L_out'], re_s_known=e['Re_s_known'], re_s_pred=e['Re_s_pred'], ratio=e['ratio'], ok_checks=e['ok_checks'],
                         resolved=resolved, E1=verdict)
-        out.append(f'| {key} | {G.STARS[key]} | {"yes" if resolved else "no"} | {e["Re_s_known"]:+.4e} | {E:+.5e} | {e["L_out"]:+.4e} | {e["Re_s_pred"]:.4e} | '
+        g = g_of(key)
+        lg = f'{e["L_out"] / g ** 2:.3e}' if g else 'no T run'
+        res[key]['g'], res[key]['L_out_over_g2'] = g, (e['L_out'] / g ** 2 if g else None)
+        out.append(f'| {key} | {G.STARS[key]} | {"yes" if resolved else "no"} | {e["Re_s_known"]:+.4e} | {E:+.5e} | {e["L_out"]:+.4e} | {lg} | {e["Re_s_pred"]:.4e} | '
                    f'{e["ratio"]:.4f} | {"ok" if e["ok_checks"] else "FAIL"} | {verdict} |')
     # a mutation fires when E0 (ok_checks false) or E1 (E >= 0, or the ratio off by more than the bar) fails
     out += ['', '| U1 mutation | E0 ok_checks | E | pred / S | E1 | fired by |', '|---|---|---|---|---|---|']
