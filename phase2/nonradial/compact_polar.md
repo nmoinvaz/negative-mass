@@ -508,6 +508,17 @@ coefficient matrix and the `r_edge` rule. Misses:
 - the E mutations `drop_H0F` and `Ecut3`, which did not fire;
 - #549's c04 estimate is not a root of D.
 
+*Update from #561 (numerical evidence; `miss561.md`):* the four ℓ = 2 zeros L2a to L2d grow (η < 0, delay < 0) on #529's own star
+and #550's builder as well as on the snapshot. L2b's η is −2.2431×10⁻¹¹, −2.2433×10⁻¹¹ and −2.2433×10⁻¹¹, which moves by 10⁻⁴ of
+itself, so its sign does not rest on the snapshot (this corrects #560's caveat). A +10⁻⁹ shift of η flips L2b only. Neither
+one-solver miss is closed:
+- **L2b in #6's D:** its zero sits about 7×10⁻¹⁰ i above #501's root, 3.3 fitted widths. Route 3 steps along the imaginary axis,
+  where its basin is |y| < 1, so the starts lie outside it. The planted needle's checks DS (rms 0.688) and DP (108 of 144) fail.
+- **L2d in #501:** the iteration ends at Re s ≈ 10⁻⁵ from 12 of 12 starts, a floor that grows with the grid. A planted pole on the
+  same grids is recovered to 10⁻¹⁵, so it is not yet decided whether this is a floor or a missing zero.
+
+Both go to #566.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
