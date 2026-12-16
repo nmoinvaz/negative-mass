@@ -152,6 +152,9 @@ solution: a time-dependent throat radius b(v)² = L + βe^{Kv}, with the scalar 
 collapses at finite advanced time with a diverging Ricci scalar; for β > 0 it expands. It is not asymptotically flat, and it linearizes to Y_ref,
 not to Y_∞, so #250 stays open.
 
+**Update from #270** ([rate_bound270.md](rate_bound270.md)): W < K for every member c < −1, proved from #262's
+factorization. For c > −1 the throat term reverses the inequality at the 14 members computed (numerical evidence).
+
 **Update from #278** ([family_causal.md](family_causal.md)): the apparent horizons of the exact family are
 (∇r)² = (ρ/R²)[ρA + sR²A′/2] = 0, that is ρ = 0 and s = −2ρA/(R²A′) (checked symbolically). For β < 0 the event horizon of the asymptotic end is
 the ray into the point P* = (v*, −1/K) where r → 0 on v = v*, between the two apparent-horizon branches. The cone v = v* is a null line with P* its only

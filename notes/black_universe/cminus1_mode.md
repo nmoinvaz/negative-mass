@@ -194,6 +194,10 @@ Answer replace "the growing solution `Y = c₂ V G(Π)`" by "`Y = c₂ V R(ρ(Π
    family and by the linear solver of #232. *Acceptance:* a candidate whose linearization equals Y_K in the double-null solver to 1e-6; a perturbed candidate fails. *Depends on:* #262.
 4. **A bound from the factorization.** *What:* with w = K − A/(ρR²), H + K² = 𝔄†𝔄, 𝔄 = −∂_x + w: show W < K for c < −1 and find the throat term that reverses it at c > −1 (observed at
    all 19 members of #212's table). *Acceptance:* the inequality derived or a counterexample at a member not in the table. *Depends on:* #262.
+   *Done in #270 ([rate_bound270.md](rate_bound270.md)):* for c < −1, H + K² = 𝔄†𝔄 gives (K² − W²)∫|u|²dx = ∫|𝔄u|²dx > 0,
+   so every mode with Re W > 0 has W real and W < K (proved under the stated hypotheses). For c > −1 the throat ρ = 0 is in the
+   static region; the boundary term B(d) = 2(K² − W²)Y(0)²/((1 + c)d) + O(d) makes the finite part N of ∫u²dx negative at all
+   14 members computed, and W > K there (numerical evidence; W > K on all of (−1, 0) is conditional on a continuous branch).
 
 ## Reproduce
 
