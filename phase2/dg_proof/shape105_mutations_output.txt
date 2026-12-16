@@ -1,0 +1,16 @@
+shape105_proof.py    unmutated          : exit 0  OK
+shape105_proof.py    --mutate=rho1     : exit 1  fires  failed checks ['W2']
+shape105_proof.py    --mutate=vs       : exit 1  fires  failed checks ['R1', 'R2']
+shape105_proof.py    --mutate=nf       : exit 1  fires  failed checks ['B2', 'T1']
+shape105_proof.py    --mutate=bern     : exit 1  fires  failed checks ['B0']
+shape105_proof.py    --mutate=toy      : exit 1  fires  failed checks ['P1']
+shape105_sturm.py    unmutated          : exit 0  OK
+shape105_sturm.py    --mutate=coef     : exit 1  fires  failed checks ['D1-D3']
+shape105_sturm.py    --mutate=sign     : exit 1  fires  failed checks ['D1-D3']
+shape105_sturm.py    --mutate=planted  : exit 1  fires  failed checks ['C1']
+shape105_limit.py    unmutated          : exit 0  OK
+shape105_limit.py    --mutate=planted  : exit 1  fires  failed checks ['P1']
+shape105_limit.py    --mutate=beta     : exit 1  fires  failed checks ['B1']
+shape105_limit.py    --mutate=window   : exit 1  fires  failed checks ['M1']
+shape105_limit.py    --mutate=eta      : exit 1  fires  failed checks ['M2']
+all mutations fire and every unmutated run passes
