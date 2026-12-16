@@ -1,3 +1,4 @@
 # #105 progress (branch wip/i105-vhat-shape)
 
 - 2026-12-16 22:14 UTC: shape105_proof.py: barrier quantity W > 0 on [5,6) and beyond 6, V^(r_s) = c^3(c+4)/216, V^ > 0 on (0,5] by Bernstein positivity; all checks pass, 5 mutations fire.
+- 2026-12-16 22:21 UTC: shape105_sturm.py (exact counts l = 2..100, Descartes + sympy isolation + Sturm to l = 20) and shape105_limit.py (rho_low = 6.168809367332..., certified bracket, planted cases, rate K/c for l >= 562) added; outputs pending.
