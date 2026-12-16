@@ -94,6 +94,10 @@ def info(key, vrows=None, dshift=1.0):
     tm = t_member(load(t_file(key)))
     tcls = member_class(tm) if tm else 'not run'
     lcls, resolved, lmid, lnote = ladder_of(key)
+    tvar = {v: member_class(t_member(load(t_file(key, v)))) for v in VARIANTS if load(t_file(key, v)) is not None}
+    if lcls in ('growing', 'decaying') and tvar and set(tvar.values()) != {lcls}:       # a T variant that disagrees with the ladder leaves the class open
+        lnote += '; T variants %s' % sorted(set(tvar.values()))
+        lcls = 'undetermined'
     scls = lcls if lcls is not None else tcls
     use = lmid if lmid is not None else tm
     if dcls in ('growing', 'decaying') and scls in ('growing', 'decaying'):
@@ -112,7 +116,7 @@ def info(key, vrows=None, dshift=1.0):
         cx = dict(ok=bool(d_im <= bar_im and d_re <= bar_re), d_im=d_im, bar_im=bar_im, d_re=d_re, bar_re=bar_re, source='ladder' if lmid else 'T')
     omega1 = tm['omega1'] if tm and 'omega1' in tm else None
     return dict(key=key, fam=fam, alpha=al, re_s=z.real, im_s=z.imag, omega1=omega1, D=dcls, D_failed=failed, S_T=tcls, S_ladder=lcls, ladder_note=lnote, S=scls,
-                final=fin, CX=cx, eta=(use or {}).get('eta'), spread=(use or {}).get('spread'), sig0=(use or {}).get('sig0'), tau=(use or {}).get('tau_sign'),
+                final=fin, T_variants=tvar, CX=cx, eta=(use or {}).get('eta'), spread=(use or {}).get('spread'), sig0=(use or {}).get('sig0'), tau=(use or {}).get('tau_sign'),
                 resolved=resolved)
 
 
