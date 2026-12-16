@@ -22,7 +22,10 @@ The outgoing wave is A_out (g_c - i g_s) of #554's Zerilli columns, L_out = 1/2 
 Predicted rate Re s = -L_e / (2 E)  (noBW: L_out alone).
 
   python energy557_real.py --id=130l3n1 [--mutate=swapab|c2|noH0p|noi|csign|drop_H0F|Ecut3|noBW] [--out=PREFIX] [--profile=1] [--blind=1]
+                           [--e1=BAR] [--settled=BAR]
 Exit 0 when the per-mode checks hold, 1 otherwise, 2 on a crash.  --blind prints the checks only.
+--e1=BAR adds E1 to the exit status (E < 0 and |ratio - 1| <= BAR), --settled=BAR adds E_spread_rel <= BAR; each prints one more line.  Without them
+(the module defaults E1_BAR = SETTLED_BAR = None) the output and the exit status are those of #557.
 """
 import json
 import os
@@ -50,6 +53,10 @@ DE_MIN = 12.0     # R_E - r_edge is at least this and at least ln(1e3) / (2 kapp
 D_L1, D_L2 = 18.0, 25.0   # L_out is read at r_edge + these (background scalar below 1e-15 of its edge value)
 PROFILE_D = (0.0, 3.0, 6.0, 9.0, 12.0, 15.0, 20.0, 25.0, 30.0, 40.0)
 MUTS = (None, 'swapab', 'c2', 'noH0p', 'csign', 'noi', 'drop_H0F', 'Ecut3', 'noBW')
+E1_BAR = None         # set by --e1 or by the caller (mut568_energy.py)
+SETTLED_BAR = None    # set by --settled or by the caller
+SETTLED_NOTE = None   # report-only second bar for E_spread_rel, set by the caller
+LAST_CHECKS = {}      # E0, and E1 / SETTLED when a bar is set: True when the check holds, of the last main()
 
 
 def props_stage(Tn, h, gx, gw, GA):
@@ -253,6 +260,10 @@ def main(argv):
     mut = arg.get('mutate') or None
     if mut not in MUTS:
         raise SystemExit('unknown mutation %s' % mut)
+    e1_bar = float(arg['e1']) if arg.get('e1') else E1_BAR
+    settled_bar = float(arg['settled']) if arg.get('settled') else SETTLED_BAR
+    if arg.get('blind') and (e1_bar is not None or settled_bar is not None):
+        raise SystemExit('--blind prints the per-mode checks only; E1 and the settled bar read E')
     try:
         o = measure(arg['id'], mut, arg.get('ej'), arg.get('out'))
     except Exception:
@@ -274,7 +285,22 @@ def main(argv):
         for q in o['profile']:
             print('  d %5.1f R %7.2f E %+.4e Eabs %.3e kin %+.2e grad %+.2e metric %+.2e cross %+.2e' % (
                 q['d'], q['R'], q['E'], q['Eabs'], q['kin'], q['grad'], q['metric'], q['cross']))
-    return 0 if o['ok_checks'] else 1
+    rc = 0 if o['ok_checks'] else 1
+    LAST_CHECKS.clear()
+    LAST_CHECKS['E0'] = bool(o['ok_checks'])
+    if e1_bar is not None:
+        good = bool(e['E'] < 0 and abs(o['ratio'] - 1) <= e1_bar)
+        print('E1 golden rule: E %+.4e ratio %.4f |ratio - 1| %.3e bar %.3g  %s' % (
+            e['E'], o['ratio'], abs(o['ratio'] - 1), e1_bar, 'ok' if good else 'FAILS'), flush=True)
+        rc = rc or (0 if good else 1)
+        LAST_CHECKS['E1'] = good
+    if settled_bar is not None:
+        good = bool(o['E_spread_rel'] <= settled_bar)
+        note = '' if SETTLED_NOTE is None else '  (against %.3g: %s)' % (SETTLED_NOTE, 'ok' if o['E_spread_rel'] <= SETTLED_NOTE else 'FAILS')
+        print('SETTLED E spread %.3e bar %.3g  %s%s' % (o['E_spread_rel'], settled_bar, 'ok' if good else 'FAILS', note), flush=True)
+        rc = rc or (0 if good else 1)
+        LAST_CHECKS['SETTLED'] = good
+    return rc
 
 
 if __name__ == '__main__':
