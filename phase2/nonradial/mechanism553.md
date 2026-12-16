@@ -22,7 +22,7 @@ Three consequences follow:
 - Where g passes through zero, Re s ∝ g² touches zero quadratically. Since g is real, that happens at isolated α₀ along a
   family, so a touch is generic, not fine-tuned.
 - A sign change can happen only at or above threshold. There the zero reaches the cut Re s = 0 above the branch point and
-  continues onto the other sheet, as s₁ does at Im s = 1.008 (1 − ω) (#512).
+  continues onto the other sheet, as s₁ does at Im s = 1.008 (1 − ω) (#520; #553's registration credited #512).
 
 The same logic, negative energy trapped in a star and radiation that carries positive energy, drives the ergoregion and CFS
 instabilities. The NLS analog, embedded eigenvalues of negative energy made unstable by a Fermi golden rule, is proved in CPV
@@ -62,7 +62,8 @@ dips are touches with Re s ∝ g², which supports P3; the energy balance is unt
 the growing ℓ = 3 zeros one for one), #560 (the four predicted ℓ = 2 modes are growing zeros) and #556 (all nine predicted ℓ = 4, 5
 modes grow; the (σR)^(2ℓ+2) scaling of #556's issue fails) and #557 (E from the action is negative at all 21 modes, mostly in the
 phantom scalar, and Re s = L/(2|E|) holds to 0.8 %) and #558 (no sign change at either zero of g; Re s falls as g² to 2×10⁻¹⁶,
-which supports P1 and P3) and #559 (c03 grows up to Im s = 0.96 (1 − ω), so P4 holds as far as tested; c04 has a third touch).
+which supports P1 and P3) and #559 (c03 grows up to Im s = 0.96 (1 − ω), so P4 holds as far as tested; c04 has a third touch) and #565 (c03 grows up to
+0.986 (1 − ω) at α₀ = 1.1281; the s-plane chain cannot cross the branch point, so P4 above 0.986 is untested).
 
 
 - #554 tests H on the real axis: resonance widths, time-delay signs, and the coupling's zero near α₀ = 1.181.

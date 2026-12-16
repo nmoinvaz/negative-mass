@@ -519,6 +519,24 @@ one-solver miss is closed:
 
 Both go to #566.
 
+*Update from #565 (numerical evidence; `thresh565.md`):* c03 is followed from 1.1344 down to 1.1281 and grows by the root rule and the
+delay sign at all four new stars.
+
+| α₀ | Re s | Im s / (1 − ω) |
+|---|---|---|
+| 1.1328 | 2.88×10⁻⁸ | 0.9670 |
+| 1.1313 | 3.15×10⁻⁸ | 0.9729 |
+| 1.1297 | 3.46×10⁻⁸ | 0.9793 |
+| 1.1281 | 3.80×10⁻⁸ | 0.9859 |
+
+So P4 holds to 0.986 (1 − ω). The chain stops at its declared guard, 0.994 (1 − ω). A line through a² puts the branch point near
+α₀ = 1.1246 (no bar). E < 0 and the golden rule gives 1.0000 at the last three stars. Misses:
+- `box_coarse` does not fire at the anchor, because the base grid is already finer than π/3. `box_n4`, added before its run, does fire.
+- The E mutations `drop_H0F`, `Ecut3` and `noBW` are silent again, as in #558 and #559. `noBW` is caught by E1, but E1 is not in the
+  job's exit code.
+
+Crossing the branch point needs the k sheet (#567); the mutation defects go to #568.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
