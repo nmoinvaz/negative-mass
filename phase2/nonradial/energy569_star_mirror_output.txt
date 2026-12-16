@@ -1,0 +1,27 @@
+$ python energy569_star_mirror.py --snap=DIR
+110l2n1 l=2 star 1.10: s_* = 1.441470061508e-04 +5.283094276921e-02j (polish 12 steps, |D| 2.1e-09), r_m 33.30, M -0.9504
+   U  rho(s0) - 1        +0.00e+00  bar 1e-04  ok
+   M  1/rho(s_*)          1.87e-04  bar 1e-03  ok
+   Z  rho(s_m     )        1.87e-04  bar 1e-03  ok   (null-vector sv ratio 1.6e-18)
+   BW rho(s_m + i eta)    0.4486  (1/sqrt 5 = 0.4472)  ok   70s
+130l3n1 l=3 star 1.30: s_* = 4.180442869563e-05 +3.969344344998e-02j (polish 12 steps, |D| 7.8e-10), r_m 51.69, M -6.5015
+   U  rho(s0) - 1        +0.00e+00  bar 1e-04  ok
+   M  1/rho(s_*)          8.19e-05  bar 1e-03  ok
+   Z  rho(s_m     )        8.19e-05  bar 1e-03  ok   (null-vector sv ratio 5.4e-19)
+   BW rho(s_m + i eta)    0.4474  (1/sqrt 5 = 0.4472)  ok   85s
+RESULT PASS mutation=None
+exit 0
+
+$ python energy569_star_mirror.py --snap=DIR --mutate=offset
+110l2n1 l=2 star 1.10: s_* = 1.441470061508e-04 +5.283094276921e-02j (polish 12 steps, |D| 2.1e-09), r_m 33.30, M -0.9504
+   U  rho(s0) - 1        +0.00e+00  bar 1e-04  ok
+   M  1/rho(s_*)          1.87e-04  bar 1e-03  ok
+   Z  rho(s_m+i eta)        4.49e-01  bar 1e-03  FAILS   (null-vector sv ratio 1.1e-18)
+   BW rho(s_m + i eta)    0.4486  (1/sqrt 5 = 0.4472)  ok   70s
+130l3n1 l=3 star 1.30: s_* = 4.180442869563e-05 +3.969344344998e-02j (polish 12 steps, |D| 7.8e-10), r_m 51.69, M -6.5015
+   U  rho(s0) - 1        +0.00e+00  bar 1e-04  ok
+   M  1/rho(s_*)          8.19e-05  bar 1e-03  ok
+   Z  rho(s_m+i eta)        4.47e-01  bar 1e-03  FAILS   (null-vector sv ratio 1.1e-18)
+   BW rho(s_m + i eta)    0.4474  (1/sqrt 5 = 0.4472)  ok   109s
+RESULT FAIL mutation=offset
+exit 1
