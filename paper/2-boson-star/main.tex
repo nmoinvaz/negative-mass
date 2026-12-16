@@ -233,13 +233,20 @@ the first code's values finds both (\texttt{indep\_ell3\_547.md}). Both codes fi
 $s=3.0539\times10^{-8}+0.387770\,i$, and a fourth, $s=2.4245\times10^{-9}+0.512637\,i$, with $\Re s>0$ on three independently
 computed stars, which change $\Re s$ by at most $8\times10^{-14}$ (\texttt{indep\_ell3\_548.md} to \texttt{indep\_ell3\_550.md}).
 
-These slowly growing modes have negative energy. The energy of the perturbation, the Noether charge of the second-order
-action, satisfies $2\,\Re s\,E(<R)+F(R)=0$ for the energy $E(<R)$ inside radius $R$ and the flux $F(R)$ through it. Its current
-is conserved symbolically, and the balance holds at three of the zeros to $3\times10^{-5}$. $E$ is negative at all $21$ growing
-modes at $\alpha_0=1.30$ and $1.10$, $\ell=2$ to $5$, and $75$ to $100\%$ of it lies in the phantom scalar. Below the scalar
-threshold $\Im s=1-\omega$ only gravitational waves leave the star, and they carry positive energy, so a radiating mode of
-negative energy grows. To leading order $\Re s=L/(2|E|)$, with $L$ the gravitational-wave luminosity, and this evaluated on the
-real-frequency resonances reproduces the growth rates of all $21$ modes to $0.8\%$ (\texttt{energy557.md}). Where a mode's coupling to the outgoing wave passes through zero along the family, its rate dips as the coupling squared and does not change sign. At $\alpha_0=1.0771$ it falls to $8\times10^{-11}$ on both codes, and at $1.18088$ to $2\times10^{-16}$ on the real-frequency code, below the determinant's floor (\texttt{realaxis554.md}, \texttt{gzero558.md}). The same balance of
+The energy of the perturbation is the Noether charge of the second-order action. For a mode $e^{st}$ it satisfies
+$2\,\Re s\,E(<R)+F(R)=0$ for the energy $E(<R)$ inside radius $R$ and the flux $F(R)$ through it; the current is conserved
+symbolically, and the balance holds at three of the zeros to $3\times10^{-5}$. A growing mode decays at large $r$, so its
+total energy is defined, and it is zero, as for any unstable mode of a conservative system~\cite{FS1978a,KM2014}. Where the
+flux is outward the energy inside $R$ is negative: the mode's negative energy near the star equals minus the positive energy
+of the gravitational waves it has already emitted. Outside the star the phantom scalar's energy density is negative
+definite, so that positive energy is all in the waves, and below the scalar threshold $\Im s=1-\omega$ only gravitational
+waves leave the star. For a narrow resonance, under the hypotheses listed in \texttt{energy569.md}, the outgoing amplitude
+continued in $s$ vanishes at the mirror image $-\bar s$ of the mode, so the mode radiates twice the outgoing amplitude of the
+real-frequency standing wave with the same field inside the star. This gives $\Re s=4L_{\rm out}/(2|E|)\,[1+O(\Re s)]$, with
+$E<0$ the standing wave's energy inside $R$ together with its scalar tail beyond $R$, and $L_{\rm out}$ the luminosity of its
+outgoing part. At all $21$ growing modes at $\alpha_0=1.30$ and $1.10$, $\ell=2$ to $5$, the standing wave's energy inside a
+radius beyond the scalar tail is negative, $75$ to $100\%$ of it in the phantom scalar, and the formula reproduces the growth
+rates to $0.8\%$; the six largest deviations are at the six fastest modes (\texttt{energy557.md}, \texttt{energy569.md}). Where a mode's coupling to the outgoing wave passes through zero along the family, its rate dips as the coupling squared and does not change sign. At $\alpha_0=1.0771$ it falls to $8\times10^{-11}$ on both codes, and at $1.18088$ to $2\times10^{-16}$ on the real-frequency code, below the determinant's floor (\texttt{realaxis554.md}, \texttt{gzero558.md}). The same balance of
 negative mode energy against radiated positive energy drives the ergoregion~\cite{ComSch1978} and Friedman--Schutz~\cite{FS1978}
 instabilities of rotating stars, where rotation supplies the negative energy. For nonlinear Schr\"odinger equations the
 corresponding instability of an embedded eigenvalue of negative energy is proved in Ref.~\cite{CPV2005}. At fixed $\ell$ the
@@ -253,7 +260,7 @@ negative-mass Schwarzschild is not triggered. The radial criterion is the famili
 and reverses sign when stated in the mass. Extending the non-radial scans to higher $\ell$ and to slowly growing modes
 is the natural next step. Compact phantom stars up to $|2m/r|=0.38$ were scanned at $\ell=2,3$, and the most compact one also at $\ell=4$ to
 $6$, with the same result on the real axis; off the axis the compact stars have slowly growing modes, at $\alpha_0=1.30$ at every
-$\ell$ from $2$ to $5$, modes of negative energy made to grow by the gravitational waves they emit, and stars beyond that remain open.
+$\ell$ from $2$ to $5$, modes whose energy near the star is negative, made to grow by the gravitational waves they emit, and stars beyond that remain open.
 
 The results are classical: the phantom sector is a ghost, and a quantum theory of it has an unstable
 vacuum~\cite{CJM2004}.
@@ -282,6 +289,10 @@ repository,
 
 \begin{thebibliography}{99}
 
+\bibitem{FS1978a} J. L. Friedman and B. F. Schutz, ``Lagrangian perturbation theory of nonrelativistic fluids,'' Astrophys. J.
+\textbf{221}, 937 (1978).
+\bibitem{KM2014} R. Koll\'ar and P. D. Miller, ``Graphical Krein signature theory and Evans--Krein functions,'' SIAM Rev.
+\textbf{56}, 73 (2014).
 \bibitem{ComSch1978} N. Comins and B. F. Schutz, ``On the ergoregion instability,'' Proc. R. Soc. Lond. A \textbf{364}, 211 (1978).
 \bibitem{FS1978} J. L. Friedman and B. F. Schutz, ``Secular instability of rotating Newtonian stars,'' Astrophys. J. \textbf{222}, 281 (1978).
 \bibitem{CPV2005} S. Cuccagna, D. Pelinovsky and V. Vougalter, ``Spectra of positive and negative energies in the linearized NLS

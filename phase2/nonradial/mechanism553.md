@@ -10,7 +10,8 @@ all have tiny Re s, from 4.2×10⁻⁵ down to 2.4×10⁻⁹. At ℓ = 3 all fou
 components of the scalar perturbation, at frequencies ω ± Im s, are bound. Below it only gravitational waves carry energy to
 infinity.
 
-**H.** These zeros are trapped modes of negative canonical energy, made possible by the phantom field's negative kinetic term.
+**H.** These zeros are trapped modes whose energy near the star is negative, made possible by the phantom field's negative kinetic
+term. Their total energy is zero, as for any unstable mode of a conservative system (#569).
 Gravitational waves carry positive energy away, so a negative-energy mode that radiates grows. To leading order in Re s / Im s,
 energy balance gives Re s = L_GW / (2|E|), with E the mode's canonical energy and L_GW ∝ g². Here g is the mode's coupling to
 the outgoing ℓ-pole wave, which is real for a standing wave. Above 1 − ω the scalar channel opens. Its radiation carries negative
@@ -61,7 +62,8 @@ Results so far are in `compact_polar.md`'s update paragraphs for #552 (P1 not fa
 dips are touches with Re s ∝ g², which supports P3; the energy balance is untested) and #555 (negative-energy trapped modes match
 the growing ℓ = 3 zeros one for one), #560 (the four predicted ℓ = 2 modes are growing zeros) and #556 (all nine predicted ℓ = 4, 5
 modes grow; the (σR)^(2ℓ+2) scaling of #556's issue fails) and #557 (E from the action is negative at all 21 modes, mostly in the
-phantom scalar, and Re s = L/(2|E|) holds to 0.8 %) and #558 (no sign change at either zero of g; Re s falls as g² to 2×10⁻¹⁶,
+phantom scalar, and Re s = L/(2|E|) holds to 0.8 %; #569 proved the total energy is zero, and that the negative E is the
+energy inside spheres with outward flux or of the real-frequency standing wave, with the factor 4 from the mirror zero) and #558 (no sign change at either zero of g; Re s falls as g² to 2×10⁻¹⁶,
 which supports P1 and P3) and #559 (c03 grows up to Im s = 0.96 (1 − ω), so P4 holds as far as tested; c04 has a third touch) and #565 (c03 grows up to
 0.986 (1 − ω) at α₀ = 1.1281; the s-plane chain cannot cross the branch point, so P4 above 0.986 is untested).
 

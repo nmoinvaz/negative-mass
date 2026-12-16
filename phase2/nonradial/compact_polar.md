@@ -541,6 +541,18 @@ Crossing the branch point needs the k sheet (#567). #568 fixed the mutation defe
 - `drop_H0F` is retired from the star job, because only the gate and the low-σ modes see it.
 - The nominal outputs are byte-identical across 75 files.
 
+*Update from #569 (proved by hand, steps checked symbolically; `energy569.md`):*
+- **Balance:** 2 Re s E(<R) + F(R) = 0 holds for a mode e^{st} whenever the centre is regular.
+- **Total energy:** a growing mode's total energy is zero. This is conditional on the exterior decaying, the standard behaviour,
+  which is assumed. The energy inside R is negative exactly where the flux through R is outward, and outside the star the phantom
+  scalar's energy density is negative definite. So #557's "E < 0 at 21 modes" is the energy of the real-frequency standing wave
+  inside R_E, not of the growing mode. Paper II's paragraph was corrected to say so.
+- **The factor 4:** conditional on B1 to B5. The outgoing amplitude vanishes at −s̄, the mode sits 2 Re s from that zero and the
+  standing wave Re s from it, so (2)² = 4. The golden rule's error is O(Re s), but only with the scalar tail beyond R included.
+- **Toy:** #557's 1 % toy floor was that tail.
+- **Star:** the mirror-zero Breit–Wigner check gives 0.4486 and 0.4474 at two modes, against 1/√5 = 0.4472.
+- **Review:** the two theorems await an independent review (#570).
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
