@@ -13,7 +13,7 @@ x = a^2 - b^2 and eta = 2 a b = 2 Re s (1 + O(k^2)):  Im s - (1 - w) = -x/2 + O(
   selftest [--mutate=M]                                                    planted truth: the same tracker on a synthetic D of known zero path (no PDE)
 
 Mutations (--mutate=): eta_sign (class from -Re s), swap_ab (x and eta built from k with a and b exchanged), no_theta (theta fixed at 0.6), s_plane (secant in s),
-start_shift (the start-root check against a root moved by 3e-8), variant_noop (the variants repeat the base), ctrl_offset (the control compared against a root moved by 3e-6;
+start_shift (the start-root check against a root moved by 3e-8), variant_noop (the variants repeat the base), no_cone (the cone stage off: T7), ctrl_offset (the control compared against a root moved by 3e-6;
 ctrl only), swap_ab on ctrl (the stored kind of the control bracket exchanged).
 Environment: scripts/env567.sh of the raw folder (CP_SNAP = stars559/snap for c03; stars567/snap_s1 for s1)."""
 import argparse
@@ -42,6 +42,7 @@ SIG_VAR = 10.0          # a class needs |Re s| > SIG_VAR x the variant spread
 THETA0, NSC0, TH_Q = 0.6, 40.0, 0.05
 L_STOPS = (4e-6, 4e-7, 4e-8)   # bracket lengths at which the secant is tried
 W0_MIN = 1.5e-4
+CONE_ITERS, CONE_STOP, CONE_HMIN = 6, 3e-6, 2e-7   # cone stage: iterations, apex step that ends it, smallest point spacing
 FINE_X = 1.5e-4         # |x| below which the star step is one label (1e-5)
 LABEL = 1e-5
 
@@ -176,12 +177,46 @@ def find_zero_s(W, kp, w, rec):
     return rec
 
 
+def cone_locate(W, kp, h0):
+    """|D| is a cone |D'| |k - k0| about a simple zero whatever the phase of D does (at s1's 1.0128 the phase turns by 1 rad per 1e-4 in k and a sign bracket
+    on Re(D conj(ref)) lands 3e-3 from the zero); four points fix the apex of |D|^2 = A + B x + C y + c (x^2 + y^2).  None when |D| is no cone here (a saturated doublet) or does not descend"""
+    z, h = kp, h0
+    f0 = abs(W.D(z))
+    for _ in range(CONE_ITERS):
+        gp, gm, gi = (abs(W.D(z + d)) ** 2 for d in (h, -h, 1j * h))
+        c = (gp + gm - 2 * f0 * f0) / (2 * h * h)
+        if not c > 0:
+            return None
+        u = -complex((gp - gm) / (2 * h), (gi - f0 * f0 - c * h * h) / h) / (2 * c)
+        if abs(u) > 4 * h:
+            return None
+        z = z + u
+        if abs(u) < CONE_STOP:
+            return z
+        fn = abs(W.D(z))
+        if not fn < 0.5 * f0:
+            return None
+        f0, h = fn, max(0.3 * abs(u), CONE_HMIN)
+    return None
+
+
 def find_zero(W, kp, w, W0, mutate=None):
     """line k = kp + t u, u = kp/|kp|; f(t) = Re(D(t) conj(D(-W))) changes sign across the zero.  Returns dict(status, k, absD, last_k, last_s, n, W, brk)"""
     u = kp / abs(kp)
-    rec = dict(status="nobracket", k=kp, absD=float("inf"), last_k=float("inf"), last_s=float("inf"), n=0, Wb=None)
+    rec = dict(status="nobracket", k=kp, absD=float("inf"), last_k=float("inf"), last_s=float("inf"), n=0, Wb=None, stage="bracket")
     if mutate == "s_plane":
         return find_zero_s(W, kp, w, rec)
+    zc = None if mutate == "no_cone" else cone_locate(W, kp, W0)
+    if zc is not None:
+        try:
+            z, r, lk = secant_k(W, zc, 1e-7 * u)
+            ls = float(abs(s_of_k(z, w) - s_of_k(W.log[-2][0], w)))
+            ok = r <= BAR_D and lk <= BAR_DK and ls <= BAR_STEP
+            if ok:
+                rec.update(status="converged", k=z, absD=r, last_k=lk, last_s=ls, stage="cone", n=len(W.log))
+                return rec
+        except (ArithmeticError, ValueError, RuntimeError) as e:
+            say(f"    cone stage raised {type(e).__name__}: {e}")
     lo = hi = None
     for i in range(7):
         Wd = W0 * 2 ** i
@@ -263,18 +298,22 @@ class PlantedP:
         k0 = self.be.k0(self.alpha)
         if self.be.case == "E":
             k0 = k0 + 2e-7 * (self.nsc - 40.0) / 20.0       # a D that depends on a numerical choice: the variant check must see it
+        if self.be.case == "F":                          # s1's profile at 1.0128: |D| a cone of slope 0.267 with 3 % anisotropy, the phase turning 1e4 per unit of k
+            z = k - k0
+            return 0.267 * z * (1 + 35.0 * z.imag) * cmath.exp(1j * (1.1e4 * z.real + 0.8e4 * z.imag))
         return 0.03j * (k - k0) / cmath.sqrt((k - k0) ** 2 + self.be.gam ** 2)
 
 
 class PlantedBackend:
     """planted zero k0(alpha) with x = Re k0^2 = 4.9 (alpha - alpha_c); w smooth.
     A: eta = 2 a b stays > 0 (the zero goes real -> imaginary through the first quadrant);  B: eta flips at x < 0 (a flips at b > 0: sheet II);
-    C: eta flips at x > 0 (b flips at a > 0);  D: B with eta of order 4 |x| (arg k reaches 2.26: the ray must turn)"""
+    C: eta flips at x > 0 (b flips at a > 0);  D: B with eta of order 4 |x| (arg k reaches 2.26: the ray must turn);
+    F: B with a cone-and-turning-phase D in place of the saturating doublet (the bracket stage cannot find it)"""
 
     def __init__(self, case, ac=1.12475, gam=2.6e-5):
         self.case, self.ac, self.gam, self.l = case, ac, gam, 3
         off = 3.3e-6                                   # the flips sit between labels: a flip exactly on a label gives an undetermined star and a 5e-5 bracket
-        self.eta_flip = {"A": None, "B": ac - 0.0035 + off, "C": ac + 0.0006 + off, "D": ac - 0.0035 + off, "E": None}[case]
+        self.eta_flip = {"A": None, "B": ac - 0.0035 + off, "C": ac + 0.0006 + off, "D": ac - 0.0035 + off, "E": None, "F": ac - 0.0035 + off}[case]
 
     def w_of(self, al):
         return 0.4249 + 0.5 * (al - 1.1281)
@@ -292,12 +331,12 @@ class PlantedBackend:
     def k0(self, al):
         x, eta = self.x_of(al), self.eta_of(al)
         k = cmath.sqrt(complex(x, eta))                 # principal: a >= 0
-        if self.case in ("B", "D") and al < self.eta_flip:
+        if self.case in ("B", "D", "F") and al < self.eta_flip:
             k = -k                                      # a < 0, b > 0: the continuation of the zero through the b axis (eta < 0 on sheet II)
         return k
 
     def truth_kind(self):
-        return {"A": None, "B": "a", "C": "b", "D": "a", "E": None}[self.case]
+        return {"A": None, "B": "a", "C": "b", "D": "a", "E": None, "F": "a"}[self.case]
 
     def star(self, alpha):
         return dict(spec=f"planted{alpha:.5f}", w=self.w_of(alpha), ident=dict(ok=True))
@@ -335,9 +374,9 @@ def star_attempt(be, alpha, kp, W0, mutate=None, variants=VARIANTS_BASE, limit=1
             z = find_zero(W, kp, w, W0, mutate)
         except TimeoutError as e:
             say(f"    {e}")
-            z = dict(status="timeout", k=kp, absD=float("inf"), last_k=float("inf"), last_s=float("inf"), n=len(W.log), Wb=None)
+            z = dict(status="timeout", k=kp, absD=float("inf"), last_k=float("inf"), last_s=float("inf"), n=len(W.log), Wb=None, stage="timeout")
     rec = dict(alpha=alpha, spec=info["spec"], ident=info["ident"], omega=w, status=z["status"], absD=z["absD"], last_k=z["last_k"], last_s=z["last_s"], nD=z["n"],
-               bracket=z["Wb"], kp=[kp.real, kp.imag], kerr=float(abs(z["k"] - kp)), W0=W0, **k_summary(z["k"], w))
+               bracket=z["Wb"], stage=z.get("stage", "bracket"), kp=[kp.real, kp.imag], kerr=float(abs(z["k"] - kp)), W0=W0, **k_summary(z["k"], w))
     rec["bars"] = bool(z["status"] == "converged")
     rec["theta"] = theta_of_k(z["k"], mutate)
     if rec["bars"]:
@@ -727,6 +766,10 @@ def cmd_selftest(a):
     add("T5", "E", r["reason"] == "variants", r["reason"], "a D that depends on nsc: LOST with reason 'variants'")
     be, r = run("A", 1.1270)
     add("T6", "A", bool(r["attempts"][0].get("start_ok")) and r["attempts"][0].get("d_stored", 1) <= BAR_START, r["attempts"][0].get("d_stored"), f"anchor re-solved within {BAR_START:g} of the planted root")
+    be, r = run("F", 1.1190)
+    b = r["brackets"]
+    add("T7", "F", len(b) == 1 and b[0]["alpha_lo"] <= be.eta_flip <= b[0]["alpha_hi"] and b[0]["kind"] == "a" and r["lost_at"] is None and kerr(be, r) <= 1e-8 and cls_ok(be, r),
+        kerr(be, r), "as T2 with D a cone of turning phase: one bracket, flip of a, reaches 1.1190")
     for o in out:
         say(f"{o['id']} {o['case']:2s} {o['verdict']}  {o['value']}  ({o['bar']})")
     fails = [o["id"] for o in out if o["verdict"] == "FAIL"]
@@ -741,7 +784,7 @@ def cmd_selftest(a):
     return 0 if not fails else 1
 
 
-EXPECT = dict(eta_sign=["T1", "T2", "T3", "T4"], swap_ab=["T2", "T3", "T4"], no_theta=["T4"], s_plane=["T2", "T4"], start_shift=["T6"], variant_noop=["T5"])
+EXPECT = dict(eta_sign=["T1", "T2", "T3", "T4"], swap_ab=["T2", "T3", "T4"], no_theta=["T4"], s_plane=["T2", "T4"], start_shift=["T6"], variant_noop=["T5"], no_cone=["T7"])
 
 
 # ---------------------------------------------------------------------------------------------------------------
