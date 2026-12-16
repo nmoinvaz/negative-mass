@@ -222,6 +222,19 @@ def cmd_energy():
                         resolved=resolved, E1=verdict)
         out.append(f'| {key} | {G.STARS[key]} | {"yes" if resolved else "no"} | {e["Re_s_known"]:+.4e} | {E:+.5e} | {e["L_out"]:+.4e} | {e["Re_s_pred"]:.4e} | '
                    f'{e["ratio"]:.4f} | {"ok" if e["ok_checks"] else "FAIL"} | {verdict} |')
+    # a mutation fires when E0 (ok_checks false) or E1 (E >= 0, or the ratio off by more than the bar) fails
+    out += ['', '| U1 mutation | E0 ok_checks | E | pred / S | E1 | fired by |', '|---|---|---|---|---|---|']
+    res['mutations_U1'] = {}
+    for m in ('swapab', 'c2', 'noH0p', 'noi', 'csign', 'drop_H0F', 'Ecut3', 'noBW'):
+        e = load(os.path.join(G.RUNS, f'E_U1__m_{m}.json'))
+        if e is None:
+            out.append(f'| {m} | not run | | | | |')
+            continue
+        e0 = bool(e['ok_checks'])
+        e1 = bool(e['E']['E'] < 0 and abs(e['ratio'] - 1) <= G.GOLDEN_BAR)
+        by = [n for n, good in (('E0', e0), ('E1', e1)) if not good] or ['none (MISSED)']
+        res['mutations_U1'][m] = dict(e0=e0, e1=e1, ratio=e['ratio'], E=e['E']['E'], fired_by=by)
+        out.append(f'| {m} | {"ok" if e0 else "FAIL"} | {e["E"]["E"]:+.5e} | {e["ratio"]:.4f} | {"pass" if e1 else "FAIL"} | {", ".join(by)} |')
     txt = '\n'.join(out) + '\n'
     open(os.path.join(G.RUNS, 'ENERGY.md'), 'w').write(txt)
     json.dump(res, open(os.path.join(G.RUNS, 'ENERGY.json'), 'w'), indent=1, default=float)
