@@ -1,0 +1,40 @@
+== L1. rho_low from the l -> oo problem ==
+   Bessel closed form: rho_low = 6.168809367332142525274406757
+   eps = 0 series:     rho_low = 6.168809367332142525274406757
+PASS  L1: the closed form and the series give the same root to 1e-30, and it rounds to 6.16881 (RESULTS.md 4.6)
+
+== L2. certified bracket (exact rationals, 90 terms + tail enclosure) ==
+   rho_low in [6.168809367332142525274407, 6.168809367332142525274407]  width 5.55e-30
+PASS  L2: S_oo > 0 at lo and < 0 at hi (certified), width < 1e-20, and the mpmath root lies inside
+   to 12 digits: rho_low = 6.168809367332
+
+== L3. planted cases through root_S ==
+PASS  P0: for X = e^(beta rho), eps = 0: S/(2 X^2) = beta^2 rho^2 - (beta + 6 beta^2) rho - (1 + 6 beta) (symbolic)
+   X = e^(rho/2): root 9.65685424949238019520675489684, exact 4 + 4 sqrt 2 = 9.65685424949238019520675489684
+PASS  P1: root_S finds 4 + 4 sqrt 2 for the planted X = e^(rho/2) to 1e-40
+   l =  10: root_S 6.1703425581099399837, exact bracket [6.170342558109937, 6.170342558109940]  inside
+   l =  50: root_S 6.1688773473173354297, exact bracket [6.168877347317335, 6.168877347317336]  inside
+   l = 100: root_S 6.1688265461279622305, exact bracket [6.168826546127963, 6.168826546127963]  inside
+PASS  P2: root_S on the exact polynomials X_l (l = 10, 50, 100) lands inside certified brackets of the same root
+
+== L4. rate for every l >= L0 ==
+PASS  B1: |a_n - alpha_n| <= beta_n/c for l = 10..120, 3 <= n <= l+12, and beta_n <= 3 n^5/(2^n (n-1)!^2) for n <= 400
+PASS  Q1: (S_l - S_oo)/eps equals the expanded polynomial Q at 20 random rational points (exact)
+   window [6.13, 6.21] in 40 pieces; |X_l^(j) - X_oo^(j)|/eps <= ['58.99', '42.89', '26.59'] (last piece)
+   |S_l - S_oo| <= eta eps with eta = 39909.8;  S_oo' <= -mu with mu = 3.2605
+   (mpmath, not used: S_oo'(rho_low) = -8.4775386)
+PASS  M1: S_oo' < 0 on the whole window (mu > 0) and the certified bracket of rho_low lies inside it
+   K = eta/mu = 12240.4; delta = 0.03881; valid once c > K/delta = 315398, i.e. l >= L0 = 562
+   l =   500: certified c r_low in [6.1688100601731, 6.1688100601731], |c r_low - rho_low| <= 6.928e-07  vs K/c = 4.886e-02  ok
+   l =   562: certified c r_low in [6.1688099158588, 6.1688099158588], |c r_low - rho_low| <= 5.485e-07  vs K/c = 3.869e-02  ok
+   l =   563: certified c r_low in [6.1688099139136, 6.1688099139136], |c r_low - rho_low| <= 5.466e-07  vs K/c = 3.855e-02  ok
+   l =  1124: certified c r_low in [6.1688095045867, 6.1688095045867], |c r_low - rho_low| <= 1.373e-07  vs K/c = 9.680e-03  ok
+   l =  3000: certified c r_low in [6.1688093866100, 6.1688093866100], |c r_low - rho_low| <= 1.928e-08  vs K/c = 1.360e-03  ok
+PASS  M2: theorem: for every l >= 562, |c r_low - rho_low| <= 12241/c (K = 12240.4); the certified brackets at the l tested obey it
+
+== L5. numerical evidence for the next coefficient: (c r_low - rho_low) c ==
+   l =     1000: (c r_low - rho_low) c in [0.173558, 0.173558]
+   l =    10000: (c r_low - rho_low) c in [0.173559, 0.173559]
+   l =   100000: (c r_low - rho_low) c in [0.173559, 0.173559]
+   l =  1000000: (c r_low - rho_low) c in [0.173559, 0.173559]
+total 70 s

@@ -255,7 +255,7 @@ for ll in sorted(set([L0, L0 + 1, 2 * L0, 500, 3000])):
     okV = okV and ok
     print(f"   l = {ll:5d}: certified c r_low in [{float(flo):.13f}, {float(fhi):.13f}], |c r_low - rho_low| <= {float(lhs):.3e}"
           f"  vs K/c = {float(K / cc):.3e}  {'ok' if ok else 'VIOLATED'}")
-check(f"M2: theorem: for every l >= {L0}, |c r_low - rho_low| <= {float(K):.5g}/c; and the certified brackets at the l tested obey it",
+check(f"M2: theorem: for every l >= {L0}, |c r_low - rho_low| <= {math.ceil(K)}/c (K = {float(K):.6g}); the certified brackets at the l tested obey it",
       okV and L0 < 10 ** 6)
 
 print("\n== L5. numerical evidence for the next coefficient: (c r_low - rho_low) c ==")

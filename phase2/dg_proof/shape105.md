@@ -46,6 +46,7 @@ positive (W2). So **W > 0 on [5, 6) and on (6, ∞), for every ε ≥ 0**. Near 
 4h³ > |V_x|. Hence (g − h)′ = (4h³ − V_x)/(4h) > 0. At a zero of −g − h, g² = h² again, so g′ = h² and
 (−g − h)′ = −(4h³ + V_x)/(4h) < 0. ∎
 
+In words: W > 0 says |(1/h)_x| < 1, so h cannot fall or rise faster than the Riccati flow moves g across it.
 This is the barrier step (B) of Theorem 3, used on the other side of r_*. There V_x < 0 (P2) is enough for the
 upward crossing. Here the sign of V_x does not help (V increases on (0, r_s)), and W > 0 is what replaces it.
 
