@@ -202,7 +202,7 @@ def cmd_kab(a):
     out += [f"| {r['alpha']:.4f} | {r['re_s']:+.4e} | {r['im_s']:.6f} | {r['ratio']:.4f} | {r['a']:.5f} | {r['b']:.4e} | {r['a2']:.5f} | {r['a'] * r['b']:.4e} |" for r in rows]
     if len(rows) >= 3:
         x, y = [r["alpha"] for r in rows[-3:]], [r["a2"] for r in rows[-3:]]
-        sl = (y[2] - y[0]) / (x[2] - x[0])                                  # last three stars, ascending alpha
+        sl = (y[2] - y[0]) / (x[2] - x[0])                                  # end to end over the three lowest alpha_0 (rows descend)
         out.append("")
         out.append(f"a^2 slope over the last three stars {sl:.4f} per unit alpha_0; a^2 = 0 at alpha_0 = {x[0] - y[0] / sl:.5f} (linear extrapolation, reported, no bar)")
     txt = "\n".join(out) + "\n"
