@@ -1,0 +1,69 @@
+### rate_bound270.py derive
+[pass] S1: U + K^2 = w^2 + w_x with U the potential of #212's equation (c symbolic)
+[pass] S2: w = (ln psi_0)_x for psi_0 = R e^{Kx}/rho, so A psi_0 = 0
+[pass] S3: u Af^dag Af u = (Af u)^2 + (u Af u)_x for arbitrary u (Af = -d_x + w, Af^dag = d_x + w)
+[pass] S4: u_xx - (U + W^2) u = (A^2/rho)(Y'' - P Y' - Q Y) for u = Y/rho: the Schroedinger form is #212's equation
+[pass] S5: A - 1 = -K R^2 (arccot rho - rho/R^2) (checked at 6 rational points, 30 digits), h' = -2/R^4, (1/(rho R^2) - h)' = -1/(rho^2 R^2), A(0) = 1 + c, A'(0) = 2K
+[pass] S6: Frobenius at rho = 0: y1 = K/(1 + c); y3 free (no log); Af u = -(K^2 - W^2)/(1 + c) + O(rho) with no 1/rho or 1/rho^2 term (Y(0) = 1); Y^2/(A rho^2) = 1/((1 + c) rho^2) + 0/rho + O(1)  (orders 0..4 of the equation; y2 = (-W**2 + c**2 + 2*c + 1)/(2*(c**2 + 2*c + 1)))
+[pass] S7: Af(psi_0 f) = -psi_0 f_x whenever psi_0,x = w psi_0 (so (Af u)^2 = psi_0^2 f_x^2, f = Y/Y_ref)
+[pass] S8: B(d) = [u Af u]_{-d} - [u Af u]_{d} = -2 g0/d - 2 g2 d (no finite part): the Hadamard finite part drops nothing else
+8 of 8 pass; 6 s
+
+### rate_bound270.py check
+[pass] N0: W refined with #212's mismatch (R1, brentq) against the README table value, every tabulated member  (19 members; largest relative difference 1.2e-08 (bar 2e-6); 37 s)
+[pass] N1: rho_h > 0 iff c < -1, rho_h < 0 iff c > -1, A(0) = 1 + c, A'(0) = 2K, A increasing on rho >= 0 (S5), every member computed  (25 members; failures [])
+[pass] N2: (K^2 - W^2) N = D = int (Af u)^2 dx at every member (N the finite part for c > -1)  (largest relative difference 9.0e-05 at c = -0.9999 (bar 1e-3))
+[pass] N3: D > 0; sign N = sign (K^2 - W^2); c < -1: N > 0, W < K; c > -1: N < 0, W > K (every member, incl. those not in #212's table)  (25 members, 6 not in the table (c = -30, -5, -1.25, -0.6, -0.05, -0.005; sign changes of #212's mismatch on W in [0.02, 2]: [1, 1, 1, 1, 1, 1]); failures [])
+[pass] N4: N and D unchanged when the circle radius d is halved (the finite part is the Hadamard one)  (largest relative change 5.6e-10 (bar 1e-5))
+[pass] N5: c > -1: Im of the arc integrals, Im Y after the half circle, Y single valued on the full circle, Im Y(0): all zero  (largest 9.9e-10 (bar 1e-6))
+[pass] N6: boundary terms u Af u at the two ends of the integration, and the Y_x match at rho = 1, relative to |K^2 - W^2| N  (end terms largest 1.3e-05 (bar 1e-4); match largest 4.3e-04 (bar 2e-3; set by R1's resolution of W at |c + 1| = 1e-4))
+[pass] N7: c = -1 closed form (own quadrature, I0 = 1.014903611): D -> D0 = 2K/(I0 Y_inf(1)^2) = 3.55085 and N eps -> -1/Y_inf(1)^2 = -2.83039, from the pairs c = -1 -/+ eps  (eps = 0.001: D/Y^2 = 3.55085, N eps/Y^2 = -2.83039; eps = 0.0001: D/Y^2 = 3.55162, N eps/Y^2 = -2.83101; largest relative difference 2.2e-04 (bar 2e-3))
+[pass] N7b: own quadrature of I0 against #262's value in cminus1_mode_output.txt  (1.014903611367 against 1.014903609928)
+[pass] N8: throat term B(d) = (K^2 - W^2) N_out - D_out equals 2 (K^2 - W^2) Y(0)^2/((1 + c) d) + O(d) (Y(0) = circle mean); relative error < 2e-3 at d0/16 and shrinking by > 6 per quartering  (c = -0.9: 1.0e-03 at d = 0.25 d0, 6.5e-05 at d = 0.0625 d0; c = -0.5: 8.6e-03 at d = 0.25 d0, 5.4e-04 at d = 0.0625 d0; c = -0.1: 6.3e-03 at d = 0.25 d0, 3.9e-04 at d = 0.0625 d0)
+[pass] N9: control: the derivation with the throat term dropped (D_out/N_out on |rho| > d) gives K^2 - W^2 > 0, the wrong sign, at every c > -1 member including the tabulated c = -0.5  (wrong sign at 14 of 14 members; c = -0.5: dropped-throat K^2 - W^2 = 0.3003 (W < K), tabulated W = 0.854101 > K = 0.318310 (true K^2 - W^2 = -0.6282))
+11 of 11 pass; 39 s
+
+### rate_bound270.py table
+per member (the last column is normalization free; d = 0 means no circle: c < -1):
+(N, N_out, D with Y = 1 at the match point, rho = 1 (rho_h + 1 when rho_h >= 0.5), on the left solution; d = min(0.3, |rho_h|/2) is the circle radius, N_out the integral over the static region with |rho| < d left out)
+| c | rho_h | K | W | W - K | d | N_out | throat piece N - N_out | N | D | (K^2-W^2) N / D |
+| -10 | 4.197082 | 6.366198 | 0.089535081 | -6.276663 | 0 | 0.83091 | 0 | 0.83091 | 33.669 | 1.0000000 |
+| -3 | 1.118725 | 1.909859 | 0.282774537 | -1.627085 | 0 | 1.8855 | 0 | 1.8855 | 6.7269 | 1.0000000 |
+| -2 | 0.621184 | 1.273240 | 0.398452344 | -0.874787 | 0 | 3.2761 | 0 | 3.2761 | 4.7908 | 1.0000000 |
+| -1.5 | 0.339617 | 0.954930 | 0.494171168 | -0.460758 | 0 | 6.7394 | 0 | 6.7394 | 4.4998 | 1.0000000 |
+| -1.1 | 0.075763 | 0.700282 | 0.603190520 | -0.097091 | 0 | 28.904 | 0 | 28.904 | 3.6579 | 1.0000000 |
+| -1.01 | 0.007824 | 0.642986 | 0.633147624 | -0.009838 | 0 | 283.54 | 0 | 283.54 | 3.5599 | 0.9999999 |
+| -1.001 | 0.000785 | 0.637256 | 0.636271225 | -0.000985 | 0 | 2830.9 | 0 | 2830.9 | 3.5517 | 0.9999986 |
+| -1.0001 | 0.000079 | 0.636683 | 0.636584904 | -0.000099 | 0 | 28304 | 0 | 28304 | 3.551 | 0.9999887 |
+| -0.9999 | -0.000079 | 0.636556 | 0.636654651 | +0.000099 | 3.927e-05 | 84909 | -1.1322e+05 | -28316 | 3.5523 | 1.0000904 |
+| -0.999 | -0.000786 | 0.635983 | 0.636968617 | +0.000985 | 0.0003928 | 8460.6 | -11290 | -2829.9 | 3.55 | 1.0000015 |
+| -0.99 | -0.007884 | 0.630254 | 0.640121621 | +0.009868 | 0.003942 | 826.73 | -1109.3 | -282.55 | 3.5421 | 0.9999998 |
+| -0.95 | -0.040055 | 0.604789 | 0.654431561 | +0.049643 | 0.02003 | 153.15 | -209.32 | -56.164 | 3.5109 | 1.0000000 |
+| -0.9 | -0.081826 | 0.572958 | 0.673020619 | +0.100063 | 0.04091 | 70.634 | -98.545 | -27.911 | 3.4799 | 1.0000000 |
+| -0.7 | -0.271920 | 0.445634 | 0.755870754 | +0.310237 | 0.136 | 17.512 | -26.758 | -9.2459 | 3.4464 | 1.0000000 |
+| -0.5 | -0.524073 | 0.318310 | 0.854100525 | +0.535791 | 0.262 | 7.4833 | -13.166 | -5.6829 | 3.5698 | 1.0000000 |
+| -0.3 | -0.926754 | 0.190986 | 0.970080026 | +0.779094 | 0.3 | 6.6815 | -10.975 | -4.2933 | 3.8836 | 1.0000000 |
+| -0.2 | -1.284188 | 0.127324 | 1.035414071 | +0.908090 | 0.3 | 6.8667 | -10.778 | -3.9115 | 4.13 | 1.0000000 |
+| -0.1 | -2.024885 | 0.063662 | 1.105969668 | +1.042308 | 0.3 | 6.9963 | -10.647 | -3.6505 | 4.4504 | 1.0000000 |
+| -0.01 | -7.002156 | 0.006366 | 1.174118277 | +1.167752 | 0.3 | 7.0843 | -10.577 | -3.4926 | 4.8146 | 1.0000000 |
+| -30* | 12.716690 | 19.098593 | 0.030000235 | -19.068593 | 0 | 0.56769 | 0 | 0.56769 | 207.07 | 1.0000000 |
+| -5* | 2.028399 | 3.183099 | 0.176063926 | -3.007035 | 0 | 1.2105 | 0 | 1.2105 | 12.228 | 1.0000000 |
+| -1.25* | 0.180795 | 0.795775 | 0.558044430 | -0.237730 | 0 | 12.087 | 0 | 12.087 | 3.89 | 1.0000000 |
+| -0.6* | -0.387111 | 0.381972 | 0.802912723 | +0.420941 | 0.1936 | 11.21 | -18.201 | -6.9911 | 3.4869 | 1.0000000 |
+| -0.05* | -3.011475 | 0.031831 | 1.143275195 | +1.111444 | 0.3 | 7.0478 | -10.603 | -3.5549 | 4.6429 | 1.0000000 |
+| -0.005* | -9.950944 | 0.003183 | 1.178036920 | +1.174854 | 0.3 | 7.0886 | -10.574 | -3.4857 | 4.8373 | 1.0000000 |
+(* not in #212's table)
+c = -1 closed form: I0 = 1.014903611367, Y_inf(1) = 0.594397132, D0 = 3.550847, N eps -> -2.830392; slope 1/I0 = 0.985315245
+
+### rate_bound270.py controls
+ok   w_sign       exit 1  fired ['S1', 'S2']  declared ['S1', 'S2']
+ok   w_K          exit 1  fired ['S1', 'S2']  declared ['S1', 'S2']
+ok   drop_B       exit 1  fired ['S3']  declared ['S3']
+ok   frob_y1      exit 1  fired ['S6']  declared ['S6']
+ok   doob_sign    exit 1  fired ['S7']  declared ['S7']
+ok   drop_throat  exit 1  fired ['N2', 'N3']  declared ['N2', 'N3']
+ok   W_off        exit 1  fired ['N2', 'N6', 'N7']  declared ['N2', 'N6', 'N7']
+ok   ctl_full     exit 1  fired ['N9']  declared ['N9']
+ok   pole_off     exit 1  fired ['N7']  declared ['N7']
+controls: all fired as declared
+
