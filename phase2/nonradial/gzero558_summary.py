@@ -45,7 +45,7 @@ def last_line(name):
 
 def jobs():
     names = []
-    for lst in ('A.txt', 'B2.txt', 'B3.txt'):                        # B3 reruns the D side of B2 from D_U1 on (README A6)
+    for lst in ('A.txt', 'B.txt', 'B2.txt', 'B3.txt'):                # B is the first worker-B list, stopped; B3 reruns the D side of B2 (README A6)
         p = os.path.join(RAW, 'lists', lst)
         if os.path.exists(p):
             names += [x.split('|', 1)[0] for x in open(p) if x.strip() and x.split('|', 1)[0] not in names]
@@ -61,6 +61,10 @@ def meaning(name, rc):
         return 'CRASH (no verdict)'
     if name in ('P4_none_r2', 'P4_p3_shift_r2'):
         return 'superseded: ran the ray D (README A6; see %s)' % name.replace('_r2', '_r3')
+    if name in ('P4_none', 'P4_p3_shift'):
+        return 'superseded: crashed before any root (README A2; see %s)' % (name + '_r3')
+    if name == 'S0_build':
+        return 'superseded: signed M defect (README A1; see S0_build_r2)'
     if name in ('P2_rate2', 'P2_conj', 'P2_noise') and rc_of('P2_none') != 0:
         return 'exit %d, not counted (P2_none failed; see P2L_%s)' % (rc, name.split('_', 1)[1])      # README A4
     m = re.fullmatch(r'E_U1_(\w+)', name)
