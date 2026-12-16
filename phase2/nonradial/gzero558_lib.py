@@ -34,6 +34,8 @@ PBAR_ROOT = lambda eta: 20.0 * abs(eta) + 2e-8     # S pole against a D root of 
 PBAR_INTERP = 1e-5                  # S pole against an interpolated start (no D root)
 K_BARS = {30.0: 1e-5, 34.0: 1e-7}   # K558: max |S(r_far) - S(110)| at r_m = 20
 K_SIGS = (0.15, 0.30, 0.42)
+K2_BARS = {28.0: 1e-4, 30.0: 1e-5, 34.0: 1e-7}                # amendment A1 of the README: sigma_0 - K2_SHIFT, three bars
+K2_SHIFT = 0.02
 PR_FACTOR = 3.0
 GOLDEN_BAR = 0.05
 H2_FRAC = 1.0 / 3.0

@@ -6,7 +6,8 @@
              and |alpha_c - label| < 1e-9
         S0b  |w of the snapshot - w of the 1e-10 re-solve| <= S0B_BAR
       --mutate=star_off builds at label + 1e-3 in a scratch folder and files it under the label (S0 and S0b must fail; S0b re-solves the true star)
-  kappa [--keys=...] [--mutate=kappa] [--out=F]
+  kappa [--keys=...] [--mutate=kappa] [--k2] [--out=F]
+      --k2: amendment A1, the last sigma is sigma_0 - 0.02 and the bars are K2_BARS (28: 1e-4, 30: 1e-5, 34: 1e-7)
       K558: max over sigma in (0.15, 0.30, 0.42, sigma_0) of |S(r_far) - S(110)| at r_m = 20 for r_far in K_BARS, on each key and on the
       star 1.1812; the unmutated code must meet both bars, the mutation must fail at least one.  Exit 1 when a bar fails (a mutation run
       fires on all rows when the check is on target)
@@ -70,10 +71,10 @@ def cmd_build(a):
         st10, _ = X.CP.make_star(X.spec_of(al), 1e-10)
         dw, dm, dac = abs(st.w - cw), abs(st.M - cm), abs(ac - al)
         d10 = abs(st.w - st10.w)
-        ok0 = bool(dw <= G.S0_BAR and dm <= G.S0_BAR * st.M and dac < 1e-9)
+        ok0 = bool(dw <= G.S0_BAR and dm <= G.S0_BAR * abs(st.M) and dac < 1e-9)
         ok0b = bool(d10 <= G.S0B_BAR)
         bad += (not ok0) + (not ok0b)
-        say(f'{key} alpha_0 {al}: w {st.w:.10f} cubic {cw:.10f} ({dw:.2e}), M {st.M:.10f} cubic {cm:.10f} ({dm / st.M:.2e} rel), |alpha_c - label| {dac:.2e}, '
+        say(f'{key} alpha_0 {al}: w {st.w:.10f} cubic {cw:.10f} ({dw:.2e}), M {st.M:.10f} cubic {cm:.10f} ({dm / abs(st.M):.2e} rel), |alpha_c - label| {dac:.2e}, '
             f'cubic through {near}  {"PASS" if ok0 else "FAIL"} S0 (bars {G.S0_BAR:g}, {G.S0_BAR:g} M, 1e-9)')
         say(f'{key} S0b |w snapshot - w re-solve 1e-10| {d10:.2e}  {"PASS" if ok0b else "FAIL"} (bar {G.S0B_BAR:g})  ({time.time() - t:.0f} s)')
         rows.append(dict(key=key, alpha=al, w=float(st.w), M=float(st.M), alpha_c=float(ac), w_cubic=cw, M_cubic=cm, dw=dw, dM=dm, dac=dac, dw_resolve=float(d10),
@@ -90,28 +91,30 @@ def cmd_kappa(a):
     mut = a.get('mutate')
     if mut not in (None, 'kappa'):
         raise SystemExit('mutate: kappa')
+    k2 = 'k2' in a                                                  # amendment A1: sigma_0 - 0.02 instead of sigma_0, three bars
+    bars, name = (G.K2_BARS, 'K2') if k2 else (G.K_BARS, 'K')
     rows, bad = [], 0
     targets = [(k, G.STARS[k], G.start_sigma(k)[0]) for k in keys] + [('ref1.1812', 1.1812, json.load(open(G.hist_record(1.1812)))['root']['s'][1])]
     for k, al, sg in targets:
-        sigs = G.K_SIGS + (sg,)
+        sigs = G.K_SIGS + (sg - G.K2_SHIFT if k2 else sg,)
         path = G.snap_path(al)
         t = time.time()
         ref = np.array([rs.Star(path, mut=mut, rm=20.0, rfar=110.0).scatter(s)['S'] for s in sigs])
         d, row_ok = {}, True
-        for rf, bar in G.K_BARS.items():
+        for rf, bar in bars.items():
             S = np.array([rs.Star(path, mut=mut, rm=20.0, rfar=rf).scatter(s)['S'] for s in sigs])
             d[rf] = float(np.max(np.abs(S - ref)))
             row_ok = row_ok and d[rf] <= bar
         rows.append(dict(key=k, alpha=al, sigmas=list(sigs), dev={str(r): v for r, v in d.items()}, ok=bool(row_ok)))
-        say(f'K558 {k} alpha_0 {al} sigma {np.round(sigs, 6).tolist()}: ' + ', '.join(f'r_far {r:g}: {v:.2e} (bar {G.K_BARS[r]:g})' for r, v in d.items())
+        say(f'{name}558 {k} alpha_0 {al} sigma {np.round(sigs, 6).tolist()}: ' + ', '.join(f'r_far {r:g}: {v:.2e} (bar {bars[r]:g})' for r, v in d.items())
             + f'  {"both bars met" if row_ok else "a bar FAILS"}  ({time.time() - t:.0f} s)')
         bad += (not row_ok)
     if mut:
         say(f'mutation {mut}: a bar fails (the check fires) on {bad} of {len(rows)} stars; the check is on target when all fire')
     else:
-        say(f'{"PASS" if not bad else "FAIL"}  K558 unmutated code meets both bars on {len(rows) - bad} of {len(rows)} stars')
+        say(f'{"PASS" if not bad else "FAIL"}  {name}558 unmutated code meets both bars on {len(rows) - bad} of {len(rows)} stars')
     if a.get('out'):
-        G.dump(a['out'], dict(mutate=mut, rows=rows, bad=bad))
+        G.dump(a['out'], dict(mutate=mut, check=name, bars={str(r): b for r, b in bars.items()}, rows=rows, bad=bad))
     return 1 if bad else 0
 
 
