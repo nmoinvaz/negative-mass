@@ -21,12 +21,15 @@ Scripts are in this directory. Each `X.py` writes `X_output.txt`.
 | `vhat_structure.py` | Theorem 3 (§4.2): V_Z > 0 and V_Z′ < 0 beyond r_s, the quadratic form Ψ, planted toy, zero counts |
 | `threshold_isolation.py` | certified isolation of c·r_* and c·r_neg for every l = 2..3000, sympy Sturm cross-check, monotonicity tables; `--csv=PATH` writes every bracket as exact fractions |
 | `compare_brackets.py` | #139: compares that csv with #104's `sweep_brackets.csv` for overlap at every l (`compare_brackets_output.txt`) |
-| `zerilli_derivation.py` | #143: V from the linearized Einstein equations, M symbolic, s ≠ 0 (§4.2, §4.6; note `zerilli_derivation.md`; controls in `zerilli_derivation_controls.py`) |
-| `zerilli_static.py` | #145: the same at s = 0, the equation (Z) uses (§4.2, §4.6; note `zerilli_static.md`; controls in `zerilli_static_controls.py`) |
-| `zerilli_certificate.py` | #148: the forward direction for every l as one exact certificate (§4.6; note `zerilli_certificate.md`; controls in `zerilli_certificate_controls.py`) |
-| `zerilli_gauge_rs.py` | #146: Regge–Wheeler gauge attained for l ≥ 2, and the condition at r_s (§4.6; note `zerilli_gauge_rs.md`; controls in `zerilli_gauge_rs_controls.py`) |
+| `zerilli_derivation.py` | #143: V from the linearized Einstein equations, M symbolic, s ≠ 0 (§4.2, §4.7; note `zerilli_derivation.md`; controls in `zerilli_derivation_controls.py`) |
+| `zerilli_static.py` | #145: the same at s = 0, the equation (Z) uses (§4.2, §4.7; note `zerilli_static.md`; controls in `zerilli_static_controls.py`) |
+| `zerilli_certificate.py` | #148: the forward direction for every l as one exact certificate (§4.7; note `zerilli_certificate.md`; controls in `zerilli_certificate_controls.py`) |
+| `zerilli_gauge_rs.py` | #146: Regge–Wheeler gauge attained for l ≥ 2, and the condition at r_s (§4.7; note `zerilli_gauge_rs.md`; controls in `zerilli_gauge_rs_controls.py`) |
 | `large_l_proof.py` | Theorem L (§4.4): explicit constants for the limits ρ_*, ρ_neg |
 | `monotone_proof.py` | Theorem M (§4.5): monotone approach for every l ≥ 500 |
+| `shape105_proof.py` | #105: Theorem 4 (§4.6): the barrier quantity W of V, V̂(r_s), V̂ > 0 on (0, 5] (exact Bernstein coefficients), planted toy |
+| `shape105_sturm.py` | #105: exact zero counts of V̂ for l = 2..100 (Descartes, sympy isolation; Sturm to l = 20), brackets of c·r_low |
+| `shape105_limit.py` | #105: ρ_low = 6.168809367332… certified, planted cases, Theorem 4L (rate for l ≥ 562) |
 | `check_mutations.py` | runs every new script unmutated and once per `--mutate=...`, which must exit non-zero |
 
 The new scripts run from this directory as `OMP_NUM_THREADS=1 python3 -u X.py > X_output.txt` (`threshold_isolation.py` takes
@@ -309,11 +312,40 @@ from above; l²·r_* and l²·r_neg increase strictly for every l ≥ 5.** Statu
 also checks the expansions at l = 500, 501, 502, 1000, 1001 against exact evaluation, and N_{l+1} < 0 at the lower end of r_*(l)'s
 bracket (Ψ_{l+1} > 0 at the lower end of r_neg(l)'s) for l = 500..502.
 
-### 4.6 What is not proved here
+### 4.6 Theorem 4: the shape of V̂ on (0, r_*]
 
-- The shape of V̂ on (0, r_*]: V̂ → +∞ at 0 and V̂(r_*) < 0, so there is a zero below r_*, and exact Sturm counts give exactly one zero in
-  (r_s, r_*) for l = 2..16 (three positive roots of S in all), but this is not proved for all l. The lower edge ρ → 6.16881 of the limit
-  is *numerical evidence* (`large_l_limit.py`).
+**Theorem 4.** For every l ≥ 2, V̂ > 0 on (0, r_s], V̂(r_s) = c³(c+4)/216, and V̂ has exactly one zero r_low in
+(r_s, r_*); it is simple, V̂ > 0 on (0, r_low) and V̂ < 0 on (r_low, r_*]. With Theorem 3, V̂ has exactly two zeros on
+(0, ∞), both simple, and {V̂ < 0} = (r_low, r_neg).
+
+*Proof* (details and checks in `shape105.md`). g′ = V − g² on (0, r_s) and (r_s, ∞), g > 0 on (0, r_s), g < 0 on
+(r_s, r_*) (§3).
+- (W) W = 2V³ − V_x² = 2c¹²(2+ερ)²P_W/(ρ¹²(ρ−6)⁴), and P_W(5+s, ε) has 35 positive coefficients, so W > 0 on [5, 6)
+  and (6, ∞) for every ε ≥ 0. With h = √(V/2): where V > 0 and W > 0, a zero of g − h (g > 0) crosses strictly upward
+  and a zero of −g − h (g < 0) strictly downward, since there g′ = h² and 4h³ > |V_x|.
+- (0, 2]: N_Z < 0, so V < 0 and V̂ = 2g² − V > 0.
+- [2, 5]: Ψ > 0. With A = ρ√(2+ερ), B = 2√N_Z, AN − BX = Σ aₙρⁿ(A kₙ − B), kₙ = 1 + n(6/ρ − 1). A kₙ − B ≥ A k₁ − B > 0
+  and aₙ ≥ 0 for n ≥ 4, so AN − BX ≥ A N₅ − B X₅ (sums to n = 5, the same polynomials in (ρ, ε) for every l), and
+  N₅ > 0, Ψ₅ = ρ²(2+ερ)N₅² − 4N_Z X₅² > 0 on [2, 5] × [0, 1/4] by their exact Bernstein coefficients.
+- [5, 6): V > 0, g − h > 0 at ρ = 5, and zeros of g − h cross upward, so V̂ > 0.
+- r_s: V̂(r_s) = c⁴(1+4ε)/216 for any X with L1's X′(6)/X(6) and X″(6) = 0 (symbolic, X‴(6) free; exact against
+  `chi_poly` for l = 2..12).
+- (r_s, r_*): sign V̂ = sign(−g − h), positive near r_s, −h < 0 at r_*, and every zero crosses downward: one zero,
+  simple. ∎
+
+Status: *proved* (by hand; independent review pending, #571), with the polynomial positivity and the identities *checked symbolically*
+(`shape105_proof.py`; exact rationals, sympy 1.14.0). Controls: the tail step against the exact X_l in floating point
+(l = 2..30, 50, 100, 300); a planted toy V = 2/y² + 1. Exact counts (`shape105_sturm.py`) agree for l = 2..100: no zero
+on (0, r_s], one in (r_s, r_*), one beyond (Descartes' rule and exact signs; sympy's isolation for every l; Sturm
+sequences for l = 2..20). c·r_low decreases strictly for l = 2..100: 6.179977 (l = 2), 6.170343 (10), 6.168827 (100).
+
+**Theorem 4L.** ρ_low = 6.168809367332…, the root in (6, ρ_*) of S_∞ (certified bracket of width 6·10⁻³⁰), and for
+every l ≥ 562, |c·r_low − ρ_low| ≤ 12241/c. Proof as Theorem L, on the window [6.13, 6.21] (`shape105_limit.py`).
+Status: *certified*, with Theorem L's reading. (c·r_low − ρ_low)·c = 0.173559 at l = 10⁴..10⁶ (*numerical evidence*).
+
+### 4.7 What is not proved here
+
+- The shape of V̂ on (0, r_*] is Theorem 4 (§4.6). It was previously exact for l = 2..16 only.
 - What the code proves, apart from the theorems: the coefficient identity of 4.1 (exact, l ≤ 30), the polynomial identities and coefficient
   positivity (sympy 1.14.0, exact), and the numerical inequalities of 4.3–4.5 (exact rational arithmetic, `fractions.Fraction`; floating point
   only guesses brackets, every bracket is certified in rationals). The facts assumed beyond that: T1, T2 and Lemma A(ii) of this file, L3 (the
@@ -368,7 +400,9 @@ bracket (Ψ_{l+1} > 0 at the lower end of r_neg(l)'s) for l = 500..502.
 ## 5. Verification summary
 
 - **Symbolic in l (all l):** Lemma A(i–iii), L1–L6, T1, T2 (T1's identity holds term by term, hence for
-  every l; #138), T3, T4.
+  every l; #138), T3, T4; Theorem 4's identities and polynomial positivity (W, V̂(r_s), Bernstein positivity of N₅ and Ψ₅
+  on [2, 5] × [0, 1/4]).
+- **Exact zero counts of V̂ for l = 2..100** (`shape105_sturm_output.txt`): none on (0, r_s], one in (r_s, r_*), one beyond.
 - **Exact for l = 2..10 (`verify_small_l_output.txt`):**
   - χ/r has no positive root, and den V̂ = r⁴(χ/r)²·const.
   - Ĥφ₀ = 0, and Res_{r_s} = 0. F′ = ψ₀² dx/dr, F > 0 on (0, r_s), and v has exactly one zero beyond r_s.
@@ -401,8 +435,12 @@ bracket (Ψ_{l+1} > 0 at the lower end of r_neg(l)'s) for l = 500..502.
     every l ≥ 5 (certified brackets to l = 3000, Theorem M beyond l = 500). So r_neg ≈ 9.636/((l+2)(l−1)) and r_* ≈ 8.486/((l+2)(l−1)) are limits.
   - *numerical evidence*: the next coefficients, c·r_* ≈ ρ_* + 3.5155/c and c·r_neg ≈ ρ_neg + 5.8394/c (certified only as the bounds 3.709/c and
     6.101/c for l ≥ 500).
-- **Not proven:** the number of zeros of V̂ on (0, r_*) for general l (exactly one in (r_s, r_*) is exact for l = 2..16 only), and the
-  convergence of its lower edge to 6.16881. The certified parts had an independent review in #104 (§4.6).
+  - *proved* (independent review pending, #571): for every l ≥ 2, V̂ > 0 on (0, r_s] and V̂ has exactly one zero in
+    (r_s, r_*), so exactly two sign changes on (0, ∞) (Theorem 4).
+  - *certified*: c·r_low → ρ_low = 6.168809367… (Theorem 4L, rate 12241/c for l ≥ 562).
+- **Not proven:** monotonicity of c·r_low in l beyond l = 100 (exact for l = 2..100), and the coefficient 0.1736 of
+  c·r_low ≈ ρ_low + 0.1736/c (*numerical evidence*). The certified parts of §4.2–4.5 had an independent review in #104
+  (§4.7); Theorem 4 has not had one yet (#571).
 - **Caveat on scope:** these are statements about Ĥ. Their meaning for Zerilli/metric perturbations relies on DG's
   intertwining equivalence, which is not re-proved here. V itself agrees with four published forms of the Zerilli
   potential at M = −1 (#142), and it is derived from the linearized Einstein equations on r ≠ r_s, for s ≠ 0 in
