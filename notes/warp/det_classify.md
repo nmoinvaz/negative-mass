@@ -218,7 +218,7 @@ outward have no limit (F ~ ln ln(x/ρ)). So the family of #159 realizes no local
 **Update from #172** ([`conical_closure.md`](conical_closure.md)): closure fails on the region η > η₀ of every solution with a limit.
 The null covectors k, m of R = aa − bb on the family of #159 have ρ³ k ∧ dk = −64F_∞³η⁻⁴ + O(η⁻⁶ ln η) and
 ρ³ m ∧ dm = 64F_∞η⁻⁴ + O(η⁻⁶ ln η) (normalization of #162), nonzero for every F_∞ ≠ 0 and every C (**checked symbolically** through
-η⁻¹³; for actual solutions **conditional** on #168's Theorem B for F′, F″, F‴, with **numerical evidence**).
+η⁻¹³; for actual solutions **proved** in #348 ([`theoremB_deriv348.md`](theoremB_deriv348.md); independent review pending, #573), with **numerical evidence**).
 
 ## 7. The far field of a localized shift
 

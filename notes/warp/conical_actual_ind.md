@@ -2,8 +2,9 @@
 
 Issue #372. Script `conical_actual_ind.py`, output of record `conical_actual_ind_output.txt`, raw
 `negative-mass-raw/I372-rpi5` (589b04cc; README with every check, tolerance and mutation, written before the run of
-record). Status: **numerical evidence**. The conditional step of [`conical_closure.md`](conical_closure.md) §5 (an
-actual solution follows the formal series in F′, F″, F‴) is tested here, not proved.
+record). Status: **numerical evidence**. The step of [`conical_closure.md`](conical_closure.md) §5 (an
+actual solution follows the formal series in F′, F″, F‴) is tested here numerically; it is proved in #348
+([`theoremB_deriv348.md`](theoremB_deriv348.md)), with explicit constants for m ≤ 3.
 
 ## Answer
 
@@ -108,7 +109,7 @@ For `conical_closure_ind.md` §5, "Not tested here: that an actual solution of N
 N = 0 numerically from the K = 8 and K = 13 starts and agrees with this note's O series at K = 13 to 6.1e-11; at K = 8
 the series differs by up to 1.3e-6".
 
-The status of the step stays *conditional* on #168 Theorem B for F′, F″, F‴.
+The step is proved in #348 ([`theoremB_deriv348.md`](theoremB_deriv348.md)); this note stays numerical evidence for it.
 
 ## 7. Commands
 
