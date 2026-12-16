@@ -18,7 +18,7 @@ Commands (bars and mutations: I551-rpi5/README.md, part 2; exit status 1 on a fa
   plant2   --record star_1.2000.json [--mutate=r2_nocenter]   route 2 from offsets 3e-9 .. 3e-8 of a known root (README amendment 4)
   plant3   [--mutate=p3_registered|p3_shift] [--skip-real] --out O   the needle secant on a planted needle and on three known roots (README amendment 6)
   synth    [--mutate=...] --out O          planted zeros at Re s = +-1e-13 .. 1e-9 through the same ring, box, secant and decide code
---mutate=  (star) ring_shift ring_conj box_shift box_conj box_coarse    (verdict) root_last root_far variant_shift cls_flip sign_flip count_split    (synth) synth_mirror synth_jitter synth_nospread synth_noisyroot synth_offsetroot
+--mutate=  (star) ring_shift ring_conj box_shift box_conj box_coarse box_n4    (verdict) root_last root_far variant_shift cls_flip sign_flip count_split    (synth) synth_mirror synth_jitter synth_nospread synth_noisyroot synth_offsetroot
 """
 import argparse
 import cmath
@@ -51,8 +51,8 @@ SIGN_FRAC = 10.0                   # the sign is resolved if the spread over the
 RING_R, BOX_HALF, BOX_STEP, BOX_INT = M.R_VERIFY, M.BOX_HALF, M.BOX_STEP, M.BOX_INT
 WIN_FRAC, WIN_CAP = 0.97, 0.58     # as #518's c03-down track
 CHECKS = ("R1", "R2", "R3", "R4", "R5")
-TARGET = {"root_last": "R1", "root_far": "R1", "variant_shift": "R2", "cls_flip": "R5", "sign_flip": "R5", "count_split": "R4", "ring_shift": "R3", "ring_conj": "R3", "box_shift": "R4", "box_conj": "R4", "box_coarse": "R4", "r2_nocenter": "R1"}
-STAR_MUT = ("ring_shift", "ring_conj", "box_shift", "box_conj", "box_coarse", "r2_nocenter")
+TARGET = {"root_last": "R1", "root_far": "R1", "variant_shift": "R2", "cls_flip": "R5", "sign_flip": "R5", "count_split": "R4", "ring_shift": "R3", "ring_conj": "R3", "box_shift": "R4", "box_conj": "R4", "box_coarse": "R4", "box_n4": "R4", "r2_nocenter": "R1"}
+STAR_MUT = ("ring_shift", "ring_conj", "box_shift", "box_conj", "box_coarse", "box_n4", "r2_nocenter")
 VERD_MUT = ("root_last", "root_far", "variant_shift", "cls_flip", "sign_flip", "count_split")
 
 
@@ -79,7 +79,9 @@ def box_part(D, zc, mutate):
     Dm = (lambda s: D(s).conjugate()) if mutate == "box_conj" else D
     for side in "RL":
         re0, re1, im0, im1 = M.box_edges(side, zc, BOX_HALF, "box_shift" if mutate == "box_shift" else None)
-        cnt, smp, mx, passes = K.box_winding(Dm, re0, re1, im0, im1, max_dphi=3.0 if mutate == "box_coarse" else BOX_STEP)
+        # box_coarse alone is silent in a tiny box: the base grid (n0 = 8, steps <= pi/4) is already below pi/3; n0 = 4 gives pi/2
+        kw = dict(n0=4, max_dphi=3.0) if mutate == "box_n4" else dict(max_dphi=3.0 if mutate == "box_coarse" else BOX_STEP)
+        cnt, smp, mx, passes = K.box_winding(Dm, re0, re1, im0, im1, **kw)
         out[side] = dict(count=cnt, n=len(smp), max_step=mx, passes=passes, dmin=float(min(abs(d) for _, d in smp)))
     return out
 

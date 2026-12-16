@@ -16,8 +16,8 @@ Commands (bars, mutations: I552-rpi5/README.md):
   selftest [--mutate=waive_all|no_waive]          W1..W3 on built-in records through decide
   synth    [--mutate=...] --out O                 planted zeros at the upper zero's scale through the ring, box (scaled) and decide code
   p3       [--mutate=p3_shift] --out O            the route-3 secant returns #518's stored upper roots from 1e-11 offsets
---mutate=  (parts) ring_shift ring_conj box_shift box_conj box_coarse box_w_fixed   (verdict) root_last root_far variant_shift cls_flip sign_flip count_split
-           (synth) synth_mirror synth_jitter synth_nospread synth_offsetroot box_shift box_conj box_coarse box_w_fixed
+--mutate=  (parts) ring_shift ring_conj box_shift box_conj box_coarse box_n4 box_w_fixed   (verdict) root_last root_far variant_shift cls_flip sign_flip count_split
+           (synth) synth_mirror synth_jitter synth_nospread synth_offsetroot box_shift box_conj box_coarse box_n4 box_w_fixed
 """
 import argparse
 import cmath
@@ -46,8 +46,8 @@ TOLS = C.TOLS
 QREF_RE = -2e-3                   # below this Re s the compass uses q_ref (#551: #6's q is within 1e-4 of it above)
 BOX_FLOOR, BOX_MULT = C.BOX_HALF, 4.0
 WAIVE_RE = 1e-7                   # the box is waived at or above this |Re s|: R2 resolves the sign with spread <= 1e-8 < |Re s| / 10
-TARGET = dict(C.TARGET, box_w_fixed="R4")
-STAR_MUT = ("ring_shift", "ring_conj", "box_shift", "box_conj", "box_coarse", "box_w_fixed")
+TARGET = dict(C.TARGET, box_w_fixed="R4", box_n4="R4")
+STAR_MUT = ("ring_shift", "ring_conj", "box_shift", "box_conj", "box_coarse", "box_n4", "box_w_fixed")
 Q_BAR_START, Q_BAR_PROD = 1e-9, 1e-4
 DECL = dict(WIN_FRAC=0.97, WIN_CAP=0.58, WIN_RING=0.97)      # the window parameters of README item 2; A2 makes them the defaults
 PLANT_WIN_RING = {"P7": 0.42, "P7b": 0.39}                                # P7's ring guard is a declared plant geometry
@@ -129,7 +129,9 @@ def box_part(D, zc, mutate):
     out = dict(W=W)
     for side in "RL":
         re0, re1, im0, im1 = M.box_edges(side, zc, W, "box_shift" if mutate == "box_shift" else None)
-        cnt, smp, mx, passes = K.box_winding(Dm, re0, re1, im0, im1, max_dphi=3.0 if mutate == "box_coarse" else C.BOX_STEP)
+        # box_coarse alone is silent in a tiny box: the base grid (n0 = 8, steps <= pi/4) is already below pi/3; n0 = 4 gives pi/2
+        kw = dict(n0=4, max_dphi=3.0) if mutate == "box_n4" else dict(max_dphi=3.0 if mutate == "box_coarse" else C.BOX_STEP)
+        cnt, smp, mx, passes = K.box_winding(Dm, re0, re1, im0, im1, **kw)
         out[side] = dict(count=cnt, n=len(smp), max_step=mx, passes=passes, dmin=float(min(abs(d) for _, d in smp)))
     return out
 
@@ -307,7 +309,7 @@ def cmd_selftest(a):
 # ---------------------------------------------------------------------------------------------------------------
 SYNTH_RE = [1e-6, 3e-7, 1e-7, 3e-8, 1e-8, 1e-9, 1e-10, 1e-11, 3e-13, 1e-13]
 SYNTH_TARGET = {"synth_mirror": "S1", "synth_jitter": "S2", "synth_nospread": "S3", "synth_offsetroot": "S4",
-                "box_shift": "S2", "box_conj": "S2", "box_coarse": "S2", "box_w_fixed": "S2"}
+                "box_shift": "S2", "box_conj": "S2", "box_coarse": "S2", "box_n4": "S2", "box_w_fixed": "S2"}
 
 
 def cmd_synth(a):
@@ -315,7 +317,7 @@ def cmd_synth(a):
     C.use_route3(True)
     rng = random.Random(5520)
     rows, mut = [], a.mutate
-    bmut = mut if mut in ("box_shift", "box_conj", "box_coarse", "box_w_fixed") else None
+    bmut = mut if mut in ("box_shift", "box_conj", "box_coarse", "box_n4", "box_w_fixed") else None
     for rep in range(C.SYNTH_REPEAT):
         for kind in ("holomorphic", "cone"):
             for sgn_ in (1, -1):
