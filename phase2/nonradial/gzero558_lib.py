@@ -27,6 +27,7 @@ NEIGH = {'c03': (1.1750, 1.1781, 1.1812, 1.1875), 'up': (1.0688, 1.0750, 1.0875)
 # the order of the D history of each star (the last is the nearest; #518's predict reads the last three)
 HIST_ORDER = {'G0': (1.1750, 1.1875, 1.1781, 1.1812), 'U0': (1.0688, 1.0875, 1.0750)}
 BAR_LAST = 1e-10
+D_FLOOR = 1e-13                     # Re s below this sits at #6's D noise floor (#556 D_FLOOR)
 S0_BAR = 1e-5                       # |w - w_L|, |M - M_L| / M of the star against the cubic through the four nearest snapshot stars
 S0B_BAR = 1e-8                      # snapshot (tolerance 1e-8) against the re-solve at 1e-10
 PBAR_ROOT = lambda eta: 20.0 * abs(eta) + 2e-8     # S pole against a D root of the same star
