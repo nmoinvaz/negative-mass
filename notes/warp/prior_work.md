@@ -110,7 +110,8 @@ Multiplication by tr K ∈ L³ is compact from Ḣ¹ to L², so D̃ is Fredholm 
 give existence. The reduction, the L³ decay and
 the Fredholm step are this note's reading, not checked. If they hold, each v_c of item 5 grows by √3 for existence,
 while the contraction bound keeps κ_K < 1. #63 checked them ([frank_loss.md](frank_loss.md)) and #68 confirmed them
-independently ([review_fl.md](review_fl.md)), so the √3 holds (*proved*, given [FL22]).
+independently ([review_fl.md](review_fl.md)), so the √3 holds (*proved*, given [FL22]). The two gaps #68 found in [FL22] are
+closed by #74 and independently reviewed in #92 ([fl_gaps.md](fl_gaps.md)).
 
 ## Other items checked
 
