@@ -244,6 +244,13 @@ def main():
         return U.cmd_track(a)
     if a.cmd == "p3":
         FAMILY["name"] = a.fam
+        _problem_of = C.problem_of
+
+        def problem_of_win(al, rtol):                # the secant's window guard is the chain's (U.DECL), not the 0.5 of #502's module default
+            P, ident = _problem_of(al, rtol)
+            F.WIN_IM = M.wim_of(float(P.w), U.DECL["WIN_FRAC"], U.DECL["WIN_CAP"], None)
+            return P, ident
+        C.problem_of = problem_of_win
         return U.cmd_p3(a)
     if a.cmd == "verdict":
         U.install(None)
