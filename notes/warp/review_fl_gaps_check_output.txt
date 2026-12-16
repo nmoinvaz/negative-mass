@@ -1,0 +1,40 @@
+# review_fl_gaps_check.py, issue #92. negative-mass-sprite1, python 3.14.4, numpy 2.5.4, sympy 1.14.0. mutation: none
+
+== clifford: Hermitian, anticommuting gamma matrices for d = 3, 4, 5 ==
+[PASS] clifford: d=3 N=2 herm 0.0e+00 clifford 0.0e+00; d=4 N=4 herm 0.0e+00 clifford 0.0e+00; d=5 N=4 herm 0.0e+00 clifford 0.0e+00
+
+== exp3: exponent bookkeeping of the duality proof, p = 3 (d = 3) and p = 2d/(d-1) (d = 4..12), exact fractions ==
+[PASS] exp3: d=3: 387 values r in (3/2, 50), violations 0; fixed exponents (3/2, 3, 6, 2) ok: True; d = 3..12: failing d [], stages of the iteration p -> dp/(d-p) from 2d/(d-1) to p >= d: {3: 0, 4: 1, 5: 1, 6: 2, 7: 2, 8: 3, 9: 3, 10: 4, 11: 4, 12: 5}
+
+== adjoint: int <phi, Gamma*(G psi)> = int <G^+(Gamma*phi), psi>, G complex 2x2 ==
+[PASS] adjoint: general G: 1.3e-15; Hermitian G: 9.2e-16; |lhs| = 10.695
+
+== pointwise: (penrose) with (comp1) and (comp2) at random (psi, grad psi), d = 3, 4, 5 ==
+[PASS] pointwise: worst relative defect d=3: 8.7e-16, d=4: 4.9e-16, d=5: 4.6e-16
+
+== step5: collection of terms in step 5 using (comp3), symbolic in d ==
+[PASS] step5: lhs - rhs = 0
+
+== contbounds: pointwise bounds on the coefficients of the continuity estimate ==
+[PASS] contbounds: largest ratio of term to claimed bound over 12000 samples: t1 1.000, t2 0.280, t3 0.871, t4 0.190, t5 0.897
+
+== gradfLd: int |grad f|^3 over shells diverges like ln(1/s) for psi = w(r)(a + xhat.b), f = |psi|_eps^-1 ==
+[PASS] gradfLd: decades 10^-2..10^-6 of int|grad f|^3: 0.58528, 0.58122, 0.58118, 0.58118, 0.58118; log coefficient 0.2524 per unit ln(1/s); planted |psi_0| = const: 1.2e-17, 1.2e-23, 1.2e-29
+
+== grid: Prop 7, (S3) and (comp3) on smooth psi = exp(-|x|^2)(a + x.b), Cartesian trapezoid sum, d = 3, 4, 5 ==
+   d=3 N=2 h=0.2 L=5.0 grid 51^3: planted int exp(-2x^2) rel err 2.2e-15; Prop7 7.61163762 vs 7.61163768; S3 18.96108698 vs 18.96108705; comp3 26.30948934 vs 26.30948940
+   d=4 N=4 h=0.25 L=4.5 grid 37^4: planted int exp(-2x^2) rel err 2.2e-16; Prop7 24.04254209 vs 24.04254202; S3 40.06020276 vs 40.06020271; comp3 58.08580740 vs 58.08580733
+   d=5 N=4 h=0.4 L=4.4 grid 23^5: planted int exp(-2x^2) rel err 4.0e-13; Prop7 56.05300035 vs 56.05300012; S3 71.90652746 vs 71.90654045; comp3 117.92651607 vs 117.92651585
+[PASS] grid: relative differences (Prop 7, S3, comp3): d=3: 8.0e-09, 3.7e-09, 2.3e-09; d=4: 3.1e-09, 1.3e-09, 1.3e-09; d=5: 3.9e-09, 1.8e-07, 1.9e-09
+
+8 checks, 0 failed: []
+[FIRED] --mutate=gamma_bad (gamma_1 -> gamma_1 + 0.3 i gamma_2): exit 1, failed checks ['clifford'], target clifford
+[FIRED] --mutate=hls_half (1/s = 1/r + 1/2 in place of 1/r + 1/3): exit 1, failed checks ['exp3'], target exp3
+[FIRED] --mutate=adjoint_drop (chi := G (Gamma*phi) in place of G^+ (Gamma*phi)): exit 1, failed checks ['adjoint'], target adjoint
+[FIRED] --mutate=comp1coef (2d(d-1) -> 2d(d-2) in (comp1)): exit 1, failed checks ['pointwise'], target pointwise
+[FIRED] --mutate=comp3cross (cross coefficient 2/(d-1) -> 2/d in (comp3)): exit 1, failed checks ['step5'], target step5
+[FIRED] --mutate=bnd_eps (claims |B(psi)| <= eps^((d-3)/(d-1)) in place of s^((d-3)/(d-1))): exit 1, failed checks ['contbounds'], target contbounds
+[FIRED] --mutate=gradf_flat (b_j = 0, so psi is smooth at the origin): exit 1, failed checks ['gradfLd'], target gradfLd
+[FIRED] --mutate=prop7coef (d -> d + 0.1 in the bracket of Prop 7): exit 1, failed checks ['grid'], target grid
+[FIRED] --mutate=dropcut (drops the sum over j != k of ... d_j chi in (S3)): exit 1, failed checks ['grid'], target grid
+# exit status 0
