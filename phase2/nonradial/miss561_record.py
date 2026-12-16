@@ -42,6 +42,8 @@ CONTROLS = (
     ('DS', 'DS_shuffle', 1, 'mutation shuffle'),
     ('DP', 'DP', 0, 'planted needle recovered from up to 5 w'),
     ('DP', 'DP_step1e-10', 1, 'the registered second point 1e-10 fails the planted case'),
+    ('DS', 'REFIT', 0, 'amendment A2: refit of the DS profile from a start grid (R0 reproduces DS rms)'),
+    ('DS', 'REFIT_shuffle', 1, 'amendment A2: mutation shuffle'),
     ('D1', 'D1_ell', 1, 'mutation ell (D at l = 3 must not end FOUND)'),
     # task 2
     ('PD', 'PD', 0, 'planted pole at Im s 0.563 recovered on the three grids'),
@@ -78,6 +80,8 @@ def main():
         got = rc(name)
         if got is None:
             verdict = 'NOT RUN'
+        elif got == 99:                 # run_jobs.sh: a dependency's exit status was not the one required
+            verdict = 'SKIPPED'
         elif got == want:
             verdict = 'ok'
         else:
@@ -102,16 +106,47 @@ def main():
                 vs.get('d_sigma0', vs.get('d_sig0', float('nan'))), ms.get('tau_sign'), 'GROWING' if ok else 'NOT',
                 '' if ok else ' ' + '; '.join(d.get('r1', {}).get('reasons', []))))
     print()
-    for name in ('DS', 'DP', 'DP_step1e-10', 'D1', 'PD', 'PD_grid', 'PD_kappa', 'PD_offp', 'I1'):
+    for name in ('DS', 'REFIT', 'DP', 'DP_step1e-10', 'D1', 'D1_ell', 'PD', 'PD_grid', 'PD_kappa', 'PD_offp', 'I1', 'I1_ell'):
         d = js(name)
         if d is None:
             print('RESULT %-14s not run' % name)
             continue
         print('RESULT %-14s rc %s  %s' % (name, rc(name), scal(d)))
-        if name in ('D1', 'I1') and d.get('counts'):
+        if name in ('D1', 'I1', 'D1_ell', 'I1_ell') and d.get('counts'):
             print('       counts %s' % d['counts'])
         if d.get('reasons'):
             print('       reasons: %s' % '; '.join(d['reasons']))
+        if name in ('DS', 'REFIT'):
+            f = d.get('fit') or d.get('best') or {}
+            print('       %s' % scal(f))
+        if name == 'REFIT':
+            print('       R0 %s; %d of %d starts within 5 %% of the best' % (scal(d['control']), d['near'], d['n']))
+            for m in d['minima']:
+                print('       minimum rms %.4f w %.3e p-z50 %.3e%+.3ei' % (m['rms'], m['w'], m['p_off'][0], m['p_off'][1]))
+        if name in ('DP', 'DP_step1e-10'):
+            for step in sorted({r['step'] for r in d['rows']}, reverse=True):
+                for nm in ('+Re', '-Re', '+Im', '-Im'):
+                    cells = []
+                    for rel in (0.1, 1.0, 2.0, 5.0):
+                        rs = [r for r in d['rows'] if r['step'] == step and r['dir'] == nm and r['rel'] == rel and r['barred']]
+                        if rs:
+                            cells.append('%gw %d/%d' % (rel, sum(r['ok'] for r in rs), len(rs)))
+                    print('       step %.0e %s: %s' % (step, nm, ', '.join(cells)))
+        if name in ('D1', 'D1_ell'):
+            for e in d['ends']:
+                print('       %s step %.0e -> s %.4e %+.12fi |D| %.2e last %.1e in_box %s' % (
+                    e['start'], e['step'], e['s'][0], e['s'][1], e['absD'], e['last'], e['in_box']))
+        if name in ('I1', 'I1_ell'):
+            for e in d['ends']:
+                print('       (%g,%d) %s -> s %.4e %+.12fi last %.1e its %d in_box %s' % (
+                    e['cell'][0], e['cell'][1], e['start'], e['s'][0], e['s'][1], e['last'], e['its'], e['in_box']))
+    d = js('REFIT_pscan')
+    if d is None:
+        print('RESULT REFIT_pscan    not run')
+    else:
+        print('RESULT REFIT_pscan    diagnostic, no bar: best rms with the Im offset of p held fixed (Re offset, w, Kc free)')
+        for r in d['rows']:
+            print('       p_Im %.2e rms %.4f p_Re %+.3e w %.3e' % (r['py'], r['rms'], r['px'], r['w']))
     print()
     print('%d control(s) did not behave as declared' % bad)
     sys.exit(1 if bad else 0)

@@ -1,0 +1,126 @@
+CONTROLS (declared outcome, exit status found)
+CHECK B1  ident                want 0 got 0  ok      stars identified: omega and M within the bars of #529 and #550
+CHECK B1  ident_wrongstar      want 1 got 1  ok      mutation: the wrong star file
+CHECK B1  ident_alpha          want 1 got 1  ok      mutation: the star built at the wrong alpha
+CHECK B2  herm_col110          want 0 got 0  ok      col 1.10: first-order Hermite check
+CHECK B2  herm_col110_dx       want 1 got 1  ok      mutation dx
+CHECK B2  conv_col110          want 0 got 0  ok      col 1.10: convergence in the grid
+CHECK B2  conv_col110_coarse   want 1 got 1  ok      mutation coarse
+CHECK B2  conv_col110_tail     want 1 got 0  MISSED  mutation tail (amendment A1)
+CHECK RC  RC_own               want 0 got 0  ok      own star: the three known l = 2 zeros
+CHECK RC  RC_col               want 0 got 0  ok      col star: the three known l = 2 zeros
+CHECK RC  RC_own_cshift        want 1 got 1  ok      mutation c_shift
+CHECK RC  RC_col_cshift        want 1 got 1  ok      mutation c_shift
+CHECK ES  ES_snap_L2b          want 1 got 1  ok      eta + 1e-9 flips L2b on the snapshot
+CHECK ES  ES_own_L2b           want 1 got 1  ok      eta + 1e-9 flips L2b on own
+CHECK ES  ES_col_L2b           want 1 got 1  ok      eta + 1e-9 flips L2b on col
+CHECK ES  ES_snap_L2a          want 0 got 0  ok      eta + 1e-9 does not flip L2a (eta -2.2e-8)
+CHECK DS  DS                   want 0 got 1  MISSED  #6 |D| profile at L2b fitted by the needle model
+CHECK DS  DS_shuffle           want 1 got 99  SKIPPED mutation shuffle
+CHECK DP  DP                   want 0 got 1  MISSED  planted needle recovered from up to 5 w
+CHECK DP  DP_step1e-10         want 1 got 1  ok      the registered second point 1e-10 fails the planted case
+CHECK DS  REFIT                want 0 got 0  ok      amendment A2: refit of the DS profile from a start grid (R0 reproduces DS rms)
+CHECK DS  REFIT_shuffle        want 1 got 1  ok      amendment A2: mutation shuffle
+CHECK D1  D1_ell               want 1 got 1  ok      mutation ell (D at l = 3 must not end FOUND)
+CHECK PD  PD                   want 0 got 0  ok      planted pole at Im s 0.563 recovered on the three grids
+CHECK PD  PD_grid              want 1 got 1  ok      mutation grid (N = 101)
+CHECK PD  PD_kappa             want 1 got 1  ok      mutation kappa
+CHECK PD  PD_offp              want 1 got 1  ok      mutation offp
+CHECK I1  I1_ell               want 1 got 1  ok      mutation ell (l = 3 must not end FOUND)
+
+RESULTS task 3: #554 real-axis code per star (eta < 0 and delay < 0 growing); snapshot eta from #560
+cand star           eta      snap eta      d eta  eta range   d sigma0  tau  verdict
+L2a  own  -2.159892e-08 -2.159882e-08  -1.09e-13   5.53e-15   5.41e-10   -1  GROWING
+L2a  col  -2.159882e-08 -2.159882e-08  -5.62e-15   8.57e-17   4.86e-10   -1  GROWING
+L2b  own  -2.243142e-11 -2.243349e-11   2.07e-15   8.68e-17   6.95e-10   -1  GROWING
+L2b  col  -2.243337e-11 -2.243349e-11   1.27e-16   2.80e-18   6.70e-10   -1  GROWING
+L2c  own  -3.168839e-07 -3.168838e-07  -2.48e-14   4.60e-16   2.93e-09   -1  GROWING
+L2c  col  -3.168838e-07 -3.168838e-07  -5.08e-15   1.17e-16   2.92e-09   -1  GROWING
+L2d  own  -2.130372e-08 -2.130373e-08   2.80e-15   2.62e-14   4.53e-09   -1  GROWING
+L2d  col  -2.130373e-08 -2.130373e-08   5.76e-16   3.54e-14   4.53e-09   -1  GROWING
+
+RESULT DS             rc 1  mode=struct mutate=None ok=False sec=720.53
+       ok=False w=1.8746e-14 K_abs=0.00114519 K_plateau=0.0016288 rms=0.688114 n=64 floor=1.49377e-09
+RESULT REFIT          rc 0  mode=refit mutate=None near=19 n=149 ok=True sec=1.49164
+       rms=0.132401 w=3.48122e-10 plateau=0.0016288 dist_over_w=2.87256
+       R0 rms=0.688114 stored=0.688114 ok=True; 19 of 149 starts within 5 % of the best
+       minimum rms 0.1324 w 3.481e-10 p-z50 6.597e-14+1.000e-09i
+       minimum rms 0.1352 w 9.022e-15 p-z50 -1.271e-18+1.000e-09i
+       minimum rms 0.1581 w 8.563e-11 p-z50 -7.803e-14+3.000e-10i
+       minimum rms 0.1929 w 1.532e-91 p-z50 -1.910e-16+1.000e-09i
+       minimum rms 0.3159 w 2.062e-09 p-z50 -9.112e-14+3.000e-09i
+       minimum rms 0.6881 w 1.742e-14 p-z50 -1.000e-09+0.000e+00i
+RESULT DP             rc 1  mode=plant mutate=None K=0.0016288 floor=1.49377e-09 noise=9.171e-07 nbad=36 ok=False
+       step 1e-11 +Re: 0.1w 3/3, 1w 3/3, 2w 3/3, 5w 3/3
+       step 1e-11 -Re: 0.1w 3/3, 1w 3/3, 2w 3/3, 5w 3/3
+       step 1e-11 +Im: 0.1w 3/3, 1w 3/3, 2w 0/3, 5w 0/3
+       step 1e-11 -Im: 0.1w 3/3, 1w 3/3, 2w 0/3, 5w 0/3
+       step 1e-12 +Re: 0.1w 3/3, 1w 3/3, 2w 3/3, 5w 3/3
+       step 1e-12 -Re: 0.1w 3/3, 1w 3/3, 2w 3/3, 5w 3/3
+       step 1e-12 +Im: 0.1w 3/3, 1w 3/3, 2w 0/3, 5w 0/3
+       step 1e-12 -Im: 0.1w 3/3, 1w 3/3, 2w 0/3, 5w 0/3
+       step 1e-13 +Re: 0.1w 3/3, 1w 3/3, 2w 3/3, 5w 3/3
+       step 1e-13 -Re: 0.1w 3/3, 1w 3/3, 2w 3/3, 5w 3/3
+       step 1e-13 +Im: 0.1w 3/3, 1w 3/3, 2w 0/3, 5w 0/3
+       step 1e-13 -Im: 0.1w 3/3, 1w 3/3, 2w 0/3, 5w 0/3
+RESULT DP_step1e-10   rc 1  mode=plant mutate=step1e-10 K=0.0016288 floor=1.49377e-09 noise=9.171e-07 nbad=12 ok=False
+       step 1e-10 +Re: 0.1w 3/3, 1w 3/3, 2w 3/3, 5w 3/3
+       step 1e-10 -Re: 0.1w 3/3, 1w 3/3, 2w 3/3, 5w 3/3
+       step 1e-10 +Im: 0.1w 3/3, 1w 0/3, 2w 0/3, 5w 0/3
+       step 1e-10 -Im: 0.1w 3/3, 1w 0/3, 2w 3/3, 5w 3/3
+RESULT D1             rc 1  mode=cand cand=L2b mutate=None ell=2 rtol=1e-12 eta554=-2.24335e-11 sig0_554=0.46189 dp_ok=False root=None class=NOT FOUND sec=1683.72
+       counts {'run': 6, 'converged': 0, 'in_box_bars': 0, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 6}
+       E50 step 1e-11 -> s -2.9245e-02 +0.481268900843i |D| 6.64e-05 last 1.7e-03 in_box False
+       E50 step 1e-12 -> s 2.7065e-05 +0.461930948970i |D| 1.63e-03 last 8.1e-05 in_box False
+       E50 step 1e-13 -> s -2.9728e-02 +0.483116129067i |D| 8.39e-10 last 5.9e-08 in_box False
+       E60 step 1e-11 -> s -2.1124e-06 +0.461886841490i |D| 1.63e-03 last 4.7e-06 in_box False
+       E60 step 1e-12 -> s -1.6691e-06 +0.461887217799i |D| 1.63e-03 last 4.5e-06 in_box False
+       E60 step 1e-13 -> s -1.5763e-06 +0.461887403364i |D| 1.63e-03 last 4.2e-06 in_box False
+RESULT D1_ell         rc 1  mode=cand cand=L2b mutate=ell ell=3 rtol=1e-12 eta554=-2.24335e-11 sig0_554=0.46189 dp_ok=False root=None class=NOT FOUND sec=2291.5
+       counts {'run': 6, 'converged': 0, 'in_box_bars': 0, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 6}
+       E50 step 1e-11 -> s -6.4680e-01 +1.254416098152i |D| 2.95e-03 last 5.6e-03 in_box False
+       E50 step 1e-12 -> s -2.5734e-02 +0.498214775535i |D| 5.82e-09 last 2.1e-08 in_box False
+       E50 step 1e-13 -> s -2.7339e-02 +0.539146876788i |D| 1.83e-06 last 6.7e-06 in_box False
+       E60 step 1e-11 -> s -1.2421e-01 +0.567663621273i |D| 5.66e-03 last 3.8e-03 in_box False
+       E60 step 1e-12 -> s -3.8022e-02 +1.082872147309i |D| 1.95e-04 last 7.1e-04 in_box False
+       E60 step 1e-13 -> s -1.9097e-02 +0.514041969428i |D| 1.21e-03 last 6.1e-03 in_box False
+RESULT PD             rc 0  mode=plant mutate=None omega=0.431253 a=2 n=12 nbad=0 ok=True
+RESULT PD_grid        rc 1  mode=plant mutate=grid omega=0.431253 a=2 n=4 nbad=4 ok=False
+RESULT PD_kappa       rc 1  mode=plant mutate=kappa omega=0.431253 a=2 n=4 nbad=4 ok=False
+RESULT PD_offp        rc 1  mode=plant mutate=offp omega=0.431253 a=2 n=4 nbad=4 ok=False
+RESULT I1             rc 1  mode=cand cand=L2d mutate=None star=1.10 sigma_T=0.563323 eta554=-2.13037e-08 pd_ok=True b_stab2=3.453e-08 class=NOT FOUND sec=1968.41
+       counts {'starts': 12, 'converged': 0, 'in_box': 0, 'outside': 0, 'not_converged': 12}
+       reasons: 12 of 12 starts did not reach last step <= 1e-12; no start converged; the ell mutation was not run: no converged root
+       (60,541) Z0 -> s 1.4768e-05 +0.563324928389i last 5.2e-06 its 30 in_box False
+       (60,541) Z1 -> s 1.2943e-05 +0.563326438253i last 6.3e-06 its 30 in_box False
+       (60,541) Z2 -> s 1.2401e-05 +0.563327809788i last 6.3e-06 its 30 in_box False
+       (60,541) Z3 -> s 1.7204e-05 +0.563316834021i last 1.0e-05 its 30 in_box False
+       (60,541) Z4 -> s 1.3964e-05 +0.563324697108i last 4.2e-06 its 30 in_box False
+       (60,541) Z5 -> s 1.4918e-05 +0.563322901881i last 1.0e-05 its 30 in_box False
+       (70,641) Z0 -> s 3.0493e-02 +0.571745383002i last 5.9e-05 its 30 in_box False
+       (70,641) Z1 -> s -1.5265e-03 +0.573240007394i last 1.0e-05 its 30 in_box False
+       (70,641) Z2 -> s -1.5326e-03 +0.573272110430i last 2.3e-05 its 30 in_box False
+       (70,641) Z3 -> s -8.8164e-03 +0.570091994689i last 9.1e-07 its 30 in_box False
+       (70,641) Z4 -> s -9.2382e-03 +0.553642560779i last 1.7e-06 its 30 in_box False
+       (70,641) Z5 -> s -1.5236e-03 +0.573239106377i last 4.5e-05 its 30 in_box False
+RESULT I1_ell         rc 1  mode=cand cand=L2d mutate=ell star=1.10 sigma_T=0.563323 eta554=-2.13037e-08 pd_ok=True b_stab2=3.453e-08 class=NOT FOUND sec=703.387
+       counts {'starts': 4, 'converged': 0, 'in_box': 0, 'outside': 0, 'not_converged': 4}
+       reasons: 4 of 4 starts did not reach last step <= 1e-12; no start converged
+       (60,541) Z0 -> s -9.5470e-03 +0.563483150272i last 4.2e-04 its 30 in_box False
+       (60,541) Z1 -> s 1.6969e-02 +0.589081798202i last 2.4e-03 its 30 in_box False
+       (70,641) Z0 -> s -7.9570e-03 +0.547006461534i last 3.9e-05 its 30 in_box False
+       (70,641) Z1 -> s 6.9261e-03 +0.552216721221i last 3.6e-06 its 30 in_box False
+RESULT REFIT_pscan    diagnostic, no bar: best rms with the Im offset of p held fixed (Re offset, w, Kc free)
+       p_Im 2.00e-10 rms 0.2692 p_Re -1.510e-13 w 1.251e-10
+       p_Im 3.00e-10 rms 0.1581 p_Re -7.803e-14 w 8.563e-11
+       p_Im 4.00e-10 rms 0.0670 p_Re -5.830e-14 w 6.037e-11
+       p_Im 5.00e-10 rms 0.0408 p_Re -2.455e-14 w 1.383e-10
+       p_Im 6.00e-10 rms 0.0178 p_Re +1.916e-14 w 1.954e-10
+       p_Im 7.00e-10 rms 0.0094 p_Re +3.641e-14 w 2.092e-10
+       p_Im 8.00e-10 rms 0.0283 p_Re +1.824e-14 w 1.379e-10
+       p_Im 9.00e-10 rms 0.0412 p_Re -2.746e-16 w 5.412e-11
+       p_Im 1.00e-09 rms 0.1324 p_Re +6.597e-14 w 3.481e-10
+       p_Im 1.50e-09 rms 0.2223 p_Re +3.250e-13 w 1.007e-09
+       p_Im 2.00e-09 rms 0.2596 p_Re +2.327e-13 w 1.332e-09
+
+3 control(s) did not behave as declared
