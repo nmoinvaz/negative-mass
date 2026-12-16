@@ -479,6 +479,22 @@ after the toy's first P2 failed, and before any real-axis run. The order of the 
 because the radiated amplitude per unit energy falls ×2.9×10⁶ from n1 to n4, while the flux factor σ² (ℓ+2)!/(ℓ−2)! rises ×167.
 Why it falls is not derived (#563). The polished zeros differ from the stored ones by 1–3×10⁻⁶ relative in Re s.
 
+*Update from #558 (numerical evidence; `gzero558.md`):* stars at the coupling's two zeros and in the upper zero's dip. No family
+changes sign. η = ρg² holds with ρ between −0.32 and −0.38, but η and g come from the same code. In the table, S is #554's code and
+D is #6's D with route 3.
+
+| α₀ | D class | Re s (S) | g |
+|---|---|---|---|
+| 1.0719 | growing | 3.50×10⁻⁸ | −3.3×10⁻⁴ |
+| 1.0771 | growing | 7.97×10⁻¹¹ | 1.5×10⁻⁵ |
+| 1.0781 | growing | 1.73×10⁻⁹ | 6.8×10⁻⁵ |
+| 1.18088 | undetermined (below D's 10⁻¹³ floor) | 2.17×10⁻¹⁶ | 2.4×10⁻⁸ |
+
+E < 0 at all four. The golden rule gives 1.0000 at the three upper stars, but its check E0 fails at 1.18088, so the energy numbers
+there are not validated. A `kappa` check now fires (K3 at r_far = 28, a contrast bar set after K2's data). Four mutations did not
+fire: P3 `synth_noisyroot`, E `drop_H0F`, E `Ecut3` and M `r2_nocenter`. Whether the minimum is exactly 0 needs the next order in g
+(#564).
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
