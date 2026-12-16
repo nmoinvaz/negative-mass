@@ -177,7 +177,8 @@ horizons"). Theorem 1: "If H admits a minimal section (i.e. a section S0 with va
 then H is marginally stable", with κ_ℓ ≠ 0 constant; in the introduction: "non-evolving horizons with non-zero and
 constant surface gravity are marginally stable if and only if they admit a section with vanishing total null expansion".
 
-How these map on the lemma (by hand; not checked in code):
+How these map on the lemma (by hand; row 2, [Mars12] Eq. (11) against the c₂ shift, is *checked symbolically* in the Kruskal chart
+at c = −1, −3/2 and Schwarzschild by #275, `horizon_lemma.md`; the [HW13] rows and the principal-eigenvalue step stay by hand):
 
 | lemma (#261) | literature |
 |---|---|

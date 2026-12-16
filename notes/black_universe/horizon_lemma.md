@@ -82,3 +82,56 @@ All 20 of #212's black universes have A not a function of R alone. Only c = −1
   fixed ρ.
 - Anything nonlinear. Nor whether c₂ ≠ 0 ends in collapse or expansion (#250).
 - Which other known solutions have a non-extremal horizon at an area extremum. A search of the literature is part of #260.
+
+## Check against [Mars12]'s stability operator (#275)
+
+Added from #275, code [mars_operator275.py](mars_operator275.py), output [mars_operator275_output.txt](mars_operator275_output.txt). Status words as in
+AGENTS.md: the identity below is *checked symbolically* (brute force in the chart, general r(Π), F(Π), n = 2 and 3), the member values are
+exact at c = −1 and Schwarzschild and 50-digit arithmetic at c = −3/2 (the check's tolerance is 1e-42). No sentence here says a result is new.
+
+The stability operator of a section S₀ of a totally geodesic null horizon is [Mars12] Prop. 2 (Eq. (11)):
+`L ψ = δ_{−ψk/2} θ_ℓ = −Δψ + 2 s_ℓ(∇ψ) + ψ(2 div s_ℓ − ½κ_ℓθ_k + ½⟨k, tr_h N^ℓ⟩)`, with ⟨ℓ, k⟩ = −2. The sections V = V₀ of H⁺ in the Kruskal
+chart, with ℓ = ξ = κV∂_V, give:
+
+- κ_ℓ = κ, s_ℓ = 0 and ⟨k, tr_h N^ℓ⟩ = 0, computed from their definitions (N from the Riemann tensor of the chart). k = (2e^{F}/(κV))∂_U.
+- θ_k = −2n e^{F} r_Π/(κ r) = −2n R′(ρ_h)/R(ρ_h), using r_Π(0) = R′(ρ_h)ρ′(0) and e^{F}ρ′(0) = κ on H⁺.
+- For constant ψ: **L ψ = −½κθ_k ψ = n κ R′(ρ_h) ψ / R(ρ_h)**.
+
+The direct first variation agrees. Move the section to U = η at fixed V₀, take the outgoing null normal, and use θ_ℓ = −h^{AB}Γ^μ_{AB}ℓ_μ.
+Then dθ_ℓ/dη = −nκV₀ r_Π/r, independent of any rescaling of ℓ along the family. The deformation ζ = −ψk/2 is η = ζ^U = −ψe^{F}/(κV₀),
+so δθ_ℓ = n κ R′(ρ_h) ψ / R(ρ_h), the same number.
+
+The lemma's item 2 is the same statement. ∂_V(L_ξ r) on U = 0 for ξ = η∂_U is −η R′(ρ_h)ρ′(0), the shift of c₂. The linearized outgoing expansion on H⁺ is
+δθ_ℓ = (nκV/r_h) c₂, so a shift of c₂ by −η R′(ρ_h)ρ′(0) is a change of θ_ℓ by −nκV₀η R′ρ′(0)/r_h = L ψ. The two differ in sign
+convention only: Mars's ψ > 0 moves the section along −k, which is η < 0. Constant ψ means η ∝ 1/V₀. At fixed η the expansion change grows like V₀.
+
+| member | κ | R′(ρ_h) | r_h | L ψ at ψ = 1 | W_h = V(φ_h) |
+|---|---|---|---|---|---|
+| c = −1 | 2/π | 0 | 1 | 0 | 1 |
+| c = −3/2 | 0.551681678846 | 0.321577746043 | 1.05609648896 | 0.335970344891 | 0.560617408359 |
+| Schwarzschild (2M = 1) | 1/2 | 1 | 1 | 1 | 0 |
+
+Mars side, direct variation and lemma side agree at all three, exactly at c = −1 and Schwarzschild and within 1e-42 at c = −3/2, for two normalizations of Π
+(ρ′(0) = 1 and 2/5). The last column is the scalar source: the field equation R_μν = ε∂_μφ∂_νφ + W g_μν gives Ein(ℓ, k) = nW_h on H⁺ (φ_V = 0 there), and
+[Mars12] Cor. 1 gives Ein(ℓ, k) = n(n−1)/r_h² − 2nκR′/r_h. So W_h = (n−1)/r_h² − 2κR′/r_h. The geometric value agrees with the potential of #212
+([BF06] (14)) at φ_h. Only this relation depends on the matter. Eq. (11) itself contains none.
+
+An independent chart (ingoing Eddington–Finkelstein, −f dv² + 2dv dρ + R²dΩ₂) gives n κ R′/R ψ again. It shares only the Christoffel routine with the Kruskal run.
+
+| check | what | mutations that fail it |
+|---|---|---|
+| K0 | ξ is Killing (n = 2, 3); the chart metric is the static form | `kill_sign` |
+| K1 | κ_ℓ, s_ℓ, N, θ_k from their definitions | `riem_sign` (K1c), `k_norm` (K1d) |
+| K2 | direct variation of θ_ℓ equals Eq. (11), n = 2, 3 | `theta_k_sign`, `kappa_double`, `eta_map`, `n_off` |
+| K3 | the lemma's shift gives the same number | `lemma_sign`, and all of K2's |
+| K4 | Cor. 1 against the Einstein tensor of the chart | `k_norm` |
+| K5 | the three members, two normalizations, and W_h against the potential | `rp_member`, `pot_off`, and all of K2's at c = −3/2 and Schwarzschild |
+| K6 | the Eddington–Finkelstein chart | `ef_sign` |
+
+At c = −1, R′(ρ_h) = 0 makes both sides of the sign mutation zero, so `theta_k_sign` does not fire there. The c = −1 row is tested by `rp_member` and `pot_off`.
+
+Command, from `notes/black_universe`: `python3 mars_operator275.py [--mutate=NAME]`, exit 1 when a check fails.
+
+**What this does not show.** [HW13]'s gauge step (its Eq. (8), Lemma 1) is not rederived. That the principal eigenvalue of L is the constant mode's value
+nκR′/r_h, so that Thm. 1 of [Mars12] reads "marginally stable iff R′(ρ_h) = 0" here, is by hand (a positive eigenfunction is principal). Eq. (11) is evaluated for the spherical sections of this
+chart, not rederived for a general section. The scalar field enters only through Ein(ℓ, k).
