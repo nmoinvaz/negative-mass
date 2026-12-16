@@ -1,8 +1,9 @@
 # #569: what is negative, the zero total energy, and the factor 4 (proposed text, not applied)
 
-Code: `energy569_identity.py` (symbolic, output `energy569_identity_output.txt`) and `energy569_toy.py` (planted toy, output
-`energy569_toy_output.txt`) in this directory.  They reuse #557's current (`energy557_current.py`), rows
-(`energy557_linearize.py`), toy (`energy557_plant.py`) and integration code (`energy557_lib.py`) unchanged.
+Code: `energy569_identity.py` (symbolic, output `energy569_identity_output.txt`), `energy569_toy.py` (planted toy, output
+`energy569_toy_output.txt`) and `energy569_star_mirror.py` (two star modes, output `energy569_star_mirror_output.txt`) in this
+directory.  They reuse #557's current (`energy557_current.py`), rows (`energy557_linearize.py`), toy (`energy557_plant.py`) and
+integration code (`energy557_lib.py`), and #6's complex-s solver (`polar_solver.py`), unchanged.
 
 ## Result
 
@@ -19,6 +20,9 @@ Code: `energy569_identity.py` (symbolic, output `energy569_identity_output.txt`)
   zero, the real-frequency standing wave at distance eta.  E_res must include the closed-channel (scalar) tail beyond R.
 - **Toy** (planted, exact mode): every statement holds to 1e-12 or better; the error of the golden rule is O(Re s) once the
   closed tail is included.  The toy's 1 % floor that #557 left unexplained is the phi tail beyond a + 3 (tau = 0.88 %).
+- **Star, mirror zero** (*numerical evidence*, two modes, `energy569_star_mirror.py`): |W_out/W_in| is 1 on the real axis,
+  below 2e-4 at the mirror point (the root's polish limit) and 0.4486, 0.4474 at -conj(s_*) + i eta against the Breit-Wigner
+  value 1/sqrt(5) = 0.4472.
 - **Paper II**: "These slowly growing modes have negative energy" is wrong as worded: their total energy is zero.  What is
   negative is the energy near the star (inside any sphere through which the flux is outward), and the E that #557 measured is
   that of the real-frequency standing wave inside R_E.  Proposed wording below.
@@ -38,7 +42,8 @@ j(x1, x2) = x1^+ J x2, e_H = e(x^, x^), j_H = j(x^, x^).  With #557's normalizat
     E(<R) = 1/2 int_0^R e_H dr,      F(R) = 1/2 j_H(R),      E(>R) = 1/2 int_R^inf e_H dr.
 
 For the real field, int_0^R e(u) dr = e^{2 eta t} [E(<R) + Re(e^{2 i sigma t} B(<R))], B(<R) = 1/2 int_0^R x^T E x dr: E(<R) is
-the cycle-averaged energy.
+the cycle-averaged energy.  "Energy" throughout is this Noether (canonical) energy of the second-order action, not the
+second-order change of the ADM mass; Friedman and Schutz (1978a, section III d) distinguish the two.
 
 Hypotheses used below (each named where it is used):
 - **H0** (coefficients): the coefficients are smooth on (0, inf) except at finitely many radii, across which u^ and the
@@ -203,8 +208,11 @@ real-frequency standing wave, because the outgoing amplitude, as an analytic fun
 -conj(s_*), which is at distance eta from the standing wave's s0 and 2 eta from the mode.  Equivalently, at equal outgoing
 amplitude the standing wave's interior field is twice the mode's: the incoming partner contributes as much as the outgoing
 wave.  #557's Breit-Wigner argument is the same statement written through S = W_out / W_in.  The pole-zero symmetry of a
-unitary S-matrix is standard in potential scattering; here it is derived from the Noether current (Lemma 2) rather than from a
-time-reversal symmetry, which the star does not have (its rows contain first time derivatives through w).
+unitary S-matrix is standard in potential scattering; here it is derived from the Noether current (Lemma 2), which needs no
+time-reversal symmetry.  The star has one all the same: t -> -t with H1 -> -H1 and G -> -G maps its rows to themselves (C5,
+*checked symbolically*; #6's variables (H1/s, K, F, F', G/s, G'/s) see s only through s^2).  Combined with complex
+conjugation it maps the solution at s to the one at -conj(s) and swaps incoming and outgoing, so for the star (a) also follows
+from the symmetry: W_out(-conj s) is conj(W_in(s)) up to a nonvanishing factor.
 
 ## Planted toy (`energy569_toy.py`)
 
@@ -234,6 +242,22 @@ adds the phi tail beyond a + 3.  All checks pass (T0 to T5), and every mutation 
   and T2 fails as theorem A(5) says.  mirror: the zero test at -conj(w_*) fails (1.7 to 2.0).  noclosed: (3) without the tail
   misses by 44 % at R = a and 0.9 % at a + 3.
 
+## The star: mirror zero and Breit-Wigner scale (*numerical evidence*, `energy569_star_mirror.py`)
+
+#6's complex-s solver gives, at r_m, the Zerilli data of the family (regular at the centre, scalar sidebands decaying), and
+rho = |W_out/W_in| follows from its log-derivative against the outgoing and incoming Zerilli solutions.  s_* is polished on #6's
+D first.  Bars declared in the script before the run.
+
+| mode | s_* (polished) | rho(s0) - 1 | 1/rho(s_*) | rho(-conj s_*) | rho(-conj s_* + i eta) |
+|---|---|---|---|---|---|
+| 110l2n1 | 1.441470e-4 + 0.0528309i | 0 | 1.87e-4 | 1.87e-4 | 0.4486 |
+| 130l3n1 | 4.180443e-5 + 0.0396934i | 0 | 8.19e-5 | 8.19e-5 | 0.4474 |
+
+rho(s0) = 1 and rho(-conj s_*) = 1/rho(s_*) hold to all printed digits because of time reversal (C5), so the zero at the mirror
+point is located as well as the root is (|D| 2e-9, 8e-10 after polishing).  The last column tests the narrow-resonance
+geometry: with rho(s0) = 1, Breit-Wigner gives rho = |s - s_m|/|s - s_*| = 1/sqrt(5) = 0.4472 there; the star gives 0.4486
+and 0.4474 (0.3 % and 0.05 %).  The mutation offset (zero sought at -conj(s_*) + i eta) fails.
+
 ## The star's 21 modes against theorem B (*numerical evidence*, #557's raw records `I557-rpi5/real/none/*.json`)
 
 The theorem predicts ratio - 1 = O(eta l) + tau_E + numerical error, with l a length or delay of the mode.  The six fastest
@@ -241,7 +265,8 @@ modes have ratio - 1 between 7.4e-4 and 7.9e-3, all positive, with (ratio - 1)/R
 150 (130l4n1), 117 (130l5n1), 55 (110l2n1), 34 (110l5n1).  These are lengths of the order of R_E (43.5 and 26.9) and the
 sidebands' delays.  The other fifteen have |ratio - 1| <= 1.1e-4 with both signs (110l2n3, unsettled, -2.6e-5), of the size
 of #557's spread of E.  The O(eta) coefficient for the star is not derived here (in the toy it is R); this is consistency, not
-a test.
+a test.  #557 read E at R_E without the tail beyond it; its rule puts R_E where the slowest sideband's energy density has
+fallen by 1e-3, and tau_E itself was not computed.
 
 ## What changes in Paper II's paragraph
 
@@ -266,9 +291,9 @@ a test.
 > $-\bar s$ of the mode, so the mode radiates twice the outgoing amplitude of the real-frequency standing wave with the same
 > field inside the star. This gives $\Re s=4L_{\rm out}/(2|E|)\,[1+O(\Re s)]$, with $E<0$ the standing wave's energy inside
 > $R$ together with its scalar tail beyond $R$, and $L_{\rm out}$ the luminosity of its outgoing part
-> (\texttt{energy569.md}). At all $21$ growing modes at $\alpha_0=1.30$ and $1.10$, $\ell=2$ to $5$, this $E$ is negative, $75$
-> to $100\%$ of it in the phantom scalar, and the formula reproduces the growth rates to $0.8\%$; the six largest deviations
-> are at the six fastest modes (\texttt{energy557.md}).
+> (\texttt{energy569.md}). At all $21$ growing modes at $\alpha_0=1.30$ and $1.10$, $\ell=2$ to $5$, the standing wave's
+> energy inside a radius $R_E$ beyond the scalar tail is negative, $75$ to $100\%$ of it in the phantom scalar, and the formula
+> reproduces the growth rates to $0.8\%$; the six largest deviations are at the six fastest modes (\texttt{energy557.md}).
 
 New bibliography entries (verified, see `notes/literature.md`):
 `\bibitem{FS1978a} J. L. Friedman and B. F. Schutz, ``Lagrangian perturbation theory of nonrelativistic fluids,'' Astrophys. J.
@@ -281,8 +306,8 @@ negative canonical energy") would read the same way.
 
 ## Not done
 
-- The mirror zero is not tested on the star (it needs W_out at -conj(s_*) from a complex-s exterior; one mode, e.g. 130l2n1,
-  would do).
+- The mirror zero is tested on the star at two modes only, and there it is also a consequence of time reversal (C5); the
+  Breit-Wigner scale check (BW) is the part that is not.
 - The O(Re s) coefficient for the star is not derived; in the toy it equals the cut radius.  A derivation through the
   s-derivative of the family (a time-delay identity from (2) with s2 -> s1) is the natural next step.
 - H-inf and the regular-centre powers are assumed from standard asymptotics, not reproved.  Gauge dependence of E(<R) under
@@ -292,8 +317,11 @@ negative canonical energy") would read the same way.
 ## Commands (from `phase2/nonradial`, with `~/Source/negative-mass/.venv/bin/python`)
 
 ```
-python energy569_identity.py --cache=/tmp                      # C1 to C4; --mutate=kinE|dropNr|twoq|epsign|mirror exit 1
+python energy569_identity.py --cache=/tmp                      # C1 to C5; --mutate=kinE|dropNr|twoq|epsign|mirror|noGflip exit 1
 python energy569_toy.py --cache=/tmp                           # T0 to T5; --mutate=kinsign|mirror|noclosed exit 1
+python energy569_star_mirror.py --snap=DIR                     # U, M, Z, BW at 110l2n1, 130l3n1; --mutate=offset exits 1
 ```
 
-The first regenerates the star's rows with `energy557_linearize.py` into the cache (about 25 s) if they are not there.
+The first regenerates the star's rows with `energy557_linearize.py` into the cache (about 25 s) if they are not there.  DIR
+holds `star_a1.1000.npz` and `star_a1.3000.npz` from negative-mass-raw `I560-rpi5/needle/stars/snap` (sha256 checked by
+`ell2cand560_lib.setenv`); the run takes about 2.5 minutes.
