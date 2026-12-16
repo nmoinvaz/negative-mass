@@ -130,7 +130,8 @@ for ψ ∈ Ḣ¹ and |ψ|_ε := (|ψ|² + ε²)^{1/2},
 Section 3 drops the left side (≥ 0), uses 4 − 3|ψ|²/|ψ|_ε² ≥ 1, bounds |σ·∇ψ|² ≤ |A|²|ψ|² and |ψ|²/|ψ|_ε ≤ |ψ|, then
 applies Sobolev to |ψ|_ε^{1/2} − ε^{1/2} and Hölder, ∫|A|²|ψ| ≤ ‖A‖₃²‖ψ‖₃. Letting ε → 0 by monotone convergence,
 S‖ψ‖₃ ≤ ⅓‖A‖₃²‖ψ‖₃, and ψ ≢ 0 with ‖ψ‖₃ < ∞ gives the claim.
- What the proof needs, as read. ψ ∈ Ḣ¹ (for Proposition 7 and its integrations by parts), ψ ∈ L³ (to divide by ‖ψ‖₃),
+
+What the proof needs, as read. ψ ∈ Ḣ¹ (for Proposition 7 and its integrations by parts), ψ ∈ L³ (to divide by ‖ψ‖₃),
 and the pointwise inequality. In Theorem 1 the Ḣ¹ membership comes from the equation, through FL's earlier paper. Under
 the inequality alone it follows too at d = 3, which #74 proves and #92 reviewed independently ([fl_gaps.md](fl_gaps.md),
 G1). Our ψ and χ are in Ḣ¹ by construction (§2), so this point does not arise here. The algebra of Proposition 7 uses
