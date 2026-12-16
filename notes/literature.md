@@ -66,6 +66,25 @@ Read for `phase2/nonradial/mechanism553.md` on 2026-12-05.
 - Named, not read: Friedman 1978, Commun. Math. Phys. 62, 247 (generic instability of rotating relativistic stars); Grillakis
   1990; Tsai & Yau 2002; Moschidis 2018, Commun. Math. Phys. 358, 437 (a proof of Friedman's ergosphere instability for scalar
   waves).
+- **Friedman & Schutz 1978a**, ApJ 221, 937–957, doi:10.1086/156098 (the companion of the ApJ 222, 281 paper above, which
+  Paper II cites as FS1978). Read for #569 on 2026-12-16 (ADS scan): abstract and §III a–c, Eqs. (32)–(56). The perturbation
+  operators are symmetric, so an action exists (Eq. 35); the symplectic product W (Eq. 39) is conserved (Eq. 40); the canonical
+  energy is E_c = W(ξ̇, ξ)/2 = ∫(ξ̇ ∂L/∂ξ̇ − L) dV (Eqs. 42, 44), and for complex ξ it is the sum over real and imaginary parts.
+  For a normal mode e^{iσt}, E_c = σ[(Re σ)⟨ξ, Aξ⟩ − ½⟨ξ, iBξ⟩] (Eq. 50), so "either σ is real or E_c vanishes": a conserved
+  E_c must vanish for a mode that grows or decays exponentially. J_c vanishes likewise (Eq. 51), and E_c/J_c = −σ/m for real σ
+  (Eq. 52), which they say holds for linear Lagrangian systems generally. §III c: E_c is not invariant under trivial
+  displacements (a gauge freedom). Not in it: an infinite domain with radiation through a sphere, a flux term, or ghost matter.
+  `phase2/nonradial/energy569.md` (theorem A) uses Eq. (50)'s argument in the form 2 Re s E(<R) + F(R) = 0 with F -> 0 at
+  infinity for a growing outgoing mode.
+- **Kollár & Miller 2014**, SIAM Rev. 56(1), 73–123, doi:10.1137/120891423, arXiv:1209.3185. Read for #569 on 2026-12-16
+  (ar5iv): §1.1 to §1.3. Linearized Hamiltonian system dy/dt = JLy, energy E[u] = (Lu, u) conserved (Eqs. 1, 2). For
+  JLu = νu, Eq. (7) gives Re ν (Ku, u) = 0 and (Lu, u) = −Im ν (Ku, u), K = (iJ)⁻¹, so an unstable eigenvalue (Re ν ≠ 0) has
+  E[u] = 0; the Krein signature (Eq. 8) is defined only for purely imaginary eigenvalues, where E need not vanish. Not in it
+  (parts read): radiation to infinity, resonances, or a rate formula. Credited in energy569.md for the zero energy of an
+  unstable mode.
+- Used in energy569.md without a source read: the pole-zero symmetry of a unitary S-matrix (the zero of the outgoing amplitude
+  at the mirror image of a resonance pole), standard in potential scattering. energy569.md derives it from the Noether current
+  (Lemma 2), not from a textbook, and makes no novelty claim for it or for the factor 4.
 
 ## Quantum
 - **Cline, Jeon & Moore 2004**, hep-ph/0311312 — ghost vacuum decay via gravitons; divergent phase space;

@@ -105,12 +105,14 @@ and -conj(s) (the mirror image of s in the imaginary axis, i.e. the conjugate fr
 
 *Proof.*  1: by H-inf, e_H and j_H are O(r^{2m} e^{-2 delta r}), so E(<R) converges and F(R) -> 0; (1) at R -> inf gives
 2 eta E_tot = 0.  Lemma 2's bilinear identity gives 2 s B(<R) + x^T J x (R)/2 = 0 likewise, so B(<inf) = 0 (s != 0).
-2: (1) divided by 2 eta, and E(>R) = E_tot - E(<R).  3: integrate the cycle-averaged flux F(R) e^{2 eta t'} over t' < t.  4: in the decoupled region the open and closed parts of u^ are separately exact solutions
-there, so Lemma 1 applies to each on (R, inf), with the decay of H-inf; the cross terms of e and j vanish (C3).  C3: at
-P0 = P1 = 0 the metric-scalar entries of E and J are zero and the scalar block of E is
-eps/2 [(b r^2/a)(F_t^2 + G_t^2) + (a r^2/b)(F_r^2 + G_r^2) + (b/a)(l(l+1) a^2 + (a^2 - w^2) r^2)(F^2 + G^2)], negative
-definite for eps = -1 when a = e^{nu/2} > w (outside the phantom star the mass is negative, so a > 1 > w).  For the toy
-at x > a the phi block is -(sg/2)(phi_t^2 + phi_x^2 + V1 phi^2).  5: outgoing with eta < 0 grows as e^{|eta| r*}; the rest is (1).  The mutation epsign (eps -> -eps) breaks C3's sign.
+2: (1) divided by 2 eta, and E(>R) = E_tot - E(<R).  3: integrate the cycle-averaged flux F(R) e^{2 eta t'} over t' < t.
+4: in the decoupled region the open and closed parts of u^ are separately exact solutions there, so Lemma 1 applies to
+each on (R, inf), with the decay of H-inf; the cross terms of e and j vanish (C3).  C3: at P0 = P1 = 0 the metric-scalar
+entries of E and J are zero and the scalar block of E is eps/2 [(b r^2/a)(F_t^2 + G_t^2) + (a r^2/b)(F_r^2 + G_r^2) +
+(b/a)(l(l+1) a^2 + (a^2 - w^2) r^2)(F^2 + G^2)], negative definite for eps = -1 when a = e^{nu/2} > w (outside the
+phantom star the mass is negative, so a > 1 > w).  For the toy at x > a the phi block is -(sg/2)(phi_t^2 + phi_x^2 + V1
+phi^2).  5: outgoing with eta < 0 grows as e^{|eta| r*}; the rest is (1).  The mutation epsign (eps -> -eps) breaks C3's
+sign.
 
 This is the infinite-domain form of a standard fact: a conserved quadratic energy vanishes on a mode with Re s != 0
 (Friedman and Schutz 1978a, Eq. (50) and the paragraph after it; Kollar and Miller 2014, Eq. (7): zero Krein signature of
@@ -118,9 +120,10 @@ unstable eigenvalues).  Those statements are for a conserved form on a closed sy
 the flux at infinity to vanish, which is where Re s > 0 and the outgoing condition enter.
 
 **What is negative.**  Not the mode's total energy.  The mode's energy is negative inside every sphere through which its
-flux is outward.  That includes every sphere in the wave zone: given B3's positive outgoing wave,
-F(R) = F_open(R) + F_cl(R) > 0 as soon as the gravitational-wave train's energy beyond R exceeds the scalar tail's
-|E_cl(>R)|, which decays like e^{-2 k r} against e^{-2 eta r}.  The negative energy near the star equals minus the positive energy of the waves it has emitted.
+flux is outward.  That includes every sphere in the wave zone: given B3's positive outgoing wave, F(R) = F_open(R) +
+F_cl(R) > 0 as soon as the gravitational-wave train's energy beyond R exceeds the scalar tail's |E_cl(>R)|, which decays
+like e^{-2 k r} against e^{-2 eta r}.  The negative energy near the star equals minus the positive energy of the waves
+it has emitted.
 
 **Choice of current.**  (e, j) -> (e + d_r A, j - d_t A) for a quadratic A leaves (N) intact and moves E(<R) by A_H(R).
 E_tot = 0 is unaffected (A_H vanishes at 0 and at inf for a growing mode).  The sign of E(<R) at a given R is a statement about
