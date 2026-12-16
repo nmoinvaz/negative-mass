@@ -93,3 +93,30 @@ def gauss(h_edges, n=GN):
 def cumulative(edges_pan_w, f):
     """int over panels of f at the Gauss nodes: edges_pan_w = weights (P, n), f (P, n) -> cumulative at panel ends (P + 1,)"""
     return np.concatenate([[0.0], np.cumsum(np.sum(edges_pan_w*f, axis=1))])
+
+
+class Rows:
+    """The Euler-Lagrange rows (P u)_I = sum c[I,J,m,n] d_t^m d_r^n u_J of energy557_current.py as numeric coefficients, so the
+    residual of a harmonic mode u = Re(u^ e^{st}) can be evaluated: (P u)_I = sum c s^m u^_J^{(n)}."""
+
+    def __init__(self, path):
+        d = pickle.load(open(path, 'rb'))
+        self.names, self.syms = d['names'], d['syms']
+        self.keys = list(self.syms)
+        self.nf = len(self.names)
+        self.idx = list(d['c'])
+        self.fun = sp.lambdify(list(self.syms.values()), [d['c'][k] for k in self.idx], 'numpy', cse=True)
+
+    def residual(self, s, U, **val):
+        """U = (u^, u^_r, u^_rr), each (N, nf) complex; returns (res, scale), each (N, nf): res_I = sum c s^m U_n[J],
+        scale_I = sum |c s^m U_n[J]|"""
+        arrs = [np.asarray(val[k], float).ravel() for k in self.keys]
+        N = U[0].shape[0]
+        out = self.fun(*[np.broadcast_to(a, (N,)) if a.size == 1 else a for a in arrs])
+        res = np.zeros((N, self.nf), complex)
+        scale = np.zeros((N, self.nf))
+        for (I, J, m, n), cv in zip(self.idx, out):
+            term = cv*s**m*U[n][:, J]
+            res[:, I] += term
+            scale[:, I] += np.abs(term)
+        return res, scale
