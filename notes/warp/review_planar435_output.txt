@@ -1,0 +1,55 @@
+review_planar435.py  mutate=None
+[PASS] geo: EL = Christoffel geodesics: [0, 0]; Gamma^p_pp - c sigma_p = 0; Gamma^q_qq - c sigma_q = 0; other Gamma = 0: True; constraint derivative 0; dl/dp - 2 H' J = 0; dq/dp - e^(2l - 2 sigma) = 0
+    (geo: 0.1 s)
+[PASS] ham: dp/dq - e^(2 sigma - 2 l) = 0; dZ/dq - 2 H' J e^(2 sigma - l) = 0; dh/dZ - dp/dq = 0; -dh/dp - dZ/dq = 0; h_red = -pi_q canonical in (p, pi_p): 0, 0; h = -sqrt2 h_red: 0
+    (ham: 0.2 s)
+[PASS] parts: d[H J(Q(p))]/dp - (H' J + H J'(Q) Q') = 0
+    (parts: 0.0 s)
+[PASS] late: dl/dp - 2 dJ H' = 0; limit H -> dH minus 2 Phi = 0
+    (late: 0.0 s)
+[PASS] flux: Z_q P_p0 - Z_p0 P_q + d/dp0 h = 0; by-parts rearrangement residual 0
+    (flux: 0.0 s)
+[PASS] geo_num: affine-time ODE (state p q pdot qdot) at tau = 30: all left the lump True; max |2 e^(2 sigma) pdot qdot - 1| = 9.5e-13; max rel |1/pdot - sqrt2 e^(2 Phi)| = 3.47e-13 (<= 1e-9); Phi = [0.0000e+00 0.0000e+00 1.4597e-05 3.2891e-01 1.8000e-01 1.8000e-01]
+    (geo_num: 1.6 s)
+[PASS] lemma1: 200 geodesics each; set A amplitude 1.5: max |2 l - 2 sigma| = 7.2310 <= M = 13.5000; max |l| = 4.5000 <= 2 sup|J| TV(H) = 4.5000; set N amplitude 0.8: max |2 l - 2 sigma| = 1.2800 <= M = 3.8400; max |l| = 1.2800 <= 2 sup|J| TV(H) = 1.2800
+    (lemma1: 12.8 s)
+[PASS] loc: 8 random points near (h1, j0), sets A (1.5) and N (0.8): Lemma 2 root found by brentq, (p* - p_b)/(q* - j0) <= e^M and (q_e - q*)/(h1 - p*) <= e^M and p_b > h1 - delta, q_e < j0 + delta; max ratios 1.002, 1.029 against e^M = 46.5 (mutation uses 1)
+    (loc: 8.8 s)
+[PASS] focus: amplitude 0.8: min over p0 and q_f in (1, 1.5, 2.5, 4) of dP/dp0: set N: -19.186
+    (focus: 13.9 s)
+  amp 0.5 set A (dH=+0.50, dJ=+0.00): premises ['(i)', '(iii)', '(iv)'] as listed; outside window max |Phi - exact| = 2.3e-12 (s <= s_BR side 2e-12, s >= s_TL side 0.0e+00); signs (i) +:ok, (iii) -:ok, (iv) -:ok; routes agree within max(1e-6 |val|, 1e-09) and |val| > 100 floor: True (max diff/tol 0.00); smallest |Phi - exact| at x=0.8..0.3: 2.15e-06, 2.15e-06
+  amp 0.5 set B (dH=+0.00, dJ=+0.50): premises ['(i)', '(ii)', '(iii)'] as listed; outside window max |Phi - exact| = 1.5e-12 (s <= s_BR side 0e+00, s >= s_TL side 1.5e-12); signs (i) +:ok, (ii) +:ok, (iii) -:ok; routes agree within max(1e-6 |val|, 1e-09) and |val| > 100 floor: True (max diff/tol 0.01); smallest |Phi - exact| at x=0.8..0.3: 1.47e-05, 1.47e-05
+  amp 0.5 set C (dH=+0.00, dJ=+0.00): premises ['(i)', '(ii)', '(iii)', '(iv)'] as listed; outside window max |Phi - exact| = 0.0e+00 (s <= s_BR side 0e+00, s >= s_TL side 0.0e+00); signs (i) +:ok, (ii) +:ok, (iii) -:ok, (iv) -:ok; routes agree within max(1e-6 |val|, 1e-09) and |val| > 100 floor: True (max diff/tol 0.00); smallest |Phi - exact| at x=0.8..0.3: 1.47e-05, 1.47e-05
+  amp 0.5 set D (dH=+0.50, dJ=+0.25): premises ['(i)', '(iii)'] as listed; outside window max |Phi - exact| = 2.4e-12 (s <= s_BR side 2e-12, s >= s_TL side 2.4e-12); signs (i) +:ok, (iii) +:ok; routes agree within max(1e-6 |val|, 1e-09) and |val| > 100 floor: True (max diff/tol 0.00); smallest |Phi - exact| at x=0.8..0.3: 2.15e-06, 1.07e-06
+  amp 1.5 set A (dH=+1.50, dJ=+0.00): premises ['(i)', '(iii)', '(iv)'] as listed; outside window max |Phi - exact| = 4.3e-12 (s <= s_BR side 4e-12, s >= s_TL side 0.0e+00); signs (i) +:ok, (iii) -:ok, (iv) -:ok; routes agree within max(1e-6 |val|, 1e-09) and |val| > 100 floor: True (max diff/tol 0.00); smallest |Phi - exact| at x=0.8..0.3: 1.90e-05, 1.94e-05
+  amp 1.5 set B (dH=+0.00, dJ=+1.50): premises ['(i)', '(ii)', '(iii)'] as listed; outside window max |Phi - exact| = 2.7e-11 (s <= s_BR side 0e+00, s >= s_TL side 2.7e-11); signs (i) +:ok, (ii) +:ok, (iii) -:ok; routes agree within max(1e-6 |val|, 1e-09) and |val| > 100 floor: True (max diff/tol 0.02); smallest |Phi - exact| at x=0.8..0.3: 1.32e-04, 1.29e-04
+  amp 1.5 set C (dH=+0.00, dJ=+0.00): premises ['(i)', '(ii)', '(iii)', '(iv)'] as listed; outside window max |Phi - exact| = 0.0e+00 (s <= s_BR side 0e+00, s >= s_TL side 0.0e+00); signs (i) +:ok, (ii) +:ok, (iii) -:ok, (iv) -:ok; routes agree within max(1e-6 |val|, 1e-09) and |val| > 100 floor: True (max diff/tol 0.01); smallest |Phi - exact| at x=0.8..0.3: 1.32e-04, 1.32e-04
+  amp 1.5 set D (dH=+1.50, dJ=+0.75): premises ['(i)', '(iii)'] as listed; outside window max |Phi - exact| = 1.1e-11 (s <= s_BR side 4e-12, s >= s_TL side 1.1e-11); signs (i) +:ok, (iii) +:ok; routes agree within max(1e-6 |val|, 2e-09) and |val| > 100 floor: True (max diff/tol 0.01); smallest |Phi - exact| at x=0.8..0.3: 1.90e-05, 9.64e-06
+  amp 0.4 set N (dH=+0.40, dJ=-0.40): premises ['(i)', '(iii)'] as listed; outside window max |Phi - exact| = 3.7e-12 (s <= s_BR side 3e-14, s >= s_TL side 3.7e-12); signs (i) -:ok, (iii) +:ok; routes agree within max(1e-6 |val|, 1e-09) and |val| > 100 floor: True (max diff/tol 0.01); smallest |Phi - exact| at x=0.8..0.3: 9.43e-06, 9.43e-06
+  amp 0.8 set N (dH=+0.80, dJ=-0.80): premises ['(i)', '(iii)'] as listed; outside window max |Phi - exact| = 3.8e-11 (s <= s_BR side 3e-11, s >= s_TL side 3.8e-11); signs (i) -:ok, (iii) +:ok; routes agree within max(1e-6 |val|, 2e-09) and |val| > 100 floor: True (max diff/tol 0.02); smallest |Phi - exact| at x=0.8..0.3: 3.80e-05, 3.80e-05
+[PASS] corner: Theorem C on sets A-D, N at amplitudes 0.5 and 1.5, x = (0.3, 0.5, 0.8)
+    (corner: 70.3 s)
+[PASS] area: Proposition H on set N, amplitude 0.8 (dH != 0: right side nonzero; focusing)
+    variational dP/dp0 against a central difference (h = 1e-5): max rel 4.3e-10 (<= 1e-6)
+    q_f = 0.7: rhs = -0.1897004143; B(300 panels) = -0.1897004143, B(500) = -0.1897004143; |B - rhs|/scale = 7.3e-16, 2.3e-15 (scale 0.19); min dP/dp0 on the nodes 0.53; p0 from -2.00
+    q_f = 1.5: rhs = -0.7644502694; B(300 panels) = -0.7644502694, B(500) = -0.7644502694; |B - rhs|/scale = 7.2e-15, 6.2e-15 (scale 2.18); min dP/dp0 on the nodes -3.21; p0 from -3.60
+    q_f = 2.5: rhs = -1.4864129690; B(300 panels) = -1.4864129690, B(500) = -1.4864129690; |B - rhs|/scale = 2.2e-15, 1.9e-15 (scale 6.32); min dP/dp0 on the nodes -9.52; p0 from -5.60
+    (area: 74.3 s)
+[PASS] c2: Corollary C2's data with own steps
+  eps 0.5 live     : premises ['(i)', '(ii)', '(iii)'] (h1 = 8.0); Phi near (0,7) at x = 0.3, 0.5, 0.8: [-1.461e-05 -2.740e-03 -4.475e-02] (all < 0: True); Phi near (8,0): [1.471e-05 2.928e-03 5.576e-02] (all > 0: True)
+  eps 0.5 corrected: premises ['(iii)'] (h1 = 8.999999999999998); Phi near (0,7) at x = 0.3, 0.5, 0.8: [-1.461e-05 -2.740e-03 -4.475e-02] (all < 0: True); Phi near (8,0): [7.772e-05 7.679e-04 2.910e-03] (all > 0: not claimed)
+  eps 1.0 live     : premises ['(i)', '(ii)', '(iii)'] (h1 = 8.0); Phi near (0,7) at x = 0.3, 0.5, 0.8: [-5.736e-05 -9.498e-03 -1.359e-01] (all < 0: True); Phi near (8,0): [5.885e-05 1.194e-02 2.959e-01] (all > 0: True)
+  eps 1.0 corrected: premises ['(iii)'] (h1 = 8.999999999999998); Phi near (0,7) at x = 0.3, 0.5, 0.8: [-5.736e-05 -9.498e-03 -1.359e-01] (all < 0: True); Phi near (8,0): [-0.003 -0.029 -0.005] (all > 0: not claimed)
+    (c2: 49.7 s)
+[PASS] latenum: set N amplitude 0.8, q_f = 1.05 >= j1, 25 geodesics (max |H(P) - dH| = 0.594 > 0.05): max |l - (2 Phi + 2 dJ (H(P) - dH))| = 4.64e-14 (<= 1e-7); l ranges over [-1.226, 0.000]
+    (latenum: 2.3 s)
+[PASS] h1h2: e^x - 1 >= x on the data; H2's strictness; a planted H with H1's condition and not H2's hypothesis
+  amp 0.3 set B's H: int H = +5.551e-17; for dJ in (-1, -0.2, 0.2, 1) int(e^(2 dJ H) - 1) >= 2 dJ int H held: True
+  amp 0.3 set C's H: int H = +5.551e-17; for dJ in (-1, -0.2, 0.2, 1) int(e^(2 dJ H) - 1) >= 2 dJ int H held: True
+  amp 0.3 set E's H: int H = +4.500e-01; for dJ in (-1, -0.2, 0.2, 1) int(e^(2 dJ H) - 1) >= 2 dJ int H held: True
+  amp 1.5 set B's H: int H = +0.000e+00; for dJ in (-1, -0.2, 0.2, 1) int(e^(2 dJ H) - 1) >= 2 dJ int H held: True
+  amp 1.5 set C's H: int H = +0.000e+00; for dJ in (-1, -0.2, 0.2, 1) int(e^(2 dJ H) - 1) >= 2 dJ int H held: True
+  amp 1.5 set E's H: int H = +2.250e+00; for dJ in (-1, -0.2, 0.2, 1) int(e^(2 dJ H) - 1) >= 2 dJ int H held: True
+  planted: dH = -5.6e-17, dJ = 1, b2 = 0.643539: int(e^(2 dJ H) - 1) = 0.0e+00 (H1's condition holds), dJ int H = -0.6871 < 0 (H2's hypothesis fails): True
+    (h1h2: 0.4 s)
+14/14 checks pass; failed: none; total 234 s
