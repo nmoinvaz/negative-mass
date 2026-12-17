@@ -323,6 +323,9 @@ bracket (Ψ_{l+1} > 0 at the lower end of r_neg(l)'s) for l = 500..502.
 - (W) W = 2V³ − V_x² = 2c¹²(2+ερ)²P_W/(ρ¹²(ρ−6)⁴), and P_W(5+s, ε) has 35 positive coefficients, so W > 0 on [5, 6)
   and (6, ∞) for every ε ≥ 0. With h = √(V/2): where V > 0 and W > 0, a zero of g − h (g > 0) crosses strictly upward
   and a zero of −g − h (g < 0) strictly downward, since there g′ = h² and 4h³ > |V_x|.
+  This crossing step, with the first-zero and at-most-one-zero arguments of Steps 3 and 5, is *certified* in Lean
+  (`lean/NegativeMass/Barrier105.lean`, #572; trusted code: the Lean v4.34.1 kernel and Mathlib v4.34.1). W > 0, V > 0,
+  the Riccati equation and the change of variable between ρ and x stay outside the Lean.
 - (0, 2]: N_Z < 0, so V < 0 and V̂ = 2g² − V > 0.
 - [2, 5]: Ψ > 0. Where N_Z ≤ 0 (on [2, ρ_z), ρ_z ∈ (2.38, 2.66)) this is T1. Elsewhere, with A = ρ√(2+ερ), B = 2√N_Z, AN − BX = Σ aₙρⁿ(A kₙ − B), kₙ = 1 + n(6/ρ − 1). A kₙ − B ≥ A k₁ − B > 0
   and aₙ ≥ 0 for n ≥ 4, so AN − BX ≥ A N₅ − B X₅ (sums to n = 5, the same polynomials in (ρ, ε) for every l), and
