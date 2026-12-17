@@ -11,10 +11,11 @@ proved only the per-slice bound M_B(u) ≥ −W₋(u).
    fixed Bondi frame the Bondi energy falls like E_B(t) = E₀ − L₀ t. That is unbounded, but very slow:
    2.4×10¹⁵ time units to lose one m.
 2. **The exact solution agrees.** The Bonnor–Swaminarayan (BS) strut-free solution is the exact boost-rotation-
-   symmetric version of this pair. Its news has exactly the linearized angular and time dependence (up to an
-   overall factor −2 that I have not resolved). On the regular half of 𝒥⁺ (u > 0), its Bondi mass is finite,
-   positive and decreasing, with m(u) → 0 as u → ∞ and m ~ (3/8)D²A²/u → +∞ as u → 0⁺. The infinite radiated
-   energy piles up at the corner (u = 0, θ = 0) of 𝒥⁺, where the particle worldlines end.
+   symmetric version of this pair, with a mirror pair on the other branch of each hyperbola. Its news equals one
+   pair's linearized retarded news, up to a sign convention. It is the time-symmetric field of the four worldlines,
+   so the mirror pair adds nothing at 𝒥⁺ (#15, §3 update; that identification is *argued*). On the regular half of 𝒥⁺
+   (u > 0), its Bondi mass is finite, positive and decreasing, with m(u) → 0 as u → ∞ and m ~ (3/8)D²A²/u → +∞ as u →
+   0⁺. The infinite radiated energy piles up at the corner (u = 0, θ = 0) of 𝒥⁺, where the particle worldlines end.
 3. **No contradiction with Phase 4.** The floor −W₋ ≈ −e^η m recedes at the same exponential rate in rapidity
    as the radiated energy L₀t ≈ L₀e^η/(2A). Their ratio tends to (12/35)(m/d)⁴ = 1.4×10⁻¹² for Shirokov's
    parameters, so the bound holds with room to spare.
@@ -136,7 +137,7 @@ which provides an independent check.
   **c,u = −3D a² u sin²θ / (u² + a² sin²θ)^{5/2}**.
 - Adding the mirror pair (z → −z) gives exactly −2 × BS.
 
-**Unresolved: overall factor −2.** The sign is a convention. The factor 2 means either (i) PP's ε-masses or news
+**Overall factor −2 (explained 2026-12-17 by #15, update below).** The sign is a convention. The factor 2 means either (i) PP's ε-masses or news
 normalisation differ from mine, or (ii) the BS news belongs to one pair's worth of D. The single-pair linearized
 luminosity matches the Phase 3 octupole independently, so I trust the linearized normalisation. Either way it
 is an O(1) factor (≤ 4 in L) and does not affect any scaling below.

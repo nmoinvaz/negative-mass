@@ -133,3 +133,19 @@ so the sign does not enter any luminosity.
   support argument holds for every direction θ ∈ (0, π) at either sign of u. The points of the sphere u = const < 0 near the
   axis (θ → 0, π) lie in the right wedge for finite r, so the question of regular sections is about those caps. Not decided.
 
+
+## Review (coordinator, 2026-12-17)
+
+Merged into main from `wip/i15-news-factor` (ec4238f). Rerun on the Mac (`.venv`, Python 3.14, one thread, nice 10, from
+`phase4/radiation`): `news_factor15_linear.py` and `news_factor15_direct.py` exit 0, and their output equals the output of
+record line for line. `news_factor15_linear.py --mutate=mass_half` exits 1 on M1. The argued step agrees with the
+Born-field picture of a uniformly accelerated source: in the right wedge the retarded and advanced fields of the right
+branch coincide, and in the future wedge each branch's retarded field equals the boost-symmetric expression, so the sum of
+the two is twice it. That BS is ½(retarded + advanced) everywhere stays *argued* until the boost-symmetric solution is
+shown unique given its sources and horizon regularity (#596).
+
+Changes in review: RESULTS §1 item 2 and the §3 heading no longer call the factor unresolved; they point to the §3 update.
+`linearized_news.py` is left as it is: its "both pairs" ratio is a retarded two-pair source, as the §3 update says.
+
+Discrepancy: two branch commits (f0f4731, ec4238f) have titles in the old `script: Capitalized` form, not the
+conventional-commit form AGENTS.md asks for since 2026-12-16. They are pushed, so they stay.
