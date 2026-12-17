@@ -58,6 +58,10 @@ Hypotheses used below (each named where it is used):
   e^{-s r*}(1 + O(1/r)) with H0, H1, K linear in Z, Z' with polynomial coefficients, and the scalar sidebands decay as
   e^{-k r} with Re k > 0 when Re s > 0.  #6's zeros are matched to the decaying plane, so they are of this kind.  Assumed, not
   reproved here.  Toy: chi = Do e^{i w (x-a)} decays as e^{-eta (x-a)}, phi as e^{-kappa (x-a)}.
+- **Ha** (lapse above the frequency outside the star): a = e^{nu/2} > w wherever the channels decouple.  For the star this
+  follows from a negative exterior mass and w < 1: a = (1 - 2M/r)^{1/2} > 1 > w beyond the snapshot radius.  C6 checks it on
+  both snapshots (M = -0.9504 and -6.5015, w = 0.4313 and 0.4328, A continuous with 1 - 2M/r at the snapshot radius, and
+  a > 1 at every node beyond the edge, so a - w >= 0.58 there).  Toy: no lapse; its closed block is negative for sg = +1 alone.
 
 ## Lemma 1 (balance)
 
@@ -92,7 +96,7 @@ and -conj(s) (the mirror image of s in the imaginary axis, i.e. the conjugate fr
 
 ## Theorem A (a growing mode)
 
-*Hypotheses.*  eta = Re s > 0, H0, Hc, H-inf.
+*Hypotheses.*  eta = Re s > 0, H0, Hc, H-inf; item 4 also uses Ha.
 
 *Statement.*
 1. E(<R) converges as R -> inf to E_tot, F(R) -> 0, and **E_tot = 0**.  The oscillating part also vanishes, so the energy
@@ -114,9 +118,8 @@ and -conj(s) (the mirror image of s in the imaginary axis, i.e. the conjugate fr
 4: in the decoupled region the open and closed parts of u^ are separately exact solutions there, so Lemma 1 applies to
 each on (R, inf), with the decay of H-inf; the cross terms of e and j vanish (C3).  C3: at P0 = P1 = 0 the metric-scalar
 entries of E and J are zero and the scalar block of E is eps/2 [(b r^2/a)(F_t^2 + G_t^2) + (a r^2/b)(F_r^2 + G_r^2) +
-(b/a)(l(l+1) a^2 + (a^2 - w^2) r^2)(F^2 + G^2)], negative definite for eps = -1 when a = e^{nu/2} > w (outside the
-phantom star the mass is negative, so a > 1 > w).  For the toy at x > a the phi block is -(sg/2)(phi_t^2 + phi_x^2 + V1
-phi^2).  5: outgoing with eta < 0 grows as e^{|eta| r*}; the rest is (1).  The mutation epsign (eps -> -eps) breaks C3's
+(b/a)(l(l+1) a^2 + (a^2 - w^2) r^2)(F^2 + G^2)], negative definite for eps = -1 when a = e^{nu/2} > w, which is Ha.
+For the toy at x > a the phi block is -(sg/2)(phi_t^2 + phi_x^2 + V1 phi^2).  5: outgoing with eta < 0 grows as e^{|eta| r*}; the rest is (1).  The mutation epsign (eps -> -eps) breaks C3's
 sign.
 
 This is the infinite-domain form of a standard fact: a conserved quadratic energy vanishes on a mode with Re s != 0
@@ -131,6 +134,8 @@ like e^{-2 k r} against e^{-2 eta r}.  The negative energy near the star equals 
 it has emitted.
 
 **Choice of current.**  (e, j) -> (e + d_r A, j - d_t A) for a quadratic A leaves (N) intact and moves E(<R) by A_H(R).
+The flux moves with it, F(R) -> F(R) - 2 eta A_H(R), so (1) holds for every such pair while "E(<R) < 0 exactly where F(R) > 0"
+is a statement about one pair, #557's.
 E_tot = 0 is unaffected (A_H vanishes at 0 and at inf for a growing mode).  The sign of E(<R) at a given R is a statement about
 #557's current (from its L1, RW gauge); beyond the star, where A would be built from the decaying wave amplitude, the shift is
 of the order of the wave energy near R, small against the cavity energy for a narrow resonance.  Friedman and Schutz (1978a,
@@ -266,7 +271,7 @@ modes have ratio - 1 between 7.4e-4 and 7.9e-3, all positive, with (ratio - 1)/R
 sidebands' delays.  The other fifteen have |ratio - 1| <= 1.1e-4 with both signs (110l2n3, unsettled, -2.6e-5), of the size
 of #557's spread of E.  The O(eta) coefficient for the star is not derived here (in the toy it is R); this is consistency, not
 a test.  #557 read E at R_E without the tail beyond it; its rule puts R_E where the slowest sideband's energy density has
-fallen by 1e-3, and tau_E itself was not computed.
+fallen by 1e-3.  tau_E is computed in the update from #576 below: at most 9.0e-6.
 
 ## What changes in Paper II's paragraph
 
@@ -314,13 +319,100 @@ negative canonical energy") would read the same way.
   metric gauge changes (RW gauge is fixed here) is not analysed.
 - Modes continued through the scalar cut (#520's s1 above threshold) are outside theorem A: they do not decay at infinity.
 
+## Update from #576 (gaps G1 to G4 of #570's review)
+
+Code: `energy576_tail.py` (new, output `energy576_tail_output.txt`), and new checks in `energy569_identity.py` and
+`energy569_toy.py`.  Logs: negative-mass-raw `I576-mac`.
+
+- **G1.**  One sentence under "Choice of current": the flux moves with the energy, F(R) -> F(R) - 2 eta A_H(R), so the sign
+  statement belongs to #557's pair.  Paper II already says "the sign statements below are for this current".  The size of
+  A_H(R) near the cavity is still not bounded.
+- **G3.**  The premise a > w is now hypothesis Ha (Setting), named in theorem A.  C6 checks it on both snapshots
+  (*numerical evidence*, on the stored nodes): M = -0.9504 and -6.5015, w = 0.4313 and 0.4328, A at the snapshot radius equal
+  to 1 - 2M/R to 2e-16, and the smallest a beyond the edge 1.0157 and 1.0861 (at the snapshot radius), so a - w >= 0.58.  The
+  smallest a over all nodes is the same, so a > 1 holds inside the star too.  massflip and wone make C6 fail.
+- **G4.**  New mutations, each exiting 1 with only its own check failing: lowreg (C2: j = O(r^-1)), stripE (T0 = 9.9e-3
+  against 1e-10), fluxJ (T1 = 9.9e-3 against 1e-8).
+- **Star mirror rerun.**  On the Mac, `energy569_star_mirror.py` exits 0 and prints the stored numbers digit for digit
+  (`--mutate=offset` exits 1, also equal).  `energy569_star_mirror_output.txt` is unchanged.
+- **G2: tau_E** (*numerical evidence*).  #557's standing wave is rerun with `energy557_real.measure` unchanged and its fields
+  are read at every node.  Outside the star the scalar pair splits into two sidebands, alpha at w - sigma and beta at
+  w + sigma, with no cross term in the energy.  Each is continued beyond r_c = r_edge + 12 by the decaying solution of the
+  free Klein-Gordon equation on Schwarzschild of mass M (own code, Riccati form, integrated inward).  Planted first on
+  #557's toy, the same code gives tau = 9.02e-3 to 8.76e-3, equal to the closed form to 2e-11.
+
+| mode | sigma0 | R_E - r_edge | kappa (#557) | -v(R_E) | tau_E | spread | ratio - 1 | with tail |
+|---|---|---|---|---|---|---|---|---|
+| 130l2n1 | 0.01907 | 12.00 | 0.8921 | 0.8283 | 3.37e-06 | 5e-03 | +2.319e-03 | +2.316e-03 |
+| 130l2n2 | 0.21547 | 12.00 | 0.7614 | 0.7443 | 9.89e-08 | 2e-03 | -1.089e-04 | -1.090e-04 |
+| 130l2n3 | 0.33974 | 12.00 | 0.6349 | 0.6674 | 1.51e-07 | 1e-03 | -2.375e-05 | -2.390e-05 |
+| 130l2n4 | 0.46189 | 12.00 | 0.4466 | 0.5653 | 5.58e-07 | 1e-05 | -5.480e-06 | -6.038e-06 |
+| 130l3n1 | 0.03969 | 12.00 | 0.8813 | 0.8228 | 1.15e-06 | 2e-03 | +7.039e-03 | +7.038e-03 |
+| 130l3n2 | 0.25871 | 12.00 | 0.7223 | 0.7217 | 1.08e-07 | 2e-03 | -9.649e-05 | -9.660e-05 |
+| 130l3n3 | 0.38777 | 12.00 | 0.5715 | 0.6330 | 2.32e-07 | 5e-04 | -7.033e-06 | -7.265e-06 |
+| 130l3n4 | 0.51264 | 12.00 | 0.3257 | 0.5136 | 1.31e-06 | 1e-05 | +2.316e-06 | +1.010e-06 |
+| 130l4n1 | 0.06223 | 12.00 | 0.8689 | 0.8166 | 6.24e-07 | 1e-03 | +3.296e-03 | +3.295e-03 |
+| 130l4n2 | 0.30102 | 12.00 | 0.6793 | 0.6979 | 1.31e-07 | 2e-03 | -9.357e-05 | -9.370e-05 |
+| 130l4n3 | 0.43445 | 12.00 | 0.4978 | 0.5960 | 3.96e-07 | 2e-04 | -7.277e-07 | -1.123e-06 |
+| 130l4n4 | 0.56192 | 33.75 | 0.1023 | 0.3985 | 8.09e-14 | 2e-05 | +1.219e-05 | +1.219e-05 |
+| 130l5n1 | 0.08618 | 12.00 | 0.8548 | 0.8100 | 4.16e-07 | 5e-04 | +1.542e-03 | +1.542e-03 |
+| 130l5n2 | 0.34262 | 12.00 | 0.6314 | 0.6727 | 1.72e-07 | 2e-03 | -8.343e-05 | -8.360e-05 |
+| 130l5n3 | 0.48006 | 12.00 | 0.4082 | 0.5558 | 7.48e-07 | 3e-05 | +9.225e-07 | +1.742e-07 |
+| 110l2n1 | 0.05283 | 12.00 | 0.8750 | 0.8949 | 1.44e-07 | 5e-04 | +7.929e-03 | +7.929e-03 |
+| 110l2n2 | 0.35508 | 12.00 | 0.6178 | 0.6698 | 2.65e-07 | 3e-04 | +4.554e-05 | +4.528e-05 |
+| 110l2n3 | 0.56332 | 33.21 | 0.1040 | 0.2380 | 8.76e-09 | 8e-06 | -2.648e-05 | -2.649e-05 |
+| 110l3n1 | 0.43237 | 12.00 | 0.5041 | 0.5811 | 1.17e-06 | 2e-05 | +4.677e-05 | +4.559e-05 |
+| 110l4n1 | 0.50723 | 12.00 | 0.3453 | 0.4696 | 9.01e-06 | 1e-05 | +1.408e-05 | +5.068e-06 |
+| 110l5n1 | 0.19983 | 12.00 | 0.7757 | 0.8260 | 6.34e-08 | 3e-04 | +7.446e-04 | +7.445e-04 |
+
+-v(R_E) is the slower sideband's decay rate at R_E; spread is the relative change of tau_E when r_c moves to r_edge + 15 (a
+spread over one choice, not a bound); "with tail" is ratio / (1 + tau_E) - 1, from theorem B(d).
+
+1. tau_E <= 9.0e-6 at every mode (largest at 110l4n1), far below 1 %.  The 0.8 % survives with the tail included: the
+   largest deviation is 7.929e-3 before and after, and no deviation moves by more than 9e-6.
+2. At 110l2n3 and 130l4n4 the slow sideband decays at 0.238 and 0.399 at R_E, not at #557's asymptotic kappa = 0.104 and
+   0.102: the negative mass steepens the decay (to first order in 1/r it adds M (1 - 2 kappa^2) / (kappa r) to the
+   log-derivative, large when kappa is small).  #557's rule for R_E is therefore conservative there.
+3. **Not met as worded.**  RR (the rerun reproduces E(<R_E) to 1e-8) fails at 110l2n3 (3.1e-6) and 130l4n4 (1.2e-8).  At
+   those two modes E(<R_E) holds energy of the faster sideband alpha that a decaying solution cannot have: between r_c and
+   R_E it is 2.12e-7 against 1.9e-13 for the continuation at 110l2n3 (1.45e-4 of E), and 3.97e-9 against 1.4e-11 at
+   130l4n4 (2.1e-7 of E).  This is the outward carry's growing solution seeded by roundoff: on the fast sidebands of three
+   other modes it leaves the decaying solution near r_edge + 16 and dominates from about r_edge + 20, where the
+   log-derivative turns positive (`I576-mac/logs/energy576_tail_dev_*.log`), so the amount differs between machines.  It is
+   #557's "outward carry degrades" in numbers, and fits #557's probable cause of 110l2n3's settled-test failure.
+   **Discrepancy:** at 110l2n3 the spurious part is larger than its |ratio - 1| = 2.6e-5; without it the ratio would read
+   about +1.2e-4.  The 0.8 % is not affected.
+4. **Not met as worded.**  SH (the sidebands' log-derivative at r_c equals the free continuation's to 1e-3) fails at 10 of
+   21 modes, at most 3.2e-3, nine times on alpha.  The free continuation leaves out the metric perturbation's source in the
+   scalar rows: its share of the row at r_c (CP) is 4e-3 to 0.12 in the 10 failing rows and 1e-8 to 3e-2 in the 32 passing
+   ones, so SH follows it only loosely.  The metric is Schwarzschild to 1e-10 and LAM F2 is at most 1e-8 there.  This is
+   the probable cause, not shown: a continuation that carries the source was not built.  The bar was not changed.  The effect on tau_E is
+   of the size of the spread column, at most 5e-3 of tau_E.
+5. Beyond the snapshot radius (60 and 72.43) the background scalar is zero and `energy557_real`'s map F = c f (a + b) gives
+   zero scalar energy there.  Every R_E and r_end lies inside it (R_E at most 48.1 and 65.3, r_end at most 54.1 and 71.2), so
+   #557's E(<R_E) is not affected; the continuation uses the free field.
+
+Proposed Paper II wording: replace "The scalar tail beyond $R_E$, which enters at $O(\Re s)$, was not computed
+(\texttt{energy557.md}, \texttt{energy569.md})." with
+
+> The scalar tail beyond $R_E$ adds at most $9\times10^{-6}$ of $|E|$ at any of the $21$ modes, so the agreement is the same
+> with it included (\texttt{energy569.md}).
+
+Follow-ups: re-read 110l2n3's E with the faster sideband continued by its decaying solution beyond r_c, to resolve its ratio
+below 1e-4; a continuation that carries the metric source, for SH; a bound on A_H(R) for G1.
+
 ## Commands (from `phase2/nonradial`, with `~/Source/negative-mass/.venv/bin/python`)
 
 ```
-python energy569_identity.py --cache=/tmp                      # C1 to C5; --mutate=kinE|dropNr|twoq|epsign|mirror|noGflip exit 1
-python energy569_toy.py --cache=/tmp                           # T0 to T5; --mutate=kinsign|mirror|noclosed exit 1
+python energy569_identity.py --cache=/tmp                      # C1 to C6; --mutate=kinE|dropNr|twoq|epsign|mirror|noGflip|lowreg|massflip|wone exit 1
+python energy569_toy.py --cache=/tmp                           # T0 to T5; --mutate=kinsign|mirror|noclosed|stripE|fluxJ exit 1
 python energy569_star_mirror.py --snap=DIR                     # U, M, Z, BW at 110l2n1, 130l3n1; --mutate=offset exits 1
+python energy576_tail.py                                       # TP, RR, DF, SH and the tau_E table; --mutate=kappa|flat|swap|noderiv exit 1
 ```
+
+C6 and `energy576_tail.py` read the snapshots from negative-mass-raw `I560-rpi5/needle/stars/snap` (C6: `--snap=DIR`; without
+them C6 is reported as not run); `energy576_tail.py` also reads `I557-rpi5` and `I556-rpi5`, takes about 25 s, and exits 1
+because RR and SH fail as described in the update above.
 
 The first regenerates the star's rows with `energy557_linearize.py` into the cache (about 25 s) if they are not there.  DIR
 holds `star_a1.1000.npz` and `star_a1.3000.npz` from negative-mass-raw `I560-rpi5/needle/stars/snap` (sha256 checked by

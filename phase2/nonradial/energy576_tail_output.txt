@@ -1,0 +1,106 @@
+$ python energy576_tail.py
+TP planted toy (energy557_plant, a = 4, V1 = 2, sg = +1): r_c = a + 1, R = a + 3; tau against energy569_toy closed form
+  g0      sigma0         tau (here)   tau (closed) rel       SH       
+  0.1000  1.2856792916   9.024857e-03 9.024857e-03 1.0e-14  4.3e-19
+  0.0500  1.2855833589   8.817888e-03 8.817888e-03 1.9e-11  4.9e-12
+  0.0250  1.2855653141   8.767738e-03 8.767738e-03 4.0e-15  6.9e-20
+  0.0125  1.2855611922   8.755300e-03 8.755300e-03 6.7e-16  2.2e-20
+TP tau equals the closed form to 1e-08 at all four g0: PASS
+
+Star: tau_E = E_cl(>R_E) / E_res(<R_E), matching at r_c = r_edge + 12 (spread: r_edge + 15); v = psi'/psi of the
+slower sideband at R_E (Klein-Gordon) against #557's kappa; corrected = ratio / (1 + tau_E)
+id         sigma0  RE-re |  kap557  -v(RE) |      tau_E   spread |       RR       DF       SH |    ratio-1     corr-1
+130l2n1   0.01907  12.00 |  0.8921  0.8283 |  3.369e-06  4.9e-03 |  1.3e-11  1.6e-08  1.4e-03 | +2.319e-03 +2.316e-03
+130l2n2   0.21547  12.00 |  0.7614  0.7443 |  9.895e-08  1.8e-03 |  9.1e-11  1.5e-08  3.2e-03 | -1.089e-04 -1.090e-04
+130l2n3   0.33974  12.00 |  0.6349  0.6674 |  1.505e-07  1.0e-03 |  3.9e-10  1.4e-08  5.3e-04 | -2.375e-05 -2.390e-05
+130l2n4   0.46189  12.00 |  0.4466  0.5653 |  5.578e-07  1.2e-05 |  7.8e-09  1.4e-08  6.0e-05 | -5.480e-06 -6.038e-06
+130l3n1   0.03969  12.00 |  0.8813  0.8228 |  1.155e-06  2.2e-03 |  6.2e-12  1.5e-08  7.7e-04 | +7.039e-03 +7.038e-03
+130l3n2   0.25871  12.00 |  0.7223  0.7217 |  1.082e-07  2.3e-03 |  3.0e-11  1.4e-08  2.5e-03 | -9.649e-05 -9.660e-05
+130l3n3   0.38777  12.00 |  0.5715  0.6330 |  2.318e-07  4.6e-04 |  1.4e-10  1.4e-08  1.7e-04 | -7.033e-06 -7.265e-06
+130l3n4   0.51264  12.00 |  0.3257  0.5136 |  1.306e-06  1.2e-05 |  3.0e-10  1.4e-08  4.9e-04 | +2.316e-06 +1.010e-06
+130l4n1   0.06223  12.00 |  0.8689  0.8166 |  6.236e-07  1.1e-03 |  3.8e-12  1.5e-08  5.6e-04 | +3.296e-03 +3.295e-03
+130l4n2   0.30102  12.00 |  0.6793  0.6979 |  1.310e-07  2.1e-03 |  1.4e-11  1.4e-08  1.8e-03 | -9.357e-05 -9.370e-05
+130l4n3   0.43445  12.00 |  0.4978  0.5960 |  3.957e-07  1.5e-04 |  9.2e-11  1.4e-08  2.4e-04 | -7.277e-07 -1.123e-06
+130l4n4   0.56192  33.75 |  0.1023  0.3985 |  8.087e-14  1.6e-05 |  1.2e-08  1.3e-08  1.0e-03 | +1.219e-05 +1.219e-05
+130l5n1   0.08618  12.00 |  0.8548  0.8100 |  4.165e-07  5.2e-04 |  2.7e-12  1.4e-08  6.2e-04 | +1.542e-03 +1.542e-03
+130l5n2   0.34262  12.00 |  0.6314  0.6727 |  1.718e-07  1.5e-03 |  8.7e-12  1.3e-08  1.1e-03 | -8.343e-05 -8.360e-05
+130l5n3   0.48006  12.00 |  0.4082  0.5558 |  7.483e-07  2.6e-05 |  1.1e-10  1.4e-08  1.8e-04 | +9.225e-07 +1.742e-07
+110l2n1   0.05283  12.00 |  0.8750  0.8949 |  1.439e-07  4.6e-04 |  2.8e-12  2.0e-09  5.7e-04 | +7.929e-03 +7.929e-03
+110l2n2   0.35508  12.00 |  0.6178  0.6698 |  2.647e-07  2.8e-04 |  3.3e-11  1.8e-09  1.2e-03 | +4.554e-05 +4.528e-05
+110l2n3   0.56332  33.21 |  0.1040  0.2380 |  8.765e-09  8.5e-06 |  3.1e-06  1.9e-09  1.4e-03 | -2.648e-05 -2.649e-05
+110l3n1   0.43237  12.00 |  0.5041  0.5811 |  1.174e-06  2.4e-05 |  1.5e-11  1.9e-09  1.7e-03 | +4.677e-05 +4.559e-05
+110l4n1   0.50723  12.00 |  0.3453  0.4696 |  9.013e-06  1.0e-05 |  1.7e-11  1.9e-09  7.3e-04 | +1.408e-05 +5.068e-06
+110l5n1   0.19983  12.00 |  0.7757  0.8260 |  6.337e-08  2.6e-04 |  1.6e-13  1.7e-09  1.4e-03 | +7.446e-04 +7.445e-04
+IN 130l4n4: scalar energy between the edges 43.41 and 65.26: stored -7.817818e-08, Klein-Gordon -7.422716e-08 (rel +5.32e-02); E(<R_E) -1.913077e-02
+   alpha stored -3.9651e-09  Klein-Gordon -1.4191e-11  stored - KG -3.9509e-09 = +2.07e-07 of E(<R_E)
+   beta  stored -7.4213e-08  Klein-Gordon -7.4213e-08  stored - KG -9.0453e-14 = +4.73e-12 of E(<R_E)
+IN 110l2n3: scalar energy between the edges 26.80 and 48.12: stored -5.185212e-07, Klein-Gordon -3.068856e-07 (rel +6.90e-01); E(<R_E) -1.456393e-03
+   alpha stored -2.1163e-07  Klein-Gordon -1.9438e-13  stored - KG -2.1163e-07 = +1.45e-04 of E(<R_E)
+   beta  stored -3.0689e-07  Klein-Gordon -3.0689e-07  stored - KG -1.2677e-12 = +8.70e-10 of E(<R_E)
+
+Per sideband at r_c: SH, CP (metric-source share of the row), tail E_cl(>R_E); background at r_c
+id       |     SH a     CP a     -v a      tail a |     SH b     CP b     -v b      tail b |   A/Schw-1    LAM F2
+130l2n1  |  1.5e-04  1.1e-02   0.8404  -4.193e-11 |  1.4e-03  1.2e-01   0.8283  -8.349e-11 |   -6.7e-11   9.8e-09
+130l2n2  |  3.2e-03  2.8e-02   0.8842  -2.229e-11 |  5.0e-04  1.5e-03   0.7443  -3.149e-10 |   -6.7e-11   9.8e-09
+130l2n3  |  5.3e-04  5.5e-03   0.8974  -1.695e-11 |  3.1e-04  5.4e-04   0.6674  -1.321e-09 |   -6.7e-11   9.8e-09
+130l2n4  |  6.0e-05  2.5e-04   0.9001  -1.498e-11 |  8.0e-06  8.9e-06   0.5653  -8.849e-09 |   -6.7e-11   9.8e-09
+130l3n1  |  3.9e-04  1.1e-02   0.8479  -3.122e-11 |  7.7e-04  3.2e-02   0.8227  -9.842e-11 |   -6.7e-11   9.8e-09
+130l3n2  |  2.5e-03  2.1e-02   0.8914  -1.841e-11 |  5.8e-04  1.5e-03   0.7217  -4.944e-10 |   -6.7e-11   9.8e-09
+130l3n3  |  1.2e-05  1.4e-03   0.9010  -1.498e-11 |  1.7e-04  2.5e-04   0.6330  -2.543e-09 |   -6.7e-11   9.8e-09
+130l3n4  |  4.9e-04  2.7e-03   0.8995  -1.386e-11 |  2.3e-05  2.2e-05   0.5136  -2.340e-08 |   -6.7e-11   9.8e-09
+130l4n1  |  5.6e-04  1.1e-02   0.8559  -2.363e-11 |  4.4e-04  1.2e-02   0.8166  -1.145e-10 |   -6.7e-11   9.8e-09
+130l4n2  |  1.8e-03  1.5e-02   0.8976  -1.539e-11 |  5.4e-04  1.2e-03   0.6979  -7.887e-10 |   -6.7e-11   9.8e-09
+130l4n3  |  2.4e-04  6.0e-04   0.9035  -1.332e-11 |  7.3e-05  9.0e-05   0.5960  -5.120e-09 |   -6.7e-11   9.8e-09
+130l4n4  |  1.0e-03  6.2e-03   0.8979  -1.498e-28 |  1.3e-05  1.4e-05   0.4549  -1.547e-15 |   -6.7e-11   9.8e-09
+130l5n1  |  6.2e-04  8.7e-03   0.8644  -1.795e-11 |  2.5e-04  4.9e-03   0.8100  -1.328e-10 |   -6.7e-11   9.8e-09
+130l5n2  |  1.1e-03  9.4e-03   0.9030  -1.297e-11 |  4.4e-04  8.1e-04   0.6727  -1.284e-09 |   -6.7e-11   9.8e-09
+130l5n3  |  1.8e-04  7.9e-04   0.9050  -1.187e-11 |  1.9e-05  2.0e-05   0.5558  -1.091e-08 |   -6.7e-11   9.8e-09
+110l2n1  |  5.7e-04  1.0e-02   0.9401  -1.006e-12 |  5.7e-05  1.9e-03   0.8949  -5.515e-12 |   +8.3e-11   1.3e-09
+110l2n2  |  1.2e-03  4.1e-03   1.0042  -3.342e-13 |  1.5e-04  2.1e-04   0.6698  -3.098e-10 |   +8.3e-11   1.3e-09
+110l2n3  |  1.4e-03  1.0e-02   0.9990  -2.146e-31 |  9.5e-06  1.4e-06   0.3095  -1.276e-11 |   +5.8e-11   1.3e-09
+110l3n1  |  1.7e-03  8.1e-03   1.0107  -2.209e-13 |  1.6e-05  2.4e-05   0.5812  -1.627e-09 |   +8.3e-11   1.3e-09
+110l4n1  |  7.3e-04  3.8e-03   1.0132  -1.425e-13 |  2.9e-06  9.2e-09   0.4697  -1.251e-08 |   +8.3e-11   1.3e-09
+110l5n1  |  1.4e-03  8.5e-03   0.9981  -1.402e-13 |  5.4e-05  2.5e-04   0.8260  -1.999e-11 |   +8.3e-11   1.3e-09
+
+largest tau_E 9.013e-06 (110l4n1); largest |ratio - 1| 7.9288e-03, with the tail 7.9286e-03; tau_E > 1 % at 0 modes
+RR rerun of measure reproduces E and ratio         bar 1e-08  max 3.1e-06  FAIL  (2 of 21: 130l4n4, 110l2n3)
+DF sideband density = kin + grad                   bar 1e-04  max 1.6e-08  PASS
+SH sideband log-derivative = Klein-Gordon at r_c   bar 1e-03  max 3.2e-03  FAIL  (10 of 21: 130l2n1, 130l2n2, 130l3n2, 130l4n2, 130l4n4, 130l5n2, 110l2n2, 110l2n3, 110l3n1, 110l5n1)
+RESULT FAIL mutation=None  22s
+exit 1
+
+$ python energy576_tail.py --mutate=kappa   (check lines and the result)
+TP tau equals the closed form to 1e-08 at all four g0: FAIL
+largest tau_E 9.013e-06 (110l4n1); largest |ratio - 1| 7.9288e-03, with the tail 7.9286e-03; tau_E > 1 % at 0 modes
+RR rerun of measure reproduces E and ratio         bar 1e-08  max 3.1e-06  FAIL  (2 of 21: 130l4n4, 110l2n3)
+DF sideband density = kin + grad                   bar 1e-04  max 1.6e-08  PASS
+SH sideband log-derivative = Klein-Gordon at r_c   bar 1e-03  max 3.2e-03  FAIL  (10 of 21: 130l2n1, 130l2n2, 130l3n2, 130l4n2, 130l4n4, 130l5n2, 110l2n2, 110l2n3, 110l3n1, 110l5n1)
+RESULT FAIL mutation=kappa  23s
+exit 1
+
+$ python energy576_tail.py --mutate=flat   (check lines and the result)
+TP tau equals the closed form to 1e-08 at all four g0: PASS
+largest tau_E 9.818e-06 (110l4n1); largest |ratio - 1| 7.9288e-03, with the tail 7.9286e-03; tau_E > 1 % at 0 modes
+RR rerun of measure reproduces E and ratio         bar 1e-08  max 3.1e-06  FAIL  (2 of 21: 130l4n4, 110l2n3)
+DF sideband density = kin + grad                   bar 1e-04  max 1.6e-08  PASS
+SH sideband log-derivative = Klein-Gordon at r_c   bar 1e-03  max 1.8e+00  FAIL  (21 of 21: 130l2n1, 130l2n2, 130l2n3, 130l2n4, 130l3n1, 130l3n2, 130l3n3, 130l3n4, 130l4n1, 130l4n2, 130l4n3, 130l4n4, 130l5n1, 130l5n2, 130l5n3, 110l2n1, 110l2n2, 110l2n3, 110l3n1, 110l4n1, 110l5n1)
+RESULT FAIL mutation=flat  23s
+exit 1
+
+$ python energy576_tail.py --mutate=swap   (check lines and the result)
+TP tau equals the closed form to 1e-08 at all four g0: PASS
+largest tau_E 6.484e-06 (110l4n1); largest |ratio - 1| 7.9288e-03, with the tail 7.9286e-03; tau_E > 1 % at 0 modes
+RR rerun of measure reproduces E and ratio         bar 1e-08  max 3.1e-06  FAIL  (2 of 21: 130l4n4, 110l2n3)
+DF sideband density = kin + grad                   bar 1e-04  max 1.6e-08  PASS
+SH sideband log-derivative = Klein-Gordon at r_c   bar 1e-03  max 2.2e+00  FAIL  (21 of 21: 130l2n1, 130l2n2, 130l2n3, 130l2n4, 130l3n1, 130l3n2, 130l3n3, 130l3n4, 130l4n1, 130l4n2, 130l4n3, 130l4n4, 130l5n1, 130l5n2, 130l5n3, 110l2n1, 110l2n2, 110l2n3, 110l3n1, 110l4n1, 110l5n1)
+RESULT FAIL mutation=swap  17s
+exit 1
+
+$ python energy576_tail.py --mutate=noderiv   (check lines and the result)
+TP tau equals the closed form to 1e-08 at all four g0: PASS
+largest tau_E 7.443e-06 (110l4n1); largest |ratio - 1| 7.9288e-03, with the tail 7.9287e-03; tau_E > 1 % at 0 modes
+RR rerun of measure reproduces E and ratio         bar 1e-08  max 3.1e-06  FAIL  (2 of 21: 130l4n4, 110l2n3)
+DF sideband density = kin + grad                   bar 1e-04  max 5.1e-01  FAIL  (21 of 21: 130l2n1, 130l2n2, 130l2n3, 130l2n4, 130l3n1, 130l3n2, 130l3n3, 130l3n4, 130l4n1, 130l4n2, 130l4n3, 130l4n4, 130l5n1, 130l5n2, 130l5n3, 110l2n1, 110l2n2, 110l2n3, 110l3n1, 110l4n1, 110l5n1)
+SH sideband log-derivative = Klein-Gordon at r_c   bar 1e-03  max 3.2e-03  FAIL  (10 of 21: 130l2n1, 130l2n2, 130l3n2, 130l4n2, 130l4n4, 130l5n2, 110l2n2, 110l2n3, 110l3n1, 110l5n1)
+RESULT FAIL mutation=noderiv  16s
+exit 1

@@ -97,3 +97,51 @@ T5b tail-corrected golden rule error is O(Re s)                                 
 T5c 557 error = corrected x (1 + tau), tau the larger part at g0 0.025                     PASS
 RESULT FAIL mutation=noclosed
 exit 1
+
+$ python energy569_toy.py --cache=/tmp --mutate=stripE
+toy a = 4, V1 = 2, sg = +1 (phi energy sign -sg); symbolic current of energy557_plant: PASS
+g0     Re w           Re s        | T0      T1      | E(<a)       E_cl(>a)    E_open(>a)  tot/|E|  | T3 mirr  T3 mode  T3 unit 
+0.1000 1.2856792916   +4.8170e-03 | 9.9e-03 2.5e-13 | -9.2496e+00 -4.1126e+00 +1.3362e+01 0.0e+00 | 1.4e-14  1.5e-14  3.3e-15
+0.0500 1.2855833589   +1.2193e-03 | 9.9e-03 2.5e-13 | -7.8152e+00 -3.3550e+00 +1.1170e+01 9.1e-16 | 1.7e-14  1.3e-14  3.4e-15
+0.0250 1.2855653141   +3.0578e-04 | 9.9e-03 2.5e-13 | -7.1870e+00 -3.0579e+00 +1.0245e+01 2.0e-14 | 3.0e-13  3.2e-13  1.3e-14
+0.0125 1.2855611922   +7.6505e-05 | 9.9e-03 2.5e-13 | -6.8927e+00 -2.9260e+00 +9.8187e+00 1.6e-14 | 2.1e-12  2.1e-12  2.6e-14
+E(<a) by field (phi, chi, cross):  g0 0.1000: -9.581e+00 +3.340e-01 -2.134e-03;  g0 0.0500: -7.885e+00 +7.040e-02 -3.896e-04;  g0 0.0250: -7.203e+00 +1.618e-02 -8.594e-05;  g0 0.0125: -6.897e+00 +3.878e-03 -2.039e-05
+g0     | T4 exact (R=a; R=a+3)      | q_b - 1    q_X - 1    q_E - 1    Q - 1      | err557     tau        err_corr  
+0.1000 | +0.0e+00 -2.2e-16; +4.4e-16 +0.0e+00 | +3.822e-01 +1.404e-05 -2.903e-01 -1.903e-02 | +4.398e-02 +9.025e-03 +3.464e-02
+0.0500 | +6.7e-16 +6.7e-16; +6.7e-16 +6.7e-16 | +1.786e-01 +8.995e-07 -1.556e-01 -4.862e-03 | +1.749e-02 +8.818e-03 +8.593e-03
+0.0250 | -1.4e-14 -1.4e-14; -1.4e-14 -1.4e-14 | +8.635e-02 +5.658e-08 -8.061e-02 -1.222e-03 | +1.093e-02 +8.768e-03 +2.144e-03
+0.0125 | +1.2e-14 +1.2e-14; +1.2e-14 +1.2e-14 | +4.246e-02 +3.542e-09 -4.102e-02 -3.060e-04 | +9.296e-03 +8.755e-03 +5.358e-04
+T0 closed-form exterior energies                                                           FAIL
+T1 balance 2 Re s E + F = 0                                                                PASS
+T2 zero total energy, E(<R) < 0 where F(R) > 0, positive energy in the chi train           PASS
+T3 mirror zero of W_out, mode, unitarity                                                   PASS
+T4 exact rate and its factorization                                                        PASS
+T5a Q(a) - 1 is O(Re s)                                                                    PASS
+T5b tail-corrected golden rule error is O(Re s)                                            PASS
+T5c 557 error = corrected x (1 + tau), tau the larger part at g0 0.025                     PASS
+RESULT FAIL mutation=stripE
+exit 1
+
+$ python energy569_toy.py --cache=/tmp --mutate=fluxJ
+toy a = 4, V1 = 2, sg = +1 (phi energy sign -sg); symbolic current of energy557_plant: PASS
+g0     Re w           Re s        | T0      T1      | E(<a)       E_cl(>a)    E_open(>a)  tot/|E|  | T3 mirr  T3 mode  T3 unit 
+0.1000 1.2856792916   +4.8170e-03 | 4.4e-16 9.9e-03 | -9.2496e+00 -4.1126e+00 +1.3362e+01 0.0e+00 | 1.4e-14  1.5e-14  3.3e-15
+0.0500 1.2855833589   +1.2193e-03 | 6.7e-16 9.9e-03 | -7.8152e+00 -3.3550e+00 +1.1170e+01 9.1e-16 | 1.7e-14  1.3e-14  3.4e-15
+0.0250 1.2855653141   +3.0578e-04 | 8.0e-15 9.9e-03 | -7.1870e+00 -3.0579e+00 +1.0245e+01 2.0e-14 | 3.0e-13  3.2e-13  1.3e-14
+0.0125 1.2855611922   +7.6505e-05 | 1.2e-14 9.9e-03 | -6.8927e+00 -2.9260e+00 +9.8187e+00 1.6e-14 | 2.1e-12  2.1e-12  2.6e-14
+E(<a) by field (phi, chi, cross):  g0 0.1000: -9.581e+00 +3.340e-01 -2.134e-03;  g0 0.0500: -7.885e+00 +7.040e-02 -3.896e-04;  g0 0.0250: -7.203e+00 +1.618e-02 -8.594e-05;  g0 0.0125: -6.897e+00 +3.878e-03 -2.039e-05
+g0     | T4 exact (R=a; R=a+3)      | q_b - 1    q_X - 1    q_E - 1    Q - 1      | err557     tau        err_corr  
+0.1000 | +0.0e+00 -2.2e-16; +4.4e-16 +0.0e+00 | +3.822e-01 +1.404e-05 -2.903e-01 -1.903e-02 | +4.398e-02 +9.025e-03 +3.464e-02
+0.0500 | +6.7e-16 +6.7e-16; +6.7e-16 +6.7e-16 | +1.786e-01 +8.995e-07 -1.556e-01 -4.862e-03 | +1.749e-02 +8.818e-03 +8.593e-03
+0.0250 | -1.4e-14 -1.4e-14; -1.4e-14 -1.4e-14 | +8.635e-02 +5.658e-08 -8.061e-02 -1.222e-03 | +1.093e-02 +8.768e-03 +2.144e-03
+0.0125 | +1.2e-14 +1.2e-14; +1.2e-14 +1.2e-14 | +4.246e-02 +3.542e-09 -4.102e-02 -3.060e-04 | +9.296e-03 +8.755e-03 +5.358e-04
+T0 closed-form exterior energies                                                           PASS
+T1 balance 2 Re s E + F = 0                                                                FAIL
+T2 zero total energy, E(<R) < 0 where F(R) > 0, positive energy in the chi train           PASS
+T3 mirror zero of W_out, mode, unitarity                                                   PASS
+T4 exact rate and its factorization                                                        PASS
+T5a Q(a) - 1 is O(Re s)                                                                    PASS
+T5b tail-corrected golden rule error is O(Re s)                                            PASS
+T5c 557 error = corrected x (1 + tau), tau the larger part at g0 0.025                     PASS
+RESULT FAIL mutation=fluxJ
+exit 1
