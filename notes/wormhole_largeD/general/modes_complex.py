@@ -18,6 +18,9 @@ Method: shoot inward from each end and match at the throat, so that everything i
 The end points (margins) are fixed during a root search (from the starting W), so the mismatch is analytic in W.
 
     python3 modes_complex.py D gamma1 eps2 W_hat_guess        (W_hat = W_th a, complex, e.g. 2.0+2.5j)
+
+--slow uses the sympy/mpmath path (fast=False). The default double-precision path leaves the mismatch with
+noise near 1e-12, which is the size findroot asks for (|f|^2 < 1e-24), so at D = 8 it can stop at 1.5e-24 and raise.
 """
 import sys
 
@@ -128,8 +131,9 @@ class ComplexWormhole(mg.Wormhole):
 
 
 if __name__ == "__main__":
-    D, g1, e2, guess = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]), complex(sys.argv[4])
-    w = ComplexWormhole(D, g1, e2)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    D, g1, e2, guess = int(args[0]), float(args[1]), float(args[2]), complex(args[3])
+    w = ComplexWormhole(D, g1, e2, fast="--slow" not in sys.argv)
     r = w.root_c(guess)
     print(f"D = {D}, gamma1 = {g1}, eps2 = {e2}: What = {r.real:.10f} {r.imag:+.10f}i "
           f"(growth {r.real:.6f}, oscillation {r.imag:.6f} in throat units)")
