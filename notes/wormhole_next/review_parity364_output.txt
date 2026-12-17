@@ -1,0 +1,325 @@
+# review_parity364: every run of record (expected exit 0 unless marked mutation or control)
+
+$ review_parity364.py --check flat
+review_parity364: check=flat ell=1 order=2 mode=reg mutate=-
+PASS R0 flat limit: E3, E4 are multiples of the flat wave equation (L = l(l+n-1))  ratios E3/W = x**2/2, E4/W = -x**2/2
+FAILED: none
+exit 0
+
+$ review_parity364.py --check ident
+review_parity364: check=ident ell=1 order=2 mode=reg mutate=-
+PASS R1 s^2 - s - l(l-1) = (s-l)(s+l-1) on x^m (symbolic l, m)
+PASS R1 (s-l) on x^(l+2j) gives 2j, zero at j = 0
+PASS R1 identity as operators on a generic f(x)
+PASS R1 centre exponents l and -(l+n-1)
+FAILED: none
+exit 0
+
+$ review_parity364.py --check derive
+review_parity364: check=derive ell=1 order=2 mode=reg mutate=-
+PASS R2 E3 + E4 = -(A residual) exactly (the l term drops out of the sum)
+PASS R2 E3 - E4 = (B residual) exactly, c b multiplying the l term
+PASS R2 Lambda = l + eps l(l-1) exactly
+FAILED: none
+exit 0
+
+$ review_parity364.py --check constraint
+review_parity364: check=constraint ell=1 order=2 mode=reg mutate=-
+PASS R4 identity: x * (x d/dx Phi) = A_res + D * E1_res for generic Q, D, c, B
+FAILED: none
+exit 0
+
+$ review_parity364.py --check series --ell 1 --order 2 --mode reg
+review_parity364: check=series ell=1 order=2 mode=reg mutate=-
+PASS R3 no resonant term (x^l in Q source, x^1 in D source) l=1 N=2 reg
+PASS R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=1 N=2 reg
+PASS R3 support of each source piece l=1 N=2 reg
+PASS R3 raw E1 residual zero through eps^N l=1 N=2 reg
+PASS R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=1 N=2 reg
+PASS R4 Phi = c D/x - T Q - S is x-independent order by order l=1 N=2 reg
+PASS R4 Phi_k = 0 (the constraint holds with K_k = 0) l=1 N=2 reg
+PASS order 0: D_0 = x^(l+1)(l+T0) q0, S_0 = l x^l q0 at l=1
+PASS order 1: Q_1 = x^(l+2)(l+T0)(l+1+T0) q0/2 + x^l q1 at l=1
+PASS order 1: D_1 solves (s-1) D_1 = x^2 S1_x + x(T0 S1 + T1 S0) - B2 D0 - c1 (s-1) D0 at l=1
+FAILED: none
+exit 0
+
+$ review_parity364.py --check series --ell 2 --order 2 --mode reg
+review_parity364: check=series ell=2 order=2 mode=reg mutate=-
+PASS R3 no resonant term (x^l in Q source, x^1 in D source) l=2 N=2 reg
+PASS R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=2 N=2 reg
+PASS R3 support of each source piece l=2 N=2 reg
+PASS R3 raw E1 residual zero through eps^N l=2 N=2 reg
+PASS R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=2 N=2 reg
+PASS R4 Phi = c D/x - T Q - S is x-independent order by order l=2 N=2 reg
+PASS R4 Phi_k = 0 (the constraint holds with K_k = 0) l=2 N=2 reg
+PASS order 0: D_0 = x^(l+1)(l+T0) q0, S_0 = l x^l q0 at l=2
+PASS order 1: Q_1 = x^(l+2)(l+T0)(l+1+T0) q0/2 + x^l q1 at l=2
+PASS order 1: D_1 solves (s-1) D_1 = x^2 S1_x + x(T0 S1 + T1 S0) - B2 D0 - c1 (s-1) D0 at l=2
+FAILED: none
+exit 0
+
+$ review_parity364.py --check series --ell 3 --order 2 --mode reg
+review_parity364: check=series ell=3 order=2 mode=reg mutate=-
+PASS R3 no resonant term (x^l in Q source, x^1 in D source) l=3 N=2 reg
+PASS R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=3 N=2 reg
+PASS R3 support of each source piece l=3 N=2 reg
+PASS R3 raw E1 residual zero through eps^N l=3 N=2 reg
+PASS R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=3 N=2 reg
+PASS R4 Phi = c D/x - T Q - S is x-independent order by order l=3 N=2 reg
+PASS R4 Phi_k = 0 (the constraint holds with K_k = 0) l=3 N=2 reg
+PASS order 0: D_0 = x^(l+1)(l+T0) q0, S_0 = l x^l q0 at l=3
+PASS order 1: Q_1 = x^(l+2)(l+T0)(l+1+T0) q0/2 + x^l q1 at l=3
+PASS order 1: D_1 solves (s-1) D_1 = x^2 S1_x + x(T0 S1 + T1 S0) - B2 D0 - c1 (s-1) D0 at l=3
+FAILED: none
+exit 0
+
+$ review_parity364.py --check series --ell 1 --order 2 --mode con
+review_parity364: check=series ell=1 order=2 mode=con mutate=-
+PASS R3 no resonant term (x^l in Q source, x^1 in D source) l=1 N=2 con
+PASS R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=1 N=2 con
+PASS R3 support of each source piece l=1 N=2 con
+PASS R3 raw E1 residual zero through eps^N l=1 N=2 con
+PASS R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=1 N=2 con
+PASS R4 Phi = c D/x - T Q - S is x-independent order by order l=1 N=2 con
+PASS R4 Phi_k = 0 (the constraint holds with K_k = 0) l=1 N=2 con
+PASS R4 D from the constraint satisfies (A) through order N-1 l=1 N=2 con
+PASS order 0: D_0 = x^(l+1)(l+T0) q0, S_0 = l x^l q0 at l=1
+PASS order 1: Q_1 = x^(l+2)(l+T0)(l+1+T0) q0/2 + x^l q1 at l=1
+PASS order 1: D_1 solves (s-1) D_1 = x^2 S1_x + x(T0 S1 + T1 S0) - B2 D0 - c1 (s-1) D0 at l=1
+FAILED: none
+exit 0
+
+$ review_parity364.py --check series --ell 2 --order 2 --mode con
+review_parity364: check=series ell=2 order=2 mode=con mutate=-
+PASS R3 no resonant term (x^l in Q source, x^1 in D source) l=2 N=2 con
+PASS R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=2 N=2 con
+PASS R3 support of each source piece l=2 N=2 con
+PASS R3 raw E1 residual zero through eps^N l=2 N=2 con
+PASS R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=2 N=2 con
+PASS R4 Phi = c D/x - T Q - S is x-independent order by order l=2 N=2 con
+PASS R4 Phi_k = 0 (the constraint holds with K_k = 0) l=2 N=2 con
+PASS R4 D from the constraint satisfies (A) through order N-1 l=2 N=2 con
+PASS order 0: D_0 = x^(l+1)(l+T0) q0, S_0 = l x^l q0 at l=2
+PASS order 1: Q_1 = x^(l+2)(l+T0)(l+1+T0) q0/2 + x^l q1 at l=2
+PASS order 1: D_1 solves (s-1) D_1 = x^2 S1_x + x(T0 S1 + T1 S0) - B2 D0 - c1 (s-1) D0 at l=2
+FAILED: none
+exit 0
+
+$ review_parity364.py --check series --ell 1 --order 3 --mode reg
+review_parity364: check=series ell=1 order=3 mode=reg mutate=-
+PASS R3 no resonant term (x^l in Q source, x^1 in D source) l=1 N=3 reg
+PASS R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=1 N=3 reg
+PASS R3 support of each source piece l=1 N=3 reg
+PASS R3 raw E1 residual zero through eps^N l=1 N=3 reg
+PASS R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=1 N=3 reg
+PASS R4 Phi = c D/x - T Q - S is x-independent order by order l=1 N=3 reg
+PASS R4 Phi_k = 0 (the constraint holds with K_k = 0) l=1 N=3 reg
+PASS order 0: D_0 = x^(l+1)(l+T0) q0, S_0 = l x^l q0 at l=1
+PASS order 1: Q_1 = x^(l+2)(l+T0)(l+1+T0) q0/2 + x^l q1 at l=1
+PASS order 1: D_1 solves (s-1) D_1 = x^2 S1_x + x(T0 S1 + T1 S0) - B2 D0 - c1 (s-1) D0 at l=1
+FAILED: none
+exit 0
+
+$ review_parity364.py --check series --ell 2 --order 3 --mode reg
+review_parity364: check=series ell=2 order=3 mode=reg mutate=-
+PASS R3 no resonant term (x^l in Q source, x^1 in D source) l=2 N=3 reg
+PASS R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=2 N=3 reg
+PASS R3 support of each source piece l=2 N=3 reg
+PASS R3 raw E1 residual zero through eps^N l=2 N=3 reg
+PASS R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=2 N=3 reg
+PASS R4 Phi = c D/x - T Q - S is x-independent order by order l=2 N=3 reg
+PASS R4 Phi_k = 0 (the constraint holds with K_k = 0) l=2 N=3 reg
+PASS order 0: D_0 = x^(l+1)(l+T0) q0, S_0 = l x^l q0 at l=2
+PASS order 1: Q_1 = x^(l+2)(l+T0)(l+1+T0) q0/2 + x^l q1 at l=2
+PASS order 1: D_1 solves (s-1) D_1 = x^2 S1_x + x(T0 S1 + T1 S0) - B2 D0 - c1 (s-1) D0 at l=2
+FAILED: none
+exit 0
+
+$ review_parity364.py --check ansatz --ell 1 --order 2
+review_parity364: check=ansatz ell=1 order=2 mode=reg mutate=-
+PASS R6 undetermined coefficients (all powers allowed): solution exists and Q_k, D_k lie in the claimed classes, l=1 N=2
+PASS R6 only free parameter at each order is the x^l coefficient of Q_k, l=1 N=2
+PASS R6 the coefficient solution equals the recursion (A)/(B) series, l=1 N=2
+FAILED: none
+exit 0
+
+$ review_parity364.py --check ansatz --ell 2 --order 2
+review_parity364: check=ansatz ell=2 order=2 mode=reg mutate=-
+PASS R6 undetermined coefficients (all powers allowed): solution exists and Q_k, D_k lie in the claimed classes, l=2 N=2
+PASS R6 only free parameter at each order is the x^l coefficient of Q_k, l=2 N=2
+PASS R6 the coefficient solution equals the recursion (A)/(B) series, l=2 N=2
+FAILED: none
+exit 0
+
+$ review_parity364.py --check ansatz --ell 3 --order 2
+review_parity364: check=ansatz ell=3 order=2 mode=reg mutate=-
+PASS R6 undetermined coefficients (all powers allowed): solution exists and Q_k, D_k lie in the claimed classes, l=3 N=2
+PASS R6 only free parameter at each order is the x^l coefficient of Q_k, l=3 N=2
+PASS R6 the coefficient solution equals the recursion (A)/(B) series, l=3 N=2
+FAILED: none
+exit 0
+
+$ review_parity364.py --check ansatz --ell 1 --order 3
+review_parity364: check=ansatz ell=1 order=3 mode=reg mutate=-
+PASS R6 undetermined coefficients (all powers allowed): solution exists and Q_k, D_k lie in the claimed classes, l=1 N=3
+PASS R6 only free parameter at each order is the x^l coefficient of Q_k, l=1 N=3
+PASS R6 the coefficient solution equals the recursion (A)/(B) series, l=1 N=3
+FAILED: none
+exit 0
+
+$ review_parity364.py --check ansatz --ell 2 --order 3
+review_parity364: check=ansatz ell=2 order=3 mode=reg mutate=-
+PASS R6 undetermined coefficients (all powers allowed): solution exists and Q_k, D_k lie in the claimed classes, l=2 N=3
+PASS R6 only free parameter at each order is the x^l coefficient of Q_k, l=2 N=3
+PASS R6 the coefficient solution equals the recursion (A)/(B) series, l=2 N=3
+FAILED: none
+exit 0
+
+# control: free K_k kept (expected exit 1: structure breaks at order 1)
+
+$ review_parity364.py --check series --ell 1 --order 1 --mode free
+review_parity364: check=series ell=1 order=1 mode=free mutate=-
+PASS R3 no resonant term (x^l in Q source, x^1 in D source) l=1 N=1 free
+FAIL R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=1 N=1 free  Q supports [[1], [1, 2, 3]]; D supports [[1, 2], [1, 2, 3, 4, 5, 6]]
+FAIL R3 support of each source piece l=1 N=1 free  Q1b [2, 3]; D1r1 [2, 3, 4]; D1r2 [3, 4, 5, 6]
+PASS R3 raw E1 residual zero through eps^N l=1 N=1 free
+PASS R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=1 N=1 free
+PASS R4 Phi = c D/x - T Q - S is x-independent order by order l=1 N=1 free
+     Phi_k(x=0) = [K0(theta), K0(theta)*gamma1(theta) + K1(theta)]
+PASS R4 free run: x^0 coefficient of Phi_0 equals K_0 l=1 N=1 free
+FAILED: R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=1 N=1 free, R3 support of each source piece l=1 N=1 free
+exit 1
+
+$ review_parity364.py --check series --ell 2 --order 1 --mode free
+review_parity364: check=series ell=2 order=1 mode=free mutate=-
+FAIL R3 no resonant term (x^l in Q source, x^1 in D source) l=2 N=1 free  resonances: Q1: mu0*K0(theta) + om0*Derivative(K0(theta), theta) + K0(theta)
+FAIL R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=2 N=1 free  Q supports [[2], [2, 4]]; D supports [[1, 3], [1, 3, 5, 7]]
+FAIL R3 support of each source piece l=2 N=1 free  Q1b [2, 4]; D1r2 [3, 5, 7]
+PASS R3 raw E1 residual zero through eps^N l=2 N=1 free
+FAIL R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=2 N=1 free  first nonzero at order [1]
+PASS R4 Phi = c D/x - T Q - S is x-independent order by order l=2 N=1 free
+     Phi_k(x=0) = [K0(theta), K0(theta)*gamma1(theta) + K1(theta)]
+PASS R4 free run: x^0 coefficient of Phi_0 equals K_0 l=2 N=1 free
+FAILED: R3 no resonant term (x^l in Q source, x^1 in D source) l=2 N=1 free, R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=2 N=1 free, R3 support of each source piece l=2 N=1 free, R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=2 N=1 free
+exit 1
+
+$ review_parity364.py --check series --ell 3 --order 1 --mode free
+review_parity364: check=series ell=3 order=1 mode=free mutate=-
+PASS R3 no resonant term (x^l in Q source, x^1 in D source) l=3 N=1 free
+FAIL R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=3 N=1 free  Q supports [[3], [2, 3, 5]]; D supports [[1, 4], [1, 3, 4, 5, 6, 8]]
+FAIL R3 support of each source piece l=3 N=1 free  Q1b [2, 5]; D1r1 [3, 4, 6]; D1r2 [3, 5, 6, 8]
+PASS R3 raw E1 residual zero through eps^N l=3 N=1 free
+PASS R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=3 N=1 free
+PASS R4 Phi = c D/x - T Q - S is x-independent order by order l=3 N=1 free
+     Phi_k(x=0) = [K0(theta), K0(theta)*gamma1(theta) + K1(theta)]
+PASS R4 free run: x^0 coefficient of Phi_0 equals K_0 l=3 N=1 free
+FAILED: R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=3 N=1 free, R3 support of each source piece l=3 N=1 free
+exit 1
+
+# mutations (expected exit 1)
+
+$ review_parity364.py --check flat --mutate flatsign
+review_parity364: check=flat ell=1 order=2 mode=reg mutate=flatsign
+FAIL R0 flat limit: E3, E4 are multiples of the flat wave equation (L = l(l+n-1))  ratios E3/W = x**2/2, E4/W = -x**2/2
+FAILED: R0 flat limit: E3, E4 are multiples of the flat wave equation (L = l(l+n-1))
+exit 1
+
+$ review_parity364.py --check ident --mutate coefL
+review_parity364: check=ident ell=1 order=2 mode=reg mutate=coefL
+FAIL R1 s^2 - s - l(l-1) = (s-l)(s+l-1) on x^m (symbolic l, m)
+PASS R1 (s-l) on x^(l+2j) gives 2j, zero at j = 0
+FAIL R1 identity as operators on a generic f(x)
+PASS R1 centre exponents l and -(l+n-1)
+FAILED: R1 s^2 - s - l(l-1) = (s-l)(s+l-1) on x^m (symbolic l, m), R1 identity as operators on a generic f(x)
+exit 1
+
+$ review_parity364.py --check derive --mutate signL
+review_parity364: check=derive ell=1 order=2 mode=reg mutate=signL
+PASS R2 E3 + E4 = -(A residual) exactly (the l term drops out of the sum)
+FAIL R2 E3 - E4 = (B residual) exactly, c b multiplying the l term
+PASS R2 Lambda = l + eps l(l-1) exactly
+FAILED: R2 E3 - E4 = (B residual) exactly, c b multiplying the l term
+exit 1
+
+$ review_parity364.py --check constraint --mutate signTphi
+review_parity364: check=constraint ell=1 order=2 mode=reg mutate=signTphi
+FAIL R4 identity: x * (x d/dx Phi) = A_res + D * E1_res for generic Q, D, c, B
+FAILED: R4 identity: x * (x d/dx Phi) = A_res + D * E1_res for generic Q, D, c, B
+exit 1
+
+$ review_parity364.py --check series --ell 2 --order 2 --mutate coefL
+review_parity364: check=series ell=2 order=2 mode=reg mutate=coefL
+FAIL R3 no resonant term (x^l in Q source, x^1 in D source) l=2 N=2 reg  resonances: Q1: 4*q0(theta); Q2: 4*q1(theta)
+PASS R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=2 N=2 reg
+FAIL R3 support of each source piece l=2 N=2 reg  Q1a [2]; Q2a [2, 4]
+PASS R3 raw E1 residual zero through eps^N l=2 N=2 reg
+FAIL R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=2 N=2 reg  first nonzero at order [2]
+PASS R4 Phi = c D/x - T Q - S is x-independent order by order l=2 N=2 reg
+PASS R4 Phi_k = 0 (the constraint holds with K_k = 0) l=2 N=2 reg
+FAILED: R3 no resonant term (x^l in Q source, x^1 in D source) l=2 N=2 reg, R3 support of each source piece l=2 N=2 reg, R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=2 N=2 reg
+exit 1
+
+$ review_parity364.py --check series --ell 2 --order 2 --mutate signL
+review_parity364: check=series ell=2 order=2 mode=reg mutate=signL
+FAIL R3 no resonant term (x^l in Q source, x^1 in D source) l=2 N=2 reg  resonances: Q1: -8*q0(theta); Q2: -8*q1(theta)
+FAIL R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=2 N=2 reg  Q supports [[-2], [-2, 0], [-2, 0, 2, 4]]; D supports [[-1], [-1, 3], [-1, 3, 5, 7]]
+FAIL R3 support of each source piece l=2 N=2 reg  D0r1 [-1]; Q1a [-2]; Q1b [0]; D1r1 [-1]; D1r2 [1, 3]; D1r3 [-1, 1, 3]; Q2a [-2, 0]; Q2b [0, 2, 4]; D2r1 [-1, 3, 5]; D2r2 [1, 3, 5]; D2r3 [-1, 1, 3, 5, 7]
+PASS R3 raw E1 residual zero through eps^N l=2 N=2 reg
+FAIL R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=2 N=2 reg  first nonzero at order [0]
+PASS R4 Phi = c D/x - T Q - S is x-independent order by order l=2 N=2 reg
+FAIL R4 Phi_k = 0 (the constraint holds with K_k = 0) l=2 N=2 reg
+FAILED: R3 no resonant term (x^l in Q source, x^1 in D source) l=2 N=2 reg, R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=2 N=2 reg, R3 support of each source piece l=2 N=2 reg, R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=2 N=2 reg, R4 Phi_k = 0 (the constraint holds with K_k = 0) l=2 N=2 reg
+exit 1
+
+$ review_parity364.py --check series --ell 2 --order 2 --mutate dropS
+review_parity364: check=series ell=2 order=2 mode=reg mutate=dropS
+FAIL R3 no resonant term (x^l in Q source, x^1 in D source) l=2 N=2 reg  resonances: Q1: -2*q0(theta); Q2: -2*q1(theta)
+PASS R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=2 N=2 reg
+FAIL R3 support of each source piece l=2 N=2 reg  Q1a [2]; Q2a [2, 4]
+PASS R3 raw E1 residual zero through eps^N l=2 N=2 reg
+FAIL R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=2 N=2 reg  first nonzero at order [2]
+PASS R4 Phi = c D/x - T Q - S is x-independent order by order l=2 N=2 reg
+PASS R4 Phi_k = 0 (the constraint holds with K_k = 0) l=2 N=2 reg
+FAILED: R3 no resonant term (x^l in Q source, x^1 in D source) l=2 N=2 reg, R3 support of each source piece l=2 N=2 reg, R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=2 N=2 reg
+exit 1
+
+$ review_parity364.py --check series --ell 2 --order 2 --mutate dropN
+review_parity364: check=series ell=2 order=2 mode=reg mutate=dropN
+PASS R3 no resonant term (x^l in Q source, x^1 in D source) l=2 N=2 reg
+PASS R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=2 N=2 reg
+PASS R3 support of each source piece l=2 N=2 reg
+PASS R3 raw E1 residual zero through eps^N l=2 N=2 reg
+FAIL R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=2 N=2 reg  first nonzero at order [1]
+PASS R4 Phi = c D/x - T Q - S is x-independent order by order l=2 N=2 reg
+PASS R4 Phi_k = 0 (the constraint holds with K_k = 0) l=2 N=2 reg
+FAILED: R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=2 N=2 reg
+exit 1
+
+$ review_parity364.py --check series --ell 2 --order 2 --mutate noB1
+review_parity364: check=series ell=2 order=2 mode=reg mutate=noB1
+PASS R3 no resonant term (x^l in Q source, x^1 in D source) l=2 N=2 reg
+PASS R3 Q_k, S_k in x^l E and D_k in x^(l+1) E, k <= N l=2 N=2 reg
+PASS R3 support of each source piece l=2 N=2 reg
+FAIL R3 raw E1 residual zero through eps^N l=2 N=2 reg
+FAIL R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=2 N=2 reg  first nonzero at order [1]
+FAIL R4 Phi = c D/x - T Q - S is x-independent order by order l=2 N=2 reg  x-dependent at order [1, 2]
+FAIL R4 Phi_k = 0 (the constraint holds with K_k = 0) l=2 N=2 reg
+FAILED: R3 raw E1 residual zero through eps^N l=2 N=2 reg, R3 raw E3, E4 residuals (true Lambda) zero through eps^N l=2 N=2 reg, R4 Phi = c D/x - T Q - S is x-independent order by order l=2 N=2 reg, R4 Phi_k = 0 (the constraint holds with K_k = 0) l=2 N=2 reg
+exit 1
+
+$ review_parity364.py --check ansatz --ell 2 --order 2 --mutate coefL
+review_parity364: check=ansatz ell=2 order=2 mode=reg mutate=coefL
+PASS R6 undetermined coefficients (all powers allowed): solution exists and Q_k, D_k lie in the claimed classes, l=2 N=2
+PASS R6 only free parameter at each order is the x^l coefficient of Q_k, l=2 N=2
+FAIL R6 the coefficient solution equals the recursion (A)/(B) series, l=2 N=2
+FAILED: R6 the coefficient solution equals the recursion (A)/(B) series, l=2 N=2
+exit 1
+
+$ review_parity364.py --check ansatz --ell 2 --order 2 --mutate signL
+review_parity364: check=ansatz ell=2 order=2 mode=reg mutate=signL
+PASS R6 undetermined coefficients (all powers allowed): solution exists and Q_k, D_k lie in the claimed classes, l=2 N=2
+PASS R6 only free parameter at each order is the x^l coefficient of Q_k, l=2 N=2
+FAIL R6 the coefficient solution equals the recursion (A)/(B) series, l=2 N=2
+FAILED: R6 the coefficient solution equals the recursion (A)/(B) series, l=2 N=2
+exit 1
