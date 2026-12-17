@@ -25,7 +25,7 @@ ok    S EST13: 242 distinct records, expected 242
 ok    S distinct records in all stored JSON: 577, expected 577
      wormhole-side union 308, EST13 242, overlap 0
 
-## Counts over the 577 stored records (title + first abstract)
+## Counts over the 577 stored records (title + leading abstract)
 flag counts: WH 306, COUNT 18, METHOD 19, DIM 147, STAB 245
 tiers: T1 3, T2 10, T3 9, T4 1
 
@@ -60,25 +60,25 @@ tiers: T1 3, T2 10, T3 9, T4 1
 ## T4  (1 records)
  2676893 -                2019       [COUNT/DIM] EST13,s: Aspects of linearized perturbations of black holes and flat black strings
 
-## New records from #23's own queries, not in #27's 577: 362 distinct
+## Additional records from #23's own queries, not in #27's 577: 362 distinct
 tiers: T1 2, T2 5, T3 2, T4 1
 
-## new T1  (2 records)
+## additional T1  (2 records)
  1787132 -                2020-04-25 [COUNT/DIM] A08: The projective to Einstein correspondence and a kink on a wormhole
  1852143 -                2021-03-05 [METHOD/DIM] B02,B03,B09: On the Linear Instability of Higher Dimensional Wormholes Supported by Self-interacting Phantom Scalar Fi
 
-## new T2  (5 records)
+## additional T2  (5 records)
  1705990 1811.12690       2018-11-30 [COUNT] B09: Euclidean axion wormholes have multiple negative modes
  1751224 1908.09650       2019-08-23 [COUNT] A08: The $\phi^4$ Kink on a Wormhole Spacetime
  2737315 2312.08971       2023-12-14 [COUNT] A07,B09: Stability of axion-dilaton wormholes
  2973126 2509.19822       2025-09-24 [COUNT] C03: Axion boson stars with wormhole topology
  3215967 2610.23497       2026-10-16 [COUNT] B09: Can coupled thawing quintessence reproduce DESI DR2? A test with two potentials
 
-## new T3  (2 records)
+## additional T3  (2 records)
   805903 0812.4037        2008-12    [METHOD] C05,C09: The induced Cosmological Constant as a tool for exploring geometries
   812753 0902.1087        2009-02    [METHOD] C05,C09: Naked Singularity in a Modified Gravity Theory
 
-## new T4  (1 records)
+## additional T4  (1 records)
  1199262 1211.1801        2012-11    [COUNT/METHOD/DIM] B03: Classical stability of black holes under massless Dirac perturbations
 
 all checks passed

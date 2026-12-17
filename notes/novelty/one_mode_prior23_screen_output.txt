@@ -25,7 +25,7 @@ ok    S EST13: 242 distinct records, expected 242
 ok    S distinct records in all stored JSON: 577, expected 577
      wormhole-side union 308, EST13 242, overlap 0
 
-## Counts over the 577 stored records (title + first abstract)
+## Counts over the 577 stored records (title + leading abstract)
 flag counts: WH 306, COUNT 18, METHOD 19, DIM 147, STAB 245
 tiers: T1 3, T2 10, T3 9, T4 1
 
