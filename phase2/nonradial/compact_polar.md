@@ -567,6 +567,13 @@ Regge–Wheeler gauge, and says the tail beyond R_E was not computed.
   scalar rows, not established) and RR at 110l2n3 and 130l4n4 (roundoff-grown fast sideband in #557's E). So the estimate is
   not used, and Paper II keeps "was not computed", until #577 finds SH's cause.
 
+*Update from #562 (numerical evidence; `ell4slow562.md`):* #6's D with route 3 finds the two slowest ℓ = 4 zeros at α₀ = 1.30,
+130l4n3 (Re s 2.139914e-8) and 130l4n4 (1.479267e-8), from six of six starts each, within 2.5e-14 and 6.6e-15 of |η| of #556.
+Route 3 is not exercised there: the plain secant (`p3_registered`) also finds both. The planted-needle gate DP3 fails its PB2 bar
+(32 of 768, all on the widest needle at steps 1e-11 and 1e-12), so the real runs went ahead under a waiver registered before them.
+#561's needle fit cannot fit these profiles (start widths end at 1e-9, the width is near 4e-8), so no width is recorded.
+The `ell` control has no verdict at 130l4n4 (job limit).
+
 *Update from #577 (`energy577_sourced.py`, `energy569.md`):* SH's cause is the free continuation, which leaves out the
 metric source in the scalar rows. A continuation with that source passes SH at all 21 modes (largest 1.2e-5, bar 1e-3) and
 equals #554's inward exterior solution to 3.8e-7. τ_E moves by at most 4.3e-3 of itself and stays ≤ 9.0e-6 of |E|. RR's
