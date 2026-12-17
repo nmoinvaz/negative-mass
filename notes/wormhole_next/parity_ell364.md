@@ -183,3 +183,9 @@ python3 notes/wormhole_next/parity_ell364.py --table --raw RAWDIR               
 `--order N --quiet` and no CLD clone, so its C4 is not evaluated. No choptuik-large-d code is run. What the new script
 copies from `parity_test_field.py`: the `Ser` class, the series helpers, `xcoef`, the background construction and the
 raw-residual form of E1 to E4.
+
+*Review (#586, [`review_parity364.md`](review_parity364.md)):* steps 0 to 3 are confirmed, with no error. Two gaps in the text,
+none in the result: step 3's x-independence of Φ = cD/x − TQ − S also needs E1 (x c_x = G), which cancels the −GD term of (A)
+(x · x∂ₓΦ = A_res + D · E1_res, checked symbolically); and "the constraint forces K_k = 0" needs the converse direction, a short
+induction (if K_j = 0 for j < k, then Φ_k at x = 0 is K_k), written in the review and checked at k = 0, 1. With the constraint,
+D_k = x[(TQ + S)/c]_k ∈ x^{ℓ+1}E directly, a shorter route to step 2.

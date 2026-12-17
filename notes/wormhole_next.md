@@ -207,7 +207,7 @@ with a time reparametrization. The ghost sector has no such mode (**argued**):
   terms smaller than any power of 1/n at the light cone, like Δ∞; that has not been computed for the test field.
   The induction carries over to ℓ ≥ 1 test fields ([`parity_ell364.md`](wormhole_next/parity_ell364.md), #364): Q, S ∈ x^ℓE and
   D ∈ x^{ℓ+1}E at every order, with no solvability condition on μ (**checked symbolically** to order 3 at ℓ = 1, 2 and to order 2
-  for symbolic ℓ; **proved** by hand for all orders within CLD's ansatz, not independently reviewed). So the expansion fixes no
+  for symbolic ℓ; **proved** by hand for all orders within CLD's ansatz, independently reviewed in #586). So the expansion fixes no
   ℓ ≥ 1 growth rate either. The free x K_k of #35 are not part of the ℓ ≥ 1 field: #36's constraint removes them, and kept they
   break the structure at order 1. The constraint is taken from #36 and #350, not rederived.
 
