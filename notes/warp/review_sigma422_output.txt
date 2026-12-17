@@ -1,0 +1,68 @@
+review_sigma422.py  mutate=None  nsamp=200000
+[PASS] derive: jets of F(x/r) vs sympy True; own R3 = printed block True; R(e_phi, .) = 0 True; N(own) - N(printed) = 0; Sigma(own) - #374 polynomial = 0; eta^4 N - (N0 + s N2 + s^2 N4) of #185 = 0; N - det_classify.conical_N = 0
+    (derive: 0.7 s)
+[PASS] ident: (I1) residual 0; (I2) residual has 0 terms; l2 - (E+1) l1 - 2EpF = 0
+    (ident: 0.0 s)
+[PASS] ineq: eta^2 Sigma = -F^4 Q: 0; l1 = F^2 L1: 0; l2 = F^2 L2: 0; eta^4 N = F^4 (F^2 L1 Q - (tau - s^2)^2 L2): 0; powers of F in eta^4 N: [4, 6]; square 1: 0; square 2: 0; L1, L2, Q at s = -a: 0, 0, 0
+    (ineq: 0.1 s)
+[PASS] lens: 600000 random points with Q < 0 (tau^2 < D): L1 <= 0 at 0, L2 <= 0 at 0; min L1/(its positive scale) 1.096e-03, min L2/(its positive scale) 7.875e-04
+    (lens: 0.2 s)
+[PASS] zeros: 16/16 exact identities hold; failing: none; N_q (jets' N) on Z1 is 64*F**5/(eta**4*(eta**2 + 2)**3) (so the note's N_q values are those of eta^4 N)
+    (zeros: 2.5 s)
+[PASS] symm: N(-F, -F', -F'') = +1 N; N(-eta, -F') = +1 N; Sigma invariant under both: True; s, l1 invariant under F -> -F: True
+    (symm: 0.0 s)
+[PASS] lead0: roots of order eta^0 of N in a2: [-g**2/(2*f)]; a2 = -g^2/(2f), F''(0) = -g^2/f True; a3 = note's True (own a3 = g*(3*f**2*g**2 + f**2 - 3*g**2)/(6*f**2*(f - 1)*(f + 1))); l1 = 2fg/(f^2-1) eta^3 True; l2 = 2 f^3 g/(f^2-1) eta^3 True; q = g eta True; phi2(0) = 1 True; a4 does not enter l1 at eta^3 True
+    (lead0: 11.7 s)
+[PASS] pole: D - h (S00 S11 - S01^2) = 0; (w L1)_0^2 = -S00/h + D/(h^2 S11) exactly: True. So on N = 0, S01^2 = S00 S11, and w L1 stays finite where S11 has an even zero (S00/h finite)
+    (pole: 0.2 s)
+[PASS] sample_n0: real roots of N = 0: wide 471372 roots, max Sigma/scale -2.722e-14; near Z2 124502 roots, max 5.258e-13 (95299 above -1e-3); near Z1 143674 roots, max 1.443e-16; roots with Sigma/scale > 1e-9: 0; Sigma > 0 at 549 of 20000 random jets off N = 0 (so the test can fail); worst wide point (eta, F, F', F'') = (-2.5288104100247737, -55.90730325585236, -0.7121807954342941, -0.20546282098589144)
+    (sample_n0: 83.8 s)
+  (0.5, -1.0) eta>0      class A, end eta = 0.251393, F_end = 5.00e-04, max Sigma/scale = -4.115e-09, eta_z = 0.1654753361 (Sigma/scale +0.0e+00), id. residual 3.1e-08
+  (0.3, -0.2) eta>0      class A, end eta = 0.779956, F_end = 3.01e-04, max Sigma/scale = -1.412e-09, eta_z = 0.4701274651 (Sigma/scale -5.5e-17), id. residual 2.6e-08
+  (0.9, -3.0) eta>0      class A, end eta = 0.150407, F_end = 9.00e-04, max Sigma/scale = -7.438e-09, eta_z = 0.0998063829 (Sigma/scale +4.2e-17), id. residual 2.2e-08
+  (0.5, -0.05) eta>0     class A, end eta = 5.01771, F_end = 9.72e-02, max Sigma/scale = -6.476e-09, eta_z = 1.6429855576 (Sigma/scale -2.2e-16), id. residual 4.8e-04
+  (0.7, -0.5) eta>0      class A, end eta = 0.730028, F_end = 7.02e-04, max Sigma/scale = -9.109e-09, eta_z = 0.4445438836 (Sigma/scale +3.3e-17), id. residual 1.3e-08
+  (2.0, -1.0) eta>0      class B, end eta = 0.527635, F_end = 1.13e+00, max Sigma/scale = -3.337e-01, eta_z = 0.4644094814 (Sigma/scale -4.5e-01), id. residual 2.8e-12
+  (1.5, -5.0) eta>0      class B, end eta = 0.0653844, F_end = 1.00e+00, max Sigma/scale = -3.975e-01, eta_z = 0.0628597500 (Sigma/scale -7.2e-01), id. residual 6.7e-13
+  (3.0, -0.3) eta>0      class B, end eta = 1.80318, F_end = 2.06e+00, max Sigma/scale = -5.307e-01, eta_z = 1.2438075726 (Sigma/scale -5.4e-01), id. residual 1.0e-11
+  (0.5, 1.0) eta>0       class P, end eta = 0.133395, F_end = 6.19e-01, max Sigma/scale = -4.493e-01, no zero of phi2, id. residual 3.7e-12
+  (2.0, 1.0) eta>0       class P, end eta = 40, F_end = 5.17e+00, max Sigma/scale = -1.410e-01, no zero of phi2, id. residual 1.0e-10
+  (0.8, 0.1) eta>0       class P, end eta = 0.285052, F_end = 8.27e-01, max Sigma/scale = -1.991e-01, no zero of phi2, id. residual 2.9e-13
+  (-0.5, 1.0) eta>0      class A, end eta = 0.251393, F_end = -5.00e-04, max Sigma/scale = -4.115e-09, eta_z = 0.1654753361 (Sigma/scale +0.0e+00), id. residual 3.1e-08
+  (0.5, 1.0) eta<0       class A, end eta = -0.251393, F_end = 5.00e-04, max Sigma/scale = -4.115e-09, eta_z = -0.1654753361 (Sigma/scale +0.0e+00), id. residual 3.1e-08
+  (-2.0, 1.0) eta>0      class B, end eta = 0.527635, F_end = -1.13e+00, max Sigma/scale = -3.337e-01, eta_z = 0.4644094814 (Sigma/scale -4.5e-01), id. residual 2.8e-12
+  (2.0, 1.0) eta<0       class B, end eta = -0.527635, F_end = 1.13e+00, max Sigma/scale = -3.337e-01, eta_z = -0.4644094814 (Sigma/scale -4.5e-01), id. residual 2.8e-12
+  (-0.5, -1.0) eta<0     class A, end eta = -0.251393, F_end = -5.00e-04, max Sigma/scale = -4.115e-09, eta_z = -0.1654753361 (Sigma/scale +0.0e+00), id. residual 3.1e-08
+  order of the zero, (0.5, -1.0) eta>0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -2.146e-04, -1.989e-04; -2.073e-06, -2.057e-06; -2.066e-08, -2.064e-08; ratios of successive |Sigma|: 103.5, 100.3
+  order of the zero, (0.3, -0.2) eta>0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -1.813e-06, -1.722e-06; -1.771e-08, -1.762e-08; -1.767e-10, -1.766e-10; ratios of successive |Sigma|: 102.4, 100.2
+  order of the zero, (0.9, -3.0) eta>0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -6.597e-03, -6.099e-03; -6.366e-05, -6.316e-05; -6.343e-07, -6.338e-07; ratios of successive |Sigma|: 103.6, 100.4
+  order of the zero, (0.5, -0.05) eta>0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -1.198e-08, -1.224e-08; -1.210e-10, -1.212e-10; -1.211e-12, -1.211e-12; ratios of successive |Sigma|: 99.1, 99.9
+  order of the zero, (0.7, -0.5) eta>0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -6.349e-05, -6.013e-05; -6.194e-07, -6.160e-07; -6.179e-09, -6.176e-09; ratios of successive |Sigma|: 102.5, 100.2
+  order of the zero, (-0.5, 1.0) eta>0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -2.146e-04, -1.989e-04; -2.073e-06, -2.057e-06; -2.066e-08, -2.064e-08; ratios of successive |Sigma|: 103.5, 100.3
+  order of the zero, (0.5, 1.0) eta<0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -2.146e-04, -1.989e-04; -2.073e-06, -2.057e-06; -2.066e-08, -2.064e-08; ratios of successive |Sigma|: 103.5, 100.3
+  order of the zero, (-0.5, -1.0) eta<0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -2.146e-04, -1.989e-04; -2.073e-06, -2.057e-06; -2.066e-08, -2.064e-08; ratios of successive |Sigma|: 103.5, 100.3
+[PASS] members: 16/16 members continued from the series by route 1 (state F, F', F''; F''' from N = 0; DOP853 rtol 1e-13; 44 s); failures: none
+/home/sprite/venv/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:668: UserWarning: At least one element of `rtol` is too small. Setting `rtol = np.maximum(rtol, 2.220446049250313e-14)`.
+  super().__init__(fun, t0, y0, t_bound, max_step, rtol, atol,
+  identity Sigma = -q^2 l2/(eta^2 l1) at the worst state of each of the 16 sides, at 50 digits (F'' re-solved from N = 0): max relative residual 3.22e-39
+  identity residual at rtol 1e-13 vs 1e-14: (0.9, -3.0): 2.2e-08 -> 1.4e-08, eta_z 0.099806382904 vs 0.099806382904; (0.5, -1.0): 3.1e-08 -> 3.1e-08, eta_z 0.165475336087 vs 0.165475336087
+    (members: 49.9 s)
+  (0.5, -1.0) eta>0      class A, end eta = 0.251393, F_end = 5.00e-04, max Sigma/scale = -4.115e-09, eta_z = 0.1654753361 (Sigma/scale +0.0e+00), id. residual 8.9e-08
+  (0.3, -0.2) eta>0      class A, end eta = 0.779956, F_end = 3.00e-04, max Sigma/scale = -1.412e-09, eta_z = 0.4701274651 (Sigma/scale +1.1e-16), id. residual 5.6e-09
+  (0.9, -3.0) eta>0      class A, end eta = 0.150407, F_end = 9.00e-04, max Sigma/scale = -7.438e-09, eta_z = 0.0998063829 (Sigma/scale +4.2e-17), id. residual 2.1e-08
+  (0.5, -0.05) eta>0     class A, end eta = 5.01771, F_end = 4.77e-02, max Sigma/scale = -6.476e-09, eta_z = 1.6429855576 (Sigma/scale +1.9e-16), id. residual 6.8e-10
+  (0.7, -0.5) eta>0      class A, end eta = 0.730028, F_end = 7.00e-04, max Sigma/scale = -9.110e-09, eta_z = 0.4445438836 (Sigma/scale -3.3e-17), id. residual 5.7e-09
+  (-0.5, 1.0) eta>0      class A, end eta = 0.251393, F_end = -5.00e-04, max Sigma/scale = -4.115e-09, eta_z = 0.1654753361 (Sigma/scale +0.0e+00), id. residual 8.9e-08
+  (0.5, 1.0) eta<0       class A, end eta = -0.251393, F_end = 5.00e-04, max Sigma/scale = -4.115e-09, eta_z = -0.1654753361 (Sigma/scale +0.0e+00), id. residual 8.9e-08
+  (-0.5, -1.0) eta<0     class A, end eta = -0.251393, F_end = -5.00e-04, max Sigma/scale = -4.115e-09, eta_z = -0.1654753361 (Sigma/scale +0.0e+00), id. residual 8.9e-08
+  order of the zero, (0.5, -1.0) eta>0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -2.146e-04, -1.989e-04; -2.073e-06, -2.057e-06; -2.066e-08, -2.064e-08; ratios of successive |Sigma|: 103.5, 100.3
+  order of the zero, (0.3, -0.2) eta>0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -1.813e-06, -1.722e-06; -1.771e-08, -1.762e-08; -1.767e-10, -1.766e-10; ratios of successive |Sigma|: 102.4, 100.2
+  order of the zero, (0.9, -3.0) eta>0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -6.597e-03, -6.099e-03; -6.366e-05, -6.316e-05; -6.343e-07, -6.338e-07; ratios of successive |Sigma|: 103.6, 100.4
+  order of the zero, (0.5, -0.05) eta>0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -1.198e-08, -1.224e-08; -1.210e-10, -1.212e-10; -1.211e-12, -1.211e-12; ratios of successive |Sigma|: 99.1, 99.9
+  order of the zero, (0.7, -0.5) eta>0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -6.349e-05, -6.013e-05; -6.194e-07, -6.160e-07; -6.179e-09, -6.176e-09; ratios of successive |Sigma|: 102.5, 100.2
+  order of the zero, (-0.5, 1.0) eta>0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -2.146e-04, -1.989e-04; -2.073e-06, -2.057e-06; -2.066e-08, -2.064e-08; ratios of successive |Sigma|: 103.5, 100.3
+  order of the zero, (0.5, 1.0) eta<0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -2.146e-04, -1.989e-04; -2.073e-06, -2.057e-06; -2.066e-08, -2.064e-08; ratios of successive |Sigma|: 103.5, 100.3
+  order of the zero, (-0.5, -1.0) eta<0: Sigma at eta_z(1 +- d), d = 1e-2, 1e-3, 1e-4: -2.146e-04, -1.989e-04; -2.073e-06, -2.057e-06; -2.066e-08, -2.064e-08; ratios of successive |Sigma|: 103.5, 100.3
+[PASS] members_roots: route 2 (state F, F'; F'' the nearest real root of the cubic; 53 s): failures against the judgments: none; eta_z of route 2 against route 1 within 1e-8 relative: all agree
+    (members_roots: 52.5 s)
+11/11 checks pass; failed: none; total 202 s
