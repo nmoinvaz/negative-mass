@@ -1,0 +1,186 @@
+closure_jets469.py, issue #469. sympy 1.14.0, mpmath 1.3.0, python 3.14.4. mutation: none
+
+== 1. The real jets of #176, exactly ==
+  angle a = (3/5, 4/5): degree 12, real jets 6 (31 s)
+  angle b = (4/5, 3/5): degree 12, real jets 2 (2 s)
+  angle f = (5/13, 12/13): degree 12, real jets 4 (2 s)
+  angle h = (8/17, 15/17): degree 12, real jets 6 (2 s)
+  angle i = (12/13, 5/13): degree 12, real jets 2 (2 s)
+  angle j = (7/25, 24/25): degree 12, real jets 4 (2 s)
+  angle k = (20/29, 21/29): degree 12, real jets 2 (2 s)
+  angle m = (9/41, 40/41): degree 12, real jets 4 (2 s)
+  angle n = (28/53, 45/53): degree 12, real jets 6 (2 s)
+  angle o = (11/61, 60/61): degree 12, real jets 4 (2 s)
+  angle q = (33/65, 56/65): degree 12, real jets 6 (2 s)
+  angle r = (16/65, 63/65): degree 12, real jets 4 (2 s)
+  angle v = (36/85, 77/85): degree 12, real jets 4 (2 s)
+  angle w = (13/85, 84/85): degree 12, real jets 4 (2 s)
+  angle g = (-3/5, 4/5): degree 12, real jets 6 (2 s)
+[PASS] jets_exact: 15 angles: the real solutions of the 12 equations of #176 from the exact elimination (lex Groebner basis over Q in (u0, k0), real roots isolated exactly) satisfy all 12 equations to below 1e-80 (at 110 digits): 64 real jets, 64 with u1 != 0, lam != 0, rank N = 2; failures []
+[PASS] count12: the genuine univariate factor has degree 12 at every angle (the complex solution count of #176, now over Q, real or not, in the chart K1 = 1 with k2 = lx = 0 assumed): [12]; at k0 u0 = 1 the cofactor of u1 in the A0 relation has no real zero at any angle (15 of 15), so removing that factor loses no real solution
+
+== 2. Planted truth for the Ricci routes ==
+[PASS] ricci_planted: 3 planted blocks dxi^2 + drho^2 + P dphi^2 (flat, curved, P = -lam rho^2 with a quadratic lam), exact Ricci from the closed form: symbolic route (Dtot, ricci_pt) error 0.0e+00, finite-difference route error 4.8e-41; 2 of 3 have a nonzero Ricci tensor
+
+== 3. The stages at the jets ==
+[PASS] lie_independent: 64 jets: L_K M = 0 by lie_numeric (finite differences of M as a field at 120 digits, three_scalars.py, shares no code with the system): largest relative size 2.1e-62; at u3 + 1/1000 the smallest is 1.7e-05
+[PASS] algebraic: form3 at the 64 jets rounded to 55 digits: lam is a real root of det(R - lam g) (to 1e-40), M has rank 3 and the inertia of the pattern Lemma A fixes by the sign of lam (A = (2,1) for lam < 0, B = (1,2) for lam > 0); patterns [('A', (2, 1)), ('B', (1, 2))]
+[PASS] lam_derivs: 30 jets: the implicit-function derivatives of lam against finite differences of the root at 150 digits: first derivatives 3.1e-50 at h = 1e-30 and 3.1e-56 at h = 1e-33, second derivatives 1.8e-46 and 1.8e-52 (the h^2 fall: the difference is truncation); the first derivative equals the system's (lx, ly) = (0, ly) to 1.3e-104; smallest |dF/dlam| (simple root) 1.33e-03
+[PASS] potential: 64 jets: K(lam) = K^xi d_xi lam + K^rho d_rho lam = 0 with the implicit-function gradient of lam (K^rho = 0, d_xi lam = 0) to 4.4e-105; the finite-difference K(lam) of lie_numeric relative to |lam|/r is below 4.3e-63. The potential stage holds at every jet
+
+== 4. Closure: the flatness of the 3D quotient block with u4 free ==
+  ricci a jet k0 = -1.0882296: slices [0, 1], exact route yes (46 s)
+  ricci a jet k0 = -0.30120868: slices [0, 1], exact route yes (44 s)
+  ricci a jet k0 = -0.031153802: slices [0, 1], exact route yes (44 s)
+  ricci a jet k0 = 0.031153802: slices [0, 1], exact route yes (44 s)
+  ricci a jet k0 = 0.30120868: slices [0, 1], exact route yes (44 s)
+  ricci a jet k0 = 1.0882296: slices [0, 1], exact route yes (44 s)
+  ricci b jet k0 = -1.0496179: slices [0, 1], exact route yes (30 s)
+  ricci b jet k0 = 1.0496179: slices [0, 1], exact route yes (30 s)
+  ricci f jet k0 = -1.1159045: slices [0, 1], exact route yes (30 s)
+  ricci f jet k0 = -0.11359971: slices [0, 1], exact route yes (29 s)
+  ricci f jet k0 = 0.11359971: slices [0, 1], exact route no (0 s)
+  ricci f jet k0 = 1.1159045: slices [0, 1], exact route no (0 s)
+  ricci h jet k0 = -1.1065472: slices [0, 1], exact route no (0 s)
+  ricci h jet k0 = -0.18290248: slices [0, 1], exact route no (0 s)
+  ricci h jet k0 = -0.085430507: slices [0, 1], exact route no (0 s)
+  ricci h jet k0 = 0.085430507: slices [0, 1], exact route no (0 s)
+  ricci h jet k0 = 0.18290248: slices [0, 1], exact route no (0 s)
+  ricci h jet k0 = 1.1065472: slices [0, 1], exact route no (0 s)
+  ricci i jet k0 = -1.0201257: slices [0, 1], exact route no (0 s)
+  ricci i jet k0 = 1.0201257: slices [0, 1], exact route no (0 s)
+  ricci j jet k0 = -1.1244545: slices [0, 1], exact route no (0 s)
+  ricci j jet k0 = -0.11601813: slices [0, 1], exact route no (0 s)
+  ricci j jet k0 = 0.11601813: slices [0, 1], exact route no (0 s)
+  ricci j jet k0 = 1.1244545: slices [0, 1], exact route no (0 s)
+  ricci k jet k0 = -1.0724546: slices [0, 1], exact route no (0 s)
+  ricci k jet k0 = 1.0724546: slices [0, 1], exact route no (0 s)
+  ricci m jet k0 = -1.1280647: slices [0, 1], exact route no (0 s)
+  ricci m jet k0 = -0.10378665: slices [0, 1], exact route no (0 s)
+  ricci m jet k0 = 0.10378665: slices [0, 1], exact route no (0 s)
+  ricci m jet k0 = 1.1280647: slices [0, 1], exact route no (0 s)
+  ricci n jet k0 = -1.0990206: slices [0, 1], exact route no (0 s)
+  ricci n jet k0 = -0.27134509: slices [0, 1], exact route no (0 s)
+  ricci n jet k0 = -0.048675545: slices [0, 1], exact route no (0 s)
+  ricci n jet k0 = 0.048675545: slices [0, 1], exact route no (0 s)
+  ricci n jet k0 = 0.27134509: slices [0, 1], exact route no (0 s)
+  ricci n jet k0 = 1.0990206: slices [0, 1], exact route no (0 s)
+  ricci o jet k0 = -1.1299091: slices [0, 1], exact route no (0 s)
+  ricci o jet k0 = -0.091107847: slices [0, 1], exact route no (0 s)
+  ricci o jet k0 = 0.091107847: slices [0, 1], exact route no (0 s)
+  ricci o jet k0 = 1.1299091: slices [0, 1], exact route no (0 s)
+  ricci q jet k0 = -1.1018257: slices [0, 1], exact route no (0 s)
+  ricci q jet k0 = -0.25007827: slices [0, 1], exact route no (0 s)
+  ricci q jet k0 = -0.063856834: slices [0, 1], exact route no (0 s)
+  ricci q jet k0 = 0.063856834: slices [0, 1], exact route no (0 s)
+  ricci q jet k0 = 0.25007827: slices [0, 1], exact route no (0 s)
+  ricci q jet k0 = 1.1018257: slices [0, 1], exact route no (0 s)
+  ricci r jet k0 = -1.1265907: slices [0, 1], exact route no (0 s)
+  ricci r jet k0 = -0.11032214: slices [0, 1], exact route no (0 s)
+  ricci r jet k0 = 0.11032214: slices [0, 1], exact route no (0 s)
+  ricci r jet k0 = 1.1265907: slices [0, 1], exact route no (0 s)
+  ricci v jet k0 = -1.1119384: slices [0, 1], exact route no (0 s)
+  ricci v jet k0 = -0.10416699: slices [0, 1], exact route no (0 s)
+  ricci v jet k0 = 0.10416699: slices [0, 1], exact route no (0 s)
+  ricci v jet k0 = 1.1119384: slices [0, 1], exact route no (0 s)
+  ricci w jet k0 = -1.1309743: slices [0, 1], exact route no (0 s)
+  ricci w jet k0 = -0.080268598: slices [0, 1], exact route no (0 s)
+  ricci w jet k0 = 0.080268598: slices [0, 1], exact route no (0 s)
+  ricci w jet k0 = 1.1309743: slices [0, 1], exact route no (0 s)
+  ricci g jet k0 = -1.0882296: slices [0, 1], exact route no (0 s)
+  ricci g jet k0 = -0.30120868: slices [0, 1], exact route no (0 s)
+  ricci g jet k0 = -0.031153802: slices [0, 1], exact route no (0 s)
+  ricci g jet k0 = 0.031153802: slices [0, 1], exact route no (0 s)
+  ricci g jet k0 = 0.30120868: slices [0, 1], exact route no (0 s)
+  ricci g jet k0 = 1.0882296: slices [0, 1], exact route no (0 s)
+[PASS] ric_affine: 64 jets, 128 slice blocks: Ric(u4) at u4 = 0, 1, 2 is affine; the second difference is at most 8.3e-59 by finite differences (all blocks) and 8.5e-52 by the exact route (10 blocks)
+[PASS] wall_ricci: 64 jets, 128 slice blocks: the exact route (ricci_pt, jets rounded to 55 digits, 10 blocks) and the finite-difference route agree on A and B to 1.6e-48; the least-squares residual min over u4 of |Ric|_2, in units r = 1, is at least 1.10e-01 over all blocks (5.34e-03 relative to |A|); zero would mean a u4 makes the block flat. Largest |A|, |B| 1.51e+05
+
+  Ric = A + B u4 on the slice t = const (j = 0); components (xi xi, xi rho, rho rho, phi phi). u4 values that zero each component:
+  angle    k0        lam        u4* (least squares)   min |Ric|_2   |A|        |B|        u4 where each component vanishes
+  a       -1.08823   -24.5768      23772.813          307.0     1802.0     0.0747   22896.0, 31343.0, 72015.0, 13323.0
+  a      -0.301209   0.046716     -18.047137           18.1      93.67      5.092   -26.867, -6.3287, -17.373, -18.701
+  a      -0.0311538 -0.0562645     -125.69907          81.54     7957.0       63.3   -126.63, -113.62, -126.01, -121.98
+  a      0.0311538 -0.0562645      125.69907          81.54     7957.0       63.3   126.63, 113.62, 126.01, 121.98
+  a       0.301209   0.046716      18.047137           18.1      93.67      5.092   26.867, 6.3287, 17.373, 18.701
+  a        1.08823   -24.5768     -23772.813          307.0     1802.0     0.0747   -22896.0, -31343.0, -72015.0, -13323.0
+  b       -1.04962   -88.8425      358832.82         1165.0   1.244e+4     0.0345   3.4589e+5, 7.2383e+5, 3.8686e+5, 9.3253e+5
+  b        1.04962   -88.8425     -358832.82         1165.0   1.244e+4     0.0345   -3.4589e+5, -7.2383e+5, -3.8686e+5, -9.3253e+5
+  f        -1.1159     -13.13      5009.1944          105.4      568.3     0.1115   4724.9, 7468.5, 4330.9, 4644.5
+  f        -0.1136   0.694909      239.05204          8.855      227.2     0.9497   696.74, 157.82, 239.68, 282.59
+  f         0.1136   0.694909     -239.05204          8.855      227.2     0.9497   -696.74, -157.82, -239.68, -282.59
+  f         1.1159     -13.13     -5009.1944          105.4      568.3     0.1115   -4724.9, -7468.5, -4330.9, -4644.5
+  h       -1.10655   -15.9467      8348.1752          156.7      828.6    0.09746   8063.3, 11806.0, 4845.1, 6869.7
+  h      -0.182902 0.00664025     -1.6858408          8.094      21.82      12.02   0.74762, -1.6803, -2.7536, -2.0399
+  h      -0.0854305   0.325333       189.1635          14.14      683.7      3.614   66.344, 155.65, 189.61, 186.26
+  h      0.0854305   0.325333      -189.1635          14.14      683.7      3.614   -66.344, -155.65, -189.61, -186.26
+  h       0.182902 0.00664025      1.6858408          8.094      21.82      12.02   -0.74762, 1.6803, 2.7536, 2.0399
+  h        1.10655   -15.9467     -8348.1752          156.7      828.6    0.09746   -8063.3, -11806.0, -4845.1, -6869.7
+  i       -1.02013   -606.795     14586924.0       1.314e+4   1.509e+5    0.01031   1.5649e+7, 9.5254e+6, 1.431e+7, 2.2642e+7
+  i        1.02013   -606.795    -14586924.0       1.314e+4   1.509e+5    0.01031   -1.5649e+7, -9.5254e+6, -1.431e+7, -2.2642e+7
+  j       -1.12445   -11.1356       3176.537          72.56      409.2     0.1268   2803.6, 4981.9, 3254.0, 3218.2
+  j      -0.116018    1.51677       381.7935          7.002      91.07     0.2378   733.08, 42.691, 382.42, 1277.3
+  j       0.116018    1.51677      -381.7935          7.002      91.07     0.2378   -733.08, -42.691, -382.42, -1277.3
+  j        1.12445   -11.1356      -3176.537          72.56      409.2     0.1268   -2803.6, -4981.9, -3254.0, -3218.2
+  k       -1.07245    -38.388      63768.089          515.1     3700.0    0.05746   60947.0, 84270.0, 85330.0, -699.07
+  k        1.07245    -38.388     -63768.089          515.1     3700.0    0.05746   -60947.0, -84270.0, -85330.0, 699.07
+  m       -1.12806   -10.4215      2629.0626          62.99      358.4     0.1342   2202.1, 4208.1, 2838.1, 2749.3
+  m      -0.103787    2.53931      695.58333          6.892      68.09    0.09738   1247.6, -360.36, 696.1, 6878.5
+  m       0.103787    2.53931     -695.58333          6.892      68.09    0.09738   -1247.6, 360.36, -696.1, -6878.5
+  m        1.12806   -10.4215     -2629.0626          62.99      358.4     0.1342   -2202.1, -4208.1, -2838.1, -2749.3
+  n       -1.09902   -18.8741      12720.645          209.7     1133.0    0.08757   12317.0, 17358.0, -604.82, 9279.8
+  n      -0.271345   0.037312     -7.1827519          3.878      29.95      4.134   -3.3868, -7.8311, -7.238, -7.4929
+  n      -0.0486755   0.137247      162.01507          31.31     2710.0      16.73   135.71, 141.65, 162.29, 156.47
+  n      0.0486755   0.137247     -162.01507          31.31     2710.0      16.73   -135.71, -141.65, -162.29, -156.47
+  n       0.271345   0.037312      7.1827519          3.878      29.95      4.134   3.3868, 7.8311, 7.238, 7.4929
+  n        1.09902   -18.8741     -12720.645          209.7     1133.0    0.08757   -12317.0, -17358.0, 604.82, -9279.8
+  o       -1.12991   -10.0816      2388.5555          59.12      335.5     0.1383   1931.2, 3861.2, 2640.7, 2534.9
+  o      -0.0911078    3.79732      1386.1062          7.054      69.02    0.04954   2267.4, -1318.3, 1386.5, 28764.0
+  o      0.0911078    3.79732     -1386.1062          7.054      69.02    0.04954   -2267.4, 1318.3, -1386.5, -28764.0
+  o        1.12991   -10.0816     -2388.5555          59.12      335.5     0.1383   -1931.2, -3861.2, -2640.7, -2534.9
+  q       -1.10183   -17.7007      10859.565          188.7     1008.0    0.09114   10516.0, 15003.0, 3140.4, 8315.2
+  q      -0.250078  0.0261213     -5.0697844           5.61      25.37       4.88   -0.42951, -5.1892, -5.317, -5.5161
+  q      -0.0638568   0.200716      171.58898           21.2     1453.0      8.469   126.94, 147.45, 171.92, 166.22
+  q      0.0638568   0.200716     -171.58898           21.2     1453.0      8.469   -126.94, -147.45, -171.92, -166.22
+  q       0.250078  0.0261213      5.0697844           5.61      25.37       4.88   0.42951, 5.1892, 5.317, 5.5161
+  q        1.10183   -17.7007     -10859.565          188.7     1008.0    0.09114   -10516.0, -15003.0, -3140.4, -8315.2
+  r       -1.12659   -10.7049      2839.5352          66.58      378.1     0.1311   2435.6, 4508.0, 3003.4, 2932.5
+  r      -0.110322    1.99977      506.78936          6.877      74.71     0.1468   942.3, -109.21, 507.36, 3040.1
+  r       0.110322    1.99977     -506.78936          6.877      74.71     0.1468   -942.3, 109.21, -507.36, -3040.1
+  r        1.12659   -10.7049     -2839.5352          66.58      378.1     0.1311   -2435.6, -4508.0, -3003.4, -2932.5
+  v       -1.11194   -14.2302      6210.0062          125.2      665.5     0.1053   5941.1, 9046.7, 4762.9, 5491.0
+  v      -0.104167   0.509449      213.90045          10.47      351.8      1.644   -2071.0, 160.77, 214.46, 223.85
+  v       0.104167   0.509449     -213.90045          10.47      351.8      1.644   2071.0, -160.77, -214.46, -223.85
+  v        1.11194   -14.2302     -6210.0062          125.2      665.5     0.1053   -5941.1, -9046.7, -4762.9, -5491.0
+  w       -1.13097   -9.89247      2260.2607           57.2      323.1     0.1407   1784.6, 3674.1, 2531.6, 2418.2
+  w      -0.0802686    5.30047      2774.2033           7.23      79.91    0.02869   4127.7, -3241.1, 2774.5, 95369.0
+  w      0.0802686    5.30047     -2774.2033           7.23      79.91    0.02869   -4127.7, 3241.1, -2774.5, -95369.0
+  w        1.13097   -9.89247     -2260.2607           57.2      323.1     0.1407   -1784.6, -3674.1, -2531.6, -2418.2
+  g       -1.08823   -24.5768      23772.813          307.0     1802.0     0.0747   22896.0, 31343.0, 72015.0, 13323.0
+  g      -0.301209   0.046716     -18.047137           18.1      93.67      5.092   -26.867, -6.3287, -17.373, -18.701
+  g      -0.0311538 -0.0562645     -125.69907          81.54     7957.0       63.3   -126.63, -113.62, -126.01, -121.98
+  g      0.0311538 -0.0562645      125.69907          81.54     7957.0       63.3   126.63, 113.62, 126.01, 121.98
+  g       0.301209   0.046716      18.047137           18.1      93.67      5.092   26.867, 6.3287, 17.373, 18.701
+  g        1.08823   -24.5768     -23772.813          307.0     1802.0     0.0747   -22896.0, -31343.0, -72015.0, -13323.0
+
+== 5. Numerical multistart on the full system ==
+[PASS] multistart: 800 random starts per angle on the full system (9 unknowns, 12 equations, K1 = 1, no k2 = lx = 0 assumed), solutions with u1, lam != 0: (angle, found, matching the exact list, exact list size, exact jets not reached) [('a', 5, 5, 6, 1), ('b', 0, 0, 2, 2), ('f', 3, 3, 4, 1), ('h', 4, 4, 6, 2)]; found but not in the exact list: 0; exact jets reached 12 of 18
+
+checks: 10 passed, 0 failed []. 614 s
+exit 0
+
+closure_jets469.py, issue #469. sympy 1.14.0, mpmath 1.3.0, python 3.14.4. mutation: none
+== Controls: each mutation must make its target checks fail ==
+[FIRED] --mutate=jet-shift (adds 1/1000 to u3 of every jet before the residual check): exit 1, failed ['jets_exact'] (33 s)
+[FIRED] --mutate=pole-bad (multiplies the cofactor at the pole k0 u0 = 1 by (k0 - 1), which has a real zero): exit 1, failed ['count12'] (32 s)
+[FIRED] --mutate=gb-drop (drops the Btr and Cr equations (the two that carry the second factor) from the Groebner input): exit 1, failed ['jets_exact', 'count12'] (17 s)
+[FIRED] --mutate=lie-dk (drops the d K terms of L_K M in lie_numeric (three_scalars.py's own control)): exit 1, failed ['lie_independent'] (33 s)
+[FIRED] --mutate=alg-eta (gives the algebraic stage a Euclidean g in place of the Lorentz one): exit 1, failed ['algebraic'] (48 s)
+[FIRED] --mutate=lam2-drop (sets the second derivatives of lam from the implicit function to 0): exit 1, failed ['lam_derivs'] (68 s)
+[FIRED] --mutate=fd-gamma (flips the sign of the Gamma Gamma terms in the finite-difference Ricci): exit 1, failed ['ricci_planted'] (33 s)
+[FIRED] --mutate=ric-flat-sub (replaces the (xi, rho) block of the slice metric by the identity and lam by -1): exit 1, failed ['wall_ricci'] (113 s)
+[FIRED] --mutate=u4-nonlin (evaluates the third u4 point at a shifted u3): exit 1, failed ['ric_affine'] (113 s)
+[FIRED] --mutate=klam-shift (gives K a rho component of 1/100 in K(lam)): exit 1, failed ['potential'] (69 s)
+[FIRED] --mutate=ms-drop (removes the jet of smallest |k0| from the exact list before the cross-check): exit 1, failed ['multistart'] (51 s)
+controls: all fired
+exit 0
