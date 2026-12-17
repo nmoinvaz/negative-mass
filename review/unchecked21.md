@@ -125,6 +125,25 @@ pack's `patches/*.diff`. A question is **checked** only if the line that answers
 **not checkable** with the file that would answer it named. `unchecked21_reader.py` re-reads each quoted line from the
 pinned git object and exits non-zero if the text is not at the quoted line. `--mutate=shift` (quote line + 1) must fail.
 
+- **Amendment, 2026-12-17, written before the first run of `unchecked21_reader.py`.** Facts the quoted lines do not give
+  are taken from the pack's data, each with a pass bound set here:
+  - B1 (which reader the campaign uses): every `lump*_profile` in every cell's `grtresna_params.txt` is 3 (none 4), and
+    in every lump `exotic = 1` holds exactly when `profile_path` names `qball_profile_exotic*`. PASS if both hold in all
+    cells; a lump with profile 4 or a mismatch is reported as a discrepancy.
+  - B2 (the tables in `stars/`): the header line `# columns: r  phi0  alpha`; `m=1.0`; the last radius is 80; the sign of
+    the header `ADM_mass` follows the sector tag (`[canonical]` > 0, `[exotic]` < 0); α(0) < 1 for canonical and > 1 for
+    exotic; the last row's α equals (1 − M/2r)/(1 + M/2r) with the header M within 2e-9. PASS if all six tables meet all.
+  - B3 (is the last radius reached): the solve box has L = 128 (`grtresna_params.txt`), so its farthest point from a lump
+    is at least L√3/2 = 110.85. PASS ("lookups beyond the table occur") if that exceeds the table's last radius.
+  - B4 (what that could change): the largest |φ₀|/φ_c over r ≤ L√3 + 5 under three conceivable behaviours (clamp to the
+    last row, zero, linear extension of the last two rows) is at most 1e-12. This bounds the effect; it does not show
+    which behaviour the code has. A fourth behaviour (an out-of-range read) is not excluded by arithmetic.
+  - B5 (linear interpolation error of the table): bound = max over intervals of h²/8 · |f''|, with f'' the second divided
+    difference, relative to the local φ₀, over nodes with φ₀ ≥ 1e-6 φ_c. Planted control first: f = exp(−r²/2) on
+    the same node layout; the bound must equal the measured maximum error of `numpy.interp` against the exact f within
+    ±5 %. `--mutate=div2` (h²/2 instead of h²/8) must make the control fire; `--mutate=flip_sector` (swap the sign test
+    in B2) must make B2 fire.
+
 ### Item 6. `phase2/mass_check` inferred items
 
 - (a) "The paper calls these values ADM masses" is settled by #83 rows A8 and A11; cited, not redone.
@@ -137,6 +156,54 @@ pinned git object and exits non-zero if the text is not at the quoted line. `--m
   not decided. If the shells do not isolate the mass, the item is not checkable with that reason.
 - **Planted**: a synthetic Schwarzschild ψ = a + M/(2r) with a box offset a ≠ 1 returns M within 1e-9 relative;
   `--mutate=one_shell` (M̂ = 2R(ψ(R) − 1), ignoring the offset) must make the planted check fire.
+
+**Item 6(b) amendment, 2026-12-17.** Written after I had read the t = 0 canonical row (mean/min/max of χ at R = 8 and
+16) and done a rough hand estimate M̂ ≈ 0.01469 (about +0.4 % from M_true), and before any script computed M̂. The
+pre-written PASS/FAIL rule above is applied unchanged to M̂ from the shell means. What follows adds an error bar for
+that M̂, because the shell statistics are not area means:
+
+- The extractor (`extraction/shell.py:47-48, 101`) takes the plain mean over a 64 × 64 (θ, φ) lattice (poles included,
+  so not area-weighted) of values that `yt` returns at points. The cell is uniform (`max_level = 0`, `L_full = 64`,
+  `N_full = 128`, dx = 0.5) and the shell centre (32, 32, 32) is a cell corner, so lattice points fall on cell faces.
+  The min/max spread of χ over a shell is 3.4e-4 at R = 8 and 8.8e-5 at R = 16 (from the t = 0 row), about 20 % and 6 %
+  of the ψ difference the estimator uses. The spread is therefore not a bracket that can decide a 0.5 % band; it is read
+  as sampling, not as physics.
+- **Planted sampling control** (same lattice, same centre, same dx; ψ = a + M/(2r) with a ≠ 1 at the cell centres of a
+  128³ grid on [0, 64]³; χ = ψ⁻⁴): three sampling models, "cell, tie up" (index = floor(x/dx)), "cell, tie down"
+  (index = ceil(x/dx) − 1) and trilinear. PASS for the estimator: the planted M̂ is within 0.2 % of M under every cell
+  model. If a cell model's planted bias exceeds 0.2 %, the 0.5 % band is not resolved by this estimator and the item is
+  "not decided at 0.5 %", with the bias reported next to the PASS/FAIL line of the pre-written rule.
+- **Is the sampling model right?** `yt` is not in the pinned tree, so what `find_field_values_at_points` returns (the
+  containing cell's value, or an interpolation) is not checkable there. The data decide: the planted min/max spread of
+  χ at R = 8 and R = 16 under a cell model must be within 25 % of the real t = 0 spread at both radii; trilinear gives
+  a spread orders of magnitude smaller. If no cell model matches, the sampling model does not describe the data and the
+  verdict is "not decided at 0.5 %".
+- Reported next to the verdict, added after the first rough estimate: M̂_real against the planted M̂ at M_true and at
+  M_paper under the matching cell model (a like-for-like comparison). It does not replace the pre-written rule.
+- The same is run for the lone phantom cell. The phantom row is read for the first time by the script.
+
+**Item 6(b) amendment 2, 2026-12-17.** Written after the first run of `unchecked21_tail.py`, which printed, for the lone
+phantom cell, M̂ = −0.013479 (−7.6 % from M_true, so the pre-written rule gave FAIL), a real χ spread 24× the planted
+one at R = 8, and "no cell model reproduces the real spread". A control fired on real data, so the work stopped for
+the cause: the cell's `grtresna_params.txt` has `lump0_center = 5.0 0.0 0.0` (the cell's own comment calls it "the
+off-centre star"), while the shells are centred at (32, 32, 32). The R = 8 shell then passes 3 from the star centre,
+inside its matter, and a lattice mean that is not area-weighted does not return the monopole of an off-centre source.
+The canonical cell has `lump0_center = 0 0 0` and its planted spread matched the real one within 9–13 %. Rules applied
+from here, fixed before the next run:
+
+- A shell pair isolates the mass only if the star sits at the shell centre (`lump0_center` of the cell's
+  `grtresna_params.txt` is zero). Otherwise the pre-written clause applies: not checkable, with that reason. The
+  phantom M̂ is still printed as information, with a point-mass-at-offset planted value for scale, and no verdict rule
+  is applied to it. The pack has no concentric lone phantom cell.
+- For the concentric canonical cell the verdict has three parts, none replaced by another: the pre-written rule (PASS /
+  FAIL / not decided); the amendment's bias bound (planted bias ≤ 0.2 % under both cell models, else "not decided at
+  0.5 %"); and the like-for-like comparison: the real M̂ is within 0.2 % of M_true of the planted M̂ at M_true under
+  both cell models, and farther from the planted M̂ at M_paper. The 0.2 % in the last rule reuses the amendment's bound
+  and was not tuned to the data.
+- Each mutation names the check it must flip: `one_shell` and `swap_shells` the planted offset recovery, `swap_ref`
+  the planted classifier, `coarse_dx` the spread match, `bump16` (the real outer-shell mean raised by 1e-4) the
+  pre-written verdict and the like-for-like check. The baseline already has an unmet check (the bias bound), so a
+  mutation counts as fired only if its named check flips.
 
 ### Develop
 
