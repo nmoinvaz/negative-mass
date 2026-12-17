@@ -8,14 +8,21 @@ with `~/Source/negative-mass-venv314/bin/python`. Stage 2 (Open 4) is in §9 onc
 Let (Σ, g) be smooth, complete, asymptotically flat (g − δ = O(r^−q), q > ½, one end, Σ ≅ ℝ³, so spin), time-symmetric
 (K = 0), with R = 16πμ and μ = O(r^−3−δ). Write L = −8Δ_g + R, Q(f) = ∫(8|∇f|² + Rf²) dV_g, and A for the 1/r coefficient of u.
 
-**Theorem C (conformal weight).** *Assume Q(f) > 0 for every nonzero f ∈ C_c^∞(Σ).* Then there is a unique u with
+**Theorem C (conformal weight).** *Assume Q(f) > 0 for every nonzero f ∈ Ḣ¹(Σ), equivalently Q is coercive,
+Q(f) ≥ c‖∇f‖² with c > 0, equivalently the Yamabe constant of the class is positive.* Then there is a unique u with
 Lu = 0, u → 1, and u > 0. With u = 1 + A/r + o(r⁻¹), A = −½∫μu dV_g, and
 
   **M = ∫μ u dV_g + m(ĝ),   ĝ = u⁴g,   m(ĝ) ≥ 0,   so   M ≥ ∫μ u dV_g ≥ −∫μ₋ u dV_g.**
 
-Equality in the first inequality holds iff ĝ is flat. Conversely, if a u > 0 with Lu = 0, u → 1 exists, then Q > 0.
-The condition "Q > 0" is the analogue of κ < 1. A sufficient condition is **κ_c := 2π‖μ₋‖_{L^{3/2}(g)} / S_g < 1**, with
+Equality in the first inequality holds iff ĝ is flat. Conversely, if a u > 0 with Lu = 0, u → 1 exists, then Q is coercive.
+The condition "Q coercive" is the analogue of κ < 1. A sufficient condition is **κ_c := 2π‖μ₋‖_{L^{3/2}(g)} / S_g < 1**, with
 κ_c = (3/4)κ for Lemma B's κ = 8π‖μ₋‖_{L^{3/2}}/(3S_g). So κ < 1 implies κ_c < 1, and κ_c < 1 allows κ up to 4/3.
+
+**Correction to the Stage 1 post (reported, 2026-12-17).** The post and the first version of this file assumed only
+Q > 0 on C_c^∞. That is too weak: Q > 0 on C_c^∞ means inf Q(f)/‖∇f‖² ≥ 0, and the infimum can be exactly 0, attained by a ground state
+w ∈ Ḣ¹ with w ~ 1/r. Then no u → 1 exists (§3, critical case). The compactness step of the first version used "Q > 0" on Ḣ¹. Every
+number, threshold and control of §8 is unchanged: they locate where the infimum reaches 0, which is the same under either reading,
+and §8 never relies on a case with the infimum equal to 0.
 
 Status: *proved* (by hand, §2–§3) given the positive mass theorem for ĝ (Schoen–Yau 1979; Witten 1981 for spin) and the
 standard Lax–Milgram and maximum-principle steps of §3, which are sketched. Each algebraic step is also *checked symbolically*
@@ -48,20 +55,29 @@ The step "R̂ = 0 is scalar-flat, so R̂ ≥ 0" needs ĝ in the class where the 
 **Necessity** (*proved*). Suppose Lu = 0, u > 0. For f ∈ C_c^∞ put h = f/u. Then
 Q(f) = 8∫u²|∇h|² dV_g + ∫h² u Lu dV_g = 8∫u²|∇h|² dV_g,
 because ∇·(u h²∇u) integrates to zero (compact support) and Lu = 0. So Q(f) > 0 unless h is constant, which is not compactly supported.
+Since 1/C ≤ u ≤ C and ∇u ∈ L³ (u − 1 ~ 1/r), the identity extends to Ḣ¹ by density, and ‖∇f‖ ≤ C′‖∇h‖ gives Q(f) ≥ c‖∇f‖²: **u exists ⇒ Q coercive.**
 The pointwise identity 8|∇(uh)|² + R u²h² = 8u²|∇h|² + 8∇·(u h²∇u) + h² u Lu is *checked symbolically*, `alg` A5.
 
 **Sufficiency** (*proved* by hand, standard). Take R ∈ L^{6/5} ∩ L^{3/2}. By Hölder and the Sobolev inequality
 ∫|∇f|² ≥ S_g‖f‖₆², |∫Rf²| ≤ ‖R‖_{3/2}‖f‖₆² bounds Q on Ḣ¹. If Q(f) ≥ c‖∇f‖² (coercive), Lax–Milgram gives a unique v ∈ Ḣ¹ with
 Q(v, φ) = −∫Rφ dV for all φ, so u = 1 + v solves Lu = 0 weakly. Test with u⁻ = max(−u, 0) ∈ Ḣ¹ (the set {v < −1} has finite measure
 since v ∈ L⁶): Q(u⁻) = 0, so u⁻ = 0 by coercivity. Then u ≥ 0, and Harnack (u ≢ 0 since u → 1) gives u > 0. Since R ∈ L^{3/2},
-the form ∫Rf² is compact on Ḣ¹, so Q > 0 on C_c^∞ implies Q coercive (the infimum of Q(f)/‖∇f‖² over ‖∇f‖ = 1 is attained or equals 8,
-and it is not 0 if Q > 0). I did not write this compactness step out in full. It is the standard one for L^{3/2} potentials.
+the form ∫Rf² is compact on Ḣ¹, so Q > 0 on Ḣ¹∖0 implies Q coercive (the infimum of Q(f)/‖∇f‖² over ‖∇f‖ = 1 is attained or equals 8,
+and it is not 0 if Q > 0 on Ḣ¹∖0). I did not write this compactness step out in full. It is the standard one for L^{3/2} potentials.
 
-**Sobolev sufficient condition** (*proved*). Q(f) ≥ 8‖∇f‖² − 16π‖μ₋‖_{3/2}‖f‖₆² ≥ (8 − 16π‖μ₋‖_{3/2}/S_g)‖∇f‖². So κ_c < 1 gives Q > 0.
+**Critical case** (*argued*; the radial version is *checked symbolically*, `berger` B7). Q > 0 on C_c^∞ does not suffice. Take (S³, g₂), the
+Berger metric with T = 2, which has R = 8 − 2T² = 0 (`berger` B1). Let G > 0 solve −ΔG = δ_p − 1/V (V the volume; a constant is added so that G > 0), G = 1/(4πρ) + a + O(ρ).
+Then ĝ = G⁴g₂ on S³∖p is AF with R̂ = G⁻⁵(−8ΔG) = −8G⁻⁵/V ≤ 0. Because Q_ĝ(f) = Q_{g₂}(Gf) = 8∫|∇(Gf)|² and Gf is not constant for f ≠ 0,
+Q_ĝ > 0 on C_c^∞(S³∖p). The function w = 1/G ~ 4πρ ~ 1/r has Q_ĝ(w) = Q_{g₂}(1) = 0. A solution u → 1 of L̂u = 0 would give U = Gu with
+ΔU = 0 off p and U = 1/(4πρ) + O(1), so ΔU = −δ_p and ∫_{S³}ΔU = −1, which the divergence theorem on a closed manifold forbids. So no u exists, with Q > 0 on C_c^∞.
+The regularity of G at p and of ĝ's end is not written out. The radial case is exact: R_c = −24(1+r²)⁻² on ℝ³ has the ground state
+w = (1+r²)^−½ and the second solution y₂ = w(r − 1/r), which tends to 1 at ∞ and to −∞ at 0 (so no regular solution tends to 1).
+
+**Sobolev sufficient condition** (*proved*). Q(f) ≥ 8‖∇f‖² − 16π‖μ₋‖_{3/2}‖f‖₆² ≥ (8 − 16π‖μ₋‖_{3/2}/S_g)‖∇f‖². So κ_c < 1 gives Q coercive.
 Lemma B's κ (sobolev_bound.py: κ₀ = 4π‖μ₋‖/S_g, κ = 2κ₀/3) gives κ_c = κ₀/2 = (3/4)κ.
 
 **Conformally flat data** (*proved*). g = ψ⁴δ with ψ > 0, ψ → 1. Conformal covariance L_{φ⁴g}(φ⁻¹f) = φ⁻⁵L_g f with g = δ and f = 1 gives
-L(ψ⁻¹) = ψ⁻⁵ L_δ(1) = 0 (*checked symbolically*, `alg` A1). So u = ψ⁻¹ > 0 and Q > 0 always: **the condition is never binding on the
+L(ψ⁻¹) = ψ⁻⁵ L_δ(1) = 0 (*checked symbolically*, `alg` A1). So u = ψ⁻¹ > 0 and Q is coercive always: **the condition is never binding on the
 phantom stars and shells, for every |M| for which g is a metric (ψ > 0).** κ_c < 1 can still fail there (it does, §8). The bound is then
 an equality, M = ∫μψ⁻¹dV_g = ∫μψ⁵d³x = ∫μ̃ d³x, with m(ĝ) = 0 since ĝ = (ψ⁻¹ψ)⁴δ = δ.
 
@@ -92,7 +108,7 @@ Nothing here is a claim that a result is new. What I read, and what it says abou
   metric to Schoen–Yau 1979, which I did not read. They state it for R ≥ 0. Theorem C takes R of either sign, with the positivity of u as the
   one hypothesis. I make no claim about whether the signed version is in print: the sources that would settle it (Schoen–Yau 1979,
   Cantor–Brill 1981, Maxwell 2005) were not read. The six searches in `notes/literature.md` found none.
-- **The existence condition** Q > 0 is Yamabe-positivity of the AF class. Chen–Wang Proposition 3.2 states: on a C^{k+α}_{−τ} AF
+- **The existence condition** Q coercive is Yamabe-positivity of the AF class (Q > 0 on C_c^∞ alone is weaker, §3). Chen–Wang Proposition 3.2 states: on a C^{k+α}_{−τ} AF
   manifold, Y(M,[g]) > 0 iff the class contains a scalar-flat AF metric φ⁴g with φ − 1 ∈ C^{k+α}_{−τ}. They cite Cantor–Brill 1981,
   Maxwell 2005 and Dilts–Maxwell 2018 for it, none of which I read. §3's necessity and Sobolev sufficiency are derived here independently.
 - **Brill's equation** is the case ĝ = Brill of the reduction in §4. I did not read Brill 1959 and make no claim about what it contains.
