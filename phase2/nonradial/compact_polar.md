@@ -559,6 +559,14 @@ the balance, the factor 4 and the rate formula. The four gaps (the tail fraction
 A.4, F moving with the current, three checks without a mutation) are #576. Paper II now names the static frame and
 Regge–Wheeler gauge, and says the tail beyond R_E was not computed.
 
+*Update from #576 (`energy569.md`, "Update from #576"):*
+- **Closed:** a > w is now hypothesis Ha, checked on both snapshots (smallest a beyond the edge 1.0157 and 1.0861, ω ≈ 0.43).
+  T0, T1 and C2 have mutations, and `energy569_star_mirror.py` reproduces its stored output on the Mac.
+- **Held:** the scalar tail estimate gives τ_E ≤ 9.0e-6 of |E| at all 21 modes, which would leave the 0.8 % unchanged.
+  Two of its controls fire, though: SH at 10 of 21 modes (up to 3.2e-3, bar 1e-3; probable cause the metric source of the
+  scalar rows, not established) and RR at 110l2n3 and 130l4n4 (roundoff-grown fast sideband in #557's E). So the estimate is
+  not used, and Paper II keeps "was not computed", until #577 finds SH's cause.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
