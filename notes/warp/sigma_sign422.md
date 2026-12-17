@@ -31,7 +31,7 @@ between −0.99994 and −1.70e-2. One declared check fails: `members_A` on 10 c
 | Σ on J, class A (g < 0, 0 < f < 1) | Σ < 0 on J except at most one point η_z = the zero of φ₂, where Σ has a zero of even order (Theorem 2 (iii)); η_z exists before every F → 0 end | **proved** (the F → 0 ends are #374's **numerical evidence**) |
 | η_z on #374's 90 class A sides | one zero of φ₂ on each, route A (#374's scipy flow) and route C (the crate) within 1.5e-13; \|Σ\|/scale there ≤ 3.5e-15 (A, double), ≤ 1.4e-27 (C, 40 digits on double-double states); \|η_z\| from 3.3e-4 to 3.53, 0.18 to 0.67 of \|η_end\| | **numerical evidence** (`routes_z2` passes; `members_A` **FAILS** on 10 sides, the place of the flat maximum, §4) |
 | margin max Σ/scale on 376 sides | class P −0.99994 to −1.88e-2, class B −0.977 to −1.70e-2; class A −3.5e-15 to +2.3e-15 (0 to roundoff) at η_z | **numerical evidence** (`members_A`) |
-| planted tangential zero through the same margin code | found at 2.8e-16 within 9.2e-10 of the planted η = 1/2; the two near misses match the 50-digit maxima to 2e-7 relative | **numerical evidence** against exact truth (`planted_tangent`) |
+| planted tangential zero through the same margin code | found at 2.8e-16 within 9.2e-10 of the planted η = 1/2; the two near misses (±6.89e-7) match the 50-digit maxima to 2e-8 relative | **numerical evidence** against exact truth (`planted_tangent`) |
 
 ## 1. Variables and two identities
 
@@ -142,11 +142,12 @@ Margins (`checks_01.log`, the stdout of record, has the 376 rows):
 | A | F → 0 | 90 | −3.5e-15 | 4.4e-17 | 2.3e-15 |
 
 The smallest P and B margins are at the fold ends of (0.5, ±0.01) and their mirrors (−1.88e-2, at the fold) and inside the fold sides of (8, ∓30)
-(−1.70e-2 at 0.64 of η_end). Route A's N drift is at most 3.8e-13 on all sides. q sign F(0) < 0 and the predicted sign of ℓ₁ hold on every class A and B
+(−1.70e-2 at 0.64 of η_end). Route A's N drift is at most 3.8e-13 on all sides. q·sign F(0) < 0 and the predicted sign of ℓ₁ hold on every class A and B
 sample with |η| ≥ 1e-4 and |F″| ≤ 10⁶.
 
 φ₂ zeros: every class A side has exactly one, before its F → 0 end, and route C finds the same one on all 90 sides (worst |η_A − η_C| = 1.5e-13).
-The 98 class B sides also have one zero of φ₂ each, with Σ/scale between −0.98 and −0.017 there: in region ℓ₁ < 0 a zero of φ₂ is not on Z₂.
+The 98 class B sides also have one zero of φ₂ each, with Σ/scale between −0.9993 and −1.77e-2 there: where ℓ₁ < 0 a zero of φ₂ is not on Z₂.
+No class P side has one (s > 0 there).
 On (0.5, −1), plus side, route C gives Σ = −2.07e-8, −2.07e-10, −2.07e-12 at η_z(1 ± 10⁻⁴, 10⁻⁵, 10⁻⁶), so the zero has order 2 there
 (`dev/S_near_z_dev.log`, numerical evidence).
 
@@ -163,7 +164,7 @@ all 376 sides.
 (−5536/10125, 1024/10125, −8704/10125) solve s(1/2) = −32/45, τ(1/2) = 256/405, Q′(1/2) = 0, three linear equations. So Q(1/2) = Q′(1/2) = 0
 exactly, Q″(1/2) = 5.349 > 0, and Σ has an exact tangential zero at η = 1/2 with Σ < 0 near it. Through route A's flow with N = F″ − F_pl″(η) and
 the same margin code, the margin is 2.8e-16, placed at 0.4999999991 (9.2e-10 off). The near misses c(1 ± 1e-4) have Q(1/2) = ∓3.62e-6. Their
-margins +6.887570e-7 and −6.888942e-7 equal the 50-digit maxima +6.887569839e-7 and −6.888941841e-7 to 2e-7 relative. `planted_phi2`:
+margins +6.887570e-7 and −6.888942e-7 equal the 50-digit maxima +6.887569839e-7 and −6.888941841e-7 to their 7 printed digits (2e-8 relative). `planted_phi2`:
 F = 1/2 − η + η³/5, the zero of φ₂ located to 5.6e-17 of the exact root 0.245035263465444 of its numerator.
 
 | check | what it tests | control `--mutate=` | the control's change |
@@ -177,7 +178,23 @@ F = 1/2 − η + η³/5, the zero of φ₂ located to 5.6e-17 of the exact root 
 | `members_A` | route A on 376 sides: margin ≤ 1e-12; class A: one φ₂ zero at most, Σ/scale ≥ −1e-12 there, margin place at it; P and B: margin < −1e-9; q < 0 and the sign of ℓ₁ on A and B | `margin-sigma` | the monomial −2F′⁴η² of Σ with −1.99 in the margin code |
 | `routes_z2` | route C on the 90 class A sides: zero counts and places against A within 1e-8, \|Σ\|/scale ≤ 1e-12 | `crate-phi2` | route C's φ₂ with 2(1 + 10⁻⁶) |
 
-ZZ_CONTROLS
+Each control ran once (`record/ctl_NAME.log`), with all 8 checks and the member checks on a control subset of 12 route A sides (4 P, 6 A, 2 B)
+and 4 route C sides. All 8 exit 1:
+
+| control | failed | the computed effect |
+|---|---|---|
+| `id-l2` | `ident` | (I2) leaves terms |
+| `ineq-sq` | `ineq` | the second square is no longer an identity |
+| `z2-q` | `zeros` | the shifted Z₂ is not on N = 0 |
+| `lead-a2` | `lead0` | a₃ = g(4f²g² + f² + 2g²)/(6f²(f² − 1)), and ℓ₁'s η³ coefficient is no longer 2fg/(f² − 1) |
+| `margin-grid` | `planted_tangent` | the 1.02 grid reads −5.9e-6 at 3.4e-3 from the planted zero. It reads −5.3e-6 on the near miss whose true maximum is +6.9e-7 |
+| `phi2-loc` | `planted_phi2` | 1.1e-4 off the exact zero |
+| `margin-sigma` | `members_A`, `planted_tangent` | margins up to +8.4e-4 on the class A control sides. The planted check shares the margin code |
+| `crate-phi2` | `routes_z2` | route C's zeros move by up to 2.9e-7 from route A's on 3 of the 4 sides |
+
+The checks of record (`record/checks_01.log`, equal to the first part of `sigma_sign422_output.txt`): 7 of 8 pass, exit 1, with `members_A` failing as
+described in §4. Compute: route A 1080 s over 376 sides, route C 227 s over 90 sides, checks 1 min, controls about 1 min each. All ran on the Mac
+at nice 10, at most 2 processes.
 
 ## 6. What is proved, and what is assumed
 
