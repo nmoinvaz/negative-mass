@@ -110,14 +110,16 @@ zero-energy partner of this factorisation,
 \phi_0=\frac{1}{\psi_0}=\frac{cr-6}{\chi(r)},\qquad A\phi_0=0,\qquad \Hhat\phi_0=0,
 \end{equation}
 appears in Ref.~\cite{DG2009} as the state ``missing in the spectrum'' of the supersymmetric partner. It is the object
-on which everything below rests. Figure~\ref{fig:vhat} shows $\Vhat$: it is negative only on a thin shell just outside
-$r_s$, and when lengths are scaled by $c$ and energies by $k^2$ the shell is nearly independent of $\ell$.
+on which everything below rests. Figure~\ref{fig:vhat} shows $\Vhat$. For every $\ell\ge2$ it is negative on exactly one interval
+$(r_{\rm low},r_{\rm neg})$ (proved), which begins just outside $r_s$ and ends near $1.6\,r_s$: $c\,r_{\rm low}\to6.1688$ and
+$c\,r_{\rm neg}\to9.6360$ as $\ell\to\infty$. When lengths are scaled by $c$ and energies by $k^2$ the interval is nearly
+independent of $\ell$.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.48\textwidth]{fig1_vhat.pdf}
 \caption{The regularised potential $\Vhat$ for $\ell=2,3,4$, in the scaled radius $\rho=cr/|M|$. Shaded: $\Vhat<0$,
-which occurs only on a shell just beyond $r_s$ ($\rho=6$). With radius scaled by $c=(\ell+2)(\ell-1)$ and the
+which occurs on one interval beginning just beyond $r_s$ ($\rho=6$). With radius scaled by $c=(\ell+2)(\ell-1)$ and the
 potential by the eigenvalue scale $k^2$, the curves nearly coincide.}
 \label{fig:vhat}
 \end{figure}
@@ -298,7 +300,9 @@ the author's machines. Their results were then checked as follows:
 \item \emph{Starting points.} Published results were re-derived before use, exposing a sign misprint in
 Ref.~\cite{DG2009} and the discontinuous mode of Ref.~\cite{GHI2005}.
 \item \emph{Proofs.} Every identity behind Lemma~\ref{lem:props} and Theorems~\ref{thm:one}--\ref{thm:trunc} was verified
-in exact arithmetic (SymPy), and the predicted mode counts were confirmed by a 1000-case spectral scan.
+in exact arithmetic (SymPy), and the predicted mode counts were confirmed by a 1000-case spectral scan. The shape of
+$\Vhat$, one interval of negativity for every $\ell$, rests on a hand proof whose polynomial positivity was checked in
+exact rational arithmetic and then rechecked step by step with separately written code.
 \item \emph{Review.} A literature search preceded every novelty claim; the zero mode $\phi_0$ is credited to
 Ref.~\cite{DG2009}.
 \end{itemize}

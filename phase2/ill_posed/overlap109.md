@@ -32,7 +32,7 @@ From dg_proof (status there in brackets):
 - P1, P2 [*proved*, reviewed #104]: V > 0 and V_x < 0 on (r_s, ∞).
 - §3 [*proved*; T1, T2 reviewed in #138]: g = −κ_c > 0 on (r_*, ∞).
 - Theorem 3 [*proved*, reviewed #104]: V̂ < 0 on [r_*, r_neg), V̂ > 0 on (r_neg, ∞).
-- **Theorem 4 [*proved*, independent review pending, #571]: V̂ > 0 on (0, r_low), V̂ < 0 on (r_low, r_*], r_s < r_low.**
+- **Theorem 4 [*proved*, independently reviewed in #571]: V̂ > 0 on (0, r_low), V̂ < 0 on (r_low, r_*], r_s < r_low.**
   For l = 2..100 the same sign pattern is also the exact count of `shape105_sturm.py` (no zero of V̂ on (0, r_s], one in
   (r_s, r_*), one beyond). So every per-l number below (l ≤ 40) rests on those exact counts, and only the all-l statements
   rest on the hand proof of Theorem 4.

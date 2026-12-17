@@ -324,7 +324,7 @@ bracket (Ψ_{l+1} > 0 at the lower end of r_neg(l)'s) for l = 500..502.
   and (6, ∞) for every ε ≥ 0. With h = √(V/2): where V > 0 and W > 0, a zero of g − h (g > 0) crosses strictly upward
   and a zero of −g − h (g < 0) strictly downward, since there g′ = h² and 4h³ > |V_x|.
 - (0, 2]: N_Z < 0, so V < 0 and V̂ = 2g² − V > 0.
-- [2, 5]: Ψ > 0. With A = ρ√(2+ερ), B = 2√N_Z, AN − BX = Σ aₙρⁿ(A kₙ − B), kₙ = 1 + n(6/ρ − 1). A kₙ − B ≥ A k₁ − B > 0
+- [2, 5]: Ψ > 0. Where N_Z ≤ 0 (on [2, ρ_z), ρ_z ∈ (2.38, 2.66)) this is T1. Elsewhere, with A = ρ√(2+ερ), B = 2√N_Z, AN − BX = Σ aₙρⁿ(A kₙ − B), kₙ = 1 + n(6/ρ − 1). A kₙ − B ≥ A k₁ − B > 0
   and aₙ ≥ 0 for n ≥ 4, so AN − BX ≥ A N₅ − B X₅ (sums to n = 5, the same polynomials in (ρ, ε) for every l), and
   N₅ > 0, Ψ₅ = ρ²(2+ερ)N₅² − 4N_Z X₅² > 0 on [2, 5] × [0, 1/4] by their exact Bernstein coefficients.
 - [5, 6): V > 0, g − h > 0 at ρ = 5, and zeros of g − h cross upward, so V̂ > 0.
@@ -333,7 +333,7 @@ bracket (Ψ_{l+1} > 0 at the lower end of r_neg(l)'s) for l = 500..502.
 - (r_s, r_*): sign V̂ = sign(−g − h), positive near r_s, −h < 0 at r_*, and every zero crosses downward: one zero,
   simple. ∎
 
-Status: *proved* (by hand; independent review pending, #571), with the polynomial positivity and the identities *checked symbolically*
+Status: *proved* (by hand; independently reviewed in #571, `review_shape105.md`: every step confirmed, no error), with the polynomial positivity and the identities *checked symbolically*
 (`shape105_proof.py`; exact rationals, sympy 1.14.0). Controls: the tail step against the exact X_l in floating point
 (l = 2..30, 50, 100, 300); a planted toy V = 2/y² + 1. Exact counts (`shape105_sturm.py`) agree for l = 2..100: no zero
 on (0, r_s], one in (r_s, r_*), one beyond (Descartes' rule and exact signs; sympy's isolation for every l; Sturm
@@ -435,12 +435,12 @@ Status: *certified*, with Theorem L's reading. (c·r_low − ρ_low)·c = 0.1735
     every l ≥ 5 (certified brackets to l = 3000, Theorem M beyond l = 500). So r_neg ≈ 9.636/((l+2)(l−1)) and r_* ≈ 8.486/((l+2)(l−1)) are limits.
   - *numerical evidence*: the next coefficients, c·r_* ≈ ρ_* + 3.5155/c and c·r_neg ≈ ρ_neg + 5.8394/c (certified only as the bounds 3.709/c and
     6.101/c for l ≥ 500).
-  - *proved* (independent review pending, #571): for every l ≥ 2, V̂ > 0 on (0, r_s] and V̂ has exactly one zero in
+  - *proved* (independently reviewed in #571): for every l ≥ 2, V̂ > 0 on (0, r_s] and V̂ has exactly one zero in
     (r_s, r_*), so exactly two sign changes on (0, ∞) (Theorem 4).
   - *certified*: c·r_low → ρ_low = 6.168809367… (Theorem 4L, rate 12241/c for l ≥ 562).
 - **Not proven:** monotonicity of c·r_low in l beyond l = 100 (exact for l = 2..100), and the coefficient 0.1736 of
   c·r_low ≈ ρ_low + 0.1736/c (*numerical evidence*). The certified parts of §4.2–4.5 had an independent review in #104
-  (§4.7); Theorem 4 has not had one yet (#571).
+  (§4.7); Theorems 4 and 4L had one in #571 (`review_shape105.md`), which confirms every step.
 - **Caveat on scope:** these are statements about Ĥ. Their meaning for Zerilli/metric perturbations relies on DG's
   intertwining equivalence, which is not re-proved here. V itself agrees with four published forms of the Zerilli
   potential at M = −1 (#142), and it is derived from the linearized Einstein equations on r ≠ r_s, for s ≠ 0 in

@@ -26,7 +26,7 @@ Status words follow AGENTS.md (*proved*, *checked symbolically*, *certified*, *c
 | B3 | smooth data with no solution for any t > 0 | 𝓗^{−s} (all s) | *proved* |
 | B4 | well-posed iff the data weight is ≳ cosh ω_l t | weights e^{ω_l T} → 𝓗⁰ | *proved* |
 | C | uniform energy bound for data in {x ≥ x₁}, t < x₁ | energy norm ℰ | *proved* given Theorem 3 and certified r_neg → 0, plus finite speed (standard, not re-proved) |
-| D | after t = x₁ the growth is e^{ω_l(t−x₁)}, onset → x₁ | L²(dx) | overlap bound ln a_l ≥ −ω_l x₁ − ½ ln ω_l − K and the growth bracket *proved* for x₁ ≥ x_neg(l), given Theorems 1, 3 and 4 (4: review pending, #571) and the certified c·r_*, c·r_neg (`overlap109.md`; independent review pending, #574); approach from above *numerical evidence* |
+| D | after t = x₁ the growth is e^{ω_l(t−x₁)}, onset → x₁ | L²(dx) | overlap bound ln a_l ≥ −ω_l x₁ − ½ ln ω_l − K and the growth bracket *proved* for x₁ ≥ x_neg(l), given Theorems 1, 3 and 4 (4: independently reviewed in #571) and the certified c·r_*, c·r_neg (`overlap109.md`; independent review pending, #574); approach from above *numerical evidence* |
 | E | star, κ ∈ [0, ∞]: ‖C_l‖ ≤ cosh Ωt for all l, Ω < ∞ | 𝓗^s → 𝓗^s, all s | *proved* given Theorem 2 and the certified bound c·r_* ≤ 9.1152; checked l ≤ 60 |
 | F | the same for the metric perturbation | metric Sobolev | *argued* (§7) |
 
@@ -134,8 +134,8 @@ so ln a_l = −ω_l x₁ − ½ ln ω_l + O(1). A smooth bump on [0.004, 0.006] 
 (G ≤ 1.05 required), the spectral bracket a_l cosh ω_l t ≤ G ≤ √(a_l² cosh² + 1) holds at all 20 times, the slope of ln G
 after 1.5x₁ equals ω_l to 1%, and the onset time −ln a_l/ω_l is 1.16, 1.16, 1.135, 1.106 x₁, decreasing toward x₁.
 
-**Overlap bound** (*proved*, `overlap109.md` Theorem O and Corollary U, given Theorems 1, 3 and 4 of dg_proof (Theorem 4's
-review is pending, #571; for l ≤ 100 its sign pattern is also the exact count of `shape105_sturm.py`) and the certified
+**Overlap bound** (*proved*, `overlap109.md` Theorem O and Corollary U, given Theorems 1, 3 and 4 of dg_proof (Theorem 4 was
+independently reviewed in #571; for l ≤ 100 its sign pattern is also the exact count of `shape105_sturm.py`) and the certified
 c·r_* ≤ 9.1152, 9.6359 ≤ c·r_neg ≤ c·r_neg(L₀)). Let h ≥ 0 be supported in [x₁, ∞), l ≥ L₀ and x₁ ≥ x(ρ_e(L₀)/c), where
 ρ_e(L₀) ≥ c·r_neg(L₀). Then ln a_l ≥ −ω_l x₁ − ½ ln ω_l − K(L₀) + ln(ω_l ∫h e^{−Q₁(x−x₁)}dx), with Q₁² = ω_l² + P(l),
 P(l) = 16(l²+l)(2+s)/s³ + 16/x₁² ≥ sup_{x≥x₁} V̂_l (s = √(2x₁), c·s ≥ 12), and K(6) = 5.972, K(40) = 3.838,
@@ -223,8 +223,8 @@ A bounded operator maps null sequences to null sequences, so **no sequence of da
 - Boundary condition. The result is for the DG self-adjoint dynamics (H2). dg_spectrum finds that cut-offs at R → 0 with κx_R > −1/2 give the same modes
   (*numerical evidence*), so the rates ω_l are robust within that class.
 - Hypotheses beyond this note. Theorem 1, Theorem 2 and the certified §4 results of dg_proof (independently reviewed in
-  #104) support C, D and E. D's overlap bound (`overlap109.md`) also uses Theorem 4 (dg_proof §4.6, *proved*, independent
-  review pending, #571), through the shape of ψ_l (increasing up to x_low, its maximum in (x_low, x_neg)); for l ≤ 100
+  #104) support C, D and E. D's overlap bound (`overlap109.md`) also uses Theorem 4 (dg_proof §4.6, *proved*, independently
+  reviewed in #571), through the shape of ψ_l (increasing up to x_low, its maximum in (x_low, x_neg)); for l ≤ 100
   the same sign pattern is the exact count of `shape105_sturm.py`. A and B use only Theorem 1.
 - Even parity only, linear only, no matter fields. The sectors l = 0, 1 are finitely many and cannot affect boundedness in l. Time is the Schwarzschild t, so "t > x₁" is in the static frame.
 - Novelty is not claimed. No literature check was made for this note.
