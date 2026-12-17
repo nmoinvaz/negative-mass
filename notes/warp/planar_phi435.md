@@ -18,10 +18,11 @@ the sign of H′J, at some s in every interval just above it. The same holds wit
 ΔH = 0, and at the opposite corner (h₀, j₁) with the pair (H, J′), or (H′, J) when ΔJ = 0, for Φ − ΔHΔJ. Since Φ′ ≡ 0
 needs ΔHΔJ = 0 and then Φ ≡ 0, any one of the four conditions excludes Φ′ ≡ 0 unless K ≡ 0. Nothing is assumed about
 the amplitude or about focusing. The live data of #170 §4 meet three of the four conditions at every ε, and the corrected
-data of #170 P7 meet one of them. So for both, Φ takes both signs and there is no global chart at any amplitude.
+data of #170 P7 meet one of them. So for both, θ_∞ = 2Φ′ takes both signs and there is no global chart at any
+amplitude.
 Before, this was known for small ε (Corollary A2) and at ε = 0.05 from the numerical θ_∞.
 
-**(b) An exact area sum rule (Proposition H, proved; steps checked symbolically; planted check N1 to 1.5e-12).** With q
+**(b) An exact area sum rule (Proposition H, proved; steps checked symbolically; planted checks N1a, N1b).** With q
 as time, a geodesic is a trajectory of the one-degree-of-freedom Hamiltonian −e^{2H(p)J(q)}/Z, Z = e^ℓ. For every q,
 ∫(e^ℓ − 1) dP = ∫^q (e^{2ΔH J} − 1) dq′ over the curve of all geodesics at time q, with no assumption on focusing.
 Consequence (Corollary H1): Φ ≡ 0 with ΔH = 0 needs ∫(e^{2ΔJ H(p)} − 1) dp = 0, and with ΔJ = 0 needs
@@ -151,7 +152,7 @@ Let P(q, p₀), ℓ(q, p₀) be their p and ℓ at time q. For every q,
 
     B(q) := ∫ (e^{ℓ(q, p₀)} − 1) ∂P/∂p₀ dp₀ = ∫_{q₀}^{q} (e^{2ΔH J(q′)} − 1) dq′.
 
-Nothing is assumed about focusing: ∂P/∂p₀ may change sign (it reaches −14.8 in N1).
+Nothing is assumed about focusing: ∂P/∂p₀ may change sign (it reaches −80 in N1b).
 
 *Proof.* At fixed q the integrand vanishes outside a compact set of p₀: for p₀ > h₁ the geodesic stays in p > h₁, where
 H′ = 0, so ℓ = 0; for p₀ < h₀ − (q − q₀)e^M it is still in p < h₀ at time q (Lemma 1). B(q₀) = 0. Differentiating,
@@ -222,7 +223,43 @@ measure how far data are from Φ′ ≡ 0.
 
 ## 5. Checks and controls
 
-To be completed after the run of record.
+Criteria were fixed in the raw README (`negative-mass-raw/I435-mac/README.md`) before the run of record; the development
+runs that set them are listed there and in §8. Run of record: script 6ffb9aa, `run_01_checks.log` (stdout in
+[`planar_phi435_output.txt`](planar_phi435_output.txt)), 10 min of wall time at nice 10 on a loaded machine. From the
+worktree root:
+
+    nice -n 10 ~/Source/negative-mass/.venv/bin/python notes/warp/planar_phi435.py --no-controls
+
+| check | what | criterion | result |
+|---|---|---|---|
+| S1 | Christoffel symbols, p- and q-time geodesic systems | residuals 0 | pass, all 0 |
+| S2 | Hamilton's equations, flux identity, end values, dB/dq | residuals 0 | pass, all 0 |
+| S3 | parts identity, late-region ℓ, its limit, Z on the late curve | residuals 0 | pass, all 0 |
+| N0 | S″ against a difference of S′ | ≤ 1e-8 | pass, 1.6e-11 |
+| N1a | planted area rule, Theorem E data (right side ≠ 0) | ≤ 1e-9, spread ≤ 1e-10 | pass, 1.7e-13, spread 1.4e-13 |
+| N1b | planted area rule, bump (right side 0, focusing) | ≤ 1e-9, spread ≤ 1e-10 | **fail**, 3.6e-9 at q_f = 1.5, spread 3.6e-9 |
+| N2 | Φ/ε² against Φ₂ (no ODE) | ≤ 1e-3 at ε = 0.005, log2 ratio in [1.8, 2.2] | pass, 5.65e-4, 2.0000 |
+| N3 | corner signs of Theorem C, ε = 0.05, 0.5, 1; routes (a), (b) | signs as predicted, premise at 3 smallest x, ≤ 1e-9 | pass, all signs as predicted, 3.2e-10 |
+
+N1b at q_f = 0.5 and 3.0 met the criterion (2e-16, 2.1e-11); at q_f = 1.5, 800 panels gave B = −8.7e-8 against 0
+with scale 24.4, and 1600 panels agreed with 0 to about 1e-11 of the scale (the spread equals the error). N1B_CAUSE
+
+Controls, each run once (`run_02_controls.log`, same script):
+
+| `--mutate=` | check | exit | fired |
+|---|---|---|---|
+| metric-exp1 | S1 | 1 | yes (Γ^p_pp, Γ^q_qq wrong; dℓ/dp, q″ residuals nonzero) |
+| ham-sigma | S2 | 1 | yes |
+| late-sign | S3 | 1 | yes |
+| d2-drop | N0 | 1 | yes, 1.36 |
+| area-noflux | N1a | 1 | yes, relative difference 1.0 |
+| lin-shift | N2 | 1 | yes, 1.02 |
+| corner-flip | N3 | 1 | yes, every ε and corner |
+| area-exp2 | N1b | AREA_EXP2_EXIT | AREA_EXP2_FIRED |
+
+The values of N3 at the smallest distance scale as ε² between ε = 0.05 and 0.5 (1.975e-10, 1.975e-8): there the corner
+is in the linear regime. At ε = 1, DOP853 printed overflow warnings in exp for the corner (0, 7) batch; the
+steps were rejected and the two routes still agree to 3.5e-11.
 
 ## 6. What the code proves, and what is assumed
 
@@ -234,8 +271,8 @@ systems with ℓ = ln(w/√2) (S1); Hamilton's equations of h̃ = −e^{2σ}/Z, 
 dB/dq = e^{2ΔH J} − 1 (S2); d[H J(Q)] = H′J dp + HJ′ dq, the late-region ℓ and its limit, and Z on the late curve when
 Φ = ΔH = 0 (S3).
 
-*Numerical evidence:* N1 (the sum rule on Theorem E's data, where the right side is nonzero, and on the live data at
-ε = 0.5, which focus), N2 (Φ/ε² against its leading order, computed without the ODE), N3 (the predicted corner signs at
+*Numerical evidence:* N1a, N1b (the sum rule on Theorem E's data, where the right side is nonzero, and on a bump with
+ΔH = 0, whose geodesics focus), N2 (Φ/ε² against its leading order, computed without the ODE), N3 (the predicted corner signs at
 three amplitudes, and the two forms of Φ of Lemma 3 against each other).
 
 *Assumed:* the setup of #170 §1 (C^∞ data, H = J = 0 on (−∞, 0], compact supports of H′, J′); the covering facts of
@@ -283,8 +320,9 @@ for data with wild corners".
   (Φ runs from 0 to ΔHΔJ), not conversely. The question answered here is Φ′ ≡ 0 for data with ΔHΔJ = 0.
 - Two commit titles on the branch exceed the 72-character limit of AGENTS.md (a007dae, 78; 3195afd, 73). They were
   pushed before the length was checked and are not amended (pushed commits are not rewritten).
-- Development changes before the raw README (all in `I435-mac/dev`): N0's step and tolerance, N1's panel counts and the
-  dropped ε = 1 case, N2's amplitudes, N3's distances and tolerances, and rtol 1e-13 for N3's profile. Each is listed in
+- Development changes before the raw README (all in `I435-mac/dev`): N0's step and tolerance; N1's panel counts, the
+  dropped ε = 1 case, and the live data at ε = 0.5 replaced by a bump (cost: 11 min at 1000/2000 panels, spread
+  1.97e-10 at q_f = 3.5 against the spread tolerance 1e-10); N2's amplitudes, N3's distances and tolerances, and rtol 1e-13 for N3's profile. Each is listed in
   the raw README with the values that prompted it.
 
 ## 9. Recommended tasks

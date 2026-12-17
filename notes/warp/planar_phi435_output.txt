@@ -1,0 +1,44 @@
+# stdout of: nice -n 10 ~/Source/negative-mass/.venv/bin/python notes/warp/planar_phi435.py --no-controls
+# script 6ffb9aa, 2026-12-17 04:07 UTC; raw log negative-mass-raw/I435-mac/run_01_checks.log (exit 1: N1b failed)
+== S1 ==
+[PASS] S1: nonzero Christoffels as expected: True (bad []); dq/dp, dl/dp, q'' from the geodesic equation, q-time form: residuals [0, 0, 0, 0, 0]
+   (0.7 s)
+== S2 ==
+[PASS] S2: Hamilton equations of -exp(2 sigma)/Z, flux identity, end values, dB/dq: residuals [0, 0, 0, 0, 0, 0]
+   (0.1 s)
+== S3 ==
+[PASS] S3: d(H J(Q))/dp, chain rule, late-region l, its limit, Z on the late curve: residuals [0, 0, 0, 0, 0]
+   (0.0 s)
+== N0 ==
+[PASS] N0: max |S'' - D4 S'| = 1.605e-11 on (0, 1), max |S''| = 9.841e+00 (tolerance 1e-08)
+   (0.0 s)
+== N1a ==
+  E        q_f =  0.5: B_num = +7.350563124676e-01  B_exact = +7.350563124676e-01  rel diff 1.67e-15  spread 1.11e-16  scale 7.3506e-01  min dP/dp0 +0.9197
+  E        q_f =  1.0: B_num = +2.972417287060e+01  B_exact = +2.972417287060e+01  rel diff 1.17e-13  spread 1.16e-13  scale 2.9724e+01  min dP/dp0 +0.4374
+  E        q_f =  2.0: B_num = +1.187413041711e+02  B_exact = +1.187413041711e+02  rel diff 1.74e-13  spread 1.44e-13  scale 1.1874e+02  min dP/dp0 +0.1018
+[PASS] N1a: area sum rule, Theorem E data: worst |B_num - B_exact| / max(1, scale) = 1.74e-13 (tolerance 1e-09), worst panel spread 1.44e-13 (tolerance 1e-10)
+   (8.3 s)
+== N1b ==
+  bump     q_f =  0.5: B_num = +2.220446049250e-16  B_exact = +0.000000000000e+00  rel diff 2.22e-16  spread 5.55e-17  scale 3.8595e-01  min dP/dp0 +0.4860
+  bump     q_f =  1.5: B_num = -8.672963963674e-08  B_exact = +0.000000000000e+00  rel diff 3.56e-09  spread 3.56e-09  scale 2.4353e+01  min dP/dp0 -23.2509
+  bump     q_f =  3.0: B_num = +1.428396956271e-09  B_exact = +0.000000000000e+00  rel diff 2.08e-11  spread 2.06e-11  scale 6.8758e+01  min dP/dp0 -80.0191
+[FAIL] N1b: area sum rule, bump data (focusing): worst |B_num - B_exact| / max(1, scale) = 3.56e-09 (tolerance 1e-09), worst panel spread 3.56e-09 (tolerance 1e-10)
+   (526.7 s)
+== N2 ==
+  eps = 0.005: max |Phi/eps^2 - Phi_2| / max |Phi_2| = 5.6512e-04  (max |Phi_2| = 9.7672e-01)
+  eps = 0.01: max |Phi/eps^2 - Phi_2| / max |Phi_2| = 2.2606e-03  (max |Phi_2| = 9.7672e-01)
+[PASS] N2: relative error 5.651e-04 at eps = 0.005 (tolerance 0.001), log2 ratio 2.0000 (window 1.8 to 2.2)
+   (7.0 s)
+== N3 ==
+  eps = 0.05 BR: Phi at x = (0.2, 0.3, 0.4, 0.6, 0.8): +1.975e-10, +1.471e-07, +4.045e-06, +1.061e-04, +5.131e-04  (* premise fails)  predicted sign +: ok
+  eps = 0.05 TL: Phi - DH DJ at x = (0.2, 0.3, 0.4, 0.6, 0.8): -1.975e-10, -1.471e-07, -4.043e-06, -1.060e-04, -5.119e-04  (* premise fails)  predicted sign -: ok
+  eps = 0.05 profile: max Phi = +2.4423e-03 at s = -4.596, min Phi = -2.4423e-03 at s = +3.889; routes (a), (b) differ by 3.17e-10 of max |Phi|
+  eps = 0.50 BR: Phi at x = (0.2, 0.3, 0.4, 0.6, 0.8): +1.975e-08, +1.471e-05, +4.048e-04, +1.083e-02, +5.576e-02  (* premise fails)  predicted sign +: ok
+  eps = 0.50 TL: Phi - DH DJ at x = (0.2, 0.3, 0.4, 0.6, 0.8): -1.975e-08, -1.461e-05, -3.934e-04, -9.668e-03, -4.475e-02  (* premise fails)  predicted sign -: ok
+  eps = 0.50 profile: max Phi = +2.4694e-01 at s = -4.667, min Phi = -2.4766e-01 at s = +3.748; routes (a), (b) differ by 2.26e-11 of max |Phi|
+  eps = 1.00 BR: Phi at x = (0.2, 0.3, 0.4, 0.6, 0.8): +7.902e-08, +5.885e-05, +1.624e-03, +4.620e-02, +2.959e-01*  (* premise fails)  predicted sign +: ok
+  eps = 1.00 TL: Phi - DH DJ at x = (0.2, 0.3, 0.4, 0.6, 0.8): -7.892e-08, -5.736e-05, -1.463e-03, -3.150e-02, -1.359e-01  (* premise fails)  predicted sign -: ok
+  eps = 1.00 profile: max Phi = +1.4280e+00 at s = -4.596, min Phi = -9.9959e-01 at s = +2.475; routes (a), (b) differ by 3.53e-11 of max |Phi|
+[PASS] N3: corner signs at eps = (0.05, 0.5, 1.0), distances (0.2, 0.3, 0.4, 0.6, 0.8): as predicted where the premise holds, premise at the 3 smallest distances; routes (a), (b) agree to 3.17e-10 (tolerance 1e-09)
+   (53.4 s)
+== 7 of 8 checks passed in 596 s ==
