@@ -103,7 +103,7 @@ def diagnostics(r, y, Vf, eps=-1, rcut=None):
         return None
     R = r[-1]
     tailK = 4 * np.pi * g[-1] / (N[-1] ** 2 * R)             # int_R^inf 4 pi r^2 K dr for K = g/(r^4 N^2)
-    Madm = m[-1] - tailK
+    Madm = m[-1] + eps * tailK                 # m' = 4 pi r^2 eps K outside the support of V
     Nn = N / (N[-1] * np.exp(Madm / R))        # N at infinity from N = N_inf (1 - M/r)
     f = np.sqrt(1 - 2 * m / r)
     dVg = 4 * np.pi * r**2 / f
@@ -111,7 +111,7 @@ def diagnostics(r, y, Vf, eps=-1, rcut=None):
     Mk = -2 * trz(Nn * V * dVg, r)
     # m(R) - M = int_R^inf 4 pi r^2 K dr (eps = -1: m' = -4 pi r^2 K), so M = m(R) - tailK
     Em = trz(np.maximum(-mu, 0) * dVg, r) + (tailK if eps == -1 else 0.0)
-    Ep = trz(np.maximum(mu, 0) * dVg, r)
+    Ep = trz(np.maximum(mu, 0) * dVg, r) + (tailK if eps == 1 else 0.0)
     integ = 1 / (r * f) - 1 / r
     I = cumulative_simpson(integ, x=r, initial=0)
     lnrr = -(I[-1] - I) - Madm / R
@@ -119,6 +119,8 @@ def diagnostics(r, y, Vf, eps=-1, rcut=None):
     psi = np.sqrt(r / rho)
     G = 1.5 * trz((rho / r) ** 2 * (1 - f) ** 2 / f, r) + 1.5 * Madm**2 / R
     Wm = 4 * np.pi * trz(np.maximum(-mu, 0) * rho**2 / f, r) + (tailK if eps == -1 else 0.0)
-    Wp = 4 * np.pi * trz(np.maximum(mu, 0) * rho**2 / f, r)
+    Wp = 4 * np.pi * trz(np.maximum(mu, 0) * rho**2 / f, r) + (tailK if eps == 1 else 0.0)
+    if not all(np.isfinite(v) for v in (Mk, Madm, Em, Ep, Wm, Wp, G)):
+        return None
     return dict(r=r, m=m, N=Nn, g=g, K=K, V=V, mu=mu, f=f, rho=rho, psi=psi, Mk=Mk, Madm=Madm, Em=Em, Ep=Ep,
                 G=G, Wm=Wm, Wp=Wp, resid=Mk - (G + Wp - Wm), tailK=tailK, kmax=kmax)

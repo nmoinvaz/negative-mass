@@ -1087,3 +1087,69 @@ negative-mass-raw `I419-negative-mass-sprite1/`.
   rescaling of the box, which is a remark here, not something read in Miranda's text..
 - *Not checked.* The text of Miranda's note itself (no scan found); MathSciNet MR 0004775 (not opened); the pages
   306–312 of Brouwer's proof. No novelty claim is made for either result; the notes use both as classical hypotheses.
+
+## Static phantom-scalar solutions with one asymptotically flat end (#18)
+Read 2026-12-17 for `phase4/scalar_shell18.md` (Stage B). Text, PDFs and arXiv metadata of the three arXiv papers are in
+negative-mass-raw `I18-rpi5/lit/` (extracted with pdftotext). Equations below are numbered as printed. No novelty claim
+is made for anything in `scalar_shell18.md`; this section records what the closest papers contain.
+- **[Bro01] Bronnikov 2001**, "Spherically symmetric false vacuum: no-go theorems and global structure", PRD 64, 064013,
+  arXiv:gr-qc/0104092 v1, doi:10.1103/PhysRevD.64.064013 (INSPIRE 555934 and the arXiv record checked). Read in full (4 pp).
+  *Discrepancy with the task text:* the task gave this reference the title "Scalar fields as sources for wormholes and
+  regular black holes". That is the title of [Bro18] (Particles 1, 56, arXiv:1802.00098, entry above). The title of PRD 64,
+  064013 is the one printed here.
+  - Claim (abstract): "It is shown that a variable scalar field adds nothing to the list of possible structures with a
+    constant ϕ field, namely, Minkowski (or AdS), Schwarzschild, de Sitter and Schwarzschild — de Sitter." "the only
+    possible globally regular, asymptotically flat solutions are solitons with a regular center, without horizons and
+    with at least partly negative potentials V (ϕ)."
+  - Contains: the static equations (6)–(10) for the canonical sign only, in the gauge A·g_ρρ = −1. Theorem 1 (r″ ≤ 0 from
+    (8) excludes regular minima of r, horns and flux tubes). Theorem 2 (the horizon list, from (9), which has no kinetic
+    sign in it). Theorem 3 (no hair for V ≥ 0). Theorem 4 (a regular center, flat infinity and M > 0 need V partly
+    negative) with the proof (12)–(13), M = −∫ r²V dρ from the center to infinity. §4: "Otherwise Theorem 2 alone holds
+    ... r(ρ) is not necessarily monotonic, so that wormholes and horns are not forbidden", for a kinetic term of the
+    wrong sign.
+  - Printed errors, checked by hand: Eq. (7) prints (A′r²)′ = −r²V, but de Sitter (A = 1 − Vr²/3 for the action (1))
+    gives −2r²V, which is what (12) integrates and what [BF06] Eq. (4) prints. After (12) "A(ρ) behaves ... as 1 − 2M/ρ²"
+    should read 1 − 2M/ρ. (13) is right as printed.
+  - Does not contain: a solution; the phantom sign worked out beyond the one sentence in §4; any statement on V ≥ 0
+    with a phantom field and a regular center. By (13) such a solution has M ≤ 0, for either kinetic sign, since (13)
+    does not use ε. That is the Komar sign used in `scalar_shell18.md` (checked there, not read here).
+- **[BF06] Bronnikov & Fabris 2006** (entry above, read in full). Additions for #18, the static statements before the
+  examples: (B) "For ε = −1, on the contrary, no PLS can appear if V(φ) ≤ 0, and PLS with mass m > 0 require a potential
+  of alternating sign" (PLS = asymptotically flat with a regular center; stated without proof). (C) the no-hair theorem
+  for ε = −1 needs V ≤ 0 and r′ > 0 at and outside the horizon. Eq. (4) is (A′r²)′ = −2r²V, so m = −∫ r²V dρ for a PLS
+  as in [Bro01] (13).
+  - Does not contain: a PLS with ε = −1 and V ≥ 0 (existence or exclusion), or a bound on |m|. The explicit family
+    (9)–(14) has two ends (ρ → ±∞, Table I); its flat member with ρ₀ < 0 is a wormhole with an AdS far end, not a regular
+    center. Its V is of both signs for c ≠ 0 or ρ₀ ≠ 0 by (12); not computed further here.
+- **[Ell73] Ellis 1973**, "Ether flow through a drainhole: A particle model in general relativity", J. Math. Phys. 14, 104–118,
+  doi:10.1063/1.1666161. *Metadata verified* (INSPIRE 86797 and Crossref); the publisher page answered 403 (a bot
+  challenge) and no copy was found, so *the content is unverified*. What the papers read here say of it: [BF06] cites it
+  as [22] for the free massless phantom wormhole, "well known since the 70s", and writes the case c = ρ₀ = 0 of its family
+  (V ≡ 0, A ≡ 1, r = √(ρ² + b²), φ = √2 arctan(ρ/b), Eqs. (9)–(14)) as "the so-called Ellis wormhole". That has two
+  asymptotically flat ends. With V ≡ 0 a regular center has M = 0 by [Bro01] (13), then A ≡ 1, r = ρ − ρ_c and φ′ = 0
+  (by hand from (6), (8) there), so the V = 0 phantom has no one-ended member beyond Minkowski.
+- **[Bro73] Bronnikov 1973**, "Scalar-tensor theory and scalar charge", Acta Phys. Polon. B 4, 251–266. *Metadata verified*
+  (INSPIRE 87389: no DOI, no arXiv); no scan was found, so *the content is unverified*. [BF06] cites it as [24] next to
+  [Ell73] for the same wormholes ("Thus for a free massless phantom field wormhole solutions are well known since the
+  70s [22, 24]").
+- **[DFMS08] Dzhunushaliev, Folomeev, Myrzakulov & Singleton 2008**, "Non-singular solutions to Einstein-Klein-Gordon
+  equations with a phantom scalar field", JHEP 07 (2008) 094, arXiv:0805.3211 v3, doi:10.1088/1126-6708/2008/07/094
+  (INSPIRE 786336 and the arXiv record checked). Read: all of §I–II and the start of §III; the perturbation equations (22)–(24)
+  and the end of the stability section were not read, so its instability claim is taken from the abstract.
+  - Claim (abstract): "the 4D Einstein-Klein-Gordon equations with a phantom scalar field ... has non-singular,
+    spherically symmetry solutions". "A stability analysis on these solutions indicates they are unstable." Text: "it has
+    an overall negative mass"; "Physically this makes sense since a field which is phantom everywhere in space could not
+    form some static spherically symmetric configuration but would disperse."
+  - Contains: the static equations (9)–(12) in the Schwarzschild-like gauge; a one-parameter family in Λ = κ/m² for the
+    Mexican-hat potential V = −m²φ²/2 + κφ⁴/4 (Eq. 3), regular center, φ(∞) = 0 (a maximum of V), M̃(∞) < 0 at all ten
+    Λ of Table I (−23.86 at Λ = 0.1 to −7.5e-4 at Λ = 1000, fit const/Λ^1.25), the equation of state w(x) with w ≤ −1 for
+    x < x* ≈ 0.4 and mostly w > −1/3 beyond it (a dip to w = −1 near x ≈ 17 at Λ = 0.3), and the tail φ ∝ e^{−x}/x.
+  - From Table I and Eq. (3), `phase4/scalar_shell18_lit.py` (exit 0, output `scalar_shell18_lit_output.txt`; the
+    `--mutate=flip` run exits 1): V(φ(0)) > 0 at all ten rows (Λφ(0)² from 5.09 to 18.80, above the zero at 2), and V < 0
+    in the tail where φ → 0. So V is positive in the core and negative in the tail, and M < 0 by [Bro01] (13) means the
+    positive part outweighs the negative part.
+  - Does not contain: V ≥ 0 anywhere; initial data or shells; the ratio of |M| to the negative energy of the field; the
+    positive-mass or energy-condition analysis (none of the dominant energy condition, ADM positivity or Lemma-A′-style
+    bounds is mentioned in the parts read).
+- *Not read for this purpose.* [Bro18] beyond the passages listed in its entry; the references listed in [DFMS08] §I for
+  ghost and phantom stars ([6] there, [20]–[25]).
