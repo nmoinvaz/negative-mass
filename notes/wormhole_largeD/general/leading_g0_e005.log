@@ -1,0 +1,5 @@
+real roots: []
+no real root; complex roots (Im omega > 0): [(-0.07492081259045122+0.22005340405899523j)]
+gamma1 = 0.0, eps2 = 0.05: y_th = 0.000000, nu_th = -0.000000, nu_ends = [0.06299672997226154, 0.06299672997226154]
+  omega = -0.074920812590+0.220053404059j  -> W_th a ~ (D-3) sqrt(omega) = (D-3) * 0.2806572531+0.3920322771j (growth 0.2806572531, oscillation 0.3920322771)
+  upper/lower path determinant at the root: 1.4e-16, 2.7e-13

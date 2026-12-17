@@ -1,0 +1,4 @@
+real roots: [0.5890457604393886]
+gamma1 = 0.5, eps2 = 0.0: y_th = 0.463648, nu_th = 0.231824, nu_ends = [-0.7853981633974482, 0.7853981633974484]
+  omega = 0.589045760439  -> W_th a ~ (D-3) sqrt(omega) = (D-3) * 0.7674931664+0.0000000000j
+  upper/lower path determinant at the root: 1.2e-13, 1.2e-13
