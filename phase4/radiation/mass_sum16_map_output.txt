@@ -1,0 +1,28 @@
+PASS B1 particle 1: s mu -> -2 m^(i) (m^(i) = a_i/A_i)  m_ext = 0.027907815282571902643  a_i/A_i = 0.027907815282571902643  rel -4.13e-40
+PASS B1 particle 1: finite part psi_e = eps/(2 h1)  psi_e = 0.11538461538461538462  closed form 0.11538461538461538462  rel 3.91e-81
+PASS B1 particle 2: s mu -> -2 m^(i) (m^(i) = a_i/A_i)  m_ext = -0.024476773194918952768  a_i/A_i = -0.024476773194918952768  rel -6.13e-40
+PASS B1 particle 2: finite part psi_e = -eps/(2 h2)  psi_e = -0.15  closed form -0.15  rel -1.15e-80
+PASS B2 axis inside: lambda + mu = 0  -2.39e-153
+PASS B2 axis gap: lambda + mu = 0  -7.64e-152
+PASS B2 axis outside: lambda + mu = 0  -9.55e-153
+PASS B2 axis near 1 (+): lambda + mu = 0  0.0
+PASS B2 axis near 1 (-): lambda + mu = 0  7.04e-133
+PASS B2 axis near 2 (+): lambda + mu = 0  7.04e-133
+PASS B2 axis near 2 (-): lambda + mu = 0  0.0
+derived masses, series in ep:  mu1/m = 1 - ep/h + O(ep**2)    mu2/m = -1 + ep/(2*h) + O(ep**2)
+PP masses, series in ep:      m1/m = 1 - ep/(2*h) + O(ep**2)    m2/m = -1 + ep/h + O(ep**2)
+PASS B3a sum(mu)/(-m^2/d) -> 1  limit 1
+PASS B3b E_tot/(m^2/d) -> 0  limit 0
+PASS B3c (|mu2| - mu1 (1 + mu1/d))/(m^2/d) -> 0  limit 0
+     (PP masses unmapped: sum(m^(i))/(m^2/d) -> 1 , E_tot of the PP masses/(m^2/d) -> 2 )
+PASS B4a Phase 3 proper-separation acceleration at rest, /(m^2/d^3) -> 0  limit 0
+PASS B4b identity: that acceleration = -E_tot/d^2 to O(m^2/d^3)  limit 0
+PASS B5a G/D -> 1  limit 1
+PASS B5b origin dependence A2 E_tot/D -> 0  limit 0
+PASS B6a m^(i) = mu_i (1 - mu_j/d) to O(m^2/d)  limits 0, 0
+PASS B6b sum m^(i) = E_tot + E_int to O(m^2/d)  limit 0
+PASS B6c strut energy -tau (A1 - A2) of #15 = -E_int to O(m^2/d)  limit 0
+PASS B7a (en6) = -E_tot/d^2 up to the dmu^2/d term of E_tot  difference -dm_s**2/Dpos**3
+PASS B7b static point of (en6) is D = mu^2/(2|dmu|) (dmu < 0), not the printed D = 2|dmu|  solution [-mu_s**2/(2*dm_s)]
+PASS B7c the BS pair (mapped masses) sits at his static point: D_static/d -> 1  limit 1
+ALL HOLD

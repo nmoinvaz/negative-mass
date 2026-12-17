@@ -1,7 +1,8 @@
 # #16: the sign of the Bonnor–Swaminarayan mass sum against the 1PN rigidity condition
 
-Status: criteria written 2026-12-17, before any script ran (branch wip/i16-mass-sum). The result section is added at the
-end after the runs.
+Status: criteria written 2026-12-17, before any script ran (branch wip/i16-mass-sum). The result section follows the pass
+criteria; every number in it comes from the logs in the raw folder `I16-rpi5` (`run_all.sh`) and from
+`mass_sum16_planted_output.txt` and `mass_sum16_map_output.txt`, which are the base logs.
 
 ## The question
 
@@ -65,6 +66,82 @@ Mutations for `mass_sum16_planted.py`: `identity_map` (μ_A = m_A), `opposite_ma
 Mutations for `mass_sum16_map.py`: `identity_map`, `opposite_map`, `swap_psi` (ψ_e(1) and ψ_e(2) exchanged), `half_map`
 (exponent −ψ_e/2), `positive_only` (redshift applied to body 1 only). Each must make B3, B4 and B5 exit 1 (B3 for all of
 them). B1 and B2 get their own: `wrong_m` (m⁽ⁱ⁾ with the 2 dropped from 2a_i/R_i in the comparison), `lam_sign`.
+
+## Result (2026-12-17)
+
+**The two signs are two mass definitions, and both computations stand.** PP's m⁽ⁱ⁾ = a_i/A_i are the Weyl (Komar) parameters
+of the particles. The 1PN μ_A of Phase 3 are local rest masses. They are related by μ_i = m⁽ⁱ⁾e^{−ψ_e(i)}, with ψ_e(i) the
+potential of the other particle at particle i. With that map the BS pair has E_tot = 0, μ₁ + μ₂ = −m²/d and
+|μ₂| = μ₁(1 + μ₁/d) at O(m²/d), which is Phase 3's rigidity condition, on an exact solution. The same map written the other
+way is m⁽ⁱ⁾ = μ_i(1 − μ_j/d), so Σm⁽ⁱ⁾ = E_tot + E_int = +m²/d with E_int = −μ₁μ₂/d the interaction energy. The sum of PP's
+masses is the interaction energy, not a total mass.
+
+Status words: the map's identities at O(m²/d) are *checked symbolically* (B3 to B7). The identification of μ_A with the effaced
+local mass is *argued*. C5 is *checked symbolically* on two exact static families and is the evidence for that argued step.
+
+### What each check found
+
+| check | outcome | numbers (from the logs) |
+|---|---|---|
+| C1 one Curzon | PASS | ψ harmonic, γ = −m²ρ²/(2r⁴) solves both Weyl equations, Komar flux m, ADM m |
+| C2 one rod | PASS | Komar flux − σ = 5.7e-42 at 2σ, 0 at 5σ; far field 1.1e-27 |
+| C3 double Curzon | PASS | γ₀ = −4m₁m₂/D², T = −m₁m₂/D² + O(m³/D⁴), residuals 0 |
+| C4 Bach–Weyl | PASS | γ₀ from three integration paths spread 7.2e-42, equals the closed form to the printed 15 digits, ‖T‖ − σ₁σ₂/(D² − (σ₁+σ₂)²) at most 3.6e-43, three parameter sets |
+| C5 energy bookkeeping | PASS | ADM = Σμ − μ₁μ₂/D + E_strut at O(m) and O(m²/D) for Curzon and rods |
+| B1 near-particle extraction | PASS | m⁽ⁱ⁾ to 6.2e-40, ψ_e(1) = ε/2h₁ and ψ_e(2) = −ε/2h₂ to 1.2e-80 |
+| B2 λ + μ = 0 on the axis | PASS | below 1e-132 at seven points including 1e-20 from each particle |
+| B3 sums and E_tot | PASS | Σμ/(−m²/d) → 1, E_tot/(m²/d) → 0, rigidity residual → 0 |
+| B4 Phase 3 acceleration | PASS | proper-separation acceleration/(m²/d³) → 0 and = −E_tot/d² |
+| B5 boost charge | PASS | G/D → 1, A₂E_tot/D → 0 |
+| B6 Komar relation | PASS | m⁽ⁱ⁾ = μ_i(1 − μ_j/d), Σm⁽ⁱ⁾ = E_tot + E_int, strut energy −E_int |
+| B7 Ivanov (en6) | PASS | (en6) = −E_tot/d² − Δμ²/d³, BS at his static point D_static/d → 1 |
+
+Series of the masses in ε at fixed h (B3 prints them): μ₁/m = 1 − ε/h, μ₂/m = −1 + ε/2h; PP's m⁽¹⁾/m = 1 − ε/2h,
+m⁽²⁾/m = −1 + ε/h. The negative mass is the lighter in m⁽ⁱ⁾ and the heavier in μ_A. Without the map, the PP masses give
+E_tot/(m²/d) = 2 (B3 prints it).
+
+### Controls (every one fires; exit codes in `exit_codes.txt` of the raw folder)
+
+| script | mutation | fires | what it shows |
+|---|---|---|---|
+| planted | identity_map, opposite_map | C5 (curzon, rods) | wrong masses in the bookkeeping |
+| planted | drop_strut, strut_sign | C5 (curzon, rods) | strut energy needed, and its sign |
+| planted | wrong_gamma | C3b, C3c, C3e | wrong γ cross term |
+| planted | komar_half | C1c, C2a | wrong Komar normalization |
+| map | identity_map | B3a-c, B4a, B5a-b, B6a-b, B7c | E_tot/(m²/d) = 2, G/D = 3 |
+| map | opposite_map | the same | E_tot/(m²/d) = 4, G/D = 5 |
+| map | half_map, positive_only | the same | E_tot/(m²/d) = 1, G/D = 2 |
+| map | swap_psi | the same | same limits as opposite_map (see below) |
+| map | wrong_m | B1 | wrong mass extracted |
+| map | lam_sign | B2 | slice not of Weyl form |
+| map | ivanov_sign | B7a, B7b | wrong sign of Δμ in (en6) |
+
+`swap_psi` is not an independent control. At leading order ψ_e(1) ≈ −ψ_e(2), so exchanging the two exponents gives the same
+limits as flipping their sign. The pairing of ψ_e with the particle is tested by `positive_only` and `half_map`, which treat the
+two masses differently, and by B1, which reads each ψ_e from its own particle.
+
+### What is independent of what
+
+- B1 and B2 read the exact BS metric through the #15 library (`news_factor15_lib.py`). That is shared with #15's checks, which
+  are about the news, not the masses.
+- B3, B5 and B6 are algebra on the closed forms of PP's parameters, using Phase 3's E_tot and G. B4 calls Phase 3's `acc`.
+  B3 to B6 share Phase 3's EIH machinery.
+- B7 compares with Ivanov's (en6), which he derives from four-momentum conservation and Fermi–Walker kinematics, not from the EIH
+  Lagrangian. It shares only the formula for E_tot at leading order, and it agrees.
+- C1 to C5 share nothing with the BS code. They test the map's consequence (C5) on solutions whose masses are known exactly.
+
+### Discrepancies found (reported, not edited)
+
+- `phase3/RESULTS.md` line 2 gives "B. V. Ivanov". arXiv, Crossref and INSPIRE give Pavel B. Ivanov (see
+  `literature_notes.md`).
+- Ivanov prints the static separation D_FW = 2|Δμ| (line 491 of the TeX) and D_crit = μ²/(2|Δμ|) (line 598). His (en6) gives
+  the second. B7b tests that.
+- PP print the masses in one parenthesis and do not define them. The definition used here is read off the metric (B1).
+
+### Not settled
+
+See the section below. In addition: B4 and B5 use Phase 3's formulas at leading order, so a 2PN term of order m³/d² cannot
+show up in them. A 2PN check of the O(m³/d²) remainder of E_tot, and a proof of the effacement step, are the follow-ups.
 
 ## Quantities the checks do not settle
 
