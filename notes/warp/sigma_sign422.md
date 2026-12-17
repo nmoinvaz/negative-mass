@@ -1,0 +1,189 @@
+# The sign of Σ on the analytic conical members: w² ≥ 0 everywhere, one tangential zero on the F → 0 sides
+
+December 2026, issue [#422](https://github.com/nmoinvaz/negative-mass/issues/422). Script [`sigma_sign422.py`](sigma_sign422.py), its stdout
+[`sigma_sign422_output.txt`](sigma_sign422_output.txt). It continues [`conical_degeneration.md`](conical_degeneration.md) (#374, its recommended
+task 3), on the members of [`conical_closure_eta0.md`](conical_closure_eta0.md) (#349) and [`conical_eta0.md`](conical_eta0.md) (#185 §3). It imports
+`flow`, `side_A`, `Chain`, `Eq`, `SIGMA` and `NCON` from `conical_degeneration.py` unchanged and calls the crate [`conical_global/`](conical_global/)
+(#167) unchanged. New code: the symbolic checks, the planted tangent, the margin and φ₂ locators.
+
+Status words as in AGENTS.md: **proved** (by hand), **checked symbolically**, **numerical evidence**, **conditional**.
+
+## Answer
+
+**Σ < 0 does not hold on the whole real-analytic interval of every member, but Σ ≤ 0 (w² ≥ 0) holds at every real point of N = 0 with
+η ≠ 0, so the null pair is never complex.** Normalize a member-side by the symmetries of N to F(0) = f > 0 on η > 0, with g = F′(0) of the
+normalized side. For g > 0 (class P) and for g < 0 with f > 1 (class B), Σ < 0 on the whole interval. For g < 0 with 0 < f < 1 (class A),
+Σ < 0 except at one point η_z at most, the zero of φ₂ = ηF′/F + 2/((η² + 1)(η² + 2)). There Σ = 0, S₁₁ = 0 and w² = 0, and Σ has a zero of
+even order, with no sign change. η_z exists if ηF′/F drops below −2/((η² + 1)(η² + 2)) before the end, in particular before every F → 0 end.
+So the obstruction is exact: a tangential zero on the surface Z₂ of N = 0, at a simple zero of φ₂.
+
+On #374's 376 sides, the 90 class A sides are its 90 F → 0 ends. Each has exactly one η_z, located by route A and route C within ZZ_ROUTE.
+At η_z, |Σ|/scale is at most ZZ_SIGA on route A and ZZ_SIGC on route C. On the 286 class P and B sides the margin max Σ/scale is
+at most ZZ_MAXPB, and it is at least ZZ_MINALL on every side.
+
+| question | answer | status |
+|---|---|---|
+| sign of Σ on N = 0 | Σ ≤ 0 at every real point with η ≠ 0, so w² = −Σ/(4h²) ≥ 0 wherever h ≠ 0 (Theorem 1) | **proved**; identities **checked symbolically** (`ident`, `ineq`) |
+| where Σ = 0 on N = 0 | at points with F, F′ ≠ 0 only on Z₁ = {p = −2F/(η² + 2), q = 0} and Z₂ = {p = −2F/((η² + 1)(η² + 2)), q = −4F/((η² + 1)²(η² + 2))}, regular points of N = 0 (p = ηF′, q = η²F″ + ηF′) | **proved**; **checked symbolically** (`zeros`) |
+| F′ = 0 on a member | never on its real-analytic interval J: F′ = 0 forces N_F″ = 0 (sharpens #374 Lemma 1) | **proved**; **checked symbolically** (`zeros`) |
+| Σ on J, class P (normalized g > 0) and B (g < 0, f > 1) | Σ < 0 on all of J (Theorem 2 (i), (ii)) | **proved** from `lead0` (**checked symbolically**) and #185 §3 |
+| Σ on J, class A (g < 0, 0 < f < 1) | Σ < 0 on J except at most one point η_z = the zero of φ₂, where Σ has a zero of even order (Theorem 2 (iii)); η_z exists before every F → 0 end | **proved** (the F → 0 ends are #374's **numerical evidence**) |
+| η_z on #374's 90 class A sides | one zero of φ₂ on each, route A (#374's scipy flow) and route C (the crate) within ZZ_ROUTE; \|Σ\|/scale there ≤ ZZ_SIGA (A, double), ≤ ZZ_SIGC (C, 40 digits on double-double states) | **numerical evidence** (`members_A`, `routes_z2`) |
+| margin max Σ/scale on 376 sides | class P ZZ_P, class B ZZ_B (largest of the two classes ZZ_MAXPB); class A 0 to roundoff (ZZ_A) at η_z | **numerical evidence** (`members_A`) |
+| planted tangential zero through the same margin code | found at 2.8e-16 within 9.2e-10 of the planted η = 1/2; the two near misses match the 50-digit maxima to 2e-7 relative | **numerical evidence** against exact truth (`planted_tangent`) |
+
+## 1. Variables and two identities
+
+At ρ = 1 the jets are (η, F, F′, F″). With θ = η d/dη put p = ηF′ = θF and q = η²F″ + ηF′ = θp. Σ = 4hS₁₁ is #374's polynomial (`SIGMA`),
+N is #374's `NCON` (= det_classify's N), and
+
+    ℓ₁ = (η² + 2)p² + 2Fq − 2pF,      ℓ₂ = (η² + 1)ℓ₁ + 2η²pF.
+
+**(I1)** η²Σ = −(Fq + p²)² − p³(2F + p(1 + η²)).
+
+**(I2)** η²Σ ℓ₁ + q² ℓ₂ = −η⁴N, a polynomial identity in (η, F, p, q).
+
+Both are **checked symbolically** (`ident`: expanded residuals zero). For F ≠ 0 put s = p/F, τ = (Fq + p²)/F² (so τ − s² = q/F), E = η².
+Then η²Σ = −F⁴Q, ℓ₁ = F²L₁, ℓ₂ = F²L₂ and η⁴N = F⁴(F²L₁Q − (s² − τ)²L₂), with
+
+    Q = τ² + s³(2 + (E + 1)s),   L₁ = Es² − 2s + 2τ,   L₂ = (E + 1)(Es² + 2τ) − 2s
+
+(`ineq`, exact). N = 0 is linear in F² in these variables; that is how (I2) was found.
+
+## 2. Theorem 1: Σ ≤ 0 on N = 0
+
+**Theorem 1.** At every real point of N = 0 with η ≠ 0, Σ ≤ 0. Hence w² = −Σ/(4h²) ≥ 0 wherever h ≠ 0.
+
+*Proof.* If pF ≥ 0, then p³(2F + p(1 + η²)) = 2p²(pF) + p⁴(1 + η²) ≥ 0 and (I1) gives Σ ≤ 0. Let pF < 0 and suppose Σ > 0. With a = −s > 0
+and D = a³(2 − (E + 1)a), Σ > 0 is Q < 0, that is τ² < D. Two identities (`ineq`, exact):
+
+    (Ea² + 2a)² − 4D = a²[((E + 2)a − 2)² + 8Ea],
+    ((E + 1)Ea² + 2a)² − 4(E + 1)²D = a²((E + 1)(E + 2)a − 2)².
+
+Both right sides are ≥ 0, and Ea² + 2a > 0, so Ea² + 2a ≥ 2√D > 2|τ| and (E + 1)Ea² + 2a ≥ 2(E + 1)√D > 2(E + 1)|τ|. Since L₁ = Ea² + 2a + 2τ and
+L₂ = (E + 1)Ea² + 2a + 2(E + 1)τ, both are > 0, so ℓ₁, ℓ₂ > 0. Then the left side of (I2) is η²Σℓ₁ + q²ℓ₂ > 0, while N = 0 makes it 0. ∎
+
+**Proposition (equality).** At a real point of N = 0 with η, F, F′ ≠ 0, Σ = 0 exactly on Z₁ ∪ Z₂ (the table above). Both surfaces lie in N = 0
+with Σ = 0 for every (η, F), and N_q is 64F⁵/(η² + 2)³ on Z₁ and −32F³(F²η² + η² + 2)/((η² + 1)³(η² + 2)³) on Z₂, nonzero: they are regular
+points of N = 0 (`zeros`, exact).
+
+*Proof.* pF > 0 gives Σ < 0 (p ≠ 0). So pF < 0 and Q = 0, τ² = D, and (I2) gives q²ℓ₂ = 0. If q = 0, then τ = s², so a⁴ = D and a = 2/(E + 2):
+Z₁. If ℓ₂ = 0, then L₂ ≥ (E + 1)Ea² + 2a − 2(E + 1)√D ≥ 0 holds with equality, so τ = −√D and (E + 1)(E + 2)a = 2: Z₂, where
+q/F = τ − s² = −4/((E + 1)²(E + 2)). ∎
+
+Points with F′ = 0 have Σ = −(FF″η)² ≤ 0 (#374 Lemma 1); they are not regular points of a member (Lemma A). Points with F = 0, F′ ≠ 0 have
+η²Σ = −p⁴(η² + 2) < 0.
+
+## 3. Theorem 2: the members
+
+The member through (f, g), f ∉ {0, ±1}, g ≠ 0, is the analytic solution of #185 §3 with F″(0) = −g²/f, and J is its real-analytic interval
+(#374 Lemma 2: the maximal interval containing 0 where F is real-analytic with N_F″ ≠ 0). N and Σ are invariant under (F, g) → (−F, −g)
+and under (η, g) → (−η, −g) (#374 README), and so are s, ℓ₁ and φ₂, while q changes sign with F. So a side reduces to f > 0 on J⁺ = J ∩ (0, ∞).
+
+**Lemma A.** F′ ≠ 0 on J. *Proof.* At F′ = 0, N = a₃F″³ and N_F″ = 3a₃F″² (`zeros`, exact), so N = 0 gives a₃F″ = 0 and N_F″ = 0. ∎
+
+**Lemma B.** On N = 0, η⁴N(q = 0) = p⁴((η² + 2)²p² − 4F²), so q = 0 forces p = 0 or p = ±2F/(η² + 2). At Z₁, θq = −4F(η² + 1)/(η² + 2)²
+by implicit differentiation of N = 0 (`zeros`, exact).
+
+**Lemma C.** On the member, F = f + gη − (g²/2f)η² + a₃η³ + …, a₃ = g(3f²g² + f² − 3g²)/(6f²(f² − 1)), and ℓ₁ = 2fg/(f² − 1) η³ + O(η⁴),
+ℓ₂ = 2f³g/(f² − 1) η³ + O(η⁴), q = gη + O(η²), φ₂ → 1 as η → 0 (`lead0`, exact in ℚ(f, g); a₄ does not enter).
+
+**Theorem 2.** With f > 0 and J⁺ as above:
+(i) g > 0 (class P): Σ < 0 on J⁺.
+(ii) g < 0, f > 1 (class B): Σ < 0 on J⁺.
+(iii) g < 0, 0 < f < 1 (class A): Σ < 0 on J⁺ except at most one point η_z, the zero of φ₂ on J⁺ ∩ {F > 0}. At η_z, Σ = S₁₁ = w² = 0 and Σ has a
+zero of even order. η_z exists if and only if φ₂ < 0 somewhere on J⁺ ∩ {F > 0}, in particular if F → 0 at the end of J⁺ with ηF′/F → −∞
+(an F → 0 end, F ~ c(η* − η)^α) or F has a zero in J⁺.
+
+*Proof.* By Lemma A, F′ has the sign of g on J. (i) F increases from f > 0, so pF > 0 and Σ < 0 by (I1). (ii), (iii): F′ < 0 and F decreases;
+let J₀ = J⁺ ∩ {F > 0} = (0, η₀). Past η₀ in J⁺, F < 0 and F′ < 0 give pF > 0 and Σ < 0. On J₀, p < 0 < F.
+
+Step 1, q < 0 on J₀. Near 0, q = gη + O(η²) < 0 (Lemma C). If q had a first zero η₁ in J₀, then dq/dη(η₁) ≥ 0. By Lemma B with p < 0 < F the point
+is on Z₁, where θq < 0. Contradiction.
+
+Step 2, ℓ₁ ≠ 0 on J₀. If ℓ₁ = 0, (I2) gives q²ℓ₂ = 0, so ℓ₂ = 0 by Step 1, and then 2η²pF = ℓ₂ − (η² + 1)ℓ₁ = 0, which is false. So ℓ₁ keeps
+the sign of 2fg/(f² − 1) (Lemma C): ℓ₁ < 0 in (ii), ℓ₁ > 0 in (iii).
+
+Step 3. On N = 0, (I2) gives Σ = −q²ℓ₂/(η²ℓ₁). In (ii), ℓ₂ = (η² + 1)ℓ₁ + 2η²pF < 0, so Σ < 0. In (iii), Σ ≤ 0 (Theorem 1) forces ℓ₂ ≥ 0,
+and Σ = 0 exactly where ℓ₂ = 0, that is (Proposition, Step 1 excludes Z₁) on Z₂, where φ₂ = 0. Conversely let φ₂ = 0 at a point of J₀:
+s = s₂ := −2/((E + 1)(E + 2)), and there L₂ = 2(E + 1)(τ + √D(s₂)) with √D(s₂) = 4/((E + 1)(E + 2)²). L₂ ≥ 0 gives τ ≥ −√D(s₂); Q ≥ 0 gives
+|τ| ≥ √D(s₂); q < 0 gives τ < s₂² = √D(s₂)/(E + 1) < √D(s₂). So τ = −√D(s₂): the point is on Z₂. Hence the zeros of Σ on J₀ are the zeros of
+φ₂. At Z₂, θφ₂ = −4(2η⁴ + 4η² + 3)/((η² + 1)²(η² + 2)²) < 0 (`zeros`, exact), so every zero of φ₂ on J₀ is a simple downward crossing,
+and there is at most one. φ₂(0⁺) = 1, so a zero exists if and only if φ₂ < 0 somewhere on J₀. Σ ≤ 0 on both sides of η_z, so its zero there
+has even order. ∎
+
+In the (s, τ) plane at fixed E the picture is this. The lens τ² < D (Σ > 0) and the band where ℓ₁ℓ₂ < 0 (N = 0 has no real point with F ≠ 0
+there) are forbidden. The lens touches the band only at P₂ = (s₂, −√D(s₂)), the trace of Z₂, and touches the curve q = 0 only at the trace of Z₁.
+A class A member starts at (0, 0) on the side ℓ₁ > 0 below q = 0 and can pass from s > s₂ to s < s₂ only through P₂.
+
+## 4. The 376 sides
+
+Classes on #374's sides (`side_class`): P 188, B 98, A 90. The class A sides are the 90 sides #374 ended at an F → 0 end.
+
+**Route A** is #374's `side_A`: scipy DOP853 on the desingularized flow of N = 0 with the attracting term (rtol 1e-13), imported unchanged. The
+margin is the maximum of Σ/scale, with scale the sum of the absolute values of Σ's 7 monomials in (η, F, F′, F″) (so Σ/scale ∈ [−1, 1]),
+over every solver step and 16 points inside each, from η = 0 to the flow's end. The 4 largest local maxima are then refined by the zero of
+dΣ/dη (F‴ from N) and by a bounded Brent search. φ₂'s sign changes on the same samples are refined by brentq on the dense output.
+**Route C** is #374's `Chain` of the crate (double-double Taylor steps of the implicit cubic) on the grid |η| = 10⁻⁶·1.05ʲ to the crate's end.
+φ₂'s sign changes are bisected with crate walks to 10⁻¹³ relative, and Σ/scale is evaluated at 40 digits on the crate's state there.
+A and C share N, Σ, φ₂ and the start (f, g, −g²/f). They do not share the integrators or the locators.
+
+ZZ_TABLE
+
+ZZ_ZEROS
+
+## 5. Planted truth and controls
+
+`planted_tangent`: F = η^a exp(bη + cη²/2) has s = a + bη + cη² and τ = θs + 2s², so Q = −η²Σ/F⁴ is a polynomial in η. (a, b, c) =
+(−5536/10125, 1024/10125, −8704/10125) solve s(1/2) = −32/45, τ(1/2) = 256/405, Q′(1/2) = 0, three linear equations. So Q(1/2) = Q′(1/2) = 0
+exactly, Q″(1/2) = 5.349 > 0, and Σ has an exact tangential zero at η = 1/2 with Σ < 0 near it. Through route A's flow with N = F″ − F_pl″(η) and
+the same margin code, the margin is 2.8e-16, placed at 0.4999999991 (9.2e-10 off). The near misses c(1 ± 1e-4) have Q(1/2) = ∓3.62e-6. Their
+margins +6.887570e-7 and −6.888942e-7 equal the 50-digit maxima +6.887569839e-7 and −6.888941841e-7 to 2e-7 relative. `planted_phi2`:
+F = 1/2 − η + η³/5, the zero of φ₂ located to 5.6e-17 of the exact root 0.245035263465444 of its numerator.
+
+| check | what it tests | control `--mutate=` | the control's change |
+|---|---|---|---|
+| `ident` | (I1), (I2), ℓ₂ − (η² + 1)ℓ₁ = 2η²pF | `id-l2` | ℓ₂ with η² + 2 in place of η² + 1 |
+| `ineq` | the change of variables, N linear in F², the two squares | `ineq-sq` | ((E + 1)(E + 3)a − 2)² in the second square |
+| `zeros` | Z₁, Z₂ ⊂ {N = 0, Σ = 0}, N_q there, θq at Z₁, θφ₂ at Z₂, N(q = 0), N(F′ = 0) | `z2-q` | Z₂'s q with (η² + 1)³ |
+| `lead0` | Taylor coefficients to a₃; leading terms of ℓ₁, ℓ₂, q | `lead-a2` | a₂ = −g²/f |
+| `planted_tangent` | the margin code on the planted tangent and the two near misses | `margin-grid` | the margin from #374's 1.02 grid only, no refinement |
+| `planted_phi2` | the φ₂ locator against an exact root | `phi2-loc` | the nearest sample in place of brentq |
+| `members_A` | route A on 376 sides: margin ≤ 1e-12; class A: one φ₂ zero at most, Σ/scale ≥ −1e-12 there, margin place at it; P and B: margin < −1e-9; q < 0 and the sign of ℓ₁ on A and B | `margin-sigma` | the monomial −2F′⁴η² of Σ with −1.99 in the margin code |
+| `routes_z2` | route C on the 90 class A sides: zero counts and places against A within 1e-8, \|Σ\|/scale ≤ 1e-12 | `crate-phi2` | route C's φ₂ with 2(1 + 10⁻⁶) |
+
+ZZ_CONTROLS
+
+## 6. What is proved, and what is assumed
+
+Checked symbolically (sympy, exact): `ident`, `ineq`, `zeros`, `lead0`. Proved by hand from them: Theorem 1, the Proposition, Lemmas A–C,
+Theorem 2. Numerical evidence: every flow, every margin, every zero of φ₂, the classes of the ends.
+
+Theorem 2 assumes the member is the analytic family of #185 §3 (F real-analytic near 0 with F″(0) = −g²/f), defines J as in #374 Lemma 2, and uses
+the symmetries of N. Theorem 1 assumes only N = 8 det(ρ²R₃) of #374 (`NCON`, equal to det_classify's N by #374's `geom`) and Σ = 4hS₁₁ of #374's
+pair. The pair is #172's; Σ and N are taken as given (#65's lemma, #159).
+
+Not covered: (1) whether η_z exists on class A members whose J ends before φ₂ < 0. None of the 90 sides is such a member; Theorem 2 gives the test.
+(2) Past the end of J: past an a₃ → 0 end (#420), past |η| = 200 (#421). Theorem 1 holds there too, but Theorem 2's steps use J.
+(3) The F(0) = ±1 families and the even solution (#349). Theorem 1 covers any real solution, but the start of Theorem 2 (Lemma C) does not.
+(4) What S = O₊ + O₋ does at η_z. L₁ = (S₀₁/S₁₁, 1, 0) has a pole where S₁₁ = 0 (#374 §1), so S may have a pole of even order there. #374's
+`S_scan` classifies only sign changes and would not see it. ZZ_SPOLE
+
+## 7. Proposed text for `conical_degeneration.md` (not applied)
+
+ZZ_PROPOSED
+
+## 8. Record
+
+Raw folder `I422-mac` of negative-mass-raw. Its README holds the criteria, written before any member run, with amendments A1–A3 (the planted
+shift, the sample window, the near miss) and the scratch runs before them. `dev/` holds the first `planted_tangent` run (failed on the near miss's
+sign, A3). `record/` holds the route A records `A_plus.jsonl`, `A_minus.jsonl` and route C's `C.jsonl`, the run logs, `run_record.sh`, the checks of
+record `checks_01.log` and the controls `ctl_*.log`.
+
+From the repository root, in the environment of [`setup.md`](../../setup.md), after `cargo build --release -j 2` in `notes/warp/conical_global`:
+
+    python3 notes/warp/sigma_sign422.py --run-a=plus --out=A_plus.jsonl       # 188 sides, about 5 min, resumable (--part=k/n splits)
+    python3 notes/warp/sigma_sign422.py --run-a=minus --out=A_minus.jsonl
+    python3 notes/warp/sigma_sign422.py --run-c --out=C.jsonl                 # the 90 class A sides, about 3 min
+    python3 notes/warp/sigma_sign422.py --records=A_plus.jsonl,A_minus.jsonl --crecords=C.jsonl    # all checks, about 1 min
+    python3 notes/warp/sigma_sign422.py --mutate=NAME                         # one control (member checks on 12 + 4 sides, about 1 min)
