@@ -1,0 +1,20 @@
+PASS C1a psi = -m/r harmonic
+PASS C1b gamma = -m^2 rho^2/(2 r^4) solves both Weyl equations
+PASS C1c Komar flux of psi = -m/r is m  flux = m
+PASS C1d 1/R coefficient of e^{2 psi} = -2 m (ADM mass m)
+PASS C2a rod Komar flux through a sphere of radius 2 sigma = sigma  flux - sigma = 5.74e-42
+PASS C2a rod Komar flux through a sphere of radius 5 sigma = sigma  flux - sigma = 0.0
+PASS C2b rod far field r psi -> -sigma  r psi + sigma = -1.09e-27
+PASS C3a both Weyl equations give the same cross-term coefficient k  k = [2, 2]
+PASS C3b the cross term with the solved k solves both Weyl equations identically  residuals [0, 0]
+PASS C3c gamma_0 between the particles = -4 m1 m2/D^2 (outer axes: 0)  gamma_0 = -4*m1*m2/D**2
+PASS C3d gamma = 0 on the outer axis  gamma(z = 3D) = 0
+PASS C3e strut tension T = -m1 m2/D^2 + O(m^3/D^4): the Newtonian force  T = -a1*a2*eps**2/D**2
+PASS C4 Bach-Weyl s1=0.3 s2=0.5 D=3.0: three paths agree and match the closed form  gamma_0 = -0.0693117998902288 closed = -0.0693117998902288 spread 0.0 |T| - F = 3.6e-43
+PASS C4 Bach-Weyl s1=0.2 s2=0.2 D=2.0: three paths agree and match the closed form  gamma_0 = -0.0408219945202551 closed = -0.0408219945202551 spread 7.2e-42 |T| - F = -1.8e-42
+PASS C4 Bach-Weyl s1=0.7 s2=0.1 D=5.0: three paths agree and match the closed form  gamma_0 = -0.0114286958236228 closed = -0.0114286958236228 spread 0.0 |T| - F = 1.3e-42
+PASS C5 curzon: E_1PN(local masses) + E_strut = ADM, O(m) and O(m^2/D) coefficients vanish  O(eps^1) = 0, O(eps^2) = 0
+     curzon: O(eps^3) remainder (not tested, needs 2PN) = -a1*a2*(a1 + a2)/(2*D**2)
+PASS C5 rods: E_1PN(local masses) + E_strut = ADM, O(m) and O(m^2/D) coefficients vanish  O(eps^1) = 0, O(eps^2) = 0
+     rods: O(eps^3) remainder (not tested, needs 2PN) = a1*a2*(a1 + a2)/(2*D**2)
+ALL HOLD
