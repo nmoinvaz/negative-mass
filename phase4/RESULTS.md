@@ -78,6 +78,18 @@ For g = ψ⁴δ, S_g ≥ 3(π/2)^{4/3} (inf ψ / sup ψ)². With the plain Kato 
 weakness: it needs the phantom sector to be dilute in L^{3/2}. Once κ ≥ 1 it says nothing, and §3(b)
 shows that this is unavoidable.
 
+**Lemma B′ (K ≠ 0; added 2026-12-17, #13; full text `phase4/lemma_b_k13.md`).** Put w = (|J| − μ)₊, k = ½|K|_op,
+A = 8π‖w‖_{3/2}/(3S_g), B = ‖k‖²_{L³}/S_g, κ(s) = A/(1−s) + B/s and κ_K = min_s κ(s) = (√A + √B)². If κ_K < 1, the
+Witten spinor exists and, for every s with κ(s) < 1,
+  E − |P| ≥ −[ ∫w + (3(1−s)/(8πs)) ∫k² ] / (1 − κ(s)).
+The proof replaces the refined Kato inequality by a version shifted by K: for D̃ε = 0, |∇̃ε|² ≥ (3/2)|∇|ε| − q|², with
+q_i = ½K_ij ξ^j/|ε| and |q| ≤ k|ε|. The 3/2 and the factor k are both sharp. The second numerator term, from the K potential,
+does not appear for K = 0; there the bound is Lemma B with w = (−μ)₊ ≤ μ₋. Status: *proved* by hand given the Witten identity
+of this section, algebra *checked symbolically*, existence *conditional* on the Fredholm index-0 statement quoted from
+HKP (arXiv:2612.03733, Prop. 3.5). On the boosted phantom star (slice t = vx, E − |P| = −γ(1+v)|M|) the bound is valid
+at every tested v from 0 to 0.97 and is tight to 0.12 % at v = 0. At v = 0.9 it is 1.5 times the true value (at s*). At
+v = 0.98, κ_K = 1.68 and it is empty. Scripts `lemma_b_k13.py`, `lemma_b_k13_boost.py` (outputs `*_output.txt`).
+
 ## 2. Bondi version
 
 On an asymptotically null slice Σ_u ending on the cut S_u of 𝒥⁺, the Horowitz–Perry /
@@ -170,6 +182,11 @@ Open:
 1. Does the runaway pair radiate enough for M_B → −∞? This needs the GW luminosity of a relativistically
    accelerating ± pair.
 2. A non-time-symmetric Lemma B. Kato fails for ∇̃ when K ≠ 0, so |K| control is needed.
+   *Update 2026-12-17 (#13):* done in the form of Lemma B′ (§1) under κ_K < 1 with K in L³ (|K|_op) and L². The unshifted
+   refined Kato inequality does fail, as written here. A shifted one holds with the sharp constant 3/2. Existence is
+   conditional on the Fredholm index-0 statement (HKP Prop. 3.5). Not done: a K ≠ 0 dense datum other than the scaled-K
+   test star and the boosted star near v_max, so the role of κ_K ≥ 1 is shown only by an empty bound and a formula that
+   cannot be continued (`lemma_b_k13.md` §7.4).
 3. Whether a sharper weight exists. One candidate is a different spinor or a sector-adapted ε₀ that
    captures T₊'s positivity against T₋.
 4. Existence of the Witten spinor without κ < 1.

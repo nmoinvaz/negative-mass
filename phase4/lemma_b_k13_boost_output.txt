@@ -1,0 +1,157 @@
+== geom: K from the 4D covariant derivative against the shift formula; normal, tangents, induced metric (exact)
+  [PASS] G1 K(4D covariant) = K(shift formula): max |difference| 0.0e+00 at 9 exact points (60 digits)
+  [PASS] G2 n.n = -1, n_a e_i^a = 0, gamma_ij = g_ab e e, n^t = N/h, n^x = vN/f: max 0.0e+00
+== schw: planted truth. Boosted Schwarzschild (vacuum): E = g M, P = g M v; constraints vanish; field formulas
+  [PASS] S1 M = +1, v = 0.1: E/(gM) - 1 = +1.49e-06, |P_X|/(g|M|v) - 1 = +1.34e-06, P_perp/P_X = 3.5e-22, P_X sign -1
+  [PASS] S1 M = +1, v = 0.3: E/(gM) - 1 = +1.37e-06, |P_X|/(g|M|v) - 1 = +1.38e-06, P_perp/P_X = 9.9e-21, P_X sign -1
+  [PASS] S1 M = +1, v = 0.6: E/(gM) - 1 = +9.67e-07, |P_X|/(g|M|v) - 1 = +1.74e-06, P_perp/P_X = 9.2e-20, P_X sign -1
+  [PASS] S1 M = -1, v = 0.1: E/(gM) - 1 = -1.49e-06, |P_X|/(g|M|v) - 1 = +1.34e-06, P_perp/P_X = 1.1e-21, P_X sign -1
+  [PASS] S1 M = -1, v = 0.3: E/(gM) - 1 = -1.37e-06, |P_X|/(g|M|v) - 1 = +1.38e-06, P_perp/P_X = 1.0e-20, P_X sign -1
+  [PASS] S1 M = -1, v = 0.6: E/(gM) - 1 = -9.67e-07, |P_X|/(g|M|v) - 1 = +1.74e-06, P_perp/P_X = 6.5e-20, P_X sign -1
+  [PASS] S2 vacuum constraints, exact Schwarzschild: max relative residual: Hamiltonian 1.6e-12, momentum 2.7e-15 (60 spacelike points)
+== sob: Sobolev lower bound against exactly known constants
+  [PASS] S4 constant metrics diag(a,b,b): bound <= S0 (exact value S0), equality at a = b: max bound/S0 - 1 = -6.22e-03 (must be <= 0), isotropic: +0.0e+00
+  [PASS] S4 v = 0 reduces to S0 (psi_min/psi_max)^2: 3.2413633666 vs 3.2413633666
+== slice: tilted-slice integrals, constraints, flux, kinematics and the bound
+  phantom: omega_phys = 0.760300 (target 0.7603), M = -0.0145805, r_cut = 23.75, phi(cut) = 2.7e-09, phi_c = 0.019664 (17 s)
+  [PASS] P1 phantom: stress conservation (rho, p_r, p_t consistent): max residual / largest term 3.5e-14
+  [PASS] S3 phantom: vacuum f, h and r-derivatives = closed forms: max rel 2.7e-15
+  [PASS] P2 phantom: analytic f', f'', h', h'' = 9-point finite differences (step 0.1), error < 1e-6 and order 8 where visible: max rel 1.4e-07 at d = 0.1 (round-off floor 4.8e-08 at d = 0.05); 4 components with error > 1e-6 at d = 0.2 fall by [182, 193] to d = 0.1
+  canonical: omega_phys = 0.750000 (target 0.75), M = +0.0146260, r_cut = 23.39, phi(cut) = 2.8e-09, phi_c = 0.019720 (17 s)
+  [PASS] P1 canonical: stress conservation (rho, p_r, p_t consistent): max residual / largest term 4.4e-14
+  [PASS] S3 canonical: vacuum f, h and r-derivatives = closed forms: max rel 2.2e-15
+  [PASS] P2 canonical: analytic f', f'', h', h'' = 9-point finite differences (step 0.1), error < 1e-6 and order 8 where visible: max rel 1.6e-07 at d = 0.1 (round-off floor 6.9e-08 at d = 0.05); 4 components with error > 1e-6 at d = 0.2 fall by [180, 190] to d = 0.1
+  phantom: slice t = v x is spacelike for v < v_max = 0.983990
+  [PASS] P3 phantom v = 0.0: Hamiltonian and momentum constraints, route A = route B: max rel 2.2e-07 (H), 0.0e+00 (momentum)
+  [PASS] P3 phantom v = 0.1: Hamiltonian and momentum constraints, route A = route B: max rel 5.7e-11 (H), 2.2e-15 (momentum)
+  [PASS] P3 phantom v = 0.3: Hamiltonian and momentum constraints, route A = route B: max rel 4.1e-12 (H), 2.0e-15 (momentum)
+  [PASS] P3 phantom v = 0.6: Hamiltonian and momentum constraints, route A = route B: max rel 6.9e-13 (H), 8.1e-16 (momentum)
+  [PASS] P3 canonical v = 0.0: Hamiltonian and momentum constraints, route A = route B: max rel 3.4e-07 (H), 0.0e+00 (momentum)
+  [PASS] P3 canonical v = 0.1: Hamiltonian and momentum constraints, route A = route B: max rel 1.9e-11 (H), 2.2e-15 (momentum)
+  [PASS] P3 canonical v = 0.3: Hamiltonian and momentum constraints, route A = route B: max rel 2.3e-12 (H), 9.5e-16 (momentum)
+  [PASS] P3 canonical v = 0.6: Hamiltonian and momentum constraints, route A = route B: max rel 4.5e-13 (H), 1.3e-15 (momentum)
+  [PASS] P4 phantom v = 0.0: flux of d_t, slice vs static: 1.4626995232e-02 vs 1.4626995232e-02, rel 2.2e-16
+  [PASS] Q1 phantom v = 0.0: grid convergence: max rel change 5.6e-16
+  [PASS] S5 phantom v = 0.0: Rayleigh quotients >= Sobolev bound: S bound 5.441819, min RQ 5.478581 (S0 = 5.477904), RQ 5.48939 5.49103 5.48419 5.48014 5.47858
+  [PASS] P4 phantom v = 0.1: flux of d_t, slice vs static: 1.4626995232e-02 vs 1.4626995232e-02, rel 2.2e-16
+  [PASS] Q1 phantom v = 0.1: grid convergence: max rel change 5.5e-06
+  [PASS] S5 phantom v = 0.1: Rayleigh quotients >= Sobolev bound: S bound 5.440917, min RQ 5.478585 (S0 = 5.477904), RQ 5.48950 5.49112 5.48422 5.48015 5.47858
+  [PASS] P4 phantom v = 0.3: flux of d_t, slice vs static: 1.4626995232e-02 vs 1.4626995232e-02, rel 2.2e-16
+  [PASS] Q1 phantom v = 0.3: grid convergence: max rel change 5.6e-06
+  [PASS] S5 phantom v = 0.3: Rayleigh quotients >= Sobolev bound: S bound 5.432984, min RQ 5.478614 (S0 = 5.477904), RQ 5.49048 5.49194 5.48451 5.48025 5.47861
+  [PASS] P4 phantom v = 0.6: flux of d_t, slice vs static: 1.4626995232e-02 vs 1.4626995232e-02, rel 2.2e-16
+  [PASS] Q1 phantom v = 0.6: grid convergence: max rel change 6.0e-06
+  [PASS] S5 phantom v = 0.6: Rayleigh quotients >= Sobolev bound: S bound 5.391375, min RQ 5.478751 (S0 = 5.477904), RQ 5.49528 5.49575 5.48588 5.48071 5.47875
+  [PASS] P4 phantom v = 0.9: flux of d_t, slice vs static: 1.4626995232e-02 vs 1.4626995232e-02, rel 2.2e-16
+  [PASS] Q1 phantom v = 0.9: grid convergence: max rel change 6.2e-06
+  [PASS] S5 phantom v = 0.9: Rayleigh quotients >= Sobolev bound: S bound 5.046956, min RQ 5.479462 (S0 = 5.477904), RQ 5.52667 5.51656 5.49308 5.48310 5.47946
+  [PASS] P4 phantom v = 0.95: flux of d_t, slice vs static: 1.4626995232e-02 vs 1.4626995232e-02, rel 2.2e-16
+  [PASS] Q1 phantom v = 0.95: grid convergence: max rel change 5.4e-06
+  [PASS] S5 phantom v = 0.95: Rayleigh quotients >= Sobolev bound: S bound 4.541020, min RQ 5.480086 (S0 = 5.477904), RQ 5.56791 5.53770 5.49974 5.48523 5.48009
+  [PASS] P4 phantom v = 0.97: flux of d_t, slice vs static: 1.4626995232e-02 vs 1.4626995232e-02, rel 2.2e-16
+  [PASS] Q1 phantom v = 0.97: grid convergence: max rel change 4.4e-06
+  [PASS] S5 phantom v = 0.97: Rayleigh quotients >= Sobolev bound: S bound 3.761220, min RQ 5.480717 (S0 = 5.477904), RQ 5.63591 5.56433 5.50705 5.48743 5.48072
+  [PASS] P4 phantom v = 0.98: flux of d_t, slice vs static: 1.4626995232e-02 vs 1.4626995232e-02, rel 2.2e-16
+  [PASS] Q1 phantom v = 0.98: grid convergence: max rel change 3.3e-06
+  [PASS] S5 phantom v = 0.98: Rayleigh quotients >= Sobolev bound: S bound 2.460134, min RQ 5.481357 (S0 = 5.477904), RQ 5.76856 5.60126 5.51532 5.48974 5.48136
+  [PASS] P4 canonical v = 0.0: flux of d_t, slice vs static: 1.4578538291e-02 vs 1.4578538291e-02, rel 1.1e-16
+  [PASS] Q1 canonical v = 0.0: grid convergence: max rel change 2.2e-16
+  [PASS] Q2 canonical v = 0.0: w = 0 at every node (DEC): max w = 0.0e+00, int w = 0.0e+00
+  [PASS] P4 canonical v = 0.1: flux of d_t, slice vs static: 1.4578538291e-02 vs 1.4578538291e-02, rel 2.2e-16
+  [PASS] Q1 canonical v = 0.1: grid convergence: max rel change 5.5e-06
+  [PASS] Q2 canonical v = 0.1: w = 0 at every node (DEC): max w = 0.0e+00, int w = 0.0e+00
+  [PASS] P4 canonical v = 0.3: flux of d_t, slice vs static: 1.4578538291e-02 vs 1.4578538291e-02, rel 2.2e-16
+  [PASS] Q1 canonical v = 0.3: grid convergence: max rel change 5.6e-06
+  [PASS] Q2 canonical v = 0.3: w = 0 at every node (DEC): max w = 0.0e+00, int w = 0.0e+00
+  [PASS] P4 canonical v = 0.6: flux of d_t, slice vs static: 1.4578538291e-02 vs 1.4578538291e-02, rel 2.2e-16
+  [PASS] Q1 canonical v = 0.6: grid convergence: max rel change 6.0e-06
+  [PASS] Q2 canonical v = 0.6: w = 0 at every node (DEC): max w = 0.0e+00, int w = 0.0e+00
+
+  PHANTOM, E - |P| exact = -g (1+v) |M| (kinematics, S1); surface integrals at R = 1e6 |M| for the star's own M:
+   v     g        E=gM        |P|=gM v   E-|P|        E_-        int|J_-|    int w      ||w||_3/2   ||K||_3    ||K||_2^2   S_g bound  kappa0     kappa_K    s*      numerator   bound(s*)   bound(best)  bound/(E-|P|)  valid
+  0.0    1.0000 -0.0145805 0.0000000 -0.0145805  0.0145447  0.000e+00  0.0145447  2.339e-03  0.000e+00  0.000e+00  5.44182   3.601e-03  3.601e-03  0.0000  0.0145447  -0.0145973  -0.0145973   1.001149   True
+  0.1    1.0050 -0.0146540 0.0014654 -0.0161193  0.0146195  1.512e-03  0.0161319  2.621e-03  2.409e-03  7.193e-05  5.44092   4.036e-03  4.102e-03  0.0081  0.0163960  -0.0164635  -0.0162211   1.021351   True
+  0.3    1.0483 -0.0152845 0.0045854 -0.0198699  0.0152630  4.728e-03  0.0199911  3.359e-03  7.827e-03  7.485e-04  5.43298   5.180e-03  5.425e-03  0.0228  0.0209486  -0.0210629  -0.0201925   1.060041   True
+  0.6    1.2500 -0.0182256 0.0109354 -0.0291610  0.0182930  1.126e-02  0.0295546  5.453e-03  2.211e-02  5.608e-03  5.39138   8.474e-03  9.373e-03  0.0492  0.0327907  -0.0331010  -0.0302263   1.135111   True
+  0.9    2.2942 -0.0334500 0.0301050 -0.0635549  0.0351008  3.206e-02  0.0671630  1.608e-02  1.312e-01  1.480e-01  5.04696   2.669e-02  3.708e-02  0.1516  0.0918798  -0.0954178  -0.0752341   1.501344   True
+  0.95   3.2026 -0.0466950 0.0443602 -0.0910552  0.0524699  5.048e-02  0.1029466  2.866e-02  3.511e-01  8.302e-01  4.54102   5.287e-02  9.754e-02  0.2638  0.1721000  -0.1907005  -0.1386824   2.094340   True
+  0.97   4.1135 -0.0599761 0.0581769 -0.1181530  0.0753660  7.396e-02  0.1493310  4.799e-02  8.527e-01  3.678e+00  3.76122   1.069e-01  2.989e-01  0.4021  0.3125553  -0.4458346  -0.3360175   3.773367   True
+  0.98   5.0252 -0.0732698 0.0718044 -0.1450741  0.1127441  1.118e-01  0.2245018  8.703e-02  2.359e+00  1.803e+01  2.46013   2.964e-01  1.681e+00  0.5801  0.6138840  +nan  +nan   nan   None   [kappa_K >= 1: formal -num/(1-kappa_K) = +0.901822]
+
+  plain-Kato remark (|K|_F, factor 1 instead of 3/2): kappa_plain vs kappa_K
+   v = 0.0   kappa_K = 3.6008e-03   kappa_plain = 5.4012e-03   ratio 1.500
+   v = 0.1   kappa_K = 4.1023e-03   kappa_plain = 6.1473e-03   ratio 1.499
+   v = 0.3   kappa_K = 5.4246e-03   kappa_plain = 8.1121e-03   ratio 1.495
+   v = 0.6   kappa_K = 9.3727e-03   kappa_plain = 1.3937e-02   ratio 1.487
+   v = 0.9   kappa_K = 3.7079e-02   kappa_plain = 5.3071e-02   ratio 1.431
+   v = 0.95  kappa_K = 9.7538e-02   kappa_plain = 1.3331e-01   ratio 1.367
+   v = 0.97  kappa_K = 2.9894e-01   kappa_plain = 3.8598e-01   ratio 1.291
+   v = 0.98  kappa_K = 1.6807e+00   kappa_plain = 2.0154e+00   ratio 1.199
+  [PASS] R0 v = 0: M = -0.0145805: M = -0.0145805
+  [PASS] R0 v = 0: |M|/E_- = 1.0025: 1.00246
+  [PASS] R0 v = 0: kappa = 3.6e-3: kappa0 = 3.6008e-03
+  [PASS] R0 v = 0: bound = -0.014597: bound -0.0145973
+  [PASS] R2 v = 0.0: kappa_K < 1: kappa_K = 3.6008e-03
+  [PASS] R1 v = 0.0: bound <= E - |P| at s* and at the largest bound over all s with kappa(s) < 1: E-|P| = -0.0145805, bound(s*) = -0.0145973, largest bound over s = -0.0145973, slack of the largest +1.149e-03 (relative to |E-|P||)
+  [PASS] R2 v = 0.1: kappa_K < 1: kappa_K = 4.1023e-03
+  [PASS] R1 v = 0.1: bound <= E - |P| at s* and at the largest bound over all s with kappa(s) < 1: E-|P| = -0.0161193, bound(s*) = -0.0164635, largest bound over s = -0.0162211, slack of the largest +6.314e-03 (relative to |E-|P||)
+  [PASS] R2 v = 0.3: kappa_K < 1: kappa_K = 5.4246e-03
+  [PASS] R1 v = 0.3: bound <= E - |P| at s* and at the largest bound over all s with kappa(s) < 1: E-|P| = -0.0198699, bound(s*) = -0.0210629, largest bound over s = -0.0201925, slack of the largest +1.624e-02 (relative to |E-|P||)
+  [PASS] R2 v = 0.6: kappa_K < 1: kappa_K = 9.3727e-03
+  [PASS] R1 v = 0.6: bound <= E - |P| at s* and at the largest bound over all s with kappa(s) < 1: E-|P| = -0.0291610, bound(s*) = -0.0331010, largest bound over s = -0.0302263, slack of the largest +3.653e-02 (relative to |E-|P||)
+  [PASS] R1 v = 0.9: bound <= E - |P| at s* and at the largest bound over all s with kappa(s) < 1: E-|P| = -0.0635549, bound(s*) = -0.0954178, largest bound over s = -0.0752341, slack of the largest +1.838e-01 (relative to |E-|P||)
+  [PASS] R1 v = 0.95: bound <= E - |P| at s* and at the largest bound over all s with kappa(s) < 1: E-|P| = -0.0910552, bound(s*) = -0.1907005, largest bound over s = -0.1386824, slack of the largest +5.231e-01 (relative to |E-|P||)
+  [PASS] R1 v = 0.97: bound <= E - |P| at s* and at the largest bound over all s with kappa(s) < 1: E-|P| = -0.1181530, bound(s*) = -0.4458346, largest bound over s = -0.3360175, slack of the largest +1.844e+00 (relative to |E-|P||)
+  v = 0.98: kappa_K = 1.6807e+00 >= 1, the hypothesis fails and the bound is empty; the formal expression -num/(1-kappa_K) = +0.901822 against E - |P| = -0.1450741
+
+  C1 control: the bound without 1/(1-kappa), E - |P| >= -int w, is violated when -int w > E - |P|
+   v = 0.0   -int w = -0.0145447  E - |P| = -0.0145805  violated: True
+   v = 0.1   -int w = -0.0161319  E - |P| = -0.0161193  violated: False
+   v = 0.3   -int w = -0.0199911  E - |P| = -0.0198699  violated: False
+   v = 0.6   -int w = -0.0295546  E - |P| = -0.0291610  violated: False
+   v = 0.9   -int w = -0.0671630  E - |P| = -0.0635549  violated: False
+   v = 0.95  -int w = -0.1029466  E - |P| = -0.0910552  violated: False
+   v = 0.97  -int w = -0.1493310  E - |P| = -0.1181530  violated: False
+   v = 0.98  -int w = -0.2245018  E - |P| = -0.1450741  violated: False
+  [PASS] C1 naive bound violated at v = 0
+
+  C2 control: boosted phantom star with kappa_K >= 1 (hypothesis of the lemma fails)
+  [PASS] C2 some boosted phantom speed has kappa_K >= 1 and the formal expression is positive, above E - |P| < 0: the lemma is silent: v = 0.98: kappa_K = 1.681, formal +0.90182, E-|P| -0.14507
+  C2 information: kappa_K < 1 at every listed speed [0.0, 0.1, 0.3, 0.6]: True; first speed with kappa_K >= 1: 0.98 (v_max = 0.983990)
+== ctrl: C3 dense K = 0 phantom shells (conformally flat, time symmetric; shell and solve as in witten_bound.py section 2)
+   |M|     psi_min   E_-       |M|/E_-   ||mu_-||_3/2  S_bound   kappa    formal bound   M >= bound   status
+   0.1     0.95012  0.095153   1.0509   7.881e-02    4.9451   0.1335   -0.109815   True       kappa < 1: bound holds
+   0.5     0.75062  0.378816   1.3199   4.953e-01    3.0864   1.3445   +1.099766   False      kappa >= 1: formal bound positive, violated
+   1.0     0.50125  0.515264   1.9408   1.460e+00    1.3763   8.8861   +0.065338   False      kappa >= 1: formal bound positive, violated
+   1.5     0.25187  0.409344   3.6644   4.169e+00    0.3475   100.4966   +0.004114   False      kappa >= 1: formal bound positive, violated
+   1.8     0.10224  0.229455   7.8447   1.105e+01    0.0573   1616.8768   +0.000142   False      kappa >= 1: formal bound positive, violated
+   1.9     0.05237  0.150102  12.6580   1.992e+01    0.0150   11109.2330   +0.000014   False      kappa >= 1: formal bound positive, violated
+   1.95    0.02743  0.106791  18.2600   3.254e+01    0.0041   66139.0502   +0.000002   False      kappa >= 1: formal bound positive, violated
+  [PASS] C3 kappa < 1 shells: bound holds
+  [PASS] C3 at least one shell with kappa >= 1, and the formal bound is violated at each: 6 of 6 shells with kappa >= 1 violate it
+   K != 0 controls with kappa_K >= 1: the boosted phantom star near v_max (slice part, C2) and the scaled-K star (ctrlk, K2).
+== ctrlk: K2 scaled-K control. g = psi^4 delta (v = 0 phantom star), K_ij = c a0(r) g_ij, mu and J from the constraints
+  [PASS] K1 R(g = psi^4 delta) = -8 psi^-5 Laplace psi (the identity used for mu_0): difference 0
+  [PASS] K1 16 pi mu - R = 6 a^2  =>  mu = mu_0 + 3 a^2/(8 pi): residual 0
+  [PASS] K1 8 pi J_i = -2 d_i a  =>  J_i = -d_i a/(4 pi): residual [0, 0, 0]
+   M = E - |P| = -0.0145805 (P = 0 for spherical K), S_g bound 5.44182, a0 = exp(-(r/4)^2) in isotropic r
+   c         ||K||_3     kappa0     kappa_K    int w       num(s*)     bound(s*)   bound(best)  formal -num/(1-kappa_K)  status
+  [PASS] R1 (K2) c = 0.0: bound <= M: bound(s*) -0.0145973, largest over s -0.0145973, M -0.0145805
+   0.0      0.0000e+00  3.601e-03  3.6008e-03  0.0145447  0.0145447  -0.0145973  -0.0145973  -0.014597   valid
+  [PASS] R1 (K2) c = 0.01: bound <= M: bound(s*) -0.1829089, largest over s -0.1784912, M -0.0145805
+   0.01     4.0730e-02  2.201e-02  2.4677e-02  0.1720905  0.1783952  -0.1829089  -0.1784912  -0.182909   valid
+  [PASS] R1 (K2) c = 0.03: bound <= M: bound(s*) -0.5492891, largest over s -0.5318013, M -0.0145805
+   0.03     1.2219e-01  5.931e-02  7.2753e-02  0.4782783  0.5093265  -0.5492891  -0.5318013  -0.549289   valid
+  [PASS] R1 (K2) c = 0.1: bound <= M: bound(s*) -2.2027924, largest over s -2.1334326, M -0.0145805
+   0.1      4.0730e-01  1.764e-01  2.5731e-01  1.4575341  1.6359982  -2.2027924  -2.1334326  -2.202792   valid
+  [PASS] R1 (K2) c = 0.3: bound <= M: bound(s*) -26.4579213, largest over s -26.2476136, M -0.0145805
+   0.3      1.2219e+00  4.231e-01  8.3239e-01  3.6052457  4.4345005  -26.4579213  -26.2476136  -26.457921   valid
+   0.6      2.4438e+00  6.657e-01  1.7949e+00  5.7976870  7.8780928  +nan  +nan  +9.911383   empty (kappa_K >= 1); formal expression positive: violated by M < 0
+   1.0      4.0730e+00  8.853e-01  3.2902e+00  7.8356850  11.8341160  +nan  +nan  +5.167254   empty (kappa_K >= 1); formal expression positive: violated by M < 0
+   1.5      6.1095e+00  1.082e+00  5.5203e+00  9.6945132  16.3240545  +nan  +nan  +3.611304   empty (kappa_K >= 1); formal expression positive: violated by M < 0
+   3.0      1.2219e+01  1.458e+00  1.4641e+01  13.3380202  28.7303017  +nan  +nan  +2.106180   empty (kappa_K >= 1); formal expression positive: violated by M < 0
+  [PASS] K2 c = 0 reproduces the v = 0 row of the boost table: bound(s*) -0.0145973 vs -0.0145973
+  [PASS] K2 kappa_K crosses 1 for some c <= 3 and the formal expression is then positive (violated by M < 0): first c with kappa_K >= 1: 0.6
+
+(72 s)
+all checks passed
