@@ -95,9 +95,11 @@ Every check exits non-zero when it fails. Every check has a `--mutate=` that fir
 **Planted, spherical (`weight14_sph.py`)** — data: the phantom star (w = 0.7603) and the canonical star (w = 0.750) of `witten_bound.py`;
 Gaussian phantom shells R = 1, width 0.05, |M| ∈ {0.1, 0.5, 1.0, 1.5, 1.95}. Solve (ψ²r²u′)′ = 2πμ̃ψ r² u by shooting (regular at 0),
 normalize at infinity with the exterior solution u = u_∞ − F/(r + M/2), F = ψ²r²u′.
-- S1: max_r |u ψ − 1| ≤ 1e−8 on the grid (this recovers u = ψ⁻¹).
-- S2: |∫μ u dV_g − M|/|M| ≤ 1e−8 with M = 2R_max(ψ(R_max) − 1) read from the exterior.
-- S3 (phantom data, μ ≤ 0): −∫μ₋ u dV_g = M to 1e−8, and −W₋ < M for every row.
+- S1: max_r |u ψ − 1| ≤ 1e−8 on the grid for the shells (analytic μ̃, ψ by ODE) and ≤ 1e−6 for the stars (their ψ and μ come from a
+  numerical solution and a cumulative-trapezoid gauge map, so u = ψ⁻¹ holds only to the data's own constraint residual).
+- S2: |∫μ u dV_g − M|/|M| ≤ 1e−8 (shells), 1e−6 (stars), with M = 2R_max(ψ(R_max) − 1) read from the exterior (stars: the star's own M, and the
+  same read from ψ at r_c must agree to 1e−6).
+- S3 (phantom data, μ ≤ 0): −∫μ₋ u dV_g = M to the S2 tolerance, and −W₋ < M for every row. For the canonical star (μ ≥ 0) ∫μ u dV_g = M to the S2 tolerance.
 - S4: u > 0 everywhere, ψ > 0 everywhere. The table prints κ_c and whether it is below 1.
 - Mutations: `coef` (8 → 4 in L), `u4` (weight u⁴ for the integral), `psi5` (u from ψ⁻⁴), `sign` (flip μ in the equation). Each must make S1 or S2 fail.
 
