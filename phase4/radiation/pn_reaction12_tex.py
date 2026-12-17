@@ -225,6 +225,45 @@ def correct_printed_typos(expr, vec_power):
     return res, out
 
 
+CM_VOCAB = [
+    (r"\{\\pi\s*\}", r"\\pi"),
+    (r"\\dot\{r\}", "(rd)"),
+    (r"\\nu(?![A-Za-z])", "(nu)"),
+    (r"\\Delta(?![A-Za-z])", "(Delta)"),
+    (r"r''_0", "(rpp0)"),
+    (r"r'_0", "(rp0)"),
+    (r"(?<![A-Za-z\\])v\^(\d)", lambda m: "(v2**%d)" % (int(m.group(1)) // 2)),
+    (r"(?<![A-Za-z\\_(])G(?![A-Za-z_(])", "(G)"),
+]
+CM_SYMS = "G m r nu Delta rd v2 c rp0 rpp0".split()
+
+
+def cm_block(tex, name, stop):
+    """Text of \\mathcal{name} &= ... up to the first stop marker after it."""
+    i = tex.index("\\mathcal{%s} &=" % name) + len("\\mathcal{%s} &=" % name)
+    j = min(k for k in (tex.find(m, i) for m in stop) if k >= 0)
+    return tex[i:j]
+
+
+def parse_cm(tex, name, stop):
+    s = tex_to_string(cm_block(tex, name, stop), CM_VOCAB).rstrip("+-*,.")
+    loc = {n: sp.Symbol(n) for n in CM_SYMS}
+    return sp.expand(parse_expr(s, local_dict=loc, transformations=standard_transformations))
+
+
+def cm_final(version):
+    """(P, Q, A, B) of the centre-of-mass relations as typed in the given version ('v2' or 'v6').
+
+    The repository snippets cover v2 only; v6's CM text is read from RAW directly in pn_reaction12.py.
+    """
+    pq, ab = snippet(version + "_calPQ"), snippet(version + "_ABcoeff")
+    P = parse_cm(pq, "P", ["\\\\\n%%%"])
+    Q = parse_cm(pq, "Q", ["\\end{align}"])
+    A = parse_cm(ab, "A", ["\\label{Acoeff}"])
+    B = parse_cm(ab, "B", ["\\label{Bcoeff}", "\\end{align}"])
+    return P, Q, A, B
+
+
 def acc_final(name, equal_logs=True):
     """(A, B, repaired) for a_1 = A n12 + B v12 with the dimensional repairs applied.
 
