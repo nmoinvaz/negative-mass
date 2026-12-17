@@ -77,13 +77,16 @@ JSON answers are in `inspire/`. Citer lists use `refersto:recid:<n>`; `ft "<phra
 - **`refersto:arxiv:<id>` does not filter.** Eight rows (B08, B10–B14, B16, B17) returned the size of the whole index
   (25,449 to 466,518) and their JSON is in `inspire/invalid/`. Their trails were redone with `refersto:recid:` (C01–C09).
   B09 used the same prefix; its 75 hits are an abstract match over all of INSPIRE and were read as that.
-- **Abstract queries that reach the thesis.** The thesis record (1852143) is returned by B02, B03 and B09. It has no arXiv
-  number and no full text in INSPIRE, which is why #27's citer lists could not reach it.
+- **Abstract queries that reach the thesis.** The thesis record (1852143) is returned by B02, B03 and B09. It is not among
+  #27's 577 records, so #27's trails did not reach it. Its INSPIRE record has no arXiv number and no citers (C08).
 - **Web hits.** Standard search W01 returned TS13, GGS09a, CPS20 and GGS09c as links. W07 (the thesis title) returned the
-  record page and the PDF at air.unimi.it. W06 (extended, 2024–2026) returned seven links, none a D > 4 count.
-  Five arXiv abstracts fetched from web results were off target by title: 0805.1513 (AdS wormholes against scalar
-  perturbations in vacuum), hep-th/0301191 (stringy wormholes), 1008.3111 (thin-shell), gr-qc/0505124
-  (tachyon matter), 0712.1727 (scalar wormholes in a cosmological setting).
+  record page, the author's page and the CPS20 PDF at air.unimi.it. W06 (extended, 2024–2026) returned seven links, among them
+  2610.38659 (S2610) and 1309.2058 (TS13), both read as above.
+  Five arXiv abstract pages fetched from web results (titles as logged): 0805.1513 "Stability of asymptotically AdS
+  wormholes in vacuum against scalar field perturbations", hep-th/0301191 "Classical stability of stringy wormholes in
+  flat and AdS spaces", 1008.3111 "The stability of thin-shell wormholes with a phantom-like equation of state",
+  gr-qc/0505124 "The Ellis wormhole with `tachyon matter`", 0712.1727 "Scalar wormholes in cosmological setting and
+  their instability". None counts the unstable modes of a D > 4 ghost-scalar wormhole.
 - **Dz13.** Found from S2610's reference list (row T01), not by a query.
 
 ### Re-screen of #27's INSPIRE JSON (no query)
@@ -166,7 +169,7 @@ might say otherwise; none was made.
 
 ### Cremona's thesis, Appendix D.1 (the nearest work)
 
-Read: the front matter, the Chapter 5 and 7.2.1 statements about the spectrum, Chapter 8.2, Remark 65, and Appendix D.1 to
+Read: the front matter, the Chapter 5 and Section 7.2.1 statements about the spectrum, Section 8.2, Remark 65, and Appendix D.1 to
 D.3 (D.1.1–D.1.5, the Ellis–Bronnikov section D.2, the AdS section D.3) with Remark 99 (E.1), as PDF text. Not read:
 Chapters 2–4 and 6, Appendices A–C, E beyond Remark 99, and F.
 
