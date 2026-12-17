@@ -90,6 +90,19 @@ HKP (arXiv:2612.03733, Prop. 3.5). On the boosted phantom star (slice t = vx, E 
 at every tested v from 0 to 0.97 and is tight to 0.12 % at v = 0. At v = 0.9 it is 1.5 times the true value (at s*). At
 v = 0.98, κ_K = 1.68 and it is empty. Scripts `lemma_b_k13.py`, `lemma_b_k13_boost.py` (outputs `*_output.txt`).
 
+**Theorem C (conformal weight, K = 0; added 2026-12-17, #14; full text `phase4/weight14.md`).** Put L = −8Δ_g + R,
+Q(f) = ∫(8|∇f|² + Rf²)dV_g. If Q > 0 on C_c^∞, there is a unique u > 0 with Lu = 0, u → 1, and ĝ = u⁴g is scalar-flat, so
+  M = ∫μ u dV_g + m(ĝ) ≥ ∫μ u dV_g ≥ −∫μ₋ u dV_g,
+with m(ĝ) ≥ 0 by the positive mass theorem. Conversely u > 0 exists only if Q > 0. A sufficient condition is
+κ_c = 2π‖μ₋‖_{3/2}/S_g < 1, and κ_c = (3/4)κ, so it admits κ up to 4/3. The weight is u (Lemma A's is |ε|²). On
+g = ψ⁴δ, u = ψ⁻¹ whenever ψ > 0, so Q > 0 is automatic and the bound is an equality, M = ∫μ̃ d³x, at every |M| for which g
+is a metric (W₋ ≫ |M| there). On Brill data g = ψ⁴[e^{2q}(dρ² + dz²) + ρ²dφ²] with signed μ (21 rows, shells and a phantom star) the bound
+holds, M − ∫μu = 2a_w > 0. A control g = ĝ with Q < 0 violates it, so Q > 0 cannot be dropped. In the control family the threshold
+Q = 0 is 6 to 7 times the κ = 1 threshold. Status: *proved* by hand (existence step sketched), algebra *checked symbolically*,
+the Brill rows *numerical evidence*. The identity for R ≥ 0 and the Yamabe-positivity criterion are in print (Chen–Wang,
+arXiv 2612.25842, recorded in `notes/literature.md`); no novelty is claimed for the signed version. Scripts
+`weight14_alg.py`, `weight14_sph.py`, `weight14_axi.py` (outputs `*_output.txt`).
+
 ## 2. Bondi version
 
 On an asymptotically null slice Σ_u ending on the cut S_u of 𝒥⁺, the Horowitz–Perry /
@@ -165,6 +178,10 @@ V ≥ 0 should be able to supply any smooth μ₋.
 
 **(c) Mixed shells.** The bound holds in all 5 cases tested, including M_tot = −1.5 with E₋ = 0.32.
 
+*Update 2026-12-17 (#14).* For the shells of (b) (and the star of §3(a)) the conformal weight ψ⁻¹ of Theorem C (§1) gives
+−∫μ₋ψ⁻¹dV_g = M exactly, to 7e−13 (shells) and 7e−10 (stars), for every |M| ≤ 1.95 for which ψ > 0. At |M| = 1.95 the bound is −1.95
+against −W₋ = −27582 (`weight14_sph_output.txt`). So on these data the Witten weight loses the whole of M, and the conformal weight loses none.
+
 ## 4. What is proven / what is open
 
 Proven (modulo standard Witten-spinor analysis, which is only sketched here):
@@ -189,6 +206,10 @@ Open:
    cannot be continued (`lemma_b_k13.md` §7.4).
 3. Whether a sharper weight exists. One candidate is a different spinor or a sector-adapted ε₀ that
    captures T₊'s positivity against T₋.
+   *Update 2026-12-17 (#14):* for K = 0 the conformal weight u of Theorem C (§1) is one, under Q > 0. It is exact on conformally
+   flat data, and on Brill data with signed μ it holds in 21 of 21 rows. Where κ < 1 (3 rows) it is above Lemma B's bound. It does
+   not need κ < 1. It still needs Q > 0 (a control without it breaks the bound) and K = 0. For K ≠ 0 it is not done, and W₋ was not computed
+   for the non-flat rows, so the comparison there is with Lemma B only.
 4. Existence of the Witten spinor without κ < 1.
 
 ## 5. Literature status (searched Oct 2026)
