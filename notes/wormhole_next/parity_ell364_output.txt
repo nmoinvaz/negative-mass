@@ -1,0 +1,76 @@
+# parity_ell364.py: output of record. Raw logs: negative-mass-raw/I364-negative-mass-sprite1 (table_o2/, table_o2b/, *_o3.log).
+# Machine: Fly sprite, Linux 6.12, sympy 1.14.0, nice -n 10, one process at a time (two while the order-3 runs went).
+
+## python3 parity_ell364.py --table --raw RAWDIR      (order 2; subprocess hash seeds random)
+name           exit   time  failed             declared           verdict
+l1_reg            0    38s  none               none               as declared
+l2_reg            0    37s  none               none               as declared
+l3_reg            0    37s  none               none               as declared
+l1_con            0    39s  none               none               as declared
+l2_con            0    38s  none               none               as declared
+sym_reg           0   579s  none               none               as declared
+sym_con           0   160s  none               none               as declared
+l0_con_limit      0    23s  none               none               as declared
+l0_free           0    22s  none               none               as declared
+l0_con            0    33s  none               none               as declared
+l1_free           1    46s  C2,C4              C2,C4              as declared
+l2_free           1    39s  C1,C3,C4           C1,C3,C4           as declared
+l3_free           1    46s  C2,C4              C2,C4              as declared
+mut_signL         1    34s  C1,C2,C3           C1,C2,C3           as declared
+mut_halfL         1    39s  C1,C2,C3           C1,C2,C3           as declared
+mut_shift         1    38s  C2,C3              C2,C3              as declared
+mut_shift0        1    47s  C0,C2,C3           C0,C2,C3           as declared
+mut_coefL         1    37s  C1,C3              C1,C3              as declared
+mut_noc           1    40s  C1,C3              C1,C3              as declared
+mut_noa2          1    37s  C3                 C3                 as declared
+mut_signT_reg     1    37s  C4                 C4                 as declared
+mut_signT_con     1    39s  C3,C4              C3,C4              as declared
+mut_signG         1    38s  C0,C3,C4           C0,C3,C4           as declared
+mut_shift_limit    1    29s  C2,C3,C0b          C0b,C2,C3          DIFFERS
+
+## note: mut_shift_limit listed C2,C3,C0b; the table compared the lists in order, the sets are equal. The comparison was
+## changed to sets, the table's PYTHONHASHSEED fixed to 0, and three configurations rerun (an unseeded run of mut_shift_limit
+## ran 11 min of CPU before it was stopped and did not repeat under seeds 0 to 3, 29 s each; cause not found):
+## python3 parity_ell364.py --table --raw RAWDIR l0_free l0_con_limit mut_shift_limit      (table exit 0)
+name           exit   time  failed             declared           verdict
+l0_con_limit      0    23s  none               none               as declared
+l0_free           0    23s  none               none               as declared
+mut_shift_limit    1    28s  C2,C3,C0b          C0b,C2,C3          as declared
+
+## python3 parity_ell364.py --order 3 --ell 1 --mode reg --quiet
+
+l = 1, mode reg, order N = 3, mutate none, 350.5 s
+C0: PASS  background differs from #35 at []; test field differs at [] (test field compared at l = 0 free only)
+C1: PASS  0 resonant term(s)
+C2: PASS  0 violation(s)
+C3: PASS  first nonzero orders of the raw residuals: E1 5, E2 5, E3 4, E4 4, E3t 4, E4t 4; wanted E3, E4, E3t, E4t at 4, E1, E2 at 5; S != x Q_x at orders []
+C4: PASS  constraint residual Phi nonzero at orders []
+FAILED: none
+exit 0
+
+## python3 parity_ell364.py --order 3 --ell 2 --mode reg --quiet
+
+l = 2, mode reg, order N = 3, mutate none, 343.1 s
+C0: PASS  background differs from #35 at []; test field differs at [] (test field compared at l = 0 free only)
+C1: PASS  0 resonant term(s)
+C2: PASS  0 violation(s)
+C3: PASS  first nonzero orders of the raw residuals: E1 5, E2 5, E3 4, E4 4, E3t 4, E4t 4; wanted E3, E4, E3t, E4t at 4, E1, E2 at 5; S != x Q_x at orders []
+C4: PASS  constraint residual Phi nonzero at orders []
+FAILED: none
+exit 0
+
+## python3 parity_ell364.py --order 3 --ell 0 --mode free --quiet
+
+l = 0, mode free, order N = 3, mutate none, 214.5 s
+C0: PASS  background differs from #35 at []; test field differs at []
+C1: PASS  0 resonant term(s)
+C2: PASS  0 violation(s)
+C3: PASS  first nonzero orders of the raw residuals: E1 5, E2 5, E3 4, E4 4, E3t 4, E4t 4; wanted E3, E4, E3t, E4t at 4, E1, E2 at 5; S != x Q_x at orders []
+C4: N/A   l = 0 free: q decouples and the constraint only defines it (nothing to check)
+CONSTRAINT Phi_0 =
+     -mu0*q0(theta) - w0*Derivative(q0(theta), theta) + 2*f(theta)
+CONSTRAINT Phi_1 =
+     -mu0*q1(theta) - mu1*q0(theta) - w0*Derivative(q1(theta), theta) - w1*Derivative(q0(theta), theta) - 2*F(theta)**2*f(theta) + Kt1(theta)
+FAILED: none
+exit 0
+
