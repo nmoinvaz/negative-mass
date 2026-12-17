@@ -23,7 +23,8 @@ PASS CRITERIA, written 2026-12-17 before the first run of this file (a failed cr
   G1  K from the 4D covariant derivative -e_i^a e_j^b nabla_a n_b equals the shift formula (1/N) D_(i beta_j), exact
       points, 60 digits, difference < 1e-50.        G2  n_a e_i^a = 0, n.n = -1, n^t = N/h, n^x = vN/f, gamma_ij = g_ab e_i^a e_j^b.
   S1  Schwarzschild M = +1 and -1, v = 0.1, 0.3, 0.6, surface integrals at R = 1e6 |M| in X coordinates: E / (g M) = 1 and
-      |P_X| / (g |M| v) = 1 to 1e-5, |P_Y|, |P_Z| < 1e-8 |P_X|.
+      |P_X| / (g |M| v) = 1 to 1e-5, |P_Y|, |P_Z| < 1e-8 |P_X|, and sign(P_X) = -sign(M) (the star at rest moves with velocity -v
+      in the slice frame; added before the first run of this part).
   S2  exact Schwarzschild exterior has Hamiltonian and momentum constraint residuals < 1e-9 x (sum of the terms), 30 points x 3 speeds.
   S3  vacuum field formulas of the star code (f, f', f'', h, h', h'') equal the closed forms, rel 1e-11.
   S4  Sobolev: for constant metrics diag(a,b,b) (true constant S0 for all a, b), bound <= S0, equality iff a = b (30 random).
@@ -60,7 +61,7 @@ from scipy.optimize import brentq
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "phase2"))
 import boson_star as bs  # noqa: E402
 
-MUTATIONS = {"ksign": "geom", "kscale": "slice", "nsign": "geom", "volume": "slice", "egamma": "schw", "sobmin": "sob",
+MUTATIONS = {"ksign": "schw", "kscale": "slice", "nsign": "geom", "volume": "slice", "egamma": "schw", "sobmin": "sob",
              "mu_sign": "slice", "dropJ": "slice", "noden": "slice"}
 ap = argparse.ArgumentParser()
 ap.add_argument("--part", default="all")
@@ -280,32 +281,42 @@ def part_schw():
             e1 = abs(E / Eexp - 1)
             e2 = abs(abs(P[0]) / (gam * abs(Mm) * v) - 1)
             e3 = max(abs(P[1]), abs(P[2])) / abs(P[0])
-            check(f"S1 M = {Mm:+.0f}, v = {v}", e1 < 1e-5 and e2 < 1e-5 and e3 < 1e-8,
+            e4 = P[0] * Mm < 0          # the slice t = v x sees the star at rest move with velocity -v: P_X = -g M v
+            check(f"S1 M = {Mm:+.0f}, v = {v}", e1 < 1e-5 and e2 < 1e-5 and e3 < 1e-8 and e4,
                   f"E/(gM) - 1 = {E / Eexp - 1:+.2e}, |P_X|/(g|M|v) - 1 = {e2:+.2e}, P_perp/P_X = {e3:.1e}, P_X sign {np.sign(P[0] * Mm):+.0f}")
     # S2 constraints on the exact exterior
     rng = np.random.default_rng(13)
     worstH = worstM = 0.0
+    npts = 0
+    allfin = True
     for v in (0.1, 0.3, 0.6):
         for Mm in (1.0, -1.0):
             ev = schw_exact(Mm)
-            for _ in range(10):
+            got = 0
+            while got < 10:
                 rr = rng.uniform(0.8, 50.0) * abs(Mm) + (0.6 if Mm > 0 else 0.0)
                 u = rng.normal(size=3)
                 u /= np.linalg.norm(u)
                 xx, yy, zz = rr * u
                 Fv, Hv = ev(rr)
+                if not (Fv[0] - Hv[0] * v * v > 0.05 * Fv[0]):      # the slice must be spacelike there
+                    continue
+                got += 1
+                npts += 1
                 R_ = scal("fR", xx, yy, zz, rr, v, Fv, Hv)
                 tr2, KK = scal("fQ", xx, yy, zz, rr, v, Fv, Hv)
                 div = scal("fdiv", xx, yy, zz, rr, v, Fv, Hv)
                 dtr = scal("fdtr", xx, yy, zz, rr, v, Fv, Hv)
                 Ham = R_ + tr2[0] - KK[0] if False else R_ + tr2 - KK
                 scH = abs(R_) + tr2 + abs(KK)
+                allfin &= bool(np.isfinite(Ham))
                 worstH = max(worstH, float(abs(Ham) / scH))
                 mom = np.array([div[i] - dtr[i] for i in range(3)])
                 scM = max(np.abs(div).max(), np.abs(dtr).max())
+                allfin &= bool(np.all(np.isfinite(mom)))
                 worstM = max(worstM, float(np.abs(mom).max() / scM))
-    check("S2 vacuum constraints, exact Schwarzschild", worstH < 1e-9 and worstM < 1e-9,
-          f"max relative residual: Hamiltonian {worstH:.1e}, momentum {worstM:.1e} (60 points)")
+    check("S2 vacuum constraints, exact Schwarzschild", allfin and worstH < 1e-9 and worstM < 1e-9
+          and npts == 60, f"max relative residual: Hamiltonian {worstH:.1e}, momentum {worstM:.1e} ({npts} spacelike points)")
 
 
 # ------------------------------------------------------------------------------------------ Sobolev
