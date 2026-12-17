@@ -193,7 +193,7 @@ inertia comes from 60-digit eigenvalues). The equator is not a special locus of 
 
 **Update from #176.** The sub-test L_K M = 0 is decided for an arbitrary profile in [`three_scalars_lambda.md`](three_scalars_lambda.md).
 At one angle the conditions are 12 equations in the 9 unknowns u0..u3, λ, ∇λ and the kernel K, and have at most 12 solutions modulo four
-primes, 2 of them real (*numerical evidence*); none is one of the 27 roots above. The solution sets of angles with different c² are
+primes, 6 of them real at θ = (3/5, 4/5) (#469; first counted as 2 in #176) (*numerical evidence*); none is one of the 27 roots above. The solution sets of angles with different c² are
 disjoint, and by the weights the jets of a profile would have to stay in one finite set while r varies, so L_K M = 0 on an open off-axis
 box forces w′ = 0. So no C³ profile with w′ ≠ 0 closes at a root λ ≠ 0 with rank M = 3, as *numerical evidence* (modular, no certificate
 over ℚ, boxes that meet the axis or the equator not covered).

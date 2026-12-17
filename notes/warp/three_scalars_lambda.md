@@ -81,6 +81,11 @@ did not finish in 10 min. The z ring variable was what finished.
 
 - 12 solutions per angle over F̄_p, with k2 = 0 and ∂_ξλ = 0 in all (K^ρ = 0, K in the (e₀, e₁) plane, and then K(λ) = 0: the potential stage
   holds at these jets too). Chart 2 is the unit ideal at all 60 pairs, as K^ρ = 0 requires.
+- *Correction from #469 ([`closure_jets469.md`](closure_jets469.md)):* six of the 12 are real at θ = (3/5, 4/5), not two: the two
+  below, their images under (u, k0) → (−u, −k0), and a third pair u = ±(−1.909, 9.493, 69.63, 1112.4), λ = −24.58, all with residual
+  below 1e-100 and passing `lie_numeric`. Over the 15 angles the real counts are 2, 4 or 6, in pairs. The profile argument does not
+  depend on the count. At every real jet the pointwise closure fails: the Ricci tensor of the quotient block is nonzero for every u4
+  (min |Ric| ≥ 0.11, *numerical evidence*).
 - Two are real at θ = (3/5, 4/5) (found by random starts in dev, refined at 80 digits in the script): u = (1.37091, 2.00957, −4.01897, 17.6896),
   λ = −0.0562645, inertia (2, 1), pattern A; and u = (0.789401, 0.67218, −1.17883, 3.80419), λ = 0.046716, inertia (1, 2), pattern B. Both have
   L_K M = 0 to 1e-68 by `lie_numeric` and 2e-4 and 1e-3 at u3 + 1/1000. None of #77's 27 roots is one of them (their L_K M relative
