@@ -177,6 +177,17 @@ The Witten bound −W₋ holds throughout but becomes useless (W₋ ≫ |M|). Le
 shells are generic DEC matter. I did not build a scalar-field realisation, although a static profile with
 V ≥ 0 should be able to supply any smooth μ₋.
 
+*Update 2026-12-17 (#18, `phase4/scalar_shell18.md`).* The caveat above does not hold for static solutions. Stage A: a
+phantom scalar with V = 0 and φ̇ = 0 reproduces the four shells above on one slice (μ rebuilt to 5e-16, identity residual
+to the printed values), and the canonical sign gives M > 0 on the same data. Stage B: a static slice cannot have μ ≤ 0
+everywhere, because (r²N p_r)′ = −μ (r²N)′ forces ∫μ w dr = 0 (proved from the Bianchi identity, which is checked
+symbolically; w > 0 on all four rows), so these shells are not static slices for any V. Static phantom solutions with
+V ≥ 0, one AF end and no throat exist and carry μ of both signs: V > 0 core, K > V tail. In a search over piecewise
+linear non-increasing V (eight targets), |M|/E₋ rises from 1.06 at ψ_min 0.892 to 1.83 at ψ_min 0.047, against 7.85 at
+0.102 and 18.3 at 0.027 for the shells; one non-monotone V adds +0.2% at ψ_min 0.093. This is numerical evidence and a
+lower bound on the static family, not a supremum. The sentence above is left as written. The printed J = 7.85 at
+|M| = 1.8 is 7.8447 in `scalar_shell18_a.py`.
+
 **(c) Mixed shells.** The bound holds in all 5 cases tested, including M_tot = −1.5 with E₋ = 0.32.
 
 *Update 2026-12-17 (#14).* For the shells of (b) (and the star of §3(a)) the conformal weight ψ⁻¹ of Theorem C (§1) gives
