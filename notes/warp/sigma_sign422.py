@@ -438,6 +438,9 @@ def run(which, out, fn):
         todo = [(f, g, 1 if which == "plus" else -1) for f, g in cd.MEMBERS]
     else:
         todo = [(f, g, sg) for f, g in cd.MEMBERS for sg in (1, -1) if side_class(f, g, sg) == "A"]
+    if "part" in OPTS:  # --part=k/n: every n-th side from the k-th
+        k_, n_ = map(int, OPTS["part"].split("/"))
+        todo = todo[k_::n_]
     for f, g, sg in todo:
         if (f, g, sg) in done:
             continue
