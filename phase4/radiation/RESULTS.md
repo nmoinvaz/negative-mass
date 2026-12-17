@@ -79,6 +79,12 @@ text extraction, which is lossy: one equation came back visibly garbled. Every f
 smooth global sections only on the half u > 0. The particle worldlines meet 𝒥 at isolated points, and the
 regular part of 𝒥 is not complete. The PP mass formula is quoted for u > 0, which is consistent with this, but
 I have not verified it.
+**Note 2026-12-17 (issue #17, `brs_reading17.md`).** Bičák–Schmidt 1989 is still not read (PRD 40, 1827: HTTP 403). Open sources
+now read in full (the Pravda–Pravdová review §2.2, Bičák gr-qc/0004016 §11, Bičák–Pravdová gr-qc/9808068 §§I–II) confirm in
+part: BRS spacetimes without a nodal string reaching infinity have global 𝒥^± ≅ S²×ℝ with smooth spherical sections, regular
+except at four points where the worldlines "start" and "end", and "two generators are not complete". "Only on the half u > 0"
+is **not found** in any read source, so it is no longer a source-backed statement here. The only half-line statements are for the
+nodal-string pair and the C-metric, where the regular half is **u < 0**. A nodal string reaching infinity gives only a local 𝒥.
 
 ## 2. The exact BS ± pair (`bondi_mass_check.py`)
 
@@ -245,6 +251,9 @@ the control cannot resolve it. The from-rest runs were not made. The verdict on 
    identification of BS with ½(retarded + advanced) is argued, not derived from the field equations, and the sign of c
    against Bičák–Schmidt's convention is not read.
 2. The status of the u < 0 branch of PP's m(u) and the precise regular domain of 𝒥⁺ (Bičák–Schmidt 1989 not read).
+   Note 2026-12-17 (#17): still open. PP's m(u) (review (mfree), PP98) is printed once with no domain, and it is odd in u with
+   dm/du = −flux on both signs (`brs_reading17_check.py` M). No read source interprets u < 0 for the free pair. See the
+   note in §1 for the regular domain.
 3. The back-reaction model is 1PN plus adiabatic. A real answer needs a strong-field or 2PN radiation-reaction
    treatment, or a Shirokov-type evolution run for t ≫ 10⁶. Specific obstacle (issue #12, 2026-12-17): the 3.5PN reaction does
    no work on a rigid pair, and the loss L₀ ~ ε⁶ is the order of the missing 4PN conservative terms and 3.5PN energy, so a PN

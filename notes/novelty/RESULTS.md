@@ -171,6 +171,10 @@ Note on INSPIRE: `refersto:arxiv:<id>` returns garbage for some IDs (about 25k u
 3. **Bondi 1957**, RMP 29, 423 (https://www.januscosmologicalmodel.com/pdf/bondi1957.pdf): "the masses are not quite equal and opposite … since their accelerations must be unequal in the uniformly accelerated model." Qualitative.
 4. **Bičák & Kofroň 2009**, GRG 41, 153, arXiv:0901.3971: Newtonian limit of Bonnor–Swaminarayan and dipole solutions. Masses are equal and opposite at Newtonian order, and the paper explicitly does no post-Newtonian work.
 5. **Bonnor & Swaminarayan 1964**, Z. Phys. 177, 240; Bičák, Hoenselaers & Schmidt 1983: exact solutions (already in `notes/literature.md`).
+   Status 2026-12-17 (#17, `phase4/radiation/brs_reading17.md`): BS64 abstract only. `doi.org/10.1007/BF01375497` gives HTTP 200, the Springer
+   landing page with abstract and metadata, no full text. Its abstract says the field "can be described in terms of a classical potential which
+   is the average of retarded and advanced potentials corresponding to the particles", and that all four masses positive needs stresses to
+   infinity. BHS83 I and II: not read; `doi.org/10.1098/rspa.1983.0138` and `…0139` give HTTP 403 (Royal Society challenge page).
 6. **Trivedi & Loeb 2026**, arXiv:2605.10976: Newtonian plus quadrupole only, no 1PN.
 7. **Price 1993**, Am. J. Phys. 61, 216: paywalled, not read. It is a pedagogical Newtonian treatment and very unlikely to contain 1PN.
 8. Petit & d'Agostini 2014, arXiv:1408.2451 (bimetric, Newtonian): not relevant except as a critique-camp reference.
@@ -245,7 +249,8 @@ Note on INSPIRE: `refersto:arxiv:<id>` returns garbage for some IDs (about 25k u
 - No Google Scholar access, so non-INSPIRE literature (pure mathematics, AJP, J. Propulsion) is covered only by web search.
 - **Paywalled or not read** (status 2026-11-24, #51):
   - Price 1993 (AJP 61, 216, doi 10.1119/1.17293): not read. pubs.aip.org (article and PDF) and doi.org answer 403; OpenAlex and Semantic Scholar list no open copy; no INSPIRE record; no arXiv version; no open copy found by web search. Still taken to be a Newtonian pedagogical note, unverified.
-  - Bonnor & Swaminarayan 1964; Bičák, Hoenselaers & Schmidt 1983: see #17.
+  - Bonnor & Swaminarayan 1964 (abstract only, Springer landing page, 200); Bičák, Hoenselaers & Schmidt 1983 I (Proc. R. Soc. A 390, 397, doi 10.1098/rspa.1983.0138)
+    and II (390, 411, doi 10.1098/rspa.1983.0139): HTTP 403 from doi.org on 2026-12-17, not read (#17, `phase4/radiation/brs_reading17.md`; text for #154).
   - Cao 2012 (IJMPD 21, 1250061): abstract (Crossref) and 30-entry reference list (INSPIRE) read; full text not read (worldscientific.com 403; no arXiv version: four arXiv API queries and INSPIRE show none).
   - Paranjape 2025: abstract and 10 references read; chapter text behind the paywall, the `.pdf` URL returns the landing page; no arXiv version.
   - Dotti–Gleiser 2008: all five sections read in v1, v2 and v3 from the e-print TeX (§V is the Summary).
