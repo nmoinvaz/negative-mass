@@ -371,3 +371,13 @@ about those papers and those searches; I make no claim about the wider literatur
     python phase4/lemma_b_k13_boost.py --selftest
 
 The boost script writes `boost_table.npz` to `--raw` (default `~/Source/negative-mass-raw/I13-rpi5/boost`).
+
+## Review (coordinator, 2026-12-17)
+
+Rerun on the Mac from `phase4`: `lemma_b_k13.py` exits 0 (34 PASS, same lines up to rounding at 1e-15 and 1e-9), and
+`--mutate=plainkato` exits 1 on the kernel bound and both Kato lines. `lemma_b_k13_boost.py` exits 0 (90 PASS); its tables
+equal the stored ones to 7 digits (K2 control columns differ in the 8th). The chain was re-derived by hand from the Witten
+identity: ∂_i|ε|² = 2Re⟨ε, ∇̃_iε⟩ + K_ijξ^j gives ∇|ε| − q = Re⟨ε̂, ∇̃ε⟩; the refined-Kato algebra needs only γ^i∇̃_iε = 0
+and unitary Clifford generators; Young with s, |q| ≤ k|ε|, u² ≤ (1 + 1/t) + (1 + t)v², Hölder and Sobolev give κ(s) and the
+numerator as stated. Before Lemma B′ is relied on it needs an independent review and the existence step (Bartnik's
+index-0 argument) read.
