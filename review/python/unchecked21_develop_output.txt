@@ -1,0 +1,128 @@
+review base 09fbcd6  develop 62e84491
+
+Whole tree: git diff --name-status 09fbcd6 origin/develop (renames not detected beyond exact matches)
+  A: 3290, D: 1773, M: 351, R: 632
+
+Controls on the matcher:
+  controls: all met over 34 cells
+
+Cells: 34 at the review base, 18 in develop (in 6 numbered folders); every old cell folder is deleted or moved.
+
+Matching old cells to develop cells by parameters (L, N, lumps' centre/exotic/omega 1e-6/amp 1e-4):
+  amrcheck_pair_d10_L64_N128_lev1               -> no develop cell with these parameters
+  chase03c_pair_d10_L64_N128_lev0               -> no develop cell with these parameters
+  control_lone_canonical_L64_N128_lev0          -> 02_lone_star/P_L64_N128
+  control_lone_phantom_L64_N128_lev0            -> 09_convergence/M_L64_N128
+  control_lone_phantom_t1000_L64_N128_lev0      -> 09_convergence/M_L64_N128
+  control_mirror_mp_d10_L64_N128_lev0           -> 03_same_sign/MP10_L64_N128
+  control_pair_mm_d10_L64_N128_lev0             -> 03_same_sign/MM10_L64_N128
+  control_pair_mm_d10_L64_N128_lev0_frames      -> 03_same_sign/MM10_L64_N128
+  control_pair_mm_d10_L64_N192_lev0             -> no develop cell with these parameters
+  control_pair_pp_d10_L64_N128_lev0             -> 03_same_sign/PP10_L64_N128
+  control_pair_pp_d10_L64_N192_lev0             -> no develop cell with these parameters
+  control_pair_pp_d10_L64_N256_lev0             -> no develop cell with these parameters
+  deepsolve_pair_d10_L64_N128_lev0              -> no develop cell with these parameters
+  gaugetwin_pair_d10_eta2_L64_N128_lev0         -> no develop cell with these parameters
+  longrun_pair_d10_t400_L64_N128_lev0           -> no develop cell with these parameters
+  masslaw_pair_d20_w0675_L64_N128_lev0          -> no develop cell with these parameters
+  masslaw_pair_d20_w0700_L64_N128_lev0          -> no develop cell with these parameters
+  masslaw_pair_d20_w0850_L64_N128_lev0          -> no develop cell with these parameters
+  massratio_heavyphantom_d10_L64_N128_lev0      -> no develop cell with these parameters
+  massratio_w088_r060_d10_L64_N128_lev0         -> no develop cell with these parameters
+  massscale_pair_d10_w0804_L64_N128_lev0        -> no develop cell with these parameters
+  nomill_left_pair_d10_L64_N128_lev0            -> no develop cell with these parameters
+  runaway_pair_d08_L64_N128_lev0                -> 05_separation/PM8_L64_N128
+  runaway_pair_d10_L64_N128_lev0                -> no develop cell with these parameters
+  runaway_pair_d10_L64_N192_lev0                -> no develop cell with these parameters
+  runaway_pair_d10_L64_N256_lev0                -> no develop cell with these parameters
+  runaway_pair_d12_L64_N128_lev0                -> 05_separation/PM12_L64_N128
+  runaway_pair_d16_L64_N128_lev0                -> 05_separation/PM16_L64_N128
+  runaway_pair_d20_L64_N128_lev0                -> 05_separation/PM20_L64_N128
+  stability_canonical_w075_L64_N128_lev0        -> no develop cell with these parameters
+  stability_canonical_w080_L64_N128_lev0        -> no develop cell with these parameters
+  stability_canonical_w085_L64_N128_lev0        -> no develop cell with these parameters
+  stability_canonical_w090_L64_N128_lev0        -> no develop cell with these parameters
+  wavezone_pair_d10_L128_N256_lev0              -> 04_runaway/PM10_L128_N256
+
+Materialized 12 matched develop cells under /tmp/claude-1000/s/592618693565/scratchpad/devpack2/<old name>/
+
+Key data files of the reviewed cells: lines changed / lines in the old file, old cell -> first match
+  [1-2 psi4 falloff, luminosity]
+    wavezone_pair_d10_L128_N256_lev0/psi4_mode_l2_all.dat -> 04_runaway/PM10_L128_N256: 252 added, 252 deleted of 253 old lines
+    wavezone_pair_d10_L128_N256_lev0/psi4_mode_l2m0.dat -> 04_runaway/PM10_L128_N256: 252 added, 252 deleted of 253 old lines
+    wavezone_pair_d10_L128_N256_lev0/psi4_mode_higher_l.dat -> 04_runaway/PM10_L128_N256: 252 added, 252 deleted of 253 old lines
+    wavezone_pair_d10_L128_N256_lev0/psi4_directional.dat -> 04_runaway/PM10_L128_N256: 252 added, 252 deleted of 253 old lines
+  [3-4 constraints, NEC, curvature, merger times]
+    control_lone_canonical_L64_N128_lev0/constraint_norms.dat -> 02_lone_star/P_L64_N128: 401 added, 401 deleted of 403 old lines
+    control_lone_canonical_L64_N128_lev0/energy_conditions.dat -> 02_lone_star/P_L64_N128: 401 added, 401 deleted of 403 old lines
+    control_lone_canonical_L64_N128_lev0/curvature_invariants.dat -> 02_lone_star/P_L64_N128: 401 added, 401 deleted of 403 old lines
+    control_lone_canonical_L64_N128_lev0/sector_dynamics.dat -> 02_lone_star/P_L64_N128: 252 added, 252 deleted of 253 old lines
+    control_lone_canonical_L64_N128_lev0/sector_barycenters.dat -> 02_lone_star/P_L64_N128: 252 added, 252 deleted of 253 old lines
+    control_pair_pp_d10_L64_N128_lev0/constraint_norms.dat -> 03_same_sign/PP10_L64_N128: 401 added, 401 deleted of 403 old lines
+    control_pair_pp_d10_L64_N128_lev0/energy_conditions.dat -> 03_same_sign/PP10_L64_N128: 401 added, 401 deleted of 403 old lines
+    control_pair_pp_d10_L64_N128_lev0/curvature_invariants.dat -> 03_same_sign/PP10_L64_N128: 401 added, 401 deleted of 403 old lines
+    control_pair_pp_d10_L64_N128_lev0/sector_dynamics.dat -> 03_same_sign/PP10_L64_N128: 252 added, 252 deleted of 253 old lines
+    control_pair_pp_d10_L64_N128_lev0/sector_barycenters.dat -> 03_same_sign/PP10_L64_N128: 252 added, 252 deleted of 253 old lines
+  [6b lone-star shells]
+    control_lone_canonical_L64_N128_lev0/shell_profiles.dat -> 02_lone_star/P_L64_N128: 252 added, 252 deleted of 253 old lines
+    control_lone_phantom_L64_N128_lev0/shell_profiles.dat -> 09_convergence/M_L64_N128: 252 added, 252 deleted of 253 old lines
+    control_lone_phantom_t1000_L64_N128_lev0/shell_profiles.dat -> 09_convergence/M_L64_N128: 252 added, 252 deleted of 253 old lines
+
+Quoted numbers, old cell against its develop cell (first data row):
+  control_lone_canonical_L64_N128_lev0 constraint_norms.dat L2_Ham at t = 0.01 / 0.01: 6.9255e-04 -> 1.6417e-05
+  control_lone_canonical_L64_N128_lev0 constraint_norms.dat L2_Mom at t = 0.01 / 0.01: 1.8089e-07 -> 1.6994e-08
+  control_lone_canonical_L64_N128_lev0 constraint_norms.dat min_rho_req at t = 0.01 / 0.01: -2.3542e-04 -> -2.6941e-06
+  control_pair_pp_d10_L64_N128_lev0 constraint_norms.dat L2_Ham at t = 0.01 / 0.01: 1.4115e-03 -> 3.2912e-05
+  control_pair_pp_d10_L64_N128_lev0 constraint_norms.dat L2_Mom at t = 0.01 / 0.01: 2.5168e-07 -> 2.4603e-08
+  control_pair_pp_d10_L64_N128_lev0 constraint_norms.dat min_rho_req at t = 0.01 / 0.01: -5.9320e-04 -> -5.8183e-06
+  control_lone_canonical_L64_N128_lev0 two-shell M_hat at t = 0: 0.0146871 -> 0.0146860 (-0.0076%)
+  control_lone_canonical_L64_N128_lev0 omega 0.7499946564 -> 0.7499946471, amp 0.0197204696 -> 0.0197204464
+  grtresna_params keys new in develop: psi_robin_boundary
+
+Wave-zone cell wavezone_pair_d10_L128_N256_lev0 against 04_runaway/PM10_L128_N256: max relative change of each data column, same time rows
+  psi4_mode_l2_all.dat: rows 252 / 252, times equal True, columns old 41 new 41, 40 common by name, median column change 6.81e-01, max 1.06e+03
+  psi4_mode_l2m0.dat: rows 252 / 252, times equal True, columns old 9 new 9, 8 common by name, median column change 5.47e-01, max 8.42e+01
+  constraint_norms.dat: rows 401 / 401, times equal True, columns old 17 new 19, 16 common by name, median column change 6.38e-02, max 1.11e+00
+  energy_conditions.dat: rows 401 / 401, times equal True, columns old 6 new 6, 5 common by name, median column change 5.18e-02, max 2.67e-01
+  sector_dynamics.dat: rows 252 / 252, times equal True, columns old 17 new 17, 16 common by name, median column change 6.74e-04, max 3.10e+02
+
+Code and patches the items rest on: git diff --stat 09fbcd6 origin/develop -- <paths>
+  [item 1-2: Weyl4 matter term] 13 files changed, 333 insertions(+), 326 deletions(-)
+    Source/CCZ4/Weyl4.hpp                           |   8 +-
+    Source/CCZ4/Weyl4.impl.hpp                      |   8 +-
+    Source/Matter/CCZ4RHSWithMatter.hpp             | 105 +++++-------
+    Source/Matter/CCZ4RHSWithMatter.impl.hpp        | 215 ++++++++----------------
+    Source/Matter/ConstraintsWithMatter.hpp         |  32 ++--
+    Source/Matter/ConstraintsWithMatter.impl.hpp    |  58 +++++--
+    Source/Matter/EMTensor.impl.hpp                 |   2 -
+    Source/Matter/MatterDispatch.hpp                |  46 ++++-
+    Source/Matter/MovingPunctureGaugeWithMatter.hpp |  50 ------
+    Source/Matter/ScalarField.hpp                   |  50 +++++-
+    Source/Matter/ScalarField.impl.hpp              |  24 +++
+    Source/Matter/Weyl4WithMatter.hpp               |  23 +--
+    ... 1 more files
+  [item 5: patch files] 1 file changed, 385 insertions(+)
+    .../patches/grtresna-solve-matches-painter.diff    | 385 +++++++++++++++++++++
+  [item 5: wrapper grtresna (old and new location, renames on)] 184 files changed, 21441 insertions(+), 48 deletions(-)
+    grteclyn-wrapper/packages/stationary/LICENSE       |   29 +
+    grteclyn-wrapper/packages/stationary/README.md     |   66 ++
+    .../packages/stationary/pyproject.toml             |   31 +
+    .../stationary/src/grteclyn_stationary/README.md   |    5 +
+    .../stationary/src/grteclyn_stationary/__init__.py |   11 +
+    .../stationary/src/grteclyn_stationary/__main__.py |   25 +
+    .../src/grteclyn_stationary/checks/__init__.py     |    1 +
+    .../grteclyn_stationary/checks/check_chi_star.py   |  137 +++
+    .../checks/check_growth_rate.py                    |   84 ++
+    .../checks/check_matter_n_row.py                   |  128 +++
+    .../checks/check_matter_pins.py                    |  105 ++
+    .../src/grteclyn_stationary/checks/check_tidal.py  |  145 +++
+    ... 172 more files
+  [item 3-4, 6: pack READMEs, registry, trust windows] 6 files changed, 337 insertions(+), 1012 deletions(-)
+    results/bondi-dipole-runaway/LAUNCH.md          | 266 +++++------
+    results/bondi-dipole-runaway/MATTER_MODEL.md    |  28 +-
+    results/bondi-dipole-runaway/README.md          | 462 ++++++-------------
+    results/bondi-dipole-runaway/campaign/README.md | 561 ++----------------------
+    results/bondi-dipole-runaway/runs_registry.tsv  |  28 ++
+    results/bondi-dipole-runaway/trust_windows.tsv  |   4 +
+  [item 6: shell extractor (old and new location, renames on)] 1 file changed, 0 insertions(+), 0 deletions(-)
+    .../postprocessing}/extraction/shell.py                                   | 0

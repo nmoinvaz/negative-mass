@@ -1,0 +1,60 @@
+pinned commit 09fbcd6; checkout HEAD 09fbcd6
+Part A: quoted lines re-read from the pinned object 09fbcd6
+  ok   Q3 order        grtresna-matter.diff:28                    1D table: the hunk opens inside qball_table_interp
+  ok   Q3 order        grtresna-matter.diff:29                    1D table: the last statement of qball_table_interp is a linear blend  -> BosonStarParams.hpp line 204 after the patch (ctx)
+  ok   Q3 order        grtresna-matter.diff:136                   2D table: bilinear, announced in the comment  -> BosonStarParams.hpp line 311 after the patch (add)
+  ok   Q3 order        grtresna-matter.diff:163-164               2D table: bilinear formula  -> BosonStarParams.hpp line 338 after the patch (add)
+  ok   Q4 past the end grtresna-matter.diff:137                   2D table: returns 0 outside the table (comment)  -> BosonStarParams.hpp line 312 after the patch (add)
+  ok   Q4 past the end grtresna-matter.diff:144-146               2D table: returns 0 outside the table (code)  -> BosonStarParams.hpp line 319 after the patch (add)
+  ok   Q4 past the end grtresna-matter.diff:20-22                 profile 3 is the 1D table, profile 4 the 2D one  -> BosonStarParams.hpp line 34 after the patch (add)
+  ok   Q2 sign         grtresna-matter.diff:216                   the C++ reads a per-lump `exotic` flag, default 0  -> BosonStarParams.hpp line 666 after the patch (ctx)
+  ok   Q2 sign         lump.py:112-113                            wrapper: a lump's sign is -1 when exotic is set
+  ok   Q2 sign         params.py:159                              wrapper: one table and one star solve per sector, sign +1 / -1
+  ok   Q2 sign         params.py:162                              wrapper: a lump goes to the sector whose sign matches its exotic flag
+  ok   Q2 sign         params.py:172                              wrapper: the exotic table is a separate file
+  ok   Q2 sign         params.py:174                              wrapper: the star solve receives the sign
+  ok   Q2 sign         boson_star_ode.py:419-420                  star solve: the table's ADM mass is clamped to the sector's sign
+  ok   Q1 units        params.py:115                              the table has three columns r, phi0, alpha
+  ok   Q1 units        params.py:110-112                          the table's alpha is the star's own lapse, used in the stationary momentum
+  ok   Q1 units        grtresna-matter.diff:261                   C++ momentum uses the per-lump omega over the table's lapse (evolution seed)  -> ComplexScalarField.cpp line 174 after the patch (add)
+  ok   Q1 units        grtresna-matter.diff:246                   C++ momentum uses the per-lump omega over the table's lapse (solve seed)  -> ComplexScalarField.cpp line 96 after the patch (add)
+  ok   Q1 units        params.py:183-186                          painters rescale the table by amp / phi_c
+  ok   Q1 units        boson_star_ode.py:401-405                  table radius is the physical isotropic radius (r scaled by psi_inf^2, alpha_inf -> 1)
+  ok   Q1 units        boson_star_ode.py:426-432                  table ends at max(r_max, r_m + 20/kappa) with a Yukawa tail and Schwarzschild lapse
+  ok   Q1 units        boson_star_ode.py:510                      r_max default is max(80, 30/m)
+  ok   Q1 units        grtresna_params.txt:20                     solve box: G = 1
+  ok   Q1 units        grtresna_params.txt:27                     solve box: m = 1
+  ok   Q1 units        grtresna_params.txt:7                      solve box: L = 128
+  hunks of BosonStarParams.hpp in the patch (old-file line ranges): 24-32, 195-200, 352-358, 360-365, 444-450, 502-507, 539-547
+
+Planted control for B5: f = exp(-r^2/2) on the node layout of the canonical 0.750 table
+  bound / measured maximum absolute error = 1.0001 (pass: within 5 % of 1)  PASS
+
+Part B: facts from the pack's data
+  B1 28 cells with grtresna_params.txt, 53 lumps; lumps per profile value: {3: 53}
+     every lump profile 3: True; exotic flag matches the table name in every profile-3 lump: True  -> MET
+  B2 the six star tables in stars/
+     canonical_omega0.550.dat   [canonical] M=+0.0639510 m=1.0 alpha(0)=0.977338 r_last=80 |alpha_last - Schwarzschild|=4.2e-11 columns=True  ok
+     canonical_omega0.750.dat   [canonical] M=+0.0143500 m=1.0 alpha(0)=0.990354 r_last=80 |alpha_last - Schwarzschild|=3.2e-11 columns=True  ok
+     phantom_omega0.550.dat     [exotic   ] M=-0.0769624 m=1.0 alpha(0)=1.024925 r_last=80 |alpha_last - Schwarzschild|=1.3e-10 columns=True  ok
+     phantom_omega0.566.dat     [exotic   ] M=-0.0639495 m=1.0 alpha(0)=1.022543 r_last=80 |alpha_last - Schwarzschild|=3.8e-10 columns=True  ok
+     phantom_omega0.750.dat     [exotic   ] M=-0.0151311 m=1.0 alpha(0)=1.009938 r_last=80 |alpha_last - Schwarzschild|=1.9e-10 columns=True  ok
+     phantom_omega0.7603.dat    [exotic   ] M=-0.0142947 m=1.0 alpha(0)=1.009573 r_last=80 |alpha_last - Schwarzschild|=3.9e-10 columns=True  ok
+     -> MET
+  B3 solve box edge L = [128.0, 256.0] (smallest 128); farthest point from any lump >= L sqrt(3)/2 = 110.85 against the table's last radius 80  -> lookups beyond the table occur
+  B4 largest |phi0|/phi_c past the table (clamp, zero, linear extension to r = 226.7) over the six tables: 2.59e-22 (pass <= 1e-12)  -> MET
+  B5 linear-interpolation error of the table nodes (relative to the local phi0, nodes with phi0 >= 1e-6 phi_c)
+     canonical_omega0.550.dat   max relative bound 3.05e-04
+     canonical_omega0.750.dat   max relative bound 2.39e-04
+     phantom_omega0.550.dat     max relative bound 2.92e-04
+     phantom_omega0.566.dat     max relative bound 2.90e-04
+     phantom_omega0.750.dat     max relative bound 2.36e-04
+     phantom_omega0.7603.dat    max relative bound 2.31e-04
+
+NOT CHECKABLE with the pinned tree (4; not counted in the exit code):
+  - Q4 past the end (1D table, the one the campaign uses): the body of qball_table_interp before its last statement (index search, clamp or not) and qball_load_table are not in the pinned tree or the pack; the patch shows old lines 195-200 of BosonStarParams.hpp only (hunks start at 24); the file would be GRTresna Source/Matter/BosonStarParams.hpp at the patch's parent blob 4db2120; the pack pins no GRTresna commit
+  - Q2 sign (C++ side): how L.exotic enters the GRTresna constraint solve is not in the tree or the pack; the file would be GRTresna's solver source (the source terms of the elliptic solve)
+  - Q1 units (C++ side): the amp / phi_c rescale of the 1D table and the lump_alpha lookup are not in the patch context (qball_envelope, lump_alpha); only the Python writer's side and the Pi formula are visible
+  - that GRTresna re-solves psi (the table has no psi column): the solver source is not in the tree or the pack
+
+every quoted line is where quoted; every Part B check is met

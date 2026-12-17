@@ -2,7 +2,8 @@
 
 Repo: https://github.com/Nikchik-coder/GRTeclyn (branch `develop`, commit 09fbcd6). Paper: arXiv:2608.24577.
 Read-only; nothing from the repo was executed. Independent check scripts in this directory:
-`emtensor_check.py`, `boost_sign_check.py`, `sponge_ko_attenuation.py`, `drift_compare.py`, `momentum_vs_velocity.py`.
+`emtensor_check.py`, `boost_sign_check.py`, `sponge_ko_attenuation.py`, `drift_compare.py`, `momentum_vs_velocity.py`,
+`unchecked21_reader.py`.
 
 All packed campaign cells: matter `grtresna_bicomplex_scalar`, CCZ4, pump off (`rl_pump_stop_time = 0`),
 reservoir mode 0, sponge r = 24–32 strength 4, `max_level = 0` (except amrcheck), treadmill off (except chase03c),
@@ -66,6 +67,18 @@ Shift sampled at the integer peak cell (`sector_dynamics.py`); √γ = χ^(−3/
 error); collapse diagnostics at `RadialRecipeLevel.cpp:1014-1018` cover only the canonical real part (unused by the
 paper); NEC monitor samples 24 directions × 3 speeds (not rigorous) and acts on the net T where sectors overlap.
 
+### F7 — LOW-MED (reproducibility): the GRTresna table reader is only visible through the patch (checked in #21, `unchecked21_reader.py`)
+The pack pins no GRTresna commit, and the C++ reader body is not in the pinned tree or the pack. What the patch
+(`patches/grtresna-matter.diff`) shows, and the script reads back against it: the 1D table reader interpolates
+linearly (`diff:29`, `BosonStarParams.hpp:204`); the 2D reader is bilinear (`diff:136`, formula `diff:163-164`) and
+returns 0 outside the table (`diff:137, 144-146`); `exotic` is read at `diff:216`; Π = −(ω_k/α_k)φ at `diff:261` and
+`diff:246` (both sectors; B1–B4 met, mutations `shift`, `div2`, `flip_sector` fire). Interpolating the table instead of
+the exact profile changes the profile by 2.3×10⁻⁴ to 3.1×10⁻⁴ relative, in the tail only (B5). Not checkable: the
+reader's behavior past the last row (the table's field there is at most 2.6×10⁻²² of its central value, so clamp, zero or
+linear extension cannot matter at this resolution), the `exotic` use in the solve, the
+`lump_alpha` rescale, and whether GRTresna re-solves ψ. Develop adds a fourth patch,
+`patches/grtresna-solve-matches-painter.diff` (385 lines), which is not reviewed here.
+
 ## Checked and correct
 - ρ, S_i, S_ij, trS (`BiComplexScalarField.impl.hpp:13-86`) match the 3+1 projection of T = Σ ε_s T[Φ_s] to ~1e-18
   on a random metric with χ, α ≠ 1, β ≠ 0 and the sextic potential; ½ kinetic normalisation consistent; trS not
@@ -83,6 +96,10 @@ paper); NEC monitor samples 24 directions × 3 speeds (not rigorous) and acts on
   4–5 digits. Constraint and energy-condition monitors include μ and use G = 1.
 
 ## Not reviewed
-CCZ4 vacuum RHS, gauge and boundary internals (assumed upstream); GRTresna beyond the packed patch; treadmill
-(RecentringBox), RLPumpForce (inactive), AMR constraint norms; Python Ψ4 mode decomposition; `article_figures.py`
-beyond `midpoint`/`fit_a`; `boundary_flux.dat`; gridinit files (not in the pack).
+CCZ4 vacuum RHS, gauge and boundary internals (assumed upstream); GRTresna beyond the packed patch (F7: reader body,
+beyond-table behavior, whether it re-solves ψ, no commit pinned); treadmill (RecentringBox), RLPumpForce (inactive), AMR
+constraint norms; Python Ψ₄ mode decomposition (only the file's R convention and `worker.py` l.171 were read, #21);
+`article_figures.py` beyond `midpoint`/`fit_a`; gridinit files (not in the pack). `boundary_flux.dat` was read in #21 for
+size only (net outward flux at most 9.6×10⁻¹⁰, 3.0×10⁻⁸ integrated over the run). Develop (`62e84491`) moves the
+wrapper to `grteclyn_workflows`, changes 13 files in `Source/CCZ4` and `Source/Matter` (+333 −326 lines, among them
+`Weyl4*.hpp`), and adds a fourth patch; none of it is reviewed.

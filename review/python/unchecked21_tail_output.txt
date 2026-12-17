@@ -1,0 +1,48 @@
+M_paper, M_true (magnitudes) from phase2/mass_check/RESULTS.md: canonical: 0.0143500, 0.0146265, phantom: 0.0142947, 0.0145803
+Part A: quoted lines re-read from the pinned object 09fbcd6 and the pack
+  ok  shell lattice theta, 0..pi with the poles: line 47: 'theta = np.linspace(0.0, np.pi, n_points)'
+  ok  shell lattice phi, uniform: line 48: 'phi = np.linspace(0.0, 2.0 * np.pi, n_points, endpoint=False)'
+  ok  shell value is a plain mean over the sampled values: line 101: 'float(np.mean(arr)),'
+  ok  values come from find_field_values_at_points: line 84: 'ds.find_field_values_at_points(yt_fields, pts), dtype=float'
+  ok  n_points default is 64: line 86: 'parser.add_argument("--n-points", type=int, default=64, help="Angular resolution N (N×N po'
+
+Pack facts (cells are read as data, not run):
+  canonical control_lone_canonical_L64_N128_lev0: L = 64, N = 128, max_level = 0, dx = 0.5, shell centre = [32.0, 32.0, 32.0], num_lumps = 1, lump0_center = [0.0, 0.0, -0.0]
+  phantom   control_lone_phantom_L64_N128_lev0: L = 64, N = 128, max_level = 0, dx = 0.5, shell centre = [32.0, 32.0, 32.0], num_lumps = 1, lump0_center = [5.0, 0.0, -0.0]
+
+Planted checks on a synthetic Schwarzschild psi = a + M/(2 r) (the same estimator and classifier):
+  offset a = 1.0037: M = +0.0146265, M_hat = +0.014626500, relative error 9.96e-14 (<= 1e-9)  ok
+  offset a = 0.9921: M = +0.0146265, M_hat = +0.014626500, relative error 1.43e-13 (<= 1e-9)  ok
+  offset a = 1.0003: M = -0.0145803, M_hat = -0.014580300, relative error 1.52e-13 (<= 1e-9)  ok
+  classifier, M_hat = M_true: PASS (want PASS)  ok
+  classifier, M_hat = M_paper: FAIL (want FAIL)  ok
+  classifier, M_hat = 1.008 M_true: NOT DECIDED (want NOT DECIDED)  ok
+
+Sampling control, canonical (a = 0.999902 from the real inner shell and M_true; dx = 0.5):
+  model       M_hat/M_true-1   spread R8       real  ratio  spread R16       real  ratio
+  tie_up          +3.888e-03   3.130e-04  3.455e-04   0.91   7.653e-05  8.766e-05   0.87
+  tie_down        +3.645e-03   3.130e-04  3.455e-04   0.91   7.653e-05  8.766e-05   0.87
+  trilinear       +5.087e-05   6.105e-06  3.455e-04   0.02   6.945e-07  8.766e-05   0.01
+  planted bias, tie_up: +3.888e-03 (bound 0.002)  NOT MET
+  planted bias, tie_down: +3.645e-03 (bound 0.002)  NOT MET
+  planted spread within 25% of the real spread at both radii: tie_up, tie_down
+
+Real data, canonical, t = 0 (chi mean R8 = 0.996740659269, R16 = 0.998571166682):
+  M_hat = +0.0146871   M_true = +0.0146265   M_paper = +0.0143500
+  |M_hat| / M_true - 1 = +0.414% (PASS needs |.| <= 0.5%);  |M_hat| / M_paper - 1 = +2.349% (PASS needs >= 1.4%)
+  VERDICT by the pre-written rule: PASS
+  like-for-like (tie_up): planted M_hat at M_true = +0.0146834, at M_paper = +0.0144058; real - planted(M_true) = +0.025% of M_true (bound 0.2%), real - planted(M_paper) = +1.960% of M_paper  met
+  like-for-like (tie_down): planted M_hat at M_true = +0.0146798, at M_paper = +0.0144023; real - planted(M_true) = +0.050% of M_true (bound 0.2%), real - planted(M_paper) = +1.984% of M_paper  met
+  info (gauge-dependent, not in the verdict): M_hat(t) = +0.01469@t=0, +0.01474@t=50.4, +0.01481@t=100.8, +0.01494@t=151.2, +0.01512@t=200.01
+
+Real data, phantom, t = 0: NOT CHECKABLE with these shells. The star is 5 from the shell centre (lump0_center = [5.0, 0.0, -0.0]), so the R = 8 shell passes 3 from its centre, inside its matter, and a lattice mean that is not area-weighted is not the monopole of an off-centre source.
+  info, no rule applied: M_hat = -0.0134793 (-7.55% from M_true, -5.70% from M_paper); shell spread of chi 7.445e-03 at R = 8, 1.323e-03 at R = 16
+  scale only (a point mass of M_true at the offset, exact values on the lattice, not a model of the star): M_hat = -0.0134853 (-7.51% from M_true); spread of chi 7.514e-03 at R = 8, 1.264e-03 at R = 16
+  same with M_paper: M_hat = -0.0132210.  Real M_hat minus the point-mass value: -0.042% of M_true at M_true, +1.807% of M_paper at M_paper (post hoc, no bound fixed)
+  info (gauge-dependent, not in the verdict): M_hat(t) = -0.01348@t=0, -0.01357@t=50.4, -0.01379@t=100.8, -0.01414@t=151.2, -0.01460@t=200.01
+
+Not checkable in the pinned tree: what `yt` returns at a point (cell value or interpolation); decided here only through the match of the planted spread to the real spread.
+Cited, not redone: (a) "the paper calls these ADM masses" is settled by #83 rows A8 and A11.
+
+Summary: canonical: PASS (M_hat +0.0146871); phantom: NOT CHECKABLE (M_hat -0.0134793)
+NOT MET: canonical: planted estimator bias above 0.002 under a cell model
