@@ -166,8 +166,10 @@ def main():
         if d is None:
             continue
         fl = d['floor']
-        plateau = abs(complex(*fl['a']))
-        print('%s: |a| %.3e |slope| %.3e -> a/|slope| %.3e (an estimate, not a fit)' % (mid, plateau, fl['abs_slope'], plateau / fl['abs_slope']))
+        pl = sorted(abs(complex(*q['D'])) for q in d['profile'] if q['d'] >= 1e-6)
+        plateau = pl[len(pl) // 2]
+        print('%s: plateau (median |D| at offsets >= 1e-6) %.3e, |slope| %.3e -> plateau/|slope| %.3e (an estimate, not a fit)' % (
+            mid, plateau, fl['abs_slope'], plateau / fl['abs_slope']))
 
     print('\n## Refit (README Amendment 2): planted A (w 5e-8), B (w 4e-10), then the real profiles')
     rp = {}

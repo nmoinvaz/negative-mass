@@ -1,0 +1,158 @@
+# I562 record (negative-mass-raw I562-rpi5)
+
+## Runs and exit codes
+DP3                        exit 1
+DP3_p3_registered          exit 1
+DP3_step1e-7               exit 1
+DP3_noise                  exit 1
+D1_130l4n3                 exit 0
+D1_130l4n4                 exit 0
+DS_130l4n3                 exit 1
+DS_130l4n4                 exit 1
+D1_130l4n3_p3_registered   exit 0
+D1_130l4n4_p3_registered   exit 0
+D1_130l4n3_ell             exit 1
+D1_130l4n4_ell             exit 124
+DS_130l4n3_shuffle         exit 1
+DS_130l4n4_shuffle         exit 1
+D2_130l4n3                 exit None
+D2_130l4n4                 exit None
+
+## DP3: planted needles
+DP3 success map (all modes, both Re s, 3 seeds): per cell Re / Im / diagonal starts, a of b runs succeed
+  w 5e-08 step 1e-10 | 0.5w: 24/24 / 24/24 / 48/48 | 1w: 24/24 / 24/24 / 48/48 | 2w: 24/24 / 0/24 / 48/48 | 5w: 24/24 / 0/24 / 48/48
+  w 5e-08 step 1e-11 | 0.5w: 24/24 / 24/24 / 48/48 | 1w: 24/24 / 24/24 / 48/48 | 2w: 24/24 / 0/24 / 48/48 | 5w: 16/24 / 0/24 / 32/48
+  w 5e-08 step 1e-12 | 0.5w: 24/24 / 24/24 / 48/48 | 1w: 24/24 / 24/24 / 48/48 | 2w: 16/24 / 16/24 / 24/48 | 5w: 8/24 / 8/24 / 16/48
+  w 4e-10 step 1e-10 | 0.5w: 24/24 / 24/24 / 48/48 | 1w: 24/24 / 24/24 / 48/48 | 2w: 24/24 / 0/24 / 48/48 | 5w: 24/24 / 0/24 / 48/48
+  w 4e-10 step 1e-11 | 0.5w: 24/24 / 24/24 / 48/48 | 1w: 24/24 / 24/24 / 48/48 | 2w: 24/24 / 0/24 / 48/48 | 5w: 24/24 / 0/24 / 48/48
+  w 4e-10 step 1e-12 | 0.5w: 24/24 / 24/24 / 48/48 | 1w: 24/24 / 24/24 / 48/48 | 2w: 24/24 / 0/24 / 48/48 | 5w: 24/24 / 0/24 / 48/48
+  w 1e-11 step 1e-10 (step > w) | 0.5w: 0/24 / 12/24 / 24/48 | 1w: 24/24 / 0/24 / 24/48 | 2w: 24/24 / 0/24 / 0/48 | 5w: 24/24 / 12/24 / 0/48
+  w 1e-11 step 1e-11 | 0.5w: 24/24 / 24/24 / 48/48 | 1w: 24/24 / 24/24 / 48/48 | 2w: 24/24 / 12/24 / 48/48 | 5w: 24/24 / 0/24 / 48/48
+  w 1e-11 step 1e-12 | 0.5w: 24/24 / 24/24 / 48/48 | 1w: 24/24 / 24/24 / 48/48 | 2w: 24/24 / 0/24 / 48/48 | 5w: 24/24 / 0/24 / 48/48
+DP3: 3456 runs, 1344 barred; PB1 0/768 fail; PB2 32/768 fail; exit 1
+  barred runs failing at step 1e-10: 0 of 336
+  barred runs failing at step 1e-11: 8 of 504
+  barred runs failing at step 1e-12: 24 of 504
+DP3 Re s > 0 among recovered runs at Re s 1e-12: 1342 of 1382
+DP3 runs with an iterate at Re s < 0: 2392 of 3456; barred 890
+DP3_p3_registered: 3456 runs, 1344 barred; PB1 660/768 fail; PB2 552/768 fail; exit 1
+  barred runs failing at step 1e-10: 228 of 336
+  barred runs failing at step 1e-11: 396 of 504
+  barred runs failing at step 1e-12: 396 of 504
+DP3_step1e-7: 3456 runs, 1344 barred; PB1 480/768 fail; PB2 408/768 fail; exit 1
+  barred runs failing at step 1e-10: 144 of 336
+  barred runs failing at step 1e-11: 312 of 504
+  barred runs failing at step 1e-12: 312 of 504
+DP3_noise: 3456 runs, 1344 barred; PB1 572/768 fail; PB2 584/768 fail; exit 1
+  barred runs failing at step 1e-10: 336 of 336
+  barred runs failing at step 1e-11: 332 of 504
+  barred runs failing at step 1e-12: 348 of 504
+DP3 mutations fire: {'p3_registered': True, 'step1e-7': True, 'noise': True}
+DP3 gate met (DP3 passes and all three mutations fail): False
+
+## D1: #6 D with route 3 (gate: NOT met, waived)
+D1_130l4n3: class FOUND, mutation None, exit 0, 592 s, gate WAIVED (I562_UNGATED=1): DP3 not met, results are numerical evidence without a passing plant
+  S1 s0 2.1399e-08 0.434445427000 -> s 2.1399144808e-08 0.43444543409169 |D| 9.85e-10 last 7.9e-15 nD 7 in_box True
+  S2 s0 2.1399e-08 0.434445433448 -> s 2.1399144805e-08 0.43444543409170 |D| 1.92e-09 last 2.9e-15 nD 6 in_box True
+  S3 s0 2.1399e-08 0.434445423448 -> s 2.1399144811e-08 0.43444543409169 |D| 1.04e-10 last 1.3e-15 nD 8 in_box True
+  S4 s0 2.1399e-08 0.434445432448 -> s 2.1399144809e-08 0.43444543409169 |D| 1.02e-09 last 3.6e-15 nD 6 in_box True
+  S5 s0 2.1399e-08 0.434445434448 -> s 2.1399144805e-08 0.43444543409170 |D| 3.18e-09 last 1.3e-15 nD 6 in_box True
+  S6 s0 2.1399e-08 0.434445443448 -> s 2.1399144807e-08 0.43444543409170 |D| 2.39e-10 last 3.2e-15 nD 8 in_box True
+  counts {'run': 6, 'converged': 6, 'in_box_bars': 6, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 0}
+  root S1: Re s 2.139914e-08 Im s 0.43444543409169 |D| 9.85e-10 last 7.9e-15; |Im s - sigma_T| 7.092e-09 (P bar 4.480e-07); distinct in box 0
+  DV spread 7.35e-14 (bar 1e-08) Re s range 3.26e-14 bad []; B_ETA 4.28e-10 |Re s - |eta_554|| 2.53e-14; sign resolved True
+  DF floor 2.105e-09 |slope| 3.581e+05 position 5.88e-15 valid True
+D1_130l4n4: class FOUND, mutation None, exit 0, 1612 s, gate WAIVED (I562_UNGATED=1): DP3 not met, results are numerical evidence without a passing plant
+  S1 s0 1.4793e-08 0.561922638000 -> s 1.4792667380e-08 0.56192264530525 |D| 3.32e-09 last 4.9e-15 nD 11 in_box True
+  S2 s0 1.4793e-08 0.561922644480 -> s 1.4792667386e-08 0.56192264530526 |D| 9.39e-10 last 4.7e-15 nD 7 in_box True
+  S3 s0 1.4793e-08 0.561922634480 -> s 1.4792667376e-08 0.56192264530524 |D| 6.46e-10 last 1.1e-15 nD 7 in_box True
+  S4 s0 1.4793e-08 0.561922643480 -> s 1.4792667371e-08 0.56192264530523 |D| 9.47e-10 last 1.3e-15 nD 6 in_box True
+  S5 s0 1.4793e-08 0.561922645480 -> s 1.4792667375e-08 0.56192264530524 |D| 2.96e-09 last 6.1e-15 nD 6 in_box True
+  S6 s0 1.4793e-08 0.561922654480 -> s 1.4792667368e-08 0.56192264530523 |D| 1.46e-09 last 1.7e-15 nD 7 in_box True
+  counts {'run': 6, 'converged': 6, 'in_box_bars': 6, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 0}
+  root S1: Re s 1.479267e-08 Im s 0.56192264530525 |D| 3.32e-09 last 4.9e-15; |Im s - sigma_T| 7.305e-09 (P bar 3.159e-07); distinct in box 0
+  DV spread 1.17e-13 (bar 1e-08) Re s range 2.70e-14 bad []; B_ETA 2.96e-10 |Re s - |eta_554|| 6.64e-15; sign resolved True
+  DF floor 1.506e-09 |slope| 1.449e+05 position 1.04e-14 valid True
+A1 both roots FOUND: True {'130l4n3': 'FOUND', '130l4n4': 'FOUND'}
+
+## D1 mutations
+D1_130l4n3_p3_registered: class FOUND-CANDIDATE, mutation p3_registered, exit 0, 954 s, gate WAIVED (I562_UNGATED=1): DP3 not met, results are numerical evidence without a passing plant
+  S1 s0 2.1399e-08 0.434445427000 -> s -2.1365394069e-02 0.47052589553323 |D| 1.69e-04 last 6.7e-04 nD 42 in_box False
+  S2 s0 2.1399e-08 0.434445433448 -> s 2.1399144808e-08 0.43444543409169 |D| 4.64e-10 last 3.1e-15 nD 10 in_box True
+  S3 s0 2.1399e-08 0.434445423448 -> s -2.1294586936e-02 0.46995458117015 |D| 1.48e-05 last 2.4e-05 nD 42 in_box False
+  S4 s0 2.1399e-08 0.434445432448 -> s 2.1399144808e-08 0.43444543409169 |D| 2.53e-09 last 9.1e-15 nD 15 in_box True
+  S5 s0 2.1399e-08 0.434445434448 -> s 2.1399144812e-08 0.43444543409169 |D| 1.63e-10 last 5.4e-15 nD 11 in_box True
+  S6 s0 2.1399e-08 0.434445443448 -> s -3.9707091471e-05 0.43447192254380 |D| 1.67e-02 last 7.8e-05 nD 42 in_box False
+  counts {'run': 6, 'converged': 3, 'in_box_bars': 3, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 3}
+  root S2: Re s 2.139914e-08 Im s 0.43444543409169 |D| 4.64e-10 last 3.1e-15; |Im s - sigma_T| 7.092e-09 (P bar 4.480e-07); distinct in box 0
+D1_130l4n4_p3_registered: class FOUND-CANDIDATE, mutation p3_registered, exit 0, 3891 s, gate WAIVED (I562_UNGATED=1): DP3 not met, results are numerical evidence without a passing plant
+  S1 s0 1.4793e-08 0.561922638000 -> s -4.5080457087e-04 0.56730944734783 |D| 6.74e-03 last 9.8e-05 nD 42 in_box False
+  S2 s0 1.4793e-08 0.561922644480 -> s -6.1032858253e-03 0.56460233830855 |D| 4.79e-03 last 7.7e-04 nD 42 in_box False
+  S3 s0 1.4793e-08 0.561922634480 -> s -1.1387599266e-02 0.56035276970765 |D| 3.31e-03 last 1.4e-03 nD 42 in_box False
+  S4 s0 1.4793e-08 0.561922643480 -> s -3.1615785035e-05 0.56716194885048 |D| 6.82e-03 last 2.3e-05 nD 42 in_box False
+  S5 s0 1.4793e-08 0.561922645480 -> s 1.4792667386e-08 0.56192264530526 |D| 2.98e-09 last 2.2e-16 nD 9 in_box True
+  S6 s0 1.4793e-08 0.561922654480 -> s 1.4792667368e-08 0.56192264530523 |D| 3.21e-09 last 6.7e-16 nD 10 in_box True
+  counts {'run': 6, 'converged': 2, 'in_box_bars': 2, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 4}
+  root S5: Re s 1.479267e-08 Im s 0.56192264530526 |D| 2.98e-09 last 2.2e-16; |Im s - sigma_T| 7.305e-09 (P bar 3.159e-07); distinct in box 0
+A2 p3_registered exits 1 on at least one mode: False {'130l4n3': 0, '130l4n4': 0}
+D1_130l4n3_ell: class NOT FOUND, mutation ell, exit 1, 1546 s, gate WAIVED (I562_UNGATED=1): DP3 not met, results are numerical evidence without a passing plant
+  S1 s0 2.1399e-08 0.434445427000 -> s -2.4035881374e-02 0.45695014157531 |D| 5.25e-06 last 9.1e-06 nD 42 in_box False
+  S2 s0 2.1399e-08 0.434445433448 -> s -2.4035883745e-02 0.45695014404757 |D| 5.25e-06 last 9.1e-06 nD 42 in_box False
+  S3 s0 2.1399e-08 0.434445423448 -> s -2.4035909739e-02 0.45695037411129 |D| 5.22e-06 last 9.1e-06 nD 42 in_box False
+  S4 s0 2.1399e-08 0.434445432448 -> s -2.4035884019e-02 0.45695014444653 |D| 5.25e-06 last 9.1e-06 nD 42 in_box False
+  S5 s0 2.1399e-08 0.434445434448 -> s -2.4035890224e-02 0.45695021982317 |D| 5.24e-06 last 9.1e-06 nD 42 in_box False
+  S6 s0 2.1399e-08 0.434445443448 -> s -2.4035888587e-02 0.45695019829100 |D| 5.24e-06 last 9.1e-06 nD 42 in_box False
+  counts {'run': 6, 'converged': 0, 'in_box_bars': 0, 'in_box_nobars': 0, 'outside': 0, 'not_converged': 6}
+D1_130l4n4_ell: not run (exit 124)
+ell control exits 1 at both modes: False {'130l4n3': 1, '130l4n4': 124}
+
+## DS: |D| profile and needle fit
+DS_130l4n3: fit FAIL, exit 1, mutation None
+  w 3.182e-90 p-zc -1.000e-09+0.000e+00i |K| 2.004e-04 rms 0.683 (bar 0.3) K/P3_K 0.0393 noise/K 3.21e-05 (plant 3e-5)
+  floor 6.439e-09 |slope| 3.755e+05 |a| 2.328e-04 position 6.20e-10
+  repeats at the pole: 2.3282e-04, 2.3282e-04, 2.3282e-04
+  |D| +Re: 1e-14:2.3e-04 3e-14:2.3e-04 1e-13:2.3e-04 3e-13:2.3e-04 1e-12:2.3e-04 3e-12:2.3e-04 1e-11:2.3e-04 3e-11:2.3e-04 1e-10:2.4e-04 3e-10:2.6e-04 1e-09:4.3e-04 3e-09:1.1e-03 1e-08:3.2e-03 1e-07:1.3e-02 1e-06:1.6e-02 1e-05:1.7e-02
+  |D| -Re: 1e-14:2.3e-04 3e-14:2.3e-04 1e-13:2.3e-04 3e-13:2.3e-04 1e-12:2.3e-04 3e-12:2.3e-04 1e-11:2.3e-04 3e-11:2.3e-04 1e-10:2.4e-04 3e-10:2.6e-04 1e-09:4.3e-04 3e-09:1.1e-03 1e-08:3.9e-03 1e-07:1.9e-02 1e-06:1.7e-02 1e-05:1.7e-02
+  |D| +Im: 1e-14:2.3e-04 3e-14:2.3e-04 1e-13:2.3e-04 3e-13:2.3e-04 1e-12:2.3e-04 3e-12:2.3e-04 1e-11:2.3e-04 3e-11:2.2e-04 1e-10:2.0e-04 3e-10:1.2e-04 1e-09:1.3e-04 3e-09:8.1e-04 1e-08:2.8e-03 1e-07:1.2e-02 1e-06:1.6e-02 1e-05:1.7e-02
+  |D| -Im: 1e-14:2.3e-04 3e-14:2.3e-04 1e-13:2.3e-04 3e-13:2.3e-04 1e-12:2.3e-04 3e-12:2.3e-04 1e-11:2.4e-04 3e-11:2.4e-04 1e-10:2.7e-04 3e-10:3.4e-04 1e-09:6.1e-04 3e-09:1.4e-03 1e-08:4.7e-03 1e-07:2.6e-02 1e-06:1.7e-02 1e-05:1.7e-02
+DS_130l4n4: fit FAIL, exit 1, mutation None
+  w 3.134e-45 p-zc -1.000e-09+0.000e+00i |K| 7.354e-05 rms 0.804 (bar 0.3) K/P3_K 0.0144 noise/K 9.41e-06 (plant 3e-5)
+  floor 6.922e-10 |slope| 1.507e+05 |a| 1.237e-04 position 8.21e-10
+  repeats at the pole: 1.2375e-04, 1.2375e-04, 1.2375e-04
+  |D| +Re: 1e-14:1.2e-04 3e-14:1.2e-04 1e-13:1.2e-04 3e-13:1.2e-04 1e-12:1.2e-04 3e-12:1.2e-04 1e-11:1.2e-04 3e-11:1.2e-04 1e-10:1.2e-04 3e-10:1.3e-04 1e-09:1.9e-04 3e-09:4.5e-04 1e-08:1.3e-03 1e-07:4.9e-03 1e-06:5.8e-03 1e-05:5.9e-03
+  |D| -Re: 1e-14:1.2e-04 3e-14:1.2e-04 1e-13:1.2e-04 3e-13:1.2e-04 1e-12:1.2e-04 3e-12:1.2e-04 1e-11:1.2e-04 3e-11:1.2e-04 1e-10:1.2e-04 3e-10:1.3e-04 1e-09:2.0e-04 3e-09:4.8e-04 1e-08:1.6e-03 1e-07:6.4e-03 1e-06:6.0e-03 1e-05:5.9e-03
+  |D| +Im: 1e-14:1.2e-04 3e-14:1.2e-04 1e-13:1.2e-04 3e-13:1.2e-04 1e-12:1.2e-04 3e-12:1.2e-04 1e-11:1.2e-04 3e-11:1.2e-04 1e-10:1.1e-04 3e-10:7.9e-05 1e-09:2.6e-05 3e-09:3.3e-04 1e-08:1.4e-03 1e-07:6.1e-03 1e-06:6.0e-03 1e-05:5.9e-03
+  |D| -Im: 1e-14:1.2e-04 3e-14:1.2e-04 1e-13:1.2e-04 3e-13:1.2e-04 1e-12:1.2e-04 3e-12:1.2e-04 1e-11:1.3e-04 3e-11:1.3e-04 1e-10:1.4e-04 3e-10:1.7e-04 1e-09:2.7e-04 3e-09:5.6e-04 1e-08:1.5e-03 1e-07:5.1e-03 1e-06:5.9e-03 1e-05:5.9e-03
+DS_130l4n3_shuffle: fit FAIL, exit 1, mutation shuffle
+  w 2.702e-78 p-zc -1.000e-05+0.000e+00i |K| 2.155e-04 rms 0.618 (bar 0.3) K/P3_K 0.0423 noise/K 2.99e-05 (plant 3e-5)
+  shuffle exit 1 (vacuous if the unshuffled fit fails: True)
+DS_130l4n4_shuffle: fit FAIL, exit 1, mutation shuffle
+  w 9.224e-161 p-zc -7.276e-07+0.000e+00i |K| 1.137e-04 rms 0.685 (bar 0.3) K/P3_K 0.0223 noise/K 6.09e-06 (plant 3e-5)
+  shuffle exit 1 (vacuous if the unshuffled fit fails: True)
+DS fits ok: {'130l4n3': False, '130l4n4': False}; shuffle fires: [1, 1]
+
+## DS width from the plateau: w ~ K_plateau / |slope|
+130l4n3: plateau (median |D| at offsets >= 1e-6) 1.681e-02, |slope| 3.755e+05 -> plateau/|slope| 4.476e-08 (an estimate, not a fit)
+130l4n4: plateau (median |D| at offsets >= 1e-6) 5.934e-03, |slope| 1.507e+05 -> plateau/|slope| 3.938e-08 (an estimate, not a fit)
+
+## Refit (README Amendment 2): planted A (w 5e-8), B (w 4e-10), then the real profiles
+RP_130l4n3 (wide grid): plant A w 5.0e-08 K 1.7e-02 -> NOT recovered, fit w 4.025e-37 |K| 1.798e-04 K_plateau 1.698e-02 rms 0.671
+RP_130l4n3 (wide grid): plant B w 4.0e-10 K 5.1e-03 -> NOT recovered, fit w 2.406e-14 |K| 3.266e-03 K_plateau 5.100e-03 rms 0.684
+RP_130l4n3_narrow (narrow grid, mutation): plant A w 5.0e-08 K 1.7e-02 -> NOT recovered, fit w 4.025e-37 |K| 1.798e-04 K_plateau 1.698e-02 rms 0.671
+RP_130l4n3_narrow (narrow grid, mutation): plant B w 4.0e-10 K 5.1e-03 -> NOT recovered, fit w 2.406e-14 |K| 3.266e-03 K_plateau 5.100e-03 rms 0.684
+RP_130l4n4 (wide grid): plant A w 5.0e-08 K 1.7e-02 -> NOT recovered, fit w 4.654e-14 |K| 1.798e-04 K_plateau 1.698e-02 rms 0.671
+RP_130l4n4 (wide grid): plant B w 4.0e-10 K 5.1e-03 -> NOT recovered, fit w 1.041e-14 |K| 3.266e-03 K_plateau 5.100e-03 rms 0.684
+RP_130l4n4_narrow (narrow grid, mutation): plant A w 5.0e-08 K 1.7e-02 -> NOT recovered, fit w 6.634e-16 |K| 1.791e-04 K_plateau 1.698e-02 rms 0.674
+RP_130l4n4_narrow (narrow grid, mutation): plant B w 4.0e-10 K 5.1e-03 -> NOT recovered, fit w 1.041e-14 |K| 3.266e-03 K_plateau 5.100e-03 rms 0.684
+RP planted fits recovered at both widths: {'130l4n3': False, '130l4n4': False}
+RF_130l4n3: fit FAIL, exit 1, w 3.182e-90 |K| 2.004e-04 rms 0.683; vacuous False
+RF_130l4n3_shuffle: fit FAIL, exit 1, w 1.452e-12 |K| 2.226e-04 rms 0.612; vacuous True (the fit fails unmutated)
+RF_130l4n4: fit FAIL, exit 1, w 5.980e-15 |K| 7.472e-05 rms 0.797; vacuous False
+RF_130l4n4_shuffle: fit FAIL, exit 1, w 9.224e-161 |K| 1.137e-04 rms 0.685; vacuous True (the fit fails unmutated)
+A refit that fails its planted check is not a measurement of w: report the RF rows as unmeasured.
+
+## D2
+D2_130l4n3: not run
+D2_130l4n4: not run
+
+all criteria met: False
