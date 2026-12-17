@@ -1,0 +1,243 @@
+# Finite-amplitude Φ′ ≡ 0 for planar closure data: a corner theorem and an area sum rule
+
+December 2026, issue [#435](https://github.com/nmoinvaz/negative-mass/issues/435). Script
+[`planar_phi435.py`](planar_phi435.py), its stdout [`planar_phi435_output.txt`](planar_phi435_output.txt). It continues
+[`planar_equal_limits.md`](planar_equal_limits.md) (#170): §2 (Theorem A, Corollaries A1 and A2), §4, and its
+recommended task 1. The script is standalone (numpy, scipy, sympy); it retypes the step S and the live data of #170 §4
+and does not import `planar_equal_limits.py`.
+
+Status words as in AGENTS.md: **proved** (by hand), **checked symbolically**, **numerical evidence**, **conjecture**,
+**not decided**.
+
+## Answer
+
+**(a) Φ′ ≡ 0 forces K ≡ 0 at every amplitude for data that keep one sign near one corner of supp K (Theorem C,
+proved; algebraic steps checked symbolically).** Write h₀ < h₁ for the ends of supp H′ and j₀ < j₁ for those of
+supp J′. If H′ and J keep one sign on (h₁ − δ, h₁) and (j₀, j₀ + δ), then Φ is 0 for s ≤ (j₀ − h₁)/√2 and nonzero, of
+the sign of H′J, at some s in every interval just above it. The same holds with the pair (H, J′) at that corner when
+ΔH = 0, and at the opposite corner (h₀, j₁) with the pair (H, J′), or (H′, J) when ΔJ = 0, for Φ − ΔHΔJ. Since Φ′ ≡ 0
+needs ΔHΔJ = 0 and then Φ ≡ 0, any one of the four conditions excludes Φ′ ≡ 0 unless K ≡ 0. Nothing is assumed about
+the amplitude or about focusing. The live data of #170 §4 meet three of the four conditions at every ε, and the corrected
+data of #170 P7 meet one of them. So for both, Φ takes both signs and there is no global chart at any amplitude.
+Before, this was known for small ε (Corollary A2) and at ε = 0.05 from the numerical θ_∞.
+
+**(b) An exact area sum rule (Proposition H, proved; steps checked symbolically; planted check N1 to 1.5e-12).** With q
+as time, a geodesic is a trajectory of the one-degree-of-freedom Hamiltonian −e^{2H(p)J(q)}/Z, Z = e^ℓ. For every q,
+∫(e^ℓ − 1) dP = ∫^q (e^{2ΔH J} − 1) dq′ over the curve of all geodesics at time q, with no assumption on focusing.
+Consequence (Corollary H1): Φ ≡ 0 with ΔH = 0 needs ∫(e^{2ΔJ H(p)} − 1) dp = 0, and with ΔJ = 0 needs
+∫(e^{2ΔH J(q)} − 1) dq = 0. Since e^x − 1 ≥ x, Φ ≡ 0 forces K ≡ 0 whenever ΔH = 0 and ΔJ ∫H dp ≥ 0, or the mirror
+(Corollary H2, proved), with no condition at the corners.
+
+**(c) Not decided: data that change sign infinitely often at both corners** and meet the integral condition of H1 (for
+instance any data with ΔH = ΔJ = 0 and wild corners). **Conjecture:** K ≡ 0 is forced there too. The linear version is
+Titchmarsh's convolution theorem; near a corner the finite-amplitude equation is a first-kind Volterra equation whose
+kernel is a small, data-dependent deformation of a convolution kernel, and no uniqueness theorem for that is used or
+proved here.
+
+**(d) Exact L′ ≡ 0 on an interval: not decided.** Theorem C does not reach it: the slices of the window of #170 §4 meet
+supp K away from its corners. The ill-posed linearization closes the implicit-function and Nash–Moser routes from the
+planted data, and it is why numerical residuals cannot separate existence from non-existence (§4.3). It does not imply
+non-existence: the linear-order solution of #170 §4 is itself an exact zero of the same ill-posed operator, found by
+structure rather than by inversion.
+
+## 1. Setup
+
+Data as in #170 §1: H, J ∈ C^∞(ℝ), H = J = 0 on (−∞, 0], H′ and J′ of compact support, σ = HJ,
+g₂ = −2e^{2σ} dp dq, K = 2H′J′e^{−2σ}, ΔH = H(+∞), ΔJ = J(+∞). Let h₀ = min supp H′, h₁ = max supp H′,
+j₀ = min supp J′, j₁ = max supp J′. Then H = 0 on (−∞, h₀] and H = ΔH on [h₁, ∞), the same for J, and σ = 0 on
+{p ≤ h₀} ∪ {q ≤ j₀}. K ≢ 0 iff H′ ≢ 0 and J′ ≢ 0. The unit normal geodesics of S₀ = {p + q = −2} are labeled by s; before
+they reach {p > h₀, q > j₀} they are the lines q − p = √2 s.
+
+**Geodesics in the time q (checked symbolically, S1).** The Christoffel symbols of g₂ are Γ^p_pp = 2σ_p,
+Γ^q_qq = 2σ_q. With w = 1/ṗ and ℓ = ln(w/√2) (ℓ = 0 before the lump), the geodesic equations and 2e^{2σ}ṗq̇ = 1 give
+
+    dq/dp = e^{2ℓ − 2σ},   dℓ/dp = 2H′(p)J(q),   equivalently   dp/dq = e^{2σ − 2ℓ},   dℓ/dq = 2H′(p)J(q) e^{2σ − 2ℓ},
+
+and Φ(s) = ℓ(+∞)/2 = ∫H′(p)J(Q_s(p)) dp, as in #170 Propositions 1 and 2.
+
+**Lemma 1 (graphs and a slope bound; proved).** Every geodesic is the graph q = Q_s(p) of an increasing function on ℝ,
+with e^{−M} ≤ Q_s′ ≤ e^{M}, M = 2 sup|HJ| + 4 sup|J| ∫|H′| dp. *Proof.* p and q increase and run over ℝ (#170
+Proposition 1). |ℓ| ≤ 2 sup|J| ∫|H′|, so |2ℓ − 2σ| ≤ M. ∎
+
+**Lemma 2 (every point lies on a geodesic; proved).** For every (p*, q*) there is s with Q_s(p*) = q*. *Proof.* Start the
+p-time system at a fixed p_i < h₀, where the geodesic s is at q = p_i + √2 s with ℓ = 0: the data depend continuously
+on s, so Q_s(p*) does. For s → −∞ the line q = p + √2 s reaches p = p* inside {q ≤ j₀}, so Q_s(p*) = p* + √2 s → −∞.
+For s → +∞, Q_s(max(p*, h₀)) ≥ h₀ + √2 s → +∞. The intermediate value theorem gives s. ∎
+
+**Lemma 3 (two forms of Φ; checked symbolically, S3).** Φ(s) = ∫H′(p)J(Q_s(p)) dp = ΔHΔJ − ∫H(P_s(q))J′(q) dq, P_s the
+inverse of Q_s. *Proof.* d[H(p)J(Q_s(p))] = H′J dp + HJ′ dq along the curve, and HJ runs from 0 to ΔHΔJ. ∎
+
+## 2. Theorem C (corners)
+
+Say f *keeps one sign* on an interval if f ≥ 0 on all of it or f ≤ 0 on all of it.
+
+**Theorem C (proved).** Let H, J be as in §1 with K ≢ 0, and s_BR = (j₀ − h₁)/√2, s_TL = (j₁ − h₀)/√2. Then Φ = 0 for
+s ≤ s_BR and Φ = ΔHΔJ for s ≥ s_TL, and:
+
+- (i) if H′ keeps one sign on (h₁ − δ, h₁) and J on (j₀, j₀ + δ) for some δ > 0, then every interval (s_BR, s_BR + η)
+  contains s with Φ(s) ≠ 0, and every nonzero value of Φ there has the sign of H′J;
+- (ii) if ΔH = 0, the same with the pair (H, J′) and the sign of −HJ′;
+- (iii) if H keeps one sign on (h₀, h₀ + δ) and J′ on (j₁ − δ, j₁), then every interval (s_TL − η, s_TL) contains s with
+  Φ(s) ≠ ΔHΔJ, and Φ − ΔHΔJ has the sign of −HJ′ there;
+- (iv) if ΔJ = 0, the same as (iii) with the pair (H′, J) and the sign of H′J.
+
+In particular, if one of (i)–(iv) applies, Φ′ ≢ 0.
+
+*Proof of (i).* For s ≤ s_BR the geodesic is the line q = p + √2 s while q ≤ j₀; it reaches q = j₀ at p = j₀ − √2 s ≥ h₁,
+so J(Q_s) = 0 where p < h₁ and H′ = 0 where p > h₁: Φ(s) = 0. Now take δ as in (i) and δ′ = δ/(1 + e^M). Since h₁ is the
+right end of supp H′, there is p* ∈ (h₁ − δ′, h₁) with H′(p*) ≠ 0, and since J ≢ 0 on every (j₀, j₀ + η) (otherwise
+J′ ≡ 0 there), there is q* ∈ (j₀, j₀ + δ′) with J(q*) ≠ 0. Lemma 2 gives the geodesic s through (p*, q*). Let p_b be the
+p where it crosses q = j₀ and q_e the q where it crosses p = h₁. By Lemma 1, p* − p_b ≤ (q* − j₀)e^M and
+q_e − q* ≤ (h₁ − p*)e^M, so p_b > h₁ − δ and q_e < j₀ + δ. The integrand H′(p)J(Q_s(p)) of Φ vanishes for p < p_b
+(J(Q) = 0) and p > h₁ (H′ = 0); for p_b < p < h₁ the point (p, Q_s(p)) lies in (h₁ − δ, h₁) × (j₀, j₀ + δ), where H′J
+keeps one sign; the integrand is continuous and nonzero at p*. So Φ(s) ≠ 0 with the sign of H′J. On its straight part
+the geodesic has q − p = √2 s, so s = (j₀ − p_b)/√2 ∈ (s_BR, s_BR + δ/√2); shrinking δ gives every η. Every nonzero
+value of Φ in (s_BR, s_BR + δ/(√2 (1 + e^M))) has that sign by the same localization. ∎
+
+*Proof of (ii).* With ΔH = 0, Lemma 3 gives Φ = −∫H(P_s(q))J′(q) dq. The integrand vanishes for q < j₀ (J′ = 0) and
+for q > q_e (P_s > h₁, where H = ΔH = 0). The rest is the proof of (i) with H(p*) ≠ 0 and J′(q*) ≠ 0 (H ≢ 0 near h₁⁻
+since H′ ≢ 0 there and H(h₁) = 0). ∎
+
+*Proof of (iii) and (iv).* Lemma 3: Φ − ΔHΔJ = −∫H(P_s(q))J′(q) dq; the integrand vanishes for p < h₀ (H = 0) and
+q > j₁ (J′ = 0). For s ≥ s_TL the geodesic crosses p = h₀ at q = h₀ + √2 s ≥ j₁, so Φ = ΔHΔJ. Near s_TL the piece with
+p > h₀, q < j₁ lies in (h₀, h₀ + δ) × (j₁ − δ, j₁) by Lemma 1, as before. For (iv), with ΔJ = 0, Φ − ΔHΔJ = Φ =
+∫H′(p)J(Q_s(p)) dp has an integrand that vanishes for p < h₀ and q > j₁ (J = ΔJ = 0). ∎
+
+*Last statement.* If Φ′ ≡ 0 then Φ is constant; it is 0 for s ≤ s_BR and ΔHΔJ for s ≥ s_TL, so ΔHΔJ = 0 and Φ ≡ 0,
+which (i)–(iv) contradict. ∎
+
+**Remarks.**
+
+1. Theorem C uses no smallness and no condition on A: the geodesics may focus. It is the elementary half of a
+   Titchmarsh-type statement: near a corner of supp K the integral defining Φ sees only the corner square, and there the
+   integrand keeps one sign. The linear analogue for data that change sign infinitely often at the corner is
+   Titchmarsh's convolution theorem (E. C. Titchmarsh, *The zeros of certain integral functions*, Proc. London Math.
+   Soc. (2) 25 (1926) 283–302 *(unverified)*); Corollary A2 of #170 uses Paley–Wiener instead.
+2. "Keeps one sign near the end of its support" fails only for functions whose sign changes accumulate at that end,
+   such as e^{−1/x} sin(1/x) near 0. The data of #170 keep one sign at the corners listed in Corollary C2; other data
+   have to be checked case by case.
+
+**Corollary C1 (global charts at finite amplitude; proved).** If ΔHΔJ = 0 and one of (i)–(iv) applies, the normal
+geodesics of S₀ give no global PG chart, at any amplitude. For any ΔHΔJ, a global chart needs H′J ≥ 0 near (h₁, j₀)
+under the hypothesis of (i), and HJ′ ≥ 0 near (h₀, j₁) under that of (iii). *Proof.* Theorem A of #170 needs Φ′ ≥ 0,
+Corollary A1 then Φ ≡ 0 when ΔHΔJ = 0; Theorem C gives the signs. ∎
+
+**Corollary C2 (the data of #170; proved).** For the live data H = ε[S(p) − S(p − 1) − S(p − 6) + S(p − 7)],
+J = ε[S(q) + S(q − 6)] (h₀ = 0, h₁ = 8, j₀ = 0, j₁ = 7, ΔH = 0, ΔJ = 2ε), at every ε > 0:
+
+| corner | pair | signs on the corner square | Φ near the corner |
+|---|---|---|---|
+| (8, 0), (i) | (H′, J) | H′ = εS′(p − 7) > 0 on (7, 8), J = εS(q) > 0 on (0, 1) | Φ > 0 |
+| (8, 0), (ii) | (H, J′) | H = −ε(1 − S(p − 7)) < 0, J′ = εS′(q) > 0 | Φ > 0 (same) |
+| (0, 7), (iii) | (H, J′) | H = εS(p) > 0 on (0, 1), J′ = εS′(q − 6) > 0 on (6, 7) | Φ < 0 |
+
+So Φ takes both signs, θ_∞ = 2Φ′ takes both signs, and there is no global chart at any ε. The corrected data of #170 P7
+add bumps supported in [5, 9] to H; near (0, 7) nothing changes, so (iii) gives Φ < 0 near s_TL, Φ ≢ 0, and no global
+chart, whatever the 44 coefficients and ε. This replaces the leading-order argument and the numerical confirmation in
+#170 §6 item 5. N3 shows the predicted signs at ε = 0.05, 0.5 and 1 (numbers in §5).
+
+## 3. The area sum rule
+
+**Hamiltonian form (checked symbolically, S2).** With q as time, (p, Z), Z = e^ℓ, are canonical for
+
+    h̃(p, Z, q) = −e^{2H(p)J(q)} / Z:   ∂h̃/∂Z = e^{2σ − 2ℓ} = dp/dq,   −∂h̃/∂p = 2H′J e^{2σ − ℓ} = dZ/dq.
+
+This is the usual reduction of the geodesic Hamiltonian of g₂ to one degree of freedom with q as time; Z is √2 times
+the conjugate momentum of p up to sign.
+
+**Proposition H (proved; steps checked symbolically, S2).** Fix q₀ < j₀ and label the geodesics by their p₀ at q = q₀.
+Let P(q, p₀), ℓ(q, p₀) be their p and ℓ at time q. For every q,
+
+    B(q) := ∫ (e^{ℓ(q, p₀)} − 1) ∂P/∂p₀ dp₀ = ∫_{q₀}^{q} (e^{2ΔH J(q′)} − 1) dq′.
+
+Nothing is assumed about focusing: ∂P/∂p₀ may change sign (it reaches −14.8 in N1).
+
+*Proof.* At fixed q the integrand vanishes outside a compact set of p₀: for p₀ > h₁ the geodesic stays in p > h₁, where
+H′ = 0, so ℓ = 0; for p₀ < h₀ − (q − q₀)e^M it is still in p < h₀ at time q (Lemma 1). B(q₀) = 0. Differentiating,
+and integrating (Z − 1)∂_{p₀}∂_qP by parts (no boundary term, Z = 1 outside a compact set),
+dB/dq = ∫(∂_qZ ∂_{p₀}P − ∂_{p₀}Z ∂_qP) dp₀. By Hamilton's equations the integrand is −∂_{p₀}[h̃(P, Z, q)] (the flux
+identity of S2), so dB/dq = −[h̃]_{p₀ → −∞}^{p₀ → +∞}. At both ends Z = 1; for p₀ → +∞, H = ΔH and h̃ = −e^{2ΔH J(q)},
+for p₀ → −∞, h̃ = −1. So dB/dq = e^{2ΔH J(q)} − 1. ∎
+
+**Corollary H1 (proved; S3).** If Φ ≡ 0 and ΔH = 0, then ∫(e^{2ΔJ H(p)} − 1) dp = 0. If Φ ≡ 0 and ΔJ = 0, then
+∫(e^{2ΔH J(q)} − 1) dq = 0.
+
+*Proof.* Take q ≥ j₁. There J = ΔJ, and ℓ along the rest of the geodesic solves dℓ/dp = 2ΔJ H′ with ℓ(+∞) = 2Φ, so
+ℓ = 2Φ + 2ΔJ(H(P) − ΔH) (S3). If ΔH = 0 and Φ ≡ 0, e^ℓ − 1 = f(P) with f = e^{2ΔJ H} − 1 of compact support, and
+B(q) = ∫f(P(q, p₀)) ∂_{p₀}P dp₀ = ∫f(p) dp, because P(q, ·) is C¹ with P → ±∞ as p₀ → ±∞ (an antiderivative of f
+composed with P; monotonicity is not needed). Proposition H gives B(q) = 0. If ΔJ = 0 and Φ ≡ 0, ℓ = 0 for q ≥ j₁,
+so 0 = B(q) = ∫(e^{2ΔH J} − 1) dq′, and J = 0 outside [j₀, j₁]. ∎
+
+**Corollary H2 (proved).** If ΔH = 0, ΔJ ≠ 0 and ΔJ ∫H dp ≥ 0, then Φ ≡ 0 forces H ≡ 0, so K ≡ 0. The mirror holds with
+ΔJ = 0, ΔH ≠ 0, ΔH ∫J dq ≥ 0. *Proof.* e^x − 1 ≥ x with equality only at x = 0, so
+∫(e^{2ΔJ H} − 1) dp ≥ 2ΔJ ∫H dp ≥ 0, with equality only if H ≡ 0; H1 needs equality. ∎
+
+H2 needs no sign condition at the corners. It covers, for example, every H that is a nonnegative bump when ΔJ > 0, and
+every H with ∫H = 0. Together with Theorem C it leaves the cases listed in Answer (c).
+
+## 4. What stays open
+
+### 4.1 Wild corners
+
+Not covered by Theorem C or Corollary H2: data for which, at each of the two corners, every applicable pair has a member
+whose sign changes accumulate at the corner, and for which ∫(e^{2ΔJ H} − 1) dp = 0 (if ΔH = 0) or
+∫(e^{2ΔH J} − 1) dq = 0 (if ΔJ = 0). With ΔH = 0 and ΔJ ≠ 0, for instance, H must change sign infinitely often near h₁⁻
+(or H′ near h₁⁻ and J′ near j₀⁺), the same at the corner (h₀, j₁), and meet the integral condition. Near the corner
+(h₁, j₀), with x = h₁ − p₀, Φ = 0 reads
+
+    ∫ H(P_x(q)) J′(q) dq = 0 for all small x > 0,   P_x(q) = h₁ − x + (q − j₀) + O(sup|σ| + sup|ℓ| on the corner square),
+
+a first-kind Volterra equation for J′ whose kernel H(P_x(q)) differs from the convolution kernel H(h₁ − x + q − j₀) by
+a deformation that depends on H and J themselves. For the convolution kernel, Titchmarsh's theorem gives uniqueness;
+for general smooth kernels that vanish to infinite order on the diagonal, first-kind Volterra equations need not have
+unique solutions, so the linear theorem does not transfer by itself. **Conjecture:** Φ′ ≡ 0 forces K ≡ 0 for all data
+of §1.
+
+### 4.2 L′ ≡ 0 on an interval
+
+The slices of the window of #170 §4 cross the supports of the two cross rectangles in their interior, not at a corner
+of supp K, so Theorem C has no bearing on them. The analogue of Theorem C for slices only says that L′ ≠ 0 just after
+the first slice that touches supp K, when H′ and J keep one sign near (h₀, j₀): L′(t) = 2∫H′(p)J(Q_t(p)) dp is then an
+integral over a small corner triangle (by hand, not checked; the window of #170 is far from it). Proposition H concerns
+the time q, not the slices, and gives no condition on L′. Exact existence stays **not decided**; #170's linear-order
+existence (**proved**) and corrected residual 2.8e-9 (**numerical evidence**) stand.
+
+### 4.3 What the ill-posed linearization implies
+
+The derivative of the window residual δH ↦ L′[H + δH, J] at #170's planted data is T δH = 2(δH ∗ J′) on the window.
+Since J′ ∈ C_c^∞, T is compact from any C^k or Sobolev space of δH into C⁰ of the window. *Implies:* its range is not
+closed and it has no bounded inverse on its range, so the implicit function theorem and Newton–Kantorovich do not apply
+at the planted data; Nash–Moser does not either, because the inverse of a convolution with a C^∞ kernel, where it
+exists, loses all derivatives rather than a fixed number, so no tame estimate holds. A residual floor such as #170's
+2.8e-9 is what a first-kind equation with a smoothing operator produces, solvable or not. *Does not imply:* that no exact
+solution exists. Existence concerns the range of the nonlinear map, possibly at data far from the planted ones. The
+linear problem itself shows the gap: (F ∗ G) = 0 on an interval is an equation for the same ill-posed operator, and
+#170 §4 solves it exactly by a translation cancellation, not by inversion.
+
+The same applies to (a). The linear map F ↦ F ⋆ G is injective (Paley–Wiener) and compact, so inf ‖F ⋆ G‖/‖F‖ = 0: a
+numerical search would find arbitrarily small residuals for a problem that has no solution. Theorem C is qualitative for
+the same reason (Φ ≠ 0 near the corner, with no lower bound), and the numerical checks below illustrate it; they do not
+measure how far data are from Φ′ ≡ 0.
+
+## 5. Checks and controls
+
+To be completed after the run of record.
+
+## 6. What the code proves, and what is assumed
+
+*Proved by hand (the code tests, does not prove):* Lemmas 1–3, Theorem C, Corollaries C1 and C2, Proposition H,
+Corollaries H1 and H2.
+
+*Checked symbolically (sympy, undefined H, J, P, Z):* the Christoffel symbols of g₂ and the p- and q-time geodesic
+systems with ℓ = ln(w/√2) (S1); Hamilton's equations of h̃ = −e^{2σ}/Z, the flux identity, the end values of h̃ and
+dB/dq = e^{2ΔH J} − 1 (S2); d[H J(Q)] = H′J dp + HJ′ dq, the late-region ℓ and its limit, and Z on the late curve when
+Φ = ΔH = 0 (S3).
+
+*Numerical evidence:* N1 (the sum rule on Theorem E's data, where the right side is nonzero, and on the live data at
+ε = 0.5, which focus), N2 (Φ/ε² against its leading order, computed without the ODE), N3 (the predicted corner signs at
+three amplitudes, and the two forms of Φ of Lemma 3 against each other).
+
+*Assumed:* the setup of #170 §1 (C^∞ data, H = J = 0 on (−∞, 0], compact supports of H′, J′); the covering facts of
+#170 Theorem A used in Corollary C1. Quadrature and DOP853 errors are spreads over two resolutions, not enclosures.
+
+*Not claimed:* anything about data with wild corners beyond Corollary H2 (conjecture); exact L′ ≡ 0 on an interval.
