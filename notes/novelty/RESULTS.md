@@ -178,7 +178,8 @@ Note on INSPIRE: `refersto:arxiv:<id>` returns garbage for some IDs (about 25k u
   - the velocity-dependent formulas;
   - the signed E, P, J and G integrals and the centre-of-energy argument for E_tot = 0;
   - the application to Shirokov: E_tot > 0 implies contraction (1PN: d changes by −0.0155 over t ≤ 200), but both versions
-    report d growing (v1 +0.013; v2 +0.005 between cores, +0.015 proper), a sign disagreement that is open. 1PN cannot produce
+    report d growing (v1 +0.013; v2 +0.005 between cores, +0.015 proper). v1 attributes the growth to grid error, which 1PN
+    supports (`phase3/RESULTS.md` §3); v2's reading of it was not recorded in #83. 1PN cannot produce
     v1's a·d²/M̄ ≈ 1.08; v2 gives 1.01 ± 0.01 at N = 256, so in v2 there is no excess to explain (#83,
     [`shirokov_v2_83.md`](shirokov_v2_83.md)).
 - Ivanov's derivation is heuristic about the μ²/D³ term, so an EIH confirmation has some value. It is a modest addition.
