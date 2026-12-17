@@ -1,0 +1,11 @@
+mutation: None   r = 10000000000.0
+  u=-1.5 th=0.6  c,uu from Riemann -0.281407111909  closed form -0.281407111909  rel 3.33e-25
+  u=-1.5 th=1.3  c,uu from Riemann -0.819490403735  closed form -0.819490403735  rel 3.33e-25
+  u=-0.4 th=0.6  c,uu from Riemann 0.303962324866  closed form 0.303962324866  rel 3.3e-25
+  u=-0.4 th=1.3  c,uu from Riemann 0.885173820359  closed form 0.885173820359  rel 3.3e-25
+  u=0.3 th=0.6  c,uu from Riemann 0.376128802705  closed form 0.376128802705  rel 3.74e-25
+  u=0.3 th=1.3  c,uu from Riemann 1.09533103941  closed form 1.09533103941  rel 3.74e-25
+  u=1.1 th=0.6  c,uu from Riemann -0.243383181411  closed form -0.243383181411  rel 5.74e-25
+  u=1.1 th=1.3  c,uu from Riemann -0.708760273483  closed form -0.708760273483  rel 5.74e-25
+X1 worst rel error 5.741e-25  PASS
+exit 0

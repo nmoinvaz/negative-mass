@@ -1,0 +1,26 @@
+mutation: None   eps=0.3 h=1.0  a1=0.045 a2=-0.034615385 h1=1.3 h2=1.0 k=1.0
+V1 Ricci of the printed metric (max |R_ab|) at random events
+  t=-0.2 rho=2.1 z=1.2  max|Ric|=7.6562e-54
+  t=-0.5 rho=1.2 z=1.7  max|Ric|=1.4554e-52
+  t=-0.5 rho=0.9 z=1.3  max|Ric|=7.275e-52
+  t=2.6 rho=0.8 z=-0.2  max|Ric|=1.0168e-53
+  t=2.5 rho=1.6 z=0.5  max|Ric|=1.63e-53
+  t=2.3 rho=1.3 z=0.3  max|Ric|=1.0989e-53
+  worst 7.275e-52  PASS
+V2 lambda + mu on the axis (rho = 1e-40)
+  inside inner hyperbola   z=0.5 t=0.0  lam+mu=-2.52758e-82
+  inside inner hyperbola   z=0.5 t=0.3  lam+mu=-2.1345e-82
+  gap between the two      z=1.5 t=0.0  lam+mu=-2.31799e-79
+  gap between the two      z=1.5 t=0.3  lam+mu=-7.4102e-79
+  outside                  z=2.0 t=0.0  lam+mu=-1.2754e-81
+  outside                  z=2.0 t=0.3  lam+mu=-1.51387e-81
+  worst 7.4102e-79  PASS
+V3 mu and lambda at R = 1e12 (rho = z = 1e6, t = 0)
+  mu=-2.07692e-14 lam=-2.39925e-26
+  PASS
+V4 Curzon (psi = -m/R, gamma = -m^2 rho^2/(2 R^4)), planted
+  max|Ric| = 1.8094e-51
+  Komar mass = 0.7  (m = 0.7)
+  PASS
+all pass 
+exit 0
