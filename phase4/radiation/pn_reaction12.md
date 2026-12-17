@@ -103,7 +103,9 @@ extrapolation in x on two grids (m/r = 5e-4…8e-3 and 1e-3…1.6e-2), mp dps 60
 CM circular data. Pass: |a1/a1_pub − 1| ≤ 1e-3 on both grids at ν = 1/4 and 0.1, a1_pub = −(1247/336 + 35ν/12), the
 two grids within 1e-4, and the residual R = |−dE/dt/F_1PN − 1| at m/r = 0.005, 0.01, 0.02, 0.04 with log-slope in x of
 2 ± 0.2. Mutations that must exit 1: `acc1pn`, `acc25v` (a v12-directed 2.5PN term), `acc35b`, `energy_v`
-(a velocity-dependent 1PN energy term). `acc25` (n-directed) and `energy1pn` (velocity independent) do no work on a
+(a velocity-dependent 1PN energy term), and `resid_flux` (drops the 1PN term of the flux in the residual only; it leaves the a1
+fit untouched and fires only the slope test: slope 1.13 and 1.15, a1 rel 3e-7 and 1e-7; added 2026-12-17 after the P2n
+write-up, with the P2n slope test it serves). `acc25` (n-directed) and `energy1pn` (velocity independent) do no work on a
 circular orbit and cannot fire; they are listed as exit 0 by design.
 
 Result: P2n passes at 3e-7 (ν = 1/4) and 1e-7 (ν = 0.1), residual slopes 2.15 and 2.16; P2s passes. All listed mutations exit 1. See

@@ -19,7 +19,7 @@ for m in acc1pn acc25 acc35 cmq cmA35 drop_repair acc35_tiny; do
 done
 run p2_as_written      $PY pn_reaction12.py --check=p2
 run p2n_base           $PY pn_reaction12.py --check=p2n
-for m in acc1pn acc25 acc25v acc35b energy_v energy1pn; do
+for m in acc1pn acc25 acc25v acc35b energy_v energy1pn resid_flux; do
   run p2n_$m           $PY pn_reaction12.py --check=p2n --mutate=$m
 done
 run p2s_base           $PY pn_reaction12_circ.py

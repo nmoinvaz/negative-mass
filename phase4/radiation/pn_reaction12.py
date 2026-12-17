@@ -125,7 +125,8 @@ def a1_extrapolated(N, nu_, gams):
 
 def p2n(mutation):
     """Numeric replacement for P2: the 1PN flux coefficient from the typed general-frame data."""
-    N = E.Numeric(mutation)
+    # resid_flux drops the 1PN term from the flux of the residual only: the residual then scales as x, not x^2
+    N = E.Numeric(None if mutation == "resid_flux" else mutation)
     grids = (("0.0005", "0.001", "0.002", "0.004", "0.008"), ("0.001", "0.002", "0.004", "0.008", "0.016"))
     ok = True
     print(f"P2n mutation={mutation} dps={mp.mp.dps}; a1 = lim_(x->0) (-dE/dt / F_N - 1)/x, published -(1247/336 + 35 nu/12)")
@@ -141,7 +142,8 @@ def p2n(mutation):
             a1_, a2_, args = E.general_acc(N, 1, ma, mb, x, v1, v2v)
             dEdt = E.energy_rate(N, 1, ma, mb, x, v1, v2v, a1_, a2_, args)
             xx = (mp.sqrt(E.dot(v, v)) / x[0]) ** (mp.mpf(2) / 3)
-            F = mp.mpf(32) / 5 * nu_**2 * xx**5 * (1 - (mp.mpf(1247) / 336 + 35 * nu_ / 12) * xx)
+            c1 = 0 if mutation == "resid_flux" else mp.mpf(1247) / 336 + 35 * nu_ / 12
+            F = mp.mpf(32) / 5 * nu_**2 * xx**5 * (1 - c1 * xx)
             xs.append(xx)
             Rs.append(abs(-dEdt / F - 1))
         slope = (mp.log(Rs[-1]) - mp.log(Rs[0])) / (mp.log(xs[-1]) - mp.log(xs[0]))
@@ -158,7 +160,7 @@ def p2n(mutation):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", required=True, choices=["p1", "p2", "p2n"])
-    ap.add_argument("--mutate", default=None, choices=list(E.MUTATIONS))
+    ap.add_argument("--mutate", default=None, choices=list(E.MUTATIONS) + ["resid_flux"])
     a = ap.parse_args()
     ok = {"p1": p1, "p2": p2, "p2n": p2n}[a.check](a.mutate)
     sys.exit(0 if ok else 1)
