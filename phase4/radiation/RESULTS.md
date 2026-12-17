@@ -18,15 +18,16 @@ proved only the per-slice bound M_B(u) ≥ −W₋(u).
 3. **No contradiction with Phase 4.** The floor −W₋ ≈ −e^η m recedes at the same exponential rate in rapidity
    as the radiated energy L₀t ≈ L₀e^η/(2A). Their ratio tends to (12/35)(m/d)⁴ = 1.4×10⁻¹² for Shirokov's
    parameters, so the bound holds with room to spare.
-4. **With back-reaction the decrease probably stops.** This is a heuristic, not a derivation. Radiation lowers
+4. **With back-reaction the decrease may stop.** This is a heuristic, not a derivation. Radiation lowers
    the pair's rest-frame energy E_tot below zero. By the Phase 3 1PN result d̈ = −E_tot/d², the pair then
    separates. Since A = m/d², the acceleration switches off. In the toy model the rapidity, the rest-frame
    radiated energy and the radiated 4-momentum are all finite. So M_B tends to a **finite but enormous negative
-   limit** in the original frame: final rapidity ~10³ for Shirokov's numbers.
+   limit** in the original frame: final rapidity ~10³ for Shirokov's numbers. The first step is not supported by the
+   local 3.5PN reaction, which does no work on a rigid pair (#12, 2026-12-17; §4 update).
 
 Verdict: **"M_B → −∞" holds only for the idealised eternal rigid runaway (the exact BRS solution).** For a pair
-that starts from rest, a self-consistent treatment most likely gives a finite limit. That rests on a 1PN-based
-toy model, not a proof.
+that starts from rest, a self-consistent treatment may give a finite limit. That rests on a 1PN-based toy model,
+not a proof, and #12 found its first step unsupported at 3.5PN (§4 update); the question is open.
 
 Units G = c = 1. Scripts in this directory each write `X_output.txt`.
 

@@ -301,3 +301,12 @@ current-quadrupole formulas with the typed accelerations, compared with −(8/5)
 
 C0 (the typed E and (203) at 2.5PN against v2 `dEdt3PN` and `Etilde`, with a mutation) was not run. The from-rest runs, the
 4PN equations and the Shirokov scaling were not run (see the head of this section).
+
+## Review (coordinator, 2026-12-17)
+
+Rerun on the Mac from `phase4/radiation`: `pn_reaction12_run.py --check=ctl` exits 1 with the stored control table
+unchanged, and `pn_reaction12_ctl_diag.py --check=schott` exits 0 with the coefficient −(8/5) m₁² m₂² (m₁ − m₂)² / r⁶;
+`--mutate=schott_coef` exits 1. P2 as written failed; P2s and P2n replace it post hoc, with the coordinator's agreement and
+the residual-slope test kept. The coordinator ruled against typing 4PN and against the from-rest runs once the control
+failed, since the E_rest = 0 start's conservative offset (≈ 430 L₀ in d̈) would dominate them. The summary of
+`RESULTS.md` (item 4 and the verdict) now says the toy's first step is unsupported at 3.5PN and the question is open.
