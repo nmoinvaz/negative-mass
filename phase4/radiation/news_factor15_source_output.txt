@@ -1,0 +1,7 @@
+mutation: None
+  R1 a1/h1 + a2/h2 = 0 and m1/A1 + m2/A2 = 0 exactly  PASS
+  R2 Q = a1 + a2 = eps^3/(2 h1 h2) exactly  PASS
+  Q/D = 2;  (m1 + m2) A/D = 1;  strut energy A/D = -1;  K_points/D = 2;  K_strut/D = -1
+  R3 Q = 2D, m1 + m2 = D/A, strut energy = -D/A, K_points = 2D, K_strut = -D  PASS
+  R4 monopole of points + strut = 0 and total boost charge = D at leading order  PASS
+all hold 
