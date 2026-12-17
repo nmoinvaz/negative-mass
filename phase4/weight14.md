@@ -112,9 +112,26 @@ the solver, given the source −(Δh_m + U h_m), must return h_m.
 - M1: max |h − h_m| ≤ 1e−9 on the grid at the production resolution, and the error falls under refinement.
 - Mutations: `nocouple` (drop U), `robin` ((l+1)/R → l/R), `legendre` (wrong normalization of the l ≠ l′ block). Each must make M1 fail.
 
-**Real, Brill q on the phantom star and the shells (`--part=real`)** — q = λ ρ² exp(−(ρ² + z²)/s²) with s = 1, λ ∈ {0.05, 0.2} (§8 lists the values used).
+**Profile and units (fixed before the axisymmetric runs).** q = λ (ρ/s)² exp(−r²/s²), r² = ρ² + z², so λ is dimensionless. s = 1 for the
+shells (R = 1, width 0.05) and s = 3 for the phantom star (w = 0.7603, areal-gauge data of `witten_bound.py` mapped to isotropic r,
+99% of |M| inside r = 5.8). For the shells the matter source is μ̃ = μψ⁵ held fixed (the conformal method), so μ = μ̃ψ⁻⁵ has the sign of μ̃.
+Galerkin: clamped B-splines of degree 5 in r on [0, R_out] (R_out = 10 s), even Legendre modes l ≤ 20 in x = cos θ, exterior Robin
+f_l′ = −(l+1) f_l/R_out, Gauss–Legendre in r (12 points per knot interval) and in x (48 points).
+
+**Planted, independent first-order check (`--part=pt`)** — dM/dλ at λ = 0 by 1D quadrature of ∫∫U₁ψ₀ r² dr dx + 4π∫∫q₁ μ̃ r² dr dx
+(U₁ = ¼Δ₂q₁, ψ₀ the spherical solution from a 1D ODE; the formula is the λ-derivative of M = ∫∫Uψ r² + 2π∫∫e^{2q}μ̃ r², which is the
+l = 0 part of the equation and does not use the l ≠ 0 modes the solver carries). The solver's central difference [M(λ) − M(−λ)]/(2λ) must match:
+- P1: relative difference ≤ 2e−3 at λ = 0.01 and ≤ 5e−4 at λ = 0.005 (error O(λ²), so the second is a quarter of the first).
+- D1: U₁ against a fourth-order central finite difference of q₁ at 20 random points, ≤ 1e−7 relative.
+- Mutation `ucoef` (¼ → ½ in the solver's U) must fire P1 and D1.
+
+**Real, Brill q on the phantom star and the shells (`--part=real`)** — λ values are fixed fractions of the control threshold: λ ∈ {0.25, 0.5, 0.9} × λ_c⁺ (λ_c⁺ from the control
+below, same s), both for the star and the shells |M| ∈ {0.1, 0.5, 1.0, 1.5} (shell |M| = 1.95 is left out: ψ_min = 0.027 at λ = 0 and ψ may hit 0 for λ ≠ 0, which is reported as a result).
 - R1 (Green's identity): |M − (∫e^{2q}μ̃ w d³x + 2a_w)|/max(|M|, 1) ≤ 1e−9.
-- R2 (ADM flux of the full g through spheres r₁ = 5, r₂ = 7): |M_flux(r₂) − M|/max(|M|, 1) ≤ 1e−9 and the same at r₁ ≤ 1e−6.
+- R2 (literal ADM surface integral of the full Cartesian g = ψ⁴ĝ, from the computed ψ(r, x) on spheres r₁ = 5 s and r₂ = 7 s, against the same integral of the
+  exterior multipole expansion ψ = 1 + Σ c_l P_l/r^{l+1} of that solution): ≤ 1e−8 · scale at both radii. This tests the surface formula and the l = 0
+  read-out, not the PDE solve. The flux at finite radius is not M (it is M + O(M²/r) even for Schwarzschild in isotropic r), so the limit is checked from
+  the multipole form: |flux_mp(10⁵ s) − 2a_ψ| ≤ 1e−4 · |flux_mp(5 s) − 2a_ψ| (expected ratio 5e−5).
 - R3 (the bound): M ≥ ∫μu dV_g − 1e−12 and 2a_w ≥ −1e−12. A violation stops the work.
 - R4: w > 0 and ψ > 0 everywhere. min w, min ψ printed.
 - R5 (grid): M changes by ≤ 1e−9 relative between the production grid and one refined by 1.5 in every direction.
