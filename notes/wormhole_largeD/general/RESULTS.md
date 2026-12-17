@@ -776,8 +776,8 @@ The blob ids and the text of the mac logs are in the raw folder, `I28-rpi5/lefto
 the amplitude form at 1.7e-8 to 5.9e-5 in Ŵ (derived from the two rows above). They are controls (section 3.6),
 not results.
 
-Old-branch commit messages carry `Co-Authored-By` and `Claude-Session` lines. Nothing was merged from the branch, so
-this branch's commits carry no trailer.
+Old-branch commit messages carry attribution and session-link trailers, which AGENTS.md rules out. Nothing was
+merged from the branch, so this branch's commits carry none.
 
 ## 9. Limits and what is not done
 
