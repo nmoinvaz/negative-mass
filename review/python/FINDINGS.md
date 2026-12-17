@@ -80,11 +80,60 @@ Campaign README divides by M+ = 0.014350; pack README by M̄. Campaign README li
 the table header says −0.0142947.
 
 ### F9 — LOW: seam at r_m (verified, negligible)
-`boson_star_ode.py:424-437`: lapse jumps by −4.3×10⁻⁵ (canonical) / +5.1×10⁻⁵ (phantom) with a 5% slope kink,
-because the tail uses the 5%-radius M (0.01435) while the core lapse implies ≈0.01457. φ′ continuous to 0.3–0.4%;
-painted tail within 0.5% to r=15; integrated matter beyond r_m within 0.1%. Lapse enters only via Π = −(ω/α)φ at
-≤5×10⁻⁵; the table has no ψ column (GRTresna re-solves ψ), so evolved stars should carry ≈ true ADM mass and the
-5% convention only mislabels them. The C++ table reader was not seen (patch hunks show linear interpolation).
+`boson_star_ode.py:424-437`: lapse jumps by −4.3×10⁻⁵ (canonical) / +5.1×10⁻⁵ (phantom) with a 5% slope kink, because
+the tail uses the 5%-radius M (0.01435) while the core lapse implies ≈0.01457. φ′ continuous to 0.3–0.4%; painted tail
+within 0.5% to r=15; integrated matter beyond r_m within 0.1%. Lapse enters only via Π = −(ω/α)φ at ≤5×10⁻⁵; the table
+has no ψ column (GRTresna re-solves ψ). The evolved concentric lone canonical star carries the true ADM mass at t = 0
+(#21: two-shell M̂ +0.0146871, +0.41 % from M_true, within +0.03 to +0.05 % of the planted sampling prediction, 1.96 to
+1.98 % from the prediction at M_paper; numerical evidence), so the 5 % convention only mislabels the stars. The linear
+1D reader is visible in the patch (`diff:29`); the 2D reader is bilinear and zero outside the table (`diff:136-146`);
+the C++ reader body is not in the pinned tree (cpp F7).
+
+### F10 — MED (interpretive): the pack's Ψ₄ on R = 16–40 is not an outgoing wave (checked in #21, `unchecked21_psi4.py`)
+The falloff reproduces v1: |Ψ₄| ~ r^−4.76 (m = 0 −4.764, total ℓ = 2 −4.758) on 150 ≤ t ≤ 200, R16/R40 of R|Ψ₄| =
+31.2–31.5 (v1 −4.8 and 31; v2's −4.7 and 30 are not reproduced on this cell). It is not settled (sliding exponents −4.42
+→ −4.78, neighbouring-shell local exponents 4.84, 4.71, 4.66; a static ℓ = 2 field gives 5). R|Ψ₄| is not flat (max/min
+31.5), the shell delays are −5.2, −9.6, −13.2 against ΔR = 8, 16, 24, and the near-field attribution fails (c/X varies
+by 0.41 against 0.10). Read as radiation the R = 16 modes would carry 0.21 of the pair's mass-energy by t = 200 at
+8.2×10⁷ times the Phase 3 octupole budget L₃ = 5.9×10⁻¹⁸, so these numbers are not a luminosity. Consequence: the pack
+shows no outgoing wave at R = 16–40 and gives no luminosity; the paper's "limits on gravitational radiation" (v1
+abstract) rest on the falloff exponent, not on a measured flux (interpretive). This repo's L₃ budget is neither
+supported nor contradicted by the pack. The zeroed Ψ₄ matter term (cpp F2) does not matter at R ≥ 16: a Yukawa-tail
+model puts the field there at 5×10⁻⁴ of the peak (model estimate; the pack records no field on the shells).
+
+### F11 — MED: v2's same-sign centroid displacement is nine orders below the pack (checked in #21, `unchecked21_diag.py`)
+v2 quotes 4×10⁻¹³ (PP10) and 3×10⁻¹³ (MM10) at N = 128. `sector_barycenters.dat` gives max |b(t) − b(0)| over t ≤ 200 of
+7.8×10⁻⁴ (PP N=128), 6.7×10⁻⁴, 6.5×10⁻⁴ (N=192, 256) and 5.8×10⁻⁴ (MM N=128), 6.3×10⁻⁴ (N=192). v1's "below 8×10⁻⁴ (all
+grids)" is met. The quantity and its definition may differ; the repo cannot tell which.
+
+### F12 — LOW-MED: campaign README table and `wavezone_std` (checked in #21)
+The README's t = 199 rows are shifted by one power of R: its "psi4" row is R|Ψ₄|, its "r·psi4" row is R²|Ψ₄|; the
+"r^−4.0" is the exponent of R|Ψ₄| (Ψ₄ ~ r^−5.01 at t = 199) and the "16" is R²|Ψ₄| (R|Ψ₄| falls by 40.4). `wavezone_std`
+(col. 6 of `psi4_directional.dat`) is the flatness of R²|Ψ₄| (recomputed to 4×10⁻¹⁶), not of R|Ψ₄|; a perfect outgoing
+wave reads 0.32 on it, so it cannot show one. The pack's own flatness check would not flag F10.
+
+### F13 — LOW-MED: v2 and README numbers that do not reproduce (checked in #21; all recomputed from the pack)
+| Quoted | Source | Recomputed |
+|---|---|---|
+| merger time PP10 34.4, MM10 33.6 (both N = 128) | v2 | tracker 33.6 (PP, N = 256) and 32.8 (MM, N = 128); one tracker step (0.8) each; no PP tracker at N = 128 |
+| t = 0 violation ladder 1.1, 1.5, 1.8×10⁻⁴ | campaign README l.156 | second row (t ≈ 0.5); first row 2.0, 3.7, 5.6×10⁻⁴ |
+| NEC −2.20×10⁻⁴ in every phantom cell | pack README | false for 9 of 26 phantom cells (−5.1 to −5.3×10⁻⁴ in the three MM cells; −1.9 to −2.4×10⁻⁴ in others) |
+| phantom peak change 0.3 % | v1, v2 | 0.389 % (canonical 0.265 %) |
+| tagger threshold "four times" above | v1 | 1.80 (0.02 / 0.0111) |
+| noise scales as 1/dx² | README l.159 | slopes 1.48 (first row), 0.76 (second row) over N = 128 to 256 |
+| L2(H) falls 44-fold | v1 | 43.4 (near miss) |
+| 13 iterations at N = 128 | v1 | 13 rows, last NL index 12 |
+All other constraint, lapse, χ, NEC and tracker numbers of items 3–4 reproduce to the quoted digits. Not checkable: v2's
+regional constraint norms and its N = 192 M-t1000 (+0.11 %) and PM10-rec cells (not in the pack; the N = 128 lone
+phantom changes by −5.39 %); no curvature number is quoted in any text.
+
+### F14 — MED: develop reran the campaign, so the numbers above are for 09fbcd6 (checked in #21, stat only)
+Develop (`62e84491`) deletes or moves all 34 flat cells into 18 cells in six numbered folders; 12 old cells have a
+develop cell with the same parameters, 22 do not (including the reference cell). The matched cells were rerun: first-row
+L2(H) of the lone canonical cell falls 6.9×10⁻⁴ → 1.6×10⁻⁵ (−97.6 %), PP10 1.4×10⁻³ → 3.3×10⁻⁵, and the wave-zone Ψ₄
+files change by a median relative 0.68 (ℓ = 2 modes) and 0.55 (m = 0) at the same times. On that rerun the stated Ψ₄ procedure gives 4.70 and 29.5 (v2's numbers, not
+v1's); the radiation verdict is unchanged. The two-shell lone-star mass is unchanged (−0.0076 %). F1–F4 were not
+recomputed on develop; they rest on the t = 0 data that develop changed.
 
 ## Checked and correct
 ODE system (Lichnerowicz, maximal-slicing lapse, KG; ρ and ρ+S; ε only in metric sources; origin factors);
@@ -95,7 +144,10 @@ end gaps, slope −2.0278±0.0109 (−2.041 four-point), `mass_law.csv` and slop
 mean-shift drag 1.07×10⁻⁵ → 4.0×10⁻⁴. Doubled box: core drift moves 0.2%; the README's 4% is barycentre sensitivity.
 
 ## Not checked
-The paper text itself; the C++ GRTresna reader and evolution code (separate review); ψ₄ "r^−4.8" falloff (quick
-fit gives −3.2 to −4.2 depending on time, R16/R40 ratio 26–55 vs paper 31 — convention not established);
-quadrupole/luminosity budget; constraint, energy-condition and curvature numbers; merger times. Whether the N128
-grid error depends on d — the crux of F1 — needs N256 runs at d = 16 or 20.
+Checked in #21 (`unchecked21.md`, scripts `unchecked21_*.py`): Ψ₄ falloff (F10, F12), quadrupole and luminosity budget
+(F10), constraint, energy-condition and curvature numbers (F13), merger times (F11, F13), the lone-star mass (F9).
+Still not checked: the paper text itself (read in #83, `notes/novelty/shirokov_v2_83.md`, not here); the C++ GRTresna reader and evolution code (separate review, cpp F7); the
+lone phantom's mass (the lone phantom cell is off-centre by design, `lump0_center = 5 0 0`, so shell estimates do not
+apply, and the pack has no concentric one); an independent merger-time estimator (calibration against the tracker
+failed); v2's regional constraint norms; v2's N = 192 cells; any develop-side result beyond the stat in F14; whether
+the N128 grid error depends on d, the crux of F1 (needs N256 runs at d = 16 or 20; #19 and #20 own it).

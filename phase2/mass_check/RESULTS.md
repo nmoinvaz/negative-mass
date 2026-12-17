@@ -95,6 +95,15 @@ read already closes the gap to < 0.05 %.
 - **Inferred, not checked against the paper PDF or the campaign mass diagnostics:** that the
   paper quotes these `adm_mass` values as "ADM mass", and that the evolved spacetime carries the
   true mass.
+- **Update 2026-12-17 (#21; `review/unchecked21.md`, `review/python/unchecked21_tail.py`):** the first
+  inference is settled by #83 (A8, A11: both paper versions quote the table's `adm_mass`, which is
+  the 5 % convention). The second is supported for the lone canonical star: the pack's evolved
+  concentric star gives a two-shell mass M̂ = 32(ψ(8) − ψ(16)) of +0.0146871 at t = 0, +0.41 % from
+  the true 0.0146265 and +2.35 % from the paper's 0.0143500; the planted sampling bias (+0.36 to
+  +0.39 %) exceeds the 0.2 % bound set in advance, so the 0.5 % rule passes but is not decisive, and
+  the like-for-like comparison with a planted star (+0.025 and +0.050 % from the true mass,
+  1.96 to 1.98 % from the paper's) is the evidence (numerical evidence, post hoc). The lone phantom lump is
+  centred at +5, so its mass is not checkable by the shell estimator.
 
 ## Files
 
