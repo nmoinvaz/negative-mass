@@ -55,7 +55,15 @@ Mutations (each must exit 1):
   nosource  S = 0 in the continuation (#576's free continuation): PM, PI and SH fail.
   zsign     cs -> -cs in the metric: MZ fails.
   noderiv   the |psi'|^2 term dropped from rho (energy576_tail.rho_coef): DX fails.
-  rcfar     re-read matching radii r_edge + 12, 15, 20 (20 lies where the carry's growing solution dominates): RD, RC fail.
+  keepcarry the re-read at r_edge + 15 keeps the recorded scalar fields beyond r_c: RD fails.
+  rcend     RC compares the cumulative E at the edge nearest R_E instead of r_c (#576's RR): RC fails.
+Added after the first star run (nothing above was changed):
+  rcfar     re-read matching radii r_edge + 12, 15, 20.  Declared as the mutation of RD and RC, it did not fire (exit 0): the
+            re-read and the cumulative E are unchanged to 1e-10 at r_edge + 20, because the growing solution's energy
+            accumulates within a few units of R_E.  Kept as a report; keepcarry and rcend replace it.
+  BR, MI    report only, at r_c: the share of the scalar columns in the metric rows of #554's T (the back-reaction that the
+            vacuum Zerilli metric leaves out; the first run failed MZ at 130l2n4) and the inward solution's metric against
+            the recorded one.
 Usage:  python energy577_sourced.py [--mutate=NAME] [--plant] [--modes=ID,ID] [--work=DIR] [--out=FILE] [--json=FILE]
 Inputs as energy576_tail.py (negative-mass-raw I557-rpi5, I556-rpi5, I560-rpi5 snapshots), and #576's stored table
 I576-mac/tail_none.json for the comparison.
@@ -78,7 +86,7 @@ import energy576_tail as T6
 
 RAW = os.path.expanduser('~/Source/negative-mass-raw')
 TAIL576 = os.path.join(RAW, 'I576-mac', 'tail_none.json')
-MUTS = (None, 'nosource', 'zsign', 'noderiv', 'rcfar')
+MUTS = (None, 'nosource', 'zsign', 'noderiv', 'rcfar', 'keepcarry', 'rcend')
 BAR_PM, BAR_MZ, BAR_PI, BAR_SH, BAR_DX, BAR_RC, BAR_RD = 1e-8, 1e-6, 1e-4, 1e-3, 1e-4, 1e-8, 1e-5
 D_MATCH, D_SPREAD = T6.D_MATCH, T6.D_SPREAD
 RC_SET = {None: (9.0, 12.0, 15.0), 'rcfar': (12.0, 15.0, 20.0)}
@@ -447,6 +455,9 @@ def star_mode(mid, work, mut, rows, t576):
     side_in = dict(alpha=(R5.CSC*fi*yin[:, 3], R5.CSC*fi*(yin[:, 4] + fpi/fi*yin[:, 3])),
                    beta=(R5.CSC*fi*yin[:, 5], R5.CSC*fi*(yin[:, 6] + fpi/fi*yin[:, 5])))
     ki = kc - i0
+    Tc = R5.Tat(st, sigma, ry[kc:kc + 1])[0]
+    out['BR'] = float(np.max(np.abs(Tc[:3, 3:] @ yd[kc, 3:])/np.abs(Tc[:3, :3] @ yd[kc, :3])))
+    out['MI'] = float(np.max(np.abs(yin[ki, :3] - yd[kc, :3]))/np.max(np.abs(yd[kc, :3])))
     # continuations
     conts, info = {}, {}
     for side in ('alpha', 'beta'):
@@ -535,12 +546,15 @@ def star_mode(mid, work, mut, rows, t576):
             Xn = scalar_x(X[sel], new['alpha'][0], new['alpha'][1], new['beta'][0], new['beta'][1], sigma)
             eH = EL.form(Xn, ems[sel])
             eH0 = EL.form(X[sel], ems[sel])
+            if mut == 'keepcarry' and dm == D_SPREAD:
+                eH = eH0
             En = z['E'][ka] + 0.5*float(np.sum(wn[sel]*eH))
             Ens = zst['E'][ka] + 0.5*float(np.sum(wn[sel]*eH))
             same = z['E'][ka] + 0.5*float(np.sum(wn[sel]*eH0))
             reads.append(dict(how='sourced', d=dm, r_c=r1, edge=float(edges[ka]), E_new=En, E_new_stored=Ens,
                               ratio_m1=o['ratio']*o['E']['E']/En - 1, ratio_m1_stored=st_rec['ratio']*E0/Ens - 1,
-                              RC=abs(zst['E'][ka]/z['E'][ka] - 1), sum_check=abs(same/o['E']['E'] - 1)))
+                              RC=abs(zst['E'][kb if mut == 'rcend' else ka]/z['E'][kb if mut == 'rcend' else ka] - 1),
+                              sum_check=abs(same/o['E']['E'] - 1)))
         # inward exterior solution, all fields, r_c = r_edge + 12
         k1 = kc
         ka = int(np.argmin(np.abs(edges - rc)))
@@ -601,14 +615,14 @@ def main(argv):
                 d['op_vs_kg'], d['PI_free']))
     p('')
     p('tau_E = E_tail(>R_E) / E(<R_E): #576 (stored), free (this code), src (sourced, scalar block), sx (src + cross part)')
-    p('%-8s | %10s %10s %9s | %10s %9s | %10s %10s %9s | %8s | %8s %8s | %10s %10s' % (
+    p('%-8s | %10s %10s %9s | %10s %9s | %10s %10s %9s | %8s | %8s %8s %8s %8s | %10s %10s' % (
         'id', 'tau 576', 'tau free', 'free/576', 'tau src', 'src/576-1', 'tau cross', 'tau sx', 'sx/576-1', 'spread',
-        'MZ', 'DX', 'ratio-1', 'corr sx-1'))
+        'MZ', 'BR', 'MI', 'DX', 'ratio-1', 'corr sx-1'))
     for o in res:
         t6 = o['tau_576']
-        p('%-8s | %10.3e %10.3e %+9.1e | %10.3e %+9.2e | %+10.2e %10.3e %+9.2e | %8.1e | %8.1e %8.1e | %+10.3e %+10.3e' % (
+        p('%-8s | %10.3e %10.3e %+9.1e | %10.3e %+9.2e | %+10.2e %10.3e %+9.2e | %8.1e | %8.1e %8.1e %8.1e %8.1e | %+10.3e %+10.3e' % (
             o['id'], t6, o['tau_free'], o['tau_free']/t6 - 1, o['tau_src'], o['tau_src']/t6 - 1, o['tau_cross'], o['tau_sx'],
-            o['tau_sx']/t6 - 1, o['SP'], o['MZ'], o['DX'], o['ratio'] - 1, o['ratio_corr_sx'] - 1))
+            o['tau_sx']/t6 - 1, o['SP'], o['MZ'], o['BR'], o['MI'], o['DX'], o['ratio'] - 1, o['ratio_corr_sx'] - 1))
     p('')
     for o in res:
         if 'reread' not in o:
