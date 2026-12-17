@@ -1153,3 +1153,45 @@ is made for anything in `scalar_shell18.md`; this section records what the close
     bounds is mentioned in the parts read).
 - *Not read for this purpose.* [Bro18] beyond the passages listed in its entry; the references listed in [DFMS08] §I for
   ghost and phantom stars ([6] there, [20]–[25]).
+
+## Spherical mode count of ghost-scalar wormholes in D > 4 (#23)
+Read 2026-12-17. The record with quotes ([Q01]–[Q39], each checked against the source by `novelty/one_mode_prior23_quotes.py`),
+queries and counts is `novelty/one_mode_prior23.md`; this section is the short form. TeX sources and the thesis PDF were
+downloaded outside both repositories, and their sha256 sums are in negative-mass-raw `I23-rpi5/sha256_sources.txt`. No novelty
+claim is made for anything in `wormhole_largeD/one_mode.md`.
+- **[Cre21] F. Cremona 2021**, "On the linear instability of higher dimensional wormholes supported by self-interacting phantom
+  scalar fields", PhD thesis, Univ. Milan, XXXIII ciclo, supervisor L. Pizzocchero (INSPIRE 1852143, 0 citers on 2026-12-17;
+  handle 2434/820071 from INSPIRE; PDF from air.unimi.it). Read: Chapter 5 and 7.2.1 statements, 8.2, Remark 65, Appendix D.1–D.3
+  and Remark 99. Not read: Chapters 2–4, 6, Appendices A–C, E beyond Remark 99, F.
+  - **Contains.** The same potential as `one_mode.md` for d = D − 1 ((7.20), (D.30)–(D.31); compared by eye only). The counting
+    rule N = N⁺/2 + (N⁻ − 1)/2 over the zeros of the even and odd zero-energy solutions ((D.8), (D.9)), used in any dimension.
+    N ≥ 1 for every d ≥ 3 by the trial function ρ^(−d/2) ((D.13), (D.15)). N⁺ = 2 and N⁻ = 1 numerically at "many" d from 3 to
+    499, then "accepted" (Remarks 93, 94, 99). The remark that its finiteness criterion (D.7) "cannot be applied" at d = 4.
+    For D = 4, γ₁ = 0, a reduction to d = 3 and a Sturm-theorem sketch (Remark 95, App. D.2).
+  - **Does not contain.** A proof that N⁺ = 2 and N⁻ = 1 for any d, or of N = 1 for d ≥ 4. An error estimate or control for its
+    zero counts. A separate argument at d = 4. Chapter 5 says D.1 "proves" the unique eigenvalue, while D.1 gives numerical
+    evidence for uniqueness.
+- **[GGS09c] González, Guzmán, Sarbach 2009**, "On the instability of charged wormholes supported by a ghost scalar field", PRD 80,
+  024023, arXiv:0906.0420 (INSPIRE 822042). Read: the subcritical and critical sections.
+  - **Contains.** Abstract: all subcritical and all critical solutions possess one growing mode. In the critical class (Λ = 0,
+    zero mode not normalizable) a family f_n of static solutions on [−n, ∞) and the conclusion that the bound state is unique,
+    "from the results in Ref. [hApQ95]" (Amann–Quittner 1995, not read: publisher 403). By the printed definitions (ε = 0, γ₁ = 0
+    gives Λ = 0) the uncharged symmetric wormhole falls in the critical class; the paper does not say so there.
+  - **Does not contain.** D > 4. Property (iii) of f_n prints "x > n" for a family on [−n, ∞), probably a typo.
+- **[CPP19] Cremona, Pirotta, Pizzocchero 2019**, GRG 51, 19, arXiv:1805.02602 (INSPIRE 1672046). Says [Gon] (GGS09a) proves
+  that the discrete spectrum of the symmetric operator is exactly one eigenvalue; GGS09a states it as an expectation "by
+  continuity" for γ₁ = 0 (see `novelty/one_mode_prior23.md`, Disagreements).
+- **[Dz13] Dzhunushaliev, Folomeev, Kleihaus, Kunz, Radu 2013**, "Rotating wormholes in five dimensions", PRD 88, 124028,
+  arXiv:1309.2448. Read: the "Unstable modes" subsection and a figure caption. **Contains.** For D = 5 with equal angular
+  momenta: "the single unstable mode of the static wormhole" (numerical, three-function system); the static zero mode
+  (G₂ constant) "is, however, not normalizable"; two unstable modes of the rotating wormhole at J/A = 0.05475. **Does not
+  contain.** A count argument for the static case.
+- **[S2610] Blázquez-Salcedo et al. 2026**, "Exact rotating wormholes in five dimensions and their exceptional-point
+  instability", arXiv:2610.38659 (INSPIRE 3220189; no journal reference yet). Read: abstract, introduction and mode section.
+  Repeats the single static unstable mode and the non-normalizable zero mode for D = 5 and cites TS13 for higher dimensions.
+  No count argument.
+- **[TS13] reread for a mode argument.** A grep of the TeX for nodal, oscillat, Sturm, node, zero mode and zero-energy finds no
+  hit. Its stability analysis is numerical (Table I, entry above); it does not say a second negative eigenvalue is excluded.
+- *Unavailable.* Amann–Quittner, J. Math. Phys. 36, 4553 (1995), DOI 10.1063/1.530907: HTTP 403, tried once. Weidmann, Lecture
+  Notes in Math. 1258, and Simon (in *Sturm–Liouville Theory*, 2005): Springer landing pages only. Kleihaus–Kunz, "Rotating
+  Wormholes", Fundam. Theor. Phys. 189, 35 (2017): abstract only. All *(unverified)* beyond their records.
