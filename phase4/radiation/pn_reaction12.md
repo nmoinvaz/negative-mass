@@ -1,0 +1,112 @@
+# Radiation reaction on the ± pair from the 3.5PN equations of motion (issue #12)
+
+Status words follow AGENTS.md. Numbers quoted here come from the `*_output.txt` files beside this note, produced by
+`pn_reaction12.py` (checks) and its helpers. Criteria are written before the check that uses them runs; a criterion is
+never loosened after a run.
+
+## 1. Sources and equation numbers
+
+| Quantity | Source (arXiv:1310.1528) | Label | Where typed |
+|---|---|---|---|
+| general-frame acceleration through 3.5PN | v2 (the 2014 article), printed Eq. (203) | `acc3PN` | `pn_reaction12_tex/v2_acc3PN.tex` |
+| same, second typesetting | v6 (2024), same label | `acc3PN` | `pn_reaction12_tex/v6_acc3PN.tex` |
+| general-frame conserved energy, 3PN | v2 `en3PN` (no 2.5PN term), v6 `en3PN` (= v2 + 2.5PN Schott term) | `en3PN` | `v2_en3PN.tex`, `v6_en3PN.tex` |
+| centre-of-mass relations | v2 `CMrel`, `calPQ` (P, Q through c^-6, Q has a 2.5PN term) | `calPQ` | `v2_calPQ.tex` |
+| relative acceleration in the CM frame | v2 `eomstruct`, `ABcoeff` (A, B through c^-7) | `ABcoeff` | `v2_ABcoeff.tex` |
+
+The .tex files are in RAW `I12-rpi5/tex1310.1528/`; their SHA-256 is recorded in `pn_reaction12_tex.py`. Each snippet is
+cut by line range (`SOURCES` there). The conversion from TeX to sympy is mechanical (`pn_reaction12_tex.py`), so no
+coefficient is retyped by hand. Two printed-text findings (both reported, neither fixed quietly):
+
+- Six monomials of v2 (203) and four of v6 (203) carry `r_{12}^6` where dimensions force `r_{12}^5` (all G^4 m^4 terms
+  at 3.5PN). The parser repairs exactly this case, lists every repaired monomial (`pn_reaction12_tex_output.txt`) and
+  nothing else. After the repair v2 and v6 agree term by term in A and B. The repair is *argued* (dimensional analysis);
+  P1 tests it against an independently typed equation.
+- v2 and v6 `en3PN` differ by exactly the 2.5PN Schott term `E^2.5PN - E` of v2's `Etilde`; v2 prints it in the text
+  below the equation, v6 inside it.
+
+Gauge constants: r'_1 = r'_2 = r'_0 throughout, so r''_0 = r'_0 (Δ ln r''_0 = X_1² ln r'_1 − X_2² ln r'_2 and
+X_1² − X_2² = Δ). Every result is repeated with r'_0 changed by a factor 3; none may move beyond the stated bound.
+
+## 2. Orders (what the coordinator's note says, checked)
+
+- The 2.5PN reaction is the quadrupole reaction; the 3.5PN reaction contains the 1PN correction of the quadrupole, the
+  mass octupole and the current quadrupole. L_0 = (24/35) m^6/d^6 is the octupole-plus-current-quadrupole luminosity, so
+  a 2.5PN-only treatment cannot contain it. Agreed.
+- Disagreement to be tested, not assumed: every reaction term in (203) is odd in the velocities (T-odd). At an instant
+  with v_1 = v_2 = 0 each one vanishes. On a rigid pair the comoving velocities vanish at every instant, so the
+  reaction force on the relative motion is zero and the "rest-frame energy loss" cannot appear as −L_0 in the
+  conservative energy E of `en3PN`; it must sit in a Schott term. The control in section 5 measures this directly.
+
+## 3. P1: general frame reduces to the CM frame
+
+For random positive m_1, m_2 (ratio 0.2 to 5), random geometry (3D x and v), G = c = 1, G m/r = ε² g, |v| = ε u, ε in
+{1/16, 1/32, 1/64, 1/128, 1/256}, mpmath at 60 digits:
+
+- y_1, y_2 velocities come from `CMrel` with P, Q of `calPQ`, time derivatives by the chain rule through the typed
+  relative acceleration (A, B).
+- LHS = a_1 − a_2 from typed (203) at those velocities; RHS = −(G m/r²)[(1+A) n + B v] from typed `ABcoeff`.
+- Residual ρ(ε) = |LHS − RHS| / (G m/r²). Both sides are truncated at c^-7, so ρ ∝ ε^8.
+
+Pass: 12 random trials; in each, the log2-slope of ρ between consecutive ε values is ≥ 7.5 for the three finest
+pairs, and ρ(1/256) ≤ 1e-13. Mutations (`--mutate=`, each must
+exit 1 with slope < 7.5): `acc1pn` (one 1PN coefficient 5 → 6), `acc25` (one 2.5PN coefficient +1/15), `acc35` (3992/105
+→ 3993/105), `cmq` (Q's 2.5PN 4/5 → 5/5), `cmA35` (A's 366/35 → 367/35), `drop_repair` (leave one r^6 term as printed).
+
+## 4. P2: positive-mass circular binary loses energy at the 1PN-corrected quadrupole rate
+
+### 4.1 P2 as written (pre-registered): FAIL
+
+Circular CM data from the typed A at m/r = 0.01 and 0.02 (and 0.005, 0.04 for the scaling), ν = 1/4 and 0.1; the rate
+dE/dt of the typed `en3PN` (v2 form, no Schott term) along the typed (203) with data from `CMrel`; x = (G m ω/c³)^{2/3}
+with ω = |v|/r; F(x) = (32/5) ν² x^5 [1 − (1247/336 + 35ν/12) x]; R = |(−dE/dt)/F − 1|.
+
+Pass: R(x) ≤ 30 x² at x of m/r = 0.01 and 0.02, and the log-slope of R against m/r over the four values ≥ 1.7. The
+typed EOM has no c^-8 tail, so the next error is the unmatched 2PN relative term, order x². Mutations: `acc25`
+(2.5PN coefficient) and `acc35b` (a 3.5PN v-dependent B coefficient × 1.5) must each exit 1.
+
+Result (`pn_reaction12_output.txt`, `python pn_reaction12.py --check=p2`, exit 1): R/x² = 38.9 and 42.6 at
+m/r = 0.01 and 0.02 for ν = 1/4 (38.6 and 42.5 for ν = 0.1), against the bound 30. The log-slope is 2.12 and 2.13, which
+passes. **P2 as written fails on the absolute bound.** The bound was not loosened. Two further defects of the pre-registered
+check: `acc25` is ∝ n·v, does no work on a circular orbit and cannot fire; `acc35b` is small against the x² background.
+
+### 4.2 Cause
+
+The bound 30 was a guess for the unmatched 2PN-relative coefficient. That coefficient is not small and is not controlled:
+(203) stops at 3.5PN, so the 2PN-relative correction to the 2.5PN reaction (4.5PN) is missing. `pn_reaction12_circ.py`
+reduces the typed CM equations on circular orbits symbolically (series in g = Gm/r, exact rationals, ν as a symbol) and
+runs the balance with the published E(x). Its x² coefficient of −dE/dt/F_N is the number below. The numeric R/x² of 4.1
+extrapolated to x → 0 (`pn_reaction12_c2.py`, reported, not a check) gives the same number at ν = 1/4.
+
+| ν | symbolic x² coefficient (typed) | numeric R/x², x → 0 | published 2PN coefficient |
+|---|---|---|---|
+| 1/4 | −35.505 | −35.507 | −0.104 |
+| 1/10 | −34.806 | −35.151 | −3.053 |
+
+The two reductions differ by 1 % at ν = 0.1 (they truncate the missing 4.5PN terms differently). The x² coefficient is
+therefore a property of the truncation and is not used as a check. The 1PN coefficient is the controlled quantity.
+
+### 4.3 Replacement checks (written after 4.1 failed; post hoc, awaiting the coordinator's ruling)
+
+**P2s** (`pn_reaction12_circ.py`, exact). From the typed CM A, B, P, Q and the typed general-frame E: Kepler's law
+(`kepler3PN`) through 3PN, E(γ) (`Ecircgam`) through 3PN, γ(x) through 3PN, the tangential coefficient in `aieom` (1PN
+relative), ṙ and Ω̇ (`rOmdot`, 1PN relative) and the flux (`F`, 1PN relative) must equal the published rational numbers
+(and ln, π² terms) identically in ν. The ṙ-linear part of B at 3.5PN is included (first run without it gave a spurious
+mismatch of 4ν − 8; the cause was this omitted term in my reduction, not the typed B). Mutations that must exit 1:
+`cmB25`, `cmB35`, `cmB1pn`, `cmA2`, `cmP2`, `energy1pn`, `energy2pn`. The published flux uses E(x), so the flux line
+tests B, not the typed E; the typed E is tested by the `Ecg` line.
+
+**P2n** (`pn_reaction12.py --check=p2n`, numeric, general frame). a1 = lim_{x→0} (−dE/dt/F_N − 1)/x, by Neville
+extrapolation in x on two grids (m/r = 5e-4…8e-3 and 1e-3…1.6e-2), mp dps 60, from the typed (203) and typed E along
+CM circular data. Pass: |a1/a1_pub − 1| ≤ 1e-3 on both grids at ν = 1/4 and 0.1, a1_pub = −(1247/336 + 35ν/12), and the
+two grids within 1e-4. Mutations that must exit 1: `acc1pn`, `acc25v` (a v12-directed 2.5PN term), `acc35b`, `energy_v`
+(a velocity-dependent 1PN energy term). `acc25` (n-directed) and `energy1pn` (velocity independent) do no work on a
+circular orbit and cannot fire; they are listed as exit 0 by design.
+
+Result: P2n passes at 3e-7 (ν = 1/4) and 1e-7 (ν = 0.1); P2s passes. All listed mutations exit 1. See
+`pn_reaction12_output.txt` (all mutation logs in RAW `I12-rpi5/checks/`).
+
+Status after these checks: *checked symbolically* (CM, 1PN-relative, exact) and *numerical evidence* (general frame) for
+the typed 3.5PN reaction at positive masses. The 2PN-relative flux coefficient is not reproduced (missing 4.5PN terms).
+
+## 5. (written before the control runs; see below)
