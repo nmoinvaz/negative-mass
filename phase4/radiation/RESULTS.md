@@ -188,6 +188,16 @@ invariant loss is only ~3×10⁻¹¹, but it is boosted by e^{η_final}, which i
 - It treats L₀ as the only loss channel.
 - It is not a derivation.
 
+**Update 2026-12-17 (issue #12, `pn_reaction12.md`).** The assumption Ė_tot = −L₀ was tested against the reaction terms of
+Blanchet's 3.5PN equations of motion (LRR 17, 2 (2014), eq. (203), typed from the arXiv TeX) on a rigid pair, E_rest = 0, at
+m/d = 0.2, 0.1, 0.05. Every reaction term is odd in the velocities, so it vanishes at rest, and the run with the reaction on
+matches the run with it off to 0.6–1.5 % (*numerical evidence*). The mechanical energy of the typed system does not fall at
+−L₀. The typed energy has a conservative derivative at rest of −(8/5)m₁²m₂²(m₁−m₂)²/r⁶ ≈ −(28/3)L₀ (*checked symbolically*),
+and the cause of the mismatch with −L₀ is open (a missing 3.5PN Schott energy, or the nonzero monopole μ₁+μ₂ of the typed pair).
+The mechanism of this section is therefore not supported by the local reaction at this order. It is not refuted: for the ± pair
+L₀ is of order ε⁶ with ε = m/d, the same as the 4PN conservative terms and the 3.5PN energy that the typed system lacks, so
+the control cannot resolve it. The from-rest runs were not made. The verdict on M_B is unchanged and open.
+
 ## 5. Verdict and relation to Phase 4
 
 - **Linearized and exact-BRS level (verified here):** a rigid ± pair in eternal hyperbolic motion radiates GWs
@@ -210,7 +220,10 @@ invariant loss is only ~3×10⁻¹¹, but it is boosted by e^{η_final}, which i
 1. The factor −2 between the linearized and BS news.
 2. The status of the u < 0 branch of PP's m(u) and the precise regular domain of 𝒥⁺ (Bičák–Schmidt 1989 not read).
 3. The back-reaction model is 1PN plus adiabatic. A real answer needs a strong-field or 2PN radiation-reaction
-   treatment, or a Shirokov-type evolution run for t ≫ 10⁶.
+   treatment, or a Shirokov-type evolution run for t ≫ 10⁶. Specific obstacle (issue #12, 2026-12-17): the 3.5PN reaction does
+   no work on a rigid pair, and the loss L₀ ~ ε⁶ is the order of the missing 4PN conservative terms and 3.5PN energy, so a PN
+   treatment needs both before it can test Ė_tot = −L₀. Whether the typed Schott derivative −(28/3)L₀ is a missing energy term or
+   a monopole effect is open.
 4. The BS mass sum m⁽¹⁾ + m⁽²⁾ = +m²/d has the opposite sign to the Phase 3 1PN rigidity condition (−m²/d).
    This is probably a mass-definition issue and remains unresolved.
 5. Literature formulas were read through a lossy text extractor, and only re-verified ones are used.

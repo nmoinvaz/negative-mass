@@ -164,7 +164,7 @@ pair released from rest sits in a 3.5PN Schott-type energy term that is not part
 do no work on it. A failed C stops the from-rest runs; I post and ask t1 how to proceed. This prediction does not change a
 criterion.
 
-## 6. Rigid-pair control: result (2026-12-17 03:10 PST)
+## 6. Rigid-pair control: result (written 2026-12-17, 02:40-02:57 PST, after the run)
 
 **The control fails** (`pn_reaction12_run.py --check=ctl`, exit 1; output in `pn_reaction12_run_output.txt`). N, C and H, as
 written in 5.2, all fail. No criterion was changed. PT1 passes (`--check=pt1`, exit 0: PT1a 2.2e-6 against 1e-5, PT1b
@@ -224,9 +224,75 @@ Written after the failure, so post hoc. They find causes and relax nothing.
 
 ### 6.3 Status
 
-*Numerical evidence* that the typed 3PN conservative + 2.5PN/3.5PN reaction system cannot reproduce L₀ for the rigid ± pair
+*Numerical evidence* that the typed 3PN conservative + 2.5PN/3.5PN reaction system does not reproduce L₀ for the rigid ± pair
 at m/d = 0.2, 0.1, 0.05: at rest the reaction does no work, the energy's Schott derivative is (28/3) L₀ and the
-conservative error of the E = 0 start is ~430 L₀ in d̈. The from-rest runs (section 7 of the task) are not started.
-The next conservative order is the general-frame harmonic 4PN equations (Bernard et al. 2016, arXiv:1512.02876
-*(unverified; not read)*). They are not typed here. Questions for t1 are in the issue post.
+conservative error of the E = 0 start is ~430 L₀ in d̈. The from-rest runs are not run (section 7).
 
+## 7. Verdict (written 2026-12-17 02:57 PST, after t1's ruling to close with this result)
+
+t1 ruled: close with this result; do not type the 4PN equations; do not start the from-rest runs, because the conservative
+offset of 6.2 item 3 (~430 L₀ in d̈) would dominate them. "Not run" is not "passed": the from-rest table, η(τ), the radiated
+energy against `backreaction_toy.py` and the scaling to Shirokov's m/d = 1.43e-3 do not exist.
+
+### 7.1 Verdict
+
+Within the typed system (3PN conservative + the 2.5PN and 3.5PN reaction of (203)) the reaction does no work on a rigid pair.
+Each reaction term is odd in the velocities, so it vanishes at v = 0, and Λ_on = Λ_off to 0.6-1.5 % at f = 0.05 and V_thr = 0.02 (6.1). This
+is the situation of the ALD force on hyperbolic motion, where the reaction force is zero although the charge radiates; the
+analogy is t1's and I have not checked it here. The toy's assumption that the mechanical E_tot falls at −L₀ is therefore not
+what these equations give. At this order the loss L₀ has to sit in field (Schott-type) terms that the typed equations do not
+carry: *numerical evidence* for the control (N, C, H all fail; PT1 passes), *checked symbolically* for the Schott coefficient
+(6.2 item 1). The toy's mechanism is not supported by the local reaction at this order. It is not refuted either: the control
+cannot resolve L₀ (7.2). The verdict on M_B stays open; no finite-limit and no −∞ claim follows.
+
+One caveat on "does no work": at f = 0.5 the On and Off runs differ (ε = 0.1: d/d₀ 0.46 against 0.94). By then the conservative
+offset has given the pair a relative velocity and the reaction acts on it. I have not separated the two shares; the clean
+statement is for f = 0.05.
+
+### 7.2 Why no truncation short of 4PN conservative + 3.5PN energy can settle it
+
+Units G = c = d₀ = 1, μ₁ = ε, μ₂ = −ε(1 + δ), and the typed rigid δ is 0.95ε, 1.06ε, 1.04ε at ε = 0.2, 0.1, 0.05. The relative
+Newtonian acceleration is (μ₁ + μ₂)/d² = −εδ ~ ε². An nPN conservative term is ε^n times that.
+
+| quantity | order in ε | where |
+|---|---|---|
+| Newtonian acceleration, rigid pair | ε² | counting |
+| 3PN conservative acceleration (last order typed) | ε⁵ | counting |
+| 4PN conservative acceleration (not typed) | ε⁶ | counting |
+| measured offset of the E_rest = 0 start, −2(d/d₀ − 1)/τ² | 292 ε⁶ (ε = 0.1), 300 ε⁶ (0.05); 115 ε⁶ at 0.2 | D4, 6.2 item 3 |
+| dE_S/dt at rest, typed Schott term (3.5PN) | (32/5) ε⁶ = (28/3) L₀ | symbolic, 6.2 item 1 |
+| L₀ = (24/35) m⁶/d⁶ | 0.686 ε⁶ | RESULTS.md §2 |
+| E_cons drift of the Off chain | −12 L₀ at ε = 0.1 and 0.05 | D4 |
+
+The missing conservative terms and the missing 3.5PN energy term are of the same order, ε⁶, as L₀. A control that tests
+Ė = −L₀ needs a conserved energy whose own non-conservation is well below L₀, so it needs the conservative dynamics through
+4PN and the energy through 3.5PN. Truncating at 2PN gives Λ_off = −204 and −859 (ε = 0.1, 0.05); at 3PN it is −11.9 and −12.8
+(D3), a 17-fold and 67-fold drop, and then it stops falling with ε. That fits an error at ε⁶ with a fixed coefficient.
+*Argued* (order counting plus D3); I have not typed 4PN and have not shown that it removes the residual.
+
+### 7.3 Reported discrepancy, cause open
+
+The typed Schott derivative at rest is −(28/3) L₀ and the loss to be matched is −L₀. Two causes are open, and I did not pick one:
+
+1. The typed energy lacks a 3.5PN Schott energy, so the typed dE_S/dt at rest is not the whole conservative derivative.
+2. L₀ is the pole-dipole luminosity for a source with zero monopole and zero total momentum (RESULTS.md §2); the typed pair has
+   μ₁ + μ₂ = −mδ ≠ 0, so its flux at rest is not L₀.
+
+A test that separates them (not run): the instantaneous 3.5PN flux of a general-mass pair at v = 0, from the octupole and
+current-quadrupole formulas with the typed accelerations, compared with −(8/5) m₁² m₂² (m₁ − m₂)² / r⁶.
+
+### 7.4 Other disagreements with repo text and with my own earlier text
+
+- RESULTS.md §4 assumes Ė_tot = −L₀ as the only loss of the mechanical energy; 7.1 says the typed equations do not give that.
+- Phase 3 rigid δ = 0.25, 0.1111, 0.0526 against the typed-energy rigid δ = 0.1908, 0.1064, 0.0521 (the 1PN formula against
+  the 3PN energy); it enters 6.1 only through the starting data.
+- P2 as written fails (4.1, 4.2): the typed balance's 2PN-relative coefficient is −35.5 (ν = 1/4) against the published
+  −0.104, and the 4.5PN reaction is absent. P2s and P2n are post hoc (4.3, written 02:00-02:15 PST) and were accepted by t1.
+- My 5.3 prediction "N passes with Λ_off = 0" was wrong: the typed E contains a Schott term with a conservative derivative at
+  rest, and the reboost chain is not covariant at ε⁶ (6.2 items 1-2). The first rigid definition (a₁ = a₂) was also wrong and
+  is kept as `ctl_run1_bell.txt`.
+
+### 7.5 Not done
+
+C0 (the typed E and (203) at 2.5PN against v2 `dEdt3PN` and `Etilde`, with a mutation) was not run. The from-rest runs, the
+4PN equations and the Shirokov scaling were not run (see the head of this section).
