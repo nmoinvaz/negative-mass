@@ -776,9 +776,6 @@ The blob ids and the text of the mac logs are in the raw folder, `I28-rpi5/lefto
 the amplitude form at 1.7e-8 to 5.9e-5 in Ŵ (derived from the two rows above). They are controls (section 3.6),
 not results.
 
-Old-branch commit messages carry attribution and session-link trailers, which AGENTS.md rules out. Nothing was
-merged from the branch, so this branch's commits carry none.
-
 ## 9. Limits and what is not done
 
 - *Sector.* Radial (spherically symmetric) perturbations, gauge δφ = 0, only. Nothing here counts the unstable modes:
@@ -821,5 +818,32 @@ merged from the branch, so this branch's commits carry none.
 sentence about the critical solution, saying the one unstable mode is "a theorem in four dimensions and a numerical
 finding in higher ones" and "proved in four dimensions [GGS2009a] and found numerically in higher ones [TS2013]".
 Main's wording from #24 (eb1451c) supersedes both, and the edit was not applied. `paper/` is untouched by this branch.
+
+## 12. Review (coordinator, 2026-12-17)
+
+Merged into main as ab1a8e7 (`--no-ff` of ce5d549). The branch has 7 commits under the normal identity and none carried
+over from `wip/wormhole-general`. Its 116 files are all under `notes/wormhole_largeD/`: `general/` and the dated
+"Limits" bullet of the README. `paper/` is untouched and no noise log is imported.
+
+Discrepancy 1 checked separately with `git show <commit>:notes/wormhole_largeD/general/ggs_g1_1.log`:
+Ŵ = 1.5015 at ac24d54~1 and 1.4821 at ac24d54 and be0c147 (derived from the git history, not a file here).
+The task statement took the wrong value from an old commit message; the import is right.
+
+Rerun on the Mac (`.venv` Python, `OMP_NUM_THREADS=1`, `nice -n 10`, from this directory):
+
+| Command | Exit | Against the committed log |
+|---|---|---|
+| `fit_largeD.py largeD_roots_a.csv largeD_roots_b.csv` | 0 | equal except line 23: the last two coefficients of the 6-term fixed-slope fit differ in the 10th digit (not asserted; the Pi run is identical) |
+| the same with `--mutate=slope` | 1 | fires |
+| `charged_merge.py` on the six `charged_complex_D*_regen.csv` | 0 | equal to `charged_merge_regen.log`; against `charged_merge.log` (old csv files) ε₂* equal, the control column differs in the 4th digit (discrepancy 2) |
+| the same with `--mutate=plant` | 1 | fires |
+| `check_results.py` | 0 | 114 quoted lines, 231 numbers |
+
+One process remark about the old branch's commit messages was removed from section 8; section 7 keeps the source
+commit of every file. Status words unchanged: the large-D expansion and the merge law are numerical evidence.
+
+Follow-ups: #609 (the `modes_complex` stopping rule, discrepancy 6), #610 (controls for the checks of section 5 that
+cannot fail), #611 (ν* of GGS09c against the merge, discrepancies 5 and 9), #612 (the rest of GGS09a Table I). #29
+derives the merge limit from `leading.py`.
 
 <!-- end -->
