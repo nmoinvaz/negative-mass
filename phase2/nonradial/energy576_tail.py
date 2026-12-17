@@ -31,6 +31,13 @@ Checks and bars (declared here before any star tail was computed; the toy runs f
       the error bar of tau_E (a spread over one fit choice, not a bound); no bar.
   IN  where R_E > r_c (110l2n3, 130l4n4) the stored scalar energy between the edges nearest r_c and R_E against the
       Klein-Gordon continuation over the same span: reported, no bar.
+Added after the first run, report only (the first run failed RR at 110l2n3 and 130l4n4 and SH at 10 modes; nothing above
+was changed):
+  IN per sideband: the stored energy of alpha and of beta between r_c and R_E, from the recorded x^, against the
+      continuation of each.
+  CP  at r_c: the share of the metric source in the scalar rows of #554's system, |T[i, :3] y[:3]| / sum_j>=3 |T[i, j] y[j]|
+      for the rows of a' (alpha) and b' (beta), with y rebuilt from x^ (a = alpha / (c f), a' = alpha_r / (c f) - u a); and
+      the background there: A / (1 - 2 M / r) - 1 and LAM F2 (the self-interaction).  The free continuation omits that source.
 Exit 0 when TP, RR, DF and SH hold at every mode, 1 otherwise.  The acceptance of #576 (tau_E at all 21 modes; whether the
 0.8 % agreement survives if some tau_E > 1 %) is read from the table, not from the exit code.
 Mutations (each must exit 1):
@@ -202,8 +209,23 @@ def star_mode(mid, work, mut):
     sides = (('alpha', al, al_r, oms[0]), ('beta', be, be_r, oms[1]))
     Rcut = st_rec['E']['R']
     edges = z['edges']
+    wn = (np.diff(edges)[:, None]*st.gw[None, :]).ravel()      # Gauss weights of the recorded nodes (measure's panels)
+    bga = R5.bgvals(st, ry)[0]
+    c0a, c1a = rho_coef(ry, bga['a'], bga['b'], sigma, w, LL, None)
     out = dict(id=mid, star=md['star'], ell=md['ell'], sigma=sigma, r_edge=re_, R_E=st_rec['R_E'], R_cut=Rcut,
                kappa557=st_rec['kappa_tail'], E=st_rec['E']['E'], ratio=st_rec['ratio'], RR=rr, DF=df, M=M, w=w)
+    # CP: metric source in the scalar rows at r_c, and the background there
+    k = int(np.argmin(np.abs(ry - (re_ + D_MATCH))))
+    r1 = np.array([ry[k]])
+    _, f1, fp1 = R5.bgvals(st, r1)
+    f1, u1 = float(f1[0]), float(fp1[0]/f1[0])
+    ya = al[k]/(R5.CSC*f1)
+    yb = be[k]/(R5.CSC*f1)
+    y = np.array([X[k, 0], X[k, 1]/1j, X[k, 3], ya, al_r[k]/(R5.CSC*f1) - u1*ya, yb, be_r[k]/(R5.CSC*f1) - u1*yb])
+    Tm = R5.Tat(st, sigma, r1)[0]
+    cp = [float(abs(Tm[i, :3] @ y[:3])/sum(abs(Tm[i, j]*y[j]) for j in range(3, 7))) for i in (4, 6)]
+    A1, B1, _, F21 = st.bgx(r1)
+    out['CP'] = dict(alpha=cp[0], beta=cp[1], A_rel=float(A1[0]/(1 - 2*M/r1[0]) - 1), LAM_F2=float(st.LAM*F21[0]))
     for tag, dm in (('nom', D_MATCH), ('spr', D_SPREAD)):
         k = int(np.argmin(np.abs(ry - (re_ + dm))))
         rc = float(ry[k])
@@ -222,7 +244,8 @@ def star_mode(mid, work, mut):
                      v_Rcut=float(dec.v(Rcut)), tail=t)
             if tag == 'nom' and Rcut > rc + 1.0:
                 ka, kb = int(np.argmin(np.abs(edges - rc))), int(np.argmin(np.abs(edges - Rcut)))
-                d['IN_stored'] = None     # filled below from the stored cumulative parts (both sidebands together)
+                s = (ry >= edges[ka]) & (ry <= edges[kb])
+                d['IN_stored'] = float(np.sum(wn[s]*(EPS/2)*(c0a[s]*abs(psi[s])**2 + c1a[s]*abs(dpsi[s])**2)))
                 d['IN_kg'] = (EPS/2)*amp2*dec.integral(float(edges[ka]), float(edges[kb]))
             info.append(d)
         tau = sum(tails)/st_rec['E']['E']
@@ -307,6 +330,19 @@ def main(argv):
             q = o['IN']
             p('IN %s: scalar energy between the edges %.2f and %.2f: stored %+.6e, Klein-Gordon %+.6e (rel %+.2e); E(<R_E) %+.6e' % (
                 o['id'], q['r1'], q['r2'], q['stored'], q['kg'], q['stored']/q['kg'] - 1, o['E']))
+            for d in o['nom']['sides']:
+                p('   %-5s stored %+.4e  Klein-Gordon %+.4e  stored - KG %+.4e = %+.2e of E(<R_E)' % (
+                    d['side'], d['IN_stored'], d['IN_kg'], d['IN_stored'] - d['IN_kg'], (d['IN_stored'] - d['IN_kg'])/o['E']))
+    p('')
+    p('Per sideband at r_c: SH, CP (metric-source share of the row), tail E_cl(>R_E); background at r_c')
+    p('%-8s | %8s %8s %8s %11s | %8s %8s %8s %11s | %10s %9s' % ('id', 'SH a', 'CP a', '-v a', 'tail a', 'SH b', 'CP b', '-v b',
+                                                               'tail b', 'A/Schw-1', 'LAM F2'))
+    for o in res:
+        sa, sb = o['nom']['sides']
+        sh = lambda d: abs(d['v_data'] - d['v_rc'])/abs(d['v_rc'])
+        p('%-8s | %8.1e %8.1e %8.4f %+11.3e | %8.1e %8.1e %8.4f %+11.3e | %+10.1e %9.1e' % (
+            o['id'], sh(sa), o['CP']['alpha'], -sa['v_rc'], sa['tail'], sh(sb), o['CP']['beta'], -sb['v_rc'], sb['tail'],
+            o['CP']['A_rel'], o['CP']['LAM_F2']))
     rr = all(max(o['RR'].values()) <= BAR_RR for o in res)
     df = all(o['DF'] <= BAR_DF for o in res)
     sh = all(o['nom']['SH'] <= BAR_SH for o in res)
@@ -316,9 +352,12 @@ def main(argv):
     p('')
     p('largest tau_E %.3e (%s); largest |ratio - 1| %.4e, with the tail %.4e; tau_E > 1 %% at %d modes' % (
         tmax, max(res, key=lambda o: o['nom']['tau'])['id'], dev0, dev1, sum(o['nom']['tau'] > 0.01 for o in res)))
-    for name, v, bar in (('RR rerun of measure reproduces E and ratio', rr, BAR_RR), ('DF sideband density = kin + grad', df, BAR_DF),
-                         ('SH sideband log-derivative = Klein-Gordon at r_c', sh, BAR_SH)):
-        p('%-60s bar %.0e  %s' % (name, bar, 'PASS' if v else 'FAIL'))
+    for name, v, bar, vals in (('RR rerun of measure reproduces E and ratio', rr, BAR_RR, [max(o['RR'].values()) for o in res]),
+                               ('DF sideband density = kin + grad', df, BAR_DF, [o['DF'] for o in res]),
+                               ('SH sideband log-derivative = Klein-Gordon at r_c', sh, BAR_SH, [o['nom']['SH'] for o in res])):
+        bad = [o['id'] for o, x in zip(res, vals) if x > bar]
+        p('%-50s bar %.0e  max %.1e  %s%s' % (name, bar, max(vals), 'PASS' if v else 'FAIL',
+                                             '' if v else '  (%d of %d: %s)' % (len(bad), len(res), ', '.join(bad))))
         ok &= v
     p('RESULT %s mutation=%s  %.0fs' % ('PASS' if ok else 'FAIL', mut, time.time() - t0))
     if arg.get('out'):
