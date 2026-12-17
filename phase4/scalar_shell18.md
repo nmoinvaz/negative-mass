@@ -86,6 +86,22 @@ nseg = 3000, n_ext = 2000, rtol = 1e-12 out to r = 2.6e5.
   B4a), `--mutate=qg` (flip ε in B4c and B4c′, on the real and the planted data), `--mutate=weak` (J × 1.5 before B4e)
   each exit non-zero.
 
+**Amendment to B4c and B4c′ (2026-12-17, after the first pilot run of B4 on a 3-iteration record; thresholds unchanged).**
+The check as written above failed its own controls, so the method was changed. The thresholds 1e-6 and 1e-4 were not.
+
+- *Planted canonical, KG 1.3e-6 (bound 1e-6).* Cause: the planted V near the centre (r < 0.05) is limited by the
+  planted grid. KG at r > 0.02 with the planted grid at 2e5, 4e5, 8e5 points: 4.2e-5, 1.3e-6, 1.4e-7; for r > 0.1 it is
+  2e-8 to 2e-9 at all three. B4 now uses B2's own resolution (nx = 800001).
+- *Real record, KG 0.34, (i) 9e-4, (ii) 3e-4.* Cause 1: the exclusion window was written in x (3e-3), but the x spacing is
+  2e-3 to 7e-3, under one cell. Cause 2: with the window as written (3 cells) a global spline smooths the kinks of V′
+  (KG 1.1e-2; 1.3e-6 only at ±10 cells). B4 now fits a cubic spline separately on each segment between V's nodes and
+  drops sample points within 1e-7 of a node (V′ is two-valued there). No window is needed.
+- *Cause 3: the square root.* K rises 2.5-fold within 2.5e-4 of the node r = 0.05, so φ_x = √(2K/A) and u = r²Aφ_x are not
+  resolved by the spline. KG is now tested multiplied by u, which is ½ (2g)_x = ε r⁴ A V_x with g = r⁴ A K (smooth).
+  This is the solver's own g′ equation written in x with r_x and A from the stored arrays, so what is independent of the
+  solver is the quasi-global change of variable and the arrays N, m, K, not the form of the equation. Stated as such.
+- The sample spacing is 2.5e-4 (was 1e-3). The planted (i), (ii) fall as h² (7.9e-6, 1.9e-6, 4.8e-7 at 1e-3, 5e-4, 2.5e-4).
+
 ## Part 2. Results
 
 (added after the runs)
