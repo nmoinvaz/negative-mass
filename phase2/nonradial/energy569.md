@@ -370,7 +370,7 @@ spread over one choice, not a bound); "with tail" is ratio / (1 + tau_E) - 1, fr
 
 1. tau_E <= 9.0e-6 at every mode (largest at 110l4n1), far below 1 %.  The 0.8 % survives with the tail included: the
    largest deviation is 7.929e-3 before and after, and no deviation moves by more than 9e-6.
-2. At 110l2n3 and 130l4n4 the slow sideband decays at 0.238 and 0.398 at R_E, not at #557's asymptotic kappa = 0.104 and
+2. At 110l2n3 and 130l4n4 the slow sideband decays at 0.238 and 0.399 at R_E, not at #557's asymptotic kappa = 0.104 and
    0.102: the negative mass steepens the decay (to first order in 1/r it adds M (1 - 2 kappa^2) / (kappa r) to the
    log-derivative, large when kappa is small).  #557's rule for R_E is therefore conservative there.
 3. **Not met as worded.**  RR (the rerun reproduces E(<R_E) to 1e-8) fails at 110l2n3 (3.1e-6) and 130l4n4 (1.2e-8).  At
