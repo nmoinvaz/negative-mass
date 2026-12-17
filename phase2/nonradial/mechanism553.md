@@ -50,8 +50,9 @@ These were registered on #553 before #552 reported. The comment is the record; t
 
 - **P1.** No zero changes the sign of Re s while Im s < 1 − ω(α₀), unless a second zero meets it (a box count of 2).
 - **P2.** If #552's upper zero changes sign, Im s ≥ 1 − ω(α₀) at the bracket, near α₀ ≈ 1.06 to 1.07, not at #518's 1.08.
+  Tested for c03 in #567.
 - **P3.** c03 touches Re s = 0 near α₀ ≈ 1.181: a double zero with minimum exactly 0 (g = 0), and Re s ≥ 0 on both sides.
-- **P4.** c03 below α₀ = 1.15 keeps Re s > 0 until Im s reaches 1 − ω ≈ 0.577.
+- **P4.** c03 below α₀ = 1.15 keeps Re s > 0 until Im s reaches 1 − ω ≈ 0.577. Tested for c03 in #567.
 
 H itself is falsified by a growing zero below threshold whose real-axis resonance (#554) has the opposite time-delay sign, or
 whose width disagrees with Re s beyond the leading-order error.
@@ -65,7 +66,10 @@ modes grow; the (σR)^(2ℓ+2) scaling of #556's issue fails) and #557 (E from t
 phantom scalar, and Re s = L/(2|E|) holds to 0.8 %; #569 proved the total energy is zero, and that the negative E is the
 energy inside spheres with outward flux or of the real-frequency standing wave, with the factor 4 from the mirror zero) and #558 (no sign change at either zero of g; Re s falls as g² to 2×10⁻¹⁶,
 which supports P1 and P3) and #559 (c03 grows up to Im s = 0.96 (1 − ω), so P4 holds as far as tested; c04 has a third touch) and #565 (c03 grows up to
-0.986 (1 − ω) at α₀ = 1.1281; the s-plane chain cannot cross the branch point, so P4 above 0.986 is untested).
+0.986 (1 − ω) at α₀ = 1.1281) and #567 (a k-plane chain carries c03 through the branch point at α₀ = 1.124788 with Re s > 0
+on both sides, so P4 holds; Re s then changes sign by a flip of Re k at Im s = 1.043 (1 − ω), between α₀ = 1.11556 and
+1.11557, above 1 − ω as P2 asks; numerical evidence for one zero of one determinant, and the delay sign cannot run above
+1 − ω).
 
 
 - #554 tests H on the real axis: resonance widths, time-delay signs, and the coupling's zero near α₀ = 1.181.

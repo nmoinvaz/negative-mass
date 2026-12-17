@@ -567,6 +567,14 @@ Regge–Wheeler gauge, and says the tail beyond R_E was not computed.
   scalar rows, not established) and RR at 110l2n3 and 130l4n4 (roundoff-grown fast sideband in #557's E). So the estimate is
   not used, and Paper II keeps "was not computed", until #577 finds SH's cause.
 
+*Update from #567 (rpi5, `ksheet567.md`; numerical evidence, one determinant D):* a tracker in the k plane
+(k = √(1 + (s + iω)²)) carries c03 through the branch point at α₀ = 1.124788 with Re s > 0 on both sides: 11 of 11 determinate
+stars below 1 − ω grow, so P4 is supported. Re s then changes sign by a flip of Re k between α₀ = 1.11556 and 1.11557, at
+Im s = 1.043 (1 − ω), above the threshold, so P2 is consistent. The box count is +1 at both ends. The planted checks, the s₁
+control and the anchors pass. Of the side readers, the delay sign (T) cannot run above 1 − ω, #556's record (C) fails within
+2.3e-4 of it, and #557's energy (E) passes at 1.1281 only. Follow-ups: #579 (re-solve 1.11581 and repeat the bracket on a
+second background solve), #580 (E at a registered plateau radius).
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
