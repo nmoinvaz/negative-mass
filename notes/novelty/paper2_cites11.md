@@ -128,3 +128,13 @@ The tarballs were removed from the raw folder after the TeX was extracted (figur
   deposit.
 - The statement that a real scalar field has no conserved charge is not from a source. It follows from the field being real
   (no U(1) symmetry).
+
+## Review (coordinator, 2026-12-17)
+
+Rerun on the Mac from the repository root: `python3 notes/novelty/paper2_cites11.py --raw ../negative-mass-raw/I11-rpi5`
+exits 0 with the stored 36 lines; `--mutate=dropbib` exits 1 (R1.1, R2, R3 on Dzh2014). Paper II builds with
+`tectonic -X compile main.tex` (9 pages, no undefined citation). Disagreement 1 was checked against Bernal et al.'s
+`main.tex` lines 152, 158 and 397: T^SF is minus the canonical tensor of U = −V and the evolution force is −α U′(|χ|²) χ, so
+the Klein–Gordon equation is canonical. RESULTS.md §B item 5 and `search_log.md` line 18 are corrected in place, with the
+date. Disagreements 2–4 stand as written; the novelty wording of the abstract and Sec. 3 waits for the prior-work record in
+`notes/literature.md`.

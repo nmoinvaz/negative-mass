@@ -15,7 +15,7 @@
 - Dzhunushaliev, Folomeev, Hoffmann, Kleihaus, Kunz 2014 PRD 90 124038 (1409.6978): boson stars w/ phantom field supporting wormhole core; canonical boson field + phantom real field; Ellis-throat instability persists. NOT negative-active-mass boson star.
 - Dzhunushaliev, Folomeev, Myrzakulov, Singleton JHEP 2008 (0805.3211): REAL phantom scalar static solitons, overall negative mass, unstable. Closest "negative mass phantom soliton" prior art; but real field, no Noether charge, unstable.
 - Dzhunushaliev et al PRD 94 024004 (2016) 1606.07304 phantom balls (two real phantom scalars).
-- Bernal, Jaramillo, Montiel-Hernandez, Nunez, Sanchis-Gual 2026 (2603.04400): complex ghost scalar confined in NS; Fig. 8 "free phantom boson star" disperses, unstable (but their potential has negative mass term; KG eq differs). No N, no first law, no turning-point.
+- Bernal, Jaramillo, Montiel-Hernandez, Nunez, Sanchis-Gual 2026 (2603.04400): complex ghost scalar confined in NS; Fig. 8 "free phantom boson star" disperses, unstable (but their potential has negative mass term; KG eq differs). [Corrected 2026-12-17 (#11): the KG equation is canonical, for U = −V; see RESULTS.md §B item 5.] No N, no first law, no turning-point.
 - Jaramillo, Jimenez-Vazquez, Nunez PRD 107 064061 (2023) 2302.07889: real ghost in boson star.
 - Shirokov 2608.24577: phantom star evolved to t=1000; claims first negative-ADM-mass body evolved in NR; no linear stability, no first law.
 ## E
