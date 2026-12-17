@@ -255,3 +255,10 @@ From the repository root, in the environment of [`setup.md`](../../setup.md), af
     python3 notes/warp/sigma_sign422.py --run-c --out=C.jsonl                 # the 90 class A sides, about 3 min
     python3 notes/warp/sigma_sign422.py --records=A_plus.jsonl,A_minus.jsonl --crecords=C.jsonl    # all checks, about 1 min
     python3 notes/warp/sigma_sign422.py --mutate=NAME                         # one control (member checks on 12 + 4 sides, about 1 min)
+
+*Review (#581, [`review_sigma422.md`](review_sigma422.md)):* every step of Theorem 1, Lemmas A–C, the zero surfaces and Theorem 2
+is confirmed (29 steps), with no error and no gap in the logic; both identities and both sum-of-squares identities were rederived
+from a separately computed Ricci tensor with residual 0. Eleven hypotheses are used but not listed in §6; none is false. Two
+matter: Σ is real-analytic along J (needed for "zero of even order"), and η_z exists on a side only given an F → 0 end, which is
+#374's numerical evidence. The N_q values quoted here are ∂(η⁴N)/∂q, not ∂N/∂q. On N = 0, S₀₁² = S₀₀S₁₁ keeps the null covectors
+finite at η_z, which bears on §6 item (4) (a remark, not a proof that S is finite).

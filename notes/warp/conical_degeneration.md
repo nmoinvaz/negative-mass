@@ -14,8 +14,9 @@ Status words as in AGENTS.md: **proved** (by hand), **checked symbolically**, **
 
 **On all 188 members tested (#167's 100 and a grid of 88 (f, g)), on both sides of η = 0, the first degeneration is the end of the
 real member itself: F′ = 0 occurs at no point of a member's real-analytic interval (it forces ∂N/∂F″ = 0), w² < 0 occurs at no real point of
-N = 0, and S₁₁ = 0 occurs only as a tangential zero (w² = 0, no sign change), once on each of the 90 F → 0 sides and on no
-other side ([`sigma_sign422.md`](sigma_sign422.md), #422, **proved**, independent review pending, #581).** The end is a fold of N
+N = 0 (**proved**), and S₁₁ = 0 occurs only as a tangential zero (w² = 0, no sign change), once on each of the 90 F → 0 sides
+(**proved** given that these ends are F → 0 ends, which is **numerical evidence**) and on no other side
+([`sigma_sign422.md`](sigma_sign422.md), #422, independently reviewed in #581).** The end is a fold of N
 (∂N/∂F″ = 0: 102 sides), an F → 0 end (90), an a₃ → 0 end (F² = η² + 1: 112), another pole of F″ (6), or there is none up to |η| = 200 (66).
 η_a was located by two routes that share no integrator: to 2.6e-12 at the 198 fold, F → 0 and other ends; to 7.0e-9 at the a₃ → 0 ends,
 where the crate's own x* is the last step before its Taylor series overflows (not a locator output).
@@ -30,9 +31,9 @@ not occur.
 
 | question | answer | status |
 |---|---|---|
-| first η > 0 and η < 0 where a member degenerates (F′ = 0, S₁₁ = 0, w² ≤ 0, ∂N/∂F″ = 0), 188 members | the end of the member: fold 51, F → 0 45, a₃ → 0 56, other 3, none to 200 33 on each side; η_end from 5.0e-4 to 19.4; F′ = 0 and w² < 0 never occur (#422, **proved**); S₁₁ = 0 occurs once before the end on each F → 0 side, as a zero of even order of Σ at the zero of φ₂ = ηF′/F + 2/((η² + 1)(η² + 2)) (#422: **proved** for the class, located on the 90 sides by two routes), and on no other side (**proved**) | **numerical evidence** (two routes, §3); the sign of Σ **proved** (#422, independent review pending, #581) |
+| first η > 0 and η < 0 where a member degenerates (F′ = 0, S₁₁ = 0, w² ≤ 0, ∂N/∂F″ = 0), 188 members | the end of the member: fold 51, F → 0 45, a₃ → 0 56, other 3, none to 200 33 on each side; η_end from 5.0e-4 to 19.4; F′ = 0 and w² < 0 never occur (#422, **proved**); S₁₁ = 0 occurs once before the end on each F → 0 side, as a zero of even order of Σ at the zero of φ₂ = ηF′/F + 2/((η² + 1)(η² + 2)) (#422: **proved** for the class given an F → 0 end, located on the 90 sides by two routes), and on no other side (**proved**) | **numerical evidence** (two routes, §3); the sign of Σ **proved** (#422, independently reviewed in #581) |
 | η_a to 1e-8 with an independent evaluation | fold, F → 0, other: 198 sides within 2.6e-12; a₃ → 0: 112 sides within 7.0e-9 (median 8.1e-14; 2 of them, one member and its mirror, (4, ∓30), the routes label differently, 7.5e-14 apart in η) | **numerical evidence**; `members_C` FAILS on those 2 labels |
-| where F′ = 0 can occur | at no point of a member's real-analytic interval: N(η, F, 0, F″) = a₃F″³, so N = 0 gives a₃F″ = 0 and ∂N/∂F″ = 3a₃F″² = 0 (#422 Lemma A); Σ = −(FF″η)² there | **checked symbolically** (`f1_locus`); the consequence **proved** (#422, independent review pending, #581) |
+| where F′ = 0 can occur | at no point of a member's real-analytic interval: N(η, F, 0, F″) = a₃F″³, so N = 0 gives a₃F″ = 0 and ∂N/∂F″ = 3a₃F″² = 0 (#422 Lemma A); Σ = −(FF″η)² there | **checked symbolically** (`f1_locus`); the consequence **proved** (#422, independently reviewed in #581) |
 | S nonzero before η_a except at isolated points | 320 simple zeros on 376 sides, none on an interval, no pole; consistent with S meromorphic | **numerical evidence**; meromorphy **proved** (§2) |
 | closure beyond η_a | fails on every open subset of the real-analytic interval of each member (F′ = 0, S₁₁ = 0 are not ends); beyond a fold the real curve turns back, beyond an F → 0 end F is not C¹; not decided past an a₃ → 0 end (a continuation exists at 3 points, #185) and past |η| = 200 | **proved** on the interval; the rest not covered |
 | S near η = 0 on the 188 members | S = −8g(f² − 1)/η − 4g²(3f² + 5)/f to 5.7e-8 relative at η = 10⁻⁵/(1 + |g|), #349's series | **checked** (independent derivation, `near0`) |
