@@ -567,6 +567,13 @@ Regge–Wheeler gauge, and says the tail beyond R_E was not computed.
   scalar rows, not established) and RR at 110l2n3 and 130l4n4 (roundoff-grown fast sideband in #557's E). So the estimate is
   not used, and Paper II keeps "was not computed", until #577 finds SH's cause.
 
+*Update from #577 (`energy577_sourced.py`, `energy569.md`):* SH's cause is the free continuation, which leaves out the
+metric source in the scalar rows. A continuation with that source passes SH at all 21 modes (largest 1.2e-5, bar 1e-3) and
+equals #554's inward exterior solution to 3.8e-7. τ_E moves by at most 4.3e-3 of itself and stays ≤ 9.0e-6 of |E|. RR's
+misses come from the carry's growing solution beyond r_c; the re-read ratio of 110l2n3 is +1.22e-4 (stored −2.65e-5). The
+tail estimate is now used in Paper II. A new check, MZ (vacuum Zerilli metric against the recorded one), misses its 1e-6
+bar at 130l2n4 by the scalar back-reaction (1.1e-6), bounded by PI.
+
 *Update from #567 (rpi5, `ksheet567.md`; numerical evidence, one determinant D):* a tracker in the k plane
 (k = √(1 + (s + iω)²)) carries c03 through the branch point at α₀ = 1.124788 with Re s > 0 on both sides: 11 of 11 determinate
 stars below 1 − ω grow, so P4 is supported. Re s then changes sign by a flip of Re k between α₀ = 1.11556 and 1.11557, at

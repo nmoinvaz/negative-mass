@@ -96,3 +96,8 @@ collapse of Q; why Q falls with node count is not derived here.
 action; for a mode with s = -eta + i sigma it satisfies 2 Re s E(<R) + F(R) = 0 with F the flux through the sphere R.  At the 21 modes
 of Table X, E is negative and sits in the phantom scalar, and the rate follows the golden rule Re s = 2 L_out / |E| (the factor 4 of
 the emitted amplitude on the real axis) to 0.8 %."
+
+*Note from #577 (`energy569.md`, "Update from #577"):* the stored E(<R_E) of 110l2n3 in `energy557_table.txt` is 1.48e-4
+too large in magnitude. The outward carry's roundoff-grown solution adds energy beyond the matching radius. Re-read with the
+scalar fields continued from r_c, its ratio − 1 is +1.2196e-4 (stored −2.65e-5); 130l4n4 moves from +1.219e-5 to
++1.2386e-5. The table is left as stored. The 0.8 % agreement is unchanged.
