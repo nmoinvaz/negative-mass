@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "modes_complex.py", line 133, in <module>
+    r = w.root_c(guess)
+  File "modes_complex.py", line 125, in root_c
+    r = mp.findroot(lambda h: mp.mpc(f(complex(h))), (mp.mpc(g), mp.mpc(g * (1 + 1e-4))), solver="secant",
+                    tol=tol, maxsteps=60)
+  File "venv/lib/python3.14/site-packages/mpmath/calculus/optimization.py", line 985, in findroot
+    raise ValueError('Could not find root within given tolerance. '
+    ...<2 lines>...
+                     % (norm(f(*xl))**2, tol))
+ValueError: Could not find root within given tolerance. (1.46671177834282563341157615718786825e-24 > 1e-24)
+Try another starting point or tweak arguments.
+exit 1, 20 s

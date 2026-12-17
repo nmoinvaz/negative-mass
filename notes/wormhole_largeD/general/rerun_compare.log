@@ -1,0 +1,112 @@
+ggs_g1_1.log                       2 lines, 15 numbers; largest relative difference 1.5e-13 at line 2: 25.414983779296847 vs 25.414983779300726 
+ggs_g1_05.log                      2 lines, 15 numbers; largest relative difference 1.7e-13 at line 2: 3.516103185722637 vs 3.516103185722053 
+ggs_g1_3.log                       2 lines, 15 numbers; largest relative difference 1.6e-11 at line 2: 890374.4716317239 vs 890374.4716178705 
+verify.log                         8 lines, 58 numbers; largest relative difference 0.0e+00 
+largeD_roots_a.csv                 10 lines, 30 numbers; largest relative difference 4.1e-12 at line 10: 38.5515214833199 vs 38.5515214834764 
+largeD_roots_b.csv                 11 lines, 33 numbers; largest relative difference 7.4e-12 at line 6: 11.7932569481537 vs 11.7932569482405 
+fit_largeD.log (committed csv)     32 lines, 146 numbers; largest relative difference 0.0e+00 
+fit_largeD.log (regenerated csv)   32 lines, 146 numbers; largest relative difference 2.3e-02 at line 30: -4.4e-08 vs -4.3e-08 
+fit_largeD_g05.log                 32 lines, 146 numbers; largest relative difference 1.1e-03 at line 6: -6.8e-13 vs +4.7e-13 
+fit_largeD_g3.log                  32 lines, 146 numbers; largest relative difference 2.0e+00 at line 6: +2.1e-09 vs -2.0e-09 
+charged_scan_D4_e0.05.log          1 lines, 9 numbers; largest relative difference 0.0e+00 
+charged_scan_D4_e0.05.csv          1 lines, 5 numbers; largest relative difference 0.0e+00 
+charged_scan_D4_e0.1.log           1 lines, 11 numbers; largest relative difference 0.0e+00 
+charged_scan_D4_e0.1.csv           2 lines, 10 numbers; largest relative difference 0.0e+00 
+charged_scan_D4_e0.2.log           1 lines, 7 numbers; largest relative difference 0.0e+00 
+charged_scan_D4_e0.2.csv           1 lines, 3 numbers; largest relative difference 0.0e+00 
+charged_scan_D4_e0.3.log           1 lines, 7 numbers; largest relative difference 0.0e+00 
+charged_scan_D4_e0.3.csv           1 lines, 3 numbers; largest relative difference 0.0e+00 
+charged_scan_D6_e0.05.log          1 lines, 11 numbers; largest relative difference 7.7e-11 at line 1: 1.3027701452 vs 1.3027701451 
+charged_scan_D6_e0.05.csv          2 lines, 10 numbers; largest relative difference 7.7e-11 at line 2: 1.3027701452 vs 1.3027701451 
+charged_scan_D6_e0.1.log           1 lines, 7 numbers; largest relative difference 0.0e+00 
+charged_scan_D6_e0.1.csv           1 lines, 3 numbers; largest relative difference 0.0e+00 
+charged_scan_D6_e0.2.log           1 lines, 7 numbers; largest relative difference 0.0e+00 
+charged_scan_D6_e0.2.csv           1 lines, 3 numbers; largest relative difference 0.0e+00 
+charged_scan_D6_e0.3.log           1 lines, 7 numbers; largest relative difference 0.0e+00 
+charged_scan_D6_e0.3.csv           1 lines, 3 numbers; largest relative difference 0.0e+00 
+charged_scan_D10_e0.05.log         1 lines, 7 numbers; largest relative difference 0.0e+00 
+charged_scan_D10_e0.05.csv         1 lines, 3 numbers; largest relative difference 0.0e+00 
+charged_scan_D10_e0.1.log          1 lines, 7 numbers; largest relative difference 0.0e+00 
+charged_scan_D10_e0.1.csv          1 lines, 3 numbers; largest relative difference 0.0e+00 
+charged_scan_D10_e0.2.log          1 lines, 7 numbers; largest relative difference 0.0e+00 
+charged_scan_D10_e0.2.csv          1 lines, 3 numbers; largest relative difference 0.0e+00 
+charged_scan_D10_e0.3.log          1 lines, 7 numbers; largest relative difference 0.0e+00 
+charged_scan_D10_e0.3.csv          1 lines, 3 numbers; largest relative difference 0.0e+00 
+charged_cloud_D4.log               4 lines, 24 numbers; largest relative difference 9.2e-11 at line 1: 1.0870538237 vs 1.0870538236 
+charged_cloud_D10.log              4 lines, 20 numbers; largest relative difference 0.0e+00 
+amp_check_D8.log                   9 lines, 40 numbers; largest relative difference 1.5e+00 at line 7: -6.3e-10 vs +8.6e-10 
+amp_check_D10.log                  8 lines, 37 numbers; largest relative difference 1.3e+00 at line 5: -5.492892e-05 vs +2.049998e-04 
+amp_check_D12.log                  8 lines, 38 numbers; largest relative difference 8.9e-04 at line 7: +1.8e-12 vs +9.1e-13 
+amp_check_D16.log                  8 lines, 38 numbers; largest relative difference 7.6e-04 at line 7: -9.8e-13 vs -2.2e-13 
+amp_check_D20.log                  8 lines, 38 numbers; largest relative difference 6.3e-03 at line 5: 3.2e-13 vs 6.6e-12 
+amp_check_D8.log (root amp line)   1 lines, 2 numbers; largest relative difference 1.8e-13 at line 1: 5.621141664045 vs 5.621141664044 
+amp_check_D10.log (root amp line)  1 lines, 2 numbers; largest relative difference 1.3e-13 at line 1: 7.678238762587 vs 7.678238762588 
+amp_check_D12.log (root amp line)  1 lines, 2 numbers; largest relative difference 7.2e-13 at line 1: 9.735602011049 vs 9.735602011056 
+amp_check_D16.log (root amp line)  1 lines, 2 numbers; largest relative difference 0.0e+00 
+amp_check_D20.log (root amp line)  1 lines, 2 numbers; largest relative difference 2.8e-13 at line 1: 17.967319493488 vs 17.967319493483 
+largeD_g1_1.log (D 6 line)         1 lines, 7 numbers; largest relative difference 1.8e-10 at line 1: 0.4751553597803957 vs 0.4751553596937863 
+
+rerun exit codes and times (raw repository, rerun/*.out last line)
+amp_D10                  exit 0, 765 s
+amp_D12                  exit 0, 19 s
+amp_D16                  exit 0, 22 s
+amp_D20                  exit 0, 20 s
+amp_D8                   exit 0, 175 s
+bg_derive                exit 0, 3 s
+cc_D10                   exit 0, 59 s
+cc_D14                   exit 0, 69 s
+cc_D20                   exit 0, 70 s
+cc_D4                    exit 0, 75 s
+cc_D4_far                exit 0, 95 s
+cc_D6                    exit 0, 65 s
+cc_D8                    exit 0, 66 s
+cloud_D10                exit 0, 12 s
+cloud_D4                 exit 0, 35 s
+conv_g1                  exit 0, 15 s
+cs_D10_e0.05             exit 0, 41 s
+cs_D10_e0.1              exit 0, 41 s
+cs_D10_e0.2              exit 0, 43 s
+cs_D10_e0.3              exit 0, 43 s
+cs_D4_e0.05              exit 0, 30 s
+cs_D4_e0.1               exit 0, 35 s
+cs_D4_e0.2               exit 0, 26 s
+cs_D4_e0.3               exit 0, 27 s
+cs_D6_e0.05              exit 0, 55 s
+cs_D6_e0.1               exit 0, 47 s
+cs_D6_e0.2               exit 0, 49 s
+cs_D6_e0.3               exit 0, 51 s
+derive_check             exit 0, 8 s
+derive_master            exit 0, 6 s
+fast_check               exit 0, 92 s
+fit_g05_regen            exit 0, 0 s
+fit_g1_mutate_slope      exit 0, 0 s
+fit_g1_regen             exit 0, 0 s
+fit_g3_regen             exit 0, 1 s
+fit_largeD_g1            exit 0, 0 s
+ggs_g1_05                exit 0, 13 s
+ggs_g1_1                 exit 0, 26 s
+ggs_g1_1_slow            exit 0, 246 s
+ggs_g1_3                 exit 0, 15 s
+lc2_D8                   exit 0, 10 s
+lc_D6                    exit 0, 15 s
+leading_g0_e005          exit 0, 216 s
+leading_g1_05            exit 0, 4 s
+leading_g1_1             exit 0, 6 s
+leading_g1_3             exit 0, 344 s
+master_coeffs            exit 0, 6 s
+mc_D4_e005               exit 0, 15 s
+mc_D4_sym                exit 0, 15 s
+mc_D8_g1                 exit 1, 20 s
+mc_D8_slow               exit 0, 137 s
+nearzone                 exit 0, 51 s
+roots_a                  exit 0, 62 s
+roots_b                  exit 0, 67 s
+roots_g05                exit 0, 82 s
+roots_g3                 exit 0, 3066 s
+start_D10_e0.011         exit 0, 71 s
+start_D14_e0.005         exit 0, 97 s
+start_D20_e0.0023        exit 0, 125 s
+start_D4_e0.15           exit 0, 34 s
+start_D6_e0.04           exit 0, 55 s
+start_D8_e0.020          exit 0, 58 s
+verify                   exit 0, 316 s

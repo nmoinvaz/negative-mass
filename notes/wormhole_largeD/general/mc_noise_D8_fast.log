@@ -1,0 +1,14 @@
+What = 5.621141663500  f = -5.1750e-10 -3.4742e-14j
+What = 5.621141663600  f = -4.0161e-10 -2.3675e-14j
+What = 5.621141663700  f = -2.8728e-10 -2.5275e-14j
+What = 5.621141663800  f = -1.7812e-10 -5.9828e-14j
+What = 5.621141663900  f = -6.4538e-11 -1.5350e-14j
+What = 5.621141664000  f = +4.9492e-11 -8.4782e-15j
+What = 5.621141664100  f = +1.5658e-10 -4.0276e-14j
+What = 5.621141664200  f = +2.7215e-10 -2.3200e-14j
+What = 5.621141664300  f = +3.8481e-10 -6.5736e-14j
+What = 5.621141664400  f = +4.9634e-10 -3.8304e-14j
+What = 5.621141664500  f = +6.0667e-10 -1.4566e-14j
+Re f: slope +1.1228e+00, value at What0 +4.6999e-11, scatter about the line (rms) 1.79e-12
+Im f: slope -2.7897e-06, value at What0 -3.1766e-14, scatter about the line (rms) 1.74e-14
+root of the line in Re f: What = 5.621141663958; stopping rule |f| < 1e-12; rms scatter of |f| 1.79e-12

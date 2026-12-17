@@ -1,0 +1,15 @@
+fit_largeD.py (wrong-slope control)                        expected exit 0, got 0: ok
+fit_largeD.py --mutate=slope                               expected exit 1, got 1: ok
+charged_merge.py (control and planted limit)               expected exit 0, got 0: ok
+charged_merge.py --mutate=nocontrol                        expected exit 1, got 1: ok
+charged_merge.py --mutate=plant                            expected exit 1, got 1: ok
+modes_general.py 4 0.0 0 --ggs (GGS09a Table I)            expected exit 0, got 0: ok
+modes_general.py 4 0.5 0 --ggs (GGS09a Table I)            expected exit 0, got 0: ok
+modes_general.py 4 1.0 0 --ggs (GGS09a Table I)            expected exit 0, got 0: ok
+modes_general.py 4 3.0 0 --ggs (GGS09a Table I)            expected exit 0, got 0: ok
+modes_general.py 4 0.0 0 --mutate=ggs                      expected exit 1, got 1: ok
+modes_general.py 4 1.0 0 --mutate=ggs                      expected exit 1, got 1: ok
+check_results.py (quotes and numbers of RESULTS.md)        expected exit 0, got 1: NOT OK
+check_results.py --mutate=digit                            expected exit 1, got 1: ok
+check_results.py --mutate=number                           expected exit 1, got 1: ok
+rc 1
