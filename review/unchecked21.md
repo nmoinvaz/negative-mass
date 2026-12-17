@@ -22,8 +22,10 @@ factor 31, 150 ≤ t ≤ 200), v2 §"Gravitational radiation" (R^−4.7, factor 
 
 - **Planted truth first.** Synthetic series c(R,t) = A(t) R^−q with q in {1, 3.76, 4.76, 6}, on the pack's radii and time
   samples, written in the file's convention (c is R·Ψ₄), then run through the same window/fit functions as the real
-  data. PASS: recovered exponent within 1e-9 of the planted one with no noise, and within 0.01 with 2 % multiplicative
-  noise per sample (seeded), for every q. The fit functions are the only code path shared with the real run.
+  data. PASS: recovered exponent within 1e-9 of the planted one with no noise (window mean, snapshot and sliding-window
+  fits), and within 0.01 with 2 % multiplicative noise per sample (seeded) for the 150 ≤ t ≤ 200 window fit, for every q
+  (the single-sample snapshot has a noise floor of about 0.03 at 2 % and is checked noise-free only). The fit functions
+  are the only code path shared with the real run.
 - **Conventions fitted**, all declared now: quantity X1 = |file| (this is R|Ψ₄|, the extraction multiplies by R), X2 =
   |file|/R (this is |Ψ₄|); ℓ=2 m=0 and the total ℓ=2 amplitude sqrt(Σ_m |c_m|²); window mean 150 ≤ t ≤ 200 then
   log–log OLS over the four shells, snapshot t = 199, and sliding 10-unit windows over 20 ≤ t ≤ 200; Re and Im parts
