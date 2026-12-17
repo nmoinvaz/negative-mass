@@ -42,7 +42,7 @@ theorem barrier_up_deriv {g V : ℝ → ℝ} {x V' : ℝ} (hg : HasDerivAt g (V 
     (hV : HasDerivAt V V' x) (hpos : 0 < V x) (hW : 0 < 2 * V x ^ 3 - V' ^ 2) (hzero : g x = √(V x / 2)) :
     HasDerivAt (fun y => g y - √(V y / 2)) ((4 * √(V x / 2) ^ 3 - V') / (4 * √(V x / 2))) x ∧
       0 < (4 * √(V x / 2) ^ 3 - V') / (4 * √(V x / 2)) := by
-  set h := √(V x / 2) with hdef
+  set h := √(V x / 2)
   have hh : 0 < h := sqrt_pos.mpr (by linarith)
   have hsq : h ^ 2 = V x / 2 := sq_sqrt (by linarith)
   have hd := hg.sub ((hV.div_const 2).sqrt (by positivity))
@@ -58,7 +58,7 @@ theorem barrier_down_deriv {g V : ℝ → ℝ} {x V' : ℝ} (hg : HasDerivAt g (
     (hV : HasDerivAt V V' x) (hpos : 0 < V x) (hW : 0 < 2 * V x ^ 3 - V' ^ 2) (hzero : -g x = √(V x / 2)) :
     HasDerivAt (fun y => -g y - √(V y / 2)) (-(4 * √(V x / 2) ^ 3 + V') / (4 * √(V x / 2))) x ∧
       -(4 * √(V x / 2) ^ 3 + V') / (4 * √(V x / 2)) < 0 := by
-  set h := √(V x / 2) with hdef
+  set h := √(V x / 2)
   have hh : 0 < h := sqrt_pos.mpr (by linarith)
   have hsq : h ^ 2 = V x / 2 := sq_sqrt (by linarith)
   have hd := hg.neg.sub ((hV.div_const 2).sqrt (by positivity))
@@ -184,7 +184,8 @@ theorem barrier_down_interval {g V V' : ℝ → ℝ} {J : Set ℝ} (hJ : J.OrdCo
   refine zero_unique_of_cross_down (F := fun y => -g y - √(V y / 2)) hJ
     (fun x hx => (hd x hx).continuousAt.continuousWithinAt) ?_
   intro t ht hFt
-  obtain ⟨hdt, hnt⟩ := barrier_down_deriv (hg t ht) (hV t ht) (hpos t ht) (hW t ht) (by have : -g t - √(V t / 2) = 0 := hFt; linarith)
+  have hFt' : -g t - √(V t / 2) = 0 := hFt
+  obtain ⟨hdt, hnt⟩ := barrier_down_deriv (hg t ht) (hV t ht) (hpos t ht) (hW t ht) (by linarith)
   exact ⟨_, hnt, hdt⟩
 
 end NegativeMass.Barrier105
