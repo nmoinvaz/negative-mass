@@ -12,6 +12,10 @@ panel (47.0, 56.4 digits at V 18). Follow-ups: [`omega7_g9_followups.md`](omega7
 The inputs that are not re-derived here: README.md's order equations (E0), the closed forms of Y₀ … Y₃, L₀ … L₃ and of Ω₀ … Ω₅,
 #264's L and Y rules, #316's scripts (`order8_reduce*.py`, copied and extended to `omega7_g9*.py`) and #378's table of masters.
 #378 states that no independent review of its weight-8 derivation has been made; nothing here is independent of it.
+*Review (#476, [`review_g9_476.md`](review_g9_476.md)):* a second reduction of G₉ by separately written code, sharing none of
+`order9_reduce*.py`, `omega7_g9*.py` or `order8_reduce*.py`, gives I_final equal to this note's monomial by monomial (0 of 76
+differ, after three named differences of representation), the slope −4π exactly, and Ω₇ = 25545344.605398429864743722995438…
+from G₉ = 0 to 46 digits. Not reviewed there: the step from the 76 monomials to the 38 masters by #378's 102 odd relations.
 No #315 number was an input to the reduction. #315's `omega7.md` and `order9.py` were first opened after the runs of record
 (raw README A2 says so); the comparison script was written after reading them (A3).
 No sentence here claims novelty.
