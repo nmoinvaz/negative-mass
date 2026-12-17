@@ -40,6 +40,11 @@ factor 31, 150 ≤ t ≤ 200), v2 §"Gravitational radiation" (R^−4.7, factor 
   records one (`shell_profiles.dat`), else not checkable.
 - The pack's own flatness check `wavezone_std` in `psi4_directional.dat` is recomputed from `psi4_mode_l2_all.dat` with
   and without the extra factor of R that `worker.py` applies to modes that already carry R.
+- **Amendment, 2026-12-17, made after the first run of the script and before any claim was judged.** (1) A claim is
+  reproduced only if the stated procedure (mean over 150 ≤ t ≤ 200, then the four-shell fit) is within the bound; other
+  conventions are listed as "also matched only by", because 10-unit sliding windows over 20 ≤ t ≤ 200 span exponents
+  −1.5 to −5.1 and would match any number. Sliding windows used for that listing lie inside 150–200. (2) The luminosity
+  comparison with L₃ is information, not a claim. (3) Exit code 3 means the script itself failed. No bound was changed.
 - `--mutate=drop_r`: fit |file| × R instead (wrong convention) must make the planted check fire; `--mutate=radii`: use
   R = 14, 30, 40, 56 in the fit must make the planted check fire.
 
