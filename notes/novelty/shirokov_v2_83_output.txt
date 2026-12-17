@@ -1,0 +1,158 @@
+$ python3 -I notes/novelty/shirokov_v2_83.py --arxiv /home/sprite/out83/scratch/dl
+mutation: none
+table rows: 37
+T1 trigger lines in the four files: 47; cited by the table: 47
+T2 lines checked (cited or naming Shirokov): 66; number tokens checked: 40
+A1 arXiv texts (PDF, HTML and abstract page of v1 and v2)
+   2608.24577v1.pdf: sha256 matches f22e3acdbca22e75
+   2608.24577v2.pdf: sha256 matches be12c82d7d3c4b9c
+   htmlv1.html: sha256 matches d4294bbab479bfee
+   htmlv2.html: sha256 matches f538ca8176170ca4
+   absv1.html: sha256 matches a97f6b4ae161902e
+   absv2.html: sha256 matches 816dd91502a016d9
+A1 needles as the table says: 97; failing: 0
+N1 derived numbers
+   ok   v1 a d^2/Mbar, a = 1.549e-04: 1.08155 (table 1.08)
+   ok   v2 a d^2/Mbar, a = 1.45e-4 (quoted 1.01 +- 0.01): 1.01243 (table 1.01)
+   ok   Mbar from the v1 masses: 0.0143225 (table 0.014322)
+   ok   Mbar from the v2 masses: 0.0143215 (table 0.014322)
+   ok   mass offset, canonical (0.014626 against 0.014350), %: 1.88705 (table 1.9)
+   ok   mass offset, phantom against v1 (0.014580 against 0.014295), %: 1.95473 (table 1.95)
+   ok   mass offset, phantom against v2 (0.014580 against 0.014293), %: 1.96845 (table 1.97)
+   ok   v1 |M-|/M+: 0.996167 (table 0.996)
+   ok   v2 |M-|/M+: 0.996028 (table 0.996)
+   ok   1PN rigid ratio 1 + mu+/d: 1.00144 (table 1.0014)
+   ok   E_tot, v1 masses, x 1e-5: 7.55133 (table 7.6)
+   ok   E_tot, v2 masses, x 1e-5: 7.75105 (table 7.75)
+   ok   1PN change of d at t = 200, -E_tot t^2/(2 d^2), v2 masses: -0.0155021 (table -0.0155)
+   ok   v1 flip 0.995 +- 0.03 against 1.0014, in sigma: 0.213333 (table 0.2)
+   ok   v2 flip 0.99 +- 0.02 against 1.0014, in sigma: 0.57 (table 0.57)
+   ok   v2 change of d at t = 200 (cores, +0.05 % of 10): 0.005 (table 0.005)
+RESULT: PASS (0 failing check groups)
+exit code: 0
+
+$ python3 -I notes/novelty/shirokov_v2_83.py --mutate=droprow --arxiv /home/sprite/out83/scratch/dl
+mutation: droprow
+table rows: 36
+T1 trigger lines in the four files: 47; cited by the table: 45
+   NOT CITED  R:185  - Claim the first-principles derivation and its use to diagnose Shirokov's runs.
+   NOT CITED  R:186  - Shirokov's v1 "mass ladder" flips at ratio 0.995 against a predicted 1.000 (±0
+T2 lines checked (cited or naming Shirokov): 66; number tokens checked: 40
+   NUMBER NOT IN TABLE  R:186  0.03
+   NUMBER NOT IN TABLE  R:186  0.60
+   NUMBER NOT IN TABLE  R:186  1.000
+   NUMBER NOT IN TABLE  R:186  1.0014
+   NUMBER NOT IN TABLE  R:186  1.33
+A1 arXiv texts (PDF, HTML and abstract page of v1 and v2)
+   2608.24577v1.pdf: sha256 matches f22e3acdbca22e75
+   2608.24577v2.pdf: sha256 matches be12c82d7d3c4b9c
+   htmlv1.html: sha256 matches d4294bbab479bfee
+   htmlv2.html: sha256 matches f538ca8176170ca4
+   absv1.html: sha256 matches a97f6b4ae161902e
+   absv2.html: sha256 matches 816dd91502a016d9
+A1 needles as the table says: 88; failing: 0
+N1 derived numbers
+   ok   v1 a d^2/Mbar, a = 1.549e-04: 1.08155 (table 1.08)
+   ok   v2 a d^2/Mbar, a = 1.45e-4 (quoted 1.01 +- 0.01): 1.01243 (table 1.01)
+   ok   Mbar from the v1 masses: 0.0143225 (table 0.014322)
+   ok   Mbar from the v2 masses: 0.0143215 (table 0.014322)
+   ok   mass offset, canonical (0.014626 against 0.014350), %: 1.88705 (table 1.9)
+   ok   mass offset, phantom against v1 (0.014580 against 0.014295), %: 1.95473 (table 1.95)
+   ok   mass offset, phantom against v2 (0.014580 against 0.014293), %: 1.96845 (table 1.97)
+   ok   v1 |M-|/M+: 0.996167 (table 0.996)
+   ok   v2 |M-|/M+: 0.996028 (table 0.996)
+   ok   1PN rigid ratio 1 + mu+/d: 1.00144 (table 1.0014)
+   ok   E_tot, v1 masses, x 1e-5: 7.55133 (table 7.6)
+   ok   E_tot, v2 masses, x 1e-5: 7.75105 (table 7.75)
+   ok   1PN change of d at t = 200, -E_tot t^2/(2 d^2), v2 masses: -0.0155021 (table -0.0155)
+   ok   v1 flip 0.995 +- 0.03 against 1.0014, in sigma: 0.213333 (table 0.2)
+   ok   v2 flip 0.99 +- 0.02 against 1.0014, in sigma: 0.57 (table 0.57)
+   ok   v2 change of d at t = 200 (cores, +0.05 % of 10): 0.005 (table 0.005)
+RESULT: FAIL (2 failing check groups)
+exit code: 1
+
+$ python3 -I notes/novelty/shirokov_v2_83.py --mutate=trigger
+mutation: trigger
+table rows: 37
+T1 trigger lines in the four files: 48; cited by the table: 47
+   NOT CITED  R:248  A planted sentence about Shirokov that the table does not cite.
+T2 lines checked (cited or naming Shirokov): 67; number tokens checked: 40
+N1 derived numbers
+   ok   v1 a d^2/Mbar, a = 1.549e-04: 1.08155 (table 1.08)
+   ok   v2 a d^2/Mbar, a = 1.45e-4 (quoted 1.01 +- 0.01): 1.01243 (table 1.01)
+   ok   Mbar from the v1 masses: 0.0143225 (table 0.014322)
+   ok   Mbar from the v2 masses: 0.0143215 (table 0.014322)
+   ok   mass offset, canonical (0.014626 against 0.014350), %: 1.88705 (table 1.9)
+   ok   mass offset, phantom against v1 (0.014580 against 0.014295), %: 1.95473 (table 1.95)
+   ok   mass offset, phantom against v2 (0.014580 against 0.014293), %: 1.96845 (table 1.97)
+   ok   v1 |M-|/M+: 0.996167 (table 0.996)
+   ok   v2 |M-|/M+: 0.996028 (table 0.996)
+   ok   1PN rigid ratio 1 + mu+/d: 1.00144 (table 1.0014)
+   ok   E_tot, v1 masses, x 1e-5: 7.55133 (table 7.6)
+   ok   E_tot, v2 masses, x 1e-5: 7.75105 (table 7.75)
+   ok   1PN change of d at t = 200, -E_tot t^2/(2 d^2), v2 masses: -0.0155021 (table -0.0155)
+   ok   v1 flip 0.995 +- 0.03 against 1.0014, in sigma: 0.213333 (table 0.2)
+   ok   v2 flip 0.99 +- 0.02 against 1.0014, in sigma: 0.57 (table 0.57)
+   ok   v2 change of d at t = 200 (cores, +0.05 % of 10): 0.005 (table 0.005)
+RESULT: FAIL (1 failing check groups)
+exit code: 1
+
+$ python3 -I notes/novelty/shirokov_v2_83.py --mutate=needle --arxiv /home/sprite/out83/scratch/dl
+mutation: needle
+table rows: 37
+T1 trigger lines in the four files: 47; cited by the table: 47
+T2 lines checked (cited or naming Shirokov): 66; number tokens checked: 40
+A1 arXiv texts (PDF, HTML and abstract page of v1 and v2)
+   2608.24577v1.pdf: sha256 matches f22e3acdbca22e75
+   2608.24577v2.pdf: sha256 matches be12c82d7d3c4b9c
+   htmlv1.html: sha256 matches d4294bbab479bfee
+   htmlv2.html: sha256 matches f538ca8176170ca4
+   absv1.html: sha256 matches a97f6b4ae161902e
+   absv2.html: sha256 matches 816dd91502a016d9
+   FAIL B14 v2: '0.995' should be present
+A1 needles as the table says: 97; failing: 1
+N1 derived numbers
+   ok   v1 a d^2/Mbar, a = 1.549e-04: 1.08155 (table 1.08)
+   ok   v2 a d^2/Mbar, a = 1.45e-4 (quoted 1.01 +- 0.01): 1.01243 (table 1.01)
+   ok   Mbar from the v1 masses: 0.0143225 (table 0.014322)
+   ok   Mbar from the v2 masses: 0.0143215 (table 0.014322)
+   ok   mass offset, canonical (0.014626 against 0.014350), %: 1.88705 (table 1.9)
+   ok   mass offset, phantom against v1 (0.014580 against 0.014295), %: 1.95473 (table 1.95)
+   ok   mass offset, phantom against v2 (0.014580 against 0.014293), %: 1.96845 (table 1.97)
+   ok   v1 |M-|/M+: 0.996167 (table 0.996)
+   ok   v2 |M-|/M+: 0.996028 (table 0.996)
+   ok   1PN rigid ratio 1 + mu+/d: 1.00144 (table 1.0014)
+   ok   E_tot, v1 masses, x 1e-5: 7.55133 (table 7.6)
+   ok   E_tot, v2 masses, x 1e-5: 7.75105 (table 7.75)
+   ok   1PN change of d at t = 200, -E_tot t^2/(2 d^2), v2 masses: -0.0155021 (table -0.0155)
+   ok   v1 flip 0.995 +- 0.03 against 1.0014, in sigma: 0.213333 (table 0.2)
+   ok   v2 flip 0.99 +- 0.02 against 1.0014, in sigma: 0.57 (table 0.57)
+   ok   v2 change of d at t = 200 (cores, +0.05 % of 10): 0.005 (table 0.005)
+RESULT: FAIL (1 failing check groups)
+exit code: 1
+
+$ python3 -I notes/novelty/shirokov_v2_83.py --mutate=arith
+mutation: arith
+table rows: 37
+T1 trigger lines in the four files: 47; cited by the table: 47
+T2 lines checked (cited or naming Shirokov): 66; number tokens checked: 40
+N1 derived numbers
+   FAIL v1 a d^2/Mbar, a = 1.449e-04: 1.01173 (table 1.08)
+   ok   v2 a d^2/Mbar, a = 1.45e-4 (quoted 1.01 +- 0.01): 1.01243 (table 1.01)
+   ok   Mbar from the v1 masses: 0.0143225 (table 0.014322)
+   ok   Mbar from the v2 masses: 0.0143215 (table 0.014322)
+   ok   mass offset, canonical (0.014626 against 0.014350), %: 1.88705 (table 1.9)
+   ok   mass offset, phantom against v1 (0.014580 against 0.014295), %: 1.95473 (table 1.95)
+   ok   mass offset, phantom against v2 (0.014580 against 0.014293), %: 1.96845 (table 1.97)
+   ok   v1 |M-|/M+: 0.996167 (table 0.996)
+   ok   v2 |M-|/M+: 0.996028 (table 0.996)
+   ok   1PN rigid ratio 1 + mu+/d: 1.00144 (table 1.0014)
+   ok   E_tot, v1 masses, x 1e-5: 7.55133 (table 7.6)
+   ok   E_tot, v2 masses, x 1e-5: 7.75105 (table 7.75)
+   ok   1PN change of d at t = 200, -E_tot t^2/(2 d^2), v2 masses: -0.0155021 (table -0.0155)
+   ok   v1 flip 0.995 +- 0.03 against 1.0014, in sigma: 0.213333 (table 0.2)
+   ok   v2 flip 0.99 +- 0.02 against 1.0014, in sigma: 0.57 (table 0.57)
+   ok   v2 change of d at t = 200 (cores, +0.05 % of 10): 0.005 (table 0.005)
+RESULT: FAIL (1 failing check groups)
+exit code: 1
+
