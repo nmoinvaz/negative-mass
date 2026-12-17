@@ -109,6 +109,56 @@ not 10, so the cutoff tail is O(1/R^2) (the 1/R terms cancel against the 1.5 M^2
 B4 now prints the as-written result (PASS or NOT MET) and tests a + b/R^2 with the same bound 1e-6; the exit code follows the
 amended form. At target 0.9 both forms pass (a = 1.4e-7 as written).
 
+**Second amendment to B4b (2026-12-17, after B4 ran on the eight monotone records; written before the run it names).**
+B4b′ (a + b/R², R = 2.6e3, 2.6e4, 2.6e5, |a| ≤ 1e-6) FAILS at targets 0.5 to 0.05 (a = −1.8e-6 at 0.5, −6.1 at 0.05). It
+stays in B4 and in the exit code, unchanged. Diagnosis (scratchpad scripts, reproduced by B4b″ below): the cutoff
+residual follows −c M³/R² with c = 0.3 to 1.06 while R/|M| is below about 1e3, so with |M| up to 2000 the three fixed
+cutoffs (R/|M| = 1.3 to 130 at target 0.05) are not in the asymptotic range and the two-term fit is misspecified.
+Past R ≈ 1e3 |M| the residual flattens to a plateau (0.5: +2.0e-7, 0.05: +6.0e-3). A grid refinement (nseg 1500, 3000,
+6000) converges that plateau (0.05: 4.88e-3, 5.34e-3, 5.36e-3) and the ODE tolerance does not move it (rtol 1e-10 to
+1e-13: 5.331e-3 to 5.336e-3), so it is neither quadrature nor integration error. At 0.05 the terms that cancel are
+G = 2.89e5 and W₋ = 2.95e5 (M = −2.0e3).
+
+- **B4b″.** Cutoffs R = 1e3 |M|, 1e4 |M|, 1e5 |M| (each at least 1e3 |M|), the same fit a + b/R², the same bound
+  |a| ≤ 1e-6 absolute, for every valid record at nseg 3000, n_ext 2000, rtol 1e-12, rmax = 1e5 |M|. Printed, not
+  tested: |a|/|M| and |a|/max(G, W₋).
+- **Prediction written before the run.** Pass at targets 0.9, 0.7 and 0.5 (plateaus 1e-7 or below). FAIL at 0.3 and
+  below if the plateau scales with the size of the cancelling terms, as the 0.05 numbers suggest. If B4b″ fails at
+  depth the report says the identity holds to |a|/max(G, W₋) of that size and not to 1e-6 absolute, and does not
+  loosen the bound. The source of the nonzero plateau stays open unless a further test of its own isolates it.
+- **Mutation `--mutate=ident`.** Drops the 1.5 M²/R term of G from the residual; B4b″ must fire at targets 0.9 and 0.7.
+- **Option `--targets=0.9,0.7`** restricts B4 to those records. It is used for the mutation runs, where the
+  unmutated exit code is 0 (the full run is not).
+
+**Cause of the plateau (tested after B4b″ was run on targets 0.5 and 0.05; criterion for B4b‴ written before it runs).**
+The prediction above left the plateau's source open. `scalar_shell18_b4_diag.py` tests one hypothesis: the solve starts at
+r0 = 1e-3 and the Komar integral and the G, W integrals leave out the core r < r0, which is ∝ r0³ (Komar part
+2 N₀ V₀ (4π/3) r0³, N₀ = N(0)/N(∞); the W₋ part carries (ρ/r)² = ψ⁻⁴, large at depth). Pre-stated check: the residual at
+R = 2.6e6 falls by a factor in [6, 12] for r0 = 4e-3 → 2e-3 and 2e-3 → 1e-3 at both records (8 for r0³); `--mutate=r0`
+adds 1e-3 to the residuals and must fire it. M_ADM and J are printed against r0 and must agree to 6 digits.
+
+- **B4b‴.** B4b″ with the solve started at r0 = 2.5e-5 (core below the Komar and W₋ terms by (r0/1e-3)³ = 1.6e-5),
+  same cutoffs 1e3, 1e4, 1e5 |M|, same fit, same bound |a| ≤ 1e-6 absolute. Prediction: passes at every record,
+  including 0.05, where the r0³ scaling from the 1e-3 plateau gives 6.0e-3 × 1.6e-5 = 1e-7. B4b″ stays in B4 and in the
+  exit code at the record's own start radius, so the deep-record failure of B4b″ is reported, not replaced.
+- `--mutate=ident` also fires B4b‴ (it drops 1.5 M²/R from both residuals).
+
+**Result of B4b‴ on targets 0.5 and 0.05, and the last step (criterion written after a scan on those two records only).**
+B4b‴ passes at 0.5 (a = −7.3e-8) and FAILS at 0.05 (a = −9.1e-5; predicted 1e-7). The prediction was wrong: removing
+the core cut the 0.05 residual by 65×, not 6e4×. A resolution scan at r0 = 2.5e-5 (`diag_nseg`, now section 4 of
+`scalar_shell18_b4_diag.py`) shows `a` falling by about 16× per doubling of nseg (0.05: −1.5e-3, −9.1e-5, −5.7e-6,
+−3.6e-7 at nseg 1500, 3000, 6000, 12000; 0.5: −1.1e-6, −7.3e-8, −5.4e-9, −1.2e-9), the h⁴ of the Simpson quadrature, so
+B4b‴ at nseg 3000 is under-resolved at depth, not a failure of the identity.
+
+- **B4b-hi.** B4b‴ at nseg 12000, n_ext 8000, rtol 1e-12; same cutoffs, same fit, same bound |a| ≤ 1e-6 absolute, for
+  every record. Prediction: pass at all eight. Targets 0.5 and 0.05 are already known to pass at this resolution
+  (−1.2e-9, −3.6e-7), so for them it is not a blind test; targets 0.9, 0.7, 0.3, 0.2, 0.15 and 0.1 are. B4b, B4b′, B4b″
+  and B4b‴ stay in B4 and in the exit code, so their failures at depth are reported, not replaced.
+- **Diag check 4 (pre-stated).** At r0 = 2.5e-5, |a| falls with nseg (3000 > 6000 > 12000) and |a(12000)| ≤ 1e-6 at both
+  records; `--mutate=r0` (adds 1e-3 to every residual) must fire it.
+- Search order of the variants: B4b (1/R) → B4b′ (1/R², fixed cutoffs) → B4b″ (cutoffs scaled by |M|) → B4b‴ (core
+  removed) → B4b-hi (resolution). Each step followed a failure with a stated and tested cause.
+
 ## Part 2. Results
 
 (added after the runs)
