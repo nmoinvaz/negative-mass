@@ -31,7 +31,7 @@ def read_shells(path):
 
 
 def read_static(path):
-    out = {"search": [], "scaled": []}
+    out = {"search": [], "free": [], "scaled": []}
     for r in csv.DictReader(open(path)):
         if float(r["N0_over_Ninf"] if r["N0_over_Ninf"] != "nan" else 0) > 1e6:
             continue                                      # degenerate lapse, not plotted
@@ -43,6 +43,7 @@ def main():
     shells, static = read_shells(SHELLS), read_static(CSV)
     series = [("section 3(b) shells (mu <= 0)", dg.SERIES[1], "circle", [(1 / q["psi"], q["J"], f"|M| {q['M']}: psi_min {q['psi']}, |M|/E- {q['J']}") for q in shells]),
               ("static, V >= 0, best of search", dg.SERIES[0], "square", [(1 / q["psi"], q["J"], f"target {q['tag']}: psi_min {q['psi']:.4f}, |M|/E- {q['J']:.4f}") for q in static["search"]]),
+              ("static, V >= 0, V not monotone", dg.SERIES[3], "triangle", [(1 / q["psi"], q["J"], f"free V, target {q['tag']}: psi_min {q['psi']:.4f}, |M|/E- {q['J']:.4f}") for q in static["free"]]),
               ("static, V >= 0, one V scaled", dg.SERIES[2], "diamond", [(1 / q["psi"], q["J"], f"scale {float(q['tag']):.3f}: psi_min {q['psi']:.4f}, |M|/E- {q['J']:.4f}") for q in static["scaled"]])]
     print(f"{'series':34s} {'psi_min':>9s} {'1/psi_min':>10s} {'|M|/E-':>9s}")
     for name, _, _, pts in series:
@@ -70,9 +71,9 @@ def main():
     top = max(series[0][3], key=lambda p: p[1])
     dg.callout(svg, xm(top[0]), ym(top[1]), "shell, |M| 1.95: 18.3", dx=-40, dy=-18)
     if static["search"] or static["scaled"]:
-        best = max(static["search"] + static["scaled"], key=lambda q: q["J"])
+        best = max(static["search"] + static["free"] + static["scaled"], key=lambda q: q["J"])
         dg.callout(svg, xm(1 / best["psi"]), ym(best["J"]), f"static maximum {best['J']:.2f}", dx=-34, dy=-30)
-    h = dg.footnote(svg, ["shells: scalar_shell18_a.py", "static: scalar_shell18_search.py + scalar_shell18_b4.py"],
+    h = dg.footnote(svg, ["shells: scalar_shell18_a.py", "static: scalar_shell18_search.py, scalar_shell18_search_free.py + scalar_shell18_b4.py"],
                     dg.host_specs(), ["search is a global optimizer at a stated target: a lower bound on the static family, not its maximum"],
                     Y0 + PH + 48, repo_url=REPO)
     with open(OUT, "w") as f:
