@@ -430,3 +430,26 @@ is joined) runs before the real data.
 - `notes/literature.md`: entries for the thesis, GGS09c, CPP19, Dz13 and a TS13 reread.
 - `notes/novelty/RESULTS.md`: a section "D > 4 one-mode proof: prior work (#23)".
 - `notes/wormhole_largeD/one_mode.md`: a dated update to "Relation to the literature". Paper III is unchanged (#24).
+
+## Review (coordinator, 2026-12-17)
+
+Scope: 9 files, all named by the task. Paper III is untouched, and no novelty sentence was added. Merged into main as
+764e4df.
+
+Rerun on the Mac from `notes/novelty/` (`.venv/bin/python -I`, Python 3.14, `OMP_NUM_THREADS=1`, `nice -n 10`), against
+`negative-mass-raw` at 1e5e2444d:
+
+| Command | Exit | Against the stored output |
+|---|---|---|
+| `one_mode_prior23_screen.py --raw27 ../../../negative-mass-raw/I27-negative-mass-sprite3` | 0 | equal line for line |
+| the same with `--mutate=narrowcount` | 1 | fires, 2 checks |
+
+The quote check was not rerun, because the downloaded sources are kept only as sha256 sums.
+
+What this changes:
+- The parity-sector reduction of the count, N = N⁺/2 + (N⁻ − 1)/2, is in [Cre21] App. D.1, together with numerical
+  counts for d = 3 … 499. `one_mode.md`'s own part is narrower: the exact zero count of Step 3, with the Beta-function
+  sign for D ≥ 6, and the threshold case D = 4, γ₁ = 0 handled without an oscillation theorem at the edge of the
+  continuum. Any write-up must credit [Cre21] for the reduction, and GGS09c and CPS20 for the D = 4 arguments.
+- The proof itself still has no independent review (#22, on hold). PLAN.md calls it proved; nothing yet calls it new.
+- Five of the six commit titles lack the `(#23)` suffix. They are pushed and stay.
