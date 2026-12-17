@@ -149,7 +149,7 @@ G_b: G_∞ ≥ G_be^{7σ₀/4} ≥ G_be_lo > f (3): G_∞ − f > 0. On ζ₀ = 
 η₀ − R ≥ η₀²/4 + 4(g_lo + 7)t_lo − R > c* (4) (g_∞ ≥ (G₀e^{7σ₀/4})² ≥ g_lo; ln η₀ ≥ t_lo > 0). On ζ₀ = −1/4: c ≤ −η₀²/4
 + 4(g_hi + 7)t_hi + R < c* (5). Here R is monotone in G_b, a and g_hi, so the bound of the box applies on every face.
 
-*Poincaré–Miranda* (Miranda 1940, Boll. Un. Mat. Ital. 3, 5–7 *(unverified)*): a continuous (Φ₁, Φ₂): [α₁, β₁] × [α₂,
+*Poincaré–Miranda* (Miranda 1940, "Un'osservazione su un teorema di Brouwer", Boll. Un. Mat. Ital. (2) 3, 5–7; checked against the Jahrbuch record JFM 66.0217.01, journal page not seen, see [literature.md](../literature.md)): a continuous (Φ₁, Φ₂): [α₁, β₁] × [α₂,
 β₂] → ℝ² with Φ₁(α₁, ·) ≤ 0 ≤ Φ₁(β₁, ·) and Φ₂(·, α₂) ≤ 0 ≤ Φ₂(·, β₂) has a zero. Apply it to (G_∞ − f, c − c*) as a
 function of (G₀, ζ₀): the signs are those just shown (G₀: −, +; ζ₀: −, + because c − c* < 0 on ζ₀ = −1/4 and > 0 on ζ₀ =
 +1/4). So there is a point of B with G_∞ = f and c = c*; by (5), C = f(f² + 15 − c*)/4 is the coefficient of that
@@ -218,8 +218,8 @@ agreement on the common interval as far down as both stay in the class. For Φ a
 the two solutions agree at η₀, so (G₀, ζ₀) are equal.
 
 Openness: B is compact, Φ: B → ℝ² is continuous (Theorem D) and injective, hence a homeomorphism onto its image; by
-Brouwer's invariance of domain (Brouwer 1912, "Beweis der Invarianz des n-dimensionalen Gebiets", Math. Ann. 71, 305–313
-*(unverified)*) Φ maps the interior of B onto an open set. The zero of Poincaré–Miranda has strict signs on the faces,
+Brouwer's invariance of domain (Brouwer 1912, "Beweis der Invarianz des n-dimensionalen Gebiets", Math. Ann. 71, 305–313; first and last
+page read in the scan, see [literature.md](../literature.md)) Φ maps the interior of B onto an open set. The zero of Poincaré–Miranda has strict signs on the faces,
 so it is an interior point. ∎
 
 The constants are explicit (#418, [`conical_params_constants.md`](conical_params_constants.md)). On the box: k_ζ(g_hi) ≤ 16 + 1.01 g_hi,
@@ -367,8 +367,8 @@ The hypotheses of J5 that stay assumed: Theorem A and Lemma 2 of #168, the conti
 1. Theorem A, Lemma 2 and Theorem B of #168 (certified there, assumed here): the huge root exists and is analytic on the class,
    the inequalities (a)–(e) of Theorem A, and the series with the link M10, c = F_∞² + 15 − 4C/F_∞.
 2. N = 8ρ⁶D and the entries of D (#65, #80, #159). `symmetry` shows the a-form of #167 equals the θ-form but does not re-derive N.
-3. Poincaré–Miranda (Miranda 1940, Boll. Un. Mat. Ital. 3, 5–7 *(unverified)*) and Brouwer's invariance of domain (Math. Ann. 71,
-   305–313 *(unverified)*). Both are classical; neither is formalized here.
+3. Poincaré–Miranda (Miranda 1940, Boll. Un. Mat. Ital. (2) 3, 5–7) and Brouwer's invariance of domain (Math. Ann. 71,
+   305–313); the citations are checked in [literature.md](../literature.md). Both theorems are classical; neither is formalized here.
 4. The continuity of Φ on B: argued in §3 (uniform tails), not computed.
 5. In Theorem E, the derivation of k₁, k′, k″ from Theorem A (c) and the proof up to (8) (hand; independently re-derived, #488); k_ζ and k_g are enclosed by
    `conical_params_constants.py` (#418).

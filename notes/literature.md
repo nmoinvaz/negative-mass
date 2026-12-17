@@ -930,3 +930,35 @@ re-proved. No novelty is claimed for the table of the 127 values.
 *Still unverified.* The journal pagination of BBBL and the journal reference of the Data Mine paper; Hoffman's general
 stuffle product (his 1997 J. Algebra paper, reference *unverified*, not read: BBBL §5.1 states the product and the
 checks above test it); Brown's journal reference. The 56 omitted values have no check independent of duality.
+
+## Topology citations of #180 (#419)
+Checked on 2026-12-17 for `notes/warp/conical_params.md` (Theorem D, openness of Φ, hypothesis 3). Raw pages and records:
+negative-mass-raw `I419-negative-mass-sprite1/`.
+- **Brouwer 1912**, "Beweis der Invarianz des n-dimensionalen Gebiets", Math. Ann. 71, 305–313. *Verified; read in a library scan.* The scan is the Göttingen Digitization Centre's volume 71
+  (https://resolver.sub.uni-goettingen.de/purl?PPN235181684_0071, metadata year 1912). Read: the volume's table of contents
+  (p. 305 listed, next paper "Beweis des Jordanschen Satzes für den n-dimensionalen Raum" at p. 314), p. 305 (title,
+  author "L. E. J. Brouwer in Amsterdam", the statement of the theorem) and p. 313 (end of the proof, "W. z. b. w."). The
+  middle pages 306–312 (the proof) were not read. Confirmed by the EuDML record https://eudml.org/doc/158534 (pp. 305–313,
+  1912) and by Crossref, DOI 10.1007/bf01456846 (vol. 71, issue 3, pp. 305–313). What it contains that #180 uses: the
+  invariance of domain, stated on p. 305 as "In einer n-dimensionalen Mannigfaltigkeit ist das eineindeutige und stetige
+  Abbild eines n-dimensionalen Gebiets wiederum ein Gebiet", i.e. the injective continuous image of an n-dimensional
+  domain (open, connected) in an n-manifold is a domain; #180 applies it to the interior of the box B and Φ with n = 2.
+  Not in it for #180's purpose: a statement for a compact B with boundary (#180 reduces to the interior by itself).
+  *Discrepancy (year):* the volume is 1912 in the scan metadata and EuDML; Crossref and Springer date issue 3 as
+  September 1911. The citation keeps 1912 (the volume year). Not to be confused with the one-page companion "Zur Invarianz des
+  n-dimensionalen Gebiets", Math. Ann. 72 (1912), 55–56 (DOI 10.1007/BF01456889), nor with Brouwer's fixed-point paper
+  "Über Abbildung von Mannigfaltigkeiten", Math. Ann. 71, 97–115 (listed in the same table of contents).
+- **Miranda 1940**, "Un'osservazione su un teorema di Brouwer", Boll. Un. Mat. Ital. (2) 3, 5–7. *Verified against the
+  Jahrbuch über die Fortschritte der Mathematik, not against the journal page.* The record is JFM 66.0217.01 (Italian
+  article by C. Miranda, Boll. Un. mat. Ital. (2) 3, 5–7 (1940)), read through the zbMATH Open API
+  https://api.zbmath.org/v1/document/66.0217.01 (page https://zbmath.org/2506019). The scan could not be reached: the
+  bdim digital library (http://www.bdim.eu/item?id=BUMI) lists series 2 only for volume 1 (1939), and zbMATH's web page is
+  behind a challenge. Secondary records agree on title, volume and pages: Wikidata Q76326345 (zbMATH 66.0217.01,
+  MR 4775); the MathSciNet number was not opened (paywall). What the JFM review (Max Müller) says it contains: the
+  equivalence of the two statements "I", for continuous F_i on the cube |x_i| ≤ L with F_i ≥ 0 on x_i = −L and F_i ≤ 0 on
+  x_i = +L the system F_i = 0 has a zero in the cube, and "II", Brouwer's fixed-point theorem for a continuous map of the
+  cube into itself. That is the Poincaré–Miranda theorem for every n. #180 uses n = 2 on a box [α₁, β₁] × [α₂, β₂]
+  with the opposite sign convention (≤ 0 at α, ≥ 0 at β); the two are the same theorem after F ↦ −F and an affine
+  rescaling of the box, which is a remark here, not something read in Miranda's text..
+- *Not checked.* The text of Miranda's note itself (no scan found); MathSciNet MR 0004775 (not opened); the pages
+  306–312 of Brouwer's proof. No novelty claim is made for either result; the notes use both as classical hypotheses.
