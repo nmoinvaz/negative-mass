@@ -262,6 +262,48 @@ Read for #60 on 2026-11-13. Journal data checked against INSPIRE, arXiv identifi
   |γ·∇ψ| ≤ |A||ψ| with ψ ∈ L^{2d/(d−1)}. S₃ = 3(π/2)^{4/3} is the constant of mass_bounds.md item 5. Not about gravity.
   Earlier: Frank & Loss, arXiv:2012.13646 (magnetic-field version, abstract read).
 
+### Lower bounds on E − |P| without the DEC, and the K ≠ 0 Kato inequality (#13)
+Read for #13 on 2026-12-17 (full text of each, from arXiv). Nothing below is a claim that a result is new.
+- **Shi & Tam 2004**, arXiv:math/0406559v3, "Some lower estimates of ADM mass and Brown–York mass" (published venue
+  *(unverified)*). Time-symmetric only (Riemannian, scalar curvature R). Theorem 3.1: for a spin AF manifold with Sobolev
+  constant Λ (their (3.1), for Δ on compactly supported f) and a = (∫(R₋/4)^{n/2})^{2/n} < Λ/2, the mass obeys
+  m ≥ C(n)[(Λ − 2a)/(Λ + b − a) ∫R₊ − (Λ + 2b)/(Λ − 2a) ∫R₋] (b the same with R₊). Proof: harmonic spinor with |Ψ| → 1,
+  the Witten identity (Corollary 2.3), the *plain* Kato inequality |∇Ψ| ≥ |∇|Ψ|| in (3.4), Young with a free ε, and the
+  Sobolev inequality, ε chosen to cancel the (v − 1)^{2n/(n−2)} term. Does not contain: K ≠ 0, ADM momentum, E − |P|,
+  a refined Kato inequality, or the value of C(n) in terms of the sharp Sobolev constant (C(n) is a dimensional constant).
+- **Cecchini, Lesourd & Zeidler 2023**, arXiv:2307.05277v2 (17 Jul 2025), "Positive mass theorems for spin initial data
+  sets with arbitrary ends and dominant energy shields". Initial data (M, g, k) with K = k ≠ 0, Witten's method with an
+  extra timelike direction in the spinor bundle. Abstract: E ≥ |P| if the data contain a dominant-energy shield (μ − |J|
+  bounded below by a positive constant on a subset), and, for an end with E < |P|, an R > 0 depending only on the end such
+  that any data containing the end violate the hypotheses of Witten's proof in the R-neighborhood of the end. Lemma A.2
+  (p. 18): for ∇^A = ∇ + A with |A| ∈ O(ρ^{δ−1}), δ < 0, no nonzero u ∈ H¹_δ has ∇^A u = 0, shown with plain Kato
+  |∇|u|| ≤ |∇u| for the metric part. Does not contain: a norm of (|J| − μ)₊ that bounds E − |P| from below, an L^{3/2}
+  or L³ hypothesis, or a refined Kato inequality for the non-metric connection with K.
+- **Hafemann, Kontou & Procter 2026**, arXiv:2612.03733v1 [gr-qc] (2 Dec 2026), "Positive energy theorem with weakened
+  energy conditions and applications in semiclassical gravity". The closest result found. n ≥ 3, K ≠ 0. Theorem 3.1:
+  with ∫(ρ − |J|)f² ≥ −C₀‖f‖²_{L²_δ} − C₁‖df‖²_{L²_{δ−1}} for all f ∈ C_c^∞ (δ > 0), and either C₀ = 0 and λ_∇ = 0, or no
+  nonzero ∇-parallel spinor asymptotic to a constant spinor, Γ̃ = (κ/2)(2C₀C_P² + C₁) max{C_K²/C_P², C_aff²} < 1 and
+  κC₀‖1‖²_{L²_δ} ≤ (1 − Γ̃)λ̃_∇, then E − |P| ≥ 0 (positive if both inequalities are strict). The constants C_P ((2.28),
+  from plain Kato for ∇̃), C_K ((2.29), ∇̃ against ∇ in L²), C_aff and λ_∇ ((2.30), Theorem B.1) are existence statements,
+  not values. Lemma 3.4 moves the condition from f to |ψ| with plain Kato (3.11). Proposition 3.5: D: W^{1,2}_{−q} →
+  L²_{−q−1} is an isomorphism under (3.12): D̃ is Fredholm of index 0 for 1 − n < s < 0 [Bartnik 1986], D = D̃ − ½(tr K)e⁰ is a
+  compact perturbation because K decays faster than |x|⁻¹, so injectivity gives surjectivity. Theorem 3.2: the K = 0
+  case, E ≥ 0 from an averaged condition on R̃. Does not contain: a lower bound on E − |P| when the condition fails, a
+  condition in L^{3/2} on (|J| − μ)₊ or in L³ on K, a refined Kato inequality, the sharp Sobolev constant, or any example
+  with a boosted slice. (HKP is also where the existence step of #13's lemma is taken from; I read Prop. 3.5 and did not
+  re-derive the Fredholm statement.)
+- **Feehan 2000**, arXiv:math/9903021v4, "A Kato–Yau inequality and decay estimate for eigenspinors" (published venue
+  *(unverified)*). Lemma 3.1: for a Dirac bundle with a *unitary* connection ∇_A, a section with D_Aφ = 0 obeys
+  |∇|φ||² ≤ ((m − 1)/m)|∇_Aφ|² on {φ ≠ 0}; the proof picks the frame e₁ along grad|φ| and uses |ρ(e)φ| = |φ|. In
+  m = 3 this is the 3/2 of Lemma B. Lemma 3.2: the same for D_Aφ = µφ with the metric Friedrich connection. He cites
+  Branson (Kato constants in Riemannian geometry, Math. Res. Lett. 7 (2000) 245) and Calderbank–Gauduchon–Herzlich
+  (Refined Kato inequalities and conformal weights, J. Funct. Anal. 173 (2000) 214) for the optimal constants of
+  injectively elliptic first-order operators *(both unverified: cited, not read)*. Does not contain: a non-unitary
+  connection, i.e. any shift in the gradient of |φ| (the term that K introduces), or gravity.
+- **K ≠ 0 refined Kato search (2026-12-17).** Searches for a Kato or refined Kato inequality, or an L^{3/2} or L³ estimate,
+  for the hypersurface Dirac operator D̃ε = 0 with K ≠ 0 found HKP as the closest result and nothing that contains such an
+  inequality. That is a statement about those searches and the four papers read, not about the literature.
+
 ## Cosmology / observation
 - Farnes 2018, A&A 620, A92; critique Socas-Navarro 2019, A&A 626, A5 (large-scale runaway).
 - Trivedi & Loeb 2026, arXiv:2605.10976 — GW signatures of negative-mass binaries.
