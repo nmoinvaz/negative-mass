@@ -401,6 +401,116 @@ Proposed Paper II wording: replace "The scalar tail beyond $R_E$, which enters a
 Follow-ups: re-read 110l2n3's E with the faster sideband continued by its decaying solution beyond r_c, to resolve its ratio
 below 1e-4; a continuation that carries the metric source, for SH; a bound on A_H(R) for G1.
 
+## Update from #577 (the causes of SH and RR, and tau_E with the metric source)
+
+Code: `energy577_sourced.py` (new, output `energy577_sourced_output.txt`).  `energy576_tail.py` is unchanged, so its RR and SH
+still fail as worded; their causes are shown here.  Logs: negative-mass-raw `I577-mac`.  Run from `phase2/nonradial`:
+
+```
+python energy577_sourced.py            # PM, MZ, PI, SH, DX, RC, RD; exits 1 (MZ, item 2); about 13 min on a loaded Mac
+python energy577_sourced.py --plant    # PM only; --mutate=nosource exits 1
+# --mutate=nosource|zsign|noderiv|keepcarry|rcend exit 1; --mutate=rcfar exits 0 (item 5)
+```
+
+**Method.**  #557's scalar rows (F, G), combined as R_F + i R_G and R_F - i R_G, give each sideband's equation
+c2 psi'' + c1 psi' + c0 psi + S = 0.  c0, c1, c2 are the free Klein-Gordon operator (alpha and beta decouple; equal to
+#576's to 5e-10 at r_c).  S is the metric perturbation (H0, H1, H2, K and their r-derivatives) times the background scalar f
+and f'.  The metric is the standing wave's vacuum Zerilli solution.  The continuation is psi_p + C phi_d: psi_p is driven by
+S and integrated inward from the snapshot radius, beyond which f = 0 and S = 0; phi_d is the decaying solution, and C
+matches the data at r_c.  The reference is #554's full exterior system integrated inward from r = 110, fitted to the data on
+the first exterior panel (residual at most 9e-12).  It has no outward-growing solution, so it is the standing wave without
+the outward carry's roundoff growth.  The two share the background, Zerilli's columns and the wave coefficients.  They share
+nothing in the scalar rows (#557's pickle against #554's coefficients) or the integrators.
+
+Planted first (PM): flat space, l = 0, with source G0 e^{-k0 r}/r and the closed-form decaying solution.  The same solver
+class gives psi'/psi at r_c to 8e-15 and the tail to 7e-13 and 1.2e-13 (alpha-like k0 < kappa, beta-like k0 > kappa).
+nosource makes it fail.
+
+1. **SH: cause shown.**  The free continuation is as far from the inward solution as from the data: at each of the 42
+   sidebands its distance from the inward solution (PI_free) and #576's SH differ by at most 1.4e-5, while both reach
+   3.1e-3 and 3.2e-3 (130l2n2 alpha).  So #576's SH failure is the free continuation's, not the data's.  The metric source's
+   share of the row at r_c (3e-8 to 3.1e-3) is 0.36 to 1.4 times SH_free at the 30 sidebands where SH_free > 1e-4.  Against
+   the sourced continuation, SH holds at all 21 modes: largest 1.2e-5 (bar 1e-3, unchanged).  The sourced continuation
+   equals the inward solution to 3.8e-7 (PI, bar 1e-4).  What is left of SH is the data's own distance from the inward
+   solution at r_c, at most 1.2e-5 (110l2n2 alpha): the outward carry's growing solution, which starts from the fit
+   residual at r_m (at most 9e-12) and grows outward.
+2. **Not met as worded: MZ** (Zerilli metric = recorded metric at r_c, bar 1e-6) fails at 130l2n4, 1.1e-6.  The vacuum
+   Zerilli metric leaves out the scalar's back-reaction on the metric.  At r_c its share of the metric rows of #554's T
+   (BR) is 6.9e-5 at 130l2n4, the largest of the 21 modes, and the inward solution, which carries it, equals the recorded
+   metric to 5.0e-9 (MI, at most 5.0e-9 at every mode).  The metric enters the continuation only through S, whose share of
+   the row is at most 3.1e-3, so the effect on psi'/psi is about 1.1e-6 x 3.1e-3 = 3e-9 (an estimate).  PI, against the
+   inward solution, bounds the whole effect by 3.8e-7.  The bar was not changed.
+3. **tau_E with the source** (*numerical evidence*).  tau_src is #576's definition (scalar block of e_H beyond R_E) with
+   the sourced continuation.  tau_sx adds the metric-scalar cross terms of e_H beyond R_E, which vanish with the scalar.
+   The metric block beyond R_E is the open channel and is not part of tau_E.  This code's free continuation reproduces
+   #576's stored tau_E to 3e-8 or better.
+
+| mode | tau_E (#576) | tau_src | tau_src change | tau_cross | tau_sx | tau_sx change | spread (r_c + 3) |
+|---|---|---|---|---|---|---|---|
+| 130l2n1 | 3.369e-06 | 3.369e-06 | +2.4e-05 | -1.4e-08 | 3.355e-06 | -4.3e-03 | 4e-04 |
+| 130l2n2 | 9.895e-08 | 9.896e-08 | +8.8e-05 | -1.6e-11 | 9.894e-08 | -7.1e-05 | 2e-06 |
+| 130l2n3 | 1.505e-07 | 1.505e-07 | +8.1e-05 | -5.1e-12 | 1.505e-07 | +4.8e-05 | 1e-06 |
+| 130l2n4 | 5.578e-07 | 5.578e-07 | -2.4e-06 | +3.8e-13 | 5.578e-07 | -1.7e-06 | 2e-07 |
+| 130l3n1 | 1.155e-06 | 1.155e-06 | +1.9e-05 | -3.2e-09 | 1.151e-06 | -2.7e-03 | 2e-04 |
+| 130l3n2 | 1.082e-07 | 1.083e-07 | +1.2e-04 | -1.2e-11 | 1.082e-07 | +3.1e-06 | 8e-06 |
+| 130l3n3 | 2.318e-07 | 2.318e-07 | +5.0e-05 | -3.3e-12 | 2.318e-07 | +3.6e-05 | 4e-07 |
+| 130l3n4 | 1.306e-06 | 1.306e-06 | -5.3e-06 | +2.2e-12 | 1.306e-06 | -3.6e-06 | 1e-08 |
+| 130l4n1 | 6.236e-07 | 6.236e-07 | +1.6e-05 | -1.2e-09 | 6.224e-07 | -1.9e-03 | 1e-04 |
+| 130l4n2 | 1.310e-07 | 1.310e-07 | +1.3e-04 | -9.0e-12 | 1.310e-07 | +5.9e-05 | 3e-06 |
+| 130l4n3 | 3.957e-07 | 3.957e-07 | +2.3e-05 | -1.9e-12 | 3.957e-07 | +1.8e-05 | 6e-07 |
+| 130l4n4 | 8.087e-14 | 8.087e-14 | +4.0e-05 | +1.9e-23 | 8.087e-14 | +4.0e-05 | 3e-08 |
+| 130l5n1 | 4.165e-07 | 4.165e-07 | +1.2e-05 | -5.5e-10 | 4.159e-07 | -1.3e-03 | 8e-05 |
+| 130l5n2 | 1.718e-07 | 1.718e-07 | +1.2e-04 | -5.8e-12 | 1.718e-07 | +8.6e-05 | 3e-06 |
+| 130l5n3 | 7.483e-07 | 7.483e-07 | +5.8e-06 | -7.1e-13 | 7.483e-07 | +4.9e-06 | 3e-07 |
+| 110l2n1 | 1.439e-07 | 1.439e-07 | +1.4e-06 | -3.1e-10 | 1.436e-07 | -2.2e-03 | 1e-03 |
+| 110l2n2 | 2.647e-07 | 2.647e-07 | +4.2e-05 | +3.2e-13 | 2.647e-07 | +4.3e-05 | 4e-07 |
+| 110l2n3 | 8.765e-09 | 8.765e-09 | +8.2e-06 | +2.3e-21 | 8.765e-09 | +8.2e-06 | 1e-07 |
+| 110l3n1 | 1.174e-06 | 1.174e-06 | +3.9e-07 | +4.2e-12 | 1.174e-06 | +4.0e-06 | 7e-08 |
+| 110l4n1 | 9.013e-06 | 9.013e-06 | -2.6e-06 | +6.3e-12 | 9.013e-06 | -1.9e-06 | 3e-08 |
+| 110l5n1 | 6.337e-08 | 6.337e-08 | -8.0e-06 | -1.8e-11 | 6.335e-08 | -3.0e-04 | 2e-05 |
+
+   Changes are relative to #576's tau_E.  Spread is the relative change of tau_src when r_c moves to r_edge + 15 (a spread
+   over one fit choice, not a bound).  The source changes tau_E by at most 1.3e-4 of itself (scalar block) and the cross
+   terms by at most 4.3e-3 (130l2n1).  #576's spread was up to 4.9e-3; with the source it is at most 1.1e-3 (110l2n1).  The
+   largest tau_E is still 9.013e-6 (110l4n1) on either definition.  With the tail, the largest |ratio - 1| is 7.929e-3 as
+   before.
+4. **RR: cause shown and 110l2n3 re-read.**  E(<R_E) is re-read with the recorded scalar fields beyond r_c replaced by the
+   sourced continuation (r_c = r_edge + 9, 12, 15), and by the inward solution (all fields, r_c = r_edge + 12).
+
+| mode | stored ratio - 1 | rerun ratio - 1 | re-read ratio - 1 | spread of the four | change from stored | RC |
+|---|---|---|---|---|---|---|
+| 110l2n3 | -2.6477e-05 | -2.3373e-05 | +1.21959e-04 | 1.6e-10 | +1.4844e-04 | 4.5e-11 |
+| 130l4n4 | +1.2192e-05 | +1.2180e-05 | +1.23863e-05 | 1.8e-11 | +1.948e-07 | 7.3e-11 |
+
+   RC is the relative difference between the stored (rpi5) and rerun (Mac) cumulative E at the re-read edges, at most 7.3e-11
+   (bar 1e-8).  So the two records agree up to r_c, and RR's 3.1e-6 and 1.2e-8 come from beyond r_c, where the carry's
+   growing solution dominates.  Re-read from either record, E and the ratio agree to the digits shown.  110l2n3's
+   ratio - 1 is **+1.2196e-4**, resolved to 2e-10 (spread over the matching radius and the two continuations), and
+   +1.2195e-4 with its tail.  The spurious energy is 1.45e-4 of E in the Mac rerun and 1.48e-4 in the stored record there,
+   and 1.9e-7 at 130l4n4.  RD (spread at most 1e-5) holds.
+   **Discrepancy:** #557's stored E(<R_E) at 110l2n3 is 1.48e-4 too large in magnitude, which moves its ratio - 1 from
+   -2.6e-5 to +1.22e-4.  #557's table is not changed here.  The 0.8 % is not affected.
+5. **Mutations.**  nosource fails PM, PI (20 of 21 modes) and SH (the same 10 modes as #576); zsign fails MZ, PI and SH;
+   noderiv fails DX; keepcarry (one re-read keeps the recorded fields) fails RD (1.5e-4); rcend (RC at the R_E edge, #576's
+   RR) fails RC at both modes.  **Not met as worded:** rcfar, declared first as the mutation of RD and RC (radii r_edge +
+   12, 15, 20), did not fire.  The re-read and the cumulative E are unchanged to 1e-10 at r_edge + 20, because the growing
+   solution's energy accumulates within a few units of R_E.  keepcarry and rcend replace it; rcfar is kept as a report.
+6. The first plant run failed PM at 7.0e-5 on the alpha-like tail.  Its reference was mpmath.quad on [R, R + 20, R + 60,
+   inf], which depends on the split by that much.  The reference is now the closed form (exponential integrals); the bar is
+   unchanged.
+
+Proposed Paper II wording (`main.tex` not edited): replace "The scalar tail beyond $R_E$, which enters at $O(\Re s)$, was
+not computed (\texttt{energy557.md}, \texttt{energy569.md})." with
+
+> The scalar tail beyond $R_E$ adds at most $9\times10^{-6}$ of $|E|$ at any of the $21$ modes, so the agreement is the same
+> with it included (\texttt{energy569.md}).
+
+This is #576's sentence; the sourced continuation leaves its number unchanged.  Nothing in Paper II quotes 110l2n3's ratio
+alone, so the re-read does not change the paragraph.
+
+Follow-ups: correct #557's stored E and ratio at 110l2n3 in `energy557_table.txt` (or note the re-read there); a bound on
+A_H(R) for G1 (still open).
+
 ## Commands (from `phase2/nonradial`, with `~/Source/negative-mass/.venv/bin/python`)
 
 ```
