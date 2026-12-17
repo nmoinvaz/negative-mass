@@ -1,0 +1,16 @@
+V  = (-(A(x)*Derivative(r(x), (x, 2)) + Derivative(A(x), x)*Derivative(r(x), x))*r(x) - A(x)*Derivative(r(x), x)**2 + 1)/(8*pi*r(x)**2)
+P  = Derivative(r(x), (x, 2))/(4*pi*r(x))
+ok   (i) r''/r - (kappa/2) phi'^2 = 0
+ok   (ii) (r^2 A')' + 2 kappa r^2 V = 0 on shell
+ok   (iii) p_t + mu = 0 (stress)
+ok   (ii') R^t_t = -(r^2 A')'/(2r^2) (geometry)
+ok   (iv-a) Bianchi: p_r' + (mu+p_r)N'/N + 2(p_r-p_t)/r = 0
+ok   (iv-b) (r^2 N p_r)' + mu (r^2 N)' = r^2 N * [conservation with p_t=-mu]
+ok   (v-a) R^t_t = -D^2N / N (areal gauge geometry)
+ok   (v-b) kappa (T^t_t - T/2) = kappa V for the scalar stress
+
+all symbolic checks passed
+sym --mutate=eps exit 1
+sym --mutate=factor exit 1
+sym --mutate=pt exit 1
+sym --mutate=weight exit 1

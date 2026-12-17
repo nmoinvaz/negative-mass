@@ -1,0 +1,76 @@
+== target 0.5  |M| 35.5134
+-- 1. cutoff scan (rmax 2.6e7)
+   R       2597  R/|M|      73.1  resid -6.641e-03  resid R^2/M^3 -1.000e+00
+   R       8156  R/|M|       230  resid -7.049e-04  resid R^2/M^3 -1.047e+00
+   R  2.582e+04  R/|M|       727  resid -7.119e-05  resid R^2/M^3 -1.060e+00
+   R  8.175e+04  R/|M|   2.3e+03  resid -6.954e-06  resid R^2/M^3 -1.038e+00
+   R  2.588e+05  R/|M|  7.29e+03  resid -5.131e-07  resid R^2/M^3 -7.673e-01
+   R  8.194e+05  R/|M|  2.31e+04  resid  1.305e-07  resid R^2/M^3  1.956e+00
+   R  2.594e+06  R/|M|   7.3e+04  resid  1.948e-07  resid R^2/M^3  2.926e+01
+   R  8.212e+06  R/|M|  2.31e+05  resid  2.012e-07  resid R^2/M^3  3.029e+02
+   R    2.6e+07  R/|M|  7.32e+05  resid  2.018e-07  resid R^2/M^3  3.046e+03
+-- 2. resolution and tolerance at R = 2.6e6
+   nseg  1500  resid -7.33683e-07  G 91.532221  W- 128.777
+   nseg  3000  resid  2.50744e-07  G 91.532224  W- 128.77701
+   nseg  6000  resid  3.12255e-07  G 91.532224  W- 128.77701
+   rtol 1e-10  resid  2.38137e-07
+   rtol 1e-12  resid  2.50744e-07
+   rtol 1e-13  resid  2.50884e-07
+-- 3. start radius r0 at R = 2.6e6
+   r0 4.0e-03  resid  2.06355e-05  Mk-Madm  1.8276e-05  Komar core 1.829e-05  Madm -35.51339457  J 1.388101
+   r0 2.0e-03  resid  2.51573e-06  Mk-Madm  2.2741e-06  Komar core 2.286e-06  Madm -35.51339457  J 1.388101
+   r0 1.0e-03  resid  2.50744e-07  Mk-Madm  2.7387e-07  Komar core 2.858e-07  Madm -35.51339457  J 1.388101
+   r0 5.0e-04  resid -3.23796e-08  Mk-Madm  2.3840e-08  Komar core 3.572e-08  Madm -35.51339457  J 1.388101
+   r0 2.5e-04  resid -6.77753e-08  Mk-Madm -7.4191e-09  Komar core 4.465e-09  Madm -35.51339457  J 1.388101
+   r0 2.5e-05  resid -7.28117e-08  Mk-Madm -1.1865e-08  Komar core 4.465e-12  Madm -35.51339457  J 1.388101
+PASS target 0.5: residual(r0 = 4e-03) / residual(r0 = 2e-03) in [6, 12] (r0^3 gives 8)  8.20
+PASS target 0.5: residual(r0 = 2e-03) / residual(r0 = 1e-03) in [6, 12] (r0^3 gives 8)  10.03
+-- 4. resolution of the a + b/R^2 fit at r0 = 2.5e-5, R = 1e3, 1e4, 1e5 |M|
+   nseg   1500  resid -3.898e-05 -1.528e-06 -1.152e-06  a -1.149e-06
+   nseg   3000  resid -3.791e-05 -4.518e-07 -7.565e-08  a -7.270e-08
+   nseg   6000  resid -3.784e-05 -3.845e-07 -8.395e-09  a -5.445e-09
+   nseg  12000  resid -3.784e-05 -3.803e-07 -4.192e-09  a -1.242e-09
+PASS target 0.5: |a| falls with nseg and |a(12000)| <= 1e-6  -1.24e-09
+== target 0.05  |M| 1999.59
+-- 1. cutoff scan (rmax 2.6e7)
+   R       2597  R/|M|       1.3  resid  8.318e+02  resid R^2/M^3  7.017e-01
+   R       8156  R/|M|      4.08  resid  1.302e+01  resid R^2/M^3  1.083e-01
+   R  2.582e+04  R/|M|      12.9  resid -3.626e+00  resid R^2/M^3 -3.023e-01
+   R  8.175e+04  R/|M|      40.9  resid -5.809e-01  resid R^2/M^3 -4.855e-01
+   R  2.588e+05  R/|M|       129  resid -6.067e-02  resid R^2/M^3 -5.083e-01
+   R  8.194e+05  R/|M|       410  resid -9.145e-04  resid R^2/M^3 -7.679e-02
+   R  2.594e+06  R/|M|   1.3e+03  resid  5.307e-03  resid R^2/M^3  4.466e+00
+   R  8.212e+06  R/|M|  4.11e+03  resid  5.935e-03  resid R^2/M^3  5.007e+01
+   R    2.6e+07  R/|M|   1.3e+04  resid  5.999e-03  resid R^2/M^3  5.072e+02
+-- 2. resolution and tolerance at R = 2.6e6
+   nseg  1500  resid  4.87870e-03  G 289112.14  W- 295395.47
+   nseg  3000  resid  5.33571e-03  G 289112.16  W- 295395.49
+   nseg  6000  resid  5.36427e-03  G 289112.16  W- 295395.49
+   rtol 1e-10  resid  5.33084e-03
+   rtol 1e-12  resid  5.33571e-03
+   rtol 1e-13  resid  5.33574e-03
+-- 3. start radius r0 at R = 2.6e6
+   r0 4.0e-03  resid  3.87420e-01  Mk-Madm  1.0605e-01  Komar core 1.078e-01  Madm -1999.59058857  J 1.832556
+   r0 2.0e-03  resid  4.77734e-02  Mk-Madm  1.1661e-02  Komar core 1.348e-02  Madm -1999.59014327  J 1.832555
+   r0 1.0e-03  resid  5.33571e-03  Mk-Madm -1.3924e-04  Komar core 1.686e-03  Madm -1999.59011395  J 1.832555
+   r0 5.0e-04  resid  3.14245e-05  Mk-Madm -1.6144e-03  Komar core 2.107e-04  Madm -1999.59011209  J 1.832555
+   r0 2.5e-04  resid -6.31602e-04  Mk-Madm -1.7987e-03  Komar core 2.634e-05  Madm -1999.59011204  J 1.832555
+   r0 2.5e-05  resid -7.26221e-04  Mk-Madm -1.8251e-03  Komar core 2.634e-08  Madm -1999.59011226  J 1.832555
+PASS target 0.05: residual(r0 = 4e-03) / residual(r0 = 2e-03) in [6, 12] (r0^3 gives 8)  8.11
+PASS target 0.05: residual(r0 = 2e-03) / residual(r0 = 1e-03) in [6, 12] (r0^3 gives 8)  8.95
+-- 4. resolution of the a + b/R^2 fit at r0 = 2.5e-5, R = 1e3, 1e4, 1e5 |M|
+   nseg   1500  resid -2.645e-03 -1.467e-03 -1.455e-03  a -1.455e-03
+   nseg   3000  resid -1.282e-03 -1.028e-04 -9.102e-05  a -9.094e-05
+   nseg   6000  resid -1.186e-03 -1.755e-05 -5.764e-06  a -5.685e-06
+   nseg  12000  resid -1.175e-03 -1.217e-05 -4.357e-07  a -3.568e-07
+PASS target 0.05: |a| falls with nseg and |a(12000)| <= 1e-6  -3.57e-07
+mutation: None
+all diagnosis checks passed
+exit 0
+
+# --mutate=r0: exit 1
+FAIL target 0.5: residual(r0 = 4e-03) / residual(r0 = 2e-03) in [6, 12] (r0^3 gives 8)  1.02
+FAIL target 0.5: residual(r0 = 2e-03) / residual(r0 = 1e-03) in [6, 12] (r0^3 gives 8)  1.00
+FAIL target 0.5: |a| falls with nseg and |a(12000)| <= 1e-6  1.00e-03
+FAIL target 0.05: |a| falls with nseg and |a(12000)| <= 1e-6  1.00e-03
+FAILED: 0.5 0.004/0.002; 0.5 0.002/0.001; 0.5 nseg scan; 0.05 nseg scan

@@ -1,0 +1,13 @@
+Lambda     0.1  phi(0) 7.13121  Lambda phi(0)^2    5.085  V(phi(0)) +3.9226e+01  M -2.3859e+01  ok
+Lambda     0.3  phi(0) 5.09014  Lambda phi(0)^2    7.773  V(phi(0)) +3.7393e+01  M -3.6845e+00  ok
+Lambda     0.5  phi(0) 4.35754  Lambda phi(0)^2    9.494  V(phi(0)) +3.5575e+01  M -1.8518e+00  ok
+Lambda       1  phi(0) 3.47885  Lambda phi(0)^2   12.102  V(phi(0)) +3.0566e+01  M -8.2149e-01  ok
+Lambda       2  phi(0) 2.69727  Lambda phi(0)^2   14.550  V(phi(0)) +2.2827e+01  M -3.9196e-01  ok
+Lambda       3  phi(0) 2.28835  Lambda phi(0)^2   15.710  V(phi(0)) +1.7948e+01  M -2.5620e-01  ok
+Lambda      10  phi(0) 1.33268  Lambda phi(0)^2   17.760  V(phi(0)) +6.9978e+00  M -7.5589e-02  ok
+Lambda      50  phi(0) 0.609823  Lambda phi(0)^2   18.594  V(phi(0)) +1.5428e+00  M -1.5222e-02  ok
+Lambda     100  phi(0) 0.43247  Lambda phi(0)^2   18.703  V(phi(0)) +7.8100e-01  M -7.5634e-03  ok
+Lambda    1000  phi(0) 0.13712  Lambda phi(0)^2   18.802  V(phi(0)) +7.8977e-02  M -7.5304e-04  ok
+Lambda phi(0)^2 in [5.09, 18.80]
+mutation: None
+exit 0

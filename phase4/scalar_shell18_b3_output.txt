@@ -1,0 +1,36 @@
+-- (a) planted phantom member (q0=8, x0=1, w=0.1): y' = -mu w
+PASS planted y' = -mu w  max rel err 1.05e-09 (limit 1e-6)
+PASS planted int mu w dr = y(0) - y(end)  residual -2.94e-11 vs scale int|mu w| 2.727e-01
+PASS planted y(end) -> 0 (AF)  y(end)/max|y| = 7.3e-15
+   planted: int mu w dr = -7.7170e-04 (V takes both signs, so mu changes sign: min V -0.353)
+-- (b) §3(b) rows: regular-centre solution of the conservation law for mu = -mu_minus
+PASS row |M|=0.1: regular-centre solve  The solver successfully reached the end of the integration interval.
+PASS row |M|=0.1: areal radius monotone (f > 1/2, dr/drho = psi^2 f)  min f = 1.0000, data m' check 7.8e-09
+PASS row |M|=0.1: w > 0 on the whole grid  min w/(N r) = 2.0000
+PASS row |M|=0.1: y(end) > 0 (not AF)  y(end) = 1.8029e-02
+PASS row |M|=0.1: y(end) = int(-mu) w dr  y(end) 1.802939e-02 vs integral 1.802939e-02, rel diff 4.4e-10 (limit 1e-5)
+   psi_min = 0.950, N(end)/N(0) = 1.793 (N grows like ln r when y(end) != 0)
+PASS row |M|=1.0: regular-centre solve  The solver successfully reached the end of the integration interval.
+PASS row |M|=1.0: areal radius monotone (f > 1/2, dr/drho = psi^2 f)  min f = 1.0000, data m' check 7.8e-08
+PASS row |M|=1.0: w > 0 on the whole grid  min w/(N r) = 2.0000
+PASS row |M|=1.0: y(end) > 0 (not AF)  y(end) = 7.9293e-01
+PASS row |M|=1.0: y(end) = int(-mu) w dr  y(end) 7.929335e-01 vs integral 7.929335e-01, rel diff 8.3e-10 (limit 1e-5)
+   psi_min = 0.501, N(end)/N(0) = 28.65 (N grows like ln r when y(end) != 0)
+PASS row |M|=1.8: regular-centre solve  The solver successfully reached the end of the integration interval.
+PASS row |M|=1.8: areal radius monotone (f > 1/2, dr/drho = psi^2 f)  min f = 1.0000, data m' check 1.4e-07
+PASS row |M|=1.8: w > 0 on the whole grid  min w/(N r) = 2.0000
+PASS row |M|=1.8: y(end) > 0 (not AF)  y(end) = 4.0631e+01
+PASS row |M|=1.8: y(end) = int(-mu) w dr  y(end) 4.063088e+01 vs integral 4.063088e+01, rel diff 7.0e-08 (limit 1e-5)
+   psi_min = 0.102, N(end)/N(0) = 1188 (N grows like ln r when y(end) != 0)
+PASS row |M|=1.95: regular-centre solve  The solver successfully reached the end of the integration interval.
+PASS row |M|=1.95: areal radius monotone (f > 1/2, dr/drho = psi^2 f)  min f = 1.0000, data m' check 1.5e-07
+PASS row |M|=1.95: w > 0 on the whole grid  min w/(N r) = 2.0000
+PASS row |M|=1.95: y(end) > 0 (not AF)  y(end) = 6.4485e+02
+PASS row |M|=1.95: y(end) = int(-mu) w dr  y(end) 6.448503e+02 vs integral 6.448505e+02, rel diff 1.7e-07 (limit 1e-5)
+   psi_min = 0.027, N(end)/N(0) = 1.828e+04 (N grows like ln r when y(end) != 0)
+mutation: None
+all B3 checks passed
+exit 0
+mutation runs (each must exit 1):
+  --mutate=weight  exit 1 (3 FAIL lines)
+  --mutate=flipmu  exit 1 (11 FAIL lines)

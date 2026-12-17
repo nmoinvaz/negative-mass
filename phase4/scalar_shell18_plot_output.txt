@@ -1,0 +1,21 @@
+series                               psi_min  1/psi_min    |M|/E-
+section 3(b) shells (mu <= 0)         0.9501      1.053     1.050
+section 3(b) shells (mu <= 0)         0.5012      1.995     1.940
+section 3(b) shells (mu <= 0)         0.1022      9.785     7.840
+section 3(b) shells (mu <= 0)         0.0274     36.496    18.260
+static, V >= 0, best of search        0.8921      1.121     1.057
+static, V >= 0, best of search        0.6905      1.448     1.209
+static, V >= 0, best of search        0.4878      2.050     1.388
+static, V >= 0, best of search        0.2819      3.547     1.577
+static, V >= 0, best of search        0.1880      5.318     1.673
+static, V >= 0, best of search        0.1416      7.060     1.722
+static, V >= 0, best of search        0.0953     10.498     1.773
+static, V >= 0, best of search        0.0466     21.443     1.833
+static, V >= 0, V not monotone        0.0932     10.734     1.777
+static, V >= 0, one V scaled          0.8585      1.165     1.028
+static, V >= 0, one V scaled          0.8141      1.228     1.059
+static, V >= 0, one V scaled          0.7466      1.339     1.110
+static, V >= 0, one V scaled          0.6357      1.573     1.202
+static, V >= 0, one V scaled          0.4363      2.292     1.390
+static, V >= 0, one V scaled          0.0552     18.118     1.808
+wrote /home/nathan/Source/negative-mass-raw/I18-rpi5/scalar_shell18_J_vs_compression.svg

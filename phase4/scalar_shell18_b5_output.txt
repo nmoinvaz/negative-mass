@@ -1,0 +1,20 @@
+eps = +1 (canonical):
+    121  K < 0 or 1 - 2m/r <= 0
+     79  solver stopped (horizon, N -> 0 or overflow)
+eps = -1 (phantom):
+     79  solver stopped (horizon, N -> 0 or overflow)
+     63  K < 0 or 1 - 2m/r <= 0
+     52  valid
+      6  lapse not flat at the end
+   valid member: M_adm -8.9322e-02, M_komar -8.9322e-02, E- 1.1363e-01, psi_min 0.991
+   valid member: M_adm -7.8408e-02, M_komar -7.8408e-02, E- 9.6922e-02, psi_min 0.994
+   valid member: M_adm -2.0465e-01, M_komar -2.0465e-01, E- 2.2231e-01, psi_min 0.981
+   valid member: M_adm -1.1787e-01, M_komar -1.1787e-01, E- 1.3804e-01, psi_min 0.990
+   valid member: M_adm -5.0194e-01, M_komar -5.0194e-01, E- 6.2147e-01, psi_min 0.953
+canonical outcome on the profiles where the phantom member is valid: {'K < 0 or 1 - 2m/r <= 0': 52}
+PASS canonical: 0 valid of 200 (required 0)
+PASS phantom: 52 valid of 200 (required >= 1)
+mutation: None
+exit 0
+mutation runs (each must exit 1):
+  --mutate=eps  exit 1 (2 FAIL lines)

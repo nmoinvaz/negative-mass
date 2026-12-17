@@ -1,0 +1,30 @@
+-- member phantom-A: q0=2.0 x0=1.0 w=0.1 s=+1
+   M = c/3 = -0.11458758, a = r'(0) = 0.66034, V range [-0.0597, 0.1160]
+PASS phantom-A m  max rel err 1.57e-10 (limit 1e-6)
+PASS phantom-A N  max abs err 2.63e-11 (limit 1e-6)
+PASS phantom-A K  max rel err 1.77e-10 (limit 1e-5)
+PASS phantom-A convergence  m error 2.41e-09 at 10000 nodes vs 1.57e-10 at 20000
+PASS phantom-A M_adm  M_adm -0.11458758 vs c/3 -0.11458758, rel diff 2.7e-10
+   (Komar over the same data, start at x = 0.05 so the core is missing: -0.114535; not tested)
+-- member phantom-B: q0=8.0 x0=1.0 w=0.1 s=+1
+   M = c/3 = -0.23395572, a = r'(0) = 0.31057, V range [-0.3530, 0.9947]
+PASS phantom-B m  max rel err 3.75e-11 (limit 1e-6)
+PASS phantom-B N  max abs err 2.48e-11 (limit 1e-6)
+PASS phantom-B K  max rel err 1.46e-10 (limit 1e-5)
+PASS phantom-B convergence  m error 6.43e-10 at 10000 nodes vs 3.75e-11 at 20000
+PASS phantom-B M_adm  M_adm -0.23395572 vs c/3 -0.23395572, rel diff 7.8e-11
+   (Komar over the same data, start at x = 0.05 so the core is missing: -0.233855; not tested)
+-- member canonical: q0=2.0 x0=1.0 w=0.1 s=-1
+   M = c/3 = 0.32087690, a = r'(0) = 1.95512, V range [-0.0492, 0.0362]
+PASS canonical m  max rel err 1.17e-11 (limit 1e-6)
+PASS canonical N  max abs err 4.38e-12 (limit 1e-6)
+PASS canonical K  max rel err 4.20e-11 (limit 1e-5)
+PASS canonical convergence  m error 6.68e-10 at 10000 nodes vs 1.17e-11 at 20000
+PASS canonical M_adm  M_adm 0.32087690 vs c/3 0.32087690, rel diff 1.5e-10
+   (Komar over the same data, start at x = 0.05 so the core is missing: 0.320680; not tested)
+mutation: None
+all B2 checks passed
+exit 0
+mutation runs (each must exit 1):
+  --mutate=ndot  exit 1
+  --mutate=gsrc  exit 1
