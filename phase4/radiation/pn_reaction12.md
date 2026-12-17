@@ -120,8 +120,12 @@ typed v6 energy (3PN plus the 2.5PN Schott term), E_rest = μ1 + μ2 + E_typed.
 
 ### 5.1 Definitions
 
-- **Rigid δ.** δ_rig(ε) solves a₁ − a₂ = 0 at v = 0 for the typed conservative part (every reaction term is odd in the
-  velocities, so none enters at v = 0). Phase 3's value δ = ε/(1 − ε) is printed beside it. "Rigid" below means δ_rig.
+- **Rigid δ (amended 2026-12-17 03:05 PST, after the first control run).** δ_rig solves E_rest(0) = μ₁ + μ₂ + E_typed = 0 at
+  v = 0, r = d₀ (the rigid pair, E_tot = 0, as t1 stated). The first control run took "rigid" to mean a₁ = a₂ at v = 0, which
+  is a Bell pair (equal lab accelerations, proper separation growing as d₀(1 + A²τ²/2)); it gave δ ≈ 2ε instead of ε,
+  d/d₀ = 1.18 at τ = 5.8 for ε = 0.1, and Λ ~ 10²–10³. That run is an error of mine in the definition, not a result of the
+  control; its output is kept in RAW as `checks/ctl_run1_bell.txt` (`--rigid=bell`). N, C and H are unchanged.
+  Phase 3's δ = ε/(1 − ε) is printed beside the typed root.
 - **Rest frame and E_rest.** At each sample the data are boosted exactly to V = (v1 + v2)/2, per-body simultaneity solved
   on the dense output (t'_a = γ(t − V z_a), common t'), velocities composed relativistically. E_rest = E evaluated on the
   boosted data. τ = ∫ (√(1−v1²) + √(1−v2²))/2 dt in the near-rest segment frames; η = Σ atanh V_k over the reboosts.
@@ -136,7 +140,7 @@ typed v6 energy (3PN plus the 2.5PN Schott term), E_rest = μ1 + μ2 + E_typed.
 - **C (control, the form t1 accepted).** The leading loss matches −L₀ and the residual scales as m/d: R_c = |Λ_on − 1|
   satisfies R_c ≤ 5ε at each ε and f, and the log-slope of R_c against ε over the three values lies in [0.8, 1.2].
 - **H (reboost).** The reboost threshold V_thr = 0.02 against 0.01: |Λ_on(V_thr) − Λ_on(V_thr/2)| ≤ 0.02 at each ε and f.
-- **PT1 (planted truth for the reboost chain, before any ± data; amended 2026-12-17 02:50 PST, before any run of the chain
+- **PT1 (planted truth for the reboost chain, before any ± data; amended 2026-12-17 02:29 PST, before any run of the chain
   code).** The first draft boosted the data to lab speed 0.6. That is void: the typed equations are a PN series, valid only
   near rest, and the chain never boosts by more than V_thr. The test instead forces many small reboosts. Positive masses 0.6
   and 0.4, orbit in the x–z plane (boosts along z mix simultaneity), circular in the CM frame at G m/r = 0.01 from the typed
