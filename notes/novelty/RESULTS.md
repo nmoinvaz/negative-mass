@@ -177,13 +177,16 @@ Note on INSPIRE: `refersto:arxiv:<id>` returns garbage for some IDs (about 25k u
   - "no 1PN correction to the proper midpoint acceleration", checked to O(V²);
   - the velocity-dependent formulas;
   - the signed E, P, J and G integrals and the centre-of-energy argument for E_tot = 0;
-  - the application to Shirokov: E_tot > 0 implies contraction, and 1PN cannot produce a·d²/M̄ ≈ 1.08.
+  - the application to Shirokov: E_tot > 0 implies contraction (1PN: d changes by −0.0155 over t ≤ 200), but both versions
+    report d growing (v1 +0.013; v2 +0.005 between cores, +0.015 proper), a sign disagreement that is open. 1PN cannot produce
+    v1's a·d²/M̄ ≈ 1.08; v2 gives 1.01 ± 0.01 at N = 256, so in v2 there is no excess to explain (#83,
+    [`shirokov_v2_83.md`](shirokov_v2_83.md)).
 - Ivanov's derivation is heuristic about the μ²/D³ term, so an EIH confirmation has some value. It is a modest addition.
 
 **Recommended framing.**
 - Do **not** claim the rigidity condition or the separation law as new. Write "we recover, from the EIH Lagrangian with signed masses, the relations obtained by Ivanov [Phys. Usp. 55, 1232 (2012)] from energy–momentum conservation", and credit Forward 1990 and Bondi 1957 for the qualitative statement.
 - Claim the first-principles derivation and its use to diagnose Shirokov's runs.
-- Shirokov's v1 "mass ladder" flips at ratio 0.995 against a predicted 1.000 (±0.03); the word "ladder" and the 0.995 are not in v2, which lists unequal-mass runs |M₋|/M₊ = 0.60, 0.80, 1.33 in its run table. Recheck in #83 before the footnote is kept. The 1PN / Ivanov prediction is 1 + μ₊/d ≈ 1.0014.
+- Shirokov's v1 "mass ladder" flips at ratio 0.995 against a predicted 1.000 (±0.03); the word "ladder" and the 0.995 are not in v2, which lists unequal-mass runs |M₋|/M₊ = 0.60, 0.80, 1.33 in its run table. #83: v1 0.995 ± 0.03, v2 0.99 ± 0.02 (§V.6, Fig. 8), both consistent with the prediction; the footnote stands with the v2 value. The 1PN / Ivanov prediction is 1 + μ₊/d ≈ 1.0014.
 
 ## D. Witten-type bounds (brief re-check, 2024–2026)
 
