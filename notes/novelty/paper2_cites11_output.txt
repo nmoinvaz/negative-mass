@@ -1,0 +1,143 @@
+# python3 notes/novelty/paper2_cites11.py --raw <raw folder>   (2026-12-17, rpi5; raw folder negative-mass-raw/I11-rpi5)
+R1  citations against the bibliography
+   ok   R1.0 bibliography parsed: 29 bibitems
+   ok   R1.1 every \cite key is a \bibitem: []
+   ok   R1.2 every \bibitem is cited: []
+   ok   R1.3 the five new keys are cited: []
+R2  new entries against the record
+   ok   R2.0 the REFS block holds exactly the five new keys: ['Bernal2026', 'Dzh2008', 'Dzh2014', 'Dzh2016', 'LP2023']
+   ok   R2 Dzh2008    arXiv:0805.3211  07 094 (2008)
+   ok   R2 Dzh2014    arXiv:1409.6978  90 124038 (2014)
+   ok   R2 Dzh2016    arXiv:1606.07304  94 024004 (2016)
+   ok   R2 Bernal2026 arXiv:2603.04400  113 104041 (2026)
+   ok   R2 LP2023     arXiv:1202.5809  26 1 (2023)
+R3  raw API responses against the record and the bibitems
+   ok   R3 Dzh2008    arXiv, INSPIRE, Crossref
+   ok   R3 Dzh2014    arXiv, INSPIRE, Crossref
+   ok   R3 Dzh2016    arXiv, INSPIRE, Crossref
+   ok   R3 Bernal2026 arXiv, INSPIRE, Crossref
+   ok   R3 LP2023     arXiv, INSPIRE, Crossref
+S1  quoted needles in the e-print TeX
+   ok   S1 S01 Dzh2008    line 132 
+   ok   S1 S02 Dzh2008    line 119 
+   ok   S1 S03 Dzh2008    line 43  
+   ok   S1 S04 Dzh2016    line 390 
+   ok   S1 S05 Dzh2016    line 1064
+   ok   S1 S06 Dzh2016    line 1065
+   ok   S1 S07 Dzh2016    line 1068
+   ok   S1 S08 Dzh2016    line 389 
+   ok   S1 S09 Dzh2014    line 232 
+   ok   S1 S10 Dzh2014    line 248 
+   ok   S1 S11 Dzh2014    line 90  
+   ok   S1 S12 Bernal2026 line 152 
+   ok   S1 S13 Bernal2026 line 158 
+   ok   S1 S14 Bernal2026 line 397 
+   ok   S1 S15 Bernal2026 line 366 
+   ok   S1 S16 Bernal2026 line 445 
+   ok   S1 S17 Dzh2014    line 256 
+S2  TeX sources against the recorded hashes
+   ok   S2 eprint_0805.3211/JHEP-2008.tex
+   ok   S2 eprint_1409.6978/pap.tex
+   ok   S2 eprint_1606.07304/compactObjects-v14.tex
+   ok   S2 eprint_2603.04400/main.tex
+
+all checks passed
+# exit=0
+
+# python3 notes/novelty/paper2_cites11.py   (without --raw: R1, R2 only)
+R1  citations against the bibliography
+   ok   R1.0 bibliography parsed: 29 bibitems
+   ok   R1.1 every \cite key is a \bibitem: []
+   ok   R1.2 every \bibitem is cited: []
+   ok   R1.3 the five new keys are cited: []
+R2  new entries against the record
+   ok   R2.0 the REFS block holds exactly the five new keys: ['Bernal2026', 'Dzh2008', 'Dzh2014', 'Dzh2016', 'LP2023']
+   ok   R2 Dzh2008    arXiv:0805.3211  07 094 (2008)
+   ok   R2 Dzh2014    arXiv:1409.6978  90 124038 (2014)
+   ok   R2 Dzh2016    arXiv:1606.07304  94 024004 (2016)
+   ok   R2 Bernal2026 arXiv:2603.04400  113 104041 (2026)
+   ok   R2 LP2023     arXiv:1202.5809  26 1 (2023)
+R3, S1, S2  NOT RUN: no --raw folder given
+
+all checks passed
+# exit=0
+
+# python3 notes/novelty/paper2_cites11.py --raw <raw folder> --mutate=dropbib   (each mutation must exit 1)
+R1  citations against the bibliography
+  FAIL  R1.1 every \cite key is a \bibitem: ['Dzh2014']
+R2  new entries against the record
+  FAIL  R2 Dzh2014: row True, bibitem False
+R3  raw API responses against the record and the bibitems
+  FAIL  R3 Dzh2014: no row or bibitem
+S1  quoted needles in the e-print TeX
+S2  TeX sources against the recorded hashes
+
+FAILED: 3 check(s): R1.1 every \cite key is a \bibitem, R2 Dzh2014, R3 Dzh2014
+# exit=1
+
+# python3 notes/novelty/paper2_cites11.py --raw <raw folder> --mutate=dropcite   (each mutation must exit 1)
+R1  citations against the bibliography
+  FAIL  R1.2 every \bibitem is cited: ['Dzh2016']
+  FAIL  R1.3 the five new keys are cited: ['Dzh2016']
+R2  new entries against the record
+R3  raw API responses against the record and the bibitems
+S1  quoted needles in the e-print TeX
+S2  TeX sources against the recorded hashes
+
+FAILED: 2 check(s): R1.2 every \bibitem is cited, R1.3 the five new keys are cited
+# exit=1
+
+# python3 notes/novelty/paper2_cites11.py --raw <raw folder> --mutate=unverified   (each mutation must exit 1)
+R1  citations against the bibliography
+R2  new entries against the record
+  FAIL  R2 Bernal2026 arXiv:2603.04400  113 104041 (2026): verified in 'unverified'
+R3  raw API responses against the record and the bibitems
+S1  quoted needles in the e-print TeX
+S2  TeX sources against the recorded hashes
+
+FAILED: 1 check(s): R2 Bernal2026 arXiv:2603.04400  113 104041 (2026)
+# exit=1
+
+# python3 notes/novelty/paper2_cites11.py --raw <raw folder> --mutate=badvol   (each mutation must exit 1)
+R1  citations against the bibliography
+R2  new entries against the record
+  FAIL  R2 Bernal2026 arXiv:2603.04400  113 104041 (2026): bibitem does not print \textbf{113}, 104041 (2026)
+R3  raw API responses against the record and the bibitems
+S1  quoted needles in the e-print TeX
+S2  TeX sources against the recorded hashes
+
+FAILED: 1 check(s): R2 Bernal2026 arXiv:2603.04400  113 104041 (2026)
+# exit=1
+
+# python3 notes/novelty/paper2_cites11.py --raw <raw folder> --mutate=badraw   (each mutation must exit 1)
+R1  citations against the bibliography
+R2  new entries against the record
+R3  raw API responses against the record and the bibitems
+  FAIL  R3 Bernal2026 arXiv, INSPIRE, Crossref: INSPIRE publication_info [('113', '104041', '2026')]; Crossref article 104041
+S1  quoted needles in the e-print TeX
+S2  TeX sources against the recorded hashes
+
+FAILED: 1 check(s): R3 Bernal2026 arXiv, INSPIRE, Crossref
+# exit=1
+
+# python3 notes/novelty/paper2_cites11.py --raw <raw folder> --mutate=badneedle   (each mutation must exit 1)
+R1  citations against the bibliography
+R2  new entries against the record
+R3  raw API responses against the record and the bibitems
+S1  quoted needles in the e-print TeX
+  FAIL  S1 S14 Bernal2026 line 397 : needle at lines []
+S2  TeX sources against the recorded hashes
+
+FAILED: 1 check(s): S1 S14 Bernal2026 line 397 
+# exit=1
+
+# python3 notes/novelty/paper2_cites11.py --raw <raw folder> --mutate=badhash   (each mutation must exit 1)
+R1  citations against the bibliography
+R2  new entries against the record
+R3  raw API responses against the record and the bibitems
+S1  quoted needles in the e-print TeX
+S2  TeX sources against the recorded hashes
+  FAIL  S2 eprint_0805.3211/JHEP-2008.tex: sha256 c56076339e5bb998b1fd39bcd6210f64725a48860dd79e784be677db606beb69
+
+FAILED: 1 check(s): S2 eprint_0805.3211/JHEP-2008.tex
+# exit=1
