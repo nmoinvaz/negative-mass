@@ -17,9 +17,10 @@ normalized side. For g > 0 (class P) and for g < 0 with f > 1 (class B), Σ < 0 
 even order, with no sign change. η_z exists if ηF′/F drops below −2/((η² + 1)(η² + 2)) before the end, in particular before every F → 0 end.
 So the obstruction is exact: a tangential zero on the surface Z₂ of N = 0, at a simple zero of φ₂.
 
-On #374's 376 sides, the 90 class A sides are its 90 F → 0 ends. Each has exactly one η_z, located by route A and route C within ZZ_ROUTE.
-At η_z, |Σ|/scale is at most ZZ_SIGA on route A and ZZ_SIGC on route C. On the 286 class P and B sides the margin max Σ/scale is
-at most ZZ_MAXPB, and it is at least ZZ_MINALL on every side.
+On #374's 376 sides, the 90 class A sides are its 90 F → 0 ends. Each has exactly one η_z, located by route A and route C within 1.5e-13.
+At η_z, |Σ|/scale is at most 3.5e-15 on route A and 1.4e-27 on route C. On the 286 class P and B sides the margin max Σ/scale is
+between −0.99994 and −1.70e-2. One declared check fails: `members_A` on 10 class A sides, where the place of the flat maximum of
+Σ/scale lies 1.4e-8 to 2.1e-8 (relative) from the zero of φ₂, outside its 1e-8 bar (§4).
 
 | question | answer | status |
 |---|---|---|
@@ -28,8 +29,8 @@ at most ZZ_MAXPB, and it is at least ZZ_MINALL on every side.
 | F′ = 0 on a member | never on its real-analytic interval J: F′ = 0 forces N_F″ = 0 (sharpens #374 Lemma 1) | **proved**; **checked symbolically** (`zeros`) |
 | Σ on J, class P (normalized g > 0) and B (g < 0, f > 1) | Σ < 0 on all of J (Theorem 2 (i), (ii)) | **proved** from `lead0` (**checked symbolically**) and #185 §3 |
 | Σ on J, class A (g < 0, 0 < f < 1) | Σ < 0 on J except at most one point η_z = the zero of φ₂, where Σ has a zero of even order (Theorem 2 (iii)); η_z exists before every F → 0 end | **proved** (the F → 0 ends are #374's **numerical evidence**) |
-| η_z on #374's 90 class A sides | one zero of φ₂ on each, route A (#374's scipy flow) and route C (the crate) within ZZ_ROUTE; \|Σ\|/scale there ≤ ZZ_SIGA (A, double), ≤ ZZ_SIGC (C, 40 digits on double-double states) | **numerical evidence** (`members_A`, `routes_z2`) |
-| margin max Σ/scale on 376 sides | class P ZZ_P, class B ZZ_B (largest of the two classes ZZ_MAXPB); class A 0 to roundoff (ZZ_A) at η_z | **numerical evidence** (`members_A`) |
+| η_z on #374's 90 class A sides | one zero of φ₂ on each, route A (#374's scipy flow) and route C (the crate) within 1.5e-13; \|Σ\|/scale there ≤ 3.5e-15 (A, double), ≤ 1.4e-27 (C, 40 digits on double-double states); \|η_z\| from 3.3e-4 to 3.53, 0.18 to 0.67 of \|η_end\| | **numerical evidence** (`routes_z2` passes; `members_A` **FAILS** on 10 sides, the place of the flat maximum, §4) |
+| margin max Σ/scale on 376 sides | class P −0.99994 to −1.88e-2, class B −0.977 to −1.70e-2; class A −3.5e-15 to +2.3e-15 (0 to roundoff) at η_z | **numerical evidence** (`members_A`) |
 | planted tangential zero through the same margin code | found at 2.8e-16 within 9.2e-10 of the planted η = 1/2; the two near misses match the 50-digit maxima to 2e-7 relative | **numerical evidence** against exact truth (`planted_tangent`) |
 
 ## 1. Variables and two identities
@@ -128,9 +129,33 @@ dΣ/dη (F‴ from N) and by a bounded Brent search. φ₂'s sign changes on the
 φ₂'s sign changes are bisected with crate walks to 10⁻¹³ relative, and Σ/scale is evaluated at 40 digits on the crate's state there.
 A and C share N, Σ, φ₂ and the start (f, g, −g²/f). They do not share the integrators or the locators.
 
-ZZ_TABLE
+Margins (`checks_01.log`, the stdout of record, has the 376 rows):
 
-ZZ_ZEROS
+| class | end (route A, #374's labels) | sides | min margin | median | max margin |
+|---|---|---|---|---|---|
+| P | fold | 92 | −0.874 | −0.420 | −1.88e-2 |
+| P | a₃ → 0 | 30 | −0.99994 | −0.9994 | −0.991 |
+| P | none to 200 | 66 | −0.159 | −0.116 | −1.96e-2 |
+| B | fold | 10 | −0.613 | −4.58e-2 | −1.70e-2 |
+| B | a₃ → 0 | 80 | −0.977 | −0.661 | −0.103 |
+| B | other | 8 | −0.209 | −0.152 | −5.66e-2 |
+| A | F → 0 | 90 | −3.5e-15 | 4.4e-17 | 2.3e-15 |
+
+The smallest P and B margins are at the fold ends of (0.5, ±0.01) and their mirrors (−1.88e-2, at the fold) and inside the fold sides of (8, ∓30)
+(−1.70e-2 at 0.64 of η_end). Route A's N drift is at most 3.8e-13 on all sides. q sign F(0) < 0 and the predicted sign of ℓ₁ hold on every class A and B
+sample with |η| ≥ 1e-4 and |F″| ≤ 10⁶.
+
+φ₂ zeros: every class A side has exactly one, before its F → 0 end, and route C finds the same one on all 90 sides (worst |η_A − η_C| = 1.5e-13).
+The 98 class B sides also have one zero of φ₂ each, with Σ/scale between −0.98 and −0.017 there: in region ℓ₁ < 0 a zero of φ₂ is not on Z₂.
+On (0.5, −1), plus side, route C gives Σ = −2.07e-8, −2.07e-10, −2.07e-12 at η_z(1 ± 10⁻⁴, 10⁻⁵, 10⁻⁶), so the zero has order 2 there
+(`dev/S_near_z_dev.log`, numerical evidence).
+
+**`members_A` fails as declared, on 10 of the 90 class A sides**: (0.5, −0.01), (−0.5, 0.01), (0.6, −0.03), (0.8, −0.03), (0.75, −0.01) on the plus
+side and their mirrors. There the margin's place lies 4.0e-8 to 6.1e-8 (relative 1.4e-8 to 2.1e-8) from the zero of φ₂, against a bar of 1e-8.
+The margin there is −2.3e-15 to +1.0e-15, and Σ/scale at the φ₂ zero is −2.5e-15 to +1.1e-15, both roundoff. These are the sides with |g| ≤ 0.03,
+η_z ≈ 2.2 to 3.5, where Σ/scale is flattest. Near a double zero Σ/scale ≈ −C(η − η_z)², so its argmax is fixed only to about (ε/C)^½. The bar
+asked of the margin's place what only the φ₂ locator gives, which agrees with route C to 1.5e-13. Every other criterion of `members_A` is met on
+all 376 sides.
 
 ## 5. Planted truth and controls
 
@@ -167,11 +192,32 @@ Not covered: (1) whether η_z exists on class A members whose J ends before φ�
 (2) Past the end of J: past an a₃ → 0 end (#420), past |η| = 200 (#421). Theorem 1 holds there too, but Theorem 2's steps use J.
 (3) The F(0) = ±1 families and the even solution (#349). Theorem 1 covers any real solution, but the start of Theorem 2 (Lemma C) does not.
 (4) What S = O₊ + O₋ does at η_z. L₁ = (S₀₁/S₁₁, 1, 0) has a pole where S₁₁ = 0 (#374 §1), so S may have a pole of even order there. #374's
-`S_scan` classifies only sign changes and would not see it. ZZ_SPOLE
+`S_scan` classifies only sign changes and would not see it. On one side, (0.5, −1) plus, S at 40 digits on the crate's states is −173.54 at
+η_z(1 ± 10⁻⁶) and −175.8, −171.4 at η_z(1 ± 10⁻²): finite, with no pole (`dev/S_near_z_dev.log`). The other 89 sides are not tested.
 
 ## 7. Proposed text for `conical_degeneration.md` (not applied)
 
-ZZ_PROPOSED
+#374's recommended task 3 is in its closing comment, not in the note. The note's cells that it changes:
+
+1. **Answer**, first paragraph: replace "F′ = 0 and S₁₁ = 0 (so w² ≤ 0) occur on none of the 376 member-sides before it." with "F′ = 0 occurs at
+   no point of a member's real-analytic interval (it forces ∂N/∂F″ = 0), w² < 0 occurs at no real point of N = 0, and S₁₁ = 0 occurs only as a
+   tangential zero (w² = 0, no sign change), once on each of the 90 F → 0 sides and on no other side ([`sigma_sign422.md`](sigma_sign422.md), #422)."
+2. **Answer table**, row "first η > 0 and η < 0 where a member degenerates": in the answer cell replace "F′ = 0 and S₁₁ = 0 never occur before it" with
+   "F′ = 0 and w² < 0 never occur (#422, **proved**); S₁₁ = 0 occurs once before the end on each F → 0 side, as a zero of even order of Σ at the zero of
+   φ₂ = ηF′/F + 2/((η² + 1)(η² + 2)) (#422: **proved** for the class, located on the 90 sides by two routes), and on no other side (**proved**)".
+   In the status cell add "; the sign of Σ **proved** (#422)".
+3. **Answer table**, row "where F′ = 0 can occur": replace the answer cell with "at no point of a member's real-analytic interval: N(η, F, 0, F″) =
+   a₃F″³, so N = 0 gives a₃F″ = 0 and ∂N/∂F″ = 3a₃F″² = 0 (#422 Lemma A); Σ = −(FF″η)² there". The status stays **checked symbolically**, with
+   **proved** for the consequence.
+4. **§6 Not covered**, item (3): replace "a tangential zero of Σ (a double zero without a sign change) or of F′ between grid points: … (the planted
+   window of Σ ≥ 0 is 0.021 wide at η = 0.1)" with "a tangential zero of Σ or of F′: settled by #422 ([`sigma_sign422.md`](sigma_sign422.md)). F′ has
+   no zero on J, Σ ≤ 0 at every real point of N = 0, and Σ vanishes on J only at the zero of φ₂ on a side with F(0)F′(0)η < 0 near 0 and |F(0)| < 1:
+   once on each of the 90 F → 0 sides, located there by two routes to 1.5e-13".
+5. **Recommended task 3** (in #374's closing comment, for the record): "Done in #422. Σ ≤ 0 on N = 0 (**proved**). Σ < 0 on the whole interval
+   except one tangential zero on each side with |F(0)| < 1 and F(0)F′(0)η < 0, which every F → 0 end has (**proved**). The margin is reported
+   for all 376 sides, and a planted tangential zero is detected."
+6. The row "S nonzero before η_a except at isolated points" needs no change for (0.5, −1), where S is finite through η_z. The other 89 F → 0
+   sides are not tested (§6 (4)).
 
 ## 8. Record
 
