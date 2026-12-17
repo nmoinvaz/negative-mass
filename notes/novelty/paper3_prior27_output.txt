@@ -1,0 +1,107 @@
+R1  bibliography against the record
+   ok   R1.0 bibliography parsed: 16 bibitems
+   ok   R1.1 every \cite key is a \bibitem: []
+   ok   R1.2 every \bibitem is cited: []
+   ok   R1.3 no row for a key Paper III does not cite: []
+   ok   R1 MT1988        doi:10.1119/1.15620
+   ok   R1 Ellis1973     doi:10.1063/1.1666161
+   ok   R1 Bronnikov1973 inspire:87389
+   ok   R1 GGS2009a      arXiv:0806.0608
+   ok   R1 SH2002        arXiv:gr-qc/0205041
+   ok   R1 GGS2009b      arXiv:0806.1370
+   ok   R1 TS2013        arXiv:1309.2058
+   ok   R1 EST2013       arXiv:1302.6382
+   ok   R1 Choptuik1993  doi:10.1103/PhysRevLett.70.9
+   ok   R1 GMG1996       arXiv:gr-qc/9606072
+   ok   R1 CHM1999       arXiv:gr-qc/9903081
+   ok   R1 MGM2026       arXiv:2609.17207
+   ok   R1 PSLQ1999      doi:10.1090/S0025-5718-99-00995-3
+   ok   R1 GMG2007       arXiv:0711.4620
+   ok   R1 ST2017        arXiv:1706.02070
+   ok   R1 XCY2025       arXiv:2503.07610
+Q1  query table
+   ok   Q1.1 41 rows, dates and counts well formed: []
+   ok   Q1.2 identification query arxiv:1309.2058
+   ok   Q1.2 identification query arxiv:0806.0608
+   ok   Q1.2 identification query arxiv:0806.1370
+   ok   Q1.2 identification query arxiv:1302.6382
+   ok   Q1.3 the three refersto-and rows
+   ok   Q1.4 web, arXiv and INSPIRE sources all present
+T1  citation trails
+   ok   T1 TS13 (recid 1253353) has a trail
+   ok   T1 GGS09a (recid 787230) has a trail
+   ok   T1 GGS09b (recid 787653) has a trail
+   ok   T1 EST13 (recid 1221232) has a trail
+C1  claims of Paper III against the record
+   ok   C1.1 verdicts valid: []
+   ok   C1.2 every claim id C01..C14 present once: []
+   ok   C1.3 tally line equals the table (10 agree, 3 partial, 1 conflict): 14 claims checked, 10 agree, 3 partial (C07, C11, C14), 1 conflict
+   ok   C1.4 conflict C02 is listed in the conflicts section
+   ok   C1.5 C01: 'proved' within two lines of main.tex:56
+   ok   C1.5 C02: 'inflationary' within two lines of main.tex:58
+   ok   C1.5 C03: 'Torii and Shinkai found' within two lines of main.tex:60
+   ok   C1.5 C04: 'becomes faster' within two lines of main.tex:61
+   ok   C1.5 C05: 'no formula' within two lines of main.tex:63
+   ok   C1.5 C06: '2D-8.6' within two lines of main.tex:63
+   ok   C1.5 C07: 'large-$D$ expansion' within two lines of main.tex:64
+   ok   C1.5 C08: 'width' within two lines of main.tex:66
+   ok   C1.5 C09: 'nine or more' within two lines of main.tex:133
+   ok   C1.5 C10: '0.61' within two lines of main.tex:333
+   ok   C1.5 C11: 'does not appear in' within two lines of main.tex:342
+   ok   C1.5 C12: '0.2231a' within two lines of main.tex:380
+   ok   C1.5 C13: 'outside the window' within two lines of main.tex:401
+   ok   C1.5 C14: 'literature we searched' within two lines of main.tex:417
+N1  numbers of claim C06
+   two-point fit: slope 1.99874, intercept -8.5915; 2(D-3) - 4 ln 2 has intercept -8.7726
+   ok   N1.1 slope and intercept equal the record's: slope 1.99874 and intercept −8.59
+   ok   N1.2 intercept supports 'W^2 a^2 ~ 2D - 8.6' to 0.05
+R2  identifiers against the raw INSPIRE and Crossref answers
+   ok   R2 MT1988        recid 269471 and doi:10.1119/1.15620 in refs/MT1988.inspire.json
+   ok   R2 Ellis1973     recid 86797 and doi:10.1063/1.1666161 in refs/Ellis1973.inspire.json
+   ok   R2 Bronnikov1973 recid 87389 and inspire:87389 in refs/Bronnikov1973.inspire.json
+   ok   R2 GGS2009a      recid 787230 and arXiv:0806.0608 in refs/GGS2009a.inspire.json
+   ok   R2 SH2002        recid 586606 and arXiv:gr-qc/0205041 in refs/SH2002.inspire.json
+   ok   R2 GGS2009b      recid 787653 and arXiv:0806.1370 in refs/GGS2009b.inspire.json
+   ok   R2 TS2013        recid 1253353 and arXiv:1309.2058 in refs/TS2013.inspire.json
+   ok   R2 EST2013       recid 1221232 and arXiv:1302.6382 in refs/EST2013.inspire.json
+   ok   R2 Choptuik1993  recid 33714 and doi:10.1103/PhysRevLett.70.9 in refs/Choptuik1993.inspire.json
+   ok   R2 GMG1996       recid 420116 and arXiv:gr-qc/9606072 in refs/GMG1996.inspire.json
+   ok   R2 CHM1999       recid 497094 and arXiv:gr-qc/9903081 in refs/CHM1999.inspire.json
+   ok   R2 MGM2026       recid 3204115 and arXiv:2609.17207 in refs/MGM2026.inspire.json
+   ok   R2 PSLQ1999      doi:10.1090/S0025-5718-99-00995-3 in refs/PSLQ1999.crossref.json
+   ok   R2 GMG2007       recid 768973 and arXiv:0711.4620 in refs/GMG2007.inspire.json
+   ok   R2 ST2017        recid 1603086 and arXiv:1706.02070 in refs/ST2017.inspire.json
+   ok   R2 XCY2025       recid 2898811 and arXiv:2503.07610 in refs/XCY2025.inspire.json
+Q2  query rows against the raw query files
+   ok   Q2 every query row is in the raw files: []
+T2  citer counts against the INSPIRE JSON
+   ok   T2 recid 1253353: record 65, INSPIRE total 65, records held 65
+   ok   T2 recid 787230: record 251, INSPIRE total 251, records held 251
+   ok   T2 recid 787653: record 163, INSPIRE total 163, records held 163
+   ok   T2 recid 1221232: record 242, INSPIRE total 242, records held 242
+S1  screen table against screen_citers_output.txt
+   ok   S1 TS13 (65, 62, 9): (65, 62, 9)
+   ok   S1 GGS09a (251, 229, 6): (251, 229, 6)
+   ok   S1 GGS09b (163, 150, 4): (163, 150, 4)
+   ok   S1 EST13 (242, 2, 2): (242, 2, 2)
+
+RESULT: PASS
+exit code: 0
+
+== mutations (each must exit 1) ==
+--mutate=droprow: exit 1; RESULT: FAIL (1 failing checks: R1 TS2013 has a row)
+  FAIL  R1 TS2013 has a row: missing
+--mutate=badid: exit 1; RESULT: FAIL (2 failing checks: R1 GGS2009a      arXiv:0806.0609, R2 GGS2009a      recid 787230 and arXiv:0806.0609 in refs/GGS2009a.inspire.json)
+  FAIL  R1 GGS2009a      arXiv:0806.0609: bibitem arXiv:0806.0608, record arXiv:0806.0609
+  FAIL  R2 GGS2009a      recid 787230 and arXiv:0806.0609 in refs/GGS2009a.inspire.json
+--mutate=unverified: exit 1; RESULT: FAIL (1 failing checks: R1 SH2002        arXiv:gr-qc/0205041)
+  FAIL  R1 SH2002        arXiv:gr-qc/0205041: not verified ('unverified')
+--mutate=badnum: exit 1; RESULT: FAIL (2 failing checks: N1.1 slope and intercept equal the record's, N1.2 intercept supports 'W^2 a^2 ~ 2D - 8.6' to 0.05)
+  FAIL  N1.1 slope and intercept equal the record's: slope 1.99874 and intercept −8.59
+  FAIL  N1.2 intercept supports 'W^2 a^2 ~ 2D - 8.6' to 0.05
+--mutate=dropclaim: exit 1; RESULT: FAIL (2 failing checks: C1.2 every claim id C01..C14 present once, C1.3 tally line equals the table (10 agree, 3 partial, 0 conflict))
+  FAIL  C1.2 every claim id C01..C14 present once: ['C02']
+  FAIL  C1.3 tally line equals the table (10 agree, 3 partial, 0 conflict): 14 claims checked, 10 agree, 3 partial (C07, C11, C14), 1 conflict
+--mutate=droptrail: exit 1; RESULT: FAIL (2 failing checks: T1 TS13 (recid 1253353) has a trail, T2 recid 1253353: record None, INSPIRE total 65, records held 65)
+  FAIL  T1 TS13 (recid 1253353) has a trail
+  FAIL  T2 recid 1253353: record None, INSPIRE total 65, records held 65
