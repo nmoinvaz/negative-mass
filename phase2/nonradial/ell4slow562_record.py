@@ -160,6 +160,43 @@ def main():
     sh = [rc('DS_%s_shuffle' % m) for m in MODES]
     print('DS fits ok: %s; shuffle fires: %s' % (dsfit, sh))
 
+    print('\n## DS width from the plateau: w ~ K_plateau / |slope|')
+    for mid in MODES:
+        d = load('DS_' + mid)
+        if d is None:
+            continue
+        fl = d['floor']
+        plateau = abs(complex(*fl['a']))
+        print('%s: |a| %.3e |slope| %.3e -> a/|slope| %.3e (an estimate, not a fit)' % (mid, plateau, fl['abs_slope'], plateau / fl['abs_slope']))
+
+    print('\n## Refit (README Amendment 2): planted A (w 5e-8), B (w 4e-10), then the real profiles')
+    rp = {}
+    for mid in MODES:
+        for tag, name in (('wide grid', 'RP_' + mid), ('narrow grid, mutation', 'RP_%s_narrow' % mid)):
+            d = load(name)
+            if d is None:
+                print('%s: not run (exit %s)' % (name, rc(name)))
+                continue
+            for r in d['rows']:
+                f = r['fit']
+                print('%s (%s): plant %s w %.1e K %.1e -> %s, fit w %.3e |K| %.3e K_plateau %.3e rms %.3f' % (
+                    name, tag, r['plant']['name'], r['plant']['w'], r['plant']['K'], 'recovered' if f['ok'] else 'NOT recovered',
+                    f['w'], f['K_abs'], f.get('K_plateau', float('nan')), f['rms']))
+            if name.endswith('narrow'):
+                continue
+            rp[mid] = all(r['fit']['ok'] for r in d['rows'])
+    print('RP planted fits recovered at both widths: %s' % rp)
+    for mid in MODES:
+        for name in ('RF_' + mid, 'RF_%s_shuffle' % mid):
+            d = load(name)
+            if d is None:
+                print('%s: not run (exit %s)' % (name, rc(name)))
+                continue
+            f = d['fit']
+            print('%s: fit %s, exit %s, w %.3e |K| %.3e rms %.3f; vacuous %s' % (
+                name, 'ok' if f['ok'] else 'FAIL', rc(name), f['w'], f['K_abs'], f['rms'], 'True (the fit fails unmutated)' if name.endswith('shuffle') and not rp.get(mid) else 'False'))
+    print('A refit that fails its planted check is not a measurement of w: report the RF rows as unmeasured.')
+
     print('\n## D2')
     for mid in MODES:
         if load('D2_' + mid) is None and rc('D2_' + mid) is None:
