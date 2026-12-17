@@ -113,8 +113,8 @@ s = s₂ := −2/((E + 1)(E + 2)), and there L₂ = 2(E + 1)(τ + √D(s₂)) wi
 and there is at most one. φ₂(0⁺) = 1, so a zero exists if and only if φ₂ < 0 somewhere on J₀. Σ ≤ 0 on both sides of η_z, so its zero there
 has even order. ∎
 
-In the (s, τ) plane at fixed E the picture is this. The lens τ² < D (Σ > 0) and the band where ℓ₁ℓ₂ < 0 (N = 0 has no real point with F ≠ 0
-there) are forbidden. The lens touches the band only at P₂ = (s₂, −√D(s₂)), the trace of Z₂, and touches the curve q = 0 only at the trace of Z₁.
+In the (s, τ) plane at fixed E the picture is this. The lens τ² < D (Σ > 0) and the band where ℓ₁ℓ₂ < 0 (N = 0 has no real point with F, q ≠ 0
+there: F²L₁Q = (q/F)²L₂ there) are forbidden. The lens touches the band only at P₂ = (s₂, −√D(s₂)), the trace of Z₂, and touches the curve q = 0 only at the trace of Z₁.
 A class A member starts at (0, 0) on the side ℓ₁ > 0 below q = 0 and can pass from s > s₂ to s < s₂ only through P₂.
 
 ## 4. The 376 sides
