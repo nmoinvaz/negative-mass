@@ -183,3 +183,11 @@ The first run is kept in the raw folder (`run1_first_full_run_3_failures.txt`): 
 - Theorem O′ rests on Theorems 1, 3, 4, certified c·r_* ≤ 9.1152 and 9.6359 ≤ c·r_neg (overlap109.md §1; Theorem 4 reviewed in #571). It has not had an independent review (#574 reviews overlap109.md, not this note).
 - Proposed text for overlap109.md (not applied; #574 is editing in parallel): §0 "Not covered" and §6 "Rows l = 2 and 4 are not covered" become "covered by overlap575.md: the bound holds,
   2.04 and 2.50 nats below the true value"; §10 item 2 is done.
+
+*Review (#578, [`review_overlap575.md`](review_overlap575.md)):* Lemma L, Lemma V and Theorem O′ are confirmed, with no error.
+- **D1:** at l = 5 the printed ln D′ integrates e^{−Q_*(x−x_c)⁺}, where Theorem O′ gives e^{−Q_*(x−max(x₁,x_c))⁺}. So the decay
+  Q_*(x₁ − x_c) = 1.49 is counted twice; the bound as proved is −4.966 (gap 2.66), not −6.457. At l = 2, 3, 4 (x₁ ≤ x_c) the
+  forms agree.
+- **G1:** Lemma L's proof uses G_k > 0, which follows from G₀ = ∞ and a_k > 0 but is not stated.
+
+The reviewer's own interval code gives a stronger l = 2 bound, −8.348 (gap 0.47 nats). The table above is left as printed.

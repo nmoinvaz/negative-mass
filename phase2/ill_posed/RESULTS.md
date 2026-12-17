@@ -26,7 +26,7 @@ Status words follow AGENTS.md (*proved*, *checked symbolically*, *certified*, *c
 | B3 | smooth data with no solution for any t > 0 | 𝓗^{−s} (all s) | *proved* |
 | B4 | well-posed iff the data weight is ≳ cosh ω_l t | weights e^{ω_l T} → 𝓗⁰ | *proved* |
 | C | uniform energy bound for data in {x ≥ x₁}, t < x₁ | energy norm ℰ | *proved* given Theorem 3 and certified r_neg → 0, plus finite speed (standard, not re-proved) |
-| D | after t = x₁ the growth is e^{ω_l(t−x₁)}, onset → x₁ | L²(dx) | overlap bound ln a_l ≥ −ω_l x₁ − ½ ln ω_l − K and the growth bracket *proved* for x₁ ≥ x_neg(l), given Theorems 1, 3 and 4 (4: independently reviewed in #571) and the certified c·r_*, c·r_neg (`overlap109.md`; independently reviewed in #574), and for x₁ < x_e by a leftward staircase (`overlap575.md`, #575, *proved*, Λ and D′ *certified*; independent review pending, #578); approach from above *numerical evidence* |
+| D | after t = x₁ the growth is e^{ω_l(t−x₁)}, onset → x₁ | L²(dx) | overlap bound ln a_l ≥ −ω_l x₁ − ½ ln ω_l − K and the growth bracket *proved* for x₁ ≥ x_neg(l), given Theorems 1, 3 and 4 (4: independently reviewed in #571) and the certified c·r_*, c·r_neg (`overlap109.md`; independently reviewed in #574), and for x₁ < x_e by a leftward staircase (`overlap575.md`, #575, *proved*, Λ and D′ *certified*; independently reviewed in #578); approach from above *numerical evidence* |
 | E | star, κ ∈ [0, ∞]: ‖C_l‖ ≤ cosh Ωt for all l, Ω < ∞ | 𝓗^s → 𝓗^s, all s | *proved* given Theorem 2 and the certified bound c·r_* ≤ 9.1152; checked l ≤ 60 |
 | F | the same for the metric perturbation | metric Sobolev | *argued* (§7) |
 
@@ -145,9 +145,10 @@ g′ = V − g². A bound on V̂ on {x ≥ x₁} alone controls only the decay p
 L(δ), explicit (L = 15, 12, 10, 9, 8 at δ/x₁ = 0.1, 0.25, 0.5, 1, 2 for the indicator above); a_l ≤ ‖h‖e^{−ω_l(x₁−x_e)};
 and for unit data ω(t−x₁) − ½ ln ω − K − ln 2 + ln(ωD) ≤ ln G_l(t) ≤ ln(e^{ω(t−x₁+x_e)} + 1), so the onset m_l tends to x₁
 when inf supp h = x₁, at the rate O(ln ω/ω) when h is bounded below near x₁. Per l, the bound is 3.40 to 3.65 nats below the CA1 values at every l = 6..40, and gives #3's
-ω(m_l − x₁) ≤ ln ω for l ≥ 11. For x₁ < x_e, #575's Theorem O′ (`overlap575.md`, a leftward Riccati staircase from the maximum of ψ_l; review pending,
+ω(m_l − x₁) ≤ ln ω for l ≥ 11. For x₁ < x_e, #575's Theorem O′ (`overlap575.md`, a leftward Riccati staircase from the maximum of ψ_l; reviewed in
 #578) gives ln a_l ≥ −½ ln(x_e + 1/(2ω)) − Λ_eff + ln D′, which holds at the rows l = 2, 3, 4, 5 above 2.04, 2.11, 2.50 and
-4.15 nats below the true values. That m_l → x₁ from above
+4.15 nats below the true values (independently reviewed in #578, which finds the l = 5 data term counts the decay Q_*(x₁ − x_c)
+twice: the bound as proved is 2.66 nats below, and the printed one is valid but weaker). That m_l → x₁ from above
 remains *numerical evidence*. With the δ-form, the construction of B3 with e^{−l²}h Y_{l0} gives non-existence for every
 t > x₁ for smooth h ≥ 0 with compact support and inf supp h = x₁ (`overlap109.md` Corollary N).
 
