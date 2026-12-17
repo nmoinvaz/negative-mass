@@ -136,12 +136,19 @@ typed v6 energy (3PN plus the 2.5PN Schott term), E_rest = μ1 + μ2 + E_typed.
 - **C (control, the form t1 accepted).** The leading loss matches −L₀ and the residual scales as m/d: R_c = |Λ_on − 1|
   satisfies R_c ≤ 5ε at each ε and f, and the log-slope of R_c against ε over the three values lies in [0.8, 1.2].
 - **H (reboost).** The reboost threshold V_thr = 0.02 against 0.01: |Λ_on(V_thr) − Λ_on(V_thr/2)| ≤ 0.02 at each ε and f.
-- **PT1 (planted truth for the reboost chain, before any ± data).** Positive masses 0.6 and 0.4, G m/r = 0.01, orbit in the
-  x–z plane (so the boost along z mixes simultaneity), data from the typed CM relations; V₀ = 0 and 0.6 (exact boost of the
-  data); 5 orbits. Off run: |E_rest(τ)/E_rest(0) − 1| ≤ 2e-6. On run: the mean loss −ΔE_rest/Δτ over the 5 orbits equals the
-  1PN-corrected flux F(x) within |ratio − 1| ≤ 60x² (x from the orbital frequency in the rest frame). Both for V₀ = 0 and 0.6.
-- **Mutations** (each must exit 1): PT1 `boost_nosim` (drop the simultaneity shift), `boost_galilean` (v − V instead of the
-  relativistic composition); C `react_zero` (reaction terms scaled by 0, which makes On = Off).
+- **PT1 (planted truth for the reboost chain, before any ± data; amended 2026-12-17 02:50 PST, before any run of the chain
+  code).** The first draft boosted the data to lab speed 0.6. That is void: the typed equations are a PN series, valid only
+  near rest, and the chain never boosts by more than V_thr. The test instead forces many small reboosts. Positive masses 0.6
+  and 0.4, orbit in the x–z plane (boosts along z mix simultaneity), circular in the CM frame at G m/r = 0.01 from the typed
+  CM relations (positions from P, Q), r'₀ = r(0), 5 orbits, frame velocity V = (m₁v₁ + m₂v₂)/(m₁ + m₂) (the mean
+  (v₁ + v₂)/2 is not the CM frame for unequal masses; the ± pair has m₁ + m₂ ≈ 0 and uses the mean). Legs end at T_orb/8 and
+  after each leg the frame is kicked by w = ±0.03 (alternating) beyond the pair's frame, so the pair moves at ∓0.03 in the
+  integration frame. E_rest is evaluated on the data boosted to V.
+  - PT1a (Off run, reaction off): |E_rest(τ_k) − E_rest(0)| ≤ 1e-5 |E_rest(0) − m₁ − m₂| at every reboost event.
+  - PT1b (On run): over the 5 orbits the least-squares slope of E_rest against τ equals −F(x) of the 1PN-corrected flux,
+    F = (32/5)ν² x⁵ [1 − (1247/336 + 35ν/12) x], x from the rest-frame orbital frequency, with |slope/(−F) − 1| ≤ 60 x².
+  - Mutations (each must exit 1): `boost_nosim` and `boost_galilean` fail PT1a; `react_zero` (reaction scaled by 0) fails PT1b.
+- **Control mutation** (must exit 1): `react_zero` for C (On = Off).
 
 ### 5.3 Prediction, written before the run
 
