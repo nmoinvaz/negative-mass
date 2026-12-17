@@ -211,7 +211,7 @@ OMP_NUM_THREADS=1 nice -n 10 ~/Source/negative-mass-venv314/bin/python phase4/we
 ## 8. Results
 
 All numbers are in the output files of §7 and are *numerical evidence*. The selftest of `weight14_axi.py` ends with
-"selftest: base passes and every mutation fires" (base exit 0, 136–139 s on one core; 13 base/mutation pairs exit 1, each with a FAIL line and no crash).
+"selftest: base passes and every mutation fires" (base exit 0, 136–139 s on one core; 14 mutation/part pairs exit 1, each with a FAIL line and no crash).
 The mutations are in the table at the end of this section.
 
 ### Planted truth (criteria of §6, written before the runs)
