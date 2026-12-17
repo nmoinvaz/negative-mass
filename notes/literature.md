@@ -348,6 +348,26 @@ statements, not the proofs, unless a line says more). Nothing below is a claim t
   the interior; a capacity form gives a lower bound on the mass. Not about AE ends with R₋ and not about the constant
   Witten spinor failing at κ ≥ 1. Its text has no occurrence of Hitchin or Berger and does not cite Bär 1996 (it cites
   Bär–Ballmann on boundary value problems).
+- **Fang, Levitin & Vassiliev 2017**, arXiv:1605.08589v2, "Spectral analysis of the Dirac operator on a 3-sphere" (published
+  venue *(unverified)*). Abstract, Section 6 and Appendix F as extracted (the text of one n = 2 formula is garbled). The
+  eigenvalues of the standard S³ are ±(k + 3/2); for a left-invariant metric with semi-axes a₁, a₂, a₃ on SU(2) they give the
+  four j = ½ eigenvalues in closed form ((6.8)–(6.11) as I read them: ν − Σ1/a_k and ν − 1/a₁ + 1/a₂ + 1/a₃ with its two cyclic
+  partners, ν = (a₁²+a₂²+a₃²)/(2a₁a₂a₃)). I used them as the independent check B2 of `weight14_berger.py`. Does not contain:
+  a statement of a harmonic spinor, a first zero crossing along the Berger family, or anything on asymptotically flat ends.
+- **Weingart 2017**, arXiv:1707.06376v1, "About the Eta-Invariants of Berger Spheres" (published venue *(unverified)*).
+  Abstract, Corollary 1.2 and the introduction. Generating function of the reduced η-invariants of the Dirac operator on the
+  Berger spheres g^ρ = g + ργ⊗γ of S^{2n−1}. Says the spectrum of the untwisted Dirac operator is known explicitly for the Berger
+  metrics, due to Hitchin (dimension 3) and Bär (general), and cites Habel for the η numerics. Does not contain: the
+  spectrum itself, a zero mode, or the value of ρ at the first crossing.
+- **Dowker 2023**, arXiv:2307.03100v2, "Note on a numerical equality regarding the eta invariant on Berger spheres"
+  (published venue *(unverified)*). Abstract and introduction. Berger metric ds² = dθ² + sin²θ dφ² + l₃²(dψ + cos θ dφ)²
+  on S³ with l₃² = 1 + ρ, ρ ≥ −1, so ρ = T² − 1 in the notation of `weight14_berger.py`. Gives the same generating function as
+  Weingart, from [10] there. Does not contain: a zero mode, or the first crossing.
+- None of the three papers above, and none of those read earlier for #14, states Theorem D (no decaying harmonic spinor on a
+  scalar-flat AF metric, hence a Witten spinor under a positive Yamabe constant on AF), the T = 4 harmonic spinor of the Berger
+  sphere, or the conformal blow-up of a harmonic spinor to an L² one on an AF end. That is a statement about the papers read.
+  I make no claim about whether these are in print: the compact argument (Y > 0 gives no harmonic spinor) is Hitchin 1974 and
+  Hijazi 1986 as I recall, and I did not read them.
 - **Not read** (the publisher refused the download, HTTP 403, or the paper is behind a paywall); bibliographic records
   verified against Crossref on 2026-12-17 and INSPIRE where listed: Brill, Ann. Phys. 7, 466–483 (1959),
   doi:10.1016/0003-4916(59)90055-7 (INSPIRE too); Schoen & Yau, Commun. Math. Phys. 65, 45–76 (1979),
@@ -355,8 +375,9 @@ statements, not the proofs, unless a line says more). Nothing below is a claim t
   Witten, Commun. Math. Phys. 80, 381–402 (1981), doi:10.1007/BF01208277; Parker & Taubes, Commun. Math. Phys. 84, 223 ff.
   (1982), doi:10.1007/BF01208569 (INSPIRE gives the first page only); Bartnik, Commun. Pure Appl. Math. 39, 661–693
   (1986), doi:10.1002/cpa.3160390505; Schoen, J. Differential Geom. 20, 479–495 (1984), doi:10.4310/jdg/1214439291;
-  Lee & Parker, Bull. Amer. Math. Soc. 17, 37–91 (1987), doi:10.1090/S0273-0979-1987-15514-5; Hitchin, Adv. Math. 14, 1–55
-  (1974), doi:10.1016/0001-8708(74)90021-8; Bär, Geom. Funct. Anal. 6, 899–942 (1996), doi:10.1007/BF02246994. Cited by
+  Lee & Parker, Bull. Amer. Math. Soc. 17, 37–91 (1987), doi:10.1090/S0273-0979-1987-15514-5; Hijazi, Commun. Math. Phys. 104, 151–162 (1986), "A conformal lower bound for the smallest eigenvalue of the Dirac
+  operator and killing spinors", doi:10.1007/BF01210797 (Crossref); Hitchin, Adv. Math. 14, 1–55
+  (1974), doi:10.1016/0001-8708(74)90021-8 (the file I fetched was an HTML block page, not the paper); Bär, Geom. Funct. Anal. 6, 899–942 (1996), doi:10.1007/BF02246994. Cited by
   Chen & Wang and not verified by me: Cantor & Brill, Compositio Math. 43, 317–330 (1981); Maxwell, Commun. Math. Phys.
   253, 561–583 (2005); Dilts & Maxwell, Comm. Anal. Geom. 26, 1127–1168 (2018) *(all three unverified)*. I make no claim
   about what any of these contain beyond their titles.
