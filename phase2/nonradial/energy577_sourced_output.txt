@@ -1,0 +1,172 @@
+$ python energy577_sourced.py
+PM planted: flat space, l = 0, psi = (e^{-kappa r} + B e^{-k0 r})/r, r_c = 30, tail from R = 40, source cut at 120
+  alpha-like om 0.20 kappa 0.9798 k0 0.90 | v: code -1.010805078103 closed -1.010805078103 rel 7.4e-15 | tail: code 9.8996738089e-35 closed 9.8996738089e-35 rel 6.8e-13
+  beta-like  om 0.65 kappa 0.7599 k0 0.90 | v: code -0.797347127196 closed -0.797347127196 rel 8.0e-15 | tail: code 3.9051414632e-27 closed 3.9051414632e-27 rel 1.2e-13
+PM sourced continuation reproduces the closed form to 1e-08: PASS
+
+Per sideband at r_c = r_edge + 12: psi'/psi of the data against the sourced (src), free (#576) and inward (in)
+solutions; share of the metric source and of the dropped F2 terms in the row; free operator against #576's KG
+id       side  |    -v data   SH src  SH free    SH in       PI |      src       F2 |    op-KG  PI free         
+130l2n1  alpha |  0.8402644  3.3e-06  1.5e-04  3.3e-06  9.0e-09 |  1.8e-04  1.9e-08 |  5.0e-10  1.6e-04
+130l2n1  beta  |  0.8271257  6.6e-06  1.4e-03  6.6e-06  1.2e-08 |  1.5e-03  1.5e-08 |  5.0e-10  1.4e-03
+130l2n2  alpha |  0.8870137  2.4e-06  3.2e-03  2.4e-06  1.9e-08 |  3.1e-03  2.8e-08 |  5.1e-10  3.1e-03
+130l2n2  beta  |  0.7438976  4.4e-07  5.0e-04  4.3e-07  7.4e-09 |  3.9e-04  1.6e-08 |  4.8e-10  5.0e-04
+130l2n3  alpha |  0.8978793  2.7e-06  5.3e-04  2.7e-06  2.8e-08 |  7.3e-04  5.0e-08 |  5.1e-10  5.2e-04
+130l2n3  beta  |  0.6672254  1.3e-07  3.1e-04  1.2e-07  8.0e-09 |  3.1e-04  1.8e-08 |  4.5e-10  3.1e-04
+130l2n4  alpha |  0.9001104  2.0e-06  6.0e-05  2.1e-06  6.7e-08 |  3.5e-05  1.2e-07 |  5.1e-10  5.8e-05
+130l2n4  beta  |  0.5652715  2.9e-08  8.0e-06  1.9e-08  9.8e-09 |  1.1e-05  2.4e-08 |  4.0e-10  8.0e-06
+130l3n1  alpha |  0.8481881  6.1e-07  3.9e-04  6.2e-07  1.0e-08 |  3.7e-04  2.0e-08 |  5.0e-10  3.9e-04
+130l3n1  beta  |  0.8221105  2.5e-06  7.7e-04  2.5e-06  8.1e-09 |  8.0e-04  1.5e-08 |  4.9e-10  7.7e-04
+130l3n2  alpha |  0.8936729  1.5e-06  2.5e-03  1.5e-06  2.0e-08 |  2.6e-03  3.4e-08 |  5.1e-10  2.5e-03
+130l3n2  beta  |  0.7212790  2.8e-07  5.8e-04  2.8e-07  7.5e-09 |  5.0e-04  1.6e-08 |  4.7e-10  5.8e-04
+130l3n3  alpha |  0.9010007  1.7e-06  1.2e-05  1.7e-06  3.9e-08 |  1.9e-04  6.9e-08 |  5.1e-10  1.4e-05
+130l3n3  beta  |  0.6329175  7.0e-08  1.7e-04  6.1e-08  8.5e-09 |  1.9e-04  2.0e-08 |  4.4e-10  1.7e-04
+130l3n4  alpha |  0.8999870  1.3e-06  4.9e-04  1.4e-06  1.1e-07 |  3.7e-04  1.9e-07 |  5.1e-10  4.9e-04
+130l3n4  beta  |  0.5135934  1.9e-08  2.3e-05  7.7e-09  1.1e-08 |  3.9e-05  2.9e-08 |  3.6e-10  2.3e-05
+130l4n1  alpha |  0.8564104  6.6e-08  5.6e-04  7.8e-08  1.1e-08 |  5.5e-04  2.2e-08 |  5.0e-10  5.6e-04
+130l4n1  beta  |  0.8162534  1.3e-06  4.4e-04  1.2e-06  7.2e-09 |  4.6e-04  1.4e-08 |  4.9e-10  4.4e-04
+130l4n2  alpha |  0.8992611  1.2e-06  1.8e-03  1.3e-06  2.5e-08 |  2.0e-03  4.3e-08 |  5.1e-10  1.8e-03
+130l4n2  beta  |  0.6975214  1.3e-07  5.4e-04  1.3e-07  7.6e-09 |  5.0e-04  1.7e-08 |  4.6e-10  5.4e-04
+130l4n3  alpha |  0.9032864  9.8e-07  2.4e-04  1.0e-06  5.5e-08 |  8.5e-05  9.6e-08 |  5.1e-10  2.4e-04
+130l4n3  beta  |  0.5959851  4.7e-08  7.3e-05  3.8e-08  9.1e-09 |  9.0e-05  2.2e-08 |  4.2e-10  7.3e-05
+130l4n4  alpha |  0.8987697  7.2e-08  1.0e-03  1.2e-07  1.9e-07 |  8.4e-04  3.1e-07 |  5.1e-10  1.0e-03
+130l4n4  beta  |  0.4549042  1.5e-08  1.3e-05  1.4e-09  1.3e-08 |  3.6e-05  3.7e-08 |  3.0e-10  1.3e-05
+130l5n1  alpha |  0.8649197  2.2e-09  6.2e-04  1.5e-08  1.2e-08 |  6.0e-04  2.4e-08 |  5.0e-10  6.1e-04
+130l5n1  beta  |  0.8097814  7.5e-07  2.5e-04  7.4e-07  6.8e-09 |  2.8e-04  1.4e-08 |  4.9e-10  2.5e-04
+130l5n2  alpha |  0.9039696  5.4e-07  1.1e-03  5.7e-07  3.1e-08 |  1.3e-03  5.5e-08 |  5.1e-10  1.1e-03
+130l5n2  beta  |  0.6723865  9.7e-08  4.4e-04  8.9e-08  7.9e-09 |  4.4e-04  1.8e-08 |  4.5e-10  4.4e-04
+130l5n3  alpha |  0.9048355  4.9e-07  1.8e-04  5.7e-07  8.2e-08 |  1.2e-04  1.4e-07 |  5.1e-10  1.8e-04
+130l5n3  beta  |  0.5557804  2.6e-08  1.9e-05  1.6e-08  1.0e-08 |  2.7e-05  2.5e-08 |  3.9e-10  1.9e-05
+110l2n1  alpha |  0.9406268  4.0e-06  5.7e-04  4.0e-06  2.8e-09 |  5.3e-04  3.0e-09 |  6.0e-11  5.7e-04
+110l2n1  beta  |  0.8948478  8.5e-06  5.7e-05  8.5e-06  1.2e-09 |  8.3e-05  1.9e-09 |  7.0e-11  4.9e-05
+110l2n2  alpha |  1.0030299  1.2e-05  1.2e-03  1.2e-05  3.5e-09 |  6.5e-04  1.9e-08 |  4.8e-11  1.2e-03
+110l2n2  beta  |  0.6697050  9.0e-08  1.5e-04  8.8e-08  1.2e-09 |  1.9e-04  2.8e-09 |  1.6e-10  1.5e-04
+110l2n3  alpha |  1.0003402  2.0e-06  1.4e-03  2.4e-06  3.8e-07 |  1.6e-03  5.7e-07 |  4.9e-11  1.4e-03
+110l2n3  beta  |  0.3095136  2.8e-08  9.5e-06  2.3e-10  2.8e-08 |  1.2e-05  1.2e-08 |  6.9e-10  9.5e-06
+110l3n1  alpha |  1.0089506  9.0e-09  1.7e-03  2.0e-08  2.9e-08 |  1.4e-03  4.9e-08 |  4.7e-11  1.7e-03
+110l3n1  beta  |  0.5811534  4.1e-09  1.6e-05  2.6e-09  1.4e-09 |  3.7e-05  3.6e-09 |  2.3e-10  1.6e-05
+110l4n1  alpha |  1.0124984  3.9e-07  7.3e-04  2.9e-07  9.5e-08 |  6.6e-04  1.5e-07 |  4.8e-11  7.3e-04
+110l4n1  beta  |  0.4696817  7.7e-10  2.9e-06  2.7e-09  1.9e-09 |  2.8e-08  5.5e-09 |  3.8e-10  2.9e-06
+110l5n1  alpha |  0.9995755  2.7e-06  1.4e-03  2.7e-06  6.7e-09 |  1.3e-03  8.5e-09 |  5.2e-11  1.4e-03
+110l5n1  beta  |  0.8260360  2.1e-07  5.4e-05  2.1e-07  9.0e-10 |  5.5e-05  1.9e-09 |  9.4e-11  5.4e-05
+
+tau_E = E_tail(>R_E) / E(<R_E): #576 (stored), free (this code), src (sourced, scalar block), sx (src + cross part)
+id       |    tau 576   tau free  free/576 |    tau src src/576-1 |  tau cross     tau sx  sx/576-1 |   spread |       MZ       BR       MI       DX |    ratio-1  corr sx-1
+130l2n1  |  3.369e-06  3.369e-06  -4.4e-11 |  3.369e-06 +2.41e-05 |  -1.45e-08  3.355e-06 -4.27e-03 |  4.1e-04 |  3.1e-09  1.0e-07  2.3e-09  1.6e-08 | +2.319e-03 +2.316e-03
+130l2n2  |  9.895e-08  9.895e-08  -3.4e-11 |  9.896e-08 +8.83e-05 |  -1.57e-11  9.894e-08 -7.06e-05 |  2.1e-06 |  6.2e-09  6.2e-07  1.3e-10  1.5e-08 | -1.089e-04 -1.090e-04
+130l2n3  |  1.505e-07  1.505e-07  -1.5e-11 |  1.505e-07 +8.14e-05 |  -5.09e-12  1.505e-07 +4.76e-05 |  1.0e-06 |  2.5e-08  6.5e-06  3.6e-10  1.4e-08 | -2.375e-05 -2.390e-05
+130l2n4  |  5.578e-07  5.578e-07  +3.3e-11 |  5.578e-07 -2.41e-06 |  +3.81e-13  5.578e-07 -1.73e-06 |  1.9e-07 |  1.1e-06  6.9e-05  5.0e-09  1.4e-08 | -5.480e-06 -6.038e-06
+130l3n1  |  1.155e-06  1.155e-06  -4.4e-11 |  1.155e-06 +1.89e-05 |  -3.19e-09  1.151e-06 -2.75e-03 |  2.1e-04 |  2.9e-09  1.2e-07  1.3e-09  1.6e-08 | +7.039e-03 +7.038e-03
+130l3n2  |  1.082e-07  1.082e-07  -2.8e-11 |  1.083e-07 +1.18e-04 |  -1.24e-11  1.082e-07 +3.11e-06 |  8.0e-06 |  7.8e-09  8.3e-07  1.7e-10  1.4e-08 | -9.649e-05 -9.660e-05
+130l3n3  |  2.318e-07  2.318e-07  -2.2e-12 |  2.318e-07 +5.02e-05 |  -3.32e-12  2.318e-07 +3.59e-05 |  3.9e-07 |  5.9e-08  7.9e-06  6.0e-10  1.4e-08 | -7.033e-06 -7.265e-06
+130l3n4  |  1.306e-06  1.306e-06  +8.0e-11 |  1.306e-06 -5.30e-06 |  +2.23e-12  1.306e-06 -3.59e-06 |  1.0e-08 |  3.1e-07  1.8e-05  6.0e-10  1.4e-08 | +2.316e-06 +1.010e-06
+130l4n1  |  6.236e-07  6.236e-07  -4.3e-11 |  6.236e-07 +1.56e-05 |  -1.17e-09  6.224e-07 -1.86e-03 |  1.2e-04 |  5.4e-09  1.8e-07  1.3e-09  1.5e-08 | +3.296e-03 +3.295e-03
+130l4n2  |  1.310e-07  1.310e-07  -2.2e-11 |  1.310e-07 +1.27e-04 |  -8.97e-12  1.310e-07 +5.90e-05 |  2.5e-06 |  1.1e-08  1.1e-06  1.6e-10  1.4e-08 | -9.357e-05 -9.370e-05
+130l4n3  |  3.957e-07  3.957e-07  +1.6e-11 |  3.957e-07 +2.29e-05 |  -1.88e-12  3.957e-07 +1.81e-05 |  6.4e-07 |  1.5e-07  1.3e-05  1.1e-09  1.4e-08 | -7.277e-07 -1.123e-06
+130l4n4  |  8.087e-14  8.087e-14  +3.6e-09 |  8.087e-14 +3.96e-05 |  +1.93e-23  8.087e-14 +3.96e-05 |  2.9e-08 |  3.4e-07  1.7e-05  2.9e-10  5.7e-16 | +1.219e-05 +1.219e-05
+130l5n1  |  4.165e-07  4.165e-07  -4.2e-11 |  4.165e-07 +1.24e-05 |  -5.47e-10  4.159e-07 -1.30e-03 |  7.6e-05 |  8.2e-09  2.7e-07  1.2e-09  1.5e-08 | +1.542e-03 +1.542e-03
+130l5n2  |  1.718e-07  1.718e-07  -1.5e-11 |  1.718e-07 +1.20e-04 |  -5.84e-12  1.718e-07 +8.58e-05 |  3.3e-06 |  1.6e-08  1.7e-06  2.2e-10  1.4e-08 | -8.343e-05 -8.360e-05
+130l5n3  |  7.483e-07  7.483e-07  +4.3e-11 |  7.483e-07 +5.80e-06 |  -7.12e-13  7.483e-07 +4.85e-06 |  2.7e-07 |  4.7e-07  3.5e-05  1.7e-09  1.4e-08 | +9.225e-07 +1.742e-07
+110l2n1  |  1.439e-07  1.439e-07  +1.1e-10 |  1.439e-07 +1.41e-06 |  -3.13e-10  1.436e-07 -2.17e-03 |  1.1e-03 |  1.7e-09  2.4e-08  1.9e-09  2.0e-09 | +7.929e-03 +7.929e-03
+110l2n2  |  2.647e-07  2.647e-07  +6.5e-11 |  2.647e-07 +4.23e-05 |  +3.25e-13  2.647e-07 +4.35e-05 |  4.2e-07 |  7.8e-09  3.3e-07  4.6e-10  1.8e-09 | +4.554e-05 +4.528e-05
+110l2n3  |  8.765e-09  8.765e-09  +2.8e-08 |  8.765e-09 +8.21e-06 |  +2.31e-21  8.765e-09 +8.21e-06 |  1.5e-07 |  4.6e-07  4.5e-05  3.8e-10  4.9e-16 | -2.648e-05 -2.649e-05
+110l3n1  |  1.174e-06  1.174e-06  +3.0e-11 |  1.174e-06 +3.95e-07 |  +4.23e-12  1.174e-06 +4.00e-06 |  7.1e-08 |  2.9e-08  1.2e-06  4.0e-10  1.9e-09 | +4.677e-05 +4.559e-05
+110l4n1  |  9.013e-06  9.013e-06  -2.6e-11 |  9.013e-06 -2.63e-06 |  +6.28e-12  9.013e-06 -1.94e-06 |  3.3e-08 |  3.6e-07  7.8e-06  1.5e-09  1.9e-09 | +1.408e-05 +5.068e-06
+110l5n1  |  6.337e-08  6.337e-08  +1.0e-10 |  6.337e-08 -8.00e-06 |  -1.83e-11  6.335e-08 -2.96e-04 |  1.8e-05 |  3.9e-09  2.4e-07  5.5e-10  1.7e-09 | +7.446e-04 +7.445e-04
+
+Re-read 130l4n4: R_E edge 65.26; stored E -1.91307662e-02 (ratio - 1 +1.2192e-05), rerun E -1.91307664e-02 (ratio - 1 +1.2180e-05)
+  sourced  r_c = r_edge +  9.0 (edge 40.43): E -1.91307625e-02, ratio - 1 +1.23863e-05 | from the stored record: E -1.91307625e-02, ratio - 1 +1.23863e-05 | RC 7.3e-11  (data summed back 0e+00)
+  sourced  r_c = r_edge + 12.0 (edge 43.41): E -1.91307625e-02, ratio - 1 +1.23863e-05 | from the stored record: E -1.91307625e-02, ratio - 1 +1.23863e-05 | RC 7.3e-11  (data summed back 0e+00)
+  sourced  r_c = r_edge + 15.0 (edge 46.39): E -1.91307625e-02, ratio - 1 +1.23863e-05 | from the stored record: E -1.91307625e-02, ratio - 1 +1.23863e-05 | RC 7.3e-11  (data summed back 0e+00)
+  inward   r_c = r_edge + 12.0 (edge 43.41): E -1.91307625e-02, ratio - 1 +1.23863e-05 | from the stored record: E -1.91307625e-02, ratio - 1 +1.23863e-05 | RC 7.3e-11
+  spread of ratio - 1 over the four re-reads 1.84e-11; change from the stored ratio - 1: +1.9479e-07
+Re-read 110l2n3: R_E edge 48.12; stored E -1.45639298e-03 (ratio - 1 -2.6477e-05), rerun E -1.45638846e-03 (ratio - 1 -2.3373e-05)
+  sourced  r_c = r_edge +  9.0 (edge 23.82): E -1.45617683e-03, ratio - 1 +1.21959e-04 | from the stored record: E -1.45617683e-03, ratio - 1 +1.21959e-04 | RC 4.4e-11  (data summed back 4e-16)
+  sourced  r_c = r_edge + 12.0 (edge 26.80): E -1.45617683e-03, ratio - 1 +1.21959e-04 | from the stored record: E -1.45617683e-03, ratio - 1 +1.21959e-04 | RC 4.2e-11  (data summed back 4e-16)
+  sourced  r_c = r_edge + 15.0 (edge 29.77): E -1.45617683e-03, ratio - 1 +1.21959e-04 | from the stored record: E -1.45617683e-03, ratio - 1 +1.21959e-04 | RC 4.5e-11  (data summed back 3e-16)
+  inward   r_c = r_edge + 12.0 (edge 26.80): E -1.45617683e-03, ratio - 1 +1.21959e-04 | from the stored record: E -1.45617683e-03, ratio - 1 +1.21959e-04 | RC 4.2e-11
+  spread of ratio - 1 over the four re-reads 1.62e-10; change from the stored ratio - 1: +1.4844e-04
+
+largest |tau| (src or sx) 9.013e-06 (110l4n1); largest |ratio - 1| 7.9288e-03, with the tail (sx) 7.9286e-03; fit residual at r_m <= 9e-12
+MZ Zerilli metric = recorded metric at r_c           bar 1e-06  max 1.1e-06  FAIL  (1 of 21: 130l2n4)
+PI sourced psi'/psi = inward solution at r_c         bar 1e-04  max 3.8e-07  PASS
+SH recorded psi'/psi = sourced continuation at r_c   bar 1e-03  max 1.2e-05  PASS
+DX EJ scalar parts = eps (rho a + rho b) on [R_E, R_s] bar 1e-04  max 1.6e-08  PASS
+RC stored cumulative E = rerun at the re-read edges  bar 1e-08  max 7.3e-11  PASS
+RD re-read ratio - 1 spread                          bar 1e-05  max 1.6e-10  PASS
+RESULT FAIL mutation=None  531s
+exit 1
+
+$ python energy577_sourced.py --mutate=nosource   (check lines and the result)
+PM sourced continuation reproduces the closed form to 1e-08: FAIL
+MZ Zerilli metric = recorded metric at r_c           bar 1e-06  max 1.1e-06  FAIL  (1 of 21: 130l2n4)
+PI sourced psi'/psi = inward solution at r_c         bar 1e-04  max 3.1e-03  FAIL  (20 of 21: 130l2n1, 130l2n2, 130l2n3, 130l3n1, 130l3n2, 130l3n3, 130l3n4, 130l4n1, 130l4n2, 130l4n3, 130l4n4, 130l5n1, 130l5n2, 130l5n3, 110l2n1, 110l2n2, 110l2n3, 110l3n1, 110l4n1, 110l5n1)
+SH recorded psi'/psi = sourced continuation at r_c   bar 1e-03  max 3.2e-03  FAIL  (10 of 21: 130l2n1, 130l2n2, 130l3n2, 130l4n2, 130l4n4, 130l5n2, 110l2n2, 110l2n3, 110l3n1, 110l5n1)
+DX EJ scalar parts = eps (rho a + rho b) on [R_E, R_s] bar 1e-04  max 1.6e-08  PASS
+RC stored cumulative E = rerun at the re-read edges  bar 1e-08  max 7.3e-11  PASS
+RD re-read ratio - 1 spread                          bar 1e-05  max 2.3e-09  PASS
+RESULT FAIL mutation=nosource  212s
+exit 1
+
+$ python energy577_sourced.py --mutate=zsign --modes=130l2n2,110l2n3   (check lines and the result)
+PM sourced continuation reproduces the closed form to 1e-08: PASS
+MZ Zerilli metric = recorded metric at r_c           bar 1e-06  max 1.2e+00  FAIL  (2 of 2: 130l2n2, 110l2n3)
+PI sourced psi'/psi = inward solution at r_c         bar 1e-04  max 2.9e-03  FAIL  (2 of 2: 130l2n2, 110l2n3)
+SH recorded psi'/psi = sourced continuation at r_c   bar 1e-03  max 3.0e-03  FAIL  (2 of 2: 130l2n2, 110l2n3)
+DX EJ scalar parts = eps (rho a + rho b) on [R_E, R_s] bar 1e-04  max 1.5e-08  PASS
+RC stored cumulative E = rerun at the re-read edges  bar 1e-08  max 4.5e-11  PASS
+RD re-read ratio - 1 spread                          bar 1e-05  max 2.5e-08  PASS
+RESULT FAIL mutation=zsign  82s
+exit 1
+
+$ python energy577_sourced.py --mutate=noderiv --modes=130l2n2,110l2n3   (check lines and the result)
+PM sourced continuation reproduces the closed form to 1e-08: PASS
+MZ Zerilli metric = recorded metric at r_c           bar 1e-06  max 4.6e-07  PASS
+PI sourced psi'/psi = inward solution at r_c         bar 1e-04  max 3.8e-07  PASS
+SH recorded psi'/psi = sourced continuation at r_c   bar 1e-03  max 2.4e-06  PASS
+DX EJ scalar parts = eps (rho a + rho b) on [R_E, R_s] bar 1e-04  max 4.5e-01  FAIL  (2 of 2: 130l2n2, 110l2n3)
+RC stored cumulative E = rerun at the re-read edges  bar 1e-08  max 4.5e-11  PASS
+RD re-read ratio - 1 spread                          bar 1e-05  max 1.6e-10  PASS
+RESULT FAIL mutation=noderiv  91s
+exit 1
+
+$ python energy577_sourced.py --mutate=keepcarry --modes=110l2n3,130l4n4   (check lines and the result)
+PM sourced continuation reproduces the closed form to 1e-08: PASS
+MZ Zerilli metric = recorded metric at r_c           bar 1e-06  max 4.6e-07  PASS
+PI sourced psi'/psi = inward solution at r_c         bar 1e-04  max 3.8e-07  PASS
+SH recorded psi'/psi = sourced continuation at r_c   bar 1e-03  max 2.0e-06  PASS
+DX EJ scalar parts = eps (rho a + rho b) on [R_E, R_s] bar 1e-04  max 5.7e-16  PASS
+RC stored cumulative E = rerun at the re-read edges  bar 1e-08  max 7.3e-11  PASS
+RD re-read ratio - 1 spread                          bar 1e-05  max 1.5e-04  FAIL  (1 of 2: 110l2n3)
+RESULT FAIL mutation=keepcarry  93s
+exit 1
+
+$ python energy577_sourced.py --mutate=rcend --modes=110l2n3,130l4n4   (check lines and the result)
+PM sourced continuation reproduces the closed form to 1e-08: PASS
+MZ Zerilli metric = recorded metric at r_c           bar 1e-06  max 4.6e-07  PASS
+PI sourced psi'/psi = inward solution at r_c         bar 1e-04  max 3.8e-07  PASS
+SH recorded psi'/psi = sourced continuation at r_c   bar 1e-03  max 2.0e-06  PASS
+DX EJ scalar parts = eps (rho a + rho b) on [R_E, R_s] bar 1e-04  max 5.7e-16  PASS
+RC stored cumulative E = rerun at the re-read edges  bar 1e-08  max 3.1e-06  FAIL  (2 of 2: 110l2n3, 130l4n4)
+RD re-read ratio - 1 spread                          bar 1e-05  max 1.6e-10  PASS
+RESULT FAIL mutation=rcend  92s
+exit 1
+
+$ python energy577_sourced.py --mutate=rcfar --modes=110l2n3,130l4n4   (check lines and the result)
+PM sourced continuation reproduces the closed form to 1e-08: PASS
+MZ Zerilli metric = recorded metric at r_c           bar 1e-06  max 4.6e-07  PASS
+PI sourced psi'/psi = inward solution at r_c         bar 1e-04  max 3.8e-07  PASS
+SH recorded psi'/psi = sourced continuation at r_c   bar 1e-03  max 2.0e-06  PASS
+DX EJ scalar parts = eps (rho a + rho b) on [R_E, R_s] bar 1e-04  max 5.7e-16  PASS
+RC stored cumulative E = rerun at the re-read edges  bar 1e-08  max 7.3e-11  PASS
+RD re-read ratio - 1 spread                          bar 1e-05  max 7.4e-11  PASS
+RESULT PASS mutation=rcfar  87s
+exit 0
+
+$ python energy577_sourced.py --plant --mutate=nosource
+PM planted: flat space, l = 0, psi = (e^{-kappa r} + B e^{-k0 r})/r, r_c = 30, tail from R = 40, source cut at 120
+  alpha-like om 0.20 kappa 0.9798 k0 0.90 | v: code -1.013129230447 closed -1.010805078103 rel 2.3e-03 | tail: code 9.2336759244e-35 closed 9.8996738089e-35 rel 6.7e-02
+  beta-like  om 0.65 kappa 0.7599 k0 0.90 | v: code -0.793267541012 closed -0.797347127196 rel 5.1e-03 | tail: code 4.0833539541e-27 closed 3.9051414632e-27 rel 4.6e-02
+PM sourced continuation reproduces the closed form to 1e-08: FAIL
+RESULT FAIL mutation=nosource (plant only)  1s
+exit 1
