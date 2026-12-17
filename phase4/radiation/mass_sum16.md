@@ -150,3 +150,19 @@ show up in them. A 2PN check of the O(m³/d²) remainder of E_tot, and a proof o
 - The E_tot residual at O(m³/d²) and the accuracy of the local-mass map beyond leading order need 2PN and are not tested.
 - Whether the 1PN μ_A is the local asymptotic-frame mass is the effacement argument. C5 tests its consequence for the total
   energy of exact static solutions. It does not prove it.
+
+## Review (coordinator, 2026-12-17)
+
+Merged into main from `wip/i16-mass-sum` (f64d0f5). Rerun on the Mac (`.venv`, Python 3.14, one thread, nice 10, from
+`phase4/radiation`): `mass_sum16_map.py` and `mass_sum16_planted.py` exit 0, and their output equals the output of record
+line for line. `mass_sum16_map.py --mutate=opposite_map` exits 1 on B3–B7. Checked by hand at O(m²/d): with ψ_e(1) = m/d,
+ψ_e(2) = −m/d and m⁽¹⁾ = m(1 − m/d), m⁽²⁾ = −m(1 − 2m/d), the map gives μ₁ = m(1 − 2m/d), μ₂ = −m(1 − m/d), so
+μ₁ + μ₂ = −m²/d and |μ₂| = μ₁(1 + μ₁/d).
+
+Fixed in review: `phase3/RESULTS.md` line 2 now names P. B. Ivanov (arXiv:1204.1269 lists "Ivanov, Pavel"; checked on
+arXiv). Ivanov's printed "D_FW = 2|Δμ|" was already recorded as a typo in `notes/novelty/RESULTS.md` (C2 entry).
+
+Discrepancy: the two script commits (404e8ab, cebcb47) use the old `script: Capitalized` title form, and f64d0f5 has no
+scope. They are pushed, so they stay.
+
+Follow-up: #597 (prove the effacement step and test the O(m³/d²) remainder at 2PN).

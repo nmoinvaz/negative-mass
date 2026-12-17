@@ -1,5 +1,5 @@
 > **Prior work (found by notes/novelty):** the separation law D̈ = −2Δμ/D² − μ²/D³ (our d̈ = −E_tot/d²), the
-> rigidity condition and the midpoint acceleration μ/D² were derived by B. V. Ivanov, "On relativistic motion
+> rigidity condition and the midpoint acceleration μ/D² were derived by P. B. Ivanov, "On relativistic motion
 > of a pair of particles having opposite signs of masses", Phys. Usp. 55, 1232 (2012), arXiv:1204.1269, from
 > four-momentum conservation and Fermi–Walker kinematics. We recover them from the signed EIH Lagrangian; the
 > EIH derivation, the absence of a 1PN correction to the proper midpoint acceleration, and the conserved
