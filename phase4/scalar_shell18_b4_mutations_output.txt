@@ -1,0 +1,21 @@
+# B4 mutation runs on targets 0.9 and 0.7 (unmutated exit code must be 0); each fired line is the first FAIL of the run
+== --mutate=none  exit 0  FAIL lines 0
+== --mutate=negv  exit 1  FAIL lines 3
+FAIL target 0.9: B4d V >= 0, K >= 0, 2m/r < 1  min V -2.33e-01, min K/Kmax 0.0e+00, max 2m/r 0.1361
+FAIL target 0.7: B4d V >= 0, K >= 0, 2m/r < 1  min V -7.02e-02, min K/Kmax 0.0e+00, max 2m/r 0.2409
+FAILED: target 0.9: B4d V >= 0, K >= 0, 2m/r < 1; target 0.7: B4d V >= 0, K >= 0, 2m/r < 1
+== --mutate=komar  exit 1  FAIL lines 3
+FAIL target 0.9: B4a |M_Komar - M_ADM| <= 1e-3 |M|  M_Komar 1.16191572e+00, M_ADM -1.16191579e+00, rel 2.0e+00
+FAIL target 0.7: B4a |M_Komar - M_ADM| <= 1e-3 |M|  M_Komar 6.28968421e+00, M_ADM -6.28968427e+00, rel 2.0e+00
+FAILED: target 0.9: B4a |M_Komar - M_ADM| <= 1e-3 |M|; target 0.7: B4a |M_Komar - M_ADM| <= 1e-3 |M|
+== --mutate=qg  exit 1  FAIL lines 7
+FAIL planted phantom-B: KG <= 1e-6 and (i), (ii) <= 1e-4  KG 2.00e+00, (i) 2.00e+00, (ii) 9.63e-07
+FAIL planted canonical: KG <= 1e-6 and (i), (ii) <= 1e-4  KG 2.00e+00, (i) 2.00e+00, (ii) 7.87e-07
+FAIL target 0.9: B4c KG residual <= 1e-6  2.00e+00 of max |V_x|
+== --mutate=weak  exit 1  FAIL lines 2
+FAIL B4e weak field: J <= 1.01 at psi_min >= 0.97  max J 1.29862, min J 1.08938; max |J + E+/E- - 1| = 9.39e-03 (printed, first order)
+FAILED: B4e weak field: J <= 1.01 at psi_min >= 0.97
+== --mutate=ident  exit 1  FAIL lines 7
+FAIL target 0.9: B4b″ Lemma A' residual at R = 1e3, 1e4, 1e5 |M|, start r0 = 1.0e-03, nseg 3000, a + b/R^2, |a| <= 1e-6  resid 1.74e-03 1.75e-04 1.75e-05 at R 1.16e+03 1.16e+04 1.16e+05; a 8.76e-05, misfit 7.1e
+FAIL target 0.9: B4b‴ Lemma A' residual at R = 1e3, 1e4, 1e5 |M|, start r0 = 2.5e-05, nseg 3000, a + b/R^2, |a| <= 1e-6  resid 1.74e-03 1.75e-04 1.74e-05 at R 1.16e+03 1.16e+04 1.16e+05; a 8.75e-05, misfit 7.1e
+FAIL target 0.9: B4b-hi Lemma A' residual at R = 1e3, 1e4, 1e5 |M|, start r0 = 2.5e-05, nseg 12000, a + b/R^2, |a| <= 1e-6  resid 1.74e-03 1.74e-04 1.74e-05 at R 1.16e+03 1.16e+04 1.16e+05; a 8.72e-05, misfit 7
