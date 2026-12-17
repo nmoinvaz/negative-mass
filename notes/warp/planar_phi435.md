@@ -22,7 +22,8 @@ data of #170 P7 meet one of them. So for both, θ_∞ = 2Φ′ takes both signs 
 amplitude.
 Before, this was known for small ε (Corollary A2) and at ε = 0.05 from the numerical θ_∞.
 
-**(b) An exact area sum rule (Proposition H, proved; steps checked symbolically; planted checks N1a, N1b).** With q
+**(b) An exact area sum rule (Proposition H, proved; steps checked symbolically; planted check N1a met, N1b not met
+as declared, §5).** With q
 as time, a geodesic is a trajectory of the one-degree-of-freedom Hamiltonian −e^{2H(p)J(q)}/Z, Z = e^ℓ. For every q,
 ∫(e^ℓ − 1) dP = ∫^q (e^{2ΔH J} − 1) dq′ over the curve of all geodesics at time q, with no assumption on focusing.
 Consequence (Corollary H1): Φ ≡ 0 with ΔH = 0 needs ∫(e^{2ΔJ H(p)} − 1) dp = 0, and with ΔJ = 0 needs
@@ -190,9 +191,10 @@ whose sign changes accumulate at the corner, and for which ∫(e^{2ΔJ H} − 1)
     ∫ H(P_x(q)) J′(q) dq = 0 for all small x > 0,   P_x(q) = h₁ − x + (q − j₀) + O(sup|σ| + sup|ℓ| on the corner square),
 
 a first-kind Volterra equation for J′ whose kernel H(P_x(q)) differs from the convolution kernel H(h₁ − x + q − j₀) by
-a deformation that depends on H and J themselves. For the convolution kernel, Titchmarsh's theorem gives uniqueness;
-for general smooth kernels that vanish to infinite order on the diagonal, first-kind Volterra equations need not have
-unique solutions, so the linear theorem does not transfer by itself. **Conjecture:** Φ′ ≡ 0 forces K ≡ 0 for all data
+a deformation that depends on H and J themselves. For the convolution kernel, Titchmarsh's theorem gives uniqueness.
+For other kernels that vanish to infinite order on the diagonal the usual route to uniqueness (differentiate until the
+diagonal value is nonzero, then use a second-kind equation) is closed, and no uniqueness theorem for this class is used
+here, so the linear theorem does not transfer by itself. **Conjecture:** Φ′ ≡ 0 forces K ≡ 0 for all data
 of §1.
 
 ### 4.2 L′ ≡ 0 on an interval
@@ -242,7 +244,23 @@ worktree root:
 | N3 | corner signs of Theorem C, ε = 0.05, 0.5, 1; routes (a), (b) | signs as predicted, premise at 3 smallest x, ≤ 1e-9 | pass, all signs as predicted, 3.2e-10 |
 
 N1b at q_f = 0.5 and 3.0 met the criterion (2e-16, 2.1e-11); at q_f = 1.5, 800 panels gave B = −8.7e-8 against 0
-with scale 24.4, and 1600 panels agreed with 0 to about 1e-11 of the scale (the spread equals the error). N1B_CAUSE
+with scale 24.4, and 1600 panels agreed with 0 to about 1e-11 of the scale (the spread equals the error). A post hoc
+diagnosis at q_f = 1.5 (`diag_n1b.log`; not a check, the criterion is not changed) points to the quadrature in p₀, not
+the ODE:
+
+| panels | rtol | B | relative to the scale |
+|---|---|---|---|
+| 600 (dev12) | 1e-12 | +2.5e-9 | 1.0e-10 |
+| 800 | 1e-12 | −8.673e-8 | 3.6e-9 |
+| 800 | 1e-13 | −8.674e-8 | 3.6e-9 |
+| 1000 | 1e-12 | −3.0e-9 | 1.2e-10 |
+| 1200 | 1e-12 | −1.2e-10 | 5.0e-12 |
+
+The tolerance of the ODE changes B by 6e-12; the panel count moves it non-monotonically. Where the geodesics focus,
+|∂P/∂p₀| reaches 23 at q_f = 1.5, so the integrand varies in p₀ on scales that much shorter than H's; uniform panels
+do not follow that, and 800 panels hit a bad case. So N1b does not confirm the sum rule to 1e-9 at the declared
+resolution; it confirms it to 3.6e-9 of the scale, and every other resolution tried agrees with 0 to ≤ 1.2e-10.
+Proposition H itself rests on the proof and S2, not on N1b.
 
 Controls, each run once (`run_02_controls.log`, same script):
 
@@ -255,7 +273,8 @@ Controls, each run once (`run_02_controls.log`, same script):
 | area-noflux | N1a | 1 | yes, relative difference 1.0 |
 | lin-shift | N2 | 1 | yes, 1.02 |
 | corner-flip | N3 | 1 | yes, every ε and corner |
-| area-exp2 | N1b | AREA_EXP2_EXIT | AREA_EXP2_FIRED |
+| area-exp2 | N1b | 1 | uninformative: N1b fails without it; it moves B by 0.25 of the scale |
+| area-exp2, post hoc on N1a (`run_03_control_exp2_N1a.log`) | N1a | 1 | yes, 0.86 |
 
 The values of N3 at the smallest distance scale as ε² between ε = 0.05 and 0.5 (1.975e-10, 1.975e-8): there the corner
 is in the linear regime. At ε = 1, DOP853 printed overflow warnings in exp for the corner (0, 7) batch; the
@@ -271,9 +290,10 @@ systems with ℓ = ln(w/√2) (S1); Hamilton's equations of h̃ = −e^{2σ}/Z, 
 dB/dq = e^{2ΔH J} − 1 (S2); d[H J(Q)] = H′J dp + HJ′ dq, the late-region ℓ and its limit, and Z on the late curve when
 Φ = ΔH = 0 (S3).
 
-*Numerical evidence:* N1a, N1b (the sum rule on Theorem E's data, where the right side is nonzero, and on a bump with
-ΔH = 0, whose geodesics focus), N2 (Φ/ε² against its leading order, computed without the ODE), N3 (the predicted corner signs at
-three amplitudes, and the two forms of Φ of Lemma 3 against each other).
+*Numerical evidence:* N1a (the sum rule on Theorem E's data, where the right side is nonzero, to 1.7e-13), N1b (a bump
+with ΔH = 0, whose geodesics focus: failed as declared, 3.6e-9 against 1e-9, quadrature; §5), N2 (Φ/ε² against its
+leading order, computed without the ODE), N3 (the predicted corner signs at three amplitudes, and the two forms of Φ of
+Lemma 3 against each other).
 
 *Assumed:* the setup of #170 §1 (C^∞ data, H = J = 0 on (−∞, 0], compact supports of H′, J′); the covering facts of
 #170 Theorem A used in Corollary C1. Quadrature and DOP853 errors are spreads over two resolutions, not enclosures.
@@ -308,11 +328,19 @@ three amplitudes, and the two forms of Φ of Lemma 3 against each other).
 - §6, "Not claimed": replace "anything about finite-amplitude Φ′ ≡ 0" by "finite-amplitude Φ′ ≡ 0 for data whose sign
   changes accumulate at both corners (#435)".
 
-**Suggested for `planar_closure.md` §5 (not part of this task's files):** in the row "global PG chart for K of both
-signs", append "; none at any amplitude for data with ΔHΔJ = 0 that keep one sign near one corner of supp K (#435)";
-in the row "equal limits (L2) for every t ∈ ℝ, nonlinear", replace "excluded at linear order" by "excluded at linear
-order, and at every amplitude for corner-tame data or ΔH = 0, ΔJ ∫H ≥ 0 (#435, **proved**)", status "**not decided**
-for data with wild corners".
+- Answer, last sentence of the first paragraph ("A global chart with equal limits at every t is excluded at leading
+  order and is **not decided** beyond it."): "A global chart with equal limits at every t is excluded at leading order,
+  and for these data at every ε (#435, Theorem C, **proved**); for data whose sign changes accumulate at both corners of
+  supp K it is **not decided**."
+- The proposed `planar_closure.md` table in #170 §7, row "equal limits (L2) for every t ∈ ℝ, nonlinear": as below.
+
+**Suggested for `planar_closure.md` §5 (not part of this task's files):**
+
+- Row "global PG chart for K of both signs", answer: append "; none at any amplitude for data with ΔHΔJ = 0 that keep one
+  sign near one corner of supp K, or with ΔH = 0, ΔJ ∫H ≥ 0, or the mirror (#435)". Status stays **proved**.
+- Row "equal limits (L2) for every t ∈ ℝ, nonlinear", answer: "needs ΔHΔJ = 0 and, for a global chart, Φ ≡ 0; with a
+  global chart excluded at linear order and, at every amplitude, for data that keep one sign near one corner of supp K or
+  have ΔH = 0, ΔJ ∫H ≥ 0, or the mirror (#435, **proved**)". Status: "**not decided** for data with wild corners".
 
 ## 8. Discrepancies and slips
 
@@ -322,15 +350,25 @@ for data with wild corners".
   pushed before the length was checked and are not amended (pushed commits are not rewritten).
 - Development changes before the raw README (all in `I435-mac/dev`): N0's step and tolerance; N1's panel counts, the
   dropped ε = 1 case, and the live data at ε = 0.5 replaced by a bump (cost: 11 min at 1000/2000 panels, spread
-  1.97e-10 at q_f = 3.5 against the spread tolerance 1e-10); N2's amplitudes, N3's distances and tolerances, and rtol 1e-13 for N3's profile. Each is listed in
-  the raw README with the values that prompted it.
+  1.97e-10 at q_f = 3.5 against the spread tolerance 1e-10); N2's amplitudes; N3's distances and tolerances, and rtol
+  1e-13 for N3's profile. Each is listed in the raw README with the values that prompted it.
+- N1b, the planted area rule on focusing bump data, failed as declared in the run of record (3.6e-9 against 1e-9, and
+  the spread 3.6e-9 against 1e-10). The cause found post hoc is the uniform quadrature in p₀ (§5); the criterion and
+  the code were not changed after the run. Its control `area-exp2` was therefore uninformative on N1b and was run once
+  more, post hoc, on N1a, where it fires.
+- N3's smallest distance in the development runs (x = 0.05) could not be computed reliably in double precision (a
+  value −4.2e-37 with atol 1e-13; smaller atol did not finish in 5 min); the run of record starts at x = 0.2, so the
+  theorem's "every interval just above s_BR" is sampled only down to 0.2/√2 from the corner.
+- At ε = 1, DOP853 printed overflow warnings in exp for the (0, 7) batch of N3; the results passed.
 
 ## 9. Recommended tasks
 
 1. Wild corners: decide Φ′ ≡ 0 ⇒ K ≡ 0 for data whose sign changes accumulate at both corners (with ΔH = ΔJ = 0, or
    with the integral of Corollary H1 equal to 0). A route: a uniqueness theorem for the corner Volterra equation of §4.1,
    using that its kernel is a convolution kernel deformed by O(sup|σ| + sup|ℓ|) on the corner square.
-2. Lean (#135): Lemma 3, Theorem C (elementary, given Lemma 1 and the intermediate value theorem) and Proposition H
-   (Hamilton's equations, one integration by parts) are short.
-3. An exact construction or an obstruction for L′ ≡ 0 on an interval that does not go through the ill-posed
+2. Lean (#135, as in #170 §8): Lemma 3, Theorem C (elementary, given Lemma 1 and the intermediate value theorem) and
+   Proposition H (Hamilton's equations, one integration by parts) are short.
+3. N1b: rerun the planted area rule with panels placed by |∂P/∂p₀| (or adaptive quadrature in p₀) and a declared
+   criterion, to turn the bump case into a passing planted check.
+4. An exact construction or an obstruction for L′ ≡ 0 on an interval that does not go through the ill-posed
    linearization, for instance an identity for the slices analogous to Proposition H.
