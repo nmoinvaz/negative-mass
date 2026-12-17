@@ -94,6 +94,18 @@ I have not verified it.
     the boosted frame) are not the 1PN harmonic rest masses μ_A. They can differ at O(m²/d) through the
     interaction or redshift factors (cf. Phase 4's E vs W weights). It could also be a sign error in my
     transcription of the extracted text. It does not affect the radiation results.
+  - **Explained 2026-12-17 (issue #16, `mass_sum16.md`).** The two signs are two different mass definitions; neither
+    computation is wrong, and the transcription was right. PP's m⁽ⁱ⁾ = a_i/A_i are Weyl (Komar) parameters. The t = 0 slice
+    of the exact BS metric is of Weyl form (λ = −μ on the axis, checked to 1e-150), and about particle i
+    μ = −2m⁽ⁱ⁾/s + 2ψ_e(i) + …, where ψ_e(1) = ε/2h₁ and ψ_e(2) = −ε/2h₂ are the potential of the other particle
+    (`mass_sum16_map.py` B1, 1e-39). Phase 3's μ_A are local rest masses, and the map is
+    **μ_i = m⁽ⁱ⁾ e^{−ψ_e(i)}** (the effacement identification is *argued*, not proved; C5 tests its consequence on exact
+    static solutions). With it, to O(m²/d), *checked symbolically*:
+    μ₁ = m(1 − ε/h), μ₂ = −m(1 − ε/2h), μ₁ + μ₂ = −m²/d, E_tot = 0, |μ₂| = μ₁(1 + μ₁/d), the Phase 3 proper-separation
+    acceleration is 0, and the boost charge G = Σμ_A x_A(1 − μ_B/2d) is D = md. Equivalent form: m⁽ⁱ⁾ = μ_i(1 − μ_j/d),
+    so Σm⁽ⁱ⁾ = E_tot + E_int = +m²/d, with E_int = −μ₁μ₂/d the interaction energy. The negative mass is the lighter in
+    m⁽ⁱ⁾ and the heavier in μ_A. The #15 strut energy −m²/d is −E_int. The identity map and the opposite-sign map fail the
+    same checks (E_tot/(m²/d) = 2 and 4; G/D = 3). Not tested: the O(m³/d²) remainder of E_tot, which needs 2PN.
 - Write a² = 2h = 1/A² and D = md = ε³/(2h)². Then the BS news becomes
   **c,u = 3 D a² u sin²θ / (u² + a² sin²θ)^{5/2}.**
 
@@ -239,5 +251,7 @@ the control cannot resolve it. The from-rest runs were not made. The verdict on 
    treatment needs both before it can test Ė_tot = −L₀. Whether the typed Schott derivative −(28/3)L₀ is a missing energy term or
    a monopole effect is open.
 4. The BS mass sum m⁽¹⁾ + m⁽²⁾ = +m²/d has the opposite sign to the Phase 3 1PN rigidity condition (−m²/d).
-   This is probably a mass-definition issue and remains unresolved.
+   Explained 2026-12-17 (issue #16, `mass_sum16.md`): PP's m⁽ⁱ⁾ are Weyl parameters, Phase 3's μ_A are local rest masses,
+   μ_i = m⁽ⁱ⁾e^{−ψ_e(i)}, and with that map the BS pair has E_tot = 0 at O(m²/d). Still open: the effacement step is
+   argued, not proved, and the O(m³/d²) remainder needs 2PN.
 5. Literature formulas were read through a lossy text extractor, and only re-verified ones are used.
