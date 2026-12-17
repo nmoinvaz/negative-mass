@@ -50,6 +50,7 @@ branches = 2 × exact). The declared P1 and P2 are **NOT MET**. The script kept 
 |----|-------|------|-------------------------|
 | P1b, P2b | retarded news of both branches / exact news, for the ring and for the dumbbell | ratio 2 within 1e-8, spread < 1e-8 | post hoc |
 | P3 | one branch of the dumbbell against the exact BS news | relative < 1e-8 | measurement made pre hoc, bar set post hoc |
+| P5 | one branch of the dumbbell against the repo's own `c1u` from `linearized_news.py` (D = ε³/(2h)², a = √(2h)) | relative < 1e-8 | post hoc |
 | P4 | one branch is mirror symmetric (θ against π − θ) | relative < 1e-10 | post hoc |
 | M1 | particle mass from the exact μ near the ring, −μ·dist/2 against a/A | within 1e-6 | post hoc; separates "the ring's particle has half of a/A" from "the field is time symmetric" |
 | D1 | at 12 scri⁺ points the advanced field of the sources has no support and the retarded field has | max (t′ − t) − \|x′ − x\| < 0 and max (t − t′) − \|x − x′\| ≥ 0 | post hoc; the retarded half is the control that the scan can see support |
@@ -61,7 +62,7 @@ L1 as declared (a monopole M′ = M + D/a and dipole D against Q and P) was repl
 out of the monopole, and the strut is what makes the monopole vanish.
 
 Mutations: `news_factor15_linear.py`: `string_sign`, `drop_strut`, `m_swap`, `mirror_off`, `wedge_point`, `mass_half`,
-`asym_branch`, `printed_exp`. `news_factor15_source.py`: `swap_masses`, `drop_strut_energy`, `wrong_dipole`, `plus_a2`.
+`asym_branch`, `printed_exp`, `repo_mirror` (adds `c1u_mirror` to the repo's expression; fails P5). `news_factor15_source.py`: `swap_masses`, `drop_strut_energy`, `wrong_dipole`, `plus_a2`.
 `news_factor15_direct.py`: `lam_linear_sign`, `swap_a`, `wrong_e`, `drop_mu` (`drop_f` and `mu_const` change nothing in
 this news: the f term and a constant in μ do not reach the O(ε³) news, so they are tested in V1–V3 instead).
 
@@ -84,7 +85,7 @@ BS news is ½ of the retarded news of both branches, which is the retarded news 
 | retarded news of both branches / exact news, ring and dumbbell | 2.0, spread 3e-18 and 6e-19 | `_linear` P1b, P2b | numerical evidence (post hoc) |
 | one branch / exact BS news | 3e-19 | `_linear` P3 | numerical evidence |
 | one branch is mirror symmetric | 4e-110 | `_linear` P4 | numerical evidence |
-| the repo's single pole-dipole pair is this dumbbell (points + strut) | same numbers as P3 | `_linear` P3 against `linearized_news.py` values in N1 | numerical evidence |
+| the repo's single pole-dipole pair (`linearized_news.py` `c1u`, run unmodified) = one branch of the dumbbell; with its `c1u_mirror` it is 2 × | 3e-19 | `_linear` P5 | numerical evidence (post hoc) |
 | advanced field has no support at 𝒥⁺ (direction θ ∈ (0, π)) | max gap < 0 at 12 points; retarded ≥ 0 | `_linear` D1 | numerical evidence |
 | BS = ½(retarded + advanced) of the two branches | | | argued |
 | charges: m1/A1 + m2/A2 = 0, Q = ε³/(2h1h2), Q = 2D, m1 + m2 = D/A, strut energy −D/A, boost charge D | | `_source` R1–R4 | checked symbolically |

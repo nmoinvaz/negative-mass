@@ -18,18 +18,22 @@ Post hoc (written after seeing the ratio 2; the exit status follows these):
   P1b, P2b  retarded news of both branches = 2 x exact, i.e. exact = 1/2 (ret + adv) with adv = 0 there
   P4  one branch's news is mirror symmetric, so 1/2 (both branches) = one branch = the repo's single pair
   P3  one branch = the exact BS news
+  P5  one branch = the repo's own single-pair expression (linearized_news.py, run unmodified) with D = eps^3/(2h)^2,
+      a = sqrt(2h); the repo's expression plus its mirror pair is 2x
   S1  the dumbbell with PP's masses plus strut is the conserved p = 0 dipole: monopole 0, boost charge D
   T1  PP's printed news lines agree with each other; PP's printed masses equal a_i/A_i
 
 usage: python news_factor15_linear.py [--mutate=NAME]   exit 0 post-hoc checks pass, 1 one fails, 2 nothing fired
-NAME in string_sign, drop_strut, m_swap, mirror_off, wedge_point, mass_half, asym_branch, printed_exp
+NAME in string_sign, drop_strut, m_swap, mirror_off, wedge_point, mass_half, asym_branch, printed_exp, repo_mirror
 """
+import os
 import sys
 import mpmath as mp
+import sympy as sp
 from news_factor15_lib import params20, lam_mu_parts, news_S
 
 mp.mp.dps = 120
-MUTS = ("string_sign", "drop_strut", "m_swap", "mirror_off", "wedge_point", "mass_half", "asym_branch", "printed_exp")
+MUTS = ("string_sign", "drop_strut", "m_swap", "mirror_off", "wedge_point", "mass_half", "asym_branch", "printed_exp", "repo_mirror")
 mutate = None
 for arg in sys.argv[1:]:
     if arg.startswith("--mutate="):
@@ -181,6 +185,24 @@ for (u, th) in POINTS:
 verdict("P4", worst < mp.mpf(10)**-10, f"worst relative asymmetry {mp.nstr(worst,3)} (< 1e-10)")
 w1 = max(abs(cuu(branch_db, u, th) - exact_bs(u, th))/abs(exact_bs(u, th)) for (u, th) in POINTS)
 verdict("P3", w1 < TOL, f"one branch = exact BS, worst relative {mp.nstr(w1,3)} (< 1e-8)")
+
+# ---- P5: the repo's single-pair expression, taken unmodified from linearized_news.py (its definitions only)
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "linearized_news.py")).read().split("import random")[0]
+ns = {}
+exec(compile(src, "linearized_news.py", "exec"), ns)
+Us, c0s, as_, Ds = ns["U"], ns["c0"], ns["a"], ns["D"]
+expr = ns["c1u"] if mutate != "repo_mirror" else ns["c1u"] + ns["c1u_mirror"]
+repo_cuu = sp.lambdify((Us, c0s, as_, Ds), sp.diff(expr, Us)/as_, "mpmath")
+print("P5 repo's single-pair c,u (linearized_news.py, differentiated once in u) against one branch of the dumbbell, D = eps^3/(2h)^2, a = sqrt(2h)")
+worst = mp.mpf(0)
+for (u, th) in POINTS:
+    c0 = mp.cos(th)
+    rep = repo_cuu(u/A2, c0, A2, D)
+    br = mp.diff(lambda x: branch_db(x, c0), u, 2)
+    worst = max(worst, abs(rep - br)/abs(br))
+    if (u, th) in POINTS[::4]:
+        print(f"  u={mp.nstr(u,3):>5} th={mp.nstr(th,3)}  repo {mp.nstr(rep/eps**3,12):>16}  branch {mp.nstr(br/eps**3,12):>16}")
+verdict("P5", worst < TOL, f"repo single pair = one branch, worst relative {mp.nstr(worst,3)} (< 1e-8)")
 
 # ---- M1: mass of the ring particle from the exact mu near the ring (t = 0)
 print("M1 ring particle mass: -mu*dist/2 against a/A (exact ring, a = 1e-20, A = 1.3)")
