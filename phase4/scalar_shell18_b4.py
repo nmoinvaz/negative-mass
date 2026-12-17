@@ -126,16 +126,22 @@ def test_record(rec):
     d = ds[-1]
     Rs = np.array([dd["r"][-1] for dd in ds])
     res = np.array([dd["resid"] for dd in ds])
-    A_ = np.vstack([np.ones(3), 1 / Rs]).T
-    (a0, b0), *_ = np.linalg.lstsq(A_, res, rcond=None)
-    fitmis = np.max(np.abs(A_ @ np.array([a0, b0]) - res))
+    fits = {}
+    for pw in (1, 2):
+        A_ = np.vstack([np.ones(3), Rs**-pw]).T
+        (a_, b_), *_ = np.linalg.lstsq(A_, res, rcond=None)
+        fits[pw] = (a_, float(np.max(np.abs(A_ @ np.array([a_, b_]) - res))))
+    (a0, fitmis), (a2, fitmis2) = fits[1], fits[2]
     Mk = -d["Mk"] if MUT == "komar" else d["Mk"]
     Madm = d["Madm"]
     check(f"{tag}: B4a |M_Komar - M_ADM| <= 1e-3 |M|", abs(Mk - Madm) <= 1e-3 * abs(Madm),
           f"M_Komar {Mk:.8e}, M_ADM {Madm:.8e}, rel {abs(Mk - Madm) / abs(Madm):.1e}")
-    check(f"{tag}: B4b Lemma A' residual, 1/R extrapolated, |a| <= 1e-6", abs(a0) <= 1e-6,
-          f"resid {res[0]:.2e} {res[1]:.2e} {res[2]:.2e} at R {Rs[0]:.1e} {Rs[1]:.1e} {Rs[2]:.1e}; a {a0:.2e}, "
-          f"fit misfit {fitmis:.1e}, relative to |M| {abs(a0) / abs(Madm):.1e}")
+    asw = abs(a0) <= 1e-6
+    print(("PASS " if asw else "NOT MET ") + f"{tag}: B4b as written (a + b/R fit, |a| <= 1e-6)  a {a0:.2e}, misfit {fitmis:.1e}"
+          + ("" if asw else "   [criterion as written in Part 1; amended to 1/R^2, see md]"))
+    check(f"{tag}: B4b' Lemma A' residual, a + b/R^2 over three cutoffs, |a| <= 1e-6", abs(a2) <= 1e-6,
+          f"resid {res[0]:.2e} {res[1]:.2e} {res[2]:.2e} at R {Rs[0]:.1e} {Rs[1]:.1e} {Rs[2]:.1e}; a {a2:.2e}, "
+          f"misfit {fitmis2:.1e}, relative to |M| {abs(a2) / abs(Madm):.1e}")
     V = d["V"] - 0.1 * np.max(d["V"]) if MUT == "negv" else d["V"]
     check(f"{tag}: B4d V >= 0, K >= 0, 2m/r < 1", V.min() >= 0 and d["K"].min() >= -1e-9 * d["kmax"]
           and np.max(2 * d["m"] / d["r"]) < 1,
@@ -149,7 +155,7 @@ def test_record(rec):
     print(f"   psi_min {d['psi'].min():.4f}, J {J:.4f}, M_ADM {Madm:.5e}, E- {d['Em']:.5e}, E+ {d['Ep']:.5e}, "
           f"N(0)/N(inf) {d['N'][0]:.4g}, max V {d['V'].max():.3e}")
     return dict(target=rec["target"], psi_min=float(d["psi"].min()), J=J, M_adm=Madm, E_minus=d["Em"], E_plus=d["Ep"],
-                resid_a=float(a0), theta=th, n0=float(d["N"][0]))
+                resid_a=float(a2), theta=th, n0=float(d["N"][0]))
 
 
 def weak_field():

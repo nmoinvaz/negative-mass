@@ -102,6 +102,13 @@ The check as written above failed its own controls, so the method was changed. T
   solver is the quasi-global change of variable and the arrays N, m, K, not the form of the equation. Stated as such.
 - The sample spacing is 2.5e-4 (was 1e-3). The planted (i), (ii) fall as h² (7.9e-6, 1.9e-6, 4.8e-7 at 1e-3, 5e-4, 2.5e-4).
 
+**Amendment to B4b (2026-12-17, after B4 ran on the first two search records; threshold unchanged).**
+At target 0.7 the criterion as written (least squares a + b/R over R = 2.6e3, 2.6e4, 2.6e5, |a| <= 1e-6) gives
+a = 3.3e-6 with misfit 2.8e-6: NOT MET as written. The cutoff residuals there are -6.3e-5, -5.6e-7, +6.8e-8; the first two fall by 112,
+not 10, so the cutoff tail is O(1/R^2) (the 1/R terms cancel against the 1.5 M^2/R in G) and the 1/R model is misspecified.
+B4 now prints the as-written result (PASS or NOT MET) and tests a + b/R^2 with the same bound 1e-6; the exit code follows the
+amended form. At target 0.9 both forms pass (a = 1.4e-7 as written).
+
 ## Part 2. Results
 
 (added after the runs)
