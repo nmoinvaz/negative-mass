@@ -1,0 +1,193 @@
+    even: N = 0 through eta^120 with 161 coefficients: True
+    1/10: N = 0 through eta^79 with 81 coefficients: True
+    1/4: N = 0 through eta^79 with 81 coefficients: True
+    1/2: N = 0 through eta^79 with 81 coefficients: True
+    3/4: N = 0 through eta^79 with 81 coefficients: True
+    1: N = 0 through eta^79 with 81 coefficients: True
+    2: N = 0 through eta^79 with 81 coefficients: True
+    4: N = 0 through eta^79 with 81 coefficients: True
+[PASS] taylor: the series of #375 regenerated from the cache solve N = 0 exactly through the order they reach (sr.nser): True
+  (3 s)
+    even Op eta^6: -288/3125 (printed -288/3125): True
+    even Op eta^8: 172672/1328125 (printed 172672/1328125): True
+    even Om eta^2: -3712/125 (printed -3712/125): True
+    even Om eta^4: 3641344/53125 (printed 3641344/53125): True
+    1 Op eta^2: -1/3 (printed -1/3): True
+    1 Op eta^3: 11/54 (printed 11/54): True
+    1 Om eta^0: -100/3 (printed -100/3): True
+    1 Om eta^1: 1090/27 (printed 1090/27): True
+[PASS] printed: O+- of core on the cached series have #349's printed leading coefficients exactly, all members (the imported pipeline is the one of #427): True
+  (0 s)
+    even: core vs closed form, h eta^4..eta^162: equal; S11 eta^-2..eta^156: equal; w2 eta^-6..eta^152: equal
+    1/10: core vs closed form, h eta^2..eta^81: equal; S11 eta^-2..eta^77: equal; w2 eta^-4..eta^75: equal
+    1/4: core vs closed form, h eta^2..eta^81: equal; S11 eta^-2..eta^77: equal; w2 eta^-4..eta^75: equal
+    1/2: core vs closed form, h eta^2..eta^81: equal; S11 eta^-2..eta^77: equal; w2 eta^-4..eta^75: equal
+    3/4: core vs closed form, h eta^2..eta^81: equal; S11 eta^-2..eta^77: equal; w2 eta^-4..eta^75: equal
+    1: core vs closed form, h eta^2..eta^81: equal; S11 eta^-2..eta^77: equal; w2 eta^-4..eta^75: equal
+    2: core vs closed form, h eta^2..eta^81: equal; S11 eta^-2..eta^77: equal; w2 eta^-4..eta^75: equal
+    4: core vs closed form, h eta^2..eta^81: equal; S11 eta^-2..eta^77: equal; w2 eta^-4..eta^75: equal
+[PASS] identity: h, S11 and w^2 of #349's core (the pair of #172) equal the closed forms of F, F', F'' (h = eta^2 F'^2/2, S11 = Sigma/(4h), w^2 = -S11/h) coefficient by coefficient as exact rationals, over 60 or more orders: True
+  (4 s)
+    even: 4 (quantity, side) pairs, sign disagreements 0, Pade order splits 0, value bar exceeded 0 points; worst |dq| / bar 9.8e-07
+    1/10: 8 (quantity, side) pairs, sign disagreements 0, Pade order splits 0, value bar exceeded 0 points; worst |dq| / bar 0.0041
+    1/4: 8 (quantity, side) pairs, sign disagreements 0, Pade order splits 0, value bar exceeded 0 points; worst |dq| / bar 0.0085
+    1/2: 8 (quantity, side) pairs, sign disagreements 0, Pade order splits 0, value bar exceeded 0 points; worst |dq| / bar 0.00032
+    3/4: 8 (quantity, side) pairs, sign disagreements 0, Pade order splits 0, value bar exceeded 0 points; worst |dq| / bar 0.0065
+    1: 8 (quantity, side) pairs, sign disagreements 0, Pade order splits 0, value bar exceeded 0 points; worst |dq| / bar 0.22
+    2: 8 (quantity, side) pairs, sign disagreements 0, Pade order splits 0, value bar exceeded 0 points; worst |dq| / bar 0.28
+    4: 8 (quantity, side) pairs, sign disagreements 0, Pade order splits 0, value bar exceeded 0 points; worst |dq| / bar 0.34
+[PASS] routes: the signs of F' (h), S11 and w^2 by the series polynomial and by the Pade median agree at every one of the 400 grid points per side, no Pade order [n/n], n = 24..34, has the other sign, and the values agree to 1e-9 (1 + |q|) for t <= cap/2 and to 1e-3 + 0.05 |q| on the whole grid: True
+  (0 s)
+    even: F1+1: bad 0, near-zero 0, min q 0.585; S11+1: bad 0, near-zero 0, min q 0.987; w2+1: bad 0, near-zero 0, min q 1
+    1/10: F1-1: bad 0, near-zero 0, min q 0.657; S11-1: bad 0, near-zero 0, min q 0.35; w2-1: bad 0, near-zero 0, min q 0.811; F1+1: bad 0, near-zero 0, min q 1; S11+1: bad 0, near-zero 0, min q 1; w2+1: bad 0, near-zero 0, min q 1
+    1/4: F1-1: bad 0, near-zero 0, min q 0.769; S11-1: bad 0, near-zero 0, min q 0.0445; w2-1: bad 0, near-zero 0, min q 0.0753; F1+1: bad 0, near-zero 0, min q 1; S11+1: bad 0, near-zero 0, min q 1.01; w2+1: bad 0, near-zero 0, min q 1
+    1/2: F1-1: bad 0, near-zero 0, min q 1; S11-1: bad 0, near-zero 4, min q 7.79e-07; w2-1: bad 0, near-zero 5, min q 5.09e-07; F1+1: bad 0, near-zero 0, min q 0.873; S11+1: bad 0, near-zero 0, min q 1.01; w2+1: bad 0, near-zero 0, min q 1.01
+    3/4: F1-1: bad 0, near-zero 0, min q 1; S11-1: bad 0, near-zero 4, min q 2.5e-06; w2-1: bad 0, near-zero 5, min q 1.17e-06; F1+1: bad 0, near-zero 0, min q 0.777; S11+1: bad 0, near-zero 0, min q 1.01; w2+1: bad 0, near-zero 0, min q 1.01
+    1: F1-1: bad 0, near-zero 0, min q 1; S11-1: bad 0, near-zero 3, min q 4.87e-08; w2-1: bad 0, near-zero 5, min q 1.98e-08; F1+1: bad 0, near-zero 0, min q 0.745; S11+1: bad 0, near-zero 0, min q 1.01; w2+1: bad 0, near-zero 0, min q 1.01
+    2: F1-1: bad 0, near-zero 0, min q 1; S11-1: bad 0, near-zero 3, min q 4.44e-08; w2-1: bad 0, near-zero 5, min q 1.56e-08; F1+1: bad 0, near-zero 0, min q 0.724; S11+1: bad 0, near-zero 0, min q 1; w2+1: bad 0, near-zero 0, min q 1.01
+    4: F1-1: bad 0, near-zero 0, min q 1; S11-1: bad 0, near-zero 3, min q 3.56e-07; w2-1: bad 0, near-zero 5, min q 1.2e-07; F1+1: bad 0, near-zero 0, min q 0.718; S11+1: bad 0, near-zero 0, min q 1; w2+1: bad 0, near-zero 0, min q 1.01
+[PASS] real_pair: on both routes and both sides, F' keeps the sign of its leading term (h > 0), S11 < 0 and w^2 > 0 at every grid point; a point where either route has |q| < 1e-4 is allowed only for S11 and w^2, within 3 cells of the zero of phi2 (#422's Z2), with q >= -1e-9; the majorant of each q keeps it away from 0 on the first cell: True
+  (0 s)
+    even side +1: max Sigma/scale -1.000e+00 (series -1.000e+00): True; min (|d1| + |q|)/|F| 1.000: True; min F 1.000: True; phi2 zero cells series [] Pade []: True; |Sigma - 4hS11|/scale 4.8e-16 (t <= cap/2), 5.7e-16 (all): True
+    1/10 side -1: max Sigma/scale -1.971e-01 (series -1.970e-01): True; min (|d1| + |q|)/|F| 0.936: True; min F 0.972: True; phi2 zero cells series [] Pade []: True; |Sigma - 4hS11|/scale 1.9e-16 (t <= cap/2), 1.9e-16 (all): True
+    1/10 side +1: max Sigma/scale -1.000e+00 (series -1.000e+00): True; min (|d1| + |q|)/|F| 1.000: True; min F 1.000: True; phi2 zero cells series [] Pade []: True; |Sigma - 4hS11|/scale 4.1e-16 (t <= cap/2), 3.2e-10 (all): True
+    1/4 side -1: max Sigma/scale -2.867e-02 (series -2.867e-02): True; min (|d1| + |q|)/|F| 0.697: True; min F 0.814: True; phi2 zero cells series [] Pade []: True; |Sigma - 4hS11|/scale 2.2e-16 (t <= cap/2), 2.2e-16 (all): True
+    1/4 side +1: max Sigma/scale -1.000e+00 (series -1.000e+00): True; min (|d1| + |q|)/|F| 1.001: True; min F 1.001: True; phi2 zero cells series [] Pade []: True; |Sigma - 4hS11|/scale 4.4e-16 (t <= cap/2), 1.2e-08 (all): True
+    1/2 side -1: max Sigma/scale -3.127e-07 (series -3.127e-07): True; min (|d1| + |q|)/|F| 0.966: True; min F 0.454: True; phi2 zero cells series [276] Pade [276]: True; |Sigma - 4hS11|/scale 3.2e-16 (t <= cap/2), 2.5e-09 (all): True; zero of phi2 at |eta| = 0.6319466826 (series 0.6319466826), fine-grid max Sigma/scale -1.52e-11, Sigma/scale at the zero 4.5e-21 (series 1.7e-18), q(S11), q(w^2) there 9.5e-20, 2.0e-20, order [2.0, 2.0]
+    1/2 side +1: max Sigma/scale -6.610e-01 (series -6.610e-01): True; min (|d1| + |q|)/|F| 1.002: True; min F 1.001: True; phi2 zero cells series [] Pade []: True; |Sigma - 4hS11|/scale 3.3e-16 (t <= cap/2), 3.3e-16 (all): True
+    3/4 side -1: max Sigma/scale -7.930e-07 (series -7.930e-07): True; min (|d1| + |q|)/|F| 1.000: True; min F 0.334: True; phi2 zero cells series [273] Pade [273]: True; |Sigma - 4hS11|/scale 3.5e-16 (t <= cap/2), 8.0e-09 (all): True; zero of phi2 at |eta| = 0.4337295604 (series 0.4337295604), fine-grid max Sigma/scale -1.93e-12, Sigma/scale at the zero 4.5e-23 (series 1.6e-17), q(S11), q(w^2) there -1.4e-22, -2.5e-23, order [2.0, 2.0]
+    3/4 side +1: max Sigma/scale -6.083e-01 (series -6.076e-01): True; min (|d1| + |q|)/|F| 1.002: True; min F 1.001: True; phi2 zero cells series [] Pade []: True; |Sigma - 4hS11|/scale 3.9e-16 (t <= cap/2), 3.9e-16 (all): True
+    1 side -1: max Sigma/scale -1.400e-08 (series -1.400e-08): True; min (|d1| + |q|)/|F| 1.000: True; min F 0.253: True; phi2 zero cells series [269] Pade [269]: True; |Sigma - 4hS11|/scale 2.8e-16 (t <= cap/2), 1.3e-07 (all): True; zero of phi2 at |eta| = 0.3287732984 (series 0.3287732984), fine-grid max Sigma/scale -5.61e-14, Sigma/scale at the zero -5.0e-25 (series 2.6e-16), q(S11), q(w^2) there 2.2e-23, 2.9e-24, order [2.0, 2.0]
+    1 side +1: max Sigma/scale -5.846e-01 (series -5.526e-01): True; min (|d1| + |q|)/|F| 1.002: True; min F 1.001: True; phi2 zero cells series [] Pade []: True; |Sigma - 4hS11|/scale 3.3e-16 (t <= cap/2), 3.3e-16 (all): True
+    2 side -1: max Sigma/scale -1.153e-08 (series -1.153e-08): True; min (|d1| + |q|)/|F| 1.000: True; min F 0.239: True; phi2 zero cells series [279] Pade [279]: True; |Sigma - 4hS11|/scale 2.9e-16 (t <= cap/2), 2.3e-09 (all): True; zero of phi2 at |eta| = 0.1660946124 (series 0.1660946124), fine-grid max Sigma/scale -4.82e-11, Sigma/scale at the zero -1.8e-27 (series 4.4e-15), q(S11), q(w^2) there 7.6e-27, 3.3e-29, order [2.0, 2.0]
+    2 side +1: max Sigma/scale -5.675e-01 (series -5.234e-01): True; min (|d1| + |q|)/|F| 1.002: True; min F 1.001: True; phi2 zero cells series [] Pade []: True; |Sigma - 4hS11|/scale 3.3e-16 (t <= cap/2), 3.3e-16 (all): True
+    4 side -1: max Sigma/scale -8.973e-08 (series -8.973e-08): True; min (|d1| + |q|)/|F| 1.000: True; min F 0.232: True; phi2 zero cells series [280] Pade [280]: True; |Sigma - 4hS11|/scale 3.0e-16 (t <= cap/2), 2.1e-10 (all): True; zero of phi2 at |eta| = 0.08326183245 (series 0.08326183245), fine-grid max Sigma/scale -5.00e-13, Sigma/scale at the zero -2.5e-29 (series 9.2e-15), q(S11), q(w^2) there 6.6e-30, -1.9e-30, order [2.0, 2.0]
+    4 side +1: max Sigma/scale -5.626e-01 (series -5.075e-01): True; min (|d1| + |q|)/|F| 1.002: True; min F 1.001: True; phi2 zero cells series [] Pade []: True; |Sigma - 4hS11|/scale 3.1e-16 (t <= cap/2), 3.1e-16 (all): True
+[PASS] sigma422: #422's Theorem 1 on the series' own jets, both routes: Sigma/scale <= 1e-9 at every grid point; Sigma = 0 only on Z1 (d1 = q = 0: excluded, (|d1| + |q|)/|F| >= 0.1) or Z2 (phi2 = 0): where phi2 changes sign (at most once, same cell by both routes) the fine-grid maximum of Sigma/scale is within 1e-9 of 0, S11 and w^2 do not go below -1e-9 and Sigma is of order 2 (a factor 100 per decade, 1.8..2.2 in log10); Sigma of the jets equals 4 h S11 of the pair: True
+  (0 s)
+    even: side +1: min over the grid 0.3902 at |eta| = 0.8627 (Pade), 0.5330 (series, t <= 0.8 cap), agreement 0.0e+00: True
+    1/10: side -1: min over the grid 0.8262 at |eta| = 0.3464 (Pade), 0.8584 (series, t <= 0.8 cap), agreement 1.1e-12: True; side +1: min over the grid 1.0033 at |eta| = 0.0009 (Pade), 1.0033 (series, t <= 0.8 cap), agreement 6.1e-11: True
+    1/4: side -1: min over the grid 0.9955 at |eta| = 0.1505 (Pade), 0.9955 (series, t <= 0.8 cap), agreement 3.7e-12: True; side +1: min over the grid 1.0026 at |eta| = 0.0022 (Pade), 1.0026 (series, t <= 0.8 cap), agreement 1.2e-11: True
+    1/2: side -1: min over the grid 1.0005 at |eta| = 0.0023 (Pade), 1.0005 (series, t <= 0.8 cap), agreement 3.8e-10: True; side +1: min over the grid 0.9636 at |eta| = 0.6269 (Pade), 0.9636 (series, t <= 0.8 cap), agreement 2.5e-10: True
+    3/4: side -1: min over the grid 1.0011 at |eta| = 0.0016 (Pade), 1.0011 (series, t <= 0.8 cap), agreement 3.2e-11: True; side +1: min over the grid 0.8930 at |eta| = 0.6348 (Pade), 0.9066 (series, t <= 0.8 cap), agreement 3.0e-10: True
+    1: side -1: min over the grid 1.0015 at |eta| = 0.0012 (Pade), 1.0015 (series, t <= 0.8 cap), agreement 7.1e-09: True; side +1: min over the grid 0.8682 at |eta| = 0.4871 (Pade), 0.8865 (series, t <= 0.8 cap), agreement 2.3e-09: True
+    2: side -1: min over the grid 1.0018 at |eta| = 0.0006 (Pade), 1.0018 (series, t <= 0.8 cap), agreement 7.5e-09: True; side +1: min over the grid 0.8500 at |eta| = 0.2381 (Pade), 0.8713 (series, t <= 0.8 cap), agreement 2.3e-09: True
+    4: side -1: min over the grid 1.0019 at |eta| = 0.0003 (Pade), 1.0019 (series, t <= 0.8 cap), agreement 4.8e-09: True; side +1: min over the grid 0.8456 at |eta| = 0.1186 (Pade), 0.8676 (series, t <= 0.8 cap), agreement 2.8e-09: True
+[PASS] joint: O+ and O- do not vanish together: min over the grid of max(|O+/lead|, |O-/lead|) is >= 0.2 by Pade on the whole grid and by the series for t <= 0.8 cap, the two agreeing to 1e-3 (1 + |q|) there (#427's joint minimum): True
+  (0 s)
+    even side +1: 79 points to |eta| = 0.8627, max Sigma/scale -1.000e+00: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 6.3e-16, max |Sigma/scale - Pade's| 0.0e+00: True; zero of phi2 None against the series' None: True; closest other root of the cubic (relative) 0.24
+    1/10 side -1: 78 points to |eta| = 0.3464, max Sigma/scale -1.971e-01: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 5.6e-15, max |Sigma/scale - Pade's| 2.1e-13: True; zero of phi2 None against the series' None: True; closest other root of the cubic (relative) inf
+    1/10 side +1: 78 points to |eta| = 0.3464, max Sigma/scale -1.000e+00: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 3.0e-13, max |Sigma/scale - Pade's| 0.0e+00: True; zero of phi2 None against the series' None: True; closest other root of the cubic (relative) 0.4
+    1/4 side -1: 79 points to |eta| = 0.8601, max Sigma/scale -2.867e-02: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 6.8e-14, max |Sigma/scale - Pade's| 2.7e-14: True; zero of phi2 None against the series' None: True; closest other root of the cubic (relative) inf
+    1/4 side +1: 79 points to |eta| = 0.8601, max Sigma/scale -1.000e+00: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 8.9e-12, max |Sigma/scale - Pade's| 0.0e+00: True; zero of phi2 None against the series' None: True; closest other root of the cubic (relative) 0.27
+    1/2 side -1: 79 points to |eta| = 0.9153, max Sigma/scale -1.299e-05: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 1.7e-11, max |Sigma/scale - Pade's| 1.5e-09: True; zero of phi2 0.6319466826003998 against the series' 0.6319466826003354: True; closest other root of the cubic (relative) 0.77
+    1/2 side +1: 79 points to |eta| = 0.9153, max Sigma/scale -6.610e-01: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 1.0e-13, max |Sigma/scale - Pade's| 1.1e-13: True; zero of phi2 None against the series' None: True; closest other root of the cubic (relative) 0.77
+    3/4 side -1: 79 points to |eta| = 0.6348, max Sigma/scale -2.820e-05: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 7.4e-11, max |Sigma/scale - Pade's| 5.8e-10: True; zero of phi2 0.4337295603815601 against the series' 0.4337295603815454: True; closest other root of the cubic (relative) 0.87
+    3/4 side +1: 79 points to |eta| = 0.6348, max Sigma/scale -6.083e-01: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 8.8e-14, max |Sigma/scale - Pade's| 3.2e-14: True; zero of phi2 None against the series' None: True; closest other root of the cubic (relative) 0.87
+    1 side -1: 79 points to |eta| = 0.4871, max Sigma/scale -1.400e-08: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 9.7e-10, max |Sigma/scale - Pade's| 7.7e-08: True; zero of phi2 0.32877329843340036 against the series' 0.32877329843337133: True; closest other root of the cubic (relative) 0.85
+    1 side +1: 79 points to |eta| = 0.4871, max Sigma/scale -5.846e-01: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 2.0e-14, max |Sigma/scale - Pade's| 2.3e-14: True; zero of phi2 None against the series' None: True; closest other root of the cubic (relative) 0.85
+    2 side -1: 76 points to |eta| = 0.2381, max Sigma/scale -8.896e-06: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 1.7e-09, max |Sigma/scale - Pade's| 6.4e-10: True; zero of phi2 0.1660946124055242 against the series' 0.1660946124055232: True; closest other root of the cubic (relative) 0.85
+    2 side +1: 76 points to |eta| = 0.2381, max Sigma/scale -5.675e-01: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 1.1e-14, max |Sigma/scale - Pade's| 1.4e-14: True; zero of phi2 None against the series' None: True; closest other root of the cubic (relative) 0.85
+    4 side -1: 72 points to |eta| = 0.1186, max Sigma/scale -7.728e-06: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 3.7e-12, max |Sigma/scale - Pade's| 5.6e-10: True; zero of phi2 0.08326183244583456 against the series' 0.08326183244583618: True; closest other root of the cubic (relative) 0.85
+    4 side +1: 72 points to |eta| = 0.1186, max Sigma/scale -5.626e-01: True; F' keeps its sign: True; max |F - F_Pade|/(1 + |F|) 1.2e-14, max |Sigma/scale - Pade's| 1.3e-14: True; zero of phi2 None against the series' None: True; closest other root of the cubic (relative) 0.85
+[PASS] ode: N = 0 integrated from eta = +-0.01 to +-cap (DOP853, #375's route; the series enters only as the state at 0.01 and in the choice of the cubic's root): Sigma/scale <= 1e-9 at every 5th grid point, F' keeps its sign, F and Sigma/scale equal the Pade medians (1e-6, 1e-6), and the zero of phi2 equals the series' to 1e-6 (none where the series has none): True
+  (1 s)
+    even:
+        F1 [zero at x*]: expected [0.517617], series [0.517617], Pade [0.517617], other side -: True
+        S11 [zero at x*]: expected [0.517617], series [0.517617], Pade [0.517617], other side -: True
+        w2 [zero at x*]: expected [0.517617], series [0.517617], Pade [0.517617], other side -: True
+        w2 [double zero lifted by 1e-4 (no zero)]: expected [], series [], Pade [], other side -: True
+        w2 [double zero split by 1e-4 (window)]: expected [0.515022, 0.520199], series [0.515022, 0.520199], Pade [0.515022, 0.520199], other side -: True
+    1/10:
+        F1 [zero at x*]: expected [0.207863], series [0.207863], Pade [0.207863], other side {'poly': 0, 'pade': 0}: True
+        S11 [zero at x*]: expected [0.207863], series [0.207863], Pade [0.207863], other side {'poly': 0, 'pade': 0}: True
+        w2 [zero at x*]: expected [0.207863], series [0.207863], Pade [0.207863], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero lifted by 1e-4 (no zero)]: expected [], series [], Pade [], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero split by 1e-4 (window)]: expected [0.205784, 0.209942], series [0.205784, 0.209942], Pade [0.205784, 0.209942], other side {'poly': 0, 'pade': 0}: True
+    1/4:
+        F1 [zero at x*]: expected [0.516058], series [0.516058], Pade [0.516058], other side {'poly': 0, 'pade': 0}: True
+        S11 [zero at x*]: expected [0.516058], series [0.516058], Pade [0.516058], other side {'poly': 0, 'pade': 0}: True
+        w2 [zero at x*]: expected [0.516058], series [0.516058], Pade [0.516058], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero lifted by 1e-4 (no zero)]: expected [], series [], Pade [], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero split by 1e-4 (window)]: expected [0.510897, 0.521219], series [0.510897, 0.521219], Pade [0.510897, 0.521219], other side {'poly': 0, 'pade': 0}: True
+    1/2:
+        F1 [zero at x*]: expected [0.549153], series [0.549153], Pade [0.549153], other side {'poly': 0, 'pade': 0}: True
+        S11 [zero at x*]: expected [0.549153], series [0.549153], Pade [0.549153], other side {'poly': 0, 'pade': 0}: True
+        w2 [zero at x*]: expected [0.549153], series [0.549153], Pade [0.549153], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero lifted by 1e-4 (no zero)]: expected [], series [], Pade [], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero split by 1e-4 (window)]: expected [0.543661, 0.554645], series [0.543661, 0.554645], Pade [0.543661, 0.554645], other side {'poly': 0, 'pade': 0}: True
+    3/4:
+        F1 [zero at x*]: expected [0.3809], series [0.3809], Pade [0.3809], other side {'poly': 0, 'pade': 0}: True
+        S11 [zero at x*]: expected [0.3809], series [0.3809], Pade [0.3809], other side {'poly': 0, 'pade': 0}: True
+        w2 [zero at x*]: expected [0.3809], series [0.3809], Pade [0.3809], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero lifted by 1e-4 (no zero)]: expected [], series [], Pade [], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero split by 1e-4 (window)]: expected [0.377091, 0.384709], series [0.377091, 0.384709], Pade [0.377091, 0.384709], other side {'poly': 0, 'pade': 0}: True
+    1:
+        F1 [zero at x*]: expected [0.292283], series [0.292283], Pade [0.292283], other side {'poly': 0, 'pade': 0}: True
+        S11 [zero at x*]: expected [0.292283], series [0.292283], Pade [0.292283], other side {'poly': 0, 'pade': 0}: True
+        w2 [zero at x*]: expected [0.292283], series [0.292283], Pade [0.292283], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero lifted by 1e-4 (no zero)]: expected [], series [], Pade [], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero split by 1e-4 (window)]: expected [0.28936, 0.295206], series [0.28936, 0.295206], Pade [0.28936, 0.295206], other side {'poly': 0, 'pade': 0}: True
+    2:
+        F1 [zero at x*]: expected [0.142859], series [0.142859], Pade [0.142859], other side {'poly': 0, 'pade': 0}: True
+        S11 [zero at x*]: expected [0.142859], series [0.142859], Pade [0.142859], other side {'poly': 0, 'pade': 0}: True
+        w2 [zero at x*]: expected [0.142859], series [0.142859], Pade [0.142859], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero lifted by 1e-4 (no zero)]: expected [], series [], Pade [], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero split by 1e-4 (window)]: expected [0.14143, 0.144288], series [0.14143, 0.144288], Pade [0.14143, 0.144288], other side {'poly': 0, 'pade': 0}: True
+    4:
+        F1 [zero at x*]: expected [0.071137], series [0.071137], Pade [0.071137], other side {'poly': 0, 'pade': 0}: True
+        S11 [zero at x*]: expected [0.071137], series [0.071137], Pade [0.071137], other side {'poly': 0, 'pade': 0}: True
+        w2 [zero at x*]: expected [0.071137], series [0.071137], Pade [0.071137], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero lifted by 1e-4 (no zero)]: expected [], series [], Pade [], other side {'poly': 0, 'pade': 0}: True
+        w2 [double zero split by 1e-4 (window)]: expected [0.070426, 0.071848], series [0.070426, 0.071848], Pade [0.070426, 0.071848], other side {'poly': 0, 'pade': 0}: True
+    polynomial shift through core, window: exact real roots of Sigma in (-0.9, 0.9): [0.1707236056, 0.5320424296]; core vs closed form (S11, w2): {'S11': True, 'w2': True}; F' roots at |eta| [1.744, 1.146, 1.146, 1.259, 1.259, 1.43, 1.43, 1.598, 1.598, 1.715, 1.715, 1.754, 1.754]; Pade orders 12..28
+        S11, poly: sign changes at [0.1707236056, 0.5320424296]: True
+        S11, pade: sign changes at [0.1707236056, 0.5320424296]: True
+        w2, poly: sign changes at [0.1707236056, 0.5320424296]: True
+        w2, pade: sign changes at [0.1707236056, 0.5320424296]: True
+    polynomial shift through core, no_window: exact real roots of Sigma in (-0.9, 0.9): []; core vs closed form (S11, w2): {'S11': True, 'w2': True}; F' roots at |eta| [0.0, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427, 1.427]; Pade orders 12..17
+        S11, poly: sign changes at []: True
+        S11, pade: sign changes at []: True
+        w2, poly: sign changes at []: True
+        w2, pade: sign changes at []: True
+[PASS] planted: a known sign change is detected by both routes and placed to 1e-8: a zero planted at 0.6 cap in the F', S11 and w^2 series of each member (q times 1 - x/x*), a window of w^2 < 0 split by 1e-4 (two zeros at x*(1 +- 1/100)), the same without the split (no zero, not flagged), and the two zeros of Sigma of a polynomial shift through core (exact roots), none for an even shift with Sigma < 0: True
+  (43 s)
+
+  The answer: the null pair on (-cap, cap), cap = 0.95 min(R, R(O+), R(O-)) of #427 (|eta|; series and Pade agree on every sign):
+    member | cap | h > 0 (min F'/lead) | eta > 0: min q(S11), min q(w^2), max Sigma/scale | eta < 0: min q(S11), min q(w^2), max Sigma/scale | eta < 0: zero of phi2 (S11 = w^2 = 0, Sigma of order 2) | min over the grid of max(|O+/lead|, |O-/lead|)
+    even | 0.8627 | yes (0.585) | 0.987, 1, -1 | (even in eta) | - | 0.390
+    1/10 | 0.3464 | yes (0.657) | 1, 1, -1 | 0.35, 0.811, -0.197 | none below the cap | 0.826
+    1/4 | 0.8601 | yes (0.769) | 1.01, 1, -1 | 0.0445, 0.0753, -0.0287 | none below the cap | 0.995
+    1/2 | 0.9153 | yes (0.873) | 1.01, 1.01, -0.661 | 7.79e-07, 5.09e-07, -3.13e-07 | -0.631947 | 0.964
+    3/4 | 0.6348 | yes (0.777) | 1.01, 1.01, -0.608 | 2.5e-06, 1.17e-06, -7.93e-07 | -0.433730 | 0.893
+    1 | 0.4871 | yes (0.745) | 1.01, 1.01, -0.553 | 4.87e-08, 1.98e-08, -1.4e-08 | -0.328773 | 0.868
+    2 | 0.2381 | yes (0.724) | 1, 1.01, -0.523 | 4.44e-08, 1.56e-08, -1.15e-08 | -0.166095 | 0.850
+    4 | 0.1186 | yes (0.718) | 1, 1.01, -0.508 | 3.56e-07, 1.2e-07, -8.97e-08 | -0.083262 | 0.846
+
+  Radius of the series of each quantity itself (#375's estimators on the q_k), against the cap (information; the series route is only claimed below these):
+    even: cap 0.8627; R(F') 0.9181, R(S11) 0.9129, R(w^2) 0.9131; cap / min = 0.945; majorant bound (q != 0 below) F' 0.757943298117558, S11 None, w^2 0.6464293418704855
+    1/10: cap 0.3464; R(F') 0.3687, R(S11) 0.3668, R(w^2) 0.3667; cap / min = 0.945; majorant bound (q != 0 below) F' 0.306700726606935, S11 0.15998520382863082, w^2 None
+    1/4: cap 0.8601; R(F') 0.9231, R(S11) 0.9130, R(w^2) 0.9135; cap / min = 0.942; majorant bound (q != 0 below) F' None, S11 0.3119488207408446, w^2 0.5534467467587254
+    1/2: cap 0.9153; R(F') 0.9861, R(S11) 0.9782, R(w^2) 0.9765; cap / min = 0.937; majorant bound (q != 0 below) F' None, S11 0.31746675110872496, w^2 0.27826165800081193
+    3/4: cap 0.6348; R(F') 0.6819, R(S11) 0.6758, R(w^2) 0.6771; cap / min = 0.939; majorant bound (q != 0 below) F' 0.5702923165293509, S11 0.254213747047619, w^2 0.184789661390476
+    1: cap 0.4871; R(F') 0.5177, R(S11) 0.5181, R(w^2) 0.5191; cap / min = 0.941; majorant bound (q != 0 below) F' 0.40517945127025956, S11 0.204822007772435, w^2 0.13837218673124102
+    2: cap 0.2381; R(F') 0.2523, R(S11) 0.2525, R(w^2) 0.2714; cap / min = 0.944; majorant bound (q != 0 below) F' 0.1912986924889702, S11 0.11033938436003247, w^2 0.06907365207354352
+    4: cap 0.1186; R(F') 0.1253, R(S11) 0.1253, R(w^2) 0.1398; cap / min = 0.946; majorant bound (q != 0 below) F' 0.09422489401395043, S11 0.056261374767647455, w^2 0.03452256786792238
+
+checks: 9 run, failed: none (184 s)
+
+# controls (null_pair584.py --controls-only --procs=4, exit 0; each control in its own process, only its target checks, members 1 and even)
+
+checks: 0 run, failed: none (0 s)
+
+== Controls: each mutation must make its target checks fail ==
+[FIRED] --mutate=taylor-coef (a_10 of the series checked by taylor is raised by 1/1000): exit 1, failed ['taylor']
+[FIRED] --mutate=lead-coef (the printed check expects O+'s eta^2 coefficient as -g^2/2 in place of -g^2/3): exit 1, failed ['printed']
+[FIRED] --mutate=sigma-coef (the closed form of Sigma in the identity check has (F F' + F F'' eta + 5/2 F'^2 eta)^2): exit 1, failed ['identity', 'planted']
+[FIRED] --mutate=pade-scale (the Pade approximants are built from c_k 2^k (the function at 2 eta)): exit 1, failed ['routes', 'real_pair', 'sigma422', 'joint', 'ode', 'planted']
+[FIRED] --mutate=expect-flip (the expected sign of S11 is positive in place of negative): exit 1, failed ['real_pair']
+[FIRED] --mutate=samp-sig (the pointwise Sigma has #374's wrong monomial (F'^2 eta in place of 2 F'^2 eta in the second square)): exit 1, failed ['sigma422']
+[FIRED] --mutate=joint-min (the joint size is min(|q+|, |q-|) in place of max): exit 1, failed ['joint']
+[FIRED] --mutate=sign-lead (the sign of a quantity on the grid is read from its leading term only): exit 1, failed ['planted']
+[FIRED] --mutate=ode-coef (one coefficient of the integrated ODE scaled by 1 + 1e-4 (#375's ode-coef)): exit 1, failed ['ode']
+controls: all fired
