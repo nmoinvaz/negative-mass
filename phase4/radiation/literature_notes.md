@@ -58,3 +58,37 @@ I did not find the reading "the BS field is the half-retarded plus half-advanced
 is one pair's retarded news" in either paper. I have not checked whether it appears in print: Bičák 1968,
 Bičák–Hoenselaers–Schmidt 1983, Bičák–Schmidt 1989 and Bonnor–Swaminarayan 1964 are not read (#17).
 
+
+## #16 (2026-12-17): what PP and Ivanov contain about the masses of the BS pair
+
+Verified against the arXiv API, Crossref and INSPIRE (2026-12-17).
+
+PP, gr-qc/9806114 (arXiv e-print of 1998-06-29, cvwdsint.tex, 530 lines, re-read for this issue; the sentence is at lines 416-419):
+- Contains: the sentence "In our case of two freely falling particles in each pair in the limiting case of small masses
+  (h2 = h, h1 = h + ε …) … masses are then m(1) = ε²/2h√(2h+2ε), m(2) = −ε²/(2h+2ε)√(2h)". That is all it says about them.
+- Does not contain: a definition of "mass" (Weyl parameter, Komar, ADM, local rest mass), the sum m(1) + m(2), a
+  separation of the particles, any comparison with a Newtonian or post-Newtonian pair, any rigidity or acceleration
+  condition for the pair.
+- So "PP's mass definition" is read off the metric: the coefficient of −2/s in μ on the slice t = 0 about each particle
+  is 2a_i/A_i (`mass_sum16_map.py` B1, to 1e-39). That is the Weyl parameter of the particle, equal to the Komar mass
+  of the static Weyl form of that slice.
+
+Ivanov, "On relativistic motion of a pair of particles having opposite signs of masses", arXiv:1204.1269 (v2, 2012-06-03),
+Pavel B. Ivanov, Phys.-Usp. 55 (2012) 1232-1238, DOI 10.3367/UFNe.0182.201212d.1319 (Crossref: volume 55, issue 12,
+pages 1232-1238; INSPIRE recid 1104736, "Ivanov, Pavel"). TeX source read in full (ufn1.tex, 945 lines; arXiv API record v2 dated 2012-06-03, published 2012-04-05).
+- Contains: the Newtonian pair (eqs. 1-8); a heuristic relativistic treatment with E_c = 2Δμ + μ²/D, P_c = μ Ḋ in the
+  comoving frame, boosted to the lab frame (eqs. 11-14); the same law from Fermi-Walker coordinates, D̈ = −2Δμ/D² − μ²/D³
+  (en6), midpoint acceleration μ/D² (en4); the static point of (en6); the attribution of the effect to Bondi 1957; a
+  quotation from Bonnor 1989 (GRG 21, 1143, line 835) against runaways; the statement that second-order treatment "must be based on
+  the second-order formalism of Havas and Goldberg 1962 … left for a possible future work".
+- Does not contain: any exact solution. A grep of the TeX for Bonnor, Swaminarayan, Pravda, boost, Weyl, Curzon, strut,
+  exact finds "Bonnor" only in the 1989 quotation and its reference [8], and "exact" only in "exactly zero". No
+  comparison of (en6) with the Bonnor-Swaminarayan pair, and no relation between his μ, Δμ and the parameters of any
+  metric. His masses are the rest masses of point particles in the comoving local frame, which is the 1PN μ_A of Phase 3.
+- Misprints found: the TeX has m_{1,2} = μ ± Δμ in the relativistic section (line 300) but m_{1,2} = ±(μ ± Δμ) in the abstract and Sec. 2;
+  only the second gives E_c = 2Δμ + μ²/D, so I read the first as a dropped outer ±. The static separation is printed
+  D_FW = 2|Δμ| (line 491); the critical D = μ²/(2|Δμ|) is printed at line 598; his own (en6) gives D = μ²/(2|Δμ|) (`mass_sum16_map.py` B7b). The repo's notes/novelty/search_log.md
+  already records the second.
+- Author initials: `phase3/RESULTS.md` line 2 gives "B. V. Ivanov". arXiv gives "Pavel Ivanov", Crossref "Pavel B Ivanov".
+  The repository's other notes (notes/references_check.md, notes/novelty) give no initials. Reported, not edited here.
+- Not read: Havas-Goldberg 1962 (#153), Bondi 1957 beyond the repo's earlier reading.
