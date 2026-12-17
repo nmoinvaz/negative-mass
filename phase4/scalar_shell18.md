@@ -159,6 +159,152 @@ B4b‴ at nseg 3000 is under-resolved at depth, not a failure of the identity.
 - Search order of the variants: B4b (1/R) → B4b′ (1/R², fixed cutoffs) → B4b″ (cutoffs scaled by |M|) → B4b‴ (core
   removed) → B4b-hi (resolution). Each step followed a failure with a stated and tested cause.
 
-## Part 2. Results
+## Part 2. Results (2026-12-17)
 
-(added after the runs)
+Run from `phase4/` with `~/Source/negative-mass-venv314/bin/python`; every script exits 0 only when its checks pass.
+Raw output, the eight search records, the free-profile record and the graph are in
+`negative-mass-raw/I18-rpi5/` (commit 411df6ded). Literature: `notes/literature.md`, section "Static phantom-scalar
+solutions with one asymptotically flat end (#18)" (36f2f5d).
+
+### Answer
+
+The §3(b) shells are not static slices for any V, because their μ has one sign (B3, proved; evaluated on the four rows).
+A static phantom-scalar solution with V ≥ 0, one AF end and no throat exists, and it needs μ of both signs; its
+|M|/E₋ grows only from 1.06 to 1.83 as ψ_min falls from 0.89 to 0.047, against 7.85 at ψ_min 0.102 and 18.3 at 0.027
+for the shells (numerical evidence: a search, so a lower bound on the family, not a supremum).
+Non-monotone V, the one extra freedom tried, adds +0.2% at ψ_min 0.093.
+
+### Acceptance
+
+| Item | Status | Evidence |
+|---|---|---|
+| Stage A data satisfy the constraints to witten_bound.py's residual (A1, A2) | met | `scalar_shell18_a.py`: mu rebuild 5e-16, residual 1.3e-12, 1.4e-8, 2.2e-5, 1.5e-3 against printed 1e-12, 1e-8, 2e-5, 1e-3 (limit ×10) |
+| A1 Poisson, as written (≤ 1e-6) | NOT MET as written at \|M\| = 0.1 and 1.0 | 1.037e-6 and 1.0016e-6 (9.995e-7 and 9.989e-7 at 1.8 and 1.95): the trapezoid floor h²/(4w²) = 1.0e-6; amended to that floor and met |
+| Canonical-sign control, Stage A (A3) | met | ε = +1 gives μ ≥ 0, M > 0 at all four values |
+| Symbolic static equations (B1) | checked symbolically | residual 0 after simplify; 4 mutations exit 1 |
+| Planted truth, solver (B2) | met | m, N, K, M to the stated bounds; ndot and gsrc mutations exit 1 |
+| Obstruction (B3) | proved from B1; w > 0 and the integral evaluated on four rows (numerical evidence) | y(end) = ∫(−μ)w dr = 0.018, 0.79, 40.6, 644.8 > 0, w > 0 everywhere; weight and flipmu mutations exit 1 |
+| Canonical-sign control, static (B5) | met | 0 of 200 valid for ε = +1, 52 of 200 for ε = −1; eps mutation exits 1 |
+| B4a Komar = ADM | met at 9 of 9 | relative difference 1e-8 to 9e-5 |
+| B4b Lemma A′ residual, a + b/R, as written | NOT MET at 8 of 9 | only target 0.9 passes (a 1.4e-7); see flags |
+| B4b′, B4b″, B4b‴ | NOT MET at depth | 1/R² tail with fixed cutoffs: fails at 0.5 to 0.05; cutoffs scaled by \|M\|: fails at 0.3 to 0.05; core removed: fails at 0.3 to 0.05 |
+| B4b-hi (last variant) | met at 9 of 9 | \|a\| ≤ 5.0e-7 (limit 1e-6); relative to max(G, W₋) ≤ 4.1e-11 |
+| B4c KG, B4c′ Einstein (independent engine) | met at 9 of 9 | KG ≤ 3.3e-7, (i) ≤ 7.9e-5, (ii) ≤ 4.3e-5 |
+| B4d V ≥ 0, K ≥ 0, 2m/r < 1 | met at 9 of 9 | max 2m/r 0.136 to 0.488 |
+| B4e weak field | met | 40 members; J ≤ 0.866 at ψ_min ≥ 0.97 (limit 1.01) |
+| B4f the family ends | met | scaled V invalid for s ≥ 1.143 (K < 0 or lapse out of range, then N → 0) |
+| Mutations of B4 | each fires | `scalar_shell18_b4_mutations_output.txt`: negv, komar, qg, weak, ident exit 1; unmutated exit 0 |
+| \|M\|/E₋ grows past 7.85 as the shell is compressed, or the realisation is shown to stop earlier | stops earlier (numerical evidence) | J 1.83 at ψ_min 0.047; shells 7.85 at 0.102 |
+
+The full `scalar_shell18_b4.py` run exits 1 by design: B4b, B4b′, B4b″ and B4b‴ are kept in the exit code, so their
+failures stay visible. The mutation file and `scalar_shell18_b4_diag.py` carry the controls for B4b-hi.
+
+### The obstruction (B3; proved from B1, evaluated on the four rows)
+
+For a static scalar in the areal gauge with p_t = −μ, the Bianchi identity gives (r²N p_r)′ = −μ (r²N)′. With a regular
+centre and an AF end, r²N p_r vanishes at both ends, so ∫μ w dr = 0 with w = (r²N)′. If μ ≤ 0 everywhere and w > 0,
+the integral is negative. The §3(b) shells have μ = −μ₋ ≤ 0, and the regular-centre solution has w > 0 on the whole
+grid for all four rows (y(end) above). So they are not a t = const slice of a static solution, whatever V is. This is
+why Stage A, which is one slice with φ̇ = 0 and V = 0, does not extend to a static solution.
+
+A static member needs μ of both signs: a V > 0 core with μ > 0, and a wall and tail with K > V. For V ≥ 0 the Komar
+integral M N∞ = −2 ∫ N V dV_g gives M ≤ 0 (checked against the ADM mass in B4a).
+
+### The family (B4; numerical evidence)
+
+V piecewise linear and non-increasing on 12 fixed nodes (r = 1e-3, ten geometric nodes 0.05 to 2.0, 2.6; V = 0 beyond),
+11 parameters. Differential evolution, seed 1, maxiter 40, 4510 evaluations per target; cost −J + 30 (ψ_min − target)².
+For non-increasing V and ε = −1, K ≥ 0 holds by construction.
+
+| target ψ_min | ψ_min | \|M\|/E₋ | M_ADM | E₋ | E₊ | N(0)/N(∞) |
+|---|---|---|---|---|---|---|
+| 0.9 | 0.8921 | 1.0567 | −1.162 | 1.100 | 0.0138 | 3.6 |
+| 0.7 | 0.6905 | 1.2094 | −6.290 | 5.201 | 0.0691 | 12.0 |
+| 0.5 | 0.4878 | 1.3881 | −35.51 | 25.58 | 0.124 | 43.8 |
+| 0.3 | 0.2819 | 1.5772 | −113.10 | 71.71 | 0.165 | 211 |
+| 0.2 | 0.1880 | 1.6730 | −409.4 | 244.7 | 0.243 | 662 |
+| 0.15 | 0.1416 | 1.7224 | −868.7 | 504.3 | 0.316 | 1750 |
+| 0.1 | 0.0953 | 1.7732 | −1665.3 | 939.2 | 0.135 | 5431 |
+| 0.05 | 0.0466 | 1.8326 | −1999.5 | 1091.1 | 0.0288 | 22982 |
+| 0.1, non-monotone V | 0.0932 | 1.7767 | −1360.8 | 765.9 | 0.0415 | 6004 |
+
+Against the shells of §3(b), at about the same ψ_min:
+
+| ψ_min | shell \|M\|/E₋ | best static \|M\|/E₋ |
+|---|---|---|
+| 0.95 | 1.05 | 1.06 (ψ_min 0.892) |
+| 0.50 | 1.94 | 1.39 (ψ_min 0.488) |
+| 0.10 | 7.85 | 1.77 (ψ_min 0.095) |
+| 0.027 | 18.3 | 1.83 (ψ_min 0.047, the lowest target) |
+
+The graph is `scalar_shell18_J_vs_compression.svg` in the raw folder; its numbers are in `scalar_shell18_plot_output.txt`.
+
+- **Shape of the best members.** V is flat near the centre (8.3 to 8.8 for r ≤ 0.075 at target 0.05, then 1.2 at r = 0.11,
+  0.08 at r = 0.26) and the lapse ratio N(0)/N(∞) reaches 2.3e4. J rises more slowly at depth: dJ/d ln(1/ψ_min) is
+  0.36 between targets 0.7 and 0.2 and 0.11 between 0.2 and 0.05.
+- **Scaling probe.** Scaling the V of the 0.05 record by s: valid at s = 0.996 (ψ_min 0.0552, J 1.808) and at s = 1 (the
+  record), invalid from s = 1.143 (K < 0 or lapse out of range) and from s = 1.506 (N → 0 at r = 154, then 2.98 and below).
+- **Weak field.** J ≈ 1 − E₊/E₋ ≤ 1 (max 0.866 at ψ_min ≥ 0.97), as the first-order identity says.
+- **Finite-R mass.** At the deepest record M_ADM is 1999.5275 at R = 2.6e5 and 1999.5901 at R = 2.6e6 (3e-5
+  relative), so J at depth is quoted to four digits.
+
+### The freedom tried, and what remains
+
+Tried: non-increasing V (eight targets); one non-monotone V (target 0.1, seeded from the monotone record, K ≥ 0 tested,
+not automatic): J 1.7767 against 1.7732, +0.2%, M_ADM less negative (−1361 against −1665). Not tried: V on other
+nodes or with more nodes; support beyond r = 2.6; targets below ψ_min 0.047; non-monotone searches at other targets;
+a different search method or seed. Any of these can raise the lower bound. The gap at ψ_min ≈ 0.1 is 7.85 against 1.77;
+whether more freedom closes it is not known.
+
+### Flags (discrepancies and amendments, reported, not fixed)
+
+1. **A1 Poisson as written.** The check missed its bound at |M| = 0.1 and 1.0 by 3.7% and 0.16%; the error sits on the
+   trapezoid floor h²/(4w²). The criterion was amended to that floor (recorded in Part 1). The mu rebuild and A2 did not change.
+2. **B4b through B4b-hi.** B4b as written (a + b/R over three cutoffs) fails at 8 of 9: the residual has a 1/R² tail
+   with −c M³/R² terms (c = 0.3 to 1.06) that a 1/R fit absorbs. B4b′ (1/R², fixed cutoffs) fails at 0.5 and deeper:
+   the cutoffs are not asymptotic at large |M|. B4b″ (cutoffs scaled by |M|) fails at 0.3 and deeper: the omitted core
+   r < 1e-3 (the residual falls as r0³, ratio checked in `scalar_shell18_b4_diag.py`). B4b‴ (core r0 = 2.5e-5) fails at
+   0.3 and deeper: the Simpson quadrature is under-resolved, |a| falling 16-fold per doubling of nseg. B4b‴'s pre-stated
+   prediction (a ≈ 1e-7 at 0.05) was wrong: a = −9.1e-5. B4b-hi (nseg 12000) passes at all nine, |a| ≤ 5.0e-7. Each step
+   followed a failure with a tested cause, and each failed variant stays in the exit code. The thresholds did not move.
+   Targets 0.9, 0.7, 0.3, 0.2, 0.15, 0.1 and the free record were blind tests of B4b-hi; 0.5 and 0.05 were not (the scan
+   had run on them).
+3. **B4c and B4c′** were changed in method, not in threshold, after the first pilot (Part 1 amendment).
+4. **7.85 against 7.8447.** RESULTS §3(b) prints J = 7.85 for |M| = 1.8; `scalar_shell18_a.py` computes 7.8447, which
+   rounds to 7.84. A2 allows one unit for double rounding, so it passes. The printed value is 0.005 above the computed one.
+5. **RESULTS §3(b) caveat.** Its last sentence says a static profile with V ≥ 0 "should be able to supply any smooth
+   μ₋". On a static slice with one AF end it supplies μ₋ only together with a μ₊ core (B3). The sentence was left as it
+   stands; the dated paragraph after it records this.
+6. **Sector-wise DEC.** A phantom with V > 0 has a sector with 4D energy density −V < 0, so the DEC that §3(b) quotes
+   holds only on the slice (μ₋ ≥ |J₋|), which is all Lemma A′ uses. Static members satisfy the slice conditions; they
+   do not satisfy the sector-wise DEC.
+7. **Process.** Each search writes its record once, at the end (the incremental-write rule is not met). The library was
+   edited (a backward-compatible `info` parameter and a finite guard) after the search workers launched; the workers
+   kept the old copy, and B4 re-solves every record with the new one and passes. `scalar_shell18_search.py` is frozen
+   at f88fe23. Two SIGSTOP and SIGCONT pauses of a worker (exact PID) are in `queue.log`; they kept the load within
+   the two-process limit.
+8. **Literature.** The task gave the 2001 reference (PRD 64, 064013) the title of Bro18, "Scalar fields as sources for
+   wormholes and regular black holes" (Particles 1, 56). The verified title of PRD 64, 064013 is "Spherically
+   symmetric false vacuum: no-go theorems and global structure"; the notes use it.
+9. **Conclusion strength.** "The static family stops short of 7.85" is numerical evidence from searches that give a
+   lower bound on the family. No upper bound on |M|/E₋ for static members is proved.
+
+### Commands
+
+From the `phase4/` directory of the worktree; the outputs are the `scalar_shell18_*_output.txt` files beside the scripts.
+
+```
+PY=~/Source/negative-mass-venv314/bin/python
+RAW=~/Source/negative-mass-raw/I18-rpi5
+$PY scalar_shell18_sym.py                         # B1, exit 0 (--mutate=eps|factor|pt|weight exit 1)
+$PY scalar_shell18_a.py                           # Stage A, exit 0
+$PY scalar_shell18_b2.py; $PY scalar_shell18_b3.py; $PY scalar_shell18_b5.py     # exit 0
+for t in 0.9 0.7 0.5 0.3 0.2 0.15 0.1 0.05; do
+  $PY scalar_shell18_search.py $t 1 --maxiter=40 --out=$RAW/search_$t.jsonl; done
+$PY scalar_shell18_search_free.py 0.1 1 --seedfrom=$RAW/search_0.1.jsonl --maxiter=40 --out=$RAW/search_free_0.1.jsonl
+$PY scalar_shell18_b4.py --raw=$RAW               # exit 1 by design: B4b and its first three variants fail
+$PY scalar_shell18_b4.py --raw=$RAW --targets=0.9,0.7 --mutate=ident     # exit 1; also negv|komar|qg|weak
+$PY scalar_shell18_b4_diag.py --raw=$RAW          # exit 0; with --mutate=r0 exit 1
+$PY scalar_shell18_plot.py --out=$RAW/scalar_shell18_J_vs_compression.svg     # exit 0
+$PY scalar_shell18_lit.py                         # Table I of arXiv:0805.3211, exit 0
+```
