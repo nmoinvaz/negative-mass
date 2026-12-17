@@ -208,9 +208,10 @@ comes only from the absence of the growing term.
   ([exchange_review.md](exchange_review.md)), with every boundary term stated. No sign, constant or result differs.
   So Ω₁, Ω₂ and Ω₃ are **derived**, and #25 is closed. *Added by the coordinator:* the review checked E1 to E3 on a
   hierarchy that shares no code with method B, and showed that they need G_m = 0 (raw `I209-mac-review`).
-- **Prior work** (searched only briefly, three web searches). [TS13] give the numbers and say the time scale "becomes
-  shorter as n becomes large", but give no formula. No large-D analysis of these wormholes was found. This is not a
-  full literature check, and nothing here claims novelty.
+- **Prior work** (checked in #27, [`paper3_prior27.md`](../novelty/paper3_prior27.md)). [TS13] give the numbers and say the time scale
+  "becomes shorter as n becomes large", but give no formula. No large-D analysis of these wormholes was found in the
+  citers of [TS13], [GGS09a], [GGS09b] or [EST13], or in 41 searches. This is a search of those lists by title and
+  abstract, not proof that none exists, and nothing here claims novelty.
 
 ## Files
 

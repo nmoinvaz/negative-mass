@@ -248,3 +248,38 @@ Note on INSPIRE: `refersto:arxiv:<id>` returns garbage for some IDs (about 25k u
 - Russian-language follow-ups to Ivanov (UFN) and Chinese-language follow-ups to Cao may exist outside INSPIRE.
 - Work posted 2026-10-21 to 2026-11-24 was searched by the rerun of #51 (arXiv API and INSPIRE, 146 runs; web queries of this note, standard mode; `queries.md`): one record bears on a verdict (Laguna 2611.14482, A4); three known papers were revised (Shirokov 2608.24577 v2, Shirokov & Nachevsky 2610.13206 v2 text only, Caridi et al. 2603.13210 v2 accepted by PRD, D unchanged). Later work is not covered.
 - The journal references of this note were checked on 2026-11-13 against INSPIRE, arXiv and Crossref (#49, [references_check.md](../references_check.md)). DG08 CQG 26, 215002; GD06 CQG 23, 5063; Cardoso–Cavaglià PRD 74, 024027; Dzhunushaliev et al. JHEP 0807:094; Bičák–Kofroň GRG 41, 153; Mbarek–Paranjape PRD 90, 101502 are correct. The arXiv IDs were all verified.
+
+### Paper III: large-D growth rate of the ghost-wormhole instability (#27)
+
+Search run 2026-12-17. Raw: `negative-mass-raw/I27-negative-mass-sprite3`. Full record: `paper3_prior27.md`.
+
+**Queries.** 41 searches (24 INSPIRE, 8 arXiv API, 9 web in standard mode) and the citation trails below, listed with times and counts in
+`paper3_prior27.md`. The wormhole and large-D searches: INSPIRE title or abstract with wormhole and (large D, large-D, large number of
+dimensions) returned 0; with throat and large D, 4 (none a wormhole); arXiv API `abs:wormhole AND large D` returned 1
+(a CFT paper), `ghost scalar, wormhole, instability, higher dimension` returned only TS13.
+
+**Citation trails (INSPIRE `refersto:recid:`).**
+- Torii–Shinkai 2013, recid 1253353: 65 citers.
+- González–Guzmán–Sarbach I, recid 787230: 251; II, recid 787653: 163.
+- Emparan–Suzuki–Tanabe 2013, recid 1221232: 242. Citers whose title or abstract contains wormhole or throat: 1 on INSPIRE
+  (2610.04960, a semiclassical large-D collapse paper with a "throat"), and 1810.02798 (static solutions) on a local screen.
+- No record cites both a wormhole-instability paper and EST13.
+
+**Closest works.** In `paper3_prior27.md` with what each contains and lacks. In short:
+
+| Work | Relation |
+|---|---|
+| Torii–Shinkai 2013 | The numerical growth rates Paper III expands. No formula, no large-n analysis |
+| Shinkai–Torii 2015 (JPCS 600) | States the n → ∞ background limit R = r + a only |
+| GGS I, II | 4D proof and time scale; the comparison of run e-folding times with it |
+| Emparan–Suzuki–Tanabe 2013 | The large-D method; black-brane Ω(k) to NNLO. No wormhole |
+| Clark–Pimentel 2025 | Closest large-D analogue: matched expansions and Lyapunov exponents of a critical solution; no ghost field |
+
+**Verdict.** No large-D or analytic-in-D treatment of ghost-wormhole instability found in the searched lists. This is not
+proof that none exists and not a novelty claim.
+
+**Text of Paper III against this record:** 14 claims checked, 10 agree, 3 partial (C07, C11, C14), 1 conflict (C02).
+
+Applied in #27's review: Paper III's C02 (inflationary region is Shinkai–Hayward's word; GGS II find an exponential expansion),
+C11 (GGS II compares run e-folding times with the linear value; no lifetime law in either) and the search statement of the
+Discussion, and the README "Limits" bullet.
