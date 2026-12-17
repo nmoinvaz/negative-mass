@@ -22,8 +22,8 @@ def params20(eps, h, mutate=None):
     return a1, h1, a2, h2, k
 
 
-def lam_mu(t, rho, z, a1, h1, a2, h2, k, mutate=None):
-    """lambda and mu of PP eq. (19) (first block); a2 = 0 gives one ring."""
+def lam_mu_parts(t, rho, z, a1, h1, a2, h2, k, mutate=None):
+    """(mu, lam_lin, lam_quad, lam_f) of PP eq. (19); lam = lam_lin + lam_quad + lam_f + ln k."""
     t = mp.mpf(t); rho = mp.mpf(rho); z = mp.mpf(z)
     x2 = z*z - t*t
     R = (rho*rho + x2)/2
@@ -45,8 +45,13 @@ def lam_mu(t, rho, z, a1, h1, a2, h2, k, mutate=None):
         fterm = a1*a2/(h1 - h2)**2*f
         if mutate == "drop_f":
             fterm = mp.mpf(0)
-    lam = fterm + quad + lin + mp.log(k)
-    return lam, mu
+    return mu, lin, quad, fterm
+
+
+def lam_mu(t, rho, z, a1, h1, a2, h2, k, mutate=None):
+    """lambda and mu of PP eq. (19) (first block); a2 = 0 gives one ring."""
+    mu, lin, quad, fterm = lam_mu_parts(t, rho, z, a1, h1, a2, h2, k, mutate)
+    return fterm + quad + lin + mp.log(k), mu
 
 
 def g_cyl(t, rho, z, ring, mutate=None):
