@@ -388,12 +388,15 @@ wall (the largest of the per-wall smallest |λ|, 1.15e-14) instead of any wall; 
    large spheres, which tends to 4π⟨ε₀, ψ₀(p)⟩ up to a Clifford factor. The kernel is quaternionic (dimension 2 over ℂ),
    so ψ₀ and jψ₀ span ℂ² at p when ψ₀(p) ≠ 0, and ψ₀ cannot vanish on an open set. So for such p **no ε₀ ≠ 0 admits a
    Witten spinor on ĝ.** The Witten route fails on this ĝ, and so does the conformal route (Y < 0).
-6. *Argued* (item 1 for T < 4, item 3 for the end, Fredholm index conditional): for 2 < T < 4 the blow-up ĝ_T has R_T =
-   8 − 2T² < 0, constant, so Y < 0 (a metric of constant negative scalar curvature is its class's Yamabe minimizer) and
-   Q is not coercive and Theorem C has no u, while the L² kernel is trivial, so the Witten spinor exists (Lemma A
-   applies). **The two routes cover different ranges**: the conformal weight needs Q coercive, the Witten weight needs
-   only a trivial L² kernel. Which of the two bounds is sharper where both apply is Open 3's question and is not
-   answered here.
+6. *Argued* (item 1 for T < 4, item 3 for the end, Fredholm index conditional): for 2 < T < 4 the sphere g_T has
+   constant R_T = 8 − 2T² < 0, so Y(g_T) < 0 (a metric of constant negative scalar curvature is its class's Yamabe
+   minimizer). Deleting a point does not change that infimum, so every blow-up ĝ = φ⁴g_T on ℝ³ has Y < 0, Q is not
+   coercive and Theorem C has no u. (ĝ itself has R̂ = O(r⁻⁴), not constant; the constant belongs to g_T.) The L² kernel
+   of ĝ is trivial: an L² harmonic spinor ψ̂ of ĝ gives ψ = φ²ψ̂, harmonic for g_T on S³∖p and bounded (|ψ̂| ≲ ρ²,
+   φ² ~ ρ⁻²), so it extends over p, and g_T has none for T < 4. So the Witten spinor exists (Lemma A applies). **The two routes cover
+   different ranges**: the conformal weight needs Q coercive, the Witten weight needs only a trivial L² kernel. Which of
+   the two bounds is sharper where both apply is Open 3's question and is not answered here. *Correction 2026-12-17:*
+   the first version of this item said the blow-up has constant R_T; the constant is the scalar curvature of g_T.
 7. **Not settled.** Whether M ≥ ∫(…) in any form holds at the walls (T = 4 blow-ups), where there is no Witten spinor
    and no u. Whether the L² kernel is the only obstruction to the Witten spinor when K = 0 (Fredholm theory says yes,
    given index 0, which I did not prove). The case K ≠ 0.
