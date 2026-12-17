@@ -30,7 +30,7 @@ Both are nonzero for every real F_∞ ≠ 0 and every C, at the same order η⁻
 | zero set in the family (F_∞ ≠ 0) | empty. The leading coefficients vanish only at F_∞ = 0, where there is no family | **checked symbolically** |
 | the sum O₊ + O₋ | −64 F_∞ (F_∞² − 1) η⁻⁴: it vanishes at F_∞ = ±1, where O₊ = ∓64 η⁻⁴ and O₋ = ±64 η⁻⁴ are each nonzero | **checked symbolically** |
 | what the order rests on | the series through η⁻⁴; a₂,₀ = −2F_∞ alone for O₋; also the logarithm's coefficient a₄,₁ = F_∞(F_∞² + 7) for O₊; K = 4, 6, 9, 13, 17 agree | **checked symbolically** |
-| closure fails on η > η₀ for an actual solution with a limit | O± ≠ 0 there, so no χ exists on any open subset | **proved** (#348, [`theoremB_deriv348.md`](theoremB_deriv348.md): p, q, θq follow the series with explicit constants for m ≤ 3, and the ν⁴ coefficients −64F_∞³, 64F_∞ follow; a second route needs only #168 Theorem A; independent review pending, #573); **numerical evidence** below |
+| closure fails on η > η₀ for an actual solution with a limit | O± ≠ 0 there, so no χ exists on any open subset | **proved** (#348, [`theoremB_deriv348.md`](theoremB_deriv348.md): p, q, θq follow the series with explicit constants for m ≤ 3, and the ν⁴ coefficients −64F_∞³, 64F_∞ follow; a second route needs only #168 Theorem A; independently reviewed in #573); **numerical evidence** below |
 | closure on all of η ∈ ℝ | not asked: #167 found no global solution | — |
 | closure near η = 0, shifts regular there | fails on 0 < \|η\| < η₁ for the analytic family (every (f, g)), and for the F(0) = ±1 family and the even solution of #167 | **checked symbolically** (#349, [`conical_closure_eta0.md`](conical_closure_eta0.md); #376 recomputed the analytic family with #347's pair); *conditional* on a C^∞ solution for the last two (#375: numerical evidence of a positive radius) |
 | closure on a member between η₁ and η₀ | fails on every open subset of its real-analytic interval, up to a fold, an F → 0 end or a pole of F″ (the first degeneration of 188 members and both sides) | **proved** from #349's leading term (#374, [`conical_degeneration.md`](conical_degeneration.md)); the ends **numerical evidence** |
@@ -152,7 +152,7 @@ digits, **numerical evidence**):
 
 (The remaining rows, η = 200 for the other three pairs, are in the output.)
 
-**From the formal series to solutions** (**proved** in #348, [`theoremB_deriv348.md`](theoremB_deriv348.md); independent review pending, #573). #348's Theorem B′
+**From the formal series to solutions** (**proved** in #348, [`theoremB_deriv348.md`](theoremB_deriv348.md); independently reviewed in #573). #348's Theorem B′
 gives |X − X^(2m)| ≤ M_m η^(−2m−2)(1 + ln η)^m for X = F, p = ηF′, q = θp and θq, m = 1, 2, 3, with M_m explicit in
 (F_∞, C, η₀), and derives the ν⁴ coefficients of O± both from the m = 2 jets and from #168 Theorem A alone. The reading
 below is the one #348 replaces. Let F ∈ C² solve N = 0 on [η₀, ∞) with a limit. By #168 Theorem C, F is

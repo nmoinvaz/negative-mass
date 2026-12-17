@@ -342,3 +342,8 @@ Run of record: `theoremB_deriv348_output.txt` (checks, then every control; 18 mi
 - Follow-ups: an independent review of §3's procedure and of `o_jets`/`o_manifold` (computer-assisted); an explicit η₁ for
   the closure failure (a gradient bound of Ξ± over Theorem A's box); m ≥ 4 needs only a longer comparison series and more
   iterations; the constants would drop by orders of magnitude if Step 0 used the solution's actual |ζ₀| instead of 1/4.
+
+*Review (#573, [`review_theoremB348.md`](review_theoremB348.md)):* every step of §1–§5 is confirmed, with four gaps and no
+error. The reviewer's own enclosures give M₁(θq) = 859 at (1, 0, 45), against 1.55e3 here: this note's enclosures of S₁ and
+its y, e partials on the box are 2 to 4 times looser. The θq constants here are valid but about 1.8 times larger than needed.
+F, p and q reproduce to 0.08–0.32 %.
