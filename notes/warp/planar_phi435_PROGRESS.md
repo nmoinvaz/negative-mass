@@ -4,3 +4,5 @@ Branch `wip/i435-planar-phi`. One dated (UTC) line per push.
 
 - 2026-12-17 03:12 UTC: branch created; issue, `planar_equal_limits.md`, `planar_closure.md` read; plan: corner theorem,
   area sum rule, linearization remarks.
+- 2026-12-17 03:37 UTC: script draft (S1-S3, N0-N3) and note draft pushed; dev runs in raw I435-mac/dev.
+- 2026-12-17 03:47 UTC: dev runs done for S1-S3, N0, N2, N3; N1 panels raised; raw README with criteria written.

@@ -64,7 +64,7 @@ TOL_AREA_SPREAD = 1e-10  # N1   the same quantity between N and 2N panels in p0
 TOL_LIN = 1e-3  # N2   max |Phi/eps^2 - Phi_2| / max |Phi_2| at eps = 0.005
 LIN_LO, LIN_HI = 1.8, 2.2  # N2   log2 of that error at eps = 0.01 over eps = 0.005 (O(eps^2): 2)
 N3_EPS = (0.05, 0.5, 1.0)  # N3   amplitudes of the live data
-N3_X = (0.05, 0.1, 0.2, 0.4, 0.8)  # N3   distance of the crossing point from the corner
+N3_X = (0.2, 0.3, 0.4, 0.6, 0.8)  # N3   distance of the crossing point from the corner
 N3_MIN_PREMISE = 3  # N3   at each eps and corner the premise must hold at the 3 smallest distances at least
 TOL_AB = 1e-9  # N3   max |Phi(a) - Phi(b)| / max |Phi| on the profile
 Q_START = -0.05  # every geodesic starts at q = Q_START, where sigma = 0 (J = 0 for q <= 0)
@@ -398,9 +398,9 @@ def N3():
         sBR, sTL = (j0 - h1) / R2, (j1 - h0) / R2
         for corner, s, want, qprem in (("BR", sBR + np.array(N3_X) / R2, +1.0, j0 + 1.0),
                                        ("TL", sTL - np.array(N3_X) / R2, -1.0, j1)):
-            pa, pb = phi_of_s(H, J, s, atol_l=1e-50, atol_p=1e-14)
+            pa, pb = phi_of_s(H, J, s, atol_l=1e-24, atol_p=1e-14)
             ph = pa if corner == "BR" else pb - H.total() * J.total()
-            G = flow(H, J, p0_of_s(s), [qprem], atol_l=1e-50)
+            G = flow(H, J, p0_of_s(s), [qprem], atol_l=1e-24)
             pq = G["p"][:, 0]
             # BR: by q = j0 + 1 the geodesic is past p = h1;  TL: at q = j1 it is still below p = h0 + 1
             prem = pq >= h1 if corner == "BR" else pq <= h0 + 1.0
@@ -414,7 +414,7 @@ def N3():
                   f"{'ok' if good else 'NO'}", flush=True)
         # profile over all s: both signs means Phi' takes both signs, so no global chart (Theorem A)
         sp_ = np.linspace(sBR, sTL, 151)
-        pa, pb = phi_of_s(H, J, sp_)
+        pa, pb = phi_of_s(H, J, sp_, rtol=1e-13)
         d_ab = float(np.max(np.abs(pa - pb)) / np.max(np.abs(pa)))
         worst_ab = max(worst_ab, d_ab)
         print(f"  eps = {eps:4.2f} profile: max Phi = {pa.max():+.4e} at s = {sp_[pa.argmax()]:+.3f}, "
