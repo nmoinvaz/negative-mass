@@ -1,7 +1,7 @@
 # A sharper weight than W₋: the conformal route (issue #14, Open 3)
 
 Written 2026-12-17 on rpi5. Status words are those of AGENTS.md. Units G = c = 1. Commands run from the repository root
-with `~/Source/negative-mass-venv314/bin/python`. Stage 2 (Open 4) is in §9 once it is done.
+with `~/Source/negative-mass-venv314/bin/python`. Stage 2 (Open 4) is in §9.
 
 ## 1. Result
 
@@ -199,7 +199,14 @@ The exterior mesh was made uniform fine (h/r ≤ 0.01) after the first run showe
 | `phase4/weight14_alg.py` | symbolic checks A1–A6 and mutations |
 | `phase4/weight14_sph.py` | planted spherical check S1–S4 |
 | `phase4/weight14_axi.py` | B-spline × Legendre Galerkin solver, MMS planted, real, control |
+| `phase4/weight14_berger.py` | Berger-sphere Dirac spectrum, harmonic spinor walls, conformal covariance, radial critical potential (B0–B7) |
 | `phase4/weight14_*_output.txt` | outputs of record |
+
+```
+cd ~/Source/negative-mass-i14   # from the repository root
+OMP_NUM_THREADS=1 nice -n 10 ~/Source/negative-mass-venv314/bin/python phase4/weight14_berger.py --selftest
+```
+`--part=B4` and `--mutate=wall` run one part or one mutation. The selftest takes 29 s on one core of the rpi5.
 
 ## 8. Results
 
@@ -296,7 +303,102 @@ e₀(0) = ±1e−17, so C0 as first written (e₀(0) > 0) passed or failed by ro
 exact value (π/2R)² to C0 (the flat l = 0 Robin ball) and makes a missing λ_c fail R6. No bar of any other check changed. The output of
 record is from the run after the fix.
 
-## 9. Stage 2: Witten spinors beyond κ < 1
+## 9. Stage 2: Witten spinors beyond κ < 1 (Open 4)
 
-Not yet done.
+Written before `phase4/weight14_berger.py` existed. Results are in §9.4 and are added after the run.
 
+**9.1 Question.** Lemma B gives the Witten spinor for K = 0 when κ < 1. Is there an AF metric on ℝ³ (R of either sign) with an
+L² harmonic spinor, the obstruction? If so, how is it tied to the hypothesis Q > 0 of Theorem C?
+
+**9.2 Plan.** (i) Hitchin 1974 and Bär 1996 are not readable (the publisher returns a block page), so the Berger-sphere Dirac
+spectrum is rederived from the group structure. (ii) A harmonic spinor on (S³, g) gives one on (S³∖p, G⁴g) by conformal covariance
+of D (n = 3), and S³∖p ≅ ℝ³ with G ~ 1/ρ at p is AF. (iii) Lichnerowicz connects this to Q.
+
+**9.3 Pass criteria** (fixed before the first run; no threshold is changed afterwards). Metric g = Σ a_j² θ_j², θ_j dual to left-invariant
+e_j with [e_j, e_k] = 2ε_jkl e_l, so a = (1,1,1) is the unit round S³. W_j(a) = Σ_k (2/a_k) σ_k L_k + ν on ℂ² ⊗ V_j, with L_k the spin-j
+matrices; each eigenvalue has multiplicity 2j + 1 in L²(S³; spinors).
+
+| ID | Check | Pass |
+|---|---|---|
+| B0 | planted: a = (1,1,1), j = ½ … 6 | eigenvalues with multiplicity equal ±(k + 3/2) with multiplicity (k+1)(k+2) for k ≤ 10, exactly |
+| B1 | ν and R from a Koszul spin connection (no use of the rep matrices) | ν = (a₁²+a₂²+a₃²)/(2a₁a₂a₃) and R = 2(2Σa_i²a_j² − Σa_i⁴)/(a₁a₂a₃)² as identities in a; R(1,1,1) = 6; R(1,1,T) = 8 − 2T² |
+| B2 | j = ½ block, generic a, against Fang–Levitin–Vassiliev (6.8)–(6.11) | the four roots equal ν − Σ1/a_k, ν − 1/a₁ + 1/a₂ + 1/a₃ and its two cyclic partners, identically in a |
+| B3 | Lichnerowicz D² ≥ R/4 where R > 0, on a = (1,1,T) for 60 values of T ∈ (0.2, 1.99), j ≤ 6 | every eigenvalue obeys λ² ≥ R/4 − 1e-12 |
+| B4 | kernel of W_j(1,1,T) | (a) block determinant: zero exactly at T² = 8c² + √(64c⁴ + (4m+2)²), c² = (j−m)(j+m+1); (b) c² ≥ 1 so every wall has T ≥ 4, with equality only at (j,m) = (½,−½); (c) the full matrix has min|λ| < 1e-9 at each wall T (j ≤ 6); (d) nullity at T = 4 is 2 (counting multiplicity 2j+1) and 0 at T = 3.99 and 4.01; (e) min|λ| > 1e-3 on 80 values of T in (0.2, 3.99), j ≤ 6 |
+| B5 | conformal covariance D̂(φ⁻²ψ) = φ⁻⁴ Dψ (n = 3) from the Koszul connection of the frame f̂_k = φ⁻² f_k with φ a symbolic function, Berger structure constants | difference simplifies to 0 |
+| B6 | L² on the end: \|ψ̂\| ~ r^−2 and ∫ r^−4 r² dr, and G²\|ψ\|² dV ~ ∫ ρ^−2 ρ² dρ | both finite; a decay r^−½ diverges |
+| B7 | Theorem C hypothesis, radial planted potential R_c = −24(1+r²)⁻², w = (1+r²)^−½ on flat ℝ³ | (a) −8Δw + R_c w = 0; (b) R_c ∈ L^{3/2}; (c) Q(f) = 8∫w²\|∇(f/w)\|² so Q > 0 on C_c^∞; (d) w ∈ Ḣ¹ and Q(w) = 0; (e) the second solution y₂ = w(r − 1/r) has y₂ → 1 and \|y₂\| → ∞ at 0, so there is no regular u → 1 |
+
+Mutations, each must exit non-zero: `nu` (ν × 1.1) fires B0, B1; `sign` (flip the 1/a₁ term) fires B0; `koszul` (drop the third Koszul
+term) fires B1; `wall` ((4m+2)² → (4m+1)²) fires B4; `mult` (multiplicity 2j instead of 2j + 1) fires B0, B4; `conf` (φ⁻¹ for φ⁻²) fires B5;
+`decay` (r^−½) fires B6; `crit` (R_c = −20(1+r²)⁻²) fires B7. `--selftest` runs the base case and all eight.
+
+What the script can and cannot show. B0–B4 *check symbolically* (with exact or 1e-9 numerics where stated) that g_T on S³ has a nonzero harmonic
+spinor exactly when T² is a wall value, the first being T = 4. B5–B6 check the two ingredients of "conformal blow-up gives an L² harmonic
+spinor on an AF end". B7 tests a claim of Stage 1. That the blow-up is AF for G = 1/ρ + A + O(ρ), the kernel identification between
+(S³, g) and the end, and the Fredholm alternative are *argued* in §9.4, not computed.
+
+**9.4 Result.** `weight14_berger.py --selftest` exits 0: B0–B7 pass (output of record `weight14_berger_output.txt`) and all eight
+mutations exit 1, each with a FAIL line on its target (`nu` B0, B1, B2; `sign` B0; `koszul` B1; `wall` B4; `mult` B0, B4;
+`conf` B5; `decay` B6; `crit` B7). Three changes to §9.3 after it was written, none of which loosens a bar: (i) B4(c) takes the worst
+wall (the largest of the per-wall smallest |λ|, 1.15e-14) instead of any wall; (ii) B2 has one more check, the closed form below;
+(iii) B4(b) is a numerical check of T² ≥ 16c² ≥ 16 over the 78 walls with j ≤ 6, and the all-j statement is the hand proof below.
+
+| ID | Found | Status |
+|---|---|---|
+| B0 | round S³ spectrum ±(k + 3/2), multiplicity (k+1)(k+2), 0 stray eigenvalues, j ≤ 6 | planted, met |
+| B1 | ν = (Σa²)/(2a₁a₂a₃) and R(1,1,T) = 8 − 2T² from the Koszul connection | met |
+| B2 | j = ½ block equals the four FLV roots; zero iff (a₃−a₁−a₂)² = 4a₁a₂ | met |
+| B3 | λ² − R/4 ≥ 0.6668 on 60 values of T < 2 (bar −1e-12) | met |
+| B4 | 78 walls j ≤ 6, first T = 4 at (½,−½), next 5.667849 (j = 1), 6.952054 (j = 3/2), 8 (j = 3/2); nullity 2 at 4, 0 at 3.99, 4.01; min\|λ\| = 0.005 below | met |
+| B5 | D̂(φ⁻²ψ) = φ⁻⁴Dψ with Berger structure constants, φ symbolic | met |
+| B6 | r⁻² decay on the end: ∫r⁻⁴r²dr = 1, finite | met |
+| B7 | R_c = −24(1+r²)⁻²: Lw = 0, Q(w) = 0, w ∈ Ḣ¹, ∫\|R_c\|^{3/2} = 3√6π, y₂ → 1 at ∞ and −∞ at 0 | met |
+
+**Findings, with status words.**
+
+1. *Checked symbolically* (j ≤ 6, exact charpolys and 1e-9 numerics) and *proved* by hand for every j: on S³ with a =
+   (1,1,T), the Dirac operator has a nonzero kernel iff T² = 8c² + √(64c⁴ + (4m+2)²) for some half-integers j > 0 and m
+   ∈ {−j, …, j−1}, c² = (j−m)(j+m+1) ≥ 1. Proof: J₃ = L₃ + σ₃/2 commutes with W_j(1,1,T), so W_j is block diagonal. The
+   two end blocks are ν + 2j/T > 0. The other blocks are [[ν + 2m/T, 2c], [2c, ν − 2(m+1)/T]] with determinant (T⁴ −
+   16c²T² − (4m+2)²)/(4T²). Then T² ≥ 16c² ≥ 16, with equality iff 4m + 2 = 0 and c² = 1, which is (j,m) = (½, −½). So
+   **g_T has no harmonic spinor for T < 4, and exactly a 2-dimensional complex kernel at T = 4** (R = −24, constant).
+   For j = ½ the zero is ν − Σ1/a_k = ((a₃−a₁−a₂)² − 4a₁a₂)/(2a₁a₂a₃) = 0, i.e. a₃ = (√a₁ ± √a₂)². The closed form of
+   the spectrum is Hitchin's (dim 3) and Bär's by the account of Weingart and Dowker; I rederived it and checked it
+   against FLV (6.8)–(6.11). None of the papers I read states the first crossing.
+2. *Proved* by hand: Y(g₄) < 0. The kernel dimension is a conformal invariant in n = 3 (B5), so the class has no metric
+   with R > 0 (Lichnerowicz: D² = ∇*∇ + R/4). If Y = 0 the class would hold a scalar-flat metric with a harmonic spinor,
+   which is parallel, so Ricci flat, so flat, which S³ is not.
+3. *Argued*, with its two ingredients *checked symbolically* (B5, B6): **an AF metric on ℝ³ with an L² harmonic spinor
+   exists.** Take ψ₀ in the kernel of g₄, p ∈ S³, any smooth φ > 0 on S³∖p with φ = 1/ρ + a + O(ρ), and ĝ = φ⁴g₄. In
+   inverted coordinates ĝ − δ = O(r⁻¹) and R̂ = φ⁻⁵(−8Δφ + Rφ) = O(r⁻⁴). The spinor ψ̂ = φ⁻²ψ₀ solves D̂ψ̂ = 0 and |ψ̂|
+   ~ r⁻², so ∫|ψ̂|²dV̂ ~ ∫r⁻⁴r²dr < ∞. The regularity of the end is not written out. This is the obstruction asked for.
+   It is a harmonic spinor of an AF metric with R̂ of both signs, and Y < 0 for its class.
+4. **Theorem D** (*proved* by hand, *conditional* on Fredholm index 0 of D on the weighted spaces, the same condition as
+   Lemma B). If Q is coercive, the Witten spinor exists for every constant asymptotic ε₀. Proof: coercive Q gives u > 0
+   (Theorem C), ĝ = u⁴g is scalar-flat and AF, a decaying harmonic spinor ψ of g gives ψ̂ = u⁻²ψ harmonic for ĝ
+   (conformal covariance), and the Lichnerowicz identity with a cutoff gives ∫|∇̂ψ̂|² = 0, so ψ̂ = 0 (the boundary term vanishes: a decaying solution
+   decays like r⁻², since flat harmonic spinors have homogeneity degree ≥ 0 or ≤ −2, and r²·r⁻²·r⁻³ → 0). With no decaying
+   kernel and index 0, Dψ = 0 with ψ → ε₀ has a solution. So **Lemma A's existence hypothesis holds on all of Q
+   coercive, which contains κ_c < 1, that is κ < 4/3 (K = 0), not only κ < 1.** The compact analogue (Y > 0 ⇒ no
+   harmonic spinor) is the argument I recall from Hitchin 1974 and the refinement is Hijazi 1986. I read neither (§5),
+   so I claim no novelty for Theorem D.
+5. *Argued*: the obstruction is real. Let ε₀ be the asymptotic constant and ψ̂_h the harmonic spinor of item 3. Solving
+   Dψ_c = −Dε₀ needs ⟨Dε₀, ψ̂_h⟩ = 0, and by the divergence theorem this pairing is the flux of ⟨c(n)ε₀, ψ̂_h⟩ through
+   large spheres, which tends to 4π⟨ε₀, ψ₀(p)⟩ up to a Clifford factor. The kernel is quaternionic (dimension 2 over ℂ),
+   so ψ₀ and jψ₀ span ℂ² at p when ψ₀(p) ≠ 0, and ψ₀ cannot vanish on an open set. So for such p **no ε₀ ≠ 0 admits a
+   Witten spinor on ĝ.** The Witten route fails on this ĝ, and so does the conformal route (Y < 0).
+6. *Argued* (item 1 for T < 4, item 3 for the end, Fredholm index conditional): for 2 < T < 4 the blow-up ĝ_T has R_T =
+   8 − 2T² < 0, constant, so Y < 0 (a metric of constant negative scalar curvature is its class's Yamabe minimizer) and
+   Q is not coercive and Theorem C has no u, while the L² kernel is trivial, so the Witten spinor exists (Lemma A
+   applies). **The two routes cover different ranges**: the conformal weight needs Q coercive, the Witten weight needs
+   only a trivial L² kernel. Which of the two bounds is sharper where both apply is Open 3's question and is not
+   answered here.
+7. **Not settled.** Whether M ≥ ∫(…) in any form holds at the walls (T = 4 blow-ups), where there is no Witten spinor
+   and no u. Whether the L² kernel is the only obstruction to the Witten spinor when K = 0 (Fredholm theory says yes,
+   given index 0, which I did not prove). The case K ≠ 0.
+
+**What this does not show.** B4 is the only place the wall formula is computed, from my own W_j, validated by the round
+spectrum (all j ≤ 6), the FLV j = ½ roots (identically in a), the Koszul ν and R, and Lichnerowicz (B3). The three
+checks share the representation matrices L_k and Pauli matrices; B1 and B5 do not. No read source gives the T = 4
+crossing. A check by code that shares none of this, for example a direct discretization of D on S³, was not done.

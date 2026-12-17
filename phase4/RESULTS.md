@@ -212,6 +212,16 @@ Open:
    not need κ < 1. It still needs Q coercive (a control without it breaks the bound) and K = 0. For K ≠ 0 it is not done, and W₋ was not computed
    for the non-flat rows, so the comparison there is with Lemma B only.
 4. Existence of the Witten spinor without κ < 1.
+   *Update 2026-12-17 (#14, `phase4/weight14.md` §9):* the obstruction is an L² harmonic spinor on an AF metric on ℝ³.
+   (a) The Berger sphere g_T = (1,1,T) on S³ has a harmonic spinor first at T = 4 (kernel dimension 2 over ℂ, R = −24), and none for
+   T < 4: *checked symbolically* for j ≤ 6, *proved* by hand for every j (T² ≥ 16c² ≥ 16). The cross-checks are the round spectrum,
+   the FLV j = ½ roots and the Koszul ν and R. (b) The conformal blow-up of that metric at a point is AF with R̂ = O(r⁻⁴) and an L²
+   harmonic spinor: *argued*, its two ingredients (D̂(φ⁻²ψ) = φ⁻⁴Dψ, r⁻² decay) *checked symbolically*. For a point with ψ₀(p) ≠ 0 no
+   constant ε₀ ≠ 0 extends to a Witten spinor on it: *argued*. (c) **Theorem D**: if Q (Theorem C) is coercive, there is no decaying
+   harmonic spinor, so the Witten spinor exists; this includes κ_c < 1, that is κ < 4/3 for K = 0, beyond Lemma B's κ < 1. *Proved* by
+   hand, *conditional* on Fredholm index 0 (as Lemma B). Hijazi 1986 and Hitchin 1974 were not read, so no novelty is claimed.
+   (d) For 2 < T < 4 the blow-ups have Y < 0 and trivial kernel: the Witten spinor exists where Theorem C's u does not (*argued*).
+   Not settled: any mass bound at T = 4, and K ≠ 0. `weight14_berger.py --selftest`: base exit 0, 8 of 8 mutations exit 1.
 
 ## 5. Literature status (searched Oct 2026)
 
