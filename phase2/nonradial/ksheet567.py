@@ -43,6 +43,7 @@ THETA0, NSC0, TH_Q = 0.6, 40.0, 0.05
 L_STOPS = (4e-6, 4e-7, 4e-8)   # bracket lengths at which the secant is tried
 W0_MIN = 1.5e-4
 CONE_ITERS, CONE_STOP, CONE_HMIN = 6, 3e-6, 2e-7   # cone stage: iterations, apex step that ends it, smallest point spacing
+CONE_H2 = 4e-6               # second cone probe where the first returns nothing: below the doublet's convex range (gamma/sqrt 3 = 1.5e-5 at gamma 2.6e-5)
 FINE_X = 1.5e-4         # |x| below which the star step is one label (1e-5)
 LABEL = 1e-5
 
@@ -207,6 +208,8 @@ def find_zero(W, kp, w, W0, mutate=None):
     if mutate == "s_plane":
         return find_zero_s(W, kp, w, rec)
     zc = None if mutate == "no_cone" else cone_locate(W, kp, W0)
+    if zc is None and mutate not in ("no_cone", "no_retry"):
+        zc = cone_locate(W, kp, CONE_H2)       # the first probe spans a saturated doublet (concave), the second its quadratic core
     if zc is not None:
         try:
             z, r, lk = secant_k(W, zc, 1e-7 * u)
@@ -326,6 +329,9 @@ class PlantedP:
         k0 = self.be.k0(self.alpha)
         if self.be.case == "E":
             k0 = k0 + 2e-7 * (self.nsc - 40.0) / 20.0       # a D that depends on a numerical choice: the variant check must see it
+        if self.be.case == "G":                          # the saturating doublet of c03 with the phase of s1 turning through it: the sign bracket lands on a phase flip
+            z = k - k0
+            return 0.03j * z / cmath.sqrt(z * z + self.be.gam ** 2) * cmath.exp(1j * (1.1e4 * z.real + 0.8e4 * z.imag))
         if self.be.case == "F":                          # s1's profile at 1.0128: |D| a cone of slope 0.267 with 3 % anisotropy, the phase turning 1e4 per unit of k
             z = k - k0
             return 0.267 * z * (1 + 35.0 * z.imag) * cmath.exp(1j * (1.1e4 * z.real + 0.8e4 * z.imag))
@@ -336,12 +342,13 @@ class PlantedBackend:
     """planted zero k0(alpha) with x = Re k0^2 = 4.9 (alpha - alpha_c); w smooth.
     A: eta = 2 a b stays > 0 (the zero goes real -> imaginary through the first quadrant);  B: eta flips at x < 0 (a flips at b > 0: sheet II);
     C: eta flips at x > 0 (b flips at a > 0);  D: B with eta of order 4 |x| (arg k reaches 2.26: the ray must turn);
-    F: B with a cone-and-turning-phase D in place of the saturating doublet (the bracket stage cannot find it)"""
+    F: B with a cone-and-turning-phase D in place of the saturating doublet (the bracket stage cannot find it);
+    G: B with the saturating doublet times a turning phase (the cone stage cannot find it at the first probe, the sign bracket lands on a phase flip)"""
 
     def __init__(self, case, ac=1.12475, gam=2.6e-5):
         self.case, self.ac, self.gam, self.l = case, ac, gam, 3
         off = 3.3e-6                                   # the flips sit between labels: a flip exactly on a label gives an undetermined star and a 5e-5 bracket
-        self.eta_flip = {"A": None, "B": ac - 0.0035 + off, "C": ac + 0.0006 + off, "D": ac - 0.0035 + off, "E": None, "F": ac - 0.0035 + off}[case]
+        self.eta_flip = {"A": None, "B": ac - 0.0035 + off, "C": ac + 0.0006 + off, "D": ac - 0.0035 + off, "E": None, "F": ac - 0.0035 + off, "G": ac - 0.0035 + off}[case]
 
     def w_of(self, al):
         return 0.4249 + 0.5 * (al - 1.1281)
@@ -359,12 +366,12 @@ class PlantedBackend:
     def k0(self, al):
         x, eta = self.x_of(al), self.eta_of(al)
         k = cmath.sqrt(complex(x, eta))                 # principal: a >= 0
-        if self.case in ("B", "D", "F") and al < self.eta_flip:
+        if self.case in ("B", "D", "F", "G") and al < self.eta_flip:
             k = -k                                      # a < 0, b > 0: the continuation of the zero through the b axis (eta < 0 on sheet II)
         return k
 
     def truth_kind(self):
-        return {"A": None, "B": "a", "C": "b", "D": "a", "E": None, "F": "a"}[self.case]
+        return {"A": None, "B": "a", "C": "b", "D": "a", "E": None, "F": "a", "G": "a"}[self.case]
 
     def star(self, alpha):
         return dict(spec=f"planted{alpha:.5f}", w=self.w_of(alpha), ident=dict(ok=True))
@@ -825,6 +832,10 @@ def cmd_selftest(a):
     b = r["brackets"]
     add("T7", "F", len(b) == 1 and b[0]["alpha_lo"] <= be.eta_flip <= b[0]["alpha_hi"] and b[0]["kind"] == "a" and r["lost_at"] is None and kerr(be, r) <= 1e-8 and cls_ok(be, r),
         kerr(be, r), "as T2 with D a cone of turning phase: one bracket, flip of a, reaches 1.1190")
+    be, r = run("G", 1.1190)
+    b = r["brackets"]
+    add("T8", "G", len(b) == 1 and b[0]["alpha_lo"] <= be.eta_flip <= b[0]["alpha_hi"] and b[0]["kind"] == "a" and r["lost_at"] is None and kerr(be, r) <= 1e-8 and cls_ok(be, r),
+        kerr(be, r), "as T2 with D a saturating doublet of turning phase: one bracket, flip of a, reaches 1.1190")
     for o in out:
         say(f"{o['id']} {o['case']:2s} {o['verdict']}  {o['value']}  ({o['bar']})")
     fails = [o["id"] for o in out if o["verdict"] == "FAIL"]
@@ -839,7 +850,7 @@ def cmd_selftest(a):
     return 0 if not fails else 1
 
 
-EXPECT = dict(eta_sign=["T1", "T2", "T3", "T4"], swap_ab=["T2", "T3", "T4"], no_theta=["T4"], s_plane=["T2", "T4"], start_shift=["T6"], variant_noop=["T5"], no_cone=["T7"])
+EXPECT = dict(eta_sign=["T1", "T2", "T3", "T4"], swap_ab=["T2", "T3", "T4"], no_theta=["T4"], s_plane=["T2", "T4"], start_shift=["T6"], variant_noop=["T5"], no_cone=["T7"], no_retry=["T8"])
 
 
 # ---------------------------------------------------------------------------------------------------------------
