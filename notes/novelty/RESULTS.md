@@ -116,15 +116,19 @@ Note on INSPIRE: `refersto:arxiv:<id>` returns garbage for some IDs (about 25k u
 2. **Dzhunushaliev, Folomeev, Hoffmann, Kleihaus & Kunz 2014**, PRD 90, 124038, arXiv:1409.6978.
    - A *canonical* boson field plus a *real* phantom field supporting a wormhole core. The Ellis-throat instability persists.
    - Not a negative-active-mass boson star.
+   - *2026-12-17 (#11):* cited in Paper II's introduction: a canonical complex boson field plus a real phantom field Ψ (source lines checked, `paper2_cites11.md` S09–S11, S17).
 3. **Dzhunushaliev, Folomeev, Myrzakulov & Singleton 2008**, JHEP 0807:094, arXiv:0805.3211.
    - Static *real* phantom solitons with overall negative mass; reported unstable.
    - This is the closest "negative-mass phantom soliton". It has no U(1) charge or frequency, so there are no N or ω turning points.
+   - *2026-12-17 (#11):* cited in Paper II's introduction as real phantom solitons of negative mass, reported unstable (S01–S03). Its 2016 successor calls it a "(complex)" scalar paper (S08); the 2008 text says real, as above.
 4. **Dzhunushaliev et al. 2016**, PRD 94, 024004, arXiv:1606.07304: phantom balls from two real phantom scalars.
+   - *2026-12-17 (#11):* cited in Paper II's introduction. Phantom balls have negative mass; their instability is "postulated", not computed (S04–S07). Paper II does not call them unstable.
 5. **Bernal, Jaramillo, Montiel-Hernández, Núñez & Sanchis-Gual 2026**, arXiv:2603.04400.
    - A complex ghost scalar confined in neutron stars. Their "free phantom boson star" (Fig. 8) disperses.
    - Their model differs: an overall sign flip with V = −μ²|χ|² + …, so the KG equation is changed.
    - No N, no first law, no perturbative analysis. Cite to distinguish the model: ours, Shirokov's, has an unchanged KG equation and only the Einstein-equation coupling flipped.
    - Their predecessor: Jaramillo, Jiménez-Vázquez & Núñez, PRD 107, 064061 (2023), arXiv:2302.07889 (real ghost in a boson star).
+   - *2026-12-17 (#11), disagreement, text above left as written:* the Klein–Gordon equation is not changed. Their T^SF is minus the canonical tensor of U = −V = μ²|χ|² − (λ/2)|χ|⁴ (S12, S13), and their evolution equation carries the canonical force −α(μ² − λχχ̄)χ (S14). Their ghost star is Paper II's ε = −1 model with a quartic-only potential. The contrast to draw is the potential and the setting, not the equation, and the "Recommended framing" sentence on an unchanged KG equation does not distinguish the two. Paper II cites it as above (published as PRD 113, 104041 (2026)); the free ghost star disperses in their spherical evolutions (S15, S16). Details: `paper2_cites11.md`, Disagreements 1 and 2.
 6. **Turning-point / catastrophe literature** (all with ordinary G > 0):
    - Gleiser & Watkins 1989; Lee & Pang 1989; Kusmartsev, Mielke & Schunck 1991; Jetzer; Kain 2021.
    - Tamaki & Sakai 2011, PRD 81, 124041 (2010), arXiv:1105.1498: criterion in Q; κ = m²G/λ is assumed positive, and negative κ is never considered.
@@ -138,6 +142,7 @@ Note on INSPIRE: `refersto:arxiv:<id>` returns garbage for some IDs (about 25k u
 - Contrast with de Aguiar Alves et al. 2025: their theorem needs a barotropic fluid, and scalar-field stars evade it. This consistency check is worth one sentence.
 - Contrast with Dzhunushaliev et al. 2008, whose real phantom solitons are unstable.
 - Must cite: Shirokov 2026, Dzhunushaliev et al. 2008/2014/2016, Bernal et al. 2026, de Aguiar Alves et al. 2025, the standard turning-point references, Liebling–Palenzuela (LRR).
+- *2026-12-17 (#11):* Dzh2008, Dzh2014, Dzh2016, Bernal 2026 and Liebling–Palenzuela (Living Rev. Relativ. 26, 1 (2023), arXiv:1202.5809) are now cited in Paper II (one introduction paragraph and the turning-point sentence). All five `\bibitem`s were checked against arXiv, INSPIRE and Crossref on that date (`paper2_cites11.md`, `paper2_cites11.py`, raw `I11-rpi5`). No work was left out. The Dzhunushaliev 2008 contrast is in the introduction only (one place per fact), not repeated in Sec. 3.
 
 ## C. 1PN two-body dynamics with one negative mass
 
