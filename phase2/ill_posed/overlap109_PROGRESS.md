@@ -2,3 +2,4 @@
 - 2026-12-16 23:30 UTC: per-l bound (l = 6..40, every CA1 row from l = 8 holds, gap 3.4-3.7 nats) and uniform K(L_0), P(l), L(delta) pass; mutation driver written.
 - 2026-12-16 23:45 UTC: note drafted; first mutation pass: 37 of 39 fire, the two 0.99 omega mutations do not act at l <= 16 and are replaced by 0.9 omega (rerun pending).
 - 2026-12-16 23:51 UTC: note complete (Theorem O, Corollaries U, D, G, N, proposed text); omega mutations at 0.9 omega; bound and uniform outputs rerun, unchanged but for the hump column.
+- 2026-12-17 00:03 UTC: second mutation pass: all 27 mutations fire, every unmutated run passes (the 23:45 line's "37 of 39" should read 25 of 27); note qualified (rate needs h bounded below near x_1, row N).
