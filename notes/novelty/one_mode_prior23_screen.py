@@ -3,7 +3,10 @@
 
 Run from the repository root:
 
-    python3 -I notes/novelty/one_mode_prior23_screen.py [--raw27 DIR] [--mutate=NAME]
+    python3 -I notes/novelty/one_mode_prior23_screen.py [--raw27 DIR] [--new DIR] [--mutate=NAME]
+
+--new DIR also screens every INSPIRE JSON in DIR/inspire (the #23 queries) and lists the records that are not among
+#27's stored records, by tier. Without it the output is the #27 re-screen only.
 
 DIR defaults to ~/Source/negative-mass-raw/I27-negative-mass-sprite3 (read only). Each record (INSPIRE id) is the
 title plus the first stored abstract. Four keyword groups are tested, as patterns on that text:
@@ -20,17 +23,19 @@ T3 = WH and METHOD; T4 = DIM and COUNT and STAB (no WH). The screen lists candid
 about records it does not match.
 
 Checks (exit 1 if any fails):
-  P  planted records through the same code path: four that must land in a named tier (P1-P4) and four negative
-     controls (N1-N4). N1, N3, N4 must land in none; N2 has WH and METHOD words and "dimensional" alone, so it must
+  P  planted records through the same code path: five that must land in a named tier (P1-P5) and four negative
+     controls (N1-N4). P5 repeats the wording of GGS09c's abstract ("one exponentially in time growing mode"), which
+     the first version of the COUNT pattern missed (a gap of four words); it must land in T2; N1, N3, N4 must land in none; N2 has WH and METHOD words and "dimensional" alone, so it must
      land in T3 and never in T1 (the word "dimensional" is not a DIM match);
   K  real records that must land where their stored abstracts put them: GGS09a (787230) in T2, Torii-Shinkai 2013
-     (1253353) in T1;
+     (1253353) in T1, GGS09c (822042) in T2 (added after the first run missed it);
   S  the stored sets have the sizes #27 recorded: 65, 251, 163, 242 citers and 577 distinct records in all.
 --mutate=NAME breaks one input; the matching check must fire (exit 1). Exit 2 means a mutation fired nothing.
   dropcount    empties the COUNT patterns (P, K)         dropmethod  empties the METHOD patterns (P)
   dropdim      empties the DIM patterns (P, K)           dropwh      empties the WH patterns (P, K)
   loosedim     makes DIM match "dimension" alone (P, a negative control)
   dropfile     skips citers_ts13.json (S)
+  narrowcount  restores the first COUNT pattern "one + at most one word + growing" (P5, K 822042)
 Standard library only. The JSON is data: it is parsed, never executed.
 """
 import glob
@@ -45,7 +50,7 @@ COUNT = [
     r"\bnumber of (?:\w+[ ,-]+){0,3}(?:modes?|eigenvalues?|eigenstates?|bound states?)",
     r"\b(?:exactly|precisely|only|just|single|unique|uniquely|one and only)\b[^.;]{0,60}?"
     r"\b(?:modes?|eigenvalues?|eigenstates?|bound states?)\b",
-    r"\bone\s+(?:\w+\s+)?(?:unstable|negative|growing|bound)",
+    r"\bone\s+(?:[\w-]+\s+){0,4}(?:unstable|negative|growing|bound)",
     r"\bat (?:most|least) one\b",
     r"\b(?:no|absence of|without|lack of)\s+(?:\w+\s+)?(?:unstable|negative|growing|bound)\s+(?:modes?|eigen|states?)",
     r"\bnegative (?:eigenvalues?|modes?|spectrum|norm)",
@@ -63,7 +68,7 @@ DIM = [
     r"\bfive[- ]dimension\w*", r"extra dimensions", r"dimension\w*\s+(?:d|n)\b",
 ]
 STAB = [r"instab", r"stabil", r"unstable", r"perturbation", r"eigenvalue", r"bound state", r"spectrum"]
-MUTATIONS = {"dropcount", "dropmethod", "dropdim", "dropwh", "loosedim", "dropfile"}
+MUTATIONS = {"dropcount", "dropmethod", "dropdim", "dropwh", "loosedim", "dropfile", "narrowcount"}
 
 PLANTS = [
     # (id, title, abstract, expected tier or None)
@@ -79,6 +84,9 @@ PLANTS = [
     ("P4", "Counting unstable modes of scalar-field spacetimes by the Morse index",
      "We count the number of negative eigenvalues of the radial perturbation operator in arbitrary dimension and "
      "study the stability of the static solution.", "T4"),
+    ("P5", "On the instability of charged wormholes supported by a ghost scalar field",
+     "We prove that all subcritical and all critical solutions possess one exponentially in time growing mode. "
+     "It follows that all subcritical and critical wormholes are linearly unstable.", "T2"),
     ("N1", "Numerical evolution of a boson star in 3+1 dimensions",
      "We evolve a boson star with a quartic self-interaction and measure its frequency.", None),
     ("N2", "A ghost scalar with a nodal pattern under dimensional reduction",
@@ -103,6 +111,9 @@ def compile_groups(mut):
         g["WH"] = []
     if mut == "loosedim":
         g["DIM"] = [r"dimension"]
+    if mut == "narrowcount":
+        g["COUNT"] = [r"\bone\s+(?:\w+\s+)?(?:unstable|negative|growing|bound)" if "{0,4}" in p else p
+                      for p in g["COUNT"]]
     return {k: [re.compile(p, re.I) for p in v] for k, v in g.items()}
 
 
@@ -139,8 +150,13 @@ def main():
     args = sys.argv[1:]
     raw27 = os.path.expanduser("~/Source/negative-mass-raw/I27-negative-mass-sprite3")
     mut = None
+    newdir = None
     for a in args:
-        if a.startswith("--raw27="):
+        if a.startswith("--new="):
+            newdir = os.path.expanduser(a.split("=", 1)[1])
+        elif a == "--new":
+            newdir = os.path.expanduser(args[args.index(a) + 1])
+        elif a.startswith("--raw27="):
             raw27 = os.path.expanduser(a.split("=", 1)[1])
         elif a == "--raw27":
             raw27 = os.path.expanduser(args[args.index(a) + 1])
@@ -188,7 +204,7 @@ def main():
         check(tier == want, f"{pid} lands in {tier}, expected {want}  [{title[:60]}]")
     print()
     print("## Real records that must land where their abstracts put them")
-    for rid, want in (("787230", "T2"), ("1253353", "T1")):
+    for rid, want in (("787230", "T2"), ("1253353", "T1"), ("822042", "T2")):
         m = recs.get(rid)
         if m is None:
             ok = False
@@ -230,6 +246,33 @@ def main():
             hit = "/".join(k for k in ("COUNT", "METHOD", "DIM") if fl[k])
             print(f"{rid:>8} {ax:<16} {m.get('earliest_date', '')[:10]:<10} [{hit}] {src}: {m['titles'][0]['title'][:105]}")
     print()
+    if newdir:
+        known = set(recs)
+        new, hitsin = {}, {}
+        for f in sorted(glob.glob(os.path.join(newdir, "inspire", "*.json"))):
+            if os.path.basename(f).startswith(("rec_", "I0", "mutated")):
+                continue
+            for h in hits_of(f):
+                if h["id"] in known:
+                    continue
+                new.setdefault(h["id"], h["metadata"])
+                hitsin.setdefault(h["id"], set()).add(os.path.basename(f)[:-5])
+        nt = {"T1": [], "T2": [], "T3": [], "T4": []}
+        for rid, m in new.items():
+            tier, f, fl = classify(record_text(m), groups)
+            if tier:
+                nt[tier].append((rid, m, fl))
+        print(f"## New records from #23's own queries, not in #27's {len(known)}: {len(new)} distinct")
+        print("tiers:", ", ".join(f"{k} {len(v)}" for k, v in nt.items()))
+        for t in ("T1", "T2", "T3", "T4"):
+            print()
+            print(f"## new {t}  ({len(nt[t])} records)")
+            for rid, m, fl in sorted(nt[t], key=lambda x: x[1].get("earliest_date", "")):
+                ax = (m.get("arxiv_eprints") or [{"value": "-"}])[0]["value"]
+                hit = "/".join(k for k in ("COUNT", "METHOD", "DIM") if fl[k])
+                print(f"{rid:>8} {ax:<16} {m.get('earliest_date', '')[:10]:<10} [{hit}] {','.join(sorted(hitsin[rid]))}: "
+                      f"{m['titles'][0]['title'][:105]}")
+        print()
     if mut:
         if not fails:
             print("MUTATION", mut, "FIRED NOTHING")
