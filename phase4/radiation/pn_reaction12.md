@@ -86,7 +86,9 @@ extrapolated to x → 0 (`pn_reaction12_c2.py`, reported, not a check) gives the
 The two reductions differ by 1 % at ν = 0.1 (they truncate the missing 4.5PN terms differently). The x² coefficient is
 therefore a property of the truncation and is not used as a check. The 1PN coefficient is the controlled quantity.
 
-### 4.3 Replacement checks (written after 4.1 failed; post hoc, awaiting the coordinator's ruling)
+### 4.3 Replacement checks (post hoc: written 2026-12-17 02:00-02:15 PST after 4.1 had failed; accepted by t1 the same day)
+
+The residual-slope test was added to P2n at 02:25 PST on t1's instruction (term 3 of the ruling).
 
 **P2s** (`pn_reaction12_circ.py`, exact). From the typed CM A, B, P, Q and the typed general-frame E: Kepler's law
 (`kepler3PN`) through 3PN, E(γ) (`Ecircgam`) through 3PN, γ(x) through 3PN, the tangential coefficient in `aieom` (1PN
@@ -98,15 +100,55 @@ tests B, not the typed E; the typed E is tested by the `Ecg` line.
 
 **P2n** (`pn_reaction12.py --check=p2n`, numeric, general frame). a1 = lim_{x→0} (−dE/dt/F_N − 1)/x, by Neville
 extrapolation in x on two grids (m/r = 5e-4…8e-3 and 1e-3…1.6e-2), mp dps 60, from the typed (203) and typed E along
-CM circular data. Pass: |a1/a1_pub − 1| ≤ 1e-3 on both grids at ν = 1/4 and 0.1, a1_pub = −(1247/336 + 35ν/12), and the
-two grids within 1e-4. Mutations that must exit 1: `acc1pn`, `acc25v` (a v12-directed 2.5PN term), `acc35b`, `energy_v`
+CM circular data. Pass: |a1/a1_pub − 1| ≤ 1e-3 on both grids at ν = 1/4 and 0.1, a1_pub = −(1247/336 + 35ν/12), the
+two grids within 1e-4, and the residual R = |−dE/dt/F_1PN − 1| at m/r = 0.005, 0.01, 0.02, 0.04 with log-slope in x of
+2 ± 0.2. Mutations that must exit 1: `acc1pn`, `acc25v` (a v12-directed 2.5PN term), `acc35b`, `energy_v`
 (a velocity-dependent 1PN energy term). `acc25` (n-directed) and `energy1pn` (velocity independent) do no work on a
 circular orbit and cannot fire; they are listed as exit 0 by design.
 
-Result: P2n passes at 3e-7 (ν = 1/4) and 1e-7 (ν = 0.1); P2s passes. All listed mutations exit 1. See
+Result: P2n passes at 3e-7 (ν = 1/4) and 1e-7 (ν = 0.1), residual slopes 2.15 and 2.16; P2s passes. All listed mutations exit 1. See
 `pn_reaction12_output.txt` (all mutation logs in RAW `I12-rpi5/checks/`).
 
 Status after these checks: *checked symbolically* (CM, 1PN-relative, exact) and *numerical evidence* (general frame) for
 the typed 3.5PN reaction at positive masses. The 2PN-relative flux coefficient is not reproduced (missing 4.5PN terms).
 
-## 5. (written before the control runs; see below)
+## 5. Rigid-pair control: criteria written 2026-12-17 before any control run
+
+Units G = c = 1. Pair on the z axis, μ1 = +m at z = d₀, μ2 = −m(1+δ) at z = 0, both at rest, ε = m/d₀ ∈ {0.2, 0.1, 0.05},
+d₀ = 1, gauge constant r'₀ = d₀ (repeated with 3 d₀ in the from-rest runs). Typed equations: (203) through c^-7 with the
+typed v6 energy (3PN plus the 2.5PN Schott term), E_rest = μ1 + μ2 + E_typed.
+
+### 5.1 Definitions
+
+- **Rigid δ.** δ_rig(ε) solves a₁ − a₂ = 0 at v = 0 for the typed conservative part (every reaction term is odd in the
+  velocities, so none enters at v = 0). Phase 3's value δ = ε/(1 − ε) is printed beside it. "Rigid" below means δ_rig.
+- **Rest frame and E_rest.** At each sample the data are boosted exactly to V = (v1 + v2)/2, per-body simultaneity solved
+  on the dense output (t'_a = γ(t − V z_a), common t'), velocities composed relativistically. E_rest = E evaluated on the
+  boosted data. τ = ∫ (√(1−v1²) + √(1−v2²))/2 dt in the near-rest segment frames; η = Σ atanh V_k over the reboosts.
+- **Runs.** On: (203) complete. Off: the c^-5 and c^-7 parts of A and B removed (3PN conservative). Both use the same E.
+- L₀ = (24/35) m⁶/d₀⁶. T = d₀³/(24m⁶/35)^{1/3}. Δτ = f T with f = 0.05 and 0.5.
+- Λ = −[E_rest(Δτ) − E_rest(0)]/(L₀ Δτ), for the On run (Λ_on) and the Off run (Λ_off).
+
+### 5.2 Criteria
+
+- **N (null run).** |Λ_off| ≤ 0.1 at each ε and f. If it fails, the conservative order is too low: add the next
+  conservative order and say so. The bound is not loosened.
+- **C (control, the form t1 accepted).** The leading loss matches −L₀ and the residual scales as m/d: R_c = |Λ_on − 1|
+  satisfies R_c ≤ 5ε at each ε and f, and the log-slope of R_c against ε over the three values lies in [0.8, 1.2].
+- **H (reboost).** The reboost threshold V_thr = 0.02 against 0.01: |Λ_on(V_thr) − Λ_on(V_thr/2)| ≤ 0.02 at each ε and f.
+- **PT1 (planted truth for the reboost chain, before any ± data).** Positive masses 0.6 and 0.4, G m/r = 0.01, orbit in the
+  x–z plane (so the boost along z mixes simultaneity), data from the typed CM relations; V₀ = 0 and 0.6 (exact boost of the
+  data); 5 orbits. Off run: |E_rest(τ)/E_rest(0) − 1| ≤ 2e-6. On run: the mean loss −ΔE_rest/Δτ over the 5 orbits equals the
+  1PN-corrected flux F(x) within |ratio − 1| ≤ 60x² (x from the orbital frequency in the rest frame). Both for V₀ = 0 and 0.6.
+- **Mutations** (each must exit 1): PT1 `boost_nosim` (drop the simultaneity shift), `boost_galilean` (v − V instead of the
+  relativistic composition); C `react_zero` (reaction terms scaled by 0, which makes On = Off).
+
+### 5.3 Prediction, written before the run
+
+Every reaction term in (203) is odd in the velocities, and the rest-frame velocities of a rigid pair vanish for all τ. I
+expect Λ_on = Λ_off = 0 to rounding, so N passes and **C fails with R_c = 1**. If that happens the cause is: the loss L₀ of a
+pair released from rest sits in a 3.5PN Schott-type energy term that is not part of the typed energy; the particle equations
+do no work on it. A failed C stops the from-rest runs; I post and ask t1 how to proceed. This prediction does not change a
+criterion.
+
+## 6. (results of the control: see below)

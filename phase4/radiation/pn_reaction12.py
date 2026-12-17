@@ -133,11 +133,25 @@ def p2n(mutation):
         pub = -(mp.mpf(1247) / 336 + 35 * nu_ / 12)
         a = [a1_extrapolated(N, nu_, gl) for gl in grids]
         rel = [abs(q / pub - 1) for q in a]
-        good = rel[0] <= mp.mpf("1e-3") and rel[1] <= mp.mpf("1e-3") and abs(a[0] - a[1]) <= mp.mpf("1e-4") * abs(pub)
+        # residual after the 1PN-corrected flux must scale as x^2 (the missing 4.5PN term): log-slope 2 +- 0.2
+        Rs, xs = [], []
+        for gam in ("0.005", "0.01", "0.02", "0.04"):
+            ma, mb, x, v = circular_state(N, gam, nu_)
+            v1, v2v, a_ = E.cm_state(N, 1, ma, mb, x, v)
+            a1_, a2_, args = E.general_acc(N, 1, ma, mb, x, v1, v2v)
+            dEdt = E.energy_rate(N, 1, ma, mb, x, v1, v2v, a1_, a2_, args)
+            xx = (mp.sqrt(E.dot(v, v)) / x[0]) ** (mp.mpf(2) / 3)
+            F = mp.mpf(32) / 5 * nu_**2 * xx**5 * (1 - (mp.mpf(1247) / 336 + 35 * nu_ / 12) * xx)
+            xs.append(xx)
+            Rs.append(abs(-dEdt / F - 1))
+        slope = (mp.log(Rs[-1]) - mp.log(Rs[0])) / (mp.log(xs[-1]) - mp.log(xs[0]))
+        good = (rel[0] <= mp.mpf("1e-3") and rel[1] <= mp.mpf("1e-3") and abs(a[0] - a[1]) <= mp.mpf("1e-4") * abs(pub)
+                and abs(slope - 2) <= mp.mpf("0.2"))
         ok &= bool(good)
         print(f"  nu {mp.nstr(nu_, 3)}: a1 {mp.nstr(a[0], 10)} (grid 2: {mp.nstr(a[1], 10)}) published {mp.nstr(pub, 10)} "
-              f"rel {mp.nstr(rel[0], 3)} / {mp.nstr(rel[1], 3)}  {'ok' if good else 'FAIL'}")
-    print(f"P2n {'PASS' if ok else 'FAIL'} (need rel <= 1e-3 on both grids, grids within 1e-4)")
+              f"rel {mp.nstr(rel[0], 3)} / {mp.nstr(rel[1], 3)}; residual log-slope in x {mp.nstr(slope, 4)} (need 2 +- 0.2)  "
+              f"{'ok' if good else 'FAIL'}")
+    print(f"P2n {'PASS' if ok else 'FAIL'} (need rel <= 1e-3 on both grids, grids within 1e-4, residual slope 2 +- 0.2)")
     return ok
 
 
