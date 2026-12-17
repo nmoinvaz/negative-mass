@@ -173,10 +173,47 @@ else:
         "P2 forbids a change below 1-w and none occurred there.")
 out()
 
+# ---- bracket and boxes ---------------------------------------------------------------------------------------------------------------------------------
+if tr["brackets"]:
+    out("## The sign change: bracket and box counts")
+    out()
+    out("| end | alpha_0 | class | a | b | x = a^2 - b^2 | eta = 2 a b | Re s | Im s/(1-w) |")
+    out("|---|---|---|---|---|---|---|---|---|")
+    for b in tr["brackets"]:
+        for end, al, cl in (("hi", b["alpha_hi"], b["class_hi"]), ("lo", b["alpha_lo"], b["class_lo"])):
+            e = b[end]
+            out(f"| {end} | {al:.5f} | {cl} | {e['a']:+.4e} | {e['b']:.6f} | {e['x']:+.4e} | {e['eta']:+.4e} | {e['re_s']:+.4e} | {e['ratio']:.6f} |")
+    out()
+    out(f"Kind of the change: flip of `{tr['brackets'][0]['kind']}` (a = Re k) at b > 0, bracket width {tr['brackets'][0]['width']:.1e}.")
+    out()
+    bx = []
+    for b in tr["brackets"]:
+        for al in (b["alpha_hi"], b["alpha_lo"]):
+            f = os.path.join(RAW, "runs", f"box_{TAG}_{al:.5f}.json")
+            if os.path.exists(f):
+                bx.append(json.load(open(f)))
+    if bx:
+        out("Box counts (Amendment 5): winding number of D on the boundary of the square |Re k - Re k_root|, |Im k - Im k_root| <= H about the root of the star (zeros minus poles inside).")
+        out()
+        out("| alpha_0 | count | nodes | max phase step (bar pi/3 = 1.0472) | passes | \\|D\\| on the ring | resolved | seconds |")
+        out("|---|---|---|---|---|---|---|---|")
+        good = True
+        for r in bx:
+            res = abs(r["count"] - round(r["count"])) <= 1e-6 and r["max_step"] <= math.pi / 3 + 1e-9
+            good &= res and round(r["count"]) == 1
+            out(f"| {r['alpha']:.5f} | {r['count']:+.6f} | {r['n']} | {r['max_step']:.4f} | {r['passes']} | {r['dmin']:.2e} .. {r['dmax']:.2e} | {'yes' if res else 'NO'} | {r['seconds']:.0f} |")
+        out()
+        out(f"- **B1** (count 1 at both ends, resolved): {'PASS' if good and len(bx) == 2 else 'FAIL'}. H = {bx[0]['H']:g}. The count is zeros minus poles: it excludes no zero-pole pair, "
+            "and it says that no zero enters or leaves net across the sign change.")
+    out()
+
 # ---- per-key jobs --------------------------------------------------------------------------------------------------------------------------------------
 out("## T, C and E at each key")
 out()
 keys = load("runs/keys_k567.json")
+if os.path.exists(os.path.join(RAW, "runs/keys_k567_ext.json")):
+    for k, v in load("runs/keys_k567_ext.json").items():
+        keys.setdefault(k, v)
 out("T: #554's delay sign (#501 code). Its first scan reaches sigma_root + %.0e, so it runs only where 1-w - Im s > %.0e (`gap`)." % (T_WINDOW, T_WINDOW))
 out()
 out("| alpha_0 | Im s/(1-w) | gap = 1-w-Im s | T exit | T eta | T spread | tau | T class | C (R1) | E exit | E E1 ratio | E settled |")
