@@ -1,0 +1,31 @@
+# gmg96_check38.py, python 3.14.4, sympy 1.14.0, mutation: None
+E1    PASS  typed equations give Derivative(a(t, r), r) equal to the one derived from G_ab = 4 T_ab (the two share no code)
+E2    PASS  typed equations give Derivative(alpha(t, r), r) equal to the one derived from G_ab = 4 T_ab (the two share no code)
+E3    PASS  typed equations give Derivative(a(t, r), t) equal to the one derived from G_ab = 4 T_ab (the two share no code)
+      derived: a_r = r*a(t, r)**3*Derivative(phi(t, r), t)**2/alpha(t, r)**2 + r*a(t, r)*Derivative(phi(t, r), r)**2 - a(t, r)**3/(2*r) + a(t, r)/(2*r);  alpha_r = r*a(t, r)**2*Derivative(phi(t, r), t)**2/alpha(t, r) + r*alpha(t, r)*Derivative(phi(t, r), r)**2 + a(t, r)**2*alpha(t, r)/(2*r) - alpha(t, r)/(2*r);  a_t = 2*r*a(t, r)*Derivative(phi(t, r), r)*Derivative(phi(t, r), t)
+L1    PASS  O(eps) imaginary part of the typed (7) with X_pm -> X_pm + i eps x_pm equals the hand-linearized form (|X_mp|^2 has no O(eps) term; the -X_mp term is linear)
+M1    PASS  typed (7)_+ linearized at q = 0, with x = x(s) and the derived Einstein equations, equals -(1/alpha) W[s], W = alpha a r^2 box s; xi0' and alpha_t drop out
+M2    PASS  typed (7)_- linearized at q = 0, with x = x(s) and the derived Einstein equations, equals -(1/alpha) W[s], W = alpha a r^2 box s; xi0' and alpha_t drop out
+M3    PASS  the same with the typed (8), (9), (13) as the background equations
+P1    PASS  planted: flat space (a = alpha = 1, X_pm = 0), exact solution s = [F(t+r) - F(t-r)]/r of the free wave equation (F = e^{k u}, u^3 + 2u); the typed (7)_pm linearized has zero residual with x = x(s)
+P2    PASS  planted: Schwarzschild (exact a, alpha; vacuum satisfies the derived a_r, alpha_r), generic s(t, r): typed (7)_pm linearized + W[s]/alpha = 0 with no Einstein substitution
+P3    PASS  control: the coefficient 3 on a^2 X_mp^2 (a real-perturbation count) breaks the identity, so M1 can fail (this check is a property of the typed equation and is not a mutation target)
+S1    PASS  the symmetry mode x_pm = X_pm (delta phi = i eps phi_*) solves the typed imaginary equation, so mu = 0 is in the q = 0 spectrum; GMG96's 'Re mu_i > 0 for all i' (Sec. IV) must therefore exclude it as the U(1) gauge freedom they name in Sec. III.A item 1
+C1    PASS  convention: tau_o = -ln(-t) = -tau_G + const (both tau -> inf in our sign, -inf in theirs, at the singularity), so e^{mu_G tau_G} = e^{mu_o tau_o} up to a constant gives mu_o = -mu_G; same for lambda: lambda_o = -lambda_G = +2.674 = 1/gamma
+C2    PASS  mu_o = -mu_G = -0.3620; the test-field determinant's -0.3651202372 differs by 0.0031 = 0.26 sigma of GMG96's printed 0.012
+C3    PASS  gamma = -1/lambda_G = 0.37397; printed 0.374 +- 0.001; ours (CLD, D = 4) 0.37396
+C4    PASS  delta = -(mu_G + 2)/lambda_G = (2 + mu_G) gamma = 0.8833, printed 0.883 +- 0.007; MGM26's (D - 2 - mu_o) gamma at D = 4 with our mu_o and gamma: 0.8845
+C5    PASS  the printed +-0.007 on delta lies between the quadrature sum 0.0054 and the linear sum 0.0075 of the printed +-0.012 on mu_1 and +-0.009 on lambda_1 (consistent; which sum they used is not stated)
+
+# 16 checks, 0 failed; 3.8 s
+
+# python3 gmg96_check38.py --mutate=all   (exit 0 means every mutation fired its declared targets and exited 1)
+map_sign         exit 1 ON TARGET    fired: M1 M2 M3 P1 P2 S1   extra: -   [the map x_pm = (r/a) s_r +- (r/alpha) s_t with the sign of the s_t term flipped (x_+ <-> x_-)]
+map_factor       exit 1 ON TARGET    fired: M1 M2 M3 P1 P2 S1   extra: -   [Y = (2 r/alpha) s_t instead of (r/alpha) s_t]
+coef             exit 1 ON TARGET    fired: L1 M1 M2 M3 S1   extra: -   [the a^2 |X_mp|^2 term of (7) typed with coefficient 3 (the real-perturbation count) in the linearization]
+drop_xmp         exit 1 ON TARGET    fired: L1 M1 M2 M3 P1 P2 S1   extra: -   [the -X_mp term of (7) dropped]
+g_inverse        exit 1 ON TARGET    fired: L1 M1 M2 M3 P2 S1   extra: -   [g = alpha/a instead of a/alpha in (7)]
+einstein_factor  exit 1 ON TARGET    fired: E1 E2 M3   extra: -   [(9) typed with a^2 (|X_+|^2 + |X_-|^2) doubled (a wrong 2 pi G)]
+mu_sign          exit 1 ON TARGET    fired: C2   extra: -   [mu_o = +mu_G (the sign of tau not flipped)]
+delta_minus      exit 1 ON TARGET    fired: C4   extra: -   [delta = (2 - mu_G) gamma]
+gamma_lambda     exit 1 ON TARGET    fired: C3 C4   extra: -   [gamma = -lambda_G instead of -1/lambda_G]
