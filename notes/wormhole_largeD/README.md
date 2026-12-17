@@ -206,6 +206,9 @@ comes only from the absence of the growing term.
 
 - Radial (spherically symmetric) perturbations only.
 - The massless symmetric member only. The asymmetric (two masses), charged and massive-potential families are not done.
+  **Update 2026-12-17 (#28):** the asymmetric and charged families were computed numerically (double precision, no
+  enclosure) with the scripts in [general/](general/). Results, controls and limits are in
+  [general/RESULTS.md](general/RESULTS.md). The massive-potential family is still not done.
 - The third term's closed form is an identification, not a derivation.
   **Update from #195:** this now holds for the fourth term too (Ω₂, identified above). What changed is the precision.
   **Update from #26:** both Ω₁ and Ω₂ are now derived (Result). The derivation rests on the exchange identities E1
