@@ -325,3 +325,28 @@ recomputation from the pack's files; none is a statistical error.
   the point-mass-at-offset prediction at M_true is −0.0134853 against the real M̂ −0.0134793 (−0.042 % of M_true);
   at M_paper it is −0.0132210 (+1.807 % of M_paper). The pack has no concentric lone phantom cell.
 - Develop's lone canonical cell gives M̂ = 0.0146860 (−0.0076 %), so the 6b result holds there.
+
+## Review (coordinator, 2026-12-17)
+
+Scope: 16 files, all named by the task. Merged into main as 77bd2ae. The commit titles follow the conventional style.
+
+Rerun on the Mac from `review/python/` (`.venv/bin/python -I`, Python 3.14, `OMP_NUM_THREADS=1`, `nice -n 10`). The data
+come from a sparse partial clone of GRTeclyn at 09fbcd6, holding only the wave-zone cell:
+
+| Command | Exit | Against `unchecked21_psi4_output.txt` |
+|---|---|---|
+| `unchecked21_psi4.py --pack <clone>/results/bondi-dipole-runaway/campaign` | 2 | equal except three planted "max dev" values (8.9e-16 vs 1.3e-15, 3.6e-15 vs 4.4e-15, 6.2e-15 vs 7.1e-15) |
+| the same with `--mutate=shuffle` | 1 | fires |
+
+Every real-data line is equal, so F10 stands on a second machine. The other scripts were not rerun.
+
+Notes:
+- 6(b) checks the t = 0 slice, which is the constraint-solved initial data. So "the evolved star carries the true mass"
+  holds for that slice. M̂(t) at later times is gauge dependent and decides nothing.
+- The 6(b) planted bias (+0.36 to +0.39 %) exceeds the bound set in advance. The verdict therefore rests on the
+  like-for-like comparison, which was added after a rough hand estimate. The report discloses both, and the result is
+  numerical evidence.
+- The phantom 6(b) run fired a control on real data. The runner stopped and found the cause (the lump sits off-centre
+  at +5) before going on. That is the rule working.
+- Nothing outside `review/` cites the pack's Ψ₄ as a radiation bound or quotes its 09fbcd6 constraint numbers, so F10
+  and F14 change no claim in the papers or RESULTS. Paper II's mass paragraph (l.98–101) agrees with 6(a) and 6(b).
