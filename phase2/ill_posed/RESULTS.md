@@ -26,7 +26,7 @@ Status words follow AGENTS.md (*proved*, *checked symbolically*, *certified*, *c
 | B3 | smooth data with no solution for any t > 0 | 𝓗^{−s} (all s) | *proved* |
 | B4 | well-posed iff the data weight is ≳ cosh ω_l t | weights e^{ω_l T} → 𝓗⁰ | *proved* |
 | C | uniform energy bound for data in {x ≥ x₁}, t < x₁ | energy norm ℰ | *proved* given Theorem 3 and certified r_neg → 0, plus finite speed (standard, not re-proved) |
-| D | after t = x₁ the growth is e^{ω_l(t−x₁)}, onset → x₁ | L²(dx) | overlap bound ln a_l ≥ −ω_l x₁ − ½ ln ω_l − K and the growth bracket *proved* for x₁ ≥ x_neg(l), given Theorems 1, 3 and 4 (4: independently reviewed in #571) and the certified c·r_*, c·r_neg (`overlap109.md`; independent review pending, #574); approach from above *numerical evidence* |
+| D | after t = x₁ the growth is e^{ω_l(t−x₁)}, onset → x₁ | L²(dx) | overlap bound ln a_l ≥ −ω_l x₁ − ½ ln ω_l − K and the growth bracket *proved* for x₁ ≥ x_neg(l), given Theorems 1, 3 and 4 (4: independently reviewed in #571) and the certified c·r_*, c·r_neg (`overlap109.md`; independently reviewed in #574), and for x₁ < x_e by a leftward staircase (`overlap575.md`, #575, *proved*, Λ and D′ *certified*; independent review pending, #578); approach from above *numerical evidence* |
 | E | star, κ ∈ [0, ∞]: ‖C_l‖ ≤ cosh Ωt for all l, Ω < ∞ | 𝓗^s → 𝓗^s, all s | *proved* given Theorem 2 and the certified bound c·r_* ≤ 9.1152; checked l ≤ 60 |
 | F | the same for the metric perturbation | metric Sobolev | *argued* (§7) |
 
@@ -145,7 +145,9 @@ g′ = V − g². A bound on V̂ on {x ≥ x₁} alone controls only the decay p
 L(δ), explicit (L = 15, 12, 10, 9, 8 at δ/x₁ = 0.1, 0.25, 0.5, 1, 2 for the indicator above); a_l ≤ ‖h‖e^{−ω_l(x₁−x_e)};
 and for unit data ω(t−x₁) − ½ ln ω − K − ln 2 + ln(ωD) ≤ ln G_l(t) ≤ ln(e^{ω(t−x₁+x_e)} + 1), so the onset m_l tends to x₁
 when inf supp h = x₁, at the rate O(ln ω/ω) when h is bounded below near x₁. Per l, the bound is 3.40 to 3.65 nats below the CA1 values at every l = 6..40, and gives #3's
-ω(m_l − x₁) ≤ ln ω for l ≥ 11. It does not cover x₁ < x_neg(l) (the rows l = 2, 4 above; #575). That m_l → x₁ from above
+ω(m_l − x₁) ≤ ln ω for l ≥ 11. For x₁ < x_e, #575's Theorem O′ (`overlap575.md`, a leftward Riccati staircase from the maximum of ψ_l; review pending,
+#578) gives ln a_l ≥ −½ ln(x_e + 1/(2ω)) − Λ_eff + ln D′, which holds at the rows l = 2, 3, 4, 5 above 2.04, 2.11, 2.50 and
+4.15 nats below the true values. That m_l → x₁ from above
 remains *numerical evidence*. With the δ-form, the construction of B3 with e^{−l²}h Y_{l0} gives non-existence for every
 t > x₁ for smooth h ≥ 0 with compact support and inf supp h = x₁ (`overlap109.md` Corollary N).
 
@@ -242,6 +244,7 @@ Thresholds fixed in the planted script before the real-data scripts were written
 | `hadamard_sequence.py` | §3: Rayleigh quotient, growth l = 2..32, T = 20/ω_l, data norm, grid norm | omega, vhat, sign, data, dt | 170 s |
 | `star_control.py` | §5: SC0–SC5 | omega0, kappa, rs, sign, bound, nodes, kl | 80 s |
 | `causal.py` | §4: overlap exponent, bracket, uniform bound, slope, onset | x1, omega, near, far | 11 s |
+| `overlap575.py` | #575: Theorem O′ for x₁ < x_e, the leftward staircase, CA1 rows l = 2..5 (`overlap575.md` §4) | 17, see the note | minutes (Mac) |
 | `overlap109_*.py` | #109: Theorem O per l and uniform, Lemma S, P(l), L(δ), planted controls (`overlap109.md` §7) | see `overlap109_mutations.py` | 7 min (Mac) |
 
 Shared with dg_proof: the formula for χ (Lemma A) and the statement of Theorem 1. Not shared: the eigensolver, the Chebyshev discretisation, `common.py`, the sympy
@@ -272,8 +275,8 @@ the count in Theorem 1. The count is tested by SC0/SC1 through inertia, not thro
    and bound its norm in an H^s norm of the slice data against ‖Ψ̂‖. Acceptance: ratio ≤ C(1+l)^p with p fitted, with a mutation that breaks it, or an exponential ratio.
    Depends on this note.
 2. Overlap lower bound (D). Done in `overlap109.md` (#109): ln a_l ≥ −ω_l x₁ − ½ ln ω_l − K, proved for x₁ ≥ x_neg(l) with
-   K certified (5.972 for l ≥ 6, 3.788 for l ≥ 1000) and checked against CA1 for l ≤ 40. Open: the case x₁ < x_neg(l) (a
-   leftward comparison from the maximum), a sharper envelope of V̂ (the bound is 3.4 nats loose, likely mostly from
+   K certified (5.972 for l ≥ 6, 3.788 for l ≥ 1000) and checked against CA1 for l ≤ 40. The case x₁ < x_neg(l) is
+   done in `overlap575.md` (#575). Open: a sharper envelope of V̂ (the bound is 3.4 nats loose, likely mostly from
    R(x_neg) ≤ 4.45ω² against a sampled 1.10ω²), and m_l > x₁.
 3. Independent review of dg_proof §4. Propositions C and Theorem E use r_neg → 0 and c·r_* ≤ 9.1152 beyond l = 3000. Acceptance: a reviewer who did not write §4
    signs the claims in §6 of dg_proof, or lists what fails.
