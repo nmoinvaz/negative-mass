@@ -553,6 +553,12 @@ Crossing the branch point needs the k sheet (#567). #568 fixed the mutation defe
 - **Star:** the mirror-zero Breit–Wigner check gives 0.4486 and 0.4474 at two modes, against 1/√5 = 0.4472.
 - **Review:** the two theorems await an independent review (#570).
 
+*Update from #570 (independent review, `review_energy569.md`):* Lemmas 1 and 2 and Theorems A and B are confirmed under
+the note's hypotheses, with no error. Separately written closed-form code reproduces the mirror zero, the zero total energy,
+the balance, the factor 4 and the rate formula. The four gaps (the tail fraction τ_E not computed, a > w used unlabeled in
+A.4, F moving with the current, three checks without a mutation) are #576. Paper II now names the static frame and
+Regge–Wheeler gauge, and says the tail beyond R_E was not computed.
+
 *Update from #529 (numerical evidence; `indep_star529.md`):* an independent static-star solver (own derivation and collocation, no
 code of `background.py`) reproduces ω of the α₀ = 1.30 and 1.10 snapshots to 4×10⁻¹⁰ and M to 4.9×10⁻⁸ and 2.7×10⁻⁸; the M bar of
 10⁻⁸ is not met, and the gap is the snapshots' `solve_bvp` tolerance 10⁻⁸ by its diagnostic D2. The coordinator's Mac reproduces the
