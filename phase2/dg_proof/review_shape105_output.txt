@@ -1,0 +1,80 @@
+# review_shape105.py  (issue #571)
+# python 3.14.4  sympy 1.14.0  mpmath 1.3.0  host negative-mass-sprite2  mutation: None
+
+== Step 0: definitions ==
+PASS Lemma A(i) values c3, c4, signs of c_n (n>=4), c_{l+2}>0, and 4.1 a_n(1/c) = c^{1-n} c_n, l=2..40
+PASS closed form at n=1 equals 3/2 (Gamma(l)/Gamma(l+2) = 1/(l(l+1)))
+PASS (Z) psi0_xx = V psi0 and g' = V - g^2 exactly from the definitions, l = 2..10 : chi built from Lemma A(i) closed form; 12s
+PASS V(def) = 8c^4(2+eps rho) N_Z/(rho^4 (rho-6)^2), symbolic in (rho, c)
+PASS NZ_poly() (this script, unmutated) equals the N_Z of 4.2
+
+== Step 1: barrier W ==
+PASS Q = 16(2+eps rho)N_Z^3 - D^2 is divisible by (rho-6)^2 exactly (W has only a 1/(rho-6)^4 pole) : remainders {}, {}
+PASS W from the definition (central difference, exact rationals) matches 2c^12(2+eps rho)^2 P_W/(rho^12 (rho-6)^4)
+PASS P_W(5+s, eps) has all coefficients > 0 (so W > 0 for rho >= 5, rho != 6, every eps >= 0) : 35 monomials, 0 non-positive
+   deg_s = 8, deg_eps = 3, #monomials = 35, min coeff = 1
+   (info) P_W(rho, 1/4) < 0 at 36 of the 40 grid points rho = k/8 (k = 1..40), the largest being rho = 9/2; > 0 at the others
+PASS N_Z(5+s, eps) has all coefficients > 0 (so N_Z > 0 and V > 0 for rho >= 5 > rho_z, any eps >= 0) : 8 monomials, min 1/8
+PASS N_Z(5, eps) > 0 and N_Z(6, eps) = 9 (2 + 6 eps) > 0 for eps in [0, 1/4] (V > 0 at the ends of [5,6))
+
+== Step 2: (0, 2] ==
+PASS -N_Z > 0 on [0, 2] x [0, 1/4] (exact Bernstein; N_Z < 0 so V < 0 on (0, 2]) : 1 leaf boxes, min Bernstein coeff 3/2
+PASS N_Z(2, eps) = 2 eps - 2 < 0 for eps < 1, and N_Z' has negative discriminant (N_Z increasing) for eps >= 0 (spot-checked on a grid)
+
+== Step 3: [2, 5] ==
+PASS N = X - (rho-6)X' = sum a_n rho^n (1 - n + 6n/rho), exact coefficients, l = 2..40
+PASS V-hat = g^2 - g' (from psi0 = chi/(cr-6)) equals 2c^4(2+eps rho) Psi/(rho^4 (rho-6)^2 X^2) at 5 rational points, l = 2..6
+PASS (input T1, chi > 0) exact Sturm counts: N has no root in [0, 6] and X/rho has none in [0, oo), l = 2..30 : 5s
+PASS N_5 > 0 on [2,5] x [0,1/4] (exact Bernstein) : 1 leaves, min coeff 11573/3072
+PASS Psi_5 = rho^2(2+eps rho)N_5^2 - 4 N_Z X_5^2 > 0 on [2,5] x [0,1/4] (exact Bernstein) : 1 leaves, min coeff 844493525/75497472
+PASS Bernstein planted controls: (rho-7/2)^2+1/100 certified (2 leaves), (rho-7/2)^2-1/100 rejected, (rho-2)^2+eps (zero at a corner) rejected
+PASS min Bernstein coefficient of Psi_5 (11.185719238387215) <= grid minimum of Psi_5 (11.185719238387215) on a 31 x 11 grid
+PASS 9 (2+eps rho) - N_Z > 0 on [2,5] x [0,1/4] (this is A k_1 > B, i.e. 6A/rho > B, squared) : 1 leaves, min coeff 61/8
+PASS (A k_1)^2 - B^2 = 4(6-rho)[(36+rho^2)/8 + eps rho (6+rho)/4] > 0 for rho < 6, eps >= 0 (symbolic identity)
+PASS planted toy: V = 2/y^2 + 1 has W = 2(y^4+6y^2+12)/y^4 > 0 for all y > 0 (all numerator coefficients positive) : W = 2*(ytoy**4 + 6*ytoy**2 + 12)/ytoy**4
+PASS planted toy: for 9 solutions psi_k, every crossing of g - h (g > 0) is upward and of -g - h (g < 0) downward, and both occur : crossings {'g>0 up': 3, 'g<0 down': 3}, violations 0
+PASS control: AN - BX >= A N_5 - B X_5 > 0 at 61 points of [2,5] (where N_Z >= 0), l in {2..6,8,10,20,30,50,100} : smallest tail contribution 0.0
+
+== Step 4: V-hat at r_s ==
+PASS Psi = O(t^2) at rho = 6 (t^0, t^1 coefficients vanish identically in eps, q, w), and the t^2 coefficient has no q, w : coefficients: [0, 0, 3*(4*ee + 1)/(2*(3*ee + 1))]
+PASS V-hat(r_s)/c^4 = 2(2+6 eps) [t^2 coeff of Psi]/6^4 = (1+4 eps)/216, symbolic in eps, for any q, w : value = ee/54 + 1/216
+PASS L1 values X'(6)/X(6) = -c/(12(c+3)) and X''(6) = 0 hold for my X, l = 2..12 (input L1, from Lemma A closed form)
+PASS V-hat(r_s) = c^3(c+4)/216 from my X directly (exact value of Psi/(rho-6)^2 at 6), l = 2..30
+PASS c^3(c+4)/216 > 0 for c >= 4
+PASS V = 2/y^2 + 0/y + b0 + ... in y = x - x_s with 3 b0 = c^3(c+4)/216, for c = 4, 10, 18, 28 (exact series)
+
+== Step 5: final sign count (exact, from the definitions) ==
+PASS l = 2..100: Psi/(rho-6)^2 > 0 at 6, squarefree, no root in (0, 6], exactly two positive roots, one below rho_* and one above : order of the zero of Psi at rho = 0 (stripped): [2]; 100s
+
+== Step 6: Theorem 4L ==
+PASS 4L: alpha_n = a_n(0), alpha1_n = d a_n/d eps (0), e1(n) closed form (exact)
+PASS 4L: omitted series terms (n > 70) are < 1e-90 (X, X', X'' on the window, ratio test) : 2.81e-158
+   Psi_inf at the bracket ends: 2.5159e-25 , -1.8981e-25
+PASS 4L: Psi_inf changes sign on [6.1688093673321425252744067, 6.1688093673321425252744068] (width 1e-25) : exact interval evaluation, tail <= 1e-90
+   rho_low in [6.16880936733214252527440675699822, 6.16880936733214252527440675699822], width 3.0e-33
+PASS 4L: rho_low = 6.168809367332... (quoted 6.168809367332)
+PASS 4L: Psi_inf' < 0 on the whole window [6.13, 6.21]; mu = -sup Psi_inf' >= 0.926607
+PASS 4L: |omega_n| <= bound for n = 3..39 at eps = 1e-6, 1/316404 (exact; the bound is proved above for every n <= l+2)
+PASS 4L: the n > 70 terms of X_l - X_inf, N_l - N_inf (n <= l+2) and of alpha_n (n >= l+3) total < 1e-80 : 3.07e-153
+   remainder bounds on the window: rX = 2.589e+02, rN = 1.504e+03 (|X_l - X_inf - eps X1| <= eps^2 rX, same for N)
+   eta = sup |Psi_l - Psi_inf|/eps <= 106.805 ;  K = eta/mu <= 115.264
+PASS 4L: N_l > 0 on the window for l >= 562 (so the window lies below r_*, by T2 uniqueness): min N_l >= 3.9794
+PASS 4L: K/c(562) < distance from rho_low to the window ends (0.0388), so Psi_l has a root in the window for every l >= 562 : K*eps0 = 0.00036429
+PASS 4L: this K <= the claimed constant 12241 (so |c r_low - rho_low| <= 12241/c is implied) : K = 115.264
+   (c r_low(l) - rho_low) c  at l = 562, 1e3, 1e4, 1e5, 1e6: ['0.173556', '0.1735579', '0.1735588', '0.1735588', '0.1735588']
+PASS 4L control: |c r_low - rho_low| c <= claimed 12241 at the exact roots l = 562..1e6
+   -Psi^1(rho_low)/Psi'(rho_low) = 0.1735588   (quoted numerical evidence 0.173559)
+PASS 4L control: first-order coefficient -Psi^1/Psi' equals the exact-root limit (c r_low - rho_low) c at l = 1e6 to 5 digits : 0.1735588 vs 0.1735588
+
+== Step 7: Descartes counts and c r_low (own code, no sympy), l = 2..100 ==
+PASS l = 2..100 (Fractions + Descartes, no sympy): Psi/(rho-6)^2 divides exactly; 0 sign changes on (0,6); value > 0 at 6; 2 sign changes on (6, oo); negative at both ends of a 2^-40 bracket of rho_*; so exactly two roots, one below rho_* and one above : bad: []; 29s
+PASS c r_low (own root solve) matches the note's table at l = 2, 3, 4, 5, 10, 20, 50, 100 to 10 digits : 2: 6.1799768697, 3: 6.1792215121, 4: 6.1760793602, 5: 6.1739796646, 10: 6.1703425581, 100: 6.1688265461
+PASS c r_low decreases strictly for l = 2..100 and stays above rho_low (floating point at 40 digits, not a certificate)
+PASS l^2 r_low is smallest at l = 4 and increases after it for l = 4..100 (note: smallest at l = 4)
+PASS rho_neg = root of Psi_inf beyond rho_* equals the quoted 9.635989442586144 (RESULTS.md 4.4) to 1e-12 : 9.635989442586144
+   limit shell {V-hat < 0} = (r_low, r_neg) in units of r_s: r_low/r_s = 1.028135, r_neg/r_s = 1.605998, width/r_s = 0.577863, r_neg/r_low = 1.56205
+   l = 2: r_s = 1.5, r_low = 1.54499
+
+== summary ==
+all checks passed
+exit 0
