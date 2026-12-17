@@ -1,6 +1,7 @@
 # #15: the factor −2 between the linearized and Bonnor–Swaminarayan news
 
-Status: in progress. Sections below are filled in as the checks run.
+Status: done, 2026-12-17 (branch wip/i15-news-factor). The result section is at the end; the pass criteria below are as
+written before the runs, with the changes after the first linear run listed under "Changes after the first linear run".
 
 ## Pass criteria (written before any of the scripts ran)
 
@@ -38,4 +39,94 @@ with the repo's pole-dipole code or with the Weyl metric: retarded integrals of 
 | P3 | same | Measurement: one branch of the dumbbell against the repo's single pole-dipole pair (`linearized_news.py` formula), pointwise ratio, and the boost charge of the dumbbell (points, strut) against D = m d | values reported; no pass bar |
 
 Mutations: `string_sign`, `drop_strut`, `m_swap`, `mirror_off`. Each must make P1 or P2 fail (exit 1).
+
+## Changes after the first linear run
+
+The first run of `news_factor15_linear.py` returned P1 and P2 with relative difference 1.0 (retarded news of both
+branches = 2 × exact). The declared P1 and P2 are **NOT MET**. The script kept them as reported lines
+(`declared P1`, `declared P2`) and its exit status now follows checks written after that result:
+
+| ID | Check | Pass | Status of the criterion |
+|----|-------|------|-------------------------|
+| P1b, P2b | retarded news of both branches / exact news, for the ring and for the dumbbell | ratio 2 within 1e-8, spread < 1e-8 | post hoc |
+| P3 | one branch of the dumbbell against the exact BS news | relative < 1e-8 | measurement made pre hoc, bar set post hoc |
+| P4 | one branch is mirror symmetric (θ against π − θ) | relative < 1e-10 | post hoc |
+| M1 | particle mass from the exact μ near the ring, −μ·dist/2 against a/A | within 1e-6 | post hoc; separates "the ring's particle has half of a/A" from "the field is time symmetric" |
+| D1 | at 12 scri⁺ points the advanced field of the sources has no support and the retarded field has | max (t′ − t) − \|x′ − x\| < 0 and max (t − t′) − \|x − x′\| ≥ 0 | post hoc; the retarded half is the control that the scan can see support |
+| S1 | the dumbbell with PP's masses: monopole of points + strut, boost charge, force balance | within 1e-12 | post hoc |
+| T1 | PP's three printed news lines agree; PP's printed masses = a_i/A_i | within 1e-30 | post hoc |
+
+L1 as declared (a monopole M′ = M + D/a and dipole D against Q and P) was replaced by `news_factor15_source.py`
+(R1–R4: the same charges, with the strut counted in the monopole, as exact series in ε). The declared L1 left the strut
+out of the monopole, and the strut is what makes the monopole vanish.
+
+Mutations: `news_factor15_linear.py`: `string_sign`, `drop_strut`, `m_swap`, `mirror_off`, `wedge_point`, `mass_half`,
+`asym_branch`, `printed_exp`. `news_factor15_source.py`: `swap_masses`, `drop_strut_energy`, `wrong_dipole`, `plus_a2`.
+`news_factor15_direct.py`: `lam_linear_sign`, `swap_a`, `wrong_e`, `drop_mu` (`drop_f` and `mu_const` change nothing in
+this news: the f term and a constant in μ do not reach the O(ε³) news, so they are tested in V1–V3 instead).
+
+## Result
+
+**The factor is the boundary condition, not a normalization.** PP's printed news follows from PP's printed metric and
+masses (N1, up to the sign of c). The BS field is boost-symmetric, mirror-symmetric and regular across the horizons, so
+it is the time-symmetric ½(retarded + advanced) field of the four worldlines; the advanced field vanishes at 𝒥⁺, so the
+BS news is ½ of the retarded news of both branches, which is the retarded news of one branch (one pair's worth of D).
+`linearized_news.py` adds the retarded news of the mirror branch, and that is the −2.
+
+| Step | Value | Script | Status |
+|------|-------|--------|--------|
+| BS metric as printed is vacuum, axis-regular, flat at infinity; Curzon planted case | Ricci ≤ 1e-51 | `_vacuum` V1–V4 | numerical evidence |
+| Riemann extraction of c,uu on a planted quadrupole | 5.7e-25 | `_extract` X1 | numerical evidence |
+| c,uu of the exact O(ε³) BS metric / ∂ᵤ of PP's printed c,u | −1.0, spread 1.2e-17, 12 points | `_direct` N1 | numerical evidence |
+| the O(ε³) news is linear in the ring charges; Q = 2D, P = D·A | 8.4e-17 | `_direct` N3 | numerical evidence |
+| particle mass m = a/A on each ring (near-particle μ) | 1 − 2e-7 at 1e-7 distance, falling with distance | `_linear` M1 | numerical evidence |
+| PP's masses m⁽ⁱ⁾ = a_i/A_i, PP's news lines mutually consistent | 5e-121 | `_linear` T1 | numerical evidence |
+| retarded news of both branches / exact news, ring and dumbbell | 2.0, spread 3e-18 and 6e-19 | `_linear` P1b, P2b | numerical evidence (post hoc) |
+| one branch / exact BS news | 3e-19 | `_linear` P3 | numerical evidence |
+| one branch is mirror symmetric | 4e-110 | `_linear` P4 | numerical evidence |
+| the repo's single pole-dipole pair is this dumbbell (points + strut) | same numbers as P3 | `_linear` P3 against `linearized_news.py` values in N1 | numerical evidence |
+| advanced field has no support at 𝒥⁺ (direction θ ∈ (0, π)) | max gap < 0 at 12 points; retarded ≥ 0 | `_linear` D1 | numerical evidence |
+| BS = ½(retarded + advanced) of the two branches | | | argued |
+| charges: m1/A1 + m2/A2 = 0, Q = ε³/(2h1h2), Q = 2D, m1 + m2 = D/A, strut energy −D/A, boost charge D | | `_source` R1–R4 | checked symbolically |
+
+The "argued" step: in the right wedge the retarded and the advanced field of the right branch both equal the boost-symmetric
+field of the BS ring, and the left branch is spacelike separated; in the future wedge the retarded field of each branch
+equals the same analytic expression and the advanced field is zero, so the sum of the two retarded fields is twice the BS
+field there. D1 checks the support statement. It is not shown here from the field equations that the BS metric is the
+½(ret + adv) solution everywhere (that needs the boost-symmetric solution to be unique given the sources and the
+regularity on the horizons, not computed). The ratio 2 was found first and the reading second, so P1b and P2b alone do
+not test it; M1 (the other reading, half the mass) and D1 do.
+
+Sign: reading the printed metric with γ = c/r (h_θ̂θ̂ = −2c/r in signature +−−−) gives c,u = −(PP's printed c,u). The
+repo's linearized single pair has the same sign as the exact metric. Whether PP follow another sign convention for c
+(Bičák–Schmidt 1989 is not read; #17) or print the opposite sign is not decided here. The Bondi mass loss uses c,u²,
+so the sign does not enter any luminosity.
+
+**Candidates in the task, answered.**
+
+| Candidate | Result |
+|-----------|--------|
+| PP's ε-masses | not the cause: they equal a_i/A_i (T1), the exact μ has mass a/A at each ring particle (M1), and the pair with the strut is the conserved p = 0 dipole with D = m d (S1, R1–R4) |
+| news normalization (c, u, BS potential) | not the cause of the magnitude: the exact metric gives ±1 × PP's printed news (N1). The sign of c is a convention not settled |
+| pair count | the cause, through the boundary condition: BS has four worldlines but its news is one pair's worth, because it is the time-symmetric field and the other pair's retarded field is cancelled by the missing advanced field |
+
+## What changes downstream (files not edited here)
+
+- `RESULTS.md` §3: "Adding the mirror pair gives exactly −2 × BS" is the retarded sum for a source that has both pairs
+  present for all time. That is not the BS field. Option (ii) of "Unresolved: overall factor −2" ("the BS news belongs to one
+  pair's worth of D") is the one that holds. Option (i) is excluded by T1, M1, S1.
+- L₀ = (24/35)m⁶/d⁶ (`RESULTS.md` §1, §3, §4, §5), the Phase 3 octupole comparison and `pn_reaction12*`: **unchanged.**
+  They use the single-pair luminosity, and the exact BS luminosity at turnaround equals it (P3, `bondi_mass_check.py`).
+- `linearized_news.py`: the `c1u_mirror` line is the retarded news of a source with both pairs present. Compared with
+  BS it gives −2 in amplitude. A physical two-pair retarded source would radiate 4 × L₀ in the same directions.
+
+## Bearing on #16 and #17 (not settled here)
+
+- #16: the point masses sum to m1 + m2 = +D/A = +m²/d and the strut between them carries −D/A, so the monopole of the
+  conserved source is 0 (R3, R4). The Phase 3 rigid pair also has total energy 0 (E_tot = 0) with point sum −m²/d and
+  interaction energy +m²/d. The two descriptions agree on the total and differ in the sign of the split. A map for #16 should
+  compare totals, or identify the strut energy with minus the interaction energy.
+- #17: the exact metric's news at u < 0 (u = −2, −0.7; θ = 0.5, 1, 1.5) follows PP's odd-in-u printed formula (N1), and the
+  support argument holds for every direction θ ∈ (0, π) at either sign of u. The points of the sphere u = const < 0 near the
+  axis (θ → 0, π) lie in the right wedge for finite r, so the question of regular sections is about those caps. Not decided.
 

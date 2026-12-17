@@ -141,6 +141,15 @@ normalisation differ from mine, or (ii) the BS news belongs to one pair's worth 
 luminosity matches the Phase 3 octupole independently, so I trust the linearized normalisation. Either way it
 is an O(1) factor (≤ 4 in L) and does not affect any scaling below.
 
+**Update 2026-12-17 (issue #15, `news_factor15.md`).** The factor is the boundary condition, not a normalization.
+PP's printed news follows from PP's printed metric and masses (the exact O(ε³) news is −1 × the printed c,u at 12 points to
+1e-17; the sign is a convention not decided), and each ring particle has mass a/A (*numerical evidence*). The retarded news of
+both branches of the dumbbell with PP's masses and its strut is exactly 2 × the exact BS news, and the retarded news of one
+branch equals it (3e-19; the repo's single pair is that dumbbell). The BS field is boost- and mirror-symmetric and regular
+across the horizons, so it is the ½(retarded + advanced) field of the four worldlines, and the advanced field has no support
+at 𝒥⁺ (*numerical evidence* for the support, the identification is *argued*). Option (ii) above holds and option (i) is
+excluded. The mirror pair added here is a retarded two-pair source, not BS. L₀ = (24/35)m⁶/d⁶ is unchanged.
+
 **Radiated 4-momentum.** Integrating the Bondi flux over the sphere at fixed emission rapidity gives
 **dE/dη = (L₀/A) cosh η and dP_z/dη = (L₀/A) sinh η**, with L₀ = (24/35)D²A⁴. Checked to 12 digits at
 η = 0, 0.5, 1, 2, 4. Equivalently dP_rad^μ/dτ = L₀u^μ: constant luminosity L₀ in the instantaneous rest frame,
@@ -218,7 +227,10 @@ the control cannot resolve it. The from-rest runs were not made. The verdict on 
   solution, and there only as a boundary effect on 𝒥.
 
 **Remaining uncertainties.**
-1. The factor −2 between the linearized and BS news.
+1. The factor −2 between the linearized and BS news. Explained 2026-12-17 (issue #15, `news_factor15.md`): the sum of both
+   branches is a retarded field, BS is the time-symmetric one, and its news is one pair's retarded news. Still open: the
+   identification of BS with ½(retarded + advanced) is argued, not derived from the field equations, and the sign of c
+   against Bičák–Schmidt's convention is not read.
 2. The status of the u < 0 branch of PP's m(u) and the precise regular domain of 𝒥⁺ (Bičák–Schmidt 1989 not read).
 3. The back-reaction model is 1PN plus adiabatic. A real answer needs a strong-field or 2PN radiation-reaction
    treatment, or a Shirokov-type evolution run for t ≫ 10⁶. Specific obstacle (issue #12, 2026-12-17): the 3.5PN reaction does
