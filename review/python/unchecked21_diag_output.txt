@@ -1,0 +1,176 @@
+planted controls (synthetic cell in the pack's file format, same readers and comparator)
+  control PASS: planted L2_Ham first row read back (got 2.080100e-04, planted 2.080100e-04)
+  control PASS: planted L2_Ham last row read back (got 1.000000e-05, planted 1.000000e-05)
+  control PASS: planted NEC minimum is -2.20e-4 with the right sign (got -2.2000e-04)
+  control PASS: planted minimum lapse is 0.991 (got 0.991000)
+  control PASS: comparator: 8.621e-4 rounds to 8.6e-4 
+  control PASS: comparator: 8.9e-4 is not 8.6e-4 
+  control PASS: comparator: 1.15e-5 vs 1.0e-5 (1.5 units) is a near miss, not a pass 
+  control PASS: comparator: 1.25e-5 vs 1.0e-5 (2.5 units) is a discrepancy 
+  control PASS: comparator: 1.04e-5 vs 1.0e-5 (0.4 units) is reproduced 
+planted control for the estimator: two Gaussian lumps closing at a known rate, written in the pack's file format
+  control PASS: planted merger time recovered within 0.5 (got 31.5, planted 31.0)
+  control PASS: planted initial separation recovered within 1e-6 (got 10.00000000)
+
+ITEM 3. quoted numbers against the pack (digit by digit; two units of the last digit = near miss)
+  runaway_pair_d10_L64_N128_lev0: 13 rows, last NL_iteration index 12, last Ham 8.6210e-04 %, Mom 8.0000e-04 %
+  runaway_pair_d10_L64_N256_lev0: 16 rows, last NL_iteration index 15, last Ham 8.7072e-05 %, Mom 5.1436e-05 %
+  deepsolve_pair_d10_L64_N128_lev0: 17 rows, last NL_iteration index 16, last Ham 1.9417e-04 %, Mom 2.0592e-05 %
+  iteration counts (rows, last index): {'N=128': (13, 12), 'N=256': (16, 15), 'deep': (17, 16)}; v1 says 13 iterations at N=128, 16 at N=256; README says deep exits at pass 16
+  deep-solve ladder reproduces the original digit for digit through pass 12: True
+  L2_Ham at the first rows, N=128: t = 0.01: 2.0225e-04, t = 0.51: 1.0631e-04; deep solve: t = 0.01: 1.9991e-04
+  t=0 L2_Ham ladder (first row at t=dt, second row at t~0.5): N=128: 2.022e-04 (t=0.010), 1.063e-04 (t=0.510); N=192: 3.677e-04 (t=0.007), 1.457e-04 (t=0.507); N=256: 5.627e-04 (t=0.005), 1.803e-04 (t=0.505)
+  log-log slope of the t=0 norm against N, 128 -> 256: first row 1.48, second row 0.76  (README l.159 says the noise scales as 1/dx^2, slope 2; information, no bound set)
+  t=0 violation rises with N on both rows: first True, second True
+  v2 'the Hamiltonian norm within r<24 falls at t=0 as dx^2.0': constraint_norms.dat holds whole-domain norms only (columns L2_Ham, L2_Ham_amr, ...); no regional norm in the pack => not checkable here
+  late-time L2_Ham N=128: last row 1.061e-05, mean 150..200 1.004e-05, max t>=10 1.061e-05
+  late-time L2_Ham N=192: last row 6.584e-06, mean 150..200 6.278e-06, max t>=10 6.584e-06
+  late-time L2_Ham N=256: last row 5.645e-06, mean 150..200 5.411e-06, max t>=10 5.645e-06
+  N=128: min lapse 0.99131 (t>=5: 0.99131), min chi 0.98889 (t>=5: 0.98889)
+  N=192: min lapse 0.99123 (t>=5: 0.99123), min chi 0.98876 (t>=5: 0.98876)
+  N=256: min lapse 0.99133 (t>=5: 0.99133), min chi 0.98886 (t>=5: 0.98886)
+  v2 'minimum lapse stays above 0.99, minimum chi above 0.98' (every row of the three mixed d=10 cells): lapse True, chi True
+  energy conditions: min of matter_min_NEC over rows, first row, last row, per cell
+    phantom    amrcheck_pair_d10_L64_N128_lev1                    min -2.199e-04 at t=   1.0  first -2.169e-04  last -2.083e-04  range/|first|    5.4 %  all rows >= 0: False
+    phantom    chase03c_pair_d10_L64_N128_lev0                    min -2.199e-04 at t=   1.0  first -2.169e-04  last -1.649e-04  range/|first|   25.4 %  all rows >= 0: False
+    no phantom control_lone_canonical_L64_N128_lev0               min +7.494e-42 at t=   7.5  first +1.179e-37  last +2.450e-24  range/|first|    nan %  all rows >= 0: True
+    phantom    control_lone_phantom_L64_N128_lev0                 min -2.197e-04 at t=   1.0  first -2.163e-04  last -1.975e-04  range/|first|   10.2 %  all rows >= 0: False
+    phantom    control_lone_phantom_t1000_L64_N128_lev0           min -2.197e-04 at t=   1.0  first -2.163e-04  last -1.408e-04  range/|first|   36.5 %  all rows >= 0: False
+    phantom    control_mirror_mp_d10_L64_N128_lev0                min -2.199e-04 at t=   1.0  first -2.169e-04  last -2.083e-04  range/|first|    5.4 %  all rows >= 0: False
+    phantom    control_pair_mm_d10_L64_N128_lev0                  min -5.065e-04 at t=  35.0  first -2.163e-04  last -1.949e-04  range/|first|  166.7 %  all rows >= 0: False
+    phantom    control_pair_mm_d10_L64_N128_lev0_frames           min -5.065e-04 at t=  35.0  first -2.163e-04  last -1.949e-04  range/|first|  166.7 %  all rows >= 0: False
+    phantom    control_pair_mm_d10_L64_N192_lev0                  min -5.341e-04 at t=  35.0  first -2.179e-04  last -1.651e-04  range/|first|  178.3 %  all rows >= 0: False
+    no phantom control_pair_pp_d10_L64_N128_lev0                  min +2.329e-40 at t=   8.0  first +5.008e-36  last +1.246e-17  range/|first|    nan %  all rows >= 0: True
+    no phantom control_pair_pp_d10_L64_N192_lev0                  min +4.964e-41 at t=  10.5  first +4.099e-36  last +2.431e-17  range/|first|    nan %  all rows >= 0: True
+    no phantom control_pair_pp_d10_L64_N256_lev0                  min +4.041e-42 at t=  30.0  first +3.709e-36  last +2.250e-18  range/|first|    nan %  all rows >= 0: True
+    phantom    deepsolve_pair_d10_L64_N128_lev0                   min -2.199e-04 at t=   1.0  first -2.169e-04  last -2.083e-04  range/|first|    5.4 %  all rows >= 0: False
+    phantom    gaugetwin_pair_d10_eta2_L64_N128_lev0              min -2.199e-04 at t=   1.0  first -2.169e-04  last -2.083e-04  range/|first|    5.4 %  all rows >= 0: False
+    phantom    longrun_pair_d10_t400_L64_N128_lev0                min -2.199e-04 at t=   1.0  first -2.169e-04  last -1.974e-04  range/|first|   10.4 %  all rows >= 0: False
+    phantom    masslaw_pair_d20_w0675_L64_N128_lev0               min -1.863e-04 at t=   1.5  first -1.825e-04  last -1.698e-04  range/|first|    9.2 %  all rows >= 0: False
+    phantom    masslaw_pair_d20_w0700_L64_N128_lev0               min -1.985e-04 at t=   1.5  first -1.949e-04  last -1.804e-04  range/|first|    9.3 %  all rows >= 0: False
+    phantom    masslaw_pair_d20_w0850_L64_N128_lev0               min -2.316e-04 at t=  86.5  first -2.250e-04  last -2.249e-04  range/|first|    4.0 %  all rows >= 0: False
+    phantom    massratio_heavyphantom_d10_L64_N128_lev0           min -2.199e-04 at t=   1.0  first -2.168e-04  last -2.052e-04  range/|first|    6.8 %  all rows >= 0: False
+    phantom    massratio_w088_r060_d10_L64_N128_lev0              min -2.403e-04 at t= 189.5  first -2.165e-04  last -2.396e-04  range/|first|   12.2 %  all rows >= 0: False
+    phantom    massscale_pair_d10_w0804_L64_N128_lev0             min -2.323e-04 at t=   1.0  first -2.286e-04  last -2.236e-04  range/|first|    3.8 %  all rows >= 0: False
+    phantom    nomill_left_pair_d10_L64_N128_lev0                 min -2.199e-04 at t=   1.0  first -2.169e-04  last -1.814e-04  range/|first|   17.8 %  all rows >= 0: False
+    phantom    runaway_pair_d08_L64_N128_lev0                     min -2.200e-04 at t=   1.0  first -2.171e-04  last -2.144e-04  range/|first|    3.8 %  all rows >= 0: False
+    phantom    runaway_pair_d10_L64_N128_lev0                     min -2.199e-04 at t=   1.0  first -2.169e-04  last -2.083e-04  range/|first|    5.4 %  all rows >= 0: False
+    phantom    runaway_pair_d10_L64_N192_lev0                     min -2.192e-04 at t=   1.0  first -2.186e-04  last -2.148e-04  range/|first|    2.0 %  all rows >= 0: False
+    phantom    runaway_pair_d10_L64_N256_lev0                     min -2.195e-04 at t=   5.5  first -2.192e-04  last -2.189e-04  range/|first|    1.1 %  all rows >= 0: False
+    phantom    runaway_pair_d12_L64_N128_lev0                     min -2.199e-04 at t=   1.0  first -2.168e-04  last -2.046e-04  range/|first|    7.1 %  all rows >= 0: False
+    phantom    runaway_pair_d16_L64_N128_lev0                     min -2.198e-04 at t=   1.0  first -2.167e-04  last -2.017e-04  range/|first|    8.4 %  all rows >= 0: False
+    phantom    runaway_pair_d20_L64_N128_lev0                     min -2.198e-04 at t=   1.0  first -2.166e-04  last -2.004e-04  range/|first|    9.0 %  all rows >= 0: False
+    no phantom stability_canonical_w075_L64_N128_lev0             min +3.253e-43 at t=  15.5  first +4.511e-39  last +1.315e-23  range/|first|    nan %  all rows >= 0: True
+    no phantom stability_canonical_w080_L64_N128_lev0             min +4.450e-40 at t=  10.5  first +2.383e-36  last +3.422e-23  range/|first|    nan %  all rows >= 0: True
+    no phantom stability_canonical_w085_L64_N128_lev0             min +2.708e-38 at t=  34.0  first +5.503e-33  last +2.728e-21  range/|first|    nan %  all rows >= 0: True
+    no phantom stability_canonical_w090_L64_N128_lev0             min +4.551e-35 at t=  21.0  first +1.061e-28  last +1.146e-20  range/|first|    nan %  all rows >= 0: True
+    phantom    wavezone_pair_d10_L128_N256_lev0                   min -2.199e-04 at t=   1.0  first -2.169e-04  last -2.083e-04  range/|first|    5.4 %  all rows >= 0: False
+  cells containing a phantom whose minimum NEC does not round to -2.20e-4: 9 of 26
+    control_pair_mm_d10_L64_N128_lev0: -5.065e-04
+    control_pair_mm_d10_L64_N128_lev0_frames: -5.065e-04
+    control_pair_mm_d10_L64_N192_lev0: -5.341e-04
+    masslaw_pair_d20_w0675_L64_N128_lev0: -1.863e-04
+    masslaw_pair_d20_w0700_L64_N128_lev0: -1.985e-04
+    masslaw_pair_d20_w0850_L64_N128_lev0: -2.316e-04
+    massratio_w088_r060_d10_L64_N128_lev0: -2.403e-04
+    massscale_pair_d10_w0804_L64_N128_lev0: -2.323e-04
+    runaway_pair_d10_L64_N192_lev0: -2.192e-04
+  v2 'the isolated positive-mass star satisfies the NEC everywhere': NEC >= 0 on every row: True
+  cells without a phantom with a negative NEC row: []
+
+  curvature numbers: no number is quoted from curvature_invariants.dat?  (grep of the four texts, lines with a term and a number)
+    paper/v2/src/bondi_dipole.tex:95  number on the line: False  where $g$ is the determinant of the spacetime metric, ${}^{(4)}\!R$ its Ricci scalar, and $\mathcal{L}[\Phi]=-
+    bondi-dipole-runaway/README.md:171  number on the line: False  | `energy_conditions.dat`, `curvature_invariants.dat` | NEC/WEC monitors and invariants (downsampled; column n
+    bondi-dipole-runaway/campaign/README.md:518  number on the line: False  | `constraint_norms.dat`, `energy_conditions.dat`, `curvature_invariants.dat` | likewise downsampled |
+  => lines naming a curvature quantity: 3; of those that also carry a number other than the term itself: 0
+  curvature_invariants.dat, reference cell (information, nothing to compare): max max_abs_ricci_scalar 1.067e-02, max max_ricci_tensor_sq 4.272e-05, max max_Kij_sq 1.963e-07, max L2_ricci_scalar 2.969e-01
+  v1 'the tagger's threshold (|chi-1| = 0.02) sitting four times above anything these spacetimes produce': amrcheck cell min chi 0.98889 -> |chi-1| 0.0111; 0.02 / that = 1.80
+  well_tracking.dat PP N=256: peak of the y-averaged |chi-1| profile 5.160e-03 (the README's 'these runs peak near 0.005' is of this kind; the grid minimum of chi gives the larger 1 - min chi = 0.0111)
+  well_tracking.dat MM N=128 frames: peak of the y-averaged |chi-1| profile 5.159e-03 (the README's 'these runs peak near 0.005' is of this kind; the grid minimum of chi gives the larger 1 - min chi = 0.0111)
+  headline pair N=256, canonical peak, max |change| over t <= 200: 0.265 %  (quoted bound 0.3 %; cell runaway_pair_d10_L64_N256_lev0; v1 'flat to 0.3 %'; v2 'less than 0.3 %')
+  headline pair N=256, phantom peak, max |change| over t <= 200: 0.389 %  (quoted bound 0.3 %; cell runaway_pair_d10_L64_N256_lev0; v1 'flat to 0.3 %'; v2 'less than 0.3 %')
+  lone canonical star N=128, max |change| over t <= 200: 0.478 %  (quoted bound 0.5 %; cell control_lone_canonical_L64_N128_lev0; v1 'holds its peak to 0.5 %')
+  lone phantom N=128 to t=1000, change at t=1000: -5.392 %; v2 Table 'M-t1000 peak field change +0.11 %' is an N=192 cell: not in the pack (not checkable)
+
+ITEM 4. merger times
+  PP N=256: first frame with gap = 0: t = 33.6; last frame with two maxima t = 32.8, gap 4.267; gaps at t = 0, 13, 20, 26, 30, 32: 8.78, 8.28, 7.78, 7.28, 6.28, 5.27
+  MM N=128 frames: first frame with gap = 0: t = 32.8; last frame with two maxima t = 32.0, gap 4.535; gaps at t = 0, 13, 20, 26, 30, 32: 8.57, 8.57, 7.56, 7.05, 5.54, 4.54
+  claim PP N=256 quoted 33.6: first merged frame 33.6: reproduced  (v1, campaign README l.281-344)
+  claim MM N=128 frames quoted 32.8: first merged frame 32.8: reproduced  (v1, campaign README l.281-344)
+  difference of the two quoted times: 2.38 % of the PP time (quoted 2.4 %)
+    2.4 % claim: reproduced
+  v2 quotes PP10 34.4 and MM10 33.6, both stated at N=128; the pack's trackers give 33.6 (PP, N=256) and 32.8 (MM, N=128): v2 minus tracker = +0.8 and +0.8, one tracker step (0.8) each
+  estimator g(t) = 2 sqrt(max(rho^2 - rho0^2, 0)) from sector_barycenters.dat; merged at the first t >= 5 with g <= thr
+  cell                  g(0)  thr 0.5  thr 1.0  thr 2.0    min chi step  max|K| step
+  PP N=128             9.999     none     none     none            58.0         56.0
+  PP N=192             9.999     none     none     none            58.0         56.0
+  PP N=256             9.999     none     none     none            58.0         56.0
+  MM N=128            10.001     none     none     none            20.0         47.5
+  MM N=128 frames     10.001     none     none     none            20.0         47.5
+  MM N=192            10.001     none     none     none            20.0         47.5
+  PP N=256: at the tracker's merger time t = 33.6 the estimator gives g = 13.56; min of g over t >= 5 is 9.63 at t = 14.4; g at t = 80 is 46.4 (the pair's rms radius keeps growing after the merger, so no threshold on g is crossed)
+  MM N=128 frames: at the tracker's merger time t = 32.8 the estimator gives g = 10.84; min of g over t >= 5 is 9.52 at t = 19.2; g at t = 80 is 46.6 (the pair's rms radius keeps growing after the merger, so no threshold on g is crossed)
+  sector_dynamics.dat PP N=256: core_x_canon is 32.000 .. 32.003 on every row (one global peak at the box centre: no pair gap in that file)
+  calibration against the first merged frame of the well tracker (|difference| must be <= 1.6)
+    PP N=256: estimator None against tracker 33.6: NOT calibrated
+    MM N=128 frames: estimator None against tracker 32.8: NOT calibrated
+    the estimator is not calibrated: it is not used for the N=128 cells (v2's PP10 34.4 and MM10 33.6 are not checkable by it)
+  MM10 is an N=128 cell in v2 and the tracker cell is the N=128 MM cell: v2 33.6 against tracker 32.8 (+0.8); PP10 34.4 (N=128) against the N=256 tracker 33.6 (+0.8); no PP tracker file exists at N=128
+  centroid displacement of the same-sign pairs (sector_barycenters.dat, max over rows t<=200 and x,y,z of |b(t) - b(0)|); v1 'below 8e-4 (all grids)', v2 '4e-13 (PP10), 3e-13 (MM10)' at N=128
+    PP N=128: 7.825e-04
+    PP N=192: 6.683e-04
+    PP N=256: 6.485e-04
+    MM N=128: 5.802e-04
+    MM N=192: 6.272e-04
+    v1 bound met on every grid: True; v2 values (4e-13, 3e-13) reproduced at N=128: False
+
+SUMMARY of item 3 (quoted number, source, recomputed, definition, status)
+  reproduced   solver residual Ham, base grid N=128                       quoted    8.6e-4  got 8.6210e-04  [last row, %; v1 App. 'Constraint behaviour']  (0.2 units)
+  reproduced   solver residual Mom, base grid N=128                       quoted    8.0e-4  got 8.0000e-04  [last row, %; v1 App. 'Constraint behaviour']  (0.0 units)
+  reproduced   solver residual Ham, finest rung N=256                     quoted    8.7e-5  got 8.7072e-05  [last row, %; v1 App. 'Constraint behaviour']  (0.1 units)
+  reproduced   solver residual Mom, finest rung N=256                     quoted    5.1e-5  got 5.1436e-05  [last row, %; v1 App. 'Constraint behaviour']  (0.4 units)
+  reproduced   deep-solve residual Ham                                    quoted    1.9e-4  got 1.9417e-04  [last row, %; v1 sec. convergence, campaign README l.178]  (0.4 units)
+  reproduced   deep-solve residual Ham (README, 3 digits)                 quoted   1.94e-4  got 1.9417e-04  [last row, %; campaign/README.md l.178]  (0.2 units)
+  reproduced   v2 'solver residual near 1e-5' at N=128 (percent / 100)    quoted      1e-5  got 8.6210e-06  [last row of Ham_and_Mom_errors.txt, percent converted to a fraction; one digit quoted; v2 App. 'Constraint behaviour']  (0.1 units)
+  reproduced   t=0 violation, original N=128                              quoted   2.02e-4  got 2.0225e-04  [first row, one step in; v1 App. 'Constraint behaviour'; campaign README l.190]  (0.2 units)
+  reproduced   t=0 violation, deep-solve twin                             quoted   2.00e-4  got 1.9991e-04  [first row, one step in; v1 App.; campaign README l.190]  (0.1 units)
+  reproduced   t=0 violation, original N=128 (4 digits)                   quoted  2.022e-4  got 2.0225e-04  [first row, one step in; campaign/README.md l.190]  (0.5 units)
+  reproduced   t=0 violation, deep-solve twin (4 digits)                  quoted  1.999e-4  got 1.9991e-04  [first row, one step in; campaign/README.md l.190]  (0.1 units)
+  reproduced   t=0 violation ladder N=128                                 quoted    1.1e-4  got 1.0631e-04  [second row (t=0.51); campaign/README.md l.156-157]  (0.4 units)
+  info:DISCREPANCY t=0 violation ladder N=128                                 quoted    1.1e-4  got 2.0225e-04  [first row (t=0.010); campaign/README.md l.156-157]  (9.2 units)
+  reproduced   t=0 violation ladder N=192                                 quoted    1.5e-4  got 1.4566e-04  [second row (t=0.51); campaign/README.md l.156-157]  (0.4 units)
+  info:DISCREPANCY t=0 violation ladder N=192                                 quoted    1.5e-4  got 3.6769e-04  [first row (t=0.007); campaign/README.md l.156-157]  (21.8 units)
+  reproduced   t=0 violation ladder N=256                                 quoted    1.8e-4  got 1.8034e-04  [second row (t=0.51); campaign/README.md l.156-157]  (0.0 units)
+  info:DISCREPANCY t=0 violation ladder N=256                                 quoted    1.8e-4  got 5.6265e-04  [first row (t=0.005); campaign/README.md l.156-157]  (38.3 units)
+  reproduced   late-time L2(H) N=128                                      quoted    1.0e-5  got 1.0043e-05  [mean 150..200 (closest of the declared definitions); v1 App. 'Constraint behaviour']  (0.0 units)
+  reproduced   late-time L2(H) N=128                                      quoted    1.1e-5  got 1.0608e-05  [last row (closest of the declared definitions); campaign/README.md l.158]  (0.4 units)
+  reproduced   late-time L2(H) N=192                                      quoted    6.3e-6  got 6.2779e-06  [mean 150..200 (closest of the declared definitions); v1 App. 'Constraint behaviour']  (0.2 units)
+  reproduced   late-time L2(H) N=192                                      quoted    6.6e-6  got 6.5836e-06  [last row (closest of the declared definitions); campaign/README.md l.158]  (0.2 units)
+  reproduced   late-time L2(H) N=256                                      quoted    5.4e-6  got 5.4106e-06  [mean 150..200 (closest of the declared definitions); v1 App. 'Constraint behaviour']  (0.1 units)
+  reproduced   late-time L2(H) N=256                                      quoted    5.6e-6  got 5.6449e-06  [last row (closest of the declared definitions); campaign/README.md l.158]  (0.4 units)
+  reproduced   minimum lapse, headline cell (N=256)                       quoted     0.991  got 9.9133e-01  [min over rows; v1 'The matter survives the acceleration']  (0.3 units)
+  reproduced   minimum chi, headline cell (N=256)                         quoted    0.9889  got 9.8886e-01  [min over rows; v1 'The matter survives the acceleration']  (0.4 units)
+  reproduced   NEC at t=0, reference cell                                 quoted  -2.19e-4  got -2.1919e-04  [first row; pack README l.128-129]  (0.2 units)
+  reproduced   NEC at the end, reference cell                             quoted  -2.19e-4  got -2.1888e-04  [last row; pack README l.128-129]  (0.1 units)
+  reproduced   NEC, lone canonical star                                   quoted   7.5e-42  got 7.4940e-42  [min over rows; pack README l.130]  (0.1 units)
+  reproduced   lone phantom to t=1000: min chi at the start               quoted   1.00000  got 1.0000e+00  [first row; campaign/README.md l.88; v1]  (0.0 units)
+  reproduced   lone phantom to t=1000: min chi at the end                 quoted   1.00033  got 1.0003e+00  [last row; campaign/README.md l.88; v1]  (0.4 units)
+  reproduced   lone phantom to t=1000: L2(H) at the start                 quoted    7.5e-4  got 7.5182e-04  [first row; campaign/README.md l.89]  (0.2 units)
+  reproduced   lone phantom to t=1000: L2(H) at the end                   quoted    1.7e-5  got 1.7331e-05  [last row; campaign/README.md l.89]  (0.3 units)
+  near miss    lone phantom to t=1000: L2(H) falls 44-fold                quoted        44  got 4.3381e+01  [first / last row; v1 'The phantom was also carried alone']  (0.6 units)
+  DISCREPANCY  tagger threshold over the largest |chi-1| (min chi side)   quoted         4  got 1.8006e+00  [amrcheck cell, min chi; v1 sec. convergence twins]  (2.2 units)
+  reproduced   lone phantom N=128 to t=1000, change at t=1000             quoted     -5.39  got -5.3921e+00  [last row against first row (%), t = 1000; campaign README l.62 '-5.39 %']  (0.2 units)
+
+NOT CHECKABLE with the pack (3; not counted in the exit code):
+  - v2 App. regional constraint norms (r<24, stars, 12<=r<24, absorbing layer) and their orders 2.0 / 3.3 / 3-4: the pack's constraint_norms.dat holds whole-domain norms only
+  - v2 M-t1000 (N=192, peak +0.11 %, matter -2.3 %) and PM10-rec (N=192, to t=1000): not in the pack; the pack's N=128 t1000 cell loses 5.39 % of its peak (README states it)
+  - merger times of the N=128 PP and MM cells by an estimator independent of the tracker: the declared g(t) from sector_barycenters.dat never falls below 9.5 (calibration fails on both tracker cells), core_x is 32.000 on every row, collapse_diagnostics has no step at the merger; the only pair-gap record is well_tracking.dat (N=256 PP, N=128 MM frames)
+
+DISCREPANCIES (6), near misses (1):
+  - campaign/README.md l.156-157 'the t = 0 violation' ladder 1.1e-4, 1.5e-4, 1.8e-4 is the SECOND row (t~0.5) of constraint_norms.dat; the first row (t = dt) is 2.0e-4, 3.7e-4, 5.6e-4, and l.190 quotes the first row (2.022e-4) for the same N=128 cell under the same words
+  - pack README l.128-129 'min NEC -2.20e-4 in every cell containing a phantom, flat over the run': 9 of 26 phantom cells do not round to it (the three MM cells reach -5.1e-4 to -5.3e-4 at the merger; the retuned-star cells -1.86e-4 to -2.40e-4; runaway N=192 -2.192e-4); flat holds for the mixed pair only at N=256
+  - headline pair N=256, phantom peak, max |change| over t <= 200: 0.389 % against the quoted 0.3 % [v1 'flat to 0.3 %'; v2 'less than 0.3 %']
+  - v2 MM10 merger time 33.6 (N=128) against well_tracking.dat of the pack's N=128 MM cell 32.8 (v1 and campaign README quote 32.8): +0.8, one tracker frame; v2 PP10 34.4 (N=128) against 33.6 at N=256: the pack has no N=128 PP tracker
+  - v2 same-sign centroid displacements 4e-13 / 3e-13 at N=128: pack gives PP 7.8e-04, MM 5.8e-04
+  - tagger threshold over the largest |chi-1| (min chi side): quoted 4, got 1.8006e+00 (amrcheck cell, min chi) [v1 sec. convergence twins]
+  - near miss: lone phantom to t=1000: L2(H) falls 44-fold: quoted 44, got 4.3381e+01

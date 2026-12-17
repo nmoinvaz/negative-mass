@@ -99,6 +99,23 @@ N = 128); "merge at t ≈ 35" (`campaign/README.md` l.287).
 - **Planted**: two Gaussian lumps closing at a known rate through the same ρ → g → t path recover the known merger time
   within 0.5. `--mutate=rho0_zero` (ρ₀ = 0) must make the planted check fire.
 - A cell's separation-at-merger or time that differs between v1, v2 and the pack is reported, not reconciled.
+- **Amendment, 2026-12-17, made while writing and running `unchecked21_diag.py`.**
+  (1) Rows added to the Item 3 table beyond the list above, all quoted next to the listed numbers. In the first version of the
+  script, before its first real-data output:  `campaign/README.md`
+  l.156–159 and l.190 (the t = 0 ladder and its 1/Δx² cause), the lone-phantom t = 1000 numbers (l.60–64, l.84–90),
+  v1's "peak flat to 0.3 %", "0.5 %" and "four times above the tagger threshold". Added after the first real-data output
+  (the table then showed the README's two "t = 0" numbers for N = 128 differ, and v1 and v2 quote centroid bounds 9 orders
+  apart): the second-row definition of "the t = 0 violation", v2's "solver residual near 1e-5" (the pack prints percent;
+  the table converts), the lone-phantom peak at t = 1000, v1's same-sign centroid bound (8e-4) and v2's (4e-13, 3e-13),
+  and the same-cell comparison of v2's MM10 time with the tracker. Their definitions: peak change = max |peak(t)/peak(0) − 1| over t ≤ 200 from `sector_dynamics.dat`; centroid displacement =
+  max over t ≤ 200 and x, y, z of |b(t) − b(0)| from `sector_barycenters.dat`; "the t = 0 violation" = the first row of
+  `constraint_norms.dat` (one step in), with the second row (t ≈ 0.5) shown as the alternative definition.
+  (2) The first run of the script stopped on its own control: the planted comparator value 1.05e-5 against the quoted
+  1.0e-5 is exactly half a unit of the last digit, a tie the comparator accepts (≤ 0.5 unit). The control was wrong, not
+  the comparator; it now plants 1.15e-5 (near miss), 1.25e-5 (discrepancy) and 1.04e-5 (reproduced). No bound changed.
+  (3) `--skip-controls` (valid only with `--mutate`) runs the real-data rows although the planted control fires, to show
+  those rows fire too. (4) Calibration of the Item 4 estimator failed on both tracker cells, so by the rule above it is
+  not used for the N = 128 cells; no replacement estimator was tried. The failure cause is recorded in the output.
 
 ### Item 5. GRTresna table reader (reading only; `unchecked21_reader.py`)
 
