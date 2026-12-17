@@ -17,6 +17,7 @@ The overlap is a_l = ⟨ψ_l, h⟩ for data h ≥ 0 supported in [x₁, ∞). #3
 | U | for l ≥ L₀ and c·r(x₁) ≥ ρ_e(L₀): ln a_l ≥ −ωx₁ − ½ ln ω − K(L₀) + ln(ω∫h e^{−Q₁(x−x₁)}dx), K(6) = 5.972, K(1000) = 3.788 | *proved*, K(L₀) *certified* |
 | D | a_l ≥ e^{−ω(x₁+δ)} for every l ≥ L(δ), with L(δ) explicit (CA1 data: L = 15, 12, 10, 9, 8 at δ/x₁ = 0.1, 0.25, 0.5, 1, 2) | *proved*, L(δ) *certified* |
 | G | for unit data, ω(t − x₁) − ½ ln ω − K − ln 2 + ln(ωD) ≤ ln G_l(t) and G_l(t) ≤ e^{ω(t − x₁ + x_e)} + 1 | *proved* |
+| N | data Σ e^{−l²}h Y_{l0}, h smooth, h ≥ 0, inf supp h = x₁: no solution in C([0, t]; 𝓗^{−s}) for any t > x₁, any s | *proved* |
 | CA1 | the per-l bound holds at every CA1 row it covers (l = 8..40), 3.40 to 3.53 nats below the true ln a_l | *certified* bound, real overlaps *numerical evidence* (mp quadrature) |
 
 Not covered: the rows l = 2, 4 of CA1, where x₁ = 0.02 lies left of x_neg(l) (§6). Not proved: that m_l = −ln a_l/ω_l
@@ -170,10 +171,13 @@ Lemma E with y at θρ.
 
 (`overlap109_uniform_output.txt` U1; ρ_e exact signs for L₀ ≤ 100, Theorem M for L₀ = 1000.) The per-l K_l of the same
 construction with the exact ε is 3.967 at l = 6 and 3.793 at l = 40, below K(6) at every l = 6..40 (U2). K(L₀) is larger
-than K_l mainly because the step lengths are taken at ε = 0 and V at ε₀ together.
+than K_l because each ingredient is taken at its own worst ε: Lemma S with V and the step lengths at ε₀, S′ with V at
+ε = 0, the cost sum with the lengths at ε = 0, and ω̂ at its floor 1/12. The column R(x_neg)/ω² is 144R̂(x_neg), relative
+to that floor.
 
 **Corollary D (the δ-form).** Let h ≥ 0 be supported in [x₁, ∞) with H_η = ∫_{x₁}^{x₁+η}h > 0 for some η ∈ (0, δ]. Then
-D ≥ e^{−Q₁η}H_η with Q₁ ≤ ω + P(l)/(2ω), and **a_l ≥ e^{−ω(x₁+δ)}** for every l ≥ L₀ with c·r(x₁) ≥ ρ_e(L₀) and
+D ≥ e^{−Q₁η}H_η with Q₁ ≤ ω + P(l)/(2ω), and **a_l ≥ e^{−ω(x₁+δ)}** for every l ≥ L₀ with c·r(x₁) ≥ ρ_e(L₀),
+c·√(2x₁) ≥ 12 and
 
   ω(δ − η) + ½ ln ω ≥ K(L₀) + P(l)η/(2ω) + ln(1/H_η).
 
@@ -191,8 +195,9 @@ P/ω² < 10⁻²), ωδ − ½ ln ω increases in ω for ω > 1/(2δ), and at l 
 (U5; no real overlap violates the statement in [L(δ), 40].)
 
 **Upper bound.** For x₁ ≥ x_e ≥ x_neg, Lemma G.3 gives ∫_{x₁}^∞ψ² ≤ e^{−2ω(x₁−x_e)}, so a_l ≤ ‖h‖e^{−ω(x₁ − x_e)}
-(*proved*). With Corollary U: −ωx_e − ln‖h‖ ≤ ω(m_l − x₁) ≤ ½ ln ω + K − ln(ωD), so **m_l → x₁ at the rate O(ln ω/ω)**,
-for fixed data. That m_l > x₁ (from above) is not proved.
+(*proved*). With Corollary U: −ωx_e − ln‖h‖ ≤ ω(m_l − x₁) ≤ ½ ln ω + K − ln(ωD). So for fixed h with inf supp h = x₁,
+**m_l → x₁** (ln D = o(ω), below), and **m_l − x₁ = O(ln ω/ω)** when h ≥ h₀ > 0 on some [x₁, x₁ + η₀] (then
+ωD ≥ h₀(1 − e^{−Q₁η₀})ω/Q₁ → h₀). That m_l > x₁ (from above) is not proved.
 
 **Corollary G (growth).** For unit h as above and data (h, 0), the spectral bracket of #3 (Theorem A's decomposition)
 a_l cosh ωt ≤ G_l(t) ≤ √(a_l²cosh²ωt + 1) gives
@@ -299,7 +304,7 @@ and the facts of §1.
 **§0, row D**, replace by:
 
 > | D | after t = x₁ the growth is e^{ω_l(t−x₁)}, onset → x₁ | L²(dx) | overlap bound ln a_l ≥ −ω_l x₁ − ½ ln ω_l − K and the
-> growth bracket *proved* for x₁ ≥ x_neg(l), given Theorems 3 and 4 (review pending, #571) and the certified c·r_*, c·r_neg
+> growth bracket *proved* for x₁ ≥ x_neg(l), given Theorems 1, 3 and 4 (4: review pending, #571) and the certified c·r_*, c·r_neg
 > (`overlap109.md`); approach from above *numerical evidence* |
 
 **§4, "Growth after x₁"**, replace the paragraph after the CA1 table ("so ln a_l = … as in B3.") by:
@@ -317,8 +322,8 @@ and the facts of §1.
 > mode's maximum (which lies in (x_low, x_neg)) to x₁; sup V̂ is bounded through g = ψ₀′/ψ₀ by a staircase comparison for
 > g′ = V − g². A bound on V̂ on {x ≥ x₁} alone controls only the decay past x₁. Consequences: a_l ≥ e^{−ω_l(x₁+δ)} for l ≥
 > L(δ), explicit (L = 15, 12, 10, 9, 8 at δ/x₁ = 0.1, 0.25, 0.5, 1, 2 for the indicator above); a_l ≤ ‖h‖e^{−ω_l(x₁−x_e)};
-> and for unit data ω(t−x₁) − ½ ln ω − K − ln 2 + ln(ωD) ≤ ln G_l(t) ≤ ln(e^{ω(t−x₁+x_e)} + 1), so the onset tends to x₁ at the
-> rate O(ln ω/ω). Per l, the bound is 3.40 to 3.65 nats below the CA1 values at every l = 6..40, and gives #3's
+> and for unit data ω(t−x₁) − ½ ln ω − K − ln 2 + ln(ωD) ≤ ln G_l(t) ≤ ln(e^{ω(t−x₁+x_e)} + 1), so the onset m_l tends to x₁
+> when inf supp h = x₁, at the rate O(ln ω/ω) when h is bounded below near x₁. Per l, the bound is 3.40 to 3.65 nats below the CA1 values at every l = 6..40, and gives #3's
 > ω(m_l − x₁) ≤ ln ω for l ≥ 11. It does not cover x₁ < x_neg(l) (the rows l = 2, 4 above). That m_l → x₁ from above
 > remains *numerical evidence*. With the δ-form, the construction of B3 with e^{−l²}h Y_{l0} gives non-existence for every
 > t > x₁ for smooth h ≥ 0 with compact support and inf supp h = x₁ (`overlap109.md` Corollary N).
