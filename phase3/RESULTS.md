@@ -136,6 +136,16 @@ Why E_tot = 0 is required: a boost-invariant (uniformly accelerated) system must
 At 1PN this shows up as the centre-of-energy integral K = G − Pt being constant. A rigid runaway with E_tot ≠ 0
 would make K grow like E_tot·X_mid(t).
 
+**Exact-solution check (2026-12-17, issue #16, `phase4/radiation/mass_sum16.md`).** The Bonnor–Swaminarayan pair is
+exactly boost symmetric, so it is exactly rigid. It must therefore satisfy E_tot = 0, and it does at O(m²/d), provided
+the masses are the local rest masses μ_A of this phase. The masses printed by Pravda and Pravdová, m⁽ⁱ⁾ = a_i/A_i, are
+Weyl (Komar) parameters and sum to +m²/d, the opposite sign of μ₁ + μ₂ = −m²/d. The two are related by
+μ_i = m⁽ⁱ⁾e^{−ψ_e(i)}, ψ_e(i) the potential of the other particle at i. Equivalently m⁽ⁱ⁾ = μ_i(1 − μ_j/d), so
+Σm⁽ⁱ⁾ = E_tot + E_int with E_int = −μ₁μ₂/d. With the map: |μ₂| = μ₁(1 + μ₁/d), the proper-separation acceleration
+−E_tot/d² vanishes, and the boost charge is D = md (*checked symbolically* to O(m²/d); the map's identification of μ_A
+with the effaced local mass is *argued*). The identity map and the opposite-sign map fail the same checks. The O(m³/d²)
+remainder needs 2PN and is not tested. This confirms the rigidity condition on an exact solution; it does not change it.
+
 **Numerical check** (`integrate_1pn.py`, d₀ = 10, m = 0.0143, values of d·γ = proper separation):
 
 | case | t = 200 | 400 | 1000 | 2000 |
