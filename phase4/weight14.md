@@ -398,7 +398,9 @@ wall (the largest of the per-wall smallest |λ|, 1.15e-14) instead of any wall; 
    and no u. Whether the L² kernel is the only obstruction to the Witten spinor when K = 0 (Fredholm theory says yes,
    given index 0, which I did not prove). The case K ≠ 0.
 
-**What this does not show.** B4 is the only place the wall formula is computed, from my own W_j, validated by the round
-spectrum (all j ≤ 6), the FLV j = ½ roots (identically in a), the Koszul ν and R, and Lichnerowicz (B3). The three
-checks share the representation matrices L_k and Pauli matrices; B1 and B5 do not. No read source gives the T = 4
-crossing. A check by code that shares none of this, for example a direct discretization of D on S³, was not done.
+**What this does not show.** The T = 4 zero is the j = ½ root ν − Σ1/a_k, which I read in FLV (6.8) and which is not
+computed by my code. B2 shows that my W_½ has the same four roots identically in a, so the first crossing has one
+independent source. The other walls (j ≥ 1) rest on my W_j alone, validated by the round spectrum for every j ≤ 6, the
+Koszul ν and R (B1), and Lichnerowicz (B3). B0, B2, B3 and B4 share the matrices L_k and Pauli matrices; B1 and B5 do
+not. No read source gives a crossing for j ≥ 1 or states the T = 4 harmonic spinor. A direct discretization of D on S³
+that shares none of this was not done.
