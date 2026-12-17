@@ -1,0 +1,66 @@
+# Scalar-field realisation of the §3(b) phantom shells (#18)
+
+Status words as in AGENTS.md. Units G = c = 1, κ = 8π. This file is written in two parts. **Part 1 (pass criteria)
+was committed before any script of record ran.** Part 2 (results) is added after the runs.
+
+## Part 1. Definitions and pass criteria (written before the runs)
+
+**Matter.** A real scalar φ with stress T_μν = ε[∂_μφ ∂_νφ − ½ g_μν (∂φ)²] − g_μν V(φ); ε = +1 canonical,
+ε = −1 phantom. For φ = φ(r) on a static slice: K := ½ g^{rr} φ′², μ = εK + V, p_r = εK − V, p_t = −εK − V = −μ.
+For φ̇ = 0 the slice has J = 0 and K_ij = 0.
+
+**Slice split.** μ = μ₊ − μ₋ with μ± ≥ 0. E₋ = ∫μ₋ dV_g, E₊ = ∫μ₊ dV_g (proper). W± = ∫μ± ψ⁻⁴ dV_g.
+Compression is ψ_min (conformal factor of g = ψ⁴δ; ψ → 0 as the areal radius of the shell → 0). Ratio J = |M|/E₋.
+The table rows of RESULTS §3(b) have ψ_min = 0.950, 0.501, 0.102, 0.027 and J = 1.05, 1.94, 7.85, 18.3.
+
+**Caveat carried through.** A phantom with V > 0 has a sector whose 4D energy density is −V < 0, so the sector-wise
+DEC that RESULTS §3(b) quotes does not hold for it. Only the slice conditions μ₋ ≥ |J₋| enter Lemma A′. Every
+statement below about "E₋" is about this slice quantity.
+
+### Stage A (initial data; one slice only)
+
+- **A1.** With V = 0 and φ̇ = 0, φ_ρ = ψ² √(2 μ₋) (isotropic ρ). Rebuilding μ from this φ_ρ and ψ reproduces the shell
+  μ = −μ₋ to 1e−12 relative, and ψ from `solve` obeys Δψ + 2π μ ψ⁵ = 0 on the interior grid to 1e−6 relative
+  (central second difference, away from the grid ends).
+- **A2.** For |M| = 0.1, 1.0, 1.8, 1.95 the script reproduces the table: ψ_min and E₋ to the printed digits, J to the
+  printed digits, and the identity residual M − (G − W₋) within a factor 10 of the printed value (1e−12, 1e−8, 2e−5,
+  1e−3 — the last two are resolution limits, not new errors).
+- **A3 (control).** The same φ_ρ with ε = +1 gives μ = +μ₋ ≥ 0 everywhere and M > 0 for the same 4 values.
+  M/E₊ is printed, not tested.
+- **A4 (mutations).** `--mutate=sign` (treat μ as canonical in the φ_ρ rebuild), `--mutate=psi5` (drop ψ⁵ in μ̃),
+  `--mutate=scale` (μ̃ × 1.01 in the identity) each exit non-zero.
+
+### Stage B (static solutions)
+
+- **B1 symbolic.** For ds² = −A dt² + dx²/A + r²dΩ²: (i) r″/r = −(εκ/2)φ′²; (ii) (r²A′)′ = −2κ r² V;
+  (iii) p_t = −μ; (iv) in areal gauge ds² = −N²dt² + dr²/(1−2m/r) + r²dΩ² the Bianchi identity holds for arbitrary
+  m, N and, with p_t = −μ, gives (r²N p_r)′ = −μ (r²N)′; (v) D²N = −8πNV. Residual after `simplify` is exactly 0.
+  Mutations: `--mutate=eps`, `--mutate=factor`, `--mutate=pt`, `--mutate=weight` each exit non-zero.
+- **B2 planted truth (inverse method).** Choose r(x) from r″ = q(x) r with Gaussian q (zero scalar charge, canonical
+  and phantom sign allowed); the closed form A = 2r² ∫ ξ r⁻⁴ dξ gives the metric; read off V(r), K(r), m(r), N(r).
+  Feed only V(r) (cubic spline on 20000 nodes) to the forward areal-gauge solver. Pass: max|m − m_true| ≤ 1e-6 max|m|,
+  max|N − N_true| ≤ 1e-6, max|K − K_true| ≤ 1e-5 max K, and |M_Komar − c/3| ≤ 1e-6|M|. With 10000 nodes the errors
+  are ≥ 3× larger (convergence). This planted V takes both signs; it tests the solver, not V ≥ 0.
+  Mutations: `--mutate=ndot` (flip the sign of K + V in N′), `--mutate=gsrc` (drop the factor in g′) exit non-zero.
+- **B3 obstruction.** (a) On the planted solution y = r²N p_r obeys y′ = −μ w, w = (r²N)′, to 1e−6 relative, and
+  y(r_max) → 0. (b) For each §3(b) row (μ = −μ₋ ≤ 0 as a function of areal radius), the unique regular-centre
+  solution has w > 0 on the whole grid, so ∫μ w dr_A < 0 strictly and y(∞) ≠ 0: the row is not a slice of a static
+  scalar solution with a single AF end, for any V. If w ≤ 0 anywhere the script prints which row and exits non-zero
+  (the argument would then not apply).
+- **B4 static family with V ≥ 0.** Free V(r) ≥ 0, non-increasing, regular centre, K ≥ 0, N > 0, 1 − 2m/r > 0.
+  (a) Planted identity: for every member, M_Komar = −2∫N V dV_g agrees with the ADM mass (m at large r, extrapolated)
+  to 1e-3 (stated tolerance: the tail correction is O(1/r)); (b) the Witten/Lemma A′ identity
+  M_K − (G + W₊ − W₋) ≤ 1e-6 after a 1/R extrapolation over three cutoffs; (c) the Klein–Gordon residual
+  (r²A φ′)′ φ′/r² + dV/dx = 0 (F1 members) ≤ 1e-6 relative; (d) V ≥ 0, K ≥ 0 on the whole grid.
+  **Result to report:** J against ψ_min for the best members found (a search, not a supremum), the weak-field
+  bound J ≤ 1 + 1e-2 at ψ_min ≥ 0.97 (from ∫μ w dr = 0 at first order; a violation is reported as a discrepancy),
+  and the compression at which the family ends (N → 0).
+- **B5 control (canonical sign).** With ε = +1 and 200 random V ≥ 0 profiles (compact support, either monotonicity)
+  the solver finds 0 valid members (valid = K ≥ 0, N > 0, 1 − 2m/r > 0, AF end). With ε = −1 on the same profiles it
+  finds ≥ 1 valid member. `--mutate=eps` (swap the sign inside the solver) must make this control fail.
+- **B6 mutations of the family checks.** `--mutate=negv` (V → V − 0.1 max V) fires (d); `--mutate=komar` (V sign flip
+  in M_K) fires (a).
+
+## Part 2. Results
+
+(added after the runs)
