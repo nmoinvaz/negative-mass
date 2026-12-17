@@ -101,7 +101,7 @@ is a metric (W₋ ≫ |M| there). On Brill data g = ψ⁴[e^{2q}(dρ² + dz²) +
 holds, M − ∫μu = 2a_w > 0. A control g = ĝ with Q < 0 violates it, so Q > 0 cannot be dropped. In the control family the threshold
 Q = 0 is 6 to 7 times the κ = 1 threshold. Status: *proved* by hand (existence step sketched), algebra *checked symbolically*,
 the Brill rows *numerical evidence*. The identity for R ≥ 0 and the Yamabe-positivity criterion are in print (Chen–Wang,
-arXiv 2612.25842, recorded in `notes/literature.md`); no novelty is claimed for the signed version. Scripts
+arXiv:2102.07717, recorded in `notes/literature.md`; the id is corrected in the review of #14); no novelty is claimed for the signed version. Scripts
 `weight14_alg.py`, `weight14_sph.py`, `weight14_axi.py` (outputs `*_output.txt`).
 
 ## 2. Bondi version

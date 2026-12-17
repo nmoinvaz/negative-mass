@@ -407,3 +407,20 @@ independent source. The other walls (j ≥ 1) rest on my W_j alone, validated by
 Koszul ν and R (B1), and Lichnerowicz (B3). B0, B2, B3 and B4 share the matrices L_k and Pauli matrices; B1 and B5 do
 not. No read source gives a crossing for j ≥ 1 or states the T = 4 harmonic spinor. A direct discretization of D on S³
 that shares none of this was not done.
+
+## 10. Review (coordinator, 2026-12-17)
+
+Merged into main from `wip/i14-sharper-weight` (1bbc453). Rerun on the Mac (`.venv`, Python 3.14, one thread, nice 10):
+`weight14_berger.py --selftest` exits 0 with all eight mutations firing, and every line equals the output of record except the
+largest wall residual (6.65e−15 against 1.15e−14). `weight14_axi.py --part=real` exits 0 in 24 s, and the masses of the real table
+match the output of record to every printed digit (residual lines differ at 1e−12 and below). `weight14_sph.py` exits 0 with
+residuals that differ at 1e−14, and `--mutate=u4` exits 1 on S2 and S3. The derivation of §2 (A = −½∫μu, m(ĝ) = M + 2A) and the
+wall algebra of §9.4 item 1 (T² ≥ 16c² ≥ 16, equality only at (j, m) = (½, −½), R(1,1,T) = 8 − 2T²) were redone by hand and agree.
+
+Discrepancy, fixed in review: the Theorem C paragraph in `phase4/RESULTS.md` §1 gave Chen–Wang the id arXiv:2612.25842, which
+is Dai 2026. Chen–Wang is arXiv:2102.07717 (checked against arXiv: "The Yamabe flow on asymptotically flat manifolds", Eric Chen
+and Yi Wang, 2021), as §5 and `notes/literature.md` have it.
+
+Follow-ups: #592 (an independent Dirac code on the Berger sphere), #593 (read Hitchin, Bär, Hijazi, Schoen–Yau and the
+existence references, and settle novelty), #594 (W₋ on the Brill rows), #595 (K ≠ 0). The Fredholm index-0 condition of
+Theorem D is the one #591 already reviews for Lemma B′. Theorem D is not relied on until #591 and #593 report.
