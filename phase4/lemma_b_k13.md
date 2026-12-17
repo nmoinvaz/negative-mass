@@ -270,9 +270,6 @@ true value, and the best s gives 1.18, 1.52 and 2.84. Up to v = 0.95 the loss is
 κ_K = 1.68 and the bound is empty. R2 (κ_K < 1 at the four
 listed speeds 0, 0.1, 0.3, 0.6) passes.
 
-On these stars the bound would also hold without the K² numerator term (the data do not need it). The term is tested
-where it is needed: `chain` compares the bound with the exact minimum of F, and its mutation `nok2` (term dropped) fires.
-
 The weight ∫w is not the naive E₋: at v > 0 the phantom current J₋ is nonzero (∫|J₋| = 1.5×10⁻³ at v = 0.1).
 Control C1 (the bound without 1/(1 − κ), E − |P| ≥ −∫w) is violated at v = 0 only (−0.0145447 against −0.0145805). At
 the tested v ≥ 0.1 it holds: the boost makes E − |P| less negative than −∫w. It is not a bound the lemma claims.
