@@ -26,7 +26,7 @@ Status words follow AGENTS.md (*proved*, *checked symbolically*, *certified*, *c
 | B3 | smooth data with no solution for any t > 0 | 𝓗^{−s} (all s) | *proved* |
 | B4 | well-posed iff the data weight is ≳ cosh ω_l t | weights e^{ω_l T} → 𝓗⁰ | *proved* |
 | C | uniform energy bound for data in {x ≥ x₁}, t < x₁ | energy norm ℰ | *proved* given Theorem 3 and certified r_neg → 0, plus finite speed (standard, not re-proved) |
-| D | after t = x₁ the growth is e^{ω_l(t−x₁)}, onset → x₁ | L²(dx) | *numerical evidence*; the overlap lower bound is *argued* |
+| D | after t = x₁ the growth is e^{ω_l(t−x₁)}, onset → x₁ | L²(dx) | overlap bound ln a_l ≥ −ω_l x₁ − ½ ln ω_l − K and the growth bracket *proved* for x₁ ≥ x_neg(l), given Theorems 1, 3 and 4 (4: review pending, #571) and the certified c·r_*, c·r_neg (`overlap109.md`; independent review pending, #574); approach from above *numerical evidence* |
 | E | star, κ ∈ [0, ∞]: ‖C_l‖ ≤ cosh Ωt for all l, Ω < ∞ | 𝓗^s → 𝓗^s, all s | *proved* given Theorem 2 and the certified bound c·r_* ≤ 9.1152; checked l ≤ 60 |
 | F | the same for the metric perturbation | metric Sobolev | *argued* (§7) |
 
@@ -130,11 +130,24 @@ This is *numerical evidence* (`causal.py`). For g ≥ 0 supported at x ≥ x₁ 
 | ω_l(m_l − x₁), m_l = −ln a_l/ω_l | 2.79 | 3.95 | 4.62 | 5.48 | 6.07 | 6.49 |
 | ½ ln ω_l | 3.02 | 3.80 | 4.36 | 5.15 | 5.72 | 6.16 |
 
-so ln a_l = −ω_l x₁ − ½ ln ω_l + O(1). A smooth bump on [0.004, 0.006] at l = 12, 16, 20, 24 has G ≤ 0.78 for t ≤ 0.9x₁ (G ≤ 1.05 required),
-the spectral bracket a_l cosh ω_l t ≤ G ≤ √(a_l² cosh² + 1) holds at all 20 times, the slope of ln G after 1.5x₁ equals ω_l to 1%, and the onset time
-−ln a_l/ω_l is 1.16, 1.16, 1.135, 1.106 x₁, decreasing toward x₁. It is argued, not proved, that a_l ≥ e^{−ω_l(x₁+δ)} for every δ > 0 (so growth
-at every t > x₁), by a Riccati comparison w = −ψ_l′/ψ_l ≤ sup √(V̂+ω²) on x ≥ x₁, which needs V̂_l ≤ poly(l) on {x ≥ x₁} (numerically V̂ ≈ (l+1)(l+2)/r² there).
-It gives non-existence for t > x₁ for smooth compactly supported data as in B3.
+so ln a_l = −ω_l x₁ − ½ ln ω_l + O(1). A smooth bump on [0.004, 0.006] at l = 12, 16, 20, 24 has G ≤ 0.78 for t ≤ 0.9x₁
+(G ≤ 1.05 required), the spectral bracket a_l cosh ω_l t ≤ G ≤ √(a_l² cosh² + 1) holds at all 20 times, the slope of ln G
+after 1.5x₁ equals ω_l to 1%, and the onset time −ln a_l/ω_l is 1.16, 1.16, 1.135, 1.106 x₁, decreasing toward x₁.
+
+**Overlap bound** (*proved*, `overlap109.md` Theorem O and Corollary U, given Theorems 1, 3 and 4 of dg_proof (Theorem 4's
+review is pending, #571; for l ≤ 100 its sign pattern is also the exact count of `shape105_sturm.py`) and the certified
+c·r_* ≤ 9.1152, 9.6359 ≤ c·r_neg ≤ c·r_neg(L₀)). Let h ≥ 0 be supported in [x₁, ∞), l ≥ L₀ and x₁ ≥ x(ρ_e(L₀)/c), where
+ρ_e(L₀) ≥ c·r_neg(L₀). Then ln a_l ≥ −ω_l x₁ − ½ ln ω_l − K(L₀) + ln(ω_l ∫h e^{−Q₁(x−x₁)}dx), with Q₁² = ω_l² + P(l),
+P(l) = 16(l²+l)(2+s)/s³ + 16/x₁² ≥ sup_{x≥x₁} V̂_l (s = √(2x₁), c·s ≥ 12), and K(6) = 5.972, K(40) = 3.838,
+K(1000) = 3.788 (*certified*). The proof is a Riccati comparison w = −ψ′/ψ ≤ √(ω² + sup_{[z,∞)} V̂) at every z, from the
+mode's maximum (which lies in (x_low, x_neg)) to x₁; sup V̂ is bounded through g = ψ₀′/ψ₀ by a staircase comparison for
+g′ = V − g². A bound on V̂ on {x ≥ x₁} alone controls only the decay past x₁. Consequences: a_l ≥ e^{−ω_l(x₁+δ)} for l ≥
+L(δ), explicit (L = 15, 12, 10, 9, 8 at δ/x₁ = 0.1, 0.25, 0.5, 1, 2 for the indicator above); a_l ≤ ‖h‖e^{−ω_l(x₁−x_e)};
+and for unit data ω(t−x₁) − ½ ln ω − K − ln 2 + ln(ωD) ≤ ln G_l(t) ≤ ln(e^{ω(t−x₁+x_e)} + 1), so the onset m_l tends to x₁
+when inf supp h = x₁, at the rate O(ln ω/ω) when h is bounded below near x₁. Per l, the bound is 3.40 to 3.65 nats below the CA1 values at every l = 6..40, and gives #3's
+ω(m_l − x₁) ≤ ln ω for l ≥ 11. It does not cover x₁ < x_neg(l) (the rows l = 2, 4 above; #575). That m_l → x₁ from above
+remains *numerical evidence*. With the δ-form, the construction of B3 with e^{−l²}h Y_{l0} gives non-existence for every
+t > x₁ for smooth h ≥ 0 with compact support and inf supp h = x₁ (`overlap109.md` Corollary N).
 
 ## 5. The truncated star (the control)
 
@@ -209,7 +222,10 @@ A bounded operator maps null sequences to null sequences, so **no sequence of da
   Not checked.
 - Boundary condition. The result is for the DG self-adjoint dynamics (H2). dg_spectrum finds that cut-offs at R → 0 with κx_R > −1/2 give the same modes
   (*numerical evidence*), so the rates ω_l are robust within that class.
-- Hypotheses beyond this note. Theorem 1, Theorem 2 and the certified §4 results of dg_proof (independently reviewed in #104) support C, D and E. A and B use only Theorem 1.
+- Hypotheses beyond this note. Theorem 1, Theorem 2 and the certified §4 results of dg_proof (independently reviewed in
+  #104) support C, D and E. D's overlap bound (`overlap109.md`) also uses Theorem 4 (dg_proof §4.6, *proved*, independent
+  review pending, #571), through the shape of ψ_l (increasing up to x_low, its maximum in (x_low, x_neg)); for l ≤ 100
+  the same sign pattern is the exact count of `shape105_sturm.py`. A and B use only Theorem 1.
 - Even parity only, linear only, no matter fields. The sectors l = 0, 1 are finitely many and cannot affect boundedness in l. Time is the Schwarzschild t, so "t > x₁" is in the static frame.
 - Novelty is not claimed. No literature check was made for this note.
 
@@ -226,6 +242,7 @@ Thresholds fixed in the planted script before the real-data scripts were written
 | `hadamard_sequence.py` | §3: Rayleigh quotient, growth l = 2..32, T = 20/ω_l, data norm, grid norm | omega, vhat, sign, data, dt | 170 s |
 | `star_control.py` | §5: SC0–SC5 | omega0, kappa, rs, sign, bound, nodes, kl | 80 s |
 | `causal.py` | §4: overlap exponent, bracket, uniform bound, slope, onset | x1, omega, near, far | 11 s |
+| `overlap109_*.py` | #109: Theorem O per l and uniform, Lemma S, P(l), L(δ), planted controls (`overlap109.md` §7) | see `overlap109_mutations.py` | 7 min (Mac) |
 
 Shared with dg_proof: the formula for χ (Lemma A) and the statement of Theorem 1. Not shared: the eigensolver, the Chebyshev discretisation, `common.py`, the sympy
 construction of V̂ (V̂ here is built by Horner evaluation in mpmath and float64 and cross-checked against 2g² − V_Zerilli). The evolution tests the Cauchy problem, not
@@ -254,8 +271,10 @@ the count in Theorem 1. The count is tested by SC0/SC1 through inertia, not thro
 1. Metric transfer (F). Reconstruct the metric perturbation of the exact mode (Zerilli–Moncrief inverse and DG's intertwiner, Regge–Wheeler gauge) for l = 2..12
    and bound its norm in an H^s norm of the slice data against ‖Ψ̂‖. Acceptance: ratio ≤ C(1+l)^p with p fitted, with a mutation that breaks it, or an exponential ratio.
    Depends on this note.
-2. Overlap lower bound (D). Prove a_l ≥ e^{−ω_l(x₁+δ)} for g ≥ 0 at x ≥ x₁ via the Riccati comparison, which needs sup_{x ≥ x₁}V̂_l ≤ poly(l). Acceptance: explicit
-   constants checked against the CA1 table for l ≤ 40. Depends on dg_proof Theorems 3 and L.
+2. Overlap lower bound (D). Done in `overlap109.md` (#109): ln a_l ≥ −ω_l x₁ − ½ ln ω_l − K, proved for x₁ ≥ x_neg(l) with
+   K certified (5.972 for l ≥ 6, 3.788 for l ≥ 1000) and checked against CA1 for l ≤ 40. Open: the case x₁ < x_neg(l) (a
+   leftward comparison from the maximum), a sharper envelope of V̂ (the bound is 3.4 nats loose, likely mostly from
+   R(x_neg) ≤ 4.45ω² against a sampled 1.10ω²), and m_l > x₁.
 3. Independent review of dg_proof §4. Propositions C and Theorem E use r_neg → 0 and c·r_* ≤ 9.1152 beyond l = 3000. Acceptance: a reviewer who did not write §4
    signs the claims in §6 of dg_proof, or lists what fails.
 4. Interface condition of a real star. Compute κ_eff(l) of the phantom star's interface (the Dirichlet-to-Neumann data of the interior, all l up to 40) and test
