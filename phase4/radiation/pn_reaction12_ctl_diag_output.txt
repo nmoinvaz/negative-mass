@@ -1,0 +1,45 @@
+/home/nathan/Source/negative-mass-i12/phase4/radiation/pn_reaction12_run.py:76: RuntimeWarning: invalid value encountered in sqrt
+  [np.sqrt(1 - v1 @ v1), np.sqrt(1 - v2 @ v2)]])
+D1: dE_typed/dt at v = 0 (rigid delta from E_rest = 0), numerical central difference along the typed flow
+  eps 0.2: dE/dt on -2.285e-04 off -2.285e-04  L0 4.389e-05  (on - off)/L0 0.000e+00
+  eps 0.1: dE/dt on -7.450e-06 off -7.450e-06  L0 6.857e-07  (on - off)/L0 0.000e+00
+  eps 0.05: dE/dt on -1.127e-07 off -1.127e-07  L0 1.071e-08  (on - off)/L0 0.000e+00
+D2: first leg from rest, lab-frame energy change over the leg: (E(t_end) - E(0)) / (L0 t_end)
+  eps 0.2: leg 0.2224  on -5.0052e+00  off -5.0187e+00   (loss at rate L0 would give -1)
+  eps 0.1: leg 0.2099  on -1.0599e+01  off -1.0604e+01   (loss at rate L0 would give -1)
+  eps 0.05: leg 0.3978  on -1.0374e+01  off -1.0378e+01   (loss at rate L0 would give -1)
+D2b: first leg, reaction off: energy change over L0 t_end for E_cons (even in c) and E_typed, in the lab frame at the leg end and after the boost to V = (v1 + v2)/2
+  eps 0.2: leg 0.2224 V 0.02  lab: cons 1.8193e-01 typed -5.0187e+00   boosted: cons 2.9479e-01 typed -6.9816e-01
+  eps 0.1: leg 0.2099 V 0.02  lab: cons 2.6116e-01 typed -1.0604e+01   boosted: cons 4.2321e-01 typed 8.0330e-01
+  eps 0.05: leg 0.3978 V 0.02  lab: cons 1.4202e-01 typed -1.0378e+01   boosted: cons 2.0344e-01 typed 4.6578e-01
+D3: Lambda_off over f = 0.05 T, V_thr = 0.02, by the order kept in the conservative part (reaction off)
+  eps 0.1 2PN: delta_rig 0.106670936  Lambda_off -2.0359e+02  d/d0 at tau 5.829: 0.92110720
+  eps 0.1 3PN: delta_rig 0.106353709  Lambda_off -1.1888e+01  d/d0 at tau 5.794: 0.99509027
+  eps 0.05 2PN: delta_rig 0.052157741  Lambda_off -8.5885e+02  d/d0 at tau 22.9: 0.92373400
+  eps 0.05 3PN: delta_rig 0.052149387  Lambda_off -1.2840e+01  d/d0 at tau 22.88: 0.99877141
+D4: Off and On chains (V_thr = 0.02), conservative part E_cons only: Lambda_cons = -[E_cons(tau) - E_cons(0)]/(L0 tau)
+  eps 0.2 f 0.05: Lambda_cons off -2.0469e+00 on -2.0291e+00  on - off 1.7828e-02  d/d0 off 0.991627 on 0.991612  -2(d/d0 - 1)/(tau^2 eps^6) off 114.6
+  eps 0.2 f 0.5: Lambda_cons off -1.1096e+00 on -2.0453e+00  on - off -9.3568e-01  d/d0 off 0.953906 on 0.896774  -2(d/d0 - 1)/(tau^2 eps^6) off 6.9
+  eps 0.1 f 0.05: Lambda_cons off -1.2044e+01 on -1.1968e+01  on - off 7.6386e-02  d/d0 off 0.995090 on 0.995121  -2(d/d0 - 1)/(tau^2 eps^6) off 292.5
+  eps 0.1 f 0.5: Lambda_cons off -1.4957e+01 on -2.1001e+02  on - off -1.9505e+02  d/d0 off 0.942680 on 0.460145  -2(d/d0 - 1)/(tau^2 eps^6) off 35.5
+  eps 0.05 f 0.05: Lambda_cons off -1.2846e+01 on -1.2670e+01  on - off 1.7562e-01  d/d0 off 0.998771 on 0.998788  -2(d/d0 - 1)/(tau^2 eps^6) off 300.5
+  eps 0.05 f 0.5: Lambda_cons off -1.3563e+03 on -2.7683e+03  on - off -1.4120e+03  d/d0 off 0.419692 on 0.220039  -2(d/d0 - 1)/(tau^2 eps^6) off 1443.5
+D5: one leg in the lab frame, reaction off, no reboost: [E_cons(t) - E_cons(0)]/(L0 t), d/d0 against 1/gamma(V)
+  eps 0.1 V 0.005: t 0.05362  dE_cons/(L0 t) 6.5491e-02  d/d0 0.99998656  sqrt(1 - V^2) 0.99998750
+  eps 0.1 V 0.01: t 0.1072  dE_cons/(L0 t) 1.3149e-01  d/d0 0.99994625  sqrt(1 - V^2) 0.99995000
+  eps 0.1 V 0.02: t 0.2107  dE_cons/(L0 t) 2.6213e-01  d/d0 0.99979270  sqrt(1 - V^2) 0.99979998
+  eps 0.1 V 0.05: t 0.5286  dE_cons/(L0 t) 7.2681e-01  d/d0 0.99869825  sqrt(1 - V^2) 0.99874922
+  eps 0.1 V 0.1: t 1.057  dE_cons/(L0 t) 1.9519e+00  d/d0 0.99484018  sqrt(1 - V^2) 0.99498744
+  eps 0.05 V 0.005: t 0.1015  dE_cons/(L0 t) 3.3886e-02  d/d0 0.99998696  sqrt(1 - V^2) 0.99998750
+  eps 0.05 V 0.01: t 0.2031  dE_cons/(L0 t) 6.8757e-02  d/d0 0.99994782  sqrt(1 - V^2) 0.99995000
+  eps 0.05 V 0.02: t 0.3998  dE_cons/(L0 t) 1.4281e-01  d/d0 0.99979782  sqrt(1 - V^2) 0.99979998
+  eps 0.05 V 0.05: t 0.9963  dE_cons/(L0 t) 4.8646e-01  d/d0 0.99874661  sqrt(1 - V^2) 0.99874922
+  eps 0.05 V 0.1: t 1.999  dE_cons/(L0 t) 1.9300e+00  d/d0 0.99498665  sqrt(1 - V^2) 0.99498744
+D6: Off chain at eps 0.1, V_thr 0.02: per-leg increment of E_cons, d and |v12| after each reboost
+  leg  tau  eta  dE_cons  dE_cons/(L0 dtau)  d  |v12|
+    1 0.1999 0.02000 +6.092e-08 +0.444 0.9999938 3.837e-05
+    2 0.4003 0.03901 +1.703e-07 +1.240 0.9999768 2.330e-05
+    3 0.6006 0.05806 +2.810e-07 +2.046 0.9999483 8.002e-05
+    4 0.8010 0.07711 +3.915e-07 +2.850 0.9999084 1.371e-04
+    5 1.0013 0.09616 +5.021e-07 +3.655 0.9998570 1.942e-04
+    6 1.2016 0.11521 +6.129e-07 +4.462 0.9997942 2.514e-04

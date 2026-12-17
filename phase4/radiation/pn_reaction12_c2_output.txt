@@ -1,0 +1,2 @@
+nu 0.250: (-dE/dt/F_1PN - 1)/x^2 at m/r 5e-4..4e-3 = [-35.6781, -35.8478, -36.1853, -36.8604]; cubic extrapolation to x = 0: -35.5073; symbolic -35.504960
+nu 0.100: (-dE/dt/F_1PN - 1)/x^2 at m/r 5e-4..4e-3 = [-35.3193, -35.4878, -35.8257, -36.5088]; cubic extrapolation to x = 0: -35.1509; symbolic -34.805883

@@ -1,0 +1,25 @@
+| check | written | result | status | mutations (exit code) |
+|---|---|---|---|---|
+| P1 general frame = CM frame | before runs | PASS: min slope 7.968 (need 7.5), max rho 2.14e-19 | numerical evidence | `acc1pn` 1, `acc25` 1, `acc35` 1, `cmq` 1, `cmA35` 1, `drop_repair` 1; `acc35_tiny` 0 (resolution probe, 0 by design) |
+| P2 as written | before runs | **FAIL**: R/x^2 38.9, 42.6 (nu 1/4), 38.6, 42.5 (nu 0.1) against 30; slope 2.122, 2.128 | | exit 1 |
+| P2s exact CM balance, 1PN-relative | post hoc, 02:00-02:15 PST | PASS; typed 2PN-relative coefficient -35.504960 against published -0.104056 (nu 1/4) | checked symbolically | `cmB25` 1, `cmB35` 1, `cmB1pn` 1, `cmA2` 1, `cmP2` 1, `energy1pn` 1, `energy2pn` 1 |
+| P2n numeric 1PN coefficient + residual slope | post hoc, 02:00-02:15 PST | PASS: a1 rel 2.84e-7 (nu 1/4), 1.26e-7 (nu 0.1); residual slope 2.152, 2.162 (need 2 +- 0.2) | numerical evidence | `acc1pn` 1, `acc25v` 1, `acc35b` 1, `energy_v` 1, `resid_flux` 1; `acc25` 0, `energy1pn` 0 (cannot fire on a circular orbit, by design) |
+| PT1 planted reboost chain (positive masses, m/r 0.01) | before the control | PASS: PT1a 2.161e-06 (need 1e-5), PT1b abs(ratio - 1) 1.679e-03 (need 5.893e-03) | numerical evidence | `boost_nosim` 1, `boost_galilean` 1, `react_zero` 1 |
+| Schott derivative at v = 0 (-(8/5) m1^2 m2^2 (m1-m2)^2 / r^6) | after the control | PASS | checked symbolically | `schott_coef` 1 |
+| rigid-pair control N, C, H | before the run (5.2) | **FAIL** (exit 1) | numerical evidence | `react_zero` 1 (uninformative while the base fails) |
+| from-rest runs, toy comparison, Shirokov scaling | | not run (t1 ruling) | | |
+
+Control (V_thr = 0.02; Lambda = -dE_rest/(L0 dtau); f = dtau/T):
+
+| eps | f | Lambda_on | Lambda_off | d/d0 (on) | eta (on) |
+|---|---|---|---|---|---|
+| 0.2 | 0.05 | -0.805 | -0.794 | 0.9916 | 0.134 |
+| 0.2 | 0.5 | -2.27 | -1.47 | 0.8968 | 0.560 |
+| 0.1 | 0.05 | -11.8 | -11.9 | 0.9951 | 0.553 |
+| 0.1 | 0.5 | -210 | -15 | 0.4601 | 7.193 |
+| 0.05 | 0.05 | -12.7 | -12.8 | 0.9988 | 1.151 |
+| 0.05 | 0.5 | -2.77e+03 | -1.35e+03 | 0.2200 | 45.036 |
+
+C f 0.05: R_c = 1.805e+00, 1.281e+01, 1.366e+01; log-slope in eps -1.460  FAIL
+
+N (|Lambda_off| <= 0.1 everywhere) FAIL; C FAIL; H (|Lambda_on(0.02) - Lambda_on(0.01)| <= 0.02) FAIL

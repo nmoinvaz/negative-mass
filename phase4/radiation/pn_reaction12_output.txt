@@ -1,0 +1,90 @@
+# exit codes (pn_reaction12_checks.sh)
+p1_base                      rc=0
+p1_acc1pn                    rc=1
+p1_acc25                     rc=1
+p1_acc35                     rc=1
+p1_cmq                       rc=1
+p1_cmA35                     rc=1
+p1_drop_repair               rc=1
+p1_acc35_tiny                rc=0
+p2_as_written                rc=1
+p2n_base                     rc=0
+p2n_acc1pn                   rc=1
+p2n_acc25                    rc=0
+p2n_acc25v                   rc=1
+p2n_acc35b                   rc=1
+p2n_energy_v                 rc=1
+p2n_energy1pn                rc=0
+p2s_base                     rc=0
+p2s_cmB25                    rc=1
+p2s_cmB35                    rc=1
+p2s_cmB1pn                   rc=1
+p2s_cmA2                     rc=1
+p2s_cmP2                     rc=1
+p2s_energy1pn                rc=1
+p2s_energy2pn                rc=1
+
+# ---- p1_base
+P1 mutation=None dps=60; residual rho = |a1-a2 (typed 203) - relative acc (typed A,B)| / (G m/r^2)
+  trial  0 ratio  2.48 rho(1/16..1/256) = 3.18e-10 1.27e-12 4.99e-15 1.94e-17 7.58e-20  slopes 7.965 7.997 8.002 8.002
+  trial  1 ratio  3.09 rho(1/16..1/256) = 3.24e-10 1.23e-12 4.65e-15 1.79e-17 6.91e-20  slopes 8.047 8.042 8.026 8.014
+  trial  2 ratio  0.56 rho(1/16..1/256) = 5.57e-10 2.2e-12 8.61e-15 3.37e-17 1.31e-19  slopes 7.984 7.996 7.999 8.0
+  trial  3 ratio  0.64 rho(1/16..1/256) = 2.18e-10 8.68e-13 3.42e-15 1.34e-17 5.25e-20  slopes 7.972 7.987 7.994 7.997
+  trial  4 ratio  3.54 rho(1/16..1/256) = 7.71e-12 3.07e-14 1.21e-16 4.74e-19 1.86e-21  slopes 7.974 7.987 7.994 7.997
+  trial  5 ratio  0.35 rho(1/16..1/256) = 3.26e-10 1.27e-12 4.92e-15 1.92e-17 7.48e-20  slopes 8.007 8.006 8.003 8.002
+  trial  6 ratio  0.75 rho(1/16..1/256) = 2.88e-11 1.14e-13 4.45e-16 1.74e-18 6.81e-21  slopes 7.984 7.995 7.998 7.999
+  trial  7 ratio  2.69 rho(1/16..1/256) = 1.76e-11 7.32e-14 2.92e-16 1.15e-18 4.5e-21  slopes 7.906 7.97 7.989 7.995
+  trial  8 ratio  0.38 rho(1/16..1/256) = 1.2e-10 4.72e-13 1.84e-15 7.2e-18 2.81e-20  slopes 7.995 7.999 8.0 8.0
+  trial  9 ratio  4.80 rho(1/16..1/256) = 8.3e-10 3.26e-12 1.28e-14 4.99e-17 1.95e-19  slopes 7.99 7.998 8.0 8.0
+  trial 10 ratio  0.23 rho(1/16..1/256) = 8.35e-10 3.46e-12 1.38e-14 5.45e-17 2.14e-19  slopes 7.915 7.968 7.987 7.994
+  trial 11 ratio  4.99 rho(1/16..1/256) = 2.71e-10 1.06e-12 4.17e-15 1.63e-17 6.36e-20  slopes 7.99 7.997 7.999 8.0
+P1 PASS: min fine slope 7.968 (need >= 7.5), max rho(1/256) 2.14e-19 (need <= 1e-13)
+
+# ---- p2_as_written
+P2 mutation=None dps=60; R = |(-dE/dt)/F_1PN(x) - 1|, F = 32/5 nu^2 x^5 [1 - (1247/336 + 35 nu/12) x]
+  nu 0.25 m/r  0.005  x 0.00497734  -dE/dt 1.1938223e-12  F_N 1.2219304e-12  F_1PN 1.1949236e-12  R 0.0009216  R/x^2 37.2
+  nu 0.25 m/r   0.01  x 0.00991039  -dE/dt 3.6417041e-11  F_N 3.8239606e-11  F_1PN 3.6556802e-11  R 0.003823  R/x^2 38.93
+  nu 0.25 m/r   0.02  x 0.0196497  -dE/dt 1.0519406e-9  F_N 1.1717597e-9  F_1PN 1.069519e-9  R 0.01644  R/x^2 42.57
+  nu 0.25 m/r   0.04  x 0.03866  -dE/dt 2.643978e-8  F_N 3.4543658e-8  F_1PN 2.8613592e-8  R 0.07597  R/x^2 50.83
+  nu 0.25: log-slope of R over m/r in [0.005, 0.04] = 2.122 (need >= 1.7)  R(0.01) 0.00382 R(0.02) 0.0164  FAIL
+  nu 0.1 m/r  0.005  x 0.00497601  -dE/dt 1.9118411e-13  F_N 1.9524784e-13  F_1PN 1.9135873e-13  R 0.0009125  R/x^2 36.85
+  nu 0.1 m/r   0.01  x 0.00990475  -dE/dt 5.836839e-12  F_N 6.1009375e-12  F_1PN 5.8590447e-12  R 0.00379  R/x^2 38.63
+  nu 0.1 m/r   0.02  x 0.0196245  -dE/dt 1.6884408e-10  F_N 1.8628464e-10  F_1PN 1.7165076e-10  R 0.01635  R/x^2 42.46
+  nu 0.1 m/r   0.04  x 0.0385402  -dE/dt 4.2511993e-9  F_N 5.441861e-9  F_1PN 4.602316e-9  R 0.07629  R/x^2 51.36
+  nu 0.1: log-slope of R over m/r in [0.005, 0.04] = 2.128 (need >= 1.7)  R(0.01) 0.00379 R(0.02) 0.0164  FAIL
+P2 FAIL
+
+# ---- p2n_base
+P2n mutation=None dps=60; a1 = lim_(x->0) (-dE/dt / F_N - 1)/x, published -(1247/336 + 35 nu/12)
+  nu 0.25: a1 -4.440474929 (grid 2: -4.440471147) published -4.44047619 rel 2.84e-7 / 1.14e-6  ok
+  nu 0.1: a1 -4.002975688 (grid 2: -4.00297419) published -4.00297619 rel 1.26e-7 / 5.0e-7  ok
+P2n PASS (need rel <= 1e-3 on both grids, grids within 1e-4)
+
+# ---- p2s_base
+P2s symbolic circular reduction, mutation=None
+  K[0] ok
+  K[1] ok
+  K[2] ok
+  K[3] ok
+  Ecg[0] ok
+  Ecg[1] ok
+  Ecg[2] ok
+  Ecg[3] ok
+  gam[0] ok
+  gam[1] ok
+  gam[2] ok
+  gam[3] ok
+  aie[0] ok
+  aie[1] ok
+  rd[0] ok
+  rd[1] ok
+  Od[0] ok
+  Od[1] ok
+  F1[0] ok
+  F1[1] ok
+  F2 reported: x^2 coefficient of the balance from the typed equations = 683*nu**2/72 - 5363*nu/672 - 7639/224
+     published 2PN flux coefficient = 65*nu**2/18 + 9271*nu/504 - 44711/9072;  difference = 47*nu**2/8 - 53173*nu/2016 - 529337/18144
+     nu = 1/4: balance -35.504960   published -0.104056   difference -35.400904
+     nu = 1/10: balance -34.805883   published -3.052866   difference -31.753017
+P2s summary: K ok, Ecg ok, gam ok, aie ok, rd ok, Od ok, F1 ok
+P2s PASS
