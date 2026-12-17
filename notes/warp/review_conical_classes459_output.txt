@@ -1,0 +1,19 @@
+[PASS] c1.scaling: B/r^10 = 2*phi*pi**3 - q**2 + rho*(phi**2*q**2 + 2*phi*pi**2*q + 2*pi**4), exact polynomial in rho of degree 1
+[PASS] c1.field: phi_sigma = phi/2 - pi, pi_sigma = 3*pi/2 - q, rho_sigma = -rho (rho = e^-sigma)
+[PASS] c1.fixed: positive solutions of the leading system: [(3/2, 3/4, 9/8)]
+[PASS] c1.smooth: radicand at (3/2, 3/4, 0) = 81/64 (>0), G_q = -9/4 (!= 0), D(printed) == disc/4 of B: True, D = r^10 radicand: True, G(q_B) = 0: True, q_B(fixed point) = 9/8
+[PASS] c1.jac: path A (implicit) [[1/2, -1, 0], [-3/8, -3/4, -153/64], [0, 0, -1]]; path B (closed form) [[1/2, -1, 0], [-3/8, -3/4, -153/64], [0, 0, -1]]; q_phi, q_pi, q_rho = [3/8, 9/4, 153/64]; equal to the by-hand matrix [[1/2, -1, 0], [-3/8, -3/4, -153/64], [0, 0, -1]]: True, True
+[PASS] c1.eig: eigenvalues {-1: 2, 3/4: 1}, characteristic polynomial (lam + 1)**2*(4*lam - 3)/4
+[PASS] c1.stable: 2 stable and 1 unstable eigenvalues; dim of the generalized -1 eigenspace 2 with a vector of rho != 0: True; rank(J + I) = 2 (a Jordan block, one eigenvector); the +3/4 eigenvector [-4, 1, 0] lies in rho = 0: True
+[PASS] c1.tail: predicted coefficient of sigma/T in phi - 3/2: -153/112 = -1.366071 (resonance coefficient -459/224); T (phi - 3/2) on a backward-integrated orbit at T = 1e4, 1e5, 1e6: 14.97201, 11.80298, 8.65597; slopes per unit sigma -1.37629, -1.36673
+[PASS] c1.table: predicted slope of T (ratio - 1) against sigma: -0.9107; from the printed ratios -0.908 (1e3 to 1e4, tolerance 0.1) and -0.869 (1e4 to 1e5, +-0.3 from rounding, not tested)
+[PASS] c1.num: finite-difference Jacobian of the field built from the printed sqrt(D) formula at rho = 1e-20: max entry difference to the by-hand matrix 9.26e-20, characteristic polynomial coefficients differ by 5.72e-20, field at the point ['0.0', '-2.39e-20', '-1.0e-20']
+[PASS] c2.scaling: B/F^4 with P = uF, Q = vF, eps = F^-2: -eps*v**2 + 2*u**4 + 2*u**3 + 2*u**2*v + v**2
+[PASS] c2.field: u_t = -u**2 + v, eps_t = -2*eps*u
+[PASS] c2.fixed: solutions of v = u^2, G(eps = 0) = 0: [(-2/5, 4/25), (0, 0)]; eps_t = 0 forces eps = 0 (F -> infinity)
+[PASS] c2.smooth: radicand at (u, eps) = (-2/5, 0) = 64/625 (>0), G_v = 16/25 (!= 0), D(printed) == disc/4 of B: True, D = F^6 radicand: True, the root with v = 4/25 solves G = 0: True
+[PASS] c2.jac: path A (implicit) [[1/2, 1/25], [0, 4/5]]; path B (closed form) [[1/2, 1/25], [0, 4/5]]; v_u = -3/10, v_eps = 1/25; equal to the by-hand matrix [[1/2, 1/25], [0, 4/5]]: True, True
+[PASS] c2.eig: eigenvalues {4/5: 1, 1/2: 1}; both > 0: a source in t, so a sink as t -> -infinity; F = eps^(-1/2) ~ eta^(-2/5), the balance exponent 2/5
+[PASS] c2.num: finite-difference Jacobian of the field built from the printed sqrt(D) formula (sr = -1) at eps = 1e-20: max entry difference to the by-hand matrix 2.0e-20, field at the point ['4.0e-22', '8.0e-21']
+
+17 of 17 checks pass
