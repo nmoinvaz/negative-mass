@@ -209,3 +209,119 @@ from here, fixed before the next run:
 
 For each item the files and data it uses are listed with `git diff --stat 09fbcd6 origin/develop -- <paths>`. The new
 code is not reviewed.
+
+Develop is `62e84491` (`origin/develop`). Record: `unchecked21_develop.py`, run from `review/python` as
+`python -I unchecked21_develop.py --materialize=$DEVPACK` (any empty directory), output in `unchecked21_develop_output.txt`.
+It reads git objects only. It matches each old cell to a develop cell by parameters (L, N, lump centres, exotic flags,
+omega to 1e-6, amplitude to 1e-4 relative), never by name. Two controls run first: every cell matches itself, and a
+copy with omega + 3e-6 matches no cell (met). `--mutate=loose_tol` and `--mutate=id_only` both fire the second control
+(exit 1; `unchecked21_develop_mutations.txt`). The script is a record, not a check, so it exits 0 whatever it finds.
+
+Whole tree, `git diff -M --name-status 09fbcd6 origin/develop`: 3290 added, 1773 deleted, 351 modified, 632 renamed.
+Every old campaign cell folder is deleted or moved. The pack now has 18 cells in six numbered folders (`02_lone_star`,
+`03_same_sign`, `04_runaway`, `05_separation`, `06_mass`, `09_convergence`) against 34 flat cells. 12 old cells have a
+develop cell with the same parameters and 22 do not (no develop cell with the same L, N, lumps, omega and amplitude).
+
+| Item | Inputs at 09fbcd6 | In develop |
+|---|---|---|
+| 1, 2 | cell `wavezone_pair_d10_L128_N256_lev0`; `Weyl4.hpp`, `Weyl4.impl.hpp`, `Weyl4WithMatter.hpp` | the cell matches `04_runaway/PM10_L128_N256`; every line of its `psi4_*.dat` differs (median column change 0.68 for `psi4_mode_l2_all.dat`, 0.55 for `psi4_mode_l2m0.dat`, same 252 time rows); `Weyl4.hpp` 8, `Weyl4.impl.hpp` 8, `Weyl4WithMatter.hpp` 23 lines changed (13 files under `Source/CCZ4` and `Source/Matter`, +333 −326) |
+| 3, 4 | the 34 flat cells (reference cell `runaway_pair_d10_L64_N128_lev0`); `campaign/README.md`, `README.md` | the reference cell has no develop match. Matched cells were rerun: first-row `L2_Ham` 6.93e-4 → 1.64e-5 (lone canonical), 1.41e-3 → 3.29e-5 (PP10); first-row `min_rho_req` −2.35e-4 → −2.69e-6 and −5.93e-4 → −5.82e-6; the wave-zone cell's `constraint_norms.dat` has 19 columns, was 17; `campaign/README.md` −561 lines, `README.md` −462 lines, `LAUNCH.md`, `MATTER_MODEL.md`, `runs_registry.tsv`, `trust_windows.tsv` changed or new |
+| 5 | `patches/grtresna-matter.diff` and two wrapper patches; wrapper `grtresna/` | the three patches are unchanged; a fourth, `grtresna-solve-matches-painter.diff` (385 lines), is new and not read; `grtresna/` and `profiles/*_ode.py` moved to `grteclyn_workflows/grtresna/` and `packages/stationary/` (mostly 100 % renames); `grtresna_params.txt` gains `psi_robin_boundary = 0`; lone canonical omega 0.7499946564 → 0.7499946471 |
+| 6 | `shell.py` (l.47, 48, 84, 101), `driver.py` l.86, `worker.py`; lone-star `shell_profiles.dat` | `shell.py` moved unchanged (R100) to `grteclyn_workflows/postprocessing/extraction/`; `driver.py` (R099) and `worker.py` (R098) differ only in import lines; the lone canonical cell matches `02_lone_star/P_L64_N128` and its two-shell M̂ at t = 0 is 0.0146860 against 0.0146871 (−0.0076 %) |
+
+Two scripts were rerun on develop's data for the cells that have a match, with `unchecked21_develop.py --materialize`
+writing develop's cell files under the old cell names (information only; the review base stays 09fbcd6):
+
+- `python -I unchecked21_psi4.py --pack $DEVPACK --out $DEVPACK/out`, exit 2, output `unchecked21_psi4_develop_output.txt`,
+  all 28 planted controls pass. On develop's `04_runaway/PM10_L128_N256` the stated procedure gives 4.697 (total ℓ = 2),
+  4.700 (m = 0), factor 29.5 to 29.7. v1's r^−4.8 and factor 31 are not reproduced and v2's R^−4.7 and factor 30 are.
+  The radiation test gives the same verdict (flat: max/min 29.7; lags −3.6, −5.6, −7.6 against 8, 16, 24; near-field
+  criterion (c) not met). The campaign README's t = 199 table is not reproduced (worst deviation 0.17, factor 13.2).
+- `python -I unchecked21_diag.py --pack $DEVROOT --out $DEVROOT/out` (`$DEVROOT/campaign` a link to `$DEVPACK`), exit 3:
+  the reference cell is not in develop under any name (script failure, `FileNotFoundError`). Items 3 and 4 are not rerun.
+
+## Results (2026-12-17)
+
+Exit codes: 0 all met, 1 a planted control, quoted line or named mutation fired, 2 controls pass and a claim is not met,
+3 script failure. Status words as above. Every error figure below is a spread over declared fit choices or a
+recomputation from the pack's files; none is a statistical error.
+
+| Item | Closed as | Script, output | Exit |
+|---|---|---|---|
+| 1 ψ₄ falloff | checked | `unchecked21_psi4.py`, `_output.txt` | 2 |
+| 2 quadrupole / luminosity budget | checked | `unchecked21_psi4.py`, `_output.txt` | 2 |
+| 3 constraint, NEC, curvature numbers | checked, 3 parts not checkable | `unchecked21_diag.py`, `_output.txt` | 2 |
+| 4 merger times | tracker checked; independent estimator not checkable | `unchecked21_diag.py`, `_output.txt` | 2 |
+| 5 GRTresna table reader | checked for what the patch shows; the C++ reader body not checkable | `unchecked21_reader.py`, `_output.txt` | 0 |
+| 6a "paper calls these ADM masses" | settled by #83 (A8, A11), cited | none | n/a |
+| 6b "evolved spacetime carries the true mass" | checked (concentric canonical star); phantom not checkable | `unchecked21_tail.py`, `_output.txt` | 2 |
+
+### Item 1 and 2 (numerical evidence)
+
+- The pack's Ψ₄ falls as r^−4.76 on 150 ≤ t ≤ 200 (m = 0 4.764, total ℓ = 2 4.758) with R16/R40 of R|Ψ₄| = 31.2 to 31.5.
+  That is v1's r^−4.8 and factor 31, and the pack README l.109, l.281–282. v2's R^−4.7 and factor 30 are not reproduced
+  on this cell (spread over the declared conventions 4.72 to 5.02, a spread over fit choices).
+- The exponent is not settled: sliding 10-unit exponents of the m = 0 mode run from −4.42 (t = 90 to 100) to −4.78 (t = 190 to 200), and
+  the local exponent between neighbouring shells is 4.84, 4.71, 4.66 (a pure ℓ = 2 Coulomb field outside its source
+  gives 5).
+- The extracted ℓ = 2 signal at R = 16 to 40 is not an outgoing wave: R|Ψ₄| is not flat (max/min 31.5 against 1), and the
+  best shell delays are −5.2, −9.6, −13.2 against ΔR = 8, 16, 24. The near-field attribution (c) is not met either (corr
+  0.9998 at R = 16, but c/X varies by 0.41 against the 0.10 bound), so the signal stays unattributed.
+- Read as radiation the R = 16 modes would carry 0.21 of the pair's mass-energy by t = 200, at 8.2e7 times the octupole
+  budget L₃ = 5.9e-18, and the power differs by a factor 799 between R = 16 and 40. These are not luminosities.
+  `boundary_flux.dat` is 9.6e-10 at most, integral 3.0e-8 over the run.
+- The campaign README's t = 199 rows are shifted by one power of R: its "psi4" row is |file| = R|Ψ₄|, its "r·psi4" row
+  is R|file| = R²|Ψ₄|. The "r^−4.0" is the exponent of R|Ψ₄|, so Ψ₄ ~ r^−5.01 at t = 199 (single snapshot), and the factor 16
+  is R²|Ψ₄|; R|Ψ₄| falls by 40.4 at that instant.
+- `wavezone_std` (col. 6 of `psi4_directional.dat`) is the flatness of R²|Ψ₄| (deviation from my recomputation 4.4e-16),
+  not of R|Ψ₄| (0.71). A perfect outgoing wave reads 0.32 on it, not 0, so it cannot show a wave.
+- F2's zeroed matter term does not bear on R ≥ 16: a Yukawa-tail model (not a pack measurement; the pack records no
+  field on the shells) puts the field on the R = 16 shell at 5.1e-4 of the peak and its energy density at 2.6e-7 of the
+  central value.
+- Not checked: whether the paper's Ψ₄ is the same quantity as the file's (the extraction is read, not run).
+
+### Item 3 and 4 (numerical evidence; exit 2)
+
+- Reproduced to the quoted digits: solver residuals (Ham 8.62e-4 %, Mom 8.0e-4 % at N = 128; 8.7e-5 %, 5.1e-5 % at
+  N = 256), deep solve 1.94e-4 %, t = 0 first row 2.0225e-4 and 1.9991e-4, late-time L2(H) at all three N, lapse and χ
+  minima, NEC −2.19e-4 at the reference cell and 7.5e-42 for the lone canonical star, lone phantom to t = 1000 (χ,
+  L2(H) 7.5e-4 → 1.7e-5), merger times 33.6 (PP, N = 256) and 32.8 (MM, N = 128) and their 2.4 % difference (2.38 %).
+- 6 discrepancies: (1) the campaign README's "t = 0" ladder 1.1e-4, 1.5e-4, 1.8e-4 is the second row (t ≈ 0.5), not the
+  first (2.0e-4, 3.7e-4, 5.6e-4). (2) "NEC −2.20e-4 in every phantom cell" is false for 9 of 26 phantom cells (−5.1e-4 to −5.3e-4
+  for the three MM cells, −1.9e-4 to −2.4e-4 for the others). (3) the phantom peak change over t ≤ 200 is 0.389 %, against "0.3 %". (4) the tagger
+  margin is 1.80, not "four times". (5) v2's PP10 and MM10 merger times 34.4 and 33.6 are one tracker step (0.8) above
+  the tracker's 33.6 and 32.8, and v2 states both at N = 128 while the PP tracker cell is N = 256. (6) v2's same-sign
+  centroid displacement 4e-13 and 3e-13 against the pack's 5.8e-4 to 7.8e-4 (v1's "below 8e-4" is met on every grid).
+- 1 near miss: "44-fold" is 43.4. Not reproduced and not a number: README "scales as 1/dx²" (slopes 1.48 and 0.76 over
+  N = 128 to 256).
+- Not checkable here (3): v2's regional constraint norms (the pack holds whole-domain norms only); v2's M-t1000 (+0.11 %)
+  and PM10-rec at N = 192 (not in the pack; the N = 128 lone phantom changes by −5.39 %); an independent merger-time
+  estimator (calibration against the tracker failed: it never crosses a threshold, so it is not used).
+- No curvature number is quoted anywhere in the four texts, so there is nothing to compare for `curvature_invariants.dat`.
+
+### Item 5 (checked in part, exit 0)
+
+- From the patch: the 1D table reader interpolates linearly (`diff:29`, `BosonStarParams.hpp:204`); the 2D reader is
+  bilinear (`diff:136`, formula `diff:163-164`) and returns 0 outside the table (`diff:137, 144-146`); `exotic` is read
+  at `diff:216`; Π = −(ω_k/α_k)φ at `diff:261` and `diff:246`. B1 to B4 met; mutations `shift`, `div2`, `flip_sector` fire.
+- The effect of table interpolation is bounded at 2.3e-4 to 3.1e-4 relative, in the tail only (B5, numerical evidence).
+- Not checkable: the C++ reader body (not in the pinned tree or the pack), its behavior past the last row, the `exotic`
+  use in the solve, `lump_alpha` and the rescale, and whether GRTresna re-solves ψ. The pack pins no GRTresna commit.
+  Under clamp, zero or linear extension beyond the table the effect is at most 2.6e-22 relative.
+
+### Item 6 (numerical evidence)
+
+- 6a: #83 A8 and A11 settle it. The paper's §III.1 and Fig. 2 call 0.014350 and −0.014295 "ADM masses"; the rule that
+  produced them (mass enclosed at φ = 5 % of φ_c) is in the author's code only. Not re-derived here.
+- 6b, canonical lone star (`control_lone_canonical_L64_N128_lev0`, concentric): the two-shell estimator M̂ =
+  32(ψ(8) − ψ(16)) gives +0.0146871 at t = 0. That is +0.414 % from M_true = 0.0146265 and +2.349 % from M_paper = 0.0143500.
+  Pre-written rule (within 0.5 % of M_true, outside 1.4 % of M_paper): PASS. The planted sampling control through the
+  same lattice shows the estimator's own bias is +0.36 to +0.39 %, over the 0.2 % bound written in the amendment, so
+  by the amendment the verdict is "not decided at 0.5 %". The like-for-like comparison is met: the real M̂ is within
+  +0.025 % / +0.050 % of the planted M̂ at M_true and 1.96 % from the planted M̂ at M_paper. The evolved star at t = 0
+  carries the true mass (numerical evidence; the comparison is post hoc and disclosed in the amendment). M̂(t) drifts
+  from +0.01469 at t = 0 to +0.01512 at t = 200 (gauge dependent, information only).
+- 6b, lone phantom: `lump0_center = 5 0 0`, so concentric shells do not measure its mass. Not checkable. As information,
+  the point-mass-at-offset prediction at M_true is −0.0134853 against the real M̂ −0.0134793 (−0.042 % of M_true);
+  at M_paper it is −0.0132210 (+1.807 % of M_paper). The pack has no concentric lone phantom cell.
+- Develop's lone canonical cell gives M̂ = 0.0146860 (−0.0076 %), so the 6b result holds there.

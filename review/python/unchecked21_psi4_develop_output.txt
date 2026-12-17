@@ -1,0 +1,146 @@
+planted controls (synthetic c = R*Psi4 = A(t) R^(1-p) on the pack's radii and time samples)
+  control PASS: p=1.0: window exponent (got -1.000000000000, want -1.0)
+  control PASS: p=1.0: snapshot exponent (got -1.000000000000)
+  control PASS: p=1.0: sliding exponents (max dev 1.33e-15)
+  control PASS: p=1.0: file-convention exponent is p-1 (got -0.000000000000)
+  control PASS: p=1.0: R16/R40 ratio (got 1.000000, want 1.000000)
+  control PASS: p=1.0: window exponent, 2% noise (got -0.99885, want -1.0)
+  control PASS: p=4.76: window exponent (got -4.760000000000, want -4.76)
+  control PASS: p=4.76: snapshot exponent (got -4.760000000000)
+  control PASS: p=4.76: sliding exponents (max dev 5.33e-15)
+  control PASS: p=4.76: file-convention exponent is p-1 (got -3.760000000000)
+  control PASS: p=4.76: R16/R40 ratio (got 31.351219, want 31.351219)
+  control PASS: p=4.76: window exponent, 2% noise (got -4.76241, want -4.76)
+  control PASS: p=5.0: window exponent (got -5.000000000000, want -5.0)
+  control PASS: p=5.0: snapshot exponent (got -5.000000000000)
+  control PASS: p=5.0: sliding exponents (max dev 4.44e-15)
+  control PASS: p=5.0: file-convention exponent is p-1 (got -4.000000000000)
+  control PASS: p=5.0: R16/R40 ratio (got 39.062500, want 39.062500)
+  control PASS: p=5.0: window exponent, 2% noise (got -5.00509, want -5.0)
+  control PASS: p=7.0: window exponent (got -7.000000000000, want -7.0)
+  control PASS: p=7.0: snapshot exponent (got -7.000000000000)
+  control PASS: p=7.0: sliding exponents (max dev 7.11e-15)
+  control PASS: p=7.0: file-convention exponent is p-1 (got -6.000000000000)
+  control PASS: p=7.0: R16/R40 ratio (got 244.140625, want 244.140625)
+  control PASS: p=7.0: window exponent, 2% noise (got -6.99792, want -7.0)
+planted wave and near-field series (lag and near-field tests)
+  control PASS: planted wave: lag = dR = 24 (lag 24.0, misfit 0.000)
+  control PASS: planted near field: lag is not dR (lag -0.0, misfit 0.000)
+  control PASS: planted near field: corr(c, X) >= 0.99 and c/X within 10% (corr 1.0000, spread 0.000)
+
+pack data: wavezone_pair_d10_L128_N256_lev0, 252 samples, t = 0 .. 200.01, step 0.8
+
+ITEM 1. window 150 <= t <= 200: exponent of |Psi4| (= |file|/R) and of R|Psi4| (= |file|), and R16/R40 of R|Psi4|
+  m0         exponent |Psi4|  -4.7005   exponent R|Psi4|  -3.7005   R16/R40 of R|Psi4|  29.656   R16/R40 of |Psi4|   74.141
+  Re m0      exponent |Psi4|  -4.7005   exponent R|Psi4|  -3.7005   R16/R40 of R|Psi4|  29.656   R16/R40 of |Psi4|   74.141
+  Im m0      exponent |Psi4|  -0.4072   exponent R|Psi4|   0.5928   R16/R40 of R|Psi4|   0.591   R16/R40 of |Psi4|    1.478
+  total l=2  exponent |Psi4|  -4.6974   exponent R|Psi4|  -3.6974   R16/R40 of R|Psi4|  29.538   R16/R40 of |Psi4|   73.844
+  m0: mean of per-sample exponents -4.7073 (min -5.1268, max -4.3769); fit of the window mean -4.7005
+  mean over 150..200 of |file| per shell (m0): 2.15e-05, 4.716e-06, 1.636e-06, 7.249e-07
+  local exponent of |Psi4| between neighbouring shells, total l=2 (R16-24, R24-32, R32-40): 4.723, 4.697, 4.641  (a pure l=2 Coulomb field outside its source is 5)
+
+  exponent of |Psi4| in sliding 10-unit windows (m0 / total l=2), step 10
+    t =   25.0   m0  -4.2525   total  -4.2457
+    t =   35.0   m0  -1.5274   total  -1.5201
+    t =   45.0   m0  -2.7641   total  -2.7550
+    t =   55.0   m0  -3.9848   total  -3.9807
+    t =   65.0   m0  -5.0907   total  -5.0851
+    t =   75.0   m0  -4.2669   total  -4.2639
+    t =   85.0   m0  -4.7096   total  -4.7071
+    t =   95.0   m0  -4.4883   total  -4.4846
+    t =  105.0   m0  -4.6419   total  -4.6398
+    t =  115.0   m0  -4.6143   total  -4.6100
+    t =  125.0   m0  -4.6432   total  -4.6414
+    t =  135.0   m0  -4.6652   total  -4.6618
+    t =  145.0   m0  -4.6679   total  -4.6649
+    t =  155.0   m0  -4.6857   total  -4.6827
+    t =  165.0   m0  -4.6897   total  -4.6863
+    t =  175.0   m0  -4.6919   total  -4.6879
+    t =  185.0   m0  -4.7192   total  -4.7158
+    t =  195.0   m0  -4.7096   total  -4.7078
+
+  snapshots (t = nearest sample): exponent of |Psi4|, exponent of R|Psi4|, R16/R40 of |file|
+    t =   50.40   |Psi4|  -4.2823   R|Psi4|  -3.2823   R16/R40  27.517
+    t =  100.00   |Psi4|  -4.6717   R|Psi4|  -3.6717   R16/R40  29.657
+    t =  149.60   |Psi4|  -4.6710   R|Psi4|  -3.6710   R16/R40  28.721
+    t =  198.40   |Psi4|  -4.6461   R|Psi4|  -3.6461   R16/R40  27.870
+    t =  199.20   |Psi4|  -4.8012   R|Psi4|  -3.8012   R16/R40  32.755
+    t =  200.00   |Psi4|  -4.8092   R|Psi4|  -3.8092   R16/R40  33.073
+
+claims: reproduced = the stated procedure (window mean 150..200) is within 0.05 (exponent) or 1 (factor)
+  claim   NOT REPRODUCED: v1 abstract, 'Limits on gravitational radiation', pack README l.109, l.281: |Psi4| ~ r^-4.8 (stated procedure: total l=2 4.697, m=0 4.700, Re m=0 4.700; also matched only by: snapshot t=199.2, total l=2, snapshot t=199.2, m=0)
+  claim   REPRODUCED: v2 section 'Gravitational radiation', figure caption, table row: |Psi4| ~ R^-4.7 (stated procedure: total l=2 4.697, m=0 4.700, Re m=0 4.700; also matched only by: sliding 150..160, total l=2, sliding 160..170, total l=2, sliding 170..180, total l=2, sliding 180..190, total l=2, sliding 190..200, total l=2, sliding 150..160, m=0, sliding 160..170, m=0, sliding 170..180, m=0, sliding 180..190, m=0, sliding 190..200, m=0)
+  claim   NOT REPRODUCED: v1, pack README l.282: R|Psi4| drops by a factor 31 (stated procedure: total l=2 29.538, m=0 29.656, Re m=0 29.656; also matched only by: sliding 180..190, m=0)
+  claim   REPRODUCED: v2: R|Psi4| drops by a factor 30 (stated procedure: total l=2 29.538, m=0 29.656, Re m=0 29.656; also matched only by: sliding 150..160, total l=2, sliding 150..160, m=0, sliding 160..170, total l=2, sliding 160..170, m=0, sliding 170..180, total l=2, sliding 170..180, m=0, sliding 180..190, total l=2, sliding 180..190, m=0, sliding 190..200, total l=2, sliding 190..200, m=0)
+    spread of the exponent over the declared conventions (a spread over fit choices, not a statistical error): 4.683 .. 4.807
+
+  campaign/README.md l.368-376 table at t = 199: the row it calls psi4 is |file|; the row it calls r*psi4 is R*|file|
+    t = 198.40: |file| = 2.653e-05, 5.833e-06, 2.02e-06, 9.518e-07   max rel. dev. from the quoted psi4 row 1.91e-01
+    t = 199.20: |file| = 2.669e-05, 5.787e-06, 1.953e-06, 8.148e-07   max rel. dev. from the quoted psi4 row 1.74e-01
+    t = 200.00: |file| = 2.69e-05, 5.809e-06, 1.966e-06, 8.132e-07   max rel. dev. from the quoted psi4 row 1.67e-01
+  claim   NOT REPRODUCED: campaign README psi4 row = |file| (three digits) (t = 200.0, worst deviation 1.67e-01)
+  claim   NOT REPRODUCED: campaign README r*psi4 row = R * |file| (three digits) (worst deviation 1.66e-01)
+  claim   NOT REPRODUCED: campaign README factor 16 (R16/R40 of R*|file|) (got 13.23)
+  claim   NOT REPRODUCED: campaign README psi4 ~ r^-4.0 (exponent of |file| at t = 199) (got 3.809)
+    so the README's 'psi4' is R*Psi4 and its 'r*psi4' is R^2*Psi4: the exponent -4.0 is the exponent of R*Psi4, i.e. Psi4 ~ r^-4.81 at t = 199, and 16 is R^2 Psi4 (R*Psi4 falls by 33.1).
+
+ITEM 1/2. is the signal a wave?  (a) flatness of R|Psi4| across shells, (b) retarded alignment of the shells
+  window-mean R|Psi4| per shell: 2.15e-05, 4.716e-06, 1.636e-06, 7.249e-07   max/min 29.7 (wave: 1)
+  Re c20: shell R=24 vs R=16: best delay  -3.6 (wave: 8), misfit 0.023
+  Re c20: shell R=32 vs R=16: best delay  -5.6 (wave: 16), misfit 0.064
+  Re c20: shell R=40 vs R=16: best delay  -7.6 (wave: 24), misfit 0.149
+
+  near field: midpoint drift X(t) of the two cores (sector_dynamics.dat, cols core_x_canon, core_x_phantom); X(200) = 2.6794
+    Re c20 at R=16: corr with X over 50..200 =  0.9997; spread of c/X = 0.470 (near-field criterion: corr >= 0.99 and spread <= 0.10)
+    Im c20 at R=16: corr with X over 50..200 = -0.0198; spread of c/X = 31.254 (near-field criterion: corr >= 0.99 and spread <= 0.10)
+    Re c20 at R=40: corr with X over 50..200 =  0.9295; spread of c/X = 4.944 (near-field criterion: corr >= 0.99 and spread <= 0.10)
+    Im c20 at R=40: corr with X over 50..200 = -0.0833; spread of c/X = 19.079 (near-field criterion: corr >= 0.99 and spread <= 0.10)
+    post hoc, not a criterion: spread of c/X for Re c20 at R=16 over other windows: 75..200 0.246, 100..200 0.154, 150..200 0.054
+
+  VERDICT on the pre-written test (the signal is NOT radiation if (a) is not flat, (b) lag != dR, (c) tracks X(t)):
+    (a) flat across shells (max/min <= 1.5): False (max/min 29.7)
+    (b) lag = dR within 2.0 for every shell: False (lags [(8.0, -3.6), (16.0, -5.6), (24.0, -7.6)])
+    (c) tracks the near field of the accelerating quadrupole at R=16 (corr >= 0.99, c/X within 10 %): False; at R=40: False
+    => radiation excluded by (a) and (b): True; signal attributed to the near field by (c): False  (criterion (c) NOT met: the signal stays unattributed)
+    exponent of c20(R=16) against X (log-log over 50..200): 0.860
+    c20(R=16)/X at t = 150.4: 1.060e-05; at t = 100: 1.168e-05
+
+  t = 0 content (initial data, before any evolution) against the late value, per shell, m0:
+    R=16: |file|(0) = 5.237e-08   |file|(199.2) = 2.669e-05   ratio 1.96e-03
+    R=24: |file|(0) = 1.084e-08   |file|(199.2) = 5.787e-06   ratio 1.87e-03
+    R=32: |file|(0) = 3.263e-09   |file|(199.2) = 1.953e-06   ratio 1.67e-03
+    R=40: |file|(0) = 1.280e-09   |file|(199.2) = 8.148e-07   ratio 1.57e-03
+
+ITEM 1. the pack's wavezone_std (psi4_directional.dat col 6) against two recomputations from psi4_mode_l2_all.dat
+    A  std/mean of r*sqrt(P)   (= R^2 |Psi4|, as worker.py l.171): max rel. dev. from the file column over t >= 20: 4.44e-16
+    B  std/mean of sqrt(P)     (= R |Psi4|): max rel. dev. from the file column over t >= 20: 7.02e-01
+    P_total column vs mean over shells of P_R: max rel. dev. 4.44e-16
+    => the column is the flatness of R^2|Psi4| (A, dev 4.4e-16), not of R|Psi4| (B, dev 0.70). Late values: column 0.9441, A 0.9441, B 1.1896.
+    a perfect outgoing wave (R|Psi4| equal on all shells) would read A = 0.3194 here, not 0; B would read 0.
+  control PASS: wavezone_std column is reproduced by the worker.py formula (A) to 1e-9 (dev 4.4e-16)
+
+ITEM 1. does F2 (zero matter term of Psi4) bear on R >= 16?  Model estimate of the field on the shell nearest a star
+  Yukawa tail phi ~ phi_m (r_m/s) exp(-kappa (s - r_m)), kappa = sqrt(1 - 0.75^2) = 0.6614, phi_m = 0.05 peak, r_m = 5.2, peak = 0.02452; the star centre sits 5 from the box centre, so the shell is s = R - 5 from it
+    R = 16: field 1.25e-05 = 5.1e-04 of peak; energy density ~ field^2 = 2.6e-07 of central
+    R = 24: field 3.64e-08 = 1.5e-06 of peak; energy density ~ field^2 = 2.2e-12 of central
+    R = 32: field 1.29e-10 = 5.3e-09 of peak; energy density ~ field^2 = 2.8e-17 of central
+    R = 40: field 5.01e-13 = 2.0e-11 of peak; energy density ~ field^2 = 4.2e-22 of central
+
+ITEM 2. luminosity IF the l=2 content were radiation: L(t) = (1/16 pi) sum_m |N_m(t)|^2, N_m = int_0^t (R Psi4_m) dt
+    R = 16: L(199.2) = 3.065e-07   L(100) = 7.983e-09   energy over the run 9.871e-06
+    R = 24: L(199.2) = 1.557e-08   L(100) = 4.707e-10   energy over the run 5.141e-07
+    R = 32: L(199.2) = 1.949e-09   L(100) = 6.838e-11   energy over the run 6.639e-08
+    R = 40: L(199.2) = 4.048e-10   L(100) = 1.681e-11   energy over the run 1.424e-08
+    Phase 3 octupole L3 = 5.90e-18 (d = 10); README quadrupole bound 3.7e-17; pair mass 5.5e-05
+    ratio L(199.2, R=40)/L3 = 6.86e+07;  energy(R=40)/pair mass = 2.59e-04;  L differs by 7.6e+02 between R = 16 and 40 (a flux would not)
+    VERDICT: read as radiation the R=16 modes would carry 0.18 of the pair's mass-energy by t = 200 and the R=40 modes 2.6e-04, at a luminosity 6.9e+07 times the octupole budget; the power differs by 757 between shells that a flux would see equally. The numbers are not a luminosity.
+
+ITEM 2. boundary_flux.dat: net_outward_flux max |.| = 7.431e-10, integral over the run = 2.375e-08; psi4_boundary_amp t=0 1.039e-10, last 1.725e-08
+
+DISCREPANCIES (6):
+  - v1 abstract, 'Limits on gravitational radiation', pack README l.109, l.281: |Psi4| ~ r^-4.8
+  - v1, pack README l.282: R|Psi4| drops by a factor 31
+  - campaign README psi4 row = |file| (three digits)
+  - campaign README r*psi4 row = R * |file| (three digits)
+  - campaign README factor 16 (R16/R40 of R*|file|)
+  - campaign README psi4 ~ r^-4.0 (exponent of |file| at t = 199)

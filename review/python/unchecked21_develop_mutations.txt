@@ -1,0 +1,2 @@
+--mutate=loose_tol exit 1
+--mutate=id_only exit 1
