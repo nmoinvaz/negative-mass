@@ -29,6 +29,9 @@ dumbbell with PP's masses (eps = 1e-20): retarded news of both branches / exact 
   u=  1.5 th=1.5  retarded/eps^3   0.133316337051  exact/eps^3  0.0666581685253  ratio 2.0
   declared P2 (ratio 1 within 1e-8): ratio 2.0, spread 5.97e-19  NOT MET
   P2b ratio 2 within 1e-8  PASS
+P6 dumbbell at 20 random (u, th): retarded(both)/exact and one branch/exact
+  u, th drawn from random.Random(15); both/exact in [2.0, 2.0], one/exact in [1.0, 1.0]
+  P6 both/exact = 2 and one branch/exact = 1 at 20 random points, within 1e-8  PASS
 P4 one branch of the dumbbell at th and pi - th
   u= -2.0 th=0.5  branch(th)  0.0286038228491  branch(pi-th)  0.0286038228491  exact BS  0.0286038228491
   u= -2.0 th=1.0  branch(th)  0.0418914437453  branch(pi-th)  0.0418914437453  exact BS  0.0418914437453

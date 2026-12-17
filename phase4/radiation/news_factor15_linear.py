@@ -18,6 +18,7 @@ Post hoc (written after seeing the ratio 2; the exit status follows these):
   P1b, P2b  retarded news of both branches = 2 x exact, i.e. exact = 1/2 (ret + adv) with adv = 0 there
   P4  one branch's news is mirror symmetric, so 1/2 (both branches) = one branch = the repo's single pair
   P3  one branch = the exact BS news
+  P6  P2b and P3 repeated at 20 random (u, th) (seeded)
   P5  one branch = the repo's own single-pair expression (linearized_news.py, run unmodified) with D = eps^3/(2h)^2,
       a = sqrt(2h); the repo's expression plus its mirror pair is 2x
   S1  the dumbbell with PP's masses plus strut is the conserved p = 0 dipole: monopole 0, boost charge D
@@ -170,6 +171,22 @@ spread2 = max(abs(x - R2) for x in ratios)
 print(f"  declared P2 (ratio 1 within 1e-8): ratio {mp.nstr(R2,12)}, spread {mp.nstr(spread2,3)}  "
       f"{'MET' if abs(R2 - 1) < TOL else 'NOT MET'}")
 verdict("P2b", abs(R2 - 2) < TOL and spread2 < TOL, "ratio 2 within 1e-8")
+
+# ---- P6: the same ratios at random (u, th), seeded, u in (-3, 3), th in (0.2, pi - 0.2)
+import random
+rng = random.Random(15)
+print("P6 dumbbell at 20 random (u, th): retarded(both)/exact and one branch/exact")
+rboth, rone = [], []
+for _ in range(20):
+    u = mp.mpf(rng.uniform(-3, 3))
+    th = mp.mpf(rng.uniform(0.2, float(mp.pi) - 0.2))
+    ex = exact_bs(u, th)
+    rboth.append(cuu(lambda x, c0: both(branch_db, x, c0), u, th)/ex)
+    rone.append(cuu(branch_db, u, th)/ex)
+print(f"  u, th drawn from random.Random(15); both/exact in [{mp.nstr(min(rboth),12)}, {mp.nstr(max(rboth),12)}], "
+      f"one/exact in [{mp.nstr(min(rone),12)}, {mp.nstr(max(rone),12)}]")
+verdict("P6", all(abs(x - 2) < TOL for x in rboth) and all(abs(x - 1) < TOL for x in rone),
+        "both/exact = 2 and one branch/exact = 1 at 20 random points, within 1e-8")
 
 # ---- P4: one branch is mirror symmetric
 print("P4 one branch of the dumbbell at th and pi - th")

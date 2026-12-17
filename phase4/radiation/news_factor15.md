@@ -50,6 +50,7 @@ branches = 2 × exact). The declared P1 and P2 are **NOT MET**. The script kept 
 |----|-------|------|-------------------------|
 | P1b, P2b | retarded news of both branches / exact news, for the ring and for the dumbbell | ratio 2 within 1e-8, spread < 1e-8 | post hoc |
 | P3 | one branch of the dumbbell against the exact BS news | relative < 1e-8 | measurement made pre hoc, bar set post hoc |
+| P6 | P2b and P3 repeated at 20 random (u, θ) from `random.Random(15)`, u ∈ (−3, 3), θ ∈ (0.2, π − 0.2) | both/exact = 2 and one/exact = 1 within 1e-8 | post hoc; the grid in P1b–P3 is the fixed 12 points u ∈ {−2, −0.7, 0.5, 1.5} × θ ∈ {0.5, 1, 1.5} |
 | P5 | one branch of the dumbbell against the repo's own `c1u` from `linearized_news.py` (D = ε³/(2h)², a = √(2h)) | relative < 1e-8 | post hoc |
 | P4 | one branch is mirror symmetric (θ against π − θ) | relative < 1e-10 | post hoc |
 | M1 | particle mass from the exact μ near the ring, −μ·dist/2 against a/A | within 1e-6 | post hoc; separates "the ring's particle has half of a/A" from "the field is time symmetric" |
@@ -83,6 +84,7 @@ BS news is ½ of the retarded news of both branches, which is the retarded news 
 | particle mass m = a/A on each ring (near-particle μ) | 1 − 2e-7 at 1e-7 distance, falling with distance | `_linear` M1 | numerical evidence |
 | PP's masses m⁽ⁱ⁾ = a_i/A_i, PP's news lines mutually consistent | 5e-121 | `_linear` T1 | numerical evidence |
 | retarded news of both branches / exact news, ring and dumbbell | 2.0, spread 3e-18 and 6e-19 | `_linear` P1b, P2b | numerical evidence (post hoc) |
+| the same ratios, 2 and 1, at 20 random (u, θ) | both/exact in [2, 2], one/exact in [1, 1] to 12 digits | `_linear` P6 | numerical evidence (post hoc) |
 | one branch / exact BS news | 3e-19 | `_linear` P3 | numerical evidence |
 | one branch is mirror symmetric | 4e-110 | `_linear` P4 | numerical evidence |
 | the repo's single pole-dipole pair (`linearized_news.py` `c1u`, run unmodified) = one branch of the dumbbell; with its `c1u_mirror` it is 2 × | 3e-19 | `_linear` P5 | numerical evidence (post hoc) |
