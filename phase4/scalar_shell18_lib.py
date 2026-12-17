@@ -34,10 +34,11 @@ def _events():
     return [horizon, deadN]
 
 
-def solve_segments(eps, Vf, dVf, breaks, r0, rmax, nseg=1500, n_ext=400, rtol=1e-11, y0=None):
+def solve_segments(eps, Vf, dVf, breaks, r0, rmax, nseg=1500, n_ext=400, rtol=1e-11, y0=None, info=None):
     """integrate segment by segment between `breaks` (V smooth inside a segment, breaks[-1] = end of
     the support of V); dense output on nseg points per segment, then n_ext log-spaced tail points.
-    Returns r, y arrays or None when the solution leaves the valid region (horizon or N -> 0)."""
+    Returns r, y arrays or None when the solution leaves the valid region (horizon or N -> 0); `info`, if a dict,
+    receives the event and the radius where it stopped."""
     br = np.concatenate([[r0], np.asarray(breaks, float)])
     if y0 is None:
         y0 = [4 * np.pi * Vf(r0) * r0**3 / 3, 0.0, 0.0]
@@ -50,6 +51,9 @@ def solve_segments(eps, Vf, dVf, breaks, r0, rmax, nseg=1500, n_ext=400, rtol=1e
         sol = solve_ivp(rhs, [a, b], cur, events=_events(), rtol=rtol, atol=1e-15, method="DOP853",
                         dense_output=True)
         if sol.status != 0:
+            if info is not None:
+                info["event"] = "horizon" if len(sol.t_events[0]) else ("N -> 0" if len(sol.t_events[1]) else "other")
+                info["r"] = float(sol.t[-1])
             return None
         n = n_ext if tail else nseg
         te = np.geomspace(a, b, n + 1) if (tail or b > 2 * a) else np.linspace(a, b, n + 1)

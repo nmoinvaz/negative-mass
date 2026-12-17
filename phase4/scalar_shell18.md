@@ -61,6 +61,31 @@ statement below about "E₋" is about this slice quantity.
 - **B6 mutations of the family checks.** `--mutate=negv` (V → V − 0.1 max V) fires (d); `--mutate=komar` (V sign flip
   in M_K) fires (a).
 
+### Part 1 addendum (2026-12-17, written before `scalar_shell18_b4.py` first ran on the search records)
+
+B4 as stated above is made precise. Every item is evaluated for each valid record of `search_*.jsonl`, re-solved at
+nseg = 3000, n_ext = 2000, rtol = 1e-12 out to r = 2.6e5.
+
+- **B4a.** |M_Komar − M_ADM| ≤ 1e-3 |M_ADM| at the largest cutoff.
+- **B4b.** Lemma A′ residual at cutoffs R = 2.6e3, 2.6e4, 2.6e5, least squares a + b/R over the three: |a| ≤ 1e-6
+  (absolute; the relative value is printed too, and a miss is reported as NOT MET, not loosened).
+- **B4c (KG).** In the quasi-global gauge (dx = N dr/f, A = N²), with u = r² A φ_x, φ_x = √(2K/A): the residual of
+  ε φ_x u_x / r² = V_x, with V_x = V′(r) r_x taken from the profile, is ≤ 1e-6 of max |V_x| on r in [0.02, 2.5], excluding
+  3 grid cells around each node of V. Planted data (B2's metric through the same function) must meet the same bound.
+- **B4c′ (independent engine).** On the same stored arrays, the quasi-global Einstein equations (i) r″/r = −ε(κ/2)φ_x²
+  and (ii) (r²A′)′ = −2κ r²V by cubic-spline derivatives in x on a 1e-3 grid. Residual ≤ 1e-4 of the largest term.
+  Shared with the solver: only the stored arrays (m, N, g and the grid). The planted B2 metric must meet the same bound
+  through the same function.
+- **B4d.** min V ≥ 0, min K ≥ −1e-9 max K, max(2m/r) < 1 on the grid.
+- **B4e (weak field).** 40 random members with small V (θ drawn from U(−11.5, −6.5)); the ones with ψ_min ≥ 0.97 (at
+  least 10 required) have J ≤ 1.01, and |J + E₊/E₋ − 1| is printed (first order: M = E₊ − E₋, so J = 1 − E₊/E₋).
+- **B4f (family end).** The V of the most compressed record is scaled by factors in [0.5, 3]; for each factor the script
+  reports valid or not, ψ_min, J, and for a failure which event stopped the solver (horizon or N → 0) and the radius.
+  Printed, not tested, except that at least one factor must fail (else the family is not shown to end in that direction).
+- **Mutations.** `--mutate=negv` (subtract 0.1 max V before B4d), `--mutate=komar` (flip the sign of M_Komar before
+  B4a), `--mutate=qg` (flip ε in B4c and B4c′, on the real and the planted data), `--mutate=weak` (J × 1.5 before B4e)
+  each exit non-zero.
+
 ## Part 2. Results
 
 (added after the runs)
