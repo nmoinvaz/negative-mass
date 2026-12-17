@@ -132,20 +132,35 @@ This shares Paper III's master equation but not its integration codes, master va
 - **[GGS09a]** (D = 4). The abstract states that all static ghost-scalar wormholes have "precisely one unstable,
   exponentially in time growing mode". The body proves it for γ₁ ≠ 0, by a nodal count of the zero mode 1/Ψ₀ of a
   factorized operator. For the symmetric member (γ₁ = 0) that zero mode, x/√(1 + x²), is not normalizable. A
-  Rayleigh–Ritz bound shows a negative eigenvalue exists, and uniqueness is asserted "by continuity". (Read through an
-  ar5iv page via a summarizing fetch.)
+  Rayleigh–Ritz bound shows a negative eigenvalue exists, and uniqueness is asserted "by continuity". (Updated 2026-12-17, #23:
+  re-read from the TeX source; the statements above agree with it.)
 - **[CPS20]** (D = 4). The gauge-invariant master equation used in Step 1, with potential −3b²/r⁴ in the symmetric case.
   - Sec. VI.1 applies "the Sturm oscillation theorem" to the zero-energy solution (x − bγ₁)/(rF), which has one zero,
     "for each γ₁ including γ₁ = 0".
   - For γ₁ = 0 that solution is not normalizable, a threshold case, and Sec. VII.1 states the unique negative eigenvalue
     citing general facts [BS91] and [GGS09a]'s analysis, without deriving it there.
-  - Read through ar5iv via a summarizing fetch. Their cited oscillation theorems are [Sim05, Theorem 3.4] and
-    [Wei87, Theorem 14.8], used for their AdS and dS cases.
-- **[TS13]** find one negative mode numerically in D = 4–11, 20, 50, 100.
-- **Found by two searches:** nothing proving the count in D > 4.
-- **What differs here:** the D-dimensional potential and the treatment of the two parity sectors separately. The
-  threshold case is handled by the even zero-energy solution χ_N, whose positive zero is counted exactly (Step 3), so no
-  oscillation theorem at the edge of the continuum is needed. This also covers D = 4, γ₁ = 0.
+  - Updated 2026-12-17 (#23): re-read from the TeX source. Their cited oscillation theorems are [Sim05, Theorem 3.4] and
+    [Wei87, Theorem 14.8], used for their AdS and dS cases; for the Ellis case Sec. VI.1 cites the two books "and
+    references therein". None of the three was read.
+- **[TS13]** find one negative mode numerically in D = 4–11, 20, 50, 100. A grep of their TeX for nodal, oscillat, Sturm,
+  node, zero mode and zero-energy finds no hit.
+- **[Cre21]** (thesis, d = D − 1 ≥ 3, updated 2026-12-17, #23). Appendix D.1 writes the count as N = N⁺/2 + (N⁻ − 1)/2 over
+  the zeros of the even and odd zero-energy solutions ((D.8), (D.9)), proves N ≥ 1 for every d ≥ 3 by a trial function, and
+  finds N⁺ = 2 and N⁻ = 1 numerically for d = 3 … 499, which it then accepts. It says its finiteness criterion (D.7)
+  cannot be applied at d = 4 (D = 5). For D = 4, γ₁ = 0 it reduces to d = 3 and sketches a Sturm-theorem argument
+  (Remark 95).
+- **[GGS09c]** (D = 4). The critical class (zero mode not normalizable) is treated by a family of static solutions on
+  [−n, ∞) and a nodal theorem of Amann and Quittner (1995, not read). By the printed definitions the uncharged symmetric
+  wormhole is in that class.
+- **[Dz13], [S2610]** (D = 5, rotating, static limit) report a single unstable static mode numerically and a static zero mode
+  that is not normalizable. Neither gives a count argument.
+- **Searches (2026-12-17, #23).** 61 logged rows and a re-screen of #27's 577 records. No paper read proves the count for
+  any D > 4; the thesis argues it with a numerical step. This says nothing about papers outside the lists. Record:
+  `notes/novelty/one_mode_prior23.md`.
+- **Comparison with this note's method** (printed statements compared, not an independent check). The parity sectors are
+  treated separately in [Cre21] (D.8)–(D.9) and here. The zero counts that [Cre21] finds numerically are Step 3 here, with
+  the Beta-function sign for D ≥ 6. No oscillation theorem at the edge of the continuum is used here, and Step 3 covers
+  D = 4, γ₁ = 0 as well. No other work read uses the Beta-function sign.
 
 ## References
 
@@ -162,3 +177,12 @@ This shares Paper III's master equation but not its integration codes, master va
 - [Sim05] B. Simon, "Sturm oscillation and comparison theorems", in W. O. Amrein, A. M. Hinz, D. B. Pearson (eds.),
   *Sturm–Liouville Theory: Past and Present*, Birkhäuser, Basel, 2005, pp. 29–43 (as cited in [CPS20]; checked against
   Crossref).
+- [Cre21] F. Cremona, "On the linear instability of higher dimensional wormholes supported by self-interacting phantom scalar
+  fields", PhD thesis, Univ. Milan, XXXIII ciclo (A.A. 2019–2020), INSPIRE 1852143, handle 2434/820071 (checked against INSPIRE;
+  PDF read from air.unimi.it, 2026-12-17).
+- [GGS09c] J. A. González, F. S. Guzmán, O. Sarbach, "On the instability of charged wormholes supported by a ghost scalar
+  field", PRD 80, 024023 (2009), arXiv:0906.0420 (checked against INSPIRE).
+- [Dz13] V. Dzhunushaliev, V. Folomeev, B. Kleihaus, J. Kunz, E. Radu, "Rotating wormholes in five dimensions", PRD 88, 124028
+  (2013), arXiv:1309.2448 (checked against the arXiv page).
+- [S2610] J. L. Blázquez-Salcedo et al., "Exact rotating wormholes in five dimensions and their exceptional-point
+  instability", arXiv:2610.38659 (checked against INSPIRE 3220189; no journal reference yet).

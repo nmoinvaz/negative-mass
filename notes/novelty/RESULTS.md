@@ -293,3 +293,36 @@ proof that none exists and not a novelty claim.
 Applied in #27's review: Paper III's C02 (inflationary region is Shinkai–Hayward's word; GGS II find an exponential expansion),
 C11 (GGS II compares run e-folding times with the linear value; no lifetime law in either) and the search statement of the
 Discussion, and the README "Limits" bullet.
+
+### D > 4 one-mode proof: prior work (#23)
+
+Run 2026-12-17. Raw: `negative-mass-raw/I23-rpi5`. Full record: `one_mode_prior23.md`; short form in `../literature.md`
+("Spherical mode count of ghost-scalar wormholes in D > 4 (#23)").
+
+**Queries.** 61 logged rows (46 INSPIRE: full text, title and abstract, citers by `refersto:recid:`, identifier lookups; 7 web
+searches; 7 page fetches; 1 reference trail), plus a re-screen of #27's 577 stored INSPIRE records by title and abstract
+(no query). Eight `refersto:arxiv:` rows did not filter and were redone with `refersto:recid:`. Counts per row are in
+`queries.tsv`.
+
+**Closest works.**
+
+| Work | What it has on the number of unstable spherical modes |
+|---|---|
+| Cremona thesis 2021, App. D.1 (INSPIRE 1852143, 0 citers) | The count N = N⁺/2 + (N⁻ − 1)/2 over the zeros of the even and odd zero-energy solutions; N ≥ 1 by a trial function for every d ≥ 3; N⁺ = 2 and N⁻ = 1 numerically at d = 3 … 499, then accepted; says its finiteness criterion cannot be applied at d = 4 |
+| Torii–Shinkai 2013 | One negative ω² numerically at D = 4–11, 20, 50, 100; no nodal or oscillation argument |
+| Dzhunushaliev et al. 2013; Blázquez-Salcedo et al. 2026 | D = 5 rotating, static limit: "the single unstable mode of the static wormhole" (numerical), static zero mode not normalizable |
+| GGS09a | D = 4: count for γ₁ ≠ 0 by the nodal theorem; for γ₁ = 0 an expectation "by continuity" |
+| GGS09c | D = 4: critical class by a family of static solutions and Amann–Quittner (1995, unread); by the printed definitions it contains the uncharged symmetric wormhole |
+| CPS20; thesis App. D.2 | D = 4: a Sturm-theorem sketch for each γ₁ including γ₁ = 0; theorems cited, not read |
+
+**Verdict.** No paper read proves the count for any D > 4. One work, the thesis, argues it, with a numerical step and an
+acceptance. No other record in the 577 re-screened records, the 362 additional records or the other trails states or argues it.
+This is a statement about the lists searched, not about the literature, and not a novelty claim.
+
+**Discrepancies reported, not corrected.** Thesis Chapter 5 says D.1 proves the unique eigenvalue (D.1 gives numerical evidence
+for uniqueness); CPP19 says GGS09a proves the count for the symmetric operator (GGS09a expects it); GGS09c property (iii) prints
+"x > n" for a family on [−n, ∞); #27's conclusion C03 does not mention the thesis; `one_mode.md` said "two searches".
+
+**Not done.** Amann–Quittner, Weidmann Theorem 14.8 and Simon Theorem 3.4 unread (publisher 403 or landing page); the rest of the
+thesis (Chapters 2–4, 6, Appendices E, F) unread; 24 of the 33 T-tier records judged from title and abstract. Follow-up tasks are
+in `one_mode_prior23.md`.

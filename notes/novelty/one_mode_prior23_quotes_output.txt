@@ -1,0 +1,60 @@
+controls: planted quote found at its line, changed word not found, ligature page matched, hyphen joined
+GGS09a     0806.0608        sha256 294238b8b3480055... ok
+GGS09c     0906.0420        sha256 175ce2e9bd20f674... ok
+CPS20      1911.13103       sha256 8596388d97eafbab... ok
+CPP19      1805.02602       sha256 7571b237a32ca5a2... ok
+TS13       1309.2058        sha256 55475e356b763e23... ok
+BFZ11      1109.6576        sha256 193702fa85c8e9c0... ok
+BKZ12      1205.2224        sha256 baf134af9f85a313... ok
+KI03       hep-th/0305147   sha256 3f288a8590dbc5ff... ok
+GHI04      hep-th/0409307   sha256 ed0a8bba9bea5ba4... ok
+Kimura17   1706.01447       sha256 de81a269ccfa5d12... ok
+Bron18     1802.00098       sha256 460d09a93b8d1848... ok
+S2610      2610.38659       sha256 28b1856e339dca17... ok
+S2611      2611.00541       sha256 777e1183a83d7c04... ok
+Dz13       1309.2448        sha256 1d82a1e7a0bc7b25... ok
+Cremona21  cremona-thesis   sha256 fe1f034da1b42c1c... ok
+
+id   source     location          quote (leading 60 characters of the source form)
+Q01 GGS09a     line 78                      possess precisely one unstable, exponentially in time growin
+Q02 GGS09a     line 746                     that $H$ possesses exactly one bound state
+Q03 GGS09a     line 752                     Nevertheless, we may still expect the existence of a unique 
+Q04 GGS09c     line 626                     so the above argument based on the nodal theorem does not di
+Q05 GGS09c     line 626                     It then follows from the results in Ref. \cite{hApQ95} that 
+Q06 GGS09c     line 626                     (iii) $f_n$ has exactly one zero on the interval $x > n$
+Q07 GGS09c     line 78                      We prove that all subcritical and all critical solutions pos
+Q08 CPS20      line 697                     it follows that for each $\gamma_1$ including $\gamma_1 = 0$
+Q09 CPS20      line 697                     which is not normalizable but still has a single zero
+Q10 CPS20      line 111                     eventually showing that the wormhole under consideration is 
+Q11 CPS20      line 692                     Let us now sketch some spectral features
+Q12 CPP19      line 693                     In \cite{Gon} the linear instability of the general Bronniko
+Q13 TS13       line 642                     find them in any dimension $n$. There exists one negative ei
+Q14 TS13       line 749                     we showed that the solutions have one negative mode
+Q15 BFZ11      line 256                     we prove the instability of all static solutions with
+Q16 S2610      line 75                      in four dimensions it possesses a single exponentially growi
+Q17 S2610      line 76                      The instability persists for the higher-dimensional generali
+Q18 S2611      line 187                     The inequality is strict because a threshold state does not 
+Q19 Cremona21  pdf page 114 (printed 114)   In Appendix D.1 we prove the following facts which are valid
+Q20 Cremona21  pdf page 216 (printed 216)   Hereafter we will prove analytically that H actually possess
+Q21 Cremona21  pdf page 217 (printed 217)   there is numerical evidence that H has just one eigenvalue
+Q22 Cremona21  pdf page 217 (printed 217)   and (D.7) cannot be applied
+Q23 Cremona21  pdf page 214 (printed 214)   is the number of zeroes of
+Q24 Cremona21  pdf page 217 (printed 217)   for many values of d between 3 and 499
+Q25 Cremona21  pdf page 217 (printed 217)   Let us accept Eq. (D.17) in any dimension
+Q26 Cremona21  pdf page 232 (printed 232)   from now on we accept this result as true
+Q27 Cremona21  pdf page 13 (printed 13)     and proved that it is linearly unstable, in any dimension, u
+Q28 Cremona21  pdf page 227 (printed 227)   one can prove that the operator H has exactly one negative
+Q29 Cremona21  pdf page 221 (printed 221)   for all the tested values of d
+Q30 Cremona21  pdf page 221 (printed 221)   has just one zero (the point x = 0)
+Q31 Cremona21  pdf page 213 (printed 213)   The forthcoming statements are extracted from Refs.
+Q32 CPS20      line 826                     Due to general facts on Schr\"odinger operators~\cite{Ber}, 
+Q33 Cremona21  pdf page 166 (printed 166)   we can profit from the discussion in Appendices D.1 and E.1 
+Q34 S2610      line 62                      Besides the ordinary unstable mode of the static wormhole, r
+Q35 Dz13       line 1324                    (a) the single unstable mode of the static wormhole,
+Q36 Dz13       line 1337                    as expected, there is a normalizable unstable mode in the st
+Q37 Dz13       line 1276                    which is, however, not normalizable.
+Q38 CPP19      line 1162                    in \cite{Gon} it is proved that the discrete spectrum of $\H
+Q39 Kimura17   line 425                     if $h_1(x_2 - x_1) \ge \pi/2$, there exists at least one bou
+record notes/novelty/one_mode_prior23.md: 39 of 39 quote ids cited
+
+all checks pass

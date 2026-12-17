@@ -1,0 +1,84 @@
+# Re-screen of #27's stored INSPIRE JSON for mode-count content (#23)
+# raw27 = I27-negative-mass-sprite3 ; mutation = None
+
+## Planted records (P) and negative controls (N)
+ok    P1 lands in T1, expected T1  [Exactly one unstable mode of D-dimensional Ellis wormholes]
+ok    P2 lands in T1, expected T1  [S-deformation for phantom wormholes in higher dimensions]
+ok    P3 lands in T1, expected T1  [A Darboux transformation of the radial master equation]
+ok    P4 lands in T4, expected T4  [Counting unstable modes of scalar-field spacetimes by the Mo]
+ok    P5 lands in T2, expected T2  [On the instability of charged wormholes supported by a ghost]
+ok    N1 lands in None, expected None  [Numerical evolution of a boson star in 3+1 dimensions]
+ok    N2 lands in T3, expected T3  [A ghost scalar with a nodal pattern under dimensional reduct]
+ok    N3 lands in None, expected None  [Traversability of the Ellis wormhole]
+ok    N4 lands in None, expected None  [Nodal domains of a random wave]
+
+## Real records that must land where their abstracts put them
+ok    K 787230 lands in T2, expected T2  [Instability of wormholes supported by a ghost scalar field. I. Linear ]
+ok    K 1253353 lands in T1, expected T1  [Wormholes in higher dimensional space-time: Exact solutions and their ]
+ok    K 822042 lands in T2, expected T2  [On the instability of charged wormholes supported by a ghost scalar fi]
+
+## Sizes of the stored sets (as recorded in #27)
+ok    S TS13: 65 distinct records, expected 65
+ok    S GGS09a: 251 distinct records, expected 251
+ok    S GGS09b: 163 distinct records, expected 163
+ok    S EST13: 242 distinct records, expected 242
+ok    S distinct records in all stored JSON: 577, expected 577
+     wormhole-side union 308, EST13 242, overlap 0
+
+## Counts over the 577 stored records (title + leading abstract)
+flag counts: WH 306, COUNT 18, METHOD 19, DIM 147, STAB 245
+tiers: T1 3, T2 10, T3 9, T4 1
+
+## T1  (3 records)
+ 1253353 1309.2058        2013-09-09 [COUNT/DIM] GGS09a,GGS09b,id,s: Wormholes in higher dimensional space-time: Exact solutions and their linear stability analysis
+ 1600650 -                2017       [COUNT/DIM] GGS09a,GGS09b,TS13,s: Rotating Wormholes
+ 3220189 2610.38659       2026-10-28 [METHOD/DIM] GGS09a,GGS09b,TS13,meta,s: Exact Rotating Wormholes in Five Dimensions and Their Exceptional-Point Instability
+
+## T2  (10 records)
+  787230 0806.0608                   [COUNT] id: Instability of wormholes supported by a ghost scalar field. I. Linear stability analysis
+  822042 0906.0420        2009-06    [COUNT] GGS09a,GGS09b,meta: On the instability of charged wormholes supported by a ghost scalar field
+ 1318825 1409.6978        2014-09-24 [COUNT] GGS09a,GGS09b: Boson Stars with Nontrivial Topology
+ 1355205 1503.06386       2015-03-22 [COUNT] GGS09a,GGS09b: Collisional Penrose process in a rotating wormhole spacetime
+ 1748182 1908.02012       2019-08-06 [COUNT] GGS09a,GGS09b: Spherically Symmetric Black Holes and Wormholes in Hybrid Metric-Palatini Gravity
+ 1767655 1911.13103       2019-11-29 [COUNT] GGS09a,GGS09b,TS13,meta,s: Gauge-invariant spherical linear perturbations of wormholes in Einstein gravity minimally coupled to a se
+ 3208591 2609.33511       2026-09-27 [COUNT] GGS09a: Polar-metric/axial-gauge perturbations of the Maldacena-Milekhin-Popov wormhole
+ 3212631 2610.09847       2026-10-07 [COUNT/METHOD] GGS09a: Axial-metric/polar-gauge perturbations of the Maldacena-Milekhin-Popov wormhole
+ 3232246 2611.28523       2026-11-21 [COUNT/METHOD] GGS09a: Radial stability of nonlinearly scalarized black holes in Einstein-phantom scalar-Gauss-Bonnet theory
+ 3242515 2612.20890       2026-12-13 [COUNT] GGS09a,meta: Stability of wormholes and black universes supported by trapped ghosts
+
+## T3  (9 records)
+  560457 hep-th/0107180   2001-07    [METHOD] s: The Large M limit of noncommutative open strings at strong coupling
+  929989 1109.6576        2011-09    [METHOD] GGS09a: On the stability of scalar-vacuum space-times
+ 1268965 1312.3539        2013-12-12 [METHOD] GGS09a,GGS09b: Hairy Wormholes and Bartnik-McKinnon Solutions
+ 1651781 1802.00098       2018-01-31 [METHOD] GGS09a: Scalar fields as sources for wormholes and regular black holes
+ 3211567 2610.04960       2026-10-04 [METHOD] EST13,meta,s: Polyakov backreaction in large D discretely self-similar collapse
+ 3221586 2611.00541       2026-10-31 [METHOD] GGS09a,GGS09b: Exact scalarization thresholds and onset laws for a nonminimally coupled scalar field on the Ellis wormho
+ 3225530 2611.08322       2026-11-05 [METHOD] GGS09a,GGS09b,meta: Instabilities of Simpson-Visser black bounces sourced by a phantom scalar and nonlinear electrodynamics
+ 3231180 2611.24965       2026-11-13 [METHOD] GGS09a,GGS09b: Exact ultrastatic multi-throat wormholes: Geometry, energy conditions, and optical cavities
+ 3229947 2611.19808       2026-11-15 [METHOD] GGS09a: Multi-throat generalized Ellis--Bronnikov wormholes with asymptotic string-cloud behavior
+
+## T4  (1 records)
+ 2676893 -                2019       [COUNT/DIM] EST13,s: Aspects of linearized perturbations of black holes and flat black strings
+
+## Additional records from #23's own queries, not in #27's 577: 362 distinct
+tiers: T1 2, T2 5, T3 2, T4 1
+
+## additional T1  (2 records)
+ 1787132 -                2020-04-25 [COUNT/DIM] A08: The projective to Einstein correspondence and a kink on a wormhole
+ 1852143 -                2021-03-05 [METHOD/DIM] B02,B03,B09: On the Linear Instability of Higher Dimensional Wormholes Supported by Self-interacting Phantom Scalar Fi
+
+## additional T2  (5 records)
+ 1705990 1811.12690       2018-11-30 [COUNT] B09: Euclidean axion wormholes have multiple negative modes
+ 1751224 1908.09650       2019-08-23 [COUNT] A08: The $\phi^4$ Kink on a Wormhole Spacetime
+ 2737315 2312.08971       2023-12-14 [COUNT] A07,B09: Stability of axion-dilaton wormholes
+ 2973126 2509.19822       2025-09-24 [COUNT] C03: Axion boson stars with wormhole topology
+ 3215967 2610.23497       2026-10-16 [COUNT] B09: Can coupled thawing quintessence reproduce DESI DR2? A test with two potentials
+
+## additional T3  (2 records)
+  805903 0812.4037        2008-12    [METHOD] C05,C09: The induced Cosmological Constant as a tool for exploring geometries
+  812753 0902.1087        2009-02    [METHOD] C05,C09: Naked Singularity in a Modified Gravity Theory
+
+## additional T4  (1 records)
+ 1199262 1211.1801        2012-11    [COUNT/METHOD/DIM] B03: Classical stability of black holes under massless Dirac perturbations
+
+all checks passed
