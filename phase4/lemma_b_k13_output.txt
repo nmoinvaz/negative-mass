@@ -1,0 +1,144 @@
+== alg: Clifford relations and the identities for A_i = (1/2) K_ij gamma^j gamma^0
+  [PASS] {gamma^i, gamma^j} = 2 delta^ij
+  [PASS] {gamma^0, gamma^j} = 0, (gamma^0)^2 = -1
+  [PASS] gamma^j Hermitian, gamma^0 anti-Hermitian
+  [PASS] (c.gamma)^2 = |c|^2
+  [PASS] Gamma Gamma^H = 3 (Gamma = (gamma^1, gamma^2, gamma^3))
+  [PASS] A_i Hermitian (symbolic K)
+  [PASS] sum_i |A_i eps|^2 = (1/4) |K|_F^2 |eps|^2: residual 0
+  [PASS] xi^j = <eps, gamma^0 gamma^j eps> is real
+  [PASS] Re<eps, A_i eps> = -(1/2) K_ij xi^j
+  [PASS] xi^j = -2 Im(a^H sigma_j b)
+  [PASS] |eps|^4 - |xi|^2 = (|a|^2 - |b|^2)^2 + 4 (Re a^H b)^2 >= 0: residual 0
+== kato: the refined Kato inequality for nabla~ eps in ker Gamma, with the K shift
+  [PASS] ker Gamma has complex dimension 8 (of 12): 8
+  [PASS] |P_ker X_c|^2 = (2/3) |X_c|^2 (400 random eps, c): max dev 4.4e-15
+  [PASS] sharp: T = P_ker X_c gives sum (Re<eps^,T_i>)^2 / |T|^2 = 2/3: max 0.666666666666667 min 0.666666666666666
+  [PASS] random T in ker Gamma: sum (Re<eps^,T_i>)^2 / |T|^2 <= 2/3: max 0.527199882563
+  [PASS] |q| <= (1/2) |K|_op u (4000 random): max ratio 0.985403
+  [PASS] |nabla~ eps|^2 >= (3/2) |nabla u - q|^2 (4000 random): max (rhs - lhs) 7.99e-15
+  [PASS] |nabla~ eps|^2 >= (3/2)(1-s)(|nabla u|^2 - k^2 u^2 / s), k = |K|_op / 2: max (rhs - lhs) -2.59e-01
+  [PASS] |q| = (1/2) |K|_op u is attained (eps = (1,0,i,0), K = e_z e_z): |q| / (0.5|K|_op u) = 1.000000000000
+== opt: the choices of s and t
+  [PASS] f'(s*) = 0 at s* = sqrt B / (sqrt A + sqrt B): f'(s*) = 0
+  [PASS] f(s*) = (sqrt A + sqrt B)^2: residual 0
+  [PASS] (1 - s*)/s* = sqrt(A/B): residual 0
+  [PASS] f'' > 0 on (0,1)
+  [PASS] numeric minimum over s = (sqrt A + sqrt B)^2 (300 random A, B): max rel dev 2.5e-14
+  [PASS] coefficient of ||v||_6^2 vanishes at 1 + t = 1/kappa(s): 0
+  [PASS] 1 + 1/t = 1/(1 - kappa)
+  [PASS] |a-b|^2 - (1-s)|a|^2 + ((1-s)/s)|b|^2 = (s a - b)^2 / s
+  [PASS] (1+1/t) + (1+t) v^2 - (1+v)^2 = (t v - 1)^2 / t
+== chain: Young, Hoelder, Sobolev and the t split against the exact minimum on flat R^3 (S = S0)
+  [PASS] planted minimum -4 pi a_s C (s = 0.5, C = 0.05, k^2 amplitude 0.0): FEM -3.74996468e-02 exact -3.75000000e-02 rel 9.4e-06
+  [PASS] planted minimum -4 pi a_s C (s = 0.7, C = 0.2, k^2 amplitude 0.02): FEM -8.99991323e-02 exact -9.00000000e-02 rel 9.6e-06
+  [PASS] planted minimum -4 pi a_s C (s = 0.3, C = 0.1, k^2 amplitude 0.01): FEM -1.04999000e-01 exact -1.05000000e-01 rel 9.5e-06
+  shape (w, k^2)     | kappa_K | s      | kappa(s) | -F_min      | bound       | -F_min / bound
+  gauss/gauss        |  0.1000 | 0.0000 |   0.1000 |  1.9165e-01 |  1.9316e-01 | 0.99215
+  gauss/gauss        |  0.1000 | 0.0200 |   0.1020 |  1.9205e-01 |  1.9360e-01 | 0.99199
+  gauss/gauss        |  0.1000 | 0.3000 |   0.1000 |  1.3415e-01 |  1.3521e-01 | 0.99215
+  gauss/gauss        |  0.1000 | 0.3640 |   0.1018 |  1.2427e-01 |  1.2528e-01 | 0.99201
+  gauss/gauss        |  0.1000 | 0.8000 |   0.1000 |  3.8329e-02 |  3.8632e-02 | 0.99215
+  gauss/gauss        |  0.1000 | 0.9493 |   0.1463 |  1.4930e-02 |  1.5107e-02 | 0.98827
+  gauss/gauss        |  0.5000 | 0.0000 |   0.5000 |  1.6504e+00 |  1.7384e+00 | 0.94937
+  gauss/gauss        |  0.5000 | 0.0200 |   0.5102 |  1.6821e+00 |  1.7747e+00 | 0.94783
+  gauss/gauss        |  0.5000 | 0.3000 |   0.5000 |  1.1553e+00 |  1.2169e+00 | 0.94937
+  gauss/gauss        |  0.5000 | 0.2239 |   0.5167 |  1.3656e+00 |  1.4423e+00 | 0.94684
+  gauss/gauss        |  0.5000 | 0.8000 |   0.5000 |  3.3009e-01 |  3.4769e-01 | 0.94937
+  gauss/gauss        |  0.9000 | 0.0000 |   0.9000 |  1.2087e+01 |  1.5646e+01 | 0.77254
+  gauss/gauss        |  0.9000 | 0.0200 |   0.9184 |  1.4129e+01 |  1.9166e+01 | 0.73718
+  gauss/gauss        |  0.9000 | 0.3000 |   0.9000 |  8.4610e+00 |  1.0952e+01 | 0.77254
+  gauss/gauss        |  0.9000 | 0.2105 |   0.9434 |  1.5205e+01 |  2.2881e+01 | 0.66453
+  gauss/gauss        |  0.9000 | 0.8000 |   0.9000 |  2.4174e+00 |  3.1292e+00 | 0.77254
+  gauss/gauss        |  0.9900 | 0.0000 |   0.9900 |  4.6083e+01 |  1.7211e+02 | 0.26776
+  gauss/gauss        |  0.9900 | 0.3000 |   0.9900 |  3.2258e+01 |  1.2047e+02 | 0.26776
+  gauss/gauss        |  0.9900 | 0.2615 |   0.9976 |  4.3361e+01 |  5.3026e+02 | 0.08177
+  gauss/gauss        |  0.9900 | 0.8000 |   0.9900 |  9.2166e+00 |  3.4421e+01 | 0.26776
+  shell/gauss        |  0.1000 | 0.0000 |   0.1000 |  2.0194e-01 |  2.0753e-01 | 0.97308
+  shell/gauss        |  0.1000 | 0.0200 |   0.1020 |  2.0228e-01 |  2.0800e-01 | 0.97249
+  shell/gauss        |  0.1000 | 0.3000 |   0.1000 |  1.7844e-01 |  1.8282e-01 | 0.97608
+  shell/gauss        |  0.1000 | 0.2889 |   0.1001 |  1.8284e-01 |  1.8729e-01 | 0.97624
+  shell/gauss        |  0.1000 | 0.8000 |   0.1000 |  6.9182e-02 |  7.0113e-02 | 0.98673
+  shell/gauss        |  0.1000 | 0.9525 |   0.1514 |  2.1144e-02 |  2.1881e-02 | 0.96632
+  shell/gauss        |  0.5000 | 0.0000 |   0.5000 |  1.4967e+00 |  1.8678e+00 | 0.80132
+  shell/gauss        |  0.5000 | 0.0200 |   0.5102 |  1.5153e+00 |  1.9067e+00 | 0.79476
+  shell/gauss        |  0.5000 | 0.3000 |   0.5000 |  1.3586e+00 |  1.6454e+00 | 0.82571
+  shell/gauss        |  0.5000 | 0.3032 |   0.5000 |  1.3490e+00 |  1.6344e+00 | 0.82534
+  shell/gauss        |  0.5000 | 0.8000 |   0.5000 |  5.7100e-01 |  6.3101e-01 | 0.90489
+  shell/gauss        |  0.5000 | 0.6162 |   0.5714 |  1.5509e+00 |  1.7043e+00 | 0.91001
+  shell/gauss        |  0.9000 | 0.0000 |   0.9000 |  5.2169e+00 |  1.6810e+01 | 0.31035
+  shell/gauss        |  0.9000 | 0.0200 |   0.9184 |  5.4517e+00 |  2.0592e+01 | 0.26475
+  shell/gauss        |  0.9000 | 0.3000 |   0.9000 |  5.2713e+00 |  1.4808e+01 | 0.35597
+  shell/gauss        |  0.9000 | 0.2996 |   0.9000 |  5.2768e+00 |  1.4820e+01 | 0.35605
+  shell/gauss        |  0.9000 | 0.8000 |   0.9000 |  3.1831e+00 |  5.6791e+00 | 0.56050
+  shell/gauss        |  0.9000 | 0.6792 |   0.9603 |  1.0221e+01 |  2.5523e+01 | 0.40047
+  shell/gauss        |  0.9900 | 0.0000 |   0.9900 |  7.2739e+00 |  1.8491e+02 | 0.03934
+  shell/gauss        |  0.9900 | 0.3000 |   0.9900 |  7.8812e+00 |  1.6289e+02 | 0.04838
+  shell/gauss        |  0.9900 | 0.8000 |   0.9900 |  6.7959e+00 |  6.2470e+01 | 0.10879
+  shell/gauss        |  0.9900 | 0.8184 |   0.9923 |  5.9288e+00 |  7.2677e+01 | 0.08158
+  narrow/wide        |  0.1000 | 0.0000 |   0.1000 |  5.7494e-02 |  5.7948e-02 | 0.99215
+  narrow/wide        |  0.1000 | 0.0200 |   0.1020 |  5.7615e-02 |  5.8080e-02 | 0.99199
+  narrow/wide        |  0.1000 | 0.3000 |   0.1000 |  2.1735e-01 |  2.3121e-01 | 0.94002
+  narrow/wide        |  0.1000 | 0.3887 |   0.1033 |  1.5508e-01 |  1.6571e-01 | 0.93588
+  narrow/wide        |  0.1000 | 0.8000 |   0.1000 |  1.5287e-01 |  1.5685e-01 | 0.97462
+  narrow/wide        |  0.1000 | 0.5745 |   0.1208 |  4.6253e-01 |  4.7109e-01 | 0.98184
+  narrow/wide        |  0.5000 | 0.0000 |   0.5000 |  4.9513e-01 |  5.2153e-01 | 0.94937
+  narrow/wide        |  0.5000 | 0.0200 |   0.5102 |  5.0463e-01 |  5.3240e-01 | 0.94783
+  narrow/wide        |  0.5000 | 0.3000 |   0.5000 |  1.3534e+00 |  2.0809e+00 | 0.65039
+  narrow/wide        |  0.5000 | 0.3841 |   0.5150 |  9.8891e-01 |  1.5564e+00 | 0.63537
+  narrow/wide        |  0.5000 | 0.8000 |   0.5000 |  1.1566e+00 |  1.4116e+00 | 0.81937
+  narrow/wide        |  0.5000 | 0.6163 |   0.5713 |  3.4729e+00 |  4.0638e+00 | 0.85460
+  narrow/wide        |  0.9000 | 0.0000 |   0.9000 |  3.6261e+00 |  4.6938e+00 | 0.77253
+  narrow/wide        |  0.9000 | 0.0200 |   0.9184 |  4.2387e+00 |  5.7499e+00 | 0.73717
+  narrow/wide        |  0.9000 | 0.3000 |   0.9000 |  3.5853e+00 |  1.8728e+01 | 0.19144
+  narrow/wide        |  0.9000 | 0.3090 |   0.9003 |  3.4642e+00 |  1.8104e+01 | 0.19135
+  narrow/wide        |  0.9000 | 0.8000 |   0.9000 |  4.4760e+00 |  1.2705e+01 | 0.35232
+  narrow/wide        |  0.9900 | 0.0000 |   0.9900 |  1.3824e+01 |  5.1632e+01 | 0.26775
+  narrow/wide        |  0.9900 | 0.3000 |   0.9900 |  4.5747e+00 |  2.0601e+02 | 0.02221
+  narrow/wide        |  0.9900 | 0.3086 |   0.9903 |  4.4441e+00 |  2.0587e+02 | 0.02159
+  narrow/wide        |  0.9900 | 0.8000 |   0.9900 |  6.7112e+00 |  1.3975e+02 | 0.04802
+  wide/narrow        |  0.1000 | 0.0000 |   0.1000 |  9.5823e-01 |  9.6581e-01 | 0.99215
+  wide/narrow        |  0.1000 | 0.0200 |   0.1020 |  9.6024e-01 |  9.6800e-01 | 0.99199
+  wide/narrow        |  0.1000 | 0.3000 |   0.1000 |  4.6909e-01 |  4.8541e-01 | 0.96638
+  wide/narrow        |  0.1000 | 0.2677 |   0.1005 |  4.6996e-01 |  4.8780e-01 | 0.96343
+  wide/narrow        |  0.1000 | 0.8000 |   0.1000 |  4.4928e-02 |  4.7904e-02 | 0.93788
+  wide/narrow        |  0.1000 | 0.5955 |   0.1174 |  6.0943e-02 |  6.5079e-02 | 0.93645
+  wide/narrow        |  0.5000 | 0.0000 |   0.5000 |  8.2522e+00 |  8.6922e+00 | 0.94937
+  wide/narrow        |  0.5000 | 0.0200 |   0.5102 |  8.4104e+00 |  8.8733e+00 | 0.94783
+  wide/narrow        |  0.5000 | 0.3000 |   0.5000 |  3.3612e+00 |  4.3687e+00 | 0.76937
+  wide/narrow        |  0.5000 | 0.3287 |   0.5019 |  3.4137e+00 |  4.3714e+00 | 0.78092
+  wide/narrow        |  0.5000 | 0.8000 |   0.5000 |  2.8043e-01 |  4.3114e-01 | 0.65044
+  wide/narrow        |  0.5000 | 0.7788 |   0.5013 |  2.8958e-01 |  4.4367e-01 | 0.65269
+  wide/narrow        |  0.9000 | 0.0000 |   0.9000 |  6.0436e+01 |  7.8230e+01 | 0.77254
+  wide/narrow        |  0.9000 | 0.0200 |   0.9184 |  7.0646e+01 |  9.5832e+01 | 0.73718
+  wide/narrow        |  0.9000 | 0.3000 |   0.9000 |  1.1069e+01 |  3.9319e+01 | 0.28152
+  wide/narrow        |  0.9000 | 0.2960 |   0.9001 |  1.0991e+01 |  3.9364e+01 | 0.27921
+  wide/narrow        |  0.9000 | 0.8000 |   0.9000 |  8.0965e-01 |  3.8802e+00 | 0.20866
+  wide/narrow        |  0.9900 | 0.0000 |   0.9900 |  2.3042e+02 |  8.6053e+02 | 0.26776
+  wide/narrow        |  0.9900 | 0.3000 |   0.9900 |  1.5089e+01 |  4.3250e+02 | 0.03489
+  wide/narrow        |  0.9900 | 0.3444 |   0.9987 |  1.7334e+01 |  3.2176e+03 | 0.00539
+  wide/narrow        |  0.9900 | 0.8000 |   0.9900 |  1.1121e+00 |  4.2682e+01 | 0.02605
+  [PASS] -F_min <= bound at every tested (shape, kappa_K, s): max ratio 0.992153
+== split: minimal weight w = max(0, |J| - mu)
+  [PASS] min over splits of mu_- + |J_-| = max(0, |J| - mu) (300 random (mu, J)): max dev 1.5e-12
+  [PASS] mu |eps|^2 - J.xi >= -w |eps|^2 (20000 random): min (T + w u^2)/u^2 = 8.436e-03
+all checks passed
+exit 0
+
+== selftest (python phase4/lemma_b_k13.py --selftest, 2026-12-17, one process per mutation)
+  base            exit 0
+  mutate kfac       exit 1  fired: sum_i |A_i eps|^2 = (1/4) |K|_F^2 |eps|^2; Re<eps, A_i eps> = -(1/2) K_ij xi^j
+  mutate gsign      exit 1  fired: {gamma^i, gamma^j} = 2 delta^ij; gamma^j Hermitian, gamma^0 anti-Hermitian; (c.gamma)^2 = |c|^2; A_i Hermitian (symbolic K); sum_i |A_i eps|^2 = (1/4)
+  mutate xisign     exit 1  fired: Re<eps, A_i eps> = -(1/2) K_ij xi^j
+  mutate causal     exit 1  fired: |eps|^4 - |xi|^2 = (|a|^2 - |b|^2)^2 + 4 (Re a^H b)^2 >= 0
+  mutate ker        exit 1  fired: |P_ker X_c|^2 = (2/3) |X_c|^2 (400 random eps, c); sharp; |nabla~ eps|^2 >= (3/2) |nabla u - q|^2 (4000 random)
+  mutate plainkato  exit 1  fired: random T in ker Gamma; |nabla~ eps|^2 >= (3/2) |nabla u - q|^2 (4000 random); |nabla~ eps|^2 >= (3/2)(1-s)(|nabla u|^2 - k^2 u^2 / s), k = |K|_op / 2
+  mutate qbig       exit 1  fired: |q| <= (1/2) |K|_op u (4000 random); |q| = (1/2) |K|_op u is attained (eps = (1,0,i,0), K = e_z e_z)
+  mutate young      exit 1  fired: f'(s*) = 0 at s* = sqrt B / (sqrt A + sqrt B); f(s*) = (sqrt A + sqrt B)^2; (1 - s*)/s* = sqrt(A/B)
+  mutate tcoef      exit 1  fired: coefficient of ||v||_6^2 vanishes at 1 + t = 1/kappa(s); 1 + 1/t = 1/(1 - kappa)
+  mutate dropden    exit 1  fired: -F_min <= bound at every tested (shape, kappa_K, s)
+  mutate nok2       exit 1  fired: -F_min <= bound at every tested (shape, kappa_K, s)
+  mutate kappa_sum  exit 1  fired: -F_min <= bound at every tested (shape, kappa_K, s)
+  mutate fem_a      exit 1  fired: planted minimum -4 pi a_s C (s = 0.5, C = 0.05, k^2 amplitude 0.0); planted minimum -4 pi a_s C (s = 0.7, C = 0.2, k^2 amplitude 0.02); planted minimu
+  mutate w_bad      exit 1  fired: min over splits of mu_- + |J_-| = max(0, |J| - mu) (300 random (mu, J))
+selftest: base passes, every mutation exits 1
