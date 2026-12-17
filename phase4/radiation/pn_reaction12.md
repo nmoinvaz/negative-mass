@@ -50,8 +50,10 @@ For random positive m_1, m_2 (ratio 0.2 to 5), random geometry (3D x and v), G =
 
 Pass: 12 random trials; in each, the log2-slope of ρ between consecutive ε values is ≥ 7.5 for the three finest
 pairs, and ρ(1/256) ≤ 1e-13. Mutations (`--mutate=`, each must
-exit 1 with slope < 7.5): `acc1pn` (one 1PN coefficient 5 → 6), `acc25` (one 2.5PN coefficient +1/15), `acc35` (3992/105
-→ 3993/105), `cmq` (Q's 2.5PN 4/5 → 5/5), `cmA35` (A's 366/35 → 367/35), `drop_repair` (leave one r^6 term as printed).
+exit 1 with slope < 7.5): `acc1pn` (one 1PN coefficient 5 → 6), `acc25` (one 2.5PN coefficient +1/15), `acc35` (the 3992/105
+coefficient doubled), `cmq` (Q's 2.5PN 4/5 → 5/5), `cmA35` (A's 366/35 → 367/35), `drop_repair` (leave one r^6 term as printed).
+`acc35_tiny` (a 1/105 change of that coefficient) is a resolution probe: it exits 0, so P1 does not resolve a 3.5PN
+coefficient error of 1/105. Corrected 2026-12-17: an earlier text of this paragraph described `acc35` as 3992/105 → 3993/105.
 
 ## 4. P2: positive-mass circular binary loses energy at the 1PN-corrected quadrupole rate
 
@@ -233,6 +235,9 @@ conservative error of the E = 0 start is ~430 L₀ in d̈. The from-rest runs ar
 t1 ruled: close with this result; do not type the 4PN equations; do not start the from-rest runs, because the conservative
 offset of 6.2 item 3 (~430 L₀ in d̈) would dominate them. "Not run" is not "passed": the from-rest table, η(τ), the radiated
 energy against `backreaction_toy.py` and the scaling to Shirokov's m/d = 1.43e-3 do not exist.
+
+Acceptance and control tables of the closing comment: `pn_reaction12_table_output.txt`, from `pn_reaction12_table.py
+<RAW>/I12-rpi5/checks` (P2n logs regenerated 2026-12-17 with the slope test; the first P2n logs predate it).
 
 ### 7.1 Verdict
 
