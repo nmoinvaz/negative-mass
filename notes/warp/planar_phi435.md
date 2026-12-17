@@ -112,7 +112,8 @@ which (i)–(iv) contradict. ∎
    Titchmarsh-type statement: near a corner of supp K the integral defining Φ sees only the corner square, and there the
    integrand keeps one sign. The linear analogue for data that change sign infinitely often at the corner is
    Titchmarsh's convolution theorem (E. C. Titchmarsh, *The zeros of certain integral functions*, Proc. London Math.
-   Soc. (2) 25 (1926) 283–302 *(unverified)*); Corollary A2 of #170 uses Paley–Wiener instead.
+   Soc. (2) 25 (1926) 283–302, doi:10.1112/plms/s2-25.1.283; title, volume and pages checked against the publisher's DOI
+   record, the paper itself not read here); Corollary A2 of #170 uses Paley–Wiener instead.
 2. "Keeps one sign near the end of its support" fails only for functions whose sign changes accumulate at that end,
    such as e^{−1/x} sin(1/x) near 0. The data of #170 keep one sign at the corners listed in Corollary C2; other data
    have to be checked case by case.
@@ -241,3 +242,57 @@ three amplitudes, and the two forms of Φ of Lemma 3 against each other).
 #170 Theorem A used in Corollary C1. Quadrature and DOP853 errors are spreads over two resolutions, not enclosures.
 
 *Not claimed:* anything about data with wild corners beyond Corollary H2 (conjecture); exact L′ ≡ 0 on an interval.
+
+## 7. Proposed replacement text for `planar_equal_limits.md` (not applied)
+
+**§10, task 1, replace by:**
+
+> 1. *Partly done by #435* ([`planar_phi435.md`](planar_phi435.md)). Φ′ ≡ 0 forces K ≡ 0 at every amplitude when, at
+>    the corner (h₁, j₀) of supp K, H′ and J (or, if ΔH = 0, H and J′) keep one sign, or at the corner (h₀, j₁), H and
+>    J′ (or, if ΔJ = 0, H′ and J) do (Theorem C), and when ΔH = 0, ΔJ ≠ 0, ΔJ ∫H dp ≥ 0, or the mirror (Corollary H2),
+>    **proved**. Left open: data whose sign changes accumulate at both corners and that meet ∫(e^{2ΔJ H} − 1) dp = 0
+>    (or the mirror), for instance by a finite-amplitude form of Titchmarsh's convolution theorem; and whether L′ ≡ 0 on
+>    an interval is exactly attainable (**not decided**).
+
+**Status text that changes:**
+
+- §2, last sentence after Corollary A2 ("For finite amplitude the statement Φ′ ≡ 0 ⇒ K ≡ 0 is **not decided**."):
+  "At finite amplitude Φ′ ≡ 0 ⇒ K ≡ 0 is **proved** for data that keep one sign near one corner of supp K and for
+  ΔH = 0, ΔJ ∫H ≥ 0 or the mirror ([`planar_phi435.md`](planar_phi435.md), Theorem C, Corollary H2); it is **not
+  decided** for data whose sign changes accumulate at both corners. The example of §4 has a global chart for no ε."
+- Answer (a), after "so no such family has a global chart.": "At finite amplitude the same holds for data that keep one
+  sign near one corner of supp K, in particular for the data of §4 at every ε (#435, Theorem C, **proved**)."
+- §4, "The chart of the corrected data is a slab chart", after "so by Proposition 2 and Theorem A (ii) the chart is not
+  global": "(at every ε and for every correction supported in [5, 9]: Theorem C (iii) of
+  [`planar_phi435.md`](planar_phi435.md) gives Φ < 0 near s = 7/√2, **proved**)".
+- §6, "Assumed, not tested", item 5, replace by: "A global chart for the corrected data is excluded at every ε by
+  Theorem C (iii) of [`planar_phi435.md`](planar_phi435.md) (**proved**; the correction does not touch the corner
+  (0, 7)); the numerical θ_∞ at ε = 0.05 (both signs, ±1.16e-2 ≈ 4.6 ε²) agrees."
+- §6, "Not claimed": replace "anything about finite-amplitude Φ′ ≡ 0" by "finite-amplitude Φ′ ≡ 0 for data whose sign
+  changes accumulate at both corners (#435)".
+
+**Suggested for `planar_closure.md` §5 (not part of this task's files):** in the row "global PG chart for K of both
+signs", append "; none at any amplitude for data with ΔHΔJ = 0 that keep one sign near one corner of supp K (#435)";
+in the row "equal limits (L2) for every t ∈ ℝ, nonlinear", replace "excluded at linear order" by "excluded at linear
+order, and at every amplitude for corner-tame data or ΔH = 0, ΔJ ∫H ≥ 0 (#435, **proved**)", status "**not decided**
+for data with wild corners".
+
+## 8. Discrepancies and slips
+
+- The brief for #435 writes "Φ′ ≡ 0 (equivalently ΔHΔJ = 0)". The two are not equivalent: Φ′ ≡ 0 implies ΔHΔJ = 0
+  (Φ runs from 0 to ΔHΔJ), not conversely. The question answered here is Φ′ ≡ 0 for data with ΔHΔJ = 0.
+- Two commit titles on the branch exceed the 72-character limit of AGENTS.md (a007dae, 78; 3195afd, 73). They were
+  pushed before the length was checked and are not amended (pushed commits are not rewritten).
+- Development changes before the raw README (all in `I435-mac/dev`): N0's step and tolerance, N1's panel counts and the
+  dropped ε = 1 case, N2's amplitudes, N3's distances and tolerances, and rtol 1e-13 for N3's profile. Each is listed in
+  the raw README with the values that prompted it.
+
+## 9. Recommended tasks
+
+1. Wild corners: decide Φ′ ≡ 0 ⇒ K ≡ 0 for data whose sign changes accumulate at both corners (with ΔH = ΔJ = 0, or
+   with the integral of Corollary H1 equal to 0). A route: a uniqueness theorem for the corner Volterra equation of §4.1,
+   using that its kernel is a convolution kernel deformed by O(sup|σ| + sup|ℓ|) on the corner square.
+2. Lean (#135): Lemma 3, Theorem C (elementary, given Lemma 1 and the intermediate value theorem) and Proposition H
+   (Hamilton's equations, one integration by parts) are short.
+3. An exact construction or an obstruction for L′ ≡ 0 on an interval that does not go through the ill-posed
+   linearization, for instance an identity for the slices analogous to Proposition H.

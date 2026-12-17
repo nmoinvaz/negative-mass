@@ -13,10 +13,10 @@ for the Hamiltonian ht(p, Z, q) = -exp(2 H(p) J(q)) / Z, which gives the area su
 Checks (each has a --mutate= control):
   S1 geodesic system from the metric (sympy)        S2 Hamiltonian form, flux identity, end values (sympy)
   S3 integration by parts and the late-region l (sympy)
-  N0 second derivative of the step profile          N1 planted area sum rule (known answer, nonzero and zero)
+  N0 second derivative of the step profile          N1a, N1b planted area sum rule (known answer, nonzero, zero)
   N2 planted linear limit of Phi (reference without ODE)     N3 corner signs of Phi at finite amplitude (Theorem C)
 
-usage: planar_phi435.py [--mutate=NAME] [--only=S1,N1] [--no-controls] [--list]
+usage: planar_phi435.py [--mutate=NAME] [--only=S1,N1a] [--no-controls] [--list]
 exit status 0 iff every selected check passes (with controls: iff also every control fires).
 """
 import os
@@ -37,8 +37,8 @@ MUTATIONS = {
     "ham-sigma": ("S2", ("S2",), "the Hamiltonian is -exp(sigma)/Z"),
     "late-sign": ("S3", ("S3",), "the late-region l is 2 Phi - 2 DJ (H - DH)"),
     "d2-drop": ("N0", ("N0",), "the second term of S'' is dropped"),
-    "area-exp2": ("N1", ("N1",), "the left side of the area sum rule uses exp(2 l) - 1"),
-    "area-noflux": ("N1", ("N1",), "the right side of the area sum rule is 0 for every data set"),
+    "area-noflux": ("N1a", ("N1a",), "the right side of the area sum rule is 0 for every data set"),
+    "area-exp2": ("N1b", ("N1b",), "the left side of the area sum rule uses exp(2 l) - 1"),
     "lin-shift": ("N2", ("N2",), "the linear reference evaluates J at p - sqrt(2) s"),
     "corner-flip": ("N3", ("N3",), "the predicted corner signs are reversed"),
 }
@@ -59,8 +59,8 @@ def check(name, ok, detail):
 # Fixed criteria.  Written to the raw README (I435-mac) before the first run of record.
 # ---------------------------------------------------------------------------------------------
 TOL_D2 = 1e-8  # N0   max |S'' - fourth-order difference of S'| on (0, 1), step 1e-4
-TOL_AREA = 1e-9  # N1   |B_num - B_exact| / max(1, int |e^l - 1| |dP|), at every (data, q_f)
-TOL_AREA_SPREAD = 1e-10  # N1   the same quantity between N and 2N panels in p0
+TOL_AREA = 1e-9  # N1a, N1b   |B_num - B_exact| / max(1, int |e^l - 1| |dP|), at every (data, q_f)
+TOL_AREA_SPREAD = 1e-10  # N1a, N1b   the same quantity between N and 2N panels in p0
 TOL_LIN = 1e-3  # N2   max |Phi/eps^2 - Phi_2| / max |Phi_2| at eps = 0.005
 LIN_LO, LIN_HI = 1.8, 2.2  # N2   log2 of that error at eps = 0.01 over eps = 0.005 (O(eps^2): 2)
 N3_EPS = (0.05, 0.5, 1.0)  # N3   amplitudes of the live data
@@ -154,6 +154,11 @@ def gl_nodes(lo, hi, panels, order=10):
 def data_E():
     """Theorem E of planar_closure.md: H = 3/2 S(p), J = 3/2 S(q) (K >= 0, Delta H Delta J = 9/4)."""
     return Steps([(1.5, 0.0)]), Steps([(1.5, 0.0)])
+
+
+def data_bump():
+    """H = S(p) - S(p - 1) (a bump, Delta H = 0), J = S(q): K changes sign and the geodesics focus inside the lump."""
+    return Steps([(1.0, 0.0), (-1.0, 1.0)]), Steps([(1.0, 0.0)])
 
 
 def data_live(eps):
@@ -341,20 +346,32 @@ def area_rule(H, J, qfs, panels):
     return out
 
 
-def N1():
-    cases = [("E", data_E(), (0.5, 1.0, 2.0), 128), ("live 0.5", data_live(0.5), (0.5, 3.5, 7.5), 1000)]
+def _area_cases(name, H, J, qfs, pan):
     worst = worst_sp = 0.0
-    for name, (H, J), qfs, pan in cases:
-        r1, r2 = area_rule(H, J, qfs, pan), area_rule(H, J, qfs, 2 * pan)
-        for qf, (Bn, Be, sc, m1), (Bn2, _, _, _) in zip(qfs, r1, r2):
-            r = abs(Bn - Be) / max(1.0, sc)
-            rs = abs(Bn - Bn2) / max(1.0, sc)
-            worst, worst_sp = max(worst, r), max(worst_sp, rs)
-            print(f"  {name:8s} q_f = {qf:4.1f}: B_num = {Bn:+.12e}  B_exact = {Be:+.12e}  rel diff {r:.2e}  "
-                  f"spread {rs:.2e}  scale {sc:.4e}  min dP/dp0 {m1:+.4f}", flush=True)
-    check("N1", worst <= TOL_AREA and worst_sp <= TOL_AREA_SPREAD,
-          f"area sum rule: worst |B_num - B_exact| / max(1, scale) = {worst:.2e} (tolerance {TOL_AREA:g}), "
-          f"worst panel spread {worst_sp:.2e} (tolerance {TOL_AREA_SPREAD:g})")
+    r1, r2 = area_rule(H, J, qfs, pan), area_rule(H, J, qfs, 2 * pan)
+    for qf, (Bn, Be, sc, m1), (Bn2, _, _, _) in zip(qfs, r1, r2):
+        r = abs(Bn - Be) / max(1.0, sc)
+        rs = abs(Bn - Bn2) / max(1.0, sc)
+        worst, worst_sp = max(worst, r), max(worst_sp, rs)
+        print(f"  {name:8s} q_f = {qf:4.1f}: B_num = {Bn:+.12e}  B_exact = {Be:+.12e}  rel diff {r:.2e}  "
+              f"spread {rs:.2e}  scale {sc:.4e}  min dP/dp0 {m1:+.4f}", flush=True)
+    return worst, worst_sp
+
+
+def N1a():
+    """Theorem E's data, Delta H Delta J = 9/4: the right side is nonzero."""
+    worst, worst_sp = _area_cases("E", *data_E(), (0.5, 1.0, 2.0), 128)
+    check("N1a", worst <= TOL_AREA and worst_sp <= TOL_AREA_SPREAD,
+          f"area sum rule, Theorem E data: worst |B_num - B_exact| / max(1, scale) = {worst:.2e} (tolerance "
+          f"{TOL_AREA:g}), worst panel spread {worst_sp:.2e} (tolerance {TOL_AREA_SPREAD:g})")
+
+
+def N1b():
+    """A bump H = S(p) - S(p - 1), J = S(q): Delta H = 0, the right side is 0; the geodesics focus."""
+    worst, worst_sp = _area_cases("bump", *data_bump(), (0.5, 1.5, 3.0), 800)
+    check("N1b", worst <= TOL_AREA and worst_sp <= TOL_AREA_SPREAD,
+          f"area sum rule, bump data (focusing): worst |B_num - B_exact| / max(1, scale) = {worst:.2e} (tolerance "
+          f"{TOL_AREA:g}), worst panel spread {worst_sp:.2e} (tolerance {TOL_AREA_SPREAD:g})")
 
 
 def phi2_lin(Ht, Jt, s):
@@ -426,7 +443,7 @@ def N3():
                     f"(tolerance {TOL_AB:g})")
 
 
-CHECKS = {"S1": S1check, "S2": S2check, "S3": S3check, "N0": N0, "N1": N1, "N2": N2, "N3": N3}
+CHECKS = {"S1": S1check, "S2": S2check, "S3": S3check, "N0": N0, "N1a": N1a, "N1b": N1b, "N2": N2, "N3": N3}
 
 
 def main():
