@@ -1,0 +1,51 @@
+== U1  K(L_0), valid for every l >= L_0 with c(l) r(x_1) >= rho_e(L_0)
+   grid: 2869 steps on [6.5, 2000], rho_k0 = 9.6359, tail th = 0.9, t = 1.5
+   L_0      e0         rho_e     R(x_neg)/w^2   C_hump   C_steps    T       K(L_0)
+      6  0.025000    9.776720       5.672    2.0479   4.1317   0.0489    5.9720   (2.1 s)
+      8  0.014286    9.717680       5.132    1.8427   3.4034   0.0370    5.0062   (1.9 s)
+     12  0.006494    9.673580       4.752    1.6974   2.8976   0.0284    4.3312   (2.0 s)
+     24  0.001672    9.645770       4.522    1.6092   2.5955   0.0231    3.9260   (2.0 s)
+     40  0.000611    9.639560       4.472    1.5899   2.5302   0.0219    3.8381   (2.0 s)
+    100  0.000099    9.636590       4.448    1.5807   2.4990   0.0213    3.7961   (2.1 s)
+   1000  0.000001    9.635996       4.443    1.5789   2.4930   0.0212    3.7880   (2.0 s)
+PASS  U1 K(6) <= 6 (declared before the run)
+
+== U2  per-l staircase (exact eps and step lengths) against the uniform one at L_0 = 6
+   l =  6  R_l(x_neg)/w^2 =  4.863  K_l (with its tail) =  3.9673   R_U >= R_l on the grid: True
+   l =  7  R_l(x_neg)/w^2 =  4.757  K_l (with its tail) =  3.9222   R_U >= R_l on the grid: True
+   l =  8  R_l(x_neg)/w^2 =  4.686  K_l (with its tail) =  3.8922   R_U >= R_l on the grid: True
+   l = 12  R_l(x_neg)/w^2 =  4.555  K_l (with its tail) =  3.8359   R_U >= R_l on the grid: True
+   l = 16  R_l(x_neg)/w^2 =  4.507  K_l (with its tail) =  3.8155   R_U >= R_l on the grid: True
+   l = 24  R_l(x_neg)/w^2 =  4.472  K_l (with its tail) =  3.8004   R_U >= R_l on the grid: True
+   l = 32  R_l(x_neg)/w^2 =  4.460  K_l (with its tail) =  3.7950   R_U >= R_l on the grid: True
+   l = 40  R_l(x_neg)/w^2 =  4.454  K_l (with its tail) =  3.7925   R_U >= R_l on the grid: True
+PASS  U2 R_U(6) >= R_l at every grid point and K_l <= K(6), l = 6..40
+
+== U3  Corollary U with K(6) against ln a_l (indicator of [0.02, 0.05])
+   l =  6  ln a_l =      -4.4239  bound =     -11.7274  gap =  7.304  ln(omega D) >=  -0.4846
+   l =  8  ln a_l =     -11.1944  bound =     -17.9452  gap =  6.751  ln(omega D) >=  -0.5531
+   l = 12  ln a_l =     -43.9903  bound =     -49.8962  gap =  5.906  ln(omega D) >=  -0.0833
+   l = 16  ln a_l =    -127.0163  bound =    -132.7479  gap =  5.732  ln(omega D) >=  -0.0162
+   l = 24  ln a_l =    -603.4757  bound =    -609.1263  gap =  5.651  ln(omega D) >=  -0.0015
+   l = 32  ln a_l =   -1861.1148  bound =   -1866.7311  gap =  5.616  ln(omega D) >=  -0.0003
+   l = 40  ln a_l =   -4483.6882  bound =   -4489.3314  gap =  5.643  ln(omega D) >=  -0.0001
+PASS  U3 Corollary U with K(6) is <= ln a_l for every l = 6..40
+
+== U4  P(l) against sup_{x >= x_1} V-hat (x_1 = 0.02, s = sqrt(2 x_1) = 0.2, needs c s >= 12: l >= 8)
+   l =  8  sup V-hat =      22247.2   P(l) =       356800.0   P/sup =    16.0
+   l = 12  sup V-hat =      28807.1   P(l) =       726400.0   P/sup =    25.2
+   l = 16  sup V-hat =      40878.5   P(l) =      1236800.0   P/sup =    30.3
+   l = 24  sup V-hat =      74774.2   P(l) =      2680000.0   P/sup =    35.8
+   l = 32  sup V-hat =     120386.7   P(l) =      4686400.0   P/sup =    38.9
+   l = 40  sup V-hat =     177421.9   P(l) =      7256000.0   P/sup =    40.9
+PASS  U4 P(l) = 16 (l^2+l)(2+s)/s^3 + 16/x_1^2 >= sup_{x >= x_1} V-hat for l = 8..40
+
+== U5  Corollary D: L(delta) for the CA1 indicator, with the best tabulated K(L_0), L_0 <= l
+   delta = 1/10 x_1:  L(delta) =  15   real overlaps satisfy the statement from l = 12   violations in [L, 40]: []
+   delta =  1/4 x_1:  L(delta) =  12   real overlaps satisfy the statement from l = 9   violations in [L, 40]: []
+   delta =  1/2 x_1:  L(delta) =  10   real overlaps satisfy the statement from l = 7   violations in [L, 40]: []
+   delta =    1 x_1:  L(delta) =   9   real overlaps satisfy the statement from l = 6   violations in [L, 40]: []
+   delta =    2 x_1:  L(delta) =   8   real overlaps satisfy the statement from l = 6   violations in [L, 40]: []
+PASS  U5 a_l >= e^{-omega (x_1 + delta)} for every l in [L(delta), 40], delta/x_1 in {0.1, 0.25, 0.5, 1, 2}
+
+5/5 checks passed

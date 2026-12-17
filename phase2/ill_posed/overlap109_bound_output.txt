@@ -1,0 +1,97 @@
+== B0  overlaps a_l with the indicator of [0.02, 0.05], causal.py's code path
+   l =  2  m_l = 3.940983   causal_output.txt 3.940983   |diff| = 3.6e-07
+   l =  4  m_l = 0.068994   causal_output.txt 0.068994   |diff| = 4.7e-07
+   l =  8  m_l = 0.026653   causal_output.txt 0.026653   |diff| = 4.3e-07
+   l = 12  m_l = 0.021973   causal_output.txt 0.021973   |diff| = 2.0e-07
+   l = 16  m_l = 0.020754   causal_output.txt 0.020754   |diff| = 2.9e-07
+   l = 24  m_l = 0.020183   causal_output.txt 0.020183   |diff| = 1.3e-07
+   l = 32  m_l = 0.020065   causal_output.txt 0.020065   |diff| = 5.0e-07
+   l = 40  m_l = 0.020029   causal_output.txt 0.020029   |diff| = 1.7e-08
+PASS  B0 a_l recomputed equals causal_output.txt at its 8 rows (|m_l - stored| <= 5e-7)
+
+== B1-B5  Theorem O per l (x_1 = 0.02, x_2 = 0.05)
+   l =  2  c r(x_1) =    1.185 < rho_e = 10.696340: x_1 < x_e, not covered by Theorem O   (omega (m_l - x_1) = 7.842)
+   l =  3  c r(x_1) =    2.963 < rho_e = 10.143560: x_1 < x_e, not covered by Theorem O   (omega (m_l - x_1) = 4.189)
+   l =  4  c r(x_1) =    5.334 < rho_e = 9.935390: x_1 < x_e, not covered by Theorem O   (omega (m_l - x_1) = 1.470)
+   l =  5  c r(x_1) =    8.297 < rho_e = 9.833960: x_1 < x_e, not covered by Theorem O   (omega (m_l - x_1) = 0.909)
+   l =  6  steps   303  rho_e = 9.776720  R(x_neg)/omega^2 <= 4.863  hump 1.102  cost 2.552  B_l =    5.277  omega (m_l - x_1) =   1.624  gap  3.653  G >= g: True  R >= sup V-hat: True   (0.2 s)
+   l =  7  steps   453  rho_e = 9.741260  R(x_neg)/omega^2 <= 4.757  hump 1.103  cost 3.213  B_l =    5.882  omega (m_l - x_1) =   2.300  gap  3.581  G >= g: True  R >= sup V-hat: True   (0.4 s)
+   l =  8  steps   583  rho_e = 9.717680  R(x_neg)/omega^2 <= 4.686  hump 1.103  cost 3.525  B_l =    6.324  omega (m_l - x_1) =   2.794  gap  3.529  G >= g: True  R >= sup V-hat: True   (0.6 s)
+   l =  9  steps   698  rho_e = 9.701300  R(x_neg)/omega^2 <= 4.637  hump 1.103  cost 3.694  B_l =    6.673  omega (m_l - x_1) =   3.172  gap  3.500  G >= g: True  R >= sup V-hat: True   (0.8 s)
+   l = 10  steps   800  rho_e = 9.689330  R(x_neg)/omega^2 <= 4.602  hump 1.103  cost 3.795  B_l =    6.958  omega (m_l - x_1) =   3.477  gap  3.481  G >= g: True  R >= sup V-hat: True   (1.1 s)
+   l = 11  steps   893  rho_e = 9.680420  R(x_neg)/omega^2 <= 4.575  hump 1.103  cost 3.862  B_l =    7.199  omega (m_l - x_1) =   3.731  gap  3.468  G >= g: True  R >= sup V-hat: True   (1.4 s)
+   l = 12  steps   978  rho_e = 9.673580  R(x_neg)/omega^2 <= 4.555  hump 1.103  cost 3.907  B_l =    7.408  omega (m_l - x_1) =   3.950  gap  3.458  G >= g: True  R >= sup V-hat: True   (1.7 s)
+   l = 13  steps  1056  rho_e = 9.668180  R(x_neg)/omega^2 <= 4.539  hump 1.103  cost 3.939  B_l =    7.593  omega (m_l - x_1) =   4.143  gap  3.450  G >= g: True  R >= sup V-hat: True   (2.0 s)
+   l = 14  steps  1128  rho_e = 9.663950  R(x_neg)/omega^2 <= 4.526  hump 1.103  cost 3.963  B_l =    7.760  omega (m_l - x_1) =   4.316  gap  3.444  G >= g: True  R >= sup V-hat: True   (2.1 s)
+   l = 15  steps  1196  rho_e = 9.660440  R(x_neg)/omega^2 <= 4.516  hump 1.103  cost 3.981  B_l =    7.911  omega (m_l - x_1) =   4.473  gap  3.439  G >= g: True  R >= sup V-hat: True   (2.4 s)
+   l = 16  steps  1259  rho_e = 9.657560  R(x_neg)/omega^2 <= 4.507  hump 1.103  cost 3.995  B_l =    8.051  omega (m_l - x_1) =   4.616  gap  3.434  G >= g: True  R >= sup V-hat: True   (2.7 s)
+   l = 17  steps  1318  rho_e = 9.655130  R(x_neg)/omega^2 <= 4.500  hump 1.103  cost 4.006  B_l =    8.180  omega (m_l - x_1) =   4.749  gap  3.431  G >= g: True  R >= sup V-hat: True   (4.3 s)
+   l = 18  steps  1374  rho_e = 9.653150  R(x_neg)/omega^2 <= 4.494  hump 1.103  cost 4.015  B_l =    8.300  omega (m_l - x_1) =   4.872  gap  3.428  G >= g: True  R >= sup V-hat: True   (4.3 s)
+   l = 19  steps  1427  rho_e = 9.651440  R(x_neg)/omega^2 <= 4.489  hump 1.103  cost 4.023  B_l =    8.413  omega (m_l - x_1) =   4.987  gap  3.426  G >= g: True  R >= sup V-hat: True   (4.4 s)
+   l = 20  steps  1478  rho_e = 9.649910  R(x_neg)/omega^2 <= 4.485  hump 1.103  cost 4.029  B_l =    8.519  omega (m_l - x_1) =   5.096  gap  3.424  G >= g: True  R >= sup V-hat: True   (5.2 s)
+   l = 21  steps  1526  rho_e = 9.648650  R(x_neg)/omega^2 <= 4.481  hump 1.103  cost 4.034  B_l =    8.620  omega (m_l - x_1) =   5.199  gap  3.421  G >= g: True  R >= sup V-hat: True   (4.4 s)
+   l = 22  steps  1571  rho_e = 9.647570  R(x_neg)/omega^2 <= 4.477  hump 1.103  cost 4.038  B_l =    8.715  omega (m_l - x_1) =   5.297  gap  3.418  G >= g: True  R >= sup V-hat: True   (6.2 s)
+   l = 23  steps  1615  rho_e = 9.646580  R(x_neg)/omega^2 <= 4.475  hump 1.103  cost 4.042  B_l =    8.806  omega (m_l - x_1) =   5.389  gap  3.417  G >= g: True  R >= sup V-hat: True   (4.9 s)
+   l = 24  steps  1657  rho_e = 9.645770  R(x_neg)/omega^2 <= 4.472  hump 1.103  cost 4.045  B_l =    8.893  omega (m_l - x_1) =   5.476  gap  3.417  G >= g: True  R >= sup V-hat: True   (5.0 s)
+   l = 25  steps  1697  rho_e = 9.645050  R(x_neg)/omega^2 <= 4.470  hump 1.103  cost 4.048  B_l =    8.976  omega (m_l - x_1) =   5.557  gap  3.419  G >= g: True  R >= sup V-hat: True   (8.7 s)
+   l = 26  steps  1736  rho_e = 9.644330  R(x_neg)/omega^2 <= 4.468  hump 1.103  cost 4.050  B_l =    9.055  omega (m_l - x_1) =   5.635  gap  3.420  G >= g: True  R >= sup V-hat: True   (8.0 s)
+   l = 27  steps  1773  rho_e = 9.643790  R(x_neg)/omega^2 <= 4.466  hump 1.103  cost 4.052  B_l =    9.131  omega (m_l - x_1) =   5.713  gap  3.419  G >= g: True  R >= sup V-hat: True   (7.3 s)
+   l = 28  steps  1809  rho_e = 9.643250  R(x_neg)/omega^2 <= 4.465  hump 1.103  cost 4.054  B_l =    9.205  omega (m_l - x_1) =   5.789  gap  3.415  G >= g: True  R >= sup V-hat: True   (7.9 s)
+   l = 29  steps  1843  rho_e = 9.642710  R(x_neg)/omega^2 <= 4.463  hump 1.103  cost 4.056  B_l =    9.275  omega (m_l - x_1) =   5.866  gap  3.410  G >= g: True  R >= sup V-hat: True   (7.8 s)
+   l = 30  steps  1877  rho_e = 9.642350  R(x_neg)/omega^2 <= 4.462  hump 1.103  cost 4.057  B_l =    9.344  omega (m_l - x_1) =   5.940  gap  3.404  G >= g: True  R >= sup V-hat: True   (8.1 s)
+   l = 31  steps  1909  rho_e = 9.641900  R(x_neg)/omega^2 <= 4.461  hump 1.103  cost 4.058  B_l =    9.409  omega (m_l - x_1) =   6.010  gap  3.400  G >= g: True  R >= sup V-hat: True   (9.2 s)
+   l = 32  steps  1941  rho_e = 9.641540  R(x_neg)/omega^2 <= 4.460  hump 1.103  cost 4.059  B_l =    9.473  omega (m_l - x_1) =   6.075  gap  3.398  G >= g: True  R >= sup V-hat: True   (9.0 s)
+   l = 33  steps  1971  rho_e = 9.641270  R(x_neg)/omega^2 <= 4.459  hump 1.103  cost 4.061  B_l =    9.535  omega (m_l - x_1) =   6.134  gap  3.401  G >= g: True  R >= sup V-hat: True   (8.9 s)
+   l = 34  steps  2000  rho_e = 9.640910  R(x_neg)/omega^2 <= 4.458  hump 1.103  cost 4.061  B_l =    9.595  omega (m_l - x_1) =   6.189  gap  3.406  G >= g: True  R >= sup V-hat: True   (9.7 s)
+   l = 35  steps  2029  rho_e = 9.640640  R(x_neg)/omega^2 <= 4.457  hump 1.103  cost 4.062  B_l =    9.653  omega (m_l - x_1) =   6.239  gap  3.414  G >= g: True  R >= sup V-hat: True   (9.8 s)
+   l = 36  steps  2057  rho_e = 9.640460  R(x_neg)/omega^2 <= 4.456  hump 1.103  cost 4.063  B_l =    9.709  omega (m_l - x_1) =   6.287  gap  3.422  G >= g: True  R >= sup V-hat: True   (10.2 s)
+   l = 37  steps  2084  rho_e = 9.640190  R(x_neg)/omega^2 <= 4.456  hump 1.103  cost 4.064  B_l =    9.764  omega (m_l - x_1) =   6.335  gap  3.429  G >= g: True  R >= sup V-hat: True   (10.3 s)
+   l = 38  steps  2110  rho_e = 9.640010  R(x_neg)/omega^2 <= 4.455  hump 1.103  cost 4.064  B_l =    9.817  omega (m_l - x_1) =   6.384  gap  3.433  G >= g: True  R >= sup V-hat: True   (10.6 s)
+   l = 39  steps  2136  rho_e = 9.639740  R(x_neg)/omega^2 <= 4.454  hump 1.103  cost 4.065  B_l =    9.869  omega (m_l - x_1) =   6.435  gap  3.434  G >= g: True  R >= sup V-hat: True   (10.9 s)
+   l = 40  steps  2161  rho_e = 9.639560  R(x_neg)/omega^2 <= 4.454  hump 1.103  cost 4.065  B_l =    9.920  omega (m_l - x_1) =   6.488  gap  3.432  G >= g: True  R >= sup V-hat: True   (9.8 s)
+PASS  B1 x_1 >= x_e is certified (exact sign of Psi at rho_e > 9.1152) for exactly l >= 6; l = 2..5 are not covered
+PASS  B2 Lemma S against the exact g: G_k >= g at every grid point with rho_k >= 9.1152, every covered l
+PASS  B3 Lemma S': R_k >= max of V-hat over [y_k, r = 200] (dense sample) at every grid point from rho = 9.6359, every covered l
+PASS  B4 acceptance: the bound of Theorem O is <= ln a_l for every covered l = 6..40 (B_l >= omega (m_l - x_1))
+PASS  B5 B_l - 1/2 ln omega_l <= 8 at every covered l (the bound has the form -omega x_1 - 1/2 ln omega - O(1))
+
+   l     omega   1/2 ln w   w(m_l-x_1)   B_l (bound)   gap B_l - w(m_l-x_1)   ln w   B_l <= ln w   m_l/x_1-1   bound/x_1-1
+    6      140.0     2.471       1.624        5.277            3.653         4.942   False      0.57996      1.88478
+    7      252.0     2.765       2.300        5.882            3.581         5.529   False      0.45641      1.16702
+    8      420.0     3.020       2.794        6.324            3.529         6.040   False      0.33267      0.75283
+    9      660.0     3.246       3.172        6.673            3.500         6.492   False      0.24033      0.50552
+   10      990.0     3.449       3.477        6.958            3.481         6.898   False      0.17558      0.35140
+   11     1430.0     3.633       3.731        7.199            3.468         7.265    True      0.13046      0.25171
+   12     2002.0     3.801       3.950        7.408            3.458         7.602    True      0.09866      0.18502
+   13     2730.0     3.956       4.143        7.593            3.450         7.912    True      0.07589      0.13907
+   14     3640.0     4.100       4.316        7.760            3.444         8.200    True      0.05929      0.10659
+   15     4760.0     4.234       4.473        7.911            3.439         8.468    True      0.04698      0.08310
+   16     6120.0     4.360       4.616        8.051            3.434         8.719    True      0.03771      0.06577
+   17     7752.0     4.478       4.749        8.180            3.431         8.956    True      0.03063      0.05276
+   18     9690.0     4.589       4.872        8.300            3.428         9.179    True      0.02514      0.04283
+   19    11970.0     4.695       4.987        8.413            3.426         9.390    True      0.02083      0.03514
+   20    14630.0     4.795       5.096        8.519            3.424         9.591    True      0.01742      0.02912
+   21    17710.0     4.891       5.199        8.620            3.421         9.782    True      0.01468      0.02434
+   22    21252.0     4.982       5.297        8.715            3.418         9.964    True      0.01246      0.02050
+   23    25300.0     5.069       5.389        8.806            3.417        10.139    True      0.01065      0.01740
+   24    29900.0     5.153       5.476        8.893            3.417        10.306    True      0.00916      0.01487
+   25    35100.0     5.233       5.557        8.976            3.419        10.466    True      0.00792      0.01279
+   26    40950.0     5.310       5.635        9.055            3.420        10.620    True      0.00688      0.01106
+   27    47502.0     5.384       5.713        9.131            3.419        10.769    True      0.00601      0.00961
+   28    54810.0     5.456       5.789        9.205            3.415        10.912    True      0.00528      0.00840
+   29    62930.0     5.525       5.866        9.275            3.410        11.050    True      0.00466      0.00737
+   30    71920.0     5.592       5.940        9.344            3.404        11.183    True      0.00413      0.00650
+   31    81840.0     5.656       6.010        9.409            3.400        11.313    True      0.00367      0.00575
+   32    92752.0     5.719       6.075        9.473            3.398        11.438    True      0.00327      0.00511
+   33   104720.0     5.780       6.134        9.535            3.401        11.559    True      0.00293      0.00455
+   34   117810.0     5.838       6.189        9.595            3.406        11.677    True      0.00263      0.00407
+   35   132090.0     5.896       6.239        9.653            3.414        11.791    True      0.00236      0.00365
+   36   147630.0     5.951       6.287        9.709            3.422        11.902    True      0.00213      0.00329
+   37   164502.0     6.005       6.335        9.764            3.429        12.011    True      0.00193      0.00297
+   38   182780.0     6.058       6.384        9.817            3.433        12.116    True      0.00175      0.00269
+   39   202540.0     6.109       6.435        9.869            3.434        12.219    True      0.00159      0.00244
+   40   223860.0     6.159       6.488        9.920            3.432        12.319    True      0.00145      0.00222
+
+   CA1 rows: l = 8: gap 3.53, l = 12: gap 3.46, l = 16: gap 3.43, l = 24: gap 3.42, l = 32: gap 3.40, l = 40: gap 3.43
+
+6/6 checks passed

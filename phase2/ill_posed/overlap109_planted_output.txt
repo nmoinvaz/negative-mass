@@ -1,0 +1,16 @@
+== PL1/PL2  Lemma S on g = k/x, V = (k^2 - k)/x^2
+   k = 2: min_j G_j y_j/k = 1.000667   max over y_j >= 3 of G_j y_j/k = 1.058184   (G_j y_j/k at y = 10, 100, 1000: 1.00216, 1.00067, 1.00067)
+   k = 3: min_j G_j y_j/k = 1.000801   max over y_j >= 3 of G_j y_j/k = 1.007649   (G_j y_j/k at y = 10, 100, 1000: 1.00082, 1.00080, 1.00080)
+PASS  PL1 Lemma S is valid on the planted Riccati solution: G_j >= k/y_j = sup_{x >= y_j} g for every j >= 1 (k = 2, 3)
+PASS  PL2 Lemma S is tight there: G_j <= 1.1 k/y_j for y_j >= 3 y_0
+
+== PL3-PL5  Theorem O on psi = xi^{3/2} e^{-xi} (1 + xi)^{-3}, xi = omega x
+   roots of the cubic: xi_low = 0.073470, xi_neg = 1.298025;  int Phi^2 dxi = 0.00364990
+   omega =    500  omega x_1 =    10.0   ln a =     -14.1494   bound =     -15.4923   gap =  1.3429   cost C =  2.0454   R(x_neg)/omega^2 = 0.5890
+   omega =   5000  omega x_1 =   100.0   ln a =    -108.4036   bound =    -109.7888   gap =  1.3852   cost C =  5.2957   R(x_neg)/omega^2 = 0.5890
+   omega =  50000  omega x_1 =  1000.0   ln a =   -1012.9687   bound =   -1014.3626   gap =  1.3939   cost C =  8.7314   R(x_neg)/omega^2 = 0.5890
+PASS  PL3 Theorem O is valid on the planted ground state: bound <= ln a at omega = 500, 5000, 50000
+PASS  PL4 the gap ln a - bound is <= 4 at every omega
+PASS  PL5 the gap varies by < 1 across omega x_1 = 10, 100, 1000 (the bound follows the tail's power law)
+
+5/5 checks passed
