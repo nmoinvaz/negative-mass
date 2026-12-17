@@ -30,6 +30,9 @@ Mutations (each must exit 1):
   kinsign  flips the kinetic sign of phi (sg = -1, a positive-energy cavity): the mode decays, T2's signs fail.
   mirror   looks for the zero of Do at -conj(w_*) (the point conj(s_*) of the s-plane) instead of conj(w_*): T3 fails.
   noclosed leaves the closed tail E_cl out of the exact rate: T4 fails.
+  stripE   scales the E matrix of T0's Gauss strip integral by 1.01 (the closed forms unchanged): T0 fails.
+  fluxJ    scales the J matrix by 1.01 where E(<R) and F(R) are integrated (the flux of the current off by 1 %): T1 fails.
+  (stripE and fluxJ were added by #576, from #570's review, G4.)
 Usage:  python energy569_toy.py [--mutate=NAME] [--cache=DIR] [--out=FILE]
 Exit 0 when every check passes, 1 otherwise.
 """
@@ -47,7 +50,7 @@ import energy557_plant as PL
 A = PL.A_CAV
 V1 = PL.V1
 G0S = (0.1, 0.05, 0.025, 0.0125)
-MUTS = (None, 'kinsign', 'mirror', 'noclosed')
+MUTS = (None, 'kinsign', 'mirror', 'noclosed', 'stripE', 'fluxJ')
 
 
 def family(sg, g0, om):
@@ -75,6 +78,17 @@ def E_cl(sg, om, c):
 
 def E_open(om, d):
     return float(abs(om)**2*abs(d)**2/(4*om.imag))
+
+
+class Scaled:
+    """E and J of an EJ object times constant factors (the stripE and fluxJ mutations)"""
+
+    def __init__(self, ejm, fe=1.0, fj=1.0):
+        self.ejm, self.fe, self.fj = ejm, fe, fj
+
+    def mats(self, **kw):
+        E, J = self.ejm.mats(**kw)
+        return E*self.fe, J*self.fj
 
 
 def strip(ejm, sg, g0, om, amps, R, X, comp):
@@ -116,15 +130,16 @@ def run_case(ejm, sg, g0, mut):
     # the growing mode, as a member of the family
     am_s, sv_s = family(sg, g0, ws)
     am_0, sv_0 = family(sg, g0, sig + 0j)
-    en_s = energies(ejm, sg, g0, ws, am_s, Rs)
+    en_s = energies(Scaled(ejm, fj=1.01) if mut == 'fluxJ' else ejm, sg, g0, ws, am_s, Rs)
     en_0 = energies(ejm, sg, g0, sig + 0j, am_0, Rs)
     # T0: closed-form exterior energies against the Gauss integral on [a, a + 40]
     c_a, d_a, _ = ext_amp(sg, g0, ws, am_s, A)
     c_b, d_b, _ = ext_amp(sg, g0, ws, am_s, A + 40)
     cf_phi = E_cl(sg, ws, c_a) - E_cl(sg, ws, c_b)
     cf_chi = E_open(ws, d_a) - E_open(ws, d_b) if eta > 0 else None
-    g_phi = strip(ejm, sg, g0, ws, am_s, A, A + 40, 'phi')
-    g_chi = strip(ejm, sg, g0, ws, am_s, A, A + 40, 'chi')
+    ejs = Scaled(ejm, fe=1.01) if mut == 'stripE' else ejm
+    g_phi = strip(ejs, sg, g0, ws, am_s, A, A + 40, 'phi')
+    g_chi = strip(ejs, sg, g0, ws, am_s, A, A + 40, 'chi')
     if cf_chi is None:      # decaying mode: the strip formula with Im w < 0 is still the finite integral
         cf_chi = float(abs(ws)**2*(abs(d_a)**2 - abs(d_b)**2)/(4*eta))
     res['T0'] = max(abs(cf_phi/g_phi - 1), abs(cf_chi/g_chi - 1))
