@@ -1,0 +1,276 @@
+review_g9_476.py  mutate=none
+OM1: closed forms of Omega_0 .. Omega_6 against the digits printed in README.md and omega6.md
+  OM1_0          pass  42.7 digits against 40 printed digits
+  OM1_1          pass  27.6 digits against 28 printed digits
+  OM1_2          pass  24.4 digits against 24 printed digits
+  OM1_3          pass  43.1 digits against 43 printed digits
+  OM1_4          pass  18.7 digits against 19 printed digits
+  OM1_5          pass  18.5 digits against 18 printed digits
+  OM1_6          pass  60.6 digits against 106 printed digits
+NT1/DERN: the numeric series tables
+  NT1 C(pi/2) = 0 pass  |value| = 4.41e-46
+  NT1 D3(pi/2) = 7 zeta(3)/4 pass  45.4 digits
+  NT1 K2(pi/2) = pi^3/24 pass  44.9 digits
+  NT1 K3(pi/2) quad pass  41.3 digits
+  NT1 N2(pi/2) quad pass  44.4 digits
+  NT1 <lt^4> = 19 pi^5/480 pass  45.2 digits
+  NT1 <lt^2 C> quad pass  44.9 digits
+  NT1 <th lt C> quad pass  44.6 digits
+  DERN           pass  worst 40.9 digits over lt, C, D3, K2, K3, N2, N3, D4
+PLANT_INT: the integrator on d(F0) for planted weight-6 elements F0
+  PLANT_INT      pass  10 planted elements recovered up to a constant
+PL264: W_4 at k = 6 and P_4 at k = 7 against identity_review.md section 4
+  PL264_W4       pass  W_4 at k = 6 has 5 terms
+  PL264_P4       pass  P_4 at k = 7 has 9 terms
+--- order k = 4: G_4 = 0 solved for Omega_2
+  E1_4@k4        pass  integrand of G_k = E1 + d(-cot Y_k)
+  LEFT@k4        pass  only Y0..Y3, L0..L3 remain
+  RD2@k4         pass  integrand = d(sum F) + I_final, exact in the ring: 19 primitives of 11 distinct functional monomials, I_final 7 terms in 4 functional monomials
+  SLOPE_X@k4     pass  w enters only the monomial 1 with coefficient -8*1 and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+  masters evaluated: 4 monomials, 0s
+  boundary sum of the integrations by parts, numeric (w = o = 0): 3.15997912252e-43
+  slope dG/dOmega_2 = -12.5663706143591729538505735331 (-4 pi = -12.5663706143591729538505735331)
+  coefficient of Omega_3 = 0.0
+  Omega_2 = 74.36938672793331759538467029584661726673
+  BND@k4         pass  0 end-order conditions on P and W: 0 pass; 
+  RD2N@k4        pass  40.7 digits (|integrand| = 52.212)
+  BSUM0@k4       pass  sum of the boundary terms of the integrations by parts (end values numeric) = 3.16e-43
+  OCANCEL@k4     pass  coefficient of Omega_3 = 0.0
+  SLOPE@k4       pass  dG/dOmega_2 = -12.56637061435917295385057, 59.8 digits from -4 pi
+  PLANT_4        pass  Omega_2 = 74.3693867279333175953846702958, 45.6 digits against the closed form
+    0s
+--- order k = 5: G_5 = 0 solved for Omega_3
+  E1_5@k5        pass  integrand of G_k = E1 + d(-cot Y_k)
+  L4@k5          pass  P has 2 terms
+  Y4@k5          pass  W has 2 terms
+  level 4 done, 104 terms, 0s
+  LEFT@k5        pass  only Y0..Y3, L0..L3 remain
+  RD2@k5         pass  integrand = d(sum F) + I_final, exact in the ring: 35 primitives of 14 distinct functional monomials, I_final 16 terms in 6 functional monomials
+  SLOPE_X@k5     pass  w enters only the monomial 1 with coefficient -8*1 and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+  masters evaluated: 6 monomials, 0s
+  boundary sum of the integrations by parts, numeric (w = o = 0): -8.7613224776e-43
+  slope dG/dOmega_3 = -12.5663706143591729538505735331 (-4 pi = -12.5663706143591729538505735331)
+  coefficient of Omega_4 = 0.0
+  Omega_3 = -652.8401075700561254352393037996473610805
+  BND@k5         pass  4 end-order conditions on P and W: 4 pass; 
+  RD2N@k5        pass  42.0 digits (|integrand| = 2459.4)
+  BSUM0@k5       pass  sum of the boundary terms of the integrations by parts (end values numeric) = -8.7613e-43
+  OCANCEL@k5     pass  coefficient of Omega_4 = 0.0
+  SLOPE@k5       pass  dG/dOmega_3 = -12.56637061435917295385057, 59.8 digits from -4 pi
+  PLANT_5        pass  Omega_3 = -652.8401075700561254352393038, 45.1 digits against the closed form
+    0s
+--- order k = 6: G_6 = 0 solved for Omega_4
+  E1_6@k6        pass  integrand of G_k = E1 + d(-cot Y_k)
+  L5@k6          pass  P has 2 terms
+  Y5@k6          pass  W has 2 terms
+  level 5 done, 172 terms, 0s
+  L4@k6          pass  P has 2 terms
+  Y4@k6          pass  W has 5 terms
+  level 4 done, 181 terms, 0s
+  LEFT@k6        pass  only Y0..Y3, L0..L3 remain
+  RD2@k6         pass  integrand = d(sum F) + I_final, exact in the ring: 69 primitives of 26 distinct functional monomials, I_final 35 terms in 13 functional monomials
+  SLOPE_X@k6     pass  w enters only the monomial 1 with coefficient -8*1 and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+  masters evaluated: 13 monomials, 0s
+  boundary sum of the integrations by parts, numeric (w = o = 0): 8.09399408259e-42
+  slope dG/dOmega_4 = -12.5663706143591729538505735331 (-4 pi = -12.5663706143591729538505735331)
+  coefficient of Omega_5 = 0.0
+  Omega_4 = -12794.49986002319463279201242038108593384
+  BND@k6         pass  8 end-order conditions on P and W: 8 pass; 
+  RD2N@k6        pass  41.9 digits (|integrand| = 25124.0)
+  BSUM0@k6       pass  sum of the boundary terms of the integrations by parts (end values numeric) = 8.094e-42
+  OCANCEL@k6     pass  coefficient of Omega_5 = 0.0
+  SLOPE@k6       pass  dG/dOmega_4 = -12.56637061435917295385057, 57.1 digits from -4 pi
+  PLANT_6        pass  Omega_4 = -12794.4998600231946327920124204, 45.6 digits against the closed form
+    0s
+--- order k = 7: G_7 = 0 solved for Omega_5
+  E1_7@k7        pass  integrand of G_k = E1 + d(-cot Y_k)
+  L6@k7          pass  P has 2 terms
+  Y6@k7          pass  W has 2 terms
+  level 6 done, 288 terms, 0s
+  L5@k7          pass  P has 2 terms
+  Y5@k7          pass  W has 5 terms
+  level 5 done, 307 terms, 0s
+  L4@k7          pass  P has 9 terms
+  Y4@k7          pass  W has 17 terms
+  level 4 done, 554 terms, 0s
+  LEFT@k7        pass  only Y0..Y3, L0..L3 remain
+  RD2@k7         pass  integrand = d(sum F) + I_final, exact in the ring: 181 primitives of 51 distinct functional monomials, I_final 80 terms in 25 functional monomials
+  SLOPE_X@k7     pass  w enters only the monomial 1 with coefficient -8*1 and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+  masters evaluated: 25 monomials, 1s
+  boundary sum of the integrations by parts, numeric (w = o = 0): -6.65584197637e-41
+  slope dG/dOmega_5 = -12.5663706143591729538505735331 (-4 pi = -12.5663706143591729538505735331)
+  coefficient of Omega_6 = 0.0
+  Omega_5 = 40860.45535452568731254406482603370427804
+  BND@k7         pass  12 end-order conditions on P and W: 12 pass; 
+  RD2N@k7        pass  41.8 digits (|integrand| = 3.2696e+5)
+  BSUM0@k7       pass  sum of the boundary terms of the integrations by parts (end values numeric) = -6.6558e-41
+  OCANCEL@k7     pass  coefficient of Omega_6 = 0.0
+  SLOPE@k7       pass  dG/dOmega_5 = -12.56637061435917295385057, 56.6 digits from -4 pi
+  PLANT_7        pass  Omega_5 = 40860.455354525687312544064826, 45.0 digits against the closed form
+    1s
+--- order k = 8: G_8 = 0 solved for Omega_6
+  E1_8@k8        pass  integrand of G_k = E1 + d(-cot Y_k)
+  L7@k8          pass  P has 2 terms
+  Y7@k8          pass  W has 2 terms
+  level 7 done, 471 terms, 0s
+  L6@k8          pass  P has 2 terms
+  Y6@k8          pass  W has 5 terms
+  level 6 done, 503 terms, 0s
+  L5@k8          pass  P has 9 terms
+  Y5@k8          pass  W has 17 terms
+  level 5 done, 919 terms, 0s
+  L4@k8          pass  P has 31 terms
+  Y4@k8          pass  W has 51 terms
+  level 4 done, 1744 terms, 0s
+  LEFT@k8        pass  only Y0..Y3, L0..L3 remain
+  RD2@k8         pass  integrand = d(sum F) + I_final, exact in the ring: 532 primitives of 124 distinct functional monomials, I_final 198 terms in 49 functional monomials
+  SLOPE_X@k8     pass  w enters only the monomial 1 with coefficient -8*1 and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+  masters evaluated: 49 monomials, 2s
+  boundary sum of the integrations by parts, numeric (w = o = 0): 7.13416015143e-40
+  slope dG/dOmega_6 = -12.5663706143591729538505735331 (-4 pi = -12.5663706143591729538505735331)
+  coefficient of Omega_7 = 0.0
+  Omega_6 = 3672259.162594390489657859369620626570276
+  BND@k8         pass  16 end-order conditions on P and W: 16 pass; 
+  RD2N@k8        pass  41.4 digits (|integrand| = 2.8451e+6)
+  BSUM0@k8       pass  sum of the boundary terms of the integrations by parts (end values numeric) = 7.1342e-40
+  OCANCEL@k8     pass  coefficient of Omega_7 = 0.0
+  SLOPE@k8       pass  dG/dOmega_6 = -12.56637061435917295385057, 54.6 digits from -4 pi
+  PLANT_8        pass  Omega_6 = 3672259.16259439048965785936962, 46.4 digits against the closed form
+    2s
+--- order k = 9: G_9 = 0 solved for Omega_7
+  E1_9@k9        pass  integrand of G_k = E1 + d(-cot Y_k)
+  L8@k9          pass  P has 2 terms
+  Y8@k9          pass  W has 2 terms
+  level 8 done, 759 terms, 0s
+  L7@k9          pass  P has 2 terms
+  Y7@k9          pass  W has 5 terms
+  level 7 done, 805 terms, 0s
+  L6@k9          pass  P has 9 terms
+  Y6@k9          pass  W has 17 terms
+  level 6 done, 1464 terms, 0s
+  L5@k9          pass  P has 31 terms
+  Y5@k9          pass  W has 51 terms
+  level 5 done, 2882 terms, 0s
+  L4@k9          pass  P has 84 terms
+  Y4@k9          pass  W has 128 terms
+  level 4 done, 4302 terms, 1s
+  LEFT@k9        pass  only Y0..Y3, L0..L3 remain
+  RD2@k9         pass  integrand = d(sum F) + I_final, exact in the ring: 1297 primitives of 240 distinct functional monomials, I_final 446 terms in 93 functional monomials
+  SLOPE_X@k9     pass  w enters only the monomial 1 with coefficient -8*1 and not the boundary sum: slope = c <1> = c pi/2 (exactly -4 pi iff c = -8)
+  masters evaluated: 93 monomials, 6s
+  boundary sum of the integrations by parts, numeric (w = o = 0): -4.39743631597e-39
+  slope dG/dOmega_7 = -12.5663706143591729538505735331 (-4 pi = -12.5663706143591729538505735331)
+  coefficient of Omega_8 = 0.0
+  Omega_7 = 25545344.60539842986474372299543836025231
+  BND@k9         pass  20 end-order conditions on P and W: 20 pass; 
+  RD2N@k9        pass  42.0 digits (|integrand| = 1.0073e+8)
+  BSUM0@k9       pass  sum of the boundary terms of the integrations by parts (end values numeric) = -4.3974e-39
+  OCANCEL@k9     pass  coefficient of Omega_8 = 0.0
+  SLOPE@k9       pass  dG/dOmega_7 = -12.56637061435917295385057, 54.2 digits from -4 pi
+  K9b            pass  Omega_7 against the 576-decimal value printed in order9_output.txt (#315, grids): 46.3 digits
+  K9             pass  Omega_7 = 25545344.605398429864743722995438360252305, 39.7 digits against omega7_g9.md
+  ENDVAL K3(pi/2) = -3 pi zeta(3)/4 pass  44.5 digits
+  ENDVAL G1(pi/2) = <lt^4> = 19 pi^5/480 pass  44.5 digits
+  ENDVAL G2(pi/2) = <th lt C> = -pi^5/1440 pass  44.8 digits
+  ENDVAL MX(pi/2) = -8 G2 - G1 = -49 pi^5/1440 pass  44.4 digits
+    I_final of G_9: 93 u-free monomials (coefficient at w = o = 0, coefficient of w = Omega_7, master <monomial>); the exact
+    coefficients (polynomials in ln 2, pi, zeta values and the end values) are in the raw file I_final_k9.txt
+      1                      coef 75021077.868138                dcoef/dw -8.0           master 1.5707963267949
+      lt                     coef 107103962.33983                dcoef/dw 0.0            master 3.0948623146202e-47
+      th                     coef 8.5069964084164e-39            dcoef/dw 0.0            master 1.2337005501362
+      C                      coef 1.8002070434892e-38            dcoef/dw 0.0            master 1.0517997902646
+      lt*th                  coef -1.0942895674038e-39           dcoef/dw 0.0            master -0.52589989513232
+      lt^2                   coef 39516382.739014                dcoef/dw 0.0            master 1.2919281950125
+      th^2                   coef -366184.39133878               dcoef/dw 0.0            master 1.2919281950125
+      C*lt                   coef 1.7939362238569e-38            dcoef/dw 0.0            master -1.8530372225944e-46
+      C*th                   coef 2634849.4035618                dcoef/dw 0.0            master 0.94409328404077
+      D3                     coef -870437.19099709               dcoef/dw 0.0            master 1.4161399260612
+      K2                     coef -7.2324102640096e-39           dcoef/dw 0.0            master 0.41594144737253
+      lt*th^2                coef 114405.9512046                 dcoef/dw 0.0            master -0.94409328404077
+      lt^2*th                coef -3.2712488372892e-40           dcoef/dw 0.0            master 1.6134146158359
+      lt^3                   coef 86145706.412612                dcoef/dw 0.0            master -2.8322798521223
+      C*lt*th                coef 2399127.1260498                dcoef/dw 0.0            master -0.21251366998978
+      C*lt^2                 coef 2.4226733431372e-39            dcoef/dw 0.0            master 0.44372391590447
+      C^2                    coef 19953880.776387                dcoef/dw 0.0            master 0.85005467995912
+      D3*lt                  coef -391787.33573005               dcoef/dw 0.0            master -0.85005467995912
+      K2*lt                  coef -2.5133879927916e-39           dcoef/dw 0.0            master -0.22186195795224
+      K2*th                  coef -566057.54521473               dcoef/dw 0.0            master 0.42502733997956
+      N2                     coef -1460364.5653989               dcoef/dw 0.0            master 0.22833195771497
+      lt^2*th^2              coef 411158.65957482                dcoef/dw 0.0            master 2.3376503698876
+      lt^3*th                coef 1.7470334508984e-39            dcoef/dw 0.0            master -4.5724528086132
+      lt^4                   coef 41455796.364895                dcoef/dw 0.0            master 12.113279189417
+      C*lt^2*th              coef 2152816.8473161                dcoef/dw 0.0            master 0.52094723282712
+      C*lt^3                 coef -1.2448798609046e-39           dcoef/dw 0.0            master -0.49766715949984
+      C^2*lt                 coef 18674092.547612                dcoef/dw 0.0            master -1.2511232112374e-46
+      D3*lt*th               coef 1.1670748695981e-40            dcoef/dw 0.0            master -1.354722786203
+      D3*lt^2                coef 382074.73323627                dcoef/dw 0.0            master 2.1307917658256
+      G0                     coef 1276668.3083978                dcoef/dw 0.0            master 0.17605266438667
+      K2*C                   coef -9293537.4064326               dcoef/dw 0.0            master 0.29345392163832
+      K2*lt*th               coef -804740.49171647               dcoef/dw 0.0            master -0.40720057723272
+      K2*lt^2                coef 7.0024492175885e-40            dcoef/dw 0.0            master 0.83453923053412
+      K3*th                  coef -699484.3429063                dcoef/dw 0.0            master 0.056873327797202
+      N2*lt                  coef 758817.32280334                dcoef/dw 0.0            master -0.14672696081916
+      N3                     coef -531945.12849908               dcoef/dw 0.0            master 0.13714832500961
+      lt^3*th^2              coef 83769.607203611                dcoef/dw 0.0            master -7.1021170790002
+      lt^4*th                coef 5.8353743479904e-41            dcoef/dw 0.0            master 18.700531336752
+      lt^5                   coef -414965.83728964               dcoef/dw 0.0            master -59.942620028964
+      C*lt^3*th              coef 970221.59104469                dcoef/dw 0.0            master -0.81525951271045
+      C^2*lt^2               coef 10452696.990807                dcoef/dw 0.0            master 0.24177653206372
+      C^2*th^2               coef -53901.199502483               dcoef/dw 0.0            master 0.83231184627888
+      D3*C*th                coef 26950.599751241                dcoef/dw 0.0            master 1.2188124685278
+      D3*lt*th^2             coef -26950.599751241               dcoef/dw 0.0            master -2.0511243148067
+      D3*lt^3                coef 2405106.6683594                dcoef/dw 0.0            master -6.2357919357624
+      D3^2                   coef -13475.299875621               dcoef/dw 0.0            master 2.075729952899
+      G0*lt                  coef -1116705.4700429               dcoef/dw 0.0            master -0.12088826603186
+      G1*th                  coef 26950.599751241                dcoef/dw 0.0            master 0.41574982649659
+      G2*th                  coef 215604.79800993                dcoef/dw 0.0            master 0.049938710776733
+      K2*C*lt                coef -8795916.5240618               dcoef/dw 0.0            master -0.06044413301593
+      K2*lt^2*th             coef -646814.39402979               dcoef/dw 0.0            master 1.2340038362691
+      K2^2                   coef 1408418.7084584                dcoef/dw 0.0            master 0.15377464324017
+      K3*C                   coef -2495189.9904443               dcoef/dw 0.0            master 0.13890461344815
+      K3*lt*th               coef -359341.33001655               dcoef/dw 0.0            master 0.33817744963115
+      N2*lt^2                coef -684960.64589866               dcoef/dw 0.0            master 0.38359184009471
+      N3*lt                  coef 465293.94585119                dcoef/dw 0.0            master -0.069452306724077
+      lt^4*th^2              coef -13475.299875621               dcoef/dw 0.0            master 29.056818746881
+      lt^6                   coef -1896639.8726349               dcoef/dw 0.0            master 360.06419614989
+      C^2*lt^3               coef 3723099.0185865                dcoef/dw 0.0            master -0.18279250927508
+      C^3*th                 coef -153785.04681259               dcoef/dw 0.0            master 0.7135593595708
+      D3*C^2                 coef 76892.523406294                dcoef/dw 0.0            master 0.95150545347041
+      D3*lt^4                coef 58556.16807797                 dcoef/dw 0.0            master 25.193536913193
+      D3^2*lt                coef -99605.570218882               dcoef/dw 0.0            master -1.9030109069408
+      G0*lt^2                coef 363408.74900141                dcoef/dw 0.0            master 0.36997020482525
+      G1*C                   coef 76892.523406294                dcoef/dw 0.0            master 0.14397605424962
+      G2*C                   coef 615140.18725035                dcoef/dw 0.0            master 0.073806188052881
+      K2*C*lt^2              coef -4054249.8725035               dcoef/dw 0.0            master 0.20328923293309
+      K2^2*lt                coef 968136.37450071                dcoef/dw 0.0            master -0.20328923293309
+      K3*C*lt                coef -2440689.2483357               dcoef/dw 0.0            master 0.04569812731877
+      K3*K2                  coef 850470.97875059                dcoef/dw 0.0            master -0.010162559417429
+      N2*lt^3                coef -1001891.2908345               dcoef/dw 0.0            master -1.1679000216384
+      N3*lt^2                coef -151420.31208392               dcoef/dw 0.0            master 0.16973897262149
+      lt^7                   coef 95739.427451512                dcoef/dw 0.0            master -2520.0199395575
+      C^2*lt^4               coef 496981.33333333                dcoef/dw 0.0            master 0.40192284342952
+      C^3*lt*th              coef -131072.0                      dcoef/dw 0.0            master -0.083054204979549
+      D3*C^2*lt              coef 32768.0                        dcoef/dw 0.0            master -0.22147787994546
+      D3*lt^5                coef -111411.2                      dcoef/dw 0.0            master -126.08384580241
+      D3^2*lt^2              coef 16384.0                        dcoef/dw 0.0            master 4.2864703819067
+      G0*lt^3                coef 873813.33333333                dcoef/dw 0.0            master -1.1910143488185
+      G1*C*lt                coef 65536.0                        dcoef/dw 0.0            master -0.10048071085738
+      G1*K2                  coef -32768.0                       dcoef/dw 0.0            master 0.21155801324109
+      G2*C*lt                coef 524288.0                       dcoef/dw 0.0            master 0.020763551244887
+      G2*K2                  coef -262144.0                      dcoef/dw 0.0            master 0.0091578646453218
+      K2*C*lt^3              coef -1179648.0                     dcoef/dw 0.0            master -0.37395967599746
+      K2*C^2*th              coef 65536.0                        dcoef/dw 0.0            master 0.24047569060419
+      K2*D3*C                coef -32768.0                       dcoef/dw 0.0            master 0.35762034395135
+      K2^2*lt^2              coef 393216.0                       dcoef/dw 0.0            master 0.71877650784737
+      K3*C*lt^2              coef -655360.0                      dcoef/dw 0.0            master -0.065735958102567
+      K3*K2*lt               coef 436906.66666667                dcoef/dw 0.0            master 0.21984781705002
+      N2*D3*lt               coef 65536.0                        dcoef/dw 0.0            master -0.32853891388077
+      N2*lt^4                coef 32768.0                        dcoef/dw 0.0            master 4.8268568652327
+      N3*lt^3                coef -364088.88888889               dcoef/dw 0.0            master -0.44959684444833
+      lt^8                   coef 38450.387301587                dcoef/dw 0.0            master 20160.146726401
+    6s
+compare379: #379 steps 190; its monomials with coefficient 0 once Jmx = -49 pi^5/1440: K2, C, th, lt*C
+compare379: mine 72 monomials (their basis), theirs 76, union 76, differing 0
+  CMP379         pass  0 of 76 monomials differ
+
+115 checks, 115 pass, 0 fail   (12s)
