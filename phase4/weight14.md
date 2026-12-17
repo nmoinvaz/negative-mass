@@ -82,11 +82,23 @@ By covariance, L_g(ψ⁻¹w) = ψ⁻⁵L_ĝ w, so with P := Δ + ¼Δ₂q:
 - u > 0 needs w > 0 and ψ > 0. Q_g(f) = Q_ĝ(ψf), and Q_ĝ(f) = 8∫(f_ρ² + f_z² − ¼Δ₂q f²) d³x: positivity is that of the
   Schrödinger operator −Δ − ¼Δ₂q on ℝ³. It fails when the attractive part of −¼Δ₂q binds (a zero-energy resonance at λ_c, where a_w → ∞).
 
-## 5. What is not new
+## 5. Prior work (read and recorded in `notes/literature.md`, #14)
 
-The identity M = ∫μu dV + m(ĝ) with R̂ = 0 is the standard use of the conformal Laplacian in the positive mass literature, and Brill's
-equation is the case ĝ = Brill. I read neither Brill 1959 nor Schoen–Yau 1979 (paywalled; see `notes/literature.md`, #14), so I make
-no claim about what they contain. The formulas above are derived here from scratch.
+Nothing here is a claim that a result is new. What I read, and what it says about each piece:
+
+- **The identity** m(g) = m(ĝ) + ∫μu with R̂ = 0 is stated for R ≥ 0 by Chen–Wang (2021, arXiv:2102.07717, after Theorem 1.4 and
+  Corollary 1.5, eq. (1.6)): the mass drop from g₀ to the scalar-flat g_∞ = u_∞⁴g₀ is a multiple of ∫R_{g₀}u_∞ dV_{g₀}, with constant
+  1/(2(n−1)ω_{n−1}) (1/16π for n = 3 if ω_{n−1} is the unit sphere's area). They attribute the minimizing property of the scalar-flat
+  metric to Schoen–Yau 1979, which I did not read. They state it for R ≥ 0. Theorem C takes R of either sign, with the positivity of u as the
+  one hypothesis. I make no claim about whether the signed version is in print: the sources that would settle it (Schoen–Yau 1979,
+  Cantor–Brill 1981, Maxwell 2005) were not read. The six searches in `notes/literature.md` found none.
+- **The existence condition** Q > 0 is Yamabe-positivity of the AF class. Chen–Wang Proposition 3.2 states: on a C^{k+α}_{−τ} AF
+  manifold, Y(M,[g]) > 0 iff the class contains a scalar-flat AF metric φ⁴g with φ − 1 ∈ C^{k+α}_{−τ}. They cite Cantor–Brill 1981,
+  Maxwell 2005 and Dilts–Maxwell 2018 for it, none of which I read. §3's necessity and Sobolev sufficiency are derived here independently.
+- **Brill's equation** is the case ĝ = Brill of the reduction in §4. I did not read Brill 1959 and make no claim about what it contains.
+- **Not in the papers read:** a bound of the form M ≥ −∫μ₋u or M ≥ ∫μu for signed μ, a comparison with a Witten weight or with Lemma B's
+  κ < 1, or numbers on phantom matter.
+- The formulas above were derived from scratch (§2–§4) and are *checked symbolically* in `weight14_alg.py`.
 
 ## 6. Pass criteria, written before any run
 
@@ -125,32 +137,150 @@ l = 0 part of the equation and does not use the l ≠ 0 modes the solver carries
 - D1: U₁ against a fourth-order central finite difference of q₁ at 20 random points, ≤ 1e−7 relative.
 - Mutation `ucoef` (¼ → ½ in the solver's U) must fire P1 and D1.
 
-**Real, Brill q on the phantom star and the shells (`--part=real`)** — λ values are fixed fractions of the control threshold: λ ∈ {0.25, 0.5, 0.9} × λ_c⁺ (λ_c⁺ from the control
-below, same s), both for the star and the shells |M| ∈ {0.1, 0.5, 1.0, 1.5} (shell |M| = 1.95 is left out: ψ_min = 0.027 at λ = 0 and ψ may hit 0 for λ ≠ 0, which is reported as a result).
-- R1 (Green's identity): |M − (∫e^{2q}μ̃ w d³x + 2a_w)|/max(|M|, 1) ≤ 1e−9.
-- R2 (literal ADM surface integral of the full Cartesian g = ψ⁴ĝ, from the computed ψ(r, x) on spheres r₁ = 5 s and r₂ = 7 s, against the same integral of the
+**Real, Brill q on the phantom star and the shells (`--part=real`)** — matter μ̃ = μψ⁵ held fixed. Rows: phantom shells |M| ∈ {0.1, 0.5, 1.0, 1.5}
+(R = 1, width 0.05; |M| = 1.95 is left out, ψ_min = 0.027 at λ = 0); two signed shell pairs, phantom −0.5 at R = 1 with +0.5 at R = 2, and
+−1.0 at R = 1 with +0.5 at R = 2 (so μ has both signs and −∫μ₋u ≠ M); the phantom star w = 0.7603 (s = 3).
+*First version of the λ list (revised after the first run):* λ ∈ {0.25, 0.5, 0.9} × λ_c⁺ of the control. The first run (27 s, exit 1) showed the
+mistake. u exists up to λ_c⁺ (Q depends on ĝ only), but ψ > 0 is lost much earlier for the phantom shells (ψ_min = 0.074 at λ = 5 for |M| = 0.1,
+ψ_min < 0 for every |M| ≥ 0.5 at 0.25 λ_c⁺), so those rows are not metrics and R4 fired as designed. All other checks on those rows (R0, R1, R3)
+passed. The first run also compared the ADM flux at 5 s = 15 with the exterior multipole form of the star, but the star's matter extends to 23.7,
+so R2 fired at 5e−7 for a reason that is not the code. **Revised list (written before the second run):** λ_ψ(row) is the first λ > 0 with ψ_min = 0, found by a scan
+(λ_k = 0.01·1.25^k) and root bracketing to 1e−6 relative. λ_max = min(λ_c⁺, λ_ψ). λ ∈ {0.25, 0.5, 0.9} × λ_max. Both λ_ψ and the number
+of rows with λ_ψ < λ_c⁺ are printed. The star radii for R2 are 30 and 45 (outside the matter, r_c = 23.7) with R_out = 80. Shells first kept 5 s and 7 s, and the second run (85 s, exit 1)
+fired R2 only at 5 s: the difference was 8e−9 … 1.1e−7, proportional to λ, against 1e−9 … 1e−8 allowed, and 1e−12 at 7 s. The cause is the Gaussian tail of q at 5 s
+(e^{−25} r⁴ ≈ 1e−9 λ), which makes ψ there not exactly source-free, so the multipole form is not its exterior. The radii for the shells are now 7 s and 9 s (R_out = 10 s). The threshold is unchanged.
+The exterior mesh was made uniform fine (h/r ≤ 0.01) after the first run showed the 7 s flux off by 3.7e−8 (error 1.8e−13 once refined). The thresholds are unchanged.
+- R0 (λ = 0 cross-check): the Galerkin M at λ = 0 equals the 1D ODE value M₀ to 1e−8 relative.
+- R1 (Green's identity): |M − (∫e^{2q}μ̃ w d³x + 2a_w)|/max(|M|, 1) ≤ 1e−9, and ∫μu dV_g taken as μ·u·ψ⁶e^{2q} with μ = μ̃ψ⁻⁵, u = w/ψ equals ∫e^{2q}μ̃ w d³x to 1e−11 · max(1, |M|).
+- R2 (literal ADM surface integral of the full Cartesian g = ψ⁴ĝ, from the computed ψ(r, x) on spheres r₁, r₂ outside the matter, against the same integral of the
   exterior multipole expansion ψ = 1 + Σ c_l P_l/r^{l+1} of that solution): ≤ 1e−8 · scale at both radii. This tests the surface formula and the l = 0
   read-out, not the PDE solve. The flux at finite radius is not M (it is M + O(M²/r) even for Schwarzschild in isotropic r), so the limit is checked from
-  the multipole form: |flux_mp(10⁵ s) − 2a_ψ| ≤ 1e−4 · |flux_mp(5 s) − 2a_ψ| (expected ratio 5e−5).
-- R3 (the bound): M ≥ ∫μu dV_g − 1e−12 and 2a_w ≥ −1e−12. A violation stops the work.
+  the multipole form: |flux_mp(10⁵ r₂) − 2a_ψ| ≤ 1e−4 · |flux_mp(r₁) − 2a_ψ| (expected ratio r₁/(10⁵ r₂), valid when M ≪ r₁; it is not asked for rows with |M| ≥ r₁/4).
+- R3 (the bound): M ≥ ∫μu dV_g − 1e−12 and 2a_w ≥ −1e−12; R3′: ∫μu dV_g ≥ −∫μ₋u dV_g − 1e−12 (equal for one-sign μ ≤ 0 data, up to that); R3″: where κ < 1, M ≥ −E₋/(1 − κ) − 1e−12 (Lemma B with S_g as below). A violation stops the work.
 - R4: w > 0 and ψ > 0 everywhere. min w, min ψ printed.
-- R5 (grid): M changes by ≤ 1e−9 relative between the production grid and one refined by 1.5 in every direction.
-- Lemma B (κ < 1 only, with S_g ≥ S₀ ψ_min² e_min/(ψ_max² e_max^{1/3}), e_min = min(1, min e^{2q}), e_max = max(1, max e^{2q})) and −∫μ₋u dV_g are printed.
+- R5 (grid): M changes by ≤ 1e−9 relative between the production grid and one refined by 1.5 in every direction (shell |M| = 1.0 at 0.5 λ_max).
+- R6 (scale): λ_c⁺ computed with s = 3 equals λ_c⁺ with s = 1 to 1e−6 relative (Q is scale covariant).
+- Lemma B uses S_g ≥ S₀ ψ_min² e_min/(ψ_max² e_max^{1/3}), e_min = min(1, min e^{2q}), e_max = max(1, max e^{2q}) and −∫μ₋u dV_g, −E₋/(1−κ) are printed with M.
   W₋ needs the Witten spinor of ĝ, a Dirac solve on a non-flat ĝ. It is not computed.
 - Mutations: `nocouple`, `robin`, `u4`, `flux` (wrong sign in the ADM flux), `green` (drop 2a_w). Each must make R1, R2 or R3 fail.
 
 **Control (`--part=control`)** — g = ĝ (ψ = 1), q = λ q₁ with q₁ = ρ² exp(−(ρ² + z²)/s²), scan λ.
-- C1: the lowest eigenvalue e₀(λ) of the Galerkin form Q_R (Robin-closed) crosses 0 at λ_c, found by bisection to 1e−8, and e₀(λ_c) = 0 to 1e−8 of its scale.
+- C0 (added after the first full selftest): e₀(0) = (π/2R)² to 1e−8 relative, the l = 0 flat Robin ball (R = 10 s, 0.0246740110 at s = 1); the scan is skipped if
+  it fails. The first form of C0, e₀(0) > 0, could not tell the `robin` mutation (e₀(0) = ±1e−17, sign set by rounding) from a pass, and that mutation then crashed the scan.
+  The selftest also found that a failed λ_c search crashed the `real` part under `robin` (a missing value was formatted); it now fails R6. No threshold of an existing check changed.
+- C1: the lowest eigenvalue e₀(λ) of the Galerkin form Q_R (Robin-closed) crosses 0 at λ_c, found by root bracketing to 1e−9 absolute, and |e₀(λ_c)| ≤ 1e−8 · e₀(0).
 - C2: for λ < λ_c, w > 0 and a_w(λ) increases to ∞. For λ slightly above λ_c, w changes sign.
 - C3: above λ_c the formula M ≥ ∫μu dV_g is false (M = 0, ∫μ u dV = −2a_w > 0 since a_w < 0). So the bound has no content past the threshold. The cause is known and is the failure of its hypothesis.
 - C4: the order of the three thresholds is printed: λ_B (κ = 1), λ_s (κ_c = 1), λ_c (Q = 0). The claim κ < 1 ⇒ κ_c < 1 ⇒ Q > 0 requires λ_B ≤ λ_s ≤ λ_c. It is *checked*, not assumed.
+- C5 (added after the first control run, which passed C0–C4 at the production mesh): λ_c⁺ and λ_c⁻ change by ≤ 1e−6 relative on a mesh refined by 1/0.7 with l ≤ 26, 14 points per interval in r and 64 in x.
+- Mutations (added with C5): `ucoef`, `nocouple`, `robin`, `legendre`. Each must make C0, C1, C3 or C5 fail (C0 was added to this list with C0 itself, after the first full selftest; C3 holds the Green identity ∫μu dV_g = −2a_w, whose μ comes from the analytic Δ₂q).
 - If no λ_c exists up to λ = 400 for q₁, the profile is replaced by q₁ = ρ² exp(−((ρ² + z²)/s²)²) and the change is reported.
 
 ## 7. Files and commands
 
 | File | Content |
 |---|---|
-| `phase4/weight14_alg.py` | symbolic checks A1–A5 and mutations |
+| `phase4/weight14_alg.py` | symbolic checks A1–A6 and mutations |
 | `phase4/weight14_sph.py` | planted spherical check S1–S4 |
 | `phase4/weight14_axi.py` | B-spline × Legendre Galerkin solver, MMS planted, real, control |
 | `phase4/weight14_*_output.txt` | outputs of record |
+
+## 8. Results
+
+All numbers are in the output files of §7 and are *numerical evidence*. The selftest of `weight14_axi.py` ends with
+"selftest: base passes and every mutation fires" (base exit 0, 136–139 s on one core; 13 base/mutation pairs exit 1, each with a FAIL line and no crash).
+The mutations are in the table at the end of this section.
+
+### Planted truth (criteria of §6, written before the runs)
+
+| Check | Data | Result | Bar |
+|---|---|---|---|
+| S1 u = ψ⁻¹ (ODE solver, no use of ψ) | 10 shell rows (6 phantom, 3 mixed, canonical) | max \|uψ − 1\| ≤ 6.9e−13 | 1e−8 |
+| S1 same | 3 boson stars (areal gauge) | ≤ 5.8e−8 | 1e−6 |
+| S2 M = ∫μu dV and M = −2A | shells / stars | ≤ 6.8e−13 / ≤ 1.6e−9 (scaled) | 1e−8 / 1e−6 |
+| D1 U against finite differences | q₁, 20 points | 1.6e−9 | 1e−7 |
+| MMS error of the solver, mesh 2 → 1 | λ = 0.5 | 3.0e−9 → 4.7e−11 | falls; ≤ 1e−9 at mesh 1 |
+| PT dM/dλ, central difference vs 1D quadrature | shell M₀ = −1 | 6.4e−6 (λ = 0.01), 1.6e−6 (0.005) | 2e−3, 5e−4 |
+| R0 Galerkin at λ = 0 vs 1D ODE | 4 shells, 2 pairs, star | M agrees to the 10 digits printed | 1e−8 |
+| C0 e₀(0) = (π/2R)² | flat Robin ball | 0.0246740110 both | 1e−8 |
+
+### Real data (non-conformally-flat, signed μ)
+
+Brill profile q = λ(ρ/s)²e^{−r²/s²} added to the phantom data (shell: R = 1, width 0.05, s = 1; star: s = 3). λ is 0.25, 0.5, 0.9
+of min(λ_c⁺, λ_ψ), λ_ψ the λ at which ψ reaches 0. M is read from the asymptotic form of ψ, not from a flux at a finite radius (R2).
+λ_c⁺ = 20.00500755 for s = 1 and s = 3 (R6: 1.2e−11).
+
+| datum | λ | M | ∫μu dV | −∫μ₋u dV | Lemma B | 2a_w | ψ_min |
+|---|---|---|---|---|---|---|---|
+| shell, M(λ=0) = −0.1 | 1.29444 | -0.12019658 | -0.17575373 | -0.17575373 | -0.30759921 | +5.556e-02 | 0.7871 |
+| shell, M(λ=0) = −0.1 | 2.58888 | -0.13221888 | -0.33682723 | -0.33682723 | — | +2.046e-01 | 0.6280 |
+| shell, M(λ=0) = −0.1 | 4.65999 | -0.48004675 | -1.09208158 | -1.09208158 | — | +6.120e-01 | 0.1979 |
+| shell, M(λ=0) = −0.5 | 0.63458 | -0.63716890 | -0.65126328 | -0.65126328 | — | +1.409e-02 | 0.6104 |
+| shell, M(λ=0) = −0.5 | 1.26917 | -0.81485695 | -0.86836785 | -0.86836785 | — | +5.351e-02 | 0.4514 |
+| shell, M(λ=0) = −0.5 | 2.28450 | -1.27352237 | -1.43556184 | -1.43556184 | — | +1.620e-01 | 0.1116 |
+| shell, M(λ=0) = −1.0 | 0.33069 | -1.14019942 | -1.14413601 | -1.14413601 | — | +3.937e-03 | 0.3955 |
+| shell, M(λ=0) = −1.0 | 0.66139 | -1.30258004 | -1.31785398 | -1.31785398 | — | +1.527e-02 | 0.2791 |
+| shell, M(λ=0) = −1.0 | 1.19050 | -1.62654140 | -1.67390897 | -1.67390897 | — | +4.737e-02 | 0.0620 |
+| shell, M(λ=0) = −1.5 | 0.14229 | -1.58738188 | -1.58812430 | -1.58812430 | — | +7.424e-04 | 0.1936 |
+| shell, M(λ=0) = −1.5 | 0.28458 | -1.68065703 | -1.68358521 | -1.68358521 | — | +2.928e-03 | 0.1324 |
+| shell, M(λ=0) = −1.5 | 0.51224 | -1.84390786 | -1.85319352 | -1.85319352 | — | +9.286e-03 | 0.0276 |
+| pair -0.5 @1, +0.5 @2 | 0.69815 | -0.11996366 | -0.13692748 | -0.66962701 | — | +1.696e-02 | 0.7187 |
+| pair -0.5 @1, +0.5 @2 | 1.39629 | -0.28574927 | -0.34990543 | -0.92226525 | — | +6.416e-02 | 0.5388 |
+| pair -0.5 @1, +0.5 @2 | 2.51332 | -0.77278000 | -0.96640375 | -1.61809949 | — | +1.936e-01 | 0.1372 |
+| pair -1.0 @1, +0.5 @2 | 0.39122 | -0.65058355 | -0.65606133 | -1.17354786 | — | +5.478e-03 | 0.4988 |
+| pair -1.0 @1, +0.5 @2 | 0.78244 | -0.83179662 | -0.85294917 | -1.39006025 | — | +2.115e-02 | 0.3563 |
+| pair -1.0 @1, +0.5 @2 | 1.40839 | -1.21688779 | -1.28210304 | -1.85521440 | — | +6.522e-02 | 0.0810 |
+| phantom star w=0.7603 | 2.79127 | +0.66385413 | -0.04228039 | -0.04228039 | -0.04356519 | +7.061e-01 | 0.7680 |
+| phantom star w=0.7603 | 5.58254 | +2.41240360 | -0.17565019 | -0.17565019 | -0.28075212 | +2.588e+00 | 0.6530 |
+| phantom star w=0.7603 | 10.04857 | +6.04115550 | -2.80024231 | -2.80024231 | — | +8.841e+00 | 0.3229 |
+
+Reading the table:
+
+- M ≥ ∫μu dV ≥ −∫μ₋u dV in all 21 rows (R3, R3′), and M − ∫μu dV = 2a_w > 0 (R1 to 4.5e−13, bar 1e−9; R1′ to 8.9e−16, bar 1e−11). The bound holds
+  and is never violated. The ADM flux at two radii equals the multipole form to ≤ 9.5e−11 (bar 1e−8 · scale) and tends
+  to 2a_ψ as r → ∞ (R2). R5: M changes by < 1e−12 under 1.5× refinement.
+- On pair rows μ has both signs, so ∫μu (it includes the positive shell) lies above −∫μ₋u dV by a wide margin. The bound used is the first inequality.
+- The gap 2a_w grows with λ. For the M(λ=0) = −1.0 shell it is 0.35% of |M| at λ = 0.33 and 2.9% at λ = 1.19. For conformally flat data (λ = 0) it is 0.
+- Lemma B (κ < 1) is available in 3 of 21 rows. There it is weaker than −∫μ₋u: −0.3076 against −0.1758 (shell), −0.0436 against −0.0423 and
+  −0.2808 against −0.1757 (star). In the other 18 rows κ > 1 (and κ_c > 1.5: κ_c < 1 in the same 3 rows and no other) and Lemma B says nothing,
+  while the conformal bound still holds, with ψ_min down to 0.028.
+- The star rows have M > 0 while ∫μu < 0: the bound is true and loose there (the phantom star at λ = 10 has M = 6.04 against −2.80).
+- −W₋ was not computed for non-conformally-flat data. For the conformally flat rows it is −0.1161 against M = −0.1 (|M| = 0.1),
+  −1.15 against −0.5, −7.33 against −1.0, −75.7 against −1.5 and −27582 against −1.95, while the conformal bound equals M (`weight14_sph_output.txt`).
+
+### Control: where u > 0 fails
+
+g = ĝ (ψ = 1, M = 0, μ = −e^{−2q}Δ₂q/8π). The lowest eigenvalue e₀(λ) of the Q form crosses zero at λ_c, where w → ∞ and a_w changes sign.
+
+| sign of q | λ_B (κ = 1) | λ_s (κ_c = 1) | λ_c (Q = 0) | λ_c/λ_B |
+|---|---|---|---|---|
+| + | 2.8607 | 3.3917 | 20.0050 | 7.0 |
+| − | 1.0727 | 1.2324 | 6.5134 | 6.1 |
+
+(C1–C5 pass: λ_c changes ≤ 1e−6 under refinement; ordering λ_B ≤ λ_s ≤ λ_c.) Below λ_c: w > 0, a_w > 0, and M = 0 ≥ ∫μu dV = −2a_w,
+as the theorem says. Above λ_c, e₀ < 0, w has a node, a_w < 0, and ∫μu dV = −2a_w > 0 exceeds M = 0 (rows 1.001 to 1.100 of λ/λ_c):
+**the inequality M ≥ ∫μu dV is false there**. So the bound has no content once Q ≤ 0, and the hypothesis Q > 0 cannot be dropped.
+
+### Mutations (each must fail its check)
+
+| Script | Mutation | Part | Exit | Fired |
+|---|---|---|---|---|
+| alg | coef, rsign, fac, green, gs, kap, brill | — | 1 each | A1–A6 as listed in the output |
+| sph | coef, sign, shift, u4, psi5 | — | 1 each | S1, S2, S3 |
+| axi | nocouple | mms, control, real | 1 | M1, C3, R1 |
+| axi | robin | pt, control, real | 1 | P1, C0, R6 |
+| axi | legendre | mms, control | 1 | M1, C0 |
+| axi | ucoef | d1, pt, control | 1 | D1, P1, C3 |
+| axi | green | real | 1 | R1 |
+| axi | u4 | real | 1 | R1, R3′ |
+| axi | flux | real | 1 | R2 |
+
+**Discrepancy found by the selftest, and its fix.** The first full selftest crashed twice: `robin` (the exterior Robin term dropped) made
+e₀(0) = ±1e−17, so C0 as first written (e₀(0) > 0) passed or failed by rounding, and a failed λ_c search was then formatted in R6. The fix adds the
+exact value (π/2R)² to C0 (the flat l = 0 Robin ball) and makes a missing λ_c fail R6. No bar of any other check changed. The output of
+record is from the run after the fix.
+
+## 9. Stage 2: Witten spinors beyond κ < 1
+
+Not yet done.
+

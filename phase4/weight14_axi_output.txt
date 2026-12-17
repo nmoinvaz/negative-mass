@@ -1,0 +1,298 @@
+D1  U1 against fourth-order finite differences of q1
+    ok   D1 U1 vs finite differences (max rel err 1.61e-09)
+MMS manufactured solution: solver must return h_m with U present (lam = 0.5, s = 1)
+    mesh scale 2.0: N = 105 per mode, 11 modes, max |h - h_m| = 3.017e-09
+    mesh scale 1.0: N = 175 per mode, 11 modes, max |h - h_m| = 4.722e-11
+    ok   M1 error falls under refinement (3.02e-09 -> 4.72e-11)
+    ok   M1 max |h - h_m| <= 1e-9 at production resolution (= 4.72e-11)
+PT  first-order mass shift, solver central difference vs 1D quadrature (phantom shell |M| = 1, R = 1, width 0.05, s = 1)
+    dM/dlam (quadrature) = -3.9663055277e-01, M0 = -1.0000000000
+    ok   P1 lam = 0.01: |central difference - dM/dlam| / |dM/dlam| (cd -3.96633078e-01, rel 6.37e-06, tol 2e-03)
+    ok   P1 lam = 0.005: |central difference - dM/dlam| / |dM/dlam| (cd -3.96631184e-01, rel 1.59e-06, tol 5e-04)
+CONTROL pure Brill datum g = ghat (psi = 1, M = 0, mu = -e^{-2q} Lap2 q / 8 pi), scan across the threshold lam_c (s = 1)
+    N = 175 x 11 modes; e0(0) = 0.024674
+    ok   C0 e0(0) > 0 and equals (pi/2R)^2, the flat l = 0 Robin ball, to 1e-8 (= 0.0246740110, exact 0.0246740110)
+    sign +1: lam_c = 20.005007545396154
+    ok   C1 sign +1: lam_c found (<= 400) 
+    ok   C1 sign +1: |e0(lam_c)| <= 1e-8 e0(0) (= 5.26e-13, e0(0) = 2.4674e-02)
+      lam/lam_c    e0          a_w          w_min      2 a_w   int mu u dV (= -2 a_w)   M = 0 >= int mu u dV ?
+        0.250  +2.324e-02  +3.4973e-01    +0.6933  +6.995e-01  -6.994529e-01   True
+        0.500  +1.941e-02  +1.4575e+00    +0.6736  +2.915e+00  -2.914937e+00   True
+        0.900  +5.993e-03  +1.5801e+01    +2.0635  +3.160e+01  -3.160207e+01   True
+        0.990  +6.728e-04  +1.7783e+02   +18.5305  +3.557e+02  -3.556623e+02   True
+        0.999  +6.809e-05  +1.7982e+03  +178.2686  +3.596e+03  -3.596397e+03   True
+        1.001  -6.827e-05  -1.8026e+03  -796.5923  -3.605e+03  +3.605239e+03   False
+        1.010  -6.910e-04  -1.8225e+02   -79.6856  -3.645e+02  +3.645039e+02   False
+        1.100  -7.820e-03  -2.0220e+01    -8.0020  -4.044e+01  +4.044004e+01   False
+    ok   C2 sign +1: below lam_c: w > 0, a_w > 0 and a_w increasing 
+    ok   C2 sign +1: above lam_c: w has a node and a_w < 0 
+    ok   C3 sign +1: below lam_c: M = 0 >= int mu u dV; above: violated (the formula M = int mu u dV + 2 a_w with 2 a_w < 0 breaks the bound)
+    ok   C3 sign +1: below lam_c: int mu u dV = -2 a_w (max dev 5.1e-10)
+      thresholds (sign +1): lam_B (kappa = 1) = 2.860687398820591,  lam_s (kappa_c = 1) = 3.391691188397698,  lam_c (Q = 0) = 20.005007545396154
+    ok   C4 sign +1: lam_B <= lam_s <= lam_c 
+    sign -1: lam_c = 6.513368969140149
+    ok   C1 sign -1: lam_c found (<= 400) 
+    ok   C1 sign -1: |e0(lam_c)| <= 1e-8 e0(0) (= 9.88e-13, e0(0) = 2.4674e-02)
+      lam/lam_c    e0          a_w          w_min      2 a_w   int mu u dV (= -2 a_w)   M = 0 >= int mu u dV ?
+        0.250  +2.432e-02  +6.0887e-02    +1.0060  +1.218e-01  -1.217743e-01   True
+        0.500  +2.295e-02  +3.4012e-01    +1.0339  +6.802e-01  -6.802310e-01   True
+        0.900  +1.152e-02  +4.9632e+00    +1.4963  +9.926e+00  -9.926452e+00   True
+        0.990  +1.611e-03  +5.8746e+01    +6.8693  +1.175e+02  -1.174918e+02   True
+        0.999  +1.672e-04  +5.9689e+02   +60.6299  +1.194e+03  -1.193776e+03   True
+        1.001  -1.685e-04  -5.9899e+02  -855.4362  -1.198e+03  +1.197982e+03   False
+        1.010  -1.750e-03  -6.0849e+01   -85.4590  -1.217e+02  +1.216977e+02   False
+        1.100  -2.566e-02  -7.0645e+00    -8.4647  -1.413e+01  +1.412899e+01   False
+    ok   C2 sign -1: below lam_c: w > 0, a_w > 0 and a_w increasing 
+    ok   C2 sign -1: above lam_c: w has a node and a_w < 0 
+    ok   C3 sign -1: below lam_c: M = 0 >= int mu u dV; above: violated (the formula M = int mu u dV + 2 a_w with 2 a_w < 0 breaks the bound)
+    ok   C3 sign -1: below lam_c: int mu u dV = -2 a_w (max dev 7.4e-11)
+      thresholds (sign -1): lam_B (kappa = 1) = 1.0726940070230682,  lam_s (kappa_c = 1) = 1.2324063948236081,  lam_c (Q = 0) = 6.513368969140149
+    ok   C4 sign -1: lam_B <= lam_s <= lam_c 
+    ok   C5 sign +1: lam_c changes <= 1e-6 relative under refinement (20.005007545 vs 20.005007545)
+    ok   C5 sign -1: lam_c changes <= 1e-6 relative under refinement (6.513368969 vs 6.513368969)
+REAL data: lam = 0.25, 0.5, 0.9 of min(lam_c^+, lam_psi) (s = 1 shells, s = 3 star)
+  lam_c^+(s = 1) = 20.00500755, lam_c^+(s = 3) = 20.00500755  (33 s)
+    ok   R6 lam_c^+ scale covariant (s = 3 vs s = 1) (= 1.2e-11)
+    ok   R0 shell |M|=0.1: Galerkin at lam = 0 equals the 1D ODE value (M -0.1000000000 vs -0.1000000000)
+  shell |M|=0.1: lam_psi = 5.177762544640018, lam_max = 5.177763
+  shell |M|=0.1                        lam=1.29444 M=-0.12019658  int mu u dV=-0.17575373  2a_w=+5.556e-02  -int mu_- u dV=-0.17575373  LemmaB=-0.30759921  psi_min=0.7871 w_min=0.8718 kappa=4.807e-01 kappa_c=3.605e-01
+    ok   R1 M = int mu u dV + 2 a_w (= 4.1e-14)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 2.8e-17)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +5.556e-02)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +0.000e+00)
+    ok   R3'' Lemma B where kappa < 1 (kappa 4.807e-01, M - bound = +1.874e-01)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -0.11712286 / -0.11780350 vs -0.11712286 / -0.11780350, diff 1.5e-13 / 1.6e-12)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +3.074e-03; 1e5 r2: +9.235e-09; M = -0.120196579)
+  shell |M|=0.1                        lam=2.58888 M=-0.13221888  int mu u dV=-0.33682723  2a_w=+2.046e-01  -int mu_- u dV=-0.33682723  LemmaB=+nan  psi_min=0.6280 w_min=0.7858 kappa=2.053e+00 kappa_c=1.539e+00
+    ok   R1 M = int mu u dV + 2 a_w (= 7.0e-14)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 0.0e+00)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +2.046e-01)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +0.000e+00)
+    ok   R3'' Lemma B where kappa < 1 (kappa 2.053e+00, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -0.12848964 / -0.12932133 vs -0.12848964 / -0.12932133, diff 2.2e-13 / 1.7e-12)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +3.729e-03; 1e5 r2: +3.471e-08; M = -0.132218878)
+  shell |M|=0.1                        lam=4.65999 M=-0.48004675  int mu u dV=-1.09208158  2a_w=+6.120e-01  -int mu_- u dV=-1.09208158  LemmaB=+nan  psi_min=0.1979 w_min=0.7024 kappa=1.988e+02 kappa_c=1.491e+02
+    ok   R1 M = int mu u dV + 2 a_w (= 6.2e-14)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 2.2e-16)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +6.120e-01)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +0.000e+00)
+    ok   R3'' Lemma B where kappa < 1 (kappa 1.988e+02, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -0.43229869 / -0.44264260 vs -0.43229869 / -0.44264260, diff 7.3e-13 / 6.4e-12)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +4.775e-02; 1e5 r2: +4.014e-07; M = -0.480046746)
+    ok   R0 shell |M|=0.5: Galerkin at lam = 0 equals the 1D ODE value (M -0.5000000000 vs -0.5000000000)
+  shell |M|=0.5: lam_psi = 2.5383328505679033, lam_max = 2.538333
+  shell |M|=0.5                        lam=0.63458 M=-0.63716890  int mu u dV=-0.65126328  2a_w=+1.409e-02  -int mu_- u dV=-0.65126328  LemmaB=+nan  psi_min=0.6104 w_min=0.9305 kappa=3.280e+00 kappa_c=2.460e+00
+    ok   R1 M = int mu u dV + 2 a_w (= 8.8e-14)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 2.2e-16)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +1.409e-02)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +0.000e+00)
+    ok   R3'' Lemma B where kappa < 1 (kappa 3.280e+00, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -0.55407110 / -0.57187164 vs -0.55407110 / -0.57187164, diff 1.2e-12 / 7.9e-12)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +8.310e-02; 1e5 r2: +6.839e-07; M = -0.637168899)
+  shell |M|=0.5                        lam=1.26917 M=-0.81485695  int mu u dV=-0.86836785  2a_w=+5.351e-02  -int mu_- u dV=-0.86836785  LemmaB=+nan  psi_min=0.4514 w_min=0.8738 kappa=1.112e+01 kappa_c=8.340e+00
+    ok   R1 M = int mu u dV + 2 a_w (= 9.0e-14)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 0.0e+00)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +5.351e-02)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +0.000e+00)
+    ok   R3'' Lemma B where kappa < 1 (kappa 1.112e+01, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -0.68069215 / -0.70912535 vs -0.68069215 / -0.70912535, diff 1.3e-12 / 1.0e-11)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +1.342e-01; 1e5 r2: +1.105e-06; M = -0.814856946)
+  shell |M|=0.5                        lam=2.28450 M=-1.27352237  int mu u dV=-1.43556184  2a_w=+1.620e-01  -int mu_- u dV=-1.43556184  LemmaB=+nan  psi_min=0.1116 w_min=0.8032 kappa=9.651e+02 kappa_c=7.238e+02
+    ok   R1 M = int mu u dV + 2 a_w (= 2.3e-13)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 0.0e+00)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +1.620e-01)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +0.000e+00)
+    ok   R3'' Lemma B where kappa < 1 (kappa 9.651e+02, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -0.95663442 / -1.02188548 vs -0.95663442 / -1.02188548, diff 1.7e-12 / 1.5e-11)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +3.169e-01; 1e5 r2: +2.689e-06; M = -1.273522373)
+    ok   R0 shell |M|=1.0: Galerkin at lam = 0 equals the 1D ODE value (M -1.0000000000 vs -1.0000000000)
+  shell |M|=1.0: lam_psi = 1.3227792832232612, lam_max = 1.322779
+  shell |M|=1.0                        lam=0.33069 M=-1.14019942  int mu u dV=-1.14413601  2a_w=+3.937e-03  -int mu_- u dV=-1.14413601  LemmaB=+nan  psi_min=0.3955 w_min=0.9620 kappa=1.878e+01 kappa_c=1.409e+01
+    ok   R1 M = int mu u dV + 2 a_w (= 2.1e-13)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 0.0e+00)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +3.937e-03)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +0.000e+00)
+    ok   R3'' Lemma B where kappa < 1 (kappa 1.878e+01, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -0.88368886 / -0.93695901 vs -0.88368886 / -0.93695901, diff 1.5e-12 / 1.4e-11)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +2.565e-01; 1e5 r2: +2.152e-06; M = -1.140199416)
+  shell |M|=1.0                        lam=0.66139 M=-1.30258004  int mu u dV=-1.31785398  2a_w=+1.527e-02  -int mu_- u dV=-1.31785398  LemmaB=+nan  psi_min=0.2791 w_min=0.9279 kappa=6.004e+01 kappa_c=4.503e+01
+    ok   R1 M = int mu u dV + 2 a_w (= 6.9e-15)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 0.0e+00)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +1.527e-02)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +0.000e+00)
+    ok   R3'' Lemma B where kappa < 1 (kappa 6.004e+01, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -0.97177717 / -1.03976452 vs -0.97177717 / -1.03976452, diff 1.7e-12 / 1.5e-11)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +3.308e-01; 1e5 r2: +2.811e-06; M = -1.302580037)
+  shell |M|=1.0                        lam=1.19050 M=-1.62654140  int mu u dV=-1.67390897  2a_w=+4.737e-02  -int mu_- u dV=-1.67390897  LemmaB=+nan  psi_min=0.0620 w_min=0.8803 kappa=4.845e+03 kappa_c=3.634e+03
+    ok   R1 M = int mu u dV + 2 a_w (= 1.2e-13)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 0.0e+00)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +4.737e-02)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +0.000e+00)
+    ok   R3'' Lemma B where kappa < 1 (kappa 4.845e+03, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -1.12293408 / -1.22424647 vs -1.12293408 / -1.22424647, diff 2.1e-12 / 1.7e-11)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +5.036e-01; 1e5 r2: +4.413e-06; M = -1.626541398)
+    ok   R5 M(0.5 lam_max, |M| = 1) changes <= 1e-9 under 1.5x refinement in every direction (-1.302580037296 vs -1.302580037296)
+    ok   R0 shell |M|=1.5: Galerkin at lam = 0 equals the 1D ODE value (M -1.5000000000 vs -1.5000000000)
+  shell |M|=1.5: lam_psi = 0.5691537921552102, lam_max = 0.569154
+  shell |M|=1.5                        lam=0.14229 M=-1.58738188  int mu u dV=-1.58812430  2a_w=+7.424e-04  -int mu_- u dV=-1.58812430  LemmaB=+nan  psi_min=0.1936 w_min=0.9831 kappa=1.943e+02 kappa_c=1.457e+02
+    ok   R1 M = int mu u dV + 2 a_w (= 1.1e-13)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 2.2e-16)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +7.424e-04)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +0.000e+00)
+    ok   R3'' Lemma B where kappa < 1 (kappa 1.943e+02, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -1.10633715 / -1.20336534 vs -1.10633715 / -1.20336534, diff 2.0e-12 / 1.7e-11)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +4.810e-01; 1e5 r2: +4.219e-06; M = -1.587381884)
+  shell |M|=1.5                        lam=0.28458 M=-1.68065703  int mu u dV=-1.68358521  2a_w=+2.928e-03  -int mu_- u dV=-1.68358521  LemmaB=+nan  psi_min=0.1324 w_min=0.9670 kappa=6.019e+02 kappa_c=4.514e+02
+    ok   R1 M = int mu u dV + 2 a_w (= 1.9e-13)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 0.0e+00)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +2.928e-03)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +0.000e+00)
+    ok   R3'' Lemma B where kappa < 1 (kappa 6.019e+02, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -1.14513747 / -1.25247651 vs -1.14513747 / -1.25247651, diff 2.1e-12 / 1.8e-11)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +5.355e-01; 1e5 r2: +4.723e-06; M = -1.680657025)
+  shell |M|=1.5                        lam=0.51224 M=-1.84390786  int mu u dV=-1.85319352  2a_w=+9.286e-03  -int mu_- u dV=-1.85319352  LemmaB=+nan  psi_min=0.0276 w_min=0.9428 kappa=4.326e+04 kappa_c=3.244e+04
+    ok   R1 M = int mu u dV + 2 a_w (= 3.9e-13)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 8.9e-16)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +9.286e-03)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +0.000e+00)
+    ok   R3'' Lemma B where kappa < 1 (kappa 4.326e+04, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -1.20708278 / -1.33330855 vs -1.20708278 / -1.33330855, diff 2.2e-12 / 1.9e-11)
+    ok   R0 pair -0.5 @1, +0.5 @2: Galerkin at lam = 0 equals the 1D ODE value (M +0.0000000000 vs +0.0000000000)
+  pair -0.5 @1, +0.5 @2: lam_psi = 2.7925803167627024, lam_max = 2.792580
+  pair -0.5 @1, +0.5 @2                lam=0.69815 M=-0.11996366  int mu u dV=-0.13692748  2a_w=+1.696e-02  -int mu_- u dV=-0.66962701  LemmaB=+nan  psi_min=0.7187 w_min=0.9243 kappa=2.202e+00 kappa_c=1.651e+00
+    ok   R1 M = int mu u dV + 2 a_w (= 7.1e-14)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 1.1e-16)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +1.696e-02)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +5.327e-01)
+    ok   R3'' Lemma B where kappa < 1 (kappa 2.202e+00, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -0.11690488 / -0.11758069 vs -0.11690488 / -0.11758069, diff 4.5e-13 / 1.6e-12)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +3.059e-03; 1e5 r2: -1.971e-08; M = -0.119963659)
+  pair -0.5 @1, +0.5 @2                lam=1.39629 M=-0.28574927  int mu u dV=-0.34990543  2a_w=+6.416e-02  -int mu_- u dV=-0.92226525  LemmaB=+nan  psi_min=0.5388 w_min=0.8638 kappa=7.479e+00 kappa_c=5.610e+00
+    ok   R1 M = int mu u dV + 2 a_w (= 1.7e-13)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 5.6e-17)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +6.416e-02)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +5.724e-01)
+    ok   R3'' Lemma B where kappa < 1 (kappa 7.479e+00, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -0.26860243 / -0.27235409 vs -0.26860243 / -0.27235409, diff 1.6e-13 / 3.9e-12)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +1.715e-02; 1e5 r2: +1.247e-07; M = -0.285749272)
+  pair -0.5 @1, +0.5 @2                lam=2.51332 M=-0.77278000  int mu u dV=-0.96640375  2a_w=+1.936e-01  -int mu_- u dV=-1.61809949  LemmaB=+nan  psi_min=0.1372 w_min=0.7900 kappa=6.394e+02 kappa_c=4.795e+02
+    ok   R1 M = int mu u dV + 2 a_w (= 2.8e-13)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 2.2e-16)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +1.936e-01)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +6.517e-01)
+    ok   R3'' Lemma B where kappa < 1 (kappa 6.394e+02, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -0.65173618 / -0.67745797 vs -0.65173618 / -0.67745797, diff 1.4e-12 / 9.4e-12)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +1.210e-01; 1e5 r2: +9.964e-07; M = -0.772780003)
+    ok   R0 pair -1.0 @1, +0.5 @2: Galerkin at lam = 0 equals the 1D ODE value (M -0.5000000000 vs -0.5000000000)
+  pair -1.0 @1, +0.5 @2: lam_psi = 1.5648802418913328, lam_max = 1.564880
+  pair -1.0 @1, +0.5 @2                lam=0.39122 M=-0.65058355  int mu u dV=-0.65606133  2a_w=+5.478e-03  -int mu_- u dV=-1.17354786  LemmaB=+nan  psi_min=0.4988 w_min=0.9555 kappa=1.026e+01 kappa_c=7.698e+00
+    ok   R1 M = int mu u dV + 2 a_w (= 2.5e-13)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 0.0e+00)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +5.478e-03)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +5.175e-01)
+    ok   R3'' Lemma B where kappa < 1 (kappa 1.026e+01, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -0.56403449 / -0.58255929 vs -0.56403449 / -0.58255929, diff 8.8e-13 / 8.6e-12)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +8.655e-02; 1e5 r2: +7.194e-07; M = -0.650583545)
+  pair -1.0 @1, +0.5 @2                lam=0.78244 M=-0.83179662  int mu u dV=-0.85294917  2a_w=+2.115e-02  -int mu_- u dV=-1.39006025  LemmaB=+nan  psi_min=0.3563 w_min=0.9163 kappa=3.287e+01 kappa_c=2.465e+01
+    ok   R1 M = int mu u dV + 2 a_w (= 2.7e-13)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 0.0e+00)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +2.115e-02)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +5.371e-01)
+    ok   R3'' Lemma B where kappa < 1 (kappa 3.287e+01, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -0.69216913 / -0.72172886 vs -0.69216913 / -0.72172886, diff 1.3e-12 / 1.0e-11)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +1.396e-01; 1e5 r2: +1.143e-06; M = -0.831796625)
+  pair -1.0 @1, +0.5 @2                lam=1.40839 M=-1.21688779  int mu u dV=-1.28210304  2a_w=+6.522e-02  -int mu_- u dV=-1.85521440  LemmaB=+nan  psi_min=0.0810 w_min=0.8628 kappa=2.661e+03 kappa_c=1.996e+03
+    ok   R1 M = int mu u dV + 2 a_w (= 2.2e-13)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 0.0e+00)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +6.522e-02)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +5.731e-01)
+    ok   R3'' Lemma B where kappa < 1 (kappa 2.661e+03, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 7,9: -0.92635129 / -0.98639388 vs -0.92635129 / -0.98639388, diff 1.7e-12 / 1.4e-11)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +2.905e-01; 1e5 r2: +2.463e-06; M = -1.216887794)
+    ok   R0 star: Galerkin at lam = 0 equals the 1D ODE value (M -0.0145804984 vs -0.0145804984)
+  phantom star: lam_psi = 11.165076041624696, lam_max = 11.165076
+  phantom star w=0.7603                lam=2.79127 M=+0.66385413  int mu u dV=-0.04228039  2a_w=+7.061e-01  -int mu_- u dV=-0.04228039  LemmaB=-0.04356519  psi_min=0.7680 w_min=0.7751 kappa=3.694e-02 kappa_c=2.771e-02
+    ok   R1 M = int mu u dV + 2 a_w (= 2.9e-15)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 0.0e+00)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +7.061e-01)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +0.000e+00)
+    ok   R3'' Lemma B where kappa < 1 (kappa 3.694e-02, M - bound = +7.074e-01)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 30,45: +0.68614938 / +0.67865484 vs +0.68614938 / +0.67865484, diff 9.8e-12 / 3.8e-12)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +2.230e-02; 1e5 r2: +8.363e-09; M = +0.663854127)
+  phantom star w=0.7603                lam=5.58254 M=+2.41240360  int mu u dV=-0.17565019  2a_w=+2.588e+00  -int mu_- u dV=-0.17565019  LemmaB=-0.28075212  psi_min=0.6530 w_min=0.6803 kappa=3.941e-01 kappa_c=2.955e-01
+    ok   R1 M = int mu u dV + 2 a_w (= 3.0e-14)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 0.0e+00)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +2.588e+00)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +0.000e+00)
+    ok   R3'' Lemma B where kappa < 1 (kappa 3.941e-01, M - bound = +2.693e+00)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 30,45: +2.71534136 / +2.61165194 vs +2.71534136 / +2.61165194, diff 3.0e-11 / 1.9e-11)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +3.029e-01; 1e5 r2: +2.103e-06; M = +2.412403600)
+  phantom star w=0.7603                lam=10.04857 M=+6.04115550  int mu u dV=-2.80024231  2a_w=+8.841e+00  -int mu_- u dV=-2.80024231  LemmaB=+nan  psi_min=0.3229 w_min=0.6744 kappa=7.579e+01 kappa_c=5.685e+01
+    ok   R1 M = int mu u dV + 2 a_w (= 4.5e-13)
+    ok   R1' int mu u dV_g direct = e^{2q} mu_tilde w d^3x (= 0.0e+00)
+    ok   R3 bound M >= int mu u dV and 2 a_w >= 0 (M - int = +8.841e+00)
+    ok   R3' int mu u dV >= -int mu_- u dV (= +0.000e+00)
+    ok   R3'' Lemma B where kappa < 1 (kappa 7.579e+01, M - bound = +nan)
+    ok   R4 w > 0, psi > 0, u > 0 
+    ok   R2 literal ADM flux at r1, r2 = same flux of multipole form (r 30,45: +8.05641253 / +7.34123031 vs +8.05641253 / +7.34123031, diff 9.5e-11 / 5.3e-11)
+    ok   R2 flux -> 2 a_psi as r -> infinity (r1: +2.015e+00; 1e5 r2: +1.217e-05; M = +6.041155500)
+  table: name, lam, M, int mu u dV, -int mu_- u dV, Lemma B (kappa<1), 2a_w, psi_min
+    shell |M|=0.1                1.29444   -0.12019658   -0.17575373   -0.17575373   -0.30759921 +5.556e-02   0.7871
+    shell |M|=0.1                2.58888   -0.13221888   -0.33682723   -0.33682723          +nan +2.046e-01   0.6280
+    shell |M|=0.1                4.65999   -0.48004675   -1.09208158   -1.09208158          +nan +6.120e-01   0.1979
+    shell |M|=0.5                0.63458   -0.63716890   -0.65126328   -0.65126328          +nan +1.409e-02   0.6104
+    shell |M|=0.5                1.26917   -0.81485695   -0.86836785   -0.86836785          +nan +5.351e-02   0.4514
+    shell |M|=0.5                2.28450   -1.27352237   -1.43556184   -1.43556184          +nan +1.620e-01   0.1116
+    shell |M|=1.0                0.33069   -1.14019942   -1.14413601   -1.14413601          +nan +3.937e-03   0.3955
+    shell |M|=1.0                0.66139   -1.30258004   -1.31785398   -1.31785398          +nan +1.527e-02   0.2791
+    shell |M|=1.0                1.19050   -1.62654140   -1.67390897   -1.67390897          +nan +4.737e-02   0.0620
+    shell |M|=1.5                0.14229   -1.58738188   -1.58812430   -1.58812430          +nan +7.424e-04   0.1936
+    shell |M|=1.5                0.28458   -1.68065703   -1.68358521   -1.68358521          +nan +2.928e-03   0.1324
+    shell |M|=1.5                0.51224   -1.84390786   -1.85319352   -1.85319352          +nan +9.286e-03   0.0276
+    pair -0.5 @1, +0.5 @2        0.69815   -0.11996366   -0.13692748   -0.66962701          +nan +1.696e-02   0.7187
+    pair -0.5 @1, +0.5 @2        1.39629   -0.28574927   -0.34990543   -0.92226525          +nan +6.416e-02   0.5388
+    pair -0.5 @1, +0.5 @2        2.51332   -0.77278000   -0.96640375   -1.61809949          +nan +1.936e-01   0.1372
+    pair -1.0 @1, +0.5 @2        0.39122   -0.65058355   -0.65606133   -1.17354786          +nan +5.478e-03   0.4988
+    pair -1.0 @1, +0.5 @2        0.78244   -0.83179662   -0.85294917   -1.39006025          +nan +2.115e-02   0.3563
+    pair -1.0 @1, +0.5 @2        1.40839   -1.21688779   -1.28210304   -1.85521440          +nan +6.522e-02   0.0810
+    phantom star w=0.7603        2.79127   +0.66385413   -0.04228039   -0.04228039   -0.04356519 +7.061e-01   0.7680
+    phantom star w=0.7603        5.58254   +2.41240360   -0.17565019   -0.17565019   -0.28075212 +2.588e+00   0.6530
+    phantom star w=0.7603       10.04857   +6.04115550   -2.80024231   -2.80024231          +nan +8.841e+00   0.3229
+(139 s)
+all checks passed
+base exit 0
+  mutate nocouple  part mms      exit 1  fired: M1 error, M1 max
+  mutate nocouple  part control  exit 1  fired: C3 sign
+  mutate nocouple  part real     exit 1  fired: R1 M
+  mutate robin     part pt       exit 1  fired: P1 lam
+  mutate robin     part control  exit 1  fired: C0 e0(0)
+  mutate robin     part real     exit 1  fired: R6 lam_c^+
+  mutate legendre  part mms      exit 1  fired: M1 error, M1 max
+  mutate legendre  part control  exit 1  fired: C0 e0(0)
+  mutate ucoef     part d1       exit 1  fired: D1 U1
+  mutate ucoef     part pt       exit 1  fired: P1 lam
+  mutate ucoef     part control  exit 1  fired: C3 sign
+  mutate green     part real     exit 1  fired: R1 M
+  mutate u4        part real     exit 1  fired: R1 M, R3' int
+  mutate flux      part real     exit 1  fired: R2 flux
+selftest: base passes and every mutation fires
