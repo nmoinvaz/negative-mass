@@ -1,0 +1,168 @@
+
+== A. exact algebra (Fractions): chi solves the static Zerilli equation, Vhat = g^2 - g' = 2g^2 - V
+PASS A1 l=3: psi0_xx = V psi0 exactly at 5 rational r  max|res|=0
+PASS A2 l=3: g^2-g_x == 2g^2-V exactly  max|diff|=0
+PASS A1 l=6: psi0_xx = V psi0 exactly at 5 rational r  max|res|=0
+PASS A2 l=6: g^2-g_x == 2g^2-V exactly  max|diff|=0
+PASS A1 l=12: psi0_xx = V psi0 exactly at 5 rational r  max|res|=0
+PASS A2 l=12: g^2-g_x == 2g^2-V exactly  max|diff|=0
+PASS A1 l=24: psi0_xx = V psi0 exactly at 5 rational r  max|res|=0
+PASS A2 l=24: g^2-g_x == 2g^2-V exactly  max|diff|=0
+PASS A3 l=6: V = c^4 * 8(2+eps rho)N_Z/(rho^4(rho-6)^2) exactly
+PASS A3 l=9: V = c^4 * 8(2+eps rho)N_Z/(rho^4(rho-6)^2) exactly
+PASS A3 l=40: V = c^4 * 8(2+eps rho)N_Z/(rho^4(rho-6)^2) exactly
+
+== B. sign pattern of Vhat for l = 6..12 from the exact numerator (Theorems 3, 4, the shape the Lemma G uses)
+PASS B1 l=6: denominator of Vhat has no positive root and no pole at r_s  deg num=16 deg den=18
+PASS B2 l=6: Vhat has exactly 2 positive zeros, both simple  count=2, squarefree count=2
+PASS B3 l=6: signs (0,r_s)+, r_s+, rho=8 -, rho=11 +  rho=0.1:3.13e+11 6.006:1.26e+04 8:-9.71e+04 11:2.12e+04
+PASS B1 l=7: denominator of Vhat has no positive root and no pole at r_s  deg num=18 deg den=20
+PASS B2 l=7: Vhat has exactly 2 positive zeros, both simple  count=2, squarefree count=2
+PASS B3 l=7: signs (0,r_s)+, r_s+, rho=8 -, rho=11 +  rho=0.1:1.04e+12 6.006:4.08e+04 8:-3.14e+05 11:6.93e+04
+PASS B1 l=8: denominator of Vhat has no positive root and no pole at r_s  deg num=20 deg den=22
+PASS B2 l=8: Vhat has exactly 2 positive zeros, both simple  count=2, squarefree count=2
+PASS B3 l=8: signs (0,r_s)+, r_s+, rho=8 -, rho=11 +  rho=0.1:2.93e+12 6.006:1.13e+05 8:-8.7e+05 11:1.93e+05
+PASS B1 l=9: denominator of Vhat has no positive root and no pole at r_s  deg num=22 deg den=24
+PASS B2 l=9: Vhat has exactly 2 positive zeros, both simple  count=2, squarefree count=2
+PASS B3 l=9: signs (0,r_s)+, r_s+, rho=8 -, rho=11 +  rho=0.1:7.32e+12 6.006:2.8e+05 8:-2.14e+06 11:4.78e+05
+PASS B1 l=10: denominator of Vhat has no positive root and no pole at r_s  deg num=24 deg den=26
+PASS B2 l=10: Vhat has exactly 2 positive zeros, both simple  count=2, squarefree count=2
+PASS B3 l=10: signs (0,r_s)+, r_s+, rho=8 -, rho=11 +  rho=0.1:1.66e+13 6.006:6.3e+05 8:-4.82e+06 11:1.08e+06
+PASS B1 l=11: denominator of Vhat has no positive root and no pole at r_s  deg num=26 deg den=28
+PASS B2 l=11: Vhat has exactly 2 positive zeros, both simple  count=2, squarefree count=2
+PASS B3 l=11: signs (0,r_s)+, r_s+, rho=8 -, rho=11 +  rho=0.1:3.49e+13 6.006:1.32e+06 8:-1e+07 11:2.25e+06
+PASS B1 l=12: denominator of Vhat has no positive root and no pole at r_s  deg num=28 deg den=30
+PASS B2 l=12: Vhat has exactly 2 positive zeros, both simple  count=2, squarefree count=2
+PASS B3 l=12: signs (0,r_s)+, r_s+, rho=8 -, rho=11 +  rho=0.1:6.87e+13 6.006:2.58e+06 8:-1.97e+07 11:4.41e+06
+PASS B4 l=6: Pi divisible by (cr-6); Pi ~ r^5 at 0; no root in (0, inf)  lowest power 5, all coefficients > 0: True
+PASS B4 l=8: Pi divisible by (cr-6); Pi ~ r^5 at 0; no root in (0, inf)  lowest power 5, all coefficients > 0: True
+PASS B4 l=12: Pi divisible by (cr-6); Pi ~ r^5 at 0; no root in (0, inf)  lowest power 5, all coefficients > 0: True
+PASS B4 l=16: Pi divisible by (cr-6); Pi ~ r^5 at 0; no root in (0, inf)  lowest power 5, all coefficients > 0: True
+PASS B5 Pi has lowest power r^5 and every coefficient > 0 for l = 2..120 (exact division by (cr-6), remainder 0), so psi > 0
+
+== C. certified rho_e(6) >= c r_neg(l) for l >= 6 (exact signs), and spot checks of the monotone hypotheses
+  c*r_neg(6) in [9.776686388, 9.776686388]
+PASS C1 Vhat_6(rho_e/c) > 0 exactly at rho_e = 9.776688 and rho_e > 9.1152  rho_e=9.776688
+PASS C2 Vhat_6 < 0 at rho_e - 5e-5 (so rho_e is close to the root, no slack hidden)
+  c r_neg(l): 6:9.77669, 7:9.74120, 8:9.71766, 9:9.70123, 10:9.68932, 11:9.68039 ... 100:9.63657
+  c r_*(l):   6:8.57023, 7:8.54894, 8:8.53481, 9:8.52494, 10:8.51778, 11:8.51242 ... 100:8.48605
+PASS C3 (listed hypothesis, spot check l=6..40,60,100) c*r_neg(l) strictly decreasing and below rho_e(6)
+PASS C4 (listed hypothesis, spot check) c*r_*(l) <= 9.1152 for l=6..40,60,100
+PASS C5 (listed) 9.6359 <= c*r_neg(l) for the same l
+
+== D. K(6): reviewer's own staircase (Lemma S, S'), hump and tail terms of Corollary U, in mpmath iv
+  grid points 2869, k0=197, rho_k0=9.6351  (1s)
+  xe-term 0.4760  -xs-term -0.7326  hump 2.0489  steps 4.1324  tail T 0.0489  R(x_neg)/w^2 <= 5.676
+  K(6) = 5.9737   (note: 5.972 = 0.476 - 0.733 + 2.048 + 4.132 + 0.049)
+PASS D0 staircase hypotheses on the 1.002 grid: a_k < G_k, G_k strictly decreasing
+  grid ratio         K(6)     hump    steps    T       grid points
+  1.002 (the note's grid) 5.9737  2.0489  4.1324  0.0489  2869
+  1.001                  5.9608  2.0493  4.1192  0.0489  5733
+  1.0005                 5.9394  2.0405  4.1066  0.0489  11463
+PASS D1 staircase hypotheses: a_k < G_k at every grid point, G_k strictly decreasing (all three grids)
+PASS D2 K(6) reproduced on the note's grid: |K - 5.972| <= 0.01  K=5.9737, difference +0.0017
+PASS D3 a bound at least as strong as K(6) = 5.972 exists: K(6) <= 5.972 on the 1.001 grid  K=5.9608
+PASS D4 K(6) <= 6 (the note's U1 cap)
+  K(L0) with the reviewer's own rho_e(L0), grid 1.001  (note: 5.006, 4.331, 3.926, 3.838, 3.796)
+    L0=8    rho_e=9.717657  K=4.9959  (note 5.006)  hump 1.844 steps 3.392 T 0.037
+    L0=12   rho_e=9.673543  K=4.3215  (note 4.331)  hump 1.698 steps 2.887 T 0.028
+    L0=24   rho_e=9.645731  K=3.9166  (note 3.926)  hump 1.610 steps 2.586 T 0.023
+    L0=40   rho_e=9.639553  K=3.8289  (note 3.838)  hump 1.591 steps 2.520 T 0.022
+    L0=100  rho_e=9.636569  K=3.7868  (note 3.796)  hump 1.581 steps 2.489 T 0.021
+PASS D5 K(L0) for L0 = 8, 12, 24, 40, 100 within 0.02 of the note's table (or below)
+    L0=1000 rho_e=9.635996 (listed Theorem M)  K=3.7788  (note 3.788)
+PASS D6 K(1000) within 0.02 of the note's 3.788 (or below)  K=3.7788
+
+== E. the real mode (own exact Pi, chi; mp 50 digits) against each lemma
+  -- l=6: c=40 omega=140 rho_low=6.17263 rho_neg=9.77669 peak rho_m=8.08600 (0s)
+PASS E1 l=6: own Psi-hat satisfies w' = w^2 - (Vhat + omega^2) with Vhat = 2g^2 - V  rel.res=2.25e-48
+PASS E2 l=6: x_low < x_m < x_neg (peak inside the negative well)  6.1726 < 8.0860 < 9.7767
+PASS E3 l=6: Lemma G.4  psi_max^2 >= 1/(x_e + 1/(2w))   (ln psi_max^2 = 4.9347, ln bound = 4.0518)  slack = 0.883 nats
+PASS E4 l=6: Lemma G.3  w >= omega on [x_neg, inf) (sampled 12 points to r = 1000 r_neg), min w/omega  min w/omega = 1.0000
+PASS E5 l=6: Lemma R  w <= sqrt(omega^2+R) with the staircase R, max ratio  max w/Q = 1.0000
+PASS E6 l=6: Lemma S  sup_(x>=y_k) g <= G_k at 261 sample points (min G_k/sup g = 1.001)
+PASS E7 l=6: Lemma S' sup_(x>=y_k) Vhat^+ <= R_k, k >= k0 (min R_k/sup = 1.121)
+  -- l=8: c=70 omega=420 rho_low=6.17112 rho_neg=9.71766 peak rho_m=8.05892 (0s)
+PASS E1 l=8: own Psi-hat satisfies w' = w^2 - (Vhat + omega^2) with Vhat = 2g^2 - V  rel.res=5.48e-47
+PASS E2 l=8: x_low < x_m < x_neg (peak inside the negative well)  6.1711 < 8.0589 < 9.7177
+PASS E3 l=8: Lemma G.4  psi_max^2 >= 1/(x_e + 1/(2w))   (ln psi_max^2 = 6.0334, ln bound = 5.1505)  slack = 0.883 nats
+PASS E4 l=8: Lemma G.3  w >= omega on [x_neg, inf) (sampled 12 points to r = 1000 r_neg), min w/omega  min w/omega = 1.0000
+PASS E5 l=8: Lemma R  w <= sqrt(omega^2+R) with the staircase R, max ratio  max w/Q = 1.0000
+PASS E6 l=8: Lemma S  sup_(x>=y_k) g <= G_k at 261 sample points (min G_k/sup g = 1.064)
+PASS E7 l=8: Lemma S' sup_(x>=y_k) Vhat^+ <= R_k, k >= k0 (min R_k/sup = 1.254)
+  -- l=12: c=154 omega=2002 rho_low=6.16990 rho_neg=9.67354 peak rho_m=8.03860 (1s)
+PASS E1 l=12: own Psi-hat satisfies w' = w^2 - (Vhat + omega^2) with Vhat = 2g^2 - V  rel.res=3.06e-45
+PASS E2 l=12: x_low < x_m < x_neg (peak inside the negative well)  6.1699 < 8.0386 < 9.6735
+PASS E3 l=12: Lemma G.4  psi_max^2 >= 1/(x_e + 1/(2w))   (ln psi_max^2 = 7.5950, ln bound = 6.7122)  slack = 0.883 nats
+PASS E4 l=12: Lemma G.3  w >= omega on [x_neg, inf) (sampled 12 points to r = 1000 r_neg), min w/omega  min w/omega = 1.0000
+PASS E5 l=12: Lemma R  w <= sqrt(omega^2+R) with the staircase R, max ratio  max w/Q = 1.0000
+PASS E6 l=12: Lemma S  sup_(x>=y_k) g <= G_k at 261 sample points (min G_k/sup g = 1.110)
+PASS E7 l=12: Lemma S' sup_(x>=y_k) Vhat^+ <= R_k, k >= k0 (min R_k/sup = 1.361)
+  -- l=16: c=270 omega=6120 rho_low=6.16944 rho_neg=9.65750 peak rho_m=8.03119 (1s)
+PASS E1 l=16: own Psi-hat satisfies w' = w^2 - (Vhat + omega^2) with Vhat = 2g^2 - V  rel.res=8.76e-45
+PASS E2 l=16: x_low < x_m < x_neg (peak inside the negative well)  6.1694 < 8.0312 < 9.6575
+PASS E3 l=16: Lemma G.4  psi_max^2 >= 1/(x_e + 1/(2w))   (ln psi_max^2 = 8.7125, ln bound = 7.8296)  slack = 0.883 nats
+PASS E4 l=16: Lemma G.3  w >= omega on [x_neg, inf) (sampled 12 points to r = 1000 r_neg), min w/omega  min w/omega = 1.0000
+PASS E5 l=16: Lemma R  w <= sqrt(omega^2+R) with the staircase R, max ratio  max w/Q = 1.0000
+PASS E6 l=16: Lemma S  sup_(x>=y_k) g <= G_k at 261 sample points (min G_k/sup g = 1.126)
+PASS E7 l=16: Lemma S' sup_(x>=y_k) Vhat^+ <= R_k, k >= k0 (min R_k/sup = 1.401)
+PASS E8 l=6: tail beyond rho_T=2000: Vhat decreasing there and true int (Q - omega) dz = 0.00403 <= T = 0.0489  ratio T/true = 12.1
+
+== F. Lemma E, Proposition P and the elementary inequalities
+PASS F1 x(r) = r - 2 ln(1+r/2) satisfies x >= (r^2/4)/(1+r/2) and x <= r^2/4 (4000 points, r = 0.04..400)
+PASS F2 V <= V+ (exact rationals, l = 3..40, r > r_s)
+PASS F3 Lemma E: sup_(x>=z) Vhat <= 2(sqrt(V(y)) + 1/(z-y))^2 at 24 (l, y, z) triples; max LHS/RHS  max ratio = 0.1815
+  P(l)/sup Vhat: l=8,x1=0.02: 16.0; l=8,x1=0.1: 28.4; l=8,x1=1.0: 56.3; l=8,x1=10.0: 157.7; l=12,x1=0.02: 25.2; l=12,x1=0.1: 35.9; l=12,x1=1.0: 63.6; l=12,x1=10.0: 171.0; l=16,x1=0.02: 30.3; l=16,x1=0.1: 40.1; l=16,x1=1.0: 67.6; l=16,x1=10.0: 178.4 ...
+PASS F4 Proposition P: P(l) >= sup_(x>=x1) Vhat at 28 (l, x1) pairs with c*sqrt(2 x1) >= 12 (min ratio 16.0)
+
+== G. Theorem O / Corollary U against the true overlaps (h = indicator of [0.02, 0.05]), and where the slack sits
+  l     omega   ln a_true   bound(K6)   gap  | slack: psi_max  Riccati(I_R-I)  tail-past-x1  uniform-K | 1% omega error shifts bound by
+  6         140      -4.424     -11.713   7.29 |      0.441          1.435        0.231      5.182 |     0.03  (1s)
+PASS G1 l=6: Corollary U with K(6) lies below the true ln a_l (gap 7.29 nats)  ln a = -4.424, bound = -11.713
+PASS G2 l=6: Riccati step  ln psi(x1) >= ln psi_max - int Q  (I_R - I_true = 1.435 >= 0)
+  8         420     -11.194     -17.455   6.26 |      0.441          1.924        0.029      3.866 |     0.08  (1s)
+PASS G1 l=8: Corollary U with K(6) lies below the true ln a_l (gap 6.26 nats)  ln a = -11.194, bound = -17.455
+PASS G2 l=8: Riccati step  ln psi(x1) >= ln psi_max - int Q  (I_R - I_true = 1.924 >= 0)
+  12       2002     -43.990     -49.808   5.82 |      0.441          2.327        0.003      3.046 |     0.40  (1s)
+PASS G1 l=12: Corollary U with K(6) lies below the true ln a_l (gap 5.82 nats)  ln a = -43.990, bound = -49.808
+PASS G2 l=12: Riccati step  ln psi(x1) >= ln psi_max - int Q  (I_R - I_true = 2.327 >= 0)
+  16       6120    -127.016    -132.722   5.71 |      0.441          2.542        0.001      2.721 |     1.22  (1s)
+PASS G1 l=16: Corollary U with K(6) lies below the true ln a_l (gap 5.71 nats)  ln a = -127.016, bound = -132.722
+PASS G2 l=16: Riccati step  ln psi(x1) >= ln psi_max - int Q  (I_R - I_true = 2.542 >= 0)
+PASS E1 l=24: own Psi-hat satisfies w' = w^2 - (Vhat + omega^2)  rel.res=1.00e-46
+  24      29900    -603.476    -609.114   5.64 |      0.441          2.784        0.000      2.412 |     5.98  (1s)
+PASS G1 l=24: Corollary U with K(6) lies below the true ln a_l (gap 5.64 nats)  ln a = -603.476, bound = -609.114
+PASS G2 l=24: Riccati step  ln psi(x1) >= ln psi_max - int Q  (I_R - I_true = 2.784 >= 0)
+PASS E1 l=32: own Psi-hat satisfies w' = w^2 - (Vhat + omega^2)  rel.res=2.65e-46
+  32      92752   -1861.102   -1866.720   5.62 |      0.441          2.927        0.000      2.248 |    18.55  (2s)
+PASS G1 l=32: Corollary U with K(6) lies below the true ln a_l (gap 5.62 nats)  ln a = -1861.102, bound = -1866.720
+PASS G2 l=32: Riccati step  ln psi(x1) >= ln psi_max - int Q  (I_R - I_true = 2.927 >= 0)
+PASS E1 l=40: own Psi-hat satisfies w' = w^2 - (Vhat + omega^2)  rel.res=2.29e-46
+  40     223860   -4483.712   -4489.320   5.61 |      0.441          3.028        0.000      2.138 |    44.77  (2s)
+PASS G1 l=40: Corollary U with K(6) lies below the true ln a_l (gap 5.61 nats)  ln a = -4483.712, bound = -4489.320
+PASS G2 l=40: Riccati step  ln psi(x1) >= ln psi_max - int Q  (I_R - I_true = 3.028 >= 0)
+  smallest relative omega error eps such that bound(omega(1-eps)) > ln a_true  (gap / (omega x1)):
+   l:           6         8        12        16        24        32        40
+   eps:   2.60327   0.74536   0.14530   0.04661   0.00943   0.00303   0.00125
+
+== G3. component references: each term of K(6) against the same term computed from the true Vhat (sampled)
+  l=6   sup_(x>=x_neg)Vhat/w^2 = 1.102  hump_true 0.533  steps_true 1.999  xe-term 0.445  w*x_s 0.7502
+  l=8   sup_(x>=x_neg)Vhat/w^2 = 1.103  hump_true 0.543  steps_true 2.010  xe-term 0.450  w*x_s 0.7501
+  l=12  sup_(x>=x_neg)Vhat/w^2 = 1.103  hump_true 0.552  steps_true 2.018  xe-term 0.453  w*x_s 0.7500
+  l=24  sup_(x>=x_neg)Vhat/w^2 = 1.103  hump_true 0.557  steps_true 2.023  xe-term 0.456  w*x_s 0.7500
+  l=40  sup_(x>=x_neg)Vhat/w^2 = 1.103  hump_true 0.558  steps_true 2.024  xe-term 0.456  w*x_s 0.7500
+  K(6) terms (1.001 grid): hump 2.049, steps+T 4.168, xe-term 0.476, -xs-term -0.733
+PASS G3a hump term of K(6) >= (Q_true(x_neg) - omega)(x_e - x_s) at l = 6, 8, 12, 24, 40  min hump_K - true = 1.491
+PASS G3b steps + tail terms of K(6) >= int_(x_neg)^inf (Q_true - omega) dz at the same l  min steps_K - true = 2.144
+PASS G3c 1/2 ln(omega x_e + 1/2) term of K(6) >= true value at the same l  min diff = 0.0199
+PASS G3d omega*x_s lower bound of K(6) <= true omega*x_s at the same l  min diff = 0.0174
+  K_true(l) = xe - xs + hump + steps from the true sup Vhat: l=6: 2.227, l=8: 2.253, l=12: 2.272, l=24: 2.285, l=40: 2.288   (K(6) = 5.961)
+PASS G3e K(6) >= K_true(l) at the same l (assembly)
+
+== G5. re-derivation of L(delta) for the indicator [0.02, 0.05] from the reviewer's own K(L0)
+  delta/x1:       0.1   0.25    0.5      1      2
+  own L(delta):    15     12     10      9      8
+  note:            15     12     10      9      8
+PASS G5 L(delta) from the reviewer's K(L0) is <= the note's L(delta) at all five delta/x1
+
+elapsed 61.1s; failures: []

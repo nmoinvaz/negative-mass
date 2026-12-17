@@ -29,6 +29,8 @@ From dg_proof (status there in brackets):
 - Theorem 1 and L2–L4, L6 [*proved*; L2–L4 and L6 reviewed in #142]: −ω² is the only negative eigenvalue, simple, with
   eigenfunction Ψ̂ ∈ D(Ĥ), smooth on (0, ∞), ~ r³ at 0; Ĥ is limit point at both ends.
 - (Z) ψ₀,ₓₓ = Vψ₀ (Lemma A(ii)) [*proved*, reviewed #138], so g′ = V − g² on (x_s, ∞), and V̂ = 2g² − V there (§4.2).
+  Lemmas S, S′, E and Proposition P also need g = ψ₀′/ψ₀ finite on (x_s, ∞), that is χ > 0 (Lemma A(iii), *proved*); #574's
+  review found this listing gap, added here by the coordinator.
 - P1, P2 [*proved*, reviewed #104]: V > 0 and V_x < 0 on (r_s, ∞).
 - §3 [*proved*; T1, T2 reviewed in #138]: g = −κ_c > 0 on (r_*, ∞).
 - Theorem 3 [*proved*, reviewed #104]: V̂ < 0 on [r_*, r_neg), V̂ > 0 on (r_neg, ∞).
