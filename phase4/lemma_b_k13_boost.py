@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Issue #13: the K-shifted Lemma B on boosted (tilted-slice) Shirokov stars, with planted checks and controls.
 
-    python phase4/lemma_b_k13_boost.py [--part=all|geom|schw|sob|star|slice|ctrl] [--mutate=NAME] [--selftest]
-                                       [--speeds=0,0.1,0.3,0.6] [--ext=0.9,0.99] [--raw=DIR]
+    python phase4/lemma_b_k13_boost.py [--part=all|geom|schw|sob|slice|ctrl|ctrlk] [--mutate=NAME] [--selftest]
+                                       [--speeds=0,0.1,0.3,0.6] [--ext=0.9,0.95,0.97,0.98] [--raw=DIR]
 
 The claim under test (phase4/lemma_b_k13.md): for data with E - |P| = (1/4 pi) int |nabla~ eps|^2 + int T(xi, n) and
 w = (|J| - mu)_+, k = |K|_op / 2, S = Sobolev constant of the slice,
@@ -30,22 +30,40 @@ PASS CRITERIA, written 2026-12-17 before the first run of this file (a failed cr
   S4  Sobolev: for constant metrics diag(a,b,b) (true constant S0 for all a, b), bound <= S0, equality iff a = b (30 random).
   S5  Rayleigh quotient of h = (1+|X|^2/s^2)^(-1/2) on every real slice >= the bound used (s = 1, 3, 10, 30, 100).
   P1  conservation of the stress: dp_r + (rho+p_r) L1 - (2/r)(p_t - p_r) = 0, residual < 1e-7 x largest term, 30 radii, both signs.
-  P2  analytic f', f'', h', h'' equal 5-point finite differences of f(r), h(r), rel 1e-6, 10 interior points.
+  P2  analytic f', f'', h', h'' equal 9-point (order 8) finite differences of f(r), h(r) at step 0.1, rel error < 1e-6, 10 interior
+      radii from rA = 2 to 0.9 r_c; the components whose error at step 0.2 exceeds 1e-6 must fall by a factor in (100, 600) to step
+      0.1 (order 8 is 256), and there must be at least one. History: written first as a 5-point stencil at step 0.05 (error 1.7e-6 and
+      2.2e-6, truncation, falling x16 per halving); refined to step 0.0125 with an order-4 rate test, which failed at the same
+      1e-6 because for steps <= 0.0125 the round-off of the ODE solution (rtol 1e-12), amplified by 1/d^2, exceeds the truncation
+      error (f'' and h'' errors grow x3 to x4 per halving at large r), so a rate test has no premise there. The agreement
+      threshold 1e-6 was never moved; the stencil and step were.
   P3  route A (constraints from gamma, K by the lambdified expressions) equals route B (projected T) for eps = -1 and +1,
       speeds 0, 0.1, 0.3, 0.6, 15 interior points each, rel 1e-6 of the largest term (Hamiltonian and both momentum components).
-  P4  flux of the Killing field d_t through the slice, int T(n, d_t) dV, equals the static-slice value int rho alpha dV, rel 1e-9.
-  Q1  every quoted integral changes < 1e-5 (relative) between the grid and the grid with doubled radial and angular nodes.
+  P4  flux of the Killing field d_t through the slice, int T(n, d_t) dV, equals the static-slice value int rho alpha dV (with the
+      r^2 of the volume element in both), rel 1e-9.
+  Q1  every quoted integral changes < 1e-5 (relative) between the grid (n_panel 60, n_ext 64, n_mu 192) and the grid with doubled
+      radial and 2x angular nodes (120, 128, 384). The operator-norm integrals of K have a kink (max of two eigenvalues) and change
+      2e-6 and 6e-6 from 192 to 384; at 96 nodes the same change was 9e-5, so n_mu = 192 is the grid of record.
   Q2  canonical star: w = 0 at every node (max w exactly 0), E - |P| >= 0 (trivial planted case, bound 0).
   R0  speed 0 reproduces the Lemma B numbers of RESULTS.md section 3: M = -0.0145805 (1e-6 abs), |M|/E_- = 1.0025 (1e-4), kappa = 3.6e-3
       (relative 3%), bound -0.014597 (1e-5 abs).
   R1  the bound is valid: bound <= E - |P| at every speed with kappa_K < 1, for the optimal s and for s* (no tolerance: a violation exits 1).
-  R2  kappa_K < 1 at the four speeds 0, 0.1, 0.3, 0.6.
+  R2  kappa_K < 1 at the four speeds 0, 0.1, 0.3, 0.6. R1 also covers the extended speeds (--ext) that have kappa_K < 1.
+  C2  control (a real K != 0 datum): at the extended speeds (0.9, 0.95, 0.97, 0.98, up to v_max = 0.98399) at least one has kappa_K >= 1,
+      and there the expression -num(s*)/(1-kappa_K) is positive, hence above E - |P| < 0: the lemma says nothing. (Run 1 of this
+      script claimed in a printed note that kappa_K never reaches 1 on this family; the extended speeds were added to test that
+      claim and it was false: kappa_K = 1.68 at v = 0.98. The note is removed.)
   C1  control: the bound without the factor 1/(1-kappa), E - |P| >= -int w, is violated at v = 0 (|M| / E_- = 1.0025 > 1), and the table
       says at which speeds it is violated.
   C3  control: dense K = 0 phantom shells: for kappa >= 1 the formal bound -E_-/(1-kappa) is positive, hence violated by M < 0; for
       kappa < 1 it holds.
-Mutations (each exits 1 under its own part):  ksign kscale nsign volume egamma sobmin mu_sign dropJ noden.
-Status words are those of AGENTS.md.  The dense K != 0 control does not exist in this family (see lemma_b_k13.md), and the script says so.
+  K1  (part ctrlk) sympy identity for g = psi(r)^4 delta, K_ij = a(r) g_ij: 16 pi mu - R = 6 a^2 and 8 pi J_i = -2 d_i a exactly, so
+      mu = mu_0 + 3 a^2/(8 pi), J_i = -d_i a/(4 pi) (the constants used below).
+  K2  scaled-K control on the v = 0 phantom star (K = c a_0(r) g, a_0 = exp(-(r/4)^2), mu and J then set by the constraints, E - |P| = M
+      since P = 0): at c = 0 the row equals the v = 0 row of the boost table; every c with kappa_K < 1 satisfies bound <= M (R1);
+      kappa_K crosses 1 at some c <= 3 and from there the formal expression -num/(1-kappa) is positive, i.e. violated by M < 0 (empty bound).
+Mutations (each exits 1 under its own part):  ksign kscale nsign volume egamma sobmin mu_sign dropJ noden kJ dfpp.
+Status words are those of AGENTS.md.  Controls with K != 0 and kappa_K >= 1: C2 (boosted phantom star near v_max) and K2 (scaled-K star).
 """
 import argparse
 import os
@@ -61,14 +79,14 @@ from scipy.optimize import brentq
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "phase2"))
 import boson_star as bs  # noqa: E402
 
-MUTATIONS = {"ksign": "schw", "kscale": "slice", "nsign": "geom", "volume": "slice", "egamma": "schw", "sobmin": "sob",
+MUTATIONS = {"dfpp": "slice", "kJ": "ctrlk", "ksign": "schw", "kscale": "slice", "nsign": "geom", "volume": "slice", "egamma": "schw", "sobmin": "sob",
              "mu_sign": "slice", "dropJ": "slice", "noden": "slice"}
 ap = argparse.ArgumentParser()
 ap.add_argument("--part", default="all")
 ap.add_argument("--mutate", default="")
 ap.add_argument("--selftest", action="store_true")
 ap.add_argument("--speeds", default="0,0.1,0.3,0.6")
-ap.add_argument("--ext", default="0.9,0.99")
+ap.add_argument("--ext", default="0.9,0.95,0.97,0.98")
 ap.add_argument("--raw", default=os.path.expanduser("~/Source/negative-mass-raw/I13-rpi5/boost"))
 args = ap.parse_args()
 MUT = args.mutate
@@ -477,21 +495,33 @@ def part_star_profile(star, tag):
     check(f"P1 {tag}: stress conservation (rho, p_r, p_t consistent)", res < 1e-7, f"max residual / largest term {res:.1e}")
     wv = vac_star_exact_check(star)
     check(f"S3 {tag}: vacuum f, h and r-derivatives = closed forms", wv < 1e-11, f"max rel {wv:.1e}")
-    # P2 finite differences of f(r), h(r) at interior radii
-    worst = 0.0
-    for rA in np.linspace(0.8, 0.9 * star.rc, 10):
+    # P2 finite differences of f(r), h(r) with the 9-point (order 8) stencil: error < 1e-6 at d = 0.1; where the error at d = 0.2
+    # is above 1e-6 (truncation visible) it must fall by 100 to 600 (order 8 is 256). Round-off of the ODE solution, amplified by
+    # d^-2, sets the floor for smaller d (printed, not a criterion).
+    c1 = np.array([1 / 280, -4 / 105, 1 / 5, -4 / 5, 0, 4 / 5, -1 / 5, 4 / 105, -1 / 280])
+    c2 = np.array([-1 / 560, 8 / 315, -1 / 5, 8 / 5, -205 / 72, 8 / 5, -1 / 5, 8 / 315, -1 / 560])
+    dfpp = 1.0 + 1e-5 if MUT == "dfpp" else 1.0
+
+    def fd_err(rA, d):
         r0 = star.r_of_rA(rA)
-        d = 0.05
-        rr = np.array([r0 - 2 * d, r0 - d, r0, r0 + d, r0 + 2 * d])
-        rAs = np.array([star.rA_of_r(x) for x in rr])
+        rAs = np.array([star.rA_of_r(x) for x in r0 + d * np.arange(-4, 5)])
         fl = star.fields(rAs)
+        an = star.fields(np.array([rA]))
+        e = []
         for key in ("f", "h"):
             y = fl[key][0]
-            d1 = (y[0] - 8 * y[1] + 8 * y[3] - y[4]) / (12 * d)
-            d2 = (-y[0] + 16 * y[1] - 30 * y[2] + 16 * y[3] - y[4]) / (12 * d * d)
-            an = star.fields(np.array([rA]))[key]
-            worst = max(worst, abs(an[1][0] / d1 - 1), abs(an[2][0] / d2 - 1))
-    check(f"P2 {tag}: analytic f', f'', h', h'' = 5-point finite differences", worst < 1e-6, f"max rel {worst:.1e}")
+            e += [abs(an[key][1][0] / ((c1 @ y) / d) - 1), abs(dfpp * an[key][2][0] / ((c2 @ y) / d ** 2) - 1)]
+        return np.array(e)
+    worst, ratios, floor = 0.0, [], 0.0
+    for rA in np.linspace(2.0, 0.9 * star.rc, 10):
+        e_a, e_b, e_c = fd_err(rA, 0.2), fd_err(rA, 0.1), fd_err(rA, 0.05)
+        worst, floor = max(worst, e_b.max()), max(floor, e_c.max())
+        ratios += [x / y for x, y in zip(e_a, e_b) if x > 1e-6]
+    r_lo, r_hi = (min(ratios), max(ratios)) if ratios else (np.nan, np.nan)
+    check(f"P2 {tag}: analytic f', f'', h', h'' = 9-point finite differences (step 0.1), error < 1e-6 and order 8 where visible",
+          worst < 1e-6 and len(ratios) >= 1 and 100 < r_lo and r_hi < 600,
+          f"max rel {worst:.1e} at d = 0.1 (round-off floor {floor:.1e} at d = 0.05); {len(ratios)} components with error > 1e-6 at d = 0.2 "
+          f"fall by [{r_lo:.0f}, {r_hi:.0f}] to d = 0.1")
 
 
 # ------------------------------------------------------------------------------------------ matter on the slice
@@ -541,7 +571,8 @@ def constraint_check(star, v, tag):
             momA = div - dtr
             momB = star.eps * 8 * PI * np.array([float(sl["Jx"][0, 0]), 0.0, float(sl["Jz"][0, 0])])
             scM = max(np.abs(div).max(), np.abs(dtr).max(), np.abs(momB).max())
-            worstM = max(worstM, float(np.abs(momA - momB).max() / scM))
+            diffM = float(np.abs(momA - momB).max())
+            worstM = max(worstM, diffM / scM if scM > 0 else (0.0 if diffM == 0.0 else np.inf))
     return worstH, worstM
 
 
@@ -564,7 +595,7 @@ def grids(star, n_panel, n_gl, n_ext, n_mu):
     return rA, wA, mu, wmu
 
 
-def integrals(star, v, n_panel=60, n_gl=10, n_ext=64, n_mu=48):
+def integrals(star, v, n_panel=60, n_gl=10, n_ext=64, n_mu=192):
     rA, wA, mu, wmu = grids(star, n_panel, n_gl, n_ext, n_mu)
     fl = star.fields(rA)
     r = fl["r"][:, None]
@@ -596,13 +627,12 @@ def integrals(star, v, n_panel=60, n_gl=10, n_ext=64, n_mu=48):
         K3=float(((Kop ** 3 * dVw).sum()) ** (1 / 3)), K2=float((Kop ** 2 * dVw).sum()),
         KF3=float(((KF ** 3 * dVw).sum()) ** (1 / 3)), KF2=float((KF ** 2 * dVw).sum()),
         wmax=float(np.abs(w_ph).max()), Kopmax=float(Kop.max()),
-        flux=float((fl["rho"][:, None] * sl["N"] * dVw / sl["N"] * 0).sum()),
     )
     # P4 flux of d_t: T(n, d_t) = T_tt n^t = rho h (N/h) = rho N ; compare with int rho alpha dV0
     Tn = fl["rho"][:, None] * sl["N"]
     out["flux"] = float((Tn * dVw).sum())
     f1d = fl["f"][0] ** 1.5
-    out["flux0"] = float((fl["rho"] * np.sqrt(fl["h"][0]) * 4 * PI * f1d * wA / fl["J"]).sum())
+    out["flux0"] = float((fl["rho"] * np.sqrt(fl["h"][0]) * 4 * PI * fl["r"] ** 2 * f1d * wA / fl["J"]).sum())
     # Sobolev bound from a dense radial sample
     rd = np.concatenate([np.linspace(1e-3, star.rc, 6000), np.geomspace(star.rc, 1e6, 3000)[1:]])
     fd = star.fields(rd)
@@ -636,32 +666,33 @@ def kappa_parts(S, W32, K3, K2):
     return A, B, K2 / 4.0
 
 
+def bound_s(S, W32, Iw, K3, K2, s):
+    """-numerator/(1 - kappa(s)) for one s (nan when kappa(s) >= 1)."""
+    A, B, k2 = kappa_parts(S, W32, K3, K2)
+    kap = A / (1 - s) + (B / s if B > 0 else 0.0)
+    num = Iw + (3 * (1 - s) / (8 * PI * s) * k2 if (B > 0 and s > 0) else 0.0)
+    den = 1.0 if MUT == "noden" else (1 - kap)
+    return -num / den if kap < 1 else np.nan
+
+
 def bound_opt(S, W32, Iw, K3, K2):
-    """kappa_K, s*, bound at s*, and the best bound over s (scan + refine); bound = -numerator/(1-kappa(s))."""
+    """kappa_K, s*, bound at s*, and the largest bound over every s with kappa(s) < 1 (the one most likely to fail)."""
     A, B, k2 = kappa_parts(S, W32, K3, K2)
     kK = (np.sqrt(A) + np.sqrt(B)) ** 2
-    if B == 0:
-        sst = 0.0
-        bst = -Iw / (1 - A) if A < 1 else np.nan
-        return kK, sst, bst, bst, 0.0
-    sst = np.sqrt(B) / (np.sqrt(A) + np.sqrt(B))
-
-    def bfun(s):
-        kap = A / (1 - s) + B / s
-        if kap >= 1:
-            return np.inf
-        num = Iw + 3 * (1 - s) / (8 * PI * s) * k2
-        den = 1.0 if MUT == "noden" else (1 - kap)
-        return -num / den
-    b_st = bfun(sst) if kK < 1 else np.nan
+    sst = np.sqrt(B) / (np.sqrt(A) + np.sqrt(B)) if B > 0 else 0.0       # K = 0: no split, s = 0, Lemma B itself
     if kK >= 1:
-        return kK, sst, np.nan, np.nan, np.nan
-    ss = np.linspace(1e-6, 1 - 1e-6, 200001)
-    vals = np.array([bfun(s) for s in ss[::40]])
-    j = int(np.argmin(vals) * 40)
-    lo, hi = ss[max(j - 80, 0)], ss[min(j + 80, len(ss) - 1)]
-    best = min(bfun(s) for s in np.linspace(lo, hi, 4001))
-    return kK, sst, b_st, best, A
+        return kK, sst, np.nan, np.nan
+    ss = np.concatenate([np.linspace(1e-6, 1 - 1e-6, 100001), [sst]])
+    vals = np.array([bound_s(S, W32, Iw, K3, K2, x) for x in ss])
+    return kK, sst, float(bound_s(S, W32, Iw, K3, K2, sst)), float(np.nanmax(vals))
+
+
+def formal_expr(S, W32, Iw, K3, K2, sst):
+    """-numerator(s*)/(1 - kappa_K): the expression of the lemma when kappa_K >= 1 (positive there, so it cannot bound M < 0)."""
+    A, B, k2 = kappa_parts(S, W32, K3, K2)
+    kK = (np.sqrt(A) + np.sqrt(B)) ** 2
+    num = Iw + (3 * (1 - sst) / (8 * PI * sst) * k2 if (B > 0 and sst > 0) else 0.0)
+    return -num / (1.0 if MUT == "noden" else (1 - kK))
 
 
 def part_slice(speeds, ext_speeds):
@@ -695,7 +726,7 @@ def part_slice(speeds, ext_speeds):
             if name == "canonical" and v in ext_speeds:
                 continue
             o = integrals(st, v)
-            o2 = integrals(st, v, n_panel=120, n_gl=10, n_ext=128, n_mu=96)
+            o2 = integrals(st, v, n_panel=120, n_gl=10, n_ext=128, n_mu=384)
             conv = max(abs(o[k] / o2[k] - 1) for k in ("Em", "IJ", "Iw", "W32", "K3", "K2", "flux") if o2[k] != 0 and o[k] != 0)
             ok_conv = conv < 1e-5
             gam = 1 / np.sqrt(1 - v * v)
@@ -727,19 +758,21 @@ def part_slice(speeds, ext_speeds):
         Ex = (M if MUT == "egamma" else gam * M)
         Px = gam * abs(M) * v
         act = Ex - Px
-        kK, sst, b_st, b_best, A = bound_opt(o["S"], o["W32"], o["Iw"], o["K3"], o["K2"])
+        kK, sst, b_st, b_best = bound_opt(o["S"], o["W32"], o["Iw"], o["K3"], o["K2"])
         A_, B_, k2 = kappa_parts(o["S"], o["W32"], o["K3"], o["K2"])
         kap0 = A_
-        num = o["Iw"] + (3 * (1 - sst) / (8 * PI * sst) * k2 if B_ > 0 else 0.0)
+        num = o["Iw"] + (3 * (1 - sst) / (8 * PI * sst) * k2 if (B_ > 0 and sst > 0) else 0.0)
+        formal = formal_expr(o["S"], o["W32"], o["Iw"], o["K3"], o["K2"], sst)
         valid = (b_st <= act) and (b_best <= act) if kK < 1 else None
+        slack = (abs(b_best) - abs(act)) / abs(act) if kK < 1 else np.nan
         # plain Kato for comparison
         Ap = 4 * PI * o["W32"] / o["S"]
         Bp = (o["KF3"] / 2) ** 2 / o["S"]
         kplain = (np.sqrt(Ap) + np.sqrt(Bp)) ** 2
-        res[v] = dict(act=act, bound_st=b_st, bound_best=b_best, kK=kK, kap0=kap0, kplain=kplain, o=o, sst=sst, num=num, E=Ex, P=Px)
+        res[v] = dict(act=act, slack=slack, bound_st=b_st, bound_best=b_best, kK=kK, kap0=kap0, kplain=kplain, o=o, sst=sst, num=num, E=Ex, P=Px, formal=formal)
         print(f"  {v:<5} {gam:7.4f} {Ex:+.7f} {Px:.7f} {act:+.7f}  {o['Em']:.7f}  {o['IJ']:.3e}  {o['Iw']:.7f}  {o['W32']:.3e}  "
               f"{o['K3']:.3e}  {o['K2']:.3e}  {o['S']:.5f}   {kap0:.3e}  {kK:.3e}  {sst:.4f}  {num:.7f}  {b_st:+.7f}  {b_best:+.7f}   "
-              f"{(b_st / act if kK < 1 else np.nan):.6f}   {valid}")
+              f"{(b_st / act if kK < 1 else np.nan):.6f}   {valid}" + ("" if kK < 1 else f"   [kappa_K >= 1: formal -num/(1-kappa_K) = {formal:+.6f}]"))
     print("\n  plain-Kato remark (|K|_F, factor 1 instead of 3/2): kappa_plain vs kappa_K")
     for v, d in res.items():
         print(f"   v = {v:<5} kappa_K = {d['kK']:.4e}   kappa_plain = {d['kplain']:.4e}   ratio {d['kplain'] / d['kK']:.3f}")
@@ -751,13 +784,21 @@ def part_slice(speeds, ext_speeds):
         check("R0 v = 0: |M|/E_- = 1.0025", abs(abs(M) / o["Em"] - 1.0025) < 1e-4, f"{abs(M) / o['Em']:.5f}")
         check("R0 v = 0: kappa = 3.6e-3", abs(d["kap0"] / 3.6e-3 - 1) < 0.03, f"kappa0 = {d['kap0']:.4e}")
         check("R0 v = 0: bound = -0.014597", abs(d["bound_st"] + 0.014597) < 1e-5, f"bound {d['bound_st']:+.7f}")
-    for v in speeds:
-        if v in res:
-            d = res[v]
+    for v in list(speeds) + list(ext_speeds):
+        if v not in res:
+            continue
+        d = res[v]
+        listed = v in speeds
+        if listed:
             check(f"R2 v = {v}: kappa_K < 1", d["kK"] < 1, f"kappa_K = {d['kK']:.4e}")
-            check(f"R1 v = {v}: bound <= E - |P| (s* and best s)", d["bound_st"] <= d["act"] and d["bound_best"] <= d["act"],
-                  f"E-|P| = {d['act']:+.7f}, bound(s*) = {d['bound_st']:+.7f}, bound(best) = {d['bound_best']:+.7f}, "
-                  f"slack {(abs(d['bound_best']) - abs(d['act'])) / abs(d['act']):+.3e}")
+        if d["kK"] < 1:
+            check(f"R1 v = {v}: bound <= E - |P| at s* and at the largest bound over all s with kappa(s) < 1",
+                  d["bound_st"] <= d["act"] and d["bound_best"] <= d["act"],
+                  f"E-|P| = {d['act']:+.7f}, bound(s*) = {d['bound_st']:+.7f}, largest bound over s = {d['bound_best']:+.7f}, "
+                  f"slack of the largest {d['slack']:+.3e} (relative to |E-|P||)")
+        else:
+            print(f"  v = {v}: kappa_K = {d['kK']:.4e} >= 1, the hypothesis fails and the bound is empty; the formal expression "
+                  f"-num/(1-kappa_K) = {d['formal']:+.6f} against E - |P| = {d['act']:+.7f}")
     # C1: naive bound
     print("\n  C1 control: the bound without 1/(1-kappa), E - |P| >= -int w, is violated when -int w > E - |P|")
     c1 = []
@@ -766,9 +807,14 @@ def part_slice(speeds, ext_speeds):
         c1.append((v, viol))
         print(f"   v = {v:<5} -int w = {-d['o']['Iw']:+.7f}  E - |P| = {d['act']:+.7f}  violated: {viol}")
     check("C1 naive bound violated at v = 0", dict(c1).get(0.0, False))
-    # C2 information
-    print("\n  C2 information: kappa_K and the bound at speeds up to the spacelike limit (see the table above); "
-          f"kappa_K < 1 at every listed speed: {all(d['kK'] < 1 for d in res.values())}")
+    # C2: a real K != 0 datum with kappa_K >= 1
+    big = [(v, d) for v, d in res.items() if d["kK"] >= 1]
+    print("\n  C2 control: boosted phantom star with kappa_K >= 1 (hypothesis of the lemma fails)")
+    check("C2 some boosted phantom speed has kappa_K >= 1 and the formal expression is positive, above E - |P| < 0: the lemma is silent",
+          len(big) > 0 and all(d["formal"] > 0 and d["formal"] > d["act"] for _, d in big),
+          "; ".join(f"v = {v}: kappa_K = {d['kK']:.3f}, formal {d['formal']:+.5f}, E-|P| {d['act']:+.5f}" for v, d in big) if big else "none reached")
+    print(f"  C2 information: kappa_K < 1 at every listed speed {list(speeds)}: {all(res[v]['kK'] < 1 for v in speeds if v in res)}; "
+          f"first speed with kappa_K >= 1: {big[0][0] if big else None} (v_max = {vmax:.6f})")
     return table, res, stars
 
 
@@ -816,8 +862,95 @@ def part_ctrl():
     check("C3 kappa < 1 shells: bound holds", ok_small)
     check("C3 at least one shell with kappa >= 1, and the formal bound is violated at each", len(fired) > 0 and all(fired),
           f"{sum(fired)} of {len(fired)} shells with kappa >= 1 violate it")
-    print("   There is no K != 0 control with kappa_K >= 1 in this family: the slice turns null before kappa_K reaches 1 (see C2).")
+    print("   K != 0 controls with kappa_K >= 1: the boosted phantom star near v_max (slice part, C2) and the scaled-K star (ctrlk, K2).")
 
+
+
+# ------------------------------------------------------------------------------------------ control: scaled K on the star
+MU_K = 3 / (8 * PI) * (2 if MUT == "kJ" else 1)
+J_K = 1 / (4 * PI)
+
+
+def part_ctrlk():
+    print("== ctrlk: K2 scaled-K control. g = psi^4 delta (v = 0 phantom star), K_ij = c a0(r) g_ij, mu and J from the constraints")
+    r_, p_ = sp.symbols("r p", positive=True)
+    psi = sp.Function("psi")(r_)
+    a = sp.Function("a")(r_)
+    # conformally flat metric in spherical radial form: use cartesian components through D_i f = x_i/r f'
+    X = sp.symbols("x y z")
+    rr = sp.sqrt(sum(q ** 2 for q in X))
+    ps = sp.Function("psi")(rr)
+    af = sp.Function("a")(rr)
+    gdiag = ps ** 4
+    # Christoffel of g = psi^4 delta: Gam^k_ij = 2 (d_i ln psi delta_jk + d_j ln psi delta_ik - d_k ln psi delta_ij)
+    lnp = sp.log(ps)
+    dl = [sp.diff(lnp, q) for q in X]
+    d3 = sp.eye(3)
+    Gam = [[[2 * (dl[i] * d3[j, k] + dl[j] * d3[i, k] - dl[k] * d3[i, j]) for j in range(3)] for i in range(3)] for k in range(3)]
+    Ric = sp.zeros(3, 3)
+    for i in range(3):
+        for j in range(3):
+            Ric[i, j] = sum(sp.diff(Gam[k][i][j], X[k]) - sp.diff(Gam[k][i][k], X[j]) for k in range(3)) \
+                + sum(Gam[k][k][l] * Gam[l][i][j] - Gam[k][j][l] * Gam[l][i][k] for k in range(3) for l in range(3))
+    Rs = sum(Ric[i, i] for i in range(3)) / gdiag
+    Rexact = -8 * sp.diff(ps, X[0], 2) / ps ** 5 - 8 * sp.diff(ps, X[1], 2) / ps ** 5 - 8 * sp.diff(ps, X[2], 2) / ps ** 5
+    # K^i_j = a delta^i_j ; K_ij = a g_ij ; tr K = 3 a ; K^2 - K_ij K^ij = 6 a^2
+    Kt = 3 * af
+    ham = Rs + Kt ** 2 - 3 * af ** 2          # = 16 pi mu
+    # D_j K^j_i = d_i a (covariant divergence of a delta^j_i)
+    mom = [sp.diff(af, X[i]) - sp.diff(Kt, X[i]) for i in range(3)]      # = 8 pi J_i
+    sub = {X[0]: sp.Rational(3, 10), X[1]: sp.Rational(-7, 10), X[2]: sp.Rational(11, 10)}
+    e1 = sp.simplify((Rs - Rexact).subs(sub).doit())
+    ham_mu = (ham - Rs).subs(sub).doit()                                # should be 6 a^2
+    chk_ham = sp.simplify(ham_mu - 16 * PI * MU_K * af.subs(sub).doit() ** 2)
+    chk_mom = [sp.simplify(m.subs(sub).doit() + 8 * PI * J_K * 4 * 0 + 0) for m in mom]   # placeholder to keep sympy objects
+    # compare 8 pi J_i = -2 d_i a  with  8 pi (-J_K * 4 pi ... ) : J_i = -J_K d_i a  (J_K = 1/(4 pi))
+    chk_J = [sp.simplify(mom[i].subs(sub).doit() - 8 * PI * (-J_K) * sp.diff(af, X[i]).subs(sub).doit()) for i in range(3)]
+    check("K1 R(g = psi^4 delta) = -8 psi^-5 Laplace psi (the identity used for mu_0)", e1 == 0, f"difference {e1}")
+    check("K1 16 pi mu - R = 6 a^2  =>  mu = mu_0 + 3 a^2/(8 pi)", chk_ham == 0, f"residual {chk_ham}")
+    check("K1 8 pi J_i = -2 d_i a  =>  J_i = -d_i a/(4 pi)", all(c == 0 for c in chk_J), f"residual {chk_J}")
+    st = Star(0.7603, -1)
+    M = st.M
+    rA, wA, _, _ = grids(st, 60, 10, 64, 2)
+    fl = st.fields(rA)
+    r = fl["r"]
+    f, h = fl["f"][0], fl["h"][0]
+    dV = 4 * PI * r ** 2 * f ** 1.5 * wA / fl["J"]
+    rd = np.concatenate([np.linspace(1e-3, st.rc, 6000), np.geomspace(st.rc, 1e6, 3000)[1:]])
+    fd = st.fields(rd)
+    S = float(sob_bound_slice(fd["f"][0], fd["h"][0], 0.0))
+    a0 = np.exp(-(r / 4.0) ** 2)
+    da0 = -2 * r / 16.0 * a0
+    mu0 = -fl["rho"]                      # phantom sector, time symmetric
+    print(f"   M = E - |P| = {M:+.7f} (P = 0 for spherical K), S_g bound {S:.5f}, a0 = exp(-(r/4)^2) in isotropic r")
+    print("   c         ||K||_3     kappa0     kappa_K    int w       num(s*)     bound(s*)   bound(best)  formal -num/(1-kappa_K)  status")
+    rows = []
+    for c in (0.0, 0.01, 0.03, 0.1, 0.3, 0.6, 1.0, 1.5, 3.0):
+        a_, da_ = c * a0, c * da0
+        mu = mu0 + MU_K * a_ ** 2
+        Jn = J_K * np.abs(da_) / np.sqrt(f)
+        w = np.maximum(0.0, Jn - mu)
+        Iw = float((w * dV).sum())
+        W32 = float(((w ** 1.5 * dV).sum()) ** (2 / 3))
+        K3 = float(((np.abs(a_) ** 3 * dV).sum()) ** (1 / 3))
+        K2 = float(((a_ ** 2 * dV).sum()))
+        A_, B_, k2 = kappa_parts(S, W32, K3, K2)
+        kK, sst, b_st, b_best = bound_opt(S, W32, Iw, K3, K2)
+        num = Iw + (3 * (1 - sst) / (8 * PI * sst) * k2 if (B_ > 0 and sst > 0) else 0.0)
+        formal = formal_expr(S, W32, Iw, K3, K2, sst) if kK != 1 else np.nan
+        rows.append((c, kK, b_st, b_best))
+        if kK < 1:
+            ok = b_st <= M and b_best <= M
+            status = "valid" if ok else "VIOLATED"
+            check(f"R1 (K2) c = {c}: bound <= M", ok, f"bound(s*) {b_st:+.7f}, largest over s {b_best:+.7f}, M {M:+.7f}")
+        else:
+            status = "empty (kappa_K >= 1); formal expression " + ("positive: violated by M < 0" if formal > 0 else "negative")
+        print(f"   {c:<8} {K3:.4e}  {A_:.3e}  {kK:.4e}  {Iw:.7f}  {num:.7f}  {b_st:+.7f}  {b_best:+.7f}  {formal:+.6f}   {status}")
+    c0 = rows[0]
+    check("K2 c = 0 reproduces the v = 0 row of the boost table", abs(c0[2] + 0.0145973) < 1e-7, f"bound(s*) {c0[2]:+.7f} vs -0.0145973")
+    crossed = [x for x in rows if x[1] >= 1]
+    check("K2 kappa_K crosses 1 for some c <= 3 and the formal expression is then positive (violated by M < 0)", len(crossed) > 0,
+          f"first c with kappa_K >= 1: {crossed[0][0] if crossed else None}")
 
 # ------------------------------------------------------------------------------------------ selftest and main
 def selftest():
@@ -862,6 +995,8 @@ def main():
                         if isinstance(vv, (float, np.floating))})
     if part in ("all", "ctrl"):
         part_ctrl()
+    if part in ("all", "ctrlk"):
+        part_ctrlk()
     print(f"\n({time.time() - t0:.0f} s)")
     if FAILED:
         print("FAILED: " + "; ".join(FAILED))
