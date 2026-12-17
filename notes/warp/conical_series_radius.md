@@ -150,7 +150,13 @@ solution in [`conical_global.md`](conical_global.md) (η = 1/20 to 200, no singu
 
 Not tested: convergence beyond k = 60 (is the Padé pair stable at k = 120?); the type of the complex-pair singularities;
 any member with F(0) = −1 beyond the two symmetry checks; F′(0) < 0 beyond them; whether the singularity on the negative
-axis at g = 1, 2, 4 is reached by the ODE from the real side (the integrator stops at R_lo/2); #349's η₁ against R.
+axis at g = 1, 2, 4 is reached by the ODE from the real side (the integrator stops at R_lo/2); #349's η₁ against R was tested in #427: at the margin 1/2, η₁ is 0.27 to 0.61 of R on every member
+([`eta1_radius427.md`](eta1_radius427.md), **numerical evidence**).
+
+*Discrepancy found in #427 (reported, the table above is not changed):* R drifts lower with the number of terms. On the L2 members
+the Padé estimate from 80 coefficients is 0.6 % to 1.3 % below the one from 60 (even 0.9259 → 0.9188, g = 1/2 1.0017 → 0.9897,
+g = 1 0.5245 → 0.5176). For g = 1/2 and g = 1 the 80-term value is below the stated [lo, hi]. The Padé radii of O± are 0.2 % to
+2.5 % below F's; the cause is not determined.
 
 ## 6. What `conical_global.md` and `conical_closure_eta0.md` should now say
 
