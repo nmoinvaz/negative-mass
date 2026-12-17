@@ -11,9 +11,15 @@ dimensions, with throat radius a:
 ds^2 = -dt^2 + dl^2 + r(l)^2\,d\Omega_{D-2}^2, \qquad r'^2 = 1 - (a/r)^{2(D-3)} .
 ```
 
-Its radial perturbations have exactly one growing mode, e^{Wt} [GGS09a for D = 4; TS13 numerically for D = 4–11, 20,
-50, 100]. Since g_tt = −1, t is proper time everywhere, and 1/W is the e-folding time of the throat's collapse or
-expansion.
+Its radial perturbations have one growing mode, e^{Wt}. At D = 4, [GGS09a] proves exactly one for γ₁ ≠ 0 (the
+asymmetric members); for this symmetric member (γ₁ = 0) it shows by a Rayleigh–Ritz bound that one exists and expects
+uniqueness by continuity. [GGS09c] (through a theorem of Amann and Quittner, unread) and [CPS20] (a Sturm-theorem
+sketch) treat that case. For D > 4 the count is numerical: [TS13] for D = 4–11, 20, 50, 100, [Dz13] for D = 5, and
+[Cre21] App. D.1, which proves at least one for every D ≥ 4 and finds the zero counts numerically to D ≈ 500. A proof
+for every D ≥ 4 is in [`one_mode.md`](one_mode.md), whose independent review (#22) is pending. Detail and what each
+source does not contain: [`one_mode.md`](one_mode.md) "Relation to the literature" and
+[`../novelty/one_mode_prior23.md`](../novelty/one_mode_prior23.md). Since g_tt = −1, t is proper time everywhere, and 1/W
+is the e-folding time of the throat's collapse or expansion.
 
 Status words: **derived** (closed-form matched asymptotics, each step checked numerically), **computed** (numerics,
 converged), **identified** (a closed form found by an integer-relation search on a computed number).
@@ -127,8 +133,12 @@ Two independent integrations:
 - in the areal radius r (`modes_r.py`, for D ≥ 20). It uses a Frobenius start at the throat and matches to the exact
   far-field solution r^{(D−1)/2} K_{(D−3)/2}(W r).
 
-Both find exactly one growing mode, and they agree with [TS13]'s Table I. TS13 used a different master variable, a
-gauge-invariant combination regularized at the throat.
+Both find a growing mode, and they agree with [TS13]'s Table I. TS13 used a different master variable, a
+gauge-invariant combination regularized at the throat. Only the l-integration looks for others: it scans W² from 0.2 to
+4D on 80 values (D = 4, 5, 6, 8, 10; `logs_modes_lowD.txt`) and finds one sign change of the decay condition of the even
+mode. The r-integration takes the first sign change in a window around a guess, so it does not count roots. #195's crate
+(the D ≥ 20 values below) is a third computation: Newton's method started near the root, which counts nothing either. The
+odd sector is not searched by any of them.
 
 | D | W²a² here (D ≤ 10: the l-integration; D ≥ 20: #195's crate, by #200) | [TS13] | 2(D − 3) − 4 ln 2 + Ω₁/(2(D − 3)) |
 |---|---|---|---|
@@ -236,3 +246,5 @@ Written up as Paper III, [`paper/3-wormhole-largeD/main.pdf`](../../paper/3-worm
 - [TS13] T. Torii, H. Shinkai, "Wormholes in higher dimensional space-time: exact solutions and their linear stability
   analysis", PRD 88, 064027 (2013), arXiv:1309.2058. Table I read for this note (full-precision values quoted above).
 - [GGS09a], [SH02], [ST17]: see CG's reference list.
+- [GGS09c], [CPS20], [Dz13], [Cre21]: see the References of [`one_mode.md`](one_mode.md), checked in
+  [`../references_check.md`](../references_check.md) (#24).

@@ -289,3 +289,28 @@ For the coordinator. Nothing below was edited.
 | Wei87 | Weidmann, LNM 1258 (Springer, Berlin, 1987) | Crossref 10.1007/BFb0077960; zbMATH ("Lecture Notes in Mathematics, 1258. Berlin etc.: Springer-Verlag. VI, 303 p. (1987)") | verified, *(unverified)* removed |
 | BS91 | Berezin, Shubin, The Schrödinger Equation (Springer/Kluwer, Dordrecht, 1991) | Crossref 10.1007/978-94-011-3154-4; Open Library (Kluwer Academic Publishers, 1991) | verified, *(unverified)* removed; the publisher is Kluwer, now distributed by Springer Netherlands (Crossref) |
 | Sim05 | Simon, "Sturm oscillation and comparison theorems," in Sturm-Liouville Theory: Past and Present (Birkhäuser, Basel, 2005), pp. 29-43 | Crossref 10.1007/3-7643-7359-8_2; Crossref 10.1007/3-7643-7359-8 (editors Amrein, Hinz, Pearson; Birkhäuser Basel, 2005) | verified, *(unverified)* removed; the page range is added |
+
+## Entries added by #24 (Paper III, one-mode attribution)
+
+Checked on 2026-12-17 on rpi5 for [#24](https://github.com/nmoinvaz/negative-mass/issues/24). Paper III now cites four
+works it did not cite before. Each was compared with arXiv, INSPIRE and the publisher's record by
+`negative-mass-raw/I24-rpi5/compare_refs.py` (output `refs_compare.txt`; the fetched records are in `lookup/`, fetched
+by `lookup.sh`).
+
+- **Comparison.** Volume, article number, year, title and author family names of each bibitem in `main.tex` against
+  INSPIRE and Crossref, equal in all three. For the title the publisher's (Crossref) is the authority, as in #49: an
+  INSPIRE title that is the arXiv title is reported, not failed. The thesis has no DOI: title, author and year were
+  compared with INSPIRE and with the Milan repository's handle page.
+- **The check can fail.** The same script with the volume raised by one fails 3 of 3 journal entries. With a changed
+  title it fails the 3 journal entries and the thesis, and likewise for an author changed and a year raised by one.
+- **What the quoted content rests on.** Only bibliographic details were checked here. What the text says each source
+  does comes from #23's quotes (`notes/novelty/one_mode_prior23.md`), whose 39-quote script was rerun on 2026-12-17:
+  39 of 39 pass. GGS09c's use of Amann and Quittner and the claim that its class includes the symmetric member are
+  from that file; Amann and Quittner (1995) itself has not been read.
+
+| Key | Entry as cited now | Source used | Result |
+|---|---|---|---|
+| GGS2009c | González, Guzmán, Sarbach, "Instability of charged wormholes supported by a ghost scalar field," PRD 80, 024023 (2009), arXiv:0906.0420 | arXiv:0906.0420v2; INSPIRE 822042; Crossref 10.1103/PhysRevD.80.024023 | verified; the title is the published one (arXiv and INSPIRE: "On the instability of ...") |
+| CPS2020 | Cremona, Pizzocchero, Sarbach, "Gauge-invariant spherical linear perturbations of wormholes in Einstein gravity minimally coupled to a self-interacting phantom scalar field," PRD 101, 104061 (2020), arXiv:1911.13103 | arXiv:1911.13103v2; INSPIRE 1767655; Crossref 10.1103/PhysRevD.101.104061 | verified (volume, article number, year, title and authors match in all three) |
+| DFKKR2013 | Dzhunushaliev, Folomeev, Kleihaus, Kunz, Radu, "Rotating wormholes in five dimensions," PRD 88, 124028 (2013), arXiv:1309.2448 | arXiv:1309.2448v1; INSPIRE 1253547; Crossref 10.1103/PhysRevD.88.124028 | verified (volume, article number, year, title and authors match in all three) |
+| Cremona2021 | F. Cremona, "On the linear instability of higher dimensional wormholes supported by self-interacting phantom scalar fields," Ph.D. thesis, Università degli Studi di Milano (2021), air.unimi.it/handle/2434/820071 | INSPIRE 1852143 (document type thesis, Milan U., 2021); handle page (Doctoral Thesis, deposited 2021-03-05, author Cremona, F.) | verified; INSPIRE's author list adds "Livio, Pizzocchero" as a second name, the handle page lists Cremona alone, and the entry follows the handle page |

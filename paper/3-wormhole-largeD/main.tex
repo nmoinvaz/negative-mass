@@ -25,8 +25,9 @@
 
 \begin{abstract}
 The static, massless, reflection-symmetric wormhole supported by a ghost scalar field (the Ellis--Bronnikov
-wormhole) has exactly one unstable radial mode, and in $D$ spacetime dimensions its growth rate $W$ has been computed
-numerically. We derive its large-$D$ expansion by matched asymptotic expansions to seventh order:
+wormhole) has one unstable radial mode in each dimension where it has been studied, and in $D$ spacetime dimensions
+its growth rate $W$ has been computed numerically. We derive its large-$D$ expansion by matched asymptotic expansions to
+seventh order:
 \[
 \begin{aligned}
 W^2a^2 &= 2(D-3) - 4\ln 2 + \frac{\pi^2/3+4\ln^2 2}{D-3} + \frac{20\zeta(3)-\frac23\pi^2\ln2-\frac83\ln^32}{(D-3)^2}\\
@@ -53,12 +54,22 @@ evolution give it to within $5\times10^{-4}$ in $D=4$, $5$ and $6$.
 
 A traversable wormhole needs matter that violates the null energy condition at its throat~\cite{MT1988}. The
 simplest example is the wormhole of Ellis and Bronnikov~\cite{Ellis1973,Bronnikov1973}, held open by a massless scalar
-field with the wrong sign of kinetic energy (a ghost). It is unstable. González, Guzmán and Sarbach proved that its
-spherically symmetric perturbations have exactly one exponentially growing mode~\cite{GGS2009a}, and evolutions show
-that, perturbed, the throat either collapses to a black hole or expands, in what Shinkai and Hayward call an inflationary
-region~\cite{SH2002} and what Gonz\'alez et al.\ find to be an exponential expansion~\cite{GGS2009b}.
-Torii and Shinkai found the same single unstable mode in every dimension they computed, $D=4$--$11$, $20$, $50$ and
-$100$, and noted that the instability becomes faster as $D$ grows~\cite{TS2013}.
+field with the wrong sign of kinetic energy (a ghost). It is unstable. For the members of the family with unequal
+asymptotic masses on the two sides, González, Guzmán and Sarbach proved that the spherically symmetric perturbations
+have exactly one exponentially growing mode. For the symmetric member, the one treated here, they show with a
+Rayleigh--Ritz bound that a growing mode exists and expect it to be unique by continuity~\cite{GGS2009a}. This borderline
+case, in which the zero-energy solution is not normalizable, is treated through a theorem of Amann and Quittner in a
+class of charged wormholes that by its definitions includes the symmetric member~\cite{GGS2009c}, and through a sketch
+with the Sturm oscillation theorem~\cite{CPS2020}. Evolutions show that, perturbed, the throat either collapses to a
+black hole or expands, in what Shinkai and Hayward call an inflationary region~\cite{SH2002} and what Gonz\'alez et
+al.\ find to be an exponential expansion~\cite{GGS2009b}.
+Torii and Shinkai found one unstable mode numerically in every dimension they computed, $D=4$--$11$, $20$, $50$ and
+$100$, and noted that the instability becomes faster as $D$ grows~\cite{TS2013}. Dzhunushaliev et al.\ report a single
+unstable mode of the static limit of their five-dimensional rotating wormholes, also numerically~\cite{DFKKR2013}.
+Cremona's thesis writes the count in any $D\ge4$ in terms of the zeros of the even and odd zero-energy solutions, proves
+that there is at least one unstable mode, and finds those zeros numerically up to $D\approx500$; on that evidence it
+accepts that there is exactly one~\cite[App.~D.1]{Cremona2021}. For the symmetric member the count therefore rests on
+these arguments and on numerics.
 
 How fast? A fit to their largest-$D$ values gives roughly $W^2a^2\approx2D-8.6$, but no formula has been given. The question is
 natural for the large-$D$ expansion of general relativity~\cite{EST2013}, in which the gravitational field of a compact
@@ -130,8 +141,11 @@ $e^{-160}$ or more, with Newton's method on the eigenvalue. The two precisions a
 64 values of $D$ from 50 to $10^4$. Against it, the $r$-integration's values are low by up to
 $1.9\times10^{-6}$ at $D=1000$, more than its parameter changes suggest.
 
-All three find exactly one growing mode. The third reproduces Torii and Shinkai's values~\cite{TS2013}, obtained with a
-different, gauge-invariant master variable, to nine or more significant figures.
+All three find a growing mode. Only the first looks for others: for $D=4$, $5$, $6$, $8$ and $10$ it scans $W^2a^2$ from
+$0.2$ to $4D$ on 80 values and finds one sign change of the decay condition of the even mode. The second takes the first
+sign change in a window around the expected value, and the third starts Newton's method near it. The third reproduces
+Torii and Shinkai's values~\cite{TS2013}, obtained with a different, gauge-invariant master variable, to nine or more
+significant figures.
 
 \begin{table}[t]
 \centering
@@ -305,8 +319,9 @@ Shinkai and Hayward evolved the four-dimensional wormhole with Gaussian pulses o
 sharp boundary between collapse to a black hole and an expansion they called inflationary, and described it as ``a new kind of critical
 behaviour reminiscent of that found by Choptuik''~\cite{SH2002}. Near it the final black-hole mass tends to a finite
 value and the time before the outcome grows logarithmically. Both are the signatures of type I critical
-phenomena~\cite{GMG2007}, whose critical solution is static with exactly one unstable mode. The ghost wormhole is such a
-solution~\cite{GGS2009a,TS2013}. The time spent near it is then
+phenomena~\cite{GMG2007}, whose critical solution is static with exactly one unstable mode. Within spherical symmetry the
+ghost wormhole is such a solution, given the count of unstable radial modes described in the
+Introduction~\cite{GGS2009a,GGS2009c,CPS2020,TS2013,Cremona2021}. The time spent near it is then
 \begin{equation}
 T\simeq\frac{1}{W}\ln\frac{1}{|p-p_*|}+\text{const},\label{eq:lifetime}
 \end{equation}
@@ -465,12 +480,22 @@ Phys. \textbf{14}, 104 (1973), doi:10.1063/1.1666161.
 (1973).
 \bibitem{GGS2009a} J. A. González, F. S. Guzmán and O. Sarbach, ``Instability of wormholes supported by a ghost scalar
 field. I. Linear stability analysis,'' Class. Quantum Grav. \textbf{26}, 015010 (2009), arXiv:0806.0608.
+\bibitem{GGS2009c} J. A. González, F. S. Guzmán and O. Sarbach, ``Instability of charged wormholes supported by a ghost
+scalar field,'' Phys. Rev. D \textbf{80}, 024023 (2009), arXiv:0906.0420.
+\bibitem{CPS2020} F. Cremona, L. Pizzocchero and O. Sarbach, ``Gauge-invariant spherical linear perturbations of
+wormholes in Einstein gravity minimally coupled to a self-interacting phantom scalar field,'' Phys. Rev. D
+\textbf{101}, 104061 (2020), arXiv:1911.13103.
 \bibitem{SH2002} H. Shinkai and S. A. Hayward, ``Fate of the first traversible wormhole: black-hole collapse or
 inflationary expansion,'' Phys. Rev. D \textbf{66}, 044005 (2002), arXiv:gr-qc/0205041.
 \bibitem{GGS2009b} J. A. González, F. S. Guzmán and O. Sarbach, ``Instability of wormholes supported by a ghost scalar
 field. II. Nonlinear evolution,'' Class. Quantum Grav. \textbf{26}, 015011 (2009), arXiv:0806.1370.
 \bibitem{TS2013} T. Torii and H. Shinkai, ``Wormholes in higher dimensional space-time: exact solutions and their
 linear stability analysis,'' Phys. Rev. D \textbf{88}, 064027 (2013), arXiv:1309.2058.
+\bibitem{DFKKR2013} V. Dzhunushaliev, V. Folomeev, B. Kleihaus, J. Kunz and E. Radu, ``Rotating wormholes in five
+dimensions,'' Phys. Rev. D \textbf{88}, 124028 (2013), arXiv:1309.2448.
+\bibitem{Cremona2021} F. Cremona, ``On the linear instability of higher dimensional wormholes supported by
+self-interacting phantom scalar fields,'' Ph.D. thesis, Università degli Studi di Milano (2021),
+\url{https://air.unimi.it/handle/2434/820071}.
 \bibitem{EST2013} R. Emparan, R. Suzuki and K. Tanabe, ``The large $D$ limit of general relativity,'' JHEP
 \textbf{06}, 009 (2013), arXiv:1302.6382.
 \bibitem{Choptuik1993} M. W. Choptuik, ``Universality and scaling in gravitational collapse of a massless scalar field,''

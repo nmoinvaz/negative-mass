@@ -1,0 +1,57 @@
+# check_citations24.py, /home/nathan/Source/negative-mass-i24/paper/3-wormhole-largeD/main.tex, mutation: None
+55 cites of 20 keys, 20 bibitems of 20 keys
+C1 ok   every cited key has a bibitem
+C2 ok   every bibitem is cited
+C3 ok   no bibitem is defined twice
+C4 ok   the #24 keys GGS2009c CPS2020 DFKKR2013 Cremona2021 are defined and cited
+RESULT PASS
+exit 0
+
+# --mutate=all: each mutation in a subprocess; targets must fire, any other check that fires is listed
+drop_bibitem  ON TARGET  fired: C1 C4   extra: -   [remove the GGS2009c \bibitem entry]
+drop_cites    ON TARGET  fired: C2 C4   extra: -   [remove Cremona2021 from every \cite]
+dup_bibitem   ON TARGET  fired: C3   extra: -   [define the CPS2020 \bibitem twice]
+typo_cite     ON TARGET  fired: C1   extra: -   [misspell GGS2009c in the first \cite that holds it]
+exit 0
+
+# check_citations24.py, /home/nathan/Source/negative-mass-i24/paper/3-wormhole-largeD/main.tex, mutation: drop_bibitem
+55 cites of 20 keys, 19 bibitems of 19 keys
+C1 FAIL every cited key has a bibitem
+      cited, no bibitem: GGS2009c (2x)
+C2 ok   every bibitem is cited
+C3 ok   no bibitem is defined twice
+C4 FAIL the #24 keys GGS2009c CPS2020 DFKKR2013 Cremona2021 are defined and cited
+      new key GGS2009c: bibitem NO, cites 2
+MUTATION drop_bibitem FIRED C1 C4
+exit 1
+
+# check_citations24.py, /home/nathan/Source/negative-mass-i24/paper/3-wormhole-largeD/main.tex, mutation: drop_cites
+53 cites of 19 keys, 20 bibitems of 20 keys
+C1 ok   every cited key has a bibitem
+C2 FAIL every bibitem is cited
+      bibitem, never cited: Cremona2021
+C3 ok   no bibitem is defined twice
+C4 FAIL the #24 keys GGS2009c CPS2020 DFKKR2013 Cremona2021 are defined and cited
+      new key Cremona2021: bibitem yes, cites 0
+MUTATION drop_cites FIRED C2 C4
+exit 1
+
+# check_citations24.py, /home/nathan/Source/negative-mass-i24/paper/3-wormhole-largeD/main.tex, mutation: dup_bibitem
+55 cites of 20 keys, 21 bibitems of 20 keys
+C1 ok   every cited key has a bibitem
+C2 ok   every bibitem is cited
+C3 FAIL no bibitem is defined twice
+      bibitem defined 2x: CPS2020
+C4 ok   the #24 keys GGS2009c CPS2020 DFKKR2013 Cremona2021 are defined and cited
+MUTATION dup_bibitem FIRED C3
+exit 1
+
+# check_citations24.py, /home/nathan/Source/negative-mass-i24/paper/3-wormhole-largeD/main.tex, mutation: typo_cite
+55 cites of 21 keys, 20 bibitems of 20 keys
+C1 FAIL every cited key has a bibitem
+      cited, no bibitem: GGS2009x (1x)
+C2 ok   every bibitem is cited
+C3 ok   no bibitem is defined twice
+C4 ok   the #24 keys GGS2009c CPS2020 DFKKR2013 Cremona2021 are defined and cited
+MUTATION typo_cite FIRED C1
+exit 1
