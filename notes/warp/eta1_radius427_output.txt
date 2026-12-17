@@ -1,0 +1,187 @@
+    even: R_eta 0.92587 [0.91883, 0.93184] verdict L2, #375 prints 0.92587 [0.91883, 0.93184], worst relative difference 4.5e-06: True
+    1/10: R_eta 0.37111 [0.37013, 0.37609] verdict L2, #375 prints 0.37111 [0.37013, 0.37609], worst relative difference 1.1e-05: True
+    1/4: R_eta 0.93246 [0.92234, 0.94276] verdict L2, #375 prints 0.93246 [0.92234, 0.94276], worst relative difference 3.2e-06: True
+    1/2: R_eta 1.0017 [0.99084, 1.0155] verdict L2, #375 prints 1.0017 [0.99084, 1.0155], worst relative difference 3.8e-05: True
+    3/4: R_eta 0.68724 [0.68523, 0.69678] verdict L2, #375 prints 0.68724 [0.68523, 0.69678], worst relative difference 6.4e-06: True
+    1: R_eta 0.52449 [0.52353, 0.53201] verdict L2, #375 prints 0.52449 [0.52353, 0.53201], worst relative difference 8.8e-06: True
+    2: R_eta 0.25231 [0.252, 0.25308] verdict L1, #375 prints 0.25231 [0.252, 0.25308], worst relative difference 1.9e-05: True
+    4: R_eta 0.1253 [0.12527, 0.12534] verdict L1, #375 prints 0.1253 [0.12527, 0.12534], worst relative difference 3.7e-05: True
+[PASS] reuse: #375's estimators (unchanged) on the first 61 coefficients of the exact series regenerated here equal the R_eta of conical_series_radius_output.txt to 1e-4 relative (the printed digits): True
+  (0 s)
+    even: N = 0 through eta^120 with 161 coefficients: True
+    1/10: N = 0 through eta^79 with 81 coefficients: True
+    1/4: N = 0 through eta^79 with 81 coefficients: True
+    1/2: N = 0 through eta^79 with 81 coefficients: True
+    3/4: N = 0 through eta^79 with 81 coefficients: True
+    1: N = 0 through eta^79 with 81 coefficients: True
+    2: N = 0 through eta^79 with 81 coefficients: True
+    4: N = 0 through eta^79 with 81 coefficients: True
+[PASS] taylor: #375's series regenerated to eta^80 (even: eta^160) solve N = 0 exactly through the order they reach (sr.nser): True
+  (0 s)
+    even Op eta^6: -288/3125 (printed -288/3125): True
+    even Op eta^8: 172672/1328125 (printed 172672/1328125): True
+    even Om eta^2: -3712/125 (printed -3712/125): True
+    even Om eta^4: 3641344/53125 (printed 3641344/53125): True
+    1/10 Op eta^2: -1/300 (printed -1/300): True
+    1/10 Op eta^3: -11/6750 (printed -11/6750): True
+    1/10 Om eta^0: -124/75 (printed -124/75): True
+    1/10 Om eta^1: -42149/6750 (printed -42149/6750): True
+    1/4 Op eta^2: -1/48 (printed -1/48): True
+    1/4 Op eta^3: -1/864 (printed -1/864): True
+    1/4 Om eta^0: -10/3 (printed -10/3): True
+    1/4 Om eta^1: -1745/432 (printed -1745/432): True
+    1/2 Op eta^2: -1/12 (printed -1/12): True
+    1/2 Op eta^3: 1/54 (printed 1/54): True
+    1/2 Om eta^0: -28/3 (printed -28/3): True
+    1/2 Om eta^1: -5/54 (printed -5/54): True
+    3/4 Op eta^2: -3/16 (printed -3/16): True
+    3/4 Op eta^3: 23/288 (printed 23/288): True
+    3/4 Om eta^0: -58/3 (printed -58/3): True
+    3/4 Om eta^1: 16735/1296 (printed 16735/1296): True
+    1 Op eta^2: -1/3 (printed -1/3): True
+    1 Op eta^3: 11/54 (printed 11/54): True
+    1 Om eta^0: -100/3 (printed -100/3): True
+    1 Om eta^1: 1090/27 (printed 1090/27): True
+    2 Op eta^2: -4/3 (printed -4/3): True
+    2 Op eta^3: 47/27 (printed 47/27): True
+    2 Om eta^0: -388/3 (printed -388/3): True
+    2 Om eta^1: 10625/27 (printed 10625/27): True
+    4 Op eta^2: -16/3 (printed -16/3): True
+    4 Op eta^3: 382/27 (printed 382/27): True
+    4 Om eta^0: -1540/3 (printed -1540/3): True
+    4 Om eta^1: 177305/54 (printed 177305/54): True
+[PASS] printed: O+- from core with Fraction coefficients on the 80-term series have #349's printed coefficients exactly (O+: eta^2, eta^3 = -g^2/3, g(12 g^2 - 1)/54; O-: eta^0, eta^1 = -4(24 g^2 + 1)/3, 2(702 g^4 - 150 g^2 - 7)/(27 g); even: -288/3125 eta^6, 172672/1328125 eta^8, -3712/125 eta^2, 3641344/53125 eta^4): True
+  (0 s)
+    (1 - x/rho)^(-1/2), rho = 3/5: radius by #375's code 0.6 (verdict L1), true 0.6: True
+        side +1 mu 1/10: closed form 0.104132231405, polynomial 0.104132231405, Pade median 0.104132231405 (11 n): True
+        side +1 mu 1/2: closed form 0.333333333333, polynomial 0.333333333333, Pade median 0.333333333333 (11 n): True
+        side -1 mu 1/10: closed form 0.140740740741, polynomial 0.140740740741, Pade median 0.140740740741 (11 n): True
+        side -1 mu 1/2: closed form has no crossing below 0.95 R; poly None, Pade None: True
+    Re (1 - x e^{i th}/R)^(-3/2), R = 1, th = atan(12/5): radius by #375's code 0.99882 (verdict L2), true 1.0: True
+        side +1 mu 1/10: closed form 0.417305408042, polynomial 0.417305408042, Pade median 0.417305408042 (11 n): True
+        side +1 mu 1/2: closed form 0.689676749966, polynomial 0.689676749968, Pade median 0.689676749966 (11 n): True
+        side -1 mu 1/10: closed form 0.138541709712, polynomial 0.138541709712, Pade median 0.138541709712 (11 n): True
+        side -1 mu 1/2: closed form 0.619743052964, polynomial 0.619743052964, Pade median 0.619743052964 (11 n): True
+    S/P S: Ts series (exact F, degree 8) leading exponent -1 (exact: -1), coefficients through eta^56 equal the exact Laurent series: True
+    S/P S: nearest pole of the exact rational function 0.35607, radius by #375's code 0.35606 (L1): True
+        S side +1 mu 1/10: closed form 0.0420530508892, polynomial 0.0420530508892, Pade median 0.0420530508892 (9 n): True
+        S side +1 mu 1/2: closed form 0.158473665084, polynomial 0.158473665084, Pade median 0.158473665084 (9 n): True
+        S side -1 mu 1/10: closed form 0.0482643381954, polynomial 0.0482643381954, Pade median 0.0482643381954 (9 n): True
+        S side -1 mu 1/2: closed form 0.239136994479, polynomial 0.239136994483, Pade median 0.239136994479 (9 n): True
+    S/P P: Ts series (exact F, degree 8) leading exponent 1 (exact: 1), coefficients through eta^56 equal the exact Laurent series: True
+    S/P P: nearest pole of the exact rational function 0.35607, radius by #375's code 0.35478 (COLLAPSED): True
+        P side +1 mu 1/10: closed form 0.0108953009511, polynomial 0.0108953009511, Pade median 0.0108953009511 (9 n): True
+        P side +1 mu 1/2: closed form 0.0545624393939, polynomial 0.0545624393939, Pade median 0.0545624393939 (9 n): True
+        P side -1 mu 1/10: closed form 0.0109143148891, polynomial 0.0109143148891, Pade median 0.0109143148891 (9 n): True
+        P side -1 mu 1/2: closed form 0.055006062688, polynomial 0.055006062688, Pade median 0.055006062688 (9 n): True
+[PASS] planted: the dominance and radius code on (a) q = (1 - x/rho)^(-1/2), (b) a singular pair, (c) S = 4hE and P of the polynomial shift of #349's planted_series through core (exact Laurent coefficients, nearest pole, closed-form crossings at mu = 1/10, 1/2): True
+  (42 s)
+    even: binding crossing at mu = 1/2: Om side +1, eta_1 = 0.562907 (polynomial 0.562907377408957, M - 10 0.562907377408957, tail gauge 3.325238537674159e-35, Pade half-range 0.0): True
+    1/10: binding crossing at mu = 1/2: Om side +1, eta_1 = 0.0981675 (polynomial 0.09816752848395004, M - 10 0.09816752848395004, tail gauge 2.6442560547425423e-45, Pade half-range 0.0): True
+    1/4: binding crossing at mu = 1/2: Om side +1, eta_1 = 0.314765 (polynomial 0.314765177205547, M - 10 0.314765177205547, tail gauge 1.790745336207936e-38, Pade half-range 0.0): True
+    1/2: binding crossing at mu = 1/2: Op side -1, eta_1 = 0.469225 (polynomial 0.46922541785254285, M - 10 0.46922541785254285, tail gauge 6.77746303844141e-24, Pade half-range 0.0): True
+    3/4: binding crossing at mu = 1/2: Op side -1, eta_1 = 0.307855 (polynomial 0.30785547225698967, M - 10 0.30785547225698967, tail gauge 1.5048410764057447e-25, Pade half-range 0.0): True
+    1: binding crossing at mu = 1/2: Op side -1, eta_1 = 0.229961 (polynomial 0.2299612833144688, M - 10 0.2299612833144688, tail gauge 1.3231226244207181e-25, Pade half-range 0.0): True
+    2: binding crossing at mu = 1/2: Om side -1, eta_1 = 0.100039 (polynomial 0.10003945786751645, M - 10 0.10003945786751645, tail gauge 2.799971263514753e-30, Pade half-range 0.0): True
+    4: binding crossing at mu = 1/2: Om side -1, eta_1 = 0.0481856 (polynomial 0.048185634579914004, M - 10 0.048185634579914004, tail gauge 2.748906482412673e-31, Pade half-range 0.0): True
+[PASS] eta1: for every member the binding crossing (the smallest of O+-, both sides) of mu = 1/2 is located below 0.95 of the smaller radius estimate, the polynomial (tail gauge <= 1e-4) agrees with the Pade median to 1e-3 and with the polynomial cut 10 lower to 1e-6, and the Pade half-range over n = 24..34 is <= 1e-3 of it (<= 1e-2 for every other crossing found): True
+  (0 s)
+
+  The answer: eta_1 at mu = 1/2 (the smallest |eta| at which |O - lead| = |lead|/2, over O+, O- and both signs of eta) against R:
+    member | R of #375 [lo, hi] | R, 80 terms | R(O+), R(O-) | eta_1 | by | eta_1 / R | eta_1 / R_lo | eta_1 / R, 80 terms | eta_1 / min R(O) | eta_1, whole disc | cap 0.95 min(R)
+    even | 0.9259 [0.9188, 0.9318] | 0.9188 | 0.9086, 0.9090 | 0.5629 | Om +1 | 0.608 | 0.613 | 0.613 | 0.620 | 0.4096 | 0.8627
+    1/10 | 0.3711 [0.3701, 0.3761] | 0.3689 | 0.3649, 0.3650 | 0.0982 | Om +1 | 0.265 | 0.265 | 0.266 | 0.269 | 0.0982 | 0.3464
+    1/4 | 0.9325 [0.9223, 0.9428] | 0.9244 | 0.9062, 0.9064 | 0.3148 | Om +1 | 0.338 | 0.341 | 0.341 | 0.347 | 0.3132 | 0.8601
+    1/2 | 1.0017 [0.9908, 1.0155] | 0.9897 | 0.9644, 0.9656 | 0.4692 | Op -1 | 0.468 | 0.474 | 0.474 | 0.487 | 0.4680 | 0.9153
+    3/4 | 0.6872 [0.6852, 0.6968] | 0.6827 | 0.6700, 0.6702 | 0.3079 | Op -1 | 0.448 | 0.449 | 0.451 | 0.460 | 0.3073 | 0.6348
+    1 | 0.5245 [0.5235, 0.5320] | 0.5176 | 0.5149, 0.5148 | 0.2300 | Op -1 | 0.438 | 0.439 | 0.444 | 0.447 | 0.2296 | 0.4871
+    2 | 0.2523 [0.2520, 0.2531] | 0.2523 | 0.2518, 0.2513 | 0.1000 | Om -1 | 0.396 | 0.397 | 0.396 | 0.398 | 0.1000 | 0.2381
+    4 | 0.1253 [0.1253, 0.1253] | 0.1253 | 0.1251, 0.1250 | 0.0482 | Om -1 | 0.385 | 0.385 | 0.385 | 0.385 | 0.0482 | 0.1186
+
+  eta_1(mu) by O and sign of eta (none: |O - lead| < mu |lead| on the whole interval below the cap), and the first real zero of O:
+    even Op (eta > 0): mu 1/10: 0.2746; mu 1/2: 0.7274; mu 9/10: none; zero: none
+    even Om (eta > 0): mu 1/10: 0.2147; mu 1/2: 0.5629; mu 9/10: none; zero: none
+    1/10 Op (eta < 0 / eta > 0): mu 1/10: 0.1933 / 0.3003; mu 1/2: none / none; mu 9/10: none / none; zero: none / none
+    1/10 Om (eta < 0 / eta > 0): mu 1/10: 0.0286 / 0.0247; mu 1/2: 0.2182 / 0.0982; mu 9/10: none / 0.1483; zero: none / none
+    1/4 Op (eta < 0 / eta > 0): mu 1/10: 0.6637 / none; mu 1/2: none / none; mu 9/10: none / none; zero: none / none
+    1/4 Om (eta < 0 / eta > 0): mu 1/10: 0.0889 / 0.0772; mu 1/2: 0.7056 / 0.3148; mu 9/10: none / 0.4951; zero: none / none
+    1/2 Op (eta < 0 / eta > 0): mu 1/10: 0.2258 / none; mu 1/2: 0.4692 / none; mu 9/10: 0.5724 / none; zero: none / none
+    1/2 Om (eta < 0 / eta > 0): mu 1/10: 0.5505 / 0.7957; mu 1/2: none / none; mu 9/10: none / none; zero: none / none
+    3/4 Op (eta < 0 / eta > 0): mu 1/10: 0.1407 / 0.5687; mu 1/2: 0.3079 / none; mu 9/10: 0.3763 / none; zero: 0.5930 / none
+    3/4 Om (eta < 0 / eta > 0): mu 1/10: 0.1253 / 0.1792; mu 1/2: 0.3713 / none; mu 9/10: 0.4812 / none; zero: none / none
+    1 Op (eta < 0 / eta > 0): mu 1/10: 0.1032 / 0.3212; mu 1/2: 0.2300 / none; mu 9/10: 0.2812 / none; zero: 0.4377 / none
+    1 Om (eta < 0 / eta > 0): mu 1/10: 0.0719 / 0.0962; mu 1/2: 0.2341 / none; mu 9/10: 0.3129 / none; zero: 0.4741 / none
+    2 Op (eta < 0 / eta > 0): mu 1/10: 0.0505 / 0.1317; mu 1/2: 0.1146 / none; mu 9/10: 0.1402 / none; zero: 0.2152 / none
+    2 Om (eta < 0 / eta > 0): mu 1/10: 0.0291 / 0.0376; mu 1/2: 0.1000 / none; mu 9/10: 0.1372 / none; zero: 0.2330 / none
+    4 Op (eta < 0 / eta > 0): mu 1/10: 0.0251 / 0.0631; mu 1/2: 0.0573 / none; mu 9/10: 0.0700 / none; zero: 0.1071 / none
+    4 Om (eta < 0 / eta > 0): mu 1/10: 0.0139 / 0.0178; mu 1/2: 0.0482 / none; mu 9/10: 0.0664 / none; zero: 0.1160 / none
+
+  Both O+ and O- small at one eta (closure needs both zero): min over the interval below the cap of max(|O+/lead|, |O-/lead|):
+    even: up to 0.8 R_ref: polynomial 0.4465 at |eta| = 0.7907, Pade 0.4465 at 0.7907; up to the cap: Pade 0.3902 at 0.8627
+    1/10: up to 0.8 R_ref: polynomial 0.8518 at |eta| = 0.2910, Pade 0.8518 at 0.2910; up to the cap: Pade 0.8262 at 0.3464
+    1/4: up to 0.8 R_ref: polynomial 0.9955 at |eta| = 0.1505, Pade 0.9955 at 0.1505; up to the cap: Pade 0.9955 at 0.1505
+    1/2: up to 0.8 R_ref: polynomial 0.9636 at |eta| = 0.6269, Pade 0.9636 at 0.6269; up to the cap: Pade 0.9636 at 0.6269
+    3/4: up to 0.8 R_ref: polynomial 0.9038 at |eta| = 0.5333, Pade 0.9038 at 0.5333; up to the cap: Pade 0.8930 at 0.6348
+    1: up to 0.8 R_ref: polynomial 0.8827 at |eta| = 0.4092, Pade 0.8827 at 0.4092; up to the cap: Pade 0.8682 at 0.4871
+    2: up to 0.8 R_ref: polynomial 0.8669 at |eta| = 0.2000, Pade 0.8669 at 0.2000; up to the cap: Pade 0.8500 at 0.2381
+    4: up to 0.8 R_ref: polynomial 0.8631 at |eta| = 0.0996, Pade 0.8631 at 0.0996; up to the cap: Pade 0.8456 at 0.1186
+    even eta = +0.28145, rho = 1/2: Op = -0.0003281061042 (series -0.0003281061042), relative difference 1.3e-42: True
+    even eta = +0.28145, rho = 1/2: Om = -15.72179172 (series -15.72179172), relative difference 8.5e-41: True
+    even binding crossing Om at eta_1 (eta_1 = +0.56290738): |O/lead - 1| = 0.5 from the coordinate route (declared 1/2), difference 1.8e-17: True
+    1/10 eta = +0.005, rho = 1/2: Op = -6.682890174e-07 (series -6.682890174e-07), relative difference 1.6e-53: True
+    1/10 eta = +0.005, rho = 1/2: Om = -13.47993491 (series -13.47993491), relative difference 1.8e-58: True
+    1/10 eta = -0.005, rho = 1/2: Op = -6.650301162e-07 (series -6.650301162e-07), relative difference 2.1e-53: True
+    1/10 eta = -0.005, rho = 1/2: Om = -12.98031035 (series -12.98031035), relative difference 1.8e-58: True
+    1/10 binding crossing Om at eta_1 (eta_1 = +0.098167528): |O/lead - 1| = 0.5 from the coordinate route (declared 1/2), difference 2.5e-21: True
+    1/4 eta = +0.005, rho = 1/2: Op = -4.167838737e-06 (series -4.167838737e-06), relative difference 2.8e-54: True
+    1/4 eta = +0.005, rho = 1/2: Om = -26.82892966 (series -26.82892966), relative difference 3.4e-59: True
+    1/4 eta = -0.005, rho = 1/2: Op = -4.165524095e-06 (series -4.165524095e-06), relative difference 2.5e-53: True
+    1/4 eta = -0.005, rho = 1/2: Om = -26.5057778 (series -26.5057778), relative difference 2.5e-59: True
+    1/4 binding crossing Om at eta_1 (eta_1 = +0.31476518): |O/lead - 1| = 0.5 from the coordinate route (declared 1/2), difference 1.1e-21: True
+    1/2 eta = +0.005, rho = 1/2: Op = -1.664840108e-05 (series -1.664840108e-05), relative difference 3.3e-54: True
+    1/2 eta = +0.005, rho = 1/2: Om = -74.67057672 (series -74.67057672), relative difference 1.4e-59: True
+    1/2 eta = -0.005, rho = 1/2: Op = -1.668544284e-05 (series -1.668544284e-05), relative difference 2.2e-55: True
+    1/2 eta = -0.005, rho = 1/2: Om = -74.66317596 (series -74.66317596), relative difference 4.0e-59: True
+    1/2 binding crossing Op at eta_1 (eta_1 = -0.46922542): |O/lead - 1| = 0.5 from the coordinate route (declared 1/2), difference 3.5e-21: True
+    3/4 eta = +0.15393, rho = 1/2: Op = -0.03395597737 (series -0.03395597737), relative difference 2.1e-49: True
+    3/4 eta = +0.15393, rho = 1/2: Om = -141.1056508 (series -141.1056508), relative difference 6.4e-51: True
+    3/4 eta = -0.15393, rho = 1/2: Op = -0.03965724494 (series -0.03965724494), relative difference 8.3e-49: True
+    3/4 eta = -0.15393, rho = 1/2: Om = -174.5981495 (series -174.5981495), relative difference 8.5e-51: True
+    3/4 binding crossing Op at eta_1 (eta_1 = -0.30785547): |O/lead - 1| = 0.5 from the coordinate route (declared 1/2), difference 2.3e-21: True
+    1 eta = +0.11498, rho = 1/2: Op = -0.03349445256 (series -0.03349445256), relative difference 7.2e-49: True
+    1 eta = +0.11498, rho = 1/2: Om = -235.6013957 (series -235.6013957), relative difference 4.2e-50: True
+    1 eta = -0.11498, rho = 1/2: Op = -0.03944409674 (series -0.03944409674), relative difference 5.3e-48: True
+    1 eta = -0.11498, rho = 1/2: Om = -313.603135 (series -313.603135), relative difference 4.4e-50: True
+    1 binding crossing Op at eta_1 (eta_1 = -0.22996128): |O/lead - 1| = 0.5 from the coordinate route (declared 1/2), difference 4.8e-21: True
+    2 eta = +0.05002, rho = 1/2: Op = -0.02536379775 (series -0.02536379775), relative difference 6.2e-52: True
+    2 eta = +0.05002, rho = 1/2: Om = -902.580818 (series -902.580818), relative difference 6.7e-54: True
+    2 eta = -0.05002, rho = 1/2: Op = -0.02931897787 (series -0.02931897787), relative difference 2.4e-51: True
+    2 eta = -0.05002, rho = 1/2: Om = -1230.255843 (series -1230.255843), relative difference 5.5e-54: True
+    2 binding crossing Om at eta_1 (eta_1 = -0.10003946): |O/lead - 1| = 0.5 from the coordinate route (declared 1/2), difference 3.5e-21: True
+    4 eta = +0.024093, rho = 1/2: Op = -0.02354591801 (series -0.02354591801), relative difference 2.5e-52: True
+    4 eta = +0.024093, rho = 1/2: Om = -3575.092165 (series -3575.092165), relative difference 6.3e-55: True
+    4 eta = -0.024093, rho = 1/2: Op = -0.02709553078 (series -0.02709553078), relative difference 8.1e-52: True
+    4 eta = -0.024093, rho = 1/2: Om = -4889.569821 (series -4889.569821), relative difference 4.9e-55: True
+    4 binding crossing Om at eta_1 (eta_1 = -0.048185635): |O/lead - 1| = 0.5 from the coordinate route (declared 1/2), difference 1.2e-21: True
+[PASS] coord_near: k = u_rho (L2 +- w L1) from numerical derivatives (cc.coord_O, no E and no B) of the explicit Taylor polynomial (81 coefficients) at eta = +-eta_1/2, times rho^3 = 1/8, against the O+- series: agree to 1e-8; and at the binding crossing eta_1 itself |O/lead - 1| = 1/2 to 1e-8 (worst 1.8e-17): True
+  (0 s)
+    g = 1/2: Op(F(0) = -1, g) = -Op(F(0) = 1, -g) through eta^27: True
+    g = 1/2: Om(F(0) = -1, g) = -Om(F(0) = 1, -g) through eta^27: True
+    g = 2: Op(F(0) = -1, g) = -Op(F(0) = 1, -g) through eta^27: True
+    g = 2: Om(F(0) = -1, g) = -Om(F(0) = 1, -g) through eta^27: True
+[PASS] mirror: O+- of F(0) = -1 at g equal minus O+- of F(0) = 1 at -g, coefficient by coefficient (K = 30), so the F(0) = -1 members and the F'(0) < 0 members share the eta_1 of the F(0) = 1, g > 0 members up to eta -> -eta: True
+  (12 s)
+
+checks: 7 run, failed: none (214 s)
+
+== Controls: each mutation must make its target checks fail, and no others ==
+[FIRED] --mutate=lead-coef (the printed check expects O+'s eta^2 coefficient as -g^2/2 in place of -g^2/3): exit 1, failed ['printed']
+[FIRED] --mutate=core-dr (the planted polynomial shift runs through core with d/d rho of a function of eta as +eta f'): exit 1, failed ['planted']
+[FIRED] --mutate=dom-lead (the rest is taken as the whole q (the leading term included) in place of q - 1): exit 1, failed ['planted']
+[FIRED] --mutate=dom-side (the positive side of eta is scanned at -t): exit 1, failed ['planted']
+[FIRED] --mutate=pade-scale (#375's Pade estimator is fed c_k 2^k (radius halved)): exit 1, failed ['reuse', 'planted']
+[FIRED] --mutate=poly-drop (the truncated polynomial of eta1 loses its 30th coefficient): exit 1, failed ['eta1']
+[FIRED] --mutate=taylor-coef (a_10 of the series checked by taylor is raised by 1/1000): exit 1, failed ['taylor']
+[FIRED] --mutate=coord-u (the coordinate components k_t = alpha - beta u of #349's coord_O): exit 1, failed ['coord_near']
+[FIRED] --mutate=mirror-sign (expects O+-(F(0) = -1, g) = +O+-(F(0) = 1, -g)): exit 1, failed ['mirror']
+controls: all fired on target only
