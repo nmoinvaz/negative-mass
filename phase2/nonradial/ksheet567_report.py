@@ -14,6 +14,7 @@ RAW = os.path.expanduser(opts.get("raw", "~/Source/negative-mass-raw/I567-rpi5")
 OUT = opts.get("out", os.path.join(RAW, "REPORT_tables.md"))
 TAG = opts.get("tag", "c03")
 T_WINDOW = 3e-4          # 300 * width_scale(eta) with width_scale >= 1e-6 in realaxis554_est.localize: the half-width of T's first sigma scan
+BAR_START = 1e-8         # ksheet567.BAR_START, the anchor's distance from the stored root
 PLATEAU_OFFSET = None    # set from the passing E star below: R - r_edge of its registered reading
 lines = []
 
@@ -69,10 +70,61 @@ for b in t1["brackets"]:
         f"Im s/(1-w) {b['hi']['ratio']:.6f} / {b['lo']['ratio']:.6f}; Re s {b['hi']['re_s']:+.3e} / {b['lo']['re_s']:+.3e}.")
 out()
 
+# ---- planted checks ------------------------------------------------------------------------------------------------------------------------------------
+import re
+
+
+def mut_table(pat, exits, title):
+    out(f"| {title} | exit | failed checks | expected to fire | verdict |")
+    out("|---|---|---|---|---|")
+    for line in open(os.path.join(RAW, exits)).read().split("\n"):
+        if not line.strip():
+            continue
+        name, code = line.split()
+        lg = os.path.join(RAW, "runs", pat.format(name))
+        txt = open(lg).read() if os.path.exists(lg) else ""
+        m = re.search(r"mutation (\S+): failed (.*); expected to fire (.*): (FIRED|NOT FIRED)", txt)
+        if m:
+            out(f"| `{name}` | {code} | {m.group(2)} | {m.group(3)} | {m.group(4)} |")
+        else:
+            out(f"| clean | {code} | - | - | {'PASS' if code == '0' else 'FAIL'} |")
+
+
+out("## Planted checks (no PDE)")
+out()
+out("Tracker selftest T1 to T8 (Amendment 4 added T8 and the mutation `no_retry`); `runs/selftest_*_v4.log`:")
+out()
+if os.path.exists(os.path.join(RAW, "runs/selftest_v4_exits.txt")):
+    for o in load("runs/selftest_clean_v4.json"):
+        out(f"- {o['id']} (case {o['case']}): {o['verdict']}, value {o['value'] if not isinstance(o['value'], float) else '%.2e' % o['value']}")
+    out()
+    mut_table("selftest_{}_v4.log", "runs/selftest_v4_exits.txt", "tracker selftest")
+    out()
+if os.path.exists(os.path.join(RAW, "runs/boxtest_exits.txt")):
+    out("Box-count selftest (`ksheet567_box.py selftest`, Amendment 5):")
+    out()
+    for o in load("runs/boxtest_clean.json"):
+        out(f"- {o['id']}: {o['verdict']}, count {o['value']:+.6f} (want {o['want']}, {o['nodes']} nodes)")
+    out()
+    mut_table("boxtest_{}.log", "runs/boxtest_exits.txt", "box selftest")
+    out()
+
 # ---- c03 track ------------------------------------------------------------------------------------------------------------------------------------------
 out(f"## {TAG}: the track through the branch point")
 out()
 tr = load(f"runs/track_{TAG}.json")
+for r in tr["stars"]:
+    r["_run"] = "track"
+ext_p = f"runs/track_{TAG}_ext.json"
+anchor = None
+if os.path.exists(os.path.join(RAW, ext_p)):      # Amendment 4: the extension re-solves the last star of `track` by the new route, then continues
+    ex = load(ext_p)
+    anchor = ex["stars"][0]
+    for r in ex["stars"][1:]:
+        r["_run"] = "ext"
+    tr["stars"] = tr["stars"] + ex["stars"][1:]
+    tr["brackets"] = tr["brackets"] + ex["brackets"]
+    tr["lost_at"], tr["reason"] = ex["lost_at"], ex["reason"]
 st = sorted((r for r in tr["stars"] if r.get("ok") and "a" in r), key=lambda r: -r["alpha"])
 lostr = [r for r in tr["stars"] if not r.get("ok")]
 out("| alpha_0 | a | b | x = a^2 - b^2 | Re s | Im s | Im s / (1-w) | spread | evals | class |")
@@ -89,8 +141,12 @@ last = st[-1]
 out(f"- Stars: {len(st)} accepted, {len(lo)} below 1-w (all determinate), {len(p4_bad)} decaying below 1-w, {len(und)} undetermined.")
 out(f"- Re s over the track: min {min(r['re_s'] for r in st):+.4e}, max {max(r['re_s'] for r in st):+.4e}.")
 out(f"- Last accepted star {last['alpha']:.5f}: Im s/(1-w) {last['ratio']:.7f}, Re s {last['re_s']:+.4e}; track stopped: {tr.get('lost_at')} ({tr.get('reason')}).")
+if anchor is not None:
+    out(f"- Extension anchor {anchor['alpha']:.5f} re-solved by the Amendment 4 route (stage {anchor.get('stage')}, {anchor['nD']} evaluations): |s - stored| = {anchor['d_stored']:.2e} "
+        f"(bar {BAR_START:g}): {'PASS' if anchor.get('start_ok') else 'FAIL'}.")
 for r in lostr:
-    out(f"- Not a star: the attempt at {r['alpha']:.5f} ended `{r.get('status')}` after {r.get('nD', '-')} evaluations (its Re s, Im s are the predictor's, not a root).")
+    out(f"- Not a star: the attempt at {r['alpha']:.5f} ({'before Amendment 4' if r['_run'] == 'track' else 'extension'}) ended `{r.get('status')}` after {r.get('nD', '-')} "
+        "evaluations (its Re s, Im s are the predictor's, not a root).")
 out(f"- Class changes between neighboring stars: {'YES' if sign_flip else 'none'}; brackets: {len(tr['brackets'])}.")
 x0 = None
 for a, b in zip(st[:-1], st[1:]):
