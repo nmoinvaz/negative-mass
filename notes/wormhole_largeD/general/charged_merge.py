@@ -8,13 +8,19 @@ difference is the error of the reading). Then the large-D trend: eps2* (D - 2)^2
 Control: d computed with Im W doubled on the complex side (a wrong branch) must move eps2* by more than the
 quadratic-linear difference.
 
-    python3 charged_merge.py charged_complex_D4.csv charged_complex_D6.csv ...
+    python3 charged_merge.py charged_complex_D4.csv charged_complex_D6.csv ... [--mutate=nocontrol|plant]
+
+The planted limit must be recovered to PLANT_TOL = 0.02. --mutate=nocontrol doubles Im by 1 (the wrong branch is the
+right one), so the control cannot move eps2* and must fail; --mutate=plant makes the unmodelled cubic term ten times
+larger, so the planted limit is not recovered and the check must fail. Either exits 1.
 """
 import csv
 import sys
 from collections import defaultdict
 
 import numpy as np
+
+PLANT_TOL = 0.02
 
 
 def d_of(path, im_scale=1.0):
@@ -49,10 +55,13 @@ def merge(pts):
 def main():
     res = {}
     bad = []
-    for p in sys.argv[1:]:
+    mut = next((a[9:] for a in sys.argv[1:] if a.startswith("--mutate=")), None)
+    if mut not in (None, "nocontrol", "plant"):
+        sys.exit(f"unknown --mutate={mut} (nocontrol, plant)")
+    for p in (a for a in sys.argv[1:] if not a.startswith("--")):
         D, pts = d_of(p)
         q, l, br = merge(pts)
-        _, ptc = d_of(p, im_scale=2.0)
+        _, ptc = d_of(p, im_scale=1.0 if mut == "nocontrol" else 2.0)
         qc, _, _ = merge(ptc)
         res[D] = (q, l)
         print(f"D {D:2d}: eps2* = {q:.6f} (quadratic), {l:.6f} (linear), bracket {br[0]}..{br[1]}; "
@@ -77,13 +86,16 @@ def main():
         # terms, plus an unmodelled cubic term of the size of the quadratic one (+-), and noise at 1e-4
         rng = np.random.default_rng(7)
         errs = []
-        for c3 in (0.0, abs(c[0]), -abs(c[0])):
+        cub = abs(c[0]) * (10 if mut == "plant" else 1)
+        for c3 in (0.0, cub, -cub):
             for _ in range(20):
                 u = 1 / (Ds - 2)
                 yp = 0.9 + c[1] * u + c[0] * u ** 2 + c3 * u ** 3 + 1e-4 * rng.standard_normal(len(Ds))
                 errs.append(np.polyfit(u, yp, 2)[2] - 0.9)
-        print(f"planted limit 0.9 (cubic term 0, +-{abs(c[0]):.2f}; noise 1e-4): recovered to {min(errs):+.4f} ... "
+        print(f"planted limit 0.9 (cubic term 0, +-{cub:.2f}; noise 1e-4): recovered to {min(errs):+.4f} ... "
               f"{max(errs):+.4f}")
+        if max(abs(e) for e in errs) > PLANT_TOL:
+            bad.append(f"the planted limit is recovered only to {max(abs(e) for e in errs):.4f} (> {PLANT_TOL})")
     print("PASS" if not bad else "FAIL: " + "; ".join(bad))
     sys.exit(1 if bad else 0)
 

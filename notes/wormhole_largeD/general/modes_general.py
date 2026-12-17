@@ -15,7 +15,11 @@ expressions, numba, about 200 times faster) and computes the Frobenius step's Ca
 precision; fast=False is the earlier path (lambdified sympy expressions; mpmath at 30 digits for the Frobenius step),
 kept for fast_check.py, which compares the two.
 
-    python3 modes_general.py D gamma1 eps2 [What_lo What_hi]
+    python3 modes_general.py D gamma1 eps2 [What_lo What_hi] [--ggs] [--mutate=ggs]
+
+--ggs (D = 4, eps2 = 0 only) compares T = 1/What rounded to three decimals with the entry of GGS09a's Table I
+(arXiv:0806.0608v2) for gamma1 = 0, 0.5, 1, 3 (0.846, 0.758, 0.675, 0.602) and exits 1 on a mismatch.
+--mutate=ggs compares with the entry of the neighbouring row, so the check must fail.
 """
 import functools
 import sys
@@ -314,6 +318,8 @@ class Wormhole:
 
 
 if __name__ == "__main__":
+    flags = [a for a in sys.argv[1:] if a.startswith("--")]
+    sys.argv = [sys.argv[0]] + [a for a in sys.argv[1:] if not a.startswith("--")]
     D, g1, e2 = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3])
     lo, hi = (float(sys.argv[4]), float(sys.argv[5])) if len(sys.argv) > 5 else (0.3, 3.0)
     w = Wormhole(D, g1, e2)
@@ -323,3 +329,16 @@ if __name__ == "__main__":
     print(f"  Frobenius: P0 = {sols['P0']:.6f}, Q0 = {sols['Q0']:.2e}, resonance rhs = {sols.get('resonance_rhs')}")
     W2, What = w.growth(lo, hi)
     print(f"  W^2 = {W2}, What = W_th a = {What}, T = 1/What = {1 / What if What else None}")
+    bad_flags = [f for f in flags if f not in ("--ggs", "--mutate=ggs")]
+    if bad_flags:
+        sys.exit(f"unknown option {bad_flags} (--ggs, --mutate=ggs)")
+    if flags:
+        table = {0.0: 0.846, 0.5: 0.758, 1.0: 0.675, 3.0: 0.602}  # GGS09a Table I, v2
+        if (D, e2) != (4, 0.0) or g1 not in table:
+            sys.exit("--ggs needs D = 4, eps2 = 0 and gamma1 in 0, 0.5, 1, 3")
+        keys = sorted(table)
+        want = table[keys[(keys.index(g1) + 1) % 4]] if "--mutate=ggs" in flags else table[g1]
+        got = round(1 / What, 3)
+        ok = got == want
+        print(f"  GGS09a Table I: T = {got} against {want}: {'ok' if ok else 'FAIL'}")
+        sys.exit(0 if ok else 1)

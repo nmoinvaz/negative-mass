@@ -9,6 +9,9 @@
 
     python3 fit_largeD.py CSV [CSV ...] [--dmin=8] [--dfit=20] [--k=6] [--a=2] [--slope=S]   (S: leading.py's
     sqrt(omega) for the gamma1 of the CSVs; 1.0293216299 for gamma1 = 1)
+
+--mutate=slope adds 1e-3 to the sqrt(omega) the free slope is compared with (a wrong leading result): check 2 must
+fail and the script exit 1. The held-out residuals of check 1 are printed, not asserted.
 """
 import csv
 import sys
@@ -54,6 +57,10 @@ def main():
     dmin, dfit, k = int(opt.get("dmin", 8)), int(opt.get("dfit", 20)), int(opt.get("k", 6))
     A = float(opt.get("a", 2))
     SQRT_OMEGA = float(opt.get("slope", SQRT_OMEGA))
+    if opt.get("mutate") == "slope":
+        SQRT_OMEGA += 1e-3
+    elif "mutate" in opt:
+        sys.exit(f"unknown --mutate={opt['mutate']} (slope)")
     rows = load(args)
     print("D, What, What at the larger end (difference), offset What - (D - 3) sqrt(omega)")
     for D, (w, w2) in rows.items():
