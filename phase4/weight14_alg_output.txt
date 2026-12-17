@@ -1,0 +1,32 @@
+A1  conformal covariance, g = psi^4 delta
+  ok   R_g = -8 psi^-5 Lap psi 
+  ok   L_g(psi^-1 f) = psi^-5 (-8 Lap f) 
+  ok   L_g(psi^-1) = 0 
+A2  Brill reduction
+  ok   R_hat = -2 e^{-2q} Lap2 q 
+  ok   Lap_hat w = e^{-2q} Lap w 
+  ok   L_g(psi^-1 w) = psi^-5 L_hat w 
+  ok   R_g = psi^-5 L_hat psi 
+A3  mass shift of the conformal factor
+  ok   flux of (4A/r) delta = 2A (2*A)
+  ok   m(u^4 (1+m/2r)^4 delta) = m + 2A (2*A + m)
+  ok   anisotropic: m(u^4 g) - m(g) = 2A (2*A)
+A4  Green's identity and M = int e^{2q} mu~ w + 2 a_w
+  ok   w P psi - psi P w = div(w grad psi - psi grad w) 
+  ok   sphere flux / 4 pi = a_w - a_psi (-a + b)
+  ok   M = 2 a_psi = 2 a_w + I (I + 2*b)
+  ok   mu u dV_g = e^{2q} mu~ w d^3x 
+A5  ground-state identity
+  ok   8|grad(uh)|^2 + R u^2 h^2 = 8 u^2 |grad h|^2 + 8 div(u h^2 grad u) + h^2 u L u 
+A6  kappa_c = (3/4) kappa
+  ok   kappa_c / kappa = 3/4 
+  ok   kappa = 2 kappa0 / 3 and kappa_c = kappa0 / 2 (sobolev_bound.py) 
+all checks passed
+base exit 0
+  mutate coef   exit 1  fired: FAIL L_g(psi^-1 f) = psi^-5 (-8 Lap f); FAIL L_g(psi^-1) = 0; FAILED: L_g(psi^-1 f) = psi^-5 (-8 Lap f), L_g(psi^-1) = 0
+  mutate rsign  exit 1  fired: FAIL R_hat = -2 e^{-2q} Lap2 q; FAILED: R_hat = -2 e^{-2q} Lap2 q
+  mutate fac    exit 1  fired: FAIL flux of (4A/r) delta = 2A (4*A); FAIL m(u^4 (1+m/2r)^4 delta) = m + 2A (4*A + 2*m); FAIL anisotropic: m(u^4 g) - m(g) = 2A (4*A); FAILE
+  mutate green  exit 1  fired: FAIL sphere flux / 4 pi = a_w - a_psi (a - b); FAILED: sphere flux / 4 pi = a_w - a_psi
+  mutate gs     exit 1  fired: FAIL 8|grad(uh)|^2 + R u^2 h^2 = 8 u^2 |grad h|^2 + 8 div(u h^2 grad u) + h^2 u L u; FAILED: 8|grad(uh)|^2 + R u^2 h^2 = 8 u^2 |grad h|^2 + 
+  mutate kap    exit 1  fired: FAIL kappa_c / kappa = 3/4; FAILED: kappa_c / kappa = 3/4
+  mutate brill  exit 1  fired: FAIL L_g(psi^-1 w) = psi^-5 L_hat w; FAIL R_g = psi^-5 L_hat psi; FAILED: L_g(psi^-1 w) = psi^-5 L_hat w, R_g = psi^-5 L_hat psi

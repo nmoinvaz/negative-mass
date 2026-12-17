@@ -90,6 +90,20 @@ HKP (arXiv:2612.03733, Prop. 3.5). On the boosted phantom star (slice t = vx, E 
 at every tested v from 0 to 0.97 and is tight to 0.12 % at v = 0. At v = 0.9 it is 1.5 times the true value (at s*). At
 v = 0.98, κ_K = 1.68 and it is empty. Scripts `lemma_b_k13.py`, `lemma_b_k13_boost.py` (outputs `*_output.txt`).
 
+**Theorem C (conformal weight, K = 0; added 2026-12-17, #14; full text `phase4/weight14.md`).** Put L = −8Δ_g + R,
+Q(f) = ∫(8|∇f|² + Rf²)dV_g. If Q is coercive (Q > 0 on Ḣ¹∖0, the Yamabe constant is positive), there is a unique u > 0 with Lu = 0, u → 1, and ĝ = u⁴g is scalar-flat, so
+  M = ∫μ u dV_g + m(ĝ) ≥ ∫μ u dV_g ≥ −∫μ₋ u dV_g,
+with m(ĝ) ≥ 0 by the positive mass theorem. Conversely u > 0 exists only if Q is coercive. (Corrected 2026-12-17: the first posting assumed only Q > 0 on C_c^∞, which is too weak
+in the critical case, `weight14.md` §3.) A sufficient condition is
+κ_c = 2π‖μ₋‖_{3/2}/S_g < 1, and κ_c = (3/4)κ, so it admits κ up to 4/3. The weight is u (Lemma A's is |ε|²). On
+g = ψ⁴δ, u = ψ⁻¹ whenever ψ > 0, so Q is coercive automatically and the bound is an equality, M = ∫μ̃ d³x, at every |M| for which g
+is a metric (W₋ ≫ |M| there). On Brill data g = ψ⁴[e^{2q}(dρ² + dz²) + ρ²dφ²] with signed μ (21 rows, shells and a phantom star) the bound
+holds, M − ∫μu = 2a_w > 0. A control g = ĝ with Q < 0 violates it, so Q > 0 cannot be dropped. In the control family the threshold
+Q = 0 is 6 to 7 times the κ = 1 threshold. Status: *proved* by hand (existence step sketched), algebra *checked symbolically*,
+the Brill rows *numerical evidence*. The identity for R ≥ 0 and the Yamabe-positivity criterion are in print (Chen–Wang,
+arXiv 2612.25842, recorded in `notes/literature.md`); no novelty is claimed for the signed version. Scripts
+`weight14_alg.py`, `weight14_sph.py`, `weight14_axi.py` (outputs `*_output.txt`).
+
 ## 2. Bondi version
 
 On an asymptotically null slice Σ_u ending on the cut S_u of 𝒥⁺, the Horowitz–Perry /
@@ -165,6 +179,10 @@ V ≥ 0 should be able to supply any smooth μ₋.
 
 **(c) Mixed shells.** The bound holds in all 5 cases tested, including M_tot = −1.5 with E₋ = 0.32.
 
+*Update 2026-12-17 (#14).* For the shells of (b) (and the star of §3(a)) the conformal weight ψ⁻¹ of Theorem C (§1) gives
+−∫μ₋ψ⁻¹dV_g = M exactly, to 7e−13 (shells) and 7e−10 (stars), for every |M| ≤ 1.95 for which ψ > 0. At |M| = 1.95 the bound is −1.95
+against −W₋ = −27582 (`weight14_sph_output.txt`). So on these data the Witten weight loses the whole of M, and the conformal weight loses none.
+
 ## 4. What is proven / what is open
 
 Proven (modulo standard Witten-spinor analysis, which is only sketched here):
@@ -189,7 +207,21 @@ Open:
    cannot be continued (`lemma_b_k13.md` §7.4).
 3. Whether a sharper weight exists. One candidate is a different spinor or a sector-adapted ε₀ that
    captures T₊'s positivity against T₋.
+   *Update 2026-12-17 (#14):* for K = 0 the conformal weight u of Theorem C (§1) is one, under Q coercive. It is exact on conformally
+   flat data, and on Brill data with signed μ it holds in 21 of 21 rows. Where κ < 1 (3 rows) it is above Lemma B's bound. It does
+   not need κ < 1. It still needs Q coercive (a control without it breaks the bound) and K = 0. For K ≠ 0 it is not done, and W₋ was not computed
+   for the non-flat rows, so the comparison there is with Lemma B only.
 4. Existence of the Witten spinor without κ < 1.
+   *Update 2026-12-17 (#14, `phase4/weight14.md` §9):* the obstruction is an L² harmonic spinor on an AF metric on ℝ³.
+   (a) The Berger sphere g_T = (1,1,T) on S³ has a harmonic spinor first at T = 4 (kernel dimension 2 over ℂ, R = −24), and none for
+   T < 4: *checked symbolically* for j ≤ 6, *proved* by hand for every j (T² ≥ 16c² ≥ 16). The cross-checks are the round spectrum,
+   the FLV j = ½ roots and the Koszul ν and R. (b) The conformal blow-up of that metric at a point is AF with R̂ = O(r⁻⁴) and an L²
+   harmonic spinor: *argued*, its two ingredients (D̂(φ⁻²ψ) = φ⁻⁴Dψ, r⁻² decay) *checked symbolically*. For a point with ψ₀(p) ≠ 0 no
+   constant ε₀ ≠ 0 extends to a Witten spinor on it: *argued*. (c) **Theorem D**: if Q (Theorem C) is coercive, there is no decaying
+   harmonic spinor, so the Witten spinor exists; this includes κ_c < 1, that is κ < 4/3 for K = 0, beyond Lemma B's κ < 1. *Proved* by
+   hand, *conditional* on Fredholm index 0 (as Lemma B). Hijazi 1986 and Hitchin 1974 were not read, so no novelty is claimed.
+   (d) For 2 < T < 4 the blow-ups have Y < 0 and trivial kernel: the Witten spinor exists where Theorem C's u does not (*argued*).
+   Not settled: any mass bound at T = 4, and K ≠ 0. `weight14_berger.py --selftest`: base exit 0, 8 of 8 mutations exit 1.
 
 ## 5. Literature status (searched Oct 2026)
 

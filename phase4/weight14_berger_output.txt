@@ -1,0 +1,47 @@
+B0 planted: unit round S^3 spectrum from W_j(1,1,1)
+  ok   exact characteristic polynomials, j = 1/2 .. 3 
+  ok   every eigenvalue is +-(k + 3/2), k >= 0 integer (stray 0)
+  ok   multiplicity (k+1)(k+2) of +-(k+3/2) for k <= 10 (mismatch [])
+B1 nu and R from the Koszul spin connection
+  ok   zeroth-order term of D is -nu I, identically in a (Z[0,0] = (-a1**2 - a2**2 - a3**2)/(2*a1*a2*a3))
+  ok   R = 2(2 sum a_i^2 a_j^2 - sum a_i^4) / (a1 a2 a3)^2 (R = -2*(a1 - a2 - a3)*(a1 - a2 + a3)*(a1 + a2 - a3)*(a1 + a2 + a3)/(a1**2*a2**2*a3**2))
+  ok   R(1,1,1) = 6 
+  ok   R(1,1,T) = 8 - 2 T^2 
+B2 j = 1/2 block against Fang-Levitin-Vassiliev (6.8)-(6.11)
+  ok   charpoly of the 4 x 4 block = prod (lam - FLV root), identically in a 
+  ok   nu - sum 1/a_k = ((a3-a1-a2)^2 - 4 a1 a2) / (2 a1 a2 a3), zero at (1,1,4), and T = 4 the only positive zero for (1,1,T) (identity residual 0, value at (1,1,4) 0, roots [4])
+B3 Lichnerowicz D^2 >= R/4 on a = (1,1,T), T in (0.2, 1.99)
+  ok   min over (T, j, eigenvalue) of lambda^2 - R/4 >= -1e-12 (min 0.6668)
+B4 kernel of W_j(1,1,T)
+  ok   the (up, m), (down, m+1) pair is W-invariant 
+  ok   (a) block determinant vanishes only at T^2 = 8c^2 + sqrt(64c^4 + (4m+2)^2), one positive root, j <= 6 (bad [])
+     six smallest walls (T, j, m): 4.000000, 1/2, -1/2; 5.667849, 1, -1; 5.667849, 1, 0; 6.952054, 3/2, -3/2; 6.952054, 3/2, 1/2; 8.000000, 3/2, -1/2 (78 walls, j <= 6)
+  ok   (b) smallest wall is T = 4, reached only at (j, m) = (1/2, -1/2) (first (4.0, 1/2, -1/2), ties 1)
+  ok   (b) c^2 = (j-m)(j+m+1) >= 1 and T^2 >= 16 c^2 >= 16 at every (j, m), j <= 6 
+  ok   (c) full matrix has an eigenvalue below 1e-9 at every wall (largest smallest-|lambda| over 78 walls 1.15e-14)
+  ok   (d) nullity (with multiplicity 2j+1) is 2 at T = 4 and 0 at 3.99 and 4.01 ({3.99: 0, 4.0: 2, 4.01: 0})
+  ok   (e) min |lambda| > 1e-3 on 80 values of T in (0.2, 3.99), j <= 6 (min 0.005)
+     j = 1/2, T = 4: eigenvalues [0.  2.5 2.5 4. ]; kernel vector in the basis (up,+1/2), (up,-1/2), (down,+1/2), (down,-1/2): [ 0.      +0.j -0.707107+0.j  0.707107+0.j  0.      +0.j]
+B5 conformal covariance of D in n = 3: D^(phi^-2 psi) = phi^-4 D psi
+  ok   D^(phi^-2 psi) - phi^-4 D psi = 0 (Berger structure constants, phi arbitrary) 
+B6 L^2 integrability of the blown-up harmonic spinor
+  ok   end: |psi_hat| ~ r^-2 gives int_1^oo r^-4 r^2 dr finite (= 1)
+  ok   pole: G^2 |psi|^2 dV with G = 1/rho gives int_0^1 rho^-2 rho^2 d rho = 1 (= 1)
+  ok   inversion r = 1/rho maps the end integral to the pole integral 
+B7 radial planted potential: Q > 0 on C_c^infty, ground state in H^1, no regular u -> 1
+  ok   (a) L w = 0 (L w = 0)
+  ok   (b) R_c in L^{3/2}(R^3) (int |R|^(3/2) r^2 dr = 3*sqrt(6)*pi)
+  ok   (c) ground-state identity 8|grad(wh)|^2 + R (wh)^2 = 8 w^2 |grad h|^2 + 8 div(w h^2 grad w) + h^2 w L w 
+  ok   (d) w in H^1 (int |w'|^2 r^2 dr finite) and Q(w) = 0 (Q(w) = 0, int|w'|^2 = 3*pi/16)
+  ok   (e) y2 = w (r - 1/r): L y2 = 0, y2 -> 1 at oo, y2 -> -oo at 0, Wronskian 1/r^2, and w -> 0 at oo (L y2 = 0)
+all checks passed
+base exit 0
+  mutate nu      exit 1  fired: FAIL exact characteristic polynomials, j = 1/2 .. 3; FAIL every eigenvalue is +-(k + 3/2), k >= 0 integer (stray 182); FAIL multiplicity (k+1)(k+2) of
+  mutate sign    exit 1  fired: FAIL exact characteristic polynomials, j = 1/2 .. 3; FAIL every eigenvalue is +-(k + 3/2), k >= 0 integer (stray 7); FAIL multiplicity (k+1)(k+2) of +
+  mutate koszul  exit 1  fired: FAIL zeroth-order term of D is -nu I, identically in a (Z[0,0] = 0); FAIL R = 2(2 sum a_i^2 a_j^2 - sum a_i^4) / (a1 a2 a3)^2 (R = -2*(a1**4 - a1**2*a
+  mutate wall    exit 1  fired: FAIL (a) block determinant vanishes only at T^2 = 8c^2 + sqrt(64c^4 + (4m+2)^2), one positive root, j <= 6 (bad [(1/2, -1/2, [4.0], 4.007774662864486)
+  mutate mult    exit 1  fired: FAIL multiplicity (k+1)(k+2) of +-(k+3/2) for k <= 10 (mismatch [(0, 1, 0), (0, -1, 1), (1, 1, 3)]); FAIL (d) nullity (with multiplicity 2j+1) is 2 at
+  mutate conf    exit 1  fired: FAIL D^(phi^-2 psi) - phi^-4 D psi = 0 (Berger structure constants, phi arbitrary) (residual Matrix([[(-2*T*psi1*(I*p0 + p1) + T*(I*d0_1 + d1_1 + I*d2
+  mutate decay   exit 1  fired: FAIL end: |psi_hat| ~ r^-2 gives int_1^oo r^-4 r^2 dr finite (= oo); FAIL pole: G^2 |psi|^2 dV with G = 1/rho gives int_0^1 rho^-2 rho^2 d rho = 1 (= 
+  mutate crit    exit 1  fired: FAIL (a) L w = 0 (L w = 4/(r**2 + 1)**(5/2)); FAIL (d) w in H^1 (int |w'|^2 r^2 dr finite) and Q(w) = 0 (Q(w) = pi/4, int|w'|^2 = 3*pi/16); FAIL (e) y
+selftest: base passes and every mutation fires
