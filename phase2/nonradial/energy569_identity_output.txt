@@ -3,13 +3,15 @@ $ python energy569_identity.py --cache=/tmp
 [toy] C1 sesquilinear mode identity on all 9 blocks: YES  (0 nonzero entries)  0s
 [toy] C3 x > a: phi-chi entries 0 (need 0); phi block = -sg/2 (phi^2 V + phi_t^2 + phi_x^2) YES; negative at sg = +1: YES  -> YES
 [toy] C5 time reversal (t -> -t, sign flip of fields ()): YES  (0 coefficients change)
-[star] 557 checks reproduced: P = P^+ YES, Noether identity YES  5s
-[star] C1 sesquilinear mode identity on all 9 blocks: YES  (0 nonzero entries)  6s
-C2 centre: j = O(r^5) (need > 0), e = O(r^4) (need > -1) for u = O(r^2), u_r = O(r): YES  10s
+[star] 557 checks reproduced: P = P^+ YES, Noether identity YES  10s
+[star] C1 sesquilinear mode identity on all 9 blocks: YES  (0 nonzero entries)  12s
+C2 centre: j = O(r^5) (need > 0), e = O(r^4) (need > -1) for u = O(r^2), u_r = O(r): YES  17s
 C3 vacuum: metric-scalar entries of E, J 0 (need 0); scalar block of E = eps/2 (positive form) YES; negative at eps = -1, a > w: YES  -> YES
 [star] C5 time reversal (t -> -t, sign flip of fields (1, 5)): YES  (0 coefficients change)
+C6 star 1.10: sha256 ok, M -0.950398 (need < 0), omega 0.431253 (need < 1), A(R)/(1 - 2M/R) - 1 0.0e+00 at R 60.00 (bar 1e-12), min a over r >= r_edge 14.87: 1.015716 (need > 1), min a - omega there 0.5845; min a over all nodes 1.015716  -> YES
+C6 star 1.30: sha256 ok, M -6.501540 (need < 0), omega 0.432827 (need < 1), A(R)/(1 - 2M/R) - 1 2.2e-16 at R 72.43 (bar 1e-12), min a over r >= r_edge 31.47: 1.086059 (need > 1), min a - omega there 0.6532; min a over all nodes 1.086059  -> YES
 C4 algebra: |W_out(s_*)/W_out(s0)|^2 = 4 |B(s_*)/B(s0)|^2 YES; S(s0) = -S_bg(s0) YES; eta = F_open/(-2(E + E_cl)) YES  -> YES
-RESULT PASS mutation=None  10s
+RESULT PASS mutation=None  18s
 exit 0
 
 $ python energy569_identity.py --cache=/tmp --mutate=kinE   (lines with NO, and the result)
@@ -43,4 +45,21 @@ exit 1
 $ python energy569_identity.py --cache=/tmp --mutate=noGflip   (lines with NO, and the result)
 [star] C5 time reversal (t -> -t, sign flip of fields (1, 5)): NO  (12 coefficients change)
 RESULT FAIL mutation=noGflip  13s
+exit 1
+
+$ python energy569_identity.py --cache=/tmp --mutate=lowreg   (lines with NO, and the result)
+C2 centre: j = O(r^-1) (need > 0), e = O(r^-2) (need > -1) for u = O(r^-1), u_r = O(r^-2): NO  16s
+RESULT FAIL mutation=lowreg  17s
+exit 1
+
+$ python energy569_identity.py --cache=/tmp --mutate=massflip   (lines with NO, and the result)
+C6 star 1.10: sha256 ok, M +0.950398 (need < 0), omega 0.431253 (need < 1), A(R)/(1 - 2M/R) - 1 0.0e+00 at R 60.00 (bar 1e-12), min a over r >= r_edge 14.87: 0.933235 (need > 1), min a - omega there 0.5020; min a over all nodes 0.888819  -> NO
+C6 star 1.30: sha256 ok, M +6.501540 (need < 0), omega 0.432827 (need < 1), A(R)/(1 - 2M/R) - 1 2.2e-16 at R 72.43 (bar 1e-12), min a over r >= r_edge 31.47: 0.764908 (need > 1), min a - omega there 0.3321; min a over all nodes 0.556776  -> NO
+RESULT FAIL mutation=massflip  30s
+exit 1
+
+$ python energy569_identity.py --cache=/tmp --mutate=wone   (lines with NO, and the result)
+C6 star 1.10: sha256 ok, M -0.950398 (need < 0), omega 1.010000 (need < 1), A(R)/(1 - 2M/R) - 1 0.0e+00 at R 60.00 (bar 1e-12), min a over r >= r_edge 14.87: 1.015716 (need > 1), min a - omega there 0.0057; min a over all nodes 1.015716  -> NO
+C6 star 1.30: sha256 ok, M -6.501540 (need < 0), omega 1.010000 (need < 1), A(R)/(1 - 2M/R) - 1 2.2e-16 at R 72.43 (bar 1e-12), min a over r >= r_edge 31.47: 1.086059 (need > 1), min a - omega there 0.0761; min a over all nodes 1.086059  -> NO
+RESULT FAIL mutation=wone  30s
 exit 1

@@ -23,6 +23,11 @@ C4  Algebra of the rate formula (energy569.md, theorem B): with W_in = A(s)(s - 
 C5  Time reversal of the star's rows: t -> -t with H1 -> -H1 and G -> -G maps P to itself, i.e.
     c[I,J,m,n] (-1)^m sgn_I sgn_J = c[I,J,m,n] for every coefficient (sgn = -1 on H1 and G).  Then u(t) -> T u(-t) maps a mode at
     s to one at -s, and with complex conjugation a mode at s to one at -conj(s).  Toy: t -> -t alone (no first time derivatives).
+C6  Hypothesis Ha of energy569.md (a > w outside the star) on the two snapshots of #557 (negative-mass-raw I560-rpi5,
+    sha256 checked): exterior mass M < 0, omega < 1, A at the snapshot radius R equal to 1 - 2 M / R (relative 1e-12, so the
+    analytic exterior A = 1 - 2 M / r > 1 continues it), and a = e^{nu/2} > 1 at every snapshot node with r >= r_edge (the
+    star's edge as in realaxis554_star.Star).  Then a > 1 > omega there.  The minimum of a over all nodes is printed too.
+    Without the snapshots (--snap=DIR, default the raw repository's folder) C6 is reported as not run.
 Mutations (each must exit 1):
   kinE    flips the sign of the u_t-u_t block of E (the kinetic part of the energy): C1 fails.
   dropNr  drops the N^r part of j: C1 fails.
@@ -30,7 +35,11 @@ Mutations (each must exit 1):
   epsign  replaces eps by -eps in the C3 sign check (a canonical scalar): the stated negative sign fails.
   mirror  puts the zero of W_out at conj(s_*) instead of -conj(s_*): the factor 4 of C4 fails.
   noGflip leaves G unflipped in C5: the time-reversal check fails.
-Usage:  python energy569_identity.py [--mutate=NAME] [--rows=FILE] [--cache=DIR] [--only=toy]
+  lowreg  takes u = O(r^-1), u_r = O(r^-2) in C2 (fields less regular at the centre by three powers): C2 fails.
+  massflip  replaces A by 2 - A on the snapshot nodes and M by -M in C6 (the exterior of a positive mass): C6 fails.
+  wone    replaces omega by 1.01 in C6 (a frequency above the scalar mass): C6 fails.
+(lowreg, massflip and wone were added by #576, from #570's review, G3 and G4.)
+Usage:  python energy569_identity.py [--mutate=NAME] [--rows=FILE] [--cache=DIR] [--only=toy] [--snap=DIR]
 Exit 0 when every check passes, 1 when one fails.
 """
 import os
@@ -45,7 +54,7 @@ sys.path.insert(0, HERE)
 import energy557_current as EC
 
 T0 = time.time()
-MUTS = (None, 'kinE', 'dropNr', 'twoq', 'epsign', 'mirror', 'noGflip')
+MUTS = (None, 'kinE', 'dropNr', 'twoq', 'epsign', 'mirror', 'noGflip', 'lowreg', 'massflip', 'wone')
 
 
 def tidy(z):
@@ -146,13 +155,15 @@ def order0(z, r, sub):
     return lo(num) - lo(den)
 
 
-def check_c2(E, J, syms):
+def check_c2(E, J, syms, mut=None):
     r = syms['r']
     a0, a2, b2, f0, f2 = sp.symbols('a0 a2 b2 f0 f2', positive=True)
     sub = {syms['a']: a0 + a2*r**2, syms['b']: 1 + b2*r**2, syms['P0']: f0 + f2*r**2, syms['P1']: 2*f2*r}
     nx = E.shape[0]
     n = nx // 3
     ordx = [2]*(2*n) + [1]*n          # u, u_t = s u: O(r^2);  u_r: O(r)
+    if mut == 'lowreg':
+        ordx = [-1]*(2*n) + [-2]*n
     res = {}
     for nm, M in (('J', J), ('E', E)):
         tot = None
@@ -164,8 +175,9 @@ def check_c2(E, J, syms):
                     tot = m if tot is None else min(tot, m)
         res[nm] = tot
     ok = res['J'] is not None and res['J'] > 0 and res['E'] is not None and res['E'] > -1
-    print('C2 centre: j = O(r^%s) (need > 0), e = O(r^%s) (need > -1) for u = O(r^2), u_r = O(r): %s  %.0fs' % (
-        res['J'], res['E'], 'YES' if ok else 'NO', time.time() - T0), flush=True)
+    pw = lambda k: 'r' if k == 1 else 'r^%d' % k
+    print('C2 centre: j = O(r^%s) (need > 0), e = O(r^%s) (need > -1) for u = O(%s), u_r = O(%s): %s  %.0fs' % (
+        res['J'], res['E'], pw(ordx[0]), pw(ordx[-1]), 'YES' if ok else 'NO', time.time() - T0), flush=True)
     return ok
 
 
@@ -222,6 +234,41 @@ def check_c5(label, c, flip, mut):
     return ok
 
 
+def check_c6(snapdir, mut):
+    import hashlib
+    import numpy as np
+    import ell2cand560_lib as L0
+    import indep_polar501_bg as bgm
+    paths = {k: os.path.join(snapdir, os.path.basename(v)) for k, v in L0.SNAP.items()}
+    if not all(os.path.exists(p) for p in paths.values()):
+        print('C6 NOT RUN: snapshots not found in %s (pass --snap=DIR)' % snapdir, flush=True)
+        return None
+    ok = True
+    for star in ('1.10', '1.30'):
+        sha = hashlib.sha256(open(paths[star], 'rb').read()).hexdigest() == L0.SHA[star]
+        bg = bgm.SnapBG(paths[star])
+        P = bg.par
+        M, w, R = P['Mext'], P['w'], P['R']
+        A = bg.arrays(bg.x)[0]
+        if mut == 'massflip':
+            A, M = 2 - A, -M
+        if mut == 'wone':
+            w = 1.01
+        a = np.sqrt(A)
+        rr = np.linspace(1.0, R, 4000)
+        r_edge = float(rr[np.argmax(bg.arrays(rr)[2] < -0.4)])
+        cont = abs(A[-1]/(1 - 2*M/R) - 1)
+        out = bg.x >= r_edge
+        amin = float(a[out].min())
+        c = bool(sha and M < 0 and w < 1 and cont <= 1e-12 and amin > 1)
+        print('C6 star %s: sha256 %s, M %+.6f (need < 0), omega %.6f (need < 1), A(R)/(1 - 2M/R) - 1 %.1e at R %.2f (bar 1e-12), '
+              'min a over r >= r_edge %.2f: %.6f (need > 1), min a - omega there %.4f; min a over all nodes %.6f  -> %s' % (
+                  star, 'ok' if sha else 'MISMATCH', M, w, cont, R, r_edge, amin, float((a[out] - w).min()), float(a.min()),
+                  'YES' if c else 'NO'), flush=True)
+        ok &= c
+    return ok
+
+
 def check_c4(mut):
     eta, sig = sp.symbols('eta sigma', positive=True)
     A, B = sp.Function('A'), sp.Function('B')
@@ -269,11 +316,18 @@ def main(argv):
         sysm, rows, bg, syms = star_system(rp)
         o1, c, E, J = check_c1('star', sysm, rows, bg, mut)
         ok &= o1
-        ok &= check_c2(E, J, syms)
+        ok &= check_c2(E, J, syms, mut)
         ok &= check_c3_star(E, J, syms, mut)
         ok &= check_c5('star', c, (1, 5), mut)
+        import ell2cand560_lib as L0
+        c6 = check_c6(os.path.expanduser(arg.get('snap', L0.SNAPDIR)), mut)
+    else:
+        c6 = None
     ok &= check_c4(mut)
-    print('RESULT %s mutation=%s  %.0fs' % ('PASS' if ok else 'FAIL', mut, time.time() - T0), flush=True)
+    if c6 is not None:
+        ok &= c6
+    print('RESULT %s mutation=%s%s  %.0fs' % ('PASS' if ok else 'FAIL', mut, '' if c6 is not None else ' (C6 not run)',
+                                             time.time() - T0), flush=True)
     return 0 if ok else 1
 
 
