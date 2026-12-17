@@ -304,6 +304,68 @@ Read for #13 on 2026-12-17 (full text of each, from arXiv). Nothing below is a c
   for the hypersurface Dirac operator D̃ε = 0 with K ≠ 0 found HKP as the closest result and nothing that contains such an
   inequality. That is a statement about those searches and the four papers read, not about the literature.
 
+### The conformal route to a lower bound on the mass with signed μ, and Witten spinors (#14)
+Read for #14 on 2026-12-17 (arXiv text of each, `~/Source/negative-mass-i14-papers/`; abstract, introduction and theorem
+statements, not the proofs, unless a line says more). Nothing below is a claim that a result is new.
+- **Chen & Wang 2021**, arXiv:2102.07717v1, "The Yamabe flow on asymptotically flat manifolds" (published venue
+  *(unverified)*). Intro, Theorems 1.1–1.4, Corollary 1.5, Proposition 3.2. After Theorem 1.4 they call it well known that
+  m(g₀) ≥ m(g_∞) for R ≥ 0, "since a scalar flat AF metric minimizes the mass among scalar nonnegative metrics within its
+  conformal class [SY79]", and that the difference is "a multiple of the integral of R_{g₀} against u_∞ with respect to
+  the volume form of g₀", g_∞ = u_∞^{4/(n−2)} g₀. Corollary 1.5 / (1.6), for R ≥ 0, R ∈ L¹, τ > (n−2)/2:
+  m(g₀) − m(g_∞) = (1/(2(n−1)ω_{n−1})) lim_t ∫R_{g(t)} dV_t, which is 1/(16π) for n = 3 if ω_{n−1} is the area of the unit
+  sphere (their definition not located in the text), and then agrees with m(g) = m(ĝ) + ∫μu of #14 (μ = R/16π).
+  Proposition 3.2 (they cite Cantor–Brill 1981 and Maxwell 2005, and Dilts–Maxwell 2018 for the W^{k,p} version; none
+  read): for a C^{k+α}_{−τ} AF manifold, τ ∈ (0, n−2), the Yamabe constant (their (1.2): the infimum of
+  4(n−1)/(n−2) ∫|∇v|² + R v² over ‖v‖²_{2n/(n−2)}) is positive iff the conformal class contains a scalar-flat AF metric
+  φ^{4/(n−2)}g with φ − 1 ∈ C^{k+α}_{−τ}. That is the existence condition of #14 (Q > 0). Does not contain: R of both
+  signs in the mass identity (the identity is stated for R ≥ 0), a bound M ≥ −∫R₋u, the smallness condition κ < 1 or any
+  condition on ‖R₋‖_{3/2}, matter, or a numerical example.
+- **Cheng & Zhu 2011**, arXiv:1109.2443v3, "Yamabe flow and ADM mass on asymptotically flat manifolds" (published venue
+  *(unverified)*). Theorems 1.3–1.5. The Yamabe flow preserves asymptotic flatness (Thm 1.3). For R ≥ 0, R ∈ L¹: the mass
+  is constant along the flow for n = 3, 4 (Thm 1.4), and non-increasing for τ > (n−2)/2 (Thm 1.5). Their mass is
+  (1/4ω) lim ∮(∂ᵢgᵢⱼ − ∂ⱼgᵢᵢ)ν^j with ω the volume of the unit (n−1)-sphere, so 1/16π for n = 3. Does not contain: R of
+  both signs, a lower bound on m in terms of R₋.
+- **Han, Xiong & Zhang 2021**, arXiv:2106.13380v3, "Asymptotic behavior of solutions to the Yamabe equation with an
+  asymptotically flat metric" (published venue *(unverified)*). Introduction and Theorem 1.1. For the *nonlinear* Yamabe
+  equation −L_g u = n(n−2)u^{(n+2)/(n−2)} outside a compact set on an AF end and 3 ≤ n ≤ 24, a positive solution either
+  is a|x|^{2−n} + O(|x|^{1−n}) or approaches a radial Fowler solution. Not the linear equation L_g u = 0 of #14. Does not
+  contain: a mass identity or bound.
+- **Ammann & Humbert 2008**, arXiv:math/0304043v3, "Positive mass theorem for the Yamabe problem on spin manifolds"
+  (published venue *(unverified)*). Abstract and introduction. Compact spin, Yamabe-positive (M, g), locally conformally flat
+  or n ∈ {3, 4, 5}: the constant term of the Green's function of the conformal Laplacian is positive unless (M, g) is
+  conformal to the sphere; a Witten-type proof with no analysis on AF spaces. Does not contain: signed scalar curvature on
+  an AF manifold, or any bound with R₋.
+- **Degeratu & Stern 2013**, arXiv:1112.0194v2, "Witten spinors on nonspin manifolds". Abstract and introduction.
+  Asymptotically constant harmonic spinors on complete AF nonspin manifolds with R ≥ 0, by excising a representative of
+  the Poincaré dual of w₂. They write that they do not succeed in adapting Witten's proof that way. Not about R₋ or about
+  obstructions to Witten spinors when R changes sign.
+- **LeFloch 2026**, arXiv:2611.41867v1, "The positive mass theorem under integral decay and weak regularity". Abstract.
+  Positive mass for H¹-tame three-dimensional AE metrics with scalar curvature non-negative in the sense of distributions.
+  Cites Hitchin 1974 only for the conformal law of the Dirac operator in dimension three (its [16], line 1692 of the
+  text). Does not contain: a negative part of R.
+- **Dai 2026**, arXiv:2612.25842v1, "Negative energy, Dirac capacity, and singular harmonic spinors". Abstract and table of
+  contents. ALE and ALF manifolds with R ≥ 0 and negative mass, from a spin structure at infinity that does not extend over
+  the interior; a capacity form gives a lower bound on the mass. Not about AE ends with R₋ and not about the constant
+  Witten spinor failing at κ ≥ 1. Its text has no occurrence of Hitchin or Berger and does not cite Bär 1996 (it cites
+  Bär–Ballmann on boundary value problems).
+- **Not read** (the publisher refused the download, HTTP 403, or the paper is behind a paywall); bibliographic records
+  verified against Crossref on 2026-12-17 and INSPIRE where listed: Brill, Ann. Phys. 7, 466–483 (1959),
+  doi:10.1016/0003-4916(59)90055-7 (INSPIRE too); Schoen & Yau, Commun. Math. Phys. 65, 45–76 (1979),
+  doi:10.1007/BF01940959 (INSPIRE too); Schoen & Yau, Commun. Math. Phys. 79, 231–260 (1981), doi:10.1007/BF01942062;
+  Witten, Commun. Math. Phys. 80, 381–402 (1981), doi:10.1007/BF01208277; Parker & Taubes, Commun. Math. Phys. 84, 223 ff.
+  (1982), doi:10.1007/BF01208569 (INSPIRE gives the first page only); Bartnik, Commun. Pure Appl. Math. 39, 661–693
+  (1986), doi:10.1002/cpa.3160390505; Schoen, J. Differential Geom. 20, 479–495 (1984), doi:10.4310/jdg/1214439291;
+  Lee & Parker, Bull. Amer. Math. Soc. 17, 37–91 (1987), doi:10.1090/S0273-0979-1987-15514-5; Hitchin, Adv. Math. 14, 1–55
+  (1974), doi:10.1016/0001-8708(74)90021-8; Bär, Geom. Funct. Anal. 6, 899–942 (1996), doi:10.1007/BF02246994. Cited by
+  Chen & Wang and not verified by me: Cantor & Brill, Compositio Math. 43, 317–330 (1981); Maxwell, Commun. Math. Phys.
+  253, 561–583 (2005); Dilts & Maxwell, Comm. Anal. Geom. 26, 1127–1168 (2018) *(all three unverified)*. I make no claim
+  about what any of these contain beyond their titles.
+- **Search (2026-12-17).** Six arXiv API queries (negative part of the scalar curvature with mass; positive mass with R not
+  nonnegative and conformal; lower bound on ADM mass with negative scalar curvature and Yamabe; Yamabe with AF and mass;
+  Witten spinor with conformally flat initial data; AF harmonic spinor L² kernel Dirac) returned the papers above and
+  none containing M ≥ ∫μu or M ≥ −∫μ₋u for signed μ. That is a statement about those queries and the papers read, not
+  about the literature. Li Ma, arXiv:2102.02399 (global Yamabe flow on AF manifolds) appeared in the results and was not read.
+
 ## Cosmology / observation
 - Farnes 2018, A&A 620, A92; critique Socas-Navarro 2019, A&A 626, A5 (large-scale runaway).
 - Trivedi & Loeb 2026, arXiv:2605.10976 — GW signatures of negative-mass binaries.
