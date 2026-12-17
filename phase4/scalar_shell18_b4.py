@@ -149,7 +149,7 @@ def test_record(rec):
     print(f"   psi_min {d['psi'].min():.4f}, J {J:.4f}, M_ADM {Madm:.5e}, E- {d['Em']:.5e}, E+ {d['Ep']:.5e}, "
           f"N(0)/N(inf) {d['N'][0]:.4g}, max V {d['V'].max():.3e}")
     return dict(target=rec["target"], psi_min=float(d["psi"].min()), J=J, M_adm=Madm, E_minus=d["Em"], E_plus=d["Ep"],
-                resid_a=float(a0), theta=th)
+                resid_a=float(a0), theta=th, n0=float(d["N"][0]))
 
 
 def weak_field():
@@ -175,6 +175,7 @@ def family_end(rec):
     th = np.array(rec["theta"])
     print(f"B4f: V of the target {rec['target']} record scaled by s")
     nfail = 0
+    rows = []
     for s in np.geomspace(0.5, 3.0, 14):
         d, info = stop_kind(th + np.log(s))
         if d is None:
@@ -184,7 +185,11 @@ def family_end(rec):
         else:
             print(f"   s {s:6.3f}  valid  psi_min {d['psi'].min():.4f}  J {abs(d['Madm']) / d['Em']:.4f}  "
                   f"N(0)/N(inf) {d['N'][0]:.3g}")
+            rows.append(dict(target=float(s), psi_min=float(d["psi"].min()), J=abs(d["Madm"]) / d["Em"],
+                             M_adm=d["Madm"], E_minus=d["Em"], E_plus=d["Ep"], resid_a=float("nan"),
+                             n0=float(d["N"][0])))
     check("B4f: at least one scale factor leaves the valid region", nfail >= 1, f"{nfail} of 14 not valid")
+    return rows
 
 
 def main():
@@ -217,13 +222,14 @@ def main():
     if rows:
         worst = min(rows, key=lambda q: q["psi_min"])
         print("-- family end")
-        family_end(dict(target=worst["target"], theta=worst["theta"].tolist()))
+        scaled = family_end(dict(target=worst["target"], theta=worst["theta"].tolist()))
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scalar_shell18_static_family.csv")
         with open(path, "w") as f:
-            f.write("target,psi_min,J,M_adm,E_minus,E_plus,resid_extrap\n")
-            for q in sorted(rows, key=lambda q: -q["psi_min"]):
-                f.write(f"{q['target']},{q['psi_min']:.6f},{q['J']:.6f},{q['M_adm']:.8e},{q['E_minus']:.8e},"
-                        f"{q['E_plus']:.8e},{q['resid_a']:.3e}\n")
+            f.write("kind,target,psi_min,J,M_adm,E_minus,E_plus,resid_extrap,N0_over_Ninf\n")
+            for kind, rs in (("search", rows), ("scaled", scaled)):
+                for q in sorted(rs, key=lambda q: -q["psi_min"]):
+                    f.write(f"{kind},{q['target']},{q['psi_min']:.6f},{q['J']:.6f},{q['M_adm']:.8e},"
+                            f"{q['E_minus']:.8e},{q['E_plus']:.8e},{q['resid_a']:.3e},{q.get('n0', float('nan')):.4e}\n")
         print("wrote", path)
     print("mutation:", MUT)
     if FAILS:
