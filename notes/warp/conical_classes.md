@@ -14,11 +14,11 @@ at T = 10⁵, and five starts with F → ∞ have F/(cη^(−2/5)) = 1 to 1e-5 a
 | question | answer | status |
 |---|---|---|
 | class 1 (f = 0), the leading system φ_σ = φ/2 − π, π_σ = (3/2)π − √(2φπ³) (F = φT^(−1/2), P = πT^(−3/2), σ = ln T) | fixed point (3/2, 3/4), Jacobian eigenvalues 3/4 and −1: a saddle; c and γ equal `conical_eta0.regime_alg` | **checked symbolically** |
-| one orbit per sign | with ρ = 1/T the exact branch II is a smooth autonomous system in (φ, π, ρ) near (3/2, 3/4, 0) with eigenvalues (3/4, −1, −1); the stable manifold theorem gives a 2-dimensional stable manifold, which is the one orbit of the (F, P) plane up to the shift of T | **proved** (by hand, not coded, not reviewed), for B = 0 only |
+| one orbit per sign | with ρ = 1/T the exact branch II is a smooth autonomous system in (φ, π, ρ) near (3/2, 3/4, 0) with eigenvalues (3/4, −1, −1); the stable manifold theorem gives a 2-dimensional stable manifold, which is the one orbit of the (F, P) plane up to the shift of T | **proved** (by hand; independently reviewed in #459, [`review_conical_classes459.md`](review_conical_classes459.md)), for B = 0 only |
 | class 1 orbits, F₀ = 0.5, 0.25, 0.1, −0.25 at t₀ = −13.8 | F, P, Q over the balance at T = 10⁵: 0.99994, 0.99984, 0.99974; 0.99982, 0.99947, 0.99913; 0.99889, 0.99669, 0.99451; −0.25 is the mirror of 0.25 to the last bit. Worst 0.55 % (F₀ = 0.1, Q). The deviation falls as 1/T (table below) | **numerical evidence** |
 | the two sides of the separatrix (F₀ = 0.25) | small P₀ (I = F³/P = 15): #185's class F − f ~ c/\|ln η\|, f_∞ = 0.1505, P T²κ/4 = 1.0000 at T = 10⁸; large P₀ (I = 1.5): the fold D = 0 at T = 91.0 (information line, not a check) | **numerical evidence** |
 | class 2, F → ∞, in (u, ε) = (P/F, F^(−2)) | fixed point u* = −2/5, ε = 0; u_t has slope +1/2 there and ε_t = (4/5)ε; p = 2/5 is the root of `regime_big` | **checked symbolically** |
-| an open set of orbits | the fixed point is a source in t (eigenvalues 1/2, 4/5 > 0) of a smooth system, so it is a sink as t → −∞ and every nearby orbit approaches it | **proved** (by hand, not reviewed), for B = 0 only |
+| an open set of orbits | the fixed point is a source in t (eigenvalues 1/2, 4/5 > 0) of a smooth system, so it is a sink as t → −∞ and every nearby orbit approaches it | **proved** (by hand; independently reviewed in #459), for B = 0 only |
 | class 2 orbits, five starts (F₀, u₀) at t₀ = −13.8 | all five reach T = 10⁵; u = −0.400000000, v = 0.160000000; F/(cη^(−2/5)) − 1 = 6.0e-8, −1.9e-6, 4.9e-7, 2.4e-7, −9.6e-6 at T = 10⁵ (c read at T = 40) | **numerical evidence** |
 | c in class 2 | the balance fixes p only; c is the translation constant of the autonomous system, so it is free (ln c from −2.9 to −5.3 over the five starts) | by autonomy |
 | dropped terms | \|E(F, P, Q; s = e^(2t))\| over the sum of its monomials is at most 3.0e-13 at 12 sampled states with T ≥ 13.8 | **numerical evidence** |
@@ -49,7 +49,10 @@ Ratio of F, P, Q to (3/2)T^(−1/2), (3/4)T^(−3/2), (9/8)T^(−5/2) along the 
 | 0.25 | 3.65842548959e-3 | 0.98614, 0.96068, 0.93700 | 0.99838, 0.99533, 0.99241 | 0.99982, 0.99947, 0.99913 | 0.99998, 0.99994, 0.99990 | 1.00000, 0.99999, 0.99999 |
 | 0.1 | 2.24037543134e-4 | 0.90749, 0.74848, 0.61794 | 0.98927, 0.96832, 0.94793 | 0.99889, 0.99669, 0.99451 | 0.99989, 0.99966, 0.99944 | 0.99999, 0.99997, 0.99994 |
 
-Each triple is F, P, Q. The deviation shrinks by a factor of 10 per decade of T (the graph has slope −1, [`conical_classes_convergence.svg`](https://github.com/nmoinvaz/negative-mass-raw/blob/main/I346-rpi5/graph/conical_classes_convergence.svg) in the raw folder). The T-translation of the autonomous system gives a term of that form;
+Each triple is F, P, Q. #459's review found that the two −1 eigenvalues form a Jordan block (q_ρ = 153/64 ≠ 0), so the
+deviation has a (ln T)/T term, with coefficient −153/112 on φ (−0.9107 on the F ratio). The printed F₀ = 0.5 ratios fall by
+4.8 and 6.7 per decade, and their slope matches −0.9107. The sentence that follows, kept as written, misreads this as 1/T.
+The deviation shrinks by a factor of 10 per decade of T (the graph has slope −1, [`conical_classes_convergence.svg`](https://github.com/nmoinvaz/negative-mass-raw/blob/main/I346-rpi5/graph/conical_classes_convergence.svg) in the raw folder). The T-translation of the autonomous system gives a term of that form;
 the other O(1/T) terms of the balance are not computed here, so the coefficient is not compared.
 
 ## 3. Class 2: the five starts
