@@ -13,9 +13,10 @@ proved only the per-slice bound M_B(u) ≥ −W₋(u).
 2. **The exact solution agrees.** The Bonnor–Swaminarayan (BS) strut-free solution is the exact boost-rotation-
    symmetric version of this pair, with a mirror pair on the other branch of each hyperbola. Its news equals one
    pair's linearized retarded news, up to a sign convention. It is the time-symmetric field of the four worldlines,
-   so the mirror pair adds nothing at 𝒥⁺ (#15, §3 update; that identification is *argued*). On the regular half of 𝒥⁺
-   (u > 0), its Bondi mass is finite, positive and decreasing, with m(u) → 0 as u → ∞ and m ~ (3/8)D²A²/u → +∞ as u →
-   0⁺. The infinite radiated energy piles up at the corner (u = 0, θ = 0) of 𝒥⁺, where the particle worldlines end.
+   so the mirror pair adds nothing at 𝒥⁺ (#15, §3 update; that identification is *argued*). On the half of 𝒥⁺ with
+   u > 0, its Bondi mass is finite, positive and decreasing, with m(u) → 0 as u → ∞ and m ~ (3/8)D²A²/u → +∞ as u → 0⁺.
+   The infinite radiated energy piles up at the corner (u = 0, θ = 0) of 𝒥⁺, where the particle worldlines end.
+   Whether the cuts u < 0, where PP's m(u) is negative, are regular is open (#17, #598).
 3. **No contradiction with Phase 4.** The floor −W₋ ≈ −e^η m recedes at the same exponential rate in rapidity
    as the radiated energy L₀t ≈ L₀e^η/(2A). Their ratio tends to (12/35)(m/d)⁴ = 1.4×10⁻¹² for Shirokov's
    parameters, so the bound holds with room to spare.
@@ -124,7 +125,9 @@ nodal-string pair and the C-metric, where the regular half is **u < 0**. A nodal
   - u·m → 3/8 as u → 0⁺, and u²L(u) → 3/8, checked numerically to 6×10⁻⁷ at u = 10⁻³.
   - m = O(u⁻⁷) as u → ∞.
 - The formula is odd in u: m(−u) = −m(u). Applied naively on u < 0, it would decrease from 0 at u = −∞ to −∞
-  at u → 0⁻. I do not interpret the u < 0 branch, because of the 𝒥 regularity issue above.
+  at u → 0⁻. I do not interpret the u < 0 branch, because of the 𝒥 regularity issue above. *Note 2026-12-17 (#17):*
+  that issue is in no read source (§1 note), so whether the cuts u < 0 are regular, with m → −∞ as u → 0⁻, is open
+  (#598).
 
 **Where the energy goes.** For the +z pair, z = a cosh η and t = a sinh η, so emission at rapidity η reaches
 direction θ at Bondi time u = a(sinh η − cos θ cosh η).
@@ -233,7 +236,10 @@ the control cannot resolve it. The from-rest runs were not made. The verdict on 
   at constant rest-frame luminosity (24/35)m⁶/d⁶. The total radiated energy is infinite, so the Bondi energy in
   a fixed frame decreases without bound, linearly in lab time.
   - In the exact BS spacetime, this infinite energy reaches 𝒥⁺ only at the corner where the particles end.
-  - On the regular cuts u > 0 the Bondi mass is finite, positive and decreasing to 0.
+  - On the cuts u > 0 the Bondi mass is finite, positive and decreasing to 0.
+  - *Note 2026-12-17 (#17):* the restriction of the regular cuts to u > 0 is in no read source. If the cuts u < 0
+    are regular in the same Bondi frame, m(u) = −m(−u) is negative there and falls to −∞ as u → 0⁻. The Bondi
+    mass on regular cuts is then unbounded below, though no single cut has M_B = −∞. Open, #598.
   - So in the exact eternal solution, **no regular cut has M_B = −∞**. The divergence sits at the boundary of
     the regular part of 𝒥 (m(0⁺) = +∞ in PP's normalisation, where m(∞) = 0).
 - **Phase 4 bound:** consistent, not contradicted. Loss and floor both grow like e^η. Their ratio is

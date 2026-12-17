@@ -293,3 +293,17 @@ phase4/radiation/
 notes/novelty/RESULTS.md                BS64 and BHS83 entries
 negative-mass-raw/I17-rpi5/             e-print TeX, DOI responses, Crossref and INSPIRE records, fetch logs
 ```
+
+## Review (coordinator, 2026-12-17)
+
+Merged into main from `wip/i17-brs-reading` (d421ac7). Rerun on the Mac (`.venv`, Python 3.14, one thread, nice 10, from
+`phase4/radiation`): `brs_reading17_check.py` exits 0 and its base lines equal the output of record.
+`--mutate=m_flip` exits 1 on M.
+
+What changes: RESULTS §1 item 2, §2 ("Bondi mass") and §5 rested on the from-memory restriction of the regular cuts to
+u > 0. The read sources do not state it, and PP's m(u) is odd. So if the cuts u < 0 are regular in the same Bondi frame,
+the Bondi mass there is negative and unbounded below as u → 0⁻. Those three places and the README now say this is open,
+and #598 asks for the computation. The README line on the back-reaction toy also now carries #12's finding.
+
+Follow-ups: #598 (regularity of the u < 0 cuts and the BMS frame of m(u)), #599 (the five open citers), and the
+paywalled papers added to #154. The sign of c against Bičák 1968 (26) waits on #154.

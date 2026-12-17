@@ -129,9 +129,11 @@ checked is in the paper's "Computations and checks". None has been reviewed by e
    already found by Ivanov 2012 (arXiv:1204.1269).
 6. **Mass bounds:** per slice, M ≥ −(phantom's weighted energy), tight to 0.1 % for the phantom star; no bound
    uniform in time. Radiation (phase4/radiation): the hyperbolic ± pair radiates at a constant rest-frame rate
-   L₀ = (24/35)m⁶/d⁶ (checked two ways), so eternal motion loses unbounded energy, but in the exact
-   Bonnor–Swaminarayan solution it arrives only at the endpoint of null infinity; a 1PN back-reaction toy model
-   suggests a pair from rest stops accelerating, giving a finite (huge) loss. M_B → −∞ is not established.
+   L₀ = (24/35)m⁶/d⁶ (checked two ways), so eternal motion loses unbounded energy. In the exact
+   Bonnor–Swaminarayan solution it piles up where the particles reach null infinity (u → 0); the Bondi mass is
+   positive for u > 0, and whether the cuts u < 0, where it is negative and falls without bound, are regular is open
+   (#598). A 1PN back-reaction toy model suggested that a pair from rest stops accelerating, but its first step is
+   unsupported at 3.5PN (#12). M_B → −∞ is not established.
 7. **Review of Shirokov's code:** the runaway physics is implemented correctly (signs, couplings, diagnostics
    verified). Two real bugs off the paper's path (boosted-star Π sign; Ψ4 matter term zeroed). Precision
    claims are weaker than stated: the a = M̄/d² agreement rests on the coarse grid (fine grid 7 % higher at
