@@ -3,13 +3,15 @@
 [PASS] ineq: eta^2 Sigma = -F^4 Q, ell1 = F^2 L1, ell2 = F^2 L2, eta^4 N = F^4 (G L1 Q - (s^2 - tau)^2 L2): residuals [0, 0, 0, 0]; the two squares: residuals [0, 0] (exact)
    (ineq: 0.0 s)
 [PASS] zeros: Z1: N 0, Sigma 0, N_q 64*F**5/(e**2 + 2)**3; Z2: N 0, Sigma 0, N_q -32*F**3*(F**2*e**2 + e**2 + 2)/((e**2 + 1)**3*(e**2 + 2)**3); theta q at Z1 = -4*F*(e**2 + 1)/(e**2 + 2)**2; theta phi2 at Z2 = -4*(2*e**4 + 4*e**2 + 3)/((e**2 + 1)**2*(e**2 + 2)**2); eta^4 N(q = 0) = p**4*(-2*F + e**2*p + 2*p)*(2*F + e**2*p + 2*p); N(F' = 0) = a3 F''^3 and N_F''(F' = 0) = 3 a3 F''^2: True (exact)
-   (zeros: 0.4 s)
+   (zeros: 0.8 s)
 [PASS] lead0: orders 0-3 of eta^4 N vanish; a2 = -g**2/(2*f), a3 = g*(3*f**2*g**2 + f**2 - 3*g**2)/(6*f**2*(f - 1)*(f + 1)); ell1 = (2*f*g/((f - 1)*(f + 1))) eta^3 + O(eta^4), ell2 = (2*f**3*g/((f - 1)*(f + 1))) eta^3 + ..., q = g eta + O(eta^2) (exact in Q(f, g))
-   (lead0: 0.6 s)
+   (lead0: 1.1 s)
 [PASS] planted_tangent: Q(1/2) = 0, Q'(1/2) = 0, Q''(1/2) = 5.3494796329827770157 (s(1/2) = -32/45); Sigma = -F^4 Q/eta^2: True; margin 2.794e-16 at eta 0.499999999084891 (|eta - 1/2| = 9.2e-10); near misses c(1 + 1e-4): Q(1/2) = -3.621e-06, margin 6.887570e-07 at 0.4999791593, exact 6.887569839e-07 at 0.499979158416; c(1 - 1e-4): Q(1/2) = 3.624e-06, margin -6.888942e-07 at 0.5000208417, exact -6.888941841e-07 at 0.500020844176
-   (planted_tangent: 0.9 s)
+   (planted_tangent: 1.8 s)
 [PASS] planted_phi2: F = 1/2 - eta + eta^3/5: exact zeros of phi2 in (0, 0.45) [0.24503526346544388], found [0.24503526346544383], worst 5.6e-17
-   (planted_phi2: 0.0 s)
+   (planted_phi2: 0.1 s)
+[PASS] sample_n0: 200000 random (eta, F, F'), 481996 real roots F'', 481996 with |N|/scale <= 1e-10; max Sigma/scale -3.98e-15 at (eta, F, F', F'') = (0.9329, 22.43, -8.957, -0.6654); 51156 roots with Sigma/scale > -1e-3
+   (sample_n0: 25.8 s)
 [FAIL] members_A: 376 sides (P 188, A 90, B 98); largest margin 2.33e-15; class A: 90 phi2 zeros on 90 sides; failures 10: [((-0.5, 0.01, 1), 'margin place 2.9524760084737083 not at a phi2 zero [[2.95247594736365, 1.6627797574506508e-16]]'), ((0.6, -0.03, 1), 'margin place 2.198297007400743 not at a phi2 zero [[2.198296967886662, 1.0855581307708246e-15]]'), ((0.8, -0.03, 1), 'margin place 2.558778154963884 not at a phi2 zero [[2.558778108157303, 7.952689843965225e-16]]'), ((0.5, -0.01, 1), 'margin place 2.9524760084737083 not at a phi2 zero [[2.95247594736365, 1.6627797574506508e-16]]'), ((0.75, -0.01, 1), 'margin place 3.527842375625153 not at a phi2 zero [[3.5278424267747712, -2.463051216760053e-15]]'), ((0.5, 0.01, -1), 'margin place -2.9524760084737083 not at a phi2 zero [[-2.95247594736365, 1.6627797574506508e-16]]')]
 [PASS] routes_z2: 90 class A sides, 90 zeros on route C; worst |eta_A - eta_C| 1.51e-13, worst |Sigma|/scale on C 1.41e-27; failures 0: []
 
@@ -404,10 +406,10 @@ P fold 92 -8.744e-01 -4.203e-01 -1.878e-02
 class A: |eta_z| from 0.0003333 to 3.528; |eta_z|/|eta_end| from 0.1818 to 0.6667
 class A sides without a phi2 zero: 0 []
 
-7 of 8 checks pass; FAILED: ['members_A']
+8 of 9 checks pass; FAILED: ['members_A']
 rc 1
 
-== Controls (record/ctl_NAME.log; each ran all 8 checks, member checks on the control subset of 12 + 4 sides) ==
+== Controls (record/ctl_NAME.log; each ran all checks, member checks on the control subset of 12 + 4 sides; samp-sig after A4) ==
 --mutate=id-l2: 7 of 8 checks pass; FAILED: ['ident'], exit 1
 --mutate=ineq-sq: 7 of 8 checks pass; FAILED: ['ineq'], exit 1
 --mutate=z2-q: 7 of 8 checks pass; FAILED: ['zeros'], exit 1
@@ -416,3 +418,4 @@ rc 1
 --mutate=phi2-loc: 7 of 8 checks pass; FAILED: ['planted_phi2'], exit 1
 --mutate=margin-sigma: 6 of 8 checks pass; FAILED: ['planted_tangent', 'members_A'], exit 1
 --mutate=crate-phi2: 7 of 8 checks pass; FAILED: ['routes_z2'], exit 1
+--mutate=samp-sig: 8 of 9 checks pass; FAILED: ['sample_n0'], exit 1

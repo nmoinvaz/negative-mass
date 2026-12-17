@@ -24,7 +24,7 @@ between −0.99994 and −1.70e-2. One declared check fails: `members_A` on 10 c
 
 | question | answer | status |
 |---|---|---|
-| sign of Σ on N = 0 | Σ ≤ 0 at every real point with η ≠ 0, so w² = −Σ/(4h²) ≥ 0 wherever h ≠ 0 (Theorem 1) | **proved**; identities **checked symbolically** (`ident`, `ineq`) |
+| sign of Σ on N = 0 | Σ ≤ 0 at every real point with η ≠ 0, so w² = −Σ/(4h²) ≥ 0 wherever h ≠ 0 (Theorem 1) | **proved**; identities **checked symbolically** (`ident`, `ineq`); without the proof, at 481996 real roots of N = 0 over 200000 random (η, F, F′), max Σ/scale = −4.0e-15 (**numerical evidence**, `sample_n0`) |
 | where Σ = 0 on N = 0 | at points with F, F′ ≠ 0 only on Z₁ = {p = −2F/(η² + 2), q = 0} and Z₂ = {p = −2F/((η² + 1)(η² + 2)), q = −4F/((η² + 1)²(η² + 2))}, regular points of N = 0 (p = ηF′, q = η²F″ + ηF′) | **proved**; **checked symbolically** (`zeros`) |
 | F′ = 0 on a member | never on its real-analytic interval J: F′ = 0 forces N_F″ = 0 (sharpens #374 Lemma 1) | **proved**; **checked symbolically** (`zeros`) |
 | Σ on J, class P (normalized g > 0) and B (g < 0, f > 1) | Σ < 0 on all of J (Theorem 2 (i), (ii)) | **proved** from `lead0` (**checked symbolically**) and #185 §3 |
@@ -129,7 +129,7 @@ dΣ/dη (F‴ from N) and by a bounded Brent search. φ₂'s sign changes on the
 φ₂'s sign changes are bisected with crate walks to 10⁻¹³ relative, and Σ/scale is evaluated at 40 digits on the crate's state there.
 A and C share N, Σ, φ₂ and the start (f, g, −g²/f). They do not share the integrators or the locators.
 
-Margins (`checks_01.log`, the stdout of record, has the 376 rows):
+Margins (`checks_02.log`, the stdout of record, has the 376 rows):
 
 | class | end (route A, #374's labels) | sides | min margin | median | max margin |
 |---|---|---|---|---|---|
@@ -177,9 +177,10 @@ F = 1/2 − η + η³/5, the zero of φ₂ located to 5.6e-17 of the exact root 
 | `planted_phi2` | the φ₂ locator against an exact root | `phi2-loc` | the nearest sample in place of brentq |
 | `members_A` | route A on 376 sides: margin ≤ 1e-12; class A: one φ₂ zero at most, Σ/scale ≥ −1e-12 there, margin place at it; P and B: margin < −1e-9; q < 0 and the sign of ℓ₁ on A and B | `margin-sigma` | the monomial −2F′⁴η² of Σ with −1.99 in the margin code |
 | `routes_z2` | route C on the 90 class A sides: zero counts and places against A within 1e-8, \|Σ\|/scale ≤ 1e-12 | `crate-phi2` | route C's φ₂ with 2(1 + 10⁻⁶) |
+| `sample_n0` (A4) | Theorem 1 without its proof: max Σ/scale ≤ 1e-9 over the real roots F″ of N = 0 at 200000 random (η, F, F′), at least 100 roots above −1e-3 | `samp-sig` | #374's SIGMA_BAD in place of Σ |
 
 Each control ran once (`record/ctl_NAME.log`), with all 8 checks and the member checks on a control subset of 12 route A sides (4 P, 6 A, 2 B)
-and 4 route C sides. All 8 exit 1:
+and 4 route C sides. All 9 exit 1:
 
 | control | failed | the computed effect |
 |---|---|---|
@@ -191,15 +192,19 @@ and 4 route C sides. All 8 exit 1:
 | `phi2-loc` | `planted_phi2` | 1.1e-4 off the exact zero |
 | `margin-sigma` | `members_A`, `planted_tangent` | margins up to +8.4e-4 on the class A control sides. The planted check shares the margin code |
 | `crate-phi2` | `routes_z2` | route C's zeros move by up to 2.9e-7 from route A's on 3 of the 4 sides |
+| `samp-sig` | `sample_n0` | max SIGMA_BAD/scale = 1.00 at the sampled roots |
 
-The checks of record (`record/checks_01.log`, equal to the first part of `sigma_sign422_output.txt`): 7 of 8 pass, exit 1, with `members_A` failing as
-described in §4. Compute: route A 1080 s over 376 sides, route C 227 s over 90 sides, checks 1 min, controls about 1 min each. All ran on the Mac
+The checks of record (`record/checks_02.log`, equal to the first part of `sigma_sign422_output.txt`): 8 of 9 pass, exit 1, with `members_A` failing as
+described in §4. `checks_01.log` is the same run before `sample_n0` was added (amendment A4); its 8 check lines equal those of `checks_02.log`.
+`sample_n0` reaches the boundary: 51156 roots have Σ/scale > −1e-3, and its maximum, at (η, F, F′, F″) = (0.9329, 22.43, −8.957, −0.6654), has
+ηF′/F = −0.3725, which is s₂ at that η: a point near Z₂. Compute: route A 1080 s over 376 sides, route C 227 s over 90 sides, checks 1 min, controls about 1 min each. All ran on the Mac
 at nice 10, at most 2 processes.
 
 ## 6. What is proved, and what is assumed
 
 Checked symbolically (sympy, exact): `ident`, `ineq`, `zeros`, `lead0`. Proved by hand from them: Theorem 1, the Proposition, Lemmas A–C,
-Theorem 2. Numerical evidence: every flow, every margin, every zero of φ₂, the classes of the ends.
+Theorem 2. Numerical evidence: every flow, every margin, every zero of φ₂, the classes of the ends, and `sample_n0`. The hand proofs have not had
+an independent review.
 
 Theorem 2 assumes the member is the analytic family of #185 §3 (F real-analytic near 0 with F″(0) = −g²/f), defines J as in #374 Lemma 2, and uses
 the symmetries of N. Theorem 1 assumes only N = 8 det(ρ²R₃) of #374 (`NCON`, equal to det_classify's N by #374's `geom`) and Σ = 4hS₁₁ of #374's
@@ -238,10 +243,10 @@ Not covered: (1) whether η_z exists on class A members whose J ends before φ�
 
 ## 8. Record
 
-Raw folder `I422-mac` of negative-mass-raw. Its README holds the criteria, written before any member run, with amendments A1–A3 (the planted
-shift, the sample window, the near miss) and the scratch runs before them. `dev/` holds the first `planted_tangent` run (failed on the near miss's
+Raw folder `I422-mac` of negative-mass-raw. Its README holds the criteria, written before any member run, with amendments A1–A4 (the planted
+shift, the sample window, the near miss, `sample_n0`) and the scratch runs before them. `dev/` holds the first `planted_tangent` run (failed on the near miss's
 sign, A3). `record/` holds the route A records `A_plus.jsonl`, `A_minus.jsonl` and route C's `C.jsonl`, the run logs, `run_record.sh`, the checks of
-record `checks_01.log` and the controls `ctl_*.log`.
+record `checks_02.log` (and `checks_01.log`, before `sample_n0`, A4) and the controls `ctl_*.log`.
 
 From the repository root, in the environment of [`setup.md`](../../setup.md), after `cargo build --release -j 2` in `notes/warp/conical_global`:
 

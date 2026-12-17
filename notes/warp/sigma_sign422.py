@@ -53,6 +53,7 @@ MUTATIONS = {
     "phi2-loc": ("planted_phi2", "the phi2 locator returns the sample nearest the sign change, no brentq"),
     "margin-sigma": ("members_A", "the monomial -2 F'^4 eta^2 of Sigma with the coefficient -1.99 in the margin code"),
     "crate-phi2": ("routes_z2", "route C's phi2 with 2 (1 + 1e-6) in place of 2 in its second term"),
+    "samp-sig": ("sample_n0", "#374's SIGMA_BAD (2 F'^2 eta replaced in the square) in place of Sigma"),
 }
 
 RESULTS = []
@@ -561,8 +562,43 @@ def summary(recA, recC):
         print(f"class A, largest other local maximum of Sigma/scale among the refined ones: from {min(away):.3e} to {max(away):.3e}")
 
 
+_NPOLY = sp.Poly(cd.NCON, F2)
+_np_ncoef = sp.lambdify((eta, F0, F1), [_NPOLY.coeff_monomial(F2**k) for k in (3, 2, 1, 0)], "numpy")
+_np_sig_bad_terms = sp.lambdify(ARGS4, list(sp.Add.make_args(cd.SIGMA_BAD)), "numpy")
+
+
+def c_sample_n0(n=200000):
+    """Theorem 1 tested without its proof: Sigma/scale at every real root F'' of N = 0 over random real (eta, F, F')."""
+    rng = np.random.default_rng(422)
+    sgn = lambda: rng.choice([-1.0, 1.0], n)
+    e = sgn() * 10 ** rng.uniform(-3, 2, n)
+    F = sgn() * 10 ** rng.uniform(-3, 2, n)
+    G = sgn() * 10 ** rng.uniform(-3, 3, n)
+    C = np.array([np.asarray(c, float) * np.ones(n) for c in _np_ncoef(e, F, G)]).T
+    ee, FF, GG, HH = [], [], [], []
+    for i in range(n):
+        for r in np.roots(C[i]):
+            if abs(r.imag) <= 1e-9 * max(abs(r), 1e-300):
+                ee.append(e[i]); FF.append(F[i]); GG.append(G[i]); HH.append(r.real)
+    ee, FF, GG, HH = map(np.array, (ee, FF, GG, HH))
+    nres = np.array([cd.n_rel(cd.conical_eq().f, (a, b, c, d)) for a, b, c, d in zip(ee, FF, GG, HH)])
+    ok_n = nres <= 1e-10
+    if MUT == "samp-sig":
+        T = [np.asarray(t, float) * np.ones(len(ee)) for t in _np_sig_bad_terms(ee, FF, GG, HH)]
+        S, sc = sum(T), sum(np.abs(t) for t in T)
+    else:
+        S, sc = sig_scale(ee, FF, GG, HH)
+    r = (S / sc)[ok_n]
+    near = int(np.sum(r > -1e-3))
+    i = int(np.argmax(r))
+    check("sample_n0", r.max() <= 1e-9 and near >= 100,
+          f"{n} random (eta, F, F'), {len(ee)} real roots F'', {int(ok_n.sum())} with |N|/scale <= 1e-10; max Sigma/scale {r.max():.2e} at "
+          f"(eta, F, F', F'') = ({ee[ok_n][i]:.4g}, {FF[ok_n][i]:.4g}, {GG[ok_n][i]:.4g}, {HH[ok_n][i]:.4g}); {near} roots with Sigma/scale > -1e-3")
+
+
 SYM_CHECKS = [("ident", c_ident), ("ineq", c_ineq), ("zeros", c_zeros), ("lead0", c_lead0),
-              ("planted_tangent", c_planted_tangent), ("planted_phi2", c_planted_phi2)]
+              ("planted_tangent", c_planted_tangent), ("planted_phi2", c_planted_phi2),
+              ("sample_n0", c_sample_n0)]
 
 
 def main():
