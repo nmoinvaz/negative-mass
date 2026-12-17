@@ -118,8 +118,8 @@ and -conj(s) (the mirror image of s in the imaginary axis, i.e. the conjugate fr
 4: in the decoupled region the open and closed parts of u^ are separately exact solutions there, so Lemma 1 applies to
 each on (R, inf), with the decay of H-inf; the cross terms of e and j vanish (C3).  C3: at P0 = P1 = 0 the metric-scalar
 entries of E and J are zero and the scalar block of E is eps/2 [(b r^2/a)(F_t^2 + G_t^2) + (a r^2/b)(F_r^2 + G_r^2) +
-(b/a)(l(l+1) a^2 + (a^2 - w^2) r^2)(F^2 + G^2)], negative definite for eps = -1 when a = e^{nu/2} > w, which is Ha.  For the toy at x > a the phi block is -(sg/2)(phi_t^2 + phi_x^2 + V1
-phi^2).  5: outgoing with eta < 0 grows as e^{|eta| r*}; the rest is (1).  The mutation epsign (eps -> -eps) breaks C3's
+(b/a)(l(l+1) a^2 + (a^2 - w^2) r^2)(F^2 + G^2)], negative definite for eps = -1 when a = e^{nu/2} > w, which is Ha.
+For the toy at x > a the phi block is -(sg/2)(phi_t^2 + phi_x^2 + V1 phi^2).  5: outgoing with eta < 0 grows as e^{|eta| r*}; the rest is (1).  The mutation epsign (eps -> -eps) breaks C3's
 sign.
 
 This is the infinite-domain form of a standard fact: a conserved quadratic energy vanishes on a mode with Re s != 0
