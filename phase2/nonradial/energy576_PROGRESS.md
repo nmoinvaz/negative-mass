@@ -7,3 +7,4 @@
 - 2026-12-17 01:46 UTC: energy569_identity.py gains C6 (Ha on both snapshots: M < 0, omega < 1, a >= 1.0157 beyond the edge) with massflip, wone, and lowreg for C2; energy569_toy.py gains stripE (T0) and fluxJ (T1); every mutation exits 1, nominal runs exit 0.
 - 2026-12-17 01:49 UTC: energy569.md: hypothesis Ha, the G1 sentence, the update from #576 (tau_E table, RR and SH not met as worded with causes, the 110l2n3 discrepancy, proposed Paper II wording); raw logs pushed to negative-mass-raw I576-mac.
 - 2026-12-17 01:50 UTC: note rewrapped and one decay rate rounded (two pushes); closing comment posted on #576, issue left open for review.
+- 2026-12-17 01:50 UTC: correction: the first line's push was at 01:35 UTC, not 01:50 (time typed by hand).
