@@ -584,8 +584,17 @@ Model: G_ab = 8π[T_ab(φ₁) + ε T_ab(φ₂)] with □φ₁ = □φ₂ = 0, ε
      choptuik-large-d's test-field determinant gives −0.4430 there, a discrepancy that is open
      ([`wormhole_next.md`](wormhole_next.md) §1.4). The value was first recorded here from choptuik-large-d
      `matter/LITERATURE.md` §8.
-   - Identifying GMG96's charged modes at q → 0 with these free test-field modes is argued, not checked against their text.
-     Their D = 4 value, −0.362 ± 0.012, agrees with the test-field determinant's −0.3651 (wormhole_next.md §1.3).
+   - **The identification with GMG96's charged modes is checked against their text** (#38). Their §IV says the n = 0 term of
+     the charged perturbations "describes purely imaginary perturbations of the scalar field, not coupled to the
+     electromagnetic field or the metric", the perturbations "around the real solution, of the complex scalar field model
+     without electromagnetism" (§IV, after Eqs. (19)–(22)); and the spectrum "is the same in the presence of the coupling to
+     electromagnetism, or in its absence" (§III.B). At q = 0 their Eq. (7) linearized in an imaginary perturbation is
+     −(1/α) × (α a r² □s) under x_± = (r/a)s_,r ± (r/α)s_,t, on the real background (**checked symbolically**, D = 4,
+     [`gmg96_check38.py`](gmg96_check38.py), with planted solutions and mutations that fire). One difference: their
+     "Re μ_i > 0 for all i" omits the μ = 0 mode δφ = iφ_*, which solves their equation; it is the U(1) gauge freedom of their
+     §III.A and carries no charge. Their μ₁ = 0.362 ± 0.012 (§VI; τ = ln(t/r₀) there) is μ = −0.362 here, 0.26 of their
+     printed error from the determinant's −0.3651 (wormhole_next.md §1.3). Their value and "Re μ_i > 0" come from [G2]'s method
+     and are not derived in GMG96. Details: [`gmg96_check38.md`](gmg96_check38.md).
 4. **Consequence (conjecture; its linear premise is numerical evidence, §4 item 3).** The black-hole threshold of
    regular-centre normal + ghost data near Choptuik's
    solution has Choptuik's γ and Δ. The ghost content decays or rides the boost mode. This is the same picture as for a
@@ -823,7 +832,7 @@ signs ε_i (ε₁ = +1, ε₂ = −1) give:
     [NRM12] and [Fro97] (arXiv versions read).
 - **Not read:**
   - Roberts 1989;
-  - the GMG96 perturbation section (only its abstract and the LRR summary);
+  - [G2]'s text (abstract only; GMG96 take their spectrum from it);
   - [MGM26] (quoted from choptuik-large-d);
   - the citers of [SH02] other than those opened (title and abstract only).
   - the radial spectrum of supercritical charged wormholes in [GGS09c], against the two unstable modes of [BGKKN25];
@@ -920,8 +929,10 @@ signs ε_i (ε₁ = +1, ε₂ = −1) give:
   (2007), arXiv:0711.4620, doi:10.12942/lrr-2007-5.
 
 Taken from choptuik-large-d `matter/LITERATURE.md` §11, where they were checked against arXiv/INSPIRE; their content was
-not re-read here except [LC96], [HE97] and [GMG96]'s abstract:
+not re-read here except [LC96], [HE97] and [GMG96] (§§III–VI read in #38):
 - [GMG96] C. Gundlach, J. M. Martín-García, PRD 54, 7353 (1996), arXiv:gr-qc/9606072. δ = 0.883 ± 0.007, γ = 0.374 ± 0.001.
+- [G2] C. Gundlach, "Understanding critical collapse of a scalar field", PRD 55, 695 (1997), arXiv:gr-qc/9604019,
+  doi:10.1103/PhysRevD.55.695 (INSPIRE 417456; abstract read, in #38).
 - [MGM26] S. Mittal, C. Gundlach, L. Martel, arXiv:2609.17207 (2026).
 - [LC96] S. L. Liebling, M. W. Choptuik, PRL 77, 1424 (1996), arXiv:gr-qc/9606057.
 - [HE97] E. W. Hirschmann, D. M. Eardley, PRD 56, 4696 (1997), arXiv:gr-qc/9511052.

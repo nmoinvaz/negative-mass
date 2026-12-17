@@ -115,8 +115,11 @@ its modes grow or decay as e^{μτ}, with τ = −ln(−t) the logarithmic scale
 - the least-damped other mode on the real axis, from choptuik-large-d's test-field determinant
   ([`wormhole_next.md`](wormhole_next.md) §1.3, numerical evidence): μ = −0.3651 at D = 4, −0.4430 at D = 5, −0.5052 at
   D = 6, falling to −0.976 at D = 45 and −0.991 at D = 70.5;
-- published: μ = −0.362 ± 0.012 at D = 4 ([GMG96], who write it as +0.362 with the opposite sign of τ; their
-  δ = (2 + 0.362)γ = 0.883 is MGM26's relation δ_Q = (D − 2 − μ)γ), which agrees with −0.3651; and μ = −0.448 at D = 5
+- published: μ = −0.362 ± 0.012 at D = 4 ([GMG96], §VI, who write μ₁ = +0.362 with τ_G = ln(t/r₀), which runs to −∞ at the
+  singularity, so τ_G = −τ − ln r₀ and μ = −μ₁; likewise λ = −λ₁ = 1/γ). Their δ = −(μ₁ + 2)/λ₁ = (2 + μ₁)γ = (2 − μ)γ is
+  MGM26's (D − 2 − μ)γ at D = 4. The value agrees with −0.3651 (0.0031, 0.26 of their printed numerical error; the
+  charged modes at q → 0 are the test-field modes, [`critical_ghost.md`](critical_ghost.md) §2.3 item 3,
+  [`gmg96_check38.md`](gmg96_check38.md)); and μ = −0.448 at D = 5
   [MGM26], a periodicity fit to evolutions in the window −0.450 to −0.446, which the determinant's −0.4430 lies outside.
   That discrepancy is open (wormhole_next.md §1.4).
 
