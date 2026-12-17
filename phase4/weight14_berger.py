@@ -270,6 +270,7 @@ def part_B4():
     check("(a) block determinant vanishes only at T^2 = 8c^2 + sqrt(64c^4 + (4m+2)^2), one positive root, j <= 6", not bad_a, f"(bad {bad_a[:2]})")
     walls.sort()
     first = walls[0]
+    print('     six smallest walls (T, j, m): ' + '; '.join(f'{w[0]:.6f}, {w[1]}, {w[2]}' for w in walls[:6]) + f' ({len(walls)} walls, j <= 6)')
     ties = [w for w in walls if abs(w[0] - 4) < 1e-9]
     check("(b) smallest wall is T = 4, reached only at (j, m) = (1/2, -1/2)",
           abs(first[0] - 4) < 1e-9 and len(ties) == 1 and ties[0][1:] == (sp.Rational(1, 2), -sp.Rational(1, 2)), f"(first {first}, ties {len(ties)})")

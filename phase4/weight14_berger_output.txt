@@ -15,6 +15,7 @@ B3 Lichnerowicz D^2 >= R/4 on a = (1,1,T), T in (0.2, 1.99)
 B4 kernel of W_j(1,1,T)
   ok   the (up, m), (down, m+1) pair is W-invariant 
   ok   (a) block determinant vanishes only at T^2 = 8c^2 + sqrt(64c^4 + (4m+2)^2), one positive root, j <= 6 (bad [])
+     six smallest walls (T, j, m): 4.000000, 1/2, -1/2; 5.667849, 1, -1; 5.667849, 1, 0; 6.952054, 3/2, -3/2; 6.952054, 3/2, 1/2; 8.000000, 3/2, -1/2 (78 walls, j <= 6)
   ok   (b) smallest wall is T = 4, reached only at (j, m) = (1/2, -1/2) (first (4.0, 1/2, -1/2), ties 1)
   ok   (b) c^2 = (j-m)(j+m+1) >= 1 and T^2 >= 16 c^2 >= 16 at every (j, m), j <= 6 
   ok   (c) full matrix has an eigenvalue below 1e-9 at every wall (largest smallest-|lambda| over 78 walls 1.15e-14)
