@@ -308,3 +308,41 @@ $PY scalar_shell18_b4_diag.py --raw=$RAW          # exit 0; with --mutate=r0 exi
 $PY scalar_shell18_plot.py --out=$RAW/scalar_shell18_J_vs_compression.svg     # exit 0
 $PY scalar_shell18_lit.py                         # Table I of arXiv:0805.3211, exit 0
 ```
+
+## Part 3. Review (coordinator, 2026-12-17)
+
+Scope: 27 files, all in `phase4/` plus `notes/literature.md`, as the task named. Merged into main as 73e8477.
+
+Reruns on the Mac from `phase4/` (`../.venv/bin/python`, Python 3.14, `OMP_NUM_THREADS=1`, `nice -n 10`):
+
+| Command | Exit | Time | Against the stored output |
+|---|---|---|---|
+| `scalar_shell18_b3.py` | 0 | 3.2 s | equal line for line (the stored file adds the mutation summary at the end) |
+| `scalar_shell18_b3.py --mutate=flipmu` | 1 | | 11 FAIL lines, as stored |
+| `scalar_shell18_a.py` | 0 | 1.4 s | equal line for line (stored file adds the mutation summary) |
+
+The searches and `scalar_shell18_b4.py` were not rerun.
+
+**B3 for every μ ≤ 0.** Part 2 proves the identity and checks w > 0 on the four rows. The step holds for any μ ≤ 0,
+μ ≢ 0, with a regular centre and no throat. Since μ ≤ 0, m(r) ≤ 0 and r − 2m ≥ r. The lapse equation gives
+w/(rN) = 2 + (m + 4πr³p_r)/(r − 2m), and m/(r − 2m) > −1/2. So w > (3/2) rN wherever p_r ≥ 0. Let r* be the first
+zero of w. On (0, r*), y′ = −μ w ≥ 0 and y(0) = 0, so y ≥ 0 and p_r ≥ 0, hence w(r*) ≥ (3/2) r* N(r*) > 0, so no
+such r* exists. Then y(∞) = ∫(−μ) w dr > 0, and N′ ≈ 4π y(∞)/r makes N grow like ln r, against an AF end. The
+argument uses only p_t = −μ, which every static scalar has for any V and either sign. It does not need V ≥ 0. For
+the phantom with V ≥ 0 the end comes sooner: p_r = −K − V ≤ 0, while y ≥ 0 forces p_r ≥ 0. Status: proved (by hand).
+No novelty is claimed; it is a two-line consequence of the TOV equation, and Bronnikov's no-go theorems (Bro01, in
+`notes/literature.md`) cover nearby ground.
+
+**Edits to `RESULTS.md` §3(b).** The |M| = 1.8 row reads 7.84 (`witten_bound_output.txt` prints 7.845,
+`scalar_shell18_a_output.txt` 7.8447). The caveat sentence that a static V ≥ 0 profile "should be able to supply any
+smooth μ₋" is replaced, since B3 shows it false. The dated paragraph states B3 for every μ ≤ 0 and keeps the search
+numbers as numerical evidence and a lower bound.
+
+**Process.**
+- B4b went through four forms written after failures (B4b′, B4b″, B4b‴, B4b-hi). The 1e-6 bound never moved, each
+  failed form stays in the exit code, and B4b-hi was blind on seven of nine records. B4b-hi was declared the last form
+  mid-run. B4b checks the Lemma A′ identity on the static members; no claim rests on it beyond that.
+- A1 was amended to its predicted trapezoid floor after the data; the as-written line stays in the output.
+- Commits 36f2f5d, c79c0ce, 2ffc1c6, 3285d50 and 89086b4 use `scalar_shell18: Capitalized` titles, against the
+  conventional style. They are pushed and stay.
+- The searches write their records once, at the end, against the incremental-write rule.
