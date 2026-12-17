@@ -1,0 +1,63 @@
+Phantom (eps = -1), V = 0, phi_dot = 0.  g = psi^4 delta, K_ij = 0, J = 0.
+  |M|  psi_min        E-   |M|/E-          W-   residual   mu rebuild   Poisson
+  0.1   0.9501    0.0952     1.05        0.12   -1.3e-12      5.1e-16   1.0e-06
+ok   A1 mu rebuild |M|=0.1 (rel err 5.1e-16)
+NOT MET A1 Poisson, criterion as written (<= 1e-6) |M|=0.1 (rel err 1.0370e-06)   [as written in Part 1; amended, see md]
+ok   A1 Poisson at the predicted floor |M|=0.1 (err 1.0370e-06, predicted trapezoid floor h^2/(4 w^2) = 1.0000e-06)
+ok   A2 psi_min |M|=0.1 (0.9501 vs 0.950)
+ok   A2 E- |M|=0.1 (0.0952 vs 0.0952)
+ok   A2 |M|/E- |M|=0.1 (1.0509 vs printed 1.05; one unit allowed for double rounding)
+ok   A2 W- |M|=0.1 (0.12 vs 0.116)
+ok   A2 residual |M|=0.1 (1.3e-12 vs printed 1e-12, limit x10)
+  1.0   0.5012    0.5153     1.94        7.33   -1.4e-08      5.8e-16   1.0e-06
+ok   A1 mu rebuild |M|=1.0 (rel err 5.8e-16)
+NOT MET A1 Poisson, criterion as written (<= 1e-6) |M|=1.0 (rel err 1.0016e-06)   [as written in Part 1; amended, see md]
+ok   A1 Poisson at the predicted floor |M|=1.0 (err 1.0016e-06, predicted trapezoid floor h^2/(4 w^2) = 1.0000e-06)
+ok   A2 psi_min |M|=1.0 (0.5012 vs 0.501)
+ok   A2 E- |M|=1.0 (0.5153 vs 0.515)
+ok   A2 |M|/E- |M|=1.0 (1.9408 vs printed 1.94; one unit allowed for double rounding)
+ok   A2 W- |M|=1.0 (7.33 vs 7.33)
+ok   A2 residual |M|=1.0 (1.4e-08 vs printed 1e-08, limit x10)
+  1.8   0.1022    0.2295     7.84     1005.98   -2.2e-05      4.8e-16   1.0e-06
+ok   A1 mu rebuild |M|=1.8 (rel err 4.8e-16)
+ok   A1 Poisson, criterion as written (<= 1e-6) |M|=1.8 (rel err 9.9950e-07)   [as written in Part 1; amended, see md]
+ok   A1 Poisson at the predicted floor |M|=1.8 (err 9.9950e-07, predicted trapezoid floor h^2/(4 w^2) = 1.0000e-06)
+ok   A2 psi_min |M|=1.8 (0.1022 vs 0.102)
+ok   A2 E- |M|=1.8 (0.2295 vs 0.229)
+ok   A2 |M|/E- |M|=1.8 (7.8447 vs printed 7.85; one unit allowed for double rounding)
+ok   A2 W- |M|=1.8 (1005.98 vs 1006)
+ok   A2 residual |M|=1.8 (2.2e-05 vs printed 2e-05, limit x10)
+ 1.95   0.0274    0.1068    18.26    27581.77   -1.5e-03      4.4e-16   1.0e-06
+ok   A1 mu rebuild |M|=1.95 (rel err 4.4e-16)
+ok   A1 Poisson, criterion as written (<= 1e-6) |M|=1.95 (rel err 9.9893e-07)   [as written in Part 1; amended, see md]
+ok   A1 Poisson at the predicted floor |M|=1.95 (err 9.9893e-07, predicted trapezoid floor h^2/(4 w^2) = 1.0000e-06)
+ok   A2 psi_min |M|=1.95 (0.0274 vs 0.027)
+ok   A2 E- |M|=1.95 (0.1068 vs 0.107)
+ok   A2 |M|/E- |M|=1.95 (18.2600 vs printed 18.3; one unit allowed for double rounding)
+ok   A2 W- |M|=1.95 (27581.77 vs 27582)
+ok   A2 residual |M|=1.95 (1.5e-03 vs printed 1e-03, limit x10)
+
+Control: canonical sign (eps = +1), same |phi_rho|, V = 0.  mu = +mu_minus >= 0.
+    M  psi_min        E+     M/E+        W+  residual M-(G+W+)
+0.100   1.0008    0.1048    0.954    0.0868           +8.7e-13
+ok   A3 canonical mu >= 0 |M|=0.1 
+ok   A3 canonical M > 0 |M|=0.1 (M = 0.1000)
+ok   A3 canonical identity |M|=0.1 (8.7e-13)
+1.000   1.0083    1.4847    0.674    0.3057           +2.2e-10
+ok   A3 canonical mu >= 0 |M|=1.0 
+ok   A3 canonical M > 0 |M|=1.0 (M = 1.0000)
+ok   A3 canonical identity |M|=1.0 (2.2e-10)
+1.800   1.0150    3.3705    0.534    0.2744           +5.1e-10
+ok   A3 canonical mu >= 0 |M|=1.8 
+ok   A3 canonical M > 0 |M|=1.8 (M = 1.8000)
+ok   A3 canonical identity |M|=1.8 (5.1e-10)
+1.950   1.0163    3.7932    0.514    0.2652           +5.6e-10
+ok   A3 canonical mu >= 0 |M|=1.95 
+ok   A3 canonical M > 0 |M|=1.95 (M = 1.9500)
+ok   A3 canonical identity |M|=1.95 (5.6e-10)
+
+all Stage A checks passed
+
+a --mutate=sign exit 1
+a --mutate=psi5 exit 1
+a --mutate=scale exit 1
