@@ -8,6 +8,7 @@ import os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TANH = os.path.join(HERE, "NegativeMass", "TanhWall.lean")
 SPLIT = os.path.join(HERE, "NegativeMass", "MinimalSplit.lean")
+BARRIER = os.path.join(HERE, "NegativeMass", "Barrier105.lean")
 MUTATIONS = [
     # (file, name, what it claims, old text, new text)
     (TANH, "m-plus3", "m_pos with + 3 sinh w: a true claim; fails only because the proof no longer fits (issue's control)",
@@ -37,6 +38,45 @@ MUTATIONS = [
     (SPLIT, "least-58", "minimal_split with #58's first formula as the least element: false where -mu > |J|",
      "    IsLeast {μm : ℝ | ∃ μp : ℝ, ∃ Jp Jm : E, IsSplit μ J μp μm Jp Jm}\n      (max 0 (max (-μ) ((‖J‖ - μ) / 2))) := by",
      "    IsLeast {μm : ℝ | ∃ μp : ℝ, ∃ Jp Jm : E, IsSplit μ J μp μm Jp Jm}\n      (max 0 ((‖J‖ - μ) / 2)) := by"),
+    (BARRIER, "four-to-two", "abs_lt_four_h_cubed claiming |V'| < 2h^3: false (h = 1, V = 2, V' = 3, W = 7)",
+     "    |V'| < 4 * h ^ 3 := by",
+     "    |V'| < 2 * h ^ 3 := by"),
+    (BARRIER, "w-nonneg", "barrier_up_deriv with W >= 0: false (V = 2 + 4(y - x), g = 1 + (y - x): W = 0, slope 0)",
+     "(hpos : 0 < V x) (hW : 0 < 2 * V x ^ 3 - V' ^ 2) (hzero : g x = √(V x / 2)) :\n    HasDerivAt (fun y => g y - √(V y / 2))",
+     "(hpos : 0 < V x) (hW : 0 ≤ 2 * V x ^ 3 - V' ^ 2) (hzero : g x = √(V x / 2)) :\n    HasDerivAt (fun y => g y - √(V y / 2))"),
+    (BARRIER, "w-neg", "barrier_up_deriv with W < 0 (issue's control): false (V = 2 + 5(y - x), g = 1 + (y - x): slope -1/4)",
+     "(hpos : 0 < V x) (hW : 0 < 2 * V x ^ 3 - V' ^ 2) (hzero : g x = √(V x / 2)) :\n    HasDerivAt (fun y => g y - √(V y / 2))",
+     "(hpos : 0 < V x) (hW : 2 * V x ^ 3 - V' ^ 2 < 0) (hzero : g x = √(V x / 2)) :\n    HasDerivAt (fun y => g y - √(V y / 2))"),
+    (BARRIER, "riccati-plus", "barrier_up_deriv with g' = V + g^2: false (the slope is then 3h^2 - V'/(4h), not h^2 - V'/(4h))",
+     "theorem barrier_up_deriv {g V : ℝ → ℝ} {x V' : ℝ} (hg : HasDerivAt g (V x - g x ^ 2) x)",
+     "theorem barrier_up_deriv {g V : ℝ → ℝ} {x V' : ℝ} (hg : HasDerivAt g (V x + g x ^ 2) x)"),
+    (BARRIER, "down-deriv-pos", "barrier_down_deriv claiming a positive slope: false (V = 2, g = -1 + (y - x): slope -1)",
+     "      -(4 * √(V x / 2) ^ 3 + V') / (4 * √(V x / 2)) < 0 := by",
+     "      0 < -(4 * √(V x / 2) ^ 3 + V') / (4 * √(V x / 2)) := by"),
+    (BARRIER, "cross-d0", "cross_up with d >= 0: false (F = -(y - x)^2 touches from below)",
+     "theorem cross_up {F : ℝ → ℝ} {x d : ℝ} (hF : HasDerivAt F d x) (hd : 0 < d) (hx : F x = 0) :",
+     "theorem cross_up {F : ℝ → ℝ} {x d : ℝ} (hF : HasDerivAt F d x) (hd : 0 ≤ d) (hx : F x = 0) :"),
+    (BARRIER, "up-flip", "barrier_up crossing downward: false (V = 2, g = 1 + (y - x): g - h = y - x)",
+     "    (∀ᶠ y in 𝓝[<] x, g y - √(V y / 2) < 0) ∧ ∀ᶠ y in 𝓝[>] x, 0 < g y - √(V y / 2) := by",
+     "    (∀ᶠ y in 𝓝[<] x, 0 < g y - √(V y / 2)) ∧ ∀ᶠ y in 𝓝[>] x, g y - √(V y / 2) < 0 := by"),
+    (BARRIER, "zero-off", "barrier_up at g = sqrt(V) instead of a zero of g - h: false (V = 2, g = sqrt 2: g - h > 0 on both sides)",
+     "(hpos : 0 < V x) (hW : 0 < 2 * V x ^ 3 - V' ^ 2) (hzero : g x = √(V x / 2)) :\n    (∀ᶠ y in 𝓝[<] x, g y - √(V y / 2) < 0)",
+     "(hpos : 0 < V x) (hW : 0 < 2 * V x ^ 3 - V' ^ 2) (hzero : g x = √(V x)) :\n    (∀ᶠ y in 𝓝[<] x, g y - √(V y / 2) < 0)"),
+    (BARRIER, "down-flip", "barrier_down crossing upward: false (V = 2, g = -1 + (y - x): -g - h = -(y - x))",
+     "    (∀ᶠ y in 𝓝[<] x, 0 < -g y - √(V y / 2)) ∧ ∀ᶠ y in 𝓝[>] x, -g y - √(V y / 2) < 0 := by",
+     "    (∀ᶠ y in 𝓝[<] x, -g y - √(V y / 2) < 0) ∧ ∀ᶠ y in 𝓝[>] x, 0 < -g y - √(V y / 2) := by"),
+    (BARRIER, "pos-left", "pos_of_cross_up to the left of a: false (F = y, J = R, a = 1, F(-1) = -1)",
+     "    ∀ t ∈ J, a ≤ t → 0 < F t := by",
+     "    ∀ t ∈ J, t ≤ a → 0 < F t := by"),
+    (BARRIER, "j-noconn", "zero_unique_of_cross_down on a set with a gap: false (F = -sin(pi y), J = (-1/2, 1/2) u (3/2, 5/2): zeros 0, 2)",
+     "theorem zero_unique_of_cross_down {F : ℝ → ℝ} {J : Set ℝ} (hJ : J.OrdConnected)",
+     "theorem zero_unique_of_cross_down {F : ℝ → ℝ} {J : Set ℝ} (hJ : J.Nonempty)"),
+    (BARRIER, "start-zero", "barrier_up_interval from g - h >= 0 at a: false (V = 2, g = sqrt2 tanh(sqrt2 y), a where g = 1)",
+     "    (hga : 0 < g a - √(V a / 2)) : ∀ t ∈ J, a ≤ t → 0 < g t - √(V t / 2) := by",
+     "    (hga : 0 ≤ g a - √(V a / 2)) : ∀ t ∈ J, a ≤ t → 0 < g t - √(V t / 2) := by"),
+    (BARRIER, "down-lt", "barrier_down_interval claiming s < t: false (V = 2, g = sqrt2 tanh(sqrt2 y), s = t where g = -1)",
+     "    ∀ s ∈ J, ∀ t ∈ J, -g s - √(V s / 2) = 0 → -g t - √(V t / 2) = 0 → s = t := by",
+     "    ∀ s ∈ J, ∀ t ∈ J, -g s - √(V s / 2) = 0 → -g t - √(V t / 2) = 0 → s < t := by"),
 ]
 
 

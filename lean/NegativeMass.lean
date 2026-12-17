@@ -1,2 +1,3 @@
 import NegativeMass.TanhWall
 import NegativeMass.MinimalSplit
+import NegativeMass.Barrier105
