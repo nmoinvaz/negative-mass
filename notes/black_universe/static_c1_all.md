@@ -60,7 +60,11 @@ max |ratio − 1| of κ_ξ dA/(8π)/dM over L = 0.5, 0.9, 1, 1.5, 2, 4, and it e
 κ R_h² + ρ_h = −2c/π, to the same figures. S0 (sympy) gives residual 0 for R²A″ = 2(A − 1) with c symbolic, and T0 finds A′ > 0 on [−30, 30] at the 20 members (smallest 4.7e-6 at c = −0.01, ρ = 30), so each has one simple horizon.
 
 **The floor of T1 at small |c|.** c₁ = R_h/2 + R′_h/(2κ) is a difference of two terms, 3.54 and −3.53 at c = −0.01, and equals 3.2e-3: roundoff in the double constants is amplified 1.1e3 times, so T1 reads 6.0e-13 of its bar 1e-12 there
-(1.7e-15 at c = −0.2). The identity at 40 digits holds to 7.4e-35. A member with much smaller |c| needs the closed-form check, not the double constants; that was not run.
+(1.7e-15 at c = −0.2). The identity at 40 digits holds to 7.4e-35. At c = −1e-3 and −1e-4 it holds in closed form to
+6.3e-47 and 2.5e-45 (#339, [`static_c1_near0_339.md`](static_c1_near0_339.md)); the double constants read 1.5e-12 and 5.5e-11,
+with a floor of 4.7e-15 |c|^−1.48 (largest over ±8 ulp of ρ_h), not 1/|c|. The 6.0e-13 at c = −0.01 is one sample of
+4e-14 … 2e-12 over those last bits, so T1's bar 1e-12 is met there only by the last bit of ρ_h. A member with |c| ≲ 1e-2 needs
+the closed-form check.
 
 ## 2. T4 at the five, and the other 15
 
@@ -170,7 +174,7 @@ $c=-3/2$, $2.67\times10^{-1}$ at $c=-3/10$ and $8.6\times10^{-1}$ at $c=-1/100$.
    without an error past its table (C0: 5.4e-1 at c = −10) and cannot be built at ρ_h ≥ 1. *Acceptance:* `chart_short` becomes an exception at c = −10 and −0.01; C0 ≤ 1e-9 with the stock class at the five. *Depends on:* #310.
 2. **#248's classes at the five.** *What:* T8 (A0, A1R, A1L, G through the solver) at c = −10, −3, −0.5, −0.1, −0.01 with the anchor ρ_h + 1. *Why:* T7 ran the exact mode only. *Acceptance:* Θ_gen + r_S c₁, δr(S) − c₁ and κ r_S c₁ − δM of the cuts ≤ 1e-6 of max(|c₁|, 1e-5)
    as in #301. *Depends on:* #310.
-3. **The first-law identity at |c| ≪ 0.01.** *What:* T1x at c = −1e-3, −1e-4 and the double-constant floor of T1. *Why:* Sec. 1: the floor rises as 1/|c|. *Acceptance:* T1x ≤ 1e-12 and T1's measured floor reported. *Depends on:* #310.
+3. *Done in #339.* **The first-law identity at |c| ≪ 0.01.** *What:* T1x at c = −1e-3, −1e-4 and the double-constant floor of T1. *Why:* Sec. 1: the floor rises as 1/|c|. *Acceptance:* T1x ≤ 1e-12 and T1's measured floor reported. *Depends on:* #310.
 
 ## Coordinator's review (2026-11-28)
 
