@@ -26,3 +26,11 @@ run p2s_base           $PY pn_reaction12_circ.py
 for m in cmB25 cmB35 cmB1pn cmA2 cmP2 energy1pn energy2pn; do
   run p2s_$m           $PY pn_reaction12_circ.py --mutate=$m
 done
+run pt1_base           $PY pn_reaction12_run.py --check=pt1
+for m in boost_nosim boost_galilean react_zero; do
+  run pt1_$m           $PY pn_reaction12_run.py --check=pt1 --mutate=$m
+done
+run ctl_base           $PY pn_reaction12_run.py --check=ctl
+run ctl_react_zero     $PY pn_reaction12_run.py --check=ctl --mutate=react_zero
+run schott_base        $PY pn_reaction12_ctl_diag.py --check=schott
+run schott_schott_coef $PY pn_reaction12_ctl_diag.py --check=schott --mutate=schott_coef

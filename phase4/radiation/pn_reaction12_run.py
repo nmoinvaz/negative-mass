@@ -25,12 +25,14 @@ RTOL, ATOL = 1e-13, 1e-16
 MUTATIONS = ("boost_nosim", "boost_galilean", "react_zero")
 
 
-def split_c(expr):
-    """(even, odd) parts of expr in powers of c, evaluated at G = c = 1."""
+def split_c(expr, pmax=None):
+    """(even, odd) parts of expr in powers of c, evaluated at G = c = 1; terms beyond c^-pmax dropped."""
     expr = sp.expand(expr.subs(E.G, 1))
-    ev, od = 0, 0
+    ev, od = sp.S(0), sp.S(0)
     for term in sp.Add.make_args(expr):
         p = int(term.as_powers_dict().get(E.c, 0))
+        if pmax is not None and -p > pmax:
+            continue
         if p % 2:
             od += term
         else:
@@ -41,20 +43,22 @@ def split_c(expr):
 class Eom:
     """Typed equations for the pair (m1, m2), reaction scaled by rscale (1 on, 0 off)."""
 
-    _cache = None
+    _cache = {}
 
-    def __init__(self, m1, m2, r0=1.0, rscale=1.0):
+    def __init__(self, m1, m2, r0=1.0, rscale=1.0, pmax=None):
         self.m1, self.m2, self.r0, self.rscale = m1, m2, r0, rscale
-        if Eom._cache is None:
+        if pmax not in Eom._cache:
             t2, t6 = E.typed(None, "v2"), E.typed(None, "v6")
             syms = (E.m1, E.m2, E.r, E.nv1, E.nv2, E.v1sq, E.v2sq, E.v1v2, E.rp0)
             parts = []
             for expr in (t2["A1"], t2["B1"], -T.swap_labels(t2["A1"]), -T.swap_labels(t2["B1"])):
-                parts += list(split_c(expr))
+                parts += list(split_c(expr, pmax))
             f = sp.lambdify(syms, parts, modules="numpy", cse=True)
-            fE = sp.lambdify(syms, t6["E"].subs({E.G: 1, E.c: 1}), modules="numpy", cse=True)
-            Eom._cache = (f, fE)
-        self.f, self.fE = Eom._cache
+            ev, od = split_c(t6["E"], pmax)
+            fE = sp.lambdify(syms, ev + od, modules="numpy", cse=True)
+            fEc = sp.lambdify(syms, ev, modules="numpy", cse=True)
+            Eom._cache[pmax] = (f, fE, fEc)
+        self.f, self.fE, self.fEc = Eom._cache[pmax]
 
     def coeffs(self, r, nv1, nv2, v1sq, v2sq, v1v2):
         q = self.f(self.m1, self.m2, r, nv1, nv2, v1sq, v2sq, v1v2, self.r0)
@@ -79,13 +83,21 @@ class Eom:
         n = d / r
         return self.m1 + self.m2 + self.fE(self.m1, self.m2, r, n @ v1, n @ v2, v1 @ v1, v2 @ v2, v1 @ v2, self.r0)
 
+    def energy_cons(self, y):
+        """Rest masses plus the even-in-c (conservative) part of the typed E."""
+        x1, x2, v1, v2 = y[0:3], y[3:6], y[6:9], y[9:12]
+        d = x1 - x2
+        r = np.sqrt(d @ d)
+        n = d / r
+        return self.m1 + self.m2 + self.fEc(self.m1, self.m2, r, n @ v1, n @ v2, v1 @ v1, v2 @ v2, v1 @ v2, self.r0)
+
     def frame_velocity(self, y, mode):
         if mode == "mean":
             return 0.5 * (y[8] + y[11])
         return (self.m1 * y[8] + self.m2 * y[11]) / (self.m1 + self.m2)
 
 
-def rigid_delta(eps, mode="energy", d0=1.0, r0=1.0):
+def rigid_delta(eps, mode="energy", d0=1.0, r0=1.0, pmax=None):
     """Roots delta for mu1 = m, mu2 = -m (1 + delta) at r = d0, v = 0, scanned around eps/(1 - eps).
 
     energy: E_rest = mu1 + mu2 + E_typed = 0 (the rigid pair, E_tot = 0). bell: a1 = a2 (equal accelerations in the
@@ -93,7 +105,7 @@ def rigid_delta(eps, mode="energy", d0=1.0, r0=1.0):
     """
     m = eps * d0
     d3 = eps / (1 - eps)
-    eom = Eom(m, -m * (1 + d3), r0)
+    eom = Eom(m, -m * (1 + d3), r0, 1.0, pmax)
     y0 = np.array([0, 0, d0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0])
 
     def g(dl):
@@ -149,11 +161,12 @@ def boost_events(sol, te, V, mutate=None):
     return out, ya[0][12], ya[1][13]
 
 
-def evolve(eom, y0, vthr, tau_end, tcap, mode="mean", mutate=None, kicks=None):
+def evolve(eom, y0, vthr, tau_end, tcap, mode="mean", mutate=None, kicks=None, efun=None):
     """Chain of legs from 12-vector y0. Rows (tau, eta, E, d, |v12|) at the start and at each reboost event."""
+    efun = efun or eom.energy
     y = np.concatenate([y0, [0.0, 0.0]])
     phi, k = 0.0, 0
-    rows = [(0.0, 0.0, eom.energy(y0), np.linalg.norm(y0[0:3] - y0[3:6]), np.linalg.norm(y0[6:9] - y0[9:12]))]
+    rows = [(0.0, 0.0, efun(y0), np.linalg.norm(y0[0:3] - y0[3:6]), np.linalg.norm(y0[6:9] - y0[9:12]))]
     while True:
         v0 = eom.frame_velocity(y, mode)
 
@@ -164,7 +177,7 @@ def evolve(eom, y0, vthr, tau_end, tcap, mode="mean", mutate=None, kicks=None):
         te = sol.t[-1]
         V = eom.frame_velocity(sol.sol(te), mode)
         yr, t1, t2 = boost_events(sol, te, V, mutate)
-        rows.append((0.5 * (t1 + t2), phi + np.arctanh(V), eom.energy(yr), np.linalg.norm(yr[0:3] - yr[3:6]),
+        rows.append((0.5 * (t1 + t2), phi + np.arctanh(V), efun(yr), np.linalg.norm(yr[0:3] - yr[3:6]),
                      np.linalg.norm(yr[6:9] - yr[9:12])))
         if rows[-1][0] >= tau_end:
             return np.array(rows)

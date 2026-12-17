@@ -120,7 +120,7 @@ typed v6 energy (3PN plus the 2.5PN Schott term), E_rest = μ1 + μ2 + E_typed.
 
 ### 5.1 Definitions
 
-- **Rigid δ (amended 2026-12-17 03:05 PST, after the first control run).** δ_rig solves E_rest(0) = μ₁ + μ₂ + E_typed = 0 at
+- **Rigid δ (amended 2026-12-17 02:33 PST, after the first control run).** δ_rig solves E_rest(0) = μ₁ + μ₂ + E_typed = 0 at
   v = 0, r = d₀ (the rigid pair, E_tot = 0, as t1 stated). The first control run took "rigid" to mean a₁ = a₂ at v = 0, which
   is a Bell pair (equal lab accelerations, proper separation growing as d₀(1 + A²τ²/2)); it gave δ ≈ 2ε instead of ε,
   d/d₀ = 1.18 at τ = 5.8 for ε = 0.1, and Λ ~ 10²–10³. That run is an error of mine in the definition, not a result of the
@@ -162,4 +162,69 @@ pair released from rest sits in a 3.5PN Schott-type energy term that is not part
 do no work on it. A failed C stops the from-rest runs; I post and ask t1 how to proceed. This prediction does not change a
 criterion.
 
-## 6. (results of the control: see below)
+## 6. Rigid-pair control: result (2026-12-17 03:10 PST)
+
+**The control fails** (`pn_reaction12_run.py --check=ctl`, exit 1; output in `pn_reaction12_run_output.txt`). N, C and H, as
+written in 5.2, all fail. No criterion was changed. PT1 passes (`--check=pt1`, exit 0: PT1a 2.2e-6 against 1e-5, PT1b
+|ratio − 1| = 1.7e-3 against 5.9e-3); `boost_nosim`, `boost_galilean` and `react_zero` each exit 1 there. The control
+mutation `react_zero` also exits 1, but it carries no information while the base run fails.
+
+### 6.1 Numbers
+
+Typed rigid δ (E_rest(0) = 0, to 1e-17): 0.190827, 0.106354, 0.052149 at ε = 0.2, 0.1, 0.05 (Phase 3: 0.25, 0.1111,
+0.0526). V_thr = 0.02. Λ = −ΔE_rest/(L₀Δτ).
+
+| ε | f | Λ_on | Λ_off | d/d₀ at Δτ (on) |
+|---|---|---|---|---|
+| 0.2 | 0.05 | −0.805 | −0.794 | 0.9916 |
+| 0.2 | 0.5 | −2.27 | −1.47 | 0.897 |
+| 0.1 | 0.05 | −11.8 | −11.9 | 0.9951 |
+| 0.1 | 0.5 | −210 | −15.0 | 0.460 |
+| 0.05 | 0.05 | −12.7 | −12.8 | 0.9988 |
+| 0.05 | 0.5 | −2768 | −1349 | 0.220 |
+
+C: R_c = |Λ_on − 1| = 1.8, 12.8, 13.7 (f = 0.05), log-slope in ε −1.46; the bound is 5ε. H: |Λ_on(0.02) − Λ_on(0.01)| is
+0.016, 0.14, 0.33 at f = 0.05 and 0.05, 0.2, 1.2 at f = 0.5 (ε = 0.2, 0.1, 0.05), against 0.02. Λ_on equals Λ_off to 1.5 % at
+f = 0.05 for every ε: the reaction does nothing at first order, as 5.3 predicted. 5.3 also predicted Λ_off = 0 and that N would pass. **That half of the prediction was wrong**:
+Λ_off is −12, not 0.
+
+### 6.2 What the diagnostics show (`pn_reaction12_ctl_diag.py`, output `pn_reaction12_ctl_diag_output.txt`)
+
+Written after the failure, so post hoc. They find causes and relax nothing.
+
+1. **The typed energy has a conservative derivative of −(28/3) L₀ at rest, from the Schott term** (D1, `--check=schott`).
+   Every reaction term is odd in v, so the reaction does no work at v = 0 and dE_typed/dt(v = 0) is the same with the reaction
+   on and off. The typed E contains the 2.5PN Schott term E_S, linear in v, whose derivative is not zero at rest. With the
+   typed 1PN accelerations, dE_S/dt(v = 0) = −(8/5) m₁² m₂² (m₁ − m₂)² / r⁶ (G = c = 1) exactly (*checked symbolically*; the c⁻⁵
+   coefficient is 0; mutation `schott_coef` exits 1). For the rigid pair this is −(32/5) ε⁶ (1 + O(ε)) = −(28/3) L₀. The numerical
+   central difference along the typed flow gives −5.2, −10.9, −10.5 L₀ at ε = 0.2, 0.1, 0.05, and the lab-frame drift of E_typed
+   over the first leg gives −5.0, −10.6, −10.4 L₀ t (D2). So the typed balance at rest is −(28/3) L₀ where RESULTS.md has
+   −L₀. Either the typed energy lacks a 3.5PN Schott term or the flux of the typed pair at rest is not L₀ (L₀ is the
+   pole-dipole value at zero monopole; the typed pair has μ₁ + μ₂ = −mδ). I have not decided which, and I did not check
+   whether (203)'s source paper types a 3.5PN energy. The chain evaluates E on boosted data, where the typed and even-in-c
+   energies differ by +0.7, +0.4, +0.3 L₀ per leg (D2b, boosted columns), so the Schott term affects Λ but is not the
+   whole story: Λ_cons (below) differs from Λ_off at ε = 0.2 (−2.0 against −0.79) and agrees at ε ≤ 0.1.
+2. **The conservative part alone does not rescue N** (D4, D6). With the even part of E only (Schott term removed) the Off chain
+   gives Λ_cons = −2.0, −12.0, −12.8 at f = 0.05 (ε = 0.2, 0.1, 0.05). Inside one leg in the lab frame E_cons is conserved to
+   0.03-0.26 L₀ t (D5, V = 0.005-0.02, growing ∝ V) and the pair is Born rigid: d/d₀ follows 1/γ(V) to 1.5e-4 (ε = 0.1) and
+   8e-7 (ε = 0.05). The loss of N comes from the chain: after each reboost the pair keeps a small relative velocity
+   (|v₁₂| = 4e-5, 2e-5, 8e-5, 1.4e-4, 1.9e-4, 2.5e-4 after legs 1-6 at ε = 0.1) and the increment of E_cons per leg grows by
+   0.8 L₀Δτ_leg each leg (+0.44, +1.24, +2.05, +2.85, +3.66, +4.46, D6); Λ_cons of the whole f = 0.05 run is −12.0 at ε = 0.1.
+3. **The E_rest = 0 pair is not an equilibrium of the typed equations at the order of L₀.** The proper separation of the Off
+   run falls as −½ a τ², with −2(d/d₀ − 1)/(τ² ε⁶) = 292 (ε = 0.1) and 300 (ε = 0.05), 115 at ε = 0.2 (D4, f = 0.05): an
+   effective E_tot of +300 ε⁶ ≈ 430 L₀ in d̈ = −E_tot/d² (assuming a constant a over the run). E_rest(0) = 0 fixes the energy at 3PN, not d̈. That offset equals 3.8 L₀T at
+   ε = 0.1 and 1.0 L₀T at ε = 0.05 (it falls ∝ ε² against L₀T; the arithmetic is mine from the D4 column). The collapse of d at f = 0.5 (0.46 and 0.22 on, 0.94 and 0.42
+   off) is this offset, grown by the instability of d̈ = −E/d².
+4. Order dependence (D3, Off, f = 0.05): keeping the conservative part to 2PN gives Λ_off = −204 (ε = 0.1) and −859 (0.05); 3PN
+   gives −11.9 and −12.8. The 3PN value does not shrink with ε, so the residual is a fixed multiple of L₀ (≈ −12) and an
+   ε⁶ effect. This fits a missing next order (4PN conservative, 3.5PN Schott and momentum terms) but does not prove it:
+   I have not typed those terms, and I have not shown that a particular order removes the residual.
+
+### 6.3 Status
+
+*Numerical evidence* that the typed 3PN conservative + 2.5PN/3.5PN reaction system cannot reproduce L₀ for the rigid ± pair
+at m/d = 0.2, 0.1, 0.05: at rest the reaction does no work, the energy's Schott derivative is (28/3) L₀ and the
+conservative error of the E = 0 start is ~430 L₀ in d̈. The from-rest runs (section 7 of the task) are not started.
+The next conservative order is the general-frame harmonic 4PN equations (Bernard et al. 2016, arXiv:1512.02876
+*(unverified; not read)*). They are not typed here. Questions for t1 are in the issue post.
+

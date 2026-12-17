@@ -1,0 +1,28 @@
+# python pn_reaction12_run.py --check=pt1
+PT1 mutation=None m1 0.6 m2 0.4 G m/r 0.01 r 100 omega 0.000986532 x 0.00991001 T_orb 6368.96
+  Off: 41 reboost events, tau_end 32548.5, E_rest(0) 0.998820201423
+  On: 41 reboost events, tau_end 32548.6, E_rest(0) 0.998820201423
+  PT1a max |E_rest - E_rest(0)| / |E_bind| = 2.161e-06 (need <= 1e-5)  ok
+  PT1b slope of E_rest(tau) -3.363803e-11, -F_1PN -3.369459e-11, ratio 0.998321, |ratio - 1| 1.679e-03 (need <= 5.893e-03)  ok
+PT1 PASS
+# python pn_reaction12_run.py --check=ctl
+CTL mutation=None rigid=energy; pair mu1 = m, mu2 = -m(1 + delta_rig), d0 = r'0 = 1, frame V = (v1 + v2)/2
+  eps 0.2: Phase-3 1PN delta 0.250000000; typed rigid roots near it: 0.190826929
+    f 0.05 vthr 0.02: tau 1.51119 (T 28.3504, L0 4.3886e-05) E_rest(0) -2.081668171e-17 d/d0 0.991612443 eta 0.134475  Lambda_on -8.054224e-01 Lambda_off -7.935152e-01
+    f 0.05 vthr 0.01: tau 1.51205 (T 28.3504, L0 4.3886e-05) E_rest(0) -2.081668171e-17 d/d0 0.991552671 eta 0.134027  Lambda_on -7.897512e-01 Lambda_off -7.743143e-01
+    f 0.5 vthr 0.02: tau 14.4024 (T 28.3504, L0 4.3886e-05) E_rest(0) -2.081668171e-17 d/d0 0.896773861 eta 0.559727  Lambda_on -2.272847e+00 Lambda_off -1.473547e+00
+    f 0.5 vthr 0.01: tau 14.2775 (T 28.3504, L0 4.3886e-05) E_rest(0) -2.081668171e-17 d/d0 0.895038828 eta 0.549555  Lambda_on -2.324703e+00 Lambda_off -1.453879e+00
+  eps 0.1: Phase-3 1PN delta 0.111111111; typed rigid roots near it: 0.106353709
+    f 0.05 vthr 0.02: tau 5.79451 (T 113.402, L0 6.8571e-07) E_rest(0) -1.214306433e-17 d/d0 0.995120580 eta 0.553335  Lambda_on -1.181277e+01 Lambda_off -1.188795e+01
+    f 0.05 vthr 0.01: tau 5.69469 (T 113.402, L0 6.8571e-07) E_rest(0) -1.214306433e-17 d/d0 0.995246593 eta 0.543306  Lambda_on -1.167688e+01 Lambda_off -1.171632e+01
+    f 0.5 vthr 0.02: tau 56.7872 (T 113.402, L0 6.8571e-07) E_rest(0) -1.214306433e-17 d/d0 0.460144975 eta 7.1933  Lambda_on -2.099052e+02 Lambda_off -1.496455e+01
+    f 0.5 vthr 0.01: tau 56.7572 (T 113.402, L0 6.8571e-07) E_rest(0) -1.214306433e-17 d/d0 0.459516805 eta 7.18268  Lambda_on -2.101252e+02 Lambda_off -9.945629e+00
+  eps 0.05: Phase-3 1PN delta 0.052631579; typed rigid roots near it: 0.052149387
+    f 0.05 vthr 0.02: tau 22.8781 (T 453.606, L0 1.0714e-08) E_rest(0) -9.974659987e-18 d/d0 0.998788172 eta 1.15098  Lambda_on -1.266420e+01 Lambda_off -1.283967e+01
+    f 0.05 vthr 0.01: tau 22.6818 (T 453.606, L0 1.0714e-08) E_rest(0) -9.974659987e-18 d/d0 0.998766446 eta 1.14087  Lambda_on -1.299534e+01 Lambda_off -1.308316e+01
+    f 0.5 vthr 0.02: tau 226.843 (T 453.606, L0 1.0714e-08) E_rest(0) -9.974659987e-18 d/d0 0.220038947 eta 45.0359  Lambda_on -2.768411e+03 Lambda_off -1.349366e+03
+    f 0.5 vthr 0.01: tau 226.829 (T 453.606, L0 1.0714e-08) E_rest(0) -9.974659987e-18 d/d0 0.219889279 eta 45.151  Lambda_on -2.769575e+03 Lambda_off -4.401383e+02
+  C f 0.05: R_c = 1.805e+00, 1.281e+01, 1.366e+01; log-slope in eps -1.460  FAIL
+  C f 0.5: R_c = 3.273e+00, 2.109e+02, 2.769e+03; log-slope in eps -4.862  FAIL
+  N (|Lambda_off| <= 0.1 everywhere) FAIL; C FAIL; H (|Lambda_on(0.02) - Lambda_on(0.01)| <= 0.02) FAIL
+CTL FAIL
