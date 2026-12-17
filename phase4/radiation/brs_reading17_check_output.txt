@@ -1,0 +1,79 @@
+# cd phase4/radiation && python3 -I brs_reading17_check.py   (python 3.14.10, mpmath 1.3.0)
+C  planted: formula (26) on the review's printed C-metric alpha_bar, Bbar vs printed news (cup)/(cum)
+   u=  0.7 th=0.6  (26)/m=       10.7865152148  printed/m=       10.7865152148  rel=1.12e-18
+   u=  0.7 th=1.3  (26)/m=       3.37128380744  printed/m=       3.37128380744  rel=5.06e-18
+   u=  2.3 th=0.6  (26)/m=       11.2812002804  printed/m=       11.2812002804  rel=2.43e-19
+   u=  2.3 th=1.3  (26)/m=       3.85287066269  printed/m=       3.85287066269  rel=3.5e-19
+   u= -0.7 th=0.6  (26)/m=      0.505082935367  printed/m=      0.505082935367  rel=2.38e-17
+   u= -0.7 th=1.3  (26)/m=      0.506169802494  printed/m=      0.506169802494  rel=3.37e-17
+   u= -2.3 th=0.6  (26)/m=     0.0103978697132  printed/m=     0.0103978697132  rel=2.64e-16
+   u= -2.3 th=1.3  (26)/m=     0.0245829472422  printed/m=     0.0245829472422  rel=5.49e-17
+   worst rel 2.64e-16  PASS
+N  BS pair: formula (26) on alpha_bar, Bbar of the exact metric vs printed (cuBSZ); eps = 1e-15, R = 1e60
+   u=  0.7 th=0.6  (26)/eps^3=     -0.128894568636  printed/eps^3=      0.128894568636  ratio=-1.0
+   u=  0.7 th=1.3  (26)/eps^3=    -0.0521827532621  printed/eps^3=     0.0521827532621  ratio=-1.0
+   u=  2.3 th=0.6  (26)/eps^3=   -0.00913551940482  printed/eps^3=    0.00913551940482  ratio=-1.0
+   u=  2.3 th=1.3  (26)/eps^3=      -0.01495709445  printed/eps^3=       0.01495709445  ratio=-1.0
+   u= -0.7 th=0.6  (26)/eps^3=      0.128894568636  printed/eps^3=     -0.128894568636  ratio=-1.0
+   u= -0.7 th=1.3  (26)/eps^3=     0.0521827532621  printed/eps^3=    -0.0521827532621  ratio=-1.0
+   u= -2.3 th=0.6  (26)/eps^3=    0.00913551940482  printed/eps^3=   -0.00913551940482  ratio=-1.0
+   u= -2.3 th=1.3  (26)/eps^3=       0.01495709445  printed/eps^3=      -0.01495709445  ratio=-1.0
+   ratio spread 6.8e-16  PASS (constant); ratio = -1.0
+W  two-branch form of the review vs one-line form
+   worst rel 3.32e-261  PASS
+M  mfree: odd in u, and dm/du = -flux on both branches (eps = 0.01, h = 1.3)
+   u=  0.5  m= 5.329827018e-15  dm/du=-1.450693043e-14  -flux=-1.450693043e-14  rel=3.39e-24
+   u= -0.5  m=-5.329827018e-15  dm/du=-1.450693043e-14  -flux=-1.450693043e-14  rel=3.39e-24
+   u=  2.0  m= 1.512738709e-16  dm/du= -3.34003375e-16  -flux= -3.34003375e-16  rel=9.68e-25
+   u= -2.0  m=-1.512738709e-16  dm/du= -3.34003375e-16  -flux= -3.34003375e-16  rel=9.68e-25
+   oddness worst rel 0.0, flux law worst rel 3.39e-24  PASS
+all checks pass
+exit=0
+
+# python3 -I brs_reading17_check.py --mutate=flip_dalpha
+   worst rel 36.3  FAIL
+   ratio spread 8.24  FAIL (not constant); ratio = -3.455737862
+   worst rel 3.32e-261  PASS
+   oddness worst rel 0.0, flux law worst rel 3.39e-24  PASS
+FAIL: C,N
+exit=1
+
+# python3 -I brs_reading17_check.py --mutate=drop_B
+   worst rel 19.1  FAIL
+   ratio spread 4.12  FAIL (not constant); ratio = 1.227868931
+   worst rel 3.32e-261  PASS
+   oddness worst rel 0.0, flux law worst rel 3.39e-24  PASS
+FAIL: C,N
+exit=1
+
+# python3 -I brs_reading17_check.py --mutate=swap_a
+   worst rel 2.64e-16  PASS
+   ratio spread 150.0  FAIL (not constant); ratio = 51.2245864
+   worst rel 3.32e-261  PASS
+   oddness worst rel 0.0, flux law worst rel 3.39e-24  PASS
+FAIL: N
+exit=1
+
+# python3 -I brs_reading17_check.py --mutate=wrong_pow
+   worst rel 6.32  FAIL
+   ratio spread 6.8e-16  PASS (constant); ratio = -1.0
+   worst rel 3.32e-261  PASS
+   oddness worst rel 0.0, flux law worst rel 3.39e-24  PASS
+FAIL: C
+exit=1
+
+# python3 -I brs_reading17_check.py --mutate=w_nosign
+   worst rel 2.64e-16  PASS
+   ratio spread 6.8e-16  PASS (constant); ratio = -1.0
+   worst rel 2.0  FAIL
+   oddness worst rel 0.0, flux law worst rel 3.39e-24  PASS
+FAIL: W
+exit=1
+
+# python3 -I brs_reading17_check.py --mutate=m_flip
+   worst rel 2.64e-16  PASS
+   ratio spread 6.8e-16  PASS (constant); ratio = -1.0
+   worst rel 3.32e-261  PASS
+   oddness worst rel 0.0, flux law worst rel 2.79  FAIL
+FAIL: M
+exit=1
