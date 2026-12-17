@@ -3,9 +3,9 @@
 code is not reviewed, only counted.  Reads git objects only (`git diff`, `git show`, `git ls-tree`); nothing in
 GRTeclyn is executed.
 
-  python -I unchecked21_develop.py [--materialize DIR] [--mutate=loose_tol|id_only]
+  python -I unchecked21_develop.py [--materialize=DIR] [--mutate=loose_tol|id_only]
 
---materialize DIR writes each matched develop cell's files (not its `frames` folder) to DIR/<old cell name>/, so a
+--materialize=DIR writes each matched develop cell's files (not its `frames` folder) to DIR/<old cell name>/, so a
 script that reads old cell names (unchecked21_psi4.py --pack DIR) runs on develop's data.  Two controls run first:
 every old cell must match itself, and a copy with omega shifted by 3e-6 (over the 1e-6 tolerance) must match nothing
 at the base.  Exit 1 if a control fails.  `--mutate=loose_tol` widens the omega tolerance to 1 and `--mutate=id_only`
