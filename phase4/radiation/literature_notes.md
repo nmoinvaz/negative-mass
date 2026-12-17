@@ -92,3 +92,46 @@ pages 1232-1238; INSPIRE recid 1104736, "Ivanov, Pavel"). TeX source read in ful
 - Author initials: `phase3/RESULTS.md` line 2 gives "B. V. Ivanov". arXiv gives "Pavel Ivanov", Crossref "Pavel B Ivanov".
   The repository's other notes (notes/references_check.md, notes/novelty) give no initials. Reported, not edited here.
 - Not read: Havas-Goldberg 1962 (#153), Bondi 1957 beyond the repo's earlier reading.
+
+
+## #17 (2026-12-17): what the open BRS sources contain about 𝒥, the u < 0 branch, the sign of c and time symmetry
+
+Verified against the arXiv API, Crossref and INSPIRE (2026-12-17). All e-prints read as TeX source (raw `I17-rpi5`, sha256 in
+`brs_reading17.md` §9). Full report: `brs_reading17.md`.
+
+Pravda & Pravdová review, gr-qc/0003067 (Czech. J. Phys. 50, 333; `Clanavr.tex`, read in full):
+- Contains: §2.2 "General structure of boost-rotation symmetric spacetimes", lines 823-839: with a nodal string reaching infinity
+  only local 𝒥 (𝒥^± ≇ S²×ℝ); without one, "Null infinity 𝒥⁺ and 𝒥⁻ is regular except for four points, where the worldlines of sources
+  "start" and "end" … the solution admits global null infinity in the sense of topology 𝒥^± ≅ S²×ℝ though two generators are not
+  complete". §3.2 free pair: news (cuBSZ) with both u signs (1188-1198), Bondi mass (mfree) (1228-1236), "the Bondi mass m as a
+  function of u is everywhere decreasing" (1237-1238), axis regular (1239-1240). §3.2 nodal-string pair and §3.3 C-metric:
+  "regular only for u < 0", "singular for u > 0 at θ = 0, π" (1316, 1334-1335, 1915-1919). Relation (26) of Bičák 1968
+  for the news, with its validity conditions (1896-1903). EM analogue: Born field purely retarded for t > |z|, purely advanced
+  for t < −|z|, or ½(advanced + retarded) from both charges (903-907).
+- Does not contain: any statement that smooth global sections of 𝒥⁺ exist only for u > 0; a domain for m(u) of the free pair;
+  an interpretation of u < 0 for the free pair; a statement that the gravitational BS field is ½(retarded + advanced); a
+  derivation of eq. (26).
+- Disagrees with itself: eq. (26) as printed, applied to the BS metric (`brs_reading17_check.py` N), gives −1 × its (cuBSZ), and
+  applied to its printed C-metric ᾱ, B̄ it reproduces (cup)/(cum) (C).
+
+Bičák, gr-qc/0004016 §11 (`jefest.tex` 5347-5560, read in full):
+- Contains: "we can always guarantee that even *global* 𝒥 exists in the sense that it admits smooth spherical sections. For the
+  special type of solutions for λ and μ, *complete* 𝒥 satisfies Penrose's requirements, except for four points" (5489-5499);
+  the exceptional cases are self-accelerating particles with a negative mass, or several particles (5527-5532); arbitrarily
+  strong data on a hyperboloidal hypersurface give complete smooth 𝒥 (5544-5549).
+- Does not contain: a half-line statement, a news formula, a sign convention. It points to Bičák–Schmidt 1989 for the detail.
+
+Bičák & Pravdová, gr-qc/9808068 (J. Math. Phys. 39, 6011; §§I, II, IV read):
+- Contains: §I "null infinity is global, i.e., admits spherical sections, though its generators are not complete". The §II
+  theorem holds for a "piece" of 𝒥⁺ (local). §IV c,u = 𝒦,w/u² and the agreement with "Eq. (59) given in Ref. [bicak]" (`ajkap4.tex`
+  84-102). In its bibliography `[bicak]` is Bičák–Schmidt, J. Math. Phys. 25, 600 (1984), not Bičák 1968.
+- Notation: the header of this file says "c,u = K(w)/u²" for BP98. BP98 has 𝒦,w/u². Pravda–Pravdová gr-qc/9806114 write 𝒦(w)/u²
+  (line 437) and use 𝒦,w in the mass integrals (449-452). The Bondi mass m(u) is the same either way (`brs_reading17_check.py` M).
+
+Pravda & Pravdová, gr-qc/9806114 (`cvwdsint.tex` 404-461, re-read): news and mass with both u signs, no domain stated.
+
+Bičák & Krtouš, gr-qc/0303091: "they admit global smooth null infinity, this is singular at the points where particles "start"
+and "end"" (131-135). Its "symmetric combination of retarded and advanced effects" (864-866) concerns test fields in de Sitter.
+
+Not available (one DOI request each): Bičák 1968 (403), Bičák–Hoenselaers–Schmidt 1983 I and II (403 each), Bičák–Schmidt
+1989 PRD 40, 1827 (403, APS challenge page). Bonnor–Swaminarayan 1964: abstract only (Springer landing page, 200).
