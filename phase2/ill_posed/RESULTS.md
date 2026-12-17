@@ -147,7 +147,7 @@ and for unit data ω(t−x₁) − ½ ln ω − K − ln 2 + ln(ωD) ≤ ln G_l(
 when inf supp h = x₁, at the rate O(ln ω/ω) when h is bounded below near x₁. Per l, the bound is 3.40 to 3.65 nats below the CA1 values at every l = 6..40, and gives #3's
 ω(m_l − x₁) ≤ ln ω for l ≥ 11. For x₁ < x_e, #575's Theorem O′ (`overlap575.md`, a leftward Riccati staircase from the maximum of ψ_l; reviewed in
 #578) gives ln a_l ≥ −½ ln(x_e + 1/(2ω)) − Λ_eff + ln D′, which holds at the rows l = 2, 3, 4, 5 above 2.04, 2.11, 2.50 and
-4.15 nats below the true values (independently reviewed in #578, which finds the l = 5 data term counts the decay Q_*(x₁ − x_c)
+4.15 nats below the true values (#578 finds that the l = 5 data term counts the decay Q_*(x₁ − x_c)
 twice: the bound as proved is 2.66 nats below, and the printed one is valid but weaker). That m_l → x₁ from above
 remains *numerical evidence*. With the δ-form, the construction of B3 with e^{−l²}h Y_{l0} gives non-existence for every
 t > x₁ for smooth h ≥ 0 with compact support and inf supp h = x₁ (`overlap109.md` Corollary N).
