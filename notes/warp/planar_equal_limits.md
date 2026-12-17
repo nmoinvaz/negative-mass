@@ -18,7 +18,9 @@ there always focuses; for mixed signs a Sturm bound gives no focusing before τ_
 π/(2√κ_cf) is a lower bound for the first focusing time (Proposition 4, **proved**; ratios 6.7 and 5.8 against the
 measured first focusing time on two data sets, and 1.16 and 1.07 per geodesic, **numerical evidence**).
 ∫A_τ(∞, s)ds = 2ΔHΔJ (**proved**), so equal limits at late times need Φ ≡ 0; for a family (εH̃, εJ̃) with ΔH̃ΔJ̃ = 0
-this forces H̃′ ≡ 0 or J̃′ ≡ 0 (Corollary A2, **proved**), so no such family has a global chart.
+this forces H̃′ ≡ 0 or J̃′ ≡ 0 (Corollary A2, **proved**), so no such family has a global chart. At finite amplitude the same
+holds for data that keep one sign near one corner of supp K, in particular for the data of §4 at every ε (#435, Theorem C,
+**proved** (independent review pending, #585)).
 
 **(b) ∫K dx = 0 can hold on every slice of an interval of times, at linear order exactly, and beyond it to numerical
 accuracy; exact existence is a conjecture.** With H = H₁(p) − H₁(p − D), J = J₁(q) + J₁(q − D), the linear-order
@@ -26,7 +28,8 @@ accuracy; exact existence is a conjecture.** With H = H₁(p) − H₁(p − D),
 scale 3.3e-2). At ε = 0.05 the uncorrected data leave max |L′| = 4.37e-5 on the window c ∈ (6.6, 8.4) (R = 7.0 ε⁴), and a
 correction δH of 44 smooth bumps with |δH| ≤ 0.052 ε reduces it to 2.76e-9, with max |∫K dx| = 1.85e-7 (**numerical
 evidence**, tolerances fixed first). The chart of the corrected data is a slab chart (A > 0 for t < 92.9), not a global
-one. A global chart with equal limits at every t is excluded at leading order and is **not decided** beyond it.
+one. A global chart with equal limits at every t is excluded at leading order, and for these data at every ε (#435, Theorem C,
+**proved** (independent review pending, #585)); for data whose sign changes accumulate at both corners of supp K it is **not decided**.
 
 ## 1. Setup and exact identities
 
@@ -97,8 +100,10 @@ is global for every small ε > 0, then H̃′ ≡ 0 or J̃′ ≡ 0.
 θ_∞/ε² → 2√2 ∫H̃′(p)J̃′(p + √2 s)dp = 2√2 (F̃⋆G̃)(√2 s), the cross-correlation (the geodesics depend smoothly on ε and
 Φ′ has support in a fixed compact s-range, so the remainder is O(ε²) uniformly). By A1, θ_∞ ≡ 0 for every ε, so
 F̃⋆G̃ ≡ 0. Its Fourier transform is conj(F̂̃)·Ĝ̃, a product of entire functions (Paley–Wiener), which vanishes only if one
-factor does. ∎ So the example of §4 (ΔH = 0) has a global chart for no ε small enough. For finite amplitude the statement
-Φ′ ≡ 0 ⇒ K ≡ 0 is **not decided**.
+factor does. ∎ So the example of §4 (ΔH = 0) has a global chart for no ε small enough. At finite amplitude Φ′ ≡ 0 ⇒ K ≡ 0
+is **proved** for data that keep one sign near one corner of supp K and for ΔH = 0, ΔJ ∫H ≥ 0 or the mirror
+([`planar_phi435.md`](planar_phi435.md), Theorem C, Corollary H2; independent review pending, #585); it is **not decided** for
+data whose sign changes accumulate at both corners. The example of §4 has a global chart for no ε.
 
 **Sufficient and necessary pieces.**
 
@@ -170,7 +175,8 @@ derivatives, so a Newton scheme does not close by a tame estimate. Whether anoth
 
 **The chart of the corrected data is a slab chart.** For t ≤ 13: min A = 0.8999 > 0 and L′(13) = 5.8e-13 (the sum rule
 gives 0 for ΔH = 0), and K(13, s) = 0 for every geodesic, so A is affine afterwards. The late-time slope takes both signs
-(min −1.155e-2, max +1.157e-2), so by Proposition 2 and Theorem A (ii) the chart is not global; A reaches 0 at t ≈ 92.9
+(min −1.155e-2, max +1.157e-2), so by Proposition 2 and Theorem A (ii) the chart is not global (at every ε and for every correction supported in [5, 9]:
+Theorem C (iii) of [`planar_phi435.md`](planar_phi435.md) gives Φ < 0 near s = 7/√2, **proved** (independent review pending, #585)); A reaches 0 at t ≈ 92.9
 (the window is t ∈ [6.08, 7.35]). The PG chart exists for t < 92.9 and b is defined there with b_+(t) = b_−(t) on the
 window up to the numbers above.
 
@@ -255,10 +261,11 @@ per-geodesic focusing bounds on two data sets (P4); the exact cancellation of F�
 4. The statements about t > 13 (A affine, first focusing time 92.9) assume K = 0 for all geodesics at t = 13, which
    P7.chart checks on the integrated band only (item 2). P8 shows L′ is unchanged by a wider band; it does not evaluate
    K(13) outside the narrow band.
-5. A global chart for the corrected data is excluded by Corollary A2 only for small ε and only at leading order in ε;
-   at ε = 0.05 the numerical θ_∞ confirms it (both signs, ±1.16e-2 ≈ 4.6 ε²).
+5. A global chart for the corrected data is excluded at every ε by Theorem C (iii) of [`planar_phi435.md`](planar_phi435.md)
+   (**proved** (independent review pending, #585); the correction does not touch the corner (0, 7)); the numerical θ_∞ at ε = 0.05 (both signs,
+   ±1.16e-2 ≈ 4.6 ε²) agrees.
 
-*Not claimed:* exact existence of L′ ≡ 0 on an interval (conjecture); anything about finite-amplitude Φ′ ≡ 0; the corner
+*Not claimed:* exact existence of L′ ≡ 0 on an interval (conjecture); finite-amplitude Φ′ ≡ 0 for data whose sign changes accumulate at both corners (#435); the corner
 theorem (dropped).
 
 ## 7. Proposed replacement text for `planar_closure.md` §4 and §5 (not applied)
@@ -317,8 +324,11 @@ No Lean statement is claimed for the corrected data (numerical evidence only).
 
 ## 10. Recommended tasks
 
-1. Decide whether Φ′ ≡ 0 forces K ≡ 0 at finite amplitude (for ΔHΔJ = 0), and whether L′ ≡ 0 on an interval is exactly
-   attainable (the Gevrey-type deconvolution of §4).
+1. *Partly done by #435* ([`planar_phi435.md`](planar_phi435.md)). Φ′ ≡ 0 forces K ≡ 0 at every amplitude when, at the corner
+   (h₁, j₀) of supp K, H′ and J (or, if ΔH = 0, H and J′) keep one sign, or at the corner (h₀, j₁), H and J′ (or, if ΔJ = 0,
+   H′ and J) do (Theorem C), and when ΔH = 0, ΔJ ≠ 0, ΔJ ∫H dp ≥ 0, or the mirror (Corollary H2), **proved** (independent review pending, #585). Left open:
+   data whose sign changes accumulate at both corners and that meet ∫(e^{2ΔJ H} − 1) dp = 0 (or the mirror); and whether
+   L′ ≡ 0 on an interval is exactly attainable (**not decided**).
 2. Replace the Tikhonov correction by an enclosure: a rigorous bound on the residual of the corrected data, not a
    spread over panels (the floor 2.8e-9 and its cause are open).
 3. Lean #135: lemmas 1, 2, 4, 6 are short; 3 and 5 need the covering fact.
