@@ -97,8 +97,12 @@ Gaussian phantom shells R = 1, width 0.05, |M| ∈ {0.1, 0.5, 1.0, 1.5, 1.95}. S
 normalize at infinity with the exterior solution u = u_∞ − F/(r + M/2), F = ψ²r²u′.
 - S1: max_r |u ψ − 1| ≤ 1e−8 on the grid for the shells (analytic μ̃, ψ by ODE) and ≤ 1e−6 for the stars (their ψ and μ come from a
   numerical solution and a cumulative-trapezoid gauge map, so u = ψ⁻¹ holds only to the data's own constraint residual).
-- S2: |∫μ u dV_g − M|/|M| ≤ 1e−8 (shells), 1e−6 (stars), with M = 2R_max(ψ(R_max) − 1) read from the exterior (stars: the star's own M, and the
-  same read from ψ at r_c must agree to 1e−6).
+- S2: |∫μ u dV_g − M|/scale ≤ 1e−8 (shells), 1e−6 (stars) and |M + 2A|/scale ≤ the same, with M the data's own ∫μ̃ d³x (stars: m(r_c) of the
+  data, cross-checked against ∫4πr²μ dr to 1e−6, D0) and A read from the exterior of the solved u (m(ĝ) = M + 2A must vanish).
+  scale = ∫|μ̃|d³x, equal to |M| for one-sign data. The criterion first read |M|, and the mixed row with M = 0 made it undefined, so
+  the scale was changed after the first shell run. No row was near a threshold.
+  The star integrals first used a trapezoid sum on the solver's grid (steps up to 0.05) and failed D0 and S2 at 1.1e−5. The quadrature
+  now integrates the cubic interpolant; the thresholds are unchanged and the star data satisfy D0 to 7e−10.
 - S3 (phantom data, μ ≤ 0): −∫μ₋ u dV_g = M to the S2 tolerance, and −W₋ < M for every row. For the canonical star (μ ≥ 0) ∫μ u dV_g = M to the S2 tolerance.
 - S4: u > 0 everywhere, ψ > 0 everywhere. The table prints κ_c and whether it is below 1.
 - Mutations: `coef` (8 → 4 in L), `u4` (weight u⁴ for the integral), `psi5` (u from ψ⁻⁴), `sign` (flip μ in the equation). Each must make S1 or S2 fail.

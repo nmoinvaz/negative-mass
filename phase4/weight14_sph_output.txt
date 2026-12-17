@@ -1,0 +1,93 @@
+shells (isotropic gauge, Gaussian mu_tilde, R = 1, width 0.05 unless stated)
+  phantom |M|=0.1              M=-0.10000000  psi_min=0.95012  u_max=   1.0525  int mu u dV=-0.10000000  -int mu_- u dV=-0.10000000  -W_-=-0.1161  kappa=1.335e-01 kappa_c=1.001e-01  2A=+0.10000000
+    ok   S1 max|u psi - 1| = 1.11e-15
+    ok   S2 |int mu u dV - M|/scale = 2.05e-14
+    ok   S2 |M + 2A|/scale = 6.38e-15
+    ok   S3 -int mu_- u dV = M = 2.05e-14
+    ok   S3 -W_- < M (-0.1161 < -0.100000)
+    ok   S4 u > 0, psi > 0 (min u 1.0008, min psi 0.95012)
+  phantom |M|=0.5              M=-0.50000000  psi_min=0.75062  u_max=   1.3322  int mu u dV=-0.50000000  -int mu_- u dV=-0.50000000  -W_-=-1.1502  kappa=1.344e+00 kappa_c=1.008e+00  2A=+0.50000000
+    ok   S1 max|u psi - 1| = 6.00e-15
+    ok   S2 |int mu u dV - M|/scale = 2.80e-14
+    ok   S2 |M + 2A|/scale = 1.11e-15
+    ok   S3 -int mu_- u dV = M = 2.80e-14
+    ok   S3 -W_- < M (-1.1502 < -0.500000)
+    ok   S4 u > 0, psi > 0 (min u 1.0042, min psi 0.75062)
+  phantom |M|=1.0              M=-1.00000000  psi_min=0.50125  u_max=   1.9950  int mu u dV=-1.00000000  -int mu_- u dV=-1.00000000  -W_-=-7.3345  kappa=8.886e+00 kappa_c=6.665e+00  2A=+1.00000000
+    ok   S1 max|u psi - 1| = 2.29e-14
+    ok   S2 |int mu u dV - M|/scale = 1.60e-14
+    ok   S2 |M + 2A|/scale = 2.22e-16
+    ok   S3 -int mu_- u dV = M = 1.60e-14
+    ok   S3 -W_- < M (-7.3345 < -1.000000)
+    ok   S4 u > 0, psi > 0 (min u 1.0084, min psi 0.50125)
+  phantom |M|=1.5              M=-1.50000000  psi_min=0.25187  u_max=   3.9703  int mu u dV=-1.50000000  -int mu_- u dV=-1.50000000  -W_-=-75.6796  kappa=1.005e+02 kappa_c=7.537e+01  2A=+1.50000000
+    ok   S1 max|u psi - 1| = 5.04e-14
+    ok   S2 |int mu u dV - M|/scale = 1.98e-14
+    ok   S2 |M + 2A|/scale = 3.30e-14
+    ok   S3 -int mu_- u dV = M = 1.98e-14
+    ok   S3 -W_- < M (-75.6796 < -1.500000)
+    ok   S4 u > 0, psi > 0 (min u 1.0127, min psi 0.25187)
+  phantom |M|=1.95             M=-1.95000000  psi_min=0.02743  u_max=  36.4545  int mu u dV=-1.95000000  -int mu_- u dV=-1.95000000  -W_-=-27581.7893  kappa=6.614e+04 kappa_c=4.960e+04  2A=+1.95000000
+    ok   S1 max|u psi - 1| = 2.96e-13
+    ok   S2 |int mu u dV - M|/scale = 7.03e-14
+    ok   S2 |M + 2A|/scale = 6.91e-14
+    ok   S3 -int mu_- u dV = M = 7.03e-14
+    ok   S3 -W_- < M (-27581.7893 < -1.950000)
+    ok   S4 u > 0, psi > 0 (min u 1.0165, min psi 0.02743)
+  phantom wide |M|=1.0 w=0.3   M=-1.00000000  psi_min=0.54127  u_max=   1.8475  int mu u dV=-1.00000000  -int mu_- u dV=-1.00000000  -W_-=-4.5615  kappa=3.449e+00 kappa_c=2.587e+00  2A=+1.00000000
+    ok   S1 max|u psi - 1| = 6.87e-13
+    ok   S2 |int mu u dV - M|/scale = 6.80e-13
+    ok   S2 |M + 2A|/scale = 6.69e-13
+    ok   S3 -int mu_- u dV = M = 6.80e-13
+    ok   S3 -W_- < M (-4.5615 < -1.000000)
+    ok   S4 u > 0, psi > 0 (min u 1.0084, min psi 0.54127)
+  canonical M=+1.0             M=+1.00000000  psi_min=1.00833  u_max=   0.9917  int mu u dV=+1.00000000  -int mu_- u dV=-0.00000000  -W_-=-0.0000  kappa=0.000e+00 kappa_c=0.000e+00  2A=-1.00000000
+    ok   S1 max|u psi - 1| = 3.55e-15
+    ok   S2 |int mu u dV - M|/scale = 3.26e-14
+    ok   S2 |M + 2A|/scale = 1.15e-14
+    ok   S4 u > 0, psi > 0 (min u 0.6672, min psi 1.00833)
+  mixed +0.5 (R=3) -0.5 (R=1)  M=+0.00000000  psi_min=0.83393  u_max=   1.1991  int mu u dV=-0.00000000  -int mu_- u dV=-0.50000000  -W_-=-0.8410  kappa=9.812e-01 kappa_c=7.359e-01  2A=+0.00000000
+    ok   S1 max|u psi - 1| = 4.88e-15
+    ok   S2 |int mu u dV - M|/scale = 2.25e-14
+    ok   S2 |M + 2A|/scale = 2.30e-14
+    ok   S4 u > 0, psi > 0 (min u 1.0000, min psi 0.83393)
+  mixed +1.0 (R=3) -0.5 (R=1)  M=+0.50000000  psi_min=0.91724  u_max=   1.0902  int mu u dV=+0.50000000  -int mu_- u dV=-0.50000000  -W_-=-0.6335  kappa=8.642e-01 kappa_c=6.482e-01  2A=-0.50000000
+    ok   S1 max|u psi - 1| = 1.09e-14
+    ok   S2 |int mu u dV - M|/scale = 2.34e-14
+    ok   S2 |M + 2A|/scale = 3.53e-14
+    ok   S4 u > 0, psi > 0 (min u 0.9240, min psi 0.91724)
+  mixed +0.3 (R=3) -1.8 (R=1)  M=-1.50000000  psi_min=0.15223  u_max=   6.5690  int mu u dV=-1.50000000  -int mu_- u dV=-1.80000000  -W_-=-348.6542  kappa=5.153e+02 kappa_c=3.865e+02  2A=+1.50000000
+    ok   S1 max|u psi - 1| = 8.26e-14
+    ok   S2 |int mu u dV - M|/scale = 1.40e-14
+    ok   S2 |M + 2A|/scale = 2.22e-14
+    ok   S4 u > 0, psi > 0 (min u 1.0127, min psi 0.15223)
+boson stars (areal gauge, data of witten_bound.py; phantom mu = -rho)
+  canonical w=0.750            M=+0.01462596  psi_min=1.00031  u_max=   0.9997  int mu u dV=+0.01462596  -int mu_- u dV=-0.00000000  -W_-=+0.000000  2A=-0.01462596
+    ok   D0 |M - int 4 pi r^2 mu dr|/scale = 6.95e-10
+    ok   S1 max|u psi - 1| = 5.76e-08
+    ok   S2 |int mu u dV - M|/scale = 6.89e-10
+    ok   S2 |M + 2A|/scale = 2.83e-10
+    ok   S4 u > 0, psi > 0 (min u 0.9967, min psi 1.00031)
+  phantom w=0.7603             M=-0.01458050  psi_min=0.99670  u_max=   1.0033  int mu u dV=-0.01458050  -int mu_- u dV=-0.01458050  -W_-=-0.014688  2A=+0.01458050
+    ok   D0 |M - int 4 pi r^2 mu dr|/scale = 6.81e-10
+    ok   S1 max|u psi - 1| = 5.66e-08
+    ok   S2 |int mu u dV - M|/scale = 6.83e-10
+    ok   S2 |M + 2A|/scale = 1.62e-09
+    ok   S3 -int mu_- u dV = M = 6.83e-10
+    ok   S3 -W_- < M (-0.014688 < -0.01458050)
+    ok   S4 u > 0, psi > 0 (min u 1.0003, min psi 0.99670)
+  phantom w=0.9050             M=-0.00838658  psi_min=0.99791  u_max=   1.0021  int mu u dV=-0.00838658  -int mu_- u dV=-0.00838658  -W_-=-0.008423  2A=+0.00838658
+    ok   D0 |M - int 4 pi r^2 mu dr|/scale = 3.99e-10
+    ok   S1 max|u psi - 1| = 5.41e-08
+    ok   S2 |int mu u dV - M|/scale = 4.00e-10
+    ok   S2 |M + 2A|/scale = 1.17e-10
+    ok   S3 -int mu_- u dV = M = 4.00e-10
+    ok   S3 -W_- < M (-0.008423 < -0.00838658)
+    ok   S4 u > 0, psi > 0 (min u 1.0001, min psi 0.99791)
+all checks passed
+base exit 0
+  mutate coef   exit 1  fired: S1 max|u, S2 |M, S2 |int, S3 -int
+  mutate sign   exit 1  fired: S1 max|u, S2 |M, S2 |int, S3 -int
+  mutate shift  exit 1  fired: S1 max|u, S2 |M, S2 |int, S3 -int
+  mutate u4     exit 1  fired: S2 |int, S3 -int
+  mutate psi5   exit 1  fired: S1 max|u, S2 |int, S3 -int
