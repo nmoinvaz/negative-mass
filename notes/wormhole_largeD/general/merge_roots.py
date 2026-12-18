@@ -19,6 +19,9 @@ The scan for roots is on a grid of 80 points in [0.6, 1.4] sqrt(D - 3) (merge) o
 (pairs); a root is a sign change of the determinant that moves the even throat solution (charged_scan.py's rule), then
 brentq to 1e-12 in What. A scan that does not find exactly two even roots stops with a message.
 
+--scale2=F (merge mode) multiplies the stage-2 offsets by F (default 1, results unchanged): a repeat reading at other
+points, with its own evaluation noise, to see how far a reading moves when the points move.
+
 --mutate=notsquared (planted mode) extrapolates W_2 - W_1 instead of its square, a wrong analytic structure (square-root
 at the merge), so the recovered eps2* must miss the planted one and the run exits 1.
 """
@@ -31,6 +34,7 @@ from scipy.optimize import brentq
 
 DELTAS1 = (0.10, 0.06, 0.03, 0.015)
 DELTAS2 = (0.032, 0.016, 0.008, 0.004, 0.002)
+SCALE2 = 1.0
 
 
 def real_pair(D, eps2, lo_f=0.6, hi_f=1.4, npts=80):
@@ -88,7 +92,7 @@ def merge_point(pair_fn, e_guess_eps2, writer=None, log=print, squared=True):
     log(f"  stage 1 zero of d: eps2* = {first:.10g}")
     pts2 = []
     for dl in DELTAS2:
-        e2 = first * (1 - dl)
+        e2 = first * (1 - dl * SCALE2)
         t = time.time()
         a, b = pair_fn(e2)
         pts2.append((e2, a, b))
@@ -136,8 +140,12 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     flags = [a for a in sys.argv[1:] if a.startswith("--")]
     mut = next((f[9:] for f in flags if f.startswith("--mutate=")), None)
-    if mut not in (None, "notsquared") or [f for f in flags if not f.startswith("--mutate=")]:
-        sys.exit("usage: merge_roots.py merge|pairs|planted ... [--mutate=notsquared]")
+    sc = next((f[9:] for f in flags if f.startswith("--scale2=")), None)
+    if sc is not None:
+        global SCALE2
+        SCALE2 = float(sc)
+    if mut not in (None, "notsquared") or [f for f in flags if not f.startswith(("--mutate=", "--scale2="))]:
+        sys.exit("usage: merge_roots.py merge|pairs|planted ... [--mutate=notsquared] [--scale2=F]")
     if args[0] == "planted":
         run_planted(mut)
     out, D = args[1], int(args[2])
