@@ -400,6 +400,11 @@ def report(path):
         by.setdefault((r["reading"], r["window"], r["family"], r["modeset"], r["r0"]), []).append(r["mu"])
     bad = [r for r in rows if not (r["mu"] == r["mu"])]
     print("fits: %d, with no root or minimum in the bracket: %d" % (len(rows), len(bad)))
+    m2 = {(r["window"], r["family"], r["modeset"], r["r0"], r["k"]): r["mu"] for r in rows if r["reading"] == "R2"}
+    pair = [(m2[(r["window"], r["family"], r["modeset"], r["r0"], r["k"])], r["mu"]) for r in rows
+            if r["reading"] == "R3" and (r["window"], r["family"], r["modeset"], r["r0"], r["k"]) in m2]
+    pair = [(a, b) for a, b in pair if a == a and b == b]
+    print("R2 and R3 agree within 5e-5 in %d of %d fits" % (sum(abs(a - b) < 5e-5 for a, b in pair), len(pair)))
     sides = collections.Counter()
     for r in bad:
         fit = Fit(config_plant(r["family"], r["modeset"], r["r0"], r["k"]), WINDOWS[r["window"]])

@@ -194,3 +194,83 @@ nice -n 10 ~/Source/negative-mass-venv314/bin/python d5_faster_modes.py checks -
 
 The logs and the jsonl of every fit go to `negative-mass-raw/I37-rpi5`. The graph (fitted μ against r₀, one panel per
 reading) is made from the jsonl by a script that is kept beside the raw data.
+
+## 9. Outcome (2026-12-17)
+
+Every number below is in `negative-mass-raw/I37-rpi5`: the declared grid in `logs/report.log` (from
+`results/fits.jsonl`), the post hoc scan in `logs/scan.log` and `logs/graph.log` (from `results/scan.jsonl`), the graph in
+`results/d5_faster_modes.svg`. All checks passed before the grid (`logs/checks.log`, exit 0). All nine mutations fire
+(`logs/mutations_final.log`).
+
+**Verdict B** by the rule of section 6: the best phase reaches the MGM26 window for every reading and every mode set,
+and no mode set has its phase mean in the window for four or more of the six readings. Status: the conjecture stays a
+**conjecture**. Two narrower statements are **numerical evidence** on the planted signals:
+
+- A faster mode with a relative amplitude r₀ of 0.03 to 0.2 at τ = −2 moves the fitted μ to the window's upper edge at a
+  favorable phase, for all six readings (table 1).
+- The shift has both signs. At r₀ = 0.1, M2-F, family A, reading R2, the fitted μ over the 8 phases runs from −0.4485
+  to −0.4371 around μ₁ = −0.4430, and its phase mean is −0.4430. The "inflates early peaks" of §1.4 holds for half of
+  the phases. The other half push μ the opposite way by about the same amount.
+
+Table 1. Smallest r₀ (declared grid, interpolated) at which the best of the 16 fits reaches −0.446, window W1.
+
+| mode set | R1 | R2 | R3 | R4 | R5 | R6 |
+|---|---|---|---|---|---|---|
+| M2-F | 0.062 | 0.044 | 0.044 | 0.055 | 0.044 | 0.053 |
+| M2-N | 0.141 | 0.045 | 0.045 | 0.162 | 0.048 | 0.172 |
+| M3(−1.511039) | 0.106 | 0.052 | 0.052 | 0.093 | 0.052 | 0.096 |
+| J | 0.038 | 0.027 | 0.027 | 0.035 | 0.028 | 0.035 |
+
+Table 2. Declared grid, window W1: readings (of 6) with a fit in the window at some phase, and with the 8-phase mean
+in the window for both families.
+
+| mode set | at some phase | phase mean, both families |
+|---|---|---|
+| M2-F | 6 | 0 |
+| M2-N | 6 | 0 |
+| M3(−1.511039) | 6 | 1 (R5) |
+| J | 6 | 1 (R4) |
+
+The readings that measure the whole waveform (R4 period defect, R5 flip defect) shift μ at every phase, because the
+faster mode is not periodic. The readings that measure peak heights or band amplitude (R1, R2, R3, R6) put the phase
+mean in the window only near r₀ = 1, and only R6 for J (post hoc scan, table 3). The criterion as quoted asks for equal
+peaks, which is the second group.
+
+Table 3. Post hoc finer r₀ axis (51 values, ratio 1.122): r₀ range at which the 8-phase mean is in the window for both
+families, window W1. The declared verdict does not use it, and no mode set has four readings in the window.
+
+| mode set | R1 | R2 | R3 | R4 | R5 | R6 |
+|---|---|---|---|---|---|---|
+| M2-F | none | none | none | 0.562 to 0.631 | 0.355 to 0.447 | none |
+| M2-N | none | none | none | none | none | none |
+| M3(−1.511039) | none | none | none | 0.562 to 0.708 | 0.316 to 0.398 | none |
+| J | none | none | none | 0.282 to 0.355 | 0.158 to 0.200 | 0.891 to 0.891 |
+
+### Added after the grid (post hoc, not in sections 4 to 6)
+
+- The report counts the 31 fits with no root in the bracket by side: all lie above −0.3, 26 at r₀ = 3 and 5 at r₀ = 1.
+  None is in W1 for the four verdict sets. A cell with such a fit has no phase mean and does not count as in the window.
+- The table of the share of the 16 fits inside the window, the finer r₀ scan (`scan`, `scanreport`) and a planted
+  check of the verdict rule (`verdictcheck`: shifted copies of the grid give A, B and C as built, and with `--swap` the
+  check fails).
+- Window sensitivity, declared grid (`logs/report.log`, last table). Readings (of 6) with a fit in the window at some
+  phase: W2 [0, 13.5] gives M2-F 6, M2-N 5, M3(−1.511039) 6, J 6. W3 [2, 13.5] gives 6, 2, 0, 6. The phase mean is in
+  the window for at most 1 reading at either window. The effect needs the early echoes inside the fit window: at W3 the
+  M3 mode has decayed by e^(−4.27) at τ = 2 and cannot reach the window for any r₀ ≤ 1.
+
+### Discrepancies
+
+- The first run of `checks` failed for R6 only (errors 1.9×10⁻⁵ to 1.2×10⁻⁴): the band edges were snapped to the 0.005
+  grid. Fixed with Gauss–Legendre integration on the exact edges, tolerance unchanged (`logs/checks_dev1_R6_edges_snapped.log`).
+- The repository's two statements about the other parity sector's real signal disagree (flips at Δ/2 in §1.4, a
+  non-flipping shape in `mu_inf_stokes.md` 43–45 and `ghost_dd.md` 45–46). Both parities were run (M2-F, M2-N). They
+  differ most in R1, R4 and R6 (table 1).
+- R2 and R3 agree within 5×10⁻⁵ in 2570 of 2629 fits (97.8%), so they are one reading in practice.
+- MGM26's criterion is not numeric, and its α and u_* fits are also visual. The six readings are our choices.
+- No D = 5 mode below −1.0 is measured. The M3 rates are borrowed from other D.
+
+### What would decide it
+
+The amplitude and phase of the faster modes in the D = 5 evolution, that is, projecting the early echoes of MGM26's
+ψ on the modes of the Floquet problem. Without them, the open question is whether r₀ near 0.03 to 0.2 is present, and at
+which phase.
