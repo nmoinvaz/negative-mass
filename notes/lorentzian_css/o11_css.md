@@ -292,3 +292,27 @@ section 7 (0.02 < Re < 12, abs(Im) < 12) is not used.
   zeros do not move with R, and they are located and examined before any count in a larger box is quoted.
 - PH2 and PF2 do not enter the search (section 4 uses `o11_lateral.py` only). They bound what the unstable-mode counts
   can claim: only the boxes validated by PH3 and the two-radius rule above.
+
+## 10. First search result and the second pass (2026-12-18, declared before the second pass runs)
+
+First pass, D = 4 (`I47-rpi5/search_D4.jsonl`, `accept_D4.jsonl`, `analysis_D4.txt`; `o11_analyze.py`): 389 starts, of
+which 288 had no horizon at the start point (165 NO_HORIZON, 123 DEGENERATE) and so never began. The other 101 ended:
+1 CONVERGED, 11 STALLED, 89 LEFT_BOX (83 of them at abs(P) < 1e-4, the flat family). All five sign-change cells ended
+LEFT_BOX. The one converged end, (nu, P) = (2.2690525, 0.0480361), has abs(J) = 7.3e-11 at the Newton radius
+R = 0.237 and 0.14 to 2.4 at every other radius tried; it fails S1, S2, S3 and S4 and is not a solution.
+
+The first pass started Newton at about 100 points. The map has 3898 shots with a horizon. The claim "none found"
+needs more coverage than that, so the second pass is declared here, before it runs.
+
+- **Pass 2, starts of kind c:** Newton from every map shot with a finite jump (3898 for D = 4), with the same box,
+  radius rule (R = 0.3 x_h at the start) and tolerance as pass 1. Every end is recorded in
+  `search2_D4.jsonl`, with R. A pilot of the first 100 starts is timed first; the run stops if the projected time
+  exceeds 4 h.
+- **Polish:** each converged end is polished by Newton at the same R to abs(res) <= 1e-13 before S1 to S8. This
+  tightens the Newton tolerance only. S1 to S8 and their thresholds are as in section 5.
+- **PA, planted acceptance (`o11_search.py accept-he`):** S1 to S6 in the `he` form at the polished H2 solution
+  (omega, f_0) = (1.915444689894, 1.243987924897). S5 compares the lower arc with the conjugate-swapped upper arc.
+  Must pass: S1 <= 1e-10, S2 <= 1e-8, S3 restart at R_2 within 1e-8, S4 <= 1e-8, S5 <= 1e-9, S6 >= 1e-6. Mutation
+  `--shift=1e-4` moves omega by 1e-4 without polishing; S1 must fail.
+- If pass 2 ends nowhere in a root, the statement is: the region 0.01 < nu <= 12, 1e-4 <= abs(P) <= 1e3 at D = 4 was
+  searched from the starts above; no solution was found. It is numerical evidence, not a proof of nonexistence.
