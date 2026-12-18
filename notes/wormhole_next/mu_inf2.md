@@ -7,6 +7,8 @@ Written before any estimator of §4 except the old one (C0) was run, on plants o
 
 Design commit: b3657a4 (the plants and the noise stage are in 6d14cbc and 6323c38, which run the old estimator only).
 
+Result (§12): no candidate passes; the real records were not used.
+
 Status of the result, whatever it is: *numerical evidence*. μ∞ = −1 stays a *conjecture*.
 
 ## 1. What the old estimator does, and why it cannot tell ±0.02 apart
@@ -226,3 +228,133 @@ The added records carry σ = `NOISE_HI` (8×10⁻⁶), or σ = `NOISE_LO` (10⁻
 the D ≤ 60 records here. The stage runs all round-1 candidates, grades P1 and P2 as in §5 and reports P4. It says
 which grid, if any, lets a candidate meet P1, P2 and P4. It is a statement about the estimator and says nothing about
 the existence of such records or their noise.
+
+## 12. Results
+
+Run on rpi5 on 2026-12-17 with `mu_inf2.py` as committed with this section. Every number below is in a log of this
+directory. Status: *numerical evidence*.
+
+**No candidate passes the planted test. The real records were not used.** The estimator was never applied to them, so
+this attempt gives no μ∞ and no comparison with #34.
+
+### 12.1 Round 1: 14 candidates, `mu_inf2_plants.log`
+
+P1 is the worst error over the 18 graded out-of-class plants, P2 the same over the 6 T1 plants, P3 the smallest
+|estimate + 1.00| on the T3 control (it must be at least 0.04), cover the fewest of 21 draws whose bar covers the truth,
+and bar the largest median bar. P1, P2 and cover must reach 0.01, 0.01 and 20, and the bar 0.01.
+
+| candidate | P1 | P2 | P3 | cover | bar | rules met |
+|---|---|---|---|---|---|---|
+| C0 (old estimator) | 2.32e-2 | 2.01e-2 | 0.0556 | 0 | 1.8e-2 | P3 |
+| C1k4 | 2.97e-2 | 3.05e-2 | 0.0443 | 0 | 3.0e-2 | P3 |
+| C1k5 (free 5-term fit) | 1.36e-2 | 5.8e-5 | 0.0500 | 21 | 3.0e-2 | P2, P3 |
+| **C1k6** | **8.06e-3** | 1.33e-3 | 0.0493 | 9 | 7.2e-3 | P1, P2, P3 |
+| C1k7 | 1.74e-2 | 1.96e-2 | 0.0406 | 21 | 7.2e-2 | P3 |
+| C2k4 | 1.78e-2 | 9.04e-3 | 0.0483 | 0 | 2.0e-2 | P2, P3 |
+| **C2k5** | **9.56e-3** | 9.8e-4 | 0.0495 | 9 | 1.1e-2 | P1, P2, P3 |
+| C2k6 | 1.52e-2 | 1.49e-2 | 0.0429 | 21 | 5.4e-2 | P3 |
+| C3k4 | 1.23e-2 | 3.44e-3 | 0.0491 | 0 | 1.4e-2 | P2, P3 |
+| C3k5 | 1.35e-2 | 1.05e-2 | 0.0450 | 20 | 3.5e-2 | P3 |
+| C4 (cross-validated order) | 2.59e-2 | 2.52e-2 | 0.0448 | 0 | 3.0e-2 | P3 |
+| C5 (stack of k = 4, 5, 6) | 1.64e-2 | 1.05e-2 | 0.0479 | 0 | 1.6e-2 | P3 |
+| C6 (Padé [3/3]) | 1.22e-2 | 9.08e-3 | 0.0491 | 0 | 1.3e-2 | P2, P3 |
+| C7 (empirical Bayes, degree 9) | 1.29e-2 | 3.32e-3 | 0.0488 | 0 | 1.8e-3 | P2, P3 |
+
+The free 5-term fit (C1k5) recovers the T1 plants to 5.8×10⁻⁵ because they are 5-term models, and misses the
+out-of-class plants by 1.4×10⁻².
+
+**The error is truncation bias, not noise** (`--stage=bias`, `mu_inf2_bias.log`, on the nine weighted T2, T4 and T5 plants).
+For C1k6 and C2k5 the noiseless draw is off by up to 7.1×10⁻³ and 8.6×10⁻³, the mean of the 20 noisy draws differs from
+the noiseless one by at most 1.6×10⁻⁴ and 1.1×10⁻⁴, and the spread is at most 6.0×10⁻⁴. Noise matters more for the
+higher orders (spread 6.2×10⁻³ for C1k7) and for C4, whose chosen order changes from draw to draw (mean shifts by
+5.2×10⁻³). The bias is largest on T2 at the ends of the range, and it pulls toward −1: C1k6 returns −0.984, −0.998 and
+−1.013 on T2 at L0 = −0.98, −1.00 and −1.02. The bars (neighbor-order range plus twice the noise) are about as large as
+that bias, so they cover 9 of 21 draws on the worst plant. A 30 times larger noise (mutation `noise_x30`) moves the C1k6
+error from 8×10⁻³ to 4.7×10⁻². No bias correction pivoting on −1 was tried, because −1 is the conjecture.
+
+### 12.2 Round 2: R1 to R4 and the held-out plants, `mu_inf2_plants_round2.log`
+
+| candidate | fit | bar | P1 | P2 | P3 | cover | bar | P4 | P6 (V1 to V3) |
+|---|---|---|---|---|---|---|---|---|---|
+| R1 | C1k6 | 2 × range + 2σ | 8.06e-3 | 1.33e-3 | 0.0493 | 21 | 1.3e-2 | **fail** | 1.15e-2 **fail** |
+| R2 | C2k5 | 2 × range + 2σ | 9.56e-3 | 9.8e-4 | 0.0495 | 21 | 2.1e-2 | **fail** | 1.29e-2 **fail** |
+| R3 | C1k6 | fixed 0.01 | 8.06e-3 | 1.33e-3 | 0.0493 | 21 | 1.0e-2 | ok | 1.15e-2 **fail** |
+| R4 | C2k5 | fixed 0.01 | 9.56e-3 | 9.8e-4 | 0.0495 | 21 | 1.0e-2 | ok | 1.29e-2 **fail** |
+
+R3 and R4 pass P1 to P5. Their bar was set from the plants they are graded on, so P4 holds by construction. They fail
+the held-out plants P6 by 15 % and 29 % of the limit. The failing plants are V1 (t^{3/2}) and V3 (t^{5/2}, t² ln(1/t))
+at L0 = −1.02 (1.1×10⁻² for C1k6), and the −0.98 plants at 6.6×10⁻³ to 7.3×10⁻³; V2 (a pole) is recovered to 2.2×10⁻³.
+The limit of 0.01 was not changed. The held-out round-1 candidates all fail too (C1k6 1.15e-2, the best of them).
+
+### 12.3 Range stage: what D range would pass, `mu_inf2_range.log`, `mu_inf2_range_v.log`
+
+The 24 plants of §3 are fitted to the real records and evaluated at added D (G1: 75, 85, 100; G2: G1 and 125, 150;
+G3: G2 and 175, 200, 215). The added records carry σ = 8×10⁻⁶ (σ_hi) or 10⁻⁷ (σ_lo). Columns: P1, P2 worst errors, cover
+and median bar of P4, then the worst error on the 15 held-out plants (P6, limit 0.01). `mu_inf2_range_v.log` was added
+after `mu_inf2_range.log` ran, so P6 here is post hoc and was not part of the design of §11. At G0 both stages reproduce
+the numbers of 12.1 and 12.2 (C1k6: 8.06e-3 and 1.1e-2).
+
+| noise | grid | records | C1k6 P1 / P2 | cover / bar | P6 | C2k5 P1 / P2 | cover / bar | P6 |
+|---|---|---|---|---|---|---|---|---|
+| σ_hi | G0 | 11 | 8.1e-3 / 1.3e-3 | 9 / 7.2e-3 | 1.1e-2 | 9.6e-3 / 9.8e-4 | 9 / 1.1e-2 | 1.3e-2 |
+| σ_hi | G1 | 14 | 6.5e-3 / 4.1e-4 | 18 / 7.1e-3 | 9.1e-3 | 7.7e-3 / 3.4e-4 | 21 / 1.1e-2 | 1.0e-2 |
+| σ_hi | G2 | 16 | 5.2e-3 / 1.3e-4 | 20 / 5.7e-3 | 7.6e-3 | 6.1e-3 / 1.1e-4 | 21 / 8.9e-3 | 8.5e-3 |
+| σ_hi | G3 | 19 | 4.3e-3 / 4.3e-5 | 0 / 3.8e-3 | 6.5e-3 | 5.1e-3 / 3.7e-5 | 21 / 5.9e-3 | 7.2e-3 |
+| σ_lo | G1 | 14 | 6.3e-3 / 1.0e-4 | 21 / 7.1e-3 | 8.9e-3 | 7.6e-3 / 9.3e-5 | 21 / 1.1e-2 | 1.0e-2 |
+| σ_lo | G2 | 16 | 5.1e-3 / 4.6e-5 | 21 / 5.7e-3 | 7.5e-3 | 6.1e-3 / 3.4e-5 | 21 / 8.9e-3 | 8.5e-3 |
+| σ_lo | G3 | 19 | 4.3e-3 / 2.5e-5 | 0 / 3.8e-3 | 6.5e-3 | 5.0e-3 / 1.9e-5 | 21 / 5.9e-3 | 7.2e-3 |
+
+Reading, with every threshold as pre-registered:
+- Both C1k6 and C2k5 meet P1 to P4 and P6 from **G2, records out to D = 150**, for either noise.
+- With σ_lo, C1k6 already does at G1 (out to D = 100). C2k5 does not at G1: its median bar is 1.1×10⁻², over 0.01.
+- At G3 only C2k5 does. The C1k6 bar shrinks faster than its bias and covers 0 of 21 draws on some plant. Coverage is not
+  monotone in D, so a longer grid does not by itself give a calibrated bar.
+- C6 (Padé) returns spurious poles on some grids (worst error 5.6 on the held-out plants at G2 σ_hi). It is not usable.
+
+This is a statement about the estimator and the plants. The plants are the same analytic models continued to larger D,
+and the added records are assumed to follow the noise model. It does not show that such records exist or have that
+noise, and it does not show that the real μ(D) has one of the plant forms.
+
+**So the answer to "which D range?":** on D = 16.76 to 70.5 the pre-registered rules are not met by any candidate. With
+records out to D = 150 (five more than here) both C1k6 and C2k5 meet them, and with records out to D = 100 at the
+smoothness of the D ≤ 60 records C1k6 does. #32's D ≥ 75 records are the ones this needs.
+
+### 12.4 Checks and mutations
+
+| check | result |
+|---|---|
+| E1, exact recovery of the noiseless T1 plants by the k = 5 fit | 2.33e-14, PASS |
+| M1, 50-digit against float64 weights | worst 8.9e-12 (round 1), 8.6e-13 (round 2), PASS |
+| the final script reproduces round 1 (`mu_inf2_plants.log`) and round 2 (`mu_inf2_plants_round2.log`) | round 1: the diff is the header line and the last two lines (labels). Round 2: identical to the gate run's copy |
+| the range stage and its supplement at G0 reproduce rounds 1 and 2 | yes (see 12.3) |
+| the gate: `--stage=real --candidate=R3` | refused, exit 1, no estimate printed (`mu_inf2_real_gate.log`) |
+
+Each mutation was run on the final script. `run_mut.sh` writes `mut/plants_r<round>_<mutation>.log` and the exits to
+`mut/exits.txt`; the `mut/` folder is in RAW (`I33-rpi5/mut`), not in this repository. All nine exit 1. Because the unmutated test also fails, the exit alone proves nothing, so each row names
+the column that moved against the unmutated run:
+
+| mutation | rule | unmutated | mutated |
+|---|---|---|---|
+| `bias_est` (round 1) | P1, P2, P3 on C1k6 | 8.1e-3, 1.3e-3, 0.0493 | 2.8e-2, 2.1e-2, 0.0293 |
+| `bias_est` (round 2) | P1 on R3 | 8.1e-3 | 2.8e-2 |
+| `noise_x30` | P1 on C1k6 | 8.1e-3 | 4.7e-2 |
+| `shift_plant` | P1 on C1k6 | 8.1e-3 | 3.6e-2 |
+| `no_shift` | P3, all candidates | about 0.05 | 0.0000 |
+| `bar_x001` (round 1) | cover on C1k5 | 21 | 0 |
+| `bar_x001` (round 2) | P4 on R3 | ok, cover 21 | cover 0, fails |
+| `perturb_w` | M1 | PASS | FAIL on 9 candidates |
+| `free_exponent` | E1 | 2.3e-14 | 1.7e-2, FAIL |
+
+Not exercised: the accept path of the real-data gate, because no candidate passes; the range stage's own code, beyond
+the G0 reproduction above.
+
+### 12.5 Departures from the plan, and slips
+
+- **Range grids.** §7 named D = 75 to 200. §11, written before the stage ran, replaced them with G1 to G3, and that is
+  what ran.
+- **`mu_inf2_range_v.log`** is a post hoc supplement (12.3). The stage was added after the range results were read.
+- **`--stage=bias`** was added after the round-1 and round-2 results. It prints a table and has no pass rule.
+- **A stage-diagnose print line** ("largest difference") never prints. It is not used for any number.
+- **A killed mutation loop.** An earlier `run_mut.sh` was ended by a stray `pkill` and its logs were moved to the Trash.
+  All nine mutation runs above are from the final script.
+- **Not done:** the real-data run (nothing passed), and a bias correction pivoting at −1 (it would assume the answer).

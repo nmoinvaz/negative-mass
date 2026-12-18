@@ -539,6 +539,21 @@ Two things are reported but not used:
 way. The inner Stokes problem (§1.5, #34) gives −1.0020 ± 0.0026; μ(D) from D ≥ 74, which needs a pinned or quad-double
 test-field determinant, is the other test.
 
+**Update 2026-12-17 (#33): a second estimator was designed and still fails.** The design, the pass rules and every
+candidate with its planted results are in [`wormhole_next/mu_inf2.md`](wormhole_next/mu_inf2.md), written and committed
+before any new estimator ran. The plants now include out-of-class forms (t² ln(1/t), a pole, t^{5/2}), each refitted to the
+real records, and held-out forms (t^{3/2}, a second pole, a mixed set), with noise like the data's (10⁻⁷ below D = 62,
+8×10⁻⁶ above). The limit for each plant is within ±0.01.
+
+| round | candidates | outcome |
+|---|---|---|
+| 1 | 14: fixed-order fits, cross-validated order, stacking, Padé, empirical Bayes | none passes. Two (all records with 6 terms, D ≥ 20 with 5 terms) keep every limit within 0.0081 and 0.0096, but their error bars cover only 9 of 21 draws on some plant |
+| 2 | 4: those two with two other bars | none passes. A fixed bar of 0.01 passes the first five rules, and the held-out plants then miss by 0.0115 and 0.0129 |
+
+The errors are truncation bias, not noise. The real records were not used and no μ∞ is quoted. With added records out to
+D = 150 both candidates meet every rule on the plants (the 6-term fit already at D = 100 if the added records are as smooth
+as the D ≤ 60 ones); that is the range #32's D ≥ 75 states would have to supply. μ∞ = −1 stays a conjecture and §1's line stands.
+
 ### 6.5 What step 2 settles, and what remains
 
 **Settled (numerical evidence).**
