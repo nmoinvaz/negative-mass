@@ -300,7 +300,7 @@ def main():
     print("rows (D, source, eps2*, error, e_task = eps2* (D - 2)^2, sigma):")
     for r in rows:
         print(f"     D {r['D']:3d} {r['src']}: eps2* = {r['eps2']:.10g} +- {r['err']:.2e}; e_task = {r['y']:.8f} +- "
-              f"{r['sig']:.2e}")
+              f"{r['sig']:.2e}; (e_task - 1 + u)/u^2 = {(r['y'] - 1 + r['u']) / r['u'] ** 2:+.4f}")
     newD = {r["D"] for r in rows if r["src"] == "new"}
     fitrows = [r for r in rows if r["src"] == "new" or r["D"] not in newD]
     print(f"fit rows: {', '.join(f'{r['D']}{r['src'][0]}' for r in fitrows)} (an old reading is left out of the fits "
