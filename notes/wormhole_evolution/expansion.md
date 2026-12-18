@@ -225,7 +225,8 @@ CT as declared requires the event times at the two h to agree within 4√2 h: me
 run after the runs of record, `runs/extra/`) gives 0.0263, a ratio of 2.8 between successive differences; its pair with the second h is also outside 4√2 h (0.020). The collapse and the mass at the horizon are robust; the event time of the D = 5 normal pulse
 converges slowly. [ct_convergence.md](ct_convergence.md) (#231) runs h = 0.00707 … 0.00011: the first trapped cell sits on a lattice of √2 h in t, the interpolated time has ratios 3.11, 3.67, 3.91, 3.98, 4.01, and the
 slow convergence is a pre-asymptotic term, not a different order. CT is reported as not met at the declared h.
-S(+0.05) and S(−0.05) have the same E₀ = −0.012 (D = 4) and opposite fates: for this φ-Gaussian family E₀ does not set the fate (the sign of the overlap with the unstable mode does). #39's F1 note on [SH02]'s sign rule concerned the derivative-form pulse.
+S(+0.05) and S(−0.05) have the same E₀ = −0.012 (D = 4) and opposite fates: for this φ-Gaussian family E₀ does not set the fate (the sign of the overlap with the unstable mode does). #39's F1 note on [SH02]'s sign rule concerned the derivative-form pulse. *Note from #42:* with [SH02]'s (3.3) at x⁺ = 20, E₀(+0.05) = −0.01159 and E₀(−0.05) = −0.01212, equal
+only to 4.4 %; the E₀ above is the edge mass at x⁺ = X, a different quantity ([second_window.md](second_window.md) §12.5).
 
 ## Mutations
 

@@ -341,3 +341,23 @@ python3 second_window.py late --fam=F --h=h --raw=$RAW
 
 Wall clock on rpi5-ubuntu, 2026-12-17 19:36 to 20:31 (`logs/queue.log`), per family: scans 59 to 81 s at h = 0.01 and 169 to
 253 s at h = 0.005; late checks 153 to 158 s at h = 0.01 and 641 to 659 s at h = 0.005.
+
+## 13. Review (coordinator, 2026-12-17)
+
+Merged as 42bff28 from `wip/i42-second-window` 6644839: four commits under the project's usual author, the files this
+task names. The design commit 5ad02d4 precedes the code (b0f39d2) and every run of record (from 19:36).
+
+Rerun on the Mac (`.venv`, one thread, `nice -n 10`), from this directory, against RAW `I42-rpi5` at 85d38cc10:
+
+| command | exit | against the stored output |
+|---|---|---|
+| `second_window.py controls` (34 s) | 0, 11 of 11 pass | equal but for C3's bracket: lo = 1.188416331388e-05 here, 1.188416329569e-05 on the Pi, #40's stored 1.188416335935e-05 (all within the declared 1e-13) |
+| `second_window.py analyze --raw=<RAW>/I42-rpi5` | 0, 13 of 13 pass | equal; the 450-row map equals `second_window_map.csv` byte for byte |
+| `second_window.py analyze --raw=<RAW>/I42-rpi5 --mutate=flip_first` | 0 | A5 fails and the run reports the mutation as fired, as in `analyze_mutations.log` |
+
+- C3's bracket moves by 2e-14 between machines, which is §12.5 item 2's cross-machine difference.
+- A mutated `analyze` exits 0 when its named checks fire, although a check failed. The unmutated run exits 1 on any
+  failure, so the gate holds; the convention differs from scripts whose mutated run exits 1.
+- Two commit titles do not follow the conventional form (b0f39d2 and e59a7af use a `second_window:` prefix), and
+  e59a7af's is 81 characters.
+- §12.5 item 1 (E₀ against #213) is now pointed to from `expansion.md`'s E₀ paragraph.
