@@ -1,0 +1,58 @@
+# python3 -u large_l_rate.py, then each --mutate=, from phase2/dg_proof (mac, Apple M5, 2026-12-17; Python 3.14.7, sympy 1.14.0, mpmath 1.3.0)
+
+== closed forms (u = I0(2 sqrt s), w = sqrt(s) I1(2 sqrt s), s = rho/2) ==
+   X_inf = (s*(s + 3)) u + (-4*s) w
+   X_1   = (s**2*(s - 3)) u + (-s*(s - 3)*(s + 3)/3) w
+PASS  C1 theta algebra gives X_inf = s(s+3) u - 4 s w
+PASS  C2 closed-form X_1 equals d/deps of the product formula, exactly, rho^1 .. rho^40  (mismatch at [])
+
+== coefficients ==
+   rho_*   = 8.485700967373530340930501   N_inf'(rho_*)   = -5.60190003762313   nu(rho_*)   = 19.693400318593
+   rho_neg = 9.635989442586144020696158   Psi_inf'(rho_neg) = 33523.3424356109   Psi_1(rho_neg) = -195755.959322011
+   a1 = 3.5154858505738144323
+   b1 = 5.8393926470191270717
+PASS  C3 a1 and b1 round to RESULTS.md §4.3's 3.515486 and 5.839393  (3.515486, 5.839393)
+PASS  C3b rho_* and rho_neg equal Theorem L's 8.485700967373530 and 9.635989442586144
+
+== C4: direct roots at large l, remainder R = ((c r - rho) c - coefficient) c ==
+        l     (c r_* - rho_*) c      R_*           (c r_neg - rho_neg) c   R_neg
+       1000      3.51548025937   -5.596785786      5.83938388343   -8.772334789
+      10000      3.51548579461   -5.596794693       5.8393925593   -8.772347551
+     100000      3.51548585001   -5.596794782      5.83939264614   -8.772347679
+    1000000      3.51548585057   -5.596794783      5.83939264701    -8.77234768
+   10000000      3.51548585057   -5.596794783      5.83939264702    -8.77234768
+PASS  C4a (c r - rho) c at l = 1e5, 1e6, 1e7 equals threshold_isolation_output.txt's F table (6 decimals)
+PASS  C4b the remainders R_* and R_neg settle: successive differences shrink at every step, |R| < 100  (R_* diffs ['8.91e-6', '8.92e-8', '8.92e-10', '8.92e-12'], R_neg diffs ['1.28e-5', '1.28e-7', '1.28e-9', '1.28e-11'])
+
+all checks passed
+exit 0
+
+# --mutate=coef
+PASS  C1 theta algebra gives X_inf = s(s+3) u - 4 s w
+FAIL  C2 closed-form X_1 equals d/deps of the product formula, exactly, rho^1 .. rho^40  (mismatch at [1, 3, 4, 5, 6])
+FAIL  C3 a1 and b1 round to RESULTS.md §4.3's 3.515486 and 5.839393  (-1.100471, 25.6199)
+PASS  C3b rho_* and rho_neg equal Theorem L's 8.485700967373530 and 9.635989442586144
+PASS  C4a (c r - rho) c at l = 1e5, 1e6, 1e7 equals threshold_isolation_output.txt's F table (6 decimals)
+FAIL  C4b the remainders R_* and R_neg settle: successive differences shrink at every step, |R| < 100  (R_* diffs ['4.57e+8', '4.57e+10', '4.57e+12', '4.57e+14'], R_neg diffs ['1.96e+9', '1.96e+11', '1.96e+13', '1.96e+15'])
+FAILED: C2 closed-form X_1 equals d/deps of the product formula, exactly, rho^1 .. rho^40, C3 a1 and b1 round to RESULTS.md §4.3's 3.515486 and 5.839393, C4b the remainders R_* and R_neg settle: successive differences shrink at every step, |R| < 100
+exit 1
+
+# --mutate=nz
+PASS  C1 theta algebra gives X_inf = s(s+3) u - 4 s w
+PASS  C2 closed-form X_1 equals d/deps of the product formula, exactly, rho^1 .. rho^40  (mismatch at [])
+FAIL  C3 a1 and b1 round to RESULTS.md §4.3's 3.515486 and 5.839393  (3.515486, 3.670115)
+PASS  C3b rho_* and rho_neg equal Theorem L's 8.485700967373530 and 9.635989442586144
+PASS  C4a (c r - rho) c at l = 1e5, 1e6, 1e7 equals threshold_isolation_output.txt's F table (6 decimals)
+FAIL  C4b the remainders R_* and R_neg settle: successive differences shrink at every step, |R| < 100  (R_* diffs ['8.91e-6', '8.92e-8', '8.92e-10', '8.92e-12'], R_neg diffs ['2.15e+8', '2.15e+10', '2.15e+12', '2.15e+14'])
+FAILED: C3 a1 and b1 round to RESULTS.md §4.3's 3.515486 and 5.839393, C4b the remainders R_* and R_neg settle: successive differences shrink at every step, |R| < 100
+exit 1
+
+# --mutate=a1
+PASS  C1 theta algebra gives X_inf = s(s+3) u - 4 s w
+PASS  C2 closed-form X_1 equals d/deps of the product formula, exactly, rho^1 .. rho^40  (mismatch at [])
+PASS  C3 a1 and b1 round to RESULTS.md §4.3's 3.515486 and 5.839393  (3.515486, 5.839393)
+PASS  C3b rho_* and rho_neg equal Theorem L's 8.485700967373530 and 9.635989442586144
+PASS  C4a (c r - rho) c at l = 1e5, 1e6, 1e7 equals threshold_isolation_output.txt's F table (6 decimals)
+FAIL  C4b the remainders R_* and R_neg settle: successive differences shrink at every step, |R| < 100  (R_* diffs ['0.099', '9.9', '990.0', '9.9e+4'], R_neg diffs ['1.28e-5', '1.28e-7', '1.28e-9', '1.28e-11'])
+FAILED: C4b the remainders R_* and R_neg settle: successive differences shrink at every step, |R| < 100
+exit 1

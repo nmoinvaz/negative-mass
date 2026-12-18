@@ -16,6 +16,7 @@ Scripts are in this directory. Each `X.py` writes `X_output.txt`.
 | `kappa_c_threshold.py` | κ_c closed form against dg_spectrum; Sturm/Descartes root isolation of N for l = 2..50 |
 | `closed_form_F.py` | partial-fraction structure of the E = 0 solution, l = 2..15 |
 | `large_l_limit.py` | l → ∞ limit (Bessel closed form), ρ_* and ρ_neg |
+| `large_l_rate.py` | #107: closed forms of the 1/c coefficients a₁, b₁ (§4.3), with direct roots to l = 10⁷ and three mutations in its output |
 | `numeric_check.py` | numerical spectra at l = 9, 10, plus 108 truncated cases at l = 6, 8, 10 |
 | `rescaled.py` | module: the rescaled coefficients a_n(ε) of §4.1 and exact rational interval arithmetic (series plus tail enclosure) |
 | `vhat_structure.py` | Theorem 3 (§4.2): V_Z > 0 and V_Z′ < 0 beyond r_s, the quadratic form Ψ, planted toy, zero counts |
@@ -260,6 +261,24 @@ For every l = 2..3000 (interval separation of consecutive brackets):
 So the old "9/l²" is l²·r_neg seen at moderate l, approaching 9.636 slowly from below, and it is non-monotone only below l = 5. Sparse larger l
 (refined to 10⁻²²): (c·r_* − ρ_*)·c = 3.515486 and (c·r_neg − ρ_neg)·c = 5.839393 at l = 10⁷, so c·r_* ≈ ρ_* + 3.5155/c and
 c·r_neg ≈ ρ_neg + 5.8394/c (*numerical evidence* for the coefficients, *proved* as bounds in 4.4–4.5).
+
+**The coefficients in closed form** (#107, `large_l_rate.py`, `large_l_rate_output.txt`). With ε = 1/c, X = X_∞ + εX₁ + O(ε²)
+and, with s = ρ/2, u = I₀(2√s), w = √s I₁(2√s),
+
+  X₁ = s(s − 3)[s u − (s + 3) w/3],  ν = X₁ − (ρ − 6)X₁′,
+
+so that N_l = N_∞ + εν + O(ε²) (the ν of 4.5). The coefficients are those of a simple root moved at first order,
+
+  a₁ = ν(ρ_*)/|N_∞′(ρ_*)| = 19.693400318593/5.60190003762313 = 3.5154858505738…,
+  b₁ = −Ψ₁(ρ_neg)/Ψ_∞′(ρ_neg) = 195755.959322011/33523.3424356109 = 5.8393926470191…,
+
+with Ψ₁ = ρ³N_∞² + 4ρ²N_∞ν − ρ³X_∞² − 8N_Z⁰X_∞X₁ the ε-derivative of Ψ. X₁ is *checked symbolically*: its Taylor
+coefficients equal the ε-derivative of 4.1's product formula exactly through ρ⁴⁰. That a₁ and b₁ are the coefficients
+of the 1/c terms is *numerical evidence*: direct roots of N_l and Ψ_l at 90 digits for l = 10³ … 10⁷ give (c·r − ρ)·c
+equal to them to 11 digits at l = 10⁶ and 10⁷, and #2's table above at l = 10⁵, 10⁶, 10⁷, and the remainders
+((c·r − ρ)·c − a₁)·c and ((c·r − ρ)·c − b₁)·c settle at −5.5967948 and −8.7723477, their changes falling 100-fold per
+decade of l. A coefficient changed in X₁, the 2ε of N_Z dropped, or a₁ moved by 10⁻⁹ each fails (the output's three
+mutations). ν(ρ_*) = 19.69 is consistent with 4.5's ν ≥ 19.61 on the N window.
 
 ### 4.4 Theorem L: the limits, with a rate
 
