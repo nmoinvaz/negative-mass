@@ -3,7 +3,11 @@
 
     python3 mu_inf2.py --stage=noise [--mutate=bump_point]
     python3 mu_inf2.py --stage=diagnose
-    python3 mu_inf2.py --stage=plants [--mutate=...]
+    python3 mu_inf2.py --stage=plants [--round=1|2] [--mutate=...]
+    python3 mu_inf2.py --stage=range
+    python3 mu_inf2.py --stage=range_v
+    python3 mu_inf2.py --stage=bias
+    python3 mu_inf2.py --stage=real --candidate=<id> [--mutate=skip_gate]
 
 This file holds the stages in the order they were written. The design and pass criteria are in mu_inf2.md.
 
@@ -78,9 +82,16 @@ def stage_noise(mutate):
     return 0 if ok else 1
 
 
+EXT_SIGMA = None  # sigma of records beyond the real grid (D > 71), set by the range stage only
+
+
 def sigma_of(D):
-    """the noise model: NOISE_LO below D_SPLIT, NOISE_HI above"""
-    return np.where(np.asarray(D) < D_SPLIT, NOISE_LO, NOISE_HI)
+    """the noise model: NOISE_LO below D_SPLIT, NOISE_HI above; records beyond the real grid take EXT_SIGMA"""
+    D = np.asarray(D)
+    s = np.where(D < D_SPLIT, NOISE_LO, NOISE_HI)
+    if EXT_SIGMA is not None:
+        s = np.where(D > 71.0, EXT_SIGMA, s)
+    return s
 
 
 def wls(A, y, sig):
@@ -100,7 +111,13 @@ FAMILY = {
     "T4": [lambda t: t, lambda t: t ** 2, lambda t: t ** 3, lambda t: t ** 4, lambda t: t ** 3 / (1 + t / POLE_T)],
     "T5": [lambda t: t, lambda t: t ** 2, lambda t: t ** 3, lambda t: t ** 4, lambda t: t ** 2.5],
 }
+FAMILY.update({
+    "V1": [lambda t: t, lambda t: t ** 2, lambda t: t ** 3, lambda t: t ** 4, lambda t: t ** 1.5],
+    "V2": [lambda t: t, lambda t: t ** 2, lambda t: t ** 3, lambda t: t ** 4, lambda t: t ** 3 / (1 + t / 0.06)],
+    "V3": [lambda t: t, lambda t: t ** 2, lambda t: t ** 3, lambda t: t ** 2.5, lambda t: t ** 2 * np.log(1 / t)],
+})
 LIMITS = (-0.98, -1.00, -1.02)
+V_LIMITS = (-0.98, -0.99, -1.00, -1.01, -1.02)
 FORCED = 1e-3  # the non-class term, when forced, is +-FORCED at the lowest D
 
 
@@ -190,6 +207,37 @@ def plant_set(D, y):
     return out
 
 
+def plant_eval(fam, L0, D0, y0, sig0, Dnew):
+    """the plant of (fam, L0) fitted to the real records (D0, y0), evaluated at Dnew"""
+    cols0 = np.stack([f(1.0 / (D0 - 2.0)) for f in FAMILY[fam]], 1)
+    c = wls(cols0, y0 - L0, sig0)
+    colsn = np.stack([f(1.0 / (Dnew - 2.0)) for f in FAMILY[fam]], 1)
+    return L0 + colsn @ c
+
+
+def plant_set_ext(D0, y0, Dnew):
+    """the 24 plants of plant_set, evaluated at Dnew, and the T3 control"""
+    sig0 = sigma_of(D0)
+    out = {}
+    for fam in ("T1", "T2", "T4", "T5"):
+        for rule in ("w", "u"):
+            for L0 in LIMITS:
+                s0 = sig0 if rule == "w" else np.ones_like(sig0)
+                out[f"{fam}{rule}@{L0:+.2f}"] = (fam, L0, plant_eval(fam, L0, D0, y0, s0, Dnew))
+    m = plant_eval("T1", -1.00, D0, y0, sig0, Dnew)
+    return out, (-1.00 + SHIFT, m + SHIFT)
+
+
+def plant_set_v(D, y):
+    """the 15 held-out plants (families V1 to V3, five limits, weighted fit)"""
+    sig = sigma_of(D)
+    out = {}
+    for fam in ("V1", "V2", "V3"):
+        for L0 in V_LIMITS:
+            out[f"{fam}w@{L0:+.2f}"] = (fam, L0, plant(fam, L0, D, y, sig))
+    return out
+
+
 def control(D, y, shift):
     """T3: the T1w model at -1.00, shifted by `shift` at every point; its truth is -1.00 + shift"""
     m = plant("T1", -1.00, D, y, sigma_of(D))
@@ -224,6 +272,11 @@ class Lin:
 
     def L(self, y):
         return float(self.w @ y[self.sel])
+
+    def chi2(self, y):
+        """chi^2 of the fit to the records it used, and its degrees of freedom"""
+        yy = y[self.sel]
+        return float((((yy - self.H @ yy) / self.s) ** 2).sum()), int(self.sel.sum()) - (self.k + 1)
 
     def loo(self, y):
         yy = y[self.sel]
@@ -372,6 +425,24 @@ def candidates():
     return c
 
 
+def fixed_order_x(start, k, factor=1.0, fixed=None):
+    """a fixed-order fit with a bar of factor times the neighbor-order range plus twice the noise, or a fixed bar"""
+    def f(D, y):
+        c = lin(D, start, k)
+        m = int(c.sel.sum())
+        Lk = c.L(y)
+        rng = max([abs(Lk - lin(D, start, j).L(y)) for j in nbr_orders(m, k)] or [0.0])
+        return Lk, (fixed if fixed is not None else factor * rng + 2 * c.sigL)
+    return f
+
+
+def candidates2():
+    return {"R1": fixed_order_x(0.0, 6, factor=2.0), "R2": fixed_order_x(20.0, 5, factor=2.0),
+            "R3": fixed_order_x(0.0, 6, fixed=0.01), "R4": fixed_order_x(20.0, 5, fixed=0.01)}
+
+
+BASE_OF = {"R1": "C1k6", "R2": "C2k5", "R3": "C1k6", "R4": "C2k5"}
+
 LINEAR = [(f"C1k{k}", 0.0, k) for k in (4, 5, 6, 7)] + [(f"C2k{k}", 20.0, k) for k in (4, 5, 6)] + \
          [(f"C3k{k}", 30.0, k) for k in (4, 5)]
 
@@ -385,14 +456,11 @@ def draws(clean, sig, index, noise_scale):
     return out
 
 
-def run_plants(D, y, names, mutate):
-    """for every candidate: per plant arrays of estimate and bar over the draws, and the control"""
+def run_plants(D, plants_, ctrl, names, mutate, seed0=SEED):
+    """for every candidate: per plant arrays of estimate and bar over the draws, and the control (if any)"""
     sig = sigma_of(D)
-    plants_ = plant_set(D, y)
     nscale = 30.0 if mutate == "noise_x30" else 1.0
-    cands = candidates()
-    ctrl_shift = 0.0 if mutate == "no_shift" else SHIFT
-    ctrl_truth, ctrl_clean = control(D, y, ctrl_shift)
+    cands = {**candidates(), **candidates2()}
     results = {}
     for cid in names:
         f = cands[cid]
@@ -400,23 +468,24 @@ def run_plants(D, y, names, mutate):
         for ip, (pname, (fam, L0, clean)) in enumerate(plants_.items()):
             truth = L0 + (0.03 if mutate == "shift_plant" and fam == "T2" else 0.0)
             Ls, bars = [], []
-            for yy in draws(clean, sig, ip, nscale):
+            for yy in draws(clean, sig, ip + seed0 - SEED, nscale):
                 try:
                     L, bar = f(D, yy)
-                except Exception as exc:  # a failed fit counts as a failure of the rules
+                except Exception:  # a failed fit counts as a failure of the rules
                     L, bar = float("nan"), float("nan")
                 Ls.append(L + (0.02 if mutate == "bias_est" else 0.0))
                 bars.append(bar * (0.01 if mutate == "bar_x001" else 1.0))
             res[pname] = (fam, truth, np.array(Ls), np.array(bars))
-        Ls, bars = [], []
-        for yy in draws(ctrl_clean, sig, len(plants_), nscale):
-            try:
-                L, bar = f(D, yy)
-            except Exception:
-                L, bar = float("nan"), float("nan")
-            Ls.append(L + (0.02 if mutate == "bias_est" else 0.0))
-            bars.append(bar)
-        res["T3"] = ("T3", ctrl_truth, np.array(Ls), np.array(bars))
+        if ctrl is not None:
+            Ls, bars = [], []
+            for yy in draws(ctrl[1], sig, len(plants_) + seed0 - SEED, nscale):
+                try:
+                    L, bar = f(D, yy)
+                except Exception:
+                    L, bar = float("nan"), float("nan")
+                Ls.append(L + (0.02 if mutate == "bias_est" else 0.0))
+                bars.append(bar)
+            res["T3"] = ("T3", ctrl[0], np.array(Ls), np.array(bars))
         results[cid] = res
     return results
 
@@ -478,32 +547,52 @@ def verdict(res):
     return dict(w1=w1, w2=w2, seen=seen, mincover=min(cover), maxmedbar=max(medbar), P1=p1, P2=p2, P3=p3, P4=p4)
 
 
-def stage_plants(mutate):
+def table_row(cid, v):
+    flag = lambda b: "ok" if b else "--"
+    return (f"{cid:6s} {v['w1']:9.2e} {v['w2']:9.2e} {v['seen']:8.4f} {v['mincover']:5d} {v['maxmedbar']:8.1e}   "
+            f"{flag(v['P1'])} {flag(v['P2'])} {flag(v['P3'])} {flag(v['P4'])} {flag(v['P5'])}")
+
+
+HEADER = (f"{'cand':6s} {'P1 worst':>9s} {'P2 worst':>9s} {'P3 seen':>8s} {'cover':>5s} {'med bar':>8s}   P1 P2 P3 P4 P5")
+
+
+def worst_error(res):
+    w = 0.0
+    for n, (fam, L0, L, bar) in res.items():
+        e = np.abs(L - L0)
+        if np.isnan(e).any():
+            return float("nan")
+        w = max(w, float(e.max()))
+    return w
+
+
+LAST = {}
+
+
+def stage_plants(mutate, rnd=1):
     D, y = data()
-    cands = candidates()
-    names = list(cands)
-    print(f"planted test: {len(plant_set(D, y))} plants + the T3 control, {NDRAW} draws each "
+    names = list(candidates()) if rnd == 1 else list(candidates2())
+    plants_ = plant_set(D, y)
+    print(f"planted test, round {rnd}: {len(plants_)} plants + the T3 control, {NDRAW} draws each "
           f"(draw 0 noiseless, seeds {SEED}..), mutation: {mutate or 'none'}")
     ex = exact_recovery(D, y, mutate)
     ok_ex = ex <= 1e-9
     print(f"E1 exact recovery of the noiseless T1 plants by the in-class k = 5 fit: {ex:.2e}  "
           f"{'PASS' if ok_ex else 'FAIL'}")
-    m1 = m1_check(D, y, names, mutate)
+    m1 = m1_check(D, y, names + sorted(set(BASE_OF.get(n, n) for n in names)), mutate)
     bad_m1 = {k: v for k, v in m1.items() if v > 1e-9}
     print("M1 50-digit against float64 weights on the plants: " + ", ".join(f"{k} {v:.1e}" for k, v in m1.items()))
     print(f"M1 {'PASS' if not bad_m1 else 'FAIL ' + str(sorted(bad_m1))}")
-    results = run_plants(D, y, names, mutate)
+    results = run_plants(D, plants_, control(D, y, 0.0 if mutate == "no_shift" else SHIFT), names, mutate)
     print("\nper candidate: worst |error| over the graded out-of-class plants (P1) and the T1 plants (P2), the "
           "smallest |estimate + 1.00| on the T3 control (P3), the fewest covered draws of 21 and the largest median bar (P4)\n")
-    print(f"{'cand':6s} {'P1 worst':>9s} {'P2 worst':>9s} {'P3 seen':>8s} {'cover':>5s} {'med bar':>8s}   P1 P2 P3 P4 P5")
+    print(HEADER)
     rows = {}
     for cid in names:
         v = verdict(results[cid])
-        v["P5"] = bool(m1.get(cid, 0.0) <= 1e-9)
+        v["P5"] = bool(m1.get(BASE_OF.get(cid, cid), 0.0) <= 1e-9)
         rows[cid] = v
-        flag = lambda b: "ok" if b else "--"
-        print(f"{cid:6s} {v['w1']:9.2e} {v['w2']:9.2e} {v['seen']:8.4f} {v['mincover']:5d} {v['maxmedbar']:8.1e}   "
-              f"{flag(v['P1'])} {flag(v['P2'])} {flag(v['P3'])} {flag(v['P4'])} {flag(v['P5'])}")
+        print(table_row(cid, v))
     print("\nper plant, worst |error| over the 21 draws (the T3 control: error against its shifted truth):")
     pn = list(results[names[0]])
     print(f"{'plant':12s} " + " ".join(f"{c:>8s}" for c in names))
@@ -513,16 +602,163 @@ def stage_plants(mutate):
             fam, L0, L, bar = results[cid][p]
             line.append(f"{float(np.abs(L - L0).max()):8.1e}")
         print(f"{p:12s} " + " ".join(line))
-    passing = [c for c in names if all(rows[c][r] for r in ("P1", "P2", "P3", "P4", "P5"))]
+    if rnd == 2:
+        vplants = plant_set_v(D, y)
+        allnames = list(candidates()) + names
+        vres = run_plants(D, vplants, None, allnames, mutate, seed0=SEED + 100)
+        print(f"\nP6, the held-out plants V1 to V3 x {len(V_LIMITS)} limits, worst |error| over the draws (round-1 candidates reported, not graded):")
+        print(f"{'cand':6s} {'worst':>9s} " + " ".join(f"{p.split('w@')[0] + p.split('@')[1]:>9s}" for p in vplants))
+        for cid in allnames:
+            w = worst_error(vres[cid])
+            per = " ".join(f"{float(np.abs(vres[cid][p][2] - vres[cid][p][1]).max()):9.1e}" for p in vplants)
+            print(f"{cid:6s} {w:9.2e} {per}")
+            if cid in rows:
+                rows[cid]["P6"] = bool(w <= 0.01)
+                rows[cid]["w6"] = w
+    need = ("P1", "P2", "P3", "P4", "P5") + (("P6",) if rnd == 2 else ())
+    passing = [c for c in names if all(rows[c][r] for r in need)]
     ok = ok_ex and not bad_m1
-    print(f"\ncandidates passing P1 to P5: {passing or 'none'}")
+    print(f"\ncandidates passing {'/'.join(need)}: {passing or 'none'}")
     if passing:
-        pick = min(passing, key=lambda c: max(rows[c]["w1"], rows[c]["w2"]))
+        pick = min(passing, key=lambda c: max(rows[c]["w1"], rows[c]["w2"], rows[c].get("w6", 0.0)))
         print(f"smallest worst-case error among them: {pick}")
     else:
         ok = False
-    print(f"{'PASS' if ok else 'FAIL'}  planted test")
+    print(f"{'PASS' if ok else 'FAIL'}  planted test, round {rnd}")
+    LAST.update(rows=rows, passing=passing, ok=ok)
     return 0 if ok else 1
+
+
+BAR_KIND = {"R3": "an estimator range calibrated on plants (fixed at the largest plant error, rounded up)",
+            "R4": "an estimator range calibrated on plants (fixed at the largest plant error, rounded up)"}
+DEFAULT_KIND = "an estimator range (the difference to the neighbor orders, scaled as the candidate says) plus twice the propagated noise"
+
+
+def stage_real(cid, mutate):
+    """one run on the real records, only if the candidate passes the planted test of its round, rerun here first"""
+    rnd = 2 if cid.startswith("R") else 1
+    print(f"real-data stage for {cid}: the planted test of round {rnd} runs first\n")
+    stage_plants("bias_est" if mutate == "skip_gate" else "", rnd)
+    if cid not in LAST.get("passing", []):
+        print(f"\nREFUSED: {cid} does not pass the planted test, so it is not applied to the real records")
+        return 1
+    D, y = data()
+    f = {**candidates(), **candidates2()}[cid]
+    L, bar = f(D, y)
+    print(f"\nreal records: {len(D)}, D = {D[0]} to {D[-1]}")
+    print(f"{cid}: mu_inf = {L:+.5f} +- {bar:.5f}")
+    print(f"error bar: {BAR_KIND.get(cid, DEFAULT_KIND)}; it is not a rigorous bound and is calibrated only on the "
+          f"plant families of mu_inf2.md section 3 (and V1 to V3 for round 2)")
+    base = BASE_OF.get(cid, cid)
+    c = {"C1k6": lin(D, 0.0, 6), "C2k5": lin(D, 20.0, 5)}.get(base)
+    if c is not None:
+        chi, dof = c.chi2(y)
+        print(f"fit quality on the real records: chi^2 = {chi:.3g} for {dof} degrees of freedom (noise model of section 2)")
+    print(f"the weighted free 5-term fit on all records (C1k5): {lin(D, 0.0, 5).L(y):+.5f}")
+    print("\nafterwards, the comparisons:")
+    print(f"  #34 gives -1.0020 +- 0.0026; difference {L - (-1.0020):+.5f}, "
+          f"{abs(L + 1.0020) / np.hypot(bar, 0.0026):.2f} of the combined bar")
+    print(f"  mu_inf = -1 lies {'inside' if abs(L + 1.0) <= bar else 'outside'} the interval (distance {L + 1.0:+.5f})")
+    return 0
+
+
+GRIDS = {"G0": [], "G1": [75.0, 85.0, 100.0], "G2": [75.0, 85.0, 100.0, 125.0, 150.0],
+         "G3": [75.0, 85.0, 100.0, 125.0, 150.0, 175.0, 200.0, 215.0]}
+
+
+def stage_range():
+    """the planted test of round 1 on the real grid extended by records of #32's range (mu_inf2.md section 11)"""
+    global EXT_SIGMA
+    D0, y0 = data()
+    names = list(candidates())
+    summary = []
+    for label, ext in (("sigma_hi", NOISE_HI), ("sigma_lo", NOISE_LO)):
+        EXT_SIGMA = ext
+        for g, add in GRIDS.items():
+            if g == "G0" and label == "sigma_lo":
+                continue
+            D = np.concatenate([D0, add])
+            plants_, ctrl = plant_set_ext(D0, y0, D)
+            results = run_plants(D, plants_, ctrl, names, "")
+            print(f"\n=== grid {g} ({len(D)} records, added D = {add}), added records sigma = {ext:.0e} ({label}) ===")
+            print(HEADER[:-9])
+            for cid in names:
+                v = verdict(results[cid])
+                print(f"{cid:6s} {v['w1']:9.2e} {v['w2']:9.2e} {v['seen']:8.4f} {v['mincover']:5d} {v['maxmedbar']:8.1e}   "
+                      f"{'ok' if v['P1'] else '--'} {'ok' if v['P2'] else '--'} {'ok' if v['P3'] else '--'} {'ok' if v['P4'] else '--'}")
+                summary.append((label, g, cid, v))
+    EXT_SIGMA = None
+    print("\nsummary: candidates meeting P1 and P2, and P4 as well, by grid and noise of the added records")
+    for label in ("sigma_hi", "sigma_lo"):
+        for g in GRIDS:
+            rows = [(c, v) for (lb, gg, c, v) in summary if lb == label and gg == g]
+            if not rows:
+                continue
+            acc = [c for c, v in rows if v["P1"] and v["P2"] and v["P3"]]
+            full = [c for c, v in rows if v["P1"] and v["P2"] and v["P3"] and v["P4"]]
+            best = min(rows, key=lambda r: max(r[1]["w1"], r[1]["w2"]) if not np.isnan(r[1]["w1"]) else 9)
+            print(f"  {label} {g}: P1+P2+P3 {acc or 'none'}; with P4 {full or 'none'}; smallest worst error "
+                  f"{max(best[1]['w1'], best[1]['w2']):.1e} ({best[0]})")
+    return 0
+
+
+def plant_set_v_ext(D0, y0, Dnew):
+    """the 15 held-out plants fitted to the real records, evaluated at Dnew"""
+    sig0 = sigma_of(D0)
+    return {f"{fam}w@{L0:+.2f}": (fam, L0, plant_eval(fam, L0, D0, y0, sig0, Dnew))
+            for fam in ("V1", "V2", "V3") for L0 in V_LIMITS}
+
+
+def stage_range_v():
+    """supplement to the range stage, added after it ran: the held-out plants V1 to V3 on the same extended grids"""
+    global EXT_SIGMA
+    D0, y0 = data()
+    names = list(candidates())
+    print("held-out plants V1 to V3 on the extended grids (post hoc supplement to the range stage, mu_inf2.md section 12)")
+    print("worst |error| over the 15 plants x 21 draws; the P6 limit is 0.01\n")
+    print(f"{'noise':9s} {'grid':4s} " + " ".join(f"{c:>8s}" for c in names))
+    for label, ext in (("sigma_hi", NOISE_HI), ("sigma_lo", NOISE_LO)):
+        EXT_SIGMA = ext
+        for g, add in GRIDS.items():
+            if g == "G0" and label == "sigma_lo":
+                continue
+            D = np.concatenate([D0, add])
+            res = run_plants(D, plant_set_v_ext(D0, y0, D), None, names, "", seed0=SEED + 100)
+            print(f"{label:9s} {g:4s} " + " ".join(f"{worst_error(res[c]):8.1e}" for c in names), flush=True)
+    EXT_SIGMA = None
+    return 0
+
+
+def stage_bias():
+    """diagnostic, added after the planted tests: for every round-1 candidate on the weighted out-of-class plants, the
+    error of the noiseless draw (bias), the mean error of the 20 noisy draws and their spread. Prints a table, no verdict."""
+    D, y = data()
+    sig = sigma_of(D)
+    P = plant_set(D, y)
+    names = list(candidates())
+    cands = candidates()
+    print("signed errors (estimate - L0) on the 9 weighted out-of-class plants (T2w, T4w, T5w x -0.98, -1.00, -1.02)")
+    print("bias = the noiseless draw; mean = mean of the 20 noisy draws; sd = their spread\n")
+    print(f"{'cand':6s} {'max|bias|':>10s} {'max|mean-bias|':>15s} {'max sd':>9s}")
+    detail = {}
+    for cid in names:
+        bias, dmean, sd = [], [], []
+        for ip, (pn, (fam, L0, clean)) in enumerate(P.items()):
+            if fam == "T1" or pn.split("@")[0][2] != "w":
+                continue
+            ds = draws(clean, sig, ip, 1.0)
+            L = np.array([cands[cid](D, d)[0] for d in ds])
+            bias.append(L[0] - L0)
+            dmean.append(L[1:].mean() - L[0])
+            sd.append(L[1:].std())
+            detail[(cid, pn)] = (L[0] - L0, L[1:].mean() - L0, L[1:].std())
+        print(f"{cid:6s} {np.abs(bias).max():10.2e} {np.abs(dmean).max():15.2e} {max(sd):9.2e}", flush=True)
+    for cid in ("C1k6", "C2k5"):
+        print(f"\n{cid}: signed error of the noiseless draw, of the noisy mean, and the spread, per plant")
+        for (c, pn), (b, m, s) in detail.items():
+            if c == cid:
+                print(f"  {pn:11s} bias {b:+.2e}  mean {m:+.2e}  sd {s:.2e}")
+    return 0
 
 
 def main():
@@ -534,7 +770,15 @@ def main():
     if stage == "diagnose":
         sys.exit(stage_diagnose())
     if stage == "plants":
-        sys.exit(stage_plants(mutate))
+        sys.exit(stage_plants(mutate, int(opts.get("round", "1"))))
+    if stage == "real":
+        sys.exit(stage_real(opts.get("candidate", ""), mutate))
+    if stage == "range":
+        sys.exit(stage_range())
+    if stage == "range_v":
+        sys.exit(stage_range_v())
+    if stage == "bias":
+        sys.exit(stage_bias())
     print(__doc__)
     sys.exit(2)
 

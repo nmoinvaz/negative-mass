@@ -1,8 +1,10 @@
 #!/bin/bash
-# runs the planted test once per mutation, one at a time, at low priority
+# runs the planted test once per "round:mutation" argument, one at a time, at low priority
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 cd "$(dirname "$0")"
-for m in bias_est noise_x30 shift_plant no_shift bar_x001 perturb_w free_exponent; do
-  nice -n 10 ~/Source/negative-mass-venv314/bin/python mu_inf2.py --stage=plants --mutate=$m > mut/plants_$m.log 2>&1
-  echo "$m exit $?" >> mut/exits.txt
+mkdir -p mut
+for item in "$@"; do
+  r=${item%%:*}; m=${item#*:}
+  nice -n 10 ~/Source/negative-mass-venv314/bin/python mu_inf2.py --stage=plants --round=$r --mutate=$m > mut/plants_r${r}_$m.log 2>&1
+  echo "round $r $m exit $?" >> mut/exits.txt
 done
