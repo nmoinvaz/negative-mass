@@ -1,0 +1,6 @@
+D = 10, gamma1 = 0.0, eps2 = 0.0003125: real roots in [0.01, 2.2] 0.2062841170 (sector 0), 30 s
+D = 10, gamma1 = 0.0, eps2 = 0.00078125: real roots in [0.01, 2.2] 0.3286411428 (sector 0), 24 s
+D = 10, gamma1 = 0.0, eps2 = 0.0015625: real roots in [0.01, 2.2] 0.4707736752 (sector 0), 23 s
+D = 10, gamma1 = 0.0, eps2 = 0.003125: real roots in [0.01, 2.2] 0.6838779555 (sector 0), 23 s
+D = 10, gamma1 = 0.0, eps2 = 0.00625: real roots in [0.01, 2.2] 1.0276348346 (sector 0), 23 s
+exit 0

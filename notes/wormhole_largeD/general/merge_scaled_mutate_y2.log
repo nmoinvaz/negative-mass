@@ -1,0 +1,59 @@
+merge_scaled.py --mutate=y2
+ok   bg Liouville nu'' = eps2 e^{2 nu}: residual 0  [0 s]
+ok   bg nu'^2 - nu'' = Lam^2 = -eps2: residual 0  [0 s]
+ok   bg nu equals master_general.background_exprs()[0] at gamma1 = 0: max difference 0.0  [0 s]
+ok   near p at eps2^0 equals p0: difference 0  [1 s]
+ok   near p at eps2^1 equals the e-part of p2: difference 0  [1 s]
+ok   near q at eps2^0 vanishes: difference 0  [1 s]
+ok   near q at eps2^1 equals the e-part of q2: difference 0  [1 s]
+ok   series p x^-2: symbolic zero  [10 s]
+ok   series p x^-1: symbolic zero  [10 s]
+ok   series p x^0: symbolic zero  [10 s]
+ok   series p x^1: symbolic zero  [10 s]
+ok   series p x^2: symbolic zero  [10 s]
+ok   series p x^3: symbolic zero  [10 s]
+ok   series q x^-2: symbolic zero  [13 s]
+ok   series q x^-1: symbolic zero  [13 s]
+ok   series q x^0: symbolic zero  [13 s]
+ok   series q x^1: symbolic zero  [14 s]
+ok   series q x^2: symbolic zero  [14 s]
+ok   series q x^3: symbolic zero  [14 s]
+ok   ladder L Y1 = -Q1: max residual 3.89e-62  [14 s]
+FAIL ladder L Y2 = -F2 (closed-form Y2): max residual 0.458  [14 s]
+ok   ladder I2 closed form (pi/2)(w0^2 - 2 w0 + e) = quadrature of F2: max difference 8.24e-56 at 6 points  [15 s]
+ok   planted e = 0: I2(w0 = 2) = 0: I2 = 9.12e-57  [15 s]
+ok   planted e = 0: I2(w0 = 0) = 0: I2 = -3.04e-57  [15 s]
+FAIL planted e = 0, w0 = 2: w1 = -4 ln 2 (README: W^2 a^2 = 2(D-3) - 4 ln 2 + ...): w1 = 206.174380457663769832154221535, -4 ln 2 = -2.77258872223978123766892848583  [19 s]
+FAIL planted e = 0, w0 = 0: w1 = 0 (W = 0 is exact): w1 = -70.3  [23 s]
+ok   planted w1 coefficient of I3 = dI2/dw0 = pi (w0 - 1), e = 0, w0 = 2: 3.141592653589793238462643 vs 3.141592653589793238462643  [27 s]
+ok   planted w1 coefficient of I3 = dI2/dw0 = pi (w0 - 1), e = 0, w0 = 0: -3.141592653589793238462643 vs -3.141592653589793238462643  [31 s]
+ok   planted w1 coefficient of I3 = dI2/dw0 = pi (w0 - 1), e = 0.5, w0 = 1.70711: 2.22144146907918312350794 vs 2.22144146907918312350794  [35 s]
+ok   planted w1 coefficient of I3 = dI2/dw0 = pi (w0 - 1), e = 0.5, w0 = 0.292893: -2.22144146907918312350794 vs -2.22144146907918312350794  [40 s]
+ok   planted solvable family: Y1, Y2 solve the ladder: residual 1.56e-61  [40 s]
+ok   planted solvable family: I2 = 0: I2 = -1.49e-57  [40 s]
+ok   planted solvable family: I3 = 0: I3 = -5.04e-57  [40 s]
+ok   merge below: e = 1 - 0.2: real pair 1 -+ sqrt(delta): w = 0.552786404500042, 1.44721359549996  [44 s]
+ok   merge above: e = 1 + 0.2: complex pair 1 -+ i sqrt(delta): w = (1.0 - 0.4472135955j), (1.0 + 0.4472135955j)  [49 s]
+ok   merge below: e = 1 - 0.01: real pair 1 -+ sqrt(delta): w = 0.9, 1.1  [55 s]
+ok   merge above: e = 1 + 0.01: complex pair 1 -+ i sqrt(delta): w = (1.0 - 0.1j), (1.0 + 0.1j)  [60 s]
+ok   merge: I2(1, 1) = 0 and dI2/dw0(1, 1) = 0 (double root): I2 = 2.46e-57, dI2/dw0 = 0.0  [60 s]
+FAIL merge: I3'(1, 1) = 3 pi / 2: I3' = -433.95231748110386849455101657, 3 pi/2 = 4.71238898038468985769396507492  [62 s]
+     e*(x) = 1 + x eps1 with eps1 = -(2/pi) I3' = 276.26262557320473476 (e = eps2 N1^2, x = 1/N1); with e_task = eps2 (D-2)^2 = e (1 + x)^2 and u = 1/(D-2): e*_task = 1 + c1 u + ..., c1 = eps1 + 2 = 278.26262557320473476
+     w1 on both branches (e = eps2 N1^2): Wh^2 = N1 w0 + w1 + O(1/N1)
+     e      branch      w0                      w1
+     0      upper      2.0                     206.17438045766376983
+     0      lower      0.0                     -70.31565639330118369
+     0.1    upper      1.9486832980505137996   213.49042087094883992
+     0.1    lower      0.0513167019494862004   -77.931696806586253775
+     0.3    upper      1.836660026534075548    232.67299188248869327
+     0.3    lower      0.16333997346592445202  -97.714267818126107132
+     0.5    upper      1.7071067811865475244   262.6069399917057559
+     0.5    lower      0.2928932188134524756   -128.24821592734316976
+     0.7    upper      1.5477225575051661135   319.13376087892447354
+     0.7    lower      0.45227744249483388654  -185.37503681456188739
+     0.9    upper      1.3162277660168379332   503.42488350715133921
+     0.9    lower      0.6837722339831620668   -370.26615944278875307
+FAIL: ladder L Y2 = -F2 (closed-form Y2); planted e = 0, w0 = 2: w1 = -4 ln 2 (README: W^2 a^2 = 2(D-3) - 4 ln 2 + ...); planted e = 0, w0 = 0: w1 = 0 (W = 0 is exact); merge: I3'(1, 1) = 3 pi / 2
+Command exited with non-zero status 1
+wall 115.12 s
+exit 1
