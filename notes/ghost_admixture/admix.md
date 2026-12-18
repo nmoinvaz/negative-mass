@@ -557,7 +557,7 @@ means the fade slope is consistent with 0.273; it does not separate 0.273 from a
 
 | claim | result | status word |
 |---|---|---|
-| 1. γ and Δ equal the pure-normal values | γ(B) − γ(0) ≤ 5.2e-4 and Δ(B) − Δ(0) ≤ 0.011 at dx = 5e-5 for B ≤ 0.12, against bars 0.012 and 0.075; absolute γ at B = 0 within its bar of CLD's (0.0077 against 0.0084); absolute Δ at B = 0 is 0.062 (1.8 %) below CLD's, R2 not met | *numerical evidence* for the equality with the B = 0 run; none for Δ's absolute value |
+| 1. γ and Δ equal the pure-normal values | γ(B) − γ(0) ≤ 5.2e-4 at dx = 5e-5 (0.0053 at 1e-4) and Δ(B) − Δ(0) ≤ 0.010 at 5e-5 (0.011 at 1e-4) for B ≤ 0.12, against bars 0.012 (0.092) and 0.075 (R3); absolute γ at B = 0 within its bar of CLD's (0.0077 against 0.0084); absolute Δ at B = 0 is 0.062 (1.8 %) below CLD's, R2 not met | *numerical evidence* for the equality with the B = 0 run; none for Δ's absolute value |
 | 2. Ghost energy relative to the black hole's falls like δ^(2\|μ\|γ) | the raw ratio does not fade (slope −0.018 ± 0.012, boost mode); W_ψ / w fades with slope 0.20 ± 0.14 against 0.273 | *numerical evidence*, weak (1.4 bars from no fade) |
 | 3. The first sphere with m = 1 is a horizon, T₊₊ > 0 | 403 runs, 1206 thresholds, all positive | *numerical evidence* (a throat is told apart from a horizon only by the sign at the sphere, §9) |
 
@@ -579,9 +579,9 @@ scanned. #617 depends on this issue's D = 5 stage and stays blocked on it.
    = 4 B = 0 at dx = 5e-5.
 2. Run D = 5 (n = 3): dev scan for the bracket and the B list at dx = 1e-3, committed first; B = 0 at dx = 2e-4, 1e-4,
    then the families.
-3. Test the fade (claim 2) with a larger signal: larger B, or a ghost profile with a smaller projection on the normal field,
-   so that W_ψ is larger against its scatter, and a longer resolved δ range from a finer dx (the window is set by lc ≥ 25 dx,
-   §9).
+3. Test the fade (claim 2) with a larger signal: larger B, or a ghost profile with a smaller projection on the normal
+   field, so that W_ψ is larger against its scatter, and a longer resolved δ range from a finer dx (the window is set by
+   lc ≥ 25 dx, §9).
 4. Scan the classification at dx = 1e-4 and 5e-5 near p\*₀ (the islands of D6 were scanned only at 2e-4 and coarser): a
    bisection that keeps the lowest collapse and highest dispersal would give p\* with a defined error and may clear the
    planted miss.
