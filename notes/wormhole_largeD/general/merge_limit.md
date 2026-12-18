@@ -195,7 +195,9 @@ and R6 at every passing case, and a planted truth with c₁…c₄. The first ne
 one is 3e-5 at D = 10, four orders above σ, and no K ≤ 4 absorbs it. The change is the range of K above, R5 and R6 at the
 smallest passing K (the fewest parameters), and a planted truth with c₅, c₆. Thresholds (3σ, 2 standard errors, 36 of
 40) are unchanged. The first form of R4 is still computed and printed as `R4-first`; it is superseded and does not set the
-exit code, and its result is reported in section 6.
+exit code, and its result is reported in section 6. One more change of the same kind, also before any fit of real
+rows: where a new reading exists at the same D (10 and 20), the old reading is left out of the fits (it is still compared
+in R2), so that one quantity is not fitted twice.
 
 The reading error of an old row is |quadratic − linear| in ε₂* (at least 1e-6); of a new row, |quartic − cubic|
 (at least 1e-9 ε₂*). Both are spreads over fit choices, not enclosures. `--mutate=wrongE` takes E = 1.01 as the

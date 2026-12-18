@@ -202,7 +202,11 @@ def main():
     for r in rows:
         print(f"     D {r['D']:3d} {r['src']}: eps2* = {r['eps2']:.10g} +- {r['err']:.2e}; e_task = {r['y']:.8f} +- "
               f"{r['sig']:.2e}")
-    E_true, nt, n_pass, n_excl = planted(rows)
+    newD = {r["D"] for r in rows if r["src"] == "new"}
+    fitrows = [r for r in rows if r["src"] == "new" or r["D"] not in newD]
+    print(f"fit rows: {', '.join(f'{r['D']}{r['src'][0]}' for r in fitrows)} (an old reading is left out of the fits "
+          f"where a new one exists at the same D; R2 compares the two)")
+    E_true, nt, n_pass, n_excl = planted(fitrows)
     check(f"P planted truth E = {E_true} fitted with E = 1: R4 passes in at least 36 of {nt} draws", n_pass >= 36,
           f"{n_pass} of {nt}")
     for lim in LIMITS:
@@ -216,7 +220,7 @@ def main():
             check(f"R2 D = {r['D']}: new reading against the old quadratic reading", abs(diff) <= tol,
                   f"difference {diff:+.2e}, limit {tol:.2e}")
     pairs_check()
-    a = assess(rows, E_DERIVED)
+    a = assess(fitrows, E_DERIVED)
     for x in a:
         print(f"     E = {E_DERIVED}: window {x['win']} K = {x['K']}: n = {x['n']}, dof {x['dof']}, chi2 {x['chi2']:.2f}, "
               f"max |r|/sigma {x['maxr']:.2f}, c1 = {x['c'][0]:+.4f} +- {x['se'][0]:.4f}, c2 = {x['c'][1]:+.4f} +- "
@@ -229,7 +233,7 @@ def main():
     print(f"{'ok  ' if first else 'FAIL'} R4-first (K <= 4 in window A, K <= 3 in window B; superseded, not counted): "
           f"{', '.join(f'{x['win']}{x['K']}' for x in first) or 'none'}")
     for lim in LIMITS:
-        b = {(x["win"], x["K"]): x for x in assess(rows, lim)}
+        b = {(x["win"], x["K"]): x for x in assess(fitrows, lim)}
         for x in passing:
             y = b[(x["win"], x["K"])]
             check(f"R5 control E = {lim}, window {x['win']} K = {x['K']}", not y["ok"], f"max |r|/sigma {y['maxr']:.2f}")
@@ -239,7 +243,7 @@ def main():
               f"{z:+.2f} standard errors")
     print("free-E fits (information only):")
     for name, dmin in WINDOWS.items():
-        sel = [r for r in rows if r["D"] >= dmin]
+        sel = [r for r in fitrows if r["D"] >= dmin]
         u = np.array([r["u"] for r in sel])
         y = np.array([r["y"] for r in sel])
         s = np.array([r["sig"] for r in sel])
