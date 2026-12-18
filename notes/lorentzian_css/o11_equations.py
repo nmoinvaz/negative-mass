@@ -2,6 +2,7 @@
 """Sympy derivation of the O(1,1) CSS equations (issue #47) from the covariant equations.
 
     python3 o11_equations.py                    all checks, exit 0 only if every one passes
+    python3 o11_equations.py --dump=FILE        also write a' from the two constraints (read by o11_lateral.py)
     python3 o11_equations.py --mutate=NAME      break one input on purpose; the run must exit non-zero
         NAME in: nu_ghost (phi_- taken as (-t)^(+nu)), u_sign (sign of the algebraic u), stress_sign (ghost
         stress taken with the normal sign), rhs_minus (sign of the 2 nu x term in the phi_- equation)
@@ -102,6 +103,10 @@ report("slicing:  b'/b = (n-1) u / x", bp_s / b - (n - 1) * u / x)
 report("slicing contains no a'", sp.diff(sli_x, ap))
 ap_h = sp.solve(ham_x.subs(bp, bp_s), ap)[0]
 ap_m = sp.solve(mom_x.subs(bp, bp_s), ap)[0]
+for arg in sys.argv[1:]:
+    if arg.startswith("--dump="):          # a' from the Hamiltonian and from the momentum constraint, for the numeric check
+        import json
+        json.dump({"ap_h": str(ap_h), "ap_m": str(ap_m)}, open(arg.split("=", 1)[1], "w"))
 p_ = (nu * f - x * q) / b
 pm_ = (-nu * fmv - x * qm) / b
 u_alg = 2 * x / (n * (n - 1)) * (x * (p_ * pm_ + q * qm) + b * (p_ * qm + pm_ * q))
