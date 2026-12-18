@@ -586,3 +586,23 @@ scanned. #617 depends on this issue's D = 5 stage and stays blocked on it.
    bisection that keeps the lowest collapse and highest dispersal would give p\* with a defined error and may clear the
    planted miss.
 5. A second ghost geometry and an ℓ = 1 perturbation: the note covers one profile and ℓ = 0 only.
+
+## Coordinator's review
+
+Under review: `wip/i45-ghost-admixture` at 01e22b3, raw `I45-rpi5` at 4390adf84. Every commit is the project's normal
+identity, and the branch changes only `notes/ghost_admixture/` and the dated item in `notes/critical_ghost.md` §4. The
+design commit 1c9f59c (2026-12-17 23:29) precedes the first run of record (the pilot, raw 562664c13 at 00:10).
+
+- **Rerun on the Mac.** `python3 admix_report.py $RAW/d4/*.jsonl` on the 12 stored ladders exits 1, as on the Pi. Its
+  text equals `$RAW/results/report_all.txt` in every value and verdict it prints. The only differences are the last two
+  digits of five error-bar parts (about 1e-15 relative), Mac against Pi linear algebra.
+- **One check and one mutation.** `python3 check_admix.py equiv` exits 0 (10 s), and its log equals the Pi's except the
+  timing line. `--mutate=ghostsign_ham` exits 1 with the same FAIL lines. Two peak values of collapsing runs differ by
+  3e-9 (6.543007127 against 6.543007130), cross-machine roundoff in a quantity that grows without bound.
+- **The stop rules held.** R2 failed at B = 0. The B > 0 jobs started only after the per-triple table showed the cause
+  (the CLD rule averages triples 2 and 3, and triple 2 is 3.5 % low). D = 5 was not run, as §8 requires, so #617 stays
+  blocked. The planted miss (circle B = 0.15, 5.16e-8 against 5e-8) is kept as a failure, with its bound unchanged.
+  Its cause, the overlap of collapsing and dispersing amplitudes near p\*₀ at dx = 1e-4 (§12.3), is a property of the
+  classification, so p\* at that level has no defined error. The γ and Δ fits use only rungs inside the resolved window.
+- **Commit titles.** 327afc1 (73 characters) and 57080a9 (79) are over the 72-character limit.
+- Follow-ups: the recommended tasks 1 to 5 are filed. Task 2 (D = 5) depends on task 1.
