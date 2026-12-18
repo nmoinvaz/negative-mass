@@ -1,9 +1,19 @@
 # Type I and type II critical exponents across the dimension D: literature search (#44)
 
 Plan written 2026-12-17 on rpi5, before the first query (plan commit `a9312f7`). Raw folder:
-`negative-mass-raw/I44-rpi5` (queries, INSPIRE JSON, source hashes, greps). Searches and reading ran 2026-12-17 local, which
-is 2026-12-18 UTC; the files and the tables below carry UTC dates. Checker: `types_across_d44.py` (output
-`types_across_d44_output.txt`).
+`negative-mass-raw/I44-rpi5` (queries, INSPIRE JSON, source hashes, greps). Searches and reading ran 2026-12-17 local,
+which is 2026-12-18 UTC; the files and the tables below carry UTC dates. Checker: `types_across_d44.py`, run from the
+repository root with the raw folder and the downloaded sources (kept outside both repositories; their sha256 sums are in
+the raw folder) beside the checkout:
+
+```
+python3 notes/novelty/types_across_d44.py --raw ../negative-mass-raw/I44-rpi5 --papers ../negative-mass-i44-papers
+python3 notes/novelty/types_across_d44.py --raw ../negative-mass-raw/I44-rpi5 --papers ../negative-mass-i44-papers --selftest
+```
+
+The first prints every check and exits 1 if any fails; the second runs the unbroken checker and then each of its
+`--mutate=NAME` breaks (20 of them), and requires each to fail the check it names. Both outputs are in
+`types_across_d44_output.txt`.
 
 Nothing here claims novelty. The note records what the searches found and did not find, in the lists searched. A sentence
 "not found" means: not in the records the queries returned, the citer lists screened and the texts read.
@@ -54,8 +64,9 @@ type II at another for the same model and parameters. Items that come near, and 
   hole radius in one model, with the coupling fixed in units of the initial data, not a classification of the threshold.
 - Kol's D* = 10 is the dimension above which the off-critical oscillations of the scaling law are predicted to disappear
   [C26]. It is not a change of type.
-- LD26 and QC25 attribute a "Type I-like" feature to a quantum effect, not to D [C46, C43]. The fluid in FL21 changes type
-  with κ, not D.
+- LD26 calls a quantum effect "Type I-like" [C46]. QC25 says that whether quantum critical collapse stays type II, goes
+  to type I with a mass gap or has new features "remains under debate" [C43]. Both tie it to the quantum treatment, not
+  to D. The fluid in FL21 changes type with κ, not D.
 - EYM17 (D = 4): "in the general system type I disappears" [C59], a change with a model parameter.
 - Flat-space statements: GHMG25 line 3426 says the existence and type of blowup of a flat-space PDE depend on dimensionless
   parameters [C11]. Its "type I" and "type II" there are blowup terms and run the other way from critical collapse's.
@@ -93,10 +104,10 @@ any comparison with γ needs to say which γ.
 | LD26 | γ = (D − 3)γ_L, "equals the length exponent only in 4d" | C47, C48 |
 | LRR07 | calls GCD99's 0.424 "mass scaling" | C03 |
 
-So Kol's 6d value 0.424 sits beside GCD99's 0.424 with the other papers' length-exponent definition, and the two agree
-numerically. LRR07's wording is reported in Discrepancies (item 4). The note does not resolve which definition the 6d
-number takes; it only records that the papers disagree in words. A type I rate compares with the exponent of a length,
-(D − 3)γ_L being the mass exponent.
+Kol's 6d entry 0.424 [C30] equals GCD99's length exponent [C04], while Kol defines γ through M_BH [C27] and GCD99's mass
+scales with the exponent (n − 3)γ [C58]. The note does not resolve which quantity Kol's table gives; it is reported in
+Discrepancies (item 8). LRR07's wording is item 4. A type I rate is the exponent of a time, so it compares with the exponent
+of a length, and the mass exponent is (D − 3) times that.
 
 Bland et al.'s fit γ = A(1 − e^(−C D)) with A ∼ B ∼ 0.466 and C ∼ 0.408 [C15, C17] reproduces the published points of
 two other papers, as a sanity check on the transcription of the fit. The checker computes this table (the values come from
@@ -143,21 +154,21 @@ means the title and abstract were read (the INSPIRE record) and nothing more. Ev
 <!-- CLOSEST -->
 | key | tier | read | contains | does not contain | evidence |
 |---|---|---|---|---|---|
-| SL05 | 2 | TeX | A type I lifetime law for critical bubbles in q + 3 dimensions: τ/R₀ ≃ −Γ ln of the distance to the critical parameter, Γ = 1/Ω, one unstable mode, Ω tabulated against q, Ω ≃ q^1/2 for large q. | A type II exponent, a Choptuik exponent or a self-similar solution (Choptuik appears once, in the acknowledgments). Ω is in units of R₀. | C67 C31 C32 C33 A08 |
+| SL05 | 2 | TeX | A type I lifetime law for critical bubbles in q + 3 dimensions: τ/R₀ ≃ −Γ ln of the distance to the critical parameter, Γ = 1/Ω, one unstable mode, Ω a function of q only, Ω ≃ q^1/2 for large q. | A type II exponent, a Choptuik exponent or a self-similar solution (Choptuik appears once, in the acknowledgments). Ω is in units of R₀. | C67 C31 C32 C33 A08 |
 | GHMG25 | 2 | TeX | A table of the type of threshold per model and per dimension (perfect fluid: 2+1 type I, 4+1 to 6+1 type II; real scalar field: 2+1 type II); cites SL05 for type I in q + 3 dimensions. | Exponents in the table, a comparison across D, a statement that the type changes with D. The 2+1 fluid row is type I only. | C08 C09 C10 C11 C68 |
 | LRR07 | 2 | TeX | The type I lifetime law; both types treated; γ at 5+1 (0.424), at 4+1 (0.4131, and the holographic prediction 0.409552) and numerical γ and Δ up to D = 14. | A type I quantity at more than one D, or a comparison of a type I rate with γ(D). Calls the 0.424 "mass scaling". | C01 C02 C03 C04 C05 C06 C07 |
 | DEPPE12 | 2 | TeX | Einstein–Gauss–Bonnet scalar collapse at D = 5 and 6: a radius gap at D = 5, "suggestive of a first order transition", and none at D = 6, tied to the dimensionful Gauss–Bonnet parameter. | A lifetime law or any type I exponent; any D other than 5 and 6. | C51 C52 C53 C54 |
 | FL21 | 3 | TeX | One model with both types: the 2+1 perfect fluid is type I for κ ≲ 0.42 and type II for κ ≳ 0.43; its type II solution is quasistatic, not self-similar. | Any D other than 2+1. | C40 C41 C42 |
 | FL21B | 3 | abstract only | The rotating 2+1 fluid: type I for κ ≲ 0.42. | Any D other than 2+1. | B03 |
 | LD26 | 3 | TeX | Quantum critical collapse at large D: the mass exponent γ = (D − 3)γ_L, a quantum Lyapunov exponent ω_q = D − 2 and a "Type I-like" feature, beside classical type II. | A classical type I rate, or a table of both exponents against D. | C44 C45 C46 C47 C48 |
-| QC25 | 3 | TeX | A "Type I-like" horizon feature of quantum critical collapse. | A comparison across D. | C43 |
+| QC25 | 3 | TeX | Says that whether quantum critical collapse remains type II, goes to type I with a mass gap or has new features "remains under debate". | A comparison across D; an exponent. | C43 |
 | K05 | 3 | TeX | Type II across D at the merger transition: Δ and γ (4d 3.45 and 0.374, 6d 3.03 and 0.424), M_BH ≃ (p − p*)^γ, D* = 10, a call to study various D. | Type I, a mass gap or a lifetime. | C25 C26 C27 C28 C29 C30 A04 |
 | SO05 | 3 | TeX | Type II γ(D) for D ≤ 11 with an extrapolated extremum in 11 ≤ D ≤ 13; γ as a length exponent. | Type I, a mass gap or a lifetime. | C22 C23 C24 A06 |
 | BPBKH05 | 3 | TeX | Type II γ(D), 3.5 ≤ D ≤ 14, the fit 0.466(1 − e^(−0.408 D)), a second fit 0.4727 − 1.527/(D − 3), no maximum near D = 11. | Type I, a mass gap or a lifetime. | C15 C16 C17 C18 C19 A03 B06 |
 | GCD99 | 3 | TeX | Type II at D = 6; mass M ∝ (p − p*)^((n − 3)γ). | Type I, a mass gap or a lifetime. | C58 A02 |
-| BHKVO02 | 3 | TeX | Scalar collapse in any D; says in words that two types of behavior are observed near the transition. | A result for either type by D; any type I. | C63 A05 |
+| BHKVO02 | 3 | TeX | Scalar collapse in any D; says in words that two types of behavior are observed near the transition. | The words "type I" (A05 = 0); an exponent for the second behavior. | C63 A05 |
 | RW18 | 3 | TeX | Large D scalar stars, γ = 1/2, "it remains unclear whether" that is the universal exponent; shows Bland's trend. | Type I or a lifetime. | C12 C13 C14 A07 |
-| XZ26 | 3 | TeX | Dimensional dependence of critical phenomena in black hole interiors; attributes the exponential fit to Bland et al. and calls the exponent the "horizon-radius" exponent. | Type I. | C20 C21 |
+| XZ26 | 3 | TeX | Attributes the exponential fit 0.466(1 − e^(−0.408 D)) to Bland et al. and calls the exponent the "horizon-radius" exponent. | A type I rate. | C20 C21 |
 | AGH11 | 3 | TeX | Axion–dilaton collapse, D = 4 to 10, type II exponents. | Type I, a mass gap or a lifetime. | B07 A14 |
 | AGGSV08 | 3 | TeX | Perfect-fluid collapse in any D, Choptuik exponent computed at d = 5, 6, 7. | Type I, a mass gap or a lifetime. | B08 A15 |
 | EXP19 | 3 | TeX | Critical exponents of self-similar collapse depend on the spacetime dimension. | Type I, a mass gap or a lifetime. | C56 A13 |
@@ -168,19 +179,19 @@ means the title and abstract were read (the INSPIRE record) and nothing more. Ev
 | ST17 | 3 | TeX | EGB nonlinear evolutions; says the nonlinear dynamics depends on the dimensionality. | Type I or type II as terms; a mass gap. | C62 A10 |
 | SUR26 | 3 | TeX | EGB scalar collapse, characteristic formulation. | Type I. | A18 |
 | EYM17 | 3 | TeX | Einstein–Yang–Mills at D = 4: "in the general system type I disappears". | Any D ≠ 4. | C59 |
-| CCB96 | 3 | TeX | Einstein–Yang–Mills at D = 4: type I (the static Bartnik–McKinnon solution) and type II. | Any D ≠ 4. | C64 |
+| CCB96 | 3 | TeX | Einstein–Yang–Mills at D = 4: type I behavior with the static Bartnik–McKinnon critical solution. | Any D ≠ 4. | C64 |
 | BCG97 | 3 | TeX | Massive scalar at D = 4: both types and their phases. | Any dimension other than four. | C65 A17 |
 | CS22 | 3 | TeX | Massive complex scalar at D = 4: type I and II by the width of the initial data. | Any D ≠ 4. | C60 |
-| BT01 | 3 | TeX | Yang–Mills blowup in D ≥ 5 without gravity; the mechanism of singularity formation depends on the dimension. | Gravity; a threshold in the critical-collapse sense. | C61 |
+| BT01 | 3 | TeX | Flat-space Yang–Mills blowup, no gravity; says the mechanism of singularity formation depends on the dimension. | Gravity. | C61 |
 | QF26 | 3 | TeX | States that the Choptuik phenomenon is now understood as type II critical collapse. | Type I or D. | C66 |
 | TS13 | wormhole | TeX | Ghost wormholes in D dimensions: instability growth rates for D = 4 to 11, 20, 50, 100; the time scale becomes shorter as n grows. | Critical-collapse language of any kind; a Choptuik exponent. | C34 A09 |
 | SH02 | wormhole | TeX | Ghost and normal pulses on a 3+1 wormhole: collapse time ∝ E₀^−0.60 and E₀^−0.61, "reminiscent of" Choptuik. | D ≠ 4; a comparison with an exponent. | C35 C36 C37 |
 | SN26 | wormhole | TeX | 3+1 binary wormholes: "consistent with a type-I critical solution"; the scaling is not established. | D ≠ 4; a rate. | C38 C39 |
-| GGS09b | wormhole | TeX | Nonlinear evolution of ghost wormholes (thresholds between collapse and expansion). | The word "critical" anywhere in its TeX. | A01 |
+| GGS09b | wormhole | TeX | Nonlinear stability of the ghost-scalar wormholes (decay to a black hole or expansion). | The word "critical" anywhere in its TeX. | A01 |
 | EMS26 | wormhole | abstract only | A phantom field driving an Einstein–Maxwell–scalar black hole near extremality; type I logarithmic law of the residence time. | A wormhole; a D comparison. | B01 |
 | ELL26 | wormhole | abstract only | A probe scalar field on a fixed Ellis wormhole: exact threshold spectrum. | A collapse threshold or a backreacted wormhole. | B02 |
 | HC00 | 3 | abstract only | Type I critical solutions of a boson star plus massless scalar in spherical symmetry. | A D comparison in the abstract. | B09 |
-| L2010 | 3 | abstract only | Perturbation theory and the Choptuik exponent in the axion–dilaton system. | Type I. | B10 |
+| L2010 | 3 | abstract only | Axion–dilaton critical collapse (continuous self-similar solutions). | Type I; a comparison across D. | B10 |
 | NDF99 | 3 | abstract only | N-dimensional spherically symmetric spacetimes; FRW-like perfect-fluid solutions joined to model collapse. | A critical threshold, either type. | B05 B11 |
 <!-- /CLOSEST -->
 
@@ -189,35 +200,35 @@ Flagged records of the trail screens that were opened or read by abstract, with 
 <!-- FLAGGED -->
 | recid | arXiv | cites | screen hit | read | what it is |
 |---|---|---|---|---|---|
-| 822042 | 0906.0420 | GGS09a, GGS09b | wormhole/ghost+critical | abstract only | Charged ghost-scalar wormholes: linear and nonlinear instability (GGS09c). No critical-collapse scaling in the abstract. |
-| 823351 | 0906.3044 | SL05 | soliton/gap+critical+dim | abstract only | Review of charged black strings in 5D Kaluza–Klein; the "threshold unstable mode" is the Gregory–Laflamme threshold. |
-| 1408860 | 1512.02999 | BCG97, CCB96, LRR07 | typeI+typeII | abstract only | Neutron-star collapse in spherical symmetry: the boundary of type I and type II in perfect fluids; type I with a TOV critical solution. |
+| 822042 | 0906.0420 | GGS09a, GGS09b | wormhole/ghost+critical | abstract only | Charged generalization of the ghost-scalar wormhole stability analysis of GGS09a and GGS09b. |
+| 823351 | 0906.3044 | SL05 | soliton/gap+critical+dim | abstract only | Short review of electric and magnetic black strings in 5D with one compact dimension; the "threshold unstable mode" is the Gregory–Laflamme mode. |
+| 1408860 | 1512.02999 | BCG97, CCB96, LRR07 | typeI+typeII | abstract only | Spherical neutron-star collapse driven by a velocity profile or a scalar shell; type I critical phenomena of TOV stars. |
 | 1603086 | 1706.02070 | GGS09a, GGS09b, TS13 | wormhole/ghost+critical | see above | in the closest-works table as ST17 |
 | 1643001 | 1712.04458 | CCB96, LRR07 | typeI+typeII | see above | in the closest-works table as EYM17 |
 | 1684230 | 1807.10283 | BPBKH05, GCD99, SO05 | soliton/gap+critical+dim | see above | in the closest-works table as RW18 |
-| 1770176 | 1912.05315 | GGS09a | wormhole/ghost+critical | abstract only | Brane-world echoes at a black hole–wormhole transition; no collapse threshold. |
-| 1811928 | 2008.06774 | BCG97, CCB96, LRR07 | typeI+typeII | abstract only | Length-scale dominance in critical black hole formation (competing type I and type II); no D in the abstract. |
-| 1822983 | 2010.07561 | TS13 | wormhole/ghost+critical | abstract only | Static Einstein–phantom-scalar solutions in n ≥ 4 dimensions with (A)dS asymptotics; static, no threshold. |
+| 1770176 | 1912.05315 | GGS09a | wormhole/ghost+critical | abstract only | A brane-world family that interpolates between black holes and wormholes; echoes in the quasinormal ringing, no collapse threshold. |
+| 1811928 | 2008.06774 | BCG97, CCB96, LRR07 | typeI+typeII | abstract only | Critical black hole formation with different types of critical process; screen hit is type I + type II only, no dimension keyword. |
+| 1822983 | 2010.07561 | TS13 | wormhole/ghost+critical | abstract only | Static Einstein–phantom-scalar solutions in n(≥4) dimensions, generated as (A)dS seeds; global structure. |
 | 1860805 | 2104.11940 | LRR07 | soliton/gap+critical+dim; typeI+dim; typeI+typeII | see above | in the closest-works table as FL21 |
 | 1902065 | 2108.03643 | LRR07 | typeI+dim; typeI+typeII | see above | in the closest-works table as FL21B |
-| 1905678 | 2108.06355 | BCG97, LRR07 | typeI+typeII | abstract only | Boundary dynamics in competing critical black hole formation; no D in the abstract. |
+| 1905678 | 2108.06355 | BCG97, LRR07 | typeI+typeII | abstract only | Dominant exponents across the boundary between dispersal and collapse: type II keeps the reciprocal of Choptuik's value, type I varies; dimension not stated in the abstract. |
 | 2091242 | 2206.01389 | BCG97, CCB96, LRR07 | typeI+typeII | see above | in the closest-works table as CS22 |
-| 2175934 | 2211.01394 | LRR07 | soliton/gap+critical+dim | abstract only | Continuously self-similar dynamics in two-dimensional gravity. |
-| 2669609 | 2306.09990 | LRR07 | typeI+typeII | abstract only | Primordial black hole formation during inflation; not a collapse threshold across D. |
-| 2698669 | 2306.15198 | TS13 | wormhole/ghost+critical | abstract only | Accelerated wormholes in anti–de Sitter (a C-metric family); exact solutions. |
-| 2877374 | 2502.05486 | GGS09a, GGS09b | wormhole/ghost+critical | abstract only | Quasinormal modes of massive static phantom wormholes. |
+| 2175934 | 2211.01394 | LRR07 | soliton/gap+critical+dim | abstract only | Continuously self-similar gravitational dynamics in two dimensions with a dilaton. |
+| 2669609 | 2306.09990 | LRR07 | typeI+typeII | abstract only | Primordial black hole formation during inflation through trapped vacuum bubbles. |
+| 2698669 | 2306.15198 | TS13 | wormhole/ghost+critical | abstract only | New exact Einstein–phantom-scalar solutions: accelerated wormholes in AdS. |
+| 2877374 | 2502.05486 | GGS09a, GGS09b | wormhole/ghost+critical | abstract only | Quasinormal modes of massive static phantom wormholes by the spectral method; purely imaginary modes and an instability range. |
 | 2966695 | 2509.03584 | BCG97, BHKVO02, CCB96, GCD99, GHMG25 | soliton/gap+critical+dim; typeI+dim; typeI+typeII | see above | in the closest-works table as QC25 |
-| 3111470 | 2601.18191 | BCG97, CCB96 | typeI+typeII | abstract only | Massive scalar collapse in semiclassical loop quantum gravity: type I and II as in the classical case, spherical symmetry. |
-| 3129166 | 2603.13210 | BCG97 | wormhole/ghost+critical | abstract only | Weak cosmic censorship probed with phantom fields. |
-| 3210648 | 2610.01964 | LRR07 | soliton/gap+critical+dim | abstract only | Locating critical solutions with automatic differentiation; a method. |
+| 3111470 | 2601.18191 | BCG97, CCB96 | typeI+typeII | abstract only | Massive scalar collapse in semiclassical loop quantum gravity, spherical symmetry: two types of critical behavior as in the classical case. |
+| 3129166 | 2603.13210 | BCG97 | wormhole/ghost+critical | abstract only | Spherical collapse of a phantom scalar field as a test of weak cosmic censorship. |
+| 3210648 | 2610.01964 | LRR07 | soliton/gap+critical+dim | abstract only | Automatic differentiation to locate critical solutions, with scalar critical collapse as the test. |
 | 3215465 | 2610.20705 | GHMG25, RW18 | soliton/gap+critical+dim | see above | in the closest-works table as LD26 |
 | 3221586 | 2611.00541 | GGS09a, GGS09b | wormhole/ghost+critical | see above | in the closest-works table as ELL26 |
 | 3221863 | 2611.00792 | BCG97, CCB96, LRR07 | wormhole/ghost+critical | see above | in the closest-works table as EMS26 |
-| 3226663 | 2611.12838 | GGS09a | wormhole/ghost+critical | abstract only | Quasinormal modes of the exact spinning Morris–Thorne wormhole. |
+| 3226663 | 2611.12838 | GGS09a | wormhole/ghost+critical | abstract only | Scalar quasinormal modes of the exact spinning Morris–Thorne wormhole. |
 | 448088 | gr-qc/9709014 | CCB96 | typeI+typeII | see above | in the closest-works table as BCG97 |
-| 497094 | gr-qc/9903081 | BCG97, CCB96 | typeI+typeII | abstract only | Einstein–Yang–Mills: a new critical behavior at the boundary of type I and type II black holes (D = 4). |
-| 468359 | hep-th/9803158 | BCG97, CCB96 | wormhole/ghost+critical | abstract only | A domain wall near a Schwarzschild black hole (a Plateau problem). |
-| 2070770 | none | LRR07 | soliton/gap+critical+dim; typeI+dim | abstract only | A German-language thesis record on two-dimensional exact numerical simulations; title and record only. |
+| 497094 | gr-qc/9903081 | BCG97, CCB96 | typeI+typeII | abstract only | Einstein–Yang–Mills collapse: a new critical behavior separating black holes formed by type I collapse from those formed by type II collapse (D = 4). |
+| 468359 | hep-th/9803158 | BCG97, CCB96 | wormhole/ghost+critical | abstract only | A domain wall near a Schwarzschild black hole (generalized Plateau problem); no collapse threshold. |
+| 2070770 | none | LRR07 | soliton/gap+critical+dim; typeI+dim | abstract only | A thesis with a German title: neutron stars in axisymmetry with the Whisky2D code; critical behavior of colliding neutron stars. |
 <!-- /FLAGGED -->
 
 ## Where it stands (read before the first query)
@@ -403,8 +414,8 @@ two seeds is counted once per list (1352 list entries in all).
 
 Every paper in the REFS table with read = TeX was read in its arXiv source (downloaded to a directory outside both
 repositories, sha256 in the raw folder's `sha256_sources.txt`) and searched with `grep`; the commands and counts are in the
-raw folder's `source_greps.txt`. "Absent" claims below use one fixed pattern per row, counted over every `.tex` file of the
-source, case-insensitive; a pattern that matches a file name or an unrelated phrase gives a count that the row states.
+raw folder's `source_greps.txt`. "Absent" claims below use one fixed pattern per row, counted as the number of lines that match,
+over every `.tex` file of the source, case-insensitive; a pattern that matches a file name or an unrelated phrase gives a count that the row states.
 Text addressed to an AI agent in any page read: none was found.
 
 ### References
@@ -587,6 +598,8 @@ Reported, not fixed.
    lifetime exponent must say which.
 7. **Terminology.** "Type I" and "type II" blowup in the PDE literature (GHMG25 line 3426) runs the other way from critical
    collapse [C11]. The screens flagged no record on that basis.
+8. **Kol's Table 2 at 6d.** The 6d entry 0.424 [C30] is GCD99's length-exponent value [C04], while K05 defines γ by M_BH [C27]
+   and GCD99's mass exponent is (n − 3)γ [C58]. Not resolved here: K05's M_BH may be a length-like quantity in the table.
 
 ## Limits
 
