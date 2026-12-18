@@ -1,0 +1,13 @@
+planted eps2* = 0.0029156: stage 1 0.002915576895, cubic 0.002915599845, quartic 0.002915599985; recovered to -5.2e-09 relative, spread 4.8e-08  ok
+planted eps2* = 0.00098: stage 1 0.0009799922337, cubic 0.0009799999479, quartic 0.0009799999949; recovered to -5.2e-09 relative, spread 4.8e-08  ok
+planted eps2* = 0.0137717: stage 1 0.01377159086, cubic 0.01377169927, quartic 0.01377169993; recovered to -5.2e-09 relative, spread 4.8e-08  ok
+PASS
+wall 0.55 s
+exit 0
+planted eps2* = 0.0029156: stage 1 0.002929491496, cubic nan, quartic nan; recovered to +nan relative, spread nan  FAIL
+planted eps2* = 0.00098: stage 1 0.0009846692502, cubic nan, quartic nan; recovered to +nan relative, spread nan  FAIL
+planted eps2* = 0.0137717: stage 1 0.01383731583, cubic nan, quartic nan; recovered to +nan relative, spread nan  FAIL
+FAIL: 0.0029156, 0.00098, 0.0137717
+Command exited with non-zero status 1
+wall 0.56 s
+exit 1

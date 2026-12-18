@@ -31,12 +31,17 @@ cannot be absorbed by K <= 4, whatever E is, so K runs to the largest with 2 deg
 the smallest passing K (most constraint) in each window. The first form is still computed and printed as R4-first; it
 is superseded and does not set the exit code.
 Also printed, not a check: the free-E fits.
+Post hoc block, added after R4 failed on the real rows (the cause: the readings move by up to 2.8e-8 relative when the
+stage-2 points move, ten times their cubic-quartic spread at D = 80): the same P, R4, R5, R6 code is run again with the
+reading error of every new row raised to that largest move (merge_roots_repeat.log, --scale2 repeats). Its check names
+carry "post hoc". It does not replace the declared R4, which stays FAIL.
 
 --mutate=plantE draws the planted data from E = 1.01 and fits them with E = 1; P must then fail. --mutate=wrongE
 takes E = 1.01 as the derived limit for R4 to R6; R4 must then fail. Either exits 1.
 """
 import csv
 import math
+import os
 import re
 import sys
 from collections import defaultdict
@@ -49,7 +54,7 @@ NSIG = 3.0
 mut = next((a[9:] for a in sys.argv[1:] if a.startswith("--mutate=")), None)
 if mut not in (None, "plantE", "wrongE") or [a for a in sys.argv[1:] if not a.startswith("--mutate=")]:
     sys.exit("usage: merge_fit.py [--mutate=plantE|wrongE]")
-RAW = "/home/nathan/Source/negative-mass-raw/I29-rpi5/"
+RAW = os.path.dirname(os.path.abspath(__file__)) + "/"
 E_DERIVED = 1.01 if mut == "wrongE" else 1.0
 FAILS = []
 
@@ -230,6 +235,65 @@ def pairs_check(fitrows):
                   f"ratio {(57 * rs[60]) / (37 * rs[40]):.3f}" if 40 in rs and 60 in rs else "D = 40 or 60 missing")
 
 
+def repeat_floor(rows):
+    """largest relative move of the quartic reading when the stage-2 points move (merge_roots_repeat.log, repeats at
+    D = 20 and 80 with --scale2 = 0.6 and 1.5), against the base reading at the same D"""
+    base = {r["D"]: r["eps2"] for r in rows if r["src"] == "new"}
+    try:
+        text = open(RAW + "merge_roots_repeat.log").read()
+    except FileNotFoundError:
+        return 0.0, []
+    moves = []
+    for m in re.finditer(r"^D = (\d+): eps2\* = (\S+) \(quartic\)", text, re.M):
+        D, x = int(m.group(1)), float(m.group(2))
+        if D in base:
+            moves.append((D, abs(x - base[D]) / base[D]))
+    return max((v for _, v in moves), default=0.0), moves
+
+
+def fit_checks(fitrows, tag):
+    """P, R4, R5, R6 on the given rows; tag marks the post hoc pass"""
+    E_true, nt, n_pass, n_excl = planted(fitrows)
+    check(f"P{tag} planted truth E = {E_true} fitted with E = 1: R4 passes in at least 36 of {nt} draws", n_pass >= 36,
+          f"{n_pass} of {nt}")
+    for lim in LIMITS:
+        check(f"P{tag} planted truth, control E = {lim} excluded in at least 36 of {nt} draws", n_excl[lim] >= 36,
+              f"{n_excl[lim]} of {nt}")
+    a = assess(fitrows, E_DERIVED)
+    for x in a:
+        print(f"     E = {E_DERIVED}: window {x['win']} K = {x['K']}: n = {x['n']}, dof {x['dof']}, chi2 {x['chi2']:.2f}, "
+              f"max |r|/sigma {x['maxr']:.2f}, c1 = {x['c'][0]:+.4f} +- {x['se'][0]:.4f}, c2 = {x['c'][1]:+.4f} +- "
+              f"{x['se'][1]:.4f}")
+    anyok = [x for x in a if x["ok"]]
+    passing = minimal(a)
+    check(f"R4{tag} E = {E_DERIVED}: at least one (window, K) with max |r|/sigma <= {NSIG}", bool(anyok),
+          "passing cases " + (", ".join(f"{x['win']}{x['K']}" for x in anyok) or "none"))
+    if not tag:
+        first = [x for x in a if x["ok"] and x["K"] <= FIRST_KMAX[x["win"]]]
+        print(f"{'ok  ' if first else 'FAIL'} R4-first (K <= 4 in window A, K <= 3 in window B; superseded, not counted): "
+              f"{', '.join(f'{x['win']}{x['K']}' for x in first) or 'none'}")
+    for lim in LIMITS:
+        b = {(x["win"], x["K"]): x for x in assess(fitrows, lim)}
+        for x in passing:
+            y = b[(x["win"], x["K"])]
+            check(f"R5{tag} control E = {lim}, window {x['win']} K = {x['K']}", not y["ok"], f"max |r|/sigma {y['maxr']:.2f}")
+    for x in passing:
+        z = (x["c"][0] + 1) / x["se"][0]
+        check(f"R6{tag} window {x['win']} K = {x['K']}: c1 = -1", abs(z) <= 2, f"c1 = {x['c'][0]:+.4f} +- {x['se'][0]:.4f}, "
+              f"{z:+.2f} standard errors")
+    print(f"free-E fits{tag} (information only):")
+    for name, dmin in WINDOWS.items():
+        sel = [r for r in fitrows if r["D"] >= dmin]
+        u = np.array([r["u"] for r in sel])
+        y = np.array([r["y"] for r in sel])
+        s = np.array([r["sig"] for r in sel])
+        for K in range(2, len(sel) - 2):
+            c, se, chi2, dof, res = wls(u, y, s, K, None)
+            birge = max(1.0, math.sqrt(chi2 / dof))
+            print(f"     window {name} K = {K}: E = {c[0]:.6f} +- {se[0] * birge:.6f}, c1 = {c[1]:+.4f} +- {se[1] * birge:.4f}, "
+                  f"chi2 {chi2:.2f} dof {dof}")
+
+
 def main():
     rows = finish(old_rows() + new_rows(RAW + "merge_roots_merge.log"))
     print(f"merge_fit.py {'--mutate=' + mut if mut else ''}")
@@ -241,12 +305,6 @@ def main():
     fitrows = [r for r in rows if r["src"] == "new" or r["D"] not in newD]
     print(f"fit rows: {', '.join(f'{r['D']}{r['src'][0]}' for r in fitrows)} (an old reading is left out of the fits "
           f"where a new one exists at the same D; R2 compares the two)")
-    E_true, nt, n_pass, n_excl = planted(fitrows)
-    check(f"P planted truth E = {E_true} fitted with E = 1: R4 passes in at least 36 of {nt} draws", n_pass >= 36,
-          f"{n_pass} of {nt}")
-    for lim in LIMITS:
-        check(f"P planted truth, control E = {lim} excluded in at least 36 of {nt} draws", n_excl[lim] >= 36,
-              f"{n_excl[lim]} of {nt}")
     old = {r["D"]: r for r in rows if r["src"] == "old"}
     for r in rows:
         if r["src"] == "new" and r["D"] in old:
@@ -255,38 +313,14 @@ def main():
             check(f"R2 D = {r['D']}: new reading against the old quadratic reading", abs(diff) <= tol,
                   f"difference {diff:+.2e}, limit {tol:.2e}")
     pairs_check(fitrows)
-    a = assess(fitrows, E_DERIVED)
-    for x in a:
-        print(f"     E = {E_DERIVED}: window {x['win']} K = {x['K']}: n = {x['n']}, dof {x['dof']}, chi2 {x['chi2']:.2f}, "
-              f"max |r|/sigma {x['maxr']:.2f}, c1 = {x['c'][0]:+.4f} +- {x['se'][0]:.4f}, c2 = {x['c'][1]:+.4f} +- "
-              f"{x['se'][1]:.4f}")
-    anyok = [x for x in a if x["ok"]]
-    passing = minimal(a)
-    check(f"R4 E = {E_DERIVED}: at least one (window, K) with max |r|/sigma <= {NSIG}", bool(anyok),
-          "passing cases " + (", ".join(f"{x['win']}{x['K']}" for x in anyok) or "none"))
-    first = [x for x in a if x["ok"] and x["K"] <= FIRST_KMAX[x["win"]]]
-    print(f"{'ok  ' if first else 'FAIL'} R4-first (K <= 4 in window A, K <= 3 in window B; superseded, not counted): "
-          f"{', '.join(f'{x['win']}{x['K']}' for x in first) or 'none'}")
-    for lim in LIMITS:
-        b = {(x["win"], x["K"]): x for x in assess(fitrows, lim)}
-        for x in passing:
-            y = b[(x["win"], x["K"])]
-            check(f"R5 control E = {lim}, window {x['win']} K = {x['K']}", not y["ok"], f"max |r|/sigma {y['maxr']:.2f}")
-    for x in passing:
-        z = (x["c"][0] + 1) / x["se"][0]
-        check(f"R6 window {x['win']} K = {x['K']}: c1 = -1", abs(z) <= 2, f"c1 = {x['c'][0]:+.4f} +- {x['se'][0]:.4f}, "
-              f"{z:+.2f} standard errors")
-    print("free-E fits (information only):")
-    for name, dmin in WINDOWS.items():
-        sel = [r for r in fitrows if r["D"] >= dmin]
-        u = np.array([r["u"] for r in sel])
-        y = np.array([r["y"] for r in sel])
-        s = np.array([r["sig"] for r in sel])
-        for K in range(2, len(sel) - 2):
-            c, se, chi2, dof, res = wls(u, y, s, K, None)
-            birge = max(1.0, math.sqrt(chi2 / dof))
-            print(f"     window {name} K = {K}: E = {c[0]:.6f} +- {se[0] * birge:.6f}, c1 = {c[1]:+.4f} +- {se[1] * birge:.4f}, "
-                  f"chi2 {chi2:.2f} dof {dof}")
+    fit_checks(fitrows, "")
+    floor, moves = repeat_floor(rows)
+    print("POST HOC (not declared in advance; the declared R4 above stands as it is): the reading error of a new row is "
+          "raised to the largest move seen when the stage-2 points move")
+    print("     repeat readings: " + (", ".join(f"D {D}: {v:.2e}" for D, v in moves) or "none") + f"; floor {floor:.2e} "
+          "relative, applied to every new row")
+    post = [dict(r, sig=max(r["sig"], floor * r["y"]) if r["src"] == "new" else r["sig"]) for r in fitrows]
+    fit_checks(post, " post hoc")
     print("PASS" if not FAILS else "FAIL: " + "; ".join(FAILS))
     sys.exit(1 if FAILS else 0)
 

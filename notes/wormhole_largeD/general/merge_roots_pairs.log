@@ -1,0 +1,45 @@
+D=10
+D = 10, e = 0.3: What 1.0143277359 3.1633887039, What^2 1.02886076 10.00702809 (35 s)
+D = 10, e = 0.5: What 1.4561438515 2.8724056261, What^2 2.12035492 8.25071408 (27 s)
+D = 10, eps2 = 0.014285714285714285: 0 even roots in the scan, need 2: []
+Command exited with non-zero status 1
+wall 79.67 s
+exit 1
+D=20
+D = 20, e = 0.3: What 1.6259341000 5.2894957667, What^2 2.64366170 27.97876547 (37 s)
+D = 20, e = 0.5: What 2.2201323932 5.0058892140, What^2 4.92898784 25.05892682 (30 s)
+D = 20, e = 0.7: What 2.8607363936 4.6010925153, What^2 8.18381271 21.17005233 (29 s)
+D = 20, eps2 = 0.0031141868512110727: 0 even roots in the scan, need 2: []
+Command exited with non-zero status 1
+wall 115.09 s
+exit 1
+D=30
+D = 30, e = 0.3: What 2.0674819399 6.7994704299, What^2 4.27448157 46.23279813 (38 s)
+D = 30, e = 0.5: What 2.7996857705 6.4843663201, What^2 7.83824041 42.04700657 (30 s)
+D = 30, e = 0.7: What 3.5480926698 6.0559356435, What^2 12.58896159 36.67435652 (30 s)
+D = 30, eps2 = 0.0012345679012345679: 0 even roots in the scan, need 2: []
+Command exited with non-zero status 1
+wall 117.81 s
+exit 1
+D=40
+D = 40, e = 0.3: What 2.4304187874 8.0342322749, What^2 5.90693548 64.54888825 (40 s)
+D = 40, e = 0.5: What 3.2801500610 7.6863819861, What^2 10.75938442 59.08046804 (33 s)
+D = 40, e = 0.7: What 4.1313764797 7.2218866962, What^2 17.06827162 52.15564745 (31 s)
+D = 40, e = 0.9: What 5.3534002385 6.3205323883, What^2 28.65889411 39.94912967 (32 s)
+wall 137.71 s
+exit 0
+D=60
+/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:66: RuntimeWarning: invalid value encountered in dot
+  y_new = y + h * np.dot(K[:-1].T, B)
+/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:684: RuntimeWarning: invalid value encountered in dot
+  err5 = np.dot(K.T, self.E5) / scale
+/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:685: RuntimeWarning: invalid value encountered in dot
+  err3 = np.dot(K.T, self.E3) / scale
+/home/nathan/Source/negative-mass-venv314/lib/python3.14/site-packages/scipy/integrate/_ivp/rk.py:63: RuntimeWarning: invalid value encountered in dot
+  dy = np.dot(K[:s].T, a[:s]) * h
+D = 60, e = 0.3: What 3.0286893816 10.0615977504, What^2 9.17295937 101.23574929 (41 s)
+D = 60, e = 0.5: What 4.0756002228 9.6533918383, What^2 16.61051718 93.18797398 (35 s)
+D = 60, e = 0.7: What 5.1066014982 9.1165182548, What^2 26.07737886 83.11090509 (34 s)
+D = 60, e = 0.9: What 6.4515955560 8.1826036401, What^2 41.62308522 66.95500233 (34 s)
+wall 145.11 s
+exit 0
