@@ -1,0 +1,12 @@
+unmutated: exit 0 ok
+--mutate=mu_sign       exit 1  expected C1  FIRED  (also C2,P1,P2,Z)
+--mutate=plant_mu      exit 1  expected C1  FIRED
+--mutate=coarse_peaks  exit 1  expected C1  FIRED  (also C2,P1,Z)
+--mutate=period_wrong  exit 1  expected C1  FIRED  (also C2,Z)
+--mutate=plant_even    exit 1  expected C3  FIRED  (also C1,C2,P1,Z)
+--mutate=fast_grows    exit 1  expected C4  FIRED  (also P1,P2)
+--mutate=pred_sign     exit 1  expected P1  FIRED
+--mutate=r2_mid        exit 1  expected P2  FIRED
+--mutate=amp_leak      exit 1  expected Z   FIRED
+MUTATIONS ALL FIRED
+exit 0

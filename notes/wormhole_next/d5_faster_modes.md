@@ -274,3 +274,30 @@ families, window W1. The declared verdict does not use it, and no mode set has f
 The amplitude and phase of the faster modes in the D = 5 evolution, that is, projecting the early echoes of MGM26's
 ψ on the modes of the Floquet problem. Without them, the open question is whether r₀ near 0.03 to 0.2 is present, and at
 which phase.
+
+## 10. Review (coordinator, 2026-12-17)
+
+Merged as 7e5e9a5 from `wip/i37-d5-faster-modes` bda6403: five commits under the project's usual author, three files
+(this note, the script, the §1.4 update). The design commit 6eba512 precedes the script 6cf0c01 and every run.
+
+- **Source.** The quote of section 2 equals lines 1232–1238 and 1445 of `4p1chargedcollapse_submit.tex` in RAW
+  `I37-rpi5/src/eprint/`. The sha256 of the e-print archive and of the TeX file equal those in the raw README.
+- **Rerun on the Mac** (`.venv`, Python run with `-I`, one thread), from this directory:
+
+| command | exit | against RAW `I37-rpi5` |
+|---|---|---|
+| `d5_faster_modes.py run --out fits.jsonl` (11 s) | 0 | all 15,876 fits present; μ̂ within 7.6e-9 of `results/fits.jsonl` |
+| `d5_faster_modes.py report fits.jsonl` | 0 | equal to `logs/report.log` but for its appended exit line |
+| `d5_faster_modes.py checks --mutate=plant_mu` | 1 | C1 fires (μ̂ = −0.450, error −6.96e-3), as in `logs/mutations_final.log` |
+
+- **The stored `logs/run.log` predates the final script.** It lacks the two summary lines that 6370c1f added, and prints
+  nan for a cell's lowest and highest fit when any fit in the cell has no root. `logs/report.log`, from the final
+  script, is the record; the verdict is the same in both.
+- **Logs committed here.** Section 9 cites numbers that were only in RAW. Copies of `report.log`, `checks.log`,
+  `mutations_final.log` and `scan.log` are committed beside the script as `d5_faster_modes_report.log`,
+  `d5_faster_modes_checks.log`, `d5_faster_modes_mutations.log` and `d5_faster_modes_scan.log`.
+- **§1.4 update** rewrapped (one short line); no wording changed. The title of bda6403 is 75 characters, over the limit.
+- **Discrepancy, open:** §1.4 says the −0.950 + iω sector's real signal flips sign at Δ/2, while `mu_inf_stokes.md`
+  (lines 43–45) and `ghost_dd.md` (lines 45–46) describe a shape that does not flip. This note ran both (M2-F, M2-N).
+- **The authors.** Whether to raise the D = 5 difference with MGM26 stays the owner's decision. Verdict B does not change
+  §1.4's statement of the difference; no contact has been made.

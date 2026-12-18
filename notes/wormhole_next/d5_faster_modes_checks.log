@@ -1,0 +1,15 @@
+P  S-A r0=0.01  n_extrema 10  R1 -0.44344558 (pred -0.44344549)  R2 -0.44359987 (pred -0.44359976)
+P  S-A r0=0.03  n_extrema 10  R1 -0.44425699 (pred -0.44425627)  R2 -0.44471429 (pred -0.44471331)
+P  S-B r0=0.01  n_extrema 10  R1 -0.44345937 (pred -0.44345933)  R2 -0.44361884 (pred -0.44361880)
+P  S-B r0=0.03  n_extrema 10  R1 -0.44429758 (pred -0.44429725)  R2 -0.44476994 (pred -0.44476949)
+C0  ok  (1 cases, 0 failed)
+C1  ok  (36 cases, 0 failed)
+C2  ok  (36 cases, 0 failed)
+C3  ok  (8 cases, 0 failed)
+C4  ok  (4 cases, 0 failed)
+P1  ok  (4 cases, 0 failed)
+P2  ok  (4 cases, 0 failed)
+Z   ok  (180 cases, 0 failed)
+CHECKS PASSED
+elapsed 1.52 s, maxrss 98824 kB
+exit 0
