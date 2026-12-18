@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Search driver for the O(1,1) boost-rotating CSS solutions (issue #47, o11_css.md section 4 and 5).
+
+    python3 o11_search.py pilot D OUT                  200 timed shots, projects the time of the map
+    python3 o11_search.py map D OUT                    stage S1: shoot every grid point (resumes from OUT)
+    python3 o11_search.py search D MAP OUT             stage S2: Newton from every start, one JSON line per start
+    python3 o11_search.py accept D SEARCH OUT          tests S1-S8 on every distinct converged end
+Every line of OUT is one record; nothing is discarded.
+"""
+import sys, os, math, json, time
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import o11_lateral as ol
+
+NUS = [round(0.05 * k, 2) for k in range(1, 121)]
+LP = [-2 + 3.5 * k / 60 for k in range(61)]                  # log10 |P|
+BOX = lambda p: 0.01 < p[0] <= 12 and 1e-4 <= abs(p[1]) <= 1e3
+FRAC = 0.3
+
+
+def pt(nu, lp, sg):
+    return [nu, sg * 10 ** lp]
+
+
+def shoot(n, nu, P, R1=FRAC):
+    """One map point: status, x_h estimate, residual, horizon quantities."""
+    t = time.time()
+    nuc, f0p, f0m = ol.params([nu, P], "o11")
+    st, xh, xl, yl = ol.real_axis(n, nuc, f0p, f0m)
+    rec = dict(nu=nu, P=P, status=st)
+    if st == "OK":
+        uh = ol.u_of(xl, yl, n, nuc).real
+        ks = 1 - (n - 1) * uh
+        rec.update(xh=xh, uh=uh, mu_p=1 + (n - 2 + 2 * (n - 1) * uh + 2 * nu) / (2 * ks),
+                   mu_m=1 + (n - 2 + 2 * (n - 1) * uh - 2 * nu) / (2 * ks), u2sign=int(-np.sign(P)))
+        r, _, st2 = ol.residual([nu, P], n, R1 * xh, "o11", xh=xh)
+        rec["jump_status"] = st2
+        rec["res"] = None if r is None else [float(r[0]), float(r[1])]
+    else:
+        rec["xl"] = None if xl is None else float(xl)
+    rec["t"] = round(time.time() - t, 4)
+    return rec
+
+
+def cmd_pilot(n, out):
+    rng = np.random.default_rng(47)
+    coarse = [(nu, sg * 10 ** lp) for nu in np.linspace(0.25, 6.0, 12) for sg in (1, -1) for lp in np.linspace(-2, 1.5, 6)]
+    recs = [shoot(n, nu, P) for nu, P in coarse]
+    slow = sorted(recs, key=lambda r: -r["t"])[:40]
+    rand = [shoot(n, *pt(NUS[rng.integers(120)], LP[rng.integers(61)], int(rng.choice([1, -1])))) for _ in range(160)]
+    allr = slow + rand
+    tt = sum(r["t"] for r in rand) / len(rand)
+    proj = tt * 120 * 61 * 2
+    with open(out, "w") as fo:
+        for r in recs + rand:
+            fo.write(json.dumps(r) + "\n")
+    print("pilot: %d coarse + %d random shots; slowest %.2f s; mean of the random %.3f s; projected map time %.0f s "
+          "(%.2f h)" % (len(recs), len(rand), max(r["t"] for r in recs + rand), tt, proj, proj / 3600))
+    from collections import Counter
+    print("status:", dict(Counter(r["status"] for r in recs + rand)))
+
+
+def cmd_map(n, out):
+    done = set()
+    if os.path.exists(out):
+        for ln in open(out):
+            r = json.loads(ln); done.add((r["nu"], r["P"]))
+    t0 = time.time(); cnt = 0
+    with open(out, "a") as fo:
+        for sg in (1, -1):
+            for lp in LP:
+                for nu in NUS:
+                    nu_, P = pt(nu, lp, sg)
+                    if (nu_, P) in done:
+                        continue
+                    fo.write(json.dumps(shoot(n, nu_, P)) + "\n"); fo.flush(); cnt += 1
+                    if cnt % 500 == 0:
+                        print("map: %d shots, %.0f s" % (cnt, time.time() - t0), flush=True)
+    print("map done: %d new shots in %.0f s" % (cnt, time.time() - t0))
+
+
+def starts_from_map(mapfile):
+    """The (a) fixed grid and (b) centres of the map cells whose four corners all have a finite jump with both
+    components changing sign among them."""
+    S = [("a", [0.25 * j, sg * P]) for j in range(1, 25) for sg in (1, -1) for P in (0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30)]
+    M = {}
+    for ln in open(mapfile):
+        r = json.loads(ln)
+        if r.get("res") is not None:
+            M[(r["nu"], round(math.log10(abs(r["P"])), 6), 1 if r["P"] > 0 else -1)] = r["res"]
+    for sg in (1, -1):
+        for a in range(60):
+            for k in range(119):
+                c = [(NUS[k], round(LP[a], 6), sg), (NUS[k + 1], round(LP[a], 6), sg),
+                     (NUS[k], round(LP[a + 1], 6), sg), (NUS[k + 1], round(LP[a + 1], 6), sg)]
+                if all(q in M for q in c):
+                    v = np.array([M[q] for q in c])
+                    if all(v[:, j].min() < 0 < v[:, j].max() for j in (0, 1)):
+                        S.append(("b", [0.5 * (NUS[k] + NUS[k + 1]), sg * 10 ** (0.5 * (LP[a] + LP[a + 1]))]))
+    return S
+
+
+def cmd_search(n, mapfile, out):
+    S = starts_from_map(mapfile)
+    done = 0
+    if os.path.exists(out):
+        done = sum(1 for _ in open(out))
+    print("starts: %d (a: %d, b: %d); %d already done" % (len(S), sum(1 for k, _ in S if k == "a"),
+                                                         sum(1 for k, _ in S if k == "b"), done), flush=True)
+    t0 = time.time()
+    with open(out, "a") as fo:
+        for i, (kind, p0) in enumerate(S):
+            if i < done:
+                continue
+            t = time.time()
+            try:
+                nuc, f0p, f0m = ol.params(p0, "o11")
+                st, xh, _, _ = ol.real_axis(n, nuc, f0p, f0m)
+                if st != "OK":
+                    e = dict(status="NO_HORIZON" if st == "NOHORIZON" else "DEGENERATE", shot=st, p=np.array(p0),
+                             res=None, xh=None, it=0, path=[p0])
+                else:
+                    e = ol.newton(p0, n, FRAC * xh, "o11", box=BOX)
+            except Exception as ex:
+                e = dict(status="EXCEPTION", shot=repr(ex), p=np.array(p0), res=None, xh=None, it=0, path=[p0])
+            rec = dict(i=i, kind=kind, start=p0, status=e["status"], shot=e.get("shot"), end=[float(z) for z in e["p"]],
+                       res=None if e["res"] is None else [float(z) for z in e["res"]], xh=e["xh"], it=e["it"],
+                       path=[[float(z) for z in q] for q in e["path"]], t=round(time.time() - t, 2))
+            fo.write(json.dumps(rec) + "\n"); fo.flush()
+            if i % 25 == 0:
+                print("start %d/%d %s -> %s (%.0f s)" % (i, len(S), p0, e["status"], time.time() - t0), flush=True)
+    print("search done in %.0f s" % (time.time() - t0))
+
+
+def cmd_accept(n, searchfile, out):
+    recs = [json.loads(ln) for ln in open(searchfile)]
+    conv = [r for r in recs if r["status"] == "CONVERGED"]
+    roots = []
+    for r in conv:
+        for q in roots:
+            if abs(q["end"][0] - r["end"][0]) < 1e-6 and abs(q["end"][1] - r["end"][1]) < 1e-6 * max(1, abs(r["end"][1])):
+                q["starts"].append(r["i"]); break
+        else:
+            roots.append(dict(end=r["end"], starts=[r["i"]], xh=r["xh"]))
+    print("%d starts, %d converged, %d distinct roots" % (len(recs), len(conv), len(roots)))
+    with open(out, "w") as fo:
+        for q in roots:
+            fo.write(json.dumps(accept_one(n, q)) + "\n")
+
+
+def accept_one(n, q):
+    nu, P = q["end"]
+    nuc, f0p, f0m = ol.params([nu, P], "o11")
+    st, xh, _, _ = ol.real_axis(n, nuc, f0p, f0m)
+    R1, R2 = FRAC * xh, 0.6 * xh
+    tests = {}
+    r1, _, _ = ol.residual([nu, P], n, R1, "o11", xh=xh)
+    tests["S1"] = float(np.max(np.abs(r1)))
+    r2, _, _ = ol.residual([nu, P], n, R2, "o11", xh=xh, rtol=1e-10, atol=1e-12)
+    tests["S2"] = float(np.max(np.abs(r2)))
+    e2 = ol.newton([nu, P], n, R2, "o11", tol=1e-9, box=BOX, rtol=1e-10, atol=1e-12)
+    tests["S3"] = [abs(e2["p"][0] - nu), abs(e2["p"][1] - P) / max(1.0, abs(P)), e2["status"]]
+    J, xh_, _, d = ol.jump(n, nuc, f0p, f0m, R1, xh=xh, lower="direct", full=True)
+    tests["S4"] = float(np.max(np.abs(d["extra"])))
+    tests["S5"] = float(np.max(np.abs(d["lo"] - np.conj(d["up"]))))
+    Jm = np.empty((2, 2))
+    for k in range(2):
+        e = 1e-7 * max(1.0, abs([nu, P][k])); pp = [nu, P]; pp[k] += e
+        r_, _, _ = ol.residual(pp, n, R1, "o11", xh=xh)
+        Jm[:, k] = (r_ - r1) / e
+    sv = np.linalg.svd(Jm, compute_uv=False)
+    tests["S6"] = float(sv[-1] / sv[0])
+    hd = ol.horizon_data(n, nuc, f0p, f0m, R1, xh, form="o11")
+    tests["S7"] = [abs(P), abs(hd["uh"])]
+    tests["S8"] = [abs(math.sin(math.pi * hd["mu_p"].real)), abs(math.sin(math.pi * hd["mu_m"].real))]
+    return dict(nu=nu, P=P, starts=q["starts"], xh=hd["xh"], uh=hd["uh"], mu_p=hd["mu_p"].real, mu_m=hd["mu_m"].real,
+                u2sign=int(-np.sign(P)), tests=tests)
+
+
+if __name__ == "__main__":
+    cmd, D = sys.argv[1], int(sys.argv[2])
+    n = D - 2
+    {"pilot": lambda: cmd_pilot(n, sys.argv[3]), "map": lambda: cmd_map(n, sys.argv[3]),
+     "search": lambda: cmd_search(n, sys.argv[3], sys.argv[4]),
+     "accept": lambda: cmd_accept(n, sys.argv[3], sys.argv[4])}[cmd]()
