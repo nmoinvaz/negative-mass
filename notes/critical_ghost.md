@@ -855,6 +855,7 @@ signs ε_i (ε₁ = +1, ε₂ = −1) give:
   [references_check.md](references_check.md)). All arXiv ids were opened.
 - **Coverage:** arXiv and INSPIRE as read on 2026-11-24 (#50).
 - **AI-directed text:** none was found in the pages read.
+- **Exponents across D (#44):** 74 queries, 2026-12-17: no wormhole rate beside γ(D) ([note](novelty/types_across_d44.md)).
 
 ## References
 

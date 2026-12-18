@@ -1,0 +1,416 @@
+Q1  query table
+   ok   Q1 ids unique: 74
+   ok   Q1 dates, integer hits, statuses and sources well formed: []
+   ok   Q1 run totals in the prose equal the table (74: {'INSPIRE': 58, 'arXiv API': 8, 'web (standard)': 8}): {'planned': 53, 'added': 21}
+   ok   Q1 row Q01 present
+   ok   Q1 row Q02 present
+   ok   Q1 row Q03 present
+   ok   Q1 row Q20 present
+   ok   Q1 row Q46 present
+Q3  against the plan commit a9312f7
+   ok   Q3 plan commit readable and holds query rows: 53
+   ok   Q3 planned rows are the plan's ids: []
+   ok   Q3 no added id is in the plan: []
+   ok   Q3 a planned row keeps the plan's query text: []
+T1  trails
+   ok   T1 16 trail rows: 16
+   ok   T1 GCD99 citers 31 = hits of Q14
+   ok   T1 GCD99 records held = citers
+   ok   T1 GCD99 recid 505541 is its reference row
+   ok   T1 BHKVO02 citers 32 = hits of Q15
+   ok   T1 BHKVO02 records held = citers
+   ok   T1 BHKVO02 recid 581516 is its reference row
+   ok   T1 SO05 citers 58 = hits of Q16
+   ok   T1 SO05 records held = citers
+   ok   T1 SO05 recid 676110 is its reference row
+   ok   T1 BPBKH05 citers 40 = hits of Q17
+   ok   T1 BPBKH05 records held = citers
+   ok   T1 BPBKH05 recid 687871 is its reference row
+   ok   T1 RW18 citers 14 = hits of Q18
+   ok   T1 RW18 records held = citers
+   ok   T1 RW18 recid 1684230 is its reference row
+   ok   T1 AGH11 citers 16 = hits of Q19
+   ok   T1 AGH11 records held = citers
+   ok   T1 AGH11 recid 921566 is its reference row
+   ok   T1 LRR07 citers 311 = hits of Q20
+   ok   T1 LRR07 records held = citers
+   ok   T1 LRR07 recid 768973 is its reference row
+   ok   T1 GHMG25 citers 35 = hits of Q21
+   ok   T1 GHMG25 records held = citers
+   ok   T1 GHMG25 recid 2944628 is its reference row
+   ok   T1 BCG97 citers 112 = hits of Q22
+   ok   T1 BCG97 records held = citers
+   ok   T1 BCG97 recid 448088 is its reference row
+   ok   T1 CCB96 citers 165 = hits of Q23
+   ok   T1 CCB96 records held = citers
+   ok   T1 CCB96 recid 417159 is its reference row
+   ok   T1 SN26 citers 2 = hits of Q24
+   ok   T1 SN26 records held = citers
+   ok   T1 SN26 recid 3213722 is its reference row
+   ok   T1 SL05 citers 26 = hits of Q71
+   ok   T1 SL05 records held = citers
+   ok   T1 SL05 recid 655519 is its reference row
+   ok   T1 K05 citers 31 = hits of Q73
+   ok   T1 K05 records held = citers
+   ok   T1 K05 recid 676109 is its reference row
+   ok   T1 TS13 citers come from #27
+   ok   T1 TS13 records held = citers
+   ok   T1 TS13 recid 1253353 is its reference row
+   ok   T1 GGS09a citers come from #27
+   ok   T1 GGS09a records held = citers
+   ok   T1 GGS09a recid 787230 is its reference row
+   ok   T1 GGS09b citers come from #27
+   ok   T1 GGS09b records held = citers
+   ok   T1 GGS09b recid 787653 is its reference row
+   ok   T1 citers sum to the 1352 list entries the prose gives: 1352
+R1  references
+   ok   R1 40 reference rows: 40
+   ok   R1 GCD99    arXiv:gr-qc/9908044 verified in INSPIRE, recid 505541
+   ok   R1 BHKVO02  arXiv:gr-qc/0201026 verified in INSPIRE, recid 581516
+   ok   R1 SO05     arXiv:hep-th/0502034 verified in INSPIRE, recid 676110
+   ok   R1 BPBKH05  arXiv:gr-qc/0507088 verified in INSPIRE, recid 687871
+   ok   R1 K05      arXiv:hep-th/0502033 verified in INSPIRE, recid 676109
+   ok   R1 RW18     arXiv:1807.10283 verified in INSPIRE, recid 1684230
+   ok   R1 AGH11    arXiv:1108.0078 verified in INSPIRE, recid 921566
+   ok   R1 AGGSV08  arXiv:0804.1464 verified in INSPIRE, recid 783100
+   ok   R1 LRR07    arXiv:0711.4620 verified in INSPIRE, recid 768973
+   ok   R1 GHMG25   arXiv:2507.07636 verified in INSPIRE, recid 2944628
+   ok   R1 BCG97    arXiv:gr-qc/9709014 verified in INSPIRE, recid 448088
+   ok   R1 CCB96    arXiv:gr-qc/9603051 verified in INSPIRE, recid 417159
+   ok   R1 BT01     arXiv:math-ph/0105016 verified in INSPIRE, recid 556625
+   ok   R1 EYM17    arXiv:1712.04458 verified in INSPIRE, recid 1643001
+   ok   R1 SN26     arXiv:2610.13206 verified in INSPIRE, recid 3213722
+   ok   R1 SL05     arXiv:hep-th/0407265 verified in INSPIRE, recid 655519
+   ok   R1 SH02     arXiv:gr-qc/0205041 verified in INSPIRE, recid 586606
+   ok   R1 GGS09a   arXiv:0806.0608 verified in INSPIRE, recid 787230
+   ok   R1 GGS09b   arXiv:0806.1370 verified in INSPIRE, recid 787653
+   ok   R1 TS13     arXiv:1309.2058 verified in INSPIRE, recid 1253353
+   ok   R1 ST17     arXiv:1706.02070 verified in INSPIRE, recid 1603086
+   ok   R1 DEPPE12  arXiv:1208.5250 verified in INSPIRE, recid 1182044
+   ok   R1 GP12     arXiv:1201.6384 verified in INSPIRE, recid 1086788
+   ok   R1 XZ26     arXiv:2611.00829 verified in INSPIRE, recid 3221845
+   ok   R1 CP26     arXiv:2612.11918 verified in INSPIRE, recid 3239686
+   ok   R1 FLU26    arXiv:2612.11898 verified in INSPIRE, recid 3239746
+   ok   R1 EXP19    arXiv:1912.06103 verified in INSPIRE, recid 1770477
+   ok   R1 FL21     arXiv:2104.11940 verified in INSPIRE, recid 1860805
+   ok   R1 FL21B    arXiv:2108.03643 verified in INSPIRE, recid 1902065
+   ok   R1 QC25     arXiv:2509.03584 verified in INSPIRE, recid 2966695
+   ok   R1 LD26     arXiv:2610.20705 verified in INSPIRE, recid 3215465
+   ok   R1 QF26     arXiv:2606.17135 verified in INSPIRE, recid 3169247
+   ok   R1 SUR26    arXiv:2610.07166 verified in INSPIRE, recid 3212100
+   ok   R1 INF25    arXiv:2504.10590 verified in INSPIRE, recid 2912179
+   ok   R1 CS22     arXiv:2206.01389 verified in INSPIRE, recid 2091242
+   ok   R1 EMS26    arXiv:2611.00792 verified in INSPIRE, recid 3221863
+   ok   R1 ELL26    arXiv:2611.00541 verified in INSPIRE, recid 3221586
+   ok   R1 NDF99    arXiv:gr-qc/9910109 verified in INSPIRE, recid 509323
+   ok   R1 HC00     arXiv:gr-qc/0007039 verified in INSPIRE, recid 530431
+   ok   R1 L2010    arXiv:2010.11603 verified in INSPIRE, recid 1824435
+   ok   R1 every key used has a reference row: []
+   ok   R1 each text claim's source directory is its reference's arXiv id: []
+C1  claims
+   ok   C1 every row has 7 cells and a unique id: 97
+   ok   C1 kinds and expectations valid
+   ok   C1 counts by kind {'has': 68, 'count': 18, 'abstract': 10, 'title': 1}
+CL  closest works
+   ok   CL SL05     tier 2, TeX, evidence C67 C31 C32 C33 A08
+   ok   CL GHMG25   tier 2, TeX, evidence C08 C09 C10 C11 C68
+   ok   CL LRR07    tier 2, TeX, evidence C01 C02 C03 C04 C05 C06 C07
+   ok   CL DEPPE12  tier 2, TeX, evidence C51 C52 C53 C54
+   ok   CL FL21     tier 3, TeX, evidence C40 C41 C42
+   ok   CL FL21B    tier 3, abstract only, evidence B03
+   ok   CL LD26     tier 3, TeX, evidence C44 C45 C46 C47 C48
+   ok   CL QC25     tier 3, TeX, evidence C43
+   ok   CL K05      tier 3, TeX, evidence C25 C26 C27 C28 C29 C30 A04
+   ok   CL SO05     tier 3, TeX, evidence C22 C23 C24 A06
+   ok   CL BPBKH05  tier 3, TeX, evidence C15 C16 C17 C18 C19 A03 B06
+   ok   CL GCD99    tier 3, TeX, evidence C58 A02
+   ok   CL BHKVO02  tier 3, TeX, evidence C63 A05
+   ok   CL RW18     tier 3, TeX, evidence C12 C13 C14 A07
+   ok   CL XZ26     tier 3, TeX, evidence C20 C21
+   ok   CL AGH11    tier 3, TeX, evidence B07 A14
+   ok   CL AGGSV08  tier 3, TeX, evidence B08 A15
+   ok   CL EXP19    tier 3, TeX, evidence C56 A13
+   ok   CL INF25    tier 3, TeX, evidence C57 A11
+   ok   CL CP26     tier 3, TeX, evidence C49 A12
+   ok   CL FLU26    tier 3, TeX, evidence C50 A16 B04
+   ok   CL GP12     tier 3, TeX, evidence C55
+   ok   CL ST17     tier 3, TeX, evidence C62 A10
+   ok   CL SUR26    tier 3, TeX, evidence A18
+   ok   CL EYM17    tier 3, TeX, evidence C59
+   ok   CL CCB96    tier 3, TeX, evidence C64
+   ok   CL BCG97    tier 3, TeX, evidence C65 A17
+   ok   CL CS22     tier 3, TeX, evidence C60
+   ok   CL BT01     tier 3, TeX, evidence C61
+   ok   CL QF26     tier 3, TeX, evidence C66
+   ok   CL TS13     tier wormhole, TeX, evidence C34 A09
+   ok   CL SH02     tier wormhole, TeX, evidence C35 C36 C37
+   ok   CL SN26     tier wormhole, TeX, evidence C38 C39
+   ok   CL GGS09b   tier wormhole, TeX, evidence A01
+   ok   CL EMS26    tier wormhole, abstract only, evidence B01
+   ok   CL ELL26    tier wormhole, abstract only, evidence B02
+   ok   CL HC00     tier 3, abstract only, evidence B09
+   ok   CL L2010    tier 3, abstract only, evidence B10
+   ok   CL NDF99    tier 3, abstract only, evidence B05 B11
+   ok   CL the table covers every claim's key: []
+   ok   CL no tier 1 row (the prose says none was found)
+FL  flagged records
+   ok   FL the prose gives the number of rows (29)
+   ok   FL rows are 'abstract only' or 'see above': []
+   ok   FL recids unique
+   ok   FL a 'see above' row is a closest work's recid
+P1  claim ids cited in the prose
+   ok   P1 all 68 ids cited exist: []
+F1  Bland et al. fit
+   ok   F1 A and C are the numbers of claim C17: `with $A\sim B\sim 0.466$ and $C\sim 0.408$`
+   ok   F1 γ(4): fit 0.3749 vs 0.374 (tol 0.002): needle of C29 must hold 0.374
+   ok   F1 γ(6): fit 0.4257 vs 0.424 (tol 0.002): needle of C30 must hold 0.424
+   ok   F1 γ(5): fit 0.4054 vs 0.4131 (tol 0.010): needle of C05 must hold 0.4131
+N1  no novelty claim
+   ok   N1 no sentence says a result is new, first or unprecedented: []
+L1  notes/literature.md
+   ok   L1 the file has a '(#44)' section
+   ok   L1 SL05     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 GHMG25   entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 LRR07    entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 DEPPE12  entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 FL21     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 FL21B    entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 LD26     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 QC25     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 K05      entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 SO05     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 BPBKH05  entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 GCD99    entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 BHKVO02  entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 RW18     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 XZ26     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 AGH11    entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 AGGSV08  entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 EXP19    entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 INF25    entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 CP26     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 FLU26    entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 GP12     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 ST17     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 SUR26    entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 EYM17    entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 CCB96    entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 BCG97    entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 CS22     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 BT01     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 QF26     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 TS13     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 SH02     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 SN26     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 GGS09b   entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 EMS26    entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 ELL26    entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 HC00     entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 L2010    entry with arXiv id, INSPIRE number, Contains and Does not contain
+   ok   L1 NDF99    entry with arXiv id, INSPIRE number, Contains and Does not contain
+G1  notes/critical_ghost.md
+   ok   G1 one added line, none removed, naming the note and #44 (numstat '1\t0\tnotes/critical_ghost.md')
+C2  claims against the sources (../negative-mass-i44-papers)
+   ok   C2 C01 LRR07 critreview4.tex:485
+   ok   C2 C02 LRR07 critreview4.tex:1515
+   ok   C2 C03 LRR07 critreview4.tex:1634
+   ok   C2 C04 LRR07 critreview4.tex:1635
+   ok   C2 C05 LRR07 critreview4.tex:1645
+   ok   C2 C06 LRR07 critreview4.tex:1649
+   ok   C2 C07 LRR07 critreview4.tex:1656
+   ok   C2 C08 GHMG25 critphen_lrr_maintext.tex:2071
+   ok   C2 C09 GHMG25 critphen_lrr_maintext.tex:2100
+   ok   C2 C10 GHMG25 critphen_lrr_maintext.tex:2104
+   ok   C2 C11 GHMG25 critphen_lrr_maintext.tex:3426
+   ok   C2 C12 RW18 collapse.tex:207
+   ok   C2 C13 RW18 collapse.tex:209
+   ok   C2 C14 RW18 collapse.tex:209
+   ok   C2 C15 BPBKH05 aug29.tex:68
+   ok   C2 C16 BPBKH05 aug29.tex:455
+   ok   C2 C17 BPBKH05 aug29.tex:461
+   ok   C2 C18 BPBKH05 aug29.tex:471
+   ok   C2 C19 BPBKH05 aug29.tex:477
+   ok   C2 C20 XZ26 new.tex:432
+   ok   C2 C21 XZ26 new.tex:432
+   ok   C2 C22 SO05 ChoptuikD2.tex:200
+   ok   C2 C23 SO05 ChoptuikD2.tex:204
+   ok   C2 C24 SO05 ChoptuikD2.tex:211
+   ok   C2 C25 K05 scaling.tex:91
+   ok   C2 C26 K05 scaling.tex:94
+   ok   C2 C27 K05 scaling.tex:532
+   ok   C2 C28 K05 scaling.tex:534
+   ok   C2 C29 K05 scaling.tex:969
+   ok   C2 C30 K05 scaling.tex:971
+   ok   C2 C31 SL05 bub_pert.tex:180
+   ok   C2 C32 SL05 bub_pert.tex:187
+   ok   C2 C33 SL05 bub_pert.tex:192
+   ok   C2 C34 TS13 NdimWH_130910rev2.tex:752
+   ok   C2 C35 SH02 wh_main.tex:491
+   ok   C2 C36 SH02 wh_main.tex:533
+   ok   C2 C37 SH02 wh_main.tex:535
+   ok   C2 C38 SN26 research.tex:476
+   ok   C2 C39 SN26 research.tex:476
+   ok   C2 C40 FL21 2+1_spherical_fluid.tex:35
+   ok   C2 C41 FL21 2+1_spherical_fluid.tex:39
+   ok   C2 C42 FL21 2+1_spherical_fluid.tex:41
+   ok   C2 C43 QC25 Draft_long.tex:381
+   ok   C2 C44 LD26 final_paper.tex:385
+   ok   C2 C45 LD26 final_paper.tex:520
+   ok   C2 C46 LD26 final_paper.tex:524
+   ok   C2 C47 LD26 final_paper.tex:710
+   ok   C2 C48 LD26 final_paper.tex:714
+   ok   C2 C49 CP26 main.tex:161
+   ok   C2 C50 FLU26 Section6-CommentsonGeneralDimension.tex:10
+   ok   C2 C51 DEPPE12 GB_Numerical_v2.tex:153
+   ok   C2 C52 DEPPE12 GB_Numerical_v2.tex:153
+   ok   C2 C53 DEPPE12 GB_Numerical_v2.tex:551
+   ok   C2 C54 DEPPE12 GB_Numerical_v2.tex:617
+   ok   C2 C55 GP12 R2Choptuik2.tex:53
+   ok   C2 C56 EXP19 main.tex:72
+   ok   C2 C57 INF25 Section5-Conclusions.tex:9
+   ok   C2 C58 GCD99 ndimchop.tex:108
+   ok   C2 C59 EYM17 paper.tex:55
+   ok   C2 C60 CS22 main.tex:60
+   ok   C2 C61 BT01 blow2.tex:45
+   ok   C2 C62 ST17 201707_grqc_resub.tex:37
+   ok   C2 C63 BHKVO02 nd5.tex:97
+   ok   C2 C64 CCB96 the2c.tex:91
+   ok   C2 C65 BCG97 massive_310897.tex:163
+   ok   C2 C66 QF26 draft_v2.tex:360
+   ok   C2 C67 SL05 bub_pert.tex:85
+   ok   C2 C68 GHMG25 critphen_lrr_maintext.tex:2157
+   ok   C2 A01 GGS09b count 0, expected 0 over 1 files
+   ok   C2 A02 GCD99 count 0, expected 0 over 1 files
+   ok   C2 A03 BPBKH05 count 0, expected 0 over 1 files
+   ok   C2 A04 K05 count 0, expected 0 over 1 files
+   ok   C2 A05 BHKVO02 count 0, expected 0 over 1 files
+   ok   C2 A06 SO05 count 0, expected 0 over 1 files
+   ok   C2 A07 RW18 count 0, expected 0 over 1 files
+   ok   C2 A08 SL05 count 1, expected 1 over 1 files
+   ok   C2 A09 TS13 count 0, expected 0 over 1 files
+   ok   C2 A10 ST17 count 0, expected 0 over 1 files
+   ok   C2 A11 INF25 count 1, expected 1 over 11 files
+   ok   C2 A12 CP26 count 0, expected 0 over 1 files
+   ok   C2 A13 EXP19 count 0, expected 0 over 1 files
+   ok   C2 A14 AGH11 count 0, expected 0 over 1 files
+   ok   C2 A15 AGGSV08 count 0, expected 0 over 1 files
+   ok   C2 A16 FLU26 count 1, expected 1 over 12 files
+   ok   C2 A17 BCG97 count 0, expected 0 over 1 files
+   ok   C2 A18 SUR26 count 0, expected 0 over 1 files
+R2  references against refs/*.inspire.json (../negative-mass-raw/I44-rpi5)
+   ok   R2 GCD99    recid 505541 arXiv:gr-qc/9908044 in refs/GCD99.inspire.json
+   ok   R2 BHKVO02  recid 581516 arXiv:gr-qc/0201026 in refs/BHKVO02.inspire.json
+   ok   R2 SO05     recid 676110 arXiv:hep-th/0502034 in refs/SO05.inspire.json
+   ok   R2 BPBKH05  recid 687871 arXiv:gr-qc/0507088 in refs/BPBKH05.inspire.json
+   ok   R2 K05      recid 676109 arXiv:hep-th/0502033 in refs/K05.inspire.json
+   ok   R2 RW18     recid 1684230 arXiv:1807.10283 in refs/RW18.inspire.json
+   ok   R2 AGH11    recid 921566 arXiv:1108.0078 in refs/AGH11.inspire.json
+   ok   R2 AGGSV08  recid 783100 arXiv:0804.1464 in refs/AGGSV08.inspire.json
+   ok   R2 LRR07    recid 768973 arXiv:0711.4620 in refs/LRR07.inspire.json
+   ok   R2 GHMG25   recid 2944628 arXiv:2507.07636 in refs/GHMG25.inspire.json
+   ok   R2 BCG97    recid 448088 arXiv:gr-qc/9709014 in refs/BCG97.inspire.json
+   ok   R2 CCB96    recid 417159 arXiv:gr-qc/9603051 in refs/CCB96.inspire.json
+   ok   R2 BT01     recid 556625 arXiv:math-ph/0105016 in refs/BT01.inspire.json
+   ok   R2 EYM17    recid 1643001 arXiv:1712.04458 in refs/EYM17.inspire.json
+   ok   R2 SN26     recid 3213722 arXiv:2610.13206 in refs/SN26.inspire.json
+   ok   R2 SL05     recid 655519 arXiv:hep-th/0407265 in refs/SL05.inspire.json
+   ok   R2 SH02     recid 586606 arXiv:gr-qc/0205041 in refs/SH02.inspire.json
+   ok   R2 GGS09a   recid 787230 arXiv:0806.0608 in refs/GGS09a.inspire.json
+   ok   R2 GGS09b   recid 787653 arXiv:0806.1370 in refs/GGS09b.inspire.json
+   ok   R2 TS13     recid 1253353 arXiv:1309.2058 in refs/TS13.inspire.json
+   ok   R2 ST17     recid 1603086 arXiv:1706.02070 in refs/ST17.inspire.json
+   ok   R2 DEPPE12  recid 1182044 arXiv:1208.5250 in refs/DEPPE12.inspire.json
+   ok   R2 GP12     recid 1086788 arXiv:1201.6384 in refs/GP12.inspire.json
+   ok   R2 XZ26     recid 3221845 arXiv:2611.00829 in refs/XZ26.inspire.json
+   ok   R2 CP26     recid 3239686 arXiv:2612.11918 in refs/CP26.inspire.json
+   ok   R2 FLU26    recid 3239746 arXiv:2612.11898 in refs/FLU26.inspire.json
+   ok   R2 EXP19    recid 1770477 arXiv:1912.06103 in refs/EXP19.inspire.json
+   ok   R2 FL21     recid 1860805 arXiv:2104.11940 in refs/FL21.inspire.json
+   ok   R2 FL21B    recid 1902065 arXiv:2108.03643 in refs/FL21B.inspire.json
+   ok   R2 QC25     recid 2966695 arXiv:2509.03584 in refs/QC25.inspire.json
+   ok   R2 LD26     recid 3215465 arXiv:2610.20705 in refs/LD26.inspire.json
+   ok   R2 QF26     recid 3169247 arXiv:2606.17135 in refs/QF26.inspire.json
+   ok   R2 SUR26    recid 3212100 arXiv:2610.07166 in refs/SUR26.inspire.json
+   ok   R2 INF25    recid 2912179 arXiv:2504.10590 in refs/INF25.inspire.json
+   ok   R2 CS22     recid 2091242 arXiv:2206.01389 in refs/CS22.inspire.json
+   ok   R2 EMS26    recid 3221863 arXiv:2611.00792 in refs/EMS26.inspire.json
+   ok   R2 ELL26    recid 3221586 arXiv:2611.00541 in refs/ELL26.inspire.json
+   ok   R2 NDF99    recid 509323 arXiv:gr-qc/9910109 in refs/NDF99.inspire.json
+   ok   R2 HC00     recid 530431 arXiv:gr-qc/0007039 in refs/HC00.inspire.json
+   ok   R2 L2010    recid 1824435 arXiv:2010.11603 in refs/L2010.inspire.json
+Q2  query rows against the raw query files
+   ok   Q2 every query row (text, hits, date) is in the raw files: []
+T2  trails against the stored lists and screen44_output.txt
+   ok   T2 GCD99    citers 31, INSPIRE total 31, records held 31
+   ok   T2 GCD99    screen columns (1, 1, 1, 0, 2) equal screen44_output.txt: (31, 1, 1, 1, 0, 2)
+   ok   T2 BHKVO02  citers 32, INSPIRE total 32, records held 32
+   ok   T2 BHKVO02  screen columns (1, 1, 1, 0, 1) equal screen44_output.txt: (32, 1, 1, 1, 0, 1)
+   ok   T2 SO05     citers 58, INSPIRE total 58, records held 58
+   ok   T2 SO05     screen columns (0, 0, 0, 0, 1) equal screen44_output.txt: (58, 0, 0, 0, 0, 1)
+   ok   T2 BPBKH05  citers 40, INSPIRE total 40, records held 40
+   ok   T2 BPBKH05  screen columns (0, 0, 0, 0, 1) equal screen44_output.txt: (40, 0, 0, 0, 0, 1)
+   ok   T2 RW18     citers 14, INSPIRE total 14, records held 14
+   ok   T2 RW18     screen columns (0, 0, 0, 0, 1) equal screen44_output.txt: (14, 0, 0, 0, 0, 1)
+   ok   T2 AGH11    citers 16, INSPIRE total 16, records held 16
+   ok   T2 AGH11    screen columns (0, 0, 0, 0, 0) equal screen44_output.txt: (16, 0, 0, 0, 0, 0)
+   ok   T2 LRR07    citers 311, INSPIRE total 311, records held 311
+   ok   T2 LRR07    screen columns (21, 3, 8, 1, 4) equal screen44_output.txt: (311, 21, 3, 8, 1, 4)
+   ok   T2 GHMG25   citers 35, INSPIRE total 35, records held 35
+   ok   T2 GHMG25   screen columns (1, 1, 1, 0, 2) equal screen44_output.txt: (35, 1, 1, 1, 0, 2)
+   ok   T2 BCG97    citers 112, INSPIRE total 112, records held 112
+   ok   T2 BCG97    screen columns (12, 1, 7, 3, 1) equal screen44_output.txt: (112, 12, 1, 7, 3, 1)
+   ok   T2 CCB96    citers 165, INSPIRE total 165, records held 165
+   ok   T2 CCB96    screen columns (16, 1, 8, 2, 1) equal screen44_output.txt: (165, 16, 1, 8, 2, 1)
+   ok   T2 SN26     citers 2, INSPIRE total 2, records held 2
+   ok   T2 SN26     screen columns (0, 0, 0, 0, 0) equal screen44_output.txt: (2, 0, 0, 0, 0, 0)
+   ok   T2 SL05     citers 26, INSPIRE total 26, records held 26
+   ok   T2 SL05     screen columns (0, 0, 0, 0, 1) equal screen44_output.txt: (26, 0, 0, 0, 0, 1)
+   ok   T2 K05      citers 31, INSPIRE total 31, records held 31
+   ok   T2 K05      screen columns (0, 0, 0, 0, 0) equal screen44_output.txt: (31, 0, 0, 0, 0, 0)
+   ok   T2 TS13     citers 65, INSPIRE total 65, records held 65
+   ok   T2 TS13     screen columns (0, 0, 0, 3, 0) equal screen44_output.txt: (65, 0, 0, 0, 3, 0)
+   ok   T2 GGS09a   citers 251, INSPIRE total 251, records held 251
+   ok   T2 GGS09a   screen columns (1, 0, 0, 6, 0) equal screen44_output.txt: (251, 1, 0, 0, 6, 0)
+   ok   T2 GGS09b   citers 163, INSPIRE total 163, records held 163
+   ok   T2 GGS09b   screen columns (1, 0, 0, 4, 0) equal screen44_output.txt: (163, 1, 0, 0, 4, 0)
+FL2 flagged table against screen44_flagged.txt
+   ok   FL2 the flagged table has the raw file's records and arXiv ids: []
+C3  abstract and title claims against the stored records
+   ok   C3 B01 EMS26 abstract of recid 3221863
+   ok   C3 B02 ELL26 abstract of recid 3221586
+   ok   C3 B03 FL21B abstract of recid 1902065
+   ok   C3 B04 FLU26 abstract of recid 3239746
+   ok   C3 B05 NDF99 title of recid 509323
+   ok   C3 B06 BPBKH05 abstract of recid 687871
+   ok   C3 B07 AGH11 abstract of recid 921566
+   ok   C3 B08 AGGSV08 abstract of recid 783100
+   ok   C3 B09 HC00 abstract of recid 530431
+   ok   C3 B10 L2010 abstract of recid 1824435
+   ok   C3 B11 NDF99 abstract of recid 509323
+
+RESULT: PASS
+exit 0
+
+unbroken run: exit 0
+  fires  --mutate=droprow fires R1 (deletes the GCD99 row of the reference table): failed CL,L1,R1,T1
+  fires  --mutate=badid fires R1 (changes the SO05 arXiv number in the reference table): failed L1,R1,R2
+  fires  --mutate=unverified fires R1 (marks the SL05 reference row unverified): failed R1
+  fires  --mutate=badcount fires T1 (changes Q16's hit count): failed Q2,T1
+  fires  --mutate=dropclaim fires P1 (deletes claim C26): failed CL,P1
+  fires  --mutate=droptrail fires T1 (deletes the TS13 trail row): failed T1
+  fires  --mutate=planshift fires Q3 (marks planned row Q05 as added): failed Q1,Q3
+  fires  --mutate=badfit fires F1 (changes the fit constant C): failed F1
+  fires  --mutate=badnovelty fires N1 (adds a sentence saying a result is first): failed N1
+  fires  --mutate=droplit fires L1 (hides the SL05 entry of the literature section): failed L1
+  fires  --mutate=badflag fires FL (deletes one flagged row): failed FL,FL2
+  fires  --mutate=badclosest fires CL (moves GCD99's evidence to a claim of another paper): failed CL
+  fires  --mutate=badtier fires CL (makes SL05 a tier 1 row): failed CL
+  fires  --mutate=badread fires CL (marks EMS26 as read in TeX): failed CL
+  fires  --mutate=ghostedit fires G1 (makes the added line of critical_ghost.md not name this note): failed G1
+  fires  --mutate=badneedle fires C2 (changes the needle of claim C29): failed C2
+  fires  --mutate=badabsent fires C2 (changes the expected count of claim A08): failed C2
+  fires  --mutate=baddate fires Q2 (changes the date of Q05): failed Q1,Q2
+  fires  --mutate=badabs fires C3 (changes the needle of claim B01): failed C3
+  fires  --mutate=badrefyear fires R2 (changes the arXiv year of the K05 row): failed R2
+SELFTEST: PASS
+exit 0
