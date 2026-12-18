@@ -7,6 +7,9 @@
     python taylor_polar.py --gen              write taylor_polar/src/jgen.rs from polar_matrix_generated.py
     python taylor_polar.py --build            cargo build --release (nice 10, -j 2); --features=lib_table adds the cargo feature (#192:
                                               J's table from multishoot's table module; lib_plane likewise; both replace target/release's binary)
+    python taylor_polar.py ... --features=NAME  on a run (not --build): the binary must report exactly NAME (comma separated,
+                                              "none" for the default build), else exit 1. Every run prints the binary's
+                                              features on its first line (#199)
     python taylor_polar.py --scipy-timing OUT run the scipy path (convergence.py's base variant) at the timing points,
                                               appending one JSON line per evaluation to OUT (long: about 30 min)
     python taylor_polar.py --list             the checks and the controls
@@ -188,6 +191,24 @@ def gen():
     path = os.path.join(CRATE, "src", "jgen.rs")
     open(path, "w").write(text)
     print(f"wrote {path}: {len(text.splitlines())} lines, {len(g.needed())} temporaries, {len(g.entries)} entries")
+
+
+def features_of(binpath):
+    """The cargo features the binary reports (its `features` command), or "unknown" for a binary without it."""
+    p = subprocess.run([binpath, "features"], capture_output=True, text=True)
+    for line in p.stdout.splitlines():
+        if line.startswith("{") and '"features"' in line:
+            return json.loads(line)["features"]
+    return "unknown"
+
+
+def print_features(binpath, args):
+    """First line of a run: the binary's features; with --features=NAME on a run, exit 1 unless they are NAME."""
+    got = features_of(binpath)
+    print(f"features: {got}", flush=True)
+    want = next((a.split("=", 1)[1] for a in args if a.startswith("--features=")), None)
+    if want is not None and sorted(got.split(",")) != sorted(want.split(",")):
+        sys.exit(f"FEATURES: the binary reports {got}, the run asked for {want}")
 
 
 def build(features=None):
@@ -1962,6 +1983,7 @@ def complex_main(args):
         sys.exit("build first: python taylor_polar.py --complex --build")
     if not os.path.exists(BIN):
         build()
+    print_features(CBIN, args)
     if MUTATE and MUTATE not in C_CONTROLS:
         sys.exit(f"unknown control {MUTATE}; known: {' '.join(C_CONTROLS)}")
     names = only if only is not None else (C_CONTROLS[MUTATE] if MUTATE else list(C_CHECKS))
@@ -2056,6 +2078,7 @@ def main():
             RAW = a.split("=", 1)[1]
     if not os.path.exists(BIN):
         build()
+    print_features(BIN, args)
     checks, controls = (ROW_CHECKS, ROW_CONTROLS) if rows_mode else (CHECKS, CONTROLS)
     if MUTATE and MUTATE not in controls:
         sys.exit(f"unknown control {MUTATE}; known: {' '.join(controls)}")

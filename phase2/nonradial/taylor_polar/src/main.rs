@@ -345,6 +345,25 @@ fn cmd_tabcheck(a: &Args) {
     }
 }
 
+// the cargo features this binary was built with, comma separated, or "none"
+fn enabled_features() -> String {
+    let mut f = Vec::new();
+    if cfg!(feature = "lib_table") {
+        f.push("lib_table");
+    }
+    if cfg!(feature = "lib_plane") {
+        f.push("lib_plane");
+    }
+    if cfg!(feature = "complex") {
+        f.push("complex");
+    }
+    if f.is_empty() {
+        "none".to_string()
+    } else {
+        f.join(",")
+    }
+}
+
 fn main() {
     let argv: Vec<String> = std::env::args().collect();
     let cmd = argv.get(1).cloned().unwrap_or_default();
@@ -377,6 +396,7 @@ fn main() {
             "rows" => lane_rows(&args),
             "rmplant" => rows::rmplant(&args),
             "qplant" => lane_qplant(&args),
+            "features" => println!("{{\"cmd\":\"features\",\"features\":\"{}\"}}", enabled_features()),
             #[cfg(feature = "complex")]
             "dc" => cdrive::dc(&args),
             #[cfg(feature = "complex")]
@@ -385,7 +405,7 @@ fn main() {
             "cp1" => cplanted::cp1(&args),
             #[cfg(feature = "complex")]
             "czserve" => cplanted::czserve(&args),
-            _ => eprintln!("commands: star starcheck starsteps jtable d jcheck planted rows rmplant qplant"),
+            _ => eprintln!("commands: star starcheck starsteps jtable d jcheck planted rows rmplant qplant features"),
         })
         .unwrap();
     h.join().unwrap();

@@ -720,3 +720,13 @@ Script `taylor_qd197.py` (coordinator), run on dh610-fedora (x86-64), raw `I197-
 - dd's roundoff and tol truncation at this γ are therefore at most 6.5e-25 relative, below #187's E2 (1.3e-24).
 - qd's own error is not bounded separately, and both lanes run the same method. This tests precision, not the method.
 - Coordinator's review: `analyze` rerun on the Mac from the raw jsonl is equal to dh610's log apart from the reference's path.
+
+## #199: the binary's features on every run
+
+The crate has a `features` command (`{"cmd":"features","features":"..."}`, comma separated, `none` for the default
+build), and `taylor_polar.py` prints `features: <list>` as the first line of every run, plain, `--rows` and
+`--complex`; a binary built before this reports `unknown`. `--features=NAME` on a run (not on `--build`) is a check: the
+run exits 1 if the binary reports anything else. On the Mac (2026-12-17) the default, `--features=lib_plane` and
+`--complex` builds report `none`, `lib_plane` and `complex`; the default binary asked for `lib_plane`, and the
+`lib_plane` binary asked for `none`, each exit 1; `--only=A2` on the rebuilt default binary passes as before (4.23e-07
+against the bar 2.1e-04). The default build was restored after the test.
