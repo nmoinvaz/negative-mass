@@ -10,16 +10,22 @@ with sigma = error * (D - 2)^2 in the fitted variable e_task = eps2* (D - 2)^2.
 
 Checks (criteria as written in merge_limit.md section 5):
   P   planted truth, through the same functions: synthetic rows at the real D's and sigmas from E = 1, c = (-1, 1.3, -2,
-      3), Gaussian noise of one sigma, 40 draws. R4 must pass in at least 36 draws; each control limit (0.99, 1.01,
+      3, -4, 5), Gaussian noise of one sigma, 40 draws. R4 must pass in at least 36 draws; each control limit (0.99, 1.01,
       1.0025) must be excluded (R5) in at least 36 draws.
   R2  new readings at D = 10 and 20 against the old quadratic readings: |difference| <= max(2 new spread, 2 old
       |quad - lin|, 1e-6) in eps2*.
   R3  merge_roots_pairs.csv, e = 0.3, 0.5, 0.7: r = What^2 - N1 w0 - w1 (w0 = 1 -+ sqrt(1 - e), w1 from
       merge_scaled.log) falls in size with D = 10, 20, 30, 40, 60 on each branch, and N1 r at D = 40 and 60 agree within 30 %.
-  R4  window A (D >= 10, K = 2, 3, 4 coefficients) and window B (D >= 20, K = 2, 3), E = 1 fixed: at least one
-      (window, K) with at least 2 degrees of freedom has max |residual| / sigma <= 3.
-  R5  at every (window, K) that passes R4 the same fit with E = 0.99, 1.01 and 1.0025 has max |residual| / sigma > 3.
-  R6  at every (window, K) that passes R4, c1 = -1 within 2 standard errors (formal errors times max(1, sqrt(chi2/dof))).
+  R4  window A (D >= 10) and window B (D >= 20), E = 1 fixed, K = 2 up to the largest K with 2 degrees of freedom: at
+      least one (window, K) has max |residual| / sigma <= 3.
+  R5  in each window, at its smallest K that passes R4, the same fit with E = 0.99, 1.01 and 1.0025 has max |residual| /
+      sigma > 3.
+  R6  at the same cases, c1 = -1 within 2 standard errors (formal errors times max(1, sqrt(chi2/dof))).
+Amendment, made after the first new reading (D = 10, spread 7e-13) and before any fit of real rows: R4 was first
+declared with K <= 4 (window A) and K <= 3 (window B). At a sigma of 1e-9 eps2* the truncation c5 u^5 (3e-5 at D = 10)
+cannot be absorbed by K <= 4, whatever E is, so K runs to the largest with 2 degrees of freedom, and R5, R6 are read at
+the smallest passing K (most constraint) in each window. The first form is still computed and printed as R4-first; it
+is superseded and does not set the exit code.
 Also printed, not a check: the free-E fits.
 
 --mutate=plantE draws the planted data from E = 1.01 and fits them with E = 1; P must then fail. --mutate=wrongE
@@ -102,20 +108,19 @@ def wls(u, y, sig, K, E=None):
     return coef, err, float((res ** 2).sum()), dof, res
 
 
-WINDOWS = {"A": (10, (2, 3, 4)), "B": (20, (2, 3))}
+WINDOWS = {"A": 10, "B": 20}
+FIRST_KMAX = {"A": 4, "B": 3}
 
 
 def assess(rows, E):
     """R4 to R6 for the limit E; returns a list of dicts for every (window, K) with at least 2 dof"""
     out = []
-    for name, (dmin, Ks) in WINDOWS.items():
+    for name, dmin in WINDOWS.items():
         sel = [r for r in rows if r["D"] >= dmin]
         u = np.array([r["u"] for r in sel])
         y = np.array([r["y"] for r in sel])
         s = np.array([r["sig"] for r in sel])
-        for K in Ks:
-            if len(sel) - K < 2:
-                continue
+        for K in range(2, len(sel) - 1):
             coef, err, chi2, dof, res = wls(u, y, s, K, E)
             birge = max(1.0, math.sqrt(chi2 / dof))
             out.append(dict(win=name, K=K, n=len(sel), dof=dof, chi2=chi2, maxr=float(np.max(np.abs(res))),
@@ -123,10 +128,19 @@ def assess(rows, E):
     return out
 
 
+def minimal(cases):
+    """per window the case with the smallest K that passes"""
+    out = {}
+    for x in cases:
+        if x["ok"] and x["win"] not in out:
+            out[x["win"]] = x
+    return list(out.values())
+
+
 def planted(rows, ntrial=40, seed=11):
-    """synthetic rows at the real D's and sigmas, truth E_true with c = (-1, 1.3, -2, 3)"""
+    """synthetic rows at the real D's and sigmas, truth E_true with c = (-1, 1.3, -2, 3, -4, 5)"""
     E_true = 1.01 if mut == "plantE" else 1.0
-    cs = (-1.0, 1.3, -2.0, 3.0)
+    cs = (-1.0, 1.3, -2.0, 3.0, -4.0, 5.0)
     rng = np.random.default_rng(seed)
     n_pass = 0
     n_excl = {lim: 0 for lim in LIMITS}
@@ -137,7 +151,7 @@ def planted(rows, ntrial=40, seed=11):
             y = E_true + sum(c * u ** (j + 1) for j, c in enumerate(cs)) + r["sig"] * rng.standard_normal()
             syn.append(dict(r, y=y))
         a = assess(syn, 1.0)
-        passing = [x for x in a if x["ok"]]
+        passing = minimal(a)
         n_pass += bool(passing)
         for lim in LIMITS:
             n_excl[lim] += bool(passing) and all(
@@ -207,9 +221,13 @@ def main():
         print(f"     E = {E_DERIVED}: window {x['win']} K = {x['K']}: n = {x['n']}, dof {x['dof']}, chi2 {x['chi2']:.2f}, "
               f"max |r|/sigma {x['maxr']:.2f}, c1 = {x['c'][0]:+.4f} +- {x['se'][0]:.4f}, c2 = {x['c'][1]:+.4f} +- "
               f"{x['se'][1]:.4f}")
-    passing = [x for x in a if x["ok"]]
-    check(f"R4 E = {E_DERIVED}: at least one (window, K) with max |r|/sigma <= {NSIG}", bool(passing),
-          ", ".join(f"{x['win']}{x['K']}" for x in passing) or "none")
+    anyok = [x for x in a if x["ok"]]
+    passing = minimal(a)
+    check(f"R4 E = {E_DERIVED}: at least one (window, K) with max |r|/sigma <= {NSIG}", bool(anyok),
+          "passing cases " + (", ".join(f"{x['win']}{x['K']}" for x in anyok) or "none"))
+    first = [x for x in a if x["ok"] and x["K"] <= FIRST_KMAX[x["win"]]]
+    print(f"{'ok  ' if first else 'FAIL'} R4-first (K <= 4 in window A, K <= 3 in window B; superseded, not counted): "
+          f"{', '.join(f'{x['win']}{x['K']}' for x in first) or 'none'}")
     for lim in LIMITS:
         b = {(x["win"], x["K"]): x for x in assess(rows, lim)}
         for x in passing:
@@ -220,14 +238,12 @@ def main():
         check(f"R6 window {x['win']} K = {x['K']}: c1 = -1", abs(z) <= 2, f"c1 = {x['c'][0]:+.4f} +- {x['se'][0]:.4f}, "
               f"{z:+.2f} standard errors")
     print("free-E fits (information only):")
-    for name, (dmin, Ks) in WINDOWS.items():
+    for name, dmin in WINDOWS.items():
         sel = [r for r in rows if r["D"] >= dmin]
         u = np.array([r["u"] for r in sel])
         y = np.array([r["y"] for r in sel])
         s = np.array([r["sig"] for r in sel])
-        for K in Ks:
-            if len(sel) - K - 1 < 1:
-                continue
+        for K in range(2, len(sel) - 2):
             c, se, chi2, dof, res = wls(u, y, s, K, None)
             birge = max(1.0, math.sqrt(chi2 / dof))
             print(f"     window {name} K = {K}: E = {c[0]:.6f} +- {se[0] * birge:.6f}, c1 = {c[1]:+.4f} +- {se[1] * birge:.4f}, "

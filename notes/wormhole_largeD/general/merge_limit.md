@@ -184,10 +184,18 @@ data. They are written before any new point (D = 30 to 80, pairs at D = 10 to 60
 | R1 extraction (`merge_roots.py planted`) | on synthetic real pairs with a known ε₂* (0.0029156, 0.00098, 0.0137717; noise 1e-11 in Ŵ) the cubic and quartic zeros of d = (Ŵ₂ − Ŵ₁)² recover ε₂* to max(2 × their spread, 1e-9 ε₂*); `--mutate=notsquared` must exit 1 |
 | R2 calibration | at D = 10 and 20 the new quartic reading agrees with `charged_merge.py`'s quadratic reading (from `charged_complex_D*_regen.csv`) to max(2 × new spread, 2 × old \|quad − lin\|, 1e-6) in ε₂* |
 | R3 pairs | at e = 0.3, 0.5, 0.7 and D = 10, 20, 30, 40, 60 (e = ε₂N₁²), on each branch r = Ŵ² − N₁w₀ − w₁ falls in size with D, and N₁r at D = 60 and D = 40 agree within 30 %; e = 0.9 is printed only |
-| R4 fit | with E = 1 fixed, e_task = E + c₁u + … + c_K u^K weighted by σ = (reading error) × (D − 2)²: in window A (D ≥ 10, K = 2, 3, 4) or window B (D ≥ 20, K = 2, 3), at least one case with 2 or more degrees of freedom has every residual within 3σ |
-| R5 controls | at every case that passes R4, the same fit with E = 0.99, 1.01 and 1.0025 has a residual above 3σ |
-| R6 c₁ | at every case that passes R4, c₁ = −1 within 2 standard errors (formal errors times max(1, √(χ²/dof))) |
-| P planted | `merge_fit.py` draws synthetic rows at the real D's and σ's from E = 1, (c₁…c₄) = (−1, 1.3, −2, 3) plus noise of 1σ, 40 draws: R4 passes in at least 36, and each control limit is excluded in at least 36; `--mutate=plantE` (truth E = 1.01) must exit 1 |
+| R4 fit | with E = 1 fixed, e_task = E + c₁u + … + c_K u^K weighted by σ = (reading error) × (D − 2)²: in window A (D ≥ 10) or window B (D ≥ 20), for K = 2 up to the largest K that leaves 2 degrees of freedom, at least one case has every residual within 3σ |
+| R5 controls | in each window, at the smallest K that passes R4, the same fit with E = 0.99, 1.01 and 1.0025 has a residual above 3σ |
+| R6 c₁ | at the same cases, c₁ = −1 within 2 standard errors (formal errors times max(1, √(χ²/dof))) |
+| P planted | `merge_fit.py` draws synthetic rows at the real D's and σ's from E = 1, (c₁…c₆) = (−1, 1.3, −2, 3, −4, 5) plus noise of 1σ, 40 draws: R4 passes in at least 36, and each control limit is excluded (R5 at the smallest passing K) in at least 36; `--mutate=plantE` (truth E = 1.01) must exit 1 |
+
+**Amendment, before any fit of real rows.** R4 was first written with K ≤ 4 in window A and K ≤ 3 in window B, R5
+and R6 at every passing case, and a planted truth with c₁…c₄. The first new reading (D = 10, ε₂* = 0.01377163666, spread
+7.2e-13, so σ ≈ 1e-9 in e_task after the floor) showed that this cannot work whatever the limit is: a term c₅u⁵ of order
+one is 3e-5 at D = 10, four orders above σ, and no K ≤ 4 absorbs it. The change is the range of K above, R5 and R6 at the
+smallest passing K (the fewest parameters), and a planted truth with c₅, c₆. Thresholds (3σ, 2 standard errors, 36 of
+40) are unchanged. The first form of R4 is still computed and printed as `R4-first`; it is superseded and does not set the
+exit code, and its result is reported in section 6.
 
 The reading error of an old row is |quadratic − linear| in ε₂* (at least 1e-6); of a new row, |quartic − cubic|
 (at least 1e-9 ε₂*). Both are spreads over fit choices, not enclosures. `--mutate=wrongE` takes E = 1.01 as the
