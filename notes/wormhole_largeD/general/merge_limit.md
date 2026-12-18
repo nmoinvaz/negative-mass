@@ -7,8 +7,10 @@ with the finite-D data. Status words follow AGENTS.md: *proved* (by hand), *chec
 *conditional*, *conjecture*, *numerical evidence*. Commands run from `notes/wormhole_largeD/general`, with `PY` the
 project's Python (`~/Source/negative-mass-venv314/bin/python`). Raw logs are in `negative-mass-raw/I29-rpi5`.
 
-This is the first version of the note, committed before any finite-D run of section 6. Sections 1 to 5 hold the
-premise check, the scaled problem, the derivation and the pass criteria; results of the runs are added below them.
+Sections 1 to 5 hold the premise check, the scaled problem, the derivation and the pass criteria. They were committed
+(e9f3120, amended in 78b9eda, 2cb3615 and 2933470 as section 5 records) before any finite-D reading was fitted. Sections
+6 to 9 hold the results of the runs, the mutations, the status of each step and the limits. Two declared checks failed
+(R4, and R3 on one branch) and are reported as they came; a post hoc reading of the same data is labeled as such.
 
 ## 1. Premise check: which problem holds the merge
 
@@ -226,3 +228,350 @@ derived limit and R4 must fail.
 If R4 fails, or R5 fails for a wrong limit, that is the finding and is reported; no threshold is changed. The starting
 guess of each `merge_roots.py merge` run, e_task = 1 − 1.2u, only places the first scan points on the real side of the
 merge; the reading does not use it.
+
+## 6. Finite-D results
+
+Conventions of the logs: each log is the output of the command above it, with `/usr/bin/time -f "wall %e s"` and an
+`exit` line added by the launcher. The logs named in this section are in this directory and are the same bytes as in the
+raw folder. `PY` is the project's Python. The runs of this section ran one process at a time at `nice -n 10` with
+`OMP_NUM_THREADS=1`.
+
+### 6.1 Extraction on planted pairs (R1)
+
+Command: `$PY merge_roots.py planted; $PY merge_roots.py planted --mutate=notsquared` (both runs are in the log)
+
+Log: `merge_roots_planted.log`
+```
+planted eps2* = 0.0029156: stage 1 0.002915576895, cubic 0.002915599845, quartic 0.002915599985; recovered to -5.2e-09 relative, spread 4.8e-08  ok
+planted eps2* = 0.00098: stage 1 0.0009799922337, cubic 0.0009799999479, quartic 0.0009799999949; recovered to -5.2e-09 relative, spread 4.8e-08  ok
+planted eps2* = 0.0137717: stage 1 0.01377159086, cubic 0.01377169927, quartic 0.01377169993; recovered to -5.2e-09 relative, spread 4.8e-08  ok
+PASS
+planted eps2* = 0.0029156: stage 1 0.002929491496, cubic nan, quartic nan; recovered to +nan relative, spread nan  FAIL
+planted eps2* = 0.00098: stage 1 0.0009846692502, cubic nan, quartic nan; recovered to +nan relative, spread nan  FAIL
+planted eps2* = 0.0137717: stage 1 0.01383731583, cubic nan, quartic nan; recovered to +nan relative, spread nan  FAIL
+```
+
+The extraction recovers the three planted ε₂* to −5.2e-09 relative with spread 4.8e-08, inside the limit of max(2 ×
+spread, 1e-9 ε₂*); R1 passes. With the wrong analytic structure (`notsquared`) the cubic and quartic come out as NaN and
+the stage-1 zero misses by 0.5 % each (0.0029295 against 0.0029156, 0.0009847 against 0.00098, 0.013837 against
+0.0137717): the mutation fires and the run exits 1. It fires through NaN, not through a finite miss of the
+extrapolation. *Numerical evidence* that the extraction recovers a zero of this form to 5.2e-9 relative; it says nothing
+about the real series having this form.
+
+### 6.2 The six merge readings (R2)
+
+Command, for D = 10, 20, 30, 40, 60, 80 with the starting guess 0.85, 0.9333333333333333, 0.9571428571428572,
+0.968421052631579, 0.9793103448275862, 0.9846153846153847 (1 − 1.2/(D − 2)): `$PY merge_roots.py merge
+merge_roots_merge.csv 10 0.85`
+
+Log: `merge_roots_merge.log`
+```
+D = 10: eps2* = 0.01377163666 (quartic), 0.01377163666 (cubic), spread 7.24e-13; eps2* (D - 2)^2 = 0.88138475, spread 4.63e-11; 198 s
+D = 20: eps2* = 0.002915625616 (quartic), 0.002915625615 (cubic), spread 2.24e-13; eps2* (D - 2)^2 = 0.94466270, spread 7.27e-11; 206 s
+D = 30: eps2* = 0.001229964422 (quartic), 0.001229964422 (cubic), spread 3.56e-14; eps2* (D - 2)^2 = 0.96429211, spread 2.79e-11; 206 s
+D = 40: eps2* = 0.0006742887178 (quartic), 0.0006742887173 (cubic), spread 5.02e-13; eps2* (D - 2)^2 = 0.97367291, spread 7.24e-10; 218 s
+D = 60: eps2* = 0.0002921372035 (quartic), 0.0002921372036 (cubic), spread 1.22e-13; eps2* (D - 2)^2 = 0.98274955, spread 4.10e-10; 222 s
+D = 80: eps2* = 0.0001622573463 (quartic), 0.0001622573467 (cubic), spread 4.34e-13; eps2* (D - 2)^2 = 0.98717369, spread 2.64e-09; 235 s
+```
+
+Each reading is the zero of d = (Ŵ₂ − Ŵ₁)² read from nine real pairs below the merge (two stages,
+`merge_roots_merge.csv`); the error printed is the cubic-quartic spread, at most 2.7e-9 of the reading (at D = 80) and
+5e-11 to 7e-10 elsewhere. Each took 198 to 236 s. R2, the same two quantities at D = 10 and 20 from `charged_merge.py`'s
+quadratic reading of the older complex-side data:
+
+Log: `merge_fit.log`
+```
+ok   R2 D = 10: new reading against the old quadratic reading: difference -1.80e-08, limit 2.00e-06
+ok   R2 D = 20: new reading against the old quadratic reading: difference -5.44e-10, limit 2.00e-06
+```
+
+Both agree to far better than the limit (1.8e-8 and 5.4e-10 against 2e-6): R2 passes.
+
+The readings in the fitted variable e_task = ε₂*(D − 2)², with the remainder over the derived two terms 1 − u, (e_task −
+1 + u)/u², which is c₂ + c₃u + … if c₁ = −1:
+
+Command: `$PY merge_fit.py`
+
+Log: `merge_fit.log`
+```
+     D  10 new: eps2* = 0.01377163666 +- 1.38e-11; e_task = 0.88138475 +- 8.81e-10; (e_task - 1 + u)/u^2 = +0.4086
+     D  20 new: eps2* = 0.002915625616 +- 2.92e-12; e_task = 0.94466270 +- 9.45e-10; (e_task - 1 + u)/u^2 = +0.0707
+     D  30 new: eps2* = 0.001229964422 +- 1.23e-12; e_task = 0.96429211 +- 9.64e-10; (e_task - 1 + u)/u^2 = +0.0050
+     D  40 new: eps2* = 0.0006742887178 +- 6.74e-13; e_task = 0.97367291 +- 9.74e-10; (e_task - 1 + u)/u^2 = -0.0163
+     D  60 new: eps2* = 0.0002921372035 +- 2.92e-13; e_task = 0.98274955 +- 9.83e-10; (e_task - 1 + u)/u^2 = -0.0305
+     D  80 new: eps2* = 0.0001622573463 +- 4.00e-13; e_task = 0.98717369 +- 2.43e-09; (e_task - 1 + u)/u^2 = -0.0352
+```
+
+| D | e_task | 1 − u (derived) | (e_task − 1 + u)/u² |
+|---|---|---|---|
+| 10 | 0.88138475 | 0.875 | +0.4086 |
+| 20 | 0.94466270 | 0.94444 | +0.0707 |
+| 30 | 0.96429211 | 0.96429 | +0.0050 |
+| 40 | 0.97367291 | 0.97368 | −0.0163 |
+| 60 | 0.98274955 | 0.98276 | −0.0305 |
+| 80 | 0.98717369 | 0.98718 | −0.0352 |
+
+e_task rises monotonically toward 1 and the remainder stays finite and flattens (+0.41 to −0.035, with the last two
+steps 0.0142 and 0.0047). A wrong c₁ would make it grow like (c₁ + 1)(D − 2). That is the pattern 1 − u + c₂u² asks for;
+section 6.4 tests it in the way declared.
+
+### 6.3 Real pairs on the scaled branches (R3, R3a)
+
+Command, for D = 10, 20, 30, 40, 60 (the D = 10, 20, 30 runs end with the exit 1 of the first absent point, section 5,
+Amendment 2): `$PY merge_roots.py pairs merge_roots_pairs.csv 10 0.3 0.5 0.7 0.9`. D = 10, e = 0.9 was run on its own
+into `merge_roots_pairs_extra.log`: `$PY merge_roots.py pairs extra_pairs.csv 10 0.9` (no csv is written, the scan finds
+no pair).
+
+R3a, a real pair exists exactly when e = ε₂(D − 3)² is below the merge value read at the same D (section 5, Amendment
+2).
+
+Log: `merge_fit.log`
+```
+ok   R3a D = 10, e = 0.7: real pair absent (merge value 0.67481): absent, observed
+ok   R3a D = 10, e = 0.9: real pair absent (merge value 0.67481): absent, observed
+ok   R3a D = 20, e = 0.7: real pair present (merge value 0.84262): present
+ok   R3a D = 20, e = 0.9: real pair absent (merge value 0.84262): absent, observed
+```
+
+All 20 grid points agree with the prediction (R3a: 20 of 20 ok), and each of the four predicted absences (D = 10 at e =
+0.7 and 0.9, D = 20 and 30 at e = 0.9) is a root scan that returned no even roots (`merge_roots_pairs.log`,
+`merge_roots_pairs_extra.log`), not a run that was skipped. *Numerical evidence.* The merge values come from a different
+extraction (the zero of d) than the root scan that confirms them.
+
+R3, N₁r with r = Ŵ² − N₁w₀ − w₁, where w₀ = 1 ∓ √(1 − e) and w₁ is the order-3 value of section 3 (`merge_scaled.log`).
+If w₁ were wrong r would tend to a constant; if right, N₁r tends to the next coefficient w₂:
+
+| Branch | D = 10 | 20 | 30 | 40 | 60 | ratio D = 60 to 40 | verdict |
+|---|---|---|---|---|---|---|---|
+| e = 0.3 lower | +0.1685 | +0.0929 | +0.0779 | +0.0718 | +0.0664 | 0.925 | ok |
+| e = 0.3 upper | +4.7909 | +4.9223 | +4.7785 | +4.6794 | +4.5675 | 0.976 | ok |
+| e = 0.5 lower | +1.1583 | +0.7680 | +0.6885 | +0.6553 | +0.6258 | 0.955 | ok |
+| e = 0.5 upper | +3.3473 | +3.6605 | +3.5731 | +3.5050 | +3.4257 | 0.977 | ok |
+| e = 0.7 lower | none | +4.3360 | +3.7106 | +3.4768 | +3.2789 | 0.943 | ok |
+| e = 0.7 upper | none | −0.4863 | −0.0412 | +0.0940 | +0.1908 | 2.030 | **FAIL** |
+| e = 0.9 lower | none | none | none | +51.3618 | +38.5835 | printed only | |
+| e = 0.9 upper | none | none | none | −48.3791 | −35.6949 | printed only | |
+
+Log: `merge_fit.log`
+```
+ok   R3 e = 0.3 lower: |r| falls with D = [10, 20, 30, 40, 60] and N1 r agrees within 30 % at D = 40, 60: ratio 0.925
+ok   R3 e = 0.3 upper: |r| falls with D = [10, 20, 30, 40, 60] and N1 r agrees within 30 % at D = 40, 60: ratio 0.976
+ok   R3 e = 0.5 lower: |r| falls with D = [10, 20, 30, 40, 60] and N1 r agrees within 30 % at D = 40, 60: ratio 0.955
+ok   R3 e = 0.5 upper: |r| falls with D = [10, 20, 30, 40, 60] and N1 r agrees within 30 % at D = 40, 60: ratio 0.977
+FAIL R3 e = 0.7 upper: |r| falls with D = [20, 30, 40, 60] and N1 r agrees within 30 % at D = 40, 60: ratio 2.030
+     e = 0.7 upper: r = What^2 - N1 w0 - w1 D 20: -0.02860 (N1 r -0.4863), D 30: -0.00152 (N1 r -0.0412), D 40: +0.00254 (N1 r +0.0940), D 60: +0.00335 (N1 r +0.1908)
+```
+
+Five of the six scored branches pass: r falls with D on both branches at e = 0.3, 0.5 and on the lower branch at 0.7,
+and N₁r at D = 40 and 60 agree to 2 to 8 %. This is *numerical evidence* that w₀ and w₁ are right to the order they are
+tested at (a wrong w₁ leaves a constant r, which does not fall with D). **The e = 0.7 upper branch fails R3 as
+declared**: N₁r changes sign between D = 30 and 40 and is still rising at D = 60, so the 30 % test (ratio 2.03) is not
+met. It was not loosened. A reading that fits the four values is N₁r = w₂ + w₃/N₁ + … with a small positive w₂ and a
+larger w₃ of the other sign, which would make the branch converge later than the others; w₂ is not derived here, so this
+is an interpretation that is not tested. The e = 0.9 branches (D = 40, 60, printed only, not scored) are large and fall
+with D; they are the closest to the merge, where w₁ ∝ 1/(w₀ − 1) is large.
+
+### 6.4 The fit of e_task against 1/(D − 2) (R4, R5, R6), declared form
+
+Window A is D ≥ 10: the old row at D = 14 and the new rows at D = 10, 20, 30, 40, 60, 80 (7 rows; an old row is left out
+where a new one exists, section 5). Window B is D ≥ 20: the new rows at D = 20 to 80 (5 rows). The old rows at D = 4, 6,
+8 are in no fit. With E = 1 fixed and σ the reading error times (D − 2)² (`fit rows` line of the log):
+
+Log: `merge_fit.log`
+```
+     E = 1.0: window A K = 2: n = 7, dof 5, chi2 214727824319.90, max |r|/sigma 324897.97, c1 = -1.0236 +- 0.0042, c2 = +0.5953 +- 0.0378
+     E = 1.0: window A K = 3: n = 7, dof 4, chi2 183004730.70, max |r|/sigma 8520.37, c1 = -0.9968 +- 0.0004, c2 = -0.2810 +- 0.0129
+     E = 1.0: window A K = 4: n = 7, dof 3, chi2 1458248.75, max |r|/sigma 880.94, c1 = -0.9993 +- 0.0001, c2 = -0.1167 +- 0.0086
+     E = 1.0: window A K = 5: n = 7, dof 2, chi2 495.52, max |r|/sigma 17.72, c1 = -1.0001 +- 0.0000, c2 = -0.0229 +- 0.0012
+     E = 1.0: window B K = 2: n = 5, dof 3, chi2 1380634619.15, max |r|/sigma 26089.37, c1 = -1.0044 +- 0.0010, c2 = +0.1468 +- 0.0212
+     E = 1.0: window B K = 3: n = 5, dof 2, chi2 4368394.17, max |r|/sigma 1539.58, c1 = -0.9987 +- 0.0002, c2 = -0.1693 +- 0.0127
+FAIL R4 E = 1.0: at least one (window, K) with max |r|/sigma <= 3.0: passing cases none
+FAIL R4-first (K <= 4 in window A, K <= 3 in window B; superseded, not counted): none
+```
+
+The six `E = 1.0` lines are the declared block (the log prints the same table again after "POST HOC"). **R4 fails as
+declared**: the best case (window A, K = 5, 7 points, 2 degrees of freedom) has max |r|/σ = 17.7 against the limit 3,
+and the other cases are far above. R4-first (the superseded form) also fails. R5 and R6 are defined at passing R4 cases
+and have none, so they were not evaluated. The planted control passes (39 of 40 draws pass R4, 39 of 40 exclude each of
+E = 0.99, 1.01, 1.0025: the four `ok   P` lines of the log), so the fit machinery has the declared power on data of this
+size; the data do not fit at σ ≈ 1e-9.
+
+Free-E fits at the declared σ (information only, not checks): window A K = 3 gives E = 0.999946, K = 4 gives 0.999983,
+window B K = 2 gives 1.000116, and window A K = 2 gives 1.000661 (`free-E fits` lines of the log). They sit within 7e-4
+of 1, but their χ² is far above the degrees of freedom, so their formal errors do not describe the scatter.
+
+### 6.5 Why R4 failed: repeat readings with moved points
+
+The cubic-quartic spread is a spread over fit choices. To measure the reading error directly, the stage-2 points were
+moved (`--scale2`, section 5 amendment of `merge_roots.py`, default unchanged) and the reading repeated, at D = 20
+(scales 0.6, 1.5) and at D = 80 (0.6, 1.5).
+
+Command: `$PY merge_roots.py merge merge_roots_repeat.csv 20 0.9333333333333333 --scale2=0.6` (and `--scale2=1.5`, and
+the same at D = 80 with 0.9846153846153847)
+
+Log: `merge_roots_repeat.log`
+```
+D = 20: eps2* = 0.002915625616 (quartic), 0.002915625616 (cubic), spread 2.49e-14; eps2* (D - 2)^2 = 0.94466270, spread 8.08e-12; 203 s
+D = 20: eps2* = 0.002915625616 (quartic), 0.002915625615 (cubic), spread 1.07e-12; eps2* (D - 2)^2 = 0.94466270, spread 3.47e-10; 204 s
+D = 80: eps2* = 0.0001622573468 (quartic), 0.000162257347 (cubic), spread 2.08e-13; eps2* (D - 2)^2 = 0.98717370, spread 1.27e-09; 234 s
+D = 80: eps2* = 0.0001622573508 (quartic), 0.0001622573509 (cubic), spread 1.16e-13; eps2* (D - 2)^2 = 0.98717372, spread 7.06e-10; 232 s
+```
+
+| Reading | ε₂* base | ε₂* repeat 0.6 | repeat 1.5 | largest move, relative |
+|---|---|---|---|---|
+| D = 20 | 0.002915625616 | 0.002915625616 | 0.002915625616 | 0 at the 12 digits printed |
+| D = 80 | 0.0001622573463 | 0.0001622573468 | 0.0001622573508 | 2.77e-8 |
+
+At D = 80 the reading moves by 2.8e-8, about ten times its cubic-quartic spread (2.7e-9 of the reading), so the declared
+reading error was too small at the largest D. At D = 20 it does not move at the digits printed. The error at D = 10, 30,
+40, 60 was not measured.
+
+### 6.6 Post hoc reading (not declared in advance)
+
+After R4 failed, `merge_fit.py` was extended (its docstring says so) to repeat P, R4, R5, R6 with the error of every new
+row raised to the largest move seen, 2.77e-8 relative. That value comes from two repeats at one D, was chosen after the
+failure, and is applied to D = 10, 30, 40, 60 without a repeat there. It is a description of the data, **not a check
+that was passed**, and the declared R4 above stays FAIL.
+
+Log: `merge_fit.log`
+```
+     repeat readings: D 20: 0.00e+00, D 20: 0.00e+00, D 80: 3.08e-09, D 80: 2.77e-08; floor 2.77e-08 relative, applied to every new row
+ok   P post hoc planted truth E = 1.0 fitted with E = 1: R4 passes in at least 36 of 40 draws: 39 of 40
+ok   P post hoc planted truth, control E = 0.99 excluded in at least 36 of 40 draws: 39 of 40
+ok   P post hoc planted truth, control E = 1.01 excluded in at least 36 of 40 draws: 39 of 40
+ok   P post hoc planted truth, control E = 1.0025 excluded in at least 36 of 40 draws: 39 of 40
+ok   R4 post hoc E = 1.0: at least one (window, K) with max |r|/sigma <= 3.0: passing cases A5
+ok   R5 post hoc control E = 0.99, window A K = 5: max |r|/sigma 7460.18
+ok   R5 post hoc control E = 1.01, window A K = 5: max |r|/sigma 7458.43
+ok   R5 post hoc control E = 1.0025, window A K = 5: max |r|/sigma 1863.95
+FAIL R6 post hoc window A K = 5: c1 = -1: c1 = -1.0001 +- 0.0000, -7.10 standard errors
+     E = 1.0: window A K = 5: n = 7, dof 2, chi2 1.37, max |r|/sigma 0.87, c1 = -1.0001 +- 0.0000, c2 = -0.0242 +- 0.0016
+```
+
+Results. R4 passes at one case only (window A, K = 5, χ² = 1.37 on 2 degrees of freedom, max |r|/σ = 0.87). R5: the
+wrong limits are excluded at 7460 (0.99), 7458 (1.01) and 1864 (1.0025) σ there. The planted controls pass (39 of 40).
+**R6 fails**: c₁ = −1.0001 at that case is 7.1 formal standard errors from −1 (the formal error is about 1e-5, printed
+as 0.0000).
+
+c₁ over K = 2, 3, 4, 5 in window A is −1.0228, −0.9971, −0.9994, −1.0001 (post hoc block), so the truncation spread
+(successive changes 2.6e-2, 2.3e-3, 7e-4) is far larger than the formal error and sets the real uncertainty of c₁. c₁ =
+−1 is inside that spread and the sequence moves toward it, but the declared test is the formal one and it fails; I do
+not report R6 as met. The case has two degrees of freedom, so the post hoc fit has little power. Free-E fits post hoc: E
+= 1.000541, 0.999953, 0.999986 (window A, K = 2, 3, 4) and 1.000095 (window B, K = 2). c₂ over K = 2 to 5 is +0.589,
+−0.274, −0.110, −0.024: it is not determined by these data, and the order-4 derivation that would give it is not done.
+For comparison, the fit of RESULTS.md §3.5 (E = 1.0025, c₁ = −1.1224, c₂ = 1.2803 from D ≤ 20, free E, K = 2) is a fit
+of this kind; here its coefficients change with the degree and the window (declared σ, free E, window A: c₁ = −1.048 at
+K = 2, −0.9929 at K = 3, −0.9973 at K = 4), so I do not take them as the series coefficients.
+
+### 6.7 Verdict per criterion
+
+| Check | Verdict |
+|---|---|
+| R1 extraction on planted pairs | pass; `notsquared` fires |
+| R2 old against new reading, D = 10, 20 | pass (−1.8e-08, −5.4e-10 in ε₂*) |
+| R3a pair present exactly below the merge | pass, 20 of 20 |
+| R3 w₁ on the scaled branches | 5 of 6 pass; e = 0.7 upper FAIL (ratio 2.03) |
+| R4 E = 1 fixed, declared σ | **FAIL** (best max \|r\|/σ = 17.7) |
+| R5 wrong limits excluded | not evaluated (no passing R4 case); post hoc: excluded at 1864 to 7460 σ |
+| R6 c₁ = −1 | not evaluated; post hoc **FAIL** (−7.1 formal standard errors, c₁ = −1.0001) |
+| P planted truth, 4 criteria | pass (39 of 40 each) |
+
+The finite-D data approach the derived limit and the derived second coefficient (the six readings rise to 0.9872 and the
+free fits give E within 7e-4 of 1), but no declared test of the limit and of c₁ passed on the real rows. This is
+*numerical evidence*, not a confirmation at the declared level.
+
+## 7. Mutations
+
+Each new check has a mutation that breaks one input once and must make the check fire. Counts are the lines `FAIL ` of
+the log. The unmutated `merge_scaled.py` has 39 ok lines and 0 FAIL, exit 0 (56 s). The unmutated `merge_fit.py` exits 1
+because of the failures of section 6, so for it the evidence is which named check flips from ok to FAIL, not the exit
+code.
+
+| Mutation | Input broken | Checks that fire | Exit |
+|---|---|---|---|
+| `merge_scaled.py --mutate=bg` | ν = −ln cosh instead of −ln cos | bg Liouville, bg Λ², bg equals `master_general` (3) | 1 |
+| `--mutate=near` | Λ² = +ε in `leading.py`'s expansion | near p at ε₂¹, near q at ε₂¹ (2) | 1 |
+| `--mutate=q3` | the −e term of q₃ dropped | series q x³, merge I₃' = 3π/2 (2) | 1 |
+| `--mutate=q2e` | the e y/(s c) term of q₂ halved | near q, series q x², ladder Y₂, ladder I₂, merge group raised (5) | 1 |
+| `--mutate=ladder` | p₁ dropped from the ladder | merge I₃' = 3π/2, and the planted and table groups raised ZeroDivisionError (3) | 1 |
+| `--mutate=integral` | J = π/2 instead of π/4 | ladder I₂ closed form against quadrature (1) | 1 |
+| `--mutate=family` | sign of κ²tan²y flipped in the solvable family | Y₁Y₂ residual, I₂ = 0, I₃ = 0 (3) | 1 |
+| `--mutate=y2` | closed-form Y₂ changed by +1 in B | ladder Y₂, w₁ at e = 0 (two), merge I₃' (4) | 1 |
+| `merge_roots.py planted --mutate=notsquared` | extrapolates Ŵ₂ − Ŵ₁ instead of its square | all three planted ε₂* (3) | 1 |
+| `merge_fit.py --mutate=plantE` | planted truth E = 1.01, fitted with E = 1 | the eight P checks, 39 of 40 → 0 of 40 | 1 |
+| `merge_fit.py --mutate=wrongE` | E = 1.01 taken as the derived limit | R4 post hoc flips ok → FAIL; R5, R6 post hoc no longer run | 1 |
+
+Log: `merge_scaled_mutate_q3.log`
+```
+FAIL series q x^3: simplify left -e; sample points differ by 2.2e+0  [14 s]
+FAIL merge: I3'(1, 1) = 3 pi / 2: I3' = 3.14159265358979323846264338328, 3 pi/2 = 4.71238898038468985769396507492  [42 s]
+```
+
+Log: `merge_fit_mutate_wrongE.log`
+```
+FAIL R4 post hoc E = 1.01: at least one (window, K) with max |r|/sigma <= 3.0: passing cases none
+```
+
+Two things the mutations do not show. The `ladder` and `q2e` mutations also fire through an exception in a check group
+(`raised ZeroDivisionError`, `raised ValueError`), which stops the checks after it from running, so their FAIL counts
+are lower than the number of checks they disable (29 ok lines left of 39). Under `wrongE` the declared R4 was already
+FAIL, so only the post hoc R4 shows the flip; the declared R4 cannot show a mutation firing. Neither is a wrong verdict,
+but both mean those two mutations are weaker evidence than the other nine.
+
+Logs: `merge_scaled_mutate_{bg,near,q3,q2e,ladder,integral,family,y2}.log`, `merge_roots_planted.log` (second run),
+`merge_fit_mutate_plantE.log`, `merge_fit_mutate_wrongE.log`.
+
+## 8. Status of each step
+
+| Step | Result | Status |
+|---|---|---|
+| 1 Premise | the merge sits at ε₂ = e/N₁², outside the fixed-ε₂ near-zone problem; the D = 4 zero-mode branch meets the uncharged branch at ε₂* = 0.1903 (BGKKN25 found the D = 4 merge) | *numerical evidence* |
+| 2 Scaled problem | p, q series from x⁻² to x³ equal the exact master equation; background and near-zone checks; 39 checks, 0 FAIL | *checked symbolically* |
+| 3 Planted truth, e = 0 | roots w₀ = 2, 0; w₁ = −4 ln 2; w₁(0) = 0; slope π(w₀ − 1); solvable family I₂ = I₃ = 0; all to 1e-30 or better | *numerical evidence* (50-digit quadrature against known answers) |
+| 4 Merge condition | w₀² − 2w₀ + e = 0, e* = 1 (w₀ = 1 double root), complex pair above | *proved (by hand), conditional on H* |
+| 4 Next term | e_task = 1 − u + O(u²), c₁ = −1 from I₃'(1, 1) = 3π/2 | *proved (by hand), conditional on H* |
+| 5 Roots below and above the merge | quadrature roots 1 ∓ √δ and 1 ± i√δ at e = 1 ∓ δ (scaled problem); at finite D the real pairs (R3, 5 of 6 branches) and their absence above the merge (R3a, 20 of 20) | *numerical evidence* (50-digit quadrature; real-pair scans) |
+| 6 Finite-D fit | six readings D = 10 to 80 rise to 0.9872; declared R4 FAIL; post hoc fit at K = 5 has E = 1, c₁ = −1.0001, c₂ = −0.024 but post hoc R6 FAIL | *numerical evidence*, not met at the declared level |
+| 7 Record | this note; one dated line in RESULTS.md §3.5; `check_results.py` exits 0 | done |
+
+*Conditional on H*: the far zone admits no tan²y growth, order by order (section 3). The tests of H are (i) the e = 0
+limit, which is a known answer and is reproduced at orders 2 and 3, and (ii) the finite-D readings; the first passes,
+the second is the section 6 result. H is not proved here.
+
+The task's statement, ε₂*(D − 2)² → 1 at leading order, is the e* = 1 line: derived conditional on H, with the finite-D
+readings approaching it (0.8814, 0.9447, 0.9643, 0.9737, 0.9827, 0.9872 at D = 10, 20, 30, 40, 60, 80) and the free fits
+giving 0.99995 to 1.0007.
+
+## 9. Limits and what was not done
+
+- H is a hypothesis. No proof that the far zone admits no tan²y growth is given, so both e* = 1 and c₁ = −1 are
+  conditional. The order-2 and order-3 statements are one by-hand derivation each, with their integrals checked
+  numerically to 1e-55 and 1e-30; no independent derivation exists.
+- c₂ is not derived (it needs Y₃ and I₄), and the data give K-dependent values (+0.589, −0.274, −0.110, −0.024 at K = 2
+  to 5) that fix only its size, not its value.
+- The declared R4 failed (best max |r|/σ = 17.7) and R6 post hoc failed (−7.1 formal standard errors). The post hoc
+  reading has two degrees of freedom, a σ floor chosen after R4 failed, and a floor that was measured at D = 20 and 80
+  and applied at 10, 30, 40, 60. More readings (D = 12, 16, 24, 50, 100, about 3.5 min each) would allow K = 6 or 7 and
+  more degrees of freedom; they are not run, and adding them would itself be a post hoc extension.
+- The reading error is a spread over fit choices, not an enclosure. The measured scatter at D = 80 (2.8e-8) is ten times
+  the spread; at other D the scatter is not measured.
+- R3 on the e = 0.7 upper branch failed (ratio 2.03). The sign change of N₁r between D = 30 and 40 is observed; its
+  cause is not established (section 6.3 offers an untested reading).
+- The small-ε₂ power of the lower branch differs between D = 4 (linear in ε₂) and D = 10 (Ŵ² ∝ ε₂, section 1) and the
+  change is not explained here.
+- The old rows (D = 4, 6, 8, 14; the D = 10 and 20 ones only in R2) come from an earlier exploratory pipeline and had
+  been fitted freely before the criteria were written (section 5), so the finite-D test is not blind to them. D = 4, 6,
+  8 are in no fit; the old D = 14 row is in window A with σ = 1.44e-4 against about 1e-9 for the new rows, so it has
+  almost no weight, and six rows effectively constrain a fit of up to five parameters.
+- RESULTS.md §3.5 prints a limit 1.0025 and a quadratic with c₁ = −1.1224, c₂ = 1.2803 from D ≤ 20, and says the scaling
+  1/(D − 2)² holds "only in the limit, if at all". Against this note the quadratic's coefficients are not stable in the
+  degree (section 6.6) and the limit 1 is derived, so that text is incomplete rather than contradicted; nothing in §3.5
+  was changed except one added pointer line.
+- The pairs log at D = 60 has four scipy `RuntimeWarning` lines (invalid value in `dot`). They come from the first three
+  grid points of the e = 0.3 scan (Ŵ = 0.755 to 0.944, far below both roots), where the determinant is finite
+  (`merge_roots_nanprobe.py 60 0.3`, `merge_roots_nanprobe.log`); the other scans were not probed.
+- The scans take the roots of an even-sector determinant on an 80- or 120-point grid; two roots closer than a grid step
+  would be missed. The scan insists on exactly two even roots and stops otherwise, which it did where the pair is absent
+  (R3a).
+- Not done: the order-4 coefficient; D between 40 and 60 and above 80; the e = 0.9 and e > 1 pairs beyond printing; a
+  check of H by an independent route (for example the far-zone matching).
