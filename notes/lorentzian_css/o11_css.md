@@ -273,3 +273,22 @@ PH3 replaces PH2 as the quantitative count control. PH2 is kept and reported as 
 0.2 < Re < 6, abs(Im) < 3, with every located zero tested for motion with R. The exact modes lambda = 1, nu and -nu
 are shown as such. Growth rates outside that box were not searched, and the report says so. The wider box of
 section 7 (0.02 < Re < 12, abs(Im) < 12) is not used.
+
+**Results of the checks declared above** (raw `I47-rpi5/check_pf3.log`, `check_ph4_cld_unchanged.log`, `check_ph3.log`)
+
+| id | result | status |
+|---|---|---|
+| PF3 | box counts 2, 2, 1 (0.5 to 1.5, 1.5 to 2.5, 2.5 to 3.5), sum 5.0000 | pass |
+| PH4 | unchanged CLD `count` in the PH2 box: 20.0000 (1772 evaluations); adapted code 20.0000 (1776) | equal |
+| PH3 | 2.0000 at R = 0.85 x_h (232 evaluations) and 2.0000 at R = 0.6 x_h (260) | pass |
+
+- PH4 shows the adaptation did not change the winding in the PH2 box: CLD's own code also counts 20 there. The
+  declared 4 was a wrong expectation for the method in a box this large. PH2 stays failed in the report.
+- PF2: the five zeros are lambda = 1 (twice), 2 (twice) and 3 (once), all on the real axis, independent of R. That is
+  consistent with the sin(pi mu) factor at integer mu. A direct test that isolates the factor was not made, so the
+  mechanism is *consistent with*, not shown. The doubled order at the exact modes 1 and 2 was not predicted.
+- PH5, declared before it runs: the adapted code in the PH2 box at R = 0.6 x_h. A count other than 20 supports "the
+  extra zeros move with R" (artefacts, as CSS.md section 6 reports for smaller boxes). A count of 20 means those
+  zeros do not move with R, and they are located and examined before any count in a larger box is quoted.
+- PH2 and PF2 do not enter the search (section 4 uses `o11_lateral.py` only). They bound what the unstable-mode counts
+  can claim: only the boxes validated by PH3 and the two-radius rule above.
