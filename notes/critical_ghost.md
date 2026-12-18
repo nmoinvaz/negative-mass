@@ -725,6 +725,15 @@ Beyond `notes/literature.md` and the repo's phase 2 and phase 5 results:
    in D = 4–67 (choptuik-large-d notes/GHOST_ADMIXTURE.md; [`wormhole_next.md`](wormhole_next.md) §1): no growing
    ghost-sector mode at the eleven values of D counted from 4 to 67, and the least-damped rate falls from −0.365
    (D = 4) to −0.991 (D = 70.5). Open: D > 73 (a precision wall of the determinant), and an evolution.
+   *Update from #45 (2026-12-18):* a D = 4 evolution ([`ghost_admixture/admix.md`](ghost_admixture/admix.md) §12; ℓ = 0
+   polar-areal normal plus ghost field, ghost amplitude B = 0.04, 0.08, 0.12, grid steps 5e-5 to 2e-4) gives γ and Δ equal
+   to the B = 0 run's within the error bars: at dx = 5e-5 they differ by at most 5.2e-4 (bar 0.012) and 0.010 (bar
+   0.075), while p\* moves by 0.0025, 0.0096 and 0.0204 (*numerical evidence*). The raw ghost-to-normal energy ratio at
+   horizon formation does not fall (slope −0.018 ± 0.012, the boost mode); the boost-orthogonal part falls with slope
+   0.20 ± 0.14 against 2|μ|γ = 0.273 (*numerical evidence*, weak). T₊₊ > 0 at the first trapped sphere in all 403
+   collapsing runs. Not met: the B = 0 Δ is 3.383 ± 0.058 against 3.445 of choptuik-large-d (the estimator meets a
+   transient), and an exact-p\* check on a proportional ghost misses its bound at one of six points (5.16e-8 against
+   5e-8; the cause is the non-monotone classification near p\*, a post hoc test). D = 5 was not run.
 4. **The outcome map of regular-centre normal + ghost data.** Dispersal, black hole, and transient throats [NRM12] are all
    seen. Two questions are open:
    - Is there a codimension-one boundary between "black hole" and "throat/expansion" outcomes?
