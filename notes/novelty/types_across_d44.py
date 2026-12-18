@@ -27,7 +27,8 @@ Checks:
   N1  no sentence in the note or in the (#44) section of literature.md says a result is new, first or unprecedented;
   L1  every closest-works key has an entry in the (#44) section of notes/literature.md with the identifiers, "Contains."
       and "Does not contain.";
-  G1  notes/critical_ghost.md differs from the plan commit by one added line that names this note, and nothing else.
+  G1  #44's edit of notes/critical_ghost.md (plan commit to GHOST) is one added line that names this note, and nothing
+      else, and that line is still in the current file.
 With --papers:
   C2  each "has" claim's needle is on the stated line of the stated file; each "count" claim's number of matching lines over
       every .tex file of the source equals its expectation (the claim's "where" says which source).
@@ -57,6 +58,7 @@ NOTE = os.path.join(HERE, "types_across_d44.md")
 LIT = os.path.join(ROOT, "notes", "literature.md")
 GHOST = os.path.join(ROOT, "notes", "critical_ghost.md")
 PLAN = "a9312f7"
+GHOST = "3737b66"                 # the commit that made #44's edit of critical_ghost.md; later edits are not #44's
 
 FAILS = []
 
@@ -166,8 +168,9 @@ def main():
     note = open(NOTE, encoding="utf8").read()
     lit = open(LIT, encoding="utf8").read()
     blocks = {t: section(note, t) for t in ("QUERIES", "TRAILS", "REFS", "CLAIMS", "FIT", "CLOSEST", "FLAGGED")}
-    ghost_diff = git("diff", "--numstat", PLAN, "--", "notes/critical_ghost.md").stdout
-    ghost_patch = git("diff", "-U0", PLAN, "--", "notes/critical_ghost.md").stdout
+    ghost_diff = git("diff", "--numstat", PLAN, GHOST, "--", "notes/critical_ghost.md").stdout
+    ghost_patch = git("diff", "-U0", PLAN, GHOST, "--", "notes/critical_ghost.md").stdout
+    ghost_now = open(os.path.join(ROOT, "notes", "critical_ghost.md"), encoding="utf8").read()
     plan = git("show", "%s:notes/novelty/types_across_d44.md" % PLAN).stdout
     prose_text = prose(note)
     mrow = {}
@@ -369,8 +372,8 @@ def main():
     added_lines = [l for l in ghost_patch.split("\n") if l.startswith("+") and not l.startswith("+++")]
     removed_lines = [l for l in ghost_patch.split("\n") if l.startswith("-") and not l.startswith("---")]
     ok = (len(added_lines) == 1 and not removed_lines and "types_across_d44" in added_lines[0] and "#44" in added_lines[0]
-          and re.match(r"1\s+0\s", ghost_diff) is not None)
-    check("G1 one added line, none removed, naming the note and #44 (numstat %r)" % ghost_diff.strip(), ok)
+          and re.match(r"1\s+0\s", ghost_diff) is not None and added_lines[0][1:] in ghost_now)
+    check("G1 one added line, none removed, naming the note and #44, still present (numstat %r)" % ghost_diff.strip(), ok)
 
     # ---- files that need --papers
     if papers:
