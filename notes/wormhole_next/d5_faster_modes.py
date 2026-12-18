@@ -7,9 +7,11 @@ Design and pass rules: d5_faster_modes.md (committed before this script ran).
     d5_faster_modes.py mutations                 every --mutate must fire its check; exit 1 if one does not
     d5_faster_modes.py run --out FILE.jsonl      checks first, then the grid, then the tables
     d5_faster_modes.py report FILE.jsonl         tables and verdict from a jsonl
+    d5_faster_modes.py scan --out FILE.jsonl     post hoc finer amplitude axis for the phase mean (not in the verdict)
 """
 
 import argparse
+import collections
 import itertools
 import json
 import math
@@ -398,6 +400,13 @@ def report(path):
         by.setdefault((r["reading"], r["window"], r["family"], r["modeset"], r["r0"]), []).append(r["mu"])
     bad = [r for r in rows if not (r["mu"] == r["mu"])]
     print("fits: %d, with no root or minimum in the bracket: %d" % (len(rows), len(bad)))
+    sides = collections.Counter()
+    for r in bad:
+        fit = Fit(config_plant(r["family"], r["modeset"], r["r0"], r["k"]), WINDOWS[r["window"]])
+        f = {"R1": fit.f_R1, "R2": fit.f_R2, "R6": fit.f_R6}[r["reading"]]
+        sides["f>0 at both ends (root above %g)" % BRACKET[1] if f(BRACKET[0]) > 0 and f(BRACKET[1]) > 0 else
+              "f<0 at both ends (root below %g)" % BRACKET[0] if f(BRACKET[0]) < 0 and f(BRACKET[1]) < 0 else "other"] += 1
+    print("NaN fits by side: %s; by r0: %s" % (dict(sides), dict(collections.Counter(r["r0"] for r in bad))))
     flagged = [r for r in rows if r.get("npk") is not None and r["npk"] != r["npk_ref"]]
     print("peak-count flags (npk at mu_hat differs from npk at mu1): %d of %d peak-based fits" %
           (len(flagged), sum(1 for r in rows if "npk" in r)))
@@ -406,8 +415,10 @@ def report(path):
         return WIN_LO <= x <= WIN_HI
 
     def stats(reading, w, fam, ms, r0):
+        """min / mean / max over the 8 phases; a cell with a NaN fit has a NaN mean (never counted as in the window)"""
         v = np.array(by[(reading, w, fam, ms, r0)])
-        return v.min(), float(v.mean()), v.max()
+        f = v[v == v]
+        return (f.min() if len(f) else float("nan")), float(v.mean()), (f.max() if len(f) else float("nan"))
 
     r0s = R0_GRID[1:]
     print("\nmu_hat by amplitude, window W1 (min / phase mean / max over 8 phases; MGM26 window [-0.450, -0.446]):")
@@ -461,6 +472,17 @@ def report(path):
             cells.append(need or "> 1")
         print("| %s | " % ms + " | ".join(cells) + " |")
 
+    print("\nFraction of the 16 (family, phase) fits inside the MGM26 window, W1:")
+    print("| mode set | reading | " + " | ".join("r0 = %g" % x for x in r0s) + " |")
+    print("|" + "---|" * (len(r0s) + 2))
+    for ms in VERDICT_SETS:
+        for rd in READINGS:
+            cells = []
+            for x in r0s:
+                v = [m for fam in FAMILIES for m in by[(rd, "W1", fam, ms, x)]]
+                cells.append("%d/16" % sum(inwin(m) for m in v))
+            print("| %s | %s | " % (ms, rd) + " | ".join(cells) + " |")
+
     # verdict
     A = [ms for ms in VERDICT_SETS if counts[ms][1] >= 4]
     B = [ms for ms in VERDICT_SETS if counts[ms][0] >= 1]
@@ -481,6 +503,79 @@ def report(path):
     return 0
 
 
+SCAN_R0 = [0.01 * 10 ** (k / 20) for k in range(0, 51)]    # 0.01 ... 3.16, ratio 1.122
+
+
+def cmd_scan(args):
+    """post hoc, after the grid: a finer r0 axis for the phase mean. Not part of the declared verdict."""
+    res = run_checks()
+    res.summary()
+    if res.fails:
+        print("CHECKS FAILED: %s; the scan is not run" % sorted(set(res.fails)))
+        return 1
+    print("CHECKS PASSED; running the scan")
+    with open(args.out, "w") as fh:
+        for ms, w, rd in itertools.product(VERDICT_SETS, WINDOWS, READINGS):
+            for x in SCAN_R0:
+                for fam in FAMILIES:
+                    for k in range(8):
+                        fh.write(json.dumps(fit_config(rd, w, fam, ms, x, k)) + "\n")
+    return scan_report(args.out)
+
+
+def scan_report(path):
+    rows = load(path)
+    by = {}
+    for r in rows:
+        by.setdefault((r["modeset"], r["window"], r["reading"], r["r0"]), {}).setdefault(r["family"], []).append(r["mu"])
+    print("POST HOC finer r0 axis (%d fits). Phase mean over 8 phases in the MGM26 window for both families:" % len(rows))
+    print("| window | mode set | " + " | ".join(READINGS) + " |")
+    print("|" + "---|" * (len(READINGS) + 2))
+    for w in WINDOWS:
+        for ms in VERDICT_SETS:
+            cells = []
+            for rd in READINGS:
+                hit = [x for x in SCAN_R0 if x <= 1.0 and all(WIN_LO <= float(np.mean(by[(ms, w, rd, x)][f])) <= WIN_HI
+                                                                for f in FAMILIES)]
+                cells.append("%.3f to %.3f" % (min(hit), max(hit)) if hit else "none")
+            print("| %s | %s | " % (w, ms) + " | ".join(cells) + " |")
+    return 0
+
+
+def cmd_verdictcheck(args):
+    """planted check of the verdict rule: shifted copies of the stored grid must give A, B and C as built"""
+    import contextlib
+    import io
+    import re
+    import tempfile
+    rows = load(args.jsonl)
+    plants = {                    # name -> (expected verdict, shift rule for r0 > 0 rows)
+        "A: every fit at -0.448": ("A", lambda r: -0.448),
+        "B: -0.448 at phase 0 only": ("B", lambda r: -0.448 if r["k"] == 0 else MU1),
+        "C: every fit at mu1": ("C", lambda r: MU1),
+    }
+    bad = 0
+    for name, (want, fn) in plants.items():
+        with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as fh:
+            for r in rows:
+                q = dict(r)
+                if q["r0"] > 0:
+                    q["mu"] = fn(q)
+                fh.write(json.dumps(q) + "\n")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            report(fh.name)
+        got = re.search(r"^VERDICT (\w)", buf.getvalue(), re.M).group(1)
+        if args.swap:
+            want = {"A": "C", "B": "A", "C": "B"}[want]
+        ok = got == want
+        bad += not ok
+        print("%-30s expected %s got %s  %s" % (name, want, got, "ok" if ok else "FAIL"))
+        os.replace(fh.name, os.path.join(tempfile.gettempdir(), "d5_verdict_plant.jsonl"))
+    print("VERDICT CHECK %s" % ("FAILED" if bad else "PASSED"))
+    return 1 if bad else 0
+
+
 def cmd_report(args):
     return report(args.jsonl)
 
@@ -495,6 +590,16 @@ def main():
     r = sub.add_parser("run")
     r.add_argument("--out", required=True)
     r.set_defaults(fn=cmd_run)
+    sc = sub.add_parser("scan")
+    sc.add_argument("--out", required=True)
+    sc.set_defaults(fn=cmd_scan)
+    vc = sub.add_parser("verdictcheck")
+    vc.add_argument("jsonl")
+    vc.add_argument("--swap", action="store_true", help="expect the wrong verdicts, so the check must fail")
+    vc.set_defaults(fn=cmd_verdictcheck)
+    sr = sub.add_parser("scanreport")
+    sr.add_argument("jsonl")
+    sr.set_defaults(fn=lambda a: scan_report(a.jsonl))
     p = sub.add_parser("report")
     p.add_argument("jsonl")
     p.set_defaults(fn=cmd_report)
