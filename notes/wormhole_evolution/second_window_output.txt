@@ -1,0 +1,100 @@
+# controls (second_window.py controls)
+[pass] C1: fates of #213's members, S at D = 4, h = 0.01: 0.01, 0.05, 0.2 expand, -0.05 collapses at t = 3.147 +- 5e-4  (0.01:1, 0.05:1, 0.2:1, -0.05:-1; T(-0.05) = 3.1466251762801365)
+[pass] C2: E0 by (3.3): h-independent to 1e-4, all four negative, E0(-0.05) = -0.01212 +- 2e-5, within 25 % of #213's three, equal to settled_mass.e0_of_family  (E0 = 0.01:-0.000416, 0.05:-0.011587, 0.2:-0.192276, -0.05:-0.012122; vs #213 0.01:-0.159, 0.05:-0.053, 0.2:-0.033; a,b,c,d,e = True,True,True,True,True)
+[pass] C3: p*_h of S at h = 0.01 by bisection of (-0.01, 0.01) to 1e-14 equals the stored value to 1e-13 (1.1884e-05)  (lo = 1.1884163295690085e-05, hi = 1.1884163304785032e-05; stored 1.1884163359354716e-05, 1.1884163368449663e-05; stopped None)
+[pass] C4: S(+-0.01) at h = 0.01: fate and T equal the stored points of #40 (T to 1e-9)  (-0.01: fate -1 T 3.528462838120872 vs -1 3.528462838120872; 0.01: fate 1 T 7.884240610230004 vs 1 7.884240610230004)
+[pass] C5: family_sw equals threshold.family at x_c = 3 to the bit, and the x_c = 1.5 ray data differ by more than 1e-3  (identical True; max |Sp(1.5) - Sp(3)| = 1.989e-01)
+[pass] C7: the chunked scan reproduces threshold-style first events of the four members and finds no late event in them  (0.01: scan ('expand', 557, 557), point (557, 557), late 0/None; 0.05: scan ('expand', 450, 450), point (450, 450), late 0/None; 0.2: scan ('expand', 345, 345), point (345, 345), late 0/None; -0.05: scan ('collapse', 222, 222), point (222, 222), late None/0)
+[pass] P1: planted late events: a trapped cell after S(0.05)'s expansion row and an anti-trapped cell after S(-0.05)'s collapse row are found, and not before the plant  (trap planted at row 551, column 1400: n_trap_after 1, first trap [551, 1400]; anti planted at row 327, column 0: n_anti_after 1)
+[pass] P2: the classifier on synthetic fate maps: none, found with bracket, resolution disagreement, late demotion, half-open  (no window: True; window found: True; resolution disagreement: True; late check demotes a collapse: True; half-open window: True)
+[pass] P3: a run with no event, a non-finite value or a solver failure is listed as such and never classified E or C or made into a window  (classes ['C', 'C', 'E', 'E', 'none', 'nonfinite', 'failed', 'E']; windows [])
+[pass] P4: the grid: >= 10 points per decade per sign over [1e-3, 1], the 0.01 steps up to 0.30 on the expanding side, sorted, no duplicates  (61 negative, 89 positive; per decade [20, 28, 40] / [20, 20, 20])
+[pass] P5: the late-check selection has every fifth member and both neighbors of a fate change  (selected [0, 5, 8, 9, 10, 15, 20])
+controls: 11 checks, 0 failed
+# mutations of the controls (second_window.py selftest)
+=== fate_flip: FIRED ['C1', 'C3', 'C4', 'C7']
+=== e0_static: FIRED ['C2']
+=== parity: FIRED ['C3']
+=== xc_ignored: FIRED ['C5']
+=== scan_shift: FIRED ['C7']
+=== late_blind: FIRED ['P1']
+=== window_blind: FIRED ['P2']
+=== confirm_ignore: FIRED ['P2']
+=== late_ignore: FIRED ['P2']
+=== none_as_collapse: FIRED ['P3']
+=== grid_sparse: FIRED ['P4']
+=== select_skip: FIRED ['P5']
+selftest: 12 mutations, missed: none
+# analysis (second_window.py analyze)
+
+== family S: 150 grid members, 150 with both h
+[pass] A1: S: every grid member has a first-event record at both h  (150 of 150)
+[pass] A2: S: the late check was run on every fifth member, both neighbors of every fate change and every candidate at both h  (0 missing)
+[pass] A3: S: the late scan's first event equals the first event of the run, for every late record  (0 differ)
+[pass] A4: S: no non-finite stored value in any late scan  (0 entries)
+[pass] A5: S: the first threshold lies between A = -1e-3 and +1e-3 (p*_h = 1.19e-5 at h = 0.01)  (classes C, E; threshold index 61)
+  h = 0.01: classes {'C': 61, 'E': 89}
+  h = 0.005: classes {'C': 61, 'E': 89}
+  first threshold: between A = -0.001 and +0.001 (h = 0.01)
+  window members: []
+  resolution disagreements (C at one h, E at the other): []
+  late-collapse members (expansion first, trapped cells later): []
+  candidates without a late check: []
+  unclassified runs (none, nonfinite, failed): []
+  T diagnostic (T above the neighbors' median by > 0.5, same class around): []
+
+== family O: 150 grid members, 150 with both h
+[pass] A1: O: every grid member has a first-event record at both h  (150 of 150)
+[pass] A2: O: the late check was run on every fifth member, both neighbors of every fate change and every candidate at both h  (0 missing)
+[pass] A3: O: the late scan's first event equals the first event of the run, for every late record  (0 differ)
+[pass] A4: O: no non-finite stored value in any late scan  (0 entries)
+  h = 0.01: classes {'C': 61, 'E': 89}
+  h = 0.005: classes {'C': 61, 'E': 89}
+  first threshold: between A = -0.001 and +0.001 (h = 0.01)
+  window members: []
+  resolution disagreements (C at one h, E at the other): []
+  late-collapse members (expansion first, trapped cells later): []
+  candidates without a late check: []
+  unclassified runs (none, nonfinite, failed): []
+  T diagnostic (T above the neighbors' median by > 0.5, same class around): []
+
+== family S15: 150 grid members, 150 with both h
+[pass] A1: S15: every grid member has a first-event record at both h  (150 of 150)
+[pass] A2: S15: the late check was run on every fifth member, both neighbors of every fate change and every candidate at both h  (0 missing)
+[pass] A3: S15: the late scan's first event equals the first event of the run, for every late record  (0 differ)
+[pass] A4: S15: no non-finite stored value in any late scan  (0 entries)
+  h = 0.01: classes {'C': 61, 'E': 89}
+  h = 0.005: classes {'C': 61, 'E': 89}
+  first threshold: between A = -0.001 and +0.001 (h = 0.01)
+  window members: []
+  resolution disagreements (C at one h, E at the other): []
+  late-collapse members (expansion first, trapped cells later): []
+  candidates without a late check: []
+  unclassified runs (none, nonfinite, failed): []
+  T diagnostic (T above the neighbors' median by > 0.5, same class around): []
+
+wrote second_window_map.csv: 450 rows
+analyze: 13 checks, 0 failed
+# mutations of the analysis (second_window.py analyze --mutate=NAME)
+--- drop_point
+[FAIL] A1: S: every grid member has a first-event record at both h  (149 of 150)
+[FAIL] A1: O: every grid member has a first-event record at both h  (149 of 150)
+[FAIL] A1: S15: every grid member has a first-event record at both h  (149 of 150)
+analyze: 3 checks, 3 failed: ['A1', 'A1', 'A1']
+mutation drop_point: expected to fire ['A1'], fired ['A1']
+--- drop_late
+[FAIL] A2: S: the late check was run on every fifth member, both neighbors of every fate change and every candidate at both h  (1 missing, first [(-1.0, 0.01)])
+[FAIL] A2: O: the late check was run on every fifth member, both neighbors of every fate change and every candidate at both h  (1 missing, first [(-1.0, 0.01)])
+[FAIL] A2: S15: the late check was run on every fifth member, both neighbors of every fate change and every candidate at both h  (1 missing, first [(-1.0, 0.01)])
+analyze: 13 checks, 3 failed: ['A2', 'A2', 'A2']
+mutation drop_late: expected to fire ['A2'], fired ['A2']
+--- shift_event
+[FAIL] A3: S: the late scan's first event equals the first event of the run, for every late record  (62 differ, first [(0.01, -1.0, ['collapse', 186, 185], -1, 185, 185), (0.01, -0.562341, ['collapse', 193, 192], -1, 192, 192)])
+[FAIL] A3: O: the late scan's first event equals the first event of the run, for every late record  (62 differ, first [(0.01, -1.0, ['collapse', 193, 194], -1, 192, 194), (0.01, -0.562341, ['collapse', 200, 201], -1, 199, 201)])
+[FAIL] A3: S15: the late scan's first event equals the first event of the run, for every late record  (62 differ, first [(0.01, -1.0, ['collapse', 43, 42], -1, 42, 42), (0.01, -0.562341, ['collapse', 49, 48], -1, 48, 48)])
+analyze: 13 checks, 3 failed: ['A3', 'A3', 'A3']
+mutation shift_event: expected to fire ['A3'], fired ['A3']
+--- flip_first
+[FAIL] A5: S: the first threshold lies between A = -1e-3 and +1e-3 (p*_h = 1.19e-5 at h = 0.01)  (classes E, C; threshold index None)
+analyze: 13 checks, 1 failed: ['A5']
+mutation flip_first: expected to fire ['A5'], fired ['A5']

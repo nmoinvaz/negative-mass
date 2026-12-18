@@ -128,6 +128,13 @@ Three remarks.
     bisection.
   - The expanding throat grows exponentially, with e-folding time → 0.85 as ε_c → 0, "in good agreement with perturbation
     theory". No apparent horizon forms there, and the scalar field near the throat grows.
+  - *Update from #42* (`wormhole_evolution/second_window.md`, 2026-12-17; *numerical evidence*): the double-null code has no
+    second collapse window on the expanding side in the three families tried. The families are S (the ghost pulse mirrored
+    with odd parity), O (one-sided) and S1.5 (S with x_c = 1.5), 150 amplitudes each, |A| = 1e-3 … 1 on both signs, at h = 0.01
+    and 0.005. Every A < 0 collapses and every A > 0 expands, with one change of fate between A = -1e-3 and +1e-3; the late
+    check (31 members per family and h) finds no trapped cell after an expansion and no anti-trapped cell after a collapse.
+    These are not [GGS09b]'s data (time-symmetric Cauchy data with a perturbed areal radius), so the result neither confirms
+    nor refutes their window. Not scanned: |A| < 1e-3 and |A| > 1. Their data are not run here.
 - **Update from #213** (this repository, `wormhole_evolution/expansion.md`; *numerical evidence* except where marked; two
   resolutions, and a second code in the coordinator's review):
   - Run: a symmetric two-sided ghost pulse above threshold, followed along the throat (the diagonal) to t = 283 (D = 4) and
@@ -711,6 +718,7 @@ Beyond `notes/literature.md` and the repo's phase 2 and phase 5 results:
 2. **Universality on the two-ended side.**
    - Which member of the scale (and asymmetry) family do generic near-threshold data approach?
    - Is [GGS09b]'s second threshold (ε_c ≈ −0.05) the stable manifold of another member?
+     *Update from #42:* no second window in the double-null families tried (§1.2), so nothing to identify there; their data are untested.
    - In n > 4 and Einstein–Gauss–Bonnet, [ST17] have threshold energies and masses but no lifetime scaling.
 3. **Ghost admixture at Choptuik's threshold** (§2.3). Linear analysis says it is irrelevant: same γ and Δ, ghost content
    decaying or riding the boost mode. No evolution has tested this. At linear order the decay is now numerical evidence

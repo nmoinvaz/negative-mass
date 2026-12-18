@@ -1,0 +1,498 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="472" viewBox="0 0 760 472" font-family="system-ui, sans-serif">
+<style>@media (prefers-color-scheme: dark){[fill="#fcfcfb"]{fill:#201f1d}[stroke="#fcfcfb"]{stroke:#201f1d}[fill="#0b0b0b"]{fill:#e8e6e3}[stroke="#0b0b0b"]{stroke:#e8e6e3}[fill="#52514e"]{fill:#a8a49d}[stroke="#52514e"]{stroke:#a8a49d}[fill="#e7e6e2"]{fill:#343230}[stroke="#e7e6e2"]{stroke:#343230}[fill="#c98500"]{fill:#d69a2d}[stroke="#c98500"]{stroke:#d69a2d}[fill="#eb6834"]{fill:#dd5c26}[stroke="#eb6834"]{stroke:#dd5c26}[fill="#eda100"]{fill:#c08800}[stroke="#eda100"]{stroke:#c08800}[fill="#e87ba4"]{fill:#d1678f}[stroke="#e87ba4"]{stroke:#d1678f}[fill="#4a3aa7"]{fill:#7263cf}[stroke="#4a3aa7"]{stroke:#7263cf}[fill="#a6339a"]{fill:#c257b5}[stroke="#a6339a"]{stroke:#c257b5}[fill="#7a7668"]{fill:#948e82}[stroke="#7a7668"]{stroke:#948e82}}</style>
+<rect width="760" height="472" fill="#fcfcfb"/>
+<text x="16.0" y="28.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">First-event lifetime of the three families, both signs of A</text>
+<text x="16.0" y="44.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">D = 4, h = 0.005, 150 amplitudes per family; circle: A &gt; 0 expands, square: A &lt; 0 collapses; no member changes class above |A| = 1e-3</text>
+<line x1="86.0" y1="74.0" x2="86.0" y2="374.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="86.0" y="389.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.001</text>
+<line x1="146.2" y1="74.0" x2="146.2" y2="374.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="146.2" y="389.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.002</text>
+<line x1="225.8" y1="74.0" x2="225.8" y2="374.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="225.8" y="389.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.005</text>
+<line x1="286.0" y1="74.0" x2="286.0" y2="374.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="286.0" y="389.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.01</text>
+<line x1="346.2" y1="74.0" x2="346.2" y2="374.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="346.2" y="389.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.02</text>
+<line x1="425.8" y1="74.0" x2="425.8" y2="374.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="425.8" y="389.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.05</text>
+<line x1="486.0" y1="74.0" x2="486.0" y2="374.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="486.0" y="389.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.1</text>
+<line x1="546.2" y1="74.0" x2="546.2" y2="374.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="546.2" y="389.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.2</text>
+<line x1="625.8" y1="74.0" x2="625.8" y2="374.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="625.8" y="389.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.5</text>
+<line x1="686.0" y1="74.0" x2="686.0" y2="374.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="686.0" y="389.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1</text>
+<line x1="86.0" y1="374.0" x2="686.0" y2="374.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="378.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0</text>
+<line x1="86.0" y1="249.0" x2="686.0" y2="249.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="253.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5</text>
+<line x1="86.0" y1="124.0" x2="686.0" y2="124.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="80.0" y="128.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">10</text>
+<line x1="86.0" y1="374.0" x2="686.0" y2="374.0" stroke="#52514e" stroke-width="1"/>
+<line x1="86.0" y1="74.0" x2="86.0" y2="374.0" stroke="#52514e" stroke-width="1"/>
+<text x="386.0" y="408.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">|A| (amplitude of the phi Gaussian)</text>
+<text x="55.2" y="224.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 55.2 224.0)">t of the first event (a)</text>
+<g><circle cx="86.0" cy="127.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.001: E, t = 9.8677, E0 = 1.095e-06</title></g>
+<g><circle cx="96.0" cy="129.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00112202: E, t = 9.7687, E0 = 5.802e-07</title></g>
+<g><circle cx="106.0" cy="132.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00125893: E, t = 9.6768, E0 = -1.658e-07</title></g>
+<g><circle cx="116.0" cy="134.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00141254: E, t = 9.5778, E0 = -1.214e-06</title></g>
+<g><circle cx="126.0" cy="137.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00158489: E, t = 9.4788, E0 = -2.657e-06</title></g>
+<g><circle cx="136.0" cy="139.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00177828: E, t = 9.3798, E0 = -4.611e-06</title></g>
+<g><circle cx="146.0" cy="142.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00199526: E, t = 9.2808, E0 = -7.225e-06</title></g>
+<g><circle cx="156.0" cy="144.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00223872: E, t = 9.1818, E0 = -1.069e-05</title></g>
+<g><circle cx="166.0" cy="146.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00251189: E, t = 9.0828, E0 = -1.525e-05</title></g>
+<g><circle cx="176.0" cy="149.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00281838: E, t = 8.9838, E0 = -2.12e-05</title></g>
+<g><circle cx="186.0" cy="151.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00316228: E, t = 8.8848, E0 = -2.894e-05</title></g>
+<g><circle cx="196.0" cy="154.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00354813: E, t = 8.7858, E0 = -3.896e-05</title></g>
+<g><circle cx="206.0" cy="156.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00398107: E, t = 8.6868, E0 = -5.188e-05</title></g>
+<g><circle cx="216.0" cy="159.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00446684: E, t = 8.5878, E0 = -6.85e-05</title></g>
+<g><circle cx="226.0" cy="161.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00501187: E, t = 8.4888, E0 = -8.981e-05</title></g>
+<g><circle cx="236.0" cy="164.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00562341: E, t = 8.3828, E0 = -0.0001171</title></g>
+<g><circle cx="246.0" cy="166.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00630957: E, t = 8.2838, E0 = -0.0001519</title></g>
+<g><circle cx="256.0" cy="169.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00707946: E, t = 8.1848, E0 = -0.0001962</title></g>
+<g><circle cx="266.0" cy="171.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00794328: E, t = 8.0858, E0 = -0.0002527</title></g>
+<g><circle cx="276.0" cy="174.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.00891251: E, t = 7.9797, E0 = -0.0003245</title></g>
+<g><circle cx="286.0" cy="177.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.01: E, t = 7.8807, E0 = -0.0004157</title></g>
+<g><circle cx="296.0" cy="179.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0112202: E, t = 7.7746, E0 = -0.0005313</title></g>
+<g><circle cx="306.0" cy="182.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0125893: E, t = 7.6756, E0 = -0.0006779</title></g>
+<g><circle cx="316.0" cy="184.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0141254: E, t = 7.5696, E0 = -0.0008636</title></g>
+<g><circle cx="326.0" cy="187.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0158489: E, t = 7.4635, E0 = -0.001099</title></g>
+<g><circle cx="336.0" cy="190.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0177828: E, t = 7.3574, E0 = -0.001396</title></g>
+<g><circle cx="346.0" cy="192.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0199526: E, t = 7.2514, E0 = -0.001772</title></g>
+<g><circle cx="346.2" cy="192.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.02: E, t = 7.2514, E0 = -0.00178</title></g>
+<g><circle cx="356.0" cy="195.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0223872: E, t = 7.1453, E0 = -0.002247</title></g>
+<g><circle cx="366.0" cy="198.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0251189: E, t = 7.0392, E0 = -0.002847</title></g>
+<g><circle cx="376.0" cy="200.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0281838: E, t = 6.9261, E0 = -0.003605</title></g>
+<g><circle cx="381.4" cy="202.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.03: E, t = 6.8695, E0 = -0.004096</title></g>
+<g><circle cx="386.0" cy="203.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0316228: E, t = 6.8200, E0 = -0.004561</title></g>
+<g><circle cx="396.0" cy="206.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0354813: E, t = 6.7069, E0 = -0.005769</title></g>
+<g><circle cx="406.0" cy="209.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0398107: E, t = 6.5938, E0 = -0.007293</title></g>
+<g><circle cx="406.4" cy="209.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.04: E, t = 6.5867, E0 = -0.007364</title></g>
+<g><circle cx="416.0" cy="212.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0446684: E, t = 6.4806, E0 = -0.009217</title></g>
+<g><circle cx="425.8" cy="215.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.05: E, t = 6.3604, E0 = -0.01159</title></g>
+<g><circle cx="426.0" cy="215.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0501187: E, t = 6.3604, E0 = -0.01164</title></g>
+<g><circle cx="436.0" cy="218.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0562341: E, t = 6.2402, E0 = -0.0147</title></g>
+<g><circle cx="441.6" cy="219.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.06: E, t = 6.1695, E0 = -0.01677</title></g>
+<g><circle cx="446.0" cy="221.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0630957: E, t = 6.1200, E0 = -0.01857</title></g>
+<g><circle cx="455.0" cy="223.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.07: E, t = 6.0069, E0 = -0.02291</title></g>
+<g><circle cx="456.0" cy="224.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0707946: E, t = 5.9998, E0 = -0.02344</title></g>
+<g><circle cx="466.0" cy="227.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0794328: E, t = 5.8725, E0 = -0.02959</title></g>
+<g><circle cx="466.6" cy="227.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.08: E, t = 5.8655, E0 = -0.03002</title></g>
+<g><circle cx="476.0" cy="230.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.0891251: E, t = 5.7452, E0 = -0.03735</title></g>
+<g><circle cx="476.8" cy="230.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.09: E, t = 5.7382, E0 = -0.03809</title></g>
+<g><circle cx="486.0" cy="233.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.1: E, t = 5.6180, E0 = -0.04714</title></g>
+<g><circle cx="494.3" cy="236.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.11: E, t = 5.5119, E0 = -0.05716</title></g>
+<g><circle cx="496.0" cy="236.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.112202: E, t = 5.4907, E0 = -0.0595</title></g>
+<g><circle cx="501.8" cy="238.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.12: E, t = 5.4200, E0 = -0.06817</title></g>
+<g><circle cx="506.0" cy="239.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.125893: E, t = 5.3634, E0 = -0.07512</title></g>
+<g><circle cx="508.8" cy="240.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.13: E, t = 5.3280, E0 = -0.08016</title></g>
+<g><circle cx="515.2" cy="242.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.14: E, t = 5.2503, E0 = -0.09315</title></g>
+<g><circle cx="516.0" cy="242.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.141254: E, t = 5.2432, E0 = -0.09485</title></g>
+<g><circle cx="521.2" cy="244.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.15: E, t = 5.1796, E0 = -0.1071</title></g>
+<g><circle cx="526.0" cy="245.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.158489: E, t = 5.1230, E0 = -0.1198</title></g>
+<g><circle cx="526.8" cy="246.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.16: E, t = 5.1088, E0 = -0.1221</title></g>
+<g><circle cx="532.1" cy="247.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.17: E, t = 5.0452, E0 = -0.1381</title></g>
+<g><circle cx="536.0" cy="248.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.177828: E, t = 5.0028, E0 = -0.1514</title></g>
+<g><circle cx="537.1" cy="249.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.18: E, t = 4.9886, E0 = -0.1551</title></g>
+<g><circle cx="541.8" cy="250.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.19: E, t = 4.9391, E0 = -0.1732</title></g>
+<g><circle cx="546.0" cy="251.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.199526: E, t = 4.8896, E0 = -0.1913</title></g>
+<g><circle cx="546.2" cy="251.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.2: E, t = 4.8896, E0 = -0.1923</title></g>
+<g><circle cx="550.4" cy="253.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.21: E, t = 4.8401, E0 = -0.2124</title></g>
+<g><circle cx="554.5" cy="254.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.22: E, t = 4.7977, E0 = -0.2336</title></g>
+<g><circle cx="556.0" cy="254.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.223872: E, t = 4.7836, E0 = -0.2421</title></g>
+<g><circle cx="558.3" cy="254.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.23: E, t = 4.7624, E0 = -0.2558</title></g>
+<g><circle cx="562.0" cy="256.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.24: E, t = 4.7199, E0 = -0.2791</title></g>
+<g><circle cx="565.6" cy="256.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.25: E, t = 4.6846, E0 = -0.3035</title></g>
+<g><circle cx="566.0" cy="256.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.251189: E, t = 4.6846, E0 = -0.3065</title></g>
+<g><circle cx="569.0" cy="257.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.26: E, t = 4.6563, E0 = -0.329</title></g>
+<g><circle cx="572.3" cy="258.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.27: E, t = 4.6209, E0 = -0.3555</title></g>
+<g><circle cx="575.4" cy="259.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.28: E, t = 4.5927, E0 = -0.3832</title></g>
+<g><circle cx="576.0" cy="259.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.281838: E, t = 4.5856, E0 = -0.3884</title></g>
+<g><circle cx="578.5" cy="259.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.29: E, t = 4.5644, E0 = -0.412</title></g>
+<g><circle cx="581.4" cy="260.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.3: E, t = 4.5361, E0 = -0.4419</title></g>
+<g><circle cx="586.0" cy="261.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.316228: E, t = 4.4937, E0 = -0.493</title></g>
+<g><circle cx="596.0" cy="264.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.354813: E, t = 4.4017, E0 = -0.6267</title></g>
+<g><circle cx="606.0" cy="266.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.398107: E, t = 4.3169, E0 = -0.7984</title></g>
+<g><circle cx="616.0" cy="268.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.446684: E, t = 4.2391, E0 = -1.02</title></g>
+<g><circle cx="626.0" cy="269.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.501187: E, t = 4.1684, E0 = -1.307</title></g>
+<g><circle cx="636.0" cy="271.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.562341: E, t = 4.0977, E0 = -1.681</title></g>
+<g><circle cx="646.0" cy="273.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.630957: E, t = 4.0340, E0 = -2.174</title></g>
+<g><circle cx="656.0" cy="274.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.707946: E, t = 3.9775, E0 = -2.827</title></g>
+<g><circle cx="666.0" cy="276.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.794328: E, t = 3.9209, E0 = -3.705</title></g>
+<g><circle cx="676.0" cy="277.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +0.891251: E, t = 3.8714, E0 = -4.898</title></g>
+<g><circle cx="686.0" cy="278.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = +1: E, t = 3.8219, E0 = -6.546</title></g>
+<g><rect x="80.5" y="244.0" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.001: C, t = 4.9816, E0 = -1.057e-05</title></g>
+<g><rect x="90.5" y="247.1" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00112202: C, t = 4.8543, E0 = -1.251e-05</title></g>
+<g><rect x="100.5" y="250.5" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00125893: C, t = 4.7199, E0 = -1.485e-05</title></g>
+<g><rect x="110.5" y="253.9" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00141254: C, t = 4.5856, E0 = -1.769e-05</title></g>
+<g><rect x="120.5" y="257.0" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00158489: C, t = 4.4583, E0 = -2.115e-05</title></g>
+<g><rect x="130.5" y="259.9" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00177828: C, t = 4.3452, E0 = -2.536e-05</title></g>
+<g><rect x="140.5" y="262.3" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00199526: C, t = 4.2462, E0 = -3.05e-05</title></g>
+<g><rect x="150.5" y="264.3" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00223872: C, t = 4.1684, E0 = -3.68e-05</title></g>
+<g><rect x="160.5" y="266.2" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00251189: C, t = 4.0906, E0 = -4.455e-05</title></g>
+<g><rect x="170.5" y="268.0" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00281838: C, t = 4.0199, E0 = -5.407e-05</title></g>
+<g><rect x="180.5" y="269.4" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00316228: C, t = 3.9633, E0 = -6.582e-05</title></g>
+<g><rect x="190.5" y="270.8" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00354813: C, t = 3.9068, E0 = -8.034e-05</title></g>
+<g><rect x="200.5" y="272.1" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00398107: C, t = 3.8573, E0 = -9.831e-05</title></g>
+<g><rect x="210.5" y="273.3" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00446684: C, t = 3.8078, E0 = -0.0001206</title></g>
+<g><rect x="220.5" y="274.5" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00501187: C, t = 3.7583, E0 = -0.0001482</title></g>
+<g><rect x="230.5" y="275.6" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00562341: C, t = 3.7158, E0 = -0.0001826</title></g>
+<g><rect x="240.5" y="276.5" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00630957: C, t = 3.6805, E0 = -0.0002254</title></g>
+<g><rect x="250.5" y="277.5" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00707946: C, t = 3.6381, E0 = -0.0002787</title></g>
+<g><rect x="260.5" y="278.4" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00794328: C, t = 3.6027, E0 = -0.0003452</title></g>
+<g><rect x="270.5" y="279.3" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.00891251: C, t = 3.5674, E0 = -0.0004282</title></g>
+<g><rect x="280.5" y="280.2" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.01: C, t = 3.5320, E0 = -0.000532</title></g>
+<g><rect x="290.5" y="281.1" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0112202: C, t = 3.4966, E0 = -0.0006617</title></g>
+<g><rect x="300.5" y="281.8" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0125893: C, t = 3.4684, E0 = -0.000824</title></g>
+<g><rect x="310.5" y="282.7" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0141254: C, t = 3.4330, E0 = -0.001027</title></g>
+<g><rect x="320.5" y="283.4" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0158489: C, t = 3.4047, E0 = -0.001282</title></g>
+<g><rect x="330.5" y="284.1" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0177828: C, t = 3.3764, E0 = -0.001601</title></g>
+<g><rect x="340.5" y="284.8" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0199526: C, t = 3.3482, E0 = -0.002001</title></g>
+<g><rect x="350.5" y="285.5" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0223872: C, t = 3.3199, E0 = -0.002503</title></g>
+<g><rect x="360.5" y="286.2" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0251189: C, t = 3.2916, E0 = -0.003134</title></g>
+<g><rect x="370.5" y="286.9" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0281838: C, t = 3.2633, E0 = -0.003925</title></g>
+<g><rect x="380.5" y="287.6" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0316228: C, t = 3.2350, E0 = -0.004918</title></g>
+<g><rect x="390.5" y="288.2" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0354813: C, t = 3.2138, E0 = -0.006166</title></g>
+<g><rect x="400.5" y="288.9" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0398107: C, t = 3.1855, E0 = -0.007733</title></g>
+<g><rect x="410.5" y="289.4" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0446684: C, t = 3.1643, E0 = -0.009703</title></g>
+<g><rect x="420.5" y="290.1" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0501187: C, t = 3.1360, E0 = -0.01218</title></g>
+<g><rect x="430.5" y="290.6" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0562341: C, t = 3.1148, E0 = -0.01529</title></g>
+<g><rect x="440.5" y="291.2" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0630957: C, t = 3.0936, E0 = -0.0192</title></g>
+<g><rect x="450.5" y="291.7" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0707946: C, t = 3.0724, E0 = -0.02413</title></g>
+<g><rect x="460.5" y="292.4" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0794328: C, t = 3.0441, E0 = -0.03032</title></g>
+<g><rect x="470.5" y="292.9" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.0891251: C, t = 3.0229, E0 = -0.03811</title></g>
+<g><rect x="480.5" y="293.5" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.1: C, t = 3.0017, E0 = -0.04791</title></g>
+<g><rect x="490.5" y="294.0" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.112202: C, t = 2.9805, E0 = -0.06026</title></g>
+<g><rect x="500.5" y="294.5" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.125893: C, t = 2.9592, E0 = -0.0758</title></g>
+<g><rect x="510.5" y="295.0" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.141254: C, t = 2.9380, E0 = -0.09539</title></g>
+<g><rect x="520.5" y="295.6" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.158489: C, t = 2.9168, E0 = -0.1201</title></g>
+<g><rect x="530.5" y="295.9" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.177828: C, t = 2.9027, E0 = -0.1512</title></g>
+<g><rect x="540.5" y="296.5" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.199526: C, t = 2.8815, E0 = -0.1905</title></g>
+<g><rect x="550.5" y="297.0" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.223872: C, t = 2.8602, E0 = -0.2402</title></g>
+<g><rect x="560.5" y="297.5" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.251189: C, t = 2.8390, E0 = -0.3031</title></g>
+<g><rect x="570.5" y="297.9" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.281838: C, t = 2.8249, E0 = -0.3828</title></g>
+<g><rect x="580.5" y="298.4" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.316228: C, t = 2.8037, E0 = -0.4841</title></g>
+<g><rect x="590.5" y="298.9" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.354813: C, t = 2.7825, E0 = -0.613</title></g>
+<g><rect x="603.5" y="299.3" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.398107: C, t = 2.7683, E0 = -0.7777</title></g>
+<g><rect x="610.5" y="299.8" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.446684: C, t = 2.7471, E0 = -0.9889</title></g>
+<g><rect x="623.5" y="300.2" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.501187: C, t = 2.7330, E0 = -1.261</title></g>
+<g><rect x="633.5" y="300.7" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.562341: C, t = 2.7118, E0 = -1.615</title></g>
+<g><rect x="643.5" y="301.1" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.630957: C, t = 2.6976, E0 = -2.076</title></g>
+<g><rect x="653.5" y="301.6" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.707946: C, t = 2.6764, E0 = -2.685</title></g>
+<g><rect x="663.5" y="301.9" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.794328: C, t = 2.6623, E0 = -3.497</title></g>
+<g><rect x="673.5" y="302.5" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -0.891251: C, t = 2.6410, E0 = -4.594</title></g>
+<g><rect x="683.5" y="302.8" width="11.0" height="11.0" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>S, A = -1: C, t = 2.6269, E0 = -6.098</title></g>
+<g><circle cx="86.0" cy="112.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.001: E, t = 10.4616, E0 = 1.095e-06</title></g>
+<g><circle cx="96.0" cy="114.9" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00112202: E, t = 10.3626, E0 = 5.802e-07</title></g>
+<g><circle cx="106.0" cy="117.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00125893: E, t = 10.2637, E0 = -1.658e-07</title></g>
+<g><circle cx="116.0" cy="119.9" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00141254: E, t = 10.1647, E0 = -1.214e-06</title></g>
+<g><circle cx="126.0" cy="122.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00158489: E, t = 10.0657, E0 = -2.657e-06</title></g>
+<g><circle cx="136.0" cy="124.8" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00177828: E, t = 9.9667, E0 = -4.611e-06</title></g>
+<g><circle cx="146.0" cy="127.3" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00199526: E, t = 9.8677, E0 = -7.225e-06</title></g>
+<g><circle cx="156.0" cy="129.6" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00223872: E, t = 9.7758, E0 = -1.069e-05</title></g>
+<g><circle cx="166.0" cy="132.1" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00251189: E, t = 9.6768, E0 = -1.525e-05</title></g>
+<g><circle cx="176.0" cy="134.6" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00281838: E, t = 9.5778, E0 = -2.12e-05</title></g>
+<g><circle cx="186.0" cy="137.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00316228: E, t = 9.4788, E0 = -2.894e-05</title></g>
+<g><circle cx="196.0" cy="139.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00354813: E, t = 9.3798, E0 = -3.896e-05</title></g>
+<g><circle cx="206.0" cy="142.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00398107: E, t = 9.2808, E0 = -5.188e-05</title></g>
+<g><circle cx="216.0" cy="144.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00446684: E, t = 9.1818, E0 = -6.85e-05</title></g>
+<g><circle cx="226.0" cy="146.9" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00501187: E, t = 9.0828, E0 = -8.981e-05</title></g>
+<g><circle cx="236.0" cy="149.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00562341: E, t = 8.9838, E0 = -0.0001171</title></g>
+<g><circle cx="246.0" cy="151.9" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00630957: E, t = 8.8848, E0 = -0.0001519</title></g>
+<g><circle cx="256.0" cy="154.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00707946: E, t = 8.7858, E0 = -0.0001962</title></g>
+<g><circle cx="266.0" cy="156.8" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00794328: E, t = 8.6868, E0 = -0.0002527</title></g>
+<g><circle cx="276.0" cy="159.3" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.00891251: E, t = 8.5878, E0 = -0.0003245</title></g>
+<g><circle cx="286.0" cy="162.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.01: E, t = 8.4817, E0 = -0.0004157</title></g>
+<g><circle cx="296.0" cy="164.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0112202: E, t = 8.3828, E0 = -0.0005313</title></g>
+<g><circle cx="306.0" cy="166.9" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0125893: E, t = 8.2838, E0 = -0.0006779</title></g>
+<g><circle cx="316.0" cy="169.6" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0141254: E, t = 8.1777, E0 = -0.0008636</title></g>
+<g><circle cx="326.0" cy="172.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0158489: E, t = 8.0787, E0 = -0.001099</title></g>
+<g><circle cx="336.0" cy="174.7" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0177828: E, t = 7.9726, E0 = -0.001396</title></g>
+<g><circle cx="346.0" cy="177.2" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0199526: E, t = 7.8736, E0 = -0.001772</title></g>
+<g><circle cx="346.2" cy="177.2" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.02: E, t = 7.8736, E0 = -0.00178</title></g>
+<g><circle cx="356.0" cy="179.8" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0223872: E, t = 7.7676, E0 = -0.002247</title></g>
+<g><circle cx="366.0" cy="182.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0251189: E, t = 7.6615, E0 = -0.002847</title></g>
+<g><circle cx="376.0" cy="185.1" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0281838: E, t = 7.5554, E0 = -0.003605</title></g>
+<g><circle cx="381.4" cy="186.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.03: E, t = 7.4989, E0 = -0.004096</title></g>
+<g><circle cx="386.0" cy="187.8" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0316228: E, t = 7.4494, E0 = -0.004561</title></g>
+<g><circle cx="396.0" cy="190.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0354813: E, t = 7.3433, E0 = -0.005769</title></g>
+<g><circle cx="406.0" cy="193.1" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0398107: E, t = 7.2372, E0 = -0.007293</title></g>
+<g><circle cx="406.4" cy="193.2" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.04: E, t = 7.2302, E0 = -0.007364</title></g>
+<g><circle cx="416.0" cy="195.9" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0446684: E, t = 7.1241, E0 = -0.009217</title></g>
+<g><circle cx="425.8" cy="198.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.05: E, t = 7.0180, E0 = -0.01159</title></g>
+<g><circle cx="426.0" cy="198.7" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0501187: E, t = 7.0110, E0 = -0.01164</title></g>
+<g><circle cx="436.0" cy="201.6" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0562341: E, t = 6.8978, E0 = -0.0147</title></g>
+<g><circle cx="441.6" cy="203.1" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.06: E, t = 6.8342, E0 = -0.01677</title></g>
+<g><circle cx="446.0" cy="204.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0630957: E, t = 6.7847, E0 = -0.01857</title></g>
+<g><circle cx="455.0" cy="207.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.07: E, t = 6.6786, E0 = -0.02291</title></g>
+<g><circle cx="456.0" cy="207.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0707946: E, t = 6.6645, E0 = -0.02344</title></g>
+<g><circle cx="466.0" cy="210.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0794328: E, t = 6.5443, E0 = -0.02959</title></g>
+<g><circle cx="466.6" cy="210.6" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.08: E, t = 6.5372, E0 = -0.03002</title></g>
+<g><circle cx="476.0" cy="213.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.0891251: E, t = 6.4241, E0 = -0.03735</title></g>
+<g><circle cx="476.8" cy="213.6" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.09: E, t = 6.4170, E0 = -0.03809</title></g>
+<g><circle cx="486.0" cy="216.6" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.1: E, t = 6.2968, E0 = -0.04714</title></g>
+<g><circle cx="494.3" cy="219.2" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.11: E, t = 6.1907, E0 = -0.05716</title></g>
+<g><circle cx="496.0" cy="219.8" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.112202: E, t = 6.1695, E0 = -0.0595</title></g>
+<g><circle cx="501.8" cy="221.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.12: E, t = 6.0988, E0 = -0.06817</title></g>
+<g><circle cx="506.0" cy="222.9" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.125893: E, t = 6.0422, E0 = -0.07512</title></g>
+<g><circle cx="508.8" cy="223.8" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.13: E, t = 6.0069, E0 = -0.08016</title></g>
+<g><circle cx="515.2" cy="225.9" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.14: E, t = 5.9220, E0 = -0.09315</title></g>
+<g><circle cx="516.0" cy="226.3" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.141254: E, t = 5.9079, E0 = -0.09485</title></g>
+<g><circle cx="521.2" cy="228.1" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.15: E, t = 5.8372, E0 = -0.1071</title></g>
+<g><circle cx="526.0" cy="229.7" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.158489: E, t = 5.7735, E0 = -0.1198</title></g>
+<g><circle cx="526.8" cy="229.8" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.16: E, t = 5.7665, E0 = -0.1221</title></g>
+<g><circle cx="532.1" cy="231.6" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.17: E, t = 5.6957, E0 = -0.1381</title></g>
+<g><circle cx="536.0" cy="233.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.177828: E, t = 5.6392, E0 = -0.1514</title></g>
+<g><circle cx="537.1" cy="233.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.18: E, t = 5.6250, E0 = -0.1551</title></g>
+<g><circle cx="541.8" cy="235.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.19: E, t = 5.5614, E0 = -0.1732</title></g>
+<g><circle cx="546.0" cy="236.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.199526: E, t = 5.5048, E0 = -0.1913</title></g>
+<g><circle cx="546.2" cy="236.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.2: E, t = 5.5048, E0 = -0.1923</title></g>
+<g><circle cx="550.4" cy="238.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.21: E, t = 5.4412, E0 = -0.2124</title></g>
+<g><circle cx="554.5" cy="239.2" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.22: E, t = 5.3917, E0 = -0.2336</title></g>
+<g><circle cx="556.0" cy="239.7" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.223872: E, t = 5.3705, E0 = -0.2421</title></g>
+<g><circle cx="558.3" cy="240.6" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.23: E, t = 5.3351, E0 = -0.2558</title></g>
+<g><circle cx="562.0" cy="241.7" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.24: E, t = 5.2927, E0 = -0.2791</title></g>
+<g><circle cx="565.6" cy="242.9" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.25: E, t = 5.2432, E0 = -0.3035</title></g>
+<g><circle cx="566.0" cy="243.1" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.251189: E, t = 5.2361, E0 = -0.3065</title></g>
+<g><circle cx="569.0" cy="244.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.26: E, t = 5.2008, E0 = -0.329</title></g>
+<g><circle cx="572.3" cy="245.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.27: E, t = 5.1583, E0 = -0.3555</title></g>
+<g><circle cx="575.4" cy="246.1" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.28: E, t = 5.1159, E0 = -0.3832</title></g>
+<g><circle cx="576.0" cy="246.3" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.281838: E, t = 5.1088, E0 = -0.3884</title></g>
+<g><circle cx="578.5" cy="247.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.29: E, t = 5.0806, E0 = -0.412</title></g>
+<g><circle cx="581.4" cy="247.9" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.3: E, t = 5.0452, E0 = -0.4419</title></g>
+<g><circle cx="586.0" cy="249.3" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.316228: E, t = 4.9886, E0 = -0.493</title></g>
+<g><circle cx="596.0" cy="252.3" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.354813: E, t = 4.8684, E0 = -0.6267</title></g>
+<g><circle cx="606.0" cy="255.1" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.398107: E, t = 4.7553, E0 = -0.7984</title></g>
+<g><circle cx="616.0" cy="257.8" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.446684: E, t = 4.6492, E0 = -1.02</title></g>
+<g><circle cx="626.0" cy="260.4" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.501187: E, t = 4.5432, E0 = -1.307</title></g>
+<g><circle cx="636.0" cy="263.1" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.562341: E, t = 4.4371, E0 = -1.681</title></g>
+<g><circle cx="646.0" cy="265.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.630957: E, t = 4.3381, E0 = -2.174</title></g>
+<g><circle cx="656.0" cy="267.7" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.707946: E, t = 4.2532, E0 = -2.827</title></g>
+<g><circle cx="666.0" cy="269.8" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.794328: E, t = 4.1684, E0 = -3.705</title></g>
+<g><circle cx="676.0" cy="271.7" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +0.891251: E, t = 4.0906, E0 = -4.898</title></g>
+<g><circle cx="686.0" cy="273.3" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = +1: E, t = 4.0270, E0 = -6.546</title></g>
+<g><rect x="80.5" y="227.3" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.001: C, t = 5.6462, E0 = -1.057e-05</title></g>
+<g><rect x="90.5" y="229.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00112202: C, t = 5.5543, E0 = -1.251e-05</title></g>
+<g><rect x="100.5" y="231.9" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00125893: C, t = 5.4624, E0 = -1.485e-05</title></g>
+<g><rect x="110.5" y="234.2" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00141254: C, t = 5.3705, E0 = -1.769e-05</title></g>
+<g><rect x="120.5" y="236.5" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00158489: C, t = 5.2786, E0 = -2.115e-05</title></g>
+<g><rect x="130.5" y="238.8" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00177828: C, t = 5.1866, E0 = -2.536e-05</title></g>
+<g><rect x="140.5" y="241.0" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00199526: C, t = 5.1018, E0 = -3.05e-05</title></g>
+<g><rect x="150.5" y="244.9" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00223872: C, t = 4.9427, E0 = -3.68e-05</title></g>
+<g><rect x="160.5" y="250.1" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00251189: C, t = 4.7376, E0 = -4.455e-05</title></g>
+<g><rect x="170.5" y="251.8" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00281838: C, t = 4.6669, E0 = -5.407e-05</title></g>
+<g><rect x="180.5" y="253.9" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00316228: C, t = 4.5856, E0 = -6.582e-05</title></g>
+<g><rect x="190.5" y="259.2" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00354813: C, t = 4.3735, E0 = -8.034e-05</title></g>
+<g><rect x="200.5" y="261.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00398107: C, t = 4.2745, E0 = -9.831e-05</title></g>
+<g><rect x="210.5" y="262.9" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00446684: C, t = 4.2250, E0 = -0.0001206</title></g>
+<g><rect x="220.5" y="264.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00501187: C, t = 4.1578, E0 = -0.0001482</title></g>
+<g><rect x="230.5" y="266.7" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00562341: C, t = 4.0729, E0 = -0.0001826</title></g>
+<g><rect x="240.5" y="268.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00630957: C, t = 3.9952, E0 = -0.0002254</title></g>
+<g><rect x="250.5" y="270.2" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00707946: C, t = 3.9315, E0 = -0.0002787</title></g>
+<g><rect x="260.5" y="271.8" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00794328: C, t = 3.8679, E0 = -0.0003452</title></g>
+<g><rect x="270.5" y="273.0" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.00891251: C, t = 3.8184, E0 = -0.0004282</title></g>
+<g><rect x="280.5" y="274.3" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.01: C, t = 3.7689, E0 = -0.000532</title></g>
+<g><rect x="290.5" y="275.5" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0112202: C, t = 3.7194, E0 = -0.0006617</title></g>
+<g><rect x="300.5" y="276.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0125893: C, t = 3.6770, E0 = -0.000824</title></g>
+<g><rect x="310.5" y="277.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0141254: C, t = 3.6345, E0 = -0.001027</title></g>
+<g><rect x="320.5" y="278.5" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0158489: C, t = 3.5992, E0 = -0.001282</title></g>
+<g><rect x="330.5" y="279.2" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0177828: C, t = 3.5709, E0 = -0.001601</title></g>
+<g><rect x="340.5" y="279.9" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0199526: C, t = 3.5426, E0 = -0.002001</title></g>
+<g><rect x="350.5" y="280.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0223872: C, t = 3.5143, E0 = -0.002503</title></g>
+<g><rect x="360.5" y="281.3" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0251189: C, t = 3.4860, E0 = -0.003134</title></g>
+<g><rect x="370.5" y="282.1" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0281838: C, t = 3.4578, E0 = -0.003925</title></g>
+<g><rect x="380.5" y="282.9" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0316228: C, t = 3.4259, E0 = -0.004918</title></g>
+<g><rect x="390.5" y="283.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0354813: C, t = 3.3976, E0 = -0.006166</title></g>
+<g><rect x="400.5" y="284.4" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0398107: C, t = 3.3623, E0 = -0.007733</title></g>
+<g><rect x="410.5" y="285.1" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0446684: C, t = 3.3340, E0 = -0.009703</title></g>
+<g><rect x="420.5" y="285.9" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0501187: C, t = 3.3057, E0 = -0.01218</title></g>
+<g><rect x="430.5" y="286.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0562341: C, t = 3.2774, E0 = -0.01529</title></g>
+<g><rect x="440.5" y="287.3" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0630957: C, t = 3.2492, E0 = -0.0192</title></g>
+<g><rect x="450.5" y="287.8" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0707946: C, t = 3.2279, E0 = -0.02413</title></g>
+<g><rect x="460.5" y="288.5" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0794328: C, t = 3.1997, E0 = -0.03032</title></g>
+<g><rect x="470.5" y="289.2" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.0891251: C, t = 3.1714, E0 = -0.03811</title></g>
+<g><rect x="480.5" y="289.7" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.1: C, t = 3.1502, E0 = -0.04791</title></g>
+<g><rect x="490.5" y="290.5" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.112202: C, t = 3.1219, E0 = -0.06026</title></g>
+<g><rect x="500.5" y="291.0" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.125893: C, t = 3.1007, E0 = -0.0758</title></g>
+<g><rect x="510.5" y="291.5" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.141254: C, t = 3.0795, E0 = -0.09539</title></g>
+<g><rect x="520.5" y="292.0" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.158489: C, t = 3.0582, E0 = -0.1201</title></g>
+<g><rect x="530.5" y="292.8" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.177828: C, t = 3.0300, E0 = -0.1512</title></g>
+<g><rect x="540.5" y="293.3" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.199526: C, t = 3.0087, E0 = -0.1905</title></g>
+<g><rect x="550.5" y="293.8" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.223872: C, t = 2.9875, E0 = -0.2402</title></g>
+<g><rect x="560.5" y="294.3" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.251189: C, t = 2.9663, E0 = -0.3031</title></g>
+<g><rect x="570.5" y="294.9" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.281838: C, t = 2.9451, E0 = -0.3828</title></g>
+<g><rect x="580.5" y="295.4" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.316228: C, t = 2.9239, E0 = -0.4841</title></g>
+<g><rect x="590.5" y="295.9" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.354813: C, t = 2.9027, E0 = -0.613</title></g>
+<g><rect x="597.5" y="296.5" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.398107: C, t = 2.8815, E0 = -0.7777</title></g>
+<g><rect x="610.5" y="296.8" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.446684: C, t = 2.8673, E0 = -0.9889</title></g>
+<g><rect x="617.5" y="297.3" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.501187: C, t = 2.8461, E0 = -1.261</title></g>
+<g><rect x="627.5" y="297.9" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.562341: C, t = 2.8249, E0 = -1.615</title></g>
+<g><rect x="637.5" y="298.4" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.630957: C, t = 2.8037, E0 = -2.076</title></g>
+<g><rect x="647.5" y="298.8" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.707946: C, t = 2.7895, E0 = -2.685</title></g>
+<g><rect x="657.5" y="299.3" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.794328: C, t = 2.7683, E0 = -3.497</title></g>
+<g><rect x="667.5" y="299.8" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -0.891251: C, t = 2.7471, E0 = -4.594</title></g>
+<g><rect x="677.5" y="300.2" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>O, A = -1: C, t = 2.7330, E0 = -6.098</title></g>
+<g><circle cx="86.0" cy="166.2" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.001: E, t = 8.3120, E0 = 1.356e-05</title></g>
+<g><circle cx="96.0" cy="168.7" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00112202: E, t = 8.2130, E0 = 1.499e-05</title></g>
+<g><circle cx="106.0" cy="171.0" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00125893: E, t = 8.1211, E0 = 1.653e-05</title></g>
+<g><circle cx="116.0" cy="173.4" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00141254: E, t = 8.0221, E0 = 1.819e-05</title></g>
+<g><circle cx="126.0" cy="175.9" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00158489: E, t = 7.9231, E0 = 1.995e-05</title></g>
+<g><circle cx="136.0" cy="178.4" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00177828: E, t = 7.8241, E0 = 2.182e-05</title></g>
+<g><circle cx="146.0" cy="180.9" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00199526: E, t = 7.7251, E0 = 2.376e-05</title></g>
+<g><circle cx="156.0" cy="183.3" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00223872: E, t = 7.6261, E0 = 2.575e-05</title></g>
+<g><circle cx="166.0" cy="185.8" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00251189: E, t = 7.5272, E0 = 2.775e-05</title></g>
+<g><circle cx="176.0" cy="188.3" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00281838: E, t = 7.4282, E0 = 2.969e-05</title></g>
+<g><circle cx="186.0" cy="190.8" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00316228: E, t = 7.3292, E0 = 3.15e-05</title></g>
+<g><circle cx="196.0" cy="193.2" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00354813: E, t = 7.2302, E0 = 3.306e-05</title></g>
+<g><circle cx="206.0" cy="195.7" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00398107: E, t = 7.1312, E0 = 3.422e-05</title></g>
+<g><circle cx="216.0" cy="198.2" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00446684: E, t = 7.0322, E0 = 3.478e-05</title></g>
+<g><circle cx="226.0" cy="200.7" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00501187: E, t = 6.9332, E0 = 3.447e-05</title></g>
+<g><circle cx="236.0" cy="203.1" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00562341: E, t = 6.8342, E0 = 3.294e-05</title></g>
+<g><circle cx="246.0" cy="205.6" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00630957: E, t = 6.7352, E0 = 2.974e-05</title></g>
+<g><circle cx="256.0" cy="208.1" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00707946: E, t = 6.6362, E0 = 2.427e-05</title></g>
+<g><circle cx="266.0" cy="210.7" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00794328: E, t = 6.5301, E0 = 1.578e-05</title></g>
+<g><circle cx="276.0" cy="213.2" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.00891251: E, t = 6.4311, E0 = 3.289e-06</title></g>
+<g><circle cx="286.0" cy="215.7" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.01: E, t = 6.3321, E0 = -1.447e-05</title></g>
+<g><circle cx="296.0" cy="218.3" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0112202: E, t = 6.2261, E0 = -3.911e-05</title></g>
+<g><circle cx="306.0" cy="220.8" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0125893: E, t = 6.1271, E0 = -7.269e-05</title></g>
+<g><circle cx="316.0" cy="223.5" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0141254: E, t = 6.0210, E0 = -0.0001178</title></g>
+<g><circle cx="326.0" cy="226.1" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0158489: E, t = 5.9149, E0 = -0.0001779</title></g>
+<g><circle cx="336.0" cy="228.6" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0177828: E, t = 5.8160, E0 = -0.0002572</title></g>
+<g><circle cx="346.0" cy="231.3" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0199526: E, t = 5.7099, E0 = -0.0003611</title></g>
+<g><circle cx="346.2" cy="231.4" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.02: E, t = 5.7028, E0 = -0.0003635</title></g>
+<g><circle cx="356.0" cy="233.9" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0223872: E, t = 5.6038, E0 = -0.0004965</title></g>
+<g><circle cx="366.0" cy="236.7" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0251189: E, t = 5.4907, E0 = -0.0006722</title></g>
+<g><circle cx="376.0" cy="239.4" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0281838: E, t = 5.3846, E0 = -0.0008993</title></g>
+<g><circle cx="381.4" cy="241.0" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.03: E, t = 5.3210, E0 = -0.001049</title></g>
+<g><circle cx="386.0" cy="242.2" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0316228: E, t = 5.2715, E0 = -0.001192</title></g>
+<g><circle cx="396.0" cy="244.9" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0354813: E, t = 5.1654, E0 = -0.001568</title></g>
+<g><circle cx="406.0" cy="247.7" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0398107: E, t = 5.0523, E0 = -0.00205</title></g>
+<g><circle cx="406.4" cy="247.9" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.04: E, t = 5.0452, E0 = -0.002072</title></g>
+<g><circle cx="416.0" cy="250.7" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0446684: E, t = 4.9321, E0 = -0.002666</title></g>
+<g><circle cx="425.8" cy="253.5" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.05: E, t = 4.8189, E0 = -0.003435</title></g>
+<g><circle cx="426.0" cy="253.5" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0501187: E, t = 4.8189, E0 = -0.003453</title></g>
+<g><circle cx="436.0" cy="256.5" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0562341: E, t = 4.6987, E0 = -0.004458</title></g>
+<g><circle cx="441.6" cy="258.3" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.06: E, t = 4.6280, E0 = -0.00514</title></g>
+<g><circle cx="446.0" cy="259.5" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0630957: E, t = 4.5785, E0 = -0.005738</title></g>
+<g><circle cx="455.0" cy="262.4" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.07: E, t = 4.4654, E0 = -0.007189</title></g>
+<g><circle cx="456.0" cy="262.7" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0707946: E, t = 4.4512, E0 = -0.007367</title></g>
+<g><circle cx="466.0" cy="265.9" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0794328: E, t = 4.3240, E0 = -0.00944</title></g>
+<g><circle cx="466.6" cy="266.1" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.08: E, t = 4.3169, E0 = -0.009585</title></g>
+<g><circle cx="476.0" cy="269.1" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.0891251: E, t = 4.1967, E0 = -0.01208</title></g>
+<g><circle cx="476.8" cy="269.3" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.09: E, t = 4.1896, E0 = -0.01233</title></g>
+<g><circle cx="486.0" cy="272.4" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.1: E, t = 4.0623, E0 = -0.01543</title></g>
+<g><circle cx="494.3" cy="275.1" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.11: E, t = 3.9563, E0 = -0.01888</title></g>
+<g><circle cx="496.0" cy="275.8" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.112202: E, t = 3.9280, E0 = -0.01968</title></g>
+<g><circle cx="501.8" cy="277.7" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.12: E, t = 3.8502, E0 = -0.02268</title></g>
+<g><circle cx="506.0" cy="279.2" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.125893: E, t = 3.7936, E0 = -0.0251</title></g>
+<g><circle cx="508.8" cy="280.2" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.13: E, t = 3.7512, E0 = -0.02685</title></g>
+<g><circle cx="515.2" cy="282.3" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.14: E, t = 3.6663, E0 = -0.03138</title></g>
+<g><circle cx="516.0" cy="282.7" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.141254: E, t = 3.6522, E0 = -0.03197</title></g>
+<g><circle cx="521.2" cy="284.5" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.15: E, t = 3.5815, E0 = -0.03628</title></g>
+<g><circle cx="526.0" cy="286.2" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.158489: E, t = 3.5108, E0 = -0.04073</title></g>
+<g><circle cx="526.8" cy="286.6" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.16: E, t = 3.4966, E0 = -0.04155</title></g>
+<g><circle cx="532.1" cy="288.4" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.17: E, t = 3.4259, E0 = -0.04719</title></g>
+<g><circle cx="536.0" cy="289.8" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.177828: E, t = 3.3694, E0 = -0.05186</title></g>
+<g><circle cx="537.1" cy="290.1" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.18: E, t = 3.3552, E0 = -0.0532</title></g>
+<g><circle cx="541.8" cy="291.9" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.19: E, t = 3.2845, E0 = -0.0596</title></g>
+<g><circle cx="546.0" cy="293.3" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.199526: E, t = 3.2279, E0 = -0.06606</title></g>
+<g><circle cx="546.2" cy="293.5" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.2: E, t = 3.2209, E0 = -0.06639</title></g>
+<g><circle cx="550.4" cy="294.9" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.21: E, t = 3.1643, E0 = -0.07356</title></g>
+<g><circle cx="554.5" cy="296.3" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.22: E, t = 3.1077, E0 = -0.08113</title></g>
+<g><circle cx="556.0" cy="296.8" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.223872: E, t = 3.0865, E0 = -0.08416</title></g>
+<g><circle cx="558.3" cy="297.7" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.23: E, t = 3.0512, E0 = -0.08909</title></g>
+<g><circle cx="562.0" cy="299.0" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.24: E, t = 3.0017, E0 = -0.09746</title></g>
+<g><circle cx="565.6" cy="300.0" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.25: E, t = 2.9592, E0 = -0.1062</title></g>
+<g><circle cx="566.0" cy="300.2" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.251189: E, t = 2.9522, E0 = -0.1073</title></g>
+<g><circle cx="569.0" cy="301.1" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.26: E, t = 2.9168, E0 = -0.1154</title></g>
+<g><circle cx="572.3" cy="302.1" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.27: E, t = 2.8744, E0 = -0.125</title></g>
+<g><circle cx="575.4" cy="303.2" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.28: E, t = 2.8320, E0 = -0.1351</title></g>
+<g><circle cx="576.0" cy="303.4" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.281838: E, t = 2.8249, E0 = -0.1369</title></g>
+<g><circle cx="578.5" cy="304.1" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.29: E, t = 2.7966, E0 = -0.1455</title></g>
+<g><circle cx="581.4" cy="305.0" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.3: E, t = 2.7613, E0 = -0.1564</title></g>
+<g><circle cx="586.0" cy="306.4" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.316228: E, t = 2.7047, E0 = -0.175</title></g>
+<g><circle cx="596.0" cy="309.2" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.354813: E, t = 2.5915, E0 = -0.224</title></g>
+<g><circle cx="606.0" cy="311.9" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.398107: E, t = 2.4855, E0 = -0.2875</title></g>
+<g><circle cx="616.0" cy="314.3" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.446684: E, t = 2.3865, E0 = -0.3699</title></g>
+<g><circle cx="626.0" cy="316.6" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.501187: E, t = 2.2946, E0 = -0.4778</title></g>
+<g><circle cx="636.0" cy="318.8" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.562341: E, t = 2.2097, E0 = -0.6197</title></g>
+<g><circle cx="646.0" cy="320.9" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.630957: E, t = 2.1249, E0 = -0.8082</title></g>
+<g><circle cx="656.0" cy="322.6" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.707946: E, t = 2.0541, E0 = -1.061</title></g>
+<g><circle cx="666.0" cy="324.4" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.794328: E, t = 1.9834, E0 = -1.404</title></g>
+<g><circle cx="676.0" cy="326.0" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +0.891251: E, t = 1.9198, E0 = -1.875</title></g>
+<g><circle cx="686.0" cy="327.4" r="5.5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = +1: E, t = 1.8632, E0 = -2.533</title></g>
+<g><rect x="80.5" y="281.4" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.001: C, t = 3.4825, E0 = -1.69e-05</title></g>
+<g><rect x="90.5" y="283.9" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00112202: C, t = 3.3835, E0 = -1.918e-05</title></g>
+<g><rect x="100.5" y="286.4" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00125893: C, t = 3.2845, E0 = -2.181e-05</title></g>
+<g><rect x="110.5" y="289.0" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00141254: C, t = 3.1784, E0 = -2.484e-05</title></g>
+<g><rect x="120.5" y="291.9" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00158489: C, t = 3.0653, E0 = -2.832e-05</title></g>
+<g><rect x="130.5" y="294.7" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00177828: C, t = 2.9522, E0 = -3.235e-05</title></g>
+<g><rect x="140.5" y="297.9" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00199526: C, t = 2.8249, E0 = -3.702e-05</title></g>
+<g><rect x="150.5" y="301.4" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00223872: C, t = 2.6835, E0 = -4.244e-05</title></g>
+<g><rect x="160.5" y="305.3" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00251189: C, t = 2.5279, E0 = -4.876e-05</title></g>
+<g><rect x="170.5" y="308.8" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00281838: C, t = 2.3865, E0 = -5.615e-05</title></g>
+<g><rect x="180.5" y="312.0" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00316228: C, t = 2.2592, E0 = -6.481e-05</title></g>
+<g><rect x="190.5" y="314.7" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00354813: C, t = 2.1531, E0 = -7.499e-05</title></g>
+<g><rect x="200.5" y="316.8" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00398107: C, t = 2.0683, E0 = -8.701e-05</title></g>
+<g><rect x="210.5" y="318.9" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00446684: C, t = 1.9834, E0 = -0.0001012</title></g>
+<g><rect x="220.5" y="320.5" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00501187: C, t = 1.9198, E0 = -0.0001181</title></g>
+<g><rect x="230.5" y="322.1" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00562341: C, t = 1.8562, E0 = -0.0001383</title></g>
+<g><rect x="240.5" y="323.5" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00630957: C, t = 1.7996, E0 = -0.0001623</title></g>
+<g><rect x="250.5" y="324.9" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00707946: C, t = 1.7430, E0 = -0.0001912</title></g>
+<g><rect x="260.5" y="326.2" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00794328: C, t = 1.6935, E0 = -0.0002259</title></g>
+<g><rect x="270.5" y="327.2" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.00891251: C, t = 1.6511, E0 = -0.0002679</title></g>
+<g><rect x="280.5" y="328.3" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.01: C, t = 1.6087, E0 = -0.0003186</title></g>
+<g><rect x="290.5" y="329.3" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0112202: C, t = 1.5662, E0 = -0.0003802</title></g>
+<g><rect x="300.5" y="330.4" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0125893: C, t = 1.5238, E0 = -0.0004552</title></g>
+<g><rect x="310.5" y="331.3" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0141254: C, t = 1.4885, E0 = -0.0005467</title></g>
+<g><rect x="320.5" y="332.2" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0158489: C, t = 1.4531, E0 = -0.0006588</title></g>
+<g><rect x="330.5" y="333.1" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0177828: C, t = 1.4177, E0 = -0.0007961</title></g>
+<g><rect x="340.5" y="333.9" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0199526: C, t = 1.3824, E0 = -0.000965</title></g>
+<g><rect x="350.5" y="334.6" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0223872: C, t = 1.3541, E0 = -0.001173</title></g>
+<g><rect x="360.5" y="335.5" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0251189: C, t = 1.3188, E0 = -0.00143</title></g>
+<g><rect x="370.5" y="336.2" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0281838: C, t = 1.2905, E0 = -0.001747</title></g>
+<g><rect x="380.5" y="336.9" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0316228: C, t = 1.2622, E0 = -0.00214</title></g>
+<g><rect x="390.5" y="337.7" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0354813: C, t = 1.2339, E0 = -0.002627</title></g>
+<g><rect x="400.5" y="338.4" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0398107: C, t = 1.2056, E0 = -0.003232</title></g>
+<g><rect x="410.5" y="339.1" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0446684: C, t = 1.1773, E0 = -0.003984</title></g>
+<g><rect x="420.5" y="339.8" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0501187: C, t = 1.1490, E0 = -0.00492</title></g>
+<g><rect x="430.5" y="340.5" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0562341: C, t = 1.1208, E0 = -0.006085</title></g>
+<g><rect x="440.5" y="341.0" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0630957: C, t = 1.0996, E0 = -0.007539</title></g>
+<g><rect x="450.5" y="341.7" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0707946: C, t = 1.0713, E0 = -0.009353</title></g>
+<g><rect x="460.5" y="342.2" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0794328: C, t = 1.0501, E0 = -0.01162</title></g>
+<g><rect x="470.5" y="343.0" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.0891251: C, t = 1.0218, E0 = -0.01445</title></g>
+<g><rect x="480.5" y="343.5" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.1: C, t = 1.0006, E0 = -0.01799</title></g>
+<g><rect x="490.5" y="344.0" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.112202: C, t = 0.9793, E0 = -0.02242</title></g>
+<g><rect x="500.5" y="344.5" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.125893: C, t = 0.9581, E0 = -0.02797</title></g>
+<g><rect x="510.5" y="345.3" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.141254: C, t = 0.9298, E0 = -0.03492</title></g>
+<g><rect x="520.5" y="345.8" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.158489: C, t = 0.9086, E0 = -0.04363</title></g>
+<g><rect x="530.5" y="346.3" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.177828: C, t = 0.8874, E0 = -0.05456</title></g>
+<g><rect x="540.5" y="346.8" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.199526: C, t = 0.8662, E0 = -0.06829</title></g>
+<g><rect x="550.5" y="347.4" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.223872: C, t = 0.8450, E0 = -0.08555</title></g>
+<g><rect x="560.5" y="347.9" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.251189: C, t = 0.8238, E0 = -0.1073</title></g>
+<g><rect x="570.5" y="348.4" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.281838: C, t = 0.8026, E0 = -0.1346</title></g>
+<g><rect x="580.5" y="349.0" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.316228: C, t = 0.7814, E0 = -0.1692</title></g>
+<g><rect x="590.5" y="349.3" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.354813: C, t = 0.7672, E0 = -0.2129</title></g>
+<g><rect x="600.5" y="349.9" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.398107: C, t = 0.7460, E0 = -0.2685</title></g>
+<g><rect x="610.5" y="350.4" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.446684: C, t = 0.7248, E0 = -0.3393</title></g>
+<g><rect x="620.5" y="350.9" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.501187: C, t = 0.7036, E0 = -0.43</title></g>
+<g><rect x="630.5" y="351.3" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.562341: C, t = 0.6894, E0 = -0.547</title></g>
+<g><rect x="640.5" y="351.8" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.630957: C, t = 0.6682, E0 = -0.6988</title></g>
+<g><rect x="650.5" y="352.3" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.707946: C, t = 0.6470, E0 = -0.8978</title></g>
+<g><rect x="660.5" y="352.7" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.794328: C, t = 0.6329, E0 = -1.162</title></g>
+<g><rect x="670.5" y="353.2" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -0.891251: C, t = 0.6116, E0 = -1.516</title></g>
+<g><rect x="680.5" y="353.6" width="11.0" height="11.0" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>S15, A = -1: C, t = 0.5975, E0 = -2</title></g>
+<text x="686.0" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">S1.5 (symmetric, x_c = 1.5)</text>
+<circle cx="503.7" cy="60" r="4.5" fill="#1baf7a"/>
+<text x="487.7" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">O (one-sided, x_c = 3)</text>
+<circle cx="337.4" cy="60" r="4.5" fill="#eb6834"/>
+<text x="321.4" y="64.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">S (symmetric, x_c = 3)</text>
+<circle cx="171.0" cy="60" r="4.5" fill="#2a78d6"/>
+<circle cx="86.0" cy="112.5" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="94.4" y1="107.0" x2="126.0" y2="86.5" stroke="#0b0b0b" stroke-width="1"/>
+<text x="130.0" y="90.5" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="bold">O, A = +1e-3: t = 10.46 (the longest)</text>
+<text x="16.0" y="460.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">runs on rpi5-ubuntu (aarch64, 4 cores, shared)</text>
+<text x="16.0" y="446.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">second_window_graph.py at negative-mass b0f39d2  ·  map: second_window_map.csv (negative-mass-raw I42-rpi5/map.csv)</text>
+<a href="https://github.com/nmoinvaz/negative-mass"><text x="744" y="460" font-size="10" fill="#52514e" text-anchor="end" text-decoration="underline">github.com/nmoinvaz/negative-mass</text></a>
+</svg>
