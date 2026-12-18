@@ -20,6 +20,9 @@ physics is in [README.md](README.md) and the plan in [PLAN.md](PLAN.md). This se
   `start`), so a session restart cannot end them, and write their results incrementally.
 - **Memory.** Nothing stops or kills a process because of its memory use (Nathan, 2026-11-08). No stop condition
   triggers on memory, and a memory watcher only reports, on the issue.
+- **Windows scheduled tasks** made with `schtasks /create` stop after 72 h by default. A run that may be longer is
+  registered with negative-mass-raw `I114-win/register_task.ps1` (a trigger-less task with no execution time limit,
+  no stop on battery, one instance at a time; start it with `schtasks /run /tn <name>`). #114's l = 6 run took 78.4 h.
 
 ## How results are checked
 
