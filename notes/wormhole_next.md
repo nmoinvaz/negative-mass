@@ -183,6 +183,15 @@ is the direction of the difference.
 The consequence for the charge exponent is small: δ_Q(5) = 1.4224 here, against their 1.425 (0.2%). The coordinator
 decides whether to raise this with the authors. No public action has been taken.
 
+Update 2026-12-17 (#37, `wormhole_next/d5_faster_modes.md` section 9): the conjecture stays open. A planted test used six
+readings of MGM26's visual criterion, the −0.950 + iω mode in both parities and real-axis modes below −1, with relative
+amplitude r₀ at τ = −2 up to 1. A faster mode with r₀ of 0.03 to 0.2 moves the fitted μ to the window's upper edge at a
+favorable phase, in all six readings (**numerical evidence**, synthetic signals). The shift has both signs. For the
+readings that measure peaks the phase mean stays out of the window below r₀ = 0.89, so "inflates early peaks" holds for
+half of the phases. A mode
+below −1 does not reach the window if the fit starts at τ = 2. Deciding it needs the faster modes' amplitudes and phases
+in MGM26's evolution. Raw output: negative-mass-raw `I37-rpi5`.
+
 ### 1.5 Large D: is there a Proposition 5 for μ?
 
 CLD's Proposition 5 derives λ∞ = 2 (γ∞ = 1/2) from a symmetry of the D = ∞ inner equations: an s-translation combined
