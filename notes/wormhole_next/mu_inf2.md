@@ -5,7 +5,7 @@ Written before any estimator of §4 except the old one (C0) was run, on plants o
 [`../wormhole_next.md`](../wormhole_next.md) §6.4. `mu_inf.py` stays unchanged. The new code is
 [`mu_inf2.py`](mu_inf2.py).
 
-Design commit: *(filled in by the commit that follows this one)*
+Design commit: b3657a4 (the plants and the noise stage are in 6d14cbc and 6323c38, which run the old estimator only).
 
 Status of the result, whatever it is: *numerical evidence*. μ∞ = −1 stays a *conjecture*.
 
