@@ -197,3 +197,147 @@ to find the end of the region). The note then adds the dated update under the [G
 - The grid has finite steps (section 4); the late check covers one member in five at h = 0.01.
 - X = 28 bounds the time of the late check; a collapse after the end of the rectangle (diagonal t = 39.6) is not seen.
 - All numbers will be *numerical evidence*. A window's edge, if found, is a bracket until the bisection is run.
+
+## 12. Results (2026-12-17, rpi5-ubuntu; *numerical evidence*)
+
+**No second collapse window in any of the three families, at either h.** Every member with A < 0 collapses and every member
+with A > 0 expands. The only change of first-event fate lies between A = −1e−3 and A = +1e−3 (the static member A = 0 and
+the threshold p*ₕ = 1.19e−5 at h = 0.01, 2.97e−6 at h = 0.005 for S). Code: `second_window.py` (commit b0f39d2, design
+5ad02d4). Raw data and logs: negative-mass-raw `I42-rpi5/`. The numbers below are in `second_window_output.txt` and
+`second_window_map.csv`; the figure is `second_window.svg`.
+
+Reproduce the output file and the figure from this directory (`notes/wormhole_evolution`). Here `python3` is the
+project's Python with numpy, scipy and numba (`~/Source/negative-mass-venv314/bin/python`) and RAW is the raw clone:
+
+```
+RAW=~/Source/negative-mass-raw/I42-rpi5
+python3 second_window.py analyze --raw=$RAW --csv=second_window_map.csv > $RAW/analyze.log
+for m in drop_point drop_late shift_event flip_first; do echo "--- $m"
+  python3 second_window.py analyze --raw=$RAW --mutate=$m 2>&1 | grep -E '^(\[FAIL\]|analyze:|mutation)'
+done > $RAW/analyze_mutations.log
+{ echo "# controls (second_window.py controls)"; cat $RAW/controls/controls.log
+  echo "# mutations of the controls (second_window.py selftest)"; grep -E '^(===|selftest:)' $RAW/controls/selftest.log
+  echo "# analysis (second_window.py analyze)"; cat $RAW/analyze.log
+  echo "# mutations of the analysis (second_window.py analyze --mutate=NAME)"; cat $RAW/analyze_mutations.log
+} > second_window_output.txt
+python3 second_window_graph.py
+```
+
+`controls/controls.log` and `controls/selftest.log` are the logs of the runs of record in the raw folder (`controls`
+and `selftest`; the `controls` command is quoted in section 7); the commands above regenerate everything else from the
+stored scan and late records. The block was run as written and reproduces `analyze_mutations.log` byte for byte.
+
+### 12.1 Controls and mutations
+
+| set | checks | result |
+|---|---|---|
+| controls C1–C5, C7, P1–P5 (unmutated) | 11 | all pass |
+| `selftest`: 12 mutations on the controls | 12 | each fires the checks it targets |
+| `analyze`: A1–A4 per family (12) and A5 once, on S (1) | 13 | all pass |
+| `analyze --mutate=` drop_point, drop_late, shift_event, flip_first | 4 | each fires A1, A2, A3, A5 |
+
+### 12.2 Fate map (h = 0.005; the h = 0.01 rows differ by one cell in t at most, section 12.5)
+
+E = expansion first event, C = collapse first event; t is the time of the event cell (`threshold.point`'s T). E₀ is
+[SH02] (3.3) at x⁺ = 20 (section 3) and is h-independent; S and O have equal E₀ at equal A. All 150 members of each
+family are in `second_window_map.csv`.
+
+| A | E₀ (S, O) | S | O | E₀ (S1.5) | S1.5 |
+|---|---|---|---|---|---|
+| −1 | −6.098 | C, 2.627 | C, 2.733 | −2 | C, 0.598 |
+| −0.1 | −0.04791 | C, 3.002 | C, 3.150 | −0.01799 | C, 1.001 |
+| −0.01 | −0.000532 | C, 3.532 | C, 3.769 | −0.0003186 | C, 1.609 |
+| −0.001 | −1.057e−05 | C, 4.982 | C, 5.646 | −1.69e−05 | C, 3.483 |
+| +0.001 | 1.095e−06 | E, 9.868 | E, 10.462 | 1.356e−05 | E, 8.312 |
+| +0.01 | −0.0004157 | E, 7.881 | E, 8.482 | −1.447e−05 | E, 6.332 |
+| +0.05 | −0.01159 | E, 6.360 | E, 7.018 | −0.003435 | E, 4.819 |
+| +0.1 | −0.04714 | E, 5.618 | E, 6.297 | −0.01543 | E, 4.062 |
+| +0.3 | −0.4419 | E, 4.536 | E, 5.045 | −0.1564 | E, 2.761 |
+| +1 | −6.546 | E, 3.822 | E, 4.027 | −2.533 | E, 1.863 |
+
+E₀ does not set the fate; at the first threshold the sign of A separates the fates, not the sign of E₀. E₀ is negative at
+all 61 collapsing members of each family, and it is positive at only 2 of the 89 expanding members of S and O (A = 0.001,
+0.00112) and 20 of S1.5 (A up to 0.0089). E₀ is negative at every member with |A| ≥ 0.01. On the
+expanding side t falls with A at all 88 steps of each family (no bump near an edge); the diagnostic of section 6 (t above
+its neighbors' median by more than 0.5) found no member.
+
+### 12.3 Counts per family and h
+
+| family, h | members | C (A < 0) | E (A > 0) | window | h disagreement | late-collapse | unclassified |
+|---|---|---|---|---|---|---|---|
+| S, 0.01 and 0.005 | 150 | 61 | 89 | none | none | none | none |
+| O, 0.01 and 0.005 | 150 | 61 | 89 | none | none | none | none |
+| S1.5, 0.01 and 0.005 | 150 | 61 | 89 | none | none | none | none |
+
+Range scanned: |A| from 1e−3 to 1, 20 per decade on both signs, plus 0.01 steps from 0.01 to 0.30 on A > 0 (section 4).
+
+### 12.4 Late check
+
+Each family and h: 31 members (13 collapse-first, 18 expansion-first), chosen as in section 5 and checked at both h by the
+analysis (A2). No expansion-first member has a trapped cell after its expansion row, no collapse-first member has an
+anti-trapped cell with r ≥ 2 after its collapse row, and no stored value is non-finite.
+
+| h | trapped cells of a collapse-first member (min, max over the 13) | late trapped cells after an expansion (max) |
+|---|---|---|
+| 0.01 | 3192 (O) … 8620 (S1.5) | 0 |
+| 0.005 | 12838 (O) … 34700 (S1.5) | 0 |
+
+Time and memory: the summed per-member compute time is 44–67 s per family at h = 0.01 and 146–229 s at h = 0.005 for the
+scans, and 152–157 s and 641–657 s for the late checks (wall clock in section 12.8). Peak resident memory of the h = 0.005 late check
+was 3.9 GB, read from `ps` in the pilot and not recorded in a file (reported only; nothing stops on memory). One process, `nice -n 10`, load about 1.
+
+### 12.5 Discrepancies and observations
+
+1. **E₀ against #213.** [SH02] (3.3) at x⁺ = 20 gives −0.012122 at A = −0.05 (#213: −0.01212, the C2(c) bar ± 2e−5) and
+   −0.000416, −0.011587, −0.192276 at A = 0.01, 0.05, 0.2, against #213's −0.000494, −0.012236, −0.198737: smaller in
+   magnitude by 16 %, 5.3 % and 3.3 %. The two are not the same quantity (edge mass at x⁺ = 200 minus 1/(2r) against (3.3) at
+   x⁺ = 20), and C2(d) allowed 25 %. #213's "S(±0.05) have the same E₀" holds only approximately under (3.3): −0.011587
+   against −0.012122 (4.4 %).
+2. **p*ₕ across machines.** The bisection of S at h = 0.01 (control C3) gives lo = 1.1884163296e−05, hi = 1.1884163305e−05,
+   against #40's stored (dh610) 1.1884163359e−05 and 1.1884163368e−05: 6.4e−14 apart at both ends, inside the declared
+   1e−13 bar. Probably a cross-machine difference (rpi5 against dh610); not investigated.
+3. **Family O's collapse time between the two h.** In S and S1.5 t differs between h = 0.01 and 0.005 by at most one cell
+   (0.0106) at every member. In O it differs by more at 20 of 150 members: 19 on the collapse side from A = −0.0251 to
+   −0.00112 (up to 0.085 for A in [−0.0071, −0.0056]) and 0.0247 at A = +0.001. The two largest are 0.19 at A = −0.00251 and
+   0.18 at A = −0.00282, where the first trapped cell is at (j, i) = (348, 348) and (342, 343) at h = 0.01 and (669, 670) and
+   (659, 660) at h = 0.005. Fate and class agree at both h at every member and t is monotone in A at both. Cause not
+   investigated; the quantity is the time of the first trapped cell, not the class.
+4. **Design table against code.** `fate_flip` also fires C7 (the scan is compared with the flipped fate), so its row in
+   section 7 should read C1, C3, C4, C7. The checks A1–A5 and the mutations `drop_point`, `drop_late`, `shift_event`,
+   `flip_first` are in the code and not in section 7.
+5. **Non-finite detection.** The solver excises non-finite cells as dead cells, so the non-finite count (A4) is of stored
+   entries and a dead cell counts as neither trapped nor anti-trapped.
+
+### 12.6 Limits that stay
+
+- The three families are not [GGS09b]'s data (time-symmetric Cauchy data with a perturbed areal radius, section 1). The
+  absence of a window here neither confirms nor refutes theirs.
+- Not scanned: |A| < 1e−3 (the range between p*ₕ and 1e−3 included) and |A| > 1. A window narrower than the grid step
+  (12 % on the log grid, 0.01 on the linear part) would be missed.
+- The late check covers 31 of 150 members per family and h. A collapse after the end of the rectangle (diagonal t = 39.6) is
+  not seen; the longest first event is t = 10.5.
+- The identification question of the task (stable manifold of another static member, or not static) does not arise: no
+  window, so no edge, no stall state to fit. Bisections and `throat_locus.py` fits were not run.
+
+### 12.7 What a test of [GGS09b]'s own data needs
+
+- Their data: time-symmetric Cauchy data with c̄_pert = c̄_static + ε_c e^{−(x−x_c)²/σ_c²}, σ_c = 0.5, x_c = 0 (TeX lines
+  445–458, 1138–1145), solved for the constraint, in the same gauge (their λ = 0 and 1) or converted to characteristic data
+  on a slice that crosses the throat.
+- Steps of 0.01 in ε_c from +0.1 to −0.1, to reproduce the three regions of their figure (collapse above 0, expansion in
+  [−0.04, 0), collapse in [−0.09, −0.05]), then a scan below −0.09 to find where the collapse region ends.
+- A bisection of the edge near −0.05 and the lifetime against ln(1/|ε_c − ε*|), which they did not do (line 1146 on).
+
+### 12.8 The runs of record
+
+The scans and the late checks ran as twelve jobs of one queue, one process at a time (`nice -n 10`, `OMP_NUM_THREADS=1`), from this
+directory, with the launcher `launch_I42.sh` in the raw folder. One job is, for each family F in S, O, S15 and each h in
+0.01, 0.005:
+
+```
+python3 second_window.py scan --fam=F --h=h --raw=$RAW
+python3 second_window.py late --fam=F --h=h --raw=$RAW
+```
+
+Wall clock on rpi5-ubuntu, 2026-12-17 19:36 to 20:31 (`logs/queue.log`), per family: scans 59 to 81 s at h = 0.01 and 169 to
+253 s at h = 0.005; late checks 153 to 158 s at h = 0.01 and 641 to 659 s at h = 0.005.
