@@ -253,9 +253,11 @@ Read for #60 on 2026-11-13. Journal data checked against INSPIRE, arXiv identifi
   are asymptotically flat have E_ADM = 0, P_ADM ≠ 0 in general, and p_ADM = 0 for Alcubierre. Theorem IV.20: with the
   DEC such a drive is Minkowski. No spinor argument.
 - **Frauendiener, Nester & Szabados 2011**, arXiv:1105.5008, CQG 28, 185004. The 2-spinor Witten operator is the
-  intrinsic Dirac operator plus ½(tr K)t (Eq. 2.1), so only tr K enters. On maximal, intrinsically flat slices the
-  constant spinors solve the Witten equation (conformally constant ones on maximal conformally flat slices). Studies
-  boundary conditions for nowhere-vanishing solutions. Nothing on tr K ≠ 0.
+  intrinsic Dirac operator plus ½χ_F t (Eq. 2.1), with χ_F = −tr K in these notes' convention (#76), so only tr K
+  enters. That constant spinors solve the Witten equation on maximal, intrinsically flat slices follows from Eq. 2.1
+  (conformally constant ones on maximal conformally flat slices). Sec. 1 only says the frame gauge condition "is
+  expected to yield a constant spinor field" there; the explicit treatment (Secs. 3.1, 3.2, 4) is for intrinsically
+  and extrinsically flat 3-space. Studies boundary conditions for nowhere-vanishing solutions. Nothing on tr K ≠ 0.
 - **Frank & Loss 2022**, arXiv:2201.03610 (JEMS 28, 305 (2026) *(unverified)*). Zero modes of γ·(−i∇ − A)ψ = 0 on ℝ^d.
   They recall the standard argument (Sobolev, Hölder, diamagnetic inequality) that ψ ≢ 0 needs ‖A‖²_{L^d} ≥ S_d, and
   prove the sharp ‖A‖²_{L^d} ≥ d S_d/(d − 2), which is 3S₃ in three dimensions (Theorem 1). Remark 4 extends it to

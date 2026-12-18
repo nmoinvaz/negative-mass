@@ -57,7 +57,7 @@ with lapse 1, shift β_x = −v f and K_ij = ½(∂_iβ_j + ∂_jβ_i). It is th
    This is the standard smallness argument that [FL22] recall for zero modes of γ·(−i∇ − A), with the diamagnetic
    inequality in the place of Kato's. So κ_K < 1 gives a unique Witten spinor in the class ε − ε₀ ∈ Ḣ¹, and D̃ has
    no kernel in Ḣ¹. Only tr K enters. For tr K = 0 (a maximal slice, as in Natário's zero-expansion drive [Nat02])
-   ε = ε₀ is exact, as [FNS11] (Secs. 1 and 2.1) state for maximal, intrinsically flat slices. For the tanh profile,
+   ε = ε₀ is exact; on maximal, intrinsically flat slices this follows from [FNS11] Eq. 2.1. For the tanh profile,
    ‖tr K‖_{L³} ∝ v, and κ_K = 1 at v_c = 3.745, 2.471, 1.562 and 0.985 for σR = 2, 4, 8 and 16 (thin walls:
    v_c ≈ 2√S (15/(2πR²σ²))^{1/3}). The contraction says nothing beyond v_c. #63 ([frank_loss.md](frank_loss.md))
    extends existence and uniqueness with [FL22] to κ_K < √3, and beyond it to every real v outside a discrete set,

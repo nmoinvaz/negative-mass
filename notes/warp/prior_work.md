@@ -91,7 +91,8 @@ Sobolev constant S = 3(π/2)^{4/3}, the map ψ ↦ −D⁻¹(½ tr K γ⁰(ε₀
 
 What prior work has.
 - That only tr K enters the Witten operator, in two-spinor form: [FNS11] Eq. 2.1. That constant spinors solve the
-  Witten equation on maximal, intrinsically flat slices: [FNS11] Secs. 1 and 2.1.
+  Witten equation on maximal, intrinsically flat slices follows from [FNS11] Eq. 2.1; the paper's explicit treatment
+  of constant spinors (Secs. 3.1, 3.2, 4) is for intrinsically and extrinsically flat 3-space.
 - The analytic core: [FL22] recall as standard that a zero mode of γ·(−i∇ − A) needs ‖A‖²_{L³} ≥ S₃, by the Sobolev,
   Hölder and diamagnetic inequalities, which is the estimate behind κ_K < 1 with S₃ = S. They prove the sharp
   ‖A‖²_{L³} ≥ 3S₃ (Theorem 1), and Remark 4 extends it to any ψ ∈ L³ with |γ·∇ψ| ≤ |A||ψ|.
