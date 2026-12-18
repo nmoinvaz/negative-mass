@@ -1,0 +1,52 @@
+data: 11 records, D = [16.76, 20.0437, 30.0688, 45.0507, 52.0414, 55.0351, 58.006, 60.002, 67.0115, 68.5, 70.5]
+
+the old estimator's nine fits (terms to 1/n^k, from the record `start`) on its own planted T1 models (unweighted 5-term fits to the real data, L held, no noise):
+  L0 -1.00: midpoint -1.00566 half-range 0.01052; max residual of the plant to the data 7.2e-06
+      k2/D17:-1.0162  k2/D20:-1.0088  k2/D30:-1.0010  k3/D17:-0.9951  k3/D20:-0.9954  k3/D30:-0.9975  k4/D17:-0.9956  k4/D20:-0.9987  k4/D30:-0.9996
+      free 5-term fit -1.000000, free 6-term fit -1.000000
+  L0 -0.98: midpoint -0.99883 half-range 0.01734; max residual of the plant to the data 1.8e-04
+      k2/D17:-1.0162  k2/D20:-1.0087  k2/D30:-1.0010  k3/D17:-0.9951  k3/D20:-0.9952  k3/D30:-0.9884  k4/D17:-0.9951  k4/D20:-0.9845  k4/D30:-0.9815
+      free 5-term fit -0.980000, free 6-term fit -0.980000
+  L0 -1.02: midpoint -1.00643 half-range 0.01121; max residual of the plant to the data 1.7e-04
+      k2/D17:-1.0162  k2/D20:-1.0088  k2/D30:-1.0010  k3/D17:-0.9952  k3/D20:-0.9956  k3/D30:-1.0065  k4/D17:-0.9962  k4/D20:-1.0128  k4/D30:-1.0176
+      free 5-term fit -1.020000, free 6-term fit -1.020000
+
+how far apart the three T1 models are (weighted by the noise model, so in sigma units), and how large the misfit is when one is fitted with the limit of another held (5 terms):
+  model -0.98 fitted with limit -1.00: max |residual| 4.27e-04, max |residual|/sigma 446.8, chi^2 6.7e+05
+  model -0.98 fitted with limit -1.02: max |residual| 8.54e-04, max |residual|/sigma 893.7, chi^2 2.68e+06
+  model -1.00 fitted with limit -0.98: max |residual| 4.27e-04, max |residual|/sigma 446.8, chi^2 6.7e+05
+  model -1.00 fitted with limit -1.02: max |residual| 4.27e-04, max |residual|/sigma 446.8, chi^2 6.7e+05
+  model -1.02 fitted with limit -0.98: max |residual| 8.54e-04, max |residual|/sigma 893.7, chi^2 2.68e+06
+  model -1.02 fitted with limit -1.00: max |residual| 4.27e-04, max |residual|/sigma 446.8, chi^2 6.7e+05
+
+the plants (residual of each to the real data):
+  T1r@-0.98    max |resid| 4.37e-04  max |resid|/sigma    473.8
+  T1r@-1.00    max |resid| 1.30e-05  max |resid|/sigma     26.9
+  T1r@-1.02    max |resid| 4.17e-04  max |resid|/sigma    419.9
+  T2r@-0.98    max |resid| 3.02e-04  max |resid|/sigma    306.9
+  T2f+@-0.98   max |resid| 1.12e-03  max |resid|/sigma   3521.6
+  T2f-@-0.98   max |resid| 1.12e-03  max |resid|/sigma   3525.4
+  T2r@-1.00    max |resid| 6.24e-05  max |resid|/sigma     89.0
+  T2f+@-1.00   max |resid| 2.68e-04  max |resid|/sigma   1624.1
+  T2f-@-1.00   max |resid| 2.67e-04  max |resid|/sigma   1620.2
+  T2r@-1.02    max |resid| 1.77e-04  max |resid|/sigma    133.5
+  T2f+@-1.02   max |resid| 1.66e-03  max |resid|/sigma   6769.8
+  T2f-@-1.02   max |resid| 1.65e-03  max |resid|/sigma   6765.9
+  T4r@-0.98    max |resid| 4.02e-04  max |resid|/sigma    423.6
+  T4f+@-0.98   max |resid| 1.12e-03  max |resid|/sigma   3524.8
+  T4f-@-0.98   max |resid| 1.12e-03  max |resid|/sigma   3522.3
+  T4r@-1.00    max |resid| 2.40e-05  max |resid|/sigma     45.8
+  T4f+@-1.00   max |resid| 2.67e-04  max |resid|/sigma   1620.9
+  T4f-@-1.00   max |resid| 2.67e-04  max |resid|/sigma   1623.4
+  T4r@-1.02    max |resid| 3.54e-04  max |resid|/sigma    332.0
+  T4f+@-1.02   max |resid| 1.65e-03  max |resid|/sigma   6766.6
+  T4f-@-1.02   max |resid| 1.66e-03  max |resid|/sigma   6769.1
+  T5r@-0.98    max |resid| 3.33e-04  max |resid|/sigma    341.3
+  T5f+@-0.98   max |resid| 1.12e-03  max |resid|/sigma   3524.6
+  T5f-@-0.98   max |resid| 1.12e-03  max |resid|/sigma   3522.4
+  T5r@-1.00    max |resid| 5.04e-05  max |resid|/sigma     76.4
+  T5f+@-1.00   max |resid| 2.67e-04  max |resid|/sigma   1621.1
+  T5f-@-1.00   max |resid| 2.67e-04  max |resid|/sigma   1623.2
+  T5r@-1.02    max |resid| 2.32e-04  max |resid|/sigma    189.9
+  T5f+@-1.02   max |resid| 1.65e-03  max |resid|/sigma   6766.8
+  T5f-@-1.02   max |resid| 1.66e-03  max |resid|/sigma   6768.9
