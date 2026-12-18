@@ -180,8 +180,8 @@ mode at −0.950 + iω flips sign every half period and still looks periodic ove
 mode lies below −1.0. Either kind inflates early peaks, and equalizing the peaks then pulls the fitted μ downward, which
 is the direction of the difference.
 
-The consequence for the charge exponent is small: δ_Q(5) = 1.4224 here, against their 1.425 (0.2%). The coordinator
-decides whether to raise this with the authors. No public action has been taken.
+The consequence for the charge exponent is small: δ_Q(5) = 1.4224 here, against their 1.425 (0.2%). It is not raised
+with the authors (owner's decision, 2026-12-17); the difference is recorded here only.
 
 Update 2026-12-17 (#37, `wormhole_next/d5_faster_modes.md` section 9): the conjecture stays open. A planted test used six
 readings of MGM26's visual criterion, the −0.950 + iω mode in both parities and real-axis modes below −1, with relative
