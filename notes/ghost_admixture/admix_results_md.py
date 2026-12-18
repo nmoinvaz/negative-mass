@@ -35,6 +35,25 @@ def main():
         tb, rt = r["tb_first_last"], r["ratio_first_last"]
         print(f"| {r['B']:g} | {r['dx']:g} | {fp['slope']:.4f} | {fp['err']:.4f} | {fp['decades']:.2f} | {fr['slope']:+.4f} ± "
               f"{fr['err']:.4f} | {tb[0]:+.4f}, {tb[1]:+.4f} | {rt[0]:.4f}, {rt[1]:.4f} | {r['tpp_signs']} |")
+    print()
+    print("| B | dx | p* - p*(B=0) | (p* - p*(B=0)) / B² | γ(B) - γ(0) | runs in common | Δ(B) - Δ(0) | triple 2 | triple 3 |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    base = {r["dx"]: r for r in res if r["B"] == 0}
+    for r in res:
+        b0 = base.get(r["dx"])
+        if r["B"] == 0 or b0 is None:
+            continue
+        pairs = paired_runs(r, b0)
+        m = [sum(p[0][k] - p[1][k] for p in pairs) / len(pairs) for k in (2, 3, 4)] if pairs else [float("nan")] * 3
+        print(f"| {r['B']:g} | {r['dx']:g} | {r['pstar'] - b0['pstar']:.9f} | {(r['pstar'] - b0['pstar']) / r['B'] ** 2:.4f} "
+              f"| {r['gamma_curv_periodic']['gamma'] - b0['gamma_curv_periodic']['gamma']:+.5f} | {len(pairs)} "
+              f"| {m[0]:+.4f} | {m[1]:+.4f} | {m[2]:+.4f} |")
+
+
+def paired_runs(r, b0):
+    """The runs of r and of b0 at the same side and delta, as (run of r, run of b0); a run is (side, delta, Delta, t2, t3, n)."""
+    key = {(z[0], round(z[1], 12)): z for z in b0["Delta_runs"]}
+    return [(z, key[(z[0], round(z[1], 12))]) for z in r["Delta_runs"] if (z[0], round(z[1], 12)) in key]
 
 
 if __name__ == "__main__":
