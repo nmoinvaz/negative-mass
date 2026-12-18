@@ -1,0 +1,24 @@
+data: 11 records, D = [16.76, 20.0437, 30.0688, 45.0507, 52.0414, 55.0351, 58.006, 60.002, 67.0115, 68.5, 70.5]
+D <= 60 about its own degree-5 polynomial in 1/n (8 points, 2 degrees of freedom):
+    D =  16.7600  residual +1.50e-11
+    D =  20.0437  residual -7.99e-11
+    D =  30.0688  residual +8.02e-10
+    D =  45.0507  residual -1.86e-08
+    D =  52.0414  residual +8.65e-08
+    D =  55.0351  residual -5.60e-08
+    D =  58.0060  residual -7.76e-08
+    D =  60.0020  residual +6.50e-08
+D >= 45 about the degree-4 polynomial fitted to them (8 points, 3 degrees of freedom):
+    D =  45.0507  residual +1.75e-08
+    D =  52.0414  residual -2.49e-07
+    D =  55.0351  residual +2.25e-07
+    D =  58.0060  residual +3.65e-07
+    D =  60.0020  residual -1.55e-08
+    D =  67.0115  residual -5.64e-06
+    D =  68.5000  residual +7.97e-06
+    D =  70.5000  residual -2.68e-06
+the three highest D about a degree-3 polynomial fitted to D >= 45: -5.8e-06, +7.9e-06, -2.6e-06
+the three highest D about a degree-5 polynomial fitted to D >= 45: -6.0e-06, +7.4e-06, -2.2e-06
+the three highest D about a degree-6 polynomial fitted to all: -5.8e-06, +7.9e-06, -2.6e-06
+model NOISE_LO 1.0e-07 must lie in [8.65e-08, 1.73e-07], NOISE_HI 8.0e-06 in [7.97e-06, 1.59e-05] (it bounds the largest residual and is at most twice it)
+PASS  the data give the noise model's two constants
