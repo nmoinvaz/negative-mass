@@ -619,3 +619,24 @@ Reported, not fixed.
   was found; the answer to C is "not found in the lists searched".
 - **Type I terminology.** PDE-blowup papers use "type I" and "type II" the other way round (Discrepancies, item 7).
 - **Web.** Web search results are leads, not sources. Every paper used was fetched from arxiv.org or INSPIRE and read.
+
+## Review (coordinator, 2026-12-17)
+
+Merged as d630573 from `wip/i44-types-across-d` 3737b66: five commits under the project's usual author, the files the
+task names. The plan commit a9312f7 (20:43) precedes the note (21:36) and the checker. 4ac4010's title is 74 characters.
+
+Rerun on the Mac from the repository root, against the raw folder at 0caf996f3 (no `--papers`: the sources are on the
+runner's machine only, so C2 and the two mutations that need them were not rerun):
+
+| command | where | exit | result |
+|---|---|---|---|
+| `types_across_d44.py --raw <RAW>/I44-rpi5` | branch tip | 0 | PASS |
+| the same `--selftest` | branch tip | 0 | 18 mutations fire, 2 skipped (need `--papers`) |
+| `types_across_d44.py --raw <RAW>/I44-rpi5` | main after the merge | 1 | G1 fails, numstat 9 0 |
+
+G1 diffed the working tree's `notes/critical_ghost.md` against the plan commit, so #42's eight lines, merged first, made
+it fail on main. The cause is known and is not in #44's work. G1 now diffs the plan commit against 3737b66, the commit
+that made #44's edit, and also requires that line to be in the current file (970399c). On main the run
+then passes, its other lines equal the branch-tip run, `--mutate=ghostedit` fires G1, `--selftest` passes, and deleting
+the line from a scratch copy fires G1. `types_across_d44_output.txt` is the runner's run at 3737b66, with `--papers`;
+only G1's label differs from what the checker prints now.
