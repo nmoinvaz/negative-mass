@@ -1197,3 +1197,309 @@ claim is made for anything in `wormhole_largeD/one_mode.md`.
 - *Unavailable.* Amann–Quittner, J. Math. Phys. 36, 4553 (1995), DOI 10.1063/1.530907: HTTP 403, tried once. Weidmann, Lecture
   Notes in Math. 1258, and Simon (in *Sturm–Liouville Theory*, 2005): Springer landing pages only. Kleihaus–Kunz, "Rotating
   Wormholes", Fundam. Theor. Phys. 189, 35 (2017): abstract only. All *(unverified)* beyond their records.
+
+## Type I and type II exponents across D (#44)
+Read 2026-12-17 local (2026-12-18 UTC in the raw files). The record with the 74 queries, 16 citation trails, the claim
+table and the answers is `novelty/types_across_d44.md`; `novelty/types_across_d44.py` checks it. This section is the
+short form, one entry per work in that note's closest-works table. TeX sources were downloaded outside both repositories
+and their sha256 sums are in negative-mass-raw `I44-rpi5/sha256_sources.txt`. "Contains" and "Does not contain" refer to
+the question of #44 (a type I and a type II exponent across D, a threshold type that changes with D, a wormhole rate
+beside γ(D)); the quoted fragments are claim ids of the note's table. No novelty claim is made for anything here.
+- **[SL05] Sarbach & Lehner 2004**, "Critical bubbles and implications for critical black strings", Phys.Rev.D 71 026002
+  (2005), arXiv:hep-th/0407265 (INSPIRE 655519).
+  Read: the arXiv TeX source for #44 (tier 2).
+  - **Contains.** A type I lifetime law for critical bubbles in q + 3 dimensions: τ/R₀ ≃ −Γ ln of the distance to the
+    critical parameter, Γ = 1/Ω, one unstable mode, Ω a function of q only, Ω ≃ q^1/2 for large q.
+  - **Does not contain.** A type II exponent, a Choptuik exponent or a self-similar solution (Choptuik appears once, in
+    the acknowledgments). Ω is in units of R₀.
+  - Evidence: C67 bub_pert.tex:85: `remains close to the static one obeys the relation $\tau/R_0 \simeq -`; C31
+    bub_pert.tex:180: `dimensionless growth rate $\Omega$ does not depend on the parameter`; C32 bub_pert.tex:187:
+    `$\Gamma = 1/\Omega$`; C33 bub_pert.tex:192: `$\Omega \simeq q^{1/2}$`; A08 1 lines match
+    `Choptuik|self-similar|type[ ~-]?II\b`.
+- **[GHMG25] Gundlach et al. 2025**, "Critical Phenomena in Gravitational Collapse", arXiv:2507.07636 (INSPIRE 2944628).
+  Read: the arXiv TeX source for #44 (tier 2).
+  - **Contains.** A table of the type of threshold per model and per dimension (perfect fluid: 2+1 type I, 4+1 to 6+1
+    type II; real scalar field: 2+1 type II); cites SL05 for type I in q + 3 dimensions.
+  - **Does not contain.** Exponents in the table, a comparison across D, a statement that the type changes with D. The
+    2+1 fluid row is type I only.
+  - Evidence: C08 critphen_lrr_maintext.tex:2071: `\citet{SarbachLehner} find type~I critical behaviour in`; C09
+    critphen_lrr_maintext.tex:2100: `-- in 2+1 & I & \citep{BouGun21a, BouGun21b}`; C10 critphen_lrr_maintext.tex:2104:
+    `-- in 4+1, 5+1, 6+1 & II`; C11 critphen_lrr_maintext.tex:3426: `existence and type of blowup depend on
+    dimensionless parameters and on`; C68 critphen_lrr_maintext.tex:2157: `-- 2+1 & II & \citep{PretoriusChoptuik,
+    HusainOlivier, JalGun15, JalGun17}`.
+- **[LRR07] Gundlach & Martin-Garcia 2007**, "Critical phenomena in gravitational collapse", Living Rev.Rel. 10 5
+  (2007), arXiv:0711.4620 (INSPIRE 768973).
+  Read: the arXiv TeX source for #44 (tier 2).
+  - **Contains.** The type I lifetime law; both types treated; γ at 5+1 (0.424), at 4+1 (0.4131, and the holographic
+    prediction 0.409552) and numerical γ and Δ up to D = 14.
+  - **Does not contain.** A type I quantity at more than one D, or a comparison of a type I rate with γ(D). Calls the
+    0.424 "mass scaling".
+  - Evidence: C01 critreview4.tex:485: `{1\over \lambda_0} \ln|p-p_*|`; C02 critreview4.tex:1515: `both type I and type
+    II critical collapse in the spherical`; C03 critreview4.tex:1634: `with a DSS critical solution and mass scaling
+    with $\gamma\simeq`; C04 critreview4.tex:1635: `0.424$. Birukou et al`; C05 critreview4.tex:1645: `$\gamma=0.4131\pm
+    0.0001$`; C06 critreview4.tex:1649: `which had predicted $\gamma=0.409552$`; C07 critreview4.tex:1656: `noninteger
+    dimension up to 14`.
+- **[DEPPE12] Deppe et al. 2012**, "Critical Collapse in Einstein-Gauss-Bonnet Gravity in Five and Six Dimensions",
+  Phys.Rev.D 86 104011 (2012), arXiv:1208.5250 (INSPIRE 1182044).
+  Read: the arXiv TeX source for #44 (tier 2).
+  - **Contains.** Einstein–Gauss–Bonnet scalar collapse at D = 5 and 6: a radius gap at D = 5, "suggestive of a first
+    order transition", and none at D = 6, tied to the dimensionful Gauss–Bonnet parameter.
+  - **Does not contain.** A lifetime law or any type I exponent; any D other than 5 and 6.
+  - Evidence: C51 GB_Numerical_v2.tex:153: `qualitatively different in five and six dimensions`; C52
+    GB_Numerical_v2.tex:153: `suggestive of a first order transition`; C53 GB_Numerical_v2.tex:551: `A radius gap is not
+    unexpected given the presence of the dimensionful GB parameter`; C54 GB_Numerical_v2.tex:617: `In 6D things are
+    different. There is no evidence of a radius gap`.
+- **[FL21] Bourg & Gundlach 2021**, "Critical collapse of a spherically symmetric ultrarelativistic fluid in 2+1
+  dimensions", Phys.Rev.D 103 124055 (2021), arXiv:2104.11940 (INSPIRE 1860805).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** One model with both types: the 2+1 perfect fluid is type I for κ ≲ 0.42 and type II for κ ≳ 0.43; its
+    type II solution is quasistatic, not self-similar.
+  - **Does not contain.** Any D other than 2+1.
+  - Evidence: C40 2+1_spherical_fluid.tex:35: `type~II critical phenomena`; C41 2+1_spherical_fluid.tex:39: `for
+    $\kappa\lesssim 0.42$`; C42 2+1_spherical_fluid.tex:41: `solution is not self-similar (as in higher dimensions),
+    but`.
+- **[FL21B] Bourg & Gundlach 2021**, "Critical collapse of an axisymmetric ultrarelativistic fluid in 2+1 dimensions",
+  Phys.Rev.D 104 104017 (2021), arXiv:2108.03643 (INSPIRE 1902065).
+  Read: title and abstract only, from the INSPIRE record (tier 3).
+  - **Contains.** The rotating 2+1 fluid: type I for κ ≲ 0.42.
+  - **Does not contain.** Any D other than 2+1.
+  - Evidence: B03 abstract of INSPIRE 1902065: `for κ≲0.42, the critical phenomena are type I`.
+- **[LD26] Wu 2026**, "Quantum critical collapse in the large $D$ limit", arXiv:2610.20705 (INSPIRE 3215465).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Quantum critical collapse at large D: the mass exponent γ = (D − 3)γ_L, a quantum Lyapunov exponent
+    ω_q = D − 2 and a "Type I-like" feature, beside classical type II.
+  - **Does not contain.** A classical type I rate, or a table of both exponents against D.
+  - Evidence: C44 final_paper.tex:385: `\omega_q=D-2`; C45 final_paper.tex:520: `Type I instead has a stationary or
+    time-periodic`; C46 final_paper.tex:524: `This is the Type I-like`; C47 final_paper.tex:710: `\gamma=(D-3)\gamma_L`;
+    C48 final_paper.tex:714: `The mass exponent $\gamma$ equals the length exponent only in 4d.`.
+- **[QC25] Tomašević & Wu 2025**, "Unveiling horizons in quantum critical collapse", JHEP 04 151 (2026),
+  arXiv:2509.03584 (INSPIRE 2966695).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Says that whether quantum critical collapse remains type II, goes to type I with a mass gap or has new
+    features "remains under debate".
+  - **Does not contain.** A comparison across D; an exponent.
+  - Evidence: C43 Draft_long.tex:381: `remains under debate`.
+- **[K05] Kol 2005**, "Choptuik scaling and the merger transition", JHEP 10 017 (2006), arXiv:hep-th/0502033 (INSPIRE
+  676109).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Type II across D at the merger transition: Δ and γ (4d 3.45 and 0.374, 6d 3.03 and 0.424), M_BH ≃ (p −
+    p*)^γ, D* = 10, a call to study various D.
+  - **Does not contain.** Type I, a mass gap or a lifetime.
+  - Evidence: C25 scaling.tex:91: `studying various space-time dimensions $D$ for both systems is`; C26 scaling.tex:94:
+    `critical dimension $D^*=10$`; C27 scaling.tex:532: `M_{BH} \simeq (p-p_*)^\gamma`; C28 scaling.tex:534: `\gamma
+    \simeq 0.374`; C29 scaling.tex:969: `\room {\bf 4d} & 3.45 & 0.374`; C30 scaling.tex:971: `\room {\bf 6d} & 3.03 &
+    0.424`; A04 0 lines match `type[ ~-]?(I|1|one)\b|mass gap|massive|soliton|lifetime|wormhole|boson`.
+- **[SO05] Sorkin & Oren 2005**, "On Choptuik's scaling in higher dimensions", Phys.Rev.D 71 124005 (2005),
+  arXiv:hep-th/0502034 (INSPIRE 676110).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Type II γ(D) for D ≤ 11 with an extrapolated extremum in 11 ≤ D ≤ 13; γ as a length exponent.
+  - **Does not contain.** Type I, a mass gap or a lifetime.
+  - Evidence: C22 ChoptuikD2.tex:200: `define such that the dimension of length is $[length]\propto`; C23
+    ChoptuikD2.tex:204: `decrease in $\gamma$ for $D=11$ but we can not definitely determine`; C24 ChoptuikD2.tex:211:
+    `between $11\leq D\leq 13$`; A06 0 lines match `type[ ~-]?(I|1|one)\b|mass
+    gap|massive|soliton|lifetime|wormhole|boson`.
+- **[BPBKH05] Bland et al. 2005**, "Dimension-dependence of the critical exponent in spherically symmetric gravitational
+  collapse", Class.Quant.Grav. 22 5355 (2005), arXiv:gr-qc/0507088 (INSPIRE 687871).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Type II γ(D), 3.5 ≤ D ≤ 14, the fit 0.466(1 − e^(−0.408 D)), a second fit 0.4727 − 1.527/(D − 3), no
+    maximum near D = 11.
+  - **Does not contain.** Type I, a mass gap or a lifetime.
+  - Evidence: C15 aug29.tex:68: `0.466(1-e^{-0.408 D})`; C16 aug29.tex:455: `near 0.466`; C17 aug29.tex:461: `with
+    $A\sim B\sim 0.466$ and $C\sim 0.408$`; C18 aug29.tex:471: `we do not observe the maximum for the critical exponent
+    near $D=11$`; C19 aug29.tex:477: `\beq \gamma = 0.4727 - \left({1.527\over D-3}\right)`; A03 0 lines match `type[
+    ~-]?(I|1|one)\b|mass gap|massive|soliton|lifetime|wormhole|boson`; B06 abstract of INSPIRE 687871: `γ ~ 0.467(1 −
+    e−0.408D)`.
+- **[GCD99] Garfinkle et al. 1999**, "Choptuik scaling in six-dimensions", Phys.Rev.D 60 104007 (1999),
+  arXiv:gr-qc/9908044 (INSPIRE 505541).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Type II at D = 6; mass M ∝ (p − p*)^((n − 3)γ).
+  - **Does not contain.** Type I, a mass gap or a lifetime.
+  - Evidence: C58 ndimchop.tex:108: `scales as $(p - p*)^{(n-3)\gamma}$`; A02 0 lines match `type[ ~-]?(I|1|one)\b|mass
+    gap|massive|soliton|lifetime|wormhole|boson`.
+- **[BHKVO02] Birukou et al. 2002**, "Scalar field collapse in any dimension", Phys.Rev.D 65 104036 (2002),
+  arXiv:gr-qc/0201026 (INSPIRE 581516).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Scalar collapse in any D; says in words that two types of behavior are observed near the transition.
+  - **Does not contain.** The words "type I" (A05 = 0); an exponent for the second behavior.
+  - Evidence: C63 nd5.tex:97: `Two types of behaviour are observed close to`; A05 0 lines match `type[
+    ~-]?(I|1|one)\b|mass gap|massive|soliton|lifetime|wormhole|boson`.
+- **[RW18] Rozali & Way 2018**, "Gravitating scalar stars in the large D limit", JHEP 11 106 (2018), arXiv:1807.10283
+  (INSPIRE 1684230).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Large D scalar stars, γ = 1/2, "it remains unclear whether" that is the universal exponent; shows
+    Bland's trend.
+  - **Does not contain.** Type I or a lifetime.
+  - Evidence: C12 collapse.tex:207: `implying a critical exponent $\gamma=1/2$`; C13 collapse.tex:209: `it remains
+    unclear whether $\gamma=1/2$ corresponds to the universal critical exponent`; C14 collapse.tex:209: `the trend
+    towards $\gamma=1/2$`; A07 0 lines match `type[ ~-]?(I|1|one)\b|lifetime`.
+- **[XZ26] Xin & Zhang 2026**, "Dimensional dependence of critical phenomena in black hole interiors", arXiv:2611.00829
+  (INSPIRE 3221845).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Attributes the exponential fit 0.466(1 − e^(−0.408 D)) to Bland et al. and calls the exponent the
+    "horizon-radius" exponent.
+  - **Does not contain.** A type I rate.
+  - Evidence: C20 new.tex:432: `0.466(1-e^{-0.408D})`; C21 new.tex:432: `horizon-radius`.
+- **[AGH11] Alvarez-Gaume & Hatefi 2011**, "Critical Collapse in the Axion-Dilaton System in Diverse Dimensions",
+  Class.Quant.Grav. 29 025006 (2012), arXiv:1108.0078 (INSPIRE 921566).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Axion–dilaton collapse, D = 4 to 10, type II exponents.
+  - **Does not contain.** Type I, a mass gap or a lifetime.
+  - Evidence: B07 abstract of INSPIRE 921566: `in dimensions ranging from four to ten`; A14 0 lines match `type[
+    ~-]I\b|lifetime|mass gap`.
+- **[AGGSV08] Alvarez-Gaume et al. 2008**, "Critical gravitational collapse: towards a holographic understanding of the
+  Regge region", Nucl.Phys.B 806 327 (2009), arXiv:0804.1464 (INSPIRE 783100).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Perfect-fluid collapse in any D, Choptuik exponent computed at d = 5, 6, 7.
+  - **Does not contain.** Type I, a mass gap or a lifetime.
+  - Evidence: B08 abstract of INSPIRE 783100: `critical gravitational collapse of a perfect fluid in any number of
+    dimensions`; A15 0 lines match `type[ ~-]I\b|lifetime|mass gap`.
+- **[EXP19] Hatefi & Antonelli 2019**, "On critical exponents for self-similar collapse", JHEP 03 180 (2020),
+  arXiv:1912.06103 (INSPIRE 1770477).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Critical exponents of self-similar collapse depend on the spacetime dimension.
+  - **Does not contain.** Type I, a mass gap or a lifetime.
+  - Evidence: C56 main.tex:72: `depend on the spacetime dimension`; A13 0 lines match `type[ ~-]I\b|lifetime|mass gap`.
+- **[INF25] Clark & Pimentel 2025**, "Black hole critical collapse in infinite dimensions: continuous self-similar
+  solutions", JHEP 11 017 (2025), arXiv:2504.10590 (INSPIRE 2912179).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Infinite-D CSS critical solutions; critical dimensions D = 6 and D = 10.
+  - **Does not contain.** Type I beyond one defining sentence.
+  - Evidence: C57 Section5-Conclusions.tex:9: `We identified two critical dimensions, $D=6$ and $D=10$`; A11 1 lines
+    match `type[ ~-]I\b|lifetime`.
+- **[CP26] Clark & Pimentel 2026**, "Gravitational Collapse, Criticality and Universality In Infinite Dimensions",
+  arXiv:2612.11918 (INSPIRE 3239686).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Infinite-D universality; γ = 1/k from the growing mode.
+  - **Does not contain.** Type I, a mass gap or a lifetime.
+  - Evidence: C49 main.tex:161: `\gamma=\frac{1}{k}`; A12 0 lines match `type[ ~-]I\b|lifetime|mass gap`.
+- **[FLU26] Clark & Pimentel 2026**, "A Guide to the Critical Collapse of a Perfect Fluid", arXiv:2612.11898 (INSPIRE
+  3239746).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** A type II perfect-fluid CSS family over 4 ≤ D ≤ 6; the sonic point changes character near D ≃ 4.58.
+  - **Does not contain.** Type I beyond one defining sentence.
+  - Evidence: C50 Section6-CommentsonGeneralDimension.tex:10: `reaches $w=0$ at $D\simeq4.58$`; A16 1 lines match `type[
+    ~-]I\b|lifetime|mass gap`; B04 abstract of INSPIRE 3239746: `follow the critical branch over $4 \leq D \leq 6$`.
+- **[GP12] Golod & Piran 2012**, "Choptuik's Critical Phenomenon in Einstein-Gauss-Bonnet Gravity", Phys.Rev.D 85 104015
+  (2012), arXiv:1201.6384 (INSPIRE 1086788).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** EGB at D = 5: both the self-similarity and the mass scaling disappear at small mass.
+  - **Does not contain.** A type I exponent.
+  - Evidence: C55 R2Choptuik2.tex:53: `Both the self similarity and the mass scaling relation  disappear`.
+- **[ST17] Shinkai & Torii 2017**, "Nonlinear Dynamics in the Einstein-Gauss-Bonnet gravity", Phys.Rev.D 96 044009
+  (2017), arXiv:1706.02070 (INSPIRE 1603086).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** EGB nonlinear evolutions; says the nonlinear dynamics depends on the dimensionality.
+  - **Does not contain.** Type I or type II as terms; a mass gap.
+  - Evidence: C62 201707_grqc_resub.tex:37: `how the nonlinear dynamics depends on the dimensionality`; A10 0 lines
+    match `type[ ~-]?(I|II)\b|mass gap`.
+- **[SUR26] Suryaatmadja 2026**, "Propagation and horizon formation in Einstein--Gauss--Bonnet scalar collapse. I.
+  Characteristic conditions, bounds and formation", arXiv:2610.07166 (INSPIRE 3212100).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** EGB scalar collapse, characteristic formulation.
+  - **Does not contain.** Type I.
+  - Evidence: A18 0 lines match `type[ ~-]I\b`.
+- **[EYM17] Maliborski & Rinne 2017**, "Critical phenomena in the general spherically symmetric Einstein-Yang-Mills
+  system", Phys.Rev.D 97 044053 (2018), arXiv:1712.04458 (INSPIRE 1643001).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Einstein–Yang–Mills at D = 4: "in the general system type I disappears".
+  - **Does not contain.** Any D ≠ 4.
+  - Evidence: C59 paper.tex:55: `in the general system type I disappears and`.
+- **[CCB96] Choptuik et al. 1996**, "Critical behavior in gravitational collapse of a Yang-Mills field", Phys.Rev.Lett.
+  77 424 (1996), arXiv:gr-qc/9603051 (INSPIRE 417159).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Einstein–Yang–Mills at D = 4: type I behavior with the static Bartnik–McKinnon critical solution.
+  - **Does not contain.** Any D ≠ 4.
+  - Evidence: C64 the2c.tex:91: `exhibits Type I behaviour: the critical solution is the static BK`.
+- **[BCG97] Brady et al. 1997**, "Phases of massive scalar field collapse", Phys.Rev.D 56 R6057 (1997),
+  arXiv:gr-qc/9709014 (INSPIRE 448088).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Massive scalar at D = 4: both types and their phases.
+  - **Does not contain.** Any dimension other than four.
+  - Evidence: C65 massive_310897.tex:163: `both Type I and Type II phase`; A17 0 lines match `higher[-
+    ]dimension|spacetime dimension|dimensions`.
+- **[CS22] Jimenez-Vazquez & Alcubierre 2022**, "Critical gravitational collapse of a massive complex scalar field",
+  Phys.Rev.D 106 044071 (2022), arXiv:2206.01389 (INSPIRE 2091242).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Massive complex scalar at D = 4: type I and II by the width of the initial data.
+  - **Does not contain.** Any D ≠ 4.
+  - Evidence: C60 main.tex:60: `we obtain critical collapse of type type I and II when varying the gaussian width`.
+- **[BT01] Bizon & Tabor 2001**, "On blowup for Yang-Mills fields", Phys.Rev.D 64 121701 (2001), arXiv:math-ph/0105016
+  (INSPIRE 556625).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** Flat-space Yang–Mills blowup, no gravity; says the mechanism of singularity formation depends on the
+    dimension.
+  - **Does not contain.** Gravity.
+  - Evidence: C61 blow2.tex:45: `The mechanism of singularity formation depends on the dimension`.
+- **[QF26] Wu 2026**, "Quantum fate of the Choptuik naked singularity", Phys.Rev.D 114 044092 (2026), arXiv:2606.17135
+  (INSPIRE 3169247).
+  Read: the arXiv TeX source for #44 (tier 3).
+  - **Contains.** States that the Choptuik phenomenon is now understood as type II critical collapse.
+  - **Does not contain.** Type I or D.
+  - Evidence: C66 draft_v2.tex:360: `This phenomenon is now understood as Type II critical collapse.`.
+- **[TS13] Torii & Shinkai 2013**, "Wormholes in higher dimensional space-time: Exact solutions and their linear
+  stability analysis", Phys.Rev.D 88 064027 (2013), arXiv:1309.2058 (INSPIRE 1253353).
+  Read: the arXiv TeX source for #44 (wormhole side). An earlier entry exists: the entry "Torii & Shinkai 2013" (TS13)
+  near the top of this file; this one records only what #44 read.
+  - **Contains.** Ghost wormholes in D dimensions: instability growth rates for D = 4 to 11, 20, 50, 100; the time scale
+    becomes shorter as n grows.
+  - **Does not contain.** Critical-collapse language of any kind; a Choptuik exponent.
+  - Evidence: C34 NdimWH_130910rev2.tex:752: `The time scale of instability becomes shorter as $n$ becomes large.`; A09
+    0 lines match `critical collapse|critical exponent|critical behavio|type[ ~-]?(I|II)\b`.
+- **[SH02] Shinkai & Hayward 2002**, "Fate of the first traversible wormhole: Black hole collapse or inflationary
+  expansion", Phys.Rev.D 66 044005 (2002), arXiv:gr-qc/0205041 (INSPIRE 586606).
+  Read: the arXiv TeX source for #44 (wormhole side). An earlier entry exists: the entry [SH02] above; this one records
+  only what #44 read.
+  - **Contains.** Ghost and normal pulses on a 3+1 wormhole: collapse time ∝ E₀^−0.60 and E₀^−0.61, "reminiscent of"
+    Choptuik.
+  - **Does not contain.** D ≠ 4; a comparison with an exponent.
+  - Evidence: C35 wh_main.tex:491: `E_0^{-0.60}`; C36 wh_main.tex:533: `E_0^{-0.61}`; C37 wh_main.tex:535: `critical
+    behaviour reminiscent of that found by Choptuik`.
+- **[SN26] Shirokov & Nachevsky 2026**, "Binary Ellis-Bronnikov wormholes in 3+1 numerical relativity: mergers, fly-bys
+  and gravitational waves", arXiv:2610.13206 (INSPIRE 3213722).
+  Read: the arXiv TeX source for #44 (wormhole side).
+  - **Contains.** 3+1 binary wormholes: "consistent with a type-I critical solution"; the scaling is not established.
+  - **Does not contain.** D ≠ 4; a rate.
+  - Evidence: C38 research.tex:476: `consistent with a type-I critical solution`; C39 research.tex:476: `do not
+    establish the scaling`.
+- **[GGS09b] Gonzalez et al. 2008**, "Instability of wormholes supported by a ghost scalar field. II. Nonlinear
+  evolution", Class.Quant.Grav. 26 015011 (2009), arXiv:0806.1370 (INSPIRE 787653).
+  Read: the arXiv TeX source for #44 (wormhole side). An earlier entry exists: the entry [GGS09b] above; this one
+  records only what #44 read.
+  - **Contains.** Nonlinear stability of the ghost-scalar wormholes (decay to a black hole or expansion).
+  - **Does not contain.** The word "critical" anywhere in its TeX.
+  - Evidence: A01 0 lines match `critical`.
+- **[EMS26] Jia et al. 2026**, "Near-extremal critical dynamics driven by a phantom field in Einstein-Maxwell-scalar
+  theory", arXiv:2611.00792 (INSPIRE 3221863).
+  Read: title and abstract only, from the INSPIRE record (wormhole side).
+  - **Contains.** A phantom field driving an Einstein–Maxwell–scalar black hole near extremality; type I logarithmic law
+    of the residence time.
+  - **Does not contain.** A wormhole; a D comparison.
+  - Evidence: B01 abstract of INSPIRE 3221863: `obeys the logarithmic scaling law of Type I critical behavior`.
+- **[ELL26] Guvendi et al. 2026**, "Exact scalarization thresholds and onset laws for a nonminimally coupled scalar
+  field on the Ellis wormhole", arXiv:2611.00541 (INSPIRE 3221586).
+  Read: title and abstract only, from the INSPIRE record (wormhole side).
+  - **Contains.** A probe scalar field on a fixed Ellis wormhole: exact threshold spectrum.
+  - **Does not contain.** A collapse threshold or a backreacted wormhole.
+  - Evidence: B02 abstract of INSPIRE 3221586: `on a fixed Ellis wormhole background`.
+- **[HC00] Hawley & Choptuik 2000**, "Boson stars driven to the brink of black hole formation", Phys.Rev.D 62 104024
+  (2000), arXiv:gr-qc/0007039 (INSPIRE 530431).
+  Read: title and abstract only, from the INSPIRE record (tier 3).
+  - **Contains.** Type I critical solutions of a boson star plus massless scalar in spherical symmetry.
+  - **Does not contain.** A D comparison in the abstract.
+  - Evidence: B09 abstract of INSPIRE 530431: `We construct Type I critical solutions dynamically by tuning a
+    one-parameter family of initial data composed of a boson star`.
+- **[L2010] Hatefi & Kuntz 2020**, "On perturbation theory and critical exponents for self-similar systems",
+  Eur.Phys.J.C 81 15 (2021), arXiv:2010.11603 (INSPIRE 1824435).
+  Read: title and abstract only, from the INSPIRE record (tier 3).
+  - **Contains.** Axion–dilaton critical collapse (continuous self-similar solutions).
+  - **Does not contain.** Type I; a comparison across D.
+  - Evidence: B10 abstract of INSPIRE 1824435: `Gravitational critical collapse in the Einstein-axion-dilaton system is
+    known to lead to continuous self-similar solutions`.
+- **[NDF99] Villas da Rocha & Wang 1999**, "Gravitational collapse of perfect fluid in N-dimensional spherically
+  symmetric space-times", arXiv:gr-qc/9910109 (INSPIRE 509323).
+  Read: title and abstract only, from the INSPIRE record (tier 3).
+  - **Contains.** N-dimensional spherically symmetric spacetimes; FRW-like perfect-fluid solutions joined to model
+    collapse.
+  - **Does not contain.** A critical threshold, either type.
+  - Evidence: B05 title of INSPIRE 509323: `N-dimensional`; B11 abstract of INSPIRE 509323: `As an application, all the
+    Friedmann-Robertson-Walker-like solutions for a perfect fluid with an equation of state`.
