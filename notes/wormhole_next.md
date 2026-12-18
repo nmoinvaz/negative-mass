@@ -641,8 +641,8 @@ queue scripts do. The other two need only this repository's setup (numpy, sympy)
 - [CPS20] F. Cremona, L. Pizzocchero, O. Sarbach, "Gauge-invariant spherical linear perturbations of wormholes in
   Einstein gravity minimally coupled to a self-interacting phantom scalar field", PRD 101, 104061 (2020),
   arXiv:1911.13103 (journal from the DOI on the arXiv page). Read for §7 and wormhole_largeD/one_mode.md.
-- [NM08] M. Nozawa, H. Maeda, "Dynamical black holes with symmetry in Einstein–Gauss–Bonnet gravity", arXiv:0710.2709
-  (journal *(unverified)*). Proposition 10 read through ar5iv via a summarizing fetch.
+- [NM08] M. Nozawa, H. Maeda, "Dynamical black holes with symmetry in Einstein–Gauss–Bonnet gravity", arXiv:0710.2709,
+  CQG 25, 055009 (2008) (INSPIRE; #49). Proposition 10 read through ar5iv via a summarizing fetch.
 - [MGG99] J. M. Martín-García, C. Gundlach, "All nonspherical perturbations of the Choptuik spacetime decay", PRD 59,
   064031 (1999), arXiv:gr-qc/9809059 (journal from a search summary of the arXiv listing).
 - CLD: choptuik-large-d at main fece0ba, in particular notes/GHOST_ADMIXTURE.md, the README (Proposition 5) and

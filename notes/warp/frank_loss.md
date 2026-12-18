@@ -349,7 +349,7 @@ restart 20; 1.55 GiB for the scan.
 
 - [FL22] R. L. Frank, M. Loss, "A sharp criterion for zero modes of the Dirac equation", arXiv:2201.03610 (2022);
   Theorem 1, Remark 4, Proposition 7 and Section 3 read from the arXiv source on 2026-11-13. Journal version
-  *(unverified)*, as in [prior_work.md](prior_work.md).
+  J. Eur. Math. Soc. 28, 305–331 (2026), doi:10.4171/jems/1475 (publisher page and Crossref; online 2024), not read.
 - [FNS11] J. Frauendiener, J. M. Nester, L. B. Szabados, "Witten spinors on maximal, conformally flat hypersurfaces",
   Class. Quantum Grav. 28, 185004 (2011), doi:10.1088/0264-9381/28/18/185004, arXiv:1105.5008v2 (INSPIRE 901256).
   Title, authors, journal, volume, article number and DOI checked against the arXiv API, INSPIRE and Crossref (IOP
@@ -357,4 +357,4 @@ restart 20; 1.55 GiB for the scan.
   arXiv source. Equations are numbered by section, so the TeX labels `eq:2.1.1` and `eq:3.1.1` print as (2.1) and (3.1),
   which the arXiv PDF confirms.
 - Hardy–Littlewood–Sobolev, Rellich–Kondrachov, Riesz–Schauder and Gelfand's formula are standard and were recalled, not
-  re-read (for example E. H. Lieb, M. Loss, *Analysis*, 2nd ed., AMS 2001, Theorem 4.3 for HLS *(unverified)*).
+  re-read (for example E. H. Lieb, M. Loss, *Analysis*, 2nd ed., AMS 2001, Theorem 4.3 for HLS; the book is on Open Library, the theorem number is recalled and not checked).

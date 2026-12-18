@@ -185,8 +185,9 @@ were read. Google Scholar was not used. Results posted after 2026-11-13 are not 
 - Read in abstract and setup only: Santos-Pereira et al. on charged dust (arXiv:2102.05119), Abellán et al. on
   spherical warps (arXiv:2305.03736), Lentz 2021 and 2023, Fell & Heisenberg 2021, Bobrick & Martire 2021, Buchert &
   Frackowiak 2026, Bolívar et al. 2026, Celmaster & Rubin 2025, and Warp Factory (grep only).
-- Not read: Parker–Taubes 1982, Reula 1982 and Bartnik–Chruściel 2005 on existence under the DEC (named from memory,
-  details *(unverified)*); Martín-Moruno & Visser on the Hawking–Ellis types (arXiv:1802.00865, CQG 35, 125003, from
+- Not read: Parker–Taubes, Commun. Math. Phys. 84, 223–238 (1982), doi:10.1007/BF01208569; Reula, J. Math. Phys. 23,
+  810–814 (1982), doi:10.1063/1.525421; Bartnik–Chruściel, J. reine angew. Math. 579, 13–73 (2005),
+  doi:10.1515/crll.2005.2005.579.13 (citations from Crossref, #84; what they say on existence under the DEC is recalled); Martín-Moruno & Visser on the Hawking–Ellis types (arXiv:1802.00865, CQG 35, 125003, from
   [Le26]'s reference list); Olum 1998 (arXiv:gr-qc/9805003) and Low 1999 (arXiv:gr-qc/9812067) on superluminal travel;
   Hiscock 1997 (arXiv:gr-qc/9707024) on quantum effects; McMonigal et al. 2012 (arXiv:1202.5708) and Carneiro et al.
   2022 (arXiv:2201.05684), whose PDF text did not extract.
@@ -200,7 +201,7 @@ Full entries, with journals checked against INSPIRE, are in [`../literature.md`]
 - [BBV26] Barzegar, Buchert, Vigneron, arXiv:2602.16495 (2026, preprint).
 - [BD20] Béatrix-Drouhet, arXiv:2012.09941 (2020, preprint).
 - [CDK24] Clough, Dietrich, Khan, arXiv:2406.02466, Open J. Astrophys. 7 (2024).
-- [FL22] Frank, Loss, arXiv:2201.03610 (2022); JEMS 28, 305 (2026) *(unverified)*.
+- [FL22] Frank, Loss, arXiv:2201.03610 (2022); J. Eur. Math. Soc. 28, 305–331 (2026), doi:10.4171/jems/1475 (publisher page and Crossref; online 2024).
 - [FNS11] Frauendiener, Nester, Szabados, arXiv:1105.5008, CQG 28, 185004 (2011).
 - [Fu24] Fuchs et al., arXiv:2405.02709, CQG 41, 095013 (2024).
 - [GD07] González-Díaz, Phys. Lett. B 657, 15 (2007), doi:10.1016/j.physletb.2007.09.041.

@@ -258,7 +258,7 @@ Read for #60 on 2026-11-13. Journal data checked against INSPIRE, arXiv identifi
   (conformally constant ones on maximal conformally flat slices). Sec. 1 only says the frame gauge condition "is
   expected to yield a constant spinor field" there; the explicit treatment (Secs. 3.1, 3.2, 4) is for intrinsically
   and extrinsically flat 3-space. Studies boundary conditions for nowhere-vanishing solutions. Nothing on tr K ≠ 0.
-- **Frank & Loss 2022**, arXiv:2201.03610 (JEMS 28, 305 (2026) *(unverified)*). Zero modes of γ·(−i∇ − A)ψ = 0 on ℝ^d.
+- **Frank & Loss 2022**, arXiv:2201.03610 (J. Eur. Math. Soc. 28, 305–331 (2026), doi:10.4171/jems/1475 (publisher page and Crossref; online 2024)). Zero modes of γ·(−i∇ − A)ψ = 0 on ℝ^d.
   They recall the standard argument (Sobolev, Hölder, diamagnetic inequality) that ψ ≢ 0 needs ‖A‖²_{L^d} ≥ S_d, and
   prove the sharp ‖A‖²_{L^d} ≥ d S_d/(d − 2), which is 3S₃ in three dimensions (Theorem 1). Remark 4 extends it to
   |γ·∇ψ| ≤ |A||ψ| with ψ ∈ L^{2d/(d−1)}. S₃ = 3(π/2)^{4/3} is the constant of mass_bounds.md item 5. Not about gravity.
@@ -374,8 +374,8 @@ statements, not the proofs, unless a line says more). Nothing below is a claim t
   verified against Crossref on 2026-12-17 and INSPIRE where listed: Brill, Ann. Phys. 7, 466–483 (1959),
   doi:10.1016/0003-4916(59)90055-7 (INSPIRE too); Schoen & Yau, Commun. Math. Phys. 65, 45–76 (1979),
   doi:10.1007/BF01940959 (INSPIRE too); Schoen & Yau, Commun. Math. Phys. 79, 231–260 (1981), doi:10.1007/BF01942062;
-  Witten, Commun. Math. Phys. 80, 381–402 (1981), doi:10.1007/BF01208277; Parker & Taubes, Commun. Math. Phys. 84, 223 ff.
-  (1982), doi:10.1007/BF01208569 (INSPIRE gives the first page only); Bartnik, Commun. Pure Appl. Math. 39, 661–693
+  Witten, Commun. Math. Phys. 80, 381–402 (1981), doi:10.1007/BF01208277; Parker & Taubes, Commun. Math. Phys. 84, 223–238
+  (1982), doi:10.1007/BF01208569 (pages from Crossref, #84); Bartnik, Commun. Pure Appl. Math. 39, 661–693
   (1986), doi:10.1002/cpa.3160390505; Schoen, J. Differential Geom. 20, 479–495 (1984), doi:10.4310/jdg/1214439291;
   Lee & Parker, Bull. Amer. Math. Soc. 17, 37–91 (1987), doi:10.1090/S0273-0979-1987-15514-5; Hijazi, Commun. Math. Phys. 104, 151–162 (1986), "A conformal lower bound for the smallest eigenvalue of the Dirac
   operator and killing spinors", doi:10.1007/BF01210797 (Crossref); Hitchin, Adv. Math. 14, 1–55

@@ -314,3 +314,23 @@ by `lookup.sh`).
 | CPS2020 | Cremona, Pizzocchero, Sarbach, "Gauge-invariant spherical linear perturbations of wormholes in Einstein gravity minimally coupled to a self-interacting phantom scalar field," PRD 101, 104061 (2020), arXiv:1911.13103 | arXiv:1911.13103v2; INSPIRE 1767655; Crossref 10.1103/PhysRevD.101.104061 | verified (volume, article number, year, title and authors match in all three) |
 | DFKKR2013 | Dzhunushaliev, Folomeev, Kleihaus, Kunz, Radu, "Rotating wormholes in five dimensions," PRD 88, 124028 (2013), arXiv:1309.2448 | arXiv:1309.2448v1; INSPIRE 1253547; Crossref 10.1103/PhysRevD.88.124028 | verified (volume, article number, year, title and authors match in all three) |
 | Cremona2021 | F. Cremona, "On the linear instability of higher dimensional wormholes supported by self-interacting phantom scalar fields," Ph.D. thesis, Università degli Studi di Milano (2021), air.unimi.it/handle/2434/820071 | INSPIRE 1852143 (document type thesis, Milan U., 2021); handle page (Doctoral Thesis, deposited 2021-03-05, author Cremona, F.) | verified; INSPIRE's author list adds "Livio, Pizzocchero" as a second name, the handle page lists Cremona alone, and the entry follows the handle page |
+
+## #84: marks cleared outside #49's files (2026-12-17)
+
+Sources read on 2026-12-17 by the coordinator: the Crossref record of each DOI, the EMS Press article page, INSPIRE and
+Open Library. Each line is a change and its source.
+
+| file | entry | was | now | source |
+|---|---|---|---|---|
+| `notes/warp/review.md` | Aubin 1976, Talenti 1976 (§ on the Sobolev constant, and the reference list) | *(unverified)* | J. Differential Geom. 11, 573–598, doi:10.4310/jdg/1214433725; Ann. Mat. Pura Appl. 110, 353–372, doi:10.1007/BF02418013. The constant and the extremal are marked as recalled, not re-read | Crossref (#49) |
+| `notes/warp/mass_bounds.md`, `prior_work.md`, `frank_loss.md`, `notes/literature.md` | [FL22] | JEMS 28, 305 (2026) *(unverified)* | J. Eur. Math. Soc. 28, 305–331 (2026), doi:10.4171/jems/1475; online 2024-06-11 | EMS Press page ("J. Eur. Math. Soc. 28 (2026), no. 1, pp. 305–331"); Crossref gives the volume, issue 1 and pages, and dates the article 2024-06-11 |
+| `notes/wormhole_next.md` | [NM08] | journal *(unverified)* | CQG 25, 055009 (2008) | INSPIRE (arXiv:0710.2709); #49 |
+| `notes/warp/prior_work.md` | Parker–Taubes 1982 | named from memory, *(unverified)* | Commun. Math. Phys. 84, 223–238, doi:10.1007/BF01208569; content recalled, not read | Crossref |
+| `notes/warp/prior_work.md` | Reula 1982 | named from memory, *(unverified)* | J. Math. Phys. 23, 810–814, doi:10.1063/1.525421; content recalled, not read | Crossref |
+| `notes/warp/prior_work.md` | Bartnik–Chruściel 2005 | named from memory, *(unverified)* | J. reine angew. Math. 579, 13–73, doi:10.1515/crll.2005.2005.579.13; content recalled, not read | Crossref |
+| `notes/literature.md` | Parker & Taubes (first page only) | 223 ff. | 223–238 | Crossref |
+| `notes/warp/frank_loss.md` | Lieb–Loss, *Analysis*, Theorem 4.3 (HLS) | *(unverified)* | the book is listed (AMS, 1997 and 2001); the theorem number is recalled and not checked | Open Library |
+
+Marks outside #84's list are left as they are. `rg -c unverified notes -g '*.md'` still counts them in, for example,
+`notes/literature.md`, `notes/warp/review_fl_gaps.md` and `notes/wormhole_largeD/omega7_weight8.md`; most were added after
+#84 was filed and say where the detail was sought.

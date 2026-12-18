@@ -135,7 +135,7 @@ where h ≠ 0 and Cauchy–Schwarz, with ∇|h| = 0 almost everywhere on {h = 0}
 ψ ∈ Ḣ¹ when κ_K < 1. With ε₀ = 0 the map is linear with norm at most κ_K, so D̃ has no kernel in Ḣ¹.
 
 **The constant.** S = 3(π/2)^{4/3} = ¾|S³|^{2/3} with |S³| = 2π² is the sharp constant in three dimensions, attained
-by (1 + r²)^{−1/2} [Aubin 1976, Talenti 1976] *(unverified)*. `sobolev_const` computes the quotient
+by (1 + r²)^{−1/2} [Aubin 1976, Talenti 1976] (citations checked in #49 and #84; the constant and the extremal recalled, not re-read). `sobolev_const` computes the quotient
 ‖∇u‖₂²/‖u‖₆² for that function as 5.477904089531, equal to S to 10⁻¹², while three other trial functions give
 6.06–8.16. In the one-step bound, Hölder is an equality for |tr K| ∝ |ψ|² and Sobolev for the bubble, so
 ½‖tr K ψ‖₂ = κ_K ‖∇ψ‖₂ for tr K ∝ u² and ψ = uχ (`contraction_sharp`, equal to 12 digits). The constant κ_K
@@ -247,5 +247,7 @@ argument of #58 are proved by hand here, and the code proves neither.
 
 ## References
 
-- T. Aubin, "Problèmes isopérimétriques et espaces de Sobolev", J. Differential Geom. 11, 573 (1976) *(unverified)*.
-- G. Talenti, "Best constant in Sobolev inequality", Ann. Mat. Pura Appl. 110, 353 (1976) *(unverified)*.
+- T. Aubin, "Problèmes isopérimétriques et espaces de Sobolev", J. Differential Geom. 11, 573–598 (1976),
+  doi:10.4310/jdg/1214433725 (Crossref, #49).
+- G. Talenti, "Best constant in Sobolev inequality", Ann. Mat. Pura Appl. 110, 353–372 (1976), doi:10.1007/BF02418013
+  (Crossref, #49).

@@ -132,7 +132,7 @@ The entries below are those of [`../literature.md`](../literature.md), "Warp dri
 against INSPIRE and arXiv identifiers against arXiv for #60.
 
 - [BBV26] Barzegar, Buchert, Vigneron, arXiv:2602.16495 (2026, preprint).
-- [FL22] Frank, Loss, arXiv:2201.03610 (2022); JEMS 28, 305 (2026) *(unverified)*.
+- [FL22] Frank, Loss, arXiv:2201.03610 (2022); J. Eur. Math. Soc. 28, 305–331 (2026), doi:10.4171/jems/1475 (publisher page and Crossref; online 2024).
 - [FNS11] Frauendiener, Nester, Szabados, arXiv:1105.5008, CQG 28, 185004 (2011).
 - [Le26] Le, arXiv:2602.18023, CQG 43, 215013 (2026).
 - [LV04a] Lobo, Visser, arXiv:gr-qc/0406083, CQG 21, 5871 (2004).
