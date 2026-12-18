@@ -1,0 +1,12 @@
+held-out plants V1 to V3 on the extended grids (post hoc supplement to the range stage, mu_inf2.md section 12)
+worst |error| over the 15 plants x 21 draws; the P6 limit is 0.01
+
+noise     grid       C0     C1k4     C1k5     C1k6     C1k7     C2k4     C2k5     C2k6     C3k4     C3k5       C4       C5       C6       C7
+sigma_hi  G0    2.3e-02  2.6e-02  1.6e-02  1.1e-02  1.8e-02  1.9e-02  1.3e-02  1.6e-02  1.5e-02  1.5e-02  2.5e-02  1.8e-02  1.2e-01  1.5e-02
+sigma_hi  G1    1.8e-02  2.6e-02  1.6e-02  9.1e-03  7.9e-03  1.9e-02  1.0e-02  8.1e-03  1.2e-02  8.8e-03  2.5e-02  1.7e-02  3.1e-02  8.9e-03
+sigma_hi  G2    1.4e-02  2.5e-02  1.3e-02  7.6e-03  5.4e-03  1.6e-02  8.5e-03  5.8e-03  1.0e-02  6.6e-03  2.5e-02  1.5e-02  5.6e+00  6.0e-03
+sigma_hi  G3    1.1e-02  2.4e-02  1.0e-02  6.5e-03  4.1e-03  1.3e-02  7.2e-03  4.5e-03  8.4e-03  5.1e-03  2.5e-02  1.4e-02  8.2e-03  3.7e-03
+sigma_lo  G1    1.8e-02  2.6e-02  1.6e-02  8.9e-03  7.3e-03  1.9e-02  1.0e-02  7.6e-03  1.2e-02  8.4e-03  2.5e-02  1.7e-02  6.8e-02  8.4e-03
+sigma_lo  G2    1.4e-02  2.5e-02  1.3e-02  7.5e-03  5.3e-03  1.6e-02  8.5e-03  5.8e-03  1.0e-02  6.5e-03  2.5e-02  1.5e-02  2.9e-03  5.8e-03
+sigma_lo  G3    1.1e-02  2.4e-02  1.0e-02  6.5e-03  4.1e-03  1.3e-02  7.2e-03  4.5e-03  8.4e-03  5.1e-03  2.5e-02  1.4e-02  2.0e-03  3.5e-03
+exit 0
