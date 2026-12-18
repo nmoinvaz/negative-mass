@@ -101,7 +101,7 @@ All weighted by 1/σ² of §2, with t = 1/n as the variable. A *start* S is the 
 | C3 | fixed order k = 4, 5 on S30 | same |
 | C4 | order k = 3 … 7 chosen by leave-one-out cross-validation on S16 (σ-normalized squared prediction error) | same, neighbors of the chosen k |
 | C5 | the mean of the L of k = 4, 5, 6 on S16 | half the spread of the three, plus twice the noise σ_L |
-| C6 | rational form (a₀ + … + a₃t³)/(1 + b₁t + b₂t² + b₃t³) on S16, a₀ = L, weighted nonlinear least squares from the k = 5 polynomial start | the difference to the [4/2] and [3/2] forms, plus twice the noise σ_L |
+| C6 | rational form (a₀ + … + a₃t³)/(1 + b₁t + b₂t² + b₃t³) on S16, a₀ = L, weighted nonlinear least squares (Levenberg-Marquardt) from the linearized weighted fit | the difference to the [4/2] and [3/2] forms, plus twice the noise σ_L |
 | C7 | degree-9 polynomial with a Gaussian prior c_j ~ N(0, (a bʲ)²), (a, b) by maximum marginal likelihood on a fixed grid, S16 | twice the posterior σ of L |
 
 `σ_L` is the propagated noise of the fit's L (square root of w·diag(σ²)·w for the linear fits). No candidate uses the
@@ -129,18 +129,18 @@ Then `--stage=range` (§7) says which D range would be needed.
 
 ## 6. Checks that can fail
 
-Every check exits non-zero on failure and has a `--mutate=`:
+E1 and M1 are checks of the machinery: the planted test fails if either fails, whatever the candidates do. Every
+check exits non-zero on failure and has a `--mutate=`:
 
 | check | mutation that must make it fire |
 |---|---|
 | noise constants (§2) | `bump_point`, `noise_lo_x10` |
-| P1 | `bias_est`: 0.02 added to every estimate |
-| P1 | `noise_x30`: the noise 30 times larger |
-| P2 | `wrong_class`: a T1 plant built with a t⁶ term in place of t⁵ and graded as T1 |
+| P1 | `bias_est`: 0.02 added to every estimate; `shift_plant`: the T2 plants' truth label moved by 0.03 |
+| P1, P2 | `noise_x30`: the noise 30 times larger |
 | P3 | `no_shift`: the control shifted by 0 |
 | P4 | `bar_x001`: every bar times 0.01 |
 | P5 / M1 | `perturb_w`: one weight changed by 10⁻⁶ in the float64 copy |
-| exact recovery | `free_exponent`: a T1 plant evaluated with t⁵ replaced by t⁶ in the fit; the noiseless draw of the in-class k = 5 fit must give L0 to 10⁻⁹ and does not |
+| E1, exact recovery | `free_exponent`: the k = 5 fit uses the exponents 0, 2 … 6; on the noiseless T1 plants it must give L0 to 10⁻⁹, and does not |
 | `--stage=real` gate | `skip_gate`: the planted test is made to fail; the stage must refuse to run on real data |
 
 ## 7. If nothing passes: the D range that would be needed
@@ -167,3 +167,11 @@ the four plant families of §3. Only then is it compared with #34's −1.0020 ±
   data. The second attempt uses it unchanged. It is a choice made after seeing that part of the data, and it fixes the
   11 records.
 - The noise model of §2 was measured on the real records. It uses residuals of smooth fits and extrapolates nothing.
+
+## 10. Changes between the design commit and the first plant run
+
+Made on 2026-12-17, before any candidate of §4 ran, in the commit that adds the planted-test code:
+
+- C6 starts from the linearized weighted rational fit (a [3/3] form needs seven series terms, so a k = 5 polynomial
+  start was wrong).
+- The `wrong_class` mutation is replaced by `shift_plant`, and the exact-recovery check is named E1.

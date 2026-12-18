@@ -3,6 +3,7 @@
 
     python3 mu_inf2.py --stage=noise [--mutate=bump_point]
     python3 mu_inf2.py --stage=diagnose
+    python3 mu_inf2.py --stage=plants [--mutate=...]
 
 This file holds the stages in the order they were written. The design and pass criteria are in mu_inf2.md.
 
@@ -168,6 +169,362 @@ def stage_diagnose():
     return 0
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# the planted test (mu_inf2.md sections 3 to 6)
+# ---------------------------------------------------------------------------------------------------------------
+UT = 0.07  # scale of t in the float64 fits and in the priors
+NDRAW = 21
+SEED = 33
+SHIFT = -0.05
+
+
+def plant_set(D, y):
+    """24 plants: family x limit x fit rule (w weighted, u unweighted), the clean model on D; then the T3 control"""
+    sig = sigma_of(D)
+    out = {}
+    for fam in ("T1", "T2", "T4", "T5"):
+        for rule in ("w", "u"):
+            for L0 in LIMITS:
+                s = sig if rule == "w" else np.ones_like(sig)
+                out[f"{fam}{rule}@{L0:+.2f}"] = (fam, L0, plant(fam, L0, D, y, s))
+    return out
+
+
+def control(D, y, shift):
+    """T3: the T1w model at -1.00, shifted by `shift` at every point; its truth is -1.00 + shift"""
+    m = plant("T1", -1.00, D, y, sigma_of(D))
+    return -1.00 + shift, m + shift
+
+
+class Lin:
+    """fixed-order polynomial fit L + sum c_j t^j (exponents `exps`) on the records with D >= start, weights 1/sigma^2.
+    The weights of L, the hat matrix and the noise of L are computed in 50-digit arithmetic and kept as float64."""
+
+    def __init__(self, D, start, k, exps=None, perturb=False):
+        sig = sigma_of(D)
+        self.sel = D >= start - 1e-9
+        self.k = k
+        t = 1.0 / (D[self.sel] - 2.0)
+        s = sig[self.sel]
+        exps = list(range(0, k + 1)) if exps is None else exps
+        A = mp.matrix([[mp.mpf(float(tt)) ** e for e in exps] for tt in t])
+        W = mp.diag([mp.mpf(1) / mp.mpf(float(v)) ** 2 for v in s])
+        Li = (A.T * W * A) ** -1
+        G = Li * A.T * W
+        self.w = np.array([float(v) for v in G[0, :]])
+        self.H = np.array([[float(v) for v in row] for row in (A * G).tolist()])
+        self.sigL = float(mp.sqrt(Li[0, 0]))
+        self.s = s
+        Aw = np.stack([(t / UT) ** e for e in exps], 1) / s[:, None]
+        P = np.linalg.pinv(Aw)
+        self.w64 = P[0] / s
+        if perturb:
+            self.w64 = self.w64.copy()
+            self.w64[3] *= 1 + 1e-6
+
+    def L(self, y):
+        return float(self.w @ y[self.sel])
+
+    def loo(self, y):
+        yy = y[self.sel]
+        e = (yy - self.H @ yy) / (1.0 - np.diag(self.H))
+        return float(((e / self.s) ** 2).sum())
+
+
+_cache = {}
+
+
+def lin(D, start, k, exps=None, perturb=False):
+    key = (tuple(D), start, k, tuple(exps) if exps else None, perturb)
+    if key not in _cache:
+        _cache[key] = Lin(D, start, k, exps, perturb)
+    return _cache[key]
+
+
+def nbr_orders(m, k):
+    """neighbor orders of k that a fit on m records allows (dof >= 1, k >= 2)"""
+    return [j for j in (k - 1, k + 1) if 2 <= j <= m - 2]
+
+
+def fixed_order(start, k):
+    def f(D, y):
+        c = lin(D, start, k)
+        m = int(c.sel.sum())
+        Lk = c.L(y)
+        rng = max([abs(Lk - lin(D, start, j).L(y)) for j in nbr_orders(m, k)] or [0.0])
+        return Lk, rng + 2 * c.sigL
+    return f
+
+
+def cv_order(D, y):
+    ks = range(3, 8)
+    ks = [k for k in ks if k <= int((D >= 0).sum()) - 2]
+    scores = [lin(D, 0.0, k).loo(y) for k in ks]
+    k = ks[int(np.argmin(scores))]
+    c = lin(D, 0.0, k)
+    Lk = c.L(y)
+    rng = max([abs(Lk - lin(D, 0.0, j).L(y)) for j in (k - 1, k + 1) if j in ks] or [0.0])
+    return Lk, rng + 2 * c.sigL
+
+
+def stack_mean(D, y):
+    cs = [lin(D, 0.0, k) for k in (4, 5, 6)]
+    Ls = [c.L(y) for c in cs]
+    w = sum(c.w for c in cs) / 3.0
+    sigL = float(np.sqrt(((w * cs[0].s) ** 2).sum()))
+    return sum(Ls) / 3.0, 0.5 * (max(Ls) - min(Ls)) + 2 * sigL
+
+
+def pade_fit(D, y, p, q):
+    """L = a0 of (a0 + .. + a_p u^p) / (1 + b_1 u + .. + b_q u^q), u = t / UT, weighted least squares from the
+    linearized (Levy) fit. Returns L and its noise from the Jacobian."""
+    from scipy.optimize import least_squares
+
+    t = 1.0 / (D - 2.0)
+    u = t / UT
+    s = sigma_of(D)
+    # linearized: y (1 + sum b u^j) - sum a u^i = 0  =>  y = sum a u^i - y sum b u^j
+    M = np.concatenate([np.stack([u ** i for i in range(p + 1)], 1), np.stack([-y * u ** j for j in range(1, q + 1)], 1)], 1)
+    x0 = np.linalg.lstsq(M / s[:, None], y / s, rcond=None)[0]
+
+    def res(x):
+        a, b = x[: p + 1], x[p + 1:]
+        num = sum(a[i] * u ** i for i in range(p + 1))
+        den = 1.0 + sum(b[j - 1] * u ** j for j in range(1, q + 1))
+        return (num / den - y) / s
+
+    r = least_squares(res, x0, method="lm", xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=4000)
+    cov = np.linalg.pinv(r.jac.T @ r.jac)
+    return float(r.x[0]), float(np.sqrt(abs(cov[0, 0]))), float(2 * r.cost)
+
+
+def pade(D, y):
+    L, sL, _ = pade_fit(D, y, 3, 3)
+    others = [pade_fit(D, y, 4, 2)[0], pade_fit(D, y, 3, 2)[0]]
+    return L, max(abs(L - o) for o in others) + 2 * sL
+
+
+class EB:
+    """degree-9 polynomial in u = t / UT, c_j ~ N(0, (a b^j)^2), L ~ N(0, 10^2); (a, b) by the largest marginal
+    likelihood on a fixed grid. Everything linear in y at fixed (a, b) is kept as float64 from 50-digit arithmetic."""
+    DEG = 9
+    A_GRID = (0.03, 0.1, 0.3, 1.0, 3.0, 10.0)
+    B_GRID = (0.3, 0.5, 0.7, 1.0, 1.4, 2.0)
+
+    def __init__(self, D):
+        t = 1.0 / (D - 2.0)
+        s = sigma_of(D)
+        self.s = s
+        A = mp.matrix([[(mp.mpf(float(tt)) / mp.mpf(UT)) ** e for e in range(self.DEG + 1)] for tt in t])
+        W = mp.diag([mp.mpf(1) / mp.mpf(float(v)) ** 2 for v in s])
+        self.pts = []
+        for a in self.A_GRID:
+            for b in self.B_GRID:
+                pv = [mp.mpf(100)] + [(mp.mpf(a) * mp.mpf(b) ** j) ** 2 for j in range(1, self.DEG + 1)]
+                Lam = A.T * W * A + mp.diag([1 / v for v in pv])
+                Li = Lam ** -1
+                G = Li * A.T * W
+                Bm = np.array([[float(v) for v in row] for row in G.tolist()])
+                H = np.array([[float(v) for v in row] for row in (A * G).tolist()])
+                logdet = float(sum(mp.log(v) for v in mp.eigsy(Lam, eigvals_only=True)) + sum(mp.log(v) for v in pv))
+                self.pts.append((a, b, Bm, H, float(mp.sqrt(Li[0, 0])), logdet, np.array([float(1 / v) for v in pv])))
+
+    def __call__(self, y):
+        best = None
+        for a, b, Bm, H, sL, logdet, pinv in self.pts:
+            r = (y - H @ y) / self.s
+            beta = Bm @ y
+            score = -0.5 * (float((r ** 2).sum()) + float((beta ** 2 * pinv).sum())) - 0.5 * logdet
+            if best is None or score > best[0]:
+                best = (score, float(beta[0]), sL)
+        return best[1], 2 * best[2]
+
+
+_eb = {}
+
+
+def eb(D, y):
+    key = tuple(D)
+    if key not in _eb:
+        _eb[key] = EB(D)
+    return _eb[key](y)
+
+
+def old_estimator(D, y):
+    import mu_inf as old
+
+    mid, half, _ = old.estimate(D, y)
+    return mid, half
+
+
+def candidates():
+    c = {"C0": old_estimator}
+    for k in (4, 5, 6, 7):
+        c[f"C1k{k}"] = fixed_order(0.0, k)
+    for k in (4, 5, 6):
+        c[f"C2k{k}"] = fixed_order(20.0, k)
+    for k in (4, 5):
+        c[f"C3k{k}"] = fixed_order(30.0, k)
+    c["C4"] = cv_order
+    c["C5"] = stack_mean
+    c["C6"] = pade
+    c["C7"] = eb
+    return c
+
+
+LINEAR = [(f"C1k{k}", 0.0, k) for k in (4, 5, 6, 7)] + [(f"C2k{k}", 20.0, k) for k in (4, 5, 6)] + \
+         [(f"C3k{k}", 30.0, k) for k in (4, 5)]
+
+
+def draws(clean, sig, index, noise_scale):
+    """21 data sets: the clean model, then 20 with Gaussian noise of the model's size"""
+    rng = np.random.default_rng(SEED + index)
+    out = [clean.copy()]
+    for _ in range(NDRAW - 1):
+        out.append(clean + noise_scale * sig * rng.standard_normal(len(clean)))
+    return out
+
+
+def run_plants(D, y, names, mutate):
+    """for every candidate: per plant arrays of estimate and bar over the draws, and the control"""
+    sig = sigma_of(D)
+    plants_ = plant_set(D, y)
+    nscale = 30.0 if mutate == "noise_x30" else 1.0
+    cands = candidates()
+    ctrl_shift = 0.0 if mutate == "no_shift" else SHIFT
+    ctrl_truth, ctrl_clean = control(D, y, ctrl_shift)
+    results = {}
+    for cid in names:
+        f = cands[cid]
+        res = {}
+        for ip, (pname, (fam, L0, clean)) in enumerate(plants_.items()):
+            truth = L0 + (0.03 if mutate == "shift_plant" and fam == "T2" else 0.0)
+            Ls, bars = [], []
+            for yy in draws(clean, sig, ip, nscale):
+                try:
+                    L, bar = f(D, yy)
+                except Exception as exc:  # a failed fit counts as a failure of the rules
+                    L, bar = float("nan"), float("nan")
+                Ls.append(L + (0.02 if mutate == "bias_est" else 0.0))
+                bars.append(bar * (0.01 if mutate == "bar_x001" else 1.0))
+            res[pname] = (fam, truth, np.array(Ls), np.array(bars))
+        Ls, bars = [], []
+        for yy in draws(ctrl_clean, sig, len(plants_), nscale):
+            try:
+                L, bar = f(D, yy)
+            except Exception:
+                L, bar = float("nan"), float("nan")
+            Ls.append(L + (0.02 if mutate == "bias_est" else 0.0))
+            bars.append(bar)
+        res["T3"] = ("T3", ctrl_truth, np.array(Ls), np.array(bars))
+        results[cid] = res
+    return results
+
+
+def m1_check(D, y, names, mutate):
+    """P5 / M1: the 50-digit and the float64 weights give the same L on every plant (noiseless)"""
+    plants_ = plant_set(D, y)
+    worst = {}
+    for cid, start, k in LINEAR:
+        if cid not in names:
+            continue
+        c = lin(D, start, k, perturb=(mutate == "perturb_w"))
+        w = 0.0
+        for fam, L0, clean in plants_.values():
+            w = max(w, abs(float(c.w @ clean[c.sel]) - float(c.w64 @ clean[c.sel])))
+        worst[cid] = w
+    return worst
+
+
+def exact_recovery(D, y, mutate):
+    """E1: the noiseless T1 plants through the in-class k = 5 fit return L0 to 1e-9"""
+    exps = [0, 2, 3, 4, 5, 6] if mutate == "free_exponent" else None
+    c = Lin(D, 0.0, 5, exps)
+    worst = 0.0
+    for name, (fam, L0, clean) in plant_set(D, y).items():
+        if fam == "T1":
+            worst = max(worst, abs(c.L(clean) - L0))
+    return worst
+
+
+def verdict(res):
+    """the rules P1 to P4 for one candidate's results; returns the numbers and the four flags"""
+    graded = [(n, v) for n, v in res.items() if v[0] in ("T2", "T4", "T5")]
+    t1 = [(n, v) for n, v in res.items() if v[0] == "T1"]
+
+    def worst(items):
+        w = 0.0
+        for n, (fam, L0, L, bar) in items:
+            e = np.abs(L - L0)
+            w = np.nan if np.isnan(e).any() else max(w, float(e.max()))
+            if np.isnan(w):
+                return w
+        return w
+
+    w1, w2 = worst(graded), worst(t1)
+    p1 = bool(w1 <= 0.01)
+    p2 = bool(w2 <= 0.01)
+    c = res["T3"]
+    seen = float(np.nanmin(np.abs(c[2] - (-1.00)))) if not np.isnan(c[2]).any() else float("nan")
+    p3 = bool(seen >= 0.04)
+    cover, medbar, p4 = [], [], True
+    for n, (fam, L0, L, bar) in [(n, v) for n, v in res.items() if v[0] != "T3"]:
+        cov = int((np.abs(L - L0) <= bar).sum())
+        mb = float(np.median(bar))
+        cover.append(cov)
+        medbar.append(mb)
+        if not (cov >= 20 and mb <= 0.01):
+            p4 = False
+    return dict(w1=w1, w2=w2, seen=seen, mincover=min(cover), maxmedbar=max(medbar), P1=p1, P2=p2, P3=p3, P4=p4)
+
+
+def stage_plants(mutate):
+    D, y = data()
+    cands = candidates()
+    names = list(cands)
+    print(f"planted test: {len(plant_set(D, y))} plants + the T3 control, {NDRAW} draws each "
+          f"(draw 0 noiseless, seeds {SEED}..), mutation: {mutate or 'none'}")
+    ex = exact_recovery(D, y, mutate)
+    ok_ex = ex <= 1e-9
+    print(f"E1 exact recovery of the noiseless T1 plants by the in-class k = 5 fit: {ex:.2e}  "
+          f"{'PASS' if ok_ex else 'FAIL'}")
+    m1 = m1_check(D, y, names, mutate)
+    bad_m1 = {k: v for k, v in m1.items() if v > 1e-9}
+    print("M1 50-digit against float64 weights on the plants: " + ", ".join(f"{k} {v:.1e}" for k, v in m1.items()))
+    print(f"M1 {'PASS' if not bad_m1 else 'FAIL ' + str(sorted(bad_m1))}")
+    results = run_plants(D, y, names, mutate)
+    print("\nper candidate: worst |error| over the graded out-of-class plants (P1) and the T1 plants (P2), the "
+          "smallest |estimate + 1.00| on the T3 control (P3), the fewest covered draws of 21 and the largest median bar (P4)\n")
+    print(f"{'cand':6s} {'P1 worst':>9s} {'P2 worst':>9s} {'P3 seen':>8s} {'cover':>5s} {'med bar':>8s}   P1 P2 P3 P4 P5")
+    rows = {}
+    for cid in names:
+        v = verdict(results[cid])
+        v["P5"] = bool(m1.get(cid, 0.0) <= 1e-9)
+        rows[cid] = v
+        flag = lambda b: "ok" if b else "--"
+        print(f"{cid:6s} {v['w1']:9.2e} {v['w2']:9.2e} {v['seen']:8.4f} {v['mincover']:5d} {v['maxmedbar']:8.1e}   "
+              f"{flag(v['P1'])} {flag(v['P2'])} {flag(v['P3'])} {flag(v['P4'])} {flag(v['P5'])}")
+    print("\nper plant, worst |error| over the 21 draws (the T3 control: error against its shifted truth):")
+    pn = list(results[names[0]])
+    print(f"{'plant':12s} " + " ".join(f"{c:>8s}" for c in names))
+    for p in pn:
+        line = []
+        for cid in names:
+            fam, L0, L, bar = results[cid][p]
+            line.append(f"{float(np.abs(L - L0).max()):8.1e}")
+        print(f"{p:12s} " + " ".join(line))
+    passing = [c for c in names if all(rows[c][r] for r in ("P1", "P2", "P3", "P4", "P5"))]
+    ok = ok_ex and not bad_m1
+    print(f"\ncandidates passing P1 to P5: {passing or 'none'}")
+    if passing:
+        pick = min(passing, key=lambda c: max(rows[c]["w1"], rows[c]["w2"]))
+        print(f"smallest worst-case error among them: {pick}")
+    else:
+        ok = False
+    print(f"{'PASS' if ok else 'FAIL'}  planted test")
+    return 0 if ok else 1
+
+
 def main():
     opts = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
     stage = opts.get("stage", "")
@@ -176,6 +533,8 @@ def main():
         sys.exit(stage_noise(mutate))
     if stage == "diagnose":
         sys.exit(stage_diagnose())
+    if stage == "plants":
+        sys.exit(stage_plants(mutate))
     print(__doc__)
     sys.exit(2)
 
