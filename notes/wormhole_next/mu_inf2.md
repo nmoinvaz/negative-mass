@@ -175,3 +175,54 @@ Made on 2026-12-17, before any candidate of §4 ran, in the commit that adds the
 - C6 starts from the linearized weighted rational fit (a [3/3] form needs seven series terms, so a k = 5 polynomial
   start was wrong).
 - The `wrong_class` mutation is replaced by `shift_plant`, and the exact-recovery check is named E1.
+
+## 11. Round 2 and the range stage
+
+Dated 2026-12-17, written after round 1 (`mu_inf2_plants.log`, commit 33ba1c0) and before round 2 or the range stage ran.
+The pass rules P1 to P5 are unchanged.
+
+**What round 1 showed.** No candidate passed. Only C1 k = 6 (all records, worst error 8.1×10⁻³) and C2 k = 5 (D ≥ 20,
+9.6×10⁻³) meet P1 to P3. Both fail P4, because their bars (the neighbor-order range plus twice the noise) cover only 9 of 21
+draws on some plants. The errors are truncation bias: on every plant the noiseless draw and the mean of the noisy draws
+agree to 5×10⁻⁴. The bias is largest at L0 = −0.98 and −1.02 on T2 and T5.
+
+**Round-2 candidates.** The same two fits with two other bars:
+
+| id | fit | bar |
+|---|---|---|
+| R1 | C1 k = 6 | twice the neighbor-order range, plus twice the noise σ_L |
+| R2 | C2 k = 5 | same |
+| R3 | C1 k = 6 | fixed at 0.01, the largest error the estimator makes on the 24 plants of §3, rounded up (an *estimator range calibrated on plants*) |
+| R4 | C2 k = 5 | fixed at 0.01 |
+
+R3 and R4 have a bar chosen after seeing the same plants they are graded on, so P4 is true for them by construction when
+P1 holds. They are graded on held-out plants too.
+
+**Held-out plants (P6).** Three families that no candidate was selected on, each fitted to the real records with L0 held
+by the weighted rule, at L0 = −0.98, −0.99, −1.00, −1.01 and −1.02 (15 plants, 21 draws, seeds 133 onward):
+
+| family | terms |
+|---|---|
+| V1 | t, t², t³, t⁴, t^{3/2} |
+| V2 | t, t², t³, t⁴, t³/(1 + t/0.06), a pole at n = −16.7 |
+| V3 | t, t², t³, t^{5/2}, t² ln(1/t) |
+
+P6: every draw of every held-out plant within ±0.01 of L0. A round-2 candidate passes if it meets P1 to P5 and P6. The
+round-1 candidates are also run on the held-out plants and reported, not graded.
+
+**Selection.** The passing round-2 candidate with the smallest worst-case error on P1, P2 and P6. If none passes, the
+report says so, the real data are not used, and the next step is the range stage.
+
+**Range stage** (`--stage=range`, §7). The real grid extended with the records of #32's range, the plants evaluated at the
+added D with the models of §3 (fitted to the 11 real records only):
+
+| grid | added D |
+|---|---|
+| G1 | 75, 85, 100 |
+| G2 | G1 and 125, 150 |
+| G3 | G2 and 175, 200, 215 |
+
+The added records carry σ = `NOISE_HI` (8×10⁻⁶), or σ = `NOISE_LO` (10⁻⁷) if #32's quad-double states are as smooth as
+the D ≤ 60 records here. The stage runs all round-1 candidates, grades P1 and P2 as in §5 and reports P4. It says
+which grid, if any, lets a candidate meet P1, P2 and P4. It is a statement about the estimator and says nothing about
+the existence of such records or their noise.
