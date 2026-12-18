@@ -1,0 +1,220 @@
+# Boost-rotating self-similar solutions of the normal plus ghost pair: design (#47)
+
+Fixed on 2026-12-18, before any run of record. Machine: rpi5-ubuntu. Code: `o11_equations.py`, `o11_lateral.py`,
+`o11_pert.py` in this folder. The choptuik-large-d (CLD) sources they adapt are copied unchanged into `cld/` from commit
+`a69777e54575320da885e967c45710c72664df13` (`cld/PROVENANCE.md`, `cld_SHA256.txt`). Raw output: negative-mass-raw,
+folder `I47-rpi5`.
+
+Status words are those of AGENTS.md. A formula marked *checked symbolically* is reproduced by `o11_equations.py` from
+the covariant equations; a hand derivation not yet so checked says so.
+
+## 1. The problem
+
+Real scalars phi_+ and phi_- with the action S = int sqrt(-g) [R - 2 grad phi_+ . grad phi_-], kappa = 0. With
+phi_+- = phi_1 +- phi_2 this is a normal scalar phi_1 plus a ghost phi_2 (*checked symbolically*, `o11_equations.py` A0:
+d phi_+ . d phi_- = (d phi_1)^2 - (d phi_2)^2). It is the HE kappa = 0 action with F -> phi_+, Fbar -> phi_-: the
+same complexified equations, on the real slice where both fields are real and independent. The HE slice has
+Fbar = conj(F).
+
+The ansatz is the CSS one of CLD with the rotation of the target replaced by a boost:
+
+    phi_+ = (-t)^nu f_+(x),   phi_- = (-t)^(-nu) f_-(x),   x = r/(-t),
+    ds^2 = -alpha^2 dt^2 + a^2 dr^2 + r^2 dOmega_n^2,
+
+alpha = alpha(x), a = a(x), nu real, D = n + 2. HE's i omega is nu: omega -> -i nu, omega^2 -> -nu^2.
+
+## 2. The equations (*checked symbolically*)
+
+With b = alpha/a, u = a^2 - 1, q_+- = f_+-', Delta = b^2 - x^2, and
+
+    p_+ = (nu f_+ - x q_+)/b,   p_- = (-nu f_- - x q_-)/b,
+
+the ODEs are
+
+    x b'/b = (n-1) u,      u = 2x/(n(n-1)) [ x (p_+ p_- + q_+ q_-) + b (p_+ q_- + p_- q_+) ],
+    A = 2x - (n-1) u x - (b^2/x) (n + (n-1) u),
+    Delta f_+'' = q_+ (A - 2 nu x) - f_+ (-nu^2 + nu (1 - (n-1) u)),
+    Delta f_-'' = q_- (A + 2 nu x) - f_- (-nu^2 - nu (1 - (n-1) u)).
+
+They are CLD's kappa = 0 equations (CSS.md section 1, `css_lateral.py` `rhs_c`) with i omega -> nu in the f_+
+equation and -i omega -> -nu in the f_- equation. `o11_equations.py` derives them from the PDE reduction (wave equation, Hamiltonian,
+slicing and momentum constraints, n general) and checks: the slicing equation gives b'; the Hamiltonian and momentum
+constraints combine to the algebraic u (their difference is -(n-1) a/(2x) times (u - u_alg)); both wave equations equal
+Delta f'' - rhs with no use of a'. Four mutations (`nu_ghost`, `u_sign`, `stress_sign`, `rhs_minus`) each make it exit
+non-zero.
+
+Centre: f_+- = f_+-(0) + f2_+- x^2, b = 1 + b2 x^2, with (*checked symbolically*)
+
+    f2_+ = -f_+(0) nu (1 - nu)/(2(n+1)),   f2_- = f_-(0) nu (1 + nu)/(2(n+1)),
+    u2 = -2 nu^2 P/(n (n+1)),   b2 = (n-1) u2/2,   P = f_+(0) f_-(0).
+
+Sign of P. P = phi_+ phi_- = phi_1^2 - phi_2^2 at the centre, so P > 0 is normal-dominated in field value and P < 0
+ghost-dominated, as the issue words it. The central energy goes the other way: u2 has the sign of -P (formula above,
+*checked symbolically*). P > 0 has u2 < 0 (a < 1 near the centre); P < 0 has u2 > 0, as for HE.
+Both signs are searched and every record carries sign(P) and sign(u2).
+
+## 3. Reality condition, jump, counting
+
+Horizon. b = x at x = x_h (the past light cone of the singularity). The f_+- equations have an irregular solution
+c_+- (x_h - x)^mu_+- with (n = D - 2, kappa_s = 1 - (n-1) u_h)
+
+    mu_+ = 1 + (n - 2 + 2(n-1) u_h + 2 nu)/(2 kappa_s),    mu_- = 1 + (n - 2 + 2(n-1) u_h - 2 nu)/(2 kappa_s)
+
+(hand derivation, from the leading terms at b = x; for flat space, u_h = 0, mu_+ = nu + n/2, which matches the exact
+hypergeometric solution in section 5, P1). Both exponents are real, so analyticity at x_h is two real conditions
+c_+ = c_- = 0.
+
+Complex-path shooting, as CLD. Shoot from the centre along the real axis to x_h - R, then along the upper half circle
+|x - x_h| = R to x_h + R. An analytic solution arrives with the value of the lower path. The jump of the component k is
+c_k (e^(i pi mu_k) - e^(-i pi mu_k)) R^mu_k (1 + ...), zero when c_k = 0 or when mu_k is an integer. At an integer mu
+a generic solution has a logarithm instead and the jump stays finite; for the flat polynomial solutions (nu a whole
+number) it vanishes (section 5).
+
+New reality condition. On the real axis left of x_h, f_+ and f_- are real. The ODEs have real coefficients, so the lower
+path is the componentwise complex conjugate of the upper path: f_k,lower(conj x) = conj(f_k,upper(x)). The jump is
+
+    J_+ = f_+,up(x_h + R) - conj(f_+,up(x_h + R)),   J_- = f_-,up - conj(f_-,up),     both purely imaginary.
+
+HE's condition is different: there the lower path is the conjugate with f_+ <-> f_-, and J = f_+,up - conj(f_-,up). The
+code carries both (`form = o11` and `form = he`) so that the same integrator is run on both. The lower arc can also be
+integrated directly (`lower = direct`), which assumes nothing about reality; section 5 P5 compares the two.
+Mutation `he_conj` takes the HE conjugation in the O(1,1) branch and must fail the controls.
+
+Counting. The shot from the centre has the parameters nu, f_+(0), f_-(0). The equations are invariant under the boost
+f_+ -> k f_+, f_- -> f_-/k (non-compact), which moves c_+ -> k c_+ and c_- -> c_-/k. The orbit is fixed by the gauge
+
+    f_+(0) = sqrt|P|,   f_-(0) = sign(P) sqrt|P|,
+
+so the unknowns are (nu, P), two real numbers. The conditions are Im f_+,up = Im f_-,up = 0 at x_h + R, two real
+numbers. HE has the same count (omega, |f(0)|; the phase fixed by Im f(0) = 0; one complex condition). A solution is
+therefore expected to be isolated if it exists. The reflection (phi_+ <-> phi_-, nu -> -nu) is a symmetry, so nu > 0 is
+no loss. phi -> -phi is another.
+
+## 4. Search
+
+Fixed now.
+
+Region. D = 4 (n = 2). nu in (0, 6]: the map has nu = 0.05, 0.10, ..., 6.00 (120 values), |P| = 10^(-2 + 3.5 k/60),
+k = 0..60 (0.01 to 31.6), both signs: 120 x 122 = 14640 shots. D = 5 (n = 3) only if D = 4 produces an accepted
+solution; the same region and grid, run as a second stage.
+
+Stage S1, the map. At every grid point shoot along the real axis (rtol 1e-10, atol 1e-12) for the horizon, then the
+jump at R = 0.3 x_h (rtol 1e-12, atol 1e-14). Record status, x_h, the jump, u_h, mu_+-, sign(u2).
+
+Stage S2, Newton. Start points: (a) the 24 x 16 grid nu = 0.25 j (j = 1..24), P = +-{0.01, 0.03, 0.1, 0.3, 1, 3, 10,
+30}; (b) the centre of every map cell (four corners all with a horizon and a finite jump) in which both Im f_+,up and
+Im f_-,up change sign among the four corners. Newton on (nu, P): forward-difference Jacobian, step 1e-7 max(1, |.|),
+backtracking up to 12 halvings on |J|, R = 0.3 x_h, at most 40 iterations. It ends as CONVERGED (max|J_k| <= 1e-10),
+STALLED (no backtracking step decreases |J|), LEFT_BOX (nu outside (0.01, 12] or |P| outside [1e-4, 1e3]), NO_HORIZON,
+DEGENERATE, or MAXIT. Every start and its end go to the raw folder, one JSON line each, with the iterates.
+
+Pilot. Before the map: 200 shots, the 40 slowest of a 12 x 12 coarse survey and 160 drawn at random from the map. A
+shot is stopped at 4e5 right-hand-side evaluations (status BUDGET). The map is launched if the projected time is at
+most 3 hours at one process under `nice -n 10`; otherwise the nu step is doubled and the note updated first.
+
+Degenerate shots are reported, not discarded. A shot has status
+
+- NOHORIZON: b stays above x up to x = 40 (the gauge b(0) = 1 has no light cone),
+- DEGEN_A: 1 + u falls to 1e-6 (a -> 0, the metric degenerates),
+- DEGEN_B: b falls to 1e-6,
+- BLOWUP: |f| or |q| exceeds 1e8,
+- BUDGET: the evaluation limit.
+
+The map table and the final report give the count of each status per sign of P and per range of nu. They are a
+finding about the region (where a horizon forms), not a failure of the search.
+
+## 5. What counts as a solution
+
+A Newton end is accepted as a solution only if all of the following hold. The raw record has the numbers.
+
+| id | test | threshold |
+|---|---|---|
+| S1 | max over k of abs(J_k) at R_1 = 0.3 x_h, rtol 1e-12, atol 1e-14 | <= 1e-10 |
+| S2 | same point at R_2 = 0.6 x_h, rtol 1e-10, atol 1e-12 | <= 1e-8 |
+| S3 | Newton restarted at R_2 ends at (nu', P') with | abs(nu'-nu) <= 1e-8, abs(P'-P) <= 1e-8 max(1, abs(P)) |
+| S4 | extra residuals Im q_+-, Im b at the end of the arc (R_1) | <= 1e-8 |
+| S5 | lower arc integrated directly against the conjugate of the upper arc | <= 1e-9 |
+| S6 | smallest over largest singular value of the 2 x 2 Jacobian of J in (nu, P) | >= 1e-6 |
+| S7 | abs(P) >= 1e-3 (not the flat family f_- = 0) | and abs(u_h) >= 1e-3 |
+| S8 | abs(sin(pi mu_+-)) at the root | >= 1e-3 |
+
+A root that fails S6, S7 or S8 but passes S1 to S5 is reported as FLAGGED with the failing test; it is not called a
+solution. A root that fails S1 to S5 is reported as not converged. No threshold is changed after a run.
+
+## 6. Controls and planted truths (run before the search; tolerances fixed now)
+
+Every control is a function in `o11_lateral.py --selftest` that returns pass or fail; the self-test exits non-zero
+when any fails. `--mutate=NAME` breaks one input and the self-test must exit non-zero; the table lists which control
+catches which mutation.
+
+| id | what | pass criterion |
+|---|---|---|
+| E | `o11_equations.py` (section 2) | exit 0; each of its 4 mutations exits non-zero |
+| E2 | `rhs` against the right-hand side solved from the PDE reduction at 20 random complex points | relative difference <= 1e-12 |
+| P1 | flat space, f_- = 0, D = 4 and 5, nu in {0.5, 1.5, 2.5, 3.3, 5.7}: f_+ on the upper arc end x_h + R, against mpmath hyp2f1(-nu/2, (1-nu)/2; (n+1)/2; x^2) continued above the cut; likewise f_- with f_+ = 0 against hyp2f1(nu/2, (1+nu)/2; (n+1)/2; x^2) | abs difference <= 1e-9 |
+| P2 | flat polynomial solutions: nu = 1: f_+ = 1; nu = 2: f_+ = 1 + x^2/(D-1), D = 4 and 5, at x = 0.5 and x = 0.9; x_h = 1 | <= 1e-10; abs(x_h - 1) <= 1e-9 |
+| P3 | boost: (f_+(0), f_-(0)) -> (k f_+(0), f_-(0)/k), k = 2.5, at (nu, P) = (1, -0.3) and (0.5, 0.1) | x_h same to 1e-9; J_+ -> k J_+, J_- -> J_-/k to 1e-9 relative |
+| P4 | reflection: (nu, f_+, f_-) -> (-nu, f_-, f_+) | J_+ and J_- swap to 1e-9 relative |
+| P5 | lower arc integrated directly equals the componentwise conjugate of the upper arc (o11 form) | <= 1e-9 |
+| H1 | `form = he`, nu = i omega, f_+ = f_- = f_0 real, against the unchanged CLD `css_lateral.jump` at three points near the kappa = 0 solution | abs difference <= 1e-10 |
+| H2 | HE Newton from (omega, f_0) = (1.9, 1.2), `form = he`; targets from CSS.md section 4 (lines 232 to 235): omega = 1.9154446900 (collocation) and 1.915444689893 (CLD shooting); x_h = 5.0035382599 (collocation; CLD shooting 5.0035382522); omega f_0/sqrt(4 pi) = 0.6721726675; u(x_h) = 0.3970720442; x_h and u(x_h) by the Cauchy integrals of `horizon_data` | omega 1e-8 of both; x_h 1e-7; p(0)/sqrt(4 pi) 1e-8; u(x_h) 1e-7 |
+| X1 | `mutate=he_conj`: o11-form shots with the HE conjugation | P3, P4 and P5 must fail |
+
+P1 can fail by a wrong n, a wrong sign of nu, a wrong branch of the continuation, or a wrong centre series. P2 is
+exact (a terminating series). In flat space with D = 4 and whole nu, mu = nu + 1 is an integer and the jump
+vanishes whether or not the solution is analytic: P1 uses non-integer nu for that reason and P2 checks the value, not
+the jump. H1 shares nothing with `o11_lateral.jump` but the ODE; H2 shares nothing with CLD's Newton but the ODE.
+
+Mutations of `o11_lateral.py` (each must make the self-test exit non-zero, and the table in the report gives the
+control that fired): `u_sign` (sign of u), `u_cross_sign` (sign of the b(p_+ q_- + p_- q_+) term), `nu_ghost`
+(sign of nu in the f_- equation), `he_conj`.
+
+## 7. Perturbations
+
+Perturbations are psi_+ = f_+ + eps e^(lam tau) A(x), psi_- = f_- + eps e^(lam tau) B(x), tau = -ln(-t), with b and u
+perturbed and the gauge db(0) = 0, as in CSS.md section 1. The linearization is CLD's `css_pert.py` `build()` with
+i omega -> nu in the psi_+ equations, -i omega -> -nu in the psi_- equations, kappa = 0 (`o11_pert.py`; the sympy
+linearization is generated, not typed). A and B are independent and the problem is complex-linear in them, so the
+jump matrix M(lambda) (columns: the two regular centre data (A(0), B(0)); rows: the jumps of A and B between the
+upper and lower arcs, both arcs integrated) needs no reality condition; the real form enters through the background
+and through nu. The growth rates are the zeros of det M(lambda), an entire function; the number in a box is its
+winding number (CLD `winding_path`).
+
+Exact zeros of det M (hand derivation from the symmetries of the equations, not yet checked symbolically; the
+controls below test them and a miss is reported, not explained away):
+
+| lambda | mode |
+|---|---|
+| 1 | time translation |
+| 0 | boost, (A, B) = (f_+, -f_-); the analogue of the HE phase mode |
+| nu | shift phi_+ -> phi_+ + c, (A, B) = (c, 0); the analogue of +i omega |
+| -nu | shift phi_- -> phi_- + c, (A, B) = (0, c); the analogue of -i omega |
+
+The shifts are modes of the equations because the action depends on the fields through their gradients only. They
+count as analytic modes at the horizon for every background. The count for a solution is the number of zeros of det M
+with Re lambda > 0 in the box 0.02 < Re lambda < 12, abs(Im lambda) < 12 (det M must have no zero on the box edge),
+minus the exact modes lambda = 1 and lambda = nu (shown as such), which leaves the nontrivial unstable modes. The box
+size is a stated choice; the report says zeros beyond it were not searched.
+
+Controls (fixed now). A background in the flat family has f_- = 0, nu = 1 or 2, x_h = 1 (section 6, P2).
+
+| id | what | pass criterion |
+|---|---|---|
+| PH1 | HE kappa = 0, D = 4, nu = i omega (omega, f_0 from H2): roots of det M near 1, 2.5, 0.26 + 3.5i, 0, i omega | lambda = 1, 0 and +- i omega each to 1e-8; 2.5832752 to 1e-6; 0.2586698 + 3.5022488i to 1e-6 (CSS.md lines 236, 237) |
+| PH2 | winding number of det M on the box 0.02 < Re < 6, abs(Im) < 8, same background | 4 (the roots 1, 2.5833, 0.2587 +- 3.5022i) |
+| PF1 | flat background, f_- = 0, D = 4, nu = 2 and nu = 1: roots of det M near lambda = 1, 0, nu | each to 1e-8, or reported with the miss |
+| PF2 | winding number of det M on the box 0.5 < Re < nu + 1.5, abs(Im) < 3 for nu = 2 | 2 (lambda = 1 and 2) |
+| XP | `mutate=pert_nu` (sign of nu in the psi_- equations) | PH1 fails |
+
+PH1 and PH2 are the quantitative controls: they test the adapted `css_pert.py` against the published spectrum under
+the original reality condition, which is the control the task names. PF1 and PF2 test the O(1,1) change of the
+equations (the sign of nu in the psi_- equations), not the reality condition.
+
+## 8. Outputs and reporting
+
+Per solution: nu, f_+(0) f_-(0), sign(u2), x_h, u_h, mu_+-, the residuals S1 to S8, the unstable-mode count. If none
+is found: the region searched, the number of starts and their end classes, the map's status table, and the sign-box
+cells (with the reason Newton did not end in a root in each).
+
+Whatever the result, nothing here is a claim of novelty: the Lorentzian-target case is "not studied" only in the sense
+of what `critical_ghost.md` section 2.5 records as read. The Brans-Dicke omega < -3/2 case is issue #48.
