@@ -1,0 +1,40 @@
+merge_scaled.py --mutate=ladder
+ok   bg Liouville nu'' = eps2 e^{2 nu}: residual 0  [0 s]
+ok   bg nu'^2 - nu'' = Lam^2 = -eps2: residual 0  [0 s]
+ok   bg nu equals master_general.background_exprs()[0] at gamma1 = 0: max difference 0.0  [0 s]
+ok   near p at eps2^0 equals p0: difference 0  [1 s]
+ok   near p at eps2^1 equals the e-part of p2: difference 0  [1 s]
+ok   near q at eps2^0 vanishes: difference 0  [1 s]
+ok   near q at eps2^1 equals the e-part of q2: difference 0  [1 s]
+ok   series p x^-2: symbolic zero  [10 s]
+ok   series p x^-1: symbolic zero  [10 s]
+ok   series p x^0: symbolic zero  [10 s]
+ok   series p x^1: symbolic zero  [10 s]
+ok   series p x^2: symbolic zero  [10 s]
+ok   series p x^3: symbolic zero  [10 s]
+ok   series q x^-2: symbolic zero  [14 s]
+ok   series q x^-1: symbolic zero  [14 s]
+ok   series q x^0: symbolic zero  [14 s]
+ok   series q x^1: symbolic zero  [14 s]
+ok   series q x^2: symbolic zero  [14 s]
+ok   series q x^3: symbolic zero  [14 s]
+ok   ladder L Y1 = -Q1: max residual 3.89e-62  [14 s]
+ok   ladder L Y2 = -F2 (closed-form Y2): max residual 9.33e-61  [14 s]
+ok   ladder I2 closed form (pi/2)(w0^2 - 2 w0 + e) = quadrature of F2: max difference 8.24e-56 at 6 points  [15 s]
+ok   planted e = 0: I2(w0 = 2) = 0: I2 = 9.12e-57  [15 s]
+ok   planted e = 0: I2(w0 = 0) = 0: I2 = -3.04e-57  [15 s]
+FAIL planted group completed: raised ZeroDivisionError:   [16 s]
+ok   merge below: e = 1 - 0.2: real pair 1 -+ sqrt(delta): w = 0.552786404500042, 1.44721359549996  [20 s]
+ok   merge above: e = 1 + 0.2: complex pair 1 -+ i sqrt(delta): w = (1.0 - 0.4472135955j), (1.0 + 0.4472135955j)  [25 s]
+ok   merge below: e = 1 - 0.01: real pair 1 -+ sqrt(delta): w = 0.9, 1.1  [31 s]
+ok   merge above: e = 1 + 0.01: complex pair 1 -+ i sqrt(delta): w = (1.0 - 0.1j), (1.0 + 0.1j)  [36 s]
+ok   merge: I2(1, 1) = 0 and dI2/dw0(1, 1) = 0 (double root): I2 = 2.46e-57, dI2/dw0 = 0.0  [36 s]
+FAIL merge: I3'(1, 1) = 3 pi / 2: I3' = -0.606789763508705511269367206598, 3 pi/2 = 4.71238898038468985769396507492  [36 s]
+     e*(x) = 1 + x eps1 with eps1 = -(2/pi) I3' = 0.38629436111989061883 (e = eps2 N1^2, x = 1/N1); with e_task = eps2 (D-2)^2 = e (1 + x)^2 and u = 1/(D-2): e*_task = 1 + c1 u + ..., c1 = eps1 + 2 = 2.3862943611198906188
+     w1 on both branches (e = eps2 N1^2): Wh^2 = N1 w0 + w1 + O(1/N1)
+     e      branch      w0                      w1
+FAIL table group completed: raised ZeroDivisionError:   [37 s]
+FAIL: planted group completed; merge: I3'(1, 1) = 3 pi / 2; table group completed
+Command exited with non-zero status 1
+wall 37.89 s
+exit 1

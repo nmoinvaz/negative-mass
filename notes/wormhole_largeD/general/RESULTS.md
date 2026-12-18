@@ -394,6 +394,11 @@ no real root; complex roots (Im omega > 0): [(-0.07492081259045122+0.22005340405
 That is the oscillating growth of the charged family at large D with the charge held fixed: *numerical evidence*, one
 value of ε₂, found by the same shooting as the real roots.
 
+2026-12-17 (#29): `merge_limit.md` derives ε₂*(D − 2)² = 1 − 1/(D − 2) + O(1/(D − 2)²) (*proved (by hand)*, conditional
+on its hypothesis H) and compares it with new readings at D = 10 to 80 (0.8814 to 0.9872). The declared fit test failed, a
+post hoc rereading fits only at degree 5, and the quadratic fit above has coefficients that are not stable against its
+degree; see `merge_limit.md` sections 6 and 9.
+
 ### 3.6 The determinant forms and the fast path (R6)
 
 *numerical evidence.* Two numerical choices could change a root: the form of the determinant, and the double-precision

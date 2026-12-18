@@ -1,0 +1,90 @@
+merge_fit.py --mutate=wrongE
+rows (D, source, eps2*, error, e_task = eps2* (D - 2)^2, sigma):
+     D   4 old: eps2* = 0.1902993869 +- 1.00e-06; e_task = 0.76119755 +- 4.00e-06; (e_task - 1 + u)/u^2 = +1.0448
+     D   6 old: eps2* = 0.0501914562 +- 1.00e-06; e_task = 0.80306330 +- 1.60e-05; (e_task - 1 + u)/u^2 = +0.8490
+     D   8 old: eps2* = 0.0236085422 +- 1.00e-06; e_task = 0.84990752 +- 3.60e-05; (e_task - 1 + u)/u^2 = +0.5967
+     D  10 old: eps2* = 0.01377165461 +- 1.00e-06; e_task = 0.88138590 +- 6.40e-05; (e_task - 1 + u)/u^2 = +0.4087
+     D  14 old: eps2* = 0.006375236821 +- 1.00e-06; e_task = 0.91803410 +- 1.44e-04; (e_task - 1 + u)/u^2 = +0.1969
+     D  20 old: eps2* = 0.00291562616 +- 1.00e-06; e_task = 0.94466288 +- 3.24e-04; (e_task - 1 + u)/u^2 = +0.0708
+     D  10 new: eps2* = 0.01377163666 +- 1.38e-11; e_task = 0.88138475 +- 8.81e-10; (e_task - 1 + u)/u^2 = +0.4086
+     D  20 new: eps2* = 0.002915625616 +- 2.92e-12; e_task = 0.94466270 +- 9.45e-10; (e_task - 1 + u)/u^2 = +0.0707
+     D  30 new: eps2* = 0.001229964422 +- 1.23e-12; e_task = 0.96429211 +- 9.64e-10; (e_task - 1 + u)/u^2 = +0.0050
+     D  40 new: eps2* = 0.0006742887178 +- 6.74e-13; e_task = 0.97367291 +- 9.74e-10; (e_task - 1 + u)/u^2 = -0.0163
+     D  60 new: eps2* = 0.0002921372035 +- 2.92e-13; e_task = 0.98274955 +- 9.83e-10; (e_task - 1 + u)/u^2 = -0.0305
+     D  80 new: eps2* = 0.0001622573463 +- 4.00e-13; e_task = 0.98717369 +- 2.43e-09; (e_task - 1 + u)/u^2 = -0.0352
+fit rows: 4o, 6o, 8o, 14o, 10n, 20n, 30n, 40n, 60n, 80n (an old reading is left out of the fits where a new one exists at the same D; R2 compares the two)
+ok   R2 D = 10: new reading against the old quadratic reading: difference -1.80e-08, limit 2.00e-06
+ok   R2 D = 20: new reading against the old quadratic reading: difference -5.44e-10, limit 2.00e-06
+ok   R3a D = 10, e = 0.3: real pair present (merge value 0.67481): present
+ok   R3a D = 10, e = 0.5: real pair present (merge value 0.67481): present
+ok   R3a D = 10, e = 0.7: real pair absent (merge value 0.67481): absent, observed
+ok   R3a D = 10, e = 0.9: real pair absent (merge value 0.67481): absent, observed
+ok   R3a D = 20, e = 0.3: real pair present (merge value 0.84262): present
+ok   R3a D = 20, e = 0.5: real pair present (merge value 0.84262): present
+ok   R3a D = 20, e = 0.7: real pair present (merge value 0.84262): present
+ok   R3a D = 20, e = 0.9: real pair absent (merge value 0.84262): absent, observed
+ok   R3a D = 30, e = 0.3: real pair present (merge value 0.89664): present
+ok   R3a D = 30, e = 0.5: real pair present (merge value 0.89664): present
+ok   R3a D = 30, e = 0.7: real pair present (merge value 0.89664): present
+ok   R3a D = 30, e = 0.9: real pair absent (merge value 0.89664): absent, observed
+ok   R3a D = 40, e = 0.3: real pair present (merge value 0.92310): present
+ok   R3a D = 40, e = 0.5: real pair present (merge value 0.92310): present
+ok   R3a D = 40, e = 0.7: real pair present (merge value 0.92310): present
+ok   R3a D = 40, e = 0.9: real pair present (merge value 0.92310): present
+ok   R3a D = 60, e = 0.3: real pair present (merge value 0.94915): present
+ok   R3a D = 60, e = 0.5: real pair present (merge value 0.94915): present
+ok   R3a D = 60, e = 0.7: real pair present (merge value 0.94915): present
+ok   R3a D = 60, e = 0.9: real pair present (merge value 0.94915): present
+     e = 0.3 lower: r = What^2 - N1 w0 - w1 D 10: +0.02407 (N1 r +0.1685), D 20: +0.00547 (N1 r +0.0929), D 30: +0.00289 (N1 r +0.0779), D 40: +0.00194 (N1 r +0.0718), D 60: +0.00117 (N1 r +0.0664)
+ok   R3 e = 0.3 lower: |r| falls with D = [10, 20, 30, 40, 60] and N1 r agrees within 30 % at D = 40, 60: ratio 0.925
+     e = 0.3 upper: r = What^2 - N1 w0 - w1 D 10: +0.68441 (N1 r +4.7909), D 20: +0.28955 (N1 r +4.9223), D 30: +0.17698 (N1 r +4.7785), D 40: +0.12647 (N1 r +4.6794), D 60: +0.08013 (N1 r +4.5675)
+ok   R3 e = 0.3 upper: |r| falls with D = [10, 20, 30, 40, 60] and N1 r agrees within 30 % at D = 40, 60: ratio 0.976
+     e = 0.5 lower: r = What^2 - N1 w0 - w1 D 10: +0.16548 (N1 r +1.1583), D 20: +0.04518 (N1 r +0.7680), D 30: +0.02550 (N1 r +0.6885), D 40: +0.01771 (N1 r +0.6553), D 60: +0.01098 (N1 r +0.6258)
+ok   R3 e = 0.5 lower: |r| falls with D = [10, 20, 30, 40, 60] and N1 r agrees within 30 % at D = 40, 60: ratio 0.955
+     e = 0.5 upper: r = What^2 - N1 w0 - w1 D 10: +0.47818 (N1 r +3.3473), D 20: +0.21532 (N1 r +3.6605), D 30: +0.13234 (N1 r +3.5731), D 40: +0.09473 (N1 r +3.5050), D 60: +0.06010 (N1 r +3.4257)
+ok   R3 e = 0.5 upper: |r| falls with D = [10, 20, 30, 40, 60] and N1 r agrees within 30 % at D = 40, 60: ratio 0.977
+     e = 0.7 lower: r = What^2 - N1 w0 - w1 D 20: +0.25506 (N1 r +4.3360), D 30: +0.13743 (N1 r +3.7106), D 40: +0.09397 (N1 r +3.4768), D 60: +0.05753 (N1 r +3.2789)
+ok   R3 e = 0.7 lower: |r| falls with D = [20, 30, 40, 60] and N1 r agrees within 30 % at D = 40, 60: ratio 0.943
+     e = 0.7 upper: r = What^2 - N1 w0 - w1 D 20: -0.02860 (N1 r -0.4863), D 30: -0.00152 (N1 r -0.0412), D 40: +0.00254 (N1 r +0.0940), D 60: +0.00335 (N1 r +0.1908)
+FAIL R3 e = 0.7 upper: |r| falls with D = [20, 30, 40, 60] and N1 r agrees within 30 % at D = 40, 60: ratio 2.030
+     e = 0.9 lower: r = What^2 - N1 w0 - w1 D 40: +1.38816 (N1 r +51.3618), D 60: +0.67690 (N1 r +38.5835)
+     e = 0.9 upper: r = What^2 - N1 w0 - w1 D 40: -1.30754 (N1 r -48.3791), D 60: -0.62623 (N1 r -35.6949)
+ok   P planted truth E = 1.0 fitted with E = 1: R4 passes in at least 36 of 40 draws: 39 of 40
+ok   P planted truth, control E = 0.99 excluded in at least 36 of 40 draws: 39 of 40
+ok   P planted truth, control E = 1.01 excluded in at least 36 of 40 draws: 39 of 40
+ok   P planted truth, control E = 1.0025 excluded in at least 36 of 40 draws: 39 of 40
+     E = 1.01: window A K = 2: n = 7, dof 5, chi2 35810632069787.73, max |r|/sigma 4179418.57, c1 = -1.3930 +- 0.0547, c2 = +2.9379 +- 0.4876
+     E = 1.01: window A K = 3: n = 7, dof 4, chi2 6026420407523.39, max |r|/sigma 1430445.56, c1 = -1.7091 +- 0.0754, c2 = +13.2628 +- 2.3329
+     E = 1.01: window A K = 4: n = 7, dof 3, chi2 453978289249.65, max |r|/sigma 452595.93, c1 = -2.1426 +- 0.0753, c2 = +42.0533 +- 4.8017
+     E = 1.01: window A K = 5: n = 7, dof 2, chi2 36216073751.16, max |r|/sigma 151483.32, c1 = -2.5954 +- 0.0978, c2 = +92.2643 +- 10.5848
+     E = 1.01: window B K = 2: n = 5, dof 3, chi2 9046124123709.74, max |r|/sigma 1914385.46, c1 = -1.6087 +- 0.0806, c2 = +7.9615 +- 1.7156
+     E = 1.01: window B K = 3: n = 5, dof 2, chi2 673696975656.47, max |r|/sigma 535156.75, c1 = -2.0468 +- 0.0919, c2 = +32.6097 +- 4.9771
+FAIL R4 E = 1.01: at least one (window, K) with max |r|/sigma <= 3.0: passing cases none
+FAIL R4-first (K <= 4 in window A, K <= 3 in window B; superseded, not counted): none
+free-E fits (information only):
+     window A K = 2: E = 1.000661 +- 0.000147, c1 = -1.0480 +- 0.0058, chi2 35672939282.20 dof 4
+     window A K = 3: E = 0.999946 +- 0.000006, c1 = -0.9929 +- 0.0005, chi2 6916251.26 dof 3
+     window A K = 4: E = 0.999983 +- 0.000004, c1 = -0.9973 +- 0.0004, chi2 131762.29 dof 2
+     window B K = 2: E = 1.000116 +- 0.000028, c1 = -1.0113 +- 0.0017, chi2 142609924.57 dof 2
+POST HOC (not declared in advance; the declared R4 above stands as it is): the reading error of a new row is raised to the largest move seen when the stage-2 points move
+     repeat readings: D 20: 0.00e+00, D 20: 0.00e+00, D 80: 3.08e-09, D 80: 2.77e-08; floor 2.77e-08 relative, applied to every new row
+ok   P post hoc planted truth E = 1.0 fitted with E = 1: R4 passes in at least 36 of 40 draws: 39 of 40
+ok   P post hoc planted truth, control E = 0.99 excluded in at least 36 of 40 draws: 39 of 40
+ok   P post hoc planted truth, control E = 1.01 excluded in at least 36 of 40 draws: 39 of 40
+ok   P post hoc planted truth, control E = 1.0025 excluded in at least 36 of 40 draws: 39 of 40
+     E = 1.01: window A K = 2: n = 7, dof 5, chi2 78193288488.11, max |r|/sigma 190190.52, c1 = -1.4143 +- 0.0693, c2 = +3.1166 +- 0.6193
+     E = 1.01: window A K = 3: n = 7, dof 4, chi2 15825961709.81, max |r|/sigma 88365.95, c1 = -1.7737 +- 0.0970, c2 = +15.1343 +- 3.0429
+     E = 1.01: window A K = 4: n = 7, dof 3, chi2 1359278560.45, max |r|/sigma 22880.83, c1 = -2.2372 +- 0.0883, c2 = +47.7042 +- 5.8553
+     E = 1.01: window A K = 5: n = 7, dof 2, chi2 100088242.26, max |r|/sigma 7458.43, c1 = -2.7026 +- 0.0973, c2 = +103.1562 +- 11.2247
+     E = 1.01: window B K = 2: n = 5, dof 3, chi2 23530189961.61, max |r|/sigma 109852.24, c1 = -1.6613 +- 0.1057, c2 = +9.0036 +- 2.2727
+     E = 1.01: window B K = 3: n = 5, dof 2, chi2 2010102895.57, max |r|/sigma 28539.40, c1 = -2.1379 +- 0.1097, c2 = +37.2357 +- 6.1552
+FAIL R4 post hoc E = 1.01: at least one (window, K) with max |r|/sigma <= 3.0: passing cases none
+free-E fits post hoc (information only):
+     window A K = 2: E = 1.000541 +- 0.000138, c1 = -1.0440 +- 0.0058, chi2 66099761.53 dof 4
+     window A K = 3: E = 0.999953 +- 0.000006, c1 = -0.9934 +- 0.0005, chi2 16507.31 dof 3
+     window A K = 4: E = 0.999986 +- 0.000003, c1 = -0.9976 +- 0.0004, chi2 257.09 dof 2
+     window B K = 2: E = 1.000095 +- 0.000025, c1 = -1.0102 +- 0.0017, chi2 292384.15 dof 2
+FAIL: R3 e = 0.7 upper: |r| falls with D = [20, 30, 40, 60] and N1 r agrees within 30 % at D = 40, 60; R4 E = 1.01: at least one (window, K) with max |r|/sigma <= 3.0; R4 post hoc E = 1.01: at least one (window, K) with max |r|/sigma <= 3.0
+Command exited with non-zero status 1
+wall 0.38 s
+exit 1

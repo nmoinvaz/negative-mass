@@ -1,0 +1,53 @@
+merge_scaled.py --mutate=q2e
+ok   bg Liouville nu'' = eps2 e^{2 nu}: residual 0  [0 s]
+ok   bg nu'^2 - nu'' = Lam^2 = -eps2: residual 0  [0 s]
+ok   bg nu equals master_general.background_exprs()[0] at gamma1 = 0: max difference 0.0  [0 s]
+ok   near p at eps2^0 equals p0: difference 0  [1 s]
+ok   near p at eps2^1 equals the e-part of p2: difference 0  [1 s]
+ok   near q at eps2^0 vanishes: difference 0  [1 s]
+FAIL near q at eps2^1 equals the e-part of q2: difference 5.04363352286183525571220181972  [1 s]
+ok   series p x^-2: symbolic zero  [10 s]
+ok   series p x^-1: symbolic zero  [10 s]
+ok   series p x^0: symbolic zero  [10 s]
+ok   series p x^1: symbolic zero  [10 s]
+ok   series p x^2: symbolic zero  [10 s]
+ok   series p x^3: symbolic zero  [10 s]
+ok   series q x^-2: symbolic zero  [14 s]
+ok   series q x^-1: symbolic zero  [14 s]
+ok   series q x^0: symbolic zero  [14 s]
+ok   series q x^1: symbolic zero  [14 s]
+FAIL series q x^2: simplify left 2*e*x/sin(2*x); sample points differ by 9.2e+0  [14 s]
+ok   series q x^3: symbolic zero  [14 s]
+ok   ladder L Y1 = -Q1: max residual 3.89e-62  [14 s]
+FAIL ladder L Y2 = -F2 (closed-form Y2): max residual 2.9  [14 s]
+FAIL ladder I2 closed form (pi/2)(w0^2 - 2 w0 + e) = quadrature of F2: max difference 1.73 at 6 points  [15 s]
+ok   planted e = 0: I2(w0 = 2) = 0: I2 = 9.12e-57  [15 s]
+ok   planted e = 0: I2(w0 = 0) = 0: I2 = -3.04e-57  [15 s]
+ok   planted e = 0, w0 = 2: w1 = -4 ln 2 (README: W^2 a^2 = 2(D-3) - 4 ln 2 + ...): w1 = -2.77258872223978123766892848583, -4 ln 2 = -2.77258872223978123766892848583  [16 s]
+ok   planted e = 0, w0 = 0: w1 = 0 (W = 0 is exact): w1 = -4.67e-57  [17 s]
+ok   planted w1 coefficient of I3 = dI2/dw0 = pi (w0 - 1), e = 0, w0 = 2: 3.141592653589793238462643 vs 3.141592653589793238462643  [18 s]
+ok   planted w1 coefficient of I3 = dI2/dw0 = pi (w0 - 1), e = 0, w0 = 0: -3.141592653589793238462643 vs -3.141592653589793238462643  [19 s]
+ok   planted w1 coefficient of I3 = dI2/dw0 = pi (w0 - 1), e = 0.5, w0 = 1.70711: 2.22144146907918312350794 vs 2.22144146907918312350794  [20 s]
+ok   planted w1 coefficient of I3 = dI2/dw0 = pi (w0 - 1), e = 0.5, w0 = 0.292893: -2.22144146907918312350794 vs -2.22144146907918312350794  [21 s]
+ok   planted solvable family: Y1, Y2 solve the ladder: residual 1.56e-61  [21 s]
+ok   planted solvable family: I2 = 0: I2 = -1.49e-57  [21 s]
+ok   planted solvable family: I3 = 0: I3 = -5.04e-57  [21 s]
+FAIL merge group completed: raised ValueError: Could not find root within given tolerance. (0.975296110596552174897543009853056  [29 s]
+     w1 on both branches (e = eps2 N1^2): Wh^2 = N1 w0 + w1 + O(1/N1)
+     e      branch      w0                      w1
+     0      upper      2.0                     -2.7725887222397812377
+     0      lower      0.0                     -4.6737511358879850461e-57
+     0.1    upper      1.9486832980505137996   -3.0345625507043573867
+     0.1    lower      0.0513167019494862004   -0.088026171535423851016
+     0.3    upper      1.836660026534075548    -3.6090043122789747517
+     0.3    lower      0.16333997346592445202  -0.213584409960806486
+     0.5    upper      1.7071067811865475244   -4.3022126763682590971
+     0.5    lower      0.2928932188134524756   -0.22037604587152214052
+     0.7    upper      1.5477225575051661135   -5.2876280053155488238
+     0.7    lower      0.45227744249483388654  0.065039283075767586088
+     0.9    upper      1.3162277660168379332   -7.6687539712058853174
+     0.9    lower      0.6837722339831620668   1.7461652489661040798
+FAIL: near q at eps2^1 equals the e-part of q2; series q x^2; ladder L Y2 = -F2 (closed-form Y2); ladder I2 closed form (pi/2)(w0^2 - 2 w0 + e) = quadrature of F2; merge group completed
+Command exited with non-zero status 1
+wall 41.62 s
+exit 1
