@@ -101,19 +101,31 @@ def starts_from_map(mapfile):
     return S
 
 
-def cmd_search(n, mapfile, out):
-    S = starts_from_map(mapfile)
+def starts_all_ok(mapfile):
+    """Pass 2 (kind c): every map shot with a finite jump."""
+    S = []
+    for ln in open(mapfile):
+        r = json.loads(ln)
+        if r.get("res") is not None:
+            S.append(("c", [r["nu"], r["P"]]))
+    return S
+
+
+def cmd_search(n, mapfile, out, pass2=False, maxn=None):
+    S = starts_all_ok(mapfile) if pass2 else starts_from_map(mapfile)
     done = 0
     if os.path.exists(out):
         done = sum(1 for _ in open(out))
     print("starts: %d (a: %d, b: %d); %d already done" % (len(S), sum(1 for k, _ in S if k == "a"),
                                                          sum(1 for k, _ in S if k == "b"), done), flush=True)
-    t0 = time.time()
+    t0 = time.time(); done_start = done
     with open(out, "a") as fo:
         for i, (kind, p0) in enumerate(S):
             if i < done:
                 continue
-            t = time.time()
+            if maxn is not None and i >= done_start + maxn:
+                break
+            t = time.time(); Rn = None
             try:
                 nuc, f0p, f0m = ol.params(p0, "o11")
                 st, xh, _, _ = ol.real_axis(n, nuc, f0p, f0m)
@@ -121,16 +133,17 @@ def cmd_search(n, mapfile, out):
                     e = dict(status="NO_HORIZON" if st == "NOHORIZON" else "DEGENERATE", shot=st, p=np.array(p0),
                              res=None, xh=None, it=0, path=[p0])
                 else:
-                    e = ol.newton(p0, n, FRAC * xh, "o11", box=BOX)
+                    Rn = FRAC * xh
+                    e = ol.newton(p0, n, Rn, "o11", box=BOX)
             except Exception as ex:
                 e = dict(status="EXCEPTION", shot=repr(ex), p=np.array(p0), res=None, xh=None, it=0, path=[p0])
             rec = dict(i=i, kind=kind, start=p0, status=e["status"], shot=e.get("shot"), end=[float(z) for z in e["p"]],
-                       res=None if e["res"] is None else [float(z) for z in e["res"]], xh=e["xh"], it=e["it"],
+                       res=None if e["res"] is None else [float(z) for z in e["res"]], xh=e["xh"], it=e["it"], R=Rn,
                        path=[[float(z) for z in q] for q in e["path"]], t=round(time.time() - t, 2))
             fo.write(json.dumps(rec) + "\n"); fo.flush()
             if i % 25 == 0:
                 print("start %d/%d %s -> %s (%.0f s)" % (i, len(S), p0, e["status"], time.time() - t0), flush=True)
-    print("search done in %.0f s" % (time.time() - t0))
+    print("search %s in %.0f s" % ("paused at the --max limit" if maxn is not None else "done", time.time() - t0))
 
 
 def cmd_accept(n, searchfile, out):
@@ -142,45 +155,80 @@ def cmd_accept(n, searchfile, out):
             if abs(q["end"][0] - r["end"][0]) < 1e-6 and abs(q["end"][1] - r["end"][1]) < 1e-6 * max(1, abs(r["end"][1])):
                 q["starts"].append(r["i"]); break
         else:
-            roots.append(dict(end=r["end"], starts=[r["i"]], xh=r["xh"]))
+            end = r["end"]; pol = None
+            Rn = r.get("R")
+            if Rn is None:
+                Rn = FRAC * ol.real_axis(n, *ol.params(r["start"], "o11"))[1]
+            e = ol.newton(end, n, Rn, "o11", tol=1e-13, maxit=10, box=BOX)
+            if e["res"] is not None and np.max(np.abs(e["res"])) <= np.max(np.abs(r["res"])):
+                end = [float(z) for z in e["p"]]; pol = float(np.max(np.abs(e["res"])))
+            roots.append(dict(end=end, starts=[r["i"]], xh=r["xh"], polished=pol))
     print("%d starts, %d converged, %d distinct roots" % (len(recs), len(conv), len(roots)))
     with open(out, "w") as fo:
         for q in roots:
             fo.write(json.dumps(accept_one(n, q)) + "\n")
 
 
-def accept_one(n, q):
-    nu, P = q["end"]
-    nuc, f0p, f0m = ol.params([nu, P], "o11")
+def accept_one(n, q, form="o11"):
+    """S1 to S8 at a converged end q = dict(end, starts, xh).  form he is the planted check on the HE solution:
+    S5 compares the lower arc with the conjugate-swapped upper arc, and S7 and S8 are not defined."""
+    p = list(q["end"])
+    nuc, f0p, f0m = ol.params(p, form)
     st, xh, _, _ = ol.real_axis(n, nuc, f0p, f0m)
     R1, R2 = FRAC * xh, 0.6 * xh
+    box = BOX if form == "o11" else None
     tests = {}
-    r1, _, _ = ol.residual([nu, P], n, R1, "o11", xh=xh)
+    r1, _, _ = ol.residual(p, n, R1, form, xh=xh)
     tests["S1"] = float(np.max(np.abs(r1)))
-    r2, _, _ = ol.residual([nu, P], n, R2, "o11", xh=xh, rtol=1e-10, atol=1e-12)
+    r2, _, _ = ol.residual(p, n, R2, form, xh=xh, rtol=1e-10, atol=1e-12)
     tests["S2"] = float(np.max(np.abs(r2)))
-    e2 = ol.newton([nu, P], n, R2, "o11", tol=1e-9, box=BOX, rtol=1e-10, atol=1e-12)
-    tests["S3"] = [abs(e2["p"][0] - nu), abs(e2["p"][1] - P) / max(1.0, abs(P)), e2["status"]]
-    J, xh_, _, d = ol.jump(n, nuc, f0p, f0m, R1, xh=xh, lower="direct", full=True)
+    e2 = ol.newton(p, n, R2, form, tol=1e-9, box=box, rtol=1e-10, atol=1e-12)
+    tests["S3"] = [abs(e2["p"][0] - p[0]), abs(e2["p"][1] - p[1]) / max(1.0, abs(p[1])), e2["status"]]
+    J, xh_, _, d = ol.jump(n, nuc, f0p, f0m, R1, xh=xh, form=form, lower="direct", full=True)
     tests["S4"] = float(np.max(np.abs(d["extra"])))
-    tests["S5"] = float(np.max(np.abs(d["lo"] - np.conj(d["up"]))))
+    lo_expected = np.conj(d["up"]) if form == "o11" else np.conj(d["up"][[1, 0, 3, 2, 4]])
+    tests["S5"] = float(np.max(np.abs(d["lo"] - lo_expected)))
     Jm = np.empty((2, 2))
     for k in range(2):
-        e = 1e-7 * max(1.0, abs([nu, P][k])); pp = [nu, P]; pp[k] += e
-        r_, _, _ = ol.residual(pp, n, R1, "o11", xh=xh)
+        e = 1e-7 * max(1.0, abs(p[k])); pp = list(p); pp[k] += e
+        r_, _, _ = ol.residual(pp, n, R1, form, xh=xh)
         Jm[:, k] = (r_ - r1) / e
     sv = np.linalg.svd(Jm, compute_uv=False)
     tests["S6"] = float(sv[-1] / sv[0])
-    hd = ol.horizon_data(n, nuc, f0p, f0m, R1, xh, form="o11")
-    tests["S7"] = [abs(P), abs(hd["uh"])]
-    tests["S8"] = [abs(math.sin(math.pi * hd["mu_p"].real)), abs(math.sin(math.pi * hd["mu_m"].real))]
-    return dict(nu=nu, P=P, starts=q["starts"], xh=hd["xh"], uh=hd["uh"], mu_p=hd["mu_p"].real, mu_m=hd["mu_m"].real,
-                u2sign=int(-np.sign(P)), tests=tests)
+    hd = ol.horizon_data(n, nuc, f0p, f0m, R1, xh, form=form)
+    if form == "o11":
+        tests["S7"] = [abs(p[1]), abs(hd["uh"])]
+        tests["S8"] = [abs(math.sin(math.pi * hd["mu_p"].real)), abs(math.sin(math.pi * hd["mu_m"].real))]
+    return dict(nu=p[0], P=p[1], starts=q.get("starts"), xh=hd["xh"], uh=hd["uh"], mu_p=hd["mu_p"].real,
+                mu_m=hd["mu_m"].real, u2sign=int(-np.sign(p[1])), polished=q.get("polished"), tests=tests)
+
+
+def cmd_accept_he(n, shift):
+    """Planted acceptance check: the HE kappa = 0 solution through the same tests, in the he form."""
+    p0 = [1.915444689894, 1.243987924897]
+    st, xh, _, _ = ol.real_axis(n, *ol.params(p0, "he"))
+    R = FRAC * xh
+    if shift == 0.0:
+        e = ol.newton(p0, n, R, "he", tol=1e-13, maxit=10)
+        p = [float(z) for z in e["p"]]
+        print("polish: %s in %d it, |res| %.2e" % (e["status"], e["it"], np.max(np.abs(e["res"]))))
+    else:
+        p = [p0[0] + shift, p0[1]]
+    t = accept_one(n, dict(end=p, starts=None, xh=xh), form="he")["tests"]
+    ok = (t["S1"] <= 1e-10 and t["S2"] <= 1e-8 and t["S3"][0] <= 1e-8 and t["S3"][1] <= 1e-8
+          and t["S3"][2] == "CONVERGED" and t["S4"] <= 1e-8 and t["S5"] <= 1e-9 and t["S6"] >= 1e-6)
+    print("PA he at omega %.12f f0 %.12f: %s  tests %s" % (p[0], p[1], "PASS" if ok else "FAIL", json.dumps(t)))
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
     cmd, D = sys.argv[1], int(sys.argv[2])
     n = D - 2
+    if cmd == "accept-he":
+        sh = [float(a.split("=")[1]) for a in sys.argv[3:] if a.startswith("--shift=")]
+        sys.exit(cmd_accept_he(n, sh[0] if sh else 0.0))
     {"pilot": lambda: cmd_pilot(n, sys.argv[3]), "map": lambda: cmd_map(n, sys.argv[3]),
      "search": lambda: cmd_search(n, sys.argv[3], sys.argv[4]),
+     "search2": lambda: cmd_search(n, sys.argv[3], sys.argv[4], pass2=True,
+                                   maxn=next((int(a.split("=")[1]) for a in sys.argv[5:] if a.startswith("--max=")), None)),
      "accept": lambda: cmd_accept(n, sys.argv[3], sys.argv[4])}[cmd]()
