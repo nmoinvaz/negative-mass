@@ -21,6 +21,10 @@ Checks (criteria as written in merge_limit.md section 5):
   R5  in each window, at its smallest K that passes R4, the same fit with E = 0.99, 1.01 and 1.0025 has max |residual| /
       sigma > 3.
   R6  at the same cases, c1 = -1 within 2 standard errors (formal errors times max(1, sqrt(chi2/dof))).
+  R3a a real pair exists at (D, e) exactly when e is below ErmN1 = eps2*(D) (D - 3)^2 read at the same D (list of the 20
+      grid points; absent points must be observed in a log, not just not run).
+Amendment 2, made after the pairs run at D = 10, e = 0.7 reported no real pair (the merge value there is 0.675) and
+before the pairs outputs at D = 20 and D = 30, e = 0.9 were read: R3 is read on the points that exist, and R3a is added.
 Amendment, made after the first new reading (D = 10, spread 7e-13) and before any fit of real rows: R4 was first
 declared with K <= 4 (window A) and K <= 3 (window B). At a sigma of 1e-9 eps2* the truncation c5 u^5 (3e-5 at D = 10)
 cannot be absorbed by K <= 4, whatever E is, so K runs to the largest with 2 degrees of freedom, and R5, R6 are read at
@@ -169,13 +173,44 @@ def w1_table():
     return tab
 
 
-def pairs_check():
+def presence_check(fitrows, present):
+    """R3a: a real pair exists at (D, e = eps2 N1^2) exactly when e is below the merge value eps2*(D) N1^2 read at the
+    same D; absent points are read from the 'need 2' lines of the logs"""
+    new = {r["D"]: r for r in fitrows if r["src"] == "new"}
+    absent = set()
+    for fn in ("merge_roots_pairs.log", "merge_roots_pairs_extra.log"):
+        try:
+            text = open(RAW + fn).read()
+        except FileNotFoundError:
+            continue
+        for m in re.finditer(r"^D = (\d+), eps2 = (\S+): 0 even roots in the scan", text, re.M):
+            D = int(m.group(1))
+            absent.add((D, round(float(m.group(2)) * (D - 3) ** 2, 6)))
+    for D in PAIR_D:
+        for e in PAIR_E:
+            emerge = new[D]["eps2"] * (D - 3) ** 2 if D in new else None
+            if emerge is None:
+                continue
+            want = e < emerge
+            have = (D, e) in present
+            seen_absent = (D, e) in absent
+            check(f"R3a D = {D}, e = {e}: real pair {'present' if want else 'absent'} (merge value {emerge:.5f})",
+                  have == want and (have or seen_absent),
+                  "present" if have else ("absent, observed" if seen_absent else "not run"))
+
+
+PAIR_D = (10, 20, 30, 40, 60)
+PAIR_E = (0.3, 0.5, 0.7, 0.9)
+
+
+def pairs_check(fitrows):
     try:
         rows = list(csv.reader(open(RAW + "merge_roots_pairs.csv")))
     except FileNotFoundError:
         print("R3: no merge_roots_pairs.csv, not run")
         return
     tab = w1_table()
+    presence_check(fitrows, {(int(r[0]), float(r[1])) for r in rows})
     data = defaultdict(dict)
     for r in rows:
         D, e = int(r[0]), float(r[1])
@@ -219,7 +254,7 @@ def main():
             diff = r["eps2"] - old[r["D"]]["eps2"]
             check(f"R2 D = {r['D']}: new reading against the old quadratic reading", abs(diff) <= tol,
                   f"difference {diff:+.2e}, limit {tol:.2e}")
-    pairs_check()
+    pairs_check(fitrows)
     a = assess(fitrows, E_DERIVED)
     for x in a:
         print(f"     E = {E_DERIVED}: window {x['win']} K = {x['K']}: n = {x['n']}, dof {x['dof']}, chi2 {x['chi2']:.2f}, "

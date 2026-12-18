@@ -199,6 +199,26 @@ exit code, and its result is reported in section 6. One more change of the same 
 rows: where a new reading exists at the same D (10 and 20), the old reading is left out of the fits (it is still compared
 in R2), so that one quantity is not fitted twice.
 
+**Amendment 2, after the D = 10, e = 0.7 pairs run and before the D = 20 and D = 30, e = 0.9 outputs were read.** The
+pairs run at D = 10, e = 0.7 found no real pair and exited. This is not a failure of the scan. The merge reading at D = 10
+(ε₂* = 0.01377163666) corresponds to e = ε₂*(D − 3)² = 0.675, below 0.7, so the pair is complex there. The same reading
+at each D predicts which of the 20 grid points (D = 10, 20, 30, 40, 60; e = 0.3, 0.5, 0.7, 0.9) have a real pair:
+
+| D | merge value e = ε₂*(D − 3)² | e = 0.9 |
+|---|---|---|
+| 10 | 0.675 | no pair (0.7 also none) |
+| 20 | 0.8426 | no pair |
+| 30 | 0.8966 | no pair |
+| 40 | 0.9231 | pair |
+| 60 | 0.9491 | pair |
+
+New check **R3a**: a real pair exists at a grid point exactly when e is below the merge value read at the same D, and each
+absent point is seen in a log (the D = 10, e = 0.9 point was never reached by the queue, since the process exits at e = 0.7;
+it is run separately into `merge_roots_pairs_extra.log`). R3 is then read on the points that exist (e = 0.7 has D = 20,
+30, 40, 60). Nothing in R3 is loosened: its trend and 30 % tests apply as written to every point with a pair. R3a is a
+real test: the merge value comes from the extrapolation of d over real pairs below the merge, the absence from a root
+scan above it.
+
 The reading error of an old row is |quadratic − linear| in ε₂* (at least 1e-6); of a new row, |quartic − cubic|
 (at least 1e-9 ε₂*). Both are spreads over fit choices, not enclosures. `--mutate=wrongE` takes E = 1.01 as the
 derived limit and R4 must fail.
