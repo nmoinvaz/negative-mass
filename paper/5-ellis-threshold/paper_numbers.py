@@ -13,10 +13,13 @@ Sources, notes/wormhole_evolution/ (this repository):
   throat_locus_output.txt (#225), settled_mass_output.txt (#41), settled_mass_g_output.txt (#253),
   expansion_output.txt (#213), constraint_plateau_output.txt (#226), derive_output.txt (#39), threshold.py (parameters)
   and notes/wormhole_largeD/w2_output.txt (#195's W^2 a^2).
-Sources, negative-mass-raw (the raw-output repository, read only):
-  I39-dh610/runs/run01_checks.log and run01_mut_*.log (#39's checks.py), I39-mac-review (ind39),
+Sources copied from negative-mass-raw into notes/wormhole_evolution/raw_quoted/ (#268; its README.md gives each copy's
+raw folder, commit and sha256):
+  I39-dh610/runs/run01_checks.log and the names of run01_mut_*.log (#39's checks.py), I39-mac-review (ind39),
   I40-mac-review/ind40_run1_mut_time-unit.txt, I41-mac-review (ind41, the rerun), I213-mac-review (ind213),
   I225-mac-review (ind225), I226-mac-review (ind226), I226-rpi5/supplement (roundoff of r), I253-mac-review (rerun).
+With --raw=DIR the script also checks that every copy equals its source in DIR byte for byte, and the listing the
+names of run01_mut_*.log there. Without it nothing outside this repository is read.
 Transcribed from the papers themselves: [SH02]'s exponents and masses, [GGS09b]'s radius and e-fold, [ST17]'s Table I.
 """
 import argparse
@@ -69,10 +72,20 @@ MUTATIONS = {
 }
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--raw", default=os.path.expanduser("~/Source/negative-mass-raw"))
+ap.add_argument("--raw", default=None, help="negative-mass-raw: also compare the copies with their sources")
 ap.add_argument("--mutate", default=None, choices=sorted(MUTATIONS))
 OPT = ap.parse_args()
-RAW = OPT.raw
+RAW = OPT.raw and os.path.expanduser(OPT.raw)
+RQ = os.path.join(EV, "raw_quoted")          # exact copies of the raw files quoted (#268)
+RAW_FILES = {   # key: path in negative-mass-raw; the copy is the path with / as __
+    "checks39": "I39-dh610/runs/run01_checks.log", "ind39_1": "I39-mac-review/ind39_run1.log",
+    "ind39_2": "I39-mac-review/ind39_run2_k2b.txt", "ind40_tu": "I40-mac-review/ind40_run1_mut_time-unit.txt",
+    "ind41": "I41-mac-review/ind41_run2_K1b.txt", "rerun41": "I41-mac-review/rerun_job_compare.txt",
+    "ind213": "I213-mac-review/ind213_run1.txt", "ind225": "I225-mac-review/ind225_run1.txt",
+    "ind226": "I226-mac-review/ind226_run1.txt", "r_round": "I226-rpi5/supplement/r_roundoff_static_D6.log",
+    "rerun253": "I253-mac-review/compare_jobs.txt",
+}
+MUT39_LIST = os.path.join(RQ, "I39-dh610__runs__run01_mut_logs.txt")
 
 
 def read(*p):
@@ -127,19 +140,10 @@ SRC = {
     "derive": read(EV, "derive_output.txt"),
     "thr_py": read(EV, "threshold.py"),
     "w2": read(LD, "w2_output.txt"),
-    "checks39": read(RAW, "I39-dh610", "runs", "run01_checks.log"),
-    "ind39_1": read(RAW, "I39-mac-review", "ind39_run1.log"),
-    "ind39_2": read(RAW, "I39-mac-review", "ind39_run2_k2b.txt"),
-    "ind40_tu": read(RAW, "I40-mac-review", "ind40_run1_mut_time-unit.txt"),
-    "ind41": read(RAW, "I41-mac-review", "ind41_run2_K1b.txt"),
-    "rerun41": read(RAW, "I41-mac-review", "rerun_job_compare.txt"),
-    "ind213": read(RAW, "I213-mac-review", "ind213_run1.txt"),
-    "ind225": read(RAW, "I225-mac-review", "ind225_run1.txt"),
-    "ind226": read(RAW, "I226-mac-review", "ind226_run1.txt"),
-    "r_round": read(RAW, "I226-rpi5", "supplement", "r_roundoff_static_D6.log"),
-    "rerun253": read(RAW, "I253-mac-review", "compare_jobs.txt"),
 }
-N_MUT39 = len(glob.glob(os.path.join(RAW, "I39-dh610", "runs", "run01_mut_*.log")))
+SRC.update({k: read(RQ, v.replace("/", "__")) for k, v in RAW_FILES.items()})
+MUT39 = read(MUT39_LIST).split()
+N_MUT39 = len(MUT39)
 if OPT.mutate:
     key, old, new = MUTATIONS[OPT.mutate]
     assert old in SRC[key], f"mutation {OPT.mutate}: '{old}' not in {key}"
@@ -157,6 +161,15 @@ def check(cond, what):
     if not cond:
         bad += 1
     print(f"  {'ok  ' if cond else 'FAIL'} {what}")
+
+
+if RAW:
+    print("Copies against negative-mass-raw (--raw)")
+    for k, v in RAW_FILES.items():
+        same = open(os.path.join(RAW, v), "rb").read() == open(os.path.join(RQ, v.replace("/", "__")), "rb").read()
+        check(same, f"raw_quoted copy of {v} equals the raw file")
+    names = sorted(os.path.basename(f) for f in glob.glob(os.path.join(RAW, "I39-dh610", "runs", "run01_mut_*.log")))
+    check(names == MUT39, f"the listing of #39's mutation logs equals I39-dh610/runs ({len(names)} files)")
 
 
 def printed(s, what=None):
