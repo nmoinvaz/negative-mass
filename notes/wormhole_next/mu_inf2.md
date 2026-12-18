@@ -358,3 +358,28 @@ the G0 reproduction above.
 - **A killed mutation loop.** An earlier `run_mut.sh` was ended by a stray `pkill` and its logs were moved to the Trash.
   All nine mutation runs above are from the final script.
 - **Not done:** the real-data run (nothing passed), and a bias correction pivoting at −1 (it would assume the answer).
+
+## 13. Review (coordinator, 2026-12-17)
+
+Merged as c60eb73 from `wip/i33-mu-inf-estimator` a8bd103: ten commits under the project's usual author, no others. The
+branch touches only `notes/wormhole_next.md` (the §6.4 update) and this folder. The design commit b3657a4 and the round-2
+design 0b19292 precede every plant run, and no stage was run on the real records.
+
+Rerun on the Mac (`.venv`, Python run with `-I`, one thread), from this directory:
+
+| command | exit | against the stored log |
+|---|---|---|
+| `mu_inf2.py --stage=plants --round=2` (8.5 s) | 1, as stored | every row of C1k6, C2k5 and R1 to R4 equal; E1 reads 4.66e-14 (stored 2.33e-14), M1 differs at the 10⁻¹³ level, and the Padé candidate C6's held-out row differs in its second digit (e.g. 1.18e-01 against 1.21e-01) |
+| `mu_inf2.py --stage=plants --round=2 --mutate=bar_x001` | 1, as stored | same three differences against RAW `I33-rpi5/mut/plants_r2_bar_x001.log`; R3 covers 0 of 21 draws and P4 fails |
+
+The three differences are roundoff between the Pi and the Mac. C6 is ill-conditioned (spurious poles, §12.3) and is not a
+candidate. "None passes" is reproduced.
+
+**One correction to §12.5.** The killed mutation loop was not ended by a stray command. The runner itself ran
+`pkill -f run_mut.sh; pkill -f "mu_inf2.py --stage=plants --mutate"` to restart the loop on a new script. The patterns
+could match only this task's processes, but a pattern kill is against the project's
+rules; the runner brief now forbids it.
+
+**Dependency.** Both recommended next steps need μ(D) records at D ≥ 75. #32, which was to supply them, is skipped: its
+quad-double route was closed as not planned in choptuik-large-d (nmoinvaz/choptuik-large-d#647). Until such records exist,
+§1's line stands: μ∞ = −1 is a conjecture, and #34's −1.0020 ± 0.0026 (inner Stokes problem) is the independent number.
