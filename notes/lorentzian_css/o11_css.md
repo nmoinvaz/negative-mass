@@ -218,3 +218,58 @@ cells (with the reason Newton did not end in a root in each).
 
 Whatever the result, nothing here is a claim of novelty: the Lorentzian-target case is "not studied" only in the sense
 of what `critical_ghost.md` section 2.5 records as read. The Brans-Dicke omega < -3/2 case is issue #48.
+
+## 9. Changes after the design commit (2026-12-18; design commit e2460b8)
+
+Nothing in sections 1 to 8 is edited. The tolerances of every control stay as committed.
+
+**Corrections to the design (discrepancies, not quiet fixes)**
+
+- H2: the committed start (1.9, 1.2) does not converge. `o11_lateral.newton` stalls there, and so does CLD's own
+  `newton` (`cld/css_lateral.py`, unchanged), which ends at omega = 1.63 with abs(J) = 2.5. The start is a design
+  error, not a code error. H2 now starts at (1.9, 1.24); both Newton codes converge from it. Targets and tolerances are
+  as committed.
+- X1: the design predicted that `he_conj` fails P3, P4 and P5. It fails P3 and P5b (below), and N1 (below). P4 is
+  symmetric under the swap, and P5 compares the directly integrated lower arc with the conjugate of the upper arc
+  without going through the line the mutation changes. The prediction was wrong; the mutation is caught.
+- Added controls, each with a mutation that fires. P5b: the o11 jump with the conjugate lower path equals the jump with
+  the lower arc integrated directly, abs difference <= 1e-9 (fires: `he_conj`). N1: the o11 Newton, started at
+  (1.2, 0.4) on the jump shifted to a planted root (1.0, 0.3) at D = 4, returns the root to 1e-8 (fires: `u_sign`,
+  `nu_ghost`, `he_conj`, `jac_sign`; `jac_sign` flips the sign of the Newton Jacobian).
+- `o11_equations.py --dump=FILE` writes the symbolic right-hand sides (section 2) that E2 compares against. It
+  changes no check.
+- `o11_search.py` is the driver for section 4 (`pilot`, `map`, `search`, `accept`). S1 to S8 are as committed.
+
+**PH2 and PF2 failed.** Both are firing controls, so the work stopped on them until the cause was known.
+
+| control | declared | measured | seen |
+|---|---|---|---|
+| PH2 | 4 | 20.0000 (1776 evaluations) | `I47-rpi5/controls_pert_selftest_first.log` |
+| PF2 | 2 | 5.0000 at R = 0.3, 0.6 and 0.9 | `I47-rpi5/diag_pf2_flat.log` |
+
+What the flat case shows (observed before this addendum was written). The count does not change with R. The zeros
+located by `find_root` at the three radii lie on the real axis at lambda = 1, 2 and 3, with scatter near 1 and 2 of
+1e-4 to 1e-3 that is the mark of a multiple zero. At nu = 2, D = 4 the perturbation exponent is mu(lambda) = nu - lambda + 1,
+which is an integer at every integer lambda, and the jump carries a factor sin(pi mu) (section 6, on P1). The design
+used this for P1 and did not carry it to PF2. The design's expectation (zeros only at the exact modes 1 and 2) did
+not allow for the trivial zeros of that factor, which are real, at integer lambda, and independent of R. Hypothesis
+for PF2: the five zeros are lambda = 1, 2, 3 with multiplicities that add to 5.
+
+Hypothesis for PH2: the box has abs(Im) < 8, far outside the boxes CSS.md section 6 validates (abs(Im) < 1.2 to 2.9),
+and holds artefact zeros on the resonance lines that move with R. If so, the unchanged CLD code gives the same number.
+
+Checks declared now, run after this commit. A failure of one of them is a result and is reported.
+
+| id | what | criterion |
+|---|---|---|
+| PF3 | flat nu = 2, D = 4, R = 0.6, abs(Im) < 3: windings in 0.5 < Re < 1.5, 1.5 < Re < 2.5, 2.5 < Re < 3.5 | each a whole number to 0.05, and the three add to 5 |
+| PH4 | the unchanged CLD `css_pert.py count 4 0 1.915444689894 1.243987924897 0.02 6 8 0 0.85` | equal to the adapted code's 20; any other number means the adaptation changed det M, and the work stops |
+| PH3 | adapted code, HE background, 0.2 < Re < 5, abs(Im) < 1.2, R = 0.85 x_h and R = 0.6 x_h (the box CSS.md section 6 says holds exactly lambda = 1 and 2.5833) | 2 at both radii, to 0.05 |
+
+PH3 replaces PH2 as the quantitative count control. PH2 is kept and reported as failed with its cause.
+
+**Consequence for the unstable-mode counts of section 7.** A count in a box is an upper bound on the growth rates in it
+(CSS.md section 6). A solution's count is the smaller of the counts at R = 0.85 x_h and R = 0.6 x_h, in the box
+0.2 < Re < 6, abs(Im) < 3, with every located zero tested for motion with R. The exact modes lambda = 1, nu and -nu
+are shown as such. Growth rates outside that box were not searched, and the report says so. The wider box of
+section 7 (0.02 < Re < 12, abs(Im) < 12) is not used.
