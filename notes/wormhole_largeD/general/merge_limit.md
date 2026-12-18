@@ -575,3 +575,27 @@ giving 0.99995 to 1.0007.
   (R3a).
 - Not done: the order-4 coefficient; D between 40 and 60 and above 80; the e = 0.9 and e > 1 pairs beyond printing; a
   check of H by an independent route (for example the far-zone matching).
+
+## 10. Review (coordinator, 2026-12-17)
+
+Merged into main as 4c353be (`--no-ff` of 5a1edef). The branch has 9 commits under the normal identity. Its 33 files are
+all under `notes/wormhole_largeD/general/`, and `RESULTS.md` gains only the dated pointer in §3.5.
+
+Rerun on the Mac (`.venv` Python, `OMP_NUM_THREADS=1`, `nice -n 10`, from this directory):
+
+| Command | Exit | Against the committed log |
+|---|---|---|
+| `merge_scaled.py` | 0 | 39 ok, 0 FAIL; equal to `merge_scaled.log` apart from timings (16 s here, 56 s on the Pi) |
+| `merge_scaled.py --mutate=integral` | 1 | fires (I₂ check off by 3.46); equal to `merge_scaled_mutate_integral.log` apart from timings |
+| `check_results.py` | 0 | PASS |
+
+Spot check, by hand: w₀ = 1 ± √(1 − e) gives w₀ = 2 and 0 at e = 0 (the uncharged rate Ŵ² ≈ 2(D − 3) and the zero mode),
+and 1 − 1/(D − 2) at D = 80 differs from the reading 0.98717369 by about 6e-6, which is c₂/78² with c₂ near the
+remainder column's −0.035.
+
+Not reviewed independently: `merge_scaled.py`'s `ladder` check compares the order-2 closed form with a quadrature of
+the same F₂ the derivation uses, so an error in F₂ would pass it. The merge limit and c₁ = −1 therefore stay *proved (by
+hand), conditional on H*, until #614. The declared R4 failure stands; #613 measures the reading scatter that caused it.
+
+Follow-ups: #613 (reading scatter, more D, the declared refit), #614 (independent derivation and a far-zone test of H),
+#615 (c₂ at order 4 and the e = 0.7 R3 failure). The D = 4 small-ε₂ power is noted on #611.
