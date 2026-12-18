@@ -614,6 +614,15 @@ more. It finds winding 0, two planted zeros at +2.0000 and a planted pole at −
 6.5×10⁻¹⁴ on 235 mirrored pairs, so the doubling holds in that box. Its mutations `reverse` and `noplant` exit 1. The
 script and its logs are in negative-mass-raw, folder `I117-mac`.
 
+**Margin in the RESULT line (#294, 2026-12-17).** `winding2.py`'s RESULT line now ends with `margin X rad`, the smallest
+distance of any phase step whose comparison decided a step from its threshold (|step| against 0.4, the larger half
+step against 0.4, |h1 + h2 − step| against 0.1), and the PLANTED line ends with the same for the count with the
+planted factor. Rerun from #5's cache (raw `I5-rpi5/cache`, copied), the box n1 at l = 2 gives the stored RESULT and
+PLANTED lines unchanged before the suffix, with margins 4.252e-02 rad (without the plant) and 2.285e-03 rad (with it).
+`--mutate=phase` perturbs D's phase by up to 1e-3 rad (a fixed function of s, outside the cache) and moves them to
+4.244e-02 and 1.577e-03 rad. #274's recount found margins as thin as 5.15e-5 rad; a count whose margin nears its
+evaluator's phase error now shows it in its own line. `collect_i5.py` and `collect_i117.py` read the new lines.
+
 #### Not covered
 
 - Re s below the lower edges for 0.23 < |Im s| ≤ 2.5. For l = 2 that is 0 < Re s < 0.01 (the near-axis box n1 reaches

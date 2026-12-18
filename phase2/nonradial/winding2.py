@@ -31,7 +31,12 @@ Options (the defaults give the behaviour of the first version):
                     reverse      traverse the contour clockwise (the sign of the count flips),
                     wrongdouble  doubling applied to an upper box, or left out of a symmetric one,
                     misplant     the planted factor's zero is moved out of the box, the expectation is not,
-                    onesided     (s-s0) without (s-conj s0) in the symmetric box (breaks D(conj s) = conj D(s)).
+                    onesided     (s-s0) without (s-conj s0) in the symmetric box (breaks D(conj s) = conj D(s)),
+                    phase        not a --plant control: D's phase perturbed by up to 1e-3 rad, a fixed function of s
+                                 (the cache keeps the true D); the printed margin must change (#294).
+  The RESULT line ends with the margin: the smallest distance, over every phase step whose comparison decided a
+  step (|step| against 0.4, the larger half step against 0.4, |h1 + h2 - step| against 0.1), from its threshold.
+  The PLANTED line ends with the same for the count with the planted factor (#294).
 """
 import sys, os, numpy as np, time, pickle
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -56,7 +61,7 @@ y0 = float(opts.get('y0', 0.0)); rsmult = float(opts.get('rsmult', 40.0)); zfac 
 cachedir = opts.get('cachedir', HERE); mutate = opts.get('mutate')
 guard = np.inf if opts.get('guard', '1') == 'all' else int(opts.get('guard', '1'))
 plant = complex(*(float(a) for a in opts['plant'].split(','))) if 'plant' in opts else None
-assert mutate in (None, 'reverse', 'wrongdouble', 'misplant', 'onesided'), mutate
+assert mutate in (None, 'reverse', 'wrongdouble', 'misplant', 'onesided', 'phase'), mutate
 assert x0 < x1 and 0 <= y0 < y1
 sym = (y0 == 0.0)
 
@@ -88,6 +93,8 @@ def Dc(s):
         # ~ e^{(k+ + k- + s) r_m}: remove both trivial (zero-free, holomorphic) phases
         cache[s] = P.D(s) * np.exp(-1j * ((kp + km) * (P.Rs_fixed - P.rm) + (kp + km + s) * P.rm).imag)
         pickle.dump(cache, open(cf, 'wb'))
+    if mutate == 'phase':
+        return cache[s] * np.exp(1e-3j * np.sin(1e6 * (s.real + 2 * s.imag)))
     return cache[s]
 print(f"{tag}: r_m={P.rm:.2f}, R_s fixed = {P.Rs_fixed:.1f} (min Re k on contour {kmin:.3f})", flush=True)
 if sym:
@@ -101,16 +108,19 @@ def count(F, verbose):
     """phase accumulated by F along the contour, adaptive to 0.4 rad per step.  A step of the first two bisection
     levels is accepted only if its two half steps are small too and add up to it: a step whose true change is
     2 pi n + small is otherwise taken for a small one (found by the planted-zero check, see RESULTS.md)."""
-    total, maxstep, nmin = 0.0, 0.0, np.inf
+    total, maxstep, nmin, margin = 0.0, 0.0, np.inf, np.inf
     for a, b in zip(corners[:-1], corners[1:]):
         def step(t0, t1, depth):
-            nonlocal maxstep, nmin
+            nonlocal maxstep, nmin, margin
             da, db = F(a + (b - a)*t0), F(a + (b - a)*t1)
             dph = np.angle(db / da)
             fine = t1 - t0 <= 1e-5
+            if not fine:
+                margin = min(margin, abs(abs(dph) - 0.4))
             if abs(dph) <= 0.4 and depth <= guard and not fine:
                 dm = F(a + (b - a)*0.5*(t0 + t1))
                 h1, h2 = np.angle(dm / da), np.angle(db / dm)
+                margin = min(margin, abs(max(abs(h1), abs(h2)) - 0.4), abs(abs(h1 + h2 - dph) - 0.1))
                 if max(abs(h1), abs(h2)) > 0.4 or abs(h1 + h2 - dph) > 0.1:
                     return step(t0, 0.5*(t0 + t1), depth + 1) + step(0.5*(t0 + t1), t1, depth + 1)
             if abs(dph) > 0.4 and not fine:
@@ -122,13 +132,14 @@ def count(F, verbose):
         if verbose:
             print(f"   edge {a}->{b}: cumulative phase {total:+.4f}  ({len(cache)} evals, {time.time()-T0:.0f}s)", flush=True)
     doubled = sym != (mutate == 'wrongdouble')
-    return (2 if doubled else 1) * total / (2*np.pi), maxstep, nmin
+    return (2 if doubled else 1) * total / (2*np.pi), maxstep, nmin, margin
 
-N, maxstep, nmin = count(Dc, True)
+N, maxstep, nmin, margin = count(Dc, True)
 if sym:
     print(f"   D(x0)={Dc(complex(x0,0)).real:+.3e}  D(x1)={Dc(complex(x1,0)).real:+.3e} (same sign required)")
 print(f"RESULT {tag}: zeros in Re s∈[{x0},{x1}], " + (f"|Im s|≤{y1}" if sym else f"Im s∈[{y0},{y1}]") +
-      f": winding = {N:+.4f}  (max phase step {maxstep:.2f} rad, min|D| {nmin:.2e})")
+      f": winding = {N:+.4f}  (max phase step {maxstep:.2f} rad, min|D| {nmin:.2e})  margin {margin:.3e} rad"
+      + (f"  [mutate={mutate}]" if mutate else ""))
 
 if plant is not None:
     s0 = plant
@@ -139,10 +150,10 @@ if plant is not None:
         pf = lambda s: (s - s0a) * (s - np.conj(s0a))
     else:
         pf = lambda s: (s - s0a)
-    Np, maxstep_p, nmin_p = count(lambda s: Dc(s) * pf(s), False)
+    Np, maxstep_p, nmin_p, margin_p = count(lambda s: Dc(s) * pf(s), False)
     got = Np - N
     ok = abs(got - expected) < 0.05 and maxstep_p < 0.45
     print(f"PLANTED {tag}: s0 = {s0}, expected {expected} planted zeros inside; count with the factor {Np:+.4f}, "
           f"without {N:+.4f}, difference {got:+.4f}  (max phase step {maxstep_p:.2f} rad)  "
-          f"{'PASS' if ok else 'FAIL'}" + (f"  [mutate={mutate}]" if mutate else ""))
+          f"{'PASS' if ok else 'FAIL'}" + (f"  [mutate={mutate}]" if mutate else "") + f"  margin {margin_p:.3e} rad")
     sys.exit(0 if ok else 1)
