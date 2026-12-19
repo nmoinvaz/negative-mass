@@ -3,6 +3,7 @@
 
     python3 omap_map.py map   DIR [--dxc=2e-4] [--dxf=1e-4] [--csv=PREFIX] [--mutate=shift|tol_x100]
     python3 omap_map.py cfl   DIR CFLDIR [--dxc=2e-4] [--dxf=1e-4]
+    python3 omap_map.py cflplan DIR CFLDIR [--dxc=2e-4] [--dxf=1e-4]
     python3 omap_map.py selftest [--mutate=shift|tol_x100]
 
 `map` reads DIR/B*_dx<dx>.jsonl (one file per B and dx, the job format of omap.py), recomputes every class with
@@ -11,6 +12,8 @@ dx with the agreement rule of outcome_map.md section 5, the T_++ readings of eve
 F runs. With --csv=PREFIX it writes PREFIX_points.csv (every stored run, both dx) and PREFIX_boundaries.csv.
 `cfl` compares the class and sub-case of the stored runs of DIR with the same points rerun at other CFL numbers in
 CFLDIR (files B*_dx<dx>_cfl<c>.jsonl).
+`cflplan` prints the jobs.txt lines of the CFL reruns of outcome_map.md section 5: every F grid point at both dx and every
+grid point of B = 0.5 and B = 1.0, at CFL 0.15 and 0.45, without refinement, into CFLDIR.
 `selftest` runs the agreement rule on planted boundary lists with known answers; --mutate=shift moves every dx_c bracket
 by 1e-4 of its midpoint and --mutate=tol_x100 multiplies the tolerance by 100, and either must make the selftest fail.
 Agreement rule (declared in outcome_map.md before data): a boundary of one dx agrees with the other dx when the other has
@@ -281,8 +284,29 @@ def run_cfl(d, cd, o):
     print(f"\nPoints compared: {n}; F points whose class is not F at another CFL: {moved}.")
 
 
+CFL_ALL_B = (0.5, 1.0)
+CFL_VALUES = ("0.15", "0.45")
+
+
+def run_cflplan(d, cd, o):
+    n = 0
+    for dx in (o.get("dxf", "1e-4"), o.get("dxc", "2e-4")):
+        data = load_dx(d, dx)
+        for B in sorted(data, reverse=True):
+            ps = sorted(p for p, r in data[B]["runs"].items()
+                        if r["stage"] == "grid" and (data[B]["cls"][p]["cls"] == "F" or B in CFL_ALL_B))
+            if not ps:
+                continue
+            for c in CFL_VALUES:
+                name = f"B{B:g}_dx{dx}_cfl{c}"
+                print(f"{name}|job --B={B!r} --dx={dx} --cfl={c} --norefine --ps={','.join(repr(p) for p in ps)} "
+                      f"--out={cd}/{name}.jsonl")
+                n += len(ps)
+    print(f"# {n} evolutions", file=sys.stderr)
+
+
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("map", "cfl", "selftest"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("map", "cfl", "cflplan", "selftest"):
         print(__doc__)
         sys.exit(2)
     o = dict(a[2:].split("=", 1) for a in sys.argv[2:] if a.startswith("--") and "=" in a)
@@ -291,6 +315,9 @@ def main():
         sys.exit(1 if selftest(o.get("mutate", "none")) else 0)
     if sys.argv[1] == "map":
         sys.exit(1 if run_map(args[0], o) else 0)
+    if sys.argv[1] == "cflplan":
+        run_cflplan(args[0], args[1], o)
+        return
     run_cfl(args[0], args[1], o)
 
 
