@@ -758,7 +758,7 @@ def part_summary():
         print(f"  {r['Delta']:<5g} | " + ", ".join(f"{x:.6g}" for x in Ls) + f" | {sp_d:+.2e} | {'met' if ok_sp else 'NOT met'} |"
               f" {ait / Ls[-1] - 1:+.2e} | {r['quad_q']:+.1e} | {r['quad_nu']:+.1e} | {'met' if ok_q else 'NOT met'} | {max(r['gap']):.1e}")
     print("\nTable 3: thin-wall scaling, L Delta^2 / ((pi/4) R^3) with R = 1 (-> 1 as Delta -> 0) and the local exponent")
-    print("  Delta | L Delta^2/(pi/4) | tanh L Dw^2/(pi^3/(24 sqrt3)) with Dw the profile's own | d ln L / d ln Delta to the next width")
+    print("  Delta | L Delta^2/(pi/4) | Dw/Delta | min L / tanh L at Dw | tanh L Dw^2/(pi^3/(24 sqrt3)) | d ln L / d ln Delta to the next width")
     for i, r in enumerate(rows):
         L = r["L"][-1]
         tw = r["L_tanh_w"] * r["Dw"] ** 2 / (math.pi ** 3 / (24 * math.sqrt(3)))
@@ -766,7 +766,9 @@ def part_summary():
         if i + 1 < len(rows):
             n = rows[i + 1]
             sl = f"{math.log(n['L'][-1] / L) / math.log(n['Delta'] / r['Delta']):+.3f}"
-        print(f"  {r['Delta']:<5g} | {L * r['Delta'] ** 2 / (math.pi / 4):.5f} | {tw:.4f} | {sl}")
+        print(f"  {r['Delta']:<5g} | {L * r['Delta'] ** 2 / (math.pi / 4):.5f} | {r['Dw'] / r['Delta']:.5f} | {L / r['L_tanh_w']:.4f} |"
+              f" {tw:.4f} | {sl}")
+    print(f"  thin-wall limits for a tent g: Dw/Delta = {1 / math.sqrt(2):.5f}, min L / tanh L at Dw = 3 sqrt3 / pi^2 = {3 * math.sqrt(3) / math.pi ** 2:.5f}")
     print("\nTable 4: E_-/v of the ramped C^2 profile (rho = 1/16) and the sandwich E_-/v - L in [|E_Eul|/(2v), |E_Eul|/v]")
     print("  Delta | L (LP) | L (ramped) | ramp rel | E_-/v at 0.001 | E_-/v at 0.01 | |E_Eul|/v at 0.01 | E_-/v - L at 0.01")
     for r in rows:
@@ -774,7 +776,7 @@ def part_summary():
               f" {r['E_over_v']['0.001']:.7g} | {r['E_over_v']['0.01']:.7g} | {r['E_eul_over_v']['0.01']:.4e} | {r['sandwich']['0.01']:.4e}")
     print("\nTable 5: shape of the minimiser, -g/max|g| = -n'/max|n'| against t = (r - R1)/Delta (linear interpolation of stored nodes)")
     ts = [0.0, 0.002, 0.01, 0.03, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.97, 0.99, 1.0]
-    print("  Delta | max|n'| | r at max | kink g' at R1 | kink at R2 | end-jump share | t = " + " ".join(f"{t:g}" for t in ts))
+    print("  Delta | max|n'| | t at max | kink g' at R1 | kink at R2 | end-jump share | t = " + " ".join(f"{t:g}" for t in ts))
     for r in rows:
         xs = np.array([p[0] for p in r["g_nodes"]])
         gs = np.array([p[1] for p in r["g_nodes"]])
