@@ -228,4 +228,319 @@ per dx; the pilot gives the per-run time.
 
 ## 9. Results
 
-(to be written)
+Written 2026-12-19, after the map of record. Every number below is read from a file listed in §9.13, produced by the
+command beside it. Status words are AGENTS.md's. Every statement about T₊₊ is *numerical evidence* at the thresholds the
+code can read (the first sphere where max m reaches 0.9, 0.99 and 0.999, at two grid spacings). Nothing is read at m = 1.
+
+### 9.1 Answer
+
+No W appeared. Of 1546 evolutions none has T₊₊ < 0 at every readable threshold, and every H run has T₊₊ > 0 at 0.9, 0.99
+and 0.999, so P1 holds at the thresholds the code can read. 55 runs are U (T₊₊ positive at 0.9 and negative at 0.999, or
+in six runs at 0.99) and 361 are F (nothing readable at 0.99), so the sign of T₊₊ at m → 1 is not decided there. The
+first edge that leaves D rises from p = 0.185 at B = 0 to 0.541 at B = 1.5 and is the same bracket at both dx.
+
+### 9.2 What ran
+
+| step | what | result |
+|---|---|---|
+| pilot | B = 2.0 at p = 0.48125, 0.6125, 0.61875, dx = 1e-4 | 203 s the slowest, under the 300 s stop, so the pair of record is (dx_c, dx_f) = (2e-4, 1e-4) |
+| controls | K1–K5 plain, 7 runs | all rc 0 |
+| controls | K1–K5 with `--mutate=`, 9 runs | all rc 1: 16 of 16 on target (§9.8) |
+| map | 24 jobs (12 B × 2 dx), 1546 evolutions | all rc 0, no `STOP_W`; wall time in the table below |
+| after the map | K3 (a) at both dx; K5 on the 24 files | K3 (a) passes; K5 fails on 2 of 24 files (§9.8, §9.9) |
+| CFL reruns | 48 jobs, 274 evolutions | running |
+
+| dx | evolutions | wall (h) |
+|---|---|---|
+| 0.0002 | 790 | 6.56 |
+| 0.0001 | 756 | 13.87 |
+
+The queue ran 2026-12-18 23:54 to 2026-12-19 07:00 on three workers, about 7.1 h. The sum of the wall times
+is 20.43 h of one process. §8's count was 12 × (19 + about 60) = 948 evolutions per dx; 790 and 756 ran (−16.7%, −20.3%).
+The launch comment on #46 (id 7863458041) estimated about 35 h on one process and about 12 h on three; the run took
+20.43 h and 7.1 h (−41.6% and −40.8%).
+
+Commands, from `notes/ghost_admixture` (`PY=~/Source/negative-mass-venv314/bin/python`,
+`R=../../../negative-mass-raw/I46-rpi5/map`):
+
+```
+$PY omap_map.py map $R --csv=outcome_map > outcome_map_report.txt        # exits 1: a U run exists
+$PY outcome_map_graph.py $R --out=outcome_map.svg > outcome_map_graph.out
+$PY omap_report.py signs $R > outcome_map_signs.txt
+$PY omap_report.py edges outcome_map_boundaries.csv > outcome_map_edges.txt
+```
+
+### 9.3 The map
+
+Class at every grid point, dx_c / dx_f (one letter when equal), columns B. Rows are in `outcome_map_report.txt`, which
+recomputes every class from the stored runs.
+
+| p \ B | 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.8 | 1 | 1.2 | 1.5 | 2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.1 | D | D | D | D | D | D | D | D | D | D | D | D |
+| 0.2 | H | H | D | D | D | D | D | D | D | D | D | D |
+| 0.25 | H | H | H | D | D | D | D | D | D | D | D | D |
+| 0.3 | H | H | H | H | D | D | D | D | D | D | D | D |
+| 0.35 | H | H | H | F | H | D | D | D | D | D | D | D |
+| 0.4 | H | H | H | H | F | H | H | D | D | D | D | D |
+| 0.45 | H | H | H | H | H | F | H | H | D | D | D | D |
+| 0.5 | H | H | H | H | U | H | F | H | H | D | D | F |
+| 0.55 | H | H | H | H | H | H | H | F/H | H | H | H | F |
+| 0.6 | H | H | H | H | H | H | H | F | F | F | H | D |
+| 0.65 | H | H | H | H | H | H | U/H | H | F | F | F | H |
+| 0.7 | H | H | H | H | H | H | H | H | H | F | F | H |
+| 0.8 | H | H | H | H | H | H | H | H | H | H | H | F |
+| 0.9 | H | H | H | H | H | H | H | H | U/H | H | H | H |
+| 1 | H | H | H | H | H | H | H | H | H | H | H/U | H |
+| 1.2 | H | H | H | H | H | H | H | H | H | H | F | H |
+| 1.5 | H | H | H | H | H | H | H | H | H | H | H | F |
+| 2 | F | F | F | F | F | F | F | F | F | H | H | H |
+| 2.5 | F | F | F | F | F | F | F | F | F | F | F | H |
+
+![outcome map](outcome_map.svg)
+
+`outcome_map.svg` draws the same classes from the raw records (`outcome_map_graph.py`); `outcome_map_graph.out` prints
+its numbers. Grid points by class and F sub-case, from `outcome_map_signs.txt`:
+
+| dx | D | F1 | F2 | F5 | H | U | total |
+|---|---|---|---|---|---|---|---|
+| 0.0002 | 58 | 20 | 16 | 2 | 129 | 3 | 228 |
+| 0.0001 | 58 | 20 | 15 | 2 | 131 | 2 | 228 |
+
+Reading the map:
+
+- D is below the first edge and H above it, at every B ≤ 1.5. At B = 2.0 an F5 band (the run neither disperses nor reaches
+  0.99 by t = 15) sits between p = 0.480 and 0.578, a D point follows at p = 0.6, and H starts at p = 0.614.
+- F2 points (the constraint march passes m = 1 inside one step) start at B = 0.3 (p = 0.35), just above the first edge,
+  widen to three grid points at B = 1.2 (p = 0.6, 0.65, 0.7), and recur at p = 1.2 (B = 1.5) and p = 0.8, 1.5 (B = 2.0).
+- F1 points (the time step falls below its floor, peak max m 0.984–0.992, no snapshot at 0.99) fill the high-p end:
+  p = 2.0 and 2.5 for B ≤ 1.0, p = 2.5 for B = 1.2 and 1.5, none at B = 2.0. Their lower edge is at p ≈ 1.65–1.68 (B = 0)
+  to 2.27–2.29 (B = 1.5), §9.4. No F3 or F4 occurs.
+- 224 of 228 grid points have the same class at both dx. The four that differ: (B, p) = (0.8, 0.55) F/H,
+  (0.6, 0.65) U/H, (1.0, 0.9) U/H, (1.5, 1.0) H/U. Each lies next to an F or U band.
+
+### 9.4 Boundaries
+
+first edge that leaves D: bracket midpoints, relative widths, and the hyperbola sqrt(p0^2 + B^2) of the boost family
+
+| B | pair | p* dx_c | width dx_c | p* dx_f | width dx_f | (p*_f - p*_c)/p*_c | hyperbola | p*_c / hyperbola |
+|---|---|---|---|---|---|---|---|---|
+| 0 | D|H | 0.185026 | 8.25e-06 | 0.185026 | 8.25e-06 | +0.0000% | 0.1850 | 1.000 |
+| 0.1 | D|H | 0.199660 | 7.64e-06 | 0.199660 | 7.64e-06 | +0.0000% | 0.2103 | 0.949 |
+| 0.2 | D|H | 0.233651 | 6.53e-06 | 0.233651 | 6.53e-06 | +0.0000% | 0.2725 | 0.858 |
+| 0.3 | D|H | 0.274323 | 5.56e-06 | 0.274323 | 5.56e-06 | +0.0000% | 0.3525 | 0.778 |
+| 0.4 | D|H | 0.315819 | 9.66e-06 | 0.315819 | 9.66e-06 | +0.0000% | 0.4407 | 0.717 |
+| 0.5 | D|H | 0.355107 | 8.59e-06 | 0.355107 | 8.59e-06 | +0.0000% | 0.5331 | 0.666 |
+| 0.6 | D|H | 0.389815 | 7.83e-06 | 0.389815 | 7.83e-06 | +0.0000% | 0.6279 | 0.621 |
+| 0.8 | D|H | 0.440816 | 6.92e-06 | 0.440816 | 6.92e-06 | +0.0000% | 0.8211 | 0.537 |
+| 1 | D|H | 0.473665 | 6.44e-06 | 0.473665 | 6.44e-06 | +0.0000% | 1.0170 | 0.466 |
+| 1.2 | D|H | 0.500883 | 6.09e-06 | 0.500883 | 6.09e-06 | +0.0000% | 1.2142 | 0.413 |
+| 1.5 | D|H | 0.541051 | 5.64e-06 | 0.541051 | 5.64e-06 | +0.0000% | 1.5114 | 0.358 |
+| 2 | D|F | 0.480299 | 6.35e-06 | 0.480318 | 6.35e-06 | +0.0038% | 2.0085 | 0.239 |
+| 2 | D|H | 0.613919 | 9.94e-06 | 0.613919 | 9.94e-06 | +0.0000% | 2.0085 | 0.306 |
+
+last H|F edge above p = 1.5 (an F1 band: the step falls below the floor, no snapshot at 0.99)
+
+| B | p* dx_c | width dx_c | p* dx_f | width dx_f | shift of the midpoint |
+|---|---|---|---|---|---|
+| 0 | 1.65283 | 5.91e-04 | 1.68311 | 5.80e-04 | +1.83% |
+| 0.1 | 1.65576 | 5.90e-04 | 1.68506 | 5.79e-04 | +1.77% |
+| 0.2 | 1.66357 | 5.87e-04 | 1.69385 | 5.76e-04 | +1.82% |
+| 0.3 | 1.67725 | 5.82e-04 | 1.70654 | 5.72e-04 | +1.75% |
+| 0.4 | 1.69482 | 5.76e-04 | 1.72412 | 5.66e-04 | +1.73% |
+| 0.5 | 1.72607 | 5.66e-04 | 1.74854 | 5.58e-04 | +1.30% |
+| 0.6 | 1.75732 | 5.56e-04 | 1.78369 | 5.47e-04 | +1.50% |
+| 0.8 | 1.82764 | 5.34e-04 | 1.85596 | 5.26e-04 | +1.55% |
+| 1 | 1.92432 | 5.07e-04 | 1.94971 | 5.01e-04 | +1.32% |
+| 1.2 | 2.03027 | 9.62e-04 | 2.04980 | 9.52e-04 | +0.96% |
+| 1.5 | 2.27051 | 8.60e-04 | 2.29199 | 8.52e-04 | +0.95% |
+
+boundaries by class pair (both dx), and how many agree by the rule of section 5
+
+| pair | listed | agree |
+|---|---|---|
+| D|F | 2 | 0 |
+| D|H | 24 | 24 |
+| F|D | 2 | 0 |
+| F|H | 24 | 19 |
+| F|U | 1 | 0 |
+| H|F | 44 | 20 |
+| H|U | 7 | 0 |
+| U|F | 3 | 0 |
+| U|H | 5 | 0 |
+| all | 112 | 63 |
+
+What an error bar is here: a bracket is where bisection stopped, a spread of one estimator at one dx. It is not an
+enclosure and not a convergence order. The shift between the two dx is a separate number and does not give an order.
+Thin bands inside a bracket are not excluded: the next paragraph shows one.
+
+- **First edge.** The D|H brackets are the same dyadic interval at both dx for every B ≤ 1.5 and for the D|H edge of
+  B = 2.0, so the shift is below the bracket width, at most 1e-5 relative. 24 of 24 D|H boundaries agree. The edge is 0.949 of the
+  boost hyperbola at B = 0.1 and 0.358 at B = 1.5 (column "p*_c / hyperbola").
+- **B = 2.0 has two first edges**: D|F at 0.480299 (dx_c) and 0.480318 (dx_f), which differ by +0.0038% (more than 3e-5, so
+  the rule marks it as not agreeing), and D|H at 0.613919 at both dx.
+- **Ghost content at the first edge.** At the first non-D bracket of B = 2.0 the flat W_G/W_N(t = 0) is 11.10 and the
+  a-weighted one 1.51 (`outcome_map_first_edge.txt`). The flat ratio passes the "at least 3" of the task from B = 1.2
+  (3.67); the a-weighted ratio is at most 1.52 (design §2). The p*(B) column is a reading of these data, not a prediction:
+  the hyperbola is the edge of the boost family, whose fields have equal profiles.
+- **The F1 edge at high p is a numerical limit, not a physical edge.** It moves +0.95% … +1.83% between dx_c and dx_f
+  (table above). Whether it also moves with CFL is §9.7.
+- **Interior band edges.** 20 of 22 H|F boundaries below the F1 edge agree, and 19 of 24 F|H boundaries. The ones that do
+  not are at B = 1.5 and 2.0 (rule: 3e-3). F|H at B = 1.5: 0.7895 and 0.7941 (+0.59%), and 1.2697 at dx_c with no F|H
+  within the rule at dx_f (nearest 1.2802, +0.83%). F|H at B = 2.0: 1.8071 and 1.7935 (−0.76%). H|F at B = 2.0: 1.3857 and 1.3998 (+1.02%).
+
+**B = 0.** The design expected a D|F and an F|H edge here (§6, last paragraph). The map finds D|H at both dx, bracket
+[0.18502502, 0.18502655] (relative width 8.25e-6). #45's stored F run at p = 0.1850259425293188 (K3 (b), class F1, peak
+0.9728) lies inside that bracket. So a thin D, F, H structure sits inside it, and bisection, which refines only the pair it
+is handed, ended on the pair D|H. This is the non-monotone structure §5 warns about, not a failure of K3 (a), which passes
+(both brackets contain #45's p*₀ = 0.185025942 at dx_c and 0.185025941 at dx_f).
+
+### 9.5 T₊₊, T₋₋ and W_G/w(R_h)
+
+T₊₊ at every readable snapshot (R_h is the first cell where max m reaches the threshold; a snapshot is readable when its
+cell is not the constraint march's filler):
+
+| threshold | T_++ > 0 | T_++ < 0 | T_++ = 0 |
+|---|---|---|---|
+| 0.9 | 1143 | 0 | 0 |
+| 0.99 | 864 | 6 | 0 |
+| 0.999 | 220 | 49 | 0 |
+
+| threshold | T_-- > 0 | T_-- < 0 | T_-- = 0 | max W_G/w(R_h) |
+|---|---|---|---|---|
+| 0.9 | 869 | 274 | 0 | 30926.4 |
+| 0.99 | 727 | 143 | 0 | 27612.7 |
+| 0.999 | 198 | 71 | 0 | 581.18 |
+
+U runs, signs at 0.9, 0.99, 0.999 ('.' = no readable snapshot):
+
+| B | dx | signs | runs | p range | T_++ at 0.999, min | T_++ at 0.999, max |
+|---|---|---|---|---|---|---|
+| 0.4 | 0.0002 | ++- | 12 | 0.491354 ... 0.500558 | -7.537e-02 | -5.346e-05 |
+| 0.4 | 0.0001 | ++- | 9 | 0.491388 ... 0.506305 | -5.916e-02 | -1.428e-04 |
+| 0.6 | 0.0002 | ++- | 8 | 0.65 ... 0.659064 | -8.565e-02 | -2.319e-05 |
+| 1 | 0.0002 | ++- | 11 | 0.849951 ... 0.952533 | -6.114e-02 | -6.905e-05 |
+| 1.5 | 0.0002 | +-. | 5 | 1.17187 ... 1.275 | - | - |
+| 1.5 | 0.0001 | ++- | 9 | 0.997656 ... 1.28203 | -6.308e-02 | -5.481e-08 |
+| 1.5 | 0.0001 | +-. | 1 | 1.28232 ... 1.28232 | - | - |
+
+- **No W.** No run has T₊₊ < 0 at every readable threshold. 815 runs are H: T₊₊ > 0 at 0.9, 0.99 and 0.999 wherever they
+  are readable. The smallest relative margin T₊₊/(|T₊₊,N| + |T₊₊,G|) at 0.99 in H is at least 0.094 at every B and dx
+  except B = 1.5 at dx_f (3.558e-3, `outcome_map_graph.out`). That value is the refine point p = 1.2826171875 (T₊₊ at 0.99
+  is 8.473e-9, W_G/w 22.9), 3e-4 above the +−. run at p = 1.2823 whose T₊₊ at 0.99 is −3.189e-8: T₊₊ at 0.99 goes through
+  zero between them. A second case: at B = 1.5, dx_f, p = 1.02686767578125 (H, refine) T₊₊ at 0.999 is +3.225e-5, relative
+  2.26e-5, next to the U|H edge at 1.026859 (rows of `outcome_map_points.csv`).
+- **U, the ++− pattern (49 runs).** T₊₊ is positive at 0.9 and 0.99 and negative at 0.999, at B = 0.4, 0.6, 1.0 and 1.5,
+  with T₊₊ at 0.999 from −8.565e-02 to −5.481e-08. The design's P2 describes this pattern.
+- **U, the +−. pattern (6 runs, all B = 1.5, p from 1.1719 to 1.2823).** T₊₊ is positive at 0.9 and negative at 0.99; there
+  is no readable cell at 0.999. The six readings are −4.757e-09 … −1.489e-07 against T₊₊,N and T₊₊,G of order 3e-7 … 1e-6
+  (relative −0.0045 … −0.078), with |hc| ≤ 5.2e-15. These are not roundoff, and five of the six are at dx_c. P2's wording
+  (a sign change between 0.99 and 0.999) does not cover this pattern; it is reported as it is.
+- **The U bands do not match between the two dx.** 0 of 16 boundaries with a U side agree by the rule (§9.4). U occurs
+  at B = 0.4 at both dx, at B = 0.6 and 1.0 only at dx_c, and at B = 1.5 at both dx but in different p intervals. A U band
+  is a place where the sign of T₊₊ at the sphere changes between successive times; its position depends on the grid.
+- **T₋₋** takes both signs: negative at 274 of 1143 readable snapshots at 0.9, 143 of 870 at 0.99 and 71 of 269 at 0.999
+  (table above). T₋₋ is not the sign that decides the horizon type (§1), so this is a reading, not a class.
+- **W_G/w(R_h)** reaches 30926 at 0.9, 27613 at 0.99 and 581 at 0.999 (table above; all three maxima are at B = 2.0). The energy identity
+  (K5) gives W_N = W_G + w(R_h) at the sphere, so W_G/W_N < 1 there by construction; a large W_G/w means a net mass w
+  left over from two nearly cancelling energies, and T₊₊ is a sum of two nearly cancelling terms in the same way.
+
+### 9.6 Predictions
+
+| id | statement | result |
+|---|---|---|
+| P1 | no W: T₊₊ > 0 at every run that reaches 0.99 | holds at 0.9, 0.99 and 0.999 for the 815 H runs; 55 U runs and 361 F runs are not covered (*numerical evidence*) |
+| P2 | a U or F is not a W | holds; the ++− pattern fits the wording, the +−. pattern (6 runs) does not, see §9.5 |
+| P3 | K1 exact along the boost family: hyperbola, T₊₊ > 0 on every H | K1 passes at dx = 2e-3 and 2e-4 (*numerical evidence*, §9.8) |
+
+### 9.7 F and CFL
+
+Running. This section is filled when the 48 jobs end.
+
+### 9.8 Controls
+
+| id | result | numbers (raw `controls/*.log`) | mutation |
+|---|---|---|---|
+| K1 | pass at dx = 2e-3 and 2e-4 | class equal to B = 0 at every evolved point (18 of 18, 17 of 17, 15 of 15 at B = 0.5, 1, 2 at 2e-3); T₊₊ worst relative difference 6.48e-10 (bound 1e-8); first edge within 2.25e-6 of the hyperbola (bound 2e-5) | `ghostsign_ham` fails both dx |
+| K2 | pass at both dx | 6 of 6 values of B > 0 at each dx: D, status 0, t = 15, max m 0 | fails at 11 of 11 values of B (class W, status 2, from B = 0.3; class D with a peak of 7.2 and 2.6 at B = 0.1, 0.2) |
+| K3 | (b) pass, (a) pass at both dx | stored ends: class and status equal to 1e-9; map bracket [0.18502502, 0.18502655] contains #45's p*₀ | (b) `ham_coeff` and `lapse_coeff` fail; (a) with the B = 0.1 edge in place of B = 0 fails |
+| K4 | pass | 0 of 16 planted classes missed; planted T₊₊ 0.03 and −0.21 recovered | 4, 1 and 2 of 16 missed under the three mutations |
+| K5 | pass on K1's runs (12 snapshots, worst 1.83e-14); **fails on 2 of 24 map files** | B = 2.0 at both dx: one snapshot each over 1e-9 (9.51e-9 and 1.04e-8) | `ghostsign_ham`: 10 of 10 over, worst 0.97 |
+
+The K5 failure is real data firing a control, and the bound is not loosened. The cause: with W_G/w(R_h) of order 3e4 the
+quantity hc = (W_N − W_G − w)/w is conditioned about ratio × 1.1e-16. `omap_report.py hccond` reads |hc| in units of
+ε × the largest term: 24 of 24 files have a worst value of at most 20 (`hccond_map.txt`, raw `map/post/`), and the two B = 2.0
+files are at 10.06 and 6.93, so the 1e-9 of the design is the wrong bound at large W_G/w. This conditioned reading was chosen
+after the failure, and it is labeled post hoc. K5 is reported FAILED on 2 of 24 files. The other 22 files pass the bound as
+written.
+
+### 9.9 Discrepancies
+
+1. **B = 0 first edge** is D|H, where §6 expected D|F then F|H (§9.4). A known F point lies inside the bracket.
+2. **K5** fails on the two B = 2.0 files, cause above (§9.8). The design's bound does not account for cancellation.
+3. **The dev scan** (§3) said U runs "always" have T₊₊ > 0 at 0.9 and 0.99 and < 0 at 0.999 with magnitudes 6e-2 to 7e-1.
+   The map has T₊₊ at 0.999 as small as −5.481e-08 (B = 1.5, dx_f) and six +−. runs, and U at B = 0.6 and 1.0 which the dev
+   scan did not show.
+4. **P2's wording** covers the ++− pattern only (§9.5).
+5. **Cost** was 41.6% under the launch estimate and 16–20% under §8's evolution count (§9.2).
+6. **U and F boundaries do not agree** between dx_c and dx_f by the rule of §5: 49 of 112 boundaries do not (§9.4). This is a
+   finding of the map, not a defect, and it is why the map's statement for those points is *one resolution*.
+
+### 9.10 What the polar-areal code cannot see
+
+- It cannot pass the first sphere where 2m/r → 1. It reads T₊₊ at m = 0.9, 0.99 and 0.999, not at m = 1. In 55 U runs
+  the sign changes inside that range, so the sign on the trapped sphere is not determined here.
+- It cannot follow a trapped sphere after it forms. A throat that opens on an outer trapping horizon after formation (the
+  transient throats of [NRM12], a different model) is out of reach. The map says only that the sphere about to be trapped
+  has positive T₊₊ wherever it can be read.
+- It cannot read an F run: 361 runs have no readable cell at 0.99 (step floor, or the march passing m = 1 inside one step).
+- It has a regular centre and ℓ = 0 only, in D = 4, with #45's Gaussians (normal centre 3 width 1; ghost centre 2 width 0.7).
+  Other profiles are not mapped.
+
+A **double-null evolution with a regular centre** would add four things. It continues past m = 1, so T₊₊ is read on the
+trapping horizon itself and not at m = 0.999. It follows the horizon after formation, so a negative flux that arrives
+later is seen, and it can say whether the horizon becomes timelike. It reads the U and F runs, which this gauge cannot. And
+it can be checked against this map at m < 0.999, where both codes read. `wormhole_evolution/dn.py` (#39) has the null
+coordinates but no regular centre (its `design.md` §10, question 7); adding one is the follow-up of §9.12.
+
+### 9.11 Status words
+
+| claim | status |
+|---|---|
+| no W at the first sphere that can be read, at 0.9, 0.99, 0.999, both dx | *numerical evidence* |
+| the first non-D edge p*(B) of the table in §9.4 | *numerical evidence* at both dx (a bracket, not an enclosure) |
+| the high-p F1 edge is a numerical limit that moves with dx | *numerical evidence* (CFL: §9.7) |
+| U runs exist; their sign pattern and location depend on dx | *numerical evidence* |
+| the sign of T₊₊ at m = 1 in U and F runs | undetermined here |
+| §6 item 1 of `bh_to_wormhole.md` (first sphere is made by the normal field) | *conjecture*, not contradicted at 0.9–0.999 |
+| the boost family is exact in the discrete scheme (K1) | *numerical evidence*, to 6.48e-10 relative in T₊₊ |
+
+### 9.12 Follow-ups
+
+1. **Double-null evolution with a regular centre, two scalars (the follow-up of #39's code).** Reads T₊₊ on the trapping
+   horizon after formation. Acceptance: the boost family reproduces K1's hyperbola and T₊₊ > 0 on every H, and a
+   `--mutate=ghostsign_ham` fails it; the first D|H edge at B = 0, 0.5, 1.0, 1.5 matches `outcome_map_edges.txt` to 1e-3 relative;
+   T₊₊ at m = 0.999 agrees in sign with this map at 20 H points; the sign on the horizon at one point of each U band
+   (B = 0.4, 0.6, 1.0, 1.5) is printed, and a W is posted as a result. Depends on a regular-centre boundary for `dn.py`.
+2. **A finer probe of the U bands in this code.** `omap.THR` stops at 0.999 and a run ends at max m ≥ 0.9999 (status 1), so
+   the thresholds 0.9995 and 0.9999 can be added in a new driver file, with `admix.py` unchanged. Acceptance: at dx_f and
+   dx_f/2, T₊₊ at those thresholds is printed for the 55 U runs with the sign pattern, and the pattern at 0.9, 0.99 and
+   0.999 reproduces this map's at the same runs. Cost: a dx_f/2 run takes about 4 times the 130–203 s of the pilot.
+3. **K5's bound written as a multiple of ε × the largest term.** Acceptance: the 24 map files and K1's runs pass, and
+   `ghostsign_ham` still fails (10 of 10 over the old bound).
+
+### 9.13 Files
+
+All in `notes/ghost_admixture/` of branch `wip/i46-outcome-map`; raw output in `negative-mass-raw/I46-rpi5/`.
+
+| file | content | produced by |
+|---|---|---|
+| `outcome_map_report.txt` | the grid table, boundaries, per-B counts, F runs | `omap_map.py map` |
+| `outcome_map_points.csv`, `outcome_map_boundaries.csv` | one row per run, one per boundary | `omap_map.py map --csv=outcome_map` |
+| `outcome_map.svg`, `outcome_map_graph.out` | the figure and its numbers | `outcome_map_graph.py` |
+| `outcome_map_signs.txt` | class counts, T₊₊ and T₋₋ signs, U runs, negative readings | `omap_report.py signs` |
+| `outcome_map_edges.txt` | first edge, F1 edge shift, agreement by pair | `omap_report.py edges` |
+| `outcome_map_first_edge.txt` | first non-D bracket per B and W_G/W_N at both dx | `omap_report.py devmd` |
+| `outcome_map_cfl.txt` | the CFL reruns | `omap_map.py cfl` |
+| raw `controls/`, `map/`, `map/post/`, `map/cfl/`, `pilot/`, `dev/` | logs and jsonl | see the raw README |
+
