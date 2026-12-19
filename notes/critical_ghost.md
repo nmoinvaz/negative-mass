@@ -677,8 +677,8 @@ None was found. Five obstructions, the first four **argued**, the fifth from the
     evolved ω < −3/2 without a critical analysis.
   - The flat normal + ghost pair is the zero-curvature member of this Lorentzian family.
   - *Update from #47* (`lorentzian_css/o11_css.md`, 2026-12-18; *numerical evidence*): the O(1,1) real form of
-    Hirschmann–Eardley's κ = 0 equations (φ± = (−t)^{±ν} f±(x), D = 4, normal φ₊ and ghost φ₋ real and independent) was
-    searched for regular, light-cone-analytic boost-rotating self-similar solutions. The region was 0.01 < ν ≤ 12 and
+    Hirschmann–Eardley's κ = 0 equations (φ± = φ₁ ± φ₂ = (−t)^{±ν} f±(x) for a normal scalar φ₁ and a ghost φ₂, D = 4,
+    φ± real and independent) was searched for regular, light-cone-analytic boost-rotating self-similar solutions. The region was 0.01 < ν ≤ 12 and
     1e-4 ≤ |P| ≤ 1e3 (P = f₊(0)f₋(0)), both signs of P, from 389 + 3898 Newton starts. No end passed the acceptance
     tests, so no solution is reported and there is no unstable-mode count. This describes the region and starts
     searched; it does not show that none exists. The shooter reproduces the HE κ = 0 solution and the flat solutions
