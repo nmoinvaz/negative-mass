@@ -205,3 +205,85 @@ finite v.
 Pilot times for the geometric mesh with 6 end points: N = 32 about 5 s, N = 64 about 18 s, N = 128 about 74 s per width;
 N = 256 is expected at about 5 min. One process, `nice -n 10`, `OMP_NUM_THREADS=1`. The raw output goes to
 `negative-mass-raw/I90-rpi5/` (jsonl per width, logs). This directory holds only the script, its stdout and this note.
+
+## Results of record (2026-12-19)
+
+Every number below is in `natario_profile_output.txt` (logs and `table.jsonl` in negative-mass-raw `I90-rpi5/runs/`).
+Status word for every value of L and every extrapolation: **numerical evidence**; L is an upper bound on the infimum over
+C² (the LP minimum over C⁰ piecewise-quadratic g, realised to within the ramp error by the ramped C² profile). Both
+runs started at HEAD fdbeaa5. The summary part of the script was added after the launch and only reads the jsonl.
+
+**Controls.** All 86 checks of the table run and the 15 lines of the `--controls` driver pass; none fails. The tanh
+anchor gives 5.138587 and 5.153383 against 5.13859 and 5.15338 (relative 5.9·10⁻⁷, 6.2·10⁻⁷). Each of the 14 mutations
+fails the checks named for it in `MUT_EXPECT` (fails 1 to 3 named checks), and the unmutated run passes.
+
+**Table.** Δ = R₂ − R₁ with R = 1. L at N = 256. "Spline" is L(256)/L(128) − 1 against the 1·10⁻³ bar, "quad" is the larger
+change in L for q 8 → 16 and the 96-point u rule → 192 at N = 32.
+
+| Δ | min L | tanh L at Δ_w | ratio | tanh L at Δ_s | ratio | spline | quad |
+|---|---|---|---|---|---|---|---|
+| 1.8 | 0.07976364 | 3.4935 | 0.0228 | 8.60107 | 0.0093 | −5.39e-3 **not met** | 9.6e-5 met |
+| 1.2 | 0.4717477 | 1.77264 | 0.2661 | 1.74346 | 0.2706 | −5.52e-4 met | 3.6e-6 met |
+| 0.8 | 1.24738 | 2.9263 | 0.4263 | 2.25139 | 0.5540 | −1.46e-4 met | 4.8e-7 met |
+| 0.4 | 5.17557 | 9.8442 | 0.5257 | 7.29233 | 0.7097 | −2.49e-5 met | 1.0e-7 met |
+| 0.2 | 20.37311 | 37.7535 | 0.5396 | 29.2891 | 0.6956 | −8.64e-6 met | 9.2e-9 met |
+| 0.1 | 80.21011 | 149.512 | 0.5365 | 118.562 | 0.6765 | −4.95e-6 met | 9.9e-9 met |
+| 0.05 | 317.6887 | 596.788 | 0.5323 | 478.327 | 0.6642 | −2.74e-6 met | 1.2e-9 met |
+
+The widths of the minimiser are Δ_w/Δ = 0.268, 0.589, 0.665, 0.699, 0.706, 0.707, 0.707, so "equal width" means a tanh
+narrower than Δ for the thick rows. Every LP bracket (UB − LB)/UB is below 9.7·10⁻⁷. The bracket uses HiGHS's own LP
+value as the lower bound (not a certified bound).
+
+**Convergence.** Δ = 1.8 does not meet the bar: L at N = 16 … 256 is 0.0904911, 0.0840143, 0.0812904, 0.0801959,
+0.0797636, and each doubling removes about 0.4 of the previous change. The Aitken Δ² extrapolation of the last three
+values is 3.5·10⁻³ below L(256) (0.07948); that is a statement about the sequence, not an error bar, and is not used to
+pass the bar. About N = 1000 would be needed to put the change under 1·10⁻³ at this rate. The Δ = 1.8 row is therefore an
+upper bound that may still fall by about 0.4 %. Δ = 1.2 passes the spline bar (−5.5·10⁻⁴) with Aitken −2.2·10⁻⁴, the others pass by one
+to four orders of magnitude. Quadrature doubling passes at every width. The ramp check (L of the ramped C² profile within
+1·10⁻³ of the LP value, evaluated at N = 256) passes at every width: relative −7.1·10⁻⁵, +4.1·10⁻⁴, +6.9·10⁻⁵,
++1.2·10⁻⁵, +1.4·10⁻⁵, +1.5·10⁻⁵, +1.5·10⁻⁵ from Δ = 1.8 to 0.05.
+
+**Shape.** For Δ ≤ 0.4 the minimiser is a tent: −n′ rises linearly from 0 at R₁ to its apex and falls linearly to 0 at
+R₂, with kinks in g′ at R₁, R₂ and the apex, so n‴ is a sum of three jumps and n″ is piecewise linear. At Δ = 0.05, −n′/max
+at t = (r − R₁)/Δ = 0.1, 0.3, 0.5, 0.7, 0.9 is 0.216, 0.630, 0.988, 0.579, 0.187 (a tent gives 0.2, 0.6, 1, 0.6, 0.2).
+The apex is at t = ½ − Δ/8 to 1 % for Δ ≤ 0.2 (the column (½ − t)/Δ is 0.1259, 0.1253, 0.1255). The end jumps carry 0.49
+of L at Δ = 0.05 (0.43 at 0.4). For Δ ≥ 0.8 the minimiser moves to the inner edge (apex at t = 0.03 for Δ = 1.8,
+0.17 for Δ = 1.2, 0.30 for Δ = 0.8) and has almost no kink at R₂ (−10⁻³ at Δ = 1.8): the outer boundary condition is
+nearly inactive. There, "equal width" compares profiles at different radii (the minimiser sits at r ≈ 0.16 for Δ = 1.8,
+tanh at R = 1), so the two small ratios are not a like-for-like gain.
+
+**Thin-wall scaling.** L Δ²/((π/4) R³) = 1.054, 1.038, 1.021, 1.011 at Δ = 0.4, 0.2, 0.1, 0.05; the local exponent
+d ln L/d ln Δ is −1.977, −1.977, −1.986 between those widths, and the excess over 1 divided by Δ is 0.136, 0.188, 0.213,
+0.225. So L_min → (π/4) R³/Δ² with a relative correction of about 0.23 Δ/R. The ratio to tanh at equal Δ_w (0.5323 at
+Δ = 0.05) approaches the tent value 3√3/π² = 0.5265, because the minimiser has Δ_w/Δ → 1/√2 (0.70729 at Δ = 0.05). The
+limit follows from the hand estimate above and is **numerical evidence**; the tent is an upper bound at leading order and
+I have no hand lower bound.
+
+**E₋ of the ramped C² profile** (ρ = 1/16, from `fields_nat`, `volume_integrals`, `minus_density`), and the sandwich.
+
+| Δ | L (ramped) | E₋/v at v = 0.001 | E₋/v at v = 0.01 | E₋/v − L at 0.01 | \|E_Eul\|/v at 0.01 |
+|---|---|---|---|---|---|
+| 1.8 | 0.079758 | 0.07977203 | 0.07989769 | 1.3962e-4 | 2.7925e-4 |
+| 1.2 | 0.4719422 | 0.4720391 | 0.4729079 | 9.6531e-4 | 1.9306e-3 |
+| 0.8 | 1.247466 | 1.247792 | 1.250718 | 3.2516e-3 | 6.5033e-3 |
+| 0.4 | 5.175633 | 5.178143 | 5.200737 | 2.5101e-2 | 5.0131e-2 |
+| 0.2 | 20.3734 | 20.39358 | 20.57835 | 0.20494 | 0.40337 |
+| 0.1 | 80.21128 | 80.37522 | 82.0534 | 1.8421 | 3.2674 |
+| 0.05 | 317.6934 | 319.0568 | 336.9355 | 19.242 | 26.372 |
+
+E₋/v − L lies between |E_Eul|/(2v) and |E_Eul|/v at every width and both v (checked). The finite-v excess is large for the thin
+walls (+6 % at v = 0.01, Δ = 0.05), which is why L, the v → 0 limit, is the quantity minimised.
+
+**What it shows.** At the seven widths, an explicit C² profile whose L is within the ramp error of the LP value, and the
+convergence of that value in N (met for Δ ≤ 1.2, not for 1.8). It does not show that the LP value is the infimum over C²,
+that the tent is the thin-wall minimiser (no hand lower bound), or anything about E₋ minimisation at finite v.
+
+**Discrepancies and cosmetics.**
+- Δ = 1.8: spline doubling bar not met (above).
+- The design expected the ramp check to be the weakest at Δ = 1.8. It is Δ = 1.2 (+4.1·10⁻⁴); both pass.
+- In the table checks the sandwich lines still carry the label "(tanh sigma R = 8)" from the anchor control; the values are the
+  optimum's.
+- The first end-ramp construction failed at Δ = 1.8 (above); the pilots with the old code are not of record.
+
+**Cost.** Table run 38 min of LP and profile time (Δ = 1.8: 548 s, 1.2: 352 s, 0.8: 339 s, 0.4: 320 s, 0.2: 257 s, 0.1: 260 s,
+0.05: 217 s), wall about 38 min; the `--controls` driver took 5 min. One process each, `nice -n 10`, `OMP_NUM_THREADS=1`.
