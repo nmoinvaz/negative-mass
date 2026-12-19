@@ -288,3 +288,28 @@ that the tent is the thin-wall minimiser (no hand lower bound), or anything abou
 
 **Cost.** Table run 38 min of LP and profile time (Δ = 1.8: 548 s, 1.2: 352 s, 0.8: 339 s, 0.4: 320 s, 0.2: 257 s, 0.1: 260 s,
 0.05: 217 s), wall about 38 min; the `--controls` driver took 5 min. One process each, `nice -n 10`, `OMP_NUM_THREADS=1`.
+
+## Coordinator's review (#90)
+
+- Branch `wip/i90-natario-profile` (2c592b2 … 0400d35), raw `I90-rpi5` (9aa81bd7b). Nine commits with the normal
+  identity, writing only the three new files. The design (2c592b2, 10:55) precedes the runs of record, which started at
+  fdbeaa5 (11:52). Its edits at 11:52 change the LP scaling, the end ramps and the sandwich nodes, and no pass
+  threshold. The pilots before the design are listed as not of record.
+- The nine commit titles do not follow the project's commit style (`natario_profile: Capitalized …`). Five exceed 72
+  characters and two lack the issue number. They were pushed, and the raw README and graphs cite fdbeaa5, 7670a0c and
+  128f186, so they were merged unchanged rather than rewritten. The raw folder was committed once, at the end, not
+  before the run as AGENTS.md asks. The pass criteria were fixed in the design commit first.
+- Rerun on the Mac (Apple M5, the repository venv, `OMP_NUM_THREADS=1`, `nice -n 10`):
+  - `python notes/warp/natario_profile.py --part=controls` exits 0 in 3 s. 20 of its 23 check lines equal the Pi's
+    in raw `runs/table_all.txt`. The other three differ only in roundoff-level residuals (about 1e-16 and 1e-14).
+  - `--part=controls --mutate=jweight` exits 1 with the anchor at both v, the sandwich and the A-form check failing,
+    the four failures `--controls` recorded.
+  - `--part=table --widths=0.05 --nmax=256` exits 0 in 46 s. L at N = 16 … 256 and L_ramped agree with the Pi's
+    `runs/table.jsonl` to 3e-12 relative, and E₋/v at v = 0.001 and 0.01 to 2e-11 and 1.5e-10.
+- The table's LP values are upper bounds on the C² infimum only through the ramp argument of "The class", which has
+  no independent review. The bounds that need no argument are the ramped C² profiles' L, at most 4.1e-4 above.
+- Δ = 1.8 misses the spline-doubling bar (−5.4·10⁻³), as reported. Above Δ = 0.8 the minimiser moves to the inner
+  edge, so its ratio to the tanh family is not a like-for-like comparison. The thin-wall limit (π/4)R³/Δ² and the ratio
+  3√3/π² are *numerical evidence*, with no hand bound.
+- The sandwich check lines in `--part=all` carry the anchor's label "(tanh sigma R = 8)" while reporting the optimum's
+  values; the label is wrong, not the check.
