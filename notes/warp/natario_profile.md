@@ -1,0 +1,183 @@
+# Natário's drive: the shift profile that minimises E₋/v
+
+December 2026, issue [#90](https://github.com/nmoinvaz/negative-mass/issues/90), after #66 ([natario.md](natario.md)).
+Script [`natario_profile.py`](natario_profile.py), its stdout [`natario_profile_output.txt`](natario_profile_output.txt),
+run from the repository root as `python notes/warp/natario_profile.py` (and `--controls` for the mutations). It loads
+[`natario.py`](natario.py) unmodified, without running it, for `tanh_profile`, `fields_nat`, `volume_integrals` and the
+reference numbers. This file is the design. It was committed before any run of record; the results section is added after.
+
+Status words: **proved** (by hand), **checked symbolically**, **certified** (computer-assisted, code named),
+**conditional**, **conjecture**, **numerical evidence**.
+
+## Question
+
+#66 found E₋ = O(v) with coefficient ½∫|J| dV, for one profile family (tanh, σR = 8 and others). The question is which
+monotone profile n(r), n = ½ for r ≤ R₁ and 0 for r ≥ R₂, makes the coefficient smallest at fixed R₁ < R₂, with
+R = (R₁ + R₂)/2 = 1. The result is a number per width and the shape that attains it.
+
+## The functional
+
+X = v[2n e_x + n′(r e_x − x r̂)] and J = −∇²X/16π. Write g = n′. Per unit v, with u = cosθ,
+
+    |J|/v = (1/16πr) sqrt(4w²u² + q²(1 − u²)),   w = 4g + r g′,   q = (r w)′ = 4g + 6r g′ + r² g″.
+
+Put a = 2w = 8g + 2r g′ and b = q. Then
+
+    L(g) := lim_{v→0} E₋/v = ½∫|J| dV / v = (1/16) ∫ r A(a, b) dr,    A(a, b) = ∫₋₁¹ sqrt(a²u² + b²(1 − u²)) du.
+
+A is a norm in (a, b), and (a, b) are linear in g, so **L is convex in g** (**proved**; the reduction is also checked
+against natario.py's ½∫|J|, control R below). Closed form, for a, b > 0: A = a + (b²/c) asinh(c/b) with c = √(a² − b²)
+when a > b, and A = a + (b²/c) asin(c/b) with c = √(b² − a²) when a < b. A(a, 0) = a, A(0, b) = (π/2) b.
+
+Constraints on g: g ≤ 0 (monotone n), g(R₁) = g(R₂) = 0 (n′ continuous), ∫g dr = −½ (n drops by ½). With n ∈ C², n″
+= g′ is continuous and n‴ = g″ may jump.
+
+**Sandwich** (**proved**). With E_Eul the Eulerian energy, E₋ = ½∫|J| + ½|E_Eul| + ½∫(|μ| − |J|)₊ so
+
+    |E_Eul|/(2v) ≤ E₋/v − L ≤ |E_Eul|/v.
+
+The first inequality is an equality only if (|μ| − |J|)₊ = 0. The reported E₋ at v = 0.001 and 0.01 is checked against this
+band. E_Eul is O(v²), so the band is O(v) wide in E₋/v.
+
+## The class, and why L is an upper bound on the infimum
+
+A minimising sequence in C² has g″ → a measure: the thin-wall problem min ∫|n‴| = 8 for drop ½ over width 1 is not
+attained in C² (its minimiser is a triangle g with a kink). The class is therefore closed in BV: g continuous, g′ of
+bounded variation. For a vector measure the cost of a jump in g′ of size m at radius x is the recession function of the
+integrand, (1/16) x (π/2)(x² m) = (π/32) x³ |m| (Goffman–Serrin relaxation of a convex 1-homogeneous functional). The
+jumps from 0 at R₁ and R₂ are charged the same way. The infimum over C² equals the infimum over this closure by ramp
+smoothing of each jump; I derived this by hand and it has no independent review. What the code computes is a minimum over
+a finite-dimensional subset of the closure, so it is an **upper bound on the infimum** over the C² class, and
+**numerical evidence** for the infimum as the subset grows. The script also builds an actual C² profile from each
+solution (below) and runs it through natario.py, which makes the upper bound concrete.
+
+Not used, with reasons found in pilots: C¹ quadratic B-splines for g (convergence O(1/K), dense LP) and C⁰ piecewise
+linear g (the sum of knot norms overcounts smooth curvature, so it converges to the wrong value: 3.80 against an analytic
+2.4167 on a smooth test profile).
+
+## Discretisation
+
+g is continuous and piecewise quadratic on a mesh x₀ = R₁ < … < x_K = R₂, with nodal values gᵢ and cell midpoint values
+mᵢ as unknowns (g₀ = g_K = 0). Slope jumps at knots are allowed and cost (π/32) xₖ³ |jumpₖ|, including the end jumps. The
+objective is the quadrature of (1/16) r A(a, b) over Gauss–Legendre nodes in each cell (q = 8 per cell) plus the jump
+costs, with A in closed form.
+
+Monotonicity: gᵢ ≤ 0 and the Bernstein mid coefficient 2mᵢ − (gᵢ + gᵢ₊₁)/2 ≤ 0 in every cell. This is sufficient, not
+necessary (a quadratic can be ≤ 0 with a positive Bernstein coefficient only if it touches zero inside; the sufficient
+set misses those). Under bisection of a cell the de Casteljau coefficients of a non-positive quadratic stay non-positive,
+so the feasible sets are nested for nested meshes and the minimum cannot rise with N.
+
+Mesh: x_i = R₁ (R₂/R₁)^{i/N}, plus the points R₁ + h₁/2ʲ and R₂ − h₂/2ʲ for j = 1 … 6 + log₂(N/8), where h₁ and h₂ are
+the end cells of the N = 8 geometric mesh (one more grading level per doubling of N). The mesh for 2N contains the mesh for
+N, which the script checks by comparing knots. A first version measured the grading from the end cells of each N's own
+mesh; the unmutated nested check caught that the meshes were then not nested, and the definition above replaced it. The
+graded ends matter: at Δ = 1.8, K = 32 the minimum is 0.08742 with no grading and 0.08476 with p = 6 (0.08475434 at p = 16).
+
+Solver: the convex program is an LP with tangent cuts of A. Variables are the unknowns, an epigraph variable per jump
+(≥ |jump|) and per quadrature node (≥ A). Initial cuts are four sign quadrants × 6 angles per node; each round adds the
+cut at the LP point at every node where A exceeds the epigraph variable by 10⁻¹⁰ relative. The LP value is a **lower
+bound** on the discrete minimum (a relaxation). A evaluated exactly at the LP point plus the jump costs is an **upper
+bound** (a feasible point). The bracket closes to (UB − LB)/UB < 10⁻⁶. HiGHS (dual simplex, then interior point as a
+fallback) solves each round. Where 0.5 < |a|/|b| < 2 the norm and its gradient use 96-point Gauss–Legendre in u (error
+below 10⁻¹⁵ there); elsewhere the closed form.
+
+## The reported profile
+
+From the optimum, **Ramped** builds a C² profile: each interior knot's slope jump becomes a linear ramp of g′ over
+[xₖ − e, xₖ + e], e = ρ × (smaller neighbouring cell), ρ = 1/16. That ramp keeps g unchanged outside it. At R₁, g′ rises
+linearly from 0 over [R₁, R₁ + 2e₀]; at R₂ it falls linearly to 0 over [R₂ − w, R₂] with w solved so that g(R₂) = 0
+exactly. The profile is scaled so that n(R₁) = ½ exactly (scale factor reported, within 3·10⁻⁴ of 1 in the pilots).
+n, n′, n″ are continuous and n‴ is piecewise constant, as the task requires. This profile's L is computed from the same
+formula, and its E₋ at v = 0.001 and 0.01 comes from natario.py's `fields_nat`, `volume_integrals` and `minus_density`
+with the radial nodes replaced by Gauss nodes on each ramp piece (a patch of `AB.radial_nodes` in this process; the file
+is not edited).
+
+## Widths
+
+Table abscissa: Δ = R₂ − R₁ with R = 1, so R₁ = 1 − Δ/2. Seven widths from thick to thin: 1.8, 1.2, 0.8, 0.4, 0.2, 0.1,
+0.05.
+
+"Width" of a profile for the tanh comparison has to mean the same thing for both families, and tanh has no compact
+support, so Δ itself cannot be used. Primary: **Δ_w = √(12 var)** where var is the variance of the probability density
+−n′ (normalised, r ≥ 0), which equals the wall width for a uniform density. Secondary: **Δ_s = ½/max|n′|** (the width
+of the uniform wall with the same peak slope). For each optimum the tanh σ is found by root-finding on each definition,
+and L_tanh is evaluated at that σ with the same formula. The table reports the ratio L_opt/L_tanh at both widths.
+
+Thin-wall hand estimates, to be compared with the table (**proved** as 1-D problems, **numerical evidence** for the
+limit): min ∫|n‴| = 8 for drop ½ over width 1, with dual certificate the Chebyshev polynomial 8s² − 8s + 1, so
+L_min → (π/4) R³/Δ². The tanh thin wall gives (π/(24√3)) σ² with Δ_w = π/σ. The triangle g has Δ_w = Δ/√2, so at equal
+Δ_w the ratio is π/8 ÷ π³/(24√3) = 0.527.
+
+## Controls (on the same code path as the optimiser) and pass criteria
+
+Thresholds below were fixed from pilots (disclosed in the next section) and are not changed after a run of record. Each
+check has a `--mutate=` that must make it fail; `--controls` runs all of them as subprocesses, and fails if any named
+check does not fail.
+
+| id | check | pass | mutation |
+|---|---|---|---|
+| anchor | tanh σR = 8, E₋/v at v = 0.001 and 0.01 through `volume_integrals` = natario_output.txt (5.13859, 5.15338) | rel 1e-5 | `jweight` (\|J\| → 1.01 \|J\| in the fields) |
+| reduce | L from (a, b, A) for the tanh profile = natario.py's ½∫\|J\|/v | rel 1e-5 | `bterm` (drop r²g″ from b) |
+| sandwich | E₋/v − L within \|E_Eul\|/(2v) … \|E_Eul\|/v | 1e-6 slack | `lweight` (L × 1.01) |
+| A | A and both partials against 25-digit mpmath quadrature at 60 random (a, b), ratios 1e-6 … 1e6 | rel 1e-10 | `closed_form` (wrong branch) |
+| TV | planted: min total variation of g′ = 8 for drop ½ over width 1, K = 16, 32, 64 (even) and 15, 31 (odd) | even 1e-8; odd excess ≤ 1.5/K² | `wrongdrop`, `endvalues`, `nojump` |
+| pinned | planted: with ∫ₓ₀^½ g = 0 pinned and a knot at ½, the monotone minimum is exactly 32 (24 without the monotone constraint) | 1e-8 | `nomono` |
+| target | planted: for a g* in the space, min ∫ r A(a − a*, b − b*) with the same constraints returns g* | objective < 1e-6 L(g*), max\|g − g*\|/max\|g*\| < 1e-4 | none distinct (see below) |
+| thin | L Δ²/((π/4) R³) within 1 % of 1 at Δ = 0.02 and closer to 1 than at Δ = 0.1 | 1e-2 | `bterm`, `nojump` |
+| bracket | (UB − LB)/UB | < 1e-6 | `cutsign`, `loose_gap` |
+| nested | each coarse mesh's knots are fine-mesh knots, and L(2N) ≤ L(N) | 1e-6 slack | `nonnested` |
+| ends | optimum has g(R₁) = g(R₂) = 0 | exact | `endvalues` |
+| ramp | L of the ramped C² profile within 1e-3 of the LP value, at Δ = 0.4 and 0.1 | 1e-3 | `ramp_avg` (ramp replaced by the mean slope) |
+| C² | ramped profile: n(R₁) = ½, g(R₂) = 0, max g ≤ 0, n continuous | 1e-9 | `ramp_area` |
+
+Notes. The `target` check shares the space and the A code with the optimiser, so it tests the solver (cut loop, equality
+constraint, monotone rows) and not the functional. The functional is tested by anchor, reduce, sandwich, A and thin, which
+do not share the LP. `nojump` and `bterm` are caught by thin because the optimum at small Δ is all jump (93 % of L at
+Δ = 0.1 in the pilots). The `endvalues` and `loose_gap` mutations stop the LP at 30 s so they cannot hang.
+
+A control that fails on real data stops the work. No threshold is loosened after a run.
+
+## Pilots, not of record (scratchpad runs with earlier versions of the code)
+
+| case | result |
+|---|---|
+| P2 geometric mesh, Δ = 1.8, N = 8, 16, 32, 64, 128 | L = 0.10365, 0.09074, 0.08416, 0.08133, 0.08020 |
+| P2 uniform mesh, Δ = 1.8, K = 8 … 128 | 0.10088, 0.08977, 0.08476, 0.08236, 0.08078 |
+| Δ = 0.4, N = 8, 16 (p = 6, q = 8) | 5.18873, 5.18079 |
+| Δ = 0.1, N = 8, 16 | 80.2497, 80.2239 |
+| planted TV, K = 16, 32, 64 / 15, 31 | 8 to 1e-15 / excess 1.5e-3, 3.5e-4 |
+| thin ratio L Δ²/(π/4), Δ = 0.1, 0.02 (N = 16) | 1.02144, 1.00468 |
+| ramp, ρ = 1/16, relative to LP: Δ = 0.4 / 0.1 | 4.4e-5 / 2.2e-4 (without end grading: 1.8e-2 to 3.3e-2) |
+| jump share of L at the optimum, Δ = 0.4 / 0.1 | 0.71 / 0.92 |
+
+The ramp check needs the end grading: on a mesh with no grading the first and last cells are large and the ramp is 2 to 3 %
+off. The table uses p = 6.
+
+## Convergence plan, and what I expect
+
+The bar (task): the table changes by < 1e-3 relative when the spline nodes double and when the quadrature nodes
+double. I apply it as follows, per width.
+
+- **Spline doubling.** N = 16, 32, 64, 128, 256. The bar is on L(N_max)/L(N_max/2) − 1.
+- **Quadrature doubling.** At N = 32: q = 8 → 16 per cell, and the 96-point u rule → 192.
+
+Both are reported as measured. From the pilots I expect the thin widths to pass spline doubling and the thick widths
+(Δ ≥ 1.2) to **fail** it at N_max = 256: at Δ = 1.8 successive differences fall by only about 0.4 per doubling (0.08133 →
+0.08020 is −1.4 % at N = 64 → 128). The cause is structure near small r, where the weights r and r² are small and the
+optimum has fine features. If it fails I report the failure, the raw differences and an Aitken Δ² extrapolation of the
+last three values labelled **numerical evidence**; the extrapolation is not used to pass the bar.
+
+## What the result will and will not show
+
+It will show the smallest L found in the closure class on a nested sequence of spaces, with a certified bracket on each
+discrete minimum, an explicit C² profile that attains the reported L to within the ramp error, and its E₋ at two small v.
+It will not show that the infimum over the class is attained, that it equals the table value (an upper bound), or anything
+about E₋ at v not small. The first sandwich inequality bounds the difference between E₋/v and L by the Eulerian term, so
+at v = 0.001 the quoted E₋/v is L plus a bounded O(v) term; it does not say that the profile minimising L minimises E₋ at
+finite v.
+
+## Cost and files
+
+Pilot times for the geometric mesh with 6 end points: N = 32 about 5 s, N = 64 about 18 s, N = 128 about 74 s per width;
+N = 256 is expected at about 5 min. One process, `nice -n 10`, `OMP_NUM_THREADS=1`. The raw output goes to
+`negative-mass-raw/I90-rpi5/` (jsonl per width, logs). This directory holds only the script, its stdout and this note.
