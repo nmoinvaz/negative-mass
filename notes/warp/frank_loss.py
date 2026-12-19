@@ -5,7 +5,7 @@ Frank and Loss, arXiv:2201.03610 [FL22], prove that a nontrivial psi in Hdot^1 a
 needs ||A||_3^2 >= 3 S (their Theorem 1, Remark 4 and Section 3). This script checks the steps that carry that bound to
 the flat-slice Witten operator D~ = D + (1/2)(tr K) g0 of mass_bounds.md, and tests the result numerically.
 
-    python notes/warp/frank_loss.py [--part=reduce,fl,vc,planted,krylov,scan] [--sigmas=2,4] [--Ns=64,96,128]
+    python notes/warp/frank_loss.py [--part=reduce,fns11,fl,vc,planted,krylov,scan] [--sigmas=2,4] [--Ns=64,96,128]
                                     [--vs=...] [--L=...]
     python notes/warp/frank_loss.py --controls          every --mutate control, each must make its check fail
 
@@ -13,6 +13,10 @@ Parts:
   reduce   the 4-to-2 reduction: D~ eps = 0 with eps = (a, b) iff sigma.grad psi = +(1/2) tr K psi and
            sigma.grad chi = -(1/2) tr K chi, psi = a + ib, chi = a - ib (symbolic); FL's Penrose formula for 2x2 and
            4x4 gammas (symbolic).
+  fns11    [FNS11] Eq. 2.1 (Frauendiener-Nester-Szabados) against those two blocks: its Eq. (3.1) and explicit solution,
+           the Pauli form of Eq. 2.1, charge conjugation exchanging the blocks, spin-vector lowering, a constant 4D
+           spinor on a bent plane of Minkowski space, the conformal law that fixes chi_F = div t, and chi_F = -tr K
+           (symbolic).
   fl       FL's constants: S_3, the Loss-Yau zero mode with ||A||_3^2 = 3 S, and the scalar extremal pair of FL's
            appendix written as a zero mode of D~ at imaginary v (symbolic).
   vc       v_c (kappa_K = 1) and sqrt(3) v_c for the tanh profile at sigma R = 2, 4, 8, 16.
@@ -21,7 +25,8 @@ Parts:
            (I + v T1) psi = -v T1 eps0 per v, with residuals, the smallest singular value of D~ D^-1 and the identity.
   scan     at N = 64: the top 24 eigenvalues of T1 and s_min(D~ D^-1) for v/v_c = 0.25, 0.5, ..., 4.
 
-Mutations (each must make its check fail): g0block, gamma, ly, sobolev, half, vscale, Jsign.
+Mutations (each must make its check fail): g0block, gamma, ly, sobolev, half, vscale, Jsign, and for fns11 sigma,
+chisign, conj, frame, conf, trk, lower, norm, boost, tangent.
 Exits 1 when any check fails. Peak memory at N = 128 is a few GB; run under nice.
 """
 import argparse
@@ -36,7 +41,7 @@ import sympy as sp
 from scipy.sparse.linalg import LinearOperator, eigs, eigsh, gmres
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--part", default="reduce,fl,vc,planted,krylov")
+ap.add_argument("--part", default="reduce,fns11,fl,vc,planted,krylov")
 ap.add_argument("--mutate", default="")
 ap.add_argument("--sigmas", default="2,4")
 ap.add_argument("--Ns", default="64,96,128")
@@ -48,6 +53,7 @@ MUT = args.mutate
 PARTS = args.part.split(",")
 FAILED = []
 KRY = "--part=krylov --sigmas=2 --Ns=96 --vs=4.5"
+FNS = "--part=fns11"
 MUTATIONS = {  # name: (what it breaks, the run's options, the checks that must fail)
     "g0block": ("flips the sign of the lower block of g0", "--part=reduce", ["reduction", "divxi"]),
     "gamma": ("scales gamma^1 and sigma_1 by 11/10", "--part=reduce", ["clifford", "penrose"]),
@@ -57,6 +63,18 @@ MUTATIONS = {  # name: (what it breaks, the run's options, the checks that must 
              "--vs=4.5", ["planted", "fl_bound"]),
     "vscale": ("solves with 1.001 v and checks the residual with v", KRY, ["gmres"]),
     "Jsign": ("flips the sign of J.xi in the Witten identity", KRY, ["identity"]),
+    "sigma": ("sigma in place of sigma-bar in FNS11 Eq. (3.1)", FNS, ["fns11_3_1_is_sigmabar_grad",
+                                                                      "fns11_3_1_paper_solution"]),
+    "chisign": ("-chi_F/2 in the Pauli form of Eq. 2.1", FNS, ["pauli_form_equiv"]),
+    "conj": ("C without the complex conjugation", FNS, ["conjugation_exchanges_blocks"]),
+    "frame": ("lam' = L lam0 in place of L^-1 lam0 on the bent plane", FNS, ["bent_plane_eq21"]),
+    "conf": ("chi_ab = -P P grad t in the conformal law", FNS, ["conformal_law", "chi_expanding"]),
+    "trk": ("K = +grad n, so tr K = +div n", FNS, ["K_is_sym_grad_beta", "chiF_equals_minus_trK"]),
+    "lower": ("one epsilon flipped in the spin-index lowering", FNS, ["spin_vector_lowering"]),
+    "norm": ("drops the factor 2 in V_a V^a = 2 det V^{AA'}", FNS, ["spin_vector_norm"]),
+    "boost": ("L t L^-1 in place of the congruence L t L^dagger", FNS, ["boost_generator"]),
+    "tangent": ("bent-plane tangent (cosh, sinh) in place of (sinh, cosh)", FNS, ["bent_plane_frame",
+                                                                                 "bent_plane_chiF"]),
 }
 if MUT and MUT not in MUTATIONS:
     sys.exit(f"unknown mutation {MUT}")
@@ -142,6 +160,135 @@ def part_reduce():
         rhs = sum((p[j].H * p[j])[0] for j in range(3)) - (gp.H * gp)[0] / 3
         ok = ok and sp.expand(lhs - rhs) == 0
     check("penrose", ok, "FL's pointwise Penrose formula holds for the 2x2 and the 4x4 gammas")
+
+
+# ------------------------------------------------------------------------------------------------ fns11
+def christoffel(g, gi, co):
+    """Gamma^k_ij of the metric g (inverse gi) in the coordinates co."""
+    return lambda k, i, j: sum(gi[k, m] * (g[m, i].diff(co[j]) + g[m, j].diff(co[i]) - g[i, j].diff(co[m]))
+                               for m in range(4)) / 2
+
+
+def part_fns11():
+    print("== fns11: [FNS11] Eq. 2.1 on a flat slice against the two blocks of the reduction (symbolic)")
+    half = sp.Rational(1, 2)
+    x, y, z = X = sp.symbols("x y z", real=True)
+    s = paulis()
+    sbar = [m.T for m in s]  # (sigma_x, -sigma_y, sigma_z)
+
+    def zero(e):
+        return all(sp.simplify(sp.expand(c)) == 0 for c in (e if isinstance(e, sp.MatrixBase) else sp.Matrix(e)))
+
+    def pdot(mats, f):
+        return sum((m * f.diff(xj) for m, xj in zip(mats, X)), sp.zeros(f.rows, 1))
+
+    def cfun(name):
+        return sp.Matrix([sp.Function(f"{name}{k}", complex=True)(*X) for k in range(2)])
+
+    lam, psi = cfun("l"), cfun("p")
+    chiF = sp.Function("chiF", real=True)(*X)
+    tau = sp.Function("tau", real=True)(*X)
+
+    # [FNS11] Eq. (3.1) as printed is sigma-bar.grad lam = 0, and the paper's explicit solution solves it
+    A, B, C, D = sp.symbols("A B C D")
+    sol = sp.Matrix([-(A + B) * z**2 + A * x**2 + B * y**2 - C, 2 * z * (A * x - sp.I * B * y) - D])
+    mats = s if MUT == "sigma" else sbar
+    row1 = lambda f: f[0].diff(z) + f[1].diff(x) + sp.I * f[1].diff(y)  # noqa: E731
+    row2 = lambda f: f[1].diff(z) - f[0].diff(x) + sp.I * f[0].diff(y)  # noqa: E731
+    check("fns11_3_1_is_sigmabar_grad", zero(pdot(mats, lam) - sp.Matrix([row1(lam), -row2(lam)])),
+          "(3.1) rows = (sigma-bar.grad lam)_0 and -(...)_1")
+    check("fns11_3_1_paper_solution", zero(pdot(mats, sol)), "the paper's solution solves sigma-bar.grad lam = 0")
+
+    # Eq. 2.1 on a flat slice, sigma-bar.grad lam + chiF/2 lam = 0, is the second block for psi_F = sigma_y lam
+    c = -half if MUT == "chisign" else half
+    psiF = s[1] * lam
+    check("pauli_form_equiv", zero(s[1] * (pdot(sbar, lam) + c * chiF * lam) + (pdot(s, psiF) - half * chiF * psiF)),
+          "sigma_y (sbar.grad + chiF/2) lam = -(sigma.grad - chiF/2) sigma_y lam")
+
+    # C psi = i sigma_y conj(psi) exchanges the blocks for real tau
+    Cpsi = sp.I * s[1] * (psi if MUT == "conj" else psi.conjugate())
+    lhs = pdot(s, Cpsi) + half * tau * Cpsi
+    rhs = -sp.I * s[1] * (pdot(s, psi) - half * tau * psi).conjugate()
+    check("conjugation_exchanges_blocks", zero(lhs - rhs), "block(+tau)(psi) = 0 => block(-tau)(C psi) = 0")
+
+    # spin-vector map V^{AA'} = (V0 + V^i sigma-bar_i)/sqrt2, eps_01 = 1, as recalled from Penrose-Rindler (unverified)
+    V0, V1, V2, V3 = sp.symbols("V0 V1 V2 V3", real=True)
+    Vup = (V0 * sp.eye(2) + V1 * sbar[0] + V2 * sbar[1] + V3 * sbar[2]) / sp.sqrt(2)
+    epsm = sp.Matrix([[0, 1], [-1, 0]])
+    Vlow = epsm.T * Vup * (epsm.T if MUT == "lower" else epsm)  # V_{AA'} = eps_{BA} eps_{B'A'} V^{BB'}
+    Vlow_expected = (V0 * sp.eye(2) - V1 * s[0] - V2 * s[1] - V3 * s[2]) / sp.sqrt(2)
+    check("spin_vector_lowering", zero(Vlow - Vlow_expected), "V_{AA'} = (V_0 + V_i sigma_i)/sqrt2, V_i = -V^i")
+    norm2 = (1 if MUT == "norm" else 2) * Vup.det()
+    check("spin_vector_norm", sp.simplify(norm2 - (V0**2 - V1**2 - V2**2 - V3**2)) == 0, "V_a V^a = 2 det V^{AA'}")
+
+    # the bent plane (T(l), X(l)) x R^2 of Minkowski space, T' = sinh(eta), X' = cosh(eta), is intrinsically flat with
+    # chiF = +eta'; a constant 4D spinor lam0 has components L^-1 lam0 in the adapted frame, L = exp(eta sigma_x/2)
+    ell = sp.symbols("ell", real=True)
+    eta = sp.Function("eta", real=True)(ell)
+    L = sp.cosh(eta / 2) * sp.eye(2) + sp.sinh(eta / 2) * s[0]
+    tmat = L * (sp.eye(2) / sp.sqrt(2)) * (L.inv() if MUT == "boost" else L.H)
+    t_expected = (sp.cosh(eta) * sp.eye(2) + sp.sinh(eta) * s[0]) / sp.sqrt(2)
+    check("boost_generator", zero((tmat - t_expected).applyfunc(lambda e: e.rewrite(sp.exp))),
+          "L t L^dagger is the unit normal (cosh eta, sinh eta)")
+    tv = sp.Matrix([sp.cosh(eta), sp.sinh(eta)])  # (t, x) components of the normal
+    ev = sp.Matrix([sp.cosh(eta), sp.sinh(eta)] if MUT == "tangent" else [sp.sinh(eta), sp.cosh(eta)])  # d/dl of curve
+
+    def g2(p_, q_):  # signature + - in the (t, x) plane
+        return p_[0] * q_[0] - p_[1] * q_[1]
+
+    check("bent_plane_frame", sp.simplify(g2(tv, ev)) == 0 and sp.simplify(g2(ev, ev) + 1) == 0
+          and sp.simplify(g2(tv, tv) - 1) == 0, "t.e = 0, e.e = -1, t.t = 1")
+    chiF_bent = sp.simplify(-g2(tv.diff(ell), ev))  # chi_11 = g(nabla_e t, e) and h^11 = -1
+    check("bent_plane_chiF", sp.simplify(chiF_bent - eta.diff(ell)) == 0, "chi_F = h^{ab} P grad t = +eta'")
+    lam0 = sp.Matrix(sp.symbols("m0 m1"))
+    lamp = (L if MUT == "frame" else L.inv()) * lam0
+    res = (s[0] * lamp.diff(ell) + half * chiF_bent * lamp).applyfunc(lambda e: e.rewrite(sp.exp))
+    check("bent_plane_eq21", zero(res), "constant 4D spinor solves Eq. 2.1 with +chi_F/2 and chi_F = +div t")
+
+    # [FNS11]'s conformal law below Eq. 2.2, chi_ab -> Omega chi_ab + t^e d_e(Omega) h_ab, fixes chi_ab = +P P grad t
+    co = sp.symbols("tt xx yy zz", real=True)
+    tt = co[0]
+    aF = sp.Function("aF", positive=True)(tt)
+    Om = sp.Function("Om", positive=True)(*co)
+
+    def chi_ab(g, tlow, sgn):
+        gi = g.inv()
+        tup = gi * tlow
+        Gam = christoffel(g, gi, co)
+        nab = sp.Matrix(4, 4, lambda c_, d: tlow[d].diff(co[c_]) - sum(Gam(e, c_, d) * tlow[e] for e in range(4)))
+        P = sp.Matrix(4, 4, lambda c_, a_: (1 if c_ == a_ else 0) - tlow[a_] * tup[c_])  # P^c_a
+        return sgn * (P.T * nab * P)
+
+    g0m = sp.diag(1, -aF**2, -aF**2, -aF**2)  # spatially flat FRW
+    t0 = sp.Matrix([1, 0, 0, 0])
+    sgn = -1 if MUT == "conf" else 1
+    chi0 = chi_ab(g0m, t0, sgn)
+    chih = chi_ab(Om**2 * g0m, Om * t0, sgn)
+    check("conformal_law", zero(chih - (Om * chi0 + Om.diff(tt) * (g0m - t0 * t0.T))),
+          "chi_ab = +P P grad t reproduces chi^_ab = Omega chi_ab + t^e d_e Omega h_ab")
+    trace0 = sp.simplify(sum((g0m.inv() - t0 * t0.T)[i, j] * chi0[i, j] for i in range(4) for j in range(4)))
+    check("chi_expanding", sp.simplify(trace0 - 3 * aF.diff(tt) / aF) == 0, "FRW: chi_F = +3 a'/a = div t > 0")
+
+    # chi_F = div t = -tr K for the notes' K_ij = -g(nabla_{e_i} n, e_j), lapse 1, flat spatial metric, shift beta
+    cc = sp.symbols("t_ x1 x2 x3", real=True)
+    beta = [sp.Function(f"beta{i}", real=True)(*cc) for i in (1, 2, 3)]
+    gm = sp.zeros(4, 4)
+    gm[0, 0] = -1 + sum(bb**2 for bb in beta)
+    for i in range(3):
+        gm[0, i + 1] = gm[i + 1, 0] = beta[i]
+        gm[i + 1, i + 1] = 1
+    gmi = sp.simplify(gm.inv())
+    nup = sp.Matrix([1] + [-bb for bb in beta])
+    nlow = sp.simplify(gm * nup)
+    Gm = christoffel(gm, gmi, cc)
+    Ksgn = 1 if MUT == "trk" else -1
+    K = sp.Matrix(3, 3, lambda i, j: Ksgn * (nlow[j + 1].diff(cc[i + 1])
+                                             - sum(Gm(e, i + 1, j + 1) * nlow[e] for e in range(4))))
+    divn = sp.simplify(sum(nup[a_].diff(cc[a_]) for a_ in range(4)))  # sqrt(-g) = 1
+    sym_grad = sp.Matrix(3, 3, lambda i, j: (beta[j].diff(cc[i + 1]) + beta[i].diff(cc[j + 1])) / 2)
+    check("K_is_sym_grad_beta", zero(K - sym_grad),
+          "K_ij = (d_i beta_j + d_j beta_i)/2, as mass_bounds.md Conventions")
+    check("chiF_equals_minus_trK", sp.simplify(divn + sp.simplify(K.trace())) == 0, "div n = -tr K, so chi_F = -tr K")
 
 
 # ------------------------------------------------------------------------------------------------ fl
@@ -579,8 +726,8 @@ def run_controls():
 if args.controls:
     run_controls()
 else:
-    for name, fn in (("reduce", part_reduce), ("fl", part_fl), ("vc", part_vc), ("planted", part_planted),
-                     ("krylov", part_krylov), ("scan", part_scan)):
+    for name, fn in (("reduce", part_reduce), ("fns11", part_fns11), ("fl", part_fl), ("vc", part_vc),
+                     ("planted", part_planted), ("krylov", part_krylov), ("scan", part_scan)):
         if name in PARTS:
             fn()
 print(f"peak resident memory {peak_gb():.2f} GB")
