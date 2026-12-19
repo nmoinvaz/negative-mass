@@ -75,18 +75,32 @@ graded ends matter: at Δ = 1.8, K = 32 the minimum is 0.08742 with no grading a
 
 Solver: the convex program is an LP with tangent cuts of A. Variables are the unknowns, an epigraph variable per jump
 (≥ |jump|) and per quadrature node (≥ A). Initial cuts are four sign quadrants × 6 angles per node; each round adds the
-cut at the LP point at every node where A exceeds the epigraph variable by 10⁻¹⁰ relative. The LP value is a **lower
-bound** on the discrete minimum (a relaxation). A evaluated exactly at the LP point plus the jump costs is an **upper
-bound** (a feasible point). The bracket closes to (UB − LB)/UB < 10⁻⁶. HiGHS (dual simplex, then interior point as a
-fallback) solves each round. Where 0.5 < |a|/|b| < 2 the norm and its gradient use 96-point Gauss–Legendre in u (error
-below 10⁻¹⁵ there); elsewhere the closed form.
+cut at the LP point at every node where A exceeds the epigraph variable by 10⁻¹⁰ relative. The LP value is a lower
+bound on the discrete minimum (a relaxation) **up to HiGHS's feasibility tolerance**: it is the solver's value, not a
+certified bound. A evaluated exactly at the LP point plus the jump costs is an upper bound up to the same tolerance on the
+monotone rows. The bracket closes to (UB − LB)/UB < 10⁻⁶; it is a convergence test of the cut loop, with status
+*numerical evidence*. Where 0.5 < |a|/|b| < 2 the norm and its gradient use 96-point Gauss–Legendre in u (error below
+10⁻¹⁵ there); elsewhere the closed form.
+
+Two numerical choices made after the design was committed, both found by runs that failed the bracket check.
+(1) The program is homogeneous of degree 1 in (g, jump variables, epigraph variables), so the equality ∫g = −½ is solved
+as ∫g = −½P with P = 10³ and the solution divided by P. Without it HiGHS's absolute feasibility tolerance (10⁻⁷ per row,
+summed over the nodes) left a floor of 2.5 to 5 × 10⁻⁵ on (UB − LB)/UB at Δ = 1.8 (L ≈ 0.09), and the 60-round budget ended
+with the gap unchanged from round 8; with P = 10³ the same case closes to 4.6 × 10⁻⁷ in 6 rounds. The planted cases (target
+mode) keep P = 1. (2) Each node's epigraph variable is scaled by the node weight, and the solve falls back from HiGHS
+simplex to interior point to dual simplex without presolve; at Δ = 0.05 the unscaled rows (1/h² up to 2.8 × 10¹²) gave
+status 15 (unknown). Neither changes a pass threshold.
 
 ## The reported profile
 
 From the optimum, **Ramped** builds a C² profile: each interior knot's slope jump becomes a linear ramp of g′ over
-[xₖ − e, xₖ + e], e = ρ × (smaller neighbouring cell), ρ = 1/16. That ramp keeps g unchanged outside it. At R₁, g′ rises
-linearly from 0 over [R₁, R₁ + 2e₀]; at R₂ it falls linearly to 0 over [R₂ − w, R₂] with w solved so that g(R₂) = 0
-exactly. The profile is scaled so that n(R₁) = ½ exactly (scale factor reported, within 3·10⁻⁴ of 1 in the pilots).
+[xₖ − e, xₖ + e], e = ρ × (smaller neighbouring cell), ρ = 1/16. That ramp keeps g unchanged outside it. At each end g′ is
+piecewise linear on two halves of total width 2ρh (h the end cell), 0 → p → (interior value) at R₁ and (interior value) →
+p → 0 at R₂, with the middle value p chosen so that ∫g′ over the ramp equals the original; g is then unchanged outside
+the end ramps and g(R₂) = 0 exactly. (The version committed first solved the width of one linear right ramp to restore
+g(R₂) = 0. It failed at Δ = 1.8, N = 256, where the optimum has almost no kink at R₂ and the width needed was 0.31, 10³
+times the last cell; the area-neutral ends replaced it. The pass thresholds are unchanged.) The profile is scaled so that
+n(R₁) = ½ exactly (scale factor reported, within 3·10⁻⁴ of 1 in the pilots).
 n, n′, n″ are continuous and n‴ is piecewise constant, as the task requires. This profile's L is computed from the same
 formula, and its E₋ at v = 0.001 and 0.01 comes from natario.py's `fields_nat`, `volume_integrals` and `minus_density`
 with the radial nodes replaced by Gauss nodes on each ramp piece (a patch of `AB.radial_nodes` in this process; the file
@@ -120,20 +134,25 @@ check does not fail.
 | reduce | L from (a, b, A) for the tanh profile = natario.py's ½∫\|J\|/v | rel 1e-5 | `bterm` (drop r²g″ from b) |
 | sandwich | E₋/v − L within \|E_Eul\|/(2v) … \|E_Eul\|/v | 1e-6 slack | `lweight` (L × 1.01) |
 | A | A and both partials against 25-digit mpmath quadrature at 60 random (a, b), ratios 1e-6 … 1e6 | rel 1e-10 | `closed_form` (wrong branch) |
-| TV | planted: min total variation of g′ = 8 for drop ½ over width 1, K = 16, 32, 64 (even) and 15, 31 (odd) | even 1e-8; odd excess ≤ 1.5/K² | `wrongdrop`, `endvalues`, `nojump` |
+| TV | planted: min total variation of g′ = 8 for drop ½ over width 1, K = 16, 32, 64 (even) and 15, 31 (odd) | even 1e-8; odd excess ≤ 1.5/K² | `wrongdrop` (drop 0.55), `endvalues` (end values free), `nojump` (no jump cost) |
 | pinned | planted: with ∫ₓ₀^½ g = 0 pinned and a knot at ½, the monotone minimum is exactly 32 (24 without the monotone constraint) | 1e-8 | `nomono` |
-| target | planted: for a g* in the space, min ∫ r A(a − a*, b − b*) with the same constraints returns g* | objective < 1e-6 L(g*), max\|g − g*\|/max\|g*\| < 1e-4 | none distinct (see below) |
+| target | planted: for a g* in the space, min ∫ r A(a − a*, b − b*) with the same constraints returns g* | objective < 1e-6 L(g*), max\|g − g*\|/max\|g*\| < 1e-4 | `endpin` (g(R₁) = g(R₂) = −0.02 forced) |
 | thin | L Δ²/((π/4) R³) within 1 % of 1 at Δ = 0.02 and closer to 1 than at Δ = 0.1 | 1e-2 | `bterm`, `nojump` |
 | bracket | (UB − LB)/UB | < 1e-6 | `cutsign`, `loose_gap` |
 | nested | each coarse mesh's knots are fine-mesh knots, and L(2N) ≤ L(N) | 1e-6 slack | `nonnested` |
-| ends | optimum has g(R₁) = g(R₂) = 0 | exact | `endvalues` |
+| ends | optimum has g(R₁) = g(R₂) = 0 | exact | `endpin` |
 | ramp | L of the ramped C² profile within 1e-3 of the LP value, at Δ = 0.4 and 0.1 | 1e-3 | `ramp_avg` (ramp replaced by the mean slope) |
 | C² | ramped profile: n(R₁) = ½, g(R₂) = 0, max g ≤ 0, n continuous | 1e-9 | `ramp_area` |
 
-Notes. The `target` check shares the space and the A code with the optimiser, so it tests the solver (cut loop, equality
-constraint, monotone rows) and not the functional. The functional is tested by anchor, reduce, sandwich, A and thin, which
+Notes. `--controls` requires, for each mutation, the checks listed in `MUT_EXPECT` to fail: `jweight` anchor, reduce,
+sandwich; `lweight` reduce, sandwich; `bterm` reduce, thin; `nomono` pinned; `endvalues` TV; `endpin` ends, target;
+`wrongdrop` TV; `nojump` TV, thin; `cutsign` and `loose_gap` bracket; `nonnested` nested; `ramp_area` C²; `ramp_avg` ramp;
+`closed_form` A. The `target` check shares the space and the A code with the optimiser, so it tests the solver (cut loop,
+equality constraint, monotone rows) and not the functional. The functional is tested by anchor, reduce, sandwich, A and thin, which
 do not share the LP. `nojump` and `bterm` are caught by thin because the optimum at small Δ is all jump (93 % of L at
-Δ = 0.1 in the pilots). The `endvalues` and `loose_gap` mutations stop the LP at 30 s so they cannot hang.
+Δ = 0.1 in the pilots). Under any mutation the cut loop stops at 30 s and each HiGHS call at 60 s, so a mutated run cannot hang (`nojump`, which
+removes the jump costs, otherwise runs for many minutes). `endvalues` alone leaves g(R₁) = g(R₂) = 0 at the optimum, so it
+fails TV and not ends; `endpin` is the mutation that fails ends.
 
 A control that fails on real data stops the work. No threshold is loosened after a run.
 
@@ -169,8 +188,9 @@ last three values labelled **numerical evidence**; the extrapolation is not used
 
 ## What the result will and will not show
 
-It will show the smallest L found in the closure class on a nested sequence of spaces, with a certified bracket on each
-discrete minimum, an explicit C² profile that attains the reported L to within the ramp error, and its E₋ at two small v.
+It will show the smallest L found in the closure class on a nested sequence of spaces, with a converged bracket
+(numerical evidence, see the solver note) on each discrete minimum, an explicit C² profile that attains the reported L to
+within the ramp error, and its E₋ at two small v.
 It will not show that the infimum over the class is attained, that it equals the table value (an upper bound), or anything
 about E₋ at v not small. The first sandwich inequality bounds the difference between E₋/v and L by the Eulerian term, so
 at v = 0.001 the quoted E₋/v is L plus a bounded O(v) term; it does not say that the profile minimising L minimises E₋ at
