@@ -676,6 +676,13 @@ None was found. Five obstructions, the first four **argued**, the fifth from the
   - [LC96] stopped at ω ≈ −1.4 and wrote: "We also anticipate interesting negative mass solutions for λ<0." [HY10]
     evolved ω < −3/2 without a critical analysis.
   - The flat normal + ghost pair is the zero-curvature member of this Lorentzian family.
+  - *Update from #47* (`lorentzian_css/o11_css.md`, 2026-12-18; *numerical evidence*): the O(1,1) real form of
+    Hirschmann–Eardley's κ = 0 equations (φ± = (−t)^{±ν} f±(x), D = 4, normal φ₊ and ghost φ₋ real and independent) was
+    searched for regular, light-cone-analytic boost-rotating self-similar solutions. The region was 0.01 < ν ≤ 12 and
+    1e-4 ≤ |P| ≤ 1e3 (P = f₊(0)f₋(0)), both signs of P, from 389 + 3898 Newton starts. No end passed the acceptance
+    tests, so no solution is reported and there is no unstable-mode count. This describes the region and starts
+    searched; it does not show that none exists. The shooter reproduces the HE κ = 0 solution and the flat solutions
+    (planted controls). Two checks of the unstable-mode counter failed and are unresolved (`o11_css.md` §9).
 
 ## 3. Mixed positive/negative-energy configurations: thresholds and endings
 
@@ -743,6 +750,7 @@ Beyond `notes/literature.md` and the repo's phase 2 and phase 5 results:
      of Hirschmann–Eardley's phase rotation)? How many unstable modes do they have?
    - Same questions for the dS₂-type target (Brans–Dicke ω < −3/2).
    - These are the only candidates found for a genuinely two-field critical solution mixing the signs.
+   - *Update from #47* (2026-12-18): κ = 0, D = 4 searched, no solution found in the region (numerical evidence); §2.5.
 6. **A continuous family from Choptuik's solution to the wormholes.** None is known. §2.4 lists the obstructions: no
    static regular-centre solutions, topology, scale, no ε-parameter. A connection, if any, would have to go through items
    4–5, and through a singular topology change.
