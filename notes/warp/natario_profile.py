@@ -729,6 +729,63 @@ def run_mutations():
               f"exit {p.returncode}, {len(fails)} failed" + (f", NOT failed: {missing}" if missing else ""))
 
 
+
+def aitken(a, b, c):
+    d1, d2 = c - b, b - a
+    den = d1 - d2
+    return c - d1 * d1 / den if den != 0 else float("nan")
+
+
+def part_summary():
+    rows = [json.loads(ln) for ln in open(args.out)]
+    rows.sort(key=lambda r: -r["Delta"])
+    print(f"== summary of {args.out}: {len(rows)} widths (R = 1, n(R1) = 1/2, the profile scaled to the exact n(R1))")
+    print("\nTable 1: minimal L = lim E_-/v against wall width Delta = R2 - R1 (upper bound on the infimum over C^2)")
+    print("  width Delta | min L (N_max) | width Dw | tanh L at Dw | ratio | width Ds | tanh L at Ds | ratio")
+    for r in rows:
+        L = r["L"][-1]
+        print(f"  {r['Delta']:<11g} | {L:<13.7g} | {r['Dw']:<8.4f} | {r['L_tanh_w']:<12.6g} | {L / r['L_tanh_w']:<5.4f} |"
+              f" {r['Ds']:<8.4f} | {r['L_tanh_s']:<12.6g} | {L / r['L_tanh_s']:.4f}")
+    print("\nTable 2: convergence (bar 1e-3 relative); N = cells scale, L(N) = LP upper bound, gap = (UB - LB)/UB")
+    print("  Delta | L at N = " + ", ".join(str(n) for n in rows[0]["Ns"]) + " | L(Nmax)/L(Nmax/2)-1 | spline | Aitken L_inf (rel to L(Nmax))"
+          " | q 8->16 | nu 96->192 | quad | max gap")
+    for r in rows:
+        Ls = r["L"]
+        sp_d = Ls[-1] / Ls[-2] - 1
+        ait = aitken(*Ls[-3:]) if len(Ls) >= 3 else float("nan")
+        ok_sp = abs(sp_d) < 1e-3
+        ok_q = abs(r["quad_q"]) < 1e-3 and abs(r["quad_nu"]) < 1e-3
+        print(f"  {r['Delta']:<5g} | " + ", ".join(f"{x:.6g}" for x in Ls) + f" | {sp_d:+.2e} | {'met' if ok_sp else 'NOT met'} |"
+              f" {ait / Ls[-1] - 1:+.2e} | {r['quad_q']:+.1e} | {r['quad_nu']:+.1e} | {'met' if ok_q else 'NOT met'} | {max(r['gap']):.1e}")
+    print("\nTable 3: thin-wall scaling, L Delta^2 / ((pi/4) R^3) with R = 1 (-> 1 as Delta -> 0) and the local exponent")
+    print("  Delta | L Delta^2/(pi/4) | tanh L Dw^2/(pi^3/(24 sqrt3)) with Dw the profile's own | d ln L / d ln Delta to the next width")
+    for i, r in enumerate(rows):
+        L = r["L"][-1]
+        tw = r["L_tanh_w"] * r["Dw"] ** 2 / (math.pi ** 3 / (24 * math.sqrt(3)))
+        sl = ""
+        if i + 1 < len(rows):
+            n = rows[i + 1]
+            sl = f"{math.log(n['L'][-1] / L) / math.log(n['Delta'] / r['Delta']):+.3f}"
+        print(f"  {r['Delta']:<5g} | {L * r['Delta'] ** 2 / (math.pi / 4):.5f} | {tw:.4f} | {sl}")
+    print("\nTable 4: E_-/v of the ramped C^2 profile (rho = 1/16) and the sandwich E_-/v - L in [|E_Eul|/(2v), |E_Eul|/v]")
+    print("  Delta | L (LP) | L (ramped) | ramp rel | E_-/v at 0.001 | E_-/v at 0.01 | |E_Eul|/v at 0.01 | E_-/v - L at 0.01")
+    for r in rows:
+        print(f"  {r['Delta']:<5g} | {r['L'][-1]:.7g} | {r['L_ramped']:.7g} | {r['L_ramped'] / r['L'][-1] - 1:+.1e} |"
+              f" {r['E_over_v']['0.001']:.7g} | {r['E_over_v']['0.01']:.7g} | {r['E_eul_over_v']['0.01']:.4e} | {r['sandwich']['0.01']:.4e}")
+    print("\nTable 5: shape of the minimiser, -g/max|g| = -n'/max|n'| against t = (r - R1)/Delta (linear interpolation of stored nodes)")
+    ts = [0.0, 0.002, 0.01, 0.03, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.97, 0.99, 1.0]
+    print("  Delta | max|n'| | r at max | kink g' at R1 | kink at R2 | end-jump share | t = " + " ".join(f"{t:g}" for t in ts))
+    for r in rows:
+        xs = np.array([p[0] for p in r["g_nodes"]])
+        gs = np.array([p[1] for p in r["g_nodes"]])
+        tt = (xs - r["R1"]) / r["Delta"]
+        sh = np.interp(ts, tt, -gs / r["gmax"])
+        L = r["L"][-1]
+        jend = math.pi / 32 * (r["R1"] ** 3 * abs(r["kink_R1"]) + r["R2"] ** 3 * abs(r["kink_R2"]))
+        print(f"  {r['Delta']:<5g} | {r['gmax']:.4g} | {(r['rpeak'] - r['R1']) / r['Delta']:.4f} | {r['kink_R1']:.4g} | {r['kink_R2']:.4g} |"
+              f" {jend / L:.3f} | " + " ".join(f"{v:.3f}" for v in sh))
+
+
 if __name__ == "__main__":
     if MUT and MUT not in MUT_EXPECT:
         sys.exit(f"unknown mutation {MUT}")
@@ -739,5 +796,7 @@ if __name__ == "__main__":
             part_controls()
         if args.part in ("table", "all"):
             part_table()
+        if args.part == "summary":
+            part_summary()
     print("FAILED: " + "; ".join(FAILED) if FAILED else "all checks passed")
     sys.exit(1 if FAILED else 0)
