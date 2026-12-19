@@ -237,7 +237,8 @@ code can read (the first sphere where max m reaches 0.9, 0.99 and 0.999, at two 
 No W appeared. Of 1546 evolutions none has T₊₊ < 0 at every readable threshold, and every H run has T₊₊ > 0 at 0.9, 0.99
 and 0.999, so P1 holds at the thresholds the code can read. 55 runs are U (T₊₊ positive at 0.9 and negative at 0.999, or
 in six runs at 0.99) and 361 are F (nothing readable at 0.99), so the sign of T₊₊ at m → 1 is not decided there. The
-first edge that leaves D rises from p = 0.185 at B = 0 to 0.541 at B = 1.5 and is the same bracket at both dx.
+first edge that leaves D rises from p = 0.185 at B = 0 to 0.541 at B = 1.5 and is the same bracket at both dx. None of
+the 75 F grid points rerun at CFL 0.15 and 0.45 changes class (§9.7).
 
 ### 9.2 What ran
 
@@ -248,7 +249,7 @@ first edge that leaves D rises from p = 0.185 at B = 0 to 0.541 at B = 1.5 and i
 | controls | K1–K5 with `--mutate=`, 9 runs | all rc 1: 16 of 16 on target (§9.8) |
 | map | 24 jobs (12 B × 2 dx), 1546 evolutions | all rc 0, no `STOP_W`; wall time in the table below |
 | after the map | K3 (a) at both dx; K5 on the 24 files | K3 (a) passes; K5 fails on 2 of 24 files (§9.8, §9.9) |
-| CFL reruns | 48 jobs, 274 evolutions | running |
+| CFL reruns | 48 jobs, 274 evolutions (137 grid points at CFL 0.15 and 0.45) | all rc 0, no `STOP_W`; 4.25 h of one process (§9.7) |
 
 | dx | evolutions | wall (h) |
 |---|---|---|
@@ -268,6 +269,8 @@ $PY omap_map.py map $R --csv=outcome_map > outcome_map_report.txt        # exits
 $PY outcome_map_graph.py $R --out=outcome_map.svg > outcome_map_graph.out
 $PY omap_report.py signs $R > outcome_map_signs.txt
 $PY omap_report.py edges outcome_map_boundaries.csv > outcome_map_edges.txt
+$PY omap_map.py cfl $R $R/cfl > outcome_map_cfl.txt
+$PY omap_report.py cflspread $R $R/cfl > outcome_map_cflspread.txt
 ```
 
 ### 9.3 The map
@@ -384,7 +387,7 @@ Thin bands inside a bracket are not excluded: the next paragraph shows one.
   (3.67); the a-weighted ratio is at most 1.52 (design §2). The p*(B) column is a reading of these data, not a prediction:
   the hyperbola is the edge of the boost family, whose fields have equal profiles.
 - **The F1 edge at high p is a numerical limit, not a physical edge.** It moves +0.95% … +1.83% between dx_c and dx_f
-  (table above). Whether it also moves with CFL is §9.7.
+  (table above). At the F1 grid points it does not move with CFL, but the F1 trigger contains no CFL (§9.7).
 - **Interior band edges.** 20 of 22 H|F boundaries below the F1 edge agree, and 19 of 24 F|H boundaries. The ones that do
   not are at B = 1.5 and 2.0 (rule: 3e-3). F|H at B = 1.5: 0.7895 and 0.7941 (+0.59%), and 1.2697 at dx_c with no F|H
   within the rule at dx_f (nearest 1.2802, +0.83%). F|H at B = 2.0: 1.8071 and 1.7935 (−0.76%). H|F at B = 2.0: 1.3857 and 1.3998 (+1.02%).
@@ -455,7 +458,44 @@ U runs, signs at 0.9, 0.99, 0.999 ('.' = no readable snapshot):
 
 ### 9.7 F and CFL
 
-Running. This section is filled when the 48 jobs end.
+The 137 grid points of the plan (every F point at both dx, and every grid point of B = 0.5 and 1.0) were rerun at CFL 0.15
+and 0.45 with `--norefine`: 274 evolutions in 48 jobs, all rc 0, no `STOP_W`. The sum of the `wall` fields is 4.25 h of one
+process; the queue ran 2026-12-19 07:04 to 08:39 on three workers. The table prints a class as the letter and the sub-case,
+so `FF1` is class F, sub-case F1 (`outcome_map_cfl.txt`, one row per point).
+
+| class at CFL 0.3 | points at dx_c | points at dx_f | same class and sub-case at CFL 0.15 and 0.45 |
+|---|---|---|---|
+| D | 12 | 12 | 24 of 24 |
+| H | 18 | 19 | 37 of 37 |
+| U | 1 | 0 | 1 of 1 |
+| F1 | 20 | 20 | 40 of 40 |
+| F2 | 16 | 15 | 31 of 31 |
+| F5 | 2 | 2 | 4 of 4 |
+| all | 69 | 68 | 137 of 137 |
+
+**F does not move with CFL at any of the 75 F grid points** (*numerical evidence*, CFL 0.15 to 0.45, grid points only). The
+T₊₊ sign pattern is also equal at all 274 comparisons. A second table, `outcome_map_cflspread.txt`, was added after the
+runs to read how much the stored end time and peak max m change; it is post hoc and no class rule uses it.
+
+- **F2** is the informative case, and it is the one the task calls a breakdown that may depend on CFL. All 31 points end
+  with status 1 at every CFL. The end time differs from CFL 0.3's by at most 6.0e-5. The peak max m differs by at most
+  2.5e-5 where both peaks are below 1; in 6 of 62 comparisons one peak is above 1, an overshoot in the last step (1.7186
+  against 0.9873 at B = 0.8, p = 0.6, dx_c, CFL 0.15), so the peak is not a reading there.
+- **F1 is not a test of CFL.** The floor is `dt_floor_rel × dx × cfl` and `dt` is `cfl` times a function of the state
+  (`admix.py`, `cfl_dt` and its caller), so the trigger does not contain CFL. In 78 of the 80 F1 comparisons the run stops
+  before its first step, at t = 0: the initial data trip the floor. The other two (B = 1.0, p = 2.0, dx_f) stop at
+  t = 7.4e-10 after 179, 357 and 119 steps at CFL 0.3, 0.15 and 0.45. So at these points F1 is set by the initial data and
+  a trigger without CFL. The evolutions that bisect the H|F1 edge (p* from 1.65 at B = 0 to 2.29 at B = 1.5) were not
+  rerun, and §9.4's statement that this edge moves with dx is unchanged.
+- **F5** (B = 2.0, p = 0.5 and 0.55, both dx) has status 0 at all three CFL.
+- **D, H and U** give the same class at every CFL. One end status moves: B = 1.0, p = 0.55, dx_c ends with status 2 at CFL
+  0.3 and 0.15 and status 1 at 0.45, 1.6e-9 apart in end time. The class is H at all three, since H needs only the
+  snapshots at 0.9, 0.99 and 0.999.
+
+What this does not cover: CFL below 0.15 or above 0.45; the boundaries (not rerun); and the U bands at B = 0.4, 0.6 and
+1.5, which are not in the set. The one U point in the set, B = 1.0, p = 0.9 at dx_c, is U at all three CFL with the same
+sign pattern, and the same point is H at dx_f at all three CFL. So at that point the change of class between dx_c and dx_f
+(§9.4) is a dx dependence, not a CFL dependence.
 
 ### 9.8 Controls
 
@@ -485,6 +525,8 @@ written.
 5. **Cost** was 41.6% under the launch estimate and 16–20% under §8's evolution count (§9.2).
 6. **U and F boundaries do not agree** between dx_c and dx_f by the rule of §5: 49 of 112 boundaries do not (§9.4). This is a
    finding of the map, not a defect, and it is why the map's statement for those points is *one resolution*.
+7. **F1 is not a CFL test.** The design (§5) reruns every F point at two other CFL. For F1 the trigger has no CFL and 78 of
+   the 80 comparisons stop before the first step (§9.7). The F1 reruns agree by construction; the F2 points are the test.
 
 ### 9.10 What the polar-areal code cannot see
 
@@ -509,7 +551,8 @@ coordinates but no regular centre (its `design.md` §10, question 7); adding one
 |---|---|
 | no W at the first sphere that can be read, at 0.9, 0.99, 0.999, both dx | *numerical evidence* |
 | the first non-D edge p*(B) of the table in §9.4 | *numerical evidence* at both dx (a bracket, not an enclosure) |
-| the high-p F1 edge is a numerical limit that moves with dx | *numerical evidence* (CFL: §9.7) |
+| the high-p F1 edge is a numerical limit that moves with dx | *numerical evidence*; its edge evolutions were not rerun at other CFL (§9.7) |
+| no F grid point moves with CFL 0.15 to 0.45 (75 of 75; the F2 points, 31, are the test, F1 is not) | *numerical evidence* |
 | U runs exist; their sign pattern and location depend on dx | *numerical evidence* |
 | the sign of T₊₊ at m = 1 in U and F runs | undetermined here |
 | §6 item 1 of `bh_to_wormhole.md` (first sphere is made by the normal field) | *conjecture*, not contradicted at 0.9–0.999 |
@@ -541,6 +584,7 @@ All in `notes/ghost_admixture/` of branch `wip/i46-outcome-map`; raw output in `
 | `outcome_map_signs.txt` | class counts, T₊₊ and T₋₋ signs, U runs, negative readings | `omap_report.py signs` |
 | `outcome_map_edges.txt` | first edge, F1 edge shift, agreement by pair | `omap_report.py edges` |
 | `outcome_map_first_edge.txt` | first non-D bracket per B and W_G/W_N at both dx | `omap_report.py devmd` |
-| `outcome_map_cfl.txt` | the CFL reruns | `omap_map.py cfl` |
+| `outcome_map_cfl.txt` | the CFL reruns, one row per point | `omap_map.py cfl` |
+| `outcome_map_cflspread.txt` | end time, peak and T₊₊ signs across CFL (post hoc) | `omap_report.py cflspread` |
 | raw `controls/`, `map/`, `map/post/`, `map/cfl/`, `pilot/`, `dev/` | logs and jsonl | see the raw README |
 
