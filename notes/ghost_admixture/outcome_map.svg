@@ -1,0 +1,393 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="890" viewBox="0 0 960 890" font-family="system-ui, sans-serif">
+<style>@media (prefers-color-scheme: dark){[fill="#fcfcfb"]{fill:#201f1d}[stroke="#fcfcfb"]{stroke:#201f1d}[fill="#0b0b0b"]{fill:#e8e6e3}[stroke="#0b0b0b"]{stroke:#e8e6e3}[fill="#52514e"]{fill:#a8a49d}[stroke="#52514e"]{stroke:#a8a49d}[fill="#e7e6e2"]{fill:#343230}[stroke="#e7e6e2"]{stroke:#343230}[fill="#c98500"]{fill:#d69a2d}[stroke="#c98500"]{stroke:#d69a2d}[fill="#eb6834"]{fill:#dd5c26}[stroke="#eb6834"]{stroke:#dd5c26}[fill="#eda100"]{fill:#c08800}[stroke="#eda100"]{stroke:#c08800}[fill="#e87ba4"]{fill:#d1678f}[stroke="#e87ba4"]{stroke:#d1678f}[fill="#4a3aa7"]{fill:#7263cf}[stroke="#4a3aa7"]{stroke:#7263cf}[fill="#a6339a"]{fill:#c257b5}[stroke="#a6339a"]{stroke:#c257b5}[fill="#7a7668"]{fill:#948e82}[stroke="#7a7668"]{stroke:#948e82}}</style>
+<rect width="960" height="890" fill="#fcfcfb"/>
+<text x="16.0" y="22.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">Outcome map of normal plus ghost data (D = 4)</text>
+<text x="16.0" y="38.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">class of every grid point at dx = 1e-4 (marker) and dx = 2e-4 (ring where it differs); ticks are bracketed class boundaries</text>
+<text x="878.0" y="60.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">D: dispersal</text>
+<circle cx="791.4" cy="56" r="4.5" fill="#7a7668"/>
+<text x="775.4" y="60.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">F: unreadable end</text>
+<circle cx="657.0" cy="56" r="4.5" fill="#eda100"/>
+<text x="641.0" y="60.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">U: sign differs</text>
+<circle cx="535.3" cy="56" r="4.5" fill="#1baf7a"/>
+<text x="519.3" y="60.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">W: T++ &lt; 0 (throat)</text>
+<circle cx="388.1" cy="56" r="4.5" fill="#eb6834"/>
+<text x="372.1" y="60.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">H: T++ &gt; 0 (black hole)</text>
+<circle cx="215.3" cy="56" r="4.5" fill="#2a78d6"/>
+<line x1="78.0" y1="74.0" x2="78.0" y2="504.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="78.0" y="519.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0</text>
+<line x1="385.7" y1="74.0" x2="385.7" y2="504.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="385.7" y="519.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1</text>
+<line x1="693.4" y1="74.0" x2="693.4" y2="504.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="693.4" y="519.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">2</text>
+<line x1="78.0" y1="504.0" x2="878.0" y2="504.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="508.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0</text>
+<line x1="78.0" y1="404.9" x2="878.0" y2="404.9" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="408.9" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0.5</text>
+<line x1="78.0" y1="305.8" x2="878.0" y2="305.8" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="309.8" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1</text>
+<line x1="78.0" y1="206.8" x2="878.0" y2="206.8" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="210.8" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1.5</text>
+<line x1="78.0" y1="107.7" x2="878.0" y2="107.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="111.7" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2</text>
+<line x1="78.0" y1="504.0" x2="878.0" y2="504.0" stroke="#52514e" stroke-width="1"/>
+<line x1="78.0" y1="74.0" x2="78.0" y2="504.0" stroke="#52514e" stroke-width="1"/>
+<text x="478.0" y="538.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">normal amplitude p</text>
+<text x="40.9" y="289.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 40.9 289.0)">ghost amplitude B</text>
+<polyline points="134.9,504.0 135.3,499.7 136.5,495.4 138.4,491.1 140.9,486.8 144.0,482.5 147.6,478.2 151.7,473.9 156.1,469.6 160.8,465.3 165.7,461.0 170.9,456.7 176.3,452.4 181.8,448.1 187.4,443.8 193.2,439.5 199.1,435.2 205.0,430.9 211.0,426.6 217.1,422.3 223.2,418.0 229.3,413.7 235.5,409.4 241.8,405.1 248.1,400.8 254.4,396.5 260.7,392.2 267.1,387.9 273.4,383.6 279.8,379.3 286.2,375.0 292.7,370.7 299.1,366.4 305.6,362.1 312.0,357.8 318.5,353.5 325.0,349.2 331.5,344.9 338.0,340.6 344.6,336.3 351.1,332.0 357.6,327.7 364.2,323.4 370.7,319.1 377.2,314.8 383.8,310.5 390.4,306.2 396.9,301.9 403.5,297.6 410.1,293.3 416.7,289.0 423.2,284.7 429.8,280.4 436.4,276.1 443.0,271.8 449.6,267.5 456.2,263.2 462.8,258.9 469.4,254.6 476.0,250.3 482.6,246.0 489.3,241.7 495.9,237.4 502.5,233.1 509.1,228.8 515.7,224.5 522.3,220.2 529.0,215.9 535.6,211.6 542.2,207.3 548.8,203.0 555.5,198.7 562.1,194.4 568.7,190.1 575.4,185.8 582.0,181.5 588.6,177.2 595.3,172.9 601.9,168.6 608.5,164.3 615.2,160.0 621.8,155.7 628.5,151.4 635.1,147.1 641.7,142.8 648.4,138.5 655.0,134.2 661.7,129.9 668.3,125.6 675.0,121.3 681.6,117.0 688.3,112.7 694.9,108.4 701.6,104.1 708.2,99.8 714.9,95.5 721.5,91.2 728.2,86.9 734.8,82.6 741.5,78.3 748.1,74.0" fill="none" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 4"><title>p^2 = p*0^2 + B^2 with p*0 = 0.185026 (B = 0 first edge)</title></polyline>
+<g><polygon points="106.6,497.5 111.0,497.5 111.0,501.8 115.3,501.8 115.3,506.2 111.0,506.2 111.0,510.5 106.6,510.5 106.6,506.2 102.3,506.2 102.3,501.8 106.6,501.8" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 0.1: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><circle cx="139.5" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 0.2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="154.9" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 0.25: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="170.3" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 0.3: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="185.7" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 0.35: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="201.1" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 0.4: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="216.5" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 0.45: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="231.8" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 0.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="247.2" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 0.55: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="262.6" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 0.6: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="278.0" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 0.65: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="293.4" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 0.7: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="324.2" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 0.8: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="354.9" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 0.9: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="385.7" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 1: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="447.2" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 1.2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="539.5" cy="504.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 1.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="693.4,497.5 699.9,509.5 686.9,509.5" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 2: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<g><polygon points="847.2,497.5 853.7,509.5 840.7,509.5" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0, p 2.5: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<line x1="134.9" y1="495.0" x2="134.9" y2="513.0" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="595.9" y1="495.0" x2="595.9" y2="513.0" stroke="#0b0b0b" stroke-width="1"/>
+<g><polygon points="106.6,477.7 111.0,477.7 111.0,482.0 115.3,482.0 115.3,486.4 111.0,486.4 111.0,490.7 106.6,490.7 106.6,486.4 102.3,486.4 102.3,482.0 106.6,482.0" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 0.1: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><circle cx="139.5" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 0.2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="154.9" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 0.25: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="170.3" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 0.3: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="185.7" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 0.35: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="201.1" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 0.4: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="216.5" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 0.45: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="231.8" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 0.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="247.2" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 0.55: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="262.6" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 0.6: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="278.0" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 0.65: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="293.4" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 0.7: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="324.2" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 0.8: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="354.9" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 0.9: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="385.7" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 1: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="447.2" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 1.2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="539.5" cy="484.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 1.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="693.4,477.7 699.9,489.7 686.9,489.7" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 2: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<g><polygon points="847.2,477.7 853.7,489.7 840.7,489.7" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, p 2.5: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<line x1="139.4" y1="475.2" x2="139.4" y2="493.2" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="596.5" y1="475.2" x2="596.5" y2="493.2" stroke="#0b0b0b" stroke-width="1"/>
+<g><polygon points="106.6,457.9 111.0,457.9 111.0,462.2 115.3,462.2 115.3,466.6 111.0,466.6 111.0,470.9 106.6,470.9 106.6,466.6 102.3,466.6 102.3,462.2 106.6,462.2" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 0.1: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="137.3,457.9 141.7,457.9 141.7,462.2 146.0,462.2 146.0,466.6 141.7,466.6 141.7,470.9 137.3,470.9 137.3,466.6 133.0,466.6 133.0,462.2 137.3,462.2" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 0.2: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><circle cx="154.9" cy="464.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 0.25: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="170.3" cy="464.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 0.3: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="185.7" cy="464.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 0.35: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="201.1" cy="464.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 0.4: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="216.5" cy="464.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 0.45: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="231.8" cy="464.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 0.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="247.2" cy="464.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 0.55: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="262.6" cy="464.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 0.6: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="278.0" cy="464.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 0.65: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="293.4" cy="464.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 0.7: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="324.2" cy="464.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 0.8: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="354.9" cy="464.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 0.9: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="385.7" cy="464.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 1: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="447.2" cy="464.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 1.2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="539.5" cy="464.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 1.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="693.4,457.9 699.9,469.9 686.9,469.9" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 2: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<g><polygon points="847.2,457.9 853.7,469.9 840.7,469.9" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, p 2.5: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<line x1="149.9" y1="455.4" x2="149.9" y2="473.4" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="599.2" y1="455.4" x2="599.2" y2="473.4" stroke="#0b0b0b" stroke-width="1"/>
+<g><polygon points="106.6,438.1 111.0,438.1 111.0,442.4 115.3,442.4 115.3,446.8 111.0,446.8 111.0,451.1 106.6,451.1 106.6,446.8 102.3,446.8 102.3,442.4 106.6,442.4" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 0.1: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="137.3,438.1 141.7,438.1 141.7,442.4 146.0,442.4 146.0,446.8 141.7,446.8 141.7,451.1 137.3,451.1 137.3,446.8 133.0,446.8 133.0,442.4 137.3,442.4" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 0.2: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="152.7,438.1 157.1,438.1 157.1,442.4 161.4,442.4 161.4,446.8 157.1,446.8 157.1,451.1 152.7,451.1 152.7,446.8 148.4,446.8 148.4,442.4 152.7,442.4" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 0.25: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><circle cx="170.3" cy="444.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 0.3: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="185.7,438.1 192.2,450.1 179.2,450.1" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 0.35: F at dx 1e-4 F2; FF2 at dx 2e-4</title></g>
+<g><circle cx="201.1" cy="444.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 0.4: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="216.5" cy="444.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 0.45: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="231.8" cy="444.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 0.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="247.2" cy="444.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 0.55: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="262.6" cy="444.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 0.6: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="278.0" cy="444.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 0.65: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="293.4" cy="444.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 0.7: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="324.2" cy="444.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 0.8: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="354.9" cy="444.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 0.9: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="385.7" cy="444.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 1: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="447.2" cy="444.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 1.2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="539.5" cy="444.6" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 1.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="693.4,438.1 699.9,450.1 686.9,450.1" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 2: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<g><polygon points="847.2,438.1 853.7,450.1 840.7,450.1" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, p 2.5: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<line x1="162.4" y1="435.6" x2="162.4" y2="453.6" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="184.9" y1="435.6" x2="184.9" y2="453.6" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="196.4" y1="435.6" x2="196.4" y2="453.6" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="603.1" y1="435.6" x2="603.1" y2="453.6" stroke="#0b0b0b" stroke-width="1"/>
+<g><polygon points="106.6,418.2 111.0,418.2 111.0,422.5 115.3,422.5 115.3,426.9 111.0,426.9 111.0,431.2 106.6,431.2 106.6,426.9 102.3,426.9 102.3,422.5 106.6,422.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 0.1: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="137.3,418.2 141.7,418.2 141.7,422.5 146.0,422.5 146.0,426.9 141.7,426.9 141.7,431.2 137.3,431.2 137.3,426.9 133.0,426.9 133.0,422.5 137.3,422.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 0.2: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="152.7,418.2 157.1,418.2 157.1,422.5 161.4,422.5 161.4,426.9 157.1,426.9 157.1,431.2 152.7,431.2 152.7,426.9 148.4,426.9 148.4,422.5 152.7,422.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 0.25: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="168.1,418.2 172.5,418.2 172.5,422.5 176.8,422.5 176.8,426.9 172.5,426.9 172.5,431.2 168.1,431.2 168.1,426.9 163.8,426.9 163.8,422.5 168.1,422.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 0.3: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><circle cx="185.7" cy="424.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 0.35: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="201.1,418.2 207.6,430.2 194.6,430.2" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 0.4: F at dx 1e-4 F2; FF2 at dx 2e-4</title></g>
+<g><circle cx="216.5" cy="424.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 0.45: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="231.8,418.2 238.3,424.7 231.8,431.2 225.3,424.7" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 0.5: U at dx 1e-4; U at dx 2e-4</title></g>
+<g><circle cx="247.2" cy="424.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 0.55: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="262.6" cy="424.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 0.6: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="278.0" cy="424.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 0.65: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="293.4" cy="424.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 0.7: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="324.2" cy="424.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 0.8: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="354.9" cy="424.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 0.9: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="385.7" cy="424.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 1: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="447.2" cy="424.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 1.2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="539.5" cy="424.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 1.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="693.4,418.2 699.9,430.2 686.9,430.2" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 2: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<g><polygon points="847.2,418.2 853.7,430.2 840.7,430.2" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, p 2.5: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<line x1="175.2" y1="415.7" x2="175.2" y2="433.7" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="200.1" y1="415.7" x2="200.1" y2="433.7" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="213.5" y1="415.7" x2="213.5" y2="433.7" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="229.2" y1="415.7" x2="229.2" y2="433.7" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="233.8" y1="415.7" x2="233.8" y2="433.7" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="608.5" y1="415.7" x2="608.5" y2="433.7" stroke="#0b0b0b" stroke-width="1"/>
+<g><polygon points="106.6,398.4 111.0,398.4 111.0,402.7 115.3,402.7 115.3,407.1 111.0,407.1 111.0,411.4 106.6,411.4 106.6,407.1 102.3,407.1 102.3,402.7 106.6,402.7" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 0.1: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="137.3,398.4 141.7,398.4 141.7,402.7 146.0,402.7 146.0,407.1 141.7,407.1 141.7,411.4 137.3,411.4 137.3,407.1 133.0,407.1 133.0,402.7 137.3,402.7" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 0.2: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="152.7,398.4 157.1,398.4 157.1,402.7 161.4,402.7 161.4,407.1 157.1,407.1 157.1,411.4 152.7,411.4 152.7,407.1 148.4,407.1 148.4,402.7 152.7,402.7" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 0.25: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="168.1,398.4 172.5,398.4 172.5,402.7 176.8,402.7 176.8,407.1 172.5,407.1 172.5,411.4 168.1,411.4 168.1,407.1 163.8,407.1 163.8,402.7 168.1,402.7" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 0.3: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="183.5,398.4 187.9,398.4 187.9,402.7 192.2,402.7 192.2,407.1 187.9,407.1 187.9,411.4 183.5,411.4 183.5,407.1 179.2,407.1 179.2,402.7 183.5,402.7" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 0.35: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><circle cx="201.1" cy="404.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 0.4: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="216.5,398.4 223.0,410.4 210.0,410.4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 0.45: F at dx 1e-4 F2; FF2 at dx 2e-4</title></g>
+<g><circle cx="231.8" cy="404.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 0.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="247.2" cy="404.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 0.55: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="262.6" cy="404.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 0.6: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="278.0" cy="404.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 0.65: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="293.4" cy="404.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 0.7: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="324.2" cy="404.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 0.8: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="354.9" cy="404.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 0.9: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="385.7" cy="404.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 1: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="447.2" cy="404.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 1.2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="539.5" cy="404.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 1.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="693.4,398.4 699.9,410.4 686.9,410.4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 2: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<g><polygon points="847.2,398.4 853.7,410.4 840.7,410.4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, p 2.5: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<line x1="187.3" y1="395.9" x2="187.3" y2="413.9" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="215.0" y1="395.9" x2="215.0" y2="413.9" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="230.7" y1="395.9" x2="230.7" y2="413.9" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="616.0" y1="395.9" x2="616.0" y2="413.9" stroke="#0b0b0b" stroke-width="1"/>
+<g><polygon points="106.6,378.6 111.0,378.6 111.0,382.9 115.3,382.9 115.3,387.3 111.0,387.3 111.0,391.6 106.6,391.6 106.6,387.3 102.3,387.3 102.3,382.9 106.6,382.9" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 0.1: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="137.3,378.6 141.7,378.6 141.7,382.9 146.0,382.9 146.0,387.3 141.7,387.3 141.7,391.6 137.3,391.6 137.3,387.3 133.0,387.3 133.0,382.9 137.3,382.9" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 0.2: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="152.7,378.6 157.1,378.6 157.1,382.9 161.4,382.9 161.4,387.3 157.1,387.3 157.1,391.6 152.7,391.6 152.7,387.3 148.4,387.3 148.4,382.9 152.7,382.9" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 0.25: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="168.1,378.6 172.5,378.6 172.5,382.9 176.8,382.9 176.8,387.3 172.5,387.3 172.5,391.6 168.1,391.6 168.1,387.3 163.8,387.3 163.8,382.9 168.1,382.9" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 0.3: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="183.5,378.6 187.9,378.6 187.9,382.9 192.2,382.9 192.2,387.3 187.9,387.3 187.9,391.6 183.5,391.6 183.5,387.3 179.2,387.3 179.2,382.9 183.5,382.9" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 0.35: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><circle cx="201.1" cy="385.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 0.4: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="216.5" cy="385.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 0.45: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="231.8,378.6 238.3,390.6 225.3,390.6" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 0.5: F at dx 1e-4 F2; FF2 at dx 2e-4</title></g>
+<g><circle cx="247.2" cy="385.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 0.55: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="262.6" cy="385.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 0.6: H at dx 1e-4; H at dx 2e-4</title></g>
+<circle cx="278.0" cy="385.1" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<g><circle cx="278.0" cy="385.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 0.65: H at dx 1e-4; U at dx 2e-4</title></g>
+<g><circle cx="293.4" cy="385.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 0.7: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="324.2" cy="385.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 0.8: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="354.9" cy="385.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 0.9: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="385.7" cy="385.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 1: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="447.2" cy="385.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 1.2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="539.5" cy="385.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 1.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="693.4,378.6 699.9,390.6 686.9,390.6" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 2: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<g><polygon points="847.2,378.6 853.7,390.6 840.7,390.6" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, p 2.5: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<line x1="197.9" y1="376.1" x2="197.9" y2="394.1" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="228.7" y1="376.1" x2="228.7" y2="394.1" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="246.7" y1="376.1" x2="246.7" y2="394.1" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="626.8" y1="376.1" x2="626.8" y2="394.1" stroke="#0b0b0b" stroke-width="1"/>
+<g><polygon points="106.6,339.0 111.0,339.0 111.0,343.3 115.3,343.3 115.3,347.7 111.0,347.7 111.0,352.0 106.6,352.0 106.6,347.7 102.3,347.7 102.3,343.3 106.6,343.3" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 0.1: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="137.3,339.0 141.7,339.0 141.7,343.3 146.0,343.3 146.0,347.7 141.7,347.7 141.7,352.0 137.3,352.0 137.3,347.7 133.0,347.7 133.0,343.3 137.3,343.3" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 0.2: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="152.7,339.0 157.1,339.0 157.1,343.3 161.4,343.3 161.4,347.7 157.1,347.7 157.1,352.0 152.7,352.0 152.7,347.7 148.4,347.7 148.4,343.3 152.7,343.3" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 0.25: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="168.1,339.0 172.5,339.0 172.5,343.3 176.8,343.3 176.8,347.7 172.5,347.7 172.5,352.0 168.1,352.0 168.1,347.7 163.8,347.7 163.8,343.3 168.1,343.3" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 0.3: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="183.5,339.0 187.9,339.0 187.9,343.3 192.2,343.3 192.2,347.7 187.9,347.7 187.9,352.0 183.5,352.0 183.5,347.7 179.2,347.7 179.2,343.3 183.5,343.3" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 0.35: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="198.9,339.0 203.3,339.0 203.3,343.3 207.6,343.3 207.6,347.7 203.3,347.7 203.3,352.0 198.9,352.0 198.9,347.7 194.6,347.7 194.6,343.3 198.9,343.3" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 0.4: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><circle cx="216.5" cy="345.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 0.45: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="231.8" cy="345.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 0.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<circle cx="247.2" cy="345.5" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<g><circle cx="247.2" cy="345.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 0.55: H at dx 1e-4; FF2 at dx 2e-4</title></g>
+<g><polygon points="262.6,339.0 269.1,351.0 256.1,351.0" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 0.6: F at dx 1e-4 F2; FF2 at dx 2e-4</title></g>
+<g><circle cx="278.0" cy="345.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 0.65: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="293.4" cy="345.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 0.7: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="324.2" cy="345.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 0.8: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="354.9" cy="345.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 0.9: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="385.7" cy="345.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 1: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="447.2" cy="345.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 1.2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="539.5" cy="345.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 1.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="693.4,339.0 699.9,351.0 686.9,351.0" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 2: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<g><polygon points="847.2,339.0 853.7,351.0 840.7,351.0" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, p 2.5: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<line x1="213.6" y1="336.5" x2="213.6" y2="354.5" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="247.3" y1="336.5" x2="247.3" y2="354.5" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="272.2" y1="336.5" x2="272.2" y2="354.5" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="649.1" y1="336.5" x2="649.1" y2="354.5" stroke="#0b0b0b" stroke-width="1"/>
+<g><polygon points="106.6,299.3 111.0,299.3 111.0,303.6 115.3,303.6 115.3,308.0 111.0,308.0 111.0,312.3 106.6,312.3 106.6,308.0 102.3,308.0 102.3,303.6 106.6,303.6" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 0.1: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="137.3,299.3 141.7,299.3 141.7,303.6 146.0,303.6 146.0,308.0 141.7,308.0 141.7,312.3 137.3,312.3 137.3,308.0 133.0,308.0 133.0,303.6 137.3,303.6" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 0.2: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="152.7,299.3 157.1,299.3 157.1,303.6 161.4,303.6 161.4,308.0 157.1,308.0 157.1,312.3 152.7,312.3 152.7,308.0 148.4,308.0 148.4,303.6 152.7,303.6" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 0.25: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="168.1,299.3 172.5,299.3 172.5,303.6 176.8,303.6 176.8,308.0 172.5,308.0 172.5,312.3 168.1,312.3 168.1,308.0 163.8,308.0 163.8,303.6 168.1,303.6" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 0.3: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="183.5,299.3 187.9,299.3 187.9,303.6 192.2,303.6 192.2,308.0 187.9,308.0 187.9,312.3 183.5,312.3 183.5,308.0 179.2,308.0 179.2,303.6 183.5,303.6" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 0.35: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="198.9,299.3 203.3,299.3 203.3,303.6 207.6,303.6 207.6,308.0 203.3,308.0 203.3,312.3 198.9,312.3 198.9,308.0 194.6,308.0 194.6,303.6 198.9,303.6" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 0.4: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="214.3,299.3 218.7,299.3 218.7,303.6 223.0,303.6 223.0,308.0 218.7,308.0 218.7,312.3 214.3,312.3 214.3,308.0 210.0,308.0 210.0,303.6 214.3,303.6" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 0.45: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><circle cx="231.8" cy="305.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 0.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="247.2" cy="305.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 0.55: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="262.6,299.3 269.1,311.3 256.1,311.3" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 0.6: F at dx 1e-4 F2; FF2 at dx 2e-4</title></g>
+<g><polygon points="278.0,299.3 284.5,311.3 271.5,311.3" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 0.65: F at dx 1e-4 F2; FF2 at dx 2e-4</title></g>
+<g><circle cx="293.4" cy="305.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 0.7: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="324.2" cy="305.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 0.8: H at dx 1e-4; H at dx 2e-4</title></g>
+<circle cx="354.9" cy="305.8" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<g><circle cx="354.9" cy="305.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 0.9: H at dx 1e-4; U at dx 2e-4</title></g>
+<g><circle cx="385.7" cy="305.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 1: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="447.2" cy="305.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 1.2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="539.5" cy="305.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 1.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="693.4,299.3 699.9,311.3 686.9,311.3" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 2: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<g><polygon points="847.2,299.3 853.7,311.3 840.7,311.3" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 1, p 2.5: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<line x1="223.7" y1="296.8" x2="223.7" y2="314.8" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="256.4" y1="296.8" x2="256.4" y2="314.8" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="289.2" y1="296.8" x2="289.2" y2="314.8" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="677.9" y1="296.8" x2="677.9" y2="314.8" stroke="#0b0b0b" stroke-width="1"/>
+<g><polygon points="106.6,259.7 111.0,259.7 111.0,264.0 115.3,264.0 115.3,268.4 111.0,268.4 111.0,272.7 106.6,272.7 106.6,268.4 102.3,268.4 102.3,264.0 106.6,264.0" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 0.1: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="137.3,259.7 141.7,259.7 141.7,264.0 146.0,264.0 146.0,268.4 141.7,268.4 141.7,272.7 137.3,272.7 137.3,268.4 133.0,268.4 133.0,264.0 137.3,264.0" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 0.2: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="152.7,259.7 157.1,259.7 157.1,264.0 161.4,264.0 161.4,268.4 157.1,268.4 157.1,272.7 152.7,272.7 152.7,268.4 148.4,268.4 148.4,264.0 152.7,264.0" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 0.25: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="168.1,259.7 172.5,259.7 172.5,264.0 176.8,264.0 176.8,268.4 172.5,268.4 172.5,272.7 168.1,272.7 168.1,268.4 163.8,268.4 163.8,264.0 168.1,264.0" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 0.3: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="183.5,259.7 187.9,259.7 187.9,264.0 192.2,264.0 192.2,268.4 187.9,268.4 187.9,272.7 183.5,272.7 183.5,268.4 179.2,268.4 179.2,264.0 183.5,264.0" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 0.35: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="198.9,259.7 203.3,259.7 203.3,264.0 207.6,264.0 207.6,268.4 203.3,268.4 203.3,272.7 198.9,272.7 198.9,268.4 194.6,268.4 194.6,264.0 198.9,264.0" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 0.4: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="214.3,259.7 218.7,259.7 218.7,264.0 223.0,264.0 223.0,268.4 218.7,268.4 218.7,272.7 214.3,272.7 214.3,268.4 210.0,268.4 210.0,264.0 214.3,264.0" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 0.45: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="229.6,259.7 234.0,259.7 234.0,264.0 238.3,264.0 238.3,268.4 234.0,268.4 234.0,272.7 229.6,272.7 229.6,268.4 225.3,268.4 225.3,264.0 229.6,264.0" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 0.5: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><circle cx="247.2" cy="266.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 0.55: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="262.6,259.7 269.1,271.7 256.1,271.7" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 0.6: F at dx 1e-4 F2; FF2 at dx 2e-4</title></g>
+<g><polygon points="278.0,259.7 284.5,271.7 271.5,271.7" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 0.65: F at dx 1e-4 F2; FF2 at dx 2e-4</title></g>
+<g><polygon points="293.4,259.7 299.9,271.7 286.9,271.7" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 0.7: F at dx 1e-4 F2; FF2 at dx 2e-4</title></g>
+<g><circle cx="324.2" cy="266.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 0.8: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="354.9" cy="266.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 0.9: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="385.7" cy="266.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 1: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="447.2" cy="266.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 1.2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="539.5" cy="266.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 1.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="693.4" cy="266.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="847.2,259.7 853.7,271.7 840.7,271.7" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, p 2.5: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<line x1="232.1" y1="257.2" x2="232.1" y2="275.2" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="262.6" y1="257.2" x2="262.6" y2="275.2" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="303.2" y1="257.2" x2="303.2" y2="275.2" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="708.7" y1="257.2" x2="708.7" y2="275.2" stroke="#0b0b0b" stroke-width="1"/>
+<g><polygon points="106.6,200.3 111.0,200.3 111.0,204.6 115.3,204.6 115.3,209.0 111.0,209.0 111.0,213.3 106.6,213.3 106.6,209.0 102.3,209.0 102.3,204.6 106.6,204.6" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 0.1: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="137.3,200.3 141.7,200.3 141.7,204.6 146.0,204.6 146.0,209.0 141.7,209.0 141.7,213.3 137.3,213.3 137.3,209.0 133.0,209.0 133.0,204.6 137.3,204.6" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 0.2: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="152.7,200.3 157.1,200.3 157.1,204.6 161.4,204.6 161.4,209.0 157.1,209.0 157.1,213.3 152.7,213.3 152.7,209.0 148.4,209.0 148.4,204.6 152.7,204.6" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 0.25: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="168.1,200.3 172.5,200.3 172.5,204.6 176.8,204.6 176.8,209.0 172.5,209.0 172.5,213.3 168.1,213.3 168.1,209.0 163.8,209.0 163.8,204.6 168.1,204.6" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 0.3: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="183.5,200.3 187.9,200.3 187.9,204.6 192.2,204.6 192.2,209.0 187.9,209.0 187.9,213.3 183.5,213.3 183.5,209.0 179.2,209.0 179.2,204.6 183.5,204.6" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 0.35: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="198.9,200.3 203.3,200.3 203.3,204.6 207.6,204.6 207.6,209.0 203.3,209.0 203.3,213.3 198.9,213.3 198.9,209.0 194.6,209.0 194.6,204.6 198.9,204.6" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 0.4: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="214.3,200.3 218.7,200.3 218.7,204.6 223.0,204.6 223.0,209.0 218.7,209.0 218.7,213.3 214.3,213.3 214.3,209.0 210.0,209.0 210.0,204.6 214.3,204.6" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 0.45: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="229.6,200.3 234.0,200.3 234.0,204.6 238.3,204.6 238.3,209.0 234.0,209.0 234.0,213.3 229.6,213.3 229.6,209.0 225.3,209.0 225.3,204.6 229.6,204.6" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 0.5: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><circle cx="247.2" cy="206.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 0.55: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="262.6" cy="206.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 0.6: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="278.0,200.3 284.5,212.3 271.5,212.3" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 0.65: F at dx 1e-4 F2; FF2 at dx 2e-4</title></g>
+<g><polygon points="293.4,200.3 299.9,212.3 286.9,212.3" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 0.7: F at dx 1e-4 F2; FF2 at dx 2e-4</title></g>
+<g><circle cx="324.2" cy="206.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 0.8: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="354.9" cy="206.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 0.9: H at dx 1e-4; H at dx 2e-4</title></g>
+<circle cx="385.7" cy="206.8" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<g><polygon points="385.7,200.3 392.2,206.8 385.7,213.3 379.2,206.8" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 1: U at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="447.2,200.3 453.7,212.3 440.7,212.3" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 1.2: F at dx 1e-4 F2; FF2 at dx 2e-4</title></g>
+<g><circle cx="539.5" cy="206.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 1.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="693.4" cy="206.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="847.2,200.3 853.7,212.3 840.7,212.3" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, p 2.5: F at dx 1e-4 F1; FF1 at dx 2e-4</title></g>
+<line x1="244.5" y1="197.8" x2="244.5" y2="215.8" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="272.3" y1="197.8" x2="272.3" y2="215.8" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="322.4" y1="197.8" x2="322.4" y2="215.8" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="385.0" y1="197.8" x2="385.0" y2="215.8" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="394.0" y1="197.8" x2="394.0" y2="215.8" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="438.9" y1="197.8" x2="438.9" y2="215.8" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="471.9" y1="197.8" x2="471.9" y2="215.8" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="472.5" y1="197.8" x2="472.5" y2="215.8" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="472.6" y1="197.8" x2="472.6" y2="215.8" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="472.6" y1="197.8" x2="472.6" y2="215.8" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="783.2" y1="197.8" x2="783.2" y2="215.8" stroke="#0b0b0b" stroke-width="1"/>
+<g><polygon points="106.6,101.2 111.0,101.2 111.0,105.5 115.3,105.5 115.3,109.9 111.0,109.9 111.0,114.2 106.6,114.2 106.6,109.9 102.3,109.9 102.3,105.5 106.6,105.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 0.1: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="137.3,101.2 141.7,101.2 141.7,105.5 146.0,105.5 146.0,109.9 141.7,109.9 141.7,114.2 137.3,114.2 137.3,109.9 133.0,109.9 133.0,105.5 137.3,105.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 0.2: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="152.7,101.2 157.1,101.2 157.1,105.5 161.4,105.5 161.4,109.9 157.1,109.9 157.1,114.2 152.7,114.2 152.7,109.9 148.4,109.9 148.4,105.5 152.7,105.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 0.25: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="168.1,101.2 172.5,101.2 172.5,105.5 176.8,105.5 176.8,109.9 172.5,109.9 172.5,114.2 168.1,114.2 168.1,109.9 163.8,109.9 163.8,105.5 168.1,105.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 0.3: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="183.5,101.2 187.9,101.2 187.9,105.5 192.2,105.5 192.2,109.9 187.9,109.9 187.9,114.2 183.5,114.2 183.5,109.9 179.2,109.9 179.2,105.5 183.5,105.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 0.35: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="198.9,101.2 203.3,101.2 203.3,105.5 207.6,105.5 207.6,109.9 203.3,109.9 203.3,114.2 198.9,114.2 198.9,109.9 194.6,109.9 194.6,105.5 198.9,105.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 0.4: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="214.3,101.2 218.7,101.2 218.7,105.5 223.0,105.5 223.0,109.9 218.7,109.9 218.7,114.2 214.3,114.2 214.3,109.9 210.0,109.9 210.0,105.5 214.3,105.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 0.45: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><polygon points="231.8,101.2 238.3,113.2 225.3,113.2" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 0.5: F at dx 1e-4 F5; FF5 at dx 2e-4</title></g>
+<g><polygon points="247.2,101.2 253.7,113.2 240.7,113.2" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 0.55: F at dx 1e-4 F5; FF5 at dx 2e-4</title></g>
+<g><polygon points="260.4,101.2 264.8,101.2 264.8,105.5 269.1,105.5 269.1,109.9 264.8,109.9 264.8,114.2 260.4,114.2 260.4,109.9 256.1,109.9 256.1,105.5 260.4,105.5" fill="#7a7668" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 0.6: D at dx 1e-4; D at dx 2e-4</title></g>
+<g><circle cx="278.0" cy="107.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 0.65: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="293.4" cy="107.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 0.7: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="324.2,101.2 330.7,113.2 317.7,113.2" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 0.8: F at dx 1e-4 F2; FF2 at dx 2e-4</title></g>
+<g><circle cx="354.9" cy="107.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 0.9: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="385.7" cy="107.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 1: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="447.2" cy="107.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 1.2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><polygon points="539.5,101.2 546.0,113.2 533.0,113.2" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 1.5: F at dx 1e-4 F2; FF2 at dx 2e-4</title></g>
+<g><circle cx="693.4" cy="107.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 2: H at dx 1e-4; H at dx 2e-4</title></g>
+<g><circle cx="847.2" cy="107.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 2, p 2.5: H at dx 1e-4; H at dx 2e-4</title></g>
+<line x1="225.8" y1="98.7" x2="225.8" y2="116.7" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="256.3" y1="98.7" x2="256.3" y2="116.7" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="266.9" y1="98.7" x2="266.9" y2="116.7" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="293.4" y1="98.7" x2="293.4" y2="116.7" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="352.4" y1="98.7" x2="352.4" y2="116.7" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="508.7" y1="98.7" x2="508.7" y2="116.7" stroke="#0b0b0b" stroke-width="1"/>
+<line x1="629.8" y1="98.7" x2="629.8" y2="116.7" stroke="#0b0b0b" stroke-width="1"/>
+<text x="140.9" y="86.9" font-size="11" fill="#52514e" text-anchor="start" font-weight="normal">p² = p*₀² + B², p*₀ = 0.18503</text>
+<text x="16.0" y="590.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">Smallest T++ margin over the H runs</text>
+<text x="16.0" y="606.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">min of T++ / (|T++ normal| + |T++ ghost|) at the 0.99 snapshot, per B; higher is farther from a sign change</text>
+<line x1="78.0" y1="644.0" x2="78.0" y2="794.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="78.0" y="809.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0</text>
+<line x1="262.3" y1="644.0" x2="262.3" y2="794.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="262.3" y="809.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.5</text>
+<line x1="446.7" y1="644.0" x2="446.7" y2="794.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="446.7" y="809.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1</text>
+<line x1="631.0" y1="644.0" x2="631.0" y2="794.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="631.0" y="809.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1.5</text>
+<line x1="815.3" y1="644.0" x2="815.3" y2="794.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="815.3" y="809.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">2</text>
+<line x1="78.0" y1="794.0" x2="878.0" y2="794.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="798.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-03</text>
+<line x1="78.0" y1="778.9" x2="878.0" y2="778.9" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="782.9" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2e-03</text>
+<line x1="78.0" y1="759.1" x2="878.0" y2="759.1" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="763.1" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5e-03</text>
+<line x1="78.0" y1="744.0" x2="878.0" y2="744.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="748.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-02</text>
+<line x1="78.0" y1="728.9" x2="878.0" y2="728.9" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="732.9" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2e-02</text>
+<line x1="78.0" y1="709.1" x2="878.0" y2="709.1" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="713.1" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5e-02</text>
+<line x1="78.0" y1="694.0" x2="878.0" y2="694.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="698.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-01</text>
+<line x1="78.0" y1="678.9" x2="878.0" y2="678.9" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="682.9" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2e-01</text>
+<line x1="78.0" y1="659.1" x2="878.0" y2="659.1" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="663.1" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5e-01</text>
+<line x1="78.0" y1="644.0" x2="878.0" y2="644.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="648.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e+00</text>
+<line x1="78.0" y1="794.0" x2="878.0" y2="794.0" stroke="#52514e" stroke-width="1"/>
+<line x1="78.0" y1="644.0" x2="78.0" y2="794.0" stroke="#52514e" stroke-width="1"/>
+<text x="478.0" y="828.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">ghost amplitude B</text>
+<text x="28.1" y="719.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 28.1 719.0)">min T++ margin</text>
+<text x="878.0" y="636.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">dx = 1e-4</text>
+<circle cx="810.6" cy="632" r="4.5" fill="#eb6834"/>
+<text x="794.6" y="636.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">dx = 2e-4</text>
+<circle cx="727.2" cy="632" r="4.5" fill="#2a78d6"/>
+<g><circle cx="74.0" cy="644.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0, dx 2e-4: smallest margin 1.000e+00</title></g>
+<g><circle cx="110.9" cy="682.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, dx 2e-4: smallest margin 1.741e-01</title></g>
+<g><circle cx="147.7" cy="648.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, dx 2e-4: smallest margin 8.270e-01</title></g>
+<g><circle cx="184.6" cy="668.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, dx 2e-4: smallest margin 3.229e-01</title></g>
+<g><circle cx="221.5" cy="670.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, dx 2e-4: smallest margin 3.021e-01</title></g>
+<g><circle cx="258.3" cy="672.2" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, dx 2e-4: smallest margin 2.728e-01</title></g>
+<g><circle cx="295.2" cy="674.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, dx 2e-4: smallest margin 2.418e-01</title></g>
+<g><circle cx="368.9" cy="682.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, dx 2e-4: smallest margin 1.708e-01</title></g>
+<g><circle cx="442.7" cy="684.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1, dx 2e-4: smallest margin 1.565e-01</title></g>
+<g><circle cx="516.4" cy="687.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, dx 2e-4: smallest margin 1.382e-01</title></g>
+<g><circle cx="627.0" cy="690.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, dx 2e-4: smallest margin 1.161e-01</title></g>
+<g><circle cx="811.3" cy="689.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>B 2, dx 2e-4: smallest margin 1.213e-01</title></g>
+<g><rect x="76.5" y="638.5" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 0, dx 1e-4: smallest margin 1.000e+00</title></g>
+<g><rect x="113.4" y="668.4" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 0.1, dx 1e-4: smallest margin 2.524e-01</title></g>
+<g><rect x="150.2" y="642.1" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 0.2, dx 1e-4: smallest margin 8.464e-01</title></g>
+<g><rect x="187.1" y="663.3" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 0.3, dx 1e-4: smallest margin 3.191e-01</title></g>
+<g><rect x="224.0" y="668.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 0.4, dx 1e-4: smallest margin 2.499e-01</title></g>
+<g><rect x="260.8" y="669.6" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 0.5, dx 1e-4: smallest margin 2.383e-01</title></g>
+<g><rect x="297.7" y="671.4" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 0.6, dx 1e-4: smallest margin 2.198e-01</title></g>
+<g><rect x="371.4" y="676.1" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 0.8, dx 1e-4: smallest margin 1.768e-01</title></g>
+<g><rect x="445.2" y="677.5" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 1, dx 1e-4: smallest margin 1.660e-01</title></g>
+<g><rect x="518.9" y="679.0" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 1.2, dx 1e-4: smallest margin 1.550e-01</title></g>
+<g><rect x="629.5" y="760.9" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 1.5, dx 1e-4: smallest margin 3.558e-03</title></g>
+<g><rect x="813.8" y="689.8" width="11.0" height="11.0" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>B 2, dx 1e-4: smallest margin 9.440e-02</title></g>
+<g opacity="0.35"><line x1="896.0" y1="736.0" x2="896.0" y2="680.0" stroke="#52514e" stroke-width="2"/><polygon points="896.0,674.0 900.0,683.0 892.0,683.0" fill="#52514e"/><text x="896.0" y="698.0" font-size="11" fill="#52514e" text-anchor="middle" transform="rotate(-90.0 896.0 705.0)">farther from T++ = 0</text></g>
+<text x="16.0" y="878.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">omap.py 806f1b9  ·  admix.py d5cc56f  ·  omap_map.py b0543de  ·  raw I46-rpi5/map</text>
+<text x="16.0" y="862.0" font-size="10" fill="#c98500" text-anchor="start" font-weight="normal">⚠</text>
+<text x="30.0" y="862.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">4 grid points have another class at dx = 2e-4 · 0 W and 2 U grid points at dx = 1e-4; see outcome_map.md</text>
+<a href="https://github.com/nmoinvaz/negative-mass"><text x="944" y="878" font-size="10" fill="#52514e" text-anchor="end" text-decoration="underline">github.com/nmoinvaz/negative-mass</text></a>
+</svg>

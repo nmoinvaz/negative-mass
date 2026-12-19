@@ -746,6 +746,15 @@ Beyond `notes/literature.md` and the repo's phase 2 and phase 5 results:
    seen. Two questions are open:
    - Is there a codimension-one boundary between "black hole" and "throat/expansion" outcomes?
    - What governs it? Static solutions are excluded (§2.4a), so it would have to be dynamical or self-similar.
+
+   *Update from #46* (`ghost_admixture/outcome_map.md`, 2026-12-19; *numerical evidence*): #45's polar-areal code mapped the
+   outcomes of normal plus ghost data in (p, B), with #45's two different Gaussians, at two grid spacings (1546 runs).
+   In 815 runs the first sphere that is about to be trapped is readable at m = 0.9, 0.99 and 0.999 and T₊₊ > 0 at each, and
+   no run has T₊₊ < 0 at every readable threshold, so no throat outcome appeared. 55 runs change sign between m = 0.9 and
+   0.999 and 361 end with nothing readable, so the sign at m = 1 and the fate after a horizon forms are not decided. The
+   first edge that leaves dispersal rises from p = 0.185 (B = 0) to 0.541 (B = 1.5), the same bracket at both spacings. A
+   boundary between black hole and throat is neither seen nor excluded; seeing it needs a regular-centre evolution that
+   continues past the first sphere (follow-up in §9.12 of the note).
 5. **Lorentzian-target self-similar solutions.**
    - Do regular, light-cone-analytic self-similar solutions exist whose fields boost under the homothety (the O(1,1) analogue
      of Hirschmann–Eardley's phase rotation)? How many unstable modes do they have?
