@@ -588,3 +588,31 @@ All in `notes/ghost_admixture/` of branch `wip/i46-outcome-map`; raw output in `
 | `outcome_map_cflspread.txt` | end time, peak and T₊₊ signs across CFL (post hoc) | `omap_report.py cflspread` |
 | raw `controls/`, `map/`, `map/post/`, `map/cfl/`, `pilot/`, `dev/` | logs and jsonl | see the raw README |
 
+
+## Coordinator's review
+
+Under review: `wip/i46-outcome-map` at 7aca5f9, raw `I46-rpi5` at 3554ebb89. Every commit is the project's normal
+identity, every title is within 72 characters, and the branch writes only what the task allowed: new files in
+`notes/ghost_admixture/` and the two dated pointers. `admix.py` is unchanged. The design commit 163a0b2 (22:43)
+precedes the pilot (raw 1fe96aab1, 22:48), the controls of record (cd1994fb2, 23:53) and the map (25fd09ee3, 07:06).
+
+- **Rerun on the Mac.** `python3 check_omap.py k1 --dx=2e-3` exits 0 in 50 s. Every class, edge and verdict line equals
+  the Pi's `controls/k1_dx2e-3.log`; the T₊₊ differences differ at roundoff (worst 6.8e-11 here, 8.4e-11 there, bound
+  1e-8). `--mutate=ghostsign_ham` exits 1 with the same nine FAIL lines as `k1_dx2e-3_ghostsign_ham.log`.
+- **K1's rewrite** came from a failure on plain data in dev runs before the design commit. The cause was found (the class
+  band D, H, F, H within 3e-5 of the edge, and T₊₊'s sensitivity to roundoff of the boost image near it), both bounds
+  stayed as written, and the failed versions are in raw 06272a82c. Acceptable.
+- **K5 fired on real data** (the two B = 2.0 files) and is reported as failed, with the bound unchanged. The cause is
+  known: hc is a difference of energies whose ratio W_G/w(R_h) reaches 3e4 there, and in units of ε times the largest
+  term every file is at most 20 (`hccond`, post hoc, labeled so). This does not cast doubt on the classes at B = 2.0. The
+  bound for later use is folded into the U-band follow-up.
+- **Added after the runs**: the `hccond` reading (f19e5a8), the CFL spread table and the `shiftB` mutation of the CFL
+  comparison (4fde59a). The CFL statement rests on the plain comparison (0 of 75 F points move), and `shiftB` shows the
+  comparison can fail. Most F1 points stop at t = 0 because the initial data trip the time-step floor (§9.7), so F1 at
+  the high-p end is a property of the data, not an outcome.
+- **The result is narrower than the issue.** No W at the thresholds the gauge can read, and T₊₊ > 0 on every H run. The
+  U bands (T₊₊ changing sign between m = 0.9 and 0.999) move with dx, so the sign on the trapped sphere is open in 55
+  runs. A black-hole/throat boundary is neither seen nor excluded, and the transient throats need a code that continues
+  past the first trapped sphere.
+- Follow-ups: §9.12 item 1 (a double-null code with a regular centre, which #222 also needs) and item 2 (the U-band
+  probe, with item 3's K5 bound folded in) are filed.
