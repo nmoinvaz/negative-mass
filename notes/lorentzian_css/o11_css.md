@@ -340,3 +340,110 @@ not the shooter.
 It is a check only for the named test in the last two rows; the other tests it lists are reported, not judged.
 No threshold changes. If a mutation does not fire, that test is reported as unproven and the search statement stays
 as written in section 10 with that qualification.
+
+## 12. Results (2026-12-18)
+
+Raw files are in `negative-mass-raw/I47-rpi5/` (pass 2 and the report: commit 126073f90; XP and PH5: 2cdeb45ce; PA2:
+74ca48531). Numbers below are copied from those files. Where a report is regenerated, the command below was run as
+written from `notes/lorentzian_css/`, with `python` the project venv (numpy, scipy, sympy) and `RAW` the folder above,
+and its output is byte-identical to the stored file:
+
+```
+python o11_analyze.py 4 $RAW/map_D4.jsonl $RAW/search_D4.jsonl $RAW/accept_D4.jsonl     # = analysis_D4.txt
+python o11_analyze.py 4 $RAW/map_D4.jsonl $RAW/search2_D4.jsonl $RAW/accept_pass2_D4.jsonl   # = analysis2_D4.txt
+```
+
+**The map, D = 4** (14640 shots, `map_D4.jsonl`, `analysis2_D4.txt`)
+
+| sign of P | OK (horizon and finite jump) | no horizon | DEGEN_A (a -> 0) |
+|---|---|---|---|
+| P < 0 | 1125 | 6195 | 0 |
+| P > 0 | 2773 | 0 | 4547 |
+
+**Newton, D = 4**
+
+| pass | starts | CONVERGED | STALLED | MAXIT | LEFT_BOX | no horizon or degenerate |
+|---|---|---|---|---|---|---|
+| 1 (`search_D4.jsonl`) | 389 | 1 | 11 | 0 | 89 | 288 |
+| 2 (`search2_D4.jsonl`) | 3898 | 57 | 462 | 48 | 3331 | 0 |
+
+The 3331 pass-2 LEFT_BOX ends left by |P| < 1e-4 (3154), nu <= 0.01 (157), nu > 12 (18) or nu > 12 with |P| > 1e3
+(2). The 3154 ends at |P| < 1e-4 have nu from 0.0101 to 4.12 and pile up near nu = 1, 2 and 3 (145, 501 and 137 within
+0.125), where the flat solutions with f_- = 0 exist. That is consistent with Newton running into the flat family; it says
+nothing about P != 0.
+
+**Acceptance of the 57 pass-2 ends** (57 distinct roots after the polish, `accept_pass2_D4.jsonl`)
+
+| test | roots that pass | spread among those that fail |
+|---|---|---|
+| S1 | 16 | 0.096 to 1.9 (41 roots) |
+| S2 | 0 | 0.128 to 3.27 (all 57) |
+| S3 | 0 | restart at R_2 ends LEFT_BOX at 45, STALLED at 10 and CONVERGED at 2 (displaced by 8.2e-4 and 0.11 in nu) |
+| S4 | 16 | 0.24 to 11.1 (41 roots) |
+| S5 | 57 | none (0.0 at all 57) |
+| S6 | 57 | none (smallest 2.4e-5) |
+| S7 | 57 | none |
+| S8 | 49 | sin(pi mu) at most 7e-16 at 7 roots and 3.9e-4 at one |
+
+No root passes S1 to S5, so none is accepted and none is flagged. Two groups:
+
+- 31 roots with P > 0: nu 2.23 to 2.75, P 0.0446 to 0.0532, Newton radius R 0.167 to 0.243, Cauchy x_h 0.960 to 0.972.
+  The residual of each is below 1e-10 at its own Newton radius and 0.097 to 3.05 at the 186 other radii the report
+  tries (`analysis2_D4.txt`). The ends differ with the Newton radius (R 0.167 ends at nu 2.75, R 0.243 at nu 2.23); a
+  solution is the same point at every R. The pass-1 end (2.2690525, 0.0480361) is the same kind.
+- 26 roots with P < 0: nu 0.236 to 1.55. Twenty have |P| 0.048 to 0.093 and nu 1.36 to 1.55, with |u_h| from 0.022 to
+  1e46; six ended after 0 or 1 iterations at nu 0.236 to 0.7, four of them with sin(pi mu) at most 7e-16. In the last
+  of these (nu 0.25, P -14.1) the residual is 1e-16 up to R = 0.73 and 3.1 from R = 1.1, while the real-axis x_h is 2.44
+  and the Cauchy x_h is 4.47. That is consistent with a circle that does not enclose the singular point, where the jump
+  vanishes trivially; the reading was not isolated. S2 catches these (|J| 0.13 to 3.27 at R_2).
+
+**Sign-change cells** (kind b of pass 1, `analysis_D4.txt`; the design asked for the reason in each)
+
+| cell centre (nu, P) | end | reason |
+|---|---|---|
+| (3.525, 0.016) | LEFT_BOX, nu -1395, 0 iterations | the first step is huge: at the cell corners u_h = -0.99999 (a -> 0) and the second component of J is 7.4, 26 and 215 at three corners and -99 at the fourth (`map_D4.jsonl`), a sign flip at a near-degenerate metric, not a zero |
+| (3.475, 0.0183) | LEFT_BOX, nu 2.0002, P 9.3e-5, 20 it | Newton runs to the flat nu = 2 solution; its corners were not examined |
+| (0.475, -2.635), (0.275, -8.827), (0.225, -13.21) | LEFT_BOX at P 5.8e-5 to 7.5e-5, nu 0.083 to 0.22 | Newton runs to the flat limit |
+
+These readings are from the stored corner values and ends; a direct study of J near the first cell was not made.
+
+**Controls and planted truths** (every file in `I47-rpi5/`)
+
+| id | result | file |
+|---|---|---|
+| E, E2 and the four `o11_equations.py` mutations | E exit 0; `nu_ghost`, `u_sign`, `stress_sign`, `rhs_minus` exit 1; E2 8.05e-8 | `controls_equations*.log`, `controls_lateral_selftest.log` |
+| P1 to P5, P5b, H1, H2, N1 | 11 of 11 pass in 14.1 s; H2 recovers omega 1.915444689894, x_h 5.0035382522 (CSS.md: 1.9154446900, 5.0035382599 collocation, 5.0035382522 shooting) | `controls_lateral_selftest.log` |
+| mutations `u_sign`, `u_cross_sign`, `nu_ghost`, `he_conj`, `jac_sign` | each fires the controls listed in section 9 | `controls_lateral_mutations.log` |
+| PH1, PF1 | pass: roots 1, 0, +-i omega, 2.5832752, 0.2586698 +- 3.5022488i and the flat roots 1, 0, nu | `controls_pert_selftest_first.log` |
+| XP (`--mutate=pert_nu`) | PH1 fails (errors about 2 at lambda = 1, 0, -i omega, 2.58 and the complex mode), exit 1. PF1 still passes: the flat background has f_- = 0. PF2 gives 4 instead of 5 and PH2 stays 20 | `controls_pert_selftest_mutate_pert_nu.log` |
+| PH2 | FAIL: 20.0000 against the declared 4 (section 9) | `controls_pert_selftest_first.log` |
+| PF2 | FAIL: 5.0000 against the declared 2 (section 9) | `controls_pert_selftest_first.log`, `diag_pf2_flat.log` |
+| PF3, PH4, PH3 | pass (section 9) | `check_pf3.log`, `check_ph4_cld_unchanged.log`, `check_ph3.log` |
+| PH5 | 20.0000 at R = 0.6 x_h (1840 evaluations), the same as at R = 0.85 x_h | `check_ph5.log` |
+| PA (`accept-he 4`) | PASS: S1 8.9e-14, S2 2.3e-9, S3 6.4e-11, S4 2.0e-13, S5 0, S6 0.177; with `--shift=1e-4` FAIL (S1 1.2e-3) | `pa_he_D4.log`, `pa_he_D4_shift.log` |
+| PA2-base, PA2a to PA2d | base identical to PA; PA2a S5 0.49; PA2b S6 1.6e-17; PA2c S7 fails (P 5e-4); PA2d S8 fails (sin(pi mu) 0); each exit 1 | `pa2_*.log` |
+
+What PH5 and XP change. PH5 gives 20 at both radii, so the extra zeros of the PH2 box do not change in number with R;
+section 9 said they would then be located and examined before any count in a larger box is quoted. They were not
+located. No solution was found, so no unstable-mode count is quoted, and nothing in a box beyond PH3's is claimed.
+PH2 and PF2 stay failed and their causes stay open. PH4 shows the cause is not the adaptation. For PF2, XP changes the
+count from 5 to 4, so at least one of the five zeros depends on the sign of nu in the ghost sector; the zeros were not
+split by sector.
+
+**Statement.** At D = 4, kappa = 0, for the O(1,1) real form, the region 0.01 < nu <= 12, 1e-4 <= |P| <= 1e3 (both
+signs of P, P = f_+(0) f_-(0)) was searched by Newton from 389 starts (pass 1: a fixed grid and the sign-change cells)
+and 3898 starts (pass 2: every map shot with a horizon and a finite jump). Every end is in `search_D4.jsonl` and
+`search2_D4.jsonl`. No end passes
+S1 to S5. So no regular boost-rotating self-similar solution was found there and there is no unstable-mode count to
+report. This is *numerical evidence* about the starts and the region, not a proof of nonexistence. Not searched: D = 5
+(the design runs it only if D = 4 gives a solution), nu <= 0.01, nu > 12, |P| < 1e-4 or > 1e3, and negative nu (the
+reflection (nu, f_+, f_-) -> (-nu, f_-, f_+) maps it onto nu > 0, a control, P4). Newton at a fixed circle radius was
+the only root finder; a different method (collocation) was not tried.
+
+**Discrepancies** (reported, not fixed)
+
+- Two commit titles are longer than 72 characters: 36ca2f9 (73) and 5dd66b1 (74). Both were pushed before the count.
+- Section 10 was written before pass 2 ran but committed (36ca2f9) a few minutes after the pass-2 pilot and launch.
+- S5, S6 and S7 had no firing mutation until PA2 (section 11); they were added after the search, with no change to
+  a threshold or to any stored result.
+- PH2 and PF2 fired and are unresolved beyond section 9; the H2 start and the X1 prediction were corrected in section 9.
