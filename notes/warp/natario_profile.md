@@ -244,7 +244,8 @@ to four orders of magnitude. Quadrature doubling passes at every width. The ramp
 +1.2·10⁻⁵, +1.4·10⁻⁵, +1.5·10⁻⁵, +1.5·10⁻⁵ from Δ = 1.8 to 0.05.
 
 **Shape.** For Δ ≤ 0.4 the minimiser is a tent: −n′ rises linearly from 0 at R₁ to its apex and falls linearly to 0 at
-R₂, with kinks in g′ at R₁, R₂ and the apex, so n‴ is a sum of three jumps and n″ is piecewise linear. At Δ = 0.05, −n′/max
+R₂, with jumps in g′ = n″ at R₁, R₂ and the apex (kinks in n′), so n″ is piecewise constant and n‴ is three point masses;
+the ramped C² profile replaces each jump by a short linear ramp. At Δ = 0.05, −n′/max
 at t = (r − R₁)/Δ = 0.1, 0.3, 0.5, 0.7, 0.9 is 0.216, 0.630, 0.988, 0.579, 0.187 (a tent gives 0.2, 0.6, 1, 0.6, 0.2).
 The apex is at t = ½ − Δ/8 to 1 % for Δ ≤ 0.2 (the column (½ − t)/Δ is 0.1259, 0.1253, 0.1255). The end jumps carry 0.49
 of L at Δ = 0.05 (0.43 at 0.4). For Δ ≥ 0.8 the minimiser moves to the inner edge (apex at t = 0.03 for Δ = 1.8,
