@@ -348,6 +348,23 @@ restart 20; 1.55 GiB for the scan.
 4. #58's column |D̃ε|/|Bε₀| (1.8×10⁻¹⁰ at σR = 2, v = 1, N = 128) is its Picard stopping tolerance, not a floor of the
    discretisation. GMRES reaches 2.6×10⁻¹³ there at N = 96 (§9).
 
+## Coordinator's review (#88)
+
+- Branch `wip/i88-fns11-checks` (0833517, 96b3d94, 02a3f50), raw `I88-rpi5` (71c175044). Three commits, normal
+  identity, titles within 72 characters, writes only to `frank_loss.py`, its output and this note's §2 heading. The
+  raw README with the mutation predictions (66586ca49, 08:57) precedes the runs of record (b8167329e, 09:09).
+- Rerun on the Mac (Apple M5, the repository venv, `OMP_NUM_THREADS=1`, `nice -n 10`):
+  `python notes/warp/frank_loss.py --part=fns11` exits 0 in 10 s with 14 of 14 PASS, the check lines equal to the
+  raw `run/fns11.log`. `--part=fns11 --mutate=tangent` exits 1 and fails `bent_plane_frame`, `bent_plane_chiF` and
+  `bent_plane_eq21`, as predicted, with its log equal to the raw `run/mut_tangent.log` but for memory and time lines.
+- The runner added `norm`, `boost` and `tangent` beyond the seven mutations asked for, so that every new check has
+  one. They are kept. `reduction_4_to_2` of #76's script is not ported: `reduce`'s `reduction` checks both
+  directions, and `g0block` fails it.
+- The stale sentences the runner flagged (the control list at the top, §2's pointer to the scratch script and the
+  count in §9) are updated in a separate commit.
+- The spin-matrix conventions of the bent-plane case stay recalled, *(unverified)*; `spin_vector_*` and
+  `boost_generator` test them for internal consistency only.
+
 ## References
 
 - [FL22] R. L. Frank, M. Loss, "A sharp criterion for zero modes of the Dirac equation", arXiv:2201.03610 (2022);
