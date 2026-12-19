@@ -316,3 +316,27 @@ needs more coverage than that, so the second pass is declared here, before it ru
   `--shift=1e-4` moves omega by 1e-4 without polishing; S1 must fail.
 - If pass 2 ends nowhere in a root, the statement is: the region 0.01 < nu <= 12, 1e-4 <= abs(P) <= 1e3 at D = 4 was
   searched from the starts above; no solution was found. It is numerical evidence, not a proof of nonexistence.
+
+## 11. Gap in the acceptance checks, and PA2 (2026-12-18, declared before PA2 runs)
+
+Pass 2, the XP mutation and PH5 have run; their results are in section 12. Checking S1 to S8 against the rule that
+every check has a mutation that fires found a gap. The PA mutation `--shift` fires S1 to S4 only (raw
+`I47-rpi5/pa_he_D4_shift.log`: S1 1.2e-3, S2 3.1e-3, S3 displacement 1.0e-4, S4 2.9e-3; S5 0 and S6 0.177 unchanged).
+On the 57 real roots of pass 2, S8 failed at 8, but S5 (0.0 at all 57), S6 (smallest 2.4e-5) and S7 never failed
+(`accept_pass2_D4.jsonl`). So S5, S6 and S7 have not been shown able to fail. That departs from the project rule
+(AGENTS.md: every check must be able to fail) and is reported as a discrepancy. Declared now, run after this commit;
+the code changes touch only the test driver `o11_search.py` (new `--mutate=` flags and one new command, `accept-pt`),
+not the shooter.
+
+| id | command (from `notes/lorentzian_css/`, `python` = the project venv) | passes if |
+|---|---|---|
+| PA2-base | `python o11_search.py accept-he 4` | output identical to `I47-rpi5/pa_he_D4.log`; exit 0 |
+| PA2a | `python o11_search.py accept-he 4 --mutate=s5_noswap` (S5 without the f_+ f_- swap) | exit 1, S5 > 1e-9 |
+| PA2b | `python o11_search.py accept-he 4 --mutate=s6_rank1` (second Jacobian column set to the first) | exit 1, S6 < 1e-6 |
+| PA2c | `python o11_search.py accept-pt 4 2.0 5e-4` (a point of the flat family) | exit 1, S7 in the failed list |
+| PA2d | `python o11_search.py accept-pt 4 0.25 -14.12537544622754` (pass-2 end 3876, sin(pi mu) = 0) | exit 1, S8 in the failed list |
+
+`accept-pt D NU P` runs `accept_one` at the point, prints S1 to S8, lists the tests that fail, and exits 1 if any does.
+It is a check only for the named test in the last two rows; the other tests it lists are reported, not judged.
+No threshold changes. If a mutation does not fire, that test is reported as unproven and the search statement stays
+as written in section 10 with that qualification.
