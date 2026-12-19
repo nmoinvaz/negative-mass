@@ -211,6 +211,10 @@ own. The reverse, black hole into wormhole, needs negative energy, which is §5.
 3. **Large ghost content.** The arguments here are for a small admixture. Regular-centre data with comparable normal and
    ghost fields show transient throats [NRM12]; whether a sharp boundary separates black holes from throats there is
    open (CG §4.4). Item 1 says where to look: on spheres that are about to be trapped.
+   *Update from #46* (`ghost_admixture/outcome_map.md`, 2026-12-19; *numerical evidence*): in a map of regular-centre normal
+   plus ghost data (1546 runs, two grid spacings, polar-areal gauge) no run has T₊₊ < 0 at every readable threshold
+   m = 0.9, 0.99, 0.999, as item 1 predicts. The code cannot read m = 1 or follow a sphere after it is trapped, and 416 runs
+   (55 sign changes, 361 unreadable) are not covered, so item 1 stays a *conjecture*.
 4. **Quantum effects** (§5).
 
 ## References
