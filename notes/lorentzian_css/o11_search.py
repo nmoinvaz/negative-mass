@@ -5,6 +5,8 @@
     python3 o11_search.py map D OUT                    stage S1: shoot every grid point (resumes from OUT)
     python3 o11_search.py search D MAP OUT             stage S2: Newton from every start, one JSON line per start
     python3 o11_search.py accept D SEARCH OUT          tests S1-S8 on every distinct converged end
+    python3 o11_search.py accept-he D [--shift=X] [--mutate=s5_noswap|s6_rank1]   planted check on the HE solution
+    python3 o11_search.py accept-pt D NU P             S1-S8 at one point; exit 1 if any fails
 Every line of OUT is one record; nothing is discarded.
 """
 import sys, os, math, json, time
@@ -17,6 +19,7 @@ NUS = [round(0.05 * k, 2) for k in range(1, 121)]
 LP = [-2 + 3.5 * k / 60 for k in range(61)]                  # log10 |P|
 BOX = lambda p: 0.01 < p[0] <= 12 and 1e-4 <= abs(p[1]) <= 1e3
 FRAC = 0.3
+MUT = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--mutate=")), None)
 
 
 def pt(nu, lp, sg):
@@ -186,13 +189,15 @@ def accept_one(n, q, form="o11"):
     tests["S3"] = [abs(e2["p"][0] - p[0]), abs(e2["p"][1] - p[1]) / max(1.0, abs(p[1])), e2["status"]]
     J, xh_, _, d = ol.jump(n, nuc, f0p, f0m, R1, xh=xh, form=form, lower="direct", full=True)
     tests["S4"] = float(np.max(np.abs(d["extra"])))
-    lo_expected = np.conj(d["up"]) if form == "o11" else np.conj(d["up"][[1, 0, 3, 2, 4]])
+    lo_expected = np.conj(d["up"]) if form == "o11" or MUT == "s5_noswap" else np.conj(d["up"][[1, 0, 3, 2, 4]])
     tests["S5"] = float(np.max(np.abs(d["lo"] - lo_expected)))
     Jm = np.empty((2, 2))
     for k in range(2):
         e = 1e-7 * max(1.0, abs(p[k])); pp = list(p); pp[k] += e
         r_, _, _ = ol.residual(pp, n, R1, form, xh=xh)
         Jm[:, k] = (r_ - r1) / e
+    if MUT == "s6_rank1":
+        Jm[:, 1] = Jm[:, 0]
     sv = np.linalg.svd(Jm, compute_uv=False)
     tests["S6"] = float(sv[-1] / sv[0])
     hd = ol.horizon_data(n, nuc, f0p, f0m, R1, xh, form=form)
@@ -201,6 +206,27 @@ def accept_one(n, q, form="o11"):
         tests["S8"] = [abs(math.sin(math.pi * hd["mu_p"].real)), abs(math.sin(math.pi * hd["mu_m"].real))]
     return dict(nu=p[0], P=p[1], starts=q.get("starts"), xh=hd["xh"], uh=hd["uh"], mu_p=hd["mu_p"].real,
                 mu_m=hd["mu_m"].real, u2sign=int(-np.sign(p[1])), polished=q.get("polished"), tests=tests)
+
+
+def failed_tests(t):
+    """Names of the tests of section 5 that fail; a NaN fails."""
+    f = []
+    if not t["S1"] <= 1e-10: f.append("S1")
+    if not t["S2"] <= 1e-8: f.append("S2")
+    if not (t["S3"][0] <= 1e-8 and t["S3"][1] <= 1e-8 and t["S3"][2] == "CONVERGED"): f.append("S3")
+    if not t["S4"] <= 1e-8: f.append("S4")
+    if not t["S5"] <= 1e-9: f.append("S5")
+    if not t["S6"] >= 1e-6: f.append("S6")
+    if "S7" in t and not (t["S7"][0] >= 1e-3 and t["S7"][1] >= 1e-3): f.append("S7")
+    if "S8" in t and not min(t["S8"]) >= 1e-3: f.append("S8")
+    return f
+
+
+def cmd_accept_pt(n, nu, P):
+    t = accept_one(n, dict(end=[nu, P], starts=None, xh=None))["tests"]
+    bad = failed_tests(t)
+    print("accept-pt nu %.12g P %.12g: failed [%s]  tests %s" % (nu, P, ",".join(bad), json.dumps(t)))
+    return 1 if bad else 0
 
 
 def cmd_accept_he(n, shift):
@@ -224,6 +250,8 @@ def cmd_accept_he(n, shift):
 if __name__ == "__main__":
     cmd, D = sys.argv[1], int(sys.argv[2])
     n = D - 2
+    if cmd == "accept-pt":
+        sys.exit(cmd_accept_pt(n, float(sys.argv[3]), float(sys.argv[4])))
     if cmd == "accept-he":
         sh = [float(a.split("=")[1]) for a in sys.argv[3:] if a.startswith("--shift=")]
         sys.exit(cmd_accept_he(n, sh[0] if sh else 0.0))
