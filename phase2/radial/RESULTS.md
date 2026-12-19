@@ -237,11 +237,37 @@ phantom low-ω side, and no unstable radial mode.
   points. The 80 and 160 point rows agree root for root in all 14 rows (`cmp_lowscan.py`). The 16-point
   grid missed the lowest root at ε = +1, N = 3 (1.637e-2, where it listed 1.749e-1) and at ε = −1, N = 12
   (1.661e-2, where it listed 1.379e-1), and higher roots in 7 more rows. No row has a negative root at any
-  grid. `low_p.txt` and `low_m.txt` hold the 160-point rows. The grids of `scan_canonical.py` (16 + 16),
-  `crossing.py` (8 + 8, first root only) and `strongfield.py` (24 + 40 on [−0.2, 0.1]) are not yet
-  rechecked (#56). They are log-dense near 0, where the sign question lives. **Negative σ² can still be
-  missed only if an even number of roots sits between grid points.** The stronger statement for the
-  campaign stars, "no root on [−4, 0)", comes from 40 log-spaced points plus the FD spectrum.
+  grid. `low_p.txt` and `low_m.txt` hold the 160-point rows.
+  - **Update 2026-12-18 (#56; raw `I56-rpi5` at 6143f4dd8, numerical evidence).** The grids of `scan_canonical.py`
+    (16 + 16), `crossing.py` (8 + 8, first root only) and `strongfield.py` (24 + 40 on [−0.2, 0.1]) were rechecked:
+    each stored table was rerun at 5 times the grid points and compared row by row with `cmp_scans.py` (rtol 2e-5;
+    a row agrees when the root count, the `?` flags and every root agree). Every row of every table agrees, so no
+    row was rerun at 10×, and the lowest root changes sign in no row. All nine stored tables stand and none is edited.
+
+    | table | grid, stored → 5× | rows | rows that differ | lowest-root sign changes | largest root difference |
+    |---|---|---|---|---|---|
+    | `scan_eps+1.json` | 16 + 16 → 80 + 80 | 13 | 0 | 0 | 3.4e-11 relative |
+    | `scan_eps-1.json` | 16 + 16 → 80 + 80 | 12 | 0 | 0 | 8.5e-11 relative |
+    | `fine_p.txt` | 16 + 16 → 80 + 80 | 6 | 0 | 0 | none (same digits) |
+    | `fine_m.txt` | 16 + 16 → 80 + 80 | 5 | 0 | 0 | none |
+    | `crossing_p.txt` | 8 + 8 → 40 + 40 | 17 | 0 | 0 | none |
+    | `crossing_m.txt` | 8 + 8 → 40 + 40 | 17 | 0 | 0 | none |
+    | `strong_p.txt` | 24 + 40 → 120 + 200 | 11 | 0 | 0 | none |
+    | `strong_m.txt` | 24 + 40 → 120 + 200 | 8 | 0 | 0 | none |
+    | `strong_p_turn.txt` | 24 + 40 → 120 + 200 | 19 | 0 | 0 | none |
+
+    The two json tables differ from the stored roots by at most 9.2e-14 absolute, inside the root finder's
+    tolerance. The crossings of `crossing_p.txt` and `crossing_m.txt` do not move: dM/dω = 0, dN/dω = 0 and
+    σ² = 0 fall at 0.92584446, 0.92584446 and 0.92584444 for ε = +1, and at 0.92890838, 0.92890838 and 0.92890846
+    for ε = −1, in the stored and the rerun tables alike. In `strong_p_turn.txt` the lowest σ² crosses zero
+    between α_c = 0.2710 (+1.6831e-07) and 0.2700 (−2.0145e-06) in both. The comparer's self-test (a dropped
+    root) and a scaled-root mutation fired on all nine pairs, and a flipped `?` flag on the seven tables whose rows
+    carry one (`crossing.py` rows carry none).
+    This is a spread between two grid densities of the same code: it shows that no pair of roots hides between the
+    stored grid points of these rows, not that D is right.
+  - The grids are log-dense near 0, where the sign question lives. **Negative σ² can still be missed only if an
+    even number of roots sits between grid points.** The stronger statement for the campaign stars, "no root on
+    [−4, 0)", comes from 40 log-spaced points plus the FD spectrum.
 - **FD and complex-spectrum checks** (the cells a container restart cut off were completed by #9):
   - FD lowest σ² converge under n = 250/400/550 and agree with shooting: ε=+1 ω=0.94 −5.437e-3 (shooting
     −5.431e-3); ε=−1 ω=0.94 −4.4599e-3, −4.4514e-3, −4.4487e-3 (shooting −4.446e-3); ε=−1 ω=0.9275
