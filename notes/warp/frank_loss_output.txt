@@ -1,8 +1,14 @@
-# notes/warp/frank_loss.py output, issue #63
-# mac (Apple M5), 2026-11-13; Python 3.14.7, numpy 2.5.4, scipy 1.18.1, sympy 1.14.0
-# Each section is one run from the repository root under `nice -n 10 /usr/bin/time -l`:
+# notes/warp/frank_loss.py output, issues #63 and #88
+# Machines: every section except `--part=fns11` and `--controls` came from
+#   mac (Apple M5), 2026-11-13; Python 3.14.7, numpy 2.5.4, scipy 1.18.1, sympy 1.14.0,
+# run under `nice -n 10 /usr/bin/time -l`. Those two sections (#88) came from
+#   rpi5-ubuntu (Raspberry Pi 5, aarch64, Linux 7.0.0-1024-raspi), 2026-12-19; Python 3.14.10, numpy 2.5.4,
+#   scipy 1.18.1, sympy 1.14.0,
+# run under `nice -n 10 /usr/bin/time -v` with OMP_NUM_THREADS=1 and OPENBLAS_NUM_THREADS=1, and each carries
+# its own machine line. The `--controls` section replaces the Mac one (7 controls, 407.13 s), now with 17.
+# Each section is one run from the repository root under `nice -n 10 /usr/bin/time`:
 #   python notes/warp/frank_loss.py <options>
-# Of the time -l block only the wall time and the maximum resident set size are kept.
+# Of the time block only the wall time and the maximum resident set size are kept.
 # The L = 12 and L = 16 runs measure the box error at the spacing dx = 0.25 of N = 64, L = 8. Their gmres and
 # identity checks fail at that spacing (as N = 64 at L = 8 would); they are not the acceptance runs.
 
@@ -197,17 +203,50 @@ FAILED: gmres, identity
   wall time 290.95 s
   maximum resident set size 4.85 GiB
 
+######## python notes/warp/frank_loss.py --part=fns11
+# rpi5-ubuntu (Raspberry Pi 5, aarch64, Linux 7.0.0-1024-raspi), 2026-12-19; Python 3.14.10, numpy 2.5.4, scipy 1.18.1, sympy 1.14.0
+== fns11: [FNS11] Eq. 2.1 on a flat slice against the two blocks of the reduction (symbolic)
+  [PASS] fns11_3_1_is_sigmabar_grad: (3.1) rows = (sigma-bar.grad lam)_0 and -(...)_1
+  [PASS] fns11_3_1_paper_solution: the paper's solution solves sigma-bar.grad lam = 0
+  [PASS] pauli_form_equiv: sigma_y (sbar.grad + chiF/2) lam = -(sigma.grad - chiF/2) sigma_y lam
+  [PASS] conjugation_exchanges_blocks: block(+tau)(psi) = 0 => block(-tau)(C psi) = 0
+  [PASS] spin_vector_lowering: V_{AA'} = (V_0 + V_i sigma_i)/sqrt2, V_i = -V^i
+  [PASS] spin_vector_norm: V_a V^a = 2 det V^{AA'}
+  [PASS] boost_generator: L t L^dagger is the unit normal (cosh eta, sinh eta)
+  [PASS] bent_plane_frame: t.e = 0, e.e = -1, t.t = 1
+  [PASS] bent_plane_chiF: chi_F = h^{ab} P grad t = +eta'
+  [PASS] bent_plane_eq21: constant 4D spinor solves Eq. 2.1 with +chi_F/2 and chi_F = +div t
+  [PASS] conformal_law: chi_ab = +P P grad t reproduces chi^_ab = Omega chi_ab + t^e d_e Omega h_ab
+  [PASS] chi_expanding: FRW: chi_F = +3 a'/a = div t > 0
+  [PASS] K_is_sym_grad_beta: K_ij = (d_i beta_j + d_j beta_i)/2, as mass_bounds.md Conventions
+  [PASS] chiF_equals_minus_trK: div n = -tr K, so chi_F = -tr K
+peak resident memory 0.11 GB
+all checks passed
+  wall time 41.69 s
+  maximum resident set size 0.11 GiB
+
 ######## python notes/warp/frank_loss.py --controls
+# rpi5-ubuntu (Raspberry Pi 5, aarch64, Linux 7.0.0-1024-raspi), 2026-12-19; Python 3.14.10, numpy 2.5.4, scipy 1.18.1, sympy 1.14.0
 == controls: each --mutate makes its target checks fail; the same run without it passes them
   g0block  (flips the sign of the lower block of g0; --part=reduce): baseline exit 0, mutated exit 1, failed ['reduction', 'divxi', 'clifford'], 1 s -> fired
   gamma    (scales gamma^1 and sigma_1 by 11/10; --part=reduce): baseline exit 0, mutated exit 1, failed ['clifford', 'penrose'], 1 s -> fired
   ly       (scales the Loss-Yau vector potential by 11/10; --part=fl,vc): baseline exit 0, mutated exit 1, failed ['loss_yau', 'loss_yau_norm'], 1 s -> fired
   sobolev  (uses 21/20 of the sharp Sobolev constant; --part=fl,vc): baseline exit 0, mutated exit 1, failed ['S_3', 'loss_yau_norm', 'fl_scalar_extremal', 'v_c'], 1 s -> fired
-  half     (drops the 1/2 in B1 = (1/2) tr K g0 in the FFT operator; --part=planted,krylov --sigmas=2 --Ns=96 --vs=4.5): baseline exit 0, mutated exit 1, failed ['planted', 'identity', 'fl_bound'], 160 s -> fired
-  vscale   (solves with 1.001 v and checks the residual with v; --part=krylov --sigmas=2 --Ns=96 --vs=4.5): baseline exit 0, mutated exit 1, failed ['gmres'], 56 s -> fired
-  Jsign    (flips the sign of J.xi in the Witten identity; --part=krylov --sigmas=2 --Ns=96 --vs=4.5): baseline exit 0, mutated exit 1, failed ['identity'], 56 s -> fired
+  half     (drops the 1/2 in B1 = (1/2) tr K g0 in the FFT operator; --part=planted,krylov --sigmas=2 --Ns=96 --vs=4.5): baseline exit 0, mutated exit 1, failed ['planted', 'identity', 'fl_bound'], 916 s -> fired
+  vscale   (solves with 1.001 v and checks the residual with v; --part=krylov --sigmas=2 --Ns=96 --vs=4.5): baseline exit 0, mutated exit 1, failed ['gmres'], 357 s -> fired
+  Jsign    (flips the sign of J.xi in the Witten identity; --part=krylov --sigmas=2 --Ns=96 --vs=4.5): baseline exit 0, mutated exit 1, failed ['identity'], 358 s -> fired
+  sigma    (sigma in place of sigma-bar in FNS11 Eq. (3.1); --part=fns11): baseline exit 0, mutated exit 1, failed ['fns11_3_1_is_sigmabar_grad', 'fns11_3_1_paper_solution'], 41 s -> fired
+  chisign  (-chi_F/2 in the Pauli form of Eq. 2.1; --part=fns11): baseline exit 0, mutated exit 1, failed ['pauli_form_equiv'], 42 s -> fired
+  conj     (C without the complex conjugation; --part=fns11): baseline exit 0, mutated exit 1, failed ['conjugation_exchanges_blocks'], 42 s -> fired
+  frame    (lam' = L lam0 in place of L^-1 lam0 on the bent plane; --part=fns11): baseline exit 0, mutated exit 1, failed ['bent_plane_eq21'], 41 s -> fired
+  conf     (chi_ab = -P P grad t in the conformal law; --part=fns11): baseline exit 0, mutated exit 1, failed ['conformal_law', 'chi_expanding'], 41 s -> fired
+  trk      (K = +grad n, so tr K = +div n; --part=fns11): baseline exit 0, mutated exit 1, failed ['K_is_sym_grad_beta', 'chiF_equals_minus_trK'], 42 s -> fired
+  lower    (one epsilon flipped in the spin-index lowering; --part=fns11): baseline exit 0, mutated exit 1, failed ['spin_vector_lowering'], 42 s -> fired
+  norm     (drops the factor 2 in V_a V^a = 2 det V^{AA'}; --part=fns11): baseline exit 0, mutated exit 1, failed ['spin_vector_norm'], 42 s -> fired
+  boost    (L t L^-1 in place of the congruence L t L^dagger; --part=fns11): baseline exit 0, mutated exit 1, failed ['boost_generator'], 42 s -> fired
+  tangent  (bent-plane tangent (cosh, sinh) in place of (sinh, cosh); --part=fns11): baseline exit 0, mutated exit 1, failed ['bent_plane_frame', 'bent_plane_chiF', 'bent_plane_eq21'], 42 s -> fired
   [PASS] controls: every control fired
-peak resident memory 0.09 GB
+peak resident memory 0.10 GB
 all checks passed
-  wall time 407.13 s
-  maximum resident set size 2.86 GiB
+  wall time 2935.05 s
+  maximum resident set size 1.82 GiB

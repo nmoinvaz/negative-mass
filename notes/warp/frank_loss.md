@@ -57,7 +57,7 @@ arbitrary complex a, b (`reduction`, `norms`). Flipping the sign of the lower bl
 `reduction` fail: then w + iu = σ·∇ψ − ½τχ, and the two equations couple. The reduction is the one #60 wrote by hand
 ([prior_work.md](prior_work.md) §4). Its two blocks are the 2-spinor Witten operator of [FNS11], as mapped next.
 
-### The correspondence with [FNS11] Eq. 2.1 (*proved*, by hand; #76)
+### The correspondence with [FNS11] Eq. 2.1 (*proved, checked symbolically*: `--part=fns11`; #76, #88)
 
 [FNS11] Eq. (2.1) is 𝒟_{A'A}λ^A = D_{A'A}λ^A + ½χ_F t_{A'A}λ^A, with signature (+, −, −, −), t^a the future unit
 normal, D the intrinsic derivative and χ_F the trace of the extrinsic curvature. The paper writes χ_F as χ, which §2
