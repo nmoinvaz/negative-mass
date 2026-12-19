@@ -9,6 +9,7 @@
     python3 omap_report.py hccond --mutate=ghostsign_ham [--dx=2e-3]   the same on K5's four runs with a mutation
     python3 omap_report.py signs DIR                T_++ signs of the map at 0.9/0.99/0.999, the U runs, every negative reading
     python3 omap_report.py edges BOUNDARIES.csv     first D to non-D edge per B against the boost hyperbola, upper H|F edge shift
+    python3 omap_report.py cflspread DIR CFLDIR     spread of end time and peak max m of each point across CFL 0.3, 0.15, 0.45
 
 Classes are recomputed from the stored runs by omap.classify; nothing is read from a stored class.
 """
@@ -239,7 +240,45 @@ def table_edges(path):
     print(f"| all | {sum(v[0] for v in kinds.values())} | {sum(v[1] for v in kinds.values())} |")
 
 
+def table_cflspread(d, cd):
+    import omap_map
+    print("each point at CFL 0.15 and 0.45 against CFL 0.3: spread of the stored end time t and peak max m, by class at CFL 0.3")
+    print("(peak is compared only where both runs have peak < 1; a status 1 run can overshoot 1 in its last step)\n")
+    print("| dx | class | comparisons | status equal | max abs d(t) | max abs d(peak) | peak >= 1 in either | stopped at t = 0 (no step) | T_++ signs equal |\n|---|---|---|---|---|---|---|---|---|")
+    moved = []
+    for dx in ("2e-4", "1e-4"):
+        base = omap_map.load_dx(d, dx)
+        groups = {}
+        for c in ("0.15", "0.45"):
+            for f in sorted(glob.glob(os.path.join(cd, f"B*_dx{dx}_cfl{c}.jsonl"))):
+                cfg, runs = load(f)
+                for p, r in runs.items():
+                    r0 = base[cfg["B"]]["runs"][p]
+                    g = groups.setdefault(omap_map.lab(base[cfg["B"]]["cls"][p]), [0, 0, 0.0, 0.0, 0, 0, 0])
+                    g[0] += 1
+                    g[1] += r["status"] == r0["status"]
+                    if r["status"] != r0["status"]:
+                        moved.append((cfg["B"], dx, p, c, r0["status"], r["status"]))
+                    g[2] = max(g[2], abs(r["t"] - r0["t"]))
+                    g[5] += r0["nsteps"] == 0
+                    g[6] += omap.classify(r, cfg["cfg"]["t_end"])["signs"] == base[cfg["B"]]["cls"][p]["signs"]
+                    if max(r["peak"], r0["peak"]) < 1.0:
+                        g[3] = max(g[3], abs(r["peak"] - r0["peak"]))
+                    else:
+                        g[4] += 1
+        for k in sorted(groups):
+            n, s, dt, dp, ov, z, sg = groups[k]
+            print(f"| {dx} | {k} | {n} | {s} of {n} | {dt:.3e} | {dp:.3e} | {ov} | {z} | {sg} of {n} |")
+    print("\nruns whose end status differs from CFL 0.3\n")
+    print("| B | dx | p | CFL | status at 0.3 | status at CFL |\n|---|---|---|---|---|---|")
+    for B, dx, p, c, s0, s1 in moved:
+        print(f"| {B:g} | {dx} | {p!r} | {c} | {s0} | {s1} |")
+
+
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "cflspread":
+        table_cflspread(sys.argv[2], sys.argv[3])
+        return
     if len(sys.argv) >= 2 and sys.argv[1] == "edges":
         table_edges(sys.argv[2])
         return

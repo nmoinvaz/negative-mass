@@ -2,7 +2,7 @@
 """The outcome map of #46 from stored runs: per-point classes at two dx, boundaries, agreement rule, T_++ signs.
 
     python3 omap_map.py map   DIR [--dxc=2e-4] [--dxf=1e-4] [--csv=PREFIX] [--mutate=shift|tol_x100]
-    python3 omap_map.py cfl   DIR CFLDIR [--dxc=2e-4] [--dxf=1e-4]
+    python3 omap_map.py cfl   DIR CFLDIR [--dxc=2e-4] [--dxf=1e-4] [--mutate=shiftB]
     python3 omap_map.py cflplan DIR CFLDIR [--dxc=2e-4] [--dxf=1e-4]
     python3 omap_map.py selftest [--mutate=shift|tol_x100]
 
@@ -11,7 +11,8 @@ omap.classify, and prints: the grid table (class at dx_c / dx_f for every grid p
 dx with the agreement rule of outcome_map.md section 5, the T_++ readings of every collapsing run, and the readings of the
 F runs. With --csv=PREFIX it writes PREFIX_points.csv (every stored run, both dx) and PREFIX_boundaries.csv.
 `cfl` compares the class and sub-case of the stored runs of DIR with the same points rerun at other CFL numbers in
-CFLDIR (files B*_dx<dx>_cfl<c>.jsonl).
+CFLDIR (files B*_dx<dx>_cfl<c>.jsonl). It exits 1 when an F point leaves F or any class or sub-case differs; --mutate=shiftB
+files each CFL run under the next larger B, and must make it exit 1.
 `cflplan` prints the jobs.txt lines of the CFL reruns of outcome_map.md section 5: every F grid point at both dx and every
 grid point of B = 0.5 and B = 1.0, at CFL 0.15 and 0.45, without refinement, into CFLDIR.
 `selftest` runs the agreement rule on planted boundary lists with known answers; --mutate=shift moves every dx_c bracket
@@ -257,18 +258,23 @@ def run_cfl(d, cd, o):
     print("| B | dx | p | CFL 0.3 | CFL 0.15 | CFL 0.45 | F moves |")
     print("|---|---|---|---|---|---|---|")
     moved = 0
+    differ = 0
     n = 0
     for dx in (dxc, dxf):
         base = load_dx(d, dx)
+        bs = sorted(base)
         alt = {}
         for cflv in ("0.15", "0.45"):
             for f in sorted(glob.glob(os.path.join(cd, f"B*_dx{dx}_cfl{cflv}.jsonl"))):
                 with open(f) as fh:
                     lines = [json.loads(x) for x in fh if x.strip()]
                 te = lines[0]["cfg"]["t_end"]
+                B = lines[0]["B"]
+                if o.get("mutate") == "shiftB":
+                    B = bs[(bs.index(B) + 1) % len(bs)]
                 for r in lines[1:]:
                     if r.get("kind") == "eval":
-                        alt[(lines[0]["B"], r["p"], cflv)] = omap.classify(r, te)
+                        alt[(B, r["p"], cflv)] = omap.classify(r, te)
         keys = sorted({(B, p) for B, p, _ in alt})
         for B, p in keys:
             c0 = base.get(B, {}).get("cls", {}).get(p)
@@ -279,9 +285,11 @@ def run_cfl(d, cd, o):
             mv = c0["cls"] == "F" and any(c is not None and c["cls"] != "F" for c in cs)
             moved += mv
             diff = any(c is not None and (c["cls"], c["sub"]) != (c0["cls"], c0["sub"]) for c in cs)
+            differ += diff
             print(f"| {B:g} | {dx} | {p!r} | {lab(c0)} | {lab(cs[0])} | {lab(cs[1])} | "
                   f"{'F MOVES' if mv else 'class differs' if diff else 'no'} |")
     print(f"\nPoints compared: {n}; F points whose class is not F at another CFL: {moved}.")
+    return moved + differ
 
 
 CFL_ALL_B = (0.5, 1.0)
@@ -318,7 +326,7 @@ def main():
     if sys.argv[1] == "cflplan":
         run_cflplan(args[0], args[1], o)
         return
-    run_cfl(args[0], args[1], o)
+    sys.exit(1 if run_cfl(args[0], args[1], o) else 0)
 
 
 if __name__ == "__main__":
