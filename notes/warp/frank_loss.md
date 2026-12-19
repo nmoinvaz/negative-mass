@@ -2,7 +2,9 @@
 
 Issue #63. Script [frank_loss.py](frank_loss.py), output [frank_loss_output.txt](frank_loss_output.txt). Run from the
 repository root; the commands that wrote the output are at its top. `python notes/warp/frank_loss.py --controls` runs
-every `--mutate=` control (`g0block`, `gamma`, `ly`, `sobolev`, `half`, `vscale`, `Jsign`) and exits 1 unless each fires.
+every `--mutate=` control (`g0block`, `gamma`, `ly`, `sobolev`, `half`, `vscale`, `Jsign`, and for §2's [FNS11]
+checks `sigma`, `chisign`, `conj`, `frame`, `conf`, `trk`, `lower`, `norm`, `boost`, `tangent`) and exits 1 unless each
+fires.
 
 ## Answer
 
@@ -90,8 +92,8 @@ this note's tr K. In the notes' convention it is plus ½χ_F t with χ_F = −tr
 the sign choice of mass_bounds.md "Conventions", and with the other choice, D̃ = D − ½(tr K)γ⁰, Eq. (2.1) is the first
 block instead of the second. Not done here: Eq. (2.1) is not re-derived from the 4D spin connection in general, only
 for the bent plane, and [FNS11] has no 4-component operator, so the split of D̃ into blocks rests on item 3 alone. The
-identities of items 1–4 were re-run in a scratch sympy script with mutations, posted on #76 and not part of
-[frank_loss.py](frank_loss.py).
+identities of items 1–4 are checked by `python notes/warp/frank_loss.py --part=fns11` (#88), each with a mutation
+that `--controls` runs.
 
 If ε ∈ Ḣ¹, then ψ, χ ∈ Ḣ¹(ℝ³, ℂ²) and, a.e., |σ·∇ψ| = ½|τ||ψ| and |σ·∇χ| = ½|τ||χ|. These are the pointwise
 inequalities of [FL22] Remark 4 with |A| = ½|τ|, for the Pauli matrices that [FL22] use in d = 3 (N = 2^{[3/2]} = 2).
@@ -300,7 +302,8 @@ its target checks pass without it and fail with it.
 | `vscale` | GMRES solves with 1.001 v | `gmres` |
 | `Jsign` | +J·ξ in the identity | `identity` |
 
-All seven fired. The Krylov controls run at σR = 2, N = 96, v = 4.5, where the unmutated run passes.
+The ten [FNS11] mutations of §2 (`--part=fns11`) are listed in [frank_loss.py](frank_loss.py)'s `MUTATIONS`.
+All 17 fired (#88, on rpi5-ubuntu). The Krylov controls run at σR = 2, N = 96, v = 4.5, where the unmutated run passes.
 
 Peak resident memory (`/usr/bin/time -l`, maximum resident set size): 5.54 GiB (5.95 GB) for
 `--part=krylov --sigmas=2` and 4.80 GiB (5.16 GB) for `--sigmas=4`, both at N = 128 with ARPACK ncv = 20 and GMRES
