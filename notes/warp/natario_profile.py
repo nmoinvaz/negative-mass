@@ -758,7 +758,7 @@ def part_summary():
         print(f"  {r['Delta']:<5g} | " + ", ".join(f"{x:.6g}" for x in Ls) + f" | {sp_d:+.2e} | {'met' if ok_sp else 'NOT met'} |"
               f" {ait / Ls[-1] - 1:+.2e} | {r['quad_q']:+.1e} | {r['quad_nu']:+.1e} | {'met' if ok_q else 'NOT met'} | {max(r['gap']):.1e}")
     print("\nTable 3: thin-wall scaling, L Delta^2 / ((pi/4) R^3) with R = 1 (-> 1 as Delta -> 0) and the local exponent")
-    print("  Delta | L Delta^2/(pi/4) | Dw/Delta | min L / tanh L at Dw | tanh L Dw^2/(pi^3/(24 sqrt3)) | d ln L / d ln Delta to the next width")
+    print("  Delta | L Delta^2/(pi/4) | (that - 1)/Delta | Dw/Delta | min L / tanh L at Dw | tanh L Dw^2/(pi^3/(24 sqrt3)) | (1/2 - t at max)/Delta | d ln L / d ln Delta to the next width")
     for i, r in enumerate(rows):
         L = r["L"][-1]
         tw = r["L_tanh_w"] * r["Dw"] ** 2 / (math.pi ** 3 / (24 * math.sqrt(3)))
@@ -766,8 +766,9 @@ def part_summary():
         if i + 1 < len(rows):
             n = rows[i + 1]
             sl = f"{math.log(n['L'][-1] / L) / math.log(n['Delta'] / r['Delta']):+.3f}"
-        print(f"  {r['Delta']:<5g} | {L * r['Delta'] ** 2 / (math.pi / 4):.5f} | {r['Dw'] / r['Delta']:.5f} | {L / r['L_tanh_w']:.4f} |"
-              f" {tw:.4f} | {sl}")
+        q = L * r["Delta"] ** 2 / (math.pi / 4)
+        print(f"  {r['Delta']:<5g} | {q:.5f} | {(q - 1) / r['Delta']:.4f} | {r['Dw'] / r['Delta']:.5f} | {L / r['L_tanh_w']:.4f} |"
+              f" {tw:.4f} | {(0.5 - (r['rpeak'] - r['R1']) / r['Delta']) / r['Delta']:.4f} | {sl}")
     print(f"  thin-wall limits for a tent g: Dw/Delta = {1 / math.sqrt(2):.5f}, min L / tanh L at Dw = 3 sqrt3 / pi^2 = {3 * math.sqrt(3) / math.pi ** 2:.5f}")
     print("\nTable 4: E_-/v of the ramped C^2 profile (rho = 1/16) and the sandwich E_-/v - L in [|E_Eul|/(2v), |E_Eul|/v]")
     print("  Delta | L (LP) | L (ramped) | ramp rel | E_-/v at 0.001 | E_-/v at 0.01 | |E_Eul|/v at 0.01 | E_-/v - L at 0.01")
