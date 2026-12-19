@@ -447,3 +447,27 @@ the only root finder; a different method (collocation) was not tried.
 - S5, S6 and S7 had no firing mutation until PA2 (section 11); they were added after the search, with no change to
   a threshold or to any stored result.
 - PH2 and PF2 fired and are unresolved beyond section 9; the H2 start and the X1 prediction were corrected in section 9.
+
+## Coordinator's review
+
+Under review: `wip/i47-o11-css` at f040ed3, raw `I47-rpi5` at 6175c5ff2. Every commit is the project's normal identity.
+The branch changes only `notes/lorentzian_css/` (the copied choptuik-large-d modules carry their provenance and sha256)
+and the dated update in `notes/critical_ghost.md`. The design commit e2460b8 (13:44) precedes the first control run
+(raw 7195a9252 at 14:18).
+
+- **Rerun on the Mac.** `python3 o11_lateral.py --selftest` exits 0, 11 of 11, with the Pi's values to roundoff (largest
+  difference 3.7e-15 in P4, 1e-13 relative in H1, H2 and N1). `--mutate=nu_ghost` exits 1 and fires the same six
+  controls as on the Pi (E2, P1, P4, H1, H2, N1).
+- **The failed counter controls reproduce.** `python3 o11_pert.py --selftest` exits 1 on the Mac (290 s) with PH2 =
+  20.0000 (expected 4) and PF2 = 5.0000 (expected 2), as on the Pi. PH1 and PF1 pass with the Pi's errors.
+- **Ruling on going on after PH2 and PF2.** Acceptable. The rule stops the work that depends on a failed control. The
+  search and its acceptance tests S1–S8 do not call the counter, and their own controls (the lateral selftest, H2, PA,
+  PA2) pass. The counter stays untrusted until its cause is known: no mode count from it is quoted, and #48, which needs
+  it, waits on the follow-up that settles it. PH4 (the unchanged choptuik-large-d code also winds 20) points at the
+  declaration of 4 for that box rather than the adaptation, but that is not shown.
+- **Order of record.** §10 (pass 2) was committed after the pass-2 pilot and launch, so pass 2 is not a pre-declared run.
+  S5–S7 got firing mutations only after the search (PA2), with no threshold or stored result changed. Neither changes
+  the verdict: no end passes S2, and S2 is shown able to fail (PA's `--shift` gives S2 = 3.1e-3, declared in §10 and
+  run with pass 2).
+- **Commit titles.** 36ca2f9 (73 characters) and 5dd66b1 (74) are over the 72-character limit.
+- Follow-ups: recommended tasks 1 to 3 are filed; task 4 is #48, now depending on task 1; task 5 is not needed.
