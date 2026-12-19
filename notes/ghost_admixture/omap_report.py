@@ -7,6 +7,7 @@
     python3 omap_report.py flat                     c in W_G/W_N(t=0, flat) = c (B/p)^2 for the two Gaussians
     python3 omap_report.py hccond PATH.jsonl [...]  |hc| as a multiple of eps x the largest term of W_N - W_G - w(R_h)
     python3 omap_report.py hccond --mutate=ghostsign_ham [--dx=2e-3]   the same on K5's four runs with a mutation
+    python3 omap_report.py signs DIR                T_++ signs of the map at 0.9/0.99/0.999, the U runs, every negative reading
 
 Classes are recomputed from the stored runs by omap.classify; nothing is read from a stored class.
 """
@@ -128,7 +129,60 @@ def table_hccond(paths, mutate, dx):
               f"  (p={w[0]:g}, thr {w[2]['thr']:g}, t={w[2]['t']:.2e})")
 
 
+def table_signs(d):
+    """T_++ signs of every readable snapshot of the map files DIR/B<B>_dx<dx>.jsonl (the CFL files are not read)."""
+    import re
+    files = sorted((f for f in glob.glob(os.path.join(d, "B*_dx*.jsonl")) if re.fullmatch(r"B[0-9.]+_dx[0-9e.-]+\.jsonl", os.path.basename(f))),
+                   key=lambda f: (float(os.path.basename(f)[1:].split("_")[0]), -float(os.path.basename(f).split("_dx")[1][:-6])))
+    cnt, sign, upat, neg, ncls = {}, {}, {}, [], {}
+    for f in files:
+        cfg, runs = load(f)
+        B, dx, t_end = cfg["B"], cfg["cfg"]["dx"], cfg["cfg"]["t_end"]
+        for p in sorted(runs):
+            r = runs[p]
+            c = omap.classify(r, t_end)
+            ncls[c["cls"]] = ncls.get(c["cls"], 0) + 1
+            pat = ""
+            for k in (1, 2, 3):
+                h = r["hz"][k]
+                if not omap.readable(h):
+                    pat += "."
+                    continue
+                s = "+" if h["tpp"] > 0 else "-" if h["tpp"] < 0 else "0"
+                pat += s
+                sign[(omap.THR[k], s)] = sign.get((omap.THR[k], s), 0) + 1
+                if s != "+":
+                    neg.append((B, dx, p, c["cls"], h, r["hz"][1]))
+            if c["cls"] == "U":
+                e = upat.setdefault((B, dx, pat), [0, 1e99, -1e99, 1e99, -1e99])
+                e[0] += 1
+                e[1], e[2] = min(e[1], p), max(e[2], p)
+                h = r["hz"][3]
+                if omap.readable(h):
+                    e[3], e[4] = min(e[3], h["tpp"]), max(e[4], h["tpp"])
+    print("runs by class (both dx, grid and bisection): " + ", ".join(f"{k} {v}" for k, v in sorted(ncls.items())) + f"; total {sum(ncls.values())}")
+    print("\n| threshold | T_++ > 0 | T_++ < 0 | T_++ = 0 |\n|---|---|---|---|")
+    for t in omap.THR[1:]:
+        print(f"| {t:g} | {sign.get((t, '+'), 0)} | {sign.get((t, '-'), 0)} | {sign.get((t, '0'), 0)} |")
+    print("\nU runs: signs at 0.9 0.99 0.999 ('.' = no readable snapshot)\n")
+    print("| B | dx | signs | runs | p range | T_++ at 0.999, min | T_++ at 0.999, max |\n|---|---|---|---|---|---|---|")
+    for (B, dx, pat), e in sorted(upat.items(), key=lambda kv: (kv[0][0], -kv[0][1], kv[0][2])):
+        rng = "-" if e[3] > 1e90 else f"{e[3]:.3e} | {e[4]:.3e}"
+        print(f"| {B:g} | {dx:g} | {pat} | {e[0]} | {e[1]:.6g} ... {e[2]:.6g} | " + (rng if e[3] < 1e90 else "- | -") + " |")
+    print("\nEvery readable snapshot with T_++ <= 0 that is not at 0.999 (R_h and W in code units; T_++ at 0.9 of the same run)\n")
+    print("| B | dx | p | class | thr | R_h | cell | a(R_h) | W_N | W_G | w(R_h) | T_++,N | T_++,G | T_++ | T_++/(\\|N\\|+\\|G\\|) | W_G/w | \\|hc\\| | T_++ at 0.9 |")
+    print("|" + "---|" * 18)
+    for B, dx, p, cl, h, h9 in neg:
+        if h["thr"] == 0.999:
+            continue
+        print(f"| {B:g} | {dx:g} | {p!r} | {cl} | {h['thr']:g} | {h['Rh']:.4f} | {h['ih']} | {h['aR']:.1f} | {h['WN']:.1f} | {h['WG']:.1f} | {h['wR']:.3f} "
+              f"| {h['tpp_n']:.3e} | {h['tpp_g']:.3e} | {h['tpp']:.3e} | {h['tpp_rel']:.4f} | {h['ratio']:.2f} | {abs(h['hc']):.1e} | {h9['tpp']:.4f} |")
+
+
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "signs":
+        table_signs(sys.argv[2])
+        return
     if len(sys.argv) >= 2 and sys.argv[1] == "hccond":
         o = dict(a[2:].split("=", 1) for a in sys.argv[2:] if a.startswith("--") and "=" in a)
         table_hccond([a for a in sys.argv[2:] if not a.startswith("--")], o.get("mutate"), float(o.get("dx", 2e-3)))
