@@ -94,17 +94,21 @@ status 15 (unknown). Neither changes a pass threshold.
 ## The reported profile
 
 From the optimum, **Ramped** builds a C² profile: each interior knot's slope jump becomes a linear ramp of g′ over
-[xₖ − e, xₖ + e], e = ρ × (smaller neighbouring cell), ρ = 1/16. That ramp keeps g unchanged outside it. At each end g′ is
-piecewise linear on two halves of total width 2ρh (h the end cell), 0 → p → (interior value) at R₁ and (interior value) →
-p → 0 at R₂, with the middle value p chosen so that ∫g′ over the ramp equals the original; g is then unchanged outside
-the end ramps and g(R₂) = 0 exactly. (The version committed first solved the width of one linear right ramp to restore
-g(R₂) = 0. It failed at Δ = 1.8, N = 256, where the optimum has almost no kink at R₂ and the width needed was 0.31, 10³
-times the last cell; the area-neutral ends replaced it. The pass thresholds are unchanged.) The profile is scaled so that
-n(R₁) = ½ exactly (scale factor reported, within 3·10⁻⁴ of 1 in the pilots).
+[xₖ − e, xₖ + e], e = ρ × (smaller neighbouring cell), ρ = 1/16. That ramp keeps g unchanged outside it. At R₁, g′ rises
+linearly from 0 over [R₁, R₁ + 2e₀]; at R₂ it falls linearly to 0 over [R₂ − w, R₂] with w = 2ρ × (last cell). The two end
+ramps leave g(R₂) off by a small amount ε, and a hat added to g′ inside the cell with the lowest midpoint value (area −ε,
+so g is unchanged elsewhere except for a shift of size ε after that cell) restores g(R₂) = 0 exactly. (The version
+committed first solved the width of the right ramp so that g(R₂) = 0. It failed at Δ = 1.8, N = 256, where the optimum has
+almost no kink at R₂ and the width needed was 0.31, about 10³ times the last cell. A second version made both end ramps
+area-neutral with an overshoot; that doubles the total variation of g′ at the ends, and L was 49 % high at Δ = 0.05.)
+The pass thresholds are unchanged. The profile is scaled so that n(R₁) = ½ exactly (scale factor reported, within 3·10⁻⁴ of 1 in the pilots).
 n, n′, n″ are continuous and n‴ is piecewise constant, as the task requires. This profile's L is computed from the same
 formula, and its E₋ at v = 0.001 and 0.01 comes from natario.py's `fields_nat`, `volume_integrals` and `minus_density`
 with the radial nodes replaced by Gauss nodes on each ramp piece (a patch of `AB.radial_nodes` in this process; the file
 is not edited).
+The nodes are 32 per ramp piece for E₋ and 64 for L. In the table the sandwich is evaluated with ½∫|J|/v from the same
+nodes as E₋; a first version used L from another rule and showed a 12 % violation of the lower bound at Δ = 1.8, which was
+the difference between the rules (L at 8, 16, 32, 64 nodes per piece: 0.0831064, 0.0831080, 0.0831101, 0.0831103).
 
 ## Widths
 
