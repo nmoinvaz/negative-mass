@@ -20,6 +20,12 @@ evolutions and wall time summed over the stored runs
 | 0.99 | 864 | 6 | 0 |
 | 0.999 | 220 | 49 | 0 |
 
+| threshold | T_-- > 0 | T_-- < 0 | T_-- = 0 | max W_G/w(R_h) |
+|---|---|---|---|---|
+| 0.9 | 869 | 274 | 0 | 30926.4 |
+| 0.99 | 727 | 143 | 0 | 27612.7 |
+| 0.999 | 198 | 71 | 0 | 581.18 |
+
 U runs: signs at 0.9 0.99 0.999 ('.' = no readable snapshot)
 
 | B | dx | signs | runs | p range | T_++ at 0.999, min | T_++ at 0.999, max |

@@ -8,6 +8,7 @@
     python3 omap_report.py hccond PATH.jsonl [...]  |hc| as a multiple of eps x the largest term of W_N - W_G - w(R_h)
     python3 omap_report.py hccond --mutate=ghostsign_ham [--dx=2e-3]   the same on K5's four runs with a mutation
     python3 omap_report.py signs DIR                T_++ signs of the map at 0.9/0.99/0.999, the U runs, every negative reading
+    python3 omap_report.py edges BOUNDARIES.csv     first D to non-D edge per B against the boost hyperbola, upper H|F edge shift
 
 Classes are recomputed from the stored runs by omap.classify; nothing is read from a stored class.
 """
@@ -135,6 +136,7 @@ def table_signs(d):
     files = sorted((f for f in glob.glob(os.path.join(d, "B*_dx*.jsonl")) if re.fullmatch(r"B[0-9.]+_dx[0-9e.-]+\.jsonl", os.path.basename(f))),
                    key=lambda f: (float(os.path.basename(f)[1:].split("_")[0]), -float(os.path.basename(f).split("_dx")[1][:-6])))
     sign, upat, neg, ncls, grid, cost = {}, {}, [], {}, {}, {}
+    tm, wgmax = {}, {}
     for f in files:
         cfg, runs = load(f)
         B, dx, t_end = cfg["B"], cfg["cfg"]["dx"], cfg["cfg"]["t_end"]
@@ -155,6 +157,9 @@ def table_signs(d):
                 s = "+" if h["tpp"] > 0 else "-" if h["tpp"] < 0 else "0"
                 pat += s
                 sign[(omap.THR[k], s)] = sign.get((omap.THR[k], s), 0) + 1
+                m = "+" if h["tmm"] > 0 else "-" if h["tmm"] < 0 else "0"
+                tm[(omap.THR[k], m)] = tm.get((omap.THR[k], m), 0) + 1
+                wgmax[omap.THR[k]] = max(wgmax.get(omap.THR[k], 0.0), h["ratio"])
                 if s != "+":
                     neg.append((B, dx, p, c["cls"], h, r["hz"][1]))
             if c["cls"] == "U":
@@ -176,6 +181,9 @@ def table_signs(d):
     print("\n| threshold | T_++ > 0 | T_++ < 0 | T_++ = 0 |\n|---|---|---|---|")
     for t in omap.THR[1:]:
         print(f"| {t:g} | {sign.get((t, '+'), 0)} | {sign.get((t, '-'), 0)} | {sign.get((t, '0'), 0)} |")
+    print("\n| threshold | T_-- > 0 | T_-- < 0 | T_-- = 0 | max W_G/w(R_h) |\n|---|---|---|---|---|")
+    for t in omap.THR[1:]:
+        print(f"| {t:g} | {tm.get((t, '+'), 0)} | {tm.get((t, '-'), 0)} | {tm.get((t, '0'), 0)} | {wgmax.get(t, 0.0):.6g} |")
     print("\nU runs: signs at 0.9 0.99 0.999 ('.' = no readable snapshot)\n")
     print("| B | dx | signs | runs | p range | T_++ at 0.999, min | T_++ at 0.999, max |\n|---|---|---|---|---|---|---|")
     for (B, dx, pat), e in sorted(upat.items(), key=lambda kv: (kv[0][0], -kv[0][1], kv[0][2])):
@@ -191,7 +199,50 @@ def table_signs(d):
               f"| {h['tpp_n']:.3e} | {h['tpp_g']:.3e} | {h['tpp']:.3e} | {h['tpp_rel']:.4f} | {h['ratio']:.2f} | {abs(h['hc']):.1e} | {h9['tpp']:.4f} |")
 
 
+def table_edges(path):
+    import csv
+    rows = list(csv.DictReader(open(path)))
+    mid = lambda r: (float(r["p_lo"]) + float(r["p_hi"])) / 2
+    bs = sorted({float(r["B"]) for r in rows})
+    p0 = next(mid(r) for r in rows if float(r["B"]) == 0 and r["dx"] == "dx_c" and r["lower"] == "D")
+    print("first edge that leaves D: bracket midpoints, relative widths, and the hyperbola sqrt(p0^2 + B^2) of the boost family\n")
+    print("| B | pair | p* dx_c | width dx_c | p* dx_f | width dx_f | (p*_f - p*_c)/p*_c | hyperbola | p*_c / hyperbola |\n|---|---|---|---|---|---|---|---|---|")
+    for b in bs:
+        for lo, up in sorted({(r["lower"], r["upper"]) for r in rows if float(r["B"]) == b and r["lower"] == "D"}):
+            e = {r["dx"]: r for r in rows if float(r["B"]) == b and (r["lower"], r["upper"]) == (lo, up)}
+            if len(e) < 2:
+                continue
+            c, f = e["dx_c"], e["dx_f"]
+            hy = (p0 * p0 + b * b) ** 0.5
+            print(f"| {b:g} | {lo}|{up} | {mid(c):.6f} | {float(c['rel_width']):.2e} | {mid(f):.6f} | {float(f['rel_width']):.2e} "
+                  f"| {100 * (mid(f) / mid(c) - 1):+.4f}% | {hy:.4f} | {mid(c) / hy:.3f} |")
+    print("\nlast H|F edge above p = 1.5 (an F1 band: the step falls below the floor, no snapshot at 0.99)\n")
+    print("| B | p* dx_c | width dx_c | p* dx_f | width dx_f | shift of the midpoint |\n|---|---|---|---|---|---|")
+    for b in bs:
+        e = {}
+        for r in rows:
+            if float(r["B"]) == b and r["lower"] == "H" and r["upper"] == "F" and mid(r) > 1.5:
+                e[r["dx"]] = r
+        if len(e) == 2:
+            c, f = e["dx_c"], e["dx_f"]
+            print(f"| {b:g} | {mid(c):.5f} | {float(c['rel_width']):.2e} | {mid(f):.5f} | {float(f['rel_width']):.2e} | {100 * (mid(f) / mid(c) - 1):+.2f}% |")
+    kinds = {}
+    for r in rows:
+        k = r["lower"] + "|" + r["upper"]
+        t = kinds.setdefault(k, [0, 0])
+        t[0] += 1
+        t[1] += int(r["agrees"])
+    print("\nboundaries by class pair (both dx), and how many agree by the rule of section 5\n")
+    print("| pair | listed | agree |\n|---|---|---|")
+    for k, (n, a) in sorted(kinds.items()):
+        print(f"| {k} | {n} | {a} |")
+    print(f"| all | {sum(v[0] for v in kinds.values())} | {sum(v[1] for v in kinds.values())} |")
+
+
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "edges":
+        table_edges(sys.argv[2])
+        return
     if len(sys.argv) >= 2 and sys.argv[1] == "signs":
         table_signs(sys.argv[2])
         return
