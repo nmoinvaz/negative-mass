@@ -5,6 +5,8 @@
     python3 omap_report.py runs PATH.jsonl [...]    one line per stored run (class, status, peak, T_++ and T_-- at each threshold)
     python3 omap_report.py devmd DIR [--dx=2e-3]    markdown table of the dev scan: first D|non-D boundary per B, class counts
     python3 omap_report.py flat                     c in W_G/W_N(t=0, flat) = c (B/p)^2 for the two Gaussians
+    python3 omap_report.py hccond PATH.jsonl [...]  |hc| as a multiple of eps x the largest term of W_N - W_G - w(R_h)
+    python3 omap_report.py hccond --mutate=ghostsign_ham [--dx=2e-3]   the same on K5's four runs with a mutation
 
 Classes are recomputed from the stored runs by omap.classify; nothing is read from a stored class.
 """
@@ -97,7 +99,40 @@ def flat_coefficient():
     print(f"W_G/W_N(t=0, flat) = {e['ratio_flat']:.6f} (B/p)^2")
 
 
+EPS = 2.0 ** -52
+
+
+def cond_hc(h):
+    """|W_N - W_G - w(R_h)| in units of eps x max(W_N, W_G): what the cancellation alone can cost."""
+    return abs(h["hc"]) * h["wR"] / (EPS * max(h["WN"], h["WG"]))
+
+
+def table_hccond(paths, mutate, dx):
+    if mutate:
+        recs = [omap.Evaluator(B, omap.make_cfg(dx, mutate=mutate, rg=3.0, dg=1.0), None)(p, "k5")
+                for B, p in ((0.5, 0.559017), (1.0, 1.030776), (1.0, 1.280625), (2.0, 2.015564))]
+        sets = [(f"K5 runs, dx={dx:g}, {mutate}", recs)]
+    else:
+        sets = []
+        for path in paths:
+            with open(path) as f:
+                lines = [json.loads(x) for x in f if x.strip()]
+            sets.append((os.path.basename(path), [r for r in lines[1:] if r.get("kind") == "eval"]))
+    print(f"{'file':<28} {'n':>4} {'worst |hc|':>11} {'over 1e-9':>9} {'worst in eps*Wmax':>18} {'W_G/w there':>12}")
+    for label, recs in sets:
+        hs = [(r["p"], k, h) for r in recs for k, h in enumerate(r["hz"]) if omap.readable(h)]
+        w = max(hs, key=lambda x: cond_hc(x[2]))
+        over = sum(abs(h["hc"]) > 1e-9 for _, _, h in hs)
+        worst_abs = max(abs(h["hc"]) for _, _, h in hs)
+        print(f"{label:<28} {len(hs):>4} {worst_abs:>11.2e} {over:>9} {cond_hc(w[2]):>18.2f} {w[2]['ratio']:>12.3e}"
+              f"  (p={w[0]:g}, thr {w[2]['thr']:g}, t={w[2]['t']:.2e})")
+
+
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "hccond":
+        o = dict(a[2:].split("=", 1) for a in sys.argv[2:] if a.startswith("--") and "=" in a)
+        table_hccond([a for a in sys.argv[2:] if not a.startswith("--")], o.get("mutate"), float(o.get("dx", 2e-3)))
+        return
     if len(sys.argv) < 2 or sys.argv[1] not in ("dev", "runs", "devmd", "flat"):
         print(__doc__)
         sys.exit(2)
