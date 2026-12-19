@@ -134,7 +134,7 @@ def table_signs(d):
     import re
     files = sorted((f for f in glob.glob(os.path.join(d, "B*_dx*.jsonl")) if re.fullmatch(r"B[0-9.]+_dx[0-9e.-]+\.jsonl", os.path.basename(f))),
                    key=lambda f: (float(os.path.basename(f)[1:].split("_")[0]), -float(os.path.basename(f).split("_dx")[1][:-6])))
-    cnt, sign, upat, neg, ncls = {}, {}, {}, [], {}
+    sign, upat, neg, ncls, grid, cost = {}, {}, [], {}, {}, {}
     for f in files:
         cfg, runs = load(f)
         B, dx, t_end = cfg["B"], cfg["cfg"]["dx"], cfg["cfg"]["t_end"]
@@ -142,6 +142,10 @@ def table_signs(d):
             r = runs[p]
             c = omap.classify(r, t_end)
             ncls[c["cls"]] = ncls.get(c["cls"], 0) + 1
+            cost[dx] = [cost.get(dx, [0, 0.0])[0] + 1, cost.get(dx, [0, 0.0])[1] + r["wall"]]
+            if r["stage"] == "grid":
+                k = (dx, c["sub"] or c["cls"])
+                grid[k] = grid.get(k, 0) + 1
             pat = ""
             for k in (1, 2, 3):
                 h = r["hz"][k]
@@ -161,6 +165,14 @@ def table_signs(d):
                 if omap.readable(h):
                     e[3], e[4] = min(e[3], h["tpp"]), max(e[4], h["tpp"])
     print("runs by class (both dx, grid and bisection): " + ", ".join(f"{k} {v}" for k, v in sorted(ncls.items())) + f"; total {sum(ncls.values())}")
+    print("\ngrid points by class and F sub-case (F1 status 2 without a 0.99 snapshot, F2 status 1 without one, F3 status 3, F4 non-finite, F5 status 0 not dispersed)\n")
+    names = sorted({k[1] for k in grid})
+    print("| dx | " + " | ".join(names) + " | total |\n|" + "---|" * (len(names) + 2))
+    for dx in sorted({k[0] for k in grid}, reverse=True):
+        print(f"| {dx:g} | " + " | ".join(str(grid.get((dx, n), 0)) for n in names) + f" | {sum(grid.get((dx, n), 0) for n in names)} |")
+    print("\nevolutions and wall time summed over the stored runs\n\n| dx | evolutions | wall (h) |\n|---|---|---|")
+    for dx in sorted(cost, reverse=True):
+        print(f"| {dx:g} | {cost[dx][0]} | {cost[dx][1] / 3600:.2f} |")
     print("\n| threshold | T_++ > 0 | T_++ < 0 | T_++ = 0 |\n|---|---|---|---|")
     for t in omap.THR[1:]:
         print(f"| {t:g} | {sign.get((t, '+'), 0)} | {sign.get((t, '-'), 0)} | {sign.get((t, '0'), 0)} |")

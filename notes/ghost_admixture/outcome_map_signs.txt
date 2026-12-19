@@ -1,5 +1,19 @@
 runs by class (both dx, grid and bisection): D 315, F 361, H 815, U 55; total 1546
 
+grid points by class and F sub-case (F1 status 2 without a 0.99 snapshot, F2 status 1 without one, F3 status 3, F4 non-finite, F5 status 0 not dispersed)
+
+| dx | D | F1 | F2 | F5 | H | U | total |
+|---|---|---|---|---|---|---|---|
+| 0.0002 | 58 | 20 | 16 | 2 | 129 | 3 | 228 |
+| 0.0001 | 58 | 20 | 15 | 2 | 131 | 2 | 228 |
+
+evolutions and wall time summed over the stored runs
+
+| dx | evolutions | wall (h) |
+|---|---|---|
+| 0.0002 | 790 | 6.56 |
+| 0.0001 | 756 | 13.87 |
+
 | threshold | T_++ > 0 | T_++ < 0 | T_++ = 0 |
 |---|---|---|---|
 | 0.9 | 1143 | 0 | 0 |
