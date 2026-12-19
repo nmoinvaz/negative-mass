@@ -51,6 +51,15 @@ def table_dev(d, dx):
             print(f"  W/U at p = {neg}")
 
 
+def f_reading(r):
+    """For an F run, the sign of T_++ at the highest readable snapshot of 0.99, 0.9, 0.5. A reading only, never a class."""
+    for k in (2, 1, 0):
+        h = r["hz"][k]
+        if omap.readable(h):
+            return f"  reading: T++ {'+' if h['tpp'] > 0 else '-' if h['tpp'] < 0 else '0'} at {omap.THR[k]}"
+    return "  reading: none"
+
+
 def table_runs(paths):
     for path in paths:
         cfg, runs = load(path)
@@ -59,7 +68,8 @@ def table_runs(paths):
             r = runs[p]
             c = omap.classify(r, t_end)
             tpp = " ".join(f"{h['thr']}:{h['tpp']:.3e}/{h['tmm']:.3e}" if h else f"-" for h in r["hz"][1:])
-            print(f"B {r['B']:g} p {p!r} {c['cls']} status {r['status']} peak {r['peak']:.5f} T++/T-- {tpp}")
+            print(f"B {r['B']:g} p {p!r} {c['cls']} status {r['status']} peak {r['peak']:.5f} T++/T-- {tpp}"
+                  f"{f_reading(r) if c['cls'] == 'F' else ''}")
 
 
 def table_devmd(d, dx):
