@@ -4,6 +4,7 @@
     python3 omap.py job  --B=0.04 --dx=4e-4 --ps=0.1,0.2,0.3 --out=PATH.jsonl [--tol=1e-5] [--tolf=1e-3] [--cap=120] [--cfl=0.3]
     python3 omap.py one  --B=0.04 --p=0.2 --dx=4e-4 [--cfl=0.3] [--out=PATH.jsonl]
     python3 omap.py cls  PATH.jsonl [PATH2.jsonl ...]       (classes of the stored runs, from the rules below)
+    python3 omap.py grid                                      (the grid of record: GRID_B, GRID_P)
     --proportional (job, one): the ghost profile is the normal one (centre 3, width 1), the planted boost family K1.
     --mutate=NAME: an admix.py mutation (job, one); classifier mutations are in check_omap.py.
 
@@ -45,6 +46,8 @@ PEAK_MAX = 0.99              # a run with status 0 and peak max m at or above th
 MEND_MAX = 0.3               # a run with status 0 and last sampled max m at or above this is F
 A_MAX = 1e4                  # the march stores a = 1e6 beyond the first cell with m >= 0.999999; real cells have a <= 1e3
 LG_PER_DX = 125.0
+GRID_B = (0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0, 1.2, 1.5, 2.0)
+GRID_P = (0.1, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.8, 0.9, 1.0, 1.2, 1.5, 2.0, 2.5)
 TOL = 1e-5                   # relative width of a bisected class boundary
 TOL_F = 1e-3                 # the same for an F|H or F|U pair (an edge of the band where the code cannot read T_++)
 CAP = 120                    # refine evolutions per job
@@ -257,9 +260,13 @@ def run_cls(paths):
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("job", "one", "cls"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("job", "one", "cls", "grid"):
         print(__doc__)
         sys.exit(2)
+    if sys.argv[1] == "grid":
+        print("B", ",".join(f"{b:g}" for b in GRID_B))
+        print("p", ",".join(f"{p:g}" for p in GRID_P))
+        return
     if sys.argv[1] == "cls":
         run_cls(sys.argv[2:])
         return
