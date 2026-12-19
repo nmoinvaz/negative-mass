@@ -265,6 +265,15 @@ phantom low-ω side, and no unstable radial mode.
     carry one (`crossing.py` rows carry none).
     This is a spread between two grid densities of the same code: it shows that no pair of roots hides between the
     stored grid points of these rows, not that D is right.
+  - **Coordinator's review (2026-12-18).** Branch `wip/i56-root-grids` at 289ddf1 (one commit, the normal identity,
+    this update only), raw `I56-rpi5` at 6143f4dd8. The ten commands (`jobs.txt` there) are the pilot and the nine
+    fixed in #56 before it was assigned, so no design commit was needed. Rerun on the Mac from `phase2/radial`:
+    `python3 scan_canonical.py -1 0.925,0.9275,0.93,0.9325,0.935 --nneg=80 --npos=80` (212 s) writes a log identical to
+    the Pi's `fine_m_5x.log`, and `python3 cmp_scans.py fine_m.txt <that log> --selftest` passes 5 of 5 rows with its
+    self-test (a dropped root) firing. The json roots differ from the Pi's by at most 1.1e-13 absolute, the size of
+    brentq's xtol, and the backgrounds by 1e-12 relative (another machine and Python stack). Recommended task 3, a
+    root below −0.2 in the strongfield rows, is filed: continuity in α does not exclude one for the phantom rows,
+    whose spectrum can be complex, so a pair could reach the real axis below the window.
   - The grids are log-dense near 0, where the sign question lives. **Negative σ² can still be missed only if an
     even number of roots sits between grid points.** The stronger statement for the campaign stars, "no root on
     [−4, 0)", comes from 40 log-spaced points plus the FD spectrum.
