@@ -122,14 +122,14 @@ every check to be named by a mutation. Thresholds are fixed here, before any run
 | sym | C_J3, C_J4 | J = 0 by 3+1 and by G_ab | symbolic zero |
 | sym | C_NUM | numeric (r, u) forms = lambdified Cartesian forms, wall and tail points | 1e-12 relative |
 | sym | C_PROF | g, g′, g″, g‴ against 30-digit differentiation, three widths | 1e-9 relative |
-| sym | C_JOIN | g = 1 below R₁, c/r³ above R₂, jets 0 to 3 continuous at R₁, R₂ | 1e-10 |
+| sym | C_JOIN | g = 1 below R₁, c/r³ above R₂, jets 0 to 3 at R₁ ± ε and R₂ ± ε against the exact values [1, 0, 0, 0] and the tail's analytic jets, ε = 1e-9 Δ | 1e-12 absolute below, 1e-12 relative above |
 | sym | C_WIDTH | k_S, R₁, R₂ against the table above; Δ_w of s′ by quadrature | 1e-9 |
 | adm | C_ADM | E = 0, max P(r) at r = 0.5, 0.9, 1.0, 1.1, 2, 8 (v = 1), against max\|K\| r² | 1e-9 relative |
 | adm | C_SCHW, C_BY | Schwarzschild E = m ψ(R)³, Bowen–York P (as in #66) | 1e-6, 1e-10 |
 | energy | C_QUADT | tail quadrature against item 8 (planted, exact) | 1e-8 relative |
 | energy | C_REPRO | this quadrature on Natário's fields reproduces `natario_output.txt` E₋, E_Eul | 1e-5 relative, 28 rows |
 | energy | C_OMEGA | Natário E_Eul = −(1/32π)∫|∇×X|² dV, ∇×X by sympy from his X (planted, item 4) | 1e-6 relative |
-| energy | C_SPL0 | at J = 0, μ₋ = (−μ)₊ at every node, and natario's minimal split is used | 1e-14 |
+| energy | C_SPL0 | at J = 0, μ₋ = (−μ)₊ at every node (1e-14), and E₋ with the finite-difference J differs from E₋ with (−μ)₊ by no more than the Lipschitz bound ½∫\|J_fd\| dV / E₋ (item 5) | 1e-14, and the bound |
 | energy | C_FDJN | finite-difference J of Natário's K = his closed-form J (planted J ≠ 0) | 1e-6 of max\|J\| |
 | energy | C_FDJ0 | finite-difference J of this drive vanishes, all σ | 1e-6 of max\|∂K\| |
 | energy | C_ENUL | ∫μ dV = 0 (item 4) | 1e-7 of ∫\|μ\| dV |
@@ -140,11 +140,11 @@ every check to be named by a mutation. Thresholds are fixed here, before any run
 | kappa | C_KAP | κ_K by the radial formula and by 3D quadrature of ‖tr K‖_{L³} | 1e-8 relative |
 | kappa | C_L3 | the L³ routine on tr K = a exp(−r²), exact ‖·‖₃³ = a³ π^{3/2}/3^{3/2} (planted) | 1e-10 relative |
 | identity | C_PORT | ported solver reproduces #58's (Alcubierre, σR = 2, v = 0.5, L = 8, N = 64) | 1e-9, same iterations |
-| identity | C_NATID | #66's identity on Natário (σR = 4, v = 0.5, L = 5, N = 128, N = 96 in `--quick`; e₁, e₊, e₋), \|G + ∫T\| over G + \|ξ₀\|∫\|J\| | 1e-8 |
+| identity | C_NATID | #66's identity on Natário (σR = 4, v = 0.5, L = 5, N = 128 in every mode; e₁, e₊, e₋), \|G + ∫T\| over G + \|ξ₀\|∫\|J\| | 1e-8 |
 | identity | C_ITER | ε ≠ ε₀: iterations ≥ 3 and ‖ε − ε₀‖_rms > 1e-3 ‖K‖_rms | strict |
 | identity | C_RES | \|D̃ε\| at the solver's tolerance, relative to \|B(ε₀)\| (the solver's `res`) | 1e-8 |
 | identity | C_WIT | \|G + ∫T\| / G at the finest grid of each case (G ~ v⁴, so this is a strict scale; the same residual over G + ∫\|μ\| dV is printed beside it), e₁ and, where run, e₊, e₋ | 1e-3 |
-| identity | C_FIRST | ‖ψ‖ / ‖½X_jγ^jγ⁰ε₀‖ − 1 at v = 0.01 and v = 0.005, σR = 4, N = 64 (item 9; the unit norm of γ^jγ⁰ε₀ is tested in the script first) | < 0.1 at 0.01, and the miss at 0.005 is below 0.6 times the miss at 0.01 |
+| identity | C_FIRST | ‖ψ‖ / ‖½X_jγ^jγ⁰ε₀‖ − 1 at v = 0.01 and v = 0.005, σR = 4, L = 4, N = 128 (96 in `--quick`) (item 9; the unit norm of γ^jγ⁰ε₀ is tested in the script first) | < 0.1 at 0.01, and the miss at 0.005 is below 0.6 times the miss at 0.01 |
 | identity | C_GEUL | grid ∑μ dV = 0 (g_id), finest grid | 1e-5 of ∑\|μ\| dV |
 | identity | C_GEM | grid E₋ of g_id = its quadrature | 1e-3 relative |
 
@@ -188,9 +188,11 @@ For each σR ∈ {4, 8, 16, 32} and v ∈ {0.001, 0.01, 0.1, 0.5, 1, 2, 5} (Nat�
   with the ratio. The local exponent table.
 - κ_K against 1 and √3, and the v where κ_K = 1 and √3 for each σR (κ_K is linear in v).
 - E and P(r) with their values.
-- The identity for σR = 4 and 8, v = a v₁ with a = 0.25, 0.5, 0.9 (v₁ the κ_K = 1 value of g_id), L = 6, N = 96, 128 and 160 (the
-  grid that fits in memory; the pilot decides), and σR = 16 if N = 192 fits. σR = 32 is not run: Δ = 0.173 needs h ≲ 0.03,
-  N ≳ 400. The table says "not run" there, with the reason.
+- The identity (amended, section 8): σR = 4, v = a v₁ with a = 0.25, 0.5, 0.9 (v₁ the κ_K = 1 value of g_id), L = 4, N = 64, 96, 128
+  (e₁, and e₊, e₋ at a = 0.9), and σR = 8, a = 0.5, L = 3, N = 128, 160. One diagnostic row, σR = 4, a = 0.5, L = 6, N = 96, has the
+  grid spacing h = 0.125 of (L = 4, N = 64) and is shown and not judged. σR = 16 and 32 are not run: Δ = 0.345 and 0.173 need
+  h of about 0.015 and 0.008, N of about 270 and 500 in the smallest box that holds the join, and N = 160 already peaks at 4 GB
+  here. The table says "not run" there, with the reason.
 - The half-width at which E₋(g_id)/E₋(g) is within 1e-3 of 1, from quadrature at r_a = 3, 4, 6, 12.
 
 ## 6. What this does not show
@@ -205,7 +207,65 @@ For each σR ∈ {4, 8, 16, 32} and v ∈ {0.001, 0.01, 0.1, 0.5, 1, 2, 5} (Nat�
 
 ## 7. Runs
 
-Pilot first: σR = 16 (the thinnest wall with a resolved grid), v = 0.9 v₁, N = 160, e₁ only, to time one solve and read memory.
-Detached, `nice -n 10`, `OMP_NUM_THREADS=1`, one process at a time. The pilot is not a result of record. Then
+Pilots first (amended, section 8): σR = 8, a = 0.5, L = 3, N = 160 (`--idcase=8:0.5:160`, the largest grid) and σR = 4, a = 0.9,
+L = 4, N = 128 with e₁, e₊, e₋ (`--idcase=4:0.9:128:full`, the most iterations), to time one solve and read memory. Detached,
+`nice -n 10`, `OMP_NUM_THREADS=1`, one process at a time. The pilots are not results of record. Then
 `python notes/warp/irrotational.py --part=all` and `python notes/warp/irrotational.py --controls` from the repository root,
 each with its HEAD recorded in the raw folder's README.
+
+## 8. Amendments after the first quick runs and before any run of record (2026-12-19)
+
+Nothing below changes a threshold. Each item says what missed, the cause that was found, and what changed. The logs are in the
+raw folder `I91-rpi5` (`quick/`, `probes/`); `probes/probe_output_transcribed.txt` was copied by hand from the terminal, and
+the run of record reproduces its L = 4 rows and the diagnostic row.
+
+**8.1 The first `--part=identity --quick` run missed six checks** (σR = 4, κ_K = 0.5, L = 6, N = 96, h = 2L/N = 0.125;
+`quick/identity_quick1_L6_N96_discrepancies.log`): C_NATID 2.6e-8 (needs 1e-8), C_FIRST 0.0021 at both v, C_RES 1.7e-7, C_WIT
+7.2e-2, C_GEUL 2.9e-4, C_GEM 1.4e-3. The solver port reproduces #58 bit for bit (C_PORT passes), so the solver is not the cause.
+
+**8.2 Cause: the grid spacing h, and nothing else that was varied.**
+
+- C_NATID. `natario_output.txt` prints 2.57e-8 for e₊ and e₋ at N = 96 and 9.2e-12 at N = 128 (σR = 4, v = 0.5, L = 5). The
+  control at N = 96 reproduces that number. The design wrote N = 96 in `--quick` against a threshold that only N = 128 meets.
+  The control now runs N = 128 in every mode (8.4e-12).
+- The identity miss depends on h alone. (L = 4, N = 64) and (L = 6, N = 96) have the same h = 0.125 and give |G + ∫T|/G =
+  7.23e-2 and 7.19e-2, and grid ∫μ/∫|μ| = −2.80e-4 and −2.86e-4. It then falls geometrically with h:
+
+| L | N | h | \|G + ∫T\|/G | grid ∫μ / ∫\|μ\| | \|D̃ε\| / \|B(ε₀)\| |
+|---|---|---|---|---|---|
+| 4 | 64 | 0.1250 | 7.23e-2 | −2.80e-4 | 5.1e-7 |
+| 4 | 96 | 0.0833 | 4.50e-3 | −8.1e-6 | 2.1e-8 |
+| 4 | 128 | 0.0625 | 3.24e-4 | −8.2e-7 | 1.2e-9 |
+| 4 | 160 | 0.0500 | 5.39e-5 | +2.0e-7 | 8.8e-11 |
+| 6 | 96 | 0.1250 | 7.19e-2 | −2.86e-4 | 1.75e-7 |
+| 6 | 128 | 0.0938 | 1.35e-2 | +3.6e-5 | 2.8e-8 |
+| 6 | 160 | 0.0750 | 2.55e-3 | +6.7e-6 | 2.4e-9 |
+
+  The join is C^∞ and not analytic, and the wall (Δ = 1.38 at σR = 4) carries K on a width of a fraction of Δ. The grid
+  ∫μ dV = 0 is a quadrature of a quantity that is exactly zero, and G ~ v⁴ is about 1.5 % of ∫|μ| dV here, so the strict
+  scale of C_WIT (relative to G) reads the quadrature error of the O(v²) terms at 1.5 % of its size. The residual of the solve
+  is not at the iteration tolerance 1e-11 of the design's wording: it falls with h in step with the other terms, and its
+  cause was not isolated further (a candidate, untested, is the zero mode of B(ε) that each Picard step drops).
+- C_FIRST. At L = 6, N = 64 (h = 0.1875) ratio − 1 is −2.10e-3 at v = 0.01 and −2.08e-3 at v = 0.005: a floor that does not
+  depend on v, so the design's second criterion (miss at 0.005 below 0.6 times the miss at 0.01) could not hold; the design
+  had no floor. At L = 4 the misses at N = 64, 96, 128 are 6e-5, 2e-5, 2e-5 at v = 0.01 and the floor is below the v-dependent part.
+
+**8.3 What changed.** The identity cases move to h ≤ 0.0625 for σR = 4: L = 4 with N = 64, 96, 128 (the finest grid is judged),
+ra = 2 and rb = 3.6. The datum is still g_id with ra > R₂ = 1.691. σR = 8 runs at L = 3 (ra = 1.5 > R₂ = 1.345) with N = 128, 160.
+The quick identity case is σR = 4, κ_K = 0.5, L = 4, N = 128 (`quick/identity_quick2_L4_N128.log`: C_WIT 3.2e-4, C_RES 1.2e-9,
+C_GEUL 8.2e-7, C_GEM 2.2e-5, C_FIRST 2.4e-5 and 7.7e-6 at N = 96, C_NATID 8.4e-12, all within the declared thresholds). C_FIRST
+uses L = 4. One diagnostic row (L = 6, N = 96) is run and not judged. C_RES, C_WIT, C_GEUL and C_GEM are judged at the finest
+grid of each judged case only. σR = 16 and 32 identities are not run (section 5).
+
+**8.4 Other misses found while writing the script, all before a run of record.**
+
+- C_JOIN compared jets at R₁ ± 1e-9 Δ for a jump below 1e-10, and the smooth tail's own g⁗ variation (2.5e-8 to 8e-8) is above that.
+  The test was mis-specified. It now compares the jets with the exact values on both sides (row above).
+  The `join` mutation (cubic smoothstep) also fires C_PROF and C_WIDTH, not only C_JOIN.
+- C_ADM gave nan for σR = 32 inside the bubble (K ≡ 0, scale 0) and `max()` dropped it silently. It uses a global K scale there and
+  a non-finite value now fails the check.
+- C_SPL0 compared E₋ with the finite-difference J to E₋ with (−μ)₊ at 1e-9; the finite-difference J carries noise of about 1e-9
+  relative, so the two differ by 2.3e-9 at the first run. The split is ½-Lipschitz in |J| (item 5), so the difference is bounded
+  by ½∫|J_fd| dV / E₋ (4.2e-8 at the quick run, difference 2.3e-9). The 1e-14 node-wise equality at J = 0 is unchanged.
+- C_KAP failed at 1.1e-8 against 1e-8 because |tr K|³ has a kink at u = 0 under one Gauss–Legendre rule. The L³ routine uses two
+  half-interval rules (4.2e-16 now). `--mutate=kap` still fires C_L3 and C_KAP.
