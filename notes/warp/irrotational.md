@@ -225,7 +225,7 @@ the run of record reproduces its L = 4 rows and the diagnostic row.
 
 **8.2 Cause: the grid spacing h, and nothing else that was varied.**
 
-- C_NATID. `natario_output.txt` prints 2.57e-8 for e₊ and e₋ at N = 96 and 9.2e-12 at N = 128 (σR = 4, v = 0.5, L = 5). The
+- C_NATID. `natario_output.txt` prints |G + ∫T|/(G + |ξ₀|∫|J|) = 2.57e-8 for e₊ and e₋ at N = 96 and 8.40e-12 at N = 128 (σR = 4, v = 0.5, L = 5). The
   control at N = 96 reproduces that number. The design wrote N = 96 in `--quick` against a threshold that only N = 128 meets.
   The control now runs N = 128 in every mode (8.4e-12).
 - The identity miss depends on h alone. (L = 4, N = 64) and (L = 6, N = 96) have the same h = 0.125 and give |G + ∫T|/G =
