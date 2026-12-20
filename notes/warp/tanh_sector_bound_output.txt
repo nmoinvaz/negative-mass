@@ -7,6 +7,7 @@ $ python notes/warp/tanh_sector_bound.py
 python 3.14.10, numpy 2.5.4, scipy 1.18.1, sympy 1.14.0, mpmath 1.3.0
 == sym: the identities of the proof, checked symbolically
   [PASS] sym_derivative: f' - sigma (sech^2 sigma(r+R) - sech^2 sigma(r-R)) / (2 tanh sigma R) simplifies to 0
+  [PASS] sym_dsech2: d/dx sech^2 x + 2 sech^2 x (e^2x - 1)/(e^2x + 1) simplifies to 0, the form in the interval derivative
   [PASS] sym_pauli: (sigma.xi)^dagger (sigma.xi) - |xi|^2 I = 0, so |S psi|_2 = |grad psi|_2 by Plancherel
   [PASS] sym_jz_commutes: J_z (sigma.grad psi) - sigma.grad (J_z psi) = 0 on a generic spinor
   [PASS] sym_orbital: J_z = m puts orbital number m - 1/2 on the upper and m + 1/2 on the lower component
@@ -14,10 +15,10 @@ python 3.14.10, numpy 2.5.4, scipy 1.18.1, sympy 1.14.0, mpmath 1.3.0
   [PASS] sym_trig: 1/4 - sin^2 cos^2 - cos^2(2 theta)/4 simplifies to 0, and sin^2 cos^2 at pi/4 is 1/4
   [PASS] sym_tau_rho: tau_1^2 rho^2 = f'^2 r^2 cos^2 sin^2 with tau_1 = -f' cos theta, rho = r sin theta
 == cert_A: A = max r |f'(r)| enclosed by interval branch and bound (mpmath.iv, 25 digits, mean-value form)
-  [PASS] cert_A_2: A in [1.09653826756, 1.09653827104], relative width 3.2e-09 (287 boxes), grid max 1.096538268, tail r > 6 below 5.13e-8
-  [PASS] cert_A_4: A in [2.0319880625, 2.03198806687], relative width 2.2e-09 (319 boxes), grid max 2.031988062, tail r > 6 below 2.04e-16
-  [PASS] cert_A_8: A in [4.01554540092, 4.01554540885], relative width 2.0e-09 (361 boxes), grid max 4.015545400, tail r > 6 below 1.73e-33
-  [PASS] cert_A_16: A in [8.007802355, 8.00780236918], relative width 1.8e-09 (401 boxes), grid max 8.007802355, tail r > 6 below 6.25e-68
+  [PASS] cert_A_2: A in [1.09653826756, 1.09653827104], relative width 3.2e-09 (287 boxes), grid max 1.096538268 at r = 1.1145, tail r > 6 below 5.13e-8
+  [PASS] cert_A_4: A in [2.0319880625, 2.03198806687], relative width 2.2e-09 (319 boxes), grid max 2.031988062 at r = 1.0305, tail r > 6 below 2.04e-16
+  [PASS] cert_A_8: A in [4.01554540092, 4.01554540885], relative width 2.0e-09 (361 boxes), grid max 4.015545400 at r = 1.0078, tail r > 6 below 1.73e-33
+  [PASS] cert_A_16: A in [8.007802355, 8.00780236918], relative width 1.8e-09 (401 boxes), grid max 8.007802355 at r = 1.0020, tail r > 6 below 6.25e-68
 == vc: v_c = 2 sqrt(S) / ||tau_1||_3 with ||tau_1||_3^3 = pi int |f'|^3 r^2 dr, S = 3 (pi/2)^(4/3), two quadratures
   [PASS] vc_2: mpmath 3.74489975868, scipy 3.744899758679 (differ 0.0e+00), file 3.744900 (differ 6.4e-08)
   [PASS] vc_4: mpmath 2.47097067491, scipy 2.470970674909 (differ 1.8e-16), file 2.470971 (differ 1.3e-07)
@@ -129,7 +130,7 @@ python 3.14.10, numpy 2.5.4, scipy 1.18.1, sympy 1.14.0, mpmath 1.3.0
   sigma R = 4: sectors below m0 = 13.5 with no stored value: none
   sigma R = 8: sectors below m0 = 16.5 with no stored value: 11.5, 12.5, 13.5, 14.5, 15.5
   sigma R = 16: sectors below m0 = 18.5 with no stored value: 11.5, 12.5, 13.5, 14.5, 15.5, 16.5, 17.5
-== 34 of 34 checks passed
+== 35 of 35 checks passed
 exit 0
 
 $ python notes/warp/tanh_sector_bound.py --controls
@@ -142,4 +143,5 @@ $ python notes/warp/tanh_sector_bound.py --controls
   [PASS] bump: exit 1, failed data_2; predicted data_2
   [PASS] dropdata: exit 1, failed parse_counts; predicted parse_counts
   [PASS] Acoarse: exit 1, failed cert_A_2 cert_A_4 cert_A_8 cert_A_16; predicted cert_A_2 cert_A_4 cert_A_8 cert_A_16
+  [PASS] gprime: exit 1, failed sym_dsech2 cert_A_2 cert_A_4 cert_A_8 cert_A_16; predicted sym_dsech2 cert_A_2 cert_A_4 cert_A_8 cert_A_16
 exit 0
