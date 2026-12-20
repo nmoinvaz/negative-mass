@@ -1,0 +1,147 @@
+# rpi5-ubuntu, from the repository root, single process at nice 10:
+#   python notes/warp/tanh_sector_bound.py
+#   python notes/warp/tanh_sector_bound.py --controls
+#   python notes/warp/tanh_sector_bound.py --mutate=<name>    (each name of --controls, run inside it)
+
+$ python notes/warp/tanh_sector_bound.py
+python 3.14.10, numpy 2.5.4, scipy 1.18.1, sympy 1.14.0, mpmath 1.3.0
+== sym: the identities of the proof, checked symbolically
+  [PASS] sym_derivative: f' - sigma (sech^2 sigma(r+R) - sech^2 sigma(r-R)) / (2 tanh sigma R) simplifies to 0
+  [PASS] sym_dsech2: d/dx sech^2 x + 2 sech^2 x (e^2x - 1)/(e^2x + 1) simplifies to 0, the form in the interval derivative
+  [PASS] sym_pauli: (sigma.xi)^dagger (sigma.xi) - |xi|^2 I = 0, so |S psi|_2 = |grad psi|_2 by Plancherel
+  [PASS] sym_jz_commutes: J_z (sigma.grad psi) - sigma.grad (J_z psi) = 0 on a generic spinor
+  [PASS] sym_orbital: J_z = m puts orbital number m - 1/2 on the upper and m + 1/2 on the lower component
+  [PASS] sym_lagrange: (x^2+y^2)(|a|^2+|b|^2) - |x b - y a|^2 = |x a + y b|^2 for complex a, b
+  [PASS] sym_trig: 1/4 - sin^2 cos^2 - cos^2(2 theta)/4 simplifies to 0, and sin^2 cos^2 at pi/4 is 1/4
+  [PASS] sym_tau_rho: tau_1^2 rho^2 = f'^2 r^2 cos^2 sin^2 with tau_1 = -f' cos theta, rho = r sin theta
+== cert_A: A = max r |f'(r)| enclosed by interval branch and bound (mpmath.iv, 25 digits, mean-value form)
+  [PASS] cert_A_2: A in [1.09653826756, 1.09653827104], relative width 3.2e-09 (287 boxes), grid max 1.096538268 at r = 1.1145, tail r > 6 below 5.13e-8
+  [PASS] cert_A_4: A in [2.0319880625, 2.03198806687], relative width 2.2e-09 (319 boxes), grid max 2.031988062 at r = 1.0305, tail r > 6 below 2.04e-16
+  [PASS] cert_A_8: A in [4.01554540092, 4.01554540885], relative width 2.0e-09 (361 boxes), grid max 4.015545400 at r = 1.0078, tail r > 6 below 1.73e-33
+  [PASS] cert_A_16: A in [8.007802355, 8.00780236918], relative width 1.8e-09 (401 boxes), grid max 8.007802355 at r = 1.0020, tail r > 6 below 6.25e-68
+== vc: v_c = 2 sqrt(S) / ||tau_1||_3 with ||tau_1||_3^3 = pi int |f'|^3 r^2 dr, S = 3 (pi/2)^(4/3), two quadratures
+  [PASS] vc_2: mpmath 3.74489975868, scipy 3.744899758679 (differ 0.0e+00), file 3.744900 (differ 6.4e-08)
+  [PASS] vc_4: mpmath 2.47097067491, scipy 2.470970674909 (differ 1.8e-16), file 2.470971 (differ 1.3e-07)
+  [PASS] vc_8: mpmath 1.56243374164, scipy 1.562433741638 (differ 0.0e+00), file 1.562434 (differ 1.7e-07)
+  [PASS] vc_16: mpmath 0.985029856015, scipy 0.985029856015 (differ 1.1e-16), file 0.985030 (differ 1.5e-07)
+== pointwise: max over (r, theta) of tau_1^2 rho^2 = f'^2 r^2 cos^2 sin^2 against the claimed constant times A^2
+  [PASS] pointwise_2: grid max 0.300599043 in [0.300598742, 0.300599045] (constant 0.25 times A_lo^2, A_hi^2)
+  [PASS] pointwise_4: grid max 1.032243871 in [1.032242839, 1.032243876] (constant 0.25 times A_lo^2, A_hi^2)
+  [PASS] pointwise_8: grid max 4.031151215 in [4.031147186, 4.031151233] (constant 0.25 times A_lo^2, A_hi^2)
+  [PASS] pointwise_16: grid max 16.031224640 in [16.031208608, 16.031224696] (constant 0.25 times A_lo^2, A_hi^2)
+== hardy: planted extremal trial psi = (u e^{i l phi}, 0), u = exp(-(ln rho + 16)^2/32) exp(-z^2/2): grad energy over (const^2 int |psi|^2/rho^2)
+  [PASS] hardy_planted_1.5: l = 1, const = 1, ratio 1.031250 in [1, 1.031251]
+  [PASS] hardy_planted_2.5: l = 2, const = 2, ratio 1.007813 in [1, 1.007813]
+  [PASS] hardy_planted_10.5: l = 10, const = 10, ratio 1.000313 in [1, 1.000313]
+  [PASS] hardy_planted_-1.5: l = 1, const = 1, ratio 1.031250 in [1, 1.031251]
+== parse: the stored leading |mu| v_c read from the output files
+  [PASS] parse_counts: rows {'main': 22, 'thin': 22, 'highm120': 20, 'highm125': 8} (expected {'main': 22, 'thin': 22, 'highm120': 20, 'highm125': 8}), distinct (sigma R, m) {2: 21, 4: 21, 8: 11, 16: 11} (expected {2: 21, 4: 21, 8: 11, 16: 11})
+== data: beta(m) v_c against every stored leading |mu| v_c (max of the discretisations A and B and of every source)
+-- sigma R = 2: A <= 1.096538271, v_c = 3.744900, (A/4) v_c = 1.026607
+   m    | sources | stored | beta v_c | stored / beta | margin beta / stored
+    0.5 | main               | 0.409556 | 0.577350 | 0.7094 | 1.4097
+    1.5 | main               | 0.298994 | 0.577350 | 0.5179 | 1.9310
+    2.5 | main               | 0.232982 | 0.513303 | 0.4539 | 2.2032
+    3.5 | main               | 0.190371 | 0.342202 | 0.5563 | 1.7976
+    4.5 | main               | 0.160798 | 0.256652 | 0.6265 | 1.5961
+    5.5 | main               | 0.139127 | 0.205321 | 0.6776 | 1.4758
+    6.5 | main               | 0.122581 | 0.171101 | 0.7164 | 1.3958
+    7.5 | main               | 0.109541 | 0.146658 | 0.7469 | 1.3388
+    8.5 | main               | 0.099002 | 0.128326 | 0.7715 | 1.2962
+    9.5 | main               | 0.090309 | 0.114067 | 0.7917 | 1.2631
+   10.5 | main               | 0.083018 | 0.102661 | 0.8087 | 1.2366
+   11.5 | highm120,highm125  | 0.076814 | 0.093328 | 0.8231 | 1.2150
+   12.5 | highm120           | 0.071472 | 0.085551 | 0.8354 | 1.1970
+   13.5 | highm120           | 0.066824 | 0.078970 | 0.8462 | 1.1818
+   14.5 | highm120,highm125  | 0.062744 | 0.073329 | 0.8557 | 1.1687
+   15.5 | highm120           | 0.059132 | 0.068440 | 0.8640 | 1.1574
+   16.5 | highm120           | 0.055914 | 0.064163 | 0.8714 | 1.1475
+   17.5 | highm120,highm125  | 0.053027 | 0.060389 | 0.8781 | 1.1388
+   18.5 | highm120           | 0.050424 | 0.057034 | 0.8841 | 1.1311
+   19.5 | highm120           | 0.048064 | 0.054032 | 0.8895 | 1.1242
+   20.5 | highm120,highm125  | 0.045915 | 0.051330 | 0.8945 | 1.1179
+  [PASS] data_2: smallest margin beta/stored = 1.1179 at m = 20.5
+-- sigma R = 4: A <= 2.031988067, v_c = 2.470971, (A/4) v_c = 1.255246
+   m    | sources | stored | beta v_c | stored / beta | margin beta / stored
+    0.5 | main               | 0.367657 | 0.577350 | 0.6368 | 1.5703
+    1.5 | main               | 0.288531 | 0.577350 | 0.4997 | 2.0010
+    2.5 | main               | 0.235378 | 0.577350 | 0.4077 | 2.4529
+    3.5 | main               | 0.198480 | 0.418415 | 0.4744 | 2.1081
+    4.5 | main               | 0.171512 | 0.313811 | 0.5465 | 1.8297
+    5.5 | main               | 0.150969 | 0.251049 | 0.6014 | 1.6629
+    6.5 | main               | 0.134809 | 0.209208 | 0.6444 | 1.5519
+    7.5 | main               | 0.121766 | 0.179321 | 0.6790 | 1.4727
+    8.5 | main               | 0.111020 | 0.156906 | 0.7076 | 1.4133
+    9.5 | main               | 0.102014 | 0.139472 | 0.7314 | 1.3672
+   10.5 | main               | 0.094358 | 0.125525 | 0.7517 | 1.3303
+   11.5 | highm120,highm125  | 0.087769 | 0.114113 | 0.7691 | 1.3002
+   12.5 | highm120           | 0.082040 | 0.104604 | 0.7843 | 1.2750
+   13.5 | highm120           | 0.077012 | 0.096557 | 0.7976 | 1.2538
+   14.5 | highm120,highm125  | 0.072564 | 0.089660 | 0.8093 | 1.2356
+   15.5 | highm120           | 0.068602 | 0.083683 | 0.8198 | 1.2198
+   16.5 | highm120           | 0.065049 | 0.078453 | 0.8291 | 1.2061
+   17.5 | highm120,highm125  | 0.061846 | 0.073838 | 0.8376 | 1.1939
+   18.5 | highm120           | 0.058944 | 0.069736 | 0.8452 | 1.1831
+   19.5 | highm120           | 0.056302 | 0.066066 | 0.8522 | 1.1734
+   20.5 | highm120,highm125  | 0.053886 | 0.062762 | 0.8586 | 1.1647
+  [PASS] data_4: smallest margin beta/stored = 1.1647 at m = 20.5
+-- sigma R = 8: A <= 4.015545409, v_c = 1.562434, (A/4) v_c = 1.568506
+   m    | sources | stored | beta v_c | stored / beta | margin beta / stored
+    0.5 | thin               | 0.299511 | 0.577350 | 0.5188 | 1.9276
+    1.5 | thin               | 0.252510 | 0.577350 | 0.4374 | 2.2864
+    2.5 | thin               | 0.217079 | 0.577350 | 0.3760 | 2.6596
+    3.5 | thin               | 0.190406 | 0.522835 | 0.3642 | 2.7459
+    4.5 | thin               | 0.169640 | 0.392127 | 0.4326 | 2.3115
+    5.5 | thin               | 0.153001 | 0.313701 | 0.4877 | 2.0503
+    6.5 | thin               | 0.139358 | 0.261418 | 0.5331 | 1.8759
+    7.5 | thin               | 0.127962 | 0.224072 | 0.5711 | 1.7511
+    8.5 | thin               | 0.118296 | 0.196063 | 0.6034 | 1.6574
+    9.5 | thin               | 0.109993 | 0.174278 | 0.6311 | 1.5844
+   10.5 | thin               | 0.102782 | 0.156851 | 0.6553 | 1.5261
+  [PASS] data_8: smallest margin beta/stored = 1.5261 at m = 10.5
+-- sigma R = 16: A <= 8.007802369, v_c = 0.985030, (A/4) v_c = 1.971981
+   m    | sources | stored | beta v_c | stored / beta | margin beta / stored
+    0.5 | thin               | 0.225083 | 0.577350 | 0.3899 | 2.5651
+    1.5 | thin               | 0.200790 | 0.577350 | 0.3478 | 2.8754
+    2.5 | thin               | 0.180812 | 0.577350 | 0.3132 | 3.1931
+    3.5 | thin               | 0.164708 | 0.577350 | 0.2853 | 3.5053
+    4.5 | thin               | 0.151426 | 0.492995 | 0.3072 | 3.2557
+    5.5 | thin               | 0.140244 | 0.394396 | 0.3556 | 2.8122
+    6.5 | thin               | 0.130674 | 0.328664 | 0.3976 | 2.5151
+    7.5 | thin               | 0.122374 | 0.281712 | 0.4344 | 2.3020
+    8.5 | thin               | 0.115098 | 0.246498 | 0.4669 | 2.1416
+    9.5 | thin               | 0.108659 | 0.219109 | 0.4959 | 2.0165
+   10.5 | thin               | 0.102918 | 0.197198 | 0.5219 | 1.9161
+  [PASS] data_16: smallest margin beta/stored = 1.9161 at m = 10.5
+== m0: the smallest half-integer beyond which beta(m) v_c < line
+  sigma R | line   | (A/4) v_c | m* = 1/2 + (A/4) v_c / line | m0   | beta(m0) v_c | beta(m0-1) v_c | stored sectors beyond 21/2
+        2 | 0.0830 |  1.026606 |                     12.8688 | 13.5 |     0.078970 |       0.085551 | 11.5..20.5
+  [PASS] m0_2: beta(13.5) v_c = 0.078970 < 0.083 <= beta(12.5) v_c = 0.085551
+        4 | 0.0969 |  1.255246 |                     13.4540 | 13.5 |     0.096557 |       0.104604 | 11.5..20.5
+  [PASS] m0_4: beta(13.5) v_c = 0.096557 < 0.0969 <= beta(12.5) v_c = 0.104604
+        8 | 0.1045 |  1.568506 |                     15.5096 | 16.5 |     0.098032 |       0.104567 | none
+  [PASS] m0_8: beta(16.5) v_c = 0.098032 < 0.1045 <= beta(15.5) v_c = 0.104567
+       16 | 0.1128 |  1.971981 |                     17.9821 | 18.5 |     0.109555 |       0.115999 | none
+  [PASS] m0_16: beta(18.5) v_c = 0.109555 < 0.1128 <= beta(17.5) v_c = 0.115999
+== closure: the acceptance, m0 <= 41/2 at sigma R = 2 and 4, and the sectors left over at 8 and 16
+  [PASS] closure_2: m0 = 13.5 against 41/2 = 20.5
+  [PASS] closure_4: m0 = 13.5 against 41/2 = 20.5
+  sigma R = 2: sectors below m0 = 13.5 with no stored value: none
+  sigma R = 4: sectors below m0 = 13.5 with no stored value: none
+  sigma R = 8: sectors below m0 = 16.5 with no stored value: 11.5, 12.5, 13.5, 14.5, 15.5
+  sigma R = 16: sectors below m0 = 18.5 with no stored value: 11.5, 12.5, 13.5, 14.5, 15.5, 16.5, 17.5
+== 35 of 35 checks passed
+exit 0
+
+$ python notes/warp/tanh_sector_bound.py --controls
+== controls: each mutation must fail exactly the checks named
+  [PASS] half: exit 1, failed data_2 data_4 data_8 data_16; predicted data_2 data_4 data_8 data_16
+  [PASS] shift: exit 1, failed hardy_planted_1.5 hardy_planted_2.5 hardy_planted_10.5 hardy_planted_-1.5 m0_2 m0_4 m0_8 m0_16; predicted hardy_planted_1.5 hardy_planted_2.5 hardy_planted_10.5 hardy_planted_-1.5 m0_2 m0_4 m0_8 m0_16
+  [PASS] sin8: exit 1, failed sym_trig pointwise_2 pointwise_4 pointwise_8 pointwise_16 data_2 data_4; predicted sym_trig pointwise_2 pointwise_4 pointwise_8 pointwise_16 data_2 data_4
+  [PASS] vc: exit 1, failed vc_2 vc_4 vc_8 vc_16; predicted vc_2 vc_4 vc_8 vc_16
+  [PASS] m0down: exit 1, failed m0_2 m0_4 m0_8 m0_16; predicted m0_2 m0_4 m0_8 m0_16
+  [PASS] bump: exit 1, failed data_2; predicted data_2
+  [PASS] dropdata: exit 1, failed parse_counts; predicted parse_counts
+  [PASS] Acoarse: exit 1, failed cert_A_2 cert_A_4 cert_A_8 cert_A_16; predicted cert_A_2 cert_A_4 cert_A_8 cert_A_16
+  [PASS] gprime: exit 1, failed sym_dsech2 cert_A_2 cert_A_4 cert_A_8 cert_A_16; predicted sym_dsech2 cert_A_2 cert_A_4 cert_A_8 cert_A_16
+exit 0
