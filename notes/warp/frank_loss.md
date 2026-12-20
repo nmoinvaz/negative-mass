@@ -318,7 +318,8 @@ restart 20; 1.55 GiB for the scan.
   tanh profile at σR = 2 and 4 the grid operator has no real zero mode up to 4 v_c, and none of its 24 largest
   eigenvalues is real (*numerical evidence*). #69's grid scan finds none up to 10 v_c ([zero_modes.md](zero_modes.md)),
   and #75 widens this without a box to about 12 v_c and 10 v_c, given that the
-  leading eigenvalue keeps falling with J_z ([tanh_spectrum.md](tanh_spectrum.md) §5; computed through J_z = 41/2 in #120). #97
+  leading eigenvalue keeps falling with J_z ([tanh_spectrum.md](tanh_spectrum.md) §5; computed through J_z = 41/2 in #120,
+  and for σR = 2 and 4 bounded by #95's [tanh_sector_bound.md](tanh_sector_bound.md) for every J_z ≥ 27/2, 2026-12-19). #97
   certifies s_min > 10⁻³ for |v| ≤ 40 v_c on check69's box-free subspace in the sectors J_z = ½, 3/2, 5/2
   ([zero_modes_sectors.md](zero_modes_sectors.md); 7/2 and 9/2 in #526). That E is empty for the tanh
   profile is a *conjecture*.
