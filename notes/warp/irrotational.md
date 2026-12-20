@@ -1,8 +1,8 @@
 # E₋ for a zero-vorticity flat-slice warp drive (#91)
 
-Status: **design, committed before any run.** The script is [`irrotational.py`](irrotational.py) and its stdout will be
-[`irrotational_output.txt`](irrotational_output.txt). Raw logs go to negative-mass-raw `I91-rpi5/`. Numbers appear in this
-note only after the runs of record, in a section added at the end.
+Status: **design (sections 1 to 8, committed before the runs of record) and results (section 9, 2026-12-19).** The script is
+[`irrotational.py`](irrotational.py) and its stdout is [`irrotational_output.txt`](irrotational_output.txt). Raw logs are in
+negative-mass-raw `I91-rpi5/`. Numbers appear in this note only in section 9.
 
 The question is the one #66 left open. Natário's drive has tr K = 0 and E₋ ∝ v there, and that O(v) comes from ½∫|J|. Does
 the O(v) term need vorticity? For X = ∇φ the vorticity and J both vanish, so [`mass_bounds.md`](mass_bounds.md) item 3 gives
@@ -165,7 +165,8 @@ every check to be named by a mutation. Thresholds are fixed here, before any run
 | `coarse` | nodes (4, 4, 8, 8) | C_CONV | |
 | `musign` | μ → −μ in the energy part, in the symbolic route 1 and in the solver | C_MU3, C_QUADT (the tail alone is one-signed), C_REPRO (Natário has J ≠ 0, so its split is not sign blind), C_WIT | C_ENUL, C_EXP, C_CONV, C_ANG, C_SPL0 (item 5: the total E₋ and p do not see the sign) |
 | `natJ0` | J set to 0 on Natário's fields | C_EXPNAT, C_REPRO | |
-| `fdj` | drops the ∂_i tr K term of J in the finite-difference route | C_FDJN, C_FDJ0 | |
+| `fdj` | drops the ∂_j K_ij term of J in the finite-difference route (changed after the run of record, section 9.7) | C_FDJN, C_FDJ0 | |
+| `fdjtr` | drops the ∂_i tr K term of J there (added after the run of record, section 9.7) | C_FDJ0 | C_FDJN (tr K = 0 for Natário's K) |
 | `omega` | 1/16π for 1/32π | C_OMEGA | |
 | `kap` | ‖tr K‖_{L²} for L³ | C_KAP, C_L3 | |
 | `port` | natario's (sign of tr K in D̃) | C_PORT, C_WIT | C_NATID (tr K = 0 there) |
@@ -204,14 +205,16 @@ For each σR ∈ {4, 8, 16, 32} and v ∈ {0.001, 0.01, 0.1, 0.5, 1, 2, 5} (Nat�
 - The exponent 2 is exact by homogeneity once J = 0. The check that can fail is that nothing in the code path puts an O(v) term
   in, and it is shown to fail on a rotational mutation.
 - κ_K between 1 and √3, and the set E of #63, are not run.
+- The identity at κ_K < 1 is not established by these runs: C_WIT misses at two of four judged cases and σR = 16, 32 are not
+  run (section 9.4). The numbers of section 9.2 do not use it, and the runs say nothing about thin walls beyond σR = 8.
 
 ## 7. Runs
 
 Pilots first (amended, section 8): σR = 8, a = 0.5, L = 3, N = 160 (`--idcase=8:0.5:160`, the largest grid) and σR = 4, a = 0.9,
 L = 4, N = 128 with e₁, e₊, e₋ (`--idcase=4:0.9:128:full`, the most iterations), to time one solve and read memory. Detached,
 `nice -n 10`, `OMP_NUM_THREADS=1`, one process at a time. The pilots are not results of record. Then
-`python notes/warp/irrotational.py --part=all` and `python notes/warp/irrotational.py --controls` from the repository root,
-each with its HEAD recorded in the raw folder's README.
+`python -B irrotational.py --part=all` and `python -B irrotational.py --controls` from `notes/warp`, each with its HEAD recorded
+at the top of its log and in the raw folder's README.
 
 ## 8. Amendments after the first quick runs and before any run of record (2026-12-19)
 
@@ -269,3 +272,214 @@ grid of each judged case only. σR = 16 and 32 identities are not run (section 5
   by ½∫|J_fd| dV / E₋ (4.2e-8 at the quick run, difference 2.3e-9). The 1e-14 node-wise equality at J = 0 is unchanged.
 - C_KAP failed at 1.1e-8 against 1e-8 because |tr K|³ has a kink at u = 0 under one Gauss–Legendre rule. The L³ routine uses two
   half-interval rules (4.2e-16 now). `--mutate=kap` still fires C_L3 and C_KAP.
+
+## 9. Results of record (2026-12-19)
+
+Every number below is in `irrotational_output.txt`: part A is the log of `--part=all`, part B the log of `--controls`,
+and parts C to H are the logs of the post hoc diagnostics of section 9.7 and the queue and memory logs. The pilots, the
+record run and the first controls run used the script as committed in ecbb6fb (the later commits up to 43f4f00 change
+only this note). The controls of part B ran 3e25cd8, which differs from ecbb6fb in the mutation tables and in two lines
+of `fd_J` that act only under `--mutate=fdj` and `--mutate=fdjtr`. Without a mutation `fd_J` returns bit-identical
+arrays (part G), so the record run stands for 3e25cd8. Raw logs: negative-mass-raw, folder `I91-rpi5`.
+
+| run | command (from `notes/warp`) | script | exit | time |
+|---|---|---|---|---|
+| pilot, σR = 8 | `python -B irrotational.py --part=identity --idcase=8:0.5:160` | ecbb6fb | 1 (C_WIT 5.6e-3) | 5.1 min |
+| pilot, σR = 4 | `python -B irrotational.py --part=identity --idcase=4:0.9:128:full` | ecbb6fb | 0 | 7.7 min |
+| record | `python -B irrotational.py --part=all` | ecbb6fb | 1 (C_WIT) | 26.5 min |
+| controls, first | `python -B irrotational.py --controls` | ecbb6fb | 1 (row `--mutate=fdj`) | 46.0 min |
+| controls, rerun | `python -B irrotational.py --controls` | 3e25cd8 | 0 | 48.1 min |
+
+The pilots are not results of record. The queue's `rc` in `queue.log` is the status of the closing `echo`, so it reads 0
+for every job; the exit codes above are the `exit` lines at the end of each log.
+
+### 9.1 Answer
+
+For X = ∇φ with φ = v x g(r) the flat-slice data have J = 0 by both routes, E₋ = ∫(−μ)₊ dV = C(σR) v², E_Eul = 0, E = 0
+and P = 0. The exponent d ln E₋/d ln v is 2.00000 in every window from v = 0.001 to 5 at σR = 4, 8, 16 and 32 (worst |p
+− 2| = 1.1e-5), and the same code on Natário's fields gives 1.00076 and 1.00752. So within this family the O(v) term of
+Natário's E₋ is absent, and it needs vorticity. E₋ = C v² with J = 0 is *proved* by hand (homogeneity, section 2) and
+the values of C are *numerical evidence*, from two routes for μ and by two quadratures. The family has one tail (c = R³)
+and tr K takes both signs; it does not bound E₋ over all X = ∇φ (section 6). The identity check at κ_K < 1 is not met
+(section 9.4).
+
+### 9.2 E₋ beside Natário's
+
+E₋/v² = C(σR) is the same at every v to the digits printed (the angular integral and the 2D quadrature agree to 2.7e-5,
+doubling the nodes changes E₋ by 1.3e-6 at most):
+
+| σR | C = E₋/v² | E₋ at v = 1 | E₋ Natário at v = 1 | E_Eul Natário at v = 1 |
+|---|---|---|---|---|
+| 4 | 1.039552 | 1.03955 | 1.79805 | −0.581211 |
+| 8 | 1.390734 | 1.39073 | 7.03439 | −3.28804 |
+| 16 | 1.706772 | 1.70677 | 35.3440 | −23.6397 |
+| 32 | 1.933847 | 1.93385 | 218.102 | −183.811 |
+
+E₋(this drive) / E₋(Natário) at the same σR and v. The two shifts differ in shape and Natário's carries vorticity, so
+this compares costs, not profiles of equal wall width:
+
+| σR | v = 0.001 | 0.1 | 1 | 5 |
+|---|---|---|---|---|
+| 4 | 6.9473e-04 | 6.8161e-02 | 5.7815e-01 | 1.4802 |
+| 8 | 2.7065e-04 | 2.6230e-02 | 1.9771e-01 | 3.8400e-01 |
+| 16 | 8.6724e-05 | 8.1742e-03 | 4.8290e-02 | 6.9403e-02 |
+| 32 | 2.4848e-05 | 2.2083e-03 | 8.8667e-03 | 1.0369e-02 |
+
+The ratio is below 1 in 27 of the 28 rows. It is above 1 only at σR = 4, v = 5 (1.4802), where Natário's O(v) term has
+saturated below this drive's v². The other three speeds of the table (0.01, 0.5, 2) are in `irrotational_output.txt`.
+
+|E_Eul| of this drive is between 1.7999e-21 and 8.8818e-14 over the 28 rows, round-off of a grid sum of a quantity that is zero
+(worst |∫μ dV| / ∫|μ| dV = 1.4e-15). E = 0 exactly at every radius of the surface integral and the worst |P|/(max|K| R²)
+is 2.2e-15 (R = 0.5 to 8, σR = 4 and 32). The controls on that integral return Schwarzschild's E = m ψ(R)³ = 0.85753010
+and a Bowen-York P = (0.3, −0.2, 0.5).
+
+### 9.3 κ_K
+
+κ_K = ‖tr K‖_{L³}/(2√S) is linear in v:
+
+| σR | κ_K / v | v at κ_K = 1 | v at κ_K = √3 |
+|---|---|---|---|
+| 4 | 2.03101 | 0.49237 | 0.85280 |
+| 8 | 3.15161 | 0.31730 | 0.54958 |
+| 16 | 4.97785 | 0.20089 | 0.34795 |
+| 32 | 7.89222 | 0.12671 | 0.21946 |
+
+At Natário's speeds κ_K < 1 holds at v = 0.001, 0.01 and 0.1 for every σR (0.1: 0.2031, 0.3152, 0.4978, 0.7892) and
+fails at v = 0.5 (1.0155, 1.5758, 2.4889, 3.9461). The tail-cut data (r_a = 3, 3, 2, 2 for σR = 4, 8, 16, 32) give
+0.49236, 0.31730, 0.20088 and 0.12671 at κ_K = 1, within 1e-4 of the uncut values.
+
+### 9.4 The identity at κ_K < 1
+
+Tail-cut datum g_id (r_a = L/2, r_b = 0.9L), v = a v₁, grid spacing h = 2L/N. The residual |G + ∫T|/G is judged at the
+finest grid of each case against 1e-3 (C_WIT); the same residual over G + ∫|μ| dV is the column beside it.
+
+| σR | a | L | N | h | iters | \|G + ∫T\|/G | over G + ∫\|μ\| | status |
+|---|---|---|---|---|---|---|---|---|
+| 4 | 0.25 | 4 | 64, 96, 128 | 0.0625 at 128 | 9 | 2.24e-1, 1.75e-2, 1.28e-3 | 1.14e-3, 6.59e-5, 4.74e-6 | **miss** (1.28e-3 > 1e-3) |
+| 4 | 0.5 | 4 | 64, 96, 128 | 0.0625 | 13 | 7.23e-2, 4.50e-3, 3.24e-4 | 1.13e-3, 6.47e-5, 4.63e-6 | met |
+| 4 | 0.9 | 4 | 64, 96, 128 | 0.0625 | 18 | 2.53e-2, 1.44e-3, 1.02e-4 (e₁) | 1.11e-3, 6.14e-5, 4.36e-6 | met (e₊ 1.09e-4, e₋ 9.48e-5) |
+| 8 | 0.5 | 3 | 128, 160 | 0.0375 at 160 | 11 | 3.39e-2, 5.63e-3 | 1.96e-4, 3.17e-5 | **miss** (5.63e-3 > 1e-3) |
+| 4 | 0.5 | 6 | 96 | 0.125 | 12 | 7.19e-2 | 1.14e-3 | diagnostic, not judged |
+| 16, 32 | | | | | | not run | | Δ = 0.345, 0.173 need N of about 270 and 500 (section 5) |
+
+C_WIT is not met: two of the four judged cases miss it, and the script prints only the worst (5.6e-3). The other
+identity checks at the finest grids pass: C_RES 2.2e-9 at worst, C_GEUL 3.7e-6, C_GEM 3.7e-4, C_NATID 8.4e-12, C_FIRST
+(psi = ½ X_j γ^j γ⁰ ε₀) miss 0.0000 at v = 0.01 and 0.005, iterations ≥ 3 and |ε − ε₀| > 1e-3 |K| in every case.
+
+What the misses look like. The residual over G + ∫|μ| dV is 4.74e-6, 4.63e-6 and 4.36e-6 at a = 0.25, 0.5 and 0.9 on the
+same grid, so the residual relative to G grows as 1/a² (G ~ v⁴, while the quadrature error sits on the O(v²) terms). At
+each a it falls by a factor of 13 to 18 at each step of N = 64, 96, 128 (a = 0.25: 12.8 and 13.7). The σR = 8 wall is
+half as wide, Δ = 0.691 against 1.382, so h = 0.0375 is h/Δ = 0.054 against 0.045 for σR = 4 at N = 128, and its
+residual over G + ∫|μ| (3.17e-5) lies between σR = 4 at N = 96 (h/Δ = 0.060, 6.47e-5) and at N = 128 (4.63e-6). That is
+consistent with the error being a function of h/Δ; three points do not show it. Table 8.2 has σR = 4, a = 0.5 at N = 160
+(h = 0.05) at 5.39e-5, so a = 0.25 at N = 160 would read about 4 times that, 2.2e-4, below 1e-3. That is a prediction
+and it was not run. Reaching h/Δ = 0.045 at σR = 8 needs h = 0.031, N = 192 at L = 3, and N = 160 already peaked at 3.62
+GB resident. The thresholds and the cases are unchanged from the design as amended in section 8. The solver's residual
+column D̃ε/|B(ε₀)| falls with N in step with the rest (2.7e-7 to 6.1e-10 at a = 0.25), as noted in section 8.2, and its
+cause was not isolated.
+
+### 9.5 Cut against uncut
+
+E₋(g_id)/E₋(g) − 1 by the closed-form angular integral, rb = 1.8 ra:
+
+| σR | ra = 2 | 3 | 4 | 6 | 12 |
+|---|---|---|---|---|---|
+| 4 | +1.55e-02 | +2.04e-03 | +4.84e-04 | +6.37e-05 | +1.99e-06 |
+| 8 | +1.16e-02 | +1.52e-03 | +3.62e-04 | +4.76e-05 | +1.49e-06 |
+| 16 | +9.43e-03 | +1.24e-03 | +2.95e-04 | +3.88e-05 | +1.21e-06 |
+| 32 | +8.33e-03 | +1.10e-03 | +2.60e-04 | +3.43e-05 | +1.07e-06 |
+
+The cut datum used at σR = 4 (ra = 2) has E₋ 1.55 % above the uncut drive's, so the E₋ in the identity rows exceeds C v²
+by about that much. The tail beyond R₂ carries (3/2) v² c² R₂⁻⁵ of E₋ (the quadrature reproduces it to 12 digits at σR =
+8, v = 0.7).
+
+### 9.6 Mutations
+
+`--controls` at 3e25cd8 ran six unmutated quick runs and 30 mutated subruns (26 mutations; `curl` runs in three parts
+and `musign` in three). It exits 0 with 37 `[PASS]` rows. All 34 checks are named by a mutation, each named check failed
+under it, each silent check stayed silent and each unmutated run passed. A `[PASS]` row means every named check failed
+and the exit code was 1. The checks that fire are in the table of section 4.
+
+| mutation | part | named checks that fired | silent checks that stayed silent | exit | checks failed |
+|---|---|---|---|---|---|
+| `curl` | sym3 | 2 of 2 | 0 of 0 | 1 | 6 |
+| `curl` | sym4 | 1 of 1 | 0 of 0 | 1 | 2 |
+| `curl` | energy | 4 of 4 | 0 of 0 | 1 | 5 |
+| `beta2` | sym3 | 2 of 2 | 0 of 0 | 1 | 2 |
+| `Jsign` | sym3 | 0 of 0 | 1 of 1 | 0 | 0 |
+| `nusign` | sym4 | 1 of 1 | 0 of 0 | 1 | 2 |
+| `prof3` | sym3 | 1 of 1 | 0 of 0 | 1 | 2 |
+| `join` | sym3 | 3 of 3 | 0 of 0 | 1 | 3 |
+| `width` | sym3 | 1 of 1 | 0 of 0 | 1 | 1 |
+| `mucoef` | sym3 | 1 of 1 | 0 of 0 | 1 | 1 |
+| `adm_notr` | adm | 1 of 1 | 0 of 0 | 1 | 1 |
+| `adm_m` | adm | 1 of 1 | 0 of 0 | 1 | 1 |
+| `adm_p` | adm | 1 of 1 | 0 of 0 | 1 | 1 |
+| `quad` | energy | 4 of 4 | 0 of 0 | 1 | 5 |
+| `coarse` | energy | 1 of 1 | 0 of 0 | 1 | 3 |
+| `musign` | sym3 | 1 of 1 | 0 of 0 | 1 | 1 |
+| `musign` | energy | 2 of 2 | 5 of 5 | 1 | 3 |
+| `musign` | identity | 1 of 1 | 0 of 0 | 1 | 3 |
+| `natJ0` | energy | 2 of 2 | 0 of 0 | 1 | 2 |
+| `fdj` | energy | 2 of 2 | 0 of 0 | 1 | 4 |
+| `fdjtr` | energy | 1 of 1 | 1 of 1 | 1 | 3 |
+| `omega` | energy | 1 of 1 | 0 of 0 | 1 | 1 |
+| `split_old` | energy | 1 of 1 | 0 of 0 | 1 | 4 |
+| `kap` | kappa | 2 of 2 | 0 of 0 | 1 | 2 |
+| `port` | identity | 2 of 2 | 1 of 1 | 1 | 2 |
+| `norm` | identity | 3 of 3 | 0 of 0 | 1 | 3 |
+| `notrk` | identity | 1 of 1 | 0 of 0 | 1 | 3 |
+| `loose` | identity | 1 of 1 | 0 of 0 | 1 | 1 |
+| `kx2` | identity | 1 of 1 | 1 of 1 | 1 | 2 |
+| `mugrid` | identity | 2 of 2 | 0 of 0 | 1 | 3 |
+
+The `musign` energy row keeps five silent checks (C_ENUL, C_EXP, C_CONV, C_ANG, C_SPL0), as item 5 predicts: E₋ does not
+change under μ → −μ at J = 0. `Jsign` fires nothing, as J = 0 is sign blind. `fdjtr` keeps C_FDJN silent because tr K =
+0 for Natário's K. These are the predictions the design wrote down; none failed. The first `--controls` run (script
+ecbb6fb) had 35 `[PASS]` rows and one `[FAIL]`, the `fdj` row (section 9.7, item 2).
+
+### 9.7 Misses and discrepancies
+
+1. **C_WIT is not met** (section 9.4). Two of the four judged cases miss it at the finest grid, σR = 4, a = 0.25 (1.28e-3) and
+   σR = 8, a = 0.5 (5.63e-3), against 1e-3. `--part=all` exits 1 and so did the σR = 8 pilot. No threshold, case or grid was changed
+   after the miss. The identities at σR = 16 and 32 were not run.
+2. **The first `--controls` run exited 1.** The row `--mutate=fdj (energy)` showed that C_FDJN, the finite-difference J of
+   Natário's K against his closed-form J, stayed silent (`record_controls.log`, part C). The mutation dropped the ∂_i tr K term
+   of J. Natário's K is traceless: max|tr K| is 1.7e-16 at σR = 4, v = 0.7 and 3.6e-15 at σR = 16, v = 1.3, against max|K| of 1.4
+   and 32 (part F). The control was 5.0e-12 under the mutation (part D), unchanged from 5.0e-12 without it. The mutation table of
+   section 4 named a check that this mutation cannot reach, so C_FDJN had no mutation that fires it, and the check "every check is
+   named by a mutation" cannot see that. The fix, committed as 3e25cd8: `fdj` drops the ∂_j K_ij term, which the control sees
+   (1.0e+00 of max|J|, part E), and a new `fdjtr` drops the trace term, which only C_FDJ0 sees (C_FDJN stays at 5.0e-12, part E). No threshold
+   changed. Parts C and D are the failing run and its row on its own. The record run was not repeated, since the unmutated `fd_J` is
+   bit-identical at the two commits (part G).
+3. **The queue's `rc`** in `queue.log` is the status of the closing `echo`, so it reads 0 for jobs that exited 1. The exit codes in
+   this section are the `exit` lines of the logs.
+4. **The solver's residual** D̃ε/|B(ε₀)| falls with the grid in step with the other terms and does not sit at the iteration
+   tolerance 1e-11 of the design's wording (section 8.2). Its cause was not isolated; a candidate, untested, is the zero mode of
+   B(ε) dropped at each Picard step.
+5. **Not run:** the identities at σR = 16 and 32 (grids of about N = 270 and 500); σR = 8 at N = 192
+   (3.62 GB at N = 160 scales to 6.3 GB as N³, on a machine with 8 GB shared with another project); σR = 4, a = 0.25 at N = 160
+   (predicted 2.2e-4, section 9.4); κ_K between 1 and √3; the set E of #63.
+6. **Section 7 gave the commands from the repository root;** the runs started in `notes/warp`, and section 7 now says so. The
+   script locates its files with `__file__` and was not tried from the root.
+7. **Post hoc runs** (parts D, E, F, G) are diagnostics of item 2 and are not results of record.
+8. **Natário's values** in 9.2 are read from `natario_output.txt`, not recomputed. The control that sends his fields through this
+   quadrature reproduces 35 of its rows to 3.3e-06 (part A).
+
+`natario.md` has one dated line under its zero-vorticity bullet pointing here.
+
+### 9.8 Cost
+
+All runs were one process at `nice -n 10` with `OMP_NUM_THREADS=1` on a four-core machine shared with another project.
+
+| item | wall time |
+|---|---|
+| pilots (σR = 8 N = 160; σR = 4 N = 128 full) | 5.1 + 7.7 min |
+| record, `--part=all` | 26.5 min |
+| controls, first and rerun | 46.0 + 48.1 min |
+| post hoc: `fdj` at ecbb6fb, `fdj` and `fdjtr` at 3e25cd8 (each 2 min 17 s), two probe scripts (not timed) | 6.8 min |
+| total | about 140 min of one core (5.1 + 7.7 + 26.5 + 46.0 + 48.1 + 6.8) |
+
+Peak resident size 3.62 GB (3619928 kB, the σR = 8 N = 160 pilot, 2026-12-19 20:47:38), minimum available memory 2424 MB
+at the same minute, highest 1-minute load 1.57 (all of it, not only these runs); `memwatch.log` is a logger and stopped
+nothing.
