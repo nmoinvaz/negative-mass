@@ -1,0 +1,331 @@
+# irrotational_output.txt: output of record for notes/warp/irrotational.py (issue #91), 2026-12-19, rpi5-ubuntu
+# Each part below is a log copied unchanged from negative-mass-raw/I91-rpi5/ (the file named in its heading).
+# The 'HEAD <hash> dirty: n' line is written by the launcher; n = 0 means irrotational.py equals that commit.
+# 'exit N' is the status of the script. queue.log's rc= is the status of the closing echo and reads 0 for every job.
+
+################ A. record_all.log: python -B irrotational.py --part=all   (run from notes/warp; script = ecbb6fb)
+HEAD 43f4f00 dirty: 0
+== sym3: the drive, J = 0 and mu by the 3+1 constraints, the profile and the join
+  [PASS] curl X = 0
+  [PASS] tr K = -v x (g'' + 4 g'/r)
+  [PASS] 3+1 mu = closed form
+  [PASS] 3+1 J = 0
+  500 points, three widths: closed-form mu vs symbolic 2.6e-16, mu from K vs symbolic 8.8e-16, K vs finite-difference grad X 3.3e-09
+  [PASS] numeric closed-form mu, K_f and mu from K = symbolic Cartesian and finite-difference K
+  g, g', g'', g''' against mpmath (40 digits) at 15 points, three widths: worst relative difference 1.2e-13
+  [PASS] g, g', g'', g''' against 40-digit differentiation
+  [PASS] join: g = 1 inside, c/r^3 outside, jets 0-3 continuous at R1 and R2, K = 0 inside
+  k_S = 0.568352463 (mpmath 0.568352463); sigma R = 4: Delta 1.3819 R1 0.3091 R2 1.6909; sigma R = 8: Delta 0.6909 R1 0.6545 R2 1.3455; sigma R = 16: Delta 0.3455 R1 0.8273 R2 1.1727; sigma R = 32: Delta 0.1727 R1 0.9136 R2 1.0864; tanh wall Delta_w at sigma R = 8: 0.3926957 vs pi/8 = 0.3926991
+  [PASS] width map: k_S, Delta, R1, R2 against the table, tanh Delta_w = pi/sigma
+== sym4: mu and J from G_ab of the 4-metric
+  [PASS] 4D mu = closed form
+  [PASS] 4D J = 0
+== adm: E and P as surface integrals
+  sigma R = 4, R = 0.5: E = 0.00e+00, |P|/(max|K| R^2) = 3.65e-16
+  sigma R = 4, R = 0.9: E = 0.00e+00, |P|/(max|K| R^2) = 6.65e-16
+  sigma R = 4, R = 1.0: E = 0.00e+00, |P|/(max|K| R^2) = 1.13e-15
+  sigma R = 4, R = 1.1: E = 0.00e+00, |P|/(max|K| R^2) = 1.67e-15
+  sigma R = 4, R = 2.0: E = 0.00e+00, |P|/(max|K| R^2) = 2.12e-15
+  sigma R = 4, R = 8.0: E = 0.00e+00, |P|/(max|K| R^2) = 2.12e-15
+  sigma R = 32, R = 0.5: E = 0.00e+00, |P|/(max|K| R^2) = 0.00e+00
+  sigma R = 32, R = 0.9: E = 0.00e+00, |P|/(max|K| R^2) = 0.00e+00
+  sigma R = 32, R = 1.0: E = 0.00e+00, |P|/(max|K| R^2) = 9.90e-17
+  sigma R = 32, R = 1.1: E = 0.00e+00, |P|/(max|K| R^2) = 2.15e-15
+  sigma R = 32, R = 2.0: E = 0.00e+00, |P|/(max|K| R^2) = 2.12e-15
+  sigma R = 32, R = 8.0: E = 0.00e+00, |P|/(max|K| R^2) = 2.12e-15
+  [PASS] E = 0 and P(r) = 0 at every radius: worst |E| 0.0e+00, worst |P| relative 2.2e-15
+  control, Schwarzschild m = 0.7, R = 5: E = 0.85753010, exact m psi(R)^3 = 0.85753010
+  [PASS] control: Schwarzschild E = m psi(R)^3
+  control, Bowen-York P = [ 0.3 -0.2  0.5]: surface integral [ 0.3 -0.2  0.5]
+  [PASS] control: Bowen-York P returned
+== energy: controls, then E_- and E_Eulerian of the drive beside Natario's
+  control, tail of sigma R = 8, v = 0.7: quadrature 1.666920661597e-01, (3/2) v^2 c^2 R2^-5 = 1.666920661597e-01
+  [PASS] tail quadrature = (3/2) v^2 c^2 R2^-5
+  control, Natario's fields through this quadrature, 35 rows of natario_output.txt: max relative difference 3.3e-06
+  [PASS] control: this quadrature reproduces natario_output.txt
+  control, Natario sigma R = 4, v = 0.5: E_Eul -1.45302770e-01, -(1/32 pi) int |curl X|^2 = -1.45302770e-01
+  control, Natario sigma R = 16, v = 1.0: E_Eul -2.36396746e+01, -(1/32 pi) int |curl X|^2 = -2.36396746e+01
+  [PASS] control: Natario E_Eul = -(1/32 pi) int |curl X|^2: worst 1.5e-15
+  [PASS] control: finite-difference J of Natario's K = his closed-form J: worst 5.0e-12 of max |J| (the closed-form J is not zero)
+  sigma R |   v   | E_Eulerian   | E_-          | E_-/v^2      | E_- Natario  | E_- / Natario | E_Eul Natario | E_- angular  | rel diff ang | rel change doubled
+      4.0 | 0.001 |  -2.8587e-21 |  1.03955e-06 | 1.039554e+00 |  1.49635e-03 |    6.9473e-04 |  -5.81211e-07 |  1.03955e-06 |      3.1e-06 | 4.8e-07
+      4.0 | 0.010 |  -2.8460e-19 |  1.03955e-04 | 1.039552e+00 |  1.49897e-02 |    6.9351e-03 |  -5.81211e-05 |  1.03955e-04 |      6.9e-07 | 4.8e-07
+      4.0 | 0.100 |  -2.6888e-17 |  1.03955e-02 | 1.039552e+00 |  1.52514e-01 |    6.8161e-02 |  -5.81211e-03 |  1.03955e-02 |      5.1e-07 | 4.8e-07
+      4.0 | 0.500 |  -6.9389e-16 |  2.59888e-01 | 1.039552e+00 |  8.21493e-01 |    3.1636e-01 |  -1.45303e-01 |  2.59888e-01 |      5.1e-07 | 4.8e-07
+      4.0 | 1.000 |  -2.7756e-15 |  1.03955e+00 | 1.039552e+00 |  1.79805e+00 |    5.7815e-01 |  -5.81211e-01 |  1.03955e+00 |      5.0e-07 | 4.8e-07
+      4.0 | 2.000 |  -1.1102e-14 |  4.15821e+00 | 1.039552e+00 |  4.29808e+00 |    9.6746e-01 |  -2.32484e+00 |  4.15820e+00 |      5.0e-07 | 4.8e-07
+      4.0 | 5.000 |  -7.2831e-14 |  2.59888e+01 | 1.039552e+00 |  1.75577e+01 |    1.4802e+00 |  -1.45303e+01 |  2.59888e+01 |      5.0e-07 | 4.8e-07
+      8.0 | 0.001 |  -2.5411e-21 |  1.39074e-06 | 1.390744e+00 |  5.13859e-03 |    2.7065e-04 |  -3.28804e-06 |  1.39073e-06 |      6.7e-06 | 3.3e-07
+      8.0 | 0.010 |  -2.4395e-19 |  1.39073e-04 | 1.390735e+00 |  5.15338e-02 |    2.6987e-03 |  -3.28804e-04 |  1.39073e-04 |      2.6e-07 | 3.3e-07
+      8.0 | 0.100 |  -2.6888e-17 |  1.39073e-02 | 1.390734e+00 |  5.30207e-01 |    2.6230e-02 |  -3.28804e-02 |  1.39073e-02 |      2.5e-07 | 3.3e-07
+      8.0 | 0.500 |  -6.3838e-16 |  3.47684e-01 | 1.390734e+00 |  3.00610e+00 |    1.1566e-01 |  -8.22011e-01 |  3.47684e-01 |      2.9e-07 | 3.3e-07
+      8.0 | 1.000 |  -2.5535e-15 |  1.39073e+00 | 1.390734e+00 |  7.03439e+00 |    1.9771e-01 |  -3.28804e+00 |  1.39073e+00 |      2.9e-07 | 3.3e-07
+      8.0 | 2.000 |  -1.0214e-14 |  5.56294e+00 | 1.390734e+00 |  1.88941e+01 |    2.9443e-01 |  -1.31522e+01 |  5.56294e+00 |      2.9e-07 | 3.3e-07
+      8.0 | 5.000 |  -6.9278e-14 |  3.47684e+01 | 1.390734e+00 |  9.05422e+01 |    3.8400e-01 |  -8.22011e+01 |  3.47684e+01 |      2.9e-07 | 3.3e-07
+     16.0 | 0.001 |  -3.5999e-21 |  1.70680e-06 | 1.706797e+00 |  1.96809e-02 |    8.6724e-05 |  -2.36397e-05 |  1.70677e-06 |      1.4e-05 | 6.3e-07
+     16.0 | 0.010 |  -3.2526e-19 |  1.70677e-04 | 1.706774e+00 |  1.97873e-01 |    8.6256e-04 |  -2.36397e-03 |  1.70677e-04 |      5.1e-07 | 6.5e-07
+     16.0 | 0.100 |  -3.2960e-17 |  1.70677e-02 | 1.706772e+00 |  2.08801e+00 |    8.1742e-03 |  -2.36397e-01 |  1.70677e-02 |      6.3e-07 | 6.6e-07
+     16.0 | 0.500 |  -9.1593e-16 |  4.26693e-01 | 1.706772e+00 |  1.32993e+01 |    3.2084e-02 |  -5.90992e+00 |  4.26693e-01 |      7.0e-07 | 6.6e-07
+     16.0 | 1.000 |  -3.6637e-15 |  1.70677e+00 | 1.706772e+00 |  3.53440e+01 |    4.8290e-02 |  -2.36397e+01 |  1.70677e+00 |      7.1e-07 | 6.6e-07
+     16.0 | 2.000 |  -1.4655e-14 |  6.82709e+00 | 1.706772e+00 |  1.11308e+02 |    6.1335e-02 |  -9.45587e+01 |  6.82709e+00 |      7.1e-07 | 6.6e-07
+     16.0 | 5.000 |  -8.8818e-14 |  4.26693e+01 | 1.706772e+00 |  6.14809e+02 |    6.9403e-02 |  -5.90992e+02 |  4.26693e+01 |      7.1e-07 | 6.6e-07
+     32.0 | 0.001 |  -1.7999e-21 |  1.93390e-06 | 1.933902e+00 |  7.78278e-02 |    2.4848e-05 |  -1.83811e-04 |  1.93385e-06 |      2.7e-05 | 1.3e-06
+     32.0 | 0.010 |  -1.8974e-19 |  1.93385e-04 | 1.933852e+00 |  7.86563e-01 |    2.4586e-04 |  -1.83811e-02 |  1.93385e-04 |      1.2e-06 | 1.3e-06
+     32.0 | 0.100 |  -2.1684e-17 |  1.93385e-02 | 1.933847e+00 |  8.75715e+00 |    2.2083e-03 |  -1.83811e+00 |  1.93385e-02 |      1.1e-06 | 1.3e-06
+     32.0 | 0.500 |  -3.8858e-16 |  4.83462e-01 | 1.933847e+00 |  6.94758e+01 |    6.9587e-03 |  -4.59528e+01 |  4.83462e-01 |      1.3e-06 | 1.3e-06
+     32.0 | 1.000 |  -1.5543e-15 |  1.93385e+00 | 1.933847e+00 |  2.18102e+02 |    8.8667e-03 |  -1.83811e+02 |  1.93385e+00 |      1.3e-06 | 1.3e-06
+     32.0 | 2.000 |  -6.2172e-15 |  7.73539e+00 | 1.933847e+00 |  7.82213e+02 |    9.8891e-03 |  -7.35245e+02 |  7.73540e+00 |      1.3e-06 | 1.3e-06
+     32.0 | 5.000 |  -4.2633e-14 |  4.83462e+01 | 1.933847e+00 |  4.66251e+03 |    1.0369e-02 |  -4.59528e+03 |  4.83462e+01 |      1.3e-06 | 1.3e-06
+  [PASS] E_- converged (relative change < 1e-4 on doubling the nodes): worst 1.3e-06
+  [PASS] closed-form angular integral = 2D quadrature: worst 2.7e-05
+  [PASS] int mu dV = 0 (quadrature): worst |int mu dV| / int |mu| dV = 1.4e-15
+  [PASS] finite-difference J of the drive's K vanishes: worst max|J_fd| / max|dK| = 2.9e-09
+  local exponent p = d ln E_- / d ln v between successive v
+  sigma R | 0.001-0.01 | 0.01-0.1 | 0.1-0.5 | 0.5-1 | 1-2 | 2-5
+      4.0 | 2.00000 | 2.00000 | 2.00000 | 2.00000 | 2.00000 | 2.00000
+      8.0 | 2.00000 | 2.00000 | 2.00000 | 2.00000 | 2.00000 | 2.00000
+     16.0 | 1.99999 | 2.00000 | 2.00000 | 2.00000 | 2.00000 | 2.00000
+     32.0 | 1.99999 | 2.00000 | 2.00000 | 2.00000 | 2.00000 | 2.00000
+  [PASS] local exponent d ln E_- / d ln v = 2: worst |p - 2| = 1.1e-05
+  control, Natario sigma R = 4: p between 0.001-0.01 and 0.01-0.1: 1.00076, 1.00752
+  [PASS] control: the same code on Natario's fields gives exponent 1
+  at J = 0, minimal split vs (-mu)_+: max node difference 0.0e+00; E_- with the finite-difference J vs (-mu)_+: relative 2.25e-09, bound (1/2) int |J_fd| dV / E_- = 4.18e-08
+  [PASS] at J = 0 the minimal split is (-mu)_+
+  E_- of a tail-cut datum g_id = g (1 - S((r - ra)/(rb - ra))), rb = 1.8 ra, by the closed-form angular integral, relative to the uncut drive
+  sigma R | ra = 2 | ra = 3 | ra = 4 | ra = 6 | ra = 12
+      4.0 | +1.55e-02 | +2.04e-03 | +4.84e-04 | +6.37e-05 | +1.99e-06
+      8.0 | +1.16e-02 | +1.52e-03 | +3.62e-04 | +4.76e-05 | +1.49e-06
+     16.0 | +9.43e-03 | +1.24e-03 | +2.95e-04 | +3.88e-05 | +1.21e-06
+     32.0 | +8.33e-03 | +1.10e-03 | +2.60e-04 | +3.43e-05 | +1.07e-06
+== kappa: kappa_K = ||tr K||_L3 / (2 sqrt S) and the speeds where it is 1 and sqrt 3
+  control, tr K = a exp(-r^2), a = 1.7: quadrature 5.264894718809e+00, a^3 pi^(3/2) / 3^(3/2) = 5.264894718809e+00
+  [PASS] control: L3 routine on a Gaussian tr K
+  sigma R | kappa_K / v | v at kappa_K = 1 | v at kappa_K = sqrt 3 | kappa_K at v = 0.001, 0.01, 0.1, 0.5, 1, 2, 5
+      4.0 |     2.03101 |          0.49237 |               0.85280 | 0.0020, 0.0203, 0.2031, 1.0155, 2.0310, 4.0620, 10.1551
+      8.0 |     3.15161 |          0.31730 |               0.54958 | 0.0032, 0.0315, 0.3152, 1.5758, 3.1516, 6.3032, 15.7580
+     16.0 |     4.97785 |          0.20089 |               0.34795 | 0.0050, 0.0498, 0.4978, 2.4889, 4.9778, 9.9557, 24.8892
+     32.0 |     7.89222 |          0.12671 |               0.21946 | 0.0079, 0.0789, 0.7892, 3.9461, 7.8922, 15.7844, 39.4611
+  [PASS] kappa_K: radial formula = 3D quadrature of ||tr K||_L3: worst relative difference 4.2e-16
+  the same for the tail-cut data g_id (rb = 1.8 ra), kappa_K / v and the speed where it is 1
+  sigma R = 4, ra = 3: kappa_K / v = 2.03104, v at kappa_K = 1: 0.49236
+  sigma R = 8, ra = 3: kappa_K / v = 3.15162, v at kappa_K = 1: 0.31730
+  sigma R = 16, ra = 2: kappa_K / v = 4.97800, v at kappa_K = 1: 0.20088
+  sigma R = 32, ra = 2: kappa_K / v = 7.89228, v at kappa_K = 1: 0.12671
+== identity: the Witten solve on the tail-cut datum (design section 3)
+  control, Alcubierre (sigma R = 2, v = 0.5, L = 8, N = 64): #58's G = 1.613407e-02, ported 1.613407e-02, iterations 8 and 8, max relative difference 0.0e+00
+  [PASS] control: ported solver reproduces #58's
+    Natario sigma R = 4, v = 0.5, L = 5, N = 128, e1: iters 1, G 1.453028e-01, int T -1.453028e-01, |G + int T| / (G + |xi0| int|J|) 0.0e+00
+    Natario sigma R = 4, v = 0.5, L = 5, N = 128, e+: iters 1, G 1.453028e-01, int T -1.453028e-01, |G + int T| / (G + |xi0| int|J|) 8.4e-12
+    Natario sigma R = 4, v = 0.5, L = 5, N = 128, e-: iters 1, G 1.453028e-01, int T -1.453028e-01, |G + int T| / (G + |xi0| int|J|) 8.4e-12
+  [PASS] control: the identity on Natario's drive: worst 8.4e-12
+  |X_j gamma^j gamma^0 eps0| = |X| |eps0| for random X: True
+  first order, sigma R = 4, v = 0.01, N = 128: rms psi per component / (rms|X| / 4) = 0.9999794
+  first order, sigma R = 4, v = 0.005, N = 128: rms psi per component / (rms|X| / 4) = 0.9999951
+  [PASS] first order: psi = (1/2) X_j gamma^j gamma^0 eps0: miss 0.0000 at v = 0.01 and 0.0000 at v = 0.005
+  sigma R = 4, kappa_K = 0.25, v = 0.12303, L = 4, ra = 2, rb = 3.6, N = 64: 7 s
+    e1  iters   9 | D~eps/|B(eps0)| 2.7e-07 | |eps-eps0|/|K| 7.69e-02 | G 1.636945e-04 | int T -1.269915e-04 | |G+int T|/G 2.24e-01 | /(G+int|mu|) 1.14e-03 | E_eul grid/int|mu| -2.8e-04 | E_- grid 1.600140e-02 vs quad 1.597978e-02
+  sigma R = 4, kappa_K = 0.25, v = 0.12303, L = 4, ra = 2, rb = 3.6, N = 96: 24 s
+    e1  iters   9 | D~eps/|B(eps0)| 1.1e-08 | |eps-eps0|/|K| 7.69e-02 | G 1.205036e-04 | int T -1.183900e-04 | |G+int T|/G 1.75e-02 | /(G+int|mu|) 6.59e-05 | E_eul grid/int|mu| -8.1e-06 | E_- grid 1.598092e-02 vs quad 1.597978e-02
+  sigma R = 4, kappa_K = 0.25, v = 0.12303, L = 4, ra = 2, rb = 3.6, N = 128: 59 s
+    e1  iters   9 | D~eps/|B(eps0)| 6.1e-10 | |eps-eps0|/|K| 7.69e-02 | G 1.183161e-04 | int T -1.181642e-04 | |G+int T|/G 1.28e-03 | /(G+int|mu|) 4.74e-06 | E_eul grid/int|mu| -8.2e-07 | E_- grid 1.598013e-02 vs quad 1.597978e-02
+  sigma R = 4, kappa_K = 0.5, v = 0.24607, L = 4, ra = 2, rb = 3.6, N = 64: 9 s
+    e1  iters  13 | D~eps/|B(eps0)| 5.1e-07 | |eps-eps0|/|K| 7.62e-02 | G 2.037369e-03 | int T -1.890076e-03 | |G+int T|/G 7.23e-02 | /(G+int|mu|) 1.13e-03 | E_eul grid/int|mu| -2.8e-04 | E_- grid 6.400561e-02 vs quad 6.391910e-02
+  sigma R = 4, kappa_K = 0.5, v = 0.24607, L = 4, ra = 2, rb = 3.6, N = 96: 31 s
+    e1  iters  13 | D~eps/|B(eps0)| 2.1e-08 | |eps-eps0|/|K| 7.62e-02 | G 1.865075e-03 | int T -1.856684e-03 | |G+int T|/G 4.50e-03 | /(G+int|mu|) 6.47e-05 | E_eul grid/int|mu| -8.1e-06 | E_- grid 6.392368e-02 vs quad 6.391910e-02
+  sigma R = 4, kappa_K = 0.5, v = 0.24607, L = 4, ra = 2, rb = 3.6, N = 128: 79 s
+    e1  iters  13 | D~eps/|B(eps0)| 1.2e-09 | |eps-eps0|/|K| 7.62e-02 | G 1.856473e-03 | int T -1.855872e-03 | |G+int T|/G 3.24e-04 | /(G+int|mu|) 4.63e-06 | E_eul grid/int|mu| -8.2e-07 | E_- grid 6.392052e-02 vs quad 6.391910e-02
+  sigma R = 4, kappa_K = 0.9, v = 0.44292, L = 4, ra = 2, rb = 3.6, N = 64: 31 s
+    e1  iters  18 | D~eps/|B(eps0)| 7.8e-07 | |eps-eps0|/|K| 7.42e-02 | G 1.906582e-02 | int T -1.858298e-02 | |G+int T|/G 2.53e-02 | /(G+int|mu|) 1.11e-03 | E_eul grid/int|mu| -2.8e-04 | E_- grid 2.073782e-01 vs quad 2.070979e-01
+    e+  iters  18 | D~eps/|B(eps0)| 7.8e-07 | |eps-eps0|/|K| 7.63e-02 | G 1.959890e-02 | int T -1.902708e-02 | |G+int T|/G 2.92e-02 | /(G+int|mu|) 1.32e-03 | E_eul grid/int|mu| -2.8e-04 | E_- grid 2.073782e-01 vs quad 2.070979e-01
+    e-  iters  18 | D~eps/|B(eps0)| 7.8e-07 | |eps-eps0|/|K| 7.20e-02 | G 1.853273e-02 | int T -1.813888e-02 | |G+int T|/G 2.13e-02 | /(G+int|mu|) 9.10e-04 | E_eul grid/int|mu| -2.8e-04 | E_- grid 2.073782e-01 vs quad 2.070979e-01
+  sigma R = 4, kappa_K = 0.9, v = 0.44292, L = 4, ra = 2, rb = 3.6, N = 96: 111 s
+    e1  iters  18 | D~eps/|B(eps0)| 3.4e-08 | |eps-eps0|/|K| 7.41e-02 | G 1.851167e-02 | int T -1.848510e-02 | |G+int T|/G 1.44e-03 | /(G+int|mu|) 6.14e-05 | E_eul grid/int|mu| -8.1e-06 | E_- grid 2.071127e-01 vs quad 2.070979e-01
+    e+  iters  18 | D~eps/|B(eps0)| 3.4e-08 | |eps-eps0|/|K| 7.63e-02 | G 1.892185e-02 | int T -1.889142e-02 | |G+int T|/G 1.61e-03 | /(G+int|mu|) 7.03e-05 | E_eul grid/int|mu| -8.1e-06 | E_- grid 2.071127e-01 vs quad 2.070979e-01
+    e-  iters  18 | D~eps/|B(eps0)| 3.4e-08 | |eps-eps0|/|K| 7.20e-02 | G 1.810150e-02 | int T -1.807877e-02 | |G+int T|/G 1.26e-03 | /(G+int|mu|) 5.26e-05 | E_eul grid/int|mu| -8.1e-06 | E_- grid 2.071127e-01 vs quad 2.070979e-01
+  sigma R = 4, kappa_K = 0.9, v = 0.44292, L = 4, ra = 2, rb = 3.6, N = 128: 298 s
+    e1  iters  18 | D~eps/|B(eps0)| 2.0e-09 | |eps-eps0|/|K| 7.41e-02 | G 1.848515e-02 | int T -1.848326e-02 | |G+int T|/G 1.02e-04 | /(G+int|mu|) 4.36e-06 | E_eul grid/int|mu| -8.2e-07 | E_- grid 2.071025e-01 vs quad 2.070979e-01
+    e+  iters  18 | D~eps/|B(eps0)| 2.0e-09 | |eps-eps0|/|K| 7.63e-02 | G 1.889132e-02 | int T -1.888926e-02 | |G+int T|/G 1.09e-04 | /(G+int|mu|) 4.75e-06 | E_eul grid/int|mu| -8.2e-07 | E_- grid 2.071025e-01 vs quad 2.070979e-01
+    e-  iters  18 | D~eps/|B(eps0)| 2.0e-09 | |eps-eps0|/|K| 7.20e-02 | G 1.807897e-02 | int T -1.807726e-02 | |G+int T|/G 9.48e-05 | /(G+int|mu|) 3.96e-06 | E_eul grid/int|mu| -8.2e-07 | E_- grid 2.071025e-01 vs quad 2.070979e-01
+  sigma R = 8, kappa_K = 0.5, v = 0.15839, L = 3, ra = 1.5, rb = 2.7, N = 128: 68 s
+    e1  iters  11 | D~eps/|B(eps0)| 2.1e-08 | |eps-eps0|/|K| 5.41e-02 | G 4.270415e-04 | int T -4.125820e-04 | |G+int T|/G 3.39e-02 | /(G+int|mu|) 1.96e-04 | E_eul grid/int|mu| -1.4e-05 | E_- grid 3.659365e-02 vs quad 3.659041e-02
+  sigma R = 8, kappa_K = 0.5, v = 0.15839, L = 3, ra = 1.5, rb = 2.7, N = 160: 127 s
+    e1  iters  11 | D~eps/|B(eps0)| 2.2e-09 | |eps-eps0|/|K| 5.41e-02 | G 4.141358e-04 | int T -4.118059e-04 | |G+int T|/G 5.63e-03 | /(G+int|mu|) 3.17e-05 | E_eul grid/int|mu| -3.7e-06 | E_- grid 3.657686e-02 vs quad 3.659041e-02
+  sigma R = 4, kappa_K = 0.5, v = 0.24618, L = 6, ra = 3, rb = 5.4, N = 96: 30 s
+    e1  iters  12 | D~eps/|B(eps0)| 1.7e-07 | |eps-eps0|/|K| 7.60e-02 | G 2.036847e-03 | int T -1.890468e-03 | |G+int T|/G 7.19e-02 | /(G+int|mu|) 1.14e-03 | E_eul grid/int|mu| -2.9e-04 | E_- grid 6.321551e-02 vs quad 6.312985e-02
+  [PASS] eps != eps0: iterations >= 3 and |eps - eps0| > 1e-3 |K|
+  [PASS] D~ eps residual at the solver tolerance: worst 2.2e-09
+  [FAIL] Witten identity G + int T = 0: worst |G + int T| / G 5.6e-03 at the finest grid of each case
+  [PASS] grid int mu dV = 0: worst |grid E_eul| / int|mu| dV 3.7e-06
+  [PASS] grid E_- = quadrature E_-: worst 3.7e-04
+FAILED: Witten identity G + int T = 0
+exit 1
+
+################ B. record_controls2.log: python -B irrotational.py --controls   (run from notes/warp; script = 3e25cd8)
+HEAD 3e25cd8 dirty: 0
+== mutations: each must make its named checks fail, the silent checks must pass, unmutated quick runs pass
+  [PASS] every check is named by a mutation: 34 checks, unnamed []
+  [PASS] unmutated sym3 passes: exit 0, 0 failed
+  [PASS] unmutated sym4 passes: exit 0, 0 failed
+  [PASS] unmutated adm passes: exit 0, 0 failed
+  [PASS] unmutated energy passes: exit 0, 0 failed
+  [PASS] unmutated kappa passes: exit 0, 0 failed
+  [PASS] unmutated identity passes: exit 0, 0 failed
+  [PASS] --mutate=curl (sym3) fails 2 named, keeps 0 silent: exit 1, 6 failed
+  [PASS] --mutate=curl (sym4) fails 1 named, keeps 0 silent: exit 1, 2 failed
+  [PASS] --mutate=curl (energy) fails 4 named, keeps 0 silent: exit 1, 5 failed
+  [PASS] --mutate=beta2 (sym3) fails 2 named, keeps 0 silent: exit 1, 2 failed
+  [PASS] --mutate=Jsign (sym3) fails 0 named, keeps 1 silent: exit 0, 0 failed
+  [PASS] --mutate=nusign (sym4) fails 1 named, keeps 0 silent: exit 1, 2 failed
+  [PASS] --mutate=prof3 (sym3) fails 1 named, keeps 0 silent: exit 1, 2 failed
+  [PASS] --mutate=join (sym3) fails 3 named, keeps 0 silent: exit 1, 3 failed
+  [PASS] --mutate=width (sym3) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=mucoef (sym3) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=adm_notr (adm) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=adm_m (adm) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=adm_p (adm) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=quad (energy) fails 4 named, keeps 0 silent: exit 1, 5 failed
+  [PASS] --mutate=coarse (energy) fails 1 named, keeps 0 silent: exit 1, 3 failed
+  [PASS] --mutate=musign (sym3) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=musign (energy) fails 2 named, keeps 5 silent: exit 1, 3 failed
+  [PASS] --mutate=musign (identity) fails 1 named, keeps 0 silent: exit 1, 3 failed
+  [PASS] --mutate=natJ0 (energy) fails 2 named, keeps 0 silent: exit 1, 2 failed
+  [PASS] --mutate=fdj (energy) fails 2 named, keeps 0 silent: exit 1, 4 failed
+  [PASS] --mutate=fdjtr (energy) fails 1 named, keeps 1 silent: exit 1, 3 failed
+  [PASS] --mutate=omega (energy) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=split_old (energy) fails 1 named, keeps 0 silent: exit 1, 4 failed
+  [PASS] --mutate=kap (kappa) fails 2 named, keeps 0 silent: exit 1, 2 failed
+  [PASS] --mutate=port (identity) fails 2 named, keeps 1 silent: exit 1, 2 failed
+  [PASS] --mutate=norm (identity) fails 3 named, keeps 0 silent: exit 1, 3 failed
+  [PASS] --mutate=notrk (identity) fails 1 named, keeps 0 silent: exit 1, 3 failed
+  [PASS] --mutate=loose (identity) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=kx2 (identity) fails 1 named, keeps 1 silent: exit 1, 2 failed
+  [PASS] --mutate=mugrid (identity) fails 2 named, keeps 0 silent: exit 1, 3 failed
+all checks passed
+exit 0
+
+################ C. record_controls.log: the first --controls run (script = ecbb6fb); its row for --mutate=fdj fails
+HEAD 43f4f00 dirty: 0
+== mutations: each must make its named checks fail, the silent checks must pass, unmutated quick runs pass
+  [PASS] every check is named by a mutation: 34 checks, unnamed []
+  [PASS] unmutated sym3 passes: exit 0, 0 failed
+  [PASS] unmutated sym4 passes: exit 0, 0 failed
+  [PASS] unmutated adm passes: exit 0, 0 failed
+  [PASS] unmutated energy passes: exit 0, 0 failed
+  [PASS] unmutated kappa passes: exit 0, 0 failed
+  [PASS] unmutated identity passes: exit 0, 0 failed
+  [PASS] --mutate=curl (sym3) fails 2 named, keeps 0 silent: exit 1, 6 failed
+  [PASS] --mutate=curl (sym4) fails 1 named, keeps 0 silent: exit 1, 2 failed
+  [PASS] --mutate=curl (energy) fails 4 named, keeps 0 silent: exit 1, 5 failed
+  [PASS] --mutate=beta2 (sym3) fails 2 named, keeps 0 silent: exit 1, 2 failed
+  [PASS] --mutate=Jsign (sym3) fails 0 named, keeps 1 silent: exit 0, 0 failed
+  [PASS] --mutate=nusign (sym4) fails 1 named, keeps 0 silent: exit 1, 2 failed
+  [PASS] --mutate=prof3 (sym3) fails 1 named, keeps 0 silent: exit 1, 2 failed
+  [PASS] --mutate=join (sym3) fails 3 named, keeps 0 silent: exit 1, 3 failed
+  [PASS] --mutate=width (sym3) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=mucoef (sym3) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=adm_notr (adm) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=adm_m (adm) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=adm_p (adm) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=quad (energy) fails 4 named, keeps 0 silent: exit 1, 5 failed
+  [PASS] --mutate=coarse (energy) fails 1 named, keeps 0 silent: exit 1, 3 failed
+  [PASS] --mutate=musign (sym3) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=musign (energy) fails 2 named, keeps 5 silent: exit 1, 3 failed
+  [PASS] --mutate=musign (identity) fails 1 named, keeps 0 silent: exit 1, 3 failed
+  [PASS] --mutate=natJ0 (energy) fails 2 named, keeps 0 silent: exit 1, 2 failed
+  [FAIL] --mutate=fdj (energy) fails 2 named, keeps 0 silent: exit 1, 3 failed, NOT failed: ["control: finite-difference J of Natario's K = his closed-form J"]
+  [PASS] --mutate=omega (energy) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=split_old (energy) fails 1 named, keeps 0 silent: exit 1, 4 failed
+  [PASS] --mutate=kap (kappa) fails 2 named, keeps 0 silent: exit 1, 2 failed
+  [PASS] --mutate=port (identity) fails 2 named, keeps 1 silent: exit 1, 2 failed
+  [PASS] --mutate=norm (identity) fails 3 named, keeps 0 silent: exit 1, 3 failed
+  [PASS] --mutate=notrk (identity) fails 1 named, keeps 0 silent: exit 1, 3 failed
+  [PASS] --mutate=loose (identity) fails 1 named, keeps 0 silent: exit 1, 1 failed
+  [PASS] --mutate=kx2 (identity) fails 1 named, keeps 1 silent: exit 1, 2 failed
+  [PASS] --mutate=mugrid (identity) fails 2 named, keeps 0 silent: exit 1, 3 failed
+FAILED: --mutate=fdj (energy) fails 2 named, keeps 0 silent
+exit 1
+
+################ D. probes/fdj_energy_quick_old.log: the failing row run on its own (post hoc, script = ecbb6fb), check lines only
+HEAD 43f4f00 script ecbb6fb; post hoc diagnostic of the controls row --mutate=fdj (energy)
+2026-12-19T22:10:00-08:00
+  [PASS] tail quadrature = (3/2) v^2 c^2 R2^-5
+  [PASS] control: this quadrature reproduces natario_output.txt
+  [PASS] control: Natario E_Eul = -(1/32 pi) int |curl X|^2: worst 1.5e-15
+  [PASS] control: finite-difference J of Natario's K = his closed-form J: worst 5.0e-12 of max |J| (the closed-form J is not zero)
+  [PASS] E_- converged (relative change < 1e-4 on doubling the nodes): worst 2.3e-05
+  [FAIL] closed-form angular integral = 2D quadrature: worst 1.0e+04
+  [PASS] int mu dV = 0 (quadrature): worst |int mu dV| / int |mu| dV = 1.4e-15
+  [FAIL] finite-difference J of the drive's K vanishes: worst max|J_fd| / max|dK| = 4.4e-02
+  [FAIL] local exponent d ln E_- / d ln v = 2: worst |p - 2| = 1.0e+00
+  [PASS] control: the same code on Natario's fields gives exponent 1
+  [PASS] at J = 0 the minimal split is (-mu)_+
+FAILED: closed-form angular integral = 2D quadrature, finite-difference J of the drive's K vanishes, local exponent d ln E_- / d ln v = 2
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:16.93
+	Maximum resident set size (kbytes): 489952
+exit 1
+2026-12-19T22:12:17-08:00
+
+################ E. probes/fdj_fdjtr_energy_quick_new.log: --mutate=fdj and --mutate=fdjtr on their own (post hoc, script = 3e25cd8), check lines only
+HEAD 3e25cd8 dirty: 0 --part=energy --quick --mutate=fdj
+2026-12-19T22:13:00-08:00
+  [PASS] tail quadrature = (3/2) v^2 c^2 R2^-5
+  [PASS] control: this quadrature reproduces natario_output.txt
+  [PASS] control: Natario E_Eul = -(1/32 pi) int |curl X|^2: worst 1.5e-15
+  [FAIL] control: finite-difference J of Natario's K = his closed-form J: worst 1.0e+00 of max |J| (the closed-form J is not zero)
+  [PASS] E_- converged (relative change < 1e-4 on doubling the nodes): worst 2.3e-05
+  [FAIL] closed-form angular integral = 2D quadrature: worst 1.0e+04
+  [PASS] int mu dV = 0 (quadrature): worst |int mu dV| / int |mu| dV = 1.4e-15
+  [FAIL] finite-difference J of the drive's K vanishes: worst max|J_fd| / max|dK| = 4.4e-02
+  [FAIL] local exponent d ln E_- / d ln v = 2: worst |p - 2| = 1.0e+00
+  [PASS] control: the same code on Natario's fields gives exponent 1
+  [PASS] at J = 0 the minimal split is (-mu)_+
+FAILED: control: finite-difference J of Natario's K = his closed-form J, closed-form angular integral = 2D quadrature, finite-difference J of the drive's K vanishes, local exponent d ln E_- / d ln v = 2
+exit 1
+2026-12-19T22:15:17-08:00
+HEAD 3e25cd8 dirty: 0 --part=energy --quick --mutate=fdjtr
+2026-12-19T22:15:17-08:00
+  [PASS] tail quadrature = (3/2) v^2 c^2 R2^-5
+  [PASS] control: this quadrature reproduces natario_output.txt
+  [PASS] control: Natario E_Eul = -(1/32 pi) int |curl X|^2: worst 1.5e-15
+  [PASS] control: finite-difference J of Natario's K = his closed-form J: worst 5.0e-12 of max |J| (the closed-form J is not zero)
+  [PASS] E_- converged (relative change < 1e-4 on doubling the nodes): worst 2.3e-05
+  [FAIL] closed-form angular integral = 2D quadrature: worst 1.0e+04
+  [PASS] int mu dV = 0 (quadrature): worst |int mu dV| / int |mu| dV = 1.4e-15
+  [FAIL] finite-difference J of the drive's K vanishes: worst max|J_fd| / max|dK| = 4.4e-02
+  [FAIL] local exponent d ln E_- / d ln v = 2: worst |p - 2| = 1.0e+00
+  [PASS] control: the same code on Natario's fields gives exponent 1
+  [PASS] at J = 0 the minimal split is (-mu)_+
+FAILED: closed-form angular integral = 2D quadrature, finite-difference J of the drive's K vanishes, local exponent d ln E_- / d ln v = 2
+exit 1
+2026-12-19T22:17:33-08:00
+
+################ F. probes/probe_fdj_trace_output.txt: tr K of Natario's K at the points of the C_FDJN control (the 'fdj' rows run the mutation as changed in 3e25cd8)
+HEAD 3e25cd8 dirty: 0; run from notes/warp: python -B probes/probe_fdj_trace.py
+all checks passed
+mut=''     sig= 4.0 v=0.7: worst rel J diff 3.21e-12  max|trK| 1.67e-16  max|K| 1.36e+00  max|J| 4.48e-01
+mut=''     sig=16.0 v=1.3: worst rel J diff 4.99e-12  max|trK| 3.55e-15  max|K| 3.16e+01  max|J| 5.00e+01
+all checks passed
+mut='fdj'  sig= 4.0 v=0.7: worst rel J diff 1.00e+00  max|trK| 1.67e-16  max|K| 1.36e+00  max|J| 4.48e-01
+mut='fdj'  sig=16.0 v=1.3: worst rel J diff 1.00e+00  max|trK| 3.55e-15  max|K| 3.16e+01  max|J| 5.00e+01
+exit 0
+
+################ G. probes/probe_fdj_bitwise_output.txt: fd_J without a mutation at ecbb6fb against 3e25cd8
+HEAD 3e25cd8; run from notes/warp: python -B probes/probe_fdj_bitwise.py
+HEAD 3e25cd8
+unmutated fd_J ecbb6fb vs HEAD: bitwise equal J: True  max|dK| equal: True  max|J| 0.1283833503564183
+mut=fdj: max|J_mut - J| / max|J| = 1.487e+00
+mut=fdjtr: max|J_mut - J| / max|J| = 9.586e-01
+exit 0
+
+################ H. queue.log, and the memory logger: awk '...' memwatch.log (peak rss, minimum available memory, highest 1-minute load; the machine is shared)
+2026-12-19T20:42:38-08:00 start pilot_id8
+2026-12-19T20:47:45-08:00 end pilot_id8 rc=0
+2026-12-19T20:47:45-08:00 start pilot_id4_full
+2026-12-19T20:55:29-08:00 end pilot_id4_full rc=0
+2026-12-19T20:55:29-08:00 start record_all
+2026-12-19T21:21:56-08:00 end record_all rc=0
+2026-12-19T21:21:56-08:00 start record_controls
+2026-12-19T22:07:58-08:00 end record_controls rc=0
+2026-12-19T22:17:46-08:00 start record_controls2
+2026-12-19T23:05:51-08:00 end record_controls2 rc=0
+memwatch: peak rss 3619928 kB at 2026-12-19T20:47:38-08:00; minimum available 2424 MB at 2026-12-19T20:47:38-08:00; highest 1-minute load 1.57; 144 samples
