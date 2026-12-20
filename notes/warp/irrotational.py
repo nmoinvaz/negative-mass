@@ -509,8 +509,8 @@ def fd_J(Kfun, P, h):
         e = np.zeros_like(P)
         e[j] = h
         dK.append((-Kfun(P + 2 * e) + 8 * Kfun(P + e) - 8 * Kfun(P - e) + Kfun(P - 2 * e)) / (12 * h))
-    drop = MUT == "fdj"
-    J = np.stack([(sum(dK[j][i, j] for j in range(3)) - (0 if drop else sum(dK[i][k, k] for k in range(3)))) / (8 * np.pi)
+    cdiv, ctr = (0 if MUT == "fdj" else 1), (0 if MUT == "fdjtr" else 1)
+    J = np.stack([(cdiv * sum(dK[j][i, j] for j in range(3)) - ctr * sum(dK[i][k, k] for k in range(3))) / (8 * np.pi)
                   for i in range(3)])
     return J, max(float(np.max(np.abs(a))) for a in dK)
 
@@ -967,6 +967,7 @@ MUT_EXPECT = {
     "musign": [("sym3", [C_MU3]), ("energy", [C_QUADT, C_REPRO]), ("identity", [C_WIT])],
     "natJ0": [("energy", [C_EXPNAT, C_REPRO])],
     "fdj": [("energy", [C_FDJN, C_FDJ0])],
+    "fdjtr": [("energy", [C_FDJ0])],
     "omega": [("energy", [C_OMEGA])],
     "split_old": [("energy", [C_SPL0])],
     "kap": [("kappa", [C_KAP, C_L3])],
@@ -980,6 +981,7 @@ MUT_EXPECT = {
 MUT_SILENT = {
     "Jsign": [("sym3", [C_J3])],
     "musign": [("energy", [C_ENUL, C_EXP, C_CONV, C_ANG, C_SPL0])],
+    "fdjtr": [("energy", [C_FDJN])],
     "port": [("identity", [C_NATID])],
     "kx2": [("identity", [C_WIT])],
 }
