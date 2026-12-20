@@ -36,6 +36,10 @@ than by a window, so it is above this note's 10.32 v_c. Both rest on the same co
 leading eigenvalue keeps falling beyond m = 21/2. #120 computed it for m = 23/2 to 41/2, where it falls strictly and stays
 below both lines, so the condition now concerns m > 41/2 only. #125 recomputed m = 23/2, 29/2, 35/2 and 41/2 with this
 note's code, within 3.0×10⁻⁶ of #120's ([tanh_spectrum_check.md](tanh_spectrum_check.md)).
+Update, 2026-12-19: #95 bounds every eigenvalue in the sector m by |μ| ≤ A/(4(|m| − ½)) with A = max r|f′|, *proved* by hand
+([tanh_sector_bound.md](tanh_sector_bound.md)). At σR = 2 and 4 that puts the leading |μ|v_c below 0.0830 and 0.0969 for
+every m ≥ 27/2, so the condition no longer concerns any m beyond the computed sectors. The sectors m = 23/2 and 25/2
+stay *numerical evidence*.
 
 The identity ∫τ₁|ψ|² = ∫τ₁|χ|² = 0 has nothing to evaluate on, since there is no real candidate, and for this profile it
 would hold without one (§5).
@@ -45,6 +49,8 @@ Thin walls (#96, §7). ρ(T₁)v_c = 0.29951080 at σR = 8 and 0.22508330 at σR
 a real zero mode needs |v| > 9.57 v_c at σR = 8 and > 8.87 v_c at σR = 16, given that the leading eigenvalue keeps
 falling beyond m = 21/2, which is assumed there. At σR = 8 the box value at L = 3.5 is 3.9×10⁻⁴ below this one, and the
 box error does not clearly account for that difference. At σR = 16 there is no box value. Status: *numerical evidence*.
+Update, 2026-12-19: #95's bound covers m ≥ 33/2 at σR = 8 and m ≥ 37/2 at σR = 16, so the assumption stays for m = 23/2 to
+31/2 and 23/2 to 35/2 ([tanh_sector_bound.md](tanh_sector_bound.md)).
 
 ## 1. What is computed
 
