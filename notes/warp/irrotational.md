@@ -486,3 +486,25 @@ All runs were one process at `nice -n 10` with `OMP_NUM_THREADS=1` on a four-cor
 Peak resident size 3.62 GB (3619928 kB, the σR = 8 N = 160 pilot, 2026-12-19 20:47:38), minimum available memory 2424 MB
 at the same minute, highest 1-minute load 1.57 (all of it, not only these runs); `memwatch.log` is a logger and stopped
 nothing.
+
+## Coordinator's review (#91)
+
+- Branch `wip/i91-irrotational` (d1896f4 … 4c70b78), raw `I91-rpi5` (938831bc5 … b423796fd). Ten commits with the normal
+  identity. They write the three new files and two lines under `natario.md`'s zero-vorticity bullet. The raw README
+  (938831bc5, 12:51) and the design (d1896f4, 13:02) precede the script (ecbb6fb, 20:41) and every run. The design's
+  amendment (cceb2c6, 20:04) also precedes them. d7689af's title is 74 characters, over the limit of 72; it is pushed
+  and was not rewritten.
+- Rerun on the Mac (Apple M5, the repository venv, `OMP_NUM_THREADS=1`, `nice -n 10`, from `notes/warp`):
+  - `python -B irrotational.py --part=energy` exits 0 in 139 s. Every line of its energy section equals part A of
+    `irrotational_output.txt` except the E_Eul column, a quantity that is zero by item 4. That column differs at roundoff,
+    between 1e-21 and 1e-14.
+  - `--part=energy --quick --mutate=fdj` exits 1 and fails the same four checks as part E. The one residual that
+    differs reads 1.3e-15 against 1.4e-15.
+- The `fdj` change after the first `--controls` run changes a mutation, not a threshold. The design had paired the
+  mutation with a check it cannot reach, since Natário's K is traceless. The unmutated `fd_J` is bit-identical (part G),
+  and the record run stands.
+- The v² law needs no computation. Items 1 and 6 make E₋ = v² ∫(−μ₁)₊ for every X = v∇φ₁ on a flat slice with lapse 1,
+  given the minimal split (`mass_bounds.md` item 3). So the answer to #91's question is *proved* by hand for all such
+  drives. The computation checks the code path and gives C(σR) for one family, with tail constant c = R³.
+- The Witten identity is **not met** at σR = 4, a = 0.25 (1.28e-3) or at σR = 8 (5.63e-3), against 1e-3. σR = 16 and 32
+  were not run. The residual falls 13 to 18 times per grid step, which points to resolution, but the cause is not shown.
