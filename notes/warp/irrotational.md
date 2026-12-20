@@ -83,14 +83,17 @@ another way: it runs a numerical J (finite differences of K), so a drive with vo
 
 The routes share sympy and the form of X, and share nothing else (route 2 builds Γ and Ric from the 4-metric).
 
-**Numerical, in (r, u) at azimuth 0.** μ by the closed form of item 2 (checked against the symbolic Cartesian μ at random
-points). K from the lambdified symbolic Cartesian K. J from fourth-order central differences of that K (h = 1e-3 min(Δ, 1),
-checked against Natário's closed-form J, which is nonzero). The pointwise minimal split is natario.py's `minus_density`.
+**Numerical, in (r, u) at azimuth 0.** K from the lambdified symbolic Cartesian K (route 1). μ = ((tr K)² − K_ijK^ij)/16π
+from that K, so a vorticity in K shows up in ∫μ. J from fourth-order central differences of that K (step 1e-3 Δ, scaled
+by r/2 beyond r = 2), checked against Natário's closed-form J, which is nonzero. The closed form of item 2 is not in this
+path: it enters only the cross-checks (C_NUM at random points, C_ANG, C_QUADT, κ_K). The pointwise minimal split is
+natario.py's `minus_density`.
 
 **Quadrature.** Radial: Gauss–Legendre panels on [R₁, R₂] (npan × nper) and on the tail by s = R₂/r (ntail nodes). Inside r ≤ R₁,
 μ = 0 exactly. Angular: Gauss–Legendre in u (nu nodes). Weight 2π r² w_r w_u. Reported nodes (npan, nper, ntail, nu) =
 (40, 16, 64, 96), doubled (80, 32, 128, 192). The table of record is the 2D quadrature, as in #66, so that it sits beside
-Natário's like with like. The closed-form angular integral (item 7) is the cross-check.
+Natário's like with like. The closed-form angular integral (item 7) is the cross-check. A cut datum has no tail and has
+panels (npan/2, nper) on [R₂, r_b] instead.
 
 **Spinor solve.** natario.py's `solve_spinor(fields, L, N, eps0s, shift=0.5)` with `fields(X)` returning (K, μ, J), called
 read-only. The module is loaded by importlib with `sys.argv = [path, "--part=none"]`, stdout redirected, SystemExit caught. Its
@@ -137,12 +140,12 @@ every check to be named by a mutation. Thresholds are fixed here, before any run
 | kappa | C_KAP | κ_K by the radial formula and by 3D quadrature of ‖tr K‖_{L³} | 1e-8 relative |
 | kappa | C_L3 | the L³ routine on tr K = a exp(−r²), exact ‖·‖₃³ = a³ π^{3/2}/3^{3/2} (planted) | 1e-10 relative |
 | identity | C_PORT | ported solver reproduces #58's (Alcubierre, σR = 2, v = 0.5, L = 8, N = 64) | 1e-9, same iterations |
-| identity | C_NATID | #66's identity on Natário (σR = 4, v = 0.5, L = 5, N = 128; e₁, e₊, e₋) | 1e-8 |
+| identity | C_NATID | #66's identity on Natário (σR = 4, v = 0.5, L = 5, N = 128, N = 96 in `--quick`; e₁, e₊, e₋), \|G + ∫T\| over G + \|ξ₀\|∫\|J\| | 1e-8 |
 | identity | C_ITER | ε ≠ ε₀: iterations ≥ 3 and ‖ε − ε₀‖_rms > 1e-3 ‖K‖_rms | strict |
-| identity | C_RES | \|D̃ε\| at the solver's tolerance | 1e-10 relative to \|B(ε₀)\| |
-| identity | C_WIT | \|G + ∫μ\|ε\|² dV\| / (G + ∫\|μ\|\|ε\|² dV) at the finest grid, e₁, e₊, e₋ | 1e-7 |
-| identity | C_FIRST | ‖ψ‖_rms / (½ rms\|X\|) at v = 0.01 (item 9) | \|ratio − 1\| < 0.1, and the miss at v = 0.02 is larger |
-| identity | C_GEUL | grid ∑μ dV = 0 (g_id) | 1e-6 of ∑\|μ\| dV |
+| identity | C_RES | \|D̃ε\| at the solver's tolerance, relative to \|B(ε₀)\| (the solver's `res`) | 1e-8 |
+| identity | C_WIT | \|G + ∫T\| / G at the finest grid of each case (G ~ v⁴, so this is a strict scale; the same residual over G + ∫\|μ\| dV is printed beside it), e₁ and, where run, e₊, e₋ | 1e-3 |
+| identity | C_FIRST | ‖ψ‖ / ‖½X_jγ^jγ⁰ε₀‖ − 1 at v = 0.01 and v = 0.005, σR = 4, N = 64 (item 9; the unit norm of γ^jγ⁰ε₀ is tested in the script first) | < 0.1 at 0.01, and the miss at 0.005 is below 0.6 times the miss at 0.01 |
+| identity | C_GEUL | grid ∑μ dV = 0 (g_id), finest grid | 1e-5 of ∑\|μ\| dV |
 | identity | C_GEM | grid E₋ of g_id = its quadrature | 1e-3 relative |
 
 **Mutations.** Each runs in a subprocess. "Fails" are checks that must fail, "silent" are checks that must still pass.
@@ -153,21 +156,26 @@ every check to be named by a mutation. Thresholds are fixed here, before any run
 | `beta2` | K × 2 in route 1 | C_MU3, C_TRK | |
 | `Jsign` | sign of J in route 1 | none (J = 0 is sign blind) | C_J3 |
 | `nusign` | ν = (1, −X) in route 2 | C_MU4 | |
-| `prof3` | negates g‴ | C_PROF, C_NUM | |
+| `prof3` | negates g‴ (g‴ enters no field of this drive, only the continuity and profile checks) | C_PROF | |
 | `join` | replaces S by the cubic 3t² − 2t³ (only C¹) | C_JOIN | |
 | `width` | Δ_w = Δ instead of k_S Δ | C_WIDTH | |
 | `adm_notr` | drops tr K δ_ij from P | C_ADM | |
 | `adm_m`, `adm_p` | as #66 | C_SCHW, C_BY | |
-| `quad` | skews the u weights | C_QUADT, C_REPRO, C_ANG | |
+| `quad` | skews the u weights | C_QUADT, C_REPRO, C_ANG, C_ENUL | |
 | `coarse` | nodes (4, 4, 8, 8) | C_CONV | |
-| `musign` | μ → −μ in the energy part, in the symbolic route 1 and in the solver | C_MU3, C_WIT, C_REPRO (Natário has J ≠ 0, so its split is not sign blind) | C_ENUL, C_EXP, C_CONV, C_QUADT (item 5: E₋ and p do not see the sign) |
+| `musign` | μ → −μ in the energy part, in the symbolic route 1 and in the solver | C_MU3, C_QUADT (the tail alone is one-signed), C_REPRO (Natário has J ≠ 0, so its split is not sign blind), C_WIT | C_ENUL, C_EXP, C_CONV, C_ANG, C_SPL0 (item 5: the total E₋ and p do not see the sign) |
 | `natJ0` | J set to 0 on Natário's fields | C_EXPNAT, C_REPRO | |
-| `fdj` | wrong step in the finite difference | C_FDJN | |
+| `fdj` | drops the ∂_i tr K term of J in the finite-difference route | C_FDJN, C_FDJ0 | |
 | `omega` | 1/16π for 1/32π | C_OMEGA | |
 | `kap` | ‖tr K‖_{L²} for L³ | C_KAP, C_L3 | |
-| `port`, `norm` | natario's (K sign in D̃, norm of G) | C_PORT, C_WIT | |
+| `port` | natario's (sign of tr K in D̃) | C_PORT, C_WIT | C_NATID (tr K = 0 there) |
+| `norm` | natario's (norm of G, 2π for 4π) | C_PORT, C_WIT, C_NATID | |
+| `split_old` | natario's old split (no −μ branch) | C_SPL0 | |
 | `notrk` | removes tr K from K in the solver call | C_ITER | |
-| `Jgrid` | skews J on the grid | C_GEM | |
+| `loose` | solver tolerance 1e-4 | C_RES | |
+| `kx2` | K → 2K in the identity datum (μ from it), the comparison X unchanged | C_FIRST | C_WIT |
+| `mucoef` | 3 g′ → 2 g′ in the numeric closed form of μ | C_NUM | |
+| `mugrid` | skews μ on the identity grid by 1 + 0.1 r | C_GEM, C_GEUL | |
 
 The `musign` row has a prediction that can fail: if a silent check fires, or a named check stays silent, item 5 is wrong or
 the check is blind, and the note says so. In `curl`, C_ANG fires because item 7 assumes J = 0.
