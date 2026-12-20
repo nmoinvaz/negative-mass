@@ -146,6 +146,8 @@ e_x − x r̂). Alcubierre's X = v f e_x [Alc94] lacks the term (v f′/2)(r e_x
   computed here separates it from other effects of the profile.
 - J = (1/16π)∇×∇×w, so J = 0 for every zero-vorticity flat-slice drive, and item 3 would then give E₋ = ∫(−μ)₊, which
   is O(v²). That is a hand consequence and is not computed here, so whether the O(v) cost needs vorticity is open.
+  2026-12-19 (#91): computed for one family, X = ∇(v x g(r)) with a C^∞ join at σR = 4, 8, 16, 32 (irrotational.md): E₋ =
+  C(σR) v² with C = 1.04 to 1.93 and local exponent 2.00000, so the O(v) term is absent for that family. Other X = ∇φ are not run.
 - Natário data have M = 0 like Alcubierre's, so they test the bounds' hypotheses only. The difference from #58 item 5
   is the spinor, which exists for all v here, and for Alcubierre only below v_c = 3.7, 2.5, 1.6 and 0.99 at σR = 2, 4,
   8 and 16.
