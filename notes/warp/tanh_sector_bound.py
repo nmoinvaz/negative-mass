@@ -15,7 +15,7 @@ four lines.
     python notes/warp/tanh_sector_bound.py --mutate=<name>    one broken input or proof step, exit 1
     python notes/warp/tanh_sector_bound.py --controls         every mutation, exit 0 iff each fails as predicted
 
-Mutations: half shift sin8 vc m0down bump dropdata Acoarse.
+Mutations: half shift sin8 vc m0down bump dropdata Acoarse gprime.
 """
 import argparse
 import math
@@ -53,6 +53,7 @@ MUTATIONS = {
     "bump": ["data_2"],
     "dropdata": ["parse_counts"],
     "Acoarse": ["cert_A_2", "cert_A_4", "cert_A_8", "cert_A_16"],
+    "gprime": ["sym_dsech2", "cert_A_2", "cert_A_4", "cert_A_8", "cert_A_16"],
 }
 
 MUT = None
@@ -63,6 +64,10 @@ def check(name, ok, detail):
     RESULTS.append((name, bool(ok)))
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}: {detail}")
     return bool(ok)
+
+
+def dsech_coef():
+    return 2 if MUT == "gprime" else -2
 
 
 def sc_const():
@@ -84,6 +89,11 @@ def part_sym():
     fp = sg * (sp.sech(sg * (r + R)) ** 2 - sp.sech(sg * (r - R)) ** 2) / (2 * sp.tanh(sg * R))
     d = sp.simplify((sp.diff(f, r) - fp).rewrite(sp.exp))
     check("sym_derivative", d == 0, f"f' - sigma (sech^2 sigma(r+R) - sech^2 sigma(r-R)) / (2 tanh sigma R) simplifies to {d}")
+
+    xs = sp.symbols("x", real=True)
+    tanh_exp = (sp.exp(2 * xs) - 1) / (sp.exp(2 * xs) + 1)
+    d = sp.simplify((sp.diff(sp.sech(xs) ** 2, xs) - dsech_coef() * sp.sech(xs) ** 2 * tanh_exp).rewrite(sp.exp))
+    check("sym_dsech2", d == 0, f"d/dx sech^2 x + 2 sech^2 x (e^2x - 1)/(e^2x + 1) simplifies to {d}, the form in the interval derivative")
 
     a, b, c = sp.symbols("a b c", real=True)
     sx = sp.Matrix([[0, 1], [1, 0]])
@@ -160,7 +170,7 @@ def sech2_iv(x):
 
 def dsech2_iv(x):
     e2 = iv.exp(2 * x)
-    return -2 * sech2_iv(x) * (e2 - 1) / (e2 + 1)
+    return dsech_coef() * sech2_iv(x) * (e2 - 1) / (e2 + 1)
 
 
 def tanhR_iv(sig):
@@ -182,7 +192,7 @@ def gp_iv(rI, sig):
     return -fp - rI * fpp
 
 
-def enclose_A(sig, reltol, rmax=6.0):
+def enclose_A(sig, reltol, rmax=6.0, max_nodes=5000):
     """Branch and bound with the mean-value form g(I) in g(c) + g'(I) (I - c): returns (A_lo, A_hi) with
     A_lo <= max r|f'| <= A_hi on [0, rmax]. A box ends when its value width is below reltol times the best lower bound."""
     stack = [(mp.mpf(0), mp.mpf(rmax))]
@@ -192,6 +202,8 @@ def enclose_A(sig, reltol, rmax=6.0):
     while stack:
         a, b = stack.pop()
         nodes += 1
+        if nodes > max_nodes:
+            return best_lo, mp.inf, nodes
         mid = (a + b) / 2
         c = iv.mpf(mid)
         gc = g_iv(c, sig)
@@ -230,12 +242,14 @@ def part_A():
     rg = np.linspace(0.0, 4.0, 400001)
     for sig in SIGMAS:
         lo, hi, nodes = enclose_A(sig, tol)
-        gmax = float(np.max(rg * np.abs(fp_np(rg, sig))))
+        gv = rg * np.abs(fp_np(rg, sig))
+        gmax = float(np.max(gv))
+        r_at = float(rg[int(np.argmax(gv))])
         tail = tail_bound(sig)
         rel = float((hi - lo) / lo)
         ok = rel <= 1e-6 and gmax <= float(hi) and gmax >= float(lo) * (1 - rel) and tail < lo
         check(f"cert_A_{sig}", ok,
-              f"A in [{mp.nstr(lo, 12)}, {mp.nstr(hi, 12)}], relative width {rel:.1e} ({nodes} boxes), grid max {gmax:.9f}, "
+              f"A in [{mp.nstr(lo, 12)}, {mp.nstr(hi, 12)}], relative width {rel:.1e} ({nodes} boxes), grid max {gmax:.9f} at r = {r_at:.4f}, "
               f"tail r > 6 below {mp.nstr(tail, 3)}")
         out[sig] = (lo, hi)
     return out
@@ -483,6 +497,9 @@ def run():
           f"mpmath {mpmath.__version__}" + (f", mutation {MUT}" if MUT else ""))
     part_sym()
     Aenc = part_A()
+    if not all(math.isfinite(float(Aenc[sig][1])) for sig in SIGMAS):
+        print("== stopped: no finite enclosure of A, so the checks that use A are not run")
+        return 1
     data, vc_file, rows = parse_tables()
     vcs = part_vc(vc_file)
     part_pointwise(Aenc)
