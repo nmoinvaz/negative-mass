@@ -465,6 +465,9 @@ ecbb6fb) had 35 `[PASS]` rows and one `[FAIL]`, the `fdj` row (section 9.7, item
 7. **Post hoc runs** (parts D, E, F, G) are diagnostics of item 2 and are not results of record.
 8. **Natário's values** in 9.2 are read from `natario_output.txt`, not recomputed. The control that sends his fields through this
    quadrature reproduces 35 of its rows to 3.3e-06 (part A).
+9. **Memory figure.** Section 5 and the progress post on #91 give 4 GB ("4.0 GB measured") at N = 160. The memory logger's peak
+   resident size in the runs is 3.62 GB (3619928 kB, part H). No log of the 4.0 GB measurement is kept, and the two were not
+   reconciled; the figures quoted in this section are the logger's.
 
 `natario.md` has one dated line under its zero-vorticity bullet pointing here.
 
