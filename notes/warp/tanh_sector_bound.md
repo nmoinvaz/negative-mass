@@ -184,3 +184,25 @@ to 6 digits, so the ratio to ℓ² is 1 + 1/(32ℓ²) = 1.031250, 1.007813 and 1
 
 - [FL22] R. L. Frank, M. Loss, "A sharp criterion for zero modes of the Dirac equation", arXiv:2201.03610 (2022), as
   cited in [frank_loss.md](frank_loss.md) (references there). Used for the cap 1/(√3 v_c) only.
+
+## Coordinator's review (#95)
+
+- Branch `wip/i95-sector-bound` (a05d7fa … 0fa755e), raw `I95-rpi5` (d4d31c4b4, 782deeb5e). Four commits with the
+  normal identity. They write the three new files and the two dated updates of step 4. The raw README with the
+  predicted mutation sets (d4d31c4b4, 23:30) precedes the code and the runs of record (a05d7fa, 23:42).
+- None of the four commit titles follows the project's commit style (`tanh_sector_bound: Capitalized …`), and two exceed
+  72 characters. They are pushed and the raw README cites a05d7fa and 0fa755e, so they were merged unchanged.
+- §2 was read step by step and holds. The Pauli identity gives ‖Sψ‖₂ = ‖∇ψ‖₂. In the sector the components carry
+  ∂_φ = i(m ∓ ½), and |x∂_yu − y∂_xu|² ≤ ρ²|∇u|² gives ∫|∇ψ|² ≥ ℓ²∫|ψ|²/ρ² with ℓ = |m| − ½. Then τ₁²ρ² ≤ (r|f′|)²/4,
+  and the eigen equation closes the chain. The bound is on ‖S⁻¹M‖ in Ḣ¹, and so on the spectral radius, as the note
+  says.
+- A was recomputed on the Mac by separate code, a 40-digit mpmath maximisation of r|f′| that is not an enclosure. It
+  gives 1.09653826767, 2.03198806258, 4.01554540134 and 8.00780235519 at σR = 2, 4, 8 and 16, at r = 1.11447, 1.03048,
+  1.00776 and 1.00195. All four lie inside the certified enclosures of §3 at the stated digits.
+- Rerun on the Mac (Apple M5, the repository venv, `OMP_NUM_THREADS=1`, `nice -n 10`):
+  `python notes/warp/tanh_sector_bound.py` exits 0 in 2 s with 35 of 35 checks. Its check lines equal the output
+  file's except `vc_2`, where scipy and mpmath differ by 1.2e-16 against 0.0 on the Pi. `--mutate=half` exits 1 with
+  `data_2`, `data_4`, `data_8` and `data_16` failing, as declared.
+- The window at σR = 2 and 4 is now *proved* for m ≥ 27/2 in the units of v_c, which is a quadrature. It rests on
+  Galerkin eigenvalues (*numerical evidence*) for m ≤ 25/2. The σR = 4 margin at m₀ is 3.5×10⁻³, so m* is the number
+  to carry, as the note says.
