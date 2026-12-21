@@ -257,3 +257,21 @@ and the planted cases.
 The line printed for a mutation lists the failing checks cut at six names, so for `pole` (seven failing: C2, C2s, C3, C3s, C4, C5, C6) the printed list ends
 at C5; the pass rule uses the full list, and `missing` is empty. Two cases cost about 440 s instead of 45 s (`zmK`, `pole`), most likely the
 symbolic-c checks C2s and C3s on a non-zero result competing for a core; I did not look into it.
+
+## Coordinator's review (#108)
+
+Reviewed on the Mac (2026-12-21) after merging `wip/i108-metric-transfer`.
+
+- **Run of record, rerun.** From this directory, `OMP_NUM_THREADS=1 nice -n 10 ../../.venv/bin/python -u metric_transfer.py --jsonl <out>/rows.jsonl`:
+  exit 0, 133 of 133 checks, 67 s. The rows are byte-identical to `I108-rpi5/run/rows.jsonl`. The output equals
+  `metric_transfer_output.txt` except for timings and the float64 residuals of the planted fit (PL3a worst |p − 1.7| 2.7e-15 against
+  3.1e-15, C8 rss 4.2e-28 against 1.2e-28).
+- **Mutation.** `--mutate=vsign --quick` exits 1 and fails C1, C2, C3, C4 and C6 at l = 2 and 3 (C5 passes), the set the suite recorded.
+- **Design before the runs.** Both design commits (6c75013, 63c8035) precede the runs of record (661eb92, 4206b00). 63c8035 changed
+  checks C2, C6, C8 and C9, the planted cases and the mutation list. It did not change the norms of §2 or the verdict rules of §7.
+- **The result.** The state ratio settles at 1.864 and the velocity ratio is the exact factor ω times a bounded factor. Either way the loss
+  is polynomial in l. Because ε_l is smaller than any power (B1), that is enough for B1 and B2 to carry over to the metric on this sequence. The
+  velocity series' *undetermined* verdict comes from the fixed rule, not from the data, and the note says so. The status of §9.3 stands.
+- **Process.** The raw folder's README was first committed at 02:19, after the runs; AGENTS.md asks for it before the run. Nine of the 11
+  commit titles do not follow the conventional form or exceed 72 characters (de8421d also lacks the issue number). They were merged unchanged,
+  because the raw folder cites their hashes.
