@@ -645,7 +645,7 @@ def run_c188_compare(bx, stars, outdir, jdir, rroot, mut=None):
     cache = {ckey(k): v for k, v in pickle.load(open(pk[0], "rb")).items()}
     rs = box_rs(bx, stars)
     out = dict(box=bx["name"], rs=rs, scipy=sc, n_scipy=len(cache), lanes={}, mutate=mut)
-    ok = True
+    ok = allcnt = allph = True
     for lane in ("f64", "dd"):
         rec = os.path.join(rroot, "record", bx["name"] + ("" if lane == "f64" else "_dd") + ".json")
         r = json.load(open(rec))
@@ -655,12 +655,16 @@ def run_c188_compare(bx, stars, outdir, jdir, rroot, mut=None):
         ph = [phase_diff(mem[k].conjugate() if mut == "cmp_conj" else mem[k], cache[k]) for k in common]
         mod = [abs(abs(mem[k]) / abs(cache[k]) - 1) for k in common]
         cnt = abs(c["winding"] - sc["winding"]) < CRIT["WIND"] and abs(c["plant_diff"] - sc["plant_diff"]) < CRIT["WIND"]
-        out["lanes"][lane] = dict(winding=c["winding"], plant_diff=c["plant_diff"], margin=min(c["margin"], c["plant_margin"]), n_crate=len(mem), n_common=len(common),
+        mg = min(c["margin"], c["plant_margin"])
+        pok = bool(ph) and mg >= CRIT["FACTOR"] * max(max(ph), CRIT["PH_FLOOR"])
+        out["lanes"][lane] = dict(winding=c["winding"], plant_diff=c["plant_diff"], margin=mg, n_crate=len(mem), n_common=len(common),
                                   phase_max=max(ph) if ph else None, phase_median=statistics.median(ph) if ph else None,
-                                  modulus_max=max(mod) if mod else None, counts_equal=cnt)
-        ok = ok and cnt and bool(ph)
-    out["checks"] = dict(COUNTS_EQUAL=ok)
-    out["verdict"] = "OK" if ok else "REPORT COUNT"
+                                  modulus_max=max(mod) if mod else None, counts_equal=cnt, margin_over_10_phase=pok)
+        ok = ok and cnt and pok
+        allcnt = allcnt and cnt
+        allph = allph and pok
+    out["checks"] = dict(COUNTS_EQUAL=allcnt, PHASE=allph)
+    out["verdict"] = "OK" if ok else ("REPORT COUNT" if not allcnt else "REPORT PHASE")
     os.makedirs(os.path.join(rroot, "c188"), exist_ok=True)
     json.dump(out, open(os.path.join(rroot, "c188", bx["name"] + (f"__{mut}" if mut else "") + ".json"), "w"), indent=1)
     print(json.dumps(out, indent=1))
@@ -694,7 +698,7 @@ def run_mirror(bxs, stars, rroot, mut=None, tol=1e-12):
     json.dump(dict(mutate=mut, tol=tol, points=out, failed=bad), open(os.path.join(d, f"mirror{'_' + mut if mut else ''}.json"), "w"), indent=1)
     if mut:
         print(f"CONTROL {mut}: " + ("fired" if bad else "NOT FIRED"))
-        return 0 if bad else 1
+        return 1 if bad else 0
     print(f"MIRROR: {len(out) - bad} of {len(out)} points within {tol:g}")
     return 1 if bad else 0
 
