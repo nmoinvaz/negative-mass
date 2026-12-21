@@ -337,7 +337,8 @@ def ext_tortoise_lnEI(M, D, R0, r_s, w_guess, r_max=3000.0, xi_max=1e-3):
         kp = (cmath.sqrt(w2 - Vfun(r_max + dr, False)) - cmath.sqrt(w2 - Vfun(r_max - dr, False))) / (2 * dr) * f
         wout = 1j * k - kp / (2 * k)
         return pi / chi - wout
-    w1, w2_ = complex(w_guess), complex(w_guess) * (1 + 1e-6)
+    w1 = complex(w_guess)
+    w2_ = w1 + abs(w1.imag)
     f1, f2 = mismatch(w1), mismatch(w2_)
     for _ in range(60):
         w3 = w2_ - f2 * (w2_ - w1) / (f2 - f1)
