@@ -677,10 +677,11 @@ def main():
             ps = [fits[k][0] for k in FITS]
             summary[key] = (v, min(ps), max(ps), worst)
             print(f"{name:26} " + ' '.join(f'{p:8.4f}' for p in ps) + f" {min(ps):8.4f} {max(ps):8.4f}  {worst:8.3f} (limit {math.log(1.5):.3f})  {v}; rho(40)/rho(12) = {ratio:.4g}")
-        print('\nlocal exponent d ln rho / d ln(1+l) of rho_U1 between consecutive rows')
+        print('\nlocal exponent d ln rho / d ln(1+l) between consecutive rows, every series')
+        print(f"  {'':12} " + ' '.join(f'{key:>8}' for _, key in series))
         for a, b in zip(ALL[:-1], ALL[1:]):
-            e = float(mp.log(rows[b]['rho1'] / rows[a]['rho1']) / mp.log(mpf_ratio(b, a)))
-            print(f'  l = {a:2d} -> {b:2d}: {e:+.4f}')
+            es = [float(mp.log(rows[b][key] / rows[a][key]) / mp.log(mpf_ratio(b, a))) for _, key in series]
+            print(f'  l = {a:2d} -> {b:2d} ' + ' '.join(f'{e:+8.4f}' for e in es))
         print(f"\nverdict, primary series rho_U1: {summary['rho1'][0]}; p in [{summary['rho1'][1]:.4f}, {summary['rho1'][2]:.4f}] over F1-F7")
     print(f'\ntotal {time.time() - t00:.0f}s')
     ck.done()
