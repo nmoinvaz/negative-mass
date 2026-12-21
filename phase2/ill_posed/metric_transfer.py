@@ -674,13 +674,18 @@ def main():
                   ('|K|/|P|', 'nK'), ('|H2|/|P|', 'nH2'), ('|Ht1|/|P|', 'nH1')]
         print('\nfits of ln rho = ln C + p ln(1+l) on l = 2..12 (F1-F7, design 7); the range is a spread over fit choices, not an enclosure')
         print(f"{'series':26} " + ' '.join(f'{k:>8}' for k in FITS) + f" {'p min':>8} {'p max':>8}  extrapolation worst |ln(pred/actual)|  verdict")
-        summary = {}
+        summary, cs = {}, []
         for name, key in series:
             rr_ = {l: rows[l][key] for l in ALL}
             v, fits, worst, ratio, rl, rg = verdict(rr_, LX, ALL)
             ps = [fits[k][0] for k in FITS]
             summary[key] = (v, min(ps), max(ps), worst)
+            cs.append((name, [math.exp(fits[k][1]) for k in FITS]))
             print(f"{name:26} " + ' '.join(f'{p:8.4f}' for p in ps) + f" {min(ps):8.4f} {max(ps):8.4f}  {worst:8.3f} (limit {math.log(1.5):.3f})  {v}; rho(40)/rho(12) = {ratio:.4g}")
+        print('\nC of the same fits (F7 also has the term a/(1+l)); the model is rho = C (1+l)^p')
+        print(f"{'series':26} " + ' '.join(f'{k:>8}' for k in FITS))
+        for name, cc in cs:
+            print(f"{name:26} " + ' '.join(f'{c:8.4g}' for c in cc))
         print('\nlocal exponent d ln rho / d ln(1+l) between consecutive rows, every series')
         print(f"  {'':12} " + ' '.join(f'{key:>8}' for _, key in series))
         for a, b in zip(ALL[:-1], ALL[1:]):
