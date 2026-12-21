@@ -1,0 +1,128 @@
+# #116: the zeros of D next to the imaginary axis (design, fixed before the runs of record)
+
+Status of this file: the design only. The results go into RESULTS.md §5.1 ("Not covered", dated update) and into the
+issue; every number quoted from a run comes from `negative-mass-raw/I116-rpi5` (README first) and its commit. Statuses
+used: *numerical evidence* for a count, *certified* for nothing here, *conditional* where a hypothesis is named.
+
+## What is counted
+
+A count is zeros minus poles of D(s) for the phantom campaign star (ω = 0.7603, ε = −1) at l = 2 and 3, by winding2's
+counter (`taylor_polar.count_winding`, the port of #188, run at `--guard=all` with a planted factor in the same
+evaluations) with the crate's complex lane as the evaluator (`dserve`, f64) instead of scipy. The strips #5 could not
+reach, as #116 states them:
+
+| strip | Im s | Re s | l |
+|---|---|---|---|
+| A2 | 0.23 < Im ≤ 2.5 | 0 < Re < 0.01 | 2 |
+| A3 | 0.23 < Im ≤ 2.5 | 0 < Re < 0.03 | 3 |
+| B2, B3 | 2.5 < Im ≤ 6 | 0 < Re < 0.03 | 2, 3 |
+
+Lower half plane: D(s̄) = conj D(s) holds bit for bit in the crate (relative difference 0.0 at the Mini and A2 points
+tried, see the raw README), so a lower strip has its mirror's count and an upper box is not doubled, as in #274.
+
+**Edges.** The crate integrates along real r with s on the principal sheet of k± = √(1 + (s ∓ iω)²), whose cut lies on
+Re s = 0 above Im s = 1 − ω = 0.2397 and above 1.7603. It has no continuation across the cut (that is #123's, scipy
+only). So every strip box has its left edge at Re s = x_lo > 0 and the cut is never crossed. The lowest edge is
+x_lo = 10⁻⁴, the edge of #5's near-axis box n1 below Im s = 0.23. **The sliver 0 < Re s < 10⁻⁴ is not counted**:
+R_s = r_m + 40 / min Re k grows as 1/Re s (3.8×10⁵ at 10⁻⁴ for the A strips) and so does the cost of D.
+
+**Ladder.** One box is a rung: Re s ∈ [x_lo, x_hi], an upper box at its own R_s from its own lower edge, the planted
+zero in the same evaluations. The edges are 0.01 (A2) or 0.03, 0.008, 0.004, 0.0016, 6.4×10⁻⁴, 2.56×10⁻⁴ and 10⁻⁴,
+six rungs per strip, 24 boxes in all (`near_axis_i116.py --list`). A rung's count is its own; the counts add, because a
+zero on a shared edge is excluded by the margin of each of the two boxes (min |D| and the step margins are printed
+per box).
+
+## Controls (all before any strip count, through the same code path: `dserve`, the strip phase, `count_winding`)
+
+The four Mini BS I zeros and the plant are counted in boxes with isolating edges (Mini star: ε = +1, ω = 0.853087,
+λ = μ = 0, l = 2; threshold 1 − ω = 0.1469; the boxes lie below Im s = 0.1438 and straddle Re s = 0 with no cut). The
+crate's star needs `phiclo`, `phichi` and `flip` (a bracket option added to `star.rs` and `main.rs` in commit 128447c;
+the default is unchanged).
+
+**Step 1: the crate's own checks and controls on rpi5 (aarch64).** `python taylor_polar.py --complex` was rebuilt and rerun on
+rpi5 with `--features=complex` (run_05 to run_17: R1, R2, P1C, W0, CX2, XRc, L1C, CXZ, X1, X1b, XR, TC; run_30 to run_59: the 21
+controls, each exit 1). `python step1_compare_i116.py RAW/I116-rpi5` reads every CHECK line of both machines by (mutate, check):
+49 verdicts, **0 differ** (XR is FAIL on both, as declared on the Mac; every control fails the checks it targets), and its own
+mutation `--mutate=flip` (one stored PASS read as FAIL) exits 1. Walls are 2 to 13 times the Mac's (CX2 8:18 against 230 s,
+XRc 17:52 against 494 s, L1C 11:59 against 334 s, `reverse` 13:56 against 69 s). Step 1 used the base commit's crate (binary `target/complex`, sha256 71d27438…); the strip runs use `target/i116`, built from
+128447c (c39265df41bce1ff…), whose only difference is the star options `phiclo`, `phichi` and `flip`, off by default.
+**Not rerun: run_11**, #186's default-mode
+checks (19 verdicts, T1 to V4), the scipy references of run_01 to run_04 (the stored files were used: the Pi's X1 and X1b read the
+Mac's `I188-mac/ref`) and `tc_big_rs.py`.
+
+(a) **Mini zeros and a planted zero.** Re s ∈ [−2×10⁻⁴, 0.1]; each box has a plant at Re s = 10⁻³. The boxes and counts
+expected, from scipy polishes of the zeros (`polish_zero.py --mini`):
+
+| box | Im s | expected count |
+|---|---|---|
+| mini_a, mini_b, mini_c, mini_d | 0.09–0.125, 0.09–0.14, 0.1225–0.14, 0.1225–0.1285 | 1, 3, 2, 0 (#5's three boxes and the gap) |
+| mini_z2, z3, z4 | 0.1285–0.1345, 0.1345–0.139, 0.139–0.1412 | 1 each (zeros 2, 3, 4) |
+| mini_all4 | 0.09–0.1412 | 4 (§5.1's four zeros) |
+| mini_z5, z6, all6 | 0.1412–0.1428, 0.1428–0.1438, 0.09–0.1438 | 1, 1, 6 |
+
+The series does not stop at four: the zeros at Im s = 0.142188 (Re s −4.787×10⁻⁶) and 0.143347 (−3.151×10⁻⁶) are the
+fifth and sixth, found by the first development run of this driver as a count of +2 in a box meant for one zero, and
+confirmed by scipy. §5.1 is extended, not contradicted (its four zeros are all at Im ≤ 0.14).
+Counter controls on the stored evaluations: `reverse`, `wrongdouble`, `misplant`, `onesided` must each fail the count or
+the plant check. A full count with `conj_s` (evaluate D(s̄)) must fail the count on every Mini box (the count's sign
+flips); `strip_off` is run as a full count too and reported, but it cannot be required to fail the count: the strip is
+single valued on a closed contour, so removing it changes the phase steps, not the winding. That differs from the wording of #116's
+acceptance criterion (1); it fails the phase and stored-value checks instead, and the first one it trips is reported.
+
+(b) **#274's comparison** (`--cmp=c274_5000,c274_10000`): the crate against scipy at rtol 1e-8 at five points of a strip at
+R_s 5000 and at 10⁴, at l = 2 and 3. Each point gives the modulus ratio and the phase difference; the strip's margin is
+compared with 10 times the largest phase difference. A strip below that is reported as not counted.
+
+(c) **#188's comparison** (`--c188=scipy`, then `--c188=compare`): one short strip, Re s ∈ [0.03, 0.034], Im s ∈
+[1.1, 1.3] at l = 2 (R_s 1190), counted by `winding2.py` itself at RTOL 1e-12 and by the crate in f64 and in double-double
+(`--lane=dd`). The three counts and the planted differences must be equal. Control `cmp_conj` (compare with the conjugate)
+must fail.
+
+(d) **E per rung.** The phase error E that a rung's margin is held against is the largest of 3.1×10⁻⁶ rad (#274's floor),
+the crate's f64 against dd at 4 to 6 points of the rung (`--evalcmp=dd`), and the change of D when the Zerilli start
+radius is 3 times larger (`--evalcmp=zf`; the start contamination decays like exp(−2 Re s (r_far − r_m)), so it is not
+damped near the axis), and the crate against scipy where (b) measured it.
+
+(e) **Mirror** (`--mirror`): D(s̄) = conj D(s) to 10⁻¹² at nine points of three boxes; `--mirror --mutate=noconj` must fail.
+
+The evaluation controls `jsign`, `star_eps`, `rs_shift`, `strip_off`, `conj_s` change eight stored points per box and
+must fail the stored-value check; `kmin_shift` (R_s 1 percent off) must fail INPUT, which compares R_s with the value
+frozen in `near_axis_i116.py` as `rs_design` at this commit.
+
+## Pass rules (fixed here; none is loosened to make a run pass)
+
+| check | rule |
+|---|---|
+| COUNT | winding within 0.05 of an integer; planted difference within 0.05 of 1; every phase step under 0.45 rad; with `expect`, equal to it |
+| SETUP | every evaluation started the scalar plane at R_s (the crate's `r_s` field) |
+| INPUT | R_s equals the frozen design value to 0.051 |
+| MARGIN | the smallest margin without and with the plant (thresholds 0.4, 0.4 and 0.1 rad) is at least 10 E of the rung; a box below that is reported as not counted, not as 0 |
+| E | f64 against dd within the rung's measured E; the Mini boxes and the c188 box are also counted in dd |
+
+A control that fires on real data (a plant not returned, a Mini box off its expected count, a margin under 10 E) stops
+the work until the cause is known. A box whose count is not an integer within 0.05, or whose planted difference is not 1,
+is reported with its raw values.
+
+**Poles.** D has a pole at each zero of the decaying Zerilli solution Z(r_m; s) (§5.3, #121). The crate does not count
+them. The counts here are zeros minus poles unless `zerilli_zeros.py --axis` is run on the same boxes, which is a separate
+step (its own box list and result) and is stated in the update to §5.1.
+
+## Cost (pilots of this design, f64 lane, one `dserve` per box, nice 10, Raspberry Pi 5, load 2 to 3.5)
+
+| box | R_s | D evaluated | wall | per D | per D per 10³ of R_s | result |
+|---|---|---|---|---|---|---|
+| A2_r1 | 4783.1 | 272 | 442 s | 1.63 s | 0.341 s | winding 0, plant +1.0000, margin 1.52×10⁻³ rad (9.83×10⁻⁴ with the plant) |
+| A2_r2 | 9542.1 | 296 | 868 s | 2.93 s | 0.307 s | winding 0, plant +1.0000, margin 5.14×10⁻⁴ rad (same with the plant) |
+| B3_r6 | 395623.7 | 10 | 1272 s | 127 s | 0.322 s | stopped at its 1200 s limit, as the stop condition says (no count) |
+
+(`results_pilot/`, `jsonl_pilot/` in the raw folder; run before the design above was frozen, with `rs_design` unset. The
+counts of these two rungs are development results, not records; they are counted again as records.) Time per D is
+0.32 s per 10³ of R_s, linear in R_s; a box asks for about 300 D (272 and 296 at Im s in [0.23, 2.5]). For one A box
+(l, 300 D) the six rungs cost 0.13, 0.26, 0.64, 1.6, 4.0 and 10.2 CPU hours, 16.8 h in all, of which rung 6 is 61 percent.
+A B box (Im s from 2.5 to 6, a longer edge) is expected at 1.5 times as many D and a higher cost per D; B2_r1 and B3_r1
+give both before the B rungs are queued. The four strips take about 70 to 100 CPU hours, so with three processes
+(choptuik-large-d not running) about 1 to 1.5 days.
+
+Order of the records: the controls; then rungs 1 to 4 of the four strips; then rung 5; then rung 6 of A2 and A3, then B2 and B3.
+A rung that cannot be counted in 48 h (the box limit), or whose margin is under 10 E, is reported as not counted, with
+the strip's remaining edge named, and the strip's count then covers Re s from the lowest rung counted.
