@@ -151,10 +151,10 @@ suite: `OMP_NUM_THREADS=1 nice -n 10 ~/Source/negative-mass-venv314/bin/python -
 
 ## 9. Result (2026-12-21)
 
-**What ran.** `metric_transfer.py` at 4206b00, from this directory with `~/Source/negative-mass-venv314/bin/python`, on rpi5-ubuntu: exit 0, 133 of 133
+**What ran.** `metric_transfer.py` at 661eb92, from this directory with `~/Source/negative-mass-venv314/bin/python`, on rpi5-ubuntu: exit 0, 133 of 133
 checks, 108 s. Output: `metric_transfer_output.txt`; the rows are in the raw folder `I108-rpi5/run/rows.jsonl`
-(https://github.com/nmoinvaz/negative-mass-raw). Two earlier runs of the same rows (70c51cd and db5e94b, `run1/` and `run/` in the raw folder) are
-bit-identical to it. The suite (`--suite`) is in §9.4.
+(https://github.com/nmoinvaz/negative-mass-raw). Three earlier runs of the same rows (70c51cd, db5e94b and 4206b00, in the raw folder) are
+bit-identical to it. The suite (`--suite`, at 4206b00) is in §9.4.
 
 Said plainly, in the order it happened:
 
@@ -163,6 +163,8 @@ Said plainly, in the order it happened:
 - The first launch of the suite hung in `vsign`: the quadrature of a profile that has a pole on [0, ∞) never converges. C6 fires on that
   row, as required, and the fix (4206b00) skips the norms of a row where C6 has failed, and runs a mutation on l = 2 and 3 only. The clean
   run and the rows are unchanged by it.
+- The C of every fit was added to the printout (661eb92) after the suite, because the issue asks for C(1+l)^p and not only p. It is a display in the
+  full-run branch, which `--quick` and the mutated runs do not execute, so the suite of 4206b00 stands for the checks. The rows are bit-identical.
 - ρ_L is computed with the measure dx only (§9.2).
 
 ### 9.1 The chain
@@ -194,6 +196,9 @@ column is the local exponent d ln ρ / d ln(1+l) between l = 32 and 40.
 | ρ_L(τ = 1) | 1.7780 | 2.0873 | 2.1007 | −0.1078 to +0.1094 | 0.122 | 1.006 | +0.0017 | *polynomial* |
 | ρ_L(τ = 3) | 1.9001 | 2.2384 | 2.2531 | −0.1111 to +0.1118 | 0.124 | 1.007 | +0.0018 | *polynomial* |
 | ρ_L(τ = ∞) | 1.9029 | 2.2420 | 2.2566 | −0.1111 to +0.1118 | 0.124 | 1.007 | +0.0018 | *polynomial* |
+
+For the primary series the fit ρ_U1 = C(1+l)^p gives C = 1.417 to 2.616 over F1–F7 (F1: C = 1.502 with p = 0.0895; F7, which has the extra term
+a/(1+l): C = 2.616 with p = −0.1013). C and p are correlated, so the two ranges are not independent; the table of C for every series is in the output.
 
 Components against ‖Ψ̂‖: |K|/|Ψ̂| falls from 0.5810 (l = 2) to 0.4900 (l = 40); |H2|/|Ψ̂| = |H̃1|/|Ψ̂| rises from 1.0462 to 1.2718.
 
