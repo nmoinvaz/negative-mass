@@ -17,10 +17,14 @@ from radial_modes import RadialProblem
 import radial_rhs_generated as G
 from background import LAM, MU
 
-def fd_eigs(P, n, return_vecs=False):
+def fd_eigs(P, n, return_vecs=False, grid=None):
     r0, R = P.r0, P.R
-    s = np.linspace(0, 1, n)
-    r = r0 + (R - r0) * (0.6 * s**2 + 0.4 * s)       # finer near the core
+    if grid is None:
+        s = np.linspace(0, 1, n)
+        r = r0 + (R - r0) * (0.6 * s**2 + 0.4 * s)       # finer near the core
+    else:
+        r = np.asarray(grid(P, n) if callable(grid) else grid, dtype=float)
+        assert r.shape == (n,) and r[0] == r0 and r[-1] == R and np.all(np.diff(r) > 0)
     rm = 0.5 * (r[1:] + r[:-1]); h = np.diff(r)
     J0 = np.array([P.J(x, 0.0) for x in rm]); J1 = np.array([P.J(x, 1.0) for x in rm]) - J0
     N4 = 4 * n
