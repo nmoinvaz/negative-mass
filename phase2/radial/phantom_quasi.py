@@ -755,7 +755,7 @@ CONTROLS = {"P1": control_P1, "P2": control_P2, "P3": control_P3}
 
 
 # ---------------------------------------------------------------- controls on stars (K1-K5) ---------------------------
-K1_SNAPS = [1.3, 2.0, 3.0]
+K1_SNAPS = [2.0, 3.0]
 K1_LAST = 10
 K2_ALPHA, K2_DEPTH, K2_UT = 4.0, 6.0, 0.05
 K3K4_ALPHA = 4.024
