@@ -56,7 +56,7 @@ pub fn star_pars<T: Num>(m: &table::Model) -> star::StarPars<T> {
 }
 
 pub fn solve_cfg(a: &Args) -> star::SolveCfg {
-    star::SolveCfg { rs: a.f("rs", 1e-8), tol: a.f("startol", 1e-30), r_norm: a.f("rnorm", 32.0), r_class: a.f("rclass", 60.0), verbose: a.u("verbose", 0) > 0 }
+    star::SolveCfg { rs: a.f("rs", 1e-8), tol: a.f("startol", 1e-30), r_norm: a.f("rnorm", 32.0), r_class: a.f("rclass", 60.0), phic_lo: a.f("phiclo", 0.008), phic_hi: a.f("phichi", 0.03), flip: a.u("flip", 0) > 0, verbose: a.u("verbose", 0) > 0 }
 }
 
 fn cmd_star(a: &Args) {
