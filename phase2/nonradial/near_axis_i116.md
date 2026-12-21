@@ -62,7 +62,8 @@ expected, from scipy polishes of the zeros (`polish_zero.py --mini`):
 
 The series does not stop at four: the zeros at Im s = 0.142188 (Re s −4.787×10⁻⁶) and 0.143347 (−3.151×10⁻⁶) are the
 fifth and sixth, found by the first development run of this driver as a count of +2 in a box meant for one zero, and
-confirmed by scipy. §5.1 is extended, not contradicted (its four zeros are all at Im ≤ 0.14).
+confirmed by scipy's own D (secant polish, `polish_zero.py --mini 0.0,0.1195 -4.8e-6,0.142188 -3.2e-6,0.143347`, run_140 in the raw folder: −4.787439×10⁻⁶ + 0.14218794i
+and −3.150679×10⁻⁶ + 0.14334651i, spreads under 4×10⁻¹⁶, the control reproducing the published mode). §5.1 is extended, not contradicted (its four zeros are all at Im ≤ 0.14).
 Counter controls on the stored evaluations: `reverse`, `wrongdouble` and `misplant` must each fail the count or the plant
 check. `onesided` (the planted factor of a symmetric box without its mirror) does not apply: every box here is an upper
 box, whose planted factor is already a single (s − s0); the driver reports it as not applicable and does not count it
