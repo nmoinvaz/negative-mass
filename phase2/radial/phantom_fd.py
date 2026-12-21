@@ -201,7 +201,7 @@ def solve_n(P, alpha, n, kind, mutate, cache, amp, wfac):
     cx = allv[(np.abs(allv) < 0.3) & (np.abs(allv.imag) > 1e-7)]
     rec = dict(key, lowest=float(real[0]) if len(real) else None, negative=[float(x) for x in real[real < -1e-8][:3]],
                complex=[complex(x).__repr__() for x in cx[:4]], n_finite=int(len(allv)), seconds=round(time.time() - t0, 1),
-               rss_mb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1), grid_info=info)
+               rss_mb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024.0 ** 2 if sys.platform == "darwin" else 1024.0), 1), grid_info=info)
     if cache:
         with open(cache, "a") as f:
             f.write(json.dumps(rec) + "\n")
@@ -389,7 +389,7 @@ def main():
         if "rel" not in r:
             print("   fewer than three n: no verdict", flush=True)
         else:
-            need = [r["F1"], r["F2"]] + ([r["F4"]] + ([r["F3"]] if a in F3_STARS else []) if kind == "wall" else [])
+            need = [r["F1"], r["F2"]] + ([r["F4"]] + ([r["F3"]] if a in F3_STARS else []) if (kind == "wall" or mutate == "oldgrid") else [])
             ok &= all(need)
             print(f"   F1 {'PASS' if r['F1'] else 'FAIL'}, F2 {'PASS' if r['F2'] else 'FAIL'}, F3 {'PASS' if r['F3'] else 'FAIL'}"
                   f"{'' if a in F3_STARS else ' (recorded)'}, F4 {'PASS' if r['F4'] else 'FAIL'} (order {r['rel'].get('order', float('nan')):.3f}); "
