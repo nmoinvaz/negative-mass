@@ -519,24 +519,24 @@ def run_cmp(name, stars, jdir, edir, mut=None):
 # ---------------------------------------------------------------------------------------------------------------
 # the collector and the driver
 # ---------------------------------------------------------------------------------------------------------------
-def e_of(outdir, name):
+def e_of(outdir, name, base="results"):
     E, parts = CRIT["PH_FLOOR"], {}
     for kind in ("dd", "zf"):
-        f = os.path.join(outdir, "results", "E", f"{name}__{kind}.json")
+        f = os.path.join(outdir, base, "E", f"{name}__{kind}.json")
         if os.path.exists(f):
             parts[kind] = json.load(open(f))["ph_max"]
             E = max(E, parts[kind])
-    for f in sorted(os.listdir(os.path.join(outdir, "results", "cmp"))) if os.path.isdir(os.path.join(outdir, "results", "cmp")) else []:
-        r = json.load(open(os.path.join(outdir, "results", "cmp", f)))
+    for f in sorted(os.listdir(os.path.join(outdir, base, "cmp"))) if os.path.isdir(os.path.join(outdir, base, "cmp")) else []:
+        r = json.load(open(os.path.join(outdir, base, "cmp", f)))
         if name in r.get("covers", []) and not r.get("mutate"):
             parts["scipy:" + r["name"]] = r["ph_max"]
             E = max(E, r["ph_max"])
     return E, parts
 
 
-def collect(outdir, boxes):
+def collect(outdir, boxes, base="results"):
     rec = {}
-    d = os.path.join(outdir, "results", "record")
+    d = os.path.join(outdir, base, "record")
     for bx in boxes:
         f = os.path.join(d, bx["name"] + ".json")
         if os.path.exists(f):
@@ -557,7 +557,7 @@ def collect(outdir, boxes):
             print(f"| {r['box']} | {r['star']} | {r['l']} | {reg} | {r['rs']:.1f} | | | | | | | | | | | | | **{r['verdict']}** {r.get('stopped', '')} |")
             bad += 1
             continue
-        E, parts = e_of(outdir, bx["name"])
+        E, parts = e_of(outdir, bx["name"], base)
         ratio = r["margin_used"] / (CRIT["FACTOR"] * E)
         checks = dict(r["checks"], MARGIN=ratio >= 1.0)
         ok = all(checks.values())
@@ -566,7 +566,43 @@ def collect(outdir, boxes):
               f"{c['margin']:.2e} | {c['plant_margin']:.2e} | {E:.2e} | {ratio:.1f} | {c['asked']} | {c['wall_sum'] / 3600:.2f} | "
               f"{' '.join(k + '=' + ('ok' if v else 'FAIL') for k, v in checks.items())} | {'OK' if ok else 'REPORT ' + ','.join(k for k, v in checks.items() if not v)} |")
     print()
-    cdir = os.path.join(outdir, "results", "cmp")
+    dd = [(bx["name"], json.load(open(os.path.join(d, bx["name"] + "_dd.json")))) for bx in boxes if os.path.exists(os.path.join(d, bx["name"] + "_dd.json"))]
+    if dd:
+        print("| box | f64 winding | dd winding | f64 plant diff | dd plant diff | f64 margin | dd margin | dd evaluations | dd wall (h) | counts equal |")
+        print("|---|---|---|---|---|---|---|---|---|---|")
+        for n, r in dd:
+            a, c = rec[n]["crate"], r["crate"]
+            eq = abs(a["winding"] - c["winding"]) < CRIT["WIND"] and abs(a["plant_diff"] - c["plant_diff"]) < CRIT["WIND"]
+            bad += not eq
+            print(f"| {n} | {a['winding']:+.4f} | {c['winding']:+.4f} | {a['plant_diff']:+.4f} | {c['plant_diff']:+.4f} | {a['margin']:.2e} | {c['margin']:.2e} | {c['asked']} | {c['wall_sum'] / 3600:.2f} | {'yes' if eq else 'NO'} |")
+        print()
+    strips = {}
+    for bx in boxes:
+        if bx["group"] == "strip":
+            strips.setdefault(bx["name"].split("_")[0], []).append(bx)
+    if strips:
+        print("| strip | l | Im s | rung (Re s from-to) | winding | verdict | margin / 10 E |")
+        print("|---|---|---|---|---|---|---|")
+        for sn, bl in strips.items():
+            tot, contiguous = 0, True
+            for bx in sorted(bl, key=lambda b: b["name"]):
+                r = rec.get(bx["name"])
+                if r is None or r.get("crate") is None:
+                    contiguous = False
+                    print(f"| {sn} | {bx['l']} | {bx['y0']}-{bx['y1']} | {bx['name'].split('_')[1]} ({bx['x0']}-{bx['x1']}) | not run | | |")
+                    continue
+                E, _ = e_of(outdir, bx["name"], base)
+                ratio = r["margin_used"] / (CRIT["FACTOR"] * E)
+                ok = r["verdict"] == "OK" and ratio >= 1.0
+                w = round(r["crate"]["winding"]) if ok else None
+                contiguous = contiguous and ok
+                if contiguous:
+                    tot += w
+                print(f"| {sn} | {bx['l']} | {bx['y0']}-{bx['y1']} | {bx['name'].split('_')[1]} ({bx['x0']}-{bx['x1']}) | {r['crate']['winding']:+.4f} | {'OK' if ok else 'REPORT'} | {ratio:.1f} |")
+            lo = min((b["x0"] for b in sorted(bl, key=lambda b: b["name"]) if rec.get(b["name"]) and rec[b["name"]].get("crate") and rec[b["name"]]["verdict"] == "OK"), default=None)
+            print(f"| **{sn}** | | | zeros minus poles over the contiguous counted rungs, Re s from {lo} | **{tot}** | | |")
+        print()
+    cdir = os.path.join(outdir, base, "cmp")
     if os.path.isdir(cdir):
         print("| comparison | l | Re s | Im s | abs D (crate) | phase difference (rad) | modulus difference | scipy wall (s) | crate wall (s) |")
         print("|---|---|---|---|---|---|---|---|---|")
@@ -584,9 +620,23 @@ def collect(outdir, boxes):
             if r.get("mutate") and r["agree"] or (not r.get("mutate") and not r["agree"]):
                 bad += 1
         print()
+    for nm in ("mirror", "mirror_noconj"):
+        f = os.path.join(outdir, base, "mirror", nm + ".json")
+        if os.path.exists(f):
+            r = json.load(open(f))
+            print(f"mirror {r.get('mutate') or ''}: {len(r['points'])} points, {r['failed']} outside {r['tol']:g}")
+    cc = os.path.join(outdir, base, "c188")
+    if os.path.isdir(cc):
+        for n in sorted(os.listdir(cc)):
+            r = json.load(open(os.path.join(cc, n)))
+            print(f"c188 {r.get('mutate') or 'record'}: scipy winding {r['scipy']['winding']:+.4f} plant {r['scipy']['plant_diff']:+.4f} margin {r['scipy']['margin']:.2e} ({r['n_scipy']} points); " +
+                  "; ".join(f"{k}: winding {v['winding']:+.4f} plant {v['plant_diff']:+.4f} margin {v['margin']:.2e} phase max {v['phase_max']:.2e} median {v['phase_median']:.2e} modulus max {v['modulus_max']:.2e} ({v['n_common']} common)"
+                            for k, v in r["lanes"].items()) + f"; verdict {r['verdict']}")
+            if not r.get("mutate") and r["verdict"] != "OK":
+                bad += 1
     ctl = {}
     for m in ALL_MUTS:
-        dm = os.path.join(outdir, "results", m)
+        dm = os.path.join(outdir, base, m)
         if os.path.isdir(dm):
             ctl[m] = {n[:-5]: json.load(open(os.path.join(dm, n))) for n in os.listdir(dm) if n.endswith(".json")}
     bad_ctl = []
@@ -727,7 +777,7 @@ def main():
         make_stars(outdir, opt.get("names", "campaign,mini").split(","))
         return 0
     if "--collect" in args:
-        return collect(outdir, BOXES if "boxes" not in opt else boxes)
+        return collect(outdir, BOXES if "boxes" not in opt else boxes, "results" + (f"_{sub}" if sub else ""))
     if not os.path.exists(TP.CBIN):
         sys.exit(f"no crate binary {TP.CBIN}")
     TP.print_features(TP.CBIN, args)
@@ -768,7 +818,7 @@ def main():
           f"crate {TP.CBIN}", flush=True)
     rdir = os.path.join(rroot, mut or "record")
     os.makedirs(rdir, exist_ok=True)
-    bad = 0
+    bad = na = 0
     for bx in boxes:
         try:
             r = run_box(bx, stars, lane, jdir, mut, t0)
@@ -782,10 +832,14 @@ def main():
         print(box_line(r) + (f"  FIRED={r.get('fired')}  {r.get('effect', '')}" if mut and "fired" in r else ""), flush=True)
         if mut:
             bad += r.get("fired") is False or "RUN" in r.get("checks", {})
+            na += r.get("fired") is None
         else:
             bad += r["verdict"] != "OK"
     if mut:
-        print(f"CONTROL {mut}: " + ("fired on every box it applies to, as it must" if not bad else f"NOT FIRED or not run on {bad} box rows"))
+        if na == len(boxes):
+            print(f"CONTROL {mut}: NOT APPLICABLE to these boxes (it changes the planted factor of a symmetric box only; no strip here is symmetric), not counted as a control")
+            return 0
+        print(f"CONTROL {mut}: " + ("fired on every box it applies to, as it must" if not bad else f"NOT FIRED or not run on {bad} box rows") + (f" ({na} boxes not applicable)" if na else ""))
         return 0 if bad else 1
     print(f"SUMMARY: {len(boxes) - bad} of {len(boxes)} boxes OK, {bad} not OK or not run; {time.time() - t0:.0f} s")
     return 1 if bad else 0
