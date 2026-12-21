@@ -199,6 +199,8 @@ R = r_m/|M| = 1653.57, units |M| = 1):
   the stable side.
 - Not done for l ≥ 4: the static coefficient c_l of §4 (`love.py`), so the γ → 0 limit is covered only down to
   γ = 10⁻⁴.
+  2026-12-21 (#110, `phase2/ill_posed/RESULTS.md` §6a): l = 3, 7..40 on the same grid, and γ = 10⁻⁵ to 5×10⁻⁵ for l = 2, 3.
+  l = 3 is also negative below γ ≈ 3×10⁻⁵. l ≥ 4 below 10⁻⁴ is still not done.
 
 ### Complex s at l = 4, 5, 6 (#115)
 
