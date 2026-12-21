@@ -67,29 +67,32 @@ Two ratios, because ε_l is smaller than any power:
 - **PL1, the residual routine.** The linearised Ricci tensor δR_μν of g₀ + εh is computed in coordinates (t, r, θ, φ) by
   expanding the Christoffel symbols and Ricci tensor to O(ε), with an explicit angular function P(θ) and the Legendre equation
   P″ = −cot θ P′ − L P. It shares no code with `zerilli_derivation_lib.py`; it shares only the background and the RW ansatz S6.
-  Planted truth: h = L_ξ g₀ for ξ = (T P, R P, S ∂_θP, 0) with T, R, S arbitrary functions of (t, r) and M symbolic gives
-  δR = 0 (the background is Ricci flat). Pass: all ten components vanish exactly. PL1m: the same with the S term of ξ_θ
-  dropped in h but not in ξ, so h is not pure gauge; at least one component must not vanish.
+  θ is eliminated exactly with u = tan(θ/2) (sin θ = 2u/(1+u²), cos θ = (1−u²)/(1+u²)), so each component is a·P + b·P′ with a, b
+  rational in u, and the nine radial equations are the u-independent parts (the components 22 and 33 give two each).
+  Planted truth: h = L_ξ g₀ for ξ = e^{st}(T(r) P, R(r) P, S(r) ∂_θP, 0) with T, R, S arbitrary functions of r, s and M symbolic gives
+  δR = 0 (the background is Ricci flat). Pass: the expanded numerator of every a and b is zero, for the seven components tt, tr, rr, tθ, rθ, θθ, φφ.
+  PL1m: h = L_ξ g₀ plus an arbitrary non-gauge term, h_tt += f F(r) P e^{st}; at least one component must not vanish.
 - **PL2, the tidal solution and the chain.** The static l = 2 solutions (s = 0, H1 = 0, H0 = H2) that are polynomial in r are
-  found by solving the residual equations with a quadratic ansatz, for M ∈ {−1, 1}. Expected: one family, (H, K) = a(r(r−2M), r²−2M²),
-  the static tidal field. Then S7 gives ψ from (K, H), S5 gives (K, H1, H2, H0) back. Pass: exact equality, and ψ
-  solves the static Zerilli equation −ψ_xx + V_Zψ = 0 (`modes.Vzer`, exact). A tidal metric with H0 − H2 ≠ 0 must fail the residual.
+  found by solving the residual equations with a quadratic ansatz, for M ∈ {−1, 1}, normalized by a₂ = 1 (the coefficient of r² in H).
+  Expected: one family, (H, K) = a(r(r−2M), r²−2M²), the static tidal field. Then S7 gives ψ from (K, H), S5 gives (K, H1, H2, H0) back. Pass: exact equality, and ψ
+  solves the static Zerilli equation −ψ_xx + V_Zψ = 0 (`modes.Vzer`, exact). PL2n: a tidal pair with H0 ≠ H2 must fail the residual.
+  PL2v: the typed V_Z equals `modes.Vzer` at l = 2, M = −1 at exact rational points.
 - **PL3, the fit.** The fit and the verdict (§7) run on ρ = 2(1+l)^{1.7} (expect p = 1.7 to 10⁻⁹, verdict *polynomial*) and
-  on ρ = ½e^{0.9 l} (expect *exponential*) before the real ratios.
+  on ρ = ½e^{0.9 l} (expect *exponential*) before the real ratios. PL3a is the power-law fit, C8 the verdict on both sequences.
 
 ## 4. Checks
 
 | id | what | rule | mutation that must fire it |
 |---|---|---|---|
 | C1 | Ψ_Z = −AΨ̂/ω² equals r/(cr−6) · e^{−ωx} exactly, l = 2..12 and 16, 20, 24, 32, 40 | exact equality | `vsign` (A = ∂ₓ − g), `omega` |
-| C2 | chain output equals the closed forms found by the same chain with c symbolic (Ψ_Z = Ψ_DG from L4): K = −(L/12)q, H0 = H2 = (k/24)(Lr + 6)r/(r+2) q, ωH̃1 = −H2 | exact equality, l = 2..12, and as an identity in c | `zmK` (drop F_Dψ in K), `zmH2` (drop −K in H2), `zmH1` (h → 0) |
+| C2 | chain output equals the closed forms found by the same chain with c symbolic (Ψ_Z = Ψ_DG from L4): K = −(L/12)q, H0 = H2 = (k/24)(Lr + 6)r/(r+2) q, H̃1 = ωH1o = −H2 (H1o the profile of H1/s from (3)) | exact equality, l = 2..12, and as an identity in c | `zmK` (drop F_Dψ in K), `zmH2` (drop −K in H2), `zmH1` (h → 0) |
 | C3 | all nine radial equations of the independent δR vanish on the chain's metric, s = +ω and −ω, l = 2..12, then for all l with c symbolic | exact zero | `zmK`, `zmH2`, `zmH1`, `h1sign` (H1 → −H1), `vsign` |
 | C4 | forward maps: S7 on (K, H2) gives Ψ_Z, and A*Ψ_Z gives Ψ̂ | exact equality | `inv9` (drop rK/(λ+1)), `vsign` |
 | C5 | S8 equals S5 for K, H1, H2 | exact equality | `nv1h1` (the printed 2/r factor) |
-| C6 | finiteness: every R_c is regular on [0, ∞) (no positive pole, denominators checked by root isolation), finite limits at 0, e^{−ωx}-decay at ∞; the integrals converge. The pole at r_s = 6/c cancels | exact | `pole` (λr + 3M → λr − 3M in F_D and h, which moves the apparent pole to a positive r where it does not cancel) |
+| C6 | finiteness: every R_c is regular on [0, ∞) (no positive pole, denominators checked by root isolation), finite limits at 0, e^{−ωx}-decay at ∞; the integrals converge. The pole at r_s = 6/c cancels | exact | `pole` (6M² → 7M² in the numerator of F_D, so the poles of F_Dψ and fψ_r at r = r_s no longer cancel in K) |
 | C7 | norms: with 2^k dropped on both sides, ‖K̃‖² = (L/12)²/(2ω) exactly (∫e^{−2ωx}dx), against quadrature; ‖Ψ̂‖ by `modes.norm_psihat` against an own quadrature | relative 10⁻²⁰ | `jac` (dr in place of dx) |
-| C8 | verdict rule on the planted sequences (PL3) | as stated | `fitlog` (ln l in place of ln(1+l)) |
-| C9 | the ratio itself, §7 | verdict | `nodiv` (lower ratio without the division by cosh) |
+| C8 | verdict rule on the planted sequences (PL3) | as stated | `vrule` (the exponential rule with the residual comparison reversed) |
+| C9 | ρ_L from the time-dependent profiles (K, H0, H2 ∝ cosh ωt, H1 ∝ sinh ωt, Ψ̂ ∝ cosh ωt) equals its closed form at τ = 1, 3; ρ_L at t₀ = 0 equals ρ_U; ρ_L increases with τ | relative 10⁻³⁰ | `nodiv` (lower ratio without the division by cosh) |
 
 Exact checks have no tolerance. Quadrature agreement is relative 10⁻²⁰ at 40 digits.
 Independence. C3 uses the δR code (own Christoffel/Ricci expansion, explicit θ); C1 uses `modes.py`'s Fractions and the DG intertwiner;
@@ -101,7 +104,9 @@ The exponent p is a numerical output, not a check.
 
 `python3 metric_transfer.py --suite` runs the script unmutated and once per mutation, each as a separate process, and requires the unmutated run
 to exit 0 and every mutation to exit 1 with the named check failing. `--mutate=NAME` runs one. Mutations: `vsign`, `omega`, `zmK`, `zmH2`, `zmH1`, `h1sign`,
-`inv9`, `nv1h1`, `pole`, `jac`, `fitlog`, `nodiv`, and `gauge` (PL1 with the wrong Lie derivative sign), `tidal` (PL2 with K → r² − M²).
+`inv9`, `nv1h1`, `nv1h2` (H2 with + on the ζ term, as printed), `pole`, `jac`, `fitlog` (ln l in place of ln(1+l), fires PL3a), `vrule` (fires C8), `nodiv`,
+and `gauge` (PL1 with the wrong Lie derivative sign), `tidal` (PL2 with K → r² − M²). The suite runs each as `--quick` (rows l = 2..12, no fit on real data).
+`--jsonl PATH` writes the rows. The interpreter is `~/Source/negative-mass-venv314/bin/python`.
 
 ## 6. Scale
 
@@ -140,5 +145,6 @@ The status given is *numerical evidence* for the exponent. The identities of C2,
 ## 8. Outputs
 
 `metric_transfer.py` writes `metric_transfer_output.txt` (all checks, the ratio tables, the fits, the verdict) and a jsonl of rows.
-Raw copies: `negative-mass-raw/I108-rpi5/`. Run: `OMP_NUM_THREADS=1 nice -n 10 python3 -u metric_transfer.py > metric_transfer_output.txt`,
-suite: `python3 -u metric_transfer.py --suite > metric_transfer_suite_output.txt`.
+Raw copies: `negative-mass-raw/I108-rpi5/`. Run, from `phase2/ill_posed`:
+`OMP_NUM_THREADS=1 nice -n 10 ~/Source/negative-mass-venv314/bin/python -u metric_transfer.py --jsonl <raw>/run/rows.jsonl > metric_transfer_output.txt`,
+suite: `OMP_NUM_THREADS=1 nice -n 10 ~/Source/negative-mass-venv314/bin/python -u metric_transfer.py --suite > metric_transfer_suite_output.txt`.
