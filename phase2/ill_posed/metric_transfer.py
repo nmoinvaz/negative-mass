@@ -18,7 +18,7 @@ nothing with dg_proof's Zerilli machinery.
   C7   norms: exact ||K||, quadrature against two rules, Psihat's norm against modes.norm_psihat.
   C8   the verdict rule on the planted sequences.
   C9   the lower ratio from the time-dependent profiles equals its closed form.
-Mutations (--mutate=NAME; --suite runs the clean run and every mutation, each in its own process, quick rows only):
+Mutations (--mutate=NAME runs rows l = 2, 3 only; --suite runs the clean run (--quick) and every mutation, each in its own process):
   vsign omega zmK zmH2 zmH1 h1sign inv9 nv1h1 nv1h2 pole jac fitlog vrule nodiv gauge tidal
 """
 import argparse
@@ -59,7 +59,7 @@ if bad:
 mp.mp.dps = 50
 LS = list(range(2, 13))
 LX = [] if args.quick else [16, 20, 24, 32, 40]
-ALL = LS + LX
+ALL = [2, 3] if MUTS else LS + LX
 TAUS = {'1': 1, '3': 3, 'inf': None}
 
 # ---------------------------------------------------------------------------------------------- independent delta-R
@@ -587,6 +587,7 @@ def main():
         pz = count_roots_nonneg(ch['RZ'])
         ck(f'C6 l = {l}: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s', all(v == 0 for v in poles.values()) and pz == 1,
            f'poles {poles}, Psi_Z {pz}')
+        pole_row = any(v != 0 for v in poles.values())
         if l in LS:
             res_ok = True
             fl = []
@@ -597,6 +598,9 @@ def main():
                 res_ok &= not nz
                 fl += nz
             ck(f'C3 l = {l}: nine independent equations vanish exactly, s = +omega and -omega', res_ok, f'non-zero {sorted(set(fl))}' if fl else '')
+        if pole_row:
+            print(f'  l = {l:2d}  row skipped: a metric profile or Psihat has a pole on [0, oo), its norm is not finite')
+            continue
         try:
             o = row_numbers(ch, with_extra=True)
         except Exception as e:
@@ -662,8 +666,8 @@ def main():
                     fh.write(json.dumps({k: (str(v) if not isinstance(v, (int, float, str)) else v) for k, v in allout[l].items()}) + '\n')
 
     # ---- fits
-    if args.quick or not all(l in rows for l in ALL):
-        print('\nfits skipped (quick or a row missing)')
+    if args.quick or MUTS or not all(l in rows for l in ALL):
+        print('\nfits skipped (quick, mutated or a row missing)')
     else:
         series = [('rho_U1 (state, dx)', 'rho1'), ('rho_U2 (velocity at s-1)', 'rho2'), ('rho_U3 (velocity at s)', 'rho3'), ('rho_U4 (proper volume)', 'rho4'),
                   ('rho_U5 (with d_x)', 'rho5'), ('rho_L(tau=1)', 'rhoL1'), ('rho_L(tau=3)', 'rhoL3'), ('rho_L(tau=inf)', 'rhoLinf'),
