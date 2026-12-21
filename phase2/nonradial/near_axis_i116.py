@@ -6,7 +6,7 @@
     python near_axis_i116.py --raw=RAW --boxes=a,b [--lane=f64]  count the boxes -> results/record/<box>.json (evaluations kept in jsonl_rec/)
     python near_axis_i116.py --raw=RAW --boxes=a --mutate=NAME   a control on the boxes: every targeted check must fail (exit 1)
     python near_axis_i116.py --raw=RAW --boxes=a --evalcmp=dd|zf the box's points again in dd, or with the Zerilli start radius x ZFAC -> results/E/
-    python near_axis_i116.py --raw=RAW --cmp=NAME                the crate against scipy at points of a strip (control b: c274_5000, c274_10000) -> results/cmp/
+    python near_axis_i116.py --raw=RAW --cmp=NAME                the crate against scipy at points of a strip (control b: c274_5000, c274_10000; c116_10000_e12 at rtol 1e-12) -> results/cmp/
     python near_axis_i116.py --raw=RAW --c188=scipy|compare      control c: winding2.py at rtol 1e-12 on one short strip, then its count against the crate's f64 and dd -> results/c188/
     python near_axis_i116.py --raw=RAW --mirror [--mutate=noconj]  D(conj s) = conj D(s) at 9 points of three boxes -> results/mirror/
     python near_axis_i116.py --raw=RAW --collect > OUT           the tables; exit 1 on a check failed, a box missing or a control not fired
@@ -459,6 +459,7 @@ CMP = {
                       pts=[(2, 0.0082, 0.5), (2, 0.0095, 1.2), (2, 0.0150, 1.9), (2, 0.0100, 3.0), (2, 0.0200, 5.0), (3, 0.0082, 0.8), (3, 0.0120, 2.2), (3, 0.0200, 4.0)]),
     "c274_10000": dict(rs=10000.0, rtol=1e-8, covers=["A2_r2", "A3_r2", "B2_r2", "B3_r2"],
                        pts=[(2, 0.0042, 0.5), (2, 0.0055, 1.2), (2, 0.0070, 1.9), (2, 0.0048, 3.0), (2, 0.0060, 5.0), (3, 0.0042, 0.8), (3, 0.0058, 2.2), (3, 0.0050, 4.0)]),
+    "c116_10000_e12": dict(rs=10000.0, rtol=1e-12, covers=[], pts=[(2, 0.0048, 3.0), (3, 0.0058, 2.2)]),
 }
 
 
