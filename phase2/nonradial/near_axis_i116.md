@@ -75,8 +75,10 @@ compared with 10 times the largest phase difference. A strip below that is repor
 
 (c) **#188's comparison** (`--c188=scipy`, then `--c188=compare`): one short strip, Re s ∈ [0.03, 0.034], Im s ∈
 [1.1, 1.3] at l = 2 (R_s 1190), counted by `winding2.py` itself at RTOL 1e-12 and by the crate in f64 and in double-double
-(`--lane=dd`). The three counts and the planted differences must be equal. Control `cmp_conj` (compare with the conjugate)
-must fail.
+(`--lane=dd`). The three counts and the planted differences must be equal (COUNTS_EQUAL), and in each lane the crate's
+smallest margin must be at least 10 times the largest phase difference to scipy over the common points, with #274's floor
+of 3.1×10⁻⁶ rad (PHASE). Control `cmp_conj` (the crate's values conjugated before the comparison) must fail PHASE; it
+cannot change a count.
 
 (d) **E per rung.** The phase error E that a rung's margin is held against is the largest of 3.1×10⁻⁶ rad (#274's floor),
 the crate's f64 against dd at 4 to 6 points of the rung (`--evalcmp=dd`), and the change of D when the Zerilli start
