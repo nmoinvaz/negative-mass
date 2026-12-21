@@ -1,0 +1,23 @@
+l=2: g=1.817007e-03 Q0/g=+1.8970e-06 Q2=2.35591e+02; predicted kappa_eff = 0 at gamma = 2.270e-04
+   grid row 1 gamma=1.606e-04: model d 1.15761e-03 measured 1.15742e-03 (+1.60e-04)
+   grid row 2 gamma=2.581e-04: model d 2.08752e-03 measured 2.08669e-03 (+4.01e-04)
+   grid row 3 gamma=4.146e-04: model d 3.03100e-03 measured 3.02905e-03 (+6.45e-04)
+   low gamma=1.000e-05: d model 6.15872e-06 measured 6.15957e-06 (-1.38e-04); kappa_eff model -1.8108e-03 measured -1.8108e-03 -> ok
+   low gamma=2.000e-05: d model 2.45281e-05 measured 2.45314e-05 (-1.33e-04); kappa_eff model -1.7925e-03 measured -1.7925e-03 -> ok
+   low gamma=5.000e-05: d model 1.48787e-04 measured 1.48802e-04 (-1.01e-04); kappa_eff model -1.6682e-03 measured -1.6682e-03 -> ok
+   control gamma=1.000e-04: kappa_eff -1.278489376e-03 grid row 0 -1.278489376e-03 -> ok
+   low gamma=1.000e-04: d model 5.38517e-04 measured 5.38517e-04 (+0.00e+00); kappa_eff model -1.2785e-03 measured -1.2785e-03 -> ok
+   measured sign change of kappa_eff between gamma in [1.606e-04, 2.581e-04]; model zero 2.270e-04
+   model zero inside the measured bracket (check added after the runs, not in C1-C3): ok
+l=3: g=2.421478e-03 Q0/g=+1.9920e-08 Q2=1.83519e+02; predicted kappa_eff = 0 at gamma = 3.145e-05
+   grid row 1 gamma=1.606e-04: model d 5.19992e-03 measured 5.19998e-03 (-1.21e-05)
+   grid row 2 gamma=2.581e-04: model d 5.34973e-03 measured 5.34982e-03 (-1.74e-05)
+   grid row 3 gamma=4.146e-04: model d 5.41012e-03 measured 5.41023e-03 (-2.01e-05)
+   low gamma=1.000e-05: d model 4.07752e-04 measured 4.07690e-04 (+1.51e-04); kappa_eff model -2.0137e-03 measured -2.0138e-03 -> ok
+   low gamma=2.000e-05: d model 1.33199e-03 measured 1.33183e-03 (+1.20e-04); kappa_eff model -1.0895e-03 measured -1.0896e-03 -> ok
+   low gamma=5.000e-05: d model 3.64595e-03 measured 3.64580e-03 (+4.11e-05); kappa_eff model +1.2245e-03 measured +1.2243e-03 -> ok
+   control gamma=1.000e-04: kappa_eff +2.427990997e-03 grid row 0 +2.427990997e-03 -> ok
+   low gamma=1.000e-04: d model 4.84947e-03 measured 4.84947e-03 (+0.00e+00); kappa_eff model +2.4280e-03 measured +2.4280e-03 -> ok
+   measured sign change of kappa_eff between gamma in [2.000e-05, 5.000e-05]; model zero 3.145e-05
+   model zero inside the measured bracket (check added after the runs, not in C1-C3): ok
+compare PASS
