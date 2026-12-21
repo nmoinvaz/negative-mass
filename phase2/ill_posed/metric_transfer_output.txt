@@ -1,0 +1,210 @@
+metric_transfer.py  mutate=-  quick=False  rows [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 20, 24, 32, 40]
+
+PASS  PL1 delta R of h = L_xi g0 vanishes: 7 components, xi = e^{st}(T P, R P, S P', 0), T, R, S, s, M symbolic, exact in theta  [[14s]]
+PASS  PL1m delta R of a non-gauge h is not zero (F arbitrary)  [[28s]]
+PASS  PL1e nine radial equations extracted; structure P, P', cot P' exact in theta  [[35s]]
+PASS  PL2 static l = 2 tidal solutions (M = -1, +1) from the residual equations; (9) then (3) returns them; psi solves the static Zerilli equation  [M=-1: one family, a = 1 gives H = r(r-2M), K = r^2-2M^2; psi = r*(r**3 - 3*r**2 + 6)/(3*(2*r - 3)); static Zerilli residual 0; (3) o (9) = id True; M=1: one family, a = 1 gives H = r(r-2M), K = r^2-2M^2; psi = r*(r**3 + 3*r**2 - 6)/(3*(2*r + 3)); static Zerilli residual 0; (3) o (9) = id True]
+PASS  PL2n a tidal pair with H0 != H2 fails the residual
+PASS  PL2v typed Zerilli potential equals modes.Vzer, l = 2, M = -1  [worst rel 2.2e-45]
+PASS  PL3a planted 2(1+l)^1.7: p = 1.7 in F1-F7 to 1e-9  [worst |p - 1.7| 3.1e-15]
+PASS  C8 verdict on planted sequences: power law -> polynomial, exponential -> exponential  [power law polynomial (worst extrapolation 6.2e-15); exp exponential (extrapolation 19.0, ratio 8.8e+10, rss lin 1.2e-28 / log 1.2e+01)]
+PASS  C1 l = 2: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 2: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 2: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 2: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 2: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C3 l = 2: nine independent equations vanish exactly, s = +omega and -omega
+PASS  C7 l = 2: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 0.0, H2 0.0, Psihat 0.0]
+PASS  C9 l = 2: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l =  2  row done in 3.1s  [39s]
+PASS  C1 l = 3: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 3: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 3: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 3: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 3: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C3 l = 3: nine independent equations vanish exactly, s = +omega and -omega
+PASS  C7 l = 3: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 0.0, H2 0.0, Psihat 0.0]
+PASS  C9 l = 3: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l =  3  row done in 2.9s  [42s]
+PASS  C1 l = 4: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 4: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 4: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 4: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 4: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C3 l = 4: nine independent equations vanish exactly, s = +omega and -omega
+PASS  C7 l = 4: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 0.0, H2 5.3e-51, Psihat 0.0]
+PASS  C9 l = 4: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l =  4  row done in 3.1s  [45s]
+PASS  C1 l = 5: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 5: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 5: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 5: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 5: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C3 l = 5: nine independent equations vanish exactly, s = +omega and -omega
+PASS  C7 l = 5: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 0.0, H2 0.0, Psihat 0.0]
+PASS  C9 l = 5: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l =  5  row done in 3.2s  [48s]
+PASS  C1 l = 6: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 6: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 6: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 6: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 6: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C3 l = 6: nine independent equations vanish exactly, s = +omega and -omega
+PASS  C7 l = 6: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 2.7e-51, H2 0.0, Psihat 0.0]
+PASS  C9 l = 6: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l =  6  row done in 3.4s  [51s]
+PASS  C1 l = 7: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 7: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 7: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 7: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 7: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C3 l = 7: nine independent equations vanish exactly, s = +omega and -omega
+PASS  C7 l = 7: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 0.0, H2 0.0, Psihat 0.0]
+PASS  C9 l = 7: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l =  7  row done in 3.5s  [55s]
+PASS  C1 l = 8: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 8: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 8: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 8: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 8: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C3 l = 8: nine independent equations vanish exactly, s = +omega and -omega
+PASS  C7 l = 8: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 1.3e-51, H2 0.0, Psihat 0.0]
+PASS  C9 l = 8: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l =  8  row done in 3.6s  [59s]
+PASS  C1 l = 9: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 9: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 9: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 9: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 9: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C3 l = 9: nine independent equations vanish exactly, s = +omega and -omega
+PASS  C7 l = 9: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 1.3e-51, H2 0.0, Psihat 0.0]
+PASS  C9 l = 9: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l =  9  row done in 3.7s  [62s]
+PASS  C1 l = 10: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 10: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 10: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 10: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 10: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C3 l = 10: nine independent equations vanish exactly, s = +omega and -omega
+PASS  C7 l = 10: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 0.0, H2 0.0, Psihat 0.0]
+PASS  C9 l = 10: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l = 10  row done in 3.8s  [66s]
+PASS  C1 l = 11: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 11: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 11: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 11: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 11: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C3 l = 11: nine independent equations vanish exactly, s = +omega and -omega
+PASS  C7 l = 11: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 0.0, H2 0.0, Psihat 0.0]
+PASS  C9 l = 11: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l = 11  row done in 4.0s  [70s]
+PASS  C1 l = 12: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 12: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 12: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 12: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 12: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C3 l = 12: nine independent equations vanish exactly, s = +omega and -omega
+PASS  C7 l = 12: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 0.0, H2 0.0, Psihat 0.0]
+PASS  C9 l = 12: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l = 12  row done in 4.2s  [74s]
+PASS  C1 l = 16: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 16: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 16: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 16: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 16: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C7 l = 16: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 2.7e-51, H2 0.0, Psihat 0.0]
+PASS  C9 l = 16: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l = 16  row done in 4.0s  [78s]
+PASS  C1 l = 20: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 20: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 20: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 20: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 20: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C7 l = 20: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 1.3e-51, H2 0.0, Psihat 0.0]
+PASS  C9 l = 20: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l = 20  row done in 4.8s  [83s]
+PASS  C1 l = 24: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 24: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 24: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 24: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 24: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C7 l = 24: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 1.3e-51, H2 0.0, Psihat 0.0]
+PASS  C9 l = 24: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l = 24  row done in 5.6s  [89s]
+PASS  C1 l = 32: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 32: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 32: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 32: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 32: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C7 l = 32: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 0.0, H2 0.0, Psihat 0.0]
+PASS  C9 l = 32: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l = 32  row done in 7.6s  [96s]
+PASS  C1 l = 40: Psi_Z = -A Psihat/omega^2 equals r/(c r - 6) exactly
+PASS  C2 l = 40: K, H0 = H2, H1 profile equal the closed forms; Ht1 = -H2
+PASS  C4 l = 40: (9) on (K, H2) returns Psi_Z; A* Psi_Z returns Psihat
+PASS  C5 l = 40: corrected zeta forms (nv1) equal (3)
+PASS  C6 l = 40: K, H0 = H2, Ht1 and Psihat have no pole on [0, oo); Psi_Z has exactly one, at r_s  [poles {'RK': 0, 'RH1t': 0, 'RH2': 0, 'Rh': 0}, Psi_Z 1]
+PASS  C7 l = 40: ||K|| exact; ||H2|| by two rules; ||Psihat|| by own rational form, rel 1e-20  [K 2.7e-51, H2 0.0, Psihat 0.0]
+PASS  C9 l = 40: rho_L from the time-dependent profiles equals its closed form; rho_L(0) = rho_U; monotone in tau
+  l = 40  row done in 10.0s  [106s]
+PASS  C2s c symbolic: chain from Psi_Z = r/(c r - 6) equals the closed forms
+PASS  C3s c symbolic: nine independent equations vanish exactly for both time signs (all l)
+
+ratios to ||Psihat||_{L2(dx)}, 2^k dropped, equal Sobolev index (the factor (1+L)^{s/2} cancels)
+  rho_U1 state, mu = dx | rho_U2 with velocity at s-1 | rho_U3 velocity at s | rho_U4 mu = r^2 sqrt(f) dx | rho_U5 mu = dx + d_x
+  rho_L(tau) = N(t0)/||Psihat(t0)||, tau = omega t0
+  l        omega     |K|/|P|    |H2|/|P|   |Ht1|/|P|      rho_U1      rho_U2      rho_U3      rho_U4      rho_U5     rhoL(1)     rhoL(3)   rhoL(inf)
+  2          2.0   0.5810272    1.046177    1.046177    1.589517    1.775383    2.627643    3.667828    10.08039    1.778031    1.900066    1.902905
+  3         10.0     0.53261    1.151596    1.151596    1.713481    3.624548    11.64273    1.792453    11.08984    1.924898    2.061336    2.064507
+  4         30.0   0.5148767    1.197863    1.197863     1.77055    8.039248    35.97948    1.146496    11.16816    1.991761    2.134378    2.137691
+  5         70.0   0.5062979    1.222042    1.222042    1.800864    15.46915    85.56189   0.8214667    11.18633    2.027144    2.172962    2.176349
+  6        140.0   0.5014752    1.236198    1.236198    1.818749    26.45517    173.0773   0.6281197    11.19319    2.047983    2.195667    2.199098
+  7        252.0   0.4984891    1.245176    1.245176    1.830142    41.60204    313.7898   0.5013086    11.19649    2.061244     2.21011    2.213568
+  8        420.0     0.49651    1.251219    1.251219    1.837831      61.534    525.5154    0.412545     11.1983    2.070189    2.219848    2.223325
+  9        660.0   0.4951302    1.255478    1.255478    1.843258    86.88203    828.6172   0.3474304    11.19942      2.0765    2.226718    2.230208
+ 10        990.0   0.4941295    1.258589    1.258589    1.847229    118.2798    1246.004   0.2979334    11.20014    2.081116    2.231742    2.235241
+ 11       1430.0   0.4933805    1.260931    1.260931    1.850221    156.3622    1803.132   0.2592388    11.20063    2.084593    2.235526    2.239032
+ 12       2002.0   0.4928052    1.262737    1.262737    1.852529    201.7648      2528.0   0.2282947    11.20101    2.087275    2.238445    2.241957
+ 16       6120.0   0.4914589    1.266989    1.266989    1.857971    469.2956    7753.976   0.1498196    11.20176    2.093597    2.245324    2.248848
+ 20      14630.0   0.4908223    1.269013    1.269013    1.860563    904.8368    18565.66    0.107942    11.20207    2.096608      2.2486     2.25213
+ 24      29900.0   0.4904718    1.270131    1.270131    1.861995    1549.112    37976.91  0.08251579    11.20225    2.098271     2.25041    2.253943
+ 32      92752.0   0.4901189    1.271259    1.271259    1.863442    3626.768    117911.8  0.05394152     11.2024    2.099951    2.252236    2.255773
+ 40     223860.0   0.4899536    1.271788    1.271788     1.86412    7028.083    284702.4  0.03875378    11.20249    2.100739    2.253093    2.256632
+
+fits of ln rho = ln C + p ln(1+l) on l = 2..12 (F1-F7, design 7); the range is a spread over fit choices, not an enclosure
+series                           F1       F2       F3       F4       F5       F6       F7    p min    p max  extrapolation worst |ln(pred/actual)|  verdict
+rho_U1 (state, dx)           0.0895   0.0445   0.0291   0.0216   0.1044   0.0694  -0.1013  -0.1013   0.1044     0.116 (limit 0.405)  polynomial; rho(40)/rho(12) = 1.006
+rho_U2 (velocity at s-1)     3.3177   3.3617   3.2787   3.2291   3.2278   3.3331   3.6024   3.2278   3.6024     0.542 (limit 0.405)  undetermined; rho(40)/rho(12) = 34.83
+rho_U3 (velocity at s)       4.6442   4.4326   4.3278   4.2714   4.6845   4.5491   3.7940   3.7940   4.6845     0.713 (limit 0.405)  undetermined; rho(40)/rho(12) = 112.6
+rho_U4 (proper volume)      -1.8364  -1.6804  -1.6332  -1.6090  -1.8936  -1.7667  -1.1654  -1.8936  -1.1654     0.403 (limit 0.405)  polynomial; rho(40)/rho(12) = 0.1698
+rho_U5 (with d_x)            0.0451   0.0026   0.0011   0.0007   0.0719   0.0261  -0.1571  -0.1571   0.0719     0.126 (limit 0.405)  polynomial; rho(40)/rho(12) = 1
+rho_L(tau=1)                 0.0935   0.0460   0.0301   0.0223   0.1094   0.0723  -0.1078  -0.1078   0.1094     0.122 (limit 0.405)  polynomial; rho(40)/rho(12) = 1.006
+rho_L(tau=3)                 0.0954   0.0467   0.0305   0.0226   0.1118   0.0737  -0.1111  -0.1111   0.1118     0.124 (limit 0.405)  polynomial; rho(40)/rho(12) = 1.007
+rho_L(tau=inf)               0.0954   0.0467   0.0305   0.0226   0.1118   0.0737  -0.1111  -0.1111   0.1118     0.124 (limit 0.405)  polynomial; rho(40)/rho(12) = 1.007
+|K|/|P|                     -0.0938  -0.0428  -0.0276  -0.0203  -0.1123  -0.0712   0.1242  -0.1123   0.1242     0.124 (limit 0.405)  polynomial; rho(40)/rho(12) = 0.9942
+|H2|/|P|                     0.1085   0.0517   0.0336   0.0248   0.1283   0.0832  -0.1335  -0.1335   0.1283     0.142 (limit 0.405)  polynomial; rho(40)/rho(12) = 1.007
+|Ht1|/|P|                    0.1085   0.0517   0.0336   0.0248   0.1283   0.0832  -0.1335  -0.1335   0.1283     0.142 (limit 0.405)  polynomial; rho(40)/rho(12) = 1.007
+
+local exponent d ln rho / d ln(1+l) between consecutive rows, every series
+                   rho1     rho2     rho3     rho4     rho5    rhoL1    rhoL3  rhoLinf       nK      nH2      nH1
+  l =  2 ->  3  +0.2610  +2.4809  +5.1744  -2.4889  +0.3317  +0.2759  +0.2832  +0.2833  -0.3024  +0.3337  +0.3337
+  l =  3 ->  4  +0.1468  +3.5699  +5.0562  -2.0026  +0.0315  +0.1530  +0.1560  +0.1561  -0.1518  +0.1765  +0.1765
+  l =  4 ->  5  +0.0931  +3.5899  +4.7514  -1.8285  +0.0089  +0.0966  +0.0983  +0.0983  -0.0922  +0.1096  +0.1096
+  l =  5 ->  6  +0.0641  +3.4810  +4.5702  -1.7409  +0.0040  +0.0663  +0.0674  +0.0675  -0.0621  +0.0747  +0.0747
+  l =  6 ->  7  +0.0468  +3.3902  +4.4558  -1.6888  +0.0022  +0.0483  +0.0491  +0.0491  -0.0447  +0.0542  +0.0542
+  l =  7 ->  8  +0.0356  +3.3234  +4.3780  -1.6545  +0.0014  +0.0368  +0.0373  +0.0373  -0.0338  +0.0411  +0.0411
+  l =  8 ->  9  +0.0280  +3.2741  +4.3221  -1.6304  +0.0009  +0.0289  +0.0293  +0.0293  -0.0264  +0.0322  +0.0322
+  l =  9 -> 10  +0.0226  +3.2368  +4.2801  -1.6126  +0.0007  +0.0233  +0.0236  +0.0237  -0.0212  +0.0260  +0.0260
+  l = 10 -> 11  +0.0186  +3.2079  +4.2475  -1.5989  +0.0005  +0.0192  +0.0195  +0.0195  -0.0174  +0.0214  +0.0214
+  l = 11 -> 12  +0.0156  +3.1849  +4.2215  -1.5881  +0.0004  +0.0161  +0.0163  +0.0163  -0.0146  +0.0179  +0.0179
+  l = 12 -> 16  +0.0109  +3.1466  +4.1779  -1.5701  +0.0002  +0.0113  +0.0114  +0.0114  -0.0102  +0.0125  +0.0125
+  l = 16 -> 20  +0.0066  +3.1069  +4.1319  -1.5515  +0.0001  +0.0068  +0.0069  +0.0069  -0.0061  +0.0076  +0.0076
+  l = 20 -> 24  +0.0044  +3.0839  +4.1047  -1.5406  +0.0001  +0.0045  +0.0046  +0.0046  -0.0041  +0.0051  +0.0051
+  l = 24 -> 32  +0.0028  +3.0640  +4.0808  -1.5311  +0.0000  +0.0029  +0.0029  +0.0029  -0.0026  +0.0032  +0.0032
+  l = 32 -> 40  +0.0017  +3.0478  +4.0610  -1.5234  +0.0000  +0.0017  +0.0018  +0.0018  -0.0016  +0.0019  +0.0019
+
+verdict, primary series rho_U1: polynomial; p in [-0.1013, 0.1044] over F1-F7
+
+total 108s
+
+133/133 checks passed
