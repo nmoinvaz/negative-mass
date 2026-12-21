@@ -562,6 +562,25 @@ to a quasi-bound star (a conjecture: it was checked on the bound ones only, and 
 scale 1/|ω_I|, which is e^{374681} to e^{1258} here). The branch was stopped at α₀ = 12 by the design's rule, not by
 a feature of the family; ω is still rising there at 0.22 per unit α₀, and 2I (1244) falls by about 28 per unit α₀, more slowly each step.
 
+### Coordinator's review (#112)
+
+Reviewed on the Mac (2026-12-21) after merging `wip/i112-quasi-bound`, from this directory with `../../.venv/bin/python`.
+
+- **Controls of record, rerun.** `phantom_quasi.py controls --raw DIR` with an empty DIR, so the P1 and P2 references are recomputed in
+  mpmath: exit 0, P1 to P3 and K1, K1X, K2 to K5 all PASS. The log equals `I112-rpi5/run/controls_record.log` except timings and one
+  printed P1 difference (5.01e-07 against 5.00e-07).
+- **Mutation.** `controls K3 --mutate=ingoing` exits 1: u_I and ω_I change sign and ln(−ω_I) is nan, as on the Pi.
+- **The follow ran before the controls passed.** The brief asked for the controls first. Between 326894f, where the pilot and follow ran,
+  and 51188c4, where the controls passed, the script changes only the second secant point of `ext_tortoise_lnEI`, which only `control_P2`
+  calls, and the K1 target list. So no row of `follow.jsonl` depends on the change, and the five-star rerun agrees with that.
+- **K1 at α₀ = 1.3.** The Mac's K1X agrees with the explanation. #10's solver and this one agree to 7.8e-14 at tol 1e-8, 1e-9 and 1e-10.
+  The stored row is 8.1e-9 (N) and 8.3e-9 (M) off the converged value. So the miss is the stored row's tolerance, and the issue's "to 10⁻⁸"
+  could not be met at that star by any solver. The replacement check is stricter than the row it replaced.
+- **B2′.** The added factor e^{2ψ(r_s)} is |φ(r_s)|², the amplitude at the turning point that a leak rate carries. It is still a change
+  made after the rows were seen, and it is marked so above. Neither B2 nor B2′ is a control on the result.
+- **The result.** Im ω on the continued branch has no independent code. The planted wells test the machinery, and the Gamow exponent tests
+  the leading order. The status (*numerical evidence*, conditional on A1 and A2) stands. All six commit titles follow the conventional form.
+
 ### Radial stability along the branch (`phantom_modes.py`, raw `modes.jsonl`)
 
 Same `lowest_modes` as `strongfield.py`, on σ² ∈ [−0.2, (1−ω)²) with 24 points below 0 and 32 above (57 grid points).
