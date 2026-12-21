@@ -1,0 +1,35 @@
+807 continued rows, alpha_c 4.018406 to 12.000000, w 1.0000504 to 2.770579
+dN/dalpha_c from 463.7 to 1390.5; dM/dalpha_c from -3851.8 to -463.8; dw/dalpha_c from 0.2192 to 0.2230
+first law dM = -w dN on the continued rows (midpoint w): worst relative residual 4.52e-07 at alpha_c 4.0551
+ln(-w_I) strictly increasing along the branch: True; 2I(r_s) strictly decreasing: True
+ln(-w_I) from -374680.75 to -1258.59; 2I(r_s) from 374665.41 to 1244.13; minimum 2I 1244.1 (stop at 30 never reached)
+
+Gamow ratio 2I(r_s) / (2 pi |M| / sqrt(w^2 - 1)), the flat 1/r barrier by hand:
+  alpha_c          w        w-1     2I(r_s)  2pi|M|/sqrt(w^2-1)   ratio  (1-ratio)/sqrt(w-1)
+   4.0184   1.000050   5.04e-05   374665.41           382346.17  0.9799                2.831
+   4.0191   1.000193   1.93e-04   187856.02           195467.85  0.9611                2.804
+   4.0199   1.000378   3.78e-04   132125.72           139683.41  0.9459                2.782
+   4.0243   1.001339   1.34e-03    67052.94            74455.90  0.9006                2.717
+   4.0461   1.006124   6.12e-03    28252.56            35351.81  0.7992                2.566
+   4.1451   1.027833   2.78e-02    11004.11            17753.22  0.6198                2.279
+   4.3451   1.071749   7.17e-02     5858.89            12619.47  0.4643                2.000
+   4.7451   1.159736   1.60e-01     3454.43            10799.84  0.3199                1.702
+   5.5451   1.336195   3.36e-01     2222.90            11396.71  0.1950                1.388
+   7.1451   1.690420   6.90e-01     1597.93            15692.35  0.1018                1.081
+   8.7451   2.045751   1.05e+00     1395.82            21737.49  0.0642                0.915
+  10.3451   2.401793   1.40e+00     1299.89            29139.62  0.0446                0.807
+  12.0000   2.770579   1.77e+00     1244.13            38136.73  0.0326                0.727
+through the origin, 1 - ratio = c sqrt(w - 1) over the first 10 stars: c = 2.661, largest residual 4.0e-03
+
+Re w at which ln(-w_I) first reaches:
+   -300000: w 1.00019 (alpha_c 4.0191)
+   -100000: w 1.00093 (alpha_c 4.0224)
+    -30000: w 1.00612 (alpha_c 4.0461)
+    -10000: w 1.03442 (alpha_c 4.1751)
+     -3000: w 1.20380 (alpha_c 4.9451)
+     -2000: w 1.42019 (alpha_c 5.9251)
+     -1500: w 1.85243 (alpha_c 7.8751)
+
+R_c from 225.8 to 657.1; r_t from 3662 to 12126592; core bvp rms at most 1.00e-08; rss at most 177 MB; sum of t_solve 1465 s (first star 188 s, last 0.7 s)
+|M| passes N between alpha_c 5.725 (first row with |M| > N)
+PASS
