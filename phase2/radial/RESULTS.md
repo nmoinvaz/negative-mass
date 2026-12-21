@@ -456,6 +456,7 @@ ln(−ω_I), R_c, R_far and 2I (WKB, for reference), so `phantom_checks.py` C1 t
 | P2 | planted: the same well in the f = 1 + 2\|M\|/r exterior, four cases with ln(−ω_I) from −19.4 to −14.4 (a fifth case at −7.1 is reported only: the leading-order formula has a relative error O(\|ω_I\|/ω_R) there); direct complex shooting and Newton in double precision | \|Δ ln(−ω_I)\| ≤ 1×10⁻⁴ | `ingoing`, `pq` (p without f′/f) |
 | P3 | p, Q of piece 2 against `background.odes` at the vacuum state (ψ = −60, m = M, ν = ln f), 5 points | rel 1×10⁻¹² | `pq` |
 | K1 | piece 3 on ≥ 5 stored stars at ω < 1, among them the last ten rows of `follow.jsonl` (restarts from `snap/` and `follow_ckpt.npz`), at depth X_c = 24, starting from ω_I ≠ 0 | ω, N, M rel 1×10⁻⁸ against the row; \|ω_I\| < 1×10⁻¹² | `u_i=0.05` (u_I(R) = 0.05 at depth 6, where ω_I = u_I/g is 10⁻³ and not 10⁻²⁸) |
+| K1X | the α₀ = 1.3 star of K1, moved here after K1 missed it (discrepancies): core with the WKB tail against the stored tail at tol 10⁻¹⁰; the stored row against the converged value, reported | tails agree to 1×10⁻⁹ | `shallow` (R_c at depth 6) |
 | K2 | flux identity: piece 3 on the α₀ = 4.0 star at depth 6 (ω_I about 2×10⁻⁷) with u_I(R) = 0.05 imposed, against (F) from its own ψ_R and N | rel 1×10⁻⁶ in ω_I | `nonorm` |
 | K3 | sign, on the star at α₀ = 4.024 (ω = 1.0013): the leak returns u_I > 0 with a finite ln(−ω_I), and piece 3 with u_I(R) = +0.05 gives ω_I < 0 | both signs right | `ingoing` |
 | K4 | R-independence on the same star: R_c against 1.5R_c (core and leak), ξ₀ against ξ₀/2 (leak) | ω, N, M rel 1×10⁻⁸; \|Δ ln(−ω_I)\| ≤ 1×10⁻⁴ | `shallow` (R_c at depth 6, where A2 moves M and N by about 10⁻⁵) |
@@ -485,6 +486,81 @@ on five stars at ω < 1 to 1×10⁻⁸. If no extremum exists the test is vacuou
 **Status words for the results.** ω_I = 0 for ω < 1: proved (Yukawa tail). ln(−ω_I) for ω > 1: numerical evidence,
 conditional on A1 and A2. Im ω → 0 as ω → 1⁺: the exponent follows from the Gamow integral by hand; the solver's values
 are numerical evidence.
+
+### Past ω = 1: results (#112)
+
+**Status: runs of record done. Numerical evidence for every value of ω_I and every row beyond ω = 1, conditional on (A1)
+and (A2); ω_I = 0 below ω = 1 is proved (Yukawa tail); the Gamow exponent of the flat 1/r barrier is by hand.** The
+design above is unchanged except for the items in "Discrepancies and changes to checks". Raw output is in
+`negative-mass-raw/I112-rpi5/` (`run/`); the controls and the selftest ran from commit 51188c4, the pilot and the
+follow from 7302b12 (the commit between them changed only the K1 target set).
+
+**What N and M are for a leaking star.** N = N(R_c) plus the norm of the barrier tail from R_c to r_t, and M = m(R_c),
+with R_c the first r of the previous star with ψ_c − ψ(r) ≥ 24. The tail adds less than 10⁻¹⁵ relative to N on every
+row (it is e^{−42} to e^{−44} of N), so N = N(R_c) to rounding. M is defined at R_c only: beyond r_t the energy of the
+radiated field grows linearly in r and M(∞) does not exist. N and M are those of the star as the quasi-bound state
+describes it before it has leaked; the leak itself is ω_I (flux identity (F)).
+
+**Controls (all pass, run of record `run/controls_record.log`).**
+
+| id | result | bound |
+|---|---|---|
+| P1 | five planted Coulomb cases, ln(−Im E) from −11.4 to −615: \|Δ\| ≤ 5.1×10⁻⁶ | 1×10⁻⁴ |
+| P2 | four planted cases in the f = 1 + 2\|M\|/r exterior: \|Δ\| ≤ 8.0×10⁻⁶ (the fifth case, ln(−ω_I) = −7.1, differs by 8.2×10⁻³ and is not in the pass, as designed) | 1×10⁻⁴ |
+| P3 | p, Q of the leak against `background.odes` at five vacuum points: rel p ≤ 4.8×10⁻¹⁴, Q 0 | 1×10⁻¹² |
+| K1 | piece 3 on 12 stored stars (α₀ = 2.0, 3.0, 3.95 … 4.017906): core ≤ 6.3×10⁻¹⁰, piece 3 ≤ 7.4×10⁻⁹, \|ω_I\| = 0 | 1×10⁻⁸, 1×10⁻¹² |
+| K1X | α₀ = 1.3: WKB and stored tails agree to 7.8×10⁻¹⁴ at tol 10⁻¹⁰; the stored row (tol 10⁻⁸) is itself 8.3×10⁻⁹ off the converged value | 1×10⁻⁹ |
+| K2 | flux identity at depth 6, α₀ = 4.0: ω_I = −1.990943×10⁻⁷ from piece 3 and from (F), rel 2.1×10⁻¹² | 1×10⁻⁶ |
+| K3 | α₀ = 4.024 (ω = 1.001277): u_I > 0, ln(−ω_I) = −68841.3 from the leak, ω_I < 0 from piece 3 | signs |
+| K4 | 1.5 R_c: rel ω 4.5×10⁻¹³, N 1.1×10⁻¹¹, M 1.5×10⁻¹¹, Δ ln(−ω_I) 1.4×10⁻⁵; ξ₀/2: Δ ln(−ω_I) 4.6×10⁻⁸ | 1×10⁻⁸, 1×10⁻⁴ |
+| K5 | S4 rows at α₀ = 4.009 … 4.03 (three beyond ω = 1): ≤ 2.0×10⁻¹⁰ | 1×10⁻⁸ |
+
+`python phantom_quasi.py controls --raw DIR` (from `phase2/radial/`) runs them all. `python phantom_quasi.py selftest --raw DIR` runs each of the 11 mutations in the table above in its own process, and all 11 fire (`run/selftest_record.log`).
+
+**The continued branch.** 807 rows, α₀ from 4.018406 to 12 (ω from 1.0000504 to 2.770579); the pilot made the first 60
+and the follow the other 747, both from the last bound star of #10 (α₀ = 4.017906, ω = 0.99994). All 807 solved with
+2I(r_s) ≥ 1244, so the barrier never thins and piece 3 is never needed beyond ω = 1 (B3 is not reached by a star).
+`python phantom_quasi_summary.py ../../../negative-mass-raw/I112-rpi5/run/rows_all.jsonl` prints the numbers below
+(`phantom_quasi_summary_output.txt`; mutations `--mutate=bump|flip` exit 1).
+
+| α₀ | ω | N | M | ln(−ω_I) | 2I(r_s) |
+|---|---|---|---|---|---|
+| 4.01791 (last of #10) | 0.999941 | 801.959 | −610.492 | ω_I = 0 | |
+| 4.01841 | 1.000050 | 802.191 | −610.724 | −374681 | 374665 |
+| 4.02243 | 1.000932 | 804.056 | −612.591 | −81688 | 81673 |
+| 4.38507 | 1.080539 | 980.286 | −796.101 | −5437 | 5422 |
+| 5.58507 | 1.345032 | 1674.910 | −1642.203 | −2208 | 2192 |
+| 7.18507 | 1.699292 | 2863.703 | −3460.407 | −1605 | 1590 |
+| 9.18507 | 2.143603 | 4767.157 | −7134.706 | −1378 | 1363 |
+| 12.00000 | 2.770579 | 8226.931 | −15682.861 | −1258.6 | 1244.1 |
+
+- **Im ω as ω → 1⁻ and beyond.** ω_I = 0 for ω < 1 (K1, 12 stars, |ω_I| = 0 within 10⁻¹²; proved, since the Yukawa tail
+  is the decaying one). For ω > 1, ω_I < 0 and ln(−ω_I) is strictly increasing along the branch (the star lives
+  longer as it gets stronger) from −374681 at ω = 1.00005 to −1258.6 at ω = 2.77. The first value is e^{−374681}, below
+  any double; ω_I at ω = 1.00005 is not reached by a solve in doubles, which is why the exponent is carried. Im ω → 0⁻
+  as ω → 1⁺ faster than any power of ω − 1 (numerical evidence; |ω_I| ~ e^{−c/√(ω−1)} from the Gamow integral by hand).
+- **The exponent against the Gamow integral by hand.** 2I(r_s)·√(ω² − 1)/(2π|M|) is 0.980 at ω = 1.00005, 0.901 at
+  1.0013 and 0.0326 at 2.77; 1 − ratio ≈ 2.66 √(ω − 1) over the first ten stars (largest residual 4×10⁻³), so the ratio
+  tends to 1 as ω → 1⁺ as the by-hand limit says. Further out the barrier ends at r_t, well short of the flat-1/r value,
+  and the by-hand formula over-states 2I by a factor of about 31 at ω = 2.77.
+- **N and M.** dN/dα₀ ≥ 463.7 on the continued part (max 1390) and dM/dα₀ ≤ −463.8; dω/dα₀ stays within 0.2192 to
+  0.2230. The first law dM = −ω dN holds on the continued rows to 4.5×10⁻⁷ (relative, midpoint ω). |M| exceeds N from
+  α₀ = 5.725.
+- **Checks on the rows** (`python phantom_quasi.py check ../../../negative-mass-raw/I112-rpi5/run/rows_all.jsonl
+  --stored ../../../negative-mass-raw/I10-rpi5/follow.jsonl`, output `run/check_all.log`): C1 to C4 PASS on the 1102 rows
+  (295 stored, 807 continued), B2′ PASS (807 rows, largest deviation 7.34 of 10). Each fires under its mutation
+  (`bump`: C2 and C3; `eps`: C3; `fold`: C3 and C4; `omega`: B2′ on 3 of 810 rows, largest deviation 50.05).
+- **Cost.** Pilot 60 stars, 755 s (the first star 188 s); follow 747 stars, 715 s (0.7 s a star at the end); one process
+  at `nice -n 10`, rss at most 177 MB. The controls take about 3 minutes with cached references (P2 alone 113 s with a fresh one), the selftest about 19 minutes. The whole
+  continuation to α₀ = 12 is 25 minutes of one core, against the 24-hour budget.
+
+**N extremum and radial stability.** None. N rises on the whole branch (min dN/dα₀ = 40.3 at α₀ = 1.10 over all 1102
+rows, and 463.7 on the continued part), so M has none and the criterion σ² = 0 at dM/dω = 0 never applies up to α₀ = 12.
+The test with `phantom_modes.py`'s method on the complex star is vacuous and was not built. Whether the fundamental σ²
+stays positive beyond ω = 1 is not computed. By the extremum criterion of #10 it would, if that criterion carries over
+to a quasi-bound star (a conjecture: it was checked on the bound ones only, and A1 says the star changes on the time
+scale 1/|ω_I|, which is e^{374681} to e^{1258} here). The branch was stopped at α₀ = 12 by the design's rule, not by
+a feature of the family; ω is still rising there at 0.22 per unit α₀, and 2I (1244) falls by about 28 per unit α₀, more slowly each step.
 
 ### Radial stability along the branch (`phantom_modes.py`, raw `modes.jsonl`)
 
@@ -547,6 +623,32 @@ Checks on this scan:
   as `F1_plain`. The extrapolated limit of 1×10⁻² was set at that time; α₀ = 3.0 misses it.
 - The mutation "κ with the wrong sign" in the WKB tail did not fire (the star does not feel its outer condition), and
   was replaced by putting the Yukawa condition back.
+- **#112, order of the runs.** The design says the controls come before any star beyond ω = 1. The pilot (60 stars, to
+  α₀ = 4.535, ω = 1.1135) ran from 326894f at the same time as the first controls run, and the follow (747 stars) ran from
+  7302b12 while the second controls run was showing the K1 miss below. So every row beyond ω = 1 was produced before the
+  controls had all passed at 51188c4. The two later commits change the P2 reference's secant and the K1 target list, and
+  neither is on the path of `follow` (core, leak, row). The first five stars beyond ω = 1 rerun from 51188c4 (`bash launch_I112_rerun.sh` in RAW, output `run/rerun_final_code/compare.txt`) are identical to the pilot's: no numeric field differs but the timings, the memory and the step count (447 s). The other 802 rows were not rerun.
+- **#112, P2 first failed in the run of record** (`run/run2_old_script/controls_record_run1_P2_FAIL.log`, case 1:
+  pipeline −19.371407, tortoise −6.219720). The cached reference's D no longer matched the new D (the RTOL change moved D
+  by 5.1×10⁻¹² relative), so the reference was recomputed, and the secant of the independent shooter (second point
+  1.2×10⁻⁶ from the guess, against a resonance width of 3.9×10⁻⁹) went to another root. The pipeline value was right. The
+  second point is now one width from the guess (7302b12), the bound is unchanged, and P2 passes on four cases with a
+  fresh reference (`run/p2_fresh/`).
+- **#112, K1 first failed at α₀ = 1.3** (`run/run2_old_script/controls_record_run2_K1_1p3_FAIL.log`: core 1.2×10⁻⁸
+  against 1×10⁻⁸). The stored row, written at tol 10⁻⁸, is itself 8.3×10⁻⁹ off the converged value; the two tails agree
+  to 7.8×10⁻¹⁴ (K1X). The star was moved from K1 to K1X (51188c4), which is a change of the target set after the result
+  was seen. The bound is not loosened and K1 still has 12 stars (2.0, 3.0 and the last ten).
+- **#112, B2 was amended after the rows were seen.** B2 as designed (ln(−ω_I) within 10 of −2I(r_s)) fails on all 807
+  rows by up to 15.35: the design left out the amplitude factor e^{2ψ(r_s)} that (F) carries. B2′ is |ln(−ω_I) + 2I(r_s) −
+  2ψ(r_s)| ≤ 10 and passes on all 807 (largest 7.34). B2 as designed is printed as INFO.
+- **#112, other changes to the design before the controls of record** (326894f, in the text above): the sign of the
+  source in the u_I equation and of u_I(r₀) (d3d4ea6 had +); the P2 range ln(−ω_I) ∈ [−20, −6] became four cases
+  from −19.4 to −14.4 plus an INFO case at −7.1 (the leading-order formula has a relative error O(|ω_I|/ω_R) there);
+  the mutations of K1, K2 and K4 are run at depth 6 (`u_i=0.05`, `shallow`), because at depth 24 ω_I = u_I(R)/g(R) with
+  g ~ 10²⁶ and no error of the tail can reach the bound; K3 and K5 were given their stars and restarts. The core does not feel the sign of the
+  tail (its effect on ω is e^{−2·depth}), so K3 tests the sign through the leak and the flux, not through the core.
+- **#112, cached references** (`controls_refs.json`): matched on D to 1×10⁻¹² relative, so a change of D at that level
+  recomputes them silently. The P2 failure above was one such case.
 
 ## Files
 | file | role |
@@ -572,3 +674,4 @@ Checks on this scan:
 | `phantom_graph.py` → `phantom_family.txt`, `phantom_family.svg` | the table and figure of §7 |
 | `phantom_barrier.py` → `phantom_barrier_output.txt` | tunnelling exponent 2I of the barrier outside the last bound star (#112 design) |
 | `phantom_quasi.py` | the quasi-bound continuation of #112: `controls` (P1 to P3, K1, K1X, K2 to K5), `selftest` (every `--mutate`), `follow`, `check` |
+| `phantom_quasi_summary.py` → `phantom_quasi_summary_output.txt` | the numbers of the continued branch quoted in §7 (`--mutate=bump\|flip`) |
