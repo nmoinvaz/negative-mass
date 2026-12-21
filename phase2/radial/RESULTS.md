@@ -637,6 +637,15 @@ Checks on this scan:
   `phase2/radial`: `RAW=../../../negative-mass-raw; python phantom_fd.py $RAW/I10-rpi5/snap $RAW/I10-rpi5/modes.jsonl
   /tmp/final.json --alphas 1.5,2.0,3.0 --ns 250,400,550,800 --cache=$RAW/I113-rpi5/fd_wall.jsonl`, which reads the cache). n = 1100 was not reached: the pilot hit its 2 h cap, and one solve at n = 800 takes 1.7 h on one
   thread.
+  **Coordinator's review (#113, 2026-12-21, on the Mac).** `phantom_fd.py ... --alphas 2.0 --ns 250,400,550` (wall grid, no cache) exits 0
+  with F1 to F4 PASS and order 1.997. Its plain roots equal `fd_wall.jsonl` to 1×10⁻¹⁰ at n = 250 and to 8.6×10⁻⁷ and 2.1×10⁻⁷ at
+  n = 400 and 550 (dense QZ, a different LAPACK), far below the errors judged. The same run with `--mutate=oldgrid` printed F3 and F4
+  FAIL but exited 0. The mutation switched the grid kind to old, and for that kind the exit counted only F1 and F2. On the Pi it
+  exited 1 only because F1 fails at α₀ = 3.0. Fixed in eb94570: under `oldgrid` the exit also counts F3 and F4, and the α₀ = 2.0 run
+  now exits 1. The clean wall-grid path is unchanged, so no number above moves. The same commit reads the peak rss in bytes on macOS.
+  The result stands: on the wall grid the FD spectrum confirms σ₀² to about 5×10⁻⁶ at α₀ ≤ 3 (*numerical evidence*), and #10's F1
+  miss at α₀ = 3.0 was the old grid's. The raw README (5824c532a) precedes the pilot, and all four commit titles follow the
+  conventional form.
 - Background convergence (`phantom_converge.py`, raw `converge.log`): at α₀ = 1.5, 2.5, 3.5, 4.0, 4.015 the same star
   on R × 1.5 differs by at most 5×10⁻¹⁰ in ω, N and M, and at tolerance 1×10⁻⁹ and 1×10⁻¹⁰ by at most 1.8×10⁻⁸
   (the BVP's own tolerance), against a limit of 1×10⁻⁷ set before the run. The mutation (the ν(R) matching dropped)
