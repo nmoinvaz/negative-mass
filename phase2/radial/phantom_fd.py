@@ -34,6 +34,11 @@ scheme stays second order. F1 and F2 are unchanged. Two checks are added:
 --mutate=eps must fire F1 and F3. --mutate=oldgrid solves on the old grid in the same code path and must fire F3 and F4.
 --grid=old reproduces #10 (F1 and F2 only). --cache=FILE.jsonl keeps one line per (star, n, grid) and reuses it when the
 run is repeated; a run with fewer than three n computes and gives no verdict. --table=OUT.json prints the tables of a run.
+Result (numerical evidence; raw I113-rpi5, n = 250, 400, 550, 800, one thread; n = 1100 did not finish in 2 h): plain
+error against shooting at n = 800 is 5.3e-4, 6.0e-4, 5.7e-4 at alpha_c = 1.5, 2.0, 3.0 (old grid at n = 550: 5.4e-2 at 2.0,
+5.6e-2 at 3.0); the order from n = 400, 550, 800 is 2.002, 1.997, 2.009; F1 to F4 hold at all three stars; the Richardson
+value with the fitted order is within 3.1e-7, 1.7e-6, 4.9e-6 of shooting. --mutate=eps fires F1 and F3 (49% and 59% off
+at n = 550), --mutate=oldgrid reproduces #10 (orders 1.437, 1.092) and fires F3 and F4.
 """
 import json
 import os
@@ -269,7 +274,7 @@ def smooth_grid_test(P):
 
 def tables(stars):
     """Markdown tables of a run: every n, and one row per star with the order, the extrapolations and the verdicts."""
-    L = ["| α₀ | grid | n | plain FD root | vs shooting | vs #194 | seconds | rss MB |", "|---|---|---|---|---|---|---|---|"]
+    L = ["| α₀ | grid | n | plain FD root | vs shooting | vs #194 | seconds | process peak rss MB |", "|---|---|---|---|---|---|---|---|"]
     for r in stars:
         for n, v in r["fd"].items():
             rc = f"{(v - r['crate']) / r['crate']:+.3e}" if r.get("crate") else "n/a"
