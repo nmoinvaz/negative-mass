@@ -313,6 +313,23 @@ The controls are `kappa_eff_l.py --planted`, `--selftest` and `--reproduce $RAW/
 `kappa_eff_rtol_spread.py --selftest`. `$RAW/run_checks_I110.sh` runs all of them, with the five driver mutations and `--mutate=shift` of the spread, and exits 0 only if each
 check behaves as declared (`$RAW/checks_I110_output.txt`). The spread script has no threshold on real data, so its `shift` mutation is seen in the printed value (2.797e-5 to 9.883e-4), not in an exit code. Re-running a row of the table is `kappa_eff_run.py l --idx=i --outdir=DIR` (4 to 7 min per l at three jobs, mostly the γ = 150 row).
 
+### Coordinator's review (#110)
+
+Reviewed on the Mac (2026-12-21) after merging `wip/i110-kappa-eff-l`, from this directory with `../../.venv/bin/python`.
+
+- **l = 40, all 31 γ.** `kappa_eff_run.py 40 --outdir=DIR` exits 0. Against `I110-rpi5/runs/kappa_eff_l40_w0.7603.csv`, q_int agrees to
+  1.3e-14 relative, q_ext and κ_ext to 2.4e-12. κ_eff agrees to 8.1e-7 at worst, at γ = 1e-4, the ill-conditioned row where q_int − g is 1.7e-9
+  of g. That is inside the rtol spread of 2.8e-5 above. κ_eff − κ_c there is 0.0502250 on both machines.
+- **Mutation.** `kappa_eff_run.py 4 --idx=0,15,30 --mutate=qsign` then `kappa_eff_l.py --reproduce DIR --ls=4 --mutated` prints
+  `reproduction FAIL` (q_int and κ_eff off by 2.0 relative). Its csv equals the Pi's mutated csv to 3.5e-10.
+- **The result.** On every computed row κ_eff − κ_c = s²/(q_int − g) > 0, the stable side of §4. As γ → 0 that margin goes to zero, so κ_eff
+  tends to κ_c < 0 wherever Q0 ≠ 0, and positivity fails, as shown for l = 2 and 3. The table therefore does not supply the l-independent κ ≥ 0
+  that Theorem E assumes. Whether Theorem E needs κ ≥ 0, or only κ ≥ κ_c at the s that drive the growth, is the open question. The status
+  *numerical evidence* stands.
+- **Process.** The raw README (563e1857a) precedes the pilot, and the low-γ prediction (524438504) precedes the low-γ runs. Two checks were set
+  after their runs and are marked so above: the `shift` criterion and the model-zero-in-bracket check. Neither is a control on real data. All
+  10 commit titles break the conventional form, 6 of them also exceed 72 characters. They were merged unchanged, because the raw folder cites their hashes.
+
 ## 7. What is argued and what is not covered
 
 - Metric variables (F, argued). H1 identifies Ψ̂ data with metric data through differential maps (Zerilli–Moncrief, DG intertwiner), which I take to have l-dependence
