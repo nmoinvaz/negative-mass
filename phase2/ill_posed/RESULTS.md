@@ -28,7 +28,7 @@ Status words follow AGENTS.md (*proved*, *checked symbolically*, *certified*, *c
 | C | uniform energy bound for data in {x ≥ x₁}, t < x₁ | energy norm ℰ | *proved* given Theorem 3 and certified r_neg → 0, plus finite speed (standard, not re-proved) |
 | D | after t = x₁ the growth is e^{ω_l(t−x₁)}, onset → x₁ | L²(dx) | overlap bound ln a_l ≥ −ω_l x₁ − ½ ln ω_l − K and the growth bracket *proved* for x₁ ≥ x_neg(l), given Theorems 1, 3 and 4 (4: independently reviewed in #571) and the certified c·r_*, c·r_neg (`overlap109.md`; independently reviewed in #574), and for x₁ < x_e by a leftward staircase (`overlap575.md`, #575, *proved*, Λ and D′ *certified*; independently reviewed in #578); approach from above *numerical evidence* |
 | E | star, κ ∈ [0, ∞]: ‖C_l‖ ≤ cosh Ωt for all l, Ω < ∞ | 𝓗^s → 𝓗^s, all s | *proved* given Theorem 2 and the certified bound c·r_* ≤ 9.1152; checked l ≤ 60 |
-| F | the same for the metric perturbation | metric Sobolev | *argued* (§7) |
+| F | the same for the metric perturbation | metric Sobolev | *argued* (§7); on the exact modes (T0) *checked symbolically*, (U), (Lo) *numerical evidence* to l = 40 (2026-12-21, #108, `metric_transfer.md` §9) |
 
 ## 1. Setting and hypotheses
 
@@ -222,7 +222,11 @@ A bounded operator maps null sequences to null sequences, so **no sequence of da
 
 - Metric variables (F, argued). H1 identifies Ψ̂ data with metric data through differential maps (Zerilli–Moncrief, DG intertwiner), which I take to have l-dependence
   polynomial for data supported at fixed r. Then B1–B3 transfer, since ε_l is super-exponentially small. An exponential-in-l loss in that map would break the transfer.
-  Not checked.
+  2026-12-21 (#108, `metric_transfer.md` §9): checked on the exact modes of B2, l = 2..40. The metric solves the linearised Einstein equations for all l
+  (*checked symbolically*). The ratio of the metric slice norm to ‖Ψ̂‖ is bounded for the state data (1.59 at l = 2, 1.864 at l = 40, p within ±0.11 over fit choices),
+  bounded below by 1.778 at t₀, and grows like ω ∝ l⁴ for the velocity data (local exponent 4.06 at l = 40): polynomial, no exponential loss (*numerical evidence*).
+  The fixed rule for the velocity series returns *undetermined* because the exponent has not settled by l = 12. For general data at fixed r and for B3 the
+  statement stays *argued*.
 - Boundary condition. The result is for the DG self-adjoint dynamics (H2). dg_spectrum finds that cut-offs at R → 0 with κx_R > −1/2 give the same modes
   (*numerical evidence*), so the rates ω_l are robust within that class.
 - Hypotheses beyond this note. Theorem 1, Theorem 2 and the certified §4 results of dg_proof (independently reviewed in
