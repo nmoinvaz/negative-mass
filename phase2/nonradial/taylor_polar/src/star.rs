@@ -228,6 +228,9 @@ pub struct SolveCfg {
     pub tol: f64,
     pub r_norm: f64,
     pub r_class: f64,
+    pub phic_lo: f64,
+    pub phic_hi: f64,
+    pub flip: bool,
     pub verbose: bool,
 }
 
@@ -240,9 +243,10 @@ fn bisect_pc<T: Num>(zc: T, lo0: T, hi0: T, p: &StarPars<T>, cfg: &SolveCfg) -> 
             break;
         }
         let run = shoot(mid, zc, p, cfg.rs, cfg.r_class, false, cfg.tol, true);
-        if run.class > 0 {
+        let class = if cfg.flip { -run.class } else { run.class };
+        if class > 0 {
             lo = mid;
-        } else if run.class < 0 {
+        } else if class < 0 {
             hi = mid;
         } else {
             // reached r_class without an event: the root is within the lane's resolution
@@ -254,7 +258,10 @@ fn bisect_pc<T: Num>(zc: T, lo0: T, hi0: T, p: &StarPars<T>, cfg: &SolveCfg) -> 
 
 /// A bracket (lo: u turns up, hi: u falls) of the central amplitude at the central lapse zc.
 fn bracket_pc<T: Num>(zc: T, guess: Option<T>, p: &StarPars<T>, cfg: &SolveCfg) -> (T, T) {
-    let cls = |pc: T| shoot(pc, zc, p, cfg.rs, cfg.r_class, false, cfg.tol, true).class;
+    let cls = |pc: T| {
+        let c = shoot(pc, zc, p, cfg.rs, cfg.r_class, false, cfg.tol, true).class;
+        if cfg.flip { -c } else { c }
+    };
     if let Some(g) = guess {
         let mut w = 1e-4;
         for _ in 0..40 {
@@ -268,11 +275,11 @@ fn bracket_pc<T: Num>(zc: T, guess: Option<T>, p: &StarPars<T>, cfg: &SolveCfg) 
             }
         }
     }
-    // scan phi_c = 0.008 .. 0.03 as boson_star.find_star does
+    // scan phi_c over [phic_lo, phic_hi], by default 0.008 .. 0.03 as boson_star.find_star does
     let n = 220;
     let mut prev: Option<(T, i32)> = None;
     for i in 0..=n {
-        let phic = 0.008 + (0.03 - 0.008) * i as f64 / n as f64;
+        let phic = cfg.phic_lo + (cfg.phic_hi - cfg.phic_lo) * i as f64 / n as f64;
         let pc = T::from_f64(phic) * T::from_f64(phic);
         let c = cls(pc);
         if let Some((pp, pcl)) = prev {
