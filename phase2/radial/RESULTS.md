@@ -377,6 +377,111 @@ So the cause is the loss of the Yukawa branch of the far field at ω = 1:
   exists there, and N and M have finite limits (802.084, −610.617) at ω = 1. Reasoning, not checked: with m < 0 the
   tail κ² = 1 − ω²/α² stays positive at ω = 1, so the exact ω = 1 star decays like e^{−2√(2|M|r)}, and the end of the
   bound family is the mass threshold, not a loss of normalizability.
+- Past ω = 1 only a quasi-bound star can exist (complex ω, outgoing tail). Its design (#112) is the next subsection.
+
+### Past ω = 1: the quasi-bound continuation (design, #112)
+
+**Status: design, written and committed before any run of record.** The only numbers below are the barrier estimate of
+`phantom_barrier.py` (`python phantom_barrier.py ../../../negative-mass-raw/I10-rpi5/follow.jsonl`, output in
+`phantom_barrier_output.txt`). Everything else is a plan, with its pass rules fixed here.
+
+**Problem.** Φ = φ(r)e^{−iωt}, ω = ω_R + iω_I, ω_R > 0, outgoing at infinity, so ω_I < 0 and N(t) ∝ e^{2ω_I t}. For
+ω_R < 1 the outgoing branch is the decaying one and ω_I = 0 (the bound stars of #10). Beyond ω = 1 the star is a pole on
+the other sheet of the square root k = √(1 − ω²).
+
+**Why the leak is hard to see.** The exterior is f = 1 − 2M/r = 1 + 2|M|/r with a⁻² = α² = f. The radial equation is
+φ″ + pφ′ + Qφ = 0, p = 2/r + f′/f, Q = (1/f)(ω²/f − 1) (the potential is negligible there). For ω > 1 the zone
+rs < r < r_t = 2|M|/(ω² − 1) is forbidden (κ² = −Q > 0, a repulsive 1/r barrier) and |ω_I| ∝ e^{−2I}, I = ∫κ dr over it.
+As ω → 1⁺, 2I → 2π|M|/√(ω² − 1) (the Gamow integral of the flat 1/r barrier, by hand). The estimate for the last star:
+
+| ω | r_t | 2I | log₁₀ e^{−2I} |
+|---|---|---|---|
+| 1.001 | 6.1×10⁵ | 78331 | −34019 |
+| 1.1 | 5814 | 3365 | −1461 |
+| 1.5 | 977 | 422 | −183 |
+| 2.0 | 407 | 87.8 | −38.1 |
+| 2.3 | 285 | 31.6 | −13.7 |
+| 2.6 | 212 | 6.5 | −2.8 |
+| 2.8 | 178.5 | 0.06 | −0.02 |
+
+(M and rs of the last star, no prefactor; the solver computes the real quantity.) So |ω_I| is below the underflow of a
+double (10⁻³⁰⁸) for ω below a value between 1.3 and 1.5, and a complex solve in double precision cannot resolve it until
+ω ≈ 2.3. The design carries ln(−ω_I), not ω_I, and keeps the imaginary parts in separate variables, never as a small
+difference.
+
+**Fields and approximations.** ψ = ln φ = ψ_R + iψ_I and u = ψ′ = u_R + iu_I are complex, as is ω; ψ_I is a pure phase and
+drops out. m and ν stay real and static, sourced by |φ|² = e^{2ψ_R}, |φ′|² = |φ|²(u_R² + u_I²) and |ω|²|φ|²/α².
+(A1) A decaying field has a time-dependent stress, so the static metric is right only to relative O(|ω_I|/ω_R).
+(A2) Beyond R_c (below) the metric is the vacuum one with m = M_c = m(R_c); the stress of the radiating zone (∝ e^{−2I}
+times a factor linear in r) is dropped. With ω² = ω_R² − ω_I² + 2iω_Rω_I and V′ taken on |φ|²:
+
+    u_R′ = −u_R² + u_I² − p u_R + a²(dV2 − (ω_R² − ω_I²)/α²)
+    u_I′ = −2u_R u_I − p u_I + 2ω_Rω_I a²/α²
+    ψ_R′ = u_R,  m′, ν′ as in §1 with the sources above.
+
+The u_I equation integrates to the flux identity, exact to first order in ω_I:
+
+    ω_I = −2π R² (α/a) e^{2ψ_R} u_I / N(R)  at R,   N(R) = 4π ω_R ∫₀^R r²(a/α)|φ|² dr.   (F)
+
+N and M of a leaking star are N(R_c) and m(R_c), with R_c inside the barrier. The energy of the radiated field grows
+linearly in r outside r_t, so M(∞) is not defined; the leak removes N and, by dM = −ω dN, raises M.
+
+**Outgoing tail.** With Φ = e^{−∫p/2}χ, χ″ = K²χ, K² = −Q̃ = −Q + p²/4 + p′/2 (for p = 2/r this is S4's κ²). The tail at R
+is u = −p/2 − K − (K²)′/(4K²) + (second WKB order, derived in the script and checked by its Riccati residual), with K > 0
+where K² > 0 (the decaying branch, S4's −κ − 1/R plus corrections) and K = −i√Q̃ where K² < 0 (the outgoing wave,
+u_I = +√Q̃ > 0, so the flux (F) is positive and ω_I < 0). The ingoing choice u_I < 0 is the wrong sign. R_c lies in the
+barrier; R_far is the first r beyond r_t with ξ = |Q̃′|/Q̃^{3/2} ≤ ξ₀ = 10⁻², where the residual ingoing amplitude
+ε ≈ ξ³ changes ω_I by relative O(ε).
+
+**Method.** Three pieces. The first two cover the thick barrier (2I ≥ 40, |ω_I|/ω_R below 10⁻¹⁷), the third the thin one.
+1. *Core* (real). `phantom_follow.solve_lapse` with the corrected tail at R_c, continuation in α_c from the last star of
+   `follow_ckpt.npz`. R_c is the first r of the previous star with ψ_c − ψ(r) ≥ X_c = 24, so a wrong outer condition
+   reaches the star damped by about e^{−30} (S4a agreed to 3×10⁻¹⁰ at R = 280).
+2. *Leak.* From R_far inward to R_c, the Riccati system for (u_R, L = ln u_I) with L′ = −2u_R − p (no source beyond R_c),
+   then (F): ln(−ω_I) = L(R_c) + 2ψ_R(R_c) + ln(2πR_c²α/a) − ln N(R_c), with ψ_R and N from the core. Inward the
+   decaying branch is stable, and L does not underflow.
+3. *Coupled* (complex). `solve_bvp` on (ψ_R, u_R, m, ν, u_I) with parameters ω_R, ω_I: the boundary conditions of §2 plus
+   u_I(r₀) = (r₀/3)·2ω_Rω_I a²/α² and u_I(R) = the outgoing value. It resolves ω_I only above about 10⁻¹². Used
+   (i) at ω_R < 1, where the outgoing value is 0 and ω_I must come out 0, and (ii) for 2I < 30 if the branch reaches it.
+   Between 30 and 40 the star is reported from piece 2 and marked as an estimator.
+
+The continuation parameter is α₀ (real, as in #10). Each star writes a row with the fields of `follow.jsonl` plus ω_R,
+ln(−ω_I), R_c, R_far and 2I (WKB, for reference), so `phantom_checks.py` C1 to C3 run on the rows unchanged.
+
+**Controls before any star beyond ω = 1.** One script, `phantom_quasi.py`, one code path; each row has a `--mutate=...`.
+
+| id | test | pass | mutation that must fire |
+|---|---|---|---|
+| P1 | planted: flat Coulomb well, p = 2/r, Q = E − g/r − U₀·1[r < R₀]; exact complex E from mpmath Coulomb functions; five cases, ln Γ from −10 to −600 | \|Δ ln(−Im E)\| ≤ 1×10⁻⁴ | `ingoing`, `nonorm` (N doubled in (F)) |
+| P2 | planted: the same well in the f = 1 + 2\|M\|/r exterior, ln Γ in [−20, −6]; direct complex shooting and Newton in double precision | \|Δ ln(−ω_I)\| ≤ 1×10⁻⁴ | `ingoing`, `pq` (p without f′/f) |
+| P3 | p, Q of piece 2 against `background.odes` at the vacuum state (ψ = −60, m = M, ν = ln f), 5 points | rel 1×10⁻¹² | `pq` |
+| K1 | piece 3 on ≥ 5 stored stars at ω < 1, among them the last ten rows of `follow.jsonl` (restarts from `snap/` and `follow_ckpt.npz`) | ω, N, M rel 1×10⁻⁸ against the row; \|ω_I\| < 1×10⁻¹² | `u_i=0.05` (u_I(R) set to 0.05) |
+| K2 | flux identity: piece 3 on a star at ω < 1 with u_I(R) = 0.05 imposed, against (F) from its own ψ_R and N | rel 1×10⁻⁶ in ω_I | `nonorm` |
+| K3 | sign: outgoing u_I > 0 gives ω_I < 0 by pieces 2 and 3 | both signs right | `ingoing` |
+| K4 | R-independence: R_c against 1.5R_c (core), ξ₀ against ξ₀/2 (leak) | ω, N, M rel 1×10⁻⁸; \|Δ ln(−ω_I)\| ≤ 1×10⁻⁴ | `shallow` (R_c at depth 0) |
+| K5 | 5 of the 31 S4 rows of `stop.json` (α₀ = 4.0 to 4.03), 3 of them beyond ω = 1 | ω, N, M rel 1×10⁻⁸ | `yukawa` (the Yukawa condition put back) |
+
+A wrong-sign tail does not change the core (above), so K3 is the check that fires: the sign of the flux and of ω_I. A
+control that fails on a real star stops the work until the cause is known; no tolerance is changed.
+
+**Checks on the continued branch.** B1: `phantom_checks.py` C1 to C3 on the rows (α₀ rises, an N extremum is reported,
+first law at 1×10⁻⁴). B2: ln(−ω_I) within 10 of −2I of the star's own barrier (an estimator range, not an error bar; the
+P1 offsets are listed beside it; `--mutate=omega` shifts ω by 1% in the leak and must fire). B3: if 2I < 30 is reached,
+piece 2 against piece 3, |Δ ln(−ω_I)| ≤ 1×10⁻³ on three stars; if not, the entry is "not tested on a star".
+
+**Pilot.** α₀ from 4.017906 on, at most 60 stars or 30 minutes, stopping on a failed solve, a step below 10⁻⁶, 2I < 30
+or α₀ > 12; one process at `nice -n 10`. It reports seconds per star, rss and ln(−ω_I) at ω = 1.0026. The full run is
+planned from it, and if that projects past 24 hours the reduced plan is posted first.
+
+**N extremum.** If B1 finds one, M is extremal there too (dM = −ω dN), and the fundamental σ² is taken with
+`phantom_modes.py`'s method on the core star with closed-channel tails. The perturbation channels have effective
+frequencies ω ± σ, and a channel with |ω ± σ| > 1 is a resonance too. The method applies while each such channel's
+barrier has 2I ≥ 40; the Yukawa k of each channel is replaced by the K of the tail above. It must first reproduce #10's σ²
+on five stars at ω < 1 to 1×10⁻⁸. If no extremum exists the test is vacuous and the entry says so.
+
+**Status words for the results.** ω_I = 0 for ω < 1: proved (Yukawa tail). ln(−ω_I) for ω > 1: numerical evidence,
+conditional on A1 and A2. Im ω → 0 as ω → 1⁺: the exponent follows from the Gamow integral by hand; the solver's values
+are numerical evidence.
 
 ### Radial stability along the branch (`phantom_modes.py`, raw `modes.jsonl`)
 
@@ -462,3 +567,4 @@ Checks on this scan:
 | `phantom_modes.py` | σ² of the snapshot stars, `--compare` with `strong_m.txt`, `--grids`, `--selftest` |
 | `phantom_converge.py`, `phantom_fd.py`, `phantom_stop.py` | R and tolerance convergence, independent FD spectrum, the reason for the stop; each has `--selftest` and `--mutate=...` |
 | `phantom_graph.py` → `phantom_family.txt`, `phantom_family.svg` | the table and figure of §7 |
+| `phantom_barrier.py` → `phantom_barrier_output.txt` | tunnelling exponent 2I of the barrier outside the last bound star (#112 design) |
