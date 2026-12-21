@@ -63,8 +63,10 @@ expected, from scipy polishes of the zeros (`polish_zero.py --mini`):
 The series does not stop at four: the zeros at Im s = 0.142188 (Re s −4.787×10⁻⁶) and 0.143347 (−3.151×10⁻⁶) are the
 fifth and sixth, found by the first development run of this driver as a count of +2 in a box meant for one zero, and
 confirmed by scipy. §5.1 is extended, not contradicted (its four zeros are all at Im ≤ 0.14).
-Counter controls on the stored evaluations: `reverse`, `wrongdouble`, `misplant`, `onesided` must each fail the count or
-the plant check. A full count with `conj_s` (evaluate D(s̄)) must fail the count on every Mini box (the count's sign
+Counter controls on the stored evaluations: `reverse`, `wrongdouble` and `misplant` must each fail the count or the plant
+check. `onesided` (the planted factor of a symmetric box without its mirror) does not apply: every box here is an upper
+box, whose planted factor is already a single (s − s0); the driver reports it as not applicable and does not count it
+as a control. It was in the first list of controls and is dropped here. A full count with `conj_s` (evaluate D(s̄)) must fail the count on every Mini box (the count's sign
 flips); `strip_off` is run as a full count too and reported, but it cannot be required to fail the count: the strip is
 single valued on a closed contour, so removing it changes the phase steps, not the winding. That differs from the wording of #116's
 acceptance criterion (1); it fails the phase and stored-value checks instead, and the first one it trips is reported.
