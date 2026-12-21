@@ -416,7 +416,7 @@ drops out. m and ν stay real and static, sourced by |φ|² = e^{2ψ_R}, |φ′|
 times a factor linear in r) is dropped. With ω² = ω_R² − ω_I² + 2iω_Rω_I and V′ taken on |φ|²:
 
     u_R′ = −u_R² + u_I² − p u_R + a²(dV2 − (ω_R² − ω_I²)/α²)
-    u_I′ = −2u_R u_I − p u_I + 2ω_Rω_I a²/α²
+    u_I′ = −2u_R u_I − p u_I − 2ω_Rω_I a²/α²
     ψ_R′ = u_R,  m′, ν′ as in §1 with the sources above.
 
 The u_I equation integrates to the flux identity, exact to first order in ω_I:
@@ -441,7 +441,7 @@ barrier; R_far is the first r beyond r_t with ξ = |Q̃′|/Q̃^{3/2} ≤ ξ₀ 
    then (F): ln(−ω_I) = L(R_c) + 2ψ_R(R_c) + ln(2πR_c²α/a) − ln N(R_c), with ψ_R and N from the core. Inward the
    decaying branch is stable, and L does not underflow.
 3. *Coupled* (complex). `solve_bvp` on (ψ_R, u_R, m, ν, u_I) with parameters ω_R, ω_I: the boundary conditions of §2 plus
-   u_I(r₀) = (r₀/3)·2ω_Rω_I a²/α² and u_I(R) = the outgoing value. It resolves ω_I only above about 10⁻¹². Used
+   u_I(r₀) = −(r₀/3)·2ω_Rω_I a²/α² and u_I(R) = the outgoing value. It resolves ω_I only above about 10⁻¹². Used
    (i) at ω_R < 1, where the outgoing value is 0 and ω_I must come out 0, and (ii) for 2I < 30 if the branch reaches it.
    Between 30 and 40 the star is reported from piece 2 and marked as an estimator.
 
@@ -453,15 +453,18 @@ ln(−ω_I), R_c, R_far and 2I (WKB, for reference), so `phantom_checks.py` C1 t
 | id | test | pass | mutation that must fire |
 |---|---|---|---|
 | P1 | planted: flat Coulomb well, p = 2/r, Q = E − g/r − U₀·1[r < R₀]; exact complex E from mpmath Coulomb functions; five cases, ln Γ from −10 to −600 | \|Δ ln(−Im E)\| ≤ 1×10⁻⁴ | `ingoing`, `nonorm` (N doubled in (F)) |
-| P2 | planted: the same well in the f = 1 + 2\|M\|/r exterior, ln Γ in [−20, −6]; direct complex shooting and Newton in double precision | \|Δ ln(−ω_I)\| ≤ 1×10⁻⁴ | `ingoing`, `pq` (p without f′/f) |
+| P2 | planted: the same well in the f = 1 + 2\|M\|/r exterior, four cases with ln(−ω_I) from −19.4 to −14.4 (a fifth case at −7.1 is reported only: the leading-order formula has a relative error O(\|ω_I\|/ω_R) there); direct complex shooting and Newton in double precision | \|Δ ln(−ω_I)\| ≤ 1×10⁻⁴ | `ingoing`, `pq` (p without f′/f) |
 | P3 | p, Q of piece 2 against `background.odes` at the vacuum state (ψ = −60, m = M, ν = ln f), 5 points | rel 1×10⁻¹² | `pq` |
-| K1 | piece 3 on ≥ 5 stored stars at ω < 1, among them the last ten rows of `follow.jsonl` (restarts from `snap/` and `follow_ckpt.npz`) | ω, N, M rel 1×10⁻⁸ against the row; \|ω_I\| < 1×10⁻¹² | `u_i=0.05` (u_I(R) set to 0.05) |
-| K2 | flux identity: piece 3 on a star at ω < 1 with u_I(R) = 0.05 imposed, against (F) from its own ψ_R and N | rel 1×10⁻⁶ in ω_I | `nonorm` |
-| K3 | sign: outgoing u_I > 0 gives ω_I < 0 by pieces 2 and 3 | both signs right | `ingoing` |
-| K4 | R-independence: R_c against 1.5R_c (core), ξ₀ against ξ₀/2 (leak) | ω, N, M rel 1×10⁻⁸; \|Δ ln(−ω_I)\| ≤ 1×10⁻⁴ | `shallow` (R_c at depth 0) |
-| K5 | 5 of the 31 S4 rows of `stop.json` (α₀ = 4.0 to 4.03), 3 of them beyond ω = 1 | ω, N, M rel 1×10⁻⁸ | `yukawa` (the Yukawa condition put back) |
+| K1 | piece 3 on ≥ 5 stored stars at ω < 1, among them the last ten rows of `follow.jsonl` (restarts from `snap/` and `follow_ckpt.npz`), at depth X_c = 24, starting from ω_I ≠ 0 | ω, N, M rel 1×10⁻⁸ against the row; \|ω_I\| < 1×10⁻¹² | `u_i=0.05` (u_I(R) = 0.05 at depth 6, where ω_I = u_I/g is 10⁻³ and not 10⁻²⁸) |
+| K2 | flux identity: piece 3 on the α₀ = 4.0 star at depth 6 (ω_I about 2×10⁻⁷) with u_I(R) = 0.05 imposed, against (F) from its own ψ_R and N | rel 1×10⁻⁶ in ω_I | `nonorm` |
+| K3 | sign, on the star at α₀ = 4.024 (ω = 1.0013): the leak returns u_I > 0 with a finite ln(−ω_I), and piece 3 with u_I(R) = +0.05 gives ω_I < 0 | both signs right | `ingoing` |
+| K4 | R-independence on the same star: R_c against 1.5R_c (core and leak), ξ₀ against ξ₀/2 (leak) | ω, N, M rel 1×10⁻⁸; \|Δ ln(−ω_I)\| ≤ 1×10⁻⁴ | `shallow` (R_c at depth 6, where A2 moves M and N by about 10⁻⁵) |
+| K5 | the S4 rows of `stop.json` at α₀ = 4.009, 4.018, 4.021, 4.027, 4.03 (the last three beyond ω = 1), core only, restarted from the snap at 4.0 in steps of 0.003 | ω, N, M rel 1×10⁻⁸ | `yukawa` (the Yukawa condition put back) |
 
-A wrong-sign tail does not change the core (above), so K3 is the check that fires: the sign of the flux and of ω_I. A
+At depth 24, ω_I = u_I(R)/g(R) with g ~ 10²⁶, so no error of the tail can move ω_I above 10⁻¹²: the K1 bound alone cannot fail there, and its mutation is run at depth 6. A wrong-sign tail does not change the core (above), so K3 is the check that fires: the sign of the flux and of ω_I.
+K2 runs at depth 6 for the same reason (ω_I about 10⁻⁷ there, 10⁻²³ at depth 24). The planted cores P1 and P2 are Riccati
+shooters that share the leak and (F) with the star but not its BVP, and their depth is in ∫K dr, where the star's is in
+Δψ. The leak integrates ln u_I in chunks of at most 20 at rtol 10⁻¹⁰ (the result is the same to 10⁻⁹ at 10⁻¹³). A
 control that fails on a real star stops the work until the cause is known; no tolerance is changed.
 
 **Checks on the continued branch.** B1: `phantom_checks.py` C1 to C3 on the rows (α₀ rises, an N extremum is reported,
@@ -568,3 +571,4 @@ Checks on this scan:
 | `phantom_converge.py`, `phantom_fd.py`, `phantom_stop.py` | R and tolerance convergence, independent FD spectrum, the reason for the stop; each has `--selftest` and `--mutate=...` |
 | `phantom_graph.py` → `phantom_family.txt`, `phantom_family.svg` | the table and figure of §7 |
 | `phantom_barrier.py` → `phantom_barrier_output.txt` | tunnelling exponent 2I of the barrier outside the last bound star (#112 design) |
+| `phantom_quasi.py` | the quasi-bound continuation of #112: `controls` (P1 to P3, K1, K1X, K2 to K5), `selftest` (every `--mutate`), `follow`, `check` |
