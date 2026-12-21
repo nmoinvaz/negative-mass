@@ -570,7 +570,7 @@ Reviewed on the Mac (2026-12-21) after merging `wip/i112-quasi-bound`, from this
   mpmath: exit 0, P1 to P3 and K1, K1X, K2 to K5 all PASS. The log equals `I112-rpi5/run/controls_record.log` except timings and one
   printed P1 difference (5.01e-07 against 5.00e-07).
 - **Mutation.** `controls K3 --mutate=ingoing` exits 1: u_I and ω_I change sign and ln(−ω_I) is nan, as on the Pi.
-- **The follow ran before the controls passed.** The brief asked for the controls first. Between 326894f, where the pilot and follow ran,
+- **The follow ran before the controls passed.** The brief asked for the controls first. Between 326894f (the pilot) or 7302b12 (the follow)
   and 51188c4, where the controls passed, the script changes only the second secant point of `ext_tortoise_lnEI`, which only `control_P2`
   calls, and the K1 target list. So no row of `follow.jsonl` depends on the change, and the five-star rerun agrees with that.
 - **K1 at α₀ = 1.3.** The Mac's K1X agrees with the explanation. #10's solver and this one agree to 7.8e-14 at tol 1e-8, 1e-9 and 1e-10.
