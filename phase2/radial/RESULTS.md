@@ -621,6 +621,22 @@ Checks on this scan:
   extrapolation is not reliable to 1%: extrapolating with the fitted order gives 2.0% and 4.2% below shooting, so the
   shooting root lies between the two extrapolations at both stars. The FD check supports "no instability" and cannot
   confirm σ₀² better than a few percent at α₀ ≥ 2. **Update from #194:** the crate's σ₀² is 1.28430640508399647929969563322×10⁻² (α₀ = 2.0) and 1.86850874779842754263187486000×10⁻² (α₀ = 3.0); the stored shooting doubles are off by 6.1×10⁻¹⁰ and 3.6×10⁻⁹. The crate's spread over five method choices is 0 to 2×10⁻¹⁴ (an estimator range, not an enclosure); an eigenvalue solver independent of its planes is not yet built.
+  **Update from #113 (2026-12-21):** the numbers above are those of the old grid r = r₀ + (R − r₀)(0.6 s² + 0.4 s), which has
+  9 to 18 points across the wall at n = 250 to 550, and they stand as they are. On a grid mapped to the wall (point
+  density 1 + 10 sech²((r − r_half)/d), r_half where φ₀ = φ_c/2, d = r(0.1 φ_c) − r(0.9 φ_c) = 4.0, 5.0, 6.9 at
+  α₀ = 1.5, 2.0, 3.0; analytic, so the box scheme stays second order) the plain FD root is within 5.3×10⁻⁴, 6.0×10⁻⁴ and
+  5.7×10⁻⁴ of shooting at n = 800 for α₀ = 1.5, 2.0, 3.0 (F3, required at 2.0 and 3.0, PASS; the old grid at n = 550 is
+  5.4×10⁻² and 5.6×10⁻²). The order fitted to n = 400, 550, 800 is 2.002, 1.997, 2.009 (F4, band [1.8, 2.2], PASS). F1,
+  unchanged, passes at all three stars (extrapolated with order 2: 9.5×10⁻⁷, 3.5×10⁻⁷, 1.5×10⁻⁶ from shooting).
+  Extrapolated with the fitted order the root is −3.1×10⁻⁷, −1.7×10⁻⁶, +4.9×10⁻⁶ from shooting, and −1.7×10⁻⁶ and
+  +4.9×10⁻⁶ from #194's values at 2.0 and 3.0; these are spreads over the fit choice, not enclosures. F2 holds at all four
+  n. `--mutate=eps` fires F1 and F3 (49% and 59% off at n = 550 for α₀ = 2.0, 3.0). `--mutate=oldgrid` returns #10's
+  numbers (orders 1.437 and 1.092, Richardson 6.0×10⁻³ and 1.04×10⁻²) and fires F3 and F4. The selftest passes. So the FD
+  spectrum, which shares only the derived equations with shooting, now confirms σ₀² to 5×10⁻⁶ at α₀ ≤ 3 (numerical
+  evidence), and the FAIL above is the old grid's. Raw `I113-rpi5` (`fd_wall.jsonl`, `final.log`, `fd_convergence.svg`; from
+  `phase2/radial`: `RAW=../../../negative-mass-raw; python phantom_fd.py $RAW/I10-rpi5/snap $RAW/I10-rpi5/modes.jsonl
+  /tmp/final.json --alphas 1.5,2.0,3.0 --ns 250,400,550,800 --cache=$RAW/I113-rpi5/fd_wall.jsonl`, which reads the cache). n = 1100 was not reached: the pilot hit its 2 h cap, and one solve at n = 800 takes 1.7 h on one
+  thread.
 - Background convergence (`phantom_converge.py`, raw `converge.log`): at α₀ = 1.5, 2.5, 3.5, 4.0, 4.015 the same star
   on R × 1.5 differs by at most 5×10⁻¹⁰ in ω, N and M, and at tolerance 1×10⁻⁹ and 1×10⁻¹⁰ by at most 1.8×10⁻⁸
   (the BVP's own tolerance), against a limit of 1×10⁻⁷ set before the run. The mutation (the ν(R) matching dropped)
@@ -640,6 +656,9 @@ Checks on this scan:
   (3.9×10⁻² there) to the extrapolated one above, before the α₀ = 3.0 result was seen. The plain verdicts stay in
   `fd.json`
   as `F1_plain`. The extrapolated limit of 1×10⁻² was set at that time; α₀ = 3.0 misses it.
+- **#113, ladder ends at n = 800.** The pilot at n = 1100 (α₀ = 3.0, wall grid) was ended by its 2 h cap, a stop condition
+  written before the run, and the fitted order uses n = 400, 550, 800. F3 and F4 are new checks; F1 and F2 are unchanged and
+  no limit moved. The timings in raw were taken with two of the runner's processes sharing the machine.
 - The mutation "κ with the wrong sign" in the WKB tail did not fire (the star does not feel its outer condition), and
   was replaced by putting the Yukawa condition back.
 - **#112, order of the runs.** The design says the controls come before any star beyond ω = 1. The pilot (60 stars, to
@@ -689,7 +708,7 @@ Checks on this scan:
 | `phantom_follow.py` | phantom family in α₀ beyond 1.5 with a moving R: `python phantom_follow.py --alpha-start 1.1 --alpha-stop 20 --out follow.jsonl --snap-dir snap --targets 1.10,1.15,...` |
 | `phantom_checks.py` | C1 to C5 on `follow.jsonl` and `modes.jsonl`, `--table`, `--selftest`, `--mutate=bump\|eps\|fold\|sigma` |
 | `phantom_modes.py` | σ² of the snapshot stars, `--compare` with `strong_m.txt`, `--grids`, `--selftest` |
-| `phantom_converge.py`, `phantom_fd.py`, `phantom_stop.py` | R and tolerance convergence, independent FD spectrum, the reason for the stop; each has `--selftest` and `--mutate=...` |
+| `phantom_converge.py`, `phantom_fd.py`, `phantom_stop.py` | R and tolerance convergence, independent FD spectrum (`--grid=wall\|old`, `--cache`; `--mutate=eps\|oldgrid`), the reason for the stop; each has `--selftest` and `--mutate=...` |
 | `phantom_graph.py` → `phantom_family.txt`, `phantom_family.svg` | the table and figure of §7 |
 | `phantom_barrier.py` → `phantom_barrier_output.txt` | tunnelling exponent 2I of the barrier outside the last bound star (#112 design) |
 | `phantom_quasi.py` | the quasi-bound continuation of #112: `controls` (P1 to P3, K1, K1X, K2 to K5), `selftest` (every `--mutate`), `follow`, `check` |
