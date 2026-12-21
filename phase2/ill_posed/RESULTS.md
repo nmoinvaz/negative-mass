@@ -217,6 +217,101 @@ A bounded operator maps null sequences to null sequences, so **no sequence of da
 - It is argued, not proved, that a regular star supplies κ ≥ 0 at large l. A regular centre selects the r^{l+1} branch, whose logarithmic derivative in x is positive,
   so in the vacuum variable the interface acts like a Robin condition with κ of order l f(R)/R > 0 (Ψ̂ differs by the intertwiner, not worked out).
   dg_spectrum notes real stars give an energy- and l-dependent condition.
+  2026-12-21 (#110, §6a): κ_eff(l, γ) of the ω = 0.7603 phantom star is computed for l = 2..40. κ_eff > κ_c at every row, and κ_eff > 0 for
+  l = 3..40 at γ ≥ 1e-4, but κ_eff → κ_c < 0 as γ → 0, and l = 2 and l = 3 are negative there. No uniform κ₀ > 0 holds (*numerical evidence*).
+
+## 6a. The phantom star's κ_eff(l, γ), l = 2 to 40 (#110, 2026-12-21)
+
+**Status: *numerical evidence*. No bound uniform in l and γ is proved, and one is excluded for l = 2 and 3.** The star is the ω = 0.7603
+phantom star (R = r_m/|M| = 1653.57, units |M| = 1, so κ is in units of 1/|M|). κ_eff(l, γ) is the Robin constant of the interior's
+Dirichlet-to-Neumann data in the vacuum variable at the frequency s with s|M| = 0.01458 γ. It is read from `PolarProblem.interior_zerilli` (rtol 1e-10) on the 31-point
+grid γ = logspace(−4, log₁₀ 150). `kappa_eff_run.py l` is the l-general driver, with g, g_x and V_Z in exact rationals. `kappa_eff_l.py`
+reads the runs (`kappa_eff_l_table.csv`, `kappa_eff_l_output.txt`), and `kappa_eff_l_graph.py` draws `kappa_eff_l.svg`. Raw output is in
+negative-mass-raw `I110-rpi5/`.
+
+| l | κ_c(R, l) | min over γ of κ_eff − κ_c | min over γ of κ_eff | γ_x: κ_eff = 0 |
+|---|---|---|---|---|
+| 2 | −1.817e-3 | +5.385e-4 | **−1.2785e-3** | in [1.606e-4, 2.581e-4] |
+| 3 | −2.421e-3 | +4.849e-3 | +2.428e-3 | none on the grid, in [2.0e-5, 5.0e-5] below it |
+| 4 | −3.026e-3 | +6.617e-3 | +3.591e-3 | none on the grid |
+| 5 | −3.631e-3 | +7.864e-3 | +4.233e-3 | none on the grid |
+| 8 | −5.447e-3 | +1.150e-2 | +6.053e-3 | none on the grid |
+| 12 | −7.867e-3 | +1.634e-2 | +8.473e-3 | none on the grid |
+| 20 | −1.271e-2 | +2.602e-2 | +1.331e-2 | none on the grid |
+| 30 | −1.876e-2 | +3.812e-2 | +1.936e-2 | none on the grid |
+| 40 | −2.481e-2 | +5.022e-2 | +2.541e-2 | none on the grid |
+
+Every minimum in the first two numeric columns is at γ = 1e-4, the lowest row of the grid, for all 39 values of l. So each is an edge value, not an
+interior minimum. All 39 l are in `kappa_eff_l_table.csv`.
+
+- On the grid (γ from 1e-4 to 150), κ_eff − κ_c > 0 at all 31 γ for every l = 2..40, there is no κ_eff = κ_c crossing, and the exterior's own decaying
+  solution has κ_ext < κ_c at every row. By the criterion of §4 (unstable iff κ < κ_c, for R > r_s) this is the stable side.
+- κ_eff > 0 at all 31 γ for l = 3..40. The smallest value over those l is κ₀ = +2.428e-3 (l = 3, γ = 1e-4), and min κ_eff rises with l. l = 2 alone is
+  negative on the grid. The stored l = 2 crossing (`phase2/nonradial/RESULTS.md` §3a, γ ≈ 2.4e-4) is inside the bracket above.
+- Trend in l (an observation read off the table, not derived, no fit): at γ = 1e-4, R·κ_eff = l + 2 to within 0.025 for l = 5..40, and
+  R·(κ_eff − κ_c) = 2l + 3 to within 0.051 (columns 6 and 7 of `kappa_eff_l_graph_output.txt`). The residuals grow slowly with l.
+- At γ = 150, κ_eff = 2.18708 (l = 2) to 2.18722 (l = 40), which is γ|M| = 2.1870. Large γ does not separate l. γ > 150 was not computed.
+
+**γ → 0 is not covered by the grid, and it changes the answer.** The exact identity (`phase2/nonradial/love.py` docstring) is
+κ_eff − κ_c = s²/(q_int − g), with q_int the logarithmic derivative of the interior solution at the interface and g = −κ_c. As s → 0,
+q_int − g → Q0, the static coefficient −(2l+1)c_l f/R^{2l+2} of `phase2/nonradial/RESULTS.md` §4. Where Q0 ≠ 0, κ_eff → κ_c < 0. So a bound
+κ_eff ≥ κ₀ > 0 can hold only above a crossing scale γ_x(l). `love_output.txt` has Q0 for l = 2 and 3 only: (q − g)/g = +1.897e-6 and +1.992e-8.
+
+Prediction made before any γ < 1e-4 was run (raw README, commit 524438504): Q0 from `love_output.txt`, Q2 = d(q_int − g)/d(s²) from grid row 0,
+κ_eff = 0 at γ = 2.270e-4 (l = 2) and 3.145e-5 (l = 3). Criteria fixed with it: C1 the γ = 1e-4 row equals grid row 0 to 1e-9, C2 the model's κ_eff − κ_c
+is within 5 % at every row, C3 the sign of κ_eff agrees at every row. Then `kappa_eff_lowgamma.py` ran γ = 1e-5, 2e-5, 5e-5, 1e-4 at l = 2, 3
+(`kappa_eff_lowgamma_model.py compare`, `kappa_eff_lowgamma_output.txt`):
+
+| l | γ | κ_eff measured | κ_eff − κ_c, model / measured − 1 |
+|---|---|---|---|
+| 2 | 1e-5 | −1.8108e-3 | −1.4e-4 |
+| 2 | 2e-5 | −1.7925e-3 | −1.3e-4 |
+| 2 | 5e-5 | −1.6682e-3 | −1.0e-4 |
+| 2 | 1e-4 | −1.2785e-3 | 0 (the anchor row) |
+| 3 | 1e-5 | −2.0138e-3 | +1.5e-4 |
+| 3 | 2e-5 | −1.0896e-3 | +1.2e-4 |
+| 3 | 5e-5 | **+1.2243e-3** | +4.1e-5 |
+| 3 | 1e-4 | +2.4280e-3 | 0 (the anchor row) |
+
+C1, C2 and C3 are met, with the largest deviation 6.5e-4 on the grid rows and 1.5e-4 at the new rows, against the 5 % allowed. The model
+zeros fall inside the measured brackets ([1.606e-4, 2.581e-4] for l = 2, [2.0e-5, 5.0e-5] for l = 3), a check added after the runs. **So l = 3 also has
+κ_eff < 0, below a crossing in [2.0e-5, 5.0e-5], which the grid (γ ≥ 1e-4) started above.** κ_eff − κ_c falls like γ² at l = 2 (6.16e-6 at 1e-5 against
+2.45e-5 at 2e-5).
+
+The two sides share the star (the ω = 0.7603 snapshot) and the identity above. They do not share code: Q0 is a static solve (`love.py`), κ_eff
+is the interior Zerilli integration with rtol 1e-10. For l ≥ 4 Q0 was not computed, so the limit there is open. On the grid the log-slope d ln(κ_eff − κ_c)/d ln γ between the rows 1e-4 and 1.606e-4
+(`slope_lo` in the csv; 2 where Q0 dominates, 0 on the plateau) is 1.61, 0.147, 0.0081, 7.3e-4, 1.0e-4, 1.9e-5 for l = 2..7, 3e-7 to 6e-7 for l = 11..14, and 3.6e-5 at l = 40. The rise at large l is not examined. So for l ≥ 5 the grid sits on or near the plateau
+κ_eff − κ_c ≈ 1/Q2, where Q2 s² ≫ Q0, and κ_c is not reached on it. Reaching it needs γ below 1e-4. There q_int − g = s²/(κ_eff − κ_c) is small against g = −κ_c: at l = 40 and γ = 1e-4
+it is 4.2e-11 against 2.48e-2 (1.7e-9 of g, from the csv row and s|M| = 0.01458 γ), so double precision leaves about 7 digits there and loses two more per decade of γ.
+
+What each reading of the question gets:
+
+| reading | result |
+|---|---|
+| κ_eff ≥ κ_c at every γ and l | holds at every computed row, l = 2..40, γ from 1e-4 (1e-5 for l = 2, 3) to 150. The margin goes to 0 as γ → 0 |
+| κ_eff ≥ κ₀ > 0 uniform in l, γ ≥ 1e-4 | holds for l = 3..40 with κ₀ = 2.428e-3 (l = 3), rising with l. Fails at l = 2 |
+| κ_eff ≥ κ₀ > 0 uniform in l and all γ | fails at l = 2 and l = 3. By the identity it fails at every l with Q0 ≠ 0, so for l ≥ 4 it is open |
+
+Theorem E assumes an l-independent constant κ ≥ 0, and κ_eff depends on s. So even the first reading does not turn the interface into a Robin
+constant. Which s matter for the growth of a mode at large l, and whether the interface condition there is on the side κ_eff ≥ κ_c, is *argued*
+(the data above cover γ ≤ 150 and it grows with γ like γ|M|) and is not examined here.
+
+Precision (`kappa_eff_rtol_spread.py`, `kappa_eff_rtol_spread_output.txt`): rows 0, 10, 20, 25 (γ = 1e-4, 1.1e-2, 1.3, 14) at l = 3, 10, 20, 30, 40 rerun at
+rtol 1e-12. κ_eff − κ_c changes by at most 2.8e-5 relative (l = 40, γ = 1e-4), 2.1e-9 for γ ≥ 1.1e-2, and the change at γ = 1e-4 grows with l
+(2.6e-8 at l = 3). This is a spread over two tolerances, not an enclosure. No conclusion above depends on it.
+
+Commands, from this directory, with the raw clone beside the checkout (`RAW=../../../negative-mass-raw/I110-rpi5`, Python as in the root `requirements.txt`):
+
+```
+python3 kappa_eff_l.py --table $RAW/repro,$RAW/runs --ls=$(seq -s, 2 40) --out=kappa_eff_l_table.csv > kappa_eff_l_output.txt
+python3 kappa_eff_l_graph.py --table=kappa_eff_l_table.csv --dirs=$RAW/repro,$RAW/runs --low=$RAW/lowgamma --svg=kappa_eff_l.svg --commit=ab86ce6 > kappa_eff_l_graph_output.txt
+python3 kappa_eff_lowgamma_model.py compare --low=$RAW/lowgamma > kappa_eff_lowgamma_output.txt
+python3 kappa_eff_rtol_spread.py --hi=$RAW/rtol12 --lo=$RAW/repro,$RAW/runs > kappa_eff_rtol_spread_output.txt
+```
+
+The controls are `kappa_eff_l.py --planted`, `--selftest` and `--reproduce $RAW/repro`, `kappa_eff_lowgamma_model.py selftest` and `compare --mutate=signq0|dropq0`, and
+`kappa_eff_rtol_spread.py --selftest`. `$RAW/run_checks_I110.sh` runs all of them, with the five driver mutations and `--mutate=shift` of the spread, and exits 0 only if each
+check behaves as declared (`$RAW/checks_I110_output.txt`). The spread script has no threshold on real data, so its `shift` mutation is seen in the printed value (2.797e-5 to 9.883e-4), not in an exit code. Re-running a row of the table is `kappa_eff_run.py l --idx=i --outdir=DIR` (4 to 7 min per l at three jobs, mostly the γ = 150 row).
 
 ## 7. What is argued and what is not covered
 
@@ -251,6 +346,7 @@ Thresholds fixed in the planted script before the real-data scripts were written
 | `causal.py` | §4: overlap exponent, bracket, uniform bound, slope, onset | x1, omega, near, far | 11 s |
 | `overlap575.py` | #575: Theorem O′ for x₁ < x_e, the leftward staircase, CA1 rows l = 2..5 (`overlap575.md` §4) | 17, see the note | minutes (Mac) |
 | `overlap109_*.py` | #109: Theorem O per l and uniform, Lemma S, P(l), L(δ), planted controls (`overlap109.md` §7) | see `overlap109_mutations.py` | 7 min (Mac) |
+| `kappa_eff_run.py`, `kappa_eff_l.py`, `kappa_eff_lowgamma*.py`, `kappa_eff_rtol_spread.py`, `kappa_eff_l_graph.py` | #110, §6a: reproduces the 124 stored rows of l = 2, 4, 5, 6; planted tables P1–P3 with known crossings; low-γ model against measured rows (C1–C3); rtol spread | qsign, nog, qext, wrongnull, vz (driver); lininterp, argmax, slopediff, rawcsv (reader); signq0, dropq0 (model); shift (spread). All fire. | 4.4 min (l = 3) to 7.1 min (l = 40) per l at 3 jobs, 35 jobs in 1.1 h; low-γ runs 26 s; checks 3 s |
 
 Shared with dg_proof: the formula for χ (Lemma A) and the statement of Theorem 1. Not shared: the eigensolver, the Chebyshev discretisation, `common.py`, the sympy
 construction of V̂ (V̂ here is built by Horner evaluation in mpmath and float64 and cross-checked against 2g² − V_Zerilli). The evolution tests the Cauchy problem, not
@@ -273,6 +369,21 @@ the count in Theorem 1. The count is tested by SC0/SC1 through inertia, not thro
   They were replaced by `near` and `far`, which move the data, and both fire.
 - The three changes to SC5, CA1, CA2 are to my own guessed constants, made after seeing the data. They weaken nothing that A–E state.
 - The phase 0 text says "looks closer to ill-posedness than an ordinary instability". It is ill-posedness, in the sense above.
+- #110. The issue text says `kappa_eff.py` was run for l = 2 and 3. The stored outputs in `phase2/nonradial/` are l = 2, 4, 5, 6, so l = 3 has no stored κ_eff row to
+  reproduce. It is checked through its static Q0 (`love_output.txt`) at the low-γ rows, to 1.5e-4 in κ_eff − κ_c.
+- #110. My first planted table P3 had a wrong expected crossing. I corrected it before any real table was read, and recorded the correction in the raw README
+  and on the issue.
+- #110. The first table csv wrote the crossing bracket with an unquoted comma, so rows gained a column and `DictReader` misparsed it. It is now written by
+  `csv.writer` and read back, with the old writer kept as the `rawcsv` mutation, which fires.
+- #110. `kappa_eff.py 40` (float `lambdify` of g_x) overflowed to NaN at l = 40. The driver uses exact rationals. `kappa_eff.py` and its stored l = 2, 4, 5, 6 output are unchanged.
+- #110. The `vz` mutation is caught by the run's own V_Z identity check (exit 3, no csv), not by the reproduction numbers.
+- #110. The first criterion for the `shift` mutation on the real spread was "largest change grows 100-fold". It read 35-fold and the check reported SILENT. The criterion was
+  replaced, after that run, by one set from the mutation's own size (the planted selftest shows it adds 1e-3, so the change must grow by more than 5e-4). It passes at 9.6e-4.
+- #110. The model-zero-inside-bracket check of §6a was added after the low-γ runs and is not one of C1–C3. It passes, and fails under signq0 and dropq0.
+- #110. The l = 2 crossing has four values: 2.4e-4 (stored, `phase2/nonradial/RESULTS.md`), 2.249e-4 (log-linear interpolation in the bracket),
+  2.270e-4 (the Q0 model), and the bracket [1.606e-4, 2.581e-4]. They agree. Only the bracket is a statement about the grid.
+- #110. `phase2/nonradial/RESULTS.md` §3a says κ_eff is positive at every tabulated γ for l = 4, 5, 6. That holds, but the table stops at γ = 1e-4 and
+  §6a shows l = 3 is negative below it. The sentence is not wrong, the range it covers is narrower than it reads.
 
 ## 10. Recommended tasks
 
@@ -286,5 +397,5 @@ the count in Theorem 1. The count is tested by SC0/SC1 through inertia, not thro
 3. Independent review of dg_proof §4. Propositions C and Theorem E use r_neg → 0 and c·r_* ≤ 9.1152 beyond l = 3000. Acceptance: a reviewer who did not write §4
    signs the claims in §6 of dg_proof, or lists what fails.
 4. Interface condition of a real star. Compute κ_eff(l) of the phantom star's interface (the Dirichlet-to-Neumann data of the interior, all l up to 40) and test
-   κ_eff ≥ 0 or κ_eff ≥ κ_c. Acceptance: κ_eff(l) for l = 2..40 against κ_c(R, l), with a mutation, or a counter-example. Depends on `phase2/nonradial`.
+   κ_eff ≥ 0 or κ_eff ≥ κ_c. Acceptance: κ_eff(l) for l = 2..40 against κ_c(R, l), with a mutation, or a counter-example. Depends on `phase2/nonradial`. Done on the grid and for l = 2, 3 below it in §6a (#110). Open: l ≥ 4 below γ = 1e-4.
 5. Update PLAN.md Phase 2 (coordinator). The question "is the point-singularity problem ill-posed" is answered here, for Ψ̂ (B1–B4), and the star answer is §5–6.
