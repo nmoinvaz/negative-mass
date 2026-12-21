@@ -369,6 +369,8 @@ the count in Theorem 1. The count is tested by SC0/SC1 through inertia, not thro
   They were replaced by `near` and `far`, which move the data, and both fire.
 - The three changes to SC5, CA1, CA2 are to my own guessed constants, made after seeing the data. They weaken nothing that A–E state.
 - The phase 0 text says "looks closer to ill-posedness than an ordinary instability". It is ill-posedness, in the sense above.
+- #110. The issue text says `kappa_eff.py` was run for l = 2 and 3. The stored outputs in `phase2/nonradial/` are l = 2, 4, 5, 6, so l = 3 has no stored κ_eff row to
+  reproduce. It is checked through its static Q0 (`love_output.txt`) at the low-γ rows, to 1.5e-4 in κ_eff − κ_c.
 - #110. My first planted table P3 had a wrong expected crossing. I corrected it before any real table was read, and recorded the correction in the raw README
   and on the issue.
 - #110. The first table csv wrote the crossing bracket with an unquoted comma, so rows gained a column and `DictReader` misparsed it. It is now written by
