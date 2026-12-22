@@ -8,6 +8,7 @@
     python near_axis_dense_i116.py --raw=RAW --snapshot                       store the vertical-edge totals of the plain counts (never overwritten)
     python near_axis_dense_i116.py --raw=RAW --edges [--mutate=lose2pi]       the vertical-edge phase totals of every counted box and the EDGE check
     python near_axis_dense_i116.py --raw=RAW --dcollect > OUT                 the tables of both; exit 1 on a check failed or a control not fired
+    python near_axis_dense_i116.py --raw=RAW --summary > OUT                  the count of record of each strip, rung by rung; exit 1 while a rung is missing or failing
 
 taylor_polar.count_winding bisects a step while the principal phase step is over 0.4 rad, and with --guard=all checks the midpoint of every
 step. A phase that turns by 2 pi inside one step whose two halves agree escapes both. The turn sits next to a branch point of k+- on the cut
@@ -340,6 +341,48 @@ def dcollect(outdir, stars):
     return 1 if bad else 0
 
 
+def summary(outdir, stars):
+    """per strip, the count of record of each rung (A boxes: the dense recount; B boxes: the plain count) and the strip's sum; a rung counts only when its checks hold,
+    its margin is at least 10 E and the strip's EDGE holds. Exit 1 when any rung of a strip is not counted."""
+    erows = edge_rows(outdir, stars)
+    print("# #116: the count of record per strip (zeros minus poles of D, upper half plane; the lower half mirrors it), the sliver Re s < 1e-4 not covered")
+    print("| strip | l | Im s | rung | Re s | R_s | count | from | margin / 10 E | state |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
+    bad = 0
+    for strip in N.TOP:
+        edge_ok = not edge_check(erows[strip], "dense")
+        tot, allc = 0, True
+        for bx in N.STRIPS[strip]:
+            rung = bx["name"].split("_")[1]
+            reg = f"{bx['x0']:g}-{bx['x1']:g}"
+            dpath = os.path.join(outdir, "results", "dense", bx["name"] + ".json")
+            ppath = os.path.join(outdir, "results", "record", bx["name"] + ".json")
+            E, _ = N.e_of(outdir, bx["name"])
+            w, src, ratio, note = None, "", float("nan"), ""
+            if os.path.exists(dpath):
+                r = json.load(open(dpath))
+                gs = list(r["grids"].values())
+                if gs and not r.get("stopped"):
+                    ratio = min(g["margin"] for g in gs) / (CRIT["FACTOR"] * E)
+                    ck = dict(r["checks"], DMARGIN=ratio >= 1.0, EDGE=edge_ok)
+                    note = "ok" if all(v is not False for v in ck.values()) else "FAIL " + ",".join(k for k, v in ck.items() if v is False)
+                    w, src = round(gs[0]["total"]), f"dense, {len(gs)} grid" + ("s" if len(gs) > 1 else "")
+            if w is None and bx["name"].startswith("B") and os.path.exists(ppath):
+                r = json.load(open(ppath))
+                if r.get("crate"):
+                    ratio = r["margin_used"] / (CRIT["FACTOR"] * E)
+                    ok = r["verdict"] == "OK" and ratio >= 1.0 and edge_ok
+                    note = "ok" if ok else f"FAIL {r['verdict']}" + ("" if ratio >= 1.0 else " MARGIN") + ("" if edge_ok else " EDGE")
+                    w, src = round(r["crate"]["winding"]), "plain"
+            counted = w is not None and note == "ok"
+            allc &= counted
+            tot += w if counted else 0
+            print(f"| {strip} | {bx['l']} | {bx['y0']}-{bx['y1']} | {rung} | {reg} | {N.box_rs(bx, stars):.0f} | {'' if w is None else w} | {src} | {ratio:.1f} | {note or 'not run'} |")
+        print(f"| **{strip}** | | | | 1e-4-{N.TOP[strip]:g} | | **{tot if allc else 'not counted'}** | | | {'all six rungs counted' if allc else 'rungs missing or failing'} |")
+        bad += not allc
+    return 1 if bad else 0
+
+
 def main():
     args = sys.argv[1:]
     opt = dict(a[2:].split("=", 1) for a in args if a.startswith("--") and "=" in a)
@@ -362,6 +405,8 @@ def main():
         return run_edges(outdir, stars, mut)
     if "--dcollect" in args:
         return dcollect(outdir, stars)
+    if "--summary" in args:
+        return summary(outdir, stars)
     if "dense" in opt:
         if not os.path.exists(TP.CBIN):
             sys.exit(f"no crate binary {TP.CBIN}")
