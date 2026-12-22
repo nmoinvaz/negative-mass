@@ -312,10 +312,11 @@ def plan(bx, stars):
 
 def dcollect(outdir, stars):
     print("# #116 part 2: dense recount of the strip boxes (slabs with a dense window at each branch point), f64, --guard=all, plant (s - s0) in every slab")
-    print("| box | l | R_s | plain winding | dense winding (grids) | slab windings (first grid) | max step | margin | E | margin / 10 E | evaluations (last grid) | wall (h) | checks | verdict |")
+    print("| box | l | R_s | plain winding | dense winding (grids) | slab windings (first grid) | max step | margin | E | margin / 10 E | evaluations | wall (h) | checks (EDGE: the whole strip's totals now) | verdict |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     bad = 0
     d = os.path.join(outdir, "results", "dense")
+    erows = edge_rows(outdir, stars)
     for bx in N.BOXES:
         f = os.path.join(d, bx["name"] + ".json")
         if not os.path.exists(f):
@@ -325,6 +326,7 @@ def dcollect(outdir, stars):
         gs = r["grids"]
         if gs and not r.get("stopped") and not r["mutate"]:
             r["checks"]["DMARGIN"] = min(v["margin"] for v in gs.values()) >= CRIT["FACTOR"] * r["E"]
+            r["checks"]["EDGE"] = not edge_check(erows["".join(bx["group"].split(":")[1:])], "dense")
             r["verdict"] = "OK" if all(v is not False for v in r["checks"].values()) else "REPORT " + ",".join(k for k, v in r["checks"].items() if v is False)
         tot = ", ".join(f"{g}: {v['total']:+.4f}" for g, v in gs.items())
         g0 = next(iter(gs.values())) if gs else None
@@ -332,7 +334,7 @@ def dcollect(outdir, stars):
         ms = max((max(x["maxstep"] for x in v["rows"]) for v in gs.values()), default=float("nan"))
         ev = sum(v["n_evaluated"] for v in gs.values())
         print(f"| {r['box']} | {r['l']} | {r['rs']:.1f} | {'' if r['plain'] is None else format(r['plain'], '+.4f')} | {tot} | "
-              f"{[round(x['winding'], 3) for x in g0['rows']] if g0 else ''} | {ms:.2f} | {gm:.2e} | {r['E']:.2e} | {gm / (10 * r['E']):.1f} | {ev} | {sum(v['wall'] for v in gs.values()) / 3600:.2f} | "
+              f"{[round(x['winding'], 3) for x in g0['rows']] if g0 else ''} | {ms:.2f} | {gm:.2e} | {r['E']:.2e} | {gm / (10 * r['E']):.1f} | {ev} | {max(v['wall'] for v in gs.values()) / 3600:.2f} | "
               f"{' '.join(k + '=' + ('n/a' if v is None else 'ok' if v else 'FAIL') for k, v in r['checks'].items())} | {r['verdict']} |")
         bad += r["verdict"] != "OK"
     return 1 if bad else 0
