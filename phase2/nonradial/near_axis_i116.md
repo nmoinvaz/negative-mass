@@ -182,3 +182,26 @@ recount 0 on both grids, +2 with a double zero in the window; `--alias --mutate=
 Rung 6 may be recounted on one grid if 48 h would otherwise pass; that is reported. What this does not exclude: a feature
 narrower than the nodes anywhere else on an edge, and a pair of lost turns that cancel (EDGE sees neither unless the
 totals drift).
+
+### Addendum 2026-12-21 (later): what the dense recount costs, and which boxes get one grid (rules fixed before any dense run on rungs 5 and 6)
+
+The dense pilot on A2_r1 (`run_199`) asked 759 points on grid 24 and 957 on grid 37 and evaluated 733 and 628 new D (the
+first design estimate was 200). Per slab, the window slabs ask 216 (grid 24) and 316 or 328 (grid 37), the two others 172
+and 150, which is the plain count again; the bisection to 0.4 rad on the vertical edges costs about 61 points an edge
+whatever the grid. One grid therefore costs about 760 D and the second about 630 more.
+
+| rung | s per D (A) | one grid | two grids |
+|---|---|---|---|
+| 1 to 3 | 1.5 to 7.6 | 0.3 to 1.6 h | 0.6 to 3 h |
+| 4 | 19 | 4 h | 7 h |
+| 5 | 48 | 10 h | 18 h |
+| 6 | 125 | 26 h | 47 h |
+
+Rules:
+- Rungs 1 to 3 and A3_r4: both grids (A3_r4 is the box that lost a turn). A2_r4, A2_r5 and A3_r5: one grid (24).
+- Rung 6 (A2_r6, A3_r6): the dense recount on one grid **replaces** the plain count (it counts the same box, in slabs, with the
+  same `count_winding`, and carries DCOUNT, DMARGIN, DSETUP and EDGE). Its E runs (`--evalcmp=dd` and `zf`, 3 points) follow on the
+  points it stored. These two boxes have no plain count and no plain-against-dense comparison; `--collect` lists them "not run"
+  and `--dcollect` holds them. Rung 6 B boxes hold no branch point and keep the plain count.
+- With one grid DAGREE is not evaluated (reported `n/a`, not `ok`), so a one-grid verdict rests on DCOUNT, DMARGIN, DSETUP, EDGE.
+- Control mutations (`nowindow`, `reverse`, `wrongdouble`, `misplant`) run once, on A3_r4, through the same code path.
