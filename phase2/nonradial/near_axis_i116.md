@@ -131,3 +131,54 @@ give both before the B rungs are queued. The four strips take about 70 to 100 CP
 Order of the records: the controls; then rungs 1 to 4 of the four strips; then rung 5; then rung 6 of A2 and A3, then B2 and B3.
 A rung that cannot be counted in 48 h (the box limit), or whose margin is under 10 E, is reported as not counted, with
 the strip's remaining edge named, and the strip's count then covers Re s from the lowest rung counted.
+
+## Addendum 2026-12-21: a lost turn at A3_r4, and the dense recount (rules fixed here, before any dense run of record)
+
+A3_r4 (Re s 6.4×10⁻⁴ to 1.6×10⁻³, Im s 0.23 to 2.5, l = 3) counted −1.0000 with plant +1.0000, margin 6.0×10⁻³ and
+`maxstep` 0.39: every rule above passed. The unwrapped phase total of its vertical edges (turns, from the points the count
+used, `near_axis_dense_i116.py --edges`) shows the cause is not a zero:
+
+| x = Re s | A2 left edge | A3 left edge | A3 right edge |
+|---|---|---|---|
+| 0.008 | −0.9363 | −1.4543 | −1.3520 |
+| 0.004 | −1.0008 | −1.5417 | −1.4668 |
+| 0.0016 | −1.0635 | −1.6218 | −1.5601 |
+| 6.4×10⁻⁴ | −1.1038 | **−0.6695** | −1.6419 |
+
+The totals drift by 0.04 to 0.1 turns per rung. A3_r4's left edge is one turn off the trend and its right edge is on it.
+D's residual phase turns by about −2π within a few times x of each branch point on the cut (Im s = 1 − ω = 0.2397 and
+1 + ω = 1.7603); the width on Re s = x is about 7.5 x (measured at x = 1.6×10⁻³: Im s 1.7481 to 1.7623). At x = 6.4×10⁻⁴ it
+is 0.005, and the count's steps there were 0.028 wide: one step spans the turn with two halves that agree, so neither the
+0.4 rad bisection nor the midpoint guard sees it. A synthetic function (s − s₁)² with s₁ = 2×10⁻⁴ left of the box at the
+branch point's height reproduces this through `count_winding` (`near_axis_dense_i116.py --alias`: 40 segments count +1
+for a box with no zero, 10 segments miss a real double zero). A count by `count_winding` alone is therefore not a
+certificate against a feature narrower than its steps; the frozen margin does not measure that.
+
+**EDGE** (stored points, no crate call; `--edges`, mutation `--mutate=lose2pi` adds one turn to one edge and must fire in
+every strip). Per strip, with Φ the edge total of a box: (E1) a shared edge of two rungs agrees to 0.1 turns (observed
+0.001 to 0.02); (E2) the totals at neighbouring x differ by under 0.25 turns (observed 0.1 at most). A lost turn is 1.0.
+The two thresholds sit between the observed drift and a lost turn and were set after A3_r4 showed the symptom; they
+have not been tried on rungs 5 and 6 or on any rung of the dense recount. The plain-count totals are kept in
+`results/edges_plain.json` (`--snapshot`, never overwritten) before any dense point is added to a box's jsonl file.
+
+**Dense recount** (`--dense=BOX`, A boxes; B boxes hold no branch point and get EDGE only). The box is cut in Im s at the
+ends of a window [y_b − 8 x₁, y_b + 4 x₁] around each branch point y_b inside it (x₁ the box's upper Re s). Each slab is
+a closed contour counted by the same `count_winding` (`guard="all"`, a plant (s − s₀) at its middle, expected +1); window
+slabs with 24 segments per edge and again with 37 (the nodes differ), the others with 10. D is evaluated at the box's R_s
+and appended to its jsonl file. The total is the sum of the slabs' windings. Checks, each must hold:
+
+| check | rule |
+|---|---|
+| DCOUNT | every slab's winding within 0.05 of an integer, planted difference within 0.05 of 1, every step under 0.45 rad |
+| DAGREE | the totals of the two grids agree to 0.05 |
+| DMARGIN | the smallest margin of any slab, without and with the plant, is at least 10 E of the box |
+| DSETUP | every evaluation started at the box's R_s |
+| EDGE | E1 and E2 hold with this run's totals in place of the box's plain totals |
+
+A box whose dense total differs from its plain count is reported with both and the edge totals; the dense total is the
+count of record only when the five checks hold. Controls: `--alias` (synthetic; plain count fooled at 40 segments, dense
+recount 0 on both grids, +2 with a double zero in the window; `--alias --mutate=nowindow` must fail); on A3_r4,
+`--mutate=nowindow` (the plain nodes: EDGE must fire), `reverse`, `wrongdouble`, `misplant` (DCOUNT must fire).
+Rung 6 may be recounted on one grid if 48 h would otherwise pass; that is reported. What this does not exclude: a feature
+narrower than the nodes anywhere else on an edge, and a pair of lost turns that cancel (EDGE sees neither unless the
+totals drift).
