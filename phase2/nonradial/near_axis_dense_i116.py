@@ -181,11 +181,12 @@ def run_dense(bx, stars, outdir, grids, mut, t0):
         rows = edge_rows(outdir, stars, force=(bx["name"], g0["phi_left"], g0["phi_right"]))[strip]
         res["edge_fails"] = edge_check(rows, "dense")
     res["checks"] = dict(DCOUNT=bool(res["grids"]) and all(g["dcount"] for g in res["grids"].values()) and all(abs(t - round(t)) < CRIT["WIND"] for t in tots),
-                         DAGREE=len(tots) > 0 and max(tots) - min(tots) < CRIT["WIND"],
+                         DAGREE=(max(tots) - min(tots) < CRIT["WIND"]) if len(tots) > 1 else None,
                          DMARGIN=bool(res["grids"]) and min(g["margin"] for g in res["grids"].values()) >= CRIT["FACTOR"] * E,
                          DSETUP=res["setup"], EDGE=not res.get("edge_fails", ["no grid"]))
     res["wall_total"] = time.time() - t_box
-    res["verdict"] = "STOPPED" if res.get("stopped") else ("OK" if all(res["checks"].values()) else "REPORT " + ",".join(k for k, v in res["checks"].items() if not v))
+    res["verdict"] = "STOPPED" if res.get("stopped") else ("OK" if all(v is not False for v in res["checks"].values()) and res["grids"] else
+                                                          "REPORT " + ",".join(k for k, v in res["checks"].items() if v is False))
     d = os.path.join(outdir, "results", "dense" + (f"_{mut}" if mut else ""))
     os.makedirs(d, exist_ok=True)
     json.dump(res, open(os.path.join(d, bx["name"] + ".json"), "w"), indent=1)
@@ -320,7 +321,11 @@ def dcollect(outdir, stars):
         if not os.path.exists(f):
             continue
         r = json.load(open(f))
+        r["E"], _ = N.e_of(outdir, bx["name"])
         gs = r["grids"]
+        if gs and not r.get("stopped") and not r["mutate"]:
+            r["checks"]["DMARGIN"] = min(v["margin"] for v in gs.values()) >= CRIT["FACTOR"] * r["E"]
+            r["verdict"] = "OK" if all(v is not False for v in r["checks"].values()) else "REPORT " + ",".join(k for k, v in r["checks"].items() if v is False)
         tot = ", ".join(f"{g}: {v['total']:+.4f}" for g, v in gs.items())
         g0 = next(iter(gs.values())) if gs else None
         gm = min((v["margin"] for v in gs.values()), default=float("nan"))
@@ -328,7 +333,7 @@ def dcollect(outdir, stars):
         ev = sum(v["n_evaluated"] for v in gs.values())
         print(f"| {r['box']} | {r['l']} | {r['rs']:.1f} | {'' if r['plain'] is None else format(r['plain'], '+.4f')} | {tot} | "
               f"{[round(x['winding'], 3) for x in g0['rows']] if g0 else ''} | {ms:.2f} | {gm:.2e} | {r['E']:.2e} | {gm / (10 * r['E']):.1f} | {ev} | {sum(v['wall'] for v in gs.values()) / 3600:.2f} | "
-              f"{' '.join(k + '=' + ('ok' if v else 'FAIL') for k, v in r['checks'].items())} | {r['verdict']} |")
+              f"{' '.join(k + '=' + ('n/a' if v is None else 'ok' if v else 'FAIL') for k, v in r['checks'].items())} | {r['verdict']} |")
         bad += r["verdict"] != "OK"
     return 1 if bad else 0
 
