@@ -1,0 +1,118 @@
+# Time evolution of the sourced black bounce at m = 0.3 (#237)
+
+Code `bounce_evolve.py`, output `bounce_evolve_output.txt`, raw `I237-rpi5` in negative-mass-raw. Status words as in
+AGENTS.md. Sections 1 to 8 are the design, fixed before any run of record.
+
+## 1. Question and targets
+
+#223 (README, "Sourced black bounce", §7) finds no real growing mode of S at m = 0.3 and a complex pair
+W = 0.3983976 ± 0.3872015i, from a shooting through the throat that is not self-adjoint. The targets here are those two
+numbers, frozen: Re W = 0.3984, |Im W| = 0.3872, tolerance 1e-2 each. #236's branch, note and raw folder are not read
+before the run of record is committed.
+
+## 2. Equations
+
+Metric `ds² = −2e^(−f) dx⁺dx⁻ + r²dΩ²`, fields (r, f, φ), 8πG = 1, ghost ε = −1, as #217 (`evolution_design.md` §1).
+The field equations are #223's, `R_μν − ε∂_μφ∂_νφ − V g_μν − g_μν S_μ = 0` with `S_t = S_x = Λ + rΛ′/2`, `S_θ = Λ`.
+
+- **Normalization.** #223's φ_c = √2 φ is the kernel's field: `φ = √2 arctan ρ` on the static member, as in #217.
+- **Potential.** `V(φ) = (4m/5) cos⁵(φ/√2)`, which is 4m/(5R⁵) on the static member.
+- **NED.** `Λ(r) = L/2 = 6m/(5r⁵)`, a function of the area radius alone, so `Λ + rΛ′/2 = −9m/(5r⁵)`.
+
+The NED term enters two of #217's three equations. Λ adds to V in the θθ equation, Λ + rΛ′/2 in the +− equation, and
+neither enters the scalar equation or the constraints:
+
+```
+r_{+-} = −(r₊r₋ + e^(−f)/2)/r + ½ (V + Λ) r e^(−f)
+f_{+-} = (2/r) r_{+-} + ε φ₊φ₋ − (V + Λ + rΛ′/2) e^(−f)
+φ_{+-} = −(r₊φ₋ + r₋φ₊)/r − (ε/2) e^(−f) V′(φ)
+C_{±±} = r_{±±} + f_± r_± + (r/2) ε φ_±² = 0
+```
+
+The `check` mode derives these from the Ricci tensor and the stress tensor of L(F) (sympy) and compares the kernel with
+them.
+
+## 3. The static member and the gauge
+
+S: `A = 1 − 2m/R`, `R = √(ρ² + 1)`, `dρ/dl = A`, with l the tortoise coordinate. The gauge is #217's tortoise null
+gauge, `e^(−f) = A`, so `t = (x⁺ + x⁻)/√2` is the Killing time and W compares directly. `l = (x⁺ − x⁻)/√2`.
+
+At m = 0.3, A ≥ 0.4, and the Ellis member (m = 0) has A = 1. Neither has a horizon, so the horizon sector of #232 does
+not bear on these runs. The corner x⁺ = x⁻ = 0 sits at the throat. The data are given on the two rays through it, over
+x^± in [0, X]. There is no outer boundary.
+
+## 4. Data
+
+Two kinds, through one kernel.
+
+- **Exact member** on the rays. Used for the static check.
+- **Discrete equilibrium plus a pulse**, used to measure W. The truncation error of the exact data seeds the unstable
+  mode at order h², which over two periods of Im W grows by e^13 and leaves the linear regime. So the measurement starts
+  from the scheme's own static solution: the sequence U_k, k = i − j, that the discrete step reproduces exactly, marched
+  outward from the throat with U_(−k) the mirror of U_k. U_0 and φ_1 are the exact values, and r_1, f_1 solve the two
+  equations at k = 0. Departures then come from the pulse and from roundoff.
+- **Pulse:** φ on the ray x⁻ = 0 gets `A_p (g(x⁺) − g(0))`, `g = exp(−((x⁺ − 3)/0.5)²)`. r on that ray solves the
+  constraint. It is one-sided, so it excites both parities.
+
+A **base run** is the same with A_p = 0. It measures the roundoff floor.
+
+## 5. Observable
+
+`Y = δr − (ρR/√2) δφ`, gauge invariant to first order, with δ taken against the discrete equilibrium. It is read at
+static observers l = const. The primary observer is the throat, l = 0, where Y = δr and equals the change of the throat
+radius to first order. The observers l = ±3 are a diagnostic. δf is not used (#217: mostly gauge).
+
+## 6. Extractor
+
+Matrix pencil on Y(t) sampled at Δt ≈ 0.1 in a window [t₁, t₂].
+
+- The series is multiplied by e^(−σ(t − t₁)) before the pencil and σ is added back to the poles. σ starts at 0 and is
+  replaced by the real part of the dominant pole until it moves by less than 1e-6. No target value enters.
+- The model order M (number of exponentials kept) is 4, 6 or 8. The pencil parameter is a third of the samples.
+- The dominant pole is the one with the largest contribution at t₂, `|c| e^(Re λ (t₂ − t₁))`. W is that pole, with Im W
+  taken positive.
+
+The **variants** of a measurement are every declared window with every M. The quoted value is the first window at M = 6,
+and the error bar is the spread (minimum and maximum) over the variants. It is a spread over fit choices, not a bound.
+
+## 7. Runs
+
+| case | h | X | A_p | windows in t (first is primary) |
+|---|---|---|---|---|
+| S, m = 0.3 | 0.02, 0.01, 0.005 | 38 | 1e-11 | [12, 46], [12, 40], [18, 46], [14, 44] |
+| Ellis, m = 0 | 0.01, 0.005 | 20 | 1e-12 | [8, 18], [6, 16], [8, 16], [10, 18] |
+
+The first window of S is 34 time units, 2.1 periods of Im W. At Re W = 0.398 the mode grows by e^(0.398 × 46) = 9e7 to the
+window's end, so A_p = 1e-11 keeps |Y| near 1e-3 or below for an excitation coefficient of order 1.
+
+**Pilot** first: S at h = 0.005, pulse and base. It stops after 600 s of wall time or at |Y| > 0.1. It fixes the cost.
+If the linearity or noise gate (L1, L2) fails there, only A_p may change, by a dated amendment here before the runs of
+record. The windows, the orders and the tolerances do not change.
+
+## 8. Checks and pass rules
+
+Every check exits non-zero on failure. Each mutation must make the named check fail.
+
+| id | check | pass rule | mutations (`--mutate=`) |
+|---|---|---|---|
+| D1 | the three equations of §2 from the Ricci tensor and L(F) (sympy), against the kernel's right-hand side at random states | symbolic residual 0; kernel to 1e-13 | `ned_off`, `ned_half` (Λ in place of Λ + rΛ′/2) |
+| D2 | S in Killing coordinates satisfies #223's equations with V and Λ (sympy) | residual 0 | `vnorm` (cos⁵φ in place of cos⁵(φ/√2)) |
+| K1 | new kernel with Λ = 0 and #217's V against `evolve.py`'s kernel, c = −0.3, −1.5, −1, one with excision | bit for bit, same dead cells | `k_lambda` (Λ scaled 1e-12 in place of 0) |
+| K2 | numba against numpy, S with a pulse | ≤ 1e-12 | `numpy_pert` |
+| S1 | exact S data stays static over t ≤ 10, X = 15, h = 0.04, 0.02, 0.01, 0.005: max error of r, f, φ | each order in [1.75, 2.25] | `ned_off`, `ned_scale` (Λ × 1.01), `ned_half`, `vnorm` |
+| Q1 | the discrete equilibrium against the exact member, \|l\| ≤ 10 | order in [1.75, 2.25] | `ned_scale` |
+| P1 | planted signals through the extractor, 20 noise seeds, every variant | both parts of W within 1e-3; the real-only signal gives \|Im W\| < 1e-3 | `pencil_dt` (Δt × 1.01), `pencil_noshift` (σ not added back) |
+| E1 | Ellis, every variant at both h | \|Re W − 1.18197\| ≤ 1e-2 and \|Im W\| < 1e-2 | `time_unit` (t × √2) |
+| L1 | linearity: \|Y\| over every window; A_p × 10 at h = 0.01 | \|Y\| ≤ 1e-3; primary W moves ≤ 1e-3 | `amp_big` (A_p = 1e-6) |
+| L2 | noise: base run against pulse run in every window, both weighted by e^(−Re W t) | max base ≤ 1e-3 × max pulse | `eq_exact` (base on the exact data) |
+| **R1** | **S at h = 0.01 and 0.005, every variant** | **\|Re W − 0.3984\| ≤ 1e-2 and \|Im W − 0.3872\| ≤ 1e-2** | |
+
+The issue's three acceptance bullets are S1 (static member), R1 (the pair) and E1 (Ellis).
+
+**Planted signals** (P1), each on the run's own time grid and windows: a pair (0.3984, 0.3872) and, apart from the
+target, a pair (0.30, 0.45); with each, a weaker real mode (W = 0.25, a tenth of the pair at t₁), a decaying part
+`e^(−0.3t)`, a constant, and white noise of 1e-3 of the pair's envelope. A real-only signal (W = 1.18197) on the Ellis
+windows. L2 requires the run's own noise to be at or below the planted level.
+
+**Reporting rule.** If the dominant pole is real, or nothing grows, that is the finding. No window is changed to recover
+the pair.
