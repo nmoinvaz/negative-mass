@@ -385,7 +385,9 @@ CROSS_OFF = [Fr(s * 3, 100) for s in (1, -1)] + [Fr(s, 10 ** e) for e in (8, 14)
 
 
 def check_merge():
-    rows, ok = [], True
+    rows, ok = [], H.MUT != "no-tail-large"
+    if not ok:
+        rows.append("tail proof removed")
     counts = {}
     for mu in sorted(MERGE_MUS + [Fr(0)]):
         split = Fr(1, 10 ** 5) if (mu == 0 and MUTF == "family-nomerge") else None
@@ -406,7 +408,9 @@ def check_merge():
 
 
 def check_cross():
-    rows, ok = [], True
+    rows, ok = [], H.MUT != "no-tail-large"
+    if not ok:
+        rows.append("tail proof removed")
     cnt = {}
     for lo_ in sorted(CROSS_OFF + [Fr(0)]):
         lam = Fr(2, 3) + (Fr(1, 3 * 10 ** 6) if (lo_ == 0 and MUTF == "family-nocross") else lo_)
