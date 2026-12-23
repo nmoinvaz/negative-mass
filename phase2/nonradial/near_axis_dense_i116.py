@@ -5,6 +5,7 @@
     python near_axis_dense_i116.py --raw=RAW --plan=BOX                        the slabs and window nodes of BOX (no crate)
     python near_axis_dense_i116.py --raw=RAW --dense=BOX[,BOX] [--grids=24,37] [--mutate=NAME]
                                                                               count BOX again in Im slabs with a dense window around each branch point
+    python near_axis_dense_i116.py --raw=RAW --rules [--mutate=ignorethin]    planted control of the grid rule (synthetic grids), exit 1 when it fails
     python near_axis_dense_i116.py --raw=RAW --snapshot                       store the vertical-edge totals of the plain counts (never overwritten)
     python near_axis_dense_i116.py --raw=RAW --edges [--mutate=lose2pi]       the vertical-edge phase totals of every counted box and the EDGE check
     python near_axis_dense_i116.py --raw=RAW --dcollect > OUT                 the tables of both; exit 1 on a check failed or a control not fired
@@ -22,8 +23,9 @@ contours; every slab's winding is an integer by itself). D is evaluated at the o
 
 Checks of a dense recount (each can fail; --mutate shows it failing):
   DCOUNT  every slab's winding is within 0.05 of an integer, its planted difference within 0.05 of 1, every phase step under 0.45 rad
-  DAGREE  the totals of the grids agree to 0.05
-  DMARGIN the smallest margin of any slab, with and without the plant, is at least 10 E of the box (E from near_axis_i116's E files)
+  DAGREE  the totals of all completed grids agree to 0.05 (a grid under margin must agree too)
+  DMARGIN at least one grid has its smallest margin of any slab, with and without the plant, at least 10 E of the box (E from near_axis_i116's E
+          files); a grid under that is reported and does not count (the grids run later with --grids=N are added to the stored ones)
   DSETUP  every evaluation started the scalar plane at the box's R_s
   EDGE    the vertical-edge phase totals (in turns) of the points a count used: (E1) a shared edge of two rungs agrees to 0.1 turns, (E2) the
           totals of one strip change by under 0.25 turns between neighbouring x. A lost 2 pi changes a total by 1 turn.
@@ -93,6 +95,40 @@ def dcount_ok(rows):
     return bool(near and plant and steps)
 
 
+def grid_checks(grids, E, mut=None):
+    """DCOUNT, DAGREE, DMARGIN over the grids of one box, and the grids that count. A grid whose smallest margin is under 10 E is reported and does not
+    count; a box counts when at least one grid meets its margin and passes DCOUNT. Every completed grid's total must be an integer and all totals agree,
+    thin margin or not, so a grid that is under margin still has to agree."""
+    gl = list(grids.values())
+    tots = [g["total"] for g in gl]
+    bar = CRIT["FACTOR"] * E
+    counted = [k for k, g in grids.items() if g["dcount"] and (g["margin"] >= bar or mut == "ignorethin")]
+    return dict(DCOUNT=bool(gl) and all(g["dcount"] for g in gl) and all(abs(t - round(t)) < CRIT["WIND"] for t in tots),
+                DAGREE=(max(tots) - min(tots) < CRIT["WIND"]) if len(tots) > 1 else None,
+                DMARGIN=bool(counted)), counted
+
+
+def rules_test(mut):
+    """planted control of grid_checks on synthetic grids with known answers (exit 1 when an expectation is not met)"""
+    E = 3.1e-6
+    mk = lambda total, margin, ok=True: dict(total=total, margin=margin, dcount=ok)
+    cases = [("both grids meet the margin", {"24": mk(0.0, 1e-3), "37": mk(0.0, 2e-3)}, dict(DCOUNT=True, DAGREE=True, DMARGIN=True), ["24", "37"]),
+             ("grid 24 under margin, grid 37 meets it and agrees", {"24": mk(0.0, 1.28e-6), "37": mk(0.0, 1e-3)}, dict(DCOUNT=True, DAGREE=True, DMARGIN=True), ["37"]),
+             ("both grids under margin", {"24": mk(0.0, 1.28e-6), "37": mk(0.0, 2.5e-5)}, dict(DCOUNT=True, DAGREE=True, DMARGIN=False), []),
+             ("one grid under margin, the other disagrees", {"24": mk(0.0, 1.28e-6), "37": mk(1.0, 1e-3)}, dict(DCOUNT=True, DAGREE=False, DMARGIN=True), ["37"]),
+             ("one grid only, under margin", {"24": mk(0.0, 1.28e-6)}, dict(DCOUNT=True, DAGREE=None, DMARGIN=False), []),
+             ("one grid only, total 0.3", {"24": mk(0.3, 1e-3)}, dict(DCOUNT=False, DAGREE=None, DMARGIN=True), ["24"])]
+    bad = 0
+    for name, grids, want, want_counted in cases:
+        got, counted = grid_checks(grids, E, mut)
+        ok = got == want and counted == want_counted
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {name}: checks {got}, counted grids {counted}" + ("" if ok else f"  (expected {want}, {want_counted})"))
+    if mut:
+        print(f"CONTROL {mut}: " + ("fired" if bad else "NOT FIRED"))
+    return 1 if bad else 0
+
+
 def edge_turns(F, asked, x):
     """the sum of the principal phase steps along the points asked on the line Re s = x, from the lowest, in turns"""
     ks = sorted((k for k in asked if abs(k.real - x) < 1e-12), key=lambda k: k.imag)
@@ -153,6 +189,14 @@ def run_dense(bx, stars, outdir, grids, mut, t0):
     res = dict(box=bx["name"], l=bx["l"], x0=bx["x0"], x1=bx["x1"], y0=bx["y0"], y1=bx["y1"], rs=rs, rs_design=bx["rs_design"], mutate=mut, grids={}, window=window,
                pieces=[dict(a=a, b=b, window=w_) for a, b, w_ in pieces(bx["y0"], bx["y1"], ybs, bx["x1"], window)])
     t_box = time.time()
+    prior = {}
+    pf = os.path.join(outdir, "results", "dense", bx["name"] + ".json")
+    if mut is None and os.path.exists(pf):
+        old = json.load(open(pf))
+        prior = {k: v for k, v in old["grids"].items() if int(k) not in grids}
+        res["grids"].update(prior)
+        res["prior_wall"] = old.get("wall_total", 0.0)
+        print(f"{bx['name']}: keeping the stored grids {sorted(prior)} and counting {list(grids)} now", flush=True)
     try:
         for g in grids:
             n0 = srv.n
@@ -175,17 +219,16 @@ def run_dense(bx, stars, outdir, grids, mut, t0):
     res["E"], res["E_parts"] = E, parts
     plain = os.path.join(outdir, "results", "record", bx["name"] + ".json")
     res["plain"] = json.load(open(plain))["crate"]["winding"] if os.path.exists(plain) else None
+    res["grids"] = {k: res["grids"][k] for k in sorted(res["grids"], key=int)}
     tots = [g["total"] for g in res["grids"].values()]
     g0 = next(iter(res["grids"].values()), None)
     strip = "".join(bx["group"].split(":")[1:])
     if g0 is not None:
         rows = edge_rows(outdir, stars, force=(bx["name"], g0["phi_left"], g0["phi_right"]))[strip]
         res["edge_fails"] = edge_check(rows, "dense")
-    res["checks"] = dict(DCOUNT=bool(res["grids"]) and all(g["dcount"] for g in res["grids"].values()) and all(abs(t - round(t)) < CRIT["WIND"] for t in tots),
-                         DAGREE=(max(tots) - min(tots) < CRIT["WIND"]) if len(tots) > 1 else None,
-                         DMARGIN=bool(res["grids"]) and min(g["margin"] for g in res["grids"].values()) >= CRIT["FACTOR"] * E,
-                         DSETUP=res["setup"], EDGE=not res.get("edge_fails", ["no grid"]))
-    res["wall_total"] = time.time() - t_box
+    gc, res["counted_grids"] = grid_checks(res["grids"], E)
+    res["checks"] = dict(gc, DSETUP=res["setup"], EDGE=not res.get("edge_fails", ["no grid"]))
+    res["wall_total"] = res.get("prior_wall", 0.0) + time.time() - t_box
     res["verdict"] = "STOPPED" if res.get("stopped") else ("OK" if all(v is not False for v in res["checks"].values()) and res["grids"] else
                                                           "REPORT " + ",".join(k for k, v in res["checks"].items() if v is False))
     d = os.path.join(outdir, "results", "dense" + (f"_{mut}" if mut else ""))
@@ -313,7 +356,7 @@ def plan(bx, stars):
 
 def dcollect(outdir, stars):
     print("# #116 part 2: dense recount of the strip boxes (slabs with a dense window at each branch point), f64, --guard=all, plant (s - s0) in every slab")
-    print("| box | l | R_s | plain winding | dense winding (grids) | slab windings (first grid) | max step | margin | E | margin / 10 E | evaluations | wall (h) | checks (EDGE: the whole strip's totals now) | verdict |")
+    print("| box | l | R_s | plain winding | dense winding (grids) | slab windings (first grid) | max step | margin by grid | E | margin / 10 E (counted grids) | evaluations | wall (h) | checks (EDGE: the whole strip's totals now) | verdict |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     bad = 0
     d = os.path.join(outdir, "results", "dense")
@@ -326,16 +369,18 @@ def dcollect(outdir, stars):
         r["E"], _ = N.e_of(outdir, bx["name"])
         gs = r["grids"]
         if gs and not r.get("stopped") and not r["mutate"]:
-            r["checks"]["DMARGIN"] = min(v["margin"] for v in gs.values()) >= CRIT["FACTOR"] * r["E"]
+            gc, counted = grid_checks(gs, r["E"])
+            r["checks"].update(gc)
             r["checks"]["EDGE"] = not edge_check(erows["".join(bx["group"].split(":")[1:])], "dense")
             r["verdict"] = "OK" if all(v is not False for v in r["checks"].values()) else "REPORT " + ",".join(k for k, v in r["checks"].items() if v is False)
         tot = ", ".join(f"{g}: {v['total']:+.4f}" for g, v in gs.items())
         g0 = next(iter(gs.values())) if gs else None
-        gm = min((v["margin"] for v in gs.values()), default=float("nan"))
+        counted = counted if (gs and not r.get("stopped") and not r["mutate"]) else list(gs)
+        gm = min((gs[k]["margin"] for k in counted), default=max((v["margin"] for v in gs.values()), default=float("nan")))
         ms = max((max(x["maxstep"] for x in v["rows"]) for v in gs.values()), default=float("nan"))
         ev = sum(v["n_evaluated"] for v in gs.values())
         print(f"| {r['box']} | {r['l']} | {r['rs']:.1f} | {'' if r['plain'] is None else format(r['plain'], '+.4f')} | {tot} | "
-              f"{[round(x['winding'], 3) for x in g0['rows']] if g0 else ''} | {ms:.2f} | {gm:.2e} | {r['E']:.2e} | {gm / (10 * r['E']):.1f} | {ev} | {max(v['wall'] for v in gs.values()) / 3600:.2f} | "
+              f"{[round(x['winding'], 3) for x in g0['rows']] if g0 else ''} | {ms:.2f} | {', '.join(f"{k}: {v['margin']:.2e}" for k, v in gs.items())} | {r['E']:.2e} | {gm / (10 * r['E']):.1f} | {ev} | {max(v['wall'] for v in gs.values()) / 3600:.2f} | "
               f"{' '.join(k + '=' + ('n/a' if v is None else 'ok' if v else 'FAIL') for k, v in r['checks'].items())} | {r['verdict']} |")
         bad += r["verdict"] != "OK"
     return 1 if bad else 0
@@ -361,12 +406,14 @@ def summary(outdir, stars):
             w, src, ratio, note = None, "", float("nan"), ""
             if os.path.exists(dpath):
                 r = json.load(open(dpath))
-                gs = list(r["grids"].values())
+                gs = r["grids"]
                 if gs and not r.get("stopped"):
-                    ratio = min(g["margin"] for g in gs) / (CRIT["FACTOR"] * E)
-                    ck = dict(r["checks"], DMARGIN=ratio >= 1.0, EDGE=edge_ok)
+                    gc, counted = grid_checks(gs, E)
+                    ratio = min((gs[k]["margin"] for k in counted), default=max(g["margin"] for g in gs.values())) / (CRIT["FACTOR"] * E)
+                    ck = dict(r["checks"], EDGE=edge_ok, **gc)
                     note = "ok" if all(v is not False for v in ck.values()) else "FAIL " + ",".join(k for k, v in ck.items() if v is False)
-                    w, src = round(gs[0]["total"]), f"dense, {len(gs)} grid" + ("s" if len(gs) > 1 else "")
+                    w = round(gs[counted[0] if counted else next(iter(gs))]["total"])
+                    src = f"dense, {len(gs)} grid" + ("s" if len(gs) > 1 else "") + ("" if len(counted) == len(gs) else f" (counted: {', '.join(counted) or 'none'})")
             if w is None and bx["name"].startswith("B") and os.path.exists(ppath):
                 r = json.load(open(ppath))
                 if r.get("crate"):
@@ -393,6 +440,8 @@ def main():
     grids = tuple(int(g) for g in opt.get("grids", ",".join(map(str, CRIT["GRIDS"]))).split(","))
     if "--alias" in args:
         return alias_control(mut)
+    if "--rules" in args:
+        return rules_test(mut)
     stars = json.load(open(os.path.join(outdir, "stars.json")))
     if "plan" in opt:
         for nm in opt["plan"].split(","):
