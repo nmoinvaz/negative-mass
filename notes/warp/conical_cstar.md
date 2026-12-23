@@ -167,7 +167,7 @@ Each exits 1 when a check fails.
 
 ## 9. Results
 
-Run of record: `python conical_cstar.py record` exit 0, 85 s, 923 `offgrid` calls ([conical_cstar_record_output.txt](conical_cstar_record_output.txt),
+Run of record: `python conical_cstar.py record` exit 0, 87 s, 923 `offgrid` calls ([conical_cstar_record_output.txt](conical_cstar_record_output.txt),
 [conical_cstar_record.csv](conical_cstar_record.csv)). It was repeated once after a header rename in the csv and gave the same
 output and the same rows. Controls: [conical_cstar_controls_output.txt](conical_cstar_controls_output.txt), exit 0, 71 s.
 Raw: `I205-rpi5` (walk logs, per-step logs, mutation outputs, `record_cstar.svg` from `plot_record.py`).
@@ -183,7 +183,7 @@ measured limits agree to 1e-5. The slope in F_∞ agrees to 0.02 %. These are *n
 
 Bisection to relative width 1e-8 in c, bracket [c_pred − 2, c_pred + 14]. C* = c*·F_∞.
 
-| f | F_∞ | C* | c* | η* at the S end of the bracket | c_pred + a₁F_∞ | difference | tolerance |
+| f | F_∞ | C* | c* | η* at the lower-c end of the final bracket | c_pred + a₁F_∞ | difference | tolerance |
 |---|---|---|---|---|---|---|---|
 | 1e-05 | 0.05 | 2.2328204532 | 44.656409065 | 1.0000e-05 | 44.385791 | +0.27062 | 0.47367 |
 | 1e-05 | 0.02 | 0.8340998801 | 41.704994003 | 1.0000e-05 | 41.663763 | +0.04123 | 0.20147 |
