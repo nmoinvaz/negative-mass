@@ -28,6 +28,7 @@ fn main() {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
     let mut m = Mutation::default();
     let mut rstop: Option<f64> = None;
+    let mut order: Option<usize> = None;
     args.retain(|a| {
         if let Some(n) = a.strip_prefix("--mutate=") {
             m = Mutation::from_name(n).unwrap_or_else(|| panic!("unknown mutation {n}"));
@@ -35,11 +36,15 @@ fn main() {
         } else if let Some(r) = a.strip_prefix("--rstop=") {
             rstop = Some(r.parse().unwrap());
             false
+        } else if let Some(k) = a.strip_prefix("--order=") {
+            order = Some(k.parse().unwrap());
+            false
         } else {
             true
         }
     });
     let cmd = args.first().cloned().unwrap_or_default();
+    assert!(order.is_none() || cmd == "walkstate", "--order is an option of walkstate only");
     let mut opts = WalkOpts::standard();
     opts.flip_side = m.plant_locator;
     if let Some(r) = rstop {
@@ -144,7 +149,7 @@ fn main() {
             println!("{{\"outcome\": \"{:?}\", \"x\": {}, \"state\": {}, \"n_rel\": {}, \"steps\": {}}}", w.outcome, json::num(w.last().x), json::s3(&w.last().s), json::num(w.last().n_rel), w.steps.len());
         }
         "walkstate" => {
-            // walkstate X0 F F1 F2 X1 [FI]: states as hi:lo; a walk of the conical equation from x0 to x1
+            // walkstate X0 F F1 F2 X1 [FI] [--order=K]: states as hi:lo; a walk of the conical equation from x0 to x1 (order K, default 30)
             let pd = |s: &str| -> DD {
                 let (a, b) = s.split_once(':').unwrap();
                 DD { hi: a.parse().unwrap(), lo: b.parse().unwrap() }
@@ -153,6 +158,9 @@ fn main() {
             let s0 = [pd(&args[2]), pd(&args[3]), pd(&args[4])];
             let x1: f64 = args[5].parse().unwrap();
             let fi: f64 = args.get(6).map(|s| s.parse().unwrap()).unwrap_or(1.0);
+            if let Some(k) = order {
+                opts.plan.kt = k;
+            }
             let eq = conical(m);
             let w = walk(&eq, &eq.n, s0, x0, x1, DD::from_f64(fi), &opts);
             let last = w.last();

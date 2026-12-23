@@ -168,3 +168,9 @@ Review folder `negative-mass-raw/I207-mac-review` at 62967047, criteria committe
 - The feature-on `ctl` run reproduces the runner's `run_06` exactly, dumps included (535 η*, largest difference 0).
 - Not checked here: the pair reading at the 10 changed records (recommended task 1, filed). `conical_offgrid.md` §11 now records
   the feature's results and §4's "real log ends" sentence is qualified.
+
+## Changes of #203 (`walkstate --order`)
+
+Issue [#203](https://github.com/nmoinvaz/negative-mass/issues/203). `walkstate` takes `--order=K`, the Taylor order of its walk. Without the option the order is 30
+(`WalkOpts::standard()`) and every output is what it was. Any other command stops on the option. Used and checked in
+[conical_offgrid.md](../conical_offgrid.md) section 12.
