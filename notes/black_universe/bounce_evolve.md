@@ -160,3 +160,60 @@ python bounce_evolve.py check                                # D1 to P1, 30 s
 python bounce_evolve.py pilot --out=DIR                      # 2 min
 python bounce_evolve.py pilot --out=DIR --mutate=full_field  # the failed gate
 ```
+
+## 10. Results (run of record, 2026-12-23)
+
+Status: *numerical evidence* for everything the evolution gives. The NED term of §2 is *checked symbolically* (D1).
+
+**The pair shows in time.** At m = 0.3 the throat observable oscillates and grows. The fitted rate at the finest h is
+W = 0.398398 ± 0.387201i, against #223's 0.3983976 ± 0.3872015i. No real growing mode shows.
+
+| h | Re W | over variants | Im W | over variants |
+|---|---|---|---|---|
+| 0.02 | 0.398398 | 0.398397 .. 0.398398 | 0.387194 | 0.387194 .. 0.387195 |
+| 0.01 | 0.398398 | 0.398396 .. 0.398398 | 0.387200 | 0.387199 .. 0.387200 |
+| 0.005 | 0.398398 | 0.398396 .. 0.398398 | 0.387201 | 0.387201 .. 0.387202 |
+
+- The error bar is the spread over 4 windows and 3 model orders. It is a spread over fit choices, not a bound.
+- From h = 0.02 to 0.01 to 0.005 the primary values move by 1.9e-7 and 5.2e-8 (Re) and by 5.4e-6 and 1.35e-6 (Im),
+  which is second order. Richardson from the two finest gives 0.3983975 and 0.3872016, each 1e-7 from #223's.
+- At h = 0.005, M = 8, the next poles are at 2 Re W and 2 Re W ± 2i Im W, 5e-5 to 6e-5 of the pair at t = 46. These are
+  the second-order terms of the mode. No other growing pole appears.
+- The observers l = ±3 give the same W to 2e-7.
+- The evolution shares the model with #223 (A, φ, V, L) and no code with `bounce.py`. It is a nonlinear double-null
+  evolution, where #223 shoots a linear master equation through the throat.
+
+**Acceptance.**
+
+| requirement | check | verdict | number |
+|---|---|---|---|
+| static member static to truncation error | S1, t ≤ 10, four h | pass | max error 3.5e-5 at h = 0.005; orders 1.99, 2.00, 2.00 |
+| Re W, Im W within 1e-2 of 0.3984, 0.3872 | R1, h = 0.01 and 0.005 | pass | largest difference 3.6e-6 |
+| Ellis: W = 1.18197, no oscillation | E1, h = 0.01 and 0.005 | pass | \|Re W − 1.18197\| 1.2e-6, Im W = 0 |
+| linearity | L1 | pass | \|Y\| ≤ 7.1e-5; A_p × 10 moves W by 1.4e-8 |
+| noise | L2 | pass | 5.2e-4 (gate 1e-3) |
+
+Mutations of the run checks: `time_unit` fails E1 and R1 (Re W 0.836 and 0.282), `amp_big` fails L1 (|Y| = 5.5),
+`eq_exact` fails L2 (the Ellis runs on the exact data blow up before the windows end), `full_field` fails L2 (1.35 and 12).
+
+The static check holds for t ≤ 10 only, as §8 declares. Over the measuring window the exact data do not stay static:
+the truncation error seeds the mode, which is why the runs start from the discrete equilibrium (§4).
+
+**Deviations from the design.**
+
+- §9: the runs evolve the departure.
+- K2 failed on its first run (2.5e-12): the numpy reference grouped terms differently from the kernel, and 1 ulp per
+  cell grows to that. The reference now uses the kernel's grouping. The tolerance is unchanged.
+- P1 failed on its first run: the code held the real-only signal's Re W to 1e-3, which §8 does not ask. The code now
+  follows §8. Those errors reach 3.4e-3 (4 of 240 fits): under noise the pencil splits the real pole in two.
+- §8 gives R1 no mutation. `time_unit` serves.
+
+**Cost.** Runs of record and the four mutations: 6 min 38 s on one core of the Raspberry Pi 5, peak memory 115 MB.
+
+```
+python bounce_evolve.py analyze --raw=DIR                                  # 3 min: E1, L1, L2, R1
+python bounce_evolve.py analyze --raw=DIR --only=E1,R1 --mutate=time_unit
+python bounce_evolve.py analyze --raw=DIR --only=L1 --mutate=amp_big
+python bounce_evolve.py analyze --raw=DIR --only=L2 --mutate=eq_exact
+python bounce_evolve.py analyze --raw=DIR --only=L2 --mutate=full_field
+```
