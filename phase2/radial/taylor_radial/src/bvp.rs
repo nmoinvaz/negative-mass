@@ -196,11 +196,21 @@ pub struct StarCfg {
     pub p_tail: f64,
     /// P / P_c at which the node layout turns from outward to inward segments
     pub x_ratio: f64,
+    /// the far radius is r_cut + tail / kappa (kappa = k, or the local decay at r_cut when `layout` is 1)
+    pub tail: f64,
+    /// 0: r_cut by extrapolating P with k; 1: r_cut where the profile's own P falls to `p_tail`, kappa the local decay there
+    pub layout: u8,
+    /// r_t - r_cut of the solved star's layout, 0 when the rule is 0 with the default tail
+    pub cut_back: f64,
+    /// the right condition from the local decay of the vacuum exterior in place of u = -k - 1/r_t
+    pub tailbc: bool,
+    /// a profile's extension beyond its r_t decays with the local rate there, not with k (always so when `layout` is 1)
+    pub ext: bool,
 }
 
 impl StarCfg {
     pub fn new(eps: f64) -> Self {
-        StarCfg { eps, rs: 1e-8, dmax: 8.0, kt: 30, plan_tol: 1e-32, p_tail: 1e-44, x_ratio: 1e-9 }
+        StarCfg { eps, rs: 1e-8, dmax: 8.0, kt: 30, plan_tol: 1e-32, p_tail: 1e-44, x_ratio: 1e-9, tail: 40.0, layout: 0, cut_back: 0.0, tailbc: false, ext: false }
     }
 }
 
@@ -449,6 +459,33 @@ pub fn worst_rows(sol: &StarSol, n: usize) -> Vec<(usize, usize, usize, f64)> {
 /// (alpha_c = target), so the layout is square and `Shooting::in_global` takes alpha_c as the family's parameter.
 pub struct StarZ {
     pub eps: f64,
+    /// 0: the right condition u = -k - 1/r_t; else the local decay of the vacuum exterior, from this first guess of kappa
+    pub kappa0: f64,
+}
+
+/// u at r = x in the vacuum exterior (f = 1 - 2 m / x, kappa^2 = (k^2 - 2 m / x) / f^2): the decaying solution of
+/// u' + u^2 + (2/x + f'/f) u + (w^2/f - 1)/f = 0 to O(1/x^2), u = -kappa - 1/x - f'/(2 f) - kappa'/(2 kappa)
+pub fn tail_u<T: Lane>(kr: Fl<T, 1>, mr: Fl<T, 1>, x: f64, kappa0: f64) -> Fl<T, 1> {
+    let one = c::<T>(1.0);
+    let two = c::<T>(2.0);
+    let inv_r = one / c::<T>(x);
+    if kappa0 <= 0.0 {
+        return if mutate::on("tailk") { -kr + inv_r } else { -kr - inv_r };
+    }
+    let f = one - two * mr * inv_r;
+    let nn = kr * kr - two * mr * inv_r;
+    let q = nn / (f * f);
+    let mut kap = c::<T>(kappa0);
+    for _ in 0..8 {
+        kap = c::<T>(0.5) * (kap + q / kap);
+    }
+    if mutate::on("tailbc_off") {
+        return -kap - inv_r;
+    }
+    let fp = two * mr * inv_r * inv_r;
+    let t1 = fp / (two * f);
+    let t2 = fp * (one - two * nn / f) / (c::<T>(4.0) * nn);
+    -kap - inv_r - t1 - t2
 }
 
 impl Equations<1> for StarZ {
@@ -491,15 +528,15 @@ impl Equations<1> for StarZ {
         let (pr, mr, kr) = (data[0], data[1], data[2]);
         let one = c::<T>(1.0);
         let inv_r = one / c::<T>(x);
-        let u = if mutate::on("tailk") { -kr + inv_r } else { -kr - inv_r };
+        let u = tail_u::<T>(kr, mr, x, self.kappa0);
         let zr = if mutate::on("znorm") { one } else { one / (one - c::<T>(2.0) * mr * inv_r) };
         vec![pr, u, mr, zr, kr]
     }
 }
 
-pub fn layout_z(eps: f64, nodes: Vec<f64>, kt: usize, alpha_target: DD) -> Shooting<StarZ, 1> {
+pub fn layout_z(eps: f64, nodes: Vec<f64>, kt: usize, alpha_target: DD, kappa0: f64) -> Shooting<StarZ, 1> {
     let eps = if mutate::on("eps") { -eps } else { eps };
-    let mut sh = Shooting::new(StarZ { eps }, nodes, kt);
+    let mut sh = Shooting::new(StarZ { eps, kappa0 }, nodes, kt);
     let og = sh.off_global();
     sh.extra.push(ExtraRow { terms: vec![(og, DD::ONE)], rhs: alpha_target });
     sh
@@ -516,15 +553,22 @@ pub struct Profile {
     pub r_t: f64,
     pub k: DD,
     pub eps: f64,
+    pub local_ext: bool,
 }
 
 impl Profile {
     pub fn state(&self, r: f64) -> [DD; 4] {
         if r > self.r_t {
             let last = self.state(self.r_t);
-            let p = last[0] * (-(DD::from_f64(2.0) * self.k * DD::from_f64(r - self.r_t))).exp() * DD::from_f64(self.r_t * self.r_t / (r * r));
+            let kap = if self.local_ext {
+                let loc = -last[1] - DD::ONE / DD::from_f64(self.r_t);
+                if loc.to_f64() > self.k.to_f64() { loc } else { self.k }
+            } else {
+                self.k
+            };
+            let p = last[0] * (-(DD::from_f64(2.0) * kap * DD::from_f64(r - self.r_t))).exp() * DD::from_f64(self.r_t * self.r_t / (r * r));
             let zz = (DD::ONE - DD::from_f64(2.0) * last[2] / DD::from_f64(r)).recip();
-            return [p, -self.k - DD::ONE / DD::from_f64(r), last[2], zz];
+            return [p, -kap - DD::ONE / DD::from_f64(r), last[2], zz];
         }
         let idx = match self.steps.binary_search_by(|s| s.lo.partial_cmp(&r).unwrap()) {
             Ok(i) => i,
@@ -554,6 +598,13 @@ pub struct StarSolZ {
 
 /// The layout of a star near `prof`'s: nodes from the profile's own P (as `guess` does from the shot)
 pub fn nodes_from_profile(cfg: &StarCfg, prof: &Profile) -> (Vec<f64>, usize) {
+    let (nodes, x_node, _) = layout_from_profile(cfg, prof);
+    (nodes, x_node)
+}
+
+/// The nodes, the node where the layout turns inward, and r_t - r_cut. Rule 0 extrapolates P from r_x to `p_tail` with k;
+/// rule 1 takes r_cut where the profile's P falls to `p_tail` and the local decay there for the segments and the tail.
+pub fn layout_from_profile(cfg: &StarCfg, prof: &Profile) -> (Vec<f64>, usize, f64) {
     let pc = prof.state(cfg.rs)[0].to_f64();
     let mut r_x = 1.0;
     let mut px = pc;
@@ -573,17 +624,52 @@ pub fn nodes_from_profile(cfg: &StarCfg, prof: &Profile) -> (Vec<f64>, usize) {
     }
     let r_x = (r_x * 8.0).ceil() / 8.0;
     let kf = prof.k.to_f64();
-    let r_cut = r_x + (px / cfg.p_tail).ln().max(0.0) / (2.0 * kf);
-    let r_t = r_cut + 40.0 / kf;
-    let nodes = make_nodes(cfg.rs, r_x, r_t, kf, cfg.dmax);
+    let rule = if mutate::on("layout_off") { 0 } else { cfg.layout };
+    let (r_cut, kap) = if rule == 1 {
+        let local = |r: f64| {
+            let s = prof.state(r);
+            (-(s[1].to_f64()) - 1.0 / r).max(kf)
+        };
+        let mut rc = r_x;
+        while rc < prof.r_t && prof.state(rc)[0].to_f64() >= cfg.p_tail {
+            rc += 0.125;
+        }
+        if rc >= prof.r_t {
+            let pe = prof.state(prof.r_t)[0].to_f64();
+            let ke = local(prof.r_t);
+            rc = prof.r_t + (pe / cfg.p_tail).ln().max(0.0) / (2.0 * ke);
+        }
+        (rc, local(rc.min(prof.r_t)))
+    } else {
+        (r_x + (px / cfg.p_tail).ln().max(0.0) / (2.0 * kf), kf)
+    };
+    let r_t = r_cut + cfg.tail / kap;
+    let nodes = make_nodes(cfg.rs, r_x, r_t, kap, cfg.dmax);
     let x_node = nodes.iter().position(|&x| (x - r_x).abs() < 1e-9).unwrap_or(nodes.len() - 1);
-    (nodes, x_node)
+    let cut_back = if rule == 1 || cfg.tail != 40.0 { nodes.last().unwrap() - r_cut } else { 0.0 };
+    (nodes, x_node, cut_back)
 }
 
 /// Solves the alpha_c-pinned star at alpha_target from a profile (nodes from `nodes`, or from the profile's size)
 pub fn solve_z(cfg: &StarCfg, prof: &Profile, alpha_target: DD, nodes_in: Option<(Vec<f64>, usize)>, verbose: bool) -> Result<StarSolZ, String> {
-    let (nodes, x_node) = nodes_in.unwrap_or_else(|| nodes_from_profile(cfg, prof));
-    let mut sh = layout_z(cfg.eps, nodes.clone(), cfg.kt, alpha_target);
+    let mut cfg_s = cfg.clone();
+    let (nodes, x_node) = match nodes_in {
+        Some(n) => n,
+        None => {
+            let (n, x, cb) = layout_from_profile(cfg, prof);
+            cfg_s.cut_back = cb;
+            (n, x)
+        }
+    };
+    let kappa0 = if cfg.tailbc {
+        let sr = prof.state(*nodes.last().unwrap());
+        let (kk, mm, rr) = (prof.k.to_f64(), sr[2].to_f64(), *nodes.last().unwrap());
+        let f = 1.0 - 2.0 * mm / rr;
+        ((kk * kk - 2.0 * mm / rr) / (f * f)).sqrt()
+    } else {
+        0.0
+    };
+    let mut sh = layout_z(cfg.eps, nodes.clone(), cfg.kt, alpha_target, kappa0);
     sh.match_node = x_node;
     let mut z = vec![vec![0.0; sh.len()]; 2];
     let big_k = nodes.len();
@@ -626,7 +712,7 @@ pub fn solve_z(cfg: &StarCfg, prof: &Profile, alpha_target: DD, nodes_in: Option
     if verbose {
         eprintln!("newton_z: converged {} fnorm {:?}", rep.converged, rep.fnorm.iter().map(|v| format!("{v:.1e}")).collect::<Vec<_>>());
     }
-    let sol = StarSolZ { cfg: cfg.clone(), sh, z, x_node, report: Some(rep) };
+    let sol = StarSolZ { cfg: cfg_s, sh, z, x_node, report: Some(rep) };
     if std::env::var("TR_VERBOSE").is_ok() && !sol.report.as_ref().unwrap().converged {
         eprintln!("solve_z not converged at alpha {}: worst rows {:?} nodes {:?}", alpha_target.to_f64(), worst_rows_z(&sol, 4), sol.sh.nodes);
     }
@@ -733,7 +819,7 @@ impl StarSolZ {
 
 impl StarInfo {
     pub fn profile(&self) -> Profile {
-        Profile { steps: self.steps.clone(), rs: self.cfg.rs, r_t: self.r_t, k: self.k, eps: self.eps }
+        Profile { steps: self.steps.clone(), rs: self.cfg.rs, r_t: self.r_t, k: self.k, eps: self.eps, local_ext: self.cfg.ext || self.cfg.layout == 1 }
     }
 }
 

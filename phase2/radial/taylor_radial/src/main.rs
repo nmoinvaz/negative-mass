@@ -2,7 +2,9 @@
 //! Usage: taylor_radial <cmd> key=value ...   (see ../../taylor_radial.py for the calls it makes)
 mod bvp;
 mod checks;
+mod ckpt;
 mod cont;
+mod end;
 mod family;
 mod linalg;
 mod model;
@@ -315,7 +317,7 @@ fn star_size(info: &bvp::StarInfo) -> (f64, f64) {
 
 /// The row of a star solved at a stated alpha_c, and (alphas in `modes`) the roots of D on the declared grid and a 4 x denser one,
 /// and (alphas in `zvar`) the lowest root under the variants of the method
-fn row_handler(cfg: &bvp::StarCfg, modes: &[f64], zvar: &[f64], ungated: bool, r: &cont::FamRow) {
+fn row_handler(cfg: &bvp::StarCfg, modes: &[f64], zvar: &[f64], ungated: bool, gate: bool, grid_lo: bool, r: &cont::FamRow) {
     let (mx, rs) = star_size(&r.info);
     println!(
         "{{\"cmd\":\"row\",\"alpha_c\":{},\"omega\":\"{}\",\"N\":\"{}\",\"M\":\"{}\",\"k\":{:e},\"max2mr\":{:.6},\"rs\":{:.4},\"nodes\":{},\"r_t\":{:.2},\"fnorm\":{:e}}}",
@@ -342,6 +344,14 @@ fn row_handler(cfg: &bvp::StarCfg, modes: &[f64], zvar: &[f64], ungated: bool, r
     if ungated {
         star.converged = true;
     }
+    if gate {
+        let (pass, json) = end::gate_star(cfg, r, thr);
+        println!("{}", json);
+        if !pass {
+            return;
+        }
+        star.converged = true;
+    }
     let sf = *r.info.fnorm.last().unwrap();
     let prep = match family::prepare(&cfg, star, 0.0, 0.995 * thr) {
         Ok(p) => p,
@@ -354,7 +364,8 @@ fn row_handler(cfg: &bvp::StarCfg, modes: &[f64], zvar: &[f64], ungated: bool, r
     let (roots, ch, ng, wall) = family::scan_dd(&prep, 30, 1.232595164407831e-30, 1.0, 24, 32, 0.2);
     println!("{{\"cmd\":\"mroots\",\"alpha_c\":{},\"grid\":\"base\",\"ngrid\":{},\"sign_changes\":{},\"roots\":{:?},\"thr\":{:e},\"r_far\":{:.1},\"t_prep\":{:.1},\"wall\":{:.1},\"ungated\":{},\"star_fnorm\":{:e}}}", r.alpha_c, ng, ch, roots, thr, prep.r_far, t_prep, wall, ungated, sf);
     if is_mode {
-        let (roots, ch, ng, wall) = family::scan_dd(&prep, 30, 1.232595164407831e-30, 1.0, 96, 128, 0.2);
+        let pos_lo = if grid_lo && 0.2 * thr < 1e-7 { 1e-7f64.min(1e-3 * thr) } else { 1e-7 };
+        let (roots, ch, ng, wall) = family::scan_dd_from(&prep, 30, 1.232595164407831e-30, 1.0, 96, 128, 0.2, pos_lo);
         println!("{{\"cmd\":\"mroots\",\"alpha_c\":{},\"grid\":\"dense\",\"ngrid\":{},\"sign_changes\":{},\"roots\":{:?},\"thr\":{:e},\"wall\":{:.1},\"ungated\":{},\"star_fnorm\":{:e}}}", r.alpha_c, ng, ch, roots, thr, wall, ungated, sf);
     }
     if is_z {
@@ -428,7 +439,8 @@ fn cmd_arc(a: &Args) {
     let dir_mut = mutate::on("arcfold");
     let cfg2 = cfg.clone();
     let ungated = a.u("ungated", 0) > 0;
-    let mut on_row = |r: &cont::FamRow| row_handler(&cfg2, &modes, &zvar, ungated, r);
+    let (gate, grid_lo) = (a.s("gate", "") == "star", a.u("grid_lo", 0) > 0);
+    let mut on_row = |r: &cont::FamRow| row_handler(&cfg2, &modes, &zvar, ungated, gate, grid_lo, r);
     let res = cont::follow_family(&cfg, &info, &targets, alpha_stop, a.u("chunk", 10), a.f("ds", 0.05), a.f("ds_max", 5.0), a.u("verbose", 0) > 0, &mut track, &mut logs, dir_mut, &mut on_row);
     for l in &logs {
         println!("{{\"cmd\":\"arc_chunk\",\"chunk\":{},\"points\":{},\"refused\":{},\"stalled\":{},\"alpha_end\":{},\"omega_end\":{:.10},\"folds\":{:?},\"t\":{:.1}}}", l.chunk, l.points, l.refused, l.stalled, l.alpha_end, l.omega_end, l.folds, l.t);
@@ -448,32 +460,23 @@ fn cmd_arc(a: &Args) {
 /// Rows by Newton at each stated alpha_c, stepping alpha_c with halving (`cont::step_family`), from the same weak-field star as `arc`;
 /// no arclength. The rows, mode scans and variants are those of `arc`.
 fn cmd_step(a: &Args) {
-    use multidouble::dd::DD as D;
     let targets = a.list("alphas");
     let modes = a.list("modes");
     let zvar = a.list("zvariants");
-    let eps = a.f("eps", -1.0);
-    let omega0 = D::from_f64(a.f("omega", 0.7603));
-    let mut cfg = bvp::StarCfg::new(eps);
-    cfg.dmax = a.f("dmax", 8.0);
+    let cfg = end::cfg_args(a, a.f("eps", -1.0));
     let t0 = std::time::Instant::now();
-    let sol = bvp::solve(&cfg, omega0, false).unwrap();
-    let mut info = sol.info();
-    let omega_to = a.f("omega_to", 0.45);
-    let dw = a.f("dw", 0.003);
-    let mut wcur = omega0.to_f64();
-    while (wcur - omega_to).abs() > 1e-12 {
-        let wn = if (wcur - omega_to).abs() <= dw { omega_to } else { wcur - dw * (wcur - omega_to).signum() };
-        let kt = (D::ONE - D::from_f64(wn) * D::from_f64(wn)).sqrt();
-        let s = bvp::solve_k_from_profile(&cfg, &info.profile(), kt, false).unwrap();
-        info = s.info();
-        wcur = wn;
-    }
+    let info = match a.s("restart", "") {
+        "" => end::ladder(a, &cfg),
+        f => ckpt::load(f).unwrap_or_else(|e| panic!("restart: {e}")),
+    };
     println!("{{\"cmd\":\"step_start\",\"alpha_c\":{},\"omega\":{},\"t\":{:.1}}}", info.alpha_c.to_f64(), info.omega.to_f64(), t0.elapsed().as_secs_f64());
     let cfg2 = cfg.clone();
     let ungated = a.u("ungated", 0) > 0;
-    let mut on_row = |r: &cont::FamRow| row_handler(&cfg2, &modes, &zvar, ungated, r);
+    let (gate, grid_lo) = (a.s("gate", "") == "star", a.u("grid_lo", 0) > 0);
+    let mut on_row = |r: &cont::FamRow| row_handler(&cfg2, &modes, &zvar, ungated, gate, grid_lo, r);
     let mut log = cont::StepLog::default();
+    log.ckpt_dir = Some(a.s("ckpt", "").to_string()).filter(|s| !s.is_empty());
+    log.ckpt_from = a.f("ckpt_from", 0.0);
     let res = cont::step_family(&cfg, &info, &targets, a.f("hmax", 0.05), a.f("dlnk", 0.25), a.u("verbose", 0) > 0, &mut log, &mut on_row);
     println!("{{\"cmd\":\"step_end\",\"solves\":{},\"refused\":{},\"last_alpha\":{}}}", log.solves, log.failures, log.last_alpha);
     if let Err(e) = res {
@@ -572,6 +575,10 @@ fn main() {
         "s2" => return checks::cmd_s2(&a),
         "pd" => return checks::cmd_pd(&a),
         "s3" => return checks::cmd_s3(&a),
+        "ckpt_check" => return end::cmd_ckpt_check(&a),
+        "diag" => return end::cmd_diag(&a),
+        "resolve" => return end::cmd_resolve(&a),
+        "tailu" => return end::cmd_tailu(&a),
         _ => {}
     }
     if cmd == "fold" {
