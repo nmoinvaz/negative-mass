@@ -633,7 +633,7 @@ def controls_all(which):
 def record():
     mp = mpm()
     allok = True
-    csv = ["kind,F_inf,f,C_star,c_star,eta_end,c_pred,a1,diff,tolerance,pass"]
+    csv = ["kind,F_inf,f,C_star,c_star,eta_end,prediction,a1,diff,tolerance,pass"]
     pending = []
 
     def run_floor(f, planted):
