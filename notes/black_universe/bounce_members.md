@@ -294,3 +294,20 @@ bounce_members.py direct P0_q0.82 0.14 0.18 41; bounce_members.py controls --bas
 ## References
 
 - [BW22] K. A. Bronnikov, R. K. Walia, PRD 105, 044039, arXiv:2112.13198; [BBS12] S. V. Bolokhov, K. A. Bronnikov, M. V. Skvortsova, CQG 29, 245006, arXiv:1208.4619; [SV19], [BKZ12] as in #223. Title, authors and DOI of [BW22] and [BBS12] were checked on arxiv.org; the equations were read from the arXiv source (TeX).
+
+## Coordinator's review (#238)
+
+- **Scope.** The branch adds this note, `bounce_members.py` and its output, and one pointer line at the end of README §9, as
+  the task allowed; `bounce.py` is unchanged. The design (§0.1 to §0.7) was saved at 18:06 UTC on 2026-12-23, before any run
+  of record. §0.8's amendments were declared after the runs they concern, and each says so.
+- **Rerun on the Mac** (`OMP_NUM_THREADS=1`, nice 10): `check` exits 0 with 81 PASS and 5 DISC lines, each equal to a line
+  of [bounce_members_output.txt](bounce_members_output.txt), in 60 s. `check --mutate=rn_A` exits 1 with S1R failing. The
+  112 count runs were not rerun. Raw: `I238-negative-mass-sprite2/mac_review`.
+- **Reading.** "No member is stable" needs one growing mode per member, so the S6 and S9 misses bear on the number of modes,
+  not on that claim. At the four wormholes whose only growing modes are complex pairs (R (0.3, 0.1), (0.3, 0.25), P0 q = 0.5,
+  0.7), the instability rests on the same continuation through the throat as #223's pairs, which is not self-adjoint and is
+  not independently checked. #236 recounts S's pairs by the argument principle, and #237 evolves S at m = 0.3.
+- **The method's miss at P0 q = 0.82** (the throat arc enclosing a zero of A, then a pair inside one grid cell) is a
+  discrepancy in #223's method, found by S6 and reported, not fixed in `bounce.py`.
+- **Printed equations.** The three disagreements of §4 are recorded here only; no author was contacted.
+- **Status.** Every count is numerical evidence, and the algebra of `check` is checked symbolically.
