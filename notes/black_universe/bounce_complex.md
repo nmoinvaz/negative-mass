@@ -376,3 +376,21 @@ bounce_complex.py fd ID --out=F.json; bounce_complex.py fd_report DIR; bounce_co
 
 Cost on this machine at nice 10 (one process each): `ap` at R1 on C1 1 to 3.5 min, R2 4 to 40 min; C0 about 10 s; `merger` 12 min; `fd` at a throat
 member 10 to 15 min (the grids go to 25 000 points), at the other members under 1 min; `planted_ap` 16 min.
+
+## Coordinator's review (#236)
+
+- **Scope.** The branch adds this note, `bounce_complex.py` and its output, and one pointer line at the end of README §7, as
+  the task allowed; `bounce.py` is unchanged. The design was saved at 18:09:59 UTC on 2026-12-23, before any run of record.
+  The spectral rule for the Y-form and the reduced R2 coverage (A6) were fixed after the first output, and the note says so.
+- **Rerun on the Mac** (`OMP_NUM_THREADS=1`, nice 10): `ap S_m0.4 --region=C1 --res=R1` gives winding 2.0000 at both
+  levels in 167 s. Its verdict lines equal the sprite's, including the stored FAIL against #223's roots (2 against 0).
+  `planted_ap --part=A1` exits 0 and `--mutate=ap_conj` exits 1. Raw: `I236-negative-mass-sprite1/mac_review`.
+- **What the count confirms.** Part A counts the zeros of #223's own shooting determinant (`bounce.py`'s shooting pieces),
+  so it confirms that determinant's pairs and finds the ones #223's filter dropped. It does not test the continuation through
+  the throat that defines the determinant at wormhole members; #237's evolution of S at m = 0.3 does.
+- **#223's table** misses pairs at S m = 0.4, 0.45 and B1 q = 0.775 (and lists no member at 0.15, 0.25, 0.35, 0.765),
+  because its filter kept Re λ > 1e-3. This is a discrepancy in #223, recorded by the README pointer, not fixed in its text.
+- **Part B.** At S m = 0.6 the static region has no throat (x_h = 0.663), and P-B2 covers that path. At B3 q = 0.03, 0.06
+  and 0.09 the weak modes go through the 2/x² pole, the one combination whose planted cases (P-B3, P-B4) fail. Those three rows
+  are agreement between two methods that share only the background and V̂, not a method validated by a planted case.
+- **Status.** Every count, root and the merger m* = 0.1003 are numerical evidence.
