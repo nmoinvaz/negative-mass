@@ -512,6 +512,9 @@ def run_checks(names, brackets=None):
     failed = []
     for nm in names:
         t = time.time()
+        if nm == "bracket" and not brackets:
+            say("[SKIP] bracket: no --brackets file")
+            continue
         try:
             if nm == "planted-merge":
                 ok, msg = check_merge()
@@ -706,8 +709,9 @@ def main():
         names = sel.split(",") if sel else [n_ for n_ in CHECKS if n_ != "bracket" or brackets]
     failed = run_checks(names, brackets)
     if mut:
-        silent = [t_ for t_ in names if t_ not in failed]
-        fired = len(silent) < len(names)
+        ran = [t_ for t_ in names if t_ != "bracket" or brackets]
+        silent = [t_ for t_ in ran if t_ not in failed]
+        fired = len(silent) < len(ran)
         say("control %s: failed %s, targets %s, silent targets %s -> %s" % (mut, failed, names, silent or "none",
                                                                           "FIRED" if fired else "SILENT"))
         raise SystemExit(0 if fired else 1)
