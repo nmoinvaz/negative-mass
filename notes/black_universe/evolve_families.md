@@ -188,3 +188,21 @@ python evolve_families.py xi --mode=I217-mac/runs --out=DIR
 ```
 
 Run from `notes/black_universe` with `~/venv/bin/python` (numpy, scipy, sympy, mpmath, numba 0.68.1), `nice -n 10`, one thread, at most four processes. The jobs of record took 15 s to 22 min each on this machine (four lanes).
+
+## Coordinator's review (#240)
+
+- **Scope.** c = −1.5 only, as ruled on the issue (#232: at c = −1 the law is the horizon sector, and #212 has no mode to
+  build; #250 covers c = −1). The branch adds this note, `evolve_families.py` and its output, and a pointer at the end of
+  `evolution.md`'s task 4; `evolve.py`, `evolve_potential.py`, `dn.py` and `stability.py` are unchanged. The design was saved
+  at 22:46 UTC, before the runs of record. Amendments A1 to A3 (a bracket, X = 26 for P1 at h = 0.0025, a filter in `load()`)
+  came after it and are disclosed; no criterion, window or bar moved.
+- **Rerun on the Mac** (`OMP_NUM_THREADS=1`, nice 10): `check` passes 9 of 9 in 50 s, with the stored verdicts.
+  `check --mutate=W_off` fires exactly its declared G3 and G4. Raw: `I240-negative-mass-sprite2/mac_review`.
+- **Reading.** The analytic family is the independent δ̂ that #217's task 4 asked for: it shares no code with the extraction,
+  and its slope equals 1/W to 7.8e-5 at h = 0.0025. The decayed pulse P1 meets the 5 % bar (+1.15 %, +1.23 %), so #217's 43 %
+  deficit was the finder's delay. P1's +1.2 % does not shrink with h and lies outside its own fit spread, and the placements
+  scatter by about ±1.7 %. Both are below the bar and unexplained. #239's finding that the floor's second-order part depends on
+  the family's extraction may bear on them.
+- **E0 of `evolve.py check`** (bit-for-bit, bar exactly 0) fails on x86 Linux at 2.5e-33 and holds on aarch64. It is a
+  same-machine check; its bar is not changed, and this note records where it holds.
+- **Status.** Every slope and A*ₕ is numerical evidence; the gauge algebra G1 is checked symbolically.
