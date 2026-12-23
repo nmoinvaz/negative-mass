@@ -2,7 +2,7 @@
 """Time evolution of #223's sourced black bounce S (#237): #217's double-null kernel with the magnetic NED term added, the scheme's own
 static solution plus a small pulse, and the complex growth rate of the gauge-invariant Y by a matrix pencil. Design: bounce_evolve.md.
 
-    bounce_evolve.py check [--only=D1,D2,K1,K2,S1,Q1,P1] [--mutate=NAME]
+    bounce_evolve.py check [--only=D1,D2,K1,K2,K3,S1,Q1,P1] [--mutate=NAME]
     bounce_evolve.py pilot --out=DIR
     bounce_evolve.py analyze --raw=DIR [--only=E1,L1,L2,R1] [--mutate=NAME]    runs what DIR does not hold yet, then judges
 
@@ -28,7 +28,7 @@ SQ2 = math.sqrt(2.0)
 MUT = None
 M_S = 0.3
 TARGET = (0.3984, 0.3872)                                  # #223 Sec. 7, frozen
-KERNEL_MUTATIONS = ("k_lambda", "vnorm", "ned_off", "ned_scale", "ned_half")
+KERNEL_MUTATIONS = ("k_lambda", "vnorm", "ned_off", "ned_scale", "ned_half", "full_field", "pert_shift")     # these change the runs themselves
 W_ELLIS = 1.18197
 CASES = dict(S=dict(m=M_S, X=38.0, Ap=1e-11, H=(0.02, 0.01, 0.005), windows=((12, 46), (12, 40), (18, 46), (14, 44))),
              ellis=dict(m=0.0, X=20.0, Ap=1e-12, H=(0.01, 0.005), windows=((8, 18), (6, 16), (8, 16), (10, 18))))
@@ -258,6 +258,86 @@ def run_grid(Sp, Sm, h, par, kernel="numba"):
 
 
 # --------------------------------------------------------------------------------------------------------------------
+# the same scheme for the departure v = u - U from the static solution U_(i-j): the source is g(U + v) - g(U), so rounding is relative to v
+# (amendment of 2026-12-23 in the note). v = 0 stays 0 exactly.
+# --------------------------------------------------------------------------------------------------------------------
+@nb.njit(cache=False)
+def static_stages(U, h, par, eps):
+    """per static index m = k + N: the predictor's source, the predicted corner and the corrector's source of the static solution"""
+    nf, n1 = U.shape
+    g0p, Np, g0c = np.zeros((nf, n1)), np.zeros((nf, n1)), np.zeros((nf, n1))
+    c, up, um, g = np.empty(nf), np.empty(nf), np.empty(nf), np.empty(nf)
+    hh = h * h
+    for m in range(1, n1 - 1):
+        for q in range(nf):
+            S, E, W = U[q, m], U[q, m + 1], U[q, m - 1]
+            c[q] = 0.5 * (E + W)
+            up[q] = (E - S) / h
+            um[q] = (W - S) / h
+        _F(c, up, um, par, eps, g)
+        for q in range(nf):
+            g0p[q, m] = g[q]
+            Np[q, m] = U[q, m + 1] + U[q, m - 1] - U[q, m] + hh * g[q]
+        for q in range(nf):
+            S, E, W = U[q, m], U[q, m + 1], U[q, m - 1]
+            c[q] = 0.25 * (S + E + W + Np[q, m])
+            up[q] = (E + Np[q, m] - S - W) / (2 * h)
+            um[q] = (W + Np[q, m] - S - E) / (2 * h)
+        _F(c, up, um, par, eps, g)
+        for q in range(nf):
+            g0c[q, m] = g[q]
+    return g0p, Np, g0c
+
+
+@nb.njit(cache=False)
+def row_departure(old, new, j, U, g0p, Np, g0c, h, par, eps):
+    """fills new[:, 1:] (row j + 1 of v) from old (row j) and new[:, 0]"""
+    nf, n1 = old.shape
+    N = n1 - 1
+    hh = h * h
+    c, up, um, g, vp = np.empty(nf), np.empty(nf), np.empty(nf), np.empty(nf), np.empty(nf)
+    for i in range(N):
+        m = i - j + N
+        for q in range(nf):
+            S, E, W = U[q, m], U[q, m + 1], U[q, m - 1]
+            vS, vE, vW = old[q, i], old[q, i + 1], new[q, i]
+            c[q] = 0.5 * (E + W) + 0.5 * (vE + vW)
+            up[q] = (E - S) / h + (vE - vS) / h
+            um[q] = (W - S) / h + (vW - vS) / h
+        _F(c, up, um, par, eps, g)
+        for q in range(nf):
+            vp[q] = old[q, i + 1] + new[q, i] - old[q, i] + hh * (g[q] - g0p[q, m])
+        for q in range(nf):
+            S, E, W = U[q, m], U[q, m + 1], U[q, m - 1]
+            vS, vE, vW = old[q, i], old[q, i + 1], new[q, i]
+            c[q] = 0.25 * (S + E + W + Np[q, m]) + 0.25 * (vS + vE + vW + vp[q])
+            up[q] = (E + Np[q, m] - S - W) / (2 * h) + (vE + vp[q] - vS - vW) / (2 * h)
+            um[q] = (W + Np[q, m] - S - E) / (2 * h) + (vW + vp[q] - vS - vE) / (2 * h)
+        _F(c, up, um, par, eps, g)
+        for q in range(nf):
+            new[q, i + 1] = old[q, i + 1] + new[q, i] - old[q, i] + hh * (g[q] - g0c[q, m])
+
+
+def rows_departure(vp, vm, U, h, par):
+    """after the update of row j yields (j, old, new) of v; vp on x- = 0, vm on x+ = 0"""
+    if par[4] != 1.0:
+        raise ValueError("written for one corrector")
+    N = vp.shape[1] - 1
+    eps = np.array([-1.0])
+    if mut("pert_shift"):
+        U = np.roll(U, -1, axis=1)
+    U = np.ascontiguousarray(U)
+    g0p, Np, g0c = static_stages(U, h, par, eps)
+    old = np.ascontiguousarray(vp.copy())
+    new = np.empty_like(old)
+    for j in range(N):
+        new[:, 0] = vm[:, j + 1]
+        row_departure(old, new, j, U, g0p, Np, g0c, h, par, eps)
+        yield j, old, new
+        old, new = new, old
+
+
+# --------------------------------------------------------------------------------------------------------------------
 # data: the exact member on the two rays, the scheme's own static solution, the pulse
 # --------------------------------------------------------------------------------------------------------------------
 def exact_static(mem, ks, h):
@@ -346,31 +426,38 @@ def evolve_series(case, h, Ap, base="disc", wall=None, ymax=None):
     par = params_sv(mem)
     t0 = time.time()
     U, resid = discrete_static(mem, N, h, par)
-    if base == "disc":
-        Sp, Sm = U[:, N:].copy(), U[:, N::-1].copy()
-    else:
+    vp, vm = np.zeros((3, N + 1)), np.zeros((3, N + 1))
+    if base == "exact":
         d = ev.member_rays(mem, 0.0, N, h)
-        Sp, Sm = d.Sp.copy(), d.Sm.copy()
+        vp, vm = d.Sp - U[:, N:], d.Sm - U[:, N::-1]
     if Ap != 0.0:
-        Sp = Sp + pulse_deviation(mem, N, h, Ap)
+        vp = vp + pulse_deviation(mem, N, h, Ap)
+    full = mut("full_field")                               # evolve u itself and subtract U afterwards
     ks = [int(round(l * SQ2 / h)) for l in OBS]
     st = []
     for k in ks:
-        c = 0.25 * (U[:, k - 1 + N] + 2 * U[:, k + N] + U[:, k + 1 + N])
+        c = 0.25 * (U[:, k - 1 + N] + 2 * U[:, k + N] + U[:, k + 1 + N]) if full else np.zeros(3)
         rho = float(ev.tortoise_rho(mem, 0.0, np.array([k * h / SQ2]))[0][0])
         st.append((k, c[0], c[2], rho * math.sqrt(rho * rho + 1.0) / SQ2))
     T = [np.full(N, np.nan) for _ in ks]
     Y = [np.full(N, np.nan) for _ in ks]
+    if full:
+        rows = ((j, old, new, dnew) for j, old, new, dold, dnew in rows_iter(U[:, N:] + vp, U[:, N::-1] + vm, h, par))
+    else:
+        rows = ((j, old, new, None) for j, old, new in rows_departure(vp, vm, U, h, par))
     dead = 0
-    for j, old, new, dold, dnew in rows_iter(Sp, Sm, h, par):
-        dead += int(dnew.sum())
+    alive = [True] * len(ks)                               # a series ends where its cell is excised or stops being finite
+    for j, old, new, dnew in rows:
+        if full:
+            dead += int(dnew.sum())
         for n, (k, rs, ps, q) in enumerate(st):
             i = j + k
-            if 0 <= i < N:
-                if dold[i] or dold[i + 1] or dnew[i] or dnew[i + 1]:
-                    raise RuntimeError(f"an observer cell was excised at row {j}")
+            if alive[n] and 0 <= i < N:
                 cr = 0.25 * (old[0, i] + old[0, i + 1] + new[0, i] + new[0, i + 1])
                 cp = 0.25 * (old[2, i] + old[2, i + 1] + new[2, i] + new[2, i + 1])
+                if (full and (dnew[i] or dnew[i + 1])) or not math.isfinite(cr + cp):
+                    alive[n] = False
+                    continue
                 T[n][j] = (i + j + 1.0) * h / SQ2
                 Y[n][j] = (cr - rs) - q * (cp - ps)
         if j % 200 == 0:
@@ -608,6 +695,26 @@ def check_K2():
     check("K2", "numba and numpy agree on S with a pulse (N = 250, h = 0.04)", diff <= 1e-12 and not da.any(), f"max |dG| {diff:.1e}, tolerance 1e-12, dead cells {int(da.sum())}")
 
 
+def check_K3():
+    mem = SV(M_S)
+    h = 0.02
+    N = int(round(15.0 / h))
+    par = params_sv(mem)
+    U, _ = discrete_static(mem, N, h, par)
+    vp = pulse_deviation(mem, N, h, 1e-5)
+    vm = np.zeros((3, N + 1))
+    G, dead = run_grid(U[:, N:] + vp, U[:, N::-1] + vm, h, par)
+    V = np.empty((3, N + 1, N + 1))
+    V[:, :, 0], V[:, 0, :] = vp, vm
+    for j, old, new in rows_departure(vp, vm, U, h, par):
+        V[:, :, j + 1] = new
+    kk = np.arange(N + 1)[:, None] - np.arange(N + 1)[None, :] + N
+    diff = float(np.max(np.abs(U[:, kk] + V - G)))
+    size = float(np.abs(V).max())
+    check("K3", "the departure form equals the full-field kernel (S, h = 0.02, X = 15, A_p = 1e-5, every node)", diff <= 1e-8 and size >= 1e-4 and not dead.any(),
+          f"max |U + v - u| {diff:.1e} (tolerance 1e-8), max |v| {size:.1e} (at least 1e-4), dead cells {int(dead.sum())}")
+
+
 def order_text(hs, errs):
     o = [math.log(errs[i] / errs[i + 1]) / math.log(hs[i] / hs[i + 1]) for i in range(len(hs) - 1)]
     return o, "errors " + ", ".join(f"{e:.3e}" for e in errs) + "; orders " + ", ".join(f"{x:.3f}" for x in o)
@@ -693,7 +800,7 @@ def check_P1():
           ok, "; ".join(notes))
 
 
-CHECKS = dict(D1=check_D1, D2=check_D2, K1=check_K1, K2=check_K2, S1=check_S1, Q1=check_Q1, P1=check_P1)
+CHECKS = dict(D1=check_D1, D2=check_D2, K1=check_K1, K2=check_K2, K3=check_K3, S1=check_S1, Q1=check_Q1, P1=check_P1)
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -730,40 +837,59 @@ def check_E1(raw):
     check("E1", f"Ellis: every variant has |Re W - {W_ELLIS}| <= 1e-2 and |Im W| < 1e-2", ok, f"largest |Re W - {W_ELLIS}| {worst:.1e}, largest |Im W| {worst_i:.1e}")
 
 
+def reaches(t, window):
+    return len(t) > 0 and t[-1] >= window[1] - DT
+
+
+def peak(t, Y, window, rho=0.0):
+    """max |Y| e^(-rho t) over the window, inf when the series stops before the window's end"""
+    if not reaches(t, window):
+        return math.inf
+    m = (t >= window[0]) & (t <= window[1])
+    return float(np.max(np.abs(Y[m]) * np.exp(-rho * t[m])))
+
+
 def check_L1(raw):
     peaks = []
     for case in ("S", "ellis"):
         for h in CASES[case]["H"]:
             t, Y, _ = throat(raw, case, h, Ap=1e-6 if mut("amp_big") and case == "S" else None)
             for w in CASES[case]["windows"]:
-                m = (t >= w[0]) & (t <= w[1])
-                peaks.append((float(np.abs(Y[m]).max()), case, h, w))
+                peaks.append((peak(t, Y, w), case, h, w))
     top = max(peaks)
     Ap = 1e-6 if mut("amp_big") else CASES["S"]["Ap"]
-    w = CASES["S"]["windows"][0]
-    t, Y, _ = throat(raw, "S", 0.01, Ap=Ap)
-    a = extract(t, Y, w, PRIMARY_M)[:2]
-    t, Y, _ = throat(raw, "S", 0.01, Ap=10 * Ap)
-    b = extract(t, Y, w, PRIMARY_M)[:2]
-    move = max(abs(a[0] - b[0]), abs(a[1] - b[1]))
+    try:
+        W = []
+        for A in (Ap, 10 * Ap):
+            t, Y, _ = throat(raw, "S", 0.01, Ap=A)
+            W.append(extract(t, Y, CASES["S"]["windows"][0], PRIMARY_M)[:2])
+        a, b = W
+        move = max(abs(a[0] - b[0]), abs(a[1] - b[1]))
+        text = f"W at A_p = {Ap:g}: {a[0]:.6f}, {a[1]:.6f}; at x10: {b[0]:.6f}, {b[1]:.6f}; moved {move:.1e}"
+    except RuntimeError as e:
+        move, text = math.inf, f"no W at h = 0.01: {e}"
     check("L1", "linearity: |Y| <= 1e-3 over every window, and A_p x 10 moves the primary W by at most 1e-3 (S, h = 0.01)", top[0] <= 1e-3 and move <= 1e-3,
-          f"largest |Y| {top[0]:.2e} ({top[1]}, h = {top[2]}, window {top[3]}); W at A_p = {Ap:g}: {a[0]:.6f}, {a[1]:.6f}; at x10: {b[0]:.6f}, {b[1]:.6f}; moved {move:.1e}")
+          f"largest |Y| {top[0]:.2e} ({top[1]}, h = {top[2]}, window {top[3]}); {text}")
 
 
 def check_L2(raw):
-    worst = []
+    base_worst, scale_worst = [], []
     for case in ("S", "ellis"):
         for h in CASES[case]["H"]:
             t, Y, _ = throat(raw, case, h)
             tb, Yb, _ = throat(raw, case, h, Ap=0.0, base="exact" if mut("eq_exact") else "disc")
+            ts, Ys, _ = throat(raw, case, h, Ap=CASES[case]["Ap"] / 10)
             rho = extract(t, Y, CASES[case]["windows"][0], PRIMARY_M)[0]
+            n = min(len(t), len(ts))
             for w in CASES[case]["windows"]:
-                m, mb = (t >= w[0]) & (t <= w[1]), (tb >= w[0]) & (tb <= w[1])
-                ratio = np.max(np.abs(Yb[mb]) * np.exp(-rho * tb[mb])) / np.max(np.abs(Y[m]) * np.exp(-rho * t[m]))
-                worst.append((float(ratio), case, h, w))
-    top = max(worst)
-    check("L2", "noise: in every window the zero-pulse run is at most 1e-3 of the pulse run, both weighted by e^(-Re W t)", top[0] <= 1e-3,
-          f"largest ratio {top[0]:.2e} ({top[1]}, h = {top[2]}, window {top[3]})")
+                size = peak(t, Y, w, rho)
+                if not math.isfinite(size):
+                    raise RuntimeError(f"the pulse run stops before the window {w} ({case}, h = {h})")
+                base_worst.append((peak(tb, Yb, w, rho) / size, case, h, w))
+                scale_worst.append((peak(t[:n], 10 * Ys[:n] - Y[:n], w, rho) / size, case, h, w))
+    a, b = max(base_worst), max(scale_worst)
+    check("L2", "noise, in every window and weighted by e^(-Re W t): the zero-pulse run is at most 1e-3 of the pulse run, and 10 x the run at A_p/10 is within 1e-3 of it",
+          a[0] <= 1e-3 and b[0] <= 1e-3, f"largest base/pulse {a[0]:.2e} ({a[1]}, h = {a[2]}, window {a[3]}); largest |10 Y(A_p/10) - Y(A_p)|/|Y(A_p)| {b[0]:.2e} ({b[1]}, h = {b[2]}, window {b[3]})")
 
 
 def check_R1(raw):
@@ -806,20 +932,19 @@ RUNS = dict(E1=check_E1, L1=check_L1, L2=check_L2, R1=check_R1)
 
 
 def pilot(out):
+    """amplitudes only, at the finest h of each case: no rate is extracted"""
     os.makedirs(out, exist_ok=True)
-    w = CASES["S"]["windows"]
-    for Ap in (CASES["S"]["Ap"], 0.0):
-        s = series(out, "S", 0.005, Ap, wall=600.0, ymax=0.1)
-        t, Y = s["t0"], s["Y0"]
-        for lo, hi in ((0, 12), (12, 46), (46, 54)):
-            m = (t >= lo) & (t <= hi)
-            print(f"  A_p = {Ap:g}: max |Y| at the throat over t in [{lo}, {hi}]: {np.abs(Y[m]).max():.3e}")
-    p, b = series(out, "S", 0.005, CASES["S"]["Ap"]), series(out, "S", 0.005, 0.0)
-    for win in w:
-        m = (p["t0"] >= win[0]) & (p["t0"] <= win[1])
-        lin = np.abs(p["Y0"][m]).max()
-        ratio = np.max(np.abs(b["Y0"][m]) * np.exp(-TARGET[0] * b["t0"][m])) / np.max(np.abs(p["Y0"][m]) * np.exp(-TARGET[0] * p["t0"][m]))
-        print(f"  window {win}: max |Y| {lin:.3e} (gate 1e-3), base/pulse {ratio:.2e} (gate 1e-3)")
+    for case in ("S", "ellis"):
+        h, A = CASES[case]["H"][-1], CASES[case]["Ap"]
+        runs = {Ap: series(out, case, h, Ap, wall=600.0, ymax=0.1 if case == "S" else None) for Ap in (A, 0.0, A / 10)}
+        p, b, q = runs[A], runs[0.0], runs[A / 10]
+        print(f"  {case}, h = {h:g}, A_p = {A:g}: throat series to t = {p['t0'][-1]:.2f}")
+        rho = TARGET[0] if case == "S" else W_ELLIS            # the weight only
+        n = min(len(p["t0"]), len(q["t0"]))
+        for w in CASES[case]["windows"]:
+            size = peak(p["t0"], p["Y0"], w, rho)
+            print(f"  window {w}: max |Y| {peak(p['t0'], p['Y0'], w):.3e} (gate 1e-3), base/pulse {peak(b['t0'], b['Y0'], w, rho) / size:.2e} (gate 1e-3), "
+                  f"10 Y(A/10) - Y(A) over Y(A) {peak(p['t0'][:n], 10 * q['Y0'][:n] - p['Y0'][:n], w, rho) / size:.2e} (gate 1e-3)")
 
 
 def main(argv):

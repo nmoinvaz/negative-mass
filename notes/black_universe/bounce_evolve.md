@@ -1,7 +1,7 @@
 # Time evolution of the sourced black bounce at m = 0.3 (#237)
 
 Code `bounce_evolve.py`, output `bounce_evolve_output.txt`, raw `I237-rpi5` in negative-mass-raw. Status words as in
-AGENTS.md. Sections 1 to 8 are the design, fixed before any run of record.
+AGENTS.md. Sections 1 to 8 are the design, fixed before any run of record. Section 9 amends it, also before them.
 
 ## 1. Question and targets
 
@@ -116,3 +116,47 @@ windows. L2 requires the run's own noise to be at or below the planted level.
 
 **Reporting rule.** If the dominant pole is real, or nothing grows, that is the finding. No window is changed to recover
 the pair.
+
+## 9. Amendment of 2026-12-23: the departure form
+
+Made after the pilot and before any run of record. No rate had been extracted from any run.
+
+**The pilot failed the noise gate.** With the fields evolved as they stand, the zero-pulse run reached 1.35 times the
+pulse run's |Y| in every window (L2 allows 1e-3). This is float64 rounding of fields as large as r ≈ 28, growing at the
+mode's rate. Ellis failed the same way (1.05). `pilot --mutate=full_field` repeats both.
+
+**A_p alone cannot meet L1 and L2**, and it is the only change §7 allows. In [12, 46] at h = 0.005 the rounding floor is
+2.2e-4, and the pulse gives 7.1e-5 per A_p = 1e-11. L2 needs A_p ≥ 3e-8 and L1 needs A_p ≤ 1.4e-10.
+
+**Change.** The runs evolve the departure v = u − U from the scheme's static solution, with the source g(U + v) − g(U) in
+predictor and corrector. The discrete equations are the same (U is taken to satisfy them; its residual of 7e-15 is
+dropped), and rounding is relative to v. A_p, h, X, the windows, the orders, the observable, the extractor and every
+tolerance are unchanged. **This goes beyond §7's rule.**
+
+**Checks added or changed.**
+
+| id | check | pass rule | mutations |
+|---|---|---|---|
+| K3 | departure form against the full-field kernel at every node: S, h = 0.02, X = 15, A_p = 1e-5 | ≤ 1e-8, with \|v\| ≥ 1e-4 somewhere | `pert_shift` (U moved by one node) |
+| L2 | §8's rule, and in every window, weighted: \|10 Y(A_p/10) − Y(A_p)\| ≤ 1e-3 \|Y(A_p)\| | both | `eq_exact`, `full_field` |
+
+In the departure form v = 0 stays 0 exactly. So L2's zero-pulse part holds by construction and only a mutation can fail
+it. The second part is the noise test, since rounding does not scale with A_p.
+
+An observer's series now ends where its cell is excised or stops being finite, in place of aborting the run. A check
+whose window the series does not cover fails.
+
+**Pilot in the departure form** (finest h, declared A_p, first window; `pilot`):
+
+| case | max \|Y\| (gate 1e-3) | \|10 Y(A_p/10) − Y(A_p)\| / \|Y(A_p)\| (gate 1e-3) |
+|---|---|---|
+| S | 7.1e-5 | 2.9e-5 |
+| Ellis | 2.6e-5 | 2.9e-4 |
+
+Commands run from `notes/black_universe` with numpy 2.5.4 and numba 0.68.1:
+
+```
+python bounce_evolve.py check                                # D1 to P1, 30 s
+python bounce_evolve.py pilot --out=DIR                      # 2 min
+python bounce_evolve.py pilot --out=DIR --mutate=full_field  # the failed gate
+```
