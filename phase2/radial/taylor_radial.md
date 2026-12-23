@@ -322,3 +322,136 @@ Review of branch `wip/i194-radial-crate` at 2ed755e and raw `I194-mac` at e7336a
   - #233: the end of the phantom family, the stall and the star gate (tasks 1 and 2).
   - #234: an eigenvalue solver independent of the planes, and a qd star (tasks 3 and 4).
   - #235: the arclength step norm (task 5).
+
+## 11. The end of the family (#233)
+
+Design, fixed before the runs of record (raw `I233-dh610`, machine dh610-fedora, the crate's first run on Linux). Nothing
+below is a result; section 11.9 is filled after the runs. Status words follow AGENTS.md. Commands run from
+`phase2/radial/taylor_radial/` after `cargo build --release -j 2`, as `target/release/taylor_radial <command> key=value ...`.
+
+### 11.1 What the code says about the stall (a hypothesis, to be measured by E0)
+
+The layout rule (`nodes_from_profile`) extrapolates P from r_x (P = 1e-9 P_c) to 1e-44 with the global k:
+r_cut = r_x + ln(P(r_x)/1e-44) / 2k and r_t = r_cut + 40/k. With M < 0 the exterior has f = 1 - 2M/r > 1, so the local decay
+is kappa(r)^2 = (f - omega^2)/f^2 = 0.18 to 0.25 (kappa = 0.43 to 0.50) while k falls to 0.01. The rule overshoots: the
+true P at r_t is far below 1e-44. A rough estimate (P_c = 0.1, r_x from the stored r_s, M from the stored rows; it
+reproduces the crate's r_t at 3.5 (328 against 327.62) and 3.9 (525 against 515.88)):
+
+| alpha_c | k | r_t by the rule | ln P(r_t), estimate | P(r_t) |
+|---|---|---|---|---|
+| 3.5 | 0.462 | 328 | -171 | 1e-74 |
+| 3.9 | 0.226 | 525 | -319 | 1e-139 |
+| 3.9935 (the stall) | 0.104 | 942 | -712 | 1e-309 |
+| 4.0 | 0.0892 | 1067 | -836 | 1e-363 |
+| 4.015 | 0.0373 | 2301 | -2048 | 1e-889 |
+| 4.017906 | 0.0109 | 7450 | -6210 | 1e-2697 |
+
+The f64 range ends at 2.2e-308 (ln P = -708.4), and double-double's low word is denormal for P below 1e-292. So the stall
+sits where P(r_t) leaves the range of the number system, and rows 4.0, 4.015 and 4.017906 cannot be held by this layout
+in any lane. The first iterate 1.5 at every step size, and residual floors that jump with the step (6e-6, 3.9e-23, 3.1e-5 at
+h = 1.8e-6, 9e-7), are what relative errors of O(1) in denormal components would give. The rising floors at 3.5 to 3.9
+(6.6e-29 to 7.3e-27) are a separate effect, H-F below (tail segments up to 10/k long, so a shooting segment may amplify roundoff by
+exp(kappa L)); the estimate is of order only, E0 measures it.
+
+Candidates, one per experiment: H-U (P underflows at r_t: the layout), H-T (the right condition u = -k - 1/r_t is far from
+the local decay, u = -0.5 at r_t = 942), H-R (the outer radius itself), H-F (a residual floor from segment length, not from
+the range of P).
+
+### 11.2 The checkpoint
+
+`ckpt.rs`: a star's `StarInfo` as text, every float as the hex of its bits (a double-double as two words):
+cfg (eps, rs, dmax, kt, plan_tol, p_tail, x_ratio, tail, layout, cut_back), k, omega, pc, zc, alpha_c, mass, r_t, nodes, fnorm,
+converged, and every Taylor step (lo, hi, x0 and 4 x 31 coefficients). `step ... ckpt=DIR` writes `DIR/ckpt_<alpha_c>.txt` at
+each target row and `DIR/last.ckpt` at each accepted step (written to a temporary file and renamed). `step ... restart=FILE`
+starts the stepping from a checkpoint instead of the weak-field ladder. Controls:
+
+- K1: `ckpt_check` solves a star (alpha_c = 1.5, from the ladder), writes the checkpoint, reads it, writes it again. Pass: every
+  field of the read star equals the original bit for bit, the two files are byte-equal, and a solve at alpha_c = 1.55 from the
+  read star and from the original give omega, N, M with equal bits. Mutation `ckpt_lo` (the writer drops the low words) must fail it.
+- K2: the stored row 3.9: the crate re-solves alpha_c = 3.9 from `ckpt_3.9.txt` (written by the base run) and its omega, N, M are
+  compared with `phantom_family.txt` by the bound of 11.6. Fails if the restart does not reproduce the row.
+
+### 11.3 Experiments on the stall
+
+All start from checkpoints of the base run (run_01: `stepA` as in #194, with `ckpt=`; it must stall at 3.9935489 on Linux
+too, or the first Linux difference is reported). Each run changes one thing.
+
+| Run | From | Change | Prediction under H-U | Refuted (H-U) if |
+|---|---|---|---|---|
+| E0 `diag` | `last.ckpt`, `ckpt_3.9.txt` | none; prints per node P (hi word), ln P, the local decay -u - 1/r, the row scale, the count of nodes with P < 1e-250, < 1e-292, < 2.2e-308 | at `last.ckpt` ln P(r_t) < -690 and at 3.9 ln P(r_t) > -400; the row scale of the last block is 2^(+1000) or inf | at `last.ckpt` P(r_t) > 1e-250 |
+| E1 outer radius | `last.ckpt` | `layout=1`: r_cut where the profile's own P < 1e-44, r_t = r_cut + 40/kappa(r_cut), segments capped at 10/kappa(r_cut) | the first iterate falls below 1e-2, a step of h = 1e-4 converges to <= 1e-24, and the stepping passes 3.9935489 | the floor at h = 1e-7 stays above 1e-6 |
+| E2 tail condition | `last.ckpt` | `tailbc=1` (the local decay and its O(1/r), O(1/r^2) terms, 11.4), layout of the base run | the stall is unchanged: floor at h = 1e-7 above 1e-6, first iterate 1.5 | the stall lifts |
+| E3 floor against the range | `ckpt_3.9.txt` | the tail of 40/k grown to 60, 80, ..., 160/k, each solve from the one before, arm a: rule of the base run; arm b: `layout=1` segments | the floor stays <= 1e-24 until ln P(r_t) < -690 and then jumps above 1e-6 with a first iterate near 1.5, in both arms at the same ln P(r_t) (+-30) | arm b passes ln P(r_t) = -709 with a floor <= 1e-24 (then the cause is segment length, H-F), or the jump is not at the same ln P(r_t) |
+
+If E1 lifts the stall and E2 does not, the cause is named H-U (the layout) and the fix is `layout=1`. If E3 arm b passes,
+the cause is H-F. `ln P` as the unknown is not taken unless `layout=1` fails before 4.017906 with P(r_t) in range;
+if the cause is H-U it is worth stating for #235: the unknown vector of the arclength spans 1e-79 to 1 with `layout=1`, and
+1e-2697 to 1 with the base rule, so the base rule needs ln P at any step norm.
+
+### 11.4 The tail condition and its test (K3)
+
+Base: u(r_t) = -k - 1/r_t. `tailbc=1`: with f = 1 - 2m_R/r_t and kappa^2 = (f - omega^2)/f^2 (omega^2 = 1 - k^2), the first
+terms of the decaying branch of the Riccati equation u' + u^2 + (2/r + f'/f) u + (omega^2/f - 1)/f = 0:
+u = -kappa - 1/r - f'/(2f) - kappa'/(2 kappa), with f' = 2 m_R/r^2 and kappa' from f. Its error is of order 1/(kappa r^2).
+K3 integrates the Riccati equation inward from r = 40 r_t, with mpmath at 50 digits and u = -k - 1/r there, to r_t, for m_R = -600,
+omega = 0.9946 and r_t = 400 and 900, and requires the `tailu` command (the crate's formula) to agree with the integral to 1e-4
+relative at both; it shares no code with the crate. The base condition is also printed (error O(1): -0.104 against -0.50);
+that is not a failure, it is why E2 is a separate cause from E1. Mutation `tailbc_off` (drops the f'/2f and kappa'/2kappa terms)
+must fail K3.
+
+### 11.5 The star gate
+
+The gate of #194 (`converged`: Newton's own flag, 1e-28) refused F at 3.5 and 3.9 (6.6e-29 and 7.3e-27; the rows' floors rise
+with the tail's segment length). The new gate has three parts, all measured on the star and relative to it; it is fixed here
+before the scans and applies to rows 3.5, 3.9, 4.0 and 4.015:
+
+1. G1: Newton's final scaled residual <= 1e-24 (the stepping rule's own, kept).
+2. G2: the star re-solved on a second layout (`tail` 60 in place of 40, dmax 6 in place of 8) agrees in omega, N, M to a
+   relative 1e-22 (a spread over layout choices, not an enclosure).
+3. G3: D on the base grid computed from the two stars has equal signs at every grid point and a relative difference <= 1e-12 at
+   each (the verdict uses only signs: this measures what moves them).
+
+A star that fails any part gives no verdict, and no tolerance changes after the data. Mutation `gate_skew` perturbs the second
+layout's omega by 1e-18 (relative) and must make G2 refuse.
+
+### 11.6 The rows against the stored tokens
+
+Rows 4.0, 4.015, 4.017906 (omega, N, M) against `phantom_family.txt` (omega 0.99601529, 0.99930359, 0.99994074; N 793.67637,
+800.61189, 801.95879; M -602.22647, -609.14576, -610.49215), by the bound **1e-8**: |value - token| <= half a unit of the
+token's last printed digit + 1e-8 |token| (the stored rows are boundary-value solutions at 1e-8; #194's rule "rounds to the
+token" is also printed). A row outside the bound is a discrepancy: it is reported, not fixed.
+
+### 11.7 The scans and the verdict
+
+D(sigma^2) on #194's declared grid (24 log-spaced on [-0.2, -1e-7], 0, 32 positive: 16 log on [1e-7, 0.2 thr], 16 linear on
+[0.25 thr, 0.995 thr], thr = (1 - omega)^2), and a 4 x denser rerun (96 / 128), in double-double, with the grid unchanged. At 4.015
+(thr = 4.85e-7) 0.2 thr is below the lower end 1e-7 of the log block, which then holds no range of sigma^2 in (0, 1e-7): the
+dense rerun therefore also runs with that end at min(1e-7, 1e-3 thr) (`grid_lo=1`; the other grids are those of #194).
+Verdict at each of 3.5, 3.9, 4.0, 4.015: **no root below the continuum** (numerical evidence, over the sampled grids: a pair
+of roots between two grid points would not show) when the star passes the gate and D has no sign change on any of the
+grids. Any sign change is polished in double-double, reported, and the verdict is the different one. The qd lane and the variants
+of #194's Z are not rerun.
+
+### 11.8 Controls
+
+| Mutation | Piece | Check that must fire |
+|---|---|---|
+| `ckpt_lo` | restart | K1 |
+| `tailbc_off` | tail condition | K3 |
+| `gate_skew` | gate | G2 |
+| `cut_k` | layout rule: kappa(r_cut) replaced by k | E1's pilot: the stall returns (floor at h = 1e-7 above 1e-6) |
+| #194's 19 | | as in section 9, unchanged; `--mutate=NAME` of the driver |
+
+Planted truth first: K1 and K3 run before any real star; E3 arm a is the planted case of H-U (the same star, the range pushed
+by hand, the stall predicted). A control that fires on real data stops the work until the cause is known.
+
+### 11.9 Pilot and cost
+
+The pilot is E1's first step: from `last.ckpt` (3.9935489) with `layout=1`, h = 1e-4 to 3.99365, timed, stopped at 10 min of
+wall time. #194's costs: stepA to the stall 1189 s, a star by BVP in dd 2.6 s, stepC (two scans) 669 s. The projection of the
+rest (3 rows by stepping, 4 scans with the 4 x denser rerun and the second-layout star) is posted before the run; above 24 h
+at the parallelism of the day (1 or 2 processes, `nice -n 19`) a reduced plan is posted instead.
+
+### 11.10 Results
+
+(to be filled after the runs)
