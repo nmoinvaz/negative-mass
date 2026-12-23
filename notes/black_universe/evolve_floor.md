@@ -377,3 +377,23 @@ python evolve_floor.py series --h=0.01 --variant=bal --out=DIR   # T1: no floor
 python evolve_floor.py even --h=0.01 --lam=1 --a=3e-8,3e-7    # T11: K2
 python evolve_floor.py post --raw=I239-negative-mass-sprite1  # every table and the rules; exit 1 if a rule is not met
 ```
+
+## Coordinator's review (#239)
+
+- **Scope.** The branch adds this note, `evolve_floor.py` and its output, and one pointer line at the end of `evolution.md`'s
+  recommended task 2, as the task allowed. `evolve.py`, `evolve_potential.py` and `dn.py` are unchanged; C3 shows λ = 0
+  equals #217's kernel bit for bit. The design was saved at 22:32 UTC, before the first run of record at 22:43, but after
+  four development probes, which §1.1 lists. The amendments of §1.7 are disclosed. The quadratic law for T_res against λ was
+  written after the scan and is not a prediction; the h^4.4 law at fixed t_s was written before its run.
+- **Rerun on the Mac** (`FLOOR_STORED` set to the raw clone's `I217-mac/runs`, `OMP_NUM_THREADS=1`, nice 10): `check` passes
+  8 of 9 in 96 s, each with the stored value (C9 7.9e-15 against 1.5e-14). C8 fails because `np.longdouble` is float64 on
+  Apple arm64, so its 80-bit control cannot run there; that is the platform, not the result. `check --mutate=defect_sign`
+  fires exactly its declared C2, C4 and C8. Raw: `I239-negative-mass-sprite1/mac_review`.
+- **Reading.** The issue's second acceptance route is met: the floor is attributed to the scheme's static defect D, and the
+  mutation λD moves it, removing it at λ = 1 to |A − A*| = 3.2e-12. The first route is a negative for roundoff, with margins.
+  Four of the 19 declared rules are not met (T2, T3d, T7, T16); §4 reports them. The rate of ρ (1.05 to 1.10, near κ + W and
+  2κ) is not explained. A κ there would tie the second-order part to #232's horizon sector.
+- **For #217.** Its quoted slopes are at h = 0.0025, where α = 3.2e-9 lies 30 times below the fit window's lower end, 1e-7. At
+  h = 0.02 (α = 6.2e-8) the window's lower end sits near the floor. #237's discrete equilibrium is the same remedy from the
+  other side: start from the scheme's own static solution, and the defect no longer seeds the mode.
+- **Status.** Every number is numerical evidence.
