@@ -147,7 +147,7 @@ So within the grid and the lines, the floor flows are the escaping roots of the 
 ## 6. Not decided and not covered
 
 - **The κ-curve ends.** 126 points end at F² = η² + 1 with F″ ~ ln|Δη|, F and F′ finite (R ≤ 1e-12). #167 §5 leaves open whether a C¹ (or C²) solution continues across such a log end; this scan does not change that. At R ≤ 1e-8 the same label was given to 44 more points, which
-  cross the curve with a complex pair of singularities at distance between 1e-12 and 1e-8: the label depends on R, and the 126 are the ones that survive 1e-12 relative.
+  cross the curve with a complex pair of singularities at distance between 1e-12 and 1e-8: the label depends on R, and the 126 are the ones that survive 1e-12 relative. §12 (#203) classifies the 126 and continues the crossings.
 - **The floor.** The walk stops at η = 10⁻⁶. A singularity below it cannot be told from a log end: 23 of the 188 floor points have p still rising at 10⁻⁶ (F_∞ = ±1 at all C ≥ 10⁴, and 5 points with F_∞ = 0.1 to 0.75), and 4 `F->0` points have η* below 10⁻⁴ (smallest 1.127e-6). The bisection at C* ends at η* = 9.99999e-7 on the `F->0` side because the walk cannot go below the floor.
 - **Start.** The series cannot be started (|N|/Σ|terms| > 1e-20 at L = 819200) beyond |C|/|F_∞| ≈ 10⁹; F_∞ is not scanned beyond 128 or below 0.001 in modulus, nor |C| beyond 1e8.
 - **The continuum.** 818 points, 607 line points and 5 bisections do not exclude a narrow set of crossings between them; smoothness of η*(C) along the lines is all that supports interpolation.
@@ -264,3 +264,121 @@ changed files are those the brief names.
   with exponent ½ in F, not as log ends. The description "F″ ~ ln|Δη|, F and F′ finite" is therefore not established
   for all 126. The follow-up classifies them before any continuation.
 - Follow-ups: the recommended tasks 1, 2 and 3 are filed, with task 1 starting from that classification.
+
+## 12. The 126 κ-curve ends: classification and continuation (#203)
+
+Status: the design below is fixed before the run of record. Results are added under "Results" with their status words.
+The code is `conical_kappa_ends.py` (output `conical_kappa_ends_output.txt`, selection `conical_kappa_ends_records.json`),
+which imports `conical_eta0.py`'s machinery (`coef_lambdas`, `wroot`, `crate_json`) without changing it. A classification
+from a 50-digit integration with step halving is **numerical evidence**; the leading-order normal form that excludes
+y_∞ = 0 at a crossing is **conditional** on its truncation (#185).
+
+### 12.1 What is run
+
+- **Selection.** The records of raw `I183-rpi5/dump_run_03a/offgrid_*.jsonl` whose first line's arguments are exactly
+  `scan --prec dd --mode conserve` (`--fi` and `--c` ignored), on the 818 grid points: 2078 scan records, 126 of kind `a3->0`.
+  `--select=<I183-rpi5 folder>` writes them to `conical_kappa_ends_records.json`. Per F_∞ (−2, 1.5, 2, 3, 4, 5, 6, 8, 12, 16, 24,
+  32, 64, 128): 9, 9, 9, 8, 8, 8, 7, 7, 7, 6, 6, 5, 5, 32.
+- **Approach.** Per record, `offgrid walk --prec dd --fi F_∞ --c C --to η*+δ`, δ = 1e-4 max(1, η*), gives (F, F′, F″) in
+  double-double. The desingularized flow of #185 (`conical_eta0.kappa_cross`, from this state) runs at 50 digits with
+  RK4, step h/(2√(η*² + 1) η*³), h = 0.02 and h = 0.01, until |κ| < 1e-5 κ_z after y = F′ − η/(2F) has changed sign
+  (κ_z = |κ| at the sign change), or |κ| < 1e-40 without one. y_∞ is y extrapolated linearly in κ from the last two steps and
+  η_κ = η + κ/η at the end.
+- **Gate.** The flow's η_κ must reproduce the record's η*: |η_κ − η*|/max(1, η*) < 1e-8 (observed on the pilot records 4e-14 … 4e-10).
+  A record that fails the gate is `other`, with fail `gate`.
+- **Crossing rule.** With c = η√(η² + 2)/(2√2 F²) at η_κ, y_∞ = c√κ_z and F″ = −sgn(F) c η/√κ_z (#185). A record is a
+  **crossing** when all of these hold, else `other` with the failed names:
+
+| name | criterion |
+|---|---|
+| `sign` | sgn(F) y_∞ > 0 |
+| `ratio` | \|sgn(F) y_∞/(c√κ_z) − 1\| < 2e-3 |
+| `F2` | \|F″/F″_lin − 1\| < 1e-3 at the flow's end |
+| `step` | h = 0.02 against h = 0.01: max relative difference of η_κ, y_∞ and F″ < 1e-6 |
+| `N` | \|N\|/Σ\|terms\| < 1e-30 at the flow's end |
+| `gate` | as above |
+| `y0` | y_∞ = 0: \|sgn y_∞/(c√κ_z)\| ≤ 1e-2, or y never changes sign and \|y\| ≤ 1e-2 c√\|κ\| at the end. The record is `other`, the C¹ rule of the issue applies, and the record is stopped there |
+| `no_sign_change` | y never changes sign and is not within the `y0` band |
+
+  The ratio differs from 1 by 1.7e-4 … 2.2e-4 at #185's three points and by 3e-6 … 1.2e-4 on five pilot records, so 2e-3 is
+  9 times the larger of the two; F″/F″_lin differs from 1 by 1.5e-5 at (1.5, 10⁴), against 1e-3.
+- **Continuation.** Per crossing, below the curve in η, from the flow's end (F, F′) with F″ = the flow's F″ and
+  d₀ = κ_z/η_κ: F‴ = x, x the root of N(η, F, F′, x) = 0 nearest to the linear extrapolation of the accepted x (the
+  first step keeps F″). Dormand–Prince 5(4), rtol 1e-12 and again 1e-14, atol 1e-30, step ≤ 0.02 max(distance travelled, d₀)
+  and ≤ 0.05 η, digits max(34, ⌈log₁₀(η/d₀)⌉ + 16). The nearest root is the escaping root of the flow; at its near-tangency
+  with the discriminant the real roots keep a relative gap of 0.06 … 0.6% (an avoided crossing), so "nearest" is not ambiguous.
+  A stage whose nearest root has an imaginary part above 1e-3 of its distance to the third root rejects the step.
+- **Labels of the end** (checked after each accepted step, in this order):
+
+| label | rule |
+|---|---|
+| `a3->0` | κ ≤ 0 after κ > 0 was seen (a transversal contact), or \|F′\| ≥ 1e3 with the fit κ = κ_e + c/\|F′\| giving \|κ_e\| ≤ 0.1 κ (a vertical tangent on κ = 0: η_e = η − \|F′\|/(2\|x\|), F_e = F − F′\|F′\|/\|x\|) |
+| `turn` | \|F′\| ≥ 1e3 with \|κ_e\| > 0.1 κ: a vertical tangent off the curve |
+| `F->0` | sgn(F₀) F ≤ 1e-6; η at F = 0 from the cubic Hermite interpolant of the last two points |
+| `fold` | the root has an imaginary part above 1e-3 of its distance to the third root at a step of 1e-9 of the distance travelled (label `COMPLEX`) |
+| `regular` / `floor` | η = 1e-6 reached; p = ηF′ at 1e-2, 1e-4, 1e-6: p(1e-6)/p(1e-4) within 10% of 1 is `floor`, at most 0.05 is `regular` (a regular crossing of η = 0), else `floor?` |
+| `other:…` | `TINYSTEP` or `STEPLIMIT`; reported, not interpreted |
+
+  Every `a3->0` end with a vertical tangent also gets the crate's walker as an independent check (12.3). A `regular` end is reported with its (F_∞, C).
+  Where a record has y_∞ = 0 the C¹ rule of the issue applies and the record is stopped.
+
+### 12.2 Controls, mutations, pass rules
+
+Controls run first through the same code path (`--controls`), then each mutation against the controls it targets
+(`--controls --mutate=NAME --only=…`). A mutation passes when at least one of its targets fails; a control that fails
+unmutated stops the work until the cause is known, and no tolerance is changed to make one pass.
+
+| control | what | pass rule |
+|---|---|---|
+| a1 … a3 | #185's three points ((1.5, 3000), (2, 3000), (−2, −3000)) through the classifier, twice each: from #185's own approach (`conical_global walk … 30 1e-32 0.5`) and from the offgrid walk | #185's approach: η_κ − η* within 1e-4 (relative) of 3.62378e-9 and 9.76452e-9, y_∞ within 1e-5 of 1.95064e-5, ±4.39187e-5, ratio within 2e-5 of 1.00017, 1.00022, F″ within 1e-6 of −5607.753422, ∓4547.849256; offgrid approach: the same y_∞, ratio, F″, and η_κ within 1e-8 of the one from #185's approach |
+| b1 | planted crossing: N_p = N − R with R(η, F) = N(η, F, G, X), G = η/(2F) + A + B(η)κ, A B = c², A = 1e-6, so that y = A + Bκ exactly (X = G_η + G_F G); starts at κ ≈ −1000 κ_z and crosses the curve at η = 1.5 | class `crossing`; y_∞/A − 1 and F″/F″_planted − 1 within 1e-5; gate 1e-8 |
+| b2 | planted log end: the same N_p with G = η/(2F) + 1e3 κ (y_∞ = 0), start at \|κ\| = 1e-12 | class `other`, fail exactly `y0`; F″ equal to the planted one within 1e-5 |
+| c1 | planted tangency: N = x³/3 + ηx − F′, solution F = Cη²/2 + C³η/3 + F₀, F″ = C, tangent to the discriminant at η = −C² (C = 1, F₀ = 0.3), continued from η = 0 to −3 | F, F′, F″ within 1e-9 of the analytic branch; no rejected stage; the smallest root gap is printed |
+| c2 | the real tangency of (1.5, 3000): the continuation of its flow | label `a3->0`, vertical, exponent p of x ∝ F′^p equal to 3 within 0.01; the crate's `walkstate` from the state 100 d₀ below the crossing reports an `a3->0` singularity within 1e-9 (relative) of η_e |
+| d1 | planted regular crossing of η = 0 (the Clairaut tangency run to 1e-6) | label `regular` |
+| d2 | planted log floor (x + F′/η)(x² + 1), F = 2 ln η | label `floor`, p-ratio within 10% of 1 |
+| d3, d4 | planted vertical tangent (x + 2F′³)(x² + 1), F = F₁ + √(η − 1): F₁ = √2 (on the curve), F₁ = 3 (off it) | `a3->0` and `turn`; η_e and F_e within 1e-9 of (1, F₁) |
+| d5 | planted F → 0: the Clairaut branch with F₀ = 0.05, exact zero at η = −1/3 + √(1/9 − 2F₀) | label `F->0`, η_zero within 1e-3 |
+| d6 | planted fold ((x − 2)² − (η − 1))(x + 10) from η = 1.5, F″ on the branch x = 2 + √(η − 1) | label `fold`, η_end within 2e-4 of 1 |
+
+| mutation | change | targets |
+|---|---|---|
+| `cross-root` | the flow follows the finite root w = −a₃a₀/a₁ (#185) | b1 (the a-controls also fail, but a mutated flow runs to its step cap and costs 3 min each) |
+| `pred-scale` | the prediction c√κ_z × 1.003 | a1 … a3, b1 |
+| `gate-shift` | the record's η* + 1e-6 | a1 … a3, b1 |
+| `old-root` | the continuation takes the largest real root, not the nearest | c1 |
+| `floor-p` | p = F′ instead of ηF′ | d1, d2 |
+| `fold-blind` | the imaginary-part bound 1e-3 → 1e9 | d6 |
+
+### 12.3 Independent checks, and what is shared
+
+- The classification (flow, y_∞, ratio, F″) shares with #185 the coefficients of N, the root solver `wroot` and the variable
+  κ; it shares nothing with the crate. Its two step sizes share the method.
+- The end of a continuation is checked against the crate's `conical_global walkstate` (Taylor series in double-double,
+  no part of this module), started from the state 100 d₀ below the crossing: the label must be `a3->0` and its η* within 1e-9 of
+  η_e. The two rtol runs must give the same label and η_e, F_e within 1e-9. The crate shares only the start state.
+- The records come from #183's crate walk; the gate compares this module's η_κ with it.
+
+### 12.4 Changes made while building the controls (before the run of record)
+
+- The first draft of a1 … a3 compared η_κ − η* to #185's value within 1e-3 and failed at 1.1e-2. The offgrid walk and
+  #185's `walk … 30 1e-32 0.5` end in states that differ at 1e-11 in η_κ (the offset η_κ − η* is 3.6e-9), so each point now runs
+  from both approaches, #185's against #185's numbers and the offgrid one against the gate.
+- The planted log end started at κ = −1e-6 and failed: the planted regular root (F″ = X_G ≈ 1500) and the escaping root
+  collided in the root tracking. It starts at |κ| = 1e-12, where the escaping roots (about 5e5) stay far from X_G.
+- A second integration of the continuation, on the system (F, F′, F″)′ with F‴ from the derivative of N, was dropped as an independent
+  check: it needed 9737 steps for 4 d₀ at rtol 1e-12 and cannot run planted polynomials. The crate's walker replaces it.
+- d5's linear extrapolation of the zero of F missed the exact one by 0.002; it is the Hermite interpolant now. d6's first polynomial
+  had a double root at x = 0 and divided by it; it is shifted. Mutated flows stop after 8000 steps (three pilot records took 1276 … 5271 steps) and mutated continuations after 120 s.
+
+### 12.5 Commands
+
+From `notes/warp`, with Python 3.14, mpmath 1.3.0 and sympy 1.14.0 (`requirements.txt`) and the crate built (`cargo build --release` in `conical_global`):
+
+    python3 conical_kappa_ends.py --select=<negative-mass-raw>/I183-rpi5                          # the 126 records
+    python3 conical_kappa_ends.py --controls                                                      # a1 … d6
+    python3 conical_kappa_ends.py --controls --mutate=cross-root --only=a,b                       # one mutation on its targets
+    python3 conical_kappa_ends.py --run=<rows>.jsonl [--range=i:j] [--only=F_inf:C,…]             # one line per record, resumes
+    python3 conical_kappa_ends.py --table=<rows>.jsonl[,…]                                        # the tables of Results
+
+The run of record is a detached process per machine thread at `nice -n 19`, `OMP_NUM_THREADS=1`, `RAYON_NUM_THREADS=1`.
