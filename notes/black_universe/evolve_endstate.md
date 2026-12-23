@@ -1,0 +1,131 @@
+# The end state on the A > A\* side of #217's black universes: design (#241)
+
+Design note, written before the build. #217's code is [evolve.py](evolve.py), [evolve_potential.py](evolve_potential.py) and
+[dn.py](../wormhole_evolution/dn.py), all imported unchanged; its findings are in [evolution.md](evolution.md). The new script is
+`evolve_endstate.py`. Development scripts and logs: negative-mass-raw `I241-rpi5/dev`. Status words as in AGENTS.md. No run of
+record exists. **The criteria below were written after development runs** at c = −1.5 and −1, so they are not blind to what
+those runs showed (§0).
+
+Notation: ds² = −2e^{−f}dx⁺dx⁻ + r²dΩ². A row is x⁻ = const (an outgoing ray), a column is x⁺ = const (an ingoing ray).
+M = (r/2)(1 − (∇r)²), (∇r)² = −2e^f r₊r₋. ψ = φ/√2.
+
+## 0. What development found, and what it changes
+
+1. **#217's gauge cannot reach the late state.** In the tortoise gauge every row x⁻ → ∞ tends to the event ρ = ρ_h on the
+   initial ingoing ray. At c = −1.5, A − A\* = 1e-4, the late state sits on rows that start behind it, down to
+   ρ\* = ρ_h − 1.05e-3. Keeping r₋ in #217's gauge is therefore not enough: the gauge must continue past the member's horizon.
+   This differs from the issue's premise and from #217's recommended task 5.
+2. **The late state found in development is not static.** The smallest r on a column grows about as 0.7 x⁺:
+
+   | min r on the column x⁺ = | 10 | 20 | 40 | 60 | 80 | 100 | 119.5 |
+   |---|---|---|---|---|---|---|---|
+   | c = −1.5, h = 0.01 | 1.21 | 5.38 | 18.42 | 32.13 | 46.01 | 59.96 | 73.60 |
+   | c = −1, h = 0.02 | 1.82 | 7.54 | 21.08 | 34.96 | | | |
+
+   Behind that minimum q = (∇r)²/r² → −2c and φ → −π/√2 at large x⁻: the de Sitter values of §1.
+
+## 1. Candidate end states
+
+**Potential** ([BF06] (14), `evolve_potential.py`): V = −c(3 − 2cos²ψ) − K(3 sinψ cosψ + ψ(3 − 2cos²ψ)), K = −2c/π.
+dV/dψ factors as 4c cosψ [(2/π)(cosψ + ψ sinψ) − sinψ], so the critical points are cos ψ = 0 and ψ = π/2 − θ with
+tan θ = θ. In −π/2 ≤ ψ ≤ π/2 only ψ = ±π/2 remain: V(π/2) = 0 (the flat end) and V(−π/2) = −6c > 0. The other critical
+points lie outside that range; the runs report the range of φ, and a φ outside it reopens this list.
+
+**Static solutions.** For a static metric the null constraint gives r″ = r φ′²/2 ≥ 0 in the gauge g_tt g_ρρ = −1.
+So r has at most one minimum, and **a static solution has the same minimum of r on every ingoing ray that crosses it**, and
+the same M(r) and φ(r) on each side of the minimum. This holds for any static solution of this V, in closed form or not.
+
+| candidate | φ | M(r) | min r on a column | λ = r cos ψ on a column | expansion as r → ∞ |
+|---|---|---|---|---|---|
+| Schwarzschild | π/√2 | constant | none | 0 | none, M/r → 0 |
+| Schwarzschild–de Sitter (de Sitter at M₀ = 0; Nariai, r = 1/√(−6c)) | −π/√2 | M₀ + H²r³/2 | none | 0 | H² = V/3 = −2c |
+| [BF06] family with throat b (same V; other c, c′ = cb²; ADM mass mb³) | √2 arctan ρ | (r/2)(1 − (A(ρ) + 1/b² − 1) b²ρ²/(1+ρ²)), r = b√(1+ρ²) | b, constant | b, constant | interior → −cr³ + cb²r, H² = −2c |
+| other static solutions with varying φ (not in closed form) | varies | a function of r on each side | constant | | |
+| **not static:** #269's exact family, r = λ(v)√(1+ρ²), λ² = 1 + βe^{Kv} | √2 arctan ρ | [exact_mode.md](exact_mode.md) | λ(v), grows as e^{Kv/2} | λ(v), constant | q = (∇r)²/r² → −H² |
+
+A(ρ) is the member's A. On the exterior of an asymptotically flat solution r₊ → 1/√2, M/r → 0, φ → π/√2. In a
+de Sitter region M/r → H²r²/2 and q → −V/3. r₋ changes sign at the minimum of r on a column.
+
+At c = −1 the horizon sits at the throat (ρ_h = 0) and #212 has no mode. The growth #217 ran there is the horizon sector's
+(#232, rate κ). The data are still #217's δ̂ at c = −1, so the run says where that family goes, not where a mode of the
+c = −1 member goes.
+
+## 2. The gauge
+
+A relabeling of x⁻ only, so the equations and the kernel (`evolve.row_step`) are unchanged.
+
+- **Initial ingoing ray** (x⁺ = 0): ρ(x⁻) = ρ_t + k(ρ_tort(x⁻) − ρ_h), k = (ρ_c − ρ_t)/(ρ_c − ρ_h), f = f_tort(x⁻) − ln k.
+  Here ρ_tort, f_tort are the member's tortoise ray and ρ_t < ρ_h is where the ray ends as x⁻ → ∞. The initial outgoing ray
+  takes f − ln k too.
+- **Perturbation.** A δ̂ is a function of ρ. Below ρ_h it is continued by a cubic fitted on 3e-4 < ρ − ρ_h < 3e-2. The
+  continuation covers only ρ_h − ρ_t ≈ 1e-3. #217's data do not fix the solution there; the continuation is a choice (K3).
+- **ρ_t = ρ\*** by bisection: a ρ_t for which some row ends by r > r_max = 1e5 is too low. r → ∞ at finite x⁻ in a
+  de Sitter region, so ρ\* puts the last outgoing ray of the grid next to that boundary.
+- **The δ̂ extraction** is #217's (`extract_mode`, |Y| = 2e-4, t > 6) with X = 145, so δ̂ on the outgoing ray covers the
+  whole grid x⁺ ≤ 120. A\*ₕ is read from negative-mass-raw `I217-mac/runs/c*_h*/summary.json`.
+- **Cuts.** Excision r < 0.05 and r > r_max. #217's cut on f is off.
+
+## 3. Runs
+
+| what | values |
+|---|---|
+| members | c = −1.5, −1 |
+| A − A\*ₕ | 1e-5, 1e-4, 1e-3 (the floor is 2e-8 to 3e-8) |
+| h | 0.01 and 0.005 everywhere; 0.02 also at 1e-4, for the order |
+| grid | x⁺ ≤ 120, x⁻ ≤ 25 |
+| slices | columns x⁺ = 40, 80, 119.5; they meet #217's diagonal near t = √2 x⁺ = 57, 113, 169 |
+
+**Pilot:** c = −1.5, h = 0.005, A − A\* = 1e-4. It stops with a non-zero exit if the bisection has no bracket, if a cell of a
+recorded column is not finite before the column's cut, or after 3 h of wall time.
+
+## 4. The comparison and the verdicts
+
+M(r) on a slice is taken on both sides of the minimum of r, at cell centers. d = |M/M_cand − 1| at the same r and the same
+side.
+
+- **Match.** A candidate matches a slice iff max d over the whole column (x⁻ from 0 to 25 or to the cut) is ≤ 1e-3, at both
+  finest h. Its free constants (b; M₀) are those that minimize max d.
+- **Shown not to match.** The best candidate's max d is > 1e-3, and M at equal r differs between h = 0.01 and 0.005 by at
+  most a tenth of that. Otherwise the verdict is *undecided*.
+- **No static solution at all.** Two slices give a minimum of r that differs by more than 1e-3, or M at equal r and side
+  differs by more than 1e-3, with the same resolution condition.
+- **Parts of a slice** are reported beside the verdict and do not change it: the largest x⁻ (and r) to which the member
+  (b = 1) holds to 1e-3 from the initial ray, and the smallest r beyond which de Sitter (M₀ fitted) holds to 1e-3.
+- **What the state does** is reported as min r against x⁺, 2M/r, r₊, r₋, q against −V/3, λ along a column, and #217's
+  diagonal values (M = 0.45, 0.38, 0.36 and r = 3.8, 8.1, 12.8 at t = 20, 30, 40) at the same events.
+
+## 5. Controls, run first
+
+Each exits non-zero when it fails. `--mutate=` must make the named check fail.
+
+| id | check | pass | mutation that must fire it |
+|---|---|---|---|
+| S1 | sympy: dV/dψ's factorization; the [BF06] family with b in the three evolution equations and both constraints | exact zero or < 1e-30 at 30 digits | `Kpot` (K × 1.01) |
+| K0 | δ̂ with X = 145 equals δ̂ with X = 75 on the common part | bit for bit | `yext` (Y = 4e-4) |
+| K1 | with ρ_t = ρ_h the data and the evolution equal #217's `mode_rays` + `rows_iter` on x⁺, x⁻ ≤ 25 | bit for bit | `shift` (ρ_t = ρ_h − 1e-12) |
+| K2 | the ρ\* run against #217's gauge at the same events, x⁺, x⁻₂₁₇ ∈ {5, 10, 20}: r, φ, M | ≤ 1e-4 at h = 0.01, and falls by ≥ 3 from h = 0.02 | `nolnk` |
+| K3 | cubic against quadratic continuation below ρ_h: min r and M on the slices | differ by ≤ 1e-3 | `cont_jump` |
+| R0 | r₋ is kept: the roundoff bound r e^f \|r₊\| ulp(r)/h on M, over M, at every recorded point | ≤ 1e-4 | `gauge217` (ρ_t = ρ_h to x⁻ = 50) |
+| R1 | the null constraint C₋₋, which the kernel does not use, on the slices: median relative residual in x⁻ bands [0, 8), [8, 14), [14, 20), [20, 25) | falls by ≥ 3 from h = 0.01 to 0.005 | `Vp_sign` |
+| P1 | planted static member at c = −1.5 and −1: A = A\*ₕ, columns x⁺ = 6, 8, both sides, through the whole comparison | member matches, fitted b = 1 to 1e-3, the two columns read as static | `pot101` (c, K × 1.01 in the kernel) |
+| P2 | planted member of another c: the family with b = 1.2 (c′ = 1.44c), evolved from its own tortoise rays | fitted b = 1.2 to 1e-3, b = 1 does not match | `b1` (b held at 1) |
+| P3 | planted non-static: #269's data at c = −1.5, β = +0.05 ([planted_family.py](planted_family.py)), columns x⁺ = 1, 2 | min r = λ(√2 x⁺) to 1e-3, and the two columns read as not static | `beta0` |
+
+P3's later columns lie wholly at ρ < 0 and hold no minimum of r. The planted static member is read on x⁺ ≤ 8 because the
+member is unstable and truncation seeds its departure near x⁺ = 10. In development P1 gave d ≤ 2.6e-5 at x⁺ = 8, and
+`pot101` and `nolnk` gave 3.6e-2 and 3.8e-3 on the exterior. K2 gave 3.2e-6 at h = 0.01, falling by 4.1 from h = 0.02, and
+0.25 with `nolnk`. The R0 bound was below 1e-8 and R1 fell by about 4 from h = 0.02 to 0.01. P2 and P3 have not been run.
+
+A control that fails on real data stops the work until the cause is known.
+
+## 6. Cost
+
+One core, nice 10. A case is the bisection for ρ\* (about 48 evolutions) and the recorded run: about 2 min at h = 0.02,
+9 min at h = 0.01 and 35 min at h = 0.005, from development at X = 75. The twelve runs of §3 and the two at h = 0.02 take
+about 4.5 h.
+
+## 7. Output
+
+`evolve_endstate_output.txt` holds every check line and the result table (c, A − A\*, h, x⁺ and t of the slice, best
+candidate, max d, its r range, verdict). Raw columns, logs and graphs go to negative-mass-raw `I241-rpi5`. Every evolution
+result is *numerical evidence*; S1 is *checked symbolically*.
