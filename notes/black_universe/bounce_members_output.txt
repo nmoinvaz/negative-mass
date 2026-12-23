@@ -1,0 +1,391 @@
+# Output of bounce_members.py of record, assembled from negative-mass-raw/I238-negative-mass-sprite2 (logs/). Code: notes/black_universe/bounce_members.py in the worktree of main at ac89af8 (imports bounce.py, unchanged).
+# The 112 count runs (results/*.json) were run with an earlier state of bounce_members.py that lacked the commands spectralx, direct, the S11 check and the count options --wlo/--whi/--nW; the counting code was not changed. Two files of results_fine_* hold the fine scans.
+# Sections in order: members, check, planted (first attempts then reruns), count-level and #223 controls, C1, S6 (declared grids), S6x (amendment A1), fine scan and direct (amendments A6, A7), report.
+
+## bounce_members.py members   (members.log)
+Counted members (design 0.2): id, class, x_h, kappa = A'(x_h)/2, p, B(-inf) = -pi p (BBS)
+R_m1_Q0.3        black hole, outermost horizon; x_h = 1.678654; kappa = 0.214659  m = 1  Q = 0.3  R_+ = 1.953939
+R_m1_Q0.6        black hole, outermost horizon; x_h = 1.496663; kappa = 0.205304  m = 1  Q = 0.6  R_+ = 1.800000
+R_m1_Q0.9        black hole, outermost horizon; x_h = 1.030427; kappa = 0.151716  m = 1  Q = 0.9  R_+ = 1.435890
+R_m2_Q1          black hole, outermost horizon; x_h = 3.595581; kappa = 0.119808  m = 2  Q = 1  R_+ = 3.732051
+R_m2_Q1.7        black hole, outermost horizon; x_h = 2.885180; kappa = 0.106761  m = 2  Q = 1.7  R_+ = 3.053565
+R_m2_Q1.85       black hole, outermost horizon; x_h = 2.572399; kappa = 0.092986  m = 2  Q = 1.85  R_+ = 2.759934
+R_m2_Q1.95       black hole, outermost horizon; x_h = 2.230502; kappa = 0.067868  m = 2  Q = 1.95  R_+ = 2.444410
+R_m0.3_Q0.1      wormhole (no horizon, throat in the static region); x_h = -; kappa = -  m = 0.3  Q = 0.1  R_+ = nan
+R_m0.3_Q0.25     wormhole (no horizon, throat in the static region); x_h = -; kappa = -  m = 0.3  Q = 0.25  R_+ = nan
+R_m0.3_Q0.6      wormhole (no horizon, throat in the static region); x_h = -; kappa = -  m = 0.3  Q = 0.6  R_+ = nan
+R_m0_Q0.5        wormhole (no horizon, throat in the static region); x_h = -; kappa = -  m = 0  Q = 0.5  R_+ = nan
+R_m0_Q1.5        wormhole (no horizon, throat in the static region); x_h = -; kappa = -  m = 0  Q = 1.5  R_+ = nan
+P0_q0.3          wormhole (no horizon, throat in the static region); x_h = -; kappa = -  p = +0.00000  B(-inf) = -0.00000  m = 0.094248  q = 0.300000
+P0_q0.5          wormhole (no horizon, throat in the static region); x_h = -; kappa = -  p = +0.00000  B(-inf) = -0.00000  m = 0.261799  q = 0.500000
+P0_q0.7          wormhole (no horizon, throat in the static region); x_h = -; kappa = -  p = +0.00000  B(-inf) = -0.00000  m = 0.513127  q = 0.700000
+P0_q0.77         wormhole (no horizon, throat in the static region); x_h = -; kappa = -  p = +0.00000  B(-inf) = -0.00000  m = 0.620883  q = 0.770000
+P0_q0.82         wormhole (no horizon, throat in the static region); x_h = -; kappa = -  p = +0.00000  B(-inf) = -0.00000  m = 0.704136  q = 0.820000
+P0_q0.85         black hole, outermost horizon; x_h = 0.416045; kappa = 0.130989  p = +0.00000  B(-inf) = -0.00000  m = 0.756600  q = 0.850000
+P0_q0.9          black hole, outermost horizon; x_h = 0.768646; kappa = 0.184173  p = +0.00000  B(-inf) = -0.00000  m = 0.848230  q = 0.900000
+P0_q1            black hole, outermost horizon; x_h = 1.313973; kappa = 0.193120  p = +0.00000  B(-inf) = -0.00000  m = 1.047198  q = 1.000000
+P0_q1.2          black hole, outermost horizon; x_h = 2.359113; kappa = 0.153853  p = +0.00000  B(-inf) = -0.00000  m = 1.507964  q = 1.200000
+N_m1_p-0.02      black hole, outermost horizon; x_h = 1.186848; kappa = 0.193898  p = -0.02000  B(-inf) = +0.06283  m = 1.000000  q = 0.980457
+N_m1_p-0.1       black hole, outermost horizon; x_h = 1.151488; kappa = 0.187986  p = -0.10000  B(-inf) = +0.31416  m = 1.000000  q = 0.993358
+N_m1_p-0.25      black hole, outermost horizon; x_h = 1.076452; kappa = 0.173569  p = -0.25000  B(-inf) = +0.78540  m = 1.000000  q = 1.017107
+N_m1_p-0.5       black hole, outermost horizon; x_h = 0.902312; kappa = 0.128636  p = -0.50000  B(-inf) = +1.57080  m = 1.000000  q = 1.055502
+N_m2_p-0.1       black hole, outermost horizon; x_h = 3.385392; kappa = 0.120315  p = -0.10000  B(-inf) = +0.31416  m = 2.000000  q = 1.393445
+N_m2_p-1         black hole, outermost horizon; x_h = 3.282748; kappa = 0.118843  p = -1.00000  B(-inf) = +3.14159  m = 2.000000  q = 1.492705
+N_m0.725_p-0.004 black hole, outermost horizon; x_h = 0.188211; kappa = 0.063602  p = -0.00400  B(-inf) = +0.01257  m = 0.725000  q = 0.832825
+P0 critical charge: q_c = (pi^2/4 - 1)^(-1/2) = 0.8255161610, m_c = pi q_c^2/3 = 0.7136409745: horizon at the throat (rho_h = 0), NOT COUNTED
+RN-SV rho_h = 0 at Q^2 = 2m - 1 (A(0) = 0): the outermost horizon is at the throat for 1/2 <= m <= 1 (R_+ = 1; double at m = 1, Q = 1); for m > 1 it is the inner horizon R_- = 1 and the outer region is counted
+members not counted / flagged: 0
+exit status 0
+
+## bounce_members.py check   (check.log)
+PASS  S1R background (sympy, closed form of the RN-SV source): RN R'' + eps phi'^2 R/2: residual 0
+PASS  S1R background (sympy, closed form of the RN-SV source): RN A'' - [(A (R^2)'' - 2)/R^2 - R Lam_R]: residual 0
+PASS  S1R background (sympy, closed form of the RN-SV source): RN V + Lam + (R/2) Lam_R + (A' R^2)'/(2 R^2): residual 0
+PASS  S1R background (sympy, closed form of the RN-SV source): RN V_phi - eps (A phi'' + 2 A phi' R'/R + A' phi'): residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (i) T00 = G (sign of the A' r r' term / overall sign as derived): residual 0
+DISC  S1R [BW22] printed form against the Einstein tensor: (i) T00 general form as printed minus G: differs, residual 2*Derivative(A(x), x)*Derivative(r(x), x)/r(x)
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (i) T11 = G (sign of the A' r r' term / overall sign as derived): residual 0
+DISC  S1R [BW22] printed form against the Einstein tensor: (i) T11 general form as printed minus G: differs, residual 2*(A(x)*Derivative(r(x), x)**2 + r(x)*Derivative(A(x), x)*Derivative(r(x), x) - 1)/r(x)**2
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (i) T22 = G (sign of the A' r r' term / overall sign as derived): residual 0
+DISC  S1R [BW22] printed form against the Einstein tensor: (i) T22 general form as printed minus G: agrees
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (i) T^t_t - T^x_x = -2 A r''/r: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (ii) dR/dx = x/R in z: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (ii) (T00) printed evaluated = G^t_t: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (ii) (T22) printed evaluated = G^th_th: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (ii) rho + P_perp = 3 m/r^5 - 2 Q^2 (1 - x^2)/r^6 = T^t_t - T^th_th: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (ii) (T11) evaluated with 1/r^6 = G^x_x: residual 0
+DISC  S1R [BW22] printed form against the Einstein tensor: (ii) (T11) evaluated as printed (1/r^4) minus G^x_x: differs, residual 4*z**2*(Q**2*z**8 - 4*Q**2*z**6 + 6*Q**2*z**4 - 4*Q**2*z**2 + Q**2 + z**8 - 2*z**4 + 1)/(z**12 + 6*z**10 + 15*z**8 + 20*z**6 + 15*z**4 + 6*z**2 + 1)
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (iii) (L-fin) F form at F = 2 q^2/r^4 equals the x form: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (iii) (V-fin) phi form (cos(arctan x)) equals the x form: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (iii) T^t_t[phi] + T^t_t[F] = G^t_t: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (iii) T^x_x[phi] + T^x_x[F] = G^x_x: residual 0
+PASS  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (iii) T^th_th[phi] + T^th_th[F] = G^th_th: residual 0
+      elapsed 4 s
+PASS  S2R float64 backgrounds of R, P0, N (A, A', A/z, low-stage series, P0 even form) against mpmath 40 digits: max scaled difference 9.305e-13 (declared <= 1e-11)
+PASS  S3R horizons: R R_+, x_h, A'(x_h); P0 q_c double zero at the throat; B(-inf) = -pi p: max abs difference 8.265e-40 (declared <= 1e-30)
+PASS  S1P P0 evenness and B at infinity (sympy): B(x) - B(-x) at p = 0, m = pi q^2/3 (printed (2/3) pi q^2 under sym_printed): 0
+PASS  S1P P0 evenness and B at infinity (sympy): B(+inf): 0
+PASS  S1P P0 evenness and B at infinity (sympy): B(-inf) + pi p (general p): 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): Maxwell eq nu = 0 on E = -Qe e^{nu+lam}/r^2: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): Maxwell eq nu = 1 on E = -Qe e^{nu+lam}/r^2: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): Maxwell eq nu = 2 on E = -Qe e^{nu+lam}/r^2: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): Maxwell eq nu = 3 on E = -Qe e^{nu+lam}/r^2: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): Gauss law: the nu = t component is sin(th) d_x(e^{-nu-lam} r^2 E): residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): the nu = x component is -sin(th) d_t(e^{-nu-lam} r^2 E): residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): T^t_t + Qe^2/r^4: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): T^x_x + Qe^2/r^4: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): T^th_th - Qe^2/r^4: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): T^ph_ph - Qe^2/r^4: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): T^t_x: residual 0
+PASS  S10 electric Maxwell field on the perturbed metric (sympy): T^x_t: residual 0
+PASS  S11 throat contour: no zero of A inside the upper half disk bounded by [-d, d] and the arc: R_m0.3_Q0.1: radius 0.3, zeros inside 0, min |A| on the boundary 0.3820
+PASS  S11 throat contour: no zero of A inside the upper half disk bounded by [-d, d] and the arc: R_m0.3_Q0.25: radius 0.3, zeros inside 0, min |A| on the boundary 0.4397
+PASS  S11 throat contour: no zero of A inside the upper half disk bounded by [-d, d] and the arc: R_m0.3_Q0.6: radius 0.3, zeros inside 0, min |A| on the boundary 0.7556
+PASS  S11 throat contour: no zero of A inside the upper half disk bounded by [-d, d] and the arc: R_m0_Q0.5: radius 0.3, zeros inside 0, min |A| on the boundary 1.2294
+PASS  S11 throat contour: no zero of A inside the upper half disk bounded by [-d, d] and the arc: R_m0_Q1.5: radius 0.3, zeros inside 0, min |A| on the boundary 3.0642
+PASS  S11 throat contour: no zero of A inside the upper half disk bounded by [-d, d] and the arc: P0_q0.3: radius 0.3, zeros inside 0, min |A| on the boundary 0.8634
+PASS  S11 throat contour: no zero of A inside the upper half disk bounded by [-d, d] and the arc: P0_q0.5: radius 0.3, zeros inside 0, min |A| on the boundary 0.6204
+PASS  S11 throat contour: no zero of A inside the upper half disk bounded by [-d, d] and the arc: P0_q0.7: radius 0.3, zeros inside 0, min |A| on the boundary 0.2561
+PASS  S11 throat contour: no zero of A inside the upper half disk bounded by [-d, d] and the arc: P0_q0.77: radius 0.3, zeros inside 0, min |A| on the boundary 0.0998
+DISC  S11 throat contour: P0_q0.82: 1 zero(s) of A inside the upper half disk of radius 0.3 (min |A| on the boundary 0.0133): the shooting count of the declared run is not valid
+PASS  S11 throat contour: no zero of A inside the upper half disk bounded by [-d, d] and the arc: P0_q0.82@d0.1: radius 0.1, zeros inside 0, min |A| on the boundary 0.0097
+      elapsed 8 s
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): background (0, 0): 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): background (0, 1): 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): background (1, 1): 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): background (2, 2): 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): background S: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): G1 t-rho equation solved for delta lambda: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): G1 (0, 0) residual after the master equation: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): G1 (1, 1) residual after the master equation: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): BK t-rho equation solved for delta lambda: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): BK (0, 0) residual after the master equation: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): BK (1, 1) residual after the master equation: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): (41) with V -> V + Lambda: A*Ut - rhs, eps = -1: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)):   ... eps = +1: 0
+PASS  S4R linearized equations (bounce.derive_master, generic A, R, phi0, Lambda(R)): gauge map F = -phi0' Y/R' residual: 0
+      elapsed 47 s
+PASS  S4R family coefficients vs generic derived equation (mpmath 30 digits, R m = 1, Q = 3/5): max abs difference 2.593e-29 (declared <= 1e-25)
+PASS  S4R family coefficients vs generic derived equation (mpmath 30 digits, R m = 2, Q = 37/20): max abs difference 1.381e-29 (declared <= 1e-25)
+PASS  S4R family coefficients vs generic derived equation (mpmath 30 digits, R m = 3/10, Q = 1/4): max abs difference 7.889e-31 (declared <= 1e-25)
+PASS  S4R family coefficients vs generic derived equation (mpmath 30 digits, R m = 0, Q = 3/2): max abs difference 7.889e-31 (declared <= 1e-25)
+PASS  S4R class Vhat against A Ut + R_x*x*/R of the delta R = 0 gauge (R m = 1, Q = 3/5): max relative difference 1.307e-15 (declared <= 1e-11)
+PASS  S4R class Vhat against A Ut + R_x*x*/R of the delta R = 0 gauge (R m = 2, Q = 37/20): max relative difference 1.173e-14 (declared <= 1e-11)
+PASS  S4R class Vhat against A Ut + R_x*x*/R of the delta R = 0 gauge (R m = 3/10, Q = 1/4): max relative difference 7.420e-16 (declared <= 1e-11)
+PASS  S4R class Vhat against A Ut + R_x*x*/R of the delta R = 0 gauge (R m = 0, Q = 3/2): max relative difference 5.262e-16 (declared <= 1e-11)
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS R'' + eps phi'^2 R/2: residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS A'' - [(A (R^2)'' - 2)/R^2 - R Lam_R]: residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS V + Lam + (R/2) Lam_R + (A' R^2)'/(2 R^2): residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS V_phi - eps (A phi'' + 2 A phi' R'/R + A' phi'): residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS printed (8) 2 (A r^2 phi')' - eps r^2 dV/dphi: residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS printed (9) (A' r^2)' + 2 r^2 V - 2 q^2/r^2: residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS printed (10) r''/r + eps phi'^2: residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS printed (11) A (r^2)'' - r^2 A'' - 2 + 4 q^2/r^2: residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS printed (12) -1 + A' r r' + A r'^2 - r^2 (eps A phi'^2 - V) + q^2/r^2: residual 0
+PASS  S1 [bounce.py] BBS closed forms, symbolic in (m, q), hence valid at p <= 0: BBS printed (15) B' - 2 (p - x + 2 q^2 atan x)/(1+x^2)^2: residual 0
+PASS  S8 [bounce.py] Vhat of u = Y/x against the delta R = 0 gauge, BBS m = 1.0, q = 1 (p < 0): max abs difference 8.224e-29 (declared <= 1e-25)
+PASS  S5 [bounce.py] family coefficients against the generic equation, BBS m = 1.0, q = 1 (p < 0): max abs difference 8.875e-31 (declared <= 1e-25)
+PASS  S8 [bounce.py] Vhat of u = Y/x against the delta R = 0 gauge, BBS m = 2.0, q = 3/2 (p < 0): max abs difference 4.796e-28 (declared <= 1e-25)
+PASS  S5 [bounce.py] family coefficients against the generic equation, BBS m = 2.0, q = 3/2 (p < 0): max abs difference 7.889e-31 (declared <= 1e-25)
+      elapsed 53 s
+exit status 0
+
+## bounce_members.py planted PL1_R1 PL3_R1 PL2_m0_R1 PL2_m0.3_R1   [first attempt: the PL2 FAIL lines are the parser slip of A4 (roots agree); PL1_R1 and PL3_R1 stand]   (planted_A.firstattempt.log)
+PASS  PL1_R1: S_m1 R1 main: roots [0.17745354589737142] expected [0.1774535459] (bounce_output.txt), Sturm 2 expected 2, tolerance 1e-06; 10 s
+PASS  PL3_R1: horizonless P0 class at q = 0 (Ellis) R1: roots [1.1819697263496256] expected [1.1819697265] (S_m0), tolerance 1e-06, kind twoend; 71 s
+FAIL  PL2_m0_R1: R (Q = 0) m = 0 R1: roots [1.1819697263496218] expected [1.1819697265] from S_m0 (bounce_output.txt), tolerance 1e-06, Sturm None (stored 1); 18 s
+FAIL  PL2_m0.3_R1: R (Q = 0) m = 0.3 R1: roots [] expected [] from S_m0.3 (bounce_output.txt), tolerance 1e-06, Sturm None (stored 0); 15 s
+exit status 1
+
+## bounce_members.py planted PL4_R1 PL2_m0.4_R1 PL2_m1_R1 PL1_low   [first attempt: PL4_R1, PL2_m1_R1, PL1_low stand; PL2_m0.4_R1 FAIL is the parser slip]   (planted_B.firstattempt.log)
+PASS  PL4_R1: B1_q0.5 through the dispatcher R1: roots [0.006658473332339765, 0.2860120305989169] expected [0.0066584736, 0.2860120306], Sturm 2 expected 2, tolerance 1e-06; 38 s
+FAIL  PL2_m0.4_R1: R (Q = 0) m = 0.4 R1: roots [0.010740146457933296] expected [0.0107401464] from S_m0.4 (bounce_output.txt), tolerance 1e-06, Sturm None (stored 1); 20 s
+PASS  PL2_m1_R1: R (Q = 0) m = 1 R1: roots [0.17745354589737133] expected [0.1774535459] from S_m1 (bounce_output.txt), tolerance 1e-06, Sturm 2 (stored 2); 15 s
+PASS  PL1_low: S_m1 R2 low: roots [0.00010558084293694559] expected [0.0001055808] (bounce_output.txt), Sturm 2 expected 2, tolerance 1e-05; 18 s
+exit status 1
+
+## bounce_members.py planted PL2_m0_R1 PL2_m0.3_R1 PL2_m0.4_R1 PL2_m1_R1 PL4_R1   [rerun after the parser fix]   (planted_C.log)
+PASS  PL2_m0_R1: R (Q = 0) m = 0 R1: roots [1.1819697263496218] expected [1.1819697265] from S_m0 (bounce_output.txt), tolerance 1e-06, Sturm None (stored None); 16 s
+PASS  PL2_m0.3_R1: R (Q = 0) m = 0.3 R1: roots [] expected [] from S_m0.3 (bounce_output.txt), tolerance 1e-06, Sturm None (stored None); 15 s
+PASS  PL2_m0.4_R1: R (Q = 0) m = 0.4 R1: roots [0.010740146457933296] expected [0.0107401464] from S_m0.4 (bounce_output.txt), tolerance 1e-06, Sturm None (stored None); 17 s
+PASS  PL2_m1_R1: R (Q = 0) m = 1 R1: roots [0.17745354589737133] expected [0.1774535459] from S_m1 (bounce_output.txt), tolerance 1e-06, Sturm 2 (stored 2); 11 s
+PASS  PL4_R1: B1_q0.5 through the dispatcher R1: roots [0.006658473332339765, 0.2860120305989169] expected [0.0066584736, 0.2860120306], Sturm 2 expected 2, tolerance 1e-06; 38 s
+exit status 0
+
+## bounce_members.py planted PL1_R2 PL2_m0_R2   (planted_D.log)
+PASS  PL1_R2: S_m1 R2 main: roots [0.17745354591232468] expected [0.1774535459] (bounce_output.txt), Sturm 2 expected 2, tolerance 2e-09; 86 s
+PASS  PL2_m0_R2: R (Q = 0) m = 0 R2: roots [1.181969726487232] expected [1.1819697265] from S_m0 (bounce_output.txt), tolerance 2e-09, Sturm None (stored None); 158 s
+exit status 0
+
+## bounce_members.py planted PL3_R2 PL6   [PL3_R2 stands; PL6 raised ValueError (name parsing), rerun below]   (planted_E.log)
+PASS  PL3_R2: horizonless P0 class at q = 0 (Ellis) R2: roots [1.181969726487237] expected [1.1819697265] (S_m0), tolerance 2e-09, kind twoend; 588 s
+Traceback (most recent call last):
+  File "/home/sprite/w238/notes/black_universe/bounce_members.py", line 734, in <module>
+    main()
+    ~~~~^^
+  File "/home/sprite/w238/notes/black_universe/bounce_members.py", line 708, in main
+    sys.exit(0 if planted_command(pos[1:]) else 1)
+                  ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/sprite/w238/notes/black_universe/bounce_members.py", line 615, in planted_command
+    ok, msg = planted_case(c)
+              ~~~~~~~~~~~~^^^
+  File "/home/sprite/w238/notes/black_universe/bounce_members.py", line 553, in planted_case
+    kind, rest = name.split("_", 1)
+    ^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 1)
+exit status 1
+
+## bounce_members.py planted PL6   (planted_F.log)
+PASS  PL6: continuity in p at m = 1, R1: p = -0.02: [0.0046445909494784955, 0.17757319271565047, ('sturm', 2)]; p = +0.02: [0.004741654823499893, 0.17839850715982997, ('sturm', 2)]; declared: same count, |dW|/W <= 5e-2; 94 s
+exit status 0
+
+## bounce_members.py controls --only=<12 check mutations>   (controls_check2.log)
+fires   --mutate=rn_A (target S1R): exit 1; FAIL  S1R background (sympy, closed form of the RN-SV source): RN A'' - [(A (R^2)'' - 2)/R^2 - R Lam_R]: residual 8*Q**2*(1 - x**2)/(x**6 + 3*x**4 + 3; FAIL  S1R background (sympy, closed form of the RN-SV source): RN V + Lam + (R/2) Lam_R + (A' R^2)'/(2 R^2):
+fires   --mutate=gen_T00 (target S1R): exit 1; FAIL  S1R [BW22] printed source against the Einstein tensor (sympy, symbolic in m, Q): (i) T00 = G (sign of the A' r r' term / overall sign as derived
+fires   --mutate=rn_L (target S1R): exit 1; FAIL  S1R background (sympy, closed form of the RN-SV source): RN A'' - [(A (R^2)'' - 2)/R^2 - R Lam_R]: residual 2*Q**2*(x**2 - 1)/(x**6 + 3*x**4 + 3; FAIL  S1R background (sympy, closed form of the RN-SV source): RN V + Lam + (R/2) Lam_R + (A' R^2)'/(2 R^2):
+fires   --mutate=rn_V (target S1R): exit 1; FAIL  S1R background (sympy, closed form of the RN-SV source): RN V + Lam + (R/2) Lam_R + (A' R^2)'/(2 R^2): residual 2*Q**2/(15*(x**6 + 3*x**4 + 3*x*; FAIL  S1R background (sympy, closed form of the RN-SV source): RN V_phi - eps (A phi'' + 2 A phi' R'/R + A' 
+fires   --mutate=rn_Ap (target S2R): exit 1; FAIL  S2R float64 backgrounds of R, P0, N (A, A', A/z, low-stage series, P0 even form) against mpmath 40 digits: max scaled difference 2.035e+00 (decl; FAIL  S4R class Vhat against A Ut + R_x*x*/R of the delta R = 0 gauge (R m = 1, Q = 3/5): max relative diffe
+fires   --mutate=rn_xh (target S3R): exit 1; FAIL  S2R float64 backgrounds of R, P0, N (A, A', A/z, low-stage series, P0 even form) against mpmath 40 digits: max scaled difference 9.612e-03 (decl; FAIL  S3R horizons: R R_+, x_h, A'(x_h); P0 q_c double zero at the throat; B(-inf) = -pi p: max abs differen
+fires   --mutate=rn_RL (target S4R): exit 1; FAIL  S4R family coefficients vs generic derived equation (mpmath 30 digits, R m = 1, Q = 3/5): max abs difference 6.644e-01 (declared <= 1e-25); FAIL  S4R family coefficients vs generic derived equation (mpmath 30 digits, R m = 2, Q = 37/20): max abs differen
+fires   --mutate=family_ned (target S4R): exit 1; FAIL  S4R family coefficients vs generic derived equation (mpmath 30 digits, R m = 1, Q = 3/5): max abs difference 4.088e+00 (declared <= 1e-25); FAIL  S4R family coefficients vs generic derived equation (mpmath 30 digits, R m = 2, Q = 37/20): max abs differen
+fires   --mutate=sym_printed (target S1P): exit 1; FAIL  S1P P0 evenness and B at infinity (sympy): B(x) - B(-x) at p = 0, m = pi q^2/3 (printed (2/3) pi q^2 under sym_printed): 2*pi*q**2*(x**2*atan(x)
+fires   --mutate=bbs_B0 (target S1P): exit 1; FAIL  S1P P0 evenness and B at infinity (sympy): B(+inf): pi**2*q**2/4
+fires   --mutate=elec_T (target S10): exit 1; FAIL  S10 electric Maxwell field on the perturbed metric (sympy): T^th_th - Qe^2/r^4: residual 2*Qe**2/r(t, x)**4; FAIL  S10 electric Maxwell field on the perturbed metric (sympy): T^ph_ph - Qe^2/r^4: residual 2*Qe**2/r(t, x)**4
+fires   --mutate=arc_big (target S11): exit 1; FAIL  S11 throat contour: no zero of A inside the upper half disk bounded by [-d, d] and the arc: P0_q0.82@d0.1: radius 0.3, zeros inside 1, min |A| o
+exit status 0
+
+## bounce_members.py controls --base=results --only=ned_off,rn_RL_Q,sturm_sign,spec_sign   (controls_count.log)
+fires   --mutate=ned_off on R_m1_Q0.6: n_roots 2 against 2; max |dW|/W = 1.526e+01 (declared agreement <= 1e-06)
+fires   --mutate=ned_off on P0_q0.7: n_roots 3 against 0; max |dW|/W = 0.000e+00 (declared agreement <= 1e-06)
+fires   --mutate=ned_off on N_m1_p-0.1: n_roots 2 against 2; max |dW|/W = 1.184e+01 (declared agreement <= 1e-06)
+fires   --mutate=rn_RL_Q on R_m1_Q0.6: n_roots 2 against 2; max |dW|/W = 3.379e+00 (declared agreement <= 1e-06)
+fires   --mutate=sturm_sign on R_m1_Q0.6: shooting n_roots 2, Sturm 0
+fires   --mutate=spec_sign on R_m1_Q0.6: exit 1; FAIL  S6 spectral S-A (u-form, X = 7645) R_m1_Q0.6: positive real eigenvalues 0 (shooting 2), complex with Re > 1e-3: 0, W = [], |dW|/W = [] (declared; FAIL  S6 spectral S-B (u-form, X = 15290) R_m1_Q0.6: positive real eigenvalues 0 (shooting 2), complex with 
+exit status 0
+
+## bounce_members.py controls223 --base=I223-rpi5/results   (controls223.log)
+fires   --mutate=eps (target P1 planted): exit 1; FAIL  P1 planted Ellis (S, m = 0) R1: growing modes 3 (declared 1); W^2 a^2 = 0.009142923677800; reference 1.39705243433350684047; |differen
+fires   --mutate=throat_wall (target P1 planted): exit 1; FAIL  P1 planted Ellis (S, m = 0) R1: growing modes 0 (declared 1); no growing mode found
+fires   --mutate=rmax (target P1 planted): exit 1; FAIL  P1 planted Ellis (S, m = 0) R1: growing modes 1 (declared 1); W^2 a^2 = 1.397052903487570; reference 1.39705243433350684047; |differen
+fires   --mutate=hz_start (target R1 v R2): exit 0; B3_q0.15: n_roots 2 against 2; max |dW|/W = 1.679e-01 (declared <= 1e-06)
+fires   --mutate=ned_off (target R1 v R2): exit 0; B3_q0.15: n_roots 1 against 2; max |dW|/W = 2.265e+01 (declared <= 1e-06)
+fires   --mutate=rmax_low (target low R1 v R2): exit 0; S_m1 low stage: n_roots 0 against 1; max |dW|/W = 0.000e+00 (declared <= 0.0001)
+fires   --mutate=scan_range (target S9 Sturm): exit 0; B1_q0.3: shooting n_roots 0 in [0.001, 8], Sturm 2
+fires   --mutate=sturm_sign (target S9 Sturm): exit 0; B1_q0.3: shooting n_roots 2 in [0.001, 8], Sturm 0
+fires   --mutate=spec_sign (target S6 spectral): exit 1; FAIL  S6 spectral S-A (u-form, X = 6784) B1_q0.3: positive real eigenvalues 0 (shooting 2), complex with Re > 1e-3: 0, W = [], |dW|/W = [] (; FAIL  S6 spectral S-B (u-form, X = 13569) B1_q0.3: positive real eigenvalues 0 (shooting 2), complex with Re > 1e-3: 0, W = [], |dW|/W = [] 
+exit status 0
+
+## bounce_members.py complex R_m0.3_Q0.1 R_m0.3_Q0.25 P0_q0.5 P0_q0.7   (complex_1.log)
+PASS  C1 complex shooting R_m0.3_Q0.1: W = 0.4027568771 +0.3847273506i (R2; R1 0.4027568770 +0.3847273505i), lambda = 0.01419797 +0.30990317i, spectral S-B lambda = 0.01419797 +0.30990317i, |dlambda|/|lambda| = 5.54e-12 (declared <= 0.001), R1 v R2 |dW|/|W| = 2.14e-10 (declared <= 1e-06); secant iterations 23, 16
+PASS  C1 complex shooting R_m0.3_Q0.25: W = 0.4228418842 +0.3598819046i (R2; R1 0.4228418842 +0.3598819044i), lambda = 0.04928027 +0.30434629i, spectral S-B lambda = 0.04928027 +0.30434629i, |dlambda|/|lambda| = 1.66e-11 (declared <= 0.001), R1 v R2 |dW|/|W| = 3.30e-10 (declared <= 1e-06); secant iterations 28, 19
+PASS  C1 complex shooting P0_q0.5: W = 0.4927084677 +0.2326876804i (R2; R1 0.4927084678 +0.2326876806i), lambda = 0.18861808 +0.22929438i, spectral S-B lambda = 0.18861808 +0.22929438i, |dlambda|/|lambda| = 7.08e-10 (declared <= 0.001), R1 v R2 |dW|/|W| = 4.05e-10 (declared <= 1e-06); secant iterations 21, 18
+PASS  C1 complex shooting P0_q0.7: W = 0.2913500241 +0.2845078859i (R2; R1 0.2913500241 +0.2845078859i), lambda = 0.00394010 +0.16578276i, spectral S-B lambda = 0.00394010 +0.16578276i, |dlambda|/|lambda| = 1.44e-11 (declared <= 0.001), R1 v R2 |dW|/|W| = 9.62e-11 (declared <= 1e-06); secant iterations 15, 17
+exit status 0
+
+## bounce_members.py spectral spec1   (spectral_1.log)
+PASS  S6 spectral S-A (u-form, X = 68) R_m1_Q0.3: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.177438783], |dW|/W = ['1.48e-10'] (declared <= 0.01)
+PASS  S6 spectral S-B (u-form, X = 135) R_m1_Q0.3: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.177438783], |dW|/W = ['7.70e-14'] (declared <= 0.0001)
+FAIL  S6 spectral S-A (u-form, X = 7645) R_m1_Q0.6: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.001856897, 0.175927642], |dW|/W = ['1.83e-01', '7.94e-04'] (declared <= 0.01)
+FAIL  S6 spectral S-B (u-form, X = 15290) R_m1_Q0.6: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.001840528, 0.175922815], |dW|/W = ['1.73e-01', '8.21e-04'] (declared <= 0.0001)
+FAIL  S6 spectral S-A (u-form, X = 10770) R_m1_Q0.9: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.003141873, 0.158535623], |dW|/W = ['1.82e+00', '1.60e-02'] (declared <= 0.01)
+FAIL  S6 spectral S-B (u-form, X = 21540) R_m1_Q0.9: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.00301067, 0.158512756], |dW|/W = ['1.70e+00', '1.61e-02'] (declared <= 0.0001)
+PASS  S6 spectral S-A (u-form, X = 127) R_m2_Q1: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.094475164], |dW|/W = ['1.72e-10'] (declared <= 0.01)
+PASS  S6 spectral S-B (u-form, X = 254) R_m2_Q1: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.094475164], |dW|/W = ['2.23e-13'] (declared <= 0.0001)
+PASS  S6 spectral S-A (u-form, X = 131) R_m2_Q1.7: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.091832925], |dW|/W = ['1.86e-10'] (declared <= 0.01)
+PASS  S6 spectral S-B (u-form, X = 261) R_m2_Q1.7: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.091832925], |dW|/W = ['4.35e-13'] (declared <= 0.0001)
+PASS  S6 spectral S-A (u-form, X = 136) R_m2_Q1.85: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.088120277], |dW|/W = ['2.01e-10'] (declared <= 0.01)
+PASS  S6 spectral S-B (u-form, X = 272) R_m2_Q1.85: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.088120277], |dW|/W = ['1.73e-12'] (declared <= 0.0001)
+PASS  S6 spectral S-A (u-form, X = 145) R_m2_Q1.95: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.082646274], |dW|/W = ['2.36e-10'] (declared <= 0.01)
+PASS  S6 spectral S-B (u-form, X = 290) R_m2_Q1.95: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.082646274], |dW|/W = ['2.57e-13'] (declared <= 0.0001)
+FAIL  S6 spectral S-A (Y-form, X = 45) R_m0.3_Q0.1: positive real eigenvalues 0 (shooting 0), complex with Re > 1e-3: 2 (lambda, 0.01419792+0.30990310i and conjugates), W = [], |dW|/W = [] (declared <= 0.01)
+FAIL  S6 spectral S-B (Y-form, X = 90) R_m0.3_Q0.1: positive real eigenvalues 0 (shooting 0), complex with Re > 1e-3: 2 (lambda, 0.01419792+0.30990310i and conjugates), W = [], |dW|/W = [] (declared <= 0.02)
+FAIL  S6 spectral S-A (Y-form, X = 45) R_m0.3_Q0.25: positive real eigenvalues 0 (shooting 0), complex with Re > 1e-3: 2 (lambda, 0.04928026+0.30434643i and conjugates), W = [], |dW|/W = [] (declared <= 0.01)
+FAIL  S6 spectral S-B (Y-form, X = 90) R_m0.3_Q0.25: positive real eigenvalues 0 (shooting 0), complex with Re > 1e-3: 2 (lambda, 0.04928026+0.30434643i and conjugates), W = [], |dW|/W = [] (declared <= 0.02)
+PASS  S6 spectral S-A (Y-form, X = 45) R_m0.3_Q0.6: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [1.043795925], |dW|/W = ['2.86e-03'] (declared <= 0.01)
+PASS  S6 spectral S-B (Y-form, X = 90) R_m0.3_Q0.6: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [1.043769484], |dW|/W = ['2.88e-03'] (declared <= 0.02)
+FAIL  S6 spectral S-A (Y-form, X = 45) R_m0_Q0.5: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [1.75588656], |dW|/W = ['2.95e-02'] (declared <= 0.01)
+FAIL  S6 spectral S-B (Y-form, X = 90) R_m0_Q0.5: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [1.755634821], |dW|/W = ['2.97e-02'] (declared <= 0.02)
+FAIL  S6 spectral S-A (Y-form, X = 45) R_m0_Q1.5: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [2.483422566], |dW|/W = ['5.77e-01'] (declared <= 0.01)
+FAIL  S6 spectral S-B (Y-form, X = 90) R_m0_Q1.5: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [2.479004281], |dW|/W = ['5.78e-01'] (declared <= 0.02)
+FAIL  S6 spectral S-A (Y-form, X = 56) P0_q0.3: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.204573563, 0.954840862], |dW|/W = ['4.02e-02', '1.11e-02'] (declared <= 0.01)
+FAIL  S6 spectral S-B (Y-form, X = 113) P0_q0.3: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.204502466, 0.954920627], |dW|/W = ['4.05e-02', '1.12e-02'] (declared <= 0.02)
+FAIL  S6 spectral S-A (Y-form, X = 45) P0_q0.5: positive real eigenvalues 0 (shooting 0), complex with Re > 1e-3: 2 (lambda, 0.18862048+0.22930100i and conjugates), W = [], |dW|/W = [] (declared <= 0.01)
+FAIL  S6 spectral S-B (Y-form, X = 90) P0_q0.5: positive real eigenvalues 0 (shooting 0), complex with Re > 1e-3: 2 (lambda, 0.18862052+0.22930110i and conjugates), W = [], |dW|/W = [] (declared <= 0.02)
+FAIL  S6 spectral S-A (Y-form, X = 45) P0_q0.7: positive real eigenvalues 0 (shooting 0), complex with Re > 1e-3: 2 (lambda, 0.00394010+0.16578276i and conjugates), W = [], |dW|/W = [] (declared <= 0.01)
+FAIL  S6 spectral S-B (Y-form, X = 90) P0_q0.7: positive real eigenvalues 0 (shooting 0), complex with Re > 1e-3: 2 (lambda, 0.00394010+0.16578276i and conjugates), W = [], |dW|/W = [] (declared <= 0.02)
+PASS  S6 spectral S-A (Y-form, X = 185) P0_q0.77: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.06474464], |dW|/W = ['2.47e-10'] (declared <= 0.01)
+PASS  S6 spectral S-B (Y-form, X = 371) P0_q0.77: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.06474464], |dW|/W = ['1.66e-13'] (declared <= 0.02)
+exit status 1
+
+## bounce_members.py spectral spec2   (spectral_2.log)
+PASS  S6 spectral S-A (u-form, X = 1138) P0_q0.85: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.010545123, 0.189655084], |dW|/W = ['9.10e-11', '8.06e-14'] (declared <= 0.01)
+PASS  S6 spectral S-B (u-form, X = 2276) P0_q0.85: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.010545123, 0.189655084], |dW|/W = ['3.29e-12', '7.46e-14'] (declared <= 0.0001)
+PASS  S6 spectral S-A (u-form, X = 2882) P0_q1: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.004163479, 0.172205811], |dW|/W = ['8.40e-10', '3.15e-11'] (declared <= 0.01)
+PASS  S6 spectral S-B (u-form, X = 5764) P0_q1: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.004163479, 0.172205811], |dW|/W = ['1.04e-09', '3.16e-11'] (declared <= 0.0001)
+PASS  S6 spectral S-A (u-form, X = 2584) N_m1_p-0.02: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.004644591, 0.177573193], |dW|/W = ['6.89e-12', '6.14e-12'] (declared <= 0.01)
+PASS  S6 spectral S-B (u-form, X = 5167) N_m1_p-0.02: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.004644591, 0.177573193], |dW|/W = ['1.12e-10', '6.30e-12'] (declared <= 0.0001)
+PASS  S6 spectral S-A (u-form, X = 3947) N_m1_p-0.25: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.003039994, 0.171280747], |dW|/W = ['2.11e-05', '3.73e-07'] (declared <= 0.01)
+PASS  S6 spectral S-B (u-form, X = 7895) N_m1_p-0.25: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.003039995, 0.171280743], |dW|/W = ['2.14e-05', '3.92e-07'] (declared <= 0.0001)
+PASS  S6 spectral S-A (u-form, X = 75) N_m1_p-0.5: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.159387054], |dW|/W = ['1.48e-10'] (declared <= 0.01)
+PASS  S6 spectral S-B (u-form, X = 151) N_m1_p-0.5: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.159387054], |dW|/W = ['7.59e-13'] (declared <= 0.0001)
+PASS  S6 spectral S-A (u-form, X = 11288) N_m2_p-1: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.00105382, 0.095483591], |dW|/W = ['8.75e-03', '8.68e-06'] (declared <= 0.01)
+FAIL  S6 spectral S-B (u-form, X = 22575) N_m2_p-1: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.001053459, 0.095483238], |dW|/W = ['9.09e-03', '1.24e-05'] (declared <= 0.0001)
+PASS  S6 spectral S-A (u-form, X = 1929) N_m0.725_p-0.004: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.006220269, 0.17610949], |dW|/W = ['3.12e-10', '1.45e-11'] (declared <= 0.01)
+PASS  S6 spectral S-B (u-form, X = 3858) N_m0.725_p-0.004: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.006220269, 0.17610949], |dW|/W = ['2.66e-10', '1.78e-11'] (declared <= 0.0001)
+exit status 1
+
+## bounce_members.py spectral spec3   (spectral_3.log)
+FAIL  S6 spectral S-A (Y-form, X = 329) P0_q0.82: positive real eigenvalues 2 (shooting 1), complex with Re > 1e-3: 0, W = [0.160249239, 0.160619735], |dW|/W = ['3.40e+00'] (declared <= 0.01)
+FAIL  S6 spectral S-B (Y-form, X = 659) P0_q0.82: positive real eigenvalues 2 (shooting 1), complex with Re > 1e-3: 0, W = [0.160233981, 0.160619735], |dW|/W = ['3.40e+00'] (declared <= 0.02)
+PASS  S6 spectral S-A (u-form, X = 6879) P0_q1.2: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.001745575, 0.125591035], |dW|/W = ['6.56e-04', '1.11e-05'] (declared <= 0.01)
+FAIL  S6 spectral S-B (u-form, X = 13758) P0_q1.2: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.001745539, 0.125590987], |dW|/W = ['6.35e-04', '1.15e-05'] (declared <= 0.0001)
+PASS  S6 spectral S-A (u-form, X = 2771) N_m1_p-0.1: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.004330239, 0.175714122], |dW|/W = ['2.88e-09', '2.18e-11'] (declared <= 0.01)
+PASS  S6 spectral S-B (u-form, X = 5542) N_m1_p-0.1: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.004330239, 0.175714122], |dW|/W = ['3.27e-09', '2.81e-11'] (declared <= 0.0001)
+PASS  S6 spectral S-A (u-form, X = 125) N_m2_p-0.1: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.095722019], |dW|/W = ['1.72e-10'] (declared <= 0.01)
+PASS  S6 spectral S-B (u-form, X = 251) N_m2_p-0.1: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.095722019], |dW|/W = ['8.26e-13'] (declared <= 0.0001)
+exit status 1
+
+## bounce_members.py spectral spec4   (spectral_4.log)
+PASS  S6 spectral S-A (u-form, X = 1596) P0_q0.9: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.007520782, 0.193650647], |dW|/W = ['7.99e-11', '5.02e-13'] (declared <= 0.01)
+PASS  S6 spectral S-B (u-form, X = 3191) P0_q0.9: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.007520782, 0.193650647], |dW|/W = ['7.29e-12', '4.85e-13'] (declared <= 0.0001)
+exit status 0
+
+## bounce_members.py spectral spec5   (spectral_5.log)
+PASS  S6 spectral S-A (Y-form, X = 75) P0_q0.82@d0.1: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.160233963, 0.160619717], |dW|/W = ['1.13e-07', '1.09e-07'] (declared <= 0.01)
+PASS  S6 spectral S-B (Y-form, X = 150) P0_q0.82@d0.1: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.160233984, 0.160619735], |dW|/W = ['2.08e-08', '3.03e-13'] (declared <= 0.02)
+exit status 0
+
+## bounce_members.py spectralx spec1   [A1]   (spectralx_1.log)
+PASS  S6x spectral S-C (u-form, X = 85, N = 1201) R_m1_Q0.3: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.177438783], |dW|/W = ['4.70e-13'] (declared <= 0.0001)
+PASS  S6x spectral S-C (u-form, X = 9556, N = 1201) R_m1_Q0.6: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.001569636, 0.176067401], |dW|/W = ['1.04e-07', '2.64e-09'] (declared <= 0.0001)
+FAIL  S6x spectral S-C (u-form, X = 13462, N = 1201) R_m1_Q0.9: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.001114345, 0.161108116], |dW|/W = ['1.09e-04', '1.84e-06'] (declared <= 0.0001)
+PASS  S6x spectral S-C (u-form, X = 159, N = 1201) R_m2_Q1: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.094475164], |dW|/W = ['8.45e-12'] (declared <= 0.0001)
+PASS  S6x spectral S-C (u-form, X = 163, N = 1201) R_m2_Q1.7: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.091832925], |dW|/W = ['1.07e-12'] (declared <= 0.0001)
+PASS  S6x spectral S-C (u-form, X = 170, N = 1201) R_m2_Q1.85: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.088120277], |dW|/W = ['2.00e-12'] (declared <= 0.0001)
+PASS  S6x spectral S-C (u-form, X = 181, N = 1201) R_m2_Q1.95: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.082646274], |dW|/W = ['5.24e-12'] (declared <= 0.0001)
+FAIL  S6x spectral S-C (Y-form, X = 50, N = 1201) R_m0.3_Q0.1: positive real eigenvalues 0 (shooting 0), complex with Re > 1e-3: 2 (lambda, 0.01419797+0.30990317i and conjugates), W = [], |dW|/W = [] (declared <= 0.02)
+FAIL  S6x spectral S-C (Y-form, X = 50, N = 1201) R_m0.3_Q0.25: positive real eigenvalues 0 (shooting 0), complex with Re > 1e-3: 2 (lambda, 0.04928027+0.30434629i and conjugates), W = [], |dW|/W = [] (declared <= 0.02)
+PASS  S6x spectral S-C (Y-form, X = 14, N = 1201) R_m0.3_Q0.6: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [1.046787469], |dW|/W = ['1.26e-10'] (declared <= 0.02)
+PASS  S6x spectral S-C (Y-form, X = 8, N = 1201) R_m0_Q0.5: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [1.809323045], |dW|/W = ['1.83e-11'] (declared <= 0.02)
+PASS  S6x spectral S-C (Y-form, X = 6, N = 1201) R_m0_Q1.5: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [5.868742059], |dW|/W = ['4.98e-12'] (declared <= 0.02)
+PASS  S6x spectral S-C (Y-form, X = 70, N = 1201) P0_q0.3: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.21313693, 0.944380143], |dW|/W = ['7.70e-07', '3.66e-07'] (declared <= 0.02)
+FAIL  S6x spectral S-C (Y-form, X = 50, N = 1201) P0_q0.5: positive real eigenvalues 0 (shooting 0), complex with Re > 1e-3: 2 (lambda, 0.18861808+0.22929438i and conjugates), W = [], |dW|/W = [] (declared <= 0.02)
+FAIL  S6x spectral S-C (Y-form, X = 50, N = 1201) P0_q0.7: positive real eigenvalues 0 (shooting 0), complex with Re > 1e-3: 2 (lambda, 0.00394010+0.16578276i and conjugates), W = [], |dW|/W = [] (declared <= 0.02)
+PASS  S6x spectral S-C (Y-form, X = 232, N = 1201) P0_q0.77: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.06474464], |dW|/W = ['1.13e-12'] (declared <= 0.02)
+exit status 1
+
+## bounce_members.py spectralx spec2   [A1]   (spectralx_2.log)
+PASS  S6x spectral S-C (u-form, X = 1422, N = 1201) P0_q0.85: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.010545123, 0.189655084], |dW|/W = ['2.68e-12', '1.00e-13'] (declared <= 0.0001)
+PASS  S6x spectral S-C (u-form, X = 3603, N = 1201) P0_q1: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.004163479, 0.172205811], |dW|/W = ['2.43e-12', '1.37e-13'] (declared <= 0.0001)
+PASS  S6x spectral S-C (u-form, X = 3230, N = 1201) N_m1_p-0.02: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.004644591, 0.177573193], |dW|/W = ['1.05e-11', '7.83e-14'] (declared <= 0.0001)
+PASS  S6x spectral S-C (u-form, X = 4934, N = 1201) N_m1_p-0.25: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.00303993, 0.17128081], |dW|/W = ['8.10e-13', '5.68e-13'] (declared <= 0.0001)
+PASS  S6x spectral S-C (u-form, X = 94, N = 1201) N_m1_p-0.5: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.159387054], |dW|/W = ['7.04e-13'] (declared <= 0.0001)
+PASS  S6x spectral S-C (u-form, X = 14109, N = 1201) N_m2_p-1: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.00106312, 0.095484419], |dW|/W = ['4.60e-10', '8.72e-12'] (declared <= 0.0001)
+PASS  S6x spectral S-C (u-form, X = 2411, N = 1201) N_m0.725_p-0.004: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.006220269, 0.17610949], |dW|/W = ['3.63e-12', '4.65e-13'] (declared <= 0.0001)
+exit status 0
+
+## bounce_members.py spectralx spec3   [A1]   (spectralx_3.log)
+FAIL  S6x spectral S-C (Y-form, X = 412, N = 1201) P0_q0.82: positive real eigenvalues 2 (shooting 1), complex with Re > 1e-3: 0, W = [0.160233981, 0.160619735], |dW|/W = ['3.40e+00'] (declared <= 0.02)
+PASS  S6x spectral S-C (u-form, X = 8599, N = 1201) P0_q1.2: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.001744431, 0.125592427], |dW|/W = ['3.03e-12', '5.70e-14'] (declared <= 0.0001)
+PASS  S6x spectral S-C (u-form, X = 3464, N = 1201) N_m1_p-0.1: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.004330239, 0.175714122], |dW|/W = ['5.61e-12', '1.64e-13'] (declared <= 0.0001)
+PASS  S6x spectral S-C (u-form, X = 157, N = 1201) N_m2_p-0.1: positive real eigenvalues 1 (shooting 1), complex with Re > 1e-3: 0, W = [0.095722019], |dW|/W = ['6.09e-12'] (declared <= 0.0001)
+exit status 1
+
+## bounce_members.py spectralx spec4   [A1]   (spectralx_4.log)
+PASS  S6x spectral S-C (u-form, X = 1994, N = 1201) P0_q0.9: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.007520782, 0.193650647], |dW|/W = ['5.42e-12', '5.78e-13'] (declared <= 0.0001)
+exit status 0
+
+## bounce_members.py spectralx spec5   [A1]   (spectralx_5.log)
+PASS  S6x spectral S-C (Y-form, X = 94, N = 1201) P0_q0.82@d0.1: positive real eigenvalues 2 (shooting 2), complex with Re > 1e-3: 0, W = [0.160233981, 0.160619735], |dW|/W = ['2.18e-10', '2.66e-10'] (declared <= 0.02)
+exit status 0
+
+## fine scans of P0_q0.82@d0.1 (count --wlo=0.15 --whi=0.17 --nW=121), summary   (fine_summary.txt)
+bounce_members.py count P0_q0.82@d0.1 --res=R1 --wlo=0.15 --whi=0.17 --nW=121: roots 2, W = ['0.1602339811', '0.1606197347'], nodes [2, 0], 31 s
+bounce_members.py count P0_q0.82@d0.1 --res=R2 --wlo=0.15 --whi=0.17 --nW=121: roots 2, W = ['0.1602339811', '0.1606197347'], nodes [2, 0], 94 s
+R1 v R2 max |dW|/W = 2.65e-10 (declared <= 1e-6)
+
+## bounce_members.py direct   [A7]   (direct_P0_q0.82.log)
+direct (real axis, no arc, R1) P0_q0.82 even: W in [0.14, 0.18], 41 points: roots ['0.160231982']
+direct (real axis, no arc, R1) P0_q0.82 odd: W in [0.14, 0.18], 41 points: roots ['0.160619735']
+
+## bounce_members.py direct   [A7]   (direct_P0_q0.77.log)
+direct (real axis, no arc, R1) P0_q0.77 even: W in [0.03, 0.12], 31 points: roots []
+direct (real axis, no arc, R1) P0_q0.77 odd: W in [0.03, 0.12], 31 points: roots ['0.064744640']
+
+## bounce_members.py direct   [A7]   (direct_R_m0_Q1.5.log)
+direct (real axis, no arc, R1) R_m0_Q1.5 even: W in [1, 8], 71 points: roots ['5.867561092']
+direct (real axis, no arc, R1) R_m0_Q1.5 odd: W in [1, 8], 71 points: roots []
+
+## bounce_members.py report results --complex=complex_1.json   [P0_q0.82@d0.1 is not in the member list; its row is the fine scan above; the final line counts 28 of 29 because that id is in the results]   (report.txt)
+Radial modes, b = 1 (W in units 1/b). Main stage: W in [0.001, 8], R1 and R2; low stage: W in [1e-05, 0.001], R1 and R2; Sturm: nodes of the zero-energy solution (x_h >= 0, no range)
+id               m        q       x_h     kappa       p | nR1 nR2 | W main (R2)                        | lR1 lR2 | Sturm  | count | verdicts
+R_m1_Q0.3   1.0000   0.3000   1.67865   0.21466       - | 1   1   | 0.1774387825  | low 4.456106e-04   | 1   1   | 2      | 2     | R1 v R2 1.4e-10 ok; low R1 v R2 1.1e-07 ok; S9 NOT MET (Sturm 2, shooting in range 1)
+R_m1_Q0.6   1.0000   0.6000   1.49666   0.20530       - | 2   2   | 0.0015696363; 0.1760674005         | 0   0   | 2      | 2     | R1 v R2 5.4e-08 ok; low R1 v R2 0.0e+00 ok; S9 ok
+R_m1_Q0.9   1.0000   0.9000   1.03043   0.15172       - | 2   2   | 0.0011142233; 0.1611084119         | 0   0   | 2      | 2     | R1 v R2 2.1e-08 ok; low R1 v R2 0.0e+00 ok; S9 ok
+R_m2_Q1     2.0000   1.0000   3.59558   0.11981       - | 1   1   | 0.0944751635  | low 4.546713e-04   | 1   1   | 2      | 2     | R1 v R2 9.9e-12 ok; low R1 v R2 1.0e-07 ok; S9 NOT MET (Sturm 2, shooting in range 1)
+R_m2_Q1.7   2.0000   1.7000   2.88518   0.10676       - | 1   1   | 0.0918329248  | low 6.738136e-04   | 1   1   | 2      | 2     | R1 v R2 3.8e-11 ok; low R1 v R2 1.1e-08 ok; S9 NOT MET (Sturm 2, shooting in range 1)
+R_m2_Q1.85  2.0000   1.8500   2.57240   0.09299       - | 1   1   | 0.0881202766                       | 0   0   | 1      | 1     | R1 v R2 3.5e-11 ok; low R1 v R2 0.0e+00 ok; S9 ok
+R_m2_Q1.95  2.0000   1.9500   2.23050   0.06787       - | 1   1   | 0.0826462738                       | 0   0   | 1      | 1     | R1 v R2 6.9e-11 ok; low R1 v R2 0.0e+00 ok; S9 ok
+R_m0.3_Q0.1  0.3000   0.1000         -         -       - | 0   0   | none                               | 0   0   | -      | 0     | R1 v R2 0.0e+00 ok; low R1 v R2 0.0e+00 ok; complex pair W = 0.402757 +0.384727i and conjugate (C1, spectral and shooting)
+R_m0.3_Q0.25  0.3000   0.2500         -         -       - | 0   0   | none                               | 0   0   | -      | 0     | R1 v R2 0.0e+00 ok; low R1 v R2 0.0e+00 ok; complex pair W = 0.422842 +0.359882i and conjugate (C1, spectral and shooting)
+R_m0.3_Q0.6  0.3000   0.6000         -         -       - | 1   1   | 1.0467874696                       | 0   0   | -      | 1     | R1 v R2 3.6e-10 ok; low R1 v R2 0.0e+00 ok
+R_m0_Q0.5   0.0000   0.5000         -         -       - | 1   1   | 1.8093230451                       | 0   0   | -      | 1     | R1 v R2 1.7e-11 ok; low R1 v R2 0.0e+00 ok
+R_m0_Q1.5   0.0000   1.5000         -         -       - | 1   1   | 5.8687420586                       | 0   0   | -      | 1     | R1 v R2 1.2e-10 ok; low R1 v R2 0.0e+00 ok
+P0_q0.3     0.0942   0.3000         -         -  0.0000 | 2   2   | 0.2131370941; 0.9443797966         | 0   0   | -      | 2     | R1 v R2 1.4e-09 ok; low R1 v R2 0.0e+00 ok
+P0_q0.5     0.2618   0.5000         -         -  0.0000 | 0   0   | none                               | 0   0   | -      | 0     | R1 v R2 0.0e+00 ok; low R1 v R2 0.0e+00 ok; complex pair W = 0.492708 +0.232688i and conjugate (C1, spectral and shooting)
+P0_q0.7     0.5131   0.7000         -         -  0.0000 | 0   0   | none                               | 0   0   | -      | 0     | R1 v R2 0.0e+00 ok; low R1 v R2 0.0e+00 ok; complex pair W = 0.291350 +0.284508i and conjugate (C1, spectral and shooting)
+P0_q0.77    0.6209   0.7700         -         -  0.0000 | 1   1   | 0.0647446396                       | 0   0   | -      | 1     | R1 v R2 2.1e-10 ok; low R1 v R2 0.0e+00 ok
+P0_q0.82    0.7041   0.8200         -         -  0.0000 | 1   -   | 0.0364263213                       | 0   0   | -      | 1     | low R1 v R2 0.0e+00 ok
+P0_q0.85    0.7566   0.8500   0.41605   0.13099  0.0000 | 2   2   | 0.0105451233; 0.1896550840         | 0   0   | 2      | 2     | R1 v R2 4.8e-09 ok; low R1 v R2 0.0e+00 ok; S9 ok
+P0_q0.9     0.8482   0.9000   0.76865   0.18417  0.0000 | 2   2   | 0.0075207823; 0.1936506471         | 0   0   | 2      | 2     | R1 v R2 7.8e-10 ok; low R1 v R2 0.0e+00 ok; S9 ok
+P0_q1       1.0472   1.0000   1.31397   0.19312  0.0000 | 2   2   | 0.0041634786; 0.1722058111         | 0   0   | 2      | 2     | R1 v R2 2.1e-08 ok; low R1 v R2 0.0e+00 ok; S9 ok
+P0_q1.2     1.5080   1.2000   2.35911   0.15385  0.0000 | 2   2   | 0.0017444307; 0.1255924271         | 0   0   | 2      | 2     | R1 v R2 1.6e-08 ok; low R1 v R2 0.0e+00 ok; S9 ok
+N_m1_p-0.02  1.0000   0.9805   1.18685   0.19390 -0.0200 | 2   2   | 0.0046445910; 0.1775731927         | 0   0   | 2      | 2     | R1 v R2 1.6e-08 ok; low R1 v R2 0.0e+00 ok; S9 ok
+N_m1_p-0.1  1.0000   0.9934   1.15149   0.18799 -0.1000 | 2   2   | 0.0043302394; 0.1757141224         | 0   0   | 2      | 2     | R1 v R2 1.8e-08 ok; low R1 v R2 0.0e+00 ok; S9 ok
+N_m1_p-0.25  1.0000   1.0171   1.07645   0.17357 -0.2500 | 2   2   | 0.0030399296; 0.1712808105         | 0   0   | 2      | 2     | R1 v R2 1.6e-08 ok; low R1 v R2 0.0e+00 ok; S9 ok
+N_m1_p-0.5  1.0000   1.0555   0.90231   0.12864 -0.5000 | 1   1   | 0.1593870541                       | 0   0   | 1      | 1     | R1 v R2 1.1e-10 ok; low R1 v R2 0.0e+00 ok; S9 ok
+N_m2_p-0.1  2.0000   1.3934   3.38539   0.12031 -0.1000 | 1   1   | 0.0957220190  | low 9.486616e-04   | 1   1   | 2      | 2     | R1 v R2 1.6e-10 ok; low R1 v R2 1.9e-08 ok; S9 NOT MET (Sturm 2, shooting in range 1)
+N_m2_p-1    2.0000   1.4927   3.28275   0.11884 -1.0000 | 2   2   | 0.0010631204; 0.0954844193         | 0   0   | 2      | 2     | R1 v R2 8.5e-09 ok; low R1 v R2 0.0e+00 ok; S9 ok
+N_m0.725_p-0.004  0.7250   0.8328   0.18821   0.06360 -0.0040 | 2   2   | 0.0062202689; 0.1761094902         | 0   0   | 2      | 2     | R1 v R2 7.7e-09 ok; low R1 v R2 0.0e+00 ok; S9 ok
+members with at least one growing mode (real roots by shooting and Sturm, or a confirmed complex pair): 28 of 29
+exit status 1
