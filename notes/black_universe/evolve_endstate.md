@@ -23,6 +23,16 @@ M = (r/2)(1 − (∇r)²), (∇r)² = −2e^f r₊r₋. ψ = φ/√2.
    | c = −1, h = 0.02 | 1.82 | 7.54 | 21.08 | 34.96 | | | |
 
    Behind that minimum q = (∇r)²/r² → −2c and φ → −π/√2 at large x⁻: the de Sitter values of §1.
+3. **What development ran.** Everything else in §3 is the blind part, in particular A − A\* = 1e-5 and 1e-3 and h = 0.005.
+
+   | c | h | A − A\* | what was looked at |
+   |---|---|---|---|
+   | −1.5 | 0.02, 0.01 | 1e-4 | the gauge, the bisection, columns to x⁺ = 119.5, K2 |
+   | −1.5 | 0.01 | 0, 1e-9 | the planted static member and two of its mutations |
+   | −1 | 0.02 | 1e-4 | columns to x⁺ = 60 |
+
+   Development extracted δ̂ at h = 0.01 with X = 75 and took A\* at h = 0.01, also for its h = 0.02 runs. The runs of record
+   extract δ̂ and take A\* at their own h.
 
 ## 1. Candidate end states
 
@@ -87,6 +97,12 @@ side.
   finest h. Its free constants (b; M₀) are those that minimize max d.
 - **Shown not to match.** The best candidate's max d is > 1e-3, and M at equal r differs between h = 0.01 and 0.005 by at
   most a tenth of that. Otherwise the verdict is *undecided*.
+- **#269's family** (coordinator's ruling). Its constants are L and β; the rate K = −2c/π is fixed by V
+  ([exact_mode.md](exact_mode.md)). On a column the family has r cos(φ/√2) = λ, the column's min r. So φ(r) = ±√2 arccos(λ/r)
+  (+ before the minimum, − behind) and M(r) = (r/2)(1 − λ²ρ[ρ(A(ρ) + 1/λ² − 1) + 2μ]/(1+ρ²)), ρ = ±√(r²/λ² − 1),
+  μ = (K/2)(1 − L/λ²). L is fitted to M, one value for all slices. β is fitted to min r on the recorded columns with
+  v = √2 x⁺ (#277's chart map); a fit with K free is reported beside it. It matches iff on every slice |φ − φ₂₆₉| ≤ 1e-3 and
+  |M/M₂₆₉ − 1| ≤ 1e-3, and the min r fit holds to 1e-3. The φ test uses no map and no fitted constant.
 - **No static solution at all.** Two slices give a minimum of r that differs by more than 1e-3, or M at equal r and side
   differs by more than 1e-3, with the same resolution condition.
 - **Parts of a slice** are reported beside the verdict and do not change it: the largest x⁻ (and r) to which the member
@@ -104,19 +120,23 @@ Each exits non-zero when it fails. `--mutate=` must make the named check fail.
 | K0 | δ̂ with X = 145 equals δ̂ with X = 75 on the common part | bit for bit | `yext` (Y = 4e-4) |
 | K1 | with ρ_t = ρ_h the data and the evolution equal #217's `mode_rays` + `rows_iter` on x⁺, x⁻ ≤ 25 | bit for bit | `shift` (ρ_t = ρ_h − 1e-12) |
 | K2 | the ρ\* run against #217's gauge at the same events, x⁺, x⁻₂₁₇ ∈ {5, 10, 20}: r, φ, M | ≤ 1e-4 at h = 0.01, and falls by ≥ 3 from h = 0.02 | `nolnk` |
-| K3 | cubic against quadratic continuation below ρ_h: min r and M on the slices | differ by ≤ 1e-3 | `cont_jump` |
+| K3 | cubic against quadratic continuation below ρ_h: min r and M on the slices | differ by ≤ 1e-3; a failure is the finding below | `cont_jump` |
 | R0 | r₋ is kept: the roundoff bound r e^f \|r₊\| ulp(r)/h on M, over M, at every recorded point | ≤ 1e-4 | `gauge217` (ρ_t = ρ_h to x⁻ = 50) |
 | R1 | the null constraint C₋₋, which the kernel does not use, on the slices: median relative residual in x⁻ bands [0, 8), [8, 14), [14, 20), [20, 25) | falls by ≥ 3 from h = 0.01 to 0.005 | `Vp_sign` |
 | P1 | planted static member at c = −1.5 and −1: A = A\*ₕ, columns x⁺ = 6, 8, both sides, through the whole comparison | member matches, fitted b = 1 to 1e-3, the two columns read as static | `pot101` (c, K × 1.01 in the kernel) |
 | P2 | planted member of another c: the family with b = 1.2 (c′ = 1.44c), evolved from its own tortoise rays | fitted b = 1.2 to 1e-3, b = 1 does not match | `b1` (b held at 1) |
-| P3 | planted non-static: #269's data at c = −1.5, β = +0.05 ([planted_family.py](planted_family.py)), columns x⁺ = 1, 2 | min r = λ(√2 x⁺) to 1e-3, and the two columns read as not static | `beta0` |
+| P3 | planted non-static: #269's data at c = −1.5, β = +0.05 ([planted_family.py](planted_family.py)), columns x⁺ = 2.5, 3 | min r = λ(√2 x⁺) to 1e-3, §4's #269 rule accepts it, and the two columns read as not static | `beta0` |
 
-P3's later columns lie wholly at ρ < 0 and hold no minimum of r. The planted static member is read on x⁺ ≤ 8 because the
-member is unstable and truncation seeds its departure near x⁺ = 10. In development P1 gave d ≤ 2.6e-5 at x⁺ = 8, and
-`pot101` and `nolnk` gave 3.6e-2 and 3.8e-3 on the exterior. K2 gave 3.2e-6 at h = 0.01, falling by 4.1 from h = 0.02, and
-0.25 with `nolnk`. The R0 bound was below 1e-8 and R1 fell by about 4 from h = 0.02 to 0.01. P2 and P3 have not been run.
+P3's columns are chosen from the exact family: at x⁺ ≤ 1 a column does not reach the minimum of r within x⁻ ≤ 16, and by
+x⁺ = 3.5 rows have left for r → ∞. The planted static member is read on x⁺ ≤ 8 because the member is unstable and
+truncation seeds its departure near x⁺ = 10. In development P1 gave d ≤ 2.6e-5 at x⁺ = 8, and `pot101` and `nolnk` gave
+3.6e-2 and 3.8e-3 on the exterior. K2 gave 3.2e-6 at h = 0.01, falling by 4.1 from h = 0.02, and 0.25 with `nolnk`. The R0
+bound was below 1e-8 and R1 fell by about 4 from h = 0.02 to 0.01. P2 and P3 have not been run.
 
-A control that fails on real data stops the work until the cause is known.
+A control that fails on real data stops the work until the cause is known. K3 is the one exception (coordinator's ruling):
+if the slices depend on the continuation beyond 1e-3, the end state is set by data behind the member's horizon, which
+#217's data do not fix. That is then reported as the finding, and the continuation is not tuned. K3 compares two smooth
+continuations; passing it does not bound the effect of other data behind the horizon.
 
 ## 6. Cost
 
