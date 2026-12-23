@@ -581,8 +581,9 @@ def check_K4(chk):
     etas = [v["eta"] for v in vs if v["label"] == "S"]
     first_non_s = next((i for i, v in enumerate(vs) if v["label"] != "S"), len(vs))
     mono = all(a > b for a, b in zip(etas, etas[1:])) and all(v["label"] != "S" for v in vs[first_non_s:])
+    span = f"eta* {etas[0]:.3e} ... {etas[-1]:.3e}" if etas else "no S end, labels " + str(sorted(set(v["label"] for v in vs)))
     chk("K4 monotone scan", mono and len(etas) >= 8 and etas[0] > f > etas[-1],
-        f"F_inf = {fi}, c from {cs[0]:.1f} to {cs[-1]:.1f} in steps of 0.5: {len(etas)} S ends, eta* {etas[0]:.3e} ... {etas[-1]:.3e}, strictly falling, "
+        f"F_inf = {fi}, c from {cs[0]:.1f} to {cs[-1]:.1f} in steps of 0.5: {len(etas)} S ends, {span}, strictly falling, "
         f"labels after the first non-S: {sorted(set(v['label'] for v in vs[first_non_s:]))}")
 
 
