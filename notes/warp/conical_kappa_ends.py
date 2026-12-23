@@ -686,7 +686,15 @@ def planted_classify(kind, mut=None):
 # ---------------------------------------------------------------------------------------------------------------
 CRATE_GLOBAL = os.path.join(CRATE, "target", "release", "conical_global")
 CRATE_DZ = 100
+CRATE_DMIN = 1e-9
+CRATE_ROOM = 3
 END_TOL = 1e-9
+
+
+def crate_dz(d0):
+    """the start of the crate check in units of d0: 100 d0, and not closer than CRATE_DMIN to the crossing (the crate's order-30
+    series leaves double range for starts between 9e-11 and 3e-10 below it, see conical_kappa_ends_range.py)"""
+    return max(CRATE_DZ, int(mp().ceil(mp().mpf(CRATE_DMIN) / d0)))
 
 
 def _hl(v):
@@ -750,19 +758,23 @@ def process_record(rec, mut=None, do_continue=True, t_max=None):
     d0 = s2["kz"] / s2["eta_kappa"]
     t1 = time.time()
     cont = {}
-    o1, res1 = run_continuation(co, end, s2["F2"], d0, rtol="1e-12", t_max=t_max, capture=(CRATE_DZ,))
+    dz = crate_dz(d0)
+    o1, res1 = run_continuation(co, end, s2["F2"], d0, rtol="1e-12", t_max=t_max, capture=(dz,))
     o2, _ = run_continuation(co, end, s2["F2"], d0, rtol="1e-14", t_max=t_max)
     row["cont"] = o1
     row["cont_rtol14"] = {k: o2[k] for k in o2 if k in ("end_label", "eta_end", "eta_e", "F_e", "F_end", "acc", "rej", "t")}
     ok2, d2 = end_agree(o1, o2)
     row["agree_rtol"], row["agree_rtol_d"] = ok2, d2
-    cap = res1["caps"].get(CRATE_DZ)
-    if cap is not None and o1["end_label"] == "a3->0" and "eta_e" in o1:
+    cap = res1["caps"].get(dz)
+    if o1["end_label"] != "a3->0" or "eta_e" not in o1:
+        row["agree_crate"] = None
+    elif cap is None or cap[0] - end_eta(o1) < CRATE_ROOM * CRATE_DMIN:
+        row["crate"] = {"outcome": "not applicable", "kind": None, "xstar": None, "end_dist": mpm.nstr(mpm.mpf(end[0]) - end_eta(o1), 6)}
+        row["agree_crate"] = None
+    else:
         lab, kind, xstar = crate_end(cap, float(end_eta(o1)) * (1 - 1e-6))
         row["crate"] = {"outcome": lab, "kind": kind, "xstar": xstar}
         row["agree_crate"] = bool(kind == "a3->0" and xstar is not None and abs(mpm.mpf(xstar) - end_eta(o1)) / max(1, end_eta(o1)) <= END_TOL)
-    else:
-        row["agree_crate"] = None
     row["t_cont"] = round(time.time() - t1, 1)
     return row
 
@@ -880,9 +892,10 @@ def run_controls(mut=None, out=print, only=None):
             if flow_a1 is not None:
                 r2, s2 = flow_a1
                 d0 = s2["kz"] / s2["eta_kappa"]
-                o, res = run_continuation(co, r2["end"], s2["F2"], d0, rule=rule, capture=(CRATE_DZ,), t_max=tm)
+                dz = crate_dz(d0)
+                o, res = run_continuation(co, r2["end"], s2["F2"], d0, rule=rule, capture=(dz,), t_max=tm)
                 ok = o["end_label"] == "a3->0" and o.get("sub") == "vertical" and abs(mpm.mpf(o.get("p", 0)) - 3) <= P_TOL
-                cap = res["caps"].get(CRATE_DZ)
+                cap = res["caps"].get(dz)
                 det = ""
                 if cap is not None and "eta_e" in o:
                     kd = crate_end(cap, float(end_eta(o)) * (1 - 1e-6))
