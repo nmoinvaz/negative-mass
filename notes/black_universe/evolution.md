@@ -184,7 +184,7 @@ The statement that the double-null linear problem disagrees with the master equa
    by the amount the seed predicts, and the h exponent is explained by a named term. *Depends on:* #217, #40's roundoff task.
 3. **A family-independence check at c = −1.5.** *What:* a one-sided pulse placed so that its response is gone before the departure is measured (or the pulse's departure by the same Y₀), at c = −1.5 and −1. *Why:* XC could not test family independence there (finder events lag by an A-dependent delay).
    *Acceptance:* the pulse's departure slope at h = 0.005, 0.0025 equals the mode family's within 5 %; a mutation that scales T by √2 fails it.
-4. **The mode by the analytic route.** *What:* build #212's Y(ρ) on the whole static region (arc at c = −0.3), the gauge transformation to ray data with the δf = 0 ray gauge, and use it as a third family. *Why:* an independent δ̂. *Acceptance:* its A\*ₕ is second order and its slope equals the extracted family's within the fit error.
+4. **The mode by the analytic route.** *What:* build #212's Y(ρ) on the whole static region (arc at c = −0.3), the gauge transformation to ray data with the δf = 0 ray gauge, and use it as a third family. *Why:* an independent δ̂. *Acceptance:* its A\*ₕ is second order and its slope equals the extracted family's within the fit error. Tasks 3 and 4 at c = −1.5: [evolve_families.md](evolve_families.md) (#240).
 5. **The state on the A > A\* side at c = −1.5 and c = −1.** *What:* identify it (mass against r at t ≤ 40, r₊ → 1/√2, r₋ → 0⁻) with a run that does not lose r₋ to roundoff (a rescaled gauge). *Acceptance:* its M(r) matches a named static solution of the same potential to 1e-3, or it is shown not to.
 
 ## Files and reproduction
