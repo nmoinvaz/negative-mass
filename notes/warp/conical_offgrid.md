@@ -106,6 +106,7 @@ What the limit does not give: for c above c₀ the limit solution is regular at 
 the lines ends at C* = 0.4923 (F_∞ = 0.01, c* = 49.2), 6.151 (F_∞ = 0.1, c* = 61.5) and 4262 (F_∞ = 1), with η* = 1e-6 at the `F->0` end, and for larger c the floor has p ≈ 4F_∞²/C. At the triple coincidence of the cubic's roots
 F″ = −F′/η (the double root of N₄) and the finite root, at F′/F = 2/(η(η² + 1)(η² + 2)), η ≈ (4K)^{1/4}, the O(F_∞²) terms split the double root and the walk's root avoids the crossing
 (the roots of the cubic along the walk at (0.2, 3·10³), raw `dev_14_roots_0.2_3000.log`). That is the observed mechanism, **not decided**.
+Pointer (#205): [conical_cstar.md](conical_cstar.md) finds that c* here is the floor crossing of η*(c), which moves with the floor, and that the `F->0` end exists at every finite c.
 
 ## 4. The κ curve
 

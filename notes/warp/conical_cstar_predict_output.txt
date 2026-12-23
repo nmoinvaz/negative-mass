@@ -1,0 +1,36 @@
+K7 symbolic and numerical checks of the inner analysis (lambda = 1, no mutation applied)
+  [PASS] N has only parts of degree 4 and 6
+  [PASS] N4(r_D + w) = -2 F eta^2 (eta^2+1) w^2 (w - s)
+  [PASS] mu = -N6(r_D)/(2 F eta^2 (eta^2+1)) has the printed form
+  [PASS] weight 6 of N at F'' = r_D + t^2 w, F -> tF: 2 F eta^2 (eta^2+1) s w^2 + N6(r_D), and weights below 6 vanish
+  [PASS] s = 0 on the log branch F' = p/eta iff F = g p / 2
+  [PASS] F'/F = 1/(2 chi), chi = sqrt(eta^2+1) h, kills the second factor of N4 (5 points, 30 digits)
+  [PASS] the prediction's coincidence K = k(eta) makes s = 0 on the Q-branch (F = 1, F' = 1/(2 chi))
+  [PASS] the amplitude integrand: u^2 = eta^2 mu/s at P = 1 (sympy mu, s from N)
+  [PASS] eta_tan: the root of k' and of F' = 0 agree to 1e-20
+  [PASS] k' equals the numerical derivative of k at three points
+eta_tan = 0.52988338943999286, k_min = -0.17733455414891745, c_t = 8 k_min + 7 ln 2 + 19/4 = 8.1833538307282775
+
+prediction (lambda = 1, nu = 1): c*(F_inf; f) = c_pred(f) + a1(f) F_inf + O(F_inf^2), eta*(c = c_pred) = f
+        f       c_pred          K     eta_b        eta_a         a1  dln eta/dc  row tolerance at F_inf = 0.05
+    1e-04 31.790673381    2.77358   1.73647       0.0002   65.47914   -0.288492                         0.3474
+    1e-05 39.849078337   3.780881   1.87473       2.0e-5   90.73426   -0.283342                         0.4737
+    1e-06 48.030313156   4.803535   1.99137       2.0e-6   118.4524   -0.279751                         0.6123
+    1e-07 56.302583337   5.837569    2.0929       2.0e-7   148.4513   -0.277072                         0.7623
+    1e-08 64.645773861   6.880468   2.18319       2.0e-8   180.5822   -0.274978                         0.9229
+planted closed form: f = 0.5, K = -0.490937471224 (below k_min), c = 5.67453049413, c_pred from the code 5.67453049413
+map eta*(K), the F_inf -> 0 limit of the F->0 end (closed: root of h(K); log: second coincidence)
+       K        c branch     eta_b     eta_a    K prime         eta*  root of h(K)
+   -0.50   5.6020 closed                           -0.5   0.50954371     0.5095437
+   -0.30   7.2020 closed                           -0.3   0.30218019     0.3021802
+   -0.25   7.6020 closed                          -0.25    0.2512739     0.2512739
+   -0.20   8.0020 closed                           -0.2    0.2006574     0.2006574
+   -0.17   8.2420    log   0.61456   0.44725  -0.171117   0.17153027     0.1704053
+   -0.15   8.4020    log   0.68931   0.37781  -0.157319   0.15764021      0.150279
+   -0.10   8.8020    log    0.7894   0.29087  -0.131048   0.13123449      0.100083
+    0.00   9.6020    log   0.90822   0.19919 -0.0949825  0.095053649          none
+    0.30  12.0020    log    1.1125  0.081634 -0.0404996  0.040505164          none
+    1.00  17.6020    log    1.3754  0.013464 -0.00673054 0.0067305699          none
+    3.00  33.6020    log    1.7702 0.00011875 -5.93742e-5 5.9374211e-5          none
+30 s
+exit 0; 0 offgrid calls, 30 s
