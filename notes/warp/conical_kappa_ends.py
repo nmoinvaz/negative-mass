@@ -8,6 +8,7 @@ kappa = F^2 - eta^2 - 1, N = a3 F''^3 + a2 F''^2 + a1 F'' + a0 (det_classify.con
   controls  planted equations and mutations (see conical_offgrid.md section 12)
 Usage: conical_kappa_ends.py [--select=RAWDIR] [--controls] [--mutate=NAME] [--only=a,b] [--records=FILE] [--run=OUT.jsonl] [--range=i:j]
                              [--no-continue] [--table=OUT.jsonl] [--dump=NAME]
+                             [--crate-pass=A.jsonl,B.jsonl --order=K --start=dz|100 [--crate-mutate=NAME] [--out=FILE]]
 Exit 1 if a check fails or a control does not fire. Importing this module has no side effects.
 """
 import glob
@@ -704,14 +705,30 @@ def _hl(v):
     return f"{hi!r}:{float(v - hi)!r}"
 
 
-def crate_end(cap, eta_target):
-    """(label, xstar) of conical_global walkstate from the state cap = (eta, F, F', F'') toward eta_target (below the end)"""
+def crate_args(cap):
+    """the state cap = (eta, F, F', F'') as the crate's walkstate takes it"""
     eta, F, g, x = cap
-    p = subprocess.run([CRATE_GLOBAL, "walkstate", repr(float(eta)), _hl(F), _hl(g), _hl(x), repr(float(eta_target))], capture_output=True, text=True,
+    return [repr(float(eta)), _hl(F), _hl(g), _hl(x)]
+
+
+def crate_end(cap, eta_target, order=None, mutate=None):
+    """(label, kind, xstar) of conical_global walkstate from the state cap = (eta, F, F', F'') toward eta_target (below the end); cap may be
+    the four strings of crate_args; order is the crate's --order (its default 30 when None), mutate one of its own --mutate= names"""
+    args = list(cap) if isinstance(cap[0], str) else crate_args(cap)
+    extra = ([f"--order={order}"] if order else []) + ([f"--mutate={mutate}"] if mutate else [])
+    p = subprocess.run([CRATE_GLOBAL, "walkstate"] + args + [repr(float(eta_target))] + extra, capture_output=True, text=True,
                        env=dict(os.environ, RAYON_NUM_THREADS="1"))
+    if not p.stdout.strip():
+        return f"crash exit {p.returncode}: {p.stderr.strip()[-120:]}", None, None
     j = json.loads(p.stdout.strip().splitlines()[-1])
     sing = j.get("sing") or {}
     return j["outcome"], sing.get("kind"), sing.get("xstar")
+
+
+def crate_agrees(res, eta_e):
+    """the crate's result agrees with the continuation's end eta_e: an a3->0 singularity within END_TOL (relative)"""
+    mpm = mp()
+    return bool(res[1] == "a3->0" and res[2] is not None and abs(mpm.mpf(res[2]) - eta_e) / max(1, eta_e) <= END_TOL)
 
 
 def end_eta(o):
@@ -759,24 +776,61 @@ def process_record(rec, mut=None, do_continue=True, t_max=None):
     t1 = time.time()
     cont = {}
     dz = crate_dz(d0)
-    o1, res1 = run_continuation(co, end, s2["F2"], d0, rtol="1e-12", t_max=t_max, capture=(dz,))
+    zs = tuple(sorted({CRATE_DZ, dz}))
+    o1, res1 = run_continuation(co, end, s2["F2"], d0, rtol="1e-12", t_max=t_max, capture=zs)
     o2, _ = run_continuation(co, end, s2["F2"], d0, rtol="1e-14", t_max=t_max)
     row["cont"] = o1
     row["cont_rtol14"] = {k: o2[k] for k in o2 if k in ("end_label", "eta_end", "eta_e", "F_e", "F_end", "acc", "rej", "t")}
     ok2, d2 = end_agree(o1, o2)
     row["agree_rtol"], row["agree_rtol_d"] = ok2, d2
     cap = res1["caps"].get(dz)
+    if "eta_e" in o1:
+        row["crate_in"] = {"target": repr(float(end_eta(o1)) * (1 - 1e-6)), "end_dist": mpm.nstr(mpm.mpf(end[0]) - end_eta(o1), 6),
+                           "starts": {str(z): {"args": crate_args(c), "below": mpm.nstr(s2["eta_kappa"] - c[0], 6)} for z, c in sorted(res1["caps"].items())}}
     if o1["end_label"] != "a3->0" or "eta_e" not in o1:
         row["agree_crate"] = None
     elif cap is None or cap[0] - end_eta(o1) < CRATE_ROOM * CRATE_DMIN:
         row["crate"] = {"outcome": "not applicable", "kind": None, "xstar": None, "end_dist": mpm.nstr(mpm.mpf(end[0]) - end_eta(o1), 6)}
         row["agree_crate"] = None
     else:
-        lab, kind, xstar = crate_end(cap, float(end_eta(o1)) * (1 - 1e-6))
-        row["crate"] = {"outcome": lab, "kind": kind, "xstar": xstar}
-        row["agree_crate"] = bool(kind == "a3->0" and xstar is not None and abs(mpm.mpf(xstar) - end_eta(o1)) / max(1, end_eta(o1)) <= END_TOL)
+        res = crate_end(cap, float(end_eta(o1)) * (1 - 1e-6))
+        row["crate"] = {"outcome": res[0], "kind": res[1], "xstar": res[2]}
+        row["agree_crate"] = crate_agrees(res, end_eta(o1))
     row["t_cont"] = round(time.time() - t1, 1)
     return row
+
+
+def crate_pass(paths, order, start="dz", mutate=None, out=print, sink=None):
+    """the crate check again from the starts stored in the rows, at the crate's --order (and with one of its own mutations): `start` dz is the
+    start the run used (the one order 30 was given), 100 is 100 d0.  Returns the result lines"""
+    mpm = mp()
+    mpm.mp.dps = 40
+    rows = read_rows(paths)
+    lines = []
+    for key in sorted(rows):
+        r = rows[key]
+        ci = r.get("crate_in")
+        if not ci or (r.get("cont") or {}).get("end_label") != "a3->0":
+            continue
+        z = max(ci["starts"], key=int) if start == "dz" else start
+        st = ci["starts"].get(z)
+        eta_e = mpm.mpf(r["cont"]["eta_e"])
+        line = {"fi": key[0], "c": key[1], "order": order, "start": z, "mutate": mutate, "below": st["below"] if st else None, "end_dist": ci["end_dist"],
+                "order30": (r.get("crate") or {}).get("outcome"), "xstar30": (r.get("crate") or {}).get("xstar")}
+        if st is None:
+            line.update(outcome="no start", kind=None, xstar=None, agree=None)
+        else:
+            res = crate_end(st["args"], float(ci["target"]), order=order, mutate=mutate)
+            line.update(outcome=res[0], kind=res[1], xstar=res[2], agree=crate_agrees(res, eta_e),
+                        vacuous=bool(mpm.mpf(ci["end_dist"]) < END_TOL * max(1, eta_e)))
+            if res[2] is not None and line["xstar30"] is not None:
+                line["d30"] = float(abs(mpm.mpf(res[2]) - mpm.mpf(line["xstar30"])) / max(1, eta_e))
+        lines.append(line)
+        if sink:
+            sink.write(json.dumps(line) + "\n")
+            sink.flush()
+        out(f"{key} order {order} start {z}: {line['outcome']} {line['kind']} agree {line['agree']}" + (f" d30 {line['d30']:.1e}" if "d30" in line else ""))
+    return lines
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -899,7 +953,7 @@ def run_controls(mut=None, out=print, only=None):
                 det = ""
                 if cap is not None and "eta_e" in o:
                     kd = crate_end(cap, float(end_eta(o)) * (1 - 1e-6))
-                    ce_ok = kd[1] == "a3->0" and abs(mpm.mpf(kd[2]) - end_eta(o)) / max(1, end_eta(o)) <= END_TOL
+                    ce_ok = crate_agrees(kd, end_eta(o))
                     ok = ok and ce_ok
                     det = f" crate xstar={kd[2]!r} eta_e={o['eta_e']}"
                 ctl.add("c2:real-tangency(1.5,3000)", ok, f"label={o['end_label']} sub={o.get('sub')} p={o.get('p')} eta_e={o.get('eta_e')} min_root_gap={o['gap_rel']} rej={o['rej']} complex={o['complex']}" + det)
@@ -1031,6 +1085,13 @@ def main(argv):
     if "table" in opts:
         paths = [p for p in opts["table"].split(",") if p]
         return 1 if table(paths, opts.get("records") or RECORDS) else 0
+    if "crate-pass" in opts:
+        sink = open(opts["out"], "a") if opts.get("out") else None
+        lines = crate_pass([p for p in opts["crate-pass"].split(",") if p], int(opts["order"]) if opts.get("order") else None, opts.get("start", "dz"),
+                           opts.get("crate-mutate"), out=lambda t: print(t, flush=True), sink=sink)
+        from collections import Counter
+        print("outcomes:", dict(Counter((l["outcome"], l["agree"]) for l in lines)))
+        return 0
     if "run" in opts:
         recs = load_records(opts.get("records") or RECORDS)
         lo, hi = (int(v) if v else d for v, d in zip((opts.get("range") or ":").split(":"), (0, len(recs))))
