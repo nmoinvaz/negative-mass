@@ -426,3 +426,26 @@ identity in a 2×2 basis.
 Status: proved.
 7. **(T)** The tanh f′ < 0 for r > 0: a lemma of #134's file may already contain it. Status: proved.
 8. **(III)** E1 = (λ − μ)², E2 = (λ − μ)²(8λ + μ) for a double root λ with third root μ. Status: proved.
+
+## Coordinator's review (#156)
+
+Lighter review, 2026-12-23, on the Mac (`~/Source/negative-mass/.venv`, Python 3.14.7, sympy 1.14.0, `nice -n 10`,
+`OMP_NUM_THREADS=1`). The run of record was on a Fly sprite (raw `I156-negative-mass-sprite1`, with the design file saved
+at 17:13 UTC before the runs, the report and the first run's log with the three silent controls).
+
+- **Scope.** The branch adds this note, `he_accel_d0.py` and its output, a dated pointer under `he_accel.md`'s Answer, and
+  one sentence of `he_type.md` (below). Nothing else.
+- **Rerun.** `python notes/warp/he_accel_d0.py` exits 0: 20 checks pass and all 15 controls fire, each on the targets of the
+  stored output. The stdout equals `he_accel_d0_output.txt` line for line once wall times, memory peaks and the Python patch
+  version are removed (raw `mac_rerun_output.txt`). **Mutation.** `--mutate=no-rank` exits 1 with `planted` and
+  `exact_points` failed, as stored.
+- **The silent controls.** `disc-sign`, `drop-K1` and `typeIII-drop` were silent in the first run; the note's "Runs" paragraph
+  and the raw log show that they were made to fire by adding points and an independent float check, with no threshold
+  changed.
+- **`he_type.md`, the equator.** Its sentence put "also where Q_eq = 0" after "Type II on equality", so it read as if the
+  Q_eq = 0 points were Type II. The gap it cites (`review_he.md` gap 2) shows they are Type I, and this note agrees (§2).
+  The sentence now places the clause with Type I; the content is gap 2's.
+- **Status.** The existence on the tanh wall is a construction (**proved**) with witness points **certified** by mpmath
+  `iv`; the journey's "none found" rows and the speeds other than the seven listed are not covered. As AGENTS.md asks
+  of computer-assisted and hand proofs relied on later, an independent review is filed as a follow-up; until it
+  reports, the closed forms of K1 and K2 rest on this script alone.
