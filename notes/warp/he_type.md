@@ -75,8 +75,8 @@ the powers v⁶ to v¹² (`structure`, he_type_output.txt §2).
   the v² part, which is block diagonal, with λ₀ = −R_00, S its spatial block and χ the characteristic polynomial of S.
 - **Mixed.** p₈ and p₁₀ are long polynomials, printed in he_type_output.txt §2.
 - **Equator**, c = 0. D = v⁶[r²v²a⁴ − (a + rb)²] Q_eq²/(16r⁶), with Q_eq = 4v²a²F(F + ra) + (a + rb)². The
-  point is Type I exactly when v r f′² > |(r f′)′|, and Type II on equality, also where Q_eq = 0
-  ([review_he.md](review_he.md) gap 2). There j is along E_1, a principal axis of the stress,
+  point is Type I exactly when v r f′² > |(r f′)′|, also where Q_eq = 0 ([review_he.md](review_he.md) gap 2),
+  and Type II on equality. There j is along E_1, a principal axis of the stress,
   and the rule is [Le26]'s momentum criterion 2|j| < |ρ_n + S_∥|.
 - **Axis**, c = ±1. D = −4a²v⁶Q_ax²/r⁶, with Q_ax = a² + r²v²(Fb − a²)². So the axis is Type IV wherever f′ ≠ 0, with
   the pair −R_00 ± iR_01 = v²(f′² − (1 − f)f″) ± i v f′/r_s of phantom_source.md, 16 ± 4i at its sample point.
