@@ -1,0 +1,1044 @@
+#!/usr/bin/env python3
+"""The 126 kappa-curve ends of #183: classification by #185's desingularized flow, and the continuation below the crossing. (issue #203)
+
+kappa = F^2 - eta^2 - 1, N = a3 F''^3 + a2 F''^2 + a1 F'' + a0 (det_classify.conical_N), a3 = 2 F eta^2 kappa.
+  select    the 126 records of #183 (raw I183-rpi5, dump_run_03a, scan --prec dd --mode conserve, kind a3->0) -> conical_kappa_ends_records.json
+  classify  per record: offgrid walk (double-double) to eta* + delta, then conical_eta0.py's desingularized flow at 50 digits, two step sizes
+  continue  per crossing: the physical ODE below the curve in eta, the root of N nearest to the extrapolated F'', adaptive Dormand-Prince
+  controls  planted equations and mutations (see conical_offgrid.md section 12)
+Usage: conical_kappa_ends.py [--select=RAWDIR] [--controls] [--mutate=NAME] [--only=a,b] [--records=FILE] [--run=OUT.jsonl] [--range=i:j]
+                             [--no-continue] [--table=OUT.jsonl] [--dump=NAME]
+Exit 1 if a check fails or a control does not fire. Importing this module has no side effects.
+"""
+import glob
+import json
+import os
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CRATE = os.path.join(HERE, "conical_global")
+OFFGRID = os.path.join(CRATE, "target", "release", "offgrid")
+RECORDS = os.path.join(HERE, "conical_kappa_ends_records.json")
+DPS = 50
+DPS_CONT = 34
+H_FLOW = ("0.02", "0.01")
+_CE = None
+_CO = None
+
+
+def eta0():
+    """conical_eta0 parses sys.argv at import, so it is imported with a clean argv"""
+    global _CE
+    if _CE is None:
+        argv, sys.argv = sys.argv, [sys.argv[0]]
+        sys.path.insert(0, HERE)
+        try:
+            import conical_eta0 as ce
+        finally:
+            sys.argv = argv
+        _CE = ce
+    return _CE
+
+
+def mp():
+    return eta0().mp
+
+
+def coef_fns():
+    global _CO
+    if _CO is None:
+        _CO = eta0().coef_lambdas()
+    return _CO
+
+
+def run_offgrid(args):
+    p = subprocess.run([OFFGRID] + [str(a) for a in args], capture_output=True, text=True, env=dict(os.environ, RAYON_NUM_THREADS="1"))
+    if p.returncode != 0:
+        raise RuntimeError(f"offgrid {' '.join(map(str, args))} exit {p.returncode}: {p.stderr[-300:]}")
+    return json.loads(p.stdout.strip().splitlines()[-1])
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# the 126 records
+# ---------------------------------------------------------------------------------------------------------------
+def select_records(raw_dir):
+    """the records of dump_run_03a whose arguments are exactly `scan --prec dd --mode conserve` (the run of record), on the 818 grid points, with kind a3->0"""
+    import importlib.util
+    argv, sys.argv = sys.argv, [sys.argv[0]]
+    try:
+        spec = importlib.util.spec_from_file_location("conical_offgrid", os.path.join(HERE, "conical_offgrid.py"))
+        cog = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cog)
+    finally:
+        sys.argv = argv
+    grid = set(cog.grid_full())
+    recs = {}
+    for f in sorted(glob.glob(os.path.join(raw_dir, "dump_run_03a", "offgrid_*.jsonl"))):
+        lines = open(f).read().splitlines()
+        toks, sig, i = lines[0].split(), [], 0
+        while i < len(toks):
+            if toks[i] in ("--fi", "--c"):
+                i += 2
+                continue
+            sig.append(toks[i])
+            i += 1
+        if " ".join(sig) != "scan --prec dd --mode conserve":
+            continue
+        for ln in lines[1:]:
+            r = json.loads(ln)
+            recs[(r["fi"], r["c"][0])] = r
+    out = [recs[k] for k in sorted(grid, key=lambda k: (abs(k[0]), k[0], k[1])) if k in recs and recs[k]["kind"] == "a3->0"]
+    keep = ("fi", "c", "kind", "xstar", "bar", "l", "resid", "steps", "x_last")
+    return {"grid_points": len(grid), "scan_records": len(recs), "records": [{k: r[k] for k in keep} for r in out]}
+
+
+def load_records(path=RECORDS):
+    return json.load(open(path))["records"]
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# the desingularized flow (conical_eta0.kappa_cross, started from the offgrid approach state)
+# ---------------------------------------------------------------------------------------------------------------
+def flow_to_kappa(co, state, x0, beta_scale, h, dps=DPS, mut=None, tau_max=200, kz_frac="1e-5"):
+    """(eta, F, g)' = (a3, g a3, w) in tau, w the escaping root of w^3 + a2 w^2 + a1 a3 w + a0 a3^2, RK4 step h/beta, from the state (F, g, F'') at eta = x0.
+    Stops at |kappa| < kz_frac kappa_z once y = g - eta/(2F) has changed sign (kappa_z = |kappa| there), or at |kappa| < 1e-(dps - 10) without a sign change."""
+    ce = eta0()
+    mpm = ce.mp
+    mpm.mp.dps = dps
+    f, g, f2 = state
+    x = mpm.mpf(x0)
+    st = {"w": co[0](f, g, x) * f2}
+    sgn = 1 if f > 0 else -1
+    hh = mpm.mpf(h) / (2 * mpm.sqrt(beta_scale**2 + 1) * beta_scale**3)
+
+    def rhs(yv):
+        a = [cc(yv[1], yv[2], yv[0]) for cc in co]
+        w = ce.wroot(a, st["w"], dps)
+        if mut == "cross-root":
+            w = -a[3] * a[0] / a[2]
+        return [sgn * a[0], sgn * yv[2] * a[0], sgn * w], w, a
+
+    y = [x, f, g]
+    hist = []
+    i = 0
+    kz = None
+    floor = mpm.mpf(10) ** (-(dps - 10))
+    kfrac = mpm.mpf(kz_frac)
+    while True:
+        k1, w, a = rhs(y)
+        kap = y[1] ** 2 - y[0] ** 2 - 1
+        yy = y[2] - y[0] / (2 * y[1])
+        hist.append((float(i * hh), y[0], y[1], y[2], kap, yy, w / a[0] if a[0] != 0 else mpm.inf))
+        if kz is None and len(hist) > 1 and hist[-2][5] * yy < 0:
+            lam = (0 - hist[-2][5]) / (yy - hist[-2][5])
+            kz = abs(hist[-2][4]) * (abs(kap) / abs(hist[-2][4])) ** lam
+        if (kz is not None and abs(kap) < kfrac * kz) or abs(kap) < floor or i * hh > tau_max or (mut and i >= MUT_FLOW_STEPS):
+            break
+        st["w"] = w
+        k2, w2, _ = rhs([y[m] + hh / 2 * k1[m] for m in range(3)])
+        st["w"] = w2
+        k3, w3, _ = rhs([y[m] + hh / 2 * k2[m] for m in range(3)])
+        st["w"] = w3
+        k4, w4, _ = rhs([y[m] + hh * k3[m] for m in range(3)])
+        y = [y[m] + hh / 6 * (k1[m] + 2 * k2[m] + 2 * k3[m] + k4[m]) for m in range(3)]
+        st["w"] = w4
+        i += 1
+    k1, w, a = rhs(y)
+    return {"end": y, "F2": w / a[0], "hist": hist, "a": a, "kz": kz, "n": i}
+
+
+def summarize_flow(res, dps=DPS):
+    """eta_kappa, y_inf (y linear in kappa, extrapolated to kappa = 0), the prediction c sqrt(kappa_z), and F'' against -c eta/sqrt(kappa_z)"""
+    mpm = mp()
+    x, f, g = res["end"]
+    kap = f**2 - x**2 - 1
+    h1, h2 = res["hist"][-2], res["hist"][-1]
+    y2, y1 = h2[5], h1[5]
+    k2, k1 = h2[4], h1[4]
+    yinf = y2 - k2 * (y2 - y1) / (k2 - k1)
+    eta_k = x + kap / x
+    kz = res["kz"]
+    sgn = 1 if f > 0 else -1
+    out = {"eta": x, "eta_kappa": eta_k, "kappa_end": kap, "F": f, "g": g, "yinf": yinf, "y_end": y2, "kz": kz, "F2": res["F2"], "n": res["n"], "sgn": sgn}
+    if kz is not None:
+        cc = eta_k * mpm.sqrt(eta_k**2 + 2) / (2 * mpm.sqrt(2) * f**2)
+        out["c"] = cc
+        out["pred"] = cc * mpm.sqrt(kz)
+        out["F2_lin"] = -sgn * cc * eta_k / mpm.sqrt(kz)
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# the continuation below the crossing: F''' = x(eta, F, F') downward in eta, x the root of N nearest to the extrapolated F''
+# ---------------------------------------------------------------------------------------------------------------
+DP_C = ("0", "1/5", "3/10", "4/5", "8/9", "1", "1")
+DP_A = (
+    (),
+    ("1/5",),
+    ("3/40", "9/40"),
+    ("44/45", "-56/15", "32/9"),
+    ("19372/6561", "-25360/2187", "64448/6561", "-212/729"),
+    ("9017/3168", "-355/33", "46732/5247", "49/176", "-5103/18656"),
+    ("35/384", "0", "500/1113", "125/192", "-2187/6784", "11/84"),
+)
+DP_B5 = ("35/384", "0", "500/1113", "125/192", "-2187/6784", "11/84", "0")
+DP_B4 = ("5179/57600", "0", "7571/16695", "393/640", "-92097/339200", "187/2100", "1/40")
+G_TURN = 1e3
+COMPLEX_TOL = 1e-3
+COMPLEX_H = 1e-9
+MUT_FLOW_STEPS = 8000
+MUT_CONT_SECONDS = 120
+
+
+class ComplexRoot(Exception):
+    """the root of N nearest to the extrapolated F'' is not real at a stage point"""
+
+
+def _frac(s, mpm):
+    n, _, d = s.partition("/")
+    return mpm.mpf(n) / mpm.mpf(d) if d else mpm.mpf(n)
+
+
+def cubic_roots(a, xref, dps):
+    """the three roots of a3 x^3 + a2 x^2 + a1 x + a0: Newton from xref, then the quadratic of the deflated cubic"""
+    mpm = mp()
+    a3, a2, a1, a0 = a
+    xx = xref
+    tol = mpm.mpf(10) ** (-(dps - 8))
+    for _ in range(200):
+        G = ((a3 * xx + a2) * xx + a1) * xx + a0
+        dG = (3 * a3 * xx + 2 * a2) * xx + a1
+        if dG == 0:
+            return list(mpm.polyroots([a3, a2, a1, a0], maxsteps=500, extraprec=4 * dps))
+        stp = G / dG
+        xx -= stp
+        if abs(stp) <= tol * abs(xx):
+            break
+    else:
+        return list(mpm.polyroots([a3, a2, a1, a0], maxsteps=500, extraprec=4 * dps))
+    b2 = a3
+    b1 = a2 + a3 * xx
+    b0 = a1 + b1 * xx
+    sq = mpm.sqrt(b1 * b1 - 4 * b2 * b0)
+    q = -(b1 + sq) / 2 if abs(b1 + sq) >= abs(b1 - sq) else -(b1 - sq) / 2
+    if q == 0:
+        return [xx, mpm.mpf(0), mpm.mpf(0)]
+    return [xx, q / b2 if b2 != 0 else mpm.inf, b0 / q]
+
+
+def nearest_root(co, eta, F, g, xref, dps, rule=None):
+    """(x, roots): the root of N(eta, F, g, x) nearest to xref (rule 'largest': the largest real part).  A root with an imaginary part is a stage's view of a
+    near-double root: its real part is used when |Im| <= COMPLEX_TOL |x - x3| (x3 the third root), otherwise ComplexRoot is raised"""
+    mpm = mp()
+    a = [cc(F, g, eta) for cc in co]
+    rts = cubic_roots(a, xref, dps)
+    if rule == "largest":
+        x = max(rts, key=lambda r: mpm.re(r))
+    else:
+        x = min(rts, key=lambda r: abs(r - xref))
+    if abs(mpm.im(x)) > mpm.mpf(10) ** (-(dps - 12)) * (abs(x) + abs(xref)):
+        far = max(rts, key=lambda r: abs(r - x))
+        if abs(mpm.im(x)) > mpm.mpf(COMPLEX_TOL) * abs(far - x):
+            raise ComplexRoot()
+    return mpm.re(x), rts
+
+
+def rhs_root(co, dps, rule):
+    """the system (F, g)' = (g, x), x the root of N nearest to the extrapolated one"""
+    def f(eta, Y, xr):
+        x, rts = nearest_root(co, eta, Y[0], Y[1], xr, dps, rule)
+        return [Y[1], x], x, rts
+    return f
+
+
+def continue_below(f, eta, Y, d0, eta_stop, dps=30, rtol="1e-12", atol="1e-30", cap=0.02, eta_cap=0.05, h_min_rel=None, max_steps=3000000,
+                   stop=None, marks=(), observe=None, t_max=None, x0=None):
+    """Dormand-Prince 5(4) in eta downward from (eta, Y = (F, F', ...)) with the system f(eta, Y, xr) -> (dY, x, roots).
+    x0 is the F'' to start from.  The step is at most cap * max(distance travelled, d0) and eta_cap * eta, and is rejected when the embedded error exceeds rtol or when a stage's root is complex;
+    each eta in marks (descending) is landed on exactly.  stop(eta, Y, x, roots) returns a label or None after each accepted step.
+    Returns the label, the final state, counts, and the smallest relative distance of the followed root to another root."""
+    mpm = mp()
+    mpm.mp.dps = dps
+    rtol, atol = mpm.mpf(rtol), mpm.mpf(atol)
+    cf = [[_frac(s, mpm) for s in row] for row in DP_A]
+    cc = [_frac(s, mpm) for s in DP_C]
+    b5 = [_frac(s, mpm) for s in DP_B5]
+    b4 = [_frac(s, mpm) for s in DP_B4]
+    eta = mpm.mpf(eta)
+    eta0 = eta
+    Y = [mpm.mpf(v) for v in Y]
+    n = len(Y)
+    marks = [mpm.mpf(m) for m in marks]
+    d0 = mpm.mpf(d0)
+    hmin_rel = mpm.mpf(10) ** (-(dps - 10)) if h_min_rel is None else mpm.mpf(h_min_rel)
+    h = -d0 * mpm.mpf("1e-3")
+    x = f(eta, Y, mpm.mpf(x0) if x0 is not None else Y[2])[1]
+    xprev = eprev = None
+    nacc = nrej = ncomplex = 0
+    label = None
+    gap = (mpm.inf, None)
+    t0 = time.time()
+    k1 = None
+    rts = None
+    last_fail = None
+    while label is None:
+        if nacc >= max_steps or (t_max is not None and time.time() - t0 > t_max):
+            label = "STEPLIMIT"
+            break
+        hcap = mpm.mpf(cap) * max(eta0 - eta, d0)
+        if eta_cap is not None:
+            hcap = min(hcap, mpm.mpf(eta_cap) * eta)
+        if abs(h) > hcap:
+            h = -hcap
+        target = marks[0] if marks else eta_stop
+        landing = eta + h <= target
+        if landing:
+            h = target - eta
+        if abs(h) < hmin_rel * max(abs(eta), mpm.mpf("1e-3")):
+            label = "COMPLEX" if last_fail == "complex" else "TINYSTEP"
+            break
+        slope = (x - xprev) / (eta - eprev) if xprev is not None else 0
+        try:
+            K = []
+            for s in range(7):
+                if s == 0 and k1 is not None:
+                    K.append(k1)
+                    continue
+                es = eta + cc[s] * h
+                Ys = [Y[i] + h * sum(cf[s][j] * K[j][i] for j in range(s)) for i in range(n)]
+                K.append(f(es, Ys, x + slope * (es - eta))[0])
+            Yn = [Y[i] + h * sum(b5[j] * K[j][i] for j in range(7)) for i in range(n)]
+            Ye = [Y[i] + h * sum(b4[j] * K[j][i] for j in range(7)) for i in range(n)]
+            err = max(abs(Yn[i] - Ye[i]) / (atol + rtol * abs(Yn[i])) for i in range(n))
+        except ComplexRoot:
+            ncomplex += 1
+            last_fail = "complex"
+            h = h / 4
+            if abs(h) < COMPLEX_H * max(eta0 - eta, d0):
+                label = "COMPLEX"
+            continue
+        if err > 1:
+            nrej += 1
+            last_fail = "error"
+            h = h * max(mpm.mpf("0.2"), mpm.mpf("0.9") * err ** mpm.mpf("-0.2"))
+            continue
+        en = eta + h
+        try:
+            dYn, xn, rts_n = f(en, Yn, x + slope * h)
+        except ComplexRoot:
+            ncomplex += 1
+            last_fail = "complex"
+            h = h / 4
+            if abs(h) < COMPLEX_H * max(eta0 - eta, d0):
+                label = "COMPLEX"
+            continue
+        eprev, xprev = eta, x
+        eta, Y, x, rts = (target if landing else en), Yn, xn, rts_n
+        k1 = dYn
+        nacc += 1
+        if rts is not None:
+            gp = sorted(abs(r - x) for r in rts)[1] / abs(x)
+            if gp < gap[0]:
+                gap = (gp, eta)
+        fac = mpm.mpf(5) if err == 0 else min(mpm.mpf(5), max(mpm.mpf("0.2"), mpm.mpf("0.9") * err ** mpm.mpf("-0.2")))
+        h = h * fac
+        if landing and marks:
+            marks.pop(0)
+            if observe is not None:
+                observe("mark", eta, Y, x, rts)
+        elif observe is not None:
+            observe("step", eta, Y, x, rts)
+        if stop is not None:
+            label = stop(eta, Y, x, rts)
+        if label is None and eta <= eta_stop:
+            label = "ETASTOP"
+    return {"label": label, "eta": eta, "Y": Y, "x": x, "roots": rts, "acc": nacc, "rej": nrej, "complex": ncomplex, "gap": gap, "t": time.time() - t0}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# the end of a continuation
+# ---------------------------------------------------------------------------------------------------------------
+F_ZERO = 1e-6
+KAPPA_E_FRAC = 0.1
+
+
+def make_stop():
+    """the labels of the stops: a3->0 (kappa <= 0 after kappa > 0: a transversal contact), a turning point with F' -> infinity (labelled a3->0 when the fit kappa = kappa_e + c/F'
+    has |kappa_e| <= KAPPA_E_FRAC kappa, else turn), F->0 (F reaches 1e-6 of its starting sign)"""
+    hist = []
+    info = {}
+    seen = []
+    sign = []
+    last = []
+
+    def stop(eta, Y, x, rts):
+        lab = _stop(eta, Y, x, rts)
+        if lab == "F->0":
+            info["prev"] = last[0] if last else None
+        last[:] = [(eta, Y[0], Y[1])]
+        return lab
+
+    def _stop(eta, Y, x, rts):
+        mpm = mp()
+        F, g = Y[0], Y[1]
+        if not sign:
+            sign.append(1 if F > 0 else -1)
+        kap = F * F - eta * eta - 1
+        if abs(g) >= 10:
+            hist.append((abs(g), kap, abs(x)))
+        if kap > 0:
+            seen.append(1)
+        if kap <= 0 and seen:
+            info.update(kappa=kap, g=g)
+            return "a3->0"
+        if sign[0] * F <= F_ZERO:
+            return "F->0"
+        if abs(g) >= G_TURN:
+            g2, k2, x2 = hist[-1]
+            g1, k1, x1 = ([h for h in hist if h[0] <= g2 / 2] or hist[:1])[-1]
+            c = (k1 - k2) / (1 / g1 - 1 / g2)
+            ke = k2 - c / g2
+            info.update(kappa=kap, g=g, kappa_e=ke, kappa_fit_c=c, p=mpm.log(x2 / x1) / mpm.log(g2 / g1))
+            return "a3->0" if abs(ke) <= KAPPA_E_FRAC * abs(k2) else "turn"
+        return None
+    stop.info = info
+    return stop
+
+
+def zero_F(p0, p1):
+    """the zero of F between the last two accepted points (eta, F, F') by the cubic Hermite interpolant, or by the tangent line when F has not changed sign"""
+    mpm = mp()
+    e1, F1, g1 = p1
+    if p0 is None or F1 * p0[1] > 0:
+        return e1 - F1 / g1
+    e0, F0, g0 = p0
+    d = e1 - e0
+
+    def H(t):
+        t2, t3 = t * t, t * t * t
+        return (2 * t3 - 3 * t2 + 1) * F0 + (t3 - 2 * t2 + t) * d * g0 + (-2 * t3 + 3 * t2) * F1 + (t3 - t2) * d * g1
+    lo, hi = mpm.mpf(0), mpm.mpf(1)
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if H(mid) * F0 > 0:
+            lo = mid
+        else:
+            hi = mid
+    return e0 + d * (lo + hi) / 2
+
+
+def end_record(res, stop):
+    """the fields of a continuation's end"""
+    mpm = mp()
+    eta, (F, g), x = res["eta"], res["Y"][:2], res["x"]
+    out = {"label": res["label"], "eta_end": mpm.nstr(eta, 17), "F_end": mpm.nstr(F, 17), "g_end": mpm.nstr(g, 12), "x_end": mpm.nstr(x, 12), "kappa_end": mpm.nstr(F * F - eta * eta - 1, 8),
+           "acc": res["acc"], "rej": res["rej"], "complex": res["complex"], "gap_rel": mpm.nstr(res["gap"][0], 6), "gap_eta": None if res["gap"][1] is None else mpm.nstr(res["gap"][1], 17),
+           "t": round(res["t"], 1)}
+    if res["label"] == "F->0":
+        out["eta_zero"] = mpm.nstr(zero_F(stop.info.get("prev"), (eta, F, g)), 12)
+    if res["label"] == "COMPLEX" and res["roots"] is not None:
+        out["roots_rel"] = [mpm.nstr(abs(r - x) / abs(x), 4) for r in res["roots"]]
+    if res["label"] in ("a3->0", "turn"):
+        info = stop.info
+        out["kappa_e"] = mpm.nstr(info["kappa_e"], 6) if "kappa_e" in info else None
+        out["sub"] = "vertical" if "kappa_e" in info else "transversal"
+        if abs(g) >= G_TURN:
+            u = abs(g) / (2 * abs(x))
+            out["eta_e"] = mpm.nstr(eta - u, 17)
+            out["F_e"] = mpm.nstr(F - g * abs(g) / abs(x), 17)
+            out["x_over_g3"] = mpm.nstr(x / g**3, 8)
+            out["p"] = mpm.nstr(info["p"], 6)
+    return out
+
+
+def classify_floor(p):
+    """p = {1e-2: eta F', 1e-4: ..., 1e-6: ...}: 'log' when p(1e-6)/p(1e-4) is within 10% of 1, 'regular' when it is at most 0.05, else 'other'"""
+    p4, p6 = p.get(1e-4), p.get(1e-6)
+    if p4 is None or p6 is None or p4 == 0:
+        return None, None
+    r = p6 / p4
+    return ("log" if abs(r - 1) <= 0.1 else "regular" if abs(r) <= 0.05 else "other"), r
+
+
+def cont_dps(eta, d0):
+    """digits for the continuation: eta - eta_kappa must be resolved to 14 digits at the scale d0 of the tangency"""
+    mpm = mp()
+    return max(DPS_CONT, int(mpm.ceil(mpm.log10(abs(eta) / d0))) + 16)
+
+
+def run_continuation(co, state, x0, d0, rule=None, rtol="1e-12", dps=None, t_max=None, eta_stop="1e-6", marks=("1e-2", "1e-4", "1e-6"), eta_cap="0.05", curve=True,
+                     p_of=None, capture=()):
+    """continue_below from state = (eta, F, F') with F'' = x0; curve=False drops the kappa-curve and F stops (planted equations)"""
+    mpm = mp()
+    if dps is None:
+        dps = cont_dps(state[0], d0)
+    mpm.mp.dps = dps
+    eta, F, g = [mpm.mpf(v) for v in state]
+    stop = make_stop() if curve else (lambda *a: None)
+    marks_p = {}
+    caps = {}
+    p_of = p_of or (lambda e, gg: e * gg)
+
+    def observe(kind, e, Y, x, rts):
+        if kind == "mark":
+            marks_p[float(e)] = p_of(e, Y[1])
+        for m in capture:
+            if m not in caps and eta - e >= m * d0:
+                caps[m] = (e, Y[0], Y[1], x)
+    f = rhs_root(co, dps, rule)
+    res = continue_below(f, eta, [F, g], d0, mpm.mpf(eta_stop), dps=dps, rtol=rtol, stop=stop, marks=marks, observe=observe, x0=x0, t_max=t_max,
+                         eta_cap=None if eta_cap is None else mpm.mpf(eta_cap))
+    out = end_record(res, stop if curve else make_stop())
+    out["dps"] = dps
+    out["rtol"] = rtol
+    if res["label"] == "ETASTOP":
+        kind, r = classify_floor(marks_p)
+        out["floor"] = kind
+        out["p"] = {k: mpm.nstr(v, 8) for k, v in marks_p.items()}
+        out["p_ratio"] = None if r is None else mpm.nstr(r, 6)
+    out["end_label"] = end_label(out)
+    res["caps"] = caps
+    return out, res
+
+
+def end_label(o):
+    """the label of the task: F->0, F->inf, fold, a3->0, floor (a log end at eta = 0), regular (a regular crossing of eta = 0), else other:<stop>"""
+    lab = o["label"]
+    if lab == "COMPLEX":
+        return "fold"
+    if lab == "ETASTOP":
+        return {"regular": "regular", "log": "floor", "other": "floor?"}.get(o.get("floor"), "other:ETASTOP")
+    if lab in ("a3->0", "F->0", "turn"):
+        return lab
+    return "other:" + lab
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# the records
+# ---------------------------------------------------------------------------------------------------------------
+GATE = 1e-8
+RATIO_TOL = 2e-3
+F2_TOL = 1e-3
+STEP_TOL = 1e-6
+N_TOL = 1e-30
+Y_ZERO_FRAC = 1e-2
+DELTA = 1e-4
+COMPLEX_207 = {(2.0, 1e4): "TINYSTEP", (-2.0, -1e4): "TINYSTEP", (4.0, 3e4): "TINYSTEP", (8.0, 1e5): "TINYSTEP", (128.0, -1e6): "TINYSTEP",
+               (5.0, 3e4): "F->0", (12.0, 1e5): "F->0", (24.0, 3e5): "F->0", (64.0, 1e6): "F->0", (128.0, -3e6): "F->0"}
+
+
+def approach(fi, c, xs, dps=DPS):
+    """the state of the walker (double-double) at eta* + DELTA max(1, eta*), as mpf"""
+    mpm = mp()
+    mpm.mp.dps = dps
+    x0 = float(mpm.mpf(xs) + mpm.mpf(DELTA) * max(1, mpm.mpf(xs)))
+    j = run_offgrid(["walk", "--prec", "dd", "--fi", repr(float(fi)), "--c", repr(float(c)), "--to", repr(x0)])
+    state = [sum(mpm.mpf(v) for v in j[k]) for k in ("F", "F1", "F2")]
+    return j, mpm.mpf(j["x"]), state
+
+
+def approach185(fi, c, xs, dps=DPS):
+    """#185's approach: conical_global walk (order 30, tolerance 1e-32) to eta* + 1e-4, as conical_eta0.kappa_cross"""
+    ce = eta0()
+    mpm = ce.mp
+    mpm.mp.dps = dps
+    jj = ce.crate_json(["walk", fi, c, repr(float(mpm.mpf(xs) + mpm.mpf("1e-4"))), 30, "1e-32", 0.5])
+    return jj, mpm.mpf(jj["x"]), [mpm.mpf(v[0]) + mpm.mpf(v[1]) for v in jj["state"]]
+
+
+def classify_flow(co, xs, x, state, mut=None, dps=DPS):
+    """the flow at the two step sizes and the numbers the classification rule uses"""
+    mpm = mp()
+    r1 = flow_to_kappa(co, state, x, xs, H_FLOW[0], dps, mut)
+    r2 = flow_to_kappa(co, state, x, xs, H_FLOW[1], dps, mut)
+    s1, s2 = summarize_flow(r1, dps), summarize_flow(r2, dps)
+    return r1, r2, s1, s2
+
+
+def judge(co, rec_xs, s1, s2, mut=None):
+    """the rule: class 'crossing' when every criterion holds, else 'other' with the failed criteria.  'y0' (y_inf = 0, so the C1 rule applies): y does not change sign and
+    |y| <= Y_ZERO_FRAC c sqrt|kappa| down to the floor, or |y_inf| <= Y_ZERO_FRAC c sqrt(kappa_z)"""
+    mpm = mp()
+    sgn = s2["sgn"]
+    out = {"eta_kappa": s2["eta_kappa"], "kappa_end": s2["kappa_end"], "yinf": s2["yinf"], "kz": s2["kz"], "F2": s2["F2"], "n": s2["n"]}
+    fail = []
+    x, f = s2["eta_kappa"], s2["F"]
+    if mut == "gate-shift":
+        rec_xs = mpm.mpf(rec_xs) + mpm.mpf("1e-6")
+    gate = abs(x - mpm.mpf(rec_xs)) / max(1, abs(mpm.mpf(rec_xs)))
+    out["gate"] = gate
+    if gate >= GATE:
+        fail.append("gate")
+    if s2["kz"] is None:
+        cc = x * mpm.sqrt(x**2 + 2) / (2 * mpm.sqrt(2) * f**2)
+        out["c"] = cc
+        out["ratio_logend"] = abs(s2["y_end"]) / (cc * mpm.sqrt(abs(s2["kappa_end"])))
+        fail.append("y0" if out["ratio_logend"] <= Y_ZERO_FRAC else "no_sign_change")
+        return "other", out, fail
+    pred = s2["pred"] * (mpm.mpf("1.003") if mut == "pred-scale" else 1)
+    ratio = sgn * s2["yinf"] / pred
+    out["pred"], out["ratio"] = pred, ratio
+    out["F2_lin"] = s2["F2_lin"]
+    out["F2_ratio"] = s2["F2"] / s2["F2_lin"]
+    if abs(ratio) <= Y_ZERO_FRAC:
+        fail.append("y0")
+        return "other", out, fail
+    out["d_h"] = max(abs(s1["eta_kappa"] - s2["eta_kappa"]) / s2["eta_kappa"], abs(s1["yinf"] - s2["yinf"]) / abs(s2["yinf"]), abs(s1["F2"] - s2["F2"]) / abs(s2["F2"]))
+    a = [cc(f, s2["g"], s2["eta"]) for cc in co]
+    F2 = s2["F2"]
+    terms = [abs(a[0] * F2**3), abs(a[1] * F2**2), abs(a[2] * F2), abs(a[3])]
+    out["nres"] = abs(((a[0] * F2 + a[1]) * F2 + a[2]) * F2 + a[3]) / sum(terms)
+    if not sgn * s2["yinf"] > 0:
+        fail.append("sign")
+    if abs(ratio - 1) >= RATIO_TOL:
+        fail.append("ratio")
+    if abs(out["F2_ratio"] - 1) >= F2_TOL:
+        fail.append("F2")
+    if out["d_h"] >= STEP_TOL:
+        fail.append("step")
+    if out["nres"] >= N_TOL:
+        fail.append("N")
+    return ("crossing" if not fail else "other"), out, fail
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# planted equations
+# ---------------------------------------------------------------------------------------------------------------
+PLANT_A = "1e-6"
+PLANT_B0 = "1e3"
+PLANT_ETA = "1.5"
+PLANT_K0 = 1000
+PLANT_KLOG = "1e-12"
+
+
+def planted_flow_system(co, A=None, B0=None):
+    """N_p = N - R with R(eta, F) = N(eta, F, G, X) so that every solution of F' = G(eta, F) solves N_p = 0: G = eta/(2F) + A + B(eta) kappa with A B = c^2 (a crossing with
+    y_inf = A at kappa_z = A/B), or G = eta/(2F) + B0 kappa (y = B0 kappa -> 0: a log end).  Returns the coefficient list of N_p and (G, X = G_eta + G_F G)"""
+    ce = eta0()
+    sp = ce.sp
+    e, F = ce.ETA, ce.F0
+    kap = F**2 - e**2 - 1
+    if A is not None:
+        Ar = sp.Rational(A)
+        B = e**2 * (e**2 + 2) / (8 * (e**2 + 1) ** 2 * Ar)
+        Gx = e / (2 * F) + Ar + B * kap
+    else:
+        Gx = e / (2 * F) + sp.Rational(B0) * kap
+    Xx = sp.diff(Gx, e) + sp.diff(Gx, F) * Gx
+    G, X = [sp.lambdify((e, F), ex, "mpmath") for ex in (Gx, Xx)]
+
+    def a0p(Fv, g, eta):
+        gg, xx = G(eta, Fv), X(eta, Fv)
+        a = [cc(Fv, gg, eta) for cc in co]
+        return co[3](Fv, g, eta) - (((a[0] * xx + a[1]) * xx + a[2]) * xx + a[3])
+    return list(co[:3]) + [a0p], (G, X)
+
+
+def planted_start(GX, eta_c, kz, K0=PLANT_K0, n=64, dps=DPS):
+    """(eta, F, F', F'') on the planted solution through (eta_c, sqrt(eta_c^2 + 1)), integrated upward by RK4 to kappa ~ -K0 kappa_z"""
+    mpm = mp()
+    mpm.mp.dps = dps
+    G, X = GX
+    eta = mpm.mpf(eta_c)
+    F = mpm.sqrt(eta**2 + 1)
+    h = K0 * kz / eta / n
+    for _ in range(n):
+        k1 = G(eta, F)
+        k2 = G(eta + h / 2, F + h / 2 * k1)
+        k3 = G(eta + h / 2, F + h / 2 * k2)
+        k4 = G(eta + h, F + h * k3)
+        F += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+        eta += h
+    return eta, F, G(eta, F), X(eta, F)
+
+
+def planted_classify(kind, mut=None):
+    """kind 'cross' or 'log': the planted equation through the same approach-free path (flow, summary, judge); returns (class, out, fail, truth)"""
+    mpm = mp()
+    mpm.mp.dps = DPS
+    co = coef_fns()
+    if kind == "cross":
+        cop, GX = planted_flow_system(co, A=PLANT_A)
+        Ar = mpm.mpf(PLANT_A)
+        eta_c = mpm.mpf(PLANT_ETA)
+        c = eta_c * mpm.sqrt(eta_c**2 + 2) / (2 * mpm.sqrt(2) * (eta_c**2 + 1))
+        kz = Ar * Ar / c**2
+        eta, F, g, x = planted_start(GX, eta_c, kz)
+        truth = {"yinf": Ar, "eta_c": eta_c, "F2": GX[1](eta_c, mpm.sqrt(eta_c**2 + 1)), "kz": kz}
+    else:
+        cop, GX = planted_flow_system(co, B0=PLANT_B0)
+        eta = mpm.mpf(PLANT_ETA)
+        F = mpm.sqrt(eta**2 + 1 - mpm.mpf(PLANT_KLOG))
+        g, x = GX[0](eta, F), GX[1](eta, F)
+        truth = {"yinf": mpm.mpf(0)}
+    r1 = flow_to_kappa(cop, [F, g, x], eta, mpm.mpf(PLANT_ETA), H_FLOW[0], DPS, mut)
+    r2 = flow_to_kappa(cop, [F, g, x], eta, mpm.mpf(PLANT_ETA), H_FLOW[1], DPS, mut)
+    s1, s2 = summarize_flow(r1), summarize_flow(r2)
+    cls, out, fail = judge(cop, truth.get("eta_c", s2["eta_kappa"]), s1, s2, mut)
+    out["F2_plant"] = GX[1](s2["eta"], s2["F"])
+    return cls, out, fail, truth, cop, r2, s2
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# the crate's Taylor walker as an independent check of the end, started past the tangency
+# ---------------------------------------------------------------------------------------------------------------
+CRATE_GLOBAL = os.path.join(CRATE, "target", "release", "conical_global")
+CRATE_DZ = 100
+END_TOL = 1e-9
+
+
+def _hl(v):
+    mpm = mp()
+    v = mpm.mpf(v)
+    hi = float(v)
+    return f"{hi!r}:{float(v - hi)!r}"
+
+
+def crate_end(cap, eta_target):
+    """(label, xstar) of conical_global walkstate from the state cap = (eta, F, F', F'') toward eta_target (below the end)"""
+    eta, F, g, x = cap
+    p = subprocess.run([CRATE_GLOBAL, "walkstate", repr(float(eta)), _hl(F), _hl(g), _hl(x), repr(float(eta_target))], capture_output=True, text=True,
+                       env=dict(os.environ, RAYON_NUM_THREADS="1"))
+    j = json.loads(p.stdout.strip().splitlines()[-1])
+    sing = j.get("sing") or {}
+    return j["outcome"], sing.get("kind"), sing.get("xstar")
+
+
+def end_eta(o):
+    mpm = mp()
+    return mpm.mpf(o.get("eta_e") or o["eta_end"])
+
+
+def end_agree(o1, o2):
+    """labels equal and the end (eta_e, F_e) equal to END_TOL relative"""
+    mpm = mp()
+    if o1["end_label"] != o2["end_label"]:
+        return False, "label"
+    if o1["end_label"] not in ("a3->0", "turn"):
+        return True, None
+    d = abs(end_eta(o1) - end_eta(o2)) / max(1, abs(end_eta(o1)))
+    k = "F_e" if "F_e" in o1 and "F_e" in o2 else "F_end"
+    dF = abs(mpm.mpf(o1[k]) - mpm.mpf(o2[k])) / abs(mpm.mpf(o1[k]))
+    return (d <= END_TOL and dF <= END_TOL), f"{float(d):.1e},{float(dF):.1e}"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# one record
+# ---------------------------------------------------------------------------------------------------------------
+def process_record(rec, mut=None, do_continue=True, t_max=None):
+    """class, y_inf, the numbers of the rule, and for a crossing its continuation (two tolerances, the crate)"""
+    mpm = mp()
+    fi, c, xs = rec["fi"], rec["c"], rec["xstar"]
+    c = c[0] if isinstance(c, list) else c
+    co = coef_fns()
+    t0 = time.time()
+    j, x, st = approach(fi, c, xs)
+    r1, r2, s1, s2 = classify_flow(co, mpm.mpf(xs), x, st, mut)
+    cls, o, fail = judge(co, xs, s1, s2, mut)
+    row = {"fi": fi, "c": c, "xstar": xs, "class": cls, "fail": fail, "t_class": round(time.time() - t0, 1), "approach_steps": j["steps"]}
+    for k in ("eta_kappa", "yinf", "kz", "F2", "pred", "ratio", "F2_lin", "F2_ratio", "d_h", "nres", "gate", "c", "ratio_logend"):
+        if k in o and o[k] is not None:
+            row[k] = mpm.nstr(o[k], 12)
+    row["eta_minus_xstar"] = mpm.nstr(o["eta_kappa"] - mpm.mpf(xs), 6)
+    row["n_flow"] = s2["n"]
+    row["label_207"] = COMPLEX_207.get((float(fi), float(c)))
+    if cls != "crossing" or not do_continue:
+        return row
+    end = r2["end"]
+    d0 = s2["kz"] / s2["eta_kappa"]
+    t1 = time.time()
+    cont = {}
+    o1, res1 = run_continuation(co, end, s2["F2"], d0, rtol="1e-12", t_max=t_max, capture=(CRATE_DZ,))
+    o2, _ = run_continuation(co, end, s2["F2"], d0, rtol="1e-14", t_max=t_max)
+    row["cont"] = o1
+    row["cont_rtol14"] = {k: o2[k] for k in o2 if k in ("end_label", "eta_end", "eta_e", "F_e", "F_end", "acc", "rej", "t")}
+    ok2, d2 = end_agree(o1, o2)
+    row["agree_rtol"], row["agree_rtol_d"] = ok2, d2
+    cap = res1["caps"].get(CRATE_DZ)
+    if cap is not None and o1["end_label"] == "a3->0" and "eta_e" in o1:
+        lab, kind, xstar = crate_end(cap, float(end_eta(o1)) * (1 - 1e-6))
+        row["crate"] = {"outcome": lab, "kind": kind, "xstar": xstar}
+        row["agree_crate"] = bool(kind == "a3->0" and xstar is not None and abs(mpm.mpf(xstar) - end_eta(o1)) / max(1, end_eta(o1)) <= END_TOL)
+    else:
+        row["agree_crate"] = None
+    row["t_cont"] = round(time.time() - t1, 1)
+    return row
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# controls
+# ---------------------------------------------------------------------------------------------------------------
+MUTATIONS = ("cross-root", "old-root", "pred-scale", "gate-shift", "floor-p", "fold-blind")
+CTRL_185 = (
+    (1.5, 3000.0, 3.62378e-9, 1.95064e-5, 1.00017, -5607.753422),
+    (2.0, 3000.0, 9.76452e-9, 4.39187e-5, 1.00022, -4547.849256),
+    (-2.0, -3000.0, 9.76452e-9, -4.39187e-5, 1.00022, 4547.849256),
+)
+TOL_185 = {"d_eta": 1e-4, "yinf": 1e-5, "ratio": 2e-5, "F2": 1e-6}
+TOL_PLANT = 1e-5
+TOL_TANGENT = 1e-9
+P_TOL = 0.01
+FOLD_TOL = 2e-4
+
+
+def crate_xstar(fi, c):
+    p = subprocess.run([CRATE_GLOBAL, "walk", repr(float(fi)), repr(float(c))], capture_output=True, text=True, env=dict(os.environ, RAYON_NUM_THREADS="1"))
+    return json.loads(p.stdout.strip().splitlines()[-1])["xstar"]
+
+
+class Ctl:
+    def __init__(self, out):
+        self.out, self.rows = out, []
+
+    def add(self, name, ok, detail):
+        self.rows.append((name, bool(ok)))
+        self.out(f"control {name}: {'ok' if ok else 'FAIL'}  {detail}")
+
+
+def rel(a, b):
+    mpm = mp()
+    return abs(mpm.mpf(a) - mpm.mpf(b)) / abs(mpm.mpf(b))
+
+
+def planted_poly(kind):
+    """coefficient lambdas (args F, g, eta) of the planted ends: tangency 'clairaut' x^3/3 + eta x - g (F = C eta^2/2 + C^3 eta/3 + F0, F'' = C), 'floor' (x + g/eta)(x^2 + 1) (F = K ln eta),
+    'turn' (x + 2 g^3)(x^2 + 1) (F = F1 + sqrt(eta - eta0)), 'fold' ((x - 2)^2 - (eta - 1))(x + 10) (F'' = 2 + sqrt(eta - 1))"""
+    mpm = mp()
+    one = lambda F, g, e: mpm.mpf(1)
+    if kind == "clairaut":
+        return [lambda F, g, e: mpm.mpf(1) / 3, lambda F, g, e: mpm.mpf(0), lambda F, g, e: e, lambda F, g, e: -g]
+    if kind == "floor":
+        return [one, lambda F, g, e: g / e, one, lambda F, g, e: g / e]
+    if kind == "turn":
+        return [one, lambda F, g, e: 2 * g**3, one, lambda F, g, e: 2 * g**3]
+    if kind == "fold":
+        return [one, lambda F, g, e: mpm.mpf(6), lambda F, g, e: -35 - e, lambda F, g, e: 50 - 10 * e]
+    raise ValueError(kind)
+
+
+def run_controls(mut=None, out=print, only=None):
+    """(a) #185's three points through the pipeline, (b) planted crossing and log end, (c) planted and real tangency, (d) planted end labels.  Returns the failed names"""
+    global COMPLEX_TOL
+    mpm = mp()
+    ctl = Ctl(out)
+    co = coef_fns()
+    want = lambda n: only is None or n in only
+    rule = "largest" if mut == "old-root" else None
+    tm = MUT_CONT_SECONDS if mut else None
+    p_of = (lambda e, g: g) if mut == "floor-p" else None
+    saved_tol = COMPLEX_TOL
+    if mut == "fold-blind":
+        COMPLEX_TOL = 1e9
+    flow_a1 = None
+    try:
+        for i, (fi, c, d_eta, yinf, ratio, F2) in enumerate(CTRL_185):
+            if not want("a"):
+                break
+            ref = crate_xstar(fi, c)
+            eta_k185 = None
+            for tag, appr, nm in (("185", approach185, f"a{i + 1}"), ("offgrid", approach, f"a{i + 1}o")):
+                j, x, st = appr(fi, c, ref)
+                r1, r2, s1, s2 = classify_flow(co, mpm.mpf(ref), x, st, mut)
+                cls, o, fail = judge(co, ref, s1, s2, mut)
+                got = {"yinf": rel(o["yinf"], yinf), "ratio": abs(o["ratio"] - ratio) if "ratio" in o else 1, "F2": rel(o["F2"], F2)}
+                tol = dict(TOL_185)
+                if tag == "185":
+                    eta_k185 = o["eta_kappa"]
+                    got["d_eta"] = rel(o["eta_kappa"] - mpm.mpf(ref), d_eta)
+                else:
+                    got["d_eta"] = abs(o["eta_kappa"] - eta_k185) / max(1, mpm.mpf(ref))
+                    tol["d_eta"] = GATE
+                ok = cls == "crossing" and all(got[k] <= tol[k] for k in got)
+                ctl.add(f"{nm}:({fi:g},{c:g}):{tag}-walk", ok, f"class={cls} fail={fail} " + " ".join(f"{k}={float(v):.2e}(tol {tol[k]:.0e})" for k, v in got.items())
+                        + f" eta_k-eta*={mpm.nstr(o['eta_kappa'] - mpm.mpf(ref), 6)} yinf={mpm.nstr(o['yinf'], 7)} ratio={mpm.nstr(o.get('ratio', 0), 6)} F2={mpm.nstr(o['F2'], 10)}")
+                if i == 0 and tag == "185":
+                    flow_a1 = (r2, s2)
+        if want("b"):
+            for kind in ("cross", "log"):
+                cls, o, fail, truth, cop, r2, s2 = planted_classify(kind, mut)
+                if kind == "cross":
+                    e_y, e_F = rel(o["yinf"], truth["yinf"]), rel(o["F2"], truth["F2"])
+                    ok = cls == "crossing" and e_y <= TOL_PLANT and e_F <= TOL_PLANT
+                    ctl.add("b1:planted-crossing", ok, f"class={cls} fail={fail} yinf/A-1={float(e_y):.2e} F2/F2_plant-1={float(e_F):.2e}(tol {TOL_PLANT:.0e}) ratio={mpm.nstr(o.get('ratio', 0), 6)}"
+                            f" eta_k-eta_c={mpm.nstr(o['eta_kappa'] - truth['eta_c'], 3)} gate={mpm.nstr(o['gate'], 3)}")
+                else:
+                    e_F = rel(o["F2"], o["F2_plant"])
+                    ok = cls == "other" and fail == ["y0"] and e_F <= TOL_PLANT
+                    ctl.add("b2:planted-log-end", ok, f"class={cls} fail={fail} |y_end|/(c sqrt|kappa|)={mpm.nstr(o.get('ratio_logend', 0), 3)} F2/F2_plant-1={float(e_F):.2e}")
+        if want("c"):
+            mpm.mp.dps = 30
+            cc = planted_poly("clairaut")
+            C, F0 = mpm.mpf(1), mpm.mpf("0.3")
+            ex = lambda e: (C * e**2 / 2 + C**3 * e / 3 + F0, C * e + C**3 / 3)
+            o, res = run_continuation(cc, (0, F0, C**3 / 3), C, 1, rule=rule, dps=30, eta_stop="-3", marks=(), eta_cap=None, curve=False, t_max=tm)
+            Fx, gx = ex(res["eta"])
+            e = max(abs(res["Y"][0] - Fx), abs(res["Y"][1] - gx), abs(res["x"] - C))
+            ctl.add("c1:planted-tangency", o["label"] == "ETASTOP" and e <= TOL_TANGENT, f"label={o['label']} eta_end={mpm.nstr(res['eta'], 6)} max|F,F',F''-exact|={float(e):.2e}(tol {TOL_TANGENT:.0e})"
+                    f" min_root_gap={mpm.nstr(res['gap'][0], 3)} at eta={mpm.nstr(res['gap'][1], 6) if res['gap'][1] is not None else None} rej={res['rej']} complex={res['complex']}")
+            if flow_a1 is not None:
+                r2, s2 = flow_a1
+                d0 = s2["kz"] / s2["eta_kappa"]
+                o, res = run_continuation(co, r2["end"], s2["F2"], d0, rule=rule, capture=(CRATE_DZ,), t_max=tm)
+                ok = o["end_label"] == "a3->0" and o.get("sub") == "vertical" and abs(mpm.mpf(o.get("p", 0)) - 3) <= P_TOL
+                cap = res["caps"].get(CRATE_DZ)
+                det = ""
+                if cap is not None and "eta_e" in o:
+                    kd = crate_end(cap, float(end_eta(o)) * (1 - 1e-6))
+                    ce_ok = kd[1] == "a3->0" and abs(mpm.mpf(kd[2]) - end_eta(o)) / max(1, end_eta(o)) <= END_TOL
+                    ok = ok and ce_ok
+                    det = f" crate xstar={kd[2]!r} eta_e={o['eta_e']}"
+                ctl.add("c2:real-tangency(1.5,3000)", ok, f"label={o['end_label']} sub={o.get('sub')} p={o.get('p')} eta_e={o.get('eta_e')} min_root_gap={o['gap_rel']} rej={o['rej']} complex={o['complex']}" + det)
+        if want("d"):
+            mpm.mp.dps = 30
+            pl = planted_poly("floor")
+            o, _ = run_continuation(planted_poly("clairaut"), (1, 1, mpm.mpf(1) + mpm.mpf(1) / 3), 1, 1, dps=30, curve=False, p_of=p_of)
+            ctl.add("d1:planted-regular-crossing", o["end_label"] == "regular", f"label={o['end_label']} p_ratio={o.get('p_ratio')} p={o.get('p')}")
+            o, _ = run_continuation(pl, (1, 0, 2), -2, 1, dps=30, curve=False, p_of=p_of)
+            ctl.add("d2:planted-log-floor", o["end_label"] == "floor" and abs(mpm.mpf(o["p_ratio"]) - 1) <= 0.1, f"label={o['end_label']} p_ratio={o.get('p_ratio')} p={o.get('p')}")
+            tp = planted_poly("turn")
+            s2 = mpm.sqrt(2)
+            for name, F1, want_lab in (("d3:planted-turn-on-curve", s2, "a3->0"), ("d4:planted-turn-off-curve", mpm.mpf(3), "turn")):
+                s0 = mpm.mpf("0.5")
+                eta_s = 1 + s0**2
+                o, _ = run_continuation(tp, (eta_s, F1 + s0, 1 / (2 * s0)), -1 / (4 * s0**3), 1, dps=30, eta_stop="0.5", marks=(), eta_cap="0.05")
+                e1 = abs(mpm.mpf(o.get("eta_e", 0)) - 1)
+                e2 = abs(mpm.mpf(o.get("F_e", 0)) - F1)
+                ctl.add(name, o["end_label"] == want_lab and e1 <= 1e-9 and e2 <= 1e-9, f"label={o['end_label']} sub={o.get('sub')} kappa_e={o.get('kappa_e')} |eta_e-1|={float(e1):.1e} |F_e-F1|={float(e2):.1e} p={o.get('p')}")
+            cl = planted_poly("clairaut")
+            F0z = mpm.mpf("0.05")
+            o, _ = run_continuation(cl, (0, F0z, mpm.mpf(1) / 3), 1, 1, dps=30, eta_stop="-1", marks=(), eta_cap=None, curve=True)
+            ez = -mpm.mpf(1) / 3 + mpm.sqrt(mpm.mpf(1) / 9 - 2 * F0z)
+            ctl.add("d5:planted-F->0", o["end_label"] == "F->0" and abs(mpm.mpf(o["eta_zero"]) - ez) <= 1e-3, f"label={o['end_label']} eta_zero={o.get('eta_zero')} exact={mpm.nstr(ez, 8)}")
+            fd = planted_poly("fold")
+            o, _ = run_continuation(fd, (mpm.mpf("1.5"), 1, 1), 2 + mpm.sqrt(mpm.mpf("0.5")), 1, dps=30, eta_stop="0.5", marks=(), eta_cap=None, curve=False)
+            ctl.add("d6:planted-fold", o["end_label"] == "fold" and abs(mpm.mpf(o["eta_end"]) - 1) <= FOLD_TOL, f"label={o['end_label']} eta_end={o['eta_end']} roots_rel={o.get('roots_rel')}")
+    finally:
+        COMPLEX_TOL = saved_tol
+    return [n for n, ok in ctl.rows if not ok]
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# table and command line
+# ---------------------------------------------------------------------------------------------------------------
+def read_rows(paths):
+    rows = {}
+    for p in paths:
+        for ln in open(p).read().splitlines():
+            if ln.strip():
+                r = json.loads(ln)
+                rows[(float(r["fi"]), float(r["c"]))] = r
+    return rows
+
+
+def table(paths, records_path=RECORDS, out=print):
+    """the markdown tables of the run: all records, the ten of #207, the counts.  Returns the number of rows missing"""
+    recs = load_records(records_path)
+    rows = read_rows(paths)
+    keys = [(float(r["fi"]), float(r["c"][0] if isinstance(r["c"], list) else r["c"])) for r in recs]
+    miss = [k for k in keys if k not in rows]
+    done = [rows[k] for k in keys if k in rows]
+    out(f"records {len(recs)}, rows {len(done)}, missing {len(miss)}")
+    out("")
+    out("| F_inf | C | eta* | class | y_inf | y_inf/(c sqrt(kz)) | F''/F''_lin | #207 | end | eta_e | F_e | checks |")
+    out("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for r in done:
+        co_ = r.get("cont") or {}
+        chk = "" if "cont" not in r else ("".join(["r" if r["agree_rtol"] else "R", "-" if r["agree_crate"] is None else "c" if r["agree_crate"] else "C"]))
+        yv = r.get("yinf")
+        rt = r.get("ratio")
+        cls = r["class"] + ("" if not r["fail"] else "(" + ",".join(r["fail"]) + ")")
+        out(f"| {r['fi']:g} | {r['c']:g} | {r['xstar']:.15g} | {cls} | {float(yv):.6e} | {'' if rt is None else f'{float(rt):.7f}'} | {'' if 'F2_ratio' not in r else f'{float(r['F2_ratio']):.6f}'} | {r['label_207'] or ''} |"
+            f" {co_.get('end_label', '')} | {co_.get('eta_e') or co_.get('eta_end') or ''} | {co_.get('F_e') or co_.get('F_end') or ''} | {chk} |" if yv is not None else f"| {r['fi']:g} | {r['c']:g} | {r['xstar']:.15g} | {cls} | | | | {r['label_207'] or ''} | | | | |")
+    out("")
+    from collections import Counter
+    cc = Counter(r["class"] + ("/" + ",".join(r["fail"]) if r["fail"] else "") for r in done)
+    out("classes: " + ", ".join(f"{k}: {v}" for k, v in sorted(cc.items())))
+    cr = [r for r in done if r["class"] == "crossing"]
+    if cr:
+        wr = max(cr, key=lambda r: abs(float(r["ratio"]) - 1))
+        wf = max(cr, key=lambda r: abs(float(r["F2_ratio"]) - 1))
+        wd = max(cr, key=lambda r: float(r["d_h"]))
+        out(f"worst |y_inf ratio - 1| = {abs(float(wr['ratio']) - 1):.3e} at ({wr['fi']:g},{wr['c']:g}); worst |F'' ratio - 1| = {abs(float(wf['F2_ratio']) - 1):.3e} at ({wf['fi']:g},{wf['c']:g});"
+            f" worst step-halving {float(wd['d_h']):.3e} at ({wd['fi']:g},{wd['c']:g})")
+        out(f"gate max {max(float(r['gate']) for r in cr):.3e}; N residual max {max(float(r['nres']) for r in cr):.3e}")
+        ce_ = Counter(r["cont"]["end_label"] for r in cr if "cont" in r)
+        out("continuation ends: " + ", ".join(f"{k}: {v}" for k, v in sorted(ce_.items())))
+        bad = [r for r in cr if "cont" in r and not (r["agree_rtol"] and r["agree_crate"] is not False)]
+        out(f"continuation checks failing: {len(bad)}" + "".join(f" ({r['fi']:g},{r['c']:g})" for r in bad))
+        reg = [r for r in cr if "cont" in r and r["cont"]["end_label"] == "regular"]
+        out("regular crossings of eta = 0: " + (", ".join(f"({r['fi']:g},{r['c']:g})" for r in reg) or "none"))
+    out("")
+    out("the ten records #207 read as a complex pair:")
+    out("| F_inf | C | #207 | class | y_inf/(c sqrt(kz)) | end | eta_e |")
+    out("|---|---|---|---|---|---|---|")
+    for k, lab in COMPLEX_207.items():
+        r = rows.get(k)
+        if r is None:
+            out(f"| {k[0]:g} | {k[1]:g} | {lab} | (not run) | | | |")
+            continue
+        co_ = r.get("cont") or {}
+        out(f"| {k[0]:g} | {k[1]:g} | {lab} | {r['class']} | {'' if 'ratio' not in r else float(r['ratio']):} | {co_.get('end_label', '')} | {co_.get('eta_e') or co_.get('eta_end') or ''} |")
+    return len(miss)
+
+
+def main(argv):
+    opts = {}
+    for a in argv:
+        if a.startswith("--"):
+            k, _, v = a[2:].partition("=")
+            opts[k] = v if _ else True
+    mut = opts.get("mutate")
+    if mut and mut not in MUTATIONS + ("none",):
+        print("unknown mutation", mut, MUTATIONS)
+        return 2
+    mut = None if mut == "none" else mut
+    if "select" in opts:
+        sel = select_records(os.path.expanduser(opts["select"]))
+        json.dump(sel, open(opts.get("records") or RECORDS, "w"), indent=0)
+        from collections import Counter
+        cnt = Counter(r["fi"] for r in sel["records"])
+        print(f"grid points {sel['grid_points']}, scan records {sel['scan_records']}, a3->0 records {len(sel['records'])}")
+        print("per F_inf: " + ", ".join(f"{k:g}: {v}" for k, v in sorted(cnt.items(), key=lambda kv: (abs(kv[0]), kv[0]))))
+        return 0
+    if "controls" in opts:
+        only = opts["only"].split(",") if isinstance(opts.get("only"), str) else None
+        bad = run_controls(mut, out=lambda s: print(s, flush=True), only=only)
+        print(f"controls failing: {len(bad)}" + (": " + ", ".join(bad) if bad else "") + (f"  (mutation {mut})" if mut else ""))
+        return 1 if bad else 0
+    if "mutations" in opts:
+        silent = []
+        fired_all = True
+        for m in MUTATIONS:
+            bad = run_controls(m, out=silent.append)
+            print(f"mutation {m}: fires {len(bad)} controls: {', '.join(bad) if bad else 'NONE'}", flush=True)
+            fired_all = fired_all and bool(bad)
+        return 0 if fired_all else 1
+    if "table" in opts:
+        paths = [p for p in opts["table"].split(",") if p]
+        return 1 if table(paths, opts.get("records") or RECORDS) else 0
+    if "run" in opts:
+        recs = load_records(opts.get("records") or RECORDS)
+        lo, hi = (int(v) if v else d for v, d in zip((opts.get("range") or ":").split(":"), (0, len(recs))))
+        only = None
+        if isinstance(opts.get("only"), str):
+            only = {tuple(float(t) for t in p.split(":")) for p in opts["only"].split(",")}
+        done = set(read_rows([opts["run"]]).keys()) if os.path.exists(opts["run"]) else set()
+        fails = 0
+        for i, r in enumerate(recs[lo:hi], lo):
+            k = (float(r["fi"]), float(r["c"][0] if isinstance(r["c"], list) else r["c"]))
+            if k in done or (only is not None and k not in only):
+                continue
+            row = process_record(r, mut=mut, do_continue="no-continue" not in opts, t_max=float(opts.get("t-max", 3600)))
+            row["index"] = i
+            with open(opts["run"], "a") as fh:
+                fh.write(json.dumps(row) + "\n")
+            print(i, k, row["class"], row["fail"], row.get("ratio"), (row.get("cont") or {}).get("end_label"), flush=True)
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
