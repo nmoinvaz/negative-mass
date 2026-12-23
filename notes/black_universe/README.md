@@ -542,6 +542,8 @@ declared: R1 v R2 to 1e-6 and Î» to 1e-3 of the spectral value; found: 1.3e-10 â
 At S m = 0.1 the shooting finds two real roots (0.5564, 0.6081) that are close to each other; at m = 0.4 one (0.0107). The complex search is local to the spectral eigenvalues (no argument-principle count),
 so a pair at another member that the spectral grids miss is not excluded.
 
+#236 counts the zeros in the complex W plane by the argument principle (`bounce_complex.md`): the pairs above are confirmed, and further pairs lie at S m = 0.15, 0.25, 0.35, 0.4, 0.45 and B1 q = 0.765, 0.775, where Re lambda < 0 or small and the filter above drops them.
+
 ## 8. Checks and controls
 
 | check | what | result |
