@@ -575,6 +575,7 @@ against Sturm 2), `sturm_sign` (Sturm 0 against 2), `spec_sign` (0 against 2), `
   no argument-principle count and no rigorous bound.
 - Nothing is said about whether a bounce or a universe forms from collapse; these are linear modes of static solutions of two particular sources.
 - [BW22] note that the same geometry may be stable with another source; the S results hold for the source with V(φ) and L(F) above. The charge slices B1–B3 are one-parameter cuts of a two-parameter family.
+- The RN-SV source of [BW22] and the p = 0 and p < 0 members of [BBS12], listed above as not computed, are counted in `bounce_members.md` (#238).
 
 ## 10. What #212's README, `critical_ghost.md` §1.1 and #211 should say
 
