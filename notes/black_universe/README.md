@@ -368,6 +368,7 @@ sources below only: [BW22] say that the stability of an SV geometry may depend o
 - The counts of the main stage agree between R1 and R2 at every member (rates to 1.3e-7, declared 1e-6). **S9 is NOT MET** at 7 members as
   worded (the range-free Sturm count is 2, shooting in the declared range finds 1; Sec. 6). **S6 is met on both grids at 41 of 55 members** and not
   at 14 (Sec. 8).
+- A time evolution of S at m = 0.3 shows the pair (*numerical evidence*, #237): [bounce_evolve.md](bounce_evolve.md).
 
 ## 1. The sources
 

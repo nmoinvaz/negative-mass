@@ -1,0 +1,369 @@
+# Output of bounce_evolve.py (#237), run from notes/black_universe on rpi5-ubuntu, 1 core. Raw: I237-rpi5.
+
+## Checks and their mutations
+
+$ python bounce_evolve.py check
+[pass] D1a: L(F) with F_thph = q sin(th) on the double-null metric: S_uu = 0, S_uv = (Lam + r Lam'/2) g_uv, S_thth = Lam g_thth, Lam = L/2; L = 12m/(5r^5) gives 6m/(5r^5) and -9m/(5r^5)
+       residuals [0, 0, 0, 0, 0]
+[pass] D1b: R_uu - eps phi_u^2 = -(2/r) (r_uu + f_u r_u + (r/2) eps phi_u^2): the constraint has neither V nor Lambda
+       residual 0
+[pass] D1c: the kernel's right-hand side equals r_uv, f_uv solved from the Ricci tensor and phi_uv from eps box phi = V' at 120 random states, m = 0.05, 0.3, 0.45
+       max relative difference 3.0e-16, tolerance 1e-13
+[pass] D2: S (A = 1 - 2m/R, phi = sqrt2 arctan x, V = (4m/5) cos^5(phi/sqrt2), Lambda = 6m/(5R^5)) solves the tt, xx, theta and scalar equations
+       residuals 0, 0, 0, 0
+[pass] K1: the new kernel with Lambda = 0 and #217's potential gives evolve.py's kernel bit for bit
+       c = -0.3, pulse: max |dG| 0.0e+00, 0 dead cells; c = -1.5, pulse: max |dG| 0.0e+00, 0 dead cells; c = -1.0, pulse: max |dG| 0.0e+00, 0 dead cells; c = -0.3 on a collapsing pulse: max |dG| 0.0e+00, 126299 dead cells
+[pass] K2: numba and numpy agree on S with a pulse (N = 250, h = 0.04)
+       max |dG| 0.0e+00, tolerance 1e-12, dead cells 0
+[pass] K3: the departure form equals the full-field kernel (S, h = 0.02, X = 15, A_p = 1e-5, every node)
+       max |U + v - u| 3.8e-09 (tolerance 1e-8), max |v| 3.8e-03 (at least 1e-4), dead cells 0
+[pass] S1: the exact member S (m = 0.3) stays static over t <= 10 to the truncation error, converging at second order
+       errors 2.236e-03, 5.634e-04, 1.408e-04, 3.520e-05; orders 1.988, 2.000, 2.000. h = 0.04: r 8.71e-04, f 2.24e-03, phi 2.60e-04; h = 0.02: r 2.19e-04, f 5.63e-04, phi 6.55e-05; h = 0.01: r 5.46e-05, f 1.41e-04, phi 1.64e-05; h = 0.005: r 1.37e-05, f 3.52e-05, phi 4.09e-06
+[pass] Q1: the scheme's static solution converges to the exact member over |l| <= 10 at second order
+       errors 1.623e-04, 4.056e-05, 1.014e-05; orders 2.000, 2.000; largest step residual 1.8e-15
+[pass] P1: planted signals (20 seeds, every window and order): each pair comes back within 1e-3 in both parts, the real-only signal with |Im W| <= 1e-3
+       pair (0.3984, 0.3872): M = 4 1.1e-04, M = 6 1.1e-04, M = 8 1.1e-04; pair (0.30, 0.45): M = 4 1.9e-04, M = 6 1.9e-04, M = 8 1.9e-04; real 1.18197: |Im W| M = 4 0.0e+00, M = 6 0.0e+00, M = 8 0.0e+00; its Re W (not part of the rule) M = 4 1.4e-03, M = 6 1.7e-03, M = 8 3.4e-03, over 1e-3 in 4 of 240 fits
+check: 10 of 10 pass; 32 s
+[exit 0]
+
+$ python bounce_evolve.py check --only=D1,S1 --mutate=ned_off
+MUTATION ned_off
+[pass] D1a: L(F) with F_thph = q sin(th) on the double-null metric: S_uu = 0, S_uv = (Lam + r Lam'/2) g_uv, S_thth = Lam g_thth, Lam = L/2; L = 12m/(5r^5) gives 6m/(5r^5) and -9m/(5r^5)
+       residuals [0, 0, 0, 0, 0]
+[pass] D1b: R_uu - eps phi_u^2 = -(2/r) (r_uu + f_u r_u + (r/2) eps phi_u^2): the constraint has neither V nor Lambda
+       residual 0
+[FAIL] D1c: the kernel's right-hand side equals r_uv, f_uv solved from the Ricci tensor and phi_uv from eps box phi = V' at 120 random states, m = 0.05, 0.3, 0.45
+       max relative difference 2.1e+00, tolerance 1e-13
+[FAIL] S1: the exact member S (m = 0.3) stays static over t <= 10 to the truncation error, converging at second order
+       errors inf, inf, inf, inf; orders nan, nan, nan. h = 0.04: r inf, f inf, phi inf; h = 0.02: r inf, f inf, phi inf; h = 0.01: r inf, f inf, phi inf; h = 0.005: r inf, f inf, phi inf  (inf: cells excised inside the window)
+check: 2 of 4 pass, FAILED: D1c, S1; 8 s
+[exit 1]
+
+$ python bounce_evolve.py check --only=D1,S1 --mutate=ned_half
+MUTATION ned_half
+[pass] D1a: L(F) with F_thph = q sin(th) on the double-null metric: S_uu = 0, S_uv = (Lam + r Lam'/2) g_uv, S_thth = Lam g_thth, Lam = L/2; L = 12m/(5r^5) gives 6m/(5r^5) and -9m/(5r^5)
+       residuals [0, 0, 0, 0, 0]
+[pass] D1b: R_uu - eps phi_u^2 = -(2/r) (r_uu + f_u r_u + (r/2) eps phi_u^2): the constraint has neither V nor Lambda
+       residual 0
+[FAIL] D1c: the kernel's right-hand side equals r_uv, f_uv solved from the Ricci tensor and phi_uv from eps box phi = V' at 120 random states, m = 0.05, 0.3, 0.45
+       max relative difference 2.1e+00, tolerance 1e-13
+[FAIL] S1: the exact member S (m = 0.3) stays static over t <= 10 to the truncation error, converging at second order
+       errors inf, inf, inf, inf; orders nan, nan, nan. h = 0.04: r inf, f inf, phi inf; h = 0.02: r inf, f inf, phi inf; h = 0.01: r inf, f inf, phi inf; h = 0.005: r inf, f inf, phi inf  (inf: cells excised inside the window)
+check: 2 of 4 pass, FAILED: D1c, S1; 8 s
+[exit 1]
+
+$ python bounce_evolve.py check --only=S1,Q1 --mutate=ned_scale
+MUTATION ned_scale
+[FAIL] S1: the exact member S (m = 0.3) stays static over t <= 10 to the truncation error, converging at second order
+       errors 2.605e-01, 2.634e-01, 2.638e-01, 2.639e-01; orders -0.016, -0.002, -0.000. h = 0.04: r 5.25e-02, f 2.60e-01, phi 3.32e-02; h = 0.02: r 5.32e-02, f 2.63e-01, phi 3.36e-02; h = 0.01: r 5.33e-02, f 2.64e-01, phi 3.36e-02; h = 0.005: r 5.34e-02, f 2.64e-01, phi 3.36e-02
+[FAIL] Q1: the scheme's static solution converges to the exact member over |l| <= 10 at second order
+       errors 8.239e-02, 8.252e-02, 8.255e-02; orders -0.002, -0.001; largest step residual 1.8e-15
+check: 0 of 2 pass, FAILED: S1, Q1; 11 s
+[exit 1]
+
+$ python bounce_evolve.py check --only=D2,S1 --mutate=vnorm
+MUTATION vnorm
+[FAIL] D2: S (A = 1 - 2m/R, phi = sqrt2 arctan x, V = (4m/5) cos^5(phi/sqrt2), Lambda = 6m/(5R^5)) solves the tt, xx, theta and scalar equations
+       residuals -m*((2*m - sqrt(x**2 + 1))*sqrt(x**2 + 1)*(4*(x**2 + 1)**(5/2)*cos(sqrt(2)*atan(x))**5 - 9)*(x**6 + 3*x**4 + 3*x**2 + 1) - 5*(x**2 + 1)**3*(-2*m*sqrt(x**2 + 1) + x**2 + 1))/(5*(x**2 + 1)**(7/2)*(x**6 + 3*x**4 + 3*x**2 + 1)), (m*(2*m - sqrt(x**2 + 1))*(x**2 + 1)**(19/2)*(4*(x**2 + 1)**(5/2)*cos(sqrt(2)*atan(x))**5 - 9) + 10*(2*m - sqrt(x**2 + 1))**2*(x**2 + 1)**(19/2) + 5*(x**2 + 1)**4*(-2*m**2*x**2*(x**2 + 1)**(11/2) + m*x**2*(x**2 + 1)**6 + m*(2*m - sqrt(x**2 + 1))*(x**2 + 1)**(13/2) + 2*x**2*(2*m - sqrt(x**2 + 1))**2*(x**2 + 1)**(11/2) - 2*(2*m - sqrt(x**2 + 1))**2*(x**2 + 1)**(13/2)))/(5*(2*m - sqrt(x**2 + 1))**2*(x**2 + 1)**(23/2)), -4*m*((x**2 + 1)**(5/2)*cos(sqrt(2)*atan(x))**5 - 1)/(5*(x**2 + 1)**(3/2)), (4*m*(x**2 + 1)**(7/2)*sin(sqrt(2)*atan(x))*cos(sqrt(2)*atan(x))**4 - sqrt(2)*x*(2*m - sqrt(x**2 + 1))*(x**2 + 1) - sqrt(2)*x*(x**2 + 1)**(3/2))/(x**2 + 1)**(7/2)
+[FAIL] S1: the exact member S (m = 0.3) stays static over t <= 10 to the truncation error, converging at second order
+       errors 2.638e+00, 2.644e+00, 2.644e+00, 2.644e+00; orders -0.003, 0.000, 0.000. h = 0.04: r 7.99e-01, f 2.64e+00, phi 2.79e-01; h = 0.02: r 8.05e-01, f 2.64e+00, phi 2.79e-01; h = 0.01: r 8.05e-01, f 2.64e+00, phi 2.79e-01; h = 0.005: r 8.05e-01, f 2.64e+00, phi 2.79e-01
+check: 0 of 2 pass, FAILED: D2, S1; 19 s
+[exit 1]
+
+$ python bounce_evolve.py check --only=K1 --mutate=k_lambda
+MUTATION k_lambda
+[FAIL] K1: the new kernel with Lambda = 0 and #217's potential gives evolve.py's kernel bit for bit
+       c = -0.3, pulse: max |dG| 7.3e-11, 0 dead cells DIFFER; c = -1.5, pulse: max |dG| 3.3e-11, 0 dead cells DIFFER; c = -1.0, pulse: max |dG| 6.8e-11, 0 dead cells DIFFER; c = -0.3 on a collapsing pulse: max |dG| 3.5e-09, 126299 dead cells DIFFER
+check: 0 of 1 pass, FAILED: K1; 4 s
+[exit 1]
+
+$ python bounce_evolve.py check --only=K2 --mutate=numpy_pert
+MUTATION numpy_pert
+[FAIL] K2: numba and numpy agree on S with a pulse (N = 250, h = 0.04)
+       max |dG| 1.1e-02, tolerance 1e-12, dead cells 0
+check: 0 of 1 pass, FAILED: K2; 4 s
+[exit 1]
+
+$ python bounce_evolve.py check --only=K3 --mutate=pert_shift
+MUTATION pert_shift
+[FAIL] K3: the departure form equals the full-field kernel (S, h = 0.02, X = 15, A_p = 1e-5, every node)
+       max |U + v - u| 1.1e-04 (tolerance 1e-8), max |v| 3.8e-03 (at least 1e-4), dead cells 0
+check: 0 of 1 pass, FAILED: K3; 7 s
+[exit 1]
+
+$ python bounce_evolve.py check --only=P1 --mutate=pencil_dt
+MUTATION pencil_dt
+[FAIL] P1: planted signals (20 seeds, every window and order): each pair comes back within 1e-3 in both parts, the real-only signal with |Im W| <= 1e-3
+       pair (0.3984, 0.3872): M = 4 3.9e-03, M = 6 3.9e-03, M = 8 3.9e-03; pair (0.30, 0.45): M = 4 4.6e-03, M = 6 4.6e-03, M = 8 4.6e-03; real 1.18197: |Im W| M = 4 0.0e+00, M = 6 0.0e+00, M = 8 0.0e+00; its Re W (not part of the rule) M = 4 1.4e-03, M = 6 1.7e-03, M = 8 3.4e-03, over 1e-3 in 4 of 240 fits
+check: 0 of 1 pass, FAILED: P1; 17 s
+[exit 1]
+
+$ python bounce_evolve.py check --only=P1 --mutate=pencil_noshift
+MUTATION pencil_noshift
+[FAIL] P1: planted signals (20 seeds, every window and order): each pair comes back within 1e-3 in both parts, the real-only signal with |Im W| <= 1e-3
+       pair (0.3984, 0.3872): M = 4 4.0e-01, M = 6 4.1e-01, M = 8 4.0e-01; pair (0.30, 0.45): M = 4 3.1e-01, M = 6 3.1e-01, M = 8 3.1e-01; real 1.18197: |Im W| M = 4 0.0e+00, M = 6 0.0e+00, M = 8 0.0e+00; its Re W (not part of the rule) M = 4 1.2e+00, M = 6 1.2e+00, M = 8 1.2e+00, over 1e-3 in 240 of 240 fits
+check: 0 of 1 pass, FAILED: P1; 50 s
+[exit 1]
+
+## Pilot
+
+$ python bounce_evolve.py pilot --out=DIR
+  ran S_h0.005_Ap1e-11: N = 7600, 33.9 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap0: N = 7600, 28.1 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap1e-12: N = 7600, 28.9 s, static residual 7.1e-15, dead cells 0
+  S, h = 0.005, A_p = 1e-11: throat series to t = 53.74
+  window (12, 46): max |Y| 7.102e-05 (gate 1e-3), base/pulse 0.00e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 2.88e-05 (gate 1e-3)
+  window (12, 40): max |Y| 3.878e-06 (gate 1e-3), base/pulse 0.00e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 1.84e-05 (gate 1e-3)
+  window (18, 46): max |Y| 7.102e-05 (gate 1e-3), base/pulse 0.00e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 2.88e-05 (gate 1e-3)
+  window (14, 44): max |Y| 2.622e-05 (gate 1e-3), base/pulse 0.00e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 2.40e-05 (gate 1e-3)
+  ran ellis_h0.005_Ap1e-12: N = 4000, 7.0 s, static residual 3.6e-15, dead cells 0
+  ran ellis_h0.005_Ap0: N = 4000, 6.8 s, static residual 3.6e-15, dead cells 0
+  ran ellis_h0.005_Ap1e-13: N = 4000, 7.2 s, static residual 3.6e-15, dead cells 0
+  ellis, h = 0.005, A_p = 1e-12: throat series to t = 28.28
+  window (8, 18): max |Y| 2.625e-05 (gate 1e-3), base/pulse 0.00e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 2.85e-04 (gate 1e-3)
+  window (6, 16): max |Y| 2.465e-06 (gate 1e-3), base/pulse 0.00e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 2.86e-04 (gate 1e-3)
+  window (8, 16): max |Y| 2.465e-06 (gate 1e-3), base/pulse 0.00e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 2.85e-04 (gate 1e-3)
+  window (10, 18): max |Y| 2.625e-05 (gate 1e-3), base/pulse 0.00e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 2.85e-04 (gate 1e-3)
+pilot: 0 of 0 pass; 112 s
+[exit 0]
+
+## Pilot in the full-field form (the noise gate fails)
+
+$ python bounce_evolve.py pilot --out=DIR --mutate=full_field
+MUTATION full_field
+  ran S_h0.005_Ap1e-11_full_field: N = 7600, 28.8 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap0_full_field: N = 7600, 25.3 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap1e-12_full_field: N = 7600, 25.5 s, static residual 7.1e-15, dead cells 0
+  S, h = 0.005, A_p = 1e-11: throat series to t = 53.74
+  window (12, 46): max |Y| 1.543e-04 (gate 1e-3), base/pulse 1.35e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 1.22e+01 (gate 1e-3)
+  window (12, 40): max |Y| 6.648e-06 (gate 1e-3), base/pulse 1.35e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 1.22e+01 (gate 1e-3)
+  window (18, 46): max |Y| 1.543e-04 (gate 1e-3), base/pulse 1.35e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 1.22e+01 (gate 1e-3)
+  window (14, 44): max |Y| 7.523e-05 (gate 1e-3), base/pulse 1.35e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 1.22e+01 (gate 1e-3)
+  ran ellis_h0.005_Ap1e-12_full_field: N = 4000, 6.2 s, static residual 3.6e-15, dead cells 557602
+  ran ellis_h0.005_Ap0_full_field: N = 4000, 6.2 s, static residual 3.6e-15, dead cells 566574
+  ran ellis_h0.005_Ap1e-13_full_field: N = 4000, 6.2 s, static residual 3.6e-15, dead cells 566195
+  ellis, h = 0.005, A_p = 1e-12: throat series to t = 23.37
+  window (8, 18): max |Y| 5.702e-04 (gate 1e-3), base/pulse 1.05e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 9.48e+00 (gate 1e-3)
+  window (6, 16): max |Y| 5.352e-05 (gate 1e-3), base/pulse 1.05e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 9.48e+00 (gate 1e-3)
+  window (8, 16): max |Y| 5.352e-05 (gate 1e-3), base/pulse 1.05e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 9.48e+00 (gate 1e-3)
+  window (10, 18): max |Y| 5.702e-04 (gate 1e-3), base/pulse 1.05e+00 (gate 1e-3), 10 Y(A/10) - Y(A) over Y(A) 9.48e+00 (gate 1e-3)
+pilot: 0 of 0 pass; 98 s
+[exit 0]
+## Runs of record
+
+$ python bounce_evolve.py analyze --raw=DIR/runs
+  ran ellis_h0.01_Ap1e-12: N = 2000, 7.2 s, static residual 3.6e-15, dead cells 0
+  ran ellis_h0.005_Ap1e-12: N = 4000, 6.9 s, static residual 3.6e-15, dead cells 0
+Ellis (m = 0): W at the throat
+  | h | Re W | over variants | Im W | over variants |
+  |---|---|---|---|---|
+  | 0.01 | 1.181969 | 1.181969 .. 1.181969 | 0.000000 | 0.000000 .. 0.000000 |
+  | 0.005 | 1.181970 | 1.181969 .. 1.181970 | 0.000000 | 0.000000 .. 0.000000 |
+[pass] E1: Ellis: every variant has |Re W - 1.18197| <= 1e-2 and |Im W| < 1e-2
+       largest |Re W - 1.18197| 1.2e-06, largest |Im W| 0.0e+00
+  ran S_h0.02_Ap1e-11: N = 1900, 2.1 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap1e-11: N = 3800, 7.5 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap1e-11: N = 7600, 29.3 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap1e-10: N = 3800, 7.4 s, static residual 7.1e-15, dead cells 0
+[pass] L1: linearity: |Y| <= 1e-3 over every window, and A_p x 10 moves the primary W by at most 1e-3 (S, h = 0.01)
+       largest |Y| 7.11e-05 (S, h = 0.01, window (18, 46)); W at A_p = 1e-11: 0.398398, 0.387200; at x10: 0.398398, 0.387200; moved 1.4e-08
+  ran S_h0.02_Ap0: N = 1900, 2.0 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.02_Ap1e-12: N = 1900, 2.2 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap0: N = 3800, 7.3 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap1e-12: N = 3800, 7.5 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap0: N = 7600, 27.8 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap1e-12: N = 7600, 28.8 s, static residual 7.1e-15, dead cells 0
+  ran ellis_h0.01_Ap0: N = 2000, 1.9 s, static residual 3.6e-15, dead cells 0
+  ran ellis_h0.01_Ap1e-13: N = 2000, 1.9 s, static residual 3.6e-15, dead cells 0
+  ran ellis_h0.005_Ap0: N = 4000, 6.8 s, static residual 3.6e-15, dead cells 0
+  ran ellis_h0.005_Ap1e-13: N = 4000, 7.0 s, static residual 3.6e-15, dead cells 0
+[pass] L2: noise, in every window and weighted by e^(-Re W t): the zero-pulse run is at most 1e-3 of the pulse run, and 10 x the run at A_p/10 is within 1e-3 of it
+       largest base/pulse 0.00e+00 (ellis, h = 0.01, window (10, 18)); largest |10 Y(A_p/10) - Y(A_p)|/|Y(A_p)| 5.18e-04 (ellis, h = 0.01, window (6, 16))
+S, m = 0.3: W at the throat against 0.3984 +- 0.3872i
+  | h | Re W | over variants | Im W | over variants |
+  |---|---|---|---|---|
+  | 0.02 | 0.398398 | 0.398397 .. 0.398398 | 0.387194 | 0.387194 .. 0.387195 |
+  | 0.01 | 0.398398 | 0.398396 .. 0.398398 | 0.387200 | 0.387199 .. 0.387200 |
+  | 0.005 | 0.398398 | 0.398396 .. 0.398398 | 0.387201 | 0.387201 .. 0.387202 |
+  primary differences h 0.02 - 0.01: 1.94e-07, -5.41e-06; h 0.01 - 0.005: 5.21e-08, -1.35e-06
+  Richardson (second order) from h = 0.01, 0.005: 0.3983975, 0.3872016   (#223: 0.3983976, 0.3872015)
+  all variants:
+    h = 0.02, window (12, 46), M = 4: 0.3983985, 0.3871940
+    h = 0.02, window (12, 46), M = 6: 0.3983978, 0.3871944
+    h = 0.02, window (12, 46), M = 8: 0.3983979, 0.3871943
+    h = 0.02, window (12, 40), M = 4: 0.3983978, 0.3871943
+    h = 0.02, window (12, 40), M = 6: 0.3983979, 0.3871943
+    h = 0.02, window (12, 40), M = 8: 0.3983979, 0.3871943
+    h = 0.02, window (18, 46), M = 4: 0.3983980, 0.3871940
+    h = 0.02, window (18, 46), M = 6: 0.3983979, 0.3871943
+    h = 0.02, window (18, 46), M = 8: 0.3983979, 0.3871943
+    h = 0.02, window (14, 44), M = 4: 0.3983967, 0.3871952
+    h = 0.02, window (14, 44), M = 6: 0.3983979, 0.3871943
+    h = 0.02, window (14, 44), M = 8: 0.3983979, 0.3871943
+    h = 0.01, window (12, 46), M = 4: 0.3983983, 0.3871994
+    h = 0.01, window (12, 46), M = 6: 0.3983976, 0.3871998
+    h = 0.01, window (12, 46), M = 8: 0.3983977, 0.3871997
+    h = 0.01, window (12, 40), M = 4: 0.3983976, 0.3871997
+    h = 0.01, window (12, 40), M = 6: 0.3983977, 0.3871997
+    h = 0.01, window (12, 40), M = 8: 0.3983977, 0.3871997
+    h = 0.01, window (18, 46), M = 4: 0.3983978, 0.3871994
+    h = 0.01, window (18, 46), M = 6: 0.3983977, 0.3871997
+    h = 0.01, window (18, 46), M = 8: 0.3983977, 0.3871997
+    h = 0.01, window (14, 44), M = 4: 0.3983964, 0.3872004
+    h = 0.01, window (14, 44), M = 6: 0.3983977, 0.3871997
+    h = 0.01, window (14, 44), M = 8: 0.3983977, 0.3871997
+    h = 0.005, window (12, 46), M = 4: 0.3983982, 0.3872007
+    h = 0.005, window (12, 46), M = 6: 0.3983975, 0.3872011
+    h = 0.005, window (12, 46), M = 8: 0.3983976, 0.3872011
+    h = 0.005, window (12, 40), M = 4: 0.3983975, 0.3872011
+    h = 0.005, window (12, 40), M = 6: 0.3983976, 0.3872011
+    h = 0.005, window (12, 40), M = 8: 0.3983976, 0.3872011
+    h = 0.005, window (18, 46), M = 4: 0.3983977, 0.3872008
+    h = 0.005, window (18, 46), M = 6: 0.3983976, 0.3872011
+    h = 0.005, window (18, 46), M = 8: 0.3983976, 0.3872011
+    h = 0.005, window (14, 44), M = 4: 0.3983965, 0.3872019
+    h = 0.005, window (14, 44), M = 6: 0.3983976, 0.3872011
+    h = 0.005, window (14, 44), M = 8: 0.3983976, 0.3872011
+  other observers, primary window and order (diagnostic):
+    h = 0.02, l = -3: 0.3983979, 0.3871943
+    h = 0.02, l = +3: 0.3983978, 0.3871942
+    h = 0.01, l = -3: 0.3983977, 0.3871997
+    h = 0.01, l = +3: 0.3983976, 0.3871996
+    h = 0.005, l = -3: 0.3983976, 0.3872011
+    h = 0.005, l = +3: 0.3983976, 0.3872009
+  poles at h = 0.005, primary window, M = 8 (size at the window's end relative to the dominant):
+    +0.398398 +0.387201i   1.00e+00
+    +0.398398 -0.387201i   1.00e+00
+    +0.796813 +0.000000i   5.80e-05
+    +0.796859 -0.774419i   5.09e-05
+    +0.796859 +0.774419i   5.09e-05
+    -0.072853 +0.000000i   6.40e-12
+    -0.956695 +0.778763i   4.52e-26
+    -0.956695 -0.778763i   4.52e-26
+[pass] R1: S at h = 0.01 and 0.005: every variant within 1e-2 of 0.3984 and 0.3872
+       largest difference from the targets 3.55e-06
+analyze: 4 of 4 pass; 155 s
+[exit 0]
+
+## Mutations of the run checks
+
+$ python bounce_evolve.py analyze --only=E1,R1 --mutate=time_unit --raw=DIR/runs
+MUTATION time_unit
+Ellis (m = 0): W at the throat
+  | h | Re W | over variants | Im W | over variants |
+  |---|---|---|---|---|
+  | 0.01 | 0.835779 | 0.835632 .. 0.835805 | 0.000000 | 0.000000 .. 0.000000 |
+  | 0.005 | 0.835779 | 0.835633 .. 0.835805 | 0.000000 | 0.000000 .. 0.000000 |
+[FAIL] E1: Ellis: every variant has |Re W - 1.18197| <= 1e-2 and |Im W| < 1e-2
+       largest |Re W - 1.18197| 3.5e-01, largest |Im W| 0.0e+00
+S, m = 0.3: W at the throat against 0.3984 +- 0.3872i
+  | h | Re W | over variants | Im W | over variants |
+  |---|---|---|---|---|
+  | 0.02 | 0.281710 | 0.281709 .. 0.281710 | 0.273788 | 0.273788 .. 0.273788 |
+  | 0.01 | 0.281710 | 0.281709 .. 0.281710 | 0.273792 | 0.273791 .. 0.273792 |
+  | 0.005 | 0.281710 | 0.281709 .. 0.281710 | 0.273793 | 0.273792 .. 0.273793 |
+  primary differences h 0.02 - 0.01: 1.31e-07, -3.82e-06; h 0.01 - 0.005: 3.61e-08, -9.57e-07
+  Richardson (second order) from h = 0.01, 0.005: 0.2817097, 0.2737928   (#223: 0.3983976, 0.3872015)
+  all variants:
+    h = 0.02, window (12, 46), M = 4: 0.2817096, 0.2737878
+    h = 0.02, window (12, 46), M = 6: 0.2817098, 0.2737877
+    h = 0.02, window (12, 46), M = 8: 0.2817098, 0.2737877
+    h = 0.02, window (12, 40), M = 4: 0.2817095, 0.2737879
+    h = 0.02, window (12, 40), M = 6: 0.2817098, 0.2737877
+    h = 0.02, window (12, 40), M = 8: 0.2817098, 0.2737877
+    h = 0.02, window (18, 46), M = 4: 0.2817098, 0.2737877
+    h = 0.02, window (18, 46), M = 6: 0.2817098, 0.2737877
+    h = 0.02, window (18, 46), M = 8: 0.2817098, 0.2737877
+    h = 0.02, window (14, 44), M = 4: 0.2817097, 0.2737878
+    h = 0.02, window (14, 44), M = 6: 0.2817098, 0.2737877
+    h = 0.02, window (14, 44), M = 8: 0.2817099, 0.2737877
+    h = 0.01, window (12, 46), M = 4: 0.2817095, 0.2737917
+    h = 0.01, window (12, 46), M = 6: 0.2817097, 0.2737916
+    h = 0.01, window (12, 46), M = 8: 0.2817097, 0.2737916
+    h = 0.01, window (12, 40), M = 4: 0.2817093, 0.2737917
+    h = 0.01, window (12, 40), M = 6: 0.2817097, 0.2737915
+    h = 0.01, window (12, 40), M = 8: 0.2817097, 0.2737915
+    h = 0.01, window (18, 46), M = 4: 0.2817097, 0.2737916
+    h = 0.01, window (18, 46), M = 6: 0.2817098, 0.2737914
+    h = 0.01, window (18, 46), M = 8: 0.2817097, 0.2737915
+    h = 0.01, window (14, 44), M = 4: 0.2817096, 0.2737916
+    h = 0.01, window (14, 44), M = 6: 0.2817097, 0.2737915
+    h = 0.01, window (14, 44), M = 8: 0.2817097, 0.2737915
+    h = 0.005, window (12, 46), M = 4: 0.2817095, 0.2737926
+    h = 0.005, window (12, 46), M = 6: 0.2817097, 0.2737925
+    h = 0.005, window (12, 46), M = 8: 0.2817097, 0.2737925
+    h = 0.005, window (12, 40), M = 4: 0.2817093, 0.2737927
+    h = 0.005, window (12, 40), M = 6: 0.2817097, 0.2737925
+    h = 0.005, window (12, 40), M = 8: 0.2817097, 0.2737925
+    h = 0.005, window (18, 46), M = 4: 0.2817097, 0.2737925
+    h = 0.005, window (18, 46), M = 6: 0.2817097, 0.2737924
+    h = 0.005, window (18, 46), M = 8: 0.2817096, 0.2737925
+    h = 0.005, window (14, 44), M = 4: 0.2817096, 0.2737926
+    h = 0.005, window (14, 44), M = 6: 0.2817097, 0.2737925
+    h = 0.005, window (14, 44), M = 8: 0.2817097, 0.2737925
+  other observers, primary window and order (diagnostic):
+    h = 0.02, l = -3: 0.3983979, 0.3871943
+    h = 0.02, l = +3: 0.3983978, 0.3871942
+    h = 0.01, l = -3: 0.3983977, 0.3871997
+    h = 0.01, l = +3: 0.3983976, 0.3871996
+    h = 0.005, l = -3: 0.3983976, 0.3872011
+    h = 0.005, l = +3: 0.3983976, 0.3872009
+  poles at h = 0.005, primary window, M = 8 (size at the window's end relative to the dominant):
+    +0.281710 -0.273792i   1.00e+00
+    +0.281710 +0.273792i   1.00e+00
+    +0.520295 -0.428450i   5.18e-07
+    +0.520295 +0.428450i   5.18e-07
+    -0.040005 +0.000000i   4.95e-09
+    -0.731389 +0.494834i   9.26e-19
+    -0.731389 -0.494834i   9.26e-19
+    -1.600377 +0.000000i   8.14e-33
+[FAIL] R1: S at h = 0.01 and 0.005: every variant within 1e-2 of 0.3984 and 0.3872
+       largest difference from the targets 1.17e-01
+analyze: 0 of 2 pass, FAILED: E1, R1; 1 s
+[exit 1]
+
+$ python bounce_evolve.py analyze --only=L1 --mutate=amp_big --raw=DIR/runs
+MUTATION amp_big
+  ran S_h0.02_Ap1e-06: N = 1900, 7.7 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap1e-06: N = 3800, 7.8 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap1e-06: N = 7600, 30.0 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap1e-05: N = 3800, 7.7 s, static residual 7.1e-15, dead cells 0
+[FAIL] L1: linearity: |Y| <= 1e-3 over every window, and A_p x 10 moves the primary W by at most 1e-3 (S, h = 0.01)
+       largest |Y| 5.46e+00 (S, h = 0.01, window (18, 46)); W at A_p = 1e-06: 0.838011, 0.187516; at x10: 0.408731, 0.365921; moved 4.3e-01
+analyze: 0 of 1 pass, FAILED: L1; 53 s
+[exit 1]
+
+$ python bounce_evolve.py analyze --only=L2 --mutate=eq_exact --raw=DIR/runs
+MUTATION eq_exact
+  ran S_h0.02_Ap0_exact: N = 1900, 7.5 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap0_exact: N = 3800, 7.5 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap0_exact: N = 7600, 28.6 s, static residual 7.1e-15, dead cells 0
+  ran ellis_h0.01_Ap0_exact: N = 2000, 1.9 s, static residual 3.6e-15, dead cells 0
+  ran ellis_h0.005_Ap0_exact: N = 4000, 6.8 s, static residual 3.6e-15, dead cells 0
+[FAIL] L2: noise, in every window and weighted by e^(-Re W t): the zero-pulse run is at most 1e-3 of the pulse run, and 10 x the run at A_p/10 is within 1e-3 of it
+       largest base/pulse inf (ellis, h = 0.01, window (10, 18)); largest |10 Y(A_p/10) - Y(A_p)|/|Y(A_p)| 5.18e-04 (ellis, h = 0.01, window (6, 16))
+analyze: 0 of 1 pass, FAILED: L2; 52 s
+[exit 1]
+
+$ python bounce_evolve.py analyze --only=L2 --mutate=full_field --raw=DIR/runs
+MUTATION full_field
+  ran S_h0.02_Ap1e-11_full_field: N = 1900, 5.2 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.02_Ap0_full_field: N = 1900, 1.9 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.02_Ap1e-12_full_field: N = 1900, 2.0 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap1e-11_full_field: N = 3800, 6.8 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap0_full_field: N = 3800, 6.8 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.01_Ap1e-12_full_field: N = 3800, 6.8 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap1e-11_full_field: N = 7600, 25.2 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap0_full_field: N = 7600, 25.3 s, static residual 7.1e-15, dead cells 0
+  ran S_h0.005_Ap1e-12_full_field: N = 7600, 25.3 s, static residual 7.1e-15, dead cells 0
+  ran ellis_h0.01_Ap1e-12_full_field: N = 2000, 1.8 s, static residual 3.6e-15, dead cells 0
+  ran ellis_h0.01_Ap0_full_field: N = 2000, 1.8 s, static residual 3.6e-15, dead cells 0
+  ran ellis_h0.01_Ap1e-13_full_field: N = 2000, 1.9 s, static residual 3.6e-15, dead cells 0
+  ran ellis_h0.005_Ap1e-12_full_field: N = 4000, 6.2 s, static residual 3.6e-15, dead cells 557602
+  ran ellis_h0.005_Ap0_full_field: N = 4000, 6.2 s, static residual 3.6e-15, dead cells 566574
+  ran ellis_h0.005_Ap1e-13_full_field: N = 4000, 6.1 s, static residual 3.6e-15, dead cells 566195
+[FAIL] L2: noise, in every window and weighted by e^(-Re W t): the zero-pulse run is at most 1e-3 of the pulse run, and 10 x the run at A_p/10 is within 1e-3 of it
+       largest base/pulse 1.35e+00 (S, h = 0.005, window (18, 46)); largest |10 Y(A_p/10) - Y(A_p)|/|Y(A_p)| 1.22e+01 (S, h = 0.005, window (18, 46))
+analyze: 0 of 1 pass, FAILED: L2; 130 s
+[exit 1]
+
