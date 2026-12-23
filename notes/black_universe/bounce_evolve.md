@@ -199,6 +199,11 @@ Mutations of the run checks: `time_unit` fails E1 and R1 (Re W 0.836 and 0.282),
 The static check holds for t ≤ 10 only, as §8 declares. Over the measuring window the exact data do not stay static:
 the truncation error seeds the mode, which is why the runs start from the discrete equilibrium (§4).
 
+**#236 agrees** (merged in 229b849, read after the run of record was committed in 68b1274). At S m = 0.3 it counts 2
+zeros of #223's shooting determinant in Re W ∈ [0.03, 2], |Im W| ≤ 1.2, none real, and 0 in Re W ∈ [0.004, 0.03],
+|Im W| ≤ 0.1 ([bounce_complex.md](bounce_complex.md)). Its count does not test the continuation through the throat that
+defines the determinant. The evolution uses no continuation.
+
 **Deviations from the design.**
 
 - §9: the runs evolve the departure.
@@ -209,6 +214,8 @@ the truncation error seeds the mode, which is why the runs start from the discre
 - §8 gives R1 no mutation. `time_unit` serves.
 
 **Cost.** Runs of record and the four mutations: 6 min 38 s on one core of the Raspberry Pi 5, peak memory 115 MB.
+
+Commands run from `notes/black_universe`, as in §9:
 
 ```
 python bounce_evolve.py analyze --raw=DIR                                  # 3 min: E1, L1, L2, R1
