@@ -361,7 +361,7 @@ the range of P).
 
 `ckpt.rs`: a star's `StarInfo` as text, every float as the hex of its bits (a double-double as two words):
 cfg (eps, rs, dmax, kt, plan_tol, p_tail, x_ratio, tail, layout, cut_back), k, omega, pc, zc, alpha_c, mass, r_t, nodes, fnorm,
-converged, and every Taylor step (lo, hi, x0 and 4 x 31 coefficients). `step ... ckpt=DIR` writes `DIR/ckpt_<alpha_c>.txt` at
+converged, and every Taylor step (lo, hi, x0 and 4 x 67 coefficients, KMAX + 1 per series). `step ... ckpt=DIR` writes `DIR/ckpt_<alpha_c>.txt` at
 each target row and `DIR/last.ckpt` at each accepted step (written to a temporary file and renamed). `step ... restart=FILE`
 starts the stepping from a checkpoint instead of the weak-field ladder. Controls:
 
@@ -393,7 +393,8 @@ if the cause is H-U it is worth stating for #235: the unknown vector of the arcl
 Base: u(r_t) = -k - 1/r_t. `tailbc=1`: with f = 1 - 2m_R/r_t and kappa^2 = (f - omega^2)/f^2 (omega^2 = 1 - k^2), the first
 terms of the decaying branch of the Riccati equation u' + u^2 + (2/r + f'/f) u + (omega^2/f - 1)/f = 0:
 u = -kappa - 1/r - f'/(2f) - kappa'/(2 kappa), with f' = 2 m_R/r^2 and kappa' from f. Its error is of order 1/(kappa r^2).
-K3 integrates the Riccati equation inward from r = 40 r_t, with mpmath at 50 digits and u = -k - 1/r there, to r_t, for m_R = -600,
+K3 integrates the Riccati equation inward from r = 40 r_t, with classical RK4 in double precision (step 0.02, and 0.01 to show
+the integral's own error, which must be <= 1e-9 relative) and u = -k - 1/r there, to r_t, for m_R = -600,
 omega = 0.9946 and r_t = 400 and 900, and requires the `tailu` command (the crate's formula) to agree with the integral to 1e-4
 relative at both; it shares no code with the crate. The base condition is also printed (error O(1): -0.104 against -0.50);
 that is not a failure, it is why E2 is a separate cause from E1. Mutation `tailbc_off` (drops the f'/2f and kappa'/2kappa terms)
@@ -439,7 +440,7 @@ of #194's Z are not rerun.
 | `ckpt_lo` | restart | K1 |
 | `tailbc_off` | tail condition | K3 |
 | `gate_skew` | gate | G2 |
-| `cut_k` | layout rule: kappa(r_cut) replaced by k | E1's pilot: the stall returns (floor at h = 1e-7 above 1e-6) |
+| `layout_off` | layout rule: rule 0 forced (r_cut extrapolated with k, kappa(r_cut) = k) | E1's pilot: the stall returns (floor at h = 1e-7 above 1e-6) |
 | #194's 19 | | as in section 9, unchanged; `--mutate=NAME` of the driver |
 
 Planted truth first: K1 and K3 run before any real star; E3 arm a is the planted case of H-U (the same star, the range pushed
