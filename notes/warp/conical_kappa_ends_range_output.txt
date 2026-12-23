@@ -1,0 +1,63 @@
+record F_inf=1.5 C=30000  end a3->0  eta_kappa=1.1157923365492213  d0=2.9076e-13  eta_end=1.1157920363275432  end below the crossing by 3.002e-7
+largest finite double 1.7977e+308; planner tolerance 1e-32, order 30, hmax 10 (WalkOpts::standard)
+
+start 10 d0 = 2.909e-12 below the crossing: walkstate outcome NonFinite, steps 1, x 1.1157923365463123, kind None
+    order 30: coefficients finite false, first non-finite order per field [28, 27, 26]; largest finite |c| per field 2.008e+285 5.422e+286 1.410e+288
+        F'' at the start -6.2012e+05; |c_k/c_(k-1)| = 3.668e+11 at order 25 (1/distance = 3.437e+11); log10|c_30| of F'' 346.0; log10(3 F''^2 |c_30|) 358.0 against log10 of the largest double 308.3
+    order 29: coefficients finite false, first non-finite order per field [28, 27, 26]; largest finite |c| per field 2.008e+285 5.422e+286 1.410e+288
+    order 28: coefficients finite false, first non-finite order per field [28, 27, 26]; largest finite |c| per field 2.008e+285 5.422e+286 1.410e+288
+    order 27: coefficients finite false, first non-finite order per field [None, 27, 26]; largest finite |c| per field 2.008e+285 5.422e+286 1.410e+288
+    order 26: coefficients finite false, first non-finite order per field [None, None, 26]; largest finite |c| per field 5.915e+273 5.422e+286 1.410e+288
+    order 22: coefficients finite true ; largest finite |c| per field 4.692e+227 3.584e+240 2.875e+253; step_size 9.0635e-14 finite true, horner finite true
+    order 18: coefficients finite true ; largest finite |c| per field 4.160e+181 2.542e+194 1.651e+207; step_size 4.0570e-14 finite true, horner finite true
+
+start 30 d0 = 8.818e-12 below the crossing: walkstate outcome NonFinite, steps 1, x 1.1157923365404034, kind None
+    order 30: coefficients finite false, first non-finite order per field [30, 29, 28]; largest finite |c| per field 3.350e+294 9.716e+295 2.720e+297
+        F'' at the start -6.2014e+05; |c_k/c_(k-1)| = 1.129e+11 at order 27 (1/distance = 1.134e+11); log10|c_30| of F'' 330.6; log10(3 F''^2 |c_30|) 342.7 against log10 of the largest double 308.3
+    order 29: coefficients finite false, first non-finite order per field [None, 29, 28]; largest finite |c| per field 3.350e+294 9.716e+295 2.720e+297
+    order 28: coefficients finite false, first non-finite order per field [None, None, 28]; largest finite |c| per field 3.186e+283 9.716e+295 2.720e+297
+    order 27: coefficients finite true ; largest finite |c| per field 3.043e+272 8.922e+284 2.720e+297; step_size 0.0000e0 finite false, horner finite false
+    order 26: coefficients finite true ; largest finite |c| per field 2.919e+261 8.216e+273 2.409e+286; step_size 5.0911e-13 finite true, horner finite true
+    order 22: coefficients finite true ; largest finite |c| per field 2.605e+217 6.110e+229 1.505e+242; step_size 2.9517e-13 finite true, horner finite true
+    order 18: coefficients finite true ; largest finite |c| per field 2.599e+173 4.876e+185 9.722e+197; step_size 1.3212e-13 finite true, horner finite true
+
+start 100 d0 = 2.951e-11 below the crossing: walkstate outcome NonFinite, steps 1, x 1.1157923365197107, kind None
+    order 30: coefficients finite false, first non-finite order per field [None, 30, 29]; largest finite |c| per field 3.723e+290 1.117e+292 3.240e+293
+        F'' at the start -6.2020e+05; |c_k/c_(k-1)| = 3.300e+10 at order 28 (1/distance = 3.389e+10); log10|c_30| of F'' 314.5; log10(3 F''^2 |c_30|) 326.6 against log10 of the largest double 308.3
+    order 29: coefficients finite false, first non-finite order per field [None, None, 29]; largest finite |c| per field 1.209e+280 1.117e+292 3.240e+293
+    order 28: coefficients finite true ; largest finite |c| per field 3.940e+269 3.506e+281 3.240e+293; step_size 0.0000e0 finite false, horner finite false
+    order 27: coefficients finite true ; largest finite |c| per field 1.289e+259 1.103e+271 9.816e+282; step_size 1.9474e-12 finite true, horner finite true
+    order 26: coefficients finite true ; largest finite |c| per field 4.239e+248 3.481e+260 2.979e+272; step_size 1.7447e-12 finite true, horner finite true
+    order 22: coefficients finite true ; largest finite |c| per field 5.216e+206 3.571e+218 2.566e+230; step_size 1.0116e-12 finite true, horner finite true
+    order 18: coefficients finite true ; largest finite |c| per field 7.176e+164 3.930e+176 2.286e+188; step_size 4.5280e-13 finite true, horner finite true
+
+start 300 d0 = 8.77e-11 below the crossing: walkstate outcome NonFinite, steps 1, x 1.1157923364615234, kind None
+    order 30: coefficients finite false, first non-finite order per field [None, None, 30]; largest finite |c| per field 1.761e+277 5.642e+288 1.693e+290
+        F'' at the start -6.2038e+05; |c_k/c_(k-1)| = 1.105e+10 at order 29 (1/distance = 1.140e+10); log10|c_30| of F'' 300.3; log10(3 F''^2 |c_30|) 312.3 against log10 of the largest double 308.3
+    order 29: coefficients finite true ; largest finite |c| per field 1.711e+267 5.284e+278 1.693e+290; step_size 7.0880e-12 finite true, horner finite true
+    order 28: coefficients finite true ; largest finite |c| per field 1.668e+257 4.960e+268 1.532e+280; step_size 6.4496e-12 finite true, horner finite true
+    order 27: coefficients finite true ; largest finite |c| per field 1.632e+247 4.669e+258 1.389e+270; step_size 5.8259e-12 finite true, horner finite true
+    order 26: coefficients finite true ; largest finite |c| per field 1.605e+237 4.408e+248 1.261e+260; step_size 5.2195e-12 finite true, horner finite true
+    order 22: coefficients finite true ; largest finite |c| per field 1.582e+197 3.620e+208 8.697e+219; step_size 3.0262e-12 finite true, horner finite true
+    order 18: coefficients finite true ; largest finite |c| per field 1.743e+157 3.190e+168 6.204e+179; step_size 1.3546e-12 finite true, horner finite true
+
+start 1000 d0 = 2.935e-10 below the crossing: walkstate outcome Singular, steps 76, x 1.11579218621698, kind a3->0
+    order 30: coefficients finite true ; largest finite |c| per field 3.375e+262 3.223e+273 3.188e+284; step_size 2.5960e-11 finite true, horner finite true
+        F'' at the start -6.2102e+05; |c_k/c_(k-1)| = 3.297e+09 at order 30 (1/distance = 3.407e+09); log10|c_30| of F'' 284.5; log10(3 F''^2 |c_30|) 296.6 against log10 of the largest double 308.3
+    order 29: coefficients finite true ; largest finite |c| per field 1.100e+253 1.012e+264 9.669e+274; step_size 2.3777e-11 finite true, horner finite true
+    order 28: coefficients finite true ; largest finite |c| per field 3.596e+243 3.188e+254 2.936e+265; step_size 2.1635e-11 finite true, horner finite true
+    order 27: coefficients finite true ; largest finite |c| per field 1.181e+234 1.007e+245 8.928e+255; step_size 1.9543e-11 finite true, horner finite true
+    order 26: coefficients finite true ; largest finite |c| per field 3.895e+224 3.188e+235 2.718e+246; step_size 1.7509e-11 finite true, horner finite true
+    order 22: coefficients finite true ; largest finite |c| per field 4.860e+186 3.315e+197 2.374e+208; step_size 1.0151e-11 finite true, horner finite true
+    order 18: coefficients finite true ; largest finite |c| per field 6.778e+148 3.699e+159 2.145e+170; step_size 4.5441e-12 finite true, horner finite true
+
+start 3440 d0 = 1.002e-9 below the crossing: walkstate outcome Singular, steps 62, x 1.1157921829507949, kind a3->0
+    order 30: coefficients finite true ; largest finite |c| per field 3.893e+247 1.088e+258 3.152e+268; step_size 8.8674e-11 finite true, horner finite true
+        F'' at the start -6.2323e+05; |c_k/c_(k-1)| = 9.651e+08 at order 30 (1/distance = 9.981e+08); log10|c_30| of F'' 268.5; log10(3 F''^2 |c_30|) 280.6 against log10 of the largest double 308.3
+    order 29: coefficients finite true ; largest finite |c| per field 4.333e+238 1.168e+249 3.265e+259; step_size 8.1217e-11 finite true, horner finite true
+    order 28: coefficients finite true ; largest finite |c| per field 4.840e+229 1.257e+240 3.387e+250; step_size 7.3902e-11 finite true, horner finite true
+    order 27: coefficients finite true ; largest finite |c| per field 5.429e+220 1.355e+231 3.518e+241; step_size 6.6755e-11 finite true, horner finite true
+    order 26: coefficients finite true ; largest finite |c| per field 6.117e+211 1.466e+222 3.659e+232; step_size 5.9808e-11 finite true, horner finite true
+    order 22: coefficients finite true ; largest finite |c| per field 1.039e+176 2.075e+186 4.351e+196; step_size 3.4676e-11 finite true, horner finite true
+    order 18: coefficients finite true ; largest finite |c| per field 1.973e+140 3.153e+150 5.351e+160; step_size 1.5522e-11 finite true, horner finite true
+

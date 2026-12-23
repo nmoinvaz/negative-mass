@@ -1,0 +1,13 @@
+[package]
+name = "conical_kappa_ends_range"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+
+[dependencies]
+conical_global = { path = "../conical_global" }
+multishoot = { version = "=5.0.0", features = ["mutate"] }
+
+[profile.release]
+opt-level = 3
