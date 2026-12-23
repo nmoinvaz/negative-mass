@@ -65,6 +65,18 @@ he_type3_count.md section 1. The range is split into three.
    root leaf and `classify_cell` finds the common roots of E1 and E2 on each cell, with the radius and w enclosed in a
    Krawczyk box.
 
+**The precision of the classification.** E1 and E2 are written in A′ and B′, which are of order e⁻ᶻ, and in φ, which is of
+order 1. At a root cell that ends at z the common root w is pinned by terms of order 1 and the root z by terms of order e⁻ᶻ, so
+the box needs about z / ln 10 digits more than the base precision. At the base 50 digits `classify_cell` fails for a cell
+beyond z ≈ 40 (the first test, at Le v = 1/100 and z = 511.7: 87 unresolved boxes of width 10⁻³⁵ after 224 s; at 235 digits
+one box in 2 s). So a root cell that ends at z is classified at max(base, ⌊0.4343 z⌋ + 1 + ⌊base / 2⌋ + 5) digits, with the
+problem rebuilt at that precision, and the cover and the tail lemmas stay at the base precision. The rule changes nothing
+for a cell that ends at z ≤ 40 (the two paper speeds have cells to z = 43.5 and the paper check gives the same radii).
+The root that needs it is branch B at small v. It is a root of P near z = 5.2 / v with w = 1 − O(v²) and T of order e⁻ᶻ:
+Le v = 1/100 has it at z = 511.7 (r = 31.98, w = 0.99988) and v = 1/500 at z = 2590.10 (r = 161.88, w = 0.9999953, T =
+3.1 × 10⁻¹¹¹⁶). `--mutate=cls-fixed` removes the rule. For z > 2000 the tanh-form check does not reach the cell (`ZCHECK`),
+so the far check of section 5 puts a sign change of the tanh-form P across it by hand.
+
 A speed is **certified** with a count N when all of these hold. The leaves of g and of Yn tile [z_s, z_t] with no gap
 and none is unresolved. Every root leaf shrinks to a cell with exactly one root, and the cells of g and of Yn are
 disjoint. Every common root on a cell has a Krawczyk box that is wholly inside 0 < w < 1 and has T ≠ 0 (an admissible
@@ -149,6 +161,7 @@ checks run on the walls at 50 digits.
 | `planted-cross` | X(λ): exact counts on either side, a straddling box at λ = 2/3 |
 | `lemmas` | z_s and z_t exist at Le v = 1/1000, 1/2, 10, 1000 and Rodal v = 1/100, 1, 20, 1000 |
 | `paper` | count 3 at Le v = 1/2 and Rodal v = 1; the six radii and cos θ to 5 × 10⁻⁷ against the table of he_type3.md and to 10⁻¹¹ against he_type3_output.txt; the w of the other P roots; the tanh-form check; the identity of (0.1) at three radii |
+| `far` | Le v = 1/100 and 1/500: count 3, the far point of branch B at z = 511.7372032340272 and 2590.100796434194 with T > 0, and the tanh-form P changes sign across each z |
 | `bracket` | the ends of each recorded final bracket re-certify to their recorded counts (run after the grids) |
 
 | control | targets | the mutation |
@@ -167,6 +180,7 @@ checks run on the walls at 50 digits.
 | `skip-y` | `planted-merge`, `planted-cross` | the roots of y are not classified |
 | `family-nomerge` | `planted-merge` | the double root at μ = 0 becomes a pair 10⁻⁵ apart |
 | `family-nocross` | `planted-cross` | the member at w = 1 moves to w = 1 + 3.3 × 10⁻⁷ |
+| `cls-fixed` | `far` | every root cell is classified at the base precision |
 
 The `sigma-1e-3` control is the one on which the brackets rest. At Le the end of A moves by +1.09 × 10⁻³ in v (+1.5 ×
 10⁻⁴ relative) and at Rodal by +5.14 × 10⁻³ (+2.6 × 10⁻⁴) when σ goes up by 10⁻³ (`--eqend`, Newton on `he_type3.eq_end`

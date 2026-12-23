@@ -103,9 +103,30 @@ def cover_pieces(fun, edges):
 _COVC = {}
 
 
-def core(pr, g, yf, edges, diag=DIAG, cache=None):
-    """Cover g and yf over the pieces `edges`, shrink every root leaf and classify its common roots. Returns a dict with
-    status 'certified' (count and points) or 'unresolved' (where, why)."""
+def cls_dps(base, zb):
+    """The interval precision for classifying a root cell that ends at z = zb: the base precision, or more where E1 and E2
+    (written with C e^-z and e^-2z) lose about z / ln 10 digits to cancellation."""
+    if MUTF == "cls-fixed":
+        return base
+    return max(base, int(0.4343 * float(zb)) + 1 + base // 2 + 5)
+
+
+def classify(pr, rebuild, ca, cb, diag):
+    base = iv.dps
+    d = cls_dps(base, cb)
+    if rebuild is None or d == base:
+        return H.classify_cell(pr, ca, cb, diag=diag)
+    set_dps(d)
+    try:
+        return H.classify_cell(rebuild(), ca, cb, diag=diag)
+    finally:
+        set_dps(base)
+
+
+def core(pr, g, yf, edges, diag=DIAG, cache=None, rebuild=None):
+    """Cover g and yf over the pieces `edges`, shrink every root leaf and classify its common roots (`rebuild()` makes the
+    problem again at the raised precision of a far cell). Returns a dict with status 'certified' (count and points) or
+    'unresolved' (where, why)."""
     t0 = time.time()
     lo, hi = edges[0], edges[-1]
     out = dict(status="unresolved", count=None, why=None, points=[], outside=[], ncell=0)
@@ -152,7 +173,7 @@ def core(pr, g, yf, edges, diag=DIAG, cache=None):
             return out
     t3 = time.time()
     for nm, ca, cb, la, lb in cells:
-        res = H.classify_cell(pr, ca, cb, diag=diag)
+        res = classify(pr, rebuild, ca, cb, diag)
         if res["unresolved"] or not res["disjoint"]:
             bx = res["unresolved"][0] if res["unresolved"] else None
             out["why"] = dict(kind="box" if bx else "boxes", fn=nm, a=ns(ca, 40), b=ns(cb, 40), n=len(res["unresolved"]),
@@ -245,7 +266,8 @@ def certify(name, v, dps=50, tanh=True):
         return rec
     rec.update(zs=str(wl.zs), zt=str(wl.zt))
     pr = H.real_prob(wl)
-    c = core(pr, H.g_fun(wl), H.yn_fun(wl), piece_edges(wl.zs, wl.zt))
+    c = core(pr, H.g_fun(wl), H.yn_fun(wl), piece_edges(wl.zs, wl.zt),
+             rebuild=lambda: H.real_prob(make_wall(name, vf, wl.zs, wl.zt)))
     rec.update(status=c["status"], count=c["count"], why=c["why"], leaves=c["leaves"], nev=c["nev"], t_cover=c["t_cover"],
                t_classify=c.get("t_classify"), ncell=c["ncell"], outside=c["outside"])
     if c["status"] == "certified":
@@ -477,6 +499,36 @@ def check_paper(recs=None):
     return ok, "; ".join(rows)
 
 
+FAR = [("1/100", "511.7372032340272"), ("1/500", "2590.100796434194")]
+
+
+def check_far():
+    """Le's branch B at small v is a root of P at z about 5.2 / v. Classifying it needs about z / ln 10 more digits than the
+    base precision. Targets frozen from the development runs: count 3, the far point at the stored z, T > 0, and P of the
+    independent tanh form changing sign across that z."""
+    ok, rows = True, []
+    for v, zx in FAR:
+        rec = certify("Le", v)
+        good = rec["status"] == "certified" and rec["count"] == 3
+        agree = None
+        if good:
+            far = [p_ for p_ in rec["points"] if p_["fn"] == "g" and abs(mp.mpf(p_["z"][0]) - mp.mpf(zx)) < mp.mpf(10) ** -9]
+            good = len(far) == 1 and far[0]["Tsign"] == 1
+            if good:
+                wl, _ = lemmas("Le", Fr(v))
+                z0 = mp.mpf(zx)
+                agree = (_sgn(tanh_P(wl, z0 - mp.mpf(10) ** -8)) != _sgn(tanh_P(wl, z0 + mp.mpf(10) ** -8)))
+                good = agree
+        ok = ok and good
+        rows.append("Le v = %s: %s, count %s, far point at z = %s, tanh-form sign change %s, %.0f s" % (
+            v, rec["status"], rec["count"], zx if good else "not found", agree, rec["secs"]))
+    return ok, "; ".join(rows)
+
+
+def _sgn(x):
+    return 1 if x > 0 else -1
+
+
 def check_bracket(path):
     """The ends of each recorded bracket give the recorded counts."""
     br = json.load(open(path))
@@ -493,7 +545,7 @@ def check_bracket(path):
     return ok, "; ".join(rows)
 
 
-CHECKS = ["planted-merge", "planted-cross", "lemmas", "paper", "bracket"]
+CHECKS = ["planted-merge", "planted-cross", "lemmas", "paper", "far", "bracket"]
 CONTROLS = {
     "sigma-1e-3": (["paper", "bracket"], "sigma + 1e-3 at both walls (C and the radii; v fixed)"),
     "drop-P-term": (["paper"], "the first term of P's table (total degree 18) is dropped everywhere"),
@@ -509,6 +561,7 @@ CONTROLS = {
     "skip-y": (["planted-merge", "planted-cross"], "the roots of the spurious factor y are not classified"),
     "family-nomerge": (["planted-merge"], "the double root of the merge family at mu = 0 becomes a close pair"),
     "family-nocross": (["planted-cross"], "the member of the crossing family at w = 1 moves to w = 1 + 3.3e-7"),
+    "cls-fixed": (["far"], "root cells are classified at the base precision, whatever their z"),
 }
 
 
@@ -528,6 +581,8 @@ def run_checks(names, brackets=None):
                 ok, msg = check_lemmas()
             elif nm == "paper":
                 ok, msg = check_paper()
+            elif nm == "far":
+                ok, msg = check_far()
             else:
                 ok, msg = check_bracket(brackets)
         except Exception as ex:
