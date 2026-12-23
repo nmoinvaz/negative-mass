@@ -205,3 +205,25 @@ Rules:
   and `--dcollect` holds them. Rung 6 B boxes hold no branch point and keep the plain count.
 - With one grid DAGREE is not evaluated (reported `n/a`, not `ok`), so a one-grid verdict rests on DCOUNT, DMARGIN, DSETUP, EDGE.
 - Control mutations (`nowindow`, `reverse`, `wrongdouble`, `misplant`) run once, on A3_r4, through the same code path.
+
+## Addendum 2026-12-23: a grid under margin (A3_r5), and what counts then (rule fixed before the second grid ran)
+
+A3_r5's dense recount on grid 24 (job 309, `results/dense/A3_r5.json`) returned total 0 (five slabs, every winding 0, every planted
+difference +1.0000, EDGE ok at −1.7019 and −1.6904 turns), but its smallest margin is 1.28×10⁻⁶ rad: in the window slab Im s 0.23458 to
+0.24226 one step is 0.39999872 rad, 1.3×10⁻⁶ under the bisection threshold 0.4. The box's 10 E is 3.1×10⁻⁵, so DMARGIN fails and by
+the margin rule above the rung is not counted on that grid. Nothing is changed in the threshold.
+
+Rule for a grid under margin (added before any further grid ran):
+- A grid whose smallest margin is under 10 E is **reported and does not count**. The box counts when at least one grid meets 10 E and
+  passes DCOUNT. The totals of **all** completed grids must be integers and agree (DAGREE), the under-margin grid included, so a grid
+  that is under margin still has to give the same count.
+- The next grid is 37, then 31, so the window nodes move. A box with no grid at or above 10 E after grids 24, 37 and 31 is reported not
+  counted, with the strip's remaining edge named. No other grid number is tried.
+- `near_axis_dense_i116.py` keeps the stored grids of a box and adds the ones named by `--grids`, so `--grids=37` after `--grids=24`
+  gives a two-grid record (the first grid's wall time and evaluations stay as stored). Control: `--rules` runs six synthetic grid sets
+  through the same function (both grids meet the margin; one under margin and one meets it; both under; one under and the other
+  disagrees; one grid under; one grid with total 0.3) and exits 1 on a mismatch; `--rules --mutate=ignorethin` counts every grid
+  whatever its margin and must exit 1.
+- The rule changes nothing for the boxes already counted: A2_r1 to r3, A3_r1 to r4 have both grids at or above 10 E, A2_r5 has one.
+  It applies to A2_r4, A2_r6 and A3_r6 as well when a grid of theirs is under margin.
+- Cost: a second grid at rung 5 is about 1000 D at 49 s, 13.6 h; at rung 6 it would be about 26 h.
