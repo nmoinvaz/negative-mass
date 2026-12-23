@@ -274,3 +274,21 @@ walk to a deeper floor at those c needs a locator that can pass it, or must stop
 | c_pred(f), a₁(f) at f = 1e-5, 1e-6, 1e-7 | conditional on the map, numerical evidence (P1, P2, P3) |
 | no finite c*; η* continuous through every floor tested | numerical evidence (step 1, record) |
 | c_pred(f) → ∞ as −4 ln f | conjecture |
+
+## Coordinator's review (#205)
+
+- **Scope.** The brief's step 1 asked whether c* depends on the floor 1e-6, with outcomes (a), (b) or (c). The note answers
+  (b) and then measures what c* is at a floor. The design and predictions (40e0ecb) predate the record run (544381b), and
+  the floors 1e-5 and 1e-7 were held out of every earlier look (§4).
+- **Rerun on the Mac** (aarch64, `offgrid` built from main, `OMP_NUM_THREADS=1`): `record` exit 0, 923 `offgrid` calls,
+  108 s. Its csv is byte-identical to [conical_cstar_record.csv](conical_cstar_record.csv), and its output equals the
+  stored output except the run time. `record --floors=1e-6 --mutate=n6-scale` exits 1 with P2 at 0.0911, as stored. Raw:
+  `I205-rpi5/mac_review`.
+- **Reading.** "No finite c*" is numerical evidence over floors down to 1e-14 (§1). That the end exists at every c also
+  follows from the map (η* ≈ η_a/2 > 0), which is a conjecture; the status table says both. P1 and P2 agree 2000 and 250 times
+  inside their tolerances but cannot see an η* error below about 0.5 % (§9.5); T4 at 1e-3 carries that.
+- **#183.** K1 reproduces #183's C* with #183's own route to 7e-13, while the walk route depends on rstop at 3.5e-8
+  (K1b, §9.6). #183's printed C* digits past about 1e-8 are a property of its stop rule, not of the flow, and every c*
+  in [conical_offgrid.md](conical_offgrid.md) §3 is at floor 1e-6.
+- **Status.** As in §9.8. The −4 ln f growth of c_pred(f) is a conjecture: the measured steps per decade (8.18, 8.27,
+  8.34) are still 10 % below 4 ln 10.
