@@ -63,6 +63,10 @@ it is 10.6 %, against 0.045 % at the same speed without the acceleration terms. 
 = 2 it falls from 17.28 % to 15.19 % at |α| = 8 before it rises. On Rodal's equator the single Type I annulus of #64
 (width 0.120) is three intervals at |α| = 0.5 and 1, and one of width 0.206 at |α| = 4.
 
+*2026-12-23, #156:* the surface D = 0 off the axis and off v = 0 is classified in [he_accel_d0.md](he_accel_d0.md): Type I iff
+K1 = K2 = 0 and λ² ≠ |j|² (closed forms there), which reduce to #72's T1–T3 at α = 0, u = v, and on the tanh wall at Le's
+and Rodal's parameters D = 0 has Type I points for some (v, α, u).
+
 ## Setup
 
 The metric, the frame and the identities (I1), (I2) are those of [phantom_source.md](phantom_source.md), "An
