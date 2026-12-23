@@ -18,7 +18,8 @@ c₀ = 9.60. This note takes #183's η = 1e-6 floor as a parameter and asks what
 | 1e-12 | 104.5379 | 141.8579 |
 | 1e-14 | 122.5573 | 169.9224 |
 
-Verdict (b): C* moves with the floor, η*(c) of the `F->0` end falls continuously through the floor (to 1.6e-12 at F_∞ = 0.01),
+Verdict (b): C* moves with the floor, η*(c) of the `F->0` end falls continuously through the floor (S ends down to 3.9e-9 at c = 70, then the inner crossing
+at x = 3.2e-12 at c = 100 with η* ≈ x/2 = 1.6e-12, all at F_∞ = 0.01),
 and #183's c* is the floor crossing η*(c) = 1e-6. There is no finite c* in the limit f → 0. The task's "true c*" does not
 exist as a number. What exists is the law η*(c) (§3) and the onset c_t where the flow starts to depart from the closed
 form (§3, conjecture).
@@ -166,4 +167,110 @@ Each exits 1 when a check fails.
 
 ## 9. Results
 
-(To be written after the runs.)
+Run of record: `python conical_cstar.py record` exit 0, 85 s, 923 `offgrid` calls ([conical_cstar_record_output.txt](conical_cstar_record_output.txt),
+[conical_cstar_record.csv](conical_cstar_record.csv)). It was repeated once after a header rename in the csv and gave the same
+output and the same rows. Controls: [conical_cstar_controls_output.txt](conical_cstar_controls_output.txt), exit 0, 71 s.
+Raw: `I205-rpi5` (walk logs, per-step logs, mutation outputs, `record_cstar.svg` from `plot_record.py`).
+
+### 9.1 Answer
+
+Neither (a) nor a finite c*: (b) holds. The `F->0` end exists at every finite c, and #183's c* is the c where η*(c) crosses the
+floor. At floor f the F_∞ → 0 limit of c* is c_pred(f) (39.849 / 48.030 / 56.303 at f = 1e-5 / 1e-6 / 1e-7), and the
+measured limits agree to 1e-5. The slope in F_∞ agrees to 0.02 %. These are *numerical evidence*, and the law behind them is
+*conditional* on the branch dynamics of §2 (T4 supports it, it is not proved).
+
+### 9.2 The six bisections at each floor
+
+Bisection to relative width 1e-8 in c, bracket [c_pred − 2, c_pred + 14]. C* = c*·F_∞.
+
+| f | F_∞ | C* | c* | η* at the S end of the bracket | c_pred + a₁F_∞ | difference | tolerance |
+|---|---|---|---|---|---|---|---|
+| 1e-05 | 0.05 | 2.2328204532 | 44.656409065 | 1.0000e-05 | 44.385791 | +0.27062 | 0.47367 |
+| 1e-05 | 0.02 | 0.8340998801 | 41.704994003 | 1.0000e-05 | 41.663763 | +0.04123 | 0.20147 |
+| 1e-05 | 0.01 | 0.4076643924 | 40.766439239 | 1.0000e-05 | 40.756421 | +0.01002 | 0.11073 |
+| 1e-05 | 0.005 | 0.2015259530 | 40.305190603 | 1.0000e-05 | 40.302750 | +0.00244 | 0.06537 |
+| 1e-05 | 0.0025 | 0.1001912732 | 40.076509277 | 1.0000e-05 | 40.075914 | +0.00060 | 0.04268 |
+| 1e-05 | 0.00125 | 0.0499533016 | 39.962641279 | 1.0000e-05 | 39.962496 | +0.00015 | 0.03134 |
+| 1e-06 | 0.05 | 2.7168675374 | 54.337350748 | 1.0000e-06 | 53.952932 | +0.38442 | 0.61226 |
+| 1e-06 | 0.02 | 1.0091602401 | 50.458012007 | 1.0000e-06 | 50.399361 | +0.05865 | 0.25690 |
+| 1e-06 | 0.01 | 0.4922912350 | 49.229123495 | 1.0000e-06 | 49.214837 | +0.01429 | 0.13845 |
+| 1e-06 | 0.005 | 0.2431303353 | 48.626067065 | 1.0000e-06 | 48.622575 | +0.00349 | 0.07923 |
+| 1e-06 | 0.0025 | 0.1208182476 | 48.327299021 | 1.0000e-06 | 48.326444 | +0.00085 | 0.04961 |
+| 1e-06 | 0.00125 | 0.0602232348 | 48.178587817 | 1.0000e-06 | 48.178379 | +0.00021 | 0.03481 |
+| 1e-07 | 0.05 | 3.2122162044 | 64.244324088 | 1.0000e-07 | 63.725148 | +0.51918 | 0.76226 |
+| 1e-07 | 0.02 | 1.1870181727 | 59.350908637 | 1.0000e-07 | 59.271609 | +0.07930 | 0.31690 |
+| 1e-07 | 0.01 | 0.5780645025 | 57.806450248 | 1.0000e-07 | 57.787096 | +0.01935 | 0.16845 |
+| 1e-07 | 0.005 | 0.2852479118 | 57.049582362 | 1.0000e-07 | 57.044840 | +0.00474 | 0.09423 |
+| 1e-07 | 0.0025 | 0.1416871890 | 56.674875617 | 1.0000e-07 | 56.673712 | +0.00116 | 0.05711 |
+| 1e-07 | 0.00125 | 0.0706105416 | 56.488433242 | 1.0000e-07 | 56.488147 | +0.00029 | 0.03856 |
+
+Every row is within its tolerance. The differences fall as F_∞² (at f = 1e-6: 0.00349, 0.00085, 0.00021 at F_∞ = 0.005, 0.0025,
+0.00125, a ratio of 4.1 and 4.0 per halving), which is the O(F_∞²) term that the first-order prediction leaves out.
+
+### 9.3 The F_∞ → 0 limit
+
+Quadratic c₀ + aF_∞ + bF_∞² through the three smallest F_∞.
+
+| f | c_pred(f) | c₀ | \|c₀ − c_pred\| (≤ 0.02) | a₁ | a | \|a − a₁\|/a₁ (≤ 0.05) | b |
+|---|---|---|---|---|---|---|---|
+| 0.5 (planted closed form) | 5.674530 | 5.674531 | 0.00000 | 0 | −0.0000 | not tested | 2.52 |
+| 1e-5 | 39.849078 | 39.849088 | 0.00001 | 90.7343 | 90.7163 | 0.0002 | 100.84 |
+| 1e-6 | 48.030313 | 48.030325 | 0.00001 | 118.4524 | 118.4307 | 0.0002 | 143.53 |
+| 1e-7 | 56.302583 | 56.302598 | 0.00001 | 148.4513 | 148.4251 | 0.0002 | 194.35 |
+
+The tolerances were fixed far looser than the agreement, and were not tightened. The agreement at 1e-5 and 1e-7, the floors
+held out of every earlier look, is the same as at 1e-6.
+
+### 9.4 The map η*(K) at F_∞ → 0 (T4)
+
+All nine constants K = −0.50 … 0.3 agree with the map within 1e-3 (the largest relative difference is 6.84e-5 at K = −0.17,
+c = 8.242). At K = −0.20 (c = 8.002) the limit equals the closed-form root of h to 3.6e-6. At K = −0.17 (c = 8.242) it is 0.171542,
+the log-branch value 0.171530, and not the closed-form root 0.170405, which is 0.66 % lower. So the departure from the closed
+form lies in c ∈ (8.002, 8.242), which contains c_t = 8.18335. The run does not locate c_t more closely.
+
+### 9.5 Controls and mutations
+
+| run | exit | failing checks |
+|---|---|---|
+| `controls` | 0 | none (K1b is a non-gating NOTE, NOT MET: −4.1e-11, +4.6e-9) |
+| `controls --mutate=eq-coeff`, `locator-side`, `series-coeff` | 1 each | K1, K1c, K2, K3, K4 |
+| `controls --mutate=eta-scale` | 1 | K2 |
+| `controls --mutate=swap` | 1 | K1c, K5 |
+| `controls --mutate=split-coeff`, `n6-scale` | 1 each | K7 |
+| `record --floors=1e-6 --mutate=split-coeff` | 1 | P1 (0.459), P3, T4 |
+| `record --floors=1e-6 --mutate=n6-scale` | 1 | P2 (0.0911) |
+| `record --floors=1e-6 --mutate=swap` | 1 | bracket error at the planted case |
+| `record --floors=1e-6 --mutate=eq-coeff`, `series-coeff` | 1 each | NOSTART at the planted case |
+| `record --floors=1e-6 --mutate=locator-side` | 1 | TinyStep at the planted case |
+| `record --floors=1e-6 --mutate=eta-scale` | 1 | T4 only |
+
+`eta-scale` (η* × 1.001) moves c by 0.0036, below the 0.02 of P1 and P3. Only K2 and T4 can see it. P1 to P3 cannot see an
+η* error below about 0.5 %.
+
+### 9.6 Disagreements and corrections
+
+- K1b NOT MET, as in step 1: the walk-route C* depends on rstop at the 1e-8 level. The record run's C* at f = 1e-6 and F_∞ = 0.01 is
+  0.4922912350 against #183's 0.4922912683 (−3.3e-8), the size of K1c's spread over rstop (3.5e-8). The observable here is
+  η*(c) = f with a walk floor 1e-3 f, not the floor stop of #183, so that agreement is not a K1 test.
+- The csv column `c_pred` held the row prediction c_pred + a₁F_∞. It is renamed `prediction`.
+- K4 raised an IndexError in its message when a mutation left no end. Fixed in 6a70e9d, and the three crate mutations of `controls`
+  were rerun.
+
+### 9.7 What this implies for #204
+
+A walk below 1e-6 does not meet a regular crossing at any c tested. The end stays `F->0` with η* from the map: at F_∞ = 0.01 the
+step-1 walks end `F->0` for c up to 70 (η* 3.9e-9) and at the inner crossing x = 1.9e-14 at c = 120. A walk reaches the floor f
+at c*(F_∞; f) = c_pred(f) + a₁F_∞ + O(F_∞²). That c grows without bound as f falls:
+c_pred changes by 8.18, 8.27, 8.34 per decade of f between 1e-5 and 1e-8, towards 4 ln 10 = 9.21 if ln η* ≈ −c/4 holds
+(*conjecture*). The inner crossing at x = 2η* (F/p ≈ 1) stops the locator once η* ≲ 4e-9 (F_∞ = 0.01, c ≳ 70, step 1), so a
+walk to a deeper floor at those c needs a locator that can pass it, or must stop at the crossing.
+
+### 9.8 Status
+
+| claim | status |
+|---|---|
+| inner cubic, scalings, N₄ factors, s = 0 iff F = g p/2, η_tan, k_min, c_t | checked symbolically (K7) |
+| the map η_b → η_a → K′ → root of h, the departure from the closed form between c = 8.002 and 8.242 | conjecture, numerical evidence (T4) |
+| c_pred(f), a₁(f) at f = 1e-5, 1e-6, 1e-7 | conditional on the map, numerical evidence (P1, P2, P3) |
+| no finite c*; η* continuous through every floor tested | numerical evidence (step 1, record) |
+| c_pred(f) → ∞ as −4 ln f | conjecture |
