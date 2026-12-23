@@ -224,3 +224,24 @@ python bounce_evolve.py analyze --raw=DIR --only=L1 --mutate=amp_big
 python bounce_evolve.py analyze --raw=DIR --only=L2 --mutate=eq_exact
 python bounce_evolve.py analyze --raw=DIR --only=L2 --mutate=full_field
 ```
+
+## Coordinator's review (#237)
+
+- **Scope.** The branch adds this note, `bounce_evolve.py` and its output, and one pointer line in README's "Result (#223)",
+  as the brief allowed. `evolve.py`, `evolve_potential.py`, `dn.py` and `bounce.py` are unchanged; K1 shows the new kernel
+  with Λ = 0 equals #217's bit for bit. The design (f01fe57) predates every run of record, and #236 was read after the record
+  (68b1274, then 1549329).
+- **The amendment (§9).** After the pilot failed its noise gate, the runs evolve the departure from the scheme's own static
+  solution. This went beyond the design's own amendment rule, and the note says so. The cause is shown (`--mutate=full_field`
+  repeats the failure), and K3 ties the departure form to the full-field kernel. No window, order or tolerance changed. I
+  accept it. The better order would have been to post the failed gate and wait.
+- **Rerun on the Mac** (`OMP_NUM_THREADS=1`, nice 10): `check` passes 10 of 10 in 11 s. Every line equals the stored output
+  except D1c (3.8e-16 against 3.0e-16) and K3 (3.6e-9 against 3.8e-9), which differ at rounding level.
+  `check --mutate=ned_off` exits 1, failing D1c and S1 as declared, and K2, K3 and Q1 as well. The runs were not repeated.
+  Raw: `I237-rpi5/mac_review`.
+- **Reading.** The evolution shares the model (A, φ, V, L) with #223 and no code. It reproduces #223's pair to 3.6e-6 at
+  each h, and to 1e-7 after Richardson. That is the independent test of the continuation through the throat that #223's
+  review and #236 could not give. "No real growing mode shows" holds for modes excited like the pair whose rate is above about
+  0.11: in the window [12, 46] a slower one ends below the 5e-5 level of the pair's harmonics. #223 and #236's counts cover the
+  rest of the real axis down to W = 0.004.
+- **Status.** As in §10: the evolution's W is numerical evidence, the NED term checked symbolically.
