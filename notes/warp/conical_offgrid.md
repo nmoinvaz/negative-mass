@@ -359,6 +359,11 @@ unmutated stops the work until the cause is known, and no tolerance is changed t
   η_e. The two rtol runs must give the same label and η_e, F_e within 1e-9. The crate shares only the start state.
 - The records come from #183's crate walk; the gate compares this module's η_κ with it.
 
+**Amendment of 2026-12-23, made after a failure on real data (change in commit 0d90987, cause in §12.4).** The crate check
+starts max(100 d₀, 1e-9) below the crossing instead of 100 d₀. A record whose continuation ends less than 3e-9 below that
+start is marked "not applicable", and its status is "agreement of the two DP5 tolerances only, no independent check". The
+1e-9 agreement bar is unchanged.
+
 ### 12.4 Changes made while building the controls (before the run of record)
 
 - The first draft of a1 … a3 compared η_κ − η* to #185's value within 1e-3 and failed at 1.1e-2. The offgrid walk and
@@ -370,6 +375,33 @@ unmutated stops the work until the cause is known, and no tolerance is changed t
   check: it needed 9737 steps for 4 d₀ at rtol 1e-12 and cannot run planted polynomials. The crate's walker replaces it.
 - d5's linear extrapolation of the zero of F missed the exact one by 0.002; it is the Hermite interpolant now. d6's first polynomial
   had a double root at x = 0 and divided by it; it is shifted. Mutated flows stop after 8000 steps (three pilot records took 1276 … 5271 steps) and mutated continuations after 120 s.
+
+**Amendment of 2026-12-23: the crate check at small d₀ (failing record (1.5, 3e4); evidence in commit c2cefff, change in
+commit 0d90987).**
+
+- In the first attempt at the run of record the crate's `walkstate` returned `NonFinite` at its first step from the state
+  100 d₀ (2.95e-11) below the crossing of (1.5, 3e4), whose d₀ is 2.9e-13, and `agree_crate` was false. The run was stopped
+  after four rows. Those rows and the pilot row are kept in the raw folder as `rows_a_attempt1.jsonl`, with the log
+  `run_a_attempt1.log`, and are superseded by the rerun.
+- The cause is numerical evidence (`conical_kappa_ends_range_output.txt`). `conical_kappa_ends_range.py` calls the crate's own
+  `taylor_coeffs`, `step_size` and `horner` on the same start state. At order 30 the coefficients c₂₉ of F″ and c₃₀ of F′ and F″
+  are not finite; the largest finite |c| is 3.2e293 (F″, order 28), and the series grows by 3.3e10 per order against a
+  1/distance of 3.4e10. The same state at order 27 gives finite coefficients and a finite first step (h = 1.9e-12). At order 28
+  the coefficients are finite and `step_size` is not.
+- The overflow is in the recursion's intermediate sums, before the stored coefficient reaches 1.8e308: at 300 d₀ the geometric
+  continuation of the series gives |c₃₀| = 2e300, which fits, and the crate's c₃₀ is not finite. The size 3F″²|c₃₀| (F″ = 6.2e5 at
+  the start; an estimate of the cubic term's convolution, not measured in the crate) has log10 326.6 and 312.3 at 100 and 300 d₀,
+  where the crate fails, and 296.6 and 280.6 at 1000 and 3440 d₀, where it does not; the largest double has log10 308.3.
+- Started 10, 30, 100 and 300 d₀ (2.9e-12 … 8.8e-11) below the crossing the crate returns `NonFinite`. Started 1000 d₀ (2.9e-10) and
+  3440 d₀ (1.0e-9) below it, it returns `a3->0`. A record whose end is closer than about 4e-9 to the crossing cannot be checked
+  by the crate. A crate change that keeps the series in range near the singularity (coefficients scaled by the step's power)
+  would reach it; the crate is not changed here.
+- The controls were rerun on commit 0d90987 and the log of the earlier module is kept in the raw folder as `controls_f7f0ebb.log`.
+  The start of c2 (1.5, 3000) is unchanged by the amendment (d₀ is 3.5e-9 and 100 d₀ is 3.5e-7 there), so the mutations were not rerun.
+- From `notes/warp`, with the crate built:
+
+      cargo build --release --manifest-path conical_kappa_ends_range/Cargo.toml
+      python3 conical_kappa_ends_range.py > conical_kappa_ends_range_output.txt
 
 ### 12.5 Commands
 
