@@ -6,8 +6,8 @@ kappa = F^2 - eta^2 - 1, N = a3 F''^3 + a2 F''^2 + a1 F'' + a0 (det_classify.con
   classify  per record: offgrid walk (double-double) to eta* + delta, then conical_eta0.py's desingularized flow at 50 digits, two step sizes
   continue  per crossing: the physical ODE below the curve in eta, the root of N nearest to the extrapolated F'', adaptive Dormand-Prince
   controls  planted equations and mutations (see conical_offgrid.md section 12)
-Usage: conical_kappa_ends.py [--select=RAWDIR] [--controls] [--mutate=NAME] [--only=a,b] [--records=FILE] [--run=OUT.jsonl] [--range=i:j]
-                             [--no-continue] [--table=OUT.jsonl] [--dump=NAME]
+Usage: conical_kappa_ends.py [--select=RAWDIR] [--controls] [--mutate=NAME] [--mutations] [--only=a,b] [--records=FILE] [--run=OUT.jsonl] [--range=i:j]
+                             [--follower=rank] [--no-continue] [--table=OUT.jsonl] [--dump=NAME]
                              [--crate-pass=A.jsonl,B.jsonl --order=K --start=dz|100 [--crate-mutate=NAME] [--out=FILE]]
 Exit 1 if a check fails or a control does not fire. Importing this module has no side effects.
 """
@@ -1019,8 +1019,8 @@ def end_agree(o1, o2):
 # ---------------------------------------------------------------------------------------------------------------
 # one record
 # ---------------------------------------------------------------------------------------------------------------
-def process_record(rec, mut=None, do_continue=True, t_max=None):
-    """class, y_inf, the numbers of the rule, and for a crossing its continuation (two tolerances, the crate)"""
+def classify_row(rec, mut=None):
+    """the row of the classification of one record, with the flow's end r2 and state s2 that the continuation starts from"""
     mpm = mp()
     fi, c, xs = rec["fi"], rec["c"], rec["xstar"]
     c = c[0] if isinstance(c, list) else c
@@ -1036,6 +1036,14 @@ def process_record(rec, mut=None, do_continue=True, t_max=None):
     row["eta_minus_xstar"] = mpm.nstr(o["eta_kappa"] - mpm.mpf(xs), 6)
     row["n_flow"] = s2["n"]
     row["label_207"] = COMPLEX_207.get((float(fi), float(c)))
+    return row, co, r2, s2
+
+
+def process_record(rec, mut=None, do_continue=True, t_max=None):
+    """class, y_inf, the numbers of the rule, and for a crossing its continuation (two tolerances, the crate)"""
+    mpm = mp()
+    row, co, r2, s2 = classify_row(rec, mut)
+    cls = row["class"]
     if cls != "crossing" or not do_continue:
         return row
     end = r2["end"]
@@ -1064,6 +1072,49 @@ def process_record(rec, mut=None, do_continue=True, t_max=None):
         row["crate"] = {"outcome": res[0], "kind": res[1], "xstar": res[2]}
         row["agree_crate"] = crate_agrees(res, end_eta(o1))
     row["t_cont"] = round(time.time() - t1, 1)
+    return row
+
+
+AMEND_RTOLS = ("1e-12", "1e-14")
+AMEND_REL = 1e-6
+
+
+def amended_events(o, eta_kappa):
+    """the events of an amended continuation: each crossing of kappa = 0 with its distance below eta_kappa, then the end (its label and its distance below eta_kappa)"""
+    mpm = mp()
+    ev = [("cross", mpm.mpf(c["below"])) for c in o.get("cross", [])]
+    return ev + [(o["end_label"], eta_kappa - end_eta(o))]
+
+
+def amended_agree(o1, o2, eta_kappa):
+    """(ok, detail): the two tolerances of 12.6 give the same events, each within AMEND_REL of its distance below eta_kappa, a vertical end within END_TOL of 12.3"""
+    e1, e2 = amended_events(o1, eta_kappa), amended_events(o2, eta_kappa)
+    if [k for k, _ in e1] != [k for k, _ in e2]:
+        return False, "events " + ",".join(k for k, _ in e1) + " against " + ",".join(k for k, _ in e2)
+    diffs = [abs(d1 - d2) / abs(d1) for (_, d1), (_, d2) in zip(e1, e2)]
+    ok = all(d <= AMEND_REL for d in diffs[:-1])
+    if o1["end_label"] in ("a3->0", "turn") and "eta_e" in o1 and "eta_e" in o2:
+        ok_end, d_end = end_agree(o1, o2)
+        return ok and ok_end, " ".join(f"{float(d):.1e}" for d in diffs[:-1]) + f" end {d_end}"
+    return ok and diffs[-1] <= AMEND_REL, " ".join(f"{float(d):.1e}" for d in diffs)
+
+
+def process_record_amended(rec, t_max=None, cap=0.02):
+    """12.6: the rank-continuity follower and the stop rule that passes the crossings of kappa = 0, at the two tolerances AMEND_RTOLS, from the flow's end of the run of record"""
+    mpm = mp()
+    row, co, r2, s2 = classify_row(rec)
+    if row["class"] != "crossing":
+        return row
+    end, ek = r2["end"], s2["eta_kappa"]
+    d0 = s2["kz"] / ek
+    runs = {}
+    for rtol in AMEND_RTOLS:
+        o, _ = run_continuation(co, end, s2["F2"], d0, rtol=rtol, t_max=t_max, follower="rank", eta_kappa=ek, cap=cap)
+        runs[rtol] = o
+    o1, o2 = (runs[r] for r in AMEND_RTOLS)
+    ok, detail = amended_agree(o1, o2, ek) if all(o["end_label"] != "undetermined" for o in (o1, o2)) else (False, "undetermined")
+    row["amended"] = {"cap": cap, "runs": runs, "agree": ok, "agree_d": detail,
+                      "t": round(sum(o["t"] for o in runs.values()), 1), "events": {r: [(k, mpm.nstr(d, 10)) for k, d in amended_events(o, ek)] for r, o in runs.items()}}
     return row
 
 
@@ -1523,11 +1574,16 @@ def main(argv):
             k = (float(r["fi"]), float(r["c"][0] if isinstance(r["c"], list) else r["c"]))
             if k in done or (only is not None and k not in only):
                 continue
-            row = process_record(r, mut=mut, do_continue="no-continue" not in opts, t_max=float(opts.get("t-max", 3600)))
+            if opts.get("follower") == "rank":
+                row = process_record_amended(r, t_max=float(opts.get("t-max", 3600)))
+            else:
+                row = process_record(r, mut=mut, do_continue="no-continue" not in opts, t_max=float(opts.get("t-max", 3600)))
             row["index"] = i
             with open(opts["run"], "a") as fh:
                 fh.write(json.dumps(row) + "\n")
-            print(i, k, row["class"], row["fail"], row.get("ratio"), (row.get("cont") or {}).get("end_label"), flush=True)
+            am = row.get("amended")
+            print(i, k, row["class"], row["fail"], row.get("ratio"), (row.get("cont") or {}).get("end_label") if am is None else
+                  f"amended {[o['end_label'] for o in am['runs'].values()]} agree {am['agree']} {am['agree_d']} {am['t']} s", flush=True)
         return 0
     print(__doc__)
     return 2
