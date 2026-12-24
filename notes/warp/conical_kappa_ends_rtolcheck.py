@@ -11,11 +11,17 @@ and the records where the two tolerances of the run of record end in different p
   python3 conical_kappa_ends_rtolcheck.py --list ROWS_A.jsonl,ROWS_B.jsonl > rtol_disagreements.md
 and the amended runs of the six records (12.6) against their B references, in the folder REFDIR of the reference outputs:
   python3 conical_kappa_ends_rtolcheck.py --bar ROWS_AMENDED.jsonl REFDIR > bar.md
+and the 20 records drawn for the 1e-14 runs of 12.8 (subset b), as markdown or as the --only list:
+  python3 conical_kappa_ends_rtolcheck.py --subset [--only]
+and the records of subset (a) of 12.8 in the rows of the rtol 1e-12 pass, and the first crossings of the two tolerances compared (each fires on its mutation: --mutate=bound, no-cross, edge, near for --subset-a and --mutate=shift for --first-cross):
+  python3 conical_kappa_ends_rtolcheck.py --subset-a ROWS_1E12.jsonl
+  python3 conical_kappa_ends_rtolcheck.py --first-cross ROWS_A.jsonl,ROWS_B.jsonl
 and the runs of one or more records side by side (each run prints a RESULT line), with the runs whose ends agree within END_TOL grouped:
   python3 conical_kappa_ends_rtolcheck.py --compare OUT1.txt,OUT2.txt,... > rtol_compare.md
 """
 import json
 import os
+import random
 import re
 import sys
 
@@ -69,12 +75,118 @@ def ref_zero(path):
     return ek - ke.hermite_zero(e0, k0, d_0, e1, k1, d_1), ek - (e0 + (e1 - e0) * k0 / (k0 - k1)), own
 
 
+SUBSET_SEED = 203
+SUBSET_N = 20
+
+
+def subset_b(seed=SUBSET_SEED, n=SUBSET_N):
+    """(index in the records file, F_inf, C) of n records drawn with random.Random(seed).sample from the records outside the six, ascending by index"""
+    keys = [(float(r["fi"]), float(r["c"][0] if isinstance(r["c"], list) else r["c"])) for r in ke.load_records()]
+    pop = [i for i, k in enumerate(keys) if k not in REFS]
+    return [(i, *keys[i]) for i in sorted(random.Random(seed).sample(pop, n))]
+
+
+def subset_text():
+    pick = subset_b()
+    lines = [f"subset (b) of 12.8: `random.Random({SUBSET_SEED}).sample(population, {SUBSET_N})`, the population the {len(ke.load_records()) - len(REFS)} records of conical_kappa_ends_records.json outside the six, in file order, "
+             f"drawn before any run on them\n", "| index | F_inf | C |", "|---|---|---|"]
+    return "\n".join(lines + [f"| {i} | {fi:g} | {c:g} |" for i, fi, c in pick]) + "\n\n" + "only: " + ",".join(f"{fi:g}:{c:g}" for _, fi, c in pick) + "\n"
+
+
+EDGE_REL = 1e-6
+MUTATE = next((a[9:] for a in sys.argv[1:] if a.startswith("--mutate=")), None)
+
+
+def subset_a(paths):
+    """(key, reasons) of the records of subset (a) of 12.8 in the rows of the rtol 1e-12 pass: the follower took the gap bound or the resolution floor, no first crossing,
+    the first crossing within EDGE_REL of its distance of another event of the run, of the continuation's start, of eta_stop or of a class tolerance of 12.1"""
+    mpm = ke.mp()
+    out = []
+    for key, r in sorted(ke.read_rows(paths).items(), key=lambda kv: kv[1].get("index", 0)):
+        o = ((r.get("amended") or {}).get("runs") or {}).get("1e-12")
+        if o is None:
+            continue
+        o = dict(o)
+        if MUTATE == "bound":
+            o["bound_rej"] = 1
+        if MUTATE == "no-cross":
+            o["cross"] = []
+        if MUTATE == "edge" and o.get("cross"):
+            o["cross"] = [dict(o["cross"][0], below=str(1e-7 * float(r["eta_kappa"])))]
+        why = []
+        if o.get("bound_rej", 0) >= 1:
+            why.append(f"gap bound rejected {o['bound_rej']} steps")
+        if o["end_label"] == "undetermined":
+            why.append("undetermined (resolution floor or other)")
+        ek = mpm.mpf(r["eta_kappa"])
+        if not o.get("cross"):
+            why.append("no first crossing")
+        else:
+            d = mpm.mpf(o["cross"][0]["below"])
+            ev = [mpm.mpf(v) for _, v in r["amended"]["events"]["1e-12"]]
+            if MUTATE == "near":
+                ev = [d, d * (1 + mpm.mpf("1e-7"))]
+            near = [f"{float(abs(v - d) / d):.1e}" for v in ev[1:] if abs(v - d) <= EDGE_REL * d]
+            if near:
+                why.append("another event " + ",".join(near) + " of the crossing's distance away")
+            if d <= EDGE_REL * ek:
+                why.append("crossing within 1e-6 of the start")
+            if abs(ek - d - mpm.mpf(ke_eta_stop())) <= EDGE_REL * ek:
+                why.append("crossing within 1e-6 of eta_stop")
+        for name, val, tol in (("ratio", r["ratio"], ke.RATIO_TOL), ("F2_ratio", r["F2_ratio"], ke.F2_TOL)):
+            if abs(abs(mpm.mpf(val) - 1) - tol) <= EDGE_REL * tol:
+                why.append(f"{name} within 1e-6 of its class tolerance")
+        if why:
+            out.append((key, why))
+    return out
+
+
+def ke_eta_stop():
+    import inspect
+    return inspect.signature(ke.run_continuation).parameters["eta_stop"].default
+
+
+def subset_a_text(paths):
+    pick = subset_a(paths)
+    rows = ke.read_rows(paths)
+    lines = [f"subset (a) of 12.8 in the {len(rows)} rows of the rtol 1e-12 pass: {len(pick)} records\n", "| F_inf | C | reason |", "|---|---|---|"]
+    return "\n".join(lines + [f"| {k[0]:g} | {k[1]:g} | {'; '.join(w)} |" for k, w in pick]) + "\n\n" + "only: " + ",".join(f"{k[0]:g}:{k[1]:g}" for k, _ in pick) + "\n"
+
+
+def first_cross_table(paths):
+    """the first crossing of the runs of the rows at each tolerance they hold, and whether the tolerances agree to FIRST_CROSS_TOL (12.8)"""
+    mpm = ke.mp()
+    runs = {}
+    for p in paths:
+        for key, r in ke.read_rows([p]).items():
+            for rt, o in ((r.get("amended") or {}).get("runs") or {}).items():
+                runs.setdefault(key, {})[rt] = o
+    print(f"first crossing of kappa = 0, distance below eta_kappa; bar {ke.FIRST_CROSS_TOL:g} of the 1e-12 distance\n")
+    print("| F_inf | C | rtol 1e-12 | rtol 1e-14 | relative difference | verdict |")
+    print("|---|---|---|---|---|---|")
+    n = miss = 0
+    for key, rr in runs.items():
+        if "1e-12" not in rr or "1e-14" not in rr:
+            continue
+        n += 1
+        o14 = rr["1e-14"]
+        if MUTATE == "shift":
+            o14 = dict(o14, cross=[dict(o14["cross"][0], below=mpm.nstr(mpm.mpf(o14["cross"][0]["below"]) * (1 + mpm.mpf("2e-9")), 20))])
+        ok, detail = ke.first_cross_agree(rr["1e-12"], o14)
+        miss += not ok
+        cells = [mpm.nstr(mpm.mpf(o["cross"][0]["below"]), 12) if o.get("cross") else "none" for o in (rr["1e-12"], o14)]
+        print(f"| {key[0]:g} | {key[1]:g} | {cells[0]} | {cells[1]} | {detail} | {'agree' if ok else 'MISS: label undetermined'} |")
+    print(f"\n{n} records with both tolerances, {miss} misses")
+    return miss
+
+
 def bar(rows_path, refdir):
     """the agreement bar of 12.6 for the six: the first crossing of kappa = 0 of each amended tolerance against the B reference's Hermite zero (BAR_REL of the distance),
     then the events beyond the crossing at the two tolerances"""
     mpm = ke.mp()
     mpm.mp.dps = 30
     rows = ke.read_rows([rows_path])
+    print(subset_text())
     print(f"agreement bar: crossing distance within {ke.AMEND_REL:g} of the B reference's Hermite zero; events of the two tolerances within {ke.AMEND_REL:g} of their distance, a vertical end within {ke.END_TOL:g}\n")
     print("| F_inf | C | B reference | its zero (below eta_kappa) | rtol 1e-12: first crossing | difference | rtol 1e-14: first crossing | difference | F'' there | against B | observation: the reference's own zero | difference of the 1e-12 run |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|")
@@ -108,6 +220,14 @@ def bar(rows_path, refdir):
 
 
 def main(argv):
+    if argv[0] == "--subset-a":
+        print(subset_a_text([p for p in argv[1].split(",") if p]))
+        return 0
+    if argv[0] == "--first-cross":
+        return 1 if first_cross_table([p for p in argv[1].split(",") if p]) else 0
+    if argv[0] == "--subset":
+        print(",".join(f"{fi:g}:{c:g}" for _, fi, c in subset_b()) if "--only" in argv else subset_text())
+        return 0
     if argv[0] == "--bar":
         bar(argv[1], argv[2])
         return 0

@@ -7,7 +7,7 @@ kappa = F^2 - eta^2 - 1, N = a3 F''^3 + a2 F''^2 + a1 F'' + a0 (det_classify.con
   continue  per crossing: the physical ODE below the curve in eta, the root of N nearest to the extrapolated F'', adaptive Dormand-Prince
   controls  planted equations and mutations (see conical_offgrid.md section 12)
 Usage: conical_kappa_ends.py [--select=RAWDIR] [--controls] [--mutate=NAME] [--mutations] [--only=a,b] [--records=FILE] [--run=OUT.jsonl] [--range=i:j]
-                             [--follower=rank] [--no-continue] [--table=OUT.jsonl] [--dump=NAME]
+                             [--follower=rank [--rtols=1e-12[,1e-14]] [--stop-cross]] [--no-continue] [--table=OUT.jsonl] [--dump=NAME]
                              [--crate-pass=A.jsonl,B.jsonl --order=K --start=dz|100 [--crate-mutate=NAME] [--out=FILE]]
 Exit 1 if a check fails or a control does not fire. Importing this module has no side effects.
 """
@@ -416,7 +416,7 @@ def continue_below(f, eta, Y, d0, eta_stop, dps=30, rtol="1e-12", atol="1e-30", 
             if observe is not None:
                 observe("start", eta, Y, x, rts)
     xprev = eprev = None
-    nacc = nrej = ncomplex = 0
+    nacc = nrej = ncomplex = nbound = 0
     gap = (mpm.inf, None)
     t0 = time.time()
     k1 = None
@@ -497,6 +497,7 @@ def continue_below(f, eta, Y, d0, eta_stop, dps=30, rtol="1e-12", atol="1e-30", 
         if follow is not None:
             if errb > 1:
                 nrej += 1
+                nbound += 1
                 last_fail = "bound"
                 h = h * max(mpm.mpf("0.2"), mpm.mpf("0.9") * max(err, errb) ** mpm.mpf("-0.2"))
                 if h_floor(h, eta):
@@ -531,7 +532,7 @@ def continue_below(f, eta, Y, d0, eta_stop, dps=30, rtol="1e-12", atol="1e-30", 
             label = stop(eta, Y, x, rts)
         if label is None and eta <= eta_stop:
             label = "ETASTOP"
-    return {"label": label, "reason": reason, "eta": eta, "Y": Y, "x": x, "roots": rts, "acc": nacc, "rej": nrej, "complex": ncomplex, "gap": gap, "t": time.time() - t0}
+    return {"label": label, "reason": reason, "eta": eta, "Y": Y, "x": x, "roots": rts, "acc": nacc, "rej": nrej, "complex": ncomplex, "nbound": nbound, "gap": gap, "t": time.time() - t0}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -678,7 +679,7 @@ def end_record(res, stop):
     mpm = mp()
     eta, (F, g), x = res["eta"], res["Y"][:2], res["x"]
     out = {"label": res["label"], "eta_end": mpm.nstr(eta, 17), "F_end": mpm.nstr(F, 17), "g_end": mpm.nstr(g, 12), "x_end": mpm.nstr(x, 12), "kappa_end": mpm.nstr(F * F - eta * eta - 1, 8),
-           "acc": res["acc"], "rej": res["rej"], "complex": res["complex"], "gap_rel": mpm.nstr(res["gap"][0], 6), "gap_eta": None if res["gap"][1] is None else mpm.nstr(res["gap"][1], 17),
+           "acc": res["acc"], "rej": res["rej"], "complex": res["complex"], "bound_rej": res.get("nbound", 0), "gap_rel": mpm.nstr(res["gap"][0], 6), "gap_eta": None if res["gap"][1] is None else mpm.nstr(res["gap"][1], 17),
            "t": round(res["t"], 1)}
     if res.get("reason"):
         out["reason"] = res["reason"]
@@ -717,10 +718,10 @@ def cont_dps(eta, d0):
 
 
 def run_continuation(co, state, x0, d0, rule=None, rtol="1e-12", dps=None, t_max=None, eta_stop="1e-6", marks=("1e-2", "1e-4", "1e-6"), eta_cap="0.05", curve=True,
-                     p_of=None, capture=(), follower=None, eta_kappa=None, far=True, cap=0.02, observer=None):
+                     p_of=None, capture=(), follower=None, eta_kappa=None, far=True, cap=0.02, observer=None, stop_cross=False):
     """continue_below from state = (eta, F, F') with F'' = x0; curve=False drops the kappa-curve and F stops (planted equations).
     follower 'rank', 'rank-off' or 'bound-off' (12.6) follows the rank of the root and passes the crossings of kappa = 0, which are read below eta_kappa (default: the start);
-    far=False takes the planted cubic to have no far root"""
+    far=False takes the planted cubic to have no far root; stop_cross=True stops at the first crossing of kappa = 0 (label CROSSED)"""
     mpm = mp()
     if dps is None:
         dps = cont_dps(state[0], d0)
@@ -734,6 +735,13 @@ def run_continuation(co, state, x0, d0, rule=None, rtol="1e-12", dps=None, t_max
     else:
         f = rhs_root(co, dps, rule)
         stop = make_stop() if curve else (lambda *a: None)
+    if stop_cross:
+        inner = stop
+
+        def stop(eta, Y, x, rts):
+            lab = inner(eta, Y, x, rts)
+            return "CROSSED" if lab is None and inner.info["cross"] else lab
+        stop.begin, stop.info = inner.begin, inner.info
     marks_p = {}
     caps = {}
     p_of = p_of or (lambda e, gg: e * gg)
@@ -773,6 +781,8 @@ def end_label(o):
     lab = o["label"]
     if lab == "UNDETERMINED":
         return "undetermined"
+    if lab == "CROSSED":
+        return "crossed"
     if lab == "COMPLEX":
         return "fold"
     if lab == "ETASTOP":
@@ -1088,6 +1098,20 @@ def amended_events(o, eta_kappa):
     return ev + [(o["end_label"], eta_kappa - end_eta(o))]
 
 
+FIRST_CROSS_TOL = 1e-9
+
+
+def first_cross_agree(o1, o2):
+    """(ok, detail) for 12.8: both runs found a first crossing of kappa = 0 and the two distances below eta_kappa differ by at most FIRST_CROSS_TOL of the first"""
+    mpm = mp()
+    c1, c2 = ((o.get("cross") or [None])[0] for o in (o1, o2))
+    if c1 is None or c2 is None:
+        return False, "no first crossing at " + " and ".join(f"rtol {o['rtol']}" for o, c in ((o1, c1), (o2, c2)) if c is None)
+    d1, d2 = mpm.mpf(c1["below"]), mpm.mpf(c2["below"])
+    rel = abs(d1 - d2) / abs(d1)
+    return rel <= FIRST_CROSS_TOL, f"{float(rel):.1e}"
+
+
 def amended_agree(o1, o2, eta_kappa):
     """(ok, detail): the two tolerances of 12.6 give the same events, each within AMEND_REL of its distance below eta_kappa, a vertical end within END_TOL of 12.3"""
     e1, e2 = amended_events(o1, eta_kappa), amended_events(o2, eta_kappa)
@@ -1101,8 +1125,9 @@ def amended_agree(o1, o2, eta_kappa):
     return ok and diffs[-1] <= AMEND_REL, " ".join(f"{float(d):.1e}" for d in diffs)
 
 
-def process_record_amended(rec, t_max=None, cap=0.02):
-    """12.6: the rank-continuity follower and the stop rule that passes the crossings of kappa = 0, at the two tolerances AMEND_RTOLS, from the flow's end of the run of record"""
+def process_record_amended(rec, t_max=None, cap=0.02, rtols=AMEND_RTOLS, stop_cross=False):
+    """12.6: the rank-continuity follower and the stop rule that passes the crossings of kappa = 0, at the tolerances rtols (default the two of AMEND_RTOLS), from the flow's end of the run of record;
+    stop_cross stops each continuation at its first crossing (12.8)"""
     mpm = mp()
     row, co, r2, s2 = classify_row(rec)
     if row["class"] != "crossing":
@@ -1110,12 +1135,14 @@ def process_record_amended(rec, t_max=None, cap=0.02):
     end, ek = r2["end"], s2["eta_kappa"]
     d0 = s2["kz"] / ek
     runs = {}
-    for rtol in AMEND_RTOLS:
-        o, _ = run_continuation(co, end, s2["F2"], d0, rtol=rtol, t_max=t_max, follower="rank", eta_kappa=ek, cap=cap)
+    for rtol in rtols:
+        o, _ = run_continuation(co, end, s2["F2"], d0, rtol=rtol, t_max=t_max, follower="rank", eta_kappa=ek, cap=cap, stop_cross=stop_cross)
         runs[rtol] = o
-    o1, o2 = (runs[r] for r in AMEND_RTOLS)
-    ok, detail = amended_agree(o1, o2, ek) if all(o["end_label"] != "undetermined" for o in (o1, o2)) else (False, "undetermined")
-    row["amended"] = {"cap": cap, "runs": runs, "agree": ok, "agree_d": detail,
+    ok = detail = None
+    if len(rtols) == 2 and not stop_cross:
+        o1, o2 = (runs[r] for r in rtols)
+        ok, detail = amended_agree(o1, o2, ek) if all(o["end_label"] != "undetermined" for o in (o1, o2)) else (False, "undetermined")
+    row["amended"] = {"cap": cap, "rtols": list(rtols), "stop_cross": stop_cross, "runs": runs, "agree": ok, "agree_d": detail,
                       "t": round(sum(o["t"] for o in runs.values()), 1), "events": {r: [(k, mpm.nstr(d, 10)) for k, d in amended_events(o, ek)] for r, o in runs.items()}}
     return row
 
@@ -1577,7 +1604,8 @@ def main(argv):
             if k in done or (only is not None and k not in only):
                 continue
             if opts.get("follower") == "rank":
-                row = process_record_amended(r, t_max=float(opts.get("t-max", 3600)))
+                row = process_record_amended(r, t_max=float(opts.get("t-max", 3600)), rtols=tuple(opts.get("rtols", ",".join(AMEND_RTOLS)).split(",")),
+                                             stop_cross="stop-cross" in opts)
             else:
                 row = process_record(r, mut=mut, do_continue="no-continue" not in opts, t_max=float(opts.get("t-max", 3600)))
             row["index"] = i
@@ -1585,7 +1613,8 @@ def main(argv):
                 fh.write(json.dumps(row) + "\n")
             am = row.get("amended")
             print(i, k, row["class"], row["fail"], row.get("ratio"), (row.get("cont") or {}).get("end_label") if am is None else
-                  f"amended {[o['end_label'] for o in am['runs'].values()]} agree {am['agree']} {am['agree_d']} {am['t']} s", flush=True)
+                  f"amended {[o['end_label'] for o in am['runs'].values()]} agree {am['agree']} {am['agree_d']} {am['t']} s "
+                  f"cross {[[c['below'][:12] for c in o.get('cross', []) if not c['up']] for o in am['runs'].values()]} bound_rej {[o['bound_rej'] for o in am['runs'].values()]}", flush=True)
         return 0
     print(__doc__)
     return 2
