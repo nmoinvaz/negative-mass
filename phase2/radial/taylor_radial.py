@@ -1015,11 +1015,12 @@ END_CHECKS = ["K1", "K3", "K2", "K4", "K4L"]
 # taylor_radial.md section 12: omega_N and omega_M from quad-double stars, the qd star against qd shooting
 # ---------------------------------------------------------------------------------------------------------------
 QD_TIMEOUT = int(os.environ.get("TR_QD_TIMEOUT", "3600"))
+QD_ORDER = os.environ.get("TR_QD_ORDER", "30")
 
 
 def qd_star(eps, w, tag, **kw):
     import mpmath as mp
-    out = rust("qdstar", timeout=QD_TIMEOUT, tag=tag, eps=eps, omega=mp.nstr(w, 40), **kw)
+    out = rust("qdstar", timeout=QD_TIMEOUT, tag=tag, eps=eps, omega=mp.nstr(w, 40), order=QD_ORDER, **kw)
     return [l for l in out if l["cmd"] == "qdstar"][0]
 
 
@@ -1058,7 +1059,7 @@ def check_S3Q():
     """12.5: the qd boundary-value star against the qd Taylor shooting (star_ref.rs), as S3 does for the dd star"""
     parts, worst = [], 0.0
     for eps, om in ((1, "0.75"), (-1, "0.7603")):
-        l = [x for x in rust("qdstar", timeout=QD_TIMEOUT, tag="s3q", eps=eps, omega=om, s3q=1, rnorm=60, stol="1e-62") if x["cmd"] == "qdstar"][0]
+        l = [x for x in rust("qdstar", timeout=QD_TIMEOUT, tag="s3q", eps=eps, omega=om, order=QD_ORDER, s3q=1, rnorm=60, stol="1e-62") if x["cmd"] == "qdstar"][0]
         s = l["s3q"]
         worst = max(worst, s["rel_pc"], s["rel_zc"], s["rel_m"])
         parts.append(f"eps={eps:+d} w={om}: P_c {s['rel_pc']:.1e}, Z_c {s['rel_zc']:.1e}, M {s['rel_m']:.1e} (shooting {s['wall_s']:.0f} s)")
