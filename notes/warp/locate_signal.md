@@ -406,10 +406,15 @@ Discrepancies, reported and not fixed quietly:
    reason under the control `loose-bar` (2 of 3 entire series not `Unresolved` instead of 3 of 3). Found by
    `late_window_controls_fire`; the skip is removed (`I251-dh170/README.md`, implementation note 1).
 6. **rustfmt and clippy are not installed** on the machine that ran this and there is no sudo; the code is formatted by
-   hand to `rustfmt.toml` and the pull request's lint job is the check. The clone's `tests/locate.rs` has 13 added comment
+   hand to `rustfmt.toml` and the pull request's lint job is the check; it found 13 hunks of wrapping at bdf7dd9, fixed in 028d78b. The clone's `tests/locate.rs` has 13 added comment
    lines over 120 characters, as the file has 39 already.
 7. **The clone has no `mutate` feature** that the task text named; the controls are options of the tests (README
    discrepancy A2).
+8. **The quantile of the noise check.** A review comment on the pull request says the nearest-rank quantile is
+   ceil(n q) - 1 and the check takes index round((n - 1) q), which can pick a different value (for 100 ratios with five
+   low values it passes the 5 % quantile that the nearest rank fails). The comment of the function named the nearest rank
+   and now describes what the code does (b4d7e97). The code is not changed, since that would change a check after the
+   runs of record; the lowest 5 % quantile measured is 0.530 against the limit 0.3. Left to the coordinator.
 
 ### 9.6 Limits, added to section 4
 
