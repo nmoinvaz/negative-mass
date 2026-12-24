@@ -219,3 +219,25 @@ mode_energy.py mutations DIR PREFIX            # fired sets of the stored logs D
 ```
 
 `mode_energy_output.txt` is `plant`, `series` and `mutations` of the runs of record (negative-mass-raw `I328-negative-mass-sprite1/runs`, `mut_` logs). The exact solve is repeated in every run; it is not cached.
+
+## Coordinator's review (#328)
+
+Read: the saved design (raw `DESIGN.md`, 16:29:52 UTC, before the first run of any script), its amendments (Sec. 1.7), the
+results and the diff. The files are those the task names. The coordinator added a dated update under "What survives" in
+`horizon_basis.md`. The proposed sentence for Paper IV is not applied here; it waits for the paper's next rebuild.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`), into raw
+`I328-negative-mass-sprite1/mac_review` (`run_review.sh` there), 48 s: `plant` 4 of 4; `series` 10 of 10;
+`series --mutate=qscale` fails R1, R3, R4, R5, R7 and R8, the declared set.
+
+Remarks.
+- The answer is about the scalar sector. The scalar energy on a slice through S and the flux through H⁺ are finite, and the
+  flux through V = ε tends to 0 for #321's particular solution; the gravitational part of a canonical energy is not computed.
+  "Finite-energy perturbation" is *conditional* on the formal series being the expansion of the solution at S and on the scalar
+  energy being the right norm, as the note states.
+- E1's value is gauge dependent (±5 % over six combinations of null vectors); its finiteness and its log coefficient are not.
+- The amendments of Sec. 1.7 (P4's bar made stricter, R4's normalization, R6 split into R6 and R6b, `half` corrected) came from
+  development runs before the runs of record. None loosens a bar.
+
+Status: the closed forms *proved* by hand, the series *checked symbolically* (#321), the integrals *numerical evidence*, the
+energy statement *conditional*.
