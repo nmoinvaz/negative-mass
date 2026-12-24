@@ -227,3 +227,51 @@ rule. One control is added, a planted truth for the rule itself:
 |---|---|---|---|
 | P4 | #269's exact family at h = 0.01 from two corners, v = V0 and V0 + 0.3. Ingoing rays are v = const, so a's column x⁺ = X is b's x⁺ = X − 0.3/√2, and x⁻ is relabeled too. Columns x⁺ = 2.5, 3 | the ray found is within 1e-3 of x⁺ = X − 0.3/√2 and M on it within 1e-3; M at the same x⁺ differs by more than 1e-3 | `match_x` (b's column at x⁺ = X) |
 
+
+## 9. What δ̂ of another h changes
+
+`evolve_endstate.py gauge`, output in [evolve_endstate_output.txt](evolve_endstate_output.txt). *Numerical evidence.*
+
+**Most of the difference is a relabeling.** δ̂ of h against δ̂ of 0.01 on 0 ≤ x ≤ 50. A relabeling G of a ray shifts ρ, and
+Y = δr − (ρR/√2)δφ does not see it. G is fitted to the difference; the last column is what it leaves of δr, δφ and of G
+itself from δf, each as a share of that part of the difference.
+
+| c | h | ray | max \|Y/Y₀.₀₁ − 1\| | max \|Δδφ\| (max \|δφ\|) | left after G: δr, δφ, G from δf |
+|---|---|---|---|---|---|
+| −1.5 | 0.02 | outgoing | 8.7e-3 | 0.49 (1.32) | 0.02 %, 0.47 %, 0.03 % |
+| −1.5 | 0.02 | ingoing | 1.0e-2 | 2.35 (8.74) | 2.5 %, 0.18 %, 0.32 % |
+| −1.5 | 0.005 | outgoing | 3.4e-3 | 0.55 (1.32) | 0.02 %, 0.19 %, 0.01 % |
+| −1.5 | 0.005 | ingoing | 5.6e-3 | 2.76 (8.74) | 1.2 %, 0.08 %, 0.13 % |
+| −1 | 0.02 | outgoing | 2.6e-3 | 0.23 (0.46) | 0.15 %, 0.69 %, 0.96 % |
+| −1 | 0.02 | ingoing | 1.4e-2 | 2.11 (10.2) | 12 %, 0.22 %, 1.1 % |
+| −1 | 0.005 | outgoing | 1.6e-3 | 0.22 (0.46) | 0.02 %, 0.14 %, 0.25 % |
+| −1 | 0.005 | ingoing | 7.4e-3 | 2.12 (10.2) | 6.2 %, 0.12 %, 0.44 % |
+
+The same fit on δ̂ itself leaves 41 to 85 % of δr, so it is not a relabeling.
+
+**On matched rays (8.3) the runs agree.** A − A\* = 1e-4, max |M_a/M_b − 1| on the slices. "All cells" is what the rule
+uses; "off the minimum" leaves out r − min r ≤ 1e-4 min r and is shown only.
+
+| c | x⁺ | δ̂ 0.02 vs 0.01: same x⁺ | matched, all cells | matched, off the minimum | grid 0.02 vs 0.01: same x⁺ | matched, all cells | matched, off the minimum |
+|---|---|---|---|---|---|---|---|
+| −1.5 | 40 | 1.04 | 1.1e-3 | 1.8e-5 | 0.32 | 2.6e-3 | 2.0e-4 |
+| −1.5 | 80 | 1.50 | 1.4e-3 | 1.2e-5 | 0.36 | 7.6e-4 | 3.0e-4 |
+| −1.5 | 119.5 | 1.53 | 2.7e-3 | 1.4e-5 | 0.58 | 3.9e-4 | 3.9e-4 |
+| −1 | 40 | 0.88 | 1.2e-3 | 4.8e-5 | 0.30 | 4.7e-4 | 3.9e-4 |
+| −1 | 80 | 1.35 | 8.2e-3 | 1.6e-5 | 0.37 | 5.3e-4 | 5.3e-4 |
+| −1 | 119.5 | 1.38 | 1.1e-3 | 1.5e-5 | 0.42 | 6.0e-4 | 6.0e-4 |
+
+The matched ray's x⁺ label differs from a's by −0.032 (c = −1.5) and −0.027 (c = −1) for the δ̂ pair, and by −0.0017 and
+−0.0012 for the grid pair, the same at all three slices.
+
+**A discrepancy in #217's record.** #217's own gauge and kernel, c = −1.5, A − A\* = 1e-4, on the diagonal, grid h = 0.005:
+
+| δ̂ from h | r at t = 20, 30, 40 | M at t = 20, 30, 40 |
+|---|---|---|
+| 0.02 | 3.502, 7.792, 12.445 | 0.463, 0.391, 0.366 |
+| 0.01 | 3.644, 7.962, 12.621 | 0.455, 0.388, 0.364 |
+| 0.005 | 3.778, 8.119, 12.784 | 0.448, 0.385, 0.361 |
+
+[evolution.md](evolution.md) gives r = 3.8, 8.1, 12.8 and M = 0.45, 0.38, 0.36: the values with h = 0.005's δ̂. At a fixed δ̂
+the grid h changes r by at most 0.012. δ̂'s h moves r by +0.13 to +0.18 and M by −0.002 to −0.008 per halving, with no sign of
+converging. The diagonal is a coordinate event, so these are not h-converged numbers. evolution.md is not changed for this.

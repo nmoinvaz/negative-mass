@@ -1,0 +1,63 @@
+evolve_endstate.py gauge (script cd88bf43aeeb)
+delta-hat extracted as #217 does at h, against h = 0.01, on the offsets 0 <= x <= 50 of each ray; Y = dr - (rho R/sqrt2) dphi does not see a relabeling
+   c = -1.5, h = 0.02, outgoing: max |Y/Y_0.01 - 1| = 8.7e-03; max |dphi - dphi_0.01| = 0.488 where max |dphi_0.01| = 1.316
+      difference: left after the relabeling G: dr 3.61e-04 of 1.62e+00, dphi 2.27e-03 of 4.88e-01, G from df 5.44e-04 of 1.62e+00
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 5.00e-01 of 6.44e+00, dphi 6.93e-01 of 1.32e+00, G from df 1.13e-01 of 6.44e+00
+   c = -1.5, h = 0.02, ingoing: max |Y/Y_0.01 - 1| = 1.0e-02; max |dphi - dphi_0.01| = 2.348 where max |dphi_0.01| = 8.739
+      difference: left after the relabeling G: dr 1.65e-02 of 6.56e-01, dphi 4.26e-03 of 2.35e+00, G from df 5.90e-03 of 1.85e+00
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 1.61e+00 of 3.93e+00, dphi 5.64e-01 of 8.74e+00, G from df 1.12e-01 of 7.21e+00
+   c = -1.5, h = 0.005, outgoing: max |Y/Y_0.01 - 1| = 3.4e-03; max |dphi - dphi_0.01| = 0.554 where max |dphi_0.01| = 1.316
+      difference: left after the relabeling G: dr 2.83e-04 of 1.74e+00, dphi 1.07e-03 of 5.54e-01, G from df 1.97e-04 of 1.74e+00
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 5.00e-01 of 6.44e+00, dphi 6.93e-01 of 1.32e+00, G from df 1.13e-01 of 6.44e+00
+   c = -1.5, h = 0.005, ingoing: max |Y/Y_0.01 - 1| = 5.6e-03; max |dphi - dphi_0.01| = 2.758 where max |dphi_0.01| = 8.739
+      difference: left after the relabeling G: dr 9.03e-03 of 7.60e-01, dphi 2.31e-03 of 2.76e+00, G from df 2.93e-03 of 2.18e+00
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 1.61e+00 of 3.93e+00, dphi 5.64e-01 of 8.74e+00, G from df 1.13e-01 of 7.21e+00
+   c = -1, h = 0.02, outgoing: max |Y/Y_0.01 - 1| = 2.6e-03; max |dphi - dphi_0.01| = 0.233 where max |dphi_0.01| = 0.460
+      difference: left after the relabeling G: dr 8.67e-04 of 5.69e-01, dphi 1.61e-03 of 2.33e-01, G from df 5.46e-03 of 5.69e-01
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 5.00e-01 of 2.80e+00, dphi 6.21e-01 of 4.60e-01, G from df 1.02e-01 of 2.80e+00
+   c = -1, h = 0.02, ingoing: max |Y/Y_0.01 - 1| = 1.4e-02; max |dphi - dphi_0.01| = 2.109 where max |dphi_0.01| = 10.181
+      difference: left after the relabeling G: dr 3.78e-02 of 3.20e-01, dphi 4.68e-03 of 2.11e+00, G from df 1.69e-02 of 1.49e+00
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 2.62e+00 of 3.09e+00, dphi 5.91e-01 of 1.02e+01, G from df 3.09e-01 of 7.20e+00
+   c = -1, h = 0.005, outgoing: max |Y/Y_0.01 - 1| = 1.6e-03; max |dphi - dphi_0.01| = 0.223 where max |dphi_0.01| = 0.460
+      difference: left after the relabeling G: dr 7.93e-05 of 5.12e-01, dphi 3.02e-04 of 2.23e-01, G from df 1.29e-03 of 5.12e-01
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 5.00e-01 of 2.80e+00, dphi 6.21e-01 of 4.60e-01, G from df 1.02e-01 of 2.80e+00
+   c = -1, h = 0.005, ingoing: max |Y/Y_0.01 - 1| = 7.4e-03; max |dphi - dphi_0.01| = 2.121 where max |dphi_0.01| = 10.181
+      difference: left after the relabeling G: dr 1.94e-02 of 3.11e-01, dphi 2.53e-03 of 2.12e+00, G from df 6.65e-03 of 1.50e+00
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 2.62e+00 of 3.09e+00, dphi 5.91e-01 of 1.02e+01, G from df 3.11e-01 of 7.20e+00
+#217's own gauge and evolve_dep, c = -1.5, A - A* = 1e-4: r and M on the diagonal at t = 20, 30, 40; delta-hat extracted at h_delta
+   grid h = 0.02, h_delta = 0.02: r = 3.497, 7.780, 12.439; M = 0.4634, 0.3915, 0.3661
+   grid h = 0.02, h_delta = 0.01: r = 3.638, 7.947, 12.612; M = 0.4555, 0.3878, 0.3638
+   grid h = 0.02, h_delta = 0.005: r = 3.770, 8.102, 12.774; M = 0.4488, 0.3848, 0.3619
+   grid h = 0.01, h_delta = 0.02: r = 3.502, 7.792, 12.444; M = 0.4630, 0.3913, 0.3660
+   grid h = 0.01, h_delta = 0.01: r = 3.644, 7.961, 12.620; M = 0.4551, 0.3876, 0.3638
+   grid h = 0.01, h_delta = 0.005: r = 3.777, 8.117, 12.782; M = 0.4484, 0.3846, 0.3617
+   grid h = 0.005, h_delta = 0.02: r = 3.502, 7.792, 12.445; M = 0.4630, 0.3912, 0.3662
+   grid h = 0.005, h_delta = 0.01: r = 3.644, 7.962, 12.621; M = 0.4550, 0.3876, 0.3639
+   grid h = 0.005, h_delta = 0.005: r = 3.778, 8.119, 12.784; M = 0.4483, 0.3846, 0.3613
+c = -1.5, A - A* = 1e-4, grid h = 0.02: delta-hat of h = 0.02 (a) against delta-hat of h = 0.01 (b)
+   x+ = 40: M at the same x+ 1.04e+00; ray x+ 39.9578, -0.0322 (matched): M 1.05e-03, 1.81e-05 off the minimum; min r at the same x+ -1.19e-03
+   x+ = 80: M at the same x+ 1.50e+00; ray x+ 79.9578, -0.0322 (matched): M 1.35e-03, 1.18e-05 off the minimum; min r at the same x+ -4.88e-04
+   x+ = 119.5: M at the same x+ 1.53e+00; ray x+ 119.4578, -0.0322 (matched): M 2.71e-03, 1.44e-05 off the minimum; min r at the same x+ -3.07e-04
+c = -1.5, A - A* = 1e-4, delta-hat of h = 0.01: grid h = 0.02 (a) against grid h = 0.01 (b)
+   x+ = 40: M at the same x+ 3.24e-01; ray x+ 39.9883, -0.0017 (matched): M 2.57e-03, 1.99e-04 off the minimum; min r at the same x+ -2.46e-04
+   x+ = 80: M at the same x+ 3.55e-01; ray x+ 79.9883, -0.0017 (matched): M 7.63e-04, 2.96e-04 off the minimum; min r at the same x+ -1.01e-04
+   x+ = 119.5: M at the same x+ 5.84e-01; ray x+ 119.4883, -0.0017 (matched): M 3.90e-04, 3.90e-04 off the minimum; min r at the same x+ -6.38e-05
+c = -1, A - A* = 1e-4, grid h = 0.02: delta-hat of h = 0.02 (a) against delta-hat of h = 0.01 (b)
+c-1_h0.02_dA0.0001_deg3_delta0.01: 8 steps, rho_t - rho_h = -0.00162908644931, width 7.7e-05, 16 s
+c-1_h0.02_dA0.0001_deg3_delta0.01: 16 steps, rho_t - rho_h = -0.0016950841909, width 3.0e-07, 36 s
+c-1_h0.02_dA0.0001_deg3_delta0.01: 24 steps, rho_t - rho_h = -0.00169532441705, width 1.2e-09, 58 s
+c-1_h0.02_dA0.0001_deg3_delta0.01: 32 steps, rho_t - rho_h = -0.00169532471916, width 4.6e-12, 82 s
+c-1_h0.02_dA0.0001_deg3_delta0.01: 40 steps, rho_t - rho_h = -0.00169532472226, width 1.8e-14, 105 s
+c-1_h0.02_dA0.0001_deg3_delta0.01: 48 steps, rho_t - rho_h = -0.00169532472227, width 7.0e-17, 128 s
+c-1_h0.02_dA0.0001_deg3_delta0.01: 56 steps, rho_t - rho_h = -0.00169532472227, width 4.3e-19, 151 s
+c-1_h0.02_dA0.0001_deg3_delta0.01: A = 9.660127238312271e-05, rho_t - rho_h = -0.00169532472227 after 57 steps, 153.8 s
+c-1_h0.02_dA0.0001_deg3_delta0.01: recorded, phi in [-2.21922, 2.20456], 3 s
+   x+ = 40: M at the same x+ 8.82e-01; ray x+ 39.9635, -0.0265 (matched): M 1.22e-03, 4.76e-05 off the minimum; min r at the same x+ -8.68e-04
+   x+ = 80: M at the same x+ 1.35e+00; ray x+ 79.9635, -0.0265 (matched): M 8.22e-03, 1.58e-05 off the minimum; min r at the same x+ -3.79e-04
+   x+ = 119.5: M at the same x+ 1.38e+00; ray x+ 119.4635, -0.0265 (matched): M 1.11e-03, 1.48e-05 off the minimum; min r at the same x+ -2.43e-04
+c = -1, A - A* = 1e-4, delta-hat of h = 0.01: grid h = 0.02 (a) against grid h = 0.01 (b)
+   x+ = 40: M at the same x+ 2.99e-01; ray x+ 39.9888, -0.0012 (matched): M 4.70e-04, 3.89e-04 off the minimum; min r at the same x+ -2.02e-04
+   x+ = 80: M at the same x+ 3.73e-01; ray x+ 79.9888, -0.0012 (matched): M 5.25e-04, 5.25e-04 off the minimum; min r at the same x+ -8.86e-05
+   x+ = 119.5: M at the same x+ 4.22e-01; ray x+ 119.4888, -0.0012 (matched): M 6.01e-04, 6.01e-04 off the minimum; min r at the same x+ -5.68e-05
+
+gauge: 0 of 0 checks pass; 373 s
