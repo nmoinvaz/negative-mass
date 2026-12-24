@@ -132,6 +132,7 @@ at main (63d6e4d): the note's constant is that of an earlier state of the suite.
 - Any change to make D6 in f64 or the weak cell pass: `max_rel_bar`, the grid and the choice rule are #191's.
 - A rule against the confident-wrong cells near the noise floor (for example a floor on the bar from the noise estimated from the highest orders); recommended below.
 - Octo-double has no planted case, as in #191.
+- Noise relative to each coefficient (a walker's rounding), not additive: [`locate_rounding.md`](locate_rounding.md) (#252).
 
 ## 10. Reproduce
 
