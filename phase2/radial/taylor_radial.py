@@ -46,6 +46,7 @@ CRIT = dict(
     X1_TOL=1e-12, X1_STORED=3e-8,
     Z_QD=1e-20, Z_IND=1e-18,
     Q1_TOL=1e-20, S3Q_TOL=1e-45,
+    PE_TOL=1e-24, E1_TOL=1e-18, EG_TOL=1e-26,
 )
 
 
@@ -1074,6 +1075,95 @@ def check_S3Q():
            f"(limit {CRIT['S3Q_TOL']:g}): " + "; ".join(parts))
 
 
+E_ALPHA = (2.0, 3.0)
+E_START = {2.0: "1.284306405866834e-2", 3.0: "1.868508754613376e-2"}  # 5.6's stored shooting doubles, the start of 12.2
+E_EFOLDS = "3"  # 12.2's fallback: at 6 e-folds the alpha_0 = 3.0 solve stalls at 1e-26 (A12)
+PE_STARTS = (-1.4, 0.1, 1.8)
+PE_EXACT = (-1.38, 0.11, 1.82)
+
+
+def crate_sigma0():
+    """taylor_radial.md 5.6: the crate's sigma_0^2 at alpha_0 = 2.0 and 3.0 as strings"""
+    sec = open(os.path.join(HERE, "taylor_radial.md")).read().split("**sigma_0^2, the lowest root, in dd**")[1].split("These are spreads")[0]
+    return {float(a): v for a, v in re.findall(r"\|\s*([23]\.0)\s*\|\s*([0-9.]+e-2)\s*\|", sec)}
+
+
+def eigen_run(alpha, tag, noD=0, **kw):
+    """one `eigen` command on the checkpointed star of alpha_0 = alpha: (the eigen line, the line of the crate's D root or None)"""
+    kw.setdefault("s0", E_START[alpha])
+    kw.setdefault("efolds", E_EFOLDS)
+    ls = rust("eigen", tag=f"{tag}_a{alpha:g}", restart=os.path.join(CKPT_DIR, f"ckpt_{alpha:g}.txt"), noD=noD, **kw)
+    e = [l for l in ls if l["cmd"] == "eigen"][0]
+    d = [l for l in ls if l["cmd"] == "eigen_d"]
+    return e, (d[0] if d else None)
+
+
+def check_PE():
+    """12.4: the planted eigenproblem, 3 of 3 roots from starts 1.4%, 9% and 1.1% off, all 8 lanes (8 gauges) in dd; the qd lane is not implemented (A13)"""
+    worst, roots, parts, conv = 0.0, [], [], True
+    for s0 in PE_STARTS:
+        l = [x for x in rust("planted_eigen", tag="pe", s0=s0) if x["cmd"] == "planted_eigen"][0]
+        if "error" in l:
+            raise RuntimeError(f"planted_eigen s0={s0}: {l['error']}")
+        w = max(l["abs_err"])
+        worst = max(worst, w)
+        conv = conv and l["converged"]
+        roots.append(round(float(l["nearest_exact"]), 2))
+        parts.append(f"{s0:+.1f} -> {roots[-1]:+.2f}: worst |error| over 8 lanes {w:.1e}, lane spread {l['s_spread']:.1e}, fnorm {l['fnorm'][-1]:.1e}, {l['wall_s']:.0f} s")
+    report("PE", conv and worst <= CRIT["PE_TOL"] and sorted(roots) == list(PE_EXACT),
+           f"planted roots {PE_EXACT} in dd: worst absolute error {worst:.1e} (limit {CRIT['PE_TOL']:g}), roots found {roots}, converged {conv}; " + "; ".join(parts) + "; the qd lane is not done")
+
+
+def check_E1():
+    """12.8 E1: sigma_0^2 by the eigensolver against the crate's D root from the same star, at alpha_0 = 2.0 and 3.0"""
+    stored = crate_sigma0()
+    ok, parts = True, []
+    for alpha in E_ALPHA:
+        e, d = eigen_run(alpha, "e1")
+        if "error" in e:
+            raise RuntimeError(f"eigen alpha_0={alpha:g}: {e['error']}")
+        if d is None or "error" in d:
+            raise RuntimeError(f"alpha_0={alpha:g}: no D root ({d})")
+        s_e, s_d = Decimal(e["sigma2"][0]), Decimal(d["s2"])
+        rel = abs(s_e - s_d) / s_d
+        rel56 = abs(s_e - Decimal(stored[alpha])) / Decimal(stored[alpha])
+        pred = 1 / (1 + Decimal("1e-6")) - 1
+        extra = f", eigj1scale: shift {float((s_e - s_d) / s_d):.8e} against the predicted {float(pred):.8e} (difference {float(abs((s_e - s_d) / s_d - pred)):.1e})" if MUTATE == "eigj1scale" else ""
+        ok = ok and e["converged"] and rel <= Decimal(str(CRIT["E1_TOL"]))
+        parts.append(f"alpha_0 = {alpha:g}: eigen {e['sigma2'][0]}, D {d['s2']}, relative difference {float(rel):.2e}, lane spread {e['lane_spread']:.1e}, "
+                     f"against 5.6 (another star, informal) {float(rel56):.1e}, fnorm {e['fnorm'][-1]:.1e}, converged {e['converged']}, "
+                     f"K {e['K']}, unknowns {e['unknowns']}, gauges {e['gauge']}, build {e['build_s']:.0f} s, solve {e['solve_s']:.0f} s{extra}")
+    report("E1", ok, f"sigma_0^2 (limit {CRIT['E1_TOL']:g} relative); " + "; ".join(parts))
+
+
+def check_EG():
+    """12.6 controls G1, B1, L1, R1 (the dd lane, bar 1e-26 absolute between roots) on the stars of alpha_0 = 3.0 and 2.0"""
+    ok, parts = True, []
+    for alpha in (3.0, 2.0):
+        e0, _ = eigen_run(alpha, "eg_base", noD=1)
+        if "error" in e0:
+            raise RuntimeError(f"eigen alpha_0={alpha:g}: {e0['error']}")
+        base = Decimal(e0["sigma2"][0])
+        g1 = e0["lane_spread"] * float(base)
+        ok = ok and e0["converged"] and g1 <= CRIT["EG_TOL"]
+        parts.append(f"alpha_0 = {alpha:g}: G1 8 gauges spread {g1:.1e} (converged {e0['converged']})")
+        s_start = float(E_START[alpha])
+        variants = {"B1 start x1.001": dict(s0=f"{s_start * 1.001:.17g}"), "L1 6 e-folds": dict(efolds=6), "L1 match node +1": dict(mshift=1),
+                    "R1 far radius x1.5": dict(rfar=60)}
+        for name, kw in variants.items():
+            e, _ = eigen_run(alpha, f"eg_{name.split()[0]}_{'_'.join(f'{k}{v}' for k, v in kw.items())}", noD=1, **kw)
+            if "error" in e:
+                ok = False
+                parts.append(f"{name}: {e['error']}")
+                continue
+            dif = abs(Decimal(e["sigma2"][0]) - base)
+            good = dif <= Decimal(str(CRIT["EG_TOL"]))
+            ok = ok and good
+            parts.append(f"{name}: |difference| {float(dif):.1e}{'' if good else ' FAIL'}, converged {e['converged']} (fnorm {e['fnorm'][-1]:.1e}), r_m {e['r_m']:.2f}, r_t {e['r_t']:.2f}, K {e['K']}")
+    report("EG", ok, f"gauge, start, layout and far radius change nothing (limit {CRIT['EG_TOL']:g} absolute); " + "; ".join(parts))
+
+
+EIG_CHECKS = ["PE", "E1", "EG"]
 Q_CHECKS = ["Q1", "Q1E1", "S3Q"]
 
 
@@ -1113,7 +1203,7 @@ def main():
         build()
         return
     if "--list" in argv:
-        print("checks:", ", ".join(CHECKS), "; #233:", ", ".join(END_CHECKS), "; #234:", ", ".join(Q_CHECKS))
+        print("checks:", ", ".join(CHECKS), "; #233:", ", ".join(END_CHECKS), "; #234:", ", ".join(Q_CHECKS), "; #234 sigma^2:", ", ".join(EIG_CHECKS))
         return
     if not os.path.exists(BIN):
         build()
@@ -1132,6 +1222,7 @@ def main():
         "Q1": lambda: (check_Q1(1), check_Q1(-1)),
         "Q1E1": lambda: (check_Q1(1, h="4e-4", n=11, name="E1"), check_Q1(-1, h="4e-4", n=11, name="E1")),
         "S3Q": check_S3Q,
+        "PE": check_PE, "E1": check_E1, "EG": check_EG,
         "K1": check_K1, "K2": check_K2, "K3": check_K3, "K4": check_K4, "K4L": check_K4L,
         "C": lambda: check_C(arc_log), "F": lambda: check_F(arc_log), "Cs": lambda: check_C(arc_log, alpha_max=1.30), "Fs": lambda: check_F(arc_log, alpha_max=1.10), "Z": lambda: check_Z(arc_log), "FOLD": check_fold,
     }
