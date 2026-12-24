@@ -845,3 +845,25 @@ Step 2 (`Table::shifted` and `TableJets` for the lookups, J0 + s² J1 formed bef
    J1 separately and adding after the shift changes the rounding, so D would differ in the last digits from #192's rows (shift is linear but not
    bitwise). Equal bits need a library change (a table of J0 + s² J1 per gamma, or an s² parameter), or the differences are to be explained as rounding.
 
+
+### Coordinator's review (#288, step 1)
+
+Read: the saved design (raw `DESIGN.md`, 10:06:42 UTC, before the first run of record at 10:08:02), the report and the diff.
+The files are those the brief names; the usage line of `taylor_polar.py` that still named `--features=lib_table` is updated
+by the coordinator (text only).
+
+Rerun on the Mac (aarch64; Rust stable, `--release --locked`), into raw `I288-negative-mass-sprite2/mac_review`:
+
+- Builds: the base (main) and the new tree, default and `lib_plane`, all exit 0. `cargo tree --all-features` names no git source
+  in the new tree and names the pin 75d1e1e in the base tree (the control).
+- `s3_steps.py` base against new: exit 0, and the six step lists are byte-equal (`cmp`) to `I192-mac/s3_steps_out/`. With
+  `--mutate=lib_last4` it exits 1 and all six `cmp` fail. So the table's bits are the same on aarch64 as on the sprite's x86_64.
+- The default checks but TS in one invocation (`run_checks.sh`): 22 passed, 0 failed, 1745 s. Against #192's Mac log `run_44`,
+  49 of 1446 tokens differ, all of them times; S2 and V4 are equal token for token. The sprite's 18 differing S2 and V4 tokens
+  (its discrepancy 1) are therefore a platform difference, not the change.
+- `--mutate=wide_table`: T3 and A2 fail, as they must.
+
+Remark: the 22 checks see a lost low word of the table only through T3 (the sprite's `drop_lo_*` controls); A2's bar is too
+wide for it. `jtablehash` stays in the crate, since the claim of equal low words rests on it.
+
+Status: step 1 *numerical evidence* (equal bits shown on two platforms); step 2 not started, filed separately.
