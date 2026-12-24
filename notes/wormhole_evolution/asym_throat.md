@@ -139,3 +139,55 @@ Predicted costs (`sweep` is ∝ N², N = X/h; dev: D = 4 at X = 400, h = 0.02, 2
 
 About 5.5 h of CPU, about 3 h with 2 processes: under the 24 h limit, so no reduced plan. At most 2 processes while the 1-minute load average is below 18, 1 above it, `nice -n 19`, `OMP_NUM_THREADS=1`, started with `systemd-run --user` (units `nm-i281-*`), results written line by line.
 **Pilot:** M4 (the largest drift), D = 4, h = 0.01, X = 400, timed, with a stop condition of 2 h wall (`RuntimeMaxSec=7200`); if it takes more than 45 min the projection is posted and the plan reduced before going on. A control that fires on real data stops the work until the cause is known. No bar is changed after a run of record has been seen.
+
+## Addendum 1 (2026-12-24, before the pilot and the runs of record)
+
+Script `asym_throat.py` at afe3b44. Logs and the reduced-suite runs: negative-mass-raw `I281-dh170/logs/`, `I281-dh170/runs/reduced/`, commit 7632e6361. No bar, member or prediction of section 0 is changed. Three things differ from the text of section 0 and are reported here (1.3 to 1.5).
+
+### 1.1 The coordinator's two additions to the report
+
+- **c.** The reader prints c against both n²A²/2 and (n²A²/2)(1 − v²) for every member, with v (at r = 50a, and extrapolated). JTK is the gate of the prediction. The verdicts of JTC and JTCX are *conditional* on v = ν = (m − 1)/(m + 1): CF5 proves c(m) on the closed form, and that the measured drift v of the locus equals ν is not derived.
+- **Held out.** The reader choices (the last two locus points dropped, X = 400 at D = 4, the drift factor) were made after development runs on some members. Table 1.2 marks them. The verdicts of the members not run in development (M9, M12) are printed as their own row ("held out") beside the totals, with the same bars; the group checks (SPL) in that row are the groups that contain a held-out member, spread over the whole group.
+
+### 1.2 Members run in development (negative-mass-raw `I281-dh170/dev/`; none was read as a gate)
+
+| member | (D, b_R, b_L) | run in development | log |
+|---|---|---|---|
+| M0 | (4, 0.2, 0.2) | h = 0.02, X = 100 | d9_0.2_0.2 |
+| M1 | (4, 0.4, 0) | h = 0.02, X = 100, 200 and 400 | d4_b, d4_a, d8_a |
+| M2 | (4, 0, 0.4) | h = 0.02, X = 100 | d9_0_0.4 |
+| M3 | (4, 0.3, 0.1) | h = 0.02, X = 100 | d9_0.3_0.1 |
+| M4 | (4, 0.5, −0.1) | h = 0.02, X = 100 | d9_0.5_-0.1 |
+| M5 | (4, 0.2, 0) | h = 0.02, X = 100 | d9_0.2_0 |
+| M6 | (4, 0.2, −0.2) | h = 0.02, X = 100 | d9_0.2_-0.2 |
+| M7 | (4, 0.05, −0.15) | h = 0.02, X = 100 | d8_b |
+| M8 | (5, 0.4, 0) | h = 0.01, X = 100 | d5_a |
+| M9 | (5, 0.3, 0.1) | **not run** (held out) | |
+| M10 | (5, 0.3, −0.05) | h = 0.01, X = 100 | d7_a |
+| M11 | (6, 0.3, 0) | h = 0.012, X = 100 | d5_b |
+| M12 | (6, 0.2, 0.1) | **not run** (held out) | |
+| M13 | (6, 0.3, −0.05) | h = 0.012, X = 100 | d7_b |
+
+No member's second h was run in development. Of the runs of record only M1 at h = 0.02, X = 400 repeats a development run; the D = 5 and D = 6 runs of record are at X = 200, the development runs at X = 100.
+
+### 1.3 PL3b as declared did not fire
+
+PL3b (P⁺ = 0.8 x⁺² + 0.002 x⁺x⁻, must exceed 1e-3) reads **9.34e-4**: the control as declared failed. The cause is known: the amplitude was set without computing the response, which is linear in the amplitude (0.467 per unit). The bar (1e-3) is unchanged. PL3b is now run at the amplitude 0.004 (reads 1.87e-3, fires); the declared 0.002 is printed as a report-only line. Both readings are in `logs/dev_reduced.log`. Status of the change: made before any run of record, reported to the coordinator, who decides.
+
+### 1.4 The reduced mutation suite
+
+The declared suite (the planted member, M1 and M6 at D = 4, h = 0.02, X = 100) does not pass unmutated: JTK reads +2.5e-3 for M1 (d4_b) and +1.0e-3 for M6 (d9_0.2_-0.2) at X = 100, and a mutation cannot be read against a baseline that already fails. The suite is replaced by R0 (0.2, 0.2), R1 (0.2, 0), R2 (0, 0.2) and R3 (0.3, 0.1) at D = 4, h = 0.02, X = 100, with their `mirror` data. Unmutated it passes all 13 checks (HH skipped: one h): JTK 1.8e-4, JTC 6.5e-4, JTCX 9.5e-6, SEP 3.6e-4, PHI 1.1e-3 (worst over the four; bars 1e-3, 1e-3, 1e-3, 1e-3, 1e-2), SPL 1.3e-4, PAR dk 5.4e-8 (`logs/dev_reduced.log`).
+
+### 1.5 The fire sets, computed
+
+| mutation | fired (reduced suite + planted cases) | worst reading | against section 0.6 |
+|---|---|---|---|
+| `A_one_end` | ALT, JTC, JTCX, JTK, PHI, PL3, SEP | JTK 2.8e-1, JTC 9.2e-2, JTCX 9.2e-2, SEP 2.3e-2, PHI 1.13e-2, PL3 4.1e-2 | as declared, plus PL3, which 0.4 states for A_R and 0.6 omits; PHI fires on all three by 1.03e-2 to 1.24e-2 |
+| `offset_in` | PHI, PL3, SEP | PHI 9.9e-2, PL3 6.7e-2, SEP 3.7e-2 | as declared |
+| `mirror` | ALT, JTC, JTCX, JTK, PAR, PHI, SEP, SPL | JTK 3.7e-1, JTC 8.8e-2, JTCX 8.8e-2, SEP 5.7e-2, PHI 1.0e-1, SPL 2.1e-1, PAR dk 4.3e-1 | as declared, plus PAR and SPL, which 0.6 omits: the mirrored data of R1 and R2, and of R0 and R3, differ while the checks compare them as equal-total or parity partners |
+| `c_no_drift` | CF5, JTC, JTCX | JTC 3.8e-2, JTCX 3.7e-2 | as declared |
+| `no_last2` | JTK | R1, R2 +8.2e-2; R0, R3 unchanged to 1.3e-4 | as declared |
+| `pl_b` | PL1 | +2.29e-2 | as declared (PL2's reference is jump_data at b = 0.2, independent of PL1's run) |
+| `pl_split` | PL2 | max \|ΔS\| 0.82 | as declared |
+
+No mutation is silent. The extra checks in `A_one_end` and `mirror` are fired by the mechanism the mutation names, so they are omissions of 0.6, not unrelated firings; they are reported, not hidden.
