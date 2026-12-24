@@ -330,11 +330,12 @@ the cells), A1 and A2, the report and the diff. The diff adds only (no existing 
 of `taylor_drift_output.txt` changes), as the task required.
 
 Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`, `taylor_polar` built with
-`cargo build --release` in `taylor_polar/`), from this directory, with D = negative-mass-raw `I271-negative-mass-sprite2`:
+`cargo build --release` in `taylor_polar/`), from this directory:
 
 ```
-python taylor_drift.py floor-check --dir=D/jsonl --raw=../../../negative-mass-raw --steps=D/crate_star_steps.jsonl \
-  --jtable5=D/crate_jtable_l5.jsonl --jtable6=D/crate_jtable_l6.jsonl [--mutate=gamma_exp1 --only=C_PRED,PRED]
+D=../../../negative-mass-raw/I271-negative-mass-sprite2
+python taylor_drift.py floor-check --dir=$D/jsonl --raw=../../../negative-mass-raw --steps=$D/crate_star_steps.jsonl \
+  --jtable5=$D/crate_jtable_l5.jsonl --jtable6=$D/crate_jtable_l6.jsonl            # add --mutate=gamma_exp1 --only=C_PRED,PRED
 ```
 
 - `floor-check` on the stored realizations: 16 pass and COMPLETE fails (33 of 48), exit 1, as on the sprite. Every line equals the
