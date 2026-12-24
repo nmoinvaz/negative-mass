@@ -343,6 +343,8 @@ R − rs = 6.7 at α₀ = 1.5 and none beyond. Every star has BVP tolerance 1×1
 | 4.015 | 0.999304 | 800.6119 | −609.1458 | 7.488 | 177.0 | 678 |
 | 4.0179 (last) | 0.999941 | 801.9588 | −610.4921 | 7.499 | 177.1 | 1919 |
 
+**Update from #233** (2026-12-23; `taylor_radial.md` §11.10, raw `I233-dh610`): the stall at α_c = 3.9935 is lifted by `layout=1` with `tailbc=1`. The crate reproduces the rows 4.0 and 4.015 and, at α_c = 4.01790625, the last row by the bound of §11.6 (the star at the label 4.017906 does not: 5.6 to 12.2 half-units). D has no sign change on any sampled grid at 3.5, 3.9, 4.0 and 4.015: no root below the continuum (numerical evidence).
+
 (`phantom_family.txt` has every tenth star.) ω has the one fold, ω_min = 0.42226 at α₀ = 1.172 (`phantom_checks.py` C4), [**Update from #194:** the polynomial of the crate's arclength path gives ω_min = 0.42225985865266326181 at α_c = 1.1718557760503; the stored 0.42226358 is a fit. The crate reproduces the stored rows to 9×10⁻⁹ in ω and 5×10⁻⁸ in N and M (10 of 105 printed tokens differ in the last digit, by 1.03 to 1.45 half-units); its Newton stepping in α_c stalls at 3.9935489, so rows 4.0, 4.015, 4.017906 and the scans at 3.5 to 4.015 were not reproduced, and the stop at α₀* = 4.0181766 stands as the stored solver's.]
 and then rises monotonically to 1, with dω/dα₀ ≈ 0.22 throughout the last stretch. dN/dα₀ rises from 40 (α₀ = 1.1) to
 464 and is positive on every step (C2). dM = −ω dN holds on every step to 1.1×10⁻⁵ of |dM| (C3, limit 1×10⁻⁴).

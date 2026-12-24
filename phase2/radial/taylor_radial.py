@@ -28,7 +28,7 @@ getcontext().prec = 60
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 CRATE = os.path.join(HERE, "taylor_radial")
-BIN = os.path.join(CRATE, "target", "release", "taylor_radial")
+BIN = os.environ.get("TR_BIN") or os.path.join(CRATE, "target", "release", "taylor_radial")
 RESULTS = os.path.join(HERE, "RESULTS.md")
 RAW_DEFAULT = os.path.abspath(os.path.join(HERE, "..", "..", "..", "negative-mass-raw", "I194-mac"))
 I10 = os.path.abspath(os.path.join(HERE, "..", "..", "..", "negative-mass-raw", "I10-rpi5"))
@@ -64,16 +64,16 @@ def build():
     subprocess.check_call(["nice", "-n", "10", "cargo", "build", "--release", "-j", "2"], cwd=CRATE, env=env)
 
 
-def rust(cmd, timeout=3600, tag=None, **kw):
+def rust(cmd, timeout=3600, tag=None, ok_exit=(0,), **kw):
     """runs the crate; returns the JSON lines of its stdout. The lines are echoed to the log and appended to RAW/<tag>.jsonl
     as they arrive, and the child (its own PID) is stopped at `timeout` s of wall time, the 1 h stop condition."""
     args = [BIN, cmd] + [f"{k}={v}" for k, v in kw.items()]
     if MUTATE:
         args.append(f"mutate={MUTATE}")
-    env = dict(os.environ, RAYON_NUM_THREADS="2")
+    env = dict(os.environ, RAYON_NUM_THREADS=os.environ.get("RAYON_NUM_THREADS", "2"))
     if MUTATE:
         env["TR_MAX_SECONDS"] = "300"
-    p = subprocess.Popen(["nice", "-n", "10"] + args, stdout=subprocess.PIPE, text=True, env=env)  # stderr: the driver's own
+    p = subprocess.Popen(["nice", "-n", os.environ.get("TR_NICE", "10")] + args, stdout=subprocess.PIPE, text=True, env=env)  # stderr: the driver's own
     timed_out = []
 
     def stop():
@@ -100,7 +100,7 @@ def rust(cmd, timeout=3600, tag=None, **kw):
             fh.close()
     if timed_out:
         raise RuntimeError(f"{' '.join(args)} stopped at the {timeout} s limit after {len(out)} lines")
-    if p.returncode:
+    if p.returncode not in ok_exit:
         raise RuntimeError(f"{' '.join(args)} exited {p.returncode}")
     return out
 
@@ -910,8 +910,108 @@ def check_fold():
 CHECKS = ["P1", "P2", "P3", "G1", "G2", "S1", "S2", "S3", "S5", "A", "X1", "C", "F", "Z", "E2", "FOLD"]
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# taylor_radial.md section 11: the checkpoint, the tail condition, the rows at the end of the family
+# ---------------------------------------------------------------------------------------------------------------
+CKPT_DIR = None  # --ckpt=DIR: where the base run wrote ckpt_<alpha_c>.txt and last.ckpt
+ROWS_FILE = None  # --rows=FILE: the step output whose rows K4 compares with the stored tokens
+
+
+def within_bound(token, value, rel=1e-8):
+    """11.6: |value - token| <= half a unit of the token's last printed digit + rel |token|; returns (ok, distance in units)"""
+    t = token.strip().replace("−", "-")
+    m = re.fullmatch(r"([+-]?)(\d+\.?\d*)(?:[eE]([+-]?\d+))?", t)
+    dec = len(m.group(2).split(".")[1]) if "." in m.group(2) else 0
+    unit = Decimal(10) ** (int(m.group(3) or 0) - dec)
+    d = abs(Decimal(str(value)) - Decimal(t))
+    return d <= unit / 2 + Decimal(str(rel)) * abs(Decimal(t)), float(d / unit)
+
+
+def check_K1():
+    """11.2: a star written as a checkpoint and read back is the same star bit for bit, the two files are byte-equal, and a solve
+    from either gives omega, N, M with equal bits. Control: ckpt_lo"""
+    ls = rust("ckpt_check", timeout=3600, tag=f"K1{'_' + MUTATE if MUTATE else ''}", ok_exit=(0, 1), par=0)
+    l = [x for x in ls if x["cmd"] == "ckpt_check"][0]
+    report("K1", l["ok"], f"alpha_c {l['alpha_c']} -> {l['next']}, {l['bytes']} bytes, {l['steps']} steps; differing fields {l['diff']}; rewrite equal {l['rewrite_equal']}; omega, N, M equal {l['omega_equal']}, {l['N_equal']}, {l['M_equal']}")
+
+
+def tail_riccati(m, omega, r_t, h=0.02):
+    """independent of the crate: u of the decaying branch at r_t, by integrating u' + u^2 + (2/r + f'/f) u + (omega^2/f - 1)/f = 0
+    inward from r = 40 r_t, where u = -k - 1/r, with classical RK4 in double precision (the start's error decays as exp(-2 kappa dr))"""
+    k = math.sqrt(1 - omega * omega)
+    r0 = 40.0 * r_t
+
+    def F(r, u):
+        f = 1 - 2 * m / r
+        return -(u * u + (2 / r + (2 * m / r**2) / f) * u + (omega * omega / f - 1) / f)
+
+    n = round((r0 - r_t) / h)
+    r, u = r0, -k - 1 / r0
+    for _ in range(n):
+        k1 = F(r, u)
+        k2 = F(r - h / 2, u - h / 2 * k1)
+        k3 = F(r - h / 2, u - h / 2 * k2)
+        k4 = F(r - h, u - h * k3)
+        u -= h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+        r -= h
+    return u
+
+
+def check_K3():
+    """11.4: the crate's right condition with tailbc=1 against the inward Riccati integral, relative 1e-4 at r_t = 400 and 900 (m = -600,
+    omega = 0.9946); the integral's own step halving and the base condition's error are printed. Control: tailbc_off"""
+    tag = f"K3{'_' + MUTATE if MUTATE else ''}"
+    ok, parts = True, []
+    for r_t in (400, 900):
+        ref, ref2 = tail_riccati(-600.0, 0.9946, r_t), tail_riccati(-600.0, 0.9946, r_t, h=0.01)
+        got = float([x for x in rust("tailu", tag=tag, m=-600, omega=0.9946, r=r_t, tailbc=1) if x["cmd"] == "tailu"][0]["u"])
+        base = float([x for x in rust("tailu", tag=tag, m=-600, omega=0.9946, r=r_t, tailbc=0) if x["cmd"] == "tailu"][0]["u"])
+        rel, rel0, step = abs((got - ref) / ref), abs((base - ref) / ref), abs((ref2 - ref) / ref)
+        ok &= rel <= 1e-4 and step <= 1e-9
+        parts.append(f"r_t {r_t}: integral {ref:.10f} (halved step differs {step:.1e}), tailbc {got:.10f} (rel {rel:.2e}), base {base:.6f} (rel {rel0:.2e})")
+    report("K3", ok, "; ".join(parts))
+
+
+def check_K2():
+    """11.2: the crate re-solves alpha_c = 3.9 from ckpt_3.9.txt; omega, N, M within the bound of 11.6 of phantom_family.txt"""
+    tok = stored_family()[3.9]
+    ls = rust("resolve", timeout=3600, tag="K2", restart=os.path.join(CKPT_DIR, "ckpt_3.9.txt"), alpha=3.9)
+    l = [x for x in ls if x["cmd"] == "resolve"][0]
+    res = [(n, *within_bound(tok[key], l[n if n != "omega" else "omega"])) for n, key in (("omega", "w"), ("N", "N"), ("M", "M"))]
+    report("K2", all(r[1] for r in res) and l["fnorm"][-1] <= 1e-24, "; ".join(f"{n} {l[n][:14]} vs {tok[key]} ({d:.2f} units)" for (n, _, d), key in zip(res, ("w", "N", "M"))) + f"; fnorm {l['fnorm'][-1]:.1e}")
+
+
+def vs_tokens(l, tok):
+    res = [(n, *within_bound(tok[key], l[n])) for n, key in (("omega", "w"), ("N", "N"), ("M", "M"))]
+    return all(r[1] for r in res), "; ".join(f"{n} {Decimal(l[n]):.10f} vs {tok[key]} ({d:.2f} units)" for (n, _, d), key in zip(res, ("w", "N", "M")))
+
+
+def check_K4():
+    """11.6: the rows 4.0, 4.015 and 4.017906 of the step output ROWS_FILE against phantom_family.txt by the bound of 11.6"""
+    rows = {}
+    for ln in open(ROWS_FILE):
+        l = json.loads(ln)
+        if l.get("cmd") == "row":
+            rows[l["alpha_c"]] = l
+    for a in (4.0, 4.015, 4.017906):
+        ok, txt = vs_tokens(rows[a], stored_family()[a]) if a in rows else (False, "row missing")
+        report(f"K4 {a}", ok, f"fnorm {rows[a]['fnorm']:.1e}; {txt}" if a in rows else txt)
+
+
+def check_K4L():
+    """11.6: the star of the 4.017906 row re-solved at alpha_c = 4.01790625, the value phantom_quasi.py records for #10's last star
+    (the stored table prints it as 4.017906), against the token of 4.017906 by the bound of 11.6"""
+    ls = rust("resolve", timeout=3600, tag="K4L", restart=os.path.join(CKPT_DIR, "ckpt_4.017906.txt"), alpha=4.01790625, layout=1, tailbc=1)
+    l = [x for x in ls if x["cmd"] == "resolve"][0]
+    ok, txt = vs_tokens(l, stored_family()[4.017906])
+    report("K4L", ok and l["fnorm"][-1] <= 1e-24, f"alpha_c 4.01790625; {txt}; fnorm {l['fnorm'][-1]:.1e}")
+
+
+END_CHECKS = ["K1", "K3", "K2", "K4", "K4L"]
+
+
 def main():
-    global MUTATE, RAW, TAG
+    global MUTATE, RAW, TAG, CKPT_DIR, ROWS_FILE
     argv = sys.argv[1:]
     only = None
     arc_log = None
@@ -935,6 +1035,10 @@ def main():
             stage = a.split("=", 1)[1]
         elif a.startswith("--tag="):
             TAG = a.split("=", 1)[1]
+        elif a.startswith("--ckpt="):
+            CKPT_DIR = a.split("=", 1)[1]
+        elif a.startswith("--rows="):
+            ROWS_FILE = a.split("=", 1)[1]
     if "--gen" in argv:
         gen()
         return
@@ -942,7 +1046,7 @@ def main():
         build()
         return
     if "--list" in argv:
-        print("checks:", ", ".join(CHECKS))
+        print("checks:", ", ".join(CHECKS), "; #233:", ", ".join(END_CHECKS))
         return
     if not os.path.exists(BIN):
         build()
@@ -958,6 +1062,7 @@ def main():
                              "multishoot's recursion against the crate's own Num-lane recursion (star_ref.rs) at the node r = 4.5 of the canonical star"),
         "S3": check_S3, "S5": check_S5, "A": check_A, "E2": lambda: check_E2(arc_log),
         "X1": lambda: (check_X1(1, "p"), check_X1(-1, "m")),
+        "K1": check_K1, "K2": check_K2, "K3": check_K3, "K4": check_K4, "K4L": check_K4L,
         "C": lambda: check_C(arc_log), "F": lambda: check_F(arc_log), "Cs": lambda: check_C(arc_log, alpha_max=1.30), "Fs": lambda: check_F(arc_log, alpha_max=1.10), "Z": lambda: check_Z(arc_log), "FOLD": check_fold,
     }
     for name in (only if only else CHECKS):  # `only` may name the control checks Cs and Fs, which are not in the default list

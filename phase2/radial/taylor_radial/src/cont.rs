@@ -223,6 +223,18 @@ pub struct StepLog {
     pub solves: usize,
     pub failures: usize,
     pub last_alpha: f64,
+    pub ckpt_dir: Option<String>,
+    pub ckpt_from: f64,
+}
+
+impl StepLog {
+    fn save(&self, file: &str, info: &StarInfo) {
+        if let Some(d) = &self.ckpt_dir {
+            if let Err(e) = crate::ckpt::save(&std::path::Path::new(d).join(file), info) {
+                println!("{{\"cmd\":\"ckpt_error\",\"err\":\"{e}\"}}");
+            }
+        }
+    }
 }
 
 /// Newton at each stated alpha_c on the alpha_c-pinned layout (`solve_z`), alpha_c stepped up from `start` by at most `hmax`.
@@ -279,6 +291,12 @@ pub fn step_family(
                     info = ni;
                     cur = next;
                     log.last_alpha = cur.to_f64();
+                    if cur.to_f64() >= log.ckpt_from {
+                        log.save("last.ckpt", &info);
+                        if last {
+                            log.save(&format!("ckpt_{tg}.txt"), &info);
+                        }
+                    }
                     if last {
                         let n = crate::family::noether(&info.steps, info.omega, cfg.rs, info.pc, info.zc);
                         let row = FamRow { alpha_c: tg, info: StarInfo { eps: info.eps, cfg: info.cfg.clone(), steps: info.steps.clone(), k: info.k, omega: info.omega, pc: info.pc, zc: info.zc, alpha_c: info.alpha_c, mass: info.mass, r_t: info.r_t, nodes: info.nodes, fnorm: info.fnorm.clone(), converged: info.converged }, n };

@@ -62,7 +62,7 @@ pub fn prepare(cfg: &StarCfg, info: StarInfo, t_star: f64, s2_hi: f64) -> Result
     let om = info.omega;
     let kk = info.k.to_f64();
     let r_t = info.r_t;
-    let cut_target = r_t - 40.0 / kk;
+    let cut_target = if info.cfg.cut_back > 0.0 { r_t - info.cfg.cut_back } else { r_t - 40.0 / kk };
     let r_cut = steps.iter().filter(|s| s.hi <= cut_target + 1e-9).map(|s| s.hi).fold(0.0, f64::max);
     let kmin = kappa_min(om.to_f64(), s2_hi);
     let r_far = r_t.max(r_cut + 40.0 / kmin).max(r_cut + 40.0 / kk);
@@ -103,6 +103,11 @@ impl<T: Num> Radial<T> {
 /// the declared root grid: 60 points log-spaced on [-neg_lo, -1e-7], 0, 30 log-spaced on [1e-7, 0.2 thr] and 30 linear on
 /// [0.25 thr, 0.995 thr]
 pub fn grid(neg_lo: f64, thr: f64, nneg: usize, npos: usize) -> Vec<f64> {
+    grid_from(neg_lo, thr, nneg, npos, 1e-7)
+}
+
+/// `grid` with the lower end of the positive log block at `pos_lo` in place of 1e-7
+pub fn grid_from(neg_lo: f64, thr: f64, nneg: usize, npos: usize, pos_lo: f64) -> Vec<f64> {
     let mut g = vec![];
     for i in 0..nneg {
         let t = i as f64 / (nneg - 1) as f64;
@@ -110,9 +115,10 @@ pub fn grid(neg_lo: f64, thr: f64, nneg: usize, npos: usize) -> Vec<f64> {
     }
     g.push(0.0);
     let nlog = npos / 2;
+    let lp = if pos_lo == 1e-7 { -7.0 } else { pos_lo.log10() };
     for i in 0..nlog {
         let t = i as f64 / (nlog - 1) as f64;
-        g.push(10f64.powf(-7.0 + t * ((0.2 * thr).log10() + 7.0)));
+        g.push(10f64.powf(lp + t * ((0.2 * thr).log10() - lp)));
     }
     let nlin = npos - nlog;
     for i in 0..nlin {
@@ -146,8 +152,12 @@ pub fn scan<T: Num>(rp: &Radial<T>, grid: &[f64], factor: f64) -> Found<T> {
 
 /// the roots of D on the declared grid in double-double, as 30-digit strings, with the number of sign changes
 pub fn scan_dd(prep: &Prepared, order: usize, tol: f64, rfar_scale: f64, nneg: usize, npos: usize, neg_lo: f64) -> (Vec<String>, usize, usize, f64) {
+    scan_dd_from(prep, order, tol, rfar_scale, nneg, npos, neg_lo, 1e-7)
+}
+
+pub fn scan_dd_from(prep: &Prepared, order: usize, tol: f64, rfar_scale: f64, nneg: usize, npos: usize, neg_lo: f64, pos_lo: f64) -> (Vec<String>, usize, usize, f64) {
     let thr = (1.0 - prep.omega.to_f64()).powi(2);
-    let g = grid(neg_lo, thr, nneg, npos);
+    let g = grid_from(neg_lo, thr, nneg, npos, pos_lo);
     let rp = prep.radial::<DD>(order, tol);
     let t0 = std::time::Instant::now();
     let found = scan(&rp, &g, 40.0 * rfar_scale);
