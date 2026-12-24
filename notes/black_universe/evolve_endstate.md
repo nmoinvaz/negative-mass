@@ -314,6 +314,17 @@ had started.
   different h. Before any run of record `evolve_endstate.py xinterp` takes b's M on the matched rays both ways, on P1's
   columns (both c) and on the stored c = −1 slices (h = 0.02 against 0.01, A − A\* = 1e-4). If the two differ by more
   than 1e-4 (relative) at any cell that both give, the runs of record take the cubic. Otherwise the linear form stays.
+- **Direction in a c = −1 row.** The h difference is read on the finest run's cells, so there the finest run is a and
+  h = 0.005 is b, the reverse of 8.3. d at h = 0.005 is taken on the same cells with that run's M on the matched ray;
+  φ and min r, which #269's d also uses, are the finest run's.
+- **An h difference is required**, at both c. The code passed "shown not" when d and the h difference were both infinite
+  (no bracket, or M ≤ 0). Fixed before any run of record: d counts as 1 where it is only known to be at least 1, and a
+  missing difference leaves the row *undecided*.
+
+**Results under 8.6.** P5 passes (raw `I241-rpi5/logs/controls_p5_86.log`): 96.7 % and 97.0 % of the partnered cells in
+band, medians 3.9985 and 3.9936. `order1` fails it (`controls_p5_86_order1.log`). The finest-h difference of M is 7.9e-6
+and 3.2e-5 on the cells out of band, and 6.3e-5 and 1.3e-4 on those without a partner. `xinterp` (`logs/xinterp.log`):
+the linear and cubic references differ by at most 2.2e-6, so the h comparison stays linear.
 
 ## 9. What δ̂ of another h changes
 
