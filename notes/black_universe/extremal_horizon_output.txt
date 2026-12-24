@@ -1,0 +1,172 @@
+# extremal_horizon_output.txt: runs of record of extremal_horizon.py (#276), assembled from negative-mass-raw I276-negative-mass-sprite1
+# code sha256: a07546533ff16a0dfdd850740c64388d3df795ff9fbb53b4931faee47b2d1726; exit codes: derive 0;long 0;table 0;check 0;time 0;
+
+## derive (extremal_horizon.py derive)
+[pass] D1: the chart's background (generic w(U), E = A/(2w), x_v = A/2, x_U = -E, m symbolic) solves the 3 evolution equations and both constraints derived from the metric  (nonzero residuals: none (0 of 5))
+[pass] D2: chart regular at U = 0, kappa = 0: x(v,U), r, E have analytic series (polynomials in v at each order, no logarithm); E(v,0) = 4, x_U = -E, r - 1 = O(U^2); E = A/(2U^2) equals 2P^2/(R(R+1)(1+vU)^2) to O(U^4)  (E(v,0) = 4, x_U(v,0) = -4, closed form agrees: True)
+[pass] D3: on H+ (x = 0): r_v = r_U/E = phi_v = F_v = 0, so the linearized C_vv is dr_vv and dr_H = c1 + c2 v (NED has no T_vv)  (jets at x = 0: r_v=0, r_U=0, phi_v=0, F_v=0)
+[pass] D4: the linear system derived from the nonlinear right-hand sides equals horizon_sector.coefK's entries at Lambda = 0; the NED terms enter B0[0,0], B0[0,1], B0[1,0], B0[1,1] only  (NED entries: B0[0,0] = E*(L0 + L1*r)/2; B0[0,1] = -E*L0*r/2; B0[1,0] = -E*(L1 + L2*r)/2; B0[1,1] = E*L1*r/2)
+[pass] D5: exact pure gauge (generic xi(v), eta(U), w(U)) solves the 3 linearized evolution equations and both linearized constraints; Y = dr - (xR/sqrt2) dphi is zero on it  (nonzero residuals among [r, F, phi, C_vv, C_UU]: []; Y = 0)
+[pass] D6: m = 1/2: perturbations exp(Wt) f(x) of the chart's system: bounce.py's master equation for Y = dr - g dphi holds up to the constraints (Z_W in span{C_vv, C_UU}, W symbolic; Z, C_vv, C_UU have no U in any coefficient up to an overall factor); at W = 0 the span is one constraint and Z_0 is outside it (the static term of #232 Part C)  (in span: True; U-free: True; static extra term at W = 0: True)
+[pass] D6b: m = 1/2: the Y equation's potential, from the coefficients used in D6, equals bounce.Bg.Vhat (four x)  (max relative difference 6.72e-15)
+[pass] D6': m = 7/10: perturbations exp(Wt) f(x) of the chart's system: bounce.py's master equation for Y = dr - g dphi holds up to the constraints (Z_W in span{C_vv, C_UU}, W symbolic; Z, C_vv, C_UU have no U in any coefficient up to an overall factor); at W = 0 the span is one constraint and Z_0 is outside it (the static term of #232 Part C)  (in span: True; U-free: True; static extra term at W = 0: True)
+[pass] D6b': m = 7/10: the Y equation's potential, from the coefficients used in D6, equals bounce.Bg.Vhat (four x)  (max relative difference 1.70e-15)
+[pass] D7: kappa = A'(a_h)/2 = a_h/(8m^2) and d ln(Pi~)/dx / (2 kappa) = 1/A (the closed form of x*), four members, three points each  (max |residual| 2.42e-122)
+[pass] D8: pure gauge on H+ (extremal chart series, generic xi(v), eta(U)): dr_H = 0, dphi_H = -4 sqrt2 eta(0), dF_H = 2 v eta(0) - xi' - eta'(0), d_U dr_H = 16 eta(0), d_U dphi_H = -4 sqrt2 eta'(0) + 8 sqrt2 eta(0) v, d_U Y_H = 0  (mismatch: none; dr_H = 0; dphi_H = -4*sqrt(2)*eta0; dF_H = 2*eta0*v - eta1 - Derivative(xi(v), v); d_U dr = 16*eta0; d_U dphi = 4*sqrt(2)*(2*eta0*v - eta1); d_U Y = 0)
+[pass] D9: horizon equations on U = 0 of the extremal chart from the matrices of D4: d_v d_U dr = -2 dr_H, d_v d_U dphi = -2 dphi_H + 4 sqrt2 d_v dr_H (so d_U dr_H = D0 - 2 c1 v - c2 v^2 when dr_H = c1 + c2 v)  (row 0 -> -2*a(v); row 2 -> -2*c(v) + 4*sqrt(2)*Derivative(a(v), v))
+
+12 of 12 checks pass
+
+## check (extremal_horizon.py check)
+[pass] N0: the code's background jets against central differences of r(v,U), F, phi, x and the three nonlinear equations (m = 0.5, 0.52, six points each); the coefficient matrices against the sympy matrices of D4  (jets 3.4e-10 (bar 1e-8), equations 1.6e-09 (bar 1e-6), matrices 4.2e-16 (bar 1e-12))
+      P1 level 4: raw max error / max |exact| (dr, dF, dphi) = 2.056e-06 1.568e-05 3.980e-06; max |dr_H| / max |dr| = 1.071e-06; march 1.48 s
+      P1 level 5: raw max error / max |exact| (dr, dF, dphi) = 5.141e-07 3.919e-06 9.949e-07; max |dr_H| / max |dr| = 2.676e-07; march 1.22 s
+      P1 level 6: raw max error / max |exact| (dr, dF, dphi) = 1.285e-07 9.798e-07 2.487e-07; max |dr_H| / max |dr| = 6.691e-08; march 4.56 s
+      P1 Richardson (4,5): error / max |exact| (dr, dF, dphi) = 1.118e-11 4.950e-11 1.869e-11
+      P1 Richardson (5,6): error / max |exact| (dr, dF, dphi) = 6.853e-13 4.173e-12 1.183e-12
+[pass] N1: P1: exact pure gauge (xi(v), eta(U)) of the extremal member through the solver, two Richardson pairs; delta r on H+ is zero  (Richardson errors ['4.95e-11', '4.17e-12'] (bar 1e-8); raw ratios [[4.0, 4.0, 4.0], [4.0, 4.0, 4.0]] (bar [3.8, 4.2]); max |dr_H| Richardson / max |dr| ['8.4e-12', '5.2e-13'] (bar 1e-8))
+[pass] N6: P1 on H+: dphi_H = -4 sqrt2 eta(0), dF_H, d_U dr = 16 eta(0), d_U dphi = -4 sqrt2 eta'(0) + 8 sqrt2 eta(0) v (closed forms of D8) and the invariant d_U Y_H = d_U dr + 2 sqrt2 dphi_H = 0, Richardson of levels (5, 6)  (relative errors dphi_H: 2.6e-12, dF_H: 4.6e-12, d_U dr: 7.8e-11, d_U dphi: 3.5e-11; invariant 7.6e-11 (bars 1e-6))
+      N2 L: form constant; c1 = -7.476634e-05, c2 = -1.157529e-16; linear-fit residual ratios [4.0, 4.0], quadratic-coefficient ratios [4.0, 4.0], constant-fit / linear-fit residual 7.1e+00
+      N2 G: form constant; c1 = -7.476634e-05, c2 = 3.281123e-16; linear-fit residual ratios [4.0, 4.0], quadratic-coefficient ratios [4.0, 4.0], constant-fit / linear-fit residual 2.7e+00
+      N2 A0: form linear; c1 = 1.025323e-03, c2 = -1.094161e-04; linear-fit residual ratios [4.0, 4.0], quadratic-coefficient ratios [4.0, 4.0], constant-fit / linear-fit residual 1.1e+07
+      N2 A1R: form linear; c1 = -2.357217e-13, c2 = 1.026211e-03; linear-fit residual ratios [4.0, 4.0], quadratic-coefficient ratios [4.0, 4.0], constant-fit / linear-fit residual 1.6e+06
+      N2 A1L: form linear; c1 = 6.552227e-05, c2 = -3.694360e-06; linear-fit residual ratios [4.0, 4.0], quadratic-coefficient ratios [4.0, 4.0], constant-fit / linear-fit residual 2.4e+07
+[pass] N2: horizon law at m = 1/2: delta r_H is a polynomial of degree <= 1 in v for classes L, G, A0, A1R, A1L (degree-1 residual falls x4 per halving, quadratic coefficient falls) and at least one class has c2 != 0, levels (4, 5, 6)  (3 of 5 classes linear)
+      P2 (m = 0.52, kappa = 0.132053, K = 0.509936): c2 known -4.2019256869e-03; fit raw ['-4.2019253431e-03', '-4.2019256009e-03', '-4.2019256654e-03']; Richardson ['-4.2019256869e-03', '-4.2019256869e-03']; c1 Richardson ['3.37e-14', '6.78e-15']; whole-rectangle Richardson errors ['3.12e-13', '6.51e-13']; Y_H Richardson ['2.22e-13', '3.41e-13']
+[pass] N3a: P2: exact pure gauge at m = 0.52 through the same solver, Kruskal-type chart: the fit c1 + c2 e^{kappa v} returns c1 = 0 and the closed-form c2 = -eta(0) R'(x_h) K, Y_H = dr_H - g_h dphi_H = 0, whole rectangle to 1e-8 (Richardson pairs)  (c2 relative errors ['5.2e-12', '1.0e-12'] (bar 1e-8))
+[pass] N3b: P3: class L at m = 0.52: the law c1 + c2 e^{kappa v} (residual falls x4 per halving) and not linear in v (residual does not fall, > 10x the exponential's)  (exponential residuals ['4.9e-08', '1.2e-08', '3.1e-09'] ratios [4.0, 4.0]; linear residuals ['1.2e-01', '1.2e-01', '1.2e-01'] ratios [1.0, 1.0])
+[pass] N4: C1: class R (pulse on U = U0 at v = 6, nothing on v = 0): max |dr_H| / max |dr| falls x4 per halving and is <= 1e-6 at the finest level  (['3.38e-06', '8.44e-07', '2.11e-07'], ratios [4.0, 4.0])
+      N5 L: c2 transport 3.990319275e-21, fit -1.157528526e-16 (rel 1.9e-11, raw level 6 6.3e-07); c1 transport -7.476634452e-05, fit -7.476634452e-05 (rel 6.4e-12)
+      N5 G: c2 transport 2.461689503e-21, fit 3.281123276e-16 (rel 5.3e-11, raw level 6 7.0e-07); c1 transport -7.476634452e-05, fit -7.476634453e-05 (rel 2.4e-11)
+      N5 A0: c2 transport -1.094161201e-04, fit -1.094161201e-04 (rel 1.2e-11, raw level 6 1.7e-07); c1 transport 1.025323018e-03, fit 1.025323018e-03 (rel 5.2e-13)
+      N5 A1R: c2 transport 1.026211067e-03, fit 1.026211067e-03 (rel 1.1e-10, raw level 6 3.9e-07); c1 transport 0.000000000e+00, fit -2.357217431e-13 (rel 1.9e-11)
+      N5 A1L: c2 transport -3.694359842e-06, fit -3.694359842e-06 (rel 3.0e-12, raw level 6 4.6e-08); c1 transport 6.552226816e-05, fit 6.552226816e-05 (rel 5.7e-13)
+[pass] N5: C3: c1 = dr(0, 0) and c2 = dr_v(0, 0) from the transport ODE along the ray v = 0 (no 2D solver) against the 2D fit, Richardson of levels 5, 6 (five classes); shares the jets, matrices and ray ODE, not the grid or the march
+      N7 L: dr identity ['2.66e-06', '6.70e-07', '1.68e-07'] ratios [3.97, 3.99]; dphi identity ['8.65e-05', '2.16e-05', '5.40e-06'] ratios [4.0, 4.0]
+      N7 G: dr identity ['2.72e-06', '6.85e-07', '1.72e-07'] ratios [3.98, 3.99]; dphi identity ['8.12e-05', '2.03e-05', '5.07e-06'] ratios [4.0, 4.0]
+      N7 A0: dr identity ['9.22e-07', '2.30e-07', '5.76e-08'] ratios [4.0, 4.0]; dphi identity ['5.33e-06', '1.33e-06', '3.33e-07'] ratios [4.0, 4.0]
+      N7 A1R: dr identity ['1.15e-06', '2.88e-07', '7.19e-08'] ratios [4.0, 4.0]; dphi identity ['2.97e-06', '7.43e-07', '1.86e-07'] ratios [4.0, 4.0]
+      N7 A1L: dr identity ['4.81e-07', '1.20e-07', '3.01e-08'] ratios [4.0, 4.0]; dphi identity ['1.88e-06', '4.69e-07', '1.17e-07'] ratios [4.0, 4.0]
+      N7 R: dr identity ['3.72e-06', '9.30e-07', '2.33e-07'] ratios [4.0, 4.0]; dphi identity ['2.23e-06', '5.56e-07', '1.39e-07'] ratios [4.0, 4.0]
+[pass] N7: transverse derivatives on H+: d_v d_U dr = -2 dr_H and d_v d_U dphi = -2 dphi_H + 4 sqrt2 d_v dr_H (D9) hold in the evolved solutions, six classes, levels (4, 5, 6)  (both identities' errors fall x4 per halving and are <= 1e-5 at the finest level)
+elapsed 114 s
+
+9 of 9 checks pass
+
+## table (extremal_horizon.py table)
+== horizon law at m = 1/2 (a = 2M), levels (4, 5, 6) , rectangle v in [0, 12], U in [-0.06, 0.06]; coefficients in powers of v, Richardson of the two finest levels
+class L:
+    dr_H(v)        degree 0  coefficients [-7.47663e-05]
+    d_U dr_H(v)    degree 1  coefficients [-5.65685e-03, 1.49533e-04]
+    dphi_H(v)      degree None  coefficients n/a
+    d_U Y_H(v)     degree None  coefficients n/a
+class R:
+    dr_H(v)        degree None  coefficients n/a
+    d_U dr_H(v)    degree None  coefficients n/a
+    dphi_H(v)      degree None  coefficients n/a
+    d_U Y_H(v)     degree None  coefficients n/a
+class G:
+    dr_H(v)        degree 0  coefficients [-7.47663e-05]
+    d_U dr_H(v)    degree 1  coefficients [-5.65685e-03, 1.49533e-04]
+    dphi_H(v)      degree None  coefficients n/a
+    d_U Y_H(v)     degree None  coefficients n/a
+class A0:
+    dr_H(v)        degree 1  coefficients [1.02532e-03, -1.09416e-04]
+    d_U dr_H(v)    degree 2  coefficients [8.98272e-04, -2.05065e-03, 1.09416e-04]
+    dphi_H(v)      degree None  coefficients n/a
+    d_U Y_H(v)     degree None  coefficients n/a
+class A1R:
+    dr_H(v)        degree 1  coefficients [-2.35722e-13, 1.02621e-03]
+    d_U dr_H(v)    degree 2  coefficients [1.50844e-12, 9.03351e-14, -1.02621e-03]
+    dphi_H(v)      degree None  coefficients n/a
+    d_U Y_H(v)     degree None  coefficients n/a
+class A1L:
+    dr_H(v)        degree 1  coefficients [6.55223e-05, -3.69436e-06]
+    d_U dr_H(v)    degree 2  coefficients [1.15713e-03, -1.31045e-04, 3.69436e-06]
+    dphi_H(v)      degree None  coefficients n/a
+    d_U Y_H(v)     degree None  coefficients n/a
+== sampled values on H+ at m = 1/2 (Richardson of levels 5, 6): v, dr_H, d_U dr_H, dphi_H, d_U dphi_H, d_U Y_H = d_U dr_H + 2 sqrt2 dphi_H
+class L:
+    v =   0.0  -7.476634e-05  -5.656854e-03   9.999999e-04   2.698459e-16  -2.828427e-03
+    v =   2.0  -7.476634e-05  -5.357788e-03   9.474762e-04  -3.894939e-03  -2.677921e-03
+    v =   4.0  -7.476634e-05  -5.058723e-03   8.949954e-04  -7.579867e-03  -2.527294e-03
+    v =   6.0  -7.476634e-05  -4.759657e-03   8.425665e-04  -1.105497e-02  -2.376520e-03
+    v =   8.0  -7.476634e-05  -4.460592e-03   7.902014e-04  -1.432048e-02  -2.225565e-03
+    v =  10.0  -7.476634e-05  -4.161527e-03   7.379166e-04  -1.737669e-02  -2.074383e-03
+    v =  12.0  -7.476634e-05  -3.862461e-03   6.857346e-04  -2.022395e-02  -1.922911e-03
+class R:
+    v =   0.0   0.000000e+00   0.000000e+00   0.000000e+00   0.000000e+00   0.000000e+00
+    v =   2.0  -4.278699e-23  -4.608345e-23   1.147017e-10  -2.785159e-11   3.244254e-10
+    v =   4.0  -9.771356e-19   3.135910e-19   1.858622e-05  -8.423163e-06   5.256977e-05
+    v =   6.0   2.814443e-18   6.387393e-16   9.415690e-04  -1.736164e-03   2.663159e-03
+    v =   8.0   1.145133e-18  -2.657133e-15  -1.951428e-04  -2.836273e-03  -5.519473e-04
+    v =  10.0  -2.825165e-18  -8.387367e-15  -1.896351e-04  -2.037041e-03  -5.363691e-04
+    v =  12.0   2.895306e-18  -1.471060e-14  -1.708154e-04  -1.319039e-03  -4.831390e-04
+class A1R:
+    v =   0.0   0.000000e+00   0.000000e+00   0.000000e+00   0.000000e+00   0.000000e+00
+    v =   2.0   2.052422e-03  -4.104844e-03   6.811862e-04   1.026525e-02  -2.178159e-03
+    v =   4.0   4.104844e-03  -1.641938e-02   1.383162e-03   1.774056e-02  -1.250720e-02
+    v =   6.0   6.157266e-03  -3.694360e-02   1.992521e-03   2.253792e-02  -3.130790e-02
+    v =   8.0   8.209689e-03  -6.567751e-02   2.249242e-03   2.547761e-02  -5.931569e-02
+    v =  10.0   1.026211e-02  -1.026211e-01   1.566306e-03   2.898736e-02  -9.819093e-02
+    v =  12.0   1.231453e-02  -1.477744e-01  -1.364696e-03   3.910135e-02  -1.516343e-01
+== sub-extremal contrast m = 0.52: kappa = 0.132053, x_h = 0.285657, K = 0.509936
+class L: c1 + c2 e^(kappa v): c1 = 4.035028e-17, c2 = -9.304873e-06; exponential-fit residuals ['4.9e-08', '1.2e-08', '3.1e-09']; linear-fit residuals ['1.2e-01', '1.2e-01', '1.2e-01']
+class A1R: c1 + c2 e^(kappa v): c1 = -7.639778e-03, c2 = 7.639778e-03; exponential-fit residuals ['6.4e-08', '1.6e-08', '4.0e-09']; linear-fit residuals ['1.5e-01', '1.5e-01', '1.5e-01']
+
+## long (extremal_horizon.py long)
+== long run at m = 1/2: rectangle v in [0, 60], U in [-0.015, 0.015]; levels 3, 4, 5; values are Richardson of levels 4, 5 at the nodes shown
+class R:  v, dr_H, d_U dr_H, dphi_H, d_U dphi_H, d_U Y_H
+    v =   0.0   0.000000e+00   0.000000e+00   0.000000e+00   0.000000e+00   0.000000e+00
+    v =   6.0   6.403464e-18   2.811754e-15   9.737820e-04  -1.744291e-03   2.754271e-03
+    v =  10.0   4.400516e-20  -1.993651e-13  -5.404838e-05  -3.106543e-03  -1.528719e-04
+    v =  20.0   7.843798e-17  -1.646290e-12  -4.468398e-05  -2.119305e-03  -1.263854e-04
+    v =  30.0   3.164648e-16  -3.763932e-12  -3.539240e-05  -1.318706e-03  -1.001048e-04
+    v =  40.0   3.666875e-16  -5.077394e-12  -2.625202e-05  -7.026299e-04  -7.425193e-05
+    v =  50.0  -4.035819e-14  -4.114690e-12  -1.750851e-05  -2.661127e-04  -4.952154e-05
+    v =  60.0  -4.174048e-12   1.677329e-11  -1.038296e-05   7.396376e-06  -2.936742e-05
+    identities of D9 at levels 4, 5 (relative to the largest of the three): ['3.0e-06, 2.1e-05', '7.4e-07, 5.3e-06']
+class L:  v, dr_H, d_U dr_H, dphi_H, d_U dphi_H, d_U Y_H
+    v =   0.0  -3.208847e-05  -3.575814e-03   6.321206e-04  -4.818676e-17  -1.787907e-03
+    v =   6.0  -3.208847e-05  -3.190752e-03   5.642158e-04  -7.177988e-03  -1.594909e-03
+    v =  10.0  -3.208847e-05  -2.934045e-03   5.189653e-04  -1.151070e-02  -1.466189e-03
+    v =  20.0  -3.208847e-05  -2.292275e-03   4.059349e-04  -2.075943e-02  -1.144118e-03
+    v =  30.0  -3.208847e-05  -1.650506e-03   2.931289e-04  -2.774957e-02  -8.214120e-04
+    v =  40.0  -3.208847e-05  -1.008737e-03   1.807892e-04  -3.248761e-02  -4.973874e-04
+    v =  50.0  -3.208847e-05  -3.669673e-04   6.968451e-05  -3.498894e-02  -1.698697e-04
+    v =  60.0  -3.208848e-05   2.748021e-04  -3.609401e-05  -3.530640e-02   1.727128e-04
+    identities of D9 at levels 4, 5 (relative to the largest of the three): ['1.2e-06, 2.6e-04', '3.0e-07, 6.4e-05']
+class A1R:  v, dr_H, d_U dr_H, dphi_H, d_U dphi_H, d_U Y_H
+    v =   0.0   0.000000e+00   0.000000e+00   0.000000e+00   0.000000e+00   0.000000e+00
+    v =   6.0   6.010732e-03  -3.606439e-02   5.275613e-04   3.087282e-02  -3.457223e-02
+    v =  10.0   1.001789e-02  -1.001789e-01   8.935525e-04   4.785956e-02  -9.765153e-02
+    v =  20.0   2.003577e-02  -4.007155e-01   1.746488e-03   7.779012e-02  -3.957757e-01
+    v =  30.0   3.005366e-02  -9.016099e-01   1.967125e-03   9.525419e-02  -8.960460e-01
+    v =  40.0   4.007155e-02  -1.602862e+00  -8.426545e-04   1.311678e-01  -1.605245e+00
+    v =  50.0   5.008943e-02  -2.504472e+00  -1.951209e-02   3.368722e-01  -2.559661e+00
+    v =  60.0   6.010660e-02  -3.606437e+00  -1.798725e-01   1.789979e+00  -4.115194e+00
+    identities of D9 at levels 4, 5 (relative to the largest of the three): ['9.4e-06, 1.2e-05', '2.3e-06, 2.9e-06']
+
+## time (extremal_horizon.py time)
+level 6 (Nv = 7680, Nu = 1536, 11.8e6 cells), class L at m = 1/2: ray data and march 4.9 s (march alone 4.6 s)
+
+## mutations (extremal_horizon.py mutations DIR); every mutated run exits 1
+mutation   declared to fire             observed fired                           exit  declared <= observed
+d_lam      D1                           D1, D5, D6, D6b                             1  yes; also fired: D5, D6, D6b
+d_V        D1                           D1, D5, D6                                  1  yes; also fired: D5, D6
+d_chartw   D2                           D2                                          1  yes
+d_shift    D3                           D1, D3                                      1  yes; also fired: D1
+d_cross    D4                           D4, D5                                      1  yes; also fired: D5
+d_ned      D4, D6, D9, D6b              D4, D5, D6, D6b, D9                         1  yes; also fired: D5
+d_gsign    D5, D8                       D5, D8                                      1  yes
+d_master   D6, D6b                      D6, D6b                                     1  yes
+d_K        D7                           D7                                          1  yes
+k_E        N0, N1, N3, N6, N7           N0, N1, N2, N3a, N3b, N4, N5, N6, N7        1  yes; also fired: N2, N4, N5
+k_ned      N1, N7                       N0, N1, N2, N3a, N3b, N4, N5, N6, N7        1  yes; also fired: N0, N2, N3a, N3b, N4, N5, N6
+k_cross    N1                           N0, N1, N2, N3a, N3b, N4, N5, N6            1  yes; also fired: N0, N2, N3a, N3b, N4, N5, N6
+k_dF       N1                           N1, N3a, N6                                 1  yes; also fired: N3a, N6
+k_con      N2, N4                       N2, N4, N5                                  1  yes; also fired: N5
+fit_deg0   N2                           N2                                          1  yes
+k_kappa    N3                           N3a, N3b                                    1  yes
+tr_sign    N5                           N5                                          1  yes
+17 of 17 mutations fire what was declared

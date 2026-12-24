@@ -314,6 +314,7 @@ for wherever the coordinator puts the statement of what was searched.
    against [BIK26]'s open item and the Aretakis-type growth. *Why:* the lemma excludes it, [BIK26] §VI lists it as open.
    *Acceptance:* the horizon law of δr at a = 2M (polynomial or constant in v), checked against an exact pure-gauge
    solution. *Depends on:* #223, #248.
+   *Done in #276:* [extremal_horizon.md](extremal_horizon.md). At a = 2M, δr on H⁺ is c₁ + c₂v exactly (checked symbolically), c₁ and c₂ are gauge invariant; the transverse derivative obeys ∂_Uδr_H = D₀ − 2c₁v − c₂v².
 4. **Read the MOTS-stability sources.** *What:* Andersson–Mars–Simon and Booth–Fairhurst, for any statement about
    marginal stability at minimal sections of horizons with NEC-violating matter. *Why:* closes the "not read" item for
    S3. *Acceptance:* a list of statements with section and equation, or "none". *Depends on:* #260.
