@@ -131,6 +131,9 @@ In #232's chart the corner (p, σ) = (0, 0) is (V, U) = (1, −1); Φ there is T
 **Reading as a current.** In two dimensions a conserved current is the curl of a potential, and Φ is that potential: the flux of the linearized current through a slice from s₁ to s₂ is Φ(s₂) − Φ(s₁) = 0. Why the flux vanishes
 on every slice, and not only on V + U = 0, is the covariance in V, U; the reading as the Noether-charge potential δQ_ξ − ξ·Θ(δg) of the Killing field ξ = ∂_t (whose value at the fixed points of ξ is the first law, κ δA/8π) was not checked against a source *(unverified)*.
 
+*Update (#312, [literature.md](../literature.md), the section of #312): checked symbolically, 4π f = −κΦ, with Θ of Iyer–Wald's (62)
+plus the scalar part, Q of their (64) and δξ = 0 ([first_law_lit.py](first_law_lit.py)). Independence of that choice is not shown.*
+
 ## 4. Results
 
 Run of record: `derive` 4 of 4, `check` 10 of 10 (3 s on the stored readings), 14 of 14 mutation sets; marches of `linear.march_full` at h = 0.01, 0.005, 0.0025 (3, 8 and 32 s per class; 7 classes). Full output in
@@ -242,6 +245,8 @@ Remarks.
   form on the spherically reduced quotient is a constant function, which is what Φ is. That Φ is this quantity, up to a factor,
   is not shown; it is #312's question. Until then Φ is a conserved quantity found and checked here, and the reading stays
   *(unverified)*.
+  *Update (#312, [literature.md](../literature.md), the section of #312): checked symbolically, 4π f = −κΦ, with Θ of Iyer–Wald's (62)
+  plus the scalar part, Q of their (64) and δξ = 0 ([first_law_lit.py](first_law_lit.py)). Independence of that choice is not shown.*
 - The issue's 1e-6 is relative, and the pulses have c₁ = 0; the bar was read as 1e-6 of the pulse amplitude, stated before the
   runs.
 

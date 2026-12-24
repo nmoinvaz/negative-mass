@@ -238,6 +238,8 @@ $a_{1R}$, against the horizon fits to $3.7\times10^{-8}$, $5.1\times10^{-9}$ and
 
 - That the first-law reading is the literature's. δA_S = 8π r_S c₁ with r_S = 1 and κ c₁ = δM_ADM are checked numbers; naming them the first law of black-hole mechanics (Bardeen–Carter–Hawking, Iyer–Wald)
   was not checked against a source *(unverified)*, and #260's notes do not cover it.
+  *Update (#312, [literature.md](../literature.md), the section of #312): it is Iyer–Wald's Theorem 6.1 with κ and M_ADM normalized as here;
+  Bardeen–Carter–Hawking was not read.*
 - *Done in #301* ([static_c1_members.md](static_c1_members.md)): at c = −1.5, c = −0.3 and on Schwarzschild κ r_S c₁ = δM_ADM, with c₁ = R_h/2 + R′_h/(2κ) per unit δL and δM_ADM = −c/π (= K/2, the static constant at the horizon); c₁ is gauge invariant at R′(ρ_h) ≠ 0, where c₂ is pure gauge.
 - A proof for tails. Sec. 2 assumes δφ = δF = 0 beyond a finite ρ. The exact mode has δφ ∼ 1/ρ and δF → const at infinity; Θ_gen = −c₁ and δM = κ c₁ hold for it (T4, T10), which is one planted case, not an argument for such tails.
 - That the cut extension is a physical datum. It is a hard cut with the jump condition of Sec. 1; it solves the constraints, and by the conservation of Θ_gen every cut gives the same δM (seven cuts of the exact mode, three of each class agree).
