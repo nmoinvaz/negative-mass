@@ -8,7 +8,7 @@ asym_throat.md as committed before the runs of record; MEMBERS, BARS and MUTATIO
     python3 asym_throat.py job --D=4 --bR=0.4 --bL=0 --h=0.01 --X=400 --out=DIR      one run (npz of throat_locus.save_run)
     python3 asym_throat.py analyze --runs=DIR [--runs=DIR2]        every check and table on the stored runs (exit 1 if a check fails)
     python3 asym_throat.py all --runs=DIR --i230=DIR               derive, plant and analyze
-    python3 asym_throat.py noise --runs=DIR [--mutate=noise_off]   post hoc, report only: the local exponent's scatter at the two h, and planted noise (NZ1 to NZ3)
+    python3 asym_throat.py noise --runs=DIR [--mutate=noise_off]   post hoc, report only: planted noise (NZ1 to NZ3) and the parity partners' local exponents
     python3 asym_throat.py mutate --mutate=NAME --i230=DIR         derive, plant and the reduced suite with one input broken (a development cache in --cache)
     python3 asym_throat.py dev --i230=DIR                          the same with nothing broken
 
@@ -513,7 +513,7 @@ def kseries(L):
 
 def chk_noise(S, dirs):
     print("\n    id    D  h_coarse  h_fine    rms_c     rms_f   f/c   sigma     k_inf rel (coarse, fine g)         planted: median     2.5%      97.5%   past bar  g<0.06   in band   kfit rel  kl_end rel (finer h)")
-    in_band, misses, nz1 = 0, [], []
+    in_band, misses, nz1, expected = 0, [], [], 0.0
     for mid, m in S.items():
         D, bR, bL, _, X = MEMBERS[mid]
         hc, hf = sorted(m["runs"], reverse=True)
@@ -531,14 +531,33 @@ def chk_noise(S, dirs):
         inside = lo - 1e-15 <= obs <= hi + 1e-15
         in_band += inside
         past = float(np.mean(np.abs(rel) > NZ["miss"]))
+        expected += past
         if abs(obs) > NZ["miss"]:
             misses.append((mid, past))
         print(f"    {mid:<4s}  {D}  {hc:<8g}  {hf:<8g}  {sc['rms']:.2e}  {sf['rms']:.2e}  {sf['rms'] / sc['rms']:4.1f}  {sigma:.2e}  {sc['kinf'] / kp - 1:+.1e}  {obs:+.1e} {sf['g']:4.2f}"
               f"               {med:+.1e}  {lo:+.1e}  {hi:+.1e}   {past:6.1%}  {float(np.mean(g < 0.06)):6.1%}   {'yes' if inside else 'NO':<3s}    {sf['kfit'] / kp - 1:+.1e}  {sf['kl_end'] / kp - 1:+.1e}")
+    print(f"    report only: planted noise puts {expected:.2f} of the {len(S)} finer-h reads past the bar; observed {len(misses)}")
     check("NZ1", "kseries reproduces the stored k_inf of the coarser run", max(nz1) <= 1e-12, f"worst {max(nz1):.1e}, {len(nz1)} members")
     check("NZ2", "the observed finer-h k_inf lies in the planted 2.5 to 97.5 percent band", in_band >= NZ["in_band"], f"{in_band} of {len(S)} members (need {NZ['in_band']})")
     check("NZ3", "each finer-h member past the bar has at least 5 % of the planted reads past it", all(f >= NZ["miss_fraction"] for _, f in misses),
           "; ".join(f"{mid} {f:.1%}" for mid, f in misses) or "no member past the bar")
+
+
+def partners(S, dirs):
+    """Report only. The parity partners' (b_R, b_L) = (0.4, 0) and (0, 0.4) data are mirror images: how much do r and the local exponent of the two differ?"""
+    ids = [mid for mid, (D, bR, bL, _, _) in MEMBERS.items() if D == 4 and (bR, bL) in ((0.4, 0.0), (0.0, 0.4))]
+    print(f"\n    parity partners {ids[0]}, {ids[1]}: the stored r series, the local exponent over the last e-fold of r")
+    print("    h        points  max |dr|/r  median |dk_loc|  rms dk_loc  max |dk_loc|  at r      (max outside the window)")
+    for h in sorted(S[ids[0]]["runs"], reverse=True):
+        series = []
+        for mid in ids:
+            D, bR, bL, _, X = MEMBERS[mid]
+            path = next(os.path.join(dr, run_name(D, bR, bL, h, X) + ".npz") for dr in dirs if os.path.exists(os.path.join(dr, run_name(D, bR, bL, h, X) + ".npz")))
+            series.append(kseries(tl.load_run(path)))
+        (ra, ka), (rb, kb) = series
+        w = ra >= ra[-1] / np.e
+        d = np.abs(ka - kb)
+        print(f"    {h:<7g}  {int(w.sum()):6d}  {np.max(np.abs(ra - rb) / ra):.1e}    {np.median(d[w]):.1e}        {np.sqrt(np.mean(d[w] ** 2)):.1e}    {np.max(d[w]):.1e}   {ra[w][np.argmax(d[w])]:6.1f}    {np.max(d[~w]):.1e}")
 
 
 def main():
@@ -581,6 +600,8 @@ def main():
         analyze(reduced_suite(cache), RED_SPL, RED_PAR)
     elif cmd == "noise":
         chk_noise(stored_suite(runs), runs)
+        if not MUT:
+            partners(stored_suite(runs), runs)
     bad = [c for c, ok in results if ok is False]
     print(f"\n{sum(1 for _, ok in results if ok)} of {sum(1 for _, ok in results if ok is not None)} checks pass; failing: {bad}")
     if cmd == "mutate" or (cmd == "noise" and MUT):
