@@ -1518,6 +1518,28 @@ and abstracts.value:hair` and the other lists were screened by title and abstrac
 citers of IW94 or BCH, the Smarr formula in the dimension-two literature. WebSearch was not used. A statement worded without
 the words used in the queries would be missed. Text addressed to an AI agent: Q5, none.
 
+#### Coordinator's review (#312)
+
+Read: the saved design (raw `DESIGN.md`, 14:08 UTC, before the code of the symbolic part and before the runs of record at
+14:43), the entries, the checks and the diff. The files are those the task names. The coordinator added dated updates beside the
+four *(unverified)* marks this section resolves (`c1_off_s.md` twice, `static_c1.md`, `static_c1_members.md`).
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`), into raw
+`I312-negative-mass-sprite2/mac_review` (`run_review.sh` there), 15 s: `derive` 14 of 14, `planted` 2 of 2 and `quotes` 3 of 3
+(against the sources as fetched on the sprite), all with the sprite's verdicts. `derive --mutate=m_noN` fails S4, S4a and S5.
+
+Remarks.
+- The identity 4π f = −κΦ is *checked symbolically* for one choice of Θ and Q, Iyer–Wald's (62) with the scalar part and their
+  (64), with δξ = 0. Their (43) and (59) ambiguities are not examined.
+- The first-law reading is checked against Iyer–Wald's Theorem 6.1 and Wald (1993), not against Bardeen–Carter–Hawking, which
+  could not be fetched. What is said of BCH is second-hand and marked so.
+- Ding et al.'s printed (C9) disagrees with their own (C4) by the amounts D1 prints. This is recorded as a discrepancy in the
+  published text and changes nothing in #301.
+- 5 of 15 mutations fire exactly the declared set. The other ten also fire checks that share their code, and every one fires its
+  main check. P1 does not test Θ, because ξ·Θ vanishes on the Schwarzschild mass variation; S1, S3, S4, S5 and P2 do.
+- The sources (PDFs and TeX) are not kept in negative-mass-raw. `papers/SOURCES.tsv` there lists each file with its URL and
+  sha256, so `quotes --src=` can be rerun after fetching them.
+
 ## Multiple zeta values (relations through weight 8)
 
 Used by #378 for the 127 multiple zeta values of weight ≤ 8 as polynomials in ζ(2), ζ(3), ζ(5), ζ(7), ζ(5, 3), by exact
