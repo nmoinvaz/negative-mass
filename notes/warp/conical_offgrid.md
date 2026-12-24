@@ -493,3 +493,37 @@ is compared by the amended tolerances only.
 **Order of work and the gate.** Controls, then the B references, then the amended method on the six records at both tolerances, then a post of the
 cost (the mean of the six, times 126). The 126 go on only when that estimate is under about 24 h on one process. The labels of the amended
 method are a second set beside the undetermined labels of the run of record in the report.
+
+### 12.7 Amendment to 12.6, before any run on the six (2026-12-24)
+
+Found while writing the controls and the follower. Each item changes or reads a declaration of 12.6; nothing else in 12.6 changes.
+
+- *Stage rank.* The shift `− [side at the last accepted state is 0] + [side at the stage is 0]` is applied only when κ at the stage and κ at
+  the last accepted state have different signs, and only when both far sides are defined (else the step is halved, and a step below
+  1e-9 max(distance, d₀) is `undetermined`). 12.6 applies it at every stage. Without a change of the sign of κ the far root keeps its side, so the
+  shift is 0 where both sides are defined, and it is undefined where the root is not far at one of the states. The amendment makes it 0 there.
+- *Growth rule.* The halving of a step in which |F″| grows by more than a factor of 2 is applied to steps that change the sign of κ
+  only. Its purpose in 12.6 is to separate a crossing at finite F″ from a vertical contact, and a vertical contact is a change of the
+  sign of κ with |F″| growing without bound.
+- *Start.* The root nearest the flow's F″ must be within 0.1 of its distance to the nearest other root (root-based ratio, `start_ratio`).
+  The ratio of its distance to F″ over F″'s distance to the other roots is recorded as `start_ratio_x0`.
+- *e2.* The cubic of e1 depends on η only, so x₅ − x₄ = 0 at every step and the gap bound cannot flag it. Without a mark the run's
+  smallest relative gap at an accepted state is 1.6e-5 (at η = 2.0000165, t = 1 − 1.7e-5), well above the floor, and the next step passes t = 1. e2 is run with a landing mark at t = 1: the roots at the
+  mark are a double root, the relative gap is 0, and the floor labels the record `undetermined` ("near-double root"). The
+  pass criterion is as declared. The run without the mark is printed as an observation and is not a control. `bound-off` passes through the mark and
+  fails e2. The step-error part of the bound (10 |x₅ − x₄| ≤ g) is not exercised by a planted control. It acts on the real records.
+- *e3.* The planted regular crossing of b1 does not exist. For G = η/(2F) + A + Bκ, dκ/dη = 2FB (κ − κ*) with κ* = (η − 2FA)/(2FB) > 0, so a solution
+  going down relaxes up to κ*, and the planted start of b1 (κ < 0 above η_c) goes from κ < 0 to κ > 0 at η_c. e3 uses the planted equation of
+  F′ = η/(2F) + D + Bκ, D = 1, B = 10, in the cubic N_p built as in b1 (`planted_flow_system(co, B0="10", D="1")`). It starts at η = 1.5 and κ = 1e-3, continues
+  to η = 1.4, and κ passes through 0 once, 4.7089e-4 below the start, at F″ = 21.003. The roots of the cubic are 21.370 (followed), −30.171 and −5189.1 at the start. At the
+  crossing the far root has gone to 2.6e31 and passes to the positive side, so the followed rank goes 2 → 1. Truth: mpmath's Taylor integrator (`odefun`, 30 digits) of F′ = G(η, F), which uses no cubic and no root. Pass
+  criterion: one crossing recorded; its η within 1e-9 of the truth and F″ there within 1e-9 relative; F, F′ and F″ at η = 1.4 within 1e-9 relative to max(|truth|, 1); the label `ETASTOP`
+  as the direct integration of F′ = G (DP5, 1e-14) gives. The end is η = 1.4 and not η → 0 for two reasons. The second-order system amplifies the step error in the direction
+  off the curve F′ = G: at rtol 1e-12 the end-state error is 1.5e-11 at η = 1.4, 5e-10 at 1.3 and 1.6e-5 at 1.0. And another root of the planted cubic crosses the followed one between η = 0.35 and 0.25 (the cubic has the planted factor, so a crossing is generic) and
+  then becomes a complex pair: rank continuity ended COMPLEX there when run to η = 1e-6. That is a property of the planted cubic and not of the record's. The rule of 12.1 labels e3 `a3->0` transversal, as
+  in 12.6.
+- *Mutation `far-off`.* The stage-rank shift of the far root is dropped. It targets e3, so that the check of the shift can fail. e3 then ends `TINYSTEP` after 69 accepted and 54 rejected steps.
+- *Relative gap at F″ = 0.* The relative gap of the followed root divides by the largest modulus when the root is exactly 0 (the followed root of e2 is 0 at t = 2).
+
+The controls run as `python3 conical_kappa_ends.py --controls` (a1 … e3) and the follower's mutations as `--controls --mutate=rank-off`, `--mutate=bound-off` and
+`--mutate=far-off` (they run section e only). `--mutations` runs all nine mutations of 12.2 and 12.6, each on its own target sections, and exits 0 when each fires.
