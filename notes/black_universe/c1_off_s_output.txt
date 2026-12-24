@@ -1,0 +1,92 @@
+$ c1_off_s.py derive
+[pass] S1: d_V Phi = d_U Phi = 0 on the linearized system: the three evolution equations and both constraints eliminate dr_VV, dr_UU, dr_VU; the member's r_PiPi, F_PiPi, phi_PiPi and F_Pi (constraint against evolution) from its own equations; every coefficient of the jet reduces to 0  (nonzero coefficients: d_V 0, d_U 0)
+[pass] S2: Phi of the pure gauge L_xi(member), xi(V), eta(U) arbitrary (dF != 0): reduces to 0  (residual 0)
+[pass] S3: chart form of #232: Phi = (r/b)[dr_p + f_p dr + r_p df + eps r phi_p dphi] + r (Q/Q') dr_sigma  (residual 0)
+[pass] S4: slice form: r (V dr_V + U dr_U) = r (s dr' + w n) on V = w + s, U = w - s; at w = 0 the coefficient a = r (Pi F' - 1) is #259's mu P - mu_s  (residual 0)
+4 of 4 derive checks pass (1 s)
+
+$ c1_off_s.py check
+[pass] K0: background relation of S1 on the member at 10 points of the Kruskal chart (F_Pi from constraint against evolution equation), relative  (8.67e-15)
+[pass] K1: exact static mass mode (dL = 1, c1 = 1/2) on slices V + U = 2 w, w = -1, -0.45, -0.25, -0.1, 0.1, 0.25, 0.45, 1, 2.5, 94 points s: Phi = -1/2 (the slice form with the w n term)  (max |Phi + 1/2| 1.23e-12; bar 1e-09)
+[pass] K2: exact pure gauge L_xi(member) (xi(V), eta(U) with dF != 0) at 21 points on slices w = -0.6, -0.15, 0.15, 0.4, 1.5: |Phi| / largest term  (1.30e-09; bar 1e-08)
+[pass] K3: chart coefficients of linear.bg against the Kruskal chart's (jetsK) at 40 points of #232's chart through the horizon and the interior, relative  (3.19e-15)
+[pass] K4: exact mode (amp 2e-3, c1 = 1e-3) as ray data through #232's solver, Richardson of h = 0.005, 0.0025: c1 from Phi at the five points, over the lattice, and the horizon fit, relative; error ratio at the last halving  (five points 8.78e-11, lattice 9.27e-11, fit 8.42e-12; raw errors 1.72e-09, 4.31e-10, 1.08e-10, ratio 4.00)
+[pass] P1: #232 class L (pulse amp 1e-3): c1 from Phi at the five points (1,3.5), (3.5,1), (3.5,3.5), (2,4), (5,3) equals the horizon fit; Richardson of h = 0.005, 0.0025  (max |c1pt - c1fit| 2.15e-12 (bar 1e-09); fit -9.41e-13; raw errors 7.26e-08, 1.81e-08, 4.53e-09, ratio 4.00)
+[pass] P2: #232 class G (pulse amp 1e-3): c1 from Phi at the five points (1,3.5), (3.5,1), (3.5,3.5), (2,4), (5,3) equals the horizon fit; Richardson of h = 0.005, 0.0025  (max |c1pt - c1fit| 1.77e-12 (bar 1e-09); fit -5.71e-13; raw errors 5.88e-08, 1.47e-08, 3.67e-09, ratio 4.00)
+[pass] P3: corner classes (c1 != 0) of #232: c1 from Phi at the five points against the horizon fit, relative to |c1|  (A0: c1 fit 3.0349284e-04, five points 3.68e-08, lattice 4.42e-08; A1R: c1 fit -1.5707963e-03, five points 1.34e-08, lattice 1.83e-08; A1L: c1 fit 1.5707963e-03, five points 5.08e-09, lattice 6.10e-09)
+[pass] P4: lattice of 59 points (p = 1..6, sigma = 2..20: static region, horizon node, interior): Phi against the horizon fit, absolute 1e-09 for the pulses L, G, R, relative 1e-06 for A0, A1R, A1L  (L: max |c1pt - c1fit| 2.15e-12 over 59 points; G: max |c1pt - c1fit| 1.77e-12 over 59 points; R: max |c1pt - c1fit| 1.48e-12 over 59 points; A0: 4.42e-08 relative; A1R: 1.83e-08 relative; A1L: 6.10e-09 relative)
+[pass] C1: the control that drops the normal-derivative terms fails: on every slice w of the exact mode (>= 1e-3 at its worst s), on the gauge solution (>= 1e-3 of the largest term at every point), and at >= 3 of the five points of L and of G (>= 1000 x the bar; the term is small where the pulse is absent)  (mode: on every slice w the control misses by >= 3.97e-02 at its worst s; gauge: min |Phi_noN|/term 2.02e-02; L: control misses by 8.07e-03, 3.78e-13, 3.72e-01, 3.11e-02, 5.24e-01 (4 of 5 >= 1e-06); G: control misses by 8.07e-03, 3.34e-03, 3.29e-01, 3.11e-02, 1.17e-02 (5 of 5 >= 1e-06))
+10 of 10 checks pass (3 s)
+
+$ c1_off_s.py table
+# five points: c1 = -Phi against the horizon fit (Richardson of h = 0.005, 0.0025)
+class L: c1 fit -9.411003603e-13, c2 fit -1.0404810e-04
+  (p, sigma) = (1, 3.5)  w = 1.2088  c1 from Phi -2.640329903e-13  |c1pt - c1fit| 6.77e-13  control -8.072e-03
+  (p, sigma) = (3.5, 1)  w = 11.4777  c1 from Phi -1.577209249e-20  |c1pt - c1fit| 9.41e-13  control -5.632e-13
+  (p, sigma) = (3.5, 3.5)  w = 11.6596  c1 from Phi -1.001339564e-12  |c1pt - c1fit| 6.02e-14  control -3.722e-01
+  (p, sigma) = (2, 4)  w = 3.0131  c1 from Phi 2.780330400e-13  |c1pt - c1fit| 1.22e-12  control -3.110e-02
+  (p, sigma) = (5, 3)  w = 45.0462  c1 from Phi 1.209983358e-12  |c1pt - c1fit| 2.15e-12  control -5.237e-01
+  lattice: max |c1pt - c1fit| 2.15e-12 over 59 points; raw five-point errors at h = 0.01, 0.005, 0.0025: 7.26e-08, 1.81e-08, 4.53e-09
+class G: c1 fit -5.708067889e-13, c2 fit -1.0404810e-04
+  (p, sigma) = (1, 3.5)  w = 1.2088  c1 from Phi -2.639339846e-13  |c1pt - c1fit| 3.07e-13  control -8.072e-03
+  (p, sigma) = (3.5, 1)  w = 11.4777  c1 from Phi -9.345817983e-13  |c1pt - c1fit| 3.64e-13  control 3.339e-03
+  (p, sigma) = (3.5, 3.5)  w = 11.6596  c1 from Phi -2.109029025e-12  |c1pt - c1fit| 1.54e-12  control -3.286e-01
+  (p, sigma) = (2, 4)  w = 3.0131  c1 from Phi 2.707543933e-13  |c1pt - c1fit| 8.42e-13  control -3.110e-02
+  (p, sigma) = (5, 3)  w = 45.0462  c1 from Phi 1.197540415e-12  |c1pt - c1fit| 1.77e-12  control 1.171e-02
+  lattice: max |c1pt - c1fit| 1.77e-12 over 59 points; raw five-point errors at h = 0.01, 0.005, 0.0025: 5.88e-08, 1.47e-08, 3.67e-09
+class R: c1 fit 3.713457528e-13, c2 fit -1.0648965e-14
+  (p, sigma) = (1, 3.5)  w = 1.2088  c1 from Phi -4.758555246e-21  |c1pt - c1fit| 3.71e-13  control -8.698e-16
+  (p, sigma) = (3.5, 1)  w = 11.4777  c1 from Phi -9.349180365e-13  |c1pt - c1fit| 1.31e-12  control 3.339e-03
+  (p, sigma) = (3.5, 3.5)  w = 11.6596  c1 from Phi -1.107491856e-12  |c1pt - c1fit| 1.48e-12  control 4.358e-02
+  (p, sigma) = (2, 4)  w = 3.0131  c1 from Phi -7.199990246e-15  |c1pt - c1fit| 3.79e-13  control -1.684e-07
+  (p, sigma) = (5, 3)  w = 45.0462  c1 from Phi -1.148527887e-14  |c1pt - c1fit| 3.83e-13  control 5.354e-01
+  lattice: max |c1pt - c1fit| 1.48e-12 over 59 points; raw five-point errors at h = 0.01, 0.005, 0.0025: 1.37e-08, 3.44e-09, 8.58e-10
+class A0: c1 fit 3.034928390e-04, c2 fit 9.5897432e-04
+  (p, sigma) = (1, 3.5)  w = 1.2088  c1 from Phi 3.034928278e-04  |c1pt - c1fit| 1.11e-11  control 1.177e-02
+  (p, sigma) = (3.5, 1)  w = 11.4777  c1 from Phi 3.034928278e-04  |c1pt - c1fit| 1.11e-11  control 4.387e-02
+  (p, sigma) = (3.5, 3.5)  w = 11.6596  c1 from Phi 3.034928278e-04  |c1pt - c1fit| 1.12e-11  control 2.261e+00
+  (p, sigma) = (2, 4)  w = 3.0131  c1 from Phi 3.034928278e-04  |c1pt - c1fit| 1.12e-11  control 1.484e-01
+  (p, sigma) = (5, 3)  w = 45.0462  c1 from Phi 3.034928279e-04  |c1pt - c1fit| 1.11e-11  control 9.259e+00
+  lattice: max |c1pt - c1fit| 1.34e-11 over 59 points; raw five-point errors at h = 0.01, 0.005, 0.0025: 2.35e-07, 5.88e-08, 1.47e-08
+class A1R: c1 fit -1.570796306e-03, c2 fit 1.5707963e-03
+  (p, sigma) = (1, 3.5)  w = 1.2088  c1 from Phi -1.570796327e-03  |c1pt - c1fit| 2.09e-11  control 4.308e-03
+  (p, sigma) = (3.5, 1)  w = 11.4777  c1 from Phi -1.570796327e-03  |c1pt - c1fit| 2.10e-11  control 1.320e-01
+  (p, sigma) = (3.5, 3.5)  w = 11.6596  c1 from Phi -1.570796327e-03  |c1pt - c1fit| 2.10e-11  control 3.809e+00
+  (p, sigma) = (2, 4)  w = 3.0131  c1 from Phi -1.570796327e-03  |c1pt - c1fit| 2.09e-11  control 1.217e-01
+  (p, sigma) = (5, 3)  w = 45.0462  c1 from Phi -1.570796327e-03  |c1pt - c1fit| 2.11e-11  control 1.909e+01
+  lattice: max |c1pt - c1fit| 2.87e-11 over 59 points; raw five-point errors at h = 0.01, 0.005, 0.0025: 4.52e-07, 1.13e-07, 2.82e-08
+class A1L: c1 fit 1.570796335e-03, c2 fit 8.9660477e-04
+  (p, sigma) = (1, 3.5)  w = 1.2088  c1 from Phi 1.570796327e-03  |c1pt - c1fit| 7.93e-12  control 2.358e-02
+  (p, sigma) = (3.5, 1)  w = 11.4777  c1 from Phi 1.570796327e-03  |c1pt - c1fit| 7.93e-12  control 2.836e-02
+  (p, sigma) = (3.5, 3.5)  w = 11.6596  c1 from Phi 1.570796327e-03  |c1pt - c1fit| 7.93e-12  control 1.747e+00
+  (p, sigma) = (2, 4)  w = 3.0131  c1 from Phi 1.570796327e-03  |c1pt - c1fit| 7.95e-12  control 2.112e-01
+  (p, sigma) = (5, 3)  w = 45.0462  c1 from Phi 1.570796327e-03  |c1pt - c1fit| 7.98e-12  control 4.856e+00
+  lattice: max |c1pt - c1fit| 9.57e-12 over 59 points; raw five-point errors at h = 0.01, 0.005, 0.0025: 1.58e-07, 3.95e-08, 9.87e-09
+mode (amp 2e-3, c1 = 1e-3): five points 8.78e-11, lattice 9.27e-11, fit 8.42e-12 relative; raw errors 1.72e-09, 4.31e-10, 1.08e-10
+exact mode on slices: max |Phi + 1/2| 1.23e-12 over 94 points; control: smallest over w of the largest deviation over s 3.97e-02
+  w =  -1.00: max |Phi + 1/2| 4.26e-13, control, largest |Phi_noN + 1/2| over s 3.88e+00
+  w =  -0.45: max |Phi + 1/2| 5.54e-13, control, largest |Phi_noN + 1/2| over s 3.48e+00
+  w =  -0.25: max |Phi + 1/2| 2.86e-13, control, largest |Phi_noN + 1/2| over s 2.65e-01
+  w =  -0.10: max |Phi + 1/2| 3.79e-13, control, largest |Phi_noN + 1/2| over s 3.97e-02
+  w =   0.10: max |Phi + 1/2| 3.79e-13, control, largest |Phi_noN + 1/2| over s 3.97e-02
+  w =   0.25: max |Phi + 1/2| 3.00e-13, control, largest |Phi_noN + 1/2| over s 2.65e-01
+  w =   0.45: max |Phi + 1/2| 5.40e-13, control, largest |Phi_noN + 1/2| over s 3.48e+00
+  w =   1.00: max |Phi + 1/2| 4.12e-13, control, largest |Phi_noN + 1/2| over s 3.88e+00
+  w =   2.50: max |Phi + 1/2| 1.23e-12, control, largest |Phi_noN + 1/2| over s 2.79e+00
+
+$ c1_off_s.py mutations RUNS
+ok   s_alpha: fired S1 S2 S4; declared S1 S2 S4
+ok   s_gam: fired S1 S2; declared S1 S2
+ok   s_zeta: fired S1 S2; declared S1 S2
+ok   s_noN: fired S1 S2 S4; declared S1 S2 S4
+ok   s_gsign: fired S2; declared S2
+ok   s_tanh: fired S3; declared S3
+ok   n_noN: fired K1 K2 K4 P1 P2 P3 P4; declared K1 K2 K4 P1 P2 P3 P4
+ok   n_noF: fired K1 K2 K4 P1 P2 P3 P4; declared K1 K2 K4 P1 P2 P3 P4
+ok   n_nophi: fired K1 K2 K4 P1 P2 P3 P4; declared K1 K2 K4 P1 P2 P3 P4
+ok   n_alpha: fired K1 K2 K4 P1 P2 P3 P4; declared K1 K2 K4 P1 P2 P3 P4
+ok   n_gam: fired K1 K2 K4 P1 P2 P3 P4; declared K1 K2 K4 P1 P2 P3 P4
+ok   n_tanh: fired K3 K4 P1 P2 P3 P4; declared K3 K4 P1 P2 P3 P4
+ok   n_scale: fired K1 K4 P3 P4; declared K1 K4 P3 P4
+ok   n_bgrel: fired K0; declared K0
+14 of 14 fired sets equal the declared ones
