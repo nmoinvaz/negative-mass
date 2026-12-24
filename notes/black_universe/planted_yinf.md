@@ -2,7 +2,7 @@
 
 Code [planted_yinf.py](planted_yinf.py). Builds on #322 ([remainder.md](remainder.md), `remainder.py`, read-only imports), #302 ([horizon_basis.md](horizon_basis.md)), #262 ([cminus1_mode.md](cminus1_mode.md)) and #248
 ([horizon_sector.md](horizon_sector.md)). Raw output: negative-mass-raw `I336-dh170/`. Python 3.14.10, numpy 2.5.4, scipy 1.18.1, sympy 1.14.0, numba 0.68.1 (`~/Source/negative-mass-venv314/bin/python`).
-Status words: *checked symbolically*, *numerical evidence*. This section is the design, written and committed before any run of record; it says nothing is new.
+Status words: *checked symbolically*, *numerical evidence*. Sec. 1 is the design, written and committed before any run of record; Sec. 2 the results. Nothing here is claimed as new.
 
 ## 1. Design (fixed before the runs of record)
 
@@ -115,4 +115,93 @@ The numbers of the E, C and S rows are from development runs of each mutation (`
 The pilot is h = 0.0003125 of `inf`, timed, under `systemd-run --user -p RuntimeMaxSec=7200` (stop condition: 2 h of wall, about 20 × the expected time, or a non-finite value in the readout). Up to 2 processes
 while the 1-minute load average of the machine is ≤ 18, 1 above it; `OMP_NUM_THREADS=1`. The readouts (npz) stay in the local cache; raw folder `I336-dh170` holds logs, readout series and the figure.
 
-Results follow in Sec. 2 after the runs.
+## 2. Results (numerical evidence)
+
+Machine dh170-fedora, one or two processes at `nice -n 19`. Raw folder `I336-dh170/` of negative-mass-raw (commit 8444013a9): logs, `table.txt`, series, the figure `graph.svg` and its script. The check and the mutations ran at commit e86801b7; output of record [planted_yinf_output.txt](planted_yinf_output.txt).
+Commands, from `notes/black_universe` with `CACHE` a directory for the readouts (the nine evolutions take about 45 min):
+
+```
+~/Source/negative-mass-venv314/bin/python planted_yinf.py warm --cache=CACHE
+~/Source/negative-mass-venv314/bin/python planted_yinf.py check --cache=CACHE
+~/Source/negative-mass-venv314/bin/python planted_yinf.py check --mutate=NAME --cache=CACHE
+~/Source/negative-mass-venv314/bin/python planted_yinf.py table --cache=CACHE
+```
+
+### 2.1 Checks of record
+
+`check` exits 0, 13 of 13 pass (214 s from the stored readouts). The values are those of the development runs of Sec. 1.
+
+| id | value | bar |
+|---|---|---|
+| E0, E1 | V spread 1.3e-17; residuals 6.1e-11 (Y_ref), 6.3e-10 (Y_b), 6.2e-10 (Y_∞) | 1e-12; 2e-9 |
+| C0 | 1.1e-12 | 1e-10 |
+| C1 | max \|dJ\| 4.2e-13, \|dI₀\| 1.1e-14 | 1e-11; 1e-12 |
+| C2 | ≤ 1.2e-8 | 1e-6 |
+| C3 | ≤ 4.1e-9 | 1e-6 |
+| S1 | ≤ 3.0e-10 | 1e-8 |
+| C4 | 8.3e-13 | 1e-9 |
+| A3 | 2.2e-9 | 1e-8 |
+
+### 2.2 The readings
+
+#322's reading (Richardson of h = 0.000625, 0.0003125; fit of Y_rem/R over V ∈ [8, 24]) at the three Π. c₂/amp − 1 = −1.5e-10 for Y_∞ and α = 1.00000 at every Π; for Y_b, c₁/amp = −4.5e-10 and c₂/amp = +4.9e-10.
+
+| | Π = −0.1 | Π = 0.5 | Π = 1 |
+|---|---|---|---|
+| ρ | −0.3114 | +0.6819 | +1.0000 |
+| Y_∞: a/c₂ | +0.296064 | −0.573712 | −0.732706 |
+| closed form −J/I₀ | +0.296062 | −0.573712 | −0.732706 |
+| difference | +2.2e-6 | +1.3e-9 | +1.2e-10 |
+| pair change (h = 0.00125, 0.000625) | −3.3e-5 | −2.0e-8 | −1.7e-9 |
+| Y_b: a/amp | −0.300484 | +0.582262 | +0.743626 |
+| closed form J | −0.300475 | +0.582262 | +0.743626 |
+| difference | −9.1e-6 | −8.4e-9 | −1.1e-9 |
+| Y_b: b/amp | +2.1e-4 | +1.8e-7 | +1.5e-8 |
+| Y_ref (planted zero): Richardson floor | 2.2e-6 | 2.4e-9 | 4.2e-10 |
+
+Verdict at 1e-3 (A1, A2): passed at all three Π and both data. The largest difference is 9.1e-6 (Y_b, Π = −0.1), 110 times under the bar. For comparison, #322 found 4.3e-4 at worst in smooth data, about 190 times the largest Y_∞ difference here.
+
+Raw readings (no Richardson) at h = 0.00125, 0.000625, 0.0003125 fall by 3.97 to 4.00 per halving at every Π where the first error of the pair is ≥ 1e-4 (A4, h² convergence); the planted zero Y_ref falls by 3.98 to 4.00 (A0).
+
+| item | Π | h = 0.00125 | h = 0.000625 | h = 0.0003125 |
+|---|---|---|---|---|
+| Y_∞ | −0.1 | 1.56e-2 | 3.93e-3 | 9.85e-4 |
+| Y_∞ | 0.5 | 1.13e-4 | 2.82e-5 | 7.04e-6 |
+| Y_∞ | 1 | 2.03e-5 | 5.07e-6 | 1.27e-6 |
+| Y_b | −0.1 | 7.32e-2 | 1.84e-2 | 4.61e-3 |
+| Y_b | 0.5 | 8.37e-4 | 2.09e-4 | 5.24e-5 |
+| Y_b | 1 | 1.77e-4 | 4.41e-5 | 1.10e-5 |
+
+The bar of 1e-3 is on the Richardson reading, as fixed in Sec. 1.5. At Π = −0.1 the raw error of Y_b at the finest h (4.6e-3) is above it. [graph.svg](https://github.com/nmoinvaz/negative-mass-raw/blob/main/I336-dh170/graph.svg) in the raw folder shows both panels.
+
+### 2.3 Mutations
+
+Each mutation was run once on the data or the readouts of record. All eight mutated `check` runs exit 1. `planted_yinf.py mutations RAW mut_` compares the fired sets with the declared ones of Sec. 1.6.
+
+| mutation | fired | declared | equal | effect (design value in Sec. 1.6) |
+|---|---|---|---|---|
+| `h_sign` | E1, C2, C3, S1 | same | yes | E1 1.94e1 (1.94e1); S1 2.1e-1 (2.1e-1) |
+| `g_drop` | E1, C2, C3 | same | yes | E1 3.21 (3.21) |
+| `xi_off` | C0, C2, C3 | same | yes | C0 1.04e2 (1.04e2) |
+| `dF_off` | C2, C3 | same | yes | C2 2.9e-2, 2.5e-2 (2.9e-2, 2.5e-2); C3 3.9e-1 (3.9e-1) |
+| `I0_off` | C4, A1, A3, A4 | same | yes | ΔQ −2.9e-3, +5.7e-3, +7.3e-3 (2.9e-3, 5.7e-3, 7.3e-3); C4 3.9e-1 |
+| `J_sign` | A1, A2, A4 | same | yes | ΔQ 0.592, 1.147, 1.465 (same) |
+| `pi_off` | A1, A2, A3, A4 | A1, A2, A4 | **no** | ΔQ +1.8e-2, −1.2e-2, −9.6e-3 (1.8e-2, 1.2e-2, 9.6e-3); A3 also fires |
+| `c2_sign` | A0, A1, A4 | same | yes | ΔQ +2.00 at every Π (2) |
+
+`I0_off` re-evolved Y_∞ with 1.01 I₀ at the three h; its data still solve the system (E1, C2, C3 pass), and only the readings and the linearity against the true I₀ fail.
+
+### 2.4 Discrepancies
+
+1. **`pi_off` also fires A3** (max 6.5e1 over amp; the unmutated 2.2e-9). Sec. 1.6 said A3 does not change. The 5% shift of the read point leaves the 8-point interpolation stencil at the smallest V, so the Lagrange weights grow as (shift/h)⁷ and amplify the 1e-9 differences that the unmutated A3 passes with. The deviations grow as h falls (1.6e-3, 3.3e-1, 6.5e1 at Π = 2 for h = 0.00125, 0.000625, 0.0003125) and are largest at V < 1.1 (`a3diag_pi_off.py`, `a3diag_pi_off.txt` in the raw folder). Nothing in the data or the unmutated reading is affected. The declared set is left as written.
+2. **A harness error in the first attempt of record.** The check reported A4 as failed although every ratio was 3.97 to 4.00. `check()` marks a detail string that matches a non-finite value (`nan`, `inf`) as failed, and the label began "inf Pi −0.1". The labels now read "Yinf" and "Yb" (commit e86801b7). The first attempt was stopped by process id and its logs discarded; all logs of record come from e86801b7. No threshold or declared set changed. The same collision had appeared once in development, for E1.
+
+### 2.5 Cost
+
+Marches (s) at h = 0.00125, 0.000625, 0.0003125: Y_ref 39, 144, 572; Y_b 38, 145, 562; Y_∞ 34, 150, 570. The data build adds 18, 37, 79 s. The whole set of nine evolutions took about 45 min of process time; the `I0_off` run another 16 min. Nothing was stopped by a condition, and the pilot (Y_∞, finest h, 646 s) finished well inside its limit.
+
+### 2.6 What this shows and what it does not
+
+- A rate-κ remainder that is an exact solution of the linear system, evolved by #322's marcher from ray data on (0.05, 24, −2, 0.06), is read back by #322's fit as a/c₂ = Y_∞/Y_ref − 1 at Π = −0.1, 0.5, 1 to 2.2e-6 at worst, with h² convergence of the raw readings. This is *numerical evidence* at those three Π and one amplitude (amp = 1e-3, linear regime).
+- The data builder and the prediction share J and I₀ (C1 checks the builder's J against `remainder.closed_form` to 4e-13). What is tested is the data construction through the gauge vector, the evolution and the reading, not the closed form itself. The evolution is linear to 2.2e-9 (A3).
+- The result does not say why #322's smooth data differ from −J/I₀ by up to 4.3e-4; it says the reading recovers a planted rate-κ solution to 2.2e-6.
