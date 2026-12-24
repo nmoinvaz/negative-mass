@@ -216,6 +216,7 @@ W² → the Ellis value as c → 0⁺.* And for the [ABCKY23] entry: *polar ℓ 
 - ℓ = 1, 2 only; ℓ ≥ 3 not run. The static region ρ > ρ_h only; the Kantowski–Sachs region and formation from collapse are not touched. Members of this family and potential only, at the listed values of c.
 - The M-AdS wormholes: radial modes only. Their polar modes (which need a gravitational AdS boundary condition) are not computed. W above 24 per b and below 0.01 are not searched.
 - The ranges: W in [0.01, 8] (polar), [0.01, 24] (M-AdS). The count is not an argument-principle count and no rigorous bound.
+- Complex W is counted in #242 (`polar_complex.md`): no zero in Re W in [0.01, 8], |Im W| ≤ 8 at the 20 members, l = 1 and 2; that note finds 12 zeros, not 23, under the `L_sign` control above (Sec. 2.4 there).
 
 ## Reproduce
 
