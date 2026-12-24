@@ -254,3 +254,32 @@ polar_mads.py limit ELL; polar_mads.py limitdiag ELL; polar_mads.py limitreal EL
 
 [ABCKY23], [BCK18], [BKZ12], [BF06]: as in `polar.md`. No other source was used; the AdS/CFT reading of the boundary conditions (sources fixed up to diffeomorphisms and Weyl rescaling) was derived here and checked
 against the Lie derivative; it was not compared with a published treatment.
+
+## Coordinator's review (#243)
+
+- **Scope.** The branch adds this note, `polar_mads.py` and its output, and one pointer line at the end of `polar.md`
+  §4. `polar.py` and `polar_derive.py` are imported unchanged. The design was saved at 23:52 UTC as `DESIGN.md`, before
+  the runs of record. §0.5 was saved before those runs; §0.6 was written after the limit check failed and is marked so.
+- **Rerun on the Mac** (`OMP_NUM_THREADS=1`, nice 10): `derive` (E1–E6, 26 min) and `check` (N1–N4) pass, with the stored
+  verdicts. `count 1 1.0 --res=R1` gives the root W = 1.0861722716746138 against the stored 1.0861722716746136.
+  `derive --mutate=kappa` fails E6a and E6b, as stored. Raw: `I243-negative-mass-sprite2/mac_review`.
+- **The first criterion was ill-posed**, in the issue, not in the work. A reflecting AdS end has normal modes, not
+  quasinormal modes. As c → 0⁺ the AdS end recedes, but the determinant's zeros need not approach the Ellis
+  quasinormal modes. L5, the real-W limit, added after the failure with its rule fixed before it ran, is the planted
+  case that applies. No threshold was moved.
+- **The ℓ = 1 growing mode** at c = 0.03 … 10 is the main result. It rests on three things this work does not check
+  independently:
+  - the derived AdS condition (E5, E6), conditional on reading Dirichlet as sources fixed up to boundary diffeomorphisms
+    and Weyl rescaling;
+  - the standard quantization of the scalar;
+  - that the root's solution is not the gauge solution g. The AdS kept space contains g, and S6 does not remove the gauge
+    direction at ℓ = 1. The determinant vanishes on g only near W ≈ 1e-7 (§3.3), so the root at W ~ 1 is probably
+    physical, but no gauge-invariant check of it was made.
+
+  `ads_flip` moves the root (0.4622 to 0.3643) but does not remove it. The Chebyshev check S6 confirms the rate only to
+  1–3 % and only at c ≥ 0.2. All three are filed as a follow-up.
+- **Other disclosures.** `report` exits 1, because the declared 1e-6 on |D| at the W = 0.01 probes is not met for ℓ = 1,
+  c ≥ 0.2. `ads_flip` and `rmax` do not change the counts. The S6 rule was changed after `L_sign` left it silent, and the
+  first outputs are kept. `polar.py`'s random start frame and `find_roots`' triple count are added to #666.
+- **Status.** The counts are *numerical evidence* on real W in [0.01, 24] per b. The ℓ = 1 mode is *conditional* on the
+  AdS condition and the quantization named above. E1–E6 are *checked symbolically*.
