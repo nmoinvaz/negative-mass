@@ -16,6 +16,8 @@ and the 20 records drawn for the 1e-14 runs of 12.8 (subset b), as markdown or a
 and the records of subset (a) of 12.8 in the rows of the rtol 1e-12 pass, and the first crossings of the two tolerances compared (each fires on its mutation: --mutate=bound, no-cross, edge, near for --subset-a and --mutate=shift for --first-cross):
   python3 conical_kappa_ends_rtolcheck.py --subset-a ROWS_1E12.jsonl
   python3 conical_kappa_ends_rtolcheck.py --first-cross ROWS_A.jsonl,ROWS_B.jsonl
+and the F_inf = 2 records of the rtol 1e-12 pass against the F_inf = -2 records at -C, the mirror (F, F', F'') -> (-F, -F', -F'') at the same eta (--mutate=mirror shifts one value, --mutate=count one count):
+  python3 conical_kappa_ends_rtolcheck.py --mirror ROWS_1E12.jsonl
 and the runs of one or more records side by side (each run prints a RESULT line), with the runs whose ends agree within END_TOL grouped:
   python3 conical_kappa_ends_rtolcheck.py --compare OUT1.txt,OUT2.txt,... > rtol_compare.md
 """
@@ -180,6 +182,50 @@ def first_cross_table(paths):
     return miss
 
 
+MIRROR_DIGITS = 12
+MIRROR_COUNTS = ("acc", "rej", "complex", "bound_rej")
+MIRROR_FIELDS = (
+    ("run", "eta_end", 1), ("run", "kappa_end", 1), ("run", "eta_e", 1), ("run", "F_end", -1), ("run", "g_end", -1), ("run", "x_end", -1), ("run", "F_e", -1),
+    ("cross", "eta", 1), ("cross", "eta_secant", 1), ("cross", "below", 1), ("cross", "F", -1), ("cross", "g", -1), ("cross", "x", -1),
+    ("row", "xstar", 1), ("row", "eta_kappa", 1), ("row", "kz", 1), ("row", "ratio", 1), ("row", "F2_ratio", 1), ("row", "yinf", -1), ("row", "F2", -1),
+)
+
+
+def mirror_table(path, rtol="1e-12"):
+    """each (2, C) record of the rows against (-2, -C): the step counts equal, and every value equal or opposite in sign to MIRROR_DIGITS digits (12.8).  Returns the number of misses"""
+    mpm = ke.mp()
+    mpm.mp.dps = 30
+    rows = ke.read_rows([path])
+    pairs = [(k, (-k[0], -k[1])) for k in sorted(rows) if k[0] == 2.0 and (-k[0], -k[1]) in rows]
+    print(f"F_inf = 2 records against F_inf = -2 at -C, rtol {rtol}; {len(pairs)} pairs; bar: the step counts equal and every value equal (or opposite in sign) to {MIRROR_DIGITS} digits\n")
+    print("| C | counts (acc, rej, complex, bound_rej) | values compared | exact | fewest digits | at | verdict |")
+    print("|---|---|---|---|---|---|---|")
+    miss = 0
+    for ka, kb in pairs:
+        ra, rb = rows[ka], rows[kb]
+        oa, ob = (r["amended"]["runs"][rtol] for r in (ra, rb))
+        if MUTATE == "mirror":
+            oa = dict(oa, F_end=mpm.nstr(mpm.mpf(oa["F_end"]) * (1 + mpm.mpf("1e-6")), 20))
+        if MUTATE == "count":
+            oa = dict(oa, acc=oa["acc"] + 1)
+        eq = all(oa[k] == ob[k] for k in MIRROR_COUNTS)
+        digs = []
+        for grp, name, sign in MIRROR_FIELDS:
+            va, vb = ((oa, ob) if grp == "run" else (ra, rb) if grp == "row" else (oa["cross"][0], ob["cross"][0]))
+            if va.get(name) is None or vb.get(name) is None:
+                continue
+            x, y = mpm.mpf(va[name]), sign * mpm.mpf(vb[name])
+            digs.append((name, mpm.inf if x == y else -mpm.log10(abs(x - y) / max(abs(x), abs(y)))))
+        worst = min(digs, key=lambda d: d[1])
+        n_exact = sum(1 for _, d in digs if d == mpm.inf)
+        ok = eq and worst[1] >= MIRROR_DIGITS
+        miss += not ok
+        wd = "exact" if worst[1] == mpm.inf else f"{float(worst[1]):.1f}"
+        print(f"| {ka[1]:g} | {'equal' if eq else 'DIFFER'} ({oa['acc']}, {oa['rej']}, {oa['complex']}, {oa['bound_rej']}) | {len(digs)} | {n_exact} | {wd} | {worst[0] if worst[1] != mpm.inf else '-'} | {'mirror' if ok else 'MISS'} |")
+    print(f"\n{len(pairs)} pairs, {miss} misses")
+    return miss
+
+
 def bar(rows_path, refdir):
     """the agreement bar of 12.6 for the six: the first crossing of kappa = 0 of each amended tolerance against the B reference's Hermite zero (BAR_REL of the distance),
     then the events beyond the crossing at the two tolerances"""
@@ -225,6 +271,8 @@ def main(argv):
         return 0
     if argv[0] == "--first-cross":
         return 1 if first_cross_table([p for p in argv[1].split(",") if p]) else 0
+    if argv[0] == "--mirror":
+        return 1 if mirror_table(argv[1]) else 0
     if argv[0] == "--subset":
         print(",".join(f"{fi:g}:{c:g}" for _, fi, c in subset_b()) if "--only" in argv else subset_text())
         return 0
