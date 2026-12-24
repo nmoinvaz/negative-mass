@@ -15,7 +15,8 @@ spread are over the variants that finished. On resume it is rerun only when CAP_
 --mutate=nocap ignores CAP_S, the control of the cap (#114). The script exits 0 when every row is printed.
 Each VARIANTS entry carries same_rm, whether its r_m equals the base's. The spread of a row is over the finished
 variants with same_rm, and the script exits 1 before any row if the tags differ from the r_m of the built problems
-(within RM_TOL). After the rows it prints D of every variant at every gamma, with its tag.
+(within RM_TOL). After the rows it prints D of every variant at every gamma, with its tag, in indented lines that a
+reader of the rows (lines starting gamma=) skips.
 --replay evaluates nothing: it exits 2, without touching the partial file, if a task is left, and otherwise prints
 from it. --mutate=notag selects the spread's variants by the name rule 'phi_cut' not in the name (#353), which leaves
 the base out.
@@ -214,7 +215,7 @@ def main():
         for k in VARIANTS:
             d = f"{res[(k, g)][0]:+.12e}" if (k, g) in res else "not completed"
             tag = 'yes' if VARIANTS[k]['same_rm'] else 'no'
-            print(f"gamma={g:8.3g}  {k:38s}  same_rm={tag:3s}  D={d}", flush=True)
+            print(f"  gamma={g:8.3g}  {k:38s}  same_rm={tag:3s}  D={d}", flush=True)
     return 0
 
 
