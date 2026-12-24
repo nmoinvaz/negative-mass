@@ -304,10 +304,21 @@ pub fn gate_star(cfg: &bvp::StarCfg, r: &cont::FamRow, thr: f64) -> (bool, Strin
         Ok(family::scan(&prep.radial::<DD>(30, 1.232595164407831e-30), &grid, 40.0).vals)
     };
     let (d1, d2) = (vals(cfg, &r.info), vals(&cfg2, &i2));
+    let mut dump = String::new();
     let (g3, ng, sign_eq, max_rel, err) = match (d1, d2) {
         (Ok(a), Ok(b)) => {
             let sign_eq = a.iter().zip(&b).all(|(x, y)| (x.1 < 0.0) == (y.1 < 0.0));
             let max_rel = a.iter().zip(&b).map(|(x, y)| (x.1 - y.1).abs() / x.1.abs().max(y.1.abs())).fold(0.0, f64::max);
+            if !(sign_eq && max_rel <= 1e-12) {
+                let col = |f: &dyn Fn(usize) -> f64| (0..a.len()).map(|i| format!("\"{:e}\"", f(i))).collect::<Vec<_>>().join(",");
+                dump = format!(
+                    "\n{{\"cmd\":\"gate_d\",\"alpha_c\":{},\"s2\":[{}],\"d1\":[{}],\"d2\":[{}]}}",
+                    r.alpha_c,
+                    col(&|i| a[i].0),
+                    col(&|i| a[i].1),
+                    col(&|i| b[i].1)
+                );
+            }
             (sign_eq && max_rel <= 1e-12, a.len(), sign_eq, max_rel, String::new())
         }
         (a, b) => (false, 0, false, f64::NAN, format!("{:?} {:?}", a.err(), b.err())),
@@ -316,8 +327,8 @@ pub fn gate_star(cfg: &bvp::StarCfg, r: &cont::FamRow, thr: f64) -> (bool, Strin
     (
         pass,
         format!(
-            "{{\"cmd\":\"gate\",\"alpha_c\":{},\"pass\":{},\"G1\":{{\"fnorm\":{:e},\"pass\":{}}},\"G2\":{{\"fnorm2\":{:e},\"rel_omega\":{:e},\"rel_N\":{:e},\"rel_M\":{:e},\"r_t2\":{:.2},\"pass\":{}}},\"G3\":{{\"ngrid\":{},\"signs_equal\":{},\"max_rel\":{:e},\"pass\":{},\"err\":\"{}\"}}}}",
-            r.alpha_c, pass, fnorm, g1, fnorm2, rw, rn, rm, i2.r_t, g2, ng, sign_eq, max_rel, g3, err.replace('"', "'")
+            "{{\"cmd\":\"gate\",\"alpha_c\":{},\"pass\":{},\"G1\":{{\"fnorm\":{:e},\"pass\":{}}},\"G2\":{{\"fnorm2\":{:e},\"rel_omega\":{:e},\"rel_N\":{:e},\"rel_M\":{:e},\"r_t2\":{:.2},\"pass\":{}}},\"G3\":{{\"ngrid\":{},\"signs_equal\":{},\"max_rel\":{:e},\"pass\":{},\"err\":\"{}\"}}}}{}",
+            r.alpha_c, pass, fnorm, g1, fnorm2, rw, rn, rm, i2.r_t, g2, ng, sign_eq, max_rel, g3, err.replace('"', "'"), dump
         ),
     )
 }
