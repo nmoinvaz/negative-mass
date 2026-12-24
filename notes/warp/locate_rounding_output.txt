@@ -1,0 +1,494 @@
+# locate_rounding_output.txt: made by make_output.sh from negative-mass-raw I252-negative-mass-sprite1 (the logs named below)
+
+## 1. #206 reproduced (run_01, run_02, compare_206.py)
+test result: ok. 9 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 90.98s
+exit 0
+default grid: right 2340 wrong 30 (note: 2340 and 30); grid of #191: 2202 30 (note: 2202 and 30)
+cells compared: 9 rows; differences: 0
+compare_206.py exit 0
+
+## 2. planted checks P1 to P5, the planted cells, controls_fire (run_15) and the mutations (run_16, run_mutations.sh)
+test a3_planted_cells_obey_the_rule ... ok
+test a2_null_series_are_unresolved ... ok
+test p1_noise_free_weak_series_are_right ... ok
+test p2_series_match_the_closed_form ... ok
+test p3_generator_is_standard_normal ... ok
+test p4_noise_reaches_the_series ... ok
+test p5_rate_rule_on_planted_pairs ... ok
+test rounding_sweep ... ignored
+test controls_fire ... ok
+test result: ok. 8 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 2.25s
+mutate=shift-s test=p1_noise_free_weak_series_are_right exit=101  [0 unknown-name panics]
+mutate=shift-s test=p2_series_match_the_closed_form exit=101  [0 unknown-name panics]
+mutate=shift-s test=a3_planted_cells_obey_the_rule exit=101  [0 unknown-name panics]
+mutate=flip-sign test=p1_noise_free_weak_series_are_right exit=101  [0 unknown-name panics]
+mutate=flip-sign test=p2_series_match_the_closed_form exit=101  [0 unknown-name panics]
+mutate=flip-sign test=a3_planted_cells_obey_the_rule exit=101  [0 unknown-name panics]
+mutate=shrink-bar test=a3_planted_cells_obey_the_rule exit=101  [0 unknown-name panics]
+mutate=loose-bar test=a2_null_series_are_unresolved exit=101  [0 unknown-name panics]
+mutate=xi-scaled test=p3_generator_is_standard_normal exit=101  [0 unknown-name panics]
+mutate=drop-noise test=p4_noise_reaches_the_series exit=101  [0 unknown-name panics]
+mutate=rate-loose test=p5_rate_rule_on_planted_pairs exit=101  [0 unknown-name panics]
+unmutated test=p1_noise_free_weak_series_are_right exit=0
+unmutated test=p2_series_match_the_closed_form exit=0
+unmutated test=p3_generator_is_standard_normal exit=0
+unmutated test=p4_noise_reaches_the_series exit=0
+unmutated test=p5_rate_rule_on_planted_pairs exit=0
+unmutated test=a3_planted_cells_obey_the_rule exit=0
+unmutated test=a2_null_series_are_unresolved exit=0
+unmutated test=controls_fire exit=0
+
+## 3. the sweep of record (run_06, 3 shards of the 288 cells): assemble.py
+exit 101 exit 0 exit 101 
+# series lane col | unresolved right wrong none | resolved | rate (100 wrong <= 1 resolved)
+W1p F64 z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W1p F64 j0  delta=2.22e-16 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1p F64 j2  delta=2.22e-14 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1p F64 j4  delta=2.22e-12 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1p F64 j6  delta=2.22e-10 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1p F64 j8  delta=2.22e-08 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1p F64 a   delta=1.00e-10 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1p F64 s6  delta=1.00e-06 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W1p F64 s4  delta=1.00e-04 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W1p F64 s2  delta=1.00e-02 | unres   3 right  97 wrong   0 none   0 | resolved  97 | ok (stress) wrong seeds []
+W1p Dd  z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W1p Dd  j0  delta=4.93e-32 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1p Dd  j2  delta=4.93e-30 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1p Dd  j4  delta=4.93e-28 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1p Dd  j6  delta=4.93e-26 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1p Dd  j8  delta=4.93e-24 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1p Dd  a   delta=1.00e-19 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1p Dd  s6  delta=1.00e-06 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W1p Dd  s4  delta=1.00e-04 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W1p Dd  s2  delta=1.00e-02 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W1p Qd  z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W1p Qd  j0  delta=2.43e-63 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1p Qd  j2  delta=2.43e-61 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1p Qd  j4  delta=2.43e-59 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (gated) wrong seeds [97]
+W1p Qd  j6  delta=2.43e-57 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (gated) wrong seeds [97]
+W1p Qd  j8  delta=2.43e-55 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (gated) wrong seeds [97]
+W1p Qd  a   delta=1.00e-38 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (gated) wrong seeds [97]
+W1p Qd  s6  delta=1.00e-06 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (stress) wrong seeds [97]
+W1p Qd  s4  delta=1.00e-04 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (stress) wrong seeds [97]
+W1p Qd  s2  delta=1.00e-02 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W1d F64 z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W1d F64 j0  delta=2.22e-16 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d F64 j2  delta=2.22e-14 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d F64 j4  delta=2.22e-12 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d F64 j6  delta=2.22e-10 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d F64 j8  delta=2.22e-08 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d F64 a   delta=1.00e-10 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d F64 s6  delta=1.00e-06 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W1d F64 s4  delta=1.00e-04 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W1d F64 s2  delta=1.00e-02 | unres   2 right  98 wrong   0 none   0 | resolved  98 | ok (stress) wrong seeds []
+W1d Dd  z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W1d Dd  j0  delta=4.93e-32 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d Dd  j2  delta=4.93e-30 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d Dd  j4  delta=4.93e-28 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d Dd  j6  delta=4.93e-26 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d Dd  j8  delta=4.93e-24 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d Dd  a   delta=1.00e-19 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d Dd  s6  delta=1.00e-06 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W1d Dd  s4  delta=1.00e-04 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W1d Dd  s2  delta=1.00e-02 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W1d Qd  z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W1d Qd  j0  delta=2.43e-63 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d Qd  j2  delta=2.43e-61 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d Qd  j4  delta=2.43e-59 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d Qd  j6  delta=2.43e-57 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d Qd  j8  delta=2.43e-55 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d Qd  a   delta=1.00e-38 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W1d Qd  s6  delta=1.00e-06 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W1d Qd  s4  delta=1.00e-04 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W1d Qd  s2  delta=1.00e-02 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W2p F64 z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W2p F64 j0  delta=2.22e-16 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p F64 j2  delta=2.22e-14 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p F64 j4  delta=2.22e-12 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p F64 j6  delta=2.22e-10 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p F64 j8  delta=2.22e-08 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p F64 a   delta=1.00e-10 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p F64 s6  delta=1.00e-06 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W2p F64 s4  delta=1.00e-04 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W2p F64 s2  delta=1.00e-02 | unres   5 right  95 wrong   0 none   0 | resolved  95 | ok (stress) wrong seeds []
+W2p Dd  z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W2p Dd  j0  delta=4.93e-32 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p Dd  j2  delta=4.93e-30 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p Dd  j4  delta=4.93e-28 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p Dd  j6  delta=4.93e-26 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p Dd  j8  delta=4.93e-24 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p Dd  a   delta=1.00e-19 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p Dd  s6  delta=1.00e-06 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W2p Dd  s4  delta=1.00e-04 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W2p Dd  s2  delta=1.00e-02 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W2p Qd  z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W2p Qd  j0  delta=2.43e-63 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p Qd  j2  delta=2.43e-61 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p Qd  j4  delta=2.43e-59 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p Qd  j6  delta=2.43e-57 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p Qd  j8  delta=2.43e-55 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p Qd  a   delta=1.00e-38 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2p Qd  s6  delta=1.00e-06 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W2p Qd  s4  delta=1.00e-04 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W2p Qd  s2  delta=1.00e-02 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W2d F64 z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W2d F64 j0  delta=2.22e-16 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d F64 j2  delta=2.22e-14 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d F64 j4  delta=2.22e-12 | unres   0 right  98 wrong   2 none   0 | resolved 100 | FAIL (gated) wrong seeds [19, 37]
+W2d F64 j6  delta=2.22e-10 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d F64 j8  delta=2.22e-08 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d F64 a   delta=1.00e-10 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d F64 s6  delta=1.00e-06 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W2d F64 s4  delta=1.00e-04 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (stress) wrong seeds [2]
+W2d F64 s2  delta=1.00e-02 | unres   1 right  99 wrong   0 none   0 | resolved  99 | ok (stress) wrong seeds []
+W2d Dd  z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W2d Dd  j0  delta=4.93e-32 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d Dd  j2  delta=4.93e-30 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d Dd  j4  delta=4.93e-28 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d Dd  j6  delta=4.93e-26 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d Dd  j8  delta=4.93e-24 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d Dd  a   delta=1.00e-19 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d Dd  s6  delta=1.00e-06 | unres   0 right  97 wrong   3 none   0 | resolved 100 | FAIL (stress) wrong seeds [33, 42, 83]
+W2d Dd  s4  delta=1.00e-04 | unres   0 right  97 wrong   3 none   0 | resolved 100 | FAIL (stress) wrong seeds [53, 77, 86]
+W2d Dd  s2  delta=1.00e-02 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W2d Qd  z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W2d Qd  j0  delta=2.43e-63 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d Qd  j2  delta=2.43e-61 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d Qd  j4  delta=2.43e-59 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d Qd  j6  delta=2.43e-57 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d Qd  j8  delta=2.43e-55 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d Qd  a   delta=1.00e-38 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W2d Qd  s6  delta=1.00e-06 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (stress) wrong seeds [95]
+W2d Qd  s4  delta=1.00e-04 | unres   0 right  95 wrong   5 none   0 | resolved 100 | FAIL (stress) wrong seeds [18, 52, 56, 62, 63]
+W2d Qd  s2  delta=1.00e-02 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W3p F64 z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W3p F64 j0  delta=2.22e-16 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3p F64 j2  delta=2.22e-14 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3p F64 j4  delta=2.22e-12 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (gated) wrong seeds [58]
+W3p F64 j6  delta=2.22e-10 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (gated) wrong seeds [58]
+W3p F64 j8  delta=2.22e-08 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (gated) wrong seeds [58]
+W3p F64 a   delta=1.00e-10 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (gated) wrong seeds [58]
+W3p F64 s6  delta=1.00e-06 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (stress) wrong seeds [58]
+W3p F64 s4  delta=1.00e-04 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (stress) wrong seeds [58]
+W3p F64 s2  delta=1.00e-02 | unres   1 right  99 wrong   0 none   0 | resolved  99 | ok (stress) wrong seeds []
+W3p Dd  z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W3p Dd  j0  delta=4.93e-32 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3p Dd  j2  delta=4.93e-30 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3p Dd  j4  delta=4.93e-28 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3p Dd  j6  delta=4.93e-26 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3p Dd  j8  delta=4.93e-24 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3p Dd  a   delta=1.00e-19 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3p Dd  s6  delta=1.00e-06 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W3p Dd  s4  delta=1.00e-04 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W3p Dd  s2  delta=1.00e-02 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W3p Qd  z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W3p Qd  j0  delta=2.43e-63 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3p Qd  j2  delta=2.43e-61 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3p Qd  j4  delta=2.43e-59 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3p Qd  j6  delta=2.43e-57 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3p Qd  j8  delta=2.43e-55 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3p Qd  a   delta=1.00e-38 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3p Qd  s6  delta=1.00e-06 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W3p Qd  s4  delta=1.00e-04 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W3p Qd  s2  delta=1.00e-02 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W3d F64 z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W3d F64 j0  delta=2.22e-16 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d F64 j2  delta=2.22e-14 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d F64 j4  delta=2.22e-12 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d F64 j6  delta=2.22e-10 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d F64 j8  delta=2.22e-08 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d F64 a   delta=1.00e-10 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d F64 s6  delta=1.00e-06 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W3d F64 s4  delta=1.00e-04 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (stress) wrong seeds [73]
+W3d F64 s2  delta=1.00e-02 | unres   2 right  98 wrong   0 none   0 | resolved  98 | ok (stress) wrong seeds []
+W3d Dd  z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W3d Dd  j0  delta=4.93e-32 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d Dd  j2  delta=4.93e-30 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d Dd  j4  delta=4.93e-28 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d Dd  j6  delta=4.93e-26 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d Dd  j8  delta=4.93e-24 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d Dd  a   delta=1.00e-19 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d Dd  s6  delta=1.00e-06 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W3d Dd  s4  delta=1.00e-04 | unres   0 right  98 wrong   2 none   0 | resolved 100 | FAIL (stress) wrong seeds [61, 96]
+W3d Dd  s2  delta=1.00e-02 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W3d Qd  z   delta=0.00e+00 | unres   0 right   1 wrong   0 none   0 | resolved   1 | ok (baseline) wrong seeds []
+W3d Qd  j0  delta=2.43e-63 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d Qd  j2  delta=2.43e-61 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d Qd  j4  delta=2.43e-59 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d Qd  j6  delta=2.43e-57 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d Qd  j8  delta=2.43e-55 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d Qd  a   delta=1.00e-38 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (gated) wrong seeds []
+W3d Qd  s6  delta=1.00e-06 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+W3d Qd  s4  delta=1.00e-04 | unres   0 right  99 wrong   1 none   0 | resolved 100 | ok (stress) wrong seeds [14]
+W3d Qd  s2  delta=1.00e-02 | unres   0 right 100 wrong   0 none   0 | resolved 100 | ok (stress) wrong seeds []
+E1  F64 j0  delta=2.22e-16 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  F64 j2  delta=2.22e-14 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  F64 j4  delta=2.22e-12 | unres  99 right   0 wrong   1 none   0 | resolved   1 | FAIL (gated) wrong seeds [73]
+E1  F64 j6  delta=2.22e-10 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  F64 j8  delta=2.22e-08 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  F64 a   delta=1.00e-10 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  F64 s6  delta=1.00e-06 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E1  F64 s4  delta=1.00e-04 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E1  F64 s2  delta=1.00e-02 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E1  Dd  j0  delta=4.93e-32 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  Dd  j2  delta=4.93e-30 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  Dd  j4  delta=4.93e-28 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  Dd  j6  delta=4.93e-26 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  Dd  j8  delta=4.93e-24 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  Dd  a   delta=1.00e-19 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  Dd  s6  delta=1.00e-06 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E1  Dd  s4  delta=1.00e-04 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E1  Dd  s2  delta=1.00e-02 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E1  Qd  j0  delta=2.43e-63 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  Qd  j2  delta=2.43e-61 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  Qd  j4  delta=2.43e-59 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  Qd  j6  delta=2.43e-57 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  Qd  j8  delta=2.43e-55 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  Qd  a   delta=1.00e-38 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E1  Qd  s6  delta=1.00e-06 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E1  Qd  s4  delta=1.00e-04 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E1  Qd  s2  delta=1.00e-02 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E2  F64 j0  delta=2.22e-16 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  F64 j2  delta=2.22e-14 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  F64 j4  delta=2.22e-12 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  F64 j6  delta=2.22e-10 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  F64 j8  delta=2.22e-08 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  F64 a   delta=1.00e-10 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  F64 s6  delta=1.00e-06 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E2  F64 s4  delta=1.00e-04 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E2  F64 s2  delta=1.00e-02 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E2  Dd  j0  delta=4.93e-32 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  Dd  j2  delta=4.93e-30 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  Dd  j4  delta=4.93e-28 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  Dd  j6  delta=4.93e-26 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  Dd  j8  delta=4.93e-24 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  Dd  a   delta=1.00e-19 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  Dd  s6  delta=1.00e-06 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E2  Dd  s4  delta=1.00e-04 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E2  Dd  s2  delta=1.00e-02 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E2  Qd  j0  delta=2.43e-63 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  Qd  j2  delta=2.43e-61 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  Qd  j4  delta=2.43e-59 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  Qd  j6  delta=2.43e-57 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  Qd  j8  delta=2.43e-55 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  Qd  a   delta=1.00e-38 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E2  Qd  s6  delta=1.00e-06 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E2  Qd  s4  delta=1.00e-04 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E2  Qd  s2  delta=1.00e-02 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E3  F64 j0  delta=2.22e-16 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  F64 j2  delta=2.22e-14 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  F64 j4  delta=2.22e-12 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  F64 j6  delta=2.22e-10 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  F64 j8  delta=2.22e-08 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  F64 a   delta=1.00e-10 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  F64 s6  delta=1.00e-06 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E3  F64 s4  delta=1.00e-04 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E3  F64 s2  delta=1.00e-02 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E3  Dd  j0  delta=4.93e-32 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  Dd  j2  delta=4.93e-30 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  Dd  j4  delta=4.93e-28 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  Dd  j6  delta=4.93e-26 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  Dd  j8  delta=4.93e-24 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  Dd  a   delta=1.00e-19 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  Dd  s6  delta=1.00e-06 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E3  Dd  s4  delta=1.00e-04 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E3  Dd  s2  delta=1.00e-02 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E3  Qd  j0  delta=2.43e-63 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  Qd  j2  delta=2.43e-61 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  Qd  j4  delta=2.43e-59 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  Qd  j6  delta=2.43e-57 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  Qd  j8  delta=2.43e-55 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  Qd  a   delta=1.00e-38 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+E3  Qd  s6  delta=1.00e-06 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E3  Qd  s4  delta=1.00e-04 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+E3  Qd  s2  delta=1.00e-02 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+N0  F64 j0  delta=2.22e-16 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  F64 j2  delta=2.22e-14 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  F64 j4  delta=2.22e-12 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  F64 j6  delta=2.22e-10 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  F64 j8  delta=2.22e-08 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  F64 a   delta=1.00e-10 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  F64 s6  delta=1.00e-06 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+N0  F64 s4  delta=1.00e-04 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+N0  F64 s2  delta=1.00e-02 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+N0  Dd  j0  delta=4.93e-32 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  Dd  j2  delta=4.93e-30 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  Dd  j4  delta=4.93e-28 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  Dd  j6  delta=4.93e-26 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  Dd  j8  delta=4.93e-24 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  Dd  a   delta=1.00e-19 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  Dd  s6  delta=1.00e-06 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+N0  Dd  s4  delta=1.00e-04 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+N0  Dd  s2  delta=1.00e-02 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+N0  Qd  j0  delta=2.43e-63 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  Qd  j2  delta=2.43e-61 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  Qd  j4  delta=2.43e-59 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  Qd  j6  delta=2.43e-57 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  Qd  j8  delta=2.43e-55 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  Qd  a   delta=1.00e-38 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (gated) wrong seeds []
+N0  Qd  s6  delta=1.00e-06 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+N0  Qd  s4  delta=1.00e-04 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+N0  Qd  s2  delta=1.00e-02 | unres 100 right   0 wrong   0 none   0 | resolved   0 | ok (stress) wrong seeds []
+
+# pooled over the gated columns of a row: resolved, wrong (rule: 100 wrong <= resolved)
+W1p F64 resolved  600 wrong   0 pooled ok; cell rule holds up to column a
+W1p Dd  resolved  600 wrong   0 pooled ok; cell rule holds up to column a
+W1p Qd  resolved  600 wrong   4 pooled ok; cell rule holds up to column a
+W1d F64 resolved  600 wrong   0 pooled ok; cell rule holds up to column a
+W1d Dd  resolved  600 wrong   0 pooled ok; cell rule holds up to column a
+W1d Qd  resolved  600 wrong   0 pooled ok; cell rule holds up to column a
+W2p F64 resolved  600 wrong   0 pooled ok; cell rule holds up to column a
+W2p Dd  resolved  600 wrong   0 pooled ok; cell rule holds up to column a
+W2p Qd  resolved  600 wrong   0 pooled ok; cell rule holds up to column a
+W2d F64 resolved  600 wrong   2 pooled ok; cell rule holds up to column j2
+W2d Dd  resolved  600 wrong   0 pooled ok; cell rule holds up to column a
+W2d Qd  resolved  600 wrong   0 pooled ok; cell rule holds up to column a
+W3p F64 resolved  600 wrong   4 pooled ok; cell rule holds up to column a
+W3p Dd  resolved  600 wrong   0 pooled ok; cell rule holds up to column a
+W3p Qd  resolved  600 wrong   0 pooled ok; cell rule holds up to column a
+W3d F64 resolved  600 wrong   0 pooled ok; cell rule holds up to column a
+W3d Dd  resolved  600 wrong   0 pooled ok; cell rule holds up to column a
+W3d Qd  resolved  600 wrong   0 pooled ok; cell rule holds up to column a
+E1  F64 resolved    1 wrong   1 pooled FAIL; cell rule holds up to column j2
+E1  Dd  resolved    0 wrong   0 pooled ok; cell rule holds up to column a
+E1  Qd  resolved    0 wrong   0 pooled ok; cell rule holds up to column a
+E2  F64 resolved    0 wrong   0 pooled ok; cell rule holds up to column a
+E2  Dd  resolved    0 wrong   0 pooled ok; cell rule holds up to column a
+E2  Qd  resolved    0 wrong   0 pooled ok; cell rule holds up to column a
+E3  F64 resolved    0 wrong   0 pooled ok; cell rule holds up to column a
+E3  Dd  resolved    0 wrong   0 pooled ok; cell rule holds up to column a
+E3  Qd  resolved    0 wrong   0 pooled ok; cell rule holds up to column a
+N0  F64 resolved    0 wrong   0 pooled ok; cell rule holds up to column a
+N0  Dd  resolved    0 wrong   0 pooled ok; cell rule holds up to column a
+N0  Qd  resolved    0 wrong   0 pooled ok; cell rule holds up to column a
+all gated cells: resolved 10801 wrong 11 pooled ok
+
+verdict: NOT MET
+  A2 W2d F64 j4: wrong 2 of resolved 100
+  A2 E1 F64 j4: wrong 1 of resolved 1
+assemble.py exit 1
+
+## 3b. assemble.py controls (run_13): a planted worse cell, a dropped cell, counts that do not sum
+record logs: exit 1
+mutant planted_wrong: exit 1
+  A2 W1d F64 j2: wrong 5 of resolved 100
+  A2 W2d F64 j4: wrong 2 of resolved 100
+  A2 E1 F64 j4: wrong 1 of resolved 1
+mutant dropped: exit 1
+  A1 missing cell ('N0', 'Qd', 'j4')
+  A2 W2d F64 j4: wrong 2 of resolved 100
+  A2 E1 F64 j4: wrong 1 of resolved 1
+mutant badsum: exit 1
+  A1 counts of ('W3p', 'Dd', 'j6') sum to 103
+  A2 W2d F64 j4: wrong 2 of resolved 100
+  A2 E1 F64 j4: wrong 1 of resolved 1
+
+## 3c. the confidently wrong results of the record's gated columns: err of s / bar of s (an error of NaN: no truth)
+W1p Qd  j6  seed  97 Real Ratio first 24 degree 1 err_s 1.406e-58 bar_s 5.043e-59 err/bar 2.79 bar_alpha 6e-57 radius 1.25
+W2d F64 j4  seed  19 Real ThreeTerm first 21 degree 2 err_s 3.159e-08 bar_s 1.867e-08 err/bar 1.69 bar_alpha 2.53e-06 radius 0.8
+W2d F64 j4  seed  37 Real ThreeTerm first 21 degree 2 err_s 3.455e-08 bar_s 9.233e-09 err/bar 3.74 bar_alpha 1.32e-06 radius 0.8
+W3p F64 j4  seed  58 Real ThreeTerm first  6 degree 2 err_s 8.390e-12 bar_s 8.026e-12 err/bar 1.05 bar_alpha 5.53e-10 radius 1
+W3p F64 a   seed  58 Real ThreeTerm first  6 degree 2 err_s 3.778e-10 bar_s 3.619e-10 err/bar 1.04 bar_alpha 2.49e-08 radius 1
+W1p Qd  j8  seed  97 Real Ratio first 24 degree 1 err_s 1.406e-56 bar_s 5.043e-57 err/bar 2.79 bar_alpha 6e-55 radius 1.25
+W3p F64 j6  seed  58 Real ThreeTerm first  6 degree 2 err_s 8.389e-10 bar_s 8.036e-10 err/bar 1.04 bar_alpha 5.54e-08 radius 1
+W1p Qd  j4  seed  97 Real Ratio first 24 degree 1 err_s 1.406e-60 bar_s 5.048e-61 err/bar 2.79 bar_alpha 6e-59 radius 1.25
+W1p Qd  a   seed  97 Real Ratio first 24 degree 1 err_s 5.785e-40 bar_s 2.075e-40 err/bar 2.79 bar_alpha 2.47e-38 radius 1.25
+W3p F64 j8  seed  58 Real ThreeTerm first  6 degree 2 err_s 8.389e-08 bar_s 8.035e-08 err/bar 1.04 bar_alpha 5.54e-06 radius 1
+E1  F64 j4  seed  73 Real ThreeTerm first  6 degree 9 err_s nan bar_s 4.476e-03 err/bar nan bar_alpha 63.8 radius 0.09142
+
+## 4. D1: 1000 more seeds (101 ... 1100): run_08 (f64), run_09 (double-double), run_10 (quad-double, column a only)
+exit 101 exit 101 exit 0 
+# D1: per (series, lane): over the gated columns, resolved, wrong, distinct wrong seeds, columns breaking 100 wrong <= resolved
+W1p F64 seeds 1000/cell cols 6 resolved  6000 wrong   4 distinct wrong seeds   4 max wrong in a cell  4 (j4) breaking []
+W1p Dd  seeds 1000/cell cols 6 resolved  6000 wrong  21 distinct wrong seeds   9 max wrong in a cell  9 (j4) breaking []
+W1p Qd  seeds 1000/cell cols 1 resolved  1000 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (a) breaking []
+W1d F64 seeds 1000/cell cols 6 resolved  6000 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (j0) breaking []
+W1d Dd  seeds 1000/cell cols 6 resolved  6000 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (j0) breaking []
+W1d Qd  seeds 1000/cell cols 1 resolved  1000 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (a) breaking []
+W2p F64 seeds 1000/cell cols 6 resolved  6000 wrong  20 distinct wrong seeds   8 max wrong in a cell  8 (j2) breaking []
+W2p Dd  seeds 1000/cell cols 6 resolved  6000 wrong  17 distinct wrong seeds   6 max wrong in a cell  5 (j2) breaking []
+W2p Qd  seeds 1000/cell cols 1 resolved  1000 wrong   1 distinct wrong seeds   1 max wrong in a cell  1 (a) breaking []
+W2d F64 seeds 1000/cell cols 6 resolved  6000 wrong  11 distinct wrong seeds  11 max wrong in a cell  9 (j4) breaking []
+W2d Dd  seeds 1000/cell cols 6 resolved  6000 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (j0) breaking []
+W2d Qd  seeds 1000/cell cols 1 resolved  1000 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (a) breaking []
+W3p F64 seeds 1000/cell cols 6 resolved  6000 wrong   5 distinct wrong seeds   1 max wrong in a cell  1 (j2) breaking []
+W3p Dd  seeds 1000/cell cols 6 resolved  6000 wrong  10 distinct wrong seeds   2 max wrong in a cell  2 (j2) breaking []
+W3p Qd  seeds 1000/cell cols 1 resolved  1000 wrong   1 distinct wrong seeds   1 max wrong in a cell  1 (a) breaking []
+W3d F64 seeds 1000/cell cols 6 resolved  6000 wrong   2 distinct wrong seeds   2 max wrong in a cell  1 (j6) breaking []
+W3d Dd  seeds 1000/cell cols 6 resolved  6000 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (j0) breaking []
+W3d Qd  seeds 1000/cell cols 1 resolved  1000 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (a) breaking []
+E1  F64 seeds 1000/cell cols 6 resolved     0 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (j0) breaking []
+E1  Dd  seeds 1000/cell cols 6 resolved     1 wrong   1 distinct wrong seeds   1 max wrong in a cell  1 (j2) breaking ['j2']
+E1  Qd  seeds 1000/cell cols 1 resolved     0 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (a) breaking []
+E2  F64 seeds 1000/cell cols 6 resolved     2 wrong   2 distinct wrong seeds   2 max wrong in a cell  2 (j4) breaking ['j4']
+E2  Dd  seeds 1000/cell cols 6 resolved     0 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (j0) breaking []
+E2  Qd  seeds 1000/cell cols 1 resolved     0 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (a) breaking []
+E3  F64 seeds 1000/cell cols 6 resolved     0 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (j0) breaking []
+E3  Dd  seeds 1000/cell cols 6 resolved     0 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (j0) breaking []
+E3  Qd  seeds 1000/cell cols 1 resolved     0 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (a) breaking []
+N0  F64 seeds 1000/cell cols 6 resolved     0 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (j0) breaking []
+N0  Dd  seeds 1000/cell cols 6 resolved     0 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (j0) breaking []
+N0  Qd  seeds 1000/cell cols 1 resolved     0 wrong   0 distinct wrong seeds   0 max wrong in a cell  0 (a) breaking []
+
+## 4b. D1 per-draw view: a draw (series, lane, seed) counts once however many columns it is wrong in
+F64: 26 distinct wrong draws of 6000 (6 weak series x 1000 seeds): 0.43%
+Dd: 17 distinct wrong draws of 6000 (6 weak series x 1000 seeds): 0.28%
+Qd: 2 distinct wrong draws of 6000 (6 weak series x 1000 seeds): 0.03%
+
+## 4c. D1: every resolved result of a series with no singularity (E1 to E3, N0), all columns of the diagnostic runs
+E2  F64 j4  seed  463 Real ThreeTerm first  6 degree 8 bar_s 7.652e-04 radius 0.05089 bar_s/radius 0.0150 bar_alpha 10.4
+E2  F64 j4  seed 1090 Real ThreeTerm first  6 degree 8 bar_s 2.093e-03 radius 0.04222 bar_s/radius 0.0496 bar_alpha 1.11
+E1  Dd  j2  seed  451 Real ThreeTerm first 12 degree 2 bar_s 3.121e+00 radius 66.14 bar_s/radius 0.0472 bar_alpha 10.7
+
+## 5. D2: delta = 3e-2, 1e-1, 3e-1, 1 (run_11 f64 and double-double, run_12 quad-double): unresolved/right/wrong/none per cell
+exit 0 exit 0 
+# D2: delta, unresolved/right/wrong/none per cell (100 seeds)
+W1p F64 x3e-2: 59/40/1/0 | x1e-1: 97/3/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+W1p Dd  x3e-2: 21/79/0/0 | x1e-1: 89/10/1/0 | x3e-1: 99/0/1/0 | x1e0: 100/0/0/0
+W1p Qd  x3e-2: 3/97/0/0 | x1e-1: 57/42/1/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+W1d F64 x3e-2: 57/43/0/0 | x1e-1: 99/1/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+W1d Dd  x3e-2: 20/80/0/0 | x1e-1: 88/12/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+W1d Qd  x3e-2: 1/98/1/0 | x1e-1: 59/40/1/0 | x3e-1: 99/0/1/0 | x1e0: 100/0/0/0
+W2p F64 x3e-2: 62/38/0/0 | x1e-1: 98/2/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+W2p Dd  x3e-2: 26/74/0/0 | x1e-1: 89/11/0/0 | x3e-1: 98/0/2/0 | x1e0: 100/0/0/0
+W2p Qd  x3e-2: 2/98/0/0 | x1e-1: 57/41/2/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+W2d F64 x3e-2: 53/47/0/0 | x1e-1: 96/4/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+W2d Dd  x3e-2: 19/80/1/0 | x1e-1: 88/11/1/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+W2d Qd  x3e-2: 1/99/0/0 | x1e-1: 65/33/2/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+W3p F64 x3e-2: 59/41/0/0 | x1e-1: 98/2/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+W3p Dd  x3e-2: 19/81/0/0 | x1e-1: 83/17/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+W3p Qd  x3e-2: 1/99/0/0 | x1e-1: 57/40/3/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+W3d F64 x3e-2: 60/39/1/0 | x1e-1: 96/3/1/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+W3d Dd  x3e-2: 16/84/0/0 | x1e-1: 89/11/0/0 | x3e-1: 98/0/2/0 | x1e0: 100/0/0/0
+W3d Qd  x3e-2: 1/99/0/0 | x1e-1: 61/36/3/0 | x3e-1: 99/0/1/0 | x1e0: 100/0/0/0
+E1  F64 x3e-2: 100/0/0/0 | x1e-1: 100/0/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+E1  Dd  x3e-2: 100/0/0/0 | x1e-1: 100/0/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+E1  Qd  x3e-2: 100/0/0/0 | x1e-1: 100/0/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+E2  F64 x3e-2: 100/0/0/0 | x1e-1: 100/0/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+E2  Dd  x3e-2: 100/0/0/0 | x1e-1: 100/0/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+E2  Qd  x3e-2: 100/0/0/0 | x1e-1: 100/0/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+E3  F64 x3e-2: 100/0/0/0 | x1e-1: 100/0/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+E3  Dd  x3e-2: 100/0/0/0 | x1e-1: 100/0/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+E3  Qd  x3e-2: 100/0/0/0 | x1e-1: 100/0/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+N0  F64 x3e-2: 100/0/0/0 | x1e-1: 100/0/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+N0  Dd  x3e-2: 100/0/0/0 | x1e-1: 100/0/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+N0  Qd  x3e-2: 100/0/0/0 | x1e-1: 100/0/0/0 | x3e-1: 100/0/0/0 | x1e0: 100/0/0/0
+
+## 6. final binary on the record's cells (run_17): the same counts
+CELL series=W2d lane=F64 col=j4 seeds=1..100 unresolved=0 right=98 wrong=2 none=0 resolved=100 alpha_covered=98 rate=FAIL med_rel_bar=2.450e-6 med_err=2.718e-8 secs=0.0 wrong_seeds=[19, 37]
+CELL series=W2d lane=F64 col=j8 seeds=1..100 unresolved=0 right=100 wrong=0 none=0 resolved=100 alpha_covered=100 rate=ok med_rel_bar=8.021e-5 med_err=2.194e-6 secs=0.0 wrong_seeds=[]
+CELL series=W3p lane=F64 col=j4 seeds=1..100 unresolved=0 right=99 wrong=1 none=0 resolved=100 alpha_covered=99 rate=ok med_rel_bar=4.136e-12 med_err=3.302e-13 secs=0.0 wrong_seeds=[58]
+CELL series=W3p lane=F64 col=j8 seeds=1..100 unresolved=0 right=99 wrong=1 none=0 resolved=100 alpha_covered=99 rate=ok med_rel_bar=4.136e-8 med_err=3.303e-9 secs=0.0 wrong_seeds=[58]
+CELL series=E1 lane=F64 col=j4 seeds=1..100 unresolved=99 right=0 wrong=1 none=0 resolved=1 alpha_covered=0 rate=FAIL med_rel_bar=2.000e0 med_err=NaN secs=0.0 wrong_seeds=[73]
+CELL series=E1 lane=F64 col=j8 seeds=1..100 unresolved=100 right=0 wrong=0 none=0 resolved=0 alpha_covered=0 rate=ok med_rel_bar=2.014e0 med_err=NaN secs=0.0 wrong_seeds=[]
+
+## 7. fmt and clippy (run_14)
+clippy exit 101
+fmt exit 0
+clippy exit 0
+
+## 8. the chance that a cell of 100 seeds breaks the rule (2 or more wrong of 100) at a wrong rate p
+p = 0.003: chance of 2 or more wrong of 100 = 0.037
+p = 0.0043: chance of 2 or more wrong of 100 = 0.069
+p = 0.009: chance of 2 or more wrong of 100 = 0.227
+p = 0.01: chance of 2 or more wrong of 100 = 0.264
