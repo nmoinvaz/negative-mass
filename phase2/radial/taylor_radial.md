@@ -812,3 +812,38 @@ mutations; Q1b, Q2.
 
 Status words after the runs: *numerical evidence* for sigma_0^2 and for omega_N, omega_M; the rest as measured. Not met is
 stated as not met.
+
+### 12.9 What ran, and the results of record
+
+Binary `taylor_radial.197d08e.native` (native build of the Rust crate at 197d08e), driver `taylor_radial.py` at 87c5ee3, one
+process at `nice -n 19` on dh610-fedora at a load average of 27 to 29 (shared with other projects). Raw output is in
+`negative-mass-raw/I234-dh610`; its README holds amendments A1 to A18, one for every deviation from 12.2 to 12.7, and its
+commit is named in 12.12. The commands are in `run_03_queue.sh`; every number below is a line of `run_03_eig.log` or
+`run_03_q1.log` there.
+
+| Id | Result | Bar | Verdict |
+|---|---|---|---|
+| P-E | planted roots -1.38, 0.11, 1.82 in 8 lanes each: worst absolute error 2.6e-31, lane spread 0 | 1e-24 | met in the dd lane; the qd lane is not done (A13c) |
+| E1, alpha_0 = 2.0 | eigen 1.2843064050839964792996956332157e-02; against the crate's D from the same star 9.69e-27 relative; against 5.6's value 3.3e-30; lane spread 2.5e-31 relative | 1e-18 | met |
+| E1, alpha_0 = 3.0 | eigen 1.8685087477984275426318748602138e-02; against D 1.49e-28; against 5.6's value 1.1e-28; lane spread 2.2e-31 relative | 1e-18 | met |
+| G1, B1, R1 | 8 gauges, start x1.001, far radius x1.5, at both alpha_0: at most 4.0e-33 absolute | 1e-24 (predicted 1e-26) | met |
+| L1 | match node moved one node: 4.0e-33 and 4.0e-33; the 6 e-fold layout: 2.0e-33 and 2.0e-33, **not converged** (residual 8.3e-27 and 3.1e-27, Newton's bar 1e-28) | 1e-24 | met for the match node; the 6 e-fold solve stalls, see below |
+| E2, eps = +1 | omega_N 5.9e-30, omega_M 3.2e-30, qd stars against dd stars (9 each) | 1e-20 | met |
+| E2, eps = -1 | omega_N 8.8e-30, omega_M 2.0e-30 | 1e-20 | met |
+
+*Numerical evidence*, not an enclosure: sigma_0^2 = 1.28430640508399647929969563322e-2 (alpha_0 = 2.0) and
+1.86850874779842754263187486021e-2 (alpha_0 = 3.0) from the eigenvalue solver, which shares the star, J and the regular start
+with the crate (12.3). They agree with the crate's values in 5.6 to 3.3e-30 and 1.1e-28 relative. The omega_N and omega_M of the
+qd stars agree with those of the dd stars to 1e-29. The dd values agree with the table of 5.3 only to 2.5e-23 to 4.8e-23 (informal,
+different stars and a different root finder).
+
+- **The crate's D root at alpha_0 = 2.0 may sit at its noise floor.** The eigen value differs from D's root on the same star by
+  9.69e-27 but from 5.6's value, a different star, by 3.3e-30. D's root-finding ended after 26 evaluations at |D| = 1.8e-31. This
+  is a likely cause, not tested; no run was spent on it.
+- **The 6 e-fold layout stalls.** At 6 e-folds per segment the solve at alpha_0 = 3.0 stops at a residual of 8e-27 (A12); the
+  layout of record is 3 e-folds, as 12.2 allows ("the segments are halved"). L1 therefore compares a converged solve with one
+  that is not, and they still agree to 2e-33. The bar of the residual, 1e-28, is not changed.
+- **Three deviations from 12.2 and 12.4**, each in the raw README: the start carries each 2-plane as an orthonormal frame (A12a),
+  the gauge of a lane whose normalization row is nearly orthogonal is replaced (A13a: at alpha_0 = 2.0 lane 3 uses -0.12 for
+  0.12), and the qd planted lane is not done (A13c). `eigR` scales the far radius by 3/40 so that R1's pair stays a pair (A13b).
+- **Not done**: the qd planted lane, Q1b, Q2 (the qd eigen lane).
