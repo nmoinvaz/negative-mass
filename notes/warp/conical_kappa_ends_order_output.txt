@@ -1,0 +1,112 @@
+rows 126, with an a3->0 end and stored crate starts 123
+
+1. hardest record F_inf=1.5 C=1e+08: d0 2.200e-27, 100 d0 = 2.23249e-25 below the crossing, end 2.61421e-14 below it; start state ['1.118032830725175', '1.4999991368595342:6.710793968176748e-17', '0.3726778246922089:7.195610704664376e-18', '-7140320281490.153:0.00014839458665410148']
+   order 30: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 27: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 26: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 25: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 24: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 23: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 22: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 21: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 20: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 19: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 18: coefficients finite false step_size 'NaN'                    finite false horner finite false  first step finite false
+   order 17: coefficients finite true  step_size '4.8116e-19'             finite true  horner finite true   first step finite true
+   order 16: coefficients finite true  step_size '3.2145e-19'             finite true  horner finite true   first step finite true
+   order 15: coefficients finite true  step_size '2.0264e-19'             finite true  horner finite true   first step finite true
+   order 14: coefficients finite true  step_size '1.1894e-19'             finite true  horner finite true   first step finite true
+   order 13: coefficients finite true  step_size '6.3839e-20'             finite true  horner finite true   first step finite true
+   order 12: coefficients finite true  step_size '3.0576e-20'             finite true  horner finite true   first step finite true
+   order 11: coefficients finite true  step_size '1.2628e-20'             finite true  horner finite true   first step finite true
+   order 10: coefficients finite true  step_size '4.2790e-21'             finite true  horner finite true   first step finite true
+   order  9: coefficients finite true  step_size '1.1043e-21'             finite true  horner finite true   first step finite true
+   order  8: coefficients finite true  step_size '1.9303e-22'             finite true  horner finite true   first step finite true
+   order  7: coefficients finite true  step_size '1.8794e-23'             finite true  horner finite true   first step finite true
+   order  6: coefficients finite true  step_size '7.1619e-25'             finite true  horner finite true   first step finite true
+   k = 17 (the largest order <= 27 whose first step is finite)
+
+2. order 17 against order 30 at the run's start, on the 74 records where order 30 ran
+   order 30: a3->0 within 1e-09 of the continuation's end on 74 of 74; largest difference from order 30's stored end 0.00e+00; failing []
+   order 17: a3->0 within 1e-09 of the continuation's end on 74 of 74; largest difference from order 30's stored end 6.16e-10; failing []
+
+3. the crate's mutations on the same starts: records the check fails on, of 74
+   `series-coeff` and `match-sign` do not act in walkstate
+   order 30 --mutate=plant-locator: fails the check on 68 of 74; outcomes {'NonFinite': 5, 'Singular': 69}; largest end shift 2.49e-06
+   order 30 --mutate=n-drift: fails the check on 74 of 74; outcomes {'NonFinite': 74}; largest end shift 0.00e+00
+   order 30 --mutate=eq-coeff: fails the check on 0 of 74; outcomes {'Singular': 74}; largest end shift 1.34e-10
+   order 17 --mutate=plant-locator: fails the check on 73 of 74; outcomes {'StepLimit': 11, 'Singular': 60, 'NonFinite': 3}; largest end shift 2.49e-06
+   order 17 --mutate=n-drift: fails the check on 74 of 74; outcomes {'StepLimit': 74}; largest end shift 0.00e+00
+   order 17 --mutate=eq-coeff: fails the check on 0 of 74; outcomes {'Singular': 74}; largest end shift 6.25e-10
+
+4. the check at order 17 from 100 d0, on the 123 records with an a3->0 end
+     61  checked
+     54  fails: NonFinite
+      5  agrees, end inside the bar
+      3  agrees, start not placeable
+   start placeable: ulp(x0) <= 0.001 x (100 d0); end inside the bar: end below the crossing by less than 1e-09 max(1, eta_e)
+   no independent check on 62 of 123 (of 126 records: 3 without an a3->0 end)
+   | F_inf | C | class | 100 d0 below | end below | ulp/(100 d0) | outcome | kind |
+   |---|---|---|---|---|---|---|---|
+   | -2.0 | -1e+08 | fails: NonFinite | 6.83245e-25 | 3.94436e-14 | 3.2e+08 | NonFinite | None |
+   | -2.0 | -3e+07 | fails: NonFinite | 8.44072e-23 | 4.38265e-13 | 2.6e+06 | NonFinite | None |
+   | -2.0 | -1e+07 | fails: NonFinite | 6.84418e-21 | 3.94636e-12 | 3.2e+04 | NonFinite | None |
+   | -2.0 | -3e+06 | fails: NonFinite | 8.46712e-19 | 4.38938e-11 | 2.6e+02 | NonFinite | None |
+   | -2.0 | -1e+06 | fails: NonFinite | 6.88111e-17 | 3.95705e-10 | 3.2e+00 | NonFinite | None |
+   | -2.0 | -300000 | fails: NonFinite | 8.54985e-15 | 4.41106e-9 | 2.6e-02 | NonFinite | None |
+   | 1.5 | 300000 | fails: NonFinite | 2.81262e-15 | 2.9294e-9 | 7.9e-02 | NonFinite | None |
+   | 1.5 | 1e+06 | fails: NonFinite | 2.25614e-17 | 2.62351e-10 | 9.8e+00 | NonFinite | None |
+   | 1.5 | 3e+06 | fails: NonFinite | 2.77158e-19 | 2.90775e-11 | 8.0e+02 | NonFinite | None |
+   | 1.5 | 1e+07 | fails: NonFinite | 2.23814e-21 | 2.61302e-12 | 9.9e+04 | NonFinite | None |
+   | 1.5 | 3e+07 | fails: NonFinite | 2.75882e-23 | 2.90057e-13 | 8.0e+06 | NonFinite | None |
+   | 1.5 | 1e+08 | fails: NonFinite | 2.23249e-25 | 2.61421e-14 | 9.9e+08 | NonFinite | None |
+   | 2.0 | 300000 | fails: NonFinite | 8.54985e-15 | 4.41106e-9 | 2.6e-02 | NonFinite | None |
+   | 2.0 | 1e+06 | fails: NonFinite | 6.88111e-17 | 3.95705e-10 | 3.2e+00 | NonFinite | None |
+   | 2.0 | 3e+06 | fails: NonFinite | 8.46712e-19 | 4.38938e-11 | 2.6e+02 | NonFinite | None |
+   | 2.0 | 1e+07 | fails: NonFinite | 6.84418e-21 | 3.94636e-12 | 3.2e+04 | NonFinite | None |
+   | 2.0 | 3e+07 | fails: NonFinite | 8.44072e-23 | 4.38265e-13 | 2.6e+06 | NonFinite | None |
+   | 2.0 | 1e+08 | fails: NonFinite | 6.83245e-25 | 3.94436e-14 | 3.2e+08 | NonFinite | None |
+   | 3.0 | 300000 | agrees, start not placeable | 8.44924e-14 | 1.15098e-8 | 5.3e-03 | Singular | a3->0 |
+   | 3.0 | 1e+06 | fails: NonFinite | 6.81658e-16 | 1.03375e-9 | 6.5e-01 | NonFinite | None |
+   | 3.0 | 3e+06 | fails: NonFinite | 8.39724e-18 | 1.14733e-10 | 5.3e+01 | NonFinite | None |
+   | 3.0 | 1e+07 | fails: NonFinite | 6.79222e-20 | 1.03187e-11 | 6.5e+03 | NonFinite | None |
+   | 3.0 | 3e+07 | fails: NonFinite | 8.37937e-22 | 1.14614e-12 | 5.3e+05 | NonFinite | None |
+   | 3.0 | 1e+08 | fails: NonFinite | 6.78414e-24 | 1.03134e-13 | 6.5e+07 | NonFinite | None |
+   | 4.0 | 1e+06 | fails: NonFinite | 4.26896e-15 | 2.26079e-9 | 1.0e-01 | NonFinite | None |
+   | 4.0 | 3e+06 | fails: NonFinite | 5.26223e-17 | 2.51e-10 | 8.4e+00 | NonFinite | None |
+   | 4.0 | 1e+07 | fails: NonFinite | 4.25791e-19 | 2.25778e-11 | 1.0e+03 | NonFinite | None |
+   | 4.0 | 3e+07 | fails: NonFinite | 5.25362e-21 | 2.50788e-12 | 8.5e+04 | NonFinite | None |
+   | 4.0 | 1e+08 | fails: NonFinite | 4.25387e-23 | 2.25646e-13 | 1.0e+07 | NonFinite | None |
+   | 5.0 | 1e+06 | fails: NonFinite | 1.87567e-14 | 4.25889e-9 | 4.7e-02 | NonFinite | None |
+   | 5.0 | 3e+06 | fails: NonFinite | 2.31349e-16 | 4.72977e-10 | 3.8e+00 | NonFinite | None |
+   | 5.0 | 1e+07 | fails: NonFinite | 1.87248e-18 | 4.25509e-11 | 4.7e+02 | NonFinite | None |
+   | 5.0 | 3e+07 | fails: NonFinite | 2.31063e-20 | 4.72677e-12 | 3.8e+04 | NonFinite | None |
+   | 5.0 | 1e+08 | fails: NonFinite | 1.87105e-22 | 4.25336e-13 | 4.7e+06 | NonFinite | None |
+   | 6.0 | 1e+06 | agrees, start not placeable | 6.42697e-14 | 7.21653e-9 | 1.4e-02 | Singular | a3->0 |
+   | 6.0 | 3e+06 | fails: NonFinite | 7.93303e-16 | 8.01734e-10 | 1.1e+00 | NonFinite | None |
+   | 6.0 | 1e+07 | fails: NonFinite | 6.42274e-18 | 7.21382e-11 | 1.4e+02 | NonFinite | None |
+   | 6.0 | 3e+07 | fails: NonFinite | 7.92654e-20 | 8.01389e-12 | 1.1e+04 | NonFinite | None |
+   | 6.0 | 1e+08 | fails: NonFinite | 6.41886e-22 | 7.21127e-13 | 1.4e+06 | NonFinite | None |
+   | 8.0 | 1e+06 | agrees, start not placeable | 4.59636e-13 | 1.6761e-8 | 1.9e-03 | Singular | a3->0 |
+   | 8.0 | 3e+06 | fails: NonFinite | 5.68582e-15 | 1.86412e-9 | 1.6e-01 | NonFinite | None |
+   | 8.0 | 1e+07 | fails: NonFinite | 4.60716e-17 | 1.67798e-10 | 1.9e+01 | NonFinite | None |
+   | 8.0 | 3e+07 | fails: NonFinite | 5.68744e-19 | 1.86434e-11 | 1.6e+03 | NonFinite | None |
+   | 8.0 | 1e+08 | fails: NonFinite | 4.60616e-21 | 1.67776e-12 | 1.9e+05 | NonFinite | None |
+   | 12.0 | 3e+06 | agrees, end inside the bar | 9.37686e-14 | 6.19402e-9 | 1.9e-02 | Singular | a3->0 |
+   | 12.0 | 1e+07 | fails: NonFinite | 7.6232e-16 | 5.58477e-10 | 2.3e+00 | NonFinite | None |
+   | 12.0 | 3e+07 | fails: NonFinite | 9.42e-18 | 6.20808e-11 | 1.9e+02 | NonFinite | None |
+   | 12.0 | 1e+08 | fails: NonFinite | 7.6319e-20 | 5.58804e-12 | 2.3e+04 | NonFinite | None |
+   | 16.0 | 3e+06 | agrees, end inside the bar | 6.88194e-13 | 1.45429e-8 | 2.6e-03 | Singular | a3->0 |
+   | 16.0 | 1e+07 | fails: NonFinite | 5.63333e-15 | 1.31575e-9 | 3.2e-01 | NonFinite | None |
+   | 16.0 | 3e+07 | fails: NonFinite | 6.97492e-17 | 1.46406e-10 | 2.5e+01 | NonFinite | None |
+   | 16.0 | 1e+08 | fails: NonFinite | 5.65499e-19 | 1.31823e-11 | 3.1e+03 | NonFinite | None |
+   | 24.0 | 1e+07 | fails: NonFinite | 9.42481e-14 | 4.39658e-9 | 3.8e-02 | NonFinite | None |
+   | 24.0 | 3e+07 | fails: NonFinite | 1.17737e-15 | 4.91399e-10 | 3.0e+00 | NonFinite | None |
+   | 24.0 | 1e+08 | fails: NonFinite | 9.57569e-18 | 4.43165e-11 | 3.7e+02 | NonFinite | None |
+   | 32.0 | 1e+07 | agrees, end inside the bar | 6.84618e-13 | 1.02638e-8 | 5.2e-03 | Singular | a3->0 |
+   | 32.0 | 3e+07 | fails: NonFinite | 8.7139e-15 | 1.15797e-9 | 4.1e-01 | NonFinite | None |
+   | 32.0 | 1e+08 | fails: NonFinite | 7.13424e-17 | 1.04776e-10 | 5.0e+01 | NonFinite | None |
+   | 64.0 | 3e+07 | agrees, end inside the bar | 9.77419e-13 | 8.67313e-9 | 7.3e-03 | Singular | a3->0 |
+   | 64.0 | 1e+08 | fails: NonFinite | 8.75622e-15 | 8.20938e-10 | 8.1e-01 | NonFinite | None |
+   | 128.0 | 3e+07 | agrees, end inside the bar | 4.44101e-11 | 4.1325e-8 | 3.2e-04 | Singular | a3->0 |
+   | 128.0 | 1e+08 | fails: NonFinite | 7.90893e-13 | 5.51683e-9 | 1.8e-02 | NonFinite | None |

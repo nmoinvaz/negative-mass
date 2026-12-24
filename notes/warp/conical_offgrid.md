@@ -571,12 +571,23 @@ The controls of 12.2 and 12.6 pass on the module of `06ac388` (`controls_06ac388
 - *Order 17 against order 30*, at the start the run used, on the 74 records where order 30 ran: the crate's a3→0 is within 1e-9 of the continuation's end on 74 of 74 at both orders, and the largest difference of order 17's end from order 30's
   stored end is 6.2e-10 (0.6 of the bar). Order 30 reproduces its stored ends exactly.
 - *The crate's mutations at both orders* on the same 74 starts (records the check fails on): `plant-locator` 68 at order 30 and 73 at order 17; `n-drift` 74 and 74; `eq-coeff` **0 and 0**. `series-coeff` and
-  `match-sign` do not act in `walkstate`. The largest shift of the end under `eq-coeff` is 1.3e-10 at order 30 and 6.3e-10 at order 17, below the bar of 1e-9, so the check cannot see that mutation at these starts. What it does to N, and whether the
-  check sees it anywhere, is in `conical_kappa_ends_eqcoeff.py`.
+  `match-sign` do not act in `walkstate`. The largest shift of the end under `eq-coeff` is 1.3e-10 at order 30 and 6.3e-10 at order 17, below the bar of 1e-9, so the check cannot see that mutation at these starts. `eq-coeff` changes the coefficient of F F′² F″ η² in N from −6 to −5, that is N → N + F F′² η² F″. `walkstate`
+  takes F″ with the start state and uses N through its derivatives, so the walk follows the root of N + D − D₀ (D₀ the value of the added term at the start). `conical_kappa_ends_eqcoeff.py` continues the ODE with that equation from the
+  crate's start and predicts the shift of the end before the crate runs (`conical_kappa_ends_eqcoeff_output.txt`): −1.2e-12 at (1.5, 3e4), 0.0011 of the bar 1.1e-9, and the crate's shift is −1.2e-12 (ratio 0.98); at (128, 3000), (128, 300) and
+  (128, 30) the prediction is −2.0e-14 and the crate's −2.8e-14 (ratio 1.42), 2e-7 of the bar. No record of the four has a predicted shift above the bar, so there is no record on which the check can be shown to fire. **`eq-coeff` is a mutation the
+  end check cannot see**; the check does not test that coefficient.
 - *The pass.* The check at order 17 from the stored state 100 d₀ below the crossing (`crate_in["starts"]["100"]`) on every record with an a3→0 end of the run of record and a stored start (123 of 126; the other 3 have no check). A record is *checked*
   when the crate's a3→0 is within 1e-9 max(1, η_e) of the continuation's end, the start abscissa is placeable (ulp(x₀) ≤ 1e-3 of the 100 d₀ distance below the crossing, so that the start state is not rounded away) and the end is farther below the crossing than the bar
   (otherwise any value near the crossing agrees). The others are `agrees, start not placeable`, `agrees, end inside the bar` or `fails: <outcome>`, and have **no independent check**: they are reported as "agreement of the two DP5 tolerances only, no independent check".
 - *Gate.* If more than 13 records, with the 3 without an a3→0 end, have no independent check after the pass, the count is posted and no result is written until the coordinator rules.
+
+**Result of the pass (`order_output_094d1af.txt` of the raw folder; the coordinator's verdict).** The gate is **not met**: 65 of the 126 records have no independent check against a gate of 13, and the gate is not moved. Of the 123 with an a3→0 end, 61 are
+checked, 54 return `NonFinite`, 5 agree with the end inside the bar and 3 agree with a start that is not placeable. The 5 and the 3 test nothing and count as unchecked. The 65 are recorded as *agreement of the two DP5 tolerances only, no independent check*:
+54 `NonFinite` with an unplaceable start, 5 ends inside the bar, 3 unplaceable starts, 3 without an a3→0 end. *Cause as found:* ulp(x₀)/(100 d₀) ≥ 1.8e-2 on all 54 `NonFinite` records and none above 1e-3 among the 61 checked. The step at which order 17 returns
+`NonFinite` was not isolated (the first step is finite at the hardest record).
+
+*Scope.* The crate checks only the a3→0 ends of the run of record, which 12.6 made undetermined (the follower hopped between two roots there). It does not check the first crossing of κ = 0: the second label set of 12.8 rests on the six B references and on the
+agreement of the 1e-12 and 1e-14 runs on the subset. A double-double start abscissa in the crate would reach the 54 and is not made here.
 
 From `notes/warp`, with the crate and `conical_kappa_ends_range` built (`cargo build --release --manifest-path conical_kappa_ends_range/Cargo.toml`):
 

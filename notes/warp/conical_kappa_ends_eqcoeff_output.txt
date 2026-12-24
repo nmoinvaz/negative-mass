@@ -1,0 +1,31 @@
+coefficient of F F'^2 F'' eta^2 in N: -6
+record F_inf=1.5 C=30000
+   start 3440 d0 = 1.0019e-9 below the crossing, the end 3.00222e-7 below it; at the start D0 = -1.617e+5, N_F'' F'' = -1.008e+9, so F'' changes by -0.00016 of itself if N_mut is re-rooted
+   baseline continuation from the start: a3->0 at 1.1157920363275752; the run's end 1.1157920363275432; difference 3.2e-14
+   prediction A (N held at its start value, as walkstate does): shift of the end -1.23e-12, 0.0011 of the bar 1.12e-9
+   prediction B (re-rooted at the start): shift of the end -4.66e-11, 0.0418 of the bar 1.12e-9
+   crate (order 30): unmutated end 1.1157920363286613 (a3->0), mutated end 1.1157920363274612 (a3->0), shift -1.2e-12, |mutated end - run's end| 8.204e-14 = 7.35e-5 of the bar: the check passes with the mutation
+   crate shift / prediction A = 0.9757
+record F_inf=128 C=3000
+   start 100 d0 = 1.0477e-8 below the crossing, the end 6.33643e-7 below it; at the start D0 = -2.155e+11, N_F'' F'' = -3.664e+17, so F'' changes by -5.88e-7 of itself if N_mut is re-rooted
+   baseline continuation from the start: a3->0 at 127.98721717867044; the run's end 127.98721717866985; difference 5.9e-13
+   prediction A (N held at its start value, as walkstate does): shift of the end -2.0e-14, 1.56e-7 of the bar 1.28e-7
+   prediction B (re-rooted at the start): shift of the end -3.3e-13, 2.58e-6 of the bar 1.28e-7
+   crate (order 30): unmutated end 127.98721717867237 (a3->0), mutated end 127.98721717867234 (a3->0), shift -2.842e-14, |mutated end - run's end| 2.488e-12 = 1.94e-5 of the bar: the check passes with the mutation
+   crate shift / prediction A = 1.421
+record F_inf=128 C=300
+   start 100 d0 = 1.0488e-8 below the crossing, the end 6.33975e-7 below it; at the start D0 = -2.154e+11, N_F'' F'' = -3.662e+17, so F'' changes by -5.88e-7 of itself if N_mut is re-rooted
+   baseline continuation from the start: a3->0 at 127.98721567877757; the run's end 127.98721567877768; difference -1.1e-13
+   prediction A (N held at its start value, as walkstate does): shift of the end -2.0e-14, 1.56e-7 of the bar 1.28e-7
+   prediction B (re-rooted at the start): shift of the end -3.3e-13, 2.58e-6 of the bar 1.28e-7
+   crate (order 30): unmutated end 127.98721567878007 (a3->0), mutated end 127.98721567878005 (a3->0), shift -2.842e-14, |mutated end - run's end| 2.366e-12 = 1.85e-5 of the bar: the check passes with the mutation
+   crate shift / prediction A = 1.421
+record F_inf=128 C=30
+   start 100 d0 = 1.0489e-8 below the crossing, the end 6.34009e-7 below it; at the start D0 = -2.154e+11, N_F'' F'' = -3.662e+17, so F'' changes by -5.88e-7 of itself if N_mut is re-rooted
+   baseline continuation from the start: a3->0 at 127.98721552875575; the run's end 127.98721552875595; difference -2.0e-13
+   prediction A (N held at its start value, as walkstate does): shift of the end -2.0e-14, 1.56e-7 of the bar 1.28e-7
+   prediction B (re-rooted at the start): shift of the end -3.3e-13, 2.58e-6 of the bar 1.28e-7
+   crate (order 30): unmutated end 127.98721552875833 (a3->0), mutated end 127.9872155287583 (a3->0), shift -2.842e-14, |mutated end - run's end| 2.348e-12 = 1.83e-5 of the bar: the check passes with the mutation
+   crate shift / prediction A = 1.421
+
+records used 4; predicted shift above the bar on 0; the check fails with the mutation on 0, on 0 of those above the bar
