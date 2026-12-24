@@ -1718,8 +1718,11 @@ still over all finished variants. Variant names are unchanged, so the keys of th
 **Per-variant D.** After the rows, one line per (γ, variant), in the order of the rows and of `VARIANTS`:
 
 ```
-gamma=   6e+03  rtol 1e-12                              same_rm=yes  D=-8.936082955882e-13
+  gamma=   6e+03  rtol 1e-12                              same_rm=yes  D=-8.936082955882e-13
 ```
+
+The lines are indented two spaces, under a header line `D per variant (same_rm=yes: in the spread)` and a blank line,
+so that a reader which takes every line starting `gamma=` for a row skips them (see Results, "Readers").
 
 D is printed to 12 digits after the point (13 significant; at l = 5, γ = 6000 the base and rtol 1e-12 differ at the ninth),
 and `not completed` replaces D for a variant that did not finish. The rows and the r_m lines above them are not
@@ -1809,7 +1812,7 @@ A control that fails on real data stops the work until the cause is known; no to
 
 **Status.** *Numerical evidence* (replays of stored records, and one evaluation at l = 2). Run 2026-12-24 on dh170-fedora
 (Python 3.14.10, numpy 2.5.4, scipy 1.18.1, sympy 1.14.0, mpmath 1.3.0, `nice -n 19`, `OMP_NUM_THREADS=1`, at most 2
-processes). Code: `convergence.py` at f72b8757 on `wip/i353-convergence-tags`. Raw: negative-mass-raw `I353-dh170`
+processes). Code: `convergence.py` at 652b24b6 on `wip/i353-convergence-tags`. Raw: negative-mass-raw `I353-dh170`
 (`records/`, `runs/`, `g0/`, the check logs, README).
 
 The sign sets are unchanged in all four outputs: every row of l = 2, 4, 5 and 6 reads `signs=[np.float64(-1.0)]`, as in
@@ -1820,7 +1823,8 @@ the outputs of record (C1). The printed spreads are unchanged at all 41 rows (be
 | G0 | old `convergence.py` on copies of the l = 4, 5, 6 records | stdout byte for byte the committed outputs, exit 0 |
 | G0 | the same at l = 2, γ = 10⁻³ and 40 (`ctl_nocap`) | r_m lines and rows equal but for time (13 s and 154 s in the record, 8 s and 90 s in the output of record) |
 | G1 | `--replay` on the l = 4, 5, 6 records (read-only copies) | exit 0; the 17 lines above the block equal the old output's; the copies unchanged by sha256 |
-| G1 | `--replay` on `ctl_nocap`, `GAMS=0.001,40` | exit 0 |
+| G1 | `--replay` on `ctl_nocap`, `GAMS=0.001,40`; on the 48-result l = 2 record, 8 γ | exit 0 each; the second prints `convergence_l2_output.txt` |
+| R1 | the readers of the outputs, `readers_check.py` (below) | old and new outputs give the same rows at all four l; exit 0 |
 | G2 | `--replay` on `I4-win` l = 5 and 6, `regen5`, `regen6` | exit 2 each, 1 task left: rtol 1e-12 at γ = 6000 (l = 5) and 12000 (l = 6) |
 | G2 | `--replay` on `ctl_cap` and on `ctl_nocap` with 8 γ | exit 2, 42 and 36 tasks left, as `records_status_output.txt` predicted; copies unchanged |
 | M1 | `--mutate=notag --replay`, l = 5 record | exit 1, no stdout; stderr: `same_rm tag of 'base (rtol1e-10, phi_cut1e-9, R60)' is False but r_m=24.1098 against the base's 24.1098 (RM_TOL 0.01)` |
@@ -1830,10 +1834,18 @@ the outputs of record (C1). The printed spreads are unchanged at all 41 rows (be
 The first version of M2's `block` edited the exponent's last character, so C7 fired too. It now edits the mantissa's
 last digit, as the design says, and C6 alone fires. The check's tolerances are unchanged.
 
+**Readers.** `taylor_polar.py`'s `stored_rows` takes every line starting `gamma=` for a row, so the first version of the
+block (not indented, 8c8f645f, pushed) made it raise `ValueError` on all four outputs. The block was indented, the
+four outputs were printed again from the records with the code at 652b24b6, and every run in the table above is of that
+code. `readers_check.py` (`readers_check_output.txt`, raw) runs `stored_rows` and `stored_block` of `taylor_polar.py` and
+`conv` of `l456_graph.py` on the old and the new outputs: the results are equal at l = 2, 4, 5 and 6 (the time aside), and
+on the first version's outputs it exits 1. Both files are outside #353's; they are unchanged.
+
 **l = 2 evaluation.** The 36 tasks of γ = 0.03, 0.3, 1, 3, 10, 137 ran in 2 workers on a scratch copy of the `ctl_nocap`
 record, 21:04:05 to 21:09:44 UTC (5 min 39 s), exit 0, none capped or died. The six rows equal the output of record's
 at every printed digit but the time (C2, C3), so the hypothesis written above held. The record is now 48 results with
-the stored 12 as its first bytes (C8), in `records/convergence_l2_w0.7603.partial.csv`. The time column of
+the stored 12 as its first bytes (C8), in `records/convergence_l2_w0.7603.partial.csv`, and `convergence_l2_output.txt`
+is the `--replay` of that record (its stdout equals the evaluation run's but for the indent). The time column of
 `convergence_l2_output.txt` now holds this machine's times, which are +25% to +67% of the output of record's, and the
 stored record's for γ = 10⁻³ and 40.
 

@@ -17,58 +17,58 @@ gamma=   1e+03: D_base=-1.930186e-10  signs=[np.float64(-1.0)]  rel.spread (same
 gamma=   6e+03: D_base=-8.936083e-13  signs=[np.float64(-1.0)]  rel.spread (same r_m)=2.1e-04  D(r_m~34)=-4.439e-13  q_int=+6.000000e+03 q_ext=-6.000000e+03  (107868s)
 
 D per variant (same_rm=yes: in the spread)
-gamma=   0.001  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-1.260632353828e-01
-gamma=   0.001  rtol 1e-12                              same_rm=yes  D=-1.260632353828e-01
-gamma=   0.001  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-8.458652203808e-02
-gamma=   0.001  background R=90                         same_rm=yes  D=-1.260716950909e-01
-gamma=   0.001  r0 = 3e-3                               same_rm=yes  D=-1.260558278600e-01
-gamma=    0.03  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-1.254360512485e-01
-gamma=    0.03  rtol 1e-12                              same_rm=yes  D=-1.254360512485e-01
-gamma=    0.03  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-8.331887771076e-02
-gamma=    0.03  background R=90                         same_rm=yes  D=-1.254446024472e-01
-gamma=    0.03  r0 = 3e-3                               same_rm=yes  D=-1.254285636047e-01
-gamma=     0.3  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-1.008581600098e-01
-gamma=     0.3  rtol 1e-12                              same_rm=yes  D=-1.008581600098e-01
-gamma=     0.3  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-5.433954015429e-02
-gamma=     0.3  background R=90                         same_rm=yes  D=-1.008679301830e-01
-gamma=     0.3  r0 = 3e-3                               same_rm=yes  D=-1.008496050470e-01
-gamma=       1  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-4.099485090452e-02
-gamma=       1  rtol 1e-12                              same_rm=yes  D=-4.099485090452e-02
-gamma=       1  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-2.068206150591e-02
-gamma=       1  background R=90                         same_rm=yes  D=-4.099935485977e-02
-gamma=       1  r0 = 3e-3                               same_rm=yes  D=-4.099090722859e-02
-gamma=       3  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-4.948444088624e-03
-gamma=       3  rtol 1e-12                              same_rm=yes  D=-4.948444088625e-03
-gamma=       3  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-2.465787439517e-03
-gamma=       3  background R=90                         same_rm=yes  D=-4.949001469405e-03
-gamma=       3  r0 = 3e-3                               same_rm=yes  D=-4.947956046996e-03
-gamma=      10  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-1.852231723995e-04
-gamma=      10  rtol 1e-12                              same_rm=yes  D=-1.852231723996e-04
-gamma=      10  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-9.204306274384e-05
-gamma=      10  background R=90                         same_rm=yes  D=-1.852441495038e-04
-gamma=      10  r0 = 3e-3                               same_rm=yes  D=-1.852048049054e-04
-gamma=      40  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-3.007967306979e-06
-gamma=      40  rtol 1e-12                              same_rm=yes  D=-3.007967306978e-06
-gamma=      40  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-1.494228043564e-06
-gamma=      40  background R=90                         same_rm=yes  D=-3.008308204660e-06
-gamma=      40  r0 = 3e-3                               same_rm=yes  D=-3.007668817964e-06
-gamma=     137  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-7.504837278576e-08
-gamma=     137  rtol 1e-12                              same_rm=yes  D=-7.504837278503e-08
-gamma=     137  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-3.727995680723e-08
-gamma=     137  background R=90                         same_rm=yes  D=-7.505687850919e-08
-gamma=     137  r0 = 3e-3                               same_rm=yes  D=-7.504092519848e-08
-gamma=     300  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-7.148530697674e-09
-gamma=     300  rtol 1e-12                              same_rm=yes  D=-7.148530697534e-09
-gamma=     300  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-3.550996081887e-09
-gamma=     300  background R=90                         same_rm=yes  D=-7.149340890477e-09
-gamma=     300  r0 = 3e-3                               same_rm=yes  D=-7.147821295402e-09
-gamma=   1e+03  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-1.930185964326e-10
-gamma=   1e+03  rtol 1e-12                              same_rm=yes  D=-1.930185963106e-10
-gamma=   1e+03  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-9.588096329373e-11
-gamma=   1e+03  background R=90                         same_rm=yes  D=-1.930404724707e-10
-gamma=   1e+03  r0 = 3e-3                               same_rm=yes  D=-1.929994413992e-10
-gamma=   6e+03  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-8.936082976708e-13
-gamma=   6e+03  rtol 1e-12                              same_rm=yes  D=-8.936082955882e-13
-gamma=   6e+03  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-4.438951805474e-13
-gamma=   6e+03  background R=90                         same_rm=yes  D=-8.937095724218e-13
-gamma=   6e+03  r0 = 3e-3                               same_rm=yes  D=-8.935196170070e-13
+  gamma=   0.001  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-1.260632353828e-01
+  gamma=   0.001  rtol 1e-12                              same_rm=yes  D=-1.260632353828e-01
+  gamma=   0.001  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-8.458652203808e-02
+  gamma=   0.001  background R=90                         same_rm=yes  D=-1.260716950909e-01
+  gamma=   0.001  r0 = 3e-3                               same_rm=yes  D=-1.260558278600e-01
+  gamma=    0.03  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-1.254360512485e-01
+  gamma=    0.03  rtol 1e-12                              same_rm=yes  D=-1.254360512485e-01
+  gamma=    0.03  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-8.331887771076e-02
+  gamma=    0.03  background R=90                         same_rm=yes  D=-1.254446024472e-01
+  gamma=    0.03  r0 = 3e-3                               same_rm=yes  D=-1.254285636047e-01
+  gamma=     0.3  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-1.008581600098e-01
+  gamma=     0.3  rtol 1e-12                              same_rm=yes  D=-1.008581600098e-01
+  gamma=     0.3  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-5.433954015429e-02
+  gamma=     0.3  background R=90                         same_rm=yes  D=-1.008679301830e-01
+  gamma=     0.3  r0 = 3e-3                               same_rm=yes  D=-1.008496050470e-01
+  gamma=       1  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-4.099485090452e-02
+  gamma=       1  rtol 1e-12                              same_rm=yes  D=-4.099485090452e-02
+  gamma=       1  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-2.068206150591e-02
+  gamma=       1  background R=90                         same_rm=yes  D=-4.099935485977e-02
+  gamma=       1  r0 = 3e-3                               same_rm=yes  D=-4.099090722859e-02
+  gamma=       3  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-4.948444088624e-03
+  gamma=       3  rtol 1e-12                              same_rm=yes  D=-4.948444088625e-03
+  gamma=       3  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-2.465787439517e-03
+  gamma=       3  background R=90                         same_rm=yes  D=-4.949001469405e-03
+  gamma=       3  r0 = 3e-3                               same_rm=yes  D=-4.947956046996e-03
+  gamma=      10  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-1.852231723995e-04
+  gamma=      10  rtol 1e-12                              same_rm=yes  D=-1.852231723996e-04
+  gamma=      10  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-9.204306274384e-05
+  gamma=      10  background R=90                         same_rm=yes  D=-1.852441495038e-04
+  gamma=      10  r0 = 3e-3                               same_rm=yes  D=-1.852048049054e-04
+  gamma=      40  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-3.007967306979e-06
+  gamma=      40  rtol 1e-12                              same_rm=yes  D=-3.007967306978e-06
+  gamma=      40  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-1.494228043564e-06
+  gamma=      40  background R=90                         same_rm=yes  D=-3.008308204660e-06
+  gamma=      40  r0 = 3e-3                               same_rm=yes  D=-3.007668817964e-06
+  gamma=     137  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-7.504837278576e-08
+  gamma=     137  rtol 1e-12                              same_rm=yes  D=-7.504837278503e-08
+  gamma=     137  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-3.727995680723e-08
+  gamma=     137  background R=90                         same_rm=yes  D=-7.505687850919e-08
+  gamma=     137  r0 = 3e-3                               same_rm=yes  D=-7.504092519848e-08
+  gamma=     300  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-7.148530697674e-09
+  gamma=     300  rtol 1e-12                              same_rm=yes  D=-7.148530697534e-09
+  gamma=     300  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-3.550996081887e-09
+  gamma=     300  background R=90                         same_rm=yes  D=-7.149340890477e-09
+  gamma=     300  r0 = 3e-3                               same_rm=yes  D=-7.147821295402e-09
+  gamma=   1e+03  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-1.930185964326e-10
+  gamma=   1e+03  rtol 1e-12                              same_rm=yes  D=-1.930185963106e-10
+  gamma=   1e+03  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-9.588096329373e-11
+  gamma=   1e+03  background R=90                         same_rm=yes  D=-1.930404724707e-10
+  gamma=   1e+03  r0 = 3e-3                               same_rm=yes  D=-1.929994413992e-10
+  gamma=   6e+03  base (rtol1e-10, phi_cut1e-9, R60)      same_rm=yes  D=-8.936082976708e-13
+  gamma=   6e+03  rtol 1e-12                              same_rm=yes  D=-8.936082955882e-13
+  gamma=   6e+03  phi_cut 1e-12 (larger r_m)              same_rm=no   D=-4.438951805474e-13
+  gamma=   6e+03  background R=90                         same_rm=yes  D=-8.937095724218e-13
+  gamma=   6e+03  r0 = 3e-3                               same_rm=yes  D=-8.935196170070e-13
