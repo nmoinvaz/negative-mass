@@ -6,13 +6,14 @@ One continuation of one record at one (rtol, digits), from the same crossing sta
   - the rank of the followed root among the three (by real part) at each accepted step: a change is a hop to another root;
   - at the stored distances below the crossing (CAPS, in d0) the state it passes, and the end of the crate's walkstate (order 30) from that state.
 Run from this directory (about 2 to 25 minutes each):
-  python3 conical_kappa_ends_rtolcheck.py FI:C RTOL [DIGITS] > out.txt
+  python3 conical_kappa_ends_rtolcheck.py FI:C RTOL [DIGITS [CAP]] > out.txt
 and the records where the two tolerances of the run of record end in different places, with their steps:
   python3 conical_kappa_ends_rtolcheck.py --list ROWS_A.jsonl,ROWS_B.jsonl > rtol_disagreements.md
 and the runs of one or more records side by side (each run prints a RESULT line), with the runs whose ends agree within END_TOL grouped:
   python3 conical_kappa_ends_rtolcheck.py --compare OUT1.txt,OUT2.txt,... > rtol_compare.md
 """
 import json
+import os
 import sys
 
 _argv, sys.argv = sys.argv, [sys.argv[0]]
@@ -46,6 +47,9 @@ def main(argv):
     if argv[0] == "--list":
         listing([p for p in argv[1].split(",") if p])
         return 0
+    if argv[0] == "--crate":
+        crate_scan(argv[1], argv[2], [float(v) for v in argv[3].split(",")])
+        return 0
     if argv[0] == "--compare":
         compare([p for p in argv[1].split(",") if p])
         return 0
@@ -59,19 +63,32 @@ def main(argv):
     d0 = s2["kz"] / s2["eta_kappa"]
     end = r2["end"]
     dps = int(argv[2]) if len(argv) > 2 else ke.cont_dps(end[0], d0)
-    print(f"record F_inf={fi:g} C={c:g}: d0 {mpm.nstr(d0, 6)}, eta_kappa {mpm.nstr(s2['eta_kappa'], 17)}; rtol {rtol}, {dps} digits")
+    print(f"record F_inf={fi:g} C={c:g}: d0 {mpm.nstr(d0, 6)}, eta_kappa {mpm.nstr(s2['eta_kappa'], 17)}; rtol {rtol}, {dps} digits" + ("" if len(argv) < 4 else f", step cap {argv[3]}"))
     steps = []
     ranks = []
+    tail = []
+    hopinfo = []
+    prev = []
 
     def observe(kind, eta, Y, xx, rts):
         steps.append(eta)
+        tail.append((eta, Y[0] * Y[0] - eta * eta - 1, Y[1], xx))
+        del tail[:-8]
         if rts is not None:
             order = sorted(range(len(rts)), key=lambda i: mpm.re(rts[i]))
-            ranks.append((eta, order.index(min(range(len(rts)), key=lambda i: abs(rts[i] - xx)))))
+            rank = order.index(min(range(len(rts)), key=lambda i: abs(rts[i] - xx)))
+            ranks.append((eta, rank))
+            if prev and prev[0][1] != rank and len(hopinfo) < 6:
+                hopinfo.append((prev[0], (eta, rank, [mpm.re(rts[i]) for i in order])))
+            prev[:] = [(eta, rank, [mpm.re(rts[i]) for i in order])]
 
     ke_cont = ke.continue_below
 
+    cap = float(argv[3]) if len(argv) > 3 else None
+
     def watched(*a, **k):
+        if cap is not None:
+            k["cap"] = cap
         inner = k["observe"]
         k["observe"] = lambda *v: (inner(*v), observe(*v))[0]
         return ke_cont(*a, **k)
@@ -84,8 +101,13 @@ def main(argv):
     kind = "vertical" if "eta_e" in o else "transversal"
     print(f"end {o['end_label']} {kind}: eta_e {mpm.nstr(eta_e, 17) if eta_e is not None else None}, F_e {o.get('F_e')}, accepted {o['acc']}, rejected {o['rej']}, "
           f"complex {o['complex']}, smallest root gap {o['gap_rel']} at eta {o['gap_eta']}, {o['t']:.0f} s")
+    eta_zero = None
     if eta_e is not None:
         print(f"end below the crossing by {mpm.nstr(s2['eta_kappa'] - eta_e, 6)}")
+    if kind == "transversal" and len(tail) >= 2 and tail[-2][1] > 0 >= tail[-1][1]:
+        (e0, k0, _, _), (e1, k1, _, _) = tail[-2], tail[-1]
+        eta_zero = e0 + (e1 - e0) * k0 / (k0 - k1)
+        print(f"kappa changes sign between the last two accepted steps: secant zero {mpm.nstr(eta_zero, 17)}, {mpm.nstr(s2['eta_kappa'] - eta_zero, 6)} below the crossing")
     bins = {}
     prev = None
     for e in steps:
@@ -100,30 +122,79 @@ def main(argv):
         print(f"   10^{b} d0: {bins[b][0]:5d} steps, smallest {mpm.nstr(bins[b][1] / d0, 4)} d0")
     hops = [(a, b) for (a, ra), (b, rb) in zip(ranks, ranks[1:]) if ra != rb]
     print(f"rank of the followed root among the three: changes at {len(hops)} accepted steps" + "".join(f"\n   at distance {mpm.nstr((s2['eta_kappa'] - b) / d0, 5)} d0" for a, b in hops[:10]))
+    for (e0, r0, v0), (e1, r1, v1) in hopinfo:
+        print(f"root hop: rank {r0} to {r1}, distance below the crossing {mpm.nstr((s2['eta_kappa'] - e0) / d0, 8)} to {mpm.nstr((s2['eta_kappa'] - e1) / d0, 8)} d0; "
+              f"the three roots before {[mpm.nstr(v, 8) for v in v0]}, after {[mpm.nstr(v, 8) for v in v1]}")
+    print("last accepted steps: distance below the crossing in d0, kappa, F', F''")
+    for e, kap, g, xx in tail:
+        print(f"   {mpm.nstr((s2['eta_kappa'] - e) / d0, 10)} d0  kappa {mpm.nstr(kap, 6)}  F' {mpm.nstr(g, 10)}  F'' {mpm.nstr(xx, 10)}")
     crate = {}
-    for z, cap in sorted(res["caps"].items()):
-        below = s2["eta_kappa"] - cap[0]
-        line = f"capture {z} d0: {mpm.nstr(below, 6)} below the crossing, F {mpm.nstr(cap[1], 18)}, F' {mpm.nstr(cap[2], 18)}, F'' {mpm.nstr(cap[3], 18)}"
+    caps = {}
+    norm = {}
+    for z, st in sorted(res["caps"].items()):
+        caps[z] = [mpm.nstr(v, 34) for v in st]
+        dd = s2["eta_kappa"] - st[0]
+        norm[z] = mpm.nstr(st[3] / (s2["F2_lin"] * mpm.sqrt(d0 / dd)), 8)
+        below = s2["eta_kappa"] - st[0]
+        line = f"capture {z} d0: {mpm.nstr(below, 6)} below the crossing, F {mpm.nstr(st[1], 18)}, F' {mpm.nstr(st[2], 18)}, F'' {mpm.nstr(st[3], 18)}"
         if eta_e is not None:
-            u = ke.crate_end(cap, float(eta_e) * (1 - 1e-6))
+            u = ke.crate_end(st, float(eta_e) * (1 - 1e-6))
             crate[z] = [u[0], u[1], u[2]]
             line += f"; crate from it: {u[0]} {u[1]} {u[2]!r}"
         print(line)
-    print("RESULT " + json.dumps({"fi": fi, "c": c, "rtol": rtol, "dps": dps, "label": o["end_label"], "kind": kind, "eta_e": None if eta_e is None else mpm.nstr(eta_e, 17),
+    print("F'' against the crossing's own prediction F''_lin sqrt(d0/d) at each capture (1 on the branch that continues the crossing): "
+          + ", ".join(f"{z} d0: {v}" for z, v in sorted(norm.items(), key=lambda kv: int(kv[0]))))
+    print("RESULT " + json.dumps({"fi": fi, "c": c, "rtol": rtol, "dps": dps, "cap": cap, "label": o["end_label"], "kind": kind, "eta_e": None if eta_e is None else mpm.nstr(eta_e, 17),
                                    "below": None if eta_e is None else mpm.nstr(s2["eta_kappa"] - eta_e, 6), "acc": o["acc"], "rej": o["rej"], "hops": len(hops), "t": round(o["t"]),
-                                   "crate": crate}))
+                                   "kappa_end": o.get("kappa_end"), "eta_zero": None if eta_zero is None else mpm.nstr(eta_zero, 17), "eta_kappa": mpm.nstr(s2["eta_kappa"], 34), "d0": mpm.nstr(d0, 12), "caps": caps, "norm": norm, "crate": crate}))
     return 0
+
+
+def crate_scan(path, z, targets):
+    """the crate's walkstate from the stored state at z d0 of the run in path (its RESULT line), to each target eta: the outcome, where it stopped, kappa and F' there"""
+    import subprocess
+    mpm = ke.mp()
+    r = [json.loads(ln[7:]) for ln in open(path) if ln.startswith("RESULT ")][0]
+    cap = r["caps"][z]
+    print(f"record F_inf={r['fi']:g} C={r['c']:g}, run rtol {r['rtol']} at {r['dps']} digits, state at {z} d0 below the crossing, the run's own end {r['eta_e']} ({r['kind']})")
+    for t in targets:
+        p = subprocess.run([ke.CRATE_GLOBAL, "walkstate"] + ke.crate_args([mpm.mpf(v) for v in cap]) + [repr(t)], capture_output=True, text=True, env=dict(ke.os.environ, RAYON_NUM_THREADS="1"))
+        j = json.loads(p.stdout.strip().splitlines()[-1])
+        st = j["state"]
+        x = mpm.mpf(j["x"])
+        F, g = (mpm.mpf(str(v[0])) + mpm.mpf(str(v[1])) for v in st[:2])
+        print(f"   target {t!r}: outcome {j['outcome']}, stopped at {mpm.nstr(x, 17)}, kappa {mpm.nstr(F * F - x * x - 1, 6)}, F' {mpm.nstr(g, 8)}, steps {j['steps']}, singular {j['sing']}")
+
+
+def parse_text(path):
+    """the run of a file written while the RESULT line failed to serialize: its fields from the printed lines and the file name"""
+    import re
+    fi, c, rtol, dps = os.path.basename(path)[:-4].split("_")[:4]
+    t = open(path).read()
+    m = re.search(r"^end (\S+) (\w+): eta_e (\S+), F_e .*?accepted (\d+), rejected (\d+), .*?, (\d+) s$", t, re.M)
+    if not m:
+        return None
+    below = re.search(r"^end below the crossing by (\S+)", t, re.M)
+    hops = re.search(r"^rank of the followed root among the three: changes at (\d+)", t, re.M)
+    norm = re.search(r"^F'' against .*?: (.*)$", t, re.M)
+    cap = re.search(r"_cap([0-9.]+)\.txt$", path)
+    r = {"fi": float(fi), "c": float(c), "rtol": rtol, "dps": int(dps), "cap": float(cap[1]) if cap else None, "label": m[1], "kind": m[2], "eta_e": None if m[3] == "None" else m[3],
+         "below": below[1] if below else None, "acc": int(m[4]), "rej": int(m[5]), "hops": int(hops[1]), "t": int(m[6]), "crate": {},
+         "norm": dict(x.split(": ") for x in norm[1].split(", ")) if norm else {}}
+    r["norm"] = {k[:-3]: v for k, v in r["norm"].items()}
+    for z, o, k, v in re.findall(r"^capture (\d+) d0: .*?crate from it: (\S+) (\S+) (\S+)$", t, re.M):
+        r["crate"][z] = [o, k, None if v == "None" else float(v)]
+    return r
 
 
 def compare(paths):
     mpm = ke.mp()
     runs = []
     for p in paths:
-        for ln in open(p):
-            if ln.startswith("RESULT "):
-                runs.append(json.loads(ln[7:]))
+        found = [json.loads(ln[7:]) for ln in open(p) if ln.startswith("RESULT ")]
+        runs += found or [r for r in [parse_text(p)] if r]
     for key in sorted({(r["fi"], r["c"]) for r in runs}):
-        rs = sorted((r for r in runs if (r["fi"], r["c"]) == key), key=lambda r: (r["dps"], float(r["rtol"])))
+        rs = sorted((r for r in runs if (r["fi"], r["c"]) == key), key=lambda r: (r["dps"], float(r["rtol"]), -(r.get("cap") or 1)))
         groups = []
         for r in rs:
             for g in groups:
@@ -135,14 +206,16 @@ def compare(paths):
             else:
                 groups.append([r])
         print(f"\nrecord F_inf={key[0]:g} C={key[1]:g}\n")
-        print("| digits | rtol | end | eta_e | below the crossing | accepted | rejected | root-rank changes | seconds | ends agreeing within the bar |")
-        print("|---|---|---|---|---|---|---|---|---|---|")
+        print("| digits | rtol | step cap | end | eta_e | below the crossing | accepted | rejected | root-rank changes | seconds | ends agreeing within the bar |")
+        print("|---|---|---|---|---|---|---|---|---|---|---|")
         for r in rs:
             gi = next(i for i, g in enumerate(groups) if r in g)
-            print(f"| {r['dps']} | {r['rtol']} | {r['label']} {r['kind']} | {r['eta_e']} | {r['below']} | {r['acc']} | {r['rej']} | {r['hops']} | {r['t']} | {'ABCDEFGH'[gi]} |")
-        print("\ncrate from the states of each run (distance below the crossing in d0: end)\n")
+            print(f"| {r['dps']} | {r['rtol']} | {r.get('cap') or 'default'} | {r['label']} {r['kind']} | {r['eta_e']} | {r['below']} | {r['acc']} | {r['rej']} | {r['hops']} | {r['t']} | {'ABCDEFGH'[gi]} |")
+        print("\nF'' / (F''_lin sqrt(d0/d)) at the captures, and the crate's end from each state (distance below the crossing in d0: value; end)\n")
         for r in rs:
-            print(f"- {r['dps']} digits, rtol {r['rtol']}: " + "; ".join(f"{z}: {v[1]} {float(v[2]):.15g}" for z, v in sorted(r["crate"].items(), key=lambda kv: int(kv[0])) if v[2] is not None))
+            print(f"- {r['dps']} digits, rtol {r['rtol']}, cap {r.get('cap') or 'default'}: F''/prediction " + ", ".join(f"{z}: {v}" for z, v in sorted(r.get("norm", {}).items(), key=lambda kv: int(kv[0]))))
+        for r in rs:
+            print(f"- {r['dps']} digits, rtol {r['rtol']}, cap {r.get('cap') or 'default'}: crate " + "; ".join(f"{z}: {v[1]} {float(v[2]):.15g}" for z, v in sorted(r["crate"].items(), key=lambda kv: int(kv[0])) if v[2] is not None))
 
 
 if __name__ == "__main__":
