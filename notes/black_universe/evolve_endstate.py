@@ -3,7 +3,8 @@
 
     evolve_endstate.py controls --raw=DIR [--only=S1,K0,K1,K2,K3,R0,R1,P1,P2,P3,P4]  the controls
     evolve_endstate.py controls --raw=DIR --mutate=NAME                             the check that NAME must fail (exit 1)
-    evolve_endstate.py pilot --raw=DIR                                              c = -1.5, h = 0.005, A - A* = 1e-4, at most 3 h
+    evolve_endstate.py planted --raw=DIR                                            the planted member column by column (design 8.4)
+    evolve_endstate.py pilot --raw=DIR                                              c = -1, h = 0.0025, A - A* = 1e-4, at most 4 h
     evolve_endstate.py runs --raw=DIR                                               every case of the design, one after another
     evolve_endstate.py case --c=C --h=H --dA=D --raw=DIR                            one case
     evolve_endstate.py record --raw=DIR                                             controls, then the tables and verdicts
@@ -14,6 +15,7 @@ DIR holds the extracted perturbations, rho*, and the recorded columns; a stored 
 unchanged. Exit status 1 when a check fails.
 """
 import contextlib
+import copy
 import hashlib
 import json
 import math
@@ -49,6 +51,9 @@ SLICES = (40.0, 80.0, 119.5)
 RECORD = (6.0, 8.0, 10.0, 14.142135, 20.0, 21.213203, 28.284271, 40.0, 60.0, 80.0, 100.0, 119.5)
 MEMBERS = (-1.5, -1.0)
 DAS = (1e-5, 1e-4, 1e-3)
+FINE = {-1.5: (0.01, 0.005), -1.0: (0.005, 0.0025)}      # the two finest h of P1, R1 and the runs of record (design 8.4)
+P1_COLS = {-1.5: ((6.0, 7.25, 8.0, 8.25), (7.25, 8.25)), -1.0: ((6.0, 8.0), (6.0, 8.0))}     # P1's columns x+, and its static pair
+RMAXC = {-1.0: 6.2}                           # largest r to which the planted member meets TOL at both FINE h (design 8.4)
 BANDS = ((0.0, 8.0), (8.0, 14.0), (14.0, 20.0), (20.0, 25.0))
 CONT_JUMP = 1.0                             # cont_jump: a jump of this times delta-hat(rho_h) behind rho_h
 MUTATIONS = dict(Kpot="S1", yext="K0", shift="K1", nolnk="K2", cont_jump="K3", gauge217="R0", Vp_sign="R1", pot101="P1", b1="P2", beta0="P3", match_x="P4")
@@ -343,8 +348,8 @@ def case(c, h, dA, deg=3, jump=0.0, h_delta=None, kernel_mut=None):
 
 def all_cases():
     out = [(c, h, 1e-4) for h in (0.02, 0.01) for c in MEMBERS]
-    out += [(c, h, dA) for h in (0.01, 0.005) for dA in DAS for c in MEMBERS]
-    return list(dict.fromkeys(out))
+    out += [(c, h, dA) for c in MEMBERS for h in FINE[c] for dA in DAS]
+    return sorted(dict.fromkeys(out), key=lambda t: -t[1])
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -372,6 +377,14 @@ class Column:
             self.x_min = math.inf if j == m - 1 else -math.inf
             self.r_min = float(self.r[j])
         self.side = np.where(self.xm < self.x_min, 1.0, -1.0)
+
+    def upto(self, rmax):
+        """the same column with only its cells r <= rmax; min r and whether it is inside stay the whole column's"""
+        out = copy.copy(self)
+        keep = self.r <= rmax
+        for name in ("xm", "r", "f", "phi", "rp", "rm", "M", "side"):
+            setattr(out, name, getattr(self, name)[keep])
+        return out
 
 
 def columns(out, wants):
@@ -413,6 +426,9 @@ def m_b(mem, r, side, b):
 
 
 def rel(M, ref):
+    """max |M/ref - 1|; nan without a cell"""
+    if len(M) == 0:
+        return math.nan
     with np.errstate(divide="ignore", invalid="ignore"):
         d = np.abs(M / ref - 1)
     return float(np.max(d)) if np.isfinite(d).all() else math.inf
@@ -563,23 +579,29 @@ def on_ray(a, p, q, t):
 
 
 def match(slices, rec, xmax):
-    """Design 8.3: each column of run a in slices against run b on the ray with the same smallest r; rec(xs) records b's columns at the x+ in xs.
+    """Design 8.3 and 8.4: each column of run a in slices against run b on the ray with the same smallest r, or at the same x+ when a's or b's column
+    has no minimum of r; rec(xs) records b's columns at the x+ in xs.
     Per column: x (that ray's x+, None without one), how, dM, dM_far, and at the same x+ the difference of M (same) and of min r (dr_same)."""
-    wants = [v for a in slices for v in (a.want - 0.5, a.want)]
-    first = columns(rec(tuple(wants)), wants)
+    wants = sorted({v for a in slices for v in (a.want - 0.5, a.want, a.want + 0.5) if v <= xmax})
+    first = dict(zip(wants, columns(rec(tuple(wants)), wants)))
     found, near = [], []
-    for a, lo, at in zip(slices, first[0::2], first[1::2]):
+    for a in slices:
+        at = first[a.want]
         m = dict(want=a.want, xa=a.xp, x=None, how="no bracket", dM=math.inf, dM_far=math.inf, same=at_equal_r(a, at), dr_same=a.r_min / at.r_min - 1)
-        rs = (a.r_min, lo.r_min, at.r_min)
+        # the second column of b, for the first guess of the ray: below, or above where the one below has no minimum
+        by = next((first[v] for v in (a.want - 0.5, a.want + 0.5) if v in first and first[v].inner), None)
+        rs = (a.r_min, at.r_min) + ((by.r_min,) if by else ())
         xs = []
         if mut("match_x"):
             m.update(x=at.xp, how="same x+", dM=m["same"], dM_far=m["same"])
-        elif not (a.inner and lo.inner and at.inner):
-            m["how"] = "no minimum"
+        elif not (a.inner and at.inner):
+            m.update(x=at.xp, how="same x+, no minimum", dM=m["same"], dM_far=m["same"])
+        elif by is None:
+            m["how"] = "no second column"
         elif max(rs) / min(rs) - 1 <= TOL:
             m.update(x=at.xp, how="static", dM=m["same"], dM_far=m["same"])
-        elif at.r_min != lo.r_min:
-            g = at.xp + (a.r_min - at.r_min) * (at.xp - lo.xp) / (at.r_min - lo.r_min)
+        elif at.r_min != by.r_min:
+            g = at.xp + (a.r_min - at.r_min) * (at.xp - by.xp) / (at.r_min - by.r_min)
             if math.isfinite(g):
                 xs = [v for v in (round(0.02 * (round(g / 0.02) + k), 2) for k in range(-10, 11)) if 0 < v <= xmax]
         found.append(m)
@@ -829,14 +851,14 @@ def check_R0():
 def check_R1():
     notes, ok, n = [], True, 0
     for c in MEMBERS:
-        for h in (0.01, 0.005):
+        for h in FINE[c]:
             case(c, h, 1e-4)
         for dA in DAS:
-            paths = [os.path.join(RAW, "cols", case_name(c, h, dA) + ".npz") for h in (0.01, 0.005)]
+            paths = [os.path.join(RAW, "cols", case_name(c, h, dA) + ".npz") for h in FINE[c]]
             if not all(os.path.exists(p) for p in paths):
                 continue
             med = []
-            for h, p in zip((0.01, 0.005), paths):
+            for h, p in zip(FINE[c], paths):
                 out = dict(np.load(p))
                 if mut("Vp_sign"):
                     data = case_data(c, h, dA)
@@ -846,7 +868,7 @@ def check_R1():
             ok &= bool(ratios) and min(ratios) >= 3.0
             n += 1
             notes.append(f"c = {c:g}, A - A* = {dA:g}: " + ", ".join(f"{a:.1e}/{b:.1e}" for a, b in zip(*med)))
-    check("R1", "the constraint C--, which the kernel does not use, falls by >= 3 from h = 0.01 to 0.005 on the slices in every x- band", ok and n > 0,
+    check("R1", "the constraint C--, which the kernel does not use, falls by >= 3 from one to the other of the two finest h on the slices in every x- band", ok and n > 0,
           f"{n} pairs; " + "; ".join(notes))
 
 
@@ -864,8 +886,8 @@ class Throat(ep.Member):
         return self.b * np.sqrt(r * r + 1.0)
 
 
-def planted_rec(mem, h, shift, amp=0.0, pert=None, kernel_mut=None):
-    data = Data(mem, h, int(round(9.0 / h)), int(round(XM / h)), amp, pert)
+def planted_rec(mem, h, shift, amp=0.0, pert=None, kernel_mut=None, xmax=9.0):
+    data = Data(mem, h, int(round(xmax / h)), int(round(XM / h)), amp, pert)
     par = params(mem, kernel_mut)
     return lambda xs: record(data, mem.rh + shift, xs, par)
 
@@ -874,28 +896,30 @@ def shift_of(c):
     return float(case(c, 0.01, 1e-4)["shift"])
 
 
-def between_h(recs, cols, xmax):
-    """the planted runs of h = 0.01 and 0.005 through the matching rule: (pass, note)"""
-    ms = match(cols[0.01], recs[0.005], xmax)
-    return all(m["dM"] <= TOL for m in ms), "h = 0.01 against 0.005: " + ", ".join(f"{m['how']} {fmt(m['dM'])}" for m in ms)
+def between_h(hs, coarse, rec_fine, xmax):
+    """the planted columns of the coarser h against the finer run through the matching rule: (pass, note)"""
+    ms = match(coarse, rec_fine, xmax)
+    return all(m["dM"] <= TOL for m in ms), f"h = {hs[0]:g} against {hs[1]:g}: " + ", ".join(f"{m['how']} {fmt(m['dM'])}" for m in ms)
 
 
 def check_P1():
-    notes, ok, wants = [], True, (6.0, 8.0)
+    notes, ok = [], True
     for c in MEMBERS:
-        mem = ep.Member(c)
-        recs = {h: planted_rec(mem, h, shift_of(c), a_star(c, h), delta(c, h), "pot101" if mut("pot101") else None) for h in (0.01, 0.005)}
-        cols = {h: columns(recs[h](wants), wants) for h in recs}
+        mem, hs, rmax, (wants, pair_x) = ep.Member(c), FINE[c], RMAXC.get(c, math.inf), P1_COLS[c]
+        recs = {h: planted_rec(mem, h, shift_of(c), a_star(c, h), delta(c, h), "pot101" if mut("pot101") else None) for h in hs}
+        cols = {h: [col.upto(rmax) for col in columns(recs[h](wants), wants)] for h in hs}
         for h, cc in cols.items():
             fits = [fit_b(mem, col) for col in cc]
-            dr, dM = static_test(cc)
+            dr, dM = static_test([col for col in cc if col.want in pair_x])
             ok &= all(d <= TOL and abs(b - 1) <= TOL for d, b in fits) and dr <= TOL and dM <= TOL
-            notes.append(f"c = {c:g}, h = {h:g}: " + ", ".join(f"d = {d:.1e} at b = {b:.6f}" for d, b in fits) + f"; static min r {dr:.1e}, M {dM:.1e}")
-        good, note = between_h(recs, cols, 9.0)
+            notes.append(f"c = {c:g}, h = {h:g}, r <= {rmax:g}: "
+                         + ", ".join(f"x+ = {col.want:g}: d = {d:.1e} at b = {b:.6f}" for col, (d, b) in zip(cc, fits))
+                         + f"; static x+ = {pair_x[0]:g}, {pair_x[1]:g}: min r {dr:.1e}, M {dM:.1e}")
+        good, note = between_h(hs, cols[hs[0]], recs[hs[1]], 9.0)
         ok &= good
         notes.append(note)
-    check("P1", "the planted static member (A = A*_h) comes back: family b matches both columns to 1e-3 with b = 1 to 1e-3, the columns read as static, "
-          "and the two resolutions agree in M(r) to 1e-3", ok, "; ".join(notes))
+    check("P1", "the planted static member (A = A*_h) comes back: family b matches its columns to 1e-3 with b = 1 to 1e-3, the static pair reads as "
+          "static, and the two finest h agree in M(r) to 1e-3", ok, "; ".join(notes))
 
 
 def check_P2():
@@ -911,7 +935,7 @@ def check_P2():
             d1 = rel(col.M, m_b(ref, col.r, col.side, 1.0))
             ok &= d <= TOL and abs(b - 1.2) <= TOL and d1 > TOL
             notes.append(f"h = {h:g}, x+ = {col.want:g}: d = {d:.1e} at b = {b:.6f}, d(b = 1) = {d1:.1e}")
-    good, note = between_h(recs, cols, 9.0)
+    good, note = between_h((0.01, 0.005), cols[0.01], recs[0.005], 9.0)
     ok &= good
     notes.append(note)
     check("P2", "the planted member with b = 1.2 (c' = 1.44 c, c = -1.5) comes back with b = 1.2 to 1e-3, b = 1 does not match, "
@@ -951,7 +975,7 @@ def check_P3():
         ok &= max(lam) <= TOL and max(max(p) for p in fit["per"]) <= TOL and fit["dlam"] <= TOL and (dr > TOL or dM > TOL)
         notes.append(f"h = {h:g}: min r against lambda {max(lam):.1e}; L = {fit['L']:.6f}, beta = {fit['beta']:.6f}; "
                      + ", ".join(f"(M {a:.1e}, phi {b:.1e}, min r {c:.1e})" for a, b, c in fit["per"]) + f"; static min r {dr:.1e}, M {dM:.1e}; K free {free:.5f} against {mem.K:.5f}")
-    good, note = between_h(recs, both, 3.0)
+    good, note = between_h((0.01, 0.005), both[0.01], recs[0.005], 3.0)
     ok &= good
     notes.append(note)
     check("P3", "the planted exact family (#269, beta = 0.05): min r = lambda(sqrt2 x+) to 1e-3, the #269 rule accepts it, the columns read as not static, "
@@ -967,6 +991,28 @@ def check_P4():
         notes.append(f"{match_text(m)}; x+ off the true ray by {off:+.1e}")
     check("P4", "the matching rule on #269's data from two corners (v = V0 and V0 + 0.3): the ray with b's x+ = a's - 0.3/sqrt2 is found to 1e-3, "
           "M agrees there to 1e-3 and differs at the same x+", ok, "; ".join(notes))
+
+
+def first_bad(mem, col):
+    """the smallest r of a cell of the column further than TOL from the member, and the largest |M/M_member - 1|"""
+    d = np.abs(col.M / m_b(mem, col.r, col.side, 1.0) - 1)
+    bad = ~(d <= TOL)
+    return (float(col.r[bad].min()) if bad.any() else math.inf), float(np.max(d))
+
+
+def planted_scan():
+    say("planted static member (A = A*_h, rho* of the h = 0.01 case): each column's min r - 1, how far r rises behind it, "
+        "max |M/M_member - 1| and the smallest r of a cell beyond 1e-3")
+    for c, xs in ((-1.5, np.arange(6.0, 10.51, 0.25)), (-1.0, np.arange(5.0, 9.01, 0.5))):
+        mem, xs = ep.Member(c), tuple(float(x) for x in xs)
+        for h in FINE[c]:
+            rec = planted_rec(mem, h, shift_of(c), a_star(c, h), delta(c, h), xmax=xs[-1])
+            for col in columns(rec(xs), xs):
+                r_bad, d = first_bad(mem, col)
+                reach = col.r[col.side < 0]
+                say(f"   c = {c:g}, h = {h:g}, x+ = {col.want:g}: "
+                    + (f"min r - 1 = {col.r_min - 1:+.1e}, r behind it to {reach.max():.4g}" if col.inner else f"no minimum, r ends at {col.r[-1]:.6g}")
+                    + f"; max d {fmt(d)}; first r beyond 1e-3: {r_bad:.4g}")
 
 
 CHECKS = dict(S1=check_S1, K0=check_K0, K1=check_K1, K2=check_K2, K3=check_K3, R0=check_R0, R1=check_R1, P1=check_P1, P2=check_P2, P3=check_P3, P4=check_P4)
@@ -1048,61 +1094,73 @@ def parts(mem, col):
 
 
 def verdicts(c, dA, outs):
-    """outs: {h: stored columns}. Returns table rows (c, dA, h, x+, t, best, d, r range, verdict)."""
-    mem = ep.Member(c)
+    """outs: {h: stored columns}. Returns table rows (c, dA, h, x+, t, best, d, r covered, r excluded, verdict)."""
+    mem, (hc, hf), rmax = ep.Member(c), FINE[c], RMAXC.get(c, math.inf)
     ev_ = {}
     for h, out in outs.items():
-        sl = columns(out, SLICES)
-        rec = columns(out, [float(w) for w in out["want"]])
-        cand, f269 = candidates(mem, sl, rec)
-        ev_[h] = dict(slices=sl, cand=cand, f269=f269)
-        rec = [c for c in rec if c.inner]
-        say(f"  h = {h:g}: #269 fit L = {f269['L']:.6g} (M over the slices {fmt(f269['dM_all'])}), "
-            + (f"beta = {f269['beta']:.6g} (min r over {len(rec)} columns {fmt(f269['dlam'])})" if math.isfinite(f269["beta"])
-               else f"no beta brings the min r error below 1 on {len(rec)} columns"))
+        full = columns(out, SLICES)
+        sl = [col.upto(rmax) for col in full]
+        rec = columns(out, [float(w) for w in out["want"]])              # whole columns: only min r is read from them
+        have = [n for n, col in enumerate(sl) if len(col.r)]
+        cand, f269 = candidates(mem, [sl[n] for n in have], rec) if have else ([], None)
+        ev_[h] = dict(full=full, slices=sl, cand=dict(zip(have, cand)), f269=f269, per=dict(zip(have, f269["per"])) if have else {})
+        say(f"  h = {h:g}: cells with r <= {rmax:g} on {len(have)} of {len(SLICES)} slices")
+        rec = [col for col in rec if col.inner]
+        if have:
+            say(f"    #269 fit L = {f269['L']:.6g} (M over the slices {fmt(f269['dM_all'])}), "
+                + (f"beta = {f269['beta']:.6g} (min r over {len(rec)} columns {fmt(f269['dlam'])})" if math.isfinite(f269["beta"])
+                   else f"no beta brings the min r error below 1 on {len(rec)} columns"))
         for label, cs in (("slices", sl), ("all columns", rec)):
-            err, K = fit_K(cs, f269["L"])
+            err, K = fit_K(cs, f269["L"] if f269 else 1.0)
             say(f"    with K free on {label}: " + (f"K = {K:.5f} against -2c/pi = {mem.K:.5f}, min r {fmt(err)}"
                                                 if math.isfinite(err) else "no K and beta bring the min r error below 1"))
-        for n, col in enumerate(sl):
-            d = cand[n]
-            dM, dphi, dr = f269["per"][n]
-            say(f"    x+ = {col.want:g}: " + ", ".join(f"{k} {fmt(v[0])} ({v[1]:.6g})" for k, v in d.items())
-                + f"; #269 parts M {fmt(dM)}, phi {fmt(dphi)}, min r {fmt(dr)}")
-            say(f"      {parts(mem, col)}")
+        for n, col in enumerate(full):
+            if n in ev_[h]["cand"]:
+                dM, dphi, dr = ev_[h]["per"][n]
+                say(f"    x+ = {col.want:g}: " + ", ".join(f"{k} {fmt(v[0])} ({v[1]:.6g})" for k, v in ev_[h]["cand"][n].items())
+                    + f"; #269 parts M {fmt(dM)}, phi {fmt(dphi)}, min r {fmt(dr)}")
+            else:
+                say(f"    x+ = {col.want:g}: no cell with r <= {rmax:g}; r from {col.r.min():.5g} to {col.r.max():.5g}")
+            say(f"      all cells: {parts(mem, col)}")
         dr, dM = static_test(sl)
         say(f"    between slices: min r {fmt(dr)}, M at equal r {fmt(dM)}")
     rows = []
-    fine = sorted(outs)[:2]
-    two = fine == [0.005, 0.01]
-    ms = match(ev_[0.01]["slices"], recorder(c, 0.005, dA), XP) if two else None
-    res = [m["dM"] for m in ms] if two else None
+    two = hc in ev_ and hf in ev_
+    ms = match(ev_[hc]["slices"], recorder(c, hf, dA), XP) if two else None
+    h = hf if two else min(outs)
     for n, x in enumerate(SLICES):
-        h = min(outs)
-        col, d = ev_[h]["slices"][n], ev_[h]["cand"][n]
+        col, d = ev_[h]["slices"][n], ev_[h]["cand"].get(n)
+        full = ev_[h]["full"][n]
+        cut_r = f"{rmax:g} - {full.r.max():.4g}" if full.r.max() > rmax else "none"
+        if d is None:
+            rows.append((c, dA, h, x, SQ2 * x, "-", math.nan, "none", cut_r, f"no cell with r <= {rmax:g}"))
+            continue
         best = min(d, key=lambda k: d[k][0])
-        matched = [k for k in d if two and ev_[0.01]["cand"][n][k][0] <= TOL and ev_[0.005]["cand"][n][k][0] <= TOL]
+        matched = [k for k in d if two and n in ev_[hc]["cand"] and ev_[hc]["cand"][n][k][0] <= TOL and d[k][0] <= TOL]
         if not two:
-            verdict = "needs h = 0.01 and 0.005"
+            verdict = f"needs h = {hc:g} and {hf:g}"
         elif matched:
             best = min(matched, key=lambda k: d[k][0])
             verdict = "match"
-        elif d[best][0] > TOL and res[n] <= d[best][0] / 10:
+        elif d[best][0] > TOL and ms[n]["dM"] <= d[best][0] / 10:
             verdict = "shown not to match"
         else:
             verdict = "undecided"
-        rows.append((c, dA, h, x, SQ2 * x, best, d[best][0], col.r.min(), col.r.max(), verdict))
+        if two:
+            verdict += f" (h: {ms[n]['how']}, {fmt(ms[n]['dM'])})"
+        rows.append((c, dA, h, x, SQ2 * x, best, d[best][0], f"{col.r.min():.4g} - {col.r.max():.4g}", cut_r, verdict))
     if two:
-        a = static_test(ev_[0.005]["slices"])
-        rr = max(abs(x.r_min / y.r_min - 1) for x, y in zip(ev_[0.01]["slices"], ev_[0.005]["slices"]))
-        rm = float(np.max(res))
+        a = static_test(ev_[hf]["slices"])
+        rr = max(abs(x.r_min / y.r_min - 1) for x, y in zip(ev_[hc]["slices"], ev_[hf]["slices"]))
+        res = [m["dM"] for m in ms if not math.isnan(m["dM"])]
+        rm = max(res) if res else math.inf
         none = (a[0] > TOL and rr <= a[0] / 10) or (a[1] > TOL and rm <= a[1] / 10)
         static = a[0] <= TOL and a[1] <= TOL
-        say(f"  between h = 0.01 and 0.005: min r at the same x+ {fmt(rr)}; M at equal r:")
+        say(f"  between h = {hc:g} and {hf:g}: min r at the same x+ {fmt(rr)}; M at equal r:")
         for m in ms:
             say(f"    {match_text(m)}")
         say(f"  static solutions of V: {'none' if none else ('not excluded' if static else 'undecided')} "
-            f"(between slices at h = 0.005: min r {fmt(a[0])}, M {fmt(a[1])})")
+            f"(between slices at h = {hf:g}: min r {fmt(a[0])}, M {fmt(a[1])})")
     return rows
 
 
@@ -1126,9 +1184,9 @@ def report():
                 X, r, M = event217(c, outs[h], col, t)
                 say(f"  #217's diagonal at t = {t:g}: here x- = {X:.3f}, r = {r:.4f}, M = {M:.4f}")
             table += verdicts(c, dA, outs)
-    say("\n   c    A - A*      h     x+     t  best candidate           max d     r range           verdict")
-    for c, dA, h, x, t, best, d, r0, r1, v in table:
-        say(f"{c:5g} {dA:9g} {h:6g} {x:6g} {t:5.0f}  {best:23s} {fmt(d):>8s}  {r0:8.4g} - {r1:<8.4g} {v}")
+    say("\n   c    A - A*      h     x+     t  best candidate           max d     r covered         r excluded        verdict")
+    for c, dA, h, x, t, best, d, covered, excluded, v in table:
+        say(f"{c:5g} {dA:9g} {h:6g} {x:6g} {t:5.0f}  {best:23s} {fmt(d):>8s}  {covered:17s} {excluded:17s} {v}")
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -1212,9 +1270,11 @@ def main():
     if cmd == "controls":
         only = ARGS.get("only")
         controls(only.split(",") if only else ([MUTATIONS[MUT]] if MUT else None))
+    elif cmd == "planted":
+        planted_scan()
     elif cmd == "pilot":
-        DEADLINE = time.time() + 3 * 3600
-        case(-1.5, 0.005, 1e-4)
+        DEADLINE = time.time() + 4 * 3600
+        case(-1.0, 0.0025, 1e-4)
     elif cmd == "runs":
         for c, h, dA in all_cases():
             case(c, h, dA)

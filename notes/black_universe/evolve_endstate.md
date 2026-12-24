@@ -85,12 +85,12 @@ A relabeling of x⁻ only, so the equations and the kernel (`evolve.row_step`) a
 |---|---|
 | members | c = −1.5, −1 |
 | A − A\*ₕ | 1e-5, 1e-4, 1e-3 (the floor is 2e-8 to 3e-8) |
-| h | 0.01 and 0.005 everywhere; 0.02 also at 1e-4, for the order |
+| h | 0.01 and 0.005 everywhere; 0.02 also at 1e-4, for the order (8.4: 0.005 and 0.0025 at c = −1) |
 | grid | x⁺ ≤ 120, x⁻ ≤ 25 |
 | slices | columns x⁺ = 40, 80, 119.5; they meet #217's diagonal near t = √2 x⁺ = 57, 113, 169 |
 
 **Pilot:** c = −1.5, h = 0.005, A − A\* = 1e-4. It stops with a non-zero exit if the bisection has no bracket, if a cell of a
-recorded column is not finite before the column's cut, or after 3 h of wall time.
+recorded column is not finite before the column's cut, or after 3 h of wall time. (8.4 replaces this pilot.)
 
 ## 4. The comparison and the verdicts
 
@@ -227,6 +227,36 @@ rule. One control is added, a planted truth for the rule itself:
 |---|---|---|---|
 | P4 | #269's exact family at h = 0.01 from two corners, v = V0 and V0 + 0.3. Ingoing rays are v = const, so a's column x⁺ = X is b's x⁺ = X − 0.3/√2, and x⁻ is relabeled too. Columns x⁺ = 2.5, 3 | the ray found is within 1e-3 of x⁺ = X − 0.3/√2 and M on it within 1e-3; M at the same x⁺ differs by more than 1e-3 | `match_x` (b's column at x⁺ = X) |
 
+
+**8.4, 2026-12-23: the planted cases** (coordinator's ruling on the P1 and P2 failures). No run of record had started.
+The 1e-3 bar is unchanged. What failed, negative-mass-raw `I241-rpi5/logs/controls_a.log` and `controls_b.log`:
+
+| control | failure |
+|---|---|
+| P1, c = −1.5 | the column x⁺ = 6 has no minimum of r, so the static test read its last value: min r differs by 2.3e-2 |
+| P1, c = −1 | on x⁺ = 8, max d = 0.11 at h = 0.01 and 0.92 at h = 0.005; the column runs to r = 53 and 1.4e4 |
+| P2 | at b = 1.2 the columns x⁺ = 6, 8 have no minimum, so 8.3 had no ray; d itself is ≤ 5e-7 |
+
+- **No minimum.** A column with no minimum of r, a's or b's, is compared with b's column at the same x⁺ at equal r. The
+  output says which columns did. Where only b's column at X − 0.5 has none, the first guess uses X + 0.5.
+- **c = −1 takes finer h.** Its two finest h are 0.005 and 0.0025, for P1, R1 and the runs of record. c = −1.5 keeps
+  0.01 and 0.005.
+- **r_max.** `evolve_endstate.py planted` reads the planted static member column by column (`I241-rpi5/logs/planted.log`).
+  The smallest r of a cell beyond 1e-3 of the member, at the coarser / finer h:
+
+  | c | x⁺ = 6 | 7 | 7.25 | 7.5 | 8 | 8.25 | 8.5 | 9 |
+  |---|---|---|---|---|---|---|---|---|
+  | −1.5 | none | none | none | none | none | none | 7.2 / 16.6 | 3.2 / 7.0 |
+  | −1 | none | 28 / 60 | | 10 / 21 | 6.2 / 12.9 | | 4.1 / 9.4 | 2.9 / 6.5 |
+
+  The bad r falls as x⁺ grows, so this is the member's departure seeded by truncation, not only an error at large r.
+- **P1's columns.** At c = −1.5: x⁺ = 6, 7.25, 8, 8.25, the static test on 7.25 and 8.25. Columns have a minimum from
+  x⁺ = 7.25 on and lose cells from 8.5 on, so this is the widest pair of the scan. At c = −1: x⁺ = 6, 8, as declared.
+  r_max is the largest r to which P1's columns meet 1e-3 at both finest h: **6.2 at c = −1**, none at c = −1.5.
+- **Runs of record** take the same r_max. Each verdict states the r it covers and what it leaves out.
+- **Pilot:** c = −1, h = 0.0025, A − A\* = 1e-4, stopped after 4 h.
+- **Open, asked on #241:** every late slice at c = −1 has its smallest r above 6.2 (21 to 77 in development), so this
+  r_max leaves those slices no cell. The code applies it as ruled.
 
 ## 9. What δ̂ of another h changes
 
