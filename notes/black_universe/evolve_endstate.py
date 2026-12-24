@@ -1277,8 +1277,8 @@ def check_V1():
              ("d far, h difference small", row(small, far), "shown not to match"), ("d inf, h difference small", row(small, inf), "shown not to match"),
              ("d within TOL, h difference small", row(small, ok_d), "match"), ("static: d far, h differences small", static(far, small, small), "none")]
     wrong = [f"{name}: {got}, not {want}" for name, got, want in cases if got != want]
-    check("V1", "planted d and h differences through the verdict rules: an inf or a nan in either shows neither a match nor a non-match, "
-          "and finite ones give both", not wrong, f"{len(cases)} cases; " + ("all as planted" if not wrong else "; ".join(wrong)))
+    check("V1", "planted d and h differences through the verdict rules: a nan in either, or an inf h difference, shows neither a match "
+          "nor a non-match, and a finite h difference shows both", not wrong, f"{len(cases)} cases; " + ("all as planted" if not wrong else "; ".join(wrong)))
 
 
 CHECKS = dict(S1=check_S1, K0=check_K0, K1=check_K1, K2=check_K2, K3=check_K3, R0=check_R0, R1=check_R1, P1=check_P1, P2=check_P2, P3=check_P3, P4=check_P4,
