@@ -175,6 +175,13 @@ def stored_crossing():
     return out
 
 
+def crate_crossing():
+    """taylor_radial.md 5.3: the crate's 22-digit crossing table, {eps: {"s2": ..., "N": ..., "M": ...}} as strings"""
+    sec = open(os.path.join(HERE, "taylor_radial.md")).read().split("### 5.3 ")[1].split("\n\n")[1]
+    rows = re.findall(r"\|\s*([+-]1)\s*\|\s*([0-9.]+)\s*\|\s*([0-9.]+)\s*\|\s*([0-9.]+)\s*\|", sec)
+    return {int(e): {"s2": a, "N": b, "M": c} for e, a, b, c in rows}
+
+
 def stored_modes():
     """RESULTS.md section 7: {alpha0: (w token, thr token, [root tokens])}"""
     text = open(RESULTS).read()
@@ -1025,12 +1032,12 @@ def qd_star(eps, w, tag, **kw):
 
 
 def check_Q1(eps, h="2.5e-4", n=9, name="E", **kw):
-    """12.5: the stars of window `name` in both lanes (dd: order 30, tail 40; qd: order 56, tail 80), omega_N and omega_M as the
+    """12.5: the stars of window `name` in both lanes (dd: order 30, tail 40; qd: order 30, plan tolerance 1e-62, tail 80), omega_N and omega_M as the
     extrema of the interpolating polynomials of N and M against omega, and their difference between the lanes"""
     import mpmath as mp
     mp.mp.dps = 80
-    stored = stored_crossing()[eps]
-    w0 = mp.mpf(stored["σ² = 0"])
+    stored = crate_crossing()[eps]
+    w0 = mp.mpf(stored["s2"])
     h = mp.mpf(h)
     rows = []
     for i in range(n):
@@ -1042,7 +1049,7 @@ def check_Q1(eps, h="2.5e-4", n=9, name="E", **kw):
             ext[q, lane] = poly_extremum(ws, [mp.mpf(r[lane][q]) for r in rows])[0]
     dN, dM = abs(ext["N", "qd"] - ext["N", "dd"]), abs(ext["M", "qd"] - ext["M", "dd"])
     conv = all(r["qd"]["converged"] and r["dd"]["converged"] and r["q0"] for r in rows)
-    st_n, st_m = mp.mpf(stored["dN/dω = 0"]), mp.mpf(stored["dM/dω = 0"])
+    st_n, st_m = mp.mpf(stored["N"]), mp.mpf(stored["M"])
     summary = {k + "_" + lane: mp.nstr(v, 40) for (k, lane), v in ext.items()}
     summary.update(eps=eps, window=name, h=str(h), n=n, dN=mp.nstr(dN, 6), dM=mp.nstr(dM, 6), mutate=MUTATE)
     if RAW and os.path.isdir(RAW):
@@ -1051,7 +1058,7 @@ def check_Q1(eps, h="2.5e-4", n=9, name="E", **kw):
     t_q = sum(r["qd"]["layout_s"] + r["qd"]["newton_s"] + r["qd"]["steps_s"] for r in rows)
     report(f"Q1{name}_eps{eps:+d}", conv and dN <= CRIT["Q1_TOL"] and dM <= CRIT["Q1_TOL"],
            f"omega_N dd {mp.nstr(ext['N', 'dd'], 28)} qd {mp.nstr(ext['N', 'qd'], 28)}, omega_M dd {mp.nstr(ext['M', 'dd'], 28)} qd {mp.nstr(ext['M', 'qd'], 28)}; "
-           f"|qd - dd| omega_N {float(dN):.1e}, omega_M {float(dM):.1e} (limit {CRIT['Q1_TOL']:g}); dd against the stored table (informal): "
+           f"|qd - dd| omega_N {float(dN):.1e}, omega_M {float(dM):.1e} (limit {CRIT['Q1_TOL']:g}); dd against the table of 5.3 (informal, 1e-18): "
            f"{float(abs(ext['N', 'dd'] - st_n)):.1e}, {float(abs(ext['M', 'dd'] - st_m)):.1e}; stars converged and q0 {conv}; qd {t_q:.0f} s for {n} stars")
 
 
