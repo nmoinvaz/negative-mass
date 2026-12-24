@@ -209,6 +209,8 @@ $c=-3/10$ ($r_S=1.363$) and on Schwarzschild; with $r_S=1$ it misses by $5\times
 - Data with tails. δφ ∼ 1/ρ and a non-compact δF at infinity (the exact mode itself) are read through cuts, as in #259; the proof of δM_ADM = −κΘ needs δφ = δF = 0 beyond a finite ρ.
 - Evolved data other than #248's classes and the exact mode, and the other static family members (is r = √L R the only regular static c₁ ≠ 0 perturbation of the fixed theory).
 - The literature. κ δ r_S-type first laws are not checked against Bardeen–Carter–Hawking or Iyer–Wald *(unverified)*.
+  *Update (#312, [literature.md](../literature.md), the section of #312): read against Iyer–Wald's Theorem 6.1 and Wald (1993); κ and M_ADM
+  match. Bardeen–Carter–Hawking could not be fetched and was not read.*
 - Precision beyond the solver's: at c = −0.3 the evolved horizon-fit c₁ is 9.0e-7 off the exact value, 1.1 times inside 1e-6.
 
 ## 9. Recommended tasks
