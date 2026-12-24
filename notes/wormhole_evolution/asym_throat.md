@@ -191,3 +191,8 @@ The declared suite (the planted member, M1 and M6 at D = 4, h = 0.02, X = 100) d
 | `pl_split` | PL2 | max \|ΔS\| 0.82 | as declared |
 
 No mutation is silent. The extra checks in `A_one_end` and `mirror` are fired by the mechanism the mutation names, so they are omissions of 0.6, not unrelated firings; they are reported, not hidden.
+
+### 1.6 What 1.3 and 1.4 show (the coordinator accepted addendum 1 on 2026-12-24 and kept PL3b at 0.004)
+
+- **Resolution of the spatial test.** SEP does not detect a planted error of amplitude 0.002 (9.3e-4 against its bar 1e-3) and detects 0.004 (1.9e-3). Its resolution is between 0.002 and 0.004, in the units of PL3b. A member whose SEP value is within a factor of two of the bar (5e-4 to 2e-3) is read with that resolution in mind; the SEP verdict of such a member is not sharper than the bar.
+- **X = 100 is too short for k_inf at one-sided data.** The declared reduced suite failing JTK unmutated at X = 100 (M1 +2.5e-3, M6 +1.0e-3) is a result, not only a defect of the suite: the single-power extrapolation has not converged on the last e-fold there, which agrees with the development reading +1.8% at (0.5, −0.1) (d9_0.5_-0.1: g at its lower bound 0.05). It is the reason for X = 400 at D = 4. The runs of record at D = 5 and D = 6 use X = 200; their development runs at X = 100 passed JTK (+1.5e-5 and −2e-6 at (0.3, −0.05)), but their larger-drift members (M8, M11) were not read at X = 200 in development, so a JTK miss there would be read as a short X, not as a failure of the prediction, and reported with its g.
