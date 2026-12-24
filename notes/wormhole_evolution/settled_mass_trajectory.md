@@ -231,3 +231,26 @@ The verdict set is the 23 (fourteen, N1–N3, X1–X3, Y1–Y3). #317's "21" is 
 
 `settled_mass_trajectory.py` (command `analyze --raw=PATH [--part=controls|record] [--mutate=NAME] [--baseline=FILE]`), `settled_mass_trajectory_output.txt` (the record), this note;
 raw `negative-mass-raw/I332-negative-mass-sprite2` (README, `dev/` the controls runs and the 18 mutation effects, `record/`, `mut/` the 18 mutations of the record, `scripts/`).
+
+## Coordinator's review (#332)
+
+Read: the saved design (raw `DESIGN.md`), the departures section, the results and the diff. The files are those the task
+names. Stored runs only; no evolution was started.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python -I`, one thread, `nice -n 10`), into raw
+`I332-negative-mass-sprite2/mac_review` (`run_review.sh` there), 3 min: `analyze --part=record` exit 1, with the same checks and
+verdicts as the record except FRZ317, which passes on the Mac. `--part=controls --mutate=sign_flip` exit 1, newly firing PLD,
+PLD-anti and REP317D, its declared set.
+
+Ruling on the runner's judgment call (it continued past FRZ317 and PRD2):
+- **FRZ317** is #317's same-machine check, and its reference was written on the Mac. It fails on the sprite (up to 4.1e-8)
+  and passes on the Mac, as FRZ did in #333. The cause is the platform; it stays failed in the sprite's record.
+- **PRD2 fails on both machines.** The reader at ε = 2e-2 reads ṙ_th 5.1e-6 below the planted value at h = 0.005, against a bar
+  of 5e-6. The three pairs that end at 2e-2 rest on a reader that misses its planted bar, and are marked so in the table.
+- **The verdicts do not depend on those pairs.** CR1's X part fails at 5e-3 → 1e-2 (1.06e-5 at X1). CR2 is at most +0.523 at
+  every pair, and below 0.8 at the three without 2e-2. So the table is used, with the 2e-2 pairs flagged.
+- The issue's "fourteen's spread (2.0e-5)" is #317's value at 1e-3 → 1e-2 only. The runner applied it as written and reported
+  the per-pair spread beside it. That is right; the per-pair version gates nothing.
+
+Status: *numerical evidence*. Both acceptance rules are not met and the table is reported. The cause of X's larger move is
+not shown.
