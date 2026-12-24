@@ -8,13 +8,11 @@ publish = false
 [dependencies]
 multishoot = "=5.0.0"
 multidouble = "6.1.0"
-# the Taylor tables of multishoot#79 (module `table`), merged into multishoot main (75d1e1e) and in no release (5.0.0 predates it); renamed so that the
-# crates.io multishoot above stays the one the default build uses. The feature lib_table waits for the release that contains the module.
-multishoot_tables = { package = "multishoot", git = "https://github.com/nmoinvaz/multishoot", rev = "75d1e1e67a37cb977817d666c2b2a2570d0e144b", optional = true, features = ["mutate"] }
+# the Taylor tables (module `table`) of multishoot 10.2.2, renamed so that the multishoot above stays the one the integrator uses; its
+# multidouble 10 is a different crate from the multidouble 6 above, and the table is copied between the two by words (table.rs)
+multishoot_tables = { package = "multishoot", version = "=10.2.2", features = ["mutate"] }
 
 [features]
-# J's table (table.rs: build_table) from multishoot's `table` module instead of the crate's own step rule (negative-mass #192); compatible with lib_plane and complex
-lib_table = ["dep:multishoot_tables"]
 # the k-plane stepper of multishoot::plane (negative-mass #189) in place of plane.rs's own integrate and gram_schmidt
 lib_plane = []
 # the complex lane Cx<T> (a pair of lane values), D at complex s and the planted complex systems (negative-mass #188);

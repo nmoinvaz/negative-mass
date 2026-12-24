@@ -43,23 +43,33 @@ dependencies = [
 ]
 
 [[package]]
-name = "multishoot"
-version = "5.0.0"
+name = "multidouble"
+version = "10.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "096d5d01f5170d3cd782c964383b6abc075109d9c254b5e54886e15c6fd556ef"
+checksum = "1dc1567af3c49785013b36f0bd3c489cc12290d38a575eede00946611759f6ef"
 dependencies = [
- "multidouble",
- "multisolver",
  "rayon",
 ]
 
 [[package]]
 name = "multishoot"
 version = "5.0.0"
-source = "git+https://github.com/nmoinvaz/multishoot?rev=75d1e1e67a37cb977817d666c2b2a2570d0e144b#75d1e1e67a37cb977817d666c2b2a2570d0e144b"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "096d5d01f5170d3cd782c964383b6abc075109d9c254b5e54886e15c6fd556ef"
 dependencies = [
- "multidouble",
- "multisolver",
+ "multidouble 6.1.0",
+ "multisolver 0.3.0",
+ "rayon",
+]
+
+[[package]]
+name = "multishoot"
+version = "10.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dd4e652b4756eb96e53cfc28c5a0ba7d4de76741744fe8764c975985c25e50d8"
+dependencies = [
+ "multidouble 10.5.1",
+ "multisolver 0.9.3",
  "rayon",
 ]
 
@@ -69,7 +79,17 @@ version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72b0ff8d5619d319724c67a4aa02f0ede309f029bf00ecdf6dce5ae4d553ac75"
 dependencies = [
- "multidouble",
+ "multidouble 6.1.0",
+ "rayon",
+]
+
+[[package]]
+name = "multisolver"
+version = "0.9.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1b4b6dcdd6d531b23f9521d4cdc1b4ccc6893fd5f201cbcea0a3a2c54a2eac42"
+dependencies = [
+ "multidouble 10.5.1",
  "rayon",
 ]
 
@@ -97,7 +117,7 @@ dependencies = [
 name = "taylor_polar"
 version = "0.1.0"
 dependencies = [
- "multidouble",
- "multishoot 5.0.0 (registry+https://github.com/rust-lang/crates.io-index)",
- "multishoot 5.0.0 (git+https://github.com/nmoinvaz/multishoot?rev=75d1e1e67a37cb977817d666c2b2a2570d0e144b)",
+ "multidouble 6.1.0",
+ "multishoot 10.2.2",
+ "multishoot 5.0.0",
 ]
