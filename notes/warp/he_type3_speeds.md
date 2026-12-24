@@ -320,3 +320,23 @@ depends on the load of the machine and is not monotone in v: Le v = 500 took 349
 section 7. The tanh-form check agreed with the cover at every speed (`agree_g`, `agree_y` and `cells` true in all 107
 records). Not certified: the count at speeds off the grid, which is evidence between the grid speeds; and v < 0.002 or
 v > 1000.
+
+## Coordinator's review (#137)
+
+- **Scope.** The branch adds this note, `he_type3_speeds.py`, its plot script, output, brackets and graph, and one dated
+  paragraph in `he_type3.md`. `he_type3_count.py` and `he_type3.py` are imported unchanged. The design (sections 0–8)
+  was committed (cbf43b7, e6c8a45) before the run of record at 8478029.
+- **Rerun on the Mac** (`OMP_NUM_THREADS=1`, nice 10, raw `I137-dh170/mac_review`). `--summary` gives the stored table
+  and brackets byte for byte. `--checks=bracket` re-certifies both ends of both brackets to 3 and 2 (1328 s).
+  `--mutate=sigma-1e-3` fires on `paper` and `bracket`, as declared and as stored: the upper end of each bracket
+  certifies to 3, and the paper radii move by 4.22e-5 and 7.87e-5.
+- **Reading.** The count is certified at each of the 107 grid speeds. It is 3 up to v = 7.3558 and 2 from 7.3559 at Le,
+  and 3 up to 19.9372 and 2 from 19.9374 at Rodal. Each bracket holds the end of branch A from section 5's map.
+  That the count changes exactly once, and the count between grid speeds, are *numerical evidence*, as section 2 says.
+- **Not yet independent.** #136 checked #133's cover with code that shares no interval machinery, at the two paper
+  speeds. The parts this branch adds are checked only by the controls and by the tanh-form agreement, which stops at
+  z = 2000. Those parts are: z_t chosen at a general speed, the cover run piece by piece, and the raised precision for
+  far root cells. No independent code has re-certified a speed away from the paper's, so the brackets wait on the
+  follow-up before they are relied on.
+- **Status.** The counts at the grid speeds are *certified*, with the trusted code of section 7. The brackets are
+  certified as changes of count. The single change is *numerical evidence*.
