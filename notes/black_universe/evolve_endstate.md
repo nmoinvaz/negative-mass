@@ -320,6 +320,13 @@ had started.
 - **An h difference is required**, at both c. The code passed "shown not" when d and the h difference were both infinite
   (no bracket, or M ≤ 0). Fixed before any run of record: d counts as 1 where it is only known to be at least 1, and a
   missing difference leaves the row *undecided*.
+- **A control on the verdict rules** (coordinator's ruling), V1 below. It found two more holes of the same kind, both
+  fixed before any run of record (raw `dev/dev44_v1_unfixed.out`): a NaN d of one candidate could be skipped when the
+  best candidate was taken, and a NaN h difference of one slice was dropped from the static-solutions line.
+
+| id | check | pass | mutation that must fire it |
+|---|---|---|---|
+| V1 | 15 planted pairs of d and h difference through the row rule and the static-solutions rule that `verdicts()` uses | neither match nor non-match on a NaN in either or an infinite h difference; a small h difference gives *match*, *shown not* (d = ∞ included, as 1) and "none" | `noguard` (the d/10 rule without its finite guard) |
 
 **Results under 8.6.** P5 passes (raw `I241-rpi5/logs/controls_p5_86.log`): 96.7 % and 97.0 % of the partnered cells in
 band, medians 3.9985 and 3.9936. `order1` fails it (`controls_p5_86_order1.log`). The finest-h difference of M is 7.9e-6
