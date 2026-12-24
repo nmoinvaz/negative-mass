@@ -28,7 +28,7 @@ getcontext().prec = 60
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 CRATE = os.path.join(HERE, "taylor_radial")
-BIN = os.path.join(CRATE, "target", "release", "taylor_radial")
+BIN = os.environ.get("TR_BIN") or os.path.join(CRATE, "target", "release", "taylor_radial")
 RESULTS = os.path.join(HERE, "RESULTS.md")
 RAW_DEFAULT = os.path.abspath(os.path.join(HERE, "..", "..", "..", "negative-mass-raw", "I194-mac"))
 I10 = os.path.abspath(os.path.join(HERE, "..", "..", "..", "negative-mass-raw", "I10-rpi5"))
