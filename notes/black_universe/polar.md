@@ -181,6 +181,8 @@ not met; the count and the rate (to 6e-4) are unaffected.
 `g1_wrong` (3 against 0, ℓ = 1, c = −1.5), `scan_range` (0 against 1, M-AdS c = 0.5), `ads_bc` (fires the spectral check), `qnm_L` (P2), `l1_pot` (P3a, P3b), `spec_sign` (S6). Three were silent or mis-targeted in development
 and were replaced or retargeted before being declared (`ang_L`, `g1_wrong`, `ads_bc`); the raw README lists them.
 
+**Update from #243** ([polar_mads.md](polar_mads.md)): the polar ℓ = 1, 2 modes of the M-AdS wormholes with a gravitational Dirichlet condition at the AdS end, real W in [0.01, 24] per b (*numerical evidence*): one growing ℓ = 1 mode at c = 0.03 … 10 (W = 0.0203 … 13.894 per b), none in range at c ≤ 0.01; ℓ = 2 none at c ≤ 5 and two at c = 10; the c → 0⁺ limit of the quasinormal modes is not reproduced (§3.4 there).
+
 ## 5. Where the printed text and the derivation disagree
 
 Reported, not corrected. [ABCKY23] is arXiv:2212.12601 (the version of 27 Dec 2022; equation numbers from its PDF).
