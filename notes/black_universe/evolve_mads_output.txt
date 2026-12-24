@@ -1,0 +1,234 @@
+# evolve_mads_output.txt: output of record for evolve_mads.md (#244)
+# assembled from negative-mass-raw I244-negative-mass-sprite1 (a Fly sprite, x86-64 Linux, numba, one thread, nice 10); worktree at main 449b659 plus the files of this note
+# Commands are from notes/black_universe; the last line of each log block is its exit code.
+
+=== reproductions, run first with the code unchanged ===
+--- polar.py mads 0.5 --res=R2 --out=repro/polar_mads_c0.5_R2.json  (stored: polar.md Sec. 4, W = 1.7097870029)
+n_roots 1 W 1.7097870028547713 seconds 157.7
+rc=0
+--- evolve.py job --c=-1.5 --h=0.01 --out=repro/evolve_c-1.5_h0.01  (stored: evolve_families.md, lo = -7.041130273137242e-07, hi = -7.04113021492958e-07)
+lo -7.041130273137242e-07 hi -7.04113021492958e-07 status done secs 99.0
+rc=0
+
+=== evolve_mads.py check  (the full run, final file) ===
+[pass] R1.c0.5: #218's M-AdS root through polar.py (R2 settings) against polar.md Sec. 4: 1.7097870029 vs 1.7097870029  (rel 2.6e-11, bar 1e-9)
+[pass] R1.c3.0: #218's M-AdS root through polar.py (R2 settings) against polar.md Sec. 4: 5.2037281506 vs 5.2037281506  (rel 1.3e-12, bar 1e-9)
+{"c": -1.5, ... "lo": -7.041130273137242e-07, "hi": -7.04113021492958e-07, "fate_lo": -1, "bisect_runs": 37, "bisect_secs": 45.0, "status": "done", "secs": 95.7}
+[pass] R2: evolve.py job --c=-1.5 --h=0.01, unchanged: lo = -7.041130273137242e-07 vs -7.041130273137242e-07  (rel 0.0e+00, bar 1e-9, 96 s)
+[pass] W1.c0.5.neu: cutoff problem (Y' = 0 at rho_b = -6.0): W_b = 1.70982241 against #218's 1.7097870029  (rel 2.1e-05, bar 5e-05)
+[pass] W1.c0.5.dirctl: control, Y = 0 at the cutoff: W = 1.75842112, must differ from #218's by >= 1%  (rel 2.8e-02)
+[pass] W1.c3.0.neu: cutoff problem (Y' = 0 at rho_b = -3.0): W_b = 5.21063229 against #218's 5.2037281506  (rel 1.3e-03, bar 0.002)
+[pass] W1.c3.0.dirctl: control, Y = 0 at the cutoff: W = 5.68935077, must differ from #218's by >= 1%  (rel 9.3e-02)
+[pass] B1.c0.5.order: static member, t <= 3.0, m = (512, 1024, 2048): orders of max|r|, |f|, |phi| error [[2.003, 2.001, 2.001], [2.002, 2.001, 2.0]]  (bar [1.75, 2.25])
+[pass] B1.c0.5.size: static member, error at the finest m: [2.5474669625991098e-05, 5.217088846438955e-05, 2.456265812367242e-05]  (bar 1e-4)
+[pass] B1.c3.0.order: static member, t <= 0.8, m = (1024, 2048, 4096): orders of max|r|, |f|, |phi| error [[2.0, 2.002, 2.001], [2.0, 2.001, 2.0]]  (bar [1.75, 2.25])
+[pass] B1.c3.0.size: static member, error at the finest m: [1.088838474050391e-06, 2.7893299174852615e-06, 1.5281511673848058e-06]  (bar 1e-4)
+[pass] B2a.acc: test scalar in pure AdS, cutoff R_b = 10, against the exact reflection off the cutoff: error/peak at m = 256, 512, 1024: [0.00748, 0.00376, 0.00189]  (bar 2% at m = 1024)
+[FAIL] B2a.order: the same, order of convergence m = 512 -> 1024: 0.99  (bar >= 1.75)
+[pass] B2b: against the true (source-free) reflection at r = infinity: error/peak at R_b = 5, 10, 20 (m = 1024): [0.5956, 0.179, 0.0325]; the cutoff error falls by 3.3 and 5.5  (bar >= 3 per doubling of R_b)
+[FAIL] B3.c0.5: growth rate of Y at the observer from the truncation seed, t in (7.0, 9.0), m = 1024: 0.7567; W_b = 1.70982  (rel -0.557, bar 0.015)
+[FAIL] B3.c3.0: growth rate of Y at the observer from the truncation seed, t in (2.0, 3.0), m = 2048: 0.4603; W_b = 5.21063  (rel -0.912, bar 0.015)
+[pass] B3c0: control, c = 0 (Ellis), rho_b = -6, m = 1024, t in [5, 8]: rate 1.18214, cutoff problem W_b = 1.18197  (rel +1.5e-04, bar 0.015)
+[diag] B3x: c, strip rate, cutoff W_b, relative difference (rho_b = -6, m = 1024, t in [5, 8]):
+         c = 0.0  rate 1.1821  W_b 1.1820  rel +0.000
+         c = 0.1  rate 1.1857  W_b 1.2639  rel -0.062
+         c = 0.2  rate 1.1021  W_b 1.3586  rel -0.189
+         c = 0.3  rate 0.9830  W_b 1.4670  rel -0.330
+[FAIL] LR: linear response of Y to a +- 1e-6 pulse (odd part), t in (7.0, 9.0): rate 0.7541; W_b = 1.70982  (rel -0.559, bar 0.015)
+[diag] B4c: the same measure on #217's unchanged kernel at c = -1.5 (no boundary), t = 14: C_-- 8.483e-08, Y 6.836e-04, ratio +0.0001
+[diag] B4: C_-- (grid minus the exact member's grid) on the observer's column, against Y there (zero for a perturbation that satisfies the constraint):
+         c = 0.5 (rho_b = -6, m = 1024), t = 4.0: C_-- -1.059e-04, Y +2.977e-04, ratio -0.356
+         c = 0.5 (rho_b = -6, m = 1024), t = 6.0: C_-- -5.013e-04, Y +1.315e-03, ratio -0.381
+         c = 0.5 (rho_b = -6, m = 1024), t = 8.0: C_-- -2.299e-03, Y +5.985e-03, ratio -0.384
+         c = 0.0 (rho_b = -6, m = 1024), t = 5.0: C_-- +1.295e-06, Y +4.251e-04, ratio +0.003
+         c = 0.0 (rho_b = -6, m = 1024), t = 7.0: C_-- +9.637e-07, Y +4.537e-03, ratio +0.000
+
+14 of 18 checks pass; failing: B2a.order, B3.c0.5, B3.c3.0, LR
+rc=1
+
+=== evolve_mads.py check --only=B1 --mutate=rb_off ===
+[FAIL] B1.c0.5.order: static member, t <= 3.0, m = (512, 1024, 2048): orders of max|r|, |f|, |phi| error [[0.005, -0.023, -0.024], [0.002, -0.013, -0.013]]  (bar [1.75, 2.25])
+[FAIL] B1.c0.5.size: static member, error at the finest m: [0.037403532042380894, 0.13765052553446494, 0.06530265289175285]  (bar 1e-4)
+[FAIL] B1.c3.0.order: static member, t <= 0.8, m = (1024, 2048, 4096): orders of max|r|, |f|, |phi| error [[-0.013, -0.013, -0.013], [-0.007, -0.007, -0.007]]  (bar [1.75, 2.25])
+[FAIL] B1.c3.0.size: static member, error at the finest m: [0.009909080211313537, 0.03769225130750403, 0.01874869017575409]  (bar 1e-4)
+
+0 of 4 checks pass; failing: B1.c0.5.order, B1.c0.5.size, B1.c3.0.order, B1.c3.0.size; mutation rb_off
+rc=1
+
+=== evolve_mads.py check --only=B1 --mutate=bc_f_sign ===
+[FAIL] B1.c0.5.order: static member, t <= 3.0, m = (512, 1024, 2048): orders of max|r|, |f|, |phi| error [[-0.005, -0.002, 0.004], [-0.001, 0.0, 0.001]]  (bar [1.75, 2.25])
+[FAIL] B1.c0.5.size: static member, error at the finest m: [0.14186253081115385, 0.19196355003978, 0.08208721969431831]  (bar 1e-4)
+[FAIL] B1.c3.0.order: static member, t <= 0.8, m = (1024, 2048, 4096): orders of max|r|, |f|, |phi| error [[0.001, 0.001, 0.001], [0.0, 0.0, 0.0]]  (bar [1.75, 2.25])
+[FAIL] B1.c3.0.size: static member, error at the finest m: [0.01291755222366553, 0.05086654061736334, 0.023444306681880356]  (bar 1e-4)
+
+0 of 4 checks pass; failing: B1.c0.5.order, B1.c0.5.size, B1.c3.0.order, B1.c3.0.size; mutation bc_f_sign
+rc=1
+
+=== evolve_mads.py check --only=B2 --mutate=bc_phi_sign ===
+[FAIL] B2a.acc: test scalar in pure AdS, cutoff R_b = 10, against the exact reflection off the cutoff: error/peak at m = 256, 512, 1024: [nan, nan, nan]  (bar 2% at m = 1024)
+[FAIL] B2a.order: the same, order of convergence m = 512 -> 1024: nan  (bar >= 1.75)
+[FAIL] B2b: against the true (source-free) reflection at r = infinity: error/peak at R_b = 5, 10, 20 (m = 1024): [nan, nan, nan]; the cutoff error falls by nan and nan  (bar >= 3 per doubling of R_b)
+
+0 of 3 checks pass; failing: B2a.acc, B2a.order, B2b; mutation bc_phi_sign
+rc=1
+
+=== evolve_mads.py check --only=B2 --mutate=bc_dirichlet ===
+[FAIL] B2a.acc: test scalar in pure AdS, cutoff R_b = 10, against the exact reflection off the cutoff: error/peak at m = 256, 512, 1024: [0.67594, 0.67618, 0.67624]  (bar 2% at m = 1024)
+[FAIL] B2a.order: the same, order of convergence m = 512 -> 1024: -0.00  (bar >= 1.75)
+[FAIL] B2b: against the true (source-free) reflection at r = infinity: error/peak at R_b = 5, 10, 20 (m = 1024): [0.9811, 0.7287, 0.4112]; the cutoff error falls by 1.3 and 1.8  (bar >= 3 per doubling of R_b)
+
+0 of 3 checks pass; failing: B2a.acc, B2a.order, B2b; mutation bc_dirichlet
+rc=1
+
+=== evolve_mads.py variants ===
+c = 0.5, rho_b = -6.0; the cutoff problem's W_b = 1.70982; static t <= 3 at m = 512, 1024, 2048; growth rate of the seed at m = 1024, t in [7, 9] (or the last window before |Y| = 0.05)
+               closure     static orders (max err, m=2048)      rate
+             dirichlet                 [2.0, 2.0]  5.2e-05     0.757
+                normal            unstable (OverflowError)      none
+  conformal(theta=1.0)               unstable (ValueError)      none
+  conformal(theta=0.1)               [2.02, 2.01]  5.3e-05     0.757
+                  fixf               [2.06, 2.03]  5.3e-05     0.755
+constraintE(theta=1.0)                            unstable      none
+constraintE(theta=0.05)               [1.95, 1.98]  3.6e-04     0.748
+                 euler                            unstable      none
+                  line            unstable (OverflowError)      none
+                 robin                            unstable      none
+             ghost_eoo               [1.81, 1.99]  1.9e-03      none
+             ghost_eee                            unstable      none
+rc=0
+
+=== evolve_mads.py spectrum (spectrum_c0_m384) ===
+c = 0.0, rho_b = -6.0, m = 384, h = 0.02578, K = 548, state 3294; fixed-point residual max 6.34e-07 (truncation)
+leading eigenvalues (growth rate Re ln mu / dt, Im), of 3294:
+   +1.18194 +0.00000   |mu| = 1.04403358
+   +0.16989 +0.38010   |mu| = 1.00621317
+   +0.16989 -0.38010   |mu| = 1.00621317
+   +0.10540 +0.00000   |mu| = 1.00385026
+   +0.06220 +0.97441   |mu| = 1.00227036
+   +0.06220 -0.97441   |mu| = 1.00227036
+   +0.00740 +1.35461   |mu| = 1.00026976
+   +0.00740 -1.35461   |mu| = 1.00026976
+leading real eigenvalues: [1.18194, 0.1054, -1.16331, -339.61672]
+Y(l)/Y(0) of the leading real eigenvector: {-1.5: 0.201, -1.0: 0.378, -0.5: 0.656, 0.0: 1.0, 0.5: 1.386, 1.0: 1.809, 1.5: 2.229, 2.0: 2.679}
+rc=0
+
+=== evolve_mads.py spectrum (spectrum_c0.1_m256) ===
+c = 0.1, rho_b = -6.0, m = 256, h = 0.01886, K = 480, state 2886; fixed-point residual max 6.25e-05 (truncation)
+leading eigenvalues (growth rate Re ln mu / dt, Im), of 2886:
+   +1.20356 +0.00000   |mu| = 1.03262720
+   +0.12583 +1.38348   |mu| = 1.00336222
+   +0.12583 -1.38348   |mu| = 1.00336222
+   +0.10985 +1.64886   |mu| = 1.00293472
+   +0.10985 -1.64886   |mu| = 1.00293472
+   +0.07506 +2.70555   |mu| = 1.00200419
+   +0.07506 -2.70555   |mu| = 1.00200419
+   +0.05902 +2.23720   |mu| = 1.00157557
+leading real eigenvalues: [1.20356, 0.05634, -1.17929, -317.51629, -521.61089]
+Y(l)/Y(0) of the leading real eigenvector: {-1.5: 0.191, -1.0: 0.367, -0.5: 0.646, 0.0: 1.0, 0.5: 1.396, 1.0: 1.822, 1.5: 2.249, 2.0: 2.701}
+rc=0
+
+=== evolve_mads.py spectrum (spectrum_c0.5_m256_outflow) ===
+c = 0.5, rho_b = -4.0, m = 256, h = 0.00954, K = 700, state 4206; fixed-point residual max 1.30e-04 (truncation)
+leading eigenvalues (growth rate Re ln mu / dt, Im), of 4206:
+   +0.74215 +0.00000   |mu| = 1.01006510
+   -0.01378 -4.46167   |mu| = 0.99981401
+   -0.01378 +4.46167   |mu| = 0.99981401
+   -0.02175 +3.82311   |mu| = 0.99970656
+   -0.02175 -3.82311   |mu| = 0.99970656
+   -0.02796 -5.11761   |mu| = 0.99962276
+   -0.02796 +5.11761   |mu| = 0.99962276
+   -0.03372 +0.00000   |mu| = 0.99954501
+leading real eigenvalues: [0.74215, -0.03372, -0.73541]
+Y(l)/Y(0) of the leading real eigenvector: {-1.5: 0.186, -1.0: 0.328, -0.5: 0.607, 0.0: 1.0, 0.5: 1.438, 1.0: 1.893, 1.5: 2.358, 2.0: 2.843}
+rc=0
+
+=== evolve_mads.py spectrum (spectrum_c0.5_m256_lmax4) ===
+c = 0.5, rho_b = -4.0, m = 256, h = 0.00954, K = 848, state 5094; fixed-point residual max 1.31e-04 (truncation)
+leading eigenvalues (growth rate Re ln mu / dt, Im), of 5094:
+   +0.74325 +0.00000   |mu| = 1.01008006
+   -0.00098 +5.35504   |mu| = 0.99998683
+   -0.00098 -5.35504   |mu| = 0.99998683
+   -0.01070 -5.93119   |mu| = 0.99985562
+   -0.01070 +5.93119   |mu| = 0.99985562
+   -0.01356 -4.79260   |mu| = 0.99981709
+   -0.01356 +4.79260   |mu| = 0.99981709
+   -0.02093 +0.00000   |mu| = 0.99971756
+leading real eigenvalues: [0.74325, -0.02093, -0.73739, -874.33724]
+Y(l)/Y(0) of the leading real eigenvector: {-1.5: 0.185, -1.0: 0.328, -0.5: 0.607, 0.0: 1.0, 0.5: 1.437, 1.0: 1.888, 1.5: 2.342, 2.0: 2.797}
+rc=0
+
+=== evolve_mads.py spectrum (spectrum_c3_m256) ===
+c = 3.0, rho_b = -3.0, m = 256, h = 0.00331, K = 768, state 4614; fixed-point residual max 2.74e-04 (truncation)
+leading eigenvalues (growth rate Re ln mu / dt, Im), of 4614:
+   -0.03015 +0.00000   |mu| = 0.99985880
+   -0.43931 +17.01259   |mu| = 0.99794425
+   -0.43931 -17.01259   |mu| = 0.99794425
+   -0.44009 +18.76574   |mu| = 0.99794063
+   -0.44009 -18.76574   |mu| = 0.99794063
+   -0.44709 -20.51232   |mu| = 0.99790790
+   -0.44709 +20.51232   |mu| = 0.99790790
+   -0.49988 +22.26661   |mu| = 0.99766113
+leading real eigenvalues: [-0.03015, -2194.40022]
+Y(l)/Y(0) of the leading real eigenvector: {-0.5: 0.39, 0.0: 1.0, 0.5: 1.626, 1.0: 2.18}
+rc=0
+
+=== planted_family.py case --c=0.5 (the unchanged script; the kernel against #269's exact family) ===
+c 0.5 beta 0.05 h 0.02 Xp 2.0 Xm 2.4 sup error of r, f, phi against the exact family: [0.00033407, 0.00098831, 0.00057922]
+c 0.5 beta 0.05 h 0.01 Xp 2.0 Xm 2.4 sup error of r, f, phi against the exact family: [8.3535e-05, 0.0002473, 0.00014492]
+c 0.5 beta 0.05 h 0.005 Xp 2.0 Xm 2.4 sup error of r, f, phi against the exact family: [2.0887e-05, 6.1849e-05, 3.6241e-05]
+c 0.5 beta 0.05 h 0.0025 Xp 2.0 Xm 2.4 sup error of r, f, phi against the exact family: [5.2225e-06, 1.5465e-05, 9.0616e-06]
+c 0.5 beta -0.05 h 0.02 Xp 2.0 Xm 2.4 sup error of r, f, phi against the exact family: [0.0015986, 0.0046843, 0.0027161]
+c 0.5 beta -0.05 h 0.01 Xp 2.0 Xm 2.4 sup error of r, f, phi against the exact family: [0.00039918, 0.0011713, 0.00067908]
+c 0.5 beta -0.05 h 0.005 Xp 2.0 Xm 2.4 sup error of r, f, phi against the exact family: [9.9754e-05, 0.0002928, 0.00016975]
+c 0.5 beta -0.05 h 0.0025 Xp 2.0 Xm 2.4 sup error of r, f, phi against the exact family: [2.4934e-05, 7.3192e-05, 4.2433e-05]
+rc=0
+
+=== the strip at c = 3 at early times (dev/dev_c3early.py) ===
+c=3 strip, rho_b=-3, m=2048, h=0.00041, 2|l_b|=1.199 (first reflection reaches the observer after this)
+ t=0.30 Y=-1.106e-06
+ t=0.40 Y=-4.356e-07 local rate -9.31
+ t=0.50 Y=-5.969e-07 local rate 3.16
+ t=0.60 Y=-8.168e-07 local rate 3.13
+ t=0.70 Y=-9.257e-07 local rate 1.25
+ t=0.80 Y=-1.033e-06 local rate 1.10
+ t=0.90 Y=-1.168e-06 local rate 1.22
+ t=1.00 Y=-1.309e-06 local rate 1.15
+ t=1.10 Y=-1.450e-06 local rate 1.02
+ t=1.20 Y=-1.591e-06 local rate 0.93
+ t=1.30 Y=-1.733e-06 local rate 0.85
+ t=1.40 Y=-1.875e-06 local rate 0.79
+ t=1.50 Y=-2.019e-06 local rate 0.74
+ t=1.60 Y=-2.165e-06 local rate 0.69
+ t=1.70 Y=-2.312e-06 local rate 0.66
+ t=1.80 Y=-2.460e-06 local rate 0.62
+ t=1.90 Y=-2.609e-06 local rate 0.59
+ t=2.00 Y=-2.760e-06 local rate 0.56
+ t=2.10 Y=-2.914e-06 local rate 0.54
+ t=2.20 Y=-3.069e-06 local rate 0.52
+ t=2.30 Y=-3.226e-06 local rate 0.50
+ t=2.40 Y=-3.384e-06 local rate 0.48
+ t=2.50 Y=-3.545e-06 local rate 0.46
+ t=2.60 Y=-3.708e-06 local rate 0.45
+ t=2.70 Y=-3.874e-06 local rate 0.44
+ t=2.80 Y=-4.041e-06 local rate 0.42
+ t=2.90 Y=-4.211e-06 local rate 0.41
+ t=3.00 Y=-4.383e-06 local rate 0.40
+
+=== diagnostics run with the development scripts (dev/dev_cprofile.py, dev_rb.py): r C_-- along a row; the boundary r of the relaxed closure ===
+dirichlet 0.2 c 0.5 T 7.0 h=0.0025
+  k=   2 l=-1.800  r=5.954  dC=-4.348e-03  r*dC=-2.588e-02
+  k=   5 l=-1.795  r=5.770  dC=-3.773e-03  r*dC=-2.177e-02
+  k=  20 l=-1.769  r=4.996  dC=-2.043e-03  r*dC=-1.021e-02
+  k=  60 l=-1.698  r=3.673  dC=-8.069e-04  r*dC=-2.964e-03
+  k= 150 l=-1.540  r=2.285  dC=-7.064e-04  r*dC=-1.614e-03
+  k= 512 l=-0.902  r=1.022  dC=-1.487e-03  r*dC=-1.519e-03
+  k=1024 l=+0.000  r=1.416  dC=-1.073e-03  r*dC=-1.520e-03
+conformal 0.1 c 0.5 T 7.0 h=0.0025
+  k=   2 l=-1.800  r=5.954  dC=-4.354e-03  r*dC=-2.592e-02
+  k=   5 l=-1.795  r=5.770  dC=-3.779e-03  r*dC=-2.181e-02
+  k=  20 l=-1.769  r=4.996  dC=-2.050e-03  r*dC=-1.024e-02
+  k=  60 l=-1.698  r=3.673  dC=-8.167e-04  r*dC=-3.000e-03
+  k= 150 l=-1.540  r=2.285  dC=-7.223e-04  r*dC=-1.651e-03
+  k= 512 l=-0.902  r=1.022  dC=-1.523e-03  r*dC=-1.556e-03
+  k=1024 l=+0.000  r=1.416  dC=-1.099e-03  r*dC=-1.556e-03
+relaxed conformal (theta=0.1), c=0.5, rho_b=-6, m=1024, t<=7: max |r_N/R_b - 1| = 2.84e-06, max |f_N - f_b| = 5.68e-06

@@ -171,6 +171,7 @@ The statement that the double-null linear problem disagrees with the master equa
 - The mode is extracted from the code; it is checked against #212 (E5, E6, E7) and not derived from #212's gauge. Only the radial mode of two members and a control, D = 4, one potential. Nothing about polar modes (#218) or the sourced black bounce (#223).
 - The horizon is never reached (tortoise gauge); the interior is not evolved. What state the side without a finder event ends in is not identified; late masses are roundoff-limited beyond t ≈ 40.
 - At double precision the member cannot be followed past the floor (T ≈ 16 to 20): beyond it the seed (roundoff and truncation) departs whatever A is. Statements about "late times" at the member are limited to that range.
+- The M-AdS wormholes (c > 0), whose AdS end needs a boundary in the grid: [evolve_mads.md](evolve_mads.md) (#244).
 
 ## Recommended tasks
 
