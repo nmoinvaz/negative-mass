@@ -183,3 +183,25 @@ evolve_classr.py analyze --raw=RAW [--mutate=time_unit|cls_fate_flip|seed_pair|p
 ```
 
 `evolve_classr_output.txt` is `check`, `analyze` and the fired sets of the mutations of the runs of record (negative-mass-raw `I250-negative-mass-sprite1`).
+
+## Coordinator's review (#250)
+
+- **Scope.** The branch adds this note, `evolve_classr.py` and its output, and one pointer line under `linear.md`'s task 3.
+  `evolve.py`, `linear.py` and `horizon_sector.py` are imported unchanged. The design was saved at 02:29 UTC, and the
+  first run of record started at 02:32 (raw `dev/` holds the pilots before it). Runs at h = 0.0025 take 12 to 14 s each,
+  because a run stops once its fate is read, so the run times are consistent with the logs.
+- **Rerun on the Mac** (`OMP_NUM_THREADS=1`, nice 10): `check` passes K1 to K7 in 161 s, with the stored verdicts.
+  `check --mutate=fn_b` fires exactly K3, as declared. `analyze` on the stored runs gives the stored lines. Raw:
+  `I250-negative-mass-sprite1/mac_review`.
+- **Class R.** The acceptance as worded is met: no divergent lifetime to t = 30 at h = 0.005 and 0.0025, and the seed
+  falls by 4 per halving. But c₂ = 0 holds only for the linearized data. The nonlinear family grows as K A² with
+  K = 4.33e3, independent of h, and it overtakes the seed above A_x = 6.3e-4 to 1.6e-4, which halves with h. #232's
+  amplitude 1e-3 is above A_x at every h. Reading K A² as a second-order c₂ is untested.
+- **Tuned family.** The slope is 1/κ within its 5 % fit error at two h (+3.1 %, +2.7 %), with A*ₕ at second order. The
+  error does not shrink with h, and the two sides disagree (+24 % and −18 % alone). A zero offset of −1.85e-3 |A*ₕ| fits,
+  as a diagnostic that is not gated. #217's own family at c = −1, also in the horizon sector, reads 1/κ to 0.14 %, so
+  the excess here is unexplained.
+- **Mutation sets.** `pstar_off` fires K4 and K5 where K4 alone was declared. `seed_pair` was added after the design. Both
+  are disclosed and do not change a verdict.
+- **Status.** Every lifetime and slope is *numerical evidence*. That the class R family has no threshold is shown only
+  for |A| below A_x(h) and for this placement.
