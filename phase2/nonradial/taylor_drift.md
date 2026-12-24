@@ -532,3 +532,36 @@ S5 (8) and S5b (16 more) and S12 (8) were also run, as information. `a6-check` o
 2. Pin the BLAS kernel (`OPENBLAS_CORETYPE`) in the floor protocol, or record it in each realization, so the ensembles of one issue are comparable; ε_Y and A move by about 2 with the machine.
 3. Give A at both l from one machine at a larger n (S5b took 16 realizations in 3 minutes at (5, 1000)): 24 or more at (6, 1000) would decide 0.62 against 1 for A_6 / A_5.
 4. Nothing here separates A_6 from A_5 inside #271's factor-3 window, so the carry costs nothing against this data; it is not shown to hold more tightly than that.
+
+### Coordinator's review (#686)
+
+Read: the design as first saved (raw `DESIGN_1421_original.md`, 14:21 UTC, before any run at (6, 1000)), amendments A1 to A4,
+the results, the discrepancies and the diff. The files are those the task names; `taylor_drift.py` gains the `a6-check` mode
+and no existing mode changes (no line deleted).
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python` with numpy on Accelerate, one thread, `nice -n 10`), into raw
+`I686-negative-mass-sprite1/mac_review` (`run_review.sh` there):
+
+- `a6-check` on the stored realizations: 19 of 21, C6_REPRO and RATIO failing, the sprite's verdicts.
+- `a6-check --mutate=gamma_ratio6`: C6_EXPO, C6_EXPO_MC, EXPO and EXPO_A fail, the declared set.
+- One realization on a third machine, (5, 1000, base, e = 0) through `floor-cplanes` and `floor-run` (`repro_mac/`): the crate's
+  D is the same to all printed digits; the signed gap g = D_scipy / D_crate − 1 and ε_Y are
+
+  | machine (BLAS) | g | ε_Y |
+  |---|---|---|
+  | #271, sprite2, Intel (OpenBLAS) | +4.17e-10 | 2.0e-14 |
+  | #686, sprite1, AMD EPYC (OpenBLAS) | +7.79e-10 | 3.7e-14 |
+  | Mac, Apple M (Accelerate) | +6.07e-12 | 5.7e-16 |
+
+  One realization, read post hoc; it is not an ensemble. It says the floor's size is set largely by the BLAS: a factor of about
+  70 between Accelerate and the two OpenBLAS kernels here, against the factor 2 between the two OpenBLAS kernels that A2 found.
+
+Rulings and remarks.
+- RATIO stays failed for `base` as declared. A3's switch to a same-machine A_5 came before any (6, 1000) number and is kept; with
+  the Mac datum above, an A measured on one BLAS does not carry to another, so the ratio's miss is read as a machine question,
+  as the section says.
+- C6_REPRO stays failed at its declared bar (bit identity); C6_REPRO8, added in A2, passes.
+- A_6 and the exponent (p = 1.98 ± 0.08, 1.88 ± 0.13) hold on one BLAS (the AMD sprite's, with #271's Intel ensembles at
+  γ = 12000; S12 on one machine gives 1.92 ± 0.11). Status: *numerical evidence*.
+- The two 19 MB copies of #271's J table (`inputs/`, `repro/…_regen`) are byte-identical to `I271-negative-mass-sprite2/
+  crate_jtable_l6.jsonl` (md5 4878a41b…) and are not kept in negative-mass-raw; the review ran against #271's file.
