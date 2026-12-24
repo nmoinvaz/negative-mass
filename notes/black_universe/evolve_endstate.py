@@ -7,6 +7,7 @@
     evolve_endstate.py runs --raw=DIR                                               every case of the design, one after another
     evolve_endstate.py case --c=C --h=H --dA=D --raw=DIR                            one case
     evolve_endstate.py record --raw=DIR                                             controls, then the tables and verdicts
+    evolve_endstate.py gauge --raw=DIR [--mutate=pot101]                            what delta-hat of another h changes (no check)
 
 DIR holds the extracted perturbations, rho*, and the recorded columns; a stored product is reused. #217's thresholds A*_h are read from
 --raw217=DIR (default ../../../negative-mass-raw/I217-mac/runs). evolve.py, evolve_potential.py, dn.py and planted_family.py are imported
@@ -293,23 +294,36 @@ def record(data, rho_t, xs, par, nolnk=False):
                 rho_t=rho_t, shift=rho_t - data.mem.rh, phi=np.array(phi))
 
 
-def case_data(c, h, dA, deg=3, jump=0.0, Xp=XP, Xm=XM):
+def delta_on_grid(c, h_delta, h):
+    """delta-hat extracted at h_delta, read at the offsets of grid h"""
+    pert = delta(c, h_delta)
+    if h_delta == h:
+        return pert
+    out = []
+    for a in pert:
+        x = np.arange(a.shape[1]) * h_delta
+        out.append(np.array([np.interp(np.arange(int(x[-1] / h) + 1) * h, x, row) for row in a]))
+    return out
+
+
+def case_data(c, h, dA, deg=3, jump=0.0, Xp=XP, Xm=XM, h_delta=None):
     mem = ep.Member(c)
-    return Data(mem, h, int(round(Xp / h)), int(round(Xm / h)), a_star(c, h) + dA, delta(c, h), deg, jump)
+    return Data(mem, h, int(round(Xp / h)), int(round(Xm / h)), a_star(c, h) + dA, delta_on_grid(c, h_delta or h, h), deg, jump)
 
 
-def case_name(c, h, dA, deg=3, jump=0.0):
-    return f"c{c:g}_h{h:g}_dA{dA:g}_deg{deg}" + (f"_jump{jump:g}" if jump else "")
+def case_name(c, h, dA, deg=3, jump=0.0, h_delta=None, kernel_mut=None):
+    return (f"c{c:g}_h{h:g}_dA{dA:g}_deg{deg}" + (f"_jump{jump:g}" if jump else "")
+            + (f"_delta{h_delta:g}" if h_delta not in (None, h) else "") + (f"_{kernel_mut}" if kernel_mut else ""))
 
 
-def case(c, h, dA, deg=3, jump=0.0):
+def case(c, h, dA, deg=3, jump=0.0, h_delta=None, kernel_mut=None):
     """rho* and the columns of one case, stored."""
-    name = case_name(c, h, dA, deg, jump)
+    name = case_name(c, h, dA, deg, jump, h_delta, kernel_mut)
     cpath = os.path.join(RAW, "cols", name + ".npz")
     if os.path.exists(cpath):
         return dict(np.load(cpath))
-    data = case_data(c, h, dA, deg, jump)
-    par = params(data.mem)
+    data = case_data(c, h, dA, deg, jump, h_delta=h_delta)
+    par = params(data.mem, kernel_mut)
     rpath = os.path.join(RAW, "rho", name + ".json")
     if os.path.exists(rpath):
         r = json.load(open(rpath))
@@ -1006,6 +1020,109 @@ def report():
 
 
 # --------------------------------------------------------------------------------------------------------------------
+# --------------------------------------------------------------------------------------------------------------------
+# what delta-hat of another h changes
+# --------------------------------------------------------------------------------------------------------------------
+FLOORS = (0.0, 1e-4, 1e-2)                   # cells with r - min r <= floor * min r are left out
+
+
+def matched_ray(a, rays_b):
+    """column a against b's ray of the same min r: b's ln M at equal r - min r, linear in min r between the two grid columns that bracket it.
+    Returns (that ray's x+, max |M_a/M_b - 1| per floor), or None when no ray of rays_b brackets a's min r."""
+    from scipy.interpolate import PchipInterpolator
+    rays_b = sorted(rays_b, key=lambda col: col.r_min)
+    i = int(np.searchsorted([col.r_min for col in rays_b], a.r_min))
+    if not 0 < i < len(rays_b):
+        return None
+    lo, hi = rays_b[i - 1], rays_b[i]
+    t = (a.r_min - lo.r_min) / (hi.r_min - lo.r_min)
+
+    def by_u(col, s):
+        sel = (col.side == s) & (col.r > col.r_min)
+        u, k = np.unique(np.log(col.r[sel] - col.r_min), return_index=True)
+        return u, col.M[sel][k]
+
+    worst = [0.0 for _ in FLOORS]
+    for s in (1.0, -1.0):
+        u, M = by_u(a, s)
+        (ul, Ml), (uh, Mh) = by_u(lo, s), by_u(hi, s)
+        inside = (u >= max(ul[0], uh[0])) & (u <= min(ul[-1], uh[-1]))
+        for n, floor in enumerate(FLOORS):
+            sel = inside & (np.exp(u) > floor * a.r_min)
+            if not sel.any():
+                continue
+            ref = (1 - t) * PchipInterpolator(ul, np.log(Ml))(u[sel]) + t * PchipInterpolator(uh, np.log(Mh))(u[sel])
+            worst[n] = max(worst[n], rel(M[sel], np.exp(ref)))
+    return (1 - t) * lo.xp + t * hi.xp, worst
+
+
+def delta_parts():
+    say("delta-hat extracted as #217 does at h, against h = 0.01, on the offsets 0 <= x <= 50 of each ray; Y = dr - (rho R/sqrt2) dphi does not see a relabeling")
+    for c in MEMBERS:
+        mem = ep.Member(c)
+        d = {h: delta(c, h, own=True) for h in (0.02, 0.01, 0.005)}
+        for h in (0.02, 0.005):
+            for side, (ray, sign) in enumerate((("outgoing", 1.0), ("ingoing", -1.0))):
+                step = max(h, 0.01)
+                x = np.arange(int(round(50.0 / step)) + 1) * step
+                rho = ev.tortoise_rho(mem, RC, sign * x / SQ2)[0]
+                q = rho * mem.R(rho) / SQ2
+                a, b = (d[k][side][:, np.round(x / k).astype(int)] for k in (h, 0.01))
+                Ya, Yb = a[0] - q * a[2], b[0] - q * b[2]
+                say(f"   c = {c:g}, h = {h:g}, {ray}: max |Y/Y_0.01 - 1| = {np.abs(Ya / Yb - 1).max():.1e}; max |dphi - dphi_0.01| = "
+                    f"{np.abs(a[2] - b[2]).max():.3f} where max |dphi_0.01| = {np.abs(b[2]).max():.3f}")
+
+
+def pair(title, a_case, b_case):
+    """two cases on the slices: at the same x+, and on the same ray (the same min r)"""
+    say(title)
+    ca = columns(case(*a_case[:3], h_delta=a_case[3]), SLICES)
+    c, h, dA, hd = b_case[:4]
+    kmut = b_case[4] if len(b_case) > 4 else None
+    out = case(c, h, dA, h_delta=hd, kernel_mut=kmut)
+    data = case_data(c, h, dA, h_delta=hd)
+    par = params(data.mem, kmut)
+    base = tuple(SLICES) + tuple(w - 1.0 for w in SLICES)
+    first = record(data, float(out["rho_t"]), base, par)
+    same = columns(first, SLICES)
+    guess = [w + (a.r_min - b.r_min) / (b.r_min - d.r_min) for w, a, b, d in zip(SLICES, ca, same, columns(first, base[3:]))]
+    near = [[v for v in (round(0.02 * (round(g / 0.02) + k), 2) for k in range(-10, 11)) if 0 < v <= XP - 0.5] for g in guess]
+    rec = record(data, float(out["rho_t"]), tuple(v for vs in near for v in vs), par)
+    for w, g, vs, a, b in zip(SLICES, guess, near, ca, same):
+        say(f"   x+ = {w:g}: same x+: min r {a.r_min / b.r_min - 1:+.2e}, M at equal r {fmt(at_equal_r(a, b))}")
+        m = matched_ray(a, columns(rec, vs)) if vs else None
+        if m is None:
+            say(f"      same ray: none among b's columns (x+ near {g:.2f}, recorded to x+ = {XP:g})")
+            continue
+        say(f"      same ray: b's x+ - a's = {m[0] - w:+.3f}; M at equal r - min r, over r - min r > f min r: "
+            + ", ".join(f"f = {f:g}: {v:.2e}" for f, v in zip(FLOORS, m[1])))
+
+
+def diagonals():
+    say("#217's own gauge and evolve_dep, c = -1.5, A - A* = 1e-4: r and M on the diagonal at t = 20, 30, 40; delta-hat extracted at h_delta")
+    c, mem = -1.5, ep.Member(-1.5)
+    for h in (0.02, 0.01, 0.005):
+        for h_delta in (0.02, 0.01, 0.005):
+            N = int(round(X217 / h))
+            dR, dL = (np.array([np.interp(np.arange(N + 1) * h, np.arange(a.shape[1]) * h_delta, row) for row in a]) for a in delta(c, h_delta, own=True))
+            with as217():
+                d = ev.mode_rays(mem, RC, N, h, a_star(c, h) + 1e-4, dR, dL)
+                rec = ev.evolve_dep(d, ev.params(mem), ev.Static(mem, RC, N, h), stop=False, record=True, tend=41.0)["rec"]
+            at = [int(t * SQ2 / (2 * h)) for t in (20.0, 30.0, 40.0)]
+            say(f"   grid h = {h:g}, h_delta = {h_delta:g}: r = " + ", ".join(f"{rec['r'][j]:.3f}" for j in at)
+                + "; M = " + ", ".join(f"{rec['M'][j]:.4f}" for j in at))
+
+
+def gauge():
+    delta_parts()
+    diagonals()
+    kmut = ("pot101",) if mut("pot101") else ()
+    pair("c = -1.5, A - A* = 1e-4, grid h = 0.02: delta-hat of h = 0.02 (a) against delta-hat of h = 0.01 (b)",
+         (-1.5, 0.02, 1e-4, 0.02), (-1.5, 0.02, 1e-4, 0.01) + kmut)
+    pair("c = -1.5, A - A* = 1e-4, delta-hat of h = 0.01: grid h = 0.02 (a) against grid h = 0.01 (b)",
+         (-1.5, 0.02, 1e-4, 0.01), (-1.5, 0.01, 1e-4, 0.01) + kmut)
+
+
 def main():
     global DEADLINE
     cmd = next((a for a in sys.argv[1:] if not a.startswith("--")), None)
@@ -1026,6 +1143,8 @@ def main():
             case(c, h, dA)
     elif cmd == "case":
         case(float(ARGS["c"]), float(ARGS["h"]), float(ARGS["dA"]))
+    elif cmd == "gauge":
+        gauge()
     elif cmd == "record":
         controls()
         report()
