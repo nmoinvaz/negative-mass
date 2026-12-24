@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The end state on the A > A* side of #217's black universes (#241). Design and criteria: evolve_endstate.md.
 
-    evolve_endstate.py controls --raw=DIR [--only=S1,K0,K1,K2,K3,R0,R1,P1,P2,P3,P4,P5]  the controls
+    evolve_endstate.py controls --raw=DIR [--only=S1,K0,K1,K2,K3,R0,R1,P1,P2,P3,P4,P5,V1]  the controls
     evolve_endstate.py controls --raw=DIR --mutate=NAME                             the check that NAME must fail (exit 1)
     evolve_endstate.py planted --raw=DIR                                            the planted member column by column (design 8.4)
     evolve_endstate.py pilot --raw=DIR                                              c = -1, h = 0.0025, A - A* = 1e-4, at most 4 h
@@ -59,7 +59,7 @@ ORDER_H = {-1.0: 0.01}                        # a third h for the order of a ver
 ORDER = (2.0 ** 1.75, 2.0 ** 2.25)            # #39's band for the ratio of differences
 BANDS = ((0.0, 8.0), (8.0, 14.0), (14.0, 20.0), (20.0, 25.0))
 CONT_JUMP = 1.0                             # cont_jump: a jump of this times delta-hat(rho_h) behind rho_h
-MUTATIONS = dict(Kpot="S1", yext="K0", shift="K1", nolnk="K2", cont_jump="K3", gauge217="R0", Vp_sign="R1", pot101="P1", b1="P2", beta0="P3", match_x="P4", order1="P5")
+MUTATIONS = dict(Kpot="S1", yext="K0", shift="K1", nolnk="K2", cont_jump="K3", gauge217="R0", Vp_sign="R1", pot101="P1", b1="P2", beta0="P3", match_x="P4", order1="P5", noguard="V1")
 
 ARGS = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
 MUT = ARGS.get("mutate")
@@ -1127,9 +1127,6 @@ def planted_scan():
                     + f"; max d {fmt(d)}; first r beyond 1e-3: {r_bad:.4g}")
 
 
-CHECKS = dict(S1=check_S1, K0=check_K0, K1=check_K1, K2=check_K2, K3=check_K3, R0=check_R0, R1=check_R1, P1=check_P1, P2=check_P2, P3=check_P3, P4=check_P4, P5=check_P5)
-
-
 def controls(only=None):
     for cid, fn in CHECKS.items():
         if only and cid not in only:
@@ -1233,7 +1230,60 @@ def with_M(col, keep, M):
 
 def tenth(h_diff, d):
     """whether the h difference is at most a tenth of d, d taken as 1 where it is only known to be at least 1; never without an h difference"""
+    if mut("noguard"):
+        return h_diff <= d / 10
     return math.isfinite(h_diff) and h_diff <= min(d, 1.0) / 10
+
+
+def row_verdict(met, left, other, hd):
+    """(best candidate, its d, verdict) of one row. left and other: {candidate: (d, constant)} of the finest run and of h_c; hd: the h difference
+    of M; met: whether the row's cells pass the order check."""
+    if not left:
+        return "-", math.nan, "undecided"
+    best = min(left, key=lambda k: left[k][0])
+    value = left[best][0]
+    matched = [k for k in left if other[k][0] <= TOL and left[k][0] <= TOL]
+    if met and matched and hd <= TOL:
+        best = min(matched, key=lambda k: left[k][0])
+        return best, left[best][0], "match"
+    if met and value > TOL and tenth(hd, value):
+        return best, value, "shown not to match"
+    return best, value, "undecided"
+
+
+def no_static(a0, rr, met, d, hds):
+    """whether no static solution of V is shown: min r differs between the slices by a0 and between h by rr, or M differs between the slices by d
+    with the h differences hds"""
+    res = [v for v in hds if not math.isnan(v)]
+    rm = max(res) if res else math.inf
+    return (a0 > TOL and rr <= a0 / 10) or (met and d > TOL and tenth(rm, d))
+
+
+def check_V1():
+    inf, nan, ok_d, small, far = math.inf, math.nan, 5e-4, 1e-5, 0.5
+
+    def row(hd, *ds):
+        left = {f"candidate {n}": (d, 1.0) for n, d in enumerate(ds)}
+        return row_verdict(True, left, left, hd)[2]
+
+    def static(d, *hds):
+        return "none" if no_static(0.0, 0.0, True, d, list(hds)) else "not shown"
+
+    cases = [("d inf, h difference inf", row(inf, inf), "undecided"), ("d nan", row(small, nan), "undecided"),
+             ("h difference nan", row(nan, far), "undecided"), ("h difference inf", row(inf, far), "undecided"),
+             ("d within TOL, h difference inf", row(inf, ok_d), "undecided"), ("d within TOL, h difference nan", row(nan, ok_d), "undecided"),
+             ("one candidate's d nan, another's far", row(small, far, nan), "undecided"),
+             ("static: d inf, h differences inf", static(inf, inf, inf), "not shown"), ("static: d nan", static(nan, small), "not shown"),
+             ("static: one h difference nan", static(far, nan, small), "not shown"), ("static: h difference inf", static(far, inf), "not shown"),
+             ("d far, h difference small", row(small, far), "shown not to match"), ("d inf, h difference small", row(small, inf), "shown not to match"),
+             ("d within TOL, h difference small", row(small, ok_d), "match"), ("static: d far, h differences small", static(far, small, small), "none")]
+    wrong = [f"{name}: {got}, not {want}" for name, got, want in cases if got != want]
+    check("V1", "planted d and h differences through the verdict rules: an inf or a nan in either shows neither a match nor a non-match, "
+          "and finite ones give both", not wrong, f"{len(cases)} cases; " + ("all as planted" if not wrong else "; ".join(wrong)))
+
+
+CHECKS = dict(S1=check_S1, K0=check_K0, K1=check_K1, K2=check_K2, K3=check_K3, R0=check_R0, R1=check_R1, P1=check_P1, P2=check_P2, P3=check_P3, P4=check_P4,
+              P5=check_P5, V1=check_V1)
 
 
 def verdicts(c, dA, outs):
@@ -1293,19 +1343,12 @@ def verdicts(c, dA, outs):
     for n, x in enumerate(SLICES):
         col, keep, d = fine[n], used[n], ev_[h]["cand"][n]
         left = d if m_all is None else m_all.get(n)              # the candidates refitted on the cells in band
-        best = min(left, key=lambda k: left[k][0]) if left else "-"
-        value = left[best][0] if left else math.nan
         if not three:
+            best = min(left, key=lambda k: left[k][0]) if left else "-"
+            value = left[best][0] if left else math.nan
             verdict = f"needs h = {', '.join(f'{v:g}' for v in (ho, hc, hf) if v is not None)}"
         else:
-            matched = [k for k in left if at_hc[n][k][0] <= TOL and left[k][0] <= TOL] if left else []
-            if met[n] and matched and hd[n] <= TOL:
-                best = min(matched, key=lambda k: left[k][0])
-                value, verdict = left[best][0], "match"
-            elif met[n] and value > TOL and tenth(hd[n], value):
-                verdict = "shown not to match"
-            else:
-                verdict = "undecided"
+            best, value, verdict = row_verdict(met[n], left, at_hc.get(n), hd[n])
             verdict += f" (h: {how[n]}, {fmt(hd[n])}"
             if ho is not None:
                 verdict += f" on the cells used; self-convergence above r = {RMAXC[c]:g}; {'' if met[n] else 'order not met; '}{counted[n]}"
@@ -1315,9 +1358,7 @@ def verdicts(c, dA, outs):
         a = static_test(ev_[hf]["slices"])
         in_order = static_test(good) if all(len(col.r) for col in good) else (a[0], math.nan)
         rr = max(abs(x.r_min / y.r_min - 1) for x, y in zip(ev_[hc]["slices"], ev_[hf]["slices"]))
-        res = [v for v in hd if not math.isnan(v)]
-        rm = max(res) if res else math.inf
-        none = (a[0] > TOL and rr <= a[0] / 10) or (all(met) and in_order[1] > TOL and tenth(rm, in_order[1]))
+        none = no_static(a[0], rr, all(met), in_order[1], hd)
         static = a[0] <= TOL and in_order[1] <= TOL and all(met)
         say(f"  between h = {hc:g} and {hf:g}: min r at the same x+ {fmt(rr)}; M at equal r:")
         for m in ms:
