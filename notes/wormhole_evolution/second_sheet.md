@@ -269,3 +269,28 @@ python3 second_sheet.py run --only=ellis --sector=5,odd
 ## Files
 
 `second_sheet.py`, `second_sheet_output.txt`, this note; one pointer line under recommended task 2 of `ellis_spectrum.md`; raw `negative-mass-raw/I290-negative-mass-sprite1` (README, `DESIGN.md`, `dev/`, `runs/`, `runs/mut/`).
+
+## Coordinator's review (#290)
+
+Read: the saved design (raw `DESIGN.md`, 13:33:46 UTC, before the runs of record), the results, the discrepancies and the diff.
+The files are those the task names; `ellis_spectrum.md` gains only the done mark under task 2.
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`), into raw
+`I290-negative-mass-sprite1/mac_review` (`run_review.sh` there), 8 min 26 s at four processes:
+
+- `run --only=ellis --sector=4,even`: 9 of 9; the zero at −0.20007856 − 0.26200061 i, as recorded.
+- `run --only=ellis --sector=5,odd`: 7 of 7; the zero at −0.38528205 − 0.32113011 i, as recorded.
+- `run --only=sheet,planted`: 19 of 19; the planted pole to 2.9e-13 and 1.5e-12 against the independent route (2.4e-13 and
+  1.0e-12 on the sprite; bar 1e-6).
+- `run --only=ellis --sector=4,even --mutate=first_sheet`: E1 and E3 in boxes A, B and C fail, the declared set.
+
+Remarks.
+- The answer to #272's open candidate is mixed. A second-sheet zero exists at D = 4 in the even sector that the throat data
+  excite, but its rate 0.2001 is 18 % below κ = 0.244. At D = 5 the even sector has none in the box; the odd sector's zero has
+  rate 0.385 against κ = 0.495, and the even data do not excite it. So no zero sits at κ. Whether the D = 4 zero carries the
+  transient, against #291's power-law reading, needs its residue and the cut's weight; nothing here decides it.
+- The counts rest on the argument principle at two edge spacings, not a validated count, and the positions on two routes that
+  share only the equation. Status: *numerical evidence*.
+- Checks without a control of their own (REF3-P2, S) are reported as such in the report.
+- The runner's shell once ended itself with `pkill -f` on the sprite. No run of record was affected; the jobs it ended are in
+  `dev/mut/killed/`. The sprite tasks now forbid `pkill`.
