@@ -968,3 +968,30 @@ and the driver (87c5ee3); the binary is `taylor_radial.197d08e.native`, built wi
 5. *Whether D's root at alpha_0 = 2.0 is a noise floor.* What: rerun the crate's D root finder with a tighter stop on the same star.
    Why: it differs from the eigen value by 9.69e-27 against 3.3e-30 for 5.6's value. Accept: the D root agrees with the eigen value
    to 1e-29, or the difference is shown to persist at the tighter stop. Depends on: #234.
+
+### Coordinator's review (#234)
+
+Read: the design (12.1 to 12.8), the raw README's amendments A1 to A24, the results and the diff. The files are those the
+task names.
+
+Rerun on the Mac, with a portable release build of the crate at the branch head (`cargo build --release --locked`, not
+native) and `~/Source/negative-mass/.venv/bin/python -I`, from copies of the stored checkpoints, into raw
+`I234-dh610/mac_review` (`run_review.sh` there):
+- `--only=PE,E1,EG`: exit 0 in 3 min. Its three CHECK lines equal `run_03_eig.log`'s at every printed digit, the 31-digit
+  σ₀² at both α₀ included; only the build and solve times differ.
+- `--only=PE,E1 --mutate=eignorm`: exit 1, PE and E1 fail with the record's numbers.
+The qd window (Q1), S3q and the other mutations were not rerun.
+
+Rulings, as posted on the issue.
+- **S3q stays not met** at the declared r_norm = 60 (2.1e-36 against 1e-45). The rows at r_norm 80 and 100 are post hoc
+  and do not change the verdict; recommended task 1 becomes the follow-up, with r_norm 80 declared before it runs.
+- The 2.3 % excess of the measured fall over 2k in the exponent is an open discrepancy.
+
+Remarks.
+- E1 compares the eigensolver with the crate's D root on the same star, and they share the star, J and the regular start
+  (12.3). The eigensolver is independent of #194's planes and of D's root finding, not of the star.
+- At α₀ = 2.0 the eigen value is 9.7e-27 from D's root on the same star but 3.3e-30 from 5.6's value. D's root may sit at its
+  noise floor; this is untested.
+- The qd planted lane, Q1b and Q2 are not done.
+
+Status: *numerical evidence* for σ₀² at α₀ = 2.0 and 3.0 and for ω_N, ω_M of the qd stars.
