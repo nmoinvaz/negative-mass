@@ -312,3 +312,24 @@ Logs of record in `I252-negative-mass-sprite1`: `run_01`, `run_02` (#206), `run_
 (regression of the failing cells), `run_08` to `run_10` (D1), `run_11` and `run_12` (D2), `run_13` (`assemble.py`
 controls), `run_14` (fmt, clippy).
 
+
+## Coordinator's review (#252)
+
+- **Scope.** The branch adds this note and its output, and one line in §9 of `singularity_locator_206.md`. The test is
+  multisolver's new `tests/locate_rounding.rs`, test-only, with `src/locate.rs` unchanged. It is on
+  [multisolver#62](https://github.com/nmoinvaz/multisolver/pull/62) (commit 3647fc5), not merged. The design was saved
+  at 19:03:55 local time, before the pilot (19:04) and the sweep of record (ending 19:09). A2 was saved at 19:10, after
+  the record, and its diagnostics are labeled as such.
+- **Rerun on the Mac** (aarch64; the sprite is x86_64), raw `I252-negative-mass-sprite1/mac_review`. The gated sweep in
+  three shards exits 101, 0 and 101, as on the sprite. All 288 cells give the same counts, wrong seeds, median bar and
+  median error. `LOCATE_ROUNDING_MUTATE=shift-s` fails `a3_planted_cells_obey_the_rule`. The 8 default tests pass on the
+  default build and with `--features portable`, and fmt and clippy (`--all-targets -D warnings`, default and portable)
+  are clean.
+- **Verdict.** A2 is **not met**: W2d f64 at δ = 100² u has 2 wrong of 100 resolved, and E1 f64 at the same δ has 1 of 1.
+  The per-cell rule stays as declared. The pooled count (11 of 10801) is reported, not used as the verdict. D1's 1000
+  seeds put the wrong rate of a weak series at 0.43 % per draw in f64, 0.28 % in double-double and 0.03 % in quad-double.
+  At that rate a 100-seed cell breaks the rule by chance. D1 also resolved null series 4 times in 1100 draws per cell.
+- **What it means for #207.** Under relative rounding noise, `locate`'s bar alone does not keep confident wrong results
+  below 1 % per cell in f64. #251's noise-propagated bar is to be run on these series as a held-out check (ruling on
+  #251, 2026-12-24).
+- **Status.** All counts are *numerical evidence*.
