@@ -22,6 +22,7 @@ mod star;
 mod table;
 
 use multidouble::dd::DD;
+use multidouble::qd::QD;
 use num::Num;
 use std::collections::HashMap;
 use std::time::Instant;
@@ -55,32 +56,51 @@ pub fn star_pars<T: Num>(m: &table::Model) -> star::StarPars<T> {
     star::StarPars { w: T::from_f64(m.omega), eps: T::from_f64(eps), lam: T::from_f64(m.lambda), mu: T::from_f64(m.mu), pi: T::pi() }
 }
 
+/// `starlane=qd` defaults to `startol=1e-45` and stops the secant at the double-double lane's 50 EPS.
 pub fn solve_cfg(a: &Args) -> star::SolveCfg {
-    star::SolveCfg { rs: a.f("rs", 1e-8), tol: a.f("startol", 1e-30), r_norm: a.f("rnorm", 32.0), r_class: a.f("rclass", 60.0), verbose: a.u("verbose", 0) > 0 }
+    let qd = a.s("starlane", "dd") == "qd";
+    star::SolveCfg {
+        rs: a.f("rs", 1e-8),
+        tol: a.f("startol", if qd { 1e-45 } else { 1e-30 }),
+        r_norm: a.f("rnorm", 32.0),
+        r_class: a.f("rclass", 60.0),
+        f_tol: a.f("ftol", if qd { 50.0 * <DD as Num>::EPS } else { 0.0 }),
+        verbose: a.u("verbose", 0) > 0,
+    }
 }
 
 fn cmd_star(a: &Args) {
+    match a.s("starlane", "dd") {
+        "dd" => star_solve::<DD>(a, 34),
+        "qd" => star_solve::<QD>(a, 66),
+        x => panic!("starlane {x}"),
+    }
+}
+
+fn star_solve<T: Num>(a: &Args, digits: usize) {
     let m = model(a);
-    let p = star_pars::<DD>(&m);
+    let p = star_pars::<T>(&m);
     let cfg = solve_cfg(a);
     let t = Instant::now();
     let (pc, mut zc, iters) = star::solve_central(&p, a.f("zguess", 0.98), &cfg);
     if mutate::on("zc1") {
-        zc = DD::from_f64(1.0);
+        zc = T::from_f64(1.0);
     }
     let el = t.elapsed().as_secs_f64();
     let alpha_c = zc.recip().sqrt();
+    let lane = if T::NAME == "dd" { String::new() } else { format!(",\"starlane\":\"{}\",\"ftol\":{:e}", T::NAME, cfg.f_tol) };
     println!(
-        "{{\"cmd\":\"star\",\"pc\":\"{}\",\"zc\":\"{}\",\"phic\":{:e},\"alpha_c\":{:e},\"secant_iters\":{},\"seconds\":{:.3},\"rs\":{:e},\"startol\":{:e},\"rnorm\":{}}}",
-        pc.sci(34),
-        zc.sci(34),
+        "{{\"cmd\":\"star\",\"pc\":\"{}\",\"zc\":\"{}\",\"phic\":{:e},\"alpha_c\":{:e},\"secant_iters\":{},\"seconds\":{:.3},\"rs\":{:e},\"startol\":{:e},\"rnorm\":{}{}}}",
+        pc.sci(digits),
+        zc.sci(digits),
         pc.to_f64().sqrt(),
         alpha_c.to_f64(),
         iters,
         el,
         cfg.rs,
         cfg.tol,
-        cfg.r_norm
+        cfg.r_norm,
+        lane
     );
 }
 
@@ -88,15 +108,29 @@ fn parse_star(a: &Args) -> (DD, DD) {
     (DD::parse(a.s("pc", "")), DD::parse(a.s("zc", "")))
 }
 
+/// The star of the arguments `pc=` `zc=` to r_end as double-double steps; `starlane=qd` builds it in the quad-double
+/// lane from 64-digit central data and rounds each step's coefficients.
+pub fn build_star_arg(a: &Args, m: &table::Model, cfg: &star::SolveCfg, r_end: f64) -> star::Star<DD> {
+    match a.s("starlane", "dd") {
+        "dd" => {
+            let (pc, zc) = parse_star(a);
+            star::build_star(pc, zc, &star_pars::<DD>(m), cfg, r_end)
+        }
+        "qd" => {
+            let (pc, zc) = (<QD as Num>::parse(a.s("pc", "")), <QD as Num>::parse(a.s("zc", "")));
+            star::build_star(pc, zc, &star_pars::<QD>(m), cfg, r_end).to_dd()
+        }
+        x => panic!("starlane {x}"),
+    }
+}
+
 /// state of the star at the given radii: (alpha, a, phi0, u, m) with full digits
 fn cmd_starcheck(a: &Args) {
     let m = model(a);
-    let p = star_pars::<DD>(&m);
     let cfg = solve_cfg(a);
-    let (pc, zc) = parse_star(a);
     let rs = a.list("r");
     let rmax = rs.iter().cloned().fold(0.0, f64::max) + 0.5;
-    let st = star::build_star(pc, zc, &p, &cfg, rmax);
+    let st = build_star_arg(a, &m, &cfg, rmax);
     for r in rs {
         let s = st.state(r);
         let bg = st.bg(r);
@@ -116,11 +150,10 @@ fn cmd_starcheck(a: &Args) {
 /// `Star::state` sums by Horner. 20 digits per coefficient (an f64 reader loses nothing).
 fn cmd_starsteps(a: &Args) {
     let m = model(a);
-    let p = star_pars::<DD>(&m);
     let cfg = solve_cfg(a);
-    let (pc, zc) = parse_star(a);
     let r_end = a.f("rend", 62.0);
-    let st = star::build_star(pc, zc, &p, &cfg, r_end);
+    let st = build_star_arg(a, &m, &cfg, r_end);
+    let (pc, zc) = (st.pc, st.zc);
     println!("{{\"cmd\":\"starsteps_head\",\"ns\":{},\"steps\":{},\"r_end\":{:e},\"pc\":\"{}\",\"zc\":\"{}\",\"rs\":{:e},\"startol\":{:e}}}", star::NS, st.steps.len(), st.r_end, pc.sci(34), zc.sci(34), cfg.rs, cfg.tol);
     for s in &st.steps {
         let f: Vec<String> = (0..4).map(|f| format!("[{}]", (0..=star::NS).map(|k| format!("\"{}\"", s.coef[f][k].sci(20))).collect::<Vec<_>>().join(","))).collect();
@@ -133,11 +166,9 @@ fn cmd_starsteps(a: &Args) {
 fn cmd_jtable(a: &Args) {
     let m = model(a);
     let l = a.u("l", 5);
-    let sp = star_pars::<DD>(&m);
     let cfg = solve_cfg(a);
-    let (pc, zc) = parse_star(a);
     let (rmin, rmax) = (a.f("rmin", 5e-4), a.f("rmax", 34.7));
-    let st = star::build_star(pc, zc, &sp, &cfg, rmax + 1.0);
+    let st = build_star_arg(a, &m, &cfg, rmax + 1.0);
     let tab = table::build_table(&st, l, &m, rmin, rmax);
     let pat: Vec<String> = tab.pattern.iter().map(|(i, j)| format!("[{},{}]", i, j)).collect();
     println!("{{\"cmd\":\"jtable_head\",\"l\":{},\"nb\":{},\"steps\":{},\"pattern\":[{}],\"linear_defect\":{:e}}}", l, table::NB, tab.x0.len(), pat.join(","), tab.linear_defect);
@@ -168,11 +199,9 @@ fn cmd_jtablehash(a: &Args) {
     }
     let m = model(a);
     let l = a.u("l", 5);
-    let sp = star_pars::<DD>(&m);
     let cfg = solve_cfg(a);
-    let (pc, zc) = parse_star(a);
     let (rmin, rmax) = (a.f("rmin", 5e-4), a.f("rmax", 34.7));
-    let st = star::build_star(pc, zc, &sp, &cfg, rmax + 1.0);
+    let st = build_star_arg(a, &m, &cfg, rmax + 1.0);
     let tab = table::build_table(&st, l, &m, rmin, rmax);
     let pat: Vec<String> = tab.pattern.iter().map(|(i, j)| format!("[{},{}]", i, j)).collect();
     let mut all = FNV_BASIS;
@@ -233,11 +262,9 @@ fn run_d<T: Num>(a: &Args) {
     let order = a.u("order", 30);
     let ctl = plane::Ctl { order, tol: a.f("tol", T::EPS * 100.0), hmax: a.f("hmax", 1.0), kj: a.u("kj", order) };
     let cfg = polar::Cfg { l, r0, rm, ctl, model: m };
-    let sp = star_pars::<DD>(&m);
     let scfg = solve_cfg(a);
-    let (pc, zc) = parse_star(a);
     let t = Instant::now();
-    let st = star::build_star(pc, zc, &sp, &scfg, rm + 1.0);
+    let st = build_star_arg(a, &m, &scfg, rm + 1.0);
     let t_star = t.elapsed().as_secs_f64();
     let t = Instant::now();
     let tab = table::build_table(&st, l, &m, r0 * 0.5, rm + 0.5);
