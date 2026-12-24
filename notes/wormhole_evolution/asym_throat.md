@@ -182,7 +182,7 @@ The declared suite (the planted member, M1 and M6 at D = 4, h = 0.02, X = 100) d
 
 | mutation | fired (reduced suite + planted cases) | worst reading | against section 0.6 |
 |---|---|---|---|
-| `A_one_end` | ALT, JTC, JTCX, JTK, PHI, PL3, SEP | JTK 2.8e-1, JTC 9.2e-2, JTCX 9.2e-2, SEP 2.3e-2, PHI 1.13e-2, PL3 4.1e-2 | as declared, plus PL3, which 0.4 states for A_R and 0.6 omits; PHI fires on all three by 1.03e-2 to 1.24e-2 |
+| `A_one_end` | ALT, JTC, JTCX, JTK, PHI, PL3, SEP | JTK 2.8e-1, JTC 9.2e-2, JTCX 9.2e-2, SEP 2.3e-2, PHI 1.13e-2, PL3 4.1e-2 | as declared, plus PL3, which 0.4 states for A_R and 0.6 omits; PHI reads 9.4e-3 (R1, below its bar), 1.11e-2 (R2) and 1.13e-2 (R3) |
 | `offset_in` | PHI, PL3, SEP | PHI 9.9e-2, PL3 6.7e-2, SEP 3.7e-2 | as declared |
 | `mirror` | ALT, JTC, JTCX, JTK, PAR, PHI, SEP, SPL | JTK 3.7e-1, JTC 8.8e-2, JTCX 8.8e-2, SEP 5.7e-2, PHI 1.0e-1, SPL 2.1e-1, PAR dk 4.3e-1 | as declared, plus PAR and SPL, which 0.6 omits: the mirrored data of R1 and R2, and of R0 and R3, differ while the checks compare them as equal-total or parity partners |
 | `c_no_drift` | CF5, JTC, JTCX | JTC 3.8e-2, JTCX 3.7e-2 | as declared |
