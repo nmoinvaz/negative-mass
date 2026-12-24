@@ -33,6 +33,11 @@ Both Y_ref and Y_∞ have the horizon values c₁ + c₂V, so the horizon law an
 **3. The V-independent part** has the profile of the solution f₀ of #262's equation at W = 0 with f₀ = ρ + … at the horizon (the free coefficient y₁₁ of a VU term, D6 of #248): `y₁ = bR/f₀(ρ)` agrees at the three Π to 4.1e-2 (L), 2.1e-2 (G), 1.0e-2 or better for the others. For data with c₂ = 0 (class R, Rb, which have c₂ at the truncation seed,
 1e-17 and 1e-12) there is no growth, α = −0.07 … +0.10 against 1 (the aV term is ≤ 5 % of b at V = 24), and the profile is f₀ again (y₁ spread 4.1e-2, 3.5e-3). Whether the static part decays later is not shown (Sec. 6).
 
+2026-12-24 (#335): y₁ is not D6's y₁₁. The slice gives y₁ˢ = δφ(S)/√2 − c₁/κ, which differs from y₁ here by +6.1 % to
++68.6 % on the 11 data, and #258's datum R reads y₁ˢ = 0 against b/f₀ = −1.36e-3 (not met, decided;
+[static_amplitude.md](static_amplitude.md) Sec. 2). The profile f₀ stands; its identification with the VU coefficient at S
+does not.
+
 (Figure: [remainder.svg](remainder.svg). (a) Y_rem/(c₂VR) of class G against V at the three ρ, with −J/I₀ dashed; (b) a/c₂ of the 11 data at the three ρ against the curve −J(ρ)/I₀.)
 
 | acceptance (issue #322) | result |

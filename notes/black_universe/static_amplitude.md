@@ -303,3 +303,27 @@ The commands of Sec. 1.8, run from `notes/black_universe/`, produce `check.log`,
     python3 static_amplitude_graph.py static_amplitude_output.txt
 
 It writes `static_amplitude.svg` and prints the table of Sec. 2.2's graph.
+
+## Coordinator's review (#335)
+
+Read: the design (1d280fc), the results, the disclosures of Sec. 1.9 and 2.7, and the diff. The files are those the task
+names plus the graph and its script, which Sec. 2.7 lists; they are accepted.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`, a copy of raw `runs/lines`), into
+raw `I335-dh610/mac_review` (`run_review.sh` there):
+- `check`: exit 0, 60 pass, 0 FAIL, 14 NOT MET in 9 s. Each of the 74 checks has the record's verdict; the printed
+  diagnostics differ at roundoff (for example P0's route A 3.0e-12 against 1.1e-10).
+- `check --mutate=f0_W`: exit 1, 45 pass, 14 FAIL, 15 NOT MET, the record's fired set.
+The other nine mutations were not rerun.
+
+Remarks.
+- The design is not blind: Sec. 1.9 reports development runs on the real data before it was fixed, and P1 was redefined
+  then. No bar moved after the runs of record, and both verdicts are *not met (decided)* with wide margins
+  (+6.1 % to +68.6 %; Δ/|ȳ₁| = 1.00 on datum R), so the order does not change them.
+- D6 is not contradicted: y₁₁ is free in the Y equation and fixed by (c₁, δφ(S)) in the full system. Dated lines say so
+  under D6 in `horizon_sector.md` and after item 3 of `remainder.md`'s answer, whose identification of y₁ with D6's y₁₁
+  this result refutes.
+- L and G share their local data at S to 1.6e-5 and their late constants y₁ differ by 28 %, so y₁ is not a function of the
+  data at S (Sec. 2.4).
+
+Status: *numerical evidence*; the identity y₁ˢ = δφ(S)/√2 − c₁/κ follows from the slice constraint at S.
