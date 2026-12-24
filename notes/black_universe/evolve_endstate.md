@@ -359,8 +359,10 @@ serves every cell, which can only start to hold as d grows. No verdict rests on 
   g = 1 + cr²(1 − (2s/π)ψ) and ψ = arccos t + 2t√(1−t²). ψ rises to t = 1/2 and falls after it, so g has at most one
   root on each half, and F is monotone on at most three pieces of (0, 1]. A cell so allows at most one interval of b per
   piece, found by bisection, and [r, ∞) when F = 1 is allowed. A sweep over the intervals' ends finds a common b.
-- **b above the smallest r** is allowed by that definition: P1 at c = −1, x⁺ = 8 has b = 1.000346. The output prints b. A
-  b above a column's smallest r by more than 1e-3 is not a member on all its cells.
+- **b above the smallest r** is allowed by that definition (coordinator's ruling: b ∈ (0, ∞) stays, as the design declared
+  it). P1 at c = −1, x⁺ = 8 has b = 1.000346. A row that family b decides prints b and whether it is above the column's
+  min r, so that M = r/2 holds on some of its cells. Where it is, a "shown not" row also prints the least d with b ≤ min r.
+  No verdict uses that second number.
 - **Family b before this** came from a scan of b up to max(3, 1.5 min r) and a local search, which the ruling does not
   accept. It fed every "shown not" row, not only those with d = ∞.
 - **#269 before this** took L from M, then β from min r (§4). That d is at least the least over (L, β), so it cannot carry
@@ -372,7 +374,7 @@ serves every cell, which can only start to hold as d grows. No verdict rests on 
 | id | check | pass | mutation that must fire it |
 |---|---|---|---|
 | V1 | 41 cases through the row rule and the static-solutions rule that `verdicts()` uses: planted pairs of d and h difference, and each source above | neither match nor non-match on a NaN in either or an infinite h difference; a small h difference gives *match*, *shown not* (a defined d = ∞ included) and "none"; a source gives ∞ or NaN as listed | `noguard` (the d/10 rule without its finite guard); `unknown_inf` (the NaN sources give ∞); `seqbound` (#269's §4 d used as its least) |
-| S2 | family b's F(t) against the form through A(ρ) (sympy; and floats against 50 digits, r/b up to 6e4); the fit on planted cells | identities hold; floats within 1e-12; planted b = 1.2 and 7 returned, also with a cell below the throat; on cells off the family d is not above any of 4000 sampled b | `mbK` (the sign of the side), `onepiece` (F taken as monotone), `noclamp` (no [r, ∞) interval) |
+| S2 | family b's F(t) against the form through A(ρ) (sympy; and floats against 50 digits, r/b up to 6e4); the fit on planted cells | identities hold; floats within 1e-12; planted b = 1.2 and 7 returned, also with a cell below the throat; on cells off the family d is not above any of 4000 sampled b; limited to b ≤ min r, b stays there and d is not above any sampled b | `mbK` (the sign of the side), `onepiece` (F taken as monotone), `noclamp` (no [r, ∞) interval), `nolimit` (the limit ignored) |
 
 **Results of the exact tests** (raw `I241-rpi5/logs/controls_exact_*.log`). S2, V1 and P3 pass, and `mbK`, `onepiece`,
 `noclamp`, `noguard`, `unknown_inf` and `seqbound` each fail their check. P1 passes with the b of the run before; one d

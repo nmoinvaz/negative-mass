@@ -60,7 +60,7 @@ ORDER_H = {-1.0: 0.01}                        # a third h for the order of a ver
 ORDER = (2.0 ** 1.75, 2.0 ** 2.25)            # #39's band for the ratio of differences
 BANDS = ((0.0, 8.0), (8.0, 14.0), (14.0, 20.0), (20.0, 25.0))
 CONT_JUMP = 1.0                             # cont_jump: a jump of this times delta-hat(rho_h) behind rho_h
-MUTATIONS = dict(Kpot="S1", yext="K0", shift="K1", nolnk="K2", cont_jump="K3", gauge217="R0", Vp_sign="R1", pot101="P1", b1="P2", beta0="P3", match_x="P4", order1="P5", noguard="V1", unknown_inf="V1", seqbound="V1", mbK="S2", onepiece="S2", noclamp="S2")
+MUTATIONS = dict(Kpot="S1", yext="K0", shift="K1", nolnk="K2", cont_jump="K3", gauge217="R0", Vp_sign="R1", pot101="P1", b1="P2", beta0="P3", match_x="P4", order1="P5", noguard="V1", unknown_inf="V1", seqbound="V1", mbK="S2", onepiece="S2", noclamp="S2", nolimit="S2")
 
 ARGS = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
 MUT = ARGS.get("mutate")
@@ -494,9 +494,9 @@ def pieces(c, r, s):
     return [zero, roots[0], roots[1], one]
 
 
-def common_b(c, r, s, ends, ylo, yhi):
-    """a b at which ylo <= f_b <= yhi at every cell, or None: each cell's b form at most one interval per monotone piece, and one from r on,
-    where f_b = 1"""
+def common_b(c, r, s, ends, ylo, yhi, bmax=math.inf):
+    """a b <= bmax at which ylo <= f_b <= yhi at every cell, or None: each cell's b form at most one interval per monotone piece, and one from r
+    on, where f_b = 1"""
     starts, stops = [], []
     for p, q in zip(ends[:-1], ends[1:]):
         sign = np.where(f_b(c, r, s, q) >= f_b(c, r, s, p), 1.0, -1.0)
@@ -512,6 +512,9 @@ def common_b(c, r, s, ends, ylo, yhi):
     starts.append(r[above])
     stops.append(np.full(int(above.sum()), np.inf))
     starts, stops = np.concatenate(starts), np.concatenate(stops)
+    stops = np.minimum(stops, bmax)
+    keep = stops > starts
+    starts, stops = starts[keep], stops[keep]
     pos = np.concatenate([stops, starts])
     step = np.concatenate([np.full(len(stops), -1), np.full(len(starts), 1)])
     order = np.lexsort((step, pos))
@@ -536,14 +539,16 @@ def rel(M, ref):
     return math.inf if zero.any() else float(np.max(d))
 
 
-def fit_b(mem, col):
-    """min over every b > 0 of max |M/M_b - 1|, exact to 1e-9 of the value: (value, b); (inf, nan) when no b gives a value below 1,
+def fit_b(mem, col, bmax=math.inf):
+    """min over every b in (0, bmax] of max |M/M_b - 1|, exact to 1e-9 of the value: (value, b); (inf, nan) when no b gives a value below 1,
     (unknown, nan) when no fit can be made"""
     M, r, s = col.M, col.r, col.side
     if not (len(M) and np.isfinite(M).all() and np.isfinite(r).all() and np.all(M > 0) and np.all(r > 0)):
         return unknown(), math.nan
     ends = pieces(mem.c, r, s)
-    return least(lambda d: common_b(mem.c, r, s, ends, 2 * M / (r * (1 + d)), 2 * M / (r * (1 - d))), rtol=1e-9)
+    if mut("nolimit"):
+        bmax = math.inf
+    return least(lambda d: common_b(mem.c, r, s, ends, 2 * M / (r * (1 + d)), 2 * M / (r * (1 - d)), bmax), rtol=1e-9)
 
 
 def m_269(mem, r, side, lam, L):
@@ -975,6 +980,10 @@ def check_S2():
     d, got = fit_b(mem, col)
     ok &= d <= 1e-8 and abs(got / 1.2 - 1) <= 1e-6
     notes.append(f"with a cell below the throat: d = {d:.1e} at b = {got:.6f}")
+    d_lim, got = fit_b(mem, col, below)
+    sample = min(rel(col.M, m_b(mem, col.r, col.side, x)) for x in np.geomspace(0.05, below, 4000))
+    ok &= got <= below and d_lim > 10 * d and sample - 1e-2 <= d_lim <= sample + 1e-9 and abs(rel(col.M, m_b(mem, col.r, col.side, got)) / d_lim - 1) <= 1e-6
+    notes.append(f"there with b <= min r: d = {d_lim:.3e} at b = {got:.6f}, the least sampled {sample:.3e}")
     col = planted_b(mem, 1.2)
     col.M = col.M * (1 + 0.02 * np.sin(7.0 * np.arange(len(col.M))))
     d, got = fit_b(mem, col)
@@ -1435,6 +1444,22 @@ def row_verdict(met, left, other, hd):
     return best, value, "undecided"
 
 
+def b_note(mem, col, left, best, verdict):
+    """what a row says of family b's throat where that candidate decides it (its d is the row's, or its bound the least); the second d is
+    printed only"""
+    if not left or not (best == "family b" or all(left["family b"][2] <= v[2] for v in left.values())):
+        return ""
+    b = left["family b"][1]
+    if not math.isfinite(b):
+        return "; family b: d could not be taken" if math.isnan(left["family b"][0]) else "; family b: no b gives d < 1"
+    if not b > col.r_min:
+        return f"; family b: b = {b:.7g}, not above min r {col.r_min:.7g}"
+    text = f"; family b: b = {b:.7g}, above min r {col.r_min:.7g}, M = r/2 on {int((col.r < b).sum())} of {len(col.r)} cells used"
+    if verdict.startswith("shown not"):
+        text += f"; least d with b <= min r {fmt(fit_b(mem, col, col.r_min)[0])}"
+    return text
+
+
 def no_static(a0, rr, met, d, hds):
     """whether no static solution of V is shown: min r differs between the slices by a0 and between h by rr, or M differs between the slices by d
     with the h differences hds"""
@@ -1593,6 +1618,7 @@ def verdicts(c, dA, outs):
             if ho is not None:
                 verdict += f" on the cells used; self-convergence above r = {RMAXC[c]:g}; {'' if met[n] else 'order not met; '}{counted[n]}"
             verdict += ")"
+        verdict += b_note(mem, good[n], left, best, verdict)
         rows.append((c, dA, h, x, SQ2 * x, best, value, spans(col.r, keep), spans(col.r, ~keep), verdict))
     if three:
         a = static_test(ev_[hf]["slices"])
