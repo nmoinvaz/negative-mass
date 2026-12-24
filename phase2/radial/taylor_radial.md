@@ -956,9 +956,10 @@ and the driver (87c5ee3); the binary is `taylor_radial.197d08e.native`, built wi
    rerun it on 197d08e. Why: 12.11 shows the declared miss is the radius, and the values at 80 and 100 are below 1e-45.
    Accept: relative P_c, Z_c, M at most 1e-45 at both eps, and a mutation (r_norm 60) that reproduces 5.4e-37 and 2.1e-36.
    Depends on: #234.
-2. *The qd lane of the eigen solver (Q2, Q1b, planted qd lane).* What: run P-E in qd and E2 with qd stars from the eigen lane.
-   Why: 12.1 asked for a qd star; the eigen solver itself is dd. Accept: planted roots to 1e-50 in the qd lane, E2 within 1e-20,
-   and `eignorm` firing at 1e-30 or more in qd. Depends on: #234.
+2. *The qd lane of the eigen solver (planted qd lane, Q2, Q1b).* What: run P-E in the qd lane, the J table at order 56 in qd
+   (Q2) and the E1 window in qd (Q1b). Why: all three were optional in 12.5 and are not done; they give sigma_0^2 in qd and
+   its spread over fit choices. Accept: planted roots to 1e-50 in the qd lane, the qd sigma_0^2 within 1e-28 of the dd value,
+   and `eignorm` firing in qd. Depends on: #234.
 3. *A `qdtol` mutation that clears its bar by a margin.* What: a plan tolerance of 1e-26 instead of 1e-20 in `qdtol`.
    Why: the present mutation fires at 1.1 to 1.5 times the bar (12.10). Accept: the mutated omega_N, omega_M miss 1e-20 by at
    least 10 times, the unmutated run passes. Depends on: #234.
