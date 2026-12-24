@@ -877,3 +877,48 @@ Each ran from the same stars as the real runs (`controls/<name>/` of the raw fol
 - **`eigj1drop`** first ended in a driver exception: the E1 and P-E lines formatted a failed Newton's `fnorm` (a message, not a
   number) as a float. The lines now print the message (87c5ee3, `fn1`); the rerun above is on that driver. The first run's files stay
   as `run_03_m_eigj1drop.*`.
+
+### 12.11 S3q: the qd star against the qd shooting
+
+**Result of record: not met at the declared settings.** The qd boundary-value star and the qd Taylor shooting (tol 1e-62, M at
+r = 60, rs 1e-8, r_class 90) differ by 2.1e-36 relative at the worst (bar 1e-45), in `run_05_s3q.log` on 197d08e (the same
+numbers as the draft `run_02_s3q`).
+
+| eps (omega) | rel P_c | rel Z_c | rel M | shooting time |
+|---|---|---|---|---|
+| +1 (0.75) | 8.2e-38 | 2.7e-37 | 5.4e-37 | 1275 s |
+| -1 (0.7603) | 3.4e-37 | 1.1e-36 | 2.1e-36 | 1427 s |
+
+**Cause (numerical evidence; the runs below are a post hoc diagnosis, labeled so in the raw README, A14 to A22).** The BVP
+fixes Z (1 - 2 m / R) = 1 at its far node R = r_t = r_cut + 80 / k, about 200. The shooting fixes it at r_norm = 60. The field
+energy beyond r_norm makes Z (1 - 2 m / r) - 1 nonzero there, so the two stars differ by an amount that falls as exp(-2 k r_norm)
+(k = 0.66144 at eps = +1, 0.64957 at eps = -1). The model is M_rel(r_norm) = c exp(-2 k (r_norm - 60)) with one constant c per
+eps, taken from the declared run (5.4e-37 at eps = +1); P_c and Z_c follow at 0.15 and 0.5 of it. It has no absolute prefactor, so
+only its scaling in r_norm is tested. Rule A14a (declared before the runs): N1, at r_norm 40 and 50 each of M, P_c, Z_c within a
+factor 10 of the model; N2, M(80) <= 5.4e-41 (it checks the direction and size of the fall, not the predicted value).
+
+| r_norm | rel P_c | rel Z_c | rel M | model M | M / model |
+|---|---|---|---|---|---|
+| 40 | 3.83e-26 | 1.25e-25 | 2.54e-25 | 1.67e-25 | 1.52 |
+| 50 | 5.50e-32 | 1.79e-31 | 3.64e-31 | 3.00e-31 | 1.21 |
+| 60 (declared, the anchor) | 8.2e-38 | 2.7e-37 | 5.4e-37 | 5.4e-37 | 1 |
+| 80 | 1.99e-49 | 6.50e-49 | 1.32e-48 | 1.75e-48 | 0.76 |
+| 100 | 4.62e-61 | 4.40e-54 | 2.05e-60 | 5.64e-60 | 0.36 |
+| 100, eps = -1 | 5.53e-60 | 1.74e-59 | 3.45e-59 | 5.7e-59 | 0.60 |
+
+All at eps = +1 except the last row, relative to the BVP star, r_class = r_norm + 30, rs 1e-8, `graphs/s3q_rnorm.py` (table and
+graph, `graphs/s3q_rnorm.svg`).
+
+- **N1 and N2 hold** (the largest ratio at 40 and 50 is 1.53; M(80) = 1.32e-48). The model predicts M over 60 orders of
+  magnitude to within a factor 3 at every r_norm but the anchor. The ratio drifts 1.5, 1.2, 1, 0.76, 0.36:
+  the measured fall is about 2.3 % faster in the exponent than 2 k, not explained.
+- **At r_norm 80 and 100 (eps = +1) and 100 (eps = -1) every value is below the bar 1e-45** (the agreement at a matched radius). The declared
+  r_norm = 60 is what makes S3q miss; a larger r_norm in the check (cost: 1968 s at 100 against 1275 s at 60) would meet it.
+  That is a change of the check's design and is the coordinator's to decide.
+- **Z_c at r_norm 100 (4.4e-54, 1.6e6 above the model) is explained by a floor of the qd BVP** (B1, declared in A18 before the
+  stars ran; results A22 and A24, `bvp_floor.py`, `bvp_floor.txt`). D, the largest relative change |Z_c / Z_c(decl) - 1| of the
+  BVP's Z_c under four changed settings (far node at tail 100 and 120, Newton stop 1e-60, plan tolerance 1e-58), is 1.96e-53, against the
+  rule's 4.4e-55; it also holds at the excess itself (D / excess = 4.5). It is a spread over settings, a lower bound on the BVP's
+  error. Post hoc, the shooting's Z_c equals the star with Newton stop 1e-60 to all 60 printed digits, so the declared star's
+  last Newton step (stop 1e-56) accounts for the excess. P_c and M of the star move by at most 2.6e-60 and 2.0e-58. This does not
+  touch the declared S3q, whose differences are 1e-37.
