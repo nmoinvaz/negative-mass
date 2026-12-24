@@ -1,0 +1,189 @@
+# #293: the 30 Z boxes of #126's list (zerilli_zeros.py --guard=all) counted with the crate's `zserve` (f64 complex lane) as the evaluator
+30 of 30 boxes have a record
+| box | source | l | eps, omega | region | R_z | stored winding | crate winding | planted (stored) | planted (crate) | max step (stored, crate) | min abs Z (stored, crate) | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| n1_l6 | #124 | 6 | -1, 0.7603 | Re [0.0001, 0.1], abs(Im) ≤ 0.23 | 1600074.1 | +0.0000 | -0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.11, 0.11 | 1.94e+00, 1.94e+00 | OK |
+| p7603_l2 | #121 | 2 | -1, 0.7603 | Re [0.1, 2.0], abs(Im) ≤ 2.5 | 874.1 | +0.0000 | -0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.36, 0.36 | 5.59e-01, 5.59e-01 | OK |
+| p7603_l3 | #121 | 3 | -1, 0.7603 | Re [0.1, 2.0], abs(Im) ≤ 2.5 | 1074.1 | +0.0000 | +0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.29, 0.29 | 5.59e-01, 5.59e-01 | OK |
+| c075_l2 | #121 | 2 | +1, 0.75 | Re [0.1, 2.0], abs(Im) ≤ 2.5 | 873.8 | +0.0000 | +0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.36, 0.36 | 5.59e-01, 5.59e-01 | OK |
+| p070_l2 | #121 | 2 | -1, 0.7 | Re [0.1, 2.0], abs(Im) ≤ 2.5 | 873.0 | -0.0000 | +0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.36, 0.36 | 5.59e-01, 5.59e-01 | OK |
+| p070_l3 | #121 | 3 | -1, 0.7 | Re [0.1, 2.0], abs(Im) ≤ 2.5 | 1073.0 | +0.0000 | +0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.28, 0.28 | 5.59e-01, 5.59e-01 | OK |
+| p085_l2 | #121 | 2 | -1, 0.85 | Re [0.1, 2.0], abs(Im) ≤ 2.5 | 877.9 | -0.0000 | -0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.38, 0.38 | 5.59e-01, 5.59e-01 | OK |
+| p085_l3 | #121 | 3 | -1, 0.85 | Re [0.1, 2.0], abs(Im) ≤ 2.5 | 1077.9 | +0.0000 | -0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.32, 0.32 | 5.59e-01, 5.59e-01 | OK |
+| n1_l2 | #121 | 2 | -1, 0.7603 | Re [0.0001, 0.1], abs(Im) ≤ 0.23 | 800074.1 | -0.0000 | +0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.23, 0.23 | 2.04e+00, 2.04e+00 | OK |
+| n1_l3 | #121 | 3 | -1, 0.7603 | Re [0.0001, 0.1], abs(Im) ≤ 0.23 | 1000074.1 | -0.0000 | -0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.22, 0.22 | 2.07e+00, 2.07e+00 | OK |
+| s1_l2 | #121 | 2 | -1, 0.7603 | Re [0.03, 0.1], abs(Im) ≤ 2.5 | 2740.8 | -0.0000 | -0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.36, 0.36 | 6.32e-01, 6.32e-01 | OK |
+| s1_l3 | #121 | 3 | -1, 0.7603 | Re [0.03, 0.1], abs(Im) ≤ 2.5 | 3407.4 | +0.0000 | +0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.35, 0.35 | 6.33e-01, 6.33e-01 | OK |
+| h1_l2 | #121 | 2 | -1, 0.7603 | Re [0.1, 2.0], Im [2.5, 6.0] | 106.1 | -0.0000 | -0.0000 | +1.0000 of 1 | +1.0000 of 1 | 0.04, 0.04 | 3.98e-01, 3.98e-01 | OK |
+| h1_l3 | #121 | 3 | -1, 0.7603 | Re [0.1, 2.0], Im [2.5, 6.0] | 114.1 | -0.0000 | +0.0000 | +1.0000 of 1 | +1.0000 of 1 | 0.04, 0.04 | 3.98e-01, 3.98e-01 | OK |
+| t1_z1 | #121 | 2 | -1, 0.7603 | Re [0.02, 0.1], Im [0.15, 0.33] | 602.8 | +0.0000 | +0.0000 | +1.0000 of 1 | +1.0000 of 1 | 0.04, 0.04 | 1.73e+00, 1.73e+00 | OK |
+| t1_z2 | #121 | 2 | -1, 0.7603 | Re [0.02, 0.1], Im [0.15, 0.33] | 1131.4 | +0.0000 | +0.0000 | +1.0000 of 1 | +1.0000 of 1 | 0.04, 0.04 | 1.73e+00, 1.73e+00 | OK |
+| t2_z1 | #121 | 2 | -1, 0.7603 | Re [0.02, 0.1], Im [1.68, 1.84] | 121.7 | -0.0000 | +0.0000 | +1.0000 of 1 | +1.0000 of 1 | 0.00, 0.00 | 7.37e-01, 7.37e-01 | OK |
+| t2_z2 | #121 | 2 | -1, 0.7603 | Re [0.02, 0.1], Im [1.68, 1.84] | 169.3 | +0.0000 | +0.0000 | +1.0000 of 1 | +1.0000 of 1 | 0.00, 0.00 | 7.37e-01, 7.37e-01 | OK |
+| s2_l2 | #121 | 2 | -1, 0.7603 | Re [0.01, 0.03], abs(Im) ≤ 2.5 | 8074.1 | +0.0000 | -0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.31, 0.31 | 6.33e-01, 6.33e-01 | OK |
+| h2_l2 | #121 | 2 | -1, 0.7603 | Re [0.1, 2.0], Im [6.0, 10.0] | 87.4 | +0.0000 | -0.0000 | +1.0000 of 1 | +1.0000 of 1 | 0.02, 0.02 | 3.13e-01, 3.13e-01 | OK |
+| s3_l2 | #121 | 2 | -1, 0.7603 | Re [0.03, 0.1], Im [2.5, 6.0] | 106.1 | +0.0000 | -0.0000 | +1.0000 of 1 | +1.0000 of 1 | 0.00, 0.00 | 4.08e-01, 4.08e-01 | OK |
+| s3_l3 | #121 | 3 | -1, 0.7603 | Re [0.03, 0.1], Im [2.5, 6.0] | 114.1 | +0.0000 | +0.0000 | +1.0000 of 1 | +1.0000 of 1 | 0.00, 0.00 | 4.08e-01, 4.08e-01 | OK |
+| rep_l4 | #124 | 4 | -1, 0.7603 | Re [0.1, 2.0], abs(Im) ≤ 2.5 | 1274.1 | +0.0000 | -0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.27, 0.27 | 5.59e-01, 5.59e-01 | OK |
+| s1_l4 | #124 | 4 | -1, 0.7603 | Re [0.03, 0.1], abs(Im) ≤ 2.5 | 4074.1 | +0.0000 | +0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.27, 0.27 | 6.33e-01, 6.33e-01 | OK |
+| n1_l4 | #124 | 4 | -1, 0.7603 | Re [0.0001, 0.1], abs(Im) ≤ 0.23 | 1200074.1 | +0.0000 | -0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.22, 0.22 | 2.10e+00, 2.10e+00 | OK |
+| rep_l5 | #124 | 5 | -1, 0.7603 | Re [0.1, 2.0], abs(Im) ≤ 2.5 | 1474.1 | -0.0000 | +0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.26, 0.26 | 5.59e-01, 5.59e-01 | OK |
+| s1_l5 | #124 | 5 | -1, 0.7603 | Re [0.03, 0.1], abs(Im) ≤ 2.5 | 4740.8 | +0.0000 | +0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.27, 0.27 | 6.34e-01, 6.34e-01 | OK |
+| n1_l5 | #124 | 5 | -1, 0.7603 | Re [0.0001, 0.1], abs(Im) ≤ 0.23 | 1400074.1 | -0.0000 | +0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.22, 0.22 | 2.09e+00, 2.09e+00 | OK |
+| rep_l6 | #124 | 6 | -1, 0.7603 | Re [0.1, 2.0], abs(Im) ≤ 2.5 | 1674.1 | +0.0000 | -0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.34, 0.34 | 5.59e-01, 5.59e-01 | OK |
+| s1_l6 | #124 | 6 | -1, 0.7603 | Re [0.03, 0.1], abs(Im) ≤ 2.5 | 5407.4 | +0.0000 | +0.0000 | +2.0000 of 2 | +2.0000 of 2 | 0.37, 0.37 | 6.34e-01, 6.34e-01 | OK |
+
+| box | margin | margin with plant | E (phase error used) | crate against stored: phase max | phase median | modulus max | margin / 10 E | asked | stored | asked not stored | stored not asked | evaluations now | crate wall (s) | median / max per Z (s) | steps min..max |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| n1_l6 | 1.00e-01 | 7.32e-03 | 1.00e-09 | 9.99e-12 | 1.11e-12 | 6.64e-12 | 7.32e+05 | 85 | 85 | 0 | 0 | 85 | 34.41 | 0.3792 / 0.6818 | 45..64227 |
+| p7603_l2 | 3.62e-02 | 2.02e-02 | 1.00e-09 | 1.17e-12 | 1.47e-13 | 5.59e-13 | 2.02e+06 | 71 | 71 | 0 | 0 | 71 | 0.20 | 0.0029 / 0.0048 | 17..436 |
+| p7603_l3 | 1.00e-01 | 4.23e-02 | 1.00e-09 | 7.97e-13 | 1.58e-13 | 3.60e-13 | 4.23e+06 | 71 | 71 | 0 | 0 | 71 | 0.26 | 0.0040 / 0.0072 | 20..538 |
+| c075_l2 | 3.80e-02 | 2.20e-02 | 1.00e-09 | 1.21e-12 | 1.50e-13 | 7.74e-13 | 2.2e+06 | 71 | 71 | 0 | 0 | 71 | 0.21 | 0.0032 / 0.0069 | 17..436 |
+| p070_l2 | 4.36e-02 | 2.76e-02 | 1.00e-09 | 9.28e-13 | 1.62e-13 | 4.37e-13 | 2.76e+06 | 71 | 71 | 0 | 0 | 71 | 0.20 | 0.0030 / 0.0052 | 17..436 |
+| p070_l3 | 1.00e-01 | 4.23e-02 | 1.00e-09 | 7.09e-13 | 1.68e-13 | 3.78e-13 | 4.23e+06 | 71 | 71 | 0 | 0 | 71 | 0.26 | 0.0040 / 0.0075 | 21..538 |
+| p085_l2 | 1.67e-02 | 7.18e-04 | 1.00e-09 | 6.23e-12 | 1.71e-13 | 1.11e-11 | 7.18e+04 | 71 | 71 | 0 | 0 | 71 | 0.21 | 0.0031 / 0.0050 | 17..436 |
+| p085_l3 | 7.67e-02 | 4.23e-02 | 1.00e-09 | 1.66e-12 | 1.54e-13 | 7.36e-13 | 4.23e+06 | 71 | 71 | 0 | 0 | 71 | 0.27 | 0.0041 / 0.0065 | 20..538 |
+| n1_l2 | 1.00e-01 | 7.93e-03 | 1.00e-09 | 2.47e-11 | 4.00e-13 | 2.14e-11 | 7.93e+05 | 85 | 85 | 0 | 0 | 85 | 16.86 | 0.1732 / 0.3370 | 32..32115 |
+| n1_l3 | 1.00e-01 | 6.27e-03 | 1.00e-09 | 6.72e-12 | 4.45e-13 | 7.72e-12 | 6.27e+05 | 87 | 87 | 0 | 0 | 87 | 21.19 | 0.2010 / 0.4058 | 35..40143 |
+| s1_l2 | 3.62e-02 | 2.57e-02 | 1.00e-09 | 1.41e-12 | 3.05e-14 | 1.26e-12 | 2.57e+06 | 103 | 103 | 0 | 0 | 103 | 0.48 | 0.0022 / 0.0119 | 19..1089 |
+| s1_l3 | 5.08e-02 | 2.34e-03 | 1.00e-09 | 1.21e-12 | 3.16e-14 | 4.28e-12 | 2.34e+05 | 103 | 103 | 0 | 0 | 103 | 0.63 | 0.0037 / 0.0140 | 22..1354 |
+| h1_l2 | 1.00e-01 | 1.13e-02 | 1.00e-09 | 8.12e-12 | 5.40e-13 | 1.27e-11 | 1.13e+06 | 98 | 98 | 0 | 0 | 98 | 0.07 | 0.0007 / 0.0016 | 37..102 |
+| h1_l3 | 1.00e-01 | 1.13e-02 | 1.00e-09 | 1.47e-11 | 4.03e-13 | 1.98e-11 | 1.13e+06 | 98 | 98 | 0 | 0 | 98 | 0.07 | 0.0007 / 0.0014 | 40..111 |
+| t1_z1 | 1.00e-01 | 4.77e-03 | 1.00e-09 | 5.50e-14 | 7.45e-15 | 1.85e-14 | 4.77e+05 | 94 | 94 | 0 | 0 | 94 | 0.03 | 0.0003 / 0.0010 | 20..42 |
+| t1_z2 | 1.00e-01 | 4.77e-03 | 1.00e-09 | 6.15e-14 | 5.90e-15 | 1.79e-14 | 4.77e+05 | 94 | 94 | 0 | 0 | 94 | 0.05 | 0.0005 / 0.0011 | 33..67 |
+| t2_z1 | 1.00e-01 | 5.20e-03 | 1.00e-09 | 4.52e-12 | 7.05e-13 | 7.08e-12 | 5.2e+05 | 92 | 92 | 0 | 0 | 92 | 0.04 | 0.0004 / 0.0010 | 37..51 |
+| t2_z2 | 1.00e-01 | 5.20e-03 | 1.00e-09 | 1.09e-11 | 2.92e-13 | 1.10e-11 | 5.2e+05 | 92 | 92 | 0 | 0 | 92 | 0.06 | 0.0006 / 0.0016 | 49..71 |
+| s2_l2 | 2.79e-02 | 2.71e-02 | 1.00e-09 | 1.40e-11 | 3.37e-14 | 2.10e-11 | 2.71e+06 | 119 | 119 | 0 | 0 | 119 | 1.45 | 0.0042 / 0.0349 | 21..3228 |
+| h2_l2 | 1.00e-01 | 4.14e-02 | 1.00e-09 | 8.13e-12 | 5.89e-13 | 7.52e-12 | 4.14e+06 | 100 | 100 | 0 | 0 | 100 | 0.10 | 0.0010 / 0.0019 | 65..134 |
+| s3_l2 | 1.00e-01 | 1.11e-03 | 1.00e-09 | 4.34e-11 | 2.05e-12 | 3.12e-11 | 1.11e+05 | 122 | 122 | 0 | 0 | 122 | 0.10 | 0.0007 / 0.0020 | 47..123 |
+| s3_l3 | 1.00e-01 | 1.11e-03 | 1.00e-09 | 1.23e-11 | 2.00e-12 | 4.25e-11 | 1.11e+05 | 122 | 122 | 0 | 0 | 122 | 0.11 | 0.0008 / 0.0028 | 51..136 |
+| rep_l4 | 8.67e-02 | 4.22e-02 | 1.00e-09 | 5.74e-13 | 1.56e-13 | 2.67e-13 | 4.22e+06 | 71 | 71 | 0 | 0 | 71 | 0.30 | 0.0047 / 0.0070 | 24..640 |
+| s1_l4 | 5.26e-02 | 2.12e-02 | 1.00e-09 | 8.59e-13 | 3.29e-14 | 8.77e-13 | 2.12e+06 | 101 | 101 | 0 | 0 | 101 | 0.71 | 0.0040 / 0.0186 | 26..1619 |
+| n1_l4 | 1.00e-01 | 7.80e-03 | 1.00e-09 | 6.81e-12 | 8.39e-13 | 1.01e-11 | 7.8e+05 | 85 | 85 | 0 | 0 | 85 | 25.15 | 0.2524 / 0.5661 | 38..48171 |
+| rep_l5 | 1.95e-02 | 1.95e-02 | 1.00e-09 | 5.02e-13 | 1.51e-13 | 4.35e-13 | 1.95e+06 | 71 | 71 | 0 | 0 | 71 | 0.34 | 0.0054 / 0.0084 | 27..743 |
+| s1_l5 | 1.95e-02 | 1.44e-02 | 1.00e-09 | 4.08e-13 | 4.27e-14 | 8.36e-13 | 1.44e+06 | 101 | 101 | 0 | 0 | 101 | 0.86 | 0.0046 / 0.0239 | 29..1884 |
+| n1_l5 | 1.00e-01 | 7.39e-03 | 1.00e-09 | 6.15e-12 | 1.14e-12 | 3.96e-12 | 7.39e+05 | 85 | 85 | 0 | 0 | 85 | 29.71 | 0.2981 / 0.6695 | 41..56199 |
+| rep_l6 | 6.09e-02 | 2.84e-02 | 1.00e-09 | 4.65e-13 | 1.25e-13 | 2.54e-13 | 2.84e+06 | 69 | 69 | 0 | 0 | 69 | 0.40 | 0.0062 / 0.0097 | 30..845 |
+| s1_l6 | 2.97e-02 | 9.36e-03 | 1.00e-09 | 6.03e-13 | 3.30e-14 | 2.82e-13 | 9.36e+05 | 101 | 101 | 0 | 0 | 101 | 0.99 | 0.0050 / 0.0337 | 32..2149 |
+
+| box | STORED (counter on the stored cache) | checks |
+|---|---|---|
+| n1_l6 | winding +0.0000, max step 0.11, min abs Z 1.94e+00, plant +2.0000, asked 85, missing 0, margin 1.00e-01 (7.32e-03 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| p7603_l2 | winding +0.0000, max step 0.36, min abs Z 5.59e-01, plant +2.0000, asked 71, missing 0, margin 3.62e-02 (2.02e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| p7603_l3 | winding +0.0000, max step 0.29, min abs Z 5.59e-01, plant +2.0000, asked 71, missing 0, margin 1.00e-01 (4.23e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| c075_l2 | winding +0.0000, max step 0.36, min abs Z 5.59e-01, plant +2.0000, asked 71, missing 0, margin 3.80e-02 (2.20e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| p070_l2 | winding -0.0000, max step 0.36, min abs Z 5.59e-01, plant +2.0000, asked 71, missing 0, margin 4.36e-02 (2.76e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| p070_l3 | winding +0.0000, max step 0.28, min abs Z 5.59e-01, plant +2.0000, asked 71, missing 0, margin 1.00e-01 (4.23e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| p085_l2 | winding -0.0000, max step 0.38, min abs Z 5.59e-01, plant +2.0000, asked 71, missing 0, margin 1.67e-02 (7.18e-04 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| p085_l3 | winding +0.0000, max step 0.32, min abs Z 5.59e-01, plant +2.0000, asked 71, missing 0, margin 7.67e-02 (4.23e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| n1_l2 | winding -0.0000, max step 0.23, min abs Z 2.04e+00, plant +2.0000, asked 85, missing 0, margin 1.00e-01 (7.93e-03 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| n1_l3 | winding -0.0000, max step 0.22, min abs Z 2.07e+00, plant +2.0000, asked 87, missing 0, margin 1.00e-01 (6.27e-03 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| s1_l2 | winding -0.0000, max step 0.36, min abs Z 6.32e-01, plant +2.0000, asked 103, missing 0, margin 3.62e-02 (2.57e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| s1_l3 | winding +0.0000, max step 0.35, min abs Z 6.33e-01, plant +2.0000, asked 103, missing 0, margin 5.08e-02 (2.34e-03 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| h1_l2 | winding -0.0000, max step 0.04, min abs Z 3.98e-01, plant +1.0000, asked 98, missing 0, margin 1.00e-01 (1.13e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| h1_l3 | winding -0.0000, max step 0.04, min abs Z 3.98e-01, plant +1.0000, asked 98, missing 0, margin 1.00e-01 (1.13e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| t1_z1 | winding +0.0000, max step 0.04, min abs Z 1.73e+00, plant +1.0000, asked 94, missing 0, margin 1.00e-01 (4.77e-03 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| t1_z2 | winding +0.0000, max step 0.04, min abs Z 1.73e+00, plant +1.0000, asked 94, missing 0, margin 1.00e-01 (4.77e-03 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| t2_z1 | winding -0.0000, max step 0.00, min abs Z 7.37e-01, plant +1.0000, asked 92, missing 0, margin 1.00e-01 (5.20e-03 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| t2_z2 | winding +0.0000, max step 0.00, min abs Z 7.37e-01, plant +1.0000, asked 92, missing 0, margin 1.00e-01 (5.20e-03 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| s2_l2 | winding +0.0000, max step 0.31, min abs Z 6.33e-01, plant +2.0000, asked 119, missing 0, margin 2.79e-02 (2.71e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| h2_l2 | winding +0.0000, max step 0.02, min abs Z 3.13e-01, plant +1.0000, asked 100, missing 0, margin 1.00e-01 (4.14e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| s3_l2 | winding +0.0000, max step 0.00, min abs Z 4.08e-01, plant +1.0000, asked 122, missing 0, margin 1.00e-01 (1.11e-03 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| s3_l3 | winding +0.0000, max step 0.00, min abs Z 4.08e-01, plant +1.0000, asked 122, missing 0, margin 1.00e-01 (1.11e-03 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| rep_l4 | winding +0.0000, max step 0.27, min abs Z 5.59e-01, plant +2.0000, asked 71, missing 0, margin 8.67e-02 (4.22e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| s1_l4 | winding +0.0000, max step 0.27, min abs Z 6.33e-01, plant +2.0000, asked 101, missing 0, margin 5.26e-02 (2.12e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| n1_l4 | winding +0.0000, max step 0.22, min abs Z 2.10e+00, plant +2.0000, asked 85, missing 0, margin 1.00e-01 (7.80e-03 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| rep_l5 | winding -0.0000, max step 0.26, min abs Z 5.59e-01, plant +2.0000, asked 71, missing 0, margin 1.95e-02 (1.95e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| s1_l5 | winding +0.0000, max step 0.27, min abs Z 6.34e-01, plant +2.0000, asked 101, missing 0, margin 1.95e-02 (1.44e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| n1_l5 | winding -0.0000, max step 0.22, min abs Z 2.09e+00, plant +2.0000, asked 85, missing 0, margin 1.00e-01 (7.39e-03 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| rep_l6 | winding +0.0000, max step 0.34, min abs Z 5.59e-01, plant +2.0000, asked 69, missing 0, margin 6.09e-02 (2.84e-02 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+| s1_l6 | winding +0.0000, max step 0.37, min abs Z 6.34e-01, plant +2.0000, asked 101, missing 0, margin 2.97e-02 (9.36e-03 with plant) | INPUT=ok STORED=ok REAL=ok VALUE=ok COUNT=ok MARGIN=ok |
+
+Flat space (Mext = 0, planted truth): every box must count 0, return the plant, and give q at three contour points to 1e-8
+| box | winding | planted (expected) | max step | margin (with plant) | q error (3 points) | stored flat cache: modulus, phase | verdict |
+|---|---|---|---|---|---|---|---|
+| n1_l6 | +0.0000 | +2.0000 (2) | 0.11 | 1.00e-01 (7.32e-03) | 1.1e-15 | no stored flat cache | OK |
+| p7603_l2 | -0.0000 | +2.0000 (2) | 0.36 | 3.61e-02 (2.00e-02) | 2.6e-15 | 5.1e-13, 1.3e-12 rad (71 points) | OK |
+| p7603_l3 | +0.0000 | +2.0000 (2) | 0.29 | 1.00e-01 (4.23e-02) | 3.5e-15 | no stored flat cache | OK |
+| c075_l2 | +0.0000 | +2.0000 (2) | 0.36 | 3.82e-02 (2.22e-02) | 2.3e-15 | no stored flat cache | OK |
+| p070_l2 | -0.0000 | +2.0000 (2) | 0.36 | 4.34e-02 (2.74e-02) | 2.5e-15 | no stored flat cache | OK |
+| p070_l3 | -0.0000 | +2.0000 (2) | 0.28 | 1.00e-01 (4.23e-02) | 3.6e-15 | no stored flat cache | OK |
+| p085_l2 | -0.0000 | +2.0000 (2) | 0.38 | 1.67e-02 (6.43e-04) | 2.7e-15 | no stored flat cache | OK |
+| p085_l3 | +0.0000 | +2.0000 (2) | 0.32 | 7.67e-02 (4.23e-02) | 3.6e-15 | no stored flat cache | OK |
+| n1_l2 | +0.0000 | +2.0000 (2) | 0.23 | 1.00e-01 (7.92e-03) | 1.6e-15 | no stored flat cache | OK |
+| n1_l3 | +0.0000 | +2.0000 (2) | 0.23 | 1.00e-01 (6.35e-03) | 9.8e-16 | no stored flat cache | OK |
+| s1_l2 | +0.0000 | +2.0000 (2) | 0.36 | 3.61e-02 (2.57e-02) | 3.2e-15 | no stored flat cache | OK |
+| s1_l3 | -0.0000 | +2.0000 (2) | 0.35 | 5.04e-02 (2.76e-03) | 3.9e-15 | no stored flat cache | OK |
+| h1_l2 | +0.0000 | +1.0000 (1) | 0.04 | 1.00e-01 (1.13e-02) | 1.9e-15 | no stored flat cache | OK |
+| h1_l3 | +0.0000 | +1.0000 (1) | 0.04 | 1.00e-01 (1.13e-02) | 2.3e-15 | no stored flat cache | OK |
+| t1_z1 | +0.0000 | +1.0000 (1) | 0.04 | 1.00e-01 (4.77e-03) | 1.2e-15 | no stored flat cache | OK |
+| t1_z2 | -0.0000 | +1.0000 (1) | 0.04 | 1.00e-01 (4.77e-03) | 3.5e-15 | no stored flat cache | OK |
+| t2_z1 | -0.0000 | +1.0000 (1) | 0.00 | 1.00e-01 (5.20e-03) | 5.4e-09 | no stored flat cache | OK |
+| t2_z2 | +0.0000 | +1.0000 (1) | 0.00 | 1.00e-01 (5.20e-03) | 3.0e-10 | no stored flat cache | OK |
+| s2_l2 | +0.0000 | +2.0000 (2) | 0.31 | 2.81e-02 (2.71e-02) | 3.1e-15 | no stored flat cache | OK |
+| h2_l2 | +0.0000 | +1.0000 (1) | 0.02 | 1.00e-01 (4.14e-02) | 2.9e-15 | no stored flat cache | OK |
+| s3_l2 | +0.0000 | +1.0000 (1) | 0.00 | 1.00e-01 (1.11e-03) | 5.9e-10 | no stored flat cache | OK |
+| s3_l3 | +0.0000 | +1.0000 (1) | 0.00 | 1.00e-01 (1.11e-03) | 5.9e-10 | no stored flat cache | OK |
+| rep_l4 | +0.0000 | +2.0000 (2) | 0.27 | 8.69e-02 (4.22e-02) | 1.3e-15 | no stored flat cache | OK |
+| s1_l4 | +0.0000 | +2.0000 (2) | 0.27 | 5.26e-02 (2.12e-02) | 4.9e-15 | no stored flat cache | OK |
+| n1_l4 | +0.0000 | +2.0000 (2) | 0.22 | 1.00e-01 (7.80e-03) | 2.2e-15 | no stored flat cache | OK |
+| rep_l5 | -0.0000 | +2.0000 (2) | 0.26 | 1.97e-02 (1.97e-02) | 3.1e-15 | no stored flat cache | OK |
+| s1_l5 | -0.0000 | +2.0000 (2) | 0.27 | 1.97e-02 (1.44e-02) | 4.1e-15 | no stored flat cache | OK |
+| n1_l5 | -0.0000 | +2.0000 (2) | 0.22 | 1.00e-01 (7.39e-03) | 1.3e-15 | no stored flat cache | OK |
+| rep_l6 | -0.0000 | +2.0000 (2) | 0.34 | 6.06e-02 (2.81e-02) | 1.8e-15 | no stored flat cache | OK |
+| s1_l6 | -0.0000 | +2.0000 (2) | 0.37 | 2.90e-02 (9.34e-03) | 1.9e-15 | no stored flat cache | OK |
+
+The crate's dd lane at eight stored points per box (recorded, not checked): which of the f64 lane and the stored Radau values carries the disagreement between them
+| box | points | f64 against dd: modulus, phase (rad) | stored against dd: modulus, phase (rad) | dd wall (s) | dd steps (max) |
+|---|---|---|---|---|---|
+| n1_l6 | 8 | 3.81e-12, 2.80e-12 | 1.73e-12, 1.67e-12 | 69.2 | 62879 |
+| p7603_l2 | 8 | 2.05e-14, 2.05e-14 | 9.22e-13, 9.01e-13 | 0.6 | 438 |
+| p7603_l3 | 8 | 3.84e-14, 3.84e-14 | 4.47e-13, 3.85e-13 | 0.6 | 538 |
+| c075_l2 | 8 | 1.69e-14, 1.63e-14 | 1.22e-12, 1.20e-12 | 0.5 | 438 |
+| p070_l2 | 8 | 2.44e-14, 2.38e-14 | 7.04e-13, 6.77e-13 | 0.5 | 438 |
+| p070_l3 | 8 | 2.49e-14, 2.48e-14 | 3.97e-13, 3.71e-13 | 0.7 | 538 |
+| p085_l2 | 8 | 1.33e-14, 1.17e-14 | 7.55e-13, 5.71e-13 | 0.6 | 438 |
+| p085_l3 | 8 | 2.99e-14, 2.83e-14 | 6.19e-13, 5.50e-13 | 0.7 | 538 |
+| n1_l2 | 8 | 1.98e-12, 1.43e-12 | 9.28e-12, 4.26e-12 | 37.0 | 31447 |
+| n1_l3 | 8 | 1.60e-12, 8.88e-13 | 1.86e-12, 1.86e-12 | 44.0 | 38813 |
+| s1_l2 | 8 | 7.16e-14, 7.11e-14 | 1.69e-12, 1.36e-12 | 1.0 | 1387 |
+| s1_l3 | 8 | 7.90e-14, 7.80e-14 | 5.01e-13, 3.99e-13 | 1.2 | 1652 |
+| h1_l2 | 8 | 4.58e-15, 4.22e-15 | 5.82e-12, 2.50e-12 | 0.3 | 304 |
+| h1_l3 | 8 | 7.33e-15, 6.72e-15 | 9.53e-12, 6.59e-13 | 0.3 | 330 |
+| t1_z1 | 8 | 6.22e-15, 6.21e-15 | 2.93e-14, 2.92e-14 | 0.2 | 144 |
+| t1_z2 | 8 | 5.59e-15, 5.37e-15 | 4.26e-14, 4.19e-14 | 0.2 | 195 |
+| t2_z1 | 8 | 9.14e-15, 8.85e-15 | 7.18e-12, 4.29e-12 | 0.3 | 175 |
+| t2_z2 | 8 | 1.03e-14, 5.22e-15 | 9.86e-12, 4.53e-12 | 0.4 | 243 |
+| s2_l2 | 8 | 9.65e-14, 9.43e-14 | 6.78e-13, 6.18e-13 | 2.5 | 3895 |
+| h2_l2 | 8 | 1.14e-14, 7.89e-15 | 5.98e-12, 4.19e-12 | 0.4 | 407 |
+| s3_l2 | 8 | 1.60e-14, 6.48e-15 | 1.66e-11, 9.30e-12 | 0.4 | 399 |
+| s3_l3 | 8 | 1.12e-14, 6.22e-15 | 1.67e-11, 1.05e-11 | 0.4 | 438 |
+| rep_l4 | 8 | 3.07e-14, 1.93e-14 | 2.88e-13, 2.43e-13 | 0.8 | 639 |
+| s1_l4 | 8 | 6.31e-14, 6.17e-14 | 3.86e-13, 3.31e-13 | 1.4 | 1870 |
+| n1_l4 | 8 | 2.87e-12, 2.02e-12 | 1.64e-12, 1.56e-12 | 53.2 | 47163 |
+| rep_l5 | 8 | 3.60e-14, 2.87e-14 | 4.50e-13, 4.39e-13 | 0.9 | 739 |
+| s1_l5 | 8 | 8.68e-14, 8.55e-14 | 3.03e-13, 2.10e-13 | 1.6 | 2133 |
+| n1_l5 | 8 | 3.29e-12, 2.32e-12 | 5.42e-12, 3.89e-12 | 61.2 | 55021 |
+| rep_l6 | 8 | 2.09e-14, 2.09e-14 | 4.80e-13, 4.59e-13 | 1.0 | 762 |
+| s1_l6 | 8 | 1.27e-13, 1.27e-13 | 2.60e-13, 2.56e-13 | 1.8 | 2397 |
+
+| control | target | boxes fired | not fired | effect over the boxes (smallest … largest) |
+|---|---|---|---|---|
+| `reverse` | COUNT, STORED | 30 of 30 | none | planted difference off the expectation by 2.0000 … 4.0000 (tolerance 0.05) |
+| `wrongdouble` | COUNT, STORED | 30 of 30 | none | planted difference off the expectation by 1.0000 … 1.0000 (tolerance 0.05) |
+| `misplant` | COUNT, STORED | 30 of 30 | none | planted difference off the expectation by 1.0000 … 2.0000 (tolerance 0.05) |
+| `onesided` | COUNT, STORED | 20 of 21 (9 n/a) | none; declared not to fire and did not: s2_l2 | planted difference off the expectation by 0.0254 … 0.2805 (tolerance 0.05) |
+| `zlshift` | VALUE or MARGIN | 30 of 30 | none | modulus against the stored values 7.17e-05 … 2.15e-01 (bar 1e-06), phase 2.59e-05 … 3.92e-01 rad |
+| `zksign` | VALUE or MARGIN | 30 of 30 | none | modulus against the stored values 1.32e+07 … 1.64e+294 (bar 1e-06), phase 1.95e+00 … 3.12e+00 rad |
+| `znonorm` | VALUE or MARGIN | 30 of 30 | none | modulus against the stored values 3.57e-01 … 2.18e+00 (bar 1e-06), phase 7.54e-01 … 7.85e-01 rad |
+| `zrz_near` | VALUE or MARGIN | 29 of 30 | none; declared not to fire and did not: h2_l2 | modulus against the stored values 2.16e-07 … 1.41e-01 (bar 1e-06), phase 2.93e-07 … 3.18e-01 rad |
+| `zstart_sign` | VALUE or MARGIN | 30 of 30 | none | modulus against the stored values 1.00e+00 … 1.00e+00 (bar 1e-06), phase 2.40e+00 … 3.12e+00 rad |
+| `mext0` | VALUE or MARGIN | 27 of 30 | none; declared not to fire and did not: s3_l2, h2_l2, h1_l2 | modulus against the stored values 1.73e-07 … 7.64e-04 (bar 1e-06), phase 6.32e-08 … 7.14e-04 rad |
+| `star_eps` | VALUE or MARGIN | 30 of 30 | none | modulus against the stored values 1.76e-05 … 1.05e-01 (bar 1e-06), phase 6.42e-06 … 1.20e-01 rad; the mutated crate stopped in 1 |
+| `rz_scale` | INPUT | 30 of 30 | none | R_z off the log's by 0.7 … 16000.5 (tolerance 0.051) |
+| `mext_shift` | INPUT | 30 of 30 | none | M_ext off the log's by 9.76e-05 … 2.08e-04 (tolerance 5.1e-07) |
+| `real_flip` | REAL | 21 of 21 (9 n/a) | none | the sign of y1 at x1 flipped |
+| `flat_zlshift` | FLATQ | 30 of 30 | none | q error 1.4e-04 … 9.5e-01 (bar 1e-08); planted difference off by 0.0000 … 0.0000 |
+| `flat_reverse` | COUNT | 30 of 30 | none | q error 9.8e-16 … 5.4e-09 (bar 1e-08); planted difference off by 2.0000 … 4.0000 |
+
+RESULT: 30 of 30 boxes OK; not run (time): none; not run (cannot evaluate): none; every control fired on every box it applies to, but the declared non-fires
