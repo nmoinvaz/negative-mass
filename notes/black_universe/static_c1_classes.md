@@ -219,3 +219,27 @@ static_c1_classes.py table FILE                # the rows of Sec. 3
 
 `static_c1_classes_output.txt` is the logs of `check` of the runs of record (control, chart, plant, classes), then `mutations`. The runs, their return codes and the node cache are in negative-mass-raw `I338-negative-mass-sprite1` (`run_record.sh`, `runs/`, `cache/`, `dev/`).
 Wall time of the check on this machine (one process per member, 4 at a time): control 69 s, chart and plant 20 s, classes 70–82 s per member.
+
+## Coordinator's review (#338)
+
+Read: the design (raw `DESIGN_v1.md`, file time 19:47:19 UTC on the sprite), the declared fire sets (`DESIGN_v2.md`,
+20:10:46), the results and the diff. The runs of record started at 20:10:53 and finished at 20:28:26 (raw `runs/started`,
+`runs/finished`). The archived diff holds only the three new files the task names.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, one thread per process, `nice -n 10`, a fresh cache), into raw
+`I338-negative-mass-sprite1/mac_review` (`run_review.sh` there), 77 s: `check --stage=classes` at the five members, no FAIL
+line at any, with the same checks and verdicts as the record. The deviations printed at c = −0.5 agree to two digits; G's
+c₁, a truncation seed, is −2.1795e-13 against −2.1788e-13. `--mutate=s_shift` at c = −0.5 fires T8[−0.5] and T8S[−0.5] at
+the four classes, which are the entries of its declared set at that member and stage. The other stages and mutations were
+not rerun.
+
+Remarks, from the note and the report:
+- G carries no signal (|c₁| ≤ 1e-13), so its rows test only that nothing appears; they hold the largest deviations (2.4e-8).
+- The three readings share one march and are not independent of each other. The independent reference is the plant (the exact
+  mode, mpmath at 120 digits).
+- At ρ_c = ρ_h + 1 the classes are not #301's data at another c, since the anchor rescales V and U. T8 at #301's members with
+  the new anchor was not run.
+- A control (CN) fired in development, inside the horizon at c = −0.5. Sec. 1a traces it to the mpmath reference's
+  cancellation within 1e-50 of ρ_h; the reference was changed, not the chart or the bar. The coordinator did not rerun it.
+
+Status: *numerical evidence*. The issue's acceptance is met at all 20 (member, class) pairs.
