@@ -1,0 +1,141 @@
+# evolve_classr_output.txt: assembled from negative-mass-raw I250-negative-mass-sprite1 (logs/check.log, logs/analyze.log, logs/check_mut_*.log, logs/analyze_mut_*.log)
+# machine: Fly sprite (x86 Linux), nice 10, OMP_NUM_THREADS=1; python ~/venv/bin/python (numba 0.68.1)
+
+## evolve_classr.py check   (rc 0)
+[pass] K1: evolve.py job c = -1 unchanged reproduces #217's stored A*_h (evolve_output.txt, six digits) to 1e-5 relative (not bit for bit across machines)  (h = 0.02: A* = -3.398728e-06 against the stored -3.39873e-06, relative 1.1e-07)
+    (K1: 24.4 s)
+[pass] K2: horizon_sector.run_class(-1, L) with c2_from_slice at V = 0, 0.5, 1 (h = 0.0025, 0.00125, Richardson) and the horizon fit equal the stored table of #248 (class L, -9.610862e-04) to 1e-6  (relative deviations 2.3e-08, 2.2e-08, 1.4e-08, 2.2e-08)
+    (K2: 3.8 s)
+[pass] K3: family T's c2 (linear solver, data amplitude 1e-3, h = 0.005, 0.0025 Richardson): the slice functional at p = 1, 2, 4 agree and equal the horizon fit to 1e-6  (c2/A = -1.47413041e-01; slices differ by 1.5e-11, from the fit by 2.0e-10)
+    (K3: 27.6 s)
+[pass] K4: planted family T (slope 1/kappa, floor, noise 0.01, row quantum sqrt2 h) through ev.bisect, series_rel, ev.fit_set with this note's windows: A* to 1e-12, primary slope within 2.5 % in >= 36 of 40, 1/kappa inside the fit spread in >= 36  (A* recovered 40/40, slope within 2.5 % 40/40, inside spread 40/40, mean error -5.2e-05, max 3.5e-03)
+[pass] K5: the same with the time unit scaled (slope 1/(sqrt2 kappa)) is rejected by the 5 % comparison and the spread  (rejected 40/40)
+    (K4: 0.2 s)
+[pass] K6: planted family R without a root (Y12 = (h/0.005)^2 (a0 + a1 A) + K A^2, a0, K > 0, a1^2 < 4 K a0, tail 0.15 A) through the classifier on the gated grid and h = 0.005, 0.0025: none in 40 of 40 seeds  (none in 40/40)
+[pass] K7: planted family R with a root (a0 < 0): the classifier says divergent in 40 of 40, and ev.bisect finds the root (1e-9 relative) with T growing by >= 3 between |A - A_r| = 1e-3 and 1e-9 of A_r  (divergent 40/40, root and growing T 40/40)
+    (K6: 1.6 s)
+
+7 checks, 7 pass, 0 fail: []; mutation None
+
+## evolve_classr.py analyze --raw=I250-negative-mass-sprite1   (rc 0)
+
+== c2 per unit amplitude from the linear solver (slice functional, p = 1, 2, 4); data of the kernel's pulse, centre 3, width 0.5 ==
+class       h           p=1           p=2           p=4           fit
+L      0.0025   -1.4741e-01   -1.4741e-01   -1.4741e-01   -1.4741e-01
+L      0.0050   -1.4741e-01   -1.4741e-01   -1.4741e-01   -1.4741e-01
+L      0.0100   -1.4741e-01   -1.4741e-01   -1.4741e-01   -1.4741e-01
+R      0.0025   -5.4863e-12   -1.0806e-07   -8.6835e-09    5.9452e-09
+R      0.0050   -2.1944e-11   -4.3223e-07   -3.4734e-08    2.3822e-08
+R      0.0100   -8.7758e-11   -1.7289e-06   -1.3893e-07    9.5623e-08
+c2 of class L per unit A (Richardson 0.005, 0.0025, p = 2): -1.47413041e-01
+[pass] G0: class R: c2 = 0 to the truncation seed (max over p = 1, 2, 4 per unit A <= 1e-4 of class L's), falling by 4 per halving  (seed 0.0025: 1.08e-07, 0.005: 4.32e-07, 0.01: 1.73e-06; ratios 4.000, 4.000)
+
+== family R: member + A x pulse on the + ray, c = -1; Y on the diagonal; departure |Y| >= 2e-3 from t >= 8; no departure to t = 30 counts as divergent ==
+
+h = 0.01
+        A  fate     T_L       Y(12)  Y(12)/Y(12;A=0)  t_last  Y at t = 10, 14, 20, 30
+ -1.0e-03    +1   10.90  +6.442e-03            3.826   15.35  8.32e-04 9.24e-02 3.34e+00 3.34e+00
+ -3.0e-04    +1   11.99  +2.029e-03            1.205   17.52  4.73e-04 1.05e-02 3.88e+00 3.88e+00
+ -1.0e-04    +1   12.25  +1.708e-03            1.015   20.81  4.65e-04 6.33e-03 1.35e+00 1.05e+01
+ -3.0e-05    +1   12.28  +1.682e-03            0.999   30.00  4.71e-04 5.96e-03 2.05e-01 3.18e+00
+ -1.0e-05    +1   12.28  +1.682e-03            0.999   30.00  4.74e-04 5.94e-03 2.15e-01 3.38e+00
+ +0.0e+00    +1   12.28  +1.684e-03            1.000   30.00  4.76e-04 5.95e-03 2.25e-01 3.47e+00
+ +1.0e-05    +1   12.28  +1.686e-03            1.001   30.00  4.77e-04 5.96e-03 2.38e-01 3.55e+00
+ +3.0e-05    +1   12.27  +1.693e-03            1.006   30.00  4.81e-04 6.02e-03 2.67e-01 3.69e+00
+ +1.0e-04    +1   12.23  +1.745e-03            1.036   30.00  4.97e-04 6.48e-03 3.79e-01 4.04e+00
+ +3.0e-04    +1   11.93  +2.110e-03            1.253   30.00  5.69e-04 9.75e-03 6.45e-01 4.58e+00
+ +1.0e-03    +1   10.80  +5.628e-03            3.343   30.00  1.13e-03 3.59e-02 1.16e+00 5.35e+00
+
+h = 0.005
+        A  fate     T_L       Y(12)  Y(12)/Y(12;A=0)  t_last  Y at t = 10, 14, 20, 30
+ -3.0e-03    +1    9.29  +6.344e-02          150.106   13.59  4.62e-03 3.41e+00 3.41e+00 3.41e+00  (extra, not gated)
+ -1.0e-03    +1   11.20  +5.263e-03           12.453   15.28  4.74e-04 9.33e-02 3.22e+00 3.22e+00
+ -3.0e-04    +1   12.95  +7.795e-04            1.844   17.21  1.15e-04 6.40e-03 3.21e+00 3.21e+00
+ -1.0e-04    +1   14.03  +4.500e-04            1.065   19.15  1.07e-04 1.96e-03 3.73e+00 3.73e+00
+ -3.0e-05    +1   14.41  +4.216e-04            0.998   22.35  1.14e-04 1.53e-03 1.31e-01 8.13e+00
+ -1.0e-05    +1   14.45  +4.214e-04            0.997   30.01  1.17e-04 1.50e-03 6.34e-02 2.27e+00
+ +0.0e+00    +1   14.46  +4.226e-04            1.000   30.01  1.19e-04 1.50e-03 6.54e-02 2.60e+00
+ +1.0e-05    +1   14.44  +4.247e-04            1.005   30.01  1.20e-04 1.51e-03 7.67e-02 2.85e+00
+ +3.0e-05    +1   14.39  +4.315e-04            1.021   30.01  1.24e-04 1.55e-03 1.12e-01 3.18e+00
+ +1.0e-04    +1   14.01  +4.818e-04            1.140   30.01  1.40e-04 1.98e-03 2.59e-01 3.79e+00
+ +3.0e-04    +1   12.99  +8.462e-04            2.002   30.01  2.12e-04 5.24e-03 5.78e-01 4.48e+00
+ +1.0e-03    +1   11.18  +4.384e-03           10.372   30.01  7.68e-04 3.17e-02 1.13e+00 5.32e+00
+ +2.0e-03    +1    9.81  +1.422e-02           33.642   30.01  2.33e-03 8.70e-02 1.53e+00 5.83e+00  (extra, not gated)
+ +3.0e-03    +1    8.84  +2.804e-02           66.355   30.01  4.72e-03 1.47e-01 1.78e+00 6.14e+00  (extra, not gated)
+ +1.0e-02    +1    8.00  +1.682e-01          398.093   30.01  3.91e-02 5.13e-01 2.61e+00 7.10e+00  (extra, not gated)
+
+h = 0.0025
+        A  fate     T_L       Y(12)  Y(12)/Y(12;A=0)  t_last  Y at t = 10, 14, 20, 30
+ -1.0e-03    +1   11.28  +4.950e-03           46.879   15.26  3.84e-04 9.38e-02 3.23e+00 3.23e+00
+ -3.0e-04    +1   13.22  +4.640e-04            4.395   17.15  2.61e-05 5.38e-03 3.19e+00 3.19e+00
+ -1.0e-04    +1   14.80  +1.335e-04            1.265   18.91  1.83e-05 8.56e-04 3.25e+00 3.25e+00
+ -3.0e-05    +1   16.10  +1.047e-04            0.992   21.01  2.52e-05 4.13e-04 1.95e-01 3.73e+00
+ -1.0e-05    +1   16.56  +1.044e-04            0.989   23.60  2.81e-05 3.79e-04 2.41e-02 6.17e+00
+ +0.0e+00    +1   16.63  +1.056e-04            1.000   30.00  2.97e-05 3.76e-04 1.70e-02 1.78e+00
+ +1.0e-05    +1   16.52  +1.076e-04            1.019   30.00  3.13e-05 3.83e-04 2.57e-02 2.41e+00
+ +3.0e-05    +1   16.09  +1.142e-04            1.082   30.00  3.50e-05 4.24e-04 6.27e-02 2.96e+00
+ +1.0e-04    +1   14.89  +1.642e-04            1.555   30.00  5.10e-05 8.47e-04 2.23e-01 3.71e+00
+ +3.0e-04    +1   13.33  +5.273e-04            4.994   30.00  1.23e-04 4.10e-03 5.59e-01 4.46e+00
+ +1.0e-03    +1   11.28  +4.060e-03           38.451   30.00  6.78e-04 3.07e-02 1.13e+00 5.32e+00
+  with the extras at h = 0.005: none (reported, not gated)
+[pass] G1: family R: no divergent lifetime to t = 30 on the gated grid at h = 0.005 and 0.0025  (h = 0.005: none (Tmax 14.46); h = 0.0025: none (Tmax 16.63))
+[pass] G2: family R: the seed Y(12; A, h)/Y(12; A, h/2) in [3.5, 4.5] at A = 0, +-1e-5, for 0.01 -> 0.005 and 0.005 -> 0.0025  (A = +0e+00, 0.01->0.005: 3.984; A = +0e+00, 0.005->0.0025: 4.003; A = +1e-05, 0.01->0.005: 3.970; A = +1e-05, 0.005->0.0025: 3.947; A = -1e-05, 0.01->0.005: 3.992; A = -1e-05, 0.005->0.0025: 4.035)
+
+amplitude at which Y(12; A, h) reaches 2 x Y(12; 0, h) (reported):
+  h = 0.01, sign -1: 1e-03
+  h = 0.01, sign +1: 1e-03
+  h = 0.005, sign -1: 1e-03
+  h = 0.005, sign +1: 3e-04
+  h = 0.0025, sign -1: 3e-04
+  h = 0.0025, sign +1: 3e-04
+
+the even and odd parts of Y(12; A, h) about A = 0 (reported): E(A) = (Y(A) + Y(-A))/2 - Y(0), O(A) = (Y(A) - Y(-A))/2; the crossover A_x = sqrt(Y(12; 0, h)/K) with K = E/A^2 at A = 1e-4
+  h = 0.01: Y(12; 0) = 1.684e-03; A = 1e-04: E/A^2 = 4.283e+03, O/A = +0.181; A = 3e-04: E/A^2 = 4.288e+03, O/A = +0.134; A = 1e-03: E/A^2 = 4.351e+03, O/A = -0.407; A_x = 6.27e-04
+  h = 0.005: Y(12; 0) = 4.226e-04; A = 1e-04: E/A^2 = 4.330e+03, O/A = +0.159; A = 3e-04: E/A^2 = 4.336e+03, O/A = +0.111; A = 1e-03: E/A^2 = 4.401e+03, O/A = -0.440; A_x = 3.12e-04
+  h = 0.0025: Y(12; 0) = 1.056e-04; A = 1e-04: E/A^2 = 4.329e+03, O/A = +0.153; A = 3e-04: E/A^2 = 4.334e+03, O/A = +0.106; A = 1e-03: E/A^2 = 4.399e+03, O/A = -0.445; A_x = 1.56e-04
+
+== family T: member + A x pulse on the - ray; Y0 = 2e-5, t >= 7, windows in |A - A*|/|A*| ==
+      h          A*_h     c2(A*_h)          slope +- SE  rel to 1/kappa           fit spread   n  own/Y0  min T in window
+ 0.0200   5.85541e-05   -8.632e-06   1.53926 +- 0.07414       -2.01e-02 [1.1283, 2.2921]  22   0.149             7.00
+ 0.0100   1.46257e-05   -2.156e-06   1.63105 +- 0.07621       +3.84e-02 [1.0880, 2.2303]  22   0.034             8.61
+ 0.0050   3.65521e-06   -5.388e-07   1.61955 +- 0.07831       +3.10e-02 [1.0793, 2.1750]  22   0.008            10.77
+ 0.0025   9.13695e-07   -1.347e-07   1.61296 +- 0.07797       +2.68e-02 [1.0744, 2.1493]  22   0.002            12.93
+c2 of the members of the primary window (c2 = c2_L A, linear solver; c2 - c2(A*_h) = c2_L (A - A*_h)):
+  h = 0.02: c2(A*_h) = -8.632e-06; |c2 - c2(A*_h)| in [4.32e-08, 8.63e-07]; the slope against ln(1/|c2 - c2(A*_h)|) is the slope against ln(1/|A - A*_h|)
+  h = 0.01: c2(A*_h) = -2.156e-06; |c2 - c2(A*_h)| in [1.08e-08, 2.16e-07]; the slope against ln(1/|c2 - c2(A*_h)|) is the slope against ln(1/|A - A*_h|)
+  h = 0.005: c2(A*_h) = -5.388e-07; |c2 - c2(A*_h)| in [2.69e-09, 5.39e-08]; the slope against ln(1/|c2 - c2(A*_h)|) is the slope against ln(1/|A - A*_h|)
+  h = 0.0025: c2(A*_h) = -1.347e-07; |c2 - c2(A*_h)| in [6.73e-10, 1.35e-08]; the slope against ln(1/|c2 - c2(A*_h)|) is the slope against ln(1/|A - A*_h|)
+primary window, each side alone (reported): slope +- SE, n
+  h = 0.02: A < A*_h 1.7930 +- 0.0767 (n = 11); A > A*_h 1.2855 +- 0.0550 (n = 11)
+  h = 0.01: A < A*_h 1.9448 +- 0.0419 (n = 11); A > A*_h 1.3173 +- 0.0298 (n = 11)
+  h = 0.005: A < A*_h 1.9480 +- 0.0340 (n = 11); A > A*_h 1.2911 +- 0.0277 (n = 11)
+  h = 0.0025: A < A*_h 1.9413 +- 0.0313 (n = 11); A > A*_h 1.2847 +- 0.0272 (n = 11)
+1/kappa = 1.57080; #217's mode family at c = -1: 1.57170 +- 0.00218 (h = 0.005), 1.57042 +- 0.00045 (0.0025)
+[pass] G4: family T: A*_h at second order over h = 0.02, 0.01, 0.005, 0.0025 (orders in [1.75, 2.25])  (A*_h 5.85541e-05, 1.46257e-05, 3.65521e-06, 9.13695e-07; orders 2.001, 2.000, 2.000; Richardson -1.4e-10)
+[pass] G5: family T: the primary slope equals 1/kappa within 2 OLS SE, inside the fit spread and within 5 %, at h = 0.005 and 0.0025, and the two slopes are consistent  (h = 0.005: 1.61955 +- 0.07831 (within 2 SE True, inside spread True, within 5 % True); h = 0.0025: 1.61296 +- 0.07797 (within 2 SE True, inside spread True, within 5 % True); two slopes differ by +0.00659 (bar 0.22101): True)
+
+diagnostic D (added after the runs, reported and not gated): T = c_side + s ln(1/|A - A*_h - delta|), one s and one delta (the offset of the zero of the mode amplitude from the fate flip), points with rel in [3e-3, 3e-1], T >= 8
+  h = 0.02: slope 1.53396 +- 0.06453 (relative to 1/kappa -2.3e-02), delta/|A*_h| = -1.65e-03, n = 18, rms 0.157
+  h = 0.01: slope 1.53671 +- 0.03744 (relative to 1/kappa -2.2e-02), delta/|A*_h| = -1.85e-03, n = 28, rms 0.194
+  h = 0.005: slope 1.52861 +- 0.03566 (relative to 1/kappa -2.7e-02), delta/|A*_h| = -1.86e-03, n = 30, rms 0.208
+  h = 0.0025: slope 1.52272 +- 0.03599 (relative to 1/kappa -3.1e-02), delta/|A*_h| = -1.85e-03, n = 30, rms 0.210
+[pass] G6: family T: the pulse's own response is <= 0.05 Y0 on [7, 9] at A*_h and no primary-window point has T < 8, at h = 0.005 and 0.0025  (h = 0.005: own response 0.008 Y0 on [7, 9], earliest primary T 10.77; h = 0.0025: own response 0.002 Y0 on [7, 9], earliest primary T 12.93; reported: h = 0.02: own 0.149, h = 0.01: own 0.034)
+
+6 criteria, 6 met, 0 not met: []; mutation None
+
+## mutations of check: fired set against declared
+mutation vterm_sign: fired ['K1'], declared ['K1']: equal
+mutation fn_aT: fired ['K2', 'K3'], declared ['K2', 'K3']: equal
+mutation fn_dirU: fired ['K2', 'K3'], declared ['K2', 'K3']: equal
+mutation fn_b: fired ['K3'], declared ['K3']: equal
+mutation pstar_off: fired ['K4', 'K5'], declared ['K4']: DIFFERENT
+mutation time_unit: fired ['K4', 'K5'], declared ['K4', 'K5']: equal
+mutation cls_fate_flip: fired ['K6'], declared ['K6']: equal
+mutation cls_blind: fired ['K7'], declared ['K7']: equal
+
+## mutations of analyze (criteria not met; each exits 1 except cls_blind)
+time_unit: 6 criteria, 5 met, 1 not met: ['G5']; mutation time_unit
+cls_fate_flip: 6 criteria, 5 met, 1 not met: ['G1']; mutation cls_fate_flip
+seed_pair: 6 criteria, 5 met, 1 not met: ['G2']; mutation seed_pair
+pstar_off: 6 criteria, 5 met, 1 not met: ['G5']; mutation pstar_off
+cls_blind: 6 criteria, 6 met, 0 not met: []; mutation cls_blind
