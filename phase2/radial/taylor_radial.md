@@ -586,3 +586,229 @@ Not rerun: the rows, the stall runs, K1 to K4L and the scans at 3.9, 4.0 and 4.0
 binary exits 0, and `summarize.py` prints the controls without checking them against the declared outcome: the fired controls
 are read by eye from `summary.txt`. (2) The stored label 4.017906 is not the star that matches the stored tokens (K4 fails, K4L
 passes at 4.01790625); this is reported as a discrepancy with `phantom_quasi.py`'s label, and the RESULTS.md row is unchanged.
+
+## 12. An eigenvalue solver for sigma_0^2 and a quad-double star (#234)
+
+Status: design, committed before any run of record. Nothing in 12.1 to 12.8 is a result; the results are appended as 12.9
+and later, with status words. Where the code differs from this design, the difference is a numbered amendment in the raw
+folder's README (`I234-dh610`) and a line in 12.9; no bar below is changed after data.
+
+### 12.1 What is asked, and what is not
+
+sigma_0^2 is the lowest root of D(sigma^2) (5.6): 1.28430640508399647929969563322e-2 at alpha_0 = 2.0 and
+1.86850874779842754263187486000e-2 at alpha_0 = 3.0. D is built from two orthonormalized 2-planes matched at r_m, and every
+check of it so far is that method or a coarser one: the stored shooting doubles (off by -6.1e-10 and -3.6e-9) and #113's
+wall-grid spectrum (about 5e-6). The third declared error bar of 5.6 is an eigenvalue solver whose unknowns include
+sigma^2: a boundary-value problem on multishoot's layout with no planes, no Gram-Schmidt, no matching determinant and no root
+grid. 12.2 to 12.4 design it. 12.5 designs the second part: omega_N and omega_M (the omega of the extrema of N(omega) and
+M(omega) at the crossing, 5.3) from quad-double stars, the E2 of 6 and 10 that was not done.
+
+Not asked, and not claimed:
+
+- That the root found is the **lowest**. Newton on the eigenproblem converges to a root near its start. That no lower root
+  exists is the sign-change count of the crate's scans (5.6) and #113's spectrum, not this solver.
+- A quad-double model. N and M do not read the J table (12.5), and pi, lambda and mu stay double-doubles in every lane (2),
+  so a quad-double star solves the same model as the double-double one. The comparison of 12.5 tests the arithmetic of the
+  star solver and its truncation, not the constants.
+
+### 12.2 The eigenproblem
+
+The state of a lane is y = (A, A', G~, chi, s) with y' = J(r; s) y on the first four components and s' = 0, where
+J = J0 + s J1 is the star's Taylor table (exactly linear in s, 5.6). s is the sigma^2 of the problem.
+
+**sigma^2 is a constant fifth field, not a layout global.** multishoot's globals are shared by all 8 lanes of a POINTWISE
+layout, so one normalization row per lane would fix 8 amplitudes of one sigma^2. As `StarZ` does for k, s is a field with
+zero derivative: its value at a node is the eigenvalue, continuity of s across the nodes makes it one unknown, and each of
+the 8 lanes is a self-contained square problem. This is the one place where the design departs from the wording of the issue
+("sigma^2 as the global"). The eight lanes carry eight different gauges (below), so what would be eight copies is a check.
+
+Per lane the unknowns are
+
+| Part | Unknowns | Definition |
+|---|---|---|
+| left data (NL = 3) | a, b, s_L | y(r_s) = a Y1 + b Y2 with Y1, Y2 the regular start at r_s for (A0, G0) = (1, 0), (0, 1) and sigma^2 = s_L; s = s_L |
+| K nodes | 5 K | (A, A', G~, chi, s) at the node |
+| right data (NR = 3) | c, d, s_R | y(r_t) = c Z1 + d Z2, Z1, Z2 a fixed generic pair, s = s_R |
+
+and the residual is the K + 1 matching blocks (5 rows each) and one normalization row n_j . (a, b) = 1, so 5 K + 6 unknowns
+against 5 (K + 1) + 1 rows: square. This is NL + NR = NF + 1 with NG = 0 and one `ExtraRow` per lane. multishoot asserts no
+squareness, so the solver asserts it.
+
+- **Normalization and gauge.** n_j = (1, t_j) with t = (0.37, -0.61, 1.9, 0.12, -1.3, 2.6, 0.8, -0.2) for lanes 0 to 7. A
+  generic vector is needed because the planted modes of 12.4 can have a = 0. sigma^2 does not depend on n; the 8 lanes'
+  sigma^2 must agree (G1). The normalization row is what keeps y = 0 from being a solution for every sigma^2 (`eignorm`).
+- **Left state.** The crate's two-term regular series at r_s (chi0 = r_s^3 (G0 - 2 omega A0) a/alpha / 3,
+  f0 = J10 A0 + J12 G0 + J13 chi0, y = [A0 + f0 r_s^2/6, f0 r_s/3, G0, chi0]), written again in lane arithmetic with J(r_s; s)
+  from the table and s the lane's field. Its content is shared with the crate (12.3).
+- **Right state.** A fixed generic pair Z1, Z2 in (A, A', G~, q = chi/r^2), the variables in which the far-field matrix tends to
+  a constant, with chi = r_t^2 q. It is **not** the spectral projector: the inward flow from r_t contracts any plane onto the
+  decaying pair by e^{-(kappa_1 + kappa_2)(r_t - r_m)}, and r_t = r_m + far_factor/kappa_min (dd 40, qd 74), so the
+  contamination is below e^{-80}. #194's A1.1 found that an arbitrary plane made the **determinant** D change sign (the plane's
+  component along the decaying pair, det C, changes sign with sigma^2) and move with R. Here the right data (c, d) are
+  unknowns, so no determinant and no such factor enter; what is needed instead is det C != 0 at the root, which G1 tests: the
+  8 lanes carry 8 different pairs, and a pair with det C near 0 would make its lane's Jacobian ill-conditioned or its sigma^2
+  differ. If more than 2 lanes fail, the fallback is `rbc=proj`: Z1, Z2 from the projector of the crate's `decaying_start`
+  frozen at the start sigma^2. That shares `linalg::matsign` with the crate, and would be an amendment before any run of record.
+- **Layout.** The left boundary is r_s = 1e-8 (the crate's), the right boundary r_t = r_m + 40/kappa_min with r_m the crate's rule
+  (first table-step boundary with P < 1e-6 P_c). The match node is the first node at or beyond r_m; segments on its left run
+  outward from r_s, those on its right inward from r_t. Nodes lie on table-step boundaries and every segment is a run of whole
+  table steps, each one Taylor step of order NS = 30 starting at the table step's own x0, so the step uses the table's series
+  (c0, c1) with no shift and no re-expansion. The recursion is the Cauchy product of J_j(s) = c0_j + s c1_j with the state's
+  series, formed once per step and lane.
+- **Growth, and why no orthonormalization.** #186 found that D's planes need an orthonormalization between steps and
+  multishoot's layout has none. The eigenproblem does not: a node holds the solution itself, with its growth. The regular
+  solution grows outward over the matter region (r < r_m); the decaying one grows inward from r_t, and that direction is stable. A
+  segment is the longest run of whole table steps whose largest frozen growth, the integral of max Re lambda(J(x; s_start)) dx,
+  is at most 6 e-folds, so an error at a node is amplified by at most e^6 = 4e2 through its segment and the block rows stay
+  bounded. The unknowns span about e^{-80} (e^{-148} in qd), the range `Scaling::Iterates` was made for (the star's tail). The
+  eigenvalues for placing the nodes come from a few lines of f64 QR iteration written for the layout; they place nodes and do
+  not enter the result (L1 moves them).
+- **Start.** sigma^2 from the stored shooting doubles of 5.6 (1.284306405866834e-2 at 2.0, 1.868508754613376e-2 at 3.0), which
+  come from #113's code and not from the crate's D. The node states come from plain Taylor integration of this solver's own
+  equations at that sigma^2, with no planes and no Gram-Schmidt: the regular columns outward, the Z columns inward, and the
+  coefficients (a, b, c, d) the smallest singular direction of their 4 x 4 mismatch at the match node. Two tries on the start
+  decide the basin (B1): the stored double, and the stored double times 1 + 1e-3.
+- **Newton.** multishoot `newton::<Double>` with `NewtonOpts { tol: 1e-28, max_iter: 25, scaling: Iterates { floor: 1e-250 } }`,
+  the star's. sigma^2 is read from the node values; the solver asserts that s is equal at every node and at both ends to 1e-30.
+  If Newton does not converge in 25 iterations the segments are halved (6 -> 3 e-folds), reported as a deviation. A tolerance
+  is never changed.
+- **Cost risk.** The dense Jacobian has 8 (5 K + 6) unknowns, about 2400 at K = 60 and 4000 at K = 100, eight times what one
+  problem needs. If the pilot (12.7) puts a Newton step above 30 min, the routes are `newton_lowered` (residual in dd, Jacobian
+  in f64; the accuracy is the residual's) and the staircase storage of `fast.rs` after folding the normalization into the left
+  parametrization (NL = 2, (a, b) = p + t q with n . p = 1, n . q = 0). Either is an amendment, with the pilot's numbers.
+
+### 12.3 What is shared with the crate, and what is not
+
+| Part | Shared with the crate's D | Consequence |
+|---|---|---|
+| the star (profile, steps, r_m rule), `prepare` | yes | S3 (5.1) checks the star; a star error moves both numbers |
+| J's symbolic source, `rgen.rs`, the Taylor tables | yes (and with `radial_modes.py`) | an error in J moves both; 5.6's shooting doubles share it too |
+| the regular start at r_s | content: the same two-term series, lane code new | an error in the derivation of that series moves both |
+| multishoot (Taylor engine, Newton) | library only; D uses none of it | |
+| the planes, Gram-Schmidt, `plane.rs` | **no** | |
+| the spectral projector, `matsign` | **no** (only under `rbc=proj`, 12.2) | |
+| the matching determinant at r_m, its r_m-dependent factor | **no**: matching rows, a normalization row | |
+| the root grid, Illinois, secant | **no**: Newton | |
+| the start sigma^2 | **no**: the stored shooting double of 5.6 | the start picks the root, not its value |
+| whether the root is the lowest | **no**, and not decided here | the crate's scan and #113 |
+
+So the new number is independent of the planes, the orthonormalization, the projector, the matching and the root finding, and
+dependent on the star, J and the regular start. The comparison tests the first group. It cannot find an error of the second.
+
+### 12.4 Planted truth first
+
+The eigensolver runs the planted problem of 4 through the same code, with `Planted::j_at` as the J source in place of the
+star's table: two Pöschl-Teller blocks, (lambda, b, c) = (18/5, 4, 2) and (27/10, 3, 1), the shear S = (I + g1 e12)(I + g2 e21)
+with g1 = (2/5)/(1 + (r/8)^2) and g2 = 3/10 + r/20, exact s = (b - (lambda - n)^2)/c for odd n: -1.38, 0.11, 1.82. The left data
+are exact at r = 0 (the S(0) columns, as `d_planted`), the right pair a fixed generic pair at R as in P1.
+
+- **Roots.** From starts -1.4, 0.1 and 1.8 (1.4%, 9%, 1.1% off), 3 of 3 distinct roots, each in two lanes with different
+  gauges n_j, in the dd lane and the qd lane (`newton::<Quad>`).
+- **Pass bars, written before any run:** absolute error against the exact root at most 1e-24 in dd and 1e-50 in qd (P1's
+  limits; the crate's D reached 5.1e-31 and 4.1e-63). The two gauges of a root agree to the same bar.
+- **Mutations.** `eignorm` must make a root miss its bar, and `eigj1drop` must stop Newton (12.6).
+
+A planted failure stops the work until the cause is known.
+
+### 12.5 The quad-double star
+
+N is the integral of the star's own series (`family::noether`) and M the star's mass: **neither reads the J table.** A J
+table cut back to order 30 therefore cannot move omega_N or omega_M, and the issue's control "a J table cut to order 30 must make
+omega_N or omega_M miss 1e-20" cannot fire by construction. `jt30` is run and predicted bit-identical, which shows that the star
+lane does not read the table. The orders that matter for omega_N and omega_M are the star's Taylor order and plan
+tolerance (`qdtol`, `qdorder30`). The J table at order 56 matters only for D and sigma_0^2 in a qd lane (Q2).
+
+**Q1, the stars.**
+
+- The star BVP in the Quad lane: `z` with 4 parts (`zset`/`zget` of 4 parts beside the 2-part ones), the Taylor order 56
+  (`KMAX = 66` holds it), `Plan { kt: 56, tol: 1e-62, hmax: 4.0 }`, Newton to 1e-56 with `Scaling::Iterates`. The start is the
+  dd solution at the same omega with parts 3 and 4 zero. `newton_lowered::<Quad>` (residual in qd, Jacobian in dd) is tried
+  first and the full qd Jacobian is the fallback; the final residual in qd must be at most 1e-56 whichever is used.
+- The tail: the right end is u = -k - 1/r_t as in the dd star, with the tail 80/k instead of 40/k, so the error damped by
+  e^{-2 k tail / k} is about 1e-70 and not 1e-35, and P is cut at about 1e-88. ln P(r_t) is then about -350, inside the range
+  (> -690) where #233's E3 found the floor at most 1e-24.
+- The constants: pi, lambda and mu as double-doubles in every lane (2). The model of the qd star is the dd star's.
+  Two-double constants are not done; their effect would be at most 1e-30 in both lanes alike.
+- `noether` is generic over `Num` (it is double-double only in `family.rs`) and `steps_layout` builds `StarStep<QD>` at order 56.
+- **The window.** omega_N and omega_M as in 5.3 (`check_X1`): stars at the 9 omega of the window "E", w0 + (i - 4) h with
+  h = 2.5e-4, w0 the 22-digit omega_0 of 5.3's table, the interpolating polynomial of degree 8 in mpmath at 50 digits and the
+  root of its derivative nearest the middle (`poly_extremum`), at eps = +1 and -1: 18 stars per lane. "The same alpha_c points"
+  is read as the same 9 omega in both lanes: both pin k = sqrt(1 - omega^2) as a double-double, so their alpha_c agree to about
+  1e-30. The dd values are recomputed in the same run on the same window, and compared with 5.3's stored table as a
+  reproducibility check on this machine (informal, 1e-18).
+- **Bar and prediction.** |omega_N(qd) - omega_N(dd)| and |omega_M(qd) - omega_M(dd)| at most 1e-20 for both eps. The window's
+  polynomial truncation is the same in both lanes and cancels, so the bar measures the dd stars' accuracy (their residual
+  1e-28), amplified by about 1e3 to 1e4 through the derivative of the fit (h = 2.5e-4, N'' about 6): the predicted
+  difference is at most 1e-22. It does not shrink 5.3's spread over fit choices (1.7e-19 and 1.9e-19, window E1).
+- **S3q.** The qd star against qd Taylor shooting (`star_ref.rs`, tol 1e-62) as S3 does for the dd star: P_c, Z_c, M agree to
+  at most 1e-45 (S3: 3e-33 to 9e-32 against 1e-26). If the shooting is what limits it, that is reported with its own
+  convergence, not a loosened bar.
+
+**Q1b (optional).** The window E1 (h = 4e-4, 11 stars) in the qd lane, which gives a spread over fit choices of the stars
+without their own noise; only if the pilot's projection leaves the budget.
+
+**Q2 (optional).** The J table at order 56 in QD: `build_table` generic over the lane with NS = NB = 56 and TAIL 1e-33 (table
+steps then accurate to about 1e-33 x 0.3^56 = 5e-63), the dd path bit-identical to the stored table, and sigma_0^2 by the
+eigensolver in the qd lane on a qd star at alpha_0 = 2.0 and 3.0, agreeing with 5.6 to 1e-24 (the dd value is accurate to
+about 6e-28). `jt30` on this lane (the table cut to order 30) is predicted to move sigma_0^2 by about 1e-30 or less: not a
+miss of the bar, a check that the order is read. Q2 is run only after Q1 and the dd results; if it is not run, 12.9 says "not done".
+
+### 12.6 Controls and mutations
+
+Each mutation is runnable as `--mutate=NAME` and each expected outcome is fixed here, before any run. A mutation is run from the
+same start as the real run. #194's 19 controls (9) and #233's 11.8 stay as they are.
+
+| Mutation | Piece | Expected, written before running | Check that fires |
+|---|---|---|---|
+| `eignorm` | normalization rhs 0 | y = 0 solves every sigma^2: the state shrinks, the sigma^2 column of the Jacobian goes to 0, sigma^2 stays at its start (6.1e-10 and 3.6e-9 off the crate's from the stored doubles; 1e-3 off from the perturbed start) or the LU fails | E1 (1e-18), P-E |
+| `eigj1drop` | J1 left out of J | s decouples, its Jacobian column is 0: Newton fails or does not converge in 25 iterations | E1, P-E: the solver reports non-convergence |
+| `eigj1scale` | J1 times (1 + 1e-6) | the root moves to sigma_0^2/(1 + 1e-6): relative shift -9.99999e-7, matching that prediction within 1e-20 | E1 misses by 1e-6 |
+| `eigR` | r_t = r_m + 3/kappa_min | the plane's contamination after contraction is about e^{-6}: sigma^2 moves by 1e-6 to 1e-1 relative | E1, R1 |
+| `qdtol` | qd star at order 30, plan tol 1e-20 | N and M change by 1e-20 or more: omega_N, omega_M move by at least 1e-17 | E2 |
+| `qdpi` | pi of the qd star times (1 + 1e-16) | omega_N, omega_M move by about 1e-16 | E2 |
+| `qdorder30` | qd star at order 30, plan tol 1e-32 | truncation about 1e-32 per step: omega_N, omega_M move by 1e-26 or less. **No miss is predicted**; if it misses 1e-20, the order matters and that is reported | E2 (should hold) |
+| `jt30` | J table cut to order 30 | N and M bit-identical (they do not read it) | none; shows the star lane does not read the table |
+
+Controls without a mutation, at the dd lane and Newton's bar 1e-24 unless stated:
+
+| Id | Control | Predicted |
+|---|---|---|
+| G1 | the 8 lanes' gauges (n_j and the right pair) give the same sigma^2 | spread at most 1e-26 (a spread over gauges, not an error bar) |
+| B1 | start at the stored double and at 1 + 1e-3 times it | same root, at most 1e-26 apart |
+| L1 | segments of 6 and of 3 e-folds; the match node moved one node | same root, at most 1e-26 apart |
+| R1 | r_t at 1x and 1.5x | same root, at most 1e-26 apart |
+| C1 | the crate's D root from the same checkpoint star, same command | \|sigma^2_eig/sigma^2_D - 1\| at most 1e-18, predicted at most 1e-26 |
+
+### 12.7 Pilot, cost, order of the runs
+
+Stars come from the crate's `step` with `ckpt=`, so the checkpoint is shared by the controls and the runs; the eigensolver
+restarts from `ckpt_<alpha_c>.txt` and computes the crate's D root from the same star in the same command (C1), so both numbers
+come from one star. Runs start under `systemd-run --user --unit=nm-i234-...` at `nice -n 19` with `OMP_NUM_THREADS=1`
+and `RAYON_NUM_THREADS=1`, one process while the 1-minute load average is above 18 and two below it, from the native build
+(-67.1% in time with identical output in #233; its hash in the file name of the binary).
+
+**Pilot, before any run of record**: (E) one eigensolve at alpha_0 = 3.0 in the dd lane from the stored double, stopped at
+90 min of wall time, or when one Newton step takes more than 30 min, or at iteration 25; (Q) one qd star at eps = +1, omega = w0,
+stopped at 60 min or when the residual is not 1e-56 after 8 iterations. The slower of the two is the pilot of record. Both are
+timed with the load.
+
+**Projection**: the eigen solves are 2 runs of record, 2 L1, 2 R1, 1 B1, 5 mutations on the star (`eignorm` x 2, `eigj1drop`,
+`eigj1scale`, `eigR`) and the planted runs, so about 12 times the pilot's time; Q1 is 18 qd stars and 18 dd stars, `qdtol`,
+`qdpi`, `qdorder30` at eps = +1 (one window each, 27 stars), and S3q (2 stars). The total is posted on the issue before the runs
+of record. If it exceeds 24 h at the day's parallelism, a reduced plan is posted instead, in this order: planted case and
+`eignorm`; sigma_0^2 at 3.0 with C1; sigma_0^2 at 2.0; the qd window at eps = +1; the qd window at eps = -1; the other
+mutations; Q1b, Q2.
+
+### 12.8 Acceptance criteria
+
+| Id | Criterion | Bar | Fires under |
+|---|---|---|---|
+| P-E | planted: 3 of 3 roots, two gauges each, dd and qd | 1e-24 dd, 1e-50 qd, absolute | `eignorm`, `eigj1drop` |
+| E1 | sigma_0^2 at alpha_0 = 2.0 and 3.0 against the crate's D root from the same star | 1e-18 relative | `eignorm`, `eigj1scale`, `eigR` |
+| G1, B1, L1, R1 | gauge, start, layout and far radius change nothing | 1e-24 | `eigR` (R1) |
+| E2 | omega_N, omega_M, qd stars against dd stars, eps = +1 and -1 | 1e-20 | `qdtol`, `qdpi` |
+| S3q | qd star against qd shooting | 1e-45 | |
+| C | the mutations behave as 12.6 predicts | the stated outcomes | |
+
+Status words after the runs: *numerical evidence* for sigma_0^2 and for omega_N, omega_M; the rest as measured. Not met is
+stated as not met.
