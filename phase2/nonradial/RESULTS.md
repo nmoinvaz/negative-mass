@@ -1888,3 +1888,25 @@ Checks, from the raw folder `I353-dh170` (`NEW` is this directory, `REC` default
   at l = 5 or 6" describes the old code. The tagged spread includes the base at l = 2, 4, 5 and 6, and the change is the
   one in the table above.
 - §8's rows for `convergence.py` and the four outputs do not mention the per-variant D block, `--replay` or the tags.
+
+### Coordinator's review (#353)
+
+Read: the design (a571beb, before the tag commit f72b875 and any output), the results, the disclosures and the diff. The
+files are those the task names.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python -I`, `nice -n 10`), into raw `I353-dh170/mac_review`
+(`run_review.sh` there), 26 s:
+- `--replay` on a read-only copy of `I114-win/convergence_l5_w0.7603.partial.csv`: exit 0, stdout byte for byte the
+  branch's `convergence_l5_output.txt`; the copy's sha256 unchanged.
+- `--replay --mutate=notag` on the same copy: exit 1, no row, the declared message naming the base.
+- `check_i353.py check` on the branch's four outputs: 40 of 40 pass.
+- The `gamma=` rows of the four outputs against main's: identical at l = 4, 5, 6; at l = 2 equal but the time column.
+
+Remarks.
+- The task predicted that the spreads would change; none changed at the printed digits (one at five digits). The tag is
+  checked against r_m instead, which is the check that can fail.
+- The l = 2 output's six γ were evaluated again (36 tasks, 5 min 39 s), since no stored record held them; the brief asked
+  for no evaluation. Its rows equal the old ones at every printed digit, so this is accepted as disclosed.
+- §3a's bullet on the old spread and §8's rows are stale, as listed above; they are left for a follow-up.
+
+Status: *numerical evidence*. The rtol 1e-12 D at the top γ of l = 5 and 6 is quoted from a committed output.
