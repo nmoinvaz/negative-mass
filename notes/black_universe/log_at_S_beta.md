@@ -171,3 +171,24 @@ log_at_S_beta.py mutations DIR mut_                                      # fired
 
 `log_at_S_beta_output.txt` is the final `series`, the four `check N`, `check M` and `mutations` (the logs `final_*` and `mut_*` of the raw folder). The first runs of record (same results line by line, script before the
 `narrow` replacement) are `check_N_b*`, `check_M`, `series_run`.
+
+## Coordinator's review (#327)
+
+Read: the design (raw `DESIGN.md`, written before the script and the runs of record), the results, the discrepancies and the
+diff. The files are those the task names; `log_at_S.md` gains only the done mark under task 1.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`), into raw
+`I327-negative-mass-sprite1/mac_review` (`run_review.sh` there), 5 min: `series` 5 of 5; `check N --beta=0.3` 3 of 3;
+`check M` 5 of 5; `check N --beta=0.3 --mutate=K101` fails N1, N2 and N3. All are the sprite's verdicts.
+
+Remarks.
+- The coefficient of V ln V in ρ is −β/(2κ) at every β tested, *checked symbolically* order by order (N = 6) and fitted to
+  1e-19 on 24 rays. This is a statement about #321's ray chart. Whether some reparametrization removes the term, and so whether
+  the nonlinear solution is smooth at S, is not settled here. To first order in a, a ray-independent V → V(1 + aβ ln V) cannot
+  remove it, because the shift aβ(C − β/(2κ)) varies with the ray through C. Finite a is open.
+- The issue's "shifts only U-proportional terms" holds at first order in β. At finite β the shift has a ray-independent part
+  −aβ²/(2κ). This is reported as a difference from the issue's statement.
+- `window` was a faulty mutation (it crashed in N and fired nothing in M). `narrow` fired N2 and N3 but not N1 or T1. The 1e-6
+  bar does not see a narrow fit window; the note lists this among its blind spots. No bar moved.
+
+Status: the resonance *checked symbolically*; the fits *numerical evidence*.
