@@ -323,6 +323,31 @@ The stored `phi` (5, 6000) value 4.70e-8, CAP5c's failing cell, is 1.09 std from
   The exponent, A_eff and signed-gap lines were added to the printout after the data; no threshold was changed. `factor10` and `nstd10` fire in their planted controls; on the real data PRED and STORED pass under them because the data lie inside the windows.
 - Amendments A1 and A2 (the queue and the limits) were written after the pilot and during the runs; each says what it was declared before.
 
+### Coordinator's review (#271)
+
+Read: the design (saved 04:23 UTC on 2026-12-24 as `DESIGN.md`, kept as `DESIGN_0423_original.md` in raw, before any realization at
+the cells), A1 and A2, the report and the diff. The diff adds only (no existing line of `taylor_drift.py`, of the earlier sections or
+of `taylor_drift_output.txt` changes), as the task required.
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`, `taylor_polar` built with
+`cargo build --release` in `taylor_polar/`), from this directory, with D = negative-mass-raw `I271-negative-mass-sprite2`:
+
+```
+python taylor_drift.py floor-check --dir=D/jsonl --raw=../../../negative-mass-raw --steps=D/crate_star_steps.jsonl \
+  --jtable5=D/crate_jtable_l5.jsonl --jtable6=D/crate_jtable_l6.jsonl [--mutate=gamma_exp1 --only=C_PRED,PRED]
+```
+
+- `floor-check` on the stored realizations: 16 pass and COMPLETE fails (33 of 48), exit 1, as on the sprite. Every line equals the
+  sprite's except CJ5 and CJ6, whose 60-digit star is recomputed here: rms 1.15 and 1.13 ulp, max 3.9 ulp, against 1.00, 1.02 and
+  3.4, 3.0 on the sprite (bars 10 and 100).
+- One mutation, `gamma_exp1` on C_PRED and PRED: exit 1, the same lines as on the sprite.
+- The three copies of the l = 5 J table in raw (`crate_jtable_l5.jsonl`, `crate_jtable_l5_from_I196.jsonl`,
+  `dev_jsonl/jtable_l5_regen.jsonl`) and `I196-mac/crate_jtable_l5.jsonl` have one sha256 (fe789b23…c119); raw keeps the first.
+
+Not rerun: the realizations, `floor-cplanes` and the other 13 mutations. The verdicts stand as the section states them: PRED and
+STORED pass for the four ensembles with n = 8, and there is no verdict for the two `tol` ensembles (n = 1 and 0), so #198's
+rtol 1e-12 value at (6, 12000) is read against the declared bar 6.5e-8 with no rtol 1e-12 ensemble behind it.
+
 ## Coordinator's review
 
 Review of branch `wip/i196-polar-drift` at 64b4e35 and raw `I196-mac` at edd24a2a, recorded in negative-mass-raw `I196-mac-review`.
