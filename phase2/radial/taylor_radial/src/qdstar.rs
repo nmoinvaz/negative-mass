@@ -117,7 +117,7 @@ fn same_bits(a: DD, b: DD) -> bool {
     a.hi.to_bits() == b.hi.to_bits() && a.lo.to_bits() == b.lo.to_bits()
 }
 
-/// `qdstar eps= omega= [order=56 ptol=1e-62 ntol=1e-56 iters=12 tail=80 jac=chord|lowered|full s3q=0]`: the star at omega in
+/// `qdstar eps= omega= [order=56 ptol=1e-62 ntol=1e-56 iters=12 tail=80 jac=chord|lowered|full s3q=0 rs=1e-8]`: the star at omega in
 /// the production double-double lane (order 30, tail 40) and in quad-double (order 56, tail 80), with M and the Noether
 /// charge N of each
 pub fn cmd_qdstar(a: &Args) {
@@ -125,6 +125,7 @@ pub fn cmd_qdstar(a: &Args) {
     let omega_in = <DD as Num>::parse(a.s("omega", "0.9258"));
     let mut cfg = StarCfg::new(eps);
     cfg.dmax = a.f("dmax", 8.0);
+    cfg.rs = a.f("rs", cfg.rs);
     let verbose = a.u("verbose", 0) > 0;
 
     let t0 = std::time::Instant::now();
