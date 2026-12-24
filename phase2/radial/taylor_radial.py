@@ -45,6 +45,7 @@ CRIT = dict(
     S1_TOL=1e-7, S2_TOL=1e-28, S3_TOL=1e-26, S4_TOL=1e-28, S5_TOL=1e-18,
     X1_TOL=1e-12, X1_STORED=3e-8,
     Z_QD=1e-20, Z_IND=1e-18,
+    Q1_TOL=1e-20, S3Q_TOL=1e-45,
 )
 
 
@@ -1010,6 +1011,64 @@ def check_K4L():
 END_CHECKS = ["K1", "K3", "K2", "K4", "K4L"]
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# taylor_radial.md section 12: omega_N and omega_M from quad-double stars, the qd star against qd shooting
+# ---------------------------------------------------------------------------------------------------------------
+QD_TIMEOUT = int(os.environ.get("TR_QD_TIMEOUT", "3600"))
+
+
+def qd_star(eps, w, tag, **kw):
+    import mpmath as mp
+    out = rust("qdstar", timeout=QD_TIMEOUT, tag=tag, eps=eps, omega=mp.nstr(w, 40), **kw)
+    return [l for l in out if l["cmd"] == "qdstar"][0]
+
+
+def check_Q1(eps, h="2.5e-4", n=9, name="E", **kw):
+    """12.5: the stars of window `name` in both lanes (dd: order 30, tail 40; qd: order 56, tail 80), omega_N and omega_M as the
+    extrema of the interpolating polynomials of N and M against omega, and their difference between the lanes"""
+    import mpmath as mp
+    mp.mp.dps = 80
+    stored = stored_crossing()[eps]
+    w0 = mp.mpf(stored["σ² = 0"])
+    h = mp.mpf(h)
+    rows = []
+    for i in range(n):
+        rows.append(qd_star(eps, w0 + (i - n // 2) * h, tag=f"q1{name}_eps{eps:+d}", **kw))
+    ws = [mp.mpf(r["omega"]) for r in rows]
+    ext = {}
+    for lane in ("dd", "qd"):
+        for q in ("N", "M"):
+            ext[q, lane] = poly_extremum(ws, [mp.mpf(r[lane][q]) for r in rows])[0]
+    dN, dM = abs(ext["N", "qd"] - ext["N", "dd"]), abs(ext["M", "qd"] - ext["M", "dd"])
+    conv = all(r["qd"]["converged"] and r["dd"]["converged"] and r["q0"] for r in rows)
+    st_n, st_m = mp.mpf(stored["dN/dω = 0"]), mp.mpf(stored["dM/dω = 0"])
+    summary = {k + "_" + lane: mp.nstr(v, 40) for (k, lane), v in ext.items()}
+    summary.update(eps=eps, window=name, h=str(h), n=n, dN=mp.nstr(dN, 6), dM=mp.nstr(dM, 6), mutate=MUTATE)
+    if RAW and os.path.isdir(RAW):
+        with open(os.path.join(RAW, f"q1{name}_eps{eps:+d}_summary.json"), "w") as fh:
+            json.dump(summary, fh, indent=1)
+    t_q = sum(r["qd"]["layout_s"] + r["qd"]["newton_s"] + r["qd"]["steps_s"] for r in rows)
+    report(f"Q1{name}_eps{eps:+d}", conv and dN <= CRIT["Q1_TOL"] and dM <= CRIT["Q1_TOL"],
+           f"omega_N dd {mp.nstr(ext['N', 'dd'], 28)} qd {mp.nstr(ext['N', 'qd'], 28)}, omega_M dd {mp.nstr(ext['M', 'dd'], 28)} qd {mp.nstr(ext['M', 'qd'], 28)}; "
+           f"|qd - dd| omega_N {float(dN):.1e}, omega_M {float(dM):.1e} (limit {CRIT['Q1_TOL']:g}); dd against the stored table (informal): "
+           f"{float(abs(ext['N', 'dd'] - st_n)):.1e}, {float(abs(ext['M', 'dd'] - st_m)):.1e}; stars converged and q0 {conv}; qd {t_q:.0f} s for {n} stars")
+
+
+def check_S3Q():
+    """12.5: the qd boundary-value star against the qd Taylor shooting (star_ref.rs), as S3 does for the dd star"""
+    parts, worst = [], 0.0
+    for eps, om in ((1, "0.75"), (-1, "0.7603")):
+        l = [x for x in rust("qdstar", timeout=QD_TIMEOUT, tag="s3q", eps=eps, omega=om, s3q=1, rnorm=60, stol="1e-62") if x["cmd"] == "qdstar"][0]
+        s = l["s3q"]
+        worst = max(worst, s["rel_pc"], s["rel_zc"], s["rel_m"])
+        parts.append(f"eps={eps:+d} w={om}: P_c {s['rel_pc']:.1e}, Z_c {s['rel_zc']:.1e}, M {s['rel_m']:.1e} (shooting {s['wall_s']:.0f} s)")
+    report("S3Q", worst <= CRIT["S3Q_TOL"], f"the qd boundary-value star against the qd Taylor shooting (tol 1e-62, M at r = 60), worst relative difference {worst:.1e} "
+           f"(limit {CRIT['S3Q_TOL']:g}): " + "; ".join(parts))
+
+
+Q_CHECKS = ["Q1", "Q1E1", "S3Q"]
+
+
 def main():
     global MUTATE, RAW, TAG, CKPT_DIR, ROWS_FILE
     argv = sys.argv[1:]
@@ -1046,7 +1105,7 @@ def main():
         build()
         return
     if "--list" in argv:
-        print("checks:", ", ".join(CHECKS), "; #233:", ", ".join(END_CHECKS))
+        print("checks:", ", ".join(CHECKS), "; #233:", ", ".join(END_CHECKS), "; #234:", ", ".join(Q_CHECKS))
         return
     if not os.path.exists(BIN):
         build()
@@ -1062,6 +1121,9 @@ def main():
                              "multishoot's recursion against the crate's own Num-lane recursion (star_ref.rs) at the node r = 4.5 of the canonical star"),
         "S3": check_S3, "S5": check_S5, "A": check_A, "E2": lambda: check_E2(arc_log),
         "X1": lambda: (check_X1(1, "p"), check_X1(-1, "m")),
+        "Q1": lambda: (check_Q1(1), check_Q1(-1)),
+        "Q1E1": lambda: (check_Q1(1, h="4e-4", n=11, name="E1"), check_Q1(-1, h="4e-4", n=11, name="E1")),
+        "S3Q": check_S3Q,
         "K1": check_K1, "K2": check_K2, "K3": check_K3, "K4": check_K4, "K4L": check_K4L,
         "C": lambda: check_C(arc_log), "F": lambda: check_F(arc_log), "Cs": lambda: check_C(arc_log, alpha_max=1.30), "Fs": lambda: check_F(arc_log, alpha_max=1.10), "Z": lambda: check_Z(arc_log), "FOLD": check_fold,
     }
