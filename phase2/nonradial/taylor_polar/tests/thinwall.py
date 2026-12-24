@@ -12,6 +12,7 @@ a1.20, a1.25, a1.30 (#6's stars, `I6-mac/stars/follow.jsonl`) or weak (omega = 0
   crate SPEC --bin B [--mutate M]    `d lane=dd l=2 gammas=1,10,100` on the star at the r_m of `scipy`
   xscipy SPEC [--eta --tau]          scipy's DriftProblem on the crate's star (`steps`): D at the gammas, eta and tau (X)
   miss SPEC --bin B --mutate M       `star starlane=qd` with a bracket mutation: must exit 101 with the bracket panic (MISS)
+  control --out OUT [--specs ...]    the controls on the files the mutated runs wrote: each must fire (exit 0 when all fire, 1 when one does not)
   verdict --out OUT [--specs ...]    the tables and the exit code (1 when a check fails)
 
 Exit 0 when the command did its job, 1 when its check fails, 2 on usage. Python: ~/Source/negative-mass-venv314/bin/python.
@@ -313,6 +314,47 @@ def verdict(out, specs):
     return 0 if ok else 1
 
 
+def control(out, specs):
+    """a control fires when the check it breaks fails: zc1 breaks STAR, mext0 breaks X, a neighbor's stored table breaks STORED"""
+    ok = True
+    for spec in specs:
+        if spec == "weak":
+            continue
+        f = os.path.join(out, spec, "star_mut_zc1.json")
+        if os.path.exists(f):
+            s = jlines(f)[0]
+            e = rel(s["alpha_c"], alpha0(spec))
+            fires = e > STAR_BAR
+            ok &= fires
+            print(f"control zc1 {spec}: |alpha_c/alpha_0 - 1| = {e:.3e} against the bar {STAR_BAR:.0e}: {'fires' if fires else 'DOES NOT FIRE'}", flush=True)
+        f = os.path.join(out, spec, "crate_d_mut_mext0.jsonl")
+        if os.path.exists(f):
+            dm = {x["gamma"]: float(x["d"]) for x in jlines(f) if x.get("cmd") == "d"}
+            sx = json.load(open(os.path.join(out, spec, "scipy_x.json")))
+            for g in GAMMAS:
+                if g in dm:
+                    gap = rel(sx["D"][repr(g)], dm[g])
+                    fires = gap > AGREE_BAR
+                    ok &= fires
+                    print(f"control mext0 {spec} gamma {g:g}: gap_X = {gap:.3e} against the bar {AGREE_BAR:.0e}: {'fires' if fires else 'DOES NOT FIRE'}", flush=True)
+    stored = {}
+    for spec in COMPACT:
+        path = os.path.join(RAW6, "data", f"dcmp_{spec}.json")
+        if os.path.exists(path):
+            stored[spec] = {r["gamma"]: r["D_T10"] for r in json.load(open(path))["rows"]}
+    names = sorted(stored)
+    for i, spec in enumerate(names):
+        other = names[(i + 1) % len(names)]
+        f = os.path.join(out, spec, "scipy_y.json")
+        if spec in specs and other != spec and os.path.exists(f):
+            sy = json.load(open(f))
+            gap = max(rel(sy["D"][repr(g)], stored[other][g]) for g in GAMMAS)
+            fires = gap > STORED_BAR
+            ok &= fires
+            print(f"control stored {spec} against the table of {other}: largest gap {gap:.3e} against the bar {STORED_BAR:.0e}: {'fires' if fires else 'DOES NOT FIRE'}", flush=True)
+    return 0 if ok else 1
+
+
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -329,12 +371,15 @@ def main():
             s.add_argument("--tau", action="store_true")
         if name == "miss":
             s.add_argument("--timeout", type=float, default=900.0)
-    s = sub.add_parser("verdict")
-    s.add_argument("--out", required=True)
-    s.add_argument("--specs", nargs="+", default=COMPACT + ["weak"])
+    for name in ("verdict", "control"):
+        s = sub.add_parser(name)
+        s.add_argument("--out", required=True)
+        s.add_argument("--specs", nargs="+", default=COMPACT + ["weak"])
     a = p.parse_args()
     if a.cmd == "verdict":
         return verdict(a.out, a.specs)
+    if a.cmd == "control":
+        return control(a.out, a.specs)
     return globals()["cmd_" + a.cmd](a)
 
 
