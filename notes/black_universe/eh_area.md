@@ -264,3 +264,25 @@ eh_area.py mutations RUNS                                                       
 ```
 
 `eh_area_output.txt` is `derive`, `check`, `table` and `mutations` of the runs of record (raw `I311-negative-mass-sprite2/runs`, `run_record.sh`; code sha1 5eb8709). Peak memory about 0.5 GB per process.
+
+## Coordinator's review (#311)
+
+Read: the design (raw `DESIGN.md`, 15:08 UTC) and its amendment (`DESIGN_A1.md`, 15:20 UTC, before the runs of record), the
+results, the discrepancies and the diff. The files are those the task names.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`), the marches from scratch, into raw
+`I311-negative-mass-sprite2/mac_review` (`run_review.sh` there), 55 s: `derive` 4 of 4; `check` 7 of 8 with T4 failing, the
+sprite's verdicts; `check --mutate=n_nodisp` fails T0, T2, T3 and T4, as on the sprite.
+
+Rulings and remarks.
+- T4 stays failed at its declared bar (1e-6 s_c) for A1R + Γ and G + Γ: 1.6e-10 and 2.4e-10 absolute. A bar on the gauge scale
+  would be a new declaration; it goes to a follow-up with a finer step, and this note keeps the failure.
+- That the line r_V = 0 is the event horizon is *conditional* on H (a stationary end state); the data (V ≤ 3) do not test it.
+  Without H the area growth of the event horizon is −r_Π0 (u − u_AH) e^{κv}, gauge invariant and free.
+- A2 changed T6's rule after a development run failed on class A0, before the runs of record. It is recorded in
+  `DESIGN_A1.md` and not hidden; the first rule's failure is kept there.
+- "#301's note says T7 and T8 go through #232's solver" (§ discrepancies) came from the coordinator's brief, not from
+  `static_c1_members.md`, which names the Kruskal solver of #248. The brief was wrong; #301's note is right.
+
+Status: the gauge statements *numerical evidence* on #248's solver, the line algebra *checked symbolically*, the event-horizon
+reading *conditional* on H.
