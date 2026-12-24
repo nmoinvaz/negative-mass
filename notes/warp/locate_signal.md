@@ -229,3 +229,211 @@ of record) and D6 in f64 becomes `Real`; the pull request says so, and the finge
 
 Not claimed: that the rule is right for series with multiplicative noise, for a larger K, or for any series that is not an
 additive-noise sweep of a singular part; and no sentence of this note says a result is new.
+
+## 9. Results of the runs of record
+
+multisolver `feat/locate-signal`: e5ea954 `locate: add the noise of the series to the bar` and 0c07656 `locate: choose the
+grids of the sweep from the environment` (from main e55701a) are the code of every run below except run 30; bdf7dd9
+`locate: test the noise term with a control that shrinks it` adds a test only and is the code of run 30. One process at
+nice 19 per run, in systemd user units, with the machine's load average at 10 to 11. No constant of section 4 changed
+after the first run of record. Raw: negative-mass-raw `I251-dh170` at `dcd745e5b`. Every number below is in
+[`locate_signal_output.txt`](locate_signal_output.txt), which `bash I251-dh170/sys/make_output.sh` writes from the raw
+logs, run from the root of negative-mass-raw. Status of every result: *numerical evidence*.
+
+### 9.1 The pass criteria
+
+Signal on is the default (`noise_factor` 2.0, `max_rel_bar` 0.10); signal off is `Opts::legacy()`, the locator of #206.
+
+| | criterion | signal on | signal off | verdict |
+|---|---|---|---|---|
+| 1 | D6 in f64 | `Real`, ratio model, first order 24, degree 1; error of s 2.1e-4 (tolerance 1e-2), bar 5.3e-2; error of alpha 1.0e-2 (0.1), bar 2.7 (at most 100 tolerances) | `Unresolved`; fails the kind only (`["1 kind"]`) | met |
+| 2 | W3 in f64, 100 times the noise, seed 14 | `Unresolved` (bar of s 1.22 against error 0.126) | `Real` with error 0.126 above the bar 0.027 (confidently wrong) | met |
+| 3 | 300 noise-only and 9 entire series | all `Unresolved`, on both grids; the smallest bar of s over \|s\| on noise only is 1.35 (f64), 2.18 (dd), 1.91 (qd) on the default grid and 2.27, 1.71, 2.88 on the grid of #191 | as #206 (the legacy fingerprint covers these series) | met; the control `cap-open` resolves 100 of 100 noise-only and 3 of 3 entire series |
+| 4 | sweep, seeds 1 to 100, both grids | default grid: 2486 resolved, 2485 right, 1 wrong; 25 cells with 20 or more resolved, none above 5 % wrong. Grid of #191: 2367, 2366, 1; 24 cells, none | default grid: 2370, 2340, 30; 26 cells, 2 above 5 % (W3 dd 1e3: 2 of 39; W3 qd 1e3: 12 of 28). Grid of #191: 2232, 2202, 30; 25 cells, the same 2 | met |
+| 5 | the issue's control | without the noise term, `max_rel_bar` 0.10 breaks W1 f64 1e3 (2 of 21) and W3 qd 1e3 (13 of 51); 0.20 breaks W3 dd 3e2 (12 of 30) and W3 qd 1e3 (15 of 84); on W3 f64 seed 14 both give `Real`, error 0.126, bar 0.027 | the cap 0.05 breaks the two cells of criterion 4 | fires |
+| 6 | held-out seeds 101 to 300, default grid, 200 series per cell | 4994 resolved, 4994 right, 0 wrong; 28 cells with 20 or more resolved, none above 5 % | 4744, 4709, 35; 28 cells, 1 above 5 % (W3 qd 1e3: 18 of 39) | met |
+| 7 | the planted suite and the controls | `planted_suite` passes (it asserts #191's criteria 1 to 4 on the 69 gated rows, with D6 in f64 the 69th); `controls_fire` passes (the six controls of #191; it asserts the eight cells where `bar-shrunk` is silent, as in #206) | the only `FAILS` in the log is D6's control row | met; the silent list of `bar-shrunk-weak` changed (9.5) |
+| 8 | the noise estimate over the planted noise: median in [0.7, 1.4], 5 % quantile at least 0.3, 95 % quantile at most 12 | seeds 1 to 100, both grids pooled (5 % quantile, median, 95 % quantile): f64 (2248 results) 0.559, 1.025, 2.446; dd (1677) 0.541, 1.045, 6.426; **qd (928) 0.562, 1.083, 539.787**. Held-out seeds: f64 (2265) 0.530, 1.062, 2.440; dd (1697) 0.538, 1.014, 1.745; qd (1032) 0.569, 1.161, 9.348 | | **NOT MET in quad-double** on seeds 1 to 100 (9.3); met on the held-out seeds; the controls `estimate-low` and `estimate-high` fire |
+| 9 | backends, build, CI | the fingerprint of the results is 0xcc8a555fc5d8543f on the default build (run 10), with `--features portable` (run 17) and with `-C target-feature=+avx2,+fma` (run 18), and again at bdf7dd9 (run 30); 12 tests pass on each; `Opts::legacy()` gives 0x8fcffd3b32ed2d42 on each; the library and doc tests pass (run 14) | | met for the runs; rustfmt and clippy are not installed on the machine, so the pull request's lint job is their check (see the closing comment on the issue for CI) |
+
+`weak_sweep` is an ignored test that takes the grids and seeds from the environment (`LOCATE_SWEEP_GRIDS`,
+`LOCATE_SWEEP_SEEDS`); run 15 exits 101 only because its assertion of criterion 8 fails in quad-double.
+
+### 9.2 The sweep, by cell
+
+Resolved results and confidently wrong results, signal off against on:
+
+| seeds, grid | off: resolved, right, wrong; unresolved | on | right results, off to on |
+|---|---|---|---|
+| 1 to 100, default | 2370, 2340, 30; 6630 | 2486, 2485, 1; 6514 | +6.2 % |
+| 1 to 100, grid of #191 | 2232, 2202, 30; 6768 | 2367, 2366, 1; 6633 | +7.4 % |
+| 101 to 300, default | 4744, 4709, 35; 13256 | 4994, 4994, 0; 13006 | +6.1 % |
+
+The verdicts that move, signal off (rows) to on (columns), seeds 1 to 100 plus seeds 101 to 300, default grid:
+
+| off \ on | right | wrong | unresolved |
+|---|---|---|---|
+| right | 2317 + 4653 | 0 + 0 | 23 + 56 |
+| confidently wrong | 14 + 11 | 1 + 0 | 15 + 24 |
+| unresolved | 154 + 330 | 0 + 0 | 6476 + 12926 |
+
+Of the 65 wrong results of the old rule, 64 become right (25) or `Unresolved` (39). The rule turns 79 right results
+(1.1 % of 7049) into `Unresolved` and 484 unresolved ones into right. The cells where either rule has a wrong result, as
+resolved results and wrong results (default grid):
+
+| cell | seeds 1 to 100, off: resolved, wrong | on | seeds 101 to 300, off | on |
+|---|---|---|---|---|
+| W1 F64 3e2 | 2, 1 | 0, 0 | 5, 0 | 1, 0 |
+| W1 F64 1e3 | 12, 2 | 15, 0 | 35, 0 | 39, 0 |
+| W1 F64 1e4 | 100, 1 | 100, 0 | 200, 0 | 200, 0 |
+| W1 F64 1e6 | 100, 1 | 100, 0 | 200, 0 | 200, 0 |
+| W1 F64 1e9 | 100, 1 | 100, 0 | 200, 0 | 200, 0 |
+| W2 F64 1e2 | 0, 0 | 0, 0 | 1, 1 | 0, 0 |
+| W3 F64 1e2 | 1, 1 | 0, 0 | 5, 4 | 0, 0 |
+| W3 F64 3e2 | 10, 1 | 8, 0 | 29, 1 | 18, 0 |
+| W3 Dd 3e2 | 4, 4 | 0, 0 | 6, 6 | 1, 0 |
+| W3 F64 1e3 | 56, 1 | 85, 0 | 100, 1 | 169, 0 |
+| W3 Dd 1e3 | 39, 2 | 65, 0 | 88, 2 | 144, 0 |
+| W3 Qd 1e3 | 28, 12 | 14, 1 | 39, 18 | 28, 0 |
+| W3 Qd 1e4 | 100, 1 | 100, 0 | 200, 2 | 199, 0 |
+| W3 Dd 1e6 | 100, 1 | 100, 0 | 200, 0 | 200, 0 |
+| W3 Dd 1e9 | 100, 1 | 100, 0 | 200, 0 | 200, 0 |
+
+The one confidently wrong result with the signal on is W3 in quad-double at m = 1e3, seed 83, in a cell of 14 resolved
+results (13 on the grid of #191), below the 20 of the rule, so criterion 4 does not count it. `diag_qd/diag_seed83.log`:
+ratio model, first order 24, degree 1; error of s 2.797e-2 against the bar 2.736e-2 (the error is 1.02 of the bar; with the
+signal off it is 1.47 of the bar 1.904e-2); error of alpha 0.930 against the bar 2.29 (covered); noise estimate 3.3e-39. The
+cell has 0 wrong of 28 on the held-out seeds, so 1 wrong of 42 resolved over seeds 1 to 300 (95 % upper limit of the share
+0.108, one-sided exact). The cells of both grids are in the output file.
+
+### 9.3 Criterion 8 is NOT MET in quad-double
+
+On seeds 1 to 100 the 95 % quantile of the estimate over the planted noise is 539.8 in quad-double, against at most 12. It
+is within the limits in f64 and double-double on both seed sets, and in quad-double on the held-out seeds (9.1).
+
+One cell causes it: **W2 in quad-double, m = 1e9, on #191's grid** (first order 72, degree 1, ratio model). Its 100 results
+are 11 % of the 928 pooled quad-double results. All 100 are `Real` and right. The estimate errs high there, so the bars
+widen; no result in that cell is wrong. The cause is an unweighted ratio fit read through the equation-error residual:
+`ratio_fit` is least squares on the ratios c_k / c_(k-1) with every row weighted 1, while the estimate is the
+equation-error residual c_k - f(k) c_(k-1) of the top rows. The noise of row k of the ratio fit is
+delta sqrt(1 + r^2) / |c_(k-1)|, so the weakest rows, at the start of the window, set the fit's error; W2's |c| grows 1.25
+per order, and the large |c_(k-1)| of the top rows multiplies that error when the residual is read. This is the design of
+section 4 and not a coding error.
+
+The diagnostic (`diag_qd/`, read-only, scratch clone, 100 seeds per cell, quad-double). Estimate over planted noise (5 %
+quantile, median, 95 % quantile, maximum), and the residual of the same cell on the noise-free series over the planted noise:
+
+| cell | grid | results | estimate / planted | noise-free residual / planted |
+|---|---|---|---|---|
+| W2 1e9, first order 72 | #191 | 100 | 65, 488, 1051, 1179 | 2.1e-55 |
+| W2 1e9, first order 96 | default | 100 | 1.08, 4.75, 10.3, 12.3 | 2.3e-55 |
+| W2 1e6, first order 96 | default | 100 | 1.08, 4.75, 10.3, 12.3 | 5.5e-59 |
+| W3 1e4, 1e6, 1e9, first order 24 | both | 100 each | 0.53, 0.90, 1.33, 1.67 | at most 3.7e-58 |
+| W3 1e3, first order 24 | both | 14 and 13 | 0.50, 0.69, 0.85, 0.88 | 1.9e-64 |
+
+* **Misfit was tested and ruled out.** Refitting the noise-free series in the same cell leaves a residual of at most 3e-55
+  of the planted noise in every cell, so the estimate does not read a truncation misfit there. (These series are binomial
+  series whose ratio is exactly linear in 1/k, which degree 1 fits.) Raw: `I251-dh170/diag_qd/`.
+* **Post hoc diagnostic, not adopted.** The same cell on 30 seeds, refitted by least squares on the equation error itself,
+  gives an estimate over planted noise of 0.50, 0.94, 1.38, 1.40 (5 % quantile, median, 95 % quantile, maximum), against
+  93, 479, 1039, 1106 on the fit `locate` uses. It was found on the record after the run; nothing was tuned on it
+  (`diag_wls_191.log`; recommended task 1).
+* On the default grid the same cell chooses first order 96 and the estimate is 1.08 to 12.3 of the planted noise, so the
+  tail follows the grid: the window decides it.
+
+### 9.4 The held-out check of #252 (amendment A3; not an acceptance criterion)
+
+The check is #252's `tests/locate_rounding.rs` (`multisolver_locate_rounding.diff`), applied in a scratch copy of the clone
+at 0c07656 and not on the branch, with one switch added to the scratch copy: `LOCATE_ROUNDING_SIGNAL=off` selects
+`Opts::legacy()` (`i252_heldout/signal_switch.patch`). `rounding_sweep`, shards 0/3 to 2/3: 288 cells of 100 series each,
+180 gated and 108 stress columns (printed only), the series W1, W2, W3 in two variants, the null series E1 to E3 and N0. No
+constant was changed after it. Raw: `I251-dh170/i252_heldout/`; the comparison is `sys/compare_a3.py`.
+
+| | signal off | signal on | #252's run_06 |
+|---|---|---|---|
+| cells with counts equal to #252's (unresolved, right, wrong, none, resolved) | 288 of 288 | | |
+| all cells: unresolved, right, wrong; resolved | 10813, 16173, 32; 16205 | 12039, 14974, 5; 14979 | 10813, 16173, 32; 16205 |
+| 180 gated cells | 7199, 10790, 11; 10801 | 7226, 10773, 1; 10774 | |
+| 108 stress cells | 3614, 5383, 21; 5404 | 4813, 4201, 4; 4205 | |
+| gated cells above 1 wrong per 100 resolved | 2 (as #252) | **none** | 2 |
+
+* **Off reproduces #252's counts exactly.** The two gated cells above the rule are #252's: W2d f64 at delta = 2.2e-12
+  (2 wrong of 100 resolved, seeds 19 and 37) and E1 (no singularity) f64 at the same delta (1 wrong of 1, seed 73).
+* **On, the gated cells meet the rule.** W2d f64 at 2.2e-12: 1 wrong of 100 (seed 19; seed 37 is right). E1 f64 at 2.2e-12:
+  0 resolved. The one gated cell with a wrong result with the signal on is that one.
+* **Null series.** None of the 108 cells of E1 to E3 and N0 has a resolved result with the signal on; one has with it off
+  (E1 f64 at 2.2e-12, as in #252).
+* **Stress columns (not gated), signal on:** W3d at delta = 1e-4 has 2 wrong of 100 in double-double (seeds 61, 96), 1 in
+  f64 (seed 73) and 1 in quad-double (seed 14), the same seeds as with the signal off. The double-double cell is above the
+  rule of 1 per 100. The signal does not change these results.
+* **What the signal costs under this noise.** The gated cells lose 27 resolved results (10801 to 10774): 17 right and 10
+  wrong. The stress cells lose 1199 (5404 to 4205, -22.2 %), 1182 of them right (-22.0 %). The largest losses are six W2
+  cells, 100 of 100 resolved and right with the signal off and none resolved with it on: W2p and W2d in quad-double at
+  delta = 1e-2 and 1e-4, and in double-double at 1e-2 (the listing of `compare_a3.py`). The cause is not measured; the
+  estimate reads additive noise (limit 1).
+
+No criterion of the issue is decided by this check, and no constant was changed from it.
+
+### 9.5 Cost, discrepancies, changes
+
+Time of `locate` on the cost test's cases, signal off and on (run 13, repeated in run 19; load average about 10):
+
+| lane | off | on | change, run 13 | change, run 19 |
+|---|---|---|---|---|
+| f64 | 0.0091 s, 0.0094 s | 0.0127 s, 0.0130 s | +39.8 % | +38.8 % |
+| double-double | 0.2428 s, 0.2471 s | 0.3036 s, 0.3053 s | +25.0 % | +23.5 % |
+| quad-double | 3.1817 s, 3.3406 s | 3.6515 s, 3.8298 s | +14.8 % | +14.6 % |
+
+The development numbers were +38.6 %, +18.4 % and +2.1 %. With `noise_factor` 0 the 32 refits are skipped.
+
+Discrepancies, reported and not fixed quietly:
+
+1. **Criterion 8 is not met in quad-double** (9.3).
+2. **The control `noise-faint` of section 6** was not in `tests/locate.rs` at 0c07656, where runs 10 to 19 ran. It is in
+   bdf7dd9 and fires: W3 f64 seed 14 is `Real` with error 0.126 above the bar 0.027, and the sweep rule breaks in W1 f64 1e3
+   (2 of 21) and W3 qd 1e3 (13 of 51). Run 30 is the full file at bdf7dd9: 12 passed, fingerprint unchanged.
+3. **The entire-function bars** differ from both ranges of the #206 note, as in section 1 of this note; verdicts are
+   unchanged and the #206 note is not edited.
+4. **`bar-shrunk-weak`** (the bars of the noise-free weak series times 1e-3) fires in 6 of 9 cells; #206's fired in 8.
+   It is silent on W2 in double-double and quad-double and on W3 in f64 (silent in #206 too). On the noise-free W2 series
+   the estimate is 2.1e-28 (dd) and 2.4e-54 (qd) and sets a bar of 2.7e-29 and 1.6e-56 against errors of 2.5e-33 and
+   1.6e-64, so a bar a thousandth of that still covers the error. The raw README (implementation note 2) attributes the
+   estimate to the model misfit over the window; that is not measured, and 9.3 finds no misfit in the noisy W2 cells.
+   The planted `bar-shrunk` silent list is unchanged.
+5. **A zero-row skip** in the first build of `noise_estimate` left no rows on quad-double entire function 3
+   (sin(sqrt v) / sqrt v, whose top coefficients underflow), the bar was infinite and the series was `Unresolved` for that
+   reason under the control `loose-bar` (2 of 3 entire series not `Unresolved` instead of 3 of 3). Found by
+   `late_window_controls_fire`; the skip is removed (`I251-dh170/README.md`, implementation note 1).
+6. **rustfmt and clippy are not installed** on the machine that ran this and there is no sudo; the code is formatted by
+   hand to `rustfmt.toml` and the pull request's lint job is the check. The clone's `tests/locate.rs` has 13 added comment
+   lines over 120 characters, as the file has 39 already.
+7. **The clone has no `mutate` feature** that the task text named; the controls are options of the tests (README
+   discrepancy A2).
+
+### 9.6 Limits, added to section 4
+
+(7) **Misfit is read as noise.** The estimate is the residual of the top rows of a fit, so where the truncation misfit of
+the window exceeds the noise it reads the misfit, errs high and widens the bars. This is the bug the prototype showed
+on D6 (raw README, bug 1), not measured elsewhere; the weak series of the sweep have none in the cells tested (9.3). (8) **Fit weighting.** A fit that does not
+weight its rows as the residual does reads the noise high where |c| changes much over the window (9.3). (9) The estimate
+reads additive noise; under #252's multiplicative noise the stress columns keep 1 to 2 wrong results of 100 in W3
+(9.4). (10) The default is recommended from 9000 development series, the sweeps of 9.2 and one held-out set; a rate of 0
+wrong in 28 resolved results has a 95 % upper limit of 10 % (limit 3).
+
+### 9.7 Recommended tasks
+
+1. **A noise estimate consistent with the fit.** What: replace the residual the estimate reads by one that matches the fit
+   (the equation-error refit of the chosen cell, rows weighted by |c_(k-1)|, or a weighted ratio fit), and separate misfit
+   from noise (for instance by the residual at two row counts). Why: criterion 8 fails in quad-double through an unweighted
+   fit read through the equation-error residual, and the refit gives 0.50 to 1.40 of the planted noise on the failing cell
+   (9.3). Acceptance: designed and tuned on development seeds (1001 to 1100) and judged on held-out seeds (101 to 300 and
+   a set not yet used, 301 to 500); per lane the median of the estimate over planted noise is 0.7 to 1.4, the 5 %
+   quantile at least 0.3 and the 95 % quantile at most 12 on both grids and both held-out sets; criterion 4 and the sweep
+   rule hold; the control that feeds the estimate 1e3 times its value fails the check; the cost is stated as a signed
+   percentage of the time of `locate`. Depends on the pull request of #251.
+2. **The noise estimate under multiplicative noise.** What: weight the rows of the estimate by |c_k| and run #252's
+   `rounding_sweep` on and off. Why: 9.4: W3d at 1e-4 keeps 1 to 2 wrong results of 100 resolved with the signal on, and
+   W2's stress columns lose all their right results. Acceptance: on #252's gated cells at most 1 wrong per 100 resolved
+   (the 180 cells meet it now) and no null series resolved; on the stress columns of W3d at most 1 wrong per 100 resolved
+   in each lane (double-double has 2 now); the resolved results of the W2 stress columns reported against the 4205 of
+   the signal on; a control that scales the estimate by 1e-3 fails the check. Depends on task 1 and on #252.
