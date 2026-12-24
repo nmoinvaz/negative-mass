@@ -221,7 +221,7 @@ Also: "the D = 5 fitted k of 3.9875 is a pre-asymptotic value: the extrapolated 
 ## Recommended tasks
 
 1. **Derive H1.** What: the three items under "H1" above. Why: it turns k = 2(n−1) from *conditional* into *proved*. Acceptance (can fail): a statement with its hypotheses, checked on the stored columns by the spatial test with A from the derivation, and the jump test's
-   k and c reproduced from it. Depends on: none.
+   k and c reproduced from it. Depends on: none. Update (#280, [h1_amplitude.md](h1_amplitude.md)): not proved; A = (2/π)φ_end is derived conditional on (AF), (SP), (GR), and k, c from A on (DC); 22 of 24 checks pass (SS1, JTC not met).
 2. **The approach exponent.** What: derive or measure the first correction to the closed form (g = 1.7 to 2.9 in r) from the linearization about it. Why: it sets how far a run must go for k_fit to reach the bar (D = 5's K5F). Acceptance: a predicted g and amplitude for the D = 5 and 6 runs
    within 20 % of the extrapolation's. Depends on: none.
 3. **Asymmetric ends.** What: one-sided data (#225, #42) with end values φ_R ≠ −φ_L; whether k follows the total step (φ_R − φ_L)/π through the same formula. Why: tests H1 off the mirror symmetry. Acceptance: k of the locus within 1e-3 of the prediction or the discrepancy named. Depends on: #225.
