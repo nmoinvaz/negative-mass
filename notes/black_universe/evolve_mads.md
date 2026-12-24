@@ -264,3 +264,21 @@ python planted_family.py case --c=0.5 --beta=0.05 --h=0.005 --Xp=2.0 --Xm=2.4   
 
 Run from `notes/black_universe` with `~/venv/bin/python` (numpy, scipy, sympy, mpmath, numba), `nice -n 10`, one thread, at most four processes. `polar.py mads 0.5 --res=R2` (158 s) and `evolve.py job --c=-1.5 --h=0.01` (99 s)
 were run first, unchanged, and agree with the stored values. The development scripts and logs are in the raw folder (`dev/`).
+
+## Coordinator's review (#244)
+
+- **Scope.** The branch adds this note, `evolve_mads.py` and its output, and one pointer line in `evolution.md`.
+  `evolve.py`, `evolve_potential.py`, `dn.py`, `stability.py`, `polar.py` and `planted_family.py` are unchanged. The design
+  was saved at 01:58 UTC, before the runs of record. The development runs before it are recorded in D6, and the
+  amendments name their reasons.
+- **Rerun on the Mac** (`OMP_NUM_THREADS=1`, nice 10): `check` exits 1 in 15 min, with the same four failures and the
+  same numbers as stored (B2a.order 0.99, B3 0.7567 and 0.4603, LR 0.7541). The other 14 pass, including R1 and R2 against
+  #218 and #217 exactly. `check --only=B1 --mutate=rb_off` fails all four B1 checks. Raw:
+  `I244-negative-mass-sprite1/mac_review`.
+- **Reading.** Phase 1's gate failed, so phase 2 was not run. Nothing was loosened, and the issue stays open. The wall
+  keeps the static member static at second order and reflects a test scalar, but it does not carry the growing mode at
+  c > 0. The failure grows with c (rate −6 % to −56 % from c = 0.1 to 0.5, no growth at c = 3), and the constraint C₋₋ is
+  violated from the wall. The c = 0 control passes. Readings (a), an over-determined wall, and (b), a code problem that is
+  not the wall, are not separated. Nothing here bears on #218's W or on #243's ℓ = 1 mode.
+- **Status.** The static and reflection checks are *numerical evidence* for the wall as built. The failure to carry the
+  mode is *numerical evidence* about this closure only.
