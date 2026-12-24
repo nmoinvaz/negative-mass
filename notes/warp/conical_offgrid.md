@@ -414,3 +414,82 @@ From `notes/warp`, with Python 3.14, mpmath 1.3.0 and sympy 1.14.0 (`requirement
     python3 conical_kappa_ends.py --table=<rows>.jsonl[,…]                                        # the tables of Results
 
 The run of record is a detached process per machine thread at `nice -n 19`, `OMP_NUM_THREADS=1`, `RAYON_NUM_THREADS=1`.
+
+### 12.6 Third amendment: the follower, the stop rule and the bar (2026-12-23)
+
+Declared before any run on the six records (the coordinator's ruling 6 on #203). Nothing here changes the code path of the run of
+record: the amended follower and stop rule are opt-in (`--follower=rank`) and write their own rows.
+
+**Finding that prompts it** (numerical evidence; `branch_check.md`, `rtol_compare.md` and `rtolwindow/` in the raw folder; the cause
+is posted in #203 comment 8022348017). Near the crossing the cubic has two large real roots of one sign, A (flat, ≈ F″_lin) and B
+(decaying, ≈ F″_lin √(d₀/d)). They form an avoided crossing at d ≈ d₀ with a relative gap of 3e-6 … 4e-4 and keep their sorted order.
+The flow's state is the middle real root all along. The nearest-root rule of 12.1 hops to the other root at 0.99 … 1.01 d₀, and the
+run then ends vertical 1e-7 … 5e-6 below the crossing, where the followed root is A. The followed root is A on 123 of the 126
+records, and B on three. The state B reaches a contact with κ = 0 at finite F″ 3e-3 … 0.16 below the crossing, which the
+stop rule of 12.1 labels `a3->0` transversal. The agreement of the two tolerances does not show the branch: the 89 records that
+agree agree on A. The step-4 labels of the run of record are **undetermined on all 126** and stay in the report as run. The step-3
+class, the ratios, the ten records of #207 and the η = 0 counts do not depend on the continuation and stand.
+
+**Amended follower.**
+
+- *Rank continuity.* The rank r of the followed root is its index among the three roots of the cubic sorted by real part (a
+  complex pair ties and is ordered by the sign of the imaginary part). r is fixed at the start state as the rank of the root nearest to
+  the flow's F″, which must be nearer than 0.1 of its distance to the next root, else the record is `undetermined`. At every stage
+  and step the follower takes the root of rank r. It never takes the nearest root. A followed root that is a member of a complex
+  pair is handled by the rule of 12.1 (imaginary part against 1e-3 of the distance to the third root).
+- *Far root.* At κ = 0 the root that goes to infinity changes sign and moves the ranks. A root is far when its modulus exceeds 100
+  times the second largest, and its side is 0 (negative) or 2 (positive). A step whose κ changes sign is halved until the far
+  root is defined at its start. At a stage the rank is r − [side at the last accepted state is 0] + [side at the stage is 0],
+  unless the followed root is the far one, which is a vertical end of 12.1.
+- *Gap bound.* At each accepted step x₅ is the root of rank r at the fifth-order state and x₄ the root of rank r at the embedded
+  state. With g the distance from x₅ to the nearest other root, the step is accepted only when 10 |x₅ − x₄| ≤ g (the step error moves
+  the root by at most a tenth of its gap). Otherwise it is rejected and shortened by the step controller with the error
+  max(err, 10 |x₅ − x₄| / g). A cubic that gives a complex root at the embedded state is rejected the same way. If the step falls
+  below 1e-9 max(distance travelled, d₀) because of the bound, or the relative gap falls below 10^−(digits − 12)/2 (the digits at which the
+  roots are resolved), the record is labeled `undetermined` ("near-double root") at that state. The rule never picks a root where the
+  bound fails.
+
+**Amended stop rule.** κ ≤ 0 after κ > 0 at finite F″ is a regular crossing of κ = 0 and the continuation goes on. A step is rejected
+and halved when |F″| grows by more than a factor of 2 in it (a crossing at finite F″ does not). The crossing is read at the zero of
+the Hermite cubic of κ between the last two accepted steps (it uses κ′ = 2(F F′ − η) as well as κ), not at the first accepted step, and
+the secant zero of the ruling is recorded beside it. On the stored references of (128, −10⁶), whose six tolerances (1e-12 … 1e-16)
+end at six different first accepted steps (0.003163 … 0.003122 below the crossing), the Hermite zero is 0.003119416 on all six and the
+secant zero is 0.0031192715 … 0.0031194105 (4.6e-5 … 1.8e-6 of the distance). Each crossing is recorded with its η, its distance below
+η_κ, F, F′ and F″. The continuation then goes on to the next end: `F->0`, `fold`, a vertical `a3->0`, `floor`, a regular crossing of
+η = 0 (all as 12.1), `undetermined`, or another crossing of κ = 0, which is recorded and passed. The labels of 12.1 apply unchanged.
+A vertical end is read as in 12.1.
+
+**Controls, run before any of the six** (planted, no part of the records; the cubics depend on η only unless stated):
+
+| control | planted equation | pass criterion |
+|---|---|---|
+| e1 | ((x − P)(x − Q) − ε²)(x − S), P = −L, Q = −L(2 − t), S = L, t = η₀ − η, ε = 1e-6 L (relative gap 2e-6 at t = 1). The followed root is the middle one, x₊ = (P + Q)/2 + √((P − Q)²/4 + ε²). F and F′ are the exact integrals | the nearest-root rule fails it (a hop at t = 1, F″ off by more than 1e-3 L afterwards); the amended follower gets F, F′ and F″ within 1e-9 relative at t = 2. If the nearest rule does not hop at rtol 1e-12, ε is divided by 10 until it does and the ε used is reported |
+| e2 | e1 with ε = 0, so the two roots cross at t = 1 | `undetermined` within 1e-6 of t = 1, and no F″ beyond |
+| e3 | the planted regular crossing of κ = 0 of b1 at η_c = 1.5, started at κ > 0 and continued below | the crossing is recorded at η_c within 1e-9, F″ there within 1e-9 of the planted value, no hop after it, and the end label equals the one the planted ODE F′ = G(η, F) integrated directly gives. The rule of 12.1 labels it `a3->0` transversal (shown, not required to pass) |
+
+| mutation | change | targets |
+|---|---|---|
+| `rank-off` | the follower takes the nearest root, as 12.1 | e1 |
+| `bound-off` | no gap bound and no resolution floor | e2 |
+
+The mutations are runnable as `--controls --mutate=rank-off` and `--mutate=bound-off`, and the controls of 12.2 and their mutations stay as they were.
+
+**Agreement bar for the six** (declared here, before any amended run):
+
+- *End type.* The amended run's first end is a regular crossing of κ = 0 at finite F″, as the B reference's transversal end is.
+- *Distance.* The distance of that crossing below η_κ, by the Hermite zero, agrees with the B reference's within 1e-6 of the distance. The
+  references' own spread is below their 7 printed digits (3.2e-7 of the distance at (128, −10⁶)); 1e-6 is 3 times that.
+- *Beyond the crossing* there is no reference. The amended runs at rtol 1e-12 and 1e-14 must give the same event sequence and each
+  event's η within 1e-6 of its distance below η_κ (a vertical end within 1e-9 of 12.3). Where the crate's walkstate can start from a state of the
+  amended run after the crossing, its end is compared as in 12.3; where it cannot, the status is "agreement of the two tolerances only".
+- A record that satisfies the bar is *confirmed against B*. One that does not is reported with both numbers and not repaired.
+
+**B references.** A B reference is a run of the follower of 12.1 whose only rank change is the one at the crossing of κ = 0, from
+rank 1 to rank 0 within 1e-3 of the end distance. The stored ones are (5, 3e4) and (128, −3e4) (1e-16, 34 digits, step cap 2e-4),
+(2, 3e4) (1e-18, 60 digits, cap 2e-4) and (128, −10⁶) (all tolerances). For (1.5, 10⁴), (16, 10⁶) and (64, 10⁶), whose 1e-16 runs hop or do not exist, the
+reference is made at rtol 1e-18, 60 digits, step cap 2e-4 as at (2, 3e4). A reference run with another rank change is not a reference and the record
+is compared by the amended tolerances only.
+
+**Order of work and the gate.** Controls, then the B references, then the amended method on the six records at both tolerances, then a post of the
+cost (the mean of the six, times 126). The 126 go on only when that estimate is under about 24 h on one process. The labels of the amended
+method are a second set beside the undetermined labels of the run of record in the report.
