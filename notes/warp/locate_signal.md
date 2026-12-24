@@ -234,7 +234,8 @@ additive-noise sweep of a singular part; and no sentence of this note says a res
 
 multisolver `feat/locate-signal`: e5ea954 `locate: add the noise of the series to the bar` and 0c07656 `locate: choose the
 grids of the sweep from the environment` (from main e55701a) are the code of every run below except run 30; bdf7dd9
-`locate: test the noise term with a control that shrinks it` adds a test only and is the code of run 30. One process at
+`locate: test the noise term with a control that shrinks it` adds a test only and is the code of run 30. The pull request
+is nmoinvaz/multisolver#63; 028d78b (rustfmt wrapping) and b4d7e97 (one comment) follow bdf7dd9 and change no behavior. One process at
 nice 19 per run, in systemd user units, with the machine's load average at 10 to 11. No constant of section 4 changed
 after the first run of record. Raw: negative-mass-raw `I251-dh170` at `dcd745e5b`. Every number below is in
 [`locate_signal_output.txt`](locate_signal_output.txt), which `bash I251-dh170/sys/make_output.sh` writes from the raw
@@ -254,7 +255,7 @@ Signal on is the default (`noise_factor` 2.0, `max_rel_bar` 0.10); signal off is
 | 6 | held-out seeds 101 to 300, default grid, 200 series per cell | 4994 resolved, 4994 right, 0 wrong; 28 cells with 20 or more resolved, none above 5 % | 4744, 4709, 35; 28 cells, 1 above 5 % (W3 qd 1e3: 18 of 39) | met |
 | 7 | the planted suite and the controls | `planted_suite` passes (it asserts #191's criteria 1 to 4 on the 69 gated rows, with D6 in f64 the 69th); `controls_fire` passes (the six controls of #191; it asserts the eight cells where `bar-shrunk` is silent, as in #206) | the only `FAILS` in the log is D6's control row | met; the silent list of `bar-shrunk-weak` changed (9.5) |
 | 8 | the noise estimate over the planted noise: median in [0.7, 1.4], 5 % quantile at least 0.3, 95 % quantile at most 12 | seeds 1 to 100, both grids pooled (5 % quantile, median, 95 % quantile): f64 (2248 results) 0.559, 1.025, 2.446; dd (1677) 0.541, 1.045, 6.426; **qd (928) 0.562, 1.083, 539.787**. Held-out seeds: f64 (2265) 0.530, 1.062, 2.440; dd (1697) 0.538, 1.014, 1.745; qd (1032) 0.569, 1.161, 9.348 | | **NOT MET in quad-double** on seeds 1 to 100 (9.3); met on the held-out seeds; the controls `estimate-low` and `estimate-high` fire |
-| 9 | backends, build, CI | the fingerprint of the results is 0xcc8a555fc5d8543f on the default build (run 10), with `--features portable` (run 17) and with `-C target-feature=+avx2,+fma` (run 18), and again at bdf7dd9 (run 30); 12 tests pass on each; `Opts::legacy()` gives 0x8fcffd3b32ed2d42 on each; the library and doc tests pass (run 14) | | met for the runs; rustfmt and clippy are not installed on the machine, so the pull request's lint job is their check (see the closing comment on the issue for CI) |
+| 9 | backends, build, CI | the fingerprint of the results is 0xcc8a555fc5d8543f on the default build (run 10), with `--features portable` (run 17) and with `-C target-feature=+avx2,+fma` (run 18), and again at bdf7dd9 (run 30); 12 tests pass on each; `Opts::legacy()` gives 0x8fcffd3b32ed2d42 on each; the library and doc tests pass (run 14) | | met for the runs; rustfmt and clippy are not installed on the machine, so the pull request's lint job is their check: Rustfmt failed at bdf7dd9 (13 hunks of wrapping, in 028d78b), and every check passes at b4d7e97 |
 
 `weak_sweep` is an ignored test that takes the grids and seeds from the environment (`LOCATE_SWEEP_GRIDS`,
 `LOCATE_SWEEP_SEEDS`); run 15 exits 101 only because its assertion of criterion 8 fails in quad-double.
