@@ -1,0 +1,119 @@
+######## late_growth.py repro
+[pass] T0a: #258's c2 of datum G, full_slice.py unchanged, against the value quoted in full_slice_output.txt (-6.653514770e-04)  (c2 -6.653514770e-04, relative difference 1.3e-11; c2 from the right start -6.653514770e-04)
+[pass] T0b: a stored #232 run, linear.py check --only=R3 unchanged (data G of #232, h = 0.01 and 0.005): the verdict line equals the line of linear_output.txt  (15 s; [pass] R3: c = -1, data G (pulses on both rays): the rate of Y(x = 0) over [16, 20] (Richardson) equals kappa = 2/pi to 1e-3 (it grows; #212 has no mode)  (0.636627 against kappa = 0.636620 (relative )
+exit 0
+
+######## late_growth.py check --cache=CACHE   (CACHE = I279-negative-mass-sprite1/cache, h = 0.01 ... 0.00125)
+[pass] T0a: #258's c2 of datum G, full_slice.py unchanged, against the value quoted in full_slice_output.txt (-6.653514770e-04)  (c2 -6.653514770e-04, relative difference 1.3e-11; c2 from the right start -6.653514770e-04)
+[pass] T1: the member in the two charts: rho, e^{-f}, f_p, f_sigma of linear.bg against the Kruskal jets under V = alpha e^{bp}, U = -Q/alpha, at 12 points (horizon and interior included)  (worst relative differences 1.511e-15, 1.138e-14, 2.137e-13, 2.011e-13 (bar 1e-9))
+[pass] T2: planted pure gauge through the transfer (Kruskal values on the line V = alpha at the Kruskal nodes, interpolated to the sigma nodes) equals the exact gauge solution of the Kruskal chart and of linear.gauge_solution (xi^p = xi^V/V_p, eta^s = eta^U/U_s) to 1e-8  (h = 0.005: against the Kruskal exact values 5.831e-10, against linear.gauge_solution (U <= -0.05) 5.656e-11; h = 0.0025: against the Kruskal exact values 1.011e-11, against linear.gauge_solution (U <= -0.05) 9.036e-13)
+[pass] T4: ray B carries zero: the evolved Kruskal solution of G and of R on the line U = -1/alpha, V in [1.0, 3], max |dr|, |dF|, |dphi| <= 1e-13  (G h = 0.005: 3.386e-16; G h = 0.0025: 3.386e-16; R h = 0.005: 1.647e-17; R h = 0.0025: 1.648e-17)
+[pass] T3: constraint residual C_sigma sigma of the transferred data of G on ray A (7 nodes, U = -0.9 ... -0.05), worst |C| / largest term, falls by 4 per halving of h (every ratio >= 3.5, the last in [3.5, 4.5]) and is <= 1e-4 at h = 0.0025  (residuals 9.026e-04, 1.367e-04, 1.636e-05, 4.082e-06; ratios 6.60, 8.35, 4.01; the exact mode's ray A at the same h: 1.404e-04, 4.479e-05, 1.141e-05, 2.901e-06; ray B of G: 0.000e+00 (zero data))
+[pass] T5: c2 read in the (p, sigma) chart (horizon values Y_h = c1 + c2 V, p in [0, 4]) equals #258's c2 = -6.653514770e-4: raw at the finest h <= 1e-5, Richardson of the two finest h <= 1e-6, raw errors fall by 4 per halving  (raw -6.652876236e-04, -6.653353535e-04, -6.653474323e-04, -6.653504641e-04; relative errors 9.597e-05, 2.423e-05, 6.079e-06, 1.522e-06; ratios 3.96, 3.99, 3.99; Richardson (0.0025, 0.00125) -6.653514747e-04, relative 3.404e-09)
+[pass] A1: rate of Y(x = 0, t) of G over t in [8, 20] (model a e^{lt} + b + d e^{-lt}) equals kappa = 2/pi to 1e-3, window and model spread and the change between the two finest h <= 1e-4  (rate 0.6366204 (h = 0.0025), 0.6366203 (h = 0.00125); kappa 0.6366198; |rate - kappa| = 5.182e-07; error bar = max(window spread 1.873e-06, model spread 1.372e-06, change between h 1.420e-07) = 1.873e-06; log slope on [16, 20] 0.6366200)
+[pass] A2: late profile at four fixed rho: Y = a V + b + d/V with a/(c2 R) = 1 + Q(rho) = Y_inf / Y_ref of #262, as #322 found in the Kruskal chart, to 2e-3  (x = -0.5 (rho = 0.7055): a/(c2 R) = 0.412062 (h = 0.0025: 0.412063), 1 + Q = 0.412062, difference 2.142e-07; x = +0.0 (rho = 1.0000): a/(c2 R) = 0.267294 (h = 0.0025: 0.267295), 1 + Q = 0.267294, difference 1.432e-07; x = +0.5 (rho = 1.3380): a/(c2 R) = 0.160996 (h = 0.0025: 0.160996), 1 + Q = 0.160996, difference 7.821e-08; x = +1.0 (rho = 1.7083): a/(c2 R) = 0.092402 (h = 0.0025: 0.092402), 1 + Q = 0.092402, difference 3.621e-08)
+[pass] P1: planted exact growing mode of #262 (Y = c2 V R, c2 = 1e-3; Kruskal ray data evolved to V = 1, transferred, rays closed by the exact data on U = -1): max |Y/Y_exact - 1| over t in [8, 20] <= 2e-5 at h = 0.0025 and falls by 4 per halving; c2 of the horizon values the same; the reader's rate = kappa to 1e-5 at the two finest h  (Y error 6.076e-05, 1.521e-05, 3.802e-06, 9.506e-07; ratios 4.00, 4.00, 4.00; c2 error 1.107e-04, 2.773e-05, 6.935e-06, 1.734e-06; ratios 3.99, 4.00, 4.00; rate - kappa 3.072e-06, 7.601e-07, 1.983e-07, 5.423e-08)
+[pass] P2: planted pure gauge (Y = 0 exactly, amplitude 1e-3) through the same transfer, evolution and reader: the numerical Y(x = 0) is truncation error only; its coefficient of e^{kappa t} is <= 1e-4 of G's at the finest h and falls by 4 per halving, and so does max |Y| on [8, 20]  (|a| 6.278e-10, 1.569e-10, 3.923e-11, 9.809e-12 against G's 2.515e-04; ratios 4.00, 4.00, 4.00; max |Y| on [8, 20] 2.151e-04, 5.378e-05, 1.344e-05, 3.365e-06)
+[pass] P3: the decay rule of R2b on planted series: decaying + seed met (b = 0), constant -1.5e-3 + decaying not met, a constant of 2e-6 against 1e-3 not met  (|b|/max|Y|: 9.938e-16 (met), 1.001e+00 (not met), 2.427e-01 (not met))
+[pass] R1: class R (one-sided, support s in [0.55, 1.0], built as G): c2 = 0 on the slice (<= 1e-15), and in the (p, sigma) chart the horizon fit is the truncation seed: <= 1e-5 of G's at the finest h, falls by 4 per halving  (slice c2 0.0e+00; (p, sigma) |c2| 2.304e-07, 4.947e-08, 1.024e-08, 2.559e-09; ratios 4.66, 4.83, 4.00; relative to G 3.846e-06)
+[pass] R2a: class R: the coefficient of e^{kappa t} in Y(x = 0) over [8, 20] is the seed: <= 1e-4 of G's at the finest h, falls by at least 3.5 per halving  (|a| 8.388e-08, 1.774e-08, 3.477e-09, 7.140e-10 against G's 2.515e-04; ratios 4.73, 5.10, 4.87)
+[NOT MET] R2b: class R decays: no growth (the R2a bound at the finest h) and the constant b of Y(x = 0) = a e^{kappa t} + b + d e^{-kappa t} over [8, 20] (Richardson of the two finest h) is <= 1e-3 of max |Y| over t in [8, 12]  (b = -1.5100e-03, |b| / max|Y| = 9.418e-01; |a| / |a_G| = 2.839e-06; Y at t = 8, 12, 16, 20: -1.603e-03, -1.532e-03, -1.492e-03, -1.465e-03)
+13 of 13 controls and gated checks pass
+acceptance 2 (class R decays as worded, R2b): NOT MET
+exit 3
+
+######## late_growth.py table --cache=CACHE
+== wall times (data transfer s, march s)
+   G: h = 0.01: 0.8, 2.6, h = 0.005: 0.2, 9.7, h = 0.0025: 0.5, 37.3, h = 0.00125: 1.1, 142.7
+   R: h = 0.01: 0.8, 2.5, h = 0.005: 0.2, 9.8, h = 0.0025: 0.5, 37.1, h = 0.00125: 1.1, 140.8
+   O1: h = 0.01: 0.7, 2.5, h = 0.005: 0.2, 9.6, h = 0.0025: 0.5, 36.8, h = 0.00125: 1.1, 140.4
+   mode: h = 0.01: 0.2, 2.7, h = 0.005: 0.3, 9.7, h = 0.0025: 0.6, 37.2, h = 0.00125: 1.4, 140.5
+   gauge: h = 0.01: 0.1, 2.5, h = 0.005: 0.2, 9.8, h = 0.0025: 0.4, 37.2, h = 0.00125: 0.8, 140.4
+== c1, c2 of the horizon values (p in [0, 4])
+   G: h = 0.01: c2 -6.652876236e-04, c1 7.56e-08; h = 0.005: c2 -6.653353535e-04, c1 1.89e-08; h = 0.0025: c2 -6.653474323e-04, c1 4.74e-09; h = 0.00125: c2 -6.653504641e-04, c1 1.19e-09
+   R: h = 0.01: c2 -2.304476446e-07, c1 -4.59e-08; h = 0.005: c2 -4.947420042e-08, c1 -1.79e-08; h = 0.0025: c2 -1.024419379e-08, c1 -5.99e-09; h = 0.00125: c2 -2.558961933e-09, c1 -1.50e-09
+   O1: h = 0.01: c2 -3.184527715e-04, c1 1.87e-07; h = 0.005: c2 -3.182470031e-04, c1 4.99e-09; h = 0.0025: c2 -3.182491200e-04, c1 1.36e-09; h = 0.00125: c2 -3.182495047e-04, c1 3.40e-10
+   mode: h = 0.01: c2 1.000110658e-03, c1 -2.01e-07; h = 0.005: c2 1.000027726e-03, c1 -5.02e-08; h = 0.0025: c2 1.000006935e-03, c1 -1.26e-08; h = 0.00125: c2 1.000001734e-03, c1 -3.14e-09
+   gauge: h = 0.01: c2 -1.022061290e-09, c1 1.54e-09; h = 0.005: c2 -2.555128133e-10, c1 3.85e-10; h = 0.0025: c2 -6.387362610e-11, c1 9.62e-11; h = 0.00125: c2 -1.596763845e-11, c1 2.41e-11
+   #258 slice values: G -6.653514770e-04, R 0.0e+00, O1 -3.182496326e-04
+== rate of Y(x = 0): the reader (a e^{lt} + b + d e^{-lt} on windows), log slope [16, 20], local slopes (width 2) centred at 9, 11, ..., 19
+   G h = 0.01: rate 0.63662327 (kappa 0.63661977, diff +3.50e-06), window spread 1.415e-06, model spread 1.241e-06, log slope 0.63662326; local slopes 0.63659, 0.63662, 0.63662, 0.63662, 0.63662, 0.63662
+   G h = 0.005: rate 0.63662100 (kappa 0.63661977, diff +1.23e-06), window spread 1.725e-06, model spread 1.343e-06, log slope 0.63662075; local slopes 0.63659, 0.63662, 0.63662, 0.63662, 0.63662, 0.63662
+   G h = 0.0025: rate 0.63662043 (kappa 0.63661977, diff +6.60e-07), window spread 1.832e-06, model spread 1.368e-06, log slope 0.63662012; local slopes 0.63659, 0.63662, 0.63662, 0.63662, 0.63662, 0.63662
+   G h = 0.00125: rate 0.63662029 (kappa 0.63661977, diff +5.18e-07), window spread 1.873e-06, model spread 1.372e-06, log slope 0.63661997; local slopes 0.63659, 0.63662, 0.63662, 0.63662, 0.63662, 0.63662
+   O1 h = 0.01: rate 0.63662305 (kappa 0.63661977, diff +3.27e-06), window spread 9.163e-07, model spread 8.415e-07, log slope 0.63662054; local slopes 0.63591, 0.63643, 0.63657, 0.63661, 0.63662, 0.63662
+   O1 h = 0.005: rate 0.63662091 (kappa 0.63661977, diff +1.14e-06), window spread 1.198e-06, model spread 9.382e-07, log slope 0.63661817; local slopes 0.63591, 0.63643, 0.63657, 0.63661, 0.63662, 0.63662
+   O1 h = 0.0025: rate 0.63662038 (kappa 0.63661977, diff +6.10e-07), window spread 1.326e-06, model spread 9.610e-07, log slope 0.63661758; local slopes 0.63591, 0.63643, 0.63657, 0.63661, 0.63662, 0.63662
+   O1 h = 0.00125: rate 0.63662025 (kappa 0.63661977, diff +4.77e-07), window spread 1.365e-06, model spread 9.656e-07, log slope 0.63661743; local slopes 0.63591, 0.63643, 0.63657, 0.63661, 0.63662, 0.63662
+   mode h = 0.01: rate 0.63662284 (kappa 0.63661977, diff +3.07e-06), window spread 6.047e-07, model spread 1.724e-07, log slope 0.63662307; local slopes 0.63662, 0.63662, 0.63662, 0.63662, 0.63662, 0.63662
+   mode h = 0.005: rate 0.63662053 (kappa 0.63661977, diff +7.60e-07), window spread 1.561e-07, model spread 3.261e-08, log slope 0.63662060; local slopes 0.63662, 0.63662, 0.63662, 0.63662, 0.63662, 0.63662
+   mode h = 0.0025: rate 0.63661997 (kappa 0.63661977, diff +1.98e-07), window spread 3.608e-08, model spread 1.651e-08, log slope 0.63661998; local slopes 0.63662, 0.63662, 0.63662, 0.63662, 0.63662, 0.63662
+   mode h = 0.00125: rate 0.63661983 (kappa 0.63661977, diff +5.42e-08), window spread 1.373e-08, model spread 1.232e-08, log slope 0.63661982; local slopes 0.63662, 0.63662, 0.63662, 0.63662, 0.63662, 0.63662
+== G: fixed-rho profile a/(c2 R) of Y = a V + b + d/V over [8, 20] against 1 + Q(rho)
+   x = -0.5 rho = 0.7055 h = 0.0025: a/(c2 R) 0.412063, 1 + Q 0.412062; b 5.8412e-06, d -1.425e-03
+   x = -0.5 rho = 0.7055 h = 0.00125: a/(c2 R) 0.412062, 1 + Q 0.412062; b 3.2264e-06, d -8.599e-04
+   x = +0.0 rho = 1.0000 h = 0.0025: a/(c2 R) 0.267295, 1 + Q 0.267294; b 7.2669e-06, d -2.311e-03
+   x = +0.0 rho = 1.0000 h = 0.00125: a/(c2 R) 0.267294, 1 + Q 0.267294; b 4.5801e-06, d -1.516e-03
+   x = +0.5 rho = 1.3380 h = 0.0025: a/(c2 R) 0.160996, 1 + Q 0.160996; b 8.0082e-06, d -3.284e-03
+   x = +0.5 rho = 1.3380 h = 0.00125: a/(c2 R) 0.160996, 1 + Q 0.160996; b 5.9502e-06, d -2.459e-03
+   x = +1.0 rho = 1.7083 h = 0.0025: a/(c2 R) 0.092402, 1 + Q 0.092402; b 8.9899e-06, d -4.688e-03
+   x = +1.0 rho = 1.7083 h = 0.00125: a/(c2 R) 0.092402, 1 + Q 0.092402; b 7.5444e-06, d -3.910e-03
+== G: Y(x = 0, t) at t = 8, 12, 16, 20 (finest h)
+   t = 4: -3.222890e-03, t = 8: -4.094360e-02, t = 12: -5.226470e-01, t = 16: -6.672036e+00, t = 20: -8.517395e+01
+== class R: Y(x, t) over t in [8, 20], Y = a V + b + d / V (V = e^{kappa (t + x)}), raw at each h and Richardson of the two finest
+   x = -0.5 rho = 0.7055 h = 0.01: a -1.122e-07, b -1.04036e-03, d -7.513e-03
+   x = -0.5 rho = 0.7055 h = 0.005: a -2.378e-08, b -1.02890e-03, d -9.964e-03
+   x = -0.5 rho = 0.7055 h = 0.0025: a -4.725e-09, b -1.02601e-03, d -1.059e-02
+   x = -0.5 rho = 0.7055 h = 0.00125: a -1.030e-09, b -1.02530e-03, d -1.074e-02
+   x = -0.5 Richardson: a 2.018e-10, b -1.02505e-03, d -1.080e-02; Y at t = 8, 12, 16, 20: -1.0923e-03, -1.0410e-03, -1.0121e-03, -9.9344e-04; f0(rho) 0.751941, b / f0 -1.36321e-03
+   x = +0.0 rho = 1.0000 h = 0.01: a -8.388e-08, b -1.52504e-03, d -1.621e-02
+   x = +0.0 rho = 1.0000 h = 0.005: a -1.774e-08, b -1.51371e-03, d -1.957e-02
+   x = +0.0 rho = 1.0000 h = 0.0025: a -3.477e-09, b -1.51090e-03, d -2.039e-02
+   x = +0.0 rho = 1.0000 h = 0.00125: a -7.140e-10, b -1.51019e-03, d -2.061e-02
+   x = +0.0 Richardson: a 2.072e-10, b -1.50996e-03, d -2.067e-02; Y at t = 8, 12, 16, 20: -1.6033e-03, -1.5323e-03, -1.4917e-03, -1.4654e-03; f0(rho) 1.110721, b / f0 -1.35944e-03
+   x = +0.5 rho = 1.3380 h = 0.01: a -5.961e-08, b -2.11836e-03, d -3.229e-02
+   x = +0.5 rho = 1.3380 h = 0.005: a -1.252e-08, b -2.10988e-03, d -3.565e-02
+   x = +0.5 rho = 1.3380 h = 0.0025: a -2.366e-09, b -2.10778e-03, d -3.647e-02
+   x = +0.5 rho = 1.3380 h = 0.00125: a -3.981e-10, b -2.10726e-03, d -3.666e-02
+   x = +0.5 Richardson: a 2.578e-10, b -2.10707e-03, d -3.675e-02; Y at t = 8, 12, 16, 20: -2.2285e-03, -2.1344e-03, -2.0801e-03, -2.0479e-03; f0(rho) 1.551815, b / f0 -1.35781e-03
+   x = +1.0 rho = 1.7083 h = 0.01: a -4.047e-08, b -2.80483e-03, d -5.774e-02
+   x = +1.0 rho = 1.7083 h = 0.005: a -8.388e-09, b -2.79881e-03, d -6.092e-02
+   x = +1.0 rho = 1.7083 h = 0.0025: a -1.467e-09, b -2.79729e-03, d -6.178e-02
+   x = +1.0 rho = 1.7083 h = 0.00125: a -1.252e-10, b -2.79691e-03, d -6.200e-02
+   x = +1.0 Richardson: a 3.220e-10, b -2.79678e-03, d -6.205e-02; Y at t = 8, 12, 16, 20: -2.9472e-03, -2.8279e-03, -2.7582e-03, -2.7218e-03; f0(rho) 2.061047, b / f0 -1.35697e-03
+   x = 0 Richardson: the constant b over the six windows of the reader (a e^{kt} + b + d e^{-kt}), and the two-amplitude model (a e^{kt} + b): [6, 20]: -1.52259e-03, [8, 20]: -1.50996e-03, [10, 20]: -1.49945e-03, [12, 20]: -1.49051e-03, [14, 20]: -1.48279e-03, [16, 20]: -1.47599e-03
+   x = 0 Richardson: b of the two-amplitude model over [8, 20]: -1.53229e-03; |Y(t = 20)| / |Y(t = 8)| = 0.9140; |Y(t = 20)| / |b| = 0.9705
+   x = 0 raw at each h: Y(t = 20) h = 0.01: -2.9842e-02, h = 0.005: -7.5203e-03, h = 0.0025: -2.7108e-03, h = 0.00125: -1.7767e-03
+   constant over f0 across the four rho: spread 4.589e-03 (relative to the mean -1.35936e-03)
+== planted gauge (Y = 0): the seed
+   h = 0.01: a -6.278e-10, b 1.240e-06, d -3.639e-04; max |Y| on [8, 20] 2.151e-04
+   h = 0.005: a -1.569e-10, b 3.096e-07, d -9.101e-05; max |Y| on [8, 20] 5.378e-05
+   h = 0.0025: a -3.923e-11, b 7.729e-08, d -2.270e-05; max |Y| on [8, 20] 1.344e-05
+   h = 0.00125: a -9.809e-12, b 1.933e-08, d -5.681e-06; max |Y| on [8, 20] 3.365e-06
+exit 0
+
+######## late_growth.py mutations DIR mut_   (DIR = I279-negative-mass-sprite1/runs; each mut_NAME.log is check --hs=0.005,0.0025,0.00125 --mutate=NAME)
+  map_b        fired ['A2', 'P1', 'P2', 'T1', 'T2', 'T5']  declared ['A2', 'P1', 'P2', 'T1', 'T2', 'T5']  equal
+  df_map       fired ['P1', 'P2', 'R1', 'R2a', 'T2', 'T3', 'T5']  declared ['P1', 'P2', 'R1', 'R2a', 'T2', 'T3', 'T5']  equal
+  interp_lin   fired ['R1', 'R2a', 'T2', 'T3']  declared ['R1', 'R2a', 'T2', 'T3']  equal
+  k_off        fired ['P1', 'P2', 'R1', 'R2a', 'T2', 'T3', 'T5']  declared ['P1', 'P2', 'R1', 'R2a', 'T2', 'T3', 'T5']  equal
+  corner_in    fired ['A2', 'P1', 'R1', 'R2a', 'T4', 'T5']  declared ['A2', 'P1', 'R1', 'R2a', 'T4', 'T5']  equal
+  t_unit       fired ['A1', 'P1']  declared ['A1', 'P1']  equal
+  gauge_B      fired ['P2']  declared ['P2']  equal
+  R_O1         fired ['R1', 'R2a']  declared ['R1', 'R2a']  equal
+  no_rich      fired ['T5']  declared ['T5']  equal
+  b_off        fired ['P3']  declared ['P3']  equal
+  quote        fired ['T0a', 'T5']  declared ['T0a', 'T5']  equal
+11 of 11 fired sets equal the declared ones
+
+== mut_map_b: exit 1  7 of 13 controls and gated checks pass; failed: T1, T2, T5, A2, P1, P2
+== mut_df_map: exit 1  6 of 13 controls and gated checks pass; failed: T2, T3, T5, P1, P2, R1, R2a
+== mut_interp_lin: exit 1  9 of 13 controls and gated checks pass; failed: T2, T3, R1, R2a
+== mut_k_off: exit 1  6 of 13 controls and gated checks pass; failed: T2, T3, T5, P1, P2, R1, R2a
+== mut_corner_in: exit 1  7 of 13 controls and gated checks pass; failed: T4, T5, A2, P1, R1, R2a
+== mut_t_unit: exit 1  11 of 13 controls and gated checks pass; failed: A1, P1
+== mut_gauge_B: exit 1  12 of 13 controls and gated checks pass; failed: P2
+== mut_R_O1: exit 1  11 of 13 controls and gated checks pass; failed: R1, R2a
+== mut_no_rich: exit 1  12 of 13 controls and gated checks pass; failed: T5
+== mut_b_off: exit 1  12 of 13 controls and gated checks pass; failed: P3
+== mut_quote: exit 1  11 of 13 controls and gated checks pass; failed: T0a, T5

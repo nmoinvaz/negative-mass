@@ -204,6 +204,7 @@ and in the sentence "Data with $c_2=0$, among them all data supported away from 
 2. **The exact mode through S.** *What:* an inverse construction of (δφ, δφ_N) from Y = c₂VR with a Frobenius start at s = 0 (g ∼ s²). *Why:* gives a planted case with c₂ ≠ 0 at the crossing. *Acceptance:* c₂ from the slice equals the mode's to 1e-6; M = 0 to 1e-12;
    a wrong initial value (M ≠ 0) fails. *Depends on:* #262, #258.
 3. **Late-time growth of datum G.** *What:* move G's evolved data on two null rays into the (p, σ) chart of #232 and evolve to t = 20. *Why:* the growth at κ, from compact data. *Acceptance:* Y(x = 0, t) rate κ to 1e-3; the class R datum decays. *Depends on:* #258, #232.
+   *Done in #279 ([late_growth.md](late_growth.md)): the rate of Y(x = 0) over t in [8, 20] is 0.6366203 against κ = 0.6366198 (5.2e-7); the class R datum has no e^{κt} growth but keeps a constant Y ≈ −1.5e-3 to t = 20, so "decays" is not met as worded.*
 4. **Non-compact decaying data.** *What:* data with e^{−κx} tails, C1 and C2 relaxed to decay. *Why:* the weaker reading of "decays to pure gauge". *Acceptance:* c₂ against the evolved fit to 1e-6; δM_ADM = 0 by Θ. *Depends on:* #258.
 
 ## 10. Reproduce
