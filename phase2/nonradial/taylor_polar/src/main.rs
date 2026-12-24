@@ -8,6 +8,8 @@ mod cdrive;
 mod complex;
 #[cfg(feature = "complex")]
 mod cplanted;
+#[cfg(feature = "complex")]
+mod zserve;
 mod jgen;
 mod mutate;
 mod num;
@@ -446,6 +448,10 @@ fn main() {
             "dc" => cdrive::dc(&args),
             #[cfg(feature = "complex")]
             "dserve" => cdrive::dserve(&args),
+            #[cfg(feature = "complex")]
+            "zs" => zserve::zs(&args),
+            #[cfg(feature = "complex")]
+            "zserve" => zserve::zserve(&args),
             #[cfg(feature = "complex")]
             "cp1" => cplanted::cp1(&args),
             #[cfg(feature = "complex")]

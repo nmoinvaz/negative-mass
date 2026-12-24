@@ -157,12 +157,12 @@ pub fn contracting_projector<T: Num>(m: &[[T; 4]; 4]) -> [[T; 4]; 4] {
     p
 }
 
-fn lam_l<T: Num>(l: usize) -> T {
+pub fn lam_l<T: Num>(l: usize) -> T {
     T::from_f64(((l - 1) * (l + 2)) as f64) / T::from_f64(2.0)
 }
 
 /// the Zerilli potential V(r) at one r
-fn zerilli_v<T: Num>(r: T, mass: T, lam: T) -> T {
+pub fn zerilli_v<T: Num>(r: T, mass: T, lam: T) -> T {
     let one = T::one();
     let f = one - (mass + mass) / r;
     let three_m = mass * T::from_f64(3.0);
