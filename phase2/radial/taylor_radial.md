@@ -381,12 +381,16 @@ too, or the first Linux difference is reported). Each run changes one thing.
 | E0 `diag` | `last.ckpt`, `ckpt_3.9.txt` | none; prints per node P (hi word), ln P, the local decay -u - 1/r, the row scale, the count of nodes with P < 1e-250, < 1e-292, < 2.2e-308 | at `last.ckpt` ln P(r_t) < -690 and at 3.9 ln P(r_t) > -400; the row scale of the last block is 2^(+1000) or inf | at `last.ckpt` P(r_t) > 1e-250 |
 | E1 outer radius | `last.ckpt` | `layout=1`: r_cut where the profile's own P < 1e-44, r_t = r_cut + 40/kappa(r_cut), segments capped at 10/kappa(r_cut) | the first iterate falls below 1e-2, a step of h = 1e-4 converges to <= 1e-24, and the stepping passes 3.9935489 | the floor at h = 1e-7 stays above 1e-6 |
 | E2 tail condition | `last.ckpt` | `tailbc=1` (the local decay and its O(1/r), O(1/r^2) terms, 11.4), layout of the base run | the stall is unchanged: floor at h = 1e-7 above 1e-6, first iterate 1.5 | the stall lifts |
-| E3 floor against the range | `ckpt_3.9.txt` | the tail of 40/k grown to 60, 80, ..., 160/k, each solve from the one before, arm a: rule of the base run; arm b: `layout=1` segments | the floor stays <= 1e-24 until ln P(r_t) < -690 and then jumps above 1e-6 with a first iterate near 1.5, in both arms at the same ln P(r_t) (+-30) | arm b passes ln P(r_t) = -709 with a floor <= 1e-24 (then the cause is segment length, H-F), or the jump is not at the same ln P(r_t) |
+| E3 floor against the range | `ckpt_3.9.txt` | the tail of 40/k grown in steps of 20/k to 280/k (arm a) and 340/k (arm b), each solve from the one before, arm a: rule of the base run; arm b: `layout=1` segments | the floor stays <= 1e-24 until ln P(r_t) < -690 and then jumps above 1e-6 with a first iterate near 1.5, in both arms at the same ln P(r_t) (+-30) | arm b passes ln P(r_t) = -709 with a floor <= 1e-24 (then the cause is segment length, H-F), or the jump is not at the same ln P(r_t) |
 
 If E1 lifts the stall and E2 does not, the cause is named H-U (the layout) and the fix is `layout=1`. If E3 arm b passes,
 the cause is H-F. `ln P` as the unknown is not taken unless `layout=1` fails before 4.017906 with P(r_t) in range;
 if the cause is H-U it is worth stating for #235: the unknown vector of the arclength spans 1e-79 to 1 with `layout=1`, and
 1e-2697 to 1 with the base rule, so the base rule needs ln P at any step norm.
+
+The range in E3: ln P(r_t) falls by 2 for each unit of tail (in 1/k). Arm a starts at -315 (tail 40) and reaches -715 at 240 and -795 at
+280; arm b starts at -186 and reaches -706 at 300 and -786 at 340. (The tails first written, up to 160, stop at -555 and -421 and
+could not reach the -690 of the prediction.)
 
 ### 11.4 The tail condition and its test (K3)
 
