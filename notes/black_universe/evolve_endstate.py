@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The end state on the A > A* side of #217's black universes (#241). Design and criteria: evolve_endstate.md.
 
-    evolve_endstate.py controls --raw=DIR [--only=S1,K0,K1,K2,K3,R0,R1,P1,P2,P3]     the controls
+    evolve_endstate.py controls --raw=DIR [--only=S1,K0,K1,K2,K3,R0,R1,P1,P2,P3,P4]  the controls
     evolve_endstate.py controls --raw=DIR --mutate=NAME                             the check that NAME must fail (exit 1)
     evolve_endstate.py pilot --raw=DIR                                              c = -1.5, h = 0.005, A - A* = 1e-4, at most 3 h
     evolve_endstate.py runs --raw=DIR                                               every case of the design, one after another
@@ -51,7 +51,7 @@ MEMBERS = (-1.5, -1.0)
 DAS = (1e-5, 1e-4, 1e-3)
 BANDS = ((0.0, 8.0), (8.0, 14.0), (14.0, 20.0), (20.0, 25.0))
 CONT_JUMP = 1.0                             # cont_jump: a jump of this times delta-hat(rho_h) behind rho_h
-MUTATIONS = dict(Kpot="S1", yext="K0", shift="K1", nolnk="K2", cont_jump="K3", gauge217="R0", Vp_sign="R1", pot101="P1", b1="P2", beta0="P3")
+MUTATIONS = dict(Kpot="S1", yext="K0", shift="K1", nolnk="K2", cont_jump="K3", gauge217="R0", Vp_sign="R1", pot101="P1", b1="P2", beta0="P3", match_x="P4")
 
 ARGS = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
 MUT = ARGS.get("mutate")
@@ -534,6 +534,83 @@ def static_test(cols):
     return max(abs(a.r_min / b.r_min - 1) for a, b in pairs), max(dM) if dM else math.nan
 
 
+def on_ray(a, p, q, t):
+    """column a against the ray a fraction t of the way from column p to column q: ln M at equal r - min r, linear in x+.
+    Returns max |M_a/M - 1| over every cell all three have, and the same over r - min r > 1e-4 min r only, which is shown and not used."""
+    from scipy.interpolate import PchipInterpolator
+
+    def by_u(col, s):
+        sel = (col.side == s) & (col.r > col.r_min)
+        u, k = np.unique(np.log(col.r[sel] - col.r_min), return_index=True)
+        return u, col.M[sel][k]
+
+    worst = [math.nan, math.nan]
+    for s in (1.0, -1.0):
+        (u, M), (up, Mp), (uq, Mq) = by_u(a, s), by_u(p, s), by_u(q, s)
+        if min(len(u), len(up), len(uq)) < 4:
+            continue
+        if not (np.all(M > 0) and np.all(Mp > 0) and np.all(Mq > 0)):
+            return math.inf, math.inf
+        inside = (u >= max(up[0], uq[0])) & (u <= min(up[-1], uq[-1]))
+        if not inside.any():
+            continue
+        u, M = u[inside], M[inside]
+        ref = np.exp((1 - t) * PchipInterpolator(up, np.log(Mp))(u) + t * PchipInterpolator(uq, np.log(Mq))(u))
+        for n, sel in enumerate((np.ones(len(u), bool), np.exp(u) > 1e-4 * a.r_min)):
+            if sel.any():
+                worst[n] = float(np.fmax(worst[n], rel(M[sel], ref[sel])))
+    return tuple(worst)
+
+
+def match(slices, rec, xmax):
+    """Design 8.3: each column of run a in slices against run b on the ray with the same smallest r; rec(xs) records b's columns at the x+ in xs.
+    Per column: x (that ray's x+, None without one), how, dM, dM_far, and at the same x+ the difference of M (same) and of min r (dr_same)."""
+    wants = [v for a in slices for v in (a.want - 0.5, a.want)]
+    first = columns(rec(tuple(wants)), wants)
+    found, near = [], []
+    for a, lo, at in zip(slices, first[0::2], first[1::2]):
+        m = dict(want=a.want, xa=a.xp, x=None, how="no bracket", dM=math.inf, dM_far=math.inf, same=at_equal_r(a, at), dr_same=a.r_min / at.r_min - 1)
+        rs = (a.r_min, lo.r_min, at.r_min)
+        xs = []
+        if mut("match_x"):
+            m.update(x=at.xp, how="same x+", dM=m["same"], dM_far=m["same"])
+        elif not (a.inner and lo.inner and at.inner):
+            m["how"] = "no minimum"
+        elif max(rs) / min(rs) - 1 <= TOL:
+            m.update(x=at.xp, how="static", dM=m["same"], dM_far=m["same"])
+        elif at.r_min != lo.r_min:
+            g = at.xp + (a.r_min - at.r_min) * (at.xp - lo.xp) / (at.r_min - lo.r_min)
+            if math.isfinite(g):
+                xs = [v for v in (round(0.02 * (round(g / 0.02) + k), 2) for k in range(-10, 11)) if 0 < v <= xmax]
+        found.append(m)
+        near.append(xs)
+    if any(near):
+        second = rec(tuple(v for xs in near for v in xs))
+        for a, m, xs in zip(slices, found, near):
+            cs = columns(second, xs)
+            for p, q in zip(cs, cs[1:]):
+                if p.inner and q.inner and p.r_min != q.r_min and (p.r_min - a.r_min) * (q.r_min - a.r_min) <= 0:
+                    t = (a.r_min - p.r_min) / (q.r_min - p.r_min)
+                    dM, far = on_ray(a, p, q, t)
+                    m.update(x=(1 - t) * p.xp + t * q.xp, how="matched", dM=dM, dM_far=far)
+                    break
+    return found
+
+
+def match_text(m):
+    ray = f"ray x+ {m['x']:.4f}, {m['x'] - m['xa']:+.4f} ({m['how']})" if m["x"] is not None else f"no ray ({m['how']})"
+    return (f"x+ = {m['want']:g}: M at the same x+ {fmt(m['same'])}; {ray}: M {fmt(m['dM'])}, "
+            f"{fmt(m['dM_far'])} off the minimum; min r at the same x+ {m['dr_same']:+.2e}")
+
+
+def recorder(c, h, dA, deg=3, jump=0.0, h_delta=None, kernel_mut=None):
+    """records any columns of one case"""
+    out = case(c, h, dA, deg, jump, h_delta, kernel_mut)
+    data = case_data(c, h, dA, deg, jump, h_delta=h_delta)
+    par = params(data.mem, kernel_mut)
+    return lambda xs: record(data, float(out["rho_t"]), xs, par)
+
+
 def constraint_bands(out, wants):
     """median over the slice columns of |C--| / (|r--| + |f- r-| + r phi-^2 / 2) in each band of x-"""
     h = float(out["h"])
@@ -721,13 +798,11 @@ def check_K3():
     notes, ok = [], True
     for c in MEMBERS:
         a = columns(case(c, 0.01, 1e-4), SLICES)
-        b = columns(case(c, 0.01, 1e-4, deg=2, jump=CONT_JUMP if mut("cont_jump") else 0.0), SLICES)
-        for x, y in zip(a, b):
-            dr, dM = abs(y.r_min / x.r_min - 1), at_equal_r(y, x)
-            ok &= dr <= TOL and dM <= TOL
-            notes.append(f"c = {c:g}, x+ = {x.want:g}: min r {dr:.1e}, M {dM:.1e}")
-    check("K3", "cubic and quadratic continuations below rho_h give the same min r and M(r) on the slices to 1e-3 (h = 0.01, A - A* = 1e-4)", ok,
-          "; ".join(notes))
+        for m in match(a, recorder(c, 0.01, 1e-4, deg=2, jump=CONT_JUMP if mut("cont_jump") else 0.0), XP):
+            ok &= abs(m["dr_same"]) <= TOL and m["dM"] <= TOL
+            notes.append(f"c = {c:g}, {match_text(m)}")
+    check("K3", "cubic and quadratic continuations below rho_h give the same min r at the same x+ and M(r) on the matched ray to 1e-3 "
+          "(h = 0.01, A - A* = 1e-4)", ok, "; ".join(notes))
 
 
 def stored_cases():
@@ -789,47 +864,65 @@ class Throat(ep.Member):
         return self.b * np.sqrt(r * r + 1.0)
 
 
-def planted_columns(mem, h, shift, amp=0.0, pert=None, kernel_mut=None, wants=(6.0, 8.0)):
+def planted_rec(mem, h, shift, amp=0.0, pert=None, kernel_mut=None):
     data = Data(mem, h, int(round(9.0 / h)), int(round(XM / h)), amp, pert)
-    return columns(record(data, mem.rh + shift, wants, params(mem, kernel_mut)), wants)
+    par = params(mem, kernel_mut)
+    return lambda xs: record(data, mem.rh + shift, xs, par)
 
 
 def shift_of(c):
     return float(case(c, 0.01, 1e-4)["shift"])
 
 
+def between_h(recs, cols, xmax):
+    """the planted runs of h = 0.01 and 0.005 through the matching rule: (pass, note)"""
+    ms = match(cols[0.01], recs[0.005], xmax)
+    return all(m["dM"] <= TOL for m in ms), "h = 0.01 against 0.005: " + ", ".join(f"{m['how']} {fmt(m['dM'])}" for m in ms)
+
+
 def check_P1():
-    notes, ok = [], True
+    notes, ok, wants = [], True, (6.0, 8.0)
     for c in MEMBERS:
         mem = ep.Member(c)
-        cols = {h: planted_columns(mem, h, shift_of(c), a_star(c, h), delta(c, h), "pot101" if mut("pot101") else None) for h in (0.01, 0.005)}
+        recs = {h: planted_rec(mem, h, shift_of(c), a_star(c, h), delta(c, h), "pot101" if mut("pot101") else None) for h in (0.01, 0.005)}
+        cols = {h: columns(recs[h](wants), wants) for h in recs}
         for h, cc in cols.items():
             fits = [fit_b(mem, col) for col in cc]
             dr, dM = static_test(cc)
             ok &= all(d <= TOL and abs(b - 1) <= TOL for d, b in fits) and dr <= TOL and dM <= TOL
             notes.append(f"c = {c:g}, h = {h:g}: " + ", ".join(f"d = {d:.1e} at b = {b:.6f}" for d, b in fits) + f"; static min r {dr:.1e}, M {dM:.1e}")
-    check("P1", "the planted static member (A = A*_h) comes back: family b matches both columns to 1e-3 with b = 1 to 1e-3, and the columns read as static",
-          ok, "; ".join(notes))
+        good, note = between_h(recs, cols, 9.0)
+        ok &= good
+        notes.append(note)
+    check("P1", "the planted static member (A = A*_h) comes back: family b matches both columns to 1e-3 with b = 1 to 1e-3, the columns read as static, "
+          "and the two resolutions agree in M(r) to 1e-3", ok, "; ".join(notes))
 
 
 def check_P2():
-    notes, ok = [], True
+    notes, ok, wants = [], True, (6.0, 8.0)
     mem, ref = Throat(-1.5, 1.2), ep.Member(-1.5)
-    for h in (0.01, 0.005):
-        for col in planted_columns(mem, h, shift_of(-1.5)):
+    recs = {h: planted_rec(mem, h, shift_of(-1.5)) for h in (0.01, 0.005)}
+    cols = {h: columns(recs[h](wants), wants) for h in recs}
+    for h, cc in cols.items():
+        for col in cc:
             d, b = fit_b(ref, col)
             if mut("b1"):
                 d, b = rel(col.M, m_b(ref, col.r, col.side, 1.0)), 1.0
             d1 = rel(col.M, m_b(ref, col.r, col.side, 1.0))
             ok &= d <= TOL and abs(b - 1.2) <= TOL and d1 > TOL
             notes.append(f"h = {h:g}, x+ = {col.want:g}: d = {d:.1e} at b = {b:.6f}, d(b = 1) = {d1:.1e}")
-    check("P2", "the planted member with b = 1.2 (c' = 1.44 c, c = -1.5) comes back with b = 1.2 to 1e-3, and b = 1 does not match", ok, "; ".join(notes))
+    good, note = between_h(recs, cols, 9.0)
+    ok &= good
+    notes.append(note)
+    check("P2", "the planted member with b = 1.2 (c' = 1.44 c, c = -1.5) comes back with b = 1.2 to 1e-3, b = 1 does not match, "
+          "and the two resolutions agree in M(r) to 1e-3", ok, "; ".join(notes))
 
 
-def planted_269(h, beta, wants=(2.5, 3.0), Xm=16.0):
+def planted_269(h, beta, v_shift=0.0, xmax=3.0, Xm=16.0):
+    """records columns of #269's exact data, its corner at v = V0 + v_shift"""
     fam = pf.Family(-1.5, beta)
-    Np, Nl = int(round(3.0 / h)) + 1, int(round(Xm / h))
-    Sp, Sm, _ = pf.ray_data(fam, pf.RHO_C, pf.V0, Np, h, Nl)
+    Np, Nl = int(round(xmax / h)) + 1, int(round(Xm / h))
+    Sp, Sm, _ = pf.ray_data(fam, pf.RHO_C, pf.V0 + v_shift, Np, h, Nl)
 
     class Planted:
         mem = ep.Member(-1.5)
@@ -841,14 +934,16 @@ def planted_269(h, beta, wants=(2.5, 3.0), Xm=16.0):
             return np.ascontiguousarray(Sp.copy()), Sm, 1.0
 
     p = Planted()
-    return columns(record(p, p.mem.rh, wants, params(p.mem)), wants)
+    par = params(p.mem)
+    return lambda xs: record(p, p.mem.rh, xs, par)
 
 
 def check_P3():
-    notes, ok = [], True
+    notes, ok, wants = [], True, (2.5, 3.0)
     mem, truth = ep.Member(-1.5), pf.Family(-1.5, 0.05)
-    for h in (0.01, 0.005):
-        cols = planted_269(h, 0.0 if mut("beta0") else 0.05)
+    recs = {h: planted_269(h, 0.0 if mut("beta0") else 0.05) for h in (0.01, 0.005)}
+    both = {h: columns(recs[h](wants), wants) for h in recs}
+    for h, cols in both.items():
         lam = [abs(c.r_min / math.sqrt(truth.lam2(pf.V0 + SQ2 * c.xp)) - 1) for c in cols]
         fit = fit_269(mem, cols, cols)
         free = fit_K(cols, fit["L"])[1]
@@ -856,11 +951,25 @@ def check_P3():
         ok &= max(lam) <= TOL and max(max(p) for p in fit["per"]) <= TOL and fit["dlam"] <= TOL and (dr > TOL or dM > TOL)
         notes.append(f"h = {h:g}: min r against lambda {max(lam):.1e}; L = {fit['L']:.6f}, beta = {fit['beta']:.6f}; "
                      + ", ".join(f"(M {a:.1e}, phi {b:.1e}, min r {c:.1e})" for a, b, c in fit["per"]) + f"; static min r {dr:.1e}, M {dM:.1e}; K free {free:.5f} against {mem.K:.5f}")
-    check("P3", "the planted exact family (#269, beta = 0.05): min r = lambda(sqrt2 x+) to 1e-3, the #269 rule accepts it, and the columns read as not static",
-          ok, "; ".join(notes))
+    good, note = between_h(recs, both, 3.0)
+    ok &= good
+    notes.append(note)
+    check("P3", "the planted exact family (#269, beta = 0.05): min r = lambda(sqrt2 x+) to 1e-3, the #269 rule accepts it, the columns read as not static, "
+          "and the two resolutions agree in M(r) to 1e-3", ok, "; ".join(notes))
 
 
-CHECKS = dict(S1=check_S1, K0=check_K0, K1=check_K1, K2=check_K2, K3=check_K3, R0=check_R0, R1=check_R1, P1=check_P1, P2=check_P2, P3=check_P3)
+def check_P4():
+    notes, ok, wants, dv = [], True, (2.5, 3.0), 0.3
+    a = columns(planted_269(0.01, 0.05)(wants), wants)
+    for col, m in zip(a, match(a, planted_269(0.01, 0.05, v_shift=dv), 3.0)):
+        off = m["x"] - (col.xp - dv / SQ2) if m["x"] is not None else math.inf
+        ok &= abs(off) <= TOL and m["dM"] <= TOL and m["same"] > TOL
+        notes.append(f"{match_text(m)}; x+ off the true ray by {off:+.1e}")
+    check("P4", "the matching rule on #269's data from two corners (v = V0 and V0 + 0.3): the ray with b's x+ = a's - 0.3/sqrt2 is found to 1e-3, "
+          "M agrees there to 1e-3 and differs at the same x+", ok, "; ".join(notes))
+
+
+CHECKS = dict(S1=check_S1, K0=check_K0, K1=check_K1, K2=check_K2, K3=check_K3, R0=check_R0, R1=check_R1, P1=check_P1, P2=check_P2, P3=check_P3, P4=check_P4)
 
 
 def controls(only=None):
@@ -966,7 +1075,8 @@ def verdicts(c, dA, outs):
     rows = []
     fine = sorted(outs)[:2]
     two = fine == [0.005, 0.01]
-    res = [at_equal_r(a, b) for a, b in zip(ev_[0.01]["slices"], ev_[0.005]["slices"])] if two else None
+    ms = match(ev_[0.01]["slices"], recorder(c, 0.005, dA), XP) if two else None
+    res = [m["dM"] for m in ms] if two else None
     for n, x in enumerate(SLICES):
         h = min(outs)
         col, d = ev_[h]["slices"][n], ev_[h]["cand"][n]
@@ -988,7 +1098,9 @@ def verdicts(c, dA, outs):
         rm = float(np.max(res))
         none = (a[0] > TOL and rr <= a[0] / 10) or (a[1] > TOL and rm <= a[1] / 10)
         static = a[0] <= TOL and a[1] <= TOL
-        say(f"  between h = 0.01 and 0.005: min r {fmt(rr)}, M at equal r {', '.join(fmt(v) for v in res)}")
+        say(f"  between h = 0.01 and 0.005: min r at the same x+ {fmt(rr)}; M at equal r:")
+        for m in ms:
+            say(f"    {match_text(m)}")
         say(f"  static solutions of V: {'none' if none else ('not excluded' if static else 'undecided')} "
             f"(between slices at h = 0.005: min r {fmt(a[0])}, M {fmt(a[1])})")
     return rows
@@ -1020,40 +1132,19 @@ def report():
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# --------------------------------------------------------------------------------------------------------------------
 # what delta-hat of another h changes
 # --------------------------------------------------------------------------------------------------------------------
-FLOORS = (0.0, 1e-4, 1e-2)                   # cells with r - min r <= floor * min r are left out
-
-
-def matched_ray(a, rays_b):
-    """column a against b's ray of the same min r: b's ln M at equal r - min r, linear in min r between the two grid columns that bracket it.
-    Returns (that ray's x+, max |M_a/M_b - 1| per floor), or None when no ray of rays_b brackets a's min r."""
-    from scipy.interpolate import PchipInterpolator
-    rays_b = sorted(rays_b, key=lambda col: col.r_min)
-    i = int(np.searchsorted([col.r_min for col in rays_b], a.r_min))
-    if not 0 < i < len(rays_b):
-        return None
-    lo, hi = rays_b[i - 1], rays_b[i]
-    t = (a.r_min - lo.r_min) / (hi.r_min - lo.r_min)
-
-    def by_u(col, s):
-        sel = (col.side == s) & (col.r > col.r_min)
-        u, k = np.unique(np.log(col.r[sel] - col.r_min), return_index=True)
-        return u, col.M[sel][k]
-
-    worst = [0.0 for _ in FLOORS]
-    for s in (1.0, -1.0):
-        u, M = by_u(a, s)
-        (ul, Ml), (uh, Mh) = by_u(lo, s), by_u(hi, s)
-        inside = (u >= max(ul[0], uh[0])) & (u <= min(ul[-1], uh[-1]))
-        for n, floor in enumerate(FLOORS):
-            sel = inside & (np.exp(u) > floor * a.r_min)
-            if not sel.any():
-                continue
-            ref = (1 - t) * PchipInterpolator(ul, np.log(Ml))(u[sel]) + t * PchipInterpolator(uh, np.log(Mh))(u[sel])
-            worst[n] = max(worst[n], rel(M[sel], np.exp(ref)))
-    return (1 - t) * lo.xp + t * hi.xp, worst
+def relabeling(d, rho, A, sign, x):
+    """A difference d = (dr, df, dphi) of two delta-hats on a ray against a relabeling of the static member there, which shifts rho by G:
+    dr = R' G, dphi = phi' G, df = -dG/drho - c0. G comes from dr and dphi; df, integrated in rho, then tests it with two fitted constants."""
+    R_rho, phi_rho = rho / np.sqrt(rho ** 2 + 1), SQ2 / (rho ** 2 + 1)
+    G = (R_rho * d[0] + phi_rho * d[2]) / (R_rho ** 2 + phi_rho ** 2)
+    w = d[1] * sign * A / SQ2
+    total = G + np.concatenate([[0.0], np.cumsum(0.5 * (w[1:] + w[:-1]) * np.diff(x))])
+    basis = np.stack([np.ones_like(x), rho - rho[0]], axis=1)
+    left = [np.abs(d[0] - R_rho * G).max(), np.abs(d[2] - phi_rho * G).max(), np.abs(total - basis @ np.linalg.lstsq(basis, total, rcond=None)[0]).max()]
+    size = [np.abs(d[0]).max(), np.abs(d[2]).max(), np.abs(G).max()]
+    return "left after the relabeling G: " + ", ".join(f"{n} {v:.2e} of {m:.2e}" for n, v, m in zip(("dr", "dphi", "G from df"), left, size))
 
 
 def delta_parts():
@@ -1065,37 +1156,22 @@ def delta_parts():
             for side, (ray, sign) in enumerate((("outgoing", 1.0), ("ingoing", -1.0))):
                 step = max(h, 0.01)
                 x = np.arange(int(round(50.0 / step)) + 1) * step
-                rho = ev.tortoise_rho(mem, RC, sign * x / SQ2)[0]
+                rho, A, _ = ev.tortoise_rho(mem, RC, sign * x / SQ2)
                 q = rho * mem.R(rho) / SQ2
                 a, b = (d[k][side][:, np.round(x / k).astype(int)] for k in (h, 0.01))
                 Ya, Yb = a[0] - q * a[2], b[0] - q * b[2]
                 say(f"   c = {c:g}, h = {h:g}, {ray}: max |Y/Y_0.01 - 1| = {np.abs(Ya / Yb - 1).max():.1e}; max |dphi - dphi_0.01| = "
                     f"{np.abs(a[2] - b[2]).max():.3f} where max |dphi_0.01| = {np.abs(b[2]).max():.3f}")
+                say("      difference: " + relabeling(a - b, rho, A, sign, x))
+                say("      delta-hat_0.01 itself, which is no relabeling: " + relabeling(b, rho, A, sign, x))
 
 
 def pair(title, a_case, b_case):
-    """two cases on the slices: at the same x+, and on the same ray (the same min r)"""
+    """two cases (c, h, dA, h_delta[, kernel mutation]) on the slices through the matching rule"""
     say(title)
-    ca = columns(case(*a_case[:3], h_delta=a_case[3]), SLICES)
-    c, h, dA, hd = b_case[:4]
-    kmut = b_case[4] if len(b_case) > 4 else None
-    out = case(c, h, dA, h_delta=hd, kernel_mut=kmut)
-    data = case_data(c, h, dA, h_delta=hd)
-    par = params(data.mem, kmut)
-    base = tuple(SLICES) + tuple(w - 1.0 for w in SLICES)
-    first = record(data, float(out["rho_t"]), base, par)
-    same = columns(first, SLICES)
-    guess = [w + (a.r_min - b.r_min) / (b.r_min - d.r_min) for w, a, b, d in zip(SLICES, ca, same, columns(first, base[3:]))]
-    near = [[v for v in (round(0.02 * (round(g / 0.02) + k), 2) for k in range(-10, 11)) if 0 < v <= XP - 0.5] for g in guess]
-    rec = record(data, float(out["rho_t"]), tuple(v for vs in near for v in vs), par)
-    for w, g, vs, a, b in zip(SLICES, guess, near, ca, same):
-        say(f"   x+ = {w:g}: same x+: min r {a.r_min / b.r_min - 1:+.2e}, M at equal r {fmt(at_equal_r(a, b))}")
-        m = matched_ray(a, columns(rec, vs)) if vs else None
-        if m is None:
-            say(f"      same ray: none among b's columns (x+ near {g:.2f}, recorded to x+ = {XP:g})")
-            continue
-        say(f"      same ray: b's x+ - a's = {m[0] - w:+.3f}; M at equal r - min r, over r - min r > f min r: "
-            + ", ".join(f"f = {f:g}: {v:.2e}" for f, v in zip(FLOORS, m[1])))
+    a = columns(case(*a_case[:3], h_delta=a_case[3]), SLICES)
+    for m in match(a, recorder(*b_case[:3], h_delta=b_case[3], kernel_mut=b_case[4] if len(b_case) > 4 else None), XP):
+        say(f"   {match_text(m)}")
 
 
 def diagonals():
@@ -1117,10 +1193,11 @@ def gauge():
     delta_parts()
     diagonals()
     kmut = ("pot101",) if mut("pot101") else ()
-    pair("c = -1.5, A - A* = 1e-4, grid h = 0.02: delta-hat of h = 0.02 (a) against delta-hat of h = 0.01 (b)",
-         (-1.5, 0.02, 1e-4, 0.02), (-1.5, 0.02, 1e-4, 0.01) + kmut)
-    pair("c = -1.5, A - A* = 1e-4, delta-hat of h = 0.01: grid h = 0.02 (a) against grid h = 0.01 (b)",
-         (-1.5, 0.02, 1e-4, 0.01), (-1.5, 0.01, 1e-4, 0.01) + kmut)
+    for c in MEMBERS:
+        pair(f"c = {c:g}, A - A* = 1e-4, grid h = 0.02: delta-hat of h = 0.02 (a) against delta-hat of h = 0.01 (b)",
+             (c, 0.02, 1e-4, 0.02), (c, 0.02, 1e-4, 0.01) + kmut)
+        pair(f"c = {c:g}, A - A* = 1e-4, delta-hat of h = 0.01: grid h = 0.02 (a) against grid h = 0.01 (b)",
+             (c, 0.02, 1e-4, 0.01), (c, 0.01, 1e-4, 0.01) + kmut)
 
 
 def main():

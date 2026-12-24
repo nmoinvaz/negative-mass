@@ -23,13 +23,17 @@ M = (r/2)(1 − (∇r)²), (∇r)² = −2e^f r₊r₋. ψ = φ/√2.
    | c = −1, h = 0.02 | 1.82 | 7.54 | 21.08 | 34.96 | | | |
 
    Behind that minimum q = (∇r)²/r² → −2c and φ → −π/√2 at large x⁻: the de Sitter values of §1.
-3. **What development ran.** Everything else in §3 is the blind part, in particular A − A\* = 1e-5 and 1e-3 and h = 0.005.
+3. **What development ran.** Everything else in §3 is the blind part, in particular A − A\* = 1e-5 and 1e-3 and the late
+   columns at h = 0.005.
 
    | c | h | A − A\* | what was looked at |
    |---|---|---|---|
    | −1.5 | 0.02, 0.01 | 1e-4 | the gauge, the bisection, columns to x⁺ = 119.5, K2 |
    | −1.5 | 0.01 | 0, 1e-9 | the planted static member and two of its mutations |
    | −1 | 0.02 | 1e-4 | columns to x⁺ = 60 |
+   | −1.5 | 0.02, 0.01, 0.005 | 1e-4 | #217's own gauge and `evolve_dep` to t = 41 with δ̂ of the three h (§9) |
+   | −1.5, −1 | 0.02, 0.01 grid | 1e-4 | columns at x⁺ = 40, 80, 119.5 with δ̂ of the other h, on matched rays (§9) |
+   | −1.5, −1 | 0.02, 0.01, 0.005 | − | δ̂ itself (§9) |
 
    Development extracted δ̂ at h = 0.01 with X = 75 and took A\* at h = 0.01, also for its h = 0.02 runs. The runs of record
    extract δ̂ and take A\* at their own h.
@@ -152,8 +156,8 @@ result is *numerical evidence*; S1 is *checked symbolically*.
 
 ## 8. Amendments
 
-Both after a control failed in a development run, and before any run of record. The criteria and the controls of §5 are
-unchanged, mutations included.
+All before any run of record. 8.1 and 8.2 follow a control that failed in a development run, and leave the criteria and
+the controls of §5 unchanged, mutations included. 8.3 follows the finding that #217's δ̂ depends on h.
 
 **8.1, 2026-12-23: K0** (coordinator's ruling, option A). δ̂ extracted with X = 145 and with X = 75 was not bit-identical
 on the common part (h = 0.02):
@@ -193,3 +197,33 @@ only; r and φ were identical, and so was δ̂ on x ≤ 25:
 
 **Clarification of §4** (same date, no run of record). "min r on the recorded columns" means the columns that reach their
 minimum inside x⁻ ≤ 25; a column still falling at its last cell has none.
+
+**8.3, 2026-12-23: comparing two runs** (coordinator's ruling, option A, after that finding). #217's δ̂ carries a
+coordinate part that depends on h, so the same x⁺ label in two runs is not the same ingoing ray. The smallest r on a ray
+is geometric.
+
+- **Where it applies.** §4's resolution condition (h = 0.01 against 0.005), K3 (cubic against quadratic continuation)
+  and the planted checks P1 to P4. The reference a is the coarser run (K3: the cubic one), b the finer run (K3: the
+  quadratic one).
+- **Matched ray.** Take a's column at a slice x⁺ = X, with smallest r = r_c. b records columns at X and X − 0.5, and a
+  straight line through their smallest r gives a guess g. b then records columns from g − 0.2 to g + 0.2 in steps of
+  0.02, up to its largest x⁺. The ray is where the smallest r is r_c, **linear in x⁺** between the two neighboring columns.
+- **M on it.** ln M at equal r − min r, linear in x⁺ between the same two columns. The difference is max |M_a/M_b − 1|
+  over every cell of a's column that both columns have. No cell is left out. On rays of equal min r, equal r − min r is
+  equal r.
+- **A static solution** singles out no ray: if r_c and b's smallest r at X and X − 0.5 agree to 1e-3, b's column at
+  x⁺ = X is compared at equal r, as before.
+- **No bracket** (no two neighboring columns around r_c): the runs are not comparable there, and the verdict is
+  *undecided*.
+- **Unchanged.** Every tolerance and bar. A candidate's d is still taken on each run's own column at x⁺ = X. Differences
+  of the smallest r (between h, and in K3) are still taken at the same x⁺, since they vanish on matched rays by
+  construction.
+- **Both printed.** The output gives the same-x⁺ difference of M beside the matched one.
+
+The controls change as follows. P1, P2 and P3 must also agree in M(r) to 1e-3 between h = 0.01 and 0.005 through this
+rule. One control is added, a planted truth for the rule itself:
+
+| id | check | pass | mutation that must fire it |
+|---|---|---|---|
+| P4 | #269's exact family at h = 0.01 from two corners, v = V0 and V0 + 0.3. Ingoing rays are v = const, so a's column x⁺ = X is b's x⁺ = X − 0.3/√2, and x⁻ is relabeled too. Columns x⁺ = 2.5, 3 | the ray found is within 1e-3 of x⁺ = X − 0.3/√2 and M on it within 1e-3; M at the same x⁺ differs by more than 1e-3 | `match_x` (b's column at x⁺ = X) |
+
