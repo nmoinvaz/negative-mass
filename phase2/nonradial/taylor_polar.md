@@ -730,3 +730,118 @@ run exits 1 if the binary reports anything else. On the Mac (2026-12-17) the def
 `--complex` builds report `none`, `lib_plane` and `complex`; the default binary asked for `lib_plane`, and the
 `lib_plane` binary asked for `none`, each exit 1; `--only=A2` on the rebuilt default binary passes as before (4.23e-07
 against the bar 2.1e-04). The default build was restored after the test.
+
+## #288: the table from multishoot 10.2.2
+
+Status: **numerical evidence**. Step 1 of #288 only: the crate takes J's table from the crates.io release multishoot 10.2.2 and
+drops its own table builder, `width_of` and the feature `lib_table`. All four acceptance items are met: `jtable` for l = 2 to 6
+(and l = 2 on the second range) is byte-equal to #192's `s3_steps_out/` (six `cmp`, exit 0); the 22 default checks pass and
+`--mutate=wide_table` fails T3 and A2; `cargo tree` names no git source. The table's bits (the low word of every double-double
+coefficient included) equal those of the own build and of the git pin 75d1e1e in all six cases. The "Design" below was written
+before any run of record (saved as `DESIGN.md` at 10:06:42 UTC; first run 10:08:02). Step 2 (look up J from the library with
+`Table::shifted` and `TableJets`) is not started; "What step 2 needs" says what it waits for. Raw folder
+`negative-mass-raw/I288-negative-mass-sprite2` (README first). No sentence here claims novelty.
+
+### Design (written before any run of record; saved as `DESIGN.md` of the raw folder at the same time)
+
+**The change.**
+
+| File | Change |
+|---|---|
+| `Cargo.toml` | `multishoot_tables = { package = "multishoot", version = "=10.2.2", features = ["mutate"] }`, not optional. The feature `lib_table` is removed. The default build keeps `multishoot = "=5.0.0"` and `multidouble = "6.1.0"`. |
+| `Cargo.lock` | resolved by cargo with the existing entries kept (`cargo build`, then `--locked` from then on); the git package of 75d1e1e is gone. |
+| `src/table.rs` | `build_table` is the library call (the former `lib_table` body), without `cfg`. `width_of`, the own `build_table` and its `cfg` branches are removed. `j_about`, `entry_series`, `linear_rel`, `jsign_flip`, `JSource` stay. |
+| `src/main.rs` | the `"table":"multishoot"` field of the `setup` record is removed (one path: it carries no information, and the record then equals the base default build's), and `enabled_features` no longer lists `lib_table`. A command `jtablehash` is added (below). |
+
+**Across the two multidouble majors.** The crate's `DD` is multidouble 6.1.0's; the library's `DD` is multidouble 10.5.x's (the
+crate reaches it as `multishoot_tables::DD`). Both are `struct DD { pub hi: f64, pub lo: f64 }`. The copy is by fields, in both
+directions (`JSource::series` writes `LibDD { hi, lo }`; the read of `Table::series` builds `DD { hi, lo }`), never through
+`DD::new` (which renormalizes) or through `f64`. The library reads each coefficient only through `to_f64` (which is `hi` when
+`lo == 0`, else `hi + lo`, the same text in both majors) to set the step; it never does arithmetic on the table's DD in
+`Table::build`. So the table's bits are the bits `j_about` made, whatever multidouble major holds the library's type.
+
+**What differs between 75d1e1e's `src/table.rs` and 10.2.2's** (`diff` of the two files, read before any run): 8 lines.
+`pow2(e)` was a private function `f64::from_bits(((1023 + e) as u64) << 52)` (exact for e in -1022..=1023); in 10.2.2 it is
+`crate::bits::pow2`, multidouble's `pow2i` (exact for -1074..=1023, with the subnormal branch). The table calls `pow2` with
+64 (`frexp2`) and with arguments in -1000..=1000 (`scale2`), where both are the same bits. Nothing else in the file differs:
+the rule, the bisection, the stored series and `shift` are the same text. Planted check P0 below runs both `pow2` over every
+e. Elsewhere in the crate the library's `Real` for `DD` (blanket over multidouble's `real::Real`) gives the same `to_f64`.
+What a change in the step list would therefore have to come from: the crate's own J series (unchanged), or the bits of the
+copy. I expect the step lists to be byte-equal.
+
+**Checks. Each has a control that must fire, and a pass rule written here.**
+
+| id | check | pass rule | control (must fail) |
+|---|---|---|---|
+| B0 | stage 3 reproduced at base a0aa8dd: build default and `--features lib_table` (git pin 75d1e1e), `s3_steps.py` on the two, `cmp` of its six `--out` files against `s3_steps_out/` | `s3_steps.py` exit 0 and six `cmp` exit 0. If any differs, stop: nothing after B0 is trusted until the cause is known | `s3_steps.py --mutate=lib_last4` exits 1 (stage 3's control, on the base lib_table binary) |
+| C1 | the new binary's `jtable` for l = 2 to 6 on [5e-4, 34.7] and l = 2 on [1.5e-3, 24.6]: `s3_steps.py A=base default, B=new --out=DIR`, then `cmp DIR/<file> s3_steps_out/<file>` for the six files | exit 0 and six `cmp` exit 0 (the files hold the breakpoints of A and of B, so equal files mean A = B = the stored lists) | `--mutate=lib_last4` on the new binary: exit 1 and `cmp` exit 1 on the six files |
+| C1b | `jtablehash` (new command, FNV-1a 64 over the bits of x0, x1 and every hi and lo of every coefficient of J0 and J1, one hash per table and one per step), six cases as C1, for base default (own `build_table`), base `lib_table` (git pin) and new. This reaches what the 20-digit strings and the breakpoints do not: the low word of each double-double. The base binaries get the same command (a patch to `main.rs` only, built as a scratch tree) | the three binaries print the same head (steps, pattern, table hash) and the same per-step hashes in all six cases | `mutate=jsign`, `lib_last4`, `wide_table` on the new binary; and `drop_lo_in`, `drop_lo_out` (new, in `table.rs`: the copy into the library, or out of it, sets `lo` to 0). Each must change the table hash in at least one case. Planted truth for the hash: `jtablehash selftest=1` prints FNV-1a 64 of the bytes `a` and `foobar` as the code computes it, and a Python script compares them with its own FNV (published values af63dc4c8601ec8c, 85944171f73967e8) |
+| C2 | `python taylor_polar.py` default mode, the 22 checks, with `target/bins` holding old_default, old_libplane (base builds) and new_default, new_libplane (new builds), so that R1 compares the records of the base and new binaries (every field except times, as strings) | 22 passed, 0 failed, 1 skipped (TS needs a scipy timing file, as in #192). The check lines are compared token by token with `I192-mac/run_44` (times and load excepted) and the differences listed | R1's own control `r1_ulp`; and C3 |
+| C3 | `python taylor_polar.py --mutate=wide_table` | exit 1, T3 and A2 fail, "every targeted check failed" | none needed (it is a control); the unmutated T3 and A2 pass in C2 |
+| C4 | `cargo tree --locked -e all` for the default, `lib_plane` and `complex` builds, and `grep git+ Cargo.lock` | no line names a git source (no `(git+`, `Cargo.lock` has no `git+`); also `cargo build --features lib_table` fails (no such feature) and `grep -rn lib_table src` finds nothing | the same commands on the base tree: `cargo tree --features lib_table` names git+ |
+| C5 | the builds `--locked`: default, `lib_plane`, `complex`; `features` reports none, lib_plane, complex; `jtablehash` of `lib_plane` and `complex` builds equals the default's in the six cases | all build, all hashes equal | none (a build is a build); the hash control above |
+
+**Planted case P0 (the one thing in 10.2.2 that is not the 75d1e1e text).** For every e in -1074..=1023, `pow2_old(e)`
+(the formula above) and multidouble's `pow2i(e)` against the exact power of two formed by repeated doubling or halving
+of 1.0 in f64. Expected: `pow2i` equals the exact value for all e; `pow2_old` equals it for -1022..=1023 and differs
+for e < -1022. The comparison must therefore report a difference below -1022 (that is the control: a comparison that
+found none there could not fail); the table's range of arguments, -1000..=1000 and 64, must show none.
+
+**Time.** This machine is slow: the 22 checks are run as `--only=` groups (at most 4 processes, `nice -n 10`,
+`OMP_NUM_THREADS=1`), logs written line by line; the union of the check lines is the 22. #192's single run took 2982 s on a
+loaded Mac.
+
+**Not done (scope).** The `--rows` checks, the complex-mode checks (`--complex`), and any run of `lib_plane` or `complex`
+beyond the builds, `features` and C5's hashes. Step 2.
+
+### Results
+
+Machine: a Fly sprite (x86_64, 8 cores); #192's runs were on an aarch64 Mac. Base a0aa8dd.
+
+| id | result |
+|---|---|
+| B0, stage 3 reproduced at the base | **met**. Base default (own `build_table`) and `lib_table` (git pin 75d1e1e) built; `s3_steps.py` exit 0 (464 against 464 steps at l = 2 to 6, 389 against 389; every breakpoint bitwise equal); the six `--out` files `cmp` exit 0 against `s3_steps_out/`. Control `--mutate=lib_last4` on the base `lib_table` binary: exit 1 (532 steps), the six `cmp` exit 1 (`B0_*.log`) |
+| C1, the new binary's six step lists | **met**. `s3_steps.py` base default against new: exit 0; the six `cmp` against `s3_steps_out/` exit 0. Control `lib_last4` on the new binary: exit 1, six `cmp` exit 1 (`C1_s3_steps_new.log`). The comment-only edit made after these runs changed the binary by 24 bytes; C1 and C1b were rerun on that final binary: exit 0, six `cmp` exit 0 (`C1_final_binary.log`); T1, T2, T3, A2, R1 passed on it and `--mutate=wide_table` exited 1 with T3 and A2 failing (`F_final_binary_subset.log`) |
+| C1b, the bits | **met**. `jtablehash` of the base own build, the base git pin 75d1e1e and the new build: the same table hash and the same per-step hashes in all six cases (464, 464, 464, 464, 464 and 389 steps). The hash covers x0, x1 and both words of every coefficient of J0 and J1. Planted truth: the binary's FNV-1a 64 of `a` and `foobar` equal the published values and this script's own (af63dc4c8601ec8c, 85944171f73967e8) |
+| C1b controls | each changes the table hash (l = 2, 6): `drop_lo_in` and `drop_lo_out` (the low word zeroed on the way into or out of the library; 4ff067341ec05096, 6d6d2aa1b7751233 against 847e69683cb3eb9d, 32fb60f8aa4e7558), `jsign` (4849b3a95cbf3002, 1cb3c506696ad72e), `lib_last4` (532 steps), `wide_table` (87 steps). The two `drop_lo` controls give the same bits as each other: the table is the same either way |
+| C2, the 22 default checks | **met**: 22 passed, 0 failed, in three `--only=` groups (14 checks 2492 s, 6 checks 185 s, 2 checks 1131 s; TS, which needs a scipy timing file, is not run, as in #192). R1 ran with `target/bins` holding the base builds as old_default and old_libplane and the new builds as new_default and new_libplane: 65 + 65 records (d at l = 2, 6, f64, dd, qd; planted; star), every field but the times, 0 differ. 1446 tokens against #192's `run_44`: 67 differ, 49 of them times (A2, A4, A5, A6, L1). The other 18 are in S2 (1) and V4 (17), which compare the crate with scipy; see "Found" |
+| C3, `--mutate=wide_table` | **met**: exit 1, T3 (worst entry relative to itself 26.3, bar 1e-20) and A2 fail, "every targeted check failed", the same numbers as #192's `run_47` |
+| C4, no git source | **met**: `cargo tree --locked -e all` for the default, `lib_plane`, `complex` and `lib_plane,complex` builds: 0 lines naming git (multishoot 5.0.0 and 10.2.2, multidouble 6.1.0 and 10.5.1, multisolver 0.3.0 and 0.9.3, all crates.io); `Cargo.lock` has no `git+` (the base's has 2); `cargo build --features lib_table` exits 101 (no such feature); `grep lib_table src` finds nothing. Control: the base tree's `cargo tree --features lib_table` shows the two lines `(https://github.com/nmoinvaz/multishoot?rev=75d1e1e...)` |
+| C5, the other builds | **met**: default, `lib_plane` and `complex` build with `--locked`; `features` reports none, lib_plane, complex; `jtablehash` of the three equals in the six cases |
+| P0, `pow2` | **as designed**: multidouble 10's `pow2i` equals the exact power for all 2098 exponents -1074..=1023; the old formula equals it for -1022..=1023 and differs at all 52 exponents -1074..=-1023 (the control: the comparison can report a difference). The table's arguments (64, -1000..=1000) are in the equal range |
+| build time, extra | `t_table` of `d lane=dd` at l = 2 and l = 6, two runs each: 14.96 to 15.03 s (base own build) and 15.01 to 15.23 s (new), 422 table steps and `linear_defect` (5.124e-25, 3.335e-24) equal |
+
+### Found
+
+1. **S2 and V4 differ from #192's Mac log in non-time tokens, and not because of the change.** S2 printed 1.73e-12 (Mac: 1.97e-12) and V4's worst
+   crate against scipy 1.74e-09 (Mac: 8.48e-10). Both compare the crate with scipy's DOP853. On this machine V4's 181 tokens are equal between
+   the base default and the new binary (0 differ), and S2 is equal between the two when the same checks run before it (1.73e-12 after T1, T2, S1,
+   in both); run alone S2 printed 1.13e-12 on both. So S2's value depends on what ran before it in the process (not found why) and the platform
+   (scipy 1.18.1, numpy 2.5.4, x86_64). No bar was near: S2's bar is 1e-9, V4's 1e-7.
+2. **The drop_lo controls are not caught by A2** (bar 2.1e-4); T3 (bar 1e-20) catches them (3.29e-15). The 22 checks therefore cannot see a lost low
+   word through D, only through T3's bar.
+3. **`taylor_polar.py` is not edited, and the sections above are not.** The "#192" section and the pin passages above describe the crate as of #192 (feature `lib_table`, git pin 75d1e1e). The docstring of `taylor_polar.py` still lists `--features=lib_table` and its `build` sets `CARGO_NET_GIT_FETCH_WITH_CLI`,
+   which no build needs now. The build line works unchanged.
+4. **The `setup` record of `d` no longer has `"table":"multishoot"`** (the field was only under `lib_table`); the default build's record is
+   the base default's, and R1 compares them.
+5. **The table's coefficients are copied by words between two multidouble majors**, and that is the one place the change adds code. It is
+   checked by C1b (bits) and by T3; its mutation `drop_lo_in` is not registered in `taylor_polar.py`'s `CONTROLS`.
+
+### Not run
+
+`--rows`, `--complex` checks and any run of `lib_plane` or `complex` beyond C5; TS. Only one machine and one architecture, so the claim of equal bits
+across machines rests on the six `cmp` against the lists stored from the Mac (breakpoints) and on equal bits between three builds here.
+
+### What step 2 needs
+
+Step 2 (`Table::shifted` and `TableJets` for the lookups, J0 + s² J1 formed before the shift) was not started. It waits for:
+
+1. **The plane's cap (#256, multishoot#138)**, not merged or released.
+2. **A plane of the same major.** `TableJets` implements 10.2.2's `plane::JetSource` (`jets(x0, kj, out)`, no s²) over 10.2.2's lanes (multidouble
+   10). The crate's `lib_plane` feeds multishoot 5.0.0's `Plane` through `Bridge`, with multidouble 6 lanes. Using `TableJets` needs either the plane
+   and lanes moved to 10.2.2 (a repin of `lib_plane`, `Num::Lib`, `to_lib` and `from_lib`), or a copy of each shifted series across the two
+   majors on every lookup.
+3. **A way to form J0 + s² J1 before the shift.** `Table::shifted` shifts one stored function and `TableJets::jets` has no s² parameter. Shifting J0 and
+   J1 separately and adding after the shift changes the rounding, so D would differ in the last digits from #192's rows (shift is linear but not
+   bitwise). Equal bits need a library change (a table of J0 + s² J1 per gamma, or an s² parameter), or the differences are to be explained as rounding.
+
