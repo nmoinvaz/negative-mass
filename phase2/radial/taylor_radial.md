@@ -561,3 +561,28 @@ lifts the stall) fails. (4) E3's jump has the predicted location (between -668 a
 form: a non-finite pivot, not a floor above 1e-6. (5) The stall is at 3.99371291 here against #194's 3.9935489. (6) G3's
 declared form compared quantities defined up to a factor (A11). (7) K4 fails at 4.017906 as labeled (K4L passes). (8) K4L's first
 run failed because the driver omitted `layout=1 tailbc=1`; fixed in eb89256 and rerun, with no criterion changed.
+
+### 11.11 Coordinator's review (#233)
+
+Read: the design (commit 6b9310d, 09:23 on 2026-12-23, before raw's first run at 10:09), amendments A11 and A12 as ruled on the
+issue, 11.10 and the closing comment. The files are those the brief names. Rerun on the Mac (aarch64, default build, one
+thread), into raw `I233-dh610/mac_review`, from `phase2/radial/taylor_radial/`:
+
+```
+target/release/taylor_radial step eps=-1 layout=1 tailbc=1 hmax=0.05 dlnk=0.25 gate=star grid_lo=1 alt=1 \
+  restart=../../../../negative-mass-raw/I233-dh610/ckpt/ckpt_3.4.txt alphas=3.5 modes=3.5 verbose=1
+```
+
+- **The declared check at 3.5** (queue 11's `s1`, from the stored checkpoint at 3.4): the star, the gate and the four scans
+  equal dh610's record bit for bit. ω, N, M agree to the 30 printed digits; G1 9.93e-29, G2 relative ω 6.95e-33, G3 (b) 0 and
+  G3's own-r_m difference 4.61e-3 agree; r_m is 153.72190034254598 and 154.04338493658335 on the two layouts; there are 0 sign
+  changes on the base (57) and dense (225) grids of both layouts. 192 s.
+- **One mutation**: `gate_dsign` at 3.5, the same command with `mutate=gate_dsign` and without `grid_lo` and `alt`: the gate
+  refuses (G3 (a): signs differ at the stars' own r_m; (b) stays 0) and no scan is run, as C4 did at 4.0 on dh610.
+- `python3 summarize.py` in raw `I233-dh610` reproduces `summary.txt` byte for byte.
+
+Not rerun: the rows, the stall runs, K1 to K4L and the scans at 3.9, 4.0 and 4.015. Two remarks, neither changes a verdict.
+(1) A refused gate makes `step` print the gate line and skip the scans, so no verdict is issued from a refused star, but the
+binary exits 0, and `summarize.py` prints the controls without checking them against the declared outcome: the fired controls
+are read by eye from `summary.txt`. (2) The stored label 4.017906 is not the star that matches the stored tokens (K4 fails, K4L
+passes at 4.01790625); this is reported as a discrepancy with `phantom_quasi.py`'s label, and the RESULTS.md row is unchanged.
