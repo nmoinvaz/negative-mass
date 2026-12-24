@@ -2,7 +2,7 @@
 
 From the rows of the run of record (they hold the check's start states, `crate_in`), for k the largest order <= 27 whose first step is finite from 100 d0 at
 the hardest record (the smallest d0):
-  1. the first step of the crate's series at 100 d0 of the hardest record, orders 30 down to 2 (conical_kappa_ends_range, the crate's own functions)
+  1. the first step of the crate's series at 100 d0 of the hardest record, orders 30 down to 6 (the crate's taylor_shift panics below 6; conical_kappa_ends_range, the crate's own functions)
   2. order k against order 30 at the start the run used, on every record where order 30 ran: the same a3->0 within END_TOL, and the largest difference
   3. the crate's mutations at order k and at order 30 on the same starts: how many records the check fails on
   4. the check at order k from 100 d0 on every record with an a3->0 end, and why the others have none
@@ -26,7 +26,7 @@ import conical_kappa_ends as ke  # noqa: E402
 sys.argv = _argv
 
 RANGE_BIN = os.path.join(HERE, "conical_kappa_ends_range", "target", "release", "conical_kappa_ends_range")
-ORDERS = (30, 27, 26, 25, 24, 22, 20, 18, 16, 14, 12, 10, 8, 6, 4, 2)
+ORDERS = (30,) + tuple(range(27, 5, -1))
 K_MAX = 27
 MUTATIONS = ("plant-locator", "n-drift", "eq-coeff")
 ULP_FRAC = 1e-3
@@ -42,7 +42,7 @@ def first_step(args, orders):
 
 
 def finite_step(t):
-    return bool(t["coeff_finite"] and t["h_ok"] and t["horner_finite"] and t["h"] > 0)
+    return bool(t["coeff_finite"] and t["h_ok"] and t["horner_finite"] and float(t["h"]) > 0)
 
 
 def subset_file(rows):
