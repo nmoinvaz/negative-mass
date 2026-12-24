@@ -9,11 +9,14 @@ Run from this directory (about 2 to 25 minutes each):
   python3 conical_kappa_ends_rtolcheck.py FI:C RTOL [DIGITS [CAP]] > out.txt
 and the records where the two tolerances of the run of record end in different places, with their steps:
   python3 conical_kappa_ends_rtolcheck.py --list ROWS_A.jsonl,ROWS_B.jsonl > rtol_disagreements.md
+and the amended runs of the six records (12.6) against their B references, in the folder REFDIR of the reference outputs:
+  python3 conical_kappa_ends_rtolcheck.py --bar ROWS_AMENDED.jsonl REFDIR > bar.md
 and the runs of one or more records side by side (each run prints a RESULT line), with the runs whose ends agree within END_TOL grouped:
   python3 conical_kappa_ends_rtolcheck.py --compare OUT1.txt,OUT2.txt,... > rtol_compare.md
 """
 import json
 import os
+import re
 import sys
 
 _argv, sys.argv = sys.argv, [sys.argv[0]]
@@ -43,7 +46,67 @@ def listing(paths):
               f" | {o2['t']:.0f} | {r['agree_rtol_d']} | {crate} |")
 
 
+REFS = {(1.5, 1e4): "1.5_10000_1e-18_60_cap0.0002.txt", (2.0, 3e4): "2_30000_1e-18_60_cap0.0002.txt", (5.0, 3e4): "5_30000_1e-16_34_cap0.0002.txt",
+        (16.0, 1e6): "16_1000000_1e-18_60_cap0.0002.txt", (64.0, 1e6): "64_1000000_1e-18_60_cap0.0002.txt", (128.0, -3e4): "128_-30000_1e-16_34_cap0.0002.txt"}
+STEP_LINE = re.compile(r"^\s+([0-9.e+-]+) d0\s+kappa ([-0-9.e+]+)\s+F' ([-0-9.e+]+)\s+F'' ([-0-9.e+]+)", re.M)
+
+
+def ref_zero(path):
+    """(distance below eta_kappa of the Hermite zero of kappa between the last two printed steps of a B reference, the same by the secant zero)"""
+    mpm = ke.mp()
+    mpm.mp.dps = 30
+    text = open(path).read()
+    d0, ek = (mpm.mpf(v) for v in re.search(r"d0 ([0-9.e+-]+), eta_kappa ([0-9.]+)", text).groups())
+    pts = []
+    for z, k, g, _ in STEP_LINE.findall(text)[-2:]:
+        e, k, g = ek - mpm.mpf(z) * d0, mpm.mpf(k), mpm.mpf(g)
+        F = mpm.sqrt(k + e * e + 1)
+        pts.append((e, k, 2 * (F * g - e)))
+    (e0, k0, d_0), (e1, k1, d_1) = pts
+    return ek - ke.hermite_zero(e0, k0, d_0, e1, k1, d_1), ek - (e0 + (e1 - e0) * k0 / (k0 - k1))
+
+
+def bar(rows_path, refdir):
+    """the agreement bar of 12.6 for the six: the first crossing of kappa = 0 of each amended tolerance against the B reference's Hermite zero (BAR_REL of the distance),
+    then the events beyond the crossing at the two tolerances"""
+    mpm = ke.mp()
+    mpm.mp.dps = 30
+    rows = ke.read_rows([rows_path])
+    print(f"agreement bar: crossing distance within {ke.AMEND_REL:g} of the B reference's Hermite zero; events of the two tolerances within {ke.AMEND_REL:g} of their distance, a vertical end within {ke.END_TOL:g}\n")
+    print("| F_inf | C | B reference | its zero (below eta_kappa) | rtol 1e-12: first crossing | difference | rtol 1e-14: first crossing | difference | F'' there | against B |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
+    ev = []
+    for key in sorted(rows, key=lambda k: list(REFS).index(k) if k in REFS else 99):
+        r = rows[key]
+        am = r.get("amended")
+        if am is None or key not in REFS:
+            continue
+        zero, _ = ref_zero(os.path.join(refdir, REFS[key]))
+        cells, ok = [], True
+        for rtol in ke.AMEND_RTOLS:
+            down = [c for c in am["runs"][rtol].get("cross", []) if not c["up"]]
+            if not down:
+                cells += [f"none ({am['runs'][rtol]['end_label']})", "-"]
+                ok = False
+                continue
+            d = mpm.mpf(down[0]["below"])
+            rel = abs(d - zero) / zero
+            ok = ok and rel <= ke.AMEND_REL
+            cells += [mpm.nstr(d, 10), f"{float(rel):.1e}"]
+        x = [c.get("x") for c in am["runs"][ke.AMEND_RTOLS[0]].get("cross", []) if not c["up"]]
+        print(f"| {key[0]:g} | {key[1]:g} | {REFS[key][:-4]} | {mpm.nstr(zero, 10)} | {cells[0]} | {cells[1]} | {cells[2]} | {cells[3]} | {mpm.nstr(mpm.mpf(x[0]), 8) if x and x[0] else '-'} | {'confirmed' if ok else 'not confirmed'} |")
+        ev.append((key, am))
+    print("\n| F_inf | C | events at rtol 1e-12 (distance below eta_kappa) | events at rtol 1e-14 | the two tolerances | seconds |")
+    print("|---|---|---|---|---|---|")
+    for key, am in ev:
+        e1, e2 = (" ; ".join(f"{k} {d}" for k, d in am["events"][t]) for t in ke.AMEND_RTOLS)
+        print(f"| {key[0]:g} | {key[1]:g} | {e1} | {e2} | {'agree' if am['agree'] else 'differ'}: {am['agree_d']} | {am['t']} |")
+
+
 def main(argv):
+    if argv[0] == "--bar":
+        bar(argv[1], argv[2])
+        return 0
     if argv[0] == "--list":
         listing([p for p in argv[1].split(",") if p])
         return 0

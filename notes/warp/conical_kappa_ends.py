@@ -593,6 +593,8 @@ def make_stop(regular=False, co=None, fol=None, eta_kappa=None):
 
     def begin(eta, F, g, x):
         prev[:] = [(eta, F, g, x)]
+        if F * F - eta * eta - 1 > 0:
+            seen.append(1)
 
     def crossing(p, n):
         mpm = mp()
@@ -612,7 +614,7 @@ def make_stop(regular=False, co=None, fol=None, eta_kappa=None):
     def stop(eta, Y, x, rts):
         if regular and prev:
             F, g = Y[0], Y[1]
-            if (F * F - eta * eta - 1 > 0) != (prev[0][1] ** 2 - prev[0][0] ** 2 - 1 > 0):
+            if seen and (F * F - eta * eta - 1 > 0) != (prev[0][1] ** 2 - prev[0][0] ** 2 - 1 > 0):
                 info["cross"].append(crossing(prev[0], (eta, F, g, x)))
             prev[:] = [(eta, F, g, x)]
         lab = _stop(eta, Y, x, rts)
