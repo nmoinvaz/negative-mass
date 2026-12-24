@@ -162,3 +162,22 @@ So the tuned member is the planted member to O(h²); the locus's r_th over the w
 ## Files
 
 `static_member.py`, `static_member_output.txt`, this note; raw `negative-mass-raw/I254-negative-mass-sprite2` (README, DESIGN.md, `runs/`, `analysis/`, `dev/`). Cost: 17 jobs, 65 CPU-min, 22 min wall on four lanes (D5a and PS5 at h = 0.00177: 18 and 19 min).
+
+## Coordinator's review (#254)
+
+- **Scope.** The branch adds this note, `static_member.py` and its output, and one line under `throat_locus.md`'s task 2.
+  `dn.py`, `throat_locus.py`, `threshold.py`, `settled_mass_b.py` and `ellis_efold.py` are imported unchanged. The design
+  was saved at 03:35:56 UTC, before the first run of record at 03:36:26. One development finding changed the reader before
+  it was saved: the window's upper bound 3e-3 became 1e-3, and no bar moved. After the design, the code changed only by
+  a print of A* in `analyze`.
+- **Rerun on the Mac** (`OMP_NUM_THREADS=1`, nice 10; raw `I254-negative-mass-sprite2/mac_review`). `checks` passes 12
+  of 12 in 14 s, with the stored verdicts. `analyze` on the stored runs gives the stored lines, 13 of 13.
+  `analyze --mutate=T_sym` fails A4_D4g05 and PG, as stored.
+- **Reading.** At D = 4, 1/λ in the locus's proper time equals #151's T(γ₁) r_th to +0.03 to +0.05 % at γ₁ = 0.5 and
+  +0.003 to +0.006 % at γ₁ = 0.048, with A* falling by 4 per halving. T(γ₁) comes from a linear eigenproblem that shares
+  no code with the evolution, so the D = 4 agreement is an independent check of the reader and of the member as data. At
+  D = 5 (s_th = 0.15, r_th = 1.1) the two finest h agree to 3e-5, and T₅(0.15)/T₅(0) = 0.9915.
+- **Not independent at D = 5.** The D = 5 value shares `throat_locus.sweep` with #225, and no linear solve checks it.
+  That the asymmetry explains about −0.85 % of #225's CMP1 of −1.9 % is an interpretation from s_th² scaling, not a run
+  with #225's member. Both are follow-ups.
+- **Status.** All the rates are *numerical evidence*. The closed form's field equations are *checked symbolically*.
