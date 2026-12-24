@@ -1,10 +1,10 @@
-# The end state on the A > A\* side of #217's black universes: design (#241)
+# The end state on the A > A\* side of #217's black universes: design and results (#241)
 
-Design note, written before the build. #217's code is [evolve.py](evolve.py), [evolve_potential.py](evolve_potential.py) and
-[dn.py](../wormhole_evolution/dn.py), all imported unchanged; its findings are in [evolution.md](evolution.md). The new script is
-`evolve_endstate.py`. Development scripts and logs: negative-mass-raw `I241-rpi5/dev`. Status words as in AGENTS.md. No run of
-record exists. **The criteria below were written after development runs** at c = −1.5 and −1, so they are not blind to what
-those runs showed (§0).
+Design note (§0 to §9), written before the build, and the results (§10). #217's code is [evolve.py](evolve.py),
+[evolve_potential.py](evolve_potential.py) and [dn.py](../wormhole_evolution/dn.py), all imported unchanged; its findings
+are in [evolution.md](evolution.md). The new script is `evolve_endstate.py`. Development scripts and logs:
+negative-mass-raw `I241-rpi5/dev`. Status words as in AGENTS.md. **The criteria below were written after development
+runs** at c = −1.5 and −1, so they are not blind to what those runs showed (§0).
 
 Notation: ds² = −2e^{−f}dx⁺dx⁻ + r²dΩ². A row is x⁻ = const (an outgoing ray), a column is x⁺ = const (an ingoing ray).
 M = (r/2)(1 − (∇r)²), (∇r)² = −2e^f r₊r₋. ψ = φ/√2.
@@ -434,3 +434,220 @@ The matched ray's x⁺ label differs from a's by −0.032 (c = −1.5) and −0.
 [evolution.md](evolution.md) gives r = 3.8, 8.1, 12.8 and M = 0.45, 0.38, 0.36: the values with h = 0.005's δ̂. At a fixed δ̂
 the grid h changes r by at most 0.012. δ̂'s h moves r by +0.13 to +0.18 and M by −0.002 to −0.008 per halving, with no sign of
 converging. The diagonal is a coordinate event, so these are not h-converged numbers. evolution.md is not changed for this.
+
+## 10. Results
+
+*Numerical evidence* unless marked. `record` ran at script `3a41f16454b7` (commit b66c19a) and exits 1. Outputs are in
+[evolve_endstate_output.txt](evolve_endstate_output.txt); data and logs are in negative-mass-raw `I241-rpi5`, with M
+against x⁻ graphed in `graph_endstate.svg`.
+
+**No late slice matches a named static solution of V, at c = −1.5 or c = −1.** Of the 18 slices (two c, three A − A\*,
+x⁺ = 40, 80, 119.5), 15 are *shown not to match* at the 1e-3 bar and 3 are *undecided* (c = −1, A − A\* = 1e-3, order
+check not met, 10.3). In all six runs the three slices are not slices of one static solution: the column's smallest r
+moves outward by about 0.70 per unit x⁺. The state is not #269's exact family either. One control, R1, is **not met**
+(10.1). The coordinator ruled that its cause is known and that the verdicts are read with it shown as failed.
+
+### 10.1 R1 is not met
+
+R1 asks the constraint C₋₋, which the kernel does not use, to fall by at least 3 between the two finest h in every x⁻
+band of the slices. 13 of the 14 checks of `record` pass. Coarse over fine of the median residual, finest pairs, with
+the 10 ratios below 3 in bold:
+
+| c | A − A\* | h | x⁻ in [0, 8) | [8, 14) | [14, 20) | [20, 25) |
+|---|---|---|---|---|---|---|
+| −1.5 | 1e-5 | 0.01 → 0.005 | **0.58** | **0.80** | 3.92 | 4.00 |
+| −1.5 | 1e-4 | 0.01 → 0.005 | **0.86** | **1.65** | 3.93 | 4.01 |
+| −1.5 | 1e-3 | 0.01 → 0.005 | **1.17** | 3.97 | 4.01 | 4.06 |
+| −1 | 1e-5 | 0.005 → 0.0025 | **0.19** | **1.31** | 3.98 | 4.07 |
+| −1 | 1e-4 | 0.005 → 0.0025 | **0.19** | **2.85** | 4.01 | 4.23 |
+| −1 | 1e-3 | 0.005 → 0.0025 | **0.42** | 3.86 | 3.71 | 3.95 |
+
+The pair 0.02 → 0.01 at A − A\* = 1e-4 passes at both c (lowest ratio 3.49).
+
+**The cause is float64 rounding in the march at low x⁻.** `reorder` is a post hoc diagnostic that gates nothing (script
+`65ac975a7339`, commit 3eb2314). It repeats the finer run of each pair with E + (W − S) in place of (E + W) − S in the
+kernel's predictor and corrector. In the original order it reproduces the stored run bit for bit (0 of 150000 values).
+Reordered, the residual in x⁻ < 8 moves by 31 to 70 %, and in x⁻ ≥ 14 by at most 4 %.
+
+**Why this does not move a verdict.** Reordered against stored, on the three slices of the six finest runs, M at equal r
+differs by at most 1.7e-5 and min r by at most 1.2e-10. That is about 60 times under the 1e-3 bar. It is post hoc
+numerical evidence: the difference of two summation orders estimates the rounding and does not bound it. The verdicts
+were not recomputed on the reordered runs.
+
+**Post hoc B, which gates nothing.** Count a band only where the finer residual moved by less than 10 % when reordered.
+Then every counted ratio is at least 3 in all six pairs, with two to four bands counted. The rule was chosen after
+seeing the data. Under it the mutation `Vp_sign` still fails (one band counted, ratio 1.07). `Vp_sign` through R1 itself
+did not run, since R1 fails without it.
+
+**A discrepancy in R0.** R0's one-ulp model, r e^f |r₊| ulp(r)/h over M, gives at most 5.3e-7 on the 17 runs and R0
+passes as declared (bar 1e-4). The reorder moves M by up to 1.7e-5, 30 times the model. It is not a bound on the
+rounding that accumulates over a march.
+
+### 10.2 Controls
+
+| id | what | result |
+|---|---|---|
+| S1 | the static equations and [BF06]'s family | residuals at most 9.1e-159 (*checked symbolically*) |
+| S2 | family b's exact test | identities 2.3e-159; floats within 1.4e-13 of 50 digits |
+| K0, K1 | δ̂ with a longer ray; this data against #217's own | 0 values differ |
+| K2 | this gauge against #217's at the same events | 3.2e-6 (c = −1.5), 6.6e-6 (c = −1); falls by 4.38 and 4.25 |
+| K3 | continuation below ρ_h, cubic against quadratic | M at the same x⁺ within 3.2e-6, min r within 1.6e-10 |
+| P1 | planted static member | returned by family b: d ≤ 6.2e-5 at c = −1.5; d ≤ 9.2e-4 (h = 0.005) and 2.6e-4 (h = 0.0025) at c = −1, r ≤ 6.2 |
+| P2 | planted member with b = 1.2 | b = 1.200000, d ≤ 4.8e-7; b = 1 gives d = 0.58 to 0.61 |
+| P3 | planted #269 data | accepted by the #269 rule, reads as not static |
+| P4 | matched rays on #269 data | M to 5.1e-5 and 3.8e-4, against 1.38 and 2.36 at the same x⁺ |
+| P5 | order of convergence per cell | 96.7 % and 97.0 % in band, medians 3.9985 and 3.9936 |
+| V1 | the row rule on planted d | 41 cases as planted |
+| R0 | one-ulp roundoff | passes, see above |
+| R1 | constraint convergence | **FAILS** (10.1) |
+
+The 17 mutations of `controls` each make their check fail. `gauge217`, run by hand after the batch, fails R0.
+
+K3 answers the design question of how much the late state depends on the continuation below ρ_h, which #217's data do
+not fix: not at the 1e-3 level, between the two continuations tried.
+
+### 10.3 The verdicts
+
+d is the largest relative difference of M(r) on the cells used. "h" is M between the two finest h on matched rays
+(8.3), and "same x⁺" is the comparison declared first, shown beside it. At c = −1 every row rests on self-convergence
+above r = 6.2, where there is no planted truth.
+
+| c | A − A\* | x⁺ (t) | best candidate | max d | r used (cells) | h | same x⁺ | verdict |
+|---|---|---|---|---|---|---|---|---|
+| −1.5 | 1e-5 | 40 (57) | family b | 0.998 | 16.2 to 106.9 (5000) | 4.8e-4 | 0.64 | shown not |
+| −1.5 | 1e-5 | 80 (113) | family b | 1.00 | 43.7 to 1018 (5000) | 1.9e-4 | 0.80 | shown not |
+| −1.5 | 1e-5 | 119.5 (169) | family b | 1.00 | 71.3 to 5.56e4 (5000) | 1.1e-2 | 1.04 | shown not |
+| −1.5 | 1e-4 | 40 (57) | family b | 0.999 | 18.4 to 136.8 (5000) | 7.1e-5 | 0.57 | shown not |
+| −1.5 | 1e-4 | 80 (113) | family b | 1.00 | 46.0 to 1149 (5000) | 9.3e-5 | 0.87 | shown not |
+| −1.5 | 1e-4 | 119.5 (169) | family b | 1.00 | 73.6 to 6.42e4 (5000) | 1.9e-4 | 0.87 | shown not |
+| −1.5 | 1e-3 | 40 (57) | family b | 0.999 | 20.7 to 170.7 (5000) | 1.4e-4 | 0.38 | shown not |
+| −1.5 | 1e-3 | 80 (113) | family b | 1.00 | 48.3 to 1287 (5000) | 9.4e-5 | 0.50 | shown not |
+| −1.5 | 1e-3 | 119.5 (169) | family b | 1.00 | 75.9 to 6.69e4 (5000) | 1.1e-4 | 0.57 | shown not |
+| −1 | 1e-5 | 40 (57) | family b | 0.998 | 19.3 to 366 (9678) | 1.2e-4 | 0.35 | shown not |
+| −1 | 1e-5 | 80 (113) | Schwarzschild-de Sitter | 1.00 | 47.1 to 3093 (9837) | 3.4e-5 | 0.53 | shown not |
+| −1 | 1e-5 | 119.5 (169) | Schwarzschild-de Sitter | 1.00 | 74.8 to 8.28e4 (9734) | 3.9e-5 | 0.55 | shown not |
+| −1 | 1e-4 | 40 (57) | family b | 0.998 | 21.1 to 436 (9029) | 2.6e-5 | 0.40 | shown not |
+| −1 | 1e-4 | 80 (113) | Schwarzschild-de Sitter | 1.00 | 48.9 to 3375 (9668) | 3.5e-5 | 0.50 | shown not |
+| −1 | 1e-4 | 119.5 (169) | Schwarzschild-de Sitter | 1.00 | 76.6 to 8.40e4 (9722) | 3.9e-5 | 0.52 | shown not |
+| −1 | 1e-3 | 40 (57) | family b | 0.999 | 22.8 to 514 (5846) | 3.3e-5 | 0.31 | undecided |
+| −1 | 1e-3 | 80 (113) | Schwarzschild-de Sitter | 1.00 | 50.7 to 3673 (6647) | 4.2e-5 | 0.32 | undecided |
+| −1 | 1e-3 | 119.5 (169) | Schwarzschild-de Sitter | 1.00 | 78.4 to 8.49e4 (7355) | 4.7e-5 | 0.35 | undecided |
+
+The h difference of 1.07e-2 at c = −1.5, A − A\* = 1e-5, x⁺ = 119.5 is within the declared bound d/10. Every row's h
+difference is on matched rays. Where family b is the best candidate its b is not above the column's smallest r, so the
+second number of 8.6 does not arise.
+
+The cells of the c = −1 rows (8.5), of 10000 on each slice. A cell has a partner when both coarser runs reach its r. "In
+band" is the order band of #39, and "%" is of the partnered cells. "Within" is how far out of band cells reach above the
+column's smallest r. The M columns are the difference of the two finest h on the cells no verdict uses.
+
+| A − A\* | x⁺ | partnered | in band | % | median ratio | out of band | within | M there | no partner | M there |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1e-5 | 40 | 9845 | 9678 | 98.3 | 3.992 | 167 | 0.25 % | 7.4e-4 | 155 | 2.8e-4 |
+| 1e-5 | 80 | 9982 | 9837 | 98.5 | 3.994 | 145 | 0.042 % | 4.0e-4 | 18 | 5.2e-4 |
+| 1e-5 | 119.5 | 9992 | 9734 | 97.4 | 3.997 | 258 | 12 % | 1.9e-3 | 8 | 1.9e-4 |
+| 1e-4 | 40 | 9201 | 9029 | 98.1 | 3.938 | 172 | 0.3 % | 8.9e-4 | 799 | 3.2e-4 |
+| 1e-4 | 80 | 9839 | 9668 | 98.3 | 3.950 | 171 | 0.038 % | 4.2e-4 | 161 | 6.8e-4 |
+| 1e-4 | 119.5 | 9965 | 9722 | 97.6 | 3.960 | 243 | 8.9 % | 7.7e-4 | 35 | 5.3e-4 |
+| 1e-3 | 40 | 8387 | 5846 | 69.7 | 4.012 | 2541 | 21 % | 4.0e-4 | 1613 | 5.7e-4 |
+| 1e-3 | 80 | 9319 | 6647 | 71.3 | 4.003 | 2672 | 9.8 % | 2.8e-4 | 681 | 9.0e-4 |
+| 1e-3 | 119.5 | 9772 | 7355 | 75.3 | 4.020 | 2417 | 6.4 % | 4.0e-4 | 228 | 5.0e-4 |
+
+At A − A\* = 1e-3 fewer than 90 % of the partnered cells are in band, so the rows are undecided. At least a tenth of
+their cells have a ratio of 2.15 or less, near first order. The cause was not looked for.
+
+### 10.4 Against each candidate
+
+**No static solution of V.** A static solution has the same smallest r on every ingoing ray and the same M(r) on every
+slice (§1). Both fail between the slices at x⁺ = 40, 80 and 119.5, by these relative differences at the finest h:
+
+| c | A − A\* | smallest r | M at equal r |
+|---|---|---|---|
+| −1.5 | 1e-5 | 0.77 | 2.7e3 |
+| −1.5 | 1e-4 | 0.75 | 2.3e3 |
+| −1.5 | 1e-3 | 0.73 | 1.3e3 |
+| −1 | 1e-5 | 0.74 | 1.1e4 |
+| −1 | 1e-4 | 0.73 | 1.1e4 |
+| −1 | 1e-3 | 0.71 | 2.7e3 |
+
+So no static solution of V matches, in closed form or not, [BF06]'s family at another throat b (c′ = cb²) included.
+This does not use the order check, so it holds at A − A\* = 1e-3 too.
+
+**Schwarzschild, Schwarzschild-de Sitter, family b.** d is 1.00 for the first two and at least 0.998 for family b,
+wherever it is a number.
+
+**#269's exact family** is not the late state:
+
+- At L fitted from M (L = 1), no β brings the smallest r within 100 % on 9 to 12 of the 12 columns. Over every L and β
+  the largest difference is at least 1.
+- φ along the slices differs from that family's ±√2 arccos(r_min/r) by 1.88 to 2.12 rad. This uses no fitted constant.
+- With K free on the slices the fit takes K = 0.022 to 0.026, against −2c/π = 0.955 (c = −1.5) and 0.637 (c = −1), and
+  the smallest r is still off by 8.8 to 12 %.
+- λ = r cos(φ/√2) is constant along a column in that family. At c = −1.5, A − A\* = 1e-4 it runs from 1.001 to 39, 97
+  and 154 along the three slices.
+
+### 10.5 What the state does
+
+**The smallest r on a column moves outward.** From x⁺ = 100 to 119.5 it grows by 0.699 to 0.702 per unit x⁺ in all six
+runs.
+
+| c | A − A\* | x⁺ = 6 | 10 | 20 | 40 | 60 | 80 | 100 | 119.5 |
+|---|---|---|---|---|---|---|---|---|---|
+| −1.5 | 1e-5 | 1.06 | 1.07 | 3.53 | 16.20 | 29.87 | 43.73 | 57.67 | 71.31 |
+| −1.5 | 1e-4 | 1.06 | 1.21 | 5.38 | 18.43 | 32.14 | 46.02 | 59.97 | 73.61 |
+| −1.5 | 1e-3 | 1.14 | 1.99 | 7.39 | 20.66 | 34.41 | 48.30 | 62.26 | 75.91 |
+| −1 | 1e-5 | 1.01 | 1.18 | 5.90 | 19.32 | 33.17 | 47.14 | 61.15 | 74.84 |
+| −1 | 1e-4 | 1.05 | 1.82 | 7.54 | 21.08 | 34.95 | 48.93 | 62.95 | 76.64 |
+| −1 | 1e-3 | 1.38 | 3.00 | 9.22 | 22.84 | 36.73 | 50.71 | 64.74 | 78.43 |
+
+**At small x⁻ a slice still follows the member.** M stays within 1e-3 of the member's M(r) up to these x⁻ (r there):
+
+| c | A − A\* | x⁺ = 40 | x⁺ = 80 | x⁺ = 119.5 |
+|---|---|---|---|---|
+| −1.5 | 1e-5 | 9.00 (20.6) | 9.93 (47.6) | 10.34 (75.0) |
+| −1.5 | 1e-4 | 5.82 (22.7) | 6.68 (49.9) | 7.07 (77.3) |
+| −1.5 | 1e-3 | 2.64 (24.9) | 3.44 (52.2) | 3.81 (79.5) |
+| −1 | 1e-5 | 6.88 (23.0) | 7.55 (50.4) | 7.86 (77.9) |
+| −1 | 1e-4 | 4.39 (24.7) | 5.02 (52.2) | 5.32 (79.7) |
+| −1 | 1e-3 | 1.88 (26.4) | 2.48 (54.0) | 2.77 (81.5) |
+
+**Then M leaves the member and grows as r³.** At c = −1.5, A − A\* = 1e-4:
+
+- At x⁻ = 2 the slices have r₊ = 0.69 to 0.70, r₋ within 0.1 % of −r₊, and 2M/r at most 0.027.
+- r₋ changes sign at the column's smallest r: x⁻ = 13.7, 14.1 and 14.3 on the three slices. At c = −1 it is x⁻ = 10.7,
+  10.9 and 11.1.
+- At x⁻ = 25, q = −2.793, −2.980, −2.9999 against −V/3 = −2.838, −2.986, −3.0000, and φ is −1.81, −2.10, −2.218
+  against −π/√2 = −2.221.
+
+So the region behind the smallest r approaches de Sitter at large x⁻. It is not one Schwarzschild-de Sitter spacetime:
+the M₀ fitted to M = M₀ + (V/3)r³/2 there is −1.6e5 to −6.4e7 and differs between slices.
+
+**#217's diagonal stays before the smallest r.** Its events sit here at x⁻ = 8.73 to 8.75 (c = −1.5) and 7.89 (c = −1),
+with r = 3.8, 8.1, 12.8 and M = 0.448, 0.385, 0.362 at t = 20, 30, 40 (c = −1.5, A − A\* = 1e-4), as in §9 with
+h = 0.005. This x⁻ settles while #217's x⁻ = t/√2 keeps growing. The slices have r₋ = −0.66 to −0.69 at x⁻ = 8 to 9.
+So #217's r₋ → −5e-10 is its own x⁻ compressing, not r₋ vanishing in the geometry.
+
+### 10.6 What this does not show
+
+- Nothing after x⁺ = 119.5 or x⁻ = 25.
+- At c = −1 above r = 6.2 the numbers rest on self-convergence. No planted truth reaches large r at late x⁺.
+- R1 is not met. The reorder comparison is an estimate of the rounding, not a bound.
+- Three slices are undecided.
+- Below ρ_h the data are a continuation that #217's solution does not fix. Two continuations were compared (K3).
+
+Not done: compensated sums in the kernel, and whether the low-x⁻ residual then converges at the finest pairs; a planted
+check at large r and late x⁺ at c = −1.
+
+### 10.7 Cost
+
+One core of the Raspberry Pi 5. Development runs are not counted.
+
+| stage | wall time |
+|---|---|
+| pilot | 3.1 h |
+| controls and planted | 0.12 h |
+| runs | 10.0 h |
+| record | 0.64 h |
+| reorder | 0.25 h |
+| gauge | 0.15 h |
+| total | 14.2 h |
