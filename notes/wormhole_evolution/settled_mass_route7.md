@@ -272,3 +272,32 @@ because PA24 then uses ALL23's coefficients, which miss U3 by 7.19e-5. An outcom
 1. *A tuned route at leverage above 1 in the seventeen-point design.* What: tune three members at γ₁ = 0.09, 0.105, 0.12 (leverage above 1 at every speed for γ₁ ≥ 0.10 in the output's post hoc table) on one stored pulse (e.g. (5.0, 0.7) or (4.5, 1.0)) at h = 0.02, write the rule first, freeze V3X, V3 and the triples as here, run at h = 0.01 and 0.005. Why: this issue could not test the one thing it asked for. Acceptance: each member within 6e-5 or the residuals reported with the leverage in both designs; a check that the target is reachable (all three stall) before the run. Needs new tuning. Depends on: this note.
 2. *Where V3 fails, by speed rather than leverage.* What: on the stored held-out members (N, X, Y, #342's, #320's and U: 18 points), regress |M − V3| on ṙ_th' and γ₁ separately, with a planted case first; V3 holds at leverage 1.94 (#320) and misses at 2.2 (X). No run. Acceptance: a stated quantity orders the 18 misses better than the leverage's Spearman +0.48, fixed before it is evaluated, or the note says none was found.
 3. *The same six runs on the Mac.* What: the coordinator reruns U1 to U3 at both h on the machine that wrote the stored runs and compares M with this machine's to 1e-6; the cross-platform difference of M in REP5 is 7.9e-8. Why: it measures the platform part of the roundoff realization on the new route, where ALL24's margin is 1.4e-6.
+
+## Coordinator's review (#333)
+
+Read: the saved design (raw `DESIGN.md`, 18:54 UTC), the freeze and the route (`FROZEN.json` 18:59, sha256 c45b52f6…, `ROUTE.json`
+19:00), stage 2, the results and the diff. The 90 run files are dated 19:01 to 19:09, after all three. The files are those the
+task names.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`), into raw
+`I333-negative-mass-sprite1/mac_review` (`run_review.sh` there), 70 s: `analyze --part=record` exit 1, without `--rn`, so
+without the second-realization block. The check list equals the record's except FRZ and FRZ7, and the residual lines are equal.
+`--mutate=swap_triples` exits 2 (differs), as on the sprite.
+
+Remarks.
+- **The issue's test was not run.** No stored h = 0.02 tuning reaches leverage 1 in the seventeen-point design: the highest is
+  0.385. The issue's 0.17, 1.19, 1.85 for (5.0, 1.0) are leverages in #295's fifteen-point design, and the coordinator's brief
+  repeated the issue's wording without checking that. The fallback rule was written before it was applied. The route it
+  chose, (2.5, 0.25), is a weak test (leverage at most 0.386). Its third member's speed is above the fourteen's fitted range.
+- **FRZ and FRZ7 each pass only on the machine that wrote their reference.** FRZ, #295's refit from the stored points against
+  its Mac-made coefficients, fails on the sprite (1.8e-8) and passes on the Mac (3.4e-11). FRZ7, the triples recomputed against
+  the sprite-made `FROZEN.json`, passes on the sprite and fails on the Mac: V3X differs by at most 6.3e-8. Both stay failed
+  where they fail. The predictions move by about 1e-8, against the 6e-5 bar. REP5 (a bit-for-bit reproduction of #305's X2,
+  M within 7.9e-8) is the same platform difference.
+- **ALL23's miss at U3** (+7.19e-5) is larger than both the h change (4.5e-6) and the second realization (at most 5.5e-7).
+  ALL24's pass there has a margin of 1.4e-6, smaller than the h change.
+- **The script is not portable as written:** it reads `FROZEN.json`, `ROUTE.json` and `DESIGN.md` from `~/out333`, the
+  sprite's path. The rerun linked `~/out333` to the raw folder. Not changed here.
+
+Status: every number is *numerical evidence*. Over the 15 (member, predictor) pairs the issue's acceptance is met by reporting,
+and the leverage criterion is not met.
