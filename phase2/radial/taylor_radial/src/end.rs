@@ -324,8 +324,12 @@ pub fn gate_star(cfg: &bvp::StarCfg, r: &cont::FamRow, thr: f64) -> (bool, Strin
     let (g3, ng, sign_eq, max_rel, own, err) = match (d1, d2, d2m) {
         (Ok((a, m1)), Ok((b, m2)), Ok((c, _))) => {
             let (sign_eq, max_rel) = cmp(&a, &c);
+            let mut b = b;
+            if crate::mutate::on("gate_dsign") {
+                b[0].1 = -b[0].1;
+            }
             let (own_sign, own_rel) = cmp(&a, &b);
-            let g3 = sign_eq && max_rel <= 1e-12;
+            let g3 = own_sign && sign_eq && max_rel <= 1e-12;
             if !g3 {
                 let col = |f: &dyn Fn(usize) -> f64| (0..a.len()).map(|i| format!("\"{:e}\"", f(i))).collect::<Vec<_>>().join(",");
                 dump = format!(
@@ -336,7 +340,7 @@ pub fn gate_star(cfg: &bvp::StarCfg, r: &cont::FamRow, thr: f64) -> (bool, Strin
                     col(&|i| c[i].1)
                 );
             }
-            (g3, a.len(), sign_eq, max_rel, format!("{{\"signs_equal\":{},\"max_rel\":{:e},\"r_m1\":{},\"r_m2\":{}}}", own_sign, own_rel, m1, m2), String::new())
+            (g3, a.len(), sign_eq, max_rel, format!("{{\"signs_equal\":{},\"max_rel\":{:e},\"r_m1\":{},\"r_m2\":{},\"r_m_common\":{}}}", own_sign, own_rel, m1, m2, m1), String::new())
         }
         (a, b, c) => (false, 0, false, f64::NAN, "null".to_string(), format!("{:?} {:?} {:?}", a.err(), b.err(), c.err())),
     };

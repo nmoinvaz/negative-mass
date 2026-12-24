@@ -317,7 +317,7 @@ fn star_size(info: &bvp::StarInfo) -> (f64, f64) {
 
 /// The row of a star solved at a stated alpha_c, and (alphas in `modes`) the roots of D on the declared grid and a 4 x denser one,
 /// and (alphas in `zvar`) the lowest root under the variants of the method
-fn row_handler(cfg: &bvp::StarCfg, modes: &[f64], zvar: &[f64], ungated: bool, gate: bool, grid_lo: bool, r: &cont::FamRow) {
+fn row_handler(cfg: &bvp::StarCfg, modes: &[f64], zvar: &[f64], ungated: bool, gate: bool, grid_lo: bool, alt: bool, r: &cont::FamRow) {
     let (mx, rs) = star_size(&r.info);
     println!(
         "{{\"cmd\":\"row\",\"alpha_c\":{},\"omega\":\"{}\",\"N\":\"{}\",\"M\":\"{}\",\"k\":{:e},\"max2mr\":{:.6},\"rs\":{:.4},\"nodes\":{},\"r_t\":{:.2},\"fnorm\":{:e}}}",
@@ -361,12 +361,38 @@ fn row_handler(cfg: &bvp::StarCfg, modes: &[f64], zvar: &[f64], ungated: bool, g
         }
     };
     let t_prep = t1.elapsed().as_secs_f64();
+    let r_m = prep.radial::<DD>(30, 1.232595164407831e-30).r_m;
     let (roots, ch, ng, wall) = family::scan_dd(&prep, 30, 1.232595164407831e-30, 1.0, 24, 32, 0.2);
-    println!("{{\"cmd\":\"mroots\",\"alpha_c\":{},\"grid\":\"base\",\"ngrid\":{},\"sign_changes\":{},\"roots\":{:?},\"thr\":{:e},\"r_far\":{:.1},\"t_prep\":{:.1},\"wall\":{:.1},\"ungated\":{},\"star_fnorm\":{:e}}}", r.alpha_c, ng, ch, roots, thr, prep.r_far, t_prep, wall, ungated, sf);
+    println!("{{\"cmd\":\"mroots\",\"alpha_c\":{},\"r_m\":{},\"grid\":\"base\",\"ngrid\":{},\"sign_changes\":{},\"roots\":{:?},\"thr\":{:e},\"r_far\":{:.1},\"t_prep\":{:.1},\"wall\":{:.1},\"ungated\":{},\"star_fnorm\":{:e}}}", r.alpha_c, r_m, ng, ch, roots, thr, prep.r_far, t_prep, wall, ungated, sf);
     if is_mode {
         let pos_lo = if grid_lo && 0.2 * thr < 1e-7 { 1e-7f64.min(1e-3 * thr) } else { 1e-7 };
         let (roots, ch, ng, wall) = family::scan_dd_from(&prep, 30, 1.232595164407831e-30, 1.0, 96, 128, 0.2, pos_lo);
-        println!("{{\"cmd\":\"mroots\",\"alpha_c\":{},\"grid\":\"dense\",\"ngrid\":{},\"sign_changes\":{},\"roots\":{:?},\"thr\":{:e},\"wall\":{:.1},\"ungated\":{},\"star_fnorm\":{:e}}}", r.alpha_c, ng, ch, roots, thr, wall, ungated, sf);
+        println!("{{\"cmd\":\"mroots\",\"alpha_c\":{},\"r_m\":{},\"grid\":\"dense\",\"ngrid\":{},\"sign_changes\":{},\"roots\":{:?},\"thr\":{:e},\"wall\":{:.1},\"ungated\":{},\"star_fnorm\":{:e}}}", r.alpha_c, r_m, ng, ch, roots, thr, wall, ungated, sf);
+    }
+    if alt && gate {
+        let mut cfg2 = cfg.clone();
+        cfg2.tail = 60.0;
+        cfg2.dmax = 6.0;
+        match bvp::solve_z(&cfg2, &r.info.profile(), r.info.alpha_c, None, false) {
+            Ok(s2) => {
+                let mut i2 = s2.info();
+                i2.converged = true;
+                match family::prepare(&cfg2, i2, 0.0, 0.995 * thr) {
+                    Ok(p2) => {
+                        let r_m2 = p2.radial::<DD>(30, 1.232595164407831e-30).r_m;
+                        let (roots, ch, ng, wall) = family::scan_dd(&p2, 30, 1.232595164407831e-30, 1.0, 24, 32, 0.2);
+                        println!("{{\"cmd\":\"mroots\",\"alpha_c\":{},\"layout\":\"second\",\"r_m\":{},\"grid\":\"base\",\"ngrid\":{},\"sign_changes\":{},\"roots\":{:?},\"wall\":{:.1}}}", r.alpha_c, r_m2, ng, ch, roots, wall);
+                        if is_mode {
+                            let pos_lo = if grid_lo && 0.2 * thr < 1e-7 { 1e-7f64.min(1e-3 * thr) } else { 1e-7 };
+                            let (roots, ch, ng, wall) = family::scan_dd_from(&p2, 30, 1.232595164407831e-30, 1.0, 96, 128, 0.2, pos_lo);
+                            println!("{{\"cmd\":\"mroots\",\"alpha_c\":{},\"layout\":\"second\",\"r_m\":{},\"grid\":\"dense\",\"ngrid\":{},\"sign_changes\":{},\"roots\":{:?},\"wall\":{:.1}}}", r.alpha_c, r_m2, ng, ch, roots, wall);
+                        }
+                    }
+                    Err(e) => println!("{{\"cmd\":\"mroots_error\",\"alpha_c\":{},\"layout\":\"second\",\"err\":\"{}\"}}", r.alpha_c, e),
+                }
+            }
+            Err(e) => println!("{{\"cmd\":\"mroots_error\",\"alpha_c\":{},\"layout\":\"second\",\"err\":\"{}\"}}", r.alpha_c, e.chars().take(120).collect::<String>()),
+        }
     }
     if is_z {
         let mut variant = |name: &str, order: usize, tol: f64, scale: f64, p: &family::Prepared| {
@@ -439,8 +465,8 @@ fn cmd_arc(a: &Args) {
     let dir_mut = mutate::on("arcfold");
     let cfg2 = cfg.clone();
     let ungated = a.u("ungated", 0) > 0;
-    let (gate, grid_lo) = (a.s("gate", "") == "star", a.u("grid_lo", 0) > 0);
-    let mut on_row = |r: &cont::FamRow| row_handler(&cfg2, &modes, &zvar, ungated, gate, grid_lo, r);
+    let (gate, grid_lo, alt) = (a.s("gate", "") == "star", a.u("grid_lo", 0) > 0, a.u("alt", 0) > 0);
+    let mut on_row = |r: &cont::FamRow| row_handler(&cfg2, &modes, &zvar, ungated, gate, grid_lo, alt, r);
     let res = cont::follow_family(&cfg, &info, &targets, alpha_stop, a.u("chunk", 10), a.f("ds", 0.05), a.f("ds_max", 5.0), a.u("verbose", 0) > 0, &mut track, &mut logs, dir_mut, &mut on_row);
     for l in &logs {
         println!("{{\"cmd\":\"arc_chunk\",\"chunk\":{},\"points\":{},\"refused\":{},\"stalled\":{},\"alpha_end\":{},\"omega_end\":{:.10},\"folds\":{:?},\"t\":{:.1}}}", l.chunk, l.points, l.refused, l.stalled, l.alpha_end, l.omega_end, l.folds, l.t);
@@ -472,8 +498,8 @@ fn cmd_step(a: &Args) {
     println!("{{\"cmd\":\"step_start\",\"alpha_c\":{},\"omega\":{},\"t\":{:.1}}}", info.alpha_c.to_f64(), info.omega.to_f64(), t0.elapsed().as_secs_f64());
     let cfg2 = cfg.clone();
     let ungated = a.u("ungated", 0) > 0;
-    let (gate, grid_lo) = (a.s("gate", "") == "star", a.u("grid_lo", 0) > 0);
-    let mut on_row = |r: &cont::FamRow| row_handler(&cfg2, &modes, &zvar, ungated, gate, grid_lo, r);
+    let (gate, grid_lo, alt) = (a.s("gate", "") == "star", a.u("grid_lo", 0) > 0, a.u("alt", 0) > 0);
+    let mut on_row = |r: &cont::FamRow| row_handler(&cfg2, &modes, &zvar, ungated, gate, grid_lo, alt, r);
     let mut log = cont::StepLog::default();
     log.ckpt_dir = Some(a.s("ckpt", "").to_string()).filter(|s| !s.is_empty());
     log.ckpt_from = a.f("ckpt_from", 0.0);
