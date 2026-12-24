@@ -227,3 +227,28 @@ the three blind members are one route; the window-maximum reading of the rms is 
 
 `fitq_rms.py` (commands `analyze`, `mutations`; `--mutate=`, `--baseline=`, `--raw=`), `fitq_rms_output.txt` (output of record, exit 1: ACC-TRAIN, BLIND and ACC-24 fail as declared), this note. Raw: negative-mass-raw `I319-negative-mass-sprite2`
 (`README.md`, `DESIGN.md` (the design as saved before #313 was read), `dev/` (the scratch scripts, development logs and the first mutation runs), `analyze_record.log`, `mutations_record.log` and exit codes).
+
+## Coordinator's review (#319)
+
+Read: the saved design (raw `DESIGN.md`, 16:00:18 UTC, sha256 6859205b…, before `I313-mac` was added to the sprite's clone,
+which the brief held back for that purpose), the results, the disclosures and the diff. The files are those the task names.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`), on the full negative-mass-raw checkout,
+into raw `I319-negative-mass-sprite2/mac_review` (`run_review.sh` there), 81 s:
+
+- `analyze`: exit 1, the same 20 checks with the same verdicts (ACC-TRAIN, BLIND, ACC-24 gating; B0, ACC-25, PH-#320, PH-#342
+  post hoc). The output equals the record except the raw path and two planted readings at roundoff (PLR 2.5e-8, PLRD 8.8e-8,
+  against 2.2e-8 and 5.2e-8).
+- `analyze --mutate=no_gamma`: the fire set equals the sprite's.
+
+Remarks.
+- The answer is negative and the blind held. The frozen form misses #313's members by 3.92, 2.24 and 2.81, and the in-sample
+  failure (17 of 21 within 1.5) was declared in the design before the blind read.
+- The form was chosen from about sixteen candidates by leave-one-out on the 21. The note says so; the in-sample factors are
+  not a test.
+- The speed-versus-mismatch split, where training routes follow |ṙ_th|γ₁ and the later routes the profile mismatch S, is post
+  hoc and a lead only.
+- FITQ is read two ways in the record: the window maximum (#305, #313, here) and the value interpolated at t_dep (#320). They
+  differ by up to 59 %. This is reported and not ruled here; the follow-up fixes one reading.
+
+Status: *numerical evidence*; the split is a *conjecture*.
