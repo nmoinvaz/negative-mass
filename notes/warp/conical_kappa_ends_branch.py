@@ -58,9 +58,10 @@ def main(argv):
             hop = re.search(r"^root hop: rank (\d) to (\d), distance below the crossing (\S+) to (\S+) d0", t, re.M)
             end = re.search(r"^end (\S+ \S+): .*? accepted (\d+), rejected (\d+)", t, re.M)
             below = re.search(r"^end below the crossing by (\S+)", t, re.M)
+            nch = re.search(r"^rank of the followed root among the three: changes at (\d+)", t, re.M)
             if not end:
                 continue
-            print(f"| {os.path.basename(p)[:-4]} | " + (f"rank {hop[1]} to {hop[2]} at {hop[3]} to {hop[4]}" if hop else "none") +
+            print(f"| {os.path.basename(p)[:-4]} | " + (f"rank {hop[1]} to {hop[2]} at {hop[3]} to {hop[4]}" if hop else "none" if nch and nch[1] == "0" else f"{nch[1] if nch else '?'} rank change(s), location not recorded") +
                   f" | {end[1]}, {below[1] if below else '?'} below, {end[2]} accepted, {end[3]} rejected |")
     return 0
 
