@@ -8,6 +8,7 @@ V Y_b = V R J(rho(Pi)) (c2 = 0 on the horizon) and V Y_inf = c2 V R (1 - J / I0)
     planted_yinf.py check  [--only=..] [--mutate=NAME] [--cache=DIR]    constraint checks of the data before evolution (C-series), readings of the evolved data (A-series); exit 1 when one fails
     planted_yinf.py warm [--cache=DIR] [--items=inf,b] [--hl=..]        evolve the data at the h of #322 and store the readouts
     planted_yinf.py table [--cache=DIR]                  the numbers of the note
+    planted_yinf.py dump DIR [--cache=DIR]               graph_data.json and the Richardson series of the three items
     planted_yinf.py mutations DIR PREFIX                 fired sets of the stored logs DIR/PREFIX<name>.log against the declared ones
 
 Data. In the ingoing chart ds^2 = -F dv^2 + 2 G dv drho + r^2 dOmega^2, phi = sqrt2 arctan rho (#269), a mode e^{kappa v} (dr, dF, dG) = (Y, f, g)(rho) with dphi = 0 is built from Y by the
@@ -831,6 +832,42 @@ def run_table():
     return 0
 
 
+def run_dump(outdir):
+    """DIR/graph_data.json (the readings behind the graph) and DIR/series_<item>.npz (Richardson series Y_rem / R at the four Pi, h = 0.000625, 0.0003125, thinned to <= 4000 points)."""
+    import json
+    os.makedirs(outdir, exist_ok=True)
+    cf = rm.closed_form()
+    rhos = [rm.rho_R(p)[0] for p in PIS]
+    grid = [-0.45 + 0.01 * i for i in range(int(round((1.5 + 0.45) / 0.01)) + 1)]
+    out = dict(pis=list(PIS), rho=rhos, h=list(HL), amp=AMP, I0=cf["I0"], curve=dict(rho=grid, J=[cf["J"](r) for r in grid]), items={}, wall={})
+    for kind in ("ref", "b", "inf"):
+        runs = planted_series(kind)
+        out["wall"][kind] = [float(r[0]["wall"]) for r in runs]
+        npz = {}
+        for k in range(len(PIS_ALL)):
+            j, V, w = rm.rich_series(runs[1][2][k], runs[2][2][k])
+            st = max(1, len(V) // 4000)
+            npz[f"V_{k}"], npz[f"w_{k}"] = V[::st], w[::st]
+        np.savez_compressed(os.path.join(outdir, f"series_{kind}.npz"), Pis=np.array(PIS_ALL), **npz)
+        if kind == "ref":
+            continue
+        c2, c2_1 = rm.rich(runs[1][1][1], runs[2][1][1]), rm.rich(runs[0][1][1], runs[1][1][1])
+        norm = c2 if kind == "inf" else AMP
+        norm1 = c2_1 if kind == "inf" else AMP
+        rows = []
+        for k in range(len(PIS)):
+            an = rm.analyse(runs, k)
+            pred = rm.Q_pred(rhos[k]) if kind == "inf" else J_pred(rhos[k])
+            fits = raw_fits(runs, k)
+            errs = [abs(f[0] / (r[1][1] if kind == "inf" else AMP) - pred) for f, r in zip(fits, runs)]
+            rows.append(dict(pi=PIS[k], rho=rhos[k], value=an["R2"]["a"] / norm, pair=an["R1"]["a"] / norm1, pred=pred, err_h=errs, b=an["R2"]["b"] / norm, alpha=an["R2"]["alpha"]))
+        out["items"][kind] = dict(c1=rm.rich(runs[1][1][0], runs[2][1][0]), c2=c2 if kind == "inf" else rm.rich(runs[1][1][1], runs[2][1][1]), rows=rows)
+    with open(os.path.join(outdir, "graph_data.json"), "w") as fh:
+        json.dump(out, fh, indent=1)
+    print(f"dump: {outdir}")
+    return 0
+
+
 def run_mutations(raw, prefix):
     bad = 0
     for name in KNOWN:
@@ -868,6 +905,8 @@ if __name__ == "__main__":
         sys.exit(run_warm())
     if cmd == "table":
         sys.exit(run_table())
+    if cmd == "dump":
+        sys.exit(run_dump([a for a in _ARGV[1:] if not a.startswith("--")][1]))
     if cmd == "mutations":
         pos = [a for a in _ARGV[1:] if not a.startswith("--")]
         sys.exit(run_mutations(pos[1], pos[2]))
