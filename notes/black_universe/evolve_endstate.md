@@ -289,9 +289,12 @@ with h. At x⁺ = 2.5 it is about 5e-4 in M, against 4e-5 between h = 0.005 and 
 columns and a cubic in x⁺, for the ray and for ln M. The h comparison of 8.3 stays linear. With the cubic the median
 ratios are 3.999 and 3.994.
 
-**P5 still fails** on its criterion (raw `logs/controls_p5_cubic.log`). About half of the finest run's cells have no
-partner at equal r − min r, because r levels off past the minimum on #269's rays and the level moves with h. Of the
-cells with a partner, 3111 of 3217 (x⁺ = 2.5) and 2904 of 2993 (x⁺ = 2.75) are in band. Asked on #241. No row is read
+**P5 still fails** on its criterion (raw `logs/controls_p5_cubic.log`, `dev/dev42_p5out.out`, `dev/dev43_p5reach.out`).
+About half of the finest run's cells have no partner at equal r − min r. Past the minimum r levels off on #269's rays,
+at a value that rises fast with x⁺. The cubic's lowest column is 0.02 to 0.04 below the ray and reaches only 82 to 87 %
+of its r − min r there. All unpartnered cells but 23 (x⁺ = 2.5) and 22 (2.75) lie above that. Of the cells with a
+partner, 3111 of 3217 and 2904 of 2993 are in band. The others are within 0.15 % of min r, where the match in
+r − min r is ill-conditioned, and their M at h = 0.005 and 0.0025 agrees to 2.4e-5. Asked on #241. No row is read
 until it is ruled.
 
 **Column labels.** A column labelled X is made of the cells that end at x⁺ = X, so its values are at X − h/2. The
