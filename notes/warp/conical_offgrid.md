@@ -561,3 +561,23 @@ so 126 records at both tolerances to the end would take 35 h, over the 24 h of 1
 | rtol 1e-14 to the first crossing, (a) | not known before the 1e-12 pass | at most 716 s | at most 0.2 h per record |
 
 The controls of 12.2 and 12.6 pass on the module of `06ac388` (`controls_06ac388.log`, exit 0, 0 failing).
+
+### 12.9 Second amendment to 12.4: the crate's order, from 100 d₀ (2026-12-24, ruling of the coordinator; code at `bdc0e88`)
+
+12.4 started the crate's `walkstate` at order 30 from the state the run took (a few d₀ below the crossing). It returned `NonFinite` or `not applicable` on 49 of the 123 records with a stored start. The amendment, declared before the pass:
+
+- *Order k.* The largest order ≤ 27 whose first step from 100 d₀ is finite at the hardest record (the smallest d₀: (1.5, 1e8), d₀ = 2.2e-27). The crate's own `taylor_coeffs`, `step_size` and `horner` give a non-finite first step at
+  every order from 18 to 30 and a finite one at 17 and below (the crate's `taylor_shift` panics below 6). **k = 17** (step 1 of `conical_kappa_ends_order.py`, `order_step1.log`).
+- *Order 17 against order 30*, at the start the run used, on the 74 records where order 30 ran: the crate's a3→0 is within 1e-9 of the continuation's end on 74 of 74 at both orders, and the largest difference of order 17's end from order 30's
+  stored end is 6.2e-10 (0.6 of the bar). Order 30 reproduces its stored ends exactly.
+- *The crate's mutations at both orders* on the same 74 starts (records the check fails on): `plant-locator` 68 at order 30 and 73 at order 17; `n-drift` 74 and 74; `eq-coeff` **0 and 0**. `series-coeff` and
+  `match-sign` do not act in `walkstate`. The largest shift of the end under `eq-coeff` is 1.3e-10 at order 30 and 6.3e-10 at order 17, below the bar of 1e-9, so the check cannot see that mutation at these starts. What it does to N, and whether the
+  check sees it anywhere, is in `conical_kappa_ends_eqcoeff.py`.
+- *The pass.* The check at order 17 from the stored state 100 d₀ below the crossing (`crate_in["starts"]["100"]`) on every record with an a3→0 end of the run of record and a stored start (123 of 126; the other 3 have no check). A record is *checked*
+  when the crate's a3→0 is within 1e-9 max(1, η_e) of the continuation's end, the start abscissa is placeable (ulp(x₀) ≤ 1e-3 of the 100 d₀ distance below the crossing, so that the start state is not rounded away) and the end is farther below the crossing than the bar
+  (otherwise any value near the crossing agrees). The others are `agrees, start not placeable`, `agrees, end inside the bar` or `fails: <outcome>`, and have **no independent check**: they are reported as "agreement of the two DP5 tolerances only, no independent check".
+- *Gate.* If more than 13 records, with the 3 without an a3→0 end, have no independent check after the pass, the count is posted and no result is written until the coordinator rules.
+
+From `notes/warp`, with the crate and `conical_kappa_ends_range` built (`cargo build --release --manifest-path conical_kappa_ends_range/Cargo.toml`):
+
+    python3 conical_kappa_ends_order.py <rows_a>.jsonl,<rows_b>.jsonl > conical_kappa_ends_order_output.txt
