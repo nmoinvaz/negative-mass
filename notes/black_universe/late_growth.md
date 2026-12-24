@@ -249,3 +249,28 @@ late_growth.py mutations DIR PREFIX                                             
 
 `--only=T0` selects T0a. `late_growth_output.txt` is `repro`, `check`, `table` and `mutations` of the runs of record (negative-mass-raw `I279-negative-mass-sprite1/runs`, cache `cache/`), in that order, with the exit codes of the 11 mutated runs. The mutated runs use `--hs=0.005,0.0025,0.00125` and the cached cases the mutation does not touch.
 `check` exits 0 when all controls pass and class R decays, 1 when a control or gated check fails, 3 when only the class R decay is not met as worded.
+
+## Coordinator's review (#279)
+
+Read: the saved design (`DESIGN.md` in raw, saved before the first `warm`), the development record, the answer and the diff. The
+files are those the task names.
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, numba 0.68.1, one thread each, `nice -n 10`), from a fresh
+cache, into raw `I279-negative-mass-sprite1/mac_review` (`run_review.sh` there runs it): `warm` of the five items at the four h
+(5 processes, 3 min 46 s wall), then `check` and `check --hs=0.005,0.0025,0.00125 --mutate=t_unit`.
+
+- `check`: 13 pass and R2b NOT MET, exit 3, as on the sprite. The lines of A1 (rate 0.6366203, |rate − κ| = 5.182e-7), A2,
+  P1, P2, R1, R2a and R2b (b = −1.5100e-3) are equal character for character. T1, T3, T4, T5 and P3 differ in the last printed
+  digit or at the roundoff floor (T3 4.081e-6 against 4.082e-6; T5's Richardson 3.403e-9 against 3.404e-9; T1, T4, P3 at
+  1e-12 to 1e-17).
+- `t_unit` fails A1 (rate 0.450) and P1, the declared set.
+
+Remarks.
+- R2a's ratio rule lost its upper bound after the first pilot (development record). The "no growth" verdict rests on the size
+  bar (|a| ≤ 1e-4 of G's at the finest h; 2.8e-6), not on the ratio, and R1 keeps the two-sided rule. Accepted as disclosed.
+- A2 reproduces #322's late profile to 2e-7 here, against 4.3e-4 in #322. The window (V to 3.4·10⁵ against 24) and the explicit
+  b and d terms make the difference; it is the same result.
+- Class R's constant is the V-independent part #322 found for #248's class R, with the same profile f₀. Where its size comes
+  from is #335's question, now with this datum added. Whether it decays after t = 20 is not shown.
+
+Status: *numerical evidence*. Acceptance 1 met, acceptance 2 not met as worded, acceptance 3 met.
