@@ -59,7 +59,7 @@ ORDER_H = {-1.0: 0.01}                        # a third h for the order of a ver
 ORDER = (2.0 ** 1.75, 2.0 ** 2.25)            # #39's band for the ratio of differences
 BANDS = ((0.0, 8.0), (8.0, 14.0), (14.0, 20.0), (20.0, 25.0))
 CONT_JUMP = 1.0                             # cont_jump: a jump of this times delta-hat(rho_h) behind rho_h
-MUTATIONS = dict(Kpot="S1", yext="K0", shift="K1", nolnk="K2", cont_jump="K3", gauge217="R0", Vp_sign="R1", pot101="P1", b1="P2", beta0="P3", match_x="P4", order1="P5", noguard="V1")
+MUTATIONS = dict(Kpot="S1", yext="K0", shift="K1", nolnk="K2", cont_jump="K3", gauge217="R0", Vp_sign="R1", pot101="P1", b1="P2", beta0="P3", match_x="P4", order1="P5", noguard="V1", unknown_inf="V1")
 
 ARGS = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
 MUT = ARGS.get("mutate")
@@ -398,10 +398,21 @@ def columns(out, wants):
     return [Column(out, by[round(w, 4)]) for w in wants]
 
 
+# a difference of inf is known to be at least 1 (the two differ); nan is one that could not be taken
+def unknown():
+    return math.inf if mut("unknown_inf") else math.nan
+
+
+def largest(values):
+    """the largest of the differences; nan when one of them is"""
+    values = list(values)
+    return math.nan if any(math.isnan(v) for v in values) else max(values)
+
+
 def minimax(M, base, g):
-    """min over p of max |M/(base + p g) - 1|, for M > 0; (inf, nan) when no p gives a value below 1"""
-    if not np.all(M > 0):
-        return math.inf, math.nan
+    """min over p of max |M/(base + p g) - 1|, for M > 0; (inf, nan) when no p gives a value below 1, (unknown, nan) when no fit can be made"""
+    if not (len(M) and np.isfinite(M).all() and np.isfinite(base).all() and np.isfinite(g).all() and np.all(M > 0)):
+        return unknown(), math.nan
 
     def fit(d):
         lo, hi = M / (1 + d) - base, M / (1 - d) - base
@@ -432,12 +443,17 @@ def m_b(mem, r, side, b):
 
 
 def rel(M, ref):
-    """max |M/ref - 1|; nan without a cell"""
+    """max |M/ref - 1|; inf where ref is 0 and M is not; nan without a cell; unknown for a value or a quotient that is not finite, and for 0/0"""
     if len(M) == 0:
         return math.nan
-    with np.errstate(divide="ignore", invalid="ignore"):
-        d = np.abs(M / ref - 1)
-    return float(np.max(d)) if np.isfinite(d).all() else math.inf
+    if not (np.isfinite(M).all() and np.isfinite(ref).all()):
+        return unknown()
+    zero = ref == 0
+    with np.errstate(over="ignore"):
+        d = np.abs(M[~zero] / ref[~zero] - 1)
+    if not (np.isfinite(d).all() and np.all(M[zero] != 0)):
+        return unknown()
+    return math.inf if zero.any() else float(np.max(d))
 
 
 def fit_b(mem, col):
@@ -457,11 +473,12 @@ def m_269(mem, r, side, lam, L):
 
 
 def fit_lam(cols, L, K):
-    """beta of min r = sqrt(L + beta e^{K v}), v = sqrt2 x+, by minimax over the columns: (max relative error, beta)"""
-    if not cols:
-        return math.inf, math.nan
+    """beta of min r = sqrt(L + beta e^{K v}), v = sqrt2 x+, by minimax over the columns: (max relative error, beta); (inf, nan) when no beta
+    gives a value below 1, (unknown, nan) when no fit can be made"""
     x = np.array([c.r_min for c in cols])
     e = np.exp(K * SQ2 * np.array([c.xp for c in cols]))
+    if not (cols and np.isfinite(x).all() and np.isfinite(e).all() and math.isfinite(L)):
+        return unknown(), math.nan
 
     def interval(d):
         a = np.max(((x / (1 + d)) ** 2 - L) / e)
@@ -488,7 +505,7 @@ def fit_K(cols, L):
     vals = [fit_lam(cols, L, K)[0] for K in grid]
     j = int(np.argmin(vals))
     if not math.isfinite(vals[j]):
-        return math.inf, math.nan
+        return vals[j], math.nan
     res = minimize_scalar(lambda K: min(fit_lam(cols, L, K)[0], 2.0), bounds=(grid[max(j - 1, 0)], grid[min(j + 1, len(grid) - 1)]),
                           method="bounded", options=dict(xatol=1e-10))
     return (float(res.fun), float(res.x)) if res.fun < vals[j] else (vals[j], float(grid[j]))
@@ -508,8 +525,10 @@ def fit_269(mem, slices, recorded):
     for c in slices:
         dM = rel(c.M, m_269(mem, c.r, c.side, c.r_min, L))
         dphi = float(np.max(np.abs(c.phi - c.side * SQ2 * np.arccos(np.minimum(c.r_min / c.r, 1.0)))))
+        if not math.isfinite(dphi):
+            dphi = unknown()
         lam2 = L + beta * math.exp(mem.K * SQ2 * c.xp) if math.isfinite(beta) else math.nan
-        dr = abs(c.r_min / math.sqrt(lam2) - 1) if lam2 > 0 else math.inf
+        dr = math.nan if math.isnan(lam2) else abs(c.r_min / math.sqrt(lam2) - 1) if lam2 > 0 else math.inf
         per.append((dM, dphi, dr))
     return dict(L=L, beta=beta, dM_all=dM_all, dlam=dlam, per=per, n=len(recorded))
 
@@ -523,7 +542,10 @@ def candidates(mem, slices, recorded):
         d["Schwarzschild"] = minimax(c.M, np.zeros_like(c.M), np.ones_like(c.M))
         d["Schwarzschild-de Sitter"] = minimax(c.M, -mem.c * c.r ** 3, np.ones_like(c.M))
         d["family b"] = fit_b(mem, c)
-        d["#269"] = (max([f269["dlam"]] + [v for p in f269["per"] for v in p[:2]]), f269["L"])
+        parts269 = [f269["dlam"]] + [v for p in f269["per"] for v in p[:2]]
+        if not math.isfinite(f269["dM_all"]):      # no L was fitted
+            parts269.append(f269["dM_all"])
+        d["#269"] = (largest(parts269), f269["L"])
         out.append(d)
     return out, f269
 
@@ -547,9 +569,9 @@ def ref_equal_r(a, b):
 
 
 def differs(a, ref, keep=None):
-    """max |M_a/ref - 1| over the cells with a reference, those in keep only if given; inf without a reference array, nan without a cell"""
+    """max |M_a/ref - 1| over the cells with a reference, those in keep only if given; unknown without a reference array, nan without a cell"""
     if ref is None:
-        return math.inf
+        return unknown()
     sel = np.isfinite(ref) if keep is None else np.isfinite(ref) & keep
     return rel(a.M[sel], ref[sel])
 
@@ -597,7 +619,7 @@ def on_ray(a, p, q, t):
     """max |M_a/M - 1| against that ray over every cell all three columns have, and the same over r - min r > 1e-4 min r only, which is shown and not used"""
     ref = ref_on_ray(a, p, q, t)
     if ref is None:
-        return math.inf, math.inf
+        return unknown(), unknown()
     worst = [math.nan, math.nan]
     for n, sel in enumerate((np.isfinite(ref), np.isfinite(ref) & (a.r - a.r_min > 1e-4 * a.r_min))):
         if sel.any():
@@ -680,7 +702,7 @@ def match(slices, rec, xmax):
 
     for a in slices:
         at = first[a.want]
-        m = dict(want=a.want, xa=a.xp, x=None, how="no bracket", dM=math.inf, dM_far=math.inf, same=at_equal_r(a, at), dr_same=a.r_min / at.r_min - 1,
+        m = dict(want=a.want, xa=a.xp, x=None, how="no bracket", dM=unknown(), dM_far=unknown(), same=at_equal_r(a, at), dr_same=a.r_min / at.r_min - 1,
                  ref=None, ref4=None)
         # the second column of b, for the first guess of the ray: below, or above where the one below has no minimum
         by = next((first[v] for v in (a.want - 0.5, a.want + 0.5) if v in first and first[v].inner), None)
@@ -1069,7 +1091,7 @@ def check_P3():
         fit = fit_269(mem, cols, cols)
         free = fit_K(cols, fit["L"])[1]
         dr, dM = static_test(cols)
-        ok &= max(lam) <= TOL and max(max(p) for p in fit["per"]) <= TOL and fit["dlam"] <= TOL and (dr > TOL or dM > TOL)
+        ok &= max(lam) <= TOL and largest(v for p in fit["per"] for v in p) <= TOL and fit["dlam"] <= TOL and (dr > TOL or dM > TOL)
         notes.append(f"h = {h:g}: min r against lambda {max(lam):.1e}; L = {fit['L']:.6f}, beta = {fit['beta']:.6f}; "
                      + ", ".join(f"(M {a:.1e}, phi {b:.1e}, min r {c:.1e})" for a, b, c in fit["per"]) + f"; static min r {dr:.1e}, M {dM:.1e}; K free {free:.5f} against {mem.K:.5f}")
     good, note = between_h((0.01, 0.005), both[0.01], recs[0.005], 3.0)
@@ -1276,9 +1298,50 @@ def check_V1():
              ("static: one h difference nan", static(far, nan, small), "not shown"), ("static: h difference inf", static(far, inf), "not shown"),
              ("d far, h difference small", row(small, far), "shown not to match"), ("d inf, h difference small", row(small, inf), "shown not to match"),
              ("d within TOL, h difference small", row(small, ok_d), "match"), ("static: d far, h differences small", static(far, small, small), "none")]
+
+    def ray(want, r, q):
+        """a column with f = 0, r- = 1 and r+ = q, so M = r (1 + 2 q) / 2"""
+        out = dict(cols=np.array([[r, 0 * r, 0 * r, q + 0 * r, 1 + 0 * r]]), want=[want], xp=[want], h=0.1)
+        return Column(out, 0)
+
+    def source(name, value, defined):
+        """one way a difference can come out as not finite, read as d with a small h difference"""
+        kind = "inf" if math.isinf(value) else "nan" if math.isnan(value) else f"{value:.2e}"
+        cases.append((name, f"{kind}, {row(small, value)}", "inf, shown not to match" if defined else "nan, undecided"))
+
+    pair, zero = np.array([1.0, 1.0]), np.array([0.0, 0.0])
+    dip, rising = np.array([5.0, 4, 3, 2, 1, 2, 3, 4, 5]), np.arange(1.0, 10.0)
+    good, bad = ray(1.0, dip, 0.1), ray(1.0, dip, -1.0)
+    source("rel: candidate value 0", rel(pair, np.array([1.0, 0.0])), True)
+    source("minimax: no parameter below 1", minimax(pair, zero, np.array([1.0, -1.0]))[0], True)
+    source("fit_lam: no beta below 1", fit_lam([ray(0.0, dip, 0.1), ray(100.0, dip, 0.1)], 0.0, 0.5)[0], True)
+    source("rel: quotient overflows", rel(np.array([1e300]), np.array([1e-300])), False)
+    source("rel: candidate value not finite", rel(pair, np.array([1.0, math.inf])), False)
+    source("rel: 0/0", rel(zero, zero), False)
+    source("minimax: M <= 0, no fit", minimax(np.array([-1.0, 1.0]), zero, pair)[0], False)
+    source("minimax: base not finite", minimax(pair, np.array([math.nan, 0.0]), pair)[0], False)
+    source("fit_lam: no column", fit_lam([], 0.0, 0.5)[0], False)
+    lost = ray(0.0, dip, 0.1)
+    lost.r_min = math.nan
+    source("fit_lam: min r not finite", fit_lam([lost], 0.0, 0.5)[0], False)
+    source("differs: no reference, M <= 0", at_equal_r(bad, good), False)
+    source("on_ray: no reference, M <= 0", on_ray(bad, good, good, 0.5)[0], False)
+    source("match: no ray found", match([good], lambda xs: dict(
+        cols=np.array([[dip if abs(x - 1.0) < 0.1 else rising, 0 * dip, 0 * dip, 0.1 + 0 * dip, 1 + 0 * dip] for x in xs]),
+        want=list(xs), xp=list(xs), h=0.1), 2.0)[0]["dM"], False)
+    mem = ep.Member(-1.0)
+    broken = ray(1.0, dip, 0.1)
+    broken.phi = np.where(np.arange(len(dip)) == 0, math.inf, 0.0)
+    source("#269: phi not finite", candidates(mem, [broken], [good])[0][0]["#269"][0], False)
+    source("#269: M <= 0, no L fitted", candidates(mem, [bad], [good])[0][0]["#269"][0], False)
+    source("#269: no column with a minimum", candidates(mem, [good], [])[0][0]["#269"][0], False)
+    dM = static_test([good, bad])[1]
+    cases.append(("static: no reference, M <= 0", static(dM, small), "not shown"))
+
     wrong = [f"{name}: {got}, not {want}" for name, got, want in cases if got != want]
     check("V1", "planted d and h differences through the verdict rules: a nan in either, or an inf h difference, shows neither a match "
-          "nor a non-match, and a finite h difference shows both", not wrong, f"{len(cases)} cases; " + ("all as planted" if not wrong else "; ".join(wrong)))
+          "nor a non-match, and a finite h difference shows both; d is inf only where a difference is known to be at least 1", not wrong,
+          f"{len(cases)} cases; " + ("all as planted" if not wrong else "; ".join(wrong)))
 
 
 CHECKS = dict(S1=check_S1, K0=check_K0, K1=check_K1, K2=check_K2, K3=check_K3, R0=check_R0, R1=check_R1, P1=check_P1, P2=check_P2, P3=check_P3, P4=check_P4,
@@ -1301,7 +1364,7 @@ def verdicts(c, dA, outs):
         for label, cs in (("slices", sl), ("all columns", rec)):
             err, K = fit_K(cs, f269["L"])
             say(f"    with K free on {label}: " + (f"K = {K:.5f} against -2c/pi = {mem.K:.5f}, min r {fmt(err)}"
-                                                if math.isfinite(err) else "no K and beta bring the min r error below 1"))
+                                                if math.isfinite(err) else "no K and beta bring the min r error below 1" if math.isinf(err) else "not fitted"))
         for col, d, (dM, dphi, dr) in zip(sl, cand, f269["per"]):
             say(f"    x+ = {col.want:g}: " + ", ".join(f"{k} {fmt(v[0])} ({v[1]:.6g})" for k, v in d.items())
                 + f"; #269 parts M {fmt(dM)}, phi {fmt(dphi)}, min r {fmt(dr)}")
@@ -1480,8 +1543,8 @@ def xinterp():
         show(f"P1, c = {c:g}, h = {hs[0]:g} against {hs[1]:g}, r <= {rmax:g}", a, match(a, recs[hs[1]], 9.0))
     a = columns(case(-1.0, 0.02, 1e-4), SLICES)
     show("stored slices, c = -1, A - A* = 1e-4: h = 0.02 (a) against h = 0.01 (b)", a, match(a, recorder(-1.0, 0.01, 1e-4), XP))
-    say(f"the linear and cubic references differ by at most {max(worst):.2e}: "
-        + ("above 1e-4, so the h comparison takes the cubic" if not max(worst) <= 1e-4 else "not above 1e-4, so the h comparison stays linear"))
+    say(f"the linear and cubic references differ by at most {largest(worst):.2e}: "
+        + ("above 1e-4, so the h comparison takes the cubic" if not largest(worst) <= 1e-4 else "not above 1e-4, so the h comparison stays linear"))
 
 
 def gauge():
