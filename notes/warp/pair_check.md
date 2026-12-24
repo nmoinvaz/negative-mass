@@ -194,15 +194,21 @@ while the one-minute load average is below 18, else 1, at `nice -n 19`.
 
 ### Commands
 
-From `notes/warp` of the worktree, with the raw clone `~/Source/negative-mass-raw` beside it:
+From `notes/warp` of the worktree, with the raw clone `~/Source/negative-mass-raw` beside it. The default invocation runs the
+plants, the 14 traced points with the state scan, and the 13 controls (each in its own process), and exits 1 if a check fails
+or a control does not fire on its declared set:
 
 ```
 uv run --no-project --python ~/Source/negative-mass-venv314/bin/python --with gmpy2==2.3.2 --with mpmath==1.3.0 \
-  --with sympy --with numpy python pair_check.py --raw=../../../negative-mass-raw/I307-dh170 > pair_check_output.txt
+  --with sympy --with numpy python pair_check.py --raw=../../../negative-mass-raw/I307-dh170 --jobs=2 \
+  --dump=../../../negative-mass-raw/I307-dh170/run --graph=pair_check.svg > pair_check_output.txt
 ```
 
-`--mutate=NAME`, `--only=check,...`, `--points=name,...`, `--no-controls` (skip the mutation processes), `--no-scan`
-(skip the state scan), `--graph`.
+`--mutate=NAME` (one control, all of its checks), `--controls-only`, `--no-controls`, `--only=check,...`,
+`--points=name,...` (`none` for no points), `--plants=name,...` (`none`), `--no-scan`, `--jobs=N`, `--dump=DIR`,
+`--graph=FILE`, `--from=pair_check.json` (the tables and the graph from a dump). The stages of the run of record are also run
+alone, in this order, before the full invocation: `--points=none --no-controls` (the plants), `--controls-only`, `--points=p1.5_1e4_dd,p1.5_1e4_qd
+--plants=none --no-controls` (the pilot).
 
 ## Results
 
