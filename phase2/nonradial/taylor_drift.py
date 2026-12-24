@@ -1223,6 +1223,481 @@ def run_planes(args):
                 fp.write(json.dumps(rec) + "\n")
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# #271: the floor A (gamma / 1000)^2 of scipy's D at (5, 6000) and (6, 12000)
+#     floor-cplanes   the crate's D and planes at r_m for one (l, gamma, ensemble), once
+#     floor-run       one realization (extra chunks e) of an ensemble on the exact-J system: D, the signed gap's input, the planes against the crate's
+#     floor-check     the controls (planted ensembles, the stored #196 data) and the checks on the realizations, each with a --mutate=
+# ---------------------------------------------------------------------------------------------------------------
+FL = dict(
+    CELLS=[(5, 6000.0), (6, 12000.0)], N=8, FACTOR=3.0, NSTD=3.0, EXPO=2.0, ANCHOR_G=1000.0,
+    A={"base": 1.5e-10, "phi": 4.4e-10, "tol": 1.5e-10},                  # #196's A at gamma = 1000 (rtol 1e-13 planes); the rtol 1e-12 ensemble uses base's
+    A_TOL=0.1,                                                            # the declared A within 10% of eps_Y / sin(theta_min) recomputed from the I196 files
+    ENS={"base": ("base", 1e-10, "base"), "phi": ("phi", 1e-10, "phi"), "tol": ("base", 1e-12, "tol")},   # name: (scipy variant, rtol, crate row variant)
+    MIN_N=4, ATOL=1e-14, IDD_BAR=1e-6, REF_BAR=1e-20, CJ_RMS_ULP=10.0, CJ_MAX_ULP=100.0,
+    STAT_TABLE={(1000.0, "base", 1e-10, 1e-14): ("-1.2e-10", "3.0e-10"), (1000.0, "base", 1e-13, 1e-14): ("+8.2e-11", "1.6e-10"),
+                (1000.0, "base", 1e-13, 1e-17): ("-3.4e-11", "3.5e-10"), (1000.0, "phi", 1e-10, 1e-14): ("-4.7e-10", "6.5e-10"),
+                (1000.0, "phi", 1e-13, 1e-14): ("+3.0e-10", "5.8e-10"), (1000.0, "phi", 1e-13, 1e-17): ("+2.3e-10", "5.1e-10"),
+                (3000.0, "base", 1e-10, 1e-14): ("-6.1e-10", "2.9e-09"), (3000.0, "base", 1e-13, 1e-14): ("-1.3e-09", "4.6e-10"),
+                (3000.0, "base", 1e-13, 1e-17): ("-1.6e-09", "6.1e-10")},   # taylor_drift.md, "The exact-J ensembles" (mean, std), 2 digits
+)
+FMUT = None
+
+
+def fl_pred(g, name, mutated=True):
+    """A (gamma / 1000)^2; the same A at every l"""
+    expo = 1.0 if (mutated and FMUT == "gamma_exp1") else FL["EXPO"]
+    return FL["A"][name] * (g / FL["ANCHOR_G"]) ** expo
+
+
+def fl_stats(gaps):
+    x = np.asarray(gaps, dtype=float)
+    return dict(n=len(x), mean=float(x.mean()), std=float(x.std(ddof=0 if FMUT == "stat_ddof0" else 1)), rms=float(np.sqrt(np.mean(x ** 2))))
+
+
+def fl_within(x, ref):
+    """x / ref in [1 / factor, factor]"""
+    f = 10.0 if FMUT == "factor10" else FL["FACTOR"]
+    r = x / ref
+    return r, (1.0 / f <= r <= f)
+
+
+def fl_zscore(v, mean, std):
+    n = 10.0 if FMUT == "nstd10" else FL["NSTD"]
+    z = (v - mean) / std
+    return z, abs(z) <= n
+
+
+def fl_raw_ref(crate_dir, l, name, g):
+    import mpmath as mp
+    mp.mp.dps = 60
+    fn = os.path.join(crate_dir, f"rows_l{l}_dd.jsonl")
+    for line in open(fn):
+        if line.startswith("{"):
+            o = json.loads(line)
+            if o["cmd"] == "row" and o["lane"] == "dd" and o["variant"] == name and o["gamma"] == g:
+                return mp.mpf(o["d"])
+    raise KeyError((l, name, g))
+
+
+def fl_stored_114(raw, l, g):
+    """#114's stored scipy D at (l, g) from I114-win: {'base': D, 'tol': D, 'phi': D}"""
+    out = {}
+    names = {v[0]: k for k, v in STORED.items()}
+    for line in open(os.path.join(raw, "I114-win", f"convergence_l{l}_w0.7603.partial.csv")):
+        if line.startswith("["):
+            k, gg, v, _ = json.loads(line)
+            if gg == g and isinstance(v, float) and k in names:
+                out[names[k]] = v
+    return out
+
+
+def fl_anchor(raw):
+    """from the I196 files: per ensemble name, the median eps_Y and the median smallest sine of the four chunk grids at (5, 1000), rtol 1e-13, and A = their ratio"""
+    out = {}
+    base = os.path.join(raw, "I196-mac", "jsonl")
+    src = {"base": ("planes_CF.jsonl", 1000.0), "phi": ("planes_1000phi.jsonl", 1000.0)}
+    if FMUT == "anchor_shift":
+        src = {"base": ("planes_3000.jsonl", 3000.0), "phi": ("planes_1000phi.jsonl", 1000.0)}
+    for name, (fn, g) in src.items():
+        rs = [json.loads(l) for l in open(os.path.join(base, fn)) if l.startswith("{")]
+        rs = [r for r in rs if r["plant"] == "crate_j" and r["gamma"] == g and r["variant"] == name]
+        ey, sm = float(np.median([r["eps_y"] for r in rs])), float(np.median([min(r["sines"]) for r in rs]))
+        out[name] = dict(eps=ey, sin=sm, A=ey / sm, g=g, n=len(rs))
+    out["tol"] = out["base"]
+    return out
+
+
+def fl_i196_ensemble(raw, g, v, rtol, atol):
+    """the 8 signed gaps of #196's CJE at (5, g, v, rtol, atol), against the crate's dd D of I196-mac"""
+    import mpmath as mp
+    mp.mp.dps = 60
+    d = os.path.join(raw, "I196-mac", "jsonl")
+    ref = fl_raw_ref(d, 5, v, g)
+    recs = {}
+    for line in open(os.path.join(d, "scipy_CJE.jsonl")):
+        if line.startswith("{"):
+            o = json.loads(line)
+            if o["status"] == "done" and (o["gamma"], o["variant"], o["rtol"], o["atol"]) == (g, v, rtol, atol):
+                recs[o["extra_chunks"]] = o
+    return [float(mp.mpf(recs[e]["D"]) / ref - 1) for e in sorted(recs)], [recs[e] for e in sorted(recs)]
+
+
+def fl_planted(anchor, scale=1.0, cells=None):
+    """planted ensembles with the answer known: for each (l, gamma, name) the 8 signed gaps scale * A (gamma/1000)^2 * z, z a fixed vector of
+    mean 0 and rms 1 (so the rms is exactly scale * prediction), eps_Y and sin(theta_min) at their predicted values with 5% spread"""
+    z = np.random.default_rng(271).standard_normal(FL["N"])
+    z = z - z.mean()
+    z = z / np.sqrt(np.mean(z ** 2))
+    out = {}
+    for (l, g) in (cells or FL["CELLS"]):
+        for name in FL["ENS"]:
+            an = anchor[name]
+            out[(l, g, name)] = dict(gaps=list(scale * fl_pred(g, name, False) * z), eps=list(an["eps"] * (g / FL["ANCHOR_G"]) * (1 + 0.05 * z)),
+                                     sin=list(an["sin"] * (FL["ANCHOR_G"] / g) * (1 + 0.05 * z)), stored=None, n_distinct=FL["N"])
+    return out
+
+
+def fl_checks(ens, anchor, prefix, planted_stored_z=None):
+    """the checks PRED, STORED, EPS, SIN on {(l, g, name): dict(gaps, eps, sin, stored)}; returns the rows for the table"""
+    rows = []
+    for key in sorted(ens):
+        l, g, name = key
+        e = ens[key]
+        st = fl_stats(e["gaps"])
+        pr = fl_pred(g, name)
+        ratio, ok_pred = fl_within(st["rms"], pr)
+        row = dict(key=key, st=st, pred=pr, ratio=ratio, ok_pred=ok_pred, gaps=list(e["gaps"]), eps_all=list(e.get("eps") or []))
+        if e.get("stored") is not None:
+            z, ok_s = fl_zscore(e["stored"], st["mean"], st["std"])
+            row.update(stored=e["stored"], z=z, ok_stored=ok_s, z_pred=e["stored"] / pr)
+        em = float(np.median(e["eps"])) if e.get("eps") else None
+        sm = float(np.median(e["sin"])) if e.get("sin") else None
+        if em is not None and name in anchor:
+            ep = anchor[name]["eps"] * ((1.0 if FMUT == "epsy_const" else g / FL["ANCHOR_G"]))
+            row.update(eps=em, eps_pred=ep, eps_ratio=fl_within(em, ep)[0], ok_eps=fl_within(em, ep)[1])
+            sp = anchor[name]["sin"] * (1.0 if FMUT == "sin_nogamma" else FL["ANCHOR_G"] / g)
+            row.update(sin=sm, sin_pred=sp, sin_ratio=fl_within(sm, sp)[0], ok_sin=fl_within(sm, sp)[1])
+        rows.append(row)
+    return rows
+
+
+def fl_verdict_rows(rows):
+    """the rows that get a verdict: ensembles of at least MIN_N realizations (A1: no verdict below 4); the others are listed"""
+    k = 1 if FMUT == "min_n1" else FL["MIN_N"]
+    return [r for r in rows if r["st"]["n"] >= k], [r["key"] for r in rows if r["st"]["n"] < k]
+
+
+def fl_complete(counts, distinct):
+    """every ensemble has FL N realizations and they are pairwise different"""
+    n = FL["N"]
+    bad = {k: (c, distinct[k]) for k, c in counts.items() if c - (1 if FMUT == "drop_real" else 0) < n}
+    dup = {k: v for k, v in distinct.items() if v - (1 if FMUT == "dup_real" else 0) < counts[k]}
+    return bad, dup
+
+
+def fl_idd(recs):
+    """|D| = product of the three sines of the principal angles between the planes (the planes are orthonormal): worst relative difference"""
+    w = 0.0
+    for r in recs:
+        s = list(r["sines"])
+        if FMUT == "idd_drop":
+            s = sorted(s)[1:]
+        w = max(w, abs(abs(r["D"]) / float(np.prod(s)) - 1.0))
+    return w
+
+
+def fl_load(d):
+    """{(l, gamma, name): {e: record}} of the floor_*.jsonl files in d"""
+    import glob
+    out = {}
+    for fn in sorted(glob.glob(os.path.join(d, "floor_*.jsonl"))):
+        for line in open(fn):
+            if line.startswith("{"):
+                o = json.loads(line)
+                if o.get("status") == "done":
+                    out.setdefault((o["l"], o["gamma"], o["name"]), {})[o["extra_chunks"]] = o
+    return out
+
+
+def fl_real(dat, raw, crate_dir):
+    """the realizations as planted-like ensembles: gaps against the crate's dd row of the same variant, eps_Y, smallest sines, #114's stored gap"""
+    import mpmath as mp
+    mp.mp.dps = 60
+    out = {}
+    for (l, g, name), recs in sorted(dat.items()):
+        ref = fl_raw_ref(crate_dir, l, FL["ENS"][name][2], g)
+        es = sorted(recs)
+        gaps = [float(mp.mpf(recs[e]["D"]) / ref - 1) for e in es]
+        e = dict(gaps=gaps, eps=[recs[e]["eps_y"] for e in es], sin=[min(recs[e]["sines"]) for e in es], stored=None,
+                 n_distinct=len({recs[e]["D"] for e in es}), recs=[recs[e] for e in es])
+        if (l, g) in FL["CELLS"]:
+            st114 = fl_stored_114(raw, l, g)
+            if name in st114:
+                e["stored"] = float(mp.mpf(st114[name]) / ref - 1)
+        out[(l, g, name)] = e
+    return out
+
+
+def fl_print_rows(rows):
+    for r in rows:
+        l, g, name = r["key"]
+        s = r["st"]
+        line = (f"  ({l}, {g:g}, {name}) n={s['n']} mean {fmt(s['mean'])} std {fmt(s['std'])} rms {fmt(s['rms'])} pred {fmt(r['pred'])} rms/pred {r['ratio']:.2f}")
+        if "stored" in r:
+            line += f" | #114 stored gap {r['stored']:+.3e} z {r['z']:+.2f} (stored / pred {r['z_pred']:+.2f})"
+        if "eps" in r:
+            line += f" | median eps_Y {fmt(r['eps'])} (pred {fmt(r['eps_pred'])}, {r['eps_ratio']:.2f}) sin_min {fmt(r['sin'])} (pred {fmt(r['sin_pred'])}, {r['sin_ratio']:.2f})"
+        print(line)
+        if "gaps" in r:
+            print("    signed gaps: " + " ".join(f"{x:+.3e}" for x in r["gaps"]) + " | eps_Y: " + " ".join(f"{x:.2e}" for x in r["eps_all"]))
+
+
+def check_CJ_l(steps, jt, l, gammas):
+    """check_CJ at l and the gammas given (J = J0 + s^2 J1: the table is exact in s^2, the gammas are the cells')"""
+    import mpmath as mp
+    import taylor_polar as TP
+    mp.mp.dps = 60
+    f = TP.mp_J()
+    cj = CrateJ(jt)
+    cj.shift_end = FMUT == "cj_shift"
+    radii = CRIT["CS_RADII"]
+    sv = TP.star_values(TP.star_kw(), radii)
+    LL = l * (l + 1)
+    import background as B
+    e_tab = []
+    for g in gammas:
+        for r in radii:
+            o = sv[r]
+            Jm, _ = f(mp.mpf(r), mp.mpf(o["alpha"]), mp.mpf(o["a"]), mp.mpf(o["phi0"]), mp.mpf(o["u"]), mp.mpf(OMEGA), mp.mpf(EPS), mp.mpf(g), mp.mpf(LL), mp.mpf(B.LAM), mp.mpf(B.MU))
+            Jt = cj.J(r, g)
+            for i in range(6):
+                for j in range(6):
+                    if Jm[i, j] != 0:
+                        e_tab.append(float(abs(mp.mpf(float(Jt[i, j])) - Jm[i, j]) / abs(Jm[i, j])) / 2.0 ** -53)
+    e_tab = np.array(e_tab)
+    rms, mx = float(np.sqrt(np.mean(e_tab ** 2))), float(e_tab.max())
+    report(f"CJ{l}", rms <= FL["CJ_RMS_ULP"] and mx <= FL["CJ_MAX_ULP"],
+           f"the crate's l = {l} J tables in f64 against the generated J at 60 digits on the exact star, {e_tab.size} entries (12 radii, gamma {', '.join(f'{g:g}' for g in gammas)}): "
+           f"rms {rms:.2f} ulp, max {mx:.1f} ulp (bars {FL['CJ_RMS_ULP']:g}, {FL['CJ_MAX_ULP']:g})")
+
+
+def crate_planes_full(l, gamma, variant):
+    """crate_planes plus the crate's D row (string) of the same call"""
+    import subprocess
+    import taylor_polar as TP
+    args = [TP.BIN, "rows", f"l={l}", "lane=dd", f"variants={variant}", f"gammas={gamma!r}", "planes=1"] + [f"{k}={v}" for k, v in TP.star_kw().items()]
+    p = subprocess.run(["nice", "-n", "10"] + args, capture_output=True, text=True, env=dict(os.environ, RAYON_NUM_THREADS="2"), cwd=HERE)
+    if p.returncode:
+        raise RuntimeError(p.stderr[-400:])
+    d, pl = None, None
+    for line in p.stdout.splitlines():
+        if line.startswith("{"):
+            o = json.loads(line)
+            if o["cmd"] == "row":
+                d = o["d"]
+            if o["cmd"] == "planes":
+                pl = o
+    if d is None or pl is None:
+        raise RuntimeError("no row or planes line")
+    return d, pl["y"], pl["z"]
+
+
+def fl_cp_path(d, l, g, name):
+    return os.path.join(d, f"cplanes_l{l}_g{g:g}_{name}.json")
+
+
+def run_floor_cplanes(args):
+    t = time.time()
+    d, y, z = crate_planes_full(args.l, args.gamma, FL["ENS"][args.name][2])
+    with open(fl_cp_path(args.out_dir, args.l, args.gamma, args.name), "w") as fp:
+        json.dump(dict(l=args.l, gamma=args.gamma, name=args.name, d=d, y=y, z=z, wall=time.time() - t, host=os.uname().nodename), fp)
+    print(f"cplanes ({args.l}, {args.gamma:g}, {args.name}): D {d}  {time.time() - t:.0f} s", flush=True)
+
+
+def run_floor(args):
+    """one realization: the exact-J system (crate star, M_ext, J tables), rtol of the ensemble, atol 1e-14, chunk grid of PolarProblem's plus e"""
+    out = os.path.join(args.out_dir, f"floor_l{args.l}_g{args.gamma:g}_{args.name}_e{args.extra_chunks}.jsonl")
+    if os.path.exists(out):
+        print("exists", out)
+        return
+    variant, rtol, _ = FL["ENS"][args.name]
+    cp = json.load(open(fl_cp_path(args.out_dir, args.l, args.gamma, args.name)))
+    f = lambda m: np.array([[float(x) for x in c] for c in m]).T
+    yc, zc = f(cp["y"]), f(cp["z"])
+    mc, Sc, _, _ = split_exterior(zc)
+    signal.signal(signal.SIGALRM, _alarm)
+    rec = dict(l=args.l, gamma=args.gamma, name=args.name, variant=variant, rtol=rtol, atol=FL["ATOL"], extra_chunks=args.extra_chunks, plant="crate_j",
+               host=os.uname().nodename, load=os.getloadavg()[0], crate_D=cp["d"])
+    t0 = time.time()
+    try:
+        signal.alarm(int(args.max_seconds))
+        pp = build(args.l, variant, "crate_j", rtol, args.steps, FL["ATOL"], args.extra_chunks, None, 0.0, 0, 0.0)
+        t1 = time.time()
+        D = pp.D(args.gamma)
+        signal.alarm(0)
+        ys, zs = pp.planes
+        ms, Ss, _, _ = split_exterior(zs)
+        rec.update(status="done", D=float(D), sines=pp.sines(), rm=float(pp.rm), eps_y=sin_max(ys, yc), eps_z=sin_max(zs, zc),
+                   eps_metric=float(abs(np.sqrt(max(0.0, 1.0 - (ms @ mc) ** 2)))), eps_scalar=sin_max(Ss, Sc), wall=time.time() - t1, t_setup=t1 - t0)
+    except Stopped:
+        rec.update(status="stopped", wall=time.time() - t0, note=f"not finished in {args.max_seconds} s")
+    print(json.dumps(rec), flush=True)
+    with open(out, "w") as fp:
+        fp.write(json.dumps(rec) + "\n")
+
+
+def run_floor_check(args):
+    global FMUT
+    FMUT = args.mutate
+    import mpmath as mp
+    mp.mp.dps = 60
+    raw, crate_dir = args.raw, args.crate_dir or os.path.join(args.raw, "I187-mac", "jsonl")
+    only = set(args.only.split(",")) if args.only else None
+    want = lambda n: only is None or n in only
+    anchor = fl_anchor(raw)
+    print("ANCHOR (I196, five-digit): " + "; ".join(f"{n}: eps_Y {a['eps']:.3e} sin_min {a['sin']:.3e} A {a['A']:.3e} (n {a['n']}, gamma {a['g']:g})" for n, a in anchor.items() if n != "tol"))
+    # controls: nothing here reads a realization of the cells
+    if want("C_ANCHOR"):
+        worst = max(abs(anchor[n]["A"] / FL["A"][n] - 1.0) for n in ("base", "phi"))
+        report("C_ANCHOR", worst <= FL["A_TOL"], f"the declared A (1.5e-10, 4.4e-10) against eps_Y / sin(theta_min) recomputed from the I196 planes files: worst {worst:.1%} (bar {FL['A_TOL']:.0%})")
+    if want("C_STAT"):
+        bad, rows = [], []
+        for key, (m_exp, s_exp) in FL["STAT_TABLE"].items():
+            gp, _ = fl_i196_ensemble(raw, *key)
+            st = fl_stats(gp)
+            for what, v, exp in (("mean", st["mean"], m_exp), ("std", st["std"], s_exp)):
+                unit = 10.0 ** (int(exp.split("e")[1]) - 1)       # one unit of the note's last printed digit
+                if abs(v - float(exp)) > unit:
+                    bad.append((key, what, f"{v:.3e}", exp))
+                elif abs(v - float(exp)) > 0.5 * unit:
+                    rows.append(f"{key[:2]} rtol {key[2]:g} {what} {v:.3e} against the note's {exp} (rounding)")
+        report("C_STAT", not bad, "the mean and std of the stored I196 CJE ensembles reproduce the 9 pairs of taylor_drift.md within one unit of the note's last digit" + (f"; differ: {bad}" if bad else "")
+               + (f"; beyond half a unit: {'; '.join(rows)}" if rows else ""))
+    if want("C_PRED"):
+        pl = fl_planted(anchor)
+        rows = fl_checks(pl, anchor, "PL")
+        ok_pass = all(r["ok_pred"] for r in rows)
+        wrong = {}
+        for sc in (1.0 / 6.0, 4.0, 1.0 / 4.0):
+            wrong[sc] = [r["ok_pred"] for r in fl_checks(fl_planted(anchor, scale=sc), anchor, "PL")]
+        det = all(not any(v) for v in wrong.values())
+        edge = {}
+        for sc in (2.9, 1 / 2.9, 3.1, 1 / 3.1):
+            edge[sc] = [r["ok_pred"] for r in fl_checks(fl_planted(anchor, scale=sc, cells=[FL["CELLS"][0]]), anchor, "PL")]
+        edge_ok = all(all(edge[s]) for s in (2.9, 1 / 2.9)) and all(not any(edge[s]) for s in (3.1, 1 / 3.1))
+        short = fl_planted(anchor, scale=4.0, cells=[FL["CELLS"][0]])
+        for k in short:
+            short[k]["gaps"] = short[k]["gaps"][:3]
+        vr, nov = fl_verdict_rows(fl_checks(short, anchor, "PL"))
+        short_ok = (not vr) and len(nov) == len(short)
+        report("C_PRED", ok_pass and short_ok and det and edge_ok, f"planted ensembles (rms = scale x prediction): scale 1 passes all {len(rows)} rows ({ok_pass}); scales 1/6 (linear in gamma), 4 and 1/4 are all rejected ({det}); "
+               f"the edge scales 2.9 and 1/2.9 pass, 3.1 and 1/3.1 fail ({edge_ok}); an ensemble of 3 realizations at scale 4 gets no verdict ({short_ok})")
+        # the test's power over the exponent: the rms window [1/3, 3] x A (gamma/1000)^p
+        for (l, g) in FL["CELLS"]:
+            w = math.log(FL["FACTOR"]) / math.log(g / FL["ANCHOR_G"])
+            print(f"  power: at gamma = {g:g} a rms from a different exponent p passes while |p - 2| <= {w:.2f}")
+    if want("C_STORED"):
+        z = np.random.default_rng(271).standard_normal(FL["N"])
+        z = z - z.mean()
+        z = z / np.sqrt(np.mean(z ** 2))
+        res = {}
+        for zs in (0.0, 2.9, -2.9, 3.1, -3.1):
+            m, s = 1e-9, 1e-8
+            res[zs] = fl_zscore(m + zs * s, m, s)[1]
+        ok = res[0.0] and res[2.9] and res[-2.9] and (not res[3.1]) and (not res[-3.1])
+        report("C_STORED", ok, f"a planted stored value at z = 0, +2.9, -2.9 within 3 std ({res[0.0]}, {res[2.9]}, {res[-2.9]}), at +3.1, -3.1 beyond ({not res[3.1]}, {not res[-3.1]})")
+    if want("C_SCALE"):
+        pl = fl_planted(anchor)
+        rows = fl_checks(pl, anchor, "PL")
+        ok_p = all(r["ok_eps"] and r["ok_sin"] for r in rows)
+        lin = fl_checks(fl_planted(anchor), anchor, "PL")
+        bad = fl_planted(anchor)
+        for k in bad:
+            bad[k]["eps"] = [x / 6.0 for x in bad[k]["eps"]]
+            bad[k]["sin"] = [x * 6.0 for x in bad[k]["sin"]]
+        rows_bad = fl_checks(bad, anchor, "PL")
+        det = all((not r["ok_eps"]) and (not r["ok_sin"]) for r in rows_bad)
+        report("C_SCALE", ok_p and det, f"planted eps_Y and sin(theta_min) at the predicted scaling pass EPS and SIN in all {len(rows)} rows ({ok_p}); planted eps_Y / 6 and sin x 6 are rejected ({det})")
+    if want("C_COMPLETE"):
+        cnt = {k: FL["N"] for k in fl_planted(anchor)}
+        dis = dict(cnt)
+        bad, dup = fl_complete(cnt, dis)
+        report("C_COMPLETE", not bad and not dup, f"a synthetic complete set ({len(cnt)} ensembles of {FL['N']} distinct realizations) is complete" + (f"; short {bad}, repeated {dup}" if bad or dup else ""))
+    if want("C_IDD"):
+        _, recs = fl_i196_ensemble(raw, 1000.0, "base", 1e-10, 1e-14)
+        _, recs3 = fl_i196_ensemble(raw, 3000.0, "base", 1e-10, 1e-14)
+        w = fl_idd(recs + recs3)
+        report("C_IDD", w <= FL["IDD_BAR"], f"|D| equals the product of the three sines on the {len(recs + recs3)} stored I196 CJE records at (5, 1000) and (5, 3000), rtol 1e-10: worst {w:.1e} (bar {FL['IDD_BAR']:.0e})")
+    if want("C_REF"):
+        worst, rows = 0.0, []
+        for (l, g) in FL["CELLS"]:
+            d = fl_raw_ref(crate_dir, l, "base", g)
+            if FMUT == "ref_tol":
+                alt = fl_raw_ref(crate_dir, l, "tol", g)
+            else:
+                alt = None
+                fn = os.path.join(crate_dir, f"rows_l{l}_dd_o24.jsonl")
+                for line in open(fn):
+                    if line.startswith("{"):
+                        o = json.loads(line)
+                        if o["cmd"] == "row" and o["variant"] == "o24" and o["gamma"] == g:
+                            alt = mp.mpf(o["d"])
+            e = float(abs(d / alt - 1))
+            worst = max(worst, e)
+            rows.append(f"({l}, {g:g}) {fmt(e)}")
+        report("C_REF", worst <= FL["REF_BAR"], f"the crate's dd D (order 30, tol 1.2e-30) against order 24 at 1e-22, I187-mac rows: worst {fmt(worst)} (bar {FL['REF_BAR']:.0e}); " + "; ".join(rows))
+    if want("C_CJ") and args.jtable5 and args.jtable6:
+        check_CJ_l(args.steps, args.jtable5, 5, [6000.0])
+        check_CJ_l(args.steps, args.jtable6, 6, [12000.0])
+    # real data
+    dat = fl_load(args.dir)
+    real = fl_real(dat, raw, crate_dir) if dat else {}
+    cells = {k: v for k, v in real.items() if (k[0], k[1]) in FL["CELLS"]}
+    if want("COMPLETE"):
+        need = {(l, g, n): FL["N"] for (l, g) in FL["CELLS"] for n in FL["ENS"]}
+        cnt = {k: len(dat.get(k, {})) for k in need}
+        dis = {k: (real[k]["n_distinct"] if k in real else 0) for k in need}
+        bad, dup = fl_complete(cnt, dis)
+        report("COMPLETE", not bad and not dup, f"{sum(cnt.values())} of {sum(need.values())} realizations present and finished: " + ", ".join(f"({k[0]}, {k[1]:g}, {k[2]}) {c}" for k, c in cnt.items())
+               + (f"; short {sorted(bad)}" if bad else "") + (f"; repeated D in {sorted(dup)}" if dup else ""))
+    if cells:
+        rows = fl_checks(cells, anchor, "R")
+        fl_print_rows(rows)
+        allrecs = [r for e in cells.values() for r in e["recs"]]
+        if want("IDD"):
+            w = fl_idd(allrecs)
+            report("IDD", w <= FL["IDD_BAR"], f"|D| equals the product of the three sines on all {len(allrecs)} realizations of the cells: worst {w:.1e} (bar {FL['IDD_BAR']:.0e})")
+        vrows, nov = fl_verdict_rows(rows)
+        if nov:
+            print(f"  no verdict (fewer than {FL['MIN_N']} realizations): " + ", ".join(f"({k[0]}, {k[1]:g}, {k[2]}) n={len(dat[k])}" for k in nov))
+        if want("PRED"):
+            bad = [r["key"] for r in vrows if not r["ok_pred"]]
+            report("PRED", (not bad) if vrows else None, "rms of the signed gap within a factor 3 of A (gamma / 1000)^2 in every ensemble with a verdict: " + "; ".join(f"({r['key'][0]}, {r['key'][1]:g}, {r['key'][2]}) {r['ratio']:.2f}" for r in vrows) + (f"; outside: {bad}" if bad else ""))
+        if want("STORED"):
+            sr = [r for r in vrows if "stored" in r]
+            bad = [r["key"] for r in sr if not r["ok_stored"]]
+            report("STORED", ((not bad) if sr else None), "#114's stored gap within 3 std of the ensemble mean: " + "; ".join(f"({r['key'][0]}, {r['key'][1]:g}, {r['key'][2]}) z {r['z']:+.2f}" for r in sr) + (f"; beyond: {bad}" if bad else ""))
+        if want("EPS"):
+            er = [r for r in vrows if "eps" in r and r["key"][2] != "tol"]
+            bad = [r["key"] for r in er if not r["ok_eps"]]
+            report("EPS", not bad, "median eps_Y within a factor 3 of eps_Y(1000) gamma / 1000: " + "; ".join(f"({r['key'][0]}, {r['key'][1]:g}, {r['key'][2]}) {r['eps_ratio']:.2f}" for r in er) + (f"; outside: {bad}" if bad else ""))
+        if want("SIN"):
+            er = [r for r in vrows if "sin" in r and r["key"][2] != "tol"]
+            bad = [r["key"] for r in er if not r["ok_sin"]]
+            report("SIN", not bad, "median smallest sine within a factor 3 of sin(1000) 1000 / gamma: " + "; ".join(f"({r['key'][0]}, {r['key'][1]:g}, {r['key'][2]}) {r['sin_ratio']:.2f}" for r in er) + (f"; outside: {bad}" if bad else ""))
+    if want("REPRO") and (5, 1000.0, "base") in real:
+        e = real[(5, 1000.0, "base")]
+        g196, _ = fl_i196_ensemble(raw, 1000.0, "base", 1e-10, 1e-14)
+        gh = [x * (10.0 if FMUT == "repro_scale" else 1.0) for x in e["gaps"]]
+        s1, s2 = fl_stats(gh), fl_stats(g196)
+        r_std, ok_std = fl_within(s1["std"], s2["std"])
+        zd = (s1["mean"] - s2["mean"]) / math.sqrt(s1["std"] ** 2 / s1["n"] + s2["std"] ** 2 / s2["n"])
+        ok_mean = abs(zd) <= FL["NSTD"]
+        r_eps, ok_eps = fl_within(float(np.median(e["eps"])), anchor["base"]["eps"])
+        report("REPRO", ok_std and ok_mean and ok_eps, f"(5, 1000, base, rtol 1e-10), {s1['n']} realizations here against #196's {s2['n']}: std {fmt(s1['std'])} against {fmt(s2['std'])} (ratio {r_std:.2f}), "
+               f"means {fmt(s1['mean'])} against {fmt(s2['mean'])} (z {zd:+.2f}), median eps_Y {fmt(np.median(e['eps']))} against {fmt(anchor['base']['eps'])} (rtol 1e-13 there; ratio {r_eps:.2f})")
+    # information, not a check: A recalibrated on the rms of #196's CJE at (5, 1000) and the same rtol
+    for n in ("base", "phi"):
+        gp, _ = fl_i196_ensemble(raw, 1000.0, n, 1e-10, 1e-14)
+        print(f"INFO A_rms({n}) = rms of #196's CJE at (5, 1000), rtol 1e-10 = {fmt(fl_stats(gp)['rms'])} (declared A {FL['A'][n]:.1e}); the same rule with it:" +
+              "".join(f" ({l}, {g:g}, {n}) {r['st']['rms'] / (fl_stats(gp)['rms'] * (g / 1000.0) ** 2):.2f}" for (l, g, nn), r in {k: dict(st=fl_stats(v['gaps'])) for k, v in cells.items()}.items() if nn == n))
+    for k in sorted(cells):
+        if k[2] != "tol" and len(cells[k]["gaps"]) >= FL["MIN_N"]:
+            print(f"INFO A_eff ({k[0]}, {k[1]:g}, {k[2]}) = median eps_Y / median sin_min / (gamma / 1000)^2 = "
+                  f"{np.median(cells[k]['eps']) / np.median(cells[k]['sin']) / (k[1] / 1000.0) ** 2:.2e} (declared A {FL['A'][k[2]]:.1e}; at (5, 1000) from #196 {anchor[k[2]]['A']:.2e})")
+    for n in ("base", "phi"):
+        if (5, 6000.0, n) in cells and len(cells[(5, 6000.0, n)]["gaps"]) >= FL["MIN_N"]:
+            gp, _ = fl_i196_ensemble(raw, 1000.0, n, 1e-10, 1e-14)
+            r1, r6 = fl_stats(gp)["rms"], fl_stats(cells[(5, 6000.0, n)]["gaps"])["rms"]
+            print(f"INFO exponent at l = 5, {n}: rms {fmt(r6)} at 6000 against {fmt(r1)} at 1000 (I196's CJE, rtol 1e-10): p = {math.log(r6 / r1) / math.log(6.0):.2f} (the rule's window is p = 2 +- 0.61 about A)")
+    npass = sum(1 for _, ok in RESULTS if ok is True)
+    nfail = [n for n, ok in RESULTS if ok is False]
+    nskip = [n for n, ok in RESULTS if ok is None]
+    print(f"SUMMARY: {npass} passed, {len(nfail)} failed{(' (' + ', '.join(nfail) + ')') if nfail else ''}, {len(nskip)} skipped of {len(RESULTS)}" + (f"  [mutation {FMUT}]" if FMUT else ""))
+    sys.exit(1 if nfail else 0)
+
+
 def case_key(o):
     return (o["l"], o["gamma"], o["variant"], o["rtol"], o["plant"], o.get("atol", 1e-14), o.get("extra_chunks", 0), o.get("rm_from"),
             o.get("noise_ulp", 0.0), o.get("noise_seed", 0), o.get("noise_row", 0.0))
@@ -1297,7 +1772,39 @@ def main():
     jt = sub.add_parser("j-table")
     jt.add_argument("out")
     jt.add_argument("--l", type=int, default=5)
+    fc = sub.add_parser("floor-cplanes")
+    fc.add_argument("--out-dir", dest="out_dir", required=True)
+    fc.add_argument("--l", type=int, required=True)
+    fc.add_argument("--gamma", type=float, required=True)
+    fc.add_argument("--name", required=True, choices=sorted(FL["ENS"]))
+    fr = sub.add_parser("floor-run")
+    fr.add_argument("--out-dir", dest="out_dir", required=True)
+    fr.add_argument("--steps", required=True)
+    fr.add_argument("--jtable", required=True)
+    fr.add_argument("--l", type=int, required=True)
+    fr.add_argument("--gamma", type=float, required=True)
+    fr.add_argument("--name", required=True, choices=sorted(FL["ENS"]))
+    fr.add_argument("--extra-chunks", dest="extra_chunks", type=int, required=True)
+    fr.add_argument("--max-seconds", dest="max_seconds", type=float, default=2700)
+    fk = sub.add_parser("floor-check")
+    fk.add_argument("--dir", required=True, help="folder of the floor_*.jsonl files")
+    fk.add_argument("--raw", required=True, help="the raw root (I114-win, I187-mac, I196-mac)")
+    fk.add_argument("--crate-dir", dest="crate_dir", default=None, help="folder of the crate's rows_l{l}_dd.jsonl (default raw/I187-mac/jsonl)")
+    fk.add_argument("--steps", default=None)
+    fk.add_argument("--jtable5", default=None)
+    fk.add_argument("--jtable6", default=None)
+    fk.add_argument("--only", default=None)
+    fk.add_argument("--mutate", default=None)
     a = ap.parse_args()
+    if a.cmd.startswith("floor-"):
+        if a.cmd == "floor-cplanes":
+            run_floor_cplanes(a)
+        elif a.cmd == "floor-run":
+            JTABLE_PATH[0] = a.jtable
+            run_floor(a)
+        else:
+            run_floor_check(a)
+        return
     if a.cmd == "scipy":
         JTABLE_PATH[0] = a.jtable
         run_cases(a)

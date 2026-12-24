@@ -259,3 +259,117 @@ SUMMARY: 0 passed, 1 failed, 0 skipped of 1  [mutation cj_shift]
 ## the rounding error of the generated J in f64 (run_17_E_jround.log, exit 0)
 {"cmd": "jround", "gamma": 1000.0, "l": 5, "radii": 40, "entries": 960, "rms_ulp": 2651.211552749593, "max_ulp": 57481.37670918053, "rms_ulp_of_row_max": 1.050190246207902, "max_ulp_of_row_max": 11.367747342246323, "worst_entry": [32.477, 3, 5]}
 {"cmd": "jround", "gamma": 3000.0, "l": 5, "radii": 40, "entries": 960, "rms_ulp": 2651.211294815187, "max_ulp": 57481.37670918053, "rms_ulp_of_row_max": 0.9340754213505057, "max_ulp_of_row_max": 5.9894186768927815, "worst_entry": [32.477, 3, 5]}
+
+# #271: the floor A (gamma/1000)^2 of scipy's polar D at (5, 6000) and (6, 12000)
+# `python taylor_drift.py floor-check --dir=<raw>/jsonl --raw=<raw root> --steps=... --jtable5=... --jtable6=...`, run 2026-12-24 06:48 UTC on the sprite;
+# raw folder negative-mass-raw/I271-negative-mass-sprite2 (README first). The design (predictions) was saved 04:23 UTC, before the first run at gamma = 6000 or 12000.
+# The data of record: 8 realizations of (5, 6000) base and phi and of (6, 12000) base and phi; (5, 6000) tol 1; (6, 12000) tol 0 (stopped at 5400 s).
+## the data of record
+ANCHOR (I196, five-digit): base: eps_Y 7.022e-15 sin_min 4.814e-05 A 1.459e-10 (n 4, gamma 1000); phi: eps_Y 1.042e-14 sin_min 2.393e-05 A 4.356e-10 (n 4, gamma 1000)
+CHECK C_ANCHOR: PASS  the declared A (1.5e-10, 4.4e-10) against eps_Y / sin(theta_min) recomputed from the I196 planes files: worst 2.7% (bar 10%)
+CHECK C_STAT: PASS  the mean and std of the stored I196 CJE ensembles reproduce the 9 pairs of taylor_drift.md within one unit of the note's last digit; beyond half a unit: (1000.0, 'base') rtol 1e-10 std 2.950e-10 against the note's 3.0e-10 (rounding)
+CHECK C_PRED: PASS  planted ensembles (rms = scale x prediction): scale 1 passes all 6 rows (True); scales 1/6 (linear in gamma), 4 and 1/4 are all rejected (True); the edge scales 2.9 and 1/2.9 pass, 3.1 and 1/3.1 fail (True); an ensemble of 3 realizations at scale 4 gets no verdict (True)
+  power: at gamma = 6000 a rms from a different exponent p passes while |p - 2| <= 0.61
+  power: at gamma = 12000 a rms from a different exponent p passes while |p - 2| <= 0.44
+CHECK C_STORED: PASS  a planted stored value at z = 0, +2.9, -2.9 within 3 std (True, True, True), at +3.1, -3.1 beyond (True, True)
+CHECK C_SCALE: PASS  planted eps_Y and sin(theta_min) at the predicted scaling pass EPS and SIN in all 6 rows (True); planted eps_Y / 6 and sin x 6 are rejected (True)
+CHECK C_COMPLETE: PASS  a synthetic complete set (6 ensembles of 8 distinct realizations) is complete
+CHECK C_IDD: PASS  |D| equals the product of the three sines on the 16 stored I196 CJE records at (5, 1000) and (5, 3000), rtol 1e-10: worst 7.3e-13 (bar 1e-06)
+CHECK C_REF: PASS  the crate's dd D (order 30, tol 1.2e-30) against order 24 at 1e-22, I187-mac rows: worst 1.32e-24 (bar 1e-20); (5, 6000) 1.32e-24; (6, 12000) 2.44e-26
+CHECK CJ5: PASS  the crate's l = 5 J tables in f64 against the generated J at 60 digits on the exact star, 288 entries (12 radii, gamma 6000): rms 1.00 ulp, max 3.4 ulp (bars 10, 100)
+CHECK CJ6: PASS  the crate's l = 6 J tables in f64 against the generated J at 60 digits on the exact star, 288 entries (12 radii, gamma 12000): rms 1.02 ulp, max 3.0 ulp (bars 10, 100)
+CHECK COMPLETE: FAIL  33 of 48 realizations present and finished: (5, 6000, base) 8, (5, 6000, phi) 8, (5, 6000, tol) 1, (6, 12000, base) 8, (6, 12000, phi) 8, (6, 12000, tol) 0; short [(5, 6000.0, 'tol'), (6, 12000.0, 'tol')]
+  (5, 6000, base) n=8 mean -9.35e-10 std 1.48e-08 rms 1.39e-08 pred 5.40e-09 rms/pred 2.57 | #114 stored gap +5.444e-09 z +0.43 (stored / pred +1.01) | median eps_Y 8.55e-14 (pred 4.21e-14, 2.03) sin_min 8.02e-06 (pred 8.02e-06, 1.00)
+    signed gaps: +6.209e-09 -1.110e-08 +3.022e-08 +6.577e-09 -1.022e-08 -1.142e-08 -4.926e-09 -1.283e-08 | eps_Y: 4.98e-14 8.91e-14 2.42e-13 5.28e-14 8.20e-14 9.16e-14 3.95e-14 1.03e-13
+  (5, 6000, phi) n=8 mean 1.01e-08 std 3.38e-08 rms 3.32e-08 pred 1.58e-08 rms/pred 2.10 | #114 stored gap +4.696e-08 z +1.09 (stored / pred +2.96) | median eps_Y 1.19e-13 (pred 6.25e-14, 1.90) sin_min 3.99e-06 (pred 3.99e-06, 1.00)
+    signed gaps: +4.276e-08 +2.678e-09 +1.971e-08 -1.895e-08 +4.786e-08 -4.842e-08 -4.359e-09 +3.974e-08 | eps_Y: 1.71e-13 1.07e-14 7.86e-14 7.56e-14 1.91e-13 1.93e-13 1.74e-14 1.59e-13
+  (5, 6000, tol) n=1 mean -1.54e-09 std nan rms 1.54e-09 pred 5.40e-09 rms/pred 0.29 | #114 stored gap +3.114e-09 z +nan (stored / pred +0.58) | median eps_Y 1.24e-14 (pred 4.21e-14, 0.29) sin_min 8.02e-06 (pred 8.02e-06, 1.00)
+    signed gaps: -1.543e-09 | eps_Y: 1.24e-14
+  (6, 12000, base) n=8 mean -6.48e-09 std 2.71e-08 rms 2.62e-08 pred 2.16e-08 rms/pred 1.21 | #114 stored gap -1.916e-08 z -0.47 (stored / pred -0.89) | median eps_Y 1.51e-13 (pred 8.43e-14, 1.80) sin_min 5.73e-06 (pred 4.01e-06, 1.43)
+    signed gaps: -1.201e-08 -3.766e-08 -3.448e-08 +3.339e-08 -1.282e-08 +2.986e-08 +4.850e-09 -2.301e-08 | eps_Y: 6.88e-14 2.16e-13 1.98e-13 1.91e-13 7.34e-14 1.71e-13 2.78e-14 1.32e-13
+  (6, 12000, phi) n=8 mean -1.76e-08 std 3.78e-08 rms 3.95e-08 pred 6.34e-08 rms/pred 0.62 | #114 stored gap -5.072e-08 z -0.88 (stored / pred -0.80) | median eps_Y 1.11e-13 (pred 1.25e-13, 0.89) sin_min 2.85e-06 (pred 1.99e-06, 1.43)
+    signed gaps: -5.070e-08 -3.565e-08 +2.245e-08 +5.315e-08 -3.631e-08 -4.729e-08 -4.997e-09 -4.161e-08 | eps_Y: 1.44e-13 1.02e-13 6.40e-14 1.51e-13 1.03e-13 1.35e-13 1.43e-14 1.19e-13
+CHECK IDD: PASS  |D| equals the product of the three sines on all 33 realizations of the cells: worst 3.0e-12 (bar 1e-06)
+  no verdict (fewer than 4 realizations): (5, 6000, tol) n=1
+CHECK PRED: PASS  rms of the signed gap within a factor 3 of A (gamma / 1000)^2 in every ensemble with a verdict: (5, 6000, base) 2.57; (5, 6000, phi) 2.10; (6, 12000, base) 1.21; (6, 12000, phi) 0.62
+CHECK STORED: PASS  #114's stored gap within 3 std of the ensemble mean: (5, 6000, base) z +0.43; (5, 6000, phi) z +1.09; (6, 12000, base) z -0.47; (6, 12000, phi) z -0.88
+CHECK EPS: PASS  median eps_Y within a factor 3 of eps_Y(1000) gamma / 1000: (5, 6000, base) 2.03; (5, 6000, phi) 1.90; (6, 12000, base) 1.80; (6, 12000, phi) 0.89
+CHECK SIN: PASS  median smallest sine within a factor 3 of sin(1000) 1000 / gamma: (5, 6000, base) 1.00; (5, 6000, phi) 1.00; (6, 12000, base) 1.43; (6, 12000, phi) 1.43
+CHECK REPRO: PASS  (5, 1000, base, rtol 1e-10), 8 realizations here against #196's 8: std 2.94e-10 against 2.95e-10 (ratio 1.00), means 1.14e-10 against -1.18e-10 (z +1.58), median eps_Y 1.39e-14 against 7.02e-15 (rtol 1e-13 there; ratio 1.98)
+INFO A_rms(base) = rms of #196's CJE at (5, 1000), rtol 1e-10 = 3.00e-10 (declared A 1.5e-10); the same rule with it: (5, 6000, base) 1.28 (6, 12000, base) 0.61
+INFO A_rms(phi) = rms of #196's CJE at (5, 1000), rtol 1e-10 = 7.67e-10 (declared A 4.4e-10); the same rule with it: (5, 6000, phi) 1.20 (6, 12000, phi) 0.36
+INFO A_eff (5, 6000, base) = median eps_Y / median sin_min / (gamma / 1000)^2 = 2.96e-10 (declared A 1.5e-10; at (5, 1000) from #196 1.46e-10)
+INFO A_eff (5, 6000, phi) = median eps_Y / median sin_min / (gamma / 1000)^2 = 8.26e-10 (declared A 4.4e-10; at (5, 1000) from #196 4.36e-10)
+INFO A_eff (6, 12000, base) = median eps_Y / median sin_min / (gamma / 1000)^2 = 1.84e-10 (declared A 1.5e-10; at (5, 1000) from #196 1.46e-10)
+INFO A_eff (6, 12000, phi) = median eps_Y / median sin_min / (gamma / 1000)^2 = 2.71e-10 (declared A 4.4e-10; at (5, 1000) from #196 4.36e-10)
+INFO exponent at l = 5, base: rms 1.39e-08 at 6000 against 3.00e-10 at 1000 (I196's CJE, rtol 1e-10): p = 2.14 (the rule's window is p = 2 +- 0.61 about A)
+INFO exponent at l = 5, phi: rms 3.32e-08 at 6000 against 7.67e-10 at 1000 (I196's CJE, rtol 1e-10): p = 2.10 (the rule's window is p = 2 +- 0.61 about A)
+SUMMARY: 16 passed, 1 failed (COMPLETE), 0 skipped of 17
+exit=1
+## each mutation, run once on the checks it concerns (all exit non-zero)
+# --mutate=anchor_shift
+CHECK C_ANCHOR: FAIL  the declared A (1.5e-10, 4.4e-10) against eps_Y / sin(theta_min) recomputed from the I196 planes files: worst 811.0% (bar 10%)
+SUMMARY: 0 passed, 1 failed (C_ANCHOR), 0 skipped of 1  [mutation anchor_shift]
+exit=1
+# --mutate=cj_shift
+CHECK CJ5: FAIL  the crate's l = 5 J tables in f64 against the generated J at 60 digits on the exact star, 288 entries (12 radii, gamma 6000): rms 1814269504396001.50 ulp, max 22217743973237828.0 ulp (bars 10, 100)
+CHECK CJ6: FAIL  the crate's l = 6 J tables in f64 against the generated J at 60 digits on the exact star, 288 entries (12 radii, gamma 12000): rms 1265953646317439.25 ulp, max 10076960868907892.0 ulp (bars 10, 100)
+SUMMARY: 0 passed, 2 failed (CJ5, CJ6), 0 skipped of 2  [mutation cj_shift]
+exit=1
+# --mutate=drop_real
+CHECK C_COMPLETE: FAIL  a synthetic complete set (6 ensembles of 8 distinct realizations) is complete; short {(5, 6000.0, 'base'): (8, 8), (5, 6000.0, 'phi'): (8, 8), (5, 6000.0, 'tol'): (8, 8), (6, 12000.0, 'base'): (8, 8), (6, 12000.0, 'phi'): (8, 8), (6, 12000.0, 'tol'): (8, 8)}, repeated {}
+CHECK COMPLETE: FAIL  33 of 48 realizations present and finished: (5, 6000, base) 8, (5, 6000, phi) 8, (5, 6000, tol) 1, (6, 12000, base) 8, (6, 12000, phi) 8, (6, 12000, tol) 0; short [(5, 6000.0, 'base'), (5, 6000.0, 'phi'), (5, 6000.0, 'tol'), (6, 12000.0, 'base'), (6, 12000.0, 'phi'), (6, 12000.0, 'tol')]
+SUMMARY: 0 passed, 2 failed (C_COMPLETE, COMPLETE), 0 skipped of 2  [mutation drop_real]
+exit=1
+# --mutate=dup_real
+CHECK C_COMPLETE: FAIL  a synthetic complete set (6 ensembles of 8 distinct realizations) is complete; short {}, repeated {(5, 6000.0, 'base'): 8, (5, 6000.0, 'phi'): 8, (5, 6000.0, 'tol'): 8, (6, 12000.0, 'base'): 8, (6, 12000.0, 'phi'): 8, (6, 12000.0, 'tol'): 8}
+CHECK COMPLETE: FAIL  33 of 48 realizations present and finished: (5, 6000, base) 8, (5, 6000, phi) 8, (5, 6000, tol) 1, (6, 12000, base) 8, (6, 12000, phi) 8, (6, 12000, tol) 0; short [(5, 6000.0, 'tol'), (6, 12000.0, 'tol')]; repeated D in [(5, 6000.0, 'base'), (5, 6000.0, 'phi'), (5, 6000.0, 'tol'), (6, 12000.0, 'base'), (6, 12000.0, 'phi'), (6, 12000.0, 'tol')]
+SUMMARY: 0 passed, 2 failed (C_COMPLETE, COMPLETE), 0 skipped of 2  [mutation dup_real]
+exit=1
+# --mutate=epsy_const
+CHECK C_SCALE: FAIL  planted eps_Y and sin(theta_min) at the predicted scaling pass EPS and SIN in all 6 rows (False); planted eps_Y / 6 and sin x 6 are rejected (False)
+CHECK EPS: FAIL  median eps_Y within a factor 3 of eps_Y(1000) gamma / 1000: (5, 6000, base) 12.18; (5, 6000, phi) 11.37; (6, 12000, base) 21.57; (6, 12000, phi) 10.65; outside: [(5, 6000.0, 'base'), (5, 6000.0, 'phi'), (6, 12000.0, 'base'), (6, 12000.0, 'phi')]
+SUMMARY: 0 passed, 2 failed (C_SCALE, EPS), 0 skipped of 2  [mutation epsy_const]
+exit=1
+# --mutate=factor10
+CHECK C_PRED: FAIL  planted ensembles (rms = scale x prediction): scale 1 passes all 6 rows (True); scales 1/6 (linear in gamma), 4 and 1/4 are all rejected (False); the edge scales 2.9 and 1/2.9 pass, 3.1 and 1/3.1 fail (False); an ensemble of 3 realizations at scale 4 gets no verdict (True)
+CHECK PRED: PASS  rms of the signed gap within a factor 3 of A (gamma / 1000)^2 in every ensemble with a verdict: (5, 6000, base) 2.57; (5, 6000, phi) 2.10; (6, 12000, base) 1.21; (6, 12000, phi) 0.62
+SUMMARY: 1 passed, 1 failed (C_PRED), 0 skipped of 2  [mutation factor10]
+exit=1
+# --mutate=gamma_exp1
+CHECK C_PRED: FAIL  planted ensembles (rms = scale x prediction): scale 1 passes all 6 rows (False); scales 1/6 (linear in gamma), 4 and 1/4 are all rejected (False); the edge scales 2.9 and 1/2.9 pass, 3.1 and 1/3.1 fail (False); an ensemble of 3 realizations at scale 4 gets no verdict (True)
+CHECK PRED: FAIL  rms of the signed gap within a factor 3 of A (gamma / 1000)^2 in every ensemble with a verdict: (5, 6000, base) 15.43; (5, 6000, phi) 12.57; (6, 12000, base) 14.53; (6, 12000, phi) 7.48; outside: [(5, 6000.0, 'base'), (5, 6000.0, 'phi'), (6, 12000.0, 'base'), (6, 12000.0, 'phi')]
+SUMMARY: 0 passed, 2 failed (C_PRED, PRED), 0 skipped of 2  [mutation gamma_exp1]
+exit=1
+# --mutate=idd_drop
+CHECK C_IDD: FAIL  |D| equals the product of the three sines on the 16 stored I196 CJE records at (5, 1000) and (5, 3000), rtol 1e-10: worst 1.0e+00 (bar 1e-06)
+CHECK IDD: FAIL  |D| equals the product of the three sines on all 33 realizations of the cells: worst 1.0e+00 (bar 1e-06)
+SUMMARY: 0 passed, 2 failed (C_IDD, IDD), 0 skipped of 2  [mutation idd_drop]
+exit=1
+# --mutate=min_n1
+CHECK C_PRED: FAIL  planted ensembles (rms = scale x prediction): scale 1 passes all 6 rows (True); scales 1/6 (linear in gamma), 4 and 1/4 are all rejected (True); the edge scales 2.9 and 1/2.9 pass, 3.1 and 1/3.1 fail (True); an ensemble of 3 realizations at scale 4 gets no verdict (False)
+CHECK PRED: FAIL  rms of the signed gap within a factor 3 of A (gamma / 1000)^2 in every ensemble with a verdict: (5, 6000, base) 2.57; (5, 6000, phi) 2.10; (5, 6000, tol) 0.29; (6, 12000, base) 1.21; (6, 12000, phi) 0.62; outside: [(5, 6000.0, 'tol')]
+CHECK STORED: FAIL  #114's stored gap within 3 std of the ensemble mean: (5, 6000, base) z +0.43; (5, 6000, phi) z +1.09; (5, 6000, tol) z +nan; (6, 12000, base) z -0.47; (6, 12000, phi) z -0.88; beyond: [(5, 6000.0, 'tol')]
+SUMMARY: 0 passed, 3 failed (C_PRED, PRED, STORED), 0 skipped of 3  [mutation min_n1]
+exit=1
+# --mutate=nstd10
+CHECK C_STORED: FAIL  a planted stored value at z = 0, +2.9, -2.9 within 3 std (True, True, True), at +3.1, -3.1 beyond (False, False)
+CHECK STORED: PASS  #114's stored gap within 3 std of the ensemble mean: (5, 6000, base) z +0.43; (5, 6000, phi) z +1.09; (6, 12000, base) z -0.47; (6, 12000, phi) z -0.88
+SUMMARY: 1 passed, 1 failed (C_STORED), 0 skipped of 2  [mutation nstd10]
+exit=1
+# --mutate=ref_tol
+CHECK C_REF: FAIL  the crate's dd D (order 30, tol 1.2e-30) against order 24 at 1e-22, I187-mac rows: worst 1.43e-14 (bar 1e-20); (5, 6000) 1.43e-14; (6, 12000) 1.75e-15
+SUMMARY: 0 passed, 1 failed (C_REF), 0 skipped of 1  [mutation ref_tol]
+exit=1
+# --mutate=repro_scale
+CHECK REPRO: FAIL  (5, 1000, base, rtol 1e-10), 8 realizations here against #196's 8: std 2.94e-09 against 2.95e-10 (ratio 9.97), means 1.14e-09 against -1.18e-10 (z +1.20), median eps_Y 1.39e-14 against 7.02e-15 (rtol 1e-13 there; ratio 1.98)
+SUMMARY: 0 passed, 1 failed (REPRO), 0 skipped of 1  [mutation repro_scale]
+exit=1
+# --mutate=sin_nogamma
+CHECK C_SCALE: FAIL  planted eps_Y and sin(theta_min) at the predicted scaling pass EPS and SIN in all 6 rows (False); planted eps_Y / 6 and sin x 6 are rejected (False)
+CHECK SIN: FAIL  median smallest sine within a factor 3 of sin(1000) 1000 / gamma: (5, 6000, base) 0.17; (5, 6000, phi) 0.17; (6, 12000, base) 0.12; (6, 12000, phi) 0.12; outside: [(5, 6000.0, 'base'), (5, 6000.0, 'phi'), (6, 12000.0, 'base'), (6, 12000.0, 'phi')]
+SUMMARY: 0 passed, 2 failed (C_SCALE, SIN), 0 skipped of 2  [mutation sin_nogamma]
+exit=1
+# --mutate=stat_ddof0
+CHECK C_STAT: FAIL  the mean and std of the stored I196 CJE ensembles reproduce the 9 pairs of taylor_drift.md within one unit of the note's last digit; differ: [((1000.0, 'base', 1e-10, 1e-14), 'std', '2.759e-10', '3.0e-10'), ((1000.0, 'base', 1e-13, 1e-17), 'std', '3.299e-10', '3.5e-10'), ((1000.0, 'phi', 1e-10, 1e-14), 'std', '6.048e-10', '6.5e-10'), ((1000.0, 'phi', 1e-13, 1e-14), 'std', '5.449e-10', '5.8e-10'), ((1000.0, 'phi', 1e-13, 1e-17), 'std', '4.780e-10', '5.1e-10'), ((3000.0, 'base', 1e-10, 1e-14), 'std', '2.718e-09', '2.9e-09'), ((3000.0, 'base', 1e-13, 1e-14), 'std', '4.292e-10', '4.6e-10'), ((3000.0, 'base', 1e-13, 1e-17), 'std', '5.736e-10', '6.1e-10')]; beyond half a unit: (1000.0, 'base') rtol 1e-13 std 1.529e-10 against the note's 1.6e-10 (rounding)
+exit=1

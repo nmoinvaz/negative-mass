@@ -150,9 +150,178 @@ The number of renormalizations of the interior plane changes ε_Y little (median
 
 1. **Test the post hoc reading at (5, 6000) and (6, 12000).** What: the CJE and planes protocol with the crate's J tables at those γ (minutes each, not hours), with 8 realizations per cell, and the gap of #114's stored values against the ensemble.
    Why: CAP5c's failing cell and #198's comparison. Accept: for each cell the std of the signed gap and the median ε_Y, a prediction A (γ/1000)² made before the run, and a fail if the predicted rms is more than 3 times off or #114's stored value lies beyond 3 std from the ensemble mean. Depends: none.
+   *Done in #271:* base and φ_cut pass at (5, 6000) and (6, 12000) with 8 realizations each (rms 0.6 … 2.6 times A (γ/1000)², #114's stored values within 1.1 std); the `tol` ensembles were not completed. See "#271" below.
 2. **Set #198's bar from the floor.** What: before the l = 6 value of #114 is compared, the bar is 3 × the predicted rms (task 1), not 1e-8. Accept: the bar is committed before the value is read. Depends: 1, #114.
 3. **Why the sign repeats.** What: at (3000, base) the 16 realizations of CJE share a negative offset of 1.3e-9 … 1.6e-9, with ε_Y 8e-15 … 3e-14. Candidates: a systematic part of the interior plane's rounding. Accept: a planted test that moves the offset, or the offset gone with the interior plane in double-double. Depends: none; low priority.
 4. **A double-double scipy path.** What: `PolarProblem` with J and the plane arithmetic in double-double (or the crate's `d_eval` with the chunking of scipy). Why: the only direct test that the floor is f64 rounding of J. Accept: the gap against the crate falls to 1e-14 or better at (5, 3000). Depends: none.
+
+## #271: scipy's polar D floor A (γ/1000)² at (5, 6000) and (6, 12000)
+
+Status: **numerical evidence** when it is done; this part is the design, written and saved (`~/out271/DESIGN.md`, copied from this
+section) before the first run at γ = 6000 or 12000. The results follow it under "Results". No sentence claims novelty.
+Files: `taylor_drift.py` modes `floor-cplanes`, `floor-run`, `floor-check`; the output is appended to `taylor_drift_output.txt`;
+the raw folder is `negative-mass-raw/I271-negative-mass-sprite2` (README first).
+
+### Design
+
+**What is tested.** #196's post hoc reading: the signed gap g = D_scipy / D_crate − 1 of scipy's polar D carries a floor of rms
+A (γ/1000)², because the interior plane's rounding error ε_Y grows as γ and the smallest sine of the angles between the two planes
+falls as 1/γ (D is the product of the three sines). The test is whether that holds at γ = 6000 (l = 5) and γ = 12000 (l = 6) when
+A is fixed at γ = 1000 and l = 5, and where #114's stored scipy values fall in the ensembles.
+
+**Not blind.** #114's stored values at both cells (the l = 6 rtol 1e-12 value included) are public (#114's closing comment, the
+I114-mac-review README "For #198"; the values were read here from `I114-win/convergence_l{5,6}_w0.7603.partial.csv`), and #196 has set its
+post hoc γ² numbers against them (5.3e-9 and 1.6e-8 against the stored 5.4e-9 and 4.7e-8 at (5, 6000); 2.1e-8 and 6.3e-8 against 1.9e-8
+and 5.1e-8 at (6, 12000)). So A (and the γ² form) was chosen knowing the stored values. What is new data: no realization at γ = 6000 or
+12000 had been run before this issue. The rms test (PRED) uses only the new ensembles and A from γ = 1000, so it can fail on its own.
+The STORED test sets the public values against the new ensemble. The φ_cut (5, 6000) value 4.7e-8 is 3.0 times the predicted rms
+1.58e-8, so with an ensemble std equal to the prediction that test is at its limit before any run.
+
+**The ensembles.** Six, each of 8 realizations e = 0 … 7 (`extra_chunks` = e, the `crate_j` plant: the crate's star, M_ext and J tables,
+`PolarProblem` otherwise; atol 1e-14; the number of chunks of the interior and of the scalar plane is PolarProblem's plus e):
+
+| name | scipy variant | rtol | crate row | stored #114 value |
+|---|---|---|---|---|
+| base | base (φ_cut 1e-9) | 1e-10 | `base` | "base (rtol1e-10, phi_cut1e-9, R60)" |
+| phi | φ_cut 1e-12 (larger r_m) | 1e-10 | `phi` | "phi_cut 1e-12 (larger r_m)" |
+| tol | base | 1e-12 | `tol` | "rtol 1e-12" |
+
+at (l, γ) = (5, 6000) and (6, 12000). The reference D is the crate's double-double row of the same name (negative-mass-raw `I187-mac`
+`rows_l{5,6}_dd.jsonl`; order 30, tol 1.2e-30; the `tol` row has Taylor tol 1e-12 and differs from `base` by 1.4e-14 at (5, 6000) and
+1.7e-15 at (6, 12000), below every number here). The two rows near the cells were checked against order 24 (check C_REF). The J tables
+come from the crate's `jtable` at l = 5 (the table of #196, byte-identical to a regeneration here) and l = 6 (generated here; 32 s, 464 steps, 24
+entries). Each realization also takes scipy's two orthonormal planes at r_m and their largest principal angle ε_Y to the crate's double-double
+interior plane (`rows planes=1`, one call per ensemble), and the three sines of the angles between scipy's planes.
+
+**Definitions.** For an ensemble of n realizations with signed gaps g_e: mean m = (1/n) Σ g_e; std s = sqrt(Σ (g_e − m)² / (n − 1));
+rms = sqrt((1/n) Σ g_e²) (about zero, so it contains the mean). The prediction is P(l, γ, name) = A_name (γ / 1000)²,
+the same A at every l, with A = 1.5e-10 for `base` and `tol` and 4.4e-10 for `phi`: #196's median ε_Y / sin θ_min at (5, 1000), rtol 1e-13, over four
+chunk grids (recomputed from the I196 files by check C_ANCHOR: 1.46e-10 and 4.36e-10). **PRED (the issue's first test):** an ensemble
+passes iff P / 3 ≤ rms ≤ 3 P. A cell passes iff its three ensembles pass; the issue's test passes iff both cells pass. **STORED:** with g114 = D_stored / D_crate − 1
+(the crate row of the same name), the ensemble passes iff |g114 − m| ≤ 3 s. The stored variants tested are the three of the table
+(base and `tol` rtol 1e-10 and 1e-12, φ_cut rtol 1e-10); the stored "background R=90" and "r0 = 3e-3" variants have no ensemble here and are not tested.
+With n = 8 the relative error of s is about 27%, so the rules are not sharp. The tests of the mechanism are reported with the verdict and are
+not part of the issue's pass: EPS (median ε_Y within 3 of ε_Y(1000) γ / 1000 = 4.2e-14, 8.4e-14 for base and 6.3e-14, 1.25e-13 for φ_cut at 6000, 12000) and
+SIN (median smallest sine within 3 of sin θ_min(1000) 1000 / γ = 8.0e-6, 4.0e-6 base; 4.0e-6, 2.0e-6 φ_cut). The std of the signed gap and the median ε_Y are reported for every ensemble.
+
+**The predictions (written before any run at γ = 6000 or 12000).**
+
+| (l, γ) | name | P = A (γ/1000)² | PRED window [P / 3, 3 P] |
+|---|---|---|---|
+| (5, 6000) | base | 5.4e-9 | 1.8e-9 … 1.6e-8 |
+| (5, 6000) | phi | 1.58e-8 | 5.3e-9 … 4.8e-8 |
+| (5, 6000) | tol | 5.4e-9 | 1.8e-9 … 1.6e-8 |
+| (6, 12000) | base | 2.16e-8 | 7.2e-9 … 6.5e-8 |
+| (6, 12000) | phi | 6.34e-8 | 2.1e-8 … 1.9e-7 |
+| (6, 12000) | tol | 2.16e-8 | 7.2e-9 … 6.5e-8 |
+
+**Carrying A to l = 6.** #196 measured only l = 5, so A_6 = A_5 is an assumption, made because the crate's D at γ = 1000 differs by 1.43 between
+l = 6 and l = 5 (2.76e-10 against 1.93e-10, `I187-mac`), D being the product of three sines whose smallest is 4.8e-5 at l = 5, so the smallest
+sine moves by at most that factor; J has the same 24-entry pattern at both l with λ = (l − 1)(l + 2)/2 entering in polynomials; and a measurement of A_6
+would need the same ensembles at l = 6, γ = 1000. The test at (6, 12000) therefore tests γ² and l-independence together, and a failure there with a pass at (5, 6000) does not separate
+them. A diagnostic (AUX, not a pass criterion, run after the cells if time allows): the same protocol at (6, 1000), `base` and `phi`, 8 realizations each, gives A_6 = median ε_Y / sin θ_min,
+reported against A_5 within 3.
+
+**#198's bar (own line).** At (6, 12000) with rtol 1e-12 (the variant "rtol 1e-12"), the predicted rms is 1.5e-10 × 144 = 2.16e-8, so #198's bar, 3 × that, is **6.5e-8** (6.48e-8) in |D_scipy / D_crate − 1|.
+It is set here from the prediction, before the ensemble at (6, 12000) is run; if PRED fails there, the bar stands as the rule's output but is not supported by the data.
+
+**Checks, controls and mutations.** Every check below is run on planted data with a known answer before the real data, with its pass criterion written here;
+`python taylor_drift.py floor-check --dir=D --raw=RAW [--only=...] [--mutate=NAME]` exits non-zero if any check fails. The effect of each mutation was computed (on the planted data or the stored
+I196 data, which exist before any γ = 6000 run) before it is declared here (`dev_03_mutation_effects.log`).
+
+| check | what it needs to hold | control: mutation, its computed effect |
+|---|---|---|
+| C_ANCHOR | declared A within 10% of ε_Y / sin θ_min from the I196 planes files | `anchor_shift` (the γ = 3000 planes for base): 811% off, fail |
+| C_STAT | the statistics function reproduces the 9 (mean, std) pairs of this note's CJE table within one unit of its last digit (one pair, 2.95e-10 against 3.0e-10, is a rounding of the note) | `stat_ddof0`: 8 std values off by 6.5%, fail |
+| C_PRED | planted ensembles with rms = scale × P pass at scale 1 (all 6 rows) and at 2.9 and 1/2.9, fail at 3.1, 1/3.1, 4, 1/4 and 1/6 (the linear-in-γ prediction) | `gamma_exp1` (P linear in γ): the scale-1 rows fail; `factor10`: scales 3.1, 4, 1/4, 1/6 pass, fail |
+| C_STORED | a planted stored value at z = 0, ±2.9 passes, at ±3.1 fails | `nstd10`: ±3.1 pass, fail |
+| C_SCALE | planted ε_Y and sin θ_min at the predicted scaling pass EPS and SIN; ε_Y / 6 and sin × 6 are rejected | `epsy_const`, `sin_nogamma` (no γ factor): the scaling rows fail |
+| C_COMPLETE | a synthetic set of 6 ensembles of 8 distinct realizations is complete | `drop_real`: 6 ensembles short; `dup_real`: 6 ensembles repeated |
+| C_IDD | \|D\| = product of the three sines, on the stored I196 records at (5, 1000) and (5, 3000): 7.3e-13 (bar 1e-6) | `idd_drop` (smallest sine dropped): 1.0, fail |
+| C_REF | the crate's dd D against order 24 at the two cells: 1.3e-24, 2.4e-26 (bar 1e-20) | `ref_tol` (the `tol` row in place of `base`): 1.4e-14, 1.8e-15, fail |
+| CJ5, CJ6 | the crate's J tables in f64 against the generated J at 60 digits, 12 radii: bars 10 ulp rms, 100 ulp max; here 1.00 and 1.02 rms, 3.4 and 3.0 max | `cj_shift` (h from the step's end): 1.8e15 and 1.3e15 ulp rms, fail |
+| REPRO | the new mode at (5, 1000, base, rtol 1e-10), 8 realizations, against #196's 8: std ratio in [1/3, 3], means within 3 standard errors, median ε_Y within 3 of #196's (rtol 1e-13 there) | `repro_scale` (gaps × 10): std ratio 9.97, fail (unmutated: std 2.94e-10 against 2.95e-10, means z +1.58, median ε_Y 1.39e-14 against 7.0e-15, ratio 1.98) |
+| COMPLETE, IDD, PRED, STORED, EPS, SIN | the same functions on the realizations of the cells; the planted controls above stand for their code paths | each mutation above, run on the real data after it exists |
+
+Planted truth: the rms rule and the 3-std rule are run on planted ensembles (C_PRED, C_STORED) through the functions the real data uses (`fl_checks`, `fl_within`,
+`fl_zscore`) before the cells. At γ = 6000 and 12000 the rms window distinguishes the exponent p of A (γ/1000)^p only within |p − 2| ≈ 0.61 and 0.44; the linear
+reading (p = 1) and p = 3 are separated. A control that fires on real data stops the work until its cause is known; no threshold is changed after data.
+
+**Runs, cost and what is cut.** At most 4 processes under `nice -n 10`, `OMP_NUM_THREADS=1`; one realization per process; the crate's planes and D once per ensemble.
+Scipy here is 1.18.1, numpy 2.5.4, Python 3.14.4 (x86-64, Xeon 2.4 GHz), the versions `requirements.txt` pins (#114's win run: Python 3.14.10, same scipy and numpy; #196's Mac: Python 3.14.7 on an M5; its
+scipy version is not recorded in `I196-mac`). Measured before the design: (5, 1000, base) takes 36 s a realization here (11 s … 26 s on the Mac), so the cells are expected at
+about 6 and 12 times that, 4 … 8 and 8 … 15 minutes; the (6, 12000) pilot (one realization of `tol`, one of `base`) gives the total before the rest is started. If the estimate at 4 processes is above 2 h, (5, 6000) is run in full
+and (6, 12000) as many realizations e = 0, 1, 2 … of the three ensembles together as fit, no job is started after 06:20 UTC, and the number n per ensemble is reported; a job not finished in 2700 s is recorded as stopped and is not a realization.
+With n < 8 an ensemble's PRED and STORED are still computed and COMPLETE fails.
+
+**Seen before the design (all at γ = 1000, none at the cells).** The eight realizations of the new mode at (5, 1000, base, rtol 1e-10) have rms 3.0e-10, so the ratio of the rms to the declared A is
+already 2.0 at γ = 1000 for the rtol 1e-10 ensembles (1.7 for φ_cut from #196's file: rms 7.7e-10 against 4.4e-10), because A is the median ε_Y / sin θ_min at rtol 1e-13 and
+not the rms. If the γ² law holds, rms / P is then about 2 at the cells, which leaves a factor 1.5 to the upper edge of the PRED window. The median ε_Y at rtol 1e-10 is 1.39e-14, 2.0 times #196's rtol 1e-13 value that
+EPS is declared against. The recalibrated reading (A = the rms of #196's CJE at (5, 1000), rtol 1e-10: 3.0e-10 base, 7.7e-10 φ_cut, `tol` taken as base) is printed beside the verdict as information and is not the rule.
+
+**What the test cannot show.** The ensemble is the exact-J system; #114's values come from `PolarProblem` with scipy's `solve_bvp` star, the generated J, on another machine. #196 found the star
+moves D by no more than the scatter (H2) and left the generated J undecided (H3). A STORED failure therefore does not say the floor is wrong. A pass says the stored value is a draw from the
+distribution the exact-J ensemble gives, to 3 std.
+
+### Amendment A1 (declared 04:50 UTC, after the pilots, before any realization e ≥ 1 at the cells)
+
+Pilot walls with 4 processes running (one realization each): (5, 6000, base) 249 s, (5, 6000, tol) 1080 s, (6, 12000, base) 520 s; (6, 12000, tol) was not
+finished after 1150 s and is expected near 2200 s. φ_cut is not piloted (assumed 1.4 times base, from r_m 34.2 against 24.1). Serial cost of the full plan: about 41000 s, 2.9 h on 4 processes,
+above the 2 h of the design, so the design's reduction applies, with these changes (the design's "(5, 6000) in full" is not met for `tol`):
+(1) the (5, 6000) `tol` ensemble is limited to the realizations that fit, because it costs 4.3 times `base` for the one stored value it serves;
+(2) the cut-off "no job after 06:20 UTC" becomes: no job is started whose estimated end (wall by the pilot values above, `tol` at (6, 12000) 2240 s) is after 06:40 UTC;
+(3) the queue order is: (6, 12000) `tol` e = 1, 2, 3 (the long jobs first); (6, 12000) `phi` e = 0 … 3; (6, 12000) `base` e = 1 … 3; (5, 6000) `phi` e = 0 … 7; (5, 6000) `base` e = 1 … 7; (5, 6000) `tol` e = 1 … 3;
+then (6, 12000) e = 4 (`tol`, `base`, `phi`), (5, 6000) `tol` e = 4 … 7, (6, 12000) e = 5 …, in that order, as time allows. The per-job limit stays 2700 s.
+n per ensemble is reported; with n < 8 COMPLETE fails, and PRED and STORED are computed on the n there are (std needs n ≥ 2; a verdict at n < 4 is not given).
+
+### Amendment A2 (written 05:17 UTC, the jobs it names were started 05:17:11 UTC; no realization e ≥ 1 at the cells had finished)
+
+The pilot (6, 12000, tol, e = 0) was stopped by its own limit after 2700 s (05:16 UTC); its record is in `stopped/` of the raw folder and it is not a realization. The three realizations of that ensemble
+started under A1 (e = 1, 2, 3, started 04:50 UTC, 1580 s old) were stopped by hand at 05:17 UTC as certain to meet the same limit; their logs are in `stopped/`. Changes: (1) the per-job limit of the (6, 12000) `tol` job is 5400 s
+(one job, e = 1, started at once; its estimate for the cut-off is 3600 s); the other limits stay 2700 s. (2) The queue after it is by e, so that the ensembles grow together:
+for e = 0 … 7, (6, 12000) `phi`, (6, 12000) `base`, (5, 6000) `phi`, (5, 6000) `base` (finished ones skipped); then (5, 6000) `tol` e = 1 … 7 and (6, 12000) `tol` e = 2 … if time is left; the cut-off rule of A1 stands (06:40 UTC).
+(3) The `tol` ensembles will have n = 1 … 2 (5, 6000: e = 0 done, 1080 s) and n ≤ 2 (6, 12000), which gives no verdict (n < 4): they are reported as single values against the prediction and the stored value.
+Their PRED and STORED rows are then "no verdict" and COMPLETE fails. The #198 bar stands as the rule's output (above), tested by the `base` ensemble at (6, 12000) only through the A-carries-over reading of `tol`.
+
+### Results
+
+Status: **numerical evidence**. Every number is in `taylor_drift_output.txt` (the section "#271", from `floor-check`; raw folder `negative-mass-raw/I271-negative-mass-sprite2`).
+Run 2026-12-24 on a sprite (Python 3.14.4, numpy 2.5.4, scipy 1.18.1, 4 processes). **Not complete**: 33 of the 48 declared realizations exist (COMPLETE fails);
+the `tol` ensembles are 1 realization at (5, 6000) and none at (6, 12000) (see Amendments A1 and A2 and "What failed").
+
+**Answer.** At both cells the floor A (γ/1000)² holds within the declared factor 3 for `base` and `phi` (n = 8 each), and #114's stored values for those variants lie inside the ensembles
+(|z| ≤ 1.09). The test as the issue states it (PRED and STORED) passes for the four ensembles that have a verdict. The ensembles' rms is 1.2 … 2.6 times the prediction at three of the four,
+not 1.0: the declared A is low by about 2 at l = 5 (it was already low by 2.0 and 1.7 at γ = 1000 at rtol 1e-10). No ensemble has a verdict at rtol 1e-12.
+
+| (l, γ) | name | n | mean | std | rms | predicted rms P | rms / P (PRED: 1/3 … 3) | #114 stored gap | z = (stored − mean) / std (STORED: ≤ 3) | median ε_Y (predicted) | median sin θ_min (predicted) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| (5, 6000) | base | 8 | −9.4e-10 | 1.48e-8 | 1.39e-8 | 5.4e-9 | 2.57 pass | +5.44e-9 | +0.43 pass | 8.5e-14 (4.2e-14) | 8.0e-6 (8.0e-6) |
+| (5, 6000) | phi | 8 | +1.0e-8 | 3.38e-8 | 3.32e-8 | 1.58e-8 | 2.10 pass | +4.70e-8 | +1.09 pass | 1.2e-13 (6.3e-14) | 4.0e-6 (4.0e-6) |
+| (5, 6000) | tol | 1 | −1.5e-9 | none | 1.5e-9 | 5.4e-9 | no verdict | +3.11e-9 | no verdict | 1.2e-14 (4.2e-14) | 8.0e-6 |
+| (6, 12000) | base | 8 | −6.5e-9 | 2.71e-8 | 2.62e-8 | 2.16e-8 | 1.21 pass | −1.92e-8 | −0.47 pass | 1.5e-13 (8.4e-14) | 5.7e-6 (4.0e-6) |
+| (6, 12000) | phi | 8 | −1.8e-8 | 3.78e-8 | 3.95e-8 | 6.34e-8 | 0.62 pass | −5.07e-8 | −0.88 pass | 1.1e-13 (1.25e-13) | 2.9e-6 (2.0e-6) |
+| (6, 12000) | tol | 0 | none | none | none | 2.16e-8 | no verdict | +1.34e-8 | no verdict | none | none |
+
+Checks (`floor-check`: 16 pass, 1 fails; each of 14 mutations exits non-zero): PRED, STORED, EPS (median ε_Y within 3 of the prediction: ratios 2.03, 1.90, 1.80, 0.89), SIN (1.00, 1.00, 1.43, 1.43), IDD (|D| = product of the sines, 3e-12),
+REPRO ((5, 1000, base) here against #196's: std 2.94e-10 against 2.95e-10, means z +1.58, median ε_Y 1.39e-14 against 7.0e-15), C_REF, CJ5 and CJ6 (the crate's J tables: 1.00 and 1.02 ulp rms) and the planted controls pass; COMPLETE fails.
+The reproduction of #196's cell: the one realization (5, 1000, base, e = 0) differs from #196's by 4.1e-10 in D (the std of the ensemble is 2.9e-10, and #196 measured 3.8e-10 … 1.5e-9 between machines).
+
+**Information, not checks.** The exponent of the rms between γ = 1000 (#196's CJE, rtol 1e-10) and 6000 at l = 5 is p = 2.14 (base) and 2.10 (phi); the PRED window cannot tell p from 2 within 0.61 at this γ ratio, so this is the finer reading.
+ε_Y / sin θ_min / (γ/1000)² is 2.96e-10 and 8.26e-10 at (5, 6000) (1.46e-10 and 4.36e-10 at γ = 1000, rtol 1e-13 there and 1e-10 here), and 1.84e-10 and 2.71e-10 at (6, 12000): A at l = 6 is 0.62 and 0.33 times A at l = 5, and the smallest sine at l = 6 is 1.43 times its 1/γ value
+(the factor the design gave for the carry). With A recalibrated on the rms of #196's CJE at γ = 1000 (3.0e-10 and 7.7e-10) the ratios are 1.28 and 1.20 at (5, 6000) and 0.61 and 0.36 at (6, 12000).
+
+**#198's bar, from the prediction.** (6, 12000), rtol 1e-12: P = 2.16e-8, bar = 3 P = 6.5e-8. There is no `tol` ensemble there. At rtol 1e-10 (`base`) all 8 realizations have |gap| ≤ 3.8e-8 and `phi` ≤ 5.3e-8; #114's rtol 1e-12 value is +1.34e-8 and is inside the bar.
+The stored `phi` (5, 6000) value 4.70e-8, CAP5c's failing cell, is 1.09 std from the ensemble mean (std 3.38e-8): it is within scipy's own spread, as #196 read.
+
+**What failed or does not hold.**
+- The `tol` ensembles. A `tol` realization costs 4.3 times a `base` one at (5, 6000) (1080 s against 249 s) and more than 10 times at (6, 12000) (the pilot and the e = 1 job were stopped at 2700 s and 5400 s, with 4 processes running); I assumed under 2240 s. There is no verdict at rtol 1e-12.
+- The AUX diagnostic (A_6 at (6, 1000)) was not run. The l = 6 test therefore tests γ² and the carry of A together; A_6 / A_5 = 0.62 and 0.33 at the cells says A is not l-independent, but the rule's window absorbs it.
+- PRED at (5, 6000, base) is at 2.57 of 3; with n = 8 the std has a 27% error. A failure of the rule at 3.0 would have been inside the sample error.
+- The STORED test compares a `PolarProblem` value (scipy's star, generated J, the win laptop) with exact-J ensembles on another machine; it passes, which does not separate the pieces.
+- Discrepancy with #196's note: the std of #196's (1000, base, 1e-10) ensemble is 2.95e-10, the note's table prints 3.0e-10 (a rounding; C_STAT takes one unit of the last digit and prints it).
+- The rule "no verdict below 4 realizations" (A1) was coded after partial data (n = 1 … 2) had been printed; the rule itself predates them, and the mutation `min_n1` shows its effect (PRED and STORED fail on the n = 1 ensemble, nan std).
+  The exponent, A_eff and signed-gap lines were added to the printout after the data; no threshold was changed. `factor10` and `nstd10` fire in their planted controls; on the real data PRED and STORED pass under them because the data lie inside the windows.
+- Amendments A1 and A2 (the queue and the limits) were written after the pilot and during the runs; each says what it was declared before.
 
 ## Coordinator's review
 
