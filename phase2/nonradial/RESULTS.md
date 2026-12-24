@@ -1701,8 +1701,8 @@ The ratio |Δφ| L² / limit (pass at or below 1) at both radii, from `harm_circ
 
 ## 9. Tags and per-variant D (#353)
 
-`convergence.py`'s outputs are owned by this note: §3 (l = 2), §3a (l = 4, 5, 6) and the §8 rows. **Status.** Design,
-written and pushed before any run of record; the results are added below it.
+`convergence.py`'s outputs are owned by this note: §3 (l = 2), §3a (l = 4, 5, 6) and the §8 rows. **Status.** Done,
+*numerical evidence*. The design below was pushed (a571bebe) before any run of record; the results follow it.
 
 Environment of the runs: Linux (dh170-fedora), Python 3.14.10, numpy 2.5.4, scipy 1.18.1, sympy 1.14.0, mpmath 1.3.0
 (`negative-mass-venv314`), `OMP_NUM_THREADS=1`, `nice -n 19`, at most 2 processes. Raw: negative-mass-raw
@@ -1804,3 +1804,75 @@ they are the "old" column above, equal to the new one at every printed digit of 
 spread cannot fail on the dropped tag, so the check is on r_m.
 
 A control that fails on real data stops the work until the cause is known; no tolerance is loosened.
+
+### Results
+
+**Status.** *Numerical evidence* (replays of stored records, and one evaluation at l = 2). Run 2026-12-24 on dh170-fedora
+(Python 3.14.10, numpy 2.5.4, scipy 1.18.1, sympy 1.14.0, mpmath 1.3.0, `nice -n 19`, `OMP_NUM_THREADS=1`, at most 2
+processes). Code: `convergence.py` at f72b8757 on `wip/i353-convergence-tags`. Raw: negative-mass-raw `I353-dh170`
+(`records/`, `runs/`, `g0/`, the check logs, README).
+
+The sign sets are unchanged in all four outputs: every row of l = 2, 4, 5 and 6 reads `signs=[np.float64(-1.0)]`, as in
+the outputs of record (C1). The printed spreads are unchanged at all 41 rows (below).
+
+| id | run | result |
+|---|---|---|
+| G0 | old `convergence.py` on copies of the l = 4, 5, 6 records | stdout byte for byte the committed outputs, exit 0 |
+| G0 | the same at l = 2, γ = 10⁻³ and 40 (`ctl_nocap`) | r_m lines and rows equal but for time (13 s and 154 s in the record, 8 s and 90 s in the output of record) |
+| G1 | `--replay` on the l = 4, 5, 6 records (read-only copies) | exit 0; the 17 lines above the block equal the old output's; the copies unchanged by sha256 |
+| G1 | `--replay` on `ctl_nocap`, `GAMS=0.001,40` | exit 0 |
+| G2 | `--replay` on `I4-win` l = 5 and 6, `regen5`, `regen6` | exit 2 each, 1 task left: rtol 1e-12 at γ = 6000 (l = 5) and 12000 (l = 6) |
+| G2 | `--replay` on `ctl_cap` and on `ctl_nocap` with 8 γ | exit 2, 42 and 36 tasks left, as `records_status_output.txt` predicted; copies unchanged |
+| M1 | `--mutate=notag --replay`, l = 5 record | exit 1, no stdout; stderr: `same_rm tag of 'base (rtol1e-10, phi_cut1e-9, R60)' is False but r_m=24.1098 against the base's 24.1098 (RM_TOL 0.01)` |
+| C0–C9 | `check_i353.py check`, 4 outputs | 40 of 40 pass, exit 0 |
+| M2 | `check --mutate=sign`, `spread`, `block` | exit 1 each: C1 and C2 at l = 4; C4 and C7 at l = 5; C6 alone at l = 6 |
+
+The first version of M2's `block` edited the exponent's last character, so C7 fired too. It now edits the mantissa's
+last digit, as the design says, and C6 alone fires. The check's tolerances are unchanged.
+
+**l = 2 evaluation.** The 36 tasks of γ = 0.03, 0.3, 1, 3, 10, 137 ran in 2 workers on a scratch copy of the `ctl_nocap`
+record, 21:04:05 to 21:09:44 UTC (5 min 39 s), exit 0, none capped or died. The six rows equal the output of record's
+at every printed digit but the time (C2, C3), so the hypothesis written above held. The record is now 48 results with
+the stored 12 as its first bytes (C8), in `records/convergence_l2_w0.7603.partial.csv`. The time column of
+`convergence_l2_output.txt` now holds this machine's times, which are +25% to +67% of the output of record's, and the
+stored record's for γ = 10⁻³ and 40.
+
+**Spreads.** `spread_table.py` (`spread_table_output.txt`, raw) computes the old (name rule) and tagged spread of all 41
+rows from the records. The old rule reproduces the old outputs (C3).
+
+| quantity | value |
+|---|---|
+| rows whose printed (`.1e`) spread differs | 0 of 41 |
+| rows where the base lies inside the range of the other three same-r_m variants | 41 of 41 |
+| rows whose 5-digit spread differs | 1: l = 6, γ = 10, 2.1235×10⁻⁴ → 2.1236×10⁻⁴ (as predicted) |
+| largest relative change, new/old − 1 | +1.19×10⁻⁶ (l = 6, γ = 12000) |
+
+**D per variant at the top γ**, from the new `convergence_l5_output.txt` and `convergence_l6_output.txt`:
+
+| l | γ | base | rtol 1e-12 | φ_cut 1e-12 (r_m = 34.2) | R = 90 | r0 = 3×10⁻³ |
+|---|---|---|---|---|---|---|
+| 5 | 6000 | −8.936082976708×10⁻¹³ | **−8.936082955882×10⁻¹³** | −4.438951805474×10⁻¹³ | −8.937095724218×10⁻¹³ | −8.935196170070×10⁻¹³ |
+| 6 | 12000 | −1.595791249461×10⁻¹³ | **−1.595791301340×10⁻¹³** | −7.926916804460×10⁻¹⁴ | −1.595972229568×10⁻¹³ | −1.595633039949×10⁻¹³ |
+
+The rtol 1e-12 values equal those quoted from the records in §3a's "Top-γ rtol 1e-12 rows" (relative to the base:
+−2.33×10⁻⁹ and +3.25×10⁻⁸). Every other D of every γ is in the block of `convergence_l{2,4,5,6}_output.txt`.
+
+**Commands**, from `phase2/nonradial`, with the record copied to a scratch `PARTIAL_DIR` as
+`convergence_l5_w0.7603.partial.csv` and made read-only (the l = 4, 6 and l = 2 runs differ in `l` and `GAMS`):
+
+```
+PARTIAL_DIR=$SCRATCH GAMS=0.001,0.03,0.3,1,3,10,40,137,300,1000,6000 python -I convergence.py 5 --replay
+```
+
+Checks, from the raw folder `I353-dh170` (`NEW` is this directory, `REC` defaults to `./records`):
+`NEW=<checkout>/phase2/nonradial python3 -I check_i353.py check [--mutate=sign|spread|block]`.
+
+**Not matching the task, and stale text** (reported, not changed; the files are outside #353's):
+
+- The task expected the printed spreads to change; they do not (above). The tag is checked against r_m for that reason.
+- No stored record held all eight γ of the l = 2 output, so six γ were evaluated (above) and the output's time column
+  was not reproducible from any stored record, as the G0 row shows.
+- §3a's bullet "`convergence.py`'s same-r_m spread leaves out the base variant … Including it changes no printed spread
+  at l = 5 or 6" describes the old code. The tagged spread includes the base at l = 2, 4, 5 and 6, and the change is the
+  one in the table above.
+- §8's rows for `convergence.py` and the four outputs do not mention the per-variant D block, `--replay` or the tags.
