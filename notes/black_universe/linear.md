@@ -157,7 +157,7 @@ the exception holds only against waves incident on an unperturbed horizon. The r
    above the seed. *Acceptance:* no divergent lifetime to t = 30 for class R at h = 0.005 and 0.0025 with the seed falling by 4 per halving; the slope 1/κ along the tuned family. *Depends on:* #217, #232.
 4. **The horizon sector from Cauchy data.** *What:* count the free data on a spacelike slice through the horizon at c = −1 and show whether `c₂` is free there. *Why:* decides whether the growth belongs to physical initial data.
    *Acceptance:* `c₂` as a functional of slice data, checked on the linear solver's solutions to 1e-6. *Depends on:* #232.
-5. **The static term as a source.** *What:* add `M(x)` to the 1D equation and reproduce classes A0, A1R, A1L. *Acceptance:* `Y` to 2e-3 of its maximum; a wrong `M` fails. *Depends on:* #232.
+5. **The static term as a source.** *What:* add `M(x)` to the 1D equation and reproduce classes A0, A1R, A1L. *Acceptance:* `Y` to 2e-3 of its maximum; a wrong `M` fails. *Depends on:* #232. *Done in #249 ([horizon_recount.md](horizon_recount.md)): E1–E3, 4.1e-5, 5.7e-5, 2.0e-5 of the running maximum at h = 0.01 for A0, A1R, A1L; a sign-flipped M fails.*
 
 ## Reproduce
 
