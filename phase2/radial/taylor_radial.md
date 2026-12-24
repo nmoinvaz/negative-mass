@@ -847,3 +847,33 @@ different stars and a different root finder).
   the gauge of a lane whose normalization row is nearly orthogonal is replaced (A13a: at alpha_0 = 2.0 lane 3 uses -0.12 for
   0.12), and the qd planted lane is not done (A13c). `eigR` scales the far radius by 3/40 so that R1's pair stays a pair (A13b).
 - **Not done**: the qd planted lane, Q1b, Q2 (the qd eigen lane).
+
+### 12.10 Mutations
+
+Each ran from the same stars as the real runs (`controls/<name>/` of the raw folder; `run_03_m_<name>.log`, and
+`run_05_m_eigj1drop.log` for `eigj1drop`). Expected outcomes are those of 12.6, written before any run.
+
+| Mutation | Expected (12.6) | Measured | Fires | As predicted |
+|---|---|---|---|---|
+| `eignorm` | sigma^2 stays at its start, 6.1e-10 and 3.6e-9 off | P-E fails at 2.0e-2 absolute; E1 6.10e-10 (alpha_0 = 2.0) and 3.65e-9 (3.0) | yes | yes |
+| `eigj1drop` | Newton fails or does not converge | P-E and E1 fail: "singular or non-finite pivot", not converged, sigma^2 stays at its start (6.10e-10 and 3.65e-9 off) | yes | yes |
+| `eigj1scale` | shift -9.99999e-7 relative | E1 1.00e-6; shift -9.99999000e-07 against the predicted -9.99999000e-07 (difference 4.5e-23) | yes | yes |
+| `eigR` | sigma^2 moves by 1e-6 to 1e-1 | E1 5.76e-7 and 5.84e-7 (lane 0; lane spread 4.4e-7 and 3.2e-6); R1 5.4e-9 and 1.1e-8; G1 5.7e-9 and 5.9e-8 | yes | lane 0 is below the range, the lane spread at 3.0 is inside it; far above the bar either way |
+| `qdtol` | N, M move by 1e-20 or more; omega_N, omega_M by at least **1e-17** | N, M move by -3.1e-20 to -3.8e-20; omega_N 1.1e-20, omega_M 1.5e-20 | yes, at 1.1 to 1.5 times the bar | **no**: the omega shift is 6e2 to 9e2 times below the prediction |
+| `qdpi` | omega_N, omega_M move by about **1e-16** | omega_N, omega_M 3.4e-19; M moves by a uniform 2.201e-16, N by -1.8e-18 | yes, at 34 times the bar | **no**: the omega shift is 3e2 times below the prediction |
+| `qdorder30` | no miss; at most 1e-26 | omega_N 5.8e-30, omega_M 3.2e-30; the check passes | no miss | yes |
+| `jt30` | N, M bit-identical | not run | | |
+
+- **Why the two predictions were off** (raw A17, `star_shifts.py` and `star_shifts.txt`). omega_N and omega_M are locations of the
+  extremum of an interpolating polynomial over nine stars, so a shift that is smooth or uniform across the window moves them
+  little. Under `qdtol` the star shifts are smooth in omega (spread over the window 2.2e-21 in N and 2.6e-21 in M, against shifts of
+  3e-20), and the omega shift follows the slope, not the level; the factor 1e3 between the star shift and the omega shift in 12.6 had no derivation. Under `qdpi` the
+  mutation multiplies eps by 1 + 2.2e-16 (the double's epsilon, not 1e-16), which scales M(omega) by a uniform 2.201e-16 (spread
+  6e-20) and cannot move its extremum; omega moves by the spread. Both explanations are read from the per-star shifts; no run
+  tested them separately.
+- **`qdtol` fires by a factor of only 1.1 to 1.5 over the bar.** The check E2 would not detect a plan-tolerance error somewhat
+  smaller than this mutation's. If the omega shift scales with the tolerance (not tested), a tolerance below about 7e-21 passes.
+  The bar of 1e-20 is unchanged.
+- **`eigj1drop`** first ended in a driver exception: the E1 and P-E lines formatted a failed Newton's `fnorm` (a message, not a
+  number) as a float. The lines now print the message (87c5ee3, `fn1`); the rerun above is on that driver. The first run's files stay
+  as `run_03_m_eigj1drop.*`.
