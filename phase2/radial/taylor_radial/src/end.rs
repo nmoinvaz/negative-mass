@@ -298,38 +298,54 @@ pub fn gate_star(cfg: &bvp::StarCfg, r: &cont::FamRow, thr: f64) -> (bool, Strin
     let (rw, rn, rm) = (rel(r.info.omega, w2), rel(r.n, n2), rel(r.info.mass, i2.mass));
     let g2 = fnorm2 <= 1e-24 && rw <= 1e-22 && rn <= 1e-22 && rm <= 1e-22;
     let grid = family::grid(0.2, thr, 24, 32);
-    let vals = |c: &bvp::StarCfg, i: &bvp::StarInfo| -> Result<Vec<(f64, f64)>, String> {
+    let vals = |c: &bvp::StarCfg, i: &bvp::StarInfo, rm: Option<f64>| -> Result<(Vec<(f64, f64)>, f64), String> {
         let mut st = crate::clone_info(i);
         st.converged = true;
         let prep = family::prepare(c, st, 0.0, 0.995 * thr)?;
-        Ok(family::scan(&prep.radial::<DD>(30, 1.232595164407831e-30), &grid, 40.0).vals)
+        let mut rp = prep.radial::<DD>(30, 1.232595164407831e-30);
+        if let Some(m) = rm {
+            rp.r_m = m;
+        }
+        Ok((family::scan(&rp, &grid, 40.0).vals, rp.r_m))
     };
-    let (d1, d2) = (vals(cfg, &r.info), vals(&cfg2, &i2));
+    let cmp = |a: &[(f64, f64)], b: &[(f64, f64)]| {
+        let skew = if crate::mutate::on("gate_dskew") { 1.0 + 1e-6 } else { 1.0 };
+        let sign_eq = a.iter().zip(b).all(|(x, y)| (x.1 < 0.0) == (y.1 < 0.0));
+        let max_rel = a.iter().zip(b).map(|(x, y)| (x.1 - y.1 * skew).abs() / x.1.abs().max(y.1.abs())).fold(0.0, |m: f64, v| if v.is_nan() { f64::NAN } else { m.max(v) });
+        (sign_eq, max_rel)
+    };
+    let d1 = vals(cfg, &r.info, None);
+    let d2 = vals(&cfg2, &i2, None);
+    let d2m = match &d1 {
+        Ok((_, m1)) => vals(&cfg2, &i2, Some(*m1)),
+        Err(e) => Err(e.clone()),
+    };
     let mut dump = String::new();
-    let (g3, ng, sign_eq, max_rel, err) = match (d1, d2) {
-        (Ok(a), Ok(b)) => {
-            let sign_eq = a.iter().zip(&b).all(|(x, y)| (x.1 < 0.0) == (y.1 < 0.0));
-            let max_rel = a.iter().zip(&b).map(|(x, y)| (x.1 - y.1).abs() / x.1.abs().max(y.1.abs())).fold(0.0, f64::max);
-            if !(sign_eq && max_rel <= 1e-12) {
+    let (g3, ng, sign_eq, max_rel, own, err) = match (d1, d2, d2m) {
+        (Ok((a, m1)), Ok((b, m2)), Ok((c, _))) => {
+            let (sign_eq, max_rel) = cmp(&a, &c);
+            let (own_sign, own_rel) = cmp(&a, &b);
+            let g3 = sign_eq && max_rel <= 1e-12;
+            if !g3 {
                 let col = |f: &dyn Fn(usize) -> f64| (0..a.len()).map(|i| format!("\"{:e}\"", f(i))).collect::<Vec<_>>().join(",");
                 dump = format!(
                     "\n{{\"cmd\":\"gate_d\",\"alpha_c\":{},\"s2\":[{}],\"d1\":[{}],\"d2\":[{}]}}",
                     r.alpha_c,
                     col(&|i| a[i].0),
                     col(&|i| a[i].1),
-                    col(&|i| b[i].1)
+                    col(&|i| c[i].1)
                 );
             }
-            (sign_eq && max_rel <= 1e-12, a.len(), sign_eq, max_rel, String::new())
+            (g3, a.len(), sign_eq, max_rel, format!("{{\"signs_equal\":{},\"max_rel\":{:e},\"r_m1\":{},\"r_m2\":{}}}", own_sign, own_rel, m1, m2), String::new())
         }
-        (a, b) => (false, 0, false, f64::NAN, format!("{:?} {:?}", a.err(), b.err())),
+        (a, b, c) => (false, 0, false, f64::NAN, "null".to_string(), format!("{:?} {:?} {:?}", a.err(), b.err(), c.err())),
     };
     let pass = g1 && g2 && g3;
     (
         pass,
         format!(
-            "{{\"cmd\":\"gate\",\"alpha_c\":{},\"pass\":{},\"G1\":{{\"fnorm\":{:e},\"pass\":{}}},\"G2\":{{\"fnorm2\":{:e},\"rel_omega\":{:e},\"rel_N\":{:e},\"rel_M\":{:e},\"r_t2\":{:.2},\"pass\":{}}},\"G3\":{{\"ngrid\":{},\"signs_equal\":{},\"max_rel\":{:e},\"pass\":{},\"err\":\"{}\"}}}}{}",
-            r.alpha_c, pass, fnorm, g1, fnorm2, rw, rn, rm, i2.r_t, g2, ng, sign_eq, max_rel, g3, err.replace('"', "'"), dump
+            "{{\"cmd\":\"gate\",\"alpha_c\":{},\"pass\":{},\"G1\":{{\"fnorm\":{:e},\"pass\":{}}},\"G2\":{{\"fnorm2\":{:e},\"rel_omega\":{:e},\"rel_N\":{:e},\"rel_M\":{:e},\"r_t2\":{:.2},\"pass\":{}}},\"G3\":{{\"ngrid\":{},\"signs_equal\":{},\"max_rel\":{:e},\"pass\":{},\"own_rm\":{},\"err\":\"{}\"}}}}{}",
+            r.alpha_c, pass, fnorm, g1, fnorm2, rw, rn, rm, i2.r_t, g2, ng, sign_eq, max_rel, g3, own, err.replace('"', "'"), dump
         ),
     )
 }
@@ -359,13 +375,17 @@ pub fn cmd_rmscan(a: &Args) {
     let d1_at_m2 = scan(&r1);
     r2.r_m = m1;
     let d2_at_m1 = scan(&r2);
-    let worst = |x: &[f64], y: &[f64]| x.iter().zip(y).map(|(p, q)| (p - q).abs() / p.abs().max(q.abs())).fold(0.0, f64::max);
+    let worst = |x: &[f64], y: &[f64]| x.iter().zip(y).map(|(p, q)| (p - q).abs() / p.abs().max(q.abs())).fold(0.0, |a: f64, b| if b.is_nan() { f64::NAN } else { a.max(b) });
     let signs = |x: &[f64], y: &[f64]| x.iter().zip(y).all(|(p, q)| (*p < 0.0) == (*q < 0.0));
     println!(
-        "{{\"cmd\":\"rmscan\",\"alpha_c\":{},\"r_m1\":{},\"r_m2\":{},\"n\":{},\"signs_equal\":{},\"own_rm\":{:e},\"star1_at_rm2_vs_star2\":{:e},\"star2_at_rm1_vs_star1\":{:e}}}",
+        "{{\"cmd\":\"rmscan\",\"alpha_c\":{},\"r_m1\":{},\"r_m2\":{},\"d\":[{:e},{:e},{:e},{:e}],\"n\":{},\"signs_equal\":{},\"own_rm\":{:e},\"star1_at_rm2_vs_star2\":{:e},\"star2_at_rm1_vs_star1\":{:e}}}",
         info.alpha_c.to_f64(),
         m1,
         m2,
+        d1[28],
+        d2[28],
+        d1_at_m2[28],
+        d2_at_m1[28],
         grid.len(),
         signs(&d1, &d2),
         worst(&d1, &d2),
