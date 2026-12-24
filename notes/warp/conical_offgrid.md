@@ -560,4 +560,4 @@ so 126 records at both tolerances to the end would take 35 h, over the 24 h of 1
 | rtol 1e-14 to the first crossing, (b) | 20 | at most 716 s (the six's 1e-14 run to the end) | at most 4.0 h |
 | rtol 1e-14 to the first crossing, (a) | not known before the 1e-12 pass | at most 716 s | at most 0.2 h per record |
 
-The controls of 12.2 and 12.6 pass on `3b9f088` (`controls_3b9f088.log`, exit 0, 0 failing).
+The controls of 12.2 and 12.6 pass on the module of `06ac388` (`controls_06ac388.log`, exit 0, 0 failing).
