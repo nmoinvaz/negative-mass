@@ -202,6 +202,10 @@ grid statement. The count of three is **certified** by #133's interval cover ove
 spurious factor B′ − A′ has one root per wall, where E1 and E2 have no finite common root. #136 reproduced the count with
 independent exact-rational interval code ([review_he_type3_count.md](review_he_type3_count.md)).
 
+*2026-12-23 (#137):* [he_type3_speeds.md](he_type3_speeds.md) certifies the count along the speed with the same cover, at 56
+speeds at Le (0.002 to 1000) and 51 at Rodal (0.005 to 1000). It is 3 up to v = 7.3558 and 2 from 7.3559 at Le, and 3 up to
+19.9372 and 2 from 19.9374 at Rodal, so the end of A in the table above lies inside each bracket.
+
 ## 6. What this says for the exclusion of #57
 
 he_type.md leaves D = 0 to the rank test: Type I allows a scalar and a perfect fluid, Type II a scalar and a fluid with a null

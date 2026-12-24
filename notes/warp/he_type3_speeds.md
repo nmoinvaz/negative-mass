@@ -104,7 +104,7 @@ only at the speeds themselves. Where the curve could change count more than once
 hidden. The bisection (`--bisect`) halves a bracket until its relative width is below 2 × 10⁻⁵ or the midpoint speeds
 are unresolved.
 
-The tanh-form check is as in section 3 of he_type3_count.md: P (150 + z/2 digits, from `jets_mp` through the identity of
+The tanh-form check is as in section 3 of he_type3_count.md: P (100 + z/2 digits, from `jets_mp` through the identity of
 section 0 there) has the sign of g at every leaf end and midpoint with z ≤ 2000, and changes sign across every root
 cell. It is **numerical evidence**, not part of the proof, and a disagreement stops the run: a control that fails on
 real data is not to be explained away. For z > 2000 the tanh form needs more than 1000 digits, so the check stops at
@@ -213,9 +213,10 @@ run. One JSON line is written per speed as it finishes, so the run is resumable.
 
 ## 7. Trusted code and assumptions
 
-Trusted: that of he_type3_count.md (mpmath `iv` at 50 and 90 digits, sympy, `Fraction`, and `he_type3.shadow()`'s table
+Trusted: that of he_type3_count.md (mpmath `iv` at 50 and 90 digits, and at the raised precision of section 2 for root
+cells beyond z = 40, sympy, `Fraction`, and `he_type3.shadow()`'s table
 of E1, E2 and P), and the assembly code of `he_type3_speeds.py`, which is checked only by the controls above. The
-tanh-form values at 150 or more digits are not trusted for the proof.
+tanh-form values at 100 or more digits are not trusted for the proof.
 
 Assumed: the theorem of he_type3.md, constant v, the Alcubierre metric of he_type.md, and that the table of
 `he_type3.shadow()` is right at every v (it is a polynomial identity in φ, A′, B′ and does not depend on v).
@@ -225,16 +226,97 @@ Not covered: speeds off the grids (except as brackets), v < 0.002 or > 1000, oth
 
 ## 8. Commands
 
-From the repository root, in the environment of [`setup.md`](../../setup.md):
+From the repository root, in the environment of [`setup.md`](../../setup.md), with the raw repository cloned beside it
+(`git clone git@github.com:nmoinvaz/negative-mass-raw.git ../negative-mass-raw`):
 
-    python3 notes/warp/he_type3_speeds.py --checks=planted-merge,planted-cross,lemmas,paper
+    python3 notes/warp/he_type3_speeds.py --checks=planted-merge,planted-cross,lemmas,paper,far
     python3 notes/warp/he_type3_speeds.py --eqend
     python3 notes/warp/he_type3_speeds.py --speed=Le:7.36
     python3 notes/warp/he_type3_speeds.py --run=Le --out=le.jsonl --dps=50,90
     python3 notes/warp/he_type3_speeds.py --bisect=Le --out=le.jsonl --dps=50,90
-    python3 notes/warp/he_type3_speeds.py --summary le.jsonl rodal.jsonl --text=he_type3_speeds_output.txt --brackets=brackets.json
-    python3 notes/warp/he_type3_speeds.py --checks=bracket --brackets=brackets.json
-    python3 notes/warp/he_type3_speeds.py --mutate=sigma-1e-3 --brackets=brackets.json
+    python3 notes/warp/he_type3_speeds.py --summary ../negative-mass-raw/I137-dh170/jsonl/le.jsonl ../negative-mass-raw/I137-dh170/jsonl/rodal.jsonl --text=notes/warp/he_type3_speeds_output.txt --brackets=notes/warp/he_type3_speeds_brackets.json
+    python3 notes/warp/he_type3_speeds.py --checks=bracket --brackets=notes/warp/he_type3_speeds_brackets.json
+    python3 notes/warp/he_type3_speeds.py --mutate=sigma-1e-3 --brackets=notes/warp/he_type3_speeds_brackets.json
+    python3 notes/warp/he_type3_speeds_plot.py --jsonl ../negative-mass-raw/I137-dh170/jsonl/le.jsonl ../negative-mass-raw/I137-dh170/jsonl/rodal.jsonl --brackets notes/warp/he_type3_speeds_brackets.json --out notes/warp/he_type3_speeds.svg
 
-`--mutate=NAME` runs the target checks of one control and exits 0 when it fires. One speed takes 2 to 5 minutes, a
-planted family 3 to 10 minutes, the table build 14 seconds per process.
+`--mutate=NAME` runs the target checks of one control and exits 0 when it fires. One speed takes 1 to 15 minutes (the
+slowest are v ≥ 500, whose z_t is above 10¹²), a planted family 3 to 10 minutes, the table build 14 seconds per process.
+The `--summary` command takes 2 seconds and reproduces `he_type3_speeds_output.txt` and
+`he_type3_speeds_brackets.json` byte for byte from the raw records. `--run` and `--bisect` append to their output file and
+skip the speeds already in it.
+
+## 9. Results
+
+December 2026. The run of record is `he_type3_speeds.py` at commit 8478029 on dh170-fedora (Intel Core i7-7700, 8
+threads, shared with other jobs). Per-speed records, logs and the control logs are in the raw folder `I137-dh170/` of
+[negative-mass-raw](https://github.com/nmoinvaz/negative-mass-raw) at commit a102d47ec, and are not copied here. The
+full table is [he_type3_speeds_output.txt](he_type3_speeds_output.txt), the brackets are in
+[he_type3_speeds_brackets.json](he_type3_speeds_brackets.json) and the graph is
+[he_type3_speeds.svg](he_type3_speeds.svg).
+
+![count along the speed](he_type3_speeds.svg)
+
+**Answer.** All 56 speeds at Le and all 51 at Rodal are **certified**; none is unresolved. The count is 3 below one
+speed and 2 above it at each wall, and changes once.
+
+| wall | speeds | count 3 | count 2 | bracket of the change | relative width | end of A, section 5 |
+|---|---|---|---|---|---|---|
+| Le (σR_b = 8) | 56, 0.002 to 1000 | v ≤ 7.3558 | v ≥ 7.3559 | [7.3558, 7.3559] | 1.36 × 10⁻⁵ | 7.35585, inside |
+| Rodal (σR_b = 20) | 51, 0.005 to 1000 | v ≤ 19.9372 | v ≥ 19.9374 | [19.9372, 19.9374] | 1.0 × 10⁻⁵ | 19.9373, inside |
+
+A bracket means that the count differs at its two ends, so the count changes at least once in it. That it changes
+exactly once is **numerical evidence**, from section 5: the curve has no other turning point in v, and the grid has no
+ratio between neighbors above 2. The brackets are narrower than the shift of the end of A when σ moves by 10⁻³
+(1.48 × 10⁻⁴ at Le and 2.58 × 10⁻⁴ at Rodal, relative), which is what the `bracket` check and the `sigma-1e-3` control
+rest on. The bisection added one speed per wall to the grid: 7.3559 at Le and 19.9372 at Rodal. Every speed was
+certified at 50 digits; the 90-digit retry was never needed.
+
+**Against section 5.** The brackets contain the ends of A. The certified boxes also match the radii of its table, which
+come from a different route (Newton on the quartic in v²). The two share the polynomial table of `he_type3.shadow()`.
+
+| point | certified box | section 5 |
+|---|---|---|
+| Le, third A point at v = 7.3558 | r = 1.130294790, w = 1.0 × 10⁻¹⁸ | A ends at r = 1.130295 |
+| Le, B at v = 1000 | r = 1.043321748 | B starts at r = 1.043322 |
+| Rodal, third A point at v = 19.9372 | r = 5.377616086, w = 2.0 × 10⁻¹⁹ | A ends at r = 5.377617 |
+| Rodal, B at v = 1000 | r = 5.086643422 | B starts at r = 5.086643 |
+
+Below the bracket both walls have the pattern of section 5, A twice and B once. At Le v = 0.002 the two A points are at
+r = 1.007697 and 1.007828, on either side of r_T = 1.007762 with T of opposite signs, and B is at r = 161.88 with w =
+0.9999953. Above the bracket A has one point and B one. No count differs from section 5's and no speed is unresolved,
+so there is no discrepancy to report.
+
+**Small v: B goes to infinity.** Branch B at small v is a root of P at z = 2σr near 5.18 / v (Le v = 0.002: z = 2590.1;
+Rodal v = 0.005: z = 1031.3). It has T of order e⁻ᶻ and w = 1 − O(v²), and classifying it needs the raised precision of
+section 2. The independent tanh-form check reaches z = 2000, so the root at Le v = 0.002 is covered by the `far` check
+instead: it evaluates the tanh-form P, at 100 + z/2 digits, at z = 2590.100796434194 ∓ 10⁻⁸ and finds opposite signs (a scan
+of its sign over z ≤ 2800 is in the raw folder, `pilot/far_scan_Le_0.002.txt`).
+
+**Controls.** All ran on the code of record, except where noted.
+
+| check | verdict |
+|---|---|
+| `planted-merge` | pass: counts 4 and 6 on either side of the double root, exact; refused at μ = 0 with the leaf holding z = 1/3 |
+| `planted-cross` | pass: counts 3 and 2 on either side, exact; refused at λ = 2/3 |
+| `lemmas` | pass at the eight speeds |
+| `paper` | pass: count 3 at Le v = 1/2 and Rodal v = 1, radii within 3.6 × 10⁻¹² of he_type3_output.txt |
+| `far` | pass: Le v = 1/100 and 1/500, count 3, far point at z = 511.7372032340272 and 2590.100796434194 |
+| `bracket` | pass: both ends of both brackets re-certify to 3 and 2 (1428 s) |
+
+The 15 mutation controls all fire: `zt-fixed`, `no-tail-small`, `drop-P-term-low`, `drop-P-term`, `eps-typo`,
+`no-tail-large`, `cell-gap`, `skip-y`, `family-nomerge`, `family-nocross`, `w-range`, `T-off`, `krawczyk-nocorr`,
+`cls-fixed` and `sigma-1e-3`. Two are silent on one target: `T-off` on `planted-cross` and `krawczyk-nocorr` on `paper`
+(the other targets fire). `sigma-1e-3` fires on both targets at the code of record: with σ + 10⁻³ the upper end of each bracket certifies to 3
+instead of 2, and the `paper` radii move by 4.2 × 10⁻⁵ and 7.9 × 10⁻⁵ (1206 s for `bracket`). The first 14 ran at commit 0c5f995, before the precision rule of section 2. The
+paper, planted and lemma checks were rerun at the code of record and give the same numbers. `cls-fixed` fires because the far
+check leaves both speeds unresolved at the base precision (340 s and 214 s).
+
+**Cost.** Process time was 4.68 h at Le and 4.25 h at Rodal, 4.6 h of wall time on two processes at `nice -n 19`
+with a load of 5 to 12 from other jobs. A speed near the paper's takes 35 to 140 s and a speed at v ≥ 100 takes 9 to 58
+minutes, because z_t grows as v (1.1 × 10¹³ at v = 1000) and the cover is run on a piece per doubling. The time
+depends on the load of the machine and is not monotone in v: Le v = 500 took 3499 s and v = 1000 took 2050 s.
+
+**What is certified.** The count at each of the 107 speeds, in the sense of section 2 and with the trusted code of
+section 7. The tanh-form check agreed with the cover at every speed (`agree_g`, `agree_y` and `cells` true in all 107
+records). Not certified: the count at speeds off the grid, which is evidence between the grid speeds; and v < 0.002 or
+v > 1000.
