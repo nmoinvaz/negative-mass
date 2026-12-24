@@ -274,11 +274,6 @@ fn amp_plain(y: &[Fl<DV, 1>]) -> f64 {
     (0..4).fold(0.0f64, |m, f| m.max(y[f].amax()))
 }
 
-fn amp_q(eq: &EigenEq, y: &[Fl<DV, 1>], x: f64) -> f64 {
-    let d = if eq.chi_scale { x * x } else { 1.0 };
-    (0..3).fold(y[3].amax() / d, |m, f| m.max(y[f].amax()))
-}
-
 /// Taylor steps of order kt from xa to xb (either direction), each at most to the end of its table step and at most
 /// what the last two terms allow at tol_rel times the state's size; returns the step points, both ends included.
 pub fn march(eq: &EigenEq, y: &mut St, xa: f64, xb: f64, kt: usize, tol_rel: f64, mut at: impl FnMut(f64, &St)) -> Vec<f64> {
@@ -423,6 +418,55 @@ fn place(ln: &[f64], efolds: f64) -> Vec<usize> {
     nodes
 }
 
+/// Gram-Schmidt on a plane's two columns in (A, A', Gt, chi / dq), lane by lane. The columns are replaced by the orthonormal
+/// ones (field s stays) and the upper-triangular factors (r11, r12, r22) that took the old columns to them are returned.
+fn orthonormalize(cols: &mut [St; 2], dq: f64) -> [[f64; 3]; 8] {
+    let sc = DD::from_f64(dq);
+    let mut out = [[0.0f64; 3]; 8];
+    let mut q = [[[DD::ZERO; 8]; 4]; 2];
+    for j in 0..8 {
+        let v: [[DD; 4]; 2] = std::array::from_fn(|c| std::array::from_fn(|f| {
+            let x = cols[c][f].get(j);
+            if f == 3 { x / sc } else { x }
+        }));
+        let n1 = v[0].iter().map(|x| x.hi * x.hi).sum::<f64>().sqrt();
+        let q1: [DD; 4] = std::array::from_fn(|f| v[0][f] * DD::from_f64(1.0 / n1));
+        let d1: f64 = (0..4).map(|f| q1[f].hi * v[1][f].hi).sum();
+        let mut w2: [DD; 4] = std::array::from_fn(|f| v[1][f] - q1[f] * DD::from_f64(d1));
+        let d2: f64 = (0..4).map(|f| q1[f].hi * w2[f].hi).sum();
+        w2 = std::array::from_fn(|f| w2[f] - q1[f] * DD::from_f64(d2));
+        let n2 = w2.iter().map(|x| x.hi * x.hi).sum::<f64>().sqrt();
+        assert!(n1.is_finite() && n1 > 0.0 && n2.is_finite() && n2 > 0.0, "orthonormalize: lane {j} norms {n1:e}, {n2:e}");
+        for f in 0..4 {
+            q[0][f][j] = q1[f];
+            q[1][f][j] = w2[f] * DD::from_f64(1.0 / n2);
+        }
+        out[j] = [n1, d1 + d2, n2];
+    }
+    for c in 0..2 {
+        for f in 0..4 {
+            let lanes: [DD; 8] = std::array::from_fn(|j| if f == 3 { q[c][f][j] * sc } else { q[c][f][j] });
+            cols[c][f] = load8(&lanes);
+        }
+    }
+    out
+}
+
+/// R^-1 w for the upper-triangular R = [[r11, r12], [0, r22]]
+fn rsolve(r: [f64; 3], w: [f64; 2]) -> [f64; 2] {
+    let w1 = w[1] / r[2];
+    [(w[0] - r[1] * w1) / r[0], w1]
+}
+
+/// the state sum_c w_c cols[c] in each lane (fields 0..3), then s
+fn combine(cols: &[St; 2], w: &[[f64; 2]; 8], s0: DD) -> St {
+    let mut y: St = (0..4)
+        .map(|f| load8(&std::array::from_fn(|j| cols[0][f].get(j) * DD::from_f64(w[j][0]) + cols[1][f].get(j) * DD::from_f64(w[j][1]))))
+        .collect();
+    y.push(Fl::<DV, 1>::splat(s0));
+    y
+}
+
 pub fn build<'a>(eq: EigenEq<'a>, o: &BuildOpts) -> Result<Built<'a>, String> {
     let tab = eq.tab;
     let bnd = |p: usize| if p == 0 { tab.x0[0] } else { tab.x1[p - 1] };
@@ -439,22 +483,35 @@ pub fn build<'a>(eq: EigenEq<'a>, o: &BuildOpts) -> Result<Built<'a>, String> {
             eq.right_state::<DV>(bnd(i_t), &data, &[], &())
         }
     };
-    // pass 1: two regular columns out to r_m, two plane columns in from r_t
+    let dq_at = |x: f64| if eq.chi_scale { x * x } else { 1.0 };
+    let lane_growth = |r: &[[f64; 3]; 8]| r.iter().map(|x| x[0].ln()).fold(f64::NEG_INFINITY, f64::max);
+    // pass 1: the two regular columns out to r_m and the two plane columns in from r_t, each plane kept as an orthonormal
+    // frame at every boundary so that growth does not make its columns parallel
     let mut yc = [col(true, 0), col(true, 1)];
-    let mut ln_out = vec![(amp_q(&eq, &yc[0], bnd(0)).max(amp_q(&eq, &yc[1], bnd(0)))).ln()];
+    let mut r_y = vec![orthonormalize(&mut yc, dq_at(bnd(0)))];
+    let mut f_y = vec![yc.clone()];
+    let mut ln_out = vec![0.0f64];
     for p in 0..i_m {
         for k in 0..2 {
             march(&eq, &mut yc[k], bnd(p), bnd(p + 1), kt, o.tol_rel, |_, _| {});
         }
-        ln_out.push(amp_q(&eq, &yc[0], bnd(p + 1)).max(amp_q(&eq, &yc[1], bnd(p + 1))).ln());
+        let r = orthonormalize(&mut yc, dq_at(bnd(p + 1)));
+        ln_out.push(ln_out[p] + lane_growth(&r));
+        r_y.push(r);
+        f_y.push(yc.clone());
     }
     let mut zc = [col(false, 0), col(false, 1)];
-    let mut ln_in = vec![(amp_q(&eq, &zc[0], bnd(i_t)).max(amp_q(&eq, &zc[1], bnd(i_t)))).ln()];
+    let mut r_z = vec![orthonormalize(&mut zc, dq_at(bnd(i_t)))];
+    let mut f_z = vec![zc.clone()];
+    let mut ln_in = vec![0.0f64];
     for p in (i_m + 1..=i_t).rev() {
         for k in 0..2 {
             march(&eq, &mut zc[k], bnd(p), bnd(p - 1), kt, o.tol_rel, |_, _| {});
         }
-        ln_in.push(amp_q(&eq, &zc[0], bnd(p - 1)).max(amp_q(&eq, &zc[1], bnd(p - 1))).ln());
+        let r = orthonormalize(&mut zc, dq_at(bnd(p - 1)));
+        ln_in.push(ln_in[i_t - p] + lane_growth(&r));
+        r_z.push(r);
+        f_z.push(zc.clone());
     }
     // nodes: out run 0..=i_m, in run i_t down to i_m
     let out_nodes = place(&ln_out, o.efolds);
@@ -463,14 +520,18 @@ pub fn build<'a>(eq: EigenEq<'a>, o: &BuildOpts) -> Result<Built<'a>, String> {
     nodes_p.extend(in_nodes.iter().rev().skip(1));
     let m = out_nodes.len() - 1;
     let kk = nodes_p.len();
-    // the null direction of [Y1 Y2 -Z1 -Z2] at r_m, lane by lane
+    // the null direction of [Y1 Y2 -Z1 -Z2] at r_m, lane by lane, and the eigenfunction's coefficients on every frame:
+    // y(p) = Y~_p w_p, w_p = R_{p+1}^-1 w_{p+1} going in and w_{p+1} = R_p^-1 w_p going out along the right plane
     let r_m = bnd(i_m);
-    let dq = if eq.chi_scale { r_m * r_m } else { 1.0 };
+    let dq = dq_at(r_m);
     let mut abcd = [[0.0f64; 4]; 8];
     let mut null_ratio = [0.0f64; 8];
+    let mut wy = vec![[[0.0f64; 2]; 8]; i_m + 1];
+    let mut wz = vec![[[0.0f64; 2]; 8]; i_t - i_m + 1];
+    let (fy_m, fz_m) = (&f_y[i_m], &f_z[i_t - i_m]);
     for j in 0..8 {
         let mut a = [[0.0f64; 4]; 4];
-        for (cidx, y) in [&yc[0], &yc[1], &zc[0], &zc[1]].into_iter().enumerate() {
+        for (cidx, y) in [&fy_m[0], &fy_m[1], &fz_m[0], &fz_m[1]].into_iter().enumerate() {
             let sgn = if cidx < 2 { 1.0 } else { -1.0 };
             for r in 0..4 {
                 a[r][cidx] = sgn * y[r].get(j).hi / if r == 3 { dq } else { 1.0 };
@@ -495,37 +556,52 @@ pub fn build<'a>(eq: EigenEq<'a>, o: &BuildOpts) -> Result<Built<'a>, String> {
         }
         let big = ev.iter().cloned().fold(0.0f64, f64::max);
         null_ratio[j] = (ev[lo].max(0.0) / big).sqrt();
-        let mut v = [0.0f64; 4];
-        for i in 0..4 {
-            v[i] = vec[i][lo] / cn[i];
+        let v: [f64; 4] = std::array::from_fn(|i| vec[i][lo] / cn[i]);
+        wy[i_m][j] = [v[0], v[1]];
+        for p in (1..=i_m).rev() {
+            wy[p - 1][j] = rsolve(r_y[p][j], wy[p][j]);
         }
-        let nrm = v[0] + GAUGE[j] * v[1];
-        if nrm.abs() < 0.05 * (v[0] * v[0] + v[1] * v[1]).sqrt() && !mutate::on("eigR") {
-            return Err(format!("lane {j}: the gauge row is nearly orthogonal to (a, b) = ({:e}, {:e})", v[0], v[1]));
+        let ab = rsolve(r_y[0][j], wy[0][j]);
+        wz[i_t - i_m][j] = [v[2], v[3]];
+        for n in (1..=i_t - i_m).rev() {
+            wz[n - 1][j] = rsolve(r_z[n][j], wz[n][j]);
         }
-        for i in 0..4 {
-            abcd[j][i] = v[i] / nrm;
+        let cd = rsolve(r_z[0][j], wz[0][j]);
+        let nrm = ab[0] + GAUGE[j] * ab[1];
+        if nrm.abs() < 0.05 * (ab[0] * ab[0] + ab[1] * ab[1]).sqrt() && !mutate::on("eigR") {
+            return Err(format!("lane {j}: the gauge row is nearly orthogonal to (a, b) = ({:e}, {:e})", ab[0], ab[1]));
+        }
+        abcd[j] = [ab[0] / nrm, ab[1] / nrm, cd[0] / nrm, cd[1] / nrm];
+        for p in 0..=i_m {
+            for c in 0..2 {
+                wy[p][j][c] /= nrm;
+            }
+        }
+        for n in 0..=i_t - i_m {
+            for c in 0..2 {
+                wz[n][j][c] /= nrm;
+            }
         }
     }
-    // pass 2: the combined solutions, which plan the steps and give the nodes
-    let lane = |f: &dyn Fn(usize) -> DD| -> Fl<DV, 1> { load8(&std::array::from_fn(|j| f(j))) };
-    let (a8, b8) = (lane(&|j| DD::from_f64(abcd[j][0])), lane(&|j| DD::from_f64(abcd[j][1])));
-    let (c8, d8) = (lane(&|j| DD::from_f64(abcd[j][2])), lane(&|j| DD::from_f64(abcd[j][3])));
-    let mut node_y: Vec<St> = vec![vec![]; kk];
+    // pass 2: the nodes' states from the frames, and the steps of every segment planned from the state at its start
+    let node_y: Vec<St> = (0..kk)
+        .map(|k| {
+            let p = nodes_p[k];
+            if k <= m {
+                combine(&f_y[p], &wy[p], o.s0)
+            } else {
+                combine(&f_z[i_t - p], &wz[i_t - p], o.s0)
+            }
+        })
+        .collect();
     let mut segs: Vec<Vec<f64>> = vec![vec![]; kk - 1];
-    let mut y = eq.left_state::<DV>(bnd(0), &[a8, b8, s0], &[], &());
-    node_y[0] = y.clone();
     for k in 1..=m {
+        let mut y = node_y[k - 1].clone();
         segs[k - 1] = march(&eq, &mut y, bnd(nodes_p[k - 1]), bnd(nodes_p[k]), kt, o.tol_rel, |_, _| {});
-        node_y[k] = y.clone();
     }
-    let mut y = eq.right_state::<DV>(bnd(i_t), &[c8, d8, s0], &[], &());
-    node_y[kk - 1] = y.clone();
     for k in (m + 1..kk).rev() {
+        let mut y = node_y[k].clone();
         segs[k - 1] = march(&eq, &mut y, bnd(nodes_p[k]), bnd(nodes_p[k - 1]), kt, o.tol_rel, |_, _| {});
-        if k - 1 > m {
-            node_y[k - 1] = y.clone();
-        }
     }
     let steps: usize = segs.iter().map(|s| s.len() - 1).sum();
     let nodes: Vec<f64> = nodes_p.iter().map(|&p| bnd(p)).collect();
