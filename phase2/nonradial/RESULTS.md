@@ -1698,3 +1698,109 @@ The ratio |Δφ| L² / limit (pass at or below 1) at both radii, from `harm_circ
 | `mini_bs.py`, `mini_bs_output.txt` | validation against Macedo et al. 2013 Mini BS I polar QNM |
 | `check_bg.py` | background / denominator sanity checks |
 | `matter_sv.py`, `matter_sv_output.txt` | scalar-sector SVD diagnostic at r_m over γ ∈ [10⁻³, 0.6] (25 values), run in #8 for (ε, ω, l) = (−1, 0.7603, 2), (−1, 0.7603, 3), (+1, 0.75, 2), (+1, 0.75, 3): sv2/sv1 does not approach 0. Its minimum is 0.5845, 0.5973, 0.6051, 0.6179, each at the smallest γ = 10⁻³, and it rises to 0.959–0.960 at γ = 0.6; sv3/sv1 ≤ 8×10⁻¹⁷ (the generic null vector). The γ-range and the four stars are all it covers |
+
+## 9. Tags and per-variant D (#353)
+
+`convergence.py`'s outputs are owned by this note: §3 (l = 2), §3a (l = 4, 5, 6) and the §8 rows. **Status.** Design,
+written and pushed before any run of record; the results are added below it.
+
+Environment of the runs: Linux (dh170-fedora), Python 3.14.10, numpy 2.5.4, scipy 1.18.1, sympy 1.14.0, mpmath 1.3.0
+(`negative-mass-venv314`), `OMP_NUM_THREADS=1`, `nice -n 19`, at most 2 processes. Raw: negative-mass-raw
+`I353-dh170` (README, `check_i353.py`, its outputs). Code: `convergence.py` on `wip/i353-convergence-tags`.
+
+### Design
+
+**Tag.** Each `VARIANTS` entry gets `same_rm`: `True` for the base, rtol 1e-12, R = 90 and r0 = 3×10⁻³, `False` for
+φ_cut 1e-12 (r_m = 34.2). The spread of a row is over the finished variants tagged `True`, replacing the name rule
+`'phi_cut' not in k`, which left the base out because its name is `base (rtol1e-10, phi_cut1e-9, R60)`. The sign set is
+still over all finished variants. Variant names are unchanged, so the keys of the stored records still match.
+
+**Per-variant D.** After the rows, one line per (γ, variant), in the order of the rows and of `VARIANTS`:
+
+```
+gamma=   6e+03  rtol 1e-12                              same_rm=yes  D=-8.936082955882e-13
+```
+
+D is printed to 12 digits after the point (13 significant; at l = 5, γ = 6000 the base and rtol 1e-12 differ at the ninth),
+and `not completed` replaces D for a variant that did not finish. The rows and the r_m lines above them are not
+reformatted.
+
+**Check of the tag.** Once the problems are built, the set of tagged variants must equal the set of variants whose r_m is
+within `RM_TOL = 0.01` of the base's, or the script exits 1 before it prints a row. Declared before any run, from
+`rm_probe_output.txt` (raw): r_m = 24.1098 (base, rtol 1e-12), 24.1084 (R = 90), 24.1110 (r0 = 3×10⁻³) and 34.2051
+(φ_cut 1e-12). The same-r_m variants differ from the base by at most 1.4×10⁻³ and the r_m search grid steps by up to
+4.5×10⁻³ (R = 90); the φ_cut variant is 10.1 away. The tolerance is 7 times the first and 1/1000 of the second.
+
+**Flags.** `--replay` exits 2, before it evaluates or opens the record for append, when any (variant, γ) task is left; it
+names them on stderr. `--mutate=notag` selects the variants by the old name rule instead of the tag.
+
+### What changes in the output
+
+The printed spreads might be expected to change once the base joins them. The stored D say they do not, as #114's
+`check_spread.py` found (§3a). The base lies inside the range of the other three variants at all 35 rows whose five D are
+stored, so the range is unchanged; R = 90 and r0 deviate from it on opposite sides, so the mean moves little. Prediction,
+from `check_i353.py predict` (`predict_spread_output.txt`, raw), old printed → new printed spread per row:
+
+| γ | l = 2 | l = 4 | l = 5 | l = 6 |
+|---|---|---|---|---|
+| 0.001 | 1.1e-04 → 1.1e-04 | 1.2e-04 → 1.2e-04 | 1.3e-04 → 1.3e-04 | 1.3e-04 → 1.3e-04 |
+| 0.03 | 1.3e-04 → no stored D | 1.2e-04 → 1.2e-04 | 1.3e-04 → 1.3e-04 | 1.3e-04 → 1.3e-04 |
+| 0.3 | 2.1e-04 → no stored D | 1.9e-04 → 1.9e-04 | 1.8e-04 → 1.8e-04 | 1.7e-04 → 1.7e-04 |
+| 1 | 2.1e-04 → no stored D | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 | 2.0e-04 → 2.0e-04 |
+| 3 | 2.1e-04 → no stored D | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 |
+| 10 | 2.1e-04 → no stored D | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 |
+| 40 | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 |
+| 137 | 2.1e-04 → no stored D | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 |
+| 300 | - | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 |
+| 1000 | - | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 |
+| γ_max (3000, 6000, 12000) | - | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 | 2.1e-04 → 2.1e-04 |
+
+At five digits one of the 35 rows differs (l = 6, γ = 10: 2.1235e-04 → 2.1236e-04); the largest relative change of a
+spread is 1.2×10⁻⁶. The smallest relative distance of any printed value from a rounding boundary is 5×10⁻³, so no print
+flips. The six l = 2 rows marked "no stored D" cannot be predicted from D; the hypothesis for them is the old printed
+value, and they are checked after the run. The sign sets, D_base, D(r_m ~ 34), q and the time column of the l = 4, 5, 6
+rows are read from the same records and are predicted equal. Only the appended block is new.
+
+### Replay on the stored records
+
+No evaluation: each record is copied to a scratch `PARTIAL_DIR` (made read-only), never written in the raw clone, and
+`--replay` exits 2 if a task is left. `check_i353.py records` (`records_status_output.txt`, raw) counts the tasks left for
+each output's γ before any run:
+
+| record (negative-mass-raw) | l | results | tasks left |
+|---|---|---|---|
+| `I4-win/convergence_l4_w0.7603.partial.csv` | 4 | 66 | 0 |
+| `I114-win/convergence_l5_w0.7603.partial.csv` | 5 | 66 | 0 |
+| `I114-win/convergence_l6_w0.7603.partial.csv` | 6 | 66 | 0 |
+| `I114-win/ctl_nocap/convergence_l2_w0.7603.partial.csv` | 2 | 12 | 36 (γ = 0.03, 0.3, 1, 3, 10, 137) |
+| `I4-win/convergence_l5_w0.7603.partial.csv`, `I114-win/regen5/…` | 5 | 65 | 1 (rtol 1e-12, γ = 6000) |
+| `I4-win/convergence_l6_w0.7603.partial.csv`, `I114-win/regen6/…` | 6 | 65 | 1 (rtol 1e-12, γ = 12000) |
+| `I114-win/ctl_cap/convergence_l2_w0.7603.partial.csv` | 2 | 6 | 42 |
+
+The l = 4, 5, 6 outputs replay from the first three. The last four rows are incomplete records: the guard must exit 2 on
+each, naming exactly those tasks.
+
+**l = 2.** No stored record holds all eight γ of `convergence_l2_output.txt`; `ctl_nocap` holds γ = 10⁻³ and 40. Those
+two rows replay; for the other six (36 tasks, 364 s in the output's own time column) a second run evaluates them from
+that record, with `NPROC=2`, and writes the result to the raw folder as l = 2's record from then on. This is the only
+evaluation; it is cheap against the 78 h of #114, and without it the l = 2 output cannot gain its block. Its D_base, signs,
+D(r_m ~ 34), q_int and q_ext are compared with the old output's (printed digits), which tests the code on another
+platform; the time column is expected to differ.
+
+### Controls and pass criteria, written before the run
+
+| id | control | passes when |
+|---|---|---|
+| G0 | `old/convergence.py` (origin/main) on a copy of each complete record | stdout equals the committed output byte for byte (l = 2: γ = 10⁻³, 40 rows equal but for time) |
+| G1 | `--replay` on the three complete records and on `ctl_nocap` with `GAMS=0.001,40` | exit 0, stdout has the old rows and the block |
+| G2 | `--replay` on the four incomplete records | exit 2 on each, stderr names the tasks of the table |
+| M1 | `--mutate=notag --replay` on l = 5 | exit 1, stderr names the base as measured same-r_m and untagged, no row printed |
+| C0–C9 | `check_i353.py check` on the four new outputs | exit 0: same r_m lines and rows; the sign sets equal the old (C1); every other field equal (C2); the old rule on the record gives the old printed spread (C3, the predictor reproduces known output); the new spread is the tagged one (C4); the block is one line per (γ, variant) (C5) and equals the record to 12 digits (C6); spread and D_base are those of the printed block (C7); the record is the stored file unchanged, by sha256 (C8) and complete (C9) |
+| M2 | `check --mutate=sign`, `--mutate=spread`, `--mutate=block` | exit 1 each, with C1/C2, C4/C7 and C6 failing in turn |
+
+M1's expected effect, computed first: the old name rule tags {rtol 1e-12, R = 90, r0 = 3×10⁻³}; the measured same-r_m set
+is those plus the base; the check exits 1. Had the check been left out, the printed spreads would not betray the mutation:
+they are the "old" column above, equal to the new one at every printed digit of the 35 rows. A check on the printed
+spread cannot fail on the dropped tag, so the check is on r_m.
+
+A control that fails on real data stops the work until the cause is known; no tolerance is loosened.
