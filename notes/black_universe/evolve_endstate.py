@@ -9,6 +9,7 @@
     evolve_endstate.py case --c=C --h=H --dA=D --raw=DIR                            one case
     evolve_endstate.py record --raw=DIR                                             controls, then the tables and verdicts
     evolve_endstate.py gauge --raw=DIR [--mutate=pot101]                            what delta-hat of another h changes (no check)
+    evolve_endstate.py xinterp --raw=DIR                                            M on matched rays, linear against cubic (design 8.6)
 
 DIR holds the extracted perturbations, rho*, and the recorded columns; a stored product is reused. #217's thresholds A*_h are read from
 --raw217=DIR (default ../../../negative-mass-raw/I217-mac/runs). evolve.py, evolve_potential.py, dn.py and planted_family.py are imported
@@ -527,25 +528,35 @@ def candidates(mem, slices, recorded):
     return out, f269
 
 
-def at_equal_r(a, b):
-    """max |M_a/M_b - 1| at the same r on the same side of the minimum, M_b interpolated in (ln r, ln M); inf when a side has no overlap"""
+def ref_equal_r(a, b):
+    """b's M at column a's cells, at the same r on the same side of the minimum, interpolated in (ln r, ln M); nan where not compared.
+    None when an M is not positive."""
     from scipy.interpolate import PchipInterpolator
-    worst, used = 0.0, 0
+    ref = np.full(len(a.r), np.nan)
     for s in (1.0, -1.0):
-        ra, Ma = a.r[a.side == s], a.M[a.side == s]
-        rb, Mb = b.r[b.side == s], b.M[b.side == s]
+        at = np.flatnonzero(a.side == s)
+        ra, rb, Mb = a.r[at], b.r[b.side == s], b.M[b.side == s]
         if len(ra) < 4 or len(rb) < 4:
             continue
-        if not (np.all(Ma > 0) and np.all(Mb > 0)):
-            return math.inf
+        if not (np.all(a.M[at] > 0) and np.all(Mb > 0)):
+            return None
         u, k = np.unique(np.log(rb), return_index=True)
-        v = np.log(Mb[k])
         sel = (np.log(ra) >= u[0]) & (np.log(ra) <= u[-1])
-        if not sel.any():
-            continue
-        worst = max(worst, rel(Ma[sel], np.exp(PchipInterpolator(u, v)(np.log(ra[sel])))))
-        used += 1
-    return worst if used else math.nan
+        ref[at[sel]] = np.exp(PchipInterpolator(u, np.log(Mb[k]))(np.log(ra[sel])))
+    return ref
+
+
+def differs(a, ref, keep=None):
+    """max |M_a/ref - 1| over the cells with a reference, those in keep only if given; inf without a reference array, nan without a cell"""
+    if ref is None:
+        return math.inf
+    sel = np.isfinite(ref) if keep is None else np.isfinite(ref) & keep
+    return rel(a.M[sel], ref[sel])
+
+
+def at_equal_r(a, b):
+    """max |M_a/M_b - 1| at the same r on the same side of the minimum"""
+    return differs(a, ref_equal_r(a, b))
 
 
 def static_test(cols):
@@ -643,8 +654,9 @@ def in_band(q):
 def match(slices, rec, xmax):
     """Design 8.3 and 8.4: each column of run a in slices against run b on the ray with the same smallest r, or at the same x+ when a's or b's column
     has no minimum of r; rec(xs) records b's columns at the x+ in xs.
-    Per column: x (that ray's x+, None without one), how, dM, dM_far, at the same x+ the difference of M (same) and of min r (dr_same), and ref4, b's M
-    on that ray at a's cells by ref_cubic, for the order check (None without it). A column labelled X has its cells at x+ = X - h/2."""
+    Per column: x (that ray's x+, None without one), how, dM, dM_far, at the same x+ the difference of M (same) and of min r (dr_same), ref, b's M at a's
+    cells that dM is taken against, and ref4, the same by ref_cubic for the order check (each None without it). A column labelled X has its cells at
+    x+ = X - h/2."""
     near4 = (-0.02, 0.0, 0.02, 0.04)
     wants = sorted({round(a.want + d, 6) for a in slices for d in (-0.5, 0.5) + near4 if a.want + d <= xmax})
     first = dict(zip(wants, columns(rec(tuple(wants)), wants)))
@@ -657,19 +669,19 @@ def match(slices, rec, xmax):
     for a in slices:
         at = first[a.want]
         m = dict(want=a.want, xa=a.xp, x=None, how="no bracket", dM=math.inf, dM_far=math.inf, same=at_equal_r(a, at), dr_same=a.r_min / at.r_min - 1,
-                 ref4=None)
+                 ref=None, ref4=None)
         # the second column of b, for the first guess of the ray: below, or above where the one below has no minimum
         by = next((first[v] for v in (a.want - 0.5, a.want + 0.5) if v in first and first[v].inner), None)
         rs = (a.r_min, at.r_min) + ((by.r_min,) if by else ())
         xs = []
         if mut("match_x"):
-            m.update(x=at.xp, how="same x+", dM=m["same"], dM_far=m["same"])
+            m.update(x=at.xp, how="same x+", dM=m["same"], dM_far=m["same"], ref=ref_equal_r(a, at))
         elif not (a.inner and at.inner):
-            m.update(x=at.xp, how="same x+, no minimum", dM=m["same"], dM_far=m["same"], ref4=same_x(a))
+            m.update(x=at.xp, how="same x+, no minimum", dM=m["same"], dM_far=m["same"], ref=ref_equal_r(a, at), ref4=same_x(a))
         elif by is None:
             m["how"] = "no second column"
         elif max(rs) / min(rs) - 1 <= TOL:
-            m.update(x=at.xp, how="static", dM=m["same"], dM_far=m["same"], ref4=same_x(a))
+            m.update(x=at.xp, how="static", dM=m["same"], dM_far=m["same"], ref=ref_equal_r(a, at), ref4=same_x(a))
         elif at.r_min != by.r_min:
             g = at.xp + (a.r_min - at.r_min) * (at.xp - by.xp) / (at.r_min - by.r_min)
             if math.isfinite(g):
@@ -684,7 +696,7 @@ def match(slices, rec, xmax):
                 if p.inner and q.inner and p.r_min != q.r_min and (p.r_min - a.r_min) * (q.r_min - a.r_min) <= 0:
                     t = (a.r_min - p.r_min) / (q.r_min - p.r_min)
                     dM, far = on_ray(a, p, q, t)
-                    m.update(x=(1 - t) * p.xp + t * q.xp, how="matched", dM=dM, dM_far=far)
+                    m.update(x=(1 - t) * p.xp + t * q.xp, how="matched", dM=dM, dM_far=far, ref=ref_on_ray(a, p, q, t))
                     quad = cs[i - 1:i + 3] if i else []
                     if len(quad) == 4 and all(c.inner for c in quad):
                         m["ref4"] = ref_cubic(a, quad, cubic_ray(a, quad, p.xp, q.xp), True)
@@ -1354,6 +1366,39 @@ def diagonals():
                 + "; M = " + ", ".join(f"{rec['M'][j]:.4f}" for j in at))
 
 
+def xinterp():
+    """design 8.6: M on matched rays linear in x+ against cubic in x+, on P1's columns and on the stored c = -1 slices"""
+    worst = [0.0]
+
+    def show(title, a, ms):
+        say(title)
+        for col, m in zip(a, ms):
+            if m["how"] != "matched":
+                say(f"   x+ = {m['want']:g}: {m['how']}; no interpolation in x+, M {fmt(m['dM'])}")
+                continue
+            lin, cub = m["ref"], m["ref4"]
+            if lin is None or cub is None:
+                say(f"   x+ = {m['want']:g}: matched, {'linear' if lin is None else 'cubic'} reference missing")
+                worst.append(math.inf)
+                continue
+            both = np.isfinite(lin) & np.isfinite(cub)
+            diff = rel(lin[both], cub[both])
+            worst.append(diff)
+            say(f"   x+ = {m['want']:g}: matched, M linear {differs(col, lin):.3e} on {int(np.isfinite(lin).sum())} cells, cubic {differs(col, cub):.3e} on "
+                f"{int(np.isfinite(cub).sum())}; on the {int(both.sum())} common cells the two references differ by at most {diff:.2e}, "
+                f"and M linear {differs(col, lin, both):.3e}, cubic {differs(col, cub, both):.3e}")
+
+    for c in MEMBERS:
+        mem, hs, rmax, (wants, _) = ep.Member(c), FINE[c], RMAXC.get(c, math.inf), P1_COLS[c]
+        recs = {h: planted_rec(mem, h, shift_of(c), a_star(c, h), delta(c, h)) for h in hs}
+        a = [col.upto(rmax) for col in columns(recs[hs[0]](wants), wants)]
+        show(f"P1, c = {c:g}, h = {hs[0]:g} against {hs[1]:g}, r <= {rmax:g}", a, match(a, recs[hs[1]], 9.0))
+    a = columns(case(-1.0, 0.02, 1e-4), SLICES)
+    show("stored slices, c = -1, A - A* = 1e-4: h = 0.02 (a) against h = 0.01 (b)", a, match(a, recorder(-1.0, 0.01, 1e-4), XP))
+    say(f"the linear and cubic references differ by at most {max(worst):.2e}: "
+        + ("above 1e-4, so the h comparison takes the cubic" if not max(worst) <= 1e-4 else "not above 1e-4, so the h comparison stays linear"))
+
+
 def gauge():
     delta_parts()
     diagonals()
@@ -1389,6 +1434,8 @@ def main():
         case(float(ARGS["c"]), float(ARGS["h"]), float(ARGS["dA"]))
     elif cmd == "gauge":
         gauge()
+    elif cmd == "xinterp":
+        xinterp()
     elif cmd == "record":
         controls()
         report()
