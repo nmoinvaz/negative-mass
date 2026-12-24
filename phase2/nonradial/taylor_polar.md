@@ -1094,3 +1094,27 @@ Nothing of the 30 boxes (0 not run: time, 0 not run: cannot evaluate). Not done:
    within 1e-6 of a root-finder on the stored scipy path, and the literature value read from a source and recorded in `notes/literature.md` first. Depends: this issue.
 2. **Pair the two counts.** What: for each box in both lists (#274's 35 D boxes and these 30 Z boxes), print the winding of D and the Z count side by side from the two crate records. Why: #121's reasoning is that D's poles are Z's zeros; the two
    crate evaluations now exist for the same boxes. Accept: the difference is the stored one in every box. Depends: none.
+
+### Coordinator's review (#293)
+
+Read: the saved design (raw `DESIGN.md`, 12:56:19 UTC; the first run of record at 12:56:29), the report and the diff. The
+files are those the brief names; the crate change is `zserve.rs`, two dispatch lines in `main.rs` and two `pub` in `polar.rs`,
+and the default build does not include it.
+
+Rerun on the Mac (aarch64; `cargo build --release --locked --features complex --target-dir target/complex`), into raw
+`I293-negative-mass-sprite2/mac_review` (`run_review.sh`, with `stars.json` copied from `I274-mac` and checked equal):
+
+- the record: 30 of 30 boxes OK, exit 0, 77 s. Every count, plant, phase step, margin and point list equals the sprite's. The one
+  difference is the sign of a zero winding in 13 boxes (−0.0000 against +0.0000), roundoff in a sum that is zero.
+- `--flat`: 30 of 30 OK, exit 0.
+- `--mutate=zksign`: exit 1, fired on 30 of 30, as on the sprite.
+
+Remarks.
+- The mass terms of the potential are checked only against the stored path (`mext0` cannot fire where y1 hardly depends on M,
+  and the flat plant has M = 0). The report's follow-up 1, a planted case with M ≠ 0, is the missing piece.
+- The evaluator shares the system, the start, R_z, the potential's formula and the counter's copy with the stored path. It does
+  not share the integrator, the arithmetic or the star.
+- Two controls (`mext_shift`, `real_flip`) and the `--dd` mode were added to the driver after the runs of record; the counting
+  path did not change (`tree.txt`, `tree_final.txt`).
+
+Status: the 30 Z counts of #121, #124 and #126 confirmed by a second evaluator (*numerical evidence*).
