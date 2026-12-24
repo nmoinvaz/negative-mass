@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="636" viewBox="0 0 900 636" font-family="system-ui, sans-serif">
+<style>@media (prefers-color-scheme: dark){[fill="#fcfcfb"]{fill:#201f1d}[stroke="#fcfcfb"]{stroke:#201f1d}[fill="#0b0b0b"]{fill:#e8e6e3}[stroke="#0b0b0b"]{stroke:#e8e6e3}[fill="#52514e"]{fill:#a8a49d}[stroke="#52514e"]{stroke:#a8a49d}[fill="#e7e6e2"]{fill:#343230}[stroke="#e7e6e2"]{stroke:#343230}[fill="#c98500"]{fill:#d69a2d}[stroke="#c98500"]{stroke:#d69a2d}[fill="#eb6834"]{fill:#dd5c26}[stroke="#eb6834"]{stroke:#dd5c26}[fill="#eda100"]{fill:#c08800}[stroke="#eda100"]{stroke:#c08800}[fill="#e87ba4"]{fill:#d1678f}[stroke="#e87ba4"]{stroke:#d1678f}[fill="#4a3aa7"]{fill:#7263cf}[stroke="#4a3aa7"]{stroke:#7263cf}[fill="#a6339a"]{fill:#c257b5}[stroke="#a6339a"]{stroke:#c257b5}[fill="#7a7668"]{fill:#948e82}[stroke="#7a7668"]{stroke:#948e82}}</style>
+<rect width="900" height="636" fill="#fcfcfb"/>
+<text x="78.0" y="24.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">Le wall (sigma = 8, R_b = 1, sigma R_b = 8)</text>
+<text x="78.0" y="40.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">certified count of Type III points along the speed v; crosses are speeds the cover did not resolve</text>
+<line x1="78.0" y1="70.0" x2="78.0" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="78.0" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.001</text>
+<line x1="116.6" y1="70.0" x2="116.6" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="116.6" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="167.7" y1="70.0" x2="167.7" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="167.7" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="206.3" y1="70.0" x2="206.3" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="206.3" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.01</text>
+<line x1="245.0" y1="70.0" x2="245.0" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="245.0" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="296.0" y1="70.0" x2="296.0" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="296.0" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="334.7" y1="70.0" x2="334.7" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="334.7" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.1</text>
+<line x1="373.3" y1="70.0" x2="373.3" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="373.3" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="424.4" y1="70.0" x2="424.4" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="424.4" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="463.0" y1="70.0" x2="463.0" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="463.0" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1</text>
+<line x1="501.6" y1="70.0" x2="501.6" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="501.6" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="552.7" y1="70.0" x2="552.7" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="552.7" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="591.3" y1="70.0" x2="591.3" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="591.3" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">10</text>
+<line x1="630.0" y1="70.0" x2="630.0" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="630.0" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="681.0" y1="70.0" x2="681.0" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="681.0" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="719.7" y1="70.0" x2="719.7" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="719.7" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">100</text>
+<line x1="758.3" y1="70.0" x2="758.3" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="758.3" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="809.4" y1="70.0" x2="809.4" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="809.4" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="848.0" y1="70.0" x2="848.0" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="848.0" y="275.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1000</text>
+<line x1="78.0" y1="260.0" x2="848.0" y2="260.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="264.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0</text>
+<line x1="78.0" y1="212.5" x2="848.0" y2="212.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="216.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1</text>
+<line x1="78.0" y1="165.0" x2="848.0" y2="165.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="169.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2</text>
+<line x1="78.0" y1="117.5" x2="848.0" y2="117.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="121.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">3</text>
+<line x1="78.0" y1="70.0" x2="848.0" y2="70.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="74.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">4</text>
+<line x1="78.0" y1="260.0" x2="848.0" y2="260.0" stroke="#52514e" stroke-width="1"/>
+<line x1="78.0" y1="70.0" x2="78.0" y2="260.0" stroke="#52514e" stroke-width="1"/>
+<text x="463.0" y="294.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">speed v (units of c)</text>
+<text x="53.6" y="165.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 53.6 165.0)">Type III points</text>
+<line x1="574.2" y1="70.0" x2="574.2" y2="260.0" stroke="#0b0b0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<g><circle cx="116.6" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.002: count 3, certified (85 s)</title></g>
+<g><circle cx="139.2" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.003: count 3, certified (65 s)</title></g>
+<g><circle cx="167.7" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.005: count 3, certified (68 s)</title></g>
+<g><circle cx="188.8" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.0073: count 3, certified (48 s)</title></g>
+<g><circle cx="206.3" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.01: count 3, certified (45 s)</title></g>
+<g><circle cx="228.9" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.015: count 3, certified (35 s)</title></g>
+<g><circle cx="245.0" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.02: count 3, certified (45 s)</title></g>
+<g><circle cx="267.6" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.03: count 3, certified (62 s)</title></g>
+<g><circle cx="296.0" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.05: count 3, certified (64 s)</title></g>
+<g><circle cx="314.8" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.07: count 3, certified (63 s)</title></g>
+<g><circle cx="334.7" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.1: count 3, certified (63 s)</title></g>
+<g><circle cx="357.3" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.15: count 3, certified (49 s)</title></g>
+<g><circle cx="373.3" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.2: count 3, certified (35 s)</title></g>
+<g><circle cx="395.9" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.3: count 3, certified (35 s)</title></g>
+<g><circle cx="411.9" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.4: count 3, certified (37 s)</title></g>
+<g><circle cx="424.4" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.5: count 3, certified (38 s)</title></g>
+<g><circle cx="443.1" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 0.7: count 3, certified (41 s)</title></g>
+<g><circle cx="463.0" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 1: count 3, certified (56 s)</title></g>
+<g><circle cx="485.6" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 1.5: count 3, certified (85 s)</title></g>
+<g><circle cx="501.6" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 2: count 3, certified (94 s)</title></g>
+<g><circle cx="524.2" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 3: count 3, certified (114 s)</title></g>
+<g><circle cx="532.8" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 3.5: count 3, certified (105 s)</title></g>
+<g><circle cx="550.4" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 4.8: count 3, certified (115 s)</title></g>
+<g><circle cx="558.0" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 5.5: count 3, certified (127 s)</title></g>
+<g><circle cx="562.9" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 6: count 3, certified (133 s)</title></g>
+<g><circle cx="567.3" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 6.5: count 3, certified (128 s)</title></g>
+<g><circle cx="571.5" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 7: count 3, certified (129 s)</title></g>
+<g><circle cx="573.0" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 7.2: count 3, certified (131 s)</title></g>
+<g><circle cx="573.8" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 7.3: count 3, certified (131 s)</title></g>
+<g><circle cx="574.1" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 7.34: count 3, certified (132 s)</title></g>
+<g><circle cx="574.2" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 7.35: count 3, certified (132 s)</title></g>
+<g><circle cx="574.2" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 7.355: count 3, certified (130 s)</title></g>
+<g><circle cx="574.2" cy="117.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 7.3558: count 3, certified (130 s)</title></g>
+<g><circle cx="574.2" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 7.3559: count 2, certified (277 s)</title></g>
+<g><circle cx="574.2" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 7.356: count 2, certified (133 s)</title></g>
+<g><circle cx="574.2" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 7.358: count 2, certified (131 s)</title></g>
+<g><circle cx="574.2" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 7.36: count 2, certified (132 s)</title></g>
+<g><circle cx="574.3" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 7.37: count 2, certified (133 s)</title></g>
+<g><circle cx="574.6" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 7.4: count 2, certified (131 s)</title></g>
+<g><circle cx="575.3" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 7.5: count 2, certified (130 s)</title></g>
+<g><circle cx="576.8" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 7.7: count 2, certified (154 s)</title></g>
+<g><circle cx="578.9" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 8: count 2, certified (262 s)</title></g>
+<g><circle cx="585.5" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 9: count 2, certified (315 s)</title></g>
+<g><circle cx="591.3" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 10: count 2, certified (336 s)</title></g>
+<g><circle cx="601.5" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 12: count 2, certified (347 s)</title></g>
+<g><circle cx="613.9" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 15: count 2, certified (412 s)</title></g>
+<g><circle cx="630.0" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 20: count 2, certified (371 s)</title></g>
+<g><circle cx="652.6" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 30: count 2, certified (433 s)</title></g>
+<g><circle cx="681.0" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 50: count 2, certified (532 s)</title></g>
+<g><circle cx="699.8" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 70: count 2, certified (612 s)</title></g>
+<g><circle cx="719.7" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 100: count 2, certified (714 s)</title></g>
+<g><circle cx="742.3" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 150: count 2, certified (850 s)</title></g>
+<g><circle cx="758.3" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 200: count 2, certified (957 s)</title></g>
+<g><circle cx="780.9" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 300: count 2, certified (1173 s)</title></g>
+<g><circle cx="809.4" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 500: count 2, certified (3499 s)</title></g>
+<g><circle cx="848.0" cy="165.0" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>Le v = 1000: count 2, certified (2050 s)</title></g>
+<circle cx="574.2" cy="141.2" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="567.9" y1="133.5" x2="546.2" y2="107.2" stroke="#0b0b0b" stroke-width="1"/>
+<text x="542.2" y="111.2" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="bold">count 3 to 2 in [7.3558, 7.3559]</text>
+<text x="580.2" y="82.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">section 5: end of branch A at v = 7.35585</text>
+<text x="78.0" y="316.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">Rodal wall (sigma = 4, R_b = 5, sigma R_b = 20)</text>
+<text x="78.0" y="332.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">certified count of Type III points along the speed v; crosses are speeds the cover did not resolve</text>
+<line x1="78.0" y1="362.0" x2="78.0" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="78.0" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.001</text>
+<line x1="116.6" y1="362.0" x2="116.6" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="116.6" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="167.7" y1="362.0" x2="167.7" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="167.7" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="206.3" y1="362.0" x2="206.3" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="206.3" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.01</text>
+<line x1="245.0" y1="362.0" x2="245.0" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="245.0" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="296.0" y1="362.0" x2="296.0" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="296.0" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="334.7" y1="362.0" x2="334.7" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="334.7" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">0.1</text>
+<line x1="373.3" y1="362.0" x2="373.3" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="373.3" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="424.4" y1="362.0" x2="424.4" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="424.4" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="463.0" y1="362.0" x2="463.0" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="463.0" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1</text>
+<line x1="501.6" y1="362.0" x2="501.6" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="501.6" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="552.7" y1="362.0" x2="552.7" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="552.7" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="591.3" y1="362.0" x2="591.3" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="591.3" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">10</text>
+<line x1="630.0" y1="362.0" x2="630.0" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="630.0" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="681.0" y1="362.0" x2="681.0" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="681.0" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="719.7" y1="362.0" x2="719.7" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="719.7" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">100</text>
+<line x1="758.3" y1="362.0" x2="758.3" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="758.3" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="809.4" y1="362.0" x2="809.4" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="809.4" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums"></text>
+<line x1="848.0" y1="362.0" x2="848.0" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="848.0" y="567.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1000</text>
+<line x1="78.0" y1="552.0" x2="848.0" y2="552.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="556.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">0</text>
+<line x1="78.0" y1="504.5" x2="848.0" y2="504.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="508.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1</text>
+<line x1="78.0" y1="457.0" x2="848.0" y2="457.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="461.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2</text>
+<line x1="78.0" y1="409.5" x2="848.0" y2="409.5" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="413.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">3</text>
+<line x1="78.0" y1="362.0" x2="848.0" y2="362.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="72.0" y="366.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">4</text>
+<line x1="78.0" y1="552.0" x2="848.0" y2="552.0" stroke="#52514e" stroke-width="1"/>
+<line x1="78.0" y1="362.0" x2="78.0" y2="552.0" stroke="#52514e" stroke-width="1"/>
+<text x="463.0" y="586.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">speed v (units of c)</text>
+<text x="53.6" y="457.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 53.6 457.0)">Type III points</text>
+<line x1="629.8" y1="362.0" x2="629.8" y2="552.0" stroke="#0b0b0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<g><circle cx="167.7" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 0.005: count 3, certified (66 s)</title></g>
+<g><circle cx="186.5" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 0.007: count 3, certified (72 s)</title></g>
+<g><circle cx="206.3" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 0.01: count 3, certified (76 s)</title></g>
+<g><circle cx="245.0" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 0.02: count 3, certified (43 s)</title></g>
+<g><circle cx="267.6" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 0.03: count 3, certified (50 s)</title></g>
+<g><circle cx="296.0" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 0.05: count 3, certified (42 s)</title></g>
+<g><circle cx="314.8" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 0.07: count 3, certified (41 s)</title></g>
+<g><circle cx="334.7" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 0.1: count 3, certified (40 s)</title></g>
+<g><circle cx="357.3" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 0.15: count 3, certified (43 s)</title></g>
+<g><circle cx="373.3" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 0.2: count 3, certified (46 s)</title></g>
+<g><circle cx="395.9" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 0.3: count 3, certified (47 s)</title></g>
+<g><circle cx="424.4" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 0.5: count 3, certified (56 s)</title></g>
+<g><circle cx="443.1" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 0.7: count 3, certified (66 s)</title></g>
+<g><circle cx="463.0" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 1: count 3, certified (91 s)</title></g>
+<g><circle cx="485.6" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 1.5: count 3, certified (148 s)</title></g>
+<g><circle cx="501.6" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 2: count 3, certified (148 s)</title></g>
+<g><circle cx="524.2" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 3: count 3, certified (111 s)</title></g>
+<g><circle cx="552.7" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 5: count 3, certified (99 s)</title></g>
+<g><circle cx="571.5" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 7: count 3, certified (106 s)</title></g>
+<g><circle cx="591.3" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 10: count 3, certified (115 s)</title></g>
+<g><circle cx="606.0" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 13: count 3, certified (121 s)</title></g>
+<g><circle cx="617.5" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 16: count 3, certified (136 s)</title></g>
+<g><circle cx="624.1" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 18: count 3, certified (138 s)</title></g>
+<g><circle cx="627.1" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 19: count 3, certified (141 s)</title></g>
+<g><circle cx="628.6" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 19.5: count 3, certified (140 s)</title></g>
+<g><circle cx="629.4" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 19.8: count 3, certified (140 s)</title></g>
+<g><circle cx="629.7" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 19.9: count 3, certified (140 s)</title></g>
+<g><circle cx="629.8" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 19.93: count 3, certified (140 s)</title></g>
+<g><circle cx="629.8" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 19.935: count 3, certified (140 s)</title></g>
+<g><circle cx="629.8" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 19.937: count 3, certified (141 s)</title></g>
+<g><circle cx="629.8" cy="409.5" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 19.9372: count 3, certified (306 s)</title></g>
+<g><circle cx="629.8" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 19.9374: count 2, certified (141 s)</title></g>
+<g><circle cx="629.8" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 19.938: count 2, certified (141 s)</title></g>
+<g><circle cx="629.8" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 19.94: count 2, certified (141 s)</title></g>
+<g><circle cx="629.8" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 19.95: count 2, certified (142 s)</title></g>
+<g><circle cx="630.0" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 20: count 2, certified (141 s)</title></g>
+<g><circle cx="631.3" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 20.5: count 2, certified (208 s)</title></g>
+<g><circle cx="632.7" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 21: count 2, certified (308 s)</title></g>
+<g><circle cx="635.3" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 22: count 2, certified (335 s)</title></g>
+<g><circle cx="642.4" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 25: count 2, certified (357 s)</title></g>
+<g><circle cx="652.6" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 30: count 2, certified (395 s)</title></g>
+<g><circle cx="668.6" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 40: count 2, certified (420 s)</title></g>
+<g><circle cx="681.0" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 50: count 2, certified (417 s)</title></g>
+<g><circle cx="699.8" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 70: count 2, certified (474 s)</title></g>
+<g><circle cx="719.7" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 100: count 2, certified (527 s)</title></g>
+<g><circle cx="742.3" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 150: count 2, certified (615 s)</title></g>
+<g><circle cx="758.3" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 200: count 2, certified (682 s)</title></g>
+<g><circle cx="780.9" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 300: count 2, certified (855 s)</title></g>
+<g><circle cx="809.4" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 500: count 2, certified (1037 s)</title></g>
+<g><circle cx="828.1" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 700: count 2, certified (3293 s)</title></g>
+<g><circle cx="848.0" cy="457.0" r="5.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/><title>Rodal v = 1000: count 2, certified (1480 s)</title></g>
+<circle cx="629.8" cy="433.2" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="623.4" y1="425.5" x2="601.8" y2="399.2" stroke="#0b0b0b" stroke-width="1"/>
+<text x="597.8" y="403.2" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="bold">count 3 to 2 in [19.9372, 19.9374]</text>
+<text x="635.8" y="374.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">section 5: end of branch A at v = 19.9373</text>
+<text x="16.0" y="624.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">he_type3_speeds.py 8478029  ·  he_type3_count.py (interval cover, mpmath iv)  ·  dh170-fedora, Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz</text>
+<a href="https://github.com/nmoinvaz/negative-mass"><text x="884" y="624" font-size="10" fill="#52514e" text-anchor="end" text-decoration="underline">github.com/nmoinvaz/negative-mass</text></a>
+</svg>
