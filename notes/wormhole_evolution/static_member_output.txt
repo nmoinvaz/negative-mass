@@ -1,0 +1,70 @@
+# static_member_output.txt: python3 static_member.py checks (exit 0), then python3 static_member.py analyze <negative-mass-raw>/I254-negative-mass-sprite2 (exit 0)
+# raw runs: negative-mass-raw I254-negative-mass-sprite2/runs; analyze exits 1 when a check fails
+
+## checks
+PASS EC: closed form: theta-theta, ll, scalar and tt equations vanish identically (sympy, symbolic gamma_1, checked symbolically)  [[0, 0, 0, 0]]
+PASS EC2: ClosedMember: returned derivatives r_lt, f_lt, phi_lt equal centred differences of its r, f, phi (3 members, 241 nodes)  [max 2.89e-10]
+PASS BC: D = 4 solver route against the closed form (gamma_1 = 0.5, 0.048 at r_th 1.0028, nth = 1.3, 0): max |difference| of r, r_lt, f, f_lt, phi, phi_lt over lt in [-30, 30]  [1.85e-12, 8.38e-13, 2.67e-12, 4.97e-13 bar 1e-09]
+PASS CN_D4g05: data (member + ghost pulse A = 0.3 on the '+' ray) satisfy the constraint r_ss + f_s r_s - (r/n) phi_s^2 = 0 with the centred differences of dn.constraints: residual falls by 4 per halving of h  [residuals 6.00e-04, 1.50e-04, 3.76e-05, orders 2.00, 2.00]
+PASS CN_D5a: data (member + ghost pulse A = 0.3 on the '+' ray) satisfy the constraint r_ss + f_s r_s - (r/n) phi_s^2 = 0 with the centred differences of dn.constraints: residual falls by 4 per halving of h  [residuals 4.98e-05, 1.24e-05, 3.11e-06, orders 2.00, 2.00]
+PASS ST_D4g05: static at second order: departure from the member at fixed t falls by 4 per halving of h = 0.02, 0.01, 0.005 (slices t = 2.121, 2.828, 3.536, 4.243, 4.950)  [E(h) at t = 2.121: 8.32e-05, 2.08e-05, 5.20e-06; orders 2.00, 2.00; 2.00, 2.00; 2.00, 2.00; 2.00, 2.00; 1.99, 2.00]
+PASS ST_D4g048: static at second order: departure from the member at fixed t falls by 4 per halving of h = 0.02, 0.01, 0.005 (slices t = 2.121, 2.828, 3.536, 4.243, 4.950, 5.657, 6.364)  [E(h) at t = 2.121: 5.01e-05, 1.25e-05, 3.13e-06; orders 2.00, 2.00; 2.00, 2.00; 2.00, 2.00; 2.00, 2.00; 2.00, 2.00; 2.00, 2.00; 2.00, 2.00]
+PASS ST_D5a: static at second order: departure from the member at fixed t falls by 4 per halving of h = 0.0070711, 0.0035355, 0.0017678 (slices t = 2.000, 3.000, 4.000)  [E(h) at t = 2.000: 1.35e-04, 3.37e-05, 8.43e-06; orders 2.00, 2.00; 2.00, 2.00; 2.00, 2.00]
+PASS SG: sign of the asymmetry: s_th > 0 gives f_lt < 0 on both sides of the throat (D = 5 solver, D = 4 closed form)
+PASS PR: reader on a planted pair (known e-fold 0.7 in tau, transient and saturation, tau = 0.86 t): recovered within 1e-4  [0.700002, window tau 8.01-9.67, 194 points]
+PASS TE: T(gamma_1 = 1/2) from ellis_efold.py (method A) = 0.75835715 (#151) within 1e-7  [0.75835715]
+PASS TE0: T(0) = 1/W (#195) = 0.846045 within 1e-6  [0.846045]
+12 checks, 12 pass, 0 fail (14 s)
+
+## analyze
+per job: case, h, pairs used, mean 1/lambda (tau), spread over pairs, window, r_th measured on the locus, max |l|, max |v| in the window, lifetime-series slope (secondary)
+  D4g05   h = 0.02: A* = -3.001200e-04, 7 pairs, 1/lambda = 0.672785, spread 0.168 %, tau 8.00..11.20, r_th(locus) 0.886637, max|l| 7.4e-04, max|v| 7.2e-04, series slope 0.67229 +- 0.00022 (14 pts)
+  D4g05   h = 0.01: A* = -7.499609e-05, 7 pairs, 1/lambda = 0.672711, spread 0.041 %, tau 8.00..11.21, r_th(locus) 0.886674, max|l| 6.5e-04, max|v| 9.1e-04, series slope 0.67283 +- 0.00014 (13 pts)
+  D4g05   h = 0.005: A* = -1.874689e-05, 7 pairs, 1/lambda = 0.672615, spread 0.009 %, tau 8.00..11.21, r_th(locus) 0.886670, max|l| 6.3e-04, max|v| 9.7e-04, series slope 0.67246 +- 0.00005 (14 pts)
+  D4g048  h = 0.02: A* = +8.845199e-05, 7 pairs, 1/lambda = 0.847172, spread 0.005 %, tau 8.00..13.31, r_th(locus) 1.002783, max|l| 1.1e-04, max|v| 6.9e-05, series slope 0.84708 +- 0.00044 (14 pts)
+  D4g048  h = 0.01: A* = +2.211835e-05, 7 pairs, 1/lambda = 0.847192, spread 0.010 %, tau 8.00..13.32, r_th(locus) 1.002792, max|l| 3.2e-05, max|v| 7.0e-05, series slope 0.84699 +- 0.00017 (13 pts)
+  D4g048  h = 0.005: A* = +5.529933e-06, 7 pairs, 1/lambda = 0.847171, spread 0.005 %, tau 8.00..13.32, r_th(locus) 1.002786, max|l| 5.5e-05, max|v| 7.3e-05, series slope 0.84724 +- 0.00039 (14 pts)
+  D5a     h = 0.00707107: A* = +2.976385e-04, 7 pairs, 1/lambda = 0.631269, spread 0.010 %, tau 8.00..10.42, r_th(locus) 1.099823, max|l| 2.7e-04, max|v| 1.5e-04, series slope 0.63181 +- 0.00044 (13 pts)
+  D5a     h = 0.00353553: A* = +7.440452e-05, 7 pairs, 1/lambda = 0.631324, spread 0.021 %, tau 8.00..10.42, r_th(locus) 1.099926, max|l| 1.6e-04, max|v| 1.9e-04, series slope 0.63126 +- 0.00023 (14 pts)
+  D5a     h = 0.00176777: A* = +1.860078e-05, 7 pairs, 1/lambda = 0.631305, spread 0.016 %, tau 8.00..10.42, r_th(locus) 1.099946, max|l| 1.4e-04, max|v| 2.1e-04, series slope 0.63070 +- 0.00030 (13 pts)
+  PS4     h = 0.01: A* = +2.376791e-05, 7 pairs, 1/lambda = 0.846072, spread 0.011 %, tau 8.00..13.32, r_th(locus) 0.999987, max|l| 2.7e-05, max|v| 1.9e-06, series slope 0.84499 +- 0.00071 (14 pts)
+  PS4     h = 0.005: A* = +5.942322e-06, 7 pairs, 1/lambda = 0.846104, spread 0.011 %, tau 8.00..13.33, r_th(locus) 0.999994, max|l| 6.7e-06, max|v| 4.8e-07, series slope 0.84649 +- 0.00020 (13 pts)
+  PS5     h = 0.00353553: A* = +7.866967e-05, 7 pairs, 1/lambda = 0.636692, spread 0.026 %, tau 8.00..10.52, r_th(locus) 1.099927, max|l| 5.9e-05, max|v| 6.6e-06, series slope 0.63653 +- 0.00034 (14 pts)
+  PS5     h = 0.00176777: A* = +1.966666e-05, 7 pairs, 1/lambda = 0.636709, spread 0.021 %, tau 8.00..10.52, r_th(locus) 1.099961, max|l| 1.5e-05, max|v| 1.6e-06, series slope 0.63672 +- 0.00007 (13 pts)
+  PG4     h = 0.02: A* = -1.680243e-03, 7 pairs, 1/lambda = 0.671778, spread 0.040 %, tau 8.02..12.00, r_th(locus) 0.886083, max|l| 1.6e-03, max|v| 1.2e-03, series slope 0.67233 +- 0.00012 (13 pts)
+  PG4     h = 0.01: A* = -4.197903e-04, 7 pairs, 1/lambda = 0.672318, spread 0.019 %, tau 8.01..12.01, r_th(locus) 0.886525, max|l| 4.6e-04, max|v| 9.1e-04, series slope 0.67237 +- 0.00003 (14 pts)
+  PV4     h = 0.02: A* = -3.001200e-04, 7 pairs, 1/lambda = 0.672785, spread 0.168 %, tau 8.00..11.20, r_th(locus) 0.886637, max|l| 7.4e-04, max|v| 7.2e-04, series slope 0.67229 +- 0.00021 (14 pts)
+  PV4     h = 0.01: A* = -7.499609e-05, 7 pairs, 1/lambda = 0.672711, spread 0.042 %, tau 8.00..11.21, r_th(locus) 0.886674, max|l| 6.5e-04, max|v| 9.1e-04, series slope 0.67284 +- 0.00014 (13 pts)
+D = 4 (and planted) 1/lambda against T(gamma_1) r_th (design r_th):
+  D4g05   h = 0.02: 1/lambda / (T r_th) - 1 = +0.052 %  (T = 0.758357, r_th = 0.886697, T r_th = 0.672433)
+  D4g05   h = 0.01: 1/lambda / (T r_th) - 1 = +0.041 %  (T = 0.758357, r_th = 0.886697, T r_th = 0.672433)
+  D4g05   h = 0.005: 1/lambda / (T r_th) - 1 = +0.027 %  (T = 0.758357, r_th = 0.886697, T r_th = 0.672433)
+  D4g048  h = 0.02: 1/lambda / (T r_th) - 1 = +0.004 %  (T = 0.844776, r_th = 1.002800, T r_th = 0.847141)
+  D4g048  h = 0.01: 1/lambda / (T r_th) - 1 = +0.006 %  (T = 0.844776, r_th = 1.002800, T r_th = 0.847141)
+  D4g048  h = 0.005: 1/lambda / (T r_th) - 1 = +0.003 %  (T = 0.844776, r_th = 1.002800, T r_th = 0.847141)
+  PG4     h = 0.02: 1/lambda / (T r_th) - 1 = -0.097 %  (T = 0.758357, r_th = 0.886697, T r_th = 0.672433)
+  PG4     h = 0.01: 1/lambda / (T r_th) - 1 = -0.017 %  (T = 0.758357, r_th = 0.886697, T r_th = 0.672433)
+  PS4     h = 0.01: 1/lambda / (T r_th) - 1 = +0.003 %  (T = 0.846045, r_th = 1.000000, T r_th = 0.846045)
+  PS4     h = 0.005: 1/lambda / (T r_th) - 1 = +0.007 %  (T = 0.846045, r_th = 1.000000, T r_th = 0.846045)
+PASS A4_D4g05: D = 4 D4g05: 1/lambda within 1 % of T(gamma_1) r_th at every h run  [+0.052 %, +0.041 %, +0.027 %]
+PASS H4_D4g05: D = 4 D4g05: 1/lambda at the two finest h agree within 0.5 %  [+0.014 %]
+PASS A4_D4g048: D = 4 D4g048: 1/lambda within 1 % of T(gamma_1) r_th at every h run  [+0.004 %, +0.006 %, +0.003 %]
+PASS H4_D4g048: D = 4 D4g048: 1/lambda at the two finest h agree within 0.5 %  [+0.003 %]
+D = 5, s_th = 0.15, r_th = 1.1: 1/lambda at h = 0.0070711: 0.631269, 0.0035355: 0.631324, 0.0017678: 0.631305
+PASS A5: D = 5: 1/lambda at the two finest h agree within 0.5 %  [-0.003 % (h = 0.0035355, 0.0017678)]
+    coarsest against finest: -0.006 %; 2 finest: -0.003 %
+PASS SP: spread of 1/lambda over the pairs of each job (|A - A*| from 1e-10 to 1e-8) is within 0.5 %  [max 0.168 %, fewest pairs 7]
+PASS PM_PS4: planted symmetric member at D = 4 (r_th = 1.0): 1/lambda within 1 % of r_th/W (#195's W = 1.181970)  [+0.003 %, +0.007 %]
+PASS PM_PS5: planted symmetric member at D = 5 (r_th = 1.1): 1/lambda within 1 % of r_th/W (#195's W = 1.727703)  [+0.001 %, +0.004 %]
+PASS PV: solver-route data at D = 4 (gamma_1 = 0.5) through tune and reader: 1/lambda equals the closed-form route's within 1e-4 at both h  [-0.00001 %, -0.00007 %]
+PASS PG: planted gauge (nth = 1.3, tau = 1.3 t) at D = 4, gamma_1 = 0.5: 1/lambda in tau within 1 % of T r_th  [-0.097 %, -0.017 %]
+  D = 5, h = 0.0035355: T5(s_th = 0.15) = 1/lambda / r_th = 0.57393; symmetric member (same r_th = 1.1) 0.57881 (#195: 0.57880); ratio T(0.15)/T(0) = 0.99157; D = 4 at the same s_th (gamma_1 = 0.15172): 0.98572
+  D = 5, h = 0.0017678: T5(s_th = 0.15) = 1/lambda / r_th = 0.57391; symmetric member (same r_th = 1.1) 0.57883 (#195: 0.57880); ratio T(0.15)/T(0) = 0.99151; D = 4 at the same s_th (gamma_1 = 0.15172): 0.98572
+  mutation tau_t: PG4 -23.11 %, D4g05 +0.02 %
+  mutation tau_sqrt2: PG4 +41.15 %, D4g05 +41.49 %
+  mutation rth_double: PG4 -50.01 %, D4g05 -49.99 %
+PASS TU_tau_t: time-unit mutation tau_t moves 1/lambda off T r_th by more than 2 % on PG4  [PG4 -23.1 %]
+PASS TU_tau_sqrt2: time-unit mutation tau_sqrt2 moves 1/lambda off T r_th by more than 2 % on PG4, D4g05  [PG4 +41.2 %, D4g05 +41.5 %]
+PASS TU_rth_double: time-unit mutation rth_double moves 1/lambda off T r_th by more than 2 % on PG4, D4g05  [PG4 -50.0 %, D4g05 -50.0 %]
+  (tau_t on D4g05, nth = 1: +0.018 %; the lapse at the throat is 1, so tau = t there and the mutation is silent by construction)
+13 checks, 13 pass, 0 fail
