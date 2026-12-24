@@ -243,6 +243,8 @@ $a_{1R}$, against the horizon fits to $3.7\times10^{-8}$, $5.1\times10^{-9}$ and
 - That the cut extension is a physical datum. It is a hard cut with the jump condition of Sec. 1; it solves the constraints, and by the conservation of Θ_gen every cut gives the same δM (seven cuts of the exact mode, three of each class agree).
 - A slice through S for #232's horizon values. Its chart has none, so T9 extends the horizon law to V = 0 (lever arm e^{bp₀}, 220 at p₀ = 6; the observed deviations do not grow with p₀). T11 is exact only because the corner
   lies on V + U = 0; for other data (the pulses) δφ ≠ 0 away from the corner and there is no single-point formula in #232's chart.
+  *Update (#303, [c1_off_s.md](c1_off_s.md)): that holds for Θ_gen only. The quantity Φ of #303 is constant on every solution of the
+  linearized system (checked symbolically), and c₁ = −Φ at one point of any slice, to 2e-12 for the pulses L and G of #232's chart.*
 - Other static families of the same theory. r = √L R is the one of #269; whether it is the only regular static perturbation with c₁ ≠ 0 was not searched (the space of regular static data at S is (c₁, δφ(S)) before the condition at infinity).
 - Anything nonlinear but the exact family (first law at finite L). Polar modes, other potentials.
 
