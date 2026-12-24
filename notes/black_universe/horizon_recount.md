@@ -177,3 +177,27 @@ Mutations: exp_shift, exp_factor, n0_all, log_skip, obs_drop, i0_shift, fn_noN, 
 1. **The physical condition.** *What:* decide whether Kruskal smoothness of Y, or smoothness of the perturbation (#302), is the horizon condition, and recount with the second. *Why:* the count's one mode at c = −1 rests on the first. *Acceptance:* the rule stated for (δr, δφ, δf) jointly, the count at c = −1 with it.
 2. **The second order in c.** *What:* the point d = 2 exists only at c = −1; for c ≠ −1 the mode is Y's ingoing branch. Follow W(c) through c = −1 with the new count. *Acceptance:* #262's slope from the recount to 1e-6.
 3. **Argument-principle count** at c = −1 on a complex W region, to replace the sign-change scan. *Depends on:* #249.
+
+## Coordinator's review (#249)
+
+- **Scope.** The branch adds this note, `horizon_recount.py` and its output, and one pointer line under `linear.md`'s
+  task 5. `stability.py`, `bounce.py`, `linear.py`, `horizon_sector.py` and `cminus1_mode.py` are imported unchanged. The
+  design was saved at 02:12 UTC, before any run of record. #269's second-order part was moved to #670 before the run.
+- **Rerun on the Mac** (`OMP_NUM_THREADS=1`, nice 10): `derive` (D1–D3) and `planted` pass, with the stored verdicts.
+  `count -1.0 --res=R1` gives the stored record: one mode at W = κ = 2/π, d = 2 there, no sign change, and min |D| equal to
+  1e-13 relative. `derive --mutate=exp_shift` fails D1 and D2. Raw: `I249-negative-mass-sprite2/mac_review`.
+- **One review change.** The script read #212's raw folder from the sprite's own path. It now reads `RAW212`, which
+  defaults to `negative-mass-raw/I212-rpi5/results` beside the checkout.
+- **B1m's normalization**, changed after its first failure, which the note asks me to judge. Accepted. The failure was
+  A′ at ρ = 60, where A′ = 1.2e-4: a relative error of 1.68e-13 there is an absolute error at the float64 floor of O(1)
+  terms. The comparison against mpmath shows that `bounce.py` and `stability.py` agree. The bar of 1e-13 is unchanged, both
+  failing runs are kept, and `b_A1` still fires the check.
+- **Reading.** With the condition that Y e^{Wt} is smooth on the future horizon, the 19 members with c ≠ −1 are unchanged
+  (2.1e-11), and the derivation (D1–D3) shows why: their outgoing branch diverges. c = −1 has exactly one mode, W = κ,
+  with Y_∞ ~ ρ^{1/2}. It is a jump of the admitted dimension, not a sign change. #223's zero-charge member gives the
+  same, exactly. With M(x) as a source, the 1D equation reproduces #232's classes to 5.7e-5 of their maximum.
+- **Open.** The condition is smoothness of Y. #302 found that the W = κ perturbation is not smooth at the bifurcation
+  surface S, so the physical horizon condition is not settled. That is filed as a follow-up, and #242's c = −1 row stays
+  conditional on it.
+- **Status.** The exponents and the logarithm obstruction are *checked symbolically* (D1–D3). The counts are *numerical
+  evidence*. Y_∞'s quadrature against shooting (3.0e-35 at 40 digits) is *numerical evidence* at that precision.
