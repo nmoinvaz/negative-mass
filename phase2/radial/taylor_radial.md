@@ -960,7 +960,7 @@ and the driver (87c5ee3); the binary is `taylor_radial.197d08e.native`, built wi
    (Q2) and the E1 window in qd (Q1b). Why: all three were optional in 12.5 and are not done; they give sigma_0^2 in qd and
    its spread over fit choices. Accept: planted roots to 1e-50 in the qd lane, the qd sigma_0^2 within 1e-28 of the dd value,
    and `eignorm` firing in qd. Depends on: #234.
-3. *A `qdtol` mutation that clears its bar by a margin.* What: a plan tolerance of 1e-26 instead of 1e-20 in `qdtol`.
+3. *A `qdtol` mutation that clears its bar by a margin.* What: a plan tolerance of 1e-17 instead of 1e-20 in `qdtol`.
    Why: the present mutation fires at 1.1 to 1.5 times the bar (12.10). Accept: the mutated omega_N, omega_M miss 1e-20 by at
    least 10 times, the unmutated run passes. Depends on: #234.
 4. *Anchor-free prefactor for the S3q model.* What: print Z (1 - 2 m / r) - 1 at r = 60 and its derivative with respect to Z_c
