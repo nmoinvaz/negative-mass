@@ -149,3 +149,47 @@ about 4.5 h.
 `evolve_endstate_output.txt` holds every check line and the result table (c, A − A\*, h, x⁺ and t of the slice, best
 candidate, max d, its r range, verdict). Raw columns, logs and graphs go to negative-mass-raw `I241-rpi5`. Every evolution
 result is *numerical evidence*; S1 is *checked symbolically*.
+
+## 8. Amendments
+
+Both after a control failed in a development run, and before any run of record. The criteria and the controls of §5 are
+unchanged, mutations included.
+
+**8.1, 2026-12-23: K0** (coordinator's ruling, option A). δ̂ extracted with X = 145 and with X = 75 was not bit-identical
+on the common part (h = 0.02):
+
+| | offsets that differ | largest difference in δ̂ |
+|---|---|---|
+| c = −1.5, dR / dL | 283 / 560 of 3444 | 1.6e-7 / 1.5e-8 |
+| c = −1, dR / dL | 235 / 1294 of 3523 | 4.2e-8 / 3.4e-8 |
+
+- **Cause.** DOP853 clips its last step at the end of a ray, so `evolve.tortoise_rho`'s values there depend on where the
+  ray ends (up to 1.8e-11 in r and 9.2e-13 in f, in the last step only). Solved to a common end, no node differs.
+  negative-mass-raw `I241-rpi5/dev/dev19_*`, `dev20_*`.
+- **Change.** The extraction solves its initial rays to x = ±300 (`RAY_END`), one constant for every case, through a
+  wrapper in `evolve_endstate.py`. `evolve.py` is unchanged.
+- **A\*ₕ stays #217's.** On the offsets #217's runs use (x ≤ 50) the change moves δ̂, of size 11 to 16, by at most 1.3e-7:
+  at most 1.3e-10 in the data at |A| = 1e-3. #217's member rays differ from this work's by at most 6.7e-12. The floor of
+  |A − A\*| is 2e-8 and the smallest A − A\* here is 1e-5. K1 prints these numbers.
+
+**8.2, 2026-12-23: K1** (coordinator's ruling, option A). With 8.1 in, the data and every row differed from #217's in f
+only; r and φ were identical, and so was δ̂ on x ≤ 25:
+
+| | data values that differ | largest difference in f, data / rows |
+|---|---|---|
+| c = −1.5, h = 0.02 | 71 | 3.9e-14 / 3.7e-13 |
+| c = −1.5, h = 0.01 | 145 | 3.9e-14 / 1.7e-12 |
+| c = −1, h = 0.02 | 97 | 2.5e-14 / 6.0e-13 |
+| c = −1, h = 0.01 | 199 | 2.5e-14 / 1.7e-12 |
+
+- **Cause.** The same clip: the runs' x⁻ ray ended at 25 and #217's at 50, so f differed on x⁻ ∈ [22.6, 25].
+  negative-mass-raw b9dc59bf6, `I241-rpi5/dev/dev21_*` to `dev24_*`.
+- **Change.** Every ray the script solves goes to the fixed end 300, the runs' rays as well as the extraction's. #217's
+  side, its δ̂ and its rays, stays at its own extents and is never wrapped.
+- **One exception.** P3's two rays are solved by `planted_family.py`, imported unchanged. Its outgoing ray cannot be
+  solved to 300 (the integration fails), and P3 compares with the exact family at 1e-3, not bit for bit.
+- A later control that fails by the same clip takes the same rule, with a note on the issue. A failure with any other
+  cause stops the work.
+
+**Clarification of §4** (same date, no run of record). "min r on the recorded columns" means the columns that reach their
+minimum inside x⁻ ≤ 25; a column still falling at its last cell has none.
