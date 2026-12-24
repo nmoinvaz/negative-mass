@@ -1001,7 +1001,7 @@ def check_K4():
 def check_K4L():
     """11.6: the star of the 4.017906 row re-solved at alpha_c = 4.01790625, the value phantom_quasi.py records for #10's last star
     (the stored table prints it as 4.017906), against the token of 4.017906 by the bound of 11.6"""
-    ls = rust("resolve", timeout=3600, tag="K4L", restart=os.path.join(CKPT_DIR, "ckpt_4.017906.txt"), alpha=4.01790625)
+    ls = rust("resolve", timeout=3600, tag="K4L", restart=os.path.join(CKPT_DIR, "ckpt_4.017906.txt"), alpha=4.01790625, layout=1, tailbc=1)
     l = [x for x in ls if x["cmd"] == "resolve"][0]
     ok, txt = vs_tokens(l, stored_family()[4.017906])
     report("K4L", ok and l["fnorm"][-1] <= 1e-24, f"alpha_c 4.01790625; {txt}; fnorm {l['fnorm'][-1]:.1e}")
