@@ -292,4 +292,22 @@ extremal_horizon.py check  [--only=N2,N5] [--mutate=k_E|k_ned|k_cross|k_dF|k_con
 extremal_horizon.py table | long | time | mutations DIR
 ```
 
-`extremal_horizon_output.txt` is `derive`, `check`, `table`, `long`, `time` and `mutations` of the runs of record (raw `I276-negative-mass-sprite1`, `exit_codes.txt`). The code is not committed; its sha256 is in that folder.
+`extremal_horizon_output.txt` is `derive`, `check`, `table`, `long`, `time` and `mutations` of the runs of record (raw `I276-negative-mass-sprite1`, `exit_codes.txt`). The code's sha256 is in that folder; the committed `extremal_horizon.py` has it.
+
+## Coordinator's review (#276)
+
+Read: the design (saved 04:45 UTC on 2026-12-24 as `DESIGN.md` before any run of record; the agent was cut at 05:17 and resumed,
+and no run of record had started), the amendments, the report and the diff. The files are those the task names.
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`), from this directory, into
+raw `I276-negative-mass-sprite1/mac_review`:
+
+- `extremal_horizon.py check`: 9 of 9 pass, exit 0, 173 s. Every verdict line equals the sprite's. c₁ and c₂ of A0, A1L, A1R's c₂
+  and the P2 contrast agree to their printed digits. The values that differ are at the roundoff floor: P1's Richardson errors
+  (4.94e-11 and 4.38e-12 against 4.95e-11 and 4.17e-12, bar 1e-8), c₂ of L and G (about 1e-16) and c₁ of A1R (about 2.35e-13).
+- One mutation, `check --mutate=k_cross`: exit 1, failing N0, N1, N6 and N2, the same set as on the sprite.
+
+Not rerun: `derive`, `table`, `long`, `time` and the other 16 mutations. As the report says, two acceptance points are met only in
+part: the pure gauge reaches 1e-8 after Richardson, not raw (raw errors 1.3e-7 to 9.8e-7 at level 6); and the effect of `d_ned`
+and `d_master` was not computed before they were declared (both fire in the runs of record). c₂ = 0 for δφ pulses is
+observed, not derived.
