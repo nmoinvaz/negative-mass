@@ -55,6 +55,7 @@ THETA = 0.7          # largest phase increment between neighbouring nodes at lev
 N0 = 24              # initial intervals per unit of edge length scale (see ap_upper)
 MAXDEPTH = 12
 INT_MARGIN = 0.05    # the raw winding must be within this of an integer
+I218_RAW = os.environ.get("I218_RAW", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../negative-mass-raw/I218-dh610"))
 Q0_SEED = {"R": 3, "L": 4}
 NRM = 1  # component of the eigenvector set to 1: Pi (l = 2) and H2~ (l = 1) are nonzero for every W, see polar_complex.md 1.2
 
@@ -680,7 +681,7 @@ def repro_command():
     import polar as PP
     PP.MUT |= MUT
     for ell, c in ((2, -0.3), (1, -0.3)):
-        o = json.load(open(os.path.expanduser("~/raw242/r/I218-dh610/results/polar_l%d_%g_R2.json" % (ell, c))))
+        o = json.load(open(os.path.join(I218_RAW, "results/polar_l%d_%g_R2.json" % (ell, c))))
         fam = st.Fam(c, "R2")
         errs = []
         for W in PP.PROBES:
