@@ -1698,6 +1698,454 @@ def run_floor_check(args):
     sys.exit(1 if nfail else 0)
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# #686: A_6 at (l, gamma) = (6, 1000) and the exponent of the floor between 1000 and 12000
+#     a6-check   the controls (planted ensembles, #271's stored ensembles, the rebuilt crate) and the checks on the new realizations, each with a --mutate=
+#                (the realizations come from floor-cplanes and floor-run, unchanged)
+# ---------------------------------------------------------------------------------------------------------------
+A6 = dict(
+    N=8, G0=1000.0, G1=12000.0, FACTOR_A=2.0, FACTOR_SIN=1.2, FACTOR_EPS=2.0, EXPO_BAR=0.30, BOOT=4000, SEED=686,
+    PRED_A={"base": 1.84e-10, "phi": 2.71e-10}, PRED_RATIO={"base": 0.62, "phi": 0.33},
+    PRED_SIN={"base": 6.88e-5, "phi": 3.42e-5}, PRED_EPS={"base": 1.25e-14, "phi": 9.2e-15}, PRED_TOL=0.03,
+    DQUOTE={6: 2.76e-10, 5: 1.93e-10}, DQUOTE_TOL=0.01, BUILD_D=1e-20, BUILD_PLANE=1e-14, REPRO_D=3e-12, REPRO_EPS=2.0,
+    STATS={(5, 6000.0, "base"): ("-9.4e-10", "1.48e-8", "1.39e-8"), (5, 6000.0, "phi"): ("+1.0e-8", "3.38e-8", "3.32e-8"),
+           (6, 12000.0, "base"): ("-6.5e-9", "2.71e-8", "2.62e-8"), (6, 12000.0, "phi"): ("-1.8e-8", "3.78e-8", "3.95e-8")},   # taylor_drift.md, "#271", Results
+)
+
+
+def a6_within(x, ref, f):
+    """x / ref in [1 / f, f]; the mutation factor10 widens every factor to 10"""
+    f = 10.0 if FMUT == "factor10" else f
+    r = x / ref
+    return r, (1.0 / f <= r <= f)
+
+
+def a6_gr():
+    """the gamma ratio of the exponent; the mutation gamma_ratio6 reads 6 for 12"""
+    return 6.0 if FMUT == "gamma_ratio6" else A6["G1"] / A6["G0"]
+
+
+def a6_expo(r0, r1):
+    return math.log(r1 / r0) / math.log(a6_gr())
+
+
+def a6_load_cp(d, l, g, name):
+    return json.load(open(fl_cp_path(d, l, g, name)))
+
+
+def a6_ens(d, l, g, name):
+    """the realizations (l, g, name) in d: gaps against the crate D of the cplanes file in d, eps_Y, smallest sines, D strings; None if there are none"""
+    import mpmath as mp
+    mp.mp.dps = 60
+    dat = fl_load(d).get((l, g, name))
+    if not dat:
+        return None
+    cp = a6_load_cp(d, l, g, name)
+    ref = mp.mpf(cp["d"])
+    es = sorted(dat)
+    for e in es:
+        if dat[e]["crate_D"] != cp["d"]:
+            raise RuntimeError(f"crate_D of the record e={e} differs from the cplanes file at ({l}, {g}, {name})")
+    return dict(es=es, gaps=[float(mp.mpf(dat[e]["D"]) / ref - 1) for e in es], eps=[dat[e]["eps_y"] for e in es], sin=[min(dat[e]["sines"]) for e in es],
+                n_distinct=len({dat[e]["D"] for e in es}), recs=[dat[e] for e in es], ref=cp["d"])
+
+
+def a6_A(eps, sin):
+    return float(np.median(eps) / np.median(sin))
+
+
+def a6_boot(fn, arrs, rng, B):
+    """the values of fn(*[a[idx] for a in arrs]) over B resamples with replacement of the same indices"""
+    n = len(arrs[0])
+    out = np.empty(B)
+    for b in range(B):
+        i = rng.integers(0, n, n)
+        out[b] = fn(*[np.asarray(a)[i] for a in arrs])
+    return out
+
+
+def a6_boot_A(eps, sin, B=None, seed=None):
+    rng = np.random.default_rng(A6["SEED"] if seed is None else seed)
+    v = a6_boot(a6_A, [eps, sin], rng, B or A6["BOOT"])
+    return dict(sd=float(v.std(ddof=1)), lo=float(np.percentile(v, 16)), hi=float(np.percentile(v, 84)))
+
+
+def a6_rms(g):
+    g = np.asarray(g, dtype=float)
+    return float(np.sqrt(np.mean(g ** 2)))
+
+
+def a6_boot_p(g0, g1, B=None, seed=None):
+    """bootstrap of p_rms: each ensemble resampled on its own"""
+    rng = np.random.default_rng(A6["SEED"] if seed is None else seed)
+    n0, n1 = len(g0), len(g1)
+    a0, a1 = np.asarray(g0, dtype=float), np.asarray(g1, dtype=float)
+    v = np.empty(B or A6["BOOT"])
+    for b in range(len(v)):
+        v[b] = a6_expo(a6_rms(a0[rng.integers(0, n0, n0)]), a6_rms(a1[rng.integers(0, n1, n1)]))
+    return dict(sd=float(v.std(ddof=1)), lo=float(np.percentile(v, 16)), hi=float(np.percentile(v, 84)))
+
+
+def a6_boot_pA(e0, e1, B=None, seed=None):
+    """bootstrap of p_A: A_eff (not divided by (gamma / 1000)^2) of each ensemble, resampled on its own"""
+    rng = np.random.default_rng(A6["SEED"] if seed is None else seed)
+    v = np.empty(B or A6["BOOT"])
+    n0, n1 = len(e0["eps"]), len(e1["eps"])
+    for b in range(len(v)):
+        i, j = rng.integers(0, n0, n0), rng.integers(0, n1, n1)
+        v[b] = a6_expo(a6_A(np.asarray(e0["eps"])[i], np.asarray(e0["sin"])[i]), a6_A(np.asarray(e1["eps"])[j], np.asarray(e1["sin"])[j]))
+    return dict(sd=float(v.std(ddof=1)), lo=float(np.percentile(v, 16)), hi=float(np.percentile(v, 84)))
+
+
+def a6_exact_sd_median(x):
+    """the exact SD of the median over all resamples with replacement of x (n = len(x)): sum over the compositions of n into n parts"""
+    from math import factorial
+    n = len(x)
+    xs = np.sort(np.asarray(x, dtype=float))
+
+    def comps(k, m):
+        if k == 1:
+            yield (m,)
+            return
+        for i in range(m + 1):
+            for r in comps(k - 1, m - i):
+                yield (i,) + r
+    vals, pr = [], []
+    for c in comps(n, n):
+        pr.append(factorial(n) / np.prod([factorial(i) for i in c]) / n ** n)
+        vals.append(np.median(np.repeat(xs, c)))
+    vals, pr = np.array(vals), np.array(pr)
+    m = float(np.sum(pr * vals))
+    return float(np.sqrt(np.sum(pr * (vals - m) ** 2)))
+
+
+def a6_planted_z():
+    z = np.random.default_rng(686).standard_normal(A6["N"])
+    z = z - np.median(z)
+    return z
+
+
+def a6_planted(scale=1.0):
+    """planted (eps, sin) for base and phi: eps = scale * predicted * (1 + 0.05 z) with median(z) = 0, sin = predicted (deterministic)"""
+    z = a6_planted_z()
+    return {n: dict(eps=list(scale * A6["PRED_EPS"][n] * (1 + 0.05 * z)), sin=[A6["PRED_SIN"][n]] * A6["N"]) for n in ("base", "phi")}
+
+
+def a6_tests_A(ens):
+    """A6 rows: name -> (A, ratio to the prediction, ok)"""
+    out = {}
+    for n, e in ens.items():
+        eps, sn = e["eps"], e["sin"]
+        if FMUT == "drop_real":
+            eps, sn = eps[:-1], sn[:-1]
+        A = a6_A(eps, sn)
+        r, ok = a6_within(A, A6["PRED_A"][n], A6["FACTOR_A"])
+        out[n] = (A, r, ok)
+    return out
+
+
+def a6_pred_sin(n):
+    return A6["PRED_SIN"][n] / (A6["G1"] / A6["G0"] if FMUT == "sin_nogamma" else 1.0)
+
+
+def a6_pred_eps(n):
+    return A6["PRED_EPS"][n] * (A6["G1"] / A6["G0"] if FMUT == "epsy_const" else 1.0)
+
+
+def a6_stats_row(g):
+    st = fl_stats(g)
+    return st["mean"], st["std"], st["rms"]
+
+
+def run_a6_check(args):
+    global FMUT
+    FMUT = args.mutate
+    import mpmath as mp
+    mp.mp.dps = 60
+    d6, d271, drep = args.dir, args.dir271, args.repro
+    only = set(args.only.split(",")) if args.only else None
+    want = lambda n: only is None or n in only
+    NAMES = ("base", "phi")
+    # ---- controls on planted data and on #271's stored ensembles
+    if want("C6_STATS"):
+        bad, near = [], []
+        for key, exp in A6["STATS"].items():
+            e = a6_ens(d271, *key)
+            got = a6_stats_row(e["gaps"])
+            for what, v, x in zip(("mean", "std", "rms"), got, exp):
+                unit = 10.0 ** (int(x.split("e")[1]) - 1)
+                if abs(v - float(x)) > unit:
+                    bad.append((key, what, f"{v:.3e}", x))
+                elif abs(v - float(x)) > 0.5 * unit:
+                    near.append(f"{key} {what} {v:.3e} against {x}")
+        report("C6_STATS", not bad, f"the mean, std and rms of #271's four ensembles at (5, 6000) and (6, 12000), gaps against the cplanes D, reproduce the 12 printed values within one unit of the last digit"
+               + (f"; differ: {bad}" if bad else "") + (f"; beyond half a unit: {'; '.join(near)}" if near else ""))
+    if want("C6_EXPO"):
+        res = {}
+        for p in (2.0, 2.29, 1.71, 2.31, 1.69, 1.0, 3.0):
+            r0 = 1e-10
+            r1 = r0 * (A6["G1"] / A6["G0"]) ** p
+            ph = a6_expo(r0, r1)
+            res[p] = (ph, abs(ph - 2.0) <= A6["EXPO_BAR"])
+        want_pass = {2.0: True, 2.29: True, 1.71: True, 2.31: False, 1.69: False, 1.0: False, 3.0: False}
+        ok = all(res[p][1] == want_pass[p] for p in res) and all(abs(res[p][0] - p) < 1e-9 for p in res)
+        report("C6_EXPO", ok, "planted rms ratios 12^p: " + ", ".join(f"p {p:g} read {res[p][0]:.4f} {'in' if res[p][1] else 'out'}" for p in res) + " (in: 2, 2.29, 1.71; out: 2.31, 1.69, 1, 3; recovery 1e-9)")
+    if want("C6_EXPO_MC"):
+        rng = np.random.default_rng(A6["SEED"])
+        cov = {}
+        for p in (2.0, 1.5, 2.5):
+            hit = 0
+            for _ in range(4000):
+                g0 = rng.standard_normal(A6["N"]) * 1e-10
+                g1 = rng.standard_normal(A6["N"]) * 1e-10 * (A6["G1"] / A6["G0"]) ** p
+                hit += abs(a6_expo(a6_rms(g0), a6_rms(g1)) - 2.0) <= A6["EXPO_BAR"]
+            cov[p] = hit / 4000.0
+        ok = 0.90 <= cov[2.0] <= 0.99 and cov[1.5] <= 0.20 and cov[2.5] <= 0.20
+        report("C6_EXPO_MC", ok, f"4000 simulated Gaussian ensemble pairs (n = {A6['N']}, seed {A6['SEED']}): share with |p_rms - 2| <= {A6['EXPO_BAR']}: {cov[2.0]:.3f} at true p = 2 (bar 0.90 .. 0.99), "
+               f"{cov[1.5]:.3f} at 1.5 and {cov[2.5]:.3f} at 2.5 (bar <= 0.20)")
+    if want("C6_A"):
+        rows, okp = [], True
+        for sc, want_ok in ((1.0, True), (1.9, True), (1 / 1.9, True), (2.1, False), (1 / 2.1, False), (4.0, False)):
+            t = a6_tests_A(a6_planted(sc))
+            got = all(v[2] for v in t.values())
+            rows.append(f"{sc:.3f}:{'in' if got else 'out'}")
+            okp = okp and (got == want_ok)
+        same = a6_boot_A([1.0] * 8, [2.0] * 8)["sd"]
+        x = [float(i) * 1e-14 for i in (1, 2, 4, 7, 11, 16, 22, 29)]
+        b = a6_boot_A(x, [1.0] * 8, B=40000)["sd"]
+        ex = a6_exact_sd_median(x)
+        okb = same == 0.0 and abs(b / ex - 1.0) <= 0.10
+        report("C6_A", okp and okb, f"planted A at scale x the prediction: {' '.join(rows)} (in: 1, 1.9, 1/1.9; out: 2.1, 1/2.1, 4); the bootstrap SD of identical members {same:g}, of a planted spread {b:.3e} against the exact "
+               f"resampling SD of the median {ex:.3e} (ratio {b / ex:.3f}, bar 10%)")
+    if want("C6_SCALE"):
+        ok_p, ok_bad = True, True
+        for n in NAMES:
+            z = a6_planted_z()
+            epsp = float(np.median(A6["PRED_EPS"][n] * (1 + 0.05 * z)))
+            sinp = A6["PRED_SIN"][n]
+            ok_p = ok_p and a6_within(epsp, a6_pred_eps(n), A6["FACTOR_EPS"])[1] and a6_within(sinp, a6_pred_sin(n), A6["FACTOR_SIN"])[1]
+            ok_bad = ok_bad and (not a6_within(epsp / 6.0, a6_pred_eps(n), A6["FACTOR_EPS"])[1]) and (not a6_within(sinp * 6.0, a6_pred_sin(n), A6["FACTOR_SIN"])[1])
+        report("C6_SCALE", ok_p and ok_bad, f"planted eps_Y at the predicted value and sine at the predicted value pass EPS6 and SIN6 (both names) ({ok_p}); eps_Y / 6 and sine x 6 are rejected ({ok_bad})")
+    if want("C6_COMPLETE"):
+        keys = [(6, 1000.0, n) for n in NAMES]
+        cnt = {k: A6["N"] for k in keys}
+        bad, dup = fl_complete(cnt, dict(cnt))
+        report("C6_COMPLETE", not bad and not dup, f"a synthetic complete set ({len(keys)} ensembles of {A6['N']} distinct realizations) is complete" + (f"; short {bad}, repeated {dup}" if bad or dup else ""))
+    if want("C6_PRED"):
+        worst = 0.0
+        rows = []
+        for n in NAMES:
+            e12 = a6_ens(d271, 6, 12000.0, n)
+            e5 = a6_ens(d271, 5, 6000.0, n)
+            src = e5 if FMUT == "pred_l5" else e12
+            gr = (6.0 if FMUT == "pred_l5" else 12.0)
+            A = a6_A(src["eps"], src["sin"]) / gr ** 2
+            s = float(np.median(src["sin"])) * gr
+            ep = float(np.median(src["eps"])) / gr
+            for what, v, decl in (("A", A, A6["PRED_A"][n]), ("sin", s, A6["PRED_SIN"][n]), ("eps", ep, A6["PRED_EPS"][n])):
+                worst = max(worst, abs(v / decl - 1.0))
+                rows.append(f"{n} {what} {v:.3e} (declared {decl:.3e})")
+        report("C6_PRED", worst <= A6["PRED_TOL"], f"the declared predictions A, smallest sine and eps_Y at (6, 1000) recomputed from #271's (6, 12000) ensembles / gamma scaling: worst {worst:.1%} (bar {A6['PRED_TOL']:.0%}); " + "; ".join(rows))
+    if want("C6_DQUOTE"):
+        worst, rows = 0.0, []
+        for l, fn in ((6, os.path.join(d6, "cplanes_l6_g1000_base.json")), (5, os.path.join(d271, "cplanes_l5_g1000_base.json"))):
+            if not os.path.exists(fn):
+                continue
+            D = abs(float(mp.mpf(json.load(open(fn))["d"])))
+            q = A6["DQUOTE"][5 if (FMUT == "dquote_swap" and l == 6) else l]
+            worst = max(worst, abs(D / q - 1.0))
+            rows.append(f"l = {l}: {D:.4e} against the note's {q:.2e}")
+        report("C6_DQUOTE", bool(rows) and worst <= A6["DQUOTE_TOL"], f"the crate's D at gamma = 1000, base, against the note's quoted 2.76e-10 (l = 6) and 1.93e-10 (l = 5): worst {worst:.2%} (bar {A6['DQUOTE_TOL']:.0%}); " + "; ".join(rows))
+    if want("C6_BUILD") and drep:
+        a = a6_load_cp(drep, 5, 1000.0, "base")
+        b = json.load(open(fl_cp_path(d271, 6, 12000.0, "base"))) if FMUT == "build_l6" else a6_load_cp(d271, 5, 1000.0, "base")
+        dd = float(abs(mp.mpf(a["d"]) / mp.mpf(b["d"]) - 1.0))
+        f = lambda m: np.array([[float(x) for x in c] for c in m]).T
+        ok = dd <= A6["BUILD_D"]
+        pl = []
+        if ok and np.shape(f(a["y"])) == np.shape(f(b["y"])) and np.shape(f(a["z"])) == np.shape(f(b["z"])):
+            pl = [sin_max(f(a["y"]), f(b["y"])), sin_max(f(a["z"]), f(b["z"]))]
+            ok = max(pl) <= A6["BUILD_PLANE"]
+        elif ok:
+            ok = False
+        report("C6_BUILD", ok, f"the crate built here against #271's (5, 1000, base) planes file: D relative difference {dd:.1e} (bar {A6['BUILD_D']:.0e})" + (f"; plane angles {pl[0]:.1e}, {pl[1]:.1e} (bar {A6['BUILD_PLANE']:.0e})" if pl else ""))
+    if want("C6_REPRO") and drep:
+        fn = os.path.join(d271, "floor_l5_g1000_base_e1.jsonl" if FMUT == "repro_e1" else "floor_l5_g1000_base_e0.jsonl")
+        ra = json.loads(open(os.path.join(drep, "floor_l5_g1000_base_e0.jsonl")).readline())
+        rb = json.loads(open(fn).readline())
+        dd = abs(ra["D"] / rb["D"] - 1.0)
+        re_, oke = a6_within(ra["eps_y"], rb["eps_y"], A6["REPRO_EPS"])
+        report("C6_REPRO", ra["status"] == "done" and dd <= A6["REPRO_D"] and oke, f"(5, 1000, base, e = 0) rerun here against #271's record: |D / D' - 1| = {dd:.1e} (bar {A6['REPRO_D']:.0e}; bit-identical {ra['D'] == rb['D']}), "
+               f"eps_Y {ra['eps_y']:.3e} against {rb['eps_y']:.3e} (ratio {re_:.2f}, bar {A6['REPRO_EPS']:g})")
+    if want("C6_REPRO8") and drep:
+        mine, theirs = a6_ens(drep, 5, A6["G0"], "base"), a6_ens(d271, 5, A6["G0"], "base")
+        if mine is None or len(mine["gaps"]) < A6["N"]:
+            report("C6_REPRO8", None, f"fewer than {A6['N']} realizations of (5, 1000, base) in --repro ({0 if mine is None else len(mine['gaps'])})")
+        else:
+            gh = [x * (10.0 if FMUT == "repro_scale" else 1.0) for x in mine["gaps"]]
+            s1, s2 = fl_stats(gh), fl_stats(theirs["gaps"])
+            r_std, ok_std = a6_within(s1["std"], s2["std"], 3.0)
+            zd = (s1["mean"] - s2["mean"]) / math.sqrt(s1["std"] ** 2 / s1["n"] + s2["std"] ** 2 / s2["n"])
+            r_eps, ok_eps = a6_within(float(np.median(mine["eps"])), float(np.median(theirs["eps"])), 3.0)
+            report("C6_REPRO8", ok_std and abs(zd) <= FL["NSTD"] and ok_eps, f"(5, 1000, base) here ({s1['n']} realizations) against #271's ({s2['n']}): std {fmt(s1['std'])} against {fmt(s2['std'])} (ratio {r_std:.2f}, bar 1/3 .. 3), "
+                   f"means {fmt(s1['mean'])} against {fmt(s2['mean'])} (z {zd:+.2f}, bar 3), median eps_Y {fmt(np.median(mine['eps']))} against {fmt(np.median(theirs['eps']))} (ratio {r_eps:.2f}, bar 3); "
+                   f"A_5 here {a6_A(mine['eps'], mine['sin']):.3e}, #271's {a6_A(theirs['eps'], theirs['sin']):.3e}")
+    if want("C6_J6") and args.jtable6 and drep:
+        import hashlib
+        md = lambda p: hashlib.md5(open(p, "rb").read()).hexdigest()
+        rj = os.path.join(drep, "crate_jtable_l6_regen.jsonl")
+        rs = os.path.join(drep, "crate_star_steps_regen.jsonl")
+        ok_j, ok_s = md(rj) == md(args.jtable6), md(rs) == md(args.steps)
+        report("C6_J6_FILES", ok_j and ok_s, f"jtable --l=6 regenerated here byte-identical to #271's ({ok_j}, md5 {md(rj)}), star steps byte-identical ({ok_s}, md5 {md(rs)})")
+        check_CJ_l(args.steps, args.jtable6, 6, [A6["G0"]])
+    # ---- real data
+    ens = {}
+    for n in NAMES:
+        e = a6_ens(d6, 6, A6["G0"], n)
+        if e is not None:
+            ens[n] = e
+    if not ens:
+        print("no realizations at (6, 1000) in --dir")
+    if want("COMPLETE6"):
+        need = {(6, A6["G0"], n): A6["N"] for n in NAMES}
+        cnt = {k: (len(ens[k[2]]["es"]) if k[2] in ens else 0) for k in need}
+        dis = {k: (ens[k[2]]["n_distinct"] if k[2] in ens else 0) for k in need}
+        bad, dup = fl_complete(cnt, dis)
+        report("COMPLETE6", not bad and not dup, f"{sum(cnt.values())} of {sum(need.values())} realizations present and finished: " + ", ".join(f"({k[0]}, {k[1]:g}, {k[2]}) {c}" for k, c in cnt.items())
+               + (f"; short {sorted(bad)}" if bad else "") + (f"; repeated D in {sorted(dup)}" if dup else ""))
+    if not ens:
+        _a6_summary()
+        return
+    allrecs = [r for e in ens.values() for r in e["recs"]]
+    if want("IDD6"):
+        w = fl_idd(allrecs)
+        report("IDD6", w <= FL["IDD_BAR"], f"|D| equals the product of the three sines on all {len(allrecs)} realizations at (6, 1000): worst {w:.1e} (bar {FL['IDD_BAR']:.0e})")
+    e12 = {n: a6_ens(d271, 6, A6["G1"], n) for n in NAMES}
+    e5b = a6_ens(drep, 5, A6["G0"], "base") if drep else None
+    e5p = a6_ens(d6, 5, A6["G0"], "phi")
+    e5 = {"base": e5b, "phi": e5p}
+    e5_271 = a6_ens(d271, 5, A6["G0"], "base")
+    tA = a6_tests_A(ens)
+    for n in NAMES:
+        if n not in ens:
+            continue
+        e = ens[n]
+        gs = e["gaps"]
+        st = fl_stats(gs)
+        bA = a6_boot_A(e["eps"], e["sin"])
+        A = a6_A(e["eps"], e["sin"])
+        print(f"  (6, 1000, {n}) n={st['n']} mean {fmt(st['mean'])} std {fmt(st['std'])} rms {fmt(st['rms'])} | median eps_Y {fmt(np.median(e['eps']))} smallest sine {fmt(np.median(e['sin']))} "
+              f"A_6 = {A:.3e} (bootstrap SD {bA['sd']:.2e} = {bA['sd'] / A:.0%}, 16..84% {bA['lo']:.2e} .. {bA['hi']:.2e}; per-realization eps_Y/sin range {min(np.array(e['eps']) / np.array(e['sin'])):.2e} .. {max(np.array(e['eps']) / np.array(e['sin'])):.2e})")
+        print("    signed gaps: " + " ".join(f"{x:+.3e}" for x in gs) + " | eps_Y: " + " ".join(f"{x:.2e}" for x in e["eps"]) + " | walls: " + " ".join(f"{r['wall']:.0f}" for r in e["recs"]))
+    if want("A6"):
+        bad = [n for n, v in tA.items() if not v[2]]
+        report("A6", not bad, "A_6 within a factor 2 of the B1 prediction (1.84e-10 base, 2.71e-10 phi): " + "; ".join(f"{n} {v[0]:.3e} ratio {v[1]:.2f}" for n, v in tA.items()) + (f"; outside: {bad}" if bad else ""))
+    if want("RATIO"):
+        rows, bad, nov = [], [], []
+        for n in NAMES:
+            if n not in ens:
+                continue
+            if e5[n] is None:
+                nov.append(n)
+                continue
+            A5 = a6_A(e5[n]["eps"], e5[n]["sin"])
+            r = tA[n][0] / A5
+            rr, ok = a6_within(r, A6["PRED_RATIO"][n], A6["FACTOR_A"])
+            rows.append(f"{n} A_6 / A_5 = {r:.2f} (A_5 here {A5:.3e}, n={len(e5[n]['eps'])}; predicted {A6['PRED_RATIO'][n]:g}, ratio {rr:.2f}; B2 0.70)")
+            if not ok:
+                bad.append(n)
+        report("RATIO", ((not bad) if rows else None), "A_6 / A_5 (A_5 of this machine, rtol 1e-10, gamma 1000, A3) within a factor 2 of the B1 prediction: " + "; ".join(rows) + (f"; no verdict without S5: {nov}" if nov else "") + (f"; outside: {bad}" if bad else ""))
+    if want("SIN6"):
+        rows, bad = [], []
+        for n in ens:
+            r, ok = a6_within(float(np.median(ens[n]["sin"])), a6_pred_sin(n), A6["FACTOR_SIN"])
+            rows.append(f"{n} {np.median(ens[n]['sin']):.3e} ratio {r:.3f}")
+            if not ok:
+                bad.append(n)
+        report("SIN6", not bad, "median smallest sine within a factor 1.2 of 6.88e-5, 3.42e-5: " + "; ".join(rows) + (f"; outside: {bad}" if bad else ""))
+    if want("EPS6"):
+        rows, bad = [], []
+        for n in ens:
+            r, ok = a6_within(float(np.median(ens[n]["eps"])), a6_pred_eps(n), A6["FACTOR_EPS"])
+            rows.append(f"{n} {np.median(ens[n]['eps']):.3e} ratio {r:.2f}")
+            if not ok:
+                bad.append(n)
+        report("EPS6", not bad, "median eps_Y within a factor 2 of 1.25e-14, 9.2e-15: " + "; ".join(rows) + (f"; outside: {bad}" if bad else ""))
+    if want("EXPO"):
+        rows, bad = [], []
+        for n in ens:
+            if e12[n] is None:
+                continue
+            g0, g1 = ens[n]["gaps"], e12[n]["gaps"]
+            r0, r1 = a6_rms(g0), a6_rms(g1)
+            p = a6_expo(r0, r1)
+            b = a6_boot_p(g0, g1)
+            rows.append(f"{n} rms {fmt(r0)} at 1000 (n={len(g0)}), {fmt(r1)} at 12000 (n={len(g1)}): p_rms = {p:.2f} (bootstrap SD {b['sd']:.2f}, 16..84% {b['lo']:.2f} .. {b['hi']:.2f}; (p - 2) / SD = {(p - 2.0) / b['sd']:+.2f})")
+            if abs(p - 2.0) > A6["EXPO_BAR"]:
+                bad.append(n)
+        report("EXPO", (not bad) if rows else None, f"the exponent p_rms of the floor between 1000 and 12000, |p - 2| <= {A6['EXPO_BAR']}: " + "; ".join(rows) + (f"; outside: {bad}" if bad else ""))
+    if want("EXPO_A"):
+        rows, bad = [], []
+        for n in ens:
+            if e12[n] is None:
+                continue
+            p = a6_expo(a6_A(ens[n]["eps"], ens[n]["sin"]), a6_A(e12[n]["eps"], e12[n]["sin"]))
+            b = a6_boot_pA(ens[n], e12[n])
+            rows.append(f"{n} p_A = {p:.2f} (bootstrap SD {b['sd']:.2f}, 16..84% {b['lo']:.2f} .. {b['hi']:.2f})")
+            if abs(p - 2.0) > A6["EXPO_BAR"]:
+                bad.append(n)
+        report("EXPO_A", (not bad) if rows else None, f"the mechanism's exponent p_A of eps_Y / sin(theta_min), |p - 2| <= {A6['EXPO_BAR']} (information; not part of the issue's pass): " + "; ".join(rows) + (f"; outside: {bad}" if bad else ""))
+    # information, not checks
+    for n in ens:
+        A = tA[n][0]
+        rms = fl_stats(ens[n]["gaps"])["rms"]
+        pr = FL["A"][n]
+        print(f"INFO {n}: A_6 / declared A (rtol 1e-13, l = 5) = {A / pr:.2f}; rms of the gaps / declared A = {rms / pr:.2f} (#271's PRED rule at gamma = 1000: 1/3 .. 3); rms / A_6 = {rms / A:.2f}; "
+              f"rms of #271's (6, 12000) / 144 = {(a6_rms(e12[n]['gaps']) / 144.0 if e12[n] else float('nan')):.3e}")
+        if n == "base" and e5_271 is not None:
+            A5s = a6_A(e5_271["eps"], e5_271["sin"])
+            print(f"INFO RATIO_271 base: A_6 / A_5 (#271's sprite2 ensemble, {A5s:.3e}) = {A / A5s:.2f} (predicted 0.62); machine-corrected A_6 = A_6 x (A_5 sprite2 / A_5 here) = "
+                  f"{(A * A5s / a6_A(e5b['eps'], e5b['sin']) if e5b else float('nan')):.3e} against 1.84e-10")
+        if e5[n] is not None:
+            A5 = a6_A(e5[n]["eps"], e5[n]["sin"])
+            print(f"INFO {n}: the carry A_6 = A_5 (matched, {A5:.3e}) against the measured {A:.3e}: ratio measured / carried {A / A5:.2f}; B1 predicts {A6['PRED_RATIO'][n]:g}, B2 0.70; within a factor 2 of the carry: {a6_within(A, A5, 2.0)[1]}")
+    if getattr(args, "s5b", None) and drep and e5_271 is not None:
+        from scipy import stats as sps
+        h8, h16 = a6_ens(drep, 5, A6["G0"], "base"), a6_ens(args.s5b, 5, A6["G0"], "base")
+        if h8 is not None and h16 is not None:
+            eps, sn = h8["eps"] + h16["eps"], h8["sin"] + h16["sin"]
+            bA = a6_boot_A(eps, sn)
+            mw = sps.mannwhitneyu(eps, e5_271["eps"], alternative="two-sided")
+            print(f"INFO S5b: (5, 1000, base) here on {len(eps)} realizations (e = 0 .. {len(eps) - 1}): median eps_Y {fmt(np.median(eps))}, A_5 = {a6_A(eps, sn):.3e} (bootstrap SD {bA['sd']:.2e} = {bA['sd'] / a6_A(eps, sn):.0%}, "
+                  f"16..84% {bA['lo']:.2e} .. {bA['hi']:.2e}); sprite2's 8: median eps_Y {fmt(np.median(e5_271['eps']))}, A_5 = {a6_A(e5_271['eps'], e5_271['sin']):.3e}; "
+                  f"Mann-Whitney two-sided p = {mw.pvalue:.3f} for the two eps_Y samples; gap std here {fmt(fl_stats(h8['gaps'] + h16['gaps'])['std'])} against sprite2's {fmt(fl_stats(e5_271['gaps'])['std'])}")
+            if "base" in ens:
+                A = a6_A(ens["base"]["eps"], ens["base"]["sin"])
+                print(f"INFO S5b: A_6 (base) / A_5 here on {len(eps)} = {A / a6_A(eps, sn):.2f} (B1 predicts 0.62; the verdict RATIO of A3 uses the 8 of C6_REPRO8)")
+    if getattr(args, "s12", None) and "base" in ens:
+        from scipy import stats as sps
+        h = a6_ens(args.s12, 6, A6["G1"], "base")
+        if h is not None and e12["base"] is not None:
+            g0, g1 = ens["base"]["gaps"], h["gaps"]
+            p = a6_expo(a6_rms(g0), a6_rms(g1))
+            b = a6_boot_p(g0, g1)
+            pA = a6_expo(a6_A(ens["base"]["eps"], ens["base"]["sin"]), a6_A(h["eps"], h["sin"]))
+            bA = a6_boot_pA(ens["base"], h)
+            mw = sps.mannwhitneyu(h["eps"], e12["base"]["eps"], alternative="two-sided")
+            print(f"INFO S12 (6, 12000, base) on this machine, n={len(g1)}: rms {fmt(a6_rms(g1))} (sprite2's {fmt(a6_rms(e12['base']['gaps']))}), median eps_Y {fmt(np.median(h['eps']))} (sprite2's {fmt(np.median(e12['base']['eps']))}), "
+                  f"A_eff = {a6_A(h['eps'], h['sin']):.3e} (sprite2's {a6_A(e12['base']['eps'], e12['base']['sin']):.3e}), Mann-Whitney p = {mw.pvalue:.3f} for eps_Y; "
+                  f"same-machine exponents with (6, 1000, base) here: p_rms = {p:.2f} (bootstrap SD {b['sd']:.2f}), p_A = {pA:.2f} (bootstrap SD {bA['sd']:.2f})")
+    _a6_summary()
+
+
+def _a6_summary():
+    npass = sum(1 for _, ok in RESULTS if ok is True)
+    nfail = [n for n, ok in RESULTS if ok is False]
+    nskip = [n for n, ok in RESULTS if ok is None]
+    print(f"SUMMARY: {npass} passed, {len(nfail)} failed{(' (' + ', '.join(nfail) + ')') if nfail else ''}, {len(nskip)} skipped of {len(RESULTS)}" + (f"  [mutation {FMUT}]" if FMUT else ""))
+    sys.exit(1 if nfail else 0)
+
+
 def case_key(o):
     return (o["l"], o["gamma"], o["variant"], o["rtol"], o["plant"], o.get("atol", 1e-14), o.get("extra_chunks", 0), o.get("rm_from"),
             o.get("noise_ulp", 0.0), o.get("noise_seed", 0), o.get("noise_row", 0.0))
@@ -1795,7 +2243,20 @@ def main():
     fk.add_argument("--jtable6", default=None)
     fk.add_argument("--only", default=None)
     fk.add_argument("--mutate", default=None)
+    ak = sub.add_parser("a6-check")
+    ak.add_argument("--dir", required=True, help="folder of the new floor_*.jsonl and cplanes_*.json files (l = 6, gamma = 1000; and S5)")
+    ak.add_argument("--dir271", required=True, help="folder of #271's floor_*.jsonl and cplanes_*.json files")
+    ak.add_argument("--repro", default=None, help="folder of the rebuilt controls (cplanes and floor_ of (5, 1000, base), the regenerated j-table and star steps)")
+    ak.add_argument("--s5b", default=None, help="folder of the extra (5, 1000, base) realizations e = 8 .. 23 (information)")
+    ak.add_argument("--s12", default=None, help="folder of the (6, 12000, base) realizations rerun on this machine (information)")
+    ak.add_argument("--steps", default=None)
+    ak.add_argument("--jtable6", default=None)
+    ak.add_argument("--only", default=None)
+    ak.add_argument("--mutate", default=None)
     a = ap.parse_args()
+    if a.cmd == "a6-check":
+        run_a6_check(a)
+        return
     if a.cmd.startswith("floor-"):
         if a.cmd == "floor-cplanes":
             run_floor_cplanes(a)

@@ -369,3 +369,199 @@ On the Mac, nice 10, under a load of 20 to 60 from other projects.
   - Task 1 (test the reading at (5, 6000) and (6, 12000)) is #271.
   - Task 2 (#198's bar from the floor) is added to #198.
   - Tasks 3 and 4 are not filed: the offset's sign and a double-double scipy path matter only if #271 fails.
+
+## #686: the l = 6 floor coefficient A_6 at γ = 1000, and the exponent between 1000 and 12000
+
+Status: **numerical evidence** when it is done; this part is the design, written and saved (`~/out686/DESIGN.md`, copied from this section) before the first
+run at (l, γ) = (6, 1000). The results follow it under "Results". No sentence claims novelty.
+Files: `taylor_drift.py` mode `a6-check` (new; `floor-cplanes` and `floor-run` are used as they are), the output appended to `taylor_drift_output.txt`
+(heading "#686"); raw folder `negative-mass-raw/I686-negative-mass-sprite1` (README first).
+
+### Design
+
+**What is tested.** #271 carried A, the floor coefficient of the signed gap g = D_scipy / D_crate − 1 (rms ≈ A (γ/1000)², A = median ε_Y / median sin θ_min),
+from l = 5 to l = 6 unchanged, so its test at (6, 12000) tested γ² and the carry together. Here A_6 is measured at (6, 1000) with #271's protocol
+(`floor-cplanes` once per ensemble, `floor-run` for `extra_chunks` e = 0 … 7, the exact-J system, rtol 1e-10, atol 1e-14, scipy variants `base` and `phi`),
+and the exponent p of the floor between γ = 1000 and 12000 is read with #271's (6, 12000) ensembles (8 realizations each, rtol 1e-10), against 2.
+
+**Not blind in one respect.** #271's (6, 12000) ensembles and its (5, 1000, base) ensemble are in hand and were read before this design to write the predictions
+below. No realization at (6, 1000) exists. The window sizes were set from the bootstrap spread of the existing ensembles (below), not from any (6, 1000) number.
+Not available here: negative-mass-raw `I187-mac` and `I114-win` (the clone holds `I196-mac` and `I271-negative-mass-sprite2`), so the reference D of every gap is the crate's
+double-double D of the same `rows` call, stored as `d` in each `cplanes_*.json` (the row #271 used from `I187-mac` is the same call; check C6_STATS reproduces #271's printed statistics from it).
+
+**Definitions.** Per ensemble of n realizations: gaps g_e as in #271 (`fl_stats`: mean, std with ddof = 1, rms about zero). A_eff = median ε_Y / median of the realizations' smallest sine
+(the definition of #196 and #271; the smallest sine is the same to 3 digits in every realization of an ensemble, so A_eff is the median ε_Y over a fixed sine). **A_6 = A_eff(6, 1000)**.
+**Ensemble error of A:** the bootstrap standard deviation (4000 resamples of the n realizations with replacement, seed 686, each resample takes the median ε_Y and the
+median smallest sine of the drawn realizations), given as an absolute value and relative to A_6, with the 16 … 84 % range of the resamples. This is a spread over chunk grids, not a rigorous bound.
+**Exponent.** p_rms = ln(rms_12000 / rms_1000) / ln 12, rms of the signed gaps (as in #271's PRED) of the (6, 12000) and (6, 1000) ensembles of the same name (rtol 1e-10 at both).
+Its error is the bootstrap SD of p_rms (4000 draws, each ensemble resampled on its own). p_A = ln(A_eff,12000 / A_eff,1000) / ln 12 with the same A_eff but not divided by (γ/1000)² is the
+mechanism's exponent (ε_Y / sin θ_min ∝ γ^p). Both are computed for `base` and `phi`.
+
+**Predictions (written before any run at (6, 1000)).** Basis B1: #271's effective values at its cells with the γ² law exact, A_eff(6, 12000) / 144 (from `floor_l6_g12000_*_e*.jsonl`):
+
+| ensemble | A_eff(5, 6000) / 36 (#271) | A_eff(6, 12000) / 144 (#271) | **predicted A_6** | predicted A_6 / A_5 (B1) | A_5 matched (rtol 1e-10, γ = 1000) | basis B2: A_6 / A_5 from the crate's D |
+|---|---|---|---|---|---|---|
+| base | 2.96e-10 | 1.84e-10 | **1.84e-10** | **0.62** | 2.88e-10 (8 realizations of #271, in hand) | 0.70 |
+| phi | 8.26e-10 | 2.71e-10 | **2.71e-10** | **0.33** | none in hand (S5 below; the declared A of #196 is 4.4e-10 at rtol 1e-13) | 0.70 |
+
+B2: the crate's D at γ = 1000 is 2.76e-10 at l = 6 and 1.93e-10 at l = 5 (the note's "Carrying A to l = 6", from `I187-mac`; the l = 5 value is also in `cplanes_l5_g1000_base.json`), ratio 1.43. If ε_Y is the same at both l and the
+whole ratio sits in the smallest sine (D is the product of three sines), A_6 / A_5 = 1 / 1.43 = 0.70. B1 is the prediction that carries the pass rule; B2 is reported beside it.
+Predicted mechanism values at γ = 1000 (from #271's (6, 12000) ensembles, ε_Y and sine exactly ∝ γ and 1 / γ): smallest sine 6.88e-5 (base), 3.42e-5 (phi) (the l = 5 values 4.81e-5 and 2.39e-5 times 1.43);
+median ε_Y 1.25e-14 (base), 9.2e-15 (phi). Predicted rms of the gaps at (6, 1000) = rms_12000 / 144 = 1.82e-10 (base), 2.74e-10 (phi), which gives p_rms = 2 by construction.
+
+**Pass rules (each can fail).**
+
+| name | rule | miss |
+|---|---|---|
+| A6 | A_6 within a factor 2 of the B1 prediction, for `base` and for `phi` (both) | either outside [½, 2] × prediction |
+| RATIO | A_6 / A_5 (matched A_5, rtol 1e-10) within a factor 2 of 0.62 (`base`) and 0.33 (`phi`) | outside; `phi` has no verdict without S5 |
+| SIN6 | median smallest sine within a factor 1.2 of 6.88e-5, 3.42e-5 | outside: the sine is not ∝ 1 / γ at l = 6 |
+| EPS6 | median ε_Y within a factor 2 of 1.25e-14, 9.2e-15 | outside |
+| EXPO (the issue's test) | \|p_rms − 2\| ≤ 0.30, for `base` and for `phi` (both) | either outside |
+| EXPO_A (information, not part of the issue's pass) | \|p_A − 2\| ≤ 0.30 | reported with the discrepancy if EXPO and EXPO_A differ in verdict |
+
+The factor 2 of A6, RATIO and EPS6: the bootstrap relative SD of A_eff in #271's ensembles is 0.18 (5, 1000, base), 0.21 and 0.39 (5, 6000), 0.27 and 0.16 (6, 12000), so the difference of
+a new and a predicted ln A has an SD of about 0.3 … 0.4 and ln 2 = 0.69 is about 1.8 to 2.3 SD. The sine is deterministic to 3 digits, so 1.2 is generous. The bar 0.30 of EXPO:
+for Gaussian gaps with n = 8 at both γ the SD of ln rms is 1 / √(2n) = 0.25 each, so SD(p_rms) = 0.25 √2 / ln 12 = 0.142 and 0.30 is 2.1 SD (C6_EXPO_MC checks this by simulation).
+**Power, stated before the data.** A pass of EXPO means p is not ruled out within 0.30; a true p of 2.3 passes half the time and a true p = 2 misses 5 % of the time. A6 and RATIO cannot separate B1 from the carry
+A_6 = A_5 for `base` (2.88e-10 / 1.84e-10 = 1.57 < 2): A6 passing at `base` does not show the carry wrong. For `phi` the carry is outside the window if the matched A_5 is near #271's A_eff(5, 6000, phi) = 8.26e-10 (a ratio of 3.1 to the prediction).
+What counts as a miss of the whole prediction: any of A6, RATIO, SIN6, EPS6, EXPO outside its rule; the report then names which, and no threshold is changed.
+
+**Supplementary S5 (not in the issue; declared here).** The matched A_5 for `phi` at rtol 1e-10 does not exist (#196's is at rtol 1e-13; #271's `phi` ensembles are at 6000 only), and #271's own
+REPRO showed that rtol 1e-10 doubles ε_Y against rtol 1e-13. S5 = (5, 1000, phi), 8 realizations, same protocol, run after the (6, 1000) ensembles; used only for the denominator of RATIO and
+for the information line "A_6 against the carried A_5"; its absence leaves `phi`'s RATIO without a verdict.
+
+**Controls, planted truth first (each run with its mutation once; `a6-check` exits non-zero when any check fails).**
+
+| check | pass criterion (written before) | mutation, and what it must do |
+|---|---|---|
+| C6_STATS | `fl_stats` on #271's stored ensembles, gaps against the cplanes `d`, reproduces #271's printed mean, std, rms (12 values, the four ensembles (5, 6000) and (6, 12000), `base`, `phi`) within one unit of the last printed digit | `stat_ddof0`: std off by 6.5 %, fail |
+| C6_EXPO | deterministic planted ensembles with rms_12000 / rms_1000 = 12^p exactly: p = 2, 2.29, 1.71 pass; 2.31, 1.69, 1, 3 fail; p recovered to 1e-9 | `gamma_ratio6` (ln 6 for ln 12): p = 2 reads 2.77, fail |
+| C6_EXPO_MC | 4000 simulated Gaussian ensemble pairs (n = 8, seed 686), true p = 2: share with \|p − 2\| ≤ 0.30 within [0.90, 0.99]; true p = 1.5 and 2.5: share ≤ 0.20 | `gamma_ratio6`: share at p = 2 falls below 0.90, fail |
+| C6_A | planted records (ε_Y, sine at the predicted values, 5 % spread): A6 passes at scale 1, 1.9, 1 / 1.9; fails at 2.1, 1 / 2.1, 4; the bootstrap SD of a planted ensemble with identical members is 0 and of one with known spread matches a direct computation to 10 % | `factor10` (window 10): the scale 2.1, 4 rows pass, fail |
+| C6_SCALE | planted ε_Y ∝ γ and sine ∝ 1 / γ pass EPS6 and SIN6; ε_Y / 6 and sine × 6 fail | `sin_nogamma`, `epsy_const`: fail |
+| C6_COMPLETE | a synthetic set of the planned ensembles of 8 distinct realizations is complete | `drop_real` (one realization dropped, i.e. A from 7 realizations) and `dup_real`: fail |
+| C6_DQUOTE | the crate's D at (6, 1000, base) from `cplanes_l6_g1000_base.json` within 1 % of 2.76e-10 and at (5, 1000, base) within 1 % of 1.93e-10 (the note's quoted values) | `dquote_swap` (l = 5 value for l = 6): 43 % off, fail |
+| C6_BUILD | the crate built here reproduces #271's `cplanes_l5_g1000_base.json`: D to 1e-20 relative, both planes' largest principal angle ≤ 1e-14 | `build_l6` (compared with #271's (6, 12000) planes in place of (5, 1000)): fail |
+| C6_REPRO | one realization (5, 1000, base, e = 0) rerun here (`floor-run`) against #271's record: \|ΔD / D\| ≤ 3e-12 (a hundredth of the ensemble std 2.9e-10; bit-identical is expected on the same image and thread count), ε_Y within a factor 2 | `repro_e1` (compared with #271's e = 1): ΔD ~ 1e-10 … 1e-9, fail |
+| C6_J6 | `jtable --l=6` regenerated here, byte-identical (md5) to #271's `crate_jtable_l6.jsonl`; the crate's star steps byte-identical to `crate_star_steps.jsonl`; `check_CJ_l` at (6, 1000): rms ≤ 10 ulp, max ≤ 100 ulp (#271's bars) | `cj_shift` (existing): fail |
+| IDD | \|D\| = product of the three sines on every new realization (bar 1e-6, #271's) | `idd_drop`: fail |
+
+A control that fires on real data stops the work until the cause is known; no threshold is changed after data. The existing `floor-check` is not changed and needs `I187-mac` and `I114-win`, which are not
+in this clone, so it is not rerun here (said in the report); every existing mode's behavior is checked unchanged by `git diff` of the script (additions only, no existing line changed) and by running
+`check` and `floor-check` with the same arguments on a copy of the original script and on the edited one (their outputs are compared with `diff`; both stop on the missing `I187-mac` in the same way).
+
+**Cost and limits.** At most 4 processes, `nice -n 10`, `OMP_NUM_THREADS=1`, one realization per process. Estimated 50 s a realization at (6, 1000) (36 s at (5, 1000) in #271), the crate's planes and D
+once per ensemble. A job not finished in 1500 s is recorded as stopped and is not a realization. Stop at 3 h of work.
+
+**A1 (wording only, 2026-12-24 14:21 UTC, before any run at (6, 1000); the original is kept as `DESIGN_1421_original.md` in raw).** Two sentences were corrected: the `phi` carry sentence under "Power" and the sentence on how unchanged modes are checked. No number, rule or prediction changed.
+
+**A2 (written 2026-12-24 14:27 UTC, after C6_REPRO fired and before any realization at (6, 1000); e = 0 of the control, the three kernel runs below and e = 1, 2 of C6_REPRO8 had run).**
+C6_REPRO fired: (5, 1000, base, e = 0) rerun here gives D = −1.93018596409e-10 against #271's −1.93018596339e-10, \|ΔD / D\| = 3.6e-10 (bar 3e-12), ε_Y 3.7e-14 against 2.0e-14. C6_BUILD, C6_J6_FILES and CJ6 passed.
+The stop rule applied and the cause was sought before any run of record. Tests (`repro_dx/` in raw, same job, one process): a rerun here is bit-identical (D −1.9301859640858825e-10); `OPENBLAS_CORETYPE=Haswell` bit-identical to the default (so presumably the kernel this machine selects; not read from OpenBLAS);
+`Sandybridge` gives −1.930185963457361e-10 (ε_Y 2.2e-14); `Nehalem` −1.93018596286386e-10 (ε_Y 7.0e-15); `SkylakeX` stops with an illegal instruction (no AVX-512 here). This machine is an AMD EPYC (family 25, AVX2, FMA);
+#271's sprite2 was an Intel Xeon. So the declared expectation "bit-identical on the same image" was wrong: scipy's integrator at this γ returns a different draw of the rounding floor when the BLAS kernel differs, and kernels follow the CPU.
+It is not a defect of the build (C6_BUILD: D identical, planes within 3e-16) or of the inputs (C6_J6_FILES byte-identical). That sprite2 ran the SkylakeX kernel is not tested (it cannot be here).
+**Consequence.** C6_REPRO keeps its declared bar and **stays a failing check** (the final `a6-check` therefore exits 1 on it, and the report says so). A new check is added, declared here before its data is complete:
+**C6_REPRO8**: the eight realizations (5, 1000, base) e = 0 … 7 rerun here against #271's eight, with #271's own REPRO criteria (written before its data): std ratio within [1/3, 3], means within 3 standard errors of their difference, median ε_Y within a factor 3; mutation `repro_scale` (gaps × 10). Its pass says the realizations here are draws of
+the distribution #271's ensembles sample, which is what the exponent between the two machines' ensembles needs; its failure would mean the (6, 1000) ensembles cannot be compared with #271's (6, 12000) ones and the exponent would not be read. No (6, 1000) number is used for it.
+The (5, 1000, base) ensemble of this machine also gives a second A_5 (matched, this machine), reported beside #271's. No rule, prediction or window of the design changed.
+
+**A3 (written 2026-12-24 14:29 UTC, after the eight (5, 1000, base) realizations of this machine, before any realization at (6, 1000)).**
+C6_REPRO8 passes (gap std 2.94e-10 here and 2.94e-10 in #271's ensemble, means z +0.06), but the median ε_Y here is 5.85e-15 against #271's 1.39e-14 (ratio 0.42, inside the bar 3), so A_5 (median ε_Y / median sine, rtol 1e-10, γ = 1000, `base`) is
+1.22e-10 here and 2.88e-10 on sprite2. The kernel dependence of D (A2) shows in ε_Y. The B1 predictions come from sprite2's (6, 12000) ensembles, so A6 and EPS6 compare two machines. Changes, declared before any (6, 1000) data:
+(1) **RATIO is computed with the A_5 of the same machine**: `base` from the eight realizations of C6_REPRO8 here, `phi` from S5 here (the rule and the factor 2 are unchanged; the predictions 0.62, 0.33 are ratios of sprite2's own cells). RATIO_271 (A_5 of #271's ensemble, `base` only) is information.
+(2) Information, not a rule: A_6 × (A_5 of sprite2 / A_5 here) for `base`, the machine-corrected A_6, against 1.84e-10; and the same correction for `phi` if S5 here exists, with #271's `phi` A_5 unavailable at γ = 1000, so none for `phi`.
+(3) A6, EPS6, SIN6 and EXPO are as designed (the miss rule stands whatever the machine does). If A6 or EPS6 miss and the machine-corrected value is inside the window, the report says that the miss is read as a machine effect and not as an l effect, as a reading and not as a pass.
+(4) Supplementary S12 (not in the issue), run only if time is left after S5: the (6, 12000) `base` ensemble rerun here, to separate the machine from l in A_eff; it costs about 515 s a realization on sprite2 (4 processes, 8 realizations, about 25 min per 4). It is read as information beside A6 and EXPO_A, with no rule of its own.
+
+**A4 (written 2026-12-24 14:33 UTC, after the (6, 1000) realizations had finished and their checks had been read once; S5 not finished).**
+Read once: A6, EPS6, SIN6, EXPO and EXPO_A pass; RATIO (A3's same-machine A_5) fails for `base`: A_6 / A_5 = 1.40 against 0.62 (ratio 2.26 > 2), because A_5 here is 1.22e-10 against sprite2's 2.88e-10 (the eight ε_Y here: 3.7e-14 … 1.4e-15, median 5.9e-15; sprite2's: 2.0e-14 … 3.0e-15, median 1.4e-14).
+Whether this is the machine or the draw of eight is open. Supplementary **S5b** (information, no rule, nothing in the issue's pass depends on it): (5, 1000, base) e = 8 … 23 here, 16 more realizations of the same protocol, to read A_5 here on 24 and its bootstrap SD.
+The line "machine-corrected A_6" of A3 (2) assumes the machine factor of l = 5 holds at l = 6; A_6 here (1.7e-10) is already inside 10% of sprite2's (6, 12000) value, so the correction is not applied to any verdict and is printed only. RATIO's verdict stands as declared in A3.
+
+### Results
+
+Status: **numerical evidence**. Every number is in `taylor_drift_output.txt` (the section "#686", from `a6-check`; raw folder `negative-mass-raw/I686-negative-mass-sprite1`, README first).
+Run 2026-12-24 on a sprite (`negative-mass-sprite1`, AMD EPYC; #271's ensembles are from `negative-mass-sprite2`, an Intel Xeon), 4 processes. 16 of 16 declared realizations at (6, 1000) exist (COMPLETE6 passes);
+S5 (8) and S5b (16 more) and S12 (8) were also run, as information. `a6-check` on the data of record: 19 pass, 2 fail (C6_REPRO and RATIO), exit 1; each of the 14 mutations exits 1 on the checks it concerns (the mutation of C6_REPRO cannot show anything, the check fails without it).
+
+**Answer.**
+
+1. **A_6 at γ = 1000** (median ε_Y / median smallest sine, rtol 1e-10; error = bootstrap SD over the 8 realizations, 4000 resamples, a spread over chunk grids and not a bound):
+
+| ensemble | A_6 | bootstrap SD (relative) | 16 … 84 % | predicted (B1) | A_6 / prediction (A6: ½ … 2) | median ε_Y (predicted) | smallest sine (predicted) |
+|---|---|---|---|---|---|---|---|
+| base | 1.71e-10 | 3.8e-11 (22 %) | 1.38e-10 … 1.97e-10 | 1.84e-10 | 0.93 pass | 1.17e-14 (1.25e-14) | 6.877e-5 (6.88e-5) |
+| phi | 2.58e-10 | 7.2e-11 (28 %) | 1.90e-10 … 2.90e-10 | 2.71e-10 | 0.95 pass | 8.8e-15 (9.2e-15) | 3.419e-5 (3.42e-5) |
+
+   A6, EPS6 and SIN6 pass. The smallest sine at l = 6 is 1.43 times the l = 5 value (4.81e-5) at γ = 1000 and falls as 1/γ to 12000 (SIN6 ratio 1.000), as #271 read at the cells.
+2. **The exponent between 1000 and 12000** with #271's (6, 12000) ensembles (EXPO, bar |p − 2| ≤ 0.30): p_rms = **1.98** (bootstrap SD 0.08) for `base` and **1.88** (SD 0.13) for `phi`; both pass. The mechanism's exponent (EXPO_A, information) is p_A = 2.03 (SD 0.17) and 2.02 (SD 0.14).
+   The two ensembles come from two machines; S12 (the (6, 12000) `base` ensemble rerun here, 8 realizations) gives the same-machine values p_rms = 1.92 (SD 0.11) and p_A = 1.84 (SD 0.14).
+   The bar 0.30 is 2.1 SD of the sampling spread of p_rms for n = 8 (C6_EXPO_MC: 95.3 % of simulated ensemble pairs with true p = 2 fall inside; 8.6 % and 8.8 % at true p = 1.5 and 2.5).
+3. **A_6 / A_5 is not what was predicted for `base`** (RATIO fails, as declared in A3 with the A_5 of the same machine):
+
+| ensemble | predicted (B1; B2) | A_5 here (rtol 1e-10, γ = 1000, n = 8) | A_6 / A_5 here | RATIO (factor 2 of B1) | A_6 / A_5 with #271's sprite2 A_5 (2.88e-10, information) |
+|---|---|---|---|---|---|
+| base | 0.62; 0.70 | 1.22e-10 | 1.40 (ratio to the prediction 2.26) | **fail** | 0.59 |
+| phi | 0.33; 0.70 | 4.2e-10 (S5) | 0.61 (ratio 1.85) | pass | no A_5 at γ = 1000 on sprite2 |
+
+   With the 24 realizations of S5b (e = 0 … 23) A_5 here is 1.57e-10 (bootstrap SD 16 %) and A_6 / A_5 = 1.09. The carry A_6 = A_5 is within a factor 2 of the measurement for both ensembles (1.40 and 0.61 times it); the ratio 0.62 of #271's cells is outside the same-machine measurement for `base` only.
+   The ensembles do not separate A_6 / A_5 = 0.62, 0.70 and 1 at n = 8: the values run from 0.59 to 1.40 with the machine and the draw.
+
+| acceptance criterion | result |
+|---|---|
+| A_6 at γ = 1000 with its ensemble error | 1.71e-10 ± 0.38e-10 (base), 2.58e-10 ± 0.72e-10 (phi), bootstrap SD |
+| exponent between 1000 and 12000 against 2, stated bar | p_rms = 1.98 ± 0.08 and 1.88 ± 0.13, bar 0.30: pass |
+| the prediction for A_6 / A_5 written before the run | in "Predictions" above (saved 14:21 UTC; A1 is wording; A2 and A3 were declared before any (6, 1000) realization; A4, the supplementary S5b, after one reading of the checks, information only) |
+| each check can fail | 14 mutations, each exit 1; C6_REPRO fails unmutated |
+
+**What failed or disagrees.**
+- **C6_REPRO** (bit-level reproduction of one #271 realization) fails: |ΔD / D| = 3.6e-10. Cause found (A2): the BLAS kernel; `OPENBLAS_CORETYPE` Sandybridge and Nehalem give other D at the same size, a rerun and Haswell are bit-identical. Not tested: that sprite2 used SkylakeX (not runnable here).
+  C6_REPRO8 (distribution level, #271's REPRO criteria) passes: gap std 2.94e-10 against 2.94e-10, means z +0.06.
+- **A_5 differs between the machines**: median ε_Y 5.9e-15 here (n = 8; 7.6e-15 on 24) against 1.4e-14 on sprite2 (Mann-Whitney p = 0.057), A_5 1.2e-10 (1.6e-10 on 24) against 2.9e-10. At (6, 12000) `base` the same comparison gives median ε_Y 9.4e-14 here against 1.5e-13 (p = 0.57; A_eff 1.65e-8 against 2.64e-8).
+  The gap's own rms agrees (S12 rms 2.24e-8 against 2.62e-8; (5, 1000) std 3.04e-10 against 2.94e-10). So ε_Y, and with it A, shifts by a factor of about 0.5 to 0.6 with the machine at both l, at a significance near 2 SD, and the rule A6 compares A_6 here with sprite2's cells.
+  The "machine-corrected A_6" line (4.0e-10) multiplies by the l = 5 factor 2.4 and is not supported by the l = 6 comparison (S12, factor 0.6); it is printed as information only.
+- **RATIO fails for `base`** (above). Its rule was set in A3 after C6_REPRO8 showed the A_5 difference and before any (6, 1000) number; the predictions 0.62 and 0.33 are ratios of sprite2's own cells.
+- **`floor-check` of #271 and the stored-#114 tests were not rerun** (`I187-mac` and `I114-win` are not in the clone here); the reference D of every gap is the cplanes `d` of the same crate call, and C6_STATS reproduces #271's twelve printed statistics from it.
+- A2, A3 and A4 were written during the work; each says what had run before it. S5b's first launch wrote to the C6_REPRO8 folder by mistake and was stopped by PID before any file was written (four logs in `dev/` of the work directory, not in raw).
+- The unchanged modes: `git diff` shows additions only (0 deletions in the script, the note and the output file). The original script (`git archive HEAD`, in a temporary folder) and the edited one give identical output (paths and line numbers normalized, `diff` empty, exit 1 on both) for `floor-check` (24 lines; both stop at the missing `I187-mac`) and for `check` on `I196-mac` (both pass IDENT, CS and RMX and stop at `check_CJ`, which needs `--jtable`); the logs are in raw `dev_unchanged/`.
+
+**Recommended follow-ups.**
+1. Run `floor-check`'s stored-#114 tests once with `I187-mac` and `I114-win` present, and rerun `a6-check` on the Mac (kernel dispatch there differs again) to see the third machine's A_5 and A_6.
+2. Pin the BLAS kernel (`OPENBLAS_CORETYPE`) in the floor protocol, or record it in each realization, so the ensembles of one issue are comparable; ε_Y and A move by about 2 with the machine.
+3. Give A at both l from one machine at a larger n (S5b took 16 realizations in 3 minutes at (5, 1000)): 24 or more at (6, 1000) would decide 0.62 against 1 for A_6 / A_5.
+4. Nothing here separates A_6 from A_5 inside #271's factor-3 window, so the carry costs nothing against this data; it is not shown to hold more tightly than that.
+
+### Coordinator's review (#686)
+
+Read: the design as first saved (raw `DESIGN_1421_original.md`, 14:21 UTC, before any run at (6, 1000)), amendments A1 to A4,
+the results, the discrepancies and the diff. The files are those the task names; `taylor_drift.py` gains the `a6-check` mode
+and no existing mode changes (no line deleted).
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python` with numpy on Accelerate, one thread, `nice -n 10`), into raw
+`I686-negative-mass-sprite1/mac_review` (`run_review.sh` there):
+
+- `a6-check` on the stored realizations: 19 of 21, C6_REPRO and RATIO failing, the sprite's verdicts.
+- `a6-check --mutate=gamma_ratio6`: C6_EXPO, C6_EXPO_MC, EXPO and EXPO_A fail, the declared set.
+- One realization on a third machine, (5, 1000, base, e = 0) through `floor-cplanes` and `floor-run` (`repro_mac/`): the crate's
+  D is the same to all printed digits; the signed gap g = D_scipy / D_crate − 1 and ε_Y are
+
+  | machine (BLAS) | g | ε_Y |
+  |---|---|---|
+  | #271, sprite2, Intel (OpenBLAS) | +4.17e-10 | 2.0e-14 |
+  | #686, sprite1, AMD EPYC (OpenBLAS) | +7.79e-10 | 3.7e-14 |
+  | Mac, Apple M (Accelerate) | +6.07e-12 | 5.7e-16 |
+
+  One realization, read post hoc; it is not an ensemble. It says the floor's size is set largely by the BLAS: a factor of about
+  70 between Accelerate and the two OpenBLAS kernels here, against the factor 2 between the two OpenBLAS kernels that A2 found.
+
+Rulings and remarks.
+- RATIO stays failed for `base` as declared. A3's switch to a same-machine A_5 came before any (6, 1000) number and is kept; with
+  the Mac datum above, an A measured on one BLAS does not carry to another, so the ratio's miss is read as a machine question,
+  as the section says.
+- C6_REPRO stays failed at its declared bar (bit identity); C6_REPRO8, added in A2, passes.
+- A_6 and the exponent (p = 1.98 ± 0.08, 1.88 ± 0.13) hold on one BLAS (the AMD sprite's, with #271's Intel ensembles at
+  γ = 12000; S12 on one machine gives 1.92 ± 0.11). Status: *numerical evidence*.
+- The two 19 MB copies of #271's J table (`inputs/`, `repro/…_regen`) are byte-identical to `I271-negative-mass-sprite2/
+  crate_jtable_l6.jsonl` (md5 4878a41b…) and are not kept in negative-mass-raw; the review ran against #271's file.
