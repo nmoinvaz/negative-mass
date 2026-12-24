@@ -282,3 +282,28 @@ planted`; `polar_complex.py checks`; `polar_complex.py count ELL c --res=R1|both
 `polar_complex.py locate 2 -0.3 --mutate=L_sign`; `polar_complex.py lsign_compare`. The raw README lists the run order
 and the job file.
 
+
+## Coordinator's review (#242)
+
+- **Scope.** The branch adds this note, `polar_complex.py` and its output, and one pointer line at the end of `polar.md`
+  §7. `polar.py`, `stability.py` and `bounce_complex.py` are unchanged. The design was saved at 23:42 UTC, before the
+  planted and member runs. Amendments A1 to A7 came later and are disclosed, with the first runs kept in raw
+  (`first_run/`).
+- **Rerun on the Mac** (`OMP_NUM_THREADS=1`, nice 10): `checks` passes 28 of 28 in 28 s, with the stored verdicts.
+  `checks --mutate=no_divisor` fires D-DIV at ℓ = 2 (N = −1 against 0), as declared. `repro` passes, at 1.0e-15 (ℓ = 2)
+  and 1.9e-13 (ℓ = 1) against #218's stored determinants; the sprite read 0, so these are not bit-identical across
+  machines, and both are within the declared 1e-12. Raw: `I242-negative-mass-sprite1/mac_review`.
+- **One review change.** `repro` read #218's raw folder from the sprite's own path. It now reads `I218_RAW`, which
+  defaults to `negative-mass-raw/I218-dh610` beside the checkout.
+- **The control is not met as worded.** Under `L_sign` the winding is 12, not #218's 23. The 12 are #218's six flagged
+  dips, each a double zero. The other 11 of #218's 23 are sign changes of `polar.py`'s determinant where it does not
+  vanish. So #218's control count is wrong, though the control still fires. #218's real counts at L = +6 stand: there
+  `polar.py`'s sign agrees with this file's determinant at every tested W (D-SIGN), and the complex count confirms 0.
+- **#218's code.** `frob_vec` divides the ℓ = 2 ingoing vector of exponent −1 + μ by its component 2. That component is
+  zero at leading order, so the column's scale and sign are set by roundoff. This and the random start frame are both
+  candidate causes of the 11 sign changes; which one it is is filed as a follow-up. The pole of that frame at W = κ is
+  not in `polar.md`.
+- **Two mutations are silent.** `no_fastphase` leaves N unchanged and `scale_sign` gave no result in 600 s. Every
+  declared check has another mutation that fires.
+- **Status.** The count is *numerical evidence*, for Re W in [0.01, 8] and |Im W| ≤ 8 (≤ 16 at six problems). The c = −1
+  row is *conditional* on #249's horizon condition.
