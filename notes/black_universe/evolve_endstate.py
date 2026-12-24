@@ -651,6 +651,18 @@ def in_band(q):
     return np.isfinite(q) & (q >= ORDER[0]) & (q <= ORDER[1])
 
 
+def order_of(a, mid, coarse, scale=(1.0, 1.0, 1.0)):
+    """Design 8.6 on the finest run's column a: (cells with a partner in both other runs, those of them in band,
+    whether at least 90 % are and the median ratio is, that median, the ratios)"""
+    q = order_cells(a, mid, coarse, scale)
+    refs = [m["ref4"] for m in (coarse, mid)]
+    part = np.zeros(len(a.r), bool) if any(r is None for r in refs) else np.isfinite(refs[0]) & np.isfinite(refs[1])
+    good = part & in_band(q)
+    med = float(np.nanmedian(q[part])) if part.any() else math.nan
+    met = bool(part.any() and good.sum() >= 0.9 * part.sum() and ORDER[0] <= med <= ORDER[1])
+    return part, good, met, med, q
+
+
 def match(slices, rec, xmax):
     """Design 8.3 and 8.4: each column of run a in slices against run b on the ray with the same smallest r, or at the same x+ when a's or b's column
     has no minimum of r; rec(xs) records b's columns at the x+ in xs.
@@ -1086,13 +1098,11 @@ def check_P5():
     coarse, mid = (match(a, recs[n], 3.0) for n in (0, 1))
     scale = tuple(1 + h / 5 for h in hs) if mut("order1") else (1.0, 1.0, 1.0)
     for col, m1, m2 in zip(a, coarse, mid):
-        q = order_cells(col, m2, m1, scale)
-        frac, med = float(in_band(q).mean()), float(np.nanmedian(q))
-        ok &= frac >= 0.9 and ORDER[0] <= med <= ORDER[1]
-        notes.append(f"x+ = {col.want:g}: {m1['how']}, {m2['how']}; {int(np.isfinite(q).sum())} of {len(q)} cells compared, "
-                     f"{int(in_band(q).sum())} in band ({100 * frac:.1f} % of all), median ratio {med:.4f}")
-    check("P5", "the order check on #269's exact data at h = 0.01, 0.005, 0.0025: >= 90 % of the finest run's cells have their ratio of differences in "
-          "[3.364, 4.757], and the median is in it", ok, "; ".join(notes))
+        part, good, met, med, _ = order_of(col, m2, m1, scale)
+        ok &= met
+        notes.append(f"x+ = {col.want:g}: {m1['how']}, {m2['how']}; {count_text(col, part, good, med, m2['ref'])}")
+    check("P5", "the order check on #269's exact data at h = 0.01, 0.005, 0.0025: >= 90 % of the finest run's cells that have a partner have their ratio "
+          "of differences in [3.364, 4.757], and the median is in it", ok, "; ".join(notes))
 
 
 def first_bad(mem, col):
@@ -1200,6 +1210,28 @@ def spans(r, keep):
     return f"{r[keep].min():.4g} - {r[keep].max():.4g} ({int(keep.sum())})" if keep.any() else "none"
 
 
+def count_text(col, part, good, med, lin):
+    """design 8.6's counts for a column: what the order check covers, what it leaves out, and M between the two finest h there
+    (lin: the other run's M at col's cells)"""
+    out, lone = part & ~good, ~part
+    text = (f"{len(col.r)} cells, {int(part.sum())} with a partner (r {spans(col.r, part)}), {int(good.sum())} in band "
+            f"({100 * good.sum() / max(part.sum(), 1):.1f} % of those), median ratio {med:.4f}")
+    if out.any():
+        text += f"; out of band: {int(out.sum())}, within {100 * (col.r[out].max() / col.r_min - 1):.2g} % of min r"
+    if lone.any():
+        text += f"; without a partner: r {spans(col.r, lone)}"
+    if (~good).any():
+        text += f"; M between the two finest h on the cells not used {fmt(differs(col, lin, ~good))}"
+    return text
+
+
+def with_M(col, keep, M):
+    """column col's cells in keep, with M replaced"""
+    out = col.only(keep)
+    out.M = M[keep]
+    return out
+
+
 def verdicts(c, dA, outs):
     """outs: {h: stored columns}. Returns table rows (c, dA, h, x+, t, best, d, r used, cells not used, verdict)."""
     mem, (hc, hf), ho = ep.Member(c), FINE[c], ORDER_H.get(c)
@@ -1230,21 +1262,30 @@ def verdicts(c, dA, outs):
     h = hf if two else min(outs)
     fine = ev_[h]["slices"]
     used = [np.ones(len(col.r), bool) for col in fine]
+    met, counted = [True] * len(fine), [""] * len(fine)
     good, m_all = fine, None
+    if three:
+        hd, how, at_hc = [m["dM"] for m in ms], [m["how"] for m in ms], dict(enumerate(ev_[hc]["cand"]))
     if three and ho is not None:
         coarse, mid = (match(fine, recorder(c, x, dA), XP) for x in (ho, hc))
         say(f"  order of the cells of h = {hf:g}: (M_{ho:g} - M_{hc:g}) / (M_{hc:g} - M_{hf:g}) in [{ORDER[0]:.3f}, {ORDER[1]:.3f}]")
         for n, (col, m1, m2) in enumerate(zip(fine, coarse, mid)):
-            q = order_cells(col, m2, m1)
-            used[n] = in_band(q)
-            f = q[np.isfinite(q)]
-            pc = ", ".join(f"{v:.2f}" for v in np.percentile(f, (1, 10, 50, 90, 99))) if len(f) else "-"
-            say(f"    x+ = {col.want:g}: {m1['how']}, {m2['how']}; {len(f)} of {len(q)} cells compared, {int(used[n].sum())} in band; ratio "
-                f"percentiles 1, 10, 50, 90, 99: {pc}; out of band r {spans(col.r, ~used[n])}")
+            part, used[n], met[n], med, q = order_of(col, m2, m1)
+            lin = np.full(len(col.r), np.nan) if m2["ref"] is None else m2["ref"]
+            used[n] &= np.isfinite(lin)
+            # design 8.6: M between the two finest h at the cells the order is taken on
+            hd[n], how[n] = differs(col, lin, used[n]), m2["how"]
+            counted[n] = count_text(col, part, used[n], med, lin)
+            pc = ", ".join(f"{v:.2f}" for v in np.nanpercentile(q[part], (1, 10, 50, 90, 99))) if part.any() else "-"
+            say(f"    x+ = {col.want:g}: {m1['how']}, {m2['how']}; ratio percentiles 1, 10, 50, 90, 99: {pc}; {counted[n]}")
         good = [col.only(k) for col, k in zip(fine, used)]
         have = [n for n, col in enumerate(good) if len(col.r)]
-        cand = candidates(mem, [good[n] for n in have], columns(outs[hf], [float(w) for w in outs[hf]["want"]]))[0] if have else []
-        m_all = dict(zip(have, cand))
+        recorded = columns(outs[hf], [float(w) for w in outs[hf]["want"]])
+        m_all, at_hc = {}, {}
+        if have:
+            m_all = dict(zip(have, candidates(mem, [good[n] for n in have], recorded)[0]))
+            other = [with_M(fine[n], used[n], mid[n]["ref"]) for n in have]
+            at_hc = dict(zip(have, candidates(mem, other, recorded)[0]))
     for n, x in enumerate(SLICES):
         col, keep, d = fine[n], used[n], ev_[h]["cand"][n]
         left = d if m_all is None else m_all.get(n)              # the candidates refitted on the cells in band
@@ -1253,27 +1294,27 @@ def verdicts(c, dA, outs):
         if not three:
             verdict = f"needs h = {', '.join(f'{v:g}' for v in (ho, hc, hf) if v is not None)}"
         else:
-            matched = [k for k in d if ev_[hc]["cand"][n][k][0] <= TOL and d[k][0] <= TOL]
-            if matched and keep.all() and ms[n]["dM"] <= TOL:
-                best = min(matched, key=lambda k: d[k][0])
-                value, verdict = d[best][0], "match"
-            elif value > TOL and ms[n]["dM"] <= value / 10:
+            matched = [k for k in left if at_hc[n][k][0] <= TOL and left[k][0] <= TOL] if left else []
+            if met[n] and matched and hd[n] <= TOL:
+                best = min(matched, key=lambda k: left[k][0])
+                value, verdict = left[best][0], "match"
+            elif met[n] and value > TOL and hd[n] <= value / 10:
                 verdict = "shown not to match"
             else:
                 verdict = "undecided"
-            verdict += f" (h: {ms[n]['how']}, {fmt(ms[n]['dM'])}"
+            verdict += f" (h: {how[n]}, {fmt(hd[n])}"
             if ho is not None:
-                verdict += f"; self-convergence above r = {RMAXC[c]:g}; order in band on {int(keep.sum())} of {len(keep)} cells"
+                verdict += f" on the cells used; self-convergence above r = {RMAXC[c]:g}; {'' if met[n] else 'order not met; '}{counted[n]}"
             verdict += ")"
         rows.append((c, dA, h, x, SQ2 * x, best, value, spans(col.r, keep), spans(col.r, ~keep), verdict))
     if three:
         a = static_test(ev_[hf]["slices"])
         in_order = static_test(good) if all(len(col.r) for col in good) else (a[0], math.nan)
         rr = max(abs(x.r_min / y.r_min - 1) for x, y in zip(ev_[hc]["slices"], ev_[hf]["slices"]))
-        res = [m["dM"] for m in ms if not math.isnan(m["dM"])]
+        res = [v for v in hd if not math.isnan(v)]
         rm = max(res) if res else math.inf
-        none = (a[0] > TOL and rr <= a[0] / 10) or (in_order[1] > TOL and rm <= in_order[1] / 10)
-        static = a[0] <= TOL and a[1] <= TOL and all(k.all() for k in used)
+        none = (a[0] > TOL and rr <= a[0] / 10) or (all(met) and in_order[1] > TOL and rm <= in_order[1] / 10)
+        static = a[0] <= TOL and in_order[1] <= TOL and all(met)
         say(f"  between h = {hc:g} and {hf:g}: min r at the same x+ {fmt(rr)}; M at equal r:")
         for m in ms:
             say(f"    {match_text(m)}")
