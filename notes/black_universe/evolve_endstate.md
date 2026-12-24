@@ -95,7 +95,7 @@ recorded column is not finite before the column's cut, or after 3 h of wall time
 ## 4. The comparison and the verdicts
 
 M(r) on a slice is taken on both sides of the minimum of r, at cell centers. d = |M/M_cand − 1| at the same r and the same
-side. (§8.3 to §8.5 change how two h are compared, which finest h c = −1 takes, and which cells count there.)
+side. (§8.3 to §8.6 change how two h are compared, which finest h c = −1 takes, and which cells count there.)
 
 - **Match.** A candidate matches a slice iff max d over the whole column (x⁻ from 0 to 25 or to the cut) is ≤ 1e-3, at both
   finest h. Its free constants (b; M₀) are those that minimize max d.
@@ -158,7 +158,7 @@ result is *numerical evidence*; S1 is *checked symbolically*.
 
 All before any run of record. 8.1 and 8.2 follow a control that failed in a development run, and leave the criteria and
 the controls of §5 unchanged, mutations included. 8.3 follows the finding that #217's δ̂ depends on h. 8.4 and 8.5 follow
-what the planted cases showed.
+what the planted cases showed, and 8.6 follows P5's failure.
 
 **8.1, 2026-12-23: K0** (coordinator's ruling, option A). δ̂ extracted with X = 145 and with X = 75 was not bit-identical
 on the common part (h = 0.02):
@@ -294,12 +294,26 @@ About half of the finest run's cells have no partner at equal r − min r. Past 
 at a value that rises fast with x⁺. The cubic's lowest column is 0.02 to 0.04 below the ray and reaches only 82 to 87 %
 of its r − min r there. All unpartnered cells but 23 (x⁺ = 2.5) and 22 (2.75) lie above that. Of the cells with a
 partner, 3111 of 3217 and 2904 of 2993 are in band. The others are within 0.15 % of min r, where the match in
-r − min r is ill-conditioned, and their M at h = 0.005 and 0.0025 agrees to 2.4e-5. Asked on #241. No row is read
-until it is ruled.
+r − min r is ill-conditioned, and their M at h = 0.005 and 0.0025 agrees to 2.4e-5. Ruled in 8.6.
 
 **Column labels.** A column labelled X is made of the cells that end at x⁺ = X, so its values are at X − h/2. The
 matched ray uses that. The comparisons "at the same x⁺" (8.3, 8.4) are between columns of one label, (h_a − h_b)/2
 apart in x⁺.
+
+**8.6, 2026-12-23: cells with a partner** (coordinator's ruling on P5: option A with three conditions). No run of record
+had started.
+
+- **Partner.** A cell has a partner when all three runs give M on its matched ray. P5 and every c = −1 verdict count only
+  those cells: at least 90 % of them in band, and the median in band. This replaces 8.5's share of all cells and its
+  "every cell in band".
+- **d and the h difference** of a c = −1 row are read on the cells in band. Every other cell is *not shown*.
+- **Each c = −1 row** gives the counts (all, partnered, in band), their r range, the band near min r that is left out,
+  and as a diagnostic the finest-h difference of M on the cells left out.
+- **The cubic** of the order check is accepted.
+- **The h comparison.** Linear interpolation in x⁺ also enters it, since rays of equal min r lie at different x⁺ for
+  different h. Before any run of record `evolve_endstate.py xinterp` takes b's M on the matched rays both ways, on P1's
+  columns (both c) and on the stored c = −1 slices (h = 0.02 against 0.01, A − A\* = 1e-4). If the two differ by more
+  than 1e-4 (relative) at any cell that both give, the runs of record take the cubic. Otherwise the linear form stays.
 
 ## 9. What δ̂ of another h changes
 
