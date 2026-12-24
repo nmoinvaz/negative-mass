@@ -257,6 +257,7 @@ $a_{1R}$, against the horizon fits to $3.7\times10^{-8}$, $5.1\times10^{-9}$ and
 3. **A conserved quantity for slices that miss S.** *What:* the analogue of Θ_gen for V + U = const ≠ 0 (not time symmetric), so that c₁ is read from one point of a slice like #232's pulses'. *Why:* T11 reads c₁ at one point only
    for the corner classes; the pulses need the horizon-law extrapolation of T9. *Acceptance:* c₁ from one point of the slice equals the fit to 1e-6 on #232's L and G pulses at five points; dropping the ∂_N terms fails.
    *Depends on:* #259, #232.
+   *Done in #303* ([c1_off_s.md](c1_off_s.md)): Φ = Θ_gen + the normal-derivative term r w n is constant on the whole domain; c₁ = −Φ at one point of V + U = 2w equals the horizon fit to 2e-12 (L, G, five points); dropping r w n fails.
 
 ## 10. Reproduce
 
