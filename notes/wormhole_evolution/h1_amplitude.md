@@ -22,7 +22,7 @@ the end value of the data's field along the initial null ray (the static Ellis w
 | L2 | the solution of degree 0, odd in X, regular in the wedge T > \|X\|, is A arcsin(X/T); the flux potential F with dF = rⁿ(φ₊dx⁺ − φ₋dx⁻) is 2A√(uv) | checked symbolically | sympy S2 |
 | L3 | the circle average ⟨F(X + T cos α)⟩ solves the wedge equation for every smooth F; for F = φ_e sign(s) it is (2φ_e/π) arcsin(X/T) in the wedge and ±φ_e outside it. So a field that is ±φ_e outside the wedge makes the wedge profile (2φ_e/π) arcsin, with no free constant: the 2/π | proved (measure of an arc) + checked symbolically | sympy and mpmath, S3 |
 | L4 | φ_∞ of the static wormhole: Q² = n(n−1) from the constraint and φ_∞ = Q ∫ dl/rⁿ = (π/2)√(n/(n−1)); then A, k, c as exact rationals for D = 4 to 10 and with b | proved (substitution w = r^{-(n−1)}) + checked symbolically | sympy S4 |
-| L5 | exterior estimate: on a strip x⁻ ≤ M, with (AF) r ≥ c x⁺ and \|r₊\|, \|r₋\| ≤ C, the system ∂₊(rⁿᐟ²φ₋) = −(n/2)(r₋/r) rⁿᐟ²φ₊, ∂₋(rⁿᐟ²φ₊) = −(n/2)(r₊/r) rⁿᐟ²φ₋ and Gronwall give \|rⁿᐟ²φ₋\| ≤ C_M, hence \|φ(x⁺,x⁻) − φ_end\| ≤ C_M' rⁿᐟ² (decay as u^{-1/2}) for every x⁻ ≤ M | proved given (AF); (AF) itself conditional | by hand; E2 reads the rate on the columns |
+| L5 | exterior estimate: on a strip x⁻ ≤ M, with (AF) r ≥ c x⁺ and \|r₊\|, \|r₋\| ≤ C, the system ∂₊(rⁿᐟ²φ₋) = −(n/2)(r₋/r) rⁿᐟ²φ₊, ∂₋(rⁿᐟ²φ₊) = −(n/2)(r₊/r) rⁿᐟ²φ₋ and Gronwall give \|rⁿᐟ²φ₋\| ≤ C_M, hence \|φ(x⁺,x⁻) − φ_end\| ≤ C_M' rⁿᐟ² (decay as u^{-1/2}) for every x⁻ ≤ M | *conditional* on (AF), itself not shown | by hand; E2 reads the rate on the columns |
 | L6 | matching: ψ = φ − (2φ_end/π) arcsin ξ obeys Lψ = σ with σ the sphere-term and coefficient defect, \|σ\| ≤ C(\|φ_u\| + \|φ_v\|) S^{-1-θ}; Riemann's method with the kernel R = P_{-1/2}(z), 0 < R ≤ 1, R → 0, and edge data δ → 0 of finite variation (from L5) gives ψ → 0 at fixed ξ | conditional on (SP) θ > 0, (GR) the gradient bound, and the textbook kernel facts, unless PL1 and S5 say otherwise | by hand; PL1 (planted), SS1, S5 |
 | L7 | H1: A = (2/π) φ_end from L3 (edge value) with L5 (edge value = φ_end) and L6 (the edge value is the wedge's) | follows from L3, L5, L6: *conditional* on (AF), (SP), (GR) | |
 
@@ -128,7 +128,7 @@ Every check but SS1 and JTC is fired by at least one mutation. For SS1 and JTC t
 **H1 is not proved.** What is derived is a chain of steps with four named hypotheses, and the chain is *conditional* on them. Two kinds of fact are separated:
 
 - **Proved or checked symbolically (no hypothesis):** where the 2/π comes from (L3), the value φ_∞ = (π/2)√(n/(n−1)) and the exact table k = 2(n−1), c = n³/(2(n−1)) for D = 4 to 10 (L4), the equivalence of (E3) with a conservation law and the wedge equation (L1, L2), the source term of the matching estimate (S7), and Riemann's representation on the exact solution (S6).
-- **Conditional:** that the edge value of the late state is the end value φ_end of the data's field, and that the interior profile is (2φ_end/π) arcsin ξ. This is *proved given* (AF), (SP), (GR) (L5, L6), which are *numerical evidence* on the stored columns and not derived (SS1 does not hold on two runs, below). That k and c follow from A needs one more hypothesis, (DC).
+- **Conditional:** that the edge value of the late state is the end value φ_end of the data's field, and that the interior profile is (2φ_end/π) arcsin ξ. This is *conditional* on (AF), (SP), (GR) (L5, L6), which are *numerical evidence* on the stored columns and not derived (SS1 does not hold on two runs, below). That k and c follow from A needs one more hypothesis, (DC).
 
 | hypothesis | statement | evidence in this note | status |
 |---|---|---|---|
@@ -205,20 +205,20 @@ Notation: w = rⁿ; u = P(x⁺), v = P(x⁻) with P(x) = r_diag(x)ⁿ/2, so that
 
 **L2 (*checked symbolically* S2).** φ = A arcsin ξ solves it for every A; F = 2A√(uv) = 2A T cos(arcsin ξ).
 
-**L3: the 2/π (*proved*, *checked symbolically* S3).** For smooth F, φ = ⟨F(X + T cos α)⟩ (the average over α ∈ [0, 2π]) solves φ_XX = φ_TT + φ_T/T. Proof: φ_XX = ⟨F″⟩, φ_TT = ⟨cos²α F″⟩, φ_T = ⟨cos α F′⟩, and
+**L3: the 2/π (*proved*, *checked symbolically* S3).** For smooth F, φ = ⟨F(X + T cos α)⟩ (the average over α ∈ [0, 2π]) solves φ_XX = φ_TT + φ_T/T. (This is Poisson's mean-value solution of the Euler–Poisson–Darboux equation, the classical form of the axisymmetric wave equation; the proof is repeated here for the step.) Proof: φ_XX = ⟨F″⟩, φ_TT = ⟨cos²α F″⟩, φ_T = ⟨cos α F′⟩, and
 ⟨sin²α F″⟩ = −(1/T)⟨sin α ∂_α[F′(X + T cos α)]⟩ = (1/T)⟨cos α F′⟩ by parts on the circle. For F(s) = φ_e sign(s) (a limit of smooth steps, bounded convergence): sign(X + T cos α) = +1 on |α| < α₀ with cos α₀ = −ξ, so
 ⟨sign⟩ = (2α₀ − (2π − 2α₀))/(2π) = (2/π) arcsin ξ for |ξ| < 1, and φ = φ_e sign X for |X| > T. So a step of height φ_e in the field, spread over the plane by the axisymmetric wave equation, is the wedge profile (2φ_e/π) arcsin ξ, equal to ±φ_e on the cones T = |X| and outside them. A is not a free constant of the wedge once the field outside is known: **A = (2/π)φ_e**. This is the whole content of the 2/π.
 
 **L4: φ_∞ (*proved*, *checked symbolically* S4).** Static, a = 1: r″ + (S_φ/n) r = 0 with S_φ = −φ′² (ghost), φ′ = Q/rⁿ, and the first integral r′² = 1 − r^{−2(n−1)} give r″ = (n−1)r^{1−2n} = Q² r^{1−2n}/n, so Q² = n(n−1). Then φ_∞ = Q ∫₀^∞ dl/rⁿ = Q ∫₁^∞ dr/(rⁿ √(1 − r^{−2(n−1)})); with w = r^{−(n−1)} the integral is (1/(n−1))∫₀¹dw/√(1−w²) = π/(2(n−1)),
 so φ_∞ = (π/2)√(n/(n−1)). Then A = (2/π)φ_∞ = √(n/(n−1)), nA² − n − 1 = 1/(n−1), k = 2(n−1), c = n³/(2(n−1)) (exact, D = 4 to 10 in the output).
 
-**L5: the exterior estimate (*proved given* (AF)).** Put α = r^{n/2}φ₊, β = r^{n/2}φ₋. (E3) gives the closed linear system ∂₊β = −(n/2)(r₋/r)α, ∂₋α = −(n/2)(r₊/r)β. On the strip 0 ≤ x⁻ ≤ M, x⁺ ≥ x₀ with (AF), let a(x⁺) and b(x⁺) be the suprema over x⁻ of |α| and |β|. Then
+**L5: the exterior estimate (*conditional* on (AF)).** Put α = r^{n/2}φ₊, β = r^{n/2}φ₋. (E3) gives the closed linear system ∂₊β = −(n/2)(r₋/r)α, ∂₋α = −(n/2)(r₊/r)β. On the strip 0 ≤ x⁻ ≤ M, x⁺ ≥ x₀ with (AF), let a(x⁺) and b(x⁺) be the suprema over x⁻ of |α| and |β|. Then
 a ≤ a₀ + (n/2)(C M/(c x⁺)) b, where a₀ = |α| on the initial ray (≲ r^{−n/2}), and b(x⁺) ≤ b(x₀) + (n C/(2c)) ∫ a/x′ dx′. Eliminating a: b(x) ≤ b₀ + (nC/2c)∫a₀/x′ dx′ + (n²C²M/4c²)∫ b/x′² dx′, and Gronwall gives
 b ≤ B_M, because ∫dx′/x′² and ∫a₀/x′ converge. So |φ₋| ≤ B_M r^{−n/2}, |φ(x⁺, x⁻) − φ(x⁺, 0)| ≤ M B_M (c x⁺)^{−n/2}, and with φ(x⁺, 0) → φ_end:
 **φ(x⁺, x⁻) → φ_end as x⁺ → ∞, uniformly on x⁻ ≤ M, at the rate u^{−1/2}** (u ≍ x⁺ⁿ by (AF)). The same system gives |φ₊| ≲ r^{−n/2}(a₀ + M B_M/x⁺), so |φ_u| ≲ u^{−3/2} at x⁻ = M. This step uses only the exact (E3) and the bounds of (AF): it does not use that the sphere term is
 small, so it crosses the layer where the sphere term is of the size of r₊r₋ without solving it. The layer is at x⁻ ≲ a few and fixed, x⁺ → ∞; there r₊, r₋ are bounded and r ≍ x⁺. E2 reads the rate on the stored columns.
 
-**L6: the matching (*proved given* (SP), (GR), Riemann's representation and the kernel bound 0 < K ≤ 1).** In u, v ≥ M, by S7 the true φ obeys φ_uv + (φ_u + φ_v)/(2S) = σ, σ = [φ_u(Δ − SΔ_v) + φ_v(Δ − SΔ_u)]/(2S(S + Δ)), and by (SP), (GR) |σ| ≤ C S^{−1−θ}(uv)^{−1/2}. Let φ₀ = (2φ_end/π) arcsin ξ, ψ = φ − φ₀, χ = √S ψ. Then χ_uv + χ/(4S²) = √S σ.
+**L6: the matching (*conditional* on (SP), (GR), Riemann's representation and the kernel bound 0 < K ≤ 1).** In u, v ≥ M, by S7 the true φ obeys φ_uv + (φ_u + φ_v)/(2S) = σ, σ = [φ_u(Δ − SΔ_v) + φ_v(Δ − SΔ_u)]/(2S(S + Δ)), and by (SP), (GR) |σ| ≤ C S^{−1−θ}(uv)^{−1/2}. Let φ₀ = (2φ_end/π) arcsin ξ, ψ = φ − φ₀, χ = √S ψ. Then χ_uv + χ/(4S²) = √S σ.
 Riemann's representation with the corner Q₀ = (M, M) (on the diagonal, where φ = φ₀ = 0) and K(P; Q) = P_{−1/2}(z) ∈ (0, 1], z = [2uv + 2ūv̄ + (u−v)(ū−v̄)]/((u+v)(ū+v̄)):
 
 χ(P) = ∫_M^u K ∂_{u′}χ(u′, M) du′ + ∫_M^v K ∂_{v′}χ(M, v′) dv′ + ∬ K √S′ σ du′dv′
@@ -278,3 +278,27 @@ collapse in #230's development run although they are above b_c (D = 4); so the h
 
 `h1_amplitude.py`, `h1_amplitude_output.txt` (the run of record: `python3 h1_amplitude.py all --i213=<negative-mass-raw>/I213-dh610 --i230=<negative-mass-raw>/I230-dh610`, exit 1 because SS1 and JTC are not met), this note; raw `negative-mass-raw/I280-negative-mass-sprite2`
 (README, `DESIGN.md` and `DESIGN_v1.md` with their save times, `logs/` with the record, the 12 mutation records and the reproduction of #230's `analyze`, `dev/` with the development runs, `diag/` with the SS1 diagnostic runs).
+
+## Coordinator's review (#280)
+
+Read: the design (`DESIGN.md`, saved before the runs of record, with addendum 1 dated in raw), the derivation of §2, the report
+and the diff. The files are those the task names.
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`), from this directory, into raw
+`I280-negative-mass-sprite2/mac_review`:
+
+```
+python h1_amplitude.py all --i213=../../../negative-mass-raw/I213-dh610 --i230=../../../negative-mass-raw/I230-dh610
+```
+
+- 22 of 24 checks pass, exit 1, failing SS1 and JTC as on the sprite, 10 s. Every verdict and every number of record equals the
+  sprite's except two planted-reader residuals at the 1e-11 level (PL2 2.35e-11 against 1.16e-10, E1 1.75e-11 against
+  5.23e-11; tolerances 1e-06 and 1e-05).
+- One mutation, `no_2pi`: 13 of 24, failing S4, PL1, PL3, SP2D, SPA, JTK, JTCX, FC and FKT besides SS1 and JTC, the set the
+  record lists.
+- By hand: L3's proof (⟨sin²α F″⟩ = φ_T/T by parts on the circle; α₀ = π/2 + arcsin ξ, so ⟨sign⟩ = (2/π) arcsin ξ).
+
+Edits by the coordinator, wording only: "proved given (…)" is written *conditional* on (…), the status word of AGENTS.md (four
+places, L5 and L6 and the summary); L3 credits Poisson's mean-value solution of the Euler–Poisson–Darboux equation, which it
+is. No number or verdict changed. The result stays as the note states it: H1 is *conditional* on (AF), (SP), (GR), and k, c
+from A on (DC); k = 2(n − 1) stays *conditional*.
