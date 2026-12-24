@@ -153,3 +153,31 @@ Each mutation of the design fired exactly its declared set (`logs/record/`, copi
 ## Files
 
 `pulse_response.py`, `pulse_response_output.txt`, this note; raw `negative-mass-raw/I289-negative-mass-sprite1` (README, DESIGN.md, `cache/`, `logs/`).
+
+## Coordinator's review (#289)
+
+Read: the saved design (raw `DESIGN.md`, saved 11:23:51 UTC, before the runs of record), the answer, the discrepancies and the
+diff. The files are those the task names.
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`), from scratch, into raw
+`I289-negative-mass-sprite1/mac_review` (`run_review.sh` there): `match` at D = 5 and 4, h = 0.01 then 0.005 from h = 0.01's
+corrections, then `record` and `record --mutate=flip_source` (12 min 39 s wall).
+
+- `record`: 8 of 10, exit 1, failing ACC2-D5 and ACC4-D4 as on the sprite. Every check line is equal character for character
+  except TUNE-D4: A_lin*/B² = 1.40522 against the sprite's 1.40540 (1.3e-4 relative, bar 2 %).
+- `flip_source` fails ACC1-D5, ACC2-D5 and ACC4-D4, the declared set.
+
+Remarks.
+- ACC1 is met with #255's own estimator, the fit on [6.5, 12] whose asymptote 2.1e-4 is. The mean speed over the same window
+  (1.24e-4) misses the 30 % band. The like-for-like reading is the fit, as declared; both are printed.
+- ACC2's miss (exponent 2.02 against 2.8) was predicted in the design from the two parts' amplitudes, before the sourced runs.
+  The linear response is 85 % of #255's speed at B = 0.02 and 51 % at 0.04, so what carries 2.8 lies beyond first order in A and
+  second order in B.
+- The nonlinear comparison's window and B were changed after a failing development pass, and that output was overwritten
+  (discrepancy 3). The reason (B⁴ terms at B = 0.1, 0.2) fits what a small-amplitude check needs. It is a control fitted after a
+  look, and is read as such.
+- How the growing mode is removed (T1, T2, the exactly tuned A_lin*) moves the speed by up to 6 %. That is inside ACC1's band,
+  but it is an error of the method and not of the data.
+
+Status: *numerical evidence*. Acceptance 1 met, acceptance 2 not met (as predicted), the sign control met, the D = 4 case not
+met at t = 15 (0.12 against 0.1).
