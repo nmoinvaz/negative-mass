@@ -745,7 +745,7 @@ def check_A4():
                 errs = [abs(f[0] / AMP - J_pred(rho)) for f in fits]
             good, rt = ratio_ok(errs)
             ok = ok and good
-            outs.append(f"{kind} Pi {PIS[k]}: errors {', '.join(sci(e) for e in errs)} ratios {', '.join(rt)}")
+            outs.append(f"Y{kind} Pi {PIS[k]}: errors {', '.join(sci(e) for e in errs)} ratios {', '.join(rt)}")
     check("A4", f"h^2 convergence of the raw readings (h = {', '.join(f'{x:g}' for x in HL)}): consecutive errors of a/c2 (Y_inf) and a/amp (Y_b) fall by {rm.BAR_RATIO[0]} to {rm.BAR_RATIO[1]} where the first is >= {BAR_A4:.0e}", ok, "; ".join(outs))
 
 
