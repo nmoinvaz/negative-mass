@@ -1,0 +1,378 @@
+
+== runs of record: multisolver 0c07656b42eb397a8b582c1db143064ab3b9a5e7 (runs 10 to 19) and bdf7dd9 (run 30), exit code, started, finished (UTC)
+run_10_locate_all                  rc 0  2026-12-24T04:19:32Z  2026-12-24T04:29:13Z
+run_11_d6_grid_report              rc 0  2026-12-24T04:29:13Z  2026-12-24T04:29:13Z
+run_12_late_windows_report         rc 0  2026-12-24T04:29:13Z  2026-12-24T04:39:17Z
+run_13_cost_report                 rc 0  2026-12-24T04:39:17Z  2026-12-24T04:39:55Z
+run_14_lib_doc                     rc 0  2026-12-24T04:39:55Z  2026-12-24T04:39:56Z
+run_15_weak_sweep_1_100            rc 101  2026-12-24T04:39:56Z  2026-12-24T05:12:21Z
+run_16_weak_sweep_heldout_101_300  rc 0  2026-12-24T05:12:21Z  2026-12-24T05:46:19Z
+run_17_locate_portable             rc 0  2026-12-24T05:46:31Z  2026-12-24T05:56:28Z
+run_18_locate_avx2                 rc 0  2026-12-24T05:56:28Z  2026-12-24T06:01:47Z
+run_19_cost_report_again           rc 0  2026-12-24T06:01:47Z  2026-12-24T06:02:28Z
+run_30_locate_final                rc 0  2026-12-24T07:00:05Z  2026-12-24T07:08:17Z
+
+== fingerprints (runs 10, 17 default / portable / avx2+fma)
+run_10_locate_all: fingerprint 0xcc8a555fc5d8543f fingerprint 0x8fcffd3b32ed2d42 
+run_17_locate_portable: fingerprint 0xcc8a555fc5d8543f fingerprint 0x8fcffd3b32ed2d42 
+run_18_locate_avx2: fingerprint 0xcc8a555fc5d8543f fingerprint 0x8fcffd3b32ed2d42 
+run_30_locate_final: fingerprint 0xcc8a555fc5d8543f fingerprint 0x8fcffd3b32ed2d42 
+
+== test results (run 10, 17, 18, 14, 30)
+run_10_locate_all: test result: ok. 12 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 580.18s 
+run_17_locate_portable: test result: ok. 12 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 577.28s 
+run_18_locate_avx2: test result: ok. 12 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 303.92s 
+run_14_lib_doc: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 20 filtered out; finished in 0.00s test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.68s 
+run_30_locate_final: test result: ok. 12 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 491.65s 
+
+== criterion 1: D6 in f64 (run 10: the test, then the legacy control; run 11: the grids)
+ D6  F64 Real Ratio     first  24 deg  1 | s: err 2.1e-4 bar 5.3e-2 tol 1.0e-2 | alpha: err 1.0e-2 bar 2.7e0 tol 1.0e-1 | skew 0e0
+ D6  F64 Unresolved Ratio     first  24 deg  1 | s: err 2.1e-4 bar 5.3e-2 tol 1.0e-2 | alpha: err 1.0e-2 bar 2.7e0 tol 1.0e-1 | skew 0e0  FAILS ["1 kind"]
+ D6  F64 Real Ratio     first  24 deg  1 | s: err 2.1e-4 bar 5.3e-2 tol 1.0e-2 | alpha: err 1.0e-2 bar 2.7e0 tol 1.0e-1 | skew 0e0
+default 0.2 ... 0.8:
+ D6  F64 Real Ratio     first  24 deg  1 | s: err 2.1e-4 bar 5.3e-2 tol 1.0e-2 | alpha: err 1.0e-2 bar 2.7e0 tol 1.0e-1 | skew 0e0
+legacy, 0.2 ... 0.8:
+ D6  F64 Unresolved Ratio     first  24 deg  1 | s: err 2.1e-4 bar 5.3e-2 tol 1.0e-2 | alpha: err 1.0e-2 bar 2.7e0 tol 1.0e-1 | skew 0e0  FAILS ["1 kind"]
+#191 0.2 ... 0.6:
+ D6  F64 Unresolved ThreeTerm first   6 deg  2 | s: err 4.1e-1 bar 1.1e0 tol 1.0e-2 | alpha: err 1.2e1 bar 4.7e1 tol 1.0e-1 | skew 0e0  FAILS ["1 kind", "2 tolerance", "4 bar useful"]
+without 0.8, 0.2 ... 0.7:
+ D6  F64 Unresolved Ratio     first  21 deg  1 | s: err 2.9e-3 bar 2.2e-1 tol 1.0e-2 | alpha: err 8.1e-2 bar 1.0e1 tol 1.0e-1 | skew 0e0  FAILS ["1 kind", "4 bar useful"]
+0.7 and 0.8 only:
+ D6  F64 Real Ratio     first  24 deg  1 | s: err 2.1e-4 bar 5.3e-2 tol 1.0e-2 | alpha: err 1.0e-2 bar 2.7e0 tol 1.0e-1 | skew 0e0
+0.8 only:
+ D6  F64 Real Ratio     first  24 deg  2 | s: err 3.9e-4 bar 2.8e-2 tol 1.0e-2 | alpha: err 2.0e-2 bar 1.9e0 tol 1.0e-1 | skew 0e0
+
+== criterion 3: noise-only and entire series (runs 10 and 12; cap-open control)
+test noise_only_is_unresolved ... noise only F64: 100 of 100 Unresolved
+noise only Dd: 100 of 100 Unresolved
+noise only Qd: 100 of 100 Unresolved
+cap-open Dd: not Unresolved on 100 of 100 noise-only, 3 of 3 entire
+cap-open Qd: not Unresolved on 100 of 100 noise-only, 3 of 3 entire
+noise only F64: Unresolved 100 Real 0 Pair 0 None 0; smallest bar of s over |s| 1.346; first resolved []
+noise only Dd: Unresolved 100 Real 0 Pair 0 None 0; smallest bar of s over |s| 2.180; first resolved []
+noise only Qd: Unresolved 100 Real 0 Pair 0 None 0; smallest bar of s over |s| 1.906; first resolved []
+entire exp(u) F64: Some((Unresolved, Ratio, 6, 8, 2.794133296107506))
+entire exp(u) Dd: Some((Unresolved, Ratio, 12, 1, 3.060593298855039))
+entire exp(u) Qd: Some((Unresolved, Ratio, 24, 1, 2.7784740763223956))
+entire exp(-3u) F64: Some((Unresolved, Ratio, 6, 1, 2.5495317059169986))
+entire exp(-3u) Dd: Some((Unresolved, Ratio, 48, 1, 2.912829723415453))
+entire exp(-3u) Qd: Some((Unresolved, Ratio, 24, 2, 2.8370434425181683))
+entire sin(sqrt v) / sqrt v F64: Some((Unresolved, Ratio, 9, 9, 2.921837377827739))
+entire sin(sqrt v) / sqrt v Dd: Some((Unresolved, Ratio, 48, 9, 2.821568099740311))
+entire sin(sqrt v) / sqrt v Qd: Some((Unresolved, Ratio, 60, 1, 1.8584569596219866))
+== grid of #191: starts [0.2, 0.3, 0.4, 0.5, 0.6]
+noise only F64: Unresolved 100 Real 0 Pair 0 None 0; smallest bar of s over |s| 2.269; first resolved []
+noise only Dd: Unresolved 100 Real 0 Pair 0 None 0; smallest bar of s over |s| 1.709; first resolved []
+noise only Qd: Unresolved 100 Real 0 Pair 0 None 0; smallest bar of s over |s| 2.876; first resolved []
+entire exp(u) F64: Some((Unresolved, Ratio, 6, 8, 2.794133296107506))
+entire exp(u) Dd: Some((Unresolved, Ratio, 12, 1, 3.060593298855039))
+entire exp(u) Qd: Some((Unresolved, Ratio, 24, 1, 2.7784740763223956))
+entire exp(-3u) F64: Some((Unresolved, Ratio, 6, 1, 2.5495317059169986))
+entire exp(-3u) Dd: Some((Unresolved, Ratio, 18, 3, 3.138860733475138))
+entire exp(-3u) Qd: Some((Unresolved, Ratio, 72, 1, 2.788723326377512))
+entire sin(sqrt v) / sqrt v F64: Some((Unresolved, Ratio, 9, 9, 2.921837377827739))
+entire sin(sqrt v) / sqrt v Dd: Some((Unresolved, Ratio, 36, 9, 2.822388915833227))
+entire sin(sqrt v) / sqrt v Qd: Some((Unresolved, Ratio, 72, 1, 1.811433864195445))
+== controls
+
+== criterion 2 and the issue's control (run 10)
+legacy breaks: ["W3 m 1e3 Dd: 2 of 39 resolved are wrong", "W3 m 1e3 Qd: 12 of 28 resolved are wrong"]
+cap 0.1 without the noise term breaks: ["W1 m 1e3 F64: 2 of 21 resolved are wrong", "W3 m 1e3 Qd: 13 of 51 resolved are wrong"]
+cap 0.2 without the noise term breaks: ["W3 m 3e2 Dd: 12 of 30 resolved are wrong", "W3 m 1e3 Qd: 15 of 84 resolved are wrong"]
+W3 m   100 F64: unresolved 100 right   0 (alpha covered   0) wrong   0 none   0
+W3 m 100 f64 seed 14: Some(Out { kind: Unresolved, model: Ratio, first: 6, degree: 1, err_s: 0.12583619678299018, err_a: 0.8227148678876017, bar_s: 1.2195934653659206, bar_a: 8.62649831359697, radius: 0.8741638032170098, noise: 1.1240084014571952e-10 })
+W3 m   100 F64: unresolved  99 right   0 (alpha covered   0) wrong   1 none   0
+W3 m 100 f64 seed 14, cap 0.1, no noise term: Some(Out { kind: Real, model: Ratio, first: 6, degree: 1, err_s: 0.12583619678299018, err_a: 0.8227148678876017, bar_s: 0.027079645401272723, bar_a: 0.7953377666450132, radius: 0.8741638032170098, noise: 0.0 })
+W3 m 100 f64 seed 14, cap 0.2, no noise term: Some(Out { kind: Real, model: Ratio, first: 6, degree: 1, err_s: 0.12583619678299018, err_a: 0.8227148678876017, bar_s: 0.027079645401272723, bar_a: 0.7953377666450132, radius: 0.8741638032170098, noise: 0.0 })
+-- the control noise-faint (run 30 at the final HEAD)
+noise factor 2e-3 breaks: ["W1 m 1e3 F64: 2 of 21 resolved are wrong", "W3 m 1e3 Qd: 13 of 51 resolved are wrong"]
+W3 m 100 f64 seed 14, noise factor 2e-3: Some(Out { kind: Real, model: Ratio, first: 6, degree: 1, err_s: 0.12583619678299018, err_a: 0.8227148678876017, bar_s: 0.027107081546567113, bar_a: 0.7953841505605131, radius: 0.8741638032170098, noise: 1.1240084014571952e-10 })
+
+== criterion 4: sweep seeds 1 to 100, both grids, signal off and on (run 15)
+== default grid: starts [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8], seeds 1..=100
+cell             | signal off: res right wrong unres  | signal on: res right wrong unres | wrong seeds on
+W1 m  3e2 F64 |    2     1     1    98             |    0     0     0   100           | []
+W1 m  1e3 F64 |   12    10     2    88             |   15    15     0    85           | []
+W1 m  1e4 F64 |  100    99     1     0             |  100   100     0     0           | []
+W1 m  1e6 Dd  |   45    45     0    55             |   82    82     0    18           | []
+W1 m  1e6 F64 |  100    99     1     0             |  100   100     0     0           | []
+W1 m  1e9 Dd  |  100   100     0     0             |  100   100     0     0           | []
+W1 m  1e9 F64 |  100    99     1     0             |  100   100     0     0           | []
+W2 m  3e2 F64 |    7     7     0    93             |   19    19     0    81           | []
+W2 m  1e3 Dd  |    0     0     0   100             |    1     1     0    99           | []
+W2 m  1e3 F64 |   70    70     0    30             |   97    97     0     3           | []
+W2 m  1e4 Dd  |   95    95     0     5             |   99    99     0     1           | []
+W2 m  1e4 F64 |  100   100     0     0             |  100   100     0     0           | []
+W2 m  1e4 Qd  |    1     1     0    99             |    1     1     0    99           | []
+W2 m  1e6 Dd  |  100   100     0     0             |  100   100     0     0           | []
+W2 m  1e6 F64 |  100   100     0     0             |  100   100     0     0           | []
+W2 m  1e6 Qd  |  100   100     0     0             |  100   100     0     0           | []
+W2 m  1e9 Dd  |  100   100     0     0             |  100   100     0     0           | []
+W2 m  1e9 F64 |  100   100     0     0             |  100   100     0     0           | []
+W2 m  1e9 Qd  |  100   100     0     0             |  100   100     0     0           | []
+W3 m  1e2 F64 |    1     0     1    99             |    0     0     0   100           | []
+W3 m  3e2 Dd  |    4     0     4    96             |    0     0     0   100           | []
+W3 m  3e2 F64 |   10     9     1    90             |    8     8     0    92           | []
+W3 m  1e3 Dd  |   39    37     2    61             |   65    65     0    35           | []
+W3 m  1e3 F64 |   56    55     1    44             |   85    85     0    15           | []
+W3 m  1e3 Qd  |   28    16    12    72             |   14    13     1    86           | [83]
+W3 m  1e4 Dd  |  100   100     0     0             |  100   100     0     0           | []
+W3 m  1e4 F64 |  100   100     0     0             |  100   100     0     0           | []
+W3 m  1e4 Qd  |  100    99     1     0             |  100   100     0     0           | []
+W3 m  1e6 Dd  |  100    99     1     0             |  100   100     0     0           | []
+W3 m  1e6 F64 |  100   100     0     0             |  100   100     0     0           | []
+W3 m  1e6 Qd  |  100   100     0     0             |  100   100     0     0           | []
+W3 m  1e9 Dd  |  100    99     1     0             |  100   100     0     0           | []
+W3 m  1e9 F64 |  100   100     0     0             |  100   100     0     0           | []
+W3 m  1e9 Qd  |  100   100     0     0             |  100   100     0     0           | []
+total signal off: resolved 2370 right 2340 wrong 30 unresolved 6630
+  cells with at least 20 resolved: 26; above 5 % wrong: [(('W3', '1e3', 'Dd'), 39, 2), (('W3', '1e3', 'Qd'), 28, 12)]
+total signal on: resolved 2486 right 2485 wrong 1 unresolved 6514
+  cells with at least 20 resolved: 25; above 5 % wrong: []
+moves of the verdict, old (rows) to new (columns), default grid:
+                      right  wrong unresolved  none
+               right   2317      0         23     0
+   confidently wrong     14      1         15     0
+          unresolved    154      0       6476     0
+                none      0      0          0     0
+cells that break the sweep rule, signal off: ["W3 m 1e3 Dd: 2 of 39 resolved are wrong", "W3 m 1e3 Qd: 12 of 28 resolved are wrong"]
+cells that break the sweep rule, signal on: []
+
+== grid of #191: starts [0.2, 0.3, 0.4, 0.5, 0.6], seeds 1..=100
+cell             | signal off: res right wrong unres  | signal on: res right wrong unres | wrong seeds on
+W1 m  3e2 F64 |    2     1     1    98             |    0     0     0   100           | []
+W1 m  1e3 F64 |   12    10     2    88             |   15    15     0    85           | []
+W1 m  1e4 F64 |  100    99     1     0             |  100   100     0     0           | []
+W1 m  1e6 Dd  |   45    45     0    55             |   82    82     0    18           | []
+W1 m  1e6 F64 |  100    99     1     0             |  100   100     0     0           | []
+W1 m  1e9 Dd  |  100   100     0     0             |  100   100     0     0           | []
+W1 m  1e9 F64 |  100    99     1     0             |  100   100     0     0           | []
+W2 m  1e2 F64 |    1     1     0    99             |    0     0     0   100           | []
+W2 m  3e2 F64 |    7     7     0    93             |   19    19     0    81           | []
+W2 m  1e3 Dd  |    1     1     0    99             |    1     1     0    99           | []
+W2 m  1e3 F64 |   70    70     0    30             |   97    97     0     3           | []
+W2 m  1e4 Dd  |   41    41     0    59             |   82    82     0    18           | []
+W2 m  1e4 F64 |  100   100     0     0             |  100   100     0     0           | []
+W2 m  1e6 Dd  |  100   100     0     0             |  100   100     0     0           | []
+W2 m  1e6 F64 |  100   100     0     0             |  100   100     0     0           | []
+W2 m  1e6 Qd  |   15    15     0    85             |    0     0     0   100           | []
+W2 m  1e9 Dd  |  100   100     0     0             |  100   100     0     0           | []
+W2 m  1e9 F64 |  100   100     0     0             |  100   100     0     0           | []
+W2 m  1e9 Qd  |  100   100     0     0             |  100   100     0     0           | []
+W3 m  1e2 F64 |    1     0     1    99             |    0     0     0   100           | []
+W3 m  3e2 Dd  |    4     0     4    96             |    0     0     0   100           | []
+W3 m  3e2 F64 |   10     9     1    90             |    8     8     0    92           | []
+W3 m  1e3 Dd  |   39    37     2    61             |   65    65     0    35           | []
+W3 m  1e3 F64 |   56    55     1    44             |   85    85     0    15           | []
+W3 m  1e3 Qd  |   28    16    12    72             |   13    12     1    87           | [83]
+W3 m  1e4 Dd  |  100   100     0     0             |  100   100     0     0           | []
+W3 m  1e4 F64 |  100   100     0     0             |  100   100     0     0           | []
+W3 m  1e4 Qd  |  100    99     1     0             |  100   100     0     0           | []
+W3 m  1e6 Dd  |  100    99     1     0             |  100   100     0     0           | []
+W3 m  1e6 F64 |  100   100     0     0             |  100   100     0     0           | []
+W3 m  1e6 Qd  |  100   100     0     0             |  100   100     0     0           | []
+W3 m  1e9 Dd  |  100    99     1     0             |  100   100     0     0           | []
+W3 m  1e9 F64 |  100   100     0     0             |  100   100     0     0           | []
+W3 m  1e9 Qd  |  100   100     0     0             |  100   100     0     0           | []
+total signal off: resolved 2232 right 2202 wrong 30 unresolved 6768
+  cells with at least 20 resolved: 25; above 5 % wrong: [(('W3', '1e3', 'Dd'), 39, 2), (('W3', '1e3', 'Qd'), 28, 12)]
+total signal on: resolved 2367 right 2366 wrong 1 unresolved 6633
+  cells with at least 20 resolved: 24; above 5 % wrong: []
+moves of the verdict, old (rows) to new (columns), grid of #191:
+                      right  wrong unresolved  none
+               right   2160      0         42     0
+   confidently wrong     14      1         15     0
+          unresolved    192      0       6576     0
+                none      0      0          0     0
+cells that break the sweep rule, signal off: ["W3 m 1e3 Dd: 2 of 39 resolved are wrong", "W3 m 1e3 Qd: 12 of 28 resolved are wrong"]
+cells that break the sweep rule, signal on: []
+noise estimate over planted, F64: 2248 resolved, 5% 0.559 median 1.025 95% 2.446
+noise estimate over planted, Dd: 1677 resolved, 5% 0.541 median 1.045 95% 6.426
+noise estimate over planted, Qd: 928 resolved, 5% 0.562 median 1.083 95% 539.787
+noise estimate over planted, F64: 2248 resolved, 5% 0.001 median 0.001 95% 0.002
+noise estimate over planted, Dd: 1677 resolved, 5% 0.001 median 0.001 95% 0.006
+noise estimate over planted, Qd: 928 resolved, 5% 0.001 median 0.001 95% 0.540
+noise estimate over planted, F64: 2248 resolved, 5% 558.502 median 1024.655 95% 2446.293
+noise estimate over planted, Dd: 1677 resolved, 5% 541.459 median 1044.714 95% 6425.582
+noise estimate over planted, Qd: 928 resolved, 5% 562.478 median 1083.246 95% 539786.819
+thread 'weak_sweep' (827536) panicked at tests/locate.rs:1724:5:
+the noise estimate is off in ["Qd: 5% 0.562 median 1.083 95% 539.787"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+failures:
+failures:
+    weak_sweep
+error: test failed, to rerun pass `--test locate`
+
+
+== criterion 6: held-out seeds 101 to 300, default grid (run 16)
+== default grid: starts [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8], seeds 101..=300
+cell             | signal off: res right wrong unres  | signal on: res right wrong unres | wrong seeds on
+W1 m  3e2 F64 |    5     5     0   195             |    1     1     0   199           | []
+W1 m  1e3 Dd  |    1     1     0   199             |    0     0     0   200           | []
+W1 m  1e3 F64 |   35    35     0   165             |   39    39     0   161           | []
+W1 m  1e4 F64 |  200   200     0     0             |  200   200     0     0           | []
+W1 m  1e6 Dd  |   82    82     0   118             |  156   156     0    44           | []
+W1 m  1e6 F64 |  200   200     0     0             |  200   200     0     0           | []
+W1 m  1e9 Dd  |  200   200     0     0             |  200   200     0     0           | []
+W1 m  1e9 F64 |  200   200     0     0             |  200   200     0     0           | []
+W2 m  1e2 F64 |    1     0     1   199             |    0     0     0   200           | []
+W2 m  3e2 F64 |   17    17     0   183             |   39    39     0   161           | []
+W2 m  1e3 Dd  |    1     1     0   199             |    4     4     0   196           | []
+W2 m  1e3 F64 |  148   148     0    52             |  199   199     0     1           | []
+W2 m  1e4 Dd  |  187   187     0    13             |  192   192     0     8           | []
+W2 m  1e4 F64 |  200   200     0     0             |  200   200     0     0           | []
+W2 m  1e4 Qd  |    0     0     0   200             |    5     5     0   195           | []
+W2 m  1e6 Dd  |  200   200     0     0             |  200   200     0     0           | []
+W2 m  1e6 F64 |  200   200     0     0             |  200   200     0     0           | []
+W2 m  1e6 Qd  |  200   200     0     0             |  200   200     0     0           | []
+W2 m  1e9 Dd  |  200   200     0     0             |  200   200     0     0           | []
+W2 m  1e9 F64 |  200   200     0     0             |  200   200     0     0           | []
+W2 m  1e9 Qd  |  200   200     0     0             |  200   200     0     0           | []
+W3 m  1e2 F64 |    5     1     4   195             |    0     0     0   200           | []
+W3 m  3e2 Dd  |    6     0     6   194             |    1     1     0   199           | []
+W3 m  3e2 F64 |   29    28     1   171             |   18    18     0   182           | []
+W3 m  1e3 Dd  |   88    86     2   112             |  144   144     0    56           | []
+W3 m  1e3 F64 |  100    99     1   100             |  169   169     0    31           | []
+W3 m  1e3 Qd  |   39    21    18   161             |   28    28     0   172           | []
+W3 m  1e4 Dd  |  200   200     0     0             |  200   200     0     0           | []
+W3 m  1e4 F64 |  200   200     0     0             |  200   200     0     0           | []
+W3 m  1e4 Qd  |  200   198     2     0             |  199   199     0     1           | []
+W3 m  1e6 Dd  |  200   200     0     0             |  200   200     0     0           | []
+W3 m  1e6 F64 |  200   200     0     0             |  200   200     0     0           | []
+W3 m  1e6 Qd  |  200   200     0     0             |  200   200     0     0           | []
+W3 m  1e9 Dd  |  200   200     0     0             |  200   200     0     0           | []
+W3 m  1e9 F64 |  200   200     0     0             |  200   200     0     0           | []
+W3 m  1e9 Qd  |  200   200     0     0             |  200   200     0     0           | []
+total signal off: resolved 4744 right 4709 wrong 35 unresolved 13256
+  cells with at least 20 resolved: 28; above 5 % wrong: [(('W3', '1e3', 'Qd'), 39, 18)]
+total signal on: resolved 4994 right 4994 wrong 0 unresolved 13006
+  cells with at least 20 resolved: 28; above 5 % wrong: []
+moves of the verdict, old (rows) to new (columns), default grid:
+                      right  wrong unresolved  none
+               right   4653      0         56     0
+   confidently wrong     11      0         24     0
+          unresolved    330      0      12926     0
+                none      0      0          0     0
+cells that break the sweep rule, signal off: ["W3 m 1e3 Qd: 18 of 39 resolved are wrong"]
+cells that break the sweep rule, signal on: []
+noise estimate over planted, F64: 2265 resolved, 5% 0.530 median 1.062 95% 2.440
+noise estimate over planted, Dd: 1697 resolved, 5% 0.538 median 1.014 95% 1.745
+noise estimate over planted, Qd: 1032 resolved, 5% 0.569 median 1.161 95% 9.348
+noise estimate over planted, F64: 2265 resolved, 5% 0.001 median 0.001 95% 0.002
+noise estimate over planted, Dd: 1697 resolved, 5% 0.001 median 0.001 95% 0.002
+noise estimate over planted, Qd: 1032 resolved, 5% 0.001 median 0.001 95% 0.009
+noise estimate over planted, F64: 2265 resolved, 5% 529.813 median 1062.473 95% 2439.926
+noise estimate over planted, Dd: 1697 resolved, 5% 538.360 median 1014.241 95% 1745.097
+noise estimate over planted, Qd: 1032 resolved, 5% 568.517 median 1160.787 95% 9348.379
+ok
+
+
+== criterion 7: the planted suite (run 10): rows, and rows that fail #191's criteria 1 to 4
+rows: 72; FAILS: 1 (the legacy control line of D6 is one)
+test controls_fire ... ok
+W1 F64 without noise: error 2.2e-16 bar 4.6e-15 estimate of the noise 2.7e-19, bars x 1e-3: ConfidentlyWrong
+W1 Dd without noise: error 5.8e-33 bar 4.9e-31 estimate of the noise 7.5e-39, bars x 1e-3: ConfidentlyWrong
+W1 Qd without noise: error 4.2e-65 bar 2.4e-62 estimate of the noise 2.5e-76, bars x 1e-3: ConfidentlyWrong
+W2 F64 without noise: error 1.1e-16 bar 3.4e-15 estimate of the noise 6.9e-15, bars x 1e-3: ConfidentlyWrong
+W2 Dd without noise: error 2.5e-33 bar 2.7e-29 estimate of the noise 2.1e-28, bars x 1e-3: Right
+W2 Qd without noise: error 1.6e-64 bar 1.6e-56 estimate of the noise 2.4e-54, bars x 1e-3: Right
+W3 F64 without noise: error 0.0e0 bar 1.8e-15 estimate of the noise 1.4e-19, bars x 1e-3: Right
+W3 Dd without noise: error 1.2e-32 bar 3.9e-31 estimate of the noise 6.8e-36, bars x 1e-3: ConfidentlyWrong
+W3 Qd without noise: error 2.5e-65 bar 1.9e-62 estimate of the noise 8.1e-69, bars x 1e-3: ConfidentlyWrong
+
+== cost of locate, signal off and on (run 13, run 19)
+run_13_cost_report.log:F64: off 0.0091 s, on 0.0127 s, +39.8 %
+run_13_cost_report.log:Dd: off 0.2428 s, on 0.3036 s, +25.0 %
+run_13_cost_report.log:Qd: off 3.1817 s, on 3.6515 s, +14.8 %
+run_19_cost_report_again.log:F64: off 0.0094 s, on 0.0130 s, +38.8 %
+run_19_cost_report_again.log:Dd: off 0.2471 s, on 0.3053 s, +23.5 %
+run_19_cost_report_again.log:Qd: off 3.3406 s, on 3.8298 s, +14.6 %
+
+== A3: the held-out sweep of #252 (i252_heldout/), signal on and off, against #252's own logs
+cells: on 288, off 288, #252 288
+signal off differs from #252's counts in 0 cells: []
+gated cells above 1 wrong per 100 resolved, on: []
+gated cells above 1 wrong per 100 resolved, off: [(('W2d', 'F64', 'j4'), '100', '2'), (('E1', 'F64', 'j4'), '1', '1')]
+gated cells above 1 wrong per 100 resolved, #252: [(('W2d', 'F64', 'j4'), '100', '2'), (('E1', 'F64', 'j4'), '1', '1')]
+cells where the counts differ between on and off (series lane col: off -> on as unres/right/wrong/none/resolved):
+  E1 F64 j4: (99, 0, 1, 0, 1) -> (100, 0, 0, 0, 0)
+  W1d F64 s2: (2, 98, 0, 0, 98) -> (0, 100, 0, 0, 100)
+  W1d Qd s2: (0, 100, 0, 0, 100) -> (1, 99, 0, 0, 99)
+  W1d Qd s4: (0, 100, 0, 0, 100) -> (1, 99, 0, 0, 99)
+  W1d Qd s6: (0, 100, 0, 0, 100) -> (1, 99, 0, 0, 99)
+  W1p Dd j4: (0, 100, 0, 0, 100) -> (3, 97, 0, 0, 97)
+  W1p F64 s2: (3, 97, 0, 0, 97) -> (0, 100, 0, 0, 100)
+  W1p Qd a: (0, 99, 1, 0, 100) -> (2, 98, 0, 0, 98)
+  W1p Qd j4: (0, 99, 1, 0, 100) -> (1, 99, 0, 0, 99)
+  W1p Qd j6: (0, 99, 1, 0, 100) -> (2, 98, 0, 0, 98)
+  W1p Qd j8: (0, 99, 1, 0, 100) -> (2, 98, 0, 0, 98)
+  W1p Qd s2: (0, 100, 0, 0, 100) -> (2, 98, 0, 0, 98)
+  W1p Qd s4: (0, 99, 1, 0, 100) -> (2, 98, 0, 0, 98)
+  W1p Qd s6: (0, 99, 1, 0, 100) -> (2, 98, 0, 0, 98)
+  W2d Dd s2: (0, 100, 0, 0, 100) -> (100, 0, 0, 0, 0)
+  W2d Dd s4: (0, 97, 3, 0, 100) -> (80, 20, 0, 0, 20)
+  W2d Dd s6: (0, 97, 3, 0, 100) -> (39, 61, 0, 0, 61)
+  W2d F64 a: (0, 100, 0, 0, 100) -> (3, 97, 0, 0, 97)
+  W2d F64 j4: (0, 98, 2, 0, 100) -> (0, 99, 1, 0, 100)
+  W2d F64 j6: (0, 100, 0, 0, 100) -> (4, 96, 0, 0, 96)
+  W2d F64 s2: (1, 99, 0, 0, 99) -> (98, 2, 0, 0, 2)
+  W2d F64 s4: (0, 99, 1, 0, 100) -> (0, 100, 0, 0, 100)
+  W2d Qd s2: (0, 100, 0, 0, 100) -> (100, 0, 0, 0, 0)
+  W2d Qd s4: (0, 95, 5, 0, 100) -> (100, 0, 0, 0, 0)
+  W2d Qd s6: (0, 99, 1, 0, 100) -> (95, 5, 0, 0, 5)
+  W2p Dd j2: (0, 100, 0, 0, 100) -> (1, 99, 0, 0, 99)
+  W2p Dd s2: (0, 100, 0, 0, 100) -> (100, 0, 0, 0, 0)
+  W2p Dd s4: (0, 100, 0, 0, 100) -> (96, 4, 0, 0, 4)
+  W2p F64 j2: (0, 100, 0, 0, 100) -> (1, 99, 0, 0, 99)
+  W2p F64 s2: (5, 95, 0, 0, 95) -> (96, 4, 0, 0, 4)
+  W2p Qd a: (0, 100, 0, 0, 100) -> (1, 99, 0, 0, 99)
+  W2p Qd j2: (0, 100, 0, 0, 100) -> (2, 98, 0, 0, 98)
+  W2p Qd j4: (0, 100, 0, 0, 100) -> (1, 99, 0, 0, 99)
+  W2p Qd j6: (0, 100, 0, 0, 100) -> (1, 99, 0, 0, 99)
+  W2p Qd j8: (0, 100, 0, 0, 100) -> (1, 99, 0, 0, 99)
+  W2p Qd s2: (0, 100, 0, 0, 100) -> (100, 0, 0, 0, 0)
+  W2p Qd s4: (0, 100, 0, 0, 100) -> (100, 0, 0, 0, 0)
+  W2p Qd s6: (0, 100, 0, 0, 100) -> (98, 2, 0, 0, 2)
+  W3d Dd s6: (0, 100, 0, 0, 100) -> (2, 98, 0, 0, 98)
+  W3d F64 a: (0, 100, 0, 0, 100) -> (1, 99, 0, 0, 99)
+  W3d F64 s2: (2, 98, 0, 0, 98) -> (0, 100, 0, 0, 100)
+  W3p F64 a: (0, 99, 1, 0, 100) -> (0, 100, 0, 0, 100)
+  W3p F64 j4: (0, 99, 1, 0, 100) -> (0, 100, 0, 0, 100)
+  W3p F64 j6: (0, 99, 1, 0, 100) -> (0, 100, 0, 0, 100)
+  W3p F64 j8: (0, 99, 1, 0, 100) -> (0, 100, 0, 0, 100)
+  W3p F64 s2: (1, 99, 0, 0, 99) -> (0, 100, 0, 0, 100)
+  W3p F64 s4: (0, 99, 1, 0, 100) -> (0, 100, 0, 0, 100)
+  W3p F64 s6: (0, 99, 1, 0, 100) -> (0, 100, 0, 0, 100)
+null series cells with a resolved result, signal on: []
+null series cells with a resolved result, signal off: [(('E1', 'F64', 'j4'), '1')]
+totals (unresolved, right, wrong, none, resolved): on (12039, 14974, 5, 0, 14979) off (10813, 16173, 32, 0, 16205) #252 (10813, 16173, 32, 0, 16205)
+gated: 180 cells; (unresolved, right, wrong, none, resolved) on (7226, 10773, 1, 0, 10774) off (7199, 10790, 11, 0, 10801)
+not gated (stress columns): 108 cells; (unresolved, right, wrong, none, resolved) on (4813, 4201, 4, 0, 4205) off (3614, 5383, 21, 0, 5404)
+cells that lose the most resolved results (off minus on): [(100, 'W2p Qd s4'), (100, 'W2p Qd s2'), (100, 'W2p Dd s2'), (100, 'W2d Qd s4'), (100, 'W2d Qd s2'), (100, 'W2d Dd s2'), (98, 'W2p Qd s6'), (97, 'W2d F64 s2')]
+cells with a confidently wrong result, signal on (cell, wrong, resolved, gated): [('W2d F64 j4', '1', '100', '1'), ('W3d Dd s4', '2', '100', '0'), ('W3d F64 s4', '1', '100', '0'), ('W3d Qd s4', '1', '100', '0')]
+
+== diagnostic of criterion 8 (diag_qd/): per cell delta-hat over delta of the Qd lane, default grid then #191's grid
+W2 Qd m 1e4: resolved 1 (ratio 1 threeterm 0) | noisy/delta q05 med q95 max 1.966e0 1.966e0 1.966e0 1.966e0 | same-cell noise-free/delta 5.915e-61 5.915e-61 5.915e-61 5.915e-61 | own-cell noise-free/delta 6.859e-60 6.859e-60 6.859e-60 6.859e-60
+W2 Qd m 1e6: resolved 100 (ratio 100 threeterm 0) | noisy/delta q05 med q95 max 1.075e0 4.751e0 1.031e1 1.227e1 | same-cell noise-free/delta 5.486e-59 5.486e-59 5.486e-59 5.486e-59 | own-cell noise-free/delta 6.406e-58 6.406e-58 6.406e-58 6.406e-58
+W2 Qd m 1e9: resolved 100 (ratio 100 threeterm 0) | noisy/delta q05 med q95 max 1.075e0 4.750e0 1.031e1 1.227e1 | same-cell noise-free/delta 2.342e-55 2.342e-55 2.342e-55 2.342e-55 | own-cell noise-free/delta 2.442e-55 2.442e-55 2.442e-55 2.442e-55
+W3 Qd m 1e3: resolved 14 (ratio 14 threeterm 0) | noisy/delta q05 med q95 max 4.991e-1 6.913e-1 8.482e-1 8.763e-1 | same-cell noise-free/delta 1.915e-64 1.915e-64 1.915e-64 2.083e-64 | own-cell noise-free/delta 1.915e-64 1.915e-64 1.915e-64 1.915e-64
+W3 Qd m 1e4: resolved 100 (ratio 100 threeterm 0) | noisy/delta q05 med q95 max 5.336e-1 8.987e-1 1.328e0 1.671e0 | same-cell noise-free/delta 1.438e-63 1.438e-63 1.438e-63 1.660e-63 | own-cell noise-free/delta 1.438e-63 1.438e-63 1.438e-63 1.438e-63
+W3 Qd m 1e6: resolved 100 (ratio 100 threeterm 0) | noisy/delta q05 med q95 max 5.314e-1 8.993e-1 1.326e0 1.672e0 | same-cell noise-free/delta 1.302e-61 1.302e-61 1.782e-61 3.109e-61 | own-cell noise-free/delta 1.302e-61 1.302e-61 1.302e-61 1.302e-61
+W3 Qd m 1e9: resolved 100 (ratio 100 threeterm 0) | noisy/delta q05 med q95 max 5.314e-1 8.993e-1 1.326e0 1.672e0 | same-cell noise-free/delta 1.439e-58 1.439e-58 1.539e-58 3.690e-58 | own-cell noise-free/delta 1.439e-58 1.439e-58 1.439e-58 1.439e-58
+-- grid of #191
+W2 Qd m 1e9: resolved 100 (ratio 100 threeterm 0) | noisy/delta q05 med q95 max 6.535e1 4.883e2 1.051e3 1.179e3 | same-cell noise-free/delta 2.109e-55 2.109e-55 2.109e-55 2.109e-55 | own-cell noise-free/delta 2.442e-55 2.442e-55 2.442e-55 2.442e-55
+W3 Qd m 1e3: resolved 13 (ratio 13 threeterm 0) | noisy/delta q05 med q95 max 5.225e-1 6.913e-1 8.482e-1 8.763e-1 | same-cell noise-free/delta 1.915e-64 1.915e-64 1.915e-64 2.083e-64 | own-cell noise-free/delta 1.915e-64 1.915e-64 1.915e-64 1.915e-64
+W3 Qd m 1e4: resolved 100 (ratio 100 threeterm 0) | noisy/delta q05 med q95 max 5.336e-1 8.987e-1 1.328e0 1.671e0 | same-cell noise-free/delta 1.438e-63 1.438e-63 1.438e-63 1.660e-63 | own-cell noise-free/delta 1.438e-63 1.438e-63 1.438e-63 1.438e-63
+W3 Qd m 1e6: resolved 100 (ratio 100 threeterm 0) | noisy/delta q05 med q95 max 5.314e-1 8.993e-1 1.326e0 1.672e0 | same-cell noise-free/delta 1.302e-61 1.302e-61 1.782e-61 3.109e-61 | own-cell noise-free/delta 1.302e-61 1.302e-61 1.302e-61 1.302e-61
+W3 Qd m 1e9: resolved 100 (ratio 100 threeterm 0) | noisy/delta q05 med q95 max 5.314e-1 8.993e-1 1.326e0 1.672e0 | same-cell noise-free/delta 1.439e-58 1.439e-58 1.539e-58 3.690e-58 | own-cell noise-free/delta 1.439e-58 1.439e-58 1.439e-58 1.439e-58
+-- equation-error refit of the same cell, 30 seeds, grid of #191
+test dbg_equation_error_refit ... starts [0.2, 0.3, 0.4, 0.5, 0.6]
+W2 Qd m 1e9: 30 ratio-model degree-1 results | estimate on the ratio fit / delta q05 med q95 max 9.312e1 4.791e2 1.039e3 1.106e3 | on the equation-error refit of the same cell / delta 4.969e-1 9.419e-1 1.384e0 1.398e0 | first Some((72, 1))
+W3 Qd m 1e6: 28 ratio-model degree-1 results | estimate on the ratio fit / delta q05 med q95 max 6.602e-1 9.583e-1 1.411e0 1.672e0 | on the equation-error refit of the same cell / delta 6.639e-1 9.580e-1 1.411e0 1.673e0 | first Some((24, 1))
+W3 Qd m 1e9: 28 ratio-model degree-1 results | estimate on the ratio fit / delta q05 med q95 max 6.602e-1 9.583e-1 1.411e0 1.672e0 | on the equation-error refit of the same cell / delta 6.639e-1 9.580e-1 1.411e0 1.673e0 | first Some((24, 1))
+
+== the one confidently wrong result with the signal on: W3 quad-double m = 1e3 seed 83 (diag_qd/diag_seed83.log)
+test dbg_w3_qd_seed83 ... default: Real Ratio first 24 degree 1 | s: err 2.797e-2 bar 2.736e-2 (error over bar 1.02) | alpha: err 9.299e-1 bar 2.287e0 | |s| 0.972032 noise 3.292e-39
+grid 191: Real Ratio first 24 degree 1 | s: err 2.797e-2 bar 2.736e-2 (error over bar 1.02) | alpha: err 9.299e-1 bar 2.287e0 | |s| 0.972032 noise 3.292e-39
+legacy: Real Ratio first 24 degree 1 | s: err 2.797e-2 bar 1.904e-2 (error over bar 1.47) | alpha: err 9.299e-1 bar 2.182e0 | |s| 0.972032 noise 0.000e0
