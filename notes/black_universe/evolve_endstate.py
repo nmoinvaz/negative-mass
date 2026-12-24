@@ -10,6 +10,7 @@
     evolve_endstate.py record --raw=DIR                                             controls, then the tables and verdicts
     evolve_endstate.py gauge --raw=DIR [--mutate=pot101]                            what delta-hat of another h changes (no check)
     evolve_endstate.py xinterp --raw=DIR                                            M on matched rays, linear against cubic (design 8.6)
+    evolve_endstate.py reorder --raw=DIR                                            post hoc, gates nothing: the finest runs, one sum reordered
 
 DIR holds the extracted perturbations, rho*, and the recorded columns; a stored product is reused. #217's thresholds A*_h are read from
 --raw217=DIR (default ../../../negative-mass-raw/I217-mac/runs). evolve.py, evolve_potential.py, dn.py and planted_family.py are imported
@@ -18,6 +19,7 @@ unchanged. Exit status 1 when a check fails.
 import contextlib
 import copy
 import hashlib
+import inspect
 import json
 import math
 import os
@@ -1762,6 +1764,83 @@ def gauge():
              (c, 0.02, 1e-4, 0.01), (c, 0.01, 1e-4, 0.01) + kmut)
 
 
+# --------------------------------------------------------------------------------------------------------------------
+# post hoc, after R1 failed on the runs of record: the same march with one sum of the kernel taken in another order
+# --------------------------------------------------------------------------------------------------------------------
+def reordered_row_step():
+    """ev.row_step with E + (W - S) in place of (E + W) - S"""
+    source = inspect.getsource(ev.row_step.py_func)
+    source = source[source.index("def row_step"):]
+    line = "old[q, i + 1] + new[q, i] - old[q, i] + hh * g[q]"
+    assert source.count(line) == 2
+    space = dict(np=np, math=math, _F=ev._F)
+    exec(source.replace(line, "old[q, i + 1] + (new[q, i] - old[q, i]) + hh * g[q]"), space)
+    return nb.njit(space["row_step"])
+
+
+def march(kernel, c, h, dA, rho_t, kernel_mut=None):
+    """the slices of one case at a known rho*, with the given kernel; nothing is stored"""
+    data = case_data(c, h, dA)
+    prev, ev.row_step = ev.row_step, kernel
+    try:
+        return record(data, rho_t, SLICES, params(data.mem, kernel_mut))
+    finally:
+        ev.row_step = prev
+
+
+def band_text(values, spec):
+    return ", ".join("-" if v is None else format(v, spec) for v in values)
+
+
+def post_hoc_b(coarse, fine, again):
+    """option B, not R1: a band counts if the finer residual moved < 10 % when reordered; 2 bands at least, every ratio >= 3"""
+    moved = [abs(b2 / b - 1) for b, b2 in zip(fine, again)]
+    kept = [a / b if math.isfinite(a) and math.isfinite(b) and m < 0.1 else None for a, b, m in zip(coarse, fine, moved)]
+    used = [r for r in kept if r is not None]
+    return (f"residual moved by {band_text([None if math.isnan(m) else m for m in moved], '.0%')}; post hoc B, ratios where < 10 %: "
+            f"{band_text(kept, '.2f')} ({'pass' if len(used) >= 2 and min(used) >= 3.0 else 'FAIL'})")
+
+
+def reorder():
+    """R1's six finest pairs, the finer run reordered; a difference of two summation orders estimates the rounding and does not bound it"""
+    say("post hoc, gates nothing: R1's code, verdict and exit status are record's")
+    kernel, original = reordered_row_step(), ev.row_step
+    stored = {(c, h, dA): case(c, h, dA) for c in MEMBERS for h in FINE[c] for dA in DAS}
+    c, h, dA = -1.0, FINE[-1.0][1], 1e-5
+    again = march(original, c, h, dA, float(stored[c, h, dA]["rho_t"]))
+    now, was = (columns(out, SLICES) for out in (again, stored[c, h, dA]))
+    n = sum(int(np.sum(getattr(a, q) != getattr(b, q))) for a, b in zip(now, was) for q in ("r", "f", "phi", "rp", "rm"))
+    say(f"original order again, c = {c:g}, h = {h:g}, A - A* = {dA:g}: {n} of {5 * sum(len(b.r) for b in was)} values differ from the stored run")
+    below, total, worst_M, worst_r, worst_ulp = 0, 0, 0.0, 0.0, 0.0
+    for c in MEMBERS:
+        for dA in DAS:
+            hc, hf = FINE[c]
+            fine = stored[c, hf, dA]
+            out = march(kernel, c, hf, dA, float(fine["rho_t"]))
+            res = [constraint_bands(x, SLICES) for x in (stored[c, hc, dA], fine, out)]
+            ratios = [a / b if math.isfinite(a) and math.isfinite(b) else None for a, b in zip(res[0], res[1])]
+            below += sum(r is not None and r < 3.0 for r in ratios)
+            total += sum(r is not None for r in ratios)
+            say(f"c = {c:g}, A - A* = {dA:g}, h = {hf:g}: R1's ratios {band_text(ratios, '.2f')}; {post_hoc_b(*res)}")
+            dM, dr, cells, compared = [], 0.0, 0, 0
+            for a, b in zip(columns(fine, SLICES), columns(out, SLICES)):
+                ref = ref_equal_r(a, b)
+                ok = np.isfinite(ref)
+                dM.extend(np.abs(a.M[ok] / ref[ok] - 1))
+                dr = max(dr, abs(a.r_min / b.r_min - 1))
+                cells, compared = cells + len(ref), compared + int(ok.sum())
+            ulp = roundoff(fine)
+            worst_M, worst_r, worst_ulp = max(worst_M, max(dM)), max(worst_r, dr), max(worst_ulp, ulp)
+            say(f"   reordered against stored, three slices: M at equal r max {max(dM):.1e}, median {np.median(dM):.1e} ({compared} of {cells} "
+                f"cells); min r {dr:.1e}; R0's one-ulp value for the stored run {ulp:.1e}")
+    say(f"R1's ratios below 3: {below} of {total}")
+    say(f"over the six finest runs: M at equal r differs by at most {worst_M:.1e}, min r by {worst_r:.1e}; R0's one-ulp value is at most {worst_ulp:.1e}")
+    c, (hc, hf), dA = -1.5, FINE[-1.5], 1e-4
+    res = [constraint_bands(march(k, c, h, dA, float(stored[c, h, dA]["rho_t"]), "Vp_sign"), SLICES)
+           for k, h in ((original, hc), (original, hf), (kernel, hf))]
+    say(f"mutation Vp_sign, c = {c:g}, A - A* = {dA:g}: {post_hoc_b(*res)}")
+
+
 def main():
     global DEADLINE
     cmd = next((a for a in sys.argv[1:] if not a.startswith("--")), None)
@@ -1788,6 +1867,8 @@ def main():
         gauge()
     elif cmd == "xinterp":
         xinterp()
+    elif cmd == "reorder":
+        reorder()
     elif cmd == "record":
         controls()
         report()
