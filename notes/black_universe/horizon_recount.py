@@ -39,7 +39,7 @@ import stability as S          # noqa: E402  (unchanged)
 import cminus1_mode as C       # noqa: E402  (unchanged)
 sys.argv = _argv_keep
 
-RAW212 = os.path.expanduser("~/raw249/r/I212-rpi5/results")
+RAW212 = os.environ.get("RAW212", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../negative-mass-raw/I212-rpi5/results"))
 W_LO, W_HI = 0.01, 8.0
 RESULTS = []
 
