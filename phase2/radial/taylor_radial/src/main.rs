@@ -608,6 +608,7 @@ fn main() {
         "rmscan" => return end::cmd_rmscan(&a),
         "tailu" => return end::cmd_tailu(&a),
         "planted_eigen" => return eigen::cmd_planted_eigen(&a),
+        "eigen" => return eigen::cmd_eigen(&a),
         _ => {}
     }
     if cmd == "fold" {

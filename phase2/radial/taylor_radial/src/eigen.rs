@@ -670,3 +670,82 @@ pub fn cmd_planted_eigen(a: &crate::Args) {
         t0.elapsed().as_secs_f64()
     );
 }
+
+/// the eigenproblem on a star from a checkpoint, and the crate's D root on the same star
+pub fn cmd_eigen(a: &crate::Args) {
+    use crate::{family, roots};
+    let t0 = std::time::Instant::now();
+    let info = crate::ckpt::load(a.s("restart", "")).unwrap_or_else(|e| panic!("{e}"));
+    let cfg = info.cfg.clone();
+    let thr = (1.0 - info.omega.to_f64()).powi(2);
+    let mut star = crate::clone_info(&info);
+    star.converged = true;
+    let prep = family::prepare(&cfg, star, 0.0, 0.995 * thr).unwrap_or_else(|e| panic!("{e}"));
+    let rp = prep.radial::<DD>(NS, 1.232595164407831e-30);
+    let s_start = a.f("s0", 0.0) * a.f("s0mul", 1.0);
+    assert!(s_start > 0.0, "s0 is the start of sigma^2");
+    let n = prep.tab.x0.len();
+    let bnd = |p: usize| if p == 0 { prep.tab.x0[0] } else { prep.tab.x1[p - 1] };
+    let i_m0 = (0..=n).find(|&p| (bnd(p) - rp.r_m).abs() < 1e-9).expect("r_m is a table boundary");
+    let i_m = (i_m0 as i64 + a.f("mshift", 0.0) as i64) as usize;
+    let factor = if mutate::on("eigR") { 3.0 } else { a.f("rfar", 40.0) };
+    let kmin = family::kappa_min(prep.omega.to_f64(), s_start);
+    let r_want = (bnd(i_m) + factor / kmin).max(bnd(i_m) + 5.0);
+    let i_t = (i_m + 1..=n).find(|&p| bnd(p) >= r_want).unwrap_or(n);
+    let eq = EigenEq::new(&prep.tab, Left::Star { rs: cfg.rs, omega: prep.omega, a_over_alpha: rp.a_over_alpha }, bnd(i_m), true);
+    let o = BuildOpts { s0: DD::from_f64(s_start), i_m, i_t, tol_rel: a.f("tol", 1e-34), efolds: a.f("efolds", 6.0), kt: NS };
+    let mut b = match build(eq, &o) {
+        Ok(b) => b,
+        Err(e) => {
+            println!("{{\"cmd\":\"eigen\",\"alpha_c\":{},\"s0\":{s_start},\"error\":\"{e}\"}}", info.alpha_c.to_f64());
+            return;
+        }
+    };
+    let t_build = t0.elapsed().as_secs_f64();
+    let res = solve(&mut b, a.f("ntol", 1e-28), a.u("iters", 25));
+    let t_solve = t0.elapsed().as_secs_f64() - t_build;
+    let (s, spread) = sigma_lanes(&b);
+    let (conv, fn_s) = match &res {
+        Ok(r) => (r.converged, fnorm_json(r)),
+        Err(e) => (false, format!("\"{e}\"")),
+    };
+    let sig: Vec<String> = s.iter().map(|x| format!("\"{}\"", x.sci(32))).collect();
+    let spread_lanes = s.iter().map(|x| (*x - s[0]).to_f64().abs() / s[0].to_f64().abs()).fold(0.0f64, f64::max);
+    println!(
+        "{{\"cmd\":\"eigen\",\"alpha_c\":{},\"omega\":\"{}\",\"star_fnorm\":{:e},\"s0\":{s_start},\"r_m\":{},\"r_t\":{},\"table\":{n},\"i_m\":{i_m},\"i_t\":{i_t},\"K\":{},\"match\":{},\"steps\":{},\"unknowns\":{},\"growth_out\":{:.2},\"growth_in\":{:.2},\"null_ratio\":{:?},\"converged\":{conv},\"fnorm\":[{fn_s}],\"sigma2\":[{}],\"lane_spread\":{spread_lanes:.3e},\"s_spread\":{spread:.3e},\"build_s\":{t_build:.2},\"solve_s\":{t_solve:.2}}}",
+        info.alpha_c.to_f64(),
+        prep.omega.sci(30),
+        info.fnorm.last().unwrap(),
+        bnd(i_m),
+        bnd(i_t),
+        b.sh.k(),
+        b.sh.match_node,
+        b.steps,
+        b.sh.len(),
+        b.growth_out,
+        b.growth_in,
+        b.null_ratio,
+        sig.join(",")
+    );
+    if a.u("noD", 0) > 0 {
+        return;
+    }
+    let t1 = std::time::Instant::now();
+    let mut f = |s: DD| rp.d(s, rp.rfar(s.to_f64(), 40.0));
+    let (lo, hi) = (DD::from_f64(0.5 * s_start), DD::from_f64(1.5 * s_start));
+    let (flo, fhi) = (f(lo), f(hi));
+    if (flo.to_f64() < 0.0) == (fhi.to_f64() < 0.0) {
+        println!("{{\"cmd\":\"eigen_d\",\"error\":\"no sign change on [0.5 s0, 1.5 s0]\"}}");
+        return;
+    }
+    let r = roots::find::<DD>(&mut f, lo, hi, flo, fhi);
+    let rel = ((s[0] - r.x) / r.x).to_f64().abs();
+    println!(
+        "{{\"cmd\":\"eigen_d\",\"alpha_c\":{},\"s2\":\"{}\",\"evals\":{},\"fx\":{:e},\"rel_eigen_lane0\":{rel:.3e},\"wall_s\":{:.2}}}",
+        info.alpha_c.to_f64(),
+        r.x.sci(32),
+        r.evals,
+        r.fx.to_f64(),
+        t1.elapsed().as_secs_f64()
+    );
+}
