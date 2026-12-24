@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The end state on the A > A* side of #217's black universes (#241). Design and criteria: evolve_endstate.md.
 
-    evolve_endstate.py controls --raw=DIR [--only=S1,K0,K1,K2,K3,R0,R1,P1,P2,P3,P4,P5,V1]  the controls
+    evolve_endstate.py controls --raw=DIR [--only=S1,S2,K0,K1,K2,K3,R0,R1,P1,P2,P3,P4,P5,V1]  the controls
     evolve_endstate.py controls --raw=DIR --mutate=NAME                             the check that NAME must fail (exit 1)
     evolve_endstate.py planted --raw=DIR                                            the planted member column by column (design 8.4)
     evolve_endstate.py pilot --raw=DIR                                              c = -1, h = 0.0025, A - A* = 1e-4, at most 4 h
@@ -23,6 +23,7 @@ import math
 import os
 import sys
 import time
+import types
 
 import numba as nb
 import numpy as np
@@ -59,7 +60,7 @@ ORDER_H = {-1.0: 0.01}                        # a third h for the order of a ver
 ORDER = (2.0 ** 1.75, 2.0 ** 2.25)            # #39's band for the ratio of differences
 BANDS = ((0.0, 8.0), (8.0, 14.0), (14.0, 20.0), (20.0, 25.0))
 CONT_JUMP = 1.0                             # cont_jump: a jump of this times delta-hat(rho_h) behind rho_h
-MUTATIONS = dict(Kpot="S1", yext="K0", shift="K1", nolnk="K2", cont_jump="K3", gauge217="R0", Vp_sign="R1", pot101="P1", b1="P2", beta0="P3", match_x="P4", order1="P5", noguard="V1", unknown_inf="V1")
+MUTATIONS = dict(Kpot="S1", yext="K0", shift="K1", nolnk="K2", cont_jump="K3", gauge217="R0", Vp_sign="R1", pot101="P1", b1="P2", beta0="P3", match_x="P4", order1="P5", noguard="V1", unknown_inf="V1", seqbound="V1", mbK="S2", onepiece="S2", noclamp="S2")
 
 ARGS = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
 MUT = ARGS.get("mutate")
@@ -409,25 +410,15 @@ def largest(values):
     return math.nan if any(math.isnan(v) for v in values) else max(values)
 
 
-def minimax(M, base, g):
-    """min over p of max |M/(base + p g) - 1|, for M > 0; (inf, nan) when no p gives a value below 1, (unknown, nan) when no fit can be made"""
-    if not (len(M) and np.isfinite(M).all() and np.isfinite(base).all() and np.isfinite(g).all() and np.all(M > 0)):
-        return unknown(), math.nan
-
-    def fit(d):
-        lo, hi = M / (1 + d) - base, M / (1 - d) - base
-        pos, neg, zero = g > 0, g < 0, g == 0
-        if np.any(lo[zero] > 0) or np.any(hi[zero] < 0):
-            return None
-        a = max(np.max(lo[pos] / g[pos], initial=-np.inf), np.max(hi[neg] / g[neg], initial=-np.inf))
-        b = min(np.min(hi[pos] / g[pos], initial=np.inf), np.min(lo[neg] / g[neg], initial=np.inf))
-        return 0.5 * (a + b) if a <= b else None
-
+def least(fit, rtol=0.0):
+    """the smallest d < 1 at which fit(d) is not None, for a fit that stays feasible as d grows: (d, fit(d)), or (inf, nan) when there is none"""
     top = 1.0 - 1e-12
     if fit(top) is None:
         return math.inf, math.nan
     lo, hi = 0.0, top
     for _ in range(100):
+        if hi - lo <= rtol * hi:
+            break
         mid = 0.5 * (lo + hi)
         if fit(mid) is None:
             lo = mid
@@ -436,10 +427,99 @@ def minimax(M, base, g):
     return hi, fit(hi)
 
 
+def p_range(M, base, g, d):
+    """the ends of the interval of p with |M/(base + p g) - 1| <= d at every cell, M > 0; empty when the first is above the second"""
+    lo, hi = M / (1 + d) - base, M / (1 - d) - base
+    pos, neg, zero = g > 0, g < 0, g == 0
+    if np.any(lo[zero] > 0) or np.any(hi[zero] < 0):
+        return math.inf, -math.inf
+    return (max(np.max(lo[pos] / g[pos], initial=-np.inf), np.max(hi[neg] / g[neg], initial=-np.inf)),
+            min(np.min(hi[pos] / g[pos], initial=np.inf), np.min(lo[neg] / g[neg], initial=np.inf)))
+
+
+def minimax(M, base, g):
+    """min over p of max |M/(base + p g) - 1|, for M > 0; (inf, nan) when no p gives a value below 1, (unknown, nan) when no fit can be made"""
+    if not (len(M) and np.isfinite(M).all() and np.isfinite(base).all() and np.isfinite(g).all() and np.all(M > 0)):
+        return unknown(), math.nan
+
+    def fit(d):
+        a, b = p_range(M, base, g, d)
+        return 0.5 * (a + b) if a <= b else None
+
+    return least(fit)
+
+
+def psi(t):
+    return np.arccos(t) + 2 * t * np.sqrt(1 - t * t)
+
+
+def f_b(c, r, s, t):
+    """2 M/r of the family with throat b at radius r on side s, for t = b/r <= 1:
+    t^2 - c r^2 (1 - t^2) (1 - (2 s/pi)(arccos t + t sqrt(1 - t^2)))"""
+    if mut("mbK"):
+        s = -s
+    w = np.sqrt(np.maximum(1 - t * t, 0))
+    small = t ** 3 * (2 / 3 + t * t * (1 / 5 + t * t * (3 / 28 + t * t * 5 / 72)))      # arcsin t - t w cancels near 0
+    q = np.where(s > 0, (2 / math.pi) * np.where(t < 0.02, small, np.arcsin(t) - t * w), 1 + (2 / math.pi) * (np.arccos(t) + t * w))
+    return t * t - c * r * r * w * w * q
+
+
 def m_b(mem, r, side, b):
-    """[BF06]'s family with throat b: r = b sqrt(1 + rho^2), F = A + 1/b^2 - 1"""
-    rho = side * np.sqrt(np.maximum((r / b) ** 2 - 1, 0))
-    return 0.5 * r * (1 - (mem.A(rho) + 1 / b ** 2 - 1) * b * b * rho * rho / (1 + rho * rho))
+    """[BF06]'s family with throat b: r = b sqrt(1 + rho^2), F = A + 1/b^2 - 1; r/2 for r below b"""
+    return 0.5 * r * f_b(mem.c, r, side, np.minimum(b / r, 1.0))
+
+
+def halve(below, lo, hi):
+    """by bisection, cell by cell, where below(t) turns from True to False in [lo, hi]"""
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        low = below(mid)
+        lo, hi = np.where(low, mid, lo), np.where(low, hi, mid)
+    return 0.5 * (lo + hi)
+
+
+def pieces(c, r, s):
+    """per cell, the ends in t = b/r of at most three pieces of (0, 1] on which f_b is monotone. d f_b/dt = 2 t g(t) with
+    g = 1 + c r^2 (1 - (2 s/pi) psi(t)), and psi rises to t = 1/2 and falls after it: g has at most one root on each side"""
+    def g(t):
+        return 1 + c * r * r * (1 - (2 * s / math.pi) * psi(t))
+
+    zero, half, one = np.zeros_like(r), np.full_like(r, 0.5), np.ones_like(r)
+    roots = []
+    for lo, hi in ((zero, half), (half, one)):
+        up = g(lo) < 0
+        roots.append(np.where(g(lo) * g(hi) < 0, halve(lambda t: (g(t) < 0) == up, lo, hi), hi))
+    if mut("onepiece"):
+        roots = [one, one]
+    return [zero, roots[0], roots[1], one]
+
+
+def common_b(c, r, s, ends, ylo, yhi):
+    """a b at which ylo <= f_b <= yhi at every cell, or None: each cell's b form at most one interval per monotone piece, and one from r on,
+    where f_b = 1"""
+    starts, stops = [], []
+    for p, q in zip(ends[:-1], ends[1:]):
+        sign = np.where(f_b(c, r, s, q) >= f_b(c, r, s, p), 1.0, -1.0)
+        lo, hi = np.where(sign > 0, ylo, -yhi), np.where(sign > 0, yhi, -ylo)
+        at_p, at_q = sign * f_b(c, r, s, p), sign * f_b(c, r, s, q)
+        meets = (at_q >= lo) & (at_p <= hi)
+        a = np.where(at_p >= lo, p, halve(lambda t: sign * f_b(c, r, s, t) < lo, p, q))
+        b = np.where(at_q <= hi, q, halve(lambda t: sign * f_b(c, r, s, t) <= hi, p, q))
+        keep = meets & (b > a)
+        starts.append((r * a)[keep])
+        stops.append((r * b)[keep])
+    above = (ylo <= 1) & (yhi >= 1) & (not mut("noclamp"))
+    starts.append(r[above])
+    stops.append(np.full(int(above.sum()), np.inf))
+    starts, stops = np.concatenate(starts), np.concatenate(stops)
+    pos = np.concatenate([stops, starts])
+    step = np.concatenate([np.full(len(stops), -1), np.full(len(starts), 1)])
+    order = np.lexsort((step, pos))
+    hit = np.flatnonzero(np.cumsum(step[order]) == len(r))
+    if not len(hit):
+        return None
+    a, b = pos[order][hit[0]], pos[order][hit[0] + 1]
+    return 0.5 * (a + b) if math.isfinite(b) else a
 
 
 def rel(M, ref):
@@ -457,13 +537,13 @@ def rel(M, ref):
 
 
 def fit_b(mem, col):
-    from scipy.optimize import minimize_scalar
-    grid = np.unique(np.concatenate([np.geomspace(0.3, max(3.0, 1.5 * col.r_min), 400), [col.r_min, 1.0]]))
-    vals = [rel(col.M, m_b(mem, col.r, col.side, b)) for b in grid]
-    k = int(np.argmin(vals))
-    res = minimize_scalar(lambda b: rel(col.M, m_b(mem, col.r, col.side, b)), bounds=(grid[max(k - 1, 0)], grid[min(k + 1, len(grid) - 1)]),
-                          method="bounded", options=dict(xatol=1e-11))
-    return (float(res.fun), float(res.x)) if res.fun < vals[k] else (vals[k], float(grid[k]))
+    """min over every b > 0 of max |M/M_b - 1|, exact to 1e-9 of the value: (value, b); (inf, nan) when no b gives a value below 1,
+    (unknown, nan) when no fit can be made"""
+    M, r, s = col.M, col.r, col.side
+    if not (len(M) and np.isfinite(M).all() and np.isfinite(r).all() and np.all(M > 0) and np.all(r > 0)):
+        return unknown(), math.nan
+    ends = pieces(mem.c, r, s)
+    return least(lambda d: common_b(mem.c, r, s, ends, 2 * M / (r * (1 + d)), 2 * M / (r * (1 - d))), rtol=1e-9)
 
 
 def m_269(mem, r, side, lam, L):
@@ -485,34 +565,47 @@ def fit_lam(cols, L, K):
         b = np.min(((x / (1 - d)) ** 2 - L) / e)
         return 0.5 * (a + b) if a <= b else None
 
-    top = 1.0 - 1e-12
-    if interval(top) is None:
-        return math.inf, math.nan
-    lo, hi = 0.0, top
-    for _ in range(100):
-        mid = 0.5 * (lo + hi)
-        if interval(mid) is None:
-            lo = mid
-        else:
-            hi = mid
-    return hi, interval(hi)
+    return least(interval)
+
+
+def fit_joint(M, base, g, cols, K):
+    """min over (L, beta) of the larger of max |M/(base + L g) - 1| and max |min r/sqrt(L + beta e^{K v}) - 1|, exact: at a value d the M allow an
+    interval of L, and with beta eliminated each pair of columns allows a half line. (value, L)"""
+    x = np.array([c.r_min for c in cols])
+    e = np.exp(K * SQ2 * np.array([c.xp for c in cols]))
+    if not (cols and len(M) and all(np.isfinite(v).all() for v in (x, e, M, base, g)) and np.all(M > 0)):
+        return unknown(), math.nan
+    de = e[:, None] - e[None, :]
+
+    def fit(d):
+        a, b = p_range(M, base, g, d)
+        rhs = e[:, None] * ((x / (1 - d)) ** 2)[None, :] - ((x / (1 + d)) ** 2)[:, None] * e[None, :]      # L (e_i - e_j) <= rhs_ij
+        if np.any(rhs[de == 0] < 0):
+            return None
+        a = max(a, np.max(rhs[de < 0] / de[de < 0], initial=-np.inf))
+        b = min(b, np.min(rhs[de > 0] / de[de > 0], initial=np.inf))
+        return 0.5 * (a + b) if a <= b else None
+
+    return least(fit)
 
 
 def fit_K(cols, L):
-    """K and beta both free: a scan of K over (1e-4, 3), then a bounded search between the best point's neighbors: (max relative error, K)"""
+    """K and beta both free, reported beside the rule: a scan of K over (1e-4, 3), then a bounded search between the best point's neighbors:
+    (max relative error, K); (unknown, nan) when the scan finds no value below 1"""
     from scipy.optimize import minimize_scalar
     grid = np.geomspace(1e-4, 3.0, 300)
     vals = [fit_lam(cols, L, K)[0] for K in grid]
     j = int(np.argmin(vals))
     if not math.isfinite(vals[j]):
-        return vals[j], math.nan
+        return unknown(), math.nan
     res = minimize_scalar(lambda K: min(fit_lam(cols, L, K)[0], 2.0), bounds=(grid[max(j - 1, 0)], grid[min(j + 1, len(grid) - 1)]),
                           method="bounded", options=dict(xatol=1e-10))
     return (float(res.fun), float(res.x)) if res.fun < vals[j] else (vals[j], float(grid[j]))
 
 
 def fit_269(mem, slices, recorded):
-    """L from M on the slices (one value), beta from min r on the recorded columns; per slice (dM, dphi, dmin r)"""
+    """L from M on the slices (one value), beta from min r on the recorded columns; per slice (dM, dphi, dmin r). low: the least the largest of
+    them can be over every (L, beta)"""
     M = np.concatenate([c.M for c in slices])
     base = np.concatenate([m_269(mem, c.r, c.side, c.r_min, 0.0) for c in slices])
     g = np.concatenate([m_269(mem, c.r, c.side, c.r_min, 1.0) for c in slices]) - base
@@ -530,11 +623,12 @@ def fit_269(mem, slices, recorded):
         lam2 = L + beta * math.exp(mem.K * SQ2 * c.xp) if math.isfinite(beta) else math.nan
         dr = math.nan if math.isnan(lam2) else abs(c.r_min / math.sqrt(lam2) - 1) if lam2 > 0 else math.inf
         per.append((dM, dphi, dr))
-    return dict(L=L, beta=beta, dM_all=dM_all, dlam=dlam, per=per, n=len(recorded))
+    low = largest([fit_joint(M, base, g, recorded, mem.K)[0]] + [p[1] for p in per])
+    return dict(L=L, beta=beta, dM_all=dM_all, dlam=dlam, per=per, low=low, n=len(recorded))
 
 
 def candidates(mem, slices, recorded):
-    """per slice: {candidate: (max relative difference, its free constant)}"""
+    """per slice: {candidate: (max relative difference, its free constant, the least that difference can be over its constants)}"""
     f269 = fit_269(mem, slices, recorded)
     out = []
     for n, c in enumerate(slices):
@@ -545,7 +639,8 @@ def candidates(mem, slices, recorded):
         parts269 = [f269["dlam"]] + [v for p in f269["per"] for v in p[:2]]
         if not math.isfinite(f269["dM_all"]):      # no L was fitted
             parts269.append(f269["dM_all"])
-        d["#269"] = (largest(parts269), f269["L"])
+        d = {k: (v, p, v) for k, (v, p) in d.items()}      # these fits are exact minima
+        d["#269"] = (largest(parts269), f269["L"], f269["low"])
         out.append(d)
     return out, f269
 
@@ -827,6 +922,70 @@ def check_S1():
           f"factorization {float(worst_f):.1e}; " + ", ".join(f"{k} {v:.1e}" for k, v in worst.items()))
 
 
+def direct_m(c, r, s, b):
+    """m_b through A(rho) at 50 digits"""
+    import mpmath as mp
+    with mp.workdps(50):
+        c, r, b = mp.mpf(c), mp.mpf(r), mp.mpf(b)
+        rho = s * mp.sqrt((r / b) ** 2 - 1)
+        A = 1 + c * (rho ** 2 + 1) - 2 * c / mp.pi * (rho + (rho ** 2 + 1) * mp.atan(rho))
+        return float(r / 2 * (1 - (A + 1 / b ** 2 - 1) * b * b * rho * rho / (1 + rho * rho)))
+
+
+def planted_b(mem, b):
+    """cells of the family with throat b on both sides, from b (1 + 1e-6) to 37 b"""
+    r = np.tile(b * (1 + np.linspace(0.001, 6.0, 40) ** 2), 2)
+    s = np.repeat([1.0, -1.0], 40)
+    return types.SimpleNamespace(M=np.array([direct_m(mem.c, x, y, b) for x, y in zip(r, s)]), r=r, side=s)
+
+
+def check_S2():
+    import sympy as sp
+    t, c, r, u = sp.symbols("t c r u", positive=True)
+    psi = sp.acos(t) + 2 * t * sp.sqrt(1 - t ** 2)
+    zeros = []
+    for s in (1, -1):
+        rho = s * sp.tan(u)
+        A = 1 + c * (rho ** 2 + 1) - 2 * c / sp.pi * (rho + (rho ** 2 + 1) * s * u)                 # atan(rho) = s u
+        b = r * sp.cos(u)
+        direct = 1 - (A + 1 / b ** 2 - 1) * b ** 2 * rho ** 2 / (1 + rho ** 2)
+        closed = sp.cos(u) ** 2 - c * r ** 2 * (1 - sp.cos(u) ** 2) * (1 - 2 * s / sp.pi * (u + sp.cos(u) * sp.sin(u)))
+        F = t ** 2 - c * r ** 2 * (1 - t ** 2) * (1 - 2 * s / sp.pi * (sp.acos(t) + t * sp.sqrt(1 - t ** 2)))
+        zeros += [(direct - closed, u), (sp.diff(F, t) - 2 * t * (1 + c * r ** 2 * (1 - 2 * s / sp.pi * psi)), t)]
+    zeros.append((sp.diff(psi, t) - (1 - 4 * t ** 2) / sp.sqrt(1 - t ** 2), t))
+    worst_s = max(float(abs(e.evalf(50, subs={c: sp.Rational(-3, 2), r: sp.Rational(7, 2), v: x})))
+                  for e, v in zeros for x in (sp.Rational(1, 7), sp.Rational(2, 3), sp.Rational(9, 10)))
+
+    worst_n = 0.0
+    for cc in (-1.5, -1.0):
+        for bb in (0.3, 1.0, 9.3):
+            for ratio in (1.001, 1.5, 2.0, 49.0, 51.0, 1e3, 6e4):
+                for s in (1.0, -1.0):
+                    x = bb * ratio
+                    worst_n = max(worst_n, abs(float(m_b(ep.Member(cc), np.array([x]), np.array([s]), bb)[0]) / direct_m(cc, x, s, bb) - 1))
+
+    mem, notes, ok = ep.Member(-1.5), [], True
+    for b in (1.2, 7.0):
+        d, got = fit_b(mem, planted_b(mem, b))
+        ok &= d <= 1e-8 and abs(got / b - 1) <= 1e-6
+        notes.append(f"planted b = {b:g}: d = {d:.1e} at b = {got:.6f}")
+    col = planted_b(mem, 1.2)
+    below = 1.2 * (1 - 1e-4)
+    col.M, col.r, col.side = np.append(col.M, below / 2), np.append(col.r, below), np.append(col.side, 1.0)
+    d, got = fit_b(mem, col)
+    ok &= d <= 1e-8 and abs(got / 1.2 - 1) <= 1e-6
+    notes.append(f"with a cell below the throat: d = {d:.1e} at b = {got:.6f}")
+    col = planted_b(mem, 1.2)
+    col.M = col.M * (1 + 0.02 * np.sin(7.0 * np.arange(len(col.M))))
+    d, got = fit_b(mem, col)
+    sample = min(rel(col.M, m_b(mem, col.r, col.side, x)) for x in np.geomspace(0.05, 2 * col.r.max(), 4000))
+    ok &= sample - 1e-2 <= d <= sample + 1e-9 and abs(rel(col.M, m_b(mem, col.r, col.side, got)) / d - 1) <= 1e-6
+    notes.append(f"cells off the family by 2 %: d = {d:.6e} at b = {got:.6f}, the least of 4000 sampled b {sample:.6e}")
+    check("S2", "the family's M in t = b/r is the form through A(rho), with the derivative and the pieces the fit uses (checked symbolically, "
+          "evaluated at 50 digits); the fit returns a planted b and is never above a sampled b", worst_s < 1e-40 and worst_n <= 1e-12 and ok,
+          f"identities {worst_s:.1e}; float form against 50 digits {worst_n:.1e}; " + "; ".join(notes))
+
+
 def check_K0():
     notes, same = [], True
     for c in MEMBERS:
@@ -1092,8 +1251,9 @@ def check_P3():
         free = fit_K(cols, fit["L"])[1]
         dr, dM = static_test(cols)
         ok &= max(lam) <= TOL and largest(v for p in fit["per"] for v in p) <= TOL and fit["dlam"] <= TOL and (dr > TOL or dM > TOL)
+        ok &= fit["low"] <= largest([fit["dlam"]] + [v for p in fit["per"] for v in p[:2]]) + 1e-12
         notes.append(f"h = {h:g}: min r against lambda {max(lam):.1e}; L = {fit['L']:.6f}, beta = {fit['beta']:.6f}; "
-                     + ", ".join(f"(M {a:.1e}, phi {b:.1e}, min r {c:.1e})" for a, b, c in fit["per"]) + f"; static min r {dr:.1e}, M {dM:.1e}; K free {free:.5f} against {mem.K:.5f}")
+                     + ", ".join(f"(M {a:.1e}, phi {b:.1e}, min r {c:.1e})" for a, b, c in fit["per"]) + f"; static min r {dr:.1e}, M {dM:.1e}; K free {free:.5f} against {mem.K:.5f}; joint bound {fit['low']:.1e}")
     good, note = between_h((0.01, 0.005), both[0.01], recs[0.005], 3.0)
     ok &= good
     notes.append(note)
@@ -1258,8 +1418,8 @@ def tenth(h_diff, d):
 
 
 def row_verdict(met, left, other, hd):
-    """(best candidate, its d, verdict) of one row. left and other: {candidate: (d, constant)} of the finest run and of h_c; hd: the h difference
-    of M; met: whether the row's cells pass the order check."""
+    """(best candidate, its d, verdict) of one row. left and other: {candidate: (d, constant, lower bound of d over its constants)} of the finest
+    run and of h_c; hd: the h difference of M; met: whether the row's cells pass the order check. A match rests on d, a non-match on the bounds."""
     if not left:
         return "-", math.nan, "undecided"
     best = min(left, key=lambda k: left[k][0])
@@ -1268,7 +1428,9 @@ def row_verdict(met, left, other, hd):
     if met and matched and hd <= TOL:
         best = min(matched, key=lambda k: left[k][0])
         return best, left[best][0], "match"
-    if met and value > TOL and tenth(hd, value):
+    bound = {k: v[0 if mut("seqbound") else 2] for k, v in left.items()}
+    low = math.nan if any(math.isnan(v) for v in bound.values()) else min(bound.values())
+    if met and not math.isnan(value) and low > TOL and tenth(hd, low):
         return best, value, "shown not to match"
     return best, value, "undecided"
 
@@ -1284,7 +1446,7 @@ def check_V1():
     inf, nan, ok_d, small, far = math.inf, math.nan, 5e-4, 1e-5, 0.5
 
     def row(hd, *ds):
-        left = {f"candidate {n}": (d, 1.0) for n, d in enumerate(ds)}
+        left = {f"candidate {n}": (d[0], 1.0, d[1]) if isinstance(d, tuple) else (d, 1.0, d) for n, d in enumerate(ds)}
         return row_verdict(True, left, left, hd)[2]
 
     def static(d, *hds):
@@ -1297,7 +1459,8 @@ def check_V1():
              ("static: d inf, h differences inf", static(inf, inf, inf), "not shown"), ("static: d nan", static(nan, small), "not shown"),
              ("static: one h difference nan", static(far, nan, small), "not shown"), ("static: h difference inf", static(far, inf), "not shown"),
              ("d far, h difference small", row(small, far), "shown not to match"), ("d inf, h difference small", row(small, inf), "shown not to match"),
-             ("d within TOL, h difference small", row(small, ok_d), "match"), ("static: d far, h differences small", static(far, small, small), "none")]
+             ("d within TOL, h difference small", row(small, ok_d), "match"), ("static: d far, h differences small", static(far, small, small), "none"),
+             ("d far, lower bound within TOL", row(small, (far, ok_d)), "undecided"), ("d inf, lower bound far", row(small, (inf, far)), "shown not to match")]
 
     def ray(want, r, q):
         """a column with f = 0, r- = 1 and r+ = q, so M = r (1 + 2 q) / 2"""
@@ -1314,6 +1477,10 @@ def check_V1():
     good, bad = ray(1.0, dip, 0.1), ray(1.0, dip, -1.0)
     source("rel: candidate value 0", rel(pair, np.array([1.0, 0.0])), True)
     source("minimax: no parameter below 1", minimax(pair, zero, np.array([1.0, -1.0]))[0], True)
+    mem = ep.Member(-1.0)
+    source("fit_b: no b below 1", fit_b(mem, ray(1.0, dip, 1e40))[0], True)
+    two = [ray(0.0, dip, 0.1), ray(100.0, dip, 0.1)]
+    source("fit_joint: no L below 1", fit_joint(np.array([1.0, 1e15]), zero, pair, two, 0.5)[0], True)
     source("fit_lam: no beta below 1", fit_lam([ray(0.0, dip, 0.1), ray(100.0, dip, 0.1)], 0.0, 0.5)[0], True)
     source("rel: quotient overflows", rel(np.array([1e300]), np.array([1e-300])), False)
     source("rel: candidate value not finite", rel(pair, np.array([1.0, math.inf])), False)
@@ -1321,6 +1488,11 @@ def check_V1():
     source("minimax: M <= 0, no fit", minimax(np.array([-1.0, 1.0]), zero, pair)[0], False)
     source("minimax: base not finite", minimax(pair, np.array([math.nan, 0.0]), pair)[0], False)
     source("fit_lam: no column", fit_lam([], 0.0, 0.5)[0], False)
+    source("fit_b: M <= 0, no fit", fit_b(mem, bad)[0], False)
+    source("fit_joint: no column", fit_joint(pair, zero, pair, [], 0.5)[0], False)
+    thin = [ray(0.0, dip, 0.1), ray(100.0, dip, 0.1)]
+    thin[0].r_min = 1e-13
+    source("fit_K: the scan finds no K", fit_K(thin, 1.0)[0], False)
     lost = ray(0.0, dip, 0.1)
     lost.r_min = math.nan
     source("fit_lam: min r not finite", fit_lam([lost], 0.0, 0.5)[0], False)
@@ -1329,7 +1501,6 @@ def check_V1():
     source("match: no ray found", match([good], lambda xs: dict(
         cols=np.array([[dip if abs(x - 1.0) < 0.1 else rising, 0 * dip, 0 * dip, 0.1 + 0 * dip, 1 + 0 * dip] for x in xs]),
         want=list(xs), xp=list(xs), h=0.1), 2.0)[0]["dM"], False)
-    mem = ep.Member(-1.0)
     broken = ray(1.0, dip, 0.1)
     broken.phi = np.where(np.arange(len(dip)) == 0, math.inf, 0.0)
     source("#269: phi not finite", candidates(mem, [broken], [good])[0][0]["#269"][0], False)
@@ -1337,6 +1508,12 @@ def check_V1():
     source("#269: no column with a minimum", candidates(mem, [good], [])[0][0]["#269"][0], False)
     dM = static_test([good, bad])[1]
     cases.append(("static: no reference, M <= 0", static(dM, small), "not shown"))
+    for col in two:
+        col.r_min = 2.0
+    joint, seq = fit_joint(pair, zero, pair, two, 0.5)[0], fit_lam(two, 1.0, 0.5)[0]
+    # min over L of max(1 - 1/L, 2/sqrt L - 1) = 2 sqrt 3 - 3, while the L fitted to M = 1 alone is 1
+    cases.append(("#269: the joint bound with a known answer", f"{joint:.9f}", f"{2 * math.sqrt(3) - 3:.9f}"))
+    cases.append(("#269: L then beta is above it", seq > 0.99, True))
 
     wrong = [f"{name}: {got}, not {want}" for name, got, want in cases if got != want]
     check("V1", "planted d and h differences through the verdict rules: a nan in either, or an inf h difference, shows neither a match "
@@ -1344,7 +1521,7 @@ def check_V1():
           f"{len(cases)} cases; " + ("all as planted" if not wrong else "; ".join(wrong)))
 
 
-CHECKS = dict(S1=check_S1, K0=check_K0, K1=check_K1, K2=check_K2, K3=check_K3, R0=check_R0, R1=check_R1, P1=check_P1, P2=check_P2, P3=check_P3, P4=check_P4,
+CHECKS = dict(S1=check_S1, S2=check_S2, K0=check_K0, K1=check_K1, K2=check_K2, K3=check_K3, R0=check_R0, R1=check_R1, P1=check_P1, P2=check_P2, P3=check_P3, P4=check_P4,
               P5=check_P5, V1=check_V1)
 
 
@@ -1360,11 +1537,12 @@ def verdicts(c, dA, outs):
         rec = [col for col in rec if col.inner]
         say(f"  h = {h:g}: #269 fit L = {f269['L']:.6g} (M over the slices {fmt(f269['dM_all'])}), "
             + (f"beta = {f269['beta']:.6g} (min r over {len(rec)} columns {fmt(f269['dlam'])})" if math.isfinite(f269["beta"])
-               else f"no beta brings the min r error below 1 on {len(rec)} columns"))
+               else f"no beta at this L brings the min r error below 1 on {len(rec)} columns")
+            + f"; over every L and beta the largest difference is at least {'1' if math.isinf(f269['low']) else fmt(f269['low'])}")
         for label, cs in (("slices", sl), ("all columns", rec)):
             err, K = fit_K(cs, f269["L"])
             say(f"    with K free on {label}: " + (f"K = {K:.5f} against -2c/pi = {mem.K:.5f}, min r {fmt(err)}"
-                                                if math.isfinite(err) else "no K and beta bring the min r error below 1" if math.isinf(err) else "not fitted"))
+                                                if math.isfinite(err) else "the scan found no K with a min r error below 1"))
         for col, d, (dM, dphi, dr) in zip(sl, cand, f269["per"]):
             say(f"    x+ = {col.want:g}: " + ", ".join(f"{k} {fmt(v[0])} ({v[1]:.6g})" for k, v in d.items())
                 + f"; #269 parts M {fmt(dM)}, phi {fmt(dphi)}, min r {fmt(dr)}")

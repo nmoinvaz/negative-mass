@@ -329,8 +329,9 @@ had started.
 | source | value |
 |---|---|
 | a candidate's M is 0 where the run's is not | ∞ |
-| no parameter of a candidate brings its error in M below 1 (an exact feasibility test, not a solver) | ∞ |
-| no β brings #269's error in min r below 1 (the same test) | ∞ |
+| no constant of a candidate brings its error in M below 1 (the exact tests below) | ∞ |
+| no β at the fitted L, or no (L, β), brings #269's error below 1 (the exact tests below) | ∞ |
+| the scan with K free finds no K with a min r error below 1 (printed only, in no verdict) | NaN |
 | the quotient of the two M overflows | NaN |
 | a value of M in the candidate or the other run is not finite | NaN |
 | 0/0 | NaN |
@@ -340,9 +341,44 @@ had started.
 | #269: φ is not finite | NaN |
 | no matched ray (no bracket) | NaN |
 
+**Exact tests** (coordinator's ruling: ∞ is defined only where a test is exact on the whole interval of the constant). At
+a value d each cell allows its candidate M ∈ [M/(1+d), M/(1−d)]. The least d is found by bisection on whether one constant
+serves every cell, which can only start to hold as d grows. No verdict rests on a sampled scan or an optimizer.
+
+| candidate | constant, interval | why the test at a value d is exact |
+|---|---|---|
+| Schwarzschild | M₀ ∈ ℝ | each cell allows an interval of M₀; their intersection, in closed form |
+| Schwarzschild–de Sitter | M₀ ∈ ℝ | the same, with M = −cr³ + M₀ |
+| family b | b > 0 | monotone pieces, below |
+| #269, L | L ∈ ℝ | M₂₆₉ is affine in L; closed form |
+| #269, β at that L | β ∈ ℝ | each column allows an interval of β, closed form: its min r within d of √(L + β e^(Kv)) |
+| #269, L and β together | ℝ² | β is eliminated: each pair of columns allows L a half line, intersected with M's interval |
+
+- **Family b.** With t = b/r and s the side, 2M_b/r = F(t) = t² − cr²(1 − t²)(1 − (2s/π)(arccos t + t√(1−t²))) for t ≤ 1,
+  and F = 1 for t ≥ 1 (cells below b take M = r/2, as in the code since the design). F′ = 2t g with
+  g = 1 + cr²(1 − (2s/π)ψ) and ψ = arccos t + 2t√(1−t²). ψ rises to t = 1/2 and falls after it, so g has at most one
+  root on each half, and F is monotone on at most three pieces of (0, 1]. A cell so allows at most one interval of b per
+  piece, found by bisection, and [r, ∞) when F = 1 is allowed. A sweep over the intervals' ends finds a common b.
+- **b above the smallest r** is allowed by that definition: P1 at c = −1, x⁺ = 8 has b = 1.000346. The output prints b. A
+  b above a column's smallest r by more than 1e-3 is not a member on all its cells.
+- **Family b before this** came from a scan of b up to max(3, 1.5 min r) and a local search, which the ruling does not
+  accept. It fed every "shown not" row, not only those with d = ∞.
+- **#269 before this** took L from M, then β from min r (§4). That d is at least the least over (L, β), so it cannot carry
+  "shown not". A match still needs it ≤ 1e-3. "Shown not" now needs every candidate's least d > 1e-3, which for #269 is
+  the larger of the joint test and the φ difference (φ uses no constant), and the h difference ≤ that least d/10.
+- **K free** (§4, beside the rule) is a scan over K ∈ (1e-4, 3) and a local search. It enters no verdict, and is NaN
+  where the scan finds no K.
+
 | id | check | pass | mutation that must fire it |
 |---|---|---|---|
-| V1 | 32 cases through the row rule and the static-solutions rule that `verdicts()` uses: planted pairs of d and h difference, and each source above | neither match nor non-match on a NaN in either or an infinite h difference; a small h difference gives *match*, *shown not* (a defined d = ∞ included) and "none"; a source gives ∞ or NaN as listed | `noguard` (the d/10 rule without its finite guard); `unknown_inf` (the NaN sources give ∞) |
+| V1 | 41 cases through the row rule and the static-solutions rule that `verdicts()` uses: planted pairs of d and h difference, and each source above | neither match nor non-match on a NaN in either or an infinite h difference; a small h difference gives *match*, *shown not* (a defined d = ∞ included) and "none"; a source gives ∞ or NaN as listed | `noguard` (the d/10 rule without its finite guard); `unknown_inf` (the NaN sources give ∞); `seqbound` (#269's §4 d used as its least) |
+| S2 | family b's F(t) against the form through A(ρ) (sympy; and floats against 50 digits, r/b up to 6e4); the fit on planted cells | identities hold; floats within 1e-12; planted b = 1.2 and 7 returned, also with a cell below the throat; on cells off the family d is not above any of 4000 sampled b | `mbK` (the sign of the side), `onepiece` (F taken as monotone), `noclamp` (no [r, ∞) interval) |
+
+**Results of the exact tests** (raw `I241-rpi5/logs/controls_exact_*.log`). S2, V1 and P3 pass, and `mbK`, `onepiece`,
+`noclamp`, `noguard`, `unknown_inf` and `seqbound` each fail their check. P1 passes with the b of the run before; one d
+moves from 3.8e-6 to 3.7e-6. P3's joint bound is 6.6e-4 at h = 0.01 and 1.7e-4 at h = 0.005. On stored development
+columns (`dev/dev46_exact_vs_scan.out`) the exact d equals the scan's to 6 digits at the four slices where the scan gave
+d < 1. At c = −1, x⁺ = 80 and 119.5, the scan's 1.09 and 2.11 are now ∞.
 
 **Results under 8.6.** P5 passes (raw `I241-rpi5/logs/controls_p5_86.log`): 96.7 % and 97.0 % of the partnered cells in
 band, medians 3.9985 and 3.9936. `order1` fails it (`controls_p5_86_order1.log`). The finest-h difference of M is 7.9e-6
