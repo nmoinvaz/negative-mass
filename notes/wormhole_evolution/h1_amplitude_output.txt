@@ -1,0 +1,110 @@
+h1_amplitude.py all: mutation None, numpy 2.5.4, 2026-12-24 09:49:01
+[pass] S1: (E3) is the conservation law d_+(r^n phi_-) + d_-(r^n phi_+) = 0, and with r^n = u + v it is phi_uv + (phi_u + phi_v)/(2(u+v)) = 0  (n = 2..6; failing n: [])
+[pass] S2: phi = A arcsin((u-v)/(u+v)) solves the wedge equation for A free, and its flux potential is F = 2A sqrt(uv) (F_u = S phi_u, F_v = -S phi_v)  (residuals 0, 0, 0)
+[pass] S3: the circle average <F(X + T cos a)> solves phi_XX = phi_TT + phi_T/T (F = s^m, m = 0..8), and <sign(X + T cos a)> = (2/pi) arcsin(X/T) in the wedge  (sign average: worst 2.0e-31 on 41 values (tol 1e-15); moments failing m: []; moment quadrature 1.1e-19)
+    S4 D = 4 n = 2: k = 2, c = 4, equals 2(n-1) and n^3/(2(n-1)): True
+    S4 D = 5 n = 3: k = 4, c = 27/4, equals 2(n-1) and n^3/(2(n-1)): True
+    S4 D = 6 n = 4: k = 6, c = 32/3, equals 2(n-1) and n^3/(2(n-1)): True
+    S4 D = 7 n = 5: k = 8, c = 125/8, equals 2(n-1) and n^3/(2(n-1)): True
+    S4 D = 8 n = 6: k = 10, c = 108/5, equals 2(n-1) and n^3/(2(n-1)): True
+    S4 D = 9 n = 7: k = 12, c = 343/12, equals 2(n-1) and n^3/(2(n-1)): True
+    S4 D = 10 n = 8: k = 14, c = 256/7, equals 2(n-1) and n^3/(2(n-1)): True
+    S4 (report) the step b below which nA^2 <= n + 1, so that no expanding late state exists: b_c = (pi/2)(sqrt((n+1)/n) - sqrt(n/(n-1)))
+    S4 D = 4: b_c = -0.2976
+    S4 D = 5: b_c = -0.1100
+    S4 D = 6: b_c = -0.0576
+[pass] S4: Q^2 = n(n-1) from the constraint, phi_inf = Q int dr/(r^n r') = (pi/2) sqrt(n/(n-1)) (n = 2..10), and A = (2/pi) phi_inf gives k = 2(n-1), c = n^3/(2(n-1)) exactly (D = 4..10)  (Q^2 ok True; substitution ok True; quadrature failing n []; closed form failing n []; table ok True)
+[pass] S5: the kernel K = P_{-1/2}(z) of chi = S^{1/2} phi solves chi_uv + chi/(4S^2) = 0 in the source point and equals 1 on the characteristics through P; the kernel (S_Q/S_P)^{1/2} K of phi is in (0, 1]  ((report) in (0,1]: True, monotone along the path to P: True; pde residual 0.0e+00 (tol 1e-12); on the characteristics 0.0e+00)
+[pass] S6: Riemann's representation chi(P) = K chi(Q0) + int K d_u chi du + int K d_v chi dv reproduces the exact solution chi = S^{1/2} A arcsin xi from its edge data (corner M = 10, three points P)  (worst |representation - chi(P)| 5.17e-26 (tol 1e-15))
+[pass] S7: with r^n = u + v + Delta the wedge operator minus the exact (E3) is [phi_u (Delta - S Delta_v) + phi_v (Delta - S Delta_u)]/(2 S (S + Delta)), the source of the matching estimate  (residual 0)
+[pass] PL0: planted: the wedge solver reproduces the exact arcsin solution from its own edge data (h = 0.5, corner M = 10)  (max |phi - A arcsin xi| 8.30e-07 (tol 0.005); T=250: 8.3e-07; T=1000: 2.0e-07; T=4000: 2.3e-08)
+[pass] PL1: planted: wedge data whose edge limit is phi_e relax to (2 phi_e/pi) arcsin xi (deviation falls with T, <= 0.35 of its T = 250 value and <= 0.05 at T = 4000)  (u^-1/2 edge defect: 4.12e-02, 5.27e-03, 5.11e-04 at T = 250, 1000, 4000; oscillating layer defect: 6.08e-02, 2.46e-02, 1.20e-03 at T = 250, 1000, 4000)
+[pass] PL2: planted: the end-value reader recovers phi_end = (pi/2) sqrt(n/(n-1)) + b from planted rays (n = 2, 3, 4; b = 0, 0.2, -0.03; X = 60, 200)  (worst |phi_end,read - truth| 1.16e-10 (tol 1e-06))
+[pass] PL3: planted: the column reader recovers A from the exact closed form (A_fit = A_known = the derivation's A for edge value A pi/2) and flags a 2 % amplitude change  (A_fit/A_known - 1 = -1.1e-08 (tol 1e-06); A_fit/A_derived - 1 = -1.1e-08; with the amplitude +2 %: 2.0e-02 (must exceed 0.003))
+[pass] R0: the table lines of throat_scaling.py, from my reading of the stored runs, are those of throat_scaling_output.txt (string equality, in order)  (52 lines compared; 0 not found)
+    run, n, b, phi_end(read), A_read, A_form
+    D4_tuned_h0.01                 n=2 b=+0.000  phi_end 2.221441469  A_read 1.414213562  A_form 1.414213562  rel 5.2e-11
+    D4_A0.01_h0.01                 n=2 b=+0.000  phi_end 2.221441469  A_read 1.414213562  A_form 1.414213562  rel 5.2e-11
+    D4_A0.05_h0.01                 n=2 b=+0.000  phi_end 2.221441469  A_read 1.414213562  A_form 1.414213562  rel 5.2e-11
+    D4_A0.2_h0.01                  n=2 b=+0.000  phi_end 2.221441469  A_read 1.414213562  A_form 1.414213562  rel 5.2e-11
+    D5_tuned_h0.00353553           n=3 b=+0.000  phi_end 1.923824745  A_read 1.224744871  A_form 1.224744871  rel 6.0e-13
+    D5_A0.05_h0.00353553           n=3 b=+0.000  phi_end 1.923824745  A_read 1.224744871  A_form 1.224744871  rel 6.0e-13
+    D6_A0.05_h0.003_X200           n=4 b=+0.000  phi_end 1.813799364  A_read 1.154700538  A_form 1.154700538  rel 9.0e-13
+    D6_A0.2_h0.003_X200            n=4 b=+0.000  phi_end 1.813799364  A_read 1.154700538  A_form 1.154700538  rel 9.0e-13
+    D6_A0.01_h0.003_X200           n=4 b=+0.000  phi_end 1.813799364  A_read 1.154700538  A_form 1.154700538  rel 9.0e-13
+    D6_A0.05_h0.006_X200           n=4 b=+0.000  phi_end 1.813799364  A_read 1.154700538  A_form 1.154700538  rel 8.9e-13
+    D4_tuned_h0.01_X800            n=2 b=+0.000  phi_end 2.221441469  A_read 1.414213562  A_form 1.414213562  rel 4.5e-11
+    D4_S_b+0.05_h0.02_X100         n=2 b=+0.050  phi_end 2.271441469  A_read 1.446044551  A_form 1.446044551  rel 1.7e-11
+    D4_S_b+0.1_h0.02_X100          n=2 b=+0.100  phi_end 2.321441469  A_read 1.477875540  A_form 1.477875540  rel 1.7e-11
+    D4_S_b+0.2_h0.02_X100          n=2 b=+0.200  phi_end 2.421441469  A_read 1.541537517  A_form 1.541537517  rel 1.6e-11
+    D4_S_b+0.4_h0.02_X100          n=2 b=+0.400  phi_end 2.621441469  A_read 1.668861471  A_form 1.668861471  rel 1.3e-11
+    D4_S_b-0.05_h0.02_X100         n=2 b=-0.050  phi_end 2.171441469  A_read 1.382382574  A_form 1.382382574  rel 1.8e-11
+    D5_S_b+0.2_h0.00707_X60        n=3 b=+0.200  phi_end 2.123824745  A_read 1.352068826  A_form 1.352068826  rel 2.9e-12
+    D5_S_b+0.5_h0.00707_X60        n=3 b=+0.500  phi_end 2.423824745  A_read 1.543054758  A_form 1.543054758  rel 2.5e-12
+    D5_S_b-0.03_h0.00707_X60       n=3 b=-0.030  phi_end 1.893824745  A_read 1.205646278  A_form 1.205646278  rel 3.2e-12
+    D6_S_b+0.1_h0.012_X60          n=4 b=+0.100  phi_end 1.913799364  A_read 1.218362516  A_form 1.218362516  rel 8.0e-13
+    D6_S_b+0.3_h0.012_X60          n=4 b=+0.300  phi_end 2.113799364  A_read 1.345686470  A_form 1.345686470  rel 6.4e-13
+    D6_S_b-0.03_h0.012_X60         n=4 b=-0.030  phi_end 1.783799364  A_read 1.135601945  A_form 1.135601945  rel 8.2e-13
+[pass] E1: A from the run's own initial ray, (2/pi) phi_end(read), against A_form = (2/pi)(phi_inf + b) from the derivation  (worst 5.23e-11 over 22 runs (tol 1e-05))
+[pass] E2: edge approach: |phi_end - phi| at x- = 5 and 10 falls from the smallest stored column to x+ = X by at most 0.8 (factor-4 columns) or 0.9 (factor-2)  (38 (run, x-) pairs; worst ratio/bar 0.549; failing: [])
+[pass] SP1: r^n = P+ + P- on the stored columns x+ = X/4, X/2, X at x- >= 20 (#230's SP1)  (worst 4.48e-04 (tol 0.001) over 22 runs)
+[pass] SP2D: phi = A_form arcsin((P+ - P-)/(P+ + P-)) on the same columns, A from the derivation (#230's SP2 with its declared bar)  (worst 1.30e-03 (tol 0.01))
+[pass] SPA: A fitted to each column (least squares of phi on arcsin xi) against A_form  (worst 6.84e-04 (tol 0.003))
+[FAIL] SS1: (SP): max |r^n/(P+ + P-) - 1| at x+ = X over its value at the smallest stored column is at most 0.9  (worst ratio 1.400; failing: [('D6_S_b+0.1_h0.012_X60', 1.191), ('D6_S_b-0.03_h0.012_X60', 1.4)])
+    SS1 detail: max |r^n/(P+ + P-) - 1| on each stored column (x+: value)
+    D4_tuned_h0.01                 A^2 = 2.000  50: 1.58e-04  100: 8.56e-05  200: 4.15e-05
+    D4_A0.01_h0.01                 A^2 = 2.000  50: 4.81e-05  100: 3.26e-05  200: 1.70e-05
+    D4_A0.05_h0.01                 A^2 = 2.000  50: 3.50e-05  100: 2.47e-05  200: 1.31e-05
+    D4_A0.2_h0.01                  A^2 = 2.000  50: 9.36e-06  100: 6.88e-06  200: 3.70e-06
+    D5_tuned_h0.00353553           A^2 = 1.500  50: 3.03e-04  100: 1.74e-04
+    D5_A0.05_h0.00353553           A^2 = 1.500  50: 1.03e-04  100: 6.92e-05
+    D6_A0.05_h0.003_X200           A^2 = 1.333  50: 1.71e-04  100: 1.10e-04  200: 5.84e-05
+    D6_A0.2_h0.003_X200            A^2 = 1.333  50: 1.23e-05  100: 8.02e-06  200: 4.29e-06
+    D6_A0.01_h0.003_X200           A^2 = 1.333  50: 3.26e-04  100: 2.06e-04  200: 1.09e-04
+    D6_A0.05_h0.006_X200           A^2 = 1.333  50: 1.70e-04  100: 1.09e-04  200: 5.80e-05
+    D4_tuned_h0.01_X800            A^2 = 2.000  200: 4.15e-05  400: 2.01e-05  800: 9.82e-06
+    D4_S_b+0.05_h0.02_X100         A^2 = 2.091  50: 1.10e-05  100: 7.63e-06
+    D4_S_b+0.1_h0.02_X100          A^2 = 2.184  50: 3.56e-06  100: 2.43e-06
+    D4_S_b+0.2_h0.02_X100          A^2 = 2.376  50: 3.31e-07  100: 2.27e-07
+    D4_S_b+0.4_h0.02_X100          A^2 = 2.785  50: 4.95e-08  100: 1.78e-08
+    D4_S_b-0.05_h0.02_X100         A^2 = 1.911  50: 1.47e-04  100: 1.02e-04
+    D5_S_b+0.2_h0.00707_X60        A^2 = 1.828  60: 3.14e-07
+    D5_S_b+0.5_h0.00707_X60        A^2 = 2.381  60: 1.66e-08
+    D5_S_b-0.03_h0.00707_X60       A^2 = 1.454  60: 2.42e-04
+    D6_S_b+0.1_h0.012_X60          A^2 = 1.484  30: 4.14e-06  60: 4.93e-06
+    D6_S_b+0.3_h0.012_X60          A^2 = 1.811  30: 2.34e-07  60: 9.72e-08
+    D6_S_b-0.03_h0.012_X60         A^2 = 1.290  30: 3.20e-04  60: 4.48e-04
+[pass] AF1: (AF): min(r(x+, x- = 5), r_diag(x+))/x+ on the stored columns stays above 0.2 and does not fall by more than 20 % from the smallest column to x+ = X  (min r/x+ 0.637, min last/first 1.011; failing: [])
+    jump test: D, b, A_form, k_pred, k_inf, c_pred, c(r=50a), c_inf
+    4 +0.050 1.44604 1.6919 1.6919 4.1821 4.1817 4.1821
+    4 +0.100 1.47788 1.4617 1.4617 4.3682 4.3675 4.3682
+    4 +0.200 1.54154 1.1411 1.1411 4.7527 4.7510 4.7527
+    4 +0.400 1.66886 0.7782 0.7782 5.5702 5.5643 5.5702
+    4 -0.050 1.38238 2.4332 2.4332 3.8220 3.8222 3.8220
+    5 +0.200 1.35207 1.3475 1.3475 8.2264 8.2288 8.2264
+    5 +0.500 1.54305 0.6363 0.6364 10.7146 10.7179 10.7143
+    5 -0.030 1.20565 5.5440 5.5452 6.5411 6.5453 6.5411
+    6 +0.100 1.21836 2.1330 2.1330 11.8753 11.8754 11.8753
+    6 +0.300 1.34569 0.8915 0.8915 14.4870 14.4870 14.4870
+    6 -0.030 1.13560 12.6289 12.6290 10.3167 10.3204 10.3168
+[pass] JTK: jump test (11 runs, D = 4, 5, 6): k_inf against 2/(nA^2 - n - 1) with A = A_form (#230's bar)  (worst 2.16e-04 (tol 0.001))
+[FAIL] JTC: jump test: c at r = 50a (or 0.8 r_end) against n^2 A^2/2 with A = A_form (#230's bar)  (worst 1.06e-03 (tol 0.001); beyond the bar: [('D4_S_b+0.4_h0.02_X100', 0.00106)])
+[pass] JTCX: jump test: c extrapolated (limit_fit, same window) against n^2 A^2/2 with A = A_form  (worst 2.38e-05 (tol 0.001))
+    D = 4: worst k 1.02e-05, worst c(r=50a) 1.06e-03, worst c_inf 3.44e-06
+    D = 5: worst k 2.16e-04, worst c(r=50a) 6.42e-04, worst c_inf 2.38e-05
+    D = 6: worst k 6.43e-06, worst c(r=50a) 3.59e-04, worst c_inf 4.89e-06
+    D4_tuned_h0.01                 c 4.00000 vs 4.00000; k_rel-series 2.00000 vs 2.00000
+    D4_A0.01_h0.01                 c 4.00000 vs 4.00000; k_rel-series 2.00000 vs 2.00000
+    D4_A0.05_h0.01                 c 3.99993 vs 4.00000; k_rel-series 2.00000 vs 2.00000
+    D4_A0.2_h0.01                  c 3.99852 vs 4.00000; k_rel-series 2.00000 vs 2.00000
+    D5_tuned_h0.00353553           c 6.75249 vs 6.75000; k_rel-series 4.00004 vs 4.00000
+    D5_A0.05_h0.00353553           c 6.75226 vs 6.75000; k_rel-series 4.00003 vs 4.00000
+    D6_A0.05_h0.003_X200           c 10.66756 vs 10.66667; k_rel-series 5.99999 vs 6.00000
+    D6_A0.2_h0.003_X200            c 10.66688 vs 10.66667; k_rel-series 6.00000 vs 6.00000
+    D6_A0.01_h0.003_X200           c 10.66814 vs 10.66667; k_rel-series 6.00000 vs 6.00000
+    D6_A0.05_h0.006_X200           c 10.66755 vs 10.66667; k_rel-series 5.99999 vs 6.00000
+    D4_tuned_h0.01_X800            c 4.00000 vs 4.00000; k_rel-series 2.00000 vs 2.00000
+[pass] FC: Ellis-family runs (D = 4, 5, 6): c at r = 50a against n^2 A_form^2/2 (#230's bar)  (worst 3.70e-04 (tol 0.001) over 11 runs)
+[pass] FKT: Ellis-family runs: the extrapolated throat-relation exponent against 2/(nA_form^2 - n - 1)  (worst 1.05e-05 (tol 0.001))
+
+22 of 24 checks pass; failing: ['SS1', 'JTC']
