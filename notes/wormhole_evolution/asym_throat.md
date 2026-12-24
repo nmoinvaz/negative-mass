@@ -361,3 +361,32 @@ The six JTC misses here (M1, M2, M4) are of the kind #280 recorded for one membe
    shape of the approach named. Depends on: #281.
 3. **Derive v = ν.** What: from the closed form with P^± (power laws of one exponent each), show that the locus drift v of #225 equals ν = (m − 1)/(m + 1) with m from the ratio of the exponents, and read the two exponents from the stored P⁺ and P⁻ of M1, M3, M4. Why: it removes the condition on JTC and JTCX. Acceptance (can fail): the measured ν
    within 1e-3 of v at those members. Depends on: #281, #280.
+
+## Coordinator's review (#281)
+
+Read: the design (§0, pushed at 59f2c59 before any run of record), addendum 1 (d166802, accepted before the pilot), the results,
+the discrepancies and the diff. The files are those the brief names.
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, numba 0.68.1, one thread, `nice -n 10`), into raw
+`I281-dh170/mac_review` (`run_review.sh` there):
+
+- `all` on the stored runs: 9 of 14, exit 1, failing JTK, JTC, HH, SPL and PAR as recorded. Every line equals the output of
+  record except PL1, whose planted run is integrated again (relative −2.55e-7 against −2.11e-7, bar 1e-4), and SPL held out
+  (2.40e-4 against 2.41e-4).
+- `all --mutate=offset_in`: PL3, SEP and PHI fail besides the five, the declared set.
+- The held-out member M9 (D = 5, (0.3, 0.1), h = 0.01, X = 200) integrated from scratch, 53 s. Along the locus, r, f and the
+  profiles agree with the stored run to 1e-12 relative and l, v to 2e-7. Where the throat's minimum sits on a cell boundary the
+  two machines take neighbouring cells (`dk` differs by 1, `rp`, `rm` by one cell), and the reader's k_inf moves from 1.3474833 to
+  1.3474737 (7e-6; prediction 1.34746, bar 1e-3). The extrapolation, not the data, carries the platform's roundoff, as §2.5 says
+  of the scatter.
+
+Remarks.
+- The test separates the total step from either end alone by 18.6 % or more against a bar of 1e-3, and 25 of 28 runs meet the
+  bar. The three misses (M0, M3, M7 at the finer h) are named, and M0 is the mirror member, so they are not an effect of the
+  asymmetry. The planted-noise reading of §2.5 was done after the verdicts, with its criteria committed first; it is a
+  diagnosis, and M3 stays unexplained.
+- c is *conditional* on v = ν, as ruled (JTCX passes at 8e-6; JTC fails at the large-drift members).
+- For #280: the result supports A = (φ_R − φ_L)/π plus an offset off the mirror symmetry. #280's hypotheses are not tested one by
+  one, so H1 stays *conditional*.
+
+Status: *numerical evidence*.
