@@ -13,6 +13,7 @@ mod mutate;
 mod num;
 mod plane;
 mod planted;
+mod qdstar;
 mod radial;
 mod rgen;
 mod roots;
@@ -609,6 +610,7 @@ fn main() {
         "tailu" => return end::cmd_tailu(&a),
         "planted_eigen" => return eigen::cmd_planted_eigen(&a),
         "eigen" => return eigen::cmd_eigen(&a),
+        "qdstar" => return qdstar::cmd_qdstar(&a),
         _ => {}
     }
     if cmd == "fold" {
