@@ -512,7 +512,7 @@ def kseries(L):
 
 
 def chk_noise(S, dirs):
-    print("\n    id    D  h_coarse  h_fine    rms_c     rms_f   f/c   sigma     k_inf rel (coarse, fine g)         planted: median     2.5%      97.5%   past bar  g<0.06   in band")
+    print("\n    id    D  h_coarse  h_fine    rms_c     rms_f   f/c   sigma     k_inf rel (coarse, fine g)         planted: median     2.5%      97.5%   past bar  g<0.06   in band   kfit rel  kl_end rel (finer h)")
     in_band, misses, nz1 = 0, [], []
     for mid, m in S.items():
         D, bR, bL, _, X = MEMBERS[mid]
@@ -534,7 +534,7 @@ def chk_noise(S, dirs):
         if abs(obs) > NZ["miss"]:
             misses.append((mid, past))
         print(f"    {mid:<4s}  {D}  {hc:<8g}  {hf:<8g}  {sc['rms']:.2e}  {sf['rms']:.2e}  {sf['rms'] / sc['rms']:4.1f}  {sigma:.2e}  {sc['kinf'] / kp - 1:+.1e}  {obs:+.1e} {sf['g']:4.2f}"
-              f"               {med:+.1e}  {lo:+.1e}  {hi:+.1e}   {past:6.1%}  {float(np.mean(g < 0.06)):6.1%}   {'yes' if inside else 'NO'}")
+              f"               {med:+.1e}  {lo:+.1e}  {hi:+.1e}   {past:6.1%}  {float(np.mean(g < 0.06)):6.1%}   {'yes' if inside else 'NO':<3s}    {sf['kfit'] / kp - 1:+.1e}  {sf['kl_end'] / kp - 1:+.1e}")
     check("NZ1", "kseries reproduces the stored k_inf of the coarser run", max(nz1) <= 1e-12, f"worst {max(nz1):.1e}, {len(nz1)} members")
     check("NZ2", "the observed finer-h k_inf lies in the planted 2.5 to 97.5 percent band", in_band >= NZ["in_band"], f"{in_band} of {len(S)} members (need {NZ['in_band']})")
     check("NZ3", "each finer-h member past the bar has at least 5 % of the planted reads past it", all(f >= NZ["miss_fraction"] for _, f in misses),
