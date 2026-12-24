@@ -17,7 +17,7 @@ walker. Each reading is first made on planted equations with exactly known singu
   plants_classified, plants_location, plants_circle   the planted pairs, fold and log, through the same code
   runs_agree       the four runs of a point agree
 Usage: pair_check.py --raw=DIR [--mutate=NAME] [--only=a,b] [--points=a,b] [--plants=a,b] [--jobs=2] [--no-controls] [--controls-only] [--no-scan]
-       [--dump=DIR] [--graph=FILE] [--from=pair_check.json]. DIR is the raw folder I307-dh170. With no mutation: the plants, the points, then every control
+       [--dump=DIR] [--graph=FILE] [--from=pair_check.json [--run-sha=SHA]]. DIR is the raw folder I307-dh170. With no mutation: the plants, the points, then every control
        in its own process (declared failing set against the measured one). Exit 1 if a check fails or a control does not fire."""
 import fnmatch
 import hashlib
@@ -755,38 +755,37 @@ def report_plants(plants):
                   f"{r['alpha'][0]:7.3f},{r['alpha'][2]:6.3f} {circ:>14s} {r['end']:>7s} {r['secs']:6.1f}")
 
 
-def graph(recs, path):
-    """Own Im s over the library's, per point: a pair is a circle, real a square, unresolved a triangle; the band is the rule's factor 2"""
+def graph(recs, path, run_sha=None):
+    """Own Im s against the library's, per point, on log axes: a pair is a circle, real a square, unresolved a triangle; the band is the
+    rule's factor 2 around the diagonal. The ring marks the dd lane of (1.5, 1e4) against the library's own dd reading."""
     sys.path.insert(0, os.path.join(HERE, "..", "..", "phase2", "nonradial"))  # in-repo copy of the skill's data_graphs.py
     import data_graphs as dg
     rows = [recs[n] for n in FULL if n in recs and recs[n].get("runs")]
-    rows.sort(key=lambda r: r["refim"])
-    W, px, py, pw, ph = 960, 86, 84, 780, 330
+    W, px, py, pw, ph = 720, 96, 84, 520, 520
     svg = dg.Svg(W)
-    svg.text(16, 24, "Im s of the nearest singularity pair: this reader over the library's locate, at #207's records", size=14,
-             fill=dg.INK, weight="bold")
-    svg.text(16, 42, "Own I is the median over four runs; the bar is the spread over the runs, not a bound. Inside the band the point agrees "
-             "with the library (0.5 to 2); circle: pair, square: real, triangle: unresolved", size=11)
-    lo, hi = 1e-2, 1e2
-    xmap, ymap = dg.axes(svg, px, py, pw, ph, (-0.5, len(rows) - 0.5), (lo, hi, "log"), "point, in order of the library's Im s",
-                         "own Im s / library's Im s (1 is exact agreement)", xfmt=lambda v: "", yfmt=lambda v: "%g" % v)
-    top, bot = ymap(2.0), ymap(0.5)
-    svg.add(f'<rect x="{px}" y="{top:.1f}" width="{pw}" height="{bot - top:.1f}" fill="{dg.SERIES[2]}" fill-opacity="0.15"/>')
-    svg.line(px, ymap(1.0), px + pw, ymap(1.0), dg.INK, 1.5)
+    svg.text(16, 24, "Im s of the nearest singularity pair: this reader against the library's locate", size=14, fill=dg.INK, weight="bold")
+    svg.text(16, 42, "The point is the median of four runs; the spread over the runs is at most 1e-7 relative, not a bound. "
+             "Inside the band: agrees (0.5 to 2).", size=11)
+    lo, hi = 1e-15, 1e-10
+    xmap, ymap = dg.axes(svg, px, py, pw, ph, (lo, hi, "log"), (lo, hi, "log"), "library's Im s (x units)", "own Im s (x units)",
+                         xfmt=lambda v: "%g" % v, yfmt=lambda v: "%g" % v)
+    band = [(lo, 2 * lo), (hi / 2, hi), (hi, hi), (hi, hi / 2), (2 * lo, lo), (lo, lo)]
+    pts = " ".join(f"{xmap(x):.1f},{ymap(y):.1f}" for x, y in band)
+    svg.add(f'<polygon points="{pts}" fill="{dg.SERIES[2]}" fill-opacity="0.15"/>')
+    svg.line(xmap(lo), ymap(lo), xmap(hi), ymap(hi), dg.INK, 1.5)
     shape = dict(pair="circle", real="square", unresolved="triangle")
     col = dict(pair=dg.SERIES[0], real=dg.SERIES[1], unresolved=dg.SERIES[3])
-    for i, r in enumerate(rows):
-        x = xmap(i)
+    for r in rows:
         v = r["verdict"]
-        svg.text(x, ymap(lo) + 15, r["label"].replace("(", "").replace(")", "").replace(", ", ","), size=9, anchor="middle")
-        runs = [q["I"] / r["refim"] for q in r["runs"]]
-        y = max(lo * 1.01, min(hi * 0.99, r["Imed"] / r["refim"]) if r["Imed"] > 0 else lo * 1.01)
         if r["Imed"] > 0:
-            svg.line(x, ymap(min(max(runs), hi * 0.99)), x, ymap(max(min(runs), lo * 1.01)), col[v], 2)
-        dg.marker(svg, shape[v], x, ymap(y), col[v], f"{r['label']}: {v}, I = {r['Imed']:.4e}, library {r['refim']:.4e}, ratio {r['Imed'] / r['refim']:.3f}")
-    dg.legend(svg, px + pw, py + ph + 62, [(k, col[k]) for k in ("pair", "real", "unresolved")])
-    height = dg.footnote(svg, [f"pair_check.py sha256 {SHA[:16]}"], dg.host_specs(),
-                         ["the x axis is a rank, not a quantity; the error bar is a spread over four runs, not a bound"], py + ph + 70,
+            dg.marker(svg, shape[v], xmap(r["refim"]), ymap(r["Imed"]), col[v],
+                      f"{r['label']}: {v}, own {r['Imed']:.4e}, library {r['refim']:.4e}, ratio {r['Imed'] / r['refim']:.3f}")
+    dd = recs.get("p1.5_1e4_dd")
+    if dd and dd.get("runs") and dd["Imed"] > 0:
+        dg.callout(svg, xmap(dd["ref"]), ymap(dd["Imed"]), "(1.5, 1e4) dd lane against the library's dd reading: 1.11", dx=70, dy=-8)
+    dg.legend(svg, px + pw, py + ph + 52, [(k, col[k]) for k in ("pair", "real", "unresolved")])
+    height = dg.footnote(svg, [f"numbers from pair_check.py {(run_sha or SHA)[:12]}, drawn by {SHA[:12]}"], dg.host_specs(),
+                         ["the 13 points sit on the diagonal to 4 digits, so the markers overlap; the hover text gives each value"], py + ph + 60,
                          repo_url="https://github.com/nmoinvaz/negative-mass")
     with open(path, "w") as fh:
         fh.write(svg.finish(height))
@@ -860,7 +859,7 @@ def main():
         report_plants(data["plants"])
         report_points(data["points"])
         if "graph" in OPTS:
-            graph(data["points"], OPTS["graph"])
+            graph(data["points"], OPTS["graph"], data.get("sha") or OPTS.get("run-sha"))
         return 0
     if RAW is None or not os.path.isdir(os.path.join(RAW, "trace", "out")):
         print("--raw=DIR (the raw folder I307-dh170) is required")
@@ -895,7 +894,7 @@ def main():
     print(f"\n{len(RESULTS)} checks, {len(bad)} failed {bad}; {time.time() - t0:.0f} s", flush=True)
     if "dump" in OPTS:
         os.makedirs(OPTS["dump"], exist_ok=True)
-        json.dump(dict(plants=plants, points=recs, results=RESULTS), open(os.path.join(OPTS["dump"], "pair_check.json"), "w"), indent=1, default=str)
+        json.dump(dict(sha=sha, plants=plants, points=recs, results=RESULTS), open(os.path.join(OPTS["dump"], "pair_check.json"), "w"), indent=1, default=str)
     if "graph" in OPTS and MUT is None:
         graph(recs, OPTS["graph"])
     rc = 1 if bad else 0
