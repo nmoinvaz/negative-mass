@@ -1,4 +1,4 @@
-asym_throat.py all: mutation None, numba 0.68.1, numpy 2.5.4, 2026-12-24 04:52:26
+asym_throat.py all: mutation None, numba 0.68.1, numpy 2.5.4, 2026-12-24 05:03:42
     CF5 n = 2: c residual 0, k residual 0
     CF5 n = 3: c residual 0, k residual 0
     CF5 n = 4: c residual 0, k residual 0
@@ -111,7 +111,7 @@ asym_throat.py all: mutation None, numba 0.68.1, numpy 2.5.4, 2026-12-24 04:52:2
 [SKIP] PAR held out: parity partners: k_inf equal, v and the field at the end of opposite sign  (no pair)
 
 9 of 14 checks pass; failing: ['JTK', 'JTC', 'HH', 'SPL', 'PAR']
-asym_throat.py noise: mutation None, numba 0.68.1, numpy 2.5.4, 2026-12-24 04:53:08
+asym_throat.py noise: mutation None, numba 0.68.1, numpy 2.5.4, 2026-12-24 05:03:58
 
     id    D  h_coarse  h_fine    rms_c     rms_f   f/c   sigma     k_inf rel (coarse, fine g)         planted: median     2.5%      97.5%   past bar  g<0.06   in band   kfit rel  kl_end rel (finer h)
     M0    4  0.02      0.01      2.44e-05  1.03e-04   4.2  1.00e-04  -8.1e-06  -1.4e-03 0.05               -1.1e-05  -1.7e-03  +2.3e-05    13.0%   15.5%   yes    +3.5e-05  -1.5e-04
@@ -128,8 +128,14 @@ asym_throat.py noise: mutation None, numba 0.68.1, numpy 2.5.4, 2026-12-24 04:53
     M11   6  0.012     0.006     1.65e-05  6.02e-05   3.6  5.79e-05  +4.2e-07  +2.0e-05 0.63               +1.1e-06  -5.5e-06  +5.1e-04     0.0%   23.0%   yes    -5.9e-06  -2.8e-05
     M12   6  0.012     0.006     1.64e-05  6.69e-05   4.1  6.48e-05  +1.7e-06  +2.6e-04 0.05               +8.5e-07  -5.4e-06  +3.9e-04     0.0%   33.0%   yes    -3.8e-06  +4.7e-05
     M13   6  0.012     0.006     1.83e-05  5.76e-05   3.1  5.46e-05  -7.3e-07  -5.5e-06 3.20               +9.1e-07  -5.9e-06  +4.6e-04     0.0%    7.5%   yes    -8.5e-06  -3.2e-05
+    report only: planted noise puts 1.12 of the 14 finer-h reads past the bar; observed 3
 [pass] NZ1: kseries reproduces the stored k_inf of the coarser run  (worst 0.0e+00, 14 members)
 [pass] NZ2: the observed finer-h k_inf lies in the planted 2.5 to 97.5 percent band  (13 of 14 members (need 12))
 [pass] NZ3: each finer-h member past the bar has at least 5 % of the planted reads past it  (M0 13.0%; M3 26.0%; M7 49.0%)
+
+    parity partners M1, M2: the stored r series, the local exponent over the last e-fold of r
+    h        points  max |dr|/r  median |dk_loc|  rms dk_loc  max |dk_loc|  at r      (max outside the window)
+    0.02      18404  1.2e-12    1.8e-05        6.0e-05    4.1e-04    336.2    1.2e-05
+    0.01      36810  2.7e-12    5.4e-05        1.8e-04    1.5e-03    345.2    3.3e-05
 
 3 of 3 checks pass; failing: []
