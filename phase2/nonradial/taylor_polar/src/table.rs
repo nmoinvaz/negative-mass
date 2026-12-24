@@ -10,9 +10,8 @@ use crate::plane::{Jets, JetSource};
 use crate::ser::*;
 use crate::star::{Star, StarStep, NS};
 use multidouble::dd::DD;
-#[cfg(feature = "lib_table")]
 use multishoot_tables::table::{Opts, SeriesSource, Table};
-#[cfg(feature = "lib_table")]
+use multishoot_tables::DD as LibDD;
 use std::cell::Cell;
 
 /// coefficients kept per entry
@@ -64,41 +63,6 @@ pub fn bg_series<T: Num>(co: &[[T; KMAX + 1]; 4], x0: f64) -> (Ser<T>, Ser<T>, S
     let a = sqrt(&recip(&b));
     let phi0 = sqrt(&p);
     (r, alpha, a, phi0, u)
-}
-
-/// Largest width h (up to hmax) at which the series of every entry still converges to `tail` relative to the sum of
-/// its terms: |c_k| h^k / sum_j |c_j| h^j <= tail for the last two coefficients kept, by bisection on h.
-#[cfg(not(feature = "lib_table"))]
-fn width_of(sers: &[[DD; NB]], hmax: f64, tail: f64) -> f64 {
-    let ok = |h: f64| -> bool {
-        sers.iter().all(|c| {
-            let mut sum = 0.0;
-            let mut hk = 1.0;
-            let mut last = 0.0f64;
-            for (k, x) in c.iter().enumerate() {
-                let t = x.to_f64().abs() * hk;
-                sum += t;
-                if k + 2 >= NB {
-                    last = last.max(t);
-                }
-                hk *= h;
-            }
-            sum == 0.0 || last <= tail * sum
-        })
-    };
-    if ok(hmax) {
-        return hmax;
-    }
-    let (mut lo, mut hi) = (0.0, hmax);
-    for _ in 0..60 {
-        let mid = 0.5 * (lo + hi);
-        if ok(mid) {
-            lo = mid;
-        } else {
-            hi = mid;
-        }
-    }
-    lo
 }
 
 /// Table steps of J along the star. A star step is cut where J's own series stops converging: J carries 1/r and 1/r^2
@@ -153,65 +117,17 @@ fn jsign_flip(a0: &mut [DD; NB], a1: &mut [DD; NB], (i, j): (usize, usize)) {
     }
 }
 
-#[cfg(not(feature = "lib_table"))]
-pub fn build_table(star: &Star<DD>, l: usize, model: &Model, rmin: f64, rmax: f64) -> JTable<DD> {
-    let mut t = JTable { l, pattern: vec![], x0: vec![], x1: vec![], c0: vec![], c1: vec![], linear_defect: 0.0 };
-    let mut pat: Vec<(usize, usize)> = vec![];
-    let mut tmp: Vec<J3> = vec![];
-    for st in &star.steps {
-        if st.x1 < rmin || st.x0 > rmax {
-            continue;
-        }
-        let mut b = st.x0.max(rmin * 0.999);
-        while b < st.x1 {
-            // the star's series re-expanded about b
-            let (ja, jb, jc) = j_about(st, b, l, model);
-            let mut sers: Vec<[DD; NB]> = vec![];
-            for i in 0..6 {
-                for j in 0..6 {
-                    if ja[i][j].n > 0 || jb[i][j].n > 0 {
-                        if !pat.contains(&(i, j)) {
-                            pat.push((i, j));
-                        }
-                        let (a0, a1) = entry_series(&ja, &jb, i, j);
-                        sers.push(a0);
-                        sers.push(a1);
-                    }
-                }
-            }
-            let hmax = st.x1 - b;
-            let h = if crate::mutate::on("wide_table") { hmax } else { (WIDTH_FRACTION * width_of(&sers, hmax / WIDTH_FRACTION, TAIL)).min(hmax) };
-            let x1 = if b + h >= st.x1 || h < 1e-14 * b { st.x1 } else { b + h };
-            t.x0.push(b);
-            t.x1.push(x1);
-            tmp.push((ja, jb, jc));
-            b = x1;
-        }
-    }
-    pat.sort();
-    for (ja, jb, jc) in &tmp {
-        let mut e0 = vec![];
-        let mut e1 = vec![];
-        for &(i, j) in &pat {
-            let (mut a0, mut a1) = entry_series(ja, jb, i, j);
-            // linearity in s^2: J(s = 1.5) = J0 + 2.25 J1
-            if let Some(rel) = linear_rel(&a0, &a1, &jc[i][j]) {
-                t.linear_defect = t.linear_defect.max(rel);
-            }
-            jsign_flip(&mut a0, &mut a1, (i, j));
-            e0.push(a0);
-            e1.push(a1);
-        }
-        t.c0.push(e0);
-        t.c1.push(e1);
-    }
-    t.pattern = pat;
-    t
+/// The crate's double-double (multidouble 6) in the library's type (multidouble 10), word for word.
+fn to_lib(x: DD) -> LibDD {
+    LibDD { hi: x.hi, lo: if crate::mutate::on("drop_lo_in") { 0.0 } else { x.lo } }
+}
+
+fn from_lib(x: LibDD) -> DD {
+    DD { hi: x.hi, lo: if crate::mutate::on("drop_lo_out") { 0.0 } else { x.lo } }
 }
 
 /// J0 and J1 of every entry of the pattern as the functions of multishoot's table: function 2e is J0 and 2e + 1 is J1 of `pattern[e]`.
 /// A step's series are those about its start, from the star step that holds it; the piece ends at the star step's end.
-#[cfg(feature = "lib_table")]
 struct JSource<'a> {
     star: &'a Star<DD>,
     model: &'a Model,
@@ -221,13 +137,12 @@ struct JSource<'a> {
     linear_defect: Cell<f64>,
 }
 
-#[cfg(feature = "lib_table")]
-impl SeriesSource<DD> for JSource<'_> {
+impl SeriesSource<LibDD> for JSource<'_> {
     fn functions(&self) -> usize {
         2 * self.pattern.len()
     }
 
-    fn series(&self, x0: f64, _dir: f64, nb: usize, out: &mut [DD]) -> f64 {
+    fn series(&self, x0: f64, _dir: f64, nb: usize, out: &mut [LibDD]) -> f64 {
         assert_eq!(nb, NB);
         // the star step that starts last at or before x0: a boundary belongs to the step that starts there
         let steps = &self.star.steps;
@@ -248,19 +163,20 @@ impl SeriesSource<DD> for JSource<'_> {
                 self.linear_defect.set(self.linear_defect.get().max(rel));
             }
             jsign_flip(&mut a0, &mut a1, (i, j));
-            out[2 * e * nb..(2 * e + 1) * nb].copy_from_slice(&a0);
-            out[(2 * e + 1) * nb..(2 * e + 2) * nb].copy_from_slice(&a1);
+            for k in 0..nb {
+                out[2 * e * nb + k] = to_lib(a0[k]);
+                out[(2 * e + 1) * nb + k] = to_lib(a1[k]);
+            }
         }
         st.x1
     }
 }
 
-/// Table steps of J along the star by multishoot's `table` module (negative-mass #192): the module's rule is the one above (a step is
-/// `WIDTH_FRACTION` of the width at which the last two coefficients kept carry at most `TAIL` of the sum), passed as `last` 2, `tail`,
-/// `fraction` and `nb`. It does not carry the jump of the own build for a step shorter than 1e-14 b, which hides a stall: a step that
-/// does not move x is an error. The pattern is that of the first step (every later step is checked to hold no entry outside it).
-/// `mutate=wide_table` is the library's `TableControl::Wide`, `mutate=lib_last4` the library called with `last` 4.
-#[cfg(feature = "lib_table")]
+/// Table steps of J along the star by multishoot's `table` module: a step is `WIDTH_FRACTION` of the width at which the last two
+/// coefficients kept carry at most `TAIL` of the sum, passed as `last` 2, `tail`, `fraction` and `nb`. A step that does not move x is
+/// an error. The pattern is that of the first step (every later step is checked to hold no entry outside it).
+/// `mutate=wide_table` is the library's `TableControl::Wide`, `mutate=lib_last4` the library called with `last` 4, `mutate=drop_lo_in`
+/// and `drop_lo_out` zero the low word of each coefficient on its way into and out of the library.
 pub fn build_table(star: &Star<DD>, l: usize, model: &Model, rmin: f64, rmax: f64) -> JTable<DD> {
     let included: Vec<&StarStep<DD>> = star.steps.iter().filter(|st| !(st.x1 < rmin || st.x0 > rmax)).collect();
     let (first, last) = (included.first().expect("no star step in the table's range"), included.last().unwrap());
@@ -281,13 +197,13 @@ pub fn build_table(star: &Star<DD>, l: usize, model: &Model, rmin: f64, rmax: f6
     if crate::mutate::on("wide_table") {
         opts.control = multishoot_tables::control::TableControl::Wide;
     }
-    let tab = Table::<DD>::build(&src, xa, last.x1, &opts).unwrap_or_else(|e| panic!("J's table, l = {l}: {e}"));
+    let tab = Table::<LibDD>::build(&src, xa, last.x1, &opts).unwrap_or_else(|e| panic!("J's table, l = {l}: {e}"));
     let mut t = JTable { l, pattern: src.pattern.clone(), x0: vec![], x1: vec![], c0: vec![], c1: vec![], linear_defect: src.linear_defect.get() };
     for s in 0..tab.steps() {
         let (x0, x1) = tab.bounds(s);
         t.x0.push(x0);
         t.x1.push(x1);
-        let arr = |f: usize| -> [DD; NB] { tab.series(s, f).try_into().unwrap() };
+        let arr = |f: usize| -> [DD; NB] { std::array::from_fn(|k| from_lib(tab.series(s, f)[k])) };
         t.c0.push((0..src.pattern.len()).map(|e| arr(2 * e)).collect());
         t.c1.push((0..src.pattern.len()).map(|e| arr(2 * e + 1)).collect());
     }

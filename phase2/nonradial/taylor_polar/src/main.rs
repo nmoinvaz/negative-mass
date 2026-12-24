@@ -145,6 +145,56 @@ fn cmd_jtable(a: &Args) {
     }
 }
 
+/// FNV-1a, 64 bits, over bytes
+fn fnv(mut h: u64, bytes: &[u8]) -> u64 {
+    for b in bytes {
+        h ^= *b as u64;
+        h = h.wrapping_mul(0x0000_0100_0000_01b3);
+    }
+    h
+}
+
+const FNV_BASIS: u64 = 0xcbf2_9ce4_8422_2325;
+
+/// The bits of J's table: FNV-1a 64 over x0, x1 and the hi and lo word of every coefficient of J0 and J1, one hash per
+/// step and one of the table. `jtablehash l= pc= zc= rmin= rmax=` takes the arguments of `jtable`; `selftest=1` prints the hashes
+/// of the bytes `a` and `foobar`.
+fn cmd_jtablehash(a: &Args) {
+    if a.u("selftest", 0) > 0 {
+        println!("{{\"cmd\":\"fnv_selftest\",\"a\":\"{:016x}\",\"foobar\":\"{:016x}\"}}", fnv(FNV_BASIS, b"a"), fnv(FNV_BASIS, b"foobar"));
+        return;
+    }
+    let m = model(a);
+    let l = a.u("l", 5);
+    let sp = star_pars::<DD>(&m);
+    let cfg = solve_cfg(a);
+    let (pc, zc) = parse_star(a);
+    let (rmin, rmax) = (a.f("rmin", 5e-4), a.f("rmax", 34.7));
+    let st = star::build_star(pc, zc, &sp, &cfg, rmax + 1.0);
+    let tab = table::build_table(&st, l, &m, rmin, rmax);
+    let pat: Vec<String> = tab.pattern.iter().map(|(i, j)| format!("[{},{}]", i, j)).collect();
+    let mut all = FNV_BASIS;
+    let mut lines = vec![];
+    for k in 0..tab.x0.len() {
+        let mut h = FNV_BASIS;
+        for x in [tab.x0[k], tab.x1[k]] {
+            h = fnv(h, &x.to_bits().to_le_bytes());
+        }
+        for c in tab.c0[k].iter().chain(tab.c1[k].iter()) {
+            for x in c {
+                h = fnv(h, &x.hi.to_bits().to_le_bytes());
+                h = fnv(h, &x.lo.to_bits().to_le_bytes());
+            }
+        }
+        all = fnv(all, &h.to_le_bytes());
+        lines.push(format!("{{\"cmd\":\"jhash\",\"x0\":{:e},\"x1\":{:e},\"h\":\"{:016x}\"}}", tab.x0[k], tab.x1[k], h));
+    }
+    println!("{{\"cmd\":\"jtablehash_head\",\"l\":{},\"nb\":{},\"steps\":{},\"pattern\":[{}],\"linear_defect\":{:e},\"hash\":\"{:016x}\"}}", l, table::NB, tab.x0.len(), pat.join(","), tab.linear_defect, all);
+    for x in lines {
+        println!("{x}");
+    }
+}
+
 fn lane_dispatch(a: &Args) {
     match a.s("lane", "dd") {
         "f64" => run_d::<f64>(a),
@@ -193,10 +243,8 @@ fn run_d<T: Num>(a: &Args) {
     let tabl = tab.to_lane::<T>();
     let mext_dd = st.state(rm)[2];
     let mext = T::from_dd(mext_dd);
-    // which build made J's table (negative-mass #192): own (no field) or multishoot's `table` module
-    let table_src = if cfg!(feature = "lib_table") { ",\"table\":\"multishoot\"" } else { "" };
     println!(
-        "{{\"cmd\":\"setup\",\"kt_multishoot\":{},\"lane\":\"{}\",\"l\":{},\"r0\":{:e},\"rm\":{},\"mext\":\"{}\",\"star_steps\":{},\"table_steps\":{},\"t_star\":{:.4},\"t_table\":{:.4},\"linear_defect\":{:e}{}}}",
+        "{{\"cmd\":\"setup\",\"kt_multishoot\":{},\"lane\":\"{}\",\"l\":{},\"r0\":{:e},\"rm\":{},\"mext\":\"{}\",\"star_steps\":{},\"table_steps\":{},\"t_star\":{:.4},\"t_table\":{:.4},\"linear_defect\":{:e}}}",
         multishoot::Plan::optimal_kt(ctl.tol),
         T::NAME,
         l,
@@ -207,8 +255,7 @@ fn run_d<T: Num>(a: &Args) {
         tab.x0.len(),
         t_star,
         t_table,
-        tab.linear_defect,
-        table_src
+        tab.linear_defect
     );
     for g in a.list("gammas") {
         let t = Instant::now();
@@ -348,9 +395,6 @@ fn cmd_tabcheck(a: &Args) {
 // the cargo features this binary was built with, comma separated, or "none"
 fn enabled_features() -> String {
     let mut f = Vec::new();
-    if cfg!(feature = "lib_table") {
-        f.push("lib_table");
-    }
     if cfg!(feature = "lib_plane") {
         f.push("lib_plane");
     }
@@ -387,6 +431,7 @@ fn main() {
             "starcheck" => cmd_starcheck(&args),
             "starsteps" => cmd_starsteps(&args),
             "jtable" => cmd_jtable(&args),
+            "jtablehash" => cmd_jtablehash(&args),
             "d" => lane_dispatch(&args),
             "jcheck" => cmd_jcheck(&args),
             "jjets" => cmd_jjets(&args),
@@ -405,7 +450,7 @@ fn main() {
             "cp1" => cplanted::cp1(&args),
             #[cfg(feature = "complex")]
             "czserve" => cplanted::czserve(&args),
-            _ => eprintln!("commands: star starcheck starsteps jtable d jcheck planted rows rmplant qplant features"),
+            _ => eprintln!("commands: star starcheck starsteps jtable jtablehash d jcheck planted rows rmplant qplant features"),
         })
         .unwrap();
     h.join().unwrap();

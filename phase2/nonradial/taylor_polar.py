@@ -5,8 +5,8 @@
     python taylor_polar.py --only=T1,P1       run the named checks only
     python taylor_polar.py --mutate=NAME      run with one deliberate error (a control: the check it targets must fail)
     python taylor_polar.py --gen              write taylor_polar/src/jgen.rs from polar_matrix_generated.py
-    python taylor_polar.py --build            cargo build --release (nice 10, -j 2); --features=lib_table adds the cargo feature (#192:
-                                              J's table from multishoot's table module; lib_plane likewise; both replace target/release's binary)
+    python taylor_polar.py --build            cargo build --release (nice 10, -j 2); --features=lib_plane adds the cargo feature (#189:
+                                              the plane stepper of multishoot; replaces target/release's binary)
     python taylor_polar.py ... --features=NAME  on a run (not --build): the binary must report exactly NAME (comma separated,
                                               "none" for the default build), else exit 1. Every run prints the binary's
                                               features on its first line (#199)
