@@ -1,6 +1,6 @@
 # The expanding throat's exponent off the mirror symmetry (#281)
 
-Driver: `asym_throat.py` (to be committed with the results), output of record `asym_throat_output.txt`. Raw output: negative-mass-raw `I281-dh170`. The evolution is
+Driver: `asym_throat.py` (the runs of record were made at afe3b44, 2.1), output of record `asym_throat_output.txt`. Raw output: negative-mass-raw `I281-dh170`. The evolution is
 `dn.py` (`ellis_rays`, `row_step`) read through #225's throat locus (`throat_locus.py`), with the estimators of #230 (`throat_scaling.py`); all imported unchanged.
 Status words as in AGENTS.md. No sentence here says a result is new.
 
@@ -196,3 +196,168 @@ No mutation is silent. The extra checks in `A_one_end` and `mirror` are fired by
 
 - **Resolution of the spatial test.** SEP does not detect a planted error of amplitude 0.002 (9.3e-4 against its bar 1e-3) and detects 0.004 (1.9e-3). Its resolution is between 0.002 and 0.004, in the units of PL3b. A member whose SEP value is within a factor of two of the bar (5e-4 to 2e-3) is read with that resolution in mind; the SEP verdict of such a member is not sharper than the bar.
 - **X = 100 is too short for k_inf at one-sided data.** The declared reduced suite failing JTK unmutated at X = 100 (M1 +2.5e-3, M6 +1.0e-3) is a result, not only a defect of the suite: the single-power extrapolation has not converged on the last e-fold there, which agrees with the development reading +1.8% at (0.5, −0.1) (d9_0.5_-0.1: g at its lower bound 0.05). It is the reason for X = 400 at D = 4. The runs of record at D = 5 and D = 6 use X = 200; their development runs at X = 100 passed JTK (+1.5e-5 and −2e-6 at (0.3, −0.05)), but their larger-drift members (M8, M11) were not read at X = 200 in development, so a JTK miss there would be read as a short X, not as a failure of the prediction, and reported with its g.
+
+## 2. Results (runs of record, 2026-12-24)
+
+Written after the runs. Sections 0 and 1 stand as committed before them; the only edit to them is the stale first paragraph's pointer to the driver. Status words as in AGENTS.md: the k, c, field and separability results are *numerical
+evidence*; the c verdicts (JTC, JTCX) are *conditional* on v = ν (0.1). A bar is a bar on the difference from the prediction, not an uncertainty of the measured value.
+
+### 2.1 What ran
+
+- 28 runs, the 14 members at two h each, all with exit 0, read by `asym_throat.py all` (the runs themselves by `asym_throat.py job`, commit afe3b44). Between afe3b44 and the output of record the script gained the `noise` command (2.5) and
+  report columns; `git diff afe3b44 d8084aa` changes two lines of `main` (the exit and mutation handling for that command) and no run or check.
+- Output of record: `asym_throat_output.txt` (8a2e212). Commands, from this directory, with the raw repository cloned beside this one and `python3` an environment with numpy, scipy and numba:
+  ```
+  python3 asym_throat.py all --runs=../../../negative-mass-raw/I281-dh170/runs --i230=../../../negative-mass-raw/I230-dh610
+  python3 asym_throat.py noise --runs=../../../negative-mass-raw/I281-dh170/runs
+  ```
+  `all` exits 1 (five gated checks fail, 2.2); `noise` exits 0. Raw output: negative-mass-raw `I281-dh170/`, commit f5d6b634a, with the graph of 2.4 (`graph/asym_throat_k_c.svg`).
+- Cost, on a machine shared with other projects (load 9 to 10, 2 processes, `nice -n 19`, one thread each, 0.2 GB each): about 2 h of wall time for all 28 runs, the pilot included (02:34 to 04:33). Per run: D = 4, X = 400, h = 0.02 3.5 to 4 min and
+  h = 0.01 about 14.6 min (the pilot, M4: 878 s, against the projected 16 min, −8.8%); D = 5 and 6, X = 200, 2.5 to 3.5 min at the coarser h and 10 to 14 min at the finer. No member collapsed. No reduced plan was needed.
+- D = 5 and 6 are read at X = 200, D = 4 at X = 400 (1.6). The development columns of 1.2 mark which members and cells were seen before the runs; M9 and M12 are the held-out members.
+
+### 2.2 Verdicts
+
+| check | what | bar | worst reading | verdict |
+|---|---|---|---|---|
+| CF5 | symbolic, n = 2 to 6 | residual 0 | 0 | pass |
+| PL1 | #230's planted member through the locus reader | 1e-4 | −2.1e-7 | pass |
+| PL2 | the same member as one-sided data | 1e-12 | 0 | pass |
+| PL3 | separability test on the exact closed form | 1e-10 | 5.3e-16 | pass |
+| PL3b | the same test, P⁺ depends on x⁻ (must fire) | fires above 1e-3 | 1.9e-3 at amplitude 0.004 (9.3e-4 at the declared 0.002, 1.3) | pass |
+| JTK | k_inf against 2/(nA² − n − 1), A the total step | 1e-3 | 1.72e-3 (M7, h/2) | **FAIL**: 3 of 28 runs (M0, M3, M7 at the finer h) |
+| ALT | k_inf closer to the total-step k than to the R-only and L-only k | verdict | 26 runs, none failing | pass |
+| JTC | c at r = 50a against (n²A²/2)(1 − v²) | 1e-3 | 3.03e-3 (M4, h) | **FAIL**: 6 runs (M1, M2, M4 at both h) |
+| JTCX | c/(1 − v²) extrapolated against n²A²/2 | 1e-3 | 8.05e-6 | pass (conditional) |
+| HH | k_inf at the two h | 1e-3 | 1.54e-3 (M7) | **FAIL**: M7, and M0 (1.4e-3 from the table of 2.3) |
+| SPL | members of one total, max − min | 1e-3 | 2.73e-3 (M0 to M4, h/2) | **FAIL**: M0 (−1.4e-3) against M3 (+1.3e-3) |
+| PAR | parity partners M1, M2 | 1e-4 relative | dk 2.4e-4 at h/2 (9.6e-6 at h) | **FAIL** at h/2 |
+| SEP | separability on every run | 1e-3 | 2.08e-4 (M4, h/2) | pass |
+| PHI | φ at the locus end against φ₀ + A arcsin v | 1e-2 | 5.76e-4 | pass |
+
+9 of 14 checks pass. No bar was changed after a run of record was seen. Held out (M9, M12, 4 runs, the same bars, not counted twice): JTK 2.61e-4, JTC 2.74e-4, JTCX 2.0e-6, SEP 2.4e-5, PHI 4.6e-5,
+ALT pass, HH 2.60e-4, SPL 2.41e-4, PAR skipped (no pair). All pass.
+
+HH, SPL and PAR fail through the same three runs as JTK, or through the estimator's scatter (2.5); none is an independent failure of the prediction. SEP is 4.8 times below its bar at its worst, so no member's SEP value lies within a factor of two of the bar
+and the resolution caveat of 1.6 applies to none.
+
+### 2.3 k against the total step
+
+The prediction is 2/(nA² − n − 1) with A = (2/π)φ_∞ + (b_R + b_L)/π. k_fit is the wide-range fit of `throat_scaling.fit_k`, reported at h/2 (it is the same at both h to the digits printed in the output), not gated.
+
+| id | D | (b_R, b_L) | total | k predicted | h | k_inf / k − 1 | g | h/2 | k_inf / k − 1 | g | k_fit / k − 1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| M0 | 4 | (+0.20, +0.20) | +0.40 | 1.14111 | 0.02 | -8.1e-06 | 1.72 | 0.01 | -1.4e-03 | 0.05 | +3.5e-05 |
+| M1 | 4 | (+0.40, +0.00) | +0.40 | 1.14111 | 0.02 | +7.4e-05 | 1.05 | 0.01 | +2.1e-04 | 0.84 | -4.4e-04 |
+| M2 | 4 | (+0.00, +0.40) | +0.40 | 1.14111 | 0.02 | +8.3e-05 | 1.02 | 0.01 | +4.5e-04 | 0.62 | -4.4e-04 |
+| M3 | 4 | (+0.30, +0.10) | +0.40 | 1.14111 | 0.02 | +9.6e-04 | 0.05 | 0.01 | +1.3e-03 | 0.05 | -5.4e-05 |
+| M4 | 4 | (+0.50, -0.10) | +0.40 | 1.14111 | 0.02 | +2.4e-04 | 0.98 | 0.01 | +6.8e-04 | 0.75 | -1.2e-03 |
+| M5 | 4 | (+0.20, +0.00) | +0.20 | 1.46174 | 0.02 | -2.0e-05 | 1.64 | 0.01 | -3.7e-05 | 2.53 | -6.4e-05 |
+| M6 | 4 | (+0.20, -0.20) | +0.00 | 2.00000 | 0.02 | +2.0e-05 | 1.37 | 0.01 | +8.0e-04 | 0.44 | -2.9e-04 |
+| M7 | 4 | (+0.05, -0.15) | -0.10 | 2.43320 | 0.02 | +1.7e-04 | 0.40 | 0.01 | +1.7e-03 | 0.05 | -5.3e-05 |
+| M8 | 5 | (+0.40, +0.00) | +0.40 | 1.34746 | 0.01 | -6.5e-07 | 2.03 | 0.005 | +6.8e-06 | 1.95 | -2.9e-04 |
+| M9 | 5 | (+0.30, +0.10) | +0.40 | 1.34746 | 0.01 | +1.5e-05 | 1.88 | 0.005 | +4.7e-05 | 1.67 | -2.3e-04 |
+| M10 | 5 | (+0.30, -0.05) | +0.25 | 1.81197 | 0.01 | +3.8e-06 | 1.98 | 0.005 | -8.1e-06 | 2.06 | -3.3e-04 |
+| M11 | 6 | (+0.30, +0.00) | +0.30 | 1.59753 | 0.012 | +4.2e-07 | 2.64 | 0.006 | +2.0e-05 | 0.63 | -5.9e-06 |
+| M12 | 6 | (+0.20, +0.10) | +0.30 | 1.59753 | 0.012 | +1.7e-06 | 1.88 | 0.006 | +2.6e-04 | 0.05 | -3.8e-06 |
+| M13 | 6 | (+0.30, -0.05) | +0.25 | 1.82854 | 0.012 | -7.3e-07 | 3.01 | 0.006 | -5.5e-06 | 3.20 | -8.5e-06 |
+
+- **The total step is the amplitude.** Every run is within 1.72e-3 of the total-step k, 25 of 28 within the 1e-3 bar. The nearest alternative (R-only at M3) is 18.6% away and the others 18.6% to 2422% (0.2), so the worst deviation is smaller than the
+  nearest alternative's by a factor of about 100; ALT passes on all 26 runs with b_R ≠ b_L. Members of one total (M0 to M4; M8 and M9; M11 and M12) with the offset φ₀ from −0.2 to +0.3 and the drift v from 0 to ±0.50 give the same k within the same 1.72e-3.
+- **Acceptance criterion** (k of the locus within 1e-3 of the prediction or the discrepancy named, at two h): met by 25 of 28 runs. The other three are the finer-h runs of M0 (−1.4e-3), M3 (+1.3e-3) and M7 (+1.7e-3), named in 2.5.
+- **Not an asymmetry effect.** M0 is the mirror member (v = 0, #230's own case; PL1 reproduces #230's stored k_inf to 2.1e-7 at h = 0.02) and misses by as much as the one-sided members at h = 0.01. The wide-range k_fit is within 1.2e-3 of the prediction in every run (M4, −1.2e-3, is the
+  largest, and not extrapolated) and within 3.5e-5 at M0.
+- **The finer h reads worse, not better.** |k_inf/k − 1| is larger at the finer h in all 14 members (M5: 2.0e-5 to 3.7e-5; M0: 8.1e-6 to 1.4e-3), the opposite of how a truncation error behaves; 2.5 gives the reading.
+
+### 2.4 c, φ and the separability test
+
+| id | v at r = 50 | h | c / c₀ − 1 | c / (c₀(1 − v²)) − 1 | h/2 | c / c₀ − 1 | c / (c₀(1 − v²)) − 1 | extrapolated c/(1 − v²) vs c₀, h, h/2 |
+|---|---|---|---|---|---|---|---|---|
+| M0 | +0.0000 | 0.02 | -3.63e-04 | -3.63e-04 | 0.01 | -3.63e-04 | -3.63e-04 | +1.01e-08, +1.27e-08 |
+| M1 | -0.3653 | 0.02 | -1.35e-01 | -1.45e-03 | 0.01 | -1.35e-01 | -1.39e-03 | +1.89e-06, +5.24e-06 |
+| M2 | +0.3653 | 0.02 | -1.35e-01 | -1.45e-03 | 0.01 | -1.35e-01 | -1.39e-03 | +1.89e-06, +5.24e-06 |
+| M3 | -0.1935 | 0.02 | -3.81e-02 | -6.49e-04 | 0.01 | -3.80e-02 | -5.54e-04 | -8.05e-06, -2.11e-06 |
+| M4 | -0.5029 | 0.02 | -2.55e-01 | -3.03e-03 | 0.01 | -2.55e-01 | -2.72e-03 | +5.91e-06, +2.28e-06 |
+| M5 | -0.1608 | 0.02 | -2.62e-02 | -3.44e-04 | 0.01 | -2.61e-02 | -2.73e-04 | +5.43e-07, -5.44e-07 |
+| M6 | -0.2271 | 0.02 | -5.19e-02 | -3.58e-04 | 0.01 | -5.19e-02 | -3.58e-04 | -1.42e-06, +1.87e-07 |
+| M7 | -0.0947 | 0.02 | -8.95e-03 | +1.97e-05 | 0.01 | -8.95e-03 | +1.64e-05 | -7.76e-08, -5.82e-08 |
+| M8 | -0.1655 | 0.01 | -2.71e-02 | +2.59e-04 | 0.005 | -2.71e-02 | +2.81e-04 | -2.62e-06, -5.13e-07 |
+| M9 | -0.0852 | 0.01 | -6.99e-03 | +2.74e-04 | 0.005 | -7.01e-03 | +2.54e-04 | -2.02e-06, +1.73e-06 |
+| M10 | -0.1141 | 0.01 | -1.28e-02 | +2.37e-04 | 0.005 | -1.28e-02 | +2.51e-04 | -1.07e-06, +2.90e-07 |
+| M11 | -0.0591 | 0.012 | -3.48e-03 | +7.88e-06 | 0.006 | -3.47e-03 | +2.17e-05 | -1.68e-06, -8.31e-08 |
+| M12 | -0.0200 | 0.012 | -3.85e-04 | +1.50e-05 | 0.006 | -3.95e-04 | +4.40e-06 | +1.20e-07, -1.16e-08 |
+| M13 | -0.0600 | 0.012 | -3.57e-03 | +3.60e-05 | 0.006 | -3.60e-03 | -8.78e-08 | -1.66e-06, +1.28e-08 |
+
+- **The drift factor is needed.** Without it c is off by −0.04% (M12) to −25.5% (M4); with the measured drift of the locus at r = 50a it is within 6.5e-4 at every run except M1, M2 (−1.45e-3, −1.39e-3) and M4 (−3.03e-3, −2.72e-3). These three misses of JTC (|v| ≥ 0.365) are the finite-r approach: the same data
+  extrapolated over the last e-fold (JTCX) reproduce n²A²/2 to 8.05e-6 at every run, and the D = 5 and 6 runs, which have |v| ≤ 0.17, read within 2.8e-4 at r = 50a. 0.3 expects this slow approach at large drift; #230 and #280 recorded it once (one member at 1.06e-3).
+- **What JTC and JTCX test.** The prediction is (n²A²/2)(1 − v²) with v the measured drift of the locus; CF5 proves c = (n²A²/2)(1 − ν²) along u/v = m, and v = ν is not derived. The agreement therefore tests the c formula and the identification of the locus
+  with an observer along u/v = m together: *conditional* on v = ν. It does not give ν independently.
+- **Separability (SEP).** With A the total step and φ₀ = (b_R − b_L)/2, P⁺ = (r^n/2)(1 + sin((φ − φ₀)/A)) is a function of x⁺ alone and P⁻ of x⁻ alone to 2.08e-4 (relative to the mean r^n) on every run. The check does not use k_inf, so the total step is tested here without the
+  extrapolation: with A_R instead, SEP reads 7.3e-3 or more (design, 0.3) and 2.3e-2 in the reduced suite (1.5), at least 35 times the worst measured value. The check tests the two-function form of 0.1 (P⁺ of x⁺ alone, P⁻ of x⁻ alone), which does not need P⁺ = P⁻; #280's L5 and L6 were written for one P and were not redone for two.
+- **Field (PHI).** φ at the locus end equals φ₀ + A arcsin v to 5.76e-4 at every run (bar 1e-2), the same drift v as the c reading.
+
+Graph: [`graph/asym_throat_k_c.svg`](https://github.com/nmoinvaz/negative-mass-raw/blob/f5d6b634a/I281-dh170/graph/asym_throat_k_c.svg) (negative-mass-raw `I281-dh170`, f5d6b634a), |k_inf/k − 1| and |c/c₀ − 1| of the 28 runs against the locus drift, with
+the numbers it prints in `graph/asym_throat_graph_output.txt`.
+
+### 2.5 The three JTK misses
+
+What is measured, in the order it was found. The misses were seen first (2.2), the diagnostics after; the diagnostics are report only and change no bar or verdict.
+
+1. **g is at its lower bound at every miss.** M0, M3 and M7 at the finer h all have g = 0.05, the lower bound of the fit k_loc = k_inf − a (r/r_end)^−g (0.3). So does M3 at h = 0.02 (+9.6e-4, inside the bar) and M12 at h/2 (+2.6e-4). No run with g > 0.05 misses; the
+   worst of those is M6 at h/2, +8.0e-4 with g = 0.44. At the bound the fit extrapolates a nearly flat approach over an unbounded range of r, so a small slope in the window moves k_inf.
+2. **The scatter of the local exponent grows by a factor of 2.2 to 5.2 when h is halved**, at every member (`noise` prints the rms of the fit residual in the window: 1.6e-5 to 1.3e-4 at the coarser h, 5.8e-5 to 3.3e-4 at the finer).
+3. **The scatter is not a difference of the evolutions in r.** The parity partners M1 and M2 are mirror images, and their stored r series agree to 1.2e-12 (h) and 2.7e-12 (h/2) relative; yet the local exponent over the last e-fold differs by a median 1.8e-5 (h) and 5.4e-5 (h/2), at most 4.1e-4 and 1.5e-3,
+   at r ≈ 336 and 345, the late end of the window (outside the window at most 1.2e-5 and 3.3e-5). PAR's dk of 2.4e-4 is this scatter read through the fit. k_loc is H² over `np.gradient(H, τ)` (`throat_scaling.local_exponent`), so a difference at the 1e-12 level reaching 1e-5 is what differencing does to a
+   noisy input; H and τ of the partners were not compared one by one, so which input carries the difference is not separated here.
+4. **Planted noise (post hoc, report only).** The question: is the observed shift of k_inf between h and h/2 the size that the finer h's extra scatter gives this estimator? Criteria NZ1 to NZ3 were written into `asym_throat.py` and committed (b21e1f8) before the command first ran, with a mutation
+   (`--mutate=noise_off`, σ = 0) that must fail NZ2, and does (NZ2 fires as declared, NZ3 too, declared "maybe"). Each member's coarser-h series gets white noise of variance rms_f² − rms_c² (the finer h's residual beyond the coarser's), 200 seeds, read by the unchanged `ts.k_inf`.
+   NZ1: the helper reproduces the stored k_inf of the coarser run, worst 0.0e+00. NZ2: the observed finer-h k_inf lies in the planted 2.5 to 97.5 percent band for 13 of 14 members (needed 12); M4 does not (observed +6.8e-4, band up to +5.1e-4). NZ3: the fraction of planted reads
+   past 1e-3 is 13% at M0, 26% at M3, 49% at M7 (needed 5% each). All three criteria pass.
+
+What it shows, and what it does not:
+
+- **Shown** (numerical evidence): at M0 and M7 the misses are of the size that the finer h's scatter gives the single-power extrapolation with g at its bound (13% and 49% of the planted reads miss); the wide-range k_fit is stable
+  and within 1.2e-3 at every run; the partners show that the scatter is not a difference of the evolutions in r.
+- **Not shown**: that noise explains the count. Planted noise puts 1.12 of the 14 finer-h reads past the bar; 3 are.
+- **Not shown**: M3. Its k_inf is +9.6e-4 at h = 0.02, where the scatter is 4.5e-5 and g is already at the bound; the control starts from that read, so it cannot account for it. The approach of M3 in the window is not one power law of the fitted kind. Cause not known.
+- **Not shown**: M4. The shift from h to h/2 (+2.4e-4 to +6.8e-4) is above the planted band; part of the h-dependence is not white noise.
+
+White noise is an assumption (the real scatter is correlated), the 2.5 to 97.5 percent band is the spread of the estimator under that assumption, not an error bar of any k, and the control cannot tell scatter from a systematic change of the approach with h. The reading
+consistent with all four items is an extrapolation limited by the scatter of the local exponent at the finer h, with g at its bound; it is the same limit that #230 recorded for K6X and WS at D = 6, h = 0.003 and for which [throat_scaling.md](throat_scaling.md) lists recommended task 4. The 1e-3 bar was
+set for the coarser grids of #230 and is not met by this estimator at D = 4, h = 0.01 on three members; it is not loosened.
+
+### 2.6 Parity, splits and the two h
+
+- **PAR.** M1 and M2: v at the end is opposite to 3.3e-8 and φ to 7e-13 at h/2 (3.5e-8 and 5.5e-13 at h), so the partners are mirror images; k_inf differs by 9.6e-6 at h (inside the bar) and 2.4e-4 at h/2 (outside it), through the scatter of 2.5 item 3.
+- **SPL.** The spread of k_inf over M0 to M4 (one total, five splits, φ₀ from −0.2 to +0.3 and v from 0 to ±0.50) is 2.73e-3 at h/2 and inside 1e-3 at h = 0.02 (the largest difference there, M3 against M0, is 9.7e-4); at h/2 it is M0 (−1.4e-3) against M3 (+1.3e-3). M8 and M9 (D = 5) and M11
+  and M12 (D = 6) agree within 2.4e-4 at both h.
+- **HH.** k_inf at h and h/2 differs by 1.54e-3 (M7) and 1.4e-3 (M0), the two runs whose g reaches the bound at h/2 with a large shift; M6 shifts by 7.8e-4, M3 by 3.8e-4. At D = 5 and 6 the largest is 2.6e-4 (M12).
+
+### 2.7 Controls and mutations
+
+The planted case runs through the same locus code (PL1 and PL2, 2.2) and reproduces #230's stored k_inf of the mirror member to 2.1e-7 and the one-sided writing of it exactly. The fire sets of 1.5 hold: the reduced suite (R0 to R3, D = 4, h = 0.02, X = 100) passes unmutated, and each mutation
+fires the checks computed there, none silent. PL3b fires only at the larger amplitude (1.3). Every check that fails on the runs of record failed on a real difference between the reads and the prediction, not on a control: the controls CF5, PL1 to PL3b all pass.
+
+### 2.8 Bearing on #280
+
+#280 ([h1_amplitude.md](h1_amplitude.md)) derives, *conditional* on (AF), (SP) and (GR) and with k and c from A conditional on (DC), A = (φ_R − φ_L)/π plus the offset (φ_R + φ_L)/2; it keeps A = (2/π)(φ_∞ + b_R) (one end) as the alternative to be told apart. These runs test the consequence off the mirror
+symmetry on 14 members (D = 4, 5, 6; totals −0.1 to +0.4; offsets −0.2 to +0.3; drifts to ±0.50), and *numerical evidence* supports the total step: k within 1.72e-3 of 2/(nA² − n − 1) at all 28 runs (25 within 1e-3), the one-end amplitude excluded by two orders of magnitude (2.3), SEP and PHI (which do not use
+the extrapolation) at 2.1e-4 and 5.8e-4, c after the drift factor within 8.05e-6, and the offset φ₀ a symmetry of k and c (M1, M2 and M0 at one total, offsets +0.2, −0.2, 0). It does not remove any condition of #280: (AF), (SP), (GR) and (DC) are not tested one by one, and v = ν is still not derived (2.4).
+The six JTC misses here (M1, M2, M4) are of the kind #280 recorded for one member (1.06e-3): c at r = 50a still approaching its limit at large A² and drift, which JTCX removes.
+
+### 2.9 Discrepancies, reported (the coordinator decides)
+
+1. **JTK, HH, SPL: three runs** (M0, M3, M7 at the finer h) miss 1e-3 by 1.4e-3, 1.3e-3, 1.7e-3; g is at its bound; the cause is consistent with scatter-limited extrapolation (M0, M7) and not known for M3 (2.5).
+2. **PAR** at h/2: dk 2.4e-4 between data that agree to 3.3e-8.
+3. **JTC: M1, M2, M4** at both h (−1.45e-3, −1.39e-3, −3.03e-3, −2.72e-3); the extrapolated reading passes (2.4).
+4. **M4** shifts with h by more than the planted noise allows (2.5); it stays inside the bar.
+5. **PL3b** as declared did not fire (1.3), accepted by the coordinator; **X = 100** was too short for k_inf at M1 and M6 (1.6), the reason for X = 400. At X = 400 three D = 4 members still miss at h/2, so a short X is not the cause there; M3 has g at the bound at X = 400 at both h.
+
+### 2.10 Recommended tasks
+
+1. **A better-conditioned estimator of k at fine h** (carries #230's recommended task 4). What: take k from the throat-relation series (k = H²/Ḣ from ρ, no numerical derivative) as the extrapolation input, with a planted control at the observed scatter, correlated as well as white. Why: 2.5 item 3 suggests the
+   scatter of the local exponent is made by differencing H, and limits the extrapolation. Acceptance (can fail): M1 and M2 at h = 0.01 agree to 1e-4 (PAR); M0, M3, M7 at h = 0.01 are within 1e-3 of the prediction; the planted case recovers its k to 1e-3 at the finer-h scatter of 2.5 item 2 (rms up to 3.3e-4). Depends on: #281, #230.
+2. **The approach of M3 in the window.** What: M3 (0.3, 0.1) at X = 800, h = 0.02 (about 15 min), and the window read with two-term and three-term approaches. Why: M3's g is at the bound at both h with scatter of 4.5e-5, which the noise control cannot account for. Acceptance (can fail): k_inf within 1e-3 with g above 0.05, or the
+   shape of the approach named. Depends on: #281.
+3. **Derive v = ν.** What: from the closed form with P^± (power laws of one exponent each), show that the locus drift v of #225 equals ν = (m − 1)/(m + 1) with m from the ratio of the exponents, and read the two exponents from the stored P⁺ and P⁻ of M1, M3, M4. Why: it removes the condition on JTC and JTCX. Acceptance (can fail): the measured ν
+   within 1e-3 of v at those members. Depends on: #281, #280.
