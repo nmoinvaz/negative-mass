@@ -645,9 +645,9 @@ One core of the Raspberry Pi 5. Development runs are not counted.
 | stage | wall time |
 |---|---|
 | pilot | 3.1 h |
-| controls and planted | 0.12 h |
+| controls, their mutations and planted | 0.25 h |
 | runs | 10.0 h |
 | record | 0.64 h |
 | reorder | 0.25 h |
-| gauge | 0.15 h |
-| total | 14.2 h |
+| gauge (for §9, and again after `record`) | 0.16 h |
+| total | 14.3 h |
