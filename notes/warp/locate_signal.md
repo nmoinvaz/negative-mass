@@ -443,3 +443,27 @@ wrong in 28 resolved results has a 95 % upper limit of 10 % (limit 3).
    (the 180 cells meet it now) and no null series resolved; on the stress columns of W3d at most 1 wrong per 100 resolved
    in each lane (double-double has 2 now); the resolved results of the W2 stress columns reported against the 4205 of
    the signal on; a control that scales the estimate by 1e-3 fails the check. Depends on task 1 and on #252.
+
+## Coordinator's review (#251)
+
+Read: the design (f85265c, committed and posted before the first run of record), the rulings on criterion 8 (outcome (b)), the
+results of section 9, the closing comment and nmoinvaz/multisolver#63 at b4d7e97. The files here are those the brief names.
+
+Rerun on the Mac (aarch64, NEON backend of multidouble), in a worktree of the pull request at b4d7e97, into negative-mass-raw
+`I251-dh170/mac_review`:
+
+```
+cargo test --release --test locate -- --nocapture --test-threads=2
+```
+
+- 12 tests pass and 5 are ignored (the sweep and report tests), 218 s. `bitwise_across_backends` gives the fingerprint
+  0xcc8a555fc5d8543f with the signal on and 0x8fcffd3b32ed2d42 with `Opts::legacy()`, the values of runs 10, 17, 18 and 30 on
+  dh170 (default, `--features portable`, `+avx2,+fma`): the results are bitwise the same on aarch64.
+- One mutation: the default `noise_factor` set to 2e-3 (the response a thousand times too small, as the control `noise-faint`)
+  in `src/locate.rs`. `bitwise_across_backends` fails (the fingerprint changes); `d6_f64_is_met` and
+  `legacy_is_the_locator_of_206` pass, as they should (D6's bar is below the cap without the noise term, and legacy has none).
+
+Not rerun: the sweeps of record, the held-out seeds and #252's `rounding_sweep`. Ruling on discrepancy 8: the noise check
+keeps the index round((n − 1) q) it was run with, with its comment saying so (b4d7e97). A nearest-rank quantile is a follow-up,
+since changing it now would change a check after the runs of record. Criterion 8 stays NOT MET in quad-double as stated in
+section 9.3.
