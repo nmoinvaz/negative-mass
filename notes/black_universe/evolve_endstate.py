@@ -1232,6 +1232,11 @@ def with_M(col, keep, M):
     return out
 
 
+def tenth(h_diff, d):
+    """whether the h difference is at most a tenth of d, d taken as 1 where it is only known to be at least 1; never without an h difference"""
+    return math.isfinite(h_diff) and h_diff <= min(d, 1.0) / 10
+
+
 def verdicts(c, dA, outs):
     """outs: {h: stored columns}. Returns table rows (c, dA, h, x+, t, best, d, r used, cells not used, verdict)."""
     mem, (hc, hf), ho = ep.Member(c), FINE[c], ORDER_H.get(c)
@@ -1298,7 +1303,7 @@ def verdicts(c, dA, outs):
             if met[n] and matched and hd[n] <= TOL:
                 best = min(matched, key=lambda k: left[k][0])
                 value, verdict = left[best][0], "match"
-            elif met[n] and value > TOL and hd[n] <= value / 10:
+            elif met[n] and value > TOL and tenth(hd[n], value):
                 verdict = "shown not to match"
             else:
                 verdict = "undecided"
@@ -1313,7 +1318,7 @@ def verdicts(c, dA, outs):
         rr = max(abs(x.r_min / y.r_min - 1) for x, y in zip(ev_[hc]["slices"], ev_[hf]["slices"]))
         res = [v for v in hd if not math.isnan(v)]
         rm = max(res) if res else math.inf
-        none = (a[0] > TOL and rr <= a[0] / 10) or (all(met) and in_order[1] > TOL and rm <= in_order[1] / 10)
+        none = (a[0] > TOL and rr <= a[0] / 10) or (all(met) and in_order[1] > TOL and tenth(rm, in_order[1]))
         static = a[0] <= TOL and in_order[1] <= TOL and all(met)
         say(f"  between h = {hc:g} and {hf:g}: min r at the same x+ {fmt(rr)}; M at equal r:")
         for m in ms:
