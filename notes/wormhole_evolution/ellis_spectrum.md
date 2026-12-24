@@ -76,6 +76,10 @@ Even (Y(0) = 1) and odd (Y ∼ l³) throat solutions, outgoing at infinity along
 
 - **None lies in the region of κ** (Re W ∈ [−1.4, −0.2], Im W ∈ [0, 1]; S2 met in four of four). The confirmed zeros decay in less than 0.4 time units (rates 2.6 to 5.7).
 - The two candidates move with the ray by 1.8e-2 and 0.18: S3 fails for the odd sectors as the README predicted; they are not reported as modes.
+  *Update (#292, [ellis_qnm2.md](ellis_qnm2.md)): a Leaver series about the throat, sharing the operator, the throat conditions and the
+  sheet but no integrator, contour or root finder with this code, finds converged zeros at both candidates: W = −6.78046 + 0.46754 i
+  (D = 5 odd) and −7.21379 + 0.26741 i (D = 4 odd), each with winding 1 on a circle of radius 0.05. That puts "not a zero" in
+  question; it does not overturn it (*numerical evidence*; the shared operator is not tested).*
 - The region |W| < 0.2 and the second sheet (Im W < 0 continued through the cut) are not covered. Zeros hugging the cut at small |W| would be invisible to a contour rotation (it needs |θ| above π/2 − arctan(Ω/γ), and the continuation beyond the axis is the other sheet).
 - **Complex scaling** (Chebyshev collocation on l = z(s), rotation −0.7, −0.85, −1.0, N = 481, S = 26, Dirichlet ends, parity reduced) exposes the unstable mode (relative 6.4e-5 at D = 5, 7.6e-5 at D = 4; W2) and no other isolated eigenvalue with |W²| < 80 in either parity (S4);
   the rest is the rotated continuum. This cannot reach the zeros near the cut (their Ω/γ ≤ 0.09 needs |θ| > 1.48; at −1.53 and −1.555 the eigenvalues nearest the targets are continuum), so the shooting zeros are confirmed by one code only.
