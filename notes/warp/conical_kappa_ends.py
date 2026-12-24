@@ -193,8 +193,24 @@ MUT_FLOW_STEPS = 8000
 MUT_CONT_SECONDS = 120
 
 
+FAR_RATIO = 100
+GAP_BOUND = 10
+START_FRAC = 0.1
+BOUND_H_REL = 1e-9
+GROW_MAX = 2
+FOLLOWERS = ("rank", "rank-off", "bound-off")
+
+
 class ComplexRoot(Exception):
     """the root of N nearest to the extrapolated F'' is not real at a stage point"""
+
+
+class FarUndefined(Exception):
+    """a step whose kappa changes sign has no far root at one of its ends"""
+
+
+class Undetermined(Exception):
+    """the followed root cannot be told from another one"""
 
 
 def _frac(s, mpm):
@@ -239,11 +255,17 @@ def nearest_root(co, eta, F, g, xref, dps, rule=None):
         x = max(rts, key=lambda r: mpm.re(r))
     else:
         x = min(rts, key=lambda r: abs(r - xref))
+    return _real_part(x, rts, xref, dps), rts
+
+
+def _real_part(x, rts, xref, dps):
+    """the real part of the followed root x: ComplexRoot when its imaginary part exceeds COMPLEX_TOL of its distance to the farthest root"""
+    mpm = mp()
     if abs(mpm.im(x)) > mpm.mpf(10) ** (-(dps - 12)) * (abs(x) + abs(xref)):
         far = max(rts, key=lambda r: abs(r - x))
         if abs(mpm.im(x)) > mpm.mpf(COMPLEX_TOL) * abs(far - x):
             raise ComplexRoot()
-    return mpm.re(x), rts
+    return mpm.re(x)
 
 
 def rhs_root(co, dps, rule):
@@ -254,11 +276,114 @@ def rhs_root(co, dps, rule):
     return f
 
 
+def kappa_of(eta, Y):
+    return Y[0] * Y[0] - eta * eta - 1
+
+
+def rank_order(rts, dps):
+    """the indices of the roots by real part; a complex pair ties and is ordered by the sign of the imaginary part"""
+    mpm = mp()
+    cut = mpm.mpf(10) ** (-(dps - 12)) * max(abs(r) for r in rts)
+    cx = [i for i, r in enumerate(rts) if abs(mpm.im(r)) > cut]
+    mid = sum(mpm.re(rts[i]) for i in cx) / 2 if len(cx) == 2 else None
+    key = [(mid, mpm.im(r)) if mid is not None and i in cx else (mpm.re(r), 0) for i, r in enumerate(rts)]
+    return sorted(range(len(rts)), key=lambda i: key[i])
+
+
+def far_side(rts):
+    """(side, index) of the far root, whose modulus exceeds FAR_RATIO times the second largest: side 0 when it is negative, 2 when positive; (None, None) when no root is far"""
+    mpm = mp()
+    mods = sorted(((abs(r), i) for i, r in enumerate(rts)), reverse=True)
+    if mods[0][0] > FAR_RATIO * mods[1][0]:
+        return (0 if mpm.re(rts[mods[0][1]]) < 0 else 2), mods[0][1]
+    return None, None
+
+
+class RankFollow:
+    """the follower of conical_offgrid.md 12.6: the root of rank r among the three roots of the cubic sorted by real part.  nearest=True takes the nearest root as 12.1
+    (mutation rank-off), bound=False drops the gap bound and the resolution floor (mutation bound-off), far=False drops the far-root shift (planted cubics without a kappa-curve)"""
+
+    def __init__(self, co, dps, nearest=False, bound=True, far=True):
+        mpm = mp()
+        self.co, self.dps, self.nearest, self.bound, self.far = co, dps, nearest, bound, far
+        self.floor = mpm.mpf(10) ** (-(dps - 12) / mpm.mpf(2))
+        self.r = self.side = self.pos = self.last = self.fin_rank = None
+        self.start_ratio = self.start_ratio_x0 = None
+        self.far_followed = False
+
+    def roots(self, eta, Y, xref):
+        a = [cc(Y[0], Y[1], eta) for cc in self.co]
+        return cubic_roots(a, xref, self.dps)
+
+    def begin(self, eta, Y, x0):
+        """r is the rank of the root nearest to x0, which must be nearer than START_FRAC of its distance to the next root"""
+        mpm = mp()
+        x0 = mpm.mpf(x0)
+        rts = self.roots(eta, Y, x0)
+        n = min(range(3), key=lambda i: abs(rts[i] - x0))
+        others = [j for j in range(3) if j != n]
+        nxt = min(abs(rts[j] - rts[n]) for j in others)
+        self.start_ratio = abs(rts[n] - x0) / nxt if nxt != 0 else mpm.inf
+        self.start_ratio_x0 = abs(rts[n] - x0) / min(abs(rts[j] - x0) for j in others)
+        if not self.nearest and not self.start_ratio < START_FRAC:
+            raise Undetermined("start")
+        self.commit(eta, Y, rts, n)
+
+    def _pick(self, eta, Y, xref):
+        rts = self.roots(eta, Y, xref)
+        if self.nearest:
+            return rts, min(range(3), key=lambda i: abs(rts[i] - xref))
+        rank = self.r
+        if self.far and not self.far_followed and (kappa_of(eta, Y) > 0) != self.pos:
+            side, _ = far_side(rts)
+            if side is None or self.side is None:
+                raise FarUndefined()
+            rank += (side == 0) - (self.side == 0)
+        if not 0 <= rank <= 2:
+            raise Undetermined("rank")
+        return rts, rank_order(rts, self.dps)[rank]
+
+    def root(self, eta, Y, xref):
+        """(x, roots, index) of the followed root at a state.  The rank moves by the far root's change of side when kappa changes sign against the last accepted state"""
+        rts, idx = self._pick(eta, Y, xref)
+        self.last = idx
+        return _real_part(rts[idx], rts, xref, self.dps), rts, idx
+
+    def commit(self, eta, Y, rts, idx):
+        self.pos = kappa_of(eta, Y) > 0
+        self.r = rank_order(rts, self.dps).index(idx)
+        side, fi = far_side(rts) if self.far else (None, None)
+        self.side, self.far_followed = side, fi == idx
+        self.fin_rank = None if side is None else self.r - (side == 0)
+
+    def bound_error(self, eta, Ye, x5, rts, idx):
+        """GAP_BOUND |x5 - x4| / g with x4 the followed root at the embedded state and g the distance from x5 to the nearest other root; inf when the embedded state has no
+        real followed root.  The step is accepted when this is at most 1"""
+        mpm = mp()
+        g = min(abs(rts[j] - rts[idx]) for j in range(3) if j != idx)
+        try:
+            rts4, idx4 = self._pick(eta, Ye, x5)
+            x4 = _real_part(rts4[idx4], rts4, x5, self.dps)
+        except (ComplexRoot, FarUndefined, Undetermined):
+            return mpm.inf
+        return GAP_BOUND * abs(x5 - x4) / g if g != 0 else (mpm.inf if x5 != x4 else mpm.mpf(0))
+
+
+def rhs_follow(fol):
+    """the system (F, g)' = (g, x), x the root of rank r of the follower"""
+    def f(eta, Y, xr):
+        x, rts, _ = fol.root(eta, Y, xr)
+        return [Y[1], x], x, rts
+    return f
+
+
 def continue_below(f, eta, Y, d0, eta_stop, dps=30, rtol="1e-12", atol="1e-30", cap=0.02, eta_cap=0.05, h_min_rel=None, max_steps=3000000,
-                   stop=None, marks=(), observe=None, t_max=None, x0=None):
+                   stop=None, marks=(), observe=None, t_max=None, x0=None, follow=None):
     """Dormand-Prince 5(4) in eta downward from (eta, Y = (F, F', ...)) with the system f(eta, Y, xr) -> (dY, x, roots).
     x0 is the F'' to start from.  The step is at most cap * max(distance travelled, d0) and eta_cap * eta, and is rejected when the embedded error exceeds rtol or when a stage's root is complex;
     each eta in marks (descending) is landed on exactly.  stop(eta, Y, x, roots) returns a label or None after each accepted step.
+    follow is a RankFollow whose root f takes: a step is also rejected when it fails the gap bound or when |F''| grows by more than GROW_MAX in a step that changes the sign of kappa,
+    and the label is UNDETERMINED when the start, the rank, the far root or the gap cannot be resolved.
     Returns the label, the final state, counts, and the smallest relative distance of the followed root to another root."""
     mpm = mp()
     mpm.mp.dps = dps
@@ -275,15 +400,28 @@ def continue_below(f, eta, Y, d0, eta_stop, dps=30, rtol="1e-12", atol="1e-30", 
     d0 = mpm.mpf(d0)
     hmin_rel = mpm.mpf(10) ** (-(dps - 10)) if h_min_rel is None else mpm.mpf(h_min_rel)
     h = -d0 * mpm.mpf("1e-3")
-    x = f(eta, Y, mpm.mpf(x0) if x0 is not None else Y[2])[1]
+    x0 = mpm.mpf(x0) if x0 is not None else Y[2]
+    label = reason = None
+    rts = None
+    if follow is not None:
+        try:
+            follow.begin(eta, Y, x0)
+        except Undetermined:
+            label, reason = "UNDETERMINED", "start: the flow's F'' is not within 0.1 of the gap to the next root"
+    x = x0
+    if label is None:
+        _, x, rts0 = f(eta, Y, x0)
+        if follow is not None:
+            rts = rts0
+            if observe is not None:
+                observe("start", eta, Y, x, rts)
     xprev = eprev = None
     nacc = nrej = ncomplex = 0
-    label = None
     gap = (mpm.inf, None)
     t0 = time.time()
     k1 = None
-    rts = None
     last_fail = None
+    h_floor = lambda h, eta: abs(h) < BOUND_H_REL * max(eta0 - eta, d0)
     while label is None:
         if nacc >= max_steps or (t_max is not None and time.time() - t0 > t_max):
             label = "STEPLIMIT"
@@ -320,6 +458,15 @@ def continue_below(f, eta, Y, d0, eta_stop, dps=30, rtol="1e-12", atol="1e-30", 
             if abs(h) < COMPLEX_H * max(eta0 - eta, d0):
                 label = "COMPLEX"
             continue
+        except FarUndefined:
+            last_fail = "far"
+            h = h / 2
+            if h_floor(h, eta):
+                label, reason = "UNDETERMINED", "far root: not defined at a step that changes the sign of kappa"
+            continue
+        except Undetermined:
+            label, reason = "UNDETERMINED", "rank: the followed rank leaves 0..2"
+            continue
         if err > 1:
             nrej += 1
             last_fail = "error"
@@ -328,6 +475,9 @@ def continue_below(f, eta, Y, d0, eta_stop, dps=30, rtol="1e-12", atol="1e-30", 
         en = eta + h
         try:
             dYn, xn, rts_n = f(en, Yn, x + slope * h)
+            if follow is not None:
+                idx = follow.last
+                errb = follow.bound_error(en, Ye, xn, rts_n, idx) if follow.bound else 0
         except ComplexRoot:
             ncomplex += 1
             last_fail = "complex"
@@ -335,14 +485,40 @@ def continue_below(f, eta, Y, d0, eta_stop, dps=30, rtol="1e-12", atol="1e-30", 
             if abs(h) < COMPLEX_H * max(eta0 - eta, d0):
                 label = "COMPLEX"
             continue
+        except FarUndefined:
+            last_fail = "far"
+            h = h / 2
+            if h_floor(h, eta):
+                label, reason = "UNDETERMINED", "far root: not defined at a step that changes the sign of kappa"
+            continue
+        except Undetermined:
+            label, reason = "UNDETERMINED", "rank: the followed rank leaves 0..2"
+            continue
+        if follow is not None:
+            if errb > 1:
+                nrej += 1
+                last_fail = "bound"
+                h = h * max(mpm.mpf("0.2"), mpm.mpf("0.9") * max(err, errb) ** mpm.mpf("-0.2"))
+                if h_floor(h, eta):
+                    label, reason = "UNDETERMINED", "near-double root: the step error moves the followed root by more than a tenth of its gap"
+                continue
+            if (kappa_of(en, Yn) > 0) != (kappa_of(eta, Y) > 0) and abs(xn) > GROW_MAX * abs(x):
+                nrej += 1
+                last_fail = "growth"
+                h = h / 2
+                continue
         eprev, xprev = eta, x
         eta, Y, x, rts = (target if landing else en), Yn, xn, rts_n
         k1 = dYn
         nacc += 1
+        if follow is not None:
+            follow.commit(eta, Y, rts, idx)
         if rts is not None:
-            gp = sorted(abs(r - x) for r in rts)[1] / abs(x)
+            gp = sorted(abs(r - x) for r in rts)[1] / (abs(x) if x != 0 else max(abs(r) for r in rts))
             if gp < gap[0]:
                 gap = (gp, eta)
+            if follow is not None and follow.bound and gp < follow.floor:
+                label, reason = "UNDETERMINED", "near-double root: the relative gap is below the resolution of the roots"
         fac = mpm.mpf(5) if err == 0 else min(mpm.mpf(5), max(mpm.mpf("0.2"), mpm.mpf("0.9") * err ** mpm.mpf("-0.2")))
         h = h * fac
         if landing and marks:
@@ -351,11 +527,11 @@ def continue_below(f, eta, Y, d0, eta_stop, dps=30, rtol="1e-12", atol="1e-30", 
                 observe("mark", eta, Y, x, rts)
         elif observe is not None:
             observe("step", eta, Y, x, rts)
-        if stop is not None:
+        if stop is not None and label is None:
             label = stop(eta, Y, x, rts)
         if label is None and eta <= eta_stop:
             label = "ETASTOP"
-    return {"label": label, "eta": eta, "Y": Y, "x": x, "roots": rts, "acc": nacc, "rej": nrej, "complex": ncomplex, "gap": gap, "t": time.time() - t0}
+    return {"label": label, "reason": reason, "eta": eta, "Y": Y, "x": x, "roots": rts, "acc": nacc, "rej": nrej, "complex": ncomplex, "gap": gap, "t": time.time() - t0}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -365,16 +541,80 @@ F_ZERO = 1e-6
 KAPPA_E_FRAC = 0.1
 
 
-def make_stop():
+def hermite_zero(e0, v0, d0, e1, v1, d1):
+    """the zero in (e0, e1) of the cubic Hermite interpolant of v with slopes d0, d1 (200-step bisection); None when v does not change sign"""
+    mpm = mp()
+    if v0 * v1 > 0:
+        return None
+    h = e1 - e0
+
+    def H(t):
+        t2, t3 = t * t, t * t * t
+        return (2 * t3 - 3 * t2 + 1) * v0 + (t3 - 2 * t2 + t) * h * d0 + (-2 * t3 + 3 * t2) * v1 + (t3 - t2) * h * d1
+    lo, hi = mpm.mpf(0), mpm.mpf(1)
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if H(mid) * v0 > 0:
+            lo = mid
+        else:
+            hi = mid
+    return e0 + h * (lo + hi) / 2
+
+
+def hermite_value(e0, v0, d0, e1, v1, d1, e):
+    h = e1 - e0
+    t = (e - e0) / h
+    t2, t3 = t * t, t * t * t
+    return (2 * t3 - 3 * t2 + 1) * v0 + (t3 - 2 * t2 + t) * h * d0 + (-2 * t3 + 3 * t2) * v1 + (t3 - t2) * h * d1
+
+
+def quad_roots(b2, b1, b0):
+    """the real roots of b2 x^2 + b1 x + b0 ascending, None when complex"""
+    mpm = mp()
+    disc = b1 * b1 - 4 * b2 * b0
+    if disc < 0:
+        return None
+    q = -(b1 + (mpm.sqrt(disc) if b1 >= 0 else -mpm.sqrt(disc))) / 2
+    return sorted([q / b2, b0 / q]) if q != 0 else sorted([mpm.mpf(0), -b1 / b2])
+
+
+def make_stop(regular=False, co=None, fol=None, eta_kappa=None):
     """the labels of the stops: a3->0 (kappa <= 0 after kappa > 0: a transversal contact), a turning point with F' -> infinity (labelled a3->0 when the fit kappa = kappa_e + c/F'
-    has |kappa_e| <= KAPPA_E_FRAC kappa, else turn), F->0 (F reaches 1e-6 of its starting sign)"""
+    has |kappa_e| <= KAPPA_E_FRAC kappa, else turn), F->0 (F reaches 1e-6 of its starting sign).
+    regular=True (12.6) passes every change of the sign of kappa: stop.info["cross"] lists each one, read at the zero of the Hermite cubic of kappa between the last two accepted steps,
+    with the secant zero beside it, F, F' there, F'' as the root of rank fol.fin_rank of the quadratic of the cubic at kappa = 0, and its distance below eta_kappa"""
     hist = []
     info = {}
     seen = []
     sign = []
     last = []
+    prev = []
+    info["cross"] = []
+
+    def begin(eta, F, g, x):
+        prev[:] = [(eta, F, g, x)]
+
+    def crossing(p, n):
+        mpm = mp()
+        (e0, F0, g0, x0), (e1, F1, g1, x1) = p, n
+        k0, k1 = F0 * F0 - e0 * e0 - 1, F1 * F1 - e1 * e1 - 1
+        ez = hermite_zero(e0, k0, 2 * (F0 * g0 - e0), e1, k1, 2 * (F1 * g1 - e1))
+        Fz, gz = hermite_value(e0, F0, g0, e1, F1, g1, ez), hermite_value(e0, g0, x0, e1, g1, x1, ez)
+        rec = {"up": k1 > 0, "eta": ez, "eta_secant": e0 - k0 * (e1 - e0) / (k1 - k0), "F": Fz, "g": gz, "eta_prev": e0, "eta_next": e1, "x_prev": x0, "x_next": x1}
+        if eta_kappa is not None:
+            rec["below"] = eta_kappa - ez
+        if co is not None and fol is not None and fol.fin_rank is not None and 0 <= fol.fin_rank <= 1:
+            r2 = quad_roots(*[cc(Fz, gz, ez) for cc in co][1:])
+            if r2 is not None:
+                rec["x"] = r2[fol.fin_rank]
+        return rec
 
     def stop(eta, Y, x, rts):
+        if regular and prev:
+            F, g = Y[0], Y[1]
+            if (F * F - eta * eta - 1 > 0) != (prev[0][1] ** 2 - prev[0][0] ** 2 - 1 > 0):
+                info["cross"].append(crossing(prev[0], (eta, F, g, x)))
+            prev[:] = [(eta, F, g, x)]
         lab = _stop(eta, Y, x, rts)
         if lab == "F->0":
             info["prev"] = last[0] if last else None
@@ -391,7 +631,7 @@ def make_stop():
             hist.append((abs(g), kap, abs(x)))
         if kap > 0:
             seen.append(1)
-        if kap <= 0 and seen:
+        if kap <= 0 and seen and not regular:
             info.update(kappa=kap, g=g)
             return "a3->0"
         if sign[0] * F <= F_ZERO:
@@ -405,6 +645,7 @@ def make_stop():
             return "a3->0" if abs(ke) <= KAPPA_E_FRAC * abs(k2) else "turn"
         return None
     stop.info = info
+    stop.begin = begin
     return stop
 
 
@@ -437,6 +678,10 @@ def end_record(res, stop):
     out = {"label": res["label"], "eta_end": mpm.nstr(eta, 17), "F_end": mpm.nstr(F, 17), "g_end": mpm.nstr(g, 12), "x_end": mpm.nstr(x, 12), "kappa_end": mpm.nstr(F * F - eta * eta - 1, 8),
            "acc": res["acc"], "rej": res["rej"], "complex": res["complex"], "gap_rel": mpm.nstr(res["gap"][0], 6), "gap_eta": None if res["gap"][1] is None else mpm.nstr(res["gap"][1], 17),
            "t": round(res["t"], 1)}
+    if res.get("reason"):
+        out["reason"] = res["reason"]
+    if stop.info.get("cross"):
+        out["cross"] = [{k: (v if isinstance(v, bool) else mpm.nstr(v, 17)) for k, v in c.items()} for c in stop.info["cross"]]
     if res["label"] == "F->0":
         out["eta_zero"] = mpm.nstr(zero_F(stop.info.get("prev"), (eta, F, g)), 12)
     if res["label"] == "COMPLEX" and res["roots"] is not None:
@@ -470,30 +715,47 @@ def cont_dps(eta, d0):
 
 
 def run_continuation(co, state, x0, d0, rule=None, rtol="1e-12", dps=None, t_max=None, eta_stop="1e-6", marks=("1e-2", "1e-4", "1e-6"), eta_cap="0.05", curve=True,
-                     p_of=None, capture=()):
-    """continue_below from state = (eta, F, F') with F'' = x0; curve=False drops the kappa-curve and F stops (planted equations)"""
+                     p_of=None, capture=(), follower=None, eta_kappa=None, far=True, cap=0.02, observer=None):
+    """continue_below from state = (eta, F, F') with F'' = x0; curve=False drops the kappa-curve and F stops (planted equations).
+    follower 'rank', 'rank-off' or 'bound-off' (12.6) follows the rank of the root and passes the crossings of kappa = 0, which are read below eta_kappa (default: the start);
+    far=False takes the planted cubic to have no far root"""
     mpm = mp()
     if dps is None:
         dps = cont_dps(state[0], d0)
     mpm.mp.dps = dps
     eta, F, g = [mpm.mpf(v) for v in state]
-    stop = make_stop() if curve else (lambda *a: None)
+    fol = None
+    if follower:
+        fol = RankFollow(co, dps, nearest=follower == "rank-off", bound=follower != "bound-off", far=far)
+        f = rhs_follow(fol)
+        stop = make_stop(True, co, fol, eta if eta_kappa is None else mpm.mpf(eta_kappa)) if curve else (lambda *a: None)
+    else:
+        f = rhs_root(co, dps, rule)
+        stop = make_stop() if curve else (lambda *a: None)
     marks_p = {}
     caps = {}
     p_of = p_of or (lambda e, gg: e * gg)
 
     def observe(kind, e, Y, x, rts):
+        if kind == "start":
+            if hasattr(stop, "begin"):
+                stop.begin(e, Y[0], Y[1], x)
+            return
         if kind == "mark":
             marks_p[float(e)] = p_of(e, Y[1])
         for m in capture:
             if m not in caps and eta - e >= m * d0:
                 caps[m] = (e, Y[0], Y[1], x)
-    f = rhs_root(co, dps, rule)
+        if observer is not None:
+            observer(kind, e, Y, x, rts)
     res = continue_below(f, eta, [F, g], d0, mpm.mpf(eta_stop), dps=dps, rtol=rtol, stop=stop, marks=marks, observe=observe, x0=x0, t_max=t_max,
-                         eta_cap=None if eta_cap is None else mpm.mpf(eta_cap))
+                         eta_cap=None if eta_cap is None else mpm.mpf(eta_cap), cap=cap, follow=fol)
     out = end_record(res, stop if curve else make_stop())
     out["dps"] = dps
     out["rtol"] = rtol
+    if follower:
+        out["follower"] = follower
+        out["start_ratio"] = None if fol.start_ratio is None else mpm.nstr(fol.start_ratio, 6)
     if res["label"] == "ETASTOP":
         kind, r = classify_floor(marks_p)
         out["floor"] = kind
@@ -507,6 +769,8 @@ def run_continuation(co, state, x0, d0, rule=None, rtol="1e-12", dps=None, t_max
 def end_label(o):
     """the label of the task: F->0, F->inf, fold, a3->0, floor (a log end at eta = 0), regular (a regular crossing of eta = 0), else other:<stop>"""
     lab = o["label"]
+    if lab == "UNDETERMINED":
+        return "undetermined"
     if lab == "COMPLEX":
         return "fold"
     if lab == "ETASTOP":
@@ -614,9 +878,10 @@ PLANT_K0 = 1000
 PLANT_KLOG = "1e-12"
 
 
-def planted_flow_system(co, A=None, B0=None):
+def planted_flow_system(co, A=None, B0=None, D=None):
     """N_p = N - R with R(eta, F) = N(eta, F, G, X) so that every solution of F' = G(eta, F) solves N_p = 0: G = eta/(2F) + A + B(eta) kappa with A B = c^2 (a crossing with
-    y_inf = A at kappa_z = A/B), or G = eta/(2F) + B0 kappa (y = B0 kappa -> 0: a log end).  Returns the coefficient list of N_p and (G, X = G_eta + G_F G)"""
+    y_inf = A at kappa_z = A/B), or G = eta/(2F) + B0 kappa (y = B0 kappa -> 0: a log end), or with D, G = eta/(2F) + D + B0 kappa (kappa crosses 0 downward at finite F'').
+    Returns the coefficient list of N_p and (G, X = G_eta + G_F G)"""
     ce = eta0()
     sp = ce.sp
     e, F = ce.ETA, ce.F0
@@ -625,6 +890,8 @@ def planted_flow_system(co, A=None, B0=None):
         Ar = sp.Rational(A)
         B = e**2 * (e**2 + 2) / (8 * (e**2 + 1) ** 2 * Ar)
         Gx = e / (2 * F) + Ar + B * kap
+    elif D is not None:
+        Gx = e / (2 * F) + sp.Rational(D) + sp.Rational(B0) * kap
     else:
         Gx = e / (2 * F) + sp.Rational(B0) * kap
     Xx = sp.diff(Gx, e) + sp.diff(Gx, F) * Gx
@@ -836,7 +1103,10 @@ def crate_pass(paths, order, start="dz", mutate=None, out=print, sink=None):
 # ---------------------------------------------------------------------------------------------------------------
 # controls
 # ---------------------------------------------------------------------------------------------------------------
-MUTATIONS = ("cross-root", "old-root", "pred-scale", "gate-shift", "floor-p", "fold-blind")
+FOLLOWER_MUTATIONS = ("rank-off", "bound-off", "far-off")
+MUTATIONS = ("cross-root", "old-root", "pred-scale", "gate-shift", "floor-p", "fold-blind") + FOLLOWER_MUTATIONS
+MUTATION_TARGETS = {"cross-root": ("b",), "pred-scale": ("a", "b"), "gate-shift": ("a", "b"), "old-root": ("c",), "floor-p": ("d",), "fold-blind": ("d",),
+                    "rank-off": ("e",), "bound-off": ("e",), "far-off": ("e",)}
 CTRL_185 = (
     (1.5, 3000.0, 3.62378e-9, 1.95064e-5, 1.00017, -5607.753422),
     (2.0, 3000.0, 9.76452e-9, 4.39187e-5, 1.00022, -4547.849256),
@@ -884,13 +1154,160 @@ def planted_poly(kind):
     raise ValueError(kind)
 
 
+E_ETA0 = 3
+E_EPS = "1e-6"
+E_DIV = 6
+E_NEAREST = 1e-3
+E_TOL = 1e-9
+E3_TOL = 1e-9
+
+
+def pair_poly(eps, eta0=E_ETA0):
+    """e1/e2 (12.6): the cubic ((x - P)(x - Q) - eps^2)(x - S) with P = -1, Q = -(2 - t), S = 1, t = eta0 - eta, as coefficient lambdas of (F, g, eta)"""
+    mpm = mp()
+    eps, eta0 = mpm.mpf(eps), mpm.mpf(eta0)
+
+    def PQ(e):
+        t = eta0 - e
+        return mpm.mpf(-1), t - 2
+    return [lambda F, g, e: mpm.mpf(1), lambda F, g, e: -(sum(PQ(e)) + 1), lambda F, g, e: PQ(e)[0] * PQ(e)[1] - eps**2 + sum(PQ(e)),
+            lambda F, g, e: -(PQ(e)[0] * PQ(e)[1] - eps**2)]
+
+
+def pair_exact(eps, t, F0, g0):
+    """(F, F', F'') of e1 at t = eta0 - eta: F'' = (P + Q)/2 + sqrt((P - Q)^2/4 + eps^2), the followed middle root, and its two integrals in eta (L = 1)"""
+    mpm = mp()
+    eps, t = mpm.mpf(eps), mpm.mpf(t)
+    e = 2 * eps
+
+    def S1(u):
+        u = mpm.mpf(u)
+        return (u * mpm.sqrt(u * u + e * e) + e * e * mpm.asinh(u / e)) / 2 if e != 0 else u * abs(u) / 2
+
+    def S2(u):
+        u = mpm.mpf(u)
+        return (mpm.sqrt(u * u + e * e) ** 3 / 3 + e * e * (u * mpm.asinh(u / e) - mpm.sqrt(u * u + e * e))) / 2 if e != 0 else abs(u) ** 3 / 6
+    X1 = -(3 * t - t * t / 2) / 2 + (S1(t - 1) - S1(-1)) / 2
+    I1 = -(3 * t * t / 2 - t**3 / 6) / 2 + (S2(t - 1) - S2(-1) - S1(-1) * t) / 2
+    P, Q = mpm.mpf(-1), t - 2
+    return F0 - g0 * t + I1, g0 - X1, (P + Q) / 2 + mpm.sqrt((P - Q) ** 2 / 4 + eps**2)
+
+
+def run_pair(eps, follower, mark=False, rtol="1e-12"):
+    """e1/e2: the continuation of the planted cubic from t = 0 to t = 2; returns (record, result, exact (F, F', F'') at the end, t of the first accepted step whose F'' is off by E_NEAREST)"""
+    mpm = mp()
+    mpm.mp.dps = 30
+    F0, g0 = mpm.mpf(1), mpm.mpf(1)
+    co = pair_poly(eps)
+    first = []
+
+    def watch(kind, e, Y, x, rts):
+        if kind == "step" and not first and abs(x - pair_exact(eps, E_ETA0 - e, F0, g0)[2]) > E_NEAREST:
+            first.append(E_ETA0 - e)
+    o, res = run_continuation(co, (E_ETA0, F0, g0), pair_exact(eps, 0, F0, g0)[2], 1, dps=30, rtol=rtol, eta_stop=str(E_ETA0 - 2), marks=(str(E_ETA0 - 1),) if mark else (), eta_cap=None,
+                              curve=False, follower=follower, far=False, observer=watch)
+    return o, res, pair_exact(eps, E_ETA0 - res["eta"], F0, g0), (first[0] if first else None)
+
+
+E3_ETA = "1.5"
+E3_KAPPA = "1e-3"
+E3_D = "1"
+E3_B = "10"
+E3_END = "1.4"
+
+
+def plant3_system():
+    """e3: the planted equation of F' = eta/(2F) + D + B kappa, whose solutions cross kappa = 0 downward at a finite F''; returns the coefficient list of N_p and (G, X)"""
+    return planted_flow_system(coef_fns(), B0=E3_B, D=E3_D)
+
+
+def plant3_start(GX):
+    """(eta, F, F', F'') at kappa = E3_KAPPA > 0 on eta = E3_ETA"""
+    mpm = mp()
+    mpm.mp.dps = 30
+    eta = mpm.mpf(E3_ETA)
+    F = mpm.sqrt(eta**2 + 1 + mpm.mpf(E3_KAPPA))
+    return eta, F, GX[0](eta, F), GX[1](eta, F)
+
+
+def plant3_truth(GX, eta_end=E3_END):
+    """the first zero of kappa below the start and the state at eta_end, by mpmath's Taylor integrator of F' = G(eta, F) (no cubic, no roots)"""
+    mpm = mp()
+    mpm.mp.dps = 30
+    G, X = GX
+    eta0, F0, _, _ = plant3_start(GX)
+    sol = mpm.odefun(lambda s, F: -G(eta0 - s, F), 0, F0)
+    kap = lambda s: sol(s) ** 2 - (eta0 - s) ** 2 - 1
+    lo, hi = mpm.mpf(0), mpm.mpf("1e-4")
+    while kap(hi) > 0:
+        lo, hi = hi, 2 * hi
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if kap(mid) > 0 else (lo, mid)
+    s = (lo + hi) / 2
+    ez, Fz = eta0 - s, sol(s)
+    se = eta0 - mpm.mpf(eta_end)
+    Fe = sol(se)
+    return {"eta": ez, "F": Fz, "x": X(ez, Fz), "end": (mpm.mpf(eta_end), Fe, G(mpm.mpf(eta_end), Fe), X(mpm.mpf(eta_end), Fe))}
+
+
+def relerr(a, b):
+    mpm = mp()
+    return abs(a - b) / max(abs(b), mpm.mpf(1))
+
+
+def controls_follower(ctl, mut):
+    """e1-e3 of 12.6: the rank follower, the gap bound and the crossings of kappa = 0.  The mutations rank-off, bound-off and far-off swap the follower under test"""
+    mpm = mp()
+    mpm.mp.dps = 30
+    fol = mut if mut in ("rank-off", "bound-off") else "rank"
+    eps = mpm.mpf(E_EPS)
+    for _ in range(E_DIV):
+        o, res, ex, first = run_pair(eps, "rank-off")
+        if first is not None:
+            break
+        eps /= 10
+    ctl.add("e1a:nearest-root-hops", first is not None and first >= 1 and abs(res["x"] - ex[2]) > E_NEAREST,
+            f"eps={mpm.nstr(eps, 3)} first accepted state off by more than {E_NEAREST:g} at t={None if first is None else mpm.nstr(first, 6)}, |F''-exact| at t=2: {mpm.nstr(abs(res['x'] - ex[2]), 3)}")
+    o, res, ex, first = run_pair(eps, fol)
+    err = [relerr(res["Y"][0], ex[0]), relerr(res["Y"][1], ex[1]), relerr(res["x"], ex[2])]
+    ctl.add("e1b:rank-continuity", o["label"] == "ETASTOP" and first is None and max(err) <= E_TOL,
+            f"label={o['label']} |F,F',F''-exact|/max(|exact|,1)={' '.join(mpm.nstr(v, 3) for v in err)}(tol {E_TOL:.0e}) acc={o['acc']} rej={o['rej']} start_ratio={o['start_ratio']}")
+    o, res, ex, _ = run_pair("0", fol, mark=True)
+    t_end = E_ETA0 - res["eta"]
+    ctl.add("e2:double-root", o["label"] == "UNDETERMINED" and abs(t_end - 1) <= 1e-6, f"label={o['label']} reason={o.get('reason')} t_end={mpm.nstr(t_end, 12)} acc={o['acc']}")
+    o, res, ex, _ = run_pair("0", fol)
+    ctl.out(f"observation e2 without the landing mark: label={o['label']} t_end={mpm.nstr(E_ETA0 - res['eta'], 8)} gap_rel={o['gap_rel']} at eta={o['gap_eta']} |F''-exact|={mpm.nstr(abs(res['x'] - ex[2]), 3)}")
+    cop, GX = plant3_system()
+    tr = plant3_truth(GX)
+    eta, F, g, x = plant3_start(GX)
+    d0 = mpm.mpf(E3_KAPPA) / eta
+    o0, _ = run_continuation(cop, (eta, F, g), x, d0, dps=30, eta_stop=E3_END, marks=(), curve=True)
+    o, res = run_continuation(cop, (eta, F, g), x, d0, dps=30, eta_stop=E3_END, marks=(), curve=True, follower=fol, far=mut != "far-off")
+    fd = lambda e, Y, xr: ([GX[0](e, Y[0]), GX[1](e, Y[0])], GX[1](e, Y[0]), None)
+    dres = continue_below(fd, eta, [F, g], d0, mpm.mpf(E3_END), dps=30, rtol="1e-14", stop=make_stop(True), marks=(), eta_cap=mpm.mpf("0.05"), x0=x)
+    cr = o.get("cross") or []
+    e_eta = abs(mpm.mpf(cr[0]["eta"]) - tr["eta"]) if cr else None
+    e_x = relerr(mpm.mpf(cr[0]["x"]), tr["x"]) if cr and "x" in cr[0] else None
+    end = tr["end"]
+    e_end = [relerr(res["Y"][0], end[1]), relerr(res["Y"][1], end[2]), relerr(res["x"], end[3])] if o["label"] == "ETASTOP" else None
+    ok = (len(cr) == 1 and e_eta is not None and e_eta <= E3_TOL and e_x is not None and e_x <= E3_TOL and o["label"] == dres["label"] == "ETASTOP"
+          and e_end is not None and max(e_end) <= E3_TOL)
+    f = lambda v: "-" if v is None else mpm.nstr(v, 3)
+    ctl.add("e3:planted-regular-crossing", ok, f"label={o['label']} (direct {dres['label']}) crossings={len(cr)} |eta-eta_truth|={f(e_eta)} |F''-truth|={f(e_x)}(tol {E3_TOL:.0e}) "
+            f"end |F,F',F''-truth|={' '.join(f(v) for v in e_end) if e_end else '-'} acc={o['acc']} rej={o['rej']}; the 12.1 rule labels it {o0['end_label']} ({o0.get('sub')})")
+
+
 def run_controls(mut=None, out=print, only=None):
-    """(a) #185's three points through the pipeline, (b) planted crossing and log end, (c) planted and real tangency, (d) planted end labels.  Returns the failed names"""
+    """(a) #185's three points through the pipeline, (b) planted crossing and log end, (c) planted and real tangency, (d) planted end labels, (e) the follower of 12.6.
+    Returns the failed names"""
     global COMPLEX_TOL
     mpm = mp()
     ctl = Ctl(out)
     co = coef_fns()
-    want = lambda n: only is None or n in only
+    if mut in FOLLOWER_MUTATIONS:
+        only = ("e",)
+    want = lambda n: (only is None and (n != "e" or mut is None)) or (only is not None and n in only)
     rule = "largest" if mut == "old-root" else None
     tm = MUT_CONT_SECONDS if mut else None
     p_of = (lambda e, g: g) if mut == "floor-p" else None
@@ -981,6 +1398,8 @@ def run_controls(mut=None, out=print, only=None):
             fd = planted_poly("fold")
             o, _ = run_continuation(fd, (mpm.mpf("1.5"), 1, 1), 2 + mpm.sqrt(mpm.mpf("0.5")), 1, dps=30, eta_stop="0.5", marks=(), eta_cap=None, curve=False)
             ctl.add("d6:planted-fold", o["end_label"] == "fold" and abs(mpm.mpf(o["eta_end"]) - 1) <= FOLD_TOL, f"label={o['end_label']} eta_end={o['eta_end']} roots_rel={o.get('roots_rel')}")
+        if want("e"):
+            controls_follower(ctl, mut)
     finally:
         COMPLEX_TOL = saved_tol
     return [n for n, ok in ctl.rows if not ok]
@@ -1078,7 +1497,7 @@ def main(argv):
         silent = []
         fired_all = True
         for m in MUTATIONS:
-            bad = run_controls(m, out=silent.append)
+            bad = run_controls(m, out=silent.append, only=MUTATION_TARGETS[m])
             print(f"mutation {m}: fires {len(bad)} controls: {', '.join(bad) if bad else 'NONE'}", flush=True)
             fired_all = fired_all and bool(bad)
         return 0 if fired_all else 1
