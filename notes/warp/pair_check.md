@@ -362,3 +362,28 @@ bears on its labels at the ten records of §11 that change and at (±2, ±3000):
 them is a pair of branch points x* ± iδ, not a real singularity at x*. Whether that changes a rank label is for #203 to
 decide. At (1.5, 1e4) the `a3->0` of the dd lane and the `TINYSTEP` of the qd lane are the same pair, read by two
 lanes of the library.
+
+## Coordinator's review (#307)
+
+Read: the design (3911be7, pushed before the script of record 421ab9a), the stated mutation rows (9f42e92), the results and
+the diff. The files are those the task names, plus the graph, which the note lists.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python` under `uv run` with the note's pinned gmpy2 and mpmath,
+`nice -n 10`, 2 jobs), into raw `I307-dh170/mac_review` (`run_review.sh` there):
+- the default invocation with `--no-controls` (the plants, the 14 traced points and the state scan), exit 0 in 2882 s.
+  Its 104 check lines are identical, byte for byte, to the first 104 of the output of record. The other 13 lines of
+  record are the controls, not rerun as a set.
+- `--mutate=im-zero`, the control: 8 of 35 checks fail, `plants_classified` and `plants_location` at the four planted
+  pairs, as the note says for this mutation run with every check.
+
+Remarks.
+- **A direct `--mutate=NAME` run exits 0** even when checks fail: `main()` returns `rc if MUT is None else 0`. The controls
+  gate only through the default invocation, which runs each mutation in its own process and compares its fired set.
+  AGENTS.md asks a validation script to exit non-zero when its check fails. Reported, not changed here.
+- The result is a pair at all 11 points and both lanes at (1.5, 1e4), with I equal to the library's reference to four
+  digits. The reader shares the polynomial N and the start state with the crate (discrepancy 5), so an error in N would
+  be in both. The 1.5e-11 of `conical_offgrid.md` §11 is not in x units (discrepancy 2); it was not traced.
+- The traces come from a scratch build with two print statements outside the repository (`trace/trace_print.diff`).
+
+Status: *numerical evidence*. Bearing on #203: the a₃ → 0 ends of the ten changed records and of (±2, ±3000) read as pairs
+x* ± iδ, not real singularities.
