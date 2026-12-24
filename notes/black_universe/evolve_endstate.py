@@ -445,6 +445,19 @@ def fit_lam(cols, L, K):
     return hi, interval(hi)
 
 
+def fit_K(cols, L):
+    """K and beta both free: a scan of K over (1e-4, 3), then a bounded search between the best point's neighbors: (max relative error, K)"""
+    from scipy.optimize import minimize_scalar
+    grid = np.geomspace(1e-4, 3.0, 300)
+    vals = [fit_lam(cols, L, K)[0] for K in grid]
+    j = int(np.argmin(vals))
+    if not math.isfinite(vals[j]):
+        return math.inf, math.nan
+    res = minimize_scalar(lambda K: min(fit_lam(cols, L, K)[0], 2.0), bounds=(grid[max(j - 1, 0)], grid[min(j + 1, len(grid) - 1)]),
+                          method="bounded", options=dict(xatol=1e-10))
+    return (float(res.fun), float(res.x)) if res.fun < vals[j] else (vals[j], float(grid[j]))
+
+
 def fit_269(mem, slices, recorded):
     """L from M on the slices (one value), beta from min r on the recorded columns; per slice (dM, dphi, dmin r)"""
     M = np.concatenate([c.M for c in slices])
@@ -824,10 +837,11 @@ def check_P3():
         cols = planted_269(h, 0.0 if mut("beta0") else 0.05)
         lam = [abs(c.r_min / math.sqrt(truth.lam2(pf.V0 + SQ2 * c.xp)) - 1) for c in cols]
         fit = fit_269(mem, cols, cols)
+        free = fit_K(cols, fit["L"])[1]
         dr, dM = static_test(cols)
         ok &= max(lam) <= TOL and max(max(p) for p in fit["per"]) <= TOL and fit["dlam"] <= TOL and (dr > TOL or dM > TOL)
         notes.append(f"h = {h:g}: min r against lambda {max(lam):.1e}; L = {fit['L']:.6f}, beta = {fit['beta']:.6f}; "
-                     + ", ".join(f"(M {a:.1e}, phi {b:.1e}, min r {c:.1e})" for a, b, c in fit["per"]) + f"; static min r {dr:.1e}, M {dM:.1e}")
+                     + ", ".join(f"(M {a:.1e}, phi {b:.1e}, min r {c:.1e})" for a, b, c in fit["per"]) + f"; static min r {dr:.1e}, M {dM:.1e}; K free {free:.5f} against {mem.K:.5f}")
     check("P3", "the planted exact family (#269, beta = 0.05): min r = lambda(sqrt2 x+) to 1e-3, the #269 rule accepts it, and the columns read as not static",
           ok, "; ".join(notes))
 
@@ -853,7 +867,7 @@ def controls(only=None):
 # verdicts and tables
 # --------------------------------------------------------------------------------------------------------------------
 def fmt(d):
-    return "-" if not math.isfinite(d) else f"{d:.2e}"
+    return "-" if math.isnan(d) else ">=1" if math.isinf(d) else f"{d:.2e}"
 
 
 def event217(c, out, col, t):
@@ -920,12 +934,13 @@ def verdicts(c, dA, outs):
         cand, f269 = candidates(mem, sl, rec)
         ev_[h] = dict(slices=sl, cand=cand, f269=f269)
         rec = [c for c in rec if c.inner]
-        say(f"  h = {h:g}: #269 fit L = {f269['L']:.6g} (M over the slices {fmt(f269['dM_all'])}), beta = {f269['beta']:.6g} "
-            f"(min r over {len(rec)} columns {fmt(f269['dlam'])})")
-        from scipy.optimize import minimize_scalar
+        say(f"  h = {h:g}: #269 fit L = {f269['L']:.6g} (M over the slices {fmt(f269['dM_all'])}), "
+            + (f"beta = {f269['beta']:.6g} (min r over {len(rec)} columns {fmt(f269['dlam'])})" if math.isfinite(f269["beta"])
+               else f"no beta brings the min r error below 1 on {len(rec)} columns"))
         for label, cs in (("slices", sl), ("all columns", rec)):
-            res = minimize_scalar(lambda K: fit_lam(cs, f269["L"], K)[0] if fit_lam(cs, f269["L"], K)[0] < 2 else 2.0, bounds=(1e-3, 3.0), method="bounded")
-            say(f"    with K free on {label}: K = {res.x:.5f} against -2c/pi = {mem.K:.5f}, min r {fmt(fit_lam(cs, f269['L'], res.x)[0])}")
+            err, K = fit_K(cs, f269["L"])
+            say(f"    with K free on {label}: " + (f"K = {K:.5f} against -2c/pi = {mem.K:.5f}, min r {fmt(err)}"
+                                                if math.isfinite(err) else "no K and beta bring the min r error below 1"))
         for n, col in enumerate(sl):
             d = cand[n]
             dM, dphi, dr = f269["per"][n]
