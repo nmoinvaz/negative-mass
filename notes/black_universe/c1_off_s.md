@@ -221,3 +221,28 @@ c1_off_s.py mutations RUNS                                                      
 ```
 
 `c1_off_s_output.txt` is `derive`, `check`, `table` and `mutations` of the runs of record (negative-mass-raw `I303-negative-mass-sprite2/runs`, caches in `cache/`). The field array at h = 0.0025 is about 440 MB (3 × 2801 × 6.5e3 doubles; not measured as a peak).
+
+## Coordinator's review (#303)
+
+Read: the saved design (raw `DESIGN.md`, 13:35 UTC, before the first run of record), the derivation, the results and the diff.
+The files are those the task names. `static_c1.md` §8's sentence that no single-point formula exists for the pulses stays, and a
+dated update after it points here (the coordinator's edit, not this note's §8 replacement).
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`), the marches from scratch, into raw
+`I303-negative-mass-sprite2/mac_review` (`run_review.sh` there), 1 min 24 s:
+
+- `derive`: 4 of 4 (S1 to S4), exit 0.
+- `check`: 10 of 10, exit 0. The lines of P1 to P4 equal the sprite's; K0, K1, K3 and K4 differ at roundoff (K4's five points
+  9.78e-11 against 8.78e-11, bar 1e-6).
+- `check --mutate=n_noN`: K1, K2, K4, P1, P2, P3 and P4 fail, the declared set.
+
+Remarks.
+- The closest prior statement is Iyer and Wald's: for a Killing field ξ of the background and δg solving the linearized equations,
+  δQ_ξ − ξ·Θ(δg) is closed (V. Iyer and R. M. Wald, Phys. Rev. D 50 (1994) 846, arXiv gr-qc/9403028; checked at arXiv). A closed
+  form on the spherically reduced quotient is a constant function, which is what Φ is. That Φ is this quantity, up to a factor,
+  is not shown; it is #312's question. Until then Φ is a conserved quantity found and checked here, and the reading stays
+  *(unverified)*.
+- The issue's 1e-6 is relative, and the pulses have c₁ = 0; the bar was read as 1e-6 of the pulse amplitude, stated before the
+  runs.
+
+Status: Φ's conservation *checked symbolically*; the one-point readings on #232's solver *numerical evidence*.
