@@ -1,0 +1,214 @@
+# polar_complex_output.txt: outputs of record of polar_complex.py (#242), assembled from negative-mass-raw I242-negative-mass-sprite1
+# machine: Fly sprite negative-mass-sprite1, nice -n 10, OMP_NUM_THREADS=1; every block is the stdout of the command in its header; 'exit' lines are exit codes
+
+# polar_complex.py repro (final/repro.txt)
+PASS  R0 l = 2 c = -0.3: polar.py at W = [0.01, 0.1, 1.0, 3.0, 8.0] against #218's stored determinants: max relative difference 0.0e+00 (declared <= 1e-12)
+PASS  R0 l = 1 c = -0.3: polar.py at W = [0.01, 0.1, 1.0, 3.0, 8.0] against #218's stored determinants: max relative difference 0.0e+00 (declared <= 1e-12)
+exit 0
+
+# polar_complex.py planted (final/planted.txt); the line P-RHP 'as declared' fails (A1), exit 1
+PASS  P-AP (a) integer margin: raw winding 5.0000 (level 1, 104 nodes), 5.0000 (level 2, 205 nodes), declared within 0.05 of an integer
+PASS  P-AP (b) levels agree: 5 against 5
+PASS  P-AP (c) step: largest increment at level 2 0.343 rad, declared <= 0.7
+PASS  P-AP known count: 5 against the known 5
+PASS  P-QNM l = 2 (W = -0.305138 -1.737692i, theta = 0.5, rectangle +-0.2) (a) integer margin: raw winding 2.0000 (level 1, 52 nodes), 2.0000 (level 2, 100 nodes), declared within 0.05 of an integer
+PASS  P-QNM l = 2 (W = -0.305138 -1.737692i, theta = 0.5, rectangle +-0.2) (b) levels agree: 2 against 2
+PASS  P-QNM l = 2 (W = -0.305138 -1.737692i, theta = 0.5, rectangle +-0.2) (c) step: largest increment at level 2 0.277 rad, declared <= 0.7
+PASS  P-QNM l = 2 (W = -0.305138 -1.737692i, theta = 0.5, rectangle +-0.2) known count: 2 against the known 2
+PASS  P-QNM l = 2 start: min |wedge(P_dec E)| / |wedge E| on the contour 0.770 (declared >= 0.1)
+PASS  P-QNM l = 2 shifted by +0.6 in Re W (a) integer margin: raw winding 0.0000 (level 1, 52 nodes), 0.0000 (level 2, 100 nodes), declared within 0.05 of an integer
+PASS  P-QNM l = 2 shifted by +0.6 in Re W (b) levels agree: 0 against 0
+PASS  P-QNM l = 2 shifted by +0.6 in Re W (c) step: largest increment at level 2 0.146 rad, declared <= 0.7
+PASS  P-QNM l = 2 shifted by +0.6 in Re W known count: 0 against the known 0
+PASS  P-QNM l = 3 (W = -0.409984 -2.952415i, theta = 0.5, rectangle +-0.2) (a) integer margin: raw winding 2.0000 (level 1, 52 nodes), 2.0000 (level 2, 100 nodes), declared within 0.05 of an integer
+PASS  P-QNM l = 3 (W = -0.409984 -2.952415i, theta = 0.5, rectangle +-0.2) (b) levels agree: 2 against 2
+PASS  P-QNM l = 3 (W = -0.409984 -2.952415i, theta = 0.5, rectangle +-0.2) (c) step: largest increment at level 2 0.250 rad, declared <= 0.7
+PASS  P-QNM l = 3 (W = -0.409984 -2.952415i, theta = 0.5, rectangle +-0.2) known count: 2 against the known 2
+PASS  P-QNM l = 3 start: min |wedge(P_dec E)| / |wedge E| on the contour 0.855 (declared >= 0.1)
+PASS  P-QNM l = 3 shifted by +0.6 in Re W (a) integer margin: raw winding -0.0000 (level 1, 52 nodes), 0.0000 (level 2, 100 nodes), declared within 0.05 of an integer
+PASS  P-QNM l = 3 shifted by +0.6 in Re W (b) levels agree: 0 against 0
+PASS  P-QNM l = 3 shifted by +0.6 in Re W (c) step: largest increment at level 2 0.135 rad, declared <= 0.7
+PASS  P-QNM l = 3 shifted by +0.6 in Re W known count: 0 against the known 0
+PASS  P-QNM l = 4 (W = -0.449105 -4.076253i, theta = 0.5, rectangle +-0.2) (a) integer margin: raw winding 2.0000 (level 1, 52 nodes), 2.0000 (level 2, 100 nodes), declared within 0.05 of an integer
+PASS  P-QNM l = 4 (W = -0.449105 -4.076253i, theta = 0.5, rectangle +-0.2) (b) levels agree: 2 against 2
+PASS  P-QNM l = 4 (W = -0.449105 -4.076253i, theta = 0.5, rectangle +-0.2) (c) step: largest increment at level 2 0.243 rad, declared <= 0.7
+PASS  P-QNM l = 4 (W = -0.449105 -4.076253i, theta = 0.5, rectangle +-0.2) known count: 2 against the known 2
+PASS  P-QNM l = 4 start: min |wedge(P_dec E)| / |wedge E| on the contour 0.897 (declared >= 0.1)
+PASS  P-QNM l = 4 shifted by +0.6 in Re W (a) integer margin: raw winding 0.0000 (level 1, 52 nodes), 0.0000 (level 2, 100 nodes), declared within 0.05 of an integer
+PASS  P-QNM l = 4 shifted by +0.6 in Re W (b) levels agree: 0 against 0
+PASS  P-QNM l = 4 shifted by +0.6 in Re W (c) step: largest increment at level 2 0.143 rad, declared <= 0.7
+PASS  P-QNM l = 4 shifted by +0.6 in Re W known count: 0 against the known 0
+PASS  P-QNM l = 1 (W = -0.617753 -0.681367i, theta = 1.1, rectangle +-0.2) (a) integer margin: raw winding 1.0000 (level 1, 52 nodes), 1.0000 (level 2, 100 nodes), declared within 0.05 of an integer
+PASS  P-QNM l = 1 (W = -0.617753 -0.681367i, theta = 1.1, rectangle +-0.2) (b) levels agree: 1 against 1
+PASS  P-QNM l = 1 (W = -0.617753 -0.681367i, theta = 1.1, rectangle +-0.2) (c) step: largest increment at level 2 0.110 rad, declared <= 0.7
+PASS  P-QNM l = 1 (W = -0.617753 -0.681367i, theta = 1.1, rectangle +-0.2) known count: 1 against the known 1
+PASS  P-QNM l = 1 start: min |wedge(P_dec E)| / |wedge E| on the contour 0.654 (declared >= 0.1)
+PASS  P-QNM l = 1 shifted by +0.6 in Re W (a) integer margin: raw winding 0.0000 (level 1, 52 nodes), -0.0000 (level 2, 100 nodes), declared within 0.05 of an integer
+PASS  P-QNM l = 1 shifted by +0.6 in Re W (b) levels agree: 0 against 0
+PASS  P-QNM l = 1 shifted by +0.6 in Re W (c) step: largest increment at level 2 0.037 rad, declared <= 0.7
+PASS  P-QNM l = 1 shifted by +0.6 in Re W known count: 0 against the known 0
+PASS  P-RHP Ellis l = 2, L = -1 (bound states 0.421976, 1.473675, each double), as declared in 1.4 (a) integer margin: raw winding 8.0000 (level 1, 107 nodes), 8.0000 (level 2, 211 nodes), declared within 0.05 of an integer
+PASS  P-RHP Ellis l = 2, L = -1 (bound states 0.421976, 1.473675, each double), as declared in 1.4 (b) levels agree: 8 against 8
+PASS  P-RHP Ellis l = 2, L = -1 (bound states 0.421976, 1.473675, each double), as declared in 1.4 (c) step: largest increment at level 2 0.355 rad, declared <= 0.7
+FAIL  P-RHP Ellis l = 2, L = -1 (bound states 0.421976, 1.473675, each double), as declared in 1.4 known count: 8 against the known 4
+PASS  P-RHP2 the same, bound states 1.473675, 0.421976, 0.058011, 0.010959 per the finite-difference code (amendment A1) (a) integer margin: raw winding 8.0000 (level 1, 107 nodes), 8.0000 (level 2, 211 nodes), declared within 0.05 of an integer
+PASS  P-RHP2 the same, bound states 1.473675, 0.421976, 0.058011, 0.010959 per the finite-difference code (amendment A1) (b) levels agree: 8 against 8
+PASS  P-RHP2 the same, bound states 1.473675, 0.421976, 0.058011, 0.010959 per the finite-difference code (amendment A1) (c) step: largest increment at level 2 0.355 rad, declared <= 0.7
+PASS  P-RHP2 the same, bound states 1.473675, 0.421976, 0.058011, 0.010959 per the finite-difference code (amendment A1) known count: 8 against the known 8
+exit 1
+
+# polar_complex.py checks (final/checks.txt)
+PASS  D-S l = 2 c = -0.3: max |D(conj W) - conj D(W)| / |D| = 3.8e-14 (declared <= 1e-9)
+PASS  D-S l = 1 c = -0.3: max |D(conj W) - conj D(W)| / |D| = 1.0e-14 (declared <= 1e-9)
+PASS  D-S l = 2 c = 0: max |D(conj W) - conj D(W)| / |D| = 0.0e+00 (declared <= 1e-9)
+PASS  D-S l = 1 c = 0: max |D(conj W) - conj D(W)| / |D| = 0.0e+00 (declared <= 1e-9)
+PASS  D-SIGN l = 2 c = -0.3: sign of D / (polar.py D) over 20 real W: [np.float64(1.0)] (declared one fixed sign)
+PASS  D-START l = 2 c = -0.3: min |wedge(P_dec E)| over 40 x 41 nodes 0.527 at W = (0.11018814380188346+0.8j) (declared >= 0.1)
+PASS  D-SIGN l = 2 c = -1.5: sign of D / (polar.py D) over 20 real W: [np.float64(1.0)] (declared one fixed sign)
+PASS  D-START l = 2 c = -1.5: min |wedge(P_dec E)| over 40 x 41 nodes 0.527 at W = (0.11018814380188346+0.8j) (declared >= 0.1)
+PASS  D-SIGN l = 2 c = -10: sign of D / (polar.py D) over 20 real W: [np.float64(1.0)] (declared one fixed sign)
+PASS  D-START l = 2 c = -10: min |wedge(P_dec E)| over 40 x 41 nodes 0.527 at W = (0.11018814380188346+0.8j) (declared >= 0.1)
+PASS  D-SIGN l = 1 c = -0.3: sign of D / (polar.py D) over 20 real W: [np.float64(1.0)] (declared one fixed sign)
+PASS  D-START l = 1 c = -0.3: min |wedge(P_dec E)| over 40 x 41 nodes 0.555 at W = (0.11018814380188346+0j) (declared >= 0.1)
+PASS  D-SIGN l = 1 c = -1.5: sign of D / (polar.py D) over 20 real W: [np.float64(1.0)] (declared one fixed sign)
+PASS  D-START l = 1 c = -1.5: min |wedge(P_dec E)| over 40 x 41 nodes 0.555 at W = (0.11018814380188346+0j) (declared >= 0.1)
+PASS  D-SIGN l = 1 c = -10: sign of D / (polar.py D) over 20 real W: [np.float64(1.0)] (declared one fixed sign)
+PASS  D-START l = 1 c = -10: min |wedge(P_dec E)| over 40 x 41 nodes 0.555 at W = (0.11018814380188346+0j) (declared >= 0.1)
+PASS  D-SIGN l = 2 c = 0: sign of D / (polar.py D) over 20 real W: [np.float64(1.0)] (declared one fixed sign)
+PASS  D-START l = 2 c = 0: min |wedge(P_dec E)| over 40 x 41 nodes 0.527 at W = (0.11018814380188346+0.8j) (declared >= 0.1)
+PASS  D-SIGN l = 1 c = 0: sign of D / (polar.py D) over 20 real W: [np.float64(1.0)] (declared one fixed sign)
+PASS  D-START l = 1 c = 0: min |wedge(P_dec E)| over 40 x 41 nodes 0.555 at W = (0.11018814380188346+0j) (declared >= 0.1)
+PASS  D-DIV l = 2 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 (a) integer margin: raw winding 0.0000 (level 1, 68 nodes), -0.0000 (level 2, 132 nodes), declared within 0.05 of an integer
+PASS  D-DIV l = 2 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 (b) levels agree: 0 against 0
+PASS  D-DIV l = 2 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 (c) step: largest increment at level 2 0.028 rad, declared <= 0.7
+PASS  D-DIV l = 2 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 known count: 0 against the known 0
+PASS  D-DIV l = 1 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 (a) integer margin: raw winding 0.0000 (level 1, 68 nodes), 0.0000 (level 2, 132 nodes), declared within 0.05 of an integer
+PASS  D-DIV l = 1 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 (b) levels agree: 0 against 0
+PASS  D-DIV l = 1 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 (c) step: largest increment at level 2 0.008 rad, declared <= 0.7
+PASS  D-DIV l = 1 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 known count: 0 against the known 0
+exit 0
+
+# polar_complex.py report results/ (final/report.txt): 42 count jobs, logs/_exits.txt all exit 0
+Polar l = 2, argument-principle count on the upper half of Re W in [0.01, 8], |Im W| <= 8 (N = real + 2 x upper-half zeros)
+       c     kappa | N1  N2  | margin   maxstep   | real nodes  | R2 N      R2 marg  status
+     -10  0.116522 | 0   0   | 4.9e-14  0.388     | 0    215    | 0         5.6e-14  ok
+      -3  0.351374 | 0   0   | 6.5e-15  0.390     | 0    217    | 0         5.9e-15  ok
+      -2  0.470502 | 0   0   | 1.3e-15  0.383     | 0    211    | -         -        ok
+    -1.5  0.551682 | 0   0   | 1.7e-15  0.379     | 0    209    | 0         1.7e-15  ok
+    -1.1  0.620954 | 0   0   | 9.9e-16  0.377     | 0    209    | -         -        ok
+   -1.01  0.635123 | 0   0   | 1.4e-15  0.377     | 0    211    | -         -        ok
+  -1.001  0.636471 | 0   0   | 7.1e-16  0.377     | 0    211    | -         -        ok
+ -1.0001  0.636605 | 0   0   | 1.7e-15  0.377     | 0    211    | -         -        ok
+      -1  0.636620 | 0   0   | 1.3e-14  0.377     | 0    211    | 0         1.4e-14  ok  (c = -1: own row, conditional on the horizon condition, #249)
+ -0.9999  0.636635 | 0   0   | 9.9e-16  0.377     | 0    211    | -         -        ok
+  -0.999  0.636768 | 0   0   | 1.8e-15  0.377     | 0    211    | -         -        ok
+   -0.99  0.638098 | 0   0   | 7.1e-16  0.376     | 0    211    | -         -        ok
+   -0.95  0.643811 | 0   0   | 4.2e-16  0.376     | 0    211    | -         -        ok
+    -0.9  0.650428 | 0   0   | 7.1e-16  0.376     | 0    211    | -         -        ok
+    -0.7  0.668151 | 0   0   | 1.0e-14  0.375     | 0    211    | -         -        ok
+    -0.5  0.660873 | 0   0   | 1.8e-14  0.375     | 0    209    | 0         1.9e-14  ok
+    -0.3  0.601300 | 0   0   | 2.7e-15  0.375     | 0    211    | 0         2.7e-15  ok
+    -0.2  0.532819 | 0   0   | 3.0e-15  0.375     | 0    209    | -         -        ok
+    -0.1  0.409506 | 0   0   | 1.3e-15  0.377     | 0    211    | 0         1.4e-15  ok
+   -0.01  0.140086 | 0   0   | 1.1e-15  0.391     | 0    217    | 0         2.0e-15  ok
+       0         - | 0   0   | 2.1e-16  0.394     | 0    243    | 0         3.5e-17  ok
+
+Polar l = 1, argument-principle count on the upper half of Re W in [0.01, 8], |Im W| <= 8 (N = real + 2 x upper-half zeros)
+       c     kappa | N1  N2  | margin   maxstep   | real nodes  | R2 N      R2 marg  status
+     -10  0.116522 | 0   0   | 8.0e-14  0.284     | 0    175    | 0         7.9e-14  ok
+      -3  0.351374 | 0   0   | 4.9e-14  0.181     | 0    175    | 0         5.0e-14  ok
+      -2  0.470502 | 0   0   | 1.8e-14  0.165     | 0    175    | -         -        ok
+    -1.5  0.551682 | 0   0   | 2.6e-14  0.165     | 0    175    | 0         2.6e-14  ok
+    -1.1  0.620954 | 0   0   | 3.3e-15  0.166     | 0    175    | -         -        ok
+   -1.01  0.635123 | 0   0   | 3.7e-15  0.166     | 0    175    | -         -        ok
+  -1.001  0.636471 | 0   0   | 1.6e-14  0.166     | 0    175    | -         -        ok
+ -1.0001  0.636605 | 0   0   | 2.0e-14  0.166     | 0    175    | -         -        ok
+      -1  0.636620 | 0   0   | 1.0e-14  0.166     | 0    175    | 0         1.0e-14  ok  (c = -1: own row, conditional on the horizon condition, #249)
+ -0.9999  0.636635 | 0   0   | 6.9e-15  0.166     | 0    175    | -         -        ok
+  -0.999  0.636768 | 0   0   | 8.2e-15  0.166     | 0    175    | -         -        ok
+   -0.99  0.638098 | 0   0   | 5.4e-15  0.166     | 0    175    | -         -        ok
+   -0.95  0.643811 | 0   0   | 4.8e-15  0.166     | 0    175    | -         -        ok
+    -0.9  0.650428 | 0   0   | 1.0e-14  0.167     | 0    175    | -         -        ok
+    -0.7  0.668151 | 0   0   | 1.3e-14  0.168     | 0    175    | -         -        ok
+    -0.5  0.660873 | 0   0   | 1.7e-14  0.172     | 0    175    | 0         1.7e-14  ok
+    -0.3  0.601300 | 0   0   | 7.1e-15  0.182     | 0    175    | 0         6.8e-15  ok
+    -0.2  0.532819 | 0   0   | 1.3e-14  0.195     | 0    175    | -         -        ok
+    -0.1  0.409506 | 0   0   | 3.4e-15  0.226     | 0    175    | 0         3.4e-15  ok
+   -0.01  0.140086 | 0   0   | 1.8e-15  0.328     | 0    175    | 0         1.8e-15  ok
+       0         - | 0   0   | 0.0e+00  0.316     | 0    175    | 0         0.0e+00  ok
+
+report exit 0
+
+# polar_complex.py controls (final/controls.txt); exit 1 because no_fastphase and scale_sign did not fire
+fires   --mutate=ap_conj (planted --part=AP): exit 1; FAIL  P-AP known count: -5 against the known 5
+fires   --mutate=ap_open (planted --part=AP): exit 1; FAIL  P-AP (a) integer margin: raw winding 5.1791 (level 1, 104 nodes), 5.1791 (level 2, 205 nodes), declared within 0.05 of an integer
+fires   --mutate=ap_coarse (planted --part=AP): exit 1; FAIL  P-AP (c) step: largest increment at level 2 2.383 rad, declared <= 0.7; FAIL  P-AP known count: 1 against the known 5
+fires   --mutate=qnm_L (planted --part=QNM): exit 1; FAIL  P-QNM l = 2 (W = -0.305138 -1.737692i, theta = 0.5, rectangle +-0.2) known count: 0 against the known 2
+fires   --mutate=no_divisor (checks): exit 1; FAIL  D-SIGN l = 2 c = -0.3: sign of D / (polar.py D) over 20 real W: [-1.0, 1.0] (declared one fixed sign); FAIL  D-SIGN l = 2 c = -1.5: sign of D / (polar.py D) over 20 real W: [-1.0, 1.0] (declared one fixed sign); FAIL  D-SIGN l = 2 c = -10: sign of D / (polar.py D) over 20 real W: [-1.0, 1.0] (declared one fixed sign); FA
+fires   --mutate=no_divisor (count 2 -0.3 --res=R1): exit 1; N = -1 (level 1), -1 (level 2), margin 2.6e-15, real sign changes 1, max step 0.37
+fires   --mutate=rand_start (count 2 0.0 --res=R1): exit 1; N = 1 (level 1), 1 (level 2), margin 2.2e-16, real sign changes 1, max step 0.38
+SILENT  --mutate=no_fastphase (count 2 -10.0 --res=R1): exit 0; N = 0 (level 1), 0 (level 2), margin 4.9e-14, real sign changes 0, max step 0.38
+fires   --mutate=L_sign (count 2 -0.3 --res=R1): exit 1; N = 12 (level 1), 12 (level 2), margin 0.0e+00, real sign changes 0, max step 0.36
+SILENT  --mutate=scale_sign (count 2 -0.3 --res=R1): no result in 600 s (reported as not fired)
+exit 1
+
+# polar_complex.py count 2 -0.3 --res=both --mutate=L_sign (control/L_sign_count.log, JSON abridged)
+N level 1, level 2 (R1): 12 12  raw 12.0 12.0  R2: 12 12  raw 12.0 12.0  real sign changes 0  nodes 239 241  max step 0.36 0.348
+
+# polar_complex.py dips 2 -0.3 --mutate=L_sign (control/L_sign_dips.txt)
+{"ell": 2, "c": -0.3, "mutate": ["L_sign"], "dips": [{"W": 0.026516701000056434, "Dmin": 8.31562533271776e-20, "ratio": 2.5561455667485395e-16, "N": 2, "margin": 0.0}, {"W": 0.09113148469482323, "Dmin": 5.502393832669442e-19, "ratio": 1.5320330172580686e-15, "N": 2, "margin": 0.0}, {"W": 0.2736604890698864, "Dmin": 2.354610296154536e-18, "ratio": 2.0399407249563042e-14, "N": 2, "margin": 0.0}, {"W": 0.6012998032765776, "Dmin": 3.478725393408918e-11, "ratio": 3.0378661461898806e-07, "N": 0, "margin": 8.834874115176436e-18}, {"W": 0.6608527040415968, "Dmin": 3.45034103725684e-19, "ratio": 8.57851292974369e-15, "N": 2, "margin": 0.0}, {"W": 1.2855858417674, "Dmin": 1.1660993418563565e-18, "ratio": 3.760958337223927e-14, "N": 2, "margin": 0.0}, {"W": 2.1210521728249314, "Dmin": 2.539822307649407e-18, "ratio": 4.664269978377768e-14, "N": 2, "margin": 0.0}], "total": 12}
+exit 0
+
+# polar_complex.py locate 2 -0.3 --mutate=L_sign (control/L_sign_locate.txt)
+{"ell": 2, "c": -0.3, "mutate": ["L_sign"], "candidates": 1, "zeros_upper": []}
+exit 0
+exit 0
+
+# polar_complex.py lsign_compare (control/L_sign_compare.json): polar.py's own L_sign roots, its D and this file's D there
+polar.py n_roots 23 sign changes 11 flagged dips ['0.026517', '0.091131', '0.273660', '0.660853', '1.285586', '2.121052']
+         W        polar D       |D| here  D here W-0.1%  D here W+0.1%
+  0.015387      5.183e-01      1.335e-01      1.338e-01      1.332e-01
+  0.032657      1.019e-01      2.412e-02      2.388e-02      2.435e-02
+  0.058027      4.592e-01      9.590e-02      9.621e-02      9.558e-02
+  0.095978      7.109e-03      1.228e-03      1.182e-03      1.276e-03
+  0.121771     -2.161e-01      3.277e-02      3.257e-02      3.297e-02
+  0.230827     -1.407e-01      1.199e-02      1.214e-02      1.185e-02
+  0.451732     -6.363e-01      1.249e-02      1.252e-02      1.245e-02
+  1.035364     -5.707e-01      4.675e-03      4.709e-03      4.640e-03
+  1.208373      6.854e-02      4.121e-04      4.261e-04      3.984e-04
+  1.447776      1.758e-01      7.286e-04      7.210e-04      7.362e-04
+  2.121052      7.051e-24      9.529e-26      1.685e-07      1.560e-07
+exit 0
+
+# polar_complex.py count ELL c --res=R1 --height=16 (results_h16/): upper half of Re W in [0.01, 8], |Im W| <= 16
+   l       c | N1 N2 | margin   maxstep nodes | real sign changes
+   1   -0.01 | 0  0  | 1.9e-15 0.378   177   | 0
+   1    -0.3 | 0  0  | 6.9e-15 0.231   175   | 0
+   1     -10 | 0  0  | 8.0e-14 0.363   175   | 0
+   2   -0.01 | 0  0  | 1.1e-15 0.358   221   | 0
+   2    -0.3 | 0  0  | 2.5e-15 0.385   219   | 0
+   2     -10 | 0  0  | 4.9e-14 0.370   225   | 0
+
+# polar_complex.py count 2 -10.0 --res=R1 --mutate=no_fastphase (control/ap_l2_-10_no_fastphase.json) against the unmutated R1 count
+ap_l2_-10_no_fastphase.json N 0 0 nodes level 1, 2: 140 277
+ap_l2_-10_both.json N 0 0 nodes level 1, 2: 109 215
+
+# the four problems that failed rule (b) in the first runs, before A4 (first_run/results/)
+l2_-10 R1 level 1 / 2: 44 -8  R2 level 1 / 2: -10 0  nodes 370 1269
+l1_-10 R1 level 1 / 2: 24 0  R2 level 1 / 2: -4 0  nodes 226 729
+l2_-0.01 R1 level 1 / 2: 42 -8  R2 level 1 / 2: 50 -4  nodes 290 1123
+l1_-0.01 R1 level 1 / 2: 12 0  R2 level 1 / 2: 14 0  nodes 228 628
+
+# fd_bound_L-1.txt (finite-difference bound states of V = -1/R^2 - 3/R^4, A1)
+X 400.0 N 160001 W of bound states [1.473675, 0.421976, 0.058011, 0.010959]
+X 2000.0 N 800001 W of bound states [1.473675, 0.421976, 0.058011, 0.010971, 0.001515]
+
+# polar_complex.py checks --mutate=no_divisor, D-DIV lines (final/checks_no_divisor_DDIV.txt): the pole at W = kappa counted as -1
+PASS  D-DIV l = 2 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 (a) integer margin: raw winding -1.0000 (level 1, 68 nodes), -1.0000 (level 2, 132 nodes), declared within 0.05 of an integer
+PASS  D-DIV l = 2 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 (b) levels agree: -1 against -1
+PASS  D-DIV l = 2 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 (c) step: largest increment at level 2 0.085 rad, declared <= 0.7
+FAIL  D-DIV l = 2 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 known count: -1 against the known 0
+PASS  D-DIV l = 1 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 (a) integer margin: raw winding 0.0000 (level 1, 68 nodes), 0.0000 (level 2, 132 nodes), declared within 0.05 of an integer
+PASS  D-DIV l = 1 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 (b) levels agree: 0 against 0
+PASS  D-DIV l = 1 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 (c) step: largest increment at level 2 0.008 rad, declared <= 0.7
+PASS  D-DIV l = 1 c = -0.3, rectangle +-0.05 around W = kappa = 0.601300 known count: 0 against the known 0
