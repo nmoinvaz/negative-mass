@@ -8,6 +8,7 @@ summed from the ray (A along x+, B along x-) and per cell (a, b).
     python3 constraint_flux.py symbolic [--mutate=sym_flux]                     K4: the identity between flux residual and constraint
     python3 constraint_flux.py controls --i226=DIR [--mutate=NAME]              K0-K4 on the coarsest h
     python3 constraint_flux.py run --job=NAME --i226=DIR --out=DIR [--mutate=NAME]
+    python3 constraint_flux.py plant --raw=DIR                                  the plant runs alone
     python3 constraint_flux.py analyze --i226=DIR --raw=DIR [--mutate=NAME]     every table and verdict from the stored runs
     python3 constraint_flux.py jobs --i226=DIR                                  the job names and their cost guess
 
@@ -540,6 +541,32 @@ def rms(*x):
     return float(np.sqrt(np.mean(v ** 2))), len(v)
 
 
+def predicted(R, D, k, w, mutate=None):
+    """R4 at one w in A, B: max |P| on the lattice, max |w_pert - w_clean - P| over it, and the number of nodes."""
+    base, pert = R[f"sm_D{D}_k{k}"]["lat"], R[f"smutpert_D{D}_k{k}"]["lat"]
+    P = pert["P" + w + ("n" if mutate == "q_exp" else "")]
+    diff = pert[w] - base[w] - P
+    m = np.isfinite(diff)
+    big = float(np.max(np.abs(P[m])))
+    return big, float(np.max(np.abs(diff[m]))) / big, int(m.sum())
+
+
+def plant(raw):
+    """The plant runs of S- at k = 2: clean float64, clean binary128, planted."""
+    R = load(raw)
+    for D in (5, 6):
+        print(f"D = {D}, k = 2      summed       at (x+, x-)        per cell     max |C|")
+        for name in (f"sm_D{D}_k2", f"sqm_D{D}_k2", f"smutpert_D{D}_k2"):
+            q = R[name]
+            at = max((q["A"], q["B"]), key=lambda v: v["max"])
+            print(f"  {name:16s} {q['summed']:.6e}  ({at['xp']:6.3f}, {at['xm']:6.3f})  {q['cell']:.6e}  {q['C']:.3e}")
+        base, pert = R[f"sm_D{D}_k2"], R[f"smutpert_D{D}_k2"]
+        print("  planted / clean: " + ", ".join(f"{label} x{pert[q] / base[q]:.3f}" for q, label in (("summed", "summed"), ("cell", "per cell"), ("C", "C"))))
+        for w in ("A", "B"):
+            big, quot, nodes = predicted(R, D, 2, w)
+            print(f"  R4 {w}: max |P| {big:.4e}, max |{w}_pert - {w}_clean - P| / max |P| = {quot:.5f} on {nodes} nodes")
+
+
 def analyze(i226, raw, mutate=None):
     R = load(raw)
     ok = True
@@ -597,16 +624,11 @@ def analyze(i226, raw, mutate=None):
     print("\nR4: on the lattice, max |A_pert - A_clean - P_A| <= %.2f max |P_A|, the same for B" % R4_TOL)
     for D in (5, 6):
         for k in (2, 3):
-            base, pert = R[f"sm_D{D}_k{k}"]["lat"], R[f"smutpert_D{D}_k{k}"]["lat"]
-            tag = "n" if mutate == "q_exp" else ""
             for w in ("A", "B"):
-                P = pert["P" + w + tag]
-                diff = pert[w] - base[w] - P
-                m = np.isfinite(diff)
-                quot = float(np.max(np.abs(diff[m])) / np.max(np.abs(P[m])))
-                line = f"D={D} k={k} {w}: max|P| {np.max(np.abs(P[m])):.3e}, quotient {quot:.4f}, {int(m.sum())} nodes"
+                big, quot, nodes = predicted(R, D, k, w, mutate)
+                line = f"D={D} k={k} {w}: max|P| {big:.3e}, quotient {quot:.4f}, {nodes} nodes"
                 if k == 2:
-                    ok = check("R4", line, quot <= R4_TOL and m.sum() > 1000) and ok
+                    ok = check("R4", line, quot <= R4_TOL and nodes > 1000) and ok
                 else:
                     print(f"     {line}")
 
@@ -650,7 +672,7 @@ def cost(spec):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["symbolic", "controls", "run", "analyze", "jobs"])
+    ap.add_argument("cmd", choices=["symbolic", "controls", "run", "plant", "analyze", "jobs"])
     ap.add_argument("--job")
     ap.add_argument("--i226")
     ap.add_argument("--out")
@@ -664,6 +686,8 @@ def main():
     if args.cmd == "run":
         run_job(args.job, args.i226, args.out, args.mutate)
         return
+    if args.cmd == "plant":
+        return plant(args.raw)
     if args.cmd == "analyze":
         sys.exit(0 if analyze(args.i226, args.raw, args.mutate) else 1)
     for name, spec in sorted(jobs().items(), key=lambda kv: cost(kv[1])):
