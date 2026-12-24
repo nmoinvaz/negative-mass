@@ -52,7 +52,8 @@ STEP_LINE = re.compile(r"^\s+([0-9.e+-]+) d0\s+kappa ([-0-9.e+]+)\s+F' ([-0-9.e+
 
 
 def ref_zero(path):
-    """(distance below eta_kappa of the Hermite zero of kappa between the last two printed steps of a B reference, the same by the secant zero)"""
+    """(distance below eta_kappa of the Hermite zero of kappa between the last two printed steps of a B reference, the same by the secant zero, the zero the
+    reference run computed itself from its unrounded last two steps)"""
     mpm = ke.mp()
     mpm.mp.dps = 30
     text = open(path).read()
@@ -63,7 +64,9 @@ def ref_zero(path):
         F = mpm.sqrt(k + e * e + 1)
         pts.append((e, k, 2 * (F * g - e)))
     (e0, k0, d_0), (e1, k1, d_1) = pts
-    return ek - ke.hermite_zero(e0, k0, d_0, e1, k1, d_1), ek - (e0 + (e1 - e0) * k0 / (k0 - k1))
+    res = [json.loads(ln[7:]) for ln in text.splitlines() if ln.startswith("RESULT ")]
+    own = None if not res or not res[0].get("eta_zero") else ek - mpm.mpf(res[0]["eta_zero"])
+    return ek - ke.hermite_zero(e0, k0, d_0, e1, k1, d_1), ek - (e0 + (e1 - e0) * k0 / (k0 - k1)), own
 
 
 def bar(rows_path, refdir):
@@ -73,15 +76,15 @@ def bar(rows_path, refdir):
     mpm.mp.dps = 30
     rows = ke.read_rows([rows_path])
     print(f"agreement bar: crossing distance within {ke.AMEND_REL:g} of the B reference's Hermite zero; events of the two tolerances within {ke.AMEND_REL:g} of their distance, a vertical end within {ke.END_TOL:g}\n")
-    print("| F_inf | C | B reference | its zero (below eta_kappa) | rtol 1e-12: first crossing | difference | rtol 1e-14: first crossing | difference | F'' there | against B |")
-    print("|---|---|---|---|---|---|---|---|---|---|")
+    print("| F_inf | C | B reference | its zero (below eta_kappa) | rtol 1e-12: first crossing | difference | rtol 1e-14: first crossing | difference | F'' there | against B | observation: the reference's own zero | difference of the 1e-12 run |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
     ev = []
     for key in sorted(rows, key=lambda k: list(REFS).index(k) if k in REFS else 99):
         r = rows[key]
         am = r.get("amended")
         if am is None or key not in REFS:
             continue
-        zero, _ = ref_zero(os.path.join(refdir, REFS[key]))
+        zero, _, own = ref_zero(os.path.join(refdir, REFS[key]))
         cells, ok = [], True
         for rtol in ke.AMEND_RTOLS:
             down = [c for c in am["runs"][rtol].get("cross", []) if not c["up"]]
@@ -94,13 +97,14 @@ def bar(rows_path, refdir):
             ok = ok and rel <= ke.AMEND_REL
             cells += [mpm.nstr(d, 10), f"{float(rel):.1e}"]
         x = [c.get("x") for c in am["runs"][ke.AMEND_RTOLS[0]].get("cross", []) if not c["up"]]
-        print(f"| {key[0]:g} | {key[1]:g} | {REFS[key][:-4]} | {mpm.nstr(zero, 10)} | {cells[0]} | {cells[1]} | {cells[2]} | {cells[3]} | {mpm.nstr(mpm.mpf(x[0]), 8) if x and x[0] else '-'} | {'confirmed' if ok else 'not confirmed'} |")
+        print(f"| {key[0]:g} | {key[1]:g} | {REFS[key][:-4]} | {mpm.nstr(zero, 10)} | {cells[0]} | {cells[1]} | {cells[2]} | {cells[3]} | {mpm.nstr(mpm.mpf(x[0]), 8) if x and x[0] else '-'} | {'confirmed' if ok else 'not confirmed'} | {mpm.nstr(own, 10)} | {mpm.nstr(abs(mpm.mpf(cells[0]) - own) / own, 2) if own and cells[1] != '-' else '-'} |")
         ev.append((key, am))
-    print("\n| F_inf | C | events at rtol 1e-12 (distance below eta_kappa) | events at rtol 1e-14 | the two tolerances | seconds |")
-    print("|---|---|---|---|---|---|")
+    print("\n| F_inf | C | events at rtol 1e-12 (distance below eta_kappa) | events at rtol 1e-14 | the two tolerances: crossing, end (eta_e, F_e) | end distance below eta_kappa, relative difference | seconds |")
+    print("|---|---|---|---|---|---|---|")
     for key, am in ev:
         e1, e2 = (" ; ".join(f"{k} {d}" for k, d in am["events"][t]) for t in ke.AMEND_RTOLS)
-        print(f"| {key[0]:g} | {key[1]:g} | {e1} | {e2} | {'agree' if am['agree'] else 'differ'}: {am['agree_d']} | {am['t']} |")
+        d1, d2 = (mpm.mpf(am["events"][t][-1][1]) for t in ke.AMEND_RTOLS)
+        print(f"| {key[0]:g} | {key[1]:g} | {e1} | {e2} | {'agree' if am['agree'] else 'differ'}: {am['agree_d']} | {float(abs(d1 - d2) / d1):.1e} | {am['t']} |")
 
 
 def main(argv):
