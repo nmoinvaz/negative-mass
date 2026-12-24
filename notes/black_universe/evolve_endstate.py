@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The end state on the A > A* side of #217's black universes (#241). Design and criteria: evolve_endstate.md.
 
-    evolve_endstate.py controls --raw=DIR [--only=S1,K0,K1,K2,K3,R0,R1,P1,P2,P3,P4]  the controls
+    evolve_endstate.py controls --raw=DIR [--only=S1,K0,K1,K2,K3,R0,R1,P1,P2,P3,P4,P5]  the controls
     evolve_endstate.py controls --raw=DIR --mutate=NAME                             the check that NAME must fail (exit 1)
     evolve_endstate.py planted --raw=DIR                                            the planted member column by column (design 8.4)
     evolve_endstate.py pilot --raw=DIR                                              c = -1, h = 0.0025, A - A* = 1e-4, at most 4 h
@@ -54,9 +54,11 @@ DAS = (1e-5, 1e-4, 1e-3)
 FINE = {-1.5: (0.01, 0.005), -1.0: (0.005, 0.0025)}      # the two finest h of P1, R1 and the runs of record (design 8.4)
 P1_COLS = {-1.5: ((6.0, 7.25, 8.0, 8.25), (7.25, 8.25)), -1.0: ((6.0, 8.0), (6.0, 8.0))}     # P1's columns x+, and its static pair
 RMAXC = {-1.0: 6.2}                           # largest r to which the planted member meets TOL at both FINE h (design 8.4)
+ORDER_H = {-1.0: 0.01}                        # a third h for the order of a verdict's cells above RMAXC (design 8.5)
+ORDER = (2.0 ** 1.75, 2.0 ** 2.25)            # #39's band for the ratio of differences
 BANDS = ((0.0, 8.0), (8.0, 14.0), (14.0, 20.0), (20.0, 25.0))
 CONT_JUMP = 1.0                             # cont_jump: a jump of this times delta-hat(rho_h) behind rho_h
-MUTATIONS = dict(Kpot="S1", yext="K0", shift="K1", nolnk="K2", cont_jump="K3", gauge217="R0", Vp_sign="R1", pot101="P1", b1="P2", beta0="P3", match_x="P4")
+MUTATIONS = dict(Kpot="S1", yext="K0", shift="K1", nolnk="K2", cont_jump="K3", gauge217="R0", Vp_sign="R1", pot101="P1", b1="P2", beta0="P3", match_x="P4", order1="P5")
 
 ARGS = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
 MUT = ARGS.get("mutate")
@@ -349,6 +351,7 @@ def case(c, h, dA, deg=3, jump=0.0, h_delta=None, kernel_mut=None):
 def all_cases():
     out = [(c, h, 1e-4) for h in (0.02, 0.01) for c in MEMBERS]
     out += [(c, h, dA) for c in MEMBERS for h in FINE[c] for dA in DAS]
+    out += [(c, h, dA) for c, h in ORDER_H.items() for dA in DAS]
     return sorted(dict.fromkeys(out), key=lambda t: -t[1])
 
 
@@ -379,9 +382,11 @@ class Column:
         self.side = np.where(self.xm < self.x_min, 1.0, -1.0)
 
     def upto(self, rmax):
-        """the same column with only its cells r <= rmax; min r and whether it is inside stay the whole column's"""
+        return self.only(self.r <= rmax)
+
+    def only(self, keep):
+        """the same column with only the cells in keep; min r and whether it is inside stay the whole column's"""
         out = copy.copy(self)
-        keep = self.r <= rmax
         for name in ("xm", "r", "f", "phi", "rp", "rm", "M", "side"):
             setattr(out, name, getattr(self, name)[keep])
         return out
@@ -550,44 +555,109 @@ def static_test(cols):
     return max(abs(a.r_min / b.r_min - 1) for a, b in pairs), max(dM) if dM else math.nan
 
 
-def on_ray(a, p, q, t):
-    """column a against the ray a fraction t of the way from column p to column q: ln M at equal r - min r, linear in x+.
-    Returns max |M_a/M - 1| over every cell all three have, and the same over r - min r > 1e-4 min r only, which is shown and not used."""
+def by_u(col, s, off):
+    """u = ln(r - off) increasing, M and the cell numbers on side s of the column's minimum"""
+    sel = (col.side == s) & (col.r > off)
+    u, k = np.unique(np.log(col.r[sel] - off), return_index=True)
+    return u, col.M[sel][k], np.flatnonzero(sel)[k]
+
+
+def ref_on_ray(a, p, q, t):
+    """M of the ray a fraction t of the way from column p to column q at column a's cells, ln M at equal r - min r, linear in x+; nan where not compared.
+    None when an M is not positive."""
     from scipy.interpolate import PchipInterpolator
 
-    def by_u(col, s):
-        sel = (col.side == s) & (col.r > col.r_min)
-        u, k = np.unique(np.log(col.r[sel] - col.r_min), return_index=True)
-        return u, col.M[sel][k]
-
-    worst = [math.nan, math.nan]
+    ref = np.full(len(a.r), np.nan)
     for s in (1.0, -1.0):
-        (u, M), (up, Mp), (uq, Mq) = by_u(a, s), by_u(p, s), by_u(q, s)
+        (u, M, at), (up, Mp, _), (uq, Mq, _) = (by_u(c, s, c.r_min) for c in (a, p, q))
         if min(len(u), len(up), len(uq)) < 4:
             continue
         if not (np.all(M > 0) and np.all(Mp > 0) and np.all(Mq > 0)):
-            return math.inf, math.inf
+            return None
         inside = (u >= max(up[0], uq[0])) & (u <= min(up[-1], uq[-1]))
         if not inside.any():
             continue
-        u, M = u[inside], M[inside]
-        ref = np.exp((1 - t) * PchipInterpolator(up, np.log(Mp))(u) + t * PchipInterpolator(uq, np.log(Mq))(u))
-        for n, sel in enumerate((np.ones(len(u), bool), np.exp(u) > 1e-4 * a.r_min)):
-            if sel.any():
-                worst[n] = float(np.fmax(worst[n], rel(M[sel], ref[sel])))
+        u, at = u[inside], at[inside]
+        ref[at] = np.exp((1 - t) * PchipInterpolator(up, np.log(Mp))(u) + t * PchipInterpolator(uq, np.log(Mq))(u))
+    return ref
+
+
+def on_ray(a, p, q, t):
+    """max |M_a/M - 1| against that ray over every cell all three columns have, and the same over r - min r > 1e-4 min r only, which is shown and not used"""
+    ref = ref_on_ray(a, p, q, t)
+    if ref is None:
+        return math.inf, math.inf
+    worst = [math.nan, math.nan]
+    for n, sel in enumerate((np.isfinite(ref), np.isfinite(ref) & (a.r - a.r_min > 1e-4 * a.r_min))):
+        if sel.any():
+            worst[n] = rel(a.M[sel], ref[sel])
     return tuple(worst)
+
+
+def weights(xs, x):
+    """the cubic through four columns at xs, evaluated at x"""
+    return [np.prod([(x - xs[j]) / (xs[k] - xs[j]) for j in range(4) if j != k]) for k in range(4)]
+
+
+def ref_cubic(a, quad, x, matched):
+    """M of the ray at x+ = x at column a's cells, cubic in x+ through the four columns quad: ln M at equal r - min r on each when matched, at equal r
+    when not. For the order check only, whose differences are far below the error of a straight line between two columns."""
+    from scipy.interpolate import PchipInterpolator
+    w = weights([c.xp for c in quad], x)
+    ref = np.full(len(a.r), np.nan)
+    for s in (1.0, -1.0):
+        ua, _, at = by_u(a, s, a.r_min if matched else 0.0)
+        cs = [by_u(c, s, c.r_min if matched else 0.0) for c in quad]
+        if min(len(ua), *(len(u) for u, _, _ in cs)) < 4:
+            continue
+        if not all(np.all(M > 0) for _, M, _ in cs):
+            return None
+        inside = (ua >= max(u[0] for u, _, _ in cs)) & (ua <= min(u[-1] for u, _, _ in cs))
+        if inside.any():
+            ref[at[inside]] = np.exp(sum(wk * PchipInterpolator(u, np.log(M))(ua[inside]) for wk, (u, M, _) in zip(w, cs)))
+    return ref
+
+
+def cubic_ray(a, quad, lo, hi):
+    """x+ in [lo, hi] where the cubic through the four columns' min r is a's"""
+    from scipy.optimize import brentq
+    xs, rs = [c.xp for c in quad], [c.r_min for c in quad]
+    return brentq(lambda x: float(np.dot(weights(xs, x), rs)) - a.r_min, lo, hi, xtol=1e-12)
+
+
+def order_cells(a, mid, coarse, scale=(1.0, 1.0, 1.0)):
+    """(M_coarse - M_mid)/(M_mid - M_a) at every cell of column a, the finest run; mid and coarse are the match records of the other two runs.
+    nan where a cell is not compared. scale multiplies (coarse, mid, a), for the mutation."""
+    refs = []
+    for m in (coarse, mid):
+        ref = m["ref4"]
+        refs.append(np.full(len(a.r), np.nan) if ref is None else ref)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return (refs[0] * scale[0] - refs[1] * scale[1]) / (refs[1] * scale[1] - a.M * scale[2])
+
+
+def in_band(q):
+    return np.isfinite(q) & (q >= ORDER[0]) & (q <= ORDER[1])
 
 
 def match(slices, rec, xmax):
     """Design 8.3 and 8.4: each column of run a in slices against run b on the ray with the same smallest r, or at the same x+ when a's or b's column
     has no minimum of r; rec(xs) records b's columns at the x+ in xs.
-    Per column: x (that ray's x+, None without one), how, dM, dM_far, and at the same x+ the difference of M (same) and of min r (dr_same)."""
-    wants = sorted({v for a in slices for v in (a.want - 0.5, a.want, a.want + 0.5) if v <= xmax})
+    Per column: x (that ray's x+, None without one), how, dM, dM_far, at the same x+ the difference of M (same) and of min r (dr_same), and ref4, b's M
+    on that ray at a's cells by ref_cubic, for the order check (None without it). A column labelled X has its cells at x+ = X - h/2."""
+    near4 = (-0.02, 0.0, 0.02, 0.04)
+    wants = sorted({round(a.want + d, 6) for a in slices for d in (-0.5, 0.5) + near4 if a.want + d <= xmax})
     first = dict(zip(wants, columns(rec(tuple(wants)), wants)))
     found, near = [], []
+
+    def same_x(a):
+        quad = [first.get(round(a.want + d, 6)) for d in near4]
+        return ref_cubic(a, quad, a.xp, False) if all(c is not None for c in quad) else None
+
     for a in slices:
         at = first[a.want]
-        m = dict(want=a.want, xa=a.xp, x=None, how="no bracket", dM=math.inf, dM_far=math.inf, same=at_equal_r(a, at), dr_same=a.r_min / at.r_min - 1)
+        m = dict(want=a.want, xa=a.xp, x=None, how="no bracket", dM=math.inf, dM_far=math.inf, same=at_equal_r(a, at), dr_same=a.r_min / at.r_min - 1,
+                 ref4=None)
         # the second column of b, for the first guess of the ray: below, or above where the one below has no minimum
         by = next((first[v] for v in (a.want - 0.5, a.want + 0.5) if v in first and first[v].inner), None)
         rs = (a.r_min, at.r_min) + ((by.r_min,) if by else ())
@@ -595,11 +665,11 @@ def match(slices, rec, xmax):
         if mut("match_x"):
             m.update(x=at.xp, how="same x+", dM=m["same"], dM_far=m["same"])
         elif not (a.inner and at.inner):
-            m.update(x=at.xp, how="same x+, no minimum", dM=m["same"], dM_far=m["same"])
+            m.update(x=at.xp, how="same x+, no minimum", dM=m["same"], dM_far=m["same"], ref4=same_x(a))
         elif by is None:
             m["how"] = "no second column"
         elif max(rs) / min(rs) - 1 <= TOL:
-            m.update(x=at.xp, how="static", dM=m["same"], dM_far=m["same"])
+            m.update(x=at.xp, how="static", dM=m["same"], dM_far=m["same"], ref4=same_x(a))
         elif at.r_min != by.r_min:
             g = at.xp + (a.r_min - at.r_min) * (at.xp - by.xp) / (at.r_min - by.r_min)
             if math.isfinite(g):
@@ -610,11 +680,14 @@ def match(slices, rec, xmax):
         second = rec(tuple(v for xs in near for v in xs))
         for a, m, xs in zip(slices, found, near):
             cs = columns(second, xs)
-            for p, q in zip(cs, cs[1:]):
+            for i, (p, q) in enumerate(zip(cs, cs[1:])):
                 if p.inner and q.inner and p.r_min != q.r_min and (p.r_min - a.r_min) * (q.r_min - a.r_min) <= 0:
                     t = (a.r_min - p.r_min) / (q.r_min - p.r_min)
                     dM, far = on_ray(a, p, q, t)
                     m.update(x=(1 - t) * p.xp + t * q.xp, how="matched", dM=dM, dM_far=far)
+                    quad = cs[i - 1:i + 3] if i else []
+                    if len(quad) == 4 and all(c.inner for c in quad):
+                        m["ref4"] = ref_cubic(a, quad, cubic_ray(a, quad, p.xp, q.xp), True)
                     break
     return found
 
@@ -993,6 +1066,23 @@ def check_P4():
           "M agrees there to 1e-3 and differs at the same x+", ok, "; ".join(notes))
 
 
+def check_P5():
+    notes, ok, wants = [], True, (2.5, 2.75)
+    hs = (0.01, 0.005, 0.0025)
+    recs = [planted_269(h, 0.05) for h in hs]
+    a = columns(recs[2](wants), wants)
+    coarse, mid = (match(a, recs[n], 3.0) for n in (0, 1))
+    scale = tuple(1 + h / 5 for h in hs) if mut("order1") else (1.0, 1.0, 1.0)
+    for col, m1, m2 in zip(a, coarse, mid):
+        q = order_cells(col, m2, m1, scale)
+        frac, med = float(in_band(q).mean()), float(np.nanmedian(q))
+        ok &= frac >= 0.9 and ORDER[0] <= med <= ORDER[1]
+        notes.append(f"x+ = {col.want:g}: {m1['how']}, {m2['how']}; {int(np.isfinite(q).sum())} of {len(q)} cells compared, "
+                     f"{int(in_band(q).sum())} in band ({100 * frac:.1f} % of all), median ratio {med:.4f}")
+    check("P5", "the order check on #269's exact data at h = 0.01, 0.005, 0.0025: >= 90 % of the finest run's cells have their ratio of differences in "
+          "[3.364, 4.757], and the median is in it", ok, "; ".join(notes))
+
+
 def first_bad(mem, col):
     """the smallest r of a cell of the column further than TOL from the member, and the largest |M/M_member - 1|"""
     d = np.abs(col.M / m_b(mem, col.r, col.side, 1.0) - 1)
@@ -1015,7 +1105,7 @@ def planted_scan():
                     + f"; max d {fmt(d)}; first r beyond 1e-3: {r_bad:.4g}")
 
 
-CHECKS = dict(S1=check_S1, K0=check_K0, K1=check_K1, K2=check_K2, K3=check_K3, R0=check_R0, R1=check_R1, P1=check_P1, P2=check_P2, P3=check_P3, P4=check_P4)
+CHECKS = dict(S1=check_S1, K0=check_K0, K1=check_K1, K2=check_K2, K3=check_K3, R0=check_R0, R1=check_R1, P1=check_P1, P2=check_P2, P3=check_P3, P4=check_P4, P5=check_P5)
 
 
 def controls(only=None):
@@ -1093,74 +1183,91 @@ def parts(mem, col):
     return member + f"; de Sitter (M0 = {M0:.4g}) beyond r = {col.r[s[0]]:.4g} (x- >= {col.xm[s[0]]:.3f}, to r = {col.r[s[-1]]:.4g})"
 
 
+def spans(r, keep):
+    """the r range of the cells in keep, and how many of them there are"""
+    return f"{r[keep].min():.4g} - {r[keep].max():.4g} ({int(keep.sum())})" if keep.any() else "none"
+
+
 def verdicts(c, dA, outs):
-    """outs: {h: stored columns}. Returns table rows (c, dA, h, x+, t, best, d, r covered, r excluded, verdict)."""
-    mem, (hc, hf), rmax = ep.Member(c), FINE[c], RMAXC.get(c, math.inf)
+    """outs: {h: stored columns}. Returns table rows (c, dA, h, x+, t, best, d, r used, cells not used, verdict)."""
+    mem, (hc, hf), ho = ep.Member(c), FINE[c], ORDER_H.get(c)
     ev_ = {}
     for h, out in outs.items():
-        full = columns(out, SLICES)
-        sl = [col.upto(rmax) for col in full]
-        rec = columns(out, [float(w) for w in out["want"]])              # whole columns: only min r is read from them
-        have = [n for n, col in enumerate(sl) if len(col.r)]
-        cand, f269 = candidates(mem, [sl[n] for n in have], rec) if have else ([], None)
-        ev_[h] = dict(full=full, slices=sl, cand=dict(zip(have, cand)), f269=f269, per=dict(zip(have, f269["per"])) if have else {})
-        say(f"  h = {h:g}: cells with r <= {rmax:g} on {len(have)} of {len(SLICES)} slices")
+        sl = columns(out, SLICES)
+        rec = columns(out, [float(w) for w in out["want"]])
+        cand, f269 = candidates(mem, sl, rec)
+        ev_[h] = dict(slices=sl, cand=cand, f269=f269)
         rec = [col for col in rec if col.inner]
-        if have:
-            say(f"    #269 fit L = {f269['L']:.6g} (M over the slices {fmt(f269['dM_all'])}), "
-                + (f"beta = {f269['beta']:.6g} (min r over {len(rec)} columns {fmt(f269['dlam'])})" if math.isfinite(f269["beta"])
-                   else f"no beta brings the min r error below 1 on {len(rec)} columns"))
+        say(f"  h = {h:g}: #269 fit L = {f269['L']:.6g} (M over the slices {fmt(f269['dM_all'])}), "
+            + (f"beta = {f269['beta']:.6g} (min r over {len(rec)} columns {fmt(f269['dlam'])})" if math.isfinite(f269["beta"])
+               else f"no beta brings the min r error below 1 on {len(rec)} columns"))
         for label, cs in (("slices", sl), ("all columns", rec)):
-            err, K = fit_K(cs, f269["L"] if f269 else 1.0)
+            err, K = fit_K(cs, f269["L"])
             say(f"    with K free on {label}: " + (f"K = {K:.5f} against -2c/pi = {mem.K:.5f}, min r {fmt(err)}"
                                                 if math.isfinite(err) else "no K and beta bring the min r error below 1"))
-        for n, col in enumerate(full):
-            if n in ev_[h]["cand"]:
-                dM, dphi, dr = ev_[h]["per"][n]
-                say(f"    x+ = {col.want:g}: " + ", ".join(f"{k} {fmt(v[0])} ({v[1]:.6g})" for k, v in ev_[h]["cand"][n].items())
-                    + f"; #269 parts M {fmt(dM)}, phi {fmt(dphi)}, min r {fmt(dr)}")
-            else:
-                say(f"    x+ = {col.want:g}: no cell with r <= {rmax:g}; r from {col.r.min():.5g} to {col.r.max():.5g}")
-            say(f"      all cells: {parts(mem, col)}")
+        for col, d, (dM, dphi, dr) in zip(sl, cand, f269["per"]):
+            say(f"    x+ = {col.want:g}: " + ", ".join(f"{k} {fmt(v[0])} ({v[1]:.6g})" for k, v in d.items())
+                + f"; #269 parts M {fmt(dM)}, phi {fmt(dphi)}, min r {fmt(dr)}")
+            say(f"      {parts(mem, col)}")
         dr, dM = static_test(sl)
         say(f"    between slices: min r {fmt(dr)}, M at equal r {fmt(dM)}")
     rows = []
     two = hc in ev_ and hf in ev_
+    three = two and (ho is None or ho in ev_)
     ms = match(ev_[hc]["slices"], recorder(c, hf, dA), XP) if two else None
     h = hf if two else min(outs)
+    fine = ev_[h]["slices"]
+    used = [np.ones(len(col.r), bool) for col in fine]
+    good, m_all = fine, None
+    if three and ho is not None:
+        coarse, mid = (match(fine, recorder(c, x, dA), XP) for x in (ho, hc))
+        say(f"  order of the cells of h = {hf:g}: (M_{ho:g} - M_{hc:g}) / (M_{hc:g} - M_{hf:g}) in [{ORDER[0]:.3f}, {ORDER[1]:.3f}]")
+        for n, (col, m1, m2) in enumerate(zip(fine, coarse, mid)):
+            q = order_cells(col, m2, m1)
+            used[n] = in_band(q)
+            f = q[np.isfinite(q)]
+            pc = ", ".join(f"{v:.2f}" for v in np.percentile(f, (1, 10, 50, 90, 99))) if len(f) else "-"
+            say(f"    x+ = {col.want:g}: {m1['how']}, {m2['how']}; {len(f)} of {len(q)} cells compared, {int(used[n].sum())} in band; ratio "
+                f"percentiles 1, 10, 50, 90, 99: {pc}; out of band r {spans(col.r, ~used[n])}")
+        good = [col.only(k) for col, k in zip(fine, used)]
+        have = [n for n, col in enumerate(good) if len(col.r)]
+        cand = candidates(mem, [good[n] for n in have], columns(outs[hf], [float(w) for w in outs[hf]["want"]]))[0] if have else []
+        m_all = dict(zip(have, cand))
     for n, x in enumerate(SLICES):
-        col, d = ev_[h]["slices"][n], ev_[h]["cand"].get(n)
-        full = ev_[h]["full"][n]
-        cut_r = f"{rmax:g} - {full.r.max():.4g}" if full.r.max() > rmax else "none"
-        if d is None:
-            rows.append((c, dA, h, x, SQ2 * x, "-", math.nan, "none", cut_r, f"no cell with r <= {rmax:g}"))
-            continue
-        best = min(d, key=lambda k: d[k][0])
-        matched = [k for k in d if two and n in ev_[hc]["cand"] and ev_[hc]["cand"][n][k][0] <= TOL and d[k][0] <= TOL]
-        if not two:
-            verdict = f"needs h = {hc:g} and {hf:g}"
-        elif matched:
-            best = min(matched, key=lambda k: d[k][0])
-            verdict = "match"
-        elif d[best][0] > TOL and ms[n]["dM"] <= d[best][0] / 10:
-            verdict = "shown not to match"
+        col, keep, d = fine[n], used[n], ev_[h]["cand"][n]
+        left = d if m_all is None else m_all.get(n)              # the candidates refitted on the cells in band
+        best = min(left, key=lambda k: left[k][0]) if left else "-"
+        value = left[best][0] if left else math.nan
+        if not three:
+            verdict = f"needs h = {', '.join(f'{v:g}' for v in (ho, hc, hf) if v is not None)}"
         else:
-            verdict = "undecided"
-        if two:
-            verdict += f" (h: {ms[n]['how']}, {fmt(ms[n]['dM'])})"
-        rows.append((c, dA, h, x, SQ2 * x, best, d[best][0], f"{col.r.min():.4g} - {col.r.max():.4g}", cut_r, verdict))
-    if two:
+            matched = [k for k in d if ev_[hc]["cand"][n][k][0] <= TOL and d[k][0] <= TOL]
+            if matched and keep.all() and ms[n]["dM"] <= TOL:
+                best = min(matched, key=lambda k: d[k][0])
+                value, verdict = d[best][0], "match"
+            elif value > TOL and ms[n]["dM"] <= value / 10:
+                verdict = "shown not to match"
+            else:
+                verdict = "undecided"
+            verdict += f" (h: {ms[n]['how']}, {fmt(ms[n]['dM'])}"
+            if ho is not None:
+                verdict += f"; self-convergence above r = {RMAXC[c]:g}; order in band on {int(keep.sum())} of {len(keep)} cells"
+            verdict += ")"
+        rows.append((c, dA, h, x, SQ2 * x, best, value, spans(col.r, keep), spans(col.r, ~keep), verdict))
+    if three:
         a = static_test(ev_[hf]["slices"])
+        in_order = static_test(good) if all(len(col.r) for col in good) else (a[0], math.nan)
         rr = max(abs(x.r_min / y.r_min - 1) for x, y in zip(ev_[hc]["slices"], ev_[hf]["slices"]))
         res = [m["dM"] for m in ms if not math.isnan(m["dM"])]
         rm = max(res) if res else math.inf
-        none = (a[0] > TOL and rr <= a[0] / 10) or (a[1] > TOL and rm <= a[1] / 10)
-        static = a[0] <= TOL and a[1] <= TOL
+        none = (a[0] > TOL and rr <= a[0] / 10) or (in_order[1] > TOL and rm <= in_order[1] / 10)
+        static = a[0] <= TOL and a[1] <= TOL and all(k.all() for k in used)
         say(f"  between h = {hc:g} and {hf:g}: min r at the same x+ {fmt(rr)}; M at equal r:")
         for m in ms:
             say(f"    {match_text(m)}")
         say(f"  static solutions of V: {'none' if none else ('not excluded' if static else 'undecided')} "
-            f"(between slices at h = {hf:g}: min r {fmt(a[0])}, M {fmt(a[1])})")
+            f"(between slices at h = {hf:g}: min r {fmt(a[0])}, M {fmt(a[1])}"
+            + (f", M on the cells in band {fmt(in_order[1])}" if ho is not None else "") + ")")
     return rows
 
 
@@ -1184,9 +1291,9 @@ def report():
                 X, r, M = event217(c, outs[h], col, t)
                 say(f"  #217's diagonal at t = {t:g}: here x- = {X:.3f}, r = {r:.4f}, M = {M:.4f}")
             table += verdicts(c, dA, outs)
-    say("\n   c    A - A*      h     x+     t  best candidate           max d     r covered         r excluded        verdict")
+    say("\n   c    A - A*      h     x+     t  best candidate           max d     r used (cells)             cells not used             verdict")
     for c, dA, h, x, t, best, d, covered, excluded, v in table:
-        say(f"{c:5g} {dA:9g} {h:6g} {x:6g} {t:5.0f}  {best:23s} {fmt(d):>8s}  {covered:17s} {excluded:17s} {v}")
+        say(f"{c:5g} {dA:9g} {h:6g} {x:6g} {t:5.0f}  {best:23s} {fmt(d):>8s}  {covered:26s} {excluded:26s} {v}")
 
 
 # --------------------------------------------------------------------------------------------------------------------

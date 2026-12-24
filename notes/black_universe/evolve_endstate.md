@@ -95,7 +95,7 @@ recorded column is not finite before the column's cut, or after 3 h of wall time
 ## 4. The comparison and the verdicts
 
 M(r) on a slice is taken on both sides of the minimum of r, at cell centers. d = |M/M_cand − 1| at the same r and the same
-side.
+side. (§8.3 to §8.5 change how two h are compared, which finest h c = −1 takes, and which cells count there.)
 
 - **Match.** A candidate matches a slice iff max d over the whole column (x⁻ from 0 to 25 or to the cut) is ≤ 1e-3, at both
   finest h. Its free constants (b; M₀) are those that minimize max d.
@@ -157,7 +157,8 @@ result is *numerical evidence*; S1 is *checked symbolically*.
 ## 8. Amendments
 
 All before any run of record. 8.1 and 8.2 follow a control that failed in a development run, and leave the criteria and
-the controls of §5 unchanged, mutations included. 8.3 follows the finding that #217's δ̂ depends on h.
+the controls of §5 unchanged, mutations included. 8.3 follows the finding that #217's δ̂ depends on h. 8.4 and 8.5 follow
+what the planted cases showed.
 
 **8.1, 2026-12-23: K0** (coordinator's ruling, option A). δ̂ extracted with X = 145 and with X = 75 was not bit-identical
 on the common part (h = 0.02):
@@ -253,10 +254,49 @@ The 1e-3 bar is unchanged. What failed, negative-mass-raw `I241-rpi5/logs/contro
 - **P1's columns.** At c = −1.5: x⁺ = 6, 7.25, 8, 8.25, the static test on 7.25 and 8.25. Columns have a minimum from
   x⁺ = 7.25 on and lose cells from 8.5 on, so this is the widest pair of the scan. At c = −1: x⁺ = 6, 8, as declared.
   r_max is the largest r to which P1's columns meet 1e-3 at both finest h: **6.2 at c = −1**, none at c = −1.5.
-- **Runs of record** take the same r_max. Each verdict states the r it covers and what it leaves out.
+- **Runs of record** take the same r_max. Each verdict states the r it covers and what it leaves out. (8.5 replaces this.)
 - **Pilot:** c = −1, h = 0.0025, A − A\* = 1e-4, stopped after 4 h.
 - **Open, asked on #241:** every late slice at c = −1 has its smallest r above 6.2 (21 to 77 in development), so this
-  r_max leaves those slices no cell. The code applies it as ruled.
+  r_max leaves those slices no cell. Ruled in 8.5.
+
+**8.5, 2026-12-23: what r_max bounds** (coordinator's ruling on 8.4's open point: option A with four conditions). No run
+of record had started.
+
+- **r_max = 6.2 at c = −1 bounds what P1 states.** The runs of record keep all cells.
+- **The h rule**, every row: a match needs M on matched rays to agree to 1e-3 between the two finest h (0.005 and 0.0025
+  at c = −1); "shown not" needs that difference ≤ d/10.
+- **Order at c = −1.** Above r = 6.2 there is no planted truth, only self-convergence. At each cell of a verdict, the
+  h = 0.0025 column, (M₀.₀₁ − M₀.₀₀₅)/(M₀.₀₀₅ − M₀.₀₀₂₅) on matched rays must lie in #39's band
+  [2^1.75, 2^2.25] = [3.364, 4.757]. A cell outside it, or not compared, is *not shown*. So h = 0.01 is run at all three
+  A − A\*, not at 1e-4 only.
+- **How that enters a row** (fixed here). A match needs every cell in band. "Shown not" takes d from the candidates
+  refitted on the cells in band, and the h difference over all cells ≤ d/10. Otherwise the row is *undecided*. The M part
+  of "no static solution" uses the same cells.
+- **Each c = −1 row** says that it rests on self-convergence above r = 6.2 and gives the r range of the cells used. A
+  c = −1 "match" is *numerical evidence* from self-convergence, not checked against a planted case.
+- **Not done**, to be listed as a recommended task: a planted check at large r and late x⁺ at c = −1. #269's exact family
+  through the same code is one candidate.
+
+One control is added for the order:
+
+| id | check | pass | mutation that must fire it |
+|---|---|---|---|
+| P5 | the order on #269's exact data (c = −1.5) at h = 0.01, 0.005, 0.0025, columns x⁺ = 2.5, 2.75, the coarser two brought to the finest's cells by the matching rule | ≥ 90 % of the finest run's cells in band, and the median in it | `order1` (each run's M × (1 + h/5)) |
+
+**P5 failed on its first run** (raw `logs/controls_p5.log`): no cell in band, median ratios 2.92 and 1.05. Cause: the
+order check took the coarser runs' M linear in x⁺ between columns 0.02 apart, as 8.3 does, an error that does not fall
+with h. At x⁺ = 2.5 it is about 5e-4 in M, against 4e-5 between h = 0.005 and 0.0025. The order check now takes four
+columns and a cubic in x⁺, for the ray and for ln M. The h comparison of 8.3 stays linear. With the cubic the median
+ratios are 3.999 and 3.994.
+
+**P5 still fails** on its criterion (raw `logs/controls_p5_cubic.log`). About half of the finest run's cells have no
+partner at equal r − min r, because r levels off past the minimum on #269's rays and the level moves with h. Of the
+cells with a partner, 3111 of 3217 (x⁺ = 2.5) and 2904 of 2993 (x⁺ = 2.75) are in band. Asked on #241. No row is read
+until it is ruled.
+
+**Column labels.** A column labelled X is made of the cells that end at x⁺ = X, so its values are at X − h/2. The
+matched ray uses that. The comparisons "at the same x⁺" (8.3, 8.4) are between columns of one label, (h_a − h_b)/2
+apart in x⁺.
 
 ## 9. What δ̂ of another h changes
 
