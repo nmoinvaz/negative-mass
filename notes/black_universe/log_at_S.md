@@ -188,6 +188,7 @@ The result agrees with #302; no sentence of Paper IV or of the notes changes. Tw
 
 1. **The finite-β family at S.** *What:* the nonlinear family (β = ±0.3) in the chart of Route B, ρ(V, U; β) near V = 0 from the same ray ODE. *Why:* #302 Sec. 7 left whether the nonlinear solution is smooth at S open; the ODE has the same resonance, so ρ ∋ −(β/2κ)V ln V at every β. *Acceptance:* the V ln V coefficient of ρ against `−β/(2κ)` to 1e-6 at β = ±0.3, ±0.05; a reparametrization V → V(1 + aβ ln V) shifts only U-proportional terms; a mutation K → 1.01κ removes it. *Depends on:* #269, #321. *Done in #327* ([log_at_S_beta.md](log_at_S_beta.md)): the coefficient is −β/(2κ) at β = ±0.3, ±0.05 (series exact, fits 1e-19); the reparametrization shift is aβ(C − β/(2κ)).
 2. **The mode's finite-energy regularity.** *What:* whether ∫(∂_Nδφ)² ds converges at S for the log mode (∂_Nδφ ∼ ln s is square integrable), and the energy flux of c₂VR through V = ε. *Why:* the mode is not smooth but may still be a finite-energy perturbation, which decides how Paper IV words it. *Acceptance:* the closed form of the integral against the series solution to 1e-6; a mutation scaling q by 1.01 fails. *Depends on:* #321.
+   *Done in #328* ([mode_energy.md](mode_energy.md)): ∫(∂_Nδφ)² ds converges, the closed form `2a[A²(ln²a − 2 ln a + 2) + 2AB(ln a − 1) + B²]` agrees with the series to 8.6e-11 (a = 1e-5); the flux through V = ε tends to 0.
 
 (#322 is the remainder of smooth data and is not repeated.)
 
