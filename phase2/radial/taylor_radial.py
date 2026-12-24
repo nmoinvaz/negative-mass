@@ -1164,7 +1164,7 @@ def check_EG():
 
 
 EIG_CHECKS = ["PE", "E1", "EG"]
-Q_CHECKS = ["Q1", "Q1E1", "S3Q"]
+Q_CHECKS = ["Q1", "Q1E1", "S3Q", "Q1P"]
 
 
 def main():
@@ -1221,6 +1221,7 @@ def main():
         "X1": lambda: (check_X1(1, "p"), check_X1(-1, "m")),
         "Q1": lambda: (check_Q1(1), check_Q1(-1)),
         "Q1E1": lambda: (check_Q1(1, h="4e-4", n=11, name="E1"), check_Q1(-1, h="4e-4", n=11, name="E1")),
+        "Q1P": lambda: check_Q1(1),
         "S3Q": check_S3Q,
         "PE": check_PE, "E1": check_E1, "EG": check_EG,
         "K1": check_K1, "K2": check_K2, "K3": check_K3, "K4": check_K4, "K4L": check_K4L,
