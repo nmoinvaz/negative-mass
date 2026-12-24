@@ -1217,11 +1217,10 @@ def count_text(col, part, good, med, lin):
     text = (f"{len(col.r)} cells, {int(part.sum())} with a partner (r {spans(col.r, part)}), {int(good.sum())} in band "
             f"({100 * good.sum() / max(part.sum(), 1):.1f} % of those), median ratio {med:.4f}")
     if out.any():
-        text += f"; out of band: {int(out.sum())}, within {100 * (col.r[out].max() / col.r_min - 1):.2g} % of min r"
+        text += (f"; out of band: {int(out.sum())}, within {100 * (col.r[out].max() / col.r_min - 1):.2g} % of min r, M between the two finest h "
+                 f"there {fmt(differs(col, lin, out))}")
     if lone.any():
-        text += f"; without a partner: r {spans(col.r, lone)}"
-    if (~good).any():
-        text += f"; M between the two finest h on the cells not used {fmt(differs(col, lin, ~good))}"
+        text += f"; without a partner: r {spans(col.r, lone)}, M between the two finest h there {fmt(differs(col, lin, lone))}"
     return text
 
 
