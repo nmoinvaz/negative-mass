@@ -527,3 +527,37 @@ Found while writing the controls and the follower. Each item changes or reads a 
 
 The controls run as `python3 conical_kappa_ends.py --controls` (a1 … e3) and the follower's mutations as `--controls --mutate=rank-off`, `--mutate=bound-off` and
 `--mutate=far-off` (they run section e only). `--mutations` runs all nine mutations of 12.2 and 12.6, each on its own target sections, and exits 0 when each fires.
+
+### 12.8 Amendment to 12.6, after the six and before the 126 (2026-12-24, ruling of the coordinator)
+
+**The six** (`d1bb5e9`, `rows_amended_six.jsonl`, `bar.md` of the raw folder). The first crossing of κ = 0 is regular at finite F″ (−4.44 … −322.75) on all six and is confirmed against the B
+references (the declared bar is 1e-6 of the distance; the differences are 5.6e-9 … 4.7e-7). The two tolerances agree on it to 4.6e-10 of the distance at most. The end beyond it is a `turn` at both
+tolerances and fails the end bar of 12.3 on 6 of 6 (F_e within 1e-9 is not reachable at a vertical end, where F is steep, and η_e differs by 4e-12 … 3.4e-8). The six took 5998 s on one process (1e-12: 1702 s, 1e-14: 4298 s),
+so 126 records at both tolerances to the end would take 35 h, over the 24 h of 12.6.
+
+**What is declared instead, before the 126 start:**
+
+- *Second label set.* All 126 records at rtol 1e-12 with the follower of 12.6 and 12.7, from the flow's end as in 12.6, to the end of the run. A record's second label is its **first crossing of κ = 0**: the distance below η_κ
+  (the Hermite zero) and F″ there. The end of the run is printed and labeled `undetermined` whatever it is, and is not repaired: no end beyond the first crossing is a result of this run.
+- *Subset for rtol 1e-14.* (a) every record whose rtol 1e-12 run has one of: a step rejected by the gap bound (`bound_rej` ≥ 1, counted over the whole run, so a superset of the steps before the crossing), the resolution floor or any
+  other `undetermined` end, no first crossing, another event of the run within 1e-6 of the first crossing's distance (a label boundary: the end, a second crossing or a fold would be taken for the crossing), the first
+  crossing within 1e-6 of η_κ of the start or of η_stop (the domain's edge), or a class ratio of 12.1 within 1e-6 of its tolerance; (b) the 20 records of `bar.md`, drawn with `random.Random(203).sample` from the 120 records outside the six,
+  in the order of the records file, **before any run on them** (`conical_kappa_ends_rtolcheck.py --subset`). The six have both tolerances from `d1bb5e9` and are not drawn again.
+- *1e-14 runs* stop at the first crossing (`--follower=rank --rtols=1e-14 --stop-cross`). Up to the crossing it is the same computation as the full run: at (64, 10⁶) the first crossing at 1e-14 is bit-identical with the stored one.
+- *Bar.* On the subset the two tolerances must agree on the first crossing to 1e-9 of the 1e-12 distance below η_κ, the measure of the six (4.6e-10 at most there). A miss, or a record with no first crossing at one tolerance,
+  is reported with both numbers and the record's second label is `undetermined`. Nothing is repaired.
+- *Counter.* `bound_rej`, the steps the gap bound rejected, is added to the run's record. At (64, 10⁶) it is 0 at both tolerances.
+- *The six* are run again at rtol 1e-12 inside the 126, from the frozen commit, and compared with `d1bb5e9` (the first crossings must be identical); their 1e-14 first crossings are those of `d1bb5e9`.
+- *Selector and bar on their mutations.* `conical_kappa_ends_rtolcheck.py --subset-a ROWS` lists (a) and `--first-cross ROWS_A,ROWS_B` checks the bar. `--subset-a --mutate=bound|no-cross|edge|near` each puts a plant in the six's
+  rows (a rejected step, no crossing, a crossing at 1e-7 of the start, another event 1e-7 away) and the six enter (a); `--first-cross --mutate=shift` moves the 1e-14 crossing by 2e-9 and the six fail the bar.
+- *Processes.* One process; a second only while the 1-minute load stays under 11. `nice -n 19`, one thread, from a frozen copy of the module, detached.
+
+**Expected cost** (the six's means; the wall time depends on the load, which was 9 … 23 on 12 cores):
+
+| part | records | per record | total |
+|---|---|---|---|
+| rtol 1e-12 to the end | 126 | 284 s | 9.9 h |
+| rtol 1e-14 to the first crossing, (b) | 20 | at most 716 s (the six's 1e-14 run to the end) | at most 4.0 h |
+| rtol 1e-14 to the first crossing, (a) | not known before the 1e-12 pass | at most 716 s | at most 0.2 h per record |
+
+The controls of 12.2 and 12.6 pass on `3b9f088` (`controls_3b9f088.log`, exit 0, 0 failing).
