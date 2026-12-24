@@ -1,0 +1,1025 @@
+#!/usr/bin/env python3
+"""The end state on the A > A* side of #217's black universes (#241). Design and criteria: evolve_endstate.md.
+
+    evolve_endstate.py controls --raw=DIR [--only=S1,K0,K1,K2,K3,R0,R1,P1,P2,P3]     the controls
+    evolve_endstate.py controls --raw=DIR --mutate=NAME                             the check that NAME must fail (exit 1)
+    evolve_endstate.py pilot --raw=DIR                                              c = -1.5, h = 0.005, A - A* = 1e-4, at most 3 h
+    evolve_endstate.py runs --raw=DIR                                               every case of the design, one after another
+    evolve_endstate.py case --c=C --h=H --dA=D --raw=DIR                            one case
+    evolve_endstate.py record --raw=DIR                                             controls, then the tables and verdicts
+
+DIR holds the extracted perturbations, rho*, and the recorded columns; a stored product is reused. #217's thresholds A*_h are read from
+--raw217=DIR (default ../../../negative-mass-raw/I217-mac/runs). evolve.py, evolve_potential.py, dn.py and planted_family.py are imported
+unchanged. Exit status 1 when a check fails.
+"""
+import contextlib
+import hashlib
+import json
+import math
+import os
+import sys
+import time
+
+import numba as nb
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "..", "wormhole_evolution"))
+import evolve as ev                 # noqa: E402
+import evolve_potential as ep       # noqa: E402
+
+_argv, sys.argv = sys.argv, sys.argv[:1]     # planted_family.py reads sys.argv at import
+import planted_family as pf         # noqa: E402
+
+sys.argv = _argv
+
+SQ2 = math.sqrt(2.0)
+RC = 1.0                                    # rho at the corner x+ = x- = 0
+EPS = np.array([-1.0])
+RCUT, RMAX = 0.05, 1e5
+XM, XP = 25.0, 120.0                        # extents in x- and x+
+XDELTA, YEXT, TMIN = 145.0, 2e-4, 6.0       # extraction of the perturbation
+RAY_END = 300.0                             # every ray is solved to x = +-RAY_END whatever its extent is
+X217, X217_EXTRACT = 50.0, 75.0             # #217's own extents: its runs and its extraction
+FIT = (3e-4, 3e-2)                          # rho - rho_h range of the continuation fit
+TOL = 1e-3
+SLICES = (40.0, 80.0, 119.5)
+RECORD = (6.0, 8.0, 10.0, 14.142135, 20.0, 21.213203, 28.284271, 40.0, 60.0, 80.0, 100.0, 119.5)
+MEMBERS = (-1.5, -1.0)
+DAS = (1e-5, 1e-4, 1e-3)
+BANDS = ((0.0, 8.0), (8.0, 14.0), (14.0, 20.0), (20.0, 25.0))
+CONT_JUMP = 1.0                             # cont_jump: a jump of this times delta-hat(rho_h) behind rho_h
+MUTATIONS = dict(Kpot="S1", yext="K0", shift="K1", nolnk="K2", cont_jump="K3", gauge217="R0", Vp_sign="R1", pot101="P1", b1="P2", beta0="P3")
+
+ARGS = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
+MUT = ARGS.get("mutate")
+RAW = ARGS.get("raw")
+RAW217 = ARGS.get("raw217", os.path.join(HERE, "..", "..", "..", "negative-mass-raw", "I217-mac", "runs"))
+SHA = hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()[:12]
+DEADLINE = None
+
+
+def mut(name):
+    return MUT == name
+
+
+def say(text):
+    print(text, flush=True)
+
+
+def save(path, **arrays):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path[:-4] + ".tmp.npz"
+    np.savez_compressed(tmp, **arrays)
+    os.replace(tmp, path)
+
+
+def a_star(c, h):
+    s = json.load(open(os.path.join(RAW217, f"c{c:g}_h{h:g}", "summary.json")))
+    return 0.5 * (s["lo"] + s["hi"])
+
+
+_tortoise = ev.tortoise_rho
+
+
+def fixed_end(mem, rho_c, xs):
+    """evolve.tortoise_rho, integrating both sides to x = +-RAY_END: DOP853 clips its last step at the end of a ray, so the values there
+    depend on where the ray ends."""
+    xs = np.asarray(xs, float)
+    end = RAY_END / SQ2
+    if np.abs(xs).max() >= end:
+        raise ValueError("a ray reaches past RAY_END")
+    out = _tortoise(mem, rho_c, np.append(xs.ravel(), [end, -end]))
+    return tuple(a[:-2].reshape(xs.shape) for a in out)
+
+
+ev.tortoise_rho = fixed_end                 # evolve.py's ray builders look it up by this name
+
+
+@contextlib.contextmanager
+def as217():
+    """#217's own side: its rays end where its extents end"""
+    prev = ev.tortoise_rho
+    ev.tortoise_rho = _tortoise
+    try:
+        yield
+    finally:
+        ev.tortoise_rho = prev
+
+
+def delta(c, h, X=XDELTA, Y=YEXT, own=False):
+    """#217's perturbation (dR on x- = 0, dL on x+ = 0), arrays (3, K + 1) by offset from the corner. own: exactly as #217 computed it."""
+    if own:
+        X = X217_EXTRACT
+    path = os.path.join(RAW, "delta", f"c{c:g}_h{h:g}_X{X:g}_Y{Y:g}_{'own' if own else f'end{RAY_END:g}'}.npz")
+    if not os.path.exists(path):
+        t0 = time.time()
+        with as217() if own else contextlib.nullcontext():
+            dR, dL, info = ev.extract_mode(ep.Member(c), RC, h, X, Y, TMIN)
+        save(path, dR=dR, dL=dL, info=json.dumps(info), sha=SHA)
+        say(f"delta c = {c:g}, h = {h:g}, X = {X:g}, Y = {Y:g}{', as #217' if own else ''}: t_s = {info['t_s']:.3f}, K = {info['K']}, "
+            f"{time.time() - t0:.0f} s")
+    z = np.load(path)
+    return z["dR"], z["dL"]
+
+
+def rays217(mem, c, h, amp):
+    """#217's own initial data: its perturbation on its rays to x = X217, none of it through fixed_end"""
+    dR, dL = delta(c, h, own=True)
+    with as217():
+        return ev.mode_rays(mem, RC, int(round(X217 / h)), h, amp, dR, dL)
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# data and sweep
+# --------------------------------------------------------------------------------------------------------------------
+class Data:
+    """Member mem plus amp times the perturbation on the two rays, in the gauge whose ingoing ray ends at rho_t = rho_h + shift.
+    The gauge relabels x- only: rho = rho_tort + shift (RC - rho_tort)/(RC - rho_h), f = f_tort - ln k."""
+
+    def __init__(self, mem, h, Np, Nm, amp=0.0, pert=None, deg=3, jump=0.0):
+        self.mem, self.h, self.Np, self.Nm, self.amp = mem, h, Np, Nm, amp
+        self.deg, self.jump = deg, jump
+        self.Sp = ev.member_rays(mem, RC, Np, h).Sp
+        self.rho_s, _, self.f_s = ev.tortoise_rho(mem, RC, -(np.arange(Nm + 1) * h) / SQ2)
+        self.dL = None
+        if pert is not None:
+            dR, dL = pert
+            self.Sp = self.Sp + amp * dR[:, :Np + 1]
+            M = dL.shape[1] - 1
+            far = ev.tortoise_rho(mem, RC, -(np.arange(M + 1) * h) / SQ2)[0]
+            node = np.concatenate([self.rho_s, far[Nm + 1:]]) if M > Nm else self.rho_s[:M + 1]
+            flat = np.where(np.diff(node) >= 0)[0]           # nodes closer to rho_h than one ulp
+            self.node = node[:flat[0] + 1] if len(flat) else node
+            self.dL = dL[:, :len(self.node)]
+            z = self.node - mem.rh
+            sel = (z > FIT[0]) & (z < FIT[1])
+            self.poly = [np.polyfit(z[sel], self.dL[q, sel], deg) for q in range(3)]
+
+    def pert_left(self, q, rho):
+        """the perturbation on the ingoing ray as a function of rho, continued below rho_h by the polynomial"""
+        out = np.interp(rho, self.node[::-1], self.dL[q, ::-1])
+        z = rho - self.mem.rh
+        low = z < 0
+        out[low] = self.dL[q, -1] * (1.0 + self.jump) + np.polyval(self.poly[q], z[low]) - np.polyval(self.poly[q], 0.0)
+        return out
+
+    def rays(self, rho_t, nolnk=False):
+        mem = self.mem
+        shift = rho_t - mem.rh
+        k = (RC - rho_t) / (RC - mem.rh)
+        rho = self.rho_s + shift * (RC - self.rho_s) / (RC - mem.rh)
+        L = np.array([mem.R(rho), self.f_s - math.log(k), mem.phi(rho)])
+        if self.dL is not None:
+            for q in range(3):
+                L[q] += self.amp * self.pert_left(q, rho)
+        R0 = np.ascontiguousarray(self.Sp.copy())
+        R0[1] -= math.log(k)
+        if nolnk:
+            R0[1] += math.log(k)
+            L[1] += math.log(k)
+        return R0, L, k
+
+
+@nb.njit
+def cut(new, dnew, rmax):
+    for i in range(new.shape[1]):
+        if not dnew[i] and new[0, i] > rmax:
+            dnew[i:] = 1
+            return i
+    return -1
+
+
+def sweep(R0, L, h, par):
+    """yields (j, row j - 1, row j, their dead masks, the column of the r > RMAX cut or -1)"""
+    row = R0.copy()
+    new = np.empty_like(row)
+    dead = np.zeros(row.shape[1], np.uint8)
+    dnew = np.zeros(row.shape[1], np.uint8)
+    for j in range(1, L.shape[1]):
+        new[:, 0] = L[:, j]
+        dnew[0] = 0
+        ev.row_step(row, new, dead, dnew, h, h, par, EPS, RCUT, 1e300, 1)
+        icut = cut(new, dnew, RMAX)
+        yield j, row, new, dead, dnew, icut
+        row, new = new, row
+        dead, dnew = dnew, dead
+
+
+def params(mem, kernel_mut=None):
+    par = ev.params(mem)
+    if kernel_mut == "Vp_sign":
+        par[10] = -1.0
+    if kernel_mut == "pot101":
+        par[6] *= 1.01
+        par[7] *= 1.01
+    return par
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# rho* and the recorded columns
+# --------------------------------------------------------------------------------------------------------------------
+def escapes(data, rho_t, par):
+    """True when some row ends by r -> infinity: rho_t is too low."""
+    R0, L, _ = data.rays(rho_t)
+    for j, row, new, dead, dnew, icut in sweep(R0, L, data.h, par):
+        if dnew[-1]:
+            i = int(np.argmax(dnew))
+            if icut < 0 and not new[0, i - 1] > 10.0:
+                raise RuntimeError(f"the row x- = {j * data.h:g} ended at x+ = {i * data.h:g} with r = {new[0, i - 1]:g}, not by escape")
+            return True
+    return False
+
+
+def bisect_rho(data, par, label):
+    rh = data.mem.rh
+    lo, hi = rh - 1e-2, rh + 100.0 * abs(data.amp)
+    while not escapes(data, lo, par):
+        lo = rh - 2.0 * (rh - lo)
+        if rh - lo > 0.2:
+            raise RuntimeError(f"{label}: no lower end of the bracket")
+        say(f"{label}: lower end moved to rho_h - {rh - lo:g}")
+    while escapes(data, hi, par):
+        hi = rh + 2.0 * (hi - rh)
+        if hi - rh > 0.5:
+            raise RuntimeError(f"{label}: no upper end of the bracket")
+        say(f"{label}: upper end moved to rho_h + {hi - rh:g}")
+    t0, n = time.time(), 0
+    while n < 60:
+        mid = 0.5 * (lo + hi)
+        if not lo < mid < hi:
+            break
+        if escapes(data, mid, par):
+            lo = mid
+        else:
+            hi = mid
+        n += 1
+        if n % 8 == 0:
+            say(f"{label}: {n} steps, rho_t - rho_h = {hi - rh:.12g}, width {hi - lo:.1e}, {time.time() - t0:.0f} s")
+        if DEADLINE and time.time() > DEADLINE:
+            raise SystemExit(f"stop: the pilot's wall-time limit passed in the bisection of {label}")
+    return hi, lo, n, time.time() - t0
+
+
+def record(data, rho_t, xs, par, nolnk=False):
+    """Cell values r, f, phi, r+, r- on the columns, and node values for the constraint. Column i is the cell between x+ = (i-1)h and ih."""
+    h, Nm = data.h, data.Nm
+    R0, L, k = data.rays(rho_t, nolnk)
+    idx = [int(round(x / h)) for x in xs if int(round(x / h)) <= data.Np]
+    cols = np.full((len(idx), 5, Nm), np.nan)
+    nodes = np.full((len(idx), 3, Nm + 1), np.nan)
+    nodes[:, :, 0] = R0[:, idx].T
+    gone = [False] * len(idx)
+    phi = [np.inf, -np.inf]
+    for j, row, new, dead, dnew, icut in sweep(R0, L, h, par):
+        live = dnew == 0
+        phi = [min(phi[0], float(new[2][live].min())), max(phi[1], float(new[2][live].max()))]
+        for n, i in enumerate(idx):
+            if dnew[i] or dnew[i - 1] or dead[i] or dead[i - 1]:
+                gone[n] = True
+                continue
+            if gone[n]:
+                raise RuntimeError(f"column x+ = {i * h:g} is alive again at x- = {j * h:g}")
+            nodes[n, :, j] = new[:, i]
+            a, b, c, d = row[:, i - 1], row[:, i], new[:, i - 1], new[:, i]
+            v = cols[n, :, j - 1]
+            v[:3] = 0.25 * (a + b + c + d)
+            v[3] = (b[0] - a[0] + d[0] - c[0]) / (2 * h)
+            v[4] = (c[0] - a[0] + d[0] - b[0]) / (2 * h)
+            if not (np.isfinite(v).all() and math.isfinite(0.5 * v[0] * (1 + 2 * math.exp(v[1]) * v[3] * v[4]))):
+                raise RuntimeError(f"column x+ = {i * h:g} is not finite at x- = {j * h:g}")
+    return dict(cols=cols, nodes=nodes, xp=np.array([(i - 0.5) * h for i in idx]), want=np.array(xs[:len(idx)]), h=h, k=k,
+                rho_t=rho_t, shift=rho_t - data.mem.rh, phi=np.array(phi))
+
+
+def case_data(c, h, dA, deg=3, jump=0.0, Xp=XP, Xm=XM):
+    mem = ep.Member(c)
+    return Data(mem, h, int(round(Xp / h)), int(round(Xm / h)), a_star(c, h) + dA, delta(c, h), deg, jump)
+
+
+def case_name(c, h, dA, deg=3, jump=0.0):
+    return f"c{c:g}_h{h:g}_dA{dA:g}_deg{deg}" + (f"_jump{jump:g}" if jump else "")
+
+
+def case(c, h, dA, deg=3, jump=0.0):
+    """rho* and the columns of one case, stored."""
+    name = case_name(c, h, dA, deg, jump)
+    cpath = os.path.join(RAW, "cols", name + ".npz")
+    if os.path.exists(cpath):
+        return dict(np.load(cpath))
+    data = case_data(c, h, dA, deg, jump)
+    par = params(data.mem)
+    rpath = os.path.join(RAW, "rho", name + ".json")
+    if os.path.exists(rpath):
+        r = json.load(open(rpath))
+    else:
+        rho_t, lo, n, secs = bisect_rho(data, par, name)
+        r = dict(rho_t=rho_t, lo=lo, shift=rho_t - data.mem.rh, steps=n, secs=round(secs, 1), amp=data.amp, sha=SHA)
+        os.makedirs(os.path.dirname(rpath), exist_ok=True)
+        json.dump(r, open(rpath, "w"), indent=1)
+    say(f"{name}: A = {data.amp!r}, rho_t - rho_h = {r['shift']:.12g} after {r['steps']} steps, {r['secs']} s")
+    t0 = time.time()
+    out = record(data, r["rho_t"], RECORD, par)
+    out.update(c=c, dA=dA, amp=data.amp, sha=SHA)
+    save(cpath, **out)
+    say(f"{name}: recorded, phi in [{out['phi'][0]:.5f}, {out['phi'][1]:.5f}], {time.time() - t0:.0f} s")
+    return dict(np.load(cpath))
+
+
+def all_cases():
+    out = [(c, h, 1e-4) for h in (0.02, 0.01) for c in MEMBERS]
+    out += [(c, h, dA) for h in (0.01, 0.005) for dA in DAS for c in MEMBERS]
+    return list(dict.fromkeys(out))
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# columns and candidates
+# --------------------------------------------------------------------------------------------------------------------
+class Column:
+    """one ingoing ray: its values up to the cut, the minimum of r (a parabola through the three lowest cells) and the side of each cell"""
+
+    def __init__(self, out, n):
+        r = out["cols"][n, 0]
+        bad = np.where(~np.isfinite(r))[0]
+        m = int(bad[0]) if len(bad) else len(r)
+        h = float(out["h"])
+        self.h, self.xp, self.want = h, float(out["xp"][n]), float(out["want"][n])
+        self.xm = (np.arange(m) + 0.5) * h
+        self.r, self.f, self.phi, self.rp, self.rm = (out["cols"][n, q, :m] for q in range(5))
+        self.M = 0.5 * self.r * (1 + 2 * np.exp(self.f) * self.rp * self.rm)
+        j = int(np.argmin(self.r))
+        self.inner = 0 < j < m - 1
+        if self.inner:
+            a, b, c = self.r[j - 1], self.r[j], self.r[j + 1]
+            self.x_min = self.xm[j] + 0.5 * h * (a - c) / (a - 2 * b + c)
+            self.r_min = b - (a - c) ** 2 / (8 * (a - 2 * b + c))
+        else:
+            self.x_min = math.inf if j == m - 1 else -math.inf
+            self.r_min = float(self.r[j])
+        self.side = np.where(self.xm < self.x_min, 1.0, -1.0)
+
+
+def columns(out, wants):
+    by = {round(float(w), 4): n for n, w in enumerate(out["want"])}
+    return [Column(out, by[round(w, 4)]) for w in wants]
+
+
+def minimax(M, base, g):
+    """min over p of max |M/(base + p g) - 1|, for M > 0; (inf, nan) when no p gives a value below 1"""
+    if not np.all(M > 0):
+        return math.inf, math.nan
+
+    def fit(d):
+        lo, hi = M / (1 + d) - base, M / (1 - d) - base
+        pos, neg, zero = g > 0, g < 0, g == 0
+        if np.any(lo[zero] > 0) or np.any(hi[zero] < 0):
+            return None
+        a = max(np.max(lo[pos] / g[pos], initial=-np.inf), np.max(hi[neg] / g[neg], initial=-np.inf))
+        b = min(np.min(hi[pos] / g[pos], initial=np.inf), np.min(lo[neg] / g[neg], initial=np.inf))
+        return 0.5 * (a + b) if a <= b else None
+
+    top = 1.0 - 1e-12
+    if fit(top) is None:
+        return math.inf, math.nan
+    lo, hi = 0.0, top
+    for _ in range(100):
+        mid = 0.5 * (lo + hi)
+        if fit(mid) is None:
+            lo = mid
+        else:
+            hi = mid
+    return hi, fit(hi)
+
+
+def m_b(mem, r, side, b):
+    """[BF06]'s family with throat b: r = b sqrt(1 + rho^2), F = A + 1/b^2 - 1"""
+    rho = side * np.sqrt(np.maximum((r / b) ** 2 - 1, 0))
+    return 0.5 * r * (1 - (mem.A(rho) + 1 / b ** 2 - 1) * b * b * rho * rho / (1 + rho * rho))
+
+
+def rel(M, ref):
+    with np.errstate(divide="ignore", invalid="ignore"):
+        d = np.abs(M / ref - 1)
+    return float(np.max(d)) if np.isfinite(d).all() else math.inf
+
+
+def fit_b(mem, col):
+    from scipy.optimize import minimize_scalar
+    grid = np.unique(np.concatenate([np.geomspace(0.3, max(3.0, 1.5 * col.r_min), 400), [col.r_min, 1.0]]))
+    vals = [rel(col.M, m_b(mem, col.r, col.side, b)) for b in grid]
+    k = int(np.argmin(vals))
+    res = minimize_scalar(lambda b: rel(col.M, m_b(mem, col.r, col.side, b)), bounds=(grid[max(k - 1, 0)], grid[min(k + 1, len(grid) - 1)]),
+                          method="bounded", options=dict(xatol=1e-11))
+    return (float(res.fun), float(res.x)) if res.fun < vals[k] else (vals[k], float(grid[k]))
+
+
+def m_269(mem, r, side, lam, L):
+    rho = side * np.sqrt(np.maximum((r / lam) ** 2 - 1, 0))
+    mu = 0.5 * mem.K * (1 - L / lam ** 2)
+    return 0.5 * r * (1 - lam ** 2 * rho * (rho * (mem.A(rho) + 1 / lam ** 2 - 1) + 2 * mu) / (1 + rho * rho))
+
+
+def fit_lam(cols, L, K):
+    """beta of min r = sqrt(L + beta e^{K v}), v = sqrt2 x+, by minimax over the columns: (max relative error, beta)"""
+    if not cols:
+        return math.inf, math.nan
+    x = np.array([c.r_min for c in cols])
+    e = np.exp(K * SQ2 * np.array([c.xp for c in cols]))
+
+    def interval(d):
+        a = np.max(((x / (1 + d)) ** 2 - L) / e)
+        b = np.min(((x / (1 - d)) ** 2 - L) / e)
+        return 0.5 * (a + b) if a <= b else None
+
+    top = 1.0 - 1e-12
+    if interval(top) is None:
+        return math.inf, math.nan
+    lo, hi = 0.0, top
+    for _ in range(100):
+        mid = 0.5 * (lo + hi)
+        if interval(mid) is None:
+            lo = mid
+        else:
+            hi = mid
+    return hi, interval(hi)
+
+
+def fit_269(mem, slices, recorded):
+    """L from M on the slices (one value), beta from min r on the recorded columns; per slice (dM, dphi, dmin r)"""
+    M = np.concatenate([c.M for c in slices])
+    base = np.concatenate([m_269(mem, c.r, c.side, c.r_min, 0.0) for c in slices])
+    g = np.concatenate([m_269(mem, c.r, c.side, c.r_min, 1.0) for c in slices]) - base
+    recorded = [c for c in recorded if c.inner]
+    dM_all, L = minimax(M, base, g)
+    if not math.isfinite(L):
+        L = 1.0
+    dlam, beta = fit_lam(recorded, L, mem.K)
+    per = []
+    for c in slices:
+        dM = rel(c.M, m_269(mem, c.r, c.side, c.r_min, L))
+        dphi = float(np.max(np.abs(c.phi - c.side * SQ2 * np.arccos(np.minimum(c.r_min / c.r, 1.0)))))
+        lam2 = L + beta * math.exp(mem.K * SQ2 * c.xp) if math.isfinite(beta) else math.nan
+        dr = abs(c.r_min / math.sqrt(lam2) - 1) if lam2 > 0 else math.inf
+        per.append((dM, dphi, dr))
+    return dict(L=L, beta=beta, dM_all=dM_all, dlam=dlam, per=per, n=len(recorded))
+
+
+def candidates(mem, slices, recorded):
+    """per slice: {candidate: (max relative difference, its free constant)}"""
+    f269 = fit_269(mem, slices, recorded)
+    out = []
+    for n, c in enumerate(slices):
+        d = {}
+        d["Schwarzschild"] = minimax(c.M, np.zeros_like(c.M), np.ones_like(c.M))
+        d["Schwarzschild-de Sitter"] = minimax(c.M, -mem.c * c.r ** 3, np.ones_like(c.M))
+        d["family b"] = fit_b(mem, c)
+        d["#269"] = (max([f269["dlam"]] + [v for p in f269["per"] for v in p[:2]]), f269["L"])
+        out.append(d)
+    return out, f269
+
+
+def at_equal_r(a, b):
+    """max |M_a/M_b - 1| at the same r on the same side of the minimum, M_b interpolated in (ln r, ln M); inf when a side has no overlap"""
+    from scipy.interpolate import PchipInterpolator
+    worst, used = 0.0, 0
+    for s in (1.0, -1.0):
+        ra, Ma = a.r[a.side == s], a.M[a.side == s]
+        rb, Mb = b.r[b.side == s], b.M[b.side == s]
+        if len(ra) < 4 or len(rb) < 4:
+            continue
+        if not (np.all(Ma > 0) and np.all(Mb > 0)):
+            return math.inf
+        u, k = np.unique(np.log(rb), return_index=True)
+        v = np.log(Mb[k])
+        sel = (np.log(ra) >= u[0]) & (np.log(ra) <= u[-1])
+        if not sel.any():
+            continue
+        worst = max(worst, rel(Ma[sel], np.exp(PchipInterpolator(u, v)(np.log(ra[sel])))))
+        used += 1
+    return worst if used else math.nan
+
+
+def static_test(cols):
+    """pairs of slices: the largest relative difference of min r and of M at equal r"""
+    pairs = [(a, b) for i, a in enumerate(cols) for b in cols[i + 1:]]
+    dM = [v for v in (at_equal_r(a, b) for a, b in pairs) if not math.isnan(v)]
+    return max(abs(a.r_min / b.r_min - 1) for a, b in pairs), max(dM) if dM else math.nan
+
+
+def constraint_bands(out, wants):
+    """median over the slice columns of |C--| / (|r--| + |f- r-| + r phi-^2 / 2) in each band of x-"""
+    h = float(out["h"])
+    by = {round(float(w), 4): n for n, w in enumerate(out["want"])}
+    vals = [[] for _ in BANDS]
+    for w in wants:
+        r, f, p = out["nodes"][by[round(w, 4)]]
+        rmm = (r[2:] - 2 * r[1:-1] + r[:-2]) / h ** 2
+        fm, rm, pm = ((a[2:] - a[:-2]) / (2 * h) for a in (f, r, p))
+        res = np.abs(rmm + fm * rm - 0.5 * r[1:-1] * pm ** 2) / (np.abs(rmm) + np.abs(fm * rm) + 0.5 * r[1:-1] * pm ** 2)
+        xm = np.arange(1, len(r) - 1) * h
+        for k, (a, b) in enumerate(BANDS):
+            v = res[(xm >= a) & (xm < b)]
+            vals[k].extend(v[np.isfinite(v)])
+    return [float(np.median(v)) if v else math.nan for v in vals]
+
+
+def roundoff(out):
+    """max over the recorded cells of r e^f |r+| ulp(r)/h / |M|"""
+    h = float(out["h"])
+    r, f, _, rp, rm = (out["cols"][:, q] for q in range(5))
+    ok = np.isfinite(r)
+    r, f, rp, rm = r[ok], f[ok], rp[ok], rm[ok]
+    M = 0.5 * r * (1 + 2 * np.exp(f) * rp * rm)
+    return float(np.max(r * np.exp(f) * np.abs(rp) * np.spacing(r) / h / np.abs(M)))
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# controls
+# --------------------------------------------------------------------------------------------------------------------
+results = []
+
+
+def check(cid, text, ok, detail=""):
+    results.append((cid, bool(ok)))
+    say(f"[{'pass' if ok else 'FAIL'}] {cid}: {text}" + (f"  ({detail})" if detail else ""))
+
+
+def check_S1():
+    import sympy as sp
+    psi, c, b, rho = sp.symbols("psi c b rho", real=True)
+    K = -2 * c / sp.pi
+    KV = K * sp.Rational(101, 100) if mut("Kpot") else K
+    V = -c * (3 - 2 * sp.cos(psi) ** 2) - KV * (3 * sp.sin(psi) * sp.cos(psi) + psi * (3 - 2 * sp.cos(psi) ** 2))
+    fac = sp.diff(V, psi) - 4 * c * sp.cos(psi) * (2 / sp.pi * (sp.cos(psi) + psi * sp.sin(psi)) - sp.sin(psi))
+    A = 1 + c * (rho ** 2 + 1) + K * (rho + (rho ** 2 + 1) * sp.atan(rho))
+    F = A + 1 / b ** 2 - 1
+    r = b * sp.sqrt(1 + rho ** 2)
+    ph = sp.sqrt(2) * sp.atan(rho)
+    f = -sp.log(F)
+
+    def dp(g):
+        return F * sp.diff(g, rho) / sp.sqrt(2)
+
+    def dm(g):
+        return -F * sp.diff(g, rho) / sp.sqrt(2)
+
+    Vv = V.subs(psi, ph / sp.sqrt(2))
+    Vp = sp.diff(V, psi).subs(psi, ph / sp.sqrt(2)) / sp.sqrt(2)
+    rp, rm, pp, pm = dp(r), dm(r), dp(ph), dm(ph)
+    rpm = -(rp * rm + F / 2) / r + Vv * r * F / 2
+    eqs = dict(r=dm(rp) - rpm, f=dm(dp(f)) - (2 * rpm / r - pp * pm - Vv * F), phi=dm(pp) - (-(rp * pm + rm * pp) / r + F * Vp / 2),
+               Cpp=dp(rp) + dp(f) * rp - r * pp ** 2 / 2, Cmm=dm(rm) + dm(f) * rm - r * pm ** 2 / 2)
+    worst_f = max(abs(fac.evalf(50, subs={c: cc, psi: x})) for cc in (sp.Rational(-3, 2), -1) for x in (sp.Rational(-7, 5), sp.Rational(1, 7), sp.Rational(9, 7)))
+    worst = {k: 0.0 for k in eqs}
+    for cc in (sp.Rational(-3, 2), -1, sp.Rational(-3, 10)):
+        for bb in (1, sp.Rational(6, 5), sp.Rational(1, 2)):
+            for x in (sp.Rational(-2, 3), sp.Rational(1, 7), sp.Rational(5, 3)):
+                for k, e in eqs.items():
+                    worst[k] = max(worst[k], float(abs(e.evalf(50, subs={c: cc, b: bb, rho: x}, chop=False))))
+    check("S1", "dV/dpsi factors as stated, and the family with throat b solves the three evolution equations and both constraints (checked symbolically, "
+          "evaluated at 50 digits)", float(worst_f) < 1e-30 and max(worst.values()) < 1e-30,
+          f"factorization {float(worst_f):.1e}; " + ", ".join(f"{k} {v:.1e}" for k, v in worst.items()))
+
+
+def check_K0():
+    notes, same = [], True
+    for c in MEMBERS:
+        for h in (0.02, 0.01, 0.005):
+            a = delta(c, h, 75.0, 2.0 * YEXT if mut("yext") else YEXT)
+            b = delta(c, h)
+            for name, x, y in zip(("dR", "dL"), a, b):
+                n = min(x.shape[1], y.shape[1])
+                diff = np.where((x[:, :n] != y[:, :n]).any(axis=0))[0]
+                same &= len(diff) == 0
+                if len(diff) or h == 0.005:
+                    notes.append(f"c = {c:g}, h = {h:g}, {name}: {len(diff)} of {n} offsets differ"
+                                 + (f", first {diff[0]}, max {np.abs(x[:, :n] - y[:, :n]).max():.1e}" if len(diff) else ""))
+    check("K0", "the perturbation extracted with X = 145 equals the one with X = 75 on their common part, bit for bit (c = -1.5, -1; h = 0.02, 0.01, 0.005)",
+          same, "; ".join(notes))
+
+
+def check_K1():
+    notes, same = [], True
+    for c in MEMBERS:
+        for h in (0.02, 0.01):
+            data = case_data(c, h, 1e-4)
+            mem = data.mem
+            R0, L, k = data.rays(mem.rh - 1e-12 if mut("shift") else mem.rh)
+            ref = rays217(mem, c, h, data.amp)
+            n = int(round(25.0 / h)) + 1
+            diff = [np.abs(R0[:, :n] - ref.Sp[:, :n]).max(axis=1), np.abs(L[:, :n] - ref.Sm[:, :n]).max(axis=1)]
+            nd = int((R0[:, :n] != ref.Sp[:, :n]).sum() + (L[:, :n] != ref.Sm[:, :n]).sum())
+            bad, rows, big = 0, 0, np.zeros(3)
+            for (j, row, new, dead, dnew, icut), (j7, old7, new7, dold7, dnew7) in zip(sweep(R0[:, :n], L, h, params(mem)), ev.rows_iter(ref, ev.params(mem))):
+                live = (dnew[:n] == 0) & (dnew7[:n] == 0)
+                bad += int((new[:, live] != new7[:, :n][:, live]).sum() + (dnew[:n] != dnew7[:n]).sum())
+                big = np.maximum(big, np.abs(new[:, live] - new7[:, :n][:, live]).max(axis=1))
+                rows = j
+            same &= nd == 0 and bad == 0 and rows == n - 1
+            notes.append(f"c = {c:g}, h = {h:g}: data {nd} values differ (max r, f, phi {np.max(diff, axis=0)[0]:.1e}, {np.max(diff, axis=0)[1]:.1e}, "
+                         f"{np.max(diff, axis=0)[2]:.1e}), rows to x- = {rows * h:g}: {bad} differ (max {big[0]:.1e}, {big[1]:.1e}, {big[2]:.1e}), k = {k!r}")
+    check("K1", "with rho_t = rho_h the data and the evolution equal #217's mode_rays and rows_iter on x+, x- <= 25, bit for bit", same, "; ".join(notes))
+    say("      what the fixed end changes against #217, over its own domain (the stored A*_h belongs to #217's data):")
+    for c in MEMBERS:
+        for h in (0.02, 0.01):
+            mem = ep.Member(c)
+            ours, own = delta(c, h), delta(c, h, own=True)
+            n50 = int(round(X217 / h)) + 1              # the offsets #217's runs use
+            dd = max(float(np.abs(x[:, :n50] - y[:, :n50]).max()) for x, y in zip(ours, own))
+            size = max(float(np.abs(y[:, :n50]).max()) for y in own)
+            with as217():
+                ref = ev.member_rays(mem, RC, n50 - 1, h)
+            sp = float(np.abs(ev.member_rays(mem, RC, int(round(XP / h)), h).Sp[:, :n50] - ref.Sp).max())
+            sm = float(np.abs(ev.member_rays(mem, RC, int(round(XM / h)), h).Sm - ref.Sm[:, :int(round(XM / h)) + 1]).max())
+            top = abs(a_star(c, h)) + max(DAS)
+            say(f"      c = {c:g}, h = {h:g}: max |delta-hat| {size:.2g}, |delta-hat - #217's| {dd:.1e}; member rays {max(sp, sm):.1e}; data at |A| <= {top:.1e}: "
+                f"at most {top * dd + max(sp, sm):.1e}")
+
+
+def k2_worst(c, h, out_rho):
+    """the rho* run against #217's gauge at x+, x-217 in {5, 10, 20}: relative differences of r, phi, M"""
+    data = case_data(c, h, 1e-4, Xp=20.0 + 2 * h)
+    mem = data.mem
+    R0, L, k = data.rays(out_rho, mut("nolnk"))
+    ref7 = rays217(mem, c, h, data.amp)
+    E = (5.0, 10.0, 20.0)
+    events = [(xp, xm) for xp in E for xm in E]
+
+    def cell(row, new, i):
+        a, b, cc, d = row[:, i - 1], row[:, i], new[:, i - 1], new[:, i]
+        v = 0.25 * (a + b + cc + d)
+        rp = (b[0] - a[0] + d[0] - cc[0]) / (2 * h)
+        rm = (cc[0] - a[0] + d[0] - b[0]) / (2 * h)
+        return np.array([v[0], v[2], 0.5 * v[0] * (1 + 2 * math.exp(v[1]) * rp * rm)])
+
+    ref = {}
+    for j, old, new, dold, dnew in ev.rows_iter(ref7, ev.params(mem)):
+        for xp, xm in events:
+            if j == int(round(xm / h)):
+                ref[(xp, xm)] = cell(old, new, int(round(xp / h)) + 1)
+    xfine = np.linspace(0.0, 30.0, 600001)
+    zfine = ev.tortoise_rho(mem, RC, -xfine / SQ2)[0] - mem.rh
+    where = {}
+    for xp, xm in events:
+        z7 = math.exp(float(np.interp(xm + 0.5 * h, xfine, np.log(zfine))))
+        zo = (z7 - (out_rho - mem.rh)) / k
+        X = float(np.interp(-math.log(zo), -np.log(zfine), xfine))
+        where[(xp, xm)] = (X, int(math.floor(X / h - 0.5)))
+    got = {key: {} for key in events}
+    for j, row, new, dead, dnew, icut in sweep(R0, L, h, params(mem)):
+        for key, (X, m0) in where.items():
+            if m0 - 1 <= j - 1 <= m0 + 2:
+                got[key][j - 1] = cell(row, new, int(round(key[0] / h)) + 1)
+    worst = 0.0
+    for key, (X, m0) in where.items():
+        xs = (np.arange(m0 - 1, m0 + 3) + 0.5) * h
+        V = np.array([got[key][m] for m in range(m0 - 1, m0 + 3)])
+        mine = np.array([np.polyfit(xs - X, V[:, q], 3)[-1] for q in range(3)])
+        worst = max(worst, float(np.max(np.abs(mine - ref[key]) / np.maximum(np.abs(ref[key]), [1.0, 1.0, 1e-30]))))
+    return worst
+
+
+def check_K2():
+    notes, ok = [], True
+    for c in MEMBERS:
+        w = {h: k2_worst(c, h, float(case(c, h, 1e-4)["rho_t"])) for h in (0.02, 0.01)}
+        ok &= w[0.01] <= 1e-4 and w[0.02] / w[0.01] >= 3.0
+        notes.append(f"c = {c:g}: {w[0.02]:.2e} at h = 0.02, {w[0.01]:.2e} at h = 0.01, ratio {w[0.02] / w[0.01]:.2f}")
+    check("K2", "the rho* run equals #217's gauge at the same events (r, phi, M; x+, x- in {5, 10, 20}) to 1e-4 at h = 0.01, falling by >= 3 from h = 0.02",
+          ok, "; ".join(notes))
+
+
+def check_K3():
+    notes, ok = [], True
+    for c in MEMBERS:
+        a = columns(case(c, 0.01, 1e-4), SLICES)
+        b = columns(case(c, 0.01, 1e-4, deg=2, jump=CONT_JUMP if mut("cont_jump") else 0.0), SLICES)
+        for x, y in zip(a, b):
+            dr, dM = abs(y.r_min / x.r_min - 1), at_equal_r(y, x)
+            ok &= dr <= TOL and dM <= TOL
+            notes.append(f"c = {c:g}, x+ = {x.want:g}: min r {dr:.1e}, M {dM:.1e}")
+    check("K3", "cubic and quadratic continuations below rho_h give the same min r and M(r) on the slices to 1e-3 (h = 0.01, A - A* = 1e-4)", ok,
+          "; ".join(notes))
+
+
+def stored_cases():
+    out = []
+    for c, h, dA in all_cases():
+        p = os.path.join(RAW, "cols", case_name(c, h, dA) + ".npz")
+        if os.path.exists(p):
+            out.append((c, h, dA, dict(np.load(p))))
+    return out
+
+
+def check_R0():
+    if mut("gauge217"):
+        data = case_data(-1.5, 0.01, 1e-4, Xm=50.0)
+        sets = [("c = -1.5, h = 0.01, rho_t = rho_h, x- <= 50", record(data, data.mem.rh, RECORD, params(data.mem)))]
+    else:
+        sets = [(case_name(c, h, dA), out) for c, h, dA, out in stored_cases()]
+    vals = [(roundoff(out), name) for name, out in sets]
+    worst = max(vals) if vals else (math.inf, "no stored case")
+    check("R0", "the roundoff bound r e^f |r+| ulp(r)/h on M, over M, is <= 1e-4 at every recorded cell", worst[0] <= 1e-4,
+          f"{len(vals)} runs, worst {worst[0]:.1e} in {worst[1]}")
+
+
+def check_R1():
+    notes, ok, n = [], True, 0
+    for c in MEMBERS:
+        for h in (0.01, 0.005):
+            case(c, h, 1e-4)
+        for dA in DAS:
+            paths = [os.path.join(RAW, "cols", case_name(c, h, dA) + ".npz") for h in (0.01, 0.005)]
+            if not all(os.path.exists(p) for p in paths):
+                continue
+            med = []
+            for h, p in zip((0.01, 0.005), paths):
+                out = dict(np.load(p))
+                if mut("Vp_sign"):
+                    data = case_data(c, h, dA)
+                    out = record(data, float(out["rho_t"]), SLICES, params(data.mem, "Vp_sign"))
+                med.append(constraint_bands(out, SLICES))
+            ratios = [a / b for a, b in zip(*med) if math.isfinite(a) and math.isfinite(b)]
+            ok &= bool(ratios) and min(ratios) >= 3.0
+            n += 1
+            notes.append(f"c = {c:g}, A - A* = {dA:g}: " + ", ".join(f"{a:.1e}/{b:.1e}" for a, b in zip(*med)))
+    check("R1", "the constraint C--, which the kernel does not use, falls by >= 3 from h = 0.01 to 0.005 on the slices in every x- band", ok and n > 0,
+          f"{n} pairs; " + "; ".join(notes))
+
+
+class Throat(ep.Member):
+    """[BF06]'s family with throat b: r = b sqrt(1 + rho^2), A + 1/b^2 - 1 in place of A"""
+
+    def __init__(self, c, b):
+        self.b = float(b)
+        super().__init__(c)
+
+    def A(self, r):
+        return super().A(r) + 1.0 / self.b ** 2 - 1.0
+
+    def R(self, r):
+        return self.b * np.sqrt(r * r + 1.0)
+
+
+def planted_columns(mem, h, shift, amp=0.0, pert=None, kernel_mut=None, wants=(6.0, 8.0)):
+    data = Data(mem, h, int(round(9.0 / h)), int(round(XM / h)), amp, pert)
+    return columns(record(data, mem.rh + shift, wants, params(mem, kernel_mut)), wants)
+
+
+def shift_of(c):
+    return float(case(c, 0.01, 1e-4)["shift"])
+
+
+def check_P1():
+    notes, ok = [], True
+    for c in MEMBERS:
+        mem = ep.Member(c)
+        cols = {h: planted_columns(mem, h, shift_of(c), a_star(c, h), delta(c, h), "pot101" if mut("pot101") else None) for h in (0.01, 0.005)}
+        for h, cc in cols.items():
+            fits = [fit_b(mem, col) for col in cc]
+            dr, dM = static_test(cc)
+            ok &= all(d <= TOL and abs(b - 1) <= TOL for d, b in fits) and dr <= TOL and dM <= TOL
+            notes.append(f"c = {c:g}, h = {h:g}: " + ", ".join(f"d = {d:.1e} at b = {b:.6f}" for d, b in fits) + f"; static min r {dr:.1e}, M {dM:.1e}")
+    check("P1", "the planted static member (A = A*_h) comes back: family b matches both columns to 1e-3 with b = 1 to 1e-3, and the columns read as static",
+          ok, "; ".join(notes))
+
+
+def check_P2():
+    notes, ok = [], True
+    mem, ref = Throat(-1.5, 1.2), ep.Member(-1.5)
+    for h in (0.01, 0.005):
+        for col in planted_columns(mem, h, shift_of(-1.5)):
+            d, b = fit_b(ref, col)
+            if mut("b1"):
+                d, b = rel(col.M, m_b(ref, col.r, col.side, 1.0)), 1.0
+            d1 = rel(col.M, m_b(ref, col.r, col.side, 1.0))
+            ok &= d <= TOL and abs(b - 1.2) <= TOL and d1 > TOL
+            notes.append(f"h = {h:g}, x+ = {col.want:g}: d = {d:.1e} at b = {b:.6f}, d(b = 1) = {d1:.1e}")
+    check("P2", "the planted member with b = 1.2 (c' = 1.44 c, c = -1.5) comes back with b = 1.2 to 1e-3, and b = 1 does not match", ok, "; ".join(notes))
+
+
+def planted_269(h, beta, wants=(2.5, 3.0), Xm=16.0):
+    fam = pf.Family(-1.5, beta)
+    Np, Nl = int(round(3.0 / h)) + 1, int(round(Xm / h))
+    Sp, Sm, _ = pf.ray_data(fam, pf.RHO_C, pf.V0, Np, h, Nl)
+
+    class Planted:
+        mem = ep.Member(-1.5)
+
+        def __init__(self):
+            self.h, self.Np, self.Nm = h, Np, Nl
+
+        def rays(self, rho_t, nolnk=False):
+            return np.ascontiguousarray(Sp.copy()), Sm, 1.0
+
+    p = Planted()
+    return columns(record(p, p.mem.rh, wants, params(p.mem)), wants)
+
+
+def check_P3():
+    notes, ok = [], True
+    mem, truth = ep.Member(-1.5), pf.Family(-1.5, 0.05)
+    for h in (0.01, 0.005):
+        cols = planted_269(h, 0.0 if mut("beta0") else 0.05)
+        lam = [abs(c.r_min / math.sqrt(truth.lam2(pf.V0 + SQ2 * c.xp)) - 1) for c in cols]
+        fit = fit_269(mem, cols, cols)
+        dr, dM = static_test(cols)
+        ok &= max(lam) <= TOL and max(max(p) for p in fit["per"]) <= TOL and fit["dlam"] <= TOL and (dr > TOL or dM > TOL)
+        notes.append(f"h = {h:g}: min r against lambda {max(lam):.1e}; L = {fit['L']:.6f}, beta = {fit['beta']:.6f}; "
+                     + ", ".join(f"(M {a:.1e}, phi {b:.1e}, min r {c:.1e})" for a, b, c in fit["per"]) + f"; static min r {dr:.1e}, M {dM:.1e}")
+    check("P3", "the planted exact family (#269, beta = 0.05): min r = lambda(sqrt2 x+) to 1e-3, the #269 rule accepts it, and the columns read as not static",
+          ok, "; ".join(notes))
+
+
+CHECKS = dict(S1=check_S1, K0=check_K0, K1=check_K1, K2=check_K2, K3=check_K3, R0=check_R0, R1=check_R1, P1=check_P1, P2=check_P2, P3=check_P3)
+
+
+def controls(only=None):
+    for cid, fn in CHECKS.items():
+        if only and cid not in only:
+            continue
+        t0 = time.time()
+        try:
+            fn()
+        except Exception as e:          # a check that cannot finish has failed
+            import traceback
+            traceback.print_exc()
+            check(cid, "did not finish", False, repr(e))
+        say(f"      {cid}: {time.time() - t0:.0f} s")
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# verdicts and tables
+# --------------------------------------------------------------------------------------------------------------------
+def fmt(d):
+    return "-" if not math.isfinite(d) else f"{d:.2e}"
+
+
+def event217(c, out, col, t):
+    """the cell of the column at #217's diagonal event t: x+ = x-217 = t/sqrt2"""
+    mem = ep.Member(c)
+    z7 = ev.tortoise_rho(mem, RC, np.array([-t / 2.0]))[0][0] - mem.rh
+    zo = (z7 - float(out["shift"])) / float(out["k"])
+    x = np.linspace(0.0, XM, 250001)
+    z = ev.tortoise_rho(mem, RC, -x / SQ2)[0] - mem.rh
+    X = float(np.interp(-math.log(zo), -np.log(z), x))
+    return X, float(np.interp(X, col.xm, col.r)), float(np.interp(X, col.xm, col.M))
+
+
+def describe(c, out):
+    mem = ep.Member(c)
+    cc = columns(out, [float(w) for w in out["want"]])
+    say("  column x+        " + " ".join(f"{col.want:>9.4g}" for col in cc))
+    say("  min r            " + " ".join(f"{col.r_min:9.4f}" for col in cc))
+    say("  at x-            " + " ".join(f"{col.x_min:9.3f}" for col in cc))
+    say("  largest r        " + " ".join(f"{col.r.max():9.4g}" for col in cc))
+    say(f"  phi in [{out['phi'][0]:.5f}, {out['phi'][1]:.5f}]; the two ends of V are -+ pi/sqrt2 = -+{math.pi / SQ2:.5f}")
+    for col in columns(out, SLICES):
+        say(f"  slice x+ = {col.want:g} (t = {SQ2 * col.want:.0f} on the diagonal)")
+        say("      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3")
+        for x in sorted({2.0, 5.0, 8.0, 9.0, 10.0, 12.0, 16.0, 20.0, float(col.xm[-1])}):
+            if x > col.xm[-1]:
+                continue
+            k = min(int(np.searchsorted(col.xm, x)), len(col.xm) - 1)
+            r, f, p, rp, rm, M = col.r[k], col.f[k], col.phi[k], col.rp[k], col.rm[k], col.M[k]
+            V = ep.pot(float(p), mem.c, mem.K)[0]
+            say(f"  {col.xm[k]:7.3f} {r:11.5g} {M:11.5g} {2 * M / r:9.4g} {rp:10.3e} {rm:11.3e} {p:+9.5f} {r * math.cos(p / SQ2):9.4g} "
+                f"{-2 * math.exp(f) * rp * rm / r ** 2:9.4f} {-V / 3:9.4f}")
+
+
+def parts(mem, col):
+    """the largest x- to which the member holds to 1e-3 from the initial ray, and the smallest r beyond which de Sitter with fitted M0 does"""
+    d = np.abs(col.M / m_b(mem, col.r, col.side, 1.0) - 1)
+    bad = np.where(~(d <= TOL))[0]
+    k = (bad[0] if len(bad) else len(d)) - 1
+    member = f"member to x- = {col.xm[k]:.3f} (r = {col.r[k]:.4g})" if k >= 0 else "member nowhere"
+    tail = np.where(col.side < 0)[0]
+    lo, hi = 0, len(tail)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        s = tail[mid:]
+        if minimax(col.M[s], -mem.c * col.r[s] ** 3, np.ones(len(s)))[0] <= TOL:
+            hi = mid
+        else:
+            lo = mid + 1
+    if lo >= len(tail) - 1:
+        return member + "; de Sitter nowhere"
+    s = tail[lo:]
+    M0 = minimax(col.M[s], -mem.c * col.r[s] ** 3, np.ones(len(s)))[1]
+    return member + f"; de Sitter (M0 = {M0:.4g}) beyond r = {col.r[s[0]]:.4g} (x- >= {col.xm[s[0]]:.3f}, to r = {col.r[s[-1]]:.4g})"
+
+
+def verdicts(c, dA, outs):
+    """outs: {h: stored columns}. Returns table rows (c, dA, h, x+, t, best, d, r range, verdict)."""
+    mem = ep.Member(c)
+    ev_ = {}
+    for h, out in outs.items():
+        sl = columns(out, SLICES)
+        rec = columns(out, [float(w) for w in out["want"]])
+        cand, f269 = candidates(mem, sl, rec)
+        ev_[h] = dict(slices=sl, cand=cand, f269=f269)
+        rec = [c for c in rec if c.inner]
+        say(f"  h = {h:g}: #269 fit L = {f269['L']:.6g} (M over the slices {fmt(f269['dM_all'])}), beta = {f269['beta']:.6g} "
+            f"(min r over {len(rec)} columns {fmt(f269['dlam'])})")
+        from scipy.optimize import minimize_scalar
+        for label, cs in (("slices", sl), ("all columns", rec)):
+            res = minimize_scalar(lambda K: fit_lam(cs, f269["L"], K)[0] if fit_lam(cs, f269["L"], K)[0] < 2 else 2.0, bounds=(1e-3, 3.0), method="bounded")
+            say(f"    with K free on {label}: K = {res.x:.5f} against -2c/pi = {mem.K:.5f}, min r {fmt(fit_lam(cs, f269['L'], res.x)[0])}")
+        for n, col in enumerate(sl):
+            d = cand[n]
+            dM, dphi, dr = f269["per"][n]
+            say(f"    x+ = {col.want:g}: " + ", ".join(f"{k} {fmt(v[0])} ({v[1]:.6g})" for k, v in d.items())
+                + f"; #269 parts M {fmt(dM)}, phi {fmt(dphi)}, min r {fmt(dr)}")
+            say(f"      {parts(mem, col)}")
+        dr, dM = static_test(sl)
+        say(f"    between slices: min r {fmt(dr)}, M at equal r {fmt(dM)}")
+    rows = []
+    fine = sorted(outs)[:2]
+    two = fine == [0.005, 0.01]
+    res = [at_equal_r(a, b) for a, b in zip(ev_[0.01]["slices"], ev_[0.005]["slices"])] if two else None
+    for n, x in enumerate(SLICES):
+        h = min(outs)
+        col, d = ev_[h]["slices"][n], ev_[h]["cand"][n]
+        best = min(d, key=lambda k: d[k][0])
+        matched = [k for k in d if two and ev_[0.01]["cand"][n][k][0] <= TOL and ev_[0.005]["cand"][n][k][0] <= TOL]
+        if not two:
+            verdict = "needs h = 0.01 and 0.005"
+        elif matched:
+            best = min(matched, key=lambda k: d[k][0])
+            verdict = "match"
+        elif d[best][0] > TOL and res[n] <= d[best][0] / 10:
+            verdict = "shown not to match"
+        else:
+            verdict = "undecided"
+        rows.append((c, dA, h, x, SQ2 * x, best, d[best][0], col.r.min(), col.r.max(), verdict))
+    if two:
+        a = static_test(ev_[0.005]["slices"])
+        rr = max(abs(x.r_min / y.r_min - 1) for x, y in zip(ev_[0.01]["slices"], ev_[0.005]["slices"]))
+        rm = float(np.max(res))
+        none = (a[0] > TOL and rr <= a[0] / 10) or (a[1] > TOL and rm <= a[1] / 10)
+        static = a[0] <= TOL and a[1] <= TOL
+        say(f"  between h = 0.01 and 0.005: min r {fmt(rr)}, M at equal r {', '.join(fmt(v) for v in res)}")
+        say(f"  static solutions of V: {'none' if none else ('not excluded' if static else 'undecided')} "
+            f"(between slices at h = 0.005: min r {fmt(a[0])}, M {fmt(a[1])})")
+    return rows
+
+
+def report():
+    stored = stored_cases()
+    table = []
+    for c in MEMBERS:
+        for dA in DAS:
+            outs = {h: out for cc, h, d, out in stored if cc == c and d == dA}
+            if not outs:
+                continue
+            say(f"\n== c = {c:g}, A - A* = {dA:g}")
+            for h, out in sorted(outs.items(), reverse=True):
+                say(f"  h = {h:g}: A = {float(out['amp'])!r}, rho_t - rho_h = {float(out['shift']):.12g}, k = {float(out['k']):.12g}, script {out['sha']}")
+            h = min(outs)
+            describe(c, outs[h])
+            for t in (20.0, 30.0, 40.0):
+                if dA != 1e-4:
+                    break
+                col = columns(outs[h], [round(t / SQ2, 6)])[0]
+                X, r, M = event217(c, outs[h], col, t)
+                say(f"  #217's diagonal at t = {t:g}: here x- = {X:.3f}, r = {r:.4f}, M = {M:.4f}")
+            table += verdicts(c, dA, outs)
+    say("\n   c    A - A*      h     x+     t  best candidate           max d     r range           verdict")
+    for c, dA, h, x, t, best, d, r0, r1, v in table:
+        say(f"{c:5g} {dA:9g} {h:6g} {x:6g} {t:5.0f}  {best:23s} {fmt(d):>8s}  {r0:8.4g} - {r1:<8.4g} {v}")
+
+
+# --------------------------------------------------------------------------------------------------------------------
+def main():
+    global DEADLINE
+    cmd = next((a for a in sys.argv[1:] if not a.startswith("--")), None)
+    if cmd is None or RAW is None:
+        sys.exit(__doc__)
+    if MUT is not None and MUT not in MUTATIONS:
+        sys.exit(f"unknown mutation {MUT}; one of {', '.join(MUTATIONS)}")
+    say(f"evolve_endstate.py {cmd} (script {SHA})" + (f", mutation {MUT}" if MUT else ""))
+    t0 = time.time()
+    if cmd == "controls":
+        only = ARGS.get("only")
+        controls(only.split(",") if only else ([MUTATIONS[MUT]] if MUT else None))
+    elif cmd == "pilot":
+        DEADLINE = time.time() + 3 * 3600
+        case(-1.5, 0.005, 1e-4)
+    elif cmd == "runs":
+        for c, h, dA in all_cases():
+            case(c, h, dA)
+    elif cmd == "case":
+        case(float(ARGS["c"]), float(ARGS["h"]), float(ARGS["dA"]))
+    elif cmd == "record":
+        controls()
+        report()
+    else:
+        sys.exit(__doc__)
+    bad = [c for c, ok in results if not ok]
+    say(f"\n{cmd}: {len(results) - len(bad)} of {len(results)} checks pass" + (f", failed: {', '.join(bad)}" if bad else "") + f"; {time.time() - t0:.0f} s")
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()
