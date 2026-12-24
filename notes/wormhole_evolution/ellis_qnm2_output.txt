@@ -1,0 +1,80 @@
+ellis_qnm2.py  mutate=None  groups=SYM,BG,ENG,PT,TAIL,ANCHOR,ZERO,BLIND,WIND  mpmath 1.3.0 sympy 1.14.0
+
+== symbolic: the background and the operator, derived from the field equations (sympy)
+PASS    SYM-BG-n2: R_ab = 0 gives r0'' = (1 - w**2)/R and F' + 2(n-1)(r0'/r0)F = 0 for F = r0'^2 - 1 + r0^(-2) (so F = 0 through the throat); R_ll = -2 phi'^2 needs C^2 = 1 (constant: True)
+PASS    SYM-BG-n3: R_ab = 0 gives r0'' = 2*(1 - w**2)/R and F' + 2(n-1)(r0'/r0)F = 0 for F = r0'^2 - 1 + r0^(-4) (so F = 0 through the throat); R_ll = -2 phi'^2 needs C^2 = 3 (constant: True)
+PASS    SYM-BG-closed: D = 4: r0 = sqrt(1 + l^2) gives R_ab = 0 and R_ll (1 + l^2)^2 = -2 (C^2 = 1 = n(n-1)/2)
+PASS    SYM-OP-n2: derived Y_tt = Y'' - pY' + qY - 2(n-1)g/R (g enters with coefficient -2/R), p - p_note = 0: True, q - q_note = 0: True
+PASS    SYM-CONS-n2: E1tt and E1ll vanish at g = 0 once Y_tt = DY (and its l-derivative) is used
+PASS    SYM-OP-n3: derived Y_tt = Y'' - pY' + qY - 2(n-1)g/R (g enters with coefficient -4/R), p - p_note = 0: True, q - q_note = 0: True
+PASS    SYM-CONS-n3: E1tt and E1ll vanish at g = 0 once Y_tt = DY (and its l-derivative) is used
+PASS    SYM-X-n2: chain rule x = 1/r0 turns the derived operator into x^4 s^2 f'' + [(n+2) x^3 s^2 + (n-1) x^(2n+1)] f' + [n x^2 s^2 + (n-1) x^(2n)] f, s^2 = 1 - x^(2(n-1)); differences 0, 0, 0
+PASS    SYM-X-n3: chain rule x = 1/r0 turns the derived operator into x^4 s^2 f'' + [(n+2) x^3 s^2 + (n-1) x^(2n+1)] f' + [n x^2 s^2 + (n-1) x^(2n)] f, s^2 = 1 - x^(2(n-1)); differences 0, 0, 0
+== the background r(l) by integrating R_ab = 0 (r r'' = (n-1)(1 - r'^2), from the throat r = 1, r' = 0); the engine itself does not use r(l)
+PASS    BG-n2: first integral r'^2 - 1 + r^(-2) along the solution: max 5.0e-12 (bar 1e-9); against the closed form sqrt(1 + l^2): max 3.2e-12 (bar 1e-9); l(x) = int_x^1 dxi/(xi^2 sqrt(1 - xi^2)) at l = 1, 5, 20: errors 2.9e-13, 8.5e-13, 3.8e-13 (bar 1e-8)
+PASS    BG-n3: first integral r'^2 - 1 + r^(-4) along the solution: max 3.7e-12 (bar 1e-9); l(x) = int_x^1 dxi/(xi^2 sqrt(1 - xi^4)) at l = 1, 5, 20: errors 7.0e-13, 9.9e-14, 3.3e-13 (bar 1e-8)
+== the series engine: exponents at the throat
+PASS    ENG-IND-n2: lowest index offset -1, offsets [-1, 0, 1, 2]; indicial polynomial at s = 0: 0.0, 3/2: 0.0 (Y ~ 1 and Y ~ l^3 at the throat), at s = 1: -1.0, 1/2: -1.0 (not exponents)
+PASS    ENG-IND-n3: lowest index offset -1, offsets [-1, 0, 1, 2, 3, 4]; indicial polynomial at s = 0: 0.0, 3/2: 0.0 (Y ~ 1 and Y ~ l^3 at the throat), at s = 1: -8.0, 1/2: -8.0 (not exponents)
+== planted: Poeschl-Teller V0 = 2.5, alpha = 1, W = -i omega, exact W_k = -(k + 1/2) + 1.5 i
+PASS    PT-n0: even, W = (-0.5 + 1.5j); |W - exact| = 0.00e+00 (N = 60, 15 digits), 3.96e-37 (N = 120, 40 digits); bar 1e-8
+PASS    PT-n1: odd, W = (-1.5 + 1.5j); |W - exact| = 0.00e+00 (N = 60, 15 digits), 4.79e-35 (N = 120, 40 digits); bar 1e-8
+PASS    PT-n2: even, W = (-2.5 + 1.5j); |W - exact| = 1.11e-15 (N = 60, 15 digits), 2.88e-33 (N = 120, 40 digits); bar 1e-8
+== planted: a power-law tail beside a cut. Y'' = (W^2 + c/(l + a)^2) Y, l > 0, nu = 17/10 (c = nu^2 - 1/4), a = 3/40, Y'(0) = kappa Y(0)
+   outgoing solution sqrt(z) K_nu(W z), z = l + a, principal branch (mpmath besselk); kappa = -17.2232689679452 fixes a zero at W0 = (-4.2347 + 0.37471034466118j) (0.0883 of arc from the cut)
+PASS    TAIL: W = (-4.2346999999992 + 0.37471034465299j); |W - W0| = 1.32e-08 (N = 16000, 15 digits; bar 1e-7), 8.22e-12 (N = 32000, 40 digits; bar 1e-9)
+== anchor: the unstable mode (Re W > 0), W^2 against #195's crate as #272's output records it
+PASS    ANCHOR-D5: W = (1.72770336874 + 3.13216374926e-40j), W^2 relative to 2.98495893035176: 6.24e-17 (N = 1000, 15 digits), 8.47e-17 (N = 4000, 40 digits); bar 1e-10
+PASS    ANCHOR-D4: W = (1.18196972649 + 3.39832598985e-39j), W^2 relative to 1.39705243433351: 2.43e-15 (N = 1000, 15 digits), 2.26e-15 (N = 4000, 40 digits); bar 1e-10
+== the zeros of #272, each at two settings (A: N = 4000, 15 digits; B: N = 16000, 40 digits); reference = ellis_spectrum_output.txt (5 decimals)
+   D5-even N = 4000, 15 digits: W = (-4.23470341901838 + 0.374260034555049j)  (5 iterations, 3 s)
+   D5-even N = 16000, 40 digits: W = (-4.23470341901837 + 0.374260034555057j)  (3 iterations, 11 s)
+PASS    ZERO-D5-even: W = (-4.23470341902 + 0.374260034555j); |W - #272's (-4.2347 + 0.37426j)| = 3.42e-06, 3.42e-06 (settings A, B; bar 1e-04; both round to #272's 5 decimals: True); |W_A - W_B| = 9.58e-15 (bar 1e-06)
+   D4-even N = 4000, 15 digits: W = (-2.61874347949418 + 0.152686572895225j)  (10 iterations, 3 s)
+   D4-even N = 16000, 40 digits: W = (-2.61874348230994 + 0.152686592849694j)  (4 iterations, 7 s)
+PASS    ZERO-D4-even: W = (-2.61874348231 + 0.15268659285j); |W - #272's (-2.61874 + 0.15269j)| = 4.88e-06, 4.87e-06 (settings A, B; bar 1e-04; both round to #272's 5 decimals: True); |W_A - W_B| = 2.02e-08 (bar 1e-06)
+   D4-even-2 N = 4000, 15 digits: W = (-5.66677967285294 + 0.247487333518886j)  (7 iterations, 3 s)
+   D4-even-2 N = 16000, 40 digits: W = (-5.66677966818897 + 0.247487328174809j)  (3 iterations, 6 s)
+PASS    ZERO-D4-even-2: W = (-5.66677966819 + 0.247487328175j); |W - #272's (-5.66677 + 0.24749j)| = 1.00e-05, 1.00e-05 (settings A, B; bar 1e-04; both round to #272's 5 decimals: False); |W_A - W_B| = 7.09e-09 (bar 1e-04) [extra, not in the issue]
+   D4-odd N = 4000, 15 digits: W = (-4.13102394239757 + 0.214845454886216j)  (7 iterations, 3 s)
+   D4-odd N = 16000, 40 digits: W = (-4.13102394461624 + 0.214845451306718j)  (3 iterations, 6 s)
+PASS    ZERO-D4-odd: W = (-4.13102394462 + 0.214845451307j); |W - #272's (-4.13102 + 0.21485j)| = 6.02e-06, 6.02e-06 (settings A, B; bar 1e-04; both round to #272's 5 decimals: True); |W_A - W_B| = 4.21e-09 (bar 1e-04) [extra, not in the issue]
+   D5-odd-cand N = 4000, 15 digits: W = (-6.78046383034815 + 0.467538644697521j)  (3 iterations, 2 s)
+   D5-odd-cand N = 16000, 40 digits: W = (-6.78046383034813 + 0.467538644697533j)  (3 iterations, 10 s)
+PASS    ZERO-D5-odd-cand: W = (-6.78046383035 + 0.467538644698j); |W - #272's (-6.78097 + 0.46746j)| = 5.12e-04, 5.12e-04 (settings A, B; bar 2e-01; both round to #272's 5 decimals: False); |W_A - W_B| = 2.08e-14 (bar 1e-06) [#272's unconfirmed candidate (its spread 1.8e-01); bar = that spread]
+   D4-odd-cand N = 4000, 15 digits: W = (-7.2137933004731 + 0.267407934306645j)  (13 iterations, 4 s)
+   D4-odd-cand N = 16000, 40 digits: W = (-7.21379331673824 + 0.267407940660431j)  (3 iterations, 7 s)
+PASS    ZERO-D4-odd-cand: W = (-7.21379331674 + 0.26740794066j); |W - #272's (-7.21809 + 0.26614j)| = 4.48e-03, 4.48e-03 (settings A, B; bar 2e-02; both round to #272's 5 decimals: False); |W_A - W_B| = 1.75e-08 (bar 1e-06) [#272's unconfirmed candidate (its spread 1.8e-02); bar = that spread]
+== a blind search: argument-principle count in a box around each required zero (N = 500, 15 digits), bisected to the zero
+PASS    BLIND-D5-even: box Re W in [-4.53, -3.93], Im W in [0.04, 0.67]: 1 zero(s); bisected 8 times to a 0.040 box; the root there (-4.2347164 + 0.3742607j) is 1.3e-5 from the converged zero (bar 2e-3 at N = 500)
+PASS    BLIND-D4-even: box Re W in [-2.92, -2.32], Im W in [0.04, 0.45]: 1 zero(s); bisected 8 times to a 0.038 box; the root there (-2.6192021 + 0.15363169j) is 0.0011 from the converged zero (bar 2e-3 at N = 500)
+== argument principle on a circle of radius 0.05 (80 points, N = 2000, 15 digits): one zero inside
+PASS    WIND-D5-even: winding number 1 (want 1), largest phase step between points 0.20 rad (bar 1.5)
+PASS    WIND-D4-even: winding number 1 (want 1), largest phase step between points 0.23 rad (bar 1.5)
+PASS    WIND-D5-odd-cand: winding number 1 (want 1), largest phase step between points 0.17 rad (bar 1.5)
+PASS    WIND-D4-odd-cand: winding number 1 (want 1), largest phase step between points 0.17 rad (bar 1.5)
+
+31 checks, 31 pass, 0 fail  (193 s)
+
+== convergence of the truncated residual's zero (15 digits unless stated); each N starts from the root of the previous one
+   D5-even N =   250: W = (-4.2349633229705 + 0.37398048883655j)   |W - W(N = 32000)| = 3.82e-04   (0 s)
+   D5-even N =   500: W = (-4.2347164204314 + 0.37426069981419j)   |W - W(N = 32000)| = 1.30e-05   (0 s)
+   D5-even N =  1000: W = (-4.2347034662169 + 0.37426013504066j)   |W - W(N = 32000)| = 1.11e-07   (1 s)
+   D5-even N =  2000: W = (-4.234703418889 + 0.37426003458126j)   |W - W(N = 32000)| = 1.32e-10   (1 s)
+   D5-even N =  4000: W = (-4.2347034190184 + 0.37426003455505j)   |W - W(N = 32000)| = 1.02e-14   (2 s)
+   D5-even N =  8000: W = (-4.2347034190184 + 0.37426003455506j)   |W - W(N = 32000)| = 3.33e-16   (3 s)
+   D5-even N = 16000: W = (-4.2347034190184 + 0.37426003455506j)   |W - W(N = 32000)| = 6.66e-16   (7 s)
+   D5-even N = 32000: W = (-4.2347034190184 + 0.37426003455506j)   |W - W(N = 32000)| = 0.00e+00   (13 s)
+   D4-even N =   250: W = (-2.6142787650207 + 0.14741155911043j)   |W - W(N = 32000)| = 6.91e-03   (0 s)
+   D4-even N =   500: W = (-2.6192020624848 + 0.15363169344765j)   |W - W(N = 32000)| = 1.05e-03   (0 s)
+   D4-even N =  1000: W = (-2.6186924939016 + 0.15260939216768j)   |W - W(N = 32000)| = 9.25e-05   (1 s)
+   D4-even N =  2000: W = (-2.6187432470323 + 0.15268379014593j)   |W - W(N = 32000)| = 2.81e-06   (1 s)
+   D4-even N =  4000: W = (-2.6187434794942 + 0.15268657289523j)   |W - W(N = 32000)| = 2.02e-08   (2 s)
+   D4-even N =  8000: W = (-2.6187434823254 + 0.15268659283924j)   |W - W(N = 32000)| = 1.86e-11   (3 s)
+   D4-even N = 16000: W = (-2.6187434823099 + 0.15268659284969j)   |W - W(N = 32000)| = 5.55e-17   (6 s)
+   D4-even N = 32000: W = (-2.6187434823099 + 0.15268659284969j)   |W - W(N = 32000)| = 0.00e+00   (8 s)
+   D5-even N = 4000,  6 digits: |W - W(N = 32000, 15 digits)| = 6.55e-07
+   D5-even N = 4000, 10 digits: |W - W(N = 32000, 15 digits)| = 1.09e-10
+   D5-even N = 4000, 12 digits: |W - W(N = 32000, 15 digits)| = 1.22e-12
+   D5-even N = 4000, 15 digits: |W - W(N = 32000, 15 digits)| = 1.03e-14
+   D5-even N = 4000, 40 digits: |W - W(N = 32000, 15 digits)| = 1.00e-14
