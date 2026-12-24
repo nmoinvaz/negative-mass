@@ -922,3 +922,49 @@ graph, `graphs/s3q_rnorm.svg`).
   error. Post hoc, the shooting's Z_c equals the star with Newton stop 1e-60 to all 60 printed digits, so the declared star's
   last Newton step (stop 1e-56) accounts for the excess. P_c and M of the star move by at most 2.6e-60 and 2.0e-58. This does not
   touch the declared S3q, whose differences are 1e-37.
+- **The rs and r_class series (A15, post hoc, `series_p1p2.py` and `series_p1p2.txt`; rules P1 and P2 declared before the
+  runs).** At r_norm 100 the shooting was run at rs = 1e-7, 3e-8, 3e-9 and r_class = 160, 190, beside the declared 1e-8 and 130. P1
+  holds: every relative P_c, Z_c, M is at most 6.8e-54, 9 orders below the bar 1e-45, and the largest is 1.5 times that of the
+  declared run (limit 1e4). The r_class values reproduce the declared run to all 16 printed digits. The rs values move P_c by 1.2
+  to 1.3 times and M by 1.6 to 2.5 times (M stays at the size of the normalization mismatch, 5.6e-60), and Z_c from 1.7e-54 to
+  6.8e-54 as rs falls from 1e-7 to 3e-9, a trend that is not a convergence and stays inside the BVP's own Z_c spread. P2 holds: at
+  r_norm 60 relative M with rs 1e-7 and with r_class 120 is 1.009 times 5.4e-37, and agrees with the declared run to 2.4e-13 and
+  1.1e-13, so neither setting moves the declared miss. `--mutate=scale` (every value times 1e10) fires P1 and P2. What limits
+  the shooting is therefore its normalization radius (M, P_c) and, for Z_c, the BVP's floor; not rs over 3e-9 to 1e-7, and not
+  r_class over 130 to 190. rs = 1e-9 is not tried: at order 30 the plan's step underflows (A10).
+
+Rerun, from `negative-mass-raw/I234-dh610` (the venv python needs `-I` only where it imports no module of the folder):
+`~/Source/negative-mass-venv314/bin/python -I bvp_floor.py` (B1, A22), `python3 series_p1p2.py` (P1, P2),
+`cd graphs && python3 s3q_rnorm.py` (the table and `s3q_rnorm.svg`).
+
+### 12.12 Open items, raw data, recommended tasks
+
+**Raw data.** `negative-mass-raw/I234-dh610`, commit 306f25bc4 (merged into main by the pull that pushed it). `README.md` holds
+amendments A1 to A25, one for every deviation from 12.2 to 12.7 and every post hoc diagnosis; `commit.txt` names the crate (197d08e)
+and the driver (87c5ee3); the binary is `taylor_radial.197d08e.native`, built with `-C target-cpu=native`.
+
+**Not done or not explained.**
+- The qd planted lane of the eigen solver (A13c), Q1b and Q2 (the qd eigen lane), and the `jt30` mutation.
+- Whether the crate's D root at alpha_0 = 2.0 sits at its noise floor (12.9): a likely cause, not tested.
+- The measured fall of the S3q difference with r_norm is about 2.3 % faster in the exponent than 2 k (12.11): not explained.
+- The model of 12.11 has one fitted constant per eps; an anchor-free prefactor needs the BVP star's own Z (1 - 2 m / r) - 1 at
+  r = 60, which `qdstar` does not print.
+- S3q is not met at the declared settings; changing the check's r_norm is a design decision (12.11).
+
+**Recommended tasks** (for the coordinator to file; none is opened).
+1. *S3q at a matched normalization radius.* What: set S3q's r_norm to 80 (or to the BVP's far node less a margin) at both eps and
+   rerun it on 197d08e. Why: 12.11 shows the declared miss is the radius, and the values at 80 and 100 are below 1e-45.
+   Accept: relative P_c, Z_c, M at most 1e-45 at both eps, and a mutation (r_norm 60) that reproduces 5.4e-37 and 2.1e-36.
+   Depends on: #234.
+2. *The qd lane of the eigen solver (Q2, Q1b, planted qd lane).* What: run P-E in qd and E2 with qd stars from the eigen lane.
+   Why: 12.1 asked for a qd star; the eigen solver itself is dd. Accept: planted roots to 1e-50 in the qd lane, E2 within 1e-20,
+   and `eignorm` firing at 1e-30 or more in qd. Depends on: #234.
+3. *A `qdtol` mutation that clears its bar by a margin.* What: a plan tolerance of 1e-26 instead of 1e-20 in `qdtol`.
+   Why: the present mutation fires at 1.1 to 1.5 times the bar (12.10). Accept: the mutated omega_N, omega_M miss 1e-20 by at
+   least 10 times, the unmutated run passes. Depends on: #234.
+4. *Anchor-free prefactor for the S3q model.* What: print Z (1 - 2 m / r) - 1 at r = 60 and its derivative with respect to Z_c
+   from the BVP star. Why: the model's constant is a measurement. Accept: M_rel(60) predicted within 10 % of 5.45e-37 at eps = +1
+   and 2.1e-36 at eps = -1, and a sign-flipped prefactor that misses. Depends on: #234.
+5. *Whether D's root at alpha_0 = 2.0 is a noise floor.* What: rerun the crate's D root finder with a tighter stop on the same star.
+   Why: it differs from the eigen value by 9.69e-27 against 3.3e-30 for 5.6's value. Accept: the D root agrees with the eigen value
+   to 1e-29, or the difference is shown to persist at the tighter stop. Depends on: #234.
