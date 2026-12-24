@@ -867,3 +867,254 @@ Remark: the 22 checks see a lost low word of the table only through T3 (the spri
 wide for it. `jtablehash` stays in the crate, since the claim of equal low words rests on it.
 
 Status: step 1 *numerical evidence* (equal bits shown on two platforms); step 2 not started, filed separately.
+
+## #293: the Z boxes recounted
+
+Status: **numerical evidence**. The crate's `zserve` (f64 complex lane, an explicit Taylor integrator of order 30) gives the stored count in all 30 Z boxes of #126's
+list (#121's 21 and #124's nine): winding 0, the planted pair returned (+2 in the 21 symmetric boxes, +1 in the 9 upper ones), every phase step under 0.45 rad, and
+the counter asks **exactly the points zerilli_zeros.py stored** (2675 points in all, none outside the caches, none left out). Z against the stored values at every
+stored point agrees to 4.3e-11 in modulus (bar 1e-6) and 4.3e-11 rad in phase; the thinnest margin is 7.2e-4 rad (p085_l2, with the plant), 7.2e4 times 10 E. All
+16 controls that apply fire on every box they apply to except five declared non-fires (design). No box is not run. Every number is in `i293_recount_output.txt`
+(made by `recount_i293.py --collect`; raw folder `negative-mass-raw/I293-negative-mass-sprite2`, README first, `DESIGN.md` saved before the first run of record). No
+sentence here claims novelty.
+
+### Design (written before any run of record; saved as `DESIGN.md` of the raw folder at the same time)
+
+Development runs came first: the crate against the stored cache of the §5 box and four others, then all 30 boxes (records, flat runs and every
+control). They are in `jsonl_dev/` and `results_dev/` of the raw folder, not the runs of record. They matched the stored counts in all 30
+boxes, so the thresholds below were not tuned to a failure; two things they changed are named where they occur (a control replaced, five
+expected non-fires declared).
+
+**The 30 boxes.** `I126-rpi5/jobs.txt` has 34 lines whose script is `zerilli_zeros.py`. Lines 32 to 61 are the 30 Z boxes: #121's 21
+(lines 32 to 52, run on the Windows machine) and #124's nine (lines 53 to 61, on the Pi). Lines 62 to 65 are not boxes: `z_flat` (the §5 box
+with `--flat`) and `z_mut_reverse`, `z_mut_nonorm`, `z_mut_lshift` (the §5 box with `--mutate`, which must fail). They have no count of
+record, so they are controls of the stored runs and are not recounted as boxes. `z_flat` is used below as a stored flat cache. There is no
+`z_rep_l2`: §5's box at l = 2 is `z_p7603_l2`. Each box's log is `I126-rpi5/z_<box>.log` and its cache
+`I126-rpi5/cache/zerilli_zeros_cache_<tag>.pkl`; every log ends "all checks passed". The order below is the order of the runs: the pilot first, then
+`jobs.txt`'s order.
+
+| # | box (job `z_<box>`) | source | l | eps, omega | region of Re s, Im s | plant | R_z | stored winding | stored planted | stored max step | stored min abs Z | stored points |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | n1_l6 | #124 | 6 | -1, 0.7603 | [0.0001, 0.1] x [-0.23, 0.23] (symmetric) | 0.0005+0.12i | 1600074.1 | +0.0000 | +2 of 2 | 0.11 | 1.94e+00 | 73 |
+| 2 | p7603_l2 | #121 | 2 | -1, 0.7603 | [0.1, 2.0] x [-2.5, 2.5] (symmetric) | 0.3+1.76i | 874.1 | +0.0000 | +2 of 2 | 0.36 | 5.59e-01 | 71 |
+| 3 | p7603_l3 | #121 | 3 | -1, 0.7603 | [0.1, 2.0] x [-2.5, 2.5] (symmetric) | 0.3+1.76i | 1074.1 | +0.0000 | +2 of 2 | 0.29 | 5.59e-01 | 67 |
+| 4 | c075_l2 | #121 | 2 | +1, 0.75 | [0.1, 2.0] x [-2.5, 2.5] (symmetric) | 0.3+1.76i | 873.8 | +0.0000 | +2 of 2 | 0.36 | 5.59e-01 | 67 |
+| 5 | p070_l2 | #121 | 2 | -1, 0.7 | [0.1, 2.0] x [-2.5, 2.5] (symmetric) | 0.3+1.76i | 873.0 | -0.0000 | +2 of 2 | 0.36 | 5.59e-01 | 67 |
+| 6 | p070_l3 | #121 | 3 | -1, 0.7 | [0.1, 2.0] x [-2.5, 2.5] (symmetric) | 0.3+1.76i | 1073.0 | +0.0000 | +2 of 2 | 0.28 | 5.59e-01 | 67 |
+| 7 | p085_l2 | #121 | 2 | -1, 0.85 | [0.1, 2.0] x [-2.5, 2.5] (symmetric) | 0.3+1.76i | 877.9 | -0.0000 | +2 of 2 | 0.38 | 5.59e-01 | 67 |
+| 8 | p085_l3 | #121 | 3 | -1, 0.85 | [0.1, 2.0] x [-2.5, 2.5] (symmetric) | 0.3+1.76i | 1077.9 | +0.0000 | +2 of 2 | 0.32 | 5.59e-01 | 67 |
+| 9 | n1_l2 | #121 | 2 | -1, 0.7603 | [0.0001, 0.1] x [-0.23, 0.23] (symmetric) | 0.0005+0.12i | 800074.1 | -0.0000 | +2 of 2 | 0.23 | 2.04e+00 | 73 |
+| 10 | n1_l3 | #121 | 3 | -1, 0.7603 | [0.0001, 0.1] x [-0.23, 0.23] (symmetric) | 0.0005+0.12i | 1000074.1 | -0.0000 | +2 of 2 | 0.22 | 2.07e+00 | 74 |
+| 11 | s1_l2 | #121 | 2 | -1, 0.7603 | [0.03, 0.1] x [-2.5, 2.5] (symmetric) | 0.04+0.25i | 2740.8 | -0.0000 | +2 of 2 | 0.36 | 6.32e-01 | 83 |
+| 12 | s1_l3 | #121 | 3 | -1, 0.7603 | [0.03, 0.1] x [-2.5, 2.5] (symmetric) | 0.04+0.25i | 3407.4 | +0.0000 | +2 of 2 | 0.35 | 6.33e-01 | 81 |
+| 13 | h1_l2 | #121 | 2 | -1, 0.7603 | [0.1, 2.0] x [2.5, 6.0] | 0.3+2.7i | 106.1 | -0.0000 | +1 of 1 | 0.04 | 3.98e-01 | 89 |
+| 14 | h1_l3 | #121 | 3 | -1, 0.7603 | [0.1, 2.0] x [2.5, 6.0] | 0.3+2.7i | 114.1 | -0.0000 | +1 of 1 | 0.04 | 3.98e-01 | 89 |
+| 15 | t1_z1 | #121 | 2 | -1, 0.7603 | [0.02, 0.1] x [0.15, 0.33] | 0.03+0.25i | 602.8 | +0.0000 | +1 of 1 | 0.04 | 1.73e+00 | 88 |
+| 16 | t1_z2 | #121 | 2 | -1, 0.7603 | [0.02, 0.1] x [0.15, 0.33] | 0.03+0.25i | 1131.4 (zfac 2) | +0.0000 | +1 of 1 | 0.04 | 1.73e+00 | 88 |
+| 17 | t2_z1 | #121 | 2 | -1, 0.7603 | [0.02, 0.1] x [1.68, 1.84] | 0.03+1.77i | 121.7 | -0.0000 | +1 of 1 | 0.00 | 7.37e-01 | 86 |
+| 18 | t2_z2 | #121 | 2 | -1, 0.7603 | [0.02, 0.1] x [1.68, 1.84] | 0.03+1.77i | 169.3 (zfac 2) | +0.0000 | +1 of 1 | 0.00 | 7.37e-01 | 86 |
+| 19 | s2_l2 | #121 | 2 | -1, 0.7603 | [0.01, 0.03] x [-2.5, 2.5] (symmetric) | 0.015+0.25i | 8074.1 | +0.0000 | +2 of 2 | 0.31 | 6.33e-01 | 93 |
+| 20 | h2_l2 | #121 | 2 | -1, 0.7603 | [0.1, 2.0] x [6.0, 10.0] | 0.3+6.2i | 87.4 | +0.0000 | +1 of 1 | 0.02 | 3.13e-01 | 90 |
+| 21 | s3_l2 | #121 | 2 | -1, 0.7603 | [0.03, 0.1] x [2.5, 6.0] | 0.05+3.0i | 106.1 | +0.0000 | +1 of 1 | 0.00 | 4.08e-01 | 99 |
+| 22 | s3_l3 | #121 | 3 | -1, 0.7603 | [0.03, 0.1] x [2.5, 6.0] | 0.05+3.0i | 114.1 | +0.0000 | +1 of 1 | 0.00 | 4.08e-01 | 99 |
+| 23 | rep_l4 | #124 | 4 | -1, 0.7603 | [0.1, 2.0] x [-2.5, 2.5] (symmetric) | 0.3+1.76i | 1274.1 | +0.0000 | +2 of 2 | 0.27 | 5.59e-01 | 67 |
+| 24 | s1_l4 | #124 | 4 | -1, 0.7603 | [0.03, 0.1] x [-2.5, 2.5] (symmetric) | 0.04+0.25i | 4074.1 | +0.0000 | +2 of 2 | 0.27 | 6.33e-01 | 82 |
+| 25 | n1_l4 | #124 | 4 | -1, 0.7603 | [0.0001, 0.1] x [-0.23, 0.23] (symmetric) | 0.0005+0.12i | 1200074.1 | +0.0000 | +2 of 2 | 0.22 | 2.10e+00 | 73 |
+| 26 | rep_l5 | #124 | 5 | -1, 0.7603 | [0.1, 2.0] x [-2.5, 2.5] (symmetric) | 0.3+1.76i | 1474.1 | -0.0000 | +2 of 2 | 0.26 | 5.59e-01 | 67 |
+| 27 | s1_l5 | #124 | 5 | -1, 0.7603 | [0.03, 0.1] x [-2.5, 2.5] (symmetric) | 0.04+0.25i | 4740.8 | +0.0000 | +2 of 2 | 0.27 | 6.34e-01 | 82 |
+| 28 | n1_l5 | #124 | 5 | -1, 0.7603 | [0.0001, 0.1] x [-0.23, 0.23] (symmetric) | 0.0005+0.12i | 1400074.1 | -0.0000 | +2 of 2 | 0.22 | 2.09e+00 | 73 |
+| 29 | rep_l6 | #124 | 6 | -1, 0.7603 | [0.1, 2.0] x [-2.5, 2.5] (symmetric) | 0.3+1.76i | 1674.1 | +0.0000 | +2 of 2 | 0.34 | 5.59e-01 | 65 |
+| 30 | s1_l6 | #124 | 6 | -1, 0.7603 | [0.03, 0.1] x [-2.5, 2.5] (symmetric) | 0.04+0.25i | 5407.4 | +0.0000 | +2 of 2 | 0.37 | 6.34e-01 | 81 |
+
+**What the crate must give.** `zserve` (new, `src/zserve.rs`, feature `complex`; `zs` is its list form) integrates the system of
+`zerilli_zeros.py` in the WKB-scaled variables y = (Z, f Z') exp(Psi), dy1/dr = (y2 + k y1)/f, dy2/dr = ((s^2 + V) y1 + k y2)/f, k = sqrt(s^2 + V)
+(principal branch), from the box's R_z (a float the driver computes with `zerilli_zeros.py`'s rule and passes) with y(R_z) = (k^(-1/2), -k^(1/2)),
+inward to r_m. It returns y1(r_m), the function the counter counts, and q = y2/y1. It adds one module and two dispatch lines to `main.rs` and makes `zerilli_v` and `lam_l` of
+`polar.rs` public; nothing else in the crate changes, and the library crates are not touched. M_ext is the crate's own star at r_m (from `pc`
+and `zc` of #274's `stars.json`, the crate's shooting), so it agrees with the scipy path's only as far as the two stars do (5e-13 at the §5 box).
+
+**Stiffness.** The other solution decays inward as exp(2 Psi), so the system is stiff, and scipy used Radau (order 5, implicit). The crate is
+explicit: a Taylor series of order 30 in r about each step's start, whose coefficients come from the series of 1/f, V and k = sqrt(s^2 + V)
+(`ser.rs`) and a convolution recurrence for y; the step h is the largest with |y_k| h^k <= tol |y_0| for k = 29 and 30 in each component
+(tol 2.2e-14 on the f64 lane) and h <= x0/2, as `polar::zerilli_q`. A rounding error seeded in the decaying mode is multiplied by the truncated
+series of exp(-2 k h), which stays below 1 only for 2 k h below about 14 at order 30; the coefficient rule enforces that bound, so the step is
+about 7/k and the step count grows as the integral of k/f. The method is therefore stable by step restriction, not by implicit
+damping, and it costs steps in place of Radau's linear solves. Predicted cost: steps about 2 Psi / 14 with Psi = int k/f dr, 40 to 60 microseconds
+per step on the f64 lane. In development: 17 to 64227 steps per point and 0.1 ms to 0.7 s per point (largest R_z, n1_l6: 85 points in 34 s), 136 s
+for the 30 boxes. 
+
+**What is shared and what is not.** Shared with the stored path: the system, the start, R_z, the potential's formula (transcribed again, in Rust),
+the box definitions, and the counter (a copy of winding2's, as in #274). Not shared: the integrator (Taylor series, explicit, order 30, f64 against
+Radau at rtol 1e-11), the arithmetic, and M_ext (the crate's star). A mistake in the system itself, or in the WKB start, would be in both; the
+flat run is the planted check for it (the potential's M terms are checked by the stored values only).
+
+**Planted truth, before the real boxes.**
+
+| id | case | pass rule (written before) | control |
+|---|---|---|---|
+| F1 | `flat=1`: M = 0 on all 30 boxes (the box's own R_z, region, plant). Z = r k_l(s r) exactly | count 0 within 0.05; the plant returned within 0.05 of the stored expectation; every step under 0.45 rad; q = y2/y1 at three contour points (10, 50 and 90 percent of the perimeter) equal to 1/r_m + s k_l'(s r_m)/k_l(s r_m) (scipy `spherical_kn`, complex argument) to 1e-8 relative (FLATQ); REAL | `flat_zlshift` (l + 1 in the potential): FLATQ must fail on every box. `flat_reverse` (contour reversed): COUNT must fail on every box |
+| F2 | the stored `z_flat` cache (the §5 box, 67 points) against the crate's flat y1 | modulus within 1e-6 at every point | covered by F1's controls |
+| P1 | the box's own plant: Z (s - s0)(s - conj s0) (symmetric boxes) or Z (s - s0) (upper boxes) | the count rises by 2 or 1 within 0.05, as stored | `misplant`, `reverse`, `wrongdouble`, `onesided` below |
+
+The flat q is exact only up to the start error of the WKB data at R_z; in a box close to the axis (Re s = 0.02, Im s about 1.8) the unwanted mode is
+damped by only exp(-2 Re k (R_z - r_m)), about e^-4, and the error reaches 5e-9 (t2_z1, development). The stored path starts the same way, so it does
+not enter the comparison with the stored values; the bar stays at 1e-8.
+
+**Checks of each box (every one can fail).**
+
+| id | check | pass rule |
+|---|---|---|
+| INPUT | the inputs of the crate run equal the stored run's | R_z within 0.051 and r_m within 0.0051 of the log's; the crate's M_ext within 5.1e-7 of the log's Mext (6 decimals) |
+| STORED | the counter on the stored cache alone | winding within 0.05 of the log's, the planted check passes, no point asked that the cache lacks; max steps, min abs Z and the planted max step equal the log's as printed; the cache holds at least the log's count of points |
+| REAL | symmetric box: y1 at (x0, 0) and (x1, 0) | real (imaginary part exactly 0) and of one sign, as `zerilli_zeros.py`'s count check |
+| VALUE | acceptance 1, modulus | the crate's y1 against the stored one at every stored point (not only the asked ones): |y_crate/y_stored - 1| <= 1e-6 |
+| COUNT | acceptance 2 | the counter with the crate (guard all, as stored): winding within 0.05 of the stored one; planted difference within 0.05 of the stored expectation; every phase step under 0.45 rad |
+| MARGIN | acceptance 1, phase against the counter's margin | the smallest distance of any compared quantity from its threshold (0.4, 0.4 and 0.1 rad), without and with the plant, is at least 10 E, E = max(1e-9 rad, the largest arg(crate/stored) over the stored points) |
+
+MARGIN is #274's rule with its floor changed. #274's floor 3.1e-6 rad was the stored D caches' measured phase error at l = 6. No such
+measurement exists for Z, and the stored Z caches come from Radau at rtol 1e-11, so the floor is set at 1e-9 rad, 25 times the largest
+disagreement of the development runs (4.3e-11 rad), and E is the measured disagreement when that is larger. The margin of the count
+is a property of the stored values (the counter on them), so the rule says: an evaluator whose phase error is a tenth of the margin or less
+cannot have moved a threshold-compared quantity across it. Recorded, not checked: points asked against stored, min abs Z, the walls, the steps.
+
+**Controls (each run alone on all 30 boxes, exit 1; effects as computed in the development runs on the 30 boxes).** The evaluator controls
+run the mutated crate at eight stored points per box and must fail VALUE or MARGIN; the counter's own controls must fail COUNT and STORED.
+A control that does not fire where it is declared to is reported as a discrepancy and exits 1; the declared non-fires below are listed
+in the output and do not.
+
+| control | what it does | target | declared effect over the 30 boxes (smallest ... largest) | declared not to fire |
+|---|---|---|---|---|
+| `reverse` | contour reversed | COUNT, STORED | planted difference off the expectation by 2 to 4 | none |
+| `wrongdouble` | the symmetric doubling flipped | COUNT, STORED | off by 1 | none |
+| `misplant` | the plant moved outside the box | COUNT, STORED | off by 1 to 2 | none |
+| `onesided` | the plant's conjugate factor dropped | COUNT, STORED | off by 0.0254 to 0.2805 (tolerance 0.05); identity in the 9 upper boxes | `s2_l2` (+1.9746 of 2: the box is 0.02 wide in Re s; #274 saw the same) |
+| `zlshift` | l + 1 in the potential | VALUE, MARGIN | modulus 7.2e-5 to 0.22 (bar 1e-6) | none |
+| `zksign` | k -> -k in the system | VALUE, MARGIN | modulus 1.3e7 to 1.6e294 | none |
+| `znonorm` | y = (1, -k) at a start radius that depends on s (the stored `--mutate=nonorm`) | VALUE, MARGIN | modulus 0.36 to 2.2, phase 0.75 to 0.79 rad | none |
+| `zrz_near` | the start at r_m + 1 in place of R_z | VALUE, MARGIN | modulus 2.2e-7 to 0.14 | `h2_l2` (|s| >= 6: the WKB start is already accurate at r_m + 1, 2.2e-7) |
+| `zstart_sign` | y2 = +k^(1/2) at the start | VALUE, MARGIN | modulus 1 (the other solution) | none |
+| `mext0` | M_ext = 0 in the integration | VALUE, MARGIN | modulus 1.7e-7 to 7.6e-4 | `h1_l2`, `h2_l2`, `s3_l2` (9.9e-7, 1.7e-7, 1.0e-6: y1 at large Im s hardly depends on M) |
+| `star_eps` | the star shot with eps flipped | VALUE, MARGIN | modulus 1.8e-5 to 0.11; the crate stops on one box, counted as fired | none |
+| `rz_scale` | R_z computed with R_z - r_m scaled by 1.01 | INPUT | R_z off the log's by 0.7 to 16000 (tolerance 0.051) | none |
+| `flat_zlshift`, `flat_reverse` | F1's controls | FLATQ; COUNT | q off by 1.4e-4 to 0.95; plant off by 2 to 4 | none |
+
+The first development control set had `zrz_shift` (R_z + 1). It did not fire on any of five boxes (6e-13): y1(r_m) does not depend on R_z beyond
+the start's error, as the docstring of `zerilli_zeros.py --axis` says. It is replaced by `zrz_near` and `zstart_sign` and is not run.
+
+**Order, time and the two kinds of "not run".** The boxes run in the order of the table (the pilot n1_l6 first: the largest R_z, 1.6e6, and the
+slowest point in development), one crate process per box, nice 10, at most 2 processes at a time (one for the records and the flat runs, one for the controls),
+results written per box and kept on a rerun. A box has 1200 s of wall time (the evaluations of the counter, the stored points, the real axis and
+the eight control points); a box over it is **not run: time** and the boxes after it still run. A box where the crate stops (a panic, a series that
+does not converge, a process that ends) or whose inputs the crate cannot take is **not run: cannot evaluate**, with the exception text. The two
+lists stay apart in the output. The pilot has the same 1200 s stop; development took 34 s, so the pilot is expected to finish.
+
+**Not done (scope).** The dd and qd lanes of `zserve` exist (the code is generic) and are not part of the acceptance; the axis form (`--axis`) is not
+ported, so nothing here counts a box that crosses Re s = 0 (there is none in the 30). The `holo` and `column` checks of `zerilli_zeros.py` are not
+repeated: VALUE against the stored values at every point stands in for them.
+
+### What was added
+
+- **`src/zserve.rs`** (feature `complex`; a module line and two dispatch lines in `main.rs`; `zerilli_v` and `lam_l` of `polar.rs` made `pub`, no other change to the crate, the library crates not touched):
+  `zserve` (s on stdin, one JSON line out each) and `zs` (a list of s). Options: `l`, `rm`, `rz`, `pc`, `zc`, `omega`, `eps`, `lam`, `mu`, `flat=1`, `mext`, `order`, `tol`, `zfac`, `qric=1`, `lane`, `mutate=`
+  (`zlshift`, `zksign`, `znonorm`, `zrz_near`, `zstart_sign`, `mext0`, `star_eps`). Each line has y1, y2, q = y2/y1, the step count and the wall.
+- **`recount_i293.py`**, beside `recount_i274.py` and built from its pattern; it imports the counter `count_winding`, the `Server` client and the stored-value counter of `taylor_polar.py` (not edited). It reads the 30 boxes from
+  `I126-rpi5/jobs.txt` of the raw clone, R_z by `zerilli_zeros.py`'s rule, and the crate's star (`pc`, `zc`, r_m) from `stars.json` of #274's folder.
+- From `phase2/nonradial`, with the raw clone at `RAW` and the output folder at `OUT` (holding `stars.json`), after `cargo build --release --locked -j 2 --features complex --target-dir target/complex` in `taylor_polar/`:
+  `python recount_i293.py --raw=RAW --out-dir=OUT --list`; the records `--raw=RAW --out-dir=OUT`; `--flat`; `--dd`; `--mutate=NAME[,NAME]`;
+  and `python recount_i293.py --raw=RAW --out-dir=OUT --collect > i293_recount_output.txt`. `run_i293.sh` of the raw folder is the sequence of the runs of record.
+
+### Results of the runs of record (f64 lane, `nice -n 10`, one process per lane, 8-core sprite; driver `recount_i293.py`, uncommitted tree on 923b8f4, raw `I293-negative-mass-sprite2`)
+
+| acceptance | result |
+|---|---|
+| 1. Z against the scipy path at the stored points: modulus 1e-6, phase against the margin | **met** in 30 of 30 boxes (VALUE and MARGIN). Over the 2675 stored points: modulus at most 4.25e-11 (s3_l3), phase at most 4.34e-11 rad (s3_l2). E is the floor 1e-9 rad in every box (the measured disagreement is below it); the least margin / 10 E is 7.2e4 (p085_l2) |
+| 2. each box's count and planted pair equal the stored ones, margins printed, a control per box | **met**. 30 of 30: winding 0 (largest |N| 1.4e-16), planted +2 (21 boxes) and +1 (9), max steps equal to the stored ones to two decimals, min abs Z equal; margins in the output (thinnest 7.18e-4 rad p085_l2, then 1.11e-3 s3_l2 and s3_l3, 2.34e-3 s1_l3; without the plant 1.67e-2 or more); the 16 controls ran on all 30 boxes (below) |
+| 3. a box the crate cannot evaluate is reported as not run, with the reason | **no such box**: 0 not run (cannot evaluate), 0 not run (time). The paths exist (the driver's `NOT RUN: cannot evaluate: <exception>` and `NOT RUN: time` after 1200 s of box time; the collector prints the two lists apart) and the collector exits 1 on a missing record (`run_06_collect_missing`: one record and one control file removed, exit 1, "not run (time): s2_l2") |
+
+Planted truth (F1, F2, P1; before the records): flat space on all 30 boxes counts 0 with the plant returned (planted +2 or +1 as stored), and q at three contour points
+equals 1/r_m + s k_l'(s r_m)/k_l(s r_m) to at most 5.4e-9 (t2_z1; bar 1e-8; all other boxes at most 5.9e-10, most at 1e-15); the stored `z_flat` cache (the §5 box,
+71 points) against the crate's flat y1: modulus 5.1e-13, phase 1.3e-12 rad. REAL held in all 21 symmetric boxes.
+
+**Cost** (f64 lane, one process, one point at a time; the stored path is Radau):
+
+| | pilot n1_l6 (R_z 1.6e6, 85 points) | s2_l2 (R_z 8074, 119) | s1_l6 (R_z 5407, 101) | p7603_l2 (R_z 874, 71) | all 30 boxes (2675 points) |
+|---|---|---|---|---|---|
+| crate wall | 34.4 s | 1.45 s | 0.99 s | 0.20 s | 135.7 s (the flat runs 137.9 s) |
+| median / max per point | 0.38 s / 0.68 s | 4.2 ms / 35 ms | 5 ms / 34 ms | 2.9 ms / 4.8 ms | |
+| steps per point | 45 to 64227 | 21 to 3228 | 32 to 2149 | 17 to 436 | up to 64227 |
+
+The design predicted 40 to 60 microseconds per step; the median over the 1786 evaluations of 100 steps or more is 9.9 microseconds (9.0 to 24.6). The pilot ran in 34 s against the
+1200 s stop, so no box was cut by time. The dd lane at eight stored points per box (`--dd`, 284 s in all) agrees with the f64 lane to 3.8e-12 in modulus (n1_l6, the 62879-step box)
+and 2.8e-12 rad, and to 1e-13 or better in 24 boxes; the stored values are 1.7e-11 in modulus and 1.0e-11 rad from dd at the worst (s3_l3). The f64 lane is closer to dd than the stored
+values in 28 of 30 boxes (not in n1_l4 and n1_l6, the two with 47163 and 62879 steps, where the rounding of 5e4 steps in f64 exceeds the stored error). So the
+disagreement the VALUE check sees is mostly the stored Radau path's, and the floor 1e-9 rad of MARGIN is two orders above both.
+
+### The controls (each run alone on all 30 boxes; effects equal the development effects declared in the design)
+
+| control | target | fired | effect over the 30 boxes |
+|---|---|---|---|
+| `reverse`, `wrongdouble`, `misplant` | COUNT, STORED | 30 of 30 | planted difference off by 2 to 4, 1, 1 to 2 (tolerance 0.05) |
+| `onesided` | COUNT, STORED | 20 of 21 symmetric (identity in 9 upper boxes) | off by 0.0254 to 0.2805; **declared not to fire on s2_l2**: +1.9746 of 2, the box is 0.02 wide in Re s |
+| `zlshift`, `zksign`, `znonorm`, `zstart_sign`, `star_eps` | VALUE or MARGIN | 30 of 30 | modulus 7.2e-5 to 0.22; 1.3e7 or more; 0.36 to 2.2; 1; 1.8e-5 to 0.11 (`star_eps` stops the crate on one box, counted as fired) |
+| `zrz_near` | VALUE or MARGIN | 29 of 30 | 2.2e-7 to 0.14; **declared not to fire on h2_l2** (2.2e-7 < 1e-6) |
+| `mext0` | VALUE or MARGIN | 27 of 30 | 1.7e-7 to 7.6e-4; **declared not to fire on h1_l2, h2_l2, s3_l2** (9.9e-7, 1.7e-7, 1.0e-6) |
+| `rz_scale`, `mext_shift` | INPUT | 30 of 30 | R_z off by 0.7 to 16000 (tolerance 0.051); M_ext off by 9.8e-5 to 2.1e-4 (tolerance 5.1e-7) |
+| `real_flip` | REAL | 21 of 21 symmetric | the sign of y1 at x1 flipped |
+| `flat_zlshift`, `flat_reverse` | FLATQ, COUNT | 30 of 30 | q off by 1.4e-4 to 0.95 (bar 1e-8); plant off by 2 to 4 |
+
+### Found
+
+1. **`mext0` does not fire on three upper boxes, and the VALUE check cannot see a wrong M_ext there.** At large Im s the function y1 hardly depends on M_ext: removing it moves y1 by
+   1.7e-7 to 1.0e-6 in h1_l2, h2_l2 and s3_l2 (declared in the design from development). The stored values cannot detect a mass error below a few percent in those boxes, and the
+   count does not depend on it at that level either. The M terms of the potential are checked in the other 27 boxes (the effect there is 1e-6 to 8e-4) and nowhere by an exact answer:
+   the flat run has M = 0.
+2. **The flat q error is 5.4e-9 at t2_z1** (3.0e-10 at t2_z2, 5.9e-10 at s3_l2 and s3_l3), against a bar of 1e-8 and about 1e-15 elsewhere. The contour reaches Re s = 0.02 at Im s = 1.84, where the unwanted
+   mode is damped by exp(-2 Re k (R_z - r_m)), about e^-4 over the 100 units of R_z - r_m, so the WKB start's error survives to r_m. The stored path starts the same way: the comparison with it does not see this, and y1
+   is holomorphic in s for a fixed R_z whatever the start error. The pass is by a factor 1.9.
+3. **`zrz_shift` of the first development set was wrong** and is replaced (design): y1(r_m) does not depend on R_z beyond the start's error, so R_z + 1 changes it by 1e-12. `zrz_near` and `zstart_sign` stand in.
+4. **The log's Mext is printed to six decimals**, so INPUT's M test (5.1e-7) is thin: the largest crate-against-log difference is 4.97e-7 (the rounding of the log). The crate's M_ext agrees with the scipy
+   path's star (`stars.json` of #274) to 5.4e-13 absolute at the §5 star.
+5. **The stored caches hold more points than their logs count** (85 points for n1_l6 against 73 evaluations in its log, 71 against 67 for p7603_l3): the guard-all rerun and the plant added points after the
+   RESULT line. The counter asks all of them, and VALUE and MARGIN use all of them.
+6. **Added after the runs of record**, without touching the counting path: the controls `mext_shift` and `real_flip` (INPUT's M test and REAL had no control), the mode `--dd`, and the collector's rows for them. The collector with a record
+   removed exits 1 (`run_06_collect_missing.log`). `run_box`, `run_flat` and the other controls are the code of the runs of record.
+7. **The evaluator shares with the stored path** the system, the start, R_z, the formula of V (transcribed again in Rust) and the box definitions; the counter is a copy of winding2's. It does not share the integrator, the
+   arithmetic or the star (the crate's own shooting). A mistake in the system or the start would be in both; the flat run catches it only at M = 0.
+8. The stored runs have each box's `holo` and `column` checks; they are not repeated (VALUE at every stored point stands in). The dd and qd lanes of `zserve` are run only at eight points per box (dd).
+
+### Not run
+
+Nothing of the 30 boxes (0 not run: time, 0 not run: cannot evaluate). Not done: boxes that cross Re s = 0 (`--axis`; none of the 30 does), the qd lane, the f64 lane on another machine or architecture
+(x86_64 only; #274's records were on aarch64), and a count of any box not in #126's list.
+
+### Recommended tasks
+
+1. **A planted case with M != 0.** What: the Zerilli function's zeros at Re s < 0 (the quasinormal frequencies of Schwarzschild, l = 2: s = -0.0890 -/+ 0.3737 i in units of 1/M, known from the literature (not read here, unverified))
+   by the `--axis` form (the Jost start of `zerilli_zeros.py`) ported to `zserve`. Why: the only exact answer here is at M = 0; the M terms of V rest on the stored values and on the 27 boxes where M matters. Accept: the crate's zero
+   within 1e-6 of a root-finder on the stored scipy path, and the literature value read from a source and recorded in `notes/literature.md` first. Depends: this issue.
+2. **Pair the two counts.** What: for each box in both lists (#274's 35 D boxes and these 30 Z boxes), print the winding of D and the Z count side by side from the two crate records. Why: #121's reasoning is that D's poles are Z's zeros; the two
+   crate evaluations now exist for the same boxes. Accept: the difference is the stored one in every box. Depends: none.
+
+### Coordinator's review (#293)
+
+Read: the saved design (raw `DESIGN.md`, 12:56:19 UTC; the first run of record at 12:56:29), the report and the diff. The
+files are those the brief names; the crate change is `zserve.rs`, two dispatch lines in `main.rs` and two `pub` in `polar.rs`,
+and the default build does not include it.
+
+Rerun on the Mac (aarch64; `cargo build --release --locked --features complex --target-dir target/complex`), into raw
+`I293-negative-mass-sprite2/mac_review` (`run_review.sh`, with `stars.json` copied from `I274-mac` and checked equal):
+
+- the record: 30 of 30 boxes OK, exit 0, 77 s. Every count, plant, phase step, margin and point list equals the sprite's. The one
+  difference is the sign of a zero winding in 13 boxes (−0.0000 against +0.0000), roundoff in a sum that is zero.
+- `--flat`: 30 of 30 OK, exit 0.
+- `--mutate=zksign`: exit 1, fired on 30 of 30, as on the sprite.
+
+Remarks.
+- The mass terms of the potential are checked only against the stored path (`mext0` cannot fire where y1 hardly depends on M,
+  and the flat plant has M = 0). The report's follow-up 1, a planted case with M ≠ 0, is the missing piece.
+- The evaluator shares the system, the start, R_z, the potential's formula and the counter's copy with the stored path. It does
+  not share the integrator, the arithmetic or the star.
+- Two controls (`mext_shift`, `real_flip`) and the `--dd` mode were added to the driver after the runs of record; the counting
+  path did not change (`tree.txt`, `tree_final.txt`).
+
+Status: the 30 Z counts of #121, #124 and #126 confirmed by a second evaluator (*numerical evidence*).
