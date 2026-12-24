@@ -1088,6 +1088,11 @@ def crate_sigma0():
     return {float(a): v for a, v in re.findall(r"\|\s*([23]\.0)\s*\|\s*([0-9.]+e-2)\s*\|", sec)}
 
 
+def fn1(f):
+    """the last residual of an eigen line, or the solver's message when Newton stopped without one"""
+    return f"{f[-1]:.1e}" if isinstance(f[-1], float) else f"[{f[-1]}]"
+
+
 def eigen_run(alpha, tag, noD=0, **kw):
     """one `eigen` command on the checkpointed star of alpha_0 = alpha: (the eigen line, the line of the crate's D root or None)"""
     kw.setdefault("s0", E_START[alpha])
@@ -1109,7 +1114,7 @@ def check_PE():
         worst = max(worst, w)
         conv = conv and l["converged"]
         roots.append(round(float(l["nearest_exact"]), 2))
-        parts.append(f"{s0:+.1f} -> {roots[-1]:+.2f}: worst |error| over 8 lanes {w:.1e}, lane spread {l['s_spread']:.1e}, fnorm {l['fnorm'][-1]:.1e}, {l['wall_s']:.0f} s")
+        parts.append(f"{s0:+.1f} -> {roots[-1]:+.2f}: worst |error| over 8 lanes {w:.1e}, lane spread {l['s_spread']:.1e}, fnorm {fn1(l['fnorm'])}, {l['wall_s']:.0f} s")
     report("PE", conv and worst <= CRIT["PE_TOL"] and sorted(roots) == list(PE_EXACT),
            f"planted roots {PE_EXACT} in dd: worst absolute error {worst:.1e} (limit {CRIT['PE_TOL']:g}), roots found {roots}, converged {conv}; " + "; ".join(parts) + "; the qd lane is not done")
 
@@ -1131,7 +1136,7 @@ def check_E1():
         extra = f", eigj1scale: shift {float((s_e - s_d) / s_d):.8e} against the predicted {float(pred):.8e} (difference {float(abs((s_e - s_d) / s_d - pred)):.1e})" if MUTATE == "eigj1scale" else ""
         ok = ok and e["converged"] and rel <= Decimal(str(CRIT["E1_TOL"]))
         parts.append(f"alpha_0 = {alpha:g}: eigen {e['sigma2'][0]}, D {d['s2']}, relative difference {float(rel):.2e}, lane spread {e['lane_spread']:.1e}, "
-                     f"against 5.6 (another star, informal) {float(rel56):.1e}, fnorm {e['fnorm'][-1]:.1e}, converged {e['converged']}, "
+                     f"against 5.6 (another star, informal) {float(rel56):.1e}, fnorm {fn1(e['fnorm'])}, converged {e['converged']}, "
                      f"K {e['K']}, unknowns {e['unknowns']}, gauges {e['gauge']}, build {e['build_s']:.0f} s, solve {e['solve_s']:.0f} s{extra}")
     report("E1", ok, f"sigma_0^2 (limit {CRIT['E1_TOL']:g} relative); " + "; ".join(parts))
 
@@ -1159,7 +1164,7 @@ def check_EG():
             dif = abs(Decimal(e["sigma2"][0]) - base)
             good = dif <= Decimal(str(CRIT["EG_TOL"]))
             ok = ok and good
-            parts.append(f"{name}: |difference| {float(dif):.1e}{'' if good else ' FAIL'}, converged {e['converged']} (fnorm {e['fnorm'][-1]:.1e}), r_m {e['r_m']:.2f}, r_t {e['r_t']:.2f}, K {e['K']}")
+            parts.append(f"{name}: |difference| {float(dif):.1e}{'' if good else ' FAIL'}, converged {e['converged']} (fnorm {fn1(e['fnorm'])}), r_m {e['r_m']:.2f}, r_t {e['r_t']:.2f}, K {e['K']}")
     report("EG", ok, f"gauge, start, layout and far radius change nothing (limit {CRIT['EG_TOL']:g} absolute); " + "; ".join(parts))
 
 
