@@ -221,6 +221,7 @@ $c=-3/10$ ($r_S=1.363$) and on Schwarzschild; with $r_S=1$ it misses by $5\times
 2. **The invariant area growth of the event horizon at R′(ρ_h) ≠ 0.** *What:* locate the perturbed horizon from evolved data (null-ray integration or the apparent-horizon condition of #278) at c = −1.5 and read δA(v) of its
    cross-sections against c₁, c₂ and the displacement. *Why:* c₂ is pure gauge there, so the horizon-law growth is a gauge statement; the area is the invariant. *Acceptance:* δA(v)/(8π r_S) from the horizon cross-sections is gauge
    independent to 1e-6 under the pure gauge of T6 (η(0) = 0.03) and equals c₁ at v → −∞; the displacement-free reading (c₂ alone) changes by −η(0)R′ρ′(0) under it. *Depends on:* #301, #261.
+   *Read in #311* ([eh_area.md](eh_area.md)).
 3. **The first-law reading against the literature.** *What:* read the Bardeen–Carter–Hawking and Iyer–Wald statements of δM = κδA/(8π) (and the Smarr-type relation κ r_S² + ρ_h = K found here), and record in
    `notes/literature.md` what they do and do not contain for scalar-hairy static solutions. *Why:* the reading is *unverified* in #259 and here. *Acceptance:* each equation quoted from the source read, with the match or
    mismatch in normalization of κ and M stated. *Depends on:* #260.
