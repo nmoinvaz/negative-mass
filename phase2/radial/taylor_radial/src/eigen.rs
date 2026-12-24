@@ -387,6 +387,7 @@ pub struct Built<'a> {
     pub nodes_p: Vec<usize>,
     pub steps: usize,
     pub null_ratio: [f64; 8],
+    pub gauge: [f64; 8],
     pub growth_out: f64,
     pub growth_in: f64,
 }
@@ -526,6 +527,7 @@ pub fn build<'a>(eq: EigenEq<'a>, o: &BuildOpts) -> Result<Built<'a>, String> {
     let dq = dq_at(r_m);
     let mut abcd = [[0.0f64; 4]; 8];
     let mut null_ratio = [0.0f64; 8];
+    let mut tj = GAUGE;
     let mut wy = vec![[[0.0f64; 2]; 8]; i_m + 1];
     let mut wz = vec![[[0.0f64; 2]; 8]; i_t - i_m + 1];
     let (fy_m, fz_m) = (&f_y[i_m], &f_z[i_t - i_m]);
@@ -567,10 +569,19 @@ pub fn build<'a>(eq: EigenEq<'a>, o: &BuildOpts) -> Result<Built<'a>, String> {
             wz[n - 1][j] = rsolve(r_z[n][j], wz[n][j]);
         }
         let cd = rsolve(r_z[0][j], wz[0][j]);
-        let nrm = ab[0] + GAUGE[j] * ab[1];
-        if nrm.abs() < 0.05 * (ab[0] * ab[0] + ab[1] * ab[1]).sqrt() && !mutate::on("eigR") {
+        let ok = |t: f64| (ab[0] + t * ab[1]).abs() >= 0.05 * (ab[0] * ab[0] + ab[1] * ab[1]).sqrt() || mutate::on("eigR");
+        let g = GAUGE[j];
+        tj[j] = if ok(g) {
+            g
+        } else if ok(-g) {
+            -g
+        } else {
+            ab[1] / ab[0] * (1.0 + 0.05 * (j + 1) as f64)
+        };
+        if !ok(tj[j]) {
             return Err(format!("lane {j}: the gauge row is nearly orthogonal to (a, b) = ({:e}, {:e})", ab[0], ab[1]));
         }
+        let nrm = ab[0] + tj[j] * ab[1];
         abcd[j] = [ab[0] / nrm, ab[1] / nrm, cd[0] / nrm, cd[1] / nrm];
         for p in 0..=i_m {
             for c in 0..2 {
@@ -610,7 +621,7 @@ pub fn build<'a>(eq: EigenEq<'a>, o: &BuildOpts) -> Result<Built<'a>, String> {
     sh.segs = segs;
     for j in 0..8 {
         sh.extra.push(ExtraRow {
-            terms: vec![(j, DD::ONE), (8 + j, DD::from_f64(GAUGE[j]))],
+            terms: vec![(j, DD::ONE), (8 + j, DD::from_f64(tj[j]))],
             rhs: if mutate::on("eignorm") { DD::ZERO } else { DD::ONE },
         });
     }
@@ -635,6 +646,7 @@ pub fn build<'a>(eq: EigenEq<'a>, o: &BuildOpts) -> Result<Built<'a>, String> {
         nodes_p,
         steps,
         null_ratio,
+        gauge: tj,
         growth_out: ln_out.last().unwrap() - ln_out[0],
         growth_in: ln_in.last().unwrap() - ln_in[0],
     })
@@ -764,7 +776,7 @@ pub fn cmd_eigen(a: &crate::Args) {
     let bnd = |p: usize| if p == 0 { prep.tab.x0[0] } else { prep.tab.x1[p - 1] };
     let i_m0 = (0..=n).find(|&p| (bnd(p) - rp.r_m).abs() < 1e-9).expect("r_m is a table boundary");
     let i_m = (i_m0 as i64 + a.f("mshift", 0.0) as i64) as usize;
-    let factor = if mutate::on("eigR") { 3.0 } else { a.f("rfar", 40.0) };
+    let factor = a.f("rfar", 40.0) * if mutate::on("eigR") { 3.0 / 40.0 } else { 1.0 };
     let kmin = family::kappa_min(prep.omega.to_f64(), s_start);
     let r_want = (bnd(i_m) + factor / kmin).max(bnd(i_m) + 5.0);
     let i_t = (i_m + 1..=n).find(|&p| bnd(p) >= r_want).unwrap_or(n);
@@ -788,7 +800,7 @@ pub fn cmd_eigen(a: &crate::Args) {
     let sig: Vec<String> = s.iter().map(|x| format!("\"{}\"", x.sci(32))).collect();
     let spread_lanes = s.iter().map(|x| (*x - s[0]).to_f64().abs() / s[0].to_f64().abs()).fold(0.0f64, f64::max);
     println!(
-        "{{\"cmd\":\"eigen\",\"alpha_c\":{},\"omega\":\"{}\",\"star_fnorm\":{:e},\"s0\":{s_start},\"r_m\":{},\"r_t\":{},\"table\":{n},\"i_m\":{i_m},\"i_t\":{i_t},\"K\":{},\"match\":{},\"steps\":{},\"unknowns\":{},\"growth_out\":{:.2},\"growth_in\":{:.2},\"null_ratio\":{:?},\"converged\":{conv},\"fnorm\":[{fn_s}],\"sigma2\":[{}],\"lane_spread\":{spread_lanes:.3e},\"s_spread\":{spread:.3e},\"build_s\":{t_build:.2},\"solve_s\":{t_solve:.2}}}",
+        "{{\"cmd\":\"eigen\",\"alpha_c\":{},\"omega\":\"{}\",\"star_fnorm\":{:e},\"s0\":{s_start},\"r_m\":{},\"r_t\":{},\"table\":{n},\"i_m\":{i_m},\"i_t\":{i_t},\"K\":{},\"match\":{},\"steps\":{},\"unknowns\":{},\"growth_out\":{:.2},\"growth_in\":{:.2},\"null_ratio\":{:?},\"gauge\":{:?},\"converged\":{conv},\"fnorm\":[{fn_s}],\"sigma2\":[{}],\"lane_spread\":{spread_lanes:.3e},\"s_spread\":{spread:.3e},\"build_s\":{t_build:.2},\"solve_s\":{t_solve:.2}}}",
         info.alpha_c.to_f64(),
         prep.omega.sci(30),
         info.fnorm.last().unwrap(),
@@ -801,6 +813,7 @@ pub fn cmd_eigen(a: &crate::Args) {
         b.growth_out,
         b.growth_in,
         b.null_ratio,
+        b.gauge,
         sig.join(",")
     );
     if a.u("noD", 0) > 0 {
