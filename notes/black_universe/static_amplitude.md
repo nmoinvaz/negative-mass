@@ -1,6 +1,9 @@
 # The static amplitude y₁ of smooth c = −1 data from the slice at S (#335)
 
-Status: design fixed 2026-12-24, before any run of record. Results are in Sec. 2 (not yet written).
+Status: *numerical evidence*. The design (Sec. 1) was fixed and pushed on 2026-12-24 before the runs of record (commit
+1d280fc0). Acceptance 1 is *not met (decided)* on all 11 data and on #258's datum R; acceptance 2 is met by the planted
+and refit checks.
+y₁ from the slice is δφ(S)/√2 − c₁/κ, and #322's y₁ is not a function of the local data at S (Sec. 2).
 Script `static_amplitude.py`, output `static_amplitude_output.txt`, raw folder `I335-dh610/` of
 [negative-mass-raw](https://github.com/nmoinvaz/negative-mass-raw). Issue: #335. Related: #248, #302, #321, #322, #258, #279.
 
@@ -163,3 +166,140 @@ The bars below were set with this knowledge; none was loosened after a result:
 - P5 first used datum O1 as the control (y₁₁ = 0, so it cannot fire) with spacing 0.05 (1.1 % off on datum G); it now
   uses datum G at spacing 0.005.
 - E8 and P6 were added after the dev run.
+
+## 2. Results (runs of record, 2026-12-24)
+
+Baseline `check` (13 data at h = 0.00125, 0.000625, 0.0003125, datum R, plants, refs): 60 pass, 0 FAIL, 14 NOT MET (the
+13 E3 rows and E6), exit 0, 148 s on dh610-fedora at load average 32. Ten mutated runs on the stored lines: each fires
+exactly its declared set (`mutations`, exit 0). Output: `static_amplitude_output.txt`. Raw: `I335-dh610/` of negative-mass-raw,
+commit 420c9c66d (lines, logs, launcher), README at d6f66a9eb. Code at 1d280fc0.
+
+### 2.1 Controls
+
+Bars are those of Sec. 1.5 and 1.6. All pass.
+
+| id | what | result |
+|---|---|---|
+| P0 | synthetic Y (y₁₁ 0.37 plus a bump), δφ(S) = 0.3 | (i) A to D recover y₁₁: 1.1e-10, 1.7e-10, 3.1e-11, 3.2e-11 (bar 1e-8); (ii) with y₂₀ = y₀₂ = 0.17, C and D recover it (3e-11) and A, B are off by ∓2·0.17 as predicted (1.7e-10) |
+| P1 | exact gauge solutions, y₁₁ = 0 | exact array 4.8e-16 (bar 1e-12); evolved route A +6.7085e-06, +1.6774e-06, ratio 4.00; Richardson 1.3e-07 (bar 1e-5), in units of G₀ε |
+| P2 | planted Y = ε f₀(ρ), ε = 0.001 | y₁₁ = −G₀ε: A to C 3.5e-12, D 6.0e-12 relative; y₁ = ε to 3.5e-12 |
+| P3 | planted series w = aV + εf₀/R + d/V | the reference reader returns ε at the three Π and every fit choice: 1.1e-11 (bar 1e-8) |
+| P4 | planted comparison, same truth | *met*: \|Δy₁\|/\|y₁\| 3.65e-12, bounds [0, 1.70e-11] |
+| P5 | #258's datum R and datum G from exact slice values | R y₁₁ = 0 (bar 1e-8); G +3.4404e-04, route E agrees to 2.6e-10 |
+| P6 | background table | E(S) = G₀/κ to 3.5e-12 and β = −G₀/√2 to 7.0e-12 (bar 1e-9) |
+| E0 | #322's table of static y₁ (39 values) refit | worst relative difference 4.54e-05 (bar 2e-3) |
+| E5 | #279's b at x = 0 refit | −1.5093e-03 (#279: −1.510e-3) |
+| E1 | five routes agree on y₁₁, half-widths 3 and 5 | routes ≤ 1.1e-07, half-widths ≤ 6.1e-08 of \|y₁₁\| on 13 data (bar 1e-5) |
+| E2 | Cauchy ratio of route A over three h | 3.96 to 4.01; the Richardson value changes by ≤ 1.2e-06 |
+| E4 | #322's y₁ at three Π | spread over the mean ≤ 4.1e-02 on 11 data (bar 0.10) |
+| E7 | c₁, c₂, c₂′ from the lines against #322's | ≤ 3.3e-09 of the largest (bar 1e-6) |
+
+### 2.2 Acceptance 1 on the 11 data, and the class R rows
+
+y₁₁ is read, y₁ˢ = −y₁₁/G₀ (Sec. 1.2), against #322's ȳ₁ (Sec. 1.3). e_S is the reading error (≤ 1.2e-6 of |y₁ˢ|), e_ref
+the spread of the reference over fit choices and Π. Bounds are (|Δ| ∓ e_S ∓ e_ref)/|ȳ₁|, from the rule of Sec. 1.4.
+
+| datum | y₁₁ | y₁ˢ = −y₁₁/G₀ | e_S | #322's ȳ₁ | e_ref | (y₁ˢ − ȳ₁)/ȳ₁ (%) | bounds (%) |
+|---|---|---|---|---|---|---|---|
+| A0 | +1.7277e-02 | -6.9874e-03 | 3.2e-10 | -4.8056e-03 | 1.7e-04 | +45.4 | 42.0 to 48.8 |
+| A1R | +6.0636e-04 | -2.4524e-04 | 1.0e-11 | -1.5124e-04 | 6.7e-06 | +62.2 | 57.7 to 66.6 |
+| A1L | +1.2127e-02 | -4.9047e-03 | 2.1e-10 | -3.5426e-03 | 1.1e-04 | +38.4 | 35.4 to 41.5 |
+| L | -1.9358e-03 | +7.8291e-04 | 8.4e-13 | +5.5657e-04 | 1.5e-05 | +40.7 | 38.0 to 43.3 |
+| G | -1.9358e-03 | +7.8292e-04 | 4.7e-13 | +7.3805e-04 | 1.6e-05 | +6.1 | 4.0 to 8.2 |
+| Lm | -4.2047e-04 | +1.7005e-04 | 3.5e-12 | +1.1087e-04 | 3.8e-06 | +53.4 | 49.9 to 56.8 |
+| Gb | -1.1344e-03 | +4.5879e-04 | 3.5e-10 | +3.6169e-04 | 7.9e-06 | +26.8 | 24.7 to 29.0 |
+| rand0 | +7.5202e-03 | -3.0415e-03 | 1.3e-10 | -2.2997e-03 | 5.1e-05 | +32.3 | 30.0 to 34.5 |
+| rand1 | -3.8178e-03 | +1.5441e-03 | 8.7e-11 | +1.1590e-03 | 3.6e-05 | +33.2 | 30.1 to 36.4 |
+| rand2 | -8.2772e-03 | +3.3477e-03 | 2.2e-10 | +1.9856e-03 | 1.3e-04 | +68.6 | 61.8 to 75.4 |
+| rand3 | +6.1690e-03 | -2.4950e-03 | 3.2e-10 | -2.0980e-03 | 6.8e-05 | +18.9 | 15.7 to 22.2 |
+| Rb | -7.1391e-04 | +2.8873e-04 | 3.4e-10 | +2.5083e-04 | 9.3e-06 | +15.1 | 11.4 to 18.8 |
+| R (#248) | -3.0168e-08 | +1.2201e-08 | 1.5e-16 | +1.8148e-04 | 1.0e-05 | -100.0 | 94.4 to 106.0 |
+
+![y₁ from the slice against #322's y₁](static_amplitude.svg)
+
+- No datum is *met*: e_ref is 2.2 to 6.5 % of |ȳ₁| (3.7 % for Rb), above the bar by itself.
+- All 13 are *not met (decided)*: the lower bound of the difference exceeds 1e-3 by a factor of at least 40 (G, 4.0 %).
+  The two readings differ by +6.1 % (G) to +68.6 % (rand2) on the 11 data, in the same sign, and the ratio y₁ˢ/ȳ₁ is
+  1.06 to 1.69, not a constant: a different normalization of f₀ does not repair it.
+- The checks on the reading pass (E1, E2, E7, P0 to P2, P5, P6); the gap is not the reading. y₁₁ agrees across five
+  routes to 1.1e-7 and falls at second order.
+
+### 2.3 #258's datum R against #279's class R
+
+#258's datum R has Y = 0 near S, so y₁₁ = 0 and y₁ˢ = 0 (|y₁₁| ≤ 1e-8, P5). #279's refit gives b/f₀ = −1.3625e-03,
+−1.3588e-03, −1.3573e-03, −1.3565e-03 at ρ = 0.7055, 1, 1.338, 1.708 (ȳ₁ = −1.3588e-03, e_ref 1.9e-05 over windows and
+observers). E6: *not met (decided)*, Δ/|ȳ₁| = 1.00, bounds 0.986 to 1.01. The same holds for #248's R: the slice reads
+y₁ˢ = 1.2e-08 (the truncation seed) and #322's y₁ is 1.8148e-04.
+
+### 2.4 The local data do not fix y₁
+
+E8: L and G have the same y₁₁ = −1.9358e-03, c₂ and δφ(S) to 1.6e-5, so the same y₁ˢ = +7.829e-04. #322's y₁ are
++5.5657e-04 (L) and +7.3805e-04 (G): 28 % of their mean apart, against e_ref = 1.6e-05 (E8). With
+the two R data (y₁ˢ = 0, late constants −1.36e-3 and +1.8e-4), H335 is false. y₁ is not a function of the local data at S,
+while y₁ˢ is: y₁ˢ = δφ(S)/√2 − c₁/κ, which E1 confirms on 13 data to 1.1e-7. *Numerical evidence* for the closed forms of
+E(S) and β (P6, 1e-11); the identity itself follows from the slice constraint at S.
+
+### 2.5 Mutations
+
+Each mutated run is `check --mutate=<name>` on the stored lines (exit 1, as the FAIL lines require). The fired set of each
+equals the declared set of Sec. 1.7, and `mutations` exits 0. Sizes are from the logs in `I335-dh610/runs/mut/`.
+
+| mutation | fired (= declared) | size of the effect |
+|---|---|---|
+| `s2_sign` | E1 P0 P2 P4 | routes differ by a relative 2.0 on all 13 data |
+| `fd_w1` | P0 P1 P2 | P0: 7.4e-04 (A, B), 4.3e-07 (C, D); P2: 3.0e-06 (A, B); E1 and E2 stay quiet on the data |
+| `no_gphi` | E1 P0 P2 P4 | routes differ by 0.049 to 0.5 on all 13 data |
+| `g_off` | E1 P0 P2 P4 | routes differ by 5.2e-04 to 1e-02 on all 13 data |
+| `G0_off` | E1 P0 P2 P4 P5 P6 | E1 5.2e-04 to 1e-02 on 13 data; P2 y₁ 9.9e-03; P5 1.0e-02; P6 β 1.0e-02 |
+| `f0_W` | E0 E4 P3 P4 | E0 0.81; E4 spread 0.50 to 0.55 on all 11 data; P3 0.81; P4 *not met (decided)* |
+| `pi_off` | E0 P3 P4 | E0 and P3 5.71e-02 |
+| `plant_dphi` | P1 | evolved reading 9.8e-02 at both h (ratio 1.00) |
+| `ref_aVb` | E0 P3 P4 | E0 0.178; P3 27 |
+| `R_G` | P5 | datum G read as R: y₁₁ = 3.4404e-04 against 0 |
+
+Acceptance 2: `f0_W` fails E0, E4, P3 and P4, so the comparison is sensitive to f₀. P4 is *met* with the right f₀ (Sec. 2.1)
+and *not met (decided)* with the wrong one. E3 is *not met* on the data without the mutation, so the mutation cannot be told
+apart there.
+
+### 2.6 Acceptance
+
+| criterion | verdict |
+|---|---|
+| y₁ from the slice equals #322's y₁ to 1e-3 on the 11 data | *not met (decided)* on all 11 (+6.1 % to +68.6 %) |
+| the same for #258's datum R against #279's b/f₀ | *not met (decided)*: y₁ˢ = 0 against −1.3588e-03 |
+| a wrong f₀ (`f0_W`) fails | met by P3, P4, E0, E4; not separable on E3 |
+
+### 2.7 Discrepancies and what this changes
+
+- #322's recommended task 2 (`remainder.md`) states that y₁ is "a number of the data that the three of #302 do not
+  read". y₁₁ is read from (c₁, δφ(S)), and it is not #322's y₁.
+- `horizon_sector.md` D6 lists y₁₁ as free. It is free in the Y equation; in the full system it is fixed by c₁ and
+  δφ(S) (Sec. 1.1). This is a reading of D6, not a correction of it.
+- `late_growth.md` asks where the constant of class R comes from. It does not come from y₁₁: #258's R reads zero at S.
+- Sec. 1.9's P1 redefinition and the bars set after the dev run stand as disclosed; no bar was loosened after the runs of
+  record.
+- The graph script `static_amplitude_graph.py` and `static_amplitude.svg` are not in the task's file list; they follow
+  the instruction to graph data worth seeing.
+
+### 2.8 Recommended tasks
+
+1. **y₁ as a functional of the slice data.** *What:* y₁ of #322 is linear in the data. Evolve compact pulses of Y and Π
+   on the slice at several s, read y₁ by #322's fit, and tabulate the response K(s). *Why:* it is not a function of the
+   data at S (Sec. 2.4), so it must come from where the data are supported; class R's constant (−1.36e-3) comes from
+   elsewhere. *Acceptance:* superposition holds to 1e-2 for two pulses; K(s) predicts y₁ of L and G (which differ by 28 %)
+   to e_ref; a planted y₁f₀ datum gives y₁ back; a pulse at s = 0 reproduces y₁ˢ = δφ(S)/√2 − c₁/κ's share (zero for Π = 0
+   pulses). *Depends on:* #335, #322.
+2. **A conserved pairing for the static mode.** *What:* decide whether the W = 0 static solution f₀ defines a conserved
+   (or monotone) bilinear of the slice data that equals y₁. *Why:* gives y₁ from the initial data without evolution.
+   *Acceptance:* the pairing is constant in V on the stored evolutions to 1e-6, and is zero on the exact pure-gauge
+   solutions; the mutation `f0_W` changes it by more than 10 %. *Depends on:* task 1.
+
+### 2.9 Reproduce
+
+The commands of Sec. 1.8, run from `notes/black_universe/`, produce `check.log`, the ten mutated logs and `mutations.log`
+(the lines are re-evolved when `$RAW/runs/lines` is absent). `static_amplitude_output.txt` is `check.log`, then the
+`mutations.log` lines, then the last line of each mutated log. The graph:
+
+    python3 static_amplitude_graph.py static_amplitude_output.txt
+
+It writes `static_amplitude.svg` and prints the table of Sec. 2.2's graph.
