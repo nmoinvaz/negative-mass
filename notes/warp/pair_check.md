@@ -201,7 +201,7 @@ or a control does not fire on its declared set:
 ```
 uv run --no-project --python ~/Source/negative-mass-venv314/bin/python --with gmpy2==2.3.2 --with mpmath==1.3.0 \
   --with sympy --with numpy python pair_check.py --raw=../../../negative-mass-raw/I307-dh170 --jobs=2 \
-  --dump=../../../negative-mass-raw/I307-dh170/run --graph=pair_check.svg > pair_check_output.txt
+  --dump=../../../negative-mass-raw/I307-dh170/record/full --graph=pair_check.svg > pair_check_output.txt
 ```
 
 `--mutate=NAME` (one control, all of its checks), `--controls-only`, `--no-controls`, `--only=check,...`,
@@ -212,4 +212,153 @@ alone, in this order, before the full invocation: `--points=none --no-controls` 
 
 ## Results
 
-(not yet)
+Status: *numerical evidence* throughout. An I below is a spread over fit choices, fields and runs, not a bound and not a
+rigorous enclosure. Every number is in `pair_check_output.txt` (from `pair_check.py` at 421ab9a, sha256 236bd3c7f098…,
+run as under Commands, whose `--dump` is `record/full`). The dump `pair_check.json` and a copy of the output are in the
+raw folder `I307-dh170/record/full/` (raw commit 96cf485d4). `pair_check.svg` was redrawn from the dump after the run by
+e1e0acb, which changes the graph function only; the tables that `--from` prints equal the run's:
+
+```
+python3 ... pair_check.py --from=../../../negative-mass-raw/I307-dh170/record/full/pair_check.json \
+  --run-sha=236bd3c7f09892e773ecdf81b87707004c05a3a50a6edeb77f1afd35bf085da4 --graph=pair_check.svg
+```
+
+### Answer
+
+All 11 points read a **pair**, as do both lanes at (1.5, 1e4): 13 point-lanes, each in all four runs (A and B, `project`
+and `raw`), with a spread of I over the four runs of 4.4e-8 to 7.6e-8. At every lane I is the library's reference Im s
+to four digits (I/lib = 1.000, "agrees"), α(F, F′, F″) = (2.500, 1.500, 0.500), and the circle reading gives δ within
+0.9 % of I. None reads real, so a real singularity at x* is not supported at any of them. At (1.5, 1e4) the
+double-double and quad-double states read the same pair, I = 2.3162e-15 in both, so the lanes' disagreement there is the
+library's, not the state's.
+
+![Im s of the pair: this reader against the library's locate](pair_check.svg)
+
+### The points
+
+x units. "I207 end" is the record's ending in #207's dump. The library column is Table 4's reference; the dd lane of
+(1.5, 1e4) is compared with the qd lane's reference by the rule (see below for its own).
+
+| point | I207 end | start step | I (x units, median of 4) | spread | library | I/lib | x* own − lib | circle δ/I |
+|---|---|---|---|---|---|---|---|---|
+| (2, 1e4) | TINYSTEP | 345 | 1.1480e-14 | 6.6e-08 | 1.1480e-14 | 1.000 | -1.06e-16 | 1.008 |
+| (-2, -1e4) | TINYSTEP | 345 | 1.1480e-14 | 6.6e-08 | 1.1480e-14 | 1.000 | -1.06e-16 | 1.008 |
+| (4, 3e4) | TINYSTEP | 341 | 8.7282e-15 | 7.0e-08 | 8.7282e-15 | 1.000 | 2.06e-16 | 1.007 |
+| (8, 1e5) | TINYSTEP | 341 | 9.1765e-15 | 7.6e-08 | 9.1760e-15 | 1.000 | -4.04e-16 | 1.004 |
+| (128, -1e6) | TINYSTEP | 363 | 2.4509e-13 | 4.9e-08 | 2.4509e-13 | 1.000 | 1.79e-15 | 1.008 |
+| (5, 3e4) | F->0 | 333 | 8.6217e-14 | 6.6e-08 | 8.6217e-14 | 1.000 | -5.55e-16 | 1.003 |
+| (12, 1e5) | F->0 | 326 | 6.2292e-13 | 6.7e-08 | 6.2292e-13 | 1.000 | -1.06e-15 | 1.004 |
+| (24, 3e5) | F->0 | 322 | 9.5457e-13 | 6.2e-08 | 9.5456e-13 | 1.000 | -9.29e-16 | 1.009 |
+| (64, 1e6) | F->0 | 350 | 8.8918e-13 | 6.5e-08 | 8.8918e-13 | 1.000 | -3.74e-16 | 1.007 |
+| (128, -3e6) | F->0 | 352 | 1.0578e-12 | 6.4e-08 | 1.0578e-12 | 1.000 | -1.13e-15 | 1.007 |
+| (2, 3000) | F->0 | 270 | 1.7651e-11 | 7.0e-08 | 1.7651e-11 | 1.000 | 6.67e-17 | 1.005 |
+| (1.5, 1e4) dd | a3->0 | 355 | 2.3162e-15 | 4.4e-08 | 2.3162e-15 | 1.000 | -1.29e-16 | 1.009 |
+| (1.5, 1e4) qd | TINYSTEP | 369 | 2.3162e-15 | 6.2e-08 | 2.3162e-15 | 1.000 | -1.29e-16 | 1.006 |
+
+- The mirror points agree exactly: (−2, −1e4) and (−2, −3000) have the negated state of (2, 1e4) and (2, 3000) at 74 of
+  74 and 737 of 737 traced steps (check `mirror`), so (−2, −3000) is read as (2, 3000).
+- x* of this reader differs from the library's by at most 1.8e-15, within one double-precision ulp of x at every lane.
+- The rule's thresholds hold with room: R_min/I is 1.02 to 1.09 over the 52 runs (bound 0.8 to 2) and e/I is 3.0e-5 to
+  1.4e-4 (bound 0.1).
+- The five `TINYSTEP` records stop between 5.3e-15 and 9.3e-13 above x* (x_last − x*, in the walkers' direction −1). The
+  five `F->0` records and (±2, ±3000) end 1.1e-2 to 0.51 below x*: the walks went through x*. A real singularity at x*
+  could not be passed; a pair at x* ± iδ with δ about 1e-14 to 1e-12 can. This is consistent with the pair, and it is
+  the lane's walk, not an independent check.
+- Reference of the library at (1.5, 1e4) dd: its own median is 2.0794e-15 [1.879e-15, 2.208e-15] with no step at which
+  all three fields read the pair (Table 4), against this reader's 2.3162e-15 from the same state: a ratio of 1.114,
+  inside the bar of 2.
+
+### Plants (Table 5; planted truth before real data)
+
+All 16 planted-pair runs (δ = 1e-9, 1e-11, 1e-13, 1e-15, four runs each) read a pair; the fold and the log, 8 runs,
+read real. The numbers do not depend on δ: |I/δ − 1| is 6.8e-8 (A) and 6.0e-9 (B), |x* − x₀| is 5.9e-9 δ (A) and 8.9e-10
+δ (B), α(F), α(F″) = 2.500, 0.500, the circle reading gives 0.9936 δ (A) and 1.0067 δ (B). The fold gives α = (2.500,
+0.500) and the log (2.000, 0.000), as constructed. The plants' start states have N/Σ|terms| ≤ 4e-122 (bound 1e-60),
+their series 3e-47 and their stepped states 8e-48 relative or less (bound 1e-30). The real points' start states have
+N/Σ|terms| from 4.1e-33 to 6.1e-32 (bound 1e-28 for double-double; 4.2e-66 against 1e-58 for quad-double), and the
+typed N has the 32 monomials of `det_classify.conical_N`, none differing (`n_terms`). The traces equal the I207 dump's
+records at all 14 (`trace_matches`).
+
+**Limit.** A planted singularity sits at a fixed point of the ODE, and the κ-curve end is movable. The plants show that
+the reader finds a pair and tells it from a fold and a log when the series is exact; they do not show that it finds one
+that moves with the state. The state scan below addresses part of that.
+
+### Controls (the 13 mutations, each in its own process)
+
+Each row's measured failing set equals its declared set: none declared and not failing, none failing and not declared.
+The default invocation compares each mutation on the checks its row names (`--only`); `--mutate=im-zero` run with every
+check also fails `plants_location` (I = 0 reads as I/δ − 1 = −1), which the row does not declare.
+
+| `--mutate=` | checks that fail | s |
+|---|---|---|
+| `im-zero` (the control) | `plants_classified` at the four pairs | 240 |
+| `h-zero` | `plants_classified` at the four pairs | 333 |
+| `q-scale` | `plants_location` and `plants_circle` at the four pairs | 200 |
+| `k-small` | `plants_location` and `plants_classified` at the four pairs | 5 |
+| `circle-b1` | `plants_circle` at the four pairs | 194 |
+| `ratio-big` | `node_residual` and `plants_location` at δ = 1e-9 | 15 |
+| `gen-off` | `series_residual` at δ = 1e-9 | 32 |
+| `plant-state` | `plants_exact` at δ = 1e-9 | 35 |
+| `n-sign` | `n_terms` and `state_on_n` at all 14 states (15 checks) | 1 |
+| `n-coef` | `n_terms` and `state_on_n` at (2, 1e4) | 0 |
+| `mirror-sign` | `mirror` at both mirrors, `state_on_n` at (−2, −1e4) | 1 |
+| `trace-swap` | `trace_matches` at the 13 traces other than (4, 3e4) | 1 |
+| `runs-state` | `runs_agree` at (2, 1e4) | 154 |
+
+### The state scan (Table 3; reported, not deciding)
+
+F × (1 + ε) at the start state, F″ projected back onto N = 0, run A, `project`. The lane's rounding is 1e-32 relative in
+double-double and 1e-64 in quad-double.
+
+| ε | reading at the 13 lanes |
+|---|---|
+| ±1e-32 to ±1e-20 | the same pair at all 13: I within 1e-4 relative |
+| ±1e-15 | the same pair at all 13: I within 0.12 % |
+| +1e-12 | pair at 11 with I from 0.64 to 1.00 of the unshifted; (128, −1e6) reads real (I = −5.5e-24); (1.5, 1e4) qd reads a different pair (I = 1.887e-2) |
+| −1e-12 | pair at all 13, I from 1.00 to 2.80 times the unshifted |
+| +1e-9 | real (ends `rstop`, \|I\| from 8.7e-29 to 3.4e-20) at the ten `TINYSTEP` and `F->0` records; pair at (2, 3000) (0.78 of the unshifted); both lanes of (1.5, 1e4) read a different pair, x* = −0.0630, I = 1.887e-2 |
+| −1e-9 | pair at all 13, I from 1.26 to 6.8e4 times the unshifted |
+
+The pair is stable under any shift of F up to 1e-15, 17 orders of magnitude above the lane's double-double rounding. A
+shift of 1e-12 changes I by tens of percent and 1e-9 moves the reading to a real one at ten records: the pair is a
+feature that a relative change of F of 1e-9 removes. The state scan does not say how far the lane's state is from the
+exact solution's at the start step; the two lanes at (1.5, 1e4), whose rounding differs by 32 digits, read the same I to
+five digits, and `raw` and `project` (a shift of F″ of about 1e-21 relative) read the same I at every point.
+
+### Cost
+
+One process at `nice -n 19`, `OMP_NUM_THREADS=1`; the run used 2 jobs at a 1-minute load average of about 5 to 6.
+
+| stage | runs | time of the runs | each |
+|---|---|---|---|
+| plants | 24 | 321 s | 4.5 to 24 s |
+| points | 52 | 1540 s | 9.9 to 64 s |
+| state scans | 156 | 2674 s | 7.9 to 66 s |
+| controls | 13 processes | 1211 s | 0 to 333 s |
+
+Plants, points and scans took 2295 s of wall time at 2 jobs; the controls ran after. The 4214 s of process time of the
+points and scans is -61 % against the design's 3 h for the point-lanes on one process. The pilot at (1.5, 1e4), both
+lanes, took 343 s. No reduced plan was needed.
+
+### Discrepancies and what is not shown
+
+1. The library's own dd reading at (1.5, 1e4) (2.0794e-15, no plateau; Table 4) is 11 % below this reader's on the same
+   state (2.3162e-15), which equals the qd lane's. Both are inside the bar of 2.
+2. `conical_offgrid.md` §11 says "Im s about 1.5e-11" for the ten records. In x units the library's reference is
+   8.7e-15 to 1.06e-12 at those ten (Table 4). I did not trace where the §11 value comes from; the library's s is in a
+   scaled variable.
+3. The first drawing of the graph, a ratio plot of the run, was a flat line at 1.000 and was replaced by the agreement
+   plot above, drawn from the dump by e1e0acb.
+4. The traces come from a scratch build with two `eprintln!` statements outside the repository
+   (`I307-dh170/trace/trace_print.diff`); `trace_matches` compares only each trace's ending, x_last and step count with
+   the I207 dump's. The states in the traces are the lane's exact parts, and `state_on_n` checks N on them.
+5. The reader shares with the crate the polynomial N and the start state. An error in N itself, which
+   `det_classify.conical_N` generates `tables.rs` from, would be in both.
+
+### What this means for #203 and the label
+
+#203 follows rank continuity of κ along the same 126 records. This task did not read its code or output. The result
+bears on its labels at the ten records of §11 that change and at (±2, ±3000): the `a3->0` ending that the f64 fit gave
+them is a pair of branch points x* ± iδ, not a real singularity at x*. Whether that changes a rank label is for #203 to
+decide. At (1.5, 1e4) the `a3->0` of the dd lane and the `TINYSTEP` of the qd lane are the same pair, read by two
+lanes of the library.

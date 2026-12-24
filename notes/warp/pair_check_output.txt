@@ -1,0 +1,462 @@
+pair_check.py sha256 236bd3c7f09892e773ecdf81b87707004c05a3a50a6edeb77f1afd35bf085da4; python 3.14.10, mpmath 1.3.0 backend gmpy, gmpy2 2.3.2, sympy 1.14.0; mutate = None
+[PASS] n_terms:N: 32 typed monomials, 32 in det_classify.conical_N, 0 differ []
+[PASS] plants_exact:pair1e-9: N/sum|terms| at the start state 3.54e-123 (bound 1e-60)
+[PASS] series_residual:pair1e-9: max N/sum|terms| of the series at 0.3 R 5.22e-48 (bound 1e-30)
+[PASS] node_residual:pair1e-9: max N/sum|terms| of the stepped states 2.75e-48 (bound 1e-30)
+[PASS] plants_classified:pair1e-9: want pair: Ap:pair Ar:pair Bp:pair Br:pair
+[PASS] plants_location:pair1e-9: Ap I/d-1 6.8e-08 x*-x0 5.9e-09d a 2.500,0.500; Ar I/d-1 6.8e-08 x*-x0 5.9e-09d a 2.500,0.500; Bp I/d-1 6.0e-09 x*-x0 8.9e-10d a 2.500,0.500; Br I/d-1 6.0e-09 x*-x0 8.9e-10d a 2.500,0.500
+[PASS] plants_circle:pair1e-9: Ap delta 0.9936d x*-x0 -1.4e-03d b 1.299 n 7; Ar delta 0.9936d x*-x0 -1.4e-03d b 1.299 n 7; Bp delta 1.0067d x*-x0 -9.4e-04d b 1.175 n 8; Br delta 1.0067d x*-x0 -9.4e-04d b 1.175 n 8
+[PASS] plants_exact:pair1e-11: N/sum|terms| at the start state 2.79e-122 (bound 1e-60)
+[PASS] series_residual:pair1e-11: max N/sum|terms| of the series at 0.3 R 5.34e-52 (bound 1e-30)
+[PASS] node_residual:pair1e-11: max N/sum|terms| of the stepped states 2.81e-52 (bound 1e-30)
+[PASS] plants_classified:pair1e-11: want pair: Ap:pair Ar:pair Bp:pair Br:pair
+[PASS] plants_location:pair1e-11: Ap I/d-1 6.8e-08 x*-x0 5.9e-09d a 2.500,0.500; Ar I/d-1 6.8e-08 x*-x0 5.9e-09d a 2.500,0.500; Bp I/d-1 6.0e-09 x*-x0 8.9e-10d a 2.500,0.500; Br I/d-1 6.0e-09 x*-x0 8.9e-10d a 2.500,0.500
+[PASS] plants_circle:pair1e-11: Ap delta 0.9936d x*-x0 -1.4e-03d b 1.299 n 7; Ar delta 0.9936d x*-x0 -1.4e-03d b 1.299 n 7; Bp delta 1.0067d x*-x0 -9.4e-04d b 1.175 n 8; Br delta 1.0067d x*-x0 -9.4e-04d b 1.175 n 8
+[PASS] plants_exact:pair1e-13: N/sum|terms| at the start state 3.21e-122 (bound 1e-60)
+[PASS] series_residual:pair1e-13: max N/sum|terms| of the series at 0.3 R 5.34e-56 (bound 1e-30)
+[PASS] node_residual:pair1e-13: max N/sum|terms| of the stepped states 2.81e-56 (bound 1e-30)
+[PASS] plants_classified:pair1e-13: want pair: Ap:pair Ar:pair Bp:pair Br:pair
+[PASS] plants_location:pair1e-13: Ap I/d-1 6.8e-08 x*-x0 5.9e-09d a 2.500,0.500; Ar I/d-1 6.8e-08 x*-x0 5.9e-09d a 2.500,0.500; Bp I/d-1 6.0e-09 x*-x0 8.9e-10d a 2.500,0.500; Br I/d-1 6.0e-09 x*-x0 8.9e-10d a 2.500,0.500
+[PASS] plants_circle:pair1e-13: Ap delta 0.9936d x*-x0 -1.4e-03d b 1.299 n 7; Ar delta 0.9936d x*-x0 -1.4e-03d b 1.299 n 7; Bp delta 1.0067d x*-x0 -9.4e-04d b 1.175 n 8; Br delta 1.0067d x*-x0 -9.4e-04d b 1.175 n 8
+[PASS] plants_exact:pair1e-15: N/sum|terms| at the start state 3.84e-122 (bound 1e-60)
+[PASS] series_residual:pair1e-15: max N/sum|terms| of the series at 0.3 R 5.34e-60 (bound 1e-30)
+[PASS] node_residual:pair1e-15: max N/sum|terms| of the stepped states 2.81e-60 (bound 1e-30)
+[PASS] plants_classified:pair1e-15: want pair: Ap:pair Ar:pair Bp:pair Br:pair
+[PASS] plants_location:pair1e-15: Ap I/d-1 6.8e-08 x*-x0 5.9e-09d a 2.500,0.500; Ar I/d-1 6.8e-08 x*-x0 5.9e-09d a 2.500,0.500; Bp I/d-1 6.0e-09 x*-x0 8.9e-10d a 2.500,0.500; Br I/d-1 6.0e-09 x*-x0 8.9e-10d a 2.500,0.500
+[PASS] plants_circle:pair1e-15: Ap delta 0.9936d x*-x0 -1.4e-03d b 1.299 n 7; Ar delta 0.9936d x*-x0 -1.4e-03d b 1.299 n 7; Bp delta 1.0067d x*-x0 -9.4e-04d b 1.175 n 8; Br delta 1.0067d x*-x0 -9.4e-04d b 1.175 n 8
+[PASS] plants_exact:fold: N/sum|terms| at the start state 7.70e-123 (bound 1e-60)
+[PASS] series_residual:fold: max N/sum|terms| of the series at 0.3 R 2.99e-47 (bound 1e-30)
+[PASS] node_residual:fold: max N/sum|terms| of the stepped states 7.56e-48 (bound 1e-30)
+[PASS] plants_classified:fold: want real: Ap:real Ar:real Bp:real Br:real
+[PASS] plants_location:fold: Ap I -4.0e-22 e 7.1e-18 x*-x0 -1.4e-21 a 2.500,0.500; Ar I -4.0e-22 e 7.1e-18 x*-x0 -1.4e-21 a 2.500,0.500; Bp I -2.1e-23 e 6.0e-19 x*-x0 -9.4e-23 a 2.500,0.500; Br I -2.1e-23 e 6.0e-19 x*-x0 -9.4e-23 a 2.500,0.500
+[PASS] plants_exact:log: N/sum|terms| at the start state 1.46e-122 (bound 1e-60)
+[PASS] series_residual:log: max N/sum|terms| of the series at 0.3 R 5.59e-56 (bound 1e-30)
+[PASS] node_residual:log: max N/sum|terms| of the stepped states 2.34e-56 (bound 1e-30)
+[PASS] plants_classified:log: want real: Ap:real Ar:real Bp:real Br:real
+[PASS] plants_location:log: Ap I -1.0e-22 e 2.9e-18 x*-x0 -4.5e-22 a 2.000,-0.000; Ar I -1.0e-22 e 2.9e-18 x*-x0 -4.5e-22 a 2.000,-0.000; Bp I -5.3e-24 e 2.7e-19 x*-x0 -2.5e-23 a 2.000,-0.000; Br I -5.3e-24 e 2.7e-19 x*-x0 -2.5e-23 a 2.000,-0.000
+
+Table 5. The planted equations (truth known exactly), four runs each
+plant         run    verdict    I/delta      e/I      x*-x0     alpha F,F2 circle d/delta    ends      s
+pair1e-9       Ap       pair   1.000000  1.3e-04   5.86e-18   2.500, 0.500         0.9936 crossed    7.8
+pair1e-9       Ar       pair   1.000000  1.3e-04   5.86e-18   2.500, 0.500         0.9936 crossed    7.7
+pair1e-9       Bp       pair   1.000000  2.9e-05   8.91e-19   2.500, 0.500         1.0067 crossed   23.2
+pair1e-9       Br       pair   1.000000  2.9e-05   8.91e-19   2.500, 0.500         1.0067 crossed   23.2
+pair1e-11      Ap       pair   1.000000  1.3e-04   5.86e-20   2.500, 0.500         0.9936 crossed    8.1
+pair1e-11      Ar       pair   1.000000  1.3e-04   5.86e-20   2.500, 0.500         0.9936 crossed    7.7
+pair1e-11      Bp       pair   1.000000  2.9e-05   8.91e-21   2.500, 0.500         1.0067 crossed   23.7
+pair1e-11      Br       pair   1.000000  2.9e-05   8.91e-21   2.500, 0.500         1.0067 crossed   23.3
+pair1e-13      Ap       pair   1.000000  1.3e-04   5.86e-22   2.500, 0.500         0.9936 crossed    8.5
+pair1e-13      Ar       pair   1.000000  1.3e-04   5.86e-22   2.500, 0.500         0.9936 crossed    7.7
+pair1e-13      Bp       pair   1.000000  2.9e-05   8.91e-23   2.500, 0.500         1.0067 crossed   24.3
+pair1e-13      Br       pair   1.000000  2.9e-05   8.91e-23   2.500, 0.500         1.0067 crossed   23.2
+pair1e-15      Ap       pair   1.000000  1.3e-04   5.86e-24   2.500, 0.500         0.9936 crossed    8.5
+pair1e-15      Ar       pair   1.000000  1.3e-04   5.86e-24   2.500, 0.500         0.9936 crossed    7.7
+pair1e-15      Bp       pair   1.000000  2.9e-05   8.91e-25   2.500, 0.500         1.0067 crossed   18.6
+pair1e-15      Br       pair   1.000000  2.9e-05   8.91e-25   2.500, 0.500         1.0067 crossed   13.1
+fold           Ap       real   -4.0e-22 -1.8e+04  -1.41e-21   2.500, 0.500              -   rstop    5.7
+fold           Ar       real   -4.0e-22 -1.8e+04  -1.41e-21   2.500, 0.500              -   rstop    5.5
+fold           Bp       real   -2.1e-23 -2.8e+04  -9.39e-23   2.500, 0.500              -   rstop   19.6
+fold           Br       real   -2.1e-23 -2.8e+04  -9.39e-23   2.500, 0.500              -   rstop   18.1
+log            Ap       real   -1.0e-22 -2.9e+04  -4.51e-22   2.000,-0.000              -   rstop    4.9
+log            Ar       real   -1.0e-22 -2.9e+04  -4.51e-22   2.000,-0.000              -   rstop    4.5
+log            Bp       real   -5.3e-24 -5.1e+04  -2.50e-23   2.000,-0.000              -   rstop   14.5
+log            Br       real   -5.3e-24 -5.1e+04  -2.50e-23   2.000,-0.000              -   rstop   12.2
+  m2_1e4 A project: pair I 1.1480e-14 e 1.6e-18 Rmin 1.228e-14 crossed 23 nodes 12.8 s
+  p2_1e4 A project: pair I 1.1480e-14 e 1.6e-18 Rmin 1.228e-14 crossed 23 nodes 20.3 s
+  p2_1e4 A raw: pair I 1.1480e-14 e 1.6e-18 Rmin 1.228e-14 crossed 23 nodes 10.9 s
+  m2_1e4 A raw: pair I 1.1480e-14 e 1.6e-18 Rmin 1.228e-14 crossed 23 nodes 18.7 s
+  p2_1e4 B project: pair I 1.1480e-14 e 3.5e-19 Rmin 1.214e-14 crossed 31 nodes 33.6 s
+  m2_1e4 B project: pair I 1.1480e-14 e 3.5e-19 Rmin 1.214e-14 crossed 31 nodes 59.4 s
+  p2_1e4 B raw: pair I 1.1480e-14 e 3.5e-19 Rmin 1.214e-14 crossed 31 nodes 32.9 s
+  p2_1e4 scan 1e-32: pair I 1.1480e-14 crossed 11.7 s
+  p2_1e4 scan -1e-32: pair I 1.1480e-14 crossed 11.5 s
+  p2_1e4 scan 1e-26: pair I 1.1480e-14 crossed 13.2 s
+  p2_1e4 scan -1e-26: pair I 1.1480e-14 crossed 13.0 s
+  m2_1e4 B raw: pair I 1.1480e-14 e 3.5e-19 Rmin 1.214e-14 crossed 31 nodes 56.6 s
+  p2_1e4 scan 1e-20: pair I 1.1480e-14 crossed 11.5 s
+  m2_1e4 scan 1e-32: pair I 1.1480e-14 crossed 20.4 s
+  p2_1e4 scan -1e-20: pair I 1.1480e-14 crossed 11.6 s
+  p2_1e4 scan 1e-15: pair I 1.1478e-14 crossed 13.1 s
+  m2_1e4 scan -1e-32: pair I 1.1480e-14 crossed 16.4 s
+  m2_1e4 scan 1e-26: pair I 1.1480e-14 crossed 11.6 s
+  p2_1e4 scan -1e-15: pair I 1.1481e-14 crossed 19.5 s
+  m2_1e4 scan -1e-26: pair I 1.1480e-14 crossed 16.8 s
+  p2_1e4 scan 1e-12: pair I 1.0340e-14 crossed 11.3 s
+  p2_1e4 scan -1e-12: pair I 1.2655e-14 crossed 11.7 s
+  m2_1e4 scan 1e-20: pair I 1.1480e-14 crossed 19.5 s
+  m2_1e4 scan -1e-20: pair I 1.1480e-14 crossed 11.7 s
+  p2_1e4 scan 1e-9: real I -3.5802e-25 rstop 25.0 s
+  m2_1e4 scan 1e-15: pair I 1.1478e-14 crossed 11.7 s
+  p2_1e4 scan -1e-9: pair I 6.0654e-12 crossed 10.1 s
+  m2_1e4 scan -1e-15: pair I 1.1481e-14 crossed 11.6 s
+  p4_3e4 A project: pair I 8.7282e-15 e 1.2e-18 Rmin 9.388e-15 crossed 25 nodes 12.4 s
+  m2_1e4 scan 1e-12: pair I 1.0340e-14 crossed 11.6 s
+  p4_3e4 A raw: pair I 8.7282e-15 e 1.2e-18 Rmin 9.388e-15 crossed 25 nodes 11.3 s
+  m2_1e4 scan -1e-12: pair I 1.2655e-14 crossed 11.7 s
+  m2_1e4 scan 1e-9: real I -3.5802e-25 rstop 22.3 s
+  p4_3e4 B project: pair I 8.7282e-15 e 2.7e-19 Rmin 9.101e-15 crossed 34 nodes 37.0 s
+  m2_1e4 scan -1e-9: pair I 6.0654e-12 crossed 10.2 s
+  p8_1e5 A project: pair I 9.1765e-15 e 1.3e-18 Rmin 9.663e-15 crossed 25 nodes 12.6 s
+  p8_1e5 A raw: pair I 9.1765e-15 e 1.3e-18 Rmin 9.663e-15 crossed 25 nodes 11.5 s
+  p4_3e4 B raw: pair I 8.7282e-15 e 2.7e-19 Rmin 9.101e-15 crossed 34 nodes 35.8 s
+  p4_3e4 scan 1e-32: pair I 8.7282e-15 crossed 12.4 s
+  p4_3e4 scan -1e-32: pair I 8.7282e-15 crossed 12.4 s
+  p8_1e5 B project: pair I 9.1765e-15 e 2.8e-19 Rmin 9.529e-15 crossed 34 nodes 36.9 s
+  p4_3e4 scan 1e-26: pair I 8.7282e-15 crossed 12.5 s
+  p4_3e4 scan -1e-26: pair I 8.7282e-15 crossed 12.6 s
+  p8_1e5 B raw: pair I 9.1765e-15 e 2.8e-19 Rmin 9.529e-15 crossed 34 nodes 35.7 s
+  p4_3e4 scan 1e-20: pair I 8.7282e-15 crossed 12.6 s
+  p8_1e5 scan 1e-32: pair I 9.1765e-15 crossed 12.3 s
+  p4_3e4 scan -1e-20: pair I 8.7282e-15 crossed 14.2 s
+  p8_1e5 scan -1e-32: pair I 9.1765e-15 crossed 12.5 s
+  p4_3e4 scan 1e-15: pair I 8.7273e-15 crossed 21.9 s
+  p8_1e5 scan 1e-26: pair I 9.1765e-15 crossed 12.5 s
+  p8_1e5 scan -1e-26: pair I 9.1765e-15 crossed 13.7 s
+  p4_3e4 scan -1e-15: pair I 8.7291e-15 crossed 21.9 s
+  p8_1e5 scan 1e-20: pair I 9.1765e-15 crossed 21.8 s
+  p4_3e4 scan 1e-12: pair I 7.8382e-15 crossed 21.9 s
+  p8_1e5 scan -1e-20: pair I 9.1765e-15 crossed 21.6 s
+  p4_3e4 scan -1e-12: pair I 9.6679e-15 crossed 20.7 s
+  p8_1e5 scan 1e-15: pair I 9.1748e-15 crossed 21.3 s
+  p8_1e5 scan -1e-15: pair I 9.1782e-15 crossed 21.4 s
+  p8_1e5 scan 1e-12: pair I 7.5895e-15 crossed 15.2 s
+  p8_1e5 scan -1e-12: pair I 1.0933e-14 crossed 12.4 s
+  p4_3e4 scan 1e-9: real I 8.7259e-29 rstop 65.5 s
+  p4_3e4 scan -1e-9: pair I 1.3370e-11 crossed 17.8 s
+  p8_1e5 scan 1e-9: real I 8.9046e-29 rstop 38.4 s
+  p128_m1e6 A project: pair I 2.4509e-13 e 3.4e-17 Rmin 2.523e-13 crossed 21 nodes 19.6 s
+  p8_1e5 scan -1e-9: pair I 4.8770e-11 crossed 10.0 s
+  p128_m1e6 A raw: pair I 2.4509e-13 e 3.4e-17 Rmin 2.523e-13 crossed 21 nodes 13.8 s
+  p5_3e4 A project: pair I 8.6217e-14 e 1.2e-17 Rmin 9.124e-14 crossed 22 nodes 11.0 s
+  p5_3e4 A raw: pair I 8.6217e-14 e 1.2e-17 Rmin 9.124e-14 crossed 22 nodes 10.4 s
+  p128_m1e6 B project: pair I 2.4509e-13 e 7.5e-18 Rmin 2.502e-13 crossed 28 nodes 33.1 s
+  p5_3e4 B project: pair I 8.6217e-14 e 2.6e-18 Rmin 8.965e-14 crossed 30 nodes 37.4 s
+  p128_m1e6 B raw: pair I 2.4509e-13 e 7.5e-18 Rmin 2.502e-13 crossed 28 nodes 32.3 s
+  p128_m1e6 scan 1e-32: pair I 2.4509e-13 crossed 11.1 s
+  p128_m1e6 scan -1e-32: pair I 2.4509e-13 crossed 11.1 s
+  p128_m1e6 scan 1e-26: pair I 2.4509e-13 crossed 11.2 s
+  p5_3e4 B raw: pair I 8.6217e-14 e 2.6e-18 Rmin 8.965e-14 crossed 30 nodes 56.0 s
+  p128_m1e6 scan -1e-26: pair I 2.4509e-13 crossed 11.2 s
+  p128_m1e6 scan 1e-20: pair I 2.4509e-13 crossed 11.0 s
+  p5_3e4 scan 1e-32: pair I 8.6217e-14 crossed 19.6 s
+  p128_m1e6 scan -1e-20: pair I 2.4509e-13 crossed 10.9 s
+  p128_m1e6 scan 1e-15: pair I 2.4476e-13 crossed 10.9 s
+  p5_3e4 scan -1e-32: pair I 8.6217e-14 crossed 19.5 s
+  p128_m1e6 scan -1e-15: pair I 2.4542e-13 crossed 10.8 s
+  p128_m1e6 scan 1e-12: real I -5.5288e-24 rstop 14.2 s
+  p5_3e4 scan 1e-26: pair I 8.6217e-14 crossed 19.5 s
+  p128_m1e6 scan -1e-12: pair I 6.8497e-13 crossed 19.0 s
+  p5_3e4 scan -1e-26: pair I 8.6217e-14 crossed 19.6 s
+  p5_3e4 scan 1e-20: pair I 8.6217e-14 crossed 19.9 s
+  p128_m1e6 scan 1e-9: real I -2.3051e-22 rstop 37.8 s
+  p5_3e4 scan -1e-20: pair I 8.6217e-14 crossed 19.4 s
+  p128_m1e6 scan -1e-9: pair I 1.6622e-08 crossed 7.9 s
+  p12_1e5 A project: pair I 6.2292e-13 e 8.4e-17 Rmin 6.595e-13 crossed 20 nodes 13.3 s
+  p5_3e4 scan 1e-15: pair I 8.6212e-14 crossed 19.6 s
+  p12_1e5 A raw: pair I 6.2292e-13 e 8.4e-17 Rmin 6.595e-13 crossed 20 nodes 17.2 s
+  p5_3e4 scan -1e-15: pair I 8.6222e-14 crossed 19.7 s
+  p5_3e4 scan 1e-12: pair I 8.1387e-14 crossed 19.8 s
+  p12_1e5 B project: pair I 6.2292e-13 e 1.9e-17 Rmin 6.507e-13 crossed 28 nodes 40.5 s
+  p5_3e4 scan -1e-12: pair I 9.1154e-14 crossed 20.0 s
+  p12_1e5 B raw: pair I 6.2292e-13 e 1.9e-17 Rmin 6.507e-13 crossed 28 nodes 31.4 s
+  p12_1e5 scan 1e-32: pair I 6.2292e-13 crossed 17.8 s
+  p5_3e4 scan 1e-9: real I 9.1474e-28 rstop 48.4 s
+  p5_3e4 scan -1e-9: pair I 2.5294e-11 crossed 9.5 s
+  p12_1e5 scan -1e-32: pair I 6.2292e-13 crossed 18.4 s
+  p24_3e5 A project: pair I 9.5457e-13 e 1.3e-16 Rmin 9.924e-13 crossed 21 nodes 10.6 s
+  p24_3e5 A raw: pair I 9.5457e-13 e 1.3e-16 Rmin 9.924e-13 crossed 21 nodes 9.9 s
+  p12_1e5 scan 1e-26: pair I 6.2292e-13 crossed 18.6 s
+  p12_1e5 scan -1e-26: pair I 6.2292e-13 crossed 16.5 s
+  p12_1e5 scan 1e-20: pair I 6.2292e-13 crossed 10.3 s
+  p24_3e5 B project: pair I 9.5456e-13 e 2.9e-17 Rmin 9.908e-13 crossed 28 nodes 39.7 s
+  p12_1e5 scan -1e-20: pair I 6.2292e-13 crossed 10.3 s
+  p12_1e5 scan 1e-15: pair I 6.2289e-13 crossed 10.3 s
+  p12_1e5 scan -1e-15: pair I 6.2295e-13 crossed 10.6 s
+  p12_1e5 scan 1e-12: pair I 5.9414e-13 crossed 10.5 s
+  p12_1e5 scan -1e-12: pair I 6.5224e-13 crossed 10.8 s
+  p24_3e5 B raw: pair I 9.5456e-13 e 2.9e-17 Rmin 9.908e-13 crossed 28 nodes 53.5 s
+  p24_3e5 scan 1e-32: pair I 9.5457e-13 crossed 19.4 s
+  p12_1e5 scan 1e-9: real I -3.3542e-20 rstop 34.5 s
+  p12_1e5 scan -1e-9: pair I 1.3940e-10 crossed 9.5 s
+  p24_3e5 scan -1e-32: pair I 9.5457e-13 crossed 19.4 s
+  p64_1e6 A project: pair I 8.8918e-13 e 1.2e-16 Rmin 9.302e-13 crossed 21 nodes 10.9 s
+  p64_1e6 A raw: pair I 8.8918e-13 e 1.2e-16 Rmin 9.302e-13 crossed 21 nodes 10.2 s
+  p24_3e5 scan 1e-26: pair I 9.5457e-13 crossed 19.4 s
+  p24_3e5 scan -1e-26: pair I 9.5457e-13 crossed 17.7 s
+  p24_3e5 scan 1e-20: pair I 9.5457e-13 crossed 11.1 s
+  p24_3e5 scan -1e-20: pair I 9.5457e-13 crossed 11.3 s
+  p64_1e6 B project: pair I 8.8918e-13 e 2.7e-17 Rmin 9.155e-13 crossed 28 nodes 43.3 s
+  p24_3e5 scan 1e-15: pair I 9.5452e-13 crossed 11.2 s
+  p24_3e5 scan -1e-15: pair I 9.5461e-13 crossed 11.0 s
+  p24_3e5 scan 1e-12: pair I 9.1062e-13 crossed 11.0 s
+  p24_3e5 scan -1e-12: pair I 9.9959e-13 crossed 10.9 s
+  p64_1e6 B raw: pair I 8.8918e-13 e 2.7e-17 Rmin 9.155e-13 crossed 28 nodes 54.3 s
+  p64_1e6 scan 1e-32: pair I 8.8918e-13 crossed 18.7 s
+  p24_3e5 scan 1e-9: real I -2.6993e-21 rstop 47.7 s
+  p64_1e6 scan -1e-32: pair I 8.8918e-13 crossed 19.8 s
+  p24_3e5 scan -1e-9: pair I 4.0288e-10 crossed 16.3 s
+  p64_1e6 scan 1e-26: pair I 8.8918e-13 crossed 19.9 s
+  p128_m3e6 A project: pair I 1.0578e-12 e 1.5e-16 Rmin 1.085e-12 crossed 20 nodes 19.3 s
+  p64_1e6 scan -1e-26: pair I 8.8918e-13 crossed 19.8 s
+  p128_m3e6 A raw: pair I 1.0578e-12 e 1.5e-16 Rmin 1.085e-12 crossed 20 nodes 17.7 s
+  p64_1e6 scan 1e-20: pair I 8.8918e-13 crossed 19.9 s
+  p64_1e6 scan -1e-20: pair I 8.8918e-13 crossed 19.9 s
+  p64_1e6 scan 1e-15: pair I 8.8902e-13 crossed 19.7 s
+  p128_m3e6 B project: pair I 1.0578e-12 e 3.3e-17 Rmin 1.078e-12 crossed 27 nodes 55.7 s
+  p64_1e6 scan -1e-15: pair I 8.8935e-13 crossed 20.0 s
+  p64_1e6 scan 1e-12: pair I 7.3006e-13 crossed 19.8 s
+  p64_1e6 scan -1e-12: pair I 1.0646e-12 crossed 19.0 s
+  p128_m3e6 B raw: pair I 1.0578e-12 e 3.3e-17 Rmin 1.078e-12 crossed 27 nodes 53.6 s
+  p128_m3e6 scan 1e-32: pair I 1.0578e-12 crossed 12.8 s
+  p128_m3e6 scan -1e-32: pair I 1.0578e-12 crossed 10.8 s
+  p128_m3e6 scan 1e-26: pair I 1.0578e-12 crossed 11.1 s
+  p128_m3e6 scan -1e-26: pair I 1.0578e-12 crossed 11.4 s
+  p64_1e6 scan 1e-9: real I -1.0163e-21 rstop 57.7 s
+  p128_m3e6 scan 1e-20: pair I 1.0578e-12 crossed 19.3 s
+  p64_1e6 scan -1e-9: pair I 3.5046e-09 crossed 15.3 s
+  p128_m3e6 scan -1e-20: pair I 1.0578e-12 crossed 19.2 s
+  p2_3000 A project: pair I 1.7651e-11 e 2.4e-15 Rmin 1.926e-11 crossed 20 nodes 18.1 s
+  p128_m3e6 scan 1e-15: pair I 1.0573e-12 crossed 19.4 s
+  p2_3000 A raw: pair I 1.7651e-11 e 2.4e-15 Rmin 1.926e-11 crossed 20 nodes 17.8 s
+  p128_m3e6 scan -1e-15: pair I 1.0582e-12 crossed 19.4 s
+  p128_m3e6 scan 1e-12: pair I 6.7486e-13 crossed 20.0 s
+  p2_3000 B project: pair I 1.7651e-11 e 5.4e-16 Rmin 1.844e-11 crossed 28 nodes 55.1 s
+  p128_m3e6 scan -1e-12: pair I 1.5314e-12 crossed 19.3 s
+  p2_3000 B raw: pair I 1.7651e-11 e 5.4e-16 Rmin 1.844e-11 crossed 28 nodes 54.5 s
+  p128_m3e6 scan 1e-9: real I -1.1006e-21 rstop 58.8 s
+  p2_3000 scan 1e-32: pair I 1.7651e-11 crossed 18.3 s
+  p128_m3e6 scan -1e-9: pair I 1.5165e-08 crossed 14.0 s
+  p2_3000 scan -1e-32: pair I 1.7651e-11 crossed 18.1 s
+  p1.5_1e4_dd A project: pair I 2.3162e-15 e 3.1e-19 Rmin 2.490e-15 crossed 24 nodes 21.6 s
+  p2_3000 scan 1e-26: pair I 1.7651e-11 crossed 18.2 s
+  p1.5_1e4_dd A raw: pair I 2.3162e-15 e 3.1e-19 Rmin 2.490e-15 crossed 24 nodes 19.6 s
+  p2_3000 scan -1e-26: pair I 1.7651e-11 crossed 18.0 s
+  p2_3000 scan 1e-20: pair I 1.7651e-11 crossed 18.2 s
+  p2_3000 scan -1e-20: pair I 1.7651e-11 crossed 18.2 s
+  p1.5_1e4_dd B project: pair I 2.3162e-15 e 7.0e-20 Rmin 2.427e-15 crossed 33 nodes 63.5 s
+  p2_3000 scan 1e-15: pair I 1.7651e-11 crossed 18.2 s
+  p2_3000 scan -1e-15: pair I 1.7651e-11 crossed 14.2 s
+  p2_3000 scan 1e-12: pair I 1.7647e-11 crossed 10.4 s
+  p2_3000 scan -1e-12: pair I 1.7656e-11 crossed 10.4 s
+  p2_3000 scan 1e-9: pair I 1.3687e-11 crossed 10.7 s
+  p2_3000 scan -1e-9: pair I 2.2183e-11 crossed 10.2 s
+  p1.5_1e4_dd B raw: pair I 2.3162e-15 e 7.0e-20 Rmin 2.427e-15 crossed 33 nodes 60.9 s
+  p1.5_1e4_qd A project: pair I 2.3162e-15 e 3.1e-19 Rmin 2.500e-15 crossed 21 nodes 11.3 s
+  p1.5_1e4_qd A raw: pair I 2.3162e-15 e 3.1e-19 Rmin 2.500e-15 crossed 21 nodes 10.3 s
+  p1.5_1e4_dd scan 1e-32: pair I 2.3162e-15 crossed 21.6 s
+  p1.5_1e4_dd scan -1e-32: pair I 2.3162e-15 crossed 14.2 s
+  p1.5_1e4_dd scan 1e-26: pair I 2.3162e-15 crossed 12.4 s
+  p1.5_1e4_qd B project: pair I 2.3162e-15 e 7.0e-20 Rmin 2.432e-15 crossed 29 nodes 33.4 s
+  p1.5_1e4_dd scan -1e-26: pair I 2.3162e-15 crossed 12.4 s
+  p1.5_1e4_dd scan 1e-20: pair I 2.3162e-15 crossed 12.3 s
+  p1.5_1e4_dd scan -1e-20: pair I 2.3162e-15 crossed 20.2 s
+  p1.5_1e4_qd B raw: pair I 2.3162e-15 e 7.0e-20 Rmin 2.432e-15 crossed 29 nodes 41.3 s
+  p1.5_1e4_qd scan 1e-32: pair I 2.3162e-15 crossed 19.8 s
+  p1.5_1e4_dd scan 1e-15: pair I 2.3156e-15 crossed 21.5 s
+  p1.5_1e4_qd scan -1e-32: pair I 2.3162e-15 crossed 19.8 s
+  p1.5_1e4_dd scan -1e-15: pair I 2.3168e-15 crossed 21.5 s
+  p1.5_1e4_qd scan 1e-26: pair I 2.3162e-15 crossed 19.7 s
+  p1.5_1e4_dd scan 1e-12: pair I 1.7497e-15 crossed 21.6 s
+  p1.5_1e4_qd scan -1e-26: pair I 2.3162e-15 crossed 20.0 s
+  p1.5_1e4_dd scan -1e-12: pair I 2.9305e-15 crossed 21.5 s
+  p1.5_1e4_qd scan 1e-20: pair I 2.3162e-15 crossed 19.5 s
+  p1.5_1e4_dd scan 1e-9: pair I 1.8872e-02 crossed 15.3 s
+  p1.5_1e4_qd scan -1e-20: pair I 2.3162e-15 crossed 11.2 s
+  p1.5_1e4_dd scan -1e-9: pair I 4.8746e-12 crossed 18.1 s
+  p1.5_1e4_qd scan 1e-15: pair I 2.3139e-15 crossed 11.1 s
+  p1.5_1e4_qd scan -1e-15: pair I 2.3185e-15 crossed 10.8 s
+  p1.5_1e4_qd scan 1e-12: pair I 1.8870e-02 crossed 8.3 s
+  p1.5_1e4_qd scan -1e-12: pair I 4.2699e-15 crossed 11.0 s
+  p1.5_1e4_qd scan 1e-9: pair I 1.8870e-02 crossed 8.2 s
+  p1.5_1e4_qd scan -1e-9: pair I 5.6854e-12 crossed 9.7 s
+[PASS] state_on_n:p2_1e4: (2, 1e4): lane state N/sum|terms| 2.97e-32 (bound 1e-28), step 345
+[PASS] trace_matches:p2_1e4: (2, 1e4): trace TINYSTEP stalled x_last 1.7238817791851557 steps 415; I207 dump has 5 conserve records, one equal
+[PASS] series_residual:p2_1e4: max N/sum|terms| of the series at 0.3 R 2.97e-32
+[PASS] node_residual:p2_1e4: max N/sum|terms| of the stepped states 3.79e-56
+[PASS] runs_agree:p2_1e4: (2, 1e4): Ap:pair Ar:pair Bp:pair Br:pair; spread of I 6.6e-08
+[PASS] state_on_n:m2_1e4: (-2, -1e4): lane state N/sum|terms| 2.97e-32 (bound 1e-28), step 345
+[PASS] trace_matches:m2_1e4: (-2, -1e4): trace TINYSTEP stalled x_last 1.7238817791851557 steps 415; I207 dump has 5 conserve records, one equal
+[PASS] mirror:m2_1e4: (-2, -1e4): 74 of 74 traced steps have exactly the negated state of (2, 1e4) at the same x
+[PASS] series_residual:m2_1e4: max N/sum|terms| of the series at 0.3 R 2.97e-32
+[PASS] node_residual:m2_1e4: max N/sum|terms| of the stepped states 3.79e-56
+[PASS] runs_agree:m2_1e4: (-2, -1e4): Ap:pair Ar:pair Bp:pair Br:pair; spread of I 6.6e-08
+[PASS] state_on_n:p4_3e4: (4, 3e4): lane state N/sum|terms| 1.90e-32 (bound 1e-28), step 341
+[PASS] trace_matches:p4_3e4: (4, 3e4): trace TINYSTEP stalled x_last 3.8646512926837797 steps 408; I207 dump has 4 conserve records, one equal
+[PASS] series_residual:p4_3e4: max N/sum|terms| of the series at 0.3 R 1.91e-32
+[PASS] node_residual:p4_3e4: max N/sum|terms| of the stepped states 1.99e-56
+[PASS] runs_agree:p4_3e4: (4, 3e4): Ap:pair Ar:pair Bp:pair Br:pair; spread of I 7.0e-08
+[PASS] state_on_n:p8_1e5: (8, 1e5): lane state N/sum|terms| 3.80e-32 (bound 1e-28), step 341
+[PASS] trace_matches:p8_1e5: (8, 1e5): trace TINYSTEP stalled x_last 7.928774963325281 steps 404; I207 dump has 4 conserve records, one equal
+[PASS] series_residual:p8_1e5: max N/sum|terms| of the series at 0.3 R 3.81e-32
+[PASS] node_residual:p8_1e5: max N/sum|terms| of the stepped states 7.25e-57
+[PASS] runs_agree:p8_1e5: (8, 1e5): Ap:pair Ar:pair Bp:pair Br:pair; spread of I 7.6e-08
+[PASS] state_on_n:p128_m1e6: (128, -1e6): lane state N/sum|terms| 2.02e-32 (bound 1e-28), step 363
+[PASS] trace_matches:p128_m1e6: (128, -1e6): trace TINYSTEP stalled x_last 127.986616645903 steps 414; I207 dump has 4 conserve records, one equal
+[PASS] series_residual:p128_m1e6: max N/sum|terms| of the series at 0.3 R 2.04e-32
+[PASS] node_residual:p128_m1e6: max N/sum|terms| of the stepped states 4.24e-58
+[PASS] runs_agree:p128_m1e6: (128, -1e6): Ap:pair Ar:pair Bp:pair Br:pair; spread of I 4.9e-08
+[PASS] state_on_n:p5_3e4: (5, 3e4): lane state N/sum|terms| 4.10e-33 (bound 1e-28), step 333
+[PASS] trace_matches:p5_3e4: (5, 3e4): trace SINGULAR F->0 x_last 4.621440417376998 steps 3974; I207 dump has 4 conserve records, one equal
+[PASS] series_residual:p5_3e4: max N/sum|terms| of the series at 0.3 R 4.11e-33
+[PASS] node_residual:p5_3e4: max N/sum|terms| of the stepped states 6.77e-56
+[PASS] runs_agree:p5_3e4: (5, 3e4): Ap:pair Ar:pair Bp:pair Br:pair; spread of I 6.6e-08
+[PASS] state_on_n:p12_1e5: (12, 1e5): lane state N/sum|terms| 2.89e-32 (bound 1e-28), step 326
+[PASS] trace_matches:p12_1e5: (12, 1e5): trace SINGULAR F->0 x_last 11.828375635419746 steps 2059; I207 dump has 4 conserve records, one equal
+[PASS] series_residual:p12_1e5: max N/sum|terms| of the series at 0.3 R 2.90e-32
+[PASS] node_residual:p12_1e5: max N/sum|terms| of the stepped states 8.77e-56
+[PASS] runs_agree:p12_1e5: (12, 1e5): Ap:pair Ar:pair Bp:pair Br:pair; spread of I 6.7e-08
+[PASS] state_on_n:p24_3e5: (24, 3e5): lane state N/sum|terms| 6.13e-32 (bound 1e-28), step 322
+[PASS] trace_matches:p24_3e5: (24, 3e5): trace SINGULAR F->0 x_last 23.906451394847938 steps 1682; I207 dump has 4 conserve records, one equal
+[PASS] series_residual:p24_3e5: max N/sum|terms| of the series at 0.3 R 6.17e-32
+[PASS] node_residual:p24_3e5: max N/sum|terms| of the stepped states 6.33e-56
+[PASS] runs_agree:p24_3e5: (24, 3e5): Ap:pair Ar:pair Bp:pair Br:pair; spread of I 6.2e-08
+[PASS] state_on_n:p64_1e6: (64, 1e6): lane state N/sum|terms| 9.38e-33 (bound 1e-28), step 350
+[PASS] trace_matches:p64_1e6: (64, 1e6): trace SINGULAR F->0 x_last 63.95771561802178 steps 1483; I207 dump has 4 conserve records, one equal
+[PASS] series_residual:p64_1e6: max N/sum|terms| of the series at 0.3 R 9.48e-33
+[PASS] node_residual:p64_1e6: max N/sum|terms| of the stepped states 7.82e-57
+[PASS] runs_agree:p64_1e6: (64, 1e6): Ap:pair Ar:pair Bp:pair Br:pair; spread of I 6.5e-08
+[PASS] state_on_n:p128_m3e6: (128, -3e6): lane state N/sum|terms| 1.26e-32 (bound 1e-28), step 352
+[PASS] trace_matches:p128_m3e6: (128, -3e6): trace SINGULAR F->0 x_last 127.97423084850575 steps 1317; I207 dump has 4 conserve records, one equal
+[PASS] series_residual:p128_m3e6: max N/sum|terms| of the series at 0.3 R 1.28e-32
+[PASS] node_residual:p128_m3e6: max N/sum|terms| of the stepped states 2.32e-57
+[PASS] runs_agree:p128_m3e6: (128, -3e6): Ap:pair Ar:pair Bp:pair Br:pair; spread of I 6.4e-08
+[PASS] state_on_n:p2_3000: (2, 3000): lane state N/sum|terms| 1.58e-32 (bound 1e-28), step 270
+[PASS] trace_matches:p2_3000: (2, 3000): trace SINGULAR F->0 x_last 1.2014264172847886 steps 1275; I207 dump has 1 conserve records, one equal
+[PASS] series_residual:p2_3000: max N/sum|terms| of the series at 0.3 R 1.59e-32
+[PASS] node_residual:p2_3000: max N/sum|terms| of the stepped states 1.84e-52
+[PASS] runs_agree:p2_3000: (2, 3000): Ap:pair Ar:pair Bp:pair Br:pair; spread of I 7.0e-08
+[PASS] state_on_n:m2_m3000: (-2, -3000): lane state N/sum|terms| 1.58e-32 (bound 1e-28), step 270
+[PASS] trace_matches:m2_m3000: (-2, -3000): trace SINGULAR F->0 x_last 1.2014264172847886 steps 1275; I207 dump has 1 conserve records, one equal
+[PASS] mirror:m2_m3000: (-2, -3000): 737 of 737 traced steps have exactly the negated state of (2, 3000) at the same x
+[PASS] state_on_n:p1.5_1e4_dd: (1.5, 1e4) dd: lane state N/sum|terms| 3.70e-32 (bound 1e-28), step 355
+[PASS] trace_matches:p1.5_1e4_dd: (1.5, 1e4) dd: trace SINGULAR a3->0 x_last 1.1119510336298366 steps 382; I207 dump has 4 conserve records, one equal
+[PASS] series_residual:p1.5_1e4_dd: max N/sum|terms| of the series at 0.3 R 3.70e-32
+[PASS] node_residual:p1.5_1e4_dd: max N/sum|terms| of the stepped states 1.18e-56
+[PASS] runs_agree:p1.5_1e4_dd: (1.5, 1e4) dd: Ap:pair Ar:pair Bp:pair Br:pair; spread of I 4.4e-08
+[PASS] state_on_n:p1.5_1e4_qd: (1.5, 1e4) qd: lane state N/sum|terms| 4.20e-66 (bound 1e-58), step 369
+[PASS] trace_matches:p1.5_1e4_qd: (1.5, 1e4) qd: trace TINYSTEP stalled x_last 1.1119510336287368 steps 432; I207 dump has 1 conserve records, one equal
+[PASS] series_residual:p1.5_1e4_qd: max N/sum|terms| of the series at 0.3 R 7.23e-57
+[PASS] node_residual:p1.5_1e4_qd: max N/sum|terms| of the stepped states 3.04e-57
+[PASS] runs_agree:p1.5_1e4_qd: (1.5, 1e4) qd: Ap:pair Ar:pair Bp:pair Br:pair; spread of I 6.2e-08
+
+Table 1. The library's reading and the independent reading (x units; I is a spread over fits and fields, not a bound)
+point          lane start   lib Im s   run    verdict           I         e      R_min    ends  I/lib
+(2, 1e4)       dd     345 1.1480e-14    Ap       pair  1.1480e-14   1.6e-18  1.228e-14 crossed  1.000
+(2, 1e4)       dd     345 1.1480e-14    Ar       pair  1.1480e-14   1.6e-18  1.228e-14 crossed  1.000
+(2, 1e4)       dd     345 1.1480e-14    Bp       pair  1.1480e-14   3.5e-19  1.214e-14 crossed  1.000
+(2, 1e4)       dd     345 1.1480e-14    Br       pair  1.1480e-14   3.5e-19  1.214e-14 crossed  1.000
+(-2, -1e4)     dd     345 1.1480e-14    Ap       pair  1.1480e-14   1.6e-18  1.228e-14 crossed  1.000
+(-2, -1e4)     dd     345 1.1480e-14    Ar       pair  1.1480e-14   1.6e-18  1.228e-14 crossed  1.000
+(-2, -1e4)     dd     345 1.1480e-14    Bp       pair  1.1480e-14   3.5e-19  1.214e-14 crossed  1.000
+(-2, -1e4)     dd     345 1.1480e-14    Br       pair  1.1480e-14   3.5e-19  1.214e-14 crossed  1.000
+(4, 3e4)       dd     341 8.7282e-15    Ap       pair  8.7282e-15   1.2e-18  9.388e-15 crossed  1.000
+(4, 3e4)       dd     341 8.7282e-15    Ar       pair  8.7282e-15   1.2e-18  9.388e-15 crossed  1.000
+(4, 3e4)       dd     341 8.7282e-15    Bp       pair  8.7282e-15   2.7e-19  9.101e-15 crossed  1.000
+(4, 3e4)       dd     341 8.7282e-15    Br       pair  8.7282e-15   2.7e-19  9.101e-15 crossed  1.000
+(8, 1e5)       dd     341 9.1760e-15    Ap       pair  9.1765e-15   1.3e-18  9.663e-15 crossed  1.000
+(8, 1e5)       dd     341 9.1760e-15    Ar       pair  9.1765e-15   1.3e-18  9.663e-15 crossed  1.000
+(8, 1e5)       dd     341 9.1760e-15    Bp       pair  9.1765e-15   2.8e-19  9.529e-15 crossed  1.000
+(8, 1e5)       dd     341 9.1760e-15    Br       pair  9.1765e-15   2.8e-19  9.529e-15 crossed  1.000
+(128, -1e6)    dd     363 2.4509e-13    Ap       pair  2.4509e-13   3.4e-17  2.523e-13 crossed  1.000
+(128, -1e6)    dd     363 2.4509e-13    Ar       pair  2.4509e-13   3.4e-17  2.523e-13 crossed  1.000
+(128, -1e6)    dd     363 2.4509e-13    Bp       pair  2.4509e-13   7.5e-18  2.502e-13 crossed  1.000
+(128, -1e6)    dd     363 2.4509e-13    Br       pair  2.4509e-13   7.5e-18  2.502e-13 crossed  1.000
+(5, 3e4)       dd     333 8.6217e-14    Ap       pair  8.6217e-14   1.2e-17  9.124e-14 crossed  1.000
+(5, 3e4)       dd     333 8.6217e-14    Ar       pair  8.6217e-14   1.2e-17  9.124e-14 crossed  1.000
+(5, 3e4)       dd     333 8.6217e-14    Bp       pair  8.6217e-14   2.6e-18  8.965e-14 crossed  1.000
+(5, 3e4)       dd     333 8.6217e-14    Br       pair  8.6217e-14   2.6e-18  8.965e-14 crossed  1.000
+(12, 1e5)      dd     326 6.2292e-13    Ap       pair  6.2292e-13   8.4e-17  6.595e-13 crossed  1.000
+(12, 1e5)      dd     326 6.2292e-13    Ar       pair  6.2292e-13   8.4e-17  6.595e-13 crossed  1.000
+(12, 1e5)      dd     326 6.2292e-13    Bp       pair  6.2292e-13   1.9e-17  6.507e-13 crossed  1.000
+(12, 1e5)      dd     326 6.2292e-13    Br       pair  6.2292e-13   1.9e-17  6.507e-13 crossed  1.000
+(24, 3e5)      dd     322 9.5456e-13    Ap       pair  9.5457e-13   1.3e-16  9.924e-13 crossed  1.000
+(24, 3e5)      dd     322 9.5456e-13    Ar       pair  9.5457e-13   1.3e-16  9.924e-13 crossed  1.000
+(24, 3e5)      dd     322 9.5456e-13    Bp       pair  9.5456e-13   2.9e-17  9.908e-13 crossed  1.000
+(24, 3e5)      dd     322 9.5456e-13    Br       pair  9.5456e-13   2.9e-17  9.908e-13 crossed  1.000
+(64, 1e6)      dd     350 8.8918e-13    Ap       pair  8.8918e-13   1.2e-16  9.302e-13 crossed  1.000
+(64, 1e6)      dd     350 8.8918e-13    Ar       pair  8.8918e-13   1.2e-16  9.302e-13 crossed  1.000
+(64, 1e6)      dd     350 8.8918e-13    Bp       pair  8.8918e-13   2.7e-17  9.155e-13 crossed  1.000
+(64, 1e6)      dd     350 8.8918e-13    Br       pair  8.8918e-13   2.7e-17  9.155e-13 crossed  1.000
+(128, -3e6)    dd     352 1.0578e-12    Ap       pair  1.0578e-12   1.5e-16  1.085e-12 crossed  1.000
+(128, -3e6)    dd     352 1.0578e-12    Ar       pair  1.0578e-12   1.5e-16  1.085e-12 crossed  1.000
+(128, -3e6)    dd     352 1.0578e-12    Bp       pair  1.0578e-12   3.3e-17  1.078e-12 crossed  1.000
+(128, -3e6)    dd     352 1.0578e-12    Br       pair  1.0578e-12   3.3e-17  1.078e-12 crossed  1.000
+(2, 3000)      dd     270 1.7651e-11    Ap       pair  1.7651e-11   2.4e-15  1.926e-11 crossed  1.000
+(2, 3000)      dd     270 1.7651e-11    Ar       pair  1.7651e-11   2.4e-15  1.926e-11 crossed  1.000
+(2, 3000)      dd     270 1.7651e-11    Bp       pair  1.7651e-11   5.4e-16  1.844e-11 crossed  1.000
+(2, 3000)      dd     270 1.7651e-11    Br       pair  1.7651e-11   5.4e-16  1.844e-11 crossed  1.000
+(1.5, 1e4) dd  dd     355 2.3162e-15    Ap       pair  2.3162e-15   3.1e-19  2.490e-15 crossed  1.000
+(1.5, 1e4) dd  dd     355 2.3162e-15    Ar       pair  2.3162e-15   3.1e-19  2.490e-15 crossed  1.000
+(1.5, 1e4) dd  dd     355 2.3162e-15    Bp       pair  2.3162e-15   7.0e-20  2.427e-15 crossed  1.000
+(1.5, 1e4) dd  dd     355 2.3162e-15    Br       pair  2.3162e-15   7.0e-20  2.427e-15 crossed  1.000
+(1.5, 1e4) qd  qd     369 2.3162e-15    Ap       pair  2.3162e-15   3.1e-19  2.500e-15 crossed  1.000
+(1.5, 1e4) qd  qd     369 2.3162e-15    Ar       pair  2.3162e-15   3.1e-19  2.500e-15 crossed  1.000
+(1.5, 1e4) qd  qd     369 2.3162e-15    Bp       pair  2.3162e-15   7.0e-20  2.432e-15 crossed  1.000
+(1.5, 1e4) qd  qd     369 2.3162e-15    Br       pair  2.3162e-15   7.0e-20  2.432e-15 crossed  1.000
+
+Table 2. The verdict of each point
+point             verdict    median I  spread    library  I/lib vs library  alpha F,F1,F2 (A project)  x* own - lib circle d/I
+(2, 1e4)             pair  1.1480e-14 6.6e-08 1.1480e-14  1.000     agrees    2.500, 1.500, 0.500     -1.06e-16      1.008
+(-2, -1e4)           pair  1.1480e-14 6.6e-08 1.1480e-14  1.000     agrees    2.500, 1.500, 0.500     -1.06e-16      1.008
+(4, 3e4)             pair  8.7282e-15 7.0e-08 8.7282e-15  1.000     agrees    2.500, 1.500, 0.500      2.06e-16      1.007
+(8, 1e5)             pair  9.1765e-15 7.6e-08 9.1760e-15  1.000     agrees    2.500, 1.500, 0.500     -4.04e-16      1.004
+(128, -1e6)          pair  2.4509e-13 4.9e-08 2.4509e-13  1.000     agrees    2.500, 1.500, 0.500      1.79e-15      1.008
+(5, 3e4)             pair  8.6217e-14 6.6e-08 8.6217e-14  1.000     agrees    2.500, 1.500, 0.500     -5.55e-16      1.003
+(12, 1e5)            pair  6.2292e-13 6.7e-08 6.2292e-13  1.000     agrees    2.500, 1.500, 0.500     -1.06e-15      1.004
+(24, 3e5)            pair  9.5457e-13 6.2e-08 9.5456e-13  1.000     agrees    2.500, 1.500, 0.500     -9.29e-16      1.009
+(64, 1e6)            pair  8.8918e-13 6.5e-08 8.8918e-13  1.000     agrees    2.500, 1.500, 0.500     -3.74e-16      1.007
+(128, -3e6)          pair  1.0578e-12 6.4e-08 1.0578e-12  1.000     agrees    2.500, 1.500, 0.500     -1.13e-15      1.007
+(2, 3000)            pair  1.7651e-11 7.0e-08 1.7651e-11  1.000     agrees    2.500, 1.500, 0.500      6.67e-17      1.005
+(1.5, 1e4) dd        pair  2.3162e-15 4.4e-08 2.3162e-15  1.000     agrees    2.500, 1.500, 0.500     -1.29e-16      1.009
+(1.5, 1e4) qd        pair  2.3162e-15 6.2e-08 2.3162e-15  1.000     agrees    2.500, 1.500, 0.500     -1.29e-16      1.006
+
+Table 3. The state scan: F x (1 + eps), run A, project (verdict, I)
+point                   1e-32         -1e-32          1e-26         -1e-26          1e-20         -1e-20          1e-15         -1e-15          1e-12         -1e-12           1e-9          -1e-9
+(2, 1e4)       pair 1.148e-14 pair 1.148e-14 pair 1.148e-14 pair 1.148e-14 pair 1.148e-14 pair 1.148e-14 pair 1.148e-14 pair 1.148e-14 pair 1.034e-14 pair 1.266e-14 real -3.580e-25 pair 6.065e-12
+(-2, -1e4)     pair 1.148e-14 pair 1.148e-14 pair 1.148e-14 pair 1.148e-14 pair 1.148e-14 pair 1.148e-14 pair 1.148e-14 pair 1.148e-14 pair 1.034e-14 pair 1.266e-14 real -3.580e-25 pair 6.065e-12
+(4, 3e4)       pair 8.728e-15 pair 8.728e-15 pair 8.728e-15 pair 8.728e-15 pair 8.728e-15 pair 8.728e-15 pair 8.727e-15 pair 8.729e-15 pair 7.838e-15 pair 9.668e-15 real 8.726e-29 pair 1.337e-11
+(8, 1e5)       pair 9.176e-15 pair 9.176e-15 pair 9.176e-15 pair 9.176e-15 pair 9.176e-15 pair 9.176e-15 pair 9.175e-15 pair 9.178e-15 pair 7.589e-15 pair 1.093e-14 real 8.905e-29 pair 4.877e-11
+(128, -1e6)    pair 2.451e-13 pair 2.451e-13 pair 2.451e-13 pair 2.451e-13 pair 2.451e-13 pair 2.451e-13 pair 2.448e-13 pair 2.454e-13 real -5.529e-24 pair 6.850e-13 real -2.305e-22 pair 1.662e-08
+(5, 3e4)       pair 8.622e-14 pair 8.622e-14 pair 8.622e-14 pair 8.622e-14 pair 8.622e-14 pair 8.622e-14 pair 8.621e-14 pair 8.622e-14 pair 8.139e-14 pair 9.115e-14 real 9.147e-28 pair 2.529e-11
+(12, 1e5)      pair 6.229e-13 pair 6.229e-13 pair 6.229e-13 pair 6.229e-13 pair 6.229e-13 pair 6.229e-13 pair 6.229e-13 pair 6.230e-13 pair 5.941e-13 pair 6.522e-13 real -3.354e-20 pair 1.394e-10
+(24, 3e5)      pair 9.546e-13 pair 9.546e-13 pair 9.546e-13 pair 9.546e-13 pair 9.546e-13 pair 9.546e-13 pair 9.545e-13 pair 9.546e-13 pair 9.106e-13 pair 9.996e-13 real -2.699e-21 pair 4.029e-10
+(64, 1e6)      pair 8.892e-13 pair 8.892e-13 pair 8.892e-13 pair 8.892e-13 pair 8.892e-13 pair 8.892e-13 pair 8.890e-13 pair 8.893e-13 pair 7.301e-13 pair 1.065e-12 real -1.016e-21 pair 3.505e-09
+(128, -3e6)    pair 1.058e-12 pair 1.058e-12 pair 1.058e-12 pair 1.058e-12 pair 1.058e-12 pair 1.058e-12 pair 1.057e-12 pair 1.058e-12 pair 6.749e-13 pair 1.531e-12 real -1.101e-21 pair 1.516e-08
+(2, 3000)      pair 1.765e-11 pair 1.765e-11 pair 1.765e-11 pair 1.765e-11 pair 1.765e-11 pair 1.765e-11 pair 1.765e-11 pair 1.765e-11 pair 1.765e-11 pair 1.766e-11 pair 1.369e-11 pair 2.218e-11
+(1.5, 1e4) dd  pair 2.316e-15 pair 2.316e-15 pair 2.316e-15 pair 2.316e-15 pair 2.316e-15 pair 2.316e-15 pair 2.316e-15 pair 2.317e-15 pair 1.750e-15 pair 2.931e-15 pair 1.887e-02 pair 4.875e-12
+(1.5, 1e4) qd  pair 2.316e-15 pair 2.316e-15 pair 2.316e-15 pair 2.316e-15 pair 2.316e-15 pair 2.316e-15 pair 2.314e-15 pair 2.319e-15 pair 1.887e-02 pair 4.270e-15 pair 1.887e-02 pair 5.685e-12
+
+Table 4. The library's reference reading, from the LOC lines of the traced scans
+point          lane first any Pair first all 3 plateau  Im s median               [min, max]         x* (library)
+(2, 1e4)       dd              345         370      44   1.1480e-14 [1.107e-14, 1.156e-14]   1.7238817791851504
+(-2, -1e4)     dd              345         370      44   1.1480e-14 [1.107e-14, 1.156e-14]   1.7238817791851504
+(4, 3e4)       dd              341         376      33   8.7282e-15 [8.657e-15, 8.778e-15]   3.8646512926837553
+(8, 1e5)       dd              341         375      29   9.1760e-15 [8.978e-15, 9.207e-15]   7.9287749633252265
+(128, -1e6)    dd              363         383      31   2.4509e-13 [2.426e-13, 2.452e-13]   127.98661664590207
+(5, 3e4)       dd              333         358      56   8.6217e-14 [8.515e-14, 8.623e-14]    4.887360434025209
+(12, 1e5)      dd              326         346      57   6.2292e-13 [6.174e-13, 6.232e-13]   11.943295211596473
+(24, 3e5)      dd              322         344      58   9.5456e-13 [9.446e-13, 9.551e-13]   23.964197593026206
+(64, 1e6)      dd              350         369      59   8.8918e-13 [8.789e-13, 8.896e-13]   63.979395568006076
+(128, -3e6)    dd              352         371      58   1.0578e-12 [1.052e-12, 1.059e-12]   127.98507168821324
+(2, 3000)      dd              270         292      59   1.7651e-11 [1.746e-11, 1.766e-11]   1.7085396460248556
+(-2, -3000)    dd              270         292      59   1.7651e-11 [1.746e-11, 1.766e-11]   1.7085396460248556
+(1.5, 1e4) dd  dd              355        None       0   2.0794e-15 [1.879e-15, 2.208e-15]   1.1119510336287273
+(1.5, 1e4) qd  qd              369         385      48   2.3162e-15 [2.234e-15, 2.316e-15]   1.1119510336287273
+
+104 checks, 0 failed []; 2295 s
+
+13 controls: each in its own process, 2 at a time; the declared failing set against the measured one
+[PASS] control im-zero (the reader sets Im z_b := 0 (the control: a planted pair read as real)): 4 checks fail ['plants_classified:pair1e-11', 'plants_classified:pair1e-13', 'plants_classified:pair1e-15', 'plants_classified:pair1e-9']; declared and not failing []; failing and not declared []; 240 s
+[PASS] control h-zero (the reading centre on the real axis (h = 0)): 4 checks fail ['plants_classified:pair1e-11', 'plants_classified:pair1e-13', 'plants_classified:pair1e-15', 'plants_classified:pair1e-9']; declared and not failing []; failing and not declared []; 333 s
+[PASS] control q-scale (the pair table has delta^2 x 1.21 and its start state is on that root; the truth stays delta): 8 checks fail ['plants_circle:pair1e-11', 'plants_circle:pair1e-13', 'plants_circle:pair1e-15', 'plants_circle:pair1e-9', 'plants_location:pair1e-11', 'plants_location:pair1e-13', 'plants_location:pair1e-15', 'plants_location:pair1e-9']; declared and not failing []; failing and not declared []; 200 s
+[PASS] control k-small (K = 20): 8 checks fail ['plants_classified:pair1e-11', 'plants_classified:pair1e-13', 'plants_classified:pair1e-15', 'plants_classified:pair1e-9', 'plants_location:pair1e-11', 'plants_location:pair1e-13', 'plants_location:pair1e-15', 'plants_location:pair1e-9']; declared and not failing []; failing and not declared []; 5 s
+[PASS] control circle-b1 (the circle reading takes the radius constant b = 1): 4 checks fail ['plants_circle:pair1e-11', 'plants_circle:pair1e-13', 'plants_circle:pair1e-15', 'plants_circle:pair1e-9']; declared and not failing []; failing and not declared []; 194 s
+[PASS] control ratio-big (ladder ratio 0.9): 2 checks fail ['node_residual:pair1e-9', 'plants_location:pair1e-9']; declared and not failing []; failing and not declared []; 15 s
+[PASS] control gen-off (dN/dF'' x 1.001 in the series generator): 1 checks fail ['series_residual:pair1e-9']; declared and not failing []; failing and not declared []; 32 s
+[PASS] control plant-state (the pair plant's start state uses 1.1 delta in its root): 1 checks fail ['plants_exact:pair1e-9']; declared and not failing []; failing and not declared []; 35 s
+[PASS] control n-sign (the coefficient of F F''^3 eta^2 (-2 -> +2) in the typed real table): 15 checks fail ['n_terms:N', 'state_on_n:m2_1e4', 'state_on_n:m2_m3000', 'state_on_n:p1.5_1e4_dd', 'state_on_n:p1.5_1e4_qd', 'state_on_n:p128_m1e6', 'state_on_n:p128_m3e6', 'state_on_n:p12_1e5', 'state_on_n:p24_3e5', 'state_on_n:p2_1e4', 'state_on_n:p2_3000', 'state_on_n:p4_3e4']...; declared and not failing []; failing and not declared []; 1 s
+[PASS] control n-coef (the same coefficient x (1 + 1e-6)): 2 checks fail ['n_terms:N', 'state_on_n:p2_1e4']; declared and not failing []; failing and not declared []; 0 s
+[PASS] control mirror-sign (the mirror points' F'' read with its sign flipped): 3 checks fail ['mirror:m2_1e4', 'mirror:m2_m3000', 'state_on_n:m2_1e4']; declared and not failing []; failing and not declared []; 1 s
+[PASS] control trace-swap (each trace compared with the I207 dump of (4, 3e4)): 13 checks fail ['trace_matches:m2_1e4', 'trace_matches:m2_m3000', 'trace_matches:p1.5_1e4_dd', 'trace_matches:p1.5_1e4_qd', 'trace_matches:p128_m1e6', 'trace_matches:p128_m3e6', 'trace_matches:p12_1e5', 'trace_matches:p24_3e5', 'trace_matches:p2_1e4', 'trace_matches:p2_3000', 'trace_matches:p5_3e4', 'trace_matches:p64_1e6']...; declared and not failing []; failing and not declared []; 1 s
+[PASS] control runs-state (run B starts from F x (1 + 1e-9)): 1 checks fail ['runs_agree:p2_1e4']; declared and not failing []; failing and not declared []; 154 s
+13 of 13 controls fire on target
