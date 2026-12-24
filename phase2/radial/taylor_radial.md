@@ -933,13 +933,12 @@ graph, `graphs/s3q_rnorm.svg`).
   the shooting is therefore its normalization radius (M, P_c) and, for Z_c, the BVP's floor; not rs over 3e-9 to 1e-7, and not
   r_class over 130 to 190. rs = 1e-9 is not tried: at order 30 the plan's step underflows (A10).
 
-Rerun, from `negative-mass-raw/I234-dh610` (the venv python needs `-I` only where it imports no module of the folder):
-`~/Source/negative-mass-venv314/bin/python -I bvp_floor.py` (B1, A22), `python3 series_p1p2.py` (P1, P2),
-`cd graphs && python3 s3q_rnorm.py` (the table and `s3q_rnorm.svg`).
+Rerun, from `negative-mass-raw/I234-dh610`: `~/Source/negative-mass-venv314/bin/python -I bvp_floor.py` (B1, A22),
+`python3 series_p1p2.py` (P1, P2), `cd graphs && python3 s3q_rnorm.py` (the table and `s3q_rnorm.svg`).
 
 ### 12.12 Open items, raw data, recommended tasks
 
-**Raw data.** `negative-mass-raw/I234-dh610`, commit 306f25bc4 (merged into main by the pull that pushed it). `README.md` holds
+**Raw data.** `negative-mass-raw/I234-dh610`, commit 306f25bc4 (on main in the merge 0b3f752f9). `README.md` holds
 amendments A1 to A25, one for every deviation from 12.2 to 12.7 and every post hoc diagnosis; `commit.txt` names the crate (197d08e)
 and the driver (87c5ee3); the binary is `taylor_radial.197d08e.native`, built with `-C target-cpu=native`.
 
