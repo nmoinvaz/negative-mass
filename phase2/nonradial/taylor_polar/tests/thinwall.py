@@ -1,0 +1,342 @@
+#!/usr/bin/env python3
+"""thinwall.py CMD ...: the checks of "Thin-wall stars (#355)" (phase2/nonradial/taylor_polar.md) for #6's five stars and the weak-field star.
+
+Written after the design (taylor_polar.md, DESIGN.md of the raw folder) and before the runs of record. Every command writes its files into --out
+(`OUT/<spec>/...`) and prints one line; the verdicts are made by `verdict` from those files, with the bars of the design. A spec is a1.10, a1.15,
+a1.20, a1.25, a1.30 (#6's stars, `I6-mac/stars/follow.jsonl`) or weak (omega = 0.7603, the crate's defaults).
+
+  star SPEC --bin B [--mutate M]     `star starlane=qd` with the star's arguments: STAR/REACH input. weak: `star` with the defaults.
+  steps SPEC --bin B                 `starsteps rend=62` of the star (quad-double lane for the compact stars) and, for the compact stars, the
+                                     double-double lane on the same pc and zc (REACH: its departure radius)
+  scipy SPEC                         scipy's PolarProblem on the BVP star at tolerance 1e-10 (T10): r_m, M, phi_c, D at the gammas (Y, STORED)
+  crate SPEC --bin B [--mutate M]    `d lane=dd l=2 gammas=1,10,100` on the star at the r_m of `scipy`
+  xscipy SPEC [--eta --tau]          scipy's DriftProblem on the crate's star (`steps`): D at the gammas, eta and tau (X)
+  miss SPEC --bin B --mutate M       `star starlane=qd` with a bracket mutation: must exit 101 with the bracket panic (MISS)
+  verdict --out OUT [--specs ...]    the tables and the exit code (1 when a check fails)
+
+Exit 0 when the command did its job, 1 when its check fails, 2 on usage. Python: ~/Source/negative-mass-venv314/bin/python.
+"""
+import argparse
+import json
+import math
+import os
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+NR = os.path.abspath(os.path.join(HERE, "..", ".."))
+RAW6 = os.environ.get("RAW6", os.path.expanduser("~/Source/negative-mass-raw/I6-mac"))
+SNAP = os.path.join(RAW6, "stars", "snap")
+sys.path.insert(0, NR)
+
+COMPACT = ["a1.10", "a1.15", "a1.20", "a1.25", "a1.30"]
+GAMMAS = [1.0, 10.0, 100.0]
+LAM, MU = 10240, "21845333.333333332"
+STAR_BAR = 1e-7
+AGREE_BAR = 1e-8
+Y_BAR = 1e-8
+STORED_BAR = 1e-8
+REND = 62.0
+# the design's table: omega, zguess, rnorm, rclass, BVP phi_c, BVP M
+TABLE = {
+    "a1.10": (0.43125267717778815, 0.8264462809917354, 50.23033886100045, 66.85578928937866, 0.019016636544975516, -0.9503982753067494),
+    "a1.15": (0.4228383219690106, 0.7561436672967865, 55.19501414925024, 71.74755767255883, 0.01892763518283, -1.9321614861877305),
+    "a1.20": (0.422998999631687, 0.6944444444444444, 59.66318497418941, 76.21709836310188, 0.01887368658437337, -3.1925472726169937),
+    "a1.25": (0.4269071267868463, 0.64, 63.771557498494616, 80.35905619103708, 0.018835489563460088, -4.717834972055361),
+    "a1.30": (0.4328271212979357, 0.5917159763313609, 67.65203419733598, 84.29139483402705, 0.018806099642715807, -6.501539990528183),
+}
+
+
+def alpha0(spec):
+    return float(spec[1:])
+
+
+def follow_rows():
+    rows = [json.loads(x) for x in open(os.path.join(RAW6, "stars", "follow.jsonl"))]
+    return [r for r in rows if r.get("target")]
+
+
+def star_args(spec):
+    """the crate arguments of a star, derived from follow.jsonl and checked against the design's table"""
+    if spec == "weak":
+        return []
+    i = COMPACT.index(spec)
+    r = follow_rows()[i]
+    assert abs(r["alpha_c"] - alpha0(spec)) < 1e-12, (spec, r["alpha_c"])
+    k = math.sqrt(1.0 - r["w"] ** 2)
+    got = (r["w"], 1.0 / alpha0(spec) ** 2, r["rs"] + 25.0 / k, r["rs"] + 40.0 / k, r["phic"], r["M"])
+    for g, t in zip(got, TABLE[spec]):
+        assert abs(g - t) <= 1e-12 * max(1.0, abs(t)), (spec, got, TABLE[spec])
+    w, zg, rn, rc = TABLE[spec][:4]
+    return [f"omega={w!r}", f"zguess={zg!r}", f"rnorm={rn!r}", f"rclass={rc!r}", "eps=-1", f"lam={LAM}", f"mu={MU}"]
+
+
+def lane_args(spec):
+    return [] if spec == "weak" else ["starlane=qd"]
+
+
+def odir(out, spec):
+    d = os.path.join(out, spec)
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def run(args, outfile, errfile, mutate=None, timeout=None):
+    """runs the crate, nice 19, one thread; writes stdout and stderr; returns (exit code, seconds)"""
+    if mutate:
+        args = args + [f"mutate={mutate}"]
+    env = dict(os.environ, OMP_NUM_THREADS="1", RAYON_NUM_THREADS="1")
+    t = time.time()
+    with open(outfile, "w") as fo, open(errfile, "w") as fe:
+        rc = subprocess.run(["nice", "-n", "19"] + args, stdout=fo, stderr=fe, env=env, timeout=timeout).returncode
+    sec = time.time() - t
+    with open(errfile, "a") as fe:
+        fe.write(f"exit {rc} seconds {sec:.1f}\n")
+    return rc, sec
+
+
+def jlines(path):
+    return [json.loads(x) for x in open(path) if x.startswith("{")]
+
+
+def say(spec, what, rc=None, sec=None, extra=""):
+    print(f"{spec} {what}" + (f" exit {rc} seconds {sec:.1f}" if rc is not None else "") + (f" {extra}" if extra else ""), flush=True)
+
+
+def cmd_star(a):
+    d = odir(a.out, a.spec)
+    tag = "star" + (f"_mut_{a.mutate}" if a.mutate else "")
+    rc, sec = run([a.bin, "star"] + star_args(a.spec) + lane_args(a.spec), os.path.join(d, tag + ".json"), os.path.join(d, tag + ".err"), a.mutate)
+    say(a.spec, tag, rc, sec)
+    return 0 if rc == 0 else 1
+
+
+def read_star(spec, out):
+    s = jlines(os.path.join(out, spec, "star.json"))[0]
+    return s
+
+
+def star_cli(spec, out):
+    s = read_star(spec, out)
+    return [f"pc={s['pc']}", f"zc={s['zc']}"] + star_args(spec) + lane_args(spec)
+
+
+def cmd_steps(a):
+    d = odir(a.out, a.spec)
+    cli = star_cli(a.spec, a.out)
+    rc, sec = run([a.bin, "starsteps", f"rend={REND}"] + cli, os.path.join(d, "steps.jsonl"), os.path.join(d, "steps.err"))
+    head = jlines(os.path.join(d, "steps.jsonl"))[0] if rc == 0 else {}
+    say(a.spec, "steps", rc, sec, f"steps {head.get('steps')} r_end {head.get('r_end')}")
+    bad = rc != 0 or head.get("r_end", 0) < REND
+    if a.spec != "weak":
+        cli_dd = [c for c in cli if not c.startswith("starlane=")]
+        rc2, sec2 = run([a.bin, "starsteps", f"rend={REND}"] + cli_dd, os.path.join(d, "steps_dd.jsonl"), os.path.join(d, "steps_dd.err"))
+        err = open(os.path.join(d, "steps_dd.err")).read()
+        dep = None
+        for ln in err.splitlines():
+            if "left the decaying solution" in ln and " by r = " in ln:
+                dep = float(ln.split(" by r = ")[1].split(" ")[0])
+        say(a.spec, "steps_dd", rc2, sec2, f"departure r = {dep}")
+        json.dump(dict(exit=rc2, departure=dep), open(os.path.join(d, "steps_dd.json"), "w"))
+    return 1 if bad else 0
+
+
+def load_scipy_modules():
+    import compact_polar as CP
+    return CP
+
+
+def cmd_scipy(a):
+    CP = load_scipy_modules()
+    d = odir(a.out, a.spec)
+    st, ac = CP.make_star(a.spec, 1e-10)
+    P = CP.problem(st, 2, rtol=CP.RTOL, phi_cut=CP.PHICUT)
+    row = dict(spec=a.spec, rm=P.rm, M=st.M, phic=st.phic, w=st.w, alpha_c=ac, Mext=P.Mext, R=st.R, D={})
+    for g in GAMMAS:
+        t = time.time()
+        row["D"][repr(g)] = float(P.D(g))
+        say(a.spec, f"scipy_Y gamma {g:g}", None, None, f"D {row['D'][repr(g)]!r} [{time.time() - t:.0f}s]")
+    json.dump(row, open(os.path.join(d, "scipy_y.json"), "w"), indent=1)
+    return 0
+
+
+def cmd_crate(a):
+    d = odir(a.out, a.spec)
+    rm = json.load(open(os.path.join(d, "scipy_y.json")))["rm"]
+    tag = "crate_d" + (f"_mut_{a.mutate}" if a.mutate else "")
+    gam = ",".join(f"{g:g}" for g in GAMMAS)
+    rc, sec = run([a.bin, "d", "lane=dd", "l=2", f"rm={rm!r}", f"gammas={gam}"] + star_cli(a.spec, a.out), os.path.join(d, tag + ".jsonl"), os.path.join(d, tag + ".err"), a.mutate)
+    say(a.spec, tag, rc, sec, f"r_m {rm!r}")
+    return 0 if rc == 0 else 1
+
+
+def cmd_xscipy(a):
+    CP = load_scipy_modules()
+    import taylor_drift as TD
+    d = odir(a.out, a.spec)
+    ys = json.load(open(os.path.join(d, "scipy_y.json")))
+    w = ys["w"]
+    star = TD.CrateStar(os.path.join(d, "steps.jsonl"), w=w, eps=-1.0, R=REND)
+    DP = TD.make_problem_class()
+
+    def mk(**kw):
+        base = dict(rtol=1e-10, phi_cut=1e-9, atol=1e-14, extra_chunks=0, vac_scalar=False, noise_ulp=0.0, noise_seed=0, noise_row=0.0)
+        base.update(kw)
+        return DP(star, 2, rm=ys["rm"], **base)
+
+    res = dict(spec=a.spec, rm=ys["rm"], D={}, eta={}, tau={}, D_rtol12={}, D_extra1={})
+    P0 = mk()
+    res["Mext"] = P0.Mext
+    for g in GAMMAS:
+        t = time.time()
+        res["D"][repr(g)] = float(P0.D(g))
+        say(a.spec, f"scipy_X gamma {g:g}", None, None, f"D {res['D'][repr(g)]!r} [{time.time() - t:.0f}s]")
+        json.dump(res, open(os.path.join(d, "scipy_x.json"), "w"), indent=1)
+        if a.eta:
+            e1 = float(mk(extra_chunks=1).D(g))
+            res["D_extra1"][repr(g)] = e1
+            res["eta"][repr(g)] = abs(e1 / res["D"][repr(g)] - 1)
+        if a.tau:
+            t12 = float(mk(rtol=1e-12).D(g))
+            res["D_rtol12"][repr(g)] = t12
+            res["tau"][repr(g)] = abs(t12 / res["D"][repr(g)] - 1)
+        json.dump(res, open(os.path.join(d, "scipy_x.json"), "w"), indent=1)
+        say(a.spec, f"scipy_X gamma {g:g} eta/tau", None, None, f"{res['eta'].get(repr(g))} {res['tau'].get(repr(g))} [{time.time() - t:.0f}s]")
+    return 0
+
+
+def cmd_miss(a):
+    d = odir(a.out, a.spec)
+    tag = f"miss_{a.mutate}"
+    rc, sec = run([a.bin, "star"] + star_args(a.spec) + lane_args(a.spec), os.path.join(d, tag + ".json"), os.path.join(d, tag + ".err"), a.mutate, timeout=a.timeout)
+    err = open(os.path.join(d, tag + ".err")).read()
+    printed = bool(open(os.path.join(d, tag + ".json")).read().strip())
+    ok = rc == 101 and "no bracket of the central amplitude" in err and not printed
+    say(a.spec, tag, rc, sec, "MISS " + ("fires (error, no star printed)" if ok else "DOES NOT FIRE"))
+    return 0 if ok else 1
+
+
+def rel(a, b):
+    return abs(a / b - 1.0)
+
+
+def verdict(out, specs):
+    ok = True
+    lines = []
+
+    def P(s=""):
+        lines.append(s)
+        print(s, flush=True)
+
+    P("STAR: alpha_c, phi_c, M_ext against alpha_0, the BVP phi_c and the BVP M (bar %.0e)" % STAR_BAR)
+    P("| star | iters | alpha_c/alpha_0 - 1 | phi_c/phi_c(BVP) - 1 | M_ext/M(BVP) - 1 | verdict |")
+    P("|---|---|---|---|---|---|")
+    for spec in specs:
+        if spec == "weak":
+            continue
+        try:
+            s = read_star(spec, out)
+            c = [x for x in jlines(os.path.join(out, spec, "crate_d.jsonl")) if x.get("cmd") == "setup"][0]
+        except Exception as e:
+            P(f"| {spec} | missing: {e} | | | | FAIL |")
+            ok = False
+            continue
+        w, zg, rn, rc, phic, M = TABLE[spec]
+        e1, e2, e3 = rel(s["alpha_c"], alpha0(spec)), rel(s["phic"], phic), rel(float(c["mext"]), M)
+        good = max(e1, e2, e3) <= STAR_BAR
+        ok &= good
+        P(f"| {spec} | {s['secant_iters']} | {e1:.2e} | {e2:.2e} | {e3:.2e} | {'PASS' if good else 'FAIL'} |")
+    P()
+    P("REACH: quad-double star to r = %g; the double-double lane on the same pc, zc" % REND)
+    P("| star | qd steps | qd r_end | dd lane exit | dd departure r | r_m + 1 | verdict |")
+    P("|---|---|---|---|---|---|---|")
+    for spec in specs:
+        if spec == "weak":
+            continue
+        try:
+            h = jlines(os.path.join(out, spec, "steps.jsonl"))[0]
+            dd = json.load(open(os.path.join(out, spec, "steps_dd.json")))
+            rm = json.load(open(os.path.join(out, spec, "scipy_y.json")))["rm"]
+        except Exception as e:
+            P(f"| {spec} | missing: {e} | | | | | FAIL |")
+            ok = False
+            continue
+        good = h["r_end"] >= REND
+        if spec == "a1.30":
+            good &= dd["exit"] != 0 and dd["departure"] is not None and dd["departure"] < rm + 1
+        ok &= good
+        P(f"| {spec} | {h['steps']} | {h['r_end']:g} | {dd['exit']} | {dd['departure']} | {rm + 1:.2f} | {'PASS' if good else 'FAIL'} |")
+    P()
+    P("X and Y: D(gamma), l = 2. gap_X = D_scipy(crate star)/D_crate - 1; gap_Y = D_scipy(T10 BVP star)/D_crate - 1; star gap = D_scipy(T10)/D_scipy(crate star) - 1.")
+    P("AGREE: |gap_X| <= %.0e. FLOOR: |gap_X| <= 3 max(eta, tau). Y: |gap_Y| <= %.0e." % (AGREE_BAR, Y_BAR))
+    P("| star | gamma | D crate | D scipy (crate star) | D scipy (T10) | gap_X | eta | tau | X | gap_Y | star gap | Y |")
+    P("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for spec in specs:
+        try:
+            dcr = {g: float(x["d"]) for x in jlines(os.path.join(out, spec, "crate_d.jsonl")) if x.get("cmd") == "d" for g in [x["gamma"]]}
+            sx = json.load(open(os.path.join(out, spec, "scipy_x.json")))
+            sy = json.load(open(os.path.join(out, spec, "scipy_y.json")))
+        except Exception as e:
+            P(f"| {spec} | missing: {e} |")
+            ok = False
+            continue
+        for g in GAMMAS:
+            k = repr(g)
+            dc, dx, dy = dcr[g], sx["D"][k], sy["D"][k]
+            gx, gy, gs = rel(dx, dc), rel(dy, dc), rel(dy, dx)
+            eta, tau = sx["eta"].get(k), sx["tau"].get(k)
+            floor = 3.0 * max(eta or 0.0, tau or 0.0)
+            xs = "AGREE" if gx <= AGREE_BAR else ("FLOOR" if eta is not None and tau is not None and gx <= floor else "FAIL")
+            ys = "PASS" if gy <= Y_BAR else "FAIL"
+            ok &= xs != "FAIL" and ys == "PASS"
+            fe = "" if eta is None else f"{eta:.1e}"
+            ft = "" if tau is None else f"{tau:.1e}"
+            P(f"| {spec} | {g:g} | {dc:.12e} | {dx:.12e} | {dy:.12e} | {gx:.2e} | {fe} | {ft} | {xs} | {gy:.2e} | {gs:.2e} | {ys} |")
+    P()
+    P("STORED: scipy's D on the T10 star of this run against `I6-mac/data/dcmp_<spec>.json` (D_T10), bar %.0e" % STORED_BAR)
+    P("| star | gamma | D now | D stored | relative gap | verdict |")
+    P("|---|---|---|---|---|---|")
+    for spec in specs:
+        path = os.path.join(RAW6, "data", f"dcmp_{spec}.json")
+        if not os.path.exists(path):
+            continue
+        st = {r["gamma"]: r["D_T10"] for r in json.load(open(path))["rows"]}
+        sy = json.load(open(os.path.join(out, spec, "scipy_y.json")))
+        for g in GAMMAS:
+            gap = rel(sy["D"][repr(g)], st[g])
+            good = gap <= STORED_BAR
+            ok &= good
+            P(f"| {spec} | {g:g} | {sy['D'][repr(g)]:.12e} | {st[g]:.12e} | {gap:.2e} | {'PASS' if good else 'FAIL'} |")
+    P()
+    open(os.path.join(out, "verdict.md"), "w").write("\n".join(lines) + "\n")
+    return 0 if ok else 1
+
+
+def main():
+    p = argparse.ArgumentParser()
+    sub = p.add_subparsers(dest="cmd", required=True)
+    for name in ("star", "steps", "scipy", "crate", "xscipy", "miss"):
+        s = sub.add_parser(name)
+        s.add_argument("spec")
+        s.add_argument("--out", required=True)
+        if name in ("star", "steps", "crate", "miss"):
+            s.add_argument("--bin", required=True)
+        if name in ("star", "crate", "miss"):
+            s.add_argument("--mutate", default=None, required=(name == "miss"))
+        if name == "xscipy":
+            s.add_argument("--eta", action="store_true")
+            s.add_argument("--tau", action="store_true")
+        if name == "miss":
+            s.add_argument("--timeout", type=float, default=900.0)
+    s = sub.add_parser("verdict")
+    s.add_argument("--out", required=True)
+    s.add_argument("--specs", nargs="+", default=COMPACT + ["weak"])
+    a = p.parse_args()
+    if a.cmd == "verdict":
+        return verdict(a.out, a.specs)
+    return globals()["cmd_" + a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
