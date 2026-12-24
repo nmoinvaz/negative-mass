@@ -318,15 +318,31 @@ had started.
   h = 0.005 is b, the reverse of 8.3. d at h = 0.005 is taken on the same cells with that run's M on the matched ray;
   φ and min r, which #269's d also uses, are the finest run's.
 - **An h difference is required**, at both c. The code passed "shown not" when d and the h difference were both infinite
-  (no bracket, or M ≤ 0). Fixed before any run of record: d counts as 1 where it is only known to be at least 1, and a
-  missing difference leaves the row *undecided*.
+  (no bracket, or M ≤ 0). Fixed before any run of record: a missing difference leaves the row *undecided*.
 - **A control on the verdict rules** (coordinator's ruling), V1 below. It found two more holes of the same kind, both
   fixed before any run of record (raw `dev/dev44_v1_unfixed.out`): a NaN d of one candidate could be skipped when the
   best candidate was taken, and a NaN h difference of one slice was dropped from the static-solutions line.
+- **Infinite differences** (coordinator's ruling). d = ∞ says that the two differ by at least 1, and the rules count it
+  so. It is kept only where that is a defined result. Every other difference that is not a finite number is NaN, and a
+  NaN in d or in the h difference shows neither a match nor a non-match.
+
+| source | value |
+|---|---|
+| a candidate's M is 0 where the run's is not | ∞ |
+| no parameter of a candidate brings its error in M below 1 (an exact feasibility test, not a solver) | ∞ |
+| no β brings #269's error in min r below 1 (the same test) | ∞ |
+| the quotient of the two M overflows | NaN |
+| a value of M in the candidate or the other run is not finite | NaN |
+| 0/0 | NaN |
+| M ≤ 0 in the run, so no candidate is fitted and no reference is interpolated in ln M | NaN |
+| a candidate's fixed part or coefficient is not finite | NaN |
+| #269: no column with a minimum of r, or a min r that is not finite | NaN |
+| #269: φ is not finite | NaN |
+| no matched ray (no bracket) | NaN |
 
 | id | check | pass | mutation that must fire it |
 |---|---|---|---|
-| V1 | 15 planted pairs of d and h difference through the row rule and the static-solutions rule that `verdicts()` uses | neither match nor non-match on a NaN in either or an infinite h difference; a small h difference gives *match*, *shown not* (d = ∞ included, as 1) and "none" | `noguard` (the d/10 rule without its finite guard) |
+| V1 | 32 cases through the row rule and the static-solutions rule that `verdicts()` uses: planted pairs of d and h difference, and each source above | neither match nor non-match on a NaN in either or an infinite h difference; a small h difference gives *match*, *shown not* (a defined d = ∞ included) and "none"; a source gives ∞ or NaN as listed | `noguard` (the d/10 rule without its finite guard); `unknown_inf` (the NaN sources give ∞) |
 
 **Results under 8.6.** P5 passes (raw `I241-rpi5/logs/controls_p5_86.log`): 96.7 % and 97.0 % of the partnered cells in
 band, medians 3.9985 and 3.9936. `order1` fails it (`controls_p5_86_order1.log`). The finest-h difference of M is 7.9e-6
