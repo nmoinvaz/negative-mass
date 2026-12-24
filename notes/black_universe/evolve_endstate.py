@@ -1241,7 +1241,7 @@ def row_verdict(met, left, other, hd):
     if not left:
         return "-", math.nan, "undecided"
     best = min(left, key=lambda k: left[k][0])
-    value = left[best][0]
+    value = math.nan if any(math.isnan(v[0]) for v in left.values()) else left[best][0]      # no non-match while a candidate has no d
     matched = [k for k in left if other[k][0] <= TOL and left[k][0] <= TOL]
     if met and matched and hd <= TOL:
         best = min(matched, key=lambda k: left[k][0])
@@ -1254,8 +1254,7 @@ def row_verdict(met, left, other, hd):
 def no_static(a0, rr, met, d, hds):
     """whether no static solution of V is shown: min r differs between the slices by a0 and between h by rr, or M differs between the slices by d
     with the h differences hds"""
-    res = [v for v in hds if not math.isnan(v)]
-    rm = max(res) if res else math.inf
+    rm = max(hds) if hds and not any(math.isnan(v) for v in hds) else math.inf
     return (a0 > TOL and rr <= a0 / 10) or (met and d > TOL and tenth(rm, d))
 
 
