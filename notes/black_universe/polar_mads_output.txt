@@ -1,0 +1,331 @@
+# polar_mads.py outputs of record, assembled from negative-mass-raw I243-negative-mass-sprite2 (logs/ and results/) by assemble_output.py
+# machine: Fly sprite negative-mass-sprite2, nice 10, OMP_NUM_THREADS=1, at most 4 processes
+
+# polar_mads.py derive (logs/derive.txt)
+PASS  E1 AdS series of A: A(u = 1/40) against the closed form at rho = -40, and A'' = 2 (A - 1)/R^2 as a series in u = 1/|rho|: A = 2c/u^2 + (1 + 2c) - (4c/3 pi) u + ..., difference 0.0e+00 (declared <= 1e-12), ODE residual to u^6: 0
+      elapsed 0 s
+      systems built, elapsed 75 s
+PASS  E2 exponents r^s at the AdS end: l = 2 system (H0, Pi, K, F) has s in {-2, -1, -1, 0}, the l = 1 system (H0, H2, F) has s in {-1, -1, 0}, at both parameter sets: l = 2: {-1: 2, -2: 1, 0: 1}, l = 1: {-1: 2, 0: 1}; eigenvector of s = 0: l = 2 [0, 0, 1, 0], l = 1 [1, 0, 0]
+PASS  E3 formal solutions at c = 1/3, W^2 = 2, L = 6, l2: no logarithm (each resonance consistent), 4 free parameters (expect 4): free parameters at orders ['p0_0', 'p1_0', 'p1_1', 'p2_0']; inconsistency at resonances [(0, ['0']), (1, ['0', '0']), (2, ['0'])]
+PASS  E3 formal solutions at c = 1/3, W^2 = 2, L = 6, l1: no logarithm (each resonance consistent), 3 free parameters (expect 3): free parameters at orders ['p0_0', 'p1_0', 'p1_1']; inconsistency at resonances [(0, ['0']), (1, ['0', '0'])]
+PASS  E3 formal solutions at c = 2, W^2 = 3/5, L = 12, l2: no logarithm (each resonance consistent), 4 free parameters (expect 4): free parameters at orders ['p0_0', 'p1_0', 'p1_1', 'p2_0']; inconsistency at resonances [(0, ['0']), (1, ['0', '0']), (2, ['0'])]
+PASS  E3 formal solutions at c = 2, W^2 = 3/5, L = 12, l1: no logarithm (each resonance consistent), 3 free parameters (expect 3): free parameters at orders ['p0_0', 'p1_0', 'p1_1']; inconsistency at resonances [(0, ['0']), (1, ['0', '0'])]
+      elapsed 91 s
+PASS  E4 shifts of the boundary data under x1 (xi^rho = x1 r), T0, S0 from the Lie derivative: a = 4c x1 - 4cW T0, b = -2c T0 + W S0, d = -2 x1 - L S0, e = 2 S0, alpha = sqrt2 x1: differences (limit - closed form): {'a': '0', 'b': '0', 'd': '0', 'e': '0', 'al': '0'}
+      elapsed 92 s
+PASS  E5 l = 2 at c = 1/3, W^2 = 2, L = 6: the four formal solutions carried to Fefferman-Graham form: r^2 data (a, b, d, e, alpha) = (0, 0, K0, 0, F1) + boundary-symmetry shifts, no r^1 term: data minus prediction ['0', '0', '0', '0', '0']; r^1 coefficients ['0', '0', '0', '0', '0']
+PASS  E6a l = 1 at c = 1/3, W^2 = 2: invariant scalar source alpha_inv = 0 is F1 = kappa H0inf with kappa = sqrt2 c/(2c + W^2); H2(inf) = 0; no r^1 term: derived kappa = sqrt(2)/8, formula sqrt(2)/8, r^1 coefficients ['0', '0', '0', '0']
+PASS  E6b l = 1 at c = 1/3, W^2 = 2: the pure-gauge solution g of #218 satisfies F1 = kappa H0inf (a pure gauge has no invariant source): g: H0inf = -8*sqrt(6)/3, F1 = -2*sqrt(3)/3, kappa H0inf = -2*sqrt(3)/3
+      elapsed 94 s
+PASS  E5 l = 2 at c = 2, W^2 = 3/5, L = 12: the four formal solutions carried to Fefferman-Graham form: r^2 data (a, b, d, e, alpha) = (0, 0, K0, 0, F1) + boundary-symmetry shifts, no r^1 term: data minus prediction ['0', '0', '0', '0', '0']; r^1 coefficients ['0', '0', '0', '0', '0']
+PASS  E6a l = 1 at c = 2, W^2 = 3/5: invariant scalar source alpha_inv = 0 is F1 = kappa H0inf with kappa = sqrt2 c/(2c + W^2); H2(inf) = 0; no r^1 term: derived kappa = 10*sqrt(2)/23, formula 10*sqrt(2)/23, r^1 coefficients ['0', '0', '0', '0']
+PASS  E6b l = 1 at c = 2, W^2 = 3/5: the pure-gauge solution g of #218 satisfies F1 = kappa H0inf (a pure gauge has no invariant source): g: H0inf = -23/5, F1 = -2*sqrt(2), kappa H0inf = -2*sqrt(2)
+      elapsed 96 s
+exit 0
+
+# polar_mads.py check (logs/check.txt)
+PASS  N1 Taylor coefficients (u = 1/|rho|, mpmath 45 digits, FFT) of the polar systems against the exact matrix at u = 0.01 (3 members, 2 values of W^2): max relative difference 4.67e-11 (declared <= 1e-9; the series is cut at u^9)
+PASS  N4 emitted matrices (A = 2c rho^2 + a, A' = 4c rho + b) against polar.py's at rho = -8, -30 and against 50-digit evaluation at rho = -3000 (3 members): relative differences 6.2e-15 (polar.py tables at rho = -8, -30), 1.6e-16 (emitted tables against 50 digits at rho = -3000; declared <= 1e-11); polar.py's own tables against 50 digits there: 2.0e-13
+PASS  N2 l = 1 at c = 0.03, W = 1.1: the gauge solution g of #218 lies in the span of the two kept columns at rho = -17321: relative residual of the fit 7.98e-09 (declared <= 1e-6; the closed form of g and the kept series share nothing but the system), no-log inconsistency 0.0e+00 9.7e-37 (declared <= 1e-09)
+PASS  N2 l = 1 at c = 1, W = 2.3: the gauge solution g of #218 lies in the span of the two kept columns at rho = -3000: relative residual of the fit 6.83e-10 (declared <= 1e-6; the closed form of g and the kept series share nothing but the system), no-log inconsistency 0.0e+00 6.2e-35 (declared <= 1e-09)
+PASS  N2 l = 1 at c = 10, W = 5: the gauge solution g of #218 lies in the span of the two kept columns at rho = -3000: relative residual of the fit 5.24e-10 (declared <= 1e-6; the closed form of g and the kept series share nothing but the system), no-log inconsistency 0.0e+00 6.7e-34 (declared <= 1e-09)
+PASS  N3 l = 2 at c = 0.5, W = 1: both kept columns integrated from rho = -2000 to -800 against the series: relative differences ['5.3e-17', '2.7e-15'] (declared <= 1e-8), no-log inconsistency 1.0e-16 (declared <= 1e-09)
+PASS  N3 l = 2 at c = 5, W = 3: both kept columns integrated from rho = -2000 to -800 against the series: relative differences ['1.9e-16', '2.8e-15'] (declared <= 1e-8), no-log inconsistency 1.0e-17 (declared <= 1e-09)
+exit 0
+
+# polar_mads.py report results/  (counts of record, R1 and R2; the exit status is 0 when every row is ok)
+M-AdS wormholes, polar modes, gravitational Dirichlet condition at the AdS end, real W in [0.01, 24] per b; n = roots + 2 (flagged dips); jumps = orientation jumps (not counted)
+
+l = 2
+       c | nR1 nR2 | W R1           W R2           | R1 v R2   | jumpR1 jumpR2 | |D|probe  seed conf | status
+  0.0001 | 0   0   | none           none           | 0.0e+00   | 1      1      | 1.6e-10   0.0e+00   | ok
+   0.001 | 0   0   | none           none           | 0.0e+00   | 1      1      | 1.6e-10   0.0e+00   | ok
+    0.01 | 0   0   | none           none           | 0.0e+00   | 1      1      | 1.6e-10   0.0e+00   | ok
+    0.03 | 0   0   | none           none           | 0.0e+00   | 1      1      | 1.4e-10   0.0e+00   | ok
+     0.1 | 0   0   | none           none           | 0.0e+00   | 1      1      | 9.1e-11   0.0e+00   | ok
+     0.2 | 0   0   | none           none           | 0.0e+00   | 1      1      | 9.2e-11   0.0e+00   | ok
+     0.5 | 0   0   | none           none           | 0.0e+00   | 2      2      | 1.3e-10   0.0e+00   | ok
+       1 | 0   0   | none           none           | 0.0e+00   | 2      2      | 3.8e-10   0.0e+00   | ok
+       2 | 0   0   | none           none           | 0.0e+00   | 2      2      | 1.3e-10   0.0e+00   | ok
+       3 | 0   0   | none           none           | 0.0e+00   | 2      2      | 2.4e-10   0.0e+00   | ok
+       5 | 0   0   | none           none           | 0.0e+00   | 1      1      | 2.1e-10   0.0e+00   | ok
+      10 | 2   2   | 1.04948222,10.57224093 1.04948222,10.57224093 | 2.9e-11   | 2      2      | 3.6e-10   5.1e-14   | ok
+
+l = 1
+       c | nR1 nR2 | W R1           W R2           | R1 v R2   | jumpR1 jumpR2 | |D|probe  seed conf | status
+  0.0001 | 0   0   | none           none           | 0.0e+00   | 0      0      | 6.5e-08   0.0e+00   | ok
+   0.001 | 0   0   | none           none           | 0.0e+00   | 0      0      | 1.5e-07   0.0e+00   | ok
+    0.01 | 0   0   | none           none           | 0.0e+00   | 0      0      | 1.3e-07   0.0e+00   | ok
+    0.03 | 1   1   | 0.02025834     0.02025834     | 4.7e-09   | 0      0      | 2.8e-07   1.8e-17   | ok
+     0.1 | 1   1   | 0.07217458     0.07217458     | 9.6e-11   | 0      0      | 5.6e-08   7.5e-17   | ok
+     0.2 | 1   1   | 0.15573172     0.15573172     | 3.5e-09   | 0      0      | 1.9e-06   1.2e-16   | FAIL
+     0.5 | 1   1   | 0.46217372     0.46217372     | 3.9e-10   | 0      0      | 1.2e-06   1.3e-15   | FAIL
+       1 | 1   1   | 1.08617227     1.08617227     | 2.5e-10   | 0      0      | 5.0e-06   3.6e-15   | FAIL
+       2 | 1   1   | 2.46433668     2.46433668     | 1.6e-10   | 0      0      | 2.1e-05   1.8e-15   | FAIL
+       3 | 1   1   | 3.88059058     3.88059058     | 1.5e-10   | 0      0      | 5.0e-05   1.8e-14   | FAIL
+       5 | 1   1   | 6.73493334     6.73493334     | 1.1e-10   | 0      0      | 9.6e-05   6.7e-16   | FAIL
+      10 | 1   1   | 13.89370006    13.89370007    | 7.8e-11   | 0      0      | 1.5e-04   2.1e-14   | FAIL
+
+R1 against R2, |D| at the probes: largest relative difference over the members, by W (and the range of |D|, the largest absolute difference at W = 0.01 for c >= 0.2)
+l = 2: W = 0.01: 3.6e-10 (|D| 1.7e-01 .. 8.7e-01, abs <= 2.6e-10); W = 0.1: 3.8e-10 (|D| 1.7e-01 .. 8.7e-01); W = 1: 3.6e-10 (|D| 5.4e-02 .. 8.2e-01); W = 3: 2.4e-10 (|D| 1.5e-01 .. 4.9e-01); W = 8: 2.2e-10 (|D| 8.3e-02 .. 2.0e-01); W = 24: 1.6e-10 (|D| 9.8e-03 .. 6.2e-02)
+l = 1: W = 0.01: 1.5e-04 (|D| 1.2e-06 .. 1.8e-04, abs <= 6.5e-10); W = 0.1: 1.6e-06 (|D| 1.3e-04 .. 2.0e-02); W = 1: 1.5e-08 (|D| 1.5e-02 .. 9.0e-01); W = 3: 1.6e-09 (|D| 1.4e-01 .. 8.5e-01); W = 8: 7.5e-10 (|D| 2.2e-01 .. 6.7e-01); W = 24: 1.3e-09 (|D| 1.2e-01 .. 5.5e-01)
+exit 1
+
+# growing modes: growth rate W (per b), W^2, e-folding time 1/W (R2 values; l = 2 at c = 1e-4 .. 5: none)
+l = 1  c = 0.03    W = 0.0202583376  W^2 = 0.00041040  1/W = 49.36239  W/c = 0.6753
+l = 1  c = 0.1     W = 0.0721745842  W^2 = 0.00520917  1/W = 13.85529  W/c = 0.7217
+l = 1  c = 0.2     W = 0.1557317167  W^2 = 0.02425237  1/W = 6.42130  W/c = 0.7787
+l = 1  c = 0.5     W = 0.4621737187  W^2 = 0.21360455  1/W = 2.16369  W/c = 0.9243
+l = 1  c = 1       W = 1.0861722719  W^2 = 1.17977020  1/W = 0.92066  W/c = 1.0862
+l = 1  c = 2       W = 2.4643366801  W^2 = 6.07295527  1/W = 0.40579  W/c = 1.2322
+l = 1  c = 3       W = 3.8805905830  W^2 = 15.05898327  1/W = 0.25769  W/c = 1.2935
+l = 1  c = 5       W = 6.7349333444  W^2 = 45.35932715  1/W = 0.14848  W/c = 1.3470
+l = 1  c = 10      W = 13.8937000658  W^2 = 193.03490152  1/W = 0.07198  W/c = 1.3894
+l = 2  c = 10      W = 1.0494822245  W^2 = 1.10141294  1/W = 0.95285  W/c = 0.1049
+l = 2  c = 10      W = 10.5722409323  W^2 = 111.77227833  1/W = 0.09459  W/c = 1.0572
+
+# orientation jumps (sign changes of D with |D| continuous, not counted), R1 and R2 (the start frames differ, so do the jumps)
+l = 1  R1  c = 0.0001  jumps at W = none
+l = 1  R1  c = 0.001   jumps at W = none
+l = 1  R1  c = 0.01    jumps at W = none
+l = 1  R1  c = 0.03    jumps at W = none
+l = 1  R1  c = 0.1     jumps at W = none
+l = 1  R1  c = 0.2     jumps at W = none
+l = 1  R1  c = 0.5     jumps at W = none
+l = 1  R1  c = 1       jumps at W = none
+l = 1  R1  c = 2       jumps at W = none
+l = 1  R1  c = 3       jumps at W = none
+l = 1  R1  c = 5       jumps at W = none
+l = 1  R1  c = 10      jumps at W = none
+l = 1  R2  c = 0.0001  jumps at W = none
+l = 1  R2  c = 0.001   jumps at W = none
+l = 1  R2  c = 0.01    jumps at W = none
+l = 1  R2  c = 0.03    jumps at W = none
+l = 1  R2  c = 0.1     jumps at W = none
+l = 1  R2  c = 0.2     jumps at W = none
+l = 1  R2  c = 0.5     jumps at W = none
+l = 1  R2  c = 1       jumps at W = none
+l = 1  R2  c = 2       jumps at W = none
+l = 1  R2  c = 3       jumps at W = none
+l = 1  R2  c = 5       jumps at W = none
+l = 1  R2  c = 10      jumps at W = none
+l = 2  R1  c = 0.0001  jumps at W = 0.8901(|D|=0.830)
+l = 2  R1  c = 0.001   jumps at W = 0.8901(|D|=0.830)
+l = 2  R1  c = 0.01    jumps at W = 0.8901(|D|=0.830)
+l = 2  R1  c = 0.03    jumps at W = 0.8901(|D|=0.829)
+l = 2  R1  c = 0.1     jumps at W = 0.8901(|D|=0.825)
+l = 2  R1  c = 0.2     jumps at W = 0.8901(|D|=0.817)
+l = 2  R1  c = 0.5     jumps at W = 0.8900(|D|=0.779), 1.9815(|D|=0.647)
+l = 2  R1  c = 1       jumps at W = 0.8900(|D|=0.697), 1.0403(|D|=0.691)
+l = 2  R1  c = 2       jumps at W = 0.8898(|D|=0.544), 1.3637(|D|=0.533)
+l = 2  R1  c = 3       jumps at W = 0.8897(|D|=0.432), 1.9811(|D|=0.399)
+l = 2  R1  c = 5       jumps at W = 0.8895(|D|=0.295)
+l = 2  R1  c = 10      jumps at W = 0.8889(|D|=0.126), 20.1701(|D|=0.069)
+l = 2  R2  c = 0.0001  jumps at W = 0.9110(|D|=0.828)
+l = 2  R2  c = 0.001   jumps at W = 0.9110(|D|=0.828)
+l = 2  R2  c = 0.01    jumps at W = 0.9110(|D|=0.827)
+l = 2  R2  c = 0.03    jumps at W = 0.9110(|D|=0.827)
+l = 2  R2  c = 0.1     jumps at W = 0.9110(|D|=0.823)
+l = 2  R2  c = 0.2     jumps at W = 0.9110(|D|=0.815)
+l = 2  R2  c = 0.5     jumps at W = 0.9110(|D|=0.778), 1.9815(|D|=0.647)
+l = 2  R2  c = 1       jumps at W = 0.9110(|D|=0.697), 1.0403(|D|=0.691)
+l = 2  R2  c = 2       jumps at W = 0.9110(|D|=0.544), 1.3637(|D|=0.533)
+l = 2  R2  c = 3       jumps at W = 0.9109(|D|=0.432), 1.9811(|D|=0.399)
+l = 2  R2  c = 5       jumps at W = 0.9109(|D|=0.295)
+l = 2  R2  c = 10      jumps at W = 0.9107(|D|=0.117), 20.1701(|D|=0.069)
+
+# supplementary members (l = 2, R1 only)
+l = 2  c = 6  n = 0  roots []  jumps 1
+l = 2  c = 7  n = 2  roots ['1.869469', '5.575660']  jumps 1
+l = 2  c = 8  n = 2  roots ['1.447750', '7.381434']  jumps 1
+l = 2  c = 9  n = 2  roots ['1.210327', '9.011806']  jumps 2
+
+# S6 Chebyshev check (spec_l*_*.json): growing real eigenvalues (0.1 <= W <= 8) counted per resolution against the shooting roots of R2 in the same window; complex pairs present in both resolutions
+l = 1  c = 0.03   shooting []; Chebyshev real S-A ['0.1101'] S-B []; |dW|/W S-A [] S-B []; real count DIFFERENT; complex pairs in both resolutions: ['0.098+1.700i']
+l = 1  c = 0.1    shooting []; Chebyshev real S-A ['0.1411'] S-B []; |dW|/W S-A [] S-B []; real count DIFFERENT; complex pairs in both resolutions: ['0.099+1.700i']
+l = 1  c = 0.2    shooting ['0.1557']; Chebyshev real S-A ['0.2305'] S-B ['0.1610']; |dW|/W S-A ['4.8e-01'] S-B ['3.4e-02']; real count equal; complex pairs in both resolutions: ['0.103+1.699i']
+l = 1  c = 0.5    shooting ['0.4622']; Chebyshev real S-A ['0.5450'] S-B ['0.4692']; |dW|/W S-A ['1.8e-01'] S-B ['1.5e-02']; real count equal; complex pairs in both resolutions: ['0.109+1.590i', '0.091+1.706i']
+l = 1  c = 1      shooting ['1.0862']; Chebyshev real S-A ['1.1377'] S-B ['1.1023']; |dW|/W S-A ['4.7e-02'] S-B ['1.5e-02']; real count equal; complex pairs in both resolutions: ['0.099+1.519i', '0.101+1.624i']
+l = 1  c = 2      shooting ['2.4643']; Chebyshev real S-A ['2.4622'] S-B ['2.4942']; |dW|/W S-A ['8.7e-04'] S-B ['1.2e-02']; real count equal; complex pairs in both resolutions: ['0.132+1.003i', '0.128+1.113i', '0.126+1.224i', '0.123+1.335i', '0.121+1.446i', '0.118+1.558i', '0.123+1.671i']
+l = 1  c = 3      shooting ['3.8806']; Chebyshev real S-A ['3.8534'] S-B ['3.9232']; |dW|/W S-A ['7.0e-03'] S-B ['1.1e-02']; real count equal; complex pairs in both resolutions: ['0.126+1.591i']
+l = 1  c = 5      shooting ['6.7349']; Chebyshev real S-A ['6.6986'] S-B ['0.1052', '6.8041']; |dW|/W S-A ['5.4e-03'] S-B ['1.0e-02']; real count DIFFERENT; complex pairs in both resolutions: ['0.114+1.776i']
+l = 1  c = 10     shooting []; Chebyshev real S-A [] S-B ['0.1421']; |dW|/W S-A [] S-B []; real count DIFFERENT; complex pairs in both resolutions: none
+l = 2  c = 0.03   shooting []; Chebyshev real S-A [] S-B []; |dW|/W S-A [] S-B []; real count equal; complex pairs in both resolutions: ['0.025+3.670i']
+l = 2  c = 0.1    shooting []; Chebyshev real S-A [] S-B []; |dW|/W S-A [] S-B []; real count equal; complex pairs in both resolutions: ['0.006+1.286i', '0.103+1.922i']
+l = 2  c = 0.2    shooting []; Chebyshev real S-A [] S-B []; |dW|/W S-A [] S-B []; real count equal; complex pairs in both resolutions: ['0.089+1.939i']
+l = 2  c = 0.5    shooting []; Chebyshev real S-A [] S-B []; |dW|/W S-A [] S-B []; real count equal; complex pairs in both resolutions: none
+l = 2  c = 1      shooting []; Chebyshev real S-A [] S-B []; |dW|/W S-A [] S-B []; real count equal; complex pairs in both resolutions: none
+l = 2  c = 2      shooting []; Chebyshev real S-A [] S-B []; |dW|/W S-A [] S-B []; real count equal; complex pairs in both resolutions: ['0.043+0.777i', '0.075+1.854i']
+l = 2  c = 3      shooting []; Chebyshev real S-A [] S-B []; |dW|/W S-A [] S-B []; real count equal; complex pairs in both resolutions: none
+l = 2  c = 5      shooting []; Chebyshev real S-A [] S-B []; |dW|/W S-A [] S-B []; real count equal; complex pairs in both resolutions: none
+l = 2  c = 10     shooting ['1.0495']; Chebyshev real S-A ['1.0453'] S-B ['1.0498']; |dW|/W S-A ['3.9e-03'] S-B ['3.3e-04']; real count equal; complex pairs in both resolutions: none
+
+# spectral exits (0: real count and rates within the declared tolerances)
+control spectral l=2 c=0.5 --mutate=L_sign exit 1
+control spectral l=1 c=0.5 --mutate=kappa exit 1
+spectral l=2 c=10.0 exit 0
+spectral l=2 c=0.5 exit 0
+spectral l=2 c=3.0 exit 0
+spectral l=2 c=1.0 exit 0
+spectral l=2 c=5.0 exit 0
+spectral l=2 c=0.1 exit 0
+spectral l=2 c=0.2 exit 0
+spectral l=2 c=2.0 exit 0
+spectral l=2 c=0.03 exit 0
+spectral l=1 c=0.5 exit 1
+spectral l=1 c=10.0 exit 1
+spectral l=1 c=2.0 exit 0
+spectral l=1 c=0.1 exit 1
+spectral l=1 c=1.0 exit 0
+spectral l=1 c=3.0 exit 0
+spectral l=1 c=5.0 exit 1
+spectral l=1 c=0.2 exit 1
+spectral l=1 c=0.03 exit 1
+
+# refinement of the complex Chebyshev eigenvalues by complex shooting (Re W > 0, real rho), R1
+refine_l1_c0.03_W0.0984_1.6998_R1: root search from the Chebyshev value -> W = 0.137491 +2.353345i, converged False, |D| = 5.41e-01
+refine_l1_c0.1_W0.0987_1.6999_R1: root search from the Chebyshev value -> W = 0.000000 +0.000000i, converged False, |D| = 6.10e-14
+refine_l1_c0.2_W0.1032_1.6991_R1: root search from the Chebyshev value -> W = 0.000000 +0.000000i, converged False, |D| = 1.20e-13
+refine_l1_c0.5_W0.0910_1.7064_R1: root search from the Chebyshev value -> W = 0.104696 +1.962952i, converged False, |D| = 3.32e-01
+refine_l1_c0.5_W0.1093_1.5895_R1: root search from the Chebyshev value -> W = 0.134730 +1.957934i, converged False, |D| = 3.48e-01
+refine_l1_c1.0_W0.0994_1.5191_R1: root search from the Chebyshev value -> W = -0.222847 -3.381914i, converged False, |D| = 4.13e-01
+refine_l1_c1.0_W0.1010_1.6244_R1: root search from the Chebyshev value -> W = 2.562700 +42.144702i, converged False, |D| = 1.30e-01
+refine_l1_c2.0_W0.1317_1.0031_R1: root search from the Chebyshev value -> W = -0.000000 -0.000000i, converged False, |D| = 1.54e-14
+refine_l1_c3.0_W0.1263_1.5910_R1: root search from the Chebyshev value -> W = 0.000000 +0.000005i, converged False, |D| = 3.17e-12
+refine_l1_c5.0_W0.1144_1.7759_R1: root search from the Chebyshev value -> W = 0.000000 +0.000002i, converged False, |D| = 1.51e-13
+refine_l2_c0.03_W0.0252_3.6701_R1: no result (420 s cap reached, `timeout` exit 124)
+refine_l2_c0.1_W0.0058_1.2855_R1: no result (420 s cap reached, `timeout` exit 124)
+refine_l2_c0.2_W0.0889_1.9391_R1: root search from the Chebyshev value -> W = 0.088900 +1.939106i, converged False, |D| = 3.49e-01
+refine_l2_c2.0_W0.0426_0.7774_R1: root search from the Chebyshev value -> W = 0.042600 +0.777400i, converged False, |D| = 5.42e-01
+
+# refine exits
+refine l=1 c=0.5 start 0.0910 1.7064 R1 exit 0
+refine l=1 c=1.0 start 0.0994 1.5191 R1 exit 0
+refine l=2 c=2.0 start 0.0747 1.8537 R1 exit 0
+refine l=1 c=0.03 start 0.0984 1.6998 R1 exit 0
+refine l=1 c=0.1 start 0.0987 1.6999 R1 exit 0
+refine l=1 c=0.2 start 0.1032 1.6991 R1 exit 0
+refine l=1 c=0.5 start 0.1093 1.5895 R1 exit 0
+refine l=1 c=1.0 start 0.1010 1.6244 R1 exit 0
+refine l=1 c=2.0 start 0.1317 1.0031 R1 exit 0
+refine l=1 c=3.0 start 0.1263 1.5910 R1 exit 0
+refine l=1 c=5.0 start 0.1144 1.7759 R1 exit 0
+refine l=2 c=2.0 start 0.0426 0.7774 R1 exit 0 (420 s cap; 124 = cap reached)
+refine l=2 c=0.2 start 0.0889 1.9391 R1 exit 0 (420 s cap; 124 = cap reached)
+refine l=2 c=0.03 start 0.0252 3.6701 R1 exit 124 (420 s cap; 124 = cap reached)
+refine l=2 c=0.1 start 0.0058 1.2855 R1 exit 124 (420 s cap; 124 = cap reached)
+
+# polar_mads.py limit 2, first version (both ends on the rotated contour), kept as record
+PASS  L0 Ellis polar l = 2 quasinormal mode (polar.py, unchanged): omega = 1.737691846 -0.305137741i (16 s)
+FAIL  L1 c = 0.0001, l = 2: complex root of the M-AdS polar determinant near the Ellis mode: omega = 1.737691849 -0.305137741i, |omega - omega_Ellis| = 2.237e-09, /c = 0.0000, |D| at the root 1.2e-04 (declared <= 1e-8) (161 s)
+FAIL  L1 c = 0.0003, l = 2: complex root of the M-AdS polar determinant near the Ellis mode: omega = 1.737683804 -0.305137741i, |omega - omega_Ellis| = 8.043e-06, /c = 0.0268, |D| at the root 1.8e-01 (declared <= 1e-8) (183 s)
+FAIL  L1 c = 0.001, l = 2: complex root of the M-AdS polar determinant near the Ellis mode: omega = 1.737691840 -0.304435585i, |omega - omega_Ellis| = 7.022e-04, /c = 0.7022, |D| at the root 1.8e-01 (declared <= 1e-8) (196 s)
+FAIL  L2 the shift is linear in c: [|omega(1e-3) - omega_E|/1e-3] / [|omega(1e-4) - omega_E|/1e-4]: 31389.4544 (declared within 30% of 1)
+FAIL  L3 quadratic extrapolation of the three roots to c = 0 against the Ellis mode: |extrapolated - Ellis| = 3.39e-05 (declared <= 1e-7), extrapolated 1.737697595 -0.305104304i
+PASS  L4 the Ellis mode against [ABCKY23] Table 1 (P2): 1.737692 -0.305138i against 1.74 -0.305i (declared 0.005, 0.0005)
+exit 1
+
+# polar_mads.py limit 1, first version (both ends on the rotated contour)
+PASS  L0 Ellis polar l = 1 quasinormal mode (polar.py, unchanged): omega = 0.681367187 -0.617753448i (4 s)
+FAIL  L1 c = 0.0001, l = 1: complex root of the M-AdS polar determinant near the Ellis mode: omega = 13.013612720 -15.898984284i, |omega - omega_Ellis| = 1.964e+01, /c = 196367.0786, |D| at the root 1.4e-12 (declared <= 1e-8) (151 s)
+FAIL  L1 c = 0.0003, l = 1: complex root of the M-AdS polar determinant near the Ellis mode: omega = 12.415806887 -14.846680631i, |omega - omega_Ellis| = 1.844e+01, /c = 61478.0398, |D| at the root 4.9e-12 (declared <= 1e-8) (305 s)
+FAIL  L1 c = 0.001, l = 1: complex root of the M-AdS polar determinant near the Ellis mode: omega = 10.981833308 -12.588592523i, |omega - omega_Ellis| = 1.579e+01, /c = 15792.4219, |D| at the root 1.0e-10 (declared <= 1e-8) (376 s)
+FAIL  L2 the shift is linear in c: [|omega(1e-3) - omega_E|/1e-3] / [|omega(1e-4) - omega_E|/1e-4]: 0.0804 (declared within 30% of 1)
+FAIL  L3 quadratic extrapolation of the three roots to c = 0 against the Ellis mode: |extrapolated - Ellis| = 2.03e+01 (declared <= 1e-7), extrapolated 13.343865486 -16.492992048i
+PASS  L4 the Ellis mode against the master equation at L = 2 (P3a): |difference| = 1.5e-12 (declared <= 1e-07)
+exit 1
+
+# polar_mads.py limitdiag 2
+Ellis omega = 1.737691846 -0.305137741i; |D_Ellis| at the root: 2.4e-23
+c = 0.0001, left on the real axis: |D(omega_Ellis)| = 1.839e-01
+c = 0.0001, both ends rotated: |D(omega_Ellis)| = 1.190e-04
+c = 0.0003, left on the real axis: |D(omega_Ellis)| = 1.840e-01
+c = 0.0003, both ends rotated: |D(omega_Ellis)| = 1.826e-01
+c = 0.001, left on the real axis: |D(omega_Ellis)| = 1.844e-01
+c = 0.001, both ends rotated: |D(omega_Ellis)| = 1.844e-01
+
+# polar_mads.py limitdiag 1
+Ellis omega = 0.681367187 -0.617753448i; |D_Ellis| at the root: 7.0e-17
+c = 0.0001, left on the real axis: |D(omega_Ellis)| = 3.009e-01
+c = 0.0001, both ends rotated: |D(omega_Ellis)| = 3.009e-01
+c = 0.0003, left on the real axis: |D(omega_Ellis)| = 3.010e-01
+c = 0.0003, both ends rotated: |D(omega_Ellis)| = 3.010e-01
+c = 0.001, left on the real axis: |D(omega_Ellis)| = 3.011e-01
+c = 0.001, both ends rotated: |D(omega_Ellis)| = 3.011e-01
+
+# polar_mads.py limit 2 (left on the real axis)
+PASS  L0 Ellis polar l = 2 quasinormal mode (polar.py, unchanged): omega = 1.737691846 -0.305137741i (16 s)
+FAIL  L1 c = 0.0001, l = 2: complex root of the M-AdS polar determinant near the Ellis mode: omega = 1.737828901 -0.305137743i, |omega - omega_Ellis| = 1.371e-04, /c = 1.3705, |D| at the root 1.8e-01 (declared <= 1e-8) (166 s)
+FAIL  L1 c = 0.0003, l = 2: complex root of the M-AdS polar determinant near the Ellis mode: omega = 1.738214780 -0.305137744i, |omega - omega_Ellis| = 5.229e-04, /c = 1.7431, |D| at the root 1.8e-01 (declared <= 1e-8) (201 s)
+FAIL  L1 c = 0.001, l = 2: complex root of the M-AdS polar determinant near the Ellis mode: omega = 1.737691853 -0.305119074i, |omega - omega_Ellis| = 1.867e-05, /c = 0.0187, |D| at the root 1.8e-01 (declared <= 1e-8) (211 s)
+FAIL  L2 the shift is linear in c: [|omega(1e-3) - omega_E|/1e-3] / [|omega(1e-4) - omega_E|/1e-4]: 0.0136 (declared within 30% of 1)
+FAIL  L3 quadratic extrapolation of the three roots to c = 0 against the Ellis mode: |extrapolated - Ellis| = 1.45e-04 (declared <= 1e-7), extrapolated 1.737546746 -0.305136853i
+PASS  L4 the Ellis mode against [ABCKY23] Table 1 (P2): 1.737692 -0.305138i against 1.74 -0.305i (declared 0.005, 0.0005)
+exit 1
+
+# polar_mads.py limitreal 2
+l = 2 c = 0.001 W = 0.3: |D_Mads| = 8.67057686e-01, |D_Ellis| = 8.67110166e-01, relative difference 6.05e-05
+l = 2 c = 0.001 W = 0.7: |D_Mads| = 8.48109302e-01, |D_Ellis| = 8.48152881e-01, relative difference 5.14e-05
+l = 2 c = 0.001 W = 1.5: |D_Mads| = 7.29273630e-01, |D_Ellis| = 7.29204664e-01, relative difference 9.46e-05
+l = 2 c = 0.001 W = 3: |D_Mads| = 4.13049710e-01, |D_Ellis| = 4.12837262e-01, relative difference 5.15e-04
+l = 2 c = 0.001 W = 6: |D_Mads| = 1.40746140e-01, |D_Ellis| = 1.40627348e-01, relative difference 8.45e-04
+l = 2 c = 0.0001 W = 0.3: |D_Mads| = 8.67104940e-01, |D_Ellis| = 8.67110166e-01, relative difference 6.03e-06
+l = 2 c = 0.0001 W = 0.7: |D_Mads| = 8.48148543e-01, |D_Ellis| = 8.48152881e-01, relative difference 5.11e-06
+l = 2 c = 0.0001 W = 1.5: |D_Mads| = 7.29211584e-01, |D_Ellis| = 7.29204664e-01, relative difference 9.49e-06
+l = 2 c = 0.0001 W = 3: |D_Mads| = 4.12858522e-01, |D_Ellis| = 4.12837262e-01, relative difference 5.15e-05
+l = 2 c = 0.0001 W = 6: |D_Mads| = 1.40639229e-01, |D_Ellis| = 1.40627348e-01, relative difference 8.45e-05
+PASS  L5 real-W limit, l = 2: max relative difference of |D| against the Ellis determinant: 8.45e-04 at c = 1e-3, 8.45e-05 at c = 1e-4 (declared: <= 1e-2 and a factor 3 smaller)
+exit 0
+
+# polar_mads.py limitreal 1
+l = 1 c = 0.001 W = 0.3: |D_Mads| = 1.54858029e-01, |D_Ellis| = 1.55213076e-01, relative difference 2.29e-03
+l = 1 c = 0.001 W = 0.7: |D_Mads| = 6.27180397e-01, |D_Ellis| = 6.27896386e-01, relative difference 1.14e-03
+l = 1 c = 0.001 W = 1.5: |D_Mads| = 9.90556274e-01, |D_Ellis| = 9.90515609e-01, relative difference 4.11e-05
+l = 1 c = 0.001 W = 3: |D_Mads| = 7.35258452e-01, |D_Ellis| = 7.34827654e-01, relative difference 5.86e-04
+l = 1 c = 0.001 W = 6: |D_Mads| = 4.34430825e-01, |D_Ellis| = 4.34062864e-01, relative difference 8.48e-04
+l = 1 c = 0.0001 W = 0.3: |D_Mads| = 1.55177558e-01, |D_Ellis| = 1.55213076e-01, relative difference 2.29e-04
+l = 1 c = 0.0001 W = 0.7: |D_Mads| = 6.27824811e-01, |D_Ellis| = 6.27896386e-01, relative difference 1.14e-04
+l = 1 c = 0.0001 W = 1.5: |D_Mads| = 9.90519756e-01, |D_Ellis| = 9.90515609e-01, relative difference 4.19e-06
+l = 1 c = 0.0001 W = 3: |D_Mads| = 7.34870767e-01, |D_Ellis| = 7.34827654e-01, relative difference 5.87e-05
+l = 1 c = 0.0001 W = 6: |D_Mads| = 4.34099668e-01, |D_Ellis| = 4.34062864e-01, relative difference 8.48e-05
+PASS  L5 real-W limit, l = 1: max relative difference of |D| against the Ellis determinant: 2.29e-03 at c = 1e-3, 2.29e-04 at c = 1e-4 (declared: <= 1e-2 and a factor 3 smaller)
+exit 0
+
+# xr_dependence.txt: development check of the Chebyshev eigenvalue at W ~ 0.14 (l = 1, c = 0.1) against N and X_R (dev/xr_dependence.py); not a record run
+X_R 60.0 N 70 real W ['0.1411']
+X_R 60.0 N 100 real W []
+X_R 90.0 N 70 real W ['0.2397']
+X_R 90.0 N 100 real W ['0.1103']
+X_R 40.0 N 70 real W []
+X_R 40.0 N 100 real W []
+
+# controls (run_controls.sh, run_controls2.sh, run_spectral2.sh)
+count_l1_c0.5_unmutated: polar_mads.py count 1 0.5 --res=R1 --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_l1_0.5_base.json -> exit 0
+count_l2_c0.5_unmutated: polar_mads.py count 2 0.5 --res=R1 --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_l2_0.5_base.json -> exit 0
+count_l2_L_sign: polar_mads.py count 2 0.5 --res=R1 --mutate=L_sign --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_l2_0.5_L_sign.json -> exit 0
+count_l1_ads_flip: polar_mads.py count 1 0.5 --res=R1 --mutate=ads_flip --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_l1_0.5_ads_flip.json -> exit 0
+count_l2_ads_flip: polar_mads.py count 2 0.5 --res=R1 --mutate=ads_flip --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_l2_0.5_ads_flip.json -> exit 0
+count_l1_rmax: polar_mads.py count 1 0.5 --res=R1 --mutate=rmax --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_l1_0.5_rmax.json -> exit 0
+check_ser_coef: polar_mads.py check --mutate=ser_coef -> exit 1
+check_emit_coef: polar_mads.py check --mutate=emit_coef -> exit 1
+derive_data_sign: polar_mads.py derive --mutate=data_sign -> exit 1
+derive_kappa: polar_mads.py derive --mutate=kappa -> exit 1
+derive_ads_series: polar_mads.py derive --mutate=ads_series -> exit 1
+limitreal_L_sign: polar_mads.py limitreal 2 --mutate=L_sign -> exit 1
+spectral_L_sign: polar_mads.py spectral 2 0.5 --ref=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/mads_l2_0.5_R2.json --mutate=L_sign --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_spec_l2_0.5_L_sign.json -> exit 0
+spectral_kappa: polar_mads.py spectral 1 0.5 --ref=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/mads_l1_0.5_R2.json --mutate=kappa --out=/home/sprite/out243/raw/I243-negative-mass-sprite2/results/ctl_spec_l1_0.5_kappa.json -> exit 1
+ctl_l1_0.5_ads_flip.json: n = 1, roots ['0.36431'], jumps 0, flagged dips 0
+ctl_l1_0.5_base.json: n = 1, roots ['0.46217'], jumps 0, flagged dips 0
+ctl_l1_0.5_rmax.json: n = 1, roots ['0.52096'], jumps 0, flagged dips 0
+ctl_l2_0.5_L_sign.json: n = 12, roots ['0.01010', '0.01949', '0.03758', '0.07272', '0.14085', '0.27382', '0.53022', '1.67925', '3.24085', '3.31855'], jumps 4, flagged dips 1
+ctl_l2_0.5_ads_flip.json: n = 0, roots [], jumps 2, flagged dips 0
+ctl_l2_0.5_base.json: n = 0, roots [], jumps 2, flagged dips 0
+check_ser_coef: FAIL lines: FAIL  N1 Taylor coefficients (u = 1/|rho|, mpmath 45 digits, FFT) of the polar systems against the exact matrix at u = 0.01 (3 members, 2 values of W^2): max relative dif
+check_emit_coef: FAIL lines: FAIL  N4 emitted matrices (A = 2c rho^2 + a, A' = 4c rho + b) against polar.py's at rho = -8, -30 and against 50-digit evaluation at rho = -3000 (3 members): relative dif
+derive_data_sign: FAIL lines: FAIL  E4 shifts of the boundary data under x1 (xi^rho = x1 r), T0, S0 from the Lie derivative: a = 4c x1 - 4cW T0, b = -2c T0 + W S0, d = -2 x1 - L S0, e = 2 S0, alpha = ; FAIL  E5 l = 2 at c = 1/3, W^2 = 2, L = 6: the four formal solutions carried to Fefferman-Graham form: r^2 data (a, b, d, e, alpha) = (0, 0, K0, 0, F1) + boundary-symmetr; FAIL  E5 l = 2 at c = 2, W^2 = 3/5, L = 12: the four formal solutions carried to Fefferman-Graham form: r^2 data (a, b, d, e, alpha) = (0, 0, K0, 0, F1) + boundary-symmet
+derive_kappa: FAIL lines: FAIL  E6a l = 1 at c = 1/3, W^2 = 2: invariant scalar source alpha_inv = 0 is F1 = kappa H0inf with kappa = sqrt2 c/(2c + W^2); H2(inf) = 0; no r^1 term: derived kappa = ; FAIL  E6b l = 1 at c = 1/3, W^2 = 2: the pure-gauge solution g of #218 satisfies F1 = kappa H0inf (a pure gauge has no invariant source): g: H0inf = -8*sqrt(6)/3, F1 = -2; FAIL  E6a l = 1 at c = 2, W^2 = 3/5: invariant scalar source alpha_inv = 0 is F1 = kappa H0inf with kappa = sqrt2 c/(2c + W^2); H2(inf) = 0; no r^1 term: derived kappa = ; FAIL  E6b l = 1 at c = 2, W^2 = 3/5: the pure-gauge solution g of #218 satisfies F1 = kappa H0inf (a pure gauge has no invariant source): g: H0inf = -23/5, F1 = -2*sqrt(2
+derive_ads_series: FAIL lines: FAIL  E1 AdS series of A: A(u = 1/40) against the closed form at rho = -40, and A'' = 2 (A - 1)/R^2 as a series in u = 1/|rho|: A = 2c/u^2 + (1 + 2c) - (4c/3 pi) u + ...,
+limitreal_L_sign: FAIL lines: FAIL  L5 real-W limit, l = 2: max relative difference of |D| against the Ellis determinant: 9.54e-01 at c = 1e-3, 9.56e-01 at c = 1e-4 (declared: <= 1e-2 and a factor 3 s
+spectral_L_sign: FAIL lines: none
+ctl_spec_l1_0.5_kappa.json: Chebyshev real eigenvalues W: S-A ['0.1571', '1.0650'], S-B ['1.0767']; |dW|/W S-A [0.6601687741614617] S-B [1.3296850455019136]; complex pairs 0
+ctl_spec_l2_0.5_L_sign.json: Chebyshev real eigenvalues W: S-A ['0.1274', '0.2438', '0.4761', '0.9184', '1.4961', '2.3223'], S-B ['0.1416', '0.2794', '0.5228', '1.0022', '1.6530', '2.2387']; |dW|/W S-A [] S-B []; complex pairs 0
