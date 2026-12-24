@@ -1,6 +1,7 @@
 //! Commands for the end of the phantom family: checkpoints, the range diagnostic of a star, re-solves from a
 //! checkpoint and the tail condition's probe.
 use crate::num::Num;
+use crate::radial::Radial;
 use crate::{bvp, ckpt, cont, family, Args};
 use multidouble::dd::DD;
 use multishoot::lane::DV;
@@ -331,4 +332,44 @@ pub fn gate_star(cfg: &bvp::StarCfg, r: &cont::FamRow, thr: f64) -> (bool, Strin
             r.alpha_c, pass, fnorm, g1, fnorm2, rw, rn, rm, i2.r_t, g2, ng, sign_eq, max_rel, g3, err.replace('"', "'"), dump
         ),
     )
+}
+
+/// G3's probe: D on the base grid from the checkpoint's star and from the star on a second layout (tail 60, dmax 6), each with its own
+/// matching radius and with the other's
+pub fn cmd_rmscan(a: &Args) {
+    let info = ckpt::load(a.s("restart", "")).unwrap_or_else(|e| panic!("{e}"));
+    let cfg1 = info.cfg.clone();
+    let mut cfg2 = cfg1.clone();
+    cfg2.tail = a.f("tail2", 60.0);
+    cfg2.dmax = a.f("dmax2", 6.0);
+    cfg2.cut_back = 0.0;
+    let i2 = bvp::solve_z(&cfg2, &info.profile(), info.alpha_c, None, false).unwrap_or_else(|e| panic!("{e}")).info();
+    let thr = (1.0 - info.omega.to_f64()).powi(2);
+    let grid = family::grid(0.2, thr, 24, 32);
+    let radial = |c: &bvp::StarCfg, i: &bvp::StarInfo| -> Radial<DD> {
+        let mut st = crate::clone_info(i);
+        st.converged = true;
+        family::prepare(c, st, 0.0, 0.995 * thr).unwrap_or_else(|e| panic!("{e}")).radial::<DD>(30, 1.232595164407831e-30)
+    };
+    let scan = |rp: &Radial<DD>| -> Vec<f64> { family::scan(rp, &grid, 40.0).vals.iter().map(|v| v.1).collect() };
+    let (mut r1, mut r2) = (radial(&cfg1, &info), radial(&cfg2, &i2));
+    let (m1, m2) = (r1.r_m, r2.r_m);
+    let (d1, d2) = (scan(&r1), scan(&r2));
+    r1.r_m = m2;
+    let d1_at_m2 = scan(&r1);
+    r2.r_m = m1;
+    let d2_at_m1 = scan(&r2);
+    let worst = |x: &[f64], y: &[f64]| x.iter().zip(y).map(|(p, q)| (p - q).abs() / p.abs().max(q.abs())).fold(0.0, f64::max);
+    let signs = |x: &[f64], y: &[f64]| x.iter().zip(y).all(|(p, q)| (*p < 0.0) == (*q < 0.0));
+    println!(
+        "{{\"cmd\":\"rmscan\",\"alpha_c\":{},\"r_m1\":{},\"r_m2\":{},\"n\":{},\"signs_equal\":{},\"own_rm\":{:e},\"star1_at_rm2_vs_star2\":{:e},\"star2_at_rm1_vs_star1\":{:e}}}",
+        info.alpha_c.to_f64(),
+        m1,
+        m2,
+        grid.len(),
+        signs(&d1, &d2),
+        worst(&d1, &d2),
+        worst(&d1_at_m2, &d2),
+        worst(&d2_at_m1, &d1)
+    );
 }

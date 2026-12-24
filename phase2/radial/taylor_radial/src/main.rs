@@ -578,6 +578,7 @@ fn main() {
         "ckpt_check" => return end::cmd_ckpt_check(&a),
         "diag" => return end::cmd_diag(&a),
         "resolve" => return end::cmd_resolve(&a),
+        "rmscan" => return end::cmd_rmscan(&a),
         "tailu" => return end::cmd_tailu(&a),
         _ => {}
     }
