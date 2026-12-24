@@ -233,3 +233,32 @@ Precision at N = 4000, D = 5:
 ## Files
 
 `ellis_qnm2.py`, `ellis_qnm2_output.txt` (the run of record, exit 0, then `conv`), this note, one pointer line under recommended task 4 of `ellis_spectrum.md`. Raw: `negative-mass-raw/I292-negative-mass-sprite2` (README, `DESIGN.md` saved 2026-12-24 12:24 UTC before the runs, `dev/`, `runs/`, `runs/mut/`).
+
+## Coordinator's review (#292)
+
+Read: the saved design (raw `DESIGN.md`, saved at 12:24 UTC seconds before the runs of record, with the script as it stood then
+in `DESIGN.script_at_design.py`), the report and the diff. The files are those the task names. The script imports neither
+`ellis_spectrum.py` nor any of its code; it reads `ellis_spectrum_output.txt` only as the reference values.
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, mpmath 1.3.0 without gmpy2, one thread, `nice -n 10`), from
+this directory, into raw `I292-negative-mass-sprite2/mac_review`:
+
+```
+python ellis_qnm2.py run
+python ellis_qnm2.py run --mutate=engine_q
+```
+
+- `run`: 31 of 31, exit 0, 131 s. Every line equals the sprite's except BG-n2 and BG-n3, whose quadrature residuals differ at the
+  1e-12 level (bars 1e-9 and 1e-8). The zeros, at both settings, are equal to all printed digits.
+- `engine_q`: 8 fail, exit 1: SYM-X (2), ANCHOR (2), ZERO-D5-even, ZERO-D4-even, ZERO-D4-even-2, ZERO-D4-odd, the declared set.
+
+Remarks.
+- The two acceptance bars (1e-4 for the zeros, 1e-8 for Pöschl–Teller) come from the issue. The bars marked *(dev)* in the design
+  (the tail plant, the spreads, BLIND) were set after development numbers. None of them decides the acceptance.
+- The tail plant has a c/l² tail, not Ellis's 1/l⁴. It tests the method beside a power-law cut, not beside this cut.
+- The odd candidates. This code finds converged zeros, with winding 1, at both points #272 left as "not a zero". The two codes share
+  the operator and the sheet, so the disagreement is about #272's ray method or this series, and it is open. It is recorded in
+  `ellis_spectrum.md` beside #272's statement, which is not changed.
+
+Status: both near-cut zeros confirmed to 1e-4 by a second method (*numerical evidence*); the background and the operator
+*checked symbolically*.
