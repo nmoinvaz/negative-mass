@@ -186,3 +186,27 @@ Mutations (`logs/mut/`, copied in `pulse_response_d6_output.txt`), each with the
 ## Files
 
 `pulse_response_d6.py`, `pulse_response_d6_output.txt`, this note; raw `negative-mass-raw/I351-negative-mass-sprite1` (README, `DESIGN.md`, `cache/`, `cache_D5/`, `logs/`, `logs/mut/`, `dev/`).
+
+## Coordinator's review (#351)
+
+Read: the design (raw `DESIGN.md`, saved 2026-12-24 21:08:46 UTC per `DESIGN.saved_at`, with the code's sha256), the
+results, the report's list of changes after the development pass, and the diff. The diff holds only the three new files
+the task names.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`, copies of the raw `cache/`),
+into raw `I351-negative-mass-sprite1/mac_review` (`run_review.sh` there):
+- `record`: exit 0 in 99 s, 6 of 6 pass. Every PASS line and every printed ṙ and ρ is identical to the record's
+  `logs/record.log`.
+- `record --mutate=flip_source`: exit 1, failing ACC1-D6 and CTL-flip-source-D6, the record's set. Its TUNE-D6 line
+  reads A_lin* = 0.79636 against 0.79650 in the record, the process dependence of discrepancy 1.
+The other stages and mutations were not rerun.
+
+Remarks.
+- ACC1 does not see a 33 % change of the source coefficient (discrepancy 3); TUNE-D6 and NL-N6 do. The verdict on the
+  issue's first bar rests on those two checks as much as on ACC1.
+- One real number (A_lin* at one h) was seen before the design was saved (discrepancy 6); it enters no bar.
+- The comparison value 3.76e-4 is itself uncertain at the 4 % level (discrepancy 7).
+- The linear ρ is 0.048 at every B, so the linear transient accounts for #325's ρ at B = 0.01 and not at B ≥ 0.014
+  (discrepancy 8, open).
+
+Status: *numerical evidence* for both bars; the source at n = 4 is *checked symbolically*.
