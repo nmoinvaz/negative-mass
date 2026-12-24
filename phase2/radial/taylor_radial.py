@@ -914,6 +914,7 @@ CHECKS = ["P1", "P2", "P3", "G1", "G2", "S1", "S2", "S3", "S5", "A", "X1", "C", 
 # taylor_radial.md section 11: the checkpoint, the tail condition, the rows at the end of the family
 # ---------------------------------------------------------------------------------------------------------------
 CKPT_DIR = None  # --ckpt=DIR: where the base run wrote ckpt_<alpha_c>.txt and last.ckpt
+ROWS_FILE = None  # --rows=FILE: the step output whose rows K4 compares with the stored tokens
 
 
 def within_bound(token, value, rel=1e-8):
@@ -980,11 +981,37 @@ def check_K2():
     report("K2", all(r[1] for r in res) and l["fnorm"][-1] <= 1e-24, "; ".join(f"{n} {l[n][:14]} vs {tok[key]} ({d:.2f} units)" for (n, _, d), key in zip(res, ("w", "N", "M"))) + f"; fnorm {l['fnorm'][-1]:.1e}")
 
 
-END_CHECKS = ["K1", "K3", "K2"]
+def vs_tokens(l, tok):
+    res = [(n, *within_bound(tok[key], l[n])) for n, key in (("omega", "w"), ("N", "N"), ("M", "M"))]
+    return all(r[1] for r in res), "; ".join(f"{n} {Decimal(l[n]):.10f} vs {tok[key]} ({d:.2f} units)" for (n, _, d), key in zip(res, ("w", "N", "M")))
+
+
+def check_K4():
+    """11.6: the rows 4.0, 4.015 and 4.017906 of the step output ROWS_FILE against phantom_family.txt by the bound of 11.6"""
+    rows = {}
+    for ln in open(ROWS_FILE):
+        l = json.loads(ln)
+        if l.get("cmd") == "row":
+            rows[l["alpha_c"]] = l
+    for a in (4.0, 4.015, 4.017906):
+        ok, txt = vs_tokens(rows[a], stored_family()[a]) if a in rows else (False, "row missing")
+        report(f"K4 {a}", ok, f"fnorm {rows[a]['fnorm']:.1e}; {txt}" if a in rows else txt)
+
+
+def check_K4L():
+    """11.6: the star of the 4.017906 row re-solved at alpha_c = 4.01790625, the value phantom_quasi.py records for #10's last star
+    (the stored table prints it as 4.017906), against the token of 4.017906 by the bound of 11.6"""
+    ls = rust("resolve", timeout=3600, tag="K4L", restart=os.path.join(CKPT_DIR, "ckpt_4.017906.txt"), alpha=4.01790625)
+    l = [x for x in ls if x["cmd"] == "resolve"][0]
+    ok, txt = vs_tokens(l, stored_family()[4.017906])
+    report("K4L", ok and l["fnorm"][-1] <= 1e-24, f"alpha_c 4.01790625; {txt}; fnorm {l['fnorm'][-1]:.1e}")
+
+
+END_CHECKS = ["K1", "K3", "K2", "K4", "K4L"]
 
 
 def main():
-    global MUTATE, RAW, TAG, CKPT_DIR
+    global MUTATE, RAW, TAG, CKPT_DIR, ROWS_FILE
     argv = sys.argv[1:]
     only = None
     arc_log = None
@@ -1010,6 +1037,8 @@ def main():
             TAG = a.split("=", 1)[1]
         elif a.startswith("--ckpt="):
             CKPT_DIR = a.split("=", 1)[1]
+        elif a.startswith("--rows="):
+            ROWS_FILE = a.split("=", 1)[1]
     if "--gen" in argv:
         gen()
         return
@@ -1033,7 +1062,7 @@ def main():
                              "multishoot's recursion against the crate's own Num-lane recursion (star_ref.rs) at the node r = 4.5 of the canonical star"),
         "S3": check_S3, "S5": check_S5, "A": check_A, "E2": lambda: check_E2(arc_log),
         "X1": lambda: (check_X1(1, "p"), check_X1(-1, "m")),
-        "K1": check_K1, "K2": check_K2, "K3": check_K3,
+        "K1": check_K1, "K2": check_K2, "K3": check_K3, "K4": check_K4, "K4L": check_K4L,
         "C": lambda: check_C(arc_log), "F": lambda: check_F(arc_log), "Cs": lambda: check_C(arc_log, alpha_max=1.30), "Fs": lambda: check_F(arc_log, alpha_max=1.10), "Z": lambda: check_Z(arc_log), "FOLD": check_fold,
     }
     for name in (only if only else CHECKS):  # `only` may name the control checks Cs and Fs, which are not in the default list
