@@ -8,6 +8,7 @@ asym_throat.md as committed before the runs of record; MEMBERS, BARS and MUTATIO
     python3 asym_throat.py job --D=4 --bR=0.4 --bL=0 --h=0.01 --X=400 --out=DIR      one run (npz of throat_locus.save_run)
     python3 asym_throat.py analyze --runs=DIR [--runs=DIR2]        every check and table on the stored runs (exit 1 if a check fails)
     python3 asym_throat.py all --runs=DIR --i230=DIR               derive, plant and analyze
+    python3 asym_throat.py noise --runs=DIR [--mutate=noise_off]   post hoc, report only: the local exponent's scatter at the two h, and planted noise (NZ1 to NZ3)
     python3 asym_throat.py mutate --mutate=NAME --i230=DIR         derive, plant and the reduced suite with one input broken (a development cache in --cache)
     python3 asym_throat.py dev --i230=DIR                          the same with nothing broken
 
@@ -64,6 +65,7 @@ MUTATIONS = {
     "no_last2": (["JTK"], ["ALT", "PAR", "SPL", "HH"]),
     "pl_b": (["PL1"], []),
     "pl_split": (["PL2"], []),
+    "noise_off": (["NZ2"], ["NZ3"]),
 }
 
 results = []
@@ -486,6 +488,59 @@ def stored_suite(dirs):
     return S
 
 
+# --------------------------------------------------------------------------------------------------------------------
+# Post hoc, after the JTK misses of the runs of record were seen. Report only: it changes no bar and no verdict.
+# The question: is the miss of k_inf at the finer h the size that the finer h's scatter of the local exponent makes it? Each member's coarser-h series
+# gets white noise of the variance that the finer h's fit residual has beyond the coarser h's (sigma^2 = rms_f^2 - rms_c^2), 200 seeds, and the
+# unchanged ts.k_inf reads it. Criteria, written before the first run of this command:
+#   NZ1  kseries reproduces the stored k_inf of the coarser run to 1e-12 relative, for every member.
+#   NZ2  the observed finer-h k_inf (relative to the prediction) lies inside the 2.5 to 97.5 percentile band of the planted ones for at least 12 of the
+#        14 members. (--mutate=noise_off sets sigma = 0, the band collapses onto the coarser-h value, and NZ2 must fail.)
+#   NZ3  every member whose finer-h read misses the 1e-3 bar has at least 5 % of the planted reads past 1e-3.
+# White noise is an assumption: the scatter of a numerical derivative is correlated, so the test is not a proof of the cause; it shows whether the
+# observed size is what scatter of the observed size does to this estimator.
+# --------------------------------------------------------------------------------------------------------------------
+NZ = dict(seeds=200, band=(2.5, 97.5), in_band=12, miss=1e-3, miss_fraction=0.05)
+
+
+def kseries(L):
+    """r and the local exponent of a stored locus series, as `reading` takes them (the last BARS['drop'] points dropped)."""
+    o = tl.locus_observer(L)
+    ok = np.isfinite(L["r"]) & np.isfinite(o["H"]) & np.isfinite(o["rho"]) & np.isfinite(L["tau"]) & np.isfinite(L["v"]) & (o["H"] != 0)
+    ix = np.where(ok)[0][:-BARS["drop"]]
+    return L["r"][ix], ts.local_exponent(L["tau"][ix], o["H"][ix])
+
+
+def chk_noise(S, dirs):
+    print("\n    id    D  h_coarse  h_fine    rms_c     rms_f   f/c   sigma     k_inf rel (coarse, fine g)         planted: median     2.5%      97.5%   past bar  g<0.06   in band")
+    in_band, misses, nz1 = 0, [], []
+    for mid, m in S.items():
+        D, bR, bL, _, X = MEMBERS[mid]
+        hc, hf = sorted(m["runs"], reverse=True)
+        sc, sf = m["runs"][hc], m["runs"][hf]
+        path = next(os.path.join(dr, run_name(D, bR, bL, hc, X) + ".npz") for dr in dirs if os.path.exists(os.path.join(dr, run_name(D, bR, bL, hc, X) + ".npz")))
+        r, kl = kseries(tl.load_run(path))
+        ki0 = ts.k_inf(r, kl)[0]
+        nz1.append(abs(ki0 - sc["kinf"]) / abs(ki0))
+        sigma = 0.0 if mut("noise_off") else math.sqrt(max(sf["rms"] ** 2 - sc["rms"] ** 2, 0.0))
+        kp = sc["k_pred"]
+        planted = np.array([ts.k_inf(r, kl + np.random.default_rng(seed).normal(0.0, sigma, len(kl)))[:2] for seed in range(NZ["seeds"])])
+        rel, g = planted[:, 0] / kp - 1, planted[:, 1]
+        lo, med, hi = np.percentile(rel, [NZ["band"][0], 50, NZ["band"][1]])
+        obs = sf["kinf"] / kp - 1
+        inside = lo - 1e-15 <= obs <= hi + 1e-15
+        in_band += inside
+        past = float(np.mean(np.abs(rel) > NZ["miss"]))
+        if abs(obs) > NZ["miss"]:
+            misses.append((mid, past))
+        print(f"    {mid:<4s}  {D}  {hc:<8g}  {hf:<8g}  {sc['rms']:.2e}  {sf['rms']:.2e}  {sf['rms'] / sc['rms']:4.1f}  {sigma:.2e}  {sc['kinf'] / kp - 1:+.1e}  {obs:+.1e} {sf['g']:4.2f}"
+              f"               {med:+.1e}  {lo:+.1e}  {hi:+.1e}   {past:6.1%}  {float(np.mean(g < 0.06)):6.1%}   {'yes' if inside else 'NO'}")
+    check("NZ1", "kseries reproduces the stored k_inf of the coarser run", max(nz1) <= 1e-12, f"worst {max(nz1):.1e}, {len(nz1)} members")
+    check("NZ2", "the observed finer-h k_inf lies in the planted 2.5 to 97.5 percent band", in_band >= NZ["in_band"], f"{in_band} of {len(S)} members (need {NZ['in_band']})")
+    check("NZ3", "each finer-h member past the bar has at least 5 % of the planted reads past it", all(f >= NZ["miss_fraction"] for _, f in misses),
+          "; ".join(f"{mid} {f:.1%}" for mid, f in misses) or "no member past the bar")
+
+
 def main():
     global MUT
     argv = sys.argv[1:]
@@ -505,6 +560,8 @@ def main():
     if mutname:
         if mutname not in MUTATIONS:
             sys.exit(f"unknown mutation {mutname}; known: {', '.join(sorted(MUTATIONS))}")
+        if mutname == "noise_off" and cmd != "noise":
+            sys.exit("noise_off belongs to the noise command: python3 asym_throat.py noise --runs=DIR --mutate=noise_off")
         MUT = mutname
     if cmd == "job":
         job([x for x in rest if not x.startswith("--mutate=")])
@@ -522,14 +579,16 @@ def main():
         analyze(S, SPL_GROUPS, PAR_PAIRS, HELD)
     elif cmd in ("mutate", "dev"):
         analyze(reduced_suite(cache), RED_SPL, RED_PAR)
+    elif cmd == "noise":
+        chk_noise(stored_suite(runs), runs)
     bad = [c for c, ok in results if ok is False]
     print(f"\n{sum(1 for _, ok in results if ok)} of {sum(1 for _, ok in results if ok is not None)} checks pass; failing: {bad}")
-    if cmd == "mutate":
+    if cmd == "mutate" or (cmd == "noise" and MUT):
         sure, maybe = MUTATIONS[mutname]
         fired = set(bad)
         print(f"mutation {mutname}: declared {sorted(sure)} (maybe {sorted(maybe)}); fired {sorted(fired)}; " + ("declared all fired" if set(sure) <= fired else f"SILENT: {sorted(set(sure) - fired)}")
               + ("" if fired <= set(sure) | set(maybe) else f"; extra: {sorted(fired - set(sure) - set(maybe))}"))
-    sys.exit(1 if (bad and cmd != "mutate") else 0)
+    sys.exit(1 if (bad and cmd != "mutate" and not (cmd == "noise" and MUT)) else 0)
 
 
 if __name__ == "__main__":
