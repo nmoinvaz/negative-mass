@@ -1,0 +1,199 @@
+second_sheet_output.txt: outputs of record for #290 (notes/wormhole_evolution/second_sheet.py, run from that directory).
+Each stage below is one command `python3 second_sheet.py run <args>` under nice -n 10, OMP_NUM_THREADS=1, PYTHONDONTWRITEBYTECODE=1; the exit status is the first line of its section.
+The logs are copied unchanged from negative-mass-raw I290-negative-mass-sprite1/runs; the controls (--mutate=NAME) are summarized at the end.
+
+========================================================================================================================
+$ python3 second_sheet.py run --only=ref    [exit 0]
+========================================================================================================================
+second_sheet.py  sha256 b8878ee5d98c  mutate=None  only=['ref']  sector=None
+
+== REF: the planted pole by an independent route (mpmath Taylor stepping, own series start, two precisions, two paths)
+   dps 30, ray -2.3, l_m 2: W = (-0.28171900516759418102941785 - 0.095839408061409035126264921j)
+   dps 45, ray -2.3, l_m 2: W = (-0.28171900516759418102941785 - 0.095839408061409035126264921j)
+   dps 30, ray -2.0, l_m 3: W = (-0.28171900516759418102941785 - 0.095839408061409035126264921j)
+   dps 45, ray -2.0, l_m 3: W = (-0.28171900516759418102941785 - 0.095839408061409035126264921j)
+PASS    REF1: pole of the planted potential (c = 3, a = 1, g = -0.3435, b = 0.5, even): W* = (-0.28171900516759418103 - 0.095839408061409035126j); spread over two precisions and two paths 9.0e-31 (bar 1e-20); 233 s
+PASS    REF2: the scanning code's J equals the independent route's J at three points of the second sheet and the cut: worst relative difference 7.3e-12 (bar 1e-9)
+PASS    REF3-P1: independent winding of J over the P1 box, 20 digits, edge steps 0.05 and 0.025: 1.000 and 1.000 (want 1), max phase steps 0.63, 0.31; 53 s
+PASS    REF3-P2: independent winding of J over the empty box (g = 0), 20 digits, edge steps 0.05 and 0.025: 0.000 and -0.000 (want 0), max phase steps 0.09, 0.05; 53 s
+
+4 checks, 4 pass, 0 fail
+
+========================================================================================================================
+$ python3 second_sheet.py run --only=sheet,planted    [exit 0]
+========================================================================================================================
+second_sheet.py  sha256 b8878ee5d98c  mutate=None  only=['sheet', 'planted']  sector=None
+
+== SHEET: how the second sheet is reached, continuity with #272's first-sheet values, independence of ray and l_m
+   rays used, S1: (l_m, theta, mu = pi/2 - arg(W e^{i theta})), W = -0.4 + i y and -0.15 + i y
+     Re W = -0.40: y +0.05: (2, -1.75, 0.30); y +0.00: (2, -1.87, 0.30); y -0.10: (2, -2.12, 0.30); y -0.20: (2, -2.33, 0.30); y -0.30: (2, -2.40, 0.19); y -0.40: (5, -2.66, 0.30)
+     Re W = -0.15: y +0.05: (2, -1.55, 0.30); y +0.00: (2, -1.87, 0.30); y -0.10: (2, -2.40, 0.24); y -0.20: (5, -2.80, 0.30); y -0.30: (8, -2.95, 0.27); y -0.40: (8, -2.95, 0.17)
+PASS    C1a-D4-even: first-sheet strip Im W in {0, 0.03, 0.05}, Re W in (-1.2, -0.8, -0.5, -0.3, -0.15): #272's M_a = J x (known amplitude factor) to 4.8e-13 (bar 1e-09)
+PASS    C1b-D4-even: same strip: J on a ray at theta = -2.30 (beyond -pi/2) against J on #272's ray: relative difference 2.0e-05 (bar 1e-04)
+PASS    C1a-D4-odd: first-sheet strip Im W in {0, 0.03, 0.05}, Re W in (-1.2, -0.8, -0.5, -0.3, -0.15): #272's M_a = J x (known amplitude factor) to 3.6e-13 (bar 1e-09)
+PASS    C1b-D4-odd: same strip: J on a ray at theta = -2.30 (beyond -pi/2) against J on #272's ray: relative difference 2.0e-05 (bar 1e-04)
+PASS    C1a-D5-even: first-sheet strip Im W in {0, 0.03, 0.05}, Re W in (-1.2, -0.8, -0.5, -0.3, -0.15): #272's M_a = J x (known amplitude factor) to 7.9e-05 (bar 5e-04)
+PASS    C1b-D5-even: same strip: J on a ray at theta = -2.30 (beyond -pi/2) against J on #272's ray: relative difference 4.6e-07 (bar 1e-05)
+PASS    C1a-D5-odd: first-sheet strip Im W in {0, 0.03, 0.05}, Re W in (-1.2, -0.8, -0.5, -0.3, -0.15): #272's M_a = J x (known amplitude factor) to 7.9e-05 (bar 5e-04)
+PASS    C1b-D5-odd: same strip: J on a ray at theta = -2.30 (beyond -pi/2) against J on #272's ray: relative difference 4.6e-07 (bar 1e-05)
+PASS    C2-D4-even: second sheet, 14 points (Im W < 0): J at l_m = 2, 5, 8 (settings S1, S2, S3: different rays, far points, tolerances) agrees to 1.4e-06 (bar 1e-05)
+PASS    C2-D4-odd: second sheet, 14 points (Im W < 0): J at l_m = 2, 5, 8 (settings S1, S2, S3: different rays, far points, tolerances) agrees to 1.4e-06 (bar 1e-05)
+PASS    C2-D5-even: second sheet, 14 points (Im W < 0): J at l_m = 2, 5, 8 (settings S1, S2, S3: different rays, far points, tolerances) agrees to 6.1e-08 (bar 1e-05)
+PASS    C2-D5-odd: second sheet, 14 points (Im W < 0): J at l_m = 2, 5, 8 (settings S1, S2, S3: different rays, far points, tolerances) agrees to 1.6e-07 (bar 1e-05)
+== PLANTED: the pole just across the cut through the scanning code
+   planted even P1: box Re [-0.500, -0.200] Im [-0.200, 0.050]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 7.295e-02 at -0.2000-0.0800i (median |J| 2.18e-01); max phase step 0.13; 86 s
+      zero at W = -0.28171901 -0.09583941i (S1), -0.28171901 -0.09583941i (S2): settings differ by 8.1e-13
+PASS    P1: planted pole found: count 1, unresolved 0; position S1 -0.2817190052 -0.0958394081i, S2 -0.2817190052 -0.0958394081i; error against the independent route ['2.4e-13', '1.0e-12'] (bar 1e-6)
+   planted even P2: box Re [-0.500, -0.200] Im [-0.200, 0.050]: count 0 in 1 resolved leaf(s), 0 unresolved; edge windings ['0.000/-0.000']; min|J| on edges 5.938e+00 at -0.2000+0.0500i (median |J| 8.29e+00); max phase step 0.02; 8 s
+PASS    P2: no pole in the box (g = 0): count 0, unresolved 0 (the independent winding of the same box is REF3-P2)
+   planted P4: tiles split at Re W = -0.2817190 (the pole): unsplit windings ['1.000', '-0.000'], max phase steps ['3.11', '3.11']; partition shifted by -0.05 resolves with counts [0, 1], 0 unresolved
+PASS    P4: two tiles sharing an edge through the pole: the counting rule leaves both with an unresolved leaf, not counted ([True, True]); the shifted partition counts [0, 1] (sum 1), unresolved 0; pole error ['2.6e-13', '8.6e-13']
+   planted even P3-A (Ellis box size, shifted onto the pole): box Re [-0.877, -0.177] Im [-0.298, 0.152]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 8.285e-02 at -0.1767-0.0583i (median |J| 8.15e-01); max phase step 0.08; 119 s
+      zero at W = -0.28171901 -0.09583941i (S1), -0.28171901 -0.09583941i (S2): settings differ by 2.1e-12
+PASS    P3-A: box of the size of Ellis box A (0.700 x 0.45) shifted to contain the planted pole: count 1, zeros located 1, pole found to 1e-6: True
+   planted even P3-B (Ellis box size, shifted onto the pole): box Re [-0.537, -0.237] Im [-0.298, 0.152]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 4.745e-02 at -0.2367-0.0883i (median |J| 4.78e-01); max phase step 0.18; 70 s
+      zero at W = -0.28171901 -0.09583941i (S1), -0.28171901 -0.09583941i (S2): settings differ by 2.1e-12
+PASS    P3-B: box of the size of Ellis box B (0.300 x 0.45) shifted to contain the planted pole: count 1, zeros located 1, pole found to 1e-6: True
+   planted even P3-C (Ellis box size, shifted onto the pole): box Re [-0.537, -0.237] Im [-0.298, 0.152]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 4.745e-02 at -0.2367-0.0883i (median |J| 4.78e-01); max phase step 0.18; 0 s
+      zero at W = -0.28171901 -0.09583941i (S1), -0.28171901 -0.09583941i (S2): settings differ by 2.1e-12
+PASS    P3-C: box of the size of Ellis box C (0.300 x 0.45) shifted to contain the planted pole: count 1, zeros located 1, pole found to 1e-6: True
+   planted even P3-F (Ellis box size, shifted onto the pole): box Re [-1.387, -0.087] Im [-0.298, 0.152]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 8.138e-02 at -0.0867-0.0083i (median |J| 1.73e+00); max phase step 0.08; 189 s
+      zero at W = -0.28171901 -0.09583941i (S1), -0.28171901 -0.09583941i (S2): settings differ by 1.7e-12
+PASS    P3-F: box of the size of Ellis box F (1.300 x 0.45) shifted to contain the planted pole: count 1, zeros located 1, pole found to 1e-6: True
+
+19 checks, 19 pass, 0 fail
+
+========================================================================================================================
+$ python3 second_sheet.py run --only=ellis --sector=4,even    [exit 0]
+========================================================================================================================
+second_sheet.py  sha256 b8878ee5d98c  mutate=None  only=['ellis']  sector=(4, 'even')
+
+== ELLIS D = 4 even: zeros of J in the boxes of Re W in [-1.4, -0.1], Im W in [-0.4, 0.05]
+   D=4 even whole box F: box Re [-1.400, -0.100] Im [-0.400, 0.050]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 9.704e-02 at -0.1000-0.0100i (median |J| 2.97e+00); max phase step 0.11; 33 s
+   partition of F into three boxes: interior edges shifted by +0.00
+   D=4 even box A: Re [-1.400, -0.700] Im [-0.400, 0.050]: count 0, 1 resolved leaf(s), 0 unresolved; edge windings (h = 0.02 / 0.01) ['0.000/-0.000']; min|J| on edges ['1.816e+00/1.816e+00'] (h = 0.02 / 0.01) at ['-0.7000+0.0500i']; max phase step 0.03
+PASS    E1-D4-even-A: box A resolved: 1 leaf(s), 0 unresolved, count 0
+   D=4 even box B: Re [-0.700, -0.400] Im [-0.400, 0.050]: count 0, 1 resolved leaf(s), 0 unresolved; edge windings (h = 0.02 / 0.01) ['-0.000/0.000']; min|J| on edges ['5.492e-01/5.492e-01'] (h = 0.02 / 0.01) at ['-0.4000-0.1000i']; max phase step 0.07
+PASS    E1-D4-even-B: box B resolved: 1 leaf(s), 0 unresolved, count 0
+   D=4 even box C: Re [-0.400, -0.100] Im [-0.400, 0.050]: count 1, 1 resolved leaf(s), 0 unresolved; edge windings (h = 0.02 / 0.01) ['1.000/1.000']; min|J| on edges ['9.708e-02/9.704e-02'] (h = 0.02 / 0.01) at ['-0.1000-0.0100i']; max phase step 0.11
+      zero at W = -0.20007856 -0.26200061i (S1), -0.20007856 -0.26200061i (S2): settings differ by 7.0e-12; rate 0.20008, frequency 0.26200, period 23.98, e-folding time 5.00
+PASS    S-D4-even: the zero at -0.20007856 -0.26200061i agrees between settings S1 and S2 (far point, ray, tolerance): 7.0e-12 (bar 1e-6)
+      independent route (mpmath, own integrator and series), 30 digits, l_m 5, ray -2.7: W = (-0.2000785639596732064855 - 0.2620006143875010006272j)
+      independent route (mpmath, own integrator and series), 30 digits, l_m 8, ray -2.9: W = (-0.2000785639596732064855 - 0.2620006143875010006272j)
+      independent route (mpmath, own integrator and series), 40 digits, l_m 5, ray -2.7: W = (-0.2000785639596732064855 - 0.2620006143875010006272j)
+PASS    REF4-D4-even--0.200-0.262i: independent mpmath route re-finds the zero: spread over two precisions and two paths 3.22e-31 (bar 1e-20); scan minus route 1.2e-12 (bar 1e-9)
+PASS    E1-D4-even-C: box C resolved: 1 leaf(s), 0 unresolved, count 1
+PASS    E2-D4-even: whole box F: count 1 against the sum 1 of boxes A, B, C; unresolved 0
+   D=4 even control-A (box A size, shifted onto #272's zero -2.6187 +0.1527i): box Re [-3.214, -2.514] Im [-0.072, 0.378]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 2.015e+00 at -2.5137+0.1677i (median |J| 8.16e+00); max phase step 0.09; 141 s
+      zero at W = -2.61874348 +0.15268659i (S1), -2.61874348 +0.15268659i (S2): settings differ by 8.9e-10
+PASS    E3-D4-even-A: box of the size of box A shifted onto #272's zero: count 1, located 1, #272's zero found within 5e-4: True
+   D=4 even control-B (box B size, shifted onto #272's zero -2.6187 +0.1527i): box Re [-2.874, -2.574] Im [-0.072, 0.378]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 9.093e-01 at -2.5737+0.1577i (median |J| 5.98e+00); max phase step 0.21; 85 s
+      zero at W = -2.61874348 +0.15268659i (S1), -2.61874348 +0.15268659i (S2): settings differ by 9.0e-10
+PASS    E3-D4-even-B: box of the size of box B shifted onto #272's zero: count 1, located 1, #272's zero found within 5e-4: True
+   D=4 even control-C (box C size, shifted onto #272's zero -2.6187 +0.1527i): box Re [-2.874, -2.574] Im [-0.072, 0.378]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 9.093e-01 at -2.5737+0.1577i (median |J| 5.98e+00); max phase step 0.21; 1 s
+      zero at W = -2.61874348 +0.15268659i (S1), -2.61874348 +0.15268659i (S2): settings differ by 9.0e-10
+PASS    E3-D4-even-C: box of the size of box C shifted onto #272's zero: count 1, located 1, #272's zero found within 5e-4: True
+
+9 checks, 9 pass, 0 fail
+
+========================================================================================================================
+$ python3 second_sheet.py run --only=ellis --sector=4,odd    [exit 0]
+========================================================================================================================
+second_sheet.py  sha256 b8878ee5d98c  mutate=None  only=['ellis']  sector=(4, 'odd')
+
+== ELLIS D = 4 odd: zeros of J in the boxes of Re W in [-1.4, -0.1], Im W in [-0.4, 0.05]
+   D=4 odd whole box F: box Re [-1.400, -0.100] Im [-0.400, 0.050]: count 0 in 1 resolved leaf(s), 0 unresolved; edge windings ['0.000/-0.000']; min|J| on edges 3.422e+00 at -0.1000+0.0500i (median |J| 7.12e+00); max phase step 0.03; 34 s
+   partition of F into three boxes: interior edges shifted by +0.00
+   D=4 odd box A: Re [-1.400, -0.700] Im [-0.400, 0.050]: count 0, 1 resolved leaf(s), 0 unresolved; edge windings (h = 0.02 / 0.01) ['0.000/0.000']; min|J| on edges ['5.796e+00/5.796e+00'] (h = 0.02 / 0.01) at ['-0.7000+0.0500i']; max phase step 0.02
+PASS    E1-D4-odd-A: box A resolved: 1 leaf(s), 0 unresolved, count 0
+   D=4 odd box B: Re [-0.700, -0.400] Im [-0.400, 0.050]: count 0, 1 resolved leaf(s), 0 unresolved; edge windings (h = 0.02 / 0.01) ['0.000/-0.000']; min|J| on edges ['4.784e+00/4.784e+00'] (h = 0.02 / 0.01) at ['-0.4000+0.0500i']; max phase step 0.02
+PASS    E1-D4-odd-B: box B resolved: 1 leaf(s), 0 unresolved, count 0
+   D=4 odd box C: Re [-0.400, -0.100] Im [-0.400, 0.050]: count 0, 1 resolved leaf(s), 0 unresolved; edge windings (h = 0.02 / 0.01) ['-0.000/-0.000']; min|J| on edges ['3.422e+00/3.422e+00'] (h = 0.02 / 0.01) at ['-0.1000+0.0500i']; max phase step 0.03
+PASS    E1-D4-odd-C: box C resolved: 1 leaf(s), 0 unresolved, count 0
+PASS    E2-D4-odd: whole box F: count 0 against the sum 0 of boxes A, B, C; unresolved 0
+   D=4 odd control-A (box A size, shifted onto #272's zero -4.1310 +0.2149i): box Re [-4.726, -4.026] Im [-0.010, 0.440]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 2.252e-01 at -4.0260+0.2299i (median |J| 6.56e-01); max phase step 0.10; 146 s
+      zero at W = -4.13102398 +0.21484542i (S1), -4.13102426 +0.21484530i (S2): settings differ by 3.1e-07
+PASS    E3-D4-odd-A: box of the size of box A shifted onto #272's zero: count 1, located 1, #272's zero found within 5e-4: True
+   D=4 odd control-B (box B size, shifted onto #272's zero -4.1310 +0.2149i): box Re [-4.386, -4.086] Im [-0.010, 0.440]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 9.550e-02 at -4.0860+0.2199i (median |J| 4.76e-01); max phase step 0.22; 87 s
+      zero at W = -4.13102398 +0.21484542i (S1), -4.13102426 +0.21484530i (S2): settings differ by 3.1e-07
+PASS    E3-D4-odd-B: box of the size of box B shifted onto #272's zero: count 1, located 1, #272's zero found within 5e-4: True
+   D=4 odd control-C (box C size, shifted onto #272's zero -4.1310 +0.2149i): box Re [-4.386, -4.086] Im [-0.010, 0.440]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 9.550e-02 at -4.0860+0.2199i (median |J| 4.76e-01); max phase step 0.22; 0 s
+      zero at W = -4.13102398 +0.21484542i (S1), -4.13102426 +0.21484530i (S2): settings differ by 3.1e-07
+PASS    E3-D4-odd-C: box of the size of box C shifted onto #272's zero: count 1, located 1, #272's zero found within 5e-4: True
+
+7 checks, 7 pass, 0 fail
+
+========================================================================================================================
+$ python3 second_sheet.py run --only=ellis --sector=5,even    [exit 0]
+========================================================================================================================
+second_sheet.py  sha256 b8878ee5d98c  mutate=None  only=['ellis']  sector=(5, 'even')
+
+== ELLIS D = 5 even: zeros of J in the boxes of Re W in [-1.4, -0.1], Im W in [-0.4, 0.05]
+   D=5 even whole box F: box Re [-1.400, -0.100] Im [-0.400, 0.050]: count 0 in 1 resolved leaf(s), 0 unresolved; edge windings ['-0.000/-0.000']; min|J| on edges 9.638e-02 at -0.1000+0.0200i (median |J| 1.85e+00); max phase step 0.14; 34 s
+   partition of F into three boxes: interior edges shifted by +0.00
+   D=5 even box A: Re [-1.400, -0.700] Im [-0.400, 0.050]: count 0, 1 resolved leaf(s), 0 unresolved; edge windings (h = 0.02 / 0.01) ['0.000/0.000']; min|J| on edges ['1.640e+00/1.640e+00'] (h = 0.02 / 0.01) at ['-0.7000+0.0300i']; max phase step 0.03
+PASS    E1-D5-even-A: box A resolved: 1 leaf(s), 0 unresolved, count 0
+   D=5 even box B: Re [-0.700, -0.400] Im [-0.400, 0.050]: count 0, 1 resolved leaf(s), 0 unresolved; edge windings (h = 0.02 / 0.01) ['0.000/0.000']; min|J| on edges ['6.622e-01/6.622e-01'] (h = 0.02 / 0.01) at ['-0.4000+0.0500i']; max phase step 0.04
+PASS    E1-D5-even-B: box B resolved: 1 leaf(s), 0 unresolved, count 0
+   D=5 even box C: Re [-0.400, -0.100] Im [-0.400, 0.050]: count 0, 1 resolved leaf(s), 0 unresolved; edge windings (h = 0.02 / 0.01) ['-0.000/0.000']; min|J| on edges ['9.641e-02/9.638e-02'] (h = 0.02 / 0.01) at ['-0.1000+0.0200i']; max phase step 0.14
+PASS    E1-D5-even-C: box C resolved: 1 leaf(s), 0 unresolved, count 0
+PASS    E2-D5-even: whole box F: count 0 against the sum 0 of boxes A, B, C; unresolved 0
+   D=5 even control-A (box A size, shifted onto #272's zero -4.2347 +0.3743i): box Re [-4.830, -4.130] Im [0.149, 0.599]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 1.810e+01 at -4.1297+0.3793i (median |J| 8.28e+01); max phase step 0.08; 150 s
+      zero at W = -4.23470343 +0.37426005i (S1), -4.23470344 +0.37426002i (S2): settings differ by 3.7e-08
+PASS    E3-D5-even-A: box of the size of box A shifted onto #272's zero: count 1, located 1, #272's zero found within 5e-4: True
+   D=5 even control-B (box B size, shifted onto #272's zero -4.2347 +0.3743i): box Re [-4.490, -4.190] Im [0.149, 0.599]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 8.313e+00 at -4.1897+0.3793i (median |J| 5.44e+01); max phase step 0.21; 90 s
+      zero at W = -4.23470343 +0.37426005i (S1), -4.23470345 +0.37426002i (S2): settings differ by 3.9e-08
+PASS    E3-D5-even-B: box of the size of box B shifted onto #272's zero: count 1, located 1, #272's zero found within 5e-4: True
+   D=5 even control-C (box C size, shifted onto #272's zero -4.2347 +0.3743i): box Re [-4.490, -4.190] Im [0.149, 0.599]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 8.313e+00 at -4.1897+0.3793i (median |J| 5.44e+01); max phase step 0.21; 0 s
+      zero at W = -4.23470343 +0.37426005i (S1), -4.23470345 +0.37426002i (S2): settings differ by 3.9e-08
+PASS    E3-D5-even-C: box of the size of box C shifted onto #272's zero: count 1, located 1, #272's zero found within 5e-4: True
+
+7 checks, 7 pass, 0 fail
+
+========================================================================================================================
+$ python3 second_sheet.py run --only=ellis --sector=5,odd    [exit 0]
+========================================================================================================================
+second_sheet.py  sha256 b8878ee5d98c  mutate=None  only=['ellis']  sector=(5, 'odd')
+
+== ELLIS D = 5 odd: zeros of J in the boxes of Re W in [-1.4, -0.1], Im W in [-0.4, 0.05]
+   D=5 odd whole box F: box Re [-1.400, -0.100] Im [-0.400, 0.050]: count 1 in 1 resolved leaf(s), 0 unresolved; edge windings ['1.000/1.000']; min|J| on edges 3.354e-01 at -0.3800-0.4000i (median |J| 1.72e+00); max phase step 0.13; 33 s
+   partition of F into three boxes: interior edges shifted by -0.05
+   D=5 odd box A: Re [-1.400, -0.750] Im [-0.400, 0.050]: count 0, 1 resolved leaf(s), 0 unresolved; edge windings (h = 0.02 / 0.01) ['-0.000/0.000']; min|J| on edges ['1.417e+00/1.417e+00'] (h = 0.02 / 0.01) at ['-0.7500-0.1600i']; max phase step 0.03
+PASS    E1-D5-odd-A: box A resolved: 1 leaf(s), 0 unresolved, count 0
+   D=5 odd box B: Re [-0.750, -0.450] Im [-0.400, 0.050]: count 0, 1 resolved leaf(s), 0 unresolved; edge windings (h = 0.02 / 0.01) ['-0.000/-0.000']; min|J| on edges ['2.610e-01/2.607e-01'] (h = 0.02 / 0.01) at ['-0.4500-0.3200i']; max phase step 0.15
+PASS    E1-D5-odd-B: box B resolved: 1 leaf(s), 0 unresolved, count 0
+   D=5 odd box C: Re [-0.450, -0.100] Im [-0.400, 0.050]: count 1, 1 resolved leaf(s), 0 unresolved; edge windings (h = 0.02 / 0.01) ['1.000/1.000']; min|J| on edges ['2.610e-01/2.607e-01'] (h = 0.02 / 0.01) at ['-0.4500-0.3200i']; max phase step 0.15
+      zero at W = -0.38528205 -0.32113011i (S1), -0.38528205 -0.32113011i (S2): settings differ by 1.2e-11; rate 0.38528, frequency 0.32113, period 19.57, e-folding time 2.60
+PASS    S-D5-odd: the zero at -0.38528205 -0.32113011i agrees between settings S1 and S2 (far point, ray, tolerance): 1.2e-11 (bar 1e-6)
+      independent route (mpmath, r0 as variable), 30 digits, r_m 3, ray -2.7: W = (-0.3852820489520673209752 - 0.3211301112545864320416j)
+      independent route (mpmath, r0 as variable), 30 digits, r_m 4, ray -2.8: W = (-0.3852820489520673209752 - 0.3211301112545864320416j)
+      independent route (mpmath, r0 as variable), 40 digits, r_m 3, ray -2.7: W = (-0.3852820489520673209752 - 0.3211301112545864320416j)
+PASS    REF4-D5-odd--0.385-0.321i: independent mpmath route (variable r0, no background integration) re-finds the zero: spread over two precisions and two paths 6.55e-31 (bar 1e-20); scan minus route 4.3e-13 (bar 1e-9)
+PASS    X1-D5-odd--0.385-0.321i: #272's own M_a (ellis_spectrum.Ma_e2, l_m = 2) on the ray theta = -2.4 finds the zero at -0.3852820490 -0.3211301113i: difference from the scan 3.6e-13 (bar 1e-6)
+PASS    E1-D5-odd-C: box C resolved: 1 leaf(s), 0 unresolved, count 1
+PASS    E2-D5-odd: whole box F: count 1 against the sum 1 of boxes A, B, C; unresolved 0
+
+7 checks, 7 pass, 0 fail
+
+========================================================================================================================
+Controls (--mutate=NAME): exit status and the checks that fail; every mutated run must exit 1
+========================================================================================================================
+across_branch   sha256 b8878ee5d98c  mutate=across_branch  only=['sheet']  sector=None  [exit 1]  8 pass; FAIL: C1b-D4-even, C1b-D4-odd, C1b-D5-even, C1b-D5-odd  = declared set
+coarse_e        sha256 b8878ee5d98c  mutate=coarse_edges  only=['ellis']  sector=(4, 'even')  [exit 1]  1 pass; FAIL: E1-D4-even-B, E1-D4-even-C, E2-D4-even, E3-D4-even-A, E3-D4-even-B, E3-D4-even-C  = declared set
+coarse_p        sha256 b8878ee5d98c  mutate=coarse_edges  only=['planted']  sector=None  [exit 1]  1 pass; FAIL: P1, P4, P3-A, P3-B, P3-C, P3-F  = declared set
+empty_pole      sha256 b8878ee5d98c  mutate=empty_pole  only=['planted']  sector=None  [exit 1]  6 pass; FAIL: P2  = declared set
+first_sheet_e   sha256 b8878ee5d98c  mutate=first_sheet  only=['ellis']  sector=(4, 'even')  [exit 1]  1 pass; FAIL: E1-D4-even-A, E1-D4-even-B, E1-D4-even-C, E3-D4-even-A, E3-D4-even-B, E3-D4-even-C  = declared set
+first_sheet_p   sha256 b8878ee5d98c  mutate=first_sheet  only=['planted']  sector=None  [exit 1]  0 pass; FAIL: P1, P2, P4, P3-A, P3-B, P3-C, P3-F  = declared set
+mono_e          sha256 b8878ee5d98c  mutate=mono_ray  only=['ellis']  sector=(4, 'even')  [exit 1]  0 pass; FAIL: E1-D4-even-A, E1-D4-even-B, E1-D4-even-C, E2-D4-even, E3-D4-even-A, E3-D4-even-B, E3-D4-even-C  = declared set
+mono_p          sha256 b8878ee5d98c  mutate=mono_ray  only=['planted']  sector=None  [exit 1]  0 pass; FAIL: P1, P2, P4, P3-A, P3-B, P3-C, P3-F  = declared set
+no_split        sha256 b8878ee5d98c  mutate=no_split  only=['planted']  sector=None  [exit 1]  6 pass; FAIL: P4  = declared set
+no_weight       sha256 b8878ee5d98c  mutate=no_weight  only=['sheet']  sector=None  [exit 1]  4 pass; FAIL: C1a-D4-even, C1a-D4-odd, C1a-D5-even, C1a-D5-odd, C2-D4-even, C2-D4-odd, C2-D5-even, C2-D5-odd  = declared set
+ref_box         sha256 b8878ee5d98c  mutate=ref_box  only=['ref']  sector=None  [exit 1]  3 pass; FAIL: REF3-P1  = declared set
+ref_pert_e4     sha256 b8878ee5d98c  mutate=ref_pert  only=['ellis']  sector=(4, 'even')  [exit 1]  8 pass; FAIL: REF4-D4-even--0.200-0.262i  = declared set
+ref_pert_e5     sha256 b8878ee5d98c  mutate=ref_pert  only=['ellis']  sector=(5, 'odd')  [exit 1]  6 pass; FAIL: REF4-D5-odd--0.385-0.321i  = declared set
+ref_pert_ref    sha256 b8878ee5d98c  mutate=ref_pert  only=['ref']  sector=None  [exit 1]  3 pass; FAIL: REF1  = declared set
+scan_a          sha256 b8878ee5d98c  mutate=scan_a  only=['ref']  sector=None  [exit 1]  3 pass; FAIL: REF2  = declared set
+scan_c          sha256 b8878ee5d98c  mutate=scan_c  only=['planted']  sector=None  [exit 1]  1 pass; FAIL: P1, P4, P3-A, P3-B, P3-C, P3-F  = declared set
+shift_off_e     sha256 b8878ee5d98c  mutate=shift_off  only=['ellis']  sector=(4, 'odd')  [exit 1]  4 pass; FAIL: E3-D4-odd-A, E3-D4-odd-B, E3-D4-odd-C  = declared set
+shift_off_p     sha256 b8878ee5d98c  mutate=shift_off  only=['planted']  sector=None  [exit 1]  3 pass; FAIL: P3-A, P3-B, P3-C, P3-F  = declared set
+x1_shift        sha256 b8878ee5d98c  mutate=x1_shift  only=['ellis']  sector=(5, 'odd')  [exit 1]  6 pass; FAIL: X1-D5-odd--0.385-0.321i  = declared set
