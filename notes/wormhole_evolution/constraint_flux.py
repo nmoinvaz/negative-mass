@@ -587,11 +587,11 @@ def causes(i226, raw):
                     print(f"    t < {t:4.1f}  " + " ".join(f"{x:.3e}" for x in v) + "   " + " ".join(f"{a:6.2f}" for a in ratios(v)))
     print(f"  all bins below t = 3.5, all sets above: ratios {min(early):.3f} to {max(early):.3f}")
 
-    print("\nt of the summed maximum at k = 0..3")
+    print("\nWhere the summed maximum sits at k = 0..3: t, |x| (the throat is at x = 0)")
     for D in (5, 6):
         for tag in ("st", "sm", "sp", "blo", "bqlo", "bhi"):
             at = [max((R[f"{tag}_D{D}_k{k}"][w] for w in "AB"), key=lambda v: v["max"]) for k in range(4)]
-            print(f"  {tag:5s} D={D}  " + "  ".join(f"{v['t']:6.3f}" for v in at))
+            print(f"  {tag:5s} D={D}  " + "  ".join(f"{v['t']:6.3f} {abs(v['xp'] - v['xm']) / math.sqrt(2):5.2f}" for v in at))
 
     print("\nPer cell on the lattice, split by the ray edge line (a on x+ = 0, b on x- = 0); k = 1, 2, 3 of S -")
     for D in (5, 6):
