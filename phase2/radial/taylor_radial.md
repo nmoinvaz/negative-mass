@@ -225,6 +225,7 @@ My step test also required Newton's own flag (tolerance 1e-28) beyond A2's resid
 
 1. **The arclength step length.** The step stays near 1e-3 in alpha_c per point (d ln k per point 6e-4 on the weak side, 1.6e-3 at k = 0.35). The scaled step norm
    (`Scaling::Iterates`, needed so that Newton sees the tail unknowns of size 1e-44 and below) may let the tail, ln P about -2kr over 44 decades, set the step. Not tested.
+   2026-12-25: tested in section 13 (#235) and not supported; the step cap `ds_max` binds instead.
 2. **The floor at k < 0.104.** The layout's outer radius R = r_t against the decay length 1/k = 9.6 at the stall, or the accuracy of the tail condition u = -k - 1/r_t (no O(1/r^2)
    or gravitational correction) at that radius. r_t of the rows is 377.5 (alpha_c = 3.7, k = 0.367), 425.0 (3.8, 0.305), 514 to 516 (3.9, 0.226); the same layout rule
    (r_cut = r_x + ln(P(r_x)/1e-44)/(2k), r_t = r_cut + 40/k) extrapolated from these three rows gives R of about 930 to 980 at the stall (an extrapolation, not a measurement), against
@@ -995,3 +996,469 @@ Remarks.
 - The qd planted lane, Q1b and Q2 are not done.
 
 Status: *numerical evidence* for σ₀² at α₀ = 2.0 and 3.0 and for ω_N, ω_M of the qd stars.
+
+## 13. Arclength step norm (#235)
+
+Design, written before the pilot and every run of record (raw `I235-negative-mass-sprite2`, machine
+negative-mass-sprite2; the copy `~/out235/DESIGN.md` is dated by its file time). Nothing in 13.1 to 13.7 is a result;
+13.8 is filled after the runs. Status words follow AGENTS.md. Commands run from `phase2/radial/taylor_radial/` after
+`cargo build --release --locked -j 4`; `RAW` is the raw folder; every run is `nice -n 10` with `RAYON_NUM_THREADS=1
+OMP_NUM_THREADS=1`.
+
+### 13.1 What is asked, and the premise
+
+#235 asks for #194's arclength path of the phantom family (eps = -1) to reach alpha_c = 3.7 in fewer than 1370 points at the
+same tolerances, with the rows at 2.0, 3.0 and 3.5 unchanged from #194's to their printed digits, and a control that
+restores the full norm showing the old count. #194 (A2) stopped the family's arclength at 2.0184: 1370 points reached
+3.736 in dev_02 (137 chunks of 10, 2168 s). #233 then changed the layout (`layout=1 tailbc=1`), after which ln P(r_t) =
+-185.9 at every star run (11.10), so the tail unknowns are of size e^-186 = 1e-81 at most, not 1e-70 to 1e-300.
+
+**The premise is checked first** (the pilot, 13.5): #194's arclength run to alpha_c = 3.7 on main's crate with `layout=1
+tailbc=1`, default norm, counting points. If it already takes fewer than 1370 points, the change is not needed for the
+issue's count; the report then gives that count and the three rows, and the change is still made only for the reason
+stated in 13.2 (the comparison against the pilot's own count, which is the fair baseline, since #194's 1370 is on the
+old layout). The pilot is stopped at 2 h of wall time.
+
+`arc` took no layout options (it built `StarCfg::new`); the pilot needs them, so the one enabling edit, before the
+pilot, is `cmd_arc` in `src/main.rs` building its config with `end::cfg_args(a, eps)`, which is `StarCfg::new` plus
+`dmax` and, only when given, `tail`, `layout`, `tailbc`, `ext`: with none of them given the config is the same value
+(13.6, check D).
+
+**Count definition.** Points = the sum of the chunks' `points` up to and including the first chunk whose `alpha_end` is
+at least 3.7 (chunks of 10 points, as #194's 137 x 10 = 1370; `track` length). Also reported: the number of path points
+with alpha_c < 3.7 from `dump=1`. #194's own count to 3.7 is read from dev_02's chunk lines (first chunk end at or above
+3.7).
+
+### 13.2 The change, and why this one of the two
+
+Where the step is set. `continuation` takes ds from the first corrector contraction theta_0 (target 0.125): the next ds
+is ds sqrt(0.125 / theta_0) within [ds/2, 2 ds]. theta_0 = |dz_bar| / |dz| is measured in NLEQ-ERR's scaled norm,
+weights w_i = max(floor, (|z_i| + |z'_i|) / 2), because `cont::opts` sets `Scaling::Iterates { floor: 1e-250 }` (needed
+for the star solves: without it Newton stalled at 2e-24 on tail unknowns). In that norm each unknown counts relative to
+its own size, so a tail P that falls by a factor e^(2 r dk) per unit change of k has a relative predictor error of order
+(d ln P)^2 / 2 and can set theta_0 and so the step. The tangent itself is normalized in the plain 2-norm (|t| = 1 in
+f64), in which tail unknowns do not count; the length ds is that 2-norm's. This is hypothesis 1 of section 7 (numerical
+evidence is what 13.8 reports, not what this paragraph says).
+
+**Chosen: exclude the tail from the step norm by raising the weights' floor in the arclength corrector only**
+(`arcfloor=F`, default 1e-250, the present value, so the default path is the same). Unknowns below F then count in
+absolute terms against F, so a tail P of 1e-40 contributes 1e-40 / F of its relative size. Newton's convergence test is
+the residual (tol 1e-26 on the scaled rows), not the norm, so the tail rows are still solved; only the damping and the
+contraction measure ignore them. Reasons for this and against ln P as the unknown:
+
+- It is the library's own knob (`Scaling::Iterates { floor }`, "the size below which an unknown counts as small in
+  absolute terms"). It needs one number in `cont::opts`, no change to multisolver, multishoot or multidouble, and no
+  change to the star solves or the layout.
+- ln P as the unknown needs a wrapper `Family` that replaces P at every node (8 lanes each, the right data included) by
+  its logarithm, with the columns of the Jacobian and dF/dp scaled by P and the layout's row scales kept consistent;
+  multidouble 5.1.0 has no double-double exp or ln for the back-transform in the residual, so P = exp(y) would come from
+  f64 and cost the digits the rows are printed in. That is a larger change with a precision risk, for the same effect on
+  the norm.
+- The cost of the floor is that it cuts by size, not by field: any unknown below F is excluded, including small m and u
+  at the first node (r = 1e-8; m of order 1e-24, u of order 1e-8) and P in the tail beyond where it falls to F. Their
+  relative changes are smooth, so excluding them is harmless to the step; the sweep (13.4) shows whether F matters.
+
+If multisolver's `arclength` lacked what this needs, the work would stop and say so. It does not: `ArcOpts.newton`
+carries the scaling, and `continuation` passes it to the corrector unchanged.
+
+### 13.3 Controls, planted truth first
+
+**Planted case (before any real star), command `arcplant`.** A toy family z = (x, y), p in [0, 1], through the same
+`arclength::start` and `continuation` with the same options as `cont::opts`: F1 = x - p^2, F2 = 2^232 (y - (1 -
+p/2)^230). The exact branch is x = p^2, y = (1 - p/2)^230 (from 1 to 8e-70: a tail unknown that falls by 69 decades
+while x is smooth). It is run at floor 1e-250 (full norm) and floor 1e-12.
+
+| Pass rule | Statement | Why it can fail |
+|---|---|---|
+| P1 | at every path point of both runs |x - p^2| <= 1e-14 and |y / (1 - p/2)^230 - 1| <= 1e-9 | `plant_skew` (the check uses exponent 231) |
+| P2 | points(full) >= 3 x points(floor 1e-12), both reaching p = 1 | `plant_nofloor` (the floored run uses 1e-250) |
+
+Prediction for P2 (written before the run): relative predictor error of y over a step dp is about (115 dp)^2 / 2 to (230
+dp)^2 / 2 (d ln y / dp = -230 / (2 - p)), so theta_0 reaches 0.125 at 115 dp to 230 dp of about 0.5, a step of 2e-3 to
+4e-3 in p: about 250 to 500 points for the full norm; x = p^2 has relative curvature of order 1, so the floored run's
+step is limited by x and by ds_max, which is at most about 30 points. If the full norm does not come out an order larger
+than the floored, the mechanism of 13.2 is not what the library does, and that stops the work before any star run.
+
+**Checks on the real runs** (the script `check235.py` in the raw folder; each exits 1 on failure):
+
+| Check | Statement |
+|---|---|
+| A1 | points to 3.7 of the new path < 1370 (the issue), and < the pilot's points to 3.7 (same layout, default norm) |
+| A2 | rows at 2.0, 3.0, 3.5 of the new path equal #194's printed tokens (omega 8 decimals, N and M 5 decimals) against the 30-digit rows of raw `I194-mac` (`run_09_arc.jsonl` at 2.0, `run_10_stepB.jsonl` at 3.0, `run_07_stepC.jsonl` at 3.5); and (A2b) the new path's rows at 1.5, 2.0, 2.5, 3.0, 3.5 equal the pilot's to relative 1e-20 in omega, N, M |
+| A3 | the control `arcnorm_full` (floor restored) gives the pilot's chunk lines exactly (points, refused, alpha_end to all printed digits) up to the alpha_c it reaches, and so the old count |
+| D | default path, option off: `tr.main` and the changed binary give the same `arc` output (timing fields aside) and the stored rows of #194 and #233 reproduce (13.6) |
+| S | every chunk of every run converged (no `arc_error`, no `stalled`), and every row's fnorm <= 1e-24 |
+
+If A2 fails at 2.0, 3.0 or 3.5 because #194 used layout 0 and this path uses layout 1 (the last printed digit of N
+differs at 2.0 and 3.5 in #194 itself: its crate's N at 2.0 is 120.14872 against the stored 120.14873), that is reported
+as a discrepancy with both values, and A2b, which holds the layout fixed, decides whether the norm changed the rows. A2
+is not loosened.
+
+**Mutations** (`mutate=NAME`; each run once, with its declared fire set and the effect computed before the run):
+
+| Mutation | What it does | Fires | Silent | Expected effect |
+|---|---|---|---|---|
+| `arcnorm_full` | with `arcfloor` given, the floor is 1e-250 again | A1 (second clause) | A2, A2b, A3, S | the path is the pilot's: same chunk lines, the pilot's count (difference 0) |
+| `arcrows_skew` | printed N of every row times (1 + 1e-6) | A2, A2b | A1, A3, S | N off by 1.2e-4 (2.0), 3.9e-4 (3.0), 5.8e-4 (3.5) = 24, 79, 116 half-units of 5e-6; omega, M unchanged |
+| `arcdefault_perturb` | with the option off, theta_target 0.126 instead of 0.125 | D | A1, A2, S | the ds growth after each step is 1.004 times larger; alpha_end of chunk 1 differs from `tr.main`'s at about 1e-5 (a difference far above the 1e-15 of reproduction) |
+| `plant_skew`, `plant_nofloor` | 13.3 | P1; P2 | | exponent 231 against 230: relative error of y up to 2 - 1 = 1 at p = 1; the floored run at full norm: ratio 1 against 3 |
+
+### 13.4 The floor sweep (development, not of record)
+
+At the pilot's layout, `arc` to alpha_c = 2.0 (the path through the fold, about 21 chunks in #194), floors 1e-30, 1e-12,
+1e-6, one process each, beside the pilot. Rule written now: the floor of the run of record is the one with the fewest
+points to 2.0 among those with no stalled chunk and no `arc_error` and refused steps at most those of the pilot's chunks
+to 2.0 plus 2; tie to the smaller floor. If no floor shortens the path to 2.0 by at least 10% against the pilot's count
+to 2.0, the hypothesis is not supported in this form: no run of record to 3.7 is made with the floor, the theta_0 traces
+(`arcdiag=1`) are reported, and the report says so; ln P as the unknown is then the follow-up, not done here.
+
+### 13.5 Runs, in order
+
+1. **Pilot** (the premise; stopped at 2 h): `tr.wired arc eps=-1 omega=0.66 omega_to=0.45 dw=0.003
+   alphas=1.5,2.0,2.5,3.0,3.5 alpha_stop=3.7 chunk=10 ds=0.05 ds_max=5 verbose=1 dump=1 layout=1 tailbc=1`, as `arc` of
+   `taylor_radial.py` (#194 stage `arc`) but with #233's layout, to 3.7.
+2. Planted case (`arcplant`) and its two mutations.
+3. Check D: `tr.main` against the changed binary on `arc` to 1.30 at the defaults (layout 0), `arcdefault_perturb`, and
+   #233's stored row at 3.5 by `step` from `ckpt_3.4.txt`.
+4. The floor sweep (13.4).
+5. The run of record with the chosen floor, same arguments as the pilot plus `arcfloor=F arcdiag=1`, and the control
+   `arcnorm_full` with `arcfloor=F` (to 3.7 if the pilot's projected wall time to 3.7 is under 100 minutes, else to 2.0,
+   where its chunk lines must equal the pilot's, and its count to 3.7 is the pilot's because the path is the same code
+   at the same inputs; the report says which).
+6. `check235.py` on the raw folder (A1, A2, A2b, A3, S) and under `arcrows_skew`.
+
+Stop at 3 h of work. Failed runs are reported with their exit codes.
+
+### 13.3a Amendment A1 (before any run of the second toy; the pilot was already running)
+
+The planted case of 13.3, run once (`plant_01_P2_failed.jsonl`, exit 1): P1 passed (max |x - p^2| 1.8e-32, max relative
+error of y 5e-27 at the floored run), **P2 failed**: 36 points at the full norm against 27 at floor 1e-12, ratio 1.33
+against the required 3; the prediction of 250 to 500 points for the full norm was wrong. Cause (analysis, not yet a
+measured one): in that toy y depends on p alone and F2 = y / (1
+- p/2)^230 - 1 is linear in y. The first Newton step removes the predictor's whole relative error of y, so it enters
+  |dz| and not
+|dz_bar|; theta_0 =
+|dz_bar| / |dz| stays small, and a large relative tail error makes the step longer, not shorter. In the star the tail P
+depends on the smooth unknowns (k, u, m), through an exponential, so the correction of the smooth unknowns changes the
+tail by a second-order term that no Newton step removes. P2 is not loosened and stays failed in the report. A second toy
+carries that coupling and is the planted case for the mechanism: `arcplant toy=2`: F1 = x - p^2, F2 = y / g(x) - 1 with
+g(x) = (1 - x/4)^500, p in [0, sqrt 2], branch x = p^2, y = g(p^2) (from 1 to 3e-151). Pass rules P1' (|x - p^2| <=
+1e-14, |y / g - 1| <= 1e-9 at every point, both floors) and P2' (points at the full norm >= 3 x points at floor 1e-12)
+are the same as P1 and P2, fixed now. The prediction: d ln g / dx = -500 / (4 - x) = -125 to -250, the tail's relative
+second-order error after a step with a predictor error dx in x is (125 dx)^2 / 2 and more, against theta_target 0.125 at
+|125 dx| near 0.5, dx near 4e-3, which with x'' = 2 is a step of 0.06 in p; the smooth unknown alone permits the ds_max of 5 (curvature O(1)). So the
+full norm should need at least 3 times the points of the floored one. If P2' fails too, hypothesis 1 is **not supported
+by a planted case** and the star sweep of 13.4 is then the only test left of it; its rule (a floor shortening the path
+to 2.0 by at least 10%) is unchanged. The star sweep and the pilot run regardless: the idle cores and the pilot's own 2
+h limit make waiting for P2' cost more than the sweep. The design's sentence that a failed P2 "stops the work before any
+star run" is withdrawn by this amendment for the sweep (a development run, not of record) and kept for the run of
+record: it is made only if the sweep's rule selects a floor, and its report names P2 and P2'.
+
+### 13.5a Amendment A2 (before the pilot's rerun)
+
+The pilot and the three sweep runs were started on the default build (`cargo build --release --locked -j 4`, binary
+`tr.wired` and `tr.new`) at 15:42 and 15:48 and stopped by their PIDs at 15:54, with no chunk finished: the star ladder
+alone (70 solves, 54 s on #194's Mac) had run 9 minutes (pilot) and 3 minutes (sweep) and was not done; the machine is a
+2.4 GHz Xeon whose default build has no AVX2 (the CPU has avx2, fma, avx512f). #233's A5 found `RUSTFLAGS="-C
+target-cpu=native"` 67.1% faster with the same outputs in the printed digits on a Linux host, and used it. All runs of
+record use `tr.new.native`, built by `CARGO_TARGET_DIR=$HOME/out235/target_native RUSTFLAGS="-C target-cpu=native" cargo
+build --release --locked -j 2` (`build_native.log`). The pilot is the same binary with the option off, so pilot, sweep,
+run of record and control share one binary (A3 compares chunk lines of one binary). Check D compares the default builds
+of `tr.main` and `tr.new` (the unmodified checkout and the change), and runs `tr.new.native` against `tr.new` on one
+short path, to show that the native build changes no printed digit of
+#194's rows. The aborted runs' files are in `aborted_default_build/`.
+
+### 13.4a Amendment A3 (after the first sweep and the diagnostic, before the second sweep)
+
+Result of the first sweep (floors 1e-30, 1e-12, 1e-6, `dev_01_*`): to alpha_c >= 2.0 the pilot takes 210 points (2
+refused), each floor 220 points (0, 0 and 1 refused). No floor shortens the path (the rule of 13.4 asks for 10%). The
+diagnostic (`arcdiag=1`, `dev_02_diag`, chunks 1 to 3, default floor) puts the corrector's scaled predictor error, per
+accepted step, 43 to 86% on the P unknowns of the nodes (the largest single unknown carries 1 to 8% of it), 7 to 70% on
+the u unknowns of the nodes at r of 7 to 15, and 2 to 9% on the right data P. So the error is carried by P and u over
+the body edge and the tail together, not by the tail beyond 1e-6 alone, and a floor of 1e-6 leaves P in [1e-6, 1] and u
+in the norm. Added before running: the floors 1e-3, 1e-2 and 1e-1 (`dev_03_*`, same command as `dev_01_*`), which
+exclude P below that size from the measure, and with it the edge of the body. The rule of 13.4 is unchanged (a floor
+that shortens the path to 2.0 by at least 10% against the pilot's 210 points, fewest points, tie to the smaller floor;
+if none, no run of record to 3.7 with a floor). The diagnostic run was stopped at chunk 4 by its PID to free a process.
+A floor this large is no longer "the tail": it measures every unknown below it in absolute terms, so the report says so.
+
+### 13.4b Amendment A4 (before any star run of ln P)
+
+13.2 chose the floor over ln P and 13.4 said ln P is "the follow-up, not done here". The time left (the pilot needs
+about an hour more) and the diagnostic's shares (P unknowns carry 43 to 86% of the scaled predictor error) make the
+other option of the issue the next test, so it is built here: `arclogp=1` runs the arclength on a wrapper family
+(`src/logp.rs`) whose unknowns are y = ln P at every P unknown of the layout (left P_c, the P of each node, the right
+data's P; 8 lanes each) and the other unknowns as they are; F'(y, p) = F(exp y, p), the Jacobian's columns of the P
+unknowns times P, dF/dp unchanged; exp and ln are written in double-double (multidouble 5.1.0 has none). The planted run
+of the wrapper (`arcplant toy=1|2 logp=1`, files `plant_toy1_logp.jsonl`, `plant_toy2_logp.jsonl`, run before this
+text): P1 passes (the wrapper's path is on the exact branch: max |x - p^2| 9e-33 and 2e-27, max relative error of y
+7e-30 and 2.6e-25), and the points at ln y against the plain unknown are 39 against 36 (toy 1) and 76 against 38 (toy
+2): ln P does not shorten the toys' paths; the toys' P2 is not defined for it and is not read. The star rule, written
+now: `arc` to alpha_c = 2.0 with `arclogp=1` at the default floor and at `arcfloor=1e-2` (`dev_04_*`); ln P gets a run
+of record to 3.7 only if one of them takes at most 189 points to 2.0 (10% below the pilot's 210) with no stalled chunk
+and no `arc_error`. Prediction (computed from the diagnostic before the run): P carries 65 to 85% of the squared scaled
+error, so the rest is 15 to 35% of it, the scaled error falls to 0.4 to 0.6 of its value and the ds that holds theta_0
+at its target grows by 1.3 to 1.6 times (ds control: theta_0 scales as ds^2 ... the error as ds^2 and ds as the square
+root of the error ratio): 130 to 160 points to 2.0. A weight |ln P| is small near P = 1 (ln P = 0), which the floor of
+1e-2 is there to test. The control for this change is the same mutation `arcnorm_full` (it restores the plain unknowns
+and the 1e-250 floor).
+
+### 13.4c Amendment A5 (before the theta_0 measurement)
+
+The sweep counts and the ln P run say that a larger floor and ln P both shorten the step; the mechanism offered (a tail
+P's relative predictor error is removed by the first Newton step, enters |dz| and not |dz_bar|, and so lowers theta_0)
+is an inference from points and a toy. Direct measurement, `arcdiag=2` (a development option): at every accepted step of
+a path (same start, same ds, same tangent) the corrector is run again with floors 1e-250, 1e-6, 1e-2 and 1e-1 (the
+arclength `step` of multisolver, the same options but the floor) and theta_0 and the Newton iterations are printed
+(`arc_theta_floors`). Written before the run: **at the same point and the same ds, theta_0 at floor 1e-1 is larger than
+at 1e-250 at every step where both converge, with a median ratio of at least 1.2**, and the ratio rises with the floor.
+If it is not, the mechanism is not what the sweep counts show and the report says so. The run: `arc ... alpha_stop=1.3
+arcdiag=2` at the pilot's layout (chunks 1 to about 15, past the fold).
+
+### 13.4d Amendment A6 (before any run with another ds_max; found in `dev_05_default_diag`, the default path to 2.0)
+
+Neither option of the issue shortens the path (13.8): the floors lengthen it, ln P makes the steps about ten times
+shorter, and the direct measurement of theta_0 at fixed point and step (A5) shows why in part. The default-path run with
+`arcdiag=1` (`dev_05_default_diag`, the final source, no option) shows something else that the pilot's chunk lines do
+not: from chunk 10 (alpha_c about 1.6) every step but the first of each chunk is taken at **ds = ds_max = 5**, 95 of 189
+steps in all, with median theta_0 per chunk falling from 0.115 (chunk 9) to 0.074, 0.028, 0.015, 0.006 and 0.003 to
+0.004 (chunks 10, 12, 14, 18, 20 to 21), against the target 0.125. The step control does not limit the path there; the
+cap does. `ds_max` is the argument `ds_max=5` of `arc` (the driver of #194 passes 5), not a tolerance: the Newton
+tolerance (1e-26), theta_target (0.125), theta_max (0.5), ds_min (1e-9) and the layout are untouched. This is outside
+the two options the issue names, tested because the data point to it; whether `ds_max` counts as "the same tolerances"
+is for the coordinator, and the report says which of the two readings each number belongs to. Prediction, computed from
+the table above before any run (theta_0 grows as ds^2, so the ds that holds theta_0 at 0.125 is 5 sqrt(0.125 /
+theta_0)): about 7 at chunk 10, 10 at chunk 12, 14 at chunk 14, 22 at chunk 18, and 25 to 28 at chunks 20 and 21; the
+points of chunks 10 to 21 (110 of the 210) shrink by a mean factor near 3, so **points to alpha_c = 2.0 of about 135 to
+150 for `ds_max` = 50 (at least 28% fewer than 210), about 150 to 160 for 20, and about 170 to 180 for 10**; `ds_max` =
+50 and 20 end up close together near alpha_c = 2.0 because theta_0 then holds the step. Sweep (development): `ds_max` =
+10, 20, 50 at the pilot's arguments to alpha_c = 2.0 (`dev_07_*`). Rule written now: the `ds_max` of the run of record
+is the one with the fewest points to 2.0 among those with no stalled chunk, no `arc_error`, refused steps at most the
+pilot's plus 4, and rows at 1.5 and 2.0 equal to the pilot's to relative 1e-20 (A2b); tie to the smaller `ds_max`; if
+none is at least 10% below the pilot's 210, nothing more is run. The run of record is then `arc` to alpha_c = 3.7 with
+that `ds_max`, rows at 1.5, 2.0, 2.5, 3.0, 3.5 (A1, A2, A2b, S). The control is the mutation `arcdsmax_old` (the crate
+reads `ds_max` as 5 whatever is given): at the run of record's arguments and to alpha_c = 2.0 it must give the pilot's
+chunk lines (A3), and its count to 3.7 is then the pilot's.
+
+### 13.4e Amendment A7 (after the `ds_max` sweep, before the supplementary run)
+
+Result of the sweep of A6 (`dev_07_*`): points to alpha_c >= 2.0 are **160** for `ds_max` = 10, 20 and 50 (the pilot:
+210; predicted 135 to 150, 150 to 160 and 170 to 180: the prediction of at least 28% fewer for 50 is **not met**, 24%
+fewer; the three equal each other, not the ordering predicted), and the rows at 1.5 and 2.0 equal the pilot's to 1.7e-30
+in relative terms (A2b holds). The refused steps in those chunks are 22, 24 and 27 against the pilot's 2, and the wall
+time of the last chunks is 24 s (10), 47 s (20) and 70 s (50) against the pilot's 22 s. By the rule of A6 (refused steps
+at most the pilot's plus 4) **none of the three qualifies, so no run of record is made**; the rule is not loosened. One
+run outside the rule is made, as supplementary and reported as such: `ds_max` = 10 (the fewest refused steps and the
+smallest cap among the equal points) to alpha_c = 3.7 at the pilot's other arguments (`run_02_dsmax10`), because the
+issue's acceptance counts points, not refused steps, and the coordinator may want the number. Its control is
+`arcdsmax_old` at the same arguments to alpha_c = 2.0 (`ctl_arcdsmax_old`): it must give the pilot's chunk lines (A3),
+so its count to 3.7 is the pilot's. Prediction for the supplementary run, from the sweep (points per unit of alpha_c
+fall 24% to 2.0 and the cap binds more at larger alpha_c, where the pilot's theta_0 is lower still): 800 to 1000 points
+to 3.7 against the pilot's count, with refused steps of the order of one in seven points. The binary of these two runs
+is `tr.final2.native` (the source as in the worktree).
+
+
+### 13.8 Results
+
+**Answer.** Neither change of the issue shortens the path. Excluding the unknowns below a floor from the corrector's
+norm (floors 1e-30 to 1e-1) makes the path to alpha_c = 2.0 5% to 14% longer than the default norm's 210 points; ln P as
+the unknown makes the steps about ten times shorter. A direct measurement says why: at the same point and the same ds,
+theta_0 is larger when the small unknowns are out of the norm (median ratio 1.3 to 1.6), not smaller: hypothesis 1 of
+section 7 is **not supported** (numerical evidence). The premise of the issue does not hold either: the unchanged path
+on #233's layout takes **1340 points** to alpha_c = 3.7, below 1370 (#194's own count at 3.7 is also 1340; the 1370 is
+its count to 3.736). What limits the path from alpha_c of about 1.6 is the step cap `ds_max` = 5 of the driver, not the
+norm: 95 of 189 steps to 2.0 are taken at the cap with theta_0 of 0.005 to 0.05 against a target of 0.125. With `ds_max`
+= 10 the path to 3.7 takes **730 points** (-45.5%), with the rows unchanged to 1.7e-30; that is a change outside the
+issue's two options, made as a supplementary run, and it costs 22 refused steps against 2 (and its wall time is 1920 s
+against 3325 s, indicative). The recommendation is for the coordinator to decide whether it is the "same tolerances" the
+issue means.
+
+Commands, from `phase2/radial/taylor_radial/` after `RUSTFLAGS="-C target-cpu=native" cargo build --release --locked -j
+4` (the runs used that build, 13.5a; the scripts are in the raw folder; `A` below is the pilot's argument list):
+
+    A="arc eps=-1 omega=0.66 omega_to=0.45 dw=0.003 alphas=1.5,2.0,2.5,3.0,3.5 alpha_stop=3.7 chunk=10 ds=0.05 ds_max=5 verbose=1 dump=1 layout=1 tailbc=1"
+    target/release/taylor_radial $A                                   # run_01_pilot
+    target/release/taylor_radial $A alpha_stop=2.0 arcfloor=1e-6 arcdiag=1   # dev_01, dev_03: floors 1e-30 to 1e-1 (alphas=1.5,2.0)
+    target/release/taylor_radial $A alpha_stop=2.0 arclogp=1 arcdiag=1       # dev_04 (also arcfloor=1e-2)
+    target/release/taylor_radial $A alpha_stop=2.0 arcdiag=1                 # dev_05, the default path with the diagnostic
+    target/release/taylor_radial $A alpha_stop=1.3 arcdiag=2                 # dev_06, theta_0 under several floors
+    target/release/taylor_radial $A alpha_stop=2.0 ds_max=10 arcdiag=1       # dev_07 (10, 20, 50)
+    target/release/taylor_radial $A ds_max=10                                # run_02_dsmax10
+    target/release/taylor_radial $A alpha_stop=2.0 arcfloor=1e-6 mutate=arcnorm_full   # ctl_arcnorm_full
+    target/release/taylor_radial $A alpha_stop=2.0 ds_max=10 mutate=arcdsmax_old       # ctl_arcdsmax_old
+    target/release/taylor_radial arcplant toy=2 floor=1e-12 [logp=1] [mutate=plant_skew|plant_nofloor]
+    python3 check235.py count|rows|same|conv|cmp ...                   # in the raw folder; ./make_summary.sh makes checks.txt and summary.txt
+
+(`alphas`, `alpha_stop` and `chunk` of the development runs are in each script; check D is `arc` at the defaults with
+`alphas=1.10 alpha_stop=1.10` and `step eps=-1 layout=1 tailbc=1 hmax=0.05 dlnk=0.25 restart=<I233 ckpt_3.4.txt>
+alphas=3.5`.)
+
+Raw `I235-negative-mass-sprite2` (negative-mass-sprite2; every number below is in `summary.txt` and `checks.txt` of that
+folder, made by `make_summary.sh` from the files there). All runs of record are one thread, `nice -n 10`, the native
+build (13.5a). Status of every statement: **numerical evidence** unless stated. No claim here is that a result is new.
+
+**Premise (the pilot).** `layout=1 tailbc=1`, default norm, `arc` to alpha_c = 3.7: exit 0, 3325 s, **1340 points** to
+the first chunk end at or above 3.7 (chunk 134, alpha_end 3.702213), 2 refused steps, 134 chunks of 10. #194's dev_02
+(layout 0, an earlier Newton) reached 3.7 at **1340 points** too (chunk 134, alpha_end 3.708968, 2 refused); its 1370 is
+the count to 3.736 (137 chunks). So the issue's bar "fewer than 1370 points to alpha_c = 3.7" **is met by the unchanged
+path** (1340 < 1370), before any change. The layout of #233 does not change the count. At 2.0 both take 210 to 230
+points (the pilot 210, dev_02 230). The rows of the pilot at 2.0, 3.0 and 3.5 equal #194's printed digits (A2: all nine
+tokens, relative differences 0 to 1.7e-30 against the 30-digit rows of raw `I194-mac`; `checks.txt`). The step cost:
+3325 s for 1340 points is 2.5 s per point on this machine (native build).
+
+**Planted case (13.3, A1).** P1 passes for both toys and for the ln P wrapper (the path is the exact branch: max |x -
+p^2| 1.8e-32 and 2.5e-32 at the full norm, max relative error of y 6e-29 and 5e-28). **P2 fails, in both toys**, as
+`plant_skew`'s and `plant_nofloor`'s runs show:
+
+| toy | full norm | floor 1e-12 | ln P | ratio full / floored | P2 (>= 3) |
+|---|---|---|---|---|---|
+| 1 (y depends on p) | 36 points, 7 refused | 27 points, 15 refused | 39 points, 0 refused | 1.333 | **fails** |
+| 2 (y depends on the smooth unknown x) | 38 points, 6 refused | 37 points, 19 refused | 76 points, 0 refused | 1.027 | **fails** |
+
+The prediction of 250 to 500 points (toy 1) and of at least 3 times (toy 2) was wrong: the toys do not show a tail that
+sets the step.
+
+**The floor sweep (13.4, A3).** Points and refused steps to the first chunk end at or above alpha_c = 2.0, the pilot 210
+and 2:
+
+| floor | points | refused | median ds | median theta_0 |
+|---|---|---|---|---|
+| 1e-250 (the pilot; theta and ds from the default-path run `dev_05`) | 210 | 2 | 5.00 | 0.031 |
+| 1e-30 | 220 | 1 | 4.64 | 0.048 |
+| 1e-12 | 220 | 0 | 4.24 | 0.058 |
+| 1e-6 | 220 | 0 | 3.71 | 0.075 |
+| 1e-3 | 230 | 0 | 3.59 | 0.078 |
+| 1e-2 | 230 | 0 | 3.42 | 0.083 |
+| 1e-1 | 240 | 0 | 3.07 | 0.071 |
+
+No floor is 10% below the pilot; every floor is longer (+5% to +14%). By the rule of 13.4 no run of record to 3.7 is
+made with a floor, and none was.
+
+**ln P as the unknown (A4).** `arclogp=1`, to 2.0, stopped by its PID after 4 and 5 chunks: alpha_c = 1.0754 (default
+floor) and 1.0774 (floor 1e-2) at the end of chunk 4 and 5, where the pilot is at 1.1834 (chunk 4). About a tenth of the
+pilot's alpha_c per chunk. The scaled predictor error is then 99.9% on the u unknowns (it was 75% on P, 12% on u, 13% on
+the right data's P). The rule (at most 189 points to 2.0) is not met and no run of record was made; the predicted 130 to
+160 points is refuted.
+
+**The predictor error and theta_0 (A3, A5).** In the default-path run to 2.0 (189 steps, `dev_05`), the corrector's
+scaled predictor error is 74.8% on the P unknowns of the nodes, 12.4% on u of the nodes and 12.8% on the right data's P
+(the largest single unknown carries a median 2% of it, at most 8.2%). At the same point and the same ds (`arcdiag=2`, 63
+steps to alpha_c 1.33, `dev_06`), theta_0 against the default floor has the median ratio 1.33 (floor 1e-6), 1.59 (1e-2)
+and 1.51 (1e-1), larger at 48, 58 and 57 of the 63 steps. **A5's prediction** (ratio above 1 at every step and a median
+of at least 1.2 at 1e-1, rising with the floor) **holds for the median and fails for "every step" and "rising"** (6 of
+63 steps are below 1 at floor 1e-1, the smallest ratio 0.78, and 1e-1 is below 1e-2). The direction is that the tail's P
+error lowers theta_0 when it is in the norm: excluding it raises theta_0 and shortens the steps, the opposite of
+hypothesis 1 (section 7).
+
+**What binds (A6).** In the default path to 2.0 (`dev_05`), the steps taken at ds = ds_max = 5 are 0 of 36 (chunks 1 to
+4), 0 of 36 (5 to 8), 23 of 36 (9 to 12), 32 of 36 (13 to 16) and 40 of 45 (17 to 21): 95 of 189. The median theta_0 of
+those groups is 0.093, 0.111, 0.049, 0.014 and 0.005 against the target 0.125. From alpha_c of about 1.6 the cap, not
+the step control, sets the step. With the cap raised (`dev_07`):
+
+| ds_max | points to 2.0 | refused | alpha_end | steps at the cap (chunks 13 to 16) | median theta_0 (chunks 13 to 16) | wall of the run |
+|---|---|---|---|---|---|---|
+| 5 (the pilot; theta and cap from `dev_05`) | 210 | 2 | 2.011843 | 32 of 36 | 0.014 | 505 s (`dev_05`, 21 chunks) |
+| 10 | 160 | 22 | 2.011062 | 29 of 36 | 0.040 | 496 s |
+| 20 | 160 | 24 | 2.061455 | 2 of 36 | 0.094 | 512 s |
+| 50 | 160 | 27 | 2.064860 | 0 of 36 | 0.094 | 535 s |
+
+Points fall 24% (the prediction for 50 was at least 28%: **not met**), by the same amount at 10, 20 and 50; the rows at
+1.5 and 2.0 equal the pilot's to 1.7e-30. The refused steps rise from 2 to 22 to 27, and the wall time of the runs to
+2.0 does not fall (496 to 535 s for 16 chunks against 505 s for the pilot's 21): the saving in points is paid in refused
+steps. By the rule of A6 (refused at most the pilot's plus 4) no `ds_max` qualifies.
+
+**Supplementary run, `ds_max` = 10 to 3.7 (A7; outside the rule of A6, not one of the issue's two options).**
+`run_02_dsmax10`: exit 0, 1920 s, **730 points** to the first chunk end at or above 3.7 (chunk 73, alpha_end 3.712092),
+22 refused steps (all by chunk 16; none after 2.0), against the pilot's 1340 points, 2 refused, 3325 s: **-45.5% in
+points, -42.3% in wall time** (indicative: the pilot ran beside three or four other processes, this run beside two or
+three). A7's prediction of 800 to 1000 points is not met (730). The rows at 1.5, 2.0, 2.5, 3.0 and 3.5 equal the pilot's
+to a relative 0 to 1.7e-30 (A2b, bar 1e-20, 15 of 15 tokens) and the nine tokens at 2.0, 3.0, 3.5 equal #194's printed
+digits (A2). No stalled chunk, no `arc_error`, every row's fnorm below 1e-24 (S). The control `arcdsmax_old` (the crate
+reads `ds_max` as 5): `ctl_arcdsmax_old`, exit 0, 21 chunks, **identical chunk lines to the pilot's** (A3, 0 of 21
+differ), 210 points to 2.0, rows relative 0. The control ran to 2.0 as A7 says, not to 3.7: its count to 3.7 is the
+pilot's 1340 because the path is the same code at the same inputs, not a measurement.
+
+**Controls and mutations** (each run once; fire set declared in 13.3 and A1 to A7):
+
+| Mutation | Declared fire set | Observed (`checks.txt`) | Computed effect | Observed effect |
+|---|---|---|---|---|
+| `arcnorm_full` (floor given, restored) | A1 second clause; silent: A2, A2b, A3, S | A1 second clause FAIL (exit 1); A3, A2, A2b ok | the pilot's path: 0 chunk lines differ, count 210 at 2.0 | 21 of 21 chunk lines equal, 210 points, rows relative 0 |
+| `arcdsmax_old` (cap read as 5) | A1 second clause; silent: A3 | A1 second clause FAIL (exit 1); A3 ok | the pilot's path | 21 of 21 chunk lines equal, 210 points, rows relative 0 |
+| `arcrows_skew`, through `step` at 3.5 | A2 | A2 FAIL (exit 1) at N only | N off by 5.8e-4 = 116 half-units; omega, M unchanged | 578.11085 against 578.11027 (5.8e-4); omega, M ok |
+| the checker's `--mutate=rows_skew` on the control's rows | A2, A2b | A2 FAIL at 2.0 N; A2b FAIL at 1.5 and 2.0 N (exit 1) | 2.0: 1.2e-4 = 24 half-units; relative 1e-6 | 120.14884 against 120.14872; relative 1.00e-06 |
+| `arcdefault_perturb` | D | D FAIL (exit 1), 5 of 7 lines differ | alpha_end of chunk 1 differs by about 1e-5 | 1.083695 against 1.083754: 5.9e-5 (a factor 6 larger; the fire is the same) |
+| `plant_skew` | P1 | P1 false in both toys (exit 1) | relative error of y up to 1 | 1.1 |
+| `plant_nofloor` | P2 | **not readable**: P2 fails unmutated in both toys | ratio 1 against 3 | 1.000 (unmutated 1.333 and 1.027) |
+
+D (default path, option off): `tr.main.native` (f402220) against the changed binaries (`tr.new`, `tr.final`, `tr.theta`,
+`tr.final2`, all `.native`): `arc` to 1.10 at layout 0 (7 lines) and #233's `step` row at 3.5 from `ckpt_3.4.txt` (4
+lines), **0 lines differ** in each of the four pairs, timing fields aside; the row at 1.10 equals the stored 30-digit
+row of `I194-mac` and the row at 3.5 equals `run_11_s1.jsonl` of `I233-dh610`. The default-path diagnostic run `dev_05`
+equals the pilot's 21 chunk lines.
+
+**Acceptance (the issue's three criteria, and the design's checks).**
+
+| Criterion | Result |
+|---|---|
+| Fewer than 1370 points to alpha_c = 3.7 | **Met by the unchanged path: 1340** (pilot; #194's dev_02 also 1340 at 3.7; its 1370 is the count to 3.736). The issue's two changes: no floor shortens the path (220 to 240 against 210 points to 2.0), ln P lengthens it; no run to 3.7 under either; **not met**. Supplementary `ds_max` = 10: **730** (-45.5%), met, outside the two options |
+| Rows at 2.0, 3.0, 3.5 unchanged from #194's to their printed digits | **Met**: pilot 9 of 9 tokens, supplementary run 9 of 9; supplementary run against the pilot 15 of 15 tokens to 1.7e-30 |
+| A control that restores the full norm shows the old step count | **Met for the controls run**: `arcnorm_full` and `arcdsmax_old` give the pilot's chunk lines (21 of 21) and 210 points at 2.0; to 3.7 not measured (13.8, run above) |
+| D (default path bit for bit, option off) | Met: 0 of 4 pairs differ; the stored rows of #194 (1.10) and #233 (3.5) reproduce to all 30 digits |
+| S (no stall, no `arc_error`, fnorm <= 1e-24) | Met in the pilot and in the supplementary run |
+| P1 (planted, solution on the exact branch) | Met, three toys' runs; **P2 (planted mechanism) not met**, both toys |
+
+**Disagreements with the design and with the text above.** (1) 13.3's P2 prediction failed for both toys. (2) The
+default build was too slow (A2). (3) A5's prediction holds for the median only. (4) A6's prediction for 50 (28% fewer)
+is not met (24%); the order of the three caps is not the predicted one. (5) `arcdefault_perturb`'s predicted effect
+(about 1e-5 in chunk 1's alpha_end) is off by 6: 5.9e-5; it fires either way. (6) `plant_nofloor` cannot be read: P2
+fails unmutated. (7) `arcrows_skew` was run through `step` at 3.5 (a single row, 116 half-units as computed), not
+through `arc`; A2b under the mutation is the checker's own `rows_skew`. (8) The issue's wording "fewer than 1370 points
+to 3.7" compares a count to 3.7 with #194's count to 3.736. (9) The design sentence that a failed P2 stops the work
+before any star run was withdrawn in A1 for the sweep; the runs of record were never made under a floor. (10) The
+control for the supplementary run went to 2.0, not to 3.7 (A7). (11) A7's prediction (800 to 1000 points) is not met:
+730. (12) A3, A4, A5, A6 and A7 each extend the design after data; each is dated and written before the run it names.
+
+**What multisolver lacks for the issue as worded.** `Scaling::Iterates { floor }` can exclude unknowns only by their
+size. An exclusion of a named set (the tail's P and nothing else) would need a per-unknown weight in the scaling or in
+`ArcOpts`; a column scaling by a wrapper family does not give it, since the scaled norm is invariant to a rescaling of
+an unknown. The measurement above says that such an exclusion would not help (theta_0 rises when P leaves the norm); no
+library change is asked for.
+
+**Files changed** (`phase2/radial/taylor_radial/`): `src/cont.rs` (the floor option `arcfloor`, `arcdiag`, the ln P path
+`arclogp`, the mutations `arcnorm_full` and `arcdefault_perturb`), `src/main.rs` (`arc` takes `layout`, `tailbc`,
+`tail`, `ext` through `end::cfg_args`, flags `arcfloor`, `arcdiag`, `arclogp`, the mutations `arcrows_skew` and
+`arcdsmax_old`, the command `arcplant`), `src/arcplant.rs` (new), `src/logp.rs` (new). With none of the new options and
+mutations given, `arc`, `step` and the rows are byte-identical to `main` at f402220 apart from timing fields (check D,
+`checks.txt`).
+
+
+### Coordinator's review (#235)
+
+Read: the design (raw `DESIGN.md`, before the runs of record), amendments A1 to A7 (each before the run it names), the
+results, the report's list of what failed and the diff. The files are those the task names: the crate's `cont.rs` and
+`main.rs`, the new `arcplant.rs` and `logp.rs`, and this section. The one line added at hypothesis 1 of section 7 is the
+coordinator's. The message of commit 42f21c2 lists the step cap `ds_max` among the options added; `ds_max` was already an
+option of `arc`, and the commit adds only its mutation `arcdsmax_old`.
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`, the crate built from the
+branch with `-C target-cpu=native`), into raw `I235-negative-mass-sprite2/mac_review` (`run_review.sh` there):
+- `run_checks.sh` on a copy of the folder: `checks.txt` equals the record's line for line, every exit code included.
+  `check235.py` reads #194's log at the sprite's path `~/raw235/r/I194-mac`, so it was run with `HOME` mapping that path
+  onto the raw clone. The checker is not portable as written.
+- Check D: `arc` to 1.10 at the defaults on the branch's crate gives the sprite's `d1_main` and `d1_final` lines, 0 of 7
+  differ, on another architecture; with `mutate=arcdefault_perturb`, 5 of 7 differ and the check exits 1, as recorded.
+No path to 2.0 or 3.7 was rerun.
+
+Ruling on `ds_max`. The issue asks for fewer points "at the same tolerances" through one of two named changes. The step cap
+is a step control, not a tolerance on the solution (the Newton tolerance, theta targets, ds_min and the layout are
+unchanged). But it is neither of the two changes, and the run broke A6's refused-step rule (22 refused against the pilot's
+2). So `ds_max` = 10's 730 points to 3.7 stand as a supplementary result, outside the acceptance, and adopting it is a
+follow-up.
+
+Remarks.
+- The acceptance's first line is met by the unchanged path (1340 < 1370), because the issue compared a count to 3.7 with
+  #194's count to 3.736. The issue's question, whether the step norm sets the step, is answered no: hypothesis 1 is not
+  supported, and theta_0 is larger with the small unknowns out of the norm.
+- P2, the planted mechanism, failed in both toys at its declared threshold, and the threshold was not changed.
+
+Status: *numerical evidence*.
