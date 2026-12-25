@@ -205,3 +205,21 @@ Marches (s) at h = 0.00125, 0.000625, 0.0003125: Y_ref 39, 144, 572; Y_b 38, 145
 - A rate-κ remainder that is an exact solution of the linear system, evolved by #322's marcher from ray data on (0.05, 24, −2, 0.06), is read back by #322's fit as a/c₂ = Y_∞/Y_ref − 1 at Π = −0.1, 0.5, 1 to 2.2e-6 at worst, with h² convergence of the raw readings. This is *numerical evidence* at those three Π and one amplitude (amp = 1e-3, linear regime).
 - The data builder and the prediction share J and I₀ (C1 checks the builder's J against `remainder.closed_form` to 4e-13). What is tested is the data construction through the gauge vector, the evolution and the reading, not the closed form itself. The evolution is linear to 2.2e-9 (A3).
 - The result does not say why #322's smooth data differ from −J/I₀ by up to 4.3e-4; it says the reading recovers a planted rate-κ solution to 2.2e-6.
+
+## Coordinator's review (#336)
+
+Read: the design (Sec. 1, fixed before the runs of record), the results, the discrepancies and the diff. The files are those
+the task names, plus a dated pointer in `remainder.md`.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`, a fresh cache), into raw
+`I336-dh170/mac_review` (`run_review.sh` there): `warm` (the nine evolutions, 29 min), then `check`, 13 of 13 pass with the
+record's verdicts, then `check --mutate=J_sign`, 2 of 5 pass, the record's fired set. The other seven mutations were not
+rerun.
+
+Remarks.
+- `pi_off` also fires A3, which it did not declare: the stencil extrapolation amplifies 1e-9 noise. It is reported and the
+  declared set is unchanged.
+- The first attempt had a harness label bug, fixed in e86801b7 with no threshold change.
+- The planted zero floor is 2.2e-6, so the readings of a/c₂ and a/amp are good to a few 1e-6, far inside the 1e-3 bar.
+
+Status: *numerical evidence*. #322's solver recovers both closed-form solutions at W = κ, Y_∞ (a/c₂ = −J/I₀) and Y_b.
