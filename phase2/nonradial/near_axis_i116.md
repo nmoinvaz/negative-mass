@@ -245,3 +245,37 @@ Rule for a grid under margin (added before any further grid ran):
   four boxes. So COUNT fired on 2 of the 4 boxes the mutation was run on; the other two have no full count under `conj_s`.
 - The dense controls (`reverse`, `wrongdouble`, `misplant`, `nowindow`) ran on A3_r4 only, the box whose plain count lost a turn:
   the first three fire DCOUNT and EDGE, `nowindow` fires EDGE with a total of -1 on both grids.
+
+## Coordinator's review (#116)
+
+Read: the design and its four addenda (each dated before the runs it governs), the results in `RESULTS.md` §5.1, the
+closing post's list of failures and the diff. The files are those the task names; the crate gains the star options
+`phiclo`, `phichi` and `flip`, off by default.
+
+The branch was based on main before the 2026-12-22 rewrite of commit titles. Its 14 commits were rebased onto the new main
+unchanged (the same diff as `wip/i116-near-axis` at 56b2076), and main, by then holding #355's crate, was merged in. The
+crate's conflict was resolved by keeping both: #355's `late` classes, anchored ladder and `f_tol`, and #116's three
+options, with `flip` applied wherever a class is read, the anchored ladder included. With the options off each changed line
+computes what main computes.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`), into raw `I116-rpi5/mac_review`
+(`run_review.sh` there), on the stored evaluations:
+- the regeneration quoted in `RESULTS.md` §5.1, run as written from this directory: all six commands exit 0, and the output
+  is byte-identical to `near_axis_i116_output.txt` (`--collect` ends "RESULT: 36 of 36 boxes OK");
+- `near_axis_dense_i116.py --rules --mutate=ignorethin` and `--alias --mutate=nowindow`: both exit 1 and print that the
+  control fired;
+- the merged crate: `campaign` and `mini` (with `phiclo`, `phichi` and `flip` on) give the stored pc and zc of `stars.json`
+  to all printed digits (`merge_stars.txt`), and #355's a1.30 thin-wall star is unchanged (`merge_355/`).
+No box was recounted.
+
+Remarks.
+- The count is 0 in every rung of the four strips from Re s = 10⁻⁴, conditional on the Zerilli column being D's only pole
+  source (§5.5). The sliver 0 < Re s < 10⁻⁴ and Im s > 6 are not counted.
+- The plain counter's blind spot next to the branch points of k± was found on the way (A3_r4 lost a turn); every A rung
+  was recounted with a dense window, under rules fixed before the dense runs. The EDGE check came after A3_r4 showed the
+  problem, as the addendum says.
+- Two more damped Mini BS I zeros were found (−4.787439×10⁻⁶ + 0.14218794 i, −3.150679×10⁻⁶ + 0.14334651 i), so §5.1's
+  list of four is at least six.
+- XR fails as declared (the premise of R_s independence is false), so each count holds for its box's fixed R_s.
+
+Status: *numerical evidence*, conditional as stated.
