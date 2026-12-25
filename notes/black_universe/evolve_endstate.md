@@ -651,3 +651,25 @@ One core of the Raspberry Pi 5. Development runs are not counted.
 | reorder | 0.25 h |
 | gauge (for §9, and again after `record`) | 0.16 h |
 | total | 14.3 h |
+
+## Coordinator's review (#241)
+
+Read: the design (§1 to §7), the amendments (§8), the results, the rulings on the issue and the diff. The files are those
+the task names, plus a pointer line in `evolution.md`.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`, a copy of raw `I241-rpi5`), into
+raw `I241-rpi5/mac_review` (`run_review.sh` there), with the branch head's script (65ac975a7339; the record's is
+3a41f16454b7, and the later commits add post hoc diagnostics only):
+- `record`: exit 1 in 21 min. Each of the 14 controls has the record's verdict, R1 failing as before. All 18 slice
+  verdicts are the record's: 15 shown not to match, 3 undecided. The nine c = −1.5 rows are identical. In the nine c = −1
+  rows a few diagnostic counts differ in the fourth digit (for example 9837 against 9835 cells in band, median ratio
+  3.9919 against 3.9892); no verdict moves.
+- `controls --only=K1 --mutate=shift`: exit 1, K1 fails.
+
+Rulings, as posted on the issue.
+- R1 stays not met (13 of 14 pairs), and `record` exits 1. A and B are not the check; B is printed post hoc.
+- The verdicts proceed, quoting the reorder bound (M ≤ 1.7e-5, min r ≤ 1.2e-10) as post hoc evidence.
+- R0's one-ulp model is a discrepancy. Compensated sums (C) become a recommended task.
+
+Status: *numerical evidence*. No late slice on the A > A* side matches a named static solution of V, or #269's family. The
+column's smallest r moves outward by about 0.70 per unit x⁺.
