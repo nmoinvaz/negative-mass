@@ -4,7 +4,8 @@ The question of #6's recommended task 2 (compact_polar.md): does the axial poten
 phantom stars of ../radial/RESULTS.md §7, α₀ = 1.10 to 4.017906?
 
 **Answer.** On the grids used, V_ax > 0 at l = 2 and 3 on all 35 stars, and the issue's bar
-r²V_ax/(α² l(l+1)) ≥ 1 − 10⁻⁶ passes too. This is *numerical evidence*: positivity between grid points is not proved.
+r²V_ax/(α² l(l+1)) ≥ 1 − 10⁻⁶ passes too. min B > 0 on every grid, so both hold there at every l ≥ 2. This is
+*numerical evidence*: positivity between grid points is not proved.
 If V_ax > 0 everywhere, there is no growing axial mode.
 
 ## Method
