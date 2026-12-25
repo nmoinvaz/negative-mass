@@ -1,0 +1,872 @@
+# Output of evolve_endstate.py (#241), run from notes/black_universe on rpi5-ubuntu, 1 core. Raw: I241-rpi5.
+
+## Controls
+
+$ python evolve_endstate.py controls --only=S1,S2,K0,K1,K2,K3,P1,P2,P3,P4,P5,V1 --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7)
+[pass] S1: dV/dpsi factors as stated, and the family with throat b solves the three evolution equations and both constraints (checked symbolically, evaluated at 50 digits)  (factorization 1.1e-159; r 9.1e-159, f 9.1e-159, phi 1.1e-159, Cpp 4.6e-159, Cmm 4.6e-159)
+      S1: 8 s
+[pass] S2: the family's M in t = b/r is the form through A(rho), with the derivative and the pieces the fit uses (checked symbolically, evaluated at 50 digits); the fit returns a planted b and is never above a sampled b  (identities 2.3e-159; float form against 50 digits 1.4e-13; planted b = 1.2: d = 1.6e-13 at b = 1.200000; planted b = 7: d = 3.1e-13 at b = 7.000000; with a cell below the throat: d = 1.6e-13 at b = 1.200000; there with b <= min r: d = 3.950e-04 at b = 1.199880, the least sampled 3.950e-04; cells off the family by 2 %: d = 1.999634e-02 at b = 1.199997, the least of 4000 sampled b 2.215035e-02)
+      S2: 10 s
+[pass] K0: the perturbation extracted with X = 145 equals the one with X = 75 on their common part, bit for bit (c = -1.5, -1; h = 0.02, 0.01, 0.005)  (c = -1.5, h = 0.005, dR: 0 of 12975 offsets differ; c = -1.5, h = 0.005, dL: 0 of 12975 offsets differ; c = -1, h = 0.005, dR: 0 of 13470 offsets differ; c = -1, h = 0.005, dL: 0 of 13470 offsets differ)
+      K0: 0 s
+[pass] K1: with rho_t = rho_h the data and the evolution equal #217's mode_rays and rows_iter on x+, x- <= 25, bit for bit  (c = -1.5, h = 0.02: data 0 values differ (max r, f, phi 0.0e+00, 0.0e+00, 0.0e+00), rows to x- = 25: 0 differ (max 0.0e+00, 0.0e+00, 0.0e+00), k = 1.0; c = -1.5, h = 0.01: data 0 values differ (max r, f, phi 0.0e+00, 0.0e+00, 0.0e+00), rows to x- = 25: 0 differ (max 0.0e+00, 0.0e+00, 0.0e+00), k = 1.0; c = -1, h = 0.02: data 0 values differ (max r, f, phi 0.0e+00, 0.0e+00, 0.0e+00), rows to x- = 25: 0 differ (max 0.0e+00, 0.0e+00, 0.0e+00), k = 1.0; c = -1, h = 0.01: data 0 values differ (max r, f, phi 0.0e+00, 0.0e+00, 0.0e+00), rows to x- = 25: 0 differ (max 0.0e+00, 0.0e+00, 0.0e+00), k = 1.0)
+      what the fixed end changes against #217, over its own domain (the stored A*_h belongs to #217's data):
+      c = -1.5, h = 0.02: max |delta-hat| 11, |delta-hat - #217's| 0.0e+00; member rays 6.7e-12; data at |A| <= 1.0e-03: at most 6.7e-12
+      c = -1.5, h = 0.01: max |delta-hat| 14, |delta-hat - #217's| 0.0e+00; member rays 6.7e-12; data at |A| <= 1.0e-03: at most 6.7e-12
+      c = -1, h = 0.02: max |delta-hat| 14, |delta-hat - #217's| 7.3e-09; member rays 2.6e-12; data at |A| <= 1.0e-03: at most 9.9e-12
+      c = -1, h = 0.01: max |delta-hat| 16, |delta-hat - #217's| 1.3e-07; member rays 2.6e-12; data at |A| <= 1.0e-03: at most 1.3e-10
+      K1: 28 s
+[pass] K2: the rho* run equals #217's gauge at the same events (r, phi, M; x+, x- in {5, 10, 20}) to 1e-4 at h = 0.01, falling by >= 3 from h = 0.02  (c = -1.5: 1.42e-05 at h = 0.02, 3.23e-06 at h = 0.01, ratio 4.38; c = -1: 2.79e-05 at h = 0.02, 6.57e-06 at h = 0.01, ratio 4.25)
+      K2: 34 s
+[pass] K3: cubic and quadratic continuations below rho_h give the same min r at the same x+ and M(r) on the matched ray to 1e-3 (h = 0.01, A - A* = 1e-4)  (c = -1.5, x+ = 40: M at the same x+ 2.11e-06; ray x+ 39.9950, -0.0000 (matched): M 1.29e-08, 2.10e-09 off the minimum; min r at the same x+ -1.61e-10; c = -1.5, x+ = 80: M at the same x+ 3.14e-06; ray x+ 79.9950, -0.0000 (matched): M 1.11e-08, 1.11e-08 off the minimum; min r at the same x+ -6.50e-11; c = -1.5, x+ = 119.5: M at the same x+ 3.00e-06; ray x+ 119.4950, -0.0000 (matched): M 4.02e-08, 4.02e-08 off the minimum; min r at the same x+ -4.05e-11; c = -1, x+ = 40: M at the same x+ 1.51e-06; ray x+ 39.9950, +0.0000 (matched): M 5.45e-09, 3.90e-09 off the minimum; min r at the same x+ +6.20e-11; c = -1, x+ = 80: M at the same x+ 1.59e-06; ray x+ 79.9950, +0.0000 (matched): M 1.68e-08, 1.68e-08 off the minimum; min r at the same x+ +2.84e-11; c = -1, x+ = 119.5: M at the same x+ 2.83e-06; ray x+ 119.4950, +0.0000 (matched): M 6.68e-08, 6.68e-08 off the minimum; min r at the same x+ +1.84e-11)
+      K3: 56 s
+[pass] P1: the planted static member (A = A*_h) comes back: family b matches its columns to 1e-3 with b = 1 to 1e-3, the static pair reads as static, and the two finest h agree in M(r) to 1e-3  (c = -1.5, h = 0.01, r <= inf: x+ = 6: d = 1.5e-06 at b = 1.000001, x+ = 7.25: d = 7.4e-06 at b = 0.999999, x+ = 8: d = 1.6e-05 at b = 0.999996, x+ = 8.25: d = 6.2e-05 at b = 1.000011; static x+ = 7.25, 8.25: min r 4.8e-06, M 7.3e-06; c = -1.5, h = 0.005, r <= inf: x+ = 6: d = 4.9e-07 at b = 1.000000, x+ = 7.25: d = 2.8e-06 at b = 0.999999, x+ = 8: d = 6.5e-06 at b = 0.999998, x+ = 8.25: d = 1.4e-05 at b = 1.000000; static x+ = 7.25, 8.25: min r 2.3e-06, M 3.4e-06; h = 0.01 against 0.005: same x+, no minimum 3.71e-06, static 4.91e-06, static 1.45e-05, static 5.29e-05; c = -1, h = 0.005, r <= 6.2: x+ = 6: d = 3.7e-06 at b = 0.999999, x+ = 8: d = 9.2e-04 at b = 1.000346; static x+ = 6, 8: min r 6.3e-06, M 8.9e-06; c = -1, h = 0.0025, r <= 6.2: x+ = 6: d = 1.5e-05 at b = 1.000006, x+ = 8: d = 2.6e-04 at b = 1.000098; static x+ = 6, 8: min r 1.4e-06, M 2.6e-05; h = 0.005 against 0.0025: static 3.94e-06, static 7.01e-04)
+      P1: 184 s
+[pass] P2: the planted member with b = 1.2 (c' = 1.44 c, c = -1.5) comes back with b = 1.2 to 1e-3, b = 1 does not match, and the two resolutions agree in M(r) to 1e-3  (h = 0.01, x+ = 6: d = 3.9e-07 at b = 1.200000, d(b = 1) = 5.8e-01; h = 0.01, x+ = 8: d = 4.8e-07 at b = 1.200000, d(b = 1) = 6.1e-01; h = 0.005, x+ = 6: d = 9.7e-08 at b = 1.200000, d(b = 1) = 5.8e-01; h = 0.005, x+ = 8: d = 1.2e-07 at b = 1.200000, d(b = 1) = 6.1e-01; h = 0.01 against 0.005: same x+, no minimum 8.17e-07, same x+, no minimum 1.06e-06)
+      P2: 57 s
+[pass] P3: the planted exact family (#269, beta = 0.05): min r = lambda(sqrt2 x+) to 1e-3, the #269 rule accepts it, the columns read as not static, and the two resolutions agree in M(r) to 1e-3  (h = 0.01: min r against lambda 1.8e-05; L = 1.000160, beta = 0.049999; (M 1.4e-04, phi 8.3e-05, min r 8.2e-06), (M 1.7e-04, phi 6.6e-04, min r 8.2e-06); static min r 2.0e-01, M 4.1e-01; K free 0.95500 against 0.95493; joint bound 6.6e-04; h = 0.005: min r against lambda 4.5e-06; L = 1.000038, beta = 0.050000; (M 3.4e-05, phi 2.1e-05, min r 1.9e-06), (M 4.0e-05, phi 1.7e-04, min r 1.9e-06); static min r 2.0e-01, M 4.0e-01; K free 0.95495 against 0.95493; joint bound 1.7e-04; h = 0.01 against 0.005: matched 3.28e-05, matched 2.53e-04)
+      P3: 7 s
+[pass] P4: the matching rule on #269's data from two corners (v = V0 and V0 + 0.3): the ray with b's x+ = a's - 0.3/sqrt2 is found to 1e-3, M agrees there to 1e-3 and differs at the same x+  (x+ = 2.5: M at the same x+ 1.38e+00; ray x+ 2.2828, -0.2122 (matched): M 5.06e-05, 5.06e-05 off the minimum; min r at the same x+ -8.58e-02; x+ off the true ray by -4.4e-05; x+ = 3: M at the same x+ 2.36e+00; ray x+ 2.7828, -0.2122 (matched): M 3.80e-04, 3.80e-04 off the minimum; min r at the same x+ -1.04e-01; x+ off the true ray by -3.9e-05)
+      P4: 2 s
+[pass] P5: the order check on #269's exact data at h = 0.01, 0.005, 0.0025: >= 90 % of the finest run's cells that have a partner have their ratio of differences in [3.364, 4.757], and the median is in it  (x+ = 2.5: matched, matched; 6400 cells, 3217 with a partner (r 1.569 - 2.169 (3217)), 3111 in band (96.7 % of those), median ratio 3.9985; out of band: 106, within 0.15 % of min r, M between the two finest h there 7.93e-06; without a partner: r 1.569 - 2.181 (3183), M between the two finest h there 6.28e-05; x+ = 2.75: matched, matched; 6400 cells, 2993 with a partner (r 1.746 - 2.462 (2993)), 2904 in band (97.0 % of those), median ratio 3.9936; out of band: 89, within 0.13 % of min r, M between the two finest h there 3.24e-05; without a partner: r 1.746 - 2.62 (3407), M between the two finest h there 1.26e-04)
+      P5: 10 s
+[pass] V1: planted d and h differences through the verdict rules: a nan in either, or an inf h difference, shows neither a match nor a non-match, and a finite h difference shows both; d is inf only where a difference is known to be at least 1  (41 cases; all as planted)
+      V1: 2 s
+
+controls: 12 of 12 checks pass; 397 s
+[exit 0]
+
+$ python evolve_endstate.py planted --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py planted (script 3a41f16454b7)
+planted static member (A = A*_h, rho* of the h = 0.01 case): each column's min r - 1, how far r rises behind it, max |M/M_member - 1| and the smallest r of a cell beyond 1e-3
+   c = -1.5, h = 0.01, x+ = 6: no minimum, r ends at 1.02286; max d 4.92e-06; first r beyond 1e-3: inf
+   c = -1.5, h = 0.01, x+ = 6.25: no minimum, r ends at 1.01688; max d 5.07e-06; first r beyond 1e-3: inf
+   c = -1.5, h = 0.01, x+ = 6.5: no minimum, r ends at 1.0105; max d 5.22e-06; first r beyond 1e-3: inf
+   c = -1.5, h = 0.01, x+ = 6.75: no minimum, r ends at 1.0044; max d 5.36e-06; first r beyond 1e-3: inf
+   c = -1.5, h = 0.01, x+ = 7: no minimum, r ends at 1.00031; max d 5.50e-06; first r beyond 1e-3: inf
+   c = -1.5, h = 0.01, x+ = 7.25: min r - 1 = -6.7e-06, r behind it to 1.002; max d 8.44e-06; first r beyond 1e-3: inf
+   c = -1.5, h = 0.01, x+ = 7.5: min r - 1 = -8.1e-06, r behind it to 1.022; max d 1.44e-05; first r beyond 1e-3: inf
+   c = -1.5, h = 0.01, x+ = 7.75: min r - 1 = -9.4e-06, r behind it to 1.09; max d 2.09e-05; first r beyond 1e-3: inf
+   c = -1.5, h = 0.01, x+ = 8: min r - 1 = -1.1e-05, r behind it to 1.324; max d 2.64e-05; first r beyond 1e-3: inf
+   c = -1.5, h = 0.01, x+ = 8.25: min r - 1 = -1.1e-05, r behind it to 2.44; max d 6.72e-05; first r beyond 1e-3: inf
+   c = -1.5, h = 0.01, x+ = 8.5: min r - 1 = -1.2e-05, r behind it to 1289; max d 6.71e-01; first r beyond 1e-3: 7.236
+   c = -1.5, h = 0.01, x+ = 8.75: min r - 1 = -1.0e-05, r behind it to 981.1; max d 7.07e-01; first r beyond 1e-3: 4.362
+   c = -1.5, h = 0.01, x+ = 9: min r - 1 = -6.8e-06, r behind it to 122.4; max d 2.73e-01; first r beyond 1e-3: 3.185
+   c = -1.5, h = 0.01, x+ = 9.25: min r - 1 = -1.7e-07, r behind it to 915.9; max d 7.64e-01; first r beyond 1e-3: 2.652
+   c = -1.5, h = 0.01, x+ = 9.5: min r - 1 = +1.2e-05, r behind it to 295; max d 6.01e-01; first r beyond 1e-3: 2.347
+   c = -1.5, h = 0.01, x+ = 9.75: min r - 1 = +3.4e-05, r behind it to 71.05; max d 2.86e-01; first r beyond 1e-3: 1.972
+   c = -1.5, h = 0.01, x+ = 10: min r - 1 = +6.5e-05, r behind it to 1157; max d 8.60e-01; first r beyond 1e-3: 1.689
+   c = -1.5, h = 0.01, x+ = 10.25: min r - 1 = +1.3e-04, r behind it to 17.52; max d 1.03e-01; first r beyond 1e-3: 1.507
+   c = -1.5, h = 0.01, x+ = 10.5: min r - 1 = +2.2e-04, r behind it to 20.37; max d 1.64e-01; first r beyond 1e-3: 1.275
+   c = -1.5, h = 0.005, x+ = 6: no minimum, r ends at 1.02288; max d 1.21e-06; first r beyond 1e-3: inf
+   c = -1.5, h = 0.005, x+ = 6.25: no minimum, r ends at 1.01691; max d 1.24e-06; first r beyond 1e-3: inf
+   c = -1.5, h = 0.005, x+ = 6.5: no minimum, r ends at 1.01052; max d 1.28e-06; first r beyond 1e-3: inf
+   c = -1.5, h = 0.005, x+ = 6.75: no minimum, r ends at 1.00443; max d 1.31e-06; first r beyond 1e-3: inf
+   c = -1.5, h = 0.005, x+ = 7: no minimum, r ends at 1.00032; max d 2.06e-06; first r beyond 1e-3: inf
+   c = -1.5, h = 0.005, x+ = 7.25: min r - 1 = -2.7e-06, r behind it to 1.002; max d 3.64e-06; first r beyond 1e-3: inf
+   c = -1.5, h = 0.005, x+ = 7.5: min r - 1 = -3.3e-06, r behind it to 1.022; max d 6.54e-06; first r beyond 1e-3: inf
+   c = -1.5, h = 0.005, x+ = 7.75: min r - 1 = -3.9e-06, r behind it to 1.09; max d 1.02e-05; first r beyond 1e-3: inf
+   c = -1.5, h = 0.005, x+ = 8: min r - 1 = -4.5e-06, r behind it to 1.322; max d 1.21e-05; first r beyond 1e-3: inf
+   c = -1.5, h = 0.005, x+ = 8.25: min r - 1 = -5.0e-06, r behind it to 2.429; max d 1.43e-05; first r beyond 1e-3: inf
+   c = -1.5, h = 0.005, x+ = 8.5: min r - 1 = -5.5e-06, r behind it to 730.3; max d 4.10e-01; first r beyond 1e-3: 16.56
+   c = -1.5, h = 0.005, x+ = 8.75: min r - 1 = -5.7e-06, r behind it to 1340; max d 6.39e-01; first r beyond 1e-3: 9.469
+   c = -1.5, h = 0.005, x+ = 9: min r - 1 = -5.4e-06, r behind it to 2.427e+04; max d 9.34e-01; first r beyond 1e-3: 7.027
+   c = -1.5, h = 0.005, x+ = 9.25: min r - 1 = -4.3e-06, r behind it to 1089; max d 6.81e-01; first r beyond 1e-3: 5.505
+   c = -1.5, h = 0.005, x+ = 9.5: min r - 1 = -2.0e-06, r behind it to 517.9; max d 5.69e-01; first r beyond 1e-3: 4.499
+   c = -1.5, h = 0.005, x+ = 9.75: min r - 1 = +2.5e-06, r behind it to 92.49; max d 1.79e-01; first r beyond 1e-3: 3.944
+   c = -1.5, h = 0.005, x+ = 10: min r - 1 = +9.5e-06, r behind it to 41.85; max d 9.08e-02; first r beyond 1e-3: 3.134
+   c = -1.5, h = 0.005, x+ = 10.25: min r - 1 = +2.5e-05, r behind it to 2384; max d 8.67e-01; first r beyond 1e-3: 2.804
+   c = -1.5, h = 0.005, x+ = 10.5: min r - 1 = +4.7e-05, r behind it to 30.49; max d 1.16e-01; first r beyond 1e-3: 2.292
+   c = -1, h = 0.005, x+ = 5: min r - 1 = -4.6e-07, r behind it to 1.015; max d 2.31e-06; first r beyond 1e-3: inf
+   c = -1, h = 0.005, x+ = 5.5: min r - 1 = -6.2e-07, r behind it to 1.045; max d 3.40e-06; first r beyond 1e-3: inf
+   c = -1, h = 0.005, x+ = 6: min r - 1 = -8.3e-07, r behind it to 1.147; max d 4.67e-06; first r beyond 1e-3: inf
+   c = -1, h = 0.005, x+ = 6.5: min r - 1 = -1.0e-06, r behind it to 1.659; max d 3.79e-06; first r beyond 1e-3: inf
+   c = -1, h = 0.005, x+ = 7: min r - 1 = -8.3e-07, r behind it to 2348; max d 5.10e-01; first r beyond 1e-3: 28.48
+   c = -1, h = 0.005, x+ = 7.5: min r - 1 = +5.5e-07, r behind it to 1.414e+04; max d 8.93e-01; first r beyond 1e-3: 10.08
+   c = -1, h = 0.005, x+ = 8: min r - 1 = +5.5e-06, r behind it to 1.361e+04; max d 9.15e-01; first r beyond 1e-3: 6.239
+   c = -1, h = 0.005, x+ = 8.5: min r - 1 = +2.0e-05, r behind it to 50.95; max d 8.88e-02; first r beyond 1e-3: 4.062
+   c = -1, h = 0.005, x+ = 9: min r - 1 = +5.8e-05, r behind it to 121.1; max d 3.53e-01; first r beyond 1e-3: 2.941
+   c = -1, h = 0.0025, x+ = 5: min r - 1 = -1.4e-07, r behind it to 1.015; max d 1.11e-05; first r beyond 1e-3: inf
+   c = -1, h = 0.0025, x+ = 5.5: min r - 1 = -1.9e-07, r behind it to 1.045; max d 1.90e-05; first r beyond 1e-3: inf
+   c = -1, h = 0.0025, x+ = 6: min r - 1 = -2.6e-07, r behind it to 1.148; max d 2.45e-05; first r beyond 1e-3: inf
+   c = -1, h = 0.0025, x+ = 6.5: min r - 1 = -3.3e-07, r behind it to 1.66; max d 1.04e-05; first r beyond 1e-3: inf
+   c = -1, h = 0.0025, x+ = 7: min r - 1 = -3.4e-07, r behind it to 2916; max d 3.99e-01; first r beyond 1e-3: 59.95
+   c = -1, h = 0.0025, x+ = 7.5: min r - 1 = -5.3e-08, r behind it to 1.006e+04; max d 8.13e-01; first r beyond 1e-3: 20.83
+   c = -1, h = 0.0025, x+ = 8: min r - 1 = +1.1e-06, r behind it to 1.951e+04; max d 8.98e-01; first r beyond 1e-3: 12.9
+   c = -1, h = 0.0025, x+ = 8.5: min r - 1 = +4.7e-06, r behind it to 116.1; max d 1.04e-01; first r beyond 1e-3: 9.375
+   c = -1, h = 0.0025, x+ = 9: min r - 1 = +1.5e-05, r behind it to 57.8; max d 8.68e-02; first r beyond 1e-3: 6.51
+
+planted: 0 of 0 checks pass; 30 s
+[exit 0]
+
+## Mutations: each must fail its check
+
+$ python evolve_endstate.py controls --mutate=Kpot --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation Kpot
+[FAIL] S1: dV/dpsi factors as stated, and the family with throat b solves the three evolution equations and both constraints (checked symbolically, evaluated at 50 digits)  (factorization 3.8e-02; r 6.5e-02, f 4.6e-159, phi 3.8e-02, Cpp 4.6e-159, Cmm 4.6e-159)
+      S1: 6 s
+
+controls: 0 of 1 checks pass, failed: S1; 6 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=yext --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation yext
+[FAIL] K0: the perturbation extracted with X = 145 equals the one with X = 75 on their common part, bit for bit (c = -1.5, -1; h = 0.02, 0.01, 0.005)  (c = -1.5, h = 0.02, dR: 3394 of 3394 offsets differ, first 0, max 8.2e-01; c = -1.5, h = 0.02, dL: 3394 of 3394 offsets differ, first 0, max 1.4e+00; c = -1.5, h = 0.01, dR: 6587 of 6587 offsets differ, first 0, max 9.2e-01; c = -1.5, h = 0.01, dL: 6587 of 6587 offsets differ, first 0, max 1.7e+00; c = -1.5, h = 0.005, dR: 12776 of 12776 offsets differ, first 0, max 1.0e+00; c = -1.5, h = 0.005, dL: 12776 of 12776 offsets differ, first 0, max 1.9e+00; c = -1, h = 0.02, dR: 3484 of 3484 offsets differ, first 0, max 3.4e-01; c = -1, h = 0.02, dL: 3484 of 3484 offsets differ, first 0, max 1.2e+00; c = -1, h = 0.01, dR: 6813 of 6813 offsets differ, first 0, max 3.2e-01; c = -1, h = 0.01, dL: 6813 of 6813 offsets differ, first 0, max 1.2e+00; c = -1, h = 0.005, dR: 13316 of 13316 offsets differ, first 0, max 3.1e-01; c = -1, h = 0.005, dL: 13316 of 13316 offsets differ, first 0, max 1.1e+00)
+      K0: 0 s
+
+controls: 0 of 1 checks pass, failed: K0; 0 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=shift --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation shift
+[FAIL] K1: with rho_t = rho_h the data and the evolution equal #217's mode_rays and rows_iter on x+, x- <= 25, bit for bit  (c = -1.5, h = 0.02: data 5002 values differ (max r, f, phi 3.4e-13, 1.5e-12, 1.3e-12), rows to x- = 25: 4687523 differ (max 1.0e-09, 1.1e-09, 4.0e-10), k = 1.0000000000015143; c = -1.5, h = 0.01: data 10002 values differ (max r, f, phi 3.4e-13, 1.5e-12, 1.3e-12), rows to x- = 25: 18752729 differ (max 8.1e-10, 9.4e-10, 3.2e-10), k = 1.0000000000015143; c = -1, h = 0.02: data 4999 values differ (max r, f, phi 2.3e-13, 1.0e-12, 1.4e-12), rows to x- = 25: 4686490 differ (max 4.6e-10, 5.7e-10, 3.4e-10), k = 1.000000000001; c = -1, h = 0.01: data 9926 values differ (max r, f, phi 2.3e-13, 1.0e-12, 1.4e-12), rows to x- = 25: 18753428 differ (max 4.4e-10, 5.4e-10, 3.1e-10), k = 1.000000000001)
+      what the fixed end changes against #217, over its own domain (the stored A*_h belongs to #217's data):
+      c = -1.5, h = 0.02: max |delta-hat| 11, |delta-hat - #217's| 0.0e+00; member rays 6.7e-12; data at |A| <= 1.0e-03: at most 6.7e-12
+      c = -1.5, h = 0.01: max |delta-hat| 14, |delta-hat - #217's| 0.0e+00; member rays 6.7e-12; data at |A| <= 1.0e-03: at most 6.7e-12
+      c = -1, h = 0.02: max |delta-hat| 14, |delta-hat - #217's| 7.3e-09; member rays 2.6e-12; data at |A| <= 1.0e-03: at most 9.9e-12
+      c = -1, h = 0.01: max |delta-hat| 16, |delta-hat - #217's| 1.3e-07; member rays 2.6e-12; data at |A| <= 1.0e-03: at most 1.3e-10
+      K1: 27 s
+
+controls: 0 of 1 checks pass, failed: K1; 27 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=nolnk --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation nolnk
+[FAIL] K2: the rho* run equals #217's gauge at the same events (r, phi, M; x+, x- in {5, 10, 20}) to 1e-4 at h = 0.01, falling by >= 3 from h = 0.02  (c = -1.5: 2.46e-01 at h = 0.02, 2.50e-01 at h = 0.01, ratio 0.98; c = -1: 3.10e-01 at h = 0.02, 3.06e-01 at h = 0.01, ratio 1.01)
+      K2: 34 s
+
+controls: 0 of 1 checks pass, failed: K2; 34 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=cont_jump --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation cont_jump
+[FAIL] K3: cubic and quadratic continuations below rho_h give the same min r at the same x+ and M(r) on the matched ray to 1e-3 (h = 0.01, A - A* = 1e-4)  (c = -1.5, x+ = 40: M at the same x+ 8.00e-01; ray x+ 40.0124, +0.0174 (matched): M 5.39e-02, 5.39e-02 off the minimum; min r at the same x+ +6.43e-04; c = -1.5, x+ = 80: M at the same x+ 1.10e+00; ray x+ 80.0126, +0.0176 (matched): M 5.80e-02, 5.80e-02 off the minimum; min r at the same x+ +2.66e-04; c = -1.5, x+ = 119.5: M at the same x+ 1.31e+00; ray x+ 119.5127, +0.0177 (matched): M 5.92e-02, 5.92e-02 off the minimum; min r at the same x+ +1.68e-04; c = -1, x+ = 40: M at the same x+ 4.82e-01; ray x+ 40.0013, +0.0063 (matched): M 4.03e-02, 4.03e-02 off the minimum; min r at the same x+ +2.07e-04; c = -1, x+ = 80: M at the same x+ 6.60e-01; ray x+ 80.0014, +0.0064 (matched): M 4.40e-02, 4.40e-02 off the minimum; min r at the same x+ +9.19e-05; c = -1, x+ = 119.5: M at the same x+ 7.47e-01; ray x+ 119.5015, +0.0065 (matched): M 4.52e-02, 4.52e-02 off the minimum; min r at the same x+ +5.92e-05)
+      K3: 56 s
+
+controls: 0 of 1 checks pass, failed: K3; 56 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=pot101 --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation pot101
+[FAIL] P1: the planted static member (A = A*_h) comes back: family b matches its columns to 1e-3 with b = 1 to 1e-3, the static pair reads as static, and the two finest h agree in M(r) to 1e-3  (c = -1.5, h = 0.01, r <= inf: x+ = 6: d = 2.7e-01 at b = 1.125002, x+ = 7.25: d = 4.7e-01 at b = 1.266595, x+ = 8: d = 5.9e-01 at b = 1.391777, x+ = 8.25: d = 6.3e-01 at b = 1.440357; static x+ = 7.25, 8.25: min r 1.5e-01, M 2.9e-01; c = -1.5, h = 0.005, r <= inf: x+ = 6: d = 2.7e-01 at b = 1.125208, x+ = 7.25: d = 4.7e-01 at b = 1.267029, x+ = 8: d = 5.9e-01 at b = 1.392233, x+ = 8.25: d = 6.3e-01 at b = 1.440848; static x+ = 7.25, 8.25: min r 1.5e-01, M 2.9e-01; h = 0.01 against 0.005: matched 3.75e-06, matched 4.32e-06, matched 1.11e-05, matched 4.79e-06; c = -1, h = 0.005, r <= 6.2: x+ = 6: d = 3.7e-01 at b = 1.192486, x+ = 8: d = 7.2e-01 at b = 1.609209; static x+ = 6, 8: min r 3.3e-01, M 5.5e-01; c = -1, h = 0.0025, r <= 6.2: x+ = 6: d = 3.7e-01 at b = 1.192638, x+ = 8: d = 7.2e-01 at b = 1.609828; static x+ = 6, 8: min r 3.3e-01, M 5.6e-01; h = 0.005 against 0.0025: matched 1.33e-05, matched 2.81e-05)
+      P1: 210 s
+
+controls: 0 of 1 checks pass, failed: P1; 210 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=b1 --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation b1
+[FAIL] P2: the planted member with b = 1.2 (c' = 1.44 c, c = -1.5) comes back with b = 1.2 to 1e-3, b = 1 does not match, and the two resolutions agree in M(r) to 1e-3  (h = 0.01, x+ = 6: d = 5.8e-01 at b = 1.000000, d(b = 1) = 5.8e-01; h = 0.01, x+ = 8: d = 6.1e-01 at b = 1.000000, d(b = 1) = 6.1e-01; h = 0.005, x+ = 6: d = 5.8e-01 at b = 1.000000, d(b = 1) = 5.8e-01; h = 0.005, x+ = 8: d = 6.1e-01 at b = 1.000000, d(b = 1) = 6.1e-01; h = 0.01 against 0.005: same x+, no minimum 8.17e-07, same x+, no minimum 1.06e-06)
+      P2: 61 s
+
+controls: 0 of 1 checks pass, failed: P2; 61 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=beta0 --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation beta0
+[FAIL] P3: the planted exact family (#269, beta = 0.05): min r = lambda(sqrt2 x+) to 1e-3, the #269 rule accepts it, the columns read as not static, and the two resolutions agree in M(r) to 1e-3  (h = 0.01: min r against lambda 4.6e-01; L = 0.964315, beta = nan; (M 8.1e-03, phi 4.6e-01, min r nan), (M 8.1e-03, phi 4.6e-01, min r nan); static min r 9.1e-06, M 9.9e-07; K free 0.00019 against 0.95493; joint bound nan; h = 0.005: min r against lambda 4.6e-01; L = 0.964320, beta = nan; (M 8.1e-03, phi 4.6e-01, min r nan), (M 8.1e-03, phi 4.6e-01, min r nan); static min r 5.7e-06, M 2.5e-07; K free 0.00012 against 0.95493; joint bound nan; h = 0.01 against 0.005: same x+, no minimum 2.63e-06, same x+, no minimum 3.16e-06)
+      P3: 5 s
+
+controls: 0 of 1 checks pass, failed: P3; 5 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=match_x --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation match_x
+[FAIL] P4: the matching rule on #269's data from two corners (v = V0 and V0 + 0.3): the ray with b's x+ = a's - 0.3/sqrt2 is found to 1e-3, M agrees there to 1e-3 and differs at the same x+  (x+ = 2.5: M at the same x+ 1.38e+00; ray x+ 2.4950, +0.0000 (same x+): M 1.38e+00, 1.38e+00 off the minimum; min r at the same x+ -8.58e-02; x+ off the true ray by +2.1e-01; x+ = 3: M at the same x+ 2.36e+00; ray x+ 2.9950, +0.0000 (same x+): M 2.36e+00, 2.36e+00 off the minimum; min r at the same x+ -1.04e-01; x+ off the true ray by +2.1e-01)
+      P4: 2 s
+
+controls: 0 of 1 checks pass, failed: P4; 2 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=order1 --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation order1
+[FAIL] P5: the order check on #269's exact data at h = 0.01, 0.005, 0.0025: >= 90 % of the finest run's cells that have a partner have their ratio of differences in [3.364, 4.757], and the median is in it  (x+ = 2.5: matched, matched; 6400 cells, 3217 with a partner (r 1.569 - 2.169 (3217)), 0 in band (0.0 % of those), median ratio 1.9958; out of band: 3217, within 38 % of min r, M between the two finest h there 1.05e-05; without a partner: r 1.569 - 2.181 (3183), M between the two finest h there 6.28e-05; x+ = 2.75: matched, matched; 6400 cells, 2993 with a partner (r 1.746 - 2.462 (2993)), 0 in band (0.0 % of those), median ratio 1.9805; out of band: 2993, within 41 % of min r, M between the two finest h there 1.24e-04; without a partner: r 1.746 - 2.62 (3407), M between the two finest h there 1.26e-04)
+      P5: 12 s
+
+controls: 0 of 1 checks pass, failed: P5; 12 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=noguard --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation noguard
+[FAIL] V1: planted d and h differences through the verdict rules: a nan in either, or an inf h difference, shows neither a match nor a non-match, and a finite h difference shows both; d is inf only where a difference is known to be at least 1  (41 cases; d inf, h difference inf: shown not to match, not undecided; static: d inf, h differences inf: none, not not shown)
+      V1: 2 s
+
+controls: 0 of 1 checks pass, failed: V1; 2 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=unknown_inf --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation unknown_inf
+[FAIL] V1: planted d and h differences through the verdict rules: a nan in either, or an inf h difference, shows neither a match nor a non-match, and a finite h difference shows both; d is inf only where a difference is known to be at least 1  (41 cases; rel: quotient overflows: inf, shown not to match, not nan, undecided; rel: candidate value not finite: inf, shown not to match, not nan, undecided; rel: 0/0: inf, shown not to match, not nan, undecided; minimax: M <= 0, no fit: inf, shown not to match, not nan, undecided; minimax: base not finite: inf, shown not to match, not nan, undecided; fit_lam: no column: inf, shown not to match, not nan, undecided; fit_b: M <= 0, no fit: inf, shown not to match, not nan, undecided; fit_joint: no column: inf, shown not to match, not nan, undecided; fit_K: the scan finds no K: inf, shown not to match, not nan, undecided; fit_lam: min r not finite: inf, shown not to match, not nan, undecided; differs: no reference, M <= 0: inf, shown not to match, not nan, undecided; on_ray: no reference, M <= 0: inf, shown not to match, not nan, undecided; match: no ray found: inf, shown not to match, not nan, undecided; #269: phi not finite: inf, shown not to match, not nan, undecided; #269: M <= 0, no L fitted: inf, shown not to match, not nan, undecided; #269: no column with a minimum: inf, shown not to match, not nan, undecided; static: no reference, M <= 0: none, not not shown)
+      V1: 2 s
+
+controls: 0 of 1 checks pass, failed: V1; 2 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=seqbound --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation seqbound
+[FAIL] V1: planted d and h differences through the verdict rules: a nan in either, or an inf h difference, shows neither a match nor a non-match, and a finite h difference shows both; d is inf only where a difference is known to be at least 1  (41 cases; d far, lower bound within TOL: shown not to match, not undecided)
+      V1: 2 s
+
+controls: 0 of 1 checks pass, failed: V1; 2 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=mbK --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation mbK
+[FAIL] S2: the family's M in t = b/r is the form through A(rho), with the derivative and the pieces the fit uses (checked symbolically, evaluated at 50 digits); the fit returns a planted b and is never above a sampled b  (identities 2.3e-159; float form against 50 digits 1.0e+15; planted b = 1.2: d = inf at b = nan; planted b = 7: d = inf at b = nan; with a cell below the throat: d = inf at b = nan; there with b <= min r: d = inf at b = nan, the least sampled 2.319e+05; cells off the family by 2 %: d = inf at b = nan, the least of 4000 sampled b 3.151442e+02)
+      S2: 3 s
+
+controls: 0 of 1 checks pass, failed: S2; 3 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=onepiece --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation onepiece
+[FAIL] S2: the family's M in t = b/r is the form through A(rho), with the derivative and the pieces the fit uses (checked symbolically, evaluated at 50 digits); the fit returns a planted b and is never above a sampled b  (identities 2.3e-159; float form against 50 digits 1.4e-13; planted b = 1.2: d = 4.7e-02 at b = 1.192550; planted b = 7: d = inf at b = nan; with a cell below the throat: d = 4.7e-02 at b = 1.192490; there with b <= min r: d = 4.721e-02 at b = 1.192490, the least sampled 3.950e-04; cells off the family by 2 %: d = 6.795283e-02 at b = 1.192147, the least of 4000 sampled b 2.215035e-02)
+      S2: 6 s
+
+controls: 0 of 1 checks pass, failed: S2; 6 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=noclamp --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation noclamp
+[FAIL] S2: the family's M in t = b/r is the form through A(rho), with the derivative and the pieces the fit uses (checked symbolically, evaluated at 50 digits); the fit returns a planted b and is never above a sampled b  (identities 2.3e-159; float form against 50 digits 1.4e-13; planted b = 1.2: d = 1.6e-13 at b = 1.200000; planted b = 7: d = 3.1e-13 at b = 7.000000; with a cell below the throat: d = 3.9e-04 at b = 1.199880; there with b <= min r: d = 3.950e-04 at b = 1.199880, the least sampled 3.950e-04; cells off the family by 2 %: d = 1.999634e-02 at b = 1.199997, the least of 4000 sampled b 2.215035e-02)
+      S2: 9 s
+
+controls: 0 of 1 checks pass, failed: S2; 9 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=nolimit --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation nolimit
+[FAIL] S2: the family's M in t = b/r is the form through A(rho), with the derivative and the pieces the fit uses (checked symbolically, evaluated at 50 digits); the fit returns a planted b and is never above a sampled b  (identities 2.3e-159; float form against 50 digits 1.4e-13; planted b = 1.2: d = 1.6e-13 at b = 1.200000; planted b = 7: d = 3.1e-13 at b = 7.000000; with a cell below the throat: d = 1.6e-13 at b = 1.200000; there with b <= min r: d = 1.576e-13 at b = 1.200000, the least sampled 3.950e-04; cells off the family by 2 %: d = 1.999634e-02 at b = 1.199997, the least of 4000 sampled b 2.215035e-02)
+      S2: 11 s
+
+controls: 0 of 1 checks pass, failed: S2; 11 s
+[exit 1]
+
+$ python evolve_endstate.py controls --mutate=gauge217 --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py controls (script 3a41f16454b7), mutation gauge217
+[FAIL] R0: the roundoff bound r e^f |r+| ulp(r)/h on M, over M, is <= 1e-4 at every recorded cell  (1 runs, worst 2.4e+03 in c = -1.5, h = 0.01, rho_t = rho_h, x- <= 50)
+      R0: 25 s
+
+controls: 0 of 1 checks pass, failed: R0; 25 s
+[exit 1]
+
+## record: R1 is not met, so it exits 1
+
+$ python evolve_endstate.py record --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py record (script 3a41f16454b7)
+[pass] S1: dV/dpsi factors as stated, and the family with throat b solves the three evolution equations and both constraints (checked symbolically, evaluated at 50 digits)  (factorization 1.1e-159; r 9.1e-159, f 9.1e-159, phi 1.1e-159, Cpp 4.6e-159, Cmm 4.6e-159)
+      S1: 5 s
+[pass] S2: the family's M in t = b/r is the form through A(rho), with the derivative and the pieces the fit uses (checked symbolically, evaluated at 50 digits); the fit returns a planted b and is never above a sampled b  (identities 2.3e-159; float form against 50 digits 1.4e-13; planted b = 1.2: d = 1.6e-13 at b = 1.200000; planted b = 7: d = 3.1e-13 at b = 7.000000; with a cell below the throat: d = 1.6e-13 at b = 1.200000; there with b <= min r: d = 3.950e-04 at b = 1.199880, the least sampled 3.950e-04; cells off the family by 2 %: d = 1.999634e-02 at b = 1.199997, the least of 4000 sampled b 2.215035e-02)
+      S2: 8 s
+[pass] K0: the perturbation extracted with X = 145 equals the one with X = 75 on their common part, bit for bit (c = -1.5, -1; h = 0.02, 0.01, 0.005)  (c = -1.5, h = 0.005, dR: 0 of 12975 offsets differ; c = -1.5, h = 0.005, dL: 0 of 12975 offsets differ; c = -1, h = 0.005, dR: 0 of 13470 offsets differ; c = -1, h = 0.005, dL: 0 of 13470 offsets differ)
+      K0: 0 s
+[pass] K1: with rho_t = rho_h the data and the evolution equal #217's mode_rays and rows_iter on x+, x- <= 25, bit for bit  (c = -1.5, h = 0.02: data 0 values differ (max r, f, phi 0.0e+00, 0.0e+00, 0.0e+00), rows to x- = 25: 0 differ (max 0.0e+00, 0.0e+00, 0.0e+00), k = 1.0; c = -1.5, h = 0.01: data 0 values differ (max r, f, phi 0.0e+00, 0.0e+00, 0.0e+00), rows to x- = 25: 0 differ (max 0.0e+00, 0.0e+00, 0.0e+00), k = 1.0; c = -1, h = 0.02: data 0 values differ (max r, f, phi 0.0e+00, 0.0e+00, 0.0e+00), rows to x- = 25: 0 differ (max 0.0e+00, 0.0e+00, 0.0e+00), k = 1.0; c = -1, h = 0.01: data 0 values differ (max r, f, phi 0.0e+00, 0.0e+00, 0.0e+00), rows to x- = 25: 0 differ (max 0.0e+00, 0.0e+00, 0.0e+00), k = 1.0)
+      what the fixed end changes against #217, over its own domain (the stored A*_h belongs to #217's data):
+      c = -1.5, h = 0.02: max |delta-hat| 11, |delta-hat - #217's| 0.0e+00; member rays 6.7e-12; data at |A| <= 1.0e-03: at most 6.7e-12
+      c = -1.5, h = 0.01: max |delta-hat| 14, |delta-hat - #217's| 0.0e+00; member rays 6.7e-12; data at |A| <= 1.0e-03: at most 6.7e-12
+      c = -1, h = 0.02: max |delta-hat| 14, |delta-hat - #217's| 7.3e-09; member rays 2.6e-12; data at |A| <= 1.0e-03: at most 9.9e-12
+      c = -1, h = 0.01: max |delta-hat| 16, |delta-hat - #217's| 1.3e-07; member rays 2.6e-12; data at |A| <= 1.0e-03: at most 1.3e-10
+      K1: 26 s
+[pass] K2: the rho* run equals #217's gauge at the same events (r, phi, M; x+, x- in {5, 10, 20}) to 1e-4 at h = 0.01, falling by >= 3 from h = 0.02  (c = -1.5: 1.42e-05 at h = 0.02, 3.23e-06 at h = 0.01, ratio 4.38; c = -1: 2.79e-05 at h = 0.02, 6.57e-06 at h = 0.01, ratio 4.25)
+      K2: 33 s
+[pass] K3: cubic and quadratic continuations below rho_h give the same min r at the same x+ and M(r) on the matched ray to 1e-3 (h = 0.01, A - A* = 1e-4)  (c = -1.5, x+ = 40: M at the same x+ 2.11e-06; ray x+ 39.9950, -0.0000 (matched): M 1.29e-08, 2.10e-09 off the minimum; min r at the same x+ -1.61e-10; c = -1.5, x+ = 80: M at the same x+ 3.14e-06; ray x+ 79.9950, -0.0000 (matched): M 1.11e-08, 1.11e-08 off the minimum; min r at the same x+ -6.50e-11; c = -1.5, x+ = 119.5: M at the same x+ 3.00e-06; ray x+ 119.4950, -0.0000 (matched): M 4.02e-08, 4.02e-08 off the minimum; min r at the same x+ -4.05e-11; c = -1, x+ = 40: M at the same x+ 1.51e-06; ray x+ 39.9950, +0.0000 (matched): M 5.45e-09, 3.90e-09 off the minimum; min r at the same x+ +6.20e-11; c = -1, x+ = 80: M at the same x+ 1.59e-06; ray x+ 79.9950, +0.0000 (matched): M 1.68e-08, 1.68e-08 off the minimum; min r at the same x+ +2.84e-11; c = -1, x+ = 119.5: M at the same x+ 2.83e-06; ray x+ 119.4950, +0.0000 (matched): M 6.68e-08, 6.68e-08 off the minimum; min r at the same x+ +1.84e-11)
+      K3: 52 s
+[pass] R0: the roundoff bound r e^f |r+| ulp(r)/h on M, over M, is <= 1e-4 at every recorded cell  (17 runs, worst 5.3e-07 in c-1_h0.0025_dA0.001_deg3)
+      R0: 1 s
+[FAIL] R1: the constraint C--, which the kernel does not use, falls by >= 3 from one to the other of the two finest h on the slices in every x- band  (6 pairs; c = -1.5, A - A* = 1e-05: 2.2e-05/3.8e-05, 9.5e-07/1.2e-06, 1.2e-06/3.2e-07, 5.7e-06/1.4e-06; c = -1.5, A - A* = 0.0001: 1.5e-05/1.7e-05, 4.5e-07/2.7e-07, 2.1e-06/5.4e-07, 2.3e-06/5.8e-07; c = -1.5, A - A* = 0.001: 3.0e-06/2.6e-06, 1.5e-06/3.8e-07, 3.2e-06/8.0e-07, 2.5e-06/6.0e-07; c = -1, A - A* = 1e-05: 1.3e-05/6.9e-05, 4.8e-07/3.6e-07, 1.3e-06/3.2e-07, 7.9e-07/2.0e-07; c = -1, A - A* = 0.0001: 4.5e-06/2.4e-05, 6.1e-07/2.2e-07, 1.2e-06/3.1e-07, 7.9e-07/1.9e-07; c = -1, A - A* = 0.001: 3.0e-06/7.3e-06, 1.0e-06/2.6e-07, 8.2e-07/2.2e-07, 7.9e-07/2.0e-07)
+      R1: 1 s
+[pass] P1: the planted static member (A = A*_h) comes back: family b matches its columns to 1e-3 with b = 1 to 1e-3, the static pair reads as static, and the two finest h agree in M(r) to 1e-3  (c = -1.5, h = 0.01, r <= inf: x+ = 6: d = 1.5e-06 at b = 1.000001, x+ = 7.25: d = 7.4e-06 at b = 0.999999, x+ = 8: d = 1.6e-05 at b = 0.999996, x+ = 8.25: d = 6.2e-05 at b = 1.000011; static x+ = 7.25, 8.25: min r 4.8e-06, M 7.3e-06; c = -1.5, h = 0.005, r <= inf: x+ = 6: d = 4.9e-07 at b = 1.000000, x+ = 7.25: d = 2.8e-06 at b = 0.999999, x+ = 8: d = 6.5e-06 at b = 0.999998, x+ = 8.25: d = 1.4e-05 at b = 1.000000; static x+ = 7.25, 8.25: min r 2.3e-06, M 3.4e-06; h = 0.01 against 0.005: same x+, no minimum 3.71e-06, static 4.91e-06, static 1.45e-05, static 5.29e-05; c = -1, h = 0.005, r <= 6.2: x+ = 6: d = 3.7e-06 at b = 0.999999, x+ = 8: d = 9.2e-04 at b = 1.000346; static x+ = 6, 8: min r 6.3e-06, M 8.9e-06; c = -1, h = 0.0025, r <= 6.2: x+ = 6: d = 1.5e-05 at b = 1.000006, x+ = 8: d = 2.6e-04 at b = 1.000098; static x+ = 6, 8: min r 1.4e-06, M 2.6e-05; h = 0.005 against 0.0025: static 3.94e-06, static 7.01e-04)
+      P1: 130 s
+[pass] P2: the planted member with b = 1.2 (c' = 1.44 c, c = -1.5) comes back with b = 1.2 to 1e-3, b = 1 does not match, and the two resolutions agree in M(r) to 1e-3  (h = 0.01, x+ = 6: d = 3.9e-07 at b = 1.200000, d(b = 1) = 5.8e-01; h = 0.01, x+ = 8: d = 4.8e-07 at b = 1.200000, d(b = 1) = 6.1e-01; h = 0.005, x+ = 6: d = 9.7e-08 at b = 1.200000, d(b = 1) = 5.8e-01; h = 0.005, x+ = 8: d = 1.2e-07 at b = 1.200000, d(b = 1) = 6.1e-01; h = 0.01 against 0.005: same x+, no minimum 8.17e-07, same x+, no minimum 1.06e-06)
+      P2: 41 s
+[pass] P3: the planted exact family (#269, beta = 0.05): min r = lambda(sqrt2 x+) to 1e-3, the #269 rule accepts it, the columns read as not static, and the two resolutions agree in M(r) to 1e-3  (h = 0.01: min r against lambda 1.8e-05; L = 1.000160, beta = 0.049999; (M 1.4e-04, phi 8.3e-05, min r 8.2e-06), (M 1.7e-04, phi 6.6e-04, min r 8.2e-06); static min r 2.0e-01, M 4.1e-01; K free 0.95500 against 0.95493; joint bound 6.6e-04; h = 0.005: min r against lambda 4.5e-06; L = 1.000038, beta = 0.050000; (M 3.4e-05, phi 2.1e-05, min r 1.9e-06), (M 4.0e-05, phi 1.7e-04, min r 1.9e-06); static min r 2.0e-01, M 4.0e-01; K free 0.95495 against 0.95493; joint bound 1.7e-04; h = 0.01 against 0.005: matched 3.28e-05, matched 2.53e-04)
+      P3: 5 s
+[pass] P4: the matching rule on #269's data from two corners (v = V0 and V0 + 0.3): the ray with b's x+ = a's - 0.3/sqrt2 is found to 1e-3, M agrees there to 1e-3 and differs at the same x+  (x+ = 2.5: M at the same x+ 1.38e+00; ray x+ 2.2828, -0.2122 (matched): M 5.06e-05, 5.06e-05 off the minimum; min r at the same x+ -8.58e-02; x+ off the true ray by -4.4e-05; x+ = 3: M at the same x+ 2.36e+00; ray x+ 2.7828, -0.2122 (matched): M 3.80e-04, 3.80e-04 off the minimum; min r at the same x+ -1.04e-01; x+ off the true ray by -3.9e-05)
+      P4: 2 s
+[pass] P5: the order check on #269's exact data at h = 0.01, 0.005, 0.0025: >= 90 % of the finest run's cells that have a partner have their ratio of differences in [3.364, 4.757], and the median is in it  (x+ = 2.5: matched, matched; 6400 cells, 3217 with a partner (r 1.569 - 2.169 (3217)), 3111 in band (96.7 % of those), median ratio 3.9985; out of band: 106, within 0.15 % of min r, M between the two finest h there 7.93e-06; without a partner: r 1.569 - 2.181 (3183), M between the two finest h there 6.28e-05; x+ = 2.75: matched, matched; 6400 cells, 2993 with a partner (r 1.746 - 2.462 (2993)), 2904 in band (97.0 % of those), median ratio 3.9936; out of band: 89, within 0.13 % of min r, M between the two finest h there 3.24e-05; without a partner: r 1.746 - 2.62 (3407), M between the two finest h there 1.26e-04)
+      P5: 8 s
+[pass] V1: planted d and h differences through the verdict rules: a nan in either, or an inf h difference, shows neither a match nor a non-match, and a finite h difference shows both; d is inf only where a difference is known to be at least 1  (41 cases; all as planted)
+      V1: 1 s
+
+== c = -1.5, A - A* = 1e-05
+  h = 0.01: A = 9.29588697559666e-06, rho_t - rho_h = -0.000104583558206, k = 1.00015836807, script 3a41f16454b7
+  h = 0.005: A = 9.82274329813663e-06, rho_t - rho_h = -0.000129679567034, k = 1.00019637028, script 3a41f16454b7
+  column x+                6         8        10     14.14        20     21.21     28.28        40        60        80       100     119.5
+  min r               1.0565    1.0583    1.0667    1.3319    3.5324    4.1879    8.4721   16.2013   29.8673   43.7271   57.6692   71.3067
+  at x-                  inf       inf       inf    16.643    16.241    16.321    16.658    16.957    17.228    17.391    17.508    17.597
+  largest r            4.111     5.302     6.544     9.209      13.1     13.91     32.09     106.9     379.2      1018      3006 5.556e+04
+  phi in [-2.21926, 2.20431]; the two ends of V are -+ pi/sqrt2 = -+2.22144
+  slice x+ = 40 (t = 57 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.002      25.368     0.33768   0.02662  6.888e-01  -6.889e-01  +2.16568         1    0.0015   -0.0000
+    5.003      23.304     0.33937   0.02913  6.871e-01  -6.874e-01  +2.16071         1    0.0018   -0.0000
+    8.002      21.243     0.34151   0.03215  6.851e-01  -6.863e-01  +2.15461     1.003    0.0021   -0.0000
+    9.002      20.557     0.34245   0.03332  6.844e-01  -6.860e-01  +2.15214     1.007    0.0023   -0.0000
+   10.002      19.871     0.34365   0.03459  6.836e-01  -6.853e-01  +2.14923     1.014    0.0024   -0.0000
+   12.002      18.507     0.34881   0.03769  6.818e-01  -6.748e-01  +2.14041      1.06    0.0028   -0.0000
+   16.003      16.329      1.4092    0.1726  6.770e-01  -2.536e-01  +2.01745     2.347    0.0031   -0.0000
+   20.003       21.88      5335.3     487.7  5.884e-01   6.836e+00  +0.15152     21.75   -1.0166   -0.3750
+   24.998       106.9  1.6748e+06 3.133e+04  8.571e+00   1.030e+01  -1.76298     34.05   -2.7419   -2.7968
+  slice x+ = 80 (t = 113 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.002      53.162     0.32764   0.01233  6.985e-01  -6.986e-01  +2.19484         1    0.0003   -0.0000
+    5.003      51.067     0.32802   0.01285  6.982e-01  -6.984e-01  +2.19373         1    0.0004   -0.0000
+    8.002      48.971      0.3285   0.01342  6.978e-01  -6.989e-01  +2.19246     1.003    0.0004   -0.0000
+    9.002      48.272     0.32873   0.01362  6.976e-01  -6.993e-01  +2.19194     1.007    0.0004   -0.0000
+   10.002      47.572     0.32907   0.01383  6.975e-01  -6.993e-01  +2.19129     1.014    0.0004   -0.0000
+   12.002      46.179     0.33128   0.01435  6.972e-01  -6.902e-01  +2.18898      1.06    0.0005   -0.0000
+   16.003      43.929        1.33   0.06055  6.965e-01  -2.854e-01  +2.14545     2.359    0.0005   -0.0000
+   20.003      46.608       16185     694.5  6.543e-01   4.449e+00  +1.22575     30.17   -0.3193   -0.0134
+   24.998      1018.2  1.5716e+09 3.087e+06  4.946e+01   9.885e+02  -2.09272     92.56   -2.9773   -2.9835
+  slice x+ = 119.5 (t = 169 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.002       80.82     0.32446  0.008029  7.015e-01  -7.015e-01  +2.20394         1    0.0002   -0.0000
+    5.003      78.716     0.32463  0.008248  7.013e-01  -7.016e-01  +2.20347         1    0.0002   -0.0000
+    8.002       76.61     0.32485  0.008481  7.012e-01  -7.023e-01  +2.20292     1.003    0.0002   -0.0000
+    9.002      75.907     0.32496  0.008562  7.011e-01  -7.028e-01  +2.20268     1.007    0.0002   -0.0000
+   10.002      75.204     0.32516  0.008647  7.011e-01  -7.029e-01  +2.20237     1.014    0.0002   -0.0000
+   12.002      73.804      0.3268  0.008856  7.009e-01  -6.939e-01  +2.20113      1.06    0.0002   -0.0000
+   16.003      71.537      1.3082   0.03657  7.007e-01  -2.924e-01  +2.17477     2.361    0.0002   -0.0000
+   20.003      73.119       19439     531.7  6.826e-01   2.934e+00  +1.58859     31.64   -0.0993   -0.0015
+   24.998       55562  2.5678e+14 9.243e+09  3.717e+04   2.906e+06  -2.21754     153.3   -2.9940   -3.0000
+  h = 0.01: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 9 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02640 against -2c/pi = 0.95493, min r 1.23e-01
+    with K free on all columns: K = 0.05394 against -2c/pi = 0.95493, min r 6.48e-01
+    x+ = 40: Schwarzschild 1.00e+00 (832818), Schwarzschild-de Sitter 1.00e+00 (-6359.95), family b 9.98e-01 (8.52192), #269 >=1 (1); #269 parts M 2.70e+01, phi 1.88e+00, min r -
+      member to x- = 8.995 (r = 20.56); de Sitter (M0 = -1.555e+05) beyond r = 105.1 (x- >= 24.845, to r = 106.7)
+    x+ = 80: Schwarzschild 1.00e+00 (7.77896e+08), Schwarzschild-de Sitter 1.00e+00 (-125291), family b 1.00e+00 (17.3008), #269 >=1 (1); #269 parts M 2.57e+00, phi 2.06e+00, min r -
+      member to x- = 9.935 (r = 47.62); de Sitter (M0 = -1.044e+07) beyond r = 837 (x- >= 24.795, to r = 1015)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (-543540), family b 1.00e+00 (24.3391), #269 >=1 (1); #269 parts M 2.04e+00, phi 2.11e+00, min r -
+      member to x- = 10.345 (r = 74.96); de Sitter nowhere
+    between slices: min r 7.73e-01, M at equal r 1.48e+03
+  h = 0.005: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 9 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02639 against -2c/pi = 0.95493, min r 1.23e-01
+    with K free on all columns: K = 0.05391 against -2c/pi = 0.95493, min r 6.48e-01
+    x+ = 40: Schwarzschild 1.00e+00 (837420), Schwarzschild-de Sitter 1.00e+00 (-6374.63), family b 9.98e-01 (8.53633), #269 >=1 (1); #269 parts M 2.80e+01, phi 1.88e+00, min r -
+      member to x- = 8.998 (r = 20.56); de Sitter (M0 = -1.559e+05) beyond r = 105.2 (x- >= 24.838, to r = 106.9)
+    x+ = 80: Schwarzschild 1.00e+00 (7.85803e+08), Schwarzschild-de Sitter 1.00e+00 (-125402), family b 1.00e+00 (17.388), #269 >=1 (1); #269 parts M 6.35e+00, phi 2.06e+00, min r -
+      member to x- = 9.933 (r = 47.62); de Sitter (M0 = -1.042e+07) beyond r = 833.6 (x- >= 24.788, to r = 1018)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (-543836), family b 1.00e+00 (24.3736), #269 >=1 (1); #269 parts M 1.06e+01, phi 2.11e+00, min r -
+      member to x- = 10.342 (r = 74.97); de Sitter nowhere
+    between slices: min r 7.73e-01, M at equal r 2.67e+03
+  between h = 0.01 and 0.005: min r at the same x+ 7.68e-04; M at equal r:
+    x+ = 40: M at the same x+ 6.37e-01; ray x+ 39.9790, -0.0160 (matched): M 4.76e-04, 5.06e-05 off the minimum; min r at the same x+ -7.68e-04
+    x+ = 80: M at the same x+ 7.96e-01; ray x+ 79.9790, -0.0160 (matched): M 1.90e-04, 7.94e-05 off the minimum; min r at the same x+ -2.94e-04
+    x+ = 119.5: M at the same x+ 1.04e+00; ray x+ 119.4790, -0.0160 (matched): M 1.07e-02, 1.07e-02 off the minimum; min r at the same x+ -1.81e-04
+  static solutions of V: none (between slices at h = 0.005: min r 7.73e-01, M 2.67e+03)
+
+== c = -1.5, A - A* = 0.0001
+  h = 0.02: A = 9.71458435204113e-05, rho_t - rho_h = -0.000840167471308, k = 1.00127224298, script f7196c787fae
+  h = 0.01: A = 9.929588697559667e-05, rho_t - rho_h = -0.00104590006068, k = 1.0015837783, script f7196c787fae
+  h = 0.005: A = 9.982274329813663e-05, rho_t - rho_h = -0.00127178420124, k = 1.00192582857, script 3a41f16454b7
+  column x+                6         8        10     14.14        20     21.21     28.28        40        60        80       100     119.5
+  min r               1.0622    1.0862    1.2069    2.3184    5.3840    6.1135   10.6021   18.4277   32.1419   46.0195   59.9709   73.6139
+  at x-                  inf       inf       inf    12.775    13.148    13.209    13.470    13.723    13.967    14.121    14.233    14.319
+  largest r            4.112     5.303     6.545     9.209      14.3     17.91     48.17     136.8       443      1149      3340 6.422e+04
+  phi in [-2.21925, 2.20431]; the two ends of V are -+ pi/sqrt2 = -+2.22144
+  slice x+ = 40 (t = 57 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.002      25.368     0.33769   0.02662  6.888e-01  -6.893e-01  +2.16565     1.001    0.0015   -0.0000
+    5.003      23.301     0.33954   0.02914  6.871e-01  -6.885e-01  +2.16047     1.004    0.0018   -0.0000
+    8.002      21.239     0.34335   0.03233  6.851e-01  -6.841e-01  +2.15244     1.036    0.0021   -0.0000
+    9.002      20.559     0.34718   0.03377  6.844e-01  -6.729e-01  +2.14750     1.074    0.0023   -0.0000
+   10.002        19.9     0.35797   0.03598  6.836e-01  -6.405e-01  +2.13912     1.158    0.0024   -0.0000
+   12.002      18.803     0.62515   0.06649  6.818e-01  -4.076e-01  +2.08856     1.764    0.0026   -0.0000
+   16.003      20.443      1600.1     156.5  6.212e-01   2.924e+00  +0.92566     16.22   -0.3722   -0.0466
+   20.003      86.488  8.2673e+05 1.912e+04  3.841e+00   2.484e+01  -1.57938     37.93   -2.5557   -2.6137
+   24.998      136.79  3.5746e+06 5.226e+04  9.879e+00   1.307e+00  -1.81372     38.89   -2.7930   -2.8381
+  slice x+ = 80 (t = 113 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.002      53.162     0.32765   0.01233  6.985e-01  -6.990e-01  +2.19482     1.001    0.0003   -0.0000
+    5.003      51.064      0.3281   0.01285  6.982e-01  -6.995e-01  +2.19363     1.004    0.0004   -0.0000
+    8.002      48.966     0.32949   0.01346  6.978e-01  -6.968e-01  +2.19152     1.036    0.0004   -0.0000
+    9.002      48.274      0.3316   0.01374  6.976e-01  -6.861e-01  +2.18996     1.075    0.0004   -0.0000
+   10.002      47.601     0.33912   0.01425  6.975e-01  -6.540e-01  +2.18703     1.158    0.0004   -0.0000
+   12.002      46.476     0.58062   0.02499  6.972e-01  -4.242e-01  +2.16763     1.768    0.0005   -0.0000
+   16.003       46.88      2542.7     108.5  6.826e-01   1.447e+00  +1.65153     18.38   -0.0489   -0.0009
+   20.003      189.22  8.9177e+06 9.426e+04  1.483e+00   1.201e+02  -1.49695     92.75   -2.6326   -2.5166
+   24.998      1149.1   2.261e+09 3.935e+06  5.449e+01   9.639e+01  -2.10153     97.32   -2.9803   -2.9857
+  slice x+ = 119.5 (t = 169 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.002       80.82     0.32447  0.008029  7.015e-01  -7.020e-01  +2.20393     1.001    0.0002   -0.0000
+    5.003      78.713     0.32469   0.00825  7.013e-01  -7.027e-01  +2.20340     1.004    0.0002   -0.0000
+    8.002      76.605      0.3256  0.008501  7.012e-01  -7.002e-01  +2.20232     1.036    0.0002   -0.0000
+    9.002       75.91     0.32732  0.008624  7.011e-01  -6.895e-01  +2.20142     1.075    0.0002   -0.0000
+   10.002      75.233     0.33404   0.00888  7.011e-01  -6.575e-01  +2.19967     1.158    0.0002   -0.0000
+   12.002      74.101     0.56865   0.01535  7.009e-01  -4.282e-01  +2.18769     1.768    0.0002   -0.0000
+   16.003      74.134      2710.1     73.11  6.949e-01   9.251e-01  +1.86097     18.69   -0.0131   -0.0001
+   20.003      228.56  1.7256e+07  1.51e+05  6.844e-01   1.644e+02  -1.26551       143   -2.8904   -2.2062
+   24.998       64220  3.9726e+14 1.237e+10  4.455e+04   3.022e+05  -2.21804     154.4   -2.9999   -3.0000
+  #217's diagonal at t = 20: here x- = 8.730, r = 3.7753, M = 0.4484
+  #217's diagonal at t = 30: here x- = 8.749, r = 8.1186, M = 0.3846
+  #217's diagonal at t = 40: here x- = 8.749, r = 12.7836, M = 0.3617
+  h = 0.02: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 9 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02468 against -2c/pi = 0.95493, min r 1.09e-01
+    with K free on all columns: K = 0.04680 against -2c/pi = 0.95493, min r 5.51e-01
+    x+ = 40: Schwarzschild 1.00e+00 (1.76402e+06), Schwarzschild-de Sitter 1.00e+00 (-9325.39), family b 9.99e-01 (9.41488), #269 >=1 (1); #269 parts M 3.26e+00, phi 1.91e+00, min r -
+      member to x- = 5.810 (r = 22.74); de Sitter (M0 = -2.591e+05) beyond r = 133.4 (x- >= 23.730, to r = 136.2)
+    x+ = 80: Schwarzschild 1.00e+00 (1.11986e+09), Schwarzschild-de Sitter 1.00e+00 (-145816), family b 1.00e+00 (18.0416), #269 >=1 (1); #269 parts M 1.61e+00, phi 2.06e+00, min r -
+      member to x- = 6.670 (r = 49.89); de Sitter (M0 = -1.27e+07) beyond r = 913.3 (x- >= 23.470, to r = 1145)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (-597419), family b 1.00e+00 (24.8692), #269 >=1 (1); #269 parts M 1.30e+00, phi 2.11e+00, min r -
+      member to x- = 7.050 (r = 77.27); de Sitter (M0 = -5.987e+07) beyond r = 1703 (x- >= 22.530, to r = 6.168e+04)
+    between slices: min r 7.50e-01, M at equal r 2.48e+02
+  h = 0.01: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 9 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02466 against -2c/pi = 0.95493, min r 1.09e-01
+    with K free on all columns: K = 0.04671 against -2c/pi = 0.95493, min r 5.50e-01
+    x+ = 40: Schwarzschild 1.00e+00 (1.78072e+06), Schwarzschild-de Sitter 1.00e+00 (-9365.6), family b 9.99e-01 (9.37982), #269 >=1 (1); #269 parts M 5.55e+00, phi 1.91e+00, min r -
+      member to x- = 5.815 (r = 22.74); de Sitter (M0 = -2.607e+05) beyond r = 133.8 (x- >= 23.715, to r = 136.6)
+    x+ = 80: Schwarzschild 1.00e+00 (1.12748e+09), Schwarzschild-de Sitter 1.00e+00 (-146074), family b 1.00e+00 (18.0684), #269 >=1 (1); #269 parts M 3.64e+00, phi 2.06e+00, min r -
+      member to x- = 6.685 (r = 49.89); de Sitter (M0 = -1.272e+07) beyond r = 914.3 (x- >= 23.445, to r = 1148)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (-598083), family b 1.00e+00 (24.9015), #269 >=1 (1); #269 parts M 2.08e+00, phi 2.11e+00, min r -
+      member to x- = 7.075 (r = 77.25); de Sitter (M0 = -5.933e+07) beyond r = 1694 (x- >= 22.495, to r = 6.336e+04)
+    between slices: min r 7.50e-01, M at equal r 3.25e+03
+  h = 0.005: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 9 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02466 against -2c/pi = 0.95493, min r 1.09e-01
+    with K free on all columns: K = 0.04667 against -2c/pi = 0.95493, min r 5.49e-01
+    x+ = 40: Schwarzschild 1.00e+00 (1.78732e+06), Schwarzschild-de Sitter 1.00e+00 (-9381.88), family b 9.99e-01 (9.40936), #269 >=1 (1); #269 parts M 2.30e+01, phi 1.91e+00, min r -
+      member to x- = 5.817 (r = 22.74); de Sitter (M0 = -2.613e+05) beyond r = 133.9 (x- >= 23.703, to r = 136.8)
+    x+ = 80: Schwarzschild 1.00e+00 (1.13052e+09), Schwarzschild-de Sitter 1.00e+00 (-146179), family b 1.00e+00 (18.0635), #269 >=1 (1); #269 parts M 4.43e+00, phi 2.06e+00, min r -
+      member to x- = 6.683 (r = 49.89); de Sitter (M0 = -1.271e+07) beyond r = 913.1 (x- >= 23.428, to r = 1149)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (-598352), family b 1.00e+00 (24.8919), #269 >=1 (1); #269 parts M 2.33e+00, phi 2.11e+00, min r -
+      member to x- = 7.072 (r = 77.26); de Sitter (M0 = -5.893e+07) beyond r = 1685 (x- >= 22.477, to r = 6.422e+04)
+    between slices: min r 7.50e-01, M at equal r 2.26e+03
+  between h = 0.01 and 0.005: min r at the same x+ 5.78e-04; M at equal r:
+    x+ = 40: M at the same x+ 5.74e-01; ray x+ 39.9818, -0.0132 (matched): M 7.13e-05, 5.33e-05 off the minimum; min r at the same x+ -5.78e-04
+    x+ = 80: M at the same x+ 8.66e-01; ray x+ 79.9818, -0.0132 (matched): M 9.27e-05, 7.81e-05 off the minimum; min r at the same x+ -2.38e-04
+    x+ = 119.5: M at the same x+ 8.72e-01; ray x+ 119.4818, -0.0132 (matched): M 1.89e-04, 9.28e-05 off the minimum; min r at the same x+ -1.50e-04
+  static solutions of V: none (between slices at h = 0.005: min r 7.50e-01, M 2.26e+03)
+
+== c = -1.5, A - A* = 0.001
+  h = 0.01: A = 0.0009992958869755966, rho_t - rho_h = -0.0100893657223, k = 1.01527805483, script 3a41f16454b7
+  h = 0.005: A = 0.0009998227432981366, rho_t - rho_h = -0.0123712261188, k = 1.01873341459, script 3a41f16454b7
+  column x+                6         8        10     14.14        20     21.21     28.28        40        60        80       100     119.5
+  min r               1.1409    1.4160    1.9867    3.9140    7.3905    8.1575   12.7639   20.6579   34.4113   48.3047   62.2644   75.9124
+  at x-                  inf     9.746     9.459     9.713    10.017    10.064    10.273    10.491    10.714    10.859    10.966    11.049
+  largest r            4.118     5.309     6.551     9.216     25.08     29.93     67.72     170.7     512.3      1287      3673 6.689e+04
+  phi in [-2.21918, 2.20429]; the two ends of V are -+ pi/sqrt2 = -+2.22144
+  slice x+ = 40 (t = 57 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.002      25.367     0.33788   0.02664  6.888e-01  -6.924e-01  +2.16539     1.005    0.0015   -0.0000
+    5.003      23.297     0.34173   0.02934  6.871e-01  -6.846e-01  +2.15804     1.044    0.0018   -0.0000
+    8.002      21.384     0.42477   0.03973  6.852e-01  -5.281e-01  +2.12679      1.43    0.0021   -0.0000
+    9.002      20.937      0.8037   0.07677  6.844e-01  -3.547e-01  +2.08874     1.962    0.0021   -0.0000
+   10.002      20.691       3.771    0.3645  6.829e-01  -1.307e-01  +2.00575     3.143    0.0015   -0.0000
+   12.002      21.231      340.92     32.12  6.613e-01   1.036e+00  +1.47468      10.7   -0.0690   -0.0033
+   16.003      74.777  4.9509e+05 1.324e+04  2.073e+00   3.122e+01  -1.39018     41.47   -2.3680   -2.3794
+   20.003       161.4  5.9151e+06  7.33e+04  1.003e+01   6.972e+00  -1.83432     43.63   -2.8136   -2.8537
+   24.998      170.67  7.0369e+06 8.246e+04  1.124e+01   1.585e-01  -1.85515     43.71   -2.8311   -2.8687
+  slice x+ = 80 (t = 113 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.002      53.161     0.32774   0.01233  6.985e-01  -7.021e-01  +2.19470     1.005    0.0003   -0.0000
+    5.003       51.06     0.32938    0.0129  6.982e-01  -6.956e-01  +2.19252     1.044    0.0004   -0.0000
+    8.002      49.113     0.39917   0.01626  6.978e-01  -5.400e-01  +2.18022     1.431    0.0004   -0.0000
+    9.002      48.652     0.75755   0.03114  6.976e-01  -3.709e-01  +2.16428     1.966    0.0004   -0.0000
+   10.002       48.38      3.7073    0.1533  6.974e-01  -1.726e-01  +2.12901      3.16    0.0004   -0.0000
+   12.002      48.515      400.41     16.51  6.928e-01   4.618e-01  +1.89279     11.17   -0.0066   -0.0001
+   16.003      121.19  2.3152e+06 3.821e+04  6.605e-01   7.346e+01  -1.02393     90.79   -2.6013   -1.8454
+   20.003      888.25   1.039e+09  2.34e+06  2.831e+01   2.191e+02  -2.05898     101.8   -2.9652   -2.9737
+   24.998        1287   3.179e+09  4.94e+06  5.957e+01   9.340e+00  -2.10918     102.1   -2.9827   -2.9874
+  slice x+ = 119.5 (t = 169 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.002      80.819     0.32453  0.008031  7.015e-01  -7.051e-01  +2.20385     1.005    0.0002   -0.0000
+    5.003      78.709     0.32569  0.008276  7.013e-01  -6.988e-01  +2.20268     1.044    0.0002   -0.0000
+    8.002      76.752     0.39185   0.01021  7.012e-01  -5.432e-01  +2.19506     1.432    0.0002   -0.0000
+    9.002      76.288     0.74399    0.0195  7.011e-01  -3.752e-01  +2.18498     1.966    0.0002   -0.0000
+   10.002      76.009      3.6796   0.09682  7.010e-01  -1.838e-01  +2.16259     3.162    0.0002   -0.0000
+   12.002      76.027       409.3     10.77  6.991e-01   2.863e-01  +2.01158     11.24   -0.0017   -0.0000
+   16.003      142.52  5.2628e+06 7.385e+04  4.839e-01   8.048e+01  -0.59783       130   -3.6359   -1.2054
+   20.003        2737   3.066e+10  2.24e+07  7.396e+01   2.092e+03  -2.13941     158.7   -2.9908   -2.9933
+   24.998       66892  4.4897e+14 1.342e+10  4.424e+04   2.532e+04  -2.21808       159   -3.0000   -3.0000
+  h = 0.01: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 11 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02317 against -2c/pi = 0.95493, min r 9.71e-02
+    with K free on all columns: K = 0.05091 against -2c/pi = 0.95493, min r 6.52e-01
+    x+ = 40: Schwarzschild 1.00e+00 (3.51169e+06), Schwarzschild-de Sitter 1.00e+00 (-13207.4), family b 9.99e-01 (10.2645), #269 >=1 (1); #269 parts M 2.06e+01, phi 1.94e+00, min r -
+      member to x- = 2.605 (r = 24.95); de Sitter (M0 = -4.123e+05) beyond r = 166.1 (x- >= 20.955, to r = 170.6)
+    x+ = 80: Schwarzschild 1.00e+00 (1.5874e+09), Schwarzschild-de Sitter 1.00e+00 (-168993), family b 1.00e+00 (18.6082), #269 >=1 (1); #269 parts M 2.75e+00, phi 2.07e+00, min r -
+      member to x- = 3.405 (r = 52.17); de Sitter (M0 = -1.531e+07) beyond r = 993.8 (x- >= 20.535, to r = 1286)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (-656018), family b 1.00e+00 (25.3282), #269 >=1 (1); #269 parts M 1.55e+00, phi 2.11e+00, min r -
+      member to x- = 3.775 (r = 79.57); de Sitter (M0 = -6.481e+07) beyond r = 1749 (x- >= 19.425, to r = 6.671e+04)
+    between slices: min r 7.28e-01, M at equal r 8.90e+02
+  h = 0.005: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 11 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02317 against -2c/pi = 0.95493, min r 9.71e-02
+    with K free on all columns: K = 0.05090 against -2c/pi = 0.95493, min r 6.52e-01
+    x+ = 40: Schwarzschild 1.00e+00 (3.51846e+06), Schwarzschild-de Sitter 1.00e+00 (-13218.4), family b 9.99e-01 (10.3079), #269 >=1 (1); #269 parts M 8.79e+00, phi 1.94e+00, min r -
+      member to x- = 2.643 (r = 24.92); de Sitter (M0 = -4.128e+05) beyond r = 166.2 (x- >= 20.948, to r = 170.7)
+    x+ = 80: Schwarzschild 1.00e+00 (1.58952e+09), Schwarzschild-de Sitter 1.00e+00 (-169055), family b 1.00e+00 (18.6971), #269 >=1 (1); #269 parts M 5.86e+01, phi 2.07e+00, min r -
+      member to x- = 3.442 (r = 52.15); de Sitter (M0 = -1.531e+07) beyond r = 993.9 (x- >= 20.527, to r = 1287)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (-656172), family b 1.00e+00 (25.4541), #269 >=1 (1); #269 parts M 2.24e+00, phi 2.11e+00, min r -
+      member to x- = 3.812 (r = 79.54); de Sitter (M0 = -6.44e+07) beyond r = 1740 (x- >= 19.413, to r = 6.689e+04)
+    between slices: min r 7.28e-01, M at equal r 1.28e+03
+  between h = 0.01 and 0.005: min r at the same x+ 2.79e-04; M at equal r:
+    x+ = 40: M at the same x+ 3.80e-01; ray x+ 39.9891, -0.0059 (matched): M 1.38e-04, 6.92e-05 off the minimum; min r at the same x+ -2.79e-04
+    x+ = 80: M at the same x+ 5.03e-01; ray x+ 79.9890, -0.0060 (matched): M 9.41e-05, 9.41e-05 off the minimum; min r at the same x+ -1.22e-04
+    x+ = 119.5: M at the same x+ 5.71e-01; ray x+ 119.4890, -0.0060 (matched): M 1.09e-04, 1.09e-04 off the minimum; min r at the same x+ -7.81e-05
+  static solutions of V: none (between slices at h = 0.005: min r 7.28e-01, M 1.28e+03)
+
+== c = -1, A - A* = 1e-05
+  h = 0.01: A = 9.170536469318904e-06, rho_t - rho_h = -0.000190517876313, k = 1.00019051788, script 3a41f16454b7
+  h = 0.005: A = 9.794530725921504e-06, rho_t - rho_h = -0.000210241513031, k = 1.00021024151, script 3a41f16454b7
+  h = 0.0025: A = 9.94874935655389e-06, rho_t - rho_h = -0.000226646653385, k = 1.00022664665, script 3a41f16454b7
+  column x+                6         8        10     14.14        20     21.21     28.28        40        60        80       100     119.5
+  min r               1.0058    1.0341    1.1751    2.5119    5.9016    6.6729   11.3359   19.3162   33.1734   47.1388   61.1532   74.8442
+  at x-               11.302    11.548    11.841    12.390    12.760    12.807    13.002    13.186    13.366    13.480    13.564    13.628
+  largest r            4.589     5.862     7.167     9.929     35.56     45.14     126.4     366.7      1200      3097      8714 8.359e+04
+  phi in [-2.21927, 2.20457]; the two ends of V are -+ pi/sqrt2 = -+2.22144
+  slice x+ = 40 (t = 57 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.001       26.34     0.23098   0.01754  6.952e-01  -6.954e-01  +2.16773         1    0.0014   -0.0000
+    5.001      24.254     0.23261   0.01918  6.941e-01  -6.954e-01  +2.16306     1.001    0.0017   -0.0000
+    8.001      22.163     0.23518   0.02122  6.928e-01  -7.000e-01  +2.15668     1.015    0.0020   -0.0000
+    9.001      21.462     0.23736   0.02212  6.924e-01  -7.006e-01  +2.15307     1.037    0.0021   -0.0000
+   10.001      20.766     0.24401    0.0235  6.918e-01  -6.871e-01  +2.14666     1.098    0.0023   -0.0000
+   12.001      19.577     0.60785    0.0621  6.905e-01  -4.132e-01  +2.09231     1.785    0.0024   -0.0000
+   16.001      28.932       23127      1599  5.179e-01   1.399e+01  -0.13737      28.8   -1.9088   -0.4221
+   20.001      259.24   1.708e+07 1.318e+05  1.338e+01   6.911e+01  -2.00189     40.08   -1.9607   -1.9681
+   24.999      366.66  4.8777e+07 2.661e+05  2.686e+01   1.538e+00  -2.06604     40.21   -1.9790   -1.9840
+  slice x+ = 80 (t = 113 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.001      54.303     0.22136  0.008153  7.015e-01  -7.016e-01  +2.19540         1    0.0003   -0.0000
+    5.001      52.198     0.22175  0.008496  7.012e-01  -7.025e-01  +2.19432     1.001    0.0004   -0.0000
+    8.001      50.084     0.22249  0.008885  7.010e-01  -7.083e-01  +2.19279     1.015    0.0004   -0.0000
+    9.001      49.374     0.22349  0.009053  7.009e-01  -7.093e-01  +2.19173     1.037    0.0004   -0.0000
+   10.001      48.669     0.22776  0.009359  7.008e-01  -6.962e-01  +2.18954     1.098    0.0004   -0.0000
+   12.001       47.46     0.56364   0.02375  7.006e-01  -4.287e-01  +2.16816     1.788    0.0004   -0.0000
+   16.001      52.206       78516      3008  6.336e-01   8.931e+00  +0.97214     40.35   -1.1033   -0.0262
+   20.001      684.52  3.1665e+08 9.252e+05  7.058e+00   4.847e+02  -2.02120      96.6   -1.9745   -1.9734
+   24.999      3097.3  2.9687e+10 1.917e+07  1.449e+02   1.105e+02  -2.17713     97.03   -1.9982   -1.9987
+  slice x+ = 119.5 (t = 169 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.001      82.055     0.21828   0.00532  7.034e-01  -7.036e-01  +2.20420         1    0.0001   -0.0000
+    5.001      79.943     0.21845  0.005465  7.033e-01  -7.045e-01  +2.20373     1.001    0.0002   -0.0000
+    8.001      77.822     0.21886  0.005625  7.032e-01  -7.105e-01  +2.20300     1.015    0.0002   -0.0000
+    9.001      77.111     0.21961  0.005696  7.032e-01  -7.116e-01  +2.20242     1.037    0.0002   -0.0000
+   10.001      76.404     0.22331  0.005846  7.031e-01  -6.986e-01  +2.20112     1.098    0.0002   -0.0000
+   12.001      75.189     0.55166   0.01467  7.030e-01  -4.325e-01  +2.18781     1.788    0.0002   -0.0000
+   16.001       78.15  1.0045e+05      2571  6.728e-01   6.071e+00  +1.39840     42.96   -0.4208   -0.0035
+   20.001      869.55  6.5117e+08 1.498e+06  2.967e+00   7.801e+02  -1.97286     152.1   -1.9808   -1.9592
+   24.999       83594  5.8414e+14 1.398e+10  2.726e+04   8.052e+04  -2.21885       153   -2.0000   -2.0000
+  h = 0.01: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 12 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02412 against -2c/pi = 0.63662, min r 1.05e-01
+    with K free on all columns: K = 0.05488 against -2c/pi = 0.63662, min r 6.98e-01
+    x+ = 40: Schwarzschild 1.00e+00 (2.42674e+07), Schwarzschild-de Sitter 1.00e+00 (-7186.21), family b 9.98e-01 (8.73165), #269 >=1 (1); #269 parts M 6.04e+01, phi 1.94e+00, min r -
+      member to x- = 6.885 (r = 22.94); de Sitter (M0 = -4.681e+05) beyond r = 317.2 (x- >= 21.095, to r = 366.1)
+    x+ = 80: Schwarzschild 1.00e+00 (1.47953e+10), Schwarzschild-de Sitter 1.00e+00 (4821.47), family b >=1 (nan), #269 >=1 (1); #269 parts M 3.47e+00, phi 2.08e+00, min r -
+      member to x- = 7.555 (r = 50.4); de Sitter (M0 = -8.836e+06) beyond r = 1062 (x- >= 20.685, to r = 3094)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (1.04823e+06), family b >=1 (nan), #269 >=1 (1); #269 parts M 4.49e+00, phi 2.12e+00, min r -
+      member to x- = 7.865 (r = 77.92); de Sitter (M0 = -2.969e+07) beyond r = 1673 (x- >= 20.745, to r = 8.321e+04)
+    between slices: min r 7.42e-01, M at equal r 2.29e+03
+  h = 0.005: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 12 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02411 against -2c/pi = 0.63662, min r 1.05e-01
+    with K free on all columns: K = 0.05488 against -2c/pi = 0.63662, min r 6.98e-01
+    x+ = 40: Schwarzschild 1.00e+00 (2.43552e+07), Schwarzschild-de Sitter 1.00e+00 (-7197.6), family b 9.98e-01 (8.73767), #269 >=1 (1); #269 parts M 5.32e+02, phi 1.94e+00, min r -
+      member to x- = 6.883 (r = 22.94); de Sitter (M0 = -4.69e+05) beyond r = 317.5 (x- >= 21.082, to r = 366.5)
+    x+ = 80: Schwarzschild 1.00e+00 (1.48309e+10), Schwarzschild-de Sitter 1.00e+00 (4962.39), family b >=1 (nan), #269 >=1 (1); #269 parts M 4.97e+00, phi 2.08e+00, min r -
+      member to x- = 7.558 (r = 50.4); de Sitter (M0 = -8.798e+06) beyond r = 1059 (x- >= 20.668, to r = 3096)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (1.04962e+06), family b >=1 (nan), #269 >=1 (1); #269 parts M 3.26e+01, phi 2.12e+00, min r -
+      member to x- = 7.862 (r = 77.92); de Sitter (M0 = -2.964e+07) beyond r = 1672 (x- >= 20.733, to r = 8.35e+04)
+    between slices: min r 7.42e-01, M at equal r 2.59e+03
+  h = 0.0025: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 12 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02411 against -2c/pi = 0.63662, min r 1.05e-01
+    with K free on all columns: K = 0.05487 against -2c/pi = 0.63662, min r 6.98e-01
+    x+ = 40: Schwarzschild 1.00e+00 (2.43887e+07), Schwarzschild-de Sitter 1.00e+00 (-7202.11), family b 9.98e-01 (8.75164), #269 >=1 (1); #269 parts M 3.03e+01, phi 1.94e+00, min r -
+      member to x- = 6.881 (r = 22.95); de Sitter (M0 = -4.692e+05) beyond r = 317.6 (x- >= 21.076, to r = 366.7)
+    x+ = 80: Schwarzschild 1.00e+00 (1.48435e+10), Schwarzschild-de Sitter 1.00e+00 (5011.27), family b >=1 (nan), #269 >=1 (1); #269 parts M 3.36e+01, phi 2.08e+00, min r -
+      member to x- = 7.554 (r = 50.4); de Sitter (M0 = -8.804e+06) beyond r = 1059 (x- >= 20.664, to r = 3097)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (1.0501e+06), family b >=1 (nan), #269 >=1 (1); #269 parts M 5.54e+00, phi 2.12e+00, min r -
+      member to x- = 7.861 (r = 77.92); de Sitter (M0 = -2.957e+07) beyond r = 1669 (x- >= 20.726, to r = 8.359e+04)
+    between slices: min r 7.42e-01, M at equal r 1.11e+04
+  order of the cells of h = 0.0025: (M_0.01 - M_0.005) / (M_0.005 - M_0.0025) in [3.364, 4.757]
+    x+ = 40: matched, matched; ratio percentiles 1, 10, 50, 90, 99: 3.29, 3.94, 3.99, 4.00, 4.14; 10000 cells, 9845 with a partner (r 19.32 - 366 (9845)), 9678 in band (98.3 % of those), median ratio 3.9919; out of band: 167, within 0.25 % of min r, M between the two finest h there 7.39e-04; without a partner: r 19.32 - 366.7 (155), M between the two finest h there 2.77e-04
+    x+ = 80: matched, matched; ratio percentiles 1, 10, 50, 90, 99: 3.57, 3.87, 3.99, 4.01, 4.25; 10000 cells, 9982 with a partner (r 47.14 - 3093 (9982)), 9837 in band (98.5 % of those), median ratio 3.9941; out of band: 145, within 0.042 % of min r, M between the two finest h there 3.95e-04; without a partner: r 47.14 - 3097 (18), M between the two finest h there 5.15e-04
+    x+ = 119.5: matched, matched; ratio percentiles 1, 10, 50, 90, 99: 3.30, 3.76, 4.00, 4.17, 4.90; 10000 cells, 9992 with a partner (r 74.84 - 8.279e+04 (9992)), 9734 in band (97.4 % of those), median ratio 3.9973; out of band: 258, within 12 % of min r, M between the two finest h there 1.89e-03; without a partner: r 74.84 - 8.359e+04 (8), M between the two finest h there 1.88e-04
+  between h = 0.005 and 0.0025: min r at the same x+ 2.09e-04; M at equal r:
+    x+ = 40: M at the same x+ 3.45e-01; ray x+ 39.9929, -0.0046 (matched): M 5.21e-04, 2.45e-05 off the minimum; min r at the same x+ -2.09e-04
+    x+ = 80: M at the same x+ 5.31e-01; ray x+ 79.9929, -0.0046 (matched): M 1.65e-04, 3.38e-05 off the minimum; min r at the same x+ -8.70e-05
+    x+ = 119.5: M at the same x+ 5.53e-01; ray x+ 119.4929, -0.0046 (matched): M 6.88e-05, 3.86e-05 off the minimum; min r at the same x+ -5.50e-05
+  static solutions of V: none (between slices at h = 0.0025: min r 7.42e-01, M 1.11e+04, M on the cells in band 1.11e+04)
+
+== c = -1, A - A* = 0.0001
+  h = 0.02: A = 9.660127238312271e-05, rho_t - rho_h = -0.0015247574003, k = 1.0015247574, script f7196c787fae
+  h = 0.01: A = 9.91705364693189e-05, rho_t - rho_h = -0.00171122479107, k = 1.00171122479, script f7196c787fae
+  h = 0.005: A = 9.97945307259215e-05, rho_t - rho_h = -0.00187625654798, k = 1.00187625655, script 3a41f16454b7
+  h = 0.0025: A = 9.99487493565539e-05, rho_t - rho_h = -0.00203021055653, k = 1.00203021056, script 30b1b493774c
+  column x+                6         8        10     14.14        20     21.21     28.28        40        60        80       100     119.5
+  min r               1.0549    1.2613    1.8210    3.8918    7.5412    8.3335   13.0605   21.0770   34.9547   48.9284   62.9472   76.6409
+  at x-                9.067     9.369     9.655    10.033    10.295    10.332    10.493    10.657    10.825    10.934    11.015    11.077
+  largest r            4.589     5.862     7.167     15.71     57.19      69.4     166.7     437.5      1345      3381      9350 8.465e+04
+  phi in [-2.21922, 2.20457]; the two ends of V are -+ pi/sqrt2 = -+2.22144
+  slice x+ = 40 (t = 57 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.001      26.338       0.231   0.01754  6.952e-01  -6.964e-01  +2.16770     1.001    0.0014   -0.0000
+    5.001      24.246       0.233   0.01922  6.941e-01  -7.001e-01  +2.16253      1.01    0.0017   -0.0000
+    8.001      22.159      0.2531   0.02284  6.928e-01  -6.611e-01  +2.14669     1.171    0.0020   -0.0000
+    9.001      21.554     0.36576   0.03394  6.923e-01  -5.251e-01  +2.12378     1.487    0.0021   -0.0000
+   10.001       21.16      1.7996    0.1701  6.914e-01  -2.429e-01  +2.05819     2.437    0.0019   -0.0000
+   12.001      21.785      659.58     60.55  6.652e-01   1.515e+00  +1.43009     11.56   -0.1255   -0.0029
+   16.001      154.83  3.5235e+06 4.551e+04  3.696e+00   8.931e+01  -1.82145     43.21   -1.8986   -1.8961
+   20.001      416.88  7.1752e+07 3.442e+05  2.701e+01   1.790e+01  -2.07245     43.84   -1.9808   -1.9853
+   24.999      437.51  8.3011e+07 3.795e+05  2.976e+01   2.192e-01  -2.07946     43.85   -1.9824   -1.9866
+  slice x+ = 80 (t = 113 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.001      54.302     0.22138  0.008154  7.015e-01  -7.027e-01  +2.19538     1.001    0.0003   -0.0000
+    5.001      52.189     0.22195  0.008506  7.012e-01  -7.073e-01  +2.19408      1.01    0.0004   -0.0000
+    8.001      50.079     0.23626  0.009436  7.010e-01  -6.695e-01  +2.18837     1.171    0.0004   -0.0000
+    9.001      49.465     0.33798   0.01367  7.009e-01  -5.350e-01  +2.17888     1.488    0.0004   -0.0000
+   10.001      49.056      1.7358   0.07077  7.007e-01  -2.705e-01  +2.15099     2.443    0.0004   -0.0000
+   12.001      49.203      766.39     31.15  6.954e-01   6.759e-01  +1.87225     12.03   -0.0125   -0.0001
+   16.001      225.18  1.1703e+07 1.039e+05  7.786e-01   1.821e+02  -1.58846     97.46   -2.0500   -1.7493
+   20.001      2441.8  1.4537e+10 1.191e+07  8.073e+01   6.177e+02  -2.16315     100.6   -1.9970   -1.9977
+   24.999        3381  3.8619e+10 2.284e+07  1.548e+02   1.316e+01  -2.17933     100.7   -1.9984   -1.9988
+  slice x+ = 119.5 (t = 169 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.001      82.053     0.21829  0.005321  7.034e-01  -7.046e-01  +2.20419     1.001    0.0001   -0.0000
+    5.001      79.934     0.21859  0.005469  7.033e-01  -7.094e-01  +2.20358      1.01    0.0002   -0.0000
+    8.001      77.818     0.23144  0.005948  7.032e-01  -6.717e-01  +2.20016     1.171    0.0002   -0.0000
+    9.001      77.202      0.3301  0.008552  7.032e-01  -5.377e-01  +2.19417     1.488    0.0002   -0.0000
+   10.001      76.788       1.716   0.04469  7.031e-01  -2.778e-01  +2.17643     2.444    0.0002   -0.0000
+   12.001      76.799       782.5     20.38  7.009e-01   4.266e-01  +1.99784     12.09   -0.0033   -0.0000
+   16.001      246.28  2.2081e+07 1.793e+05  4.019e-01   2.015e+02  -1.31322     147.5   -2.9563   -1.5159
+   20.001      7958.4  5.0388e+11 1.266e+08  2.304e+02   6.566e+03  -2.19362     156.6   -1.9993   -1.9995
+   24.999       84654  6.0665e+14 1.433e+10  2.607e+04   8.254e+03  -2.21883     156.6   -2.0000   -2.0000
+  #217's diagonal at t = 20: here x- = 7.888, r = 4.7356, M = 0.3489
+  #217's diagonal at t = 30: here x- = 7.892, r = 9.3596, M = 0.2887
+  #217's diagonal at t = 40: here x- = 7.892, r = 14.1580, M = 0.2662
+  h = 0.02: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 12 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02300 against -2c/pi = 0.63662, min r 9.63e-02
+    with K free on all columns: K = 0.05395 against -2c/pi = 0.63662, min r 7.01e-01
+    x+ = 40: Schwarzschild 1.00e+00 (4.09919e+07), Schwarzschild-de Sitter 1.00e+00 (-9309.75), family b 9.99e-01 (9.2634), #269 >=1 (1); #269 parts M 5.14e+00, phi 1.96e+00, min r -
+      member to x- = 4.370 (r = 24.68); de Sitter (M0 = -6.514e+05) beyond r = 369 (x- >= 18.610, to r = 435.7)
+    x+ = 80: Schwarzschild 1.00e+00 (1.91522e+10), Schwarzschild-de Sitter 1.00e+00 (20816.4), family b >=1 (nan), #269 >=1 (1); #269 parts M 1.20e+01, phi 2.08e+00, min r -
+      member to x- = 5.010 (r = 52.18); de Sitter (M0 = -9.814e+06) beyond r = 1103 (x- >= 18.190, to r = 3372)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (1.2019e+06), family b >=1 (nan), #269 >=1 (1); #269 parts M 4.60e+00, phi 2.12e+00, min r -
+      member to x- = 5.310 (r = 79.71); de Sitter (M0 = -3.2e+07) beyond r = 1724 (x- >= 18.270, to r = 8.432e+04)
+    between slices: min r 7.25e-01, M at equal r 1.75e+03
+  h = 0.01: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 12 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02299 against -2c/pi = 0.63662, min r 9.62e-02
+    with K free on all columns: K = 0.05393 against -2c/pi = 0.63662, min r 7.01e-01
+    x+ = 40: Schwarzschild 1.00e+00 (4.13231e+07), Schwarzschild-de Sitter 1.00e+00 (-9339.72), family b 9.99e-01 (9.33215), #269 >=1 (1); #269 parts M 8.24e+00, phi 1.96e+00, min r -
+      member to x- = 4.385 (r = 24.67); de Sitter (M0 = -6.525e+05) beyond r = 368.9 (x- >= 18.565, to r = 436.9)
+    x+ = 80: Schwarzschild 1.00e+00 (1.92564e+10), Schwarzschild-de Sitter 1.00e+00 (21345), family b >=1 (nan), #269 >=1 (1); #269 parts M 2.73e+00, phi 2.08e+00, min r -
+      member to x- = 5.025 (r = 52.17); de Sitter (M0 = -9.742e+06) beyond r = 1099 (x- >= 18.155, to r = 3378)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (1.20631e+06), family b >=1 (nan), #269 >=1 (1); #269 parts M 4.61e+00, phi 2.12e+00, min r -
+      member to x- = 5.315 (r = 79.71); de Sitter (M0 = -3.154e+07) beyond r = 1713 (x- >= 18.235, to r = 8.452e+04)
+    between slices: min r 7.25e-01, M at equal r 7.59e+02
+  h = 0.005: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 12 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02298 against -2c/pi = 0.63662, min r 9.62e-02
+    with K free on all columns: K = 0.05392 against -2c/pi = 0.63662, min r 7.01e-01
+    x+ = 40: Schwarzschild 1.00e+00 (4.14561e+07), Schwarzschild-de Sitter 1.00e+00 (-9352.68), family b 9.99e-01 (9.343), #269 >=1 (1); #269 parts M 2.74e+01, phi 1.96e+00, min r -
+      member to x- = 4.388 (r = 24.67); de Sitter (M0 = -6.536e+05) beyond r = 369.2 (x- >= 18.553, to r = 437.3)
+    x+ = 80: Schwarzschild 1.00e+00 (1.92953e+10), Schwarzschild-de Sitter 1.00e+00 (21512), family b >=1 (nan), #269 >=1 (1); #269 parts M 3.97e+00, phi 2.08e+00, min r -
+      member to x- = 5.022 (r = 52.17); de Sitter (M0 = -9.734e+06) beyond r = 1098 (x- >= 18.143, to r = 3380)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (1.20778e+06), family b >=1 (nan), #269 >=1 (1); #269 parts M 7.26e+00, phi 2.12e+00, min r -
+      member to x- = 5.317 (r = 79.71); de Sitter (M0 = -3.148e+07) beyond r = 1712 (x- >= 18.223, to r = 8.461e+04)
+    between slices: min r 7.25e-01, M at equal r 9.47e+02
+  h = 0.0025: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 12 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02298 against -2c/pi = 0.63662, min r 9.61e-02
+    with K free on all columns: K = 0.05392 against -2c/pi = 0.63662, min r 7.01e-01
+    x+ = 40: Schwarzschild 1.00e+00 (4.15057e+07), Schwarzschild-de Sitter 1.00e+00 (-9357.7), family b 9.99e-01 (9.34013), #269 >=1 (1); #269 parts M 2.08e+01, phi 1.96e+00, min r -
+      member to x- = 4.389 (r = 24.67); de Sitter (M0 = -6.539e+05) beyond r = 369.2 (x- >= 18.546, to r = 437.5)
+    x+ = 80: Schwarzschild 1.00e+00 (1.93095e+10), Schwarzschild-de Sitter 1.00e+00 (21569.6), family b >=1 (nan), #269 >=1 (1); #269 parts M 1.99e+01, phi 2.08e+00, min r -
+      member to x- = 5.024 (r = 52.17); de Sitter (M0 = -9.739e+06) beyond r = 1099 (x- >= 18.139, to r = 3381)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (1.2083e+06), family b >=1 (nan), #269 >=1 (1); #269 parts M 4.61e+00, phi 2.12e+00, min r -
+      member to x- = 5.316 (r = 79.71); de Sitter (M0 = -3.139e+07) beyond r = 1709 (x- >= 18.216, to r = 8.465e+04)
+    between slices: min r 7.25e-01, M at equal r 1.11e+04
+  order of the cells of h = 0.0025: (M_0.01 - M_0.005) / (M_0.005 - M_0.0025) in [3.364, 4.757]
+    x+ = 40: matched, matched; ratio percentiles 1, 10, 50, 90, 99: 3.18, 3.64, 3.94, 4.00, 4.00; 10000 cells, 9201 with a partner (r 21.08 - 436.3 (9201)), 9029 in band (98.1 % of those), median ratio 3.9384; out of band: 172, within 0.3 % of min r, M between the two finest h there 8.88e-04; without a partner: r 21.08 - 437.5 (799), M between the two finest h there 3.21e-04
+    x+ = 80: matched, matched; ratio percentiles 1, 10, 50, 90, 99: 2.79, 3.67, 3.95, 4.00, 4.15; 10000 cells, 9839 with a partner (r 48.93 - 3375 (9839)), 9668 in band (98.3 % of those), median ratio 3.9502; out of band: 171, within 0.038 % of min r, M between the two finest h there 4.18e-04; without a partner: r 48.93 - 3381 (161), M between the two finest h there 6.75e-04
+    x+ = 119.5: matched, matched; ratio percentiles 1, 10, 50, 90, 99: 3.09, 3.67, 3.96, 4.05, 4.37; 10000 cells, 9965 with a partner (r 76.64 - 8.4e+04 (9965)), 9722 in band (97.6 % of those), median ratio 3.9595; out of band: 243, within 8.9 % of min r, M between the two finest h there 7.71e-04; without a partner: r 76.64 - 8.465e+04 (35), M between the two finest h there 5.30e-04
+  between h = 0.005 and 0.0025: min r at the same x+ 1.79e-04; M at equal r:
+    x+ = 40: M at the same x+ 4.04e-01; ray x+ 39.9933, -0.0042 (matched): M 9.75e-05, 2.57e-05 off the minimum; min r at the same x+ -1.79e-04
+    x+ = 80: M at the same x+ 5.01e-01; ray x+ 79.9933, -0.0042 (matched): M 3.74e-04, 3.45e-05 off the minimum; min r at the same x+ -7.83e-05
+    x+ = 119.5: M at the same x+ 5.19e-01; ray x+ 119.4933, -0.0042 (matched): M 1.19e-04, 3.92e-05 off the minimum; min r at the same x+ -5.02e-05
+  static solutions of V: none (between slices at h = 0.0025: min r 7.25e-01, M 1.11e+04, M on the cells in band 1.11e+04)
+
+== c = -1, A - A* = 0.001
+  h = 0.01: A = 0.000999170536469319, rho_t - rho_h = -0.0149430796245, k = 1.01494307962, script 3a41f16454b7
+  h = 0.005: A = 0.0009997945307259216, rho_t - rho_h = -0.0165802808324, k = 1.01658028083, script 3a41f16454b7
+  h = 0.0025: A = 0.0009999487493565539, rho_t - rho_h = -0.018144564946, k = 1.01814456495, script 3a41f16454b7
+  column x+                6         8        10     14.14        20     21.21     28.28        40        60        80       100     119.5
+  min r               1.3755    2.0407    3.0044    5.4317    9.2159   10.0213   14.7926   22.8377   36.7333   50.7144   64.7373   78.4336
+  at x-                6.891     7.160     7.356     7.608     7.808     7.838     7.975     8.123     8.280     8.384     8.462     8.523
+  largest r            4.592     5.865     9.328     30.24      84.3      99.2     212.9     515.2      1500      3679 1.001e+04 8.552e+04
+  phi in [-2.21917, 2.20455]; the two ends of V are -+ pi/sqrt2 = -+2.22144
+  slice x+ = 40 (t = 57 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.001      26.328     0.23124   0.01757  6.952e-01  -7.027e-01  +2.16736     1.007    0.0014   -0.0000
+    5.001      24.224     0.24143   0.01993  6.941e-01  -6.857e-01  +2.15663      1.11    0.0017   -0.0000
+    8.001      22.841      8.0054     0.701  6.914e-01  -4.925e-02  +1.99717     3.607    0.0006   -0.0000
+    9.001      23.062      170.69      14.8  6.822e-01   6.245e-01  +1.71506     8.082   -0.0260   -0.0003
+   10.001      24.821      3664.9     295.3  6.369e-01   3.662e+00  +1.05934     18.18   -0.4777   -0.0186
+   12.001      61.203  2.2085e+05      7217  6.089e-01   4.283e+01  -1.11558     43.13   -1.9264   -1.3232
+   16.001       423.9  7.5358e+07 3.555e+05  2.215e+01   6.766e+01  -2.06289     47.43   -1.9787   -1.9833
+   20.001      512.24  1.3339e+08 5.208e+05  3.238e+01   2.696e+00  -2.09017     47.48   -1.9849   -1.9885
+   24.999      515.22  1.3574e+08 5.269e+05  3.276e+01   3.032e-02  -2.09093     47.48   -1.9851   -1.9887
+  slice x+ = 80 (t = 113 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.001      54.292      0.2215   0.00816  7.015e-01  -7.091e-01  +2.19522     1.007    0.0003   -0.0000
+    5.001      52.167     0.22809  0.008745  7.012e-01  -6.929e-01  +2.19135      1.11    0.0004   -0.0000
+    8.001      50.736      7.9681    0.3141  7.007e-01  -1.118e-01  +2.12042     3.621    0.0003   -0.0000
+    9.001      50.787      181.24     7.137  6.987e-01   2.639e-01  +1.99160     8.218   -0.0024   -0.0000
+   10.001       51.62      4968.4     192.5  6.873e-01   1.827e+00  +1.66888     19.66   -0.0719   -0.0005
+   12.001      80.313  1.1167e+06 2.781e+04  4.749e-01   4.345e+01  -0.26735     78.88   -4.3111   -0.5173
+   16.001        1445  3.0048e+09 4.159e+06  2.544e+01   7.903e+02  -2.11944     104.1   -1.9916   -1.9931
+   20.001      3531.4  4.4004e+10 2.492e+07  1.521e+02   1.287e+02  -2.17968     104.3   -1.9984   -1.9988
+   24.999      3678.7  4.9746e+10 2.705e+07  1.651e+02   1.553e+00  -2.18135     104.3   -1.9985   -1.9989
+  slice x+ = 119.5 (t = 169 on the diagonal)
+      x-          r           M      2M/r        r+          r-         phi    lambda         q      -V/3
+    2.001      82.043     0.21837  0.005323  7.034e-01  -7.110e-01  +2.20409     1.007    0.0001   -0.0000
+    5.001      79.913     0.22403  0.005607  7.033e-01  -6.950e-01  +2.20180      1.11    0.0002   -0.0000
+    8.001      78.468      7.9402    0.2024  7.031e-01  -1.299e-01  +2.15612     3.623    0.0001   -0.0000
+    9.001      78.468      182.77     4.658  7.023e-01   1.561e-01  +2.07270     8.238   -0.0006   -0.0000
+   10.001      79.005      5221.4     132.2  6.973e-01   1.197e+00  +1.86117     19.91   -0.0210   -0.0001
+   12.001      100.71  2.5233e+06 5.011e+04  5.545e-01   3.625e+01  +0.32019     98.14   -4.9413   -0.1748
+   16.001      2313.8  1.2345e+10 1.067e+07  1.818e+01   2.028e+03  -2.12358       160   -1.9931   -1.9936
+   20.001       43410  8.1801e+13 3.769e+09  6.406e+03   1.946e+04  -2.21622     160.2   -2.0000   -2.0000
+   24.999       85522  6.2551e+14 1.463e+10  2.486e+04   8.397e+02  -2.21879     160.2   -2.0000   -2.0000
+  h = 0.01: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 12 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02197 against -2c/pi = 0.63662, min r 8.84e-02
+    with K free on all columns: K = 0.05078 against -2c/pi = 0.63662, min r 6.69e-01
+    x+ = 40: Schwarzschild 1.00e+00 (6.76398e+07), Schwarzschild-de Sitter 1.00e+00 (-11889), family b 9.99e-01 (9.85927), #269 >=1 (1); #269 parts M 1.62e+01, phi 1.98e+00, min r -
+      member to x- = 1.845 (r = 26.44); de Sitter (M0 = -8.833e+05) beyond r = 422.9 (x- >= 16.005, to r = 514.6)
+    x+ = 80: Schwarzschild 1.00e+00 (2.48152e+10), Schwarzschild-de Sitter 1.00e+00 (41965.3), family b >=1 (nan), #269 >=1 (1); #269 parts M 2.85e+00, phi 2.08e+00, min r -
+      member to x- = 2.455 (r = 53.97); de Sitter (M0 = -1.08e+07) beyond r = 1144 (x- >= 15.615, to r = 3676)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (1.38005e+06), family b >=1 (nan), #269 >=1 (1); #269 parts M 4.73e+00, phi 2.12e+00, min r -
+      member to x- = 2.735 (r = 81.52); de Sitter (M0 = -3.369e+07) beyond r = 1762 (x- >= 15.705, to r = 8.542e+04)
+    between slices: min r 7.09e-01, M at equal r 3.40e+03
+  h = 0.005: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 12 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02196 against -2c/pi = 0.63662, min r 8.84e-02
+    with K free on all columns: K = 0.05076 against -2c/pi = 0.63662, min r 6.69e-01
+    x+ = 40: Schwarzschild 1.00e+00 (6.78266e+07), Schwarzschild-de Sitter 1.00e+00 (-11902.2), family b 9.99e-01 (9.92368), #269 >=1 (1); #269 parts M 2.77e+01, phi 1.98e+00, min r -
+      member to x- = 1.867 (r = 26.42); de Sitter (M0 = -8.837e+05) beyond r = 422.7 (x- >= 15.988, to r = 515.1)
+    x+ = 80: Schwarzschild 1.00e+00 (2.48613e+10), Schwarzschild-de Sitter 1.00e+00 (42184.5), family b >=1 (nan), #269 >=1 (1); #269 parts M 5.52e+00, phi 2.08e+00, min r -
+      member to x- = 2.473 (r = 53.96); de Sitter (M0 = -1.074e+07) beyond r = 1139 (x- >= 15.598, to r = 3678)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (1.38173e+06), family b >=1 (nan), #269 >=1 (1); #269 parts M 4.73e+00, phi 2.12e+00, min r -
+      member to x- = 2.757 (r = 81.5); de Sitter (M0 = -3.334e+07) beyond r = 1752 (x- >= 15.688, to r = 8.549e+04)
+    between slices: min r 7.09e-01, M at equal r 1.67e+03
+  h = 0.0025: #269 fit L = 1 (M over the slices >=1), no beta at this L brings the min r error below 1 on 12 columns; over every L and beta the largest difference is at least 1
+    with K free on slices: K = 0.02196 against -2c/pi = 0.63662, min r 8.84e-02
+    with K free on all columns: K = 0.05075 against -2c/pi = 0.63662, min r 6.69e-01
+    x+ = 40: Schwarzschild 1.00e+00 (6.78718e+07), Schwarzschild-de Sitter 1.00e+00 (-11905.3), family b 9.99e-01 (9.93436), #269 >=1 (1); #269 parts M 3.66e+01, phi 1.98e+00, min r -
+      member to x- = 1.879 (r = 26.41); de Sitter (M0 = -8.838e+05) beyond r = 422.7 (x- >= 15.984, to r = 515.2)
+    x+ = 80: Schwarzschild 1.00e+00 (2.48732e+10), Schwarzschild-de Sitter 1.00e+00 (42237.8), family b >=1 (nan), #269 >=1 (1); #269 parts M 2.63e+01, phi 2.08e+00, min r -
+      member to x- = 2.484 (r = 53.95); de Sitter (M0 = -1.073e+07) beyond r = 1139 (x- >= 15.594, to r = 3679)
+    x+ = 119.5: Schwarzschild >=1 (nan), Schwarzschild-de Sitter 1.00e+00 (1.38212e+06), family b >=1 (nan), #269 >=1 (1); #269 parts M 3.21e+01, phi 2.12e+00, min r -
+      member to x- = 2.771 (r = 81.5); de Sitter (M0 = -3.317e+07) beyond r = 1746 (x- >= 15.681, to r = 8.552e+04)
+    between slices: min r 7.09e-01, M at equal r 2.73e+03
+  order of the cells of h = 0.0025: (M_0.01 - M_0.005) / (M_0.005 - M_0.0025) in [3.364, 4.757]
+    x+ = 40: matched, matched; ratio percentiles 1, 10, 50, 90, 99: 2.11, 2.15, 4.01, 4.12, 4.13; 10000 cells, 8387 with a partner (r 22.84 - 514 (8387)), 5846 in band (69.7 % of those), median ratio 4.0118; out of band: 2541, within 21 % of min r, M between the two finest h there 3.95e-04; without a partner: r 22.84 - 515.2 (1613), M between the two finest h there 5.74e-04
+    x+ = 80: matched, matched; ratio percentiles 1, 10, 50, 90, 99: 2.01, 2.07, 4.00, 4.11, 4.12; 10000 cells, 9319 with a partner (r 50.71 - 3673 (9319)), 6647 in band (71.3 % of those), median ratio 4.0033; out of band: 2672, within 9.8 % of min r, M between the two finest h there 2.77e-04; without a partner: r 50.71 - 3679 (681), M between the two finest h there 8.99e-04
+    x+ = 119.5: matched, matched; ratio percentiles 1, 10, 50, 90, 99: 2.05, 2.13, 4.02, 4.10, 4.11; 10000 cells, 9772 with a partner (r 78.43 - 8.492e+04 (9772)), 7355 in band (75.3 % of those), median ratio 4.0200; out of band: 2417, within 6.4 % of min r, M between the two finest h there 3.96e-04; without a partner: r 78.43 - 8.552e+04 (228), M between the two finest h there 4.95e-04
+  between h = 0.005 and 0.0025: min r at the same x+ 8.81e-05; M at equal r:
+    x+ = 40: M at the same x+ 3.10e-01; ray x+ 39.9958, -0.0017 (matched): M 1.08e-04, 3.30e-05 off the minimum; min r at the same x+ -8.81e-05
+    x+ = 80: M at the same x+ 3.20e-01; ray x+ 79.9958, -0.0017 (matched): M 4.18e-05, 4.18e-05 off the minimum; min r at the same x+ -4.02e-05
+    x+ = 119.5: M at the same x+ 3.53e-01; ray x+ 119.4958, -0.0017 (matched): M 3.34e-04, 4.66e-05 off the minimum; min r at the same x+ -2.61e-05
+  static solutions of V: none (between slices at h = 0.0025: min r 7.09e-01, M 2.73e+03, M on the cells in band 2.73e+03)
+
+   c    A - A*      h     x+     t  best candidate           max d     r used (cells)             cells not used             verdict
+ -1.5     1e-05  0.005     40    57  family b                9.98e-01  16.2 - 106.9 (5000)        none                       shown not to match (h: matched, 4.76e-04); family b: b = 8.536328, not above min r 16.20126
+ -1.5     1e-05  0.005     80   113  family b                1.00e+00  43.73 - 1018 (5000)        none                       shown not to match (h: matched, 1.90e-04); family b: b = 17.38802, not above min r 43.72708
+ -1.5     1e-05  0.005  119.5   169  family b                1.00e+00  71.31 - 5.556e+04 (5000)   none                       shown not to match (h: matched, 1.07e-02); family b: b = 24.37358, not above min r 71.3067
+ -1.5    0.0001  0.005     40    57  family b                9.99e-01  18.43 - 136.8 (5000)       none                       shown not to match (h: matched, 7.13e-05); family b: b = 9.409362, not above min r 18.42775
+ -1.5    0.0001  0.005     80   113  family b                1.00e+00  46.02 - 1149 (5000)        none                       shown not to match (h: matched, 9.27e-05); family b: b = 18.06354, not above min r 46.01955
+ -1.5    0.0001  0.005  119.5   169  family b                1.00e+00  73.61 - 6.422e+04 (5000)   none                       shown not to match (h: matched, 1.89e-04); family b: b = 24.89193, not above min r 73.61387
+ -1.5     0.001  0.005     40    57  family b                9.99e-01  20.66 - 170.7 (5000)       none                       shown not to match (h: matched, 1.38e-04); family b: b = 10.30791, not above min r 20.65794
+ -1.5     0.001  0.005     80   113  family b                1.00e+00  48.3 - 1287 (5000)         none                       shown not to match (h: matched, 9.41e-05); family b: b = 18.69713, not above min r 48.30466
+ -1.5     0.001  0.005  119.5   169  family b                1.00e+00  75.91 - 6.689e+04 (5000)   none                       shown not to match (h: matched, 1.09e-04); family b: b = 25.4541, not above min r 75.91245
+   -1     1e-05 0.0025     40    57  family b                9.98e-01  19.32 - 366 (9678)         19.32 - 366.7 (322)        shown not to match (h: matched, 1.19e-04 on the cells used; self-convergence above r = 6.2; 10000 cells, 9845 with a partner (r 19.32 - 366 (9845)), 9678 in band (98.3 % of those), median ratio 3.9919; out of band: 167, within 0.25 % of min r, M between the two finest h there 7.39e-04; without a partner: r 19.32 - 366.7 (155), M between the two finest h there 2.77e-04); family b: b = 8.585429, not above min r 19.31618
+   -1     1e-05 0.0025     80   113  Schwarzschild-de Sitter 1.00e+00  47.14 - 3093 (9837)        47.14 - 3097 (163)         shown not to match (h: matched, 3.38e-05 on the cells used; self-convergence above r = 6.2; 10000 cells, 9982 with a partner (r 47.14 - 3093 (9982)), 9837 in band (98.5 % of those), median ratio 3.9941; out of band: 145, within 0.042 % of min r, M between the two finest h there 3.95e-04; without a partner: r 47.14 - 3097 (18), M between the two finest h there 5.15e-04)
+   -1     1e-05 0.0025  119.5   169  Schwarzschild-de Sitter 1.00e+00  74.84 - 8.279e+04 (9734)   74.84 - 8.359e+04 (266)    shown not to match (h: matched, 3.87e-05 on the cells used; self-convergence above r = 6.2; 10000 cells, 9992 with a partner (r 74.84 - 8.279e+04 (9992)), 9734 in band (97.4 % of those), median ratio 3.9973; out of band: 258, within 12 % of min r, M between the two finest h there 1.89e-03; without a partner: r 74.84 - 8.359e+04 (8), M between the two finest h there 1.88e-04)
+   -1    0.0001 0.0025     40    57  family b                9.98e-01  21.08 - 436.3 (9029)       21.08 - 437.5 (971)        shown not to match (h: matched, 2.60e-05 on the cells used; self-convergence above r = 6.2; 10000 cells, 9201 with a partner (r 21.08 - 436.3 (9201)), 9029 in band (98.1 % of those), median ratio 3.9384; out of band: 172, within 0.3 % of min r, M between the two finest h there 8.88e-04; without a partner: r 21.08 - 437.5 (799), M between the two finest h there 3.21e-04); family b: b = 9.138192, not above min r 21.07696
+   -1    0.0001 0.0025     80   113  Schwarzschild-de Sitter 1.00e+00  48.93 - 3375 (9668)        48.93 - 3381 (332)         shown not to match (h: matched, 3.45e-05 on the cells used; self-convergence above r = 6.2; 10000 cells, 9839 with a partner (r 48.93 - 3375 (9839)), 9668 in band (98.3 % of those), median ratio 3.9502; out of band: 171, within 0.038 % of min r, M between the two finest h there 4.18e-04; without a partner: r 48.93 - 3381 (161), M between the two finest h there 6.75e-04)
+   -1    0.0001 0.0025  119.5   169  Schwarzschild-de Sitter 1.00e+00  76.64 - 8.4e+04 (9722)     76.64 - 8.465e+04 (278)    shown not to match (h: matched, 3.92e-05 on the cells used; self-convergence above r = 6.2; 10000 cells, 9965 with a partner (r 76.64 - 8.4e+04 (9965)), 9722 in band (97.6 % of those), median ratio 3.9595; out of band: 243, within 8.9 % of min r, M between the two finest h there 7.71e-04; without a partner: r 76.64 - 8.465e+04 (35), M between the two finest h there 5.30e-04)
+   -1     0.001 0.0025     40    57  family b                9.99e-01  22.84 - 514 (5846)         22.84 - 515.2 (4154)       undecided (h: matched, 3.32e-05 on the cells used; self-convergence above r = 6.2; order not met; 10000 cells, 8387 with a partner (r 22.84 - 514 (8387)), 5846 in band (69.7 % of those), median ratio 4.0118; out of band: 2541, within 21 % of min r, M between the two finest h there 3.95e-04; without a partner: r 22.84 - 515.2 (1613), M between the two finest h there 5.74e-04); family b: b = 9.738343, not above min r 22.83771
+   -1     0.001 0.0025     80   113  Schwarzschild-de Sitter 1.00e+00  50.71 - 3673 (6647)        50.71 - 3679 (3353)        undecided (h: matched, 4.18e-05 on the cells used; self-convergence above r = 6.2; order not met; 10000 cells, 9319 with a partner (r 50.71 - 3673 (9319)), 6647 in band (71.3 % of those), median ratio 4.0033; out of band: 2672, within 9.8 % of min r, M between the two finest h there 2.77e-04; without a partner: r 50.71 - 3679 (681), M between the two finest h there 8.99e-04)
+   -1     0.001 0.0025  119.5   169  Schwarzschild-de Sitter 1.00e+00  78.43 - 8.492e+04 (7355)   78.43 - 8.552e+04 (2645)   undecided (h: matched, 4.66e-05 on the cells used; self-convergence above r = 6.2; order not met; 10000 cells, 9772 with a partner (r 78.43 - 8.492e+04 (9772)), 7355 in band (75.3 % of those), median ratio 4.0200; out of band: 2417, within 6.4 % of min r, M between the two finest h there 3.96e-04; without a partner: r 78.43 - 8.552e+04 (228), M between the two finest h there 4.95e-04)
+
+record: 13 of 14 checks pass, failed: R1; 2300 s
+[exit 1]
+
+## reorder: post hoc, gates nothing
+
+$ python evolve_endstate.py reorder --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py reorder (script 65ac975a7339)
+post hoc, gates nothing: R1's code, verdict and exit status are record's
+original order again, c = -1, h = 0.0025, A - A* = 1e-05: 0 of 150000 values differ from the stored run
+c = -1.5, A - A* = 1e-05, h = 0.005: R1's ratios 0.58, 0.80, 3.92, 4.00; residual moved by 69%, 49%, 1%, 0%; post hoc B, ratios where < 10 %: -, -, 3.92, 4.00 (pass)
+   reordered against stored, three slices: M at equal r max 4.4e-06, median 2.6e-09 (14988 of 15000 cells); min r 1.1e-10; R0's one-ulp value for the stored run 5.1e-10
+c = -1.5, A - A* = 0.0001, h = 0.005: R1's ratios 0.86, 1.65, 3.93, 4.01; residual moved by 50%, 31%, 2%, 0%; post hoc B, ratios where < 10 %: -, -, 3.93, 4.01 (pass)
+   reordered against stored, three slices: M at equal r max 2.8e-07, median 7.0e-10 (14990 of 15000 cells); min r 6.6e-12; R0's one-ulp value for the stored run 1.1e-09
+c = -1.5, A - A* = 0.001, h = 0.005: R1's ratios 1.17, 3.97, 4.01, 4.06; residual moved by 31%, 1%, 0%, 1%; post hoc B, ratios where < 10 %: -, 3.97, 4.01, 4.06 (pass)
+   reordered against stored, three slices: M at equal r max 1.5e-07, median 1.1e-10 (14999 of 15000 cells); min r 5.3e-13; R0's one-ulp value for the stored run 1.3e-08
+c = -1, A - A* = 1e-05, h = 0.0025: R1's ratios 0.19, 1.31, 3.98, 4.07; residual moved by 70%, 39%, 0%, 1%; post hoc B, ratios where < 10 %: -, -, 3.98, 4.07 (pass)
+   reordered against stored, three slices: M at equal r max 1.7e-05, median 4.3e-09 (29997 of 30000 cells); min r 1.2e-10; R0's one-ulp value for the stored run 9.0e-09
+c = -1, A - A* = 0.0001, h = 0.0025: R1's ratios 0.19, 2.85, 4.01, 4.23; residual moved by 64%, 17%, 0%, 1%; post hoc B, ratios where < 10 %: -, -, 4.01, 4.23 (pass)
+   reordered against stored, three slices: M at equal r max 6.3e-07, median 4.6e-10 (29989 of 30000 cells); min r 5.5e-12; R0's one-ulp value for the stored run 9.3e-08
+c = -1, A - A* = 0.001, h = 0.0025: R1's ratios 0.42, 3.86, 3.71, 3.95; residual moved by 42%, 3%, 4%, 4%; post hoc B, ratios where < 10 %: -, 3.86, 3.71, 3.95 (pass)
+   reordered against stored, three slices: M at equal r max 4.8e-07, median 2.9e-10 (29996 of 30000 cells); min r 7.6e-13; R0's one-ulp value for the stored run 5.3e-07
+R1's ratios below 3: 10 of 24
+over the six finest runs: M at equal r differs by at most 1.7e-05, min r by 1.2e-10; R0's one-ulp value is at most 5.3e-07
+mutation Vp_sign, c = -1.5, A - A* = 0.0001: residual moved by 0%, -, -, -; post hoc B, ratios where < 10 %: 1.07, -, -, - (FAIL)
+
+reorder: 0 of 0 checks pass; 889 s
+[exit 0]
+
+## gauge (§9)
+
+$ python evolve_endstate.py gauge --raw=../../../negative-mass-raw/I241-rpi5
+evolve_endstate.py gauge (script 3a41f16454b7)
+delta-hat extracted as #217 does at h, against h = 0.01, on the offsets 0 <= x <= 50 of each ray; Y = dr - (rho R/sqrt2) dphi does not see a relabeling
+   c = -1.5, h = 0.02, outgoing: max |Y/Y_0.01 - 1| = 8.7e-03; max |dphi - dphi_0.01| = 0.488 where max |dphi_0.01| = 1.316
+      difference: left after the relabeling G: dr 3.61e-04 of 1.62e+00, dphi 2.27e-03 of 4.88e-01, G from df 5.44e-04 of 1.62e+00
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 5.00e-01 of 6.44e+00, dphi 6.93e-01 of 1.32e+00, G from df 1.13e-01 of 6.44e+00
+   c = -1.5, h = 0.02, ingoing: max |Y/Y_0.01 - 1| = 1.0e-02; max |dphi - dphi_0.01| = 2.348 where max |dphi_0.01| = 8.739
+      difference: left after the relabeling G: dr 1.65e-02 of 6.56e-01, dphi 4.26e-03 of 2.35e+00, G from df 5.90e-03 of 1.85e+00
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 1.61e+00 of 3.93e+00, dphi 5.64e-01 of 8.74e+00, G from df 1.12e-01 of 7.21e+00
+   c = -1.5, h = 0.005, outgoing: max |Y/Y_0.01 - 1| = 3.4e-03; max |dphi - dphi_0.01| = 0.554 where max |dphi_0.01| = 1.316
+      difference: left after the relabeling G: dr 2.83e-04 of 1.74e+00, dphi 1.07e-03 of 5.54e-01, G from df 1.97e-04 of 1.74e+00
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 5.00e-01 of 6.44e+00, dphi 6.93e-01 of 1.32e+00, G from df 1.13e-01 of 6.44e+00
+   c = -1.5, h = 0.005, ingoing: max |Y/Y_0.01 - 1| = 5.6e-03; max |dphi - dphi_0.01| = 2.758 where max |dphi_0.01| = 8.739
+      difference: left after the relabeling G: dr 9.03e-03 of 7.60e-01, dphi 2.31e-03 of 2.76e+00, G from df 2.93e-03 of 2.18e+00
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 1.61e+00 of 3.93e+00, dphi 5.64e-01 of 8.74e+00, G from df 1.13e-01 of 7.21e+00
+   c = -1, h = 0.02, outgoing: max |Y/Y_0.01 - 1| = 2.6e-03; max |dphi - dphi_0.01| = 0.233 where max |dphi_0.01| = 0.460
+      difference: left after the relabeling G: dr 8.67e-04 of 5.69e-01, dphi 1.61e-03 of 2.33e-01, G from df 5.46e-03 of 5.69e-01
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 5.00e-01 of 2.80e+00, dphi 6.21e-01 of 4.60e-01, G from df 1.02e-01 of 2.80e+00
+   c = -1, h = 0.02, ingoing: max |Y/Y_0.01 - 1| = 1.4e-02; max |dphi - dphi_0.01| = 2.109 where max |dphi_0.01| = 10.181
+      difference: left after the relabeling G: dr 3.78e-02 of 3.20e-01, dphi 4.68e-03 of 2.11e+00, G from df 1.69e-02 of 1.49e+00
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 2.62e+00 of 3.09e+00, dphi 5.91e-01 of 1.02e+01, G from df 3.09e-01 of 7.20e+00
+   c = -1, h = 0.005, outgoing: max |Y/Y_0.01 - 1| = 1.6e-03; max |dphi - dphi_0.01| = 0.223 where max |dphi_0.01| = 0.460
+      difference: left after the relabeling G: dr 7.93e-05 of 5.12e-01, dphi 3.02e-04 of 2.23e-01, G from df 1.29e-03 of 5.12e-01
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 5.00e-01 of 2.80e+00, dphi 6.21e-01 of 4.60e-01, G from df 1.02e-01 of 2.80e+00
+   c = -1, h = 0.005, ingoing: max |Y/Y_0.01 - 1| = 7.4e-03; max |dphi - dphi_0.01| = 2.121 where max |dphi_0.01| = 10.181
+      difference: left after the relabeling G: dr 1.94e-02 of 3.11e-01, dphi 2.53e-03 of 2.12e+00, G from df 6.65e-03 of 1.50e+00
+      delta-hat_0.01 itself, which is no relabeling: left after the relabeling G: dr 2.62e+00 of 3.09e+00, dphi 5.91e-01 of 1.02e+01, G from df 3.11e-01 of 7.20e+00
+#217's own gauge and evolve_dep, c = -1.5, A - A* = 1e-4: r and M on the diagonal at t = 20, 30, 40; delta-hat extracted at h_delta
+   grid h = 0.02, h_delta = 0.02: r = 3.497, 7.780, 12.439; M = 0.4634, 0.3915, 0.3661
+   grid h = 0.02, h_delta = 0.01: r = 3.638, 7.947, 12.612; M = 0.4555, 0.3878, 0.3638
+   grid h = 0.02, h_delta = 0.005: r = 3.770, 8.102, 12.774; M = 0.4488, 0.3848, 0.3619
+   grid h = 0.01, h_delta = 0.02: r = 3.502, 7.792, 12.444; M = 0.4630, 0.3913, 0.3660
+   grid h = 0.01, h_delta = 0.01: r = 3.644, 7.961, 12.620; M = 0.4551, 0.3876, 0.3638
+   grid h = 0.01, h_delta = 0.005: r = 3.777, 8.117, 12.782; M = 0.4484, 0.3846, 0.3617
+   grid h = 0.005, h_delta = 0.02: r = 3.502, 7.792, 12.445; M = 0.4630, 0.3912, 0.3662
+   grid h = 0.005, h_delta = 0.01: r = 3.644, 7.962, 12.621; M = 0.4550, 0.3876, 0.3639
+   grid h = 0.005, h_delta = 0.005: r = 3.778, 8.119, 12.784; M = 0.4483, 0.3846, 0.3613
+c = -1.5, A - A* = 1e-4, grid h = 0.02: delta-hat of h = 0.02 (a) against delta-hat of h = 0.01 (b)
+   x+ = 40: M at the same x+ 1.04e+00; ray x+ 39.9578, -0.0322 (matched): M 1.05e-03, 1.81e-05 off the minimum; min r at the same x+ -1.19e-03
+   x+ = 80: M at the same x+ 1.50e+00; ray x+ 79.9578, -0.0322 (matched): M 1.35e-03, 1.18e-05 off the minimum; min r at the same x+ -4.88e-04
+   x+ = 119.5: M at the same x+ 1.53e+00; ray x+ 119.4578, -0.0322 (matched): M 2.71e-03, 1.44e-05 off the minimum; min r at the same x+ -3.07e-04
+c = -1.5, A - A* = 1e-4, delta-hat of h = 0.01: grid h = 0.02 (a) against grid h = 0.01 (b)
+   x+ = 40: M at the same x+ 3.24e-01; ray x+ 39.9883, -0.0017 (matched): M 2.57e-03, 1.99e-04 off the minimum; min r at the same x+ -2.46e-04
+   x+ = 80: M at the same x+ 3.55e-01; ray x+ 79.9883, -0.0017 (matched): M 7.63e-04, 2.96e-04 off the minimum; min r at the same x+ -1.01e-04
+   x+ = 119.5: M at the same x+ 5.84e-01; ray x+ 119.4883, -0.0017 (matched): M 3.90e-04, 3.90e-04 off the minimum; min r at the same x+ -6.38e-05
+c = -1, A - A* = 1e-4, grid h = 0.02: delta-hat of h = 0.02 (a) against delta-hat of h = 0.01 (b)
+   x+ = 40: M at the same x+ 8.82e-01; ray x+ 39.9635, -0.0265 (matched): M 1.22e-03, 4.76e-05 off the minimum; min r at the same x+ -8.68e-04
+   x+ = 80: M at the same x+ 1.35e+00; ray x+ 79.9635, -0.0265 (matched): M 8.22e-03, 1.58e-05 off the minimum; min r at the same x+ -3.79e-04
+   x+ = 119.5: M at the same x+ 1.38e+00; ray x+ 119.4635, -0.0265 (matched): M 1.11e-03, 1.48e-05 off the minimum; min r at the same x+ -2.43e-04
+c = -1, A - A* = 1e-4, delta-hat of h = 0.01: grid h = 0.02 (a) against grid h = 0.01 (b)
+   x+ = 40: M at the same x+ 2.99e-01; ray x+ 39.9888, -0.0012 (matched): M 4.70e-04, 3.89e-04 off the minimum; min r at the same x+ -2.02e-04
+   x+ = 80: M at the same x+ 3.73e-01; ray x+ 79.9888, -0.0012 (matched): M 5.25e-04, 5.25e-04 off the minimum; min r at the same x+ -8.86e-05
+   x+ = 119.5: M at the same x+ 4.22e-01; ray x+ 119.4888, -0.0012 (matched): M 6.01e-04, 6.01e-04 off the minimum; min r at the same x+ -5.68e-05
+
+gauge: 0 of 0 checks pass; 176 s
+[exit 0]
