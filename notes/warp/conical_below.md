@@ -2,8 +2,8 @@
 
 December 2026, issue [#345](https://github.com/nmoinvaz/negative-mass/issues/345). Script [`conical_below.py`](conical_below.py), its stdout
 [`conical_below_output.txt`](conical_below_output.txt). It imports [`conical_eta0.py`](conical_eta0.py) (#185) and [`det_classify.py`](det_classify.py)
-unchanged and uses the binary of [`conical_global/`](conical_global/) (#167) only for the crossing states. Status words as in AGENTS.md. Raw
-output is in `negative-mass-raw/I345-dh610/`. Python 3.14.10, mpmath 1.3.0 (python backend), sympy 1.14.0, numpy 2.5.4; cargo/rustc 1.100.1.
+unchanged. Status words as in AGENTS.md. Raw output is in `negative-mass-raw/I345-dh610/`. Python 3.14.10, mpmath 1.3.0 (python backend),
+sympy 1.14.0, numpy 2.5.4.
 
 ## 1. Design (fixed before the first run of record)
 
@@ -140,8 +140,8 @@ rank-preserving root differs from the continuity root; with `lift-sign` L must l
 ## 2. Changes after the design
 
 Made while testing the engine on P2n (ε = 1e-2) and at the pilot. Each is a change of method, not of a threshold or an acceptance. The
-last four rows (W projection, `--maxl/--maxt`, output, `rank-A`) came after the plants and controls of record (commits 4c6595bb and
-73265406); the plants' W-only checks were rerun with the projection (12 of 12 pass, §3.1).
+last five rows (W projection, `--maxl/--maxt`, crossing states, output, `rank-A`) came after the plants and controls of record (commits 4c6595bb and
+73265406); the plants were rerun in full at commit 2d1a1357 (§3.4).
 
 | design | as run | why |
 |---|---|---|
@@ -163,6 +163,7 @@ last four rows (W projection, `--maxl/--maxt`, output, `rank-A`) came after the 
 | `P1:R-branch` | R passes if it ends on the envelope or stops as `slow` at the touching point (within 1e-3 of κ_z) after following the line to it; `P1:A-branch` still needs the line to d = 1e-3 | the prediction in §1.4 (R on the envelope) cannot be measured at g = 0. Rank-following switches off the line there (the rank root is the line's root before κ_z and the other root after), and the check fails if R stays on the line past κ_z, so it can fail |
 | W state after an accepted step | F″ is projected onto N = 0 by one Newton step when \|N/N_{F″}/F″\| < 1e-30 (the residual before the projection is the one tested and reported) | the series seeded at the previous end point carries that point's residual forward, so the accepted residuals climbed to the 1e-44 cap and W stalled at d = 1.5e-4 at point 1 (raw: `real/real1_W_stall_before_projection.txt`) |
 | stop of L and A, R, S | `--maxl` (default 40000 steps, 2·10⁶ for the real points) and `--maxt` (60000, 2·10⁶) | the pilot needed 36030 L steps and 16877 A and R steps |
+| crossing states from the binary of #167 | the crossing states come from `kappa_cross` of `conical_eta0.py`, as imported; the binary of `conical_global/` and cargo are not used | the design header said the binary would give the crossing states; `kappa_cross` already returns them at 60 digits and matches #185 §5 |
 | output of a real point | each method's result is written as JSON as soon as it ends; W and L also write the least g, a thinned trace (d, g, κ, y, T̃) and the last state; from commit 9ac99b0a on, and for S and WS from the commit of the end-state change | a run of hours should not lose a finished method |
 | `rank-A` | observed as a stall of A at κ_z on P1 (label \`LINE (to d = ...)\`), not as a run along the envelope | §1.6 predicted a run on the envelope; the envelope is a singular solution (row above) and a rank-following root pick reaches it only at g = 0, where the rank root switches. The check named in §1.6 (A = LINE on P1) fires either way |
 
@@ -171,4 +172,152 @@ Real points: findings (agreement of A, R, S, L with W, the class) print as `[RES
 
 ## 3. Results
 
-Not run yet.
+Status word for every statement below: *numerical evidence* (60-digit computations; a floor on a computed gap is not an
+enclosure). The check lines and the d-grid lines of the raw outputs, and the end states of the S and WS runs, are
+collected by
+
+    RAW=~/Source/negative-mass-raw/I345-dh610
+    for f in plants_final/P1 plants_final/P2 controls_final/controls real/real1_WLARS real/real1_WAS real/real2_WLARS real/real2_AS \
+             real/real3_WLARS real/mut_rank-A_real1 real/mut_lift-sign_real1; do
+      echo "### $f.txt"; grep -E '^(==|\[|[0-9]+ of |exit|    [A-Z]+ d +[0-9.e-]+ y |    [A-Z]+ d = 0.001:)' $RAW/$f.txt; done > conical_below_output.txt
+    for f in real1_S real1_WS real2_S real2_WS; do echo "### $f.json"; jq -c '{reason,end}' $RAW/real/$f.json; done >> conical_below_output.txt
+
+run from `notes/warp`; the complete outputs, the JSON per computation and the logs are in the raw folder. Code commits:
+plants and controls at 2d1a1357 (the final code); real point 1 (W, L, A, R, S) at ff09a3fc and points 2 and 3 at
+9ac99b0a. These differ from 2d1a1357 only in what is written to the JSON (the commit diffs add the trace, `gmin` and
+`end` fields, nothing in the methods). `real1_WAS` (W, A, S) and `real2_AS` (A, S) were rerun at 2d1a1357 for the traces
+and the end states of S and WS. Point 3 has no `end` for S and WS and no rerun: it is point 2 with F → −F (§3.2). The
+plants of record (4c6595bb, 9 of 9 and 30 of 30) and controls of record (73265406, all 7 fire) are in the raw folder
+too. The code between them and 2d1a1357 differs in W (the projection of §2) and in the dumps.
+
+### 3.1 Answer
+
+At each of the three points of #185 §5 the exact orbit passes the touching point of the leading-order reduction as a
+**near miss, class U**: the two roots of the cubic in F″ that meet at leading order stay apart by a relative gap whose
+least value is g_min = 1.7585e-4 (point 1) and 2.9051e-4 (points 2 and 3), with T̃ = 4.4e-5 and 7.3e-5 there, and L
+never meets N_{F″} = 0. L, W, A and R all reach d = 1e-3 and agree to 1.7e-22 or better (L to 1.6e-42). So F(η) is
+unique on [η_κ − 1e-3, η_κ] among solutions with continuous F″, and it is the rank-preserving root, which is also the
+continuity root. A switch to the neighboring root at the least gap gives a C¹ path, not a continuation of F: it stops at
+d = 3.30e-5 (point 1) and 4.74e-5 (points 2, 3), where κ is again near 0 (§3.3).
+
+### 3.2 The three points
+
+| | point 1 | point 2 | point 3 |
+|---|---|---|---|
+| (F(0), c) | (1.5, 3000) | (2, 3000) | (−2, −3000) |
+| crossing η_κ | 1.1000625343815712793 | 1.7085396557320796262 | 1.7085396557320796262 |
+| F″ at the crossing (#185) | −5607.75342219 | −4547.84925631 | +4547.84925631 |
+| touching point d_t = κ_z/η | 3.47942e-9 | 9.66057e-9 | 9.66057e-9 |
+| **class** | **U** | **U** | **U** |
+| g_min (W; L) at d | 1.7585e-4 at d = 3.4989e-9; L 1.758e-4 | 2.9051e-4 at d = 9.7412e-9; L the same to 6 digits | as point 2 |
+| κ and T̃ at g_min (W) | 3.8487e-9, 4.396e-5 | 1.6641e-8, 7.261e-5 | as point 2 |
+| g at d = 1e-3 | 0.0873 | 0.0870 | as point 2 |
+| max \|N\|/scale along W; L | 7.0e-45; 1.3e-43 | 1.6e-45; 6.2e-45 | as point 2 |
+| L against W, 8 grid points | 4.7e-43 | 1.6e-42 | as point 2 |
+| A against W; R against W | 3.7e-23; 3.7e-23 | 3.9e-23; 1.7e-22 | as point 2 |
+| S stops at | d = 3.298e-5 | d = 4.744e-5 | as point 2 |
+| S against a walk from its switch state, to S's stop | 6.1e-22 | 3.4e-22 | as point 2 |
+| steps (time): W | 329 (123 s) | 239 (64 s) | 239 (63 s) |
+| L | 36030 (4697 s) | 19818 (2745 s) | 19818 (2846 s) |
+| A; R | 16877 (883 s); 16877 (802 s) | 11686 (781 s); 11326 (536 s) | 11686 (589 s); 11326 (594 s) |
+
+Point 3 is point 2 with F → −F; the walk gives the same numbers with the signs of F, F′, F″, y flipped, and every number
+above agrees with point 2. The crossing states reproduce #185 §5 to the digits of its table. A and R have different step
+counts at point 2 and the same at point 1, and agree with W in all three.
+
+Point 1 along the orbit (W; L and A and R print the same columns to the digits shown, `conical_below_output.txt`). The
+orbit follows the line y = Cκ + c₁²/C until the touching point, and the envelope y = 2c₁√κ after it:
+
+| d | 1e-10 | 1e-9 | 1e-8 | 1e-7 | 1e-6 | 1e-5 | 1e-4 | 1e-3 |
+|---|---|---|---|---|---|---|---|---|
+| y / line | 1.0000103 | 1.000083 | 0.875458 | 0.360873 | 0.117933 | 0.0376661 | 0.0121762 | 0.00413217 |
+| y / envelope | 3.0342 | 1.2008 | 1.000254 | 1.0008036 | 1.0025442 | 1.0080775 | 1.0258696 | 1.0853038 |
+| g | 1.0 | 1.0 | 2.972e-4 | 9.394e-4 | 2.965e-3 | 9.325e-3 | 2.899e-2 | 0.0873 |
+| T̃ | 5.43e-6 | 1.57e-5 | 7.43e-5 | 2.35e-4 | 7.42e-4 | 2.34e-3 | 7.29e-3 | 2.20e-2 |
+
+From the touching point on, g ≈ 2.97√d at point 1: g/√d is 2.97 at d = 3.5e-9, 2.97 at 1e-8 and 1e-7, 2.96 at 1e-6, then
+2.95, 2.90 and 2.76 at 1e-5, 1e-4 and 1e-3. At point 2 it is 2.94 at d = 1e-8. g_min is this curve's value at the
+touching point: g_min/√d_t = 2.98 and 2.96. Two points, no derivation (§3.7).
+
+Graph of g against d, points 1 and 2 (point 3 coincides with 2):
+[gap_scan.svg](https://github.com/nmoinvaz/negative-mass-raw/blob/main/I345-dh610/graph/gap_scan.svg), script and data
+beside it in the raw folder.
+
+### 3.3 The root-switched path S
+
+S follows A up to the least root gap, then takes the neighboring root. It starts from a state of the solution with F″
+changed by the gap (g = 1.76e-4 at point 1), so F is C¹ and F″ jumps there. It differs from W by 90.3 (point 1) and 44.5
+(points 2, 3) in relative terms at d = 1e-8, and a walk started from its switch state (WS) agrees with it to 6.1e-22 and
+3.4e-22 up to S's stop. S and WS stop at the same d. The state at the stop (`end` in `real{1,2}_S.json`,
+`real{1,2}_WS.json`; point 3 has none):
+
+| | d at the stop | κ, S | κ, WS | \|F″\|, S | \|F″\|, WS | a₃, S |
+|---|---|---|---|---|---|---|
+| point 1 | 3.2984e-5 | 3.1e-22 | 2.8e-17 | 7.4e55 | 9.6e40 | 1.1e-21 |
+| point 2 | 4.7436e-5 | 4.5e-22 | 5.1e-17 | 2.0e56 | 1.5e41 | 5.3e-21 |
+
+κ and a₃ go to 0 again while F′ and F″ diverge. That fits a turning point of η on the switched orbit, which the
+d-parametrized runs cannot pass; it was not followed further. So the switched path gives no F(η) past these d, while the
+continuity root reaches d = 1e-3.
+
+### 3.4 Plants and controls
+
+| | commit 2d1a1357 | commit of record (4c6595bb, 73265406) |
+|---|---|---|
+| P1 (Clairaut, class N) | 9 of 9 checks pass, 69 s | 9 of 9, 89 s |
+| P2n, P2c at ε = 1e-2, 1e-3 | 30 of 30, 2588 s | 30 of 30, 3107 s |
+| controls (7 mutations) | all 7 fire, 739 s for the slowest (`floor-up`) | all 7 fire |
+
+P2n: A and R equal the closed form to 5.2e-24 (ε = 1e-2) and 1.7e-22 (ε = 1e-3), W to 2.7e-44 and 1.5e-42, L to 1.7e-42
+and 6.3e-42; class U with g_min = ε. P2c: L folds and W stalls at the closed-form d_f (9.14678981254437e-9,
+9.86646796527536e-9), A and R stall there; class C. P1: W and A follow the line, R, S and WS stop at d = 1.0e-8, the
+touching point (§2), L stops there as an equilibrium (N_F″ relative 5.8e-35, T̃ = 0), class N. The real-run mutations at
+point 1: `lift-sign` makes L fold at d = 3.47e-9 (class C), \|N\|/scale 4.8e-5 and L against W 2.8e-5, so `L-Nres` and
+`L-vs-W` fail; `rank-A` leaves A equal to W (3.7e-23, 16877 steps as in the unmutated run), because the rank root and
+the continuity root coincide on a near miss. The same mutation stops A on P1, so `A = R` at the real points is a
+statement that could have failed.
+
+### 3.5 What it means for #203
+
+Case U with A and R equal to W (§1.7): rank continuity is the solution on [η_κ − 1e-3, η_κ] at the three points, so
+#203's rank follower is right there, and its labels on that stretch are labels of the solution. Past d = 1e-3 (toward η
+= 0) nothing here applies. #203's plateau of relative root gap 3e-6 to 4e-4 contains the g_min found here.
+
+### 3.6 Cost
+
+One process at `nice -n 19` per computation, load 15 to 25 on the host. Real points: 6721 s (point 1, five
+computations), 4311 s (point 2), 4287 s (point 3). L dominates (36030 steps at point 1: the step is limited by the width
+of the near-miss feature, which narrows as g falls). The pilot projected about 6 h for three points; the three runs took
+15319 s (4.3 h) of process time together. Plants rerun: 2657 s; controls rerun: about 800 s.
+
+### 3.7 Discrepancies and limits
+
+* **#185 reads the orbit as tangent to the discriminant at the touching point.** At leading order it is. The exact orbit
+  misses it by g_min = 1.76e-4 and 2.91e-4. Not a contradiction; the word "tangent" is the leading-order reading.
+* **§1.6 predicted `rank-A` on P1 as a run on the envelope.** It is a stall at the touching point (§2). The check named
+  there fires.
+* **All computations share the equation.** W, L, A, R and S use the cubic N and its partials from
+  `det_classify.conical_N(c33=2)` through `conical_eta0.py`; the plants replace only the coefficients. An error in N is
+  in all of them, and the reproduction of #185's F″ at the crossing uses the same N. No check here is independent of N.
+* **Uniqueness is among solutions with continuous F″.** At a state with distinct roots there are C¹ solutions that
+  switch root anywhere (S is one); they are not C² and are not counted.
+* **g is a computed gap**, sampled at every accepted step of L and W; the step size follows the feature, but this is not
+  an enclosure.
+* d is measured from the crossing to 1e-3 only. §3.1 says nothing below that.
+* The S/WS label `differ` in the output is the line's wording for "S stops before the last grid point"; the values agree
+  to the numbers in §3.3.
+* The g/√d law is read off two points (point 3 is point 2).
+
+### 3.8 Acceptance (§1.8)
+
+| | verdict | where |
+|---|---|---|
+| A1 | met | plants of record and at 2d1a1357: P1 9 of 9 (class N), P2 30 of 30. Against the closed form: W to 1.5e-42, L to 6.3e-42, A and R to 1.7e-22, S against a walk to 1.5e-22 |
+| A2 | met for A, R and L; S reported | A, R and L reach d = 1e-3 and agree with W to 1.7e-22 and 1.6e-42. S differs from W from d = 1e-8 (relative 90.3, 44.5) and stops at d = 3.30e-5, 4.74e-5 (§3.3) |
+| A3 | met | class U at all three points, with g_min, κ and T̃ in §3.2 |
+| A4 | met | all 7 controls fire at 73265406 and at 2d1a1357. At point 1, `lift-sign` fires `L-Nres` and `L-vs-W`; `rank-A` does not change A (§3.4) |
+| A5 | met | max \|N\|/scale 1.33e-43 (L) and 6.96e-45 (W) at point 1, smaller at point 2; crossing F″ −5607.75342219, −4547.84925631, +4547.84925631 |
+
+### 3.9 Recommended tasks
+
+Filed by the coordinator, not by this run; the closing comment on #345 lists them with their acceptance criteria.

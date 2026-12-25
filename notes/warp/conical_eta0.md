@@ -120,6 +120,8 @@ and a singular solution Y ≡ Y_f also passes through the point. The tracked phy
 below the crossing (information, not a check: the tracker changes root at (2, 3000)). For #203: at these three points a C¹ rule is not needed to leave the log end; the solution is analytic at the crossing. Whether
 every one of #183's 126 ends is of this kind is not decided here (the 10 of 126 that read as complex pairs in #207 are).
 
+2026-12-24 (#345, numerical evidence): below the crossing the orbit passes the touching point as a near miss at all three points, with a least relative root gap of 1.7585e-4 (point 1) and 2.9051e-4 (points 2, 3), and F(η) is the continuity root to η_κ − 1e-3; see `conical_below.md` §3.
+
 ## 6. What `conical_global.md` should now say (proposed; not applied)
 
 §2, table rows:
