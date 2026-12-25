@@ -338,3 +338,32 @@ python3 mu_first_order.py table RAWDIR > mu_first_order_output.txt     # RAWDIR 
 Each M = 3 result point takes about 6 to 8 minutes and each M = 5 point about 9 minutes on the sprite (8 cores, 4
 processes at a time); a `check` run takes 5 minutes at M = 3 and 17 minutes at M = 5. The script refuses a CLD clone
 with local changes.
+
+## Coordinator's review (#361)
+
+Read: the design as first saved (raw `DESIGN_v1.md`, before any run) and version 2 with revision 1 (before the runs of
+record), the results, the report's list of what failed and the diff. The files are those the task names. CLD was read
+only, from a clone at 4a0f3829b.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`, CLD clone at 4a0f3829b), into raw
+`I361-negative-mass-sprite1/mac_review` (`run_review.sh` there):
+- `check --M 3 --k0`: exit 0, the 5 checks pass as on the sprite (ω₁ = −23.708935, λ* = 2.006804459, λ₁ = 3.079667).
+  The planted exact modes read at the noise level on both machines: θ-shift λ₁(0) −5.6e-7 on the sprite and +1.3e-6
+  here, boost μ₁ 1.2e-7 and 5.5e-8, against bars of 1e-3 and 1e-4.
+- `check --M 3 --mutate=omega1x`: exit 1, P1 alone fails (μ₁ 9.67e3), as recorded.
+- The script finds #34's refined backgrounds at the sprite's path `~/raw361/r/I34-mac` unless `RAW34` is set; it was set
+  here.
+M = 5 was not rerun.
+
+Remarks.
+- μ₁ = +2.12476 at M = 3 (stable to 2e-6) and −0.157 at M = 5 (S₅ = 0.054, E₅ = 0.123). The acceptance "μ₁ to 10⁻²" is
+  not met, and the verdict on μ₁ = 0 is undecided. The declared rule R3 says "supported, narrowly" (0.157 against 0.177),
+  and an exploratory line fit, not declared, gives "contradicted" by 0.024. Neither is relied on.
+- At M = 5 the planted exact modes fail (boost μ₁ 1.8e-3 against 1e-4, θ-shift 1.3e-2 against 1e-3): that is the noise
+  floor of the deflated shifts in double precision, and it is the whole of S₅. By AGENTS.md a control that fires stops
+  the work at that M, so the M = 5 value is reported, not used for a verdict.
+- K1 at M = 5 with #34's refined background fails at one grid point of four; with CLD's stored zero it passes. The rule
+  was not loosened.
+- r₁ = 0.22 was dropped from S₅ by a rule written after it failed to converge, as the report says.
+
+Status: *numerical evidence* at M = 3; no verdict at M = 5.
