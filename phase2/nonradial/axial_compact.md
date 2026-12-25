@@ -89,7 +89,8 @@ into the wall, where the mesh and dense values differ as above.
   stored rows have 24.1, 18.7 and 19.0. At 4.017906, re-solving at R = 1919 gives the same ω, N, M, and moves the dip
   value by under 10⁻⁷ (raw `rbox/`).
 - **max 2m/r at 4.017906.** The table has 7.4989. A fine grid gives 7.49896, which rounds to 7.4990: the value is
-  sampled on 6000 points (raw `rbox/max2mr_rows.txt`). The other 34 rows round alike.
+  sampled on 6000 points (raw `rbox/max2mr_rows.txt`). The other 34 rows round alike. Check S samples as the table does:
+  it passes at R = 981 and 1919 and fails at 1100 and 1600.
 - **derive_axial_output.txt** holds 191 NUL bytes and an IndexError traceback after its valid lines.
 
 ## Cost
