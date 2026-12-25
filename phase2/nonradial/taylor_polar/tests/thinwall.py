@@ -8,6 +8,8 @@ a1.20, a1.25, a1.30 (#6's stars, `I6-mac/stars/follow.jsonl`) or weak (omega = 0
   star SPEC --bin B [--mutate M]     `star starlane=qd` with the star's arguments: STAR/REACH input. weak: `star` with the defaults.
   steps SPEC --bin B                 `starsteps rend=62` of the star (quad-double lane for the compact stars) and, for the compact stars, the
                                      double-double lane on the same pc and zc (REACH: its departure radius)
+  reach SPEC --bin B                 compact stars: `starcheck` at r = 1..62 of the star's pc, zc in the quad-double lane against the double-double
+                                     lane (the radius where phi_0 differs by more than the STAR bar) and against quad-double at startol 1e-50 (control)
   scipy SPEC                         scipy's PolarProblem on the BVP star at tolerance 1e-10 (T10): r_m, M, phi_c, D at the gammas (Y, STORED)
   crate SPEC --bin B [--mutate M]    `d lane=dd l=2 gammas=1,10,100` on the star at the r_m of `scipy`
   xscipy SPEC [--eta --tau]          scipy's DriftProblem on the crate's star (`steps`): D at the gammas, eta and tau (X)
@@ -143,6 +145,52 @@ def cmd_steps(a):
     return 1 if bad else 0
 
 
+def starcheck_rows(binary, cli, radii, path, extra=()):
+    args = [binary, "starcheck", "r=" + ",".join(f"{r:g}" for r in radii)] + [c for c in cli] + list(extra)
+    rc, sec = run(args, path + ".jsonl", path + ".err")
+    return rc, sec, [x for x in jlines(path + ".jsonl") if x.get("cmd") == "starcheck"]
+
+
+def departure(q, o):
+    """largest relative phi_0 and m differences of two tables over the radii, and the first radius where phi_0 differs by more than the STAR bar"""
+    from decimal import Decimal, getcontext
+    getcontext().prec = 40
+    out = dict(r=[], phi=[], m=[])
+    r_dep = None
+    for x, y in zip(q, o):
+        ep = abs((Decimal(y["phi0"]) - Decimal(x["phi0"])) / Decimal(x["phi0"]))
+        em = abs(Decimal(y["m"]) - Decimal(x["m"])) / max(abs(Decimal(x["m"])), Decimal("1e-300"))
+        out["r"].append(x["r"])
+        out["phi"].append(float(ep))
+        out["m"].append(float(em))
+        if r_dep is None and ep > Decimal(repr(STAR_BAR)):
+            r_dep = x["r"]
+    out["r_dep"] = r_dep
+    return out
+
+
+def cmd_reach(a):
+    if a.spec == "weak":
+        print("reach: the weak star's pc and zc are double-double, a quad-double build from them leaves the decaying solution; compact stars only", file=sys.stderr)
+        return 2
+    d = odir(a.out, a.spec)
+    cli = star_cli(a.spec, a.out)
+    qd = cli
+    dd = [c for c in cli if not c.startswith("starlane=")]
+    radii = [float(r) for r in range(1, 63)]
+    rc1, s1, tq = starcheck_rows(a.bin, qd, radii, os.path.join(d, "reach_qd"))
+    rc2, s2, td = starcheck_rows(a.bin, dd, radii, os.path.join(d, "reach_dd"))
+    rc3, s3, tc = starcheck_rows(a.bin, qd, radii, os.path.join(d, "reach_qd50"), ["startol=1e-50"])
+    if not (rc1 == rc2 == rc3 == 0 and len(tq) == len(td) == len(tc) == len(radii)):
+        say(a.spec, "reach", max(rc1, rc2, rc3), s1 + s2 + s3, "a starcheck failed")
+        return 1
+    res = dict(spec=a.spec, dd=departure(tq, td), qd50=departure(tq, tc))
+    json.dump(res, open(os.path.join(d, "reach.json"), "w"))
+    say(a.spec, "reach", 0, s1 + s2 + s3, f"dd against qd: first r with phi_0 gap > {STAR_BAR:.0e} is {res['dd']['r_dep']}, largest phi_0 gap {max(res['dd']['phi']):.2e}; "
+        f"qd 1e-45 against 1e-50: first r {res['qd50']['r_dep']}, largest gap {max(res['qd50']['phi']):.2e}")
+    return 0
+
+
 def load_scipy_modules():
     os.environ["RAW"] = RAW6
     os.environ["CP_SNAP"] = SNAP
@@ -271,6 +319,26 @@ def verdict(out, specs):
         ok &= good
         P(f"| {spec} | {h['steps']} | {h['r_end']:g} | {dd['exit']} | {dd['departure']} | {rm + 1:.2f} | {'PASS' if good else 'FAIL'} |")
     P()
+    P("REACH2 (amendment): the double-double table from the quad-double star's pc, zc against the quad-double table, phi_0 at r = 1, 2, ..., 62; bar %.0e" % STAR_BAR)
+    P("| star | r_m + 1 | first r where dd differs > bar | largest dd gap | qd 1e-45 against 1e-50: largest gap | verdict |")
+    P("|---|---|---|---|---|---|")
+    for spec in specs:
+        if spec == "weak":
+            continue
+        try:
+            rj = json.load(open(os.path.join(out, spec, "reach.json")))
+            rm = json.load(open(os.path.join(out, spec, "scipy_y.json")))["rm"]
+        except Exception as e:
+            P(f"| {spec} | missing: {e} | | | | FAIL |")
+            ok = False
+            continue
+        quiet = max(rj["qd50"]["phi"]) <= STAR_BAR
+        good = quiet
+        if spec == "a1.30":
+            good &= rj["dd"]["r_dep"] is not None and rj["dd"]["r_dep"] <= rm + 1
+        ok &= good
+        P(f"| {spec} | {rm + 1:.2f} | {rj['dd']['r_dep']} | {max(rj['dd']['phi']):.2e} | {max(rj['qd50']['phi']):.2e} | {'PASS' if good else 'FAIL'} |")
+    P()
     P("X and Y: D(gamma), l = 2. gap_X = D_scipy(crate star)/D_crate - 1; gap_Y = D_scipy(T10 BVP star)/D_crate - 1; star gap = D_scipy(T10)/D_scipy(crate star) - 1.")
     P("AGREE: |gap_X| <= %.0e. FLOOR: |gap_X| <= 3 max(eta, tau). Y: |gap_Y| <= %.0e." % (AGREE_BAR, Y_BAR))
     P("| star | gamma | D crate | D scipy (crate star) | D scipy (T10) | gap_X | eta | tau | X | gap_Y | star gap | Y |")
@@ -360,11 +428,11 @@ def control(out, specs):
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ("star", "steps", "scipy", "crate", "xscipy", "miss"):
+    for name in ("star", "steps", "reach", "scipy", "crate", "xscipy", "miss"):
         s = sub.add_parser(name)
         s.add_argument("spec")
         s.add_argument("--out", required=True)
-        if name in ("star", "steps", "crate", "miss"):
+        if name in ("star", "steps", "reach", "crate", "miss"):
             s.add_argument("--bin", required=True)
         if name in ("star", "crate", "miss"):
             s.add_argument("--mutate", default=None, required=(name == "miss"))
