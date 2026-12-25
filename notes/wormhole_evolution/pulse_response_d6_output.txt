@@ -1,0 +1,234 @@
+pulse_response_d6.py output of record. Each block is one command, run from notes/wormhole_evolution with PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 nice -n 10 ~/venv/bin/python, --cache=<raw>/cache (the cache of D = 5 is <raw>/cache_D5).
+The slice data in the caches come from 'match' (--D=6 and 5, --h=0.01, then --h=0.005 with --corr0 = the corrections of h = 0.01); the logs are in the raw folder logs/match_*.log (the iterations of each are dropped here).
+Raw folder: negative-mass-raw I351-negative-mass-sprite1 (logs/ has every log below with its exit code, logs/mut/ the mutations, dev/ the development pass).
+Stages `late` and `h3` were added to the driver after the runs of record (print only, not gated); the other stages are unchanged since the design was saved.
+
+################ python3 pulse_response_d6.py match --D=6 --h=0.01 --cache=<raw>/cache
+pulse_response_d6.py match  base 3a6fc45  mutate=None  numpy 2.5.4
+Setup D=6 h=0.01: W^2 = 4.6864653 (1 s)
+match D=6 h=0.01 ce: iterations 19, last residual 3.72e-07, 49 s
+match D=6 h=0.01 co: iterations 19, last residual 3.72e-07, 97 s
+match D=6 h=0.01 A: iterations 15, last residual 7.64e-07, 135 s
+match D=6 h=0.01 N: iterations 15, last residual 3.82e-07, 203 s
+
+0 checks, 0 pass, 0 fail
+exit 0
+
+################ python3 pulse_response_d6.py match --D=6 --h=0.005 --cache=<raw>/cache --corr0=<raw>/cache/corr_D6_h0.01.npz
+pulse_response_d6.py match  base 3a6fc45  mutate=None  numpy 2.5.4
+Setup D=6 h=0.005: W^2 = 4.6865819 (2 s)
+match D=6 h=0.005 ce: iterations 7, last residual 6.96e-07, 61 s
+match D=6 h=0.005 co: iterations 7, last residual 6.96e-07, 121 s
+match D=6 h=0.005 A: iterations 10, last residual 5.40e-07, 206 s
+match D=6 h=0.005 N: iterations 9, last residual 4.65e-07, 343 s
+
+0 checks, 0 pass, 0 fail
+exit 0
+
+################ python3 pulse_response_d6.py match --D=5 --h=0.01 --cache=<raw>/cache_D5
+pulse_response_d6.py match  base 3a6fc45  mutate=None  numpy 2.5.4
+Setup D=5 h=0.01: W^2 = 2.9851199 (2 s)
+match D=5 h=0.01 ce: iterations 15, last residual 7.74e-07, 39 s
+match D=5 h=0.01 co: iterations 15, last residual 7.74e-07, 77 s
+match D=5 h=0.01 A: iterations 12, last residual 6.57e-07, 107 s
+match D=5 h=0.01 N: iterations 14, last residual 3.85e-07, 169 s
+
+0 checks, 0 pass, 0 fail
+exit 0
+
+################ python3 pulse_response_d6.py match --D=5 --h=0.005 --cache=<raw>/cache_D5 --corr0=<raw>/cache_D5/corr_D5_h0.01.npz
+pulse_response_d6.py match  base 3a6fc45  mutate=None  numpy 2.5.4
+Setup D=5 h=0.005: W^2 = 2.9849992 (2 s)
+match D=5 h=0.005 ce: iterations 7, last residual 4.36e-07, 62 s
+match D=5 h=0.005 co: iterations 7, last residual 4.36e-07, 122 s
+match D=5 h=0.005 A: iterations 9, last residual 3.27e-07, 200 s
+match D=5 h=0.005 N: iterations 9, last residual 5.95e-07, 336 s
+
+0 checks, 0 pass, 0 fail
+exit 0
+
+################ python3 pulse_response_d6.py match --D=6 --h=0.0025 --cache=<raw>/cache --corr0=<raw>/cache/corr_D6_h0.005.npz (post hoc, for h3)
+pulse_response_d6.py match  base 3a6fc45  mutate=None  numpy 2.5.4
+Setup D=6 h=0.0025: W^2 = 4.6866109 (2 s)
+match D=6 h=0.0025 ce: iterations 6, last residual 5.33e-07, 198 s
+match D=6 h=0.0025 co: iterations 6, last residual 5.33e-07, 393 s
+match D=6 h=0.0025 A: iterations 9, last residual 2.45e-07, 688 s
+match D=6 h=0.0025 N: iterations 8, last residual 2.53e-07, 1152 s
+
+0 checks, 0 pass, 0 fail
+exit 0
+
+################ python3 pulse_response_d6.py sym
+pulse_response_d6.py sym  base 3a6fc45  mutate=None  numpy 2.5.4
+PASS    SYM-E2-n4: difference 0
+PASS    SYM-E1tl-n4: difference 0
+PASS    SYM-sum-n4: difference 0
+PASS    SYM-src_E1tl-n4: difference 0
+PASS    SYM-src_E1tt-n4: difference 0
+PASS    SYM-src_E1ll-n4: difference 0
+
+6 checks, 6 pass, 0 fail
+exit 0
+
+################ python3 pulse_response_d6.py planted --cache=<raw>/cache
+pulse_response_d6.py planted  base 3a6fc45  mutate=None  numpy 2.5.4
+== planted cases through the same code, n = 4
+PASS    PL-kick6: #272's Gaussian kick at D = 6 through this driver (Richardson of h = 0.01, 0.005): Y/P at t = 8, 10, 12 = [11.4067 13.8769 16.3466] against #325's stored [11.4067, 13.8769, 16.3466]; max relative difference 3.5e-06 (bar 5e-4)
+PASS    PL-est: planted v(t) = a (1 - 0.5 e^(-0.8 (t - 6.5))): rdot(8) 3.2168e-04 against the true derivative 3.2277e-04 (relative 3.4e-03, bar 0.03 from the regression's 3 (x cosh x - sinh x)/x^3 factor, x = 0.4: 1.016); rho 0.14470 against 0.14150 (bar 0.01)
+PASS    PL-pstar-B0.01: the observed order of #325's p*_h over h = 0.005, 0.0025, 0.00125 at B = 0.01 is 2.01 (bar [1.8, 2.2]); the Richardson amplitude is 7.96354e-05 and from the coarser pair 7.65913e-05
+PASS    PL-pstar-B0.014: the observed order of #325's p*_h over h = 0.005, 0.0025, 0.00125 at B = 0.014 is 2.01 (bar [1.8, 2.2]); the Richardson amplitude is 1.56620e-04 and from the coarser pair 1.53586e-04
+PASS    PL-static6: S = -((n-1)/n) c^2 (int_0^l r0^n) / (r0^n r0') for chi = c t at D = 6 against a quadrature of r0^n: max relative error 3.16e-04 (h = 0.02), 7.94e-05 (h = 0.01), order 1.99 (bars 1e-3, [1.7, 2.3])
+PASS    PL-sep: S = f''(t) r0 with f = 1 - cos(0.8 t), exact Y = f(t) r0, D = 6, projection on: max |Y(t, 0) - f| / max |f| over t <= 12 = 1.36e-01, 3.57e-02, 9.04e-03 at h = 0.02, 0.01, 0.005; orders 1.93, 1.98 (bar [1.8, 2.2]); Richardson of h = 0.01, 0.005 (the record's combination): 1.51e-04 (bar 1e-3)
+PASS    PL-ray6-A: Y on the ray from dn.ellis_rays' constraint solution (A = 1e-05, B = 0) against the linearised ODE, D = 6, s in [2, 60]: max |difference| / max |Y| = 4.95e-05 (bar 2e-3)
+PASS    PL-ray6-B: Y on the ray from dn.ellis_rays' constraint solution (A = 0, B = 0.01) against the linearised ODE, D = 6, s in [2, 60]: max |difference| / max |Y| = 1.39e-05 (bar 2e-3)
+PASS    PL-match6: the cached slice data reproduce the half ray data (t <= 8), D = 6: max |difference| A-part 3.7e-13 (scale 10.33), N-part 4.6e-13 (scale 7.43); bar 2e-5 of the scale
+PASS    PL-energy6: the normal field's energy int r^n (chi_t^2 + chi_l^2) dl for a compact pulse at t = 12 against t = 0, D = 6: relative change 1.391e-04 (bar 1e-3)
+PASS    PL-tuned6: the tuned (late-time subtraction) response against a literal unprojected evolution of A_lin* y_A + y_N (A_lin* = 0.79604), t in [1, 8], D = 6: max relative difference 9.51e-07 (bar 2e-3)
+
+11 checks, 11 pass, 0 fail
+exit 0
+
+################ python3 pulse_response_d6.py nonlin --cache=<raw>/cache
+pulse_response_d6.py nonlin  base 3a6fc45  mutate=None  numpy 2.5.4
+== small amplitude against dn.py (D = 6, the throat radius r_th(t) - 1 on #225's locus)
+   linear unprojected y_A(t) (per unit A), y_N(t) (per unit B^2) at t = 3, 4, 5, 6: [5.015e-02 5.444e+00 7.396e+01 6.594e+02] | [-2.7797e-03 -2.8126e+00 -5.0973e+01 -5.1384e+02]
+   nonlinear series at h = 0.00354 done
+   nonlinear series at h = 0.00177 done
+   NL-A: the largest Richardson difference is at t = 4.40
+   NL-A: nonlinear (h = 0.00354, 0.00177, Richardson) against linear at t = 3.2, 3.6, 4.0, 4.4:
+      coarse [ 0.1654  1.2097  5.672  19.6029]
+      fine   [ 0.1646  1.1946  5.499  18.1189]
+      rich   [ 0.1643  1.1895  5.4413 17.6243]
+      linear [ 0.1643  1.1896  5.4439 17.6758]
+PASS    NL-A6: ghost-only, A = +-0.0002, odd part of r_th - 1 over 2A, D = 6, t in (3.2, 4.4): max relative difference of the Richardson combination of the two h 2.914e-03 (bar 0.01), of the finest h 2.507e-02 (bar 0.05), of the coarse h 1.090e-01 (the finest must be no larger)
+   NL-N: the largest Richardson difference is at t = 4.40
+   NL-N: nonlinear (h = 0.00354, 0.00177, Richardson) against linear at t = 3.2, 3.6, 4.0, 4.4:
+      coarse [ -0.0204  -0.4263  -2.9029 -10.6986]
+      fine   [-0.0204 -0.4226 -2.8343 -9.985 ]
+      rich   [-0.0203 -0.4213 -2.8114 -9.7471]
+      linear [-0.0203 -0.4213 -2.8126 -9.7771]
+PASS    NL-N6: normal-only, B = 0.02, 0.04, [r_th(B) - r_th(0)]/B^2 extrapolated to B^2 -> 0, D = 6, t in (3.2, 4.4): max relative difference of the Richardson combination of the two h 3.070e-03 (bar 0.05), of the finest h 2.126e-02 (bar 0.1), of the coarse h 9.425e-02 (the finest must be no larger)
+
+2 checks, 2 pass, 0 fail
+exit 0
+
+################ python3 pulse_response_d6.py control5 --cache=<raw>/cache_D5 --match5=<I289 raw>/cache
+pulse_response_d6.py control5  base 3a6fc45  mutate=None  numpy 2.5.4
+PASS    CTL5-data: slice data of this driver's match at D = 5, h = 0.01 against #289's cached data: max relative difference 0.00e+00 (bar 1e-6)
+responses D=5 h=0.01 done (W^2 = 2.9851199)
+responses D=5 h=0.005 done (W^2 = 2.9849992)
+   A_lin*/B^2 = 0.92988 (#289 printed 0.92988)
+PASS    CTL5-Alin: A_lin*/B^2 = 0.92988 against #289's printed 0.92988 (relative bar 5e-4: the value depends on the draw of ARPACK's start vector at the 1.6e-4 level, 0.929878 and 0.930031 in two draws of one process)
+PASS    CTL5-Richardson_fit: D = 5, B = 0.02, Richardson, fit: 1.7896e-04 against #289's printed 1.7896e-04 (to the printed digits, 5.1e-09)
+PASS    CTL5-Richardson_mean_speed: D = 5, B = 0.02, Richardson, mean speed: 1.2395e-04 against #289's printed 1.2395e-04 (to the printed digits, 5.1e-09)
+PASS    CTL5-h_=_0.01: D = 5, B = 0.02, h = 0.01: 1.7638e-04 against #289's printed 1.7638e-04 (to the printed digits, 5.1e-09)
+PASS    CTL5-h_=_0.005: D = 5, B = 0.02, h = 0.005: 1.7832e-04 against #289's printed 1.7832e-04 (to the printed digits, 5.1e-09)
+PASS    CTL5-p*_h_of_h_=_0.00707: D = 5, B = 0.02, p*_h of h = 0.00707: 1.6637e-04 against #289's printed 1.6637e-04 (to the printed digits, 5.1e-09)
+PASS    CTL5-T2_projection: D = 5, B = 0.02, T2 projection: 1.6760e-04 against #289's printed 1.6760e-04 (to the printed digits, 5.1e-09)
+
+8 checks, 8 pass, 0 fail
+exit 0
+
+################ python3 pulse_response_d6.py record --cache=<raw>/cache
+pulse_response_d6.py record  base 3a6fc45  mutate=None  numpy 2.5.4
+responses D=6 h=0.01 done (W^2 = 4.6864653)
+responses D=6 h=0.005 done (W^2 = 4.6865819)
+unit responses D=6: Lambda_inf per unit A and per unit B^2: A -2.05008e-02, N 1.63289e-02, Ndata -1.15681e-04
+   A_lin*/B^2 = -Lambda_N / Lambda_A = 0.79650
+
+== A = Richardson of #325's p*_h at h = 0.0025, 0.00125 (T1 projection as #272; the linear h are 0.01, 0.005, Richardson)
+   B = 0.010: A = 7.963540e-05 (A/B^2 = 0.79635); rdot(8) = +3.5999e-04, rdot(10) = +3.7723e-04, rho = +0.0479; ghost part rdot(8) -1.765e-05, normal part +3.776e-04 (data -4.546e-06)
+   B = 0.014: A = 1.566201e-04 (A/B^2 = 0.79908); rdot(8) = +7.0547e-04, rdot(10) = +7.3925e-04, rho = +0.0479; ghost part rdot(8) -3.471e-05, normal part +7.402e-04 (data -8.911e-06)
+   B = 0.020: A = 3.213462e-04 (A/B^2 = 0.80337); rdot(8) = +1.4394e-03, rdot(10) = +1.5083e-03, rho = +0.0479; ghost part rdot(8) -7.121e-05, normal part +1.511e-03 (data -1.819e-05)
+   B = 0.030: A = 7.318203e-04 (A/B^2 = 0.81313); rdot(8) = +3.2366e-03, rdot(10) = +3.3917e-03, rho = +0.0479; ghost part rdot(8) -1.622e-04, normal part +3.399e-03 (data -4.092e-05)
+   B = 0.040: A = 1.323472e-03 (A/B^2 = 0.82717); rdot(8) = +5.7490e-03, rdot(10) = +6.0247e-03, rho = +0.0480; ghost part rdot(8) -2.933e-04, normal part +6.042e-03 (data -7.274e-05)
+PASS    ACC1-D6: rdot(8) at B = 0.01 = 3.5999e-04 against the Richardson value 3.76e-04: ratio 0.957 (bar 0.70 to 1.30)
+PASS    ACC2-D6: rdot(10)/rdot(8) - 1 at B = 0.01 = +0.0479 against 0.054: difference -0.0061 (bar 0.03)
+PASS    CTL-flip-source-D6: S -> -S: rdot(8) = -4.0438e-04 (ratio -1.075), rho = +0.0391; the control must fail ACC1 (fails ACC1: True; fails ACC2, reported: False)
+PASS    TUNE-D6: the linear tuning A_lin*/B^2 = 0.79650 against the B^2 -> 0 extrapolation of #325's h-extrapolated p*_h / B^2 from B = 0.01, 0.014 (0.79635, 0.79908 -> 0.79351) (bar 2 %)
+   B = 0.01 at the linear h = 0.01, 0.005: rdot(8) +3.5481e-04, +3.5870e-04; rho +0.0362, +0.0450
+PASS    H-D6: the two linear h differ by 1.1 % in rdot(8) (bar 5 %) and 0.0088 in rho (bar 0.01)
+   B = 0.01, rdot(8) (rho) by method: T1 (record) +3.5999e-04 (+0.0479); T2 late-time subtraction +3.5938e-04 (+0.0497); T3 exactly tuned A = A_lin* B^2 +3.5938e-04 (+0.0497); A from p*_h at h = 0.005, 0.0025 (7.6591e-05) +3.6067e-04 (+0.0478)
+PASS    METH-D6: the spread of rdot(8) over T1, T2, T3 at B = 0.01 is 0.2 % of T1 (bar 10 %)
+   window +-0.25: rdot(8) +3.5950e-04, rdot(10) +3.7728e-04, rho +0.0495
+   window +-0.50: rdot(8) +3.5999e-04, rdot(10) +3.7723e-04, rho +0.0479
+   window +-1.00: rdot(8) +3.6077e-04, rdot(10) +3.7704e-04, rho +0.0451
+   exponent of rdot(8) between B = 0.01 and 0.014: 2.000 (the data: 2.105); rho at B = 0.01, 0.014, 0.02, 0.03, 0.04: [0.0479 0.0479 0.0479 0.0479 0.048 ]
+   rdot(8) at B = 0.01 ... 0.04: [0.0004 0.0007 0.0014 0.0032 0.0057]; Y(t, 0) = r_th - 1 at t = 8, 10, 12 for B = 0.01: [0.00178 0.00252 0.00328]
+
+6 checks, 6 pass, 0 fail
+exit 0
+
+################ python3 pulse_response_d6.py late --cache=<raw>/cache
+pulse_response_d6.py late  base 3a6fc45  mutate=None  numpy 2.5.4
+responses D=6 h=0.01 done (W^2 = 4.6864653)
+responses D=6 h=0.005 done (W^2 = 4.6865819)
+   B = 0.01, rdot(t) of the record series (T1, Richardson of the linear h):
+      t =  6.0: rdot +3.97489e-04
+      t =  7.0: rdot +3.32652e-04
+      t =  8.0: rdot +3.59993e-04
+      t =  9.0: rdot +3.72437e-04
+      t = 10.0: rdot +3.77230e-04
+      t = 11.0: rdot +3.79306e-04
+      t = 12.0: rdot +3.80299e-04
+      t = 14.0: rdot +3.81134e-04
+      t = 16.0: rdot +3.81424e-04
+      t = 18.0: rdot +3.81507e-04
+      t = 19.0: rdot +3.81504e-04
+   rdot(8)/rdot(19) = 0.9436, rdot(10)/rdot(19) = 0.9888; rdot(t) - rdot(19) at t = 8, 10, 12: [-2.151e-05 -4.273e-06 -1.205e-06]
+
+0 checks, 0 pass, 0 fail
+exit 0
+
+################ python3 pulse_response_d6.py h3 --cache=<raw>/cache
+pulse_response_d6.py h3  base 3a6fc45  mutate=None  numpy 2.5.4
+responses D=6 h=0.01 done (W^2 = 4.6864653)
+responses D=6 h=0.005 done (W^2 = 4.6865819)
+   h = 0.0100: rdot(8) +3.54814e-04, rho +0.03615, W^2 nan
+   h = 0.0050: rdot(8) +3.58699e-04, rho +0.04498, W^2 nan
+   h = 0.0025: rdot(8) +3.59674e-04, rho +0.04718, W^2 4.6866109
+   rdot(8): observed order 1.99; Richardson of (0.01, 0.005) 3.59993e-04, of (0.005, 0.0025) 3.59999e-04 (difference 6.06e-09)
+   rho: observed order 2.00; Richardson of (0.01, 0.005) 4.79236e-02, of (0.005, 0.0025) 4.79136e-02 (difference -9.99e-06)
+   Richardson of the three (second then fourth order): rdot(8) 3.60000e-04, rho 4.79129e-02
+
+0 checks, 0 pass, 0 fail
+exit 0
+
+################ rerun of sym, planted, nonlin, control5, record with the final file (logs/final_rerun/): same verdicts; lines equal the runs of record except A_lin* in record (0.79636 against 0.79650) and PL-tuned6's 9.56e-7 (9.51e-7)
+sym: 6 checks, 6 pass, 0 fail | exit 0
+planted: 11 checks, 11 pass, 0 fail | exit 0
+nonlin: 2 checks, 2 pass, 0 fail | exit 0
+control5: 8 checks, 8 pass, 0 fail | exit 0
+record: 6 checks, 6 pass, 0 fail | exit 0
+
+################ mutations (each: the checks that fail; logs/mut/<stage>_<mutation>.log; exit codes as in the logs)
+control5_coef_n: exit 1; fail: CTL5-Alin CTL5-Richardson_fit CTL5-Richardson_mean_speed CTL5-h_=_0.01 CTL5-h_=_0.005 CTL5-p*_h_of_h_=_0.00707 CTL5-T2_projection
+control5_flip_relative: exit 1; fail: CTL5-Richardson_fit CTL5-Richardson_mean_speed CTL5-h_=_0.01 CTL5-h_=_0.005 CTL5-p*_h_of_h_=_0.00707 CTL5-T2_projection
+control5_flip_source: exit 1; fail: CTL5-Richardson_fit CTL5-Richardson_mean_speed CTL5-h_=_0.01 CTL5-h_=_0.005 CTL5-p*_h_of_h_=_0.00707 CTL5-T2_projection
+control5_grad_sign: exit 1; fail: CTL5-data
+control5_no_projection: exit 1; fail: CTL5-Alin CTL5-Richardson_fit CTL5-Richardson_mean_speed CTL5-h_=_0.01 CTL5-h_=_0.005 CTL5-p*_h_of_h_=_0.00707 CTL5-T2_projection
+control5_t2_sign: exit 1; fail: CTL5-T2_projection
+nonlin_coef_n: exit 1; fail: NL-N6
+nonlin_flip_source: exit 1; fail: NL-N6
+nonlin_ghost_sign: exit 1; fail: NL-A6
+planted_chi_p: exit 1; fail: PL-energy6
+planted_coef_n: exit 1; fail: PL-static6 PL-match6
+planted_est_window: exit 1; fail: PL-est
+planted_grad_sign: exit 1; fail: PL-ray6-A PL-match6
+planted_no_match: exit 1; fail: PL-match6 PL-tuned6
+planted_no_projection: exit 1; fail: PL-kick6
+planted_pstar_scale: exit 1; fail: PL-pstar-B0.01 PL-pstar-B0.014
+planted_ray_B_sign: exit 1; fail: PL-ray6-B
+planted_rho_swap: exit 1; fail: PL-est
+planted_sep_sign: exit 1; fail: PL-sep
+planted_t2_sign: exit 1; fail: PL-tuned6
+record_coef_n: exit 1; fail: TUNE-D6
+record_est_window: exit 0; fail: (none)
+record_flip_relative: exit 1; fail: ACC1-D6 CTL-flip-source-D6
+record_flip_source: exit 1; fail: ACC1-D6 CTL-flip-source-D6
+record_no_projection: exit 1; fail: ACC1-D6 ACC2-D6 TUNE-D6 H-D6
+record_pstar_raw: exit 1; fail: TUNE-D6
+record_pstar_scale: exit 1; fail: TUNE-D6
+record_rho_swap: exit 1; fail: ACC2-D6
+record_t2_sign: exit 0; fail: (none)
+sym_coef_n: exit 1; fail: SYM-src_E1tl-n4 SYM-src_E1tt-n4 SYM-src_E1ll-n4
