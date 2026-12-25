@@ -227,3 +227,21 @@ Rule for a grid under margin (added before any further grid ran):
 - The rule changes nothing for the boxes already counted: A2_r1 to r3, A3_r1 to r4 have both grids at or above 10 E, A2_r5 has one.
   It applies to A2_r4, A2_r6 and A3_r6 as well when a grid of theirs is under margin.
 - Cost: a second grid at rung 5 is about 1000 D at 49 s, 13.6 h; at rung 6 it would be about 26 h.
+
+## Addendum 2026-12-24: collectors, wall times, and what the conj_s count control covered
+
+- `near_axis_i116.py --collect` no longer lists the never-run `pilot_a2` (the final design has no pilot box beyond the `results_pilot`
+  runs), and a box that has only a dense recount prints "no plain count, dense recount only (`near_axis_dense_i116.py --dcollect`
+  decides)". It exits 0 with "RESULT: 36 of 36 boxes OK" on the stored output and 1 on a raw folder with no records (checked).
+  The mutation table also names which checks fired.
+- The dense table's wall column was the longest single grid, which under-counted A3_r5 (13.13 h shown, 23.56 h run, two grids in
+  two jobs). It is now the sum over all jobs of the box. `--summary` adds a per-strip wall table (job wall, not elapsed time):
+  plain 43.2 h, dense 142.2 h, 185.4 h together.
+- The second addendum's "`--collect` lists A2_r6 and A3_r6 as not run" no longer holds: both ran (A2_r6 dense, one grid, 41.65 h;
+  A3_r6 dense, one grid, 42.10 h).
+- Scope of the conj_s control. The design note says a full count with `conj_s` must fail the count on every Mini box. It was run
+  as a full count on mini_a and mini_z4 only, and it fired COUNT on both (mini_a counted -1 for a box that holds +1, mini_z4 had a
+  planted difference of +3). On mini_z5 and A2_r1 it was run as the stored-value check only, and that check (MARGIN) fired on all
+  four boxes. So COUNT fired on 2 of the 4 boxes the mutation was run on; the other two have no full count under `conj_s`.
+- The dense controls (`reverse`, `wrongdouble`, `misplant`, `nowindow`) ran on A3_r4 only, the box whose plain count lost a turn:
+  the first three fire DCOUNT and EDGE, `nowindow` fires EDGE with a total of -1 on both grids.
