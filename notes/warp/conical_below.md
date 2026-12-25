@@ -137,6 +137,32 @@ rank-preserving root differs from the continuity root; with `lift-sign` L must l
 | A4 | every mutation of §1.6 fires its named check |
 | A5 | \|N\| ≤ 1e-40·scale along every path; the crossing state reproduces #185 §5 (F″ to 7 digits: −5607.753422, −4547.849256, +4547.849256) |
 
-## 2. Results
+## 2. Changes after the design
+
+Made before any run of record, while testing the engine on P2n (ε = 1e-2). Each is a change of method, not of a threshold or an acceptance.
+
+| design | as run | why |
+|---|---|---|
+| A, R, S, L integrated with RK4 and step halving | Gragg–Bulirsch–Stoer (modified midpoint, Aitken–Neville in h², 16 columns at most), tolerance 1e-24 for A, R, S and 1e-40 for L, landing exactly on a grid value by taking d as the independent variable | a high-order extrapolation needs fewer evaluations than RK4 at 60 digits for a tolerance this small (not measured against RK4) |
+| W: order 40, step 0.25 × radius | order 70, step 0.2 × radius, and a step is accepted only if \|N\|/scale ≤ 1e-44 at its end point, else h is halved | order 40 left an error of 1e-33 near the tangency on P2n, where the 12-coefficient root test overestimates the radius |
+| L: X scaled by a constant | X scaled by √(d² + (d_t/10)²)/\|N_{F″}\|, with \|N_{F″}\| taken at the start of each BS step | the constant scale made N_{F″}/m₀ huge on P2n (5579 steps against 1430) |
+| A, R, S state | (d, ΔF, ΔF′) with d = η_κ − η, root of the monic cubic by Newton from the last root, the other two by deflation, each polished; a step whose midpoints leave the real domain (a complex pair) is rejected | the cubic's roots are complex on one side of a fold; the real-domain restriction forces H ∼ √g near a near miss (P2n: H ≈ 0.01) |
+| comparisons on F and F′ | on y = F′ − η/(2F), ΔF = F − F(s₀) and F″, all to 1e-12 relative | F and F′ carry the crossing value and hide the part that changes below it; y, ΔF and F″ are stricter than F and F′ |
+| plants seeded at the crossing | the plant seed is the exact crossing state (κ = 0, p = C, y = c²/C); a real point is seeded at its `kappa_cross` state, stored in JSON beside the raw output | the closed forms start at the crossing |
+| class N at the touching point | N_{F″} relative to its terms, ν = \|N_{F″}\|/(\|a₁\| + 2\|a₂F″\| + 3\|a₃\|F″²), replaces g in the test: ν < 1e-30 and T̃ < 1e-30. L stops as an equilibrium at ν < 1e-32 | two roots that differ by g are resolved only for g above √ε ≈ 1e-30 at 60 digits (their conditioning is ε/g), so g < 1e-30 cannot be measured; ν is good to 1e-58. g stays the measure in the U test (g ≥ 1e-20) |
+| `walk-order` 40 → 6 at the same step | 70 → 6 with the residual test off | with the residual test on, a low order shows as a stall or the step cap, not as an error |
+| `euler` replaces RK4 | Euler replaces BS in A and L | RK4 is no longer used |
+| controls | each mutation runs with `--only` and `--methods` on the plant that §1.6 names; the control passes when every named check prints `[FAIL]`; other checks that fail are listed | |
+| root of A, R, S at a step | the root nearest the value extrapolated (quadratic, through the last three accepted states) to the step's d, not nearest the last root | the last root is a step behind when the roots are 1e-8 apart at the touching point of P1 |
+| a pair of roots closer than 1e-8 (relative) | read as its mean, real or complex (a complex pair whose imaginary part is below 1e-8\|x\| is read as a double root); each use is counted (`nwin`, `dead`) and reported | the BS state error of 1e-24 puts the roots of an exact double root on both sides of the discriminant within a window ∼3e-20 wide in d; without the reading A and R stop at P1's touching point. A near miss with g ≥ 1e-8 is unaffected |
+| root solver | Newton from the extrapolated root, then a critical-point fallback (the critical point of the cubic nearest the hint, the pair at its distance √(−2G/G″)) when Newton does not meet the step or residual test | Newton does not converge at a double root |
+| L step floor | `hmin` 1e-45, not 1e-20 | the approach to an equilibrium has H ∝ the distance to it; at 1e-20 L stopped at d = 1e-8 − 3e-27 on P1 |
+| stop of a computation | `--slow` accepted steps without reaching the next grid point (default 4000, 250 for P1) or `--wall` seconds (default 6 h) ends it as `slow`, reported with its d | R and S past P1's touching point crawl: the envelope is a singular solution (field ∝ √(y² − 4κc²), not Lipschitz at g = 0), so R reached only d = κ_z(1 + 3.3e-6) in 250 steps (H ∼ 1e-8 in τ, where dd/dτ ∼ 4e-8) |
+| `P1:R-branch` | R passes if it ends on the envelope or stops as `slow` at the touching point (within 1e-3 of κ_z) after following the line to it; `P1:A-branch` still needs the line to d = 1e-3 | the prediction in §1.4 (R on the envelope) cannot be measured at g = 0. Rank-following switches off the line there (the rank root is the line's root before κ_z and the other root after), and the check fails if R stays on the line past κ_z, so it can fail |
+
+Real points: findings (agreement of A, R, S, L with W, the class) print as `[RESULT]` and are not counted as failed checks; the checks
+(crossing state, \|N\| along W and L, L against W) print `[PASS]` or `[FAIL]`.
+
+## 3. Results
 
 Not run yet.
