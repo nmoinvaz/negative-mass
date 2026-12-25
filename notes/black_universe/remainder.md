@@ -33,6 +33,11 @@ Both Y_ref and Y_∞ have the horizon values c₁ + c₂V, so the horizon law an
 **3. The V-independent part** has the profile of the solution f₀ of #262's equation at W = 0 with f₀ = ρ + … at the horizon (the free coefficient y₁₁ of a VU term, D6 of #248): `y₁ = bR/f₀(ρ)` agrees at the three Π to 4.1e-2 (L), 2.1e-2 (G), 1.0e-2 or better for the others. For data with c₂ = 0 (class R, Rb, which have c₂ at the truncation seed,
 1e-17 and 1e-12) there is no growth, α = −0.07 … +0.10 against 1 (the aV term is ≤ 5 % of b at V = 24), and the profile is f₀ again (y₁ spread 4.1e-2, 3.5e-3). Whether the static part decays later is not shown (Sec. 6).
 
+2026-12-24 (#335): y₁ is not D6's y₁₁. The slice gives y₁ˢ = δφ(S)/√2 − c₁/κ, which differs from y₁ here by +6.1 % to
++68.6 % on the 11 data, and #258's datum R reads y₁ˢ = 0 against b/f₀ = −1.36e-3 (not met, decided;
+[static_amplitude.md](static_amplitude.md) Sec. 2). The profile f₀ stands; its identification with the VU coefficient at S
+does not.
+
 (Figure: [remainder.svg](remainder.svg). (a) Y_rem/(c₂VR) of class G against V at the three ρ, with −J/I₀ dashed; (b) a/c₂ of the 11 data at the three ρ against the curve −J(ρ)/I₀.)
 
 | acceptance (issue #322) | result |
@@ -150,7 +155,7 @@ $Y_b=Y_{\rm ref}J$ of the same equation. What is left is independent of $V$ over
 
 1. **The static part at late times.** *What:* evolve class R and Rb, whose Y_rem is only y₁f₀, to V ≈ 10³ (v ≈ 11) in a chart that resolves it (the (p, σ) chart of #232 with #302's data, or a hyperboloidal Kruskal grid) and fit the late rate of y₁f₀. *Why:* #232's c₁ = c₂ = 0 combination decays at −0.1768 and R, Rb do not to v = 5.
    *Acceptance:* the rate of y₁f₀ at three ρ with its error at two h, planted (an exact decaying f₀-type solution or a known tail) recovered, and a mutation that drops the f₀ subtraction fails. *Depends on:* #302, #232.
-2. **y₁ from the data at S.** *What:* the free coefficient y₁₁ of D6 (the Π-linear term of Y at S) from the slice data, and its relation to y₁ = bR/f₀. *Why:* y₁ is a number of the data that the three of #302 do not read. *Acceptance:* y₁ from the slice equals y₁ of Sec. 2 to 1e-3 on the 11 data; a wrong f₀ fails. *Depends on:* #302 task 2, #248 D6.
+2. **y₁ from the data at S.** *What:* the free coefficient y₁₁ of D6 (the Π-linear term of Y at S) from the slice data, and its relation to y₁ = bR/f₀. *Why:* y₁ is a number of the data that the three of #302 do not read. *Acceptance:* y₁ from the slice equals y₁ of Sec. 2 to 1e-3 on the 11 data; a wrong f₀ fails. *Depends on:* #302 task 2, #248 D6. 2026-12-24: read as #335, see static_amplitude.md (the slice gives y₁ˢ = δφ(S)/√2 − c₁/κ, which is not this y₁).
 3. **A planted Y_b.** *What:* exact double-null ray data for V Y_b (and for V Y_∞) from the ODE solution and a gauge vector as in #302, evolved through the solver. *Why:* a planted remainder of rate κ that is a solution of the system, not a function at the nodes. *Acceptance:* the fit returns a/c₂ = −1/I₀·(…) for Y_b and Q(ρ) for Y_∞ to 1e-3; the mutation `J_sign` fails it. *Depends on:* #302, #262.
 
 ## Coordinator's review (2026-11-28)

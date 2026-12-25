@@ -84,6 +84,10 @@ D6 says that the smooth solutions of the Y equation near S contain the two non-s
 outside the smooth-u class `Y = O(UV)`. `Y = V G(Π)` (= V R(ρ(Π)), #262) is the W = κ branch: smooth at S, equal to V on H⁺ exactly, continued analytically into Π < 0. In the exterior it grows as `e^{κt}` at fixed ρ
 (`V = e^{κ(t+x)}`) and toward large ρ, so it is not an L² bound state in the tortoise coordinate: that is why #212's count misses it.
 
+2026-12-24 (#335): the free y₁₁ of D6 is free in the Y equation only. In the full system the slice constraint at S fixes it
+from the local data, y₁₁ = E(S)c₁ + β δφ(S) with E(S) = G₀/κ and β = −G₀/√2 (*numerical evidence*,
+[static_amplitude.md](static_amplitude.md) Sec. 1.1). D6 stands as a statement about the Y equation.
+
 ## The data are free, and physical
 
 - **Free.** Propagation: `∂_U δC_VV = −(r_U/r) δC_VV` and `∂_V δC_UU = −(r_V/r) δC_UU` on solutions of the evolution equations, for any background solving the field equations (D4, exact rational
