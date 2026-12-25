@@ -667,7 +667,7 @@ def run_tau(eq, s0, mode, d0, log, start=None):
     rank = min(range(3), key=lambda k: abs(rts[k] - w0))
     if MUT == "seed-root" and mode == "A":
         w0 = rts[(rank + 1) % 3]
-    flow = TauFlow(eq, s0, "R" if mode == "R" else "A", w0, rank, d0)
+    flow = TauFlow(eq, s0, "R" if mode == "R" or MUT == "rank-A" else "A", w0, rank, d0)
     gi = 0
     if start is not None:
         Z, flow.w_acc = list(start[0]), start[1]
@@ -1128,7 +1128,7 @@ MUTATIONS = {
 def run_controls():
     allok = True
     for name, (targets, only, methods, what) in MUTATIONS.items():
-        cmd = [sys.executable, os.path.abspath(__file__), f"--mutate={name}", f"--only={only}", f"--methods={methods}", f"--logdir={os.path.join(LOGDIR, 'mut_' + name)}"]
+        cmd = [sys.executable, os.path.abspath(__file__), f"--mutate={name}", f"--only={only}", f"--methods={methods}", f"--logdir={os.path.join(LOGDIR, 'mut_' + name)}", f"--slow={250 if only == 'P1' else 20000}"]
         if "dry-controls" in OPTS:
             print("  ", " ".join(cmd))
             continue
