@@ -165,15 +165,33 @@ def march_K(UL, UR, V0, U0, par, tab, hV, hU):
 # ----------------------------------------------------------------------------------------------------------------------
 # the chart object
 # ----------------------------------------------------------------------------------------------------------------------
-class KChart:
-    """Member c in the Kruskal chart. The lnE table of linear.Chart is reused (Pi = 1 at rho_c = 1, the corner of #232); it is extended to cover Pi in [-pi_min, pi_max]."""
+def table_pi_max(rho_h, kappa, rho_c, pi_max):
+    """The pi_max for which KChart's table reaches Pi = pi_max with the anchor at rho_c: Pi ~ e^{2 kappa (rho - rho_h)} outside the horizon, and the table ends at rho_hi = rho_c + 1.25 ln(pi) + 10.07."""
+    ln_pi = math.log(pi_max)
+    need = (rho_h - rho_c + ln_pi / (2.0 * kappa) + 12.0 - 10.1) / 1.25
+    return math.exp(max(ln_pi, need))
 
-    def __init__(self, c, pi_max=60.0, pi_min=2.0, mut=None):
+
+class KChart:
+    """Member c in the Kruskal chart. The lnE table of linear.Chart is reused (Pi = 1 at rho_c = 1, the corner of #232); it is extended to cover Pi in [-pi_min, pi_max].
+
+    rho_c=None: the stock chart, Pi(1) = 1, the table sized by pi_max alone. rho_c a number: Pi(rho_c) = 1 there (rho_c in the static region, rho_c > rho_h) and the table sized by kappa so that it reaches Pi = pi_max.
+    lin._solve_delta raises ValueError for a Pi beyond the table."""
+
+    def __init__(self, c, pi_max=60.0, pi_min=2.0, mut=None, rho_c=None):
         self.c = float(c)
         # linear.Chart sizes its table by (p_max, q_int): rho_hi = rho_c + 1.25 p_max/sqrt2 + 3, rho_lo = rho_h - max(4 q_int, 0.5); choose both generously
-        p_max = 2.0 * math.log(max(pi_max, 2.0)) / (SQ2 * 1.0) + 8.0
+        pm = pi_max
+        if rho_c is None:
+            rho_c = 1.0
+        else:
+            m = lin.ep.Member(c)
+            if m.kappa is not None:
+                pm = table_pi_max(m.rh, m.kappa, rho_c, pi_max)
+        p_max = 2.0 * math.log(max(pm, 2.0)) / (SQ2 * 1.0) + 8.0
         mut = dict(mut or {})
-        self.ch = lin.Chart(c, rho_c=1.0, sig_star=16.0, p_max=p_max, q_int=max(pi_min, 1.0) * 2.0, mut={k: v for k, v in mut.items() if k < lin.NPAR})
+        self.rho_c = float(rho_c)
+        self.ch = lin.Chart(c, rho_c=rho_c, sig_star=16.0, p_max=p_max, q_int=max(pi_min, 1.0) * 2.0, mut={k: v for k, v in mut.items() if k < lin.NPAR})
         self.par = np.concatenate([self.ch.par, np.array([1.0, 1.0, 0.0, 0.0])])      # P_MEF, P_MFV, P_KIND2, P_MX
         self.tab = self.ch.tab
         for k, v in mut.items():
@@ -181,6 +199,7 @@ class KChart:
         self.mem = self.ch.mem
         self.kappa = self.mem.kappa
         self.b = SQ2 * self.kappa
+        self.rho_hi = float(self.par[lin.P_RLO] + self.par[lin.P_DR] * (self.par[lin.P_NT] - 1))
 
 
 # ----------------------------------------------------------------------------------------------------------------------

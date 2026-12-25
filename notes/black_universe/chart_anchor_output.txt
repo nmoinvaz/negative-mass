@@ -1,0 +1,191 @@
+# chart_anchor_output.txt: outputs of record of chart_anchor.py (#337); each section is one command, its exit code last
+
+## chart_anchor.py check
+[pass] G0[lin-1.5]: queries beyond the table raise ValueError, queries inside do not (planted by the table ends Pi_lo, Pi_hi)  (34 queries, Pi in [-0.2924, 2.732e+08])
+[pass] G0[lin-1]: queries beyond the table raise ValueError, queries inside do not (planted by the table ends Pi_lo, Pi_hi)  (34 queries, Pi in [-0.1416, 1.752e+09])
+[pass] G0[lin-0.5]: queries beyond the table raise ValueError, queries inside do not (planted by the table ends Pi_lo, Pi_hi)  (34 queries, Pi in [-0.07524, 1.516e+09])
+[pass] G0[kc-1]: queries beyond the table raise ValueError, queries inside do not (planted by the table ends Pi_lo, Pi_hi)  (64 queries, Pi in [-0.3617, 1.376e+09])
+[pass] G0[kc-0.5]: queries beyond the table raise ValueError, queries inside do not (planted by the table ends Pi_lo, Pi_hi)  (64 queries, Pi in [-0.2691, 1.183e+09])
+    G1 member      -10: table ends at Pi = 1.46e+06 (rho_hi 49.8); Pi = 1e12 raises
+    G1 member       -3: table ends at Pi = 1.37e+15 (rho_hi 46.7); Pi = 1e12 returns
+    G1 member       -2: table ends at Pi = 4.11e+19 (rho_hi 46.2); Pi = 1e12 returns
+    G1 member     -1.5: table ends at Pi = 4.11e+22 (rho_hi 45.9); Pi = 1e12 returns
+    G1 member     -1.1: table ends at Pi = 1.28e+25 (rho_hi 45.7); Pi = 1e12 returns
+    G1 member    -1.01: table ends at Pi = 4e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member   -1.001: table ends at Pi = 4.45e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member  -1.0001: table ends at Pi = 4.5e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member       -1: table ends at Pi = 4.51e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member  -0.9999: table ends at Pi = 4.51e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member   -0.999: table ends at Pi = 4.56e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member    -0.99: table ends at Pi = 5.06e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member    -0.95: table ends at Pi = 7.92e+25 (rho_hi 45.6); Pi = 1e12 returns
+    G1 member     -0.9: table ends at Pi = 1.32e+26 (rho_hi 45.5); Pi = 1e12 returns
+    G1 member     -0.7: table ends at Pi = 4.44e+26 (rho_hi 45.3); Pi = 1e12 returns
+    G1 member     -0.5: table ends at Pi = 1.5e+26 (rho_hi 45.1); Pi = 1e12 returns
+    G1 member     -0.3: table ends at Pi = 4.53e+23 (rho_hi 44.7); Pi = 1e12 returns
+    G1 member     -0.2: table ends at Pi = 7.95e+20 (rho_hi 44.3); Pi = 1e12 returns
+    G1 member     -0.1: table ends at Pi = 1.12e+16 (rho_hi 43.6); Pi = 1e12 returns
+    G1 member    -0.01: table ends at Pi = 6.5e+05 (rho_hi 38.6); Pi = 1e12 raises
+[pass] G1: chart_short (anchor rho_h + 1, table by pi_max = 1e12 alone) raises at Pi = 1e12 exactly where the table ends below it; the issue says c = -10 and -0.01  (raises at ['-10', '-0.01']; guard disagrees with the table end at [])
+[pass] S1: hs.KChart(c, pi_max=1e12, rho_c=rho_h + 1): the table reaches Pi = 1e12 (and 0.999 Pi_lo in the interior) without a raise  (20 members; short at [])
+[pass] B3: hs.KChart(c, pi_max=1e12, rho_c=rho_h + 1) equals KChartRc of static_c1_all.py (par and tab, byte for byte)  (20 members; differ at [])
+[pass] R1: rho(Pi = 1) = rho_c to 1e-13 with the anchor at rho_h + 1 and, for the stock class, at rho = 1  (misses [])
+[pass] E1: an anchor at or inside the horizon (c = -3, rho_c = 1; c = -0.5, rho_c = rho_h - 0.1) is refused with the stock message  (ValueError: the corner must lie in the static region; ValueError: the corner must lie in the static region)
+[pass] P0: the mpmath reference of rho(Pi) against the closed form of A = 1 - rho_h/rho (rho_h = 2, rho_c = 3, x e^{x/rho_h} = Pi x_c e^{x_c/rho_h}) at Pi = 1e-4 ... 1e12, relative in rho - rho_h (bar 1e-30)  (max 3.9e-38)
+[pass] C0s[-10]: rho_c 5.19708, rho_hi 134.7, rho(1e12) 104.1440 (ref 104.1440); max 2.6e-10 at Pi = 0.0001
+[pass] C0i[-10]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 5.1971, rho_hi 134.7, max 2.6e-10 at Pi = 0.0001)
+[pass] C0s[-3]: rho_c 2.11873, rho_hi 52.4, rho(1e12) 36.7638 (ref 36.7638); max 5.2e-13 at Pi = 1e+12
+[pass] C0i[-3]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 2.1187, rho_hi 52.4, max 5.2e-13 at Pi = 1e+12)
+[pass] C0s[-0.5]: rho_c 0.475927, rho_hi 45.1, rho(1e12) 20.5586 (ref 20.5586); max 7.6e-14 at Pi = 1e+12
+[pass] C0i[-0.5]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.4759, rho_hi 45.1, max 7.6e-14 at Pi = 1e+12)
+[pass] C0s[-0.1]: rho_c -1.02488, rho_hi 43.7, rho(1e12) 32.2152 (ref 32.2152); max 8.8e-14 at Pi = 25
+[pass] C0i[-0.1]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c -1.0249, rho_hi 43.7, max 8.8e-14 at Pi = 25)
+[pass] C0s[-0.01]: rho_c -6.00216, rho_hi 103.6, rho(1e12) 89.4508 (ref 89.4508); max 8.2e-12 at Pi = 0.0001
+[pass] C0i[-0.01]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c -6.0022, rho_hi 103.6, max 8.2e-12 at Pi = 0.0001)
+[pass] C0Xs[-2]: rho_c 1.62118, rho_hi 46.2, rho(1e12) 28.0364 (ref 28.0364); max 2.0e-12 at Pi = 0.0001
+[pass] C0Xi[-2]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 1.6212, rho_hi 46.2, max 2.0e-12 at Pi = 0.0001)
+[pass] C0Xs[-1.5]: rho_c 1.33962, rho_hi 45.9, rho(1e12) 24.2157 (ref 24.2157); max 9.1e-13 at Pi = 0.0001
+[pass] C0Xi[-1.5]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 1.3396, rho_hi 45.9, max 9.1e-13 at Pi = 0.0001)
+[pass] C0Xs[-1.1]: rho_c 1.07576, rho_hi 45.7, rho(1e12) 21.7337 (ref 21.7337); max 3.0e-12 at Pi = 0.0001
+[pass] C0Xi[-1.1]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 1.0758, rho_hi 45.7, max 3.0e-12 at Pi = 0.0001)
+[pass] C0Xs[-1.01]: rho_c 1.00782, rho_hi 45.6, rho(1e12) 21.2921 (ref 21.2921); max 2.8e-13 at Pi = 0.0001
+[pass] C0Xi[-1.01]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 1.0078, rho_hi 45.6, max 2.8e-13 at Pi = 0.0001)
+[pass] C0Xs[-1.001]: rho_c 1.00079, rho_hi 45.6, rho(1e12) 21.2512 (ref 21.2512); max 5.1e-13 at Pi = 0.0001
+[pass] C0Xi[-1.001]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 1.0008, rho_hi 45.6, max 5.1e-13 at Pi = 0.0001)
+[pass] C0Xs[-1.0001]: rho_c 1.00008, rho_hi 45.6, rho(1e12) 21.2471 (ref 21.2471); max 5.9e-13 at Pi = 0.01
+[pass] C0Xi[-1.0001]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 1.0001, rho_hi 45.6, max 5.9e-13 at Pi = 0.01)
+[pass] C0Xs[-1]: rho_c 1, rho_hi 45.6, rho(1e12) 21.2467 (ref 21.2467); max 9.7e-14 at Pi = 0.01
+[pass] C0Xi[-1]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 1.0000, rho_hi 45.6, max 9.7e-14 at Pi = 0.01)
+[pass] C0Xs[-0.9999]: rho_c 0.999921, rho_hi 45.6, rho(1e12) 21.2462 (ref 21.2462); max 1.4e-13 at Pi = 0.0001
+[pass] C0Xi[-0.9999]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.9999, rho_hi 45.6, max 1.4e-13 at Pi = 0.0001)
+[pass] C0Xs[-0.999]: rho_c 0.999214, rho_hi 45.6, rho(1e12) 21.2421 (ref 21.2421); max 1.2e-12 at Pi = 0.01
+[pass] C0Xi[-0.999]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.9992, rho_hi 45.6, max 1.2e-12 at Pi = 0.01)
+[pass] C0Xs[-0.99]: rho_c 0.992116, rho_hi 45.6, rho(1e12) 21.2019 (ref 21.2019); max 3.3e-12 at Pi = 0.0001
+[pass] C0Xi[-0.99]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.9921, rho_hi 45.6, max 3.3e-12 at Pi = 0.0001)
+[pass] C0Xs[-0.95]: rho_c 0.959945, rho_hi 45.6, rho(1e12) 21.0311 (ref 21.0311); max 4.0e-13 at Pi = 0.0001
+[pass] C0Xi[-0.95]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.9599, rho_hi 45.6, max 4.0e-13 at Pi = 0.0001)
+[pass] C0Xs[-0.9]: rho_c 0.918174, rho_hi 45.5, rho(1e12) 20.8371 (ref 20.8371); max 1.1e-13 at Pi = 0.0001
+[pass] C0Xi[-0.9]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.9182, rho_hi 45.5, max 1.1e-13 at Pi = 0.0001)
+[pass] C0Xs[-0.7]: rho_c 0.72808, rho_hi 45.3, rho(1e12) 20.3399 (ref 20.3399); max 4.8e-13 at Pi = 0.0001
+[pass] C0Xi[-0.7]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.7281, rho_hi 45.3, max 4.8e-13 at Pi = 0.0001)
+[pass] C0Xs[-0.3]: rho_c 0.0732462, rho_hi 44.7, rho(1e12) 22.4529 (ref 22.4529); max 6.4e-13 at Pi = 0.0001
+[pass] C0Xi[-0.3]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c 0.0732, rho_hi 44.7, max 6.4e-13 at Pi = 0.0001)
+[pass] C0Xs[-0.2]: rho_c -0.284188, rho_hi 44.3, rho(1e12) 25.1420 (ref 25.1420); max 4.4e-14 at Pi = 0.01
+[pass] C0Xi[-0.2]: independent mpmath reference (own code, 40 digits): rho(Pi) relative in rho - rho_h at Pi = 1e-4 ... 1e12 (bar 1e-09)  (rho_c -0.2842, rho_hi 44.3, max 4.4e-14 at Pi = 0.01)
+[pass] A1[1.000]: c = -1.5, anchor rho_c = 1.0000: the chart against the independent reference (bar 1e-09)  (max 4.7e-13)
+[pass] A1[3.000]: c = -1.5, anchor rho_c = 3.0000: the chart against the independent reference (bar 1e-09)  (max 4.7e-12)
+[pass] A1[1.340]: c = -1.5, anchor rho_c = 1.3396: the chart against the independent reference (bar 1e-09)  (max 9.1e-13)
+54 checks, 0 failed, 36 s
+
+## chart_anchor.py compare REF NEW  (REF = dump of main 3a6fc45, NEW = dump of the change; 100 members + 58 user constructions)
+| class | charts | byte-identical (par, tab and every output) | raised on both with the same message | differ |
+|---|---|---|---|---|
+| `hs.KChart(c)`: defaults, pi_max = 1e12 and 400 (60 members per 20) | 60 | 54 | 6 | 0 |
+| `lin.Chart(c)` defaults | 20 | 18 | 2 | 0 |
+| `KChartRc` at #310's anchor and sizing | 20 | 20 | 0 | 0 |
+| charts as built by the users (instrument records) | 58 | 58 | 0 | 0 |
+B-series: 158 charts/constructions compared, 150 byte-identical, 8 raised on both, 0 differences
+[pass] B1,B2: par, tab, bg, rho_of_x, _solve_delta chain, jetsK, gaugeK equal byte for byte at every chart and node
+exit 0
+
+## chart_anchor.py instr_control  (on the instrumented copy of main)
+[pass] I0[lin-1.5]: the instrument counts the planted queries: all, beyond the upper end, beyond the lower end  (counted (14, 5, 5), planted (14, 5, 5))
+[pass] I0[lin-1]: the instrument counts the planted queries: all, beyond the upper end, beyond the lower end  (counted (14, 5, 5), planted (14, 5, 5))
+[pass] I0[lin-0.5]: the instrument counts the planted queries: all, beyond the upper end, beyond the lower end  (counted (14, 5, 5), planted (14, 5, 5))
+3 checks, 0 failed
+exit 0
+
+## chart_anchor.py check --only=O1  (SRC = main)
+[pass] O1[-10]: chart_short on this tree returns without an error; its rho(Pi) against the independent reference reads the C0 of #310 within a factor 2  (max 5.44e-01, quoted 5.4e-01)
+[pass] O1[-0.01]: chart_short on this tree returns without an error; its rho(Pi) against the independent reference reads the C0 of #310 within a factor 2  (max 5.27e-01, quoted 5.3e-01)
+2 checks, 0 failed, 8 s
+exit 0
+
+## chart_anchor.py report base/*.instr.jsonl
+| run | charts | queries | beyond the upper end | beyond the lower end | largest Pi / Pi_hi | most negative Pi / Pi_lo |
+|---|---|---|---|---|---|---|
+| c1all_check | 21 (21 queried) | 107003078 | 0 | 0 | 0.019 | 0.461 |
+| c1members_check | 23 (6 queried) | 326407266 | 0 | 0 | 4.54e-08 | 0.639 |
+| c1off_all | 25 (25 queried) | 227538762 | 0 | 0 | 0.00107 | 0.56 |
+| derive_horizon_basis | 1 (1 queried) | 281036 | 0 | 0 | 2.45e-26 | -0 |
+| eh_full | 3 (3 queried) | 236057935 | 0 | 0 | 2.72e-08 | 0.28 |
+| eh_march | 2 (2 queried) | 1331816 | 0 | 0 | 2.72e-08 | 0.27 |
+| evolveclassr_check | 3 (3 queried) | 32983184 | 0 | 0 | 0.00141 | 0.492 |
+| firstlaw_p2 | 2 (2 queried) | 51 | 0 | 0 | 7.27e-13 | -0 |
+| fullslice_check | 3 (2 queried) | 36324256 | 0 | 0 | 1.96e-08 | 0.688 |
+| hb_check | 2 (2 queried) | 359720738 | 0 | 0 | 4.43e-09 | 0.553 |
+| hs_check | 23 (20 queried) | 353890008 | 0 | 0 | 0.00336 | 0.798 |
+| lg_warm | 10 (10 queried) | 24346403 | 0 | 0 | 0.000161 | 0.364 |
+| linear_check | 62 (62 queried) | 197304717 | 0 | 0 | 0.0107 | 0.82 |
+| rem_warm | 1 (1 queried) | 667022759 | 0 | 0 | 1.58e-09 | 0.827 |
+| static_c1_check | 18 (18 queried) | 201440516 | 0 | 0 | 0.00107 | 0.492 |
+| total | | 2771652525 | 0 | 0 | | |
+
+## chart_anchor.py reruns RAW ...
+| run | exit base | exit new | s base | s new | log lines | equal after timings | verdict lines pass/FAIL | verdicts equal |
+|---|---|---|---|---|---|---|---|---|
+| linear_check | 0 | 0 | 333 | 326 | 33 / 33 | 33 | 18/0 | yes |
+| hs_derive | 0 | 0 | 47 | 45 | 16 / 16 | 16 | 8/0 | yes |
+| hs_check | 0 | 0 | 426 | 401 | 24 / 24 | 24 | 11/0 | yes |
+| fullslice_check | 0 | 0 | 77 | 64 | 30 / 30 | 30 | 17/0 | yes |
+| static_c1_check | 0 | 0 | 284 | 263 | 24 / 24 | 24 | 11/0 | yes |
+| c1members_check | 0 | 0 | 398 | 365 | 18 / 18 | 18 | 8/0 | yes |
+| hb_check | 0 | 0 | 360 | 329 | 19 / 19 | 19 | 9/0 | yes |
+| c1all_check | 0 | 0 | 156 | 148 | 265 / 265 | 265 | 146/0 | yes |
+| near0_check | 0 | 0 | 6 | 3 | 106 / 106 | 106 | 59/0 | yes |
+| evolveclassr_check | 0 | 0 | 86 | 81 | 15 / 15 | 15 | 7/0 | yes |
+| recount_planted | 0 | 0 | 24 | 23 | 9 / 9 | 9 | 0/0 | yes |
+| recount_yinf | 0 | 0 | 27 | 26 | 7 / 7 | 7 | 0/0 | yes |
+| c1off_all | 0 | 0 | 324 | 316 | 40 / 40 | 40 | 10/0 | yes |
+| eh_full | 1 | 1 | 235 | 219 | 43 / 43 | 43 | 7/1 | yes |
+| firstlaw_p2 | 0 | 0 | 5 | 5 | 2 / 2 | 2 | 1/0 | yes |
+| rem_warm | 0 | 0 | 634 | 602 | 4 / 4 | 4 | 0/0 | yes |
+| lg_warm | 0 | 0 | 39 | 39 | 4 / 4 | 4 | 0/0 | yes |
+
+(derive subcommands)
+| run | exit base | exit new | s base | s new | log lines | equal after timings | verdict lines pass/FAIL | verdicts equal |
+|---|---|---|---|---|---|---|---|---|
+| derive_static_c1 | 0 | 0 | 2 | 2 | 6 / 6 | 6 | 4/0 | yes |
+| derive_static_c1_members | 0 | 0 | 2 | 2 | 5 / 5 | 5 | 3/0 | yes |
+| derive_static_c1_all | 0 | 0 | 3 | 3 | 23 / 23 | 23 | 21/0 | yes |
+| derive_horizon_basis | 0 | 0 | 9 | 8 | 4 / 4 | 4 | 3/0 | yes |
+| derive_c1_off_s | 0 | 0 | 3 | 2 | 5 / 5 | 5 | 4/0 | yes |
+| derive_eh_area | 0 | 0 | 2 | 2 | 5 / 5 | 5 | 4/0 | yes |
+| derive_remainder | 0 | 0 | 27 | 28 | 4 / 4 | 4 | 3/0 | yes |
+| derive_horizon_recount | 0 | 0 | 2 | 1 | 5 / 5 | 5 | 0/0 | yes |
+
+## chart_anchor.py caches ...
+| cache (base against new) | files | byte-identical |
+|---|---|---|
+| c1off_all | 21 | 21 |
+| hb_check | 50 | 50 |
+| eh_full | 33 | 33 |
+| lg_warm | 4 | 4 |
+| rem_warm | 3 | 3 |
+
+## chart_anchor.py mutations rec r_mut_
+ok  base: fired {}
+ok  guard_off: fired {'G0': 5, 'G1': 1}
+ok  guard_hi_off: fired {'G0': 5, 'G1': 1}
+ok  guard_lo_off: fired {'G0': 5}
+ok  guard_tol: fired {'G0': 5}
+ok  chart_short: fired {'S1': 1, 'C0s': 2, 'C0i': 2}
+ok  anchor_off: fired {'S1': 1, 'B3': 1, 'R1': 1, 'E1': 1, 'C0s': 5, 'C0i': 5, 'C0Xs': 14, 'C0Xi': 14, 'A1': 2}
+ok  default_shift: fired {'B': 40, 'B3': 1}
+ok  ulp: fired {'B': 1}
+ok  c0_kappa: fired {'C0i': 5, 'C0Xi': 15}
+ok  p0_wrong: fired {'P0': 1}
+ok  instr_off: fired {'I0': 3}
+ok  old_on_new: fired {'O1': 2}
+12 of 12 mutations fire the declared set
+
+## the two comparison modes, mutated (exit 1 expected)
+| run | exit base | exit new | s base | s new | log lines | equal after timings | verdict lines pass/FAIL | verdicts equal |
+|---|---|---|---|---|---|---|---|---|
+| near0_check | 0 | 0 | 6 | 3 | 106 / 106 | 105 | 59/0 | NO |
+| c1off_all | 0 | 0 | 324 | 316 | 40 / 40 | 39 | 10/0 | NO |
+exit 1
+| cache (base against new) | files | byte-identical |
+|---|---|---|
+| c1off_all | 21 | 20 |
+exit 1
