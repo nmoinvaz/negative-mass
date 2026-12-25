@@ -2598,6 +2598,13 @@ def run_blas_check(args):
             if ("hsw", l) in ens and ("nhm", l) in ens:
                 h, n = ens[("hsw", l)], ens[("nhm", l)]
                 print(f"INFO kernels l={l}: of the {min(len(h['es']), len(n['es']))} realizations {sum(x['D'] == y['D'] for x, y in zip(h['recs'], n['recs']))} have the same D under Haswell and Nehalem; e = 0: Haswell {h['recs'][0]['D']}, Nehalem {n['recs'][0]['D']}", flush=True)
+        if ("acc", 5) in ens:
+            a = ens[("acc", 5)]
+            e0, le = a["recs"][0], np.log(a["eps"])
+            old = json.loads(open(os.path.join(d686, "mac_review", "repro_mac", "floor_l5_g1000_base_e0.jsonl")).readline())
+            same = e0["D"] == old["D"] and e0["eps_y"] == old["eps_y"] and list(e0["sines"]) == list(old["sines"])
+            print(f"INFO Accelerate (5, 1000, base, e = 0) of this issue against #686's Mac review record: {'bit-identical' if same else 'differs'} (D, eps_Y, sines); its eps_Y {e0['eps_y']:.3e} is number {1 + int(np.sum(a['eps'] < e0['eps_y']))} of {len(a['eps'])} from the smallest "
+                  f"(z of ln eps_Y {(math.log(e0['eps_y']) - le.mean()) / le.std(ddof=1):+.2f}, median {np.median(a['eps']):.3e}) and its |g| {abs(a['gaps'][0]):.2e} is number {1 + int(np.sum(np.abs(a['gaps']) < abs(a['gaps'][0])))} from the smallest", flush=True)
         groups = {k: (ens[(k, 5)], ens[(k, 6)]) for k in ("hsw", "nhm", "acc") if (k, 5) in ens and (k, 6) in ens}
         pool = {}
         if all(("hsw", l) in ens and ("nhm", l) in ens for l in (5, 6)):
