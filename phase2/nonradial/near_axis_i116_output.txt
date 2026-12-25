@@ -1,0 +1,197 @@
+# #116: the count of record per strip (zeros minus poles of D, upper half plane; the lower half mirrors it), the sliver Re s < 1e-4 not covered
+| strip | l | Im s | rung | Re s | R_s | count | from | margin / 10 E | state |
+|---|---|---|---|---|---|---|---|---|---|
+| A2 | 2 | 0.23-2.5 | r1 | 0.008-0.01 | 4783 | 0 | dense, 2 grids | 29.2 | ok |
+| A2 | 2 | 0.23-2.5 | r2 | 0.004-0.008 | 9542 | 0 | dense, 2 grids | 7.7 | ok |
+| A2 | 2 | 0.23-2.5 | r3 | 0.0016-0.004 | 23819 | 0 | dense, 2 grids | 35.5 | ok |
+| A2 | 2 | 0.23-2.5 | r4 | 0.00064-0.0016 | 59512 | 0 | dense, 1 grid | 17.4 | ok |
+| A2 | 2 | 0.23-2.5 | r5 | 0.000256-0.00064 | 148743 | 0 | dense, 1 grid | 21.6 | ok |
+| A2 | 2 | 0.23-2.5 | r6 | 0.0001-0.000256 | 380744 | 0 | dense, 1 grid | 48.3 | ok |
+| **A2** | | | | 1e-4-0.01 | | **0** | | | all six rungs counted |
+| A3 | 3 | 0.23-2.5 | r1 | 0.008-0.03 | 4783 | 0 | dense, 2 grids | 19.4 | ok |
+| A3 | 3 | 0.23-2.5 | r2 | 0.004-0.008 | 9542 | 0 | dense, 2 grids | 10.1 | ok |
+| A3 | 3 | 0.23-2.5 | r3 | 0.0016-0.004 | 23819 | 0 | dense, 2 grids | 28.6 | ok |
+| A3 | 3 | 0.23-2.5 | r4 | 0.00064-0.0016 | 59512 | 0 | dense, 2 grids | 35.9 | ok |
+| A3 | 3 | 0.23-2.5 | r5 | 0.000256-0.00064 | 148743 | 0 | dense, 2 grids (counted: 37) | 2.7 | ok |
+| A3 | 3 | 0.23-2.5 | r6 | 0.0001-0.000256 | 380744 | 0 | dense, 1 grid | 17.8 | ok |
+| **A3** | | | | 1e-4-0.03 | | **0** | | | all six rungs counted |
+| B2 | 2 | 2.5-6.0 | r1 | 0.008-0.03 | 4969 | 0 | plain | 19.5 | ok |
+| B2 | 2 | 2.5-6.0 | r2 | 0.004-0.008 | 9914 | 0 | plain | 12.0 | ok |
+| B2 | 2 | 2.5-6.0 | r3 | 0.0016-0.004 | 24749 | 0 | plain | 529.6 | ok |
+| B2 | 2 | 2.5-6.0 | r4 | 0.00064-0.0016 | 61837 | 0 | plain | 67.2 | ok |
+| B2 | 2 | 2.5-6.0 | r5 | 0.000256-0.00064 | 154555 | 0 | plain | 353.9 | ok |
+| B2 | 2 | 2.5-6.0 | r6 | 0.0001-0.000256 | 395624 | 0 | plain | 225.3 | ok |
+| **B2** | | | | 1e-4-0.03 | | **0** | | | all six rungs counted |
+| B3 | 3 | 2.5-6.0 | r1 | 0.008-0.03 | 4969 | 0 | plain | 26.2 | ok |
+| B3 | 3 | 2.5-6.0 | r2 | 0.004-0.008 | 9914 | 0 | plain | 1.1 | ok |
+| B3 | 3 | 2.5-6.0 | r3 | 0.0016-0.004 | 24749 | 0 | plain | 436.7 | ok |
+| B3 | 3 | 2.5-6.0 | r4 | 0.00064-0.0016 | 61837 | 0 | plain | 239.1 | ok |
+| B3 | 3 | 2.5-6.0 | r5 | 0.000256-0.00064 | 154555 | 0 | plain | 354.6 | ok |
+| B3 | 3 | 2.5-6.0 | r6 | 0.0001-0.000256 | 395624 | 0 | plain | 167.1 | ok |
+| **B3** | | | | 1e-4-0.03 | | **0** | | | all six rungs counted |
+
+| strip | plain count wall (h) | dense recount wall (h) | both |
+|---|---|---|---|
+| A2 | 9.3 | 64.1 | 73.4 |
+| A3 | 7.1 | 78.1 | 85.2 |
+| B2 | 13.3 | 0.0 | 13.3 |
+| B3 | 13.6 | 0.0 | 13.6 |
+| **all** | 43.2 | 142.2 | **185.4** |
+
+| box | x0 | x1 | left (turns, stored plain) | right (plain) | left (dense) | right (dense) |
+|---|---|---|---|---|---|---|
+| A2_r1 | 0.008 | 0.01 | -0.9363 | -0.9193 | -0.9363 | -0.9193 |
+| A2_r2 | 0.004 | 0.008 | -1.0008 | -0.9489 | -1.0008 | -0.9489 |
+| A2_r3 | 0.0016 | 0.004 | -1.0635 | -1.0193 | -1.0635 | -1.0193 |
+| A2_r4 | 0.00064 | 0.0016 | -1.1038 | -1.0837 | -1.1038 | -1.0837 |
+| A2_r5 | 0.000256 | 0.00064 | -1.1332 | -1.1247 | -1.1332 | -1.1247 |
+| A2_r6 | 0.0001 | 0.000256 |  |  | -1.1585 | -1.1549 |
+| A3_r1 | 0.008 | 0.03 | -1.4543 | -1.3520 | -1.4543 | -1.3520 |
+| A3_r2 | 0.004 | 0.008 | -1.5417 | -1.4668 | -1.5417 | -1.4668 |
+| A3_r3 | 0.0016 | 0.004 | -1.6218 | -1.5601 | -1.6218 | -1.5601 |
+| A3_r4 | 0.00064 | 0.0016 | -0.6695 | -1.6419 | -1.6695 | -1.6419 |
+| A3_r5 | 0.000256 | 0.00064 | -0.7019 | -0.6904 | -1.7019 | -1.6904 |
+| A3_r6 | 0.0001 | 0.000256 |  |  | -1.7285 | -1.7237 |
+| B2_r1 | 0.008 | 0.03 | -0.5363 | -0.5403 |  |  |
+| B2_r2 | 0.004 | 0.008 | -0.5579 | -0.5586 |  |  |
+| B2_r3 | 0.0016 | 0.004 | -0.5870 | -0.5874 |  |  |
+| B2_r4 | 0.00064 | 0.0016 | -0.6164 | -0.6165 |  |  |
+| B2_r5 | 0.000256 | 0.00064 | -0.6459 | -0.6460 |  |  |
+| B2_r6 | 0.0001 | 0.000256 | -0.6762 | -0.6763 |  |  |
+| B3_r1 | 0.008 | 0.03 | -0.5408 | -0.5458 |  |  |
+| B3_r2 | 0.004 | 0.008 | -0.5622 | -0.5630 |  |  |
+| B3_r3 | 0.0016 | 0.004 | -0.5912 | -0.5917 |  |  |
+| B3_r4 | 0.00064 | 0.0016 | -0.6205 | -0.6207 |  |  |
+| B3_r5 | 0.000256 | 0.00064 | -0.6500 | -0.6501 |  |  |
+| B3_r6 | 0.0001 | 0.000256 | -0.6804 | -0.6804 |  |  |
+EDGE plain A2: ok
+EDGE plain A3: FAIL E2 x 0.00064 -> 0.0016: total -0.6800 -> -1.6318
+EDGE plain B2: ok
+EDGE plain B3: ok
+EDGE dense A2: ok
+EDGE dense A3: ok
+EDGE dense B2: ok
+EDGE dense B3: ok
+
+# #116 part 2: dense recount of the strip boxes (slabs with a dense window at each branch point), f64, --guard=all, plant (s - s0) in every slab
+| box | l | R_s | plain winding | dense winding (grids) | slab windings (first grid) | max step | margin by grid | E | margin / 10 E (counted grids) | evaluations | wall (h, all runs) | checks (EDGE: the whole strip's totals now) | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A2_r1 | 2 | 4783.1 | -0.0000 | 24: -0.0000, 37: -0.0000 | [0.0, -0.0, -0.0, -0.0] | 0.40 | 24: 6.23e-03, 37: 3.48e-03 | 1.19e-05 | 29.2 | 1361 | 0.59 | DCOUNT=ok DAGREE=ok DMARGIN=ok DSETUP=ok EDGE=ok | OK |
+| A2_r2 | 2 | 9542.1 | -0.0000 | 24: +0.0000, 37: -0.0000 | [-0.0, -0.0, 0.0, 0.0] | 0.39 | 24: 4.80e-03, 37: 1.84e-03 | 2.40e-05 | 7.7 | 1325 | 1.15 | DCOUNT=ok DAGREE=ok DMARGIN=ok DSETUP=ok EDGE=ok | OK |
+| A2_r3 | 2 | 23819.1 | -0.0000 | 24: -0.0000, 37: +0.0000 | [-0.0, -0.0, 0.0, 0.0] | 0.40 | 24: 1.26e-03, 37: 1.10e-03 | 3.10e-06 | 35.5 | 1361 | 2.88 | DCOUNT=ok DAGREE=ok DMARGIN=ok DSETUP=ok EDGE=ok | OK |
+| A2_r4 | 2 | 59511.6 | +0.0000 | 24: -0.0000 | [-0.0, -0.0, -0.0, -0.0] | 0.39 | 24: 5.40e-04 | 3.10e-06 | 17.4 | 805 | 4.28 | DCOUNT=ok DAGREE=n/a DMARGIN=ok DSETUP=ok EDGE=ok | OK |
+| A2_r5 | 2 | 148742.8 | +0.0000 | 24: +0.0000 | [0.0, 0.0, 0.0, -0.0, -0.0] | 0.39 | 24: 6.71e-04 | 3.10e-06 | 21.6 | 986 | 13.55 | DCOUNT=ok DAGREE=n/a DMARGIN=ok DSETUP=ok EDGE=ok | OK |
+| A2_r6 | 2 | 380744.0 |  | 24: +0.0000 | [-0.0, 0.0, 0.0, 0.0, 0.0] | 0.40 | 24: 1.50e-03 | 3.10e-06 | 48.3 | 1122 | 41.65 | DCOUNT=ok DAGREE=n/a DMARGIN=ok DSETUP=ok EDGE=ok | OK |
+| A3_r1 | 3 | 4783.1 | +0.0000 | 24: +0.0000, 37: -0.0000 | [-0.0, -0.0, 0.0, 0.0] | 0.39 | 24: 2.31e-03, 37: 9.15e-03 | 1.19e-05 | 19.4 | 1285 | 0.55 | DCOUNT=ok DAGREE=ok DMARGIN=ok DSETUP=ok EDGE=ok | OK |
+| A3_r2 | 3 | 9542.1 | +0.0000 | 24: +0.0000, 37: -0.0000 | [0.0, 0.0, -0.0, 0.0] | 0.40 | 24: 2.42e-03, 37: 5.41e-03 | 2.40e-05 | 10.1 | 1346 | 1.14 | DCOUNT=ok DAGREE=ok DMARGIN=ok DSETUP=ok EDGE=ok | OK |
+| A3_r3 | 3 | 23819.1 | +0.0000 | 24: -0.0000, 37: +0.0000 | [-0.0, -0.0, 0.0, 0.0] | 0.39 | 24: 8.86e-04, 37: 1.25e-03 | 3.10e-06 | 28.6 | 1387 | 2.94 | DCOUNT=ok DAGREE=ok DMARGIN=ok DSETUP=ok EDGE=ok | OK |
+| A3_r4 | 3 | 59511.6 | -1.0000 | 24: -0.0000, 37: +0.0000 | [-0.0, -0.0, -0.0, 0.0] | 0.40 | 24: 1.30e-03, 37: 1.11e-03 | 3.10e-06 | 35.9 | 1473 | 7.84 | DCOUNT=ok DAGREE=ok DMARGIN=ok DSETUP=ok EDGE=ok | OK |
+| A3_r5 | 3 | 148742.8 | -0.0000 | 24: +0.0000, 37: -0.0000 | [0.0, -0.0, 0.0, 0.0, 0.0] | 0.40 | 24: 1.28e-06, 37: 8.46e-05 | 3.10e-06 | 2.7 | 1696 | 23.56 | DCOUNT=ok DAGREE=ok DMARGIN=ok DSETUP=ok EDGE=ok | OK |
+| A3_r6 | 3 | 380744.0 |  | 24: -0.0000 | [0.0, -0.0, 0.0, -0.0, -0.0] | 0.40 | 24: 5.51e-04 | 3.10e-06 | 17.8 | 1126 | 42.10 | DCOUNT=ok DAGREE=n/a DMARGIN=ok DSETUP=ok EDGE=ok | OK |
+
+# #116: the near-axis strips counted with the crate's complex lane (f64), --guard=all, upper boxes, plant (s - s0)
+| box | star | l | region | R_s | winding | expected | plant diff | max step | min abs D | margin | margin with plant | E | margin / 10 E | evaluations | wall (h) | checks | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| mini_a | mini | 2 | Re [-0.0002, 0.1], Im [0.09, 0.125] | 227.2 | +1.0000 | 1 | +1.0000 | 0.40 | 8.33e-04 | 4.66e-03 | 2.04e-03 | 3.10e-06 | 65.7 | 142 | 0.00 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| mini_b | mini | 2 | Re [-0.0002, 0.1], Im [0.09, 0.14] | 375.8 | +3.0000 | 3 | +1.0000 | 0.40 | 5.13e-05 | 3.28e-03 | 2.21e-03 | 3.10e-06 | 71.4 | 250 | 0.01 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| mini_c | mini | 2 | Re [-0.0002, 0.1], Im [0.1225, 0.14] | 375.8 | +2.0000 | 2 | +1.0000 | 0.40 | 5.18e-05 | 3.28e-03 | 3.28e-03 | 3.10e-06 | 105.9 | 216 | 0.01 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| mini_d | mini | 2 | Re [-0.0002, 0.1], Im [0.1225, 0.1285] | 244.5 | +0.0000 | 0 | +1.0000 | 0.37 | 7.98e-04 | 4.99e-03 | 6.85e-04 | 3.10e-06 | 22.1 | 120 | 0.00 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| mini_z2 | mini | 2 | Re [-0.0002, 0.1], Im [0.1285, 0.1345] | 289.8 | +1.0000 | 1 | +1.0000 | 0.39 | 5.14e-05 | 5.16e-03 | 5.08e-03 | 3.10e-06 | 163.8 | 150 | 0.00 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| mini_z3 | mini | 2 | Re [-0.0002, 0.1], Im [0.1345, 0.139] | 353.7 | +1.0000 | 1 | +1.0000 | 0.38 | 1.44e-04 | 8.50e-03 | 3.15e-03 | 3.10e-06 | 101.6 | 170 | 0.01 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| mini_z4 | mini | 2 | Re [-0.0002, 0.1], Im [0.139, 0.1412] | 409.8 | +1.0000 | 1 | +1.0000 | 0.39 | 1.18e-04 | 7.79e-04 | 5.16e-04 | 3.10e-06 | 16.6 | 200 | 0.01 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| mini_all4 | mini | 2 | Re [-0.0002, 0.1], Im [0.09, 0.1412] | 409.8 | +4.0000 | 4 | +1.0000 | 0.38 | 5.13e-05 | 7.79e-04 | 7.79e-04 | 3.10e-06 | 25.1 | 276 | 0.01 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| mini_z5 | mini | 2 | Re [-0.0002, 0.1], Im [0.1412, 0.1428] | 476.5 | +1.0000 | 1 | +1.0000 | 0.40 | 1.72e-04 | 9.93e-04 | 9.93e-04 | 3.10e-06 | 32.0 | 228 | 0.01 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| mini_z6 | mini | 2 | Re [-0.0002, 0.1], Im [0.1428, 0.1438] | 542.2 | +1.0000 | 1 | +1.0000 | 0.39 | 2.56e-04 | 5.32e-03 | 3.37e-03 | 3.10e-06 | 108.6 | 266 | 0.01 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| mini_all6 | mini | 2 | Re [-0.0002, 0.1], Im [0.09, 0.1438] | 542.2 | +6.0000 | 6 | +1.0000 | 0.39 | 5.14e-05 | 5.05e-03 | 6.86e-04 | 3.10e-06 | 22.1 | 372 | 0.02 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| c188_short | campaign | 2 | Re [0.03, 0.034], Im [1.1, 1.3] | 1189.9 | -0.0000 | None | +1.0000 | 0.03 | 3.14e-03 | 1.00e-01 | 6.07e-02 | 3.10e-06 | 1958.1 | 120 | 0.02 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| A2_r1 | campaign | 2 | Re [0.008, 0.01], Im [0.23, 2.5] | 4783.1 | -0.0000 | None | +1.0000 | 0.40 | 4.76e-04 | 1.52e-03 | 9.83e-04 | 1.19e-05 | 8.3 | 272 | 0.11 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| A2_r2 | campaign | 2 | Re [0.004, 0.008], Im [0.23, 2.5] | 9542.1 | -0.0000 | None | +1.0000 | 0.38 | 3.73e-04 | 5.14e-04 | 5.14e-04 | 2.40e-05 | 2.1 | 296 | 0.29 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| A2_r3 | campaign | 2 | Re [0.0016, 0.004], Im [0.23, 2.5] | 23819.1 | -0.0000 | None | +1.0000 | 0.39 | 3.15e-04 | 1.52e-03 | 1.52e-03 | 3.10e-06 | 49.1 | 318 | 0.76 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| A2_r4 | campaign | 2 | Re [0.00064, 0.0016], Im [0.23, 2.5] | 59511.6 | +0.0000 | None | +1.0000 | 0.40 | 2.94e-04 | 1.20e-03 | 1.20e-03 | 3.10e-06 | 38.6 | 356 | 2.22 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| A2_r5 | campaign | 2 | Re [0.000256, 0.00064], Im [0.23, 2.5] | 148742.8 | +0.0000 | None | +1.0000 | 0.40 | 2.85e-04 | 5.56e-04 | 5.56e-04 | 3.10e-06 | 17.9 | 442 | 5.90 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| A2_r6 | campaign | 2 | Re [0.0001, 0.000256], Im [0.23, 2.5] | | | | | | | | | | | | | | no plain count, dense recount only (`near_axis_dense_i116.py --dcollect` decides) |
+| A3_r1 | campaign | 3 | Re [0.008, 0.03], Im [0.23, 2.5] | 4783.1 | +0.0000 | None | +1.0000 | 0.39 | 1.09e-03 | 5.11e-03 | 2.75e-03 | 1.19e-05 | 23.1 | 248 | 0.11 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| A3_r2 | campaign | 3 | Re [0.004, 0.008], Im [0.23, 2.5] | 9542.1 | +0.0000 | None | +1.0000 | 0.40 | 7.65e-04 | 2.77e-03 | 2.77e-03 | 2.40e-05 | 11.5 | 274 | 0.27 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| A3_r3 | campaign | 3 | Re [0.0016, 0.004], Im [0.23, 2.5] | 23819.1 | +0.0000 | None | +1.0000 | 0.40 | 7.65e-04 | 1.53e-03 | 1.53e-03 | 3.10e-06 | 49.2 | 312 | 0.74 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| A3_r4 | campaign | 3 | Re [0.00064, 0.0016], Im [0.23, 2.5] | 59511.6 | -1.0000 | None | +1.0000 | 0.39 | 5.14e-04 | 6.02e-03 | 5.43e-03 | 3.10e-06 | 175.1 | 296 | 1.83 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| A3_r5 | campaign | 3 | Re [0.000256, 0.00064], Im [0.23, 2.5] | 148742.8 | -0.0000 | None | +1.0000 | 0.39 | 4.88e-04 | 1.86e-03 | 1.86e-03 | 3.10e-06 | 60.1 | 310 | 4.14 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| A3_r6 | campaign | 3 | Re [0.0001, 0.000256], Im [0.23, 2.5] | | | | | | | | | | | | | | no plain count, dense recount only (`near_axis_dense_i116.py --dcollect` decides) |
+| B2_r1 | campaign | 2 | Re [0.008, 0.03], Im [2.5, 6.0] | 4969.1 | +0.0000 | None | +1.0000 | 0.35 | 5.46e-05 | 1.47e-02 | 2.32e-03 | 1.19e-05 | 19.5 | 134 | 0.09 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| B2_r2 | campaign | 2 | Re [0.004, 0.008], Im [2.5, 6.0] | 9914.1 | +0.0000 | None | +1.0000 | 0.36 | 4.39e-05 | 2.81e-02 | 2.88e-03 | 2.40e-05 | 12.0 | 148 | 0.17 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| B2_r3 | campaign | 2 | Re [0.0016, 0.004], Im [2.5, 6.0] | 24749.1 | +0.0000 | None | +1.0000 | 0.38 | 3.76e-05 | 2.13e-02 | 1.64e-02 | 3.10e-06 | 529.6 | 146 | 0.48 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| B2_r4 | campaign | 2 | Re [0.00064, 0.0016], Im [2.5, 6.0] | 61836.5 | -0.0000 | None | +1.0000 | 0.40 | 3.52e-05 | 3.06e-03 | 2.08e-03 | 3.10e-06 | 67.2 | 160 | 1.34 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| B2_r5 | campaign | 2 | Re [0.000256, 0.00064], Im [2.5, 6.0] | 154555.2 | +0.0000 | None | +1.0000 | 0.37 | 3.43e-05 | 1.53e-02 | 1.10e-02 | 3.10e-06 | 353.9 | 168 | 2.99 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| B2_r6 | campaign | 2 | Re [0.0001, 0.000256], Im [2.5, 6.0] | 395623.7 | -0.0000 | None | +1.0000 | 0.39 | 3.39e-05 | 1.33e-02 | 6.99e-03 | 3.10e-06 | 225.3 | 164 | 8.21 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| B3_r1 | campaign | 3 | Re [0.008, 0.03], Im [2.5, 6.0] | 4969.1 | +0.0000 | None | +1.0000 | 0.39 | 1.37e-04 | 9.72e-03 | 3.13e-03 | 1.19e-05 | 26.2 | 136 | 0.09 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| B3_r2 | campaign | 3 | Re [0.004, 0.008], Im [2.5, 6.0] | 9914.1 | -0.0000 | None | +1.0000 | 0.40 | 1.09e-04 | 2.69e-04 | 2.69e-04 | 2.40e-05 | 1.1 | 152 | 0.17 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| B3_r3 | campaign | 3 | Re [0.0016, 0.004], Im [2.5, 6.0] | 24749.1 | +0.0000 | None | +1.0000 | 0.37 | 9.36e-05 | 1.79e-02 | 1.35e-02 | 3.10e-06 | 436.7 | 150 | 0.46 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| B3_r4 | campaign | 3 | Re [0.00064, 0.0016], Im [2.5, 6.0] | 61836.5 | +0.0000 | None | +1.0000 | 0.39 | 8.75e-05 | 7.41e-03 | 7.41e-03 | 3.10e-06 | 239.1 | 164 | 1.18 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| B3_r5 | campaign | 3 | Re [0.000256, 0.00064], Im [2.5, 6.0] | 154555.2 | -0.0000 | None | +1.0000 | 0.38 | 8.52e-05 | 1.10e-02 | 1.10e-02 | 3.10e-06 | 354.6 | 168 | 3.09 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+| B3_r6 | campaign | 3 | Re [0.0001, 0.000256], Im [2.5, 6.0] | 395623.7 | +0.0000 | None | +1.0000 | 0.39 | 8.42e-05 | 5.43e-03 | 5.18e-03 | 3.10e-06 | 167.1 | 164 | 8.58 | INPUT=ok COUNT=ok SETUP=ok MARGIN=ok | OK |
+
+| box | f64 winding | dd winding | f64 plant diff | dd plant diff | f64 margin | dd margin | dd evaluations | dd wall (h) | counts equal |
+|---|---|---|---|---|---|---|---|---|---|
+| mini_z4 | +1.0000 | +1.0000 | +1.0000 | +1.0000 | 7.79e-04 | 7.79e-04 | 200 | 0.07 | yes |
+| mini_all4 | +4.0000 | +4.0000 | +1.0000 | +1.0000 | 7.79e-04 | 7.79e-04 | 276 | 0.09 | yes |
+| mini_z5 | +1.0000 | +1.0000 | +1.0000 | +1.0000 | 9.93e-04 | 9.93e-04 | 228 | 0.09 | yes |
+| mini_z6 | +1.0000 | +1.0000 | +1.0000 | +1.0000 | 5.32e-03 | 5.32e-03 | 266 | 0.11 | yes |
+| mini_all6 | +6.0000 | +6.0000 | +1.0000 | +1.0000 | 5.05e-03 | 5.05e-03 | 372 | 0.16 | yes |
+| c188_short | -0.0000 | -0.0000 | +1.0000 | +1.0000 | 1.00e-01 | 1.00e-01 | 120 | 0.17 | yes |
+
+| comparison | l | Re s | Im s | abs D (crate) | phase difference (rad) | modulus difference | scipy wall (s) | crate wall (s) |
+|---|---|---|---|---|---|---|---|---|
+| c116_10000_e12 (R_s 10000, rtol 1e-12) | 2 | 0.0048 | 3.0 | 2.839e-04 | 2.77e-09 | 1.57e-10 | 1329 | 3.3 |
+| c116_10000_e12 (R_s 10000, rtol 1e-12) | 3 | 0.0058 | 2.2 | 2.554e-03 | 2.87e-09 | 8.11e-12 | 944 | 3.3 |
+| c274_10000 (R_s 10000, rtol 1e-08) | 2 | 0.0042 | 0.5 | 4.421e-03 | 1.08e-06 | 2.77e-10 | 138 | 3.2 |
+| c274_10000 (R_s 10000, rtol 1e-08) | 2 | 0.0048 | 3.0 | 2.839e-04 | 2.27e-05 | 3.56e-08 | 448 | 3.2 |
+| c274_10000 (R_s 10000, rtol 1e-08) | 2 | 0.0055 | 1.2 | 2.723e-03 | 1.52e-05 | 1.75e-08 | 197 | 3.2 |
+| c274_10000 (R_s 10000, rtol 1e-08) | 2 | 0.006 | 5.0 | 2.744e-04 | 2.04e-05 | 2.28e-07 | 800 | 4.8 |
+| c274_10000 (R_s 10000, rtol 1e-08) | 2 | 0.007 | 1.9 | 2.419e-03 | 1.86e-05 | 1.38e-08 | 311 | 3.2 |
+| c274_10000 (R_s 10000, rtol 1e-08) | 3 | 0.0042 | 0.8 | 1.385e-02 | 1.04e-05 | 2.75e-09 | 142 | 3.2 |
+| c274_10000 (R_s 10000, rtol 1e-08) | 3 | 0.005 | 4.0 | 3.070e-04 | 2.09e-05 | 6.48e-08 | 593 | 3.9 |
+| c274_10000 (R_s 10000, rtol 1e-08) | 3 | 0.0058 | 2.2 | 2.554e-03 | 2.40e-05 | 2.37e-09 | 362 | 3.2 |
+| c274_5000 (R_s 5000, rtol 1e-08) | 2 | 0.0082 | 0.5 | 5.295e-03 | 4.88e-07 | 2.10e-10 | 70 | 1.6 |
+| c274_5000 (R_s 5000, rtol 1e-08) | 2 | 0.0095 | 1.2 | 3.125e-03 | 7.72e-06 | 1.64e-08 | 98 | 1.6 |
+| c274_5000 (R_s 5000, rtol 1e-08) | 2 | 0.01 | 3.0 | 3.755e-04 | 1.15e-05 | 3.35e-08 | 224 | 1.6 |
+| c274_5000 (R_s 5000, rtol 1e-08) | 2 | 0.015 | 1.9 | 2.207e-03 | 9.12e-06 | 9.78e-09 | 156 | 1.6 |
+| c274_5000 (R_s 5000, rtol 1e-08) | 2 | 0.02 | 5.0 | 3.252e-04 | 1.05e-05 | 7.78e-08 | 361 | 2.5 |
+| c274_5000 (R_s 5000, rtol 1e-08) | 3 | 0.0082 | 0.8 | 1.604e-02 | 5.15e-06 | 2.91e-09 | 69 | 1.6 |
+| c274_5000 (R_s 5000, rtol 1e-08) | 3 | 0.012 | 2.2 | 3.262e-03 | 1.19e-05 | 3.45e-09 | 181 | 1.6 |
+| c274_5000 (R_s 5000, rtol 1e-08) | 3 | 0.02 | 4.0 | 5.829e-04 | 1.05e-05 | 4.71e-08 | 287 | 2.0 |
+
+cmp c116_10000_e12: AGREE, largest phase 2.866e-09, modulus 1.574e-10
+cmp c274_10000: AGREE, largest phase 2.398e-05, modulus 2.280e-07
+cmp c274_5000: AGREE, largest phase 1.192e-05, modulus 7.778e-08
+cmp c274_5000 mutate conj_s: DISAGREE, largest phase 3.104e+00, modulus 7.778e-08; control fired
+cmp c274_5000 mutate jsign: DISAGREE, largest phase 3.082e+00, modulus 6.200e-01; control fired
+
+mirror : 9 points, 0 outside 1e-12
+mirror noconj: 9 points, 9 outside 1e-12
+c188 record: scipy winding -0.0000 plant +1.0000 margin 1.00e-01 (100 points); f64: winding -0.0000 plant +1.0000 margin 6.07e-02 phase max 2.29e-10 median 2.18e-10 modulus max 3.91e-12 (100 common); dd: winding -0.0000 plant +1.0000 margin 6.07e-02 phase max 2.29e-10 median 2.18e-10 modulus max 3.91e-12 (100 common); verdict OK
+c188 cmp_conj: scipy winding -0.0000 plant +1.0000 margin 1.00e-01 (100 points); f64: winding -0.0000 plant +1.0000 margin 6.07e-02 phase max 1.63e+00 median 1.32e+00 modulus max 3.91e-12 (100 common); dd: winding -0.0000 plant +1.0000 margin 6.07e-02 phase max 1.63e+00 median 1.32e+00 modulus max 3.91e-12 (100 common); verdict REPORT PHASE
+| control | boxes fired | not fired | n/a | checks that failed (boxes) |
+|---|---|---|---|---|
+| `reverse` | 4 of 4 | none | 0 | COUNT 4 |
+| `wrongdouble` | 4 of 4 | none | 0 | COUNT 4 |
+| `misplant` | 4 of 4 | none | 0 | COUNT 4 |
+| `onesided` | 0 of 0 | none | 3 | n/a |
+| `jsign` | 4 of 4 | none | 0 | MARGIN 4 |
+| `star_eps` | 4 of 4 | none | 0 | MARGIN 4 |
+| `rs_shift` | 4 of 4 | none | 0 | MARGIN 4 |
+| `strip_off` | 4 of 4 | none | 0 | MARGIN 4 |
+| `conj_s` | 4 of 4 | none | 0 | COUNT 2, MARGIN 4 |
+| `kmin_shift` | 4 of 4 | none | 0 | INPUT 4 |
+
+RESULT: 36 of 36 boxes OK
+
+alias outside: truth 0, plain 10 segments -0.0000, 40 segments +1.0000 (max step 0.38), dense 24: +0.0000, 37: -0.0000
+alias inside: truth 2, plain 10 segments -0.0000, 40 segments +2.0000 (max step 0.40), dense 24: +2.0000, 37: +2.0000
+alias: the plain counter is fooled (blind spot reproduced)
+alias control PASS
+
+ok   both grids meet the margin: checks {'DCOUNT': True, 'DAGREE': True, 'DMARGIN': True}, counted grids ['24', '37']
+ok   grid 24 under margin, grid 37 meets it and agrees: checks {'DCOUNT': True, 'DAGREE': True, 'DMARGIN': True}, counted grids ['37']
+ok   both grids under margin: checks {'DCOUNT': True, 'DAGREE': True, 'DMARGIN': False}, counted grids []
+ok   one grid under margin, the other disagrees: checks {'DCOUNT': True, 'DAGREE': False, 'DMARGIN': True}, counted grids ['37']
+ok   one grid only, under margin: checks {'DCOUNT': True, 'DAGREE': None, 'DMARGIN': False}, counted grids []
+ok   one grid only, total 0.3: checks {'DCOUNT': False, 'DAGREE': None, 'DMARGIN': True}, counted grids ['24']

@@ -630,10 +630,13 @@ evaluator's phase error now shows it in its own line. `collect_i5.py` and `colle
 - Re s below the lower edges for 0.23 < |Im s| ≤ 2.5. For l = 2 that is 0 < Re s < 0.01 (the near-axis box n1 reaches
   10⁻⁴ only below Im s = 0.23), for l = 3 it is 0 < Re s < 0.03. R_s grows as 1/Re s (3831 at 0.01), and so does the
   cost of a box, which took 3.7 h at 0.01. A mode that close to marginal is neither shown nor excluded by these counts.
-- The strip Re s < 0.03 for 2.5 < |Im s|, and the strip Re s < 0.1 for |Im s| > 6.
+  *Update 2026-12-24 (#116): counted from Re s = 10⁻⁴, zero zeros minus poles in all four strips; see "Near the imaginary
+  axis (#116)" below.*
+- The strip Re s < 0.03 for 2.5 < |Im s|, and the strip Re s < 0.1 for |Im s| > 6. *Update 2026-12-24 (#116): the strip
+  is counted from Re s = 10⁻⁴ up to |Im s| = 6, 0 for l = 2 and 3; above |Im s| = 6 it stays open.*
 - Re s ∈ [0.1, 2] above |Im s| = 20 (l = 2) and 10 (l = 3), Re s ∈ [2, 5] above |Im s| = 10, and Re s > 5 (#117's
   edges).
-- The sliver |Im s| < 0.01 left of Re s = 10⁻⁴.
+- The sliver |Im s| < 0.01 left of Re s = 10⁻⁴. *(#116's strips also stop at Re s = 10⁻⁴; its sliver 0 < Re s < 10⁻⁴ is open.)*
 - Poles of D. Every count is zeros minus poles. §5.3 (#121, and #123 for `n3_l2` and `n3_l3`) excludes the Zerilli
   column's poles in every box. §5.5 (#122) checks D's other factors one by one; its test that arg D is harmonic fails at
   Re s ≥ 0.1 (#129).
@@ -644,6 +647,111 @@ Status: numerical evidence, conditional on the Zerilli column being D's only pol
 continued solution by up to 8.9×10⁻⁵ (§5.3, #123); §5.5 (#122) finds `zerilli_q` the non-harmonic factor there, and with
 the continued column the windings stay 0. Every count here used guard 1. §5.4 (#126) recounts each with `--guard=all`,
 and none changes; a 2π lost inside a step whose two halves agree is excluded by neither guard.
+
+#### Near the imaginary axis (#116)
+
+**Update 2026-12-24.** Status: numerical evidence, conditional on the Zerilli column being D's only pole source (§5.3,
+§5.5). The count of zeros minus poles of D is 0 in each of the four strips next to the cut, from Re s = 10⁻⁴ to the
+strip's upper edge, for the upper half plane (D(s̄) = conj D(s), so the lower half mirrors it). The Zerilli column has
+no zero in any of them (runs 130–133, §5.3's `zerilli_zeros.py --axis`), so D has no zero there.
+
+| strip | l | Im s | Re s | rungs | count | thinnest rung: margin / 10 E |
+|---|---|---|---|---|---|---|
+| A2 | 2 | 0.23 to 2.5 | 10⁻⁴ to 0.01 | 6 | 0 | 7.7 (rung 2) |
+| A3 | 3 | 0.23 to 2.5 | 10⁻⁴ to 0.03 | 6 | 0 | 2.7 (rung 5, grid 37) |
+| B2 | 2 | 2.5 to 6 | 10⁻⁴ to 0.03 | 6 | 0 | 12.0 (rung 2) |
+| B3 | 3 | 2.5 to 6 | 10⁻⁴ to 0.03 | 6 | 0 | 1.1 (rung 2) |
+
+Each strip is six boxes (rungs) whose lower Re s edges are 0.008, 0.004, 0.0016, 6.4×10⁻⁴, 2.56×10⁻⁴ and 10⁻⁴, each
+rung's upper edge being the previous rung's lower edge (the first rung ends at 0.01 for A2, 0.03 for the others). R_s is
+r_m + 40/k_min of the rung, 4783 to 380744 for A and 4969 to 395624 for B, and is fixed before the run
+(`near_axis_i116.py --list`). `near_axis_i116_output.txt` has every rung: R_s, count, margin / 10 E and what the count
+came from. A rung's count counts when the smallest margin of its grid is at least 10 E; E is the largest of 3.1×10⁻⁶
+rad, the f64–dd difference, the Zerilli start error ×3 and the crate–scipy difference where measured (§ below).
+
+**Method.** The complex lane of #188's crate (`taylor_polar`, feature `complex`, f64 and dd), the counter
+`count_winding` with `--guard=all`, a plant (s − s₀) inside every box, upper boxes only. The crate integrates the
+principal sheet of k±, so a strip is counted only down to Re s = 10⁻⁴. The rest, 0 < Re s < 10⁻⁴, would need the
+continuation of D across the cut onto the second sheet, which is not done. Script: `near_axis_i116.py` (boxes, controls,
+collector) and `near_axis_dense_i116.py` (dense recount, edge check, summary), design in `near_axis_i116.md`. Every
+quoted number below is in `near_axis_i116_output.txt`, regenerated from the raw folder by
+
+    cd phase2/nonradial
+    { python near_axis_dense_i116.py --raw=../../../negative-mass-raw --summary; echo
+      python near_axis_dense_i116.py --raw=../../../negative-mass-raw --edges; echo
+      python near_axis_dense_i116.py --raw=../../../negative-mass-raw --dcollect; echo
+      python near_axis_i116.py --raw=../../../negative-mass-raw --collect; echo
+      python near_axis_dense_i116.py --raw=../../../negative-mass-raw --alias; echo
+      python near_axis_dense_i116.py --raw=../../../negative-mass-raw --rules; } > near_axis_i116_output.txt
+
+(all six exit 0; `--collect` ends "RESULT: 36 of 36 boxes OK").
+
+**A blind spot found on the way (A3_r4, A3_r5).** Around each branch point of k± on Re s = 0 (Im s = 1 − ω = 0.2397 for
+k₋, 1 + ω = 1.7603 for k₊) the phase of D turns by −2π over u/x ∈ [−8, +1.5], a width of about 7.5 x on the line Re s =
+x. At x ≤ 6.4×10⁻⁴ the counter's first steps (0.23 in Im s) are wider than that. `count_winding` bisects a step whose
+phase changes by more than 0.4 rad and `--guard=all` tests each midpoint, but a turn inside one step whose two halves
+agree passes both. The plain count of A3_r4 returned −1, and A3_r5 lost the turn on both edges and cancelled by
+accident. So every box with a branch point in it (the A strips; B has none) was counted again with the box cut in Im s
+at the ends of a window [y_b − 8 x₁, y_b + 4 x₁] around each branch point, each slab a closed contour with its own
+plant, the window slabs on 24 and then 37 segments; the slabs' windings add. The count of record of every A rung is that
+dense recount (A2_r1 to r3 and A3_r1 to r4 on two grids; A2_r4 to r6 and A3_r6 on one grid; A3_r5 on two, counted on
+grid 37). The plain counts of the A rungs are in the output file's `--collect` table, and the plain A3_r4 (−1) and A3_r5
+are the record of the lost turn, not counts. A new check, EDGE, compares the phase totals of the vertical edges in
+turns: a shared edge of two rungs must agree to 0.1 turns and neighbouring x of one strip must change by under 0.25
+turns. It fails for plain A3 (x 6.4×10⁻⁴ → 0.0016, −0.68 → −1.63 turns) and passes for the dense A boxes and for B
+(shared-edge agreement within 0.031 turns). The two thresholds were set after A3_r4 showed the symptom, so EDGE is a
+safeguard added after the data, not a test planned before it. The slab windings and EDGE do not exclude a *pair* of lost
+turns that cancel, or a feature narrower than the steps elsewhere on an edge.
+
+**A grid under its margin (A3_r5).** Grid 24 of A3_r5 had a smallest margin of 1.28×10⁻⁶ rad against 10 E = 3.1×10⁻⁵ and
+is reported and not counted; grid 37 has 8.46×10⁻⁵ (2.7 × 10 E) and counted. Both grids gave total 0 (they must agree,
+and do). The rule (design note, addendum 2026-12-23): a grid under 10 E is reported and does not count, a box counts
+when at least one grid meets 10 E and passes DCOUNT, and the totals of all completed grids must be integers that agree.
+Planted control `--rules` (six synthetic grid sets) exits 0 and `--rules --mutate=ignorethin` exits 1.
+
+**Controls (acceptance 1).**
+
+- Mini BS I (ε = +1, ω = 0.853087, l = 2), same code path, boxes straddling Re s = 0 and a plant at Re s = 10⁻³: mini_a,
+  mini_b, mini_c, mini_d return +1, +3, +2, 0, the four damped zeros of §5.1 (Re s −5.35350×10⁻⁵, −2.62464×10⁻⁵,
+  −1.35809×10⁻⁵, −7.7455×10⁻⁶), and mini_z2, z3, z4 return +1 each; mini_all4 returns +4. Two more damped zeros lie
+  above them (−4.787439×10⁻⁶ + 0.14218794 i and −3.150679×10⁻⁶ + 0.14334651 i, polished with scipy in run 140); mini_z5
+  and mini_z6 return +1 each and mini_all6 returns +6. The planted zero at Re s = 10⁻³ returns +1.0000 in every box. dd
+  and f64 give the same counts (6 of 6 boxes compared).
+- Mutations on four boxes (A2_r1, mini_a, mini_z4, mini_z5) on the stored evaluations: `reverse`, `wrongdouble` and
+  `misplant` fire COUNT on 4 of 4; `jsign`, `star_eps`, `rs_shift`, `strip_off` fire the stored-value check (MARGIN) on
+  4 of 4; `kmin_shift` fires INPUT on 4 of 4; `onesided` does not apply to upper boxes (tried on mini_a, mini_z4,
+  mini_z5: 3 of 3 not applicable); `conj_s` fires MARGIN on 4 of 4. A full count under `conj_s` was run on mini_a
+  (counts −1, planted difference +1) and mini_z4 (counts +1, planted difference +3) and fails COUNT on both, but not run
+  on mini_z5 and A2_r1, which departs from the design note's "fails the count on every Mini box" (addendum 2026-12-24).
+  `strip_off` cannot change a count by construction; it moves the stored-value check only. Dense controls: `reverse`,
+  `wrongdouble`, `misplant` fire DCOUNT and EDGE on A3_r4, `nowindow` fires EDGE (total −1.0 on both grids). `--alias`
+  (synthetic F, a double zero just outside a window, truth 0): the plain counter at 40 segments returns +1.0000, the
+  dense recount 0 on both grids; with the double zero inside the window (truth 2) both return +2; `--alias
+  --mutate=nowindow` fires (exit 1).
+- #274: the crate against scipy at 16 points of the strips (R_s 5000 and 10⁴, scipy rtol 10⁻⁸) differs by at most
+  1.19×10⁻⁵ rad (R_s 5000) and 2.40×10⁻⁵ rad (R_s 10⁴); at rtol 10⁻¹², 2.77×10⁻⁹ and 2.87×10⁻⁹. So scipy's own error was
+  the 2×10⁻⁵; rungs 1 and 2 keep that value in E (1.19×10⁻⁵ and 2.40×10⁻⁵), which is part of why A2_r2, B2_r2 and B3_r2
+  have the thinnest margins of their strips. `conj_s` and `jsign` disagree by 3.10 and 3.08 rad.
+- #188's short box (c188_short): scipy, crate f64 and dd give winding −0.0000 and plant +1.0000, margin 6.07×10⁻², phase
+  difference at most 2.29×10⁻¹⁰ (`cmp_conj` fails PHASE with 1.63 rad, exit 1, by design). The mirror check (D(s̄) =
+  conj D(s), 9 points) is within 10⁻¹²; `--mutate=noconj` puts all 9 outside.
+- Poles: the Zerilli column has 0 zeros in A2, A3, B2, B3 (runs 130–133; planted +1.0000 in each; flat-space controls 0
+  in all four; `--mutate=reverse` and `lshift` fire, runs 138, 141). Other pole sources (§5.5) are not excluded.
+
+**Cost.** The runs ran from 2026-12-21 12:36 to 2026-12-24 18:47 (UTC−8) on rpi5 (up to three processes, nice 10), 185.4
+h of job wall in all: plain counts 43.2 h, dense recounts 142.2 h (A2 73.4 h, A3 85.2 h, B2 13.3 h, B3 13.6 h with
+both). The slowest rung is a dense A box at R_s 380744 (A2_r6 41.65 h, A3_r6 42.10 h) against 3.7 h per scipy box at R_s
+3831. Raw output: `negative-mass-raw/I116-rpi5`.
+
+**Not covered after this update.**
+
+- 0 < Re s < 10⁻⁴ (strips A and B), and any continuation of D across the cut onto the second sheet of k±.
+- |Im s| > 6 below Re s = 0.1.
+- §5.1's near-axis box n1 (Re s ∈ [10⁻⁴, 0.1], |Im s| ≤ 0.23): its top edge is 0.0097 below the branch point 0.2397,
+  outside the turn window for x < 1.2×10⁻³ and inside it for larger x. It was not recounted with a window slab
+  (recommended).
+- Poles of D other than the Zerilli column (§5.5), l ≥ 4, the lower half plane by mirror only.
+- A pair of lost turns that cancel, and features narrower than the steps anywhere else on an edge.
 
 ### 5.2 Recount of §5's windings with the corrected step rule (#54)
 

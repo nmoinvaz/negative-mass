@@ -233,6 +233,9 @@ pub struct SolveCfg {
     pub r_norm: f64,
     pub r_class: f64,
     pub f_tol: f64,
+    pub phic_lo: f64,
+    pub phic_hi: f64,
+    pub flip: bool,
     pub verbose: bool,
 }
 
@@ -245,9 +248,10 @@ fn bisect_pc<T: Num>(zc: T, lo0: T, hi0: T, late: bool, p: &StarPars<T>, cfg: &S
             break;
         }
         let run = shoot(mid, zc, p, cfg.rs, cfg.r_class, false, cfg.tol, true, late);
-        if run.class > 0 {
+        let class = if cfg.flip { -run.class } else { run.class };
+        if class > 0 {
             lo = mid;
-        } else if run.class < 0 {
+        } else if class < 0 {
             hi = mid;
         } else {
             // reached r_class without an event: the root is within the lane's resolution
@@ -262,7 +266,10 @@ fn bracket_pc<T: Num>(zc: T, guess: Option<T>, late: &mut bool, p: &StarPars<T>,
     if *late {
         return anchored_bracket(zc, p, cfg).unwrap_or_else(|| panic!("no bracket of the central amplitude for zc = {:?}", zc));
     }
-    let cls = |pc: T| shoot(pc, zc, p, cfg.rs, cfg.r_class, false, cfg.tol, true, false).class;
+    let cls = |pc: T| {
+        let c = shoot(pc, zc, p, cfg.rs, cfg.r_class, false, cfg.tol, true, false).class;
+        if cfg.flip { -c } else { c }
+    };
     if let Some(g) = guess {
         let mut w = 1e-4;
         for _ in 0..40 {
@@ -276,11 +283,11 @@ fn bracket_pc<T: Num>(zc: T, guess: Option<T>, late: &mut bool, p: &StarPars<T>,
             }
         }
     }
-    // scan phi_c = 0.008 .. 0.03 as boson_star.find_star does
+    // scan phi_c over [phic_lo, phic_hi], by default 0.008 .. 0.03 as boson_star.find_star does
     let n = 220;
     let mut prev: Option<(T, i32)> = None;
     for i in 0..=n {
-        let phic = 0.008 + (0.03 - 0.008) * i as f64 / n as f64;
+        let phic = cfg.phic_lo + (cfg.phic_hi - cfg.phic_lo) * i as f64 / n as f64;
         let pc = T::from_f64(phic) * T::from_f64(phic);
         let c = cls(pc);
         if let Some((pp, pcl)) = prev {
@@ -322,6 +329,7 @@ fn anchored_bracket<T: Num>(zc: T, p: &StarPars<T>, cfg: &SolveCfg) -> Option<(T
             pb * T::from_f64(1.0 + d)
         };
         let class = shoot(pc, zc, p, cfg.rs, cfg.r_class, false, cfg.tol, true, !crate::mutate::on("late_off")).class;
+        let class = if cfg.flip { -class } else { class };
         if class < 0 {
             return lo.map(|l| (l, pc));
         } else if class > 0 {

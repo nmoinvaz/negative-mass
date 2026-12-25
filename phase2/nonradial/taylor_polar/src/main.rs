@@ -65,6 +65,9 @@ pub fn solve_cfg(a: &Args) -> star::SolveCfg {
         r_norm: a.f("rnorm", 32.0),
         r_class: a.f("rclass", 60.0),
         f_tol: a.f("ftol", if qd { 50.0 * <DD as Num>::EPS } else { 0.0 }),
+        phic_lo: a.f("phiclo", 0.008),
+        phic_hi: a.f("phichi", 0.03),
+        flip: a.u("flip", 0) > 0,
         verbose: a.u("verbose", 0) > 0,
     }
 }
