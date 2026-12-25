@@ -7,9 +7,9 @@ at d_t = eta_k - eta_t; this script follows the orbit from the crossing state s0
   A  tau-flow of #185, root by continuity   R  same, root by rank   S  same, continuity until the least root gap, then the neighbor root
 d = eta_s0 - eta, grid d = 1e-10 .. 1e-3. Plants P1, P2n, P2c (closed forms) run first. Output of a real point: JSON in --logdir.
 Usage: conical_below.py [--only=P1,P2n,P2c,real1,real2,real3] [--methods=W,L,A,R,S] [--mutate=NAME] [--logdir=DIR] [--s0dir=DIR]
-       [--controls] [--slow=STEPS] [--wall=SECONDS] [--trace]
+       [--controls] [--slow=STEPS] [--wall=SECONDS] [--maxl=STEPS] [--maxt=STEPS] [--trace]
 A computation ends as "slow" after --slow accepted steps without reaching the next grid point (default 4000) or after --wall seconds
-(default 6 h). Exit 1 if a check fails or a control does not fire. Mutations: rank-A, c-sign, lift-sign, walk-order, seed-root, euler, floor-up.
+(default 6 h), and as "steps" after --maxl steps of L (default 40000) or --maxt of A, R, S (default 60000). Exit 1 if a check fails or a control does not fire. Mutations: rank-A, c-sign, lift-sign, walk-order, seed-root, euler, floor-up.
 """
 import json
 import math
@@ -27,6 +27,8 @@ LOGDIR = OPTS.get("logdir", ".")
 TRACE = "trace" in OPTS or bool(os.environ.get("CB_TRACE"))
 SLOW = int(OPTS.get("slow", 4000))
 WALL = float(OPTS.get("wall", 6 * 3600))
+MAXL = int(OPTS.get("maxl", 40000))
+MAXT = int(OPTS.get("maxt", 60000))
 
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
@@ -674,7 +676,7 @@ def run_tau(eq, s0, mode, d0, log, start=None):
         flow.w_last = flow.w_acc
         flow.hd, flow.hw = [Z[0]], [flow.w_acc]
         gi = sum(1 for g in GRID if g <= Z[0])
-    recs, hist, reason, Zend, steps = follow(flow, Z, GRID, mp.mpf("0.1"), mp.mpf("1e-14"), 60000, gi=gi, log=log, label=mode)
+    recs, hist, reason, Zend, steps = follow(flow, Z, GRID, mp.mpf("0.1"), mp.mpf("1e-14"), MAXT, gi=gi, log=log, label=mode)
     return dict(recs={k: diag_tau(eq, s0, flow, Zk) for k, Zk in recs.items()}, reason=reason, steps=steps, nev=flow.nev, nwin=NWIN[0] - nw0, dead=flow.dead,
                 time=time.time() - t0, hist=hist, d_end=Zend[0], N0=N0, w0=w0, seed=(d0, v, z3, F2j), flow=flow)
 
@@ -689,7 +691,7 @@ def run_lift(eq, s0, dscale, log):
     t0 = time.time()
     flow = LiftFlow(eq, s0, dscale)
     Z = [mp.mpf(0), mp.mpf(0), mp.mpf(0), s0.F2]
-    recs, hist, reason, Zend, steps = follow(flow, Z, GRID, mp.mpf("0.1"), mp.mpf("1e-45"), 40000, log=log, label="L")
+    recs, hist, reason, Zend, steps = follow(flow, Z, GRID, mp.mpf("0.1"), mp.mpf("1e-45"), MAXL, log=log, label="L")
     hd = [diag(eq, s0, *Zk) for Zk in hist]
     return dict(recs={k: diag(eq, s0, *Zk) for k, Zk in recs.items()}, reason=reason, steps=steps, nev=flow.nev, time=time.time() - t0,
                 hist=hd, d_end=Zend[0], maxres=max(h["Nres"] for h in hd), flow=flow)
@@ -913,15 +915,23 @@ def methods_wanted():
 
 def run_methods(case, methods):
     eq, s0, res = case.eq, case.s0, case.res
+
+    def keep(m):
+        if case.pl is None:
+            dump(case.name, m, res[m])
     if "W" in methods:
         res["W"] = guard("W", lambda: run_walk(eq, s0, log))
+        keep("W")
     if "L" in methods:
         res["L"] = guard("L", lambda: run_lift(eq, s0, case.dt / 10, log))
+        keep("L")
     d0 = case.dt * mp.mpf("1e-6")
     if "A" in methods or "S" in methods:
         res["A"] = guard("A", lambda: run_tau(eq, s0, "A", d0, log))
+        keep("A")
     if "R" in methods:
         res["R"] = guard("R", lambda: run_tau(eq, s0, "R", d0, log))
+        keep("R")
     if "S" in methods and res["A"]["hist"]:
         A = res["A"]
         A["flow"].wmap.setdefault(A["hist"][0][0], A["w0"])
@@ -1136,7 +1146,7 @@ def run_controls():
         p = subprocess.run(cmd, capture_output=True, text=True)
         txt = p.stdout + p.stderr
         fired = p.returncode != 0 and all(f"[FAIL] {t}:" in txt for t in targets)
-        other = [ln.split(":")[0][7:] for ln in txt.splitlines() if ln.startswith("[FAIL]") and not any(ln.startswith(f"[FAIL] {t}:") for t in targets)]
+        other = [ln.split(": ")[0][7:] for ln in txt.splitlines() if ln.startswith("[FAIL]") and not any(ln.startswith(f"[FAIL] {t}:") for t in targets)]
         allok &= fired
         print(f"[{'PASS' if fired else 'FAIL'}] control {name} ({what}): exit {p.returncode}, fires {targets}: {fired}; also fails: {other}; {time.time() - t0:.0f} s", flush=True)
         os.makedirs(LOGDIR, exist_ok=True)
