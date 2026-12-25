@@ -4,10 +4,12 @@
   python floor_split.py bisect --mode=dq --D=4 --k0=0 --k1=16 --out=DIR          # K brackets of one combination of arithmetic
   python floor_split.py controls --D=4 --parts=data,dd,qq --raw227=DIR --out=DIR  # D1, D2, Cd, Cq
   python floor_split.py planted                                                   # Ca
+  python floor_split.py ulp --raw227=DIR --raw=DIR                                # diagnostic U: U0, U1, U2 and its reading
   python floor_split.py analyze --raw227=DIR --raw=DIR                            # R, Ca, the controls, P1, A
 
-Modes: qq, dd, dq, qd (data arithmetic then evolution arithmetic: d float64, q binary128), rq (data rounded once, binary128 evolution)
-and plant (qq with 2^-52 noise on every node). aarch64 Linux only: np.longdouble is binary128 there.
+Modes: qq, dd, dq, qd (data arithmetic then evolution arithmetic: d float64, q binary128), rq (data rounded once, binary128 evolution),
+plant (qq with 2^-52 noise on every node), u64 and u128 (the rounded-once data moved by one ulp per value, --seed, evolved in float64 or
+binary128). aarch64 Linux only: np.longdouble is binary128 there.
 """
 import argparse, glob, json, math, os, sys, tempfile, time
 import numpy as np
@@ -26,7 +28,9 @@ F_TAG = {4: "F", 5: "D5F", 6: "D6F"}
 DD_TAG = {4: "f64", 5: "f64_D5", 6: "f64_D6"}
 TOL = 1e-16
 P1_RMS = 1.85e-14
-MUTATIONS = ("data_b128", "data_f64", "noise_2m48", "noise_off", "drop_data", "evol_sign")
+MUTATIONS = ("data_b128", "data_f64", "noise_2m48", "noise_off", "drop_data", "evol_sign", "unmirrored")
+SEEDS = (1, 2, 3, 4)
+SEED = 0
 
 
 def nodes_of(D):
@@ -56,6 +60,21 @@ def data_qd(n, N, h, p):
 
 def data_rq(n, N, h, p):
     return rounded(data_b128(n, N, h, p))
+
+
+def data_ulp(n, N, h, p, seed):
+    """data_rq with r and phi moved by one ulp past node 0, by a pattern of the seed and the node, the same magnitude move on both rays."""
+    d = data_rq(n, N, h, p)
+    if not seed:
+        return d
+    away = np.random.default_rng(seed).integers(0, 2, size=(2, 2, 20001)).astype(bool)      # (ray, r or phi, node)
+    for ray, U in enumerate((d.Sp, d.Sm)):
+        for row, q in enumerate((0, 2)):
+            x = U[q, 1:]
+            up = away[ray if MUT == "unmirrored" else 0, row, 1:U.shape[1]]
+            moved = np.where(up, np.nextafter(x, np.copysign(np.inf, x)), np.nextafter(x, 0.0))
+            U[q, 1:] = np.where(x == 0, x, moved)
+    return d
 
 
 def evolve64(d, p):
@@ -104,6 +123,10 @@ def runner(mode, D, k):
         return Quad(n, h, data_dq)
     if mode == "rq":
         return Quad(n, h, data_rq)
+    if mode == "u64":
+        return lambda p: evolve64(data_ulp(n, nodes_of(D), h, p, SEED), p)
+    if mode == "u128":
+        return Quad(n, h, lambda n_, N, h_, p: data_ulp(n_, N, h_, p, SEED))
     if mode == "qq":
         return eb.Runner(n, h, "F")
     return eb.Runner(n, h, "F", noise=plant_noise(), seed=100000 * (k + 1))
@@ -126,7 +149,7 @@ def bisect_k(mode, D, k, out):
     lo, hi = eb.bracket_k(k)
     lo, hi, stopped = threshold.bisect(counted, lo, hi, TOL, sink)
     rec = dict(mode=mode, D=D, h=H[D], k=k, lo=str(LD(lo)), hi=str(LD(hi)), pstar=str(LD(0.5) * (LD(lo) + LD(hi))), tol=TOL,
-               stopped=stopped, runs=count[0], secs=round(time.time() - t0, 1), mutate=MUT)
+               stopped=stopped, runs=count[0], secs=round(time.time() - t0, 1), mutate=MUT, seed=SEED)
     json.dump(rec, open(path, "w"), indent=1)
     print(json.dumps(rec), flush=True)
     return rec
@@ -320,6 +343,79 @@ def p1(raw227, folder, count):
           f"rms {rms:.3e} in [{P1_RMS / 3:.2e}, {3 * P1_RMS:.2e}]")
 
 
+def ulp_reading(raw227, raw):
+    """Per seed the shifts p*_u64,k - p*_u128, or None if a run is missing."""
+    ps = pstar(stored_F(raw227, 4))
+    rows = []
+    for s in SEEDS:
+        v = offsets(os.path.join(raw, "runs", f"u64_s{s}"), ps, 8)
+        w = offsets(os.path.join(raw, "runs", f"u128_s{s}"), ps, 1)
+        if v is None or w is None:
+            return None
+        rows.append((np.asarray(v - w[0], float), float(w[0])))
+    se = math.sqrt(float(np.mean([x.var(ddof=1) for x, _ in rows])) / 8)
+    u = [float(x.mean()) for x, _ in rows]
+    return rows, u, se, max(u) - min(u)
+
+
+def ulp_planted():
+    """U2: known shifts written as records and read by the same function."""
+    ps = LD("4.752772534110645445828492453959e-05")
+    scatter = [LD(x) * LD("1e-15") for x in (-7, -5, -3, -1, 1, 3, 5, 7)]
+    for label, raised, want in (("four equal shifts", LD(0), False), ("one shift raised by 2e-14", LD("2e-14"), True)):
+        with tempfile.TemporaryDirectory() as tmp:
+            r227, raw = os.path.join(tmp, "r227"), os.path.join(tmp, "raw")
+            os.makedirs(os.path.dirname(stored_F(r227, 4)))
+            json.dump(dict(lo=str(ps), hi=str(ps)), open(stored_F(r227, 4), "w"))
+            for s in SEEDS:
+                for mode, count, off in (("u64", 8, raised if s == 3 else LD(0)), ("u128", 1, LD(0))):
+                    os.makedirs(os.path.join(raw, "runs", f"{mode}_s{s}"))
+                    for k in range(count):
+                        val = ps + off + (scatter[k] if mode == "u64" else LD(0))
+                        json.dump(dict(pstar=str(val)), open(os.path.join(raw, "runs", f"{mode}_s{s}", f"bisect_k{k}.json"), "w"))
+            _, _, se, spread = ulp_reading(r227, raw)
+            check("U2", f"planted {label}: reading must be {'yes' if want else 'no'}", (spread > 4 * se) == want,
+                  f"spread {spread:.2e} against 4 se = {4 * se:.2e}")
+
+
+def ulp_data_controls(raw227):
+    """U0 and U1 at the stored float64 p*."""
+    n, h, N = 2, H[4], nodes_of(4)
+    p = float(pstar(stored_F(raw227, 4)))
+    ref = data_qd(n, N, h, p)
+    num, big = differences(data_ulp(n, N, h, p, 0), ref, N + 1)
+    check("U0", "seed 0 data = qd's data", num == 0, f"{num} values differ, max rel {big:.2e}")
+    for s in SEEDS:
+        d = data_ulp(n, N, h, p, s)
+        wrong = 0
+        for x, y in ((d.Sp, ref.Sp), (d.Sm, ref.Sm)):
+            x, y = x[:, 1:], y[:, 1:]
+            wrong += int(np.sum((y != 0) & (x != np.nextafter(y, np.inf)) & (x != np.nextafter(y, -np.inf))))
+            wrong += int(np.sum((y == 0) & (x != 0))) + int(np.sum(x[1] != y[1]))
+        unmirrored = int(np.sum(d.Sm[0] != d.Sp[0])) + int(np.sum(d.Sm[2] != -d.Sp[2]))
+        num, _ = differences(d, ref, N + 1)
+        check("U1", f"seed {s}: one ulp per value and mirrored", wrong == 0 and unmirrored == 0,
+              f"{num} of {6 * (N + 1)} values moved, {wrong} not by one ulp, {unmirrored} of {2 * (N + 1)} mirror pairs broken")
+
+
+def cmd_ulp(a):
+    ulp_data_controls(a.raw227)
+    ulp_planted()
+    got = ulp_reading(a.raw227, a.raw)
+    if got is None:
+        print("diagnostic U runs are not complete")
+    else:
+        rows, u, se, spread = got
+        for s, (x, w), us in zip(SEEDS, rows, u):
+            print(f"  seed {s}: p*_u128 - p*_F = {w:+.3e}   u_s = {us:+.4e}   sd of p*_u64 {x.std(ddof=1):.2e}")
+        print(f"  se = {se:.2e}, max u - min u = {spread:.3e}, 4 se = {4 * se:.3e}")
+        print(f"  reading: the float64 shift {'depends' if spread > 4 * se else 'is not shown to depend'} on the data's bits")
+        print(f"  second prediction |p*_u128 - p*_F| <= 1e-14: {'held' if all(abs(w) <= 1e-14 for _, w in rows) else 'did not hold'}")
+    bad = [r for r in RESULTS if not r["ok"]]
+    print(f"\n{len(RESULTS) - len(bad)} of {len(RESULTS)} checks pass")
+    return 1 if bad else 0
+
+
 def cmd_analyze(a):
     runs = os.path.join(a.raw, "runs")
     ps4 = pstar(stored_F(a.raw227, 4))
@@ -365,25 +461,26 @@ def cmd_analyze(a):
 
 
 def main():
-    global MUT
+    global MUT, SEED
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=("bisect", "controls", "planted", "analyze"))
-    ap.add_argument("--mode", choices=("qq", "dd", "dq", "qd", "rq", "plant"))
+    ap.add_argument("cmd", choices=("bisect", "controls", "planted", "analyze", "ulp"))
+    ap.add_argument("--mode", choices=("qq", "dd", "dq", "qd", "rq", "plant", "u64", "u128"))
     ap.add_argument("--D", type=int, default=4)
     ap.add_argument("--k0", type=int, default=0)
     ap.add_argument("--k1", type=int, default=1)
     ap.add_argument("--out")
+    ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--parts", default="data")
     ap.add_argument("--raw227", default="../../../negative-mass-raw/I227-rpi5")
     ap.add_argument("--raw", default="../../../negative-mass-raw/I330-rpi5")
     ap.add_argument("--mutate", choices=MUTATIONS)
     a = ap.parse_args()
-    MUT = a.mutate
+    MUT, SEED = a.mutate, a.seed
     eb.cp.need_binary128(LD)
     if a.cmd == "planted":
         planted()
         return 0 if all(r["ok"] for r in RESULTS) else 1
-    return {"bisect": cmd_bisect, "controls": cmd_controls, "analyze": cmd_analyze}[a.cmd](a)
+    return {"bisect": cmd_bisect, "controls": cmd_controls, "analyze": cmd_analyze, "ulp": cmd_ulp}[a.cmd](a)
 
 
 if __name__ == "__main__":

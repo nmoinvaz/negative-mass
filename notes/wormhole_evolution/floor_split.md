@@ -124,3 +124,33 @@ run near the threshold at D = 5 and 50 s at D = 6. float64 bisections take 25 to
 About 10 h of process time, 5 h at two processes, under the 24 h limit. So D = 4, 5 and 6 are all planned. D = 4 is the
 pilot: dq k = 0 and plant k = 0 are timed, the projection is posted again, and D = 5 and 6 are dropped if it passes
 24 h.
+
+## Diagnostic U (declared 2026-12-25, after the D = 4 result and before its own runs)
+
+At D = 4 the parts do not add: d + e = −5.2e-15 against m = +1.70e-14, so A fails. The float64 evolution moves p* by
+m − d = +2.2e-14 on dd's data and by e = −3.5e-16 on the rounded binary128 data. U asks whether that shift is set by the
+last bits of the data. It is not part of the acceptance, and no bar changes.
+
+**Runs, D = 4.** The data are qd's (binary128, rounded once) with r and φ at every node moved by one ulp, up or down, by
+a random pattern that depends on a seed and not on p. Node 0 is not moved. Both rays get the same pattern in magnitude,
+so the data stay mirror-symmetric bit for bit. Seeds s = 1..4:
+
+- `u64`: float64 evolution, k = 0..7;
+- `u128`: binary128 evolution of the same perturbed data, k = 0 only.
+
+**Quantity.** u_s = mean_k p*_u64,s,k − p*_u128,s: the float64 evolution's shift on data set s.
+
+**Reading, written before the runs.** s_w is the pooled sd of p*_u64 within a seed and se = s_w/√8. If
+max u_s − min u_s > 4 se, the shift depends on the data's bits. "The evolution's share" is then not a property of the
+evolution alone, and d and e need not add. Otherwise this is not supported and the cause stays open. The prediction is
+that it is supported. A second prediction: |p*_u128,s − p*_F| ≤ 1e-14 for every s, the direct effect of a one-ulp
+change of the data.
+
+| id | control | pass |
+|---|---|---|
+| U0 | seed 0 (no perturbation) | the data equal qd's bit for bit |
+| U1 | seeds 1..4 | every nonzero value past node 0 moved by exactly one ulp, mirror symmetry bit for bit |
+| U2 | the reading on planted sets: four equal shifts, then one shift raised by 2e-14 | "no" on the first, "yes" on the second |
+
+`--mutate=unmirrored` gives the two rays independent patterns: the mirror test of U1 then fails at about half of the
+values, so U1 fires.
