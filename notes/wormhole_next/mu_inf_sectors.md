@@ -288,3 +288,33 @@ python3 mu_inf_sectors.py table RAWDIR > mu_inf_sectors_output.txt            # 
 
 The raw folder holds each run's command (`NAME.cmd`), output, error stream, exit code and wall time. The cost is 1.3 to 2.5 s per integration, 390 integrations
 per half contour (7 to 13 min), 100 to 280 s per real-axis grid point.
+
+## Coordinator's review (#362)
+
+Lighter review on the Mac (aarch64, Python 3.14.7), CLD read only from a clone at 4a0f3829b, #34's backgrounds from raw
+`I34-mac`. The sprite's files were committed unchanged.
+
+| run | Mac | sprite |
+|---|---|---|
+| `check --M 3 --only Q0,Q1,Q2,Q3a,Q4,Q6` | exit 0, 8 of 8 pass, 10.6 min | exit 0, 8 of 8 |
+| Q0b \|ratio − 1\| | 6.13e-5 | 1.02e-4 |
+| Q1 conjugate mismatch (bar 1e-2) | 7.98e-3 | 8.12e-4 |
+| Q3a planted heat modes, max error | 2.0e-11 | 2.3e-11 |
+| Q6 #34's odd zero −0.9651545066 | difference 0.0 | 2.1e-9 |
+| `--mutate=jump_sum` | exit 1; every PASS and FAIL line equals the sprite's | exit 1 |
+
+The two machines agree on every verdict and differ in the low digits. Q6 is exact on the Mac, where #34 ran. Q1's
+mismatch is ten times larger on the Mac and passes its bar by only 20 %. Its noise is set by the machine's
+arithmetic, so Q1 sits near the determinant's noise even at M = 3.
+
+**Verdict on the acceptance.**
+- Planted zeros and the boost: met.
+- Even-sector zeros: found at M = 3 and 5. The sign of the departure from −1 is below at M = 3, with no bar, and
+  undecided at M = 5.
+- No zero with Re μ > 0 besides the boost: met at M = 3. At M = 5 the odd count reaches only 0.5ω, and the even
+  sector's copy of the boost sits at Re μ = +8.6e-3. That copy is reported, not a growing mode: its displacement from iω
+  is of the truncation's size (item 4 of §2) and did not shrink from M = 3 to 5. Only a larger even test set can
+  settle it.
+- Each check has a firing mutation: not met for Q5 and Q3c, as §2.5 says.
+
+Commands: raw `I362-negative-mass-sprite1/mac_review/run_review.sh WORKTREE CLD_CLONE`.
