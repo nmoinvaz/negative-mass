@@ -101,11 +101,13 @@ def _lnE(rho, par, tab):
 
 @nb.njit(cache=True)
 def _solve_delta(Pi, par, tab, guess):
-    """delta with delta = Pi E(rho_h + delta); G(delta) = delta - Pi E is increasing (G' = 2 kappa delta/A > 0): safeguarded Newton."""
+    """delta with delta = Pi E(rho_h + delta); G(delta) = delta - Pi E is increasing (G' = 2 kappa delta/A > 0): safeguarded Newton. Raises ValueError when the root lies outside the table."""
     if Pi == 0.0:
         return 0.0
     lo = par[P_RLO] - par[P_RH]
     hi = par[P_RLO] + par[P_DR] * (par[P_NT] - 1) - par[P_RH]
+    lo0 = lo
+    hi0 = hi
     d = guess
     if d < lo or d > hi:
         d = 0.5 * (lo + hi)
@@ -125,6 +127,11 @@ def _solve_delta(Pi, par, tab, guess):
             d = dn
             break
         d = dn
+    if d > hi0 - 1e-6 or d < lo0 + 1e-6:
+        if hi0 - Pi * math.exp(_lnE(par[P_RH] + hi0, par, tab)) < 0.0:
+            raise ValueError("Pi is beyond the table of the chart: rho above its upper end")
+        if lo0 - Pi * math.exp(_lnE(par[P_RH] + lo0, par, tab)) > 0.0:
+            raise ValueError("Pi is beyond the table of the chart: rho below its lower end")
     return d
 
 
