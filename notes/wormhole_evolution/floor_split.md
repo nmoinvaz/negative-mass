@@ -242,3 +242,27 @@ python floor_split.py ulp       # exit 0: diagnostics U and V, 13 of 13 checks p
 `bisect` runs one job; the job lists are in raw `I330-rpi5/lists/`. Cost: 129 jobs, 12.7 h of process time, 6.6 h at
 two processes. No bisection stopped before its tolerance. The first tries of the float64 and binary128 engine controls
 crashed on a missing output folder, were fixed (977320c) and were run again.
+
+## Coordinator's review (#330)
+
+Lighter review: the declared check once and one mutation, plus an independent reading of the acceptance table. The
+script, its output and the raw files are unchanged.
+
+| step | where | result |
+|---|---|---|
+| `floor_split.py analyze` | rpi5, the one aarch64 Linux machine (binary128 `longdouble`). Fresh worktree at fb02142; raw taken from `dfd6d57a5` with `git archive` | exit 1, 33 of 35; output equal to `floor_split_output.txt` line for line (98 lines) |
+| `analyze --mutate=drop_data` | same | the planted control fails at 0.556, as declared; every line is in the record |
+| independent reading of m, d, e and A | Mac, `ind330.py`: exact decimals from the stored `lo`, `hi` and `pstar` strings, with no numpy and no code from `floor_split.py` | ratios 1.303, 0.277 and 1.534 at D = 4, 5, 6; means equal to the table's to four digits |
+| engine on a machine without binary128 | Mac (52-bit `longdouble`) | refuses and exits 1 |
+
+The rpi5 rerun used the machine that made the runs. It shows that the committed script and raw files give the
+committed output, not that another machine agrees. The independent reading shares only the JSON files and the issue's
+definitions of m, d and e with the script.
+
+**Verdict.** A fails at D = 4 and 6 as reported, and no bar was moved. m − d is the float64 evolution's shift on the
+float64 run's own data, so m = d + e would hold by construction if e were taken on that data. The issue's e is taken on
+the binary128 data rounded once. The failure therefore measures how the float64 evolution's shift depends on the
+data's last bits, and that is the result (numerical evidence). Paper V's D = 6 figure of 10⁻¹² is left as is until the
+spread over data sets is measured.
+
+Commands: raw `I330-rpi5/mac_review/run_review.sh`.
