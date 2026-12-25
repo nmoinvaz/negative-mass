@@ -144,6 +144,8 @@ def cmd_steps(a):
 
 
 def load_scipy_modules():
+    os.environ["RAW"] = RAW6
+    os.environ["CP_SNAP"] = SNAP
     import compact_polar as CP
     return CP
 
