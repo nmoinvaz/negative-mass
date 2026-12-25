@@ -267,3 +267,240 @@ changed files are those the brief names.
   with exponent ½ in F, not as log ends. The description "F″ ~ ln|Δη|, F and F′ finite" is therefore not established
   for all 126. The follow-up classifies them before any continuation.
 - Follow-ups: the recommended tasks 1, 2 and 3 are filed, with task 1 starting from that classification.
+
+
+## Below η = 10⁻⁶ (#204)
+
+Issue [#204](https://github.com/nmoinvaz/negative-mass/issues/204). Mode `--below` of [`conical_offgrid.py`](conical_offgrid.py), output
+[`conical_offgrid_i204_output.txt`](conical_offgrid_i204_output.txt), crate options in `conical_global/src/offgrid.rs` only (off by default).
+Raw: `I204-negative-mass-sprite2`. Status words as in AGENTS.md. §D is the design, written and saved (`~/out204/DESIGN.md`) before any
+run of record; §R holds the results.
+
+### D. Design (before the runs of record)
+
+**D0. What was seen before this design.** The crate was built, and a pilot of the options on the machine's own binary (logs not saved,
+numbers not used below as a bar) showed: (a) the default path reproduces the stored #183 records of (1, 10⁴) up to the low words of
+double-double states (≤ 4e-29 relative); (b) a walk of one point takes about 0.1 s in double-double and about 4 s in quad-double (octo-double: over 100 s), so cost is
+not a constraint; (c) at F_∞ = 0.01 the walks end `F->0` down to c = 70 (η* = 3.9e-9) and `fold` at c = 80 (5.7e-10), as #205 §9.7 says
+of the locator; (d) at (0.00125, c = 73.31) double-double ends `fold` at 2.0000e-9 and quad-double ends `F->0` at 1.0001e-9; (e) with the
+locator off (`deep-rstop=1e-40`) the walk of (0.2, 30) passes the `fold` stop at x = 2.4548e-10 and then ends `TINYSTEP` at 1.2553e-10 with
+h = 1e-26, below one unit in the last place of x (2.6e-26), so the walker's x (an f64 in the library's `Walker`, which is not edited
+here) cannot resolve what is there; (f) of the 13 of the 27 points that reach 10⁻¹² as `FLOOR`, p is still rising by more than 10 % over the last two decades at (1, c) for
+c ≥ 10⁶ (a factor 11 at 10⁶), at (0.15, 30), (0.2, 100) and (0.75, 10⁴). The pass rules below were written after (a) to (f) and before any run of record; what each of (c) to (f) means for them is said
+in D3.
+
+**D1. Points.** All from #183's stored records (`I183-rpi5/dump_run_04a`, the scan of record, default flags), selected by
+the rules of `stored_sets` in the script (the same as `work/select27.py` of the raw folder; the grid of §1 rebuilt from its rules, the mirror points of the lines and bisections excluded):
+
+| set | rule | count |
+|---|---|---|
+| S23 | `FLOOR` at 10⁻⁶ with p(10⁻⁶)/p(10⁻⁴) > 1.10 (§5) | 23 (F_∞ = ±1: 18; (0.1, 10), (0.15, 30), (0.2, 30), (0.2, 100), (0.75, 10⁴)) |
+| S4 | `F->0` with η* < 10⁻⁴ | 4 ((0.02, 1) 1.127e-6, (0.15, 10) 1.655e-6, (0.07, 3) 2.42e-5, (0.2, 10) 7.50e-5) |
+| S188 | every `FLOOR` point of the 818 (extension) | 188 |
+| MAP | F_∞ ∈ {0.0025, 0.00125} × f ∈ {1e-8, 1e-9}, c = c_pred(f) + a₁(f) F_∞ (#205 §3), C = c F_∞ | 4 |
+
+The script prints the counts it finds (818 / 188 / 23 / 4) and fails (`inputs`) if any differs.
+
+**D2. The walk.** `offgrid scan --mutate=deep=E`: #183's start rule, series, equation, order and tolerance, then the same walker down to
+η = E = 10⁻¹² through checkpoints at 10⁻², 10⁻⁴ and every decade from 10⁻⁶ (the walk to 10⁻⁶ is the stored walk's step for step; the
+states at 10⁻², 10⁻⁴, 10⁻⁶ are checked against the stored ones, D4 `repro183`). The locator is #183's (five consecutive real estimates
+ahead, last-10-of-30 or last-33-of-60 orders) with the bound **absolute 1e-18 = 10⁻⁶ E in x** instead of 1e-12·max(1, x), so that η* ≥ E is
+found to ≤ 10⁻⁶ relative, and the tiny-step guard is 1e-18 (h < 1e-18 · 10⁻⁶) in place of 1e-15 (h < 1e-15 max(x, 10⁻⁶)). Bars: η* has the
+spread of the last five estimates, required ≤ 10⁻⁶ η*.
+
+**x and lanes.** The library's walker holds x as an f64. Every x it visits is an exact binary number, the Taylor shifts of N about it are
+formed in the lane from that exact x, and the step of the state is the lane's Horner sum, so the state at each visited x is the lane's.
+What the f64 x cannot do is take a step shorter than one unit in the last place of x (2.2e-16 relative); the walker then stops
+`TINYSTEP` (D0 e). That bounds the structure a walk can resolve to 2e-16 x. Lane of record: **quad-double** (order 60, tolerance 1e-64,
+fit window 33), for every walk, because the double-double fit (last 10 of 30 orders) read a `fold` at a place where quad-double passes
+(D0 d). Double-double (order 30, 1e-32) is run on the same points as the cross-check (D4 `lanes`). On one point
+(1, 10⁴: the cheapest start) the next lane, **octo-double** (order 120), is run and must give the same end (D4 `next_lane`).
+
+**D3. The inner crossing (#205 §9.7).** Stated before the runs, as the end the walk reports, with the locator as it is:
+
+1. A walk that ends `SINGULAR` with kind `F->0` ends at η* with that kind (the end of record).
+2. A walk that ends `SINGULAR` with any other kind, with F/(xF′) in [0.4, 1.6] at the stop (the inner crossing has F/p ≈ 1), is
+   reported as **`X:<kind>` at x_c**: the walk's end is the crossing, not an η*. For these #205's η* ≈ x_c/2 is a conjecture and is
+   quoted as such, not counted as a measured η*. Whether the flow goes on past x_c is not decided by this pass.
+3. A walk that ends `SINGULAR` with any other kind and F/(xF′) outside [0.4, 1.6] ends at η* with that kind (`S:<kind>`, the end of record).
+4. A walk that ends `TINYSTEP`, `NONFINITE` or `STEPLIMIT` is reported with its class at its last x and counts as not ended.
+5. A walk that reaches 10⁻¹² is `FLOOR`; it ends there **with p flat** when |p(10⁻¹²)/p(10⁻¹⁰) − 1| ≤ 0.10 (the 10 % over two decades
+   of #183 §5 with the same two decades moved down), and is otherwise **undecided at 10⁻¹²** with its p ratio per decade printed.
+6. For (2) and (4), the **ladder** (A1): the walk is repeated in quad-double from the first pass's stop b with the coordinate X = 2^M (x − b)
+   (`xlane`, D6), the locator's bound lowered to 1e-24 and, while the end is again an `X:` stop, by a further 1e-6 to 1e-60 (the guard equal
+   to the bound), each rung from the last stop. A near-real pair of singularities at distance d from the axis stops the locator while its
+   bound exceeds d; a lower bound lets the walk through. The end of record of such a point is the first rung whose end is not `X:`; the first
+   pass is listed beside it and is not replaced. At each rung the same walk with x as an f64 is run and listed where it differs.
+
+**D4. Checks, each with a `--mutate=` and the effect declared here** (the script exits 1 if a gating check fails; `NOTE` lines are results
+and do not gate).
+
+| check (gating) | pass rule, fixed now | declared effect of the mutation |
+|---|---|---|
+| `inputs` | the selection reproduces 818 grid points, 188 floor, 23 rising, 4 small | not mutated |
+| `repro183` | two stored points through the `--below` mode, double-double: (1, 10⁴) (a rising floor point: its states at 10⁻², 10⁻⁴, 10⁻⁶ equal the stored ones to ≤ 1e-25 relative in each of F, F′, F″, and its stored class `FLOOR`/`log` is read from the stored record) and (0.02, 1) (`F->0`: η* within 1e-9 relative of the stored 1.126952068737363e-6, kind equal); and with the options off the whole record of both has class, kind, η*, bar, steps equal to the stored ones | `eq-coeff` and `locator-side` fire it |
+| `plant_9` | the planted equations F″ = 2F³ (cube, kind `F->inf`, F = 1/(x − x*)) and FF″ + F′² = 0 (sqrt, kind `F->0`, α = ½, F² = 1.7(x − x*)) with x* = the double nearest 10⁻⁹, started at x₀ = 1 with the exact state in the lane, through the same `verdict_p` code path, in double- and quad-double: class `SINGULAR`, kind as named, \|x*_found − x*\| ≤ 1e-6 x*, spread ≤ 1e-6 x*; and the planted log end xF″ + F′ = 0 (F = 1/3 + 0.7 ln x) reaches 10⁻¹² as `FLOOR` with p = 0.7 to 1e-12 relative | `locator-side` fires it (cube and sqrt not located); `plant-shift` (the planted state is built for x*(1 + 10⁻³)) fires it (error 1e-3 > 1e-6) |
+| `flat_test` | the p-flat test of D3.5 on the planted log end (flat) and on the cube plant at 10⁻⁷ … 10⁻¹¹ when x* = 10⁻¹⁵ (p ∝ −1/x: not flat) | `flat-side` (the test inverted) fires it |
+| `lanes` | double- against quad-double on S23 ∪ S4: where both are `SINGULAR` `F->0`, η* equal to 1e-9 relative; both `FLOOR`, p(10⁻¹²) equal to 1e-9 relative; a double-double end that is not `F->0` while quad-double is `F->0` is allowed only with x_c/η*_qd in [1.9, 2.1] (the inner crossing) and is listed; two walks that end in the same class other than `SINGULAR` and `FLOOR` (`TINYSTEP`, …) agree; anything else fails | `eq-coeff` and `locator-side` leave it silent (both lanes see the same change) |
+| `next_lane` | octo-double on (1, 10⁴): same class, kind, η* within 1e-9 relative of quad-double | not mutated (its failure would be reported) |
+| `halving` | quad-double with every step halved (`--hscale 0.5`) on S4 ∪ the F->0 ends of S23: η* equal to 1e-9 relative | `locator-side` fires it (the walks no longer end `SINGULAR`) |
+| `xlane` | the planted pair of D6 | `xlane-off` fires it, and no other check |
+| `map1pct` | MAP: the quad-double walks end `SINGULAR` `F->0` and \|η*/η_map − 1\| ≤ 1 %, η_map = η_pred(c)(1 + A(c) F_∞) of #205 §2 (`conical_cstar.py`, imported read-only; the zeroth-order η_pred(c) is printed beside it) | `locator-side`, `eq-coeff` and `map-scale` (η* × 1.02 before the comparison) fire it |
+
+The mutations not listed against a check (`plant-shift`: `plant_9` only; `flat-side`: `flat_test` only; `map-scale`: `map1pct` only) must fail
+no other check. A mutation that fires a check not declared, or fails to fire a declared one, is reported as such and not fixed in the table.
+
+**D5. Results that gate nothing (`NOTE`).** The acceptance table: for S23 and S4 the count of ends by D3 (1: `F->0` at η*; 2: `X:` at x_c;
+3: `S:` other kinds; 4: not ended; 5: `FLOOR` flat; 5: undecided), and the same for S188. For the undecided floor points, a run to E = 10⁻³⁰ (locator bound
+10⁻⁶ E) and the end it gives, labeled an extension beyond the issue's 10⁻¹². A scan at F_∞ = 0.01 and 0.0025 over c = 60, 70, 80, 90,
+100, 120 and the ends. The map at f = 10⁻¹⁰, 10⁻¹¹ (no bar). Quoted numbers are in the output file or the raw folder.
+
+**D6. `xlane`.** The coordinate X = 2^M (x − b) with b the stop point rounded to
+50 bits and M a power-of-two scale, so that X is about 1 at the restart; the walker is restarted at a checkpoint x_m = 2^−j in 2b … 8b
+(x_m − b is then an exact f64), N's shifted coefficients are formed in the lane from x = b + 2^−M X, and the state is rescaled by
+powers of two (exact). The planted truth: F = 1/((x − a)² + δ²), which solves F″ = 6F² − 8δ²F³, with a = 2³⁴ and δ = 10⁻⁷ (see A1 for the first choice), so that the
+pair a ± iδ is narrower than one unit in the last place of a (3.8e-6). Pass (check `xlane`): the quad-double walk with x as an f64 does not
+reach a − 1, and the `xlane` walk (b = a) goes from a + 1 to a − 1 with F, F′, F″ at a − 1 equal to the exact ones to 1e-18 relative in
+quad-double (the lane's epsilon times (peak/edge)³ = 1e-64 · 1e42 is the conditioning of this plant). Control `xlane-off` (the same code with
+b = 0) must fail it, and no other check.
+
+**D7. Limits stated now.** The first comment on #204 (#185's `floor15` flow on the 188 floor points, and the outward orbits of `iia_exists`
+to η = 200) is not part of this run's brief and is not done; S188 here is the same 188 points walked with #183's flow to 10⁻¹². Machine
+cost is not a constraint (D0 b), so no subset is run. The map's η_pred and A come from `conical_cstar.py`, which is a conjecture
+(#205 §9.8); `map1pct` tests the walker against it and does not prove it.
+
+**A1. Amendments before the run of record** (written after the development runs of `xlane` and of the ladder, before any run of record; the
+text above was saved first as `DESIGN_first.md` at 17:48 and these amendments as `DESIGN.md`).
+1. D6's first plant (a = 2³⁰, δ = 10⁻⁹, bar 1e-20) lost 7e-12 in quad-double: the energy F′² − 4F³ + 4δ²F⁴ is a difference of terms of 1e54 at the
+   peak. The plant is a = 2³⁴, δ = 10⁻⁷ (peak 1e14), bar 1e-18. The bar was derived from that conditioning, not from the result.
+2. D6's expectation "the f64 walk ends `TINYSTEP` near a" was wrong for this plant: the walker's first step has the scale 2³⁴ of |x₀|, so the
+   walk is `NONFINITE` at its first step. The check requires only that the f64 walk does not reach a − 1.
+3. D3.6 (the ladder) replaces "the second pass is run as far as it is built". It follows development runs at (0.2, 30) and (1, 10⁵): with the
+   bound 1e-18 the locator stops at x_c = 2.4548e-10 and 2.9322e-10 (`X:fold`); with the bound lowered the walk passes x_c, and ends `F->0`.
+   What a rung ends with is not decided by the design; the results are in R.
+
+**A2. Declared effects completed (after the run of record of the checks started, before any control ran).** One-point runs of the mutations
+showed what the pass rules of D4 imply and the table did not say: `eq-coeff` makes every start fail (`NOSTART`), so `halving` (no walk ends
+`SINGULAR`) and `next_lane` (needs a `SINGULAR` end) fail with `repro183` and `map1pct`; `locator-side` ends the walks `TINYSTEP` at the singular
+point, so `next_lane` fails too; `plant-shift` also shifts the planted pair of `xlane`. The declared sets in the script are therefore
+`eq-coeff`: `repro183`, `halving`, `map1pct`, `next_lane`; `locator-side`: `repro183`, `plant_9`, `halving`, `map1pct`, `next_lane`; `plant-shift`:
+`plant_9`, `xlane`; the others as in D4. Also after the record started: the script skips the ladder for a `NOSTART` end (a control's artifact; no record
+point is `NOSTART`).
+
+
+### R. Results
+
+Run of record, from the repository root, `OMP_NUM_THREADS=1`, `RAYON_NUM_THREADS=1`, `nice -n 10`, at most four processes (raw `I204-negative-mass-sprite2`,
+`sys/run_record.sh`, `sys/run_controls.sh`; the stdout of the stages in order is [`conical_offgrid_i204_output.txt`](conical_offgrid_i204_output.txt)):
+
+    python3 notes/warp/conical_offgrid.py --below --nobuild --no-controls --only=<checks> --dump=<raw>/dump_<stage>     # stages a to g, each exit 0
+    python3 notes/warp/conical_offgrid.py --below --nobuild --controls-only --controls=<names> --logdir=<raw>/ctl      # p1: exit 1, p2: exit 1, p3: exit 0
+
+| stage | checks | time |
+|---|---|---|
+| a | `inputs`, `repro183`, `plant_9`, `flat_test`, `lanes`, `next_lane`, `halving`, `map1pct`, `xlane`: 9 of 9 pass | 854 s |
+| b, c | acceptance of S23 and S4 and the ladder (b); of S188 (c) | 241 s, 839 s |
+| d, e, f, g | extensions (d), the ladder on S188 (e), the undecided points to 10⁻³⁰ with the ladder (f), double- against quad-double at the map points (g) | 1223 s, 767 s, 1407 s, 66 s |
+
+The crate is built `cargo build --release --locked -j 4` (binary sha256 9eb9fcb5a844… for the run of record; after it the comments of `offgrid.rs` lost their issue numbers and one
+`max().min()` became `clamp`, binary c4f91bdd9d04…, and stage h reran six gating checks with it: the same PASS lines; the default path of the final binary against the unmodified one is `work/bit_for_bit.py`, `bit_for_bit_final.log`). Stage a and stage b were rerun with the final script
+(`a2`, `b2`): their output equals the first run's line for line apart from the times. The script changed after stage a started in four ways
+that do not touch a record point: the declared effects of A2 and the `NOSTART` guard; `notes_d`, `notes_f`, `notes_g`; the `e` argument of
+`ladder` and the default bars of `is_flat`; `at_x` returns `None` without a `deep` key (a control's `NOSTART` record).
+
+**Answer.** Below η = 10⁻⁶ the 27 points of the issue end as follows (quad-double, **numerical evidence**; every η* is the locator's x* of the
+last five estimates, the spread of which is below 1.1e-15 of η* at each of the 36 `F->0` records of stages b, e and f):
+
+| set | ends |
+|---|---|
+| S4 (4) | `F->0` at η* = 1.127e-6, 1.655e-6, 2.421e-5, 7.500e-5, equal to #183's to 6.4e-12 relative (its bound R ≤ 1e-12, here 1e-18) |
+| S23 (23), first pass to 10⁻¹² | `F->0` at 5 points (η* = 1.018474e-7 at (±1, 10⁴), 5.290260e-9 at (±1, 3·10⁴), 7.159684e-10 at (0.1, 10)); `X:fold` at 5 (the inner crossing); `FLOOR` at 10⁻¹² with p not flat (D3.5) at 13 |
+| S23, after the ladder (D3.6) | the 5 `X:fold` ends pass the crossing and end `F->0`: η* = 2.054532e-10 at (±1, 10⁵), 1.059651e-11 at (±1, 3·10⁵), 1.255291e-10 at (0.2, 30). So **10 of the 23 end at an η* with the kind `F->0`** (the fitted α is 0.50023 against 2/(η*² + 4) = 0.50000) |
+| S23, the other 13 | at 10⁻¹² p(10⁻¹²)/p(10⁻¹⁰) = 11.36, 10.18, 9.970, 9.909, 9.860 at (±1, 10⁶ … 10⁸) (mirror pairs), 1.109 at (0.15, 30), 1.145 at (0.2, 100), 1.212 at (0.75, 10⁴). **The first acceptance line is not met for these 13**: they are undecided at 10⁻¹² |
+| S23, the 13, extension to 10⁻³⁰ with the ladder | `F->0` at η* = 4.123324e-13 ((±1, 10⁶)) and 8.396840e-16 ((±1, 10⁷)); `TINYSTEP` at x = 2.139e-14, 4.394e-17, 1.741e-18 for (±1, 3·10⁶), (±1, 3·10⁷), (±1, 10⁸), at 8.505e-15 for (0.15, 30) and at 2.190e-24 for (0.2, 100); `FLOOR` with p still rising at 10⁻³⁰ for (0.75, 10⁴) |
+
+Further, in the 188 floor points of #183 (S188, same walk): 13 `F->0` at η* from 2.67e-7 to 1.607e-12 (6 at the first pass, 7 after the ladder, the two
+beyond S23 at 1.607008e-12 for (0.01, 1) and 8.055400e-12 for (0.03, 3)), 162 `FLOOR` with p flat at 10⁻¹² (|p(10⁻¹²)/p(10⁻¹⁰) − 1| ≤ 0.10),
+and the 13 undecided of S23. Everything below 10⁻⁶ in S188 is in the output file.
+
+**The inner crossing.** At every `X:fold` stop the walk is at x_c with F/(x F′) = 0.6 to 1.0, and with the locator's bound lowered
+(1e-24 abs, the first rung) the same walk goes through x_c and ends `F->0` at η* = x_c/r with r = 1.4266 at (±1, 3·10⁵), 1.4272 at (±1, 10⁵), 1.9556 at
+(0.2, 30), 1.9955 at (0.03, 3), 1.9986 at (0.01, 1) and, at the map points of F_∞ = 0.0025 and 0.00125 and f = 10⁻¹⁰, 10⁻¹¹, r = 1.99961, 1.99980, 1.99964, 1.99981. So #205's
+η* ≈ x_c/2 holds as F_∞ → 0 and not at F_∞ = 1 (**numerical evidence**; the conjecture of #205 §2 is that of the map, not tested here). The stop at x_c is therefore, by the locator's
+estimate, a near-real pair of singularities at a distance between 1e-24 (the bound that lets the walk through) and 1e-18 (the bound that stopped it) at x_c ~ 3·10⁻¹⁰, and not a real singular point, which a Taylor walk could not pass; the walk's end is the `F->0` point behind it. The
+double-double fit reads the crossing as a `fold` at one of the four map points, (0.00125, c = 73.31): 2.000045e-9 against quad-double's `F->0` at 1.000130e-9 (stage g).
+
+**x in lane precision.** The library's walker holds x as an f64 and is not edited. Where the walk needs steps of fewer than 2.2e-16 x
+the f64 x ends the walk `TINYSTEP`. At the 5 crossings of S23 (x_c ≥ 1.5e-11, rung 1e-24) the walk with x as an f64 and the `xlane` walk (X = 2^M (x − b), D6)
+give the same end to 1e-12 relative, so the 10 ends of S23 above do not depend on it. Below 10⁻¹² the two differ at 7 of the 13 points of stage f: at (±1, 10⁷) f64 x ends `TINYSTEP` at the
+crossing 1.197413e-15 and `xlane` ends `F->0` at 8.396840e-16; at (±1, 3·10⁷) and (±1, 10⁸) f64 x stops at the crossing (6.266e-17, 2.483e-18) and `xlane` goes on to
+4.394e-17 and 1.741e-18 and ends `TINYSTEP`; at (0.2, 100) 4.325e-24 against 2.190e-24. The planted pair a ± 1e-7 i at a = 2³⁴ (`xlane`): f64 x is `NONFINITE` at the first step, `xlane` in quad-double
+reproduces F, F′, F″ at a − 1 to 6.4e-24, 1.3e-23, 1.3e-23 relative (bar 1e-18); in double-double it is wrong by 3.5e3 (the plant's conditioning, said in D6).
+
+**Lane.** Quad-double for every walk of record, double-double on the 27 points as the check (`lanes`: equal to 1e-9 at all 27, no crossing exception used) and
+octo-double at (1, 10⁴): `F->0` at 1.0184741984880987e-7 in all three lanes (relative difference 0.0). Quad-double takes about 4 s a point, double-double 0.2 s, octo-double 485 s.
+
+**The map (added acceptance).** First-order map η_pred(c)(1 + A(c) F_∞) of #205, c = c_pred(f) + a₁(f) F_∞:
+
+| f | F_∞ | c | walk η* | map | walk against map | zeroth order η_pred | walk against it |
+|---|---|---|---|---|---|---|---|
+| 1e-8 | 0.0025 | 65.097229 | 1.000415e-8 | 9.939726e-9 | +0.648 % | 8.832759e-9 | +13.26 % |
+| 1e-8 | 0.00125 | 64.871502 | 1.000103e-8 | 9.984354e-9 | +0.167 % | 9.398223e-9 | +6.41 % |
+| 1e-9 | 0.0025 | 73.583010 | 1.000522e-9 | 9.915382e-10 | +0.906 % | 8.635747e-10 | +15.86 % |
+| 1e-9 | 0.00125 | 73.314608 | 1.000130e-9 | 9.977875e-10 | +0.235 % | 9.292812e-10 | +7.62 % |
+
+All four are within 1 % of the first-order map (**numerical evidence**; the map is #205's **conditional** law). The differences fall by 3.9 and 3.9 per halving of F_∞ (O(F_∞²)).
+Against the zeroth-order η_pred(c) they are 6 % to 16 %: the map the 1 % bar is met by is the one with A(c). At f = 10⁻¹⁰ and 10⁻¹¹ (no bar, stage d, ladder ends) the walk is +1.22 % and +1.60 % above the map at F_∞ = 0.0025 and
++0.32 % and +0.42 % at 0.00125.
+
+**Checks and controls.** All 9 gating checks pass on the real data. The controls, each running every check on the ctl grid (11 points):
+
+| `--mutate=` | failed checks | declared | result |
+|---|---|---|---|
+| `locator-side` | `repro183`, `plant_9`, `lanes`, `next_lane`, `map1pct` | `repro183`, `plant_9`, `halving`, `map1pct`, `next_lane` | **SILENT on `halving`, EXTRA `lanes`** (exit 1) |
+| `plant-shift` | `plant_9`, `xlane` | `plant_9`, `xlane` | fired on target only |
+| `eq-coeff` | `repro183`, `halving`, `map1pct`, `next_lane` | the same | fired on target only (second run; the first run failed `notes_a` by a `KeyError` on a `NOSTART` record, **EXTRA**, fixed in `at_x`, kept as `ctl_eq-coeff_first_EXTRA_notes_a.log`) |
+| `flat-side` | `flat_test` | `flat_test` | fired on target only |
+| `map-scale` | `map1pct` | `map1pct` | fired on target only |
+| `xlane-off` | `xlane` | `xlane` | fired on target only |
+
+Under `locator-side` the planted blow-ups at 10⁻⁹ and the F->0 ends end `TINYSTEP` at the singular point (the walk goes through it). The point (0.2, 30) of the ctl grid still ends `X:fold` there, so
+`halving` has one `SINGULAR` end and agrees (9.7e-10), and `lanes` fails at it (double- and quad-double differ by 1.8e-9 > 1e-9). The declared set was a reading before the run; it is not changed in the table.
+
+**Default path.** With the options off the binary's output over the 818 grid points equals, line for line, that of a binary built from the unmodified `offgrid.rs`
+(`work/bit_for_bit.py`: 818 lines, 0 differ). Against #183's stored records (`work/diffkeys.py`) class, kind, η* and bar are equal at 818 of 818; `est` (the locator's fit) differs at 339 and `steps` at 18,
+and does so equally for the unmodified crate, so the difference is that of the pins (multishoot 5.0.0, multisolver 0.3.0, multidouble 6.1.0, since #216), not of this change;
+the floor states differ from the stored by at most 9.6e-23 relative (`work/regress_default.py`, which exits 1 for that `est` and `steps` difference).
+
+**Discrepancies, kept.** (1) Acceptance line 1 is not met at 10⁻¹² for 13 of the 27 points; the extension resolves 4 of them as `F->0` and not the rest. (2) The first comment of the issue (#185's `floor15` and the outward orbits) is not done. (3) The options of
+`offgrid.rs` reach the binary as `--mutate=KEY=VALUE` names (`deep=`, `deep-rstop=`, `deep-tiny=`, `plant=`, `xlane=`) because `src/bin/offgrid.rs` is not to be edited here; the default path is bit for bit (`repro183`: record equal, states to 4e-29). (4) D0(d)'s pilot is recorded in stage g. (5) A1 and A2. (6) `DESIGN_first.md` is the design as saved at 17:48 (the file time of the copy in `~/out204` is that of the second copy).
+
+**Status.** Every walk and every η*: **numerical evidence**. The planted cases: **checked** (exact states in the lane). `F->0` ends at the crossing points rest on the locator and the α fit (0.50023 against 0.50000, a 5e-4 relative deviation that is
+the same at all of them and is the fit's). The map: **conditional** (#205). Nothing is certified; no enclosure is computed.
+
+### Coordinator's review (#204)
+
+Read: the design as first saved (raw `DESIGN_first.md`), the amended design with A1 (both before the runs of record), the
+results, the report's list of what failed and the diff. The crate edits are confined to `offgrid.rs`, as the task required.
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`), into raw
+`I204-negative-mass-sprite2/mac_review` (`run_review.sh` there):
+- Stage a's nine checks (`inputs`, `repro183`, `plant_9`, `flat_test`, `lanes`, `next_lane`, `halving`, `map1pct`,
+  `xlane`): exit 0, 9 pass. Every PASS line equals the sprite's (x86_64) character for character but the path of #183's
+  records (`stage_a_vs_record.diff`).
+- `--mutate=locator-side --only=plant_9`: exit 1, `plant_9` fails, as declared.
+- The script reads #183's records from the sprite's path unless `--raw183=` is given; it was given here. The commands
+  quoted in R carry placeholders (`<checks>`, `<raw>`) and need that option on another machine.
+
+Remarks.
+- The first acceptance line is not met at 13 of 27 points: those 13 neither end by 10⁻¹² nor read flat by the 10 % bar
+  declared from #183. The bar was not changed. At 10 points of the 23 the walk ends `F->0` below the floor, so the floor
+  is not a log end there.
+- The inner-crossing ladder (the locator's bound lowered from 1e-18 to 1e-24) and the rule `X:` (F/(xF′) in [0.4, 1.6])
+  are the sprite's; the window of `X:` is not tested, as the report says.
+- `locator-side` was declared to fail `halving` and did not, and also failed `lanes`; reported, the declared set kept.
+- `xlane_walk` copies about 200 lines of `hp_walk`. It is to go when #309 moves the walker (follow-up).
+- η* = x_c/r with r → 2 as F_∞ → 0 and r = 1.427 at F_∞ = 1 is numerical evidence for #205's η* ≈ x_c/2 in its limit
+  only.
+
+Status: numerical evidence.
