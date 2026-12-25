@@ -1437,7 +1437,8 @@ mutations given, `arc`, `step` and the rows are byte-identical to `main` at f402
 Read: the design (raw `DESIGN.md`, before the runs of record), amendments A1 to A7 (each before the run it names), the
 results, the report's list of what failed and the diff. The files are those the task names: the crate's `cont.rs` and
 `main.rs`, the new `arcplant.rs` and `logp.rs`, and this section. The one line added at hypothesis 1 of section 7 is the
-coordinator's.
+coordinator's. The message of commit 42f21c2 lists the step cap `ds_max` among the options added; `ds_max` was already an
+option of `arc`, and the commit adds only its mutation `arcdsmax_old`.
 
 Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`, the crate built from the
 branch with `-C target-cpu=native`), into raw `I235-negative-mass-sprite2/mac_review` (`run_review.sh` there):
