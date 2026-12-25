@@ -178,3 +178,67 @@ max u = +9.2e-15: **a bias of float64-built data is not shown**, as predicted. M
 +2.05e-14 (k = 0..7) of the unmoved set, which stays the largest of the ten data sets. Whether that is a chance draw, or
 comes from exact relations of the float64 recurrence that a one-ulp move destroys, is not decided. Their binary128
 thresholds lie −4.6e-15 to −5.1e-15 from p*_F, as d does.
+
+## Results (2026-12-25)
+
+All numbers here are in [floor_split_output.txt](floor_split_output.txt). Spreads and standard errors are over
+brackets, not rigorous bounds.
+
+**Answer** (*numerical evidence*). The data's rounding is small and steady: |d| is 28 %, 5 % and 7 % of |m| at
+D = 4, 5, 6, with sd at most 1e-16 over brackets, and its sign is opposite to m at D = 4 and 6. The rest is made in the
+float64 evolution, and it is not a number belonging to the evolution alone: it depends on the data's bits. So the
+acceptance fails at D = 4 and D = 6, and no two-part split holds there.
+
+| D | K | mean m | mean d | mean e | \|d + e − m\| / \|m\| | A |
+|---|---|---|---|---|---|---|
+| 4 | 16 | +1.703e-14 | −4.80e-15 | −3.5e-16 | 1.303 ± 0.12 | **fails** |
+| 5 | 8 | −2.024e-13 | −1.049e-14 | −2.479e-13 | 0.277 ± 0.085 | passes |
+| 6 | 8 | −9.689e-13 | +6.74e-14 | −2.522e-12 | 1.534 ± 0.04 | **fails** |
+
+The ± is the standard error of the paired residual divided by |mean m|.
+
+**The D = 5 pass does not show that d and e add.** A also passes there with d left out (0.225), and the bar is within
+one standard error of the ratio. It says only that the float64 evolution shifts the two data sets by similar amounts.
+
+**The float64 shift of two data sets.** The residual d + e − m is e − (m − d): the difference between what the float64
+evolution does to the rounded binary128 data (e) and to dd's data (m − d).
+
+| D | on dd's data, m − d | on rounded binary128 data, e | difference in standard errors |
+|---|---|---|---|
+| 4 | +2.18e-14 | −3.5e-16 | 11 |
+| 5 | −1.92e-13 | −2.48e-13 | 3.3 |
+| 6 | −1.04e-12 | −2.52e-12 | 41 |
+
+The two data sets differ in about a third of their values, by at most 4.4e-15 relative (D2). At D = 4 one-ulp moves of
+the data alone spread the shift over 1.8e-14 (diagnostic U). No one-ulp ensemble was run at D = 5 or 6.
+
+**Controls and planted case.** R reproduces the stored binary128 bracket at D = 4 digit for digit (77 runs). D1, D2,
+Cd, Cq and Ca pass at every D. P1 passes: 2⁻⁵² noise gives rms 9.70e-15 over 16 brackets, inside [6.2e-15, 5.6e-14].
+It reproduces the scatter (sd 9.6e-15 against 7.6e-15), not the mean (+2.7e-15 against +1.70e-14). The rounding that qd
+carries and dd does not is negligible in binary128 (rq: rms 2.5e-17).
+
+**Mutations.** Every one fired as declared.
+
+| mutation | result |
+|---|---|
+| `data_b128` | d_0 = −3.0e-17; D1 fails 4 of 4 |
+| `data_f64` | p*_qd,0 and p*_qd,1 equal the stored float64 brackets; D2 fails 2 of 2 |
+| `noise_2m48` | rms 1.21e-13, P1 fails (16 times the 2⁻⁵² rms would be 1.55e-13) |
+| `noise_off` | rms 2.2e-17, P1 fails |
+| `drop_data` | A fails on the planted set (0.556). Real data: 1.021, 0.225 (passes), 1.603 at D = 4, 5, 6 |
+| `evol_sign` | A fails on the planted set (0.889). Real data: 1.261, 2.173, 3.673 |
+| `unmirrored` | U1 fails 8 of 8 |
+
+**What this means for the floor.** Computing the data in binary128 and rounding once does not remove the float64
+offset. |e| is smaller than |m| at D = 4 and larger at D = 5 and 6.
+
+**Run it,** from `notes/wormhole_evolution`, on aarch64 Linux with the raw repository beside the checkout:
+
+```
+python floor_split.py analyze   # exit 1: A fails at D = 4 and 6, 33 of 35 checks pass
+python floor_split.py ulp       # exit 0: diagnostics U and V, 13 of 13 checks pass
+```
+
+`bisect` runs one job; the job lists are in raw `I330-rpi5/lists/`. Cost: 129 jobs, 12.7 h of process time, 6.6 h at
+two processes. No bisection stopped before its tolerance. The first tries of the float64 and binary128 engine controls
+crashed on a missing output folder, were fixed (977320c) and were run again.
