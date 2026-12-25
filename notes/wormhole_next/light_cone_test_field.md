@@ -198,3 +198,23 @@ with `--mutate=NAME`, and the h⁴ expansion stops after `--stop` seconds (defau
 [negative-mass-raw](https://github.com/nmoinvaz/negative-mass-raw), folder `I363-dh170/`, commit f8073874: the
 recorded run (`ls_output.txt`), one output per mutation (`ls_mut_<name>.txt`), the declarations written before each run
 (`README.md`), the Stage 1 reproduction and the graph of C(n, s) at n = 18.5 (`c_scan_n18p5.svg`).
+
+## Coordinator's review (#363)
+
+Lighter review on the Mac (aarch64, Python 3.14.7, sympy 1.14.0, mpmath 1.3.0). The script reads no CLD file (it
+records the clone's commit only).
+
+| run | result |
+|---|---|
+| `light_cone_test_field.py` | exit 0, 54 PASS, 0 FAIL, 541 s; every line equal to `light_cone_test_field_output.txt` apart from timings, versions and the CLD path |
+| `--mutate=mux` (μ dropped) | exit 1; its PASS and FAIL lines equal raw `ls_mut_mux.txt` |
+
+**Verdict.** No condition on μ arises at n⁰ or n⁻¹ for the test field (checked symbolically, to h⁴), and the light cone
+adds no number to #34's μ∞ = −1.0020 ± 0.0026. "C(μ) = 0 ⇔ S(μ) = 0" stays *conditional* on CLD's gaps (a)–(c).
+The invertibility of the transport map is marked *proved*: the multiplier x/(1−x)(1−x²)^{−μ}e^{−J} has no zero on
+(0, 1). The F = 0 check compares the script's own ODE and Frobenius matching with CLD's closed form, and `cwrong` fires
+that comparison (D1, D2b). D2 and D3 do not fire under `cwrong` because they scan the script's own C; the declaration
+was wrong, not the check. The approval's conditions (zeros told from poles by a declared rule, C through the script's
+own chain, `gsign` not counted as a control) are met.
+
+Commands: raw `I363-dh170/mac_review/run_review.sh`.
