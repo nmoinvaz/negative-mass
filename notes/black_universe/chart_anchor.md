@@ -249,3 +249,27 @@ chart_anchor.py check --only=O1                        # SRC=<dir of main>: pass
 chart_anchor.py reruns RAW LABEL... [--mutate=rerun_flip] ; chart_anchor.py caches DIRA DIRB... [--mutate=cache_ulp]
 chart_anchor.py mutations DIR r_mut_
 ```
+
+## Coordinator's review (#337)
+
+Read: the design (raw `DESIGN.md`, 20:10 UTC, kept line for line through the sprite restart at 20:46), the resume note, the
+results, the disclosures and the diff: `chart_anchor.{py,md,_output.txt}` new, `horizon_sector.py` (+27 −4) and `linear.py`
+(+9 −1).
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`), into raw
+`I337-negative-mass-sprite2/mac_review` (`run_review.sh` there): `check`, 54 checks, 0 failed, the record's verdicts;
+`check --mutate=guard_off`, exit 1, the record's fired set. The dumps, the instrument and the users' reruns were not
+repeated. The raw folder keeps the nine byte-comparison dumps (29 to 46 MB each) as a sha256 manifest,
+`npz_manifest.sha256`; `chart_anchor.py dump` regenerates them.
+
+Remarks.
+- The default arguments are byte-identical to main at every construction compared, and the instrument saw 0 of 2.77e9
+  queries beyond a table, so the new raise changes no existing verdict. That is what keeps #335, #336 and #338 valid.
+- #322 (`remainder.py`) and #279 (`late_growth.py`) rest on byte equality of their caches, not a full rerun; the issue's
+  literal "reruns" is not met for those two.
+- C0 differs from #310's record at all five members, far below the bar. Main's own check prints this run's values on the
+  sprite, so the change is not the cause; the record was made on another machine.
+- Check code changed after the design (S1, O1, `old_on_new`, the 30 s limit in C0s after `anchor_off` hung #310's
+  `rho_ref`); the note lists each. No bar moved.
+
+Status: *numerical evidence*.
