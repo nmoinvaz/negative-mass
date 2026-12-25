@@ -555,6 +555,8 @@ Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python` with numpy 
 
   One realization, read post hoc; it is not an ensemble. It says the floor's size is set largely by the BLAS: a factor of about
   70 between Accelerate and the two OpenBLAS kernels here, against the factor 2 between the two OpenBLAS kernels that A2 found.
+  2026-12-25: not borne out by ensembles. In #720 (below) A on Accelerate is 0.76 to 1.57 times A on OpenBLAS, and this
+  realization is the second lowest of its 24.
 
 Rulings and remarks.
 - RATIO stays failed for `base` as declared. A3's switch to a same-machine A_5 came before any (6, 1000) number and is kept; with
@@ -787,3 +789,32 @@ Not tested: (5, 6000, tol) has one realization in #271 (its stored gap is +3.114
 #198's bar, |D_crate/D_scipy − 1| ≤ 1e-8 at (6, 12000), is below the `base` floor measured there (rms 2.62e-8 on #271's eight, `floor-check`), and #114's stored `base` gap there, −1.916e-08, is at z = −0.47 of that ensemble.
 So a `base` gap above 1e-8 at that cell is within the floor on this evidence, and the bar cannot separate a crate error from the floor for `base`.
 The `tol` (rtol 1e-12) floor, which is the variant the bar is for, is not measured on any BLAS: #271 has one realization at (5, 6000, tol), rms 1.54e-09, 0.29 of the `base` prediction. One draw is not a basis, and no statement about the bar for that variant rests on this issue.
+
+### Coordinator's review (#720)
+
+Read: the design (commit 4545d8ea and issue comment 8071647206, before any realization of record), D1 and D2, the results
+and the diff. The files are those the task names: `taylor_drift.py` gains `blas-info`, `blas-check` and `floor-run
+--record-blas`, no existing mode's output changes, and `taylor_drift_i720_mac.sh` is new. The Mac's 48 realizations were run
+by the coordinator with that script, unchanged (raw `I720-mac`).
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, `nice -n 10`), into raw `I720-dh170/mac_review` (`run_review.sh`
+there), on the committed folders:
+- `blas-check ... --pin` as quoted above: every RESULT and PRED line equals the record's, and 13 of 14 checks pass. B_PIN
+  fails, because it asks a fresh process on the machine it runs on which OpenBLAS kernel loads, and the Mac has Accelerate.
+  The quoted command therefore exits 0 only on an OpenBLAS machine. Without `--pin`, 13 of 13 pass (with
+  `VECLIB_MAXIMUM_THREADS=1`; without it B_PLANT_T fires, as it should).
+- `blas-check --pin --mutate=mix_blas`: exit 1, with the record's fired set (B_PLANT_H, B_PLANT_T, B_HOMOG, B_TAG, B_PIN,
+  B_REPRO).
+No realization was rerun.
+
+Ruling on #198. The BLAS no longer blocks it: A carries between Accelerate and two OpenBLAS kernels within a factor 2 at
+γ = 1000, so no Mac-specific factor applies. What still blocks it is the `tol` (rtol 1e-12) floor, the variant #198's bar is
+for, which is not measured on any BLAS. #198 waits on #685, which measures it.
+
+Remarks.
+- The prediction R = 0.075, built on #686's one Mac realization, is falsified at all four (l, kernel) cases. The written rule
+  gives carry on Haswell and undecided on Nehalem, so it makes no combined statement, and none is made here.
+- A_6 / A_5 is undecided in every group; the planted pairs said n = 24 would be weak.
+- B_PIN and B_REPRO under `mix_blas`, and B_REPRO under `kernel_swap`, fire beyond the design's lists, on the planted tags.
+
+Status: *numerical evidence*. The error bars are bootstrap spreads over chunk grids, not bounds.
