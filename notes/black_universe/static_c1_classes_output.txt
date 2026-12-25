@@ -1,0 +1,261 @@
+# static_c1_classes.py: output of record (#338), assembled from negative-mass-raw I338-negative-mass-sprite1/runs, code at the working tree of worktree ~/w338 on 3a6fc45
+# started 2026-12-24T20:10:53Z, classes done 2026-12-24T20:15:20Z, finished 2026-12-24T20:28:26Z
+
+## check: control (c = -1.5, -0.3, schw), chart and plant (five members), classes (five members); every run exit 0
+static_c1_classes check: stage control, members ['-10', '-3', '-0.5', '-0.1', '-0.01'], control members ['-1.5'], mutation None, cache /home/sprite/out338/raw/I338-negative-mass-sprite1/cache
+[pass] T8[-1.5]: c=-1.5 A0: c1 1.1955147e-03, kappa r_S c1 6.9654161e-04, Theta 1.0e-10, dr(S) 7.8e-11, dM cuts 7.9e-11; c=-1.5 A1R: c1 4.8374498e-05, kappa r_S c1 2.8184389e-05, Theta 7.0e-10, dr(S) 1.6e-10, dM cuts 6.9e-10; c=-1.5 A1L: c1 1.9349799e-03, kappa r_S c1 1.1273756e-03, Theta 4.4e-11, dr(S) 2.7e-11, dM cuts 4.3e-11; c=-1.5 G: c1 -7.8337329e-14, kappa r_S c1 -4.5641606e-14, Theta 8.1e-09, dr(S) 7.8e-09, dM cuts 7.8e-09
+ROW -1.5 A0 c1 1.1955147e-03 kr_S_c1 6.9654161e-04 c2 3.7613e-03 th 1.037e-10 S 7.777e-11 M 7.909e-11
+[pass] T8th[-1.5 A0]: max |Theta_gen + r_S c1|/(r_S scale) 1.04e-10 (bar 1e-6; c1 1.1955147e-03, scale 1.2e-03, kappa r_S c1 6.9654161e-04)
+[pass] T8S[-1.5 A0]: |dr(S) - c1|/scale 7.78e-11 (bar 1e-6; c1 1.1955147e-03, scale 1.2e-03, kappa r_S c1 6.9654161e-04)
+[pass] T8M[-1.5 A0]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 7.91e-11 (bar 1e-6; c1 1.1955147e-03, scale 1.2e-03, kappa r_S c1 6.9654161e-04)
+ROW -1.5 A1R c1 4.8374498e-05 kr_S_c1 2.8184389e-05 c2 9.6749e-04 th 6.951e-10 S 1.636e-10 M 6.948e-10
+[pass] T8th[-1.5 A1R]: max |Theta_gen + r_S c1|/(r_S scale) 6.95e-10 (bar 1e-6; c1 4.8374498e-05, scale 4.8e-05, kappa r_S c1 2.8184389e-05)
+[pass] T8S[-1.5 A1R]: |dr(S) - c1|/scale 1.64e-10 (bar 1e-6; c1 4.8374498e-05, scale 4.8e-05, kappa r_S c1 2.8184389e-05)
+[pass] T8M[-1.5 A1R]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 6.95e-10 (bar 1e-6; c1 4.8374498e-05, scale 4.8e-05, kappa r_S c1 2.8184389e-05)
+ROW -1.5 A1L c1 1.9349799e-03 kr_S_c1 1.1273756e-03 c2 2.6941e-03 th 4.369e-11 S 2.702e-11 M 4.348e-11
+[pass] T8th[-1.5 A1L]: max |Theta_gen + r_S c1|/(r_S scale) 4.37e-11 (bar 1e-6; c1 1.9349799e-03, scale 1.9e-03, kappa r_S c1 1.1273756e-03)
+[pass] T8S[-1.5 A1L]: |dr(S) - c1|/scale 2.70e-11 (bar 1e-6; c1 1.9349799e-03, scale 1.9e-03, kappa r_S c1 1.1273756e-03)
+[pass] T8M[-1.5 A1L]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 4.35e-11 (bar 1e-6; c1 1.9349799e-03, scale 1.9e-03, kappa r_S c1 1.1273756e-03)
+ROW -1.5 G c1 -7.8337329e-14 kr_S_c1 -4.5641606e-14 c2 -4.2620e-04 th 8.146e-09 S 7.834e-09 M 7.776e-09
+[pass] T8th[-1.5 G]: max |Theta_gen + r_S c1|/(r_S scale) 8.15e-09 (bar 1e-6; c1 -7.8337329e-14, scale 1.0e-05, kappa r_S c1 -4.5641606e-14)
+[pass] T8S[-1.5 G]: |dr(S) - c1|/scale 7.83e-09 (bar 1e-6; c1 -7.8337329e-14, scale 1.0e-05, kappa r_S c1 -4.5641606e-14)
+[pass] T8M[-1.5 G]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 7.78e-09 (bar 1e-6; c1 -7.8337329e-14, scale 1.0e-05, kappa r_S c1 -4.5641606e-14)
+[pass] T8agree[-1.5]: driver rows pass, T8[-1.5] of #301 pass
+[pass] K8[-1.5]: c1, kappa r_S c1, c2 and the three deviations equal #301's printed values to its printed digits  [69 s]
+        (stage control: 15 checks, 0 fail, 69 s)
+
+15 of 15 checks pass  [69 s]  mutation: None
+static_c1_classes check: stage control, members ['-10', '-3', '-0.5', '-0.1', '-0.01'], control members ['-0.3'], mutation None, cache /home/sprite/out338/raw/I338-negative-mass-sprite1/cache
+[pass] T8[-0.3]: c=-0.3 A0: c1 2.9850145e-03, kappa r_S c1 2.4471598e-03, Theta 1.4e-07, dr(S) 1.4e-07, dM cuts 1.4e-07; c=-0.3 A1R: c1 7.8267371e-05, kappa r_S c1 6.4164768e-05, Theta 1.9e-07, dr(S) 1.9e-07, dM cuts 1.9e-07; c=-0.3 A1L: c1 3.1306952e-03, kappa r_S c1 2.5665910e-03, Theta 9.3e-08, dr(S) 9.3e-08, dM cuts 9.3e-08; c=-0.3 G: c1 -2.4708997e-12, kappa r_S c1 -2.0256807e-12, Theta 2.5e-07, dr(S) 2.5e-07, dM cuts 2.5e-07
+ROW -0.3 A0 c1 2.9850145e-03 kr_S_c1 2.4471598e-03 c2 3.8836e-02 th 1.358e-07 S 1.354e-07 M 1.353e-07
+[pass] T8th[-0.3 A0]: max |Theta_gen + r_S c1|/(r_S scale) 1.36e-07 (bar 1e-6; c1 2.9850145e-03, scale 3.0e-03, kappa r_S c1 2.4471598e-03)
+[pass] T8S[-0.3 A0]: |dr(S) - c1|/scale 1.35e-07 (bar 1e-6; c1 2.9850145e-03, scale 3.0e-03, kappa r_S c1 2.4471598e-03)
+[pass] T8M[-0.3 A0]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 1.35e-07 (bar 1e-6; c1 2.9850145e-03, scale 3.0e-03, kappa r_S c1 2.4471598e-03)
+ROW -0.3 A1R c1 7.8267371e-05 kr_S_c1 6.4164768e-05 c2 1.5653e-03 th 1.942e-07 S 1.935e-07 M 1.938e-07
+[pass] T8th[-0.3 A1R]: max |Theta_gen + r_S c1|/(r_S scale) 1.94e-07 (bar 1e-6; c1 7.8267371e-05, scale 7.8e-05, kappa r_S c1 6.4164768e-05)
+[pass] T8S[-0.3 A1R]: |dr(S) - c1|/scale 1.94e-07 (bar 1e-6; c1 7.8267371e-05, scale 7.8e-05, kappa r_S c1 6.4164768e-05)
+[pass] T8M[-0.3 A1R]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 1.94e-07 (bar 1e-6; c1 7.8267371e-05, scale 7.8e-05, kappa r_S c1 6.4164768e-05)
+ROW -0.3 A1L c1 3.1306952e-03 kr_S_c1 2.5665910e-03 c2 3.4453e-02 th 9.318e-08 S 9.280e-08 M 9.289e-08
+[pass] T8th[-0.3 A1L]: max |Theta_gen + r_S c1|/(r_S scale) 9.32e-08 (bar 1e-6; c1 3.1306952e-03, scale 3.1e-03, kappa r_S c1 2.5665910e-03)
+[pass] T8S[-0.3 A1L]: |dr(S) - c1|/scale 9.28e-08 (bar 1e-6; c1 3.1306952e-03, scale 3.1e-03, kappa r_S c1 2.5665910e-03)
+[pass] T8M[-0.3 A1L]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 9.29e-08 (bar 1e-6; c1 3.1306952e-03, scale 3.1e-03, kappa r_S c1 2.5665910e-03)
+ROW -0.3 G c1 -2.4708997e-12 kr_S_c1 -2.0256807e-12 c2 -1.8254e-03 th 2.484e-07 S 2.471e-07 M 2.481e-07
+[pass] T8th[-0.3 G]: max |Theta_gen + r_S c1|/(r_S scale) 2.48e-07 (bar 1e-6; c1 -2.4708997e-12, scale 1.0e-05, kappa r_S c1 -2.0256807e-12)
+[pass] T8S[-0.3 G]: |dr(S) - c1|/scale 2.47e-07 (bar 1e-6; c1 -2.4708997e-12, scale 1.0e-05, kappa r_S c1 -2.0256807e-12)
+[pass] T8M[-0.3 G]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 2.48e-07 (bar 1e-6; c1 -2.4708997e-12, scale 1.0e-05, kappa r_S c1 -2.0256807e-12)
+[pass] T8agree[-0.3]: driver rows pass, T8[-0.3] of #301 pass
+[pass] K8[-0.3]: c1, kappa r_S c1, c2 and the three deviations equal #301's printed values to its printed digits  [68 s]
+        (stage control: 15 checks, 0 fail, 68 s)
+
+15 of 15 checks pass  [68 s]  mutation: None
+static_c1_classes check: stage control, members ['-10', '-3', '-0.5', '-0.1', '-0.01'], control members ['schw'], mutation None, cache /home/sprite/out338/raw/I338-negative-mass-sprite1/cache
+[pass] T8[schw]: Schwarzschild A0: c1 1.0397402e-03, kappa r_S c1 5.1987008e-04, Theta 7.2e-11, dr(S) 1.6e-12, dM cuts 7.2e-11; Schwarzschild A1R: c1 4.8088938e-05, kappa r_S c1 2.4044469e-05, Theta 8.6e-10, dr(S) 2.6e-10, dM cuts 8.7e-10; Schwarzschild A1L: c1 1.9235575e-03, kappa r_S c1 9.6177876e-04, Theta 7.4e-12, dr(S) 2.2e-13, dM cuts 3.9e-12
+ROW schw A0 c1 1.0397402e-03 kr_S_c1 5.1987008e-04 c2 7.9480e-04 th 7.220e-11 S 1.626e-12 M 7.234e-11
+[pass] T8th[schw A0]: max |Theta_gen + r_S c1|/(r_S scale) 7.22e-11 (bar 1e-6; c1 1.0397402e-03, scale 1.0e-03, kappa r_S c1 5.1987008e-04)
+[pass] T8S[schw A0]: |dr(S) - c1|/scale 1.63e-12 (bar 1e-6; c1 1.0397402e-03, scale 1.0e-03, kappa r_S c1 5.1987008e-04)
+[pass] T8M[schw A0]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 7.23e-11 (bar 1e-6; c1 1.0397402e-03, scale 1.0e-03, kappa r_S c1 5.1987008e-04)
+ROW schw A1R c1 4.8088938e-05 kr_S_c1 2.4044469e-05 c2 9.6178e-04 th 8.649e-10 S 2.571e-10 M 8.651e-10
+[pass] T8th[schw A1R]: max |Theta_gen + r_S c1|/(r_S scale) 8.65e-10 (bar 1e-6; c1 4.8088938e-05, scale 4.8e-05, kappa r_S c1 2.4044469e-05)
+[pass] T8S[schw A1R]: |dr(S) - c1|/scale 2.57e-10 (bar 1e-6; c1 4.8088938e-05, scale 4.8e-05, kappa r_S c1 2.4044469e-05)
+[pass] T8M[schw A1R]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 8.65e-10 (bar 1e-6; c1 4.8088938e-05, scale 4.8e-05, kappa r_S c1 2.4044469e-05)
+ROW schw A1L c1 1.9235575e-03 kr_S_c1 9.6177876e-04 c2 1.1350e-15 th 7.374e-12 S 2.216e-13 M 3.925e-12
+[pass] T8th[schw A1L]: max |Theta_gen + r_S c1|/(r_S scale) 7.37e-12 (bar 1e-6; c1 1.9235575e-03, scale 1.9e-03, kappa r_S c1 9.6177876e-04)
+[pass] T8S[schw A1L]: |dr(S) - c1|/scale 2.22e-13 (bar 1e-6; c1 1.9235575e-03, scale 1.9e-03, kappa r_S c1 9.6177876e-04)
+[pass] T8M[schw A1L]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 3.93e-12 (bar 1e-6; c1 1.9235575e-03, scale 1.9e-03, kappa r_S c1 9.6177876e-04)
+[pass] T8agree[schw]: driver rows pass, T8[schw] of #301 pass
+[pass] K8[schw]: c1, kappa r_S c1, c2 and the three deviations equal #301's printed values to its printed digits  [31 s]
+        (stage control: 12 checks, 0 fail, 31 s)
+
+12 of 12 checks pass  [31 s]  mutation: None
+static_c1_classes check: stage chart,plant, members ['-10'], control members ['-1.5', '-0.3', 'schw'], mutation None, cache /home/sprite/out338/raw/I338-negative-mass-sprite1/cache
+[pass] C0[-10]: rho_c 5.19708, rho_hi 134.7, rho(1e12) 104.1440 (ref 104.1440); max 2.6e-10 at Pi = 0.0001
+[pass] CN[-10]: table [-11.803, 134.735]; rho(Pi = -0.18) 3.9575, rho(Pi = 6) 7.6214, margins 15.76 and 127.11 (bar >= 0.5); max |rho - ref|/|rho - rho_h| 1.1e-10 at Pi = -0.18 (bar 1e-9), rho_h 4.197082
+        (chart[-10] 2 s, rho_c 5.19708)
+        (stage chart: 2 checks, 0 fail, 4 s)
+[pass] T7[-10]: c=-10: errors 1.75e-06, 4.37e-07, 1.09e-07, 2.73e-08, ratio 4.00; c1 fit 2.0e-13, dr(S) 7.3e-15, Theta_gen 3.3e-11, dM cuts vs exact 3.3e-11, kappa r_S c1 vs dM cuts 3.3e-11; c2 1.2e-14
+[pass] P7[-10]: error/scale 1.75e-06, 4.37e-07, 1.09e-07, 2.73e-08 vs #310 1.75e-06, 4.37e-07, 1.09e-07, 2.73e-08 (1%); relative errors 2.00e-13, 7.30e-15, 3.30e-11, 3.30e-11, 3.30e-11 vs #310 4.60e-14, 4.50e-14, 1.40e-10, 1.40e-10, 1.40e-10 (<= max(10x, 1e-9))  [19 s]
+        (stage plant: 2 checks, 0 fail, 21 s)
+
+4 of 4 checks pass  [25 s]  mutation: None
+static_c1_classes check: stage chart,plant, members ['-3'], control members ['-1.5', '-0.3', 'schw'], mutation None, cache /home/sprite/out338/raw/I338-negative-mass-sprite1/cache
+[pass] C0[-3]: rho_c 2.11873, rho_hi 52.4, rho(1e12) 36.7638 (ref 36.7638); max 1.2e-12 at Pi = 0.0001
+[pass] CN[-3]: table [-14.881, 52.409]; rho(Pi = -0.18) 0.6620, rho(Pi = 6) 3.5012, margins 15.54 and 48.91 (bar >= 0.5); max |rho - ref|/|rho - rho_h| 1.4e-12 at Pi = -0.18 (bar 1e-9), rho_h 1.118725
+        (chart[-3] 1 s, rho_c 2.11873)
+        (stage chart: 2 checks, 0 fail, 2 s)
+[pass] T7[-3]: c=-3: errors 2.38e-04, 5.96e-05, 1.49e-05, 3.73e-06, ratio 4.00; c1 fit 3.7e-11, dr(S) 6.0e-13, Theta_gen 2.9e-11, dM cuts vs exact 2.8e-11, kappa r_S c1 vs dM cuts 6.6e-11; c2 -8.3e-14
+[pass] P7[-3]: error/scale 2.38e-04, 5.96e-05, 1.49e-05, 3.73e-06 vs #310 2.38e-04, 5.96e-05, 1.49e-05, 3.73e-06 (1%); relative errors 3.70e-11, 6.00e-13, 2.90e-11, 2.80e-11, 6.60e-11 vs #310 3.50e-11, 3.30e-12, 9.30e-11, 5.30e-11, 3.80e-11 (<= max(10x, 1e-9))  [18 s]
+        (stage plant: 2 checks, 0 fail, 18 s)
+
+4 of 4 checks pass  [20 s]  mutation: None
+static_c1_classes check: stage chart,plant, members ['-0.5'], control members ['-1.5', '-0.3', 'schw'], mutation None, cache /home/sprite/out338/raw/I338-negative-mass-sprite1/cache
+[pass] C0[-0.5]: rho_c 0.475927, rho_hi 45.1, rho(1e12) 20.5586 (ref 20.5586); max 5.4e-13 at Pi = 0.0001
+[pass] CN[-0.5]: table [-16.524, 45.086]; rho(Pi = -0.18) -1.0069, rho(Pi = 6) 1.5737, margins 15.52 and 43.51 (bar >= 0.5); max |rho - ref|/|rho - rho_h| 1.2e-13 at Pi = 0.01 (bar 1e-9), rho_h -0.524073
+        (chart[-0.5] 1 s, rho_c 0.475927)
+        (stage chart: 2 checks, 0 fail, 1 s)
+[pass] T7[-0.5]: c=-0.5: errors 2.78e-03, 6.95e-04, 1.74e-04, 4.34e-05, ratio 4.00; c1 fit 4.7e-10, dr(S) 4.8e-11, Theta_gen 2.2e-10, dM cuts vs exact 5.4e-11, kappa r_S c1 vs dM cuts 4.8e-10; c2 -2.3e-14
+[pass] P7[-0.5]: error/scale 2.78e-03, 6.95e-04, 1.74e-04, 4.34e-05 vs #310 2.78e-03, 6.95e-04, 1.74e-04, 4.34e-05 (1%); relative errors 4.70e-10, 4.80e-11, 2.20e-10, 5.40e-11, 4.80e-10 vs #310 4.70e-10, 4.80e-11, 1.80e-10, 5.40e-11, 5.10e-10 (<= max(10x, 1e-9))  [18 s]
+        (stage plant: 2 checks, 0 fail, 18 s)
+
+4 of 4 checks pass  [19 s]  mutation: None
+static_c1_classes check: stage chart,plant, members ['-0.1'], control members ['-1.5', '-0.3', 'schw'], mutation None, cache /home/sprite/out338/raw/I338-negative-mass-sprite1/cache
+[pass] C0[-0.1]: rho_c -1.02488, rho_hi 43.7, rho(1e12) 32.2152 (ref 32.2152); max 3.4e-12 at Pi = 0.0001
+[pass] CN[-0.1]: table [-18.025, 43.685]; rho(Pi = -0.18) -2.2752, rho(Pi = 6) 0.8187, margins 15.75 and 42.87 (bar >= 0.5); max |rho - ref|/|rho - rho_h| 3.7e-11 at Pi = -0.1 (bar 1e-9), rho_h -2.024885
+        (chart[-0.1] 2 s, rho_c -1.02488)
+        (stage chart: 2 checks, 0 fail, 2 s)
+[pass] T7[-0.1]: c=-0.1: errors 1.10e-04, 2.74e-05, 6.86e-06, 1.71e-06, ratio 4.00; c1 fit 2.1e-10, dr(S) 4.3e-11, Theta_gen 3.2e-10, dM cuts vs exact 1.4e-10, kappa r_S c1 vs dM cuts 2.1e-10; c2 -1.1e-15
+[pass] P7[-0.1]: error/scale 1.10e-04, 2.74e-05, 6.86e-06, 1.71e-06 vs #310 1.10e-04, 2.74e-05, 6.86e-06, 1.71e-06 (1%); relative errors 2.10e-10, 4.30e-11, 3.20e-10, 1.40e-10, 2.10e-10 vs #310 1.30e-10, 2.90e-11, 2.30e-10, 9.50e-11, 2.30e-10 (<= max(10x, 1e-9))  [18 s]
+        (stage plant: 2 checks, 0 fail, 18 s)
+
+4 of 4 checks pass  [20 s]  mutation: None
+static_c1_classes check: stage chart,plant, members ['-0.01'], control members ['-1.5', '-0.3', 'schw'], mutation None, cache /home/sprite/out338/raw/I338-negative-mass-sprite1/cache
+[pass] C0[-0.01]: rho_c -6.00216, rho_hi 103.6, rho(1e12) 89.4508 (ref 89.4508); max 8.2e-12 at Pi = 0.0001
+[pass] CN[-0.01]: table [-23.002, 103.593]; rho(Pi = -0.18) -7.1987, rho(Pi = 6) -2.5791, margins 15.80 and 106.17 (bar >= 0.5); max |rho - ref|/|rho - rho_h| 1.1e-13 at Pi = 6 (bar 1e-9), rho_h -7.002156
+        (chart[-0.01] 2 s, rho_c -6.00216)
+        (stage chart: 2 checks, 0 fail, 2 s)
+[pass] T7[-0.01]: c=-0.01: errors 1.36e-06, 3.40e-07, 8.51e-08, 2.13e-08, ratio 4.00; c1 fit 1.3e-10, dr(S) 1.8e-12, Theta_gen 6.1e-09, dM cuts vs exact 4.6e-09, kappa r_S c1 vs dM cuts 4.7e-09; c2 -4.0e-16
+[pass] P7[-0.01]: error/scale 1.36e-06, 3.40e-07, 8.51e-08, 2.13e-08 vs #310 1.36e-06, 3.40e-07, 8.51e-08, 2.13e-08 (1%); relative errors 1.30e-10, 1.80e-12, 6.10e-09, 4.60e-09, 4.70e-09 vs #310 2.20e-11, 2.70e-12, 8.40e-09, 5.20e-09, 5.20e-09 (<= max(10x, 1e-9))  [22 s]
+        (stage plant: 2 checks, 0 fail, 22 s)
+
+4 of 4 checks pass  [24 s]  mutation: None
+static_c1_classes check: stage classes, members ['-10'], control members ['-1.5', '-0.3', 'schw'], mutation None, cache /home/sprite/out338/raw/I338-negative-mass-sprite1/cache
+[pass] CF[-10]: readings of A0 at h = 0.005 from the cached nodes equal those of the full array bit for bit over 21 numbers; max |diff| 0.0e+00
+[pass] T8[-10]: c=-10 A0: c1 1.0315285e-03, kappa r_S c1 5.1859292e-04, Theta 6.7e-11, dr(S) 1.3e-12, dM cuts 6.7e-11; c=-10 A1R: c1 4.8538228e-05, kappa r_S c1 2.4402217e-05, Theta 5.3e-10, dr(S) 1.4e-10, dM cuts 5.3e-10; c=-10 A1L: c1 1.9415291e-03, kappa r_S c1 9.7608868e-04, Theta 2.0e-12, dr(S) 1.5e-13, dM cuts 1.0e-12; c=-10 G: c1 -9.4404383e-15, kappa r_S c1 -4.7461069e-15, Theta 1.1e-09, dr(S) 9.4e-10, dM cuts 1.1e-09
+ROW -10 A0 c1 1.0315285e-03 kr_S_c1 5.1859292e-04 c2 6.3004e-04 th 6.665e-11 S 1.331e-12 M 6.662e-11
+[pass] T8th[-10 A0]: max |Theta_gen + r_S c1|/(r_S scale) 6.66e-11 (bar 1e-6; c1 1.0315285e-03, scale 1.0e-03, kappa r_S c1 5.1859292e-04)
+[pass] T8S[-10 A0]: |dr(S) - c1|/scale 1.33e-12 (bar 1e-6; c1 1.0315285e-03, scale 1.0e-03, kappa r_S c1 5.1859292e-04)
+[pass] T8M[-10 A0]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 6.66e-11 (bar 1e-6; c1 1.0315285e-03, scale 1.0e-03, kappa r_S c1 5.1859292e-04)
+ROW -10 A1R c1 4.8538228e-05 kr_S_c1 2.4402217e-05 c2 9.7076e-04 th 5.317e-10 S 1.420e-10 M 5.349e-10
+[pass] T8th[-10 A1R]: max |Theta_gen + r_S c1|/(r_S scale) 5.32e-10 (bar 1e-6; c1 4.8538228e-05, scale 4.9e-05, kappa r_S c1 2.4402217e-05)
+[pass] T8S[-10 A1R]: |dr(S) - c1|/scale 1.42e-10 (bar 1e-6; c1 4.8538228e-05, scale 4.9e-05, kappa r_S c1 2.4402217e-05)
+[pass] T8M[-10 A1R]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 5.35e-10 (bar 1e-6; c1 4.8538228e-05, scale 4.9e-05, kappa r_S c1 2.4402217e-05)
+ROW -10 A1L c1 1.9415291e-03 kr_S_c1 9.7608868e-04 c2 2.6465e-05 th 1.989e-12 S 1.523e-13 M 1.048e-12
+[pass] T8th[-10 A1L]: max |Theta_gen + r_S c1|/(r_S scale) 1.99e-12 (bar 1e-6; c1 1.9415291e-03, scale 1.9e-03, kappa r_S c1 9.7608868e-04)
+[pass] T8S[-10 A1L]: |dr(S) - c1|/scale 1.52e-13 (bar 1e-6; c1 1.9415291e-03, scale 1.9e-03, kappa r_S c1 9.7608868e-04)
+[pass] T8M[-10 A1L]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 1.05e-12 (bar 1e-6; c1 1.9415291e-03, scale 1.9e-03, kappa r_S c1 9.7608868e-04)
+ROW -10 G c1 -9.4404383e-15 kr_S_c1 -4.7461069e-15 c2 -1.1085e-04 th 1.099e-09 S 9.401e-10 M 1.096e-09
+[pass] T8th[-10 G]: max |Theta_gen + r_S c1|/(r_S scale) 1.10e-09 (bar 1e-6; c1 -9.4404383e-15, scale 1.0e-05, kappa r_S c1 -4.7461069e-15)
+[pass] T8S[-10 G]: |dr(S) - c1|/scale 9.40e-10 (bar 1e-6; c1 -9.4404383e-15, scale 1.0e-05, kappa r_S c1 -4.7461069e-15)
+[pass] T8M[-10 G]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 1.10e-09 (bar 1e-6; c1 -9.4404383e-15, scale 1.0e-05, kappa r_S c1 -4.7461069e-15)
+[pass] T8agree[-10]: driver rows pass, T8[-10] of #301 pass
+        (classes[-10] 72 s, rho_c 5.19708)
+        (stage classes: 15 checks, 0 fail, 74 s)
+
+15 of 15 checks pass  [74 s]  mutation: None
+static_c1_classes check: stage classes, members ['-3'], control members ['-1.5', '-0.3', 'schw'], mutation None, cache /home/sprite/out338/raw/I338-negative-mass-sprite1/cache
+[pass] CF[-3]: readings of A0 at h = 0.005 from the cached nodes equal those of the full array bit for bit over 21 numbers; max |diff| 0.0e+00
+[pass] T8[-3]: c=-3 A0: c1 1.1985298e-03, kappa r_S c1 6.3191478e-04, Theta 2.5e-11, dr(S) 3.6e-12, dM cuts 2.4e-11; c=-3 A1R: c1 4.4818116e-05, kappa r_S c1 2.3629975e-05, Theta 1.7e-09, dr(S) 1.5e-09, dM cuts 1.7e-09; c=-3 A1L: c1 1.7927246e-03, kappa r_S c1 9.4519899e-04, Theta 5.6e-11, dr(S) 4.8e-11, dM cuts 5.5e-11; c=-3 G: c1 -1.3470744e-13, kappa r_S c1 -7.1023367e-14, Theta 1.4e-08, dr(S) 1.3e-08, dM cuts 1.4e-08
+ROW -3 A0 c1 1.1985298e-03 kr_S_c1 6.3191478e-04 c2 3.8428e-03 th 2.453e-11 S 3.589e-12 M 2.436e-11
+[pass] T8th[-3 A0]: max |Theta_gen + r_S c1|/(r_S scale) 2.45e-11 (bar 1e-6; c1 1.1985298e-03, scale 1.2e-03, kappa r_S c1 6.3191478e-04)
+[pass] T8S[-3 A0]: |dr(S) - c1|/scale 3.59e-12 (bar 1e-6; c1 1.1985298e-03, scale 1.2e-03, kappa r_S c1 6.3191478e-04)
+[pass] T8M[-3 A0]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 2.44e-11 (bar 1e-6; c1 1.1985298e-03, scale 1.2e-03, kappa r_S c1 6.3191478e-04)
+ROW -3 A1R c1 4.4818116e-05 kr_S_c1 2.3629975e-05 c2 8.9636e-04 th 1.663e-09 S 1.545e-09 M 1.663e-09
+[pass] T8th[-3 A1R]: max |Theta_gen + r_S c1|/(r_S scale) 1.66e-09 (bar 1e-6; c1 4.4818116e-05, scale 4.5e-05, kappa r_S c1 2.3629975e-05)
+[pass] T8S[-3 A1R]: |dr(S) - c1|/scale 1.55e-09 (bar 1e-6; c1 4.4818116e-05, scale 4.5e-05, kappa r_S c1 2.3629975e-05)
+[pass] T8M[-3 A1R]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 1.66e-09 (bar 1e-6; c1 4.4818116e-05, scale 4.5e-05, kappa r_S c1 2.3629975e-05)
+ROW -3 A1L c1 1.7927246e-03 kr_S_c1 9.4519899e-04 c2 1.2382e-03 th 5.632e-11 S 4.762e-11 M 5.523e-11
+[pass] T8th[-3 A1L]: max |Theta_gen + r_S c1|/(r_S scale) 5.63e-11 (bar 1e-6; c1 1.7927246e-03, scale 1.8e-03, kappa r_S c1 9.4519899e-04)
+[pass] T8S[-3 A1L]: |dr(S) - c1|/scale 4.76e-11 (bar 1e-6; c1 1.7927246e-03, scale 1.8e-03, kappa r_S c1 9.4519899e-04)
+[pass] T8M[-3 A1L]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 5.52e-11 (bar 1e-6; c1 1.7927246e-03, scale 1.8e-03, kappa r_S c1 9.4519899e-04)
+ROW -3 G c1 -1.3470744e-13 kr_S_c1 -7.1023367e-14 c2 -4.9719e-04 th 1.381e-08 S 1.347e-08 M 1.380e-08
+[pass] T8th[-3 G]: max |Theta_gen + r_S c1|/(r_S scale) 1.38e-08 (bar 1e-6; c1 -1.3470744e-13, scale 1.0e-05, kappa r_S c1 -7.1023367e-14)
+[pass] T8S[-3 G]: |dr(S) - c1|/scale 1.35e-08 (bar 1e-6; c1 -1.3470744e-13, scale 1.0e-05, kappa r_S c1 -7.1023367e-14)
+[pass] T8M[-3 G]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 1.38e-08 (bar 1e-6; c1 -1.3470744e-13, scale 1.0e-05, kappa r_S c1 -7.1023367e-14)
+[pass] T8agree[-3]: driver rows pass, T8[-3] of #301 pass
+        (classes[-3] 69 s, rho_c 2.11873)
+        (stage classes: 15 checks, 0 fail, 69 s)
+
+15 of 15 checks pass  [69 s]  mutation: None
+static_c1_classes check: stage classes, members ['-0.5'], control members ['-1.5', '-0.3', 'schw'], mutation None, cache /home/sprite/out338/raw/I338-negative-mass-sprite1/cache
+[pass] CF[-0.5]: readings of A0 at h = 0.005 from the cached nodes equal those of the full array bit for bit over 21 numbers; max |diff| 0.0e+00
+[pass] T8[-0.5]: c=-0.5 A0: c1 1.4415976e-03, kappa r_S c1 1.0756170e-03, Theta 1.6e-09, dr(S) 1.5e-09, dM cuts 1.5e-09; c=-0.5 A1R: c1 5.5643055e-05, kappa r_S c1 4.1516869e-05, Theta 4.9e-09, dr(S) 4.5e-09, dM cuts 4.7e-09; c=-0.5 A1L: c1 2.2257222e-03, kappa r_S c1 1.6606748e-03, Theta 6.8e-10, dr(S) 6.8e-10, dM cuts 6.8e-10; c=-0.5 G: c1 -2.1787796e-13, kappa r_S c1 -1.6256495e-13, Theta 2.4e-08, dr(S) 2.2e-08, dM cuts 2.4e-08
+ROW -0.5 A0 c1 1.4415976e-03 kr_S_c1 1.0756170e-03 c2 8.5695e-03 th 1.635e-09 S 1.544e-09 M 1.544e-09
+[pass] T8th[-0.5 A0]: max |Theta_gen + r_S c1|/(r_S scale) 1.63e-09 (bar 1e-6; c1 1.4415976e-03, scale 1.4e-03, kappa r_S c1 1.0756170e-03)
+[pass] T8S[-0.5 A0]: |dr(S) - c1|/scale 1.54e-09 (bar 1e-6; c1 1.4415976e-03, scale 1.4e-03, kappa r_S c1 1.0756170e-03)
+[pass] T8M[-0.5 A0]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 1.54e-09 (bar 1e-6; c1 1.4415976e-03, scale 1.4e-03, kappa r_S c1 1.0756170e-03)
+ROW -0.5 A1R c1 5.5643055e-05 kr_S_c1 4.1516869e-05 c2 1.1129e-03 th 4.885e-09 S 4.511e-09 M 4.655e-09
+[pass] T8th[-0.5 A1R]: max |Theta_gen + r_S c1|/(r_S scale) 4.89e-09 (bar 1e-6; c1 5.5643055e-05, scale 5.6e-05, kappa r_S c1 4.1516869e-05)
+[pass] T8S[-0.5 A1R]: |dr(S) - c1|/scale 4.51e-09 (bar 1e-6; c1 5.5643055e-05, scale 5.6e-05, kappa r_S c1 4.1516869e-05)
+[pass] T8M[-0.5 A1R]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 4.65e-09 (bar 1e-6; c1 5.5643055e-05, scale 5.6e-05, kappa r_S c1 4.1516869e-05)
+ROW -0.5 A1L c1 2.2257222e-03 kr_S_c1 1.6606748e-03 c2 9.4294e-03 th 6.840e-10 S 6.764e-10 M 6.784e-10
+[pass] T8th[-0.5 A1L]: max |Theta_gen + r_S c1|/(r_S scale) 6.84e-10 (bar 1e-6; c1 2.2257222e-03, scale 2.2e-03, kappa r_S c1 1.6606748e-03)
+[pass] T8S[-0.5 A1L]: |dr(S) - c1|/scale 6.76e-10 (bar 1e-6; c1 2.2257222e-03, scale 2.2e-03, kappa r_S c1 1.6606748e-03)
+[pass] T8M[-0.5 A1L]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 6.78e-10 (bar 1e-6; c1 2.2257222e-03, scale 2.2e-03, kappa r_S c1 1.6606748e-03)
+ROW -0.5 G c1 -2.1787796e-13 kr_S_c1 -1.6256495e-13 c2 -6.9368e-04 th 2.446e-08 S 2.179e-08 M 2.446e-08
+[pass] T8th[-0.5 G]: max |Theta_gen + r_S c1|/(r_S scale) 2.45e-08 (bar 1e-6; c1 -2.1787796e-13, scale 1.0e-05, kappa r_S c1 -1.6256495e-13)
+[pass] T8S[-0.5 G]: |dr(S) - c1|/scale 2.18e-08 (bar 1e-6; c1 -2.1787796e-13, scale 1.0e-05, kappa r_S c1 -1.6256495e-13)
+[pass] T8M[-0.5 G]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 2.45e-08 (bar 1e-6; c1 -2.1787796e-13, scale 1.0e-05, kappa r_S c1 -1.6256495e-13)
+[pass] T8agree[-0.5]: driver rows pass, T8[-0.5] of #301 pass
+        (classes[-0.5] 68 s, rho_c 0.475927)
+        (stage classes: 15 checks, 0 fail, 68 s)
+
+15 of 15 checks pass  [68 s]  mutation: None
+static_c1_classes check: stage classes, members ['-0.1'], control members ['-1.5', '-0.3', 'schw'], mutation None, cache /home/sprite/out338/raw/I338-negative-mass-sprite1/cache
+[pass] CF[-0.1]: readings of A0 at h = 0.005 from the cached nodes equal those of the full array bit for bit over 21 numbers; max |diff| 0.0e+00
+[pass] T8[-0.1]: c=-0.1 A0: c1 1.1226039e-03, kappa r_S c1 1.0381950e-03, Theta 1.2e-10, dr(S) 1.1e-10, dM cuts 1.1e-10; c=-0.1 A1R: c1 5.2706039e-05, kappa r_S c1 4.8743056e-05, Theta 1.3e-09, dr(S) 1.2e-09, dM cuts 1.3e-09; c=-0.1 A1L: c1 2.1082415e-03, kappa r_S c1 1.9497222e-03, Theta 5.5e-11, dr(S) 4.4e-11, dM cuts 4.3e-11; c=-0.1 G: c1 1.9153698e-15, kappa r_S c1 1.7713526e-15, Theta 1.9e-09, dr(S) 1.9e-10, dM cuts 1.9e-09
+ROW -0.1 A0 c1 1.1226039e-03 kr_S_c1 1.0381950e-03 c2 2.4459e-03 th 1.193e-10 S 1.063e-10 M 1.140e-10
+[pass] T8th[-0.1 A0]: max |Theta_gen + r_S c1|/(r_S scale) 1.19e-10 (bar 1e-6; c1 1.1226039e-03, scale 1.1e-03, kappa r_S c1 1.0381950e-03)
+[pass] T8S[-0.1 A0]: |dr(S) - c1|/scale 1.06e-10 (bar 1e-6; c1 1.1226039e-03, scale 1.1e-03, kappa r_S c1 1.0381950e-03)
+[pass] T8M[-0.1 A0]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 1.14e-10 (bar 1e-6; c1 1.1226039e-03, scale 1.1e-03, kappa r_S c1 1.0381950e-03)
+ROW -0.1 A1R c1 5.2706039e-05 kr_S_c1 4.8743056e-05 c2 1.0541e-03 th 1.298e-09 S 1.200e-09 M 1.297e-09
+[pass] T8th[-0.1 A1R]: max |Theta_gen + r_S c1|/(r_S scale) 1.30e-09 (bar 1e-6; c1 5.2706039e-05, scale 5.3e-05, kappa r_S c1 4.8743056e-05)
+[pass] T8S[-0.1 A1R]: |dr(S) - c1|/scale 1.20e-09 (bar 1e-6; c1 5.2706039e-05, scale 5.3e-05, kappa r_S c1 4.8743056e-05)
+[pass] T8M[-0.1 A1R]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 1.30e-09 (bar 1e-6; c1 5.2706039e-05, scale 5.3e-05, kappa r_S c1 4.8743056e-05)
+ROW -0.1 A1L c1 2.1082415e-03 kr_S_c1 1.9497222e-03 c2 3.4186e-03 th 5.510e-11 S 4.365e-11 M 4.309e-11
+[pass] T8th[-0.1 A1L]: max |Theta_gen + r_S c1|/(r_S scale) 5.51e-11 (bar 1e-6; c1 2.1082415e-03, scale 2.1e-03, kappa r_S c1 1.9497222e-03)
+[pass] T8S[-0.1 A1L]: |dr(S) - c1|/scale 4.37e-11 (bar 1e-6; c1 2.1082415e-03, scale 2.1e-03, kappa r_S c1 1.9497222e-03)
+[pass] T8M[-0.1 A1L]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 4.31e-11 (bar 1e-6; c1 2.1082415e-03, scale 2.1e-03, kappa r_S c1 1.9497222e-03)
+ROW -0.1 G c1 1.9153698e-15 kr_S_c1 1.7713526e-15 c2 -2.1770e-04 th 1.908e-09 S 1.876e-10 M 1.909e-09
+[pass] T8th[-0.1 G]: max |Theta_gen + r_S c1|/(r_S scale) 1.91e-09 (bar 1e-6; c1 1.9153698e-15, scale 1.0e-05, kappa r_S c1 1.7713526e-15)
+[pass] T8S[-0.1 G]: |dr(S) - c1|/scale 1.88e-10 (bar 1e-6; c1 1.9153698e-15, scale 1.0e-05, kappa r_S c1 1.7713526e-15)
+[pass] T8M[-0.1 G]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 1.91e-09 (bar 1e-6; c1 1.9153698e-15, scale 1.0e-05, kappa r_S c1 1.7713526e-15)
+[pass] T8agree[-0.1]: driver rows pass, T8[-0.1] of #301 pass
+        (classes[-0.1] 70 s, rho_c -1.02488)
+        (stage classes: 15 checks, 0 fail, 70 s)
+
+15 of 15 checks pass  [70 s]  mutation: None
+static_c1_classes check: stage classes, members ['-0.01'], control members ['-1.5', '-0.3', 'schw'], mutation None, cache /home/sprite/out338/raw/I338-negative-mass-sprite1/cache
+[pass] CF[-0.01]: readings of A0 at h = 0.005 from the cached nodes equal those of the full array bit for bit over 21 numbers; max |diff| 0.0e+00
+[pass] T8[-0.01]: c=-0.01 A0: c1 1.0309088e-03, kappa r_S c1 1.0214818e-03, Theta 3.6e-11, dr(S) 5.2e-13, dM cuts 3.6e-11; c=-0.01 A1R: c1 5.0759500e-05, kappa r_S c1 5.0295336e-05, Theta 4.4e-10, dr(S) 2.1e-11, dM cuts 3.9e-10; c=-0.01 A1L: c1 2.0303800e-03, kappa r_S c1 2.0118134e-03, Theta 9.1e-12, dr(S) 2.6e-14, dM cuts 8.1e-13; c=-0.01 G: c1 -3.8260142e-15, kappa r_S c1 -3.7910278e-15, Theta 5.9e-10, dr(S) 3.8e-10, dM cuts 3.9e-10
+ROW -0.01 A0 c1 1.0309088e-03 kr_S_c1 1.0214818e-03 c2 6.1813e-04 th 3.585e-11 S 5.210e-13 M 3.562e-11
+[pass] T8th[-0.01 A0]: max |Theta_gen + r_S c1|/(r_S scale) 3.59e-11 (bar 1e-6; c1 1.0309088e-03, scale 1.0e-03, kappa r_S c1 1.0214818e-03)
+[pass] T8S[-0.01 A0]: |dr(S) - c1|/scale 5.21e-13 (bar 1e-6; c1 1.0309088e-03, scale 1.0e-03, kappa r_S c1 1.0214818e-03)
+[pass] T8M[-0.01 A0]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 3.56e-11 (bar 1e-6; c1 1.0309088e-03, scale 1.0e-03, kappa r_S c1 1.0214818e-03)
+ROW -0.01 A1R c1 5.0759500e-05 kr_S_c1 5.0295336e-05 c2 1.0152e-03 th 4.438e-10 S 2.095e-11 M 3.902e-10
+[pass] T8th[-0.01 A1R]: max |Theta_gen + r_S c1|/(r_S scale) 4.44e-10 (bar 1e-6; c1 5.0759500e-05, scale 5.1e-05, kappa r_S c1 5.0295336e-05)
+[pass] T8S[-0.01 A1R]: |dr(S) - c1|/scale 2.10e-11 (bar 1e-6; c1 5.0759500e-05, scale 5.1e-05, kappa r_S c1 5.0295336e-05)
+[pass] T8M[-0.01 A1R]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 3.90e-10 (bar 1e-6; c1 5.0759500e-05, scale 5.1e-05, kappa r_S c1 5.0295336e-05)
+ROW -0.01 A1L c1 2.0303800e-03 kr_S_c1 2.0118134e-03 c2 9.1486e-04 th 9.122e-12 S 2.563e-14 M 8.090e-13
+[pass] T8th[-0.01 A1L]: max |Theta_gen + r_S c1|/(r_S scale) 9.12e-12 (bar 1e-6; c1 2.0303800e-03, scale 2.0e-03, kappa r_S c1 2.0118134e-03)
+[pass] T8S[-0.01 A1L]: |dr(S) - c1|/scale 2.56e-14 (bar 1e-6; c1 2.0303800e-03, scale 2.0e-03, kappa r_S c1 2.0118134e-03)
+[pass] T8M[-0.01 A1L]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 8.09e-13 (bar 1e-6; c1 2.0303800e-03, scale 2.0e-03, kappa r_S c1 2.0118134e-03)
+ROW -0.01 G c1 -3.8260142e-15 kr_S_c1 -3.7910278e-15 c2 -5.7170e-05 th 5.870e-10 S 3.826e-10 M 3.940e-10
+[pass] T8th[-0.01 G]: max |Theta_gen + r_S c1|/(r_S scale) 5.87e-10 (bar 1e-6; c1 -3.8260142e-15, scale 1.0e-05, kappa r_S c1 -3.7910278e-15)
+[pass] T8S[-0.01 G]: |dr(S) - c1|/scale 3.83e-10 (bar 1e-6; c1 -3.8260142e-15, scale 1.0e-05, kappa r_S c1 -3.7910278e-15)
+[pass] T8M[-0.01 G]: max |dM cut - kappa r_S c1|/(kappa r_S scale) 3.94e-10 (bar 1e-6; c1 -3.8260142e-15, scale 1.0e-05, kappa r_S c1 -3.7910278e-15)
+[pass] T8agree[-0.01]: driver rows pass, T8[-0.01] of #301 pass
+        (classes[-0.01] 82 s, rho_c -6.00216)
+        (stage classes: 15 checks, 0 fail, 82 s)
+
+15 of 15 checks pass  [82 s]  mutation: None
+
+## mutations: fired sets of runs/mut_<name>.log against the declared ones
+rs_one: fired 40; declared 40; equal
+kappa_off: fired 45; declared 45; equal
+th_noF: fired 52; declared 52; equal
+th_nophi: fired 47; declared 47; equal
+th_asign: fired 52; declared 52; equal
+dm_noT: fired 46; declared 46; equal
+jump_off: fired 52; declared 52; equal
+xform_p: fired 52; declared 52; equal
+xform_q: fired 52; declared 52; equal
+mode_khat: fired 10; declared 10; equal
+mode_dF0: fired 10; declared 10; equal
+s_shift: fired 41; declared 41; equal
+row_nors: fired 30; declared 30; equal
+chart_clip: fired 85; declared 85; equal
+anchor1: fired 18; declared 18; equal
+cf_nudge: fired 5; declared 5; equal
+ctl_ref: fired 3; declared 3; equal
+plant_ref: fired 5; declared 5; equal
+base: fired 0; declared 0; equal
+19 of 19 fired sets equal the declared ones (the unmutated run included)
