@@ -9,7 +9,7 @@
     python near_axis_i116.py --raw=RAW --cmp=NAME                the crate against scipy at points of a strip (control b: c274_5000, c274_10000; c116_10000_e12 at rtol 1e-12) -> results/cmp/
     python near_axis_i116.py --raw=RAW --c188=scipy|compare      control c: winding2.py at rtol 1e-12 on one short strip, then its count against the crate's f64 and dd -> results/c188/
     python near_axis_i116.py --raw=RAW --mirror [--mutate=noconj]  D(conj s) = conj D(s) at 9 points of three boxes -> results/mirror/
-    python near_axis_i116.py --raw=RAW --collect > OUT           the tables; exit 1 on a check failed, a box missing or a control not fired
+    python near_axis_i116.py --raw=RAW --collect > OUT           the tables; exit 1 on a check failed, a box missing or a control not fired (a box held only by a dense recount is not missing here)
     (add --sub=dev to a counting or control run: its results and evaluations go to results_dev/, jsonl_dev/;
      --bin=PATH is the crate binary, --features=NAME exits 1 unless it reports exactly NAME)
 
@@ -542,12 +542,16 @@ def collect(outdir, boxes, base="results"):
         f = os.path.join(d, bx["name"] + ".json")
         if os.path.exists(f):
             rec[bx["name"]] = json.load(open(f))
+    boxes = [bx for bx in boxes if bx["group"] != "pilot" or bx["name"] in rec]
     bad = 0
     print("# #116: the near-axis strips counted with the crate's complex lane (f64), --guard=all, upper boxes, plant (s - s0)")
     print("| box | star | l | region | R_s | winding | expected | plant diff | max step | min abs D | margin | margin with plant | E | margin / 10 E | evaluations | wall (h) | checks | verdict |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     for bx in boxes:
         r = rec.get(bx["name"])
+        if r is None and os.path.exists(os.path.join(outdir, base, "dense", bx["name"] + ".json")):
+            print(f"| {bx['name']} | {bx['star']} | {bx['l']} | Re [{bx['x0']}, {bx['x1']}], Im [{bx['y0']}, {bx['y1']}] | | | | | | | | | | | | | | no plain count, dense recount only (`near_axis_dense_i116.py --dcollect` decides) |")
+            continue
         if r is None:
             print(f"| {bx['name']} | {bx['star']} | {bx['l']} | | | | | | | | | | | | | | | **not run: no record** |")
             bad += 1
@@ -642,14 +646,19 @@ def collect(outdir, boxes, base="results"):
             ctl[m] = {n[:-5]: json.load(open(os.path.join(dm, n))) for n in os.listdir(dm) if n.endswith(".json")}
     bad_ctl = []
     if ctl:
-        print("| control | boxes fired | not fired | n/a |")
-        print("|---|---|---|---|")
+        print("| control | boxes fired | not fired | n/a | checks that failed (boxes) |")
+        print("|---|---|---|---|---|")
         for m, rs_ in ctl.items():
             fired = [n for n, r in rs_.items() if r.get("fired") is True]
             na = [n for n, r in rs_.items() if r.get("fired") is None]
             nf = [n for n, r in rs_.items() if r.get("fired") is False]
             bad_ctl += [f"{m} on {n}" for n in nf]
-            print(f"| `{m}` | {len(fired)} of {len(rs_) - len(na)} | {', '.join(nf) if nf else 'none'} | {len(na)} |")
+            by = {}
+            for n in fired:
+                for k, v in rs_[n].get("checks", {}).items():
+                    if v is False:
+                        by[k] = by.get(k, 0) + 1
+            print(f"| `{m}` | {len(fired)} of {len(rs_) - len(na)} | {', '.join(nf) if nf else 'none'} | {len(na)} | {', '.join(f'{k} {v}' for k, v in sorted(by.items())) or 'n/a'} |")
     print()
     print(f"RESULT: {len(boxes) - bad} of {len(boxes)} boxes OK" + ("" if not bad_ctl else f"; controls NOT fired: {', '.join(bad_ctl)}"))
     return 1 if (bad or bad_ctl) else 0

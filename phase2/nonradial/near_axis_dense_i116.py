@@ -356,7 +356,7 @@ def plan(bx, stars):
 
 def dcollect(outdir, stars):
     print("# #116 part 2: dense recount of the strip boxes (slabs with a dense window at each branch point), f64, --guard=all, plant (s - s0) in every slab")
-    print("| box | l | R_s | plain winding | dense winding (grids) | slab windings (first grid) | max step | margin by grid | E | margin / 10 E (counted grids) | evaluations | wall (h) | checks (EDGE: the whole strip's totals now) | verdict |")
+    print("| box | l | R_s | plain winding | dense winding (grids) | slab windings (first grid) | max step | margin by grid | E | margin / 10 E (counted grids) | evaluations | wall (h, all runs) | checks (EDGE: the whole strip's totals now) | verdict |")
     print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     bad = 0
     d = os.path.join(outdir, "results", "dense")
@@ -380,7 +380,7 @@ def dcollect(outdir, stars):
         ms = max((max(x["maxstep"] for x in v["rows"]) for v in gs.values()), default=float("nan"))
         ev = sum(v["n_evaluated"] for v in gs.values())
         print(f"| {r['box']} | {r['l']} | {r['rs']:.1f} | {'' if r['plain'] is None else format(r['plain'], '+.4f')} | {tot} | "
-              f"{[round(x['winding'], 3) for x in g0['rows']] if g0 else ''} | {ms:.2f} | {', '.join(f"{k}: {v['margin']:.2e}" for k, v in gs.items())} | {r['E']:.2e} | {gm / (10 * r['E']):.1f} | {ev} | {max(v['wall'] for v in gs.values()) / 3600:.2f} | "
+              f"{[round(x['winding'], 3) for x in g0['rows']] if g0 else ''} | {ms:.2f} | {', '.join(f"{k}: {v['margin']:.2e}" for k, v in gs.items())} | {r['E']:.2e} | {gm / (10 * r['E']):.1f} | {ev} | {r.get('wall_total', max(v['wall'] for v in gs.values())) / 3600:.2f} | "
               f"{' '.join(k + '=' + ('n/a' if v is None else 'ok' if v else 'FAIL') for k, v in r['checks'].items())} | {r['verdict']} |")
         bad += r["verdict"] != "OK"
     return 1 if bad else 0
@@ -394,9 +394,11 @@ def summary(outdir, stars):
     print("| strip | l | Im s | rung | Re s | R_s | count | from | margin / 10 E | state |")
     print("|---|---|---|---|---|---|---|---|---|---|")
     bad = 0
+    walls = []
     for strip in N.TOP:
         edge_ok = not edge_check(erows[strip], "dense")
         tot, allc = 0, True
+        pw = dw = 0.0
         for bx in N.STRIPS[strip]:
             rung = bx["name"].split("_")[1]
             reg = f"{bx['x0']:g}-{bx['x1']:g}"
@@ -404,8 +406,11 @@ def summary(outdir, stars):
             ppath = os.path.join(outdir, "results", "record", bx["name"] + ".json")
             E, _ = N.e_of(outdir, bx["name"])
             w, src, ratio, note = None, "", float("nan"), ""
+            if os.path.exists(ppath):
+                pw += (json.load(open(ppath)).get("crate") or {}).get("wall_sum", 0.0) / 3600
             if os.path.exists(dpath):
                 r = json.load(open(dpath))
+                dw += r.get("wall_total", 0.0) / 3600
                 gs = r["grids"]
                 if gs and not r.get("stopped"):
                     gc, counted = grid_checks(gs, E)
@@ -427,6 +432,13 @@ def summary(outdir, stars):
             print(f"| {strip} | {bx['l']} | {bx['y0']}-{bx['y1']} | {rung} | {reg} | {N.box_rs(bx, stars):.0f} | {'' if w is None else w} | {src} | {ratio:.1f} | {note or 'not run'} |")
         print(f"| **{strip}** | | | | 1e-4-{N.TOP[strip]:g} | | **{tot if allc else 'not counted'}** | | | {'all six rungs counted' if allc else 'rungs missing or failing'} |")
         bad += not allc
+        walls.append((strip, pw, dw))
+    print()
+    print("| strip | plain count wall (h) | dense recount wall (h) | both |")
+    print("|---|---|---|---|")
+    for strip, pw, dw in walls:
+        print(f"| {strip} | {pw:.1f} | {dw:.1f} | {pw + dw:.1f} |")
+    print(f"| **all** | {sum(x[1] for x in walls):.1f} | {sum(x[2] for x in walls):.1f} | **{sum(x[1] + x[2] for x in walls):.1f}** |")
     return 1 if bad else 0
 
 
