@@ -10,6 +10,7 @@ summed from the ray (A along x+, B along x-) and per cell (a, b).
     python3 constraint_flux.py run --job=NAME --i226=DIR --out=DIR [--mutate=NAME]
     python3 constraint_flux.py plant --raw=DIR                                  the plant runs alone
     python3 constraint_flux.py analyze --i226=DIR --raw=DIR [--mutate=NAME]     every table and verdict from the stored runs
+    python3 constraint_flux.py causes --i226=DIR --raw=DIR                      where the failing verdicts come from
     python3 constraint_flux.py jobs --i226=DIR                                  the job names and their cost guess
 
 DIR of --i226 is negative-mass-raw/I226-rpi5 (p*_h, bracket amplitudes, #226's records).
@@ -567,6 +568,60 @@ def plant(raw):
             print(f"  R4 {w}: max |P| {big:.4e}, max |{w}_pert - {w}_clean - P| / max |P| = {quot:.5f} on {nodes} nodes")
 
 
+def causes(i226, raw):
+    """Where the failing verdicts and control come from. Looked at after the verdicts, so it decides none of them."""
+    R = load(raw)
+    print("Summed maximum per time bin: the bin's own maximum at k = 0..3, then the ratios of the halvings")
+    early = []
+    for D in (5, 6):
+        for tag in ("sm", "sqm", "blo", "bqlo", "bhi"):
+            runs = [R[f"{tag}_D{D}_k{k}"] for k in range(4)]
+            bins = [np.maximum(q["A"]["bins"], q["B"]["bins"]) for q in runs]
+            width = runs[0]["Tc"] / len(bins[0])
+            ends = [(i + 1) * width for i in range(len(bins[0]))]
+            early += [bins[k][i] / bins[k + 1][i] for k in range(3) for i, t in enumerate(ends) if t <= 3.5]
+            print(f"  {tag} D={D}")
+            for i, t in enumerate(ends):
+                if t % 2 == 0 or t > runs[0]["Tc"] - 1.5:
+                    v = [b[i] for b in bins]
+                    print(f"    t < {t:4.1f}  " + " ".join(f"{x:.3e}" for x in v) + "   " + " ".join(f"{a:6.2f}" for a in ratios(v)))
+    print(f"  all bins below t = 3.5, all sets above: ratios {min(early):.3f} to {max(early):.3f}")
+
+    print("\nt of the summed maximum at k = 0..3")
+    for D in (5, 6):
+        for tag in ("st", "sm", "sp", "blo", "bqlo", "bhi"):
+            at = [max((R[f"{tag}_D{D}_k{k}"][w] for w in "AB"), key=lambda v: v["max"]) for k in range(4)]
+            print(f"  {tag:5s} D={D}  " + "  ".join(f"{v['t']:6.3f}" for v in at))
+
+    print("\nPer cell on the lattice, split by the ray edge line (a on x+ = 0, b on x- = 0); k = 1, 2, 3 of S -")
+    for D in (5, 6):
+        for part in ("all", "edge line only", "edge line dropped"):
+            N, T = [], []
+            for k in (1, 2, 3):
+                lo, hi = R[f"sm_D{D}_k{k}"]["lat"], R[f"sqm_D{D}_k{k}"]["lat"]
+                d, t = [], []
+                for w, axis in (("a", 0), ("b", 1)):
+                    edge = np.indices(hi[w].shape)[axis] == 0
+                    keep = np.isfinite(lo[w] - hi[w]) & (True if part == "all" else edge if part == "edge line only" else ~edge)
+                    d.append((lo[w] - hi[w])[keep])
+                    t.append(hi[w][keep])
+                N.append(rms(*d)[0])
+                T.append(rms(*t)[0])
+            p = math.log2((N[2] / T[2]) / (N[0] / T[0])) / 2
+            print(f"  D={D} {part:18s} T ratios {T[0] / T[1]:.3f} {T[1] / T[2]:.3f}, N ratios {N[1] / N[0]:.3f} {N[2] / N[1]:.3f}, p = {p:.3f}")
+
+    print("\nThe k = 3 bracket members: #226's bisection points (fate -1 collapse, +1 expansion, t of the event) and T_c")
+    for D, path in ((5, "D5_h0.000883883"), (6, "D6_h0.000625")):
+        ext = json.load(open(os.path.join(i226, "pstar_ext", path + ".json")))
+        points = [json.loads(line) for line in open(os.path.join(i226, "pstar_ext", path + ".points.jsonl"))]
+        for side in ("lo", "hi"):
+            q, = [q for q in points if q["A"] == ext[side]]
+            print(f"  D={D} {side}: fate {q['fate']:+d} at t = {q['T']:.3f}, T_c = {TC['B'][D]}")
+            for tag in (("blo", "bqlo") if side == "lo" else ("bhi",)):
+                r = R[f"{tag}_D{D}_k3"]
+                print(f"       {tag}_D{D}_k3: excised {r['dead']}, max |C| {r['C']:.3e}, summed {r['summed']:.3e}")
+
+
 def analyze(i226, raw, mutate=None):
     R = load(raw)
     ok = True
@@ -672,7 +727,7 @@ def cost(spec):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["symbolic", "controls", "run", "plant", "analyze", "jobs"])
+    ap.add_argument("cmd", choices=["symbolic", "controls", "run", "plant", "analyze", "causes", "jobs"])
     ap.add_argument("--job")
     ap.add_argument("--i226")
     ap.add_argument("--out")
@@ -688,6 +743,8 @@ def main():
         return
     if args.cmd == "plant":
         return plant(args.raw)
+    if args.cmd == "causes":
+        return causes(args.i226, args.raw)
     if args.cmd == "analyze":
         sys.exit(0 if analyze(args.i226, args.raw, args.mutate) else 1)
     for name, spec in sorted(jobs().items(), key=lambda kv: cost(kv[1])):
