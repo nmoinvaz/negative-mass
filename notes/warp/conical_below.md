@@ -1,7 +1,7 @@
 # The conical ODE below its crossing of F² = η² + 1
 
-December 2026, issue [#345](https://github.com/nmoinvaz/negative-mass/issues/345). Script [`conical_below.py`](conical_below.py), its stdout
-[`conical_below_output.txt`](conical_below_output.txt). It imports [`conical_eta0.py`](conical_eta0.py) (#185) and [`det_classify.py`](det_classify.py)
+December 2026, issue [#345](https://github.com/nmoinvaz/negative-mass/issues/345). Script [`conical_below.py`](conical_below.py), the check lines of its runs
+[`conical_below_output.txt`](conical_below_output.txt) (made by the command in §3). It imports [`conical_eta0.py`](conical_eta0.py) (#185) and [`det_classify.py`](det_classify.py)
 unchanged. Status words as in AGENTS.md. Raw output is in `negative-mass-raw/I345-dh610/`. Python 3.14.10, mpmath 1.3.0 (python backend),
 sympy 1.14.0, numpy 2.5.4.
 
