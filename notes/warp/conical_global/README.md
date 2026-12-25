@@ -168,3 +168,90 @@ Review folder `negative-mass-raw/I207-mac-review` at 62967047, criteria committe
 - The feature-on `ctl` run reproduces the runner's `run_06` exactly, dumps included (535 η*, largest difference 0).
 - Not checked here: the pair reading at the 10 changed records (recommended task 1, filed). `conical_offgrid.md` §11 now records
   the feature's results and §4's "real log ends" sentence is qualified.
+
+## walk() on the Walker (#309)
+
+Issue [#309](https://github.com/nmoinvaz/negative-mass/issues/309). Branch `wip/i309-walk-walker` from f402220. The
+design below was written before `walk.rs` changed; results follow it. Raw output: `negative-mass-raw/I309-rpi5`.
+
+Toolchain: rustc and cargo 1.100.1. Python: `~/Source/negative-mass-venv314/bin/python`. The pins stay multishoot
+=5.0.0, multisolver =0.3.0, multidouble =6.1.0.
+
+### Design
+
+`walk()` keeps its loop and its arguments. The series, the step planner and the step come from
+`multishoot::implicit::Walker<DD, PolyNSrc>`, as in `hp.rs`.
+
+| `walk()` before | on the Walker |
+|---|---|
+| state (x, s) in the `DV` lane | `Walker::new(&src, x0, s0, o)`, `x()`, `y()` in `DD` |
+| `eq.taylor_coeffs`: series in x | `form()`: series in s = (x - x_n)/l, l a power of two |
+| `multishoot::taylor::step_size` | `planned()` with `StepNorm::Abs`, `h_scale` 1: the same rule on the s series, times l |
+| no correction of the state | `Branch::Conserve` |
+| landing rule, Horner in DD | `advance(h, x1)`: the same landing rule |
+| coefficient not finite | `form()` stops with `NonFinite` or `ZeroPivot`: outcome `NonFinite` |
+| h not finite or <= 0; x + h == x; state not finite | `advance` stops with `NonFinite` or `Tiny` (`tiny` = 0) |
+| `estimate`, `loc::step` on x coefficients | the same on the s coefficients, the radius times l |
+| `Implicit::skip_order` (control `n-drift`) | `set_control(SkipOrder(k))` |
+
+Without a counterpart in the Walker, so kept in `walk()`: the stop rule and its spread, the side flip of
+`plant-locator`, `n_rel` of each state, the step count limit, `Outcome`, `LocStats` and the range rule below. The
+Walker's `run`, `max_steps`, crossings, `pivot_abs` and `drift_tol` are not used.
+
+**Range rule (feature off only).** `walk.rs` expands in x, so a walk ends `NonFinite` where a coefficient leaves the
+f64 range. The s series does not, and the walk goes on. With the feature off `walk()` therefore scales each
+coefficient to x (times l^-k, exact) and ends the walk when one is not finite; it plans the step from those x
+coefficients. With the feature on the rule is off: the Walker's range is what (+-2, +-3000) need.
+
+Files: `src/walk.rs`; `src/poly.rs` (`PolyNSrc` for `DD`); `src/model.rs` and `src/main.rs` (the mutation names).
+
+### Look-ahead
+
+Three throwaway copies of `walk()` outside the crate were run with the feature off on the 442 walks of the raw folder's
+`walkdump`, before this section was written (`sys/proto_all.sh`, `proto_all_summary.txt`). Numerical evidence.
+
+| copy | walks that differ from `walk.rs` | CPU time against `walk.rs` (66.40 s) |
+|---|---|---|
+| the Walker as it is | 22, all `NonFinite` in `walk.rs` | -56.6% |
+| with the range rule above | 2: the controls `flip_side a`, `n-drift a` | -67.2% |
+| with `walk.rs`'s x recursion kept beside it | 0 | +29.3% |
+
+So a plain move cannot keep the feature-off outputs. 18 of the 22 are walks of `conical_global.py`'s `forward` check.
+They run to the step limit, gaining less than 7e-9 in |x|, so `NonFinite` becomes `STEPLIMIT`, which the check counts
+as bad.
+
+The range rule is chosen over keeping the x recursion. The two walks it misses are planted controls. There the x
+recursion turns non-finite about 50 steps before any coefficient scaled from s does. The dump alone runs `flip_side a`.
+The `n-drift` control scans the grid with that walk's point (1, 0) in it, and its log is compared under A1.
+
+### What must not change, what may
+
+- Feature off: every output, control log and dump of the baselines (the two scripts and `conical_offgrid.py
+  --grid=ctl`), by #216's comparator; the binaries' own outputs byte for byte.
+- Feature on: walks that `walk.rs` ended on range go on, so the records at (+-2, +-3000) change. Other differences are
+  listed in the results.
+
+### Acceptance
+
+| | test | pass |
+|---|---|---|
+| A1 | feature off: `conical_global.py`, `conical_loglog.py`, `conical_offgrid.py --grid=ctl` against the baselines, with `compare_run.py` and `compare_ctl_dirs.sh` | exit 0, no gated difference |
+| A2 | `regress167` of `conical_offgrid.py`, feature off and on | PASS in both |
+| A3 | `conical_global.py`, feature off and on: 17 checks, 13 controls | 17/17 and 13/13 in both |
+| A4 | feature off: `walkdump`, 442 walks | equal but for the two walks named above, which keep their outcome |
+| A5 | feature off: `conical_global`, `loglog`, `offgrid` binary outputs | byte-identical |
+| A6 | `Cargo.toml` and `Cargo.lock` | unchanged |
+
+The issue asks for "17 of 17" of `regress167`. `regress167` is one check, and 17 is the check count of
+`conical_global.py`, so A2 and A3 cover both readings. Cost is reported as CPU time, signed per cent, with no gate. A
+failed line stops the work and is posted; no line is relaxed.
+
+### Mutations
+
+Each is a `--mutate=` name of the crate. Effects predicted from the baselines and the look-ahead:
+
+| mutation | change | predicted |
+|---|---|---|
+| `walk-xrange` | range rule inverted | off: the `forward` check fails with 18 `STEPLIMIT`. on: `regress167` fails at (2, 3000), (-2, -3000), as the baseline does |
+| `walk-unit-radius` | radius not scaled by l | the step stop rule misreads R: `plant_blowup` fails |
+| `walk-tiny` | the Walker's `tiny` guard at 1e-9 | off: 230 of the 442 walks end `NonFinite` early |
