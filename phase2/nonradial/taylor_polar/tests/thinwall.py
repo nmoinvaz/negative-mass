@@ -8,7 +8,7 @@ a1.20, a1.25, a1.30 (#6's stars, `I6-mac/stars/follow.jsonl`) or weak (omega = 0
   star SPEC --bin B [--mutate M]     `star starlane=qd` with the star's arguments: STAR/REACH input. weak: `star` with the defaults.
   steps SPEC --bin B                 `starsteps rend=62` of the star (quad-double lane for the compact stars) and, for the compact stars, the
                                      double-double lane on the same pc and zc (REACH: its departure radius)
-  reach SPEC --bin B                 compact stars: `starcheck` at r = 1..floor(r_m + 1) of the star's pc, zc in the quad-double lane against the double-double
+  reach SPEC --bin B [--rend R]      compact stars: `starcheck` at r = 1..floor(r_m + 1) (1..R, files reach*_rR, with --rend) of the star's pc, zc in the quad-double lane against the double-double
                                      lane (the radius where phi_0 differs by more than the STAR bar) and against quad-double at startol 1e-50 (control)
   ddsolve SPEC --bin B               compact stars: `star` in the double-double lane (no starlane) with the star's arguments: exit code and the radius of
                                      the 200000-step panic, if any (the solve leaves the decaying solution)
@@ -184,15 +184,16 @@ def cmd_reach(a):
     qd = cli
     dd = [c for c in cli if not c.startswith("starlane=")]
     rm = json.load(open(os.path.join(d, "scipy_y.json")))["rm"]
-    radii = [float(r) for r in range(1, int(rm + 1) + 1)]
-    rc1, s1, tq = starcheck_rows(a.bin, qd, radii, os.path.join(d, "reach_qd"))
-    rc2, s2, td = starcheck_rows(a.bin, dd, radii, os.path.join(d, "reach_dd"))
-    rc3, s3, tc = starcheck_rows(a.bin, qd, radii, os.path.join(d, "reach_qd50"), ["startol=1e-50"])
+    radii = [float(r) for r in range(1, int(a.rend if a.rend else rm + 1) + 1)]
+    tag = f"_r{a.rend:g}" if a.rend else ""
+    rc1, s1, tq = starcheck_rows(a.bin, qd, radii, os.path.join(d, "reach_qd" + tag))
+    rc2, s2, td = starcheck_rows(a.bin, dd, radii, os.path.join(d, "reach_dd" + tag))
+    rc3, s3, tc = starcheck_rows(a.bin, qd, radii, os.path.join(d, "reach_qd50" + tag), ["startol=1e-50"])
     if not (rc1 == rc2 == rc3 == 0 and len(tq) == len(td) == len(tc) == len(radii)):
         say(a.spec, "reach", max(rc1, rc2, rc3), s1 + s2 + s3, "a starcheck failed")
         return 1
     res = dict(spec=a.spec, dd=departure(tq, td), qd50=departure(tq, tc))
-    json.dump(res, open(os.path.join(d, "reach.json"), "w"))
+    json.dump(res, open(os.path.join(d, f"reach{tag}.json"), "w"))
     say(a.spec, "reach", 0, s1 + s2 + s3, f"dd against qd: first r with phi_0 gap > {STAR_BAR:.0e} is {res['dd']['r_dep']}, largest phi_0 gap {max(res['dd']['phi']):.2e}; "
         f"qd 1e-45 against 1e-50: first r {res['qd50']['r_dep']}, largest gap {max(res['qd50']['phi']):.2e}")
     return 0
@@ -529,6 +530,8 @@ def main():
             s.add_argument("--tau", action="store_true")
         if name in ("miss", "ddsolve"):
             s.add_argument("--timeout", type=float, default=900.0)
+        if name == "reach":
+            s.add_argument("--rend", type=float, default=None)
         if name == "scipy":
             s.add_argument("--tol", type=float, default=1e-10)
     for name in ("verdict", "control"):
