@@ -26,7 +26,7 @@ declared effects are in the raw folder's README, written before the runs).
   N  order eps^-1 (h^4): the solvability equation of the test field and what the full linearization adds
   D  F = 0: C(n,s) through my own ODE and Frobenius matching against CLD's Gamma form, the zero and pole
      set, the shape of the transport mode against the exact fast branch
-Mutations: phi nexp dcord bgc char mux frob null dc cwrong ode lowdps.
+Mutations: phi nexp dcord bgc char mux frob null dc cwrong ode ode2 lowdps.
 
     python3 light_cone_test_field.py [--parts=A,F,N,D] [--mutate=...] [--cld PATH] [--stop SECONDS]
 """
@@ -53,7 +53,7 @@ ap.add_argument("--stop", type=int, default=1200, help="wall seconds allowed for
 args = ap.parse_args()
 PARTS = set(args.parts.split(","))
 MUT = set(filter(None, args.mutate.split(",")))
-KNOWN = {"phi", "nexp", "dcord", "bgc", "char", "mux", "frob", "null", "dc", "cwrong", "ode", "lowdps"}
+KNOWN = {"phi", "nexp", "dcord", "bgc", "char", "mux", "frob", "null", "dc", "cwrong", "ode", "ode2", "lowdps"}
 if MUT - KNOWN:
     sys.exit(f"unknown mutation {sorted(MUT - KNOWN)}")
 FAILS = []
@@ -412,9 +412,10 @@ def part_D():
     nn, ss = sp.symbols("n s")
     P_, M_, y0, y1 = sp.symbols("P M y0 y1")
     csg = -1 if "ode" in MUT else 1
+    cpl = (nn + 1) / 2 if "ode2" in MUT else nn / 2
     # exact E3, E4 at c = 1, G = 0 (the test field on the F = 0 background), solved for p', m'
-    dP = (-P_ + (nn / 2) * (P_ + M_) - x * ss * P_) / (x * (x - 1))
-    dM = (csg * M_ - (nn / 2) * (P_ + M_) - x * ss * M_) / (x * (x + 1))
+    dP = (-P_ + cpl * (P_ + M_) - x * ss * P_) / (x * (x - 1))
+    dM = (csg * M_ - cpl * (P_ + M_) - x * ss * M_) / (x * (x + 1))
     yp = sp.expand(dP - dM)
     al, be_ = sp.diff(yp, P_), sp.diff(yp, M_)
     ypp = sp.diff(al, x) * P_ + sp.diff(be_, x) * M_ + al * dP + be_ * dM

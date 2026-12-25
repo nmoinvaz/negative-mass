@@ -65,20 +65,20 @@ N  order eps^-1 (h^4) of the test field and of the full linearization
   N0 b1 = null vector x a1 + b1p(A): b1p free of a1: PASS 
   E4 at h^2 with b1 solved / transport target = -2/((x - 1)*(x + 1))
   N0 E4 at h^2 is the transport equation (ratio a function of x alone, non-zero): PASS 
-  [1 s] test field h^4 combination built
+  [2 s] test field h^4 combination built
   N1 a2, b2 absent from the h^4 combination: PASS 
   N1 a1 enters only as kappa x transport operator on a1 (kappa = -2/(1+x)): PASS 
   coefficient of a1_x: 2*x*(x - 1)
   N2 coefficient of a1_x is kappa x (1-x^2), non-zero on 0 < x < 1: PASS 
   S (the a1-free part) depends on: {'A': True, 'F': True, 'c2': True, 'b3': False, 'm3': False, 'beta': False, 'gamma': False, 'beta2': False, 'gamma2': False}
-  [11 s] full linearization h^4 combination built
+  [15 s] full linearization h^4 combination built
   N3a full and test fields give the same b1 at h^2: PASS 
   full - test at h^4 = -8*A*F**2*x**2*(x - 1)
   N3 full minus test = 8 x^2 (1-x) F^2 A, exactly and non-zero: PASS 
   N3 the test field has no beta, gamma at h^4: PASS 
   N3 beta2, gamma2 absent from the full h^4 combination: PASS 
   N3 the full linearization has the same a1-structure: PASS 
-  elapsed in part N: 20 s
+  elapsed in part N: 27 s
 
 D  F = 0: C(n,s) through my own ODE and Frobenius matching
   my ODE for y = p - m: -x**4 + x**2 y'' + (n*x - 2*s*x**3 - 2*x**3 - 2*x) y' + (-n - s**2*x**2 - s*x**2 + 2) y = 0
@@ -121,4 +121,4 @@ D  F = 0: C(n,s) through my own ODE and Frobenius matching
     y_exact / y_transport at x = 0.5, 0.65, 0.8: ['0.50097212', '0.5007482', '0.50046614']; spread 0.001011
   D0 the transport mode follows the exact fast branch: ratio varies by < 15% over x in {0.5, 0.65, 0.8}: PASS 
 
-elapsed 514.2 s; failed: none
+elapsed 583.2 s; failed: none
