@@ -609,12 +609,15 @@ RES_TOL = mp.mpf(10) ** (10 if MUT == "walk-order" else -44)
 
 
 def run_walk(eq, s0, log, start=None, maxsteps=6000):
-    """Taylor walk from s0, or from start = (d, v, z3, F'') (a state of the orbit, d measured from s0)"""
+    """Taylor walk from s0, or from start = (d, v, z3, F'') (a state of the orbit, d measured from s0). A step is accepted when |N|/scale at
+    its end point is at most RES_TOL; F'' of the accepted state is then moved onto N = 0 by Newton steps (the move is at most that
+    residual over N_F'', reported as maxcorr), so the residuals do not add up from step to step. maxres is the residual before the move."""
     t0 = time.time()
     d, v, z3, F2 = start if start else (mp.mpf(0), mp.mpf(0), mp.mpf(0), s0.F2)
     F, F1 = s0.F + v, s0.F1 + z3
     gi = sum(1 for g in GRID if g <= d)
     recs, steps, reason, maxres, rads, shrinks, hist = {}, 0, "done", mp.mpf(0), [], 0, []
+    maxcorr = mp.mpf(0)
     while gi < len(GRID):
         if steps >= maxsteps:
             reason = f"steps at d = {S(d, 30)}"
@@ -638,6 +641,14 @@ def run_walk(eq, s0, log, start=None, maxsteps=6000):
         if h < mp.mpf("1e-30"):
             reason = f"stall at d = {S(d, 30)} (radius {S(r, 3)})"
             break
+        N, _, _, _, N2, _ = eq.full(Fn, F1n, s0.eta - dn, F2n)
+        corr = abs(N / N2 / F2n)
+        if corr < mp.mpf("1e-30"):
+            F2n -= N / N2
+            maxcorr = max(maxcorr, corr)
+            dgp = diag(eq, s0, dn, Fn - s0.F, F1n - s0.F1, F2n)
+            dgp["Nres"] = dg["Nres"]
+            dg = dgp
         F, F1, F2, d = Fn, F1n, F2n, dn
         steps += 1
         rads.append(r)
@@ -648,7 +659,7 @@ def run_walk(eq, s0, log, start=None, maxsteps=6000):
             log(f"    W d = {S(GRID[gi], 3)}: step {steps}, radius {S(r, 3)}, {time.time() - t0:.0f} s")
             gi += 1
     return dict(recs=recs, reason=reason, steps=steps, maxres=maxres, d_end=d, time=time.time() - t0, shrinks=shrinks, hist=hist,
-                radius0=(rads[0] if rads else None))
+                radius0=(rads[0] if rads else None), maxcorr=maxcorr)
 
 
 def seed_jet(eq, s0, d0):
