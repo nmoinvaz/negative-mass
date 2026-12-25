@@ -321,3 +321,21 @@ of the near-miss feature, which narrows as g falls). The pilot projected about 6
 ### 3.9 Recommended tasks
 
 Filed by the coordinator, not by this run; the closing comment on #345 lists them with their acceptance criteria.
+
+## Coordinator's review (#345)
+
+Lighter review on the Mac (Python 3.14.7, mpmath 1.3.0 with the Python backend, as on dh610): the declared plant once,
+one mutation, and the W walk at point 1, which carries the class and g_min. The script, its output and the raw files
+are unchanged.
+
+| run | result |
+|---|---|
+| `--only=P1` | exit 0, 9 of 9 pass, as in the record |
+| `--mutate=c-sign --only=P1 --methods=L` | exit 1: `P1:L-touch` fails (L done at d = 1e-3, touching point −1e-8), as declared in §1.6 |
+| `--only=real1 --methods=W` from raw `s0/` | exit 0, 329 steps, max \|N\|/scale 6.96e-45. Every field of `real1_W.json` equals the stored file except the wall time (101 s against 100 s): all records, g_min = 1.75853e-4 at d = 3.49890e-9, and the end state at d = 1e-3 |
+
+**Verdict.** The class U result at point 1 and the reproduction of #185's F″ hold on a second machine, digit for digit.
+Points 2 and 3, and A, R, L and S, were not rerun. All six computations share the cubic N, as §3 says, so this
+review does not check N either; recommended task 4 does.
+
+Commands: raw `I345-dh610/mac_review/run_review.sh`.
