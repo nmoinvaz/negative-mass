@@ -1448,3 +1448,28 @@ at tolerance 1e-12; D with a different `startol` or `ftol`; a second root of c(P
    when the shot leaves the decaying solution without panicking (a check on the table's phi_0 decay). Why: Found 1.
    Acceptance: exit non-zero on the five stars; B0 and BI unchanged on the weak star (bit for bit); `mutate=` hook shows
    the check can fire. Depends on: #355.
+
+### Coordinator's review (#355)
+
+Read: the design (raw `DESIGN.md`, before the runs of record), the amendments, the results, the list of what was found
+and the diff. The files are those the task names: the crate's `star.rs` and `main.rs`, the two drivers in `tests/`, this
+section and a pointer line in `compact_polar.md`.
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`, the crate built from the
+branch with default features), into raw `I355-dh170/mac_review` (`run_review.sh` there):
+- `thinwall.py verdict` on a copy of the stored stars: exit 1, the record's `verdict.md` line for line after the time
+  fields (REACH on α₀ = 1.30 the one FAIL).
+- `thinwall.py star a1.30`: 7 secant steps, 296 s. Every field of `star.json` after the time fields equals dh170's, pc and
+  zc to all 64 printed digits, on another architecture.
+- `thinwall.py miss a1.30 --mutate anchor_step`: the crate exits 101 with the bracket panic and no star, as on dh170.
+B0, BI, the scipy comparisons and the other four stars were not rerun.
+
+Remarks.
+- REACH fails on α₀ = 1.30 as declared. The design's premise was wrong: the 200000-step panic at r = 48.7 belongs to the
+  double-double solve, not to `starsteps`, `starcheck` and `d`. Given the quad-double star, `starsteps` in double-double
+  exits 0 with a table wrong from r = 39 on α₀ = 1.25 and 1.30. That a wrong table passes silently is recommended task 5.
+- On α₀ = 1.25 the gap to scipy on #6's star is carried by the star (1.04e-8, 1.33e-8 against 1e-8), while the gap on the
+  crate's own star is at most 1.8e-9. The cause of the star gap is open (recommended task 3).
+- The amendments were made after results were seen and change no bar; they are listed in the note and in `DESIGN.md`.
+
+Status: *numerical evidence*.
