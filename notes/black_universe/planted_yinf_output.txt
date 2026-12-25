@@ -1,0 +1,65 @@
+== check (dh170-fedora, commit e86801b7, exit 0) ==
+    (sympy: 5 s)
+[pass] E0: the background (static ingoing metric, phi = sqrt2 arctan rho, A of c = -1) solves the (v v), (v rho), (theta theta) equations with one V(rho)  (spread of V over the three equations 1.258e-17)
+[pass] E1: the ingoing-chart modes (Y, f, g) = (R, -2 (1 + K rho), 0) [Y_ref], (R J, f, g) [Y_b], their combination [Y_inf] solve the linearized (v v), (v rho), (rho rho), (theta theta) and wave equations (rho = -0.9 ... 3, f', f'' by 6th-order differences, step 3e-3): residuals <= 2e-9  (Yref: 6.095e-11; Yb: 6.303e-10; Yinf: 6.245e-10; |f' formula - difference| 1.071e-12)
+derive: 2 of 2 pass (5 s)
+[pass] C0: the builder's Y_ref (Y = R, f = -2 (1 + K rho), g = 0) reproduces horizon_basis.growing_ray_data(beta = 2) on both rays of (0.05, 24.0, -2.0, 0.06) at h = 0.01, to 1e-10 (data of size 20.5)  (max |difference| 1.052e-12)
+    (C0: 2 s)
+[pass] C1: J(rho) at 11 values of rho in [-2.5, 20] equals remainder.closed_form's to 1e-11 (it starts at J = rho: O(4e-13)) and I0 equals #262's 1.0149036099284089 to 1e-12  (max |dJ| 4.197e-13, |dI0| 1.132e-14)
+    (C1: 30 s)
+[pass] C2: the data on both rays satisfy the linearized Raychaudhuri constraints to 1e-06 of the largest term (Y_ref, Y_b, Y_inf)  (Yref: U = -2 ray 4.047e-09, V = 0.05 ray 1.163e-08; Yb: U = -2 ray 4.965e-09, V = 0.05 ray 1.170e-08; Yinf: U = -2 ray 2.249e-09, V = 0.05 ray 7.131e-09)
+    (C2: 8 s)
+[pass] C3: the mode in the double-null gauge solves the linear system of #322 at 8 interior points (Pi = 0.88, 0.75, 3, -0.1, -0.15, -0.1, -0.2, -0.06): residual <= 1e-06 of the largest term  (Yref: 3.391e-09; Yb: 3.571e-09; Yinf: 4.110e-09)
+    (C3: 138 s)
+[pass] S1: the fields at V = 1 are smooth through U = 0 (degree-9 fit over 12 points on [-0.06, 0.06], none at 0): relative residual <= 1e-08  (Yref: 1.026e-10; Yb: 2.993e-10; Yinf: 1.063e-10)
+    (S1: 18 s)
+[pass] C4: Y_inf built directly equals Y_ref - Y_b / I0 built separately, to 1e-09 (h = 0.01; I0 = 1.0149036099284)  (max |difference| 8.331e-13)
+    (C4: 11 s)
+[pass] A0: planted zero: Y_ref (amp 0.001) through this builder and the marcher: max |Y_rem/R| / (|c2| V) over V in [8, 24] falls by 3.5 to 4.5 per halving of h and is <= 1e-05 after Richardson  (Pi -0.1: raw 2.165e-02, 5.440e-03, 1.362e-03 (ratios 3.98, 4.00), Richardson 2.184e-06; Pi 0.5: raw 2.715e-04, 6.790e-05, 1.698e-05 (ratios 4.00, 4.00), Richardson 2.362e-09; Pi 1.0: raw 5.662e-05, 1.416e-05, 3.540e-06 (ratios 4.00, 4.00), Richardson 4.175e-10; c2 1.000000000e-03)
+    (A0: 0 s)
+[pass] A1: Y_inf: a / c2 (Richardson h = 0.000625, 0.0003125) against Q_pred = -J/I0 to 1e-03, the pair (h = 0.00125, 0.000625) within 1e-03, |c2/amp - 1| <= 1e-03, |alpha - 1| <= 0.01  (Pi -0.1 (rho -0.3114): Q +0.296064 pred +0.296062 diff +2.22e-06 pair -3.32e-05 alpha 1.00000; Pi 0.5 (rho +0.6819): Q -0.573712 pred -0.573712 diff +1.32e-09 pair -1.95e-08 alpha 1.00000; Pi 1.0 (rho +1.0000): Q -0.732706 pred -0.732706 diff +1.23e-10 pair -1.67e-09 alpha 1.00000; c2/amp - 1 = -1.49e-10)
+    (A1: 0 s)
+[pass] A2: Y_b: a / amp against J(rho(Pi)) to 1e-03, the pair within 1e-03, |b|/amp, |c1|/amp, |c2|/amp <= 1e-03  (Pi -0.1 (rho -0.3114): a/amp -0.300484 J -0.300475 diff -9.08e-06 pair +1.36e-04 b/amp +2.07e-04; Pi 0.5 (rho +0.6819): a/amp +0.582262 J +0.582262 diff -8.40e-09 pair +1.24e-07 b/amp +1.81e-07; Pi 1.0 (rho +1.0000): a/amp +0.743626 J +0.743626 diff -1.12e-09 pair +1.47e-08 b/amp +1.46e-08; c1/amp -4.48e-10, c2/amp +4.86e-10)
+    (A2: 0 s)
+[pass] A3: linearity: the evolved readings of Y_inf equal those of Y_ref - Y_b / I0 at every node, h and Pi (over amp) <= 1e-08  (max 2.210e-09)
+    (A3: 0 s)
+[pass] A4: h^2 convergence of the raw readings (h = 0.00125, 0.000625, 0.0003125): consecutive errors of a/c2 (Y_inf) and a/amp (Y_b) fall by 3.5 to 4.5 where the first is >= 1e-04  (Yinf Pi -0.1: errors 1.562e-02, 3.932e-03, 9.847e-04 ratios 3.97, 3.99; Yinf Pi 0.5: errors 1.126e-04, 2.817e-05, 7.043e-06 ratios 4.00, 4.00 (floor); Yinf Pi 1.0: errors 2.029e-05, 5.074e-06, 1.269e-06 ratios 4.00 (floor), 4.00 (floor); Yb Pi -0.1: errors 7.319e-02, 1.841e-02, 4.608e-03 ratios 3.98, 3.99; Yb Pi 0.5: errors 8.372e-04, 2.094e-04, 5.236e-05 ratios 4.00, 4.00; Yb Pi 1.0: errors 1.765e-04, 4.414e-05, 1.104e-05 ratios 4.00, 4.00 (floor))
+    (A4: 0 s)
+check: 13 of 13 pass (214 s)
+== table (exit 0) ==
+== I0 = 1.014903609928799; amp = 0.001; fits over V in [8, 24] of Y_rem/R = a V + b + d/V (Richardson h = 0.000625, 0.0003125; pair h = 0.00125, 0.000625)
+== Y_inf: c1 +1.412e-13, c2 9.999999999e-04 (c2/amp - 1 = -1.49e-10), c2' +0.000e+00
+| Pi | rho | a/c2 | -J/I0 | diff | pair change | b/c2 | d/c2 | alpha | fit residual |
+|---|---|---|---|---|---|---|---|---|---|
+| -0.1 | -0.3114 | +0.296064 | +0.296062 | +2.22e-06 | -3.32e-05 | -5.05e-05 | +2.80e-04 | 1.00000 | 1.9e-07 |
+| 0.5 | +0.6819 | -0.573712 | -0.573712 | +1.32e-09 | -1.95e-08 | -2.88e-08 | +1.59e-07 | 1.00000 | 5.7e-11 |
+| 1 | +1.0000 | -0.732706 | -0.732706 | +1.23e-10 | -1.67e-09 | -2.02e-09 | +1.03e-08 | 1.00000 | 2.8e-12 |
+== Y_b: c1/amp -4.484e-10, c2/amp +4.858e-10, c2'/amp +0.000e+00
+| Pi | rho | a/amp | J | diff | pair change | b/amp | d/amp | fit residual |
+|---|---|---|---|---|---|---|---|---|
+| -0.1 | -0.3114 | -0.300484 | -0.300475 | -9.08e-06 | +1.36e-04 | +2.07e-04 | -1.15e-03 | 7.9e-07 |
+| 0.5 | +0.6819 | +0.582262 | +0.582262 | -8.40e-09 | +1.24e-07 | +1.81e-07 | -9.99e-07 | 3.5e-10 |
+| 1 | +1.0000 | +0.743626 | +0.743626 | -1.12e-09 | +1.47e-08 | +1.46e-08 | -7.74e-08 | 2.1e-11 |
+== raw errors at each h (no Richardson): Y_inf |a/c2 - Q_pred|, Y_b |a/amp - J|
+| item | Pi | h = 0.00125 | h = 0.000625 | h = 0.0003125 |
+|---|---|---|---|---|
+| inf | -0.1 | 1.562e-02 | 3.932e-03 | 9.847e-04 |
+| inf | 0.5 | 1.126e-04 | 2.817e-05 | 7.043e-06 |
+| inf | 1 | 2.029e-05 | 5.074e-06 | 1.269e-06 |
+| b | -0.1 | 7.319e-02 | 1.841e-02 | 4.608e-03 |
+| b | 0.5 | 8.372e-04 | 2.094e-04 | 5.236e-05 |
+| b | 1 | 1.765e-04 | 4.414e-05 | 1.104e-05 |
+== wall time of the marches (s)
+| ref | 39 | 144 | 572 |
+| b | 38 | 145 | 562 |
+| inf | 34 | 150 | 570 |
+== mutations (the logs of check --mutate=NAME of the raw folder I336-dh170, all exit 1; this comparison exits 1: pi_off differs) ==
+h_sign: fired ['C2', 'C3', 'E1', 'S1']; declared ['C2', 'C3', 'E1', 'S1']; equal
+I0_off: fired ['A1', 'A3', 'A4', 'C4']; declared ['A1', 'A3', 'A4', 'C4']; equal
+g_drop: fired ['C2', 'C3', 'E1']; declared ['C2', 'C3', 'E1']; equal
+xi_off: fired ['C0', 'C2', 'C3']; declared ['C0', 'C2', 'C3']; equal
+dF_off: fired ['C2', 'C3']; declared ['C2', 'C3']; equal
+J_sign: fired ['A1', 'A2', 'A4']; declared ['A1', 'A2', 'A4']; equal
+pi_off: fired ['A1', 'A2', 'A3', 'A4']; declared ['A1', 'A2', 'A4']; DIFFERENT
+c2_sign: fired ['A0', 'A1', 'A4']; declared ['A0', 'A1', 'A4']; equal
+7 of 8 fired sets equal the declared ones

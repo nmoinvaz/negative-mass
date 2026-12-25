@@ -157,6 +157,7 @@ $Y_b=Y_{\rm ref}J$ of the same equation. What is left is independent of $V$ over
    *Acceptance:* the rate of y₁f₀ at three ρ with its error at two h, planted (an exact decaying f₀-type solution or a known tail) recovered, and a mutation that drops the f₀ subtraction fails. *Depends on:* #302, #232.
 2. **y₁ from the data at S.** *What:* the free coefficient y₁₁ of D6 (the Π-linear term of Y at S) from the slice data, and its relation to y₁ = bR/f₀. *Why:* y₁ is a number of the data that the three of #302 do not read. *Acceptance:* y₁ from the slice equals y₁ of Sec. 2 to 1e-3 on the 11 data; a wrong f₀ fails. *Depends on:* #302 task 2, #248 D6. 2026-12-24: read as #335, see static_amplitude.md (the slice gives y₁ˢ = δφ(S)/√2 − c₁/κ, which is not this y₁).
 3. **A planted Y_b.** *What:* exact double-null ray data for V Y_b (and for V Y_∞) from the ODE solution and a gauge vector as in #302, evolved through the solver. *Why:* a planted remainder of rate κ that is a solution of the system, not a function at the nodes. *Acceptance:* the fit returns a/c₂ = −1/I₀·(…) for Y_b and Q(ρ) for Y_∞ to 1e-3; the mutation `J_sign` fails it. *Depends on:* #302, #262.
+   *(2026-12-24: run in #336, results in [planted_yinf.md](planted_yinf.md).)*
 
 ## Coordinator's review (2026-11-28)
 
