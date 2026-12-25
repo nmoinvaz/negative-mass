@@ -123,3 +123,98 @@ diagonal sweep, whose E and W arguments are the finished previous diagonal, nois
 Controls first. Then the plant (S −, k = 2: clean, planted, binary128). Then the pilot, D = 6, bracket lo, k = 3,
 binary128, with `timeout 14400`. Then the runs, one process at nice 10. The guess from #226's costs is about 6 h on one
 core; if the pilot projects past 24 h, a reduced plan is posted first.
+
+## Results
+
+**Stopped on control K3; a ruling is pending (2026-12-24).** The verdicts below are the declared ones. All of them are
+*numerical evidence*. Every number is in [constraint_flux_output.txt](constraint_flux_output.txt). From this directory:
+
+    I226=../../../negative-mass-raw/I226-rpi5 RAW=../../../negative-mass-raw/I257-rpi5/runs
+    python3 constraint_flux.py analyze --i226=$I226 --raw=$RAW    # exit 1
+    python3 constraint_flux.py causes --i226=$I226 --raw=$RAW
+
+### Verdicts
+
+| id | verdict | numbers |
+|---|---|---|
+| K0 to K4, before the runs | pass | each control mutation fired |
+| K0 over the runs | pass | 38 of 45 runs per D have a record of #226, none differs |
+| K3 over the runs | **FAIL** at D = 5 | `blo_D5_k3`, `bqlo_D5_k3` have excised nodes |
+| R1 | **NOT MET** | passes on S ∓ at D = 5 only (table below) |
+| R2 | met | noise a = 256, k = 2: summed ×2.90 against C ×56.9 (D = 5), ×16.8 against ×113 (D = 6) |
+| R3 | met | planted 1e-7: summed ×11.6 (D = 5), ×55.9 (D = 6) |
+| R4 | met | quotient 0.0016 (D = 5), 0.0005 (D = 6) |
+| R5, summed | met | p = 3.42 (D = 5), 3.33 (D = 6) |
+| R5, per cell | **NOT MET** | p = 3.58 (D = 5), 3.72 (D = 6), band (4, 5] |
+
+### Summed maximum per halving (R1, band [3.364, 4.757])
+
+Ratios for k = 0→1, 1→2, 2→3. Bracket hi has no binary128 run.
+
+| slab | D = 5, float64 | D = 5, binary128 | D = 6, float64 | D = 6, binary128 |
+|---|---|---|---|---|
+| static | 4.02, 4.01, 4.01 | 4.02, 4.01, 4.01 | 4.02, 4.01, 4.01 | 4.02, 4.01, 4.01 |
+| S − | 4.03, 4.01, 4.01 | 4.03, 4.01, 4.01 | 8.26, 4.84, 4.01 | 8.27, 4.84, 4.01 |
+| S + | 4.03, 4.01, 4.01 | 4.03, 4.01, 4.01 | 8.26, 4.84, 4.01 | 8.27, 4.84, 4.01 |
+| bracket lo | 6.81, 4.01, excised | 6.81, 4.01, excised | 14.25, 9.30, 2.65 | 14.24, 9.92, 6.18 |
+| bracket hi | 6.81, 4.01, 2.85 | | 14.24, 9.26, 2.21 | |
+
+For comparison, max \|C\| on S − in float64 gives 3.96, 3.36, 0.59 (D = 5) and 4.07, 1.93, 0.39 (D = 6).
+
+The per-cell maximum falls by 2.01, 2.01, 2.00 on every slab without excised nodes (the last halving of D = 6 bracket lo
+in float64 gives 1.98): it is first order.
+
+### Roundoff
+
+rms of float64 − binary128 over the lattice, S −:
+
+| D | form | k = 1 | k = 2 | k = 3 |
+|---|---|---|---|---|
+| 5 | summed | 2.8e-10 | 9.5e-10 | 2.0e-09 |
+| 5 | per cell | 2.7e-08 | 1.6e-07 | 9.6e-07 |
+| 6 | summed | 1.7e-09 | 2.6e-09 | 1.0e-08 |
+| 6 | per cell | 1.9e-07 | 1.1e-06 | 8.1e-06 |
+
+The per-cell maximum does not show this noise, nor the planted violation (×1.000): its first-order truncation is
+larger than both.
+
+### Causes (looked at after the verdicts; they change none of them)
+
+- **K3 is a fault of the design.** At k = 3 the bracket is #226's bisection pair, 1.8e-10 wide at D = 5, against #40's
+  1e-14 at k ≤ 2. #226 did not run these two slabs. Its D = 5 lo member collapses at t = 13.32, inside T_c = 16; binary128
+  excises too. At D = 6 the lo member collapses at t = 11.75, inside T_c = 12, with no node excised by then.
+- **R1 above the band is truncation.** Below t = 3.5 every time bin of the S − and bracket slabs falls by 3.99 to 4.07.
+  The excess appears later, at coarse h, where the maximum sits far from the throat (|x| of 3.6 to 10.5), and binary128
+  has it too. Its source term is not identified.
+- **R1 below the band** (bracket, D = 6, k = 2→3) is roundoff on the lo member: 7.9e-07 in float64 against 3.2e-07 in
+  binary128. For the two hi members (2.85, 2.21) it is inferred from lo, not measured.
+- **R5 per cell.** The design said every form is second order. That is wrong per cell on the two ray edge lines. There
+  the derivative in M changes from one-sided to centred between the two nodes of a cell, their h² errors differ, and the
+  cell divides the difference by h (*proved*, by hand). Measured, post hoc: T falls by 2.00 per halving on all nodes and
+  on the edge lines alone. With them dropped it falls by 4.04, 4.00 (D = 5) and 4.63, 4.05 (D = 6), and p = 4.57, 4.68,
+  inside the band. The criterion stands as declared.
+
+### Mutations of the verdicts
+
+| mutation | result | as declared |
+|---|---|---|
+| `flux_sign` | every summed ratio 1.000, R1 fails | yes |
+| `mass_exponent` | every summed ratio 1.000 to 1.001, R1 fails | yes |
+| `q_exp` | R4 quotient 0.76 (D = 5), 0.77 (D = 6), fails | yes |
+| `no_pert` | R3 factor 1.000, fails | yes |
+| `scale_lift` | R2 fails | yes |
+| `swap_forms` | fails on the summed form only | **no** |
+
+`swap_forms` was declared to fail on both forms. The measured per-cell p (3.58, 3.72) lies inside the summed band, so the
+swapped per-cell check passes.
+
+### Cost
+
+One process at nice 10, about 160 MB.
+
+| step | time |
+|---|---|
+| controls | 16 min |
+| plant | 26 min |
+| pilot (`bqlo_D6_k3`) | 81 min |
+| 95 runs | 7 h 39 min |
