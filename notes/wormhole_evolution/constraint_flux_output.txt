@@ -1,0 +1,551 @@
+constraint_flux.py, the stored output (#257). From notes/wormhole_evolution, with I226=../../../negative-mass-raw/I226-rpi5
+and RAW=../../../negative-mass-raw/I257-rpi5/runs. Controls and plant runs: commit a307da4. Pilot and runs: 58cad76.
+Verdicts: 58cad76. Cause report: 6c95771. The runs are kept in negative-mass-raw, folder I257-rpi5.
+
+================ python3 constraint_flux.py controls --i226=$I226   (exit 0) ================
+D5_h0.000883883.json
+D5_h0.000883883.points.jsonl
+D6_h0.000625.json
+D6_h0.000625.points.jsonl
+90 jobs, 6.23972 h guess
+ok   K4+   identity: flux residual = r^(n-1) e^f (r_b C_aa + r_a E)
+ok   K4-   identity: flux residual = r^(n-1) e^f (r_b C_aa + r_a E)
+ok   K0    st_D5_k0: max C as #226's record  [4.578057e-05, diff 0.0e+00]
+ok   K0    sm_D5_k0: max C as #226's record  [4.617741e-05, diff 0.0e+00]
+ok   K0    sp_D5_k0: max C as #226's record  [4.605493e-05, diff 0.0e+00]
+ok   K0    blo_D5_k0: max C as #226's record  [4.605582e-05, diff 0.0e+00]
+ok   K0    bhi_D5_k0: max C as #226's record  [4.605481e-05, diff 0.0e+00]
+ok   K0    stq_D5_k0: max C as #226's record  [4.578057e-05, diff 0.0e+00]
+ok   K0    sqm_D5_k0: max C as #226's record  [4.617613e-05, diff 0.0e+00]
+ok   K0    sqp_D5_k0: max C as #226's record  [4.605434e-05, diff 0.0e+00]
+ok   K0    bqlo_D5_k0: max C as #226's record  [4.605434e-05, diff 0.0e+00]
+ok   K0    sn256m_D5_k0: max C as #226's record  [5.221175e-05, diff 0.0e+00]
+ok   K0    smutpert_D5_k2: max C as #226's record  [5.472230e-05, diff 0.0e+00]
+ok   K0    st_D6_k0: max C as #226's record  [7.840542e-05, diff 0.0e+00]
+ok   K0    sm_D6_k0: max C as #226's record  [7.775814e-05, diff 0.0e+00]
+ok   K0    sp_D6_k0: max C as #226's record  [7.775531e-05, diff 0.0e+00]
+ok   K0    blo_D6_k0: max C as #226's record  [7.775544e-05, diff 0.0e+00]
+ok   K0    bhi_D6_k0: max C as #226's record  [7.775608e-05, diff 0.0e+00]
+ok   K0    stq_D6_k0: max C as #226's record  [7.840449e-05, diff 0.0e+00]
+ok   K0    sqm_D6_k0: max C as #226's record  [7.775089e-05, diff 0.0e+00]
+ok   K0    sqp_D6_k0: max C as #226's record  [7.775086e-05, diff 0.0e+00]
+ok   K0    bqlo_D6_k0: max C as #226's record  [7.775087e-05, diff 0.0e+00]
+ok   K0    sn256m_D6_k0: max C as #226's record  [1.032276e-04, diff 0.0e+00]
+ok   K0    smutpert_D6_k2: max C as #226's record  [2.720317e-04, diff 0.0e+00]
+ok   K1    D5 static: B on the edge against dn.edge_flux_residual  [2.622599e-01, diff/scale 0.0e+00]
+ok   K1    D5 static: A on the edge against dn.edge_flux_residual  [2.629143e-01, diff/scale 0.0e+00]
+ok   K1    D5 Sm: B on the edge against dn.edge_flux_residual  [2.163301e-05, diff/scale 0.0e+00]
+ok   K1    D5 Sm: A on the edge against dn.edge_flux_residual  [2.163302e-05, diff/scale 1.2e-16]
+ok   K1    D6 static: B on the edge against dn.edge_flux_residual  [3.742329e+00, diff/scale 0.0e+00]
+ok   K1    D6 static: A on the edge against dn.edge_flux_residual  [2.300741e+01, diff/scale 1.6e-16]
+ok   K1    D6 Sm: B on the edge against dn.edge_flux_residual  [2.540331e-05, diff/scale 0.0e+00]
+ok   K1    D6 Sm: A on the edge against dn.edge_flux_residual  [2.540331e-05, diff/scale 0.0e+00]
+ok   K2    D5 static: A, row engine against diagonal engine  [320400 nodes, diff 0.0e+00]
+ok   K2    D5 static: B, row engine against diagonal engine  [320400 nodes, diff 0.0e+00]
+ok   K2    D5 static: a, row engine against diagonal engine  [319600 nodes, diff 0.0e+00]
+ok   K2    D5 static: b, row engine against diagonal engine  [319600 nodes, diff 0.0e+00]
+ok   K2    D5 Sm: A, row engine against diagonal engine  [2001000 nodes, diff 0.0e+00]
+ok   K2    D5 Sm: B, row engine against diagonal engine  [2001000 nodes, diff 0.0e+00]
+ok   K2    D5 Sm: a, row engine against diagonal engine  [1999000 nodes, diff 0.0e+00]
+ok   K2    D5 Sm: b, row engine against diagonal engine  [1999000 nodes, diff 0.0e+00]
+ok   K2    D6 static: A, row engine against diagonal engine  [640146 nodes, diff 0.0e+00]
+ok   K2    D6 static: B, row engine against diagonal engine  [640146 nodes, diff 0.0e+00]
+ok   K2    D6 static: a, row engine against diagonal engine  [639015 nodes, diff 0.0e+00]
+ok   K2    D6 static: b, row engine against diagonal engine  [639015 nodes, diff 0.0e+00]
+ok   K2    D6 Sm: A, row engine against diagonal engine  [2559453 nodes, diff 0.0e+00]
+ok   K2    D6 Sm: B, row engine against diagonal engine  [2559453 nodes, diff 0.0e+00]
+ok   K2    D6 Sm: a, row engine against diagonal engine  [2557191 nodes, diff 0.0e+00]
+ok   K2    D6 Sm: b, row engine against diagonal engine  [2557191 nodes, diff 0.0e+00]
+ok   K3    st_D5_k0: no excised node in the slab  [dead 0, non-finite 0]
+ok   K3    sm_D5_k0: no excised node in the slab  [dead 0, non-finite 0]
+ok   K3    blo_D5_k0: no excised node in the slab  [dead 0, non-finite 0]
+ok   K3    st_D6_k0: no excised node in the slab  [dead 0, non-finite 0]
+ok   K3    sm_D6_k0: no excised node in the slab  [dead 0, non-finite 0]
+ok   K3    blo_D6_k0: no excised node in the slab  [dead 0, non-finite 0]
+
+real	16m15.788s
+user	12m39.775s
+sys	0m1.738s
+
+[exited with code 0]
+
+================ the control mutations: controls --mutate=NAME   (each exit 1) ================
+== controls --mutate=sym_flux
+FAIL K4+   identity: flux residual = r^(n-1) e^f (r_b C_aa + r_a E)
+FAIL K4-   identity: flux residual = r^(n-1) e^f (r_b C_aa + r_a E)
+rc=1
+== controls --mutate=left_rule
+FAIL K1    D5 static: B on the edge against dn.edge_flux_residual  [2.622599e-01, diff/scale 5.7e-05]
+FAIL K1    D5 static: A on the edge against dn.edge_flux_residual  [2.629143e-01, diff/scale 5.7e-05]
+FAIL K1    D5 Sm: B on the edge against dn.edge_flux_residual  [2.163301e-05, diff/scale 2.1e-03]
+FAIL K1    D5 Sm: A on the edge against dn.edge_flux_residual  [2.163302e-05, diff/scale 2.1e-03]
+FAIL K1    D6 static: B on the edge against dn.edge_flux_residual  [3.742329e+00, diff/scale 1.1e-06]
+FAIL K1    D6 static: A on the edge against dn.edge_flux_residual  [2.300741e+01, diff/scale 2.6e-03]
+FAIL K1    D6 Sm: B on the edge against dn.edge_flux_residual  [2.540331e-05, diff/scale 2.3e-03]
+FAIL K1    D6 Sm: A on the edge against dn.edge_flux_residual  [2.540331e-05, diff/scale 2.3e-03]
+rc=1
+== controls --mutate=rcut
+FAIL K3    st_D5_k0: no excised node in the slab  [dead 318801, non-finite 0]
+FAIL K3    sm_D5_k0: no excised node in the slab  [dead 1997001, non-finite 0]
+FAIL K3    blo_D5_k0: no excised node in the slab  [dead 4689445, non-finite 0]
+FAIL K3    st_D6_k0: no excised node in the slab  [dead 637885, non-finite 0]
+FAIL K3    sm_D6_k0: no excised node in the slab  [dead 2554930, non-finite 0]
+FAIL K3    blo_D6_k0: no excised node in the slab  [dead 5600472, non-finite 0]
+rc=1
+== controls --mutate=diag_shift
+FAIL K2    D5 static: A, row engine against diagonal engine  [320400 nodes, diff 2.6e+02]
+ok   K2    D5 static: B, row engine against diagonal engine  [320400 nodes, diff 0.0e+00]
+FAIL K2    D5 static: a, row engine against diagonal engine  [319600 nodes, diff 3.2e+00]
+ok   K2    D5 static: b, row engine against diagonal engine  [319600 nodes, diff 0.0e+00]
+FAIL K2    D5 Sm: A, row engine against diagonal engine  [2001000 nodes, diff 2.6e+02]
+ok   K2    D5 Sm: B, row engine against diagonal engine  [2001000 nodes, diff 0.0e+00]
+FAIL K2    D5 Sm: a, row engine against diagonal engine  [1999000 nodes, diff 3.2e+00]
+ok   K2    D5 Sm: b, row engine against diagonal engine  [1999000 nodes, diff 0.0e+00]
+FAIL K2    D6 static: A, row engine against diagonal engine  [640146 nodes, diff 2.3e+02]
+ok   K2    D6 static: B, row engine against diagonal engine  [640146 nodes, diff 0.0e+00]
+FAIL K2    D6 static: a, row engine against diagonal engine  [639015 nodes, diff 3.0e+00]
+ok   K2    D6 static: b, row engine against diagonal engine  [639015 nodes, diff 0.0e+00]
+FAIL K2    D6 Sm: A, row engine against diagonal engine  [2559453 nodes, diff 9.4e+01]
+ok   K2    D6 Sm: B, row engine against diagonal engine  [2559453 nodes, diff 0.0e+00]
+FAIL K2    D6 Sm: a, row engine against diagonal engine  [2557191 nodes, diff 3.0e+00]
+ok   K2    D6 Sm: b, row engine against diagonal engine  [2557191 nodes, diff 0.0e+00]
+rc=1
+== controls --mutate=hook_writes
+FAIL K0    st_D5_k0: max C as #226's record  [4.578037e-05, diff 2.0e-10]
+FAIL K0    sm_D5_k0: max C as #226's record  [1.125128e-04, diff 6.6e-05]
+FAIL K0    sp_D5_k0: max C as #226's record  [1.125133e-04, diff 6.6e-05]
+FAIL K0    blo_D5_k0: max C as #226's record  [2.826608e+01, diff 2.8e+01]
+FAIL K0    bhi_D5_k0: max C as #226's record  [2.778368e+01, diff 2.8e+01]
+FAIL K0    stq_D5_k0: max C as #226's record  [4.558487e-05, diff 2.0e-07]
+FAIL K0    sqm_D5_k0: max C as #226's record  [4.584826e-05, diff 3.3e-07]
+FAIL K0    sqp_D5_k0: max C as #226's record  [4.584827e-05, diff 2.1e-07]
+FAIL K0    bqlo_D5_k0: max C as #226's record  [4.584826e-05, diff 2.1e-07]
+FAIL K0    sn256m_D5_k0: max C as #226's record  [5.026315e-05, diff 1.9e-06]
+FAIL K0    smutpert_D5_k2: max C as #226's record  [7.192878e-03, diff 7.1e-03]
+FAIL K0    st_D6_k0: max C as #226's record  [7.840327e-05, diff 2.1e-09]
+FAIL K0    sm_D6_k0: max C as #226's record  [1.730714e-04, diff 9.5e-05]
+FAIL K0    sp_D6_k0: max C as #226's record  [1.730708e-04, diff 9.5e-05]
+FAIL K0    blo_D6_k0: max C as #226's record  [3.171516e+01, diff 3.2e+01]
+FAIL K0    bhi_D6_k0: max C as #226's record  [3.169709e+01, diff 3.2e+01]
+FAIL K0    stq_D6_k0: max C as #226's record  [7.700434e-05, diff 1.4e-06]
+FAIL K0    sqm_D6_k0: max C as #226's record  [9.328823e-05, diff 1.6e-05]
+FAIL K0    sqp_D6_k0: max C as #226's record  [9.199680e-05, diff 1.4e-05]
+FAIL K0    bqlo_D6_k0: max C as #226's record  [3.286408e+01, diff 3.3e+01]
+FAIL K0    sn256m_D6_k0: max C as #226's record  [1.206092e-04, diff 1.7e-05]
+FAIL K0    smutpert_D6_k2: max C as #226's record  [1.107849e-02, diff 1.1e-02]
+rc=1
+
+================ python3 constraint_flux.py plant --raw=$RAW ================
+D = 5, k = 2      summed       at (x+, x-)        per cell     max |C|
+  sm_D5_k2         1.041903e-06  ( 0.507,  0.709)  5.539289e-04  3.464e-06
+  sqm_D5_k2        1.041905e-06  ( 0.507,  0.709)  5.539295e-04  2.882e-06
+  smutpert_D5_k2   1.203727e-05  ( 5.370,  4.296)  5.539289e-04  5.472e-05
+  planted / clean: summed x11.553, per cell x1.000, C x15.798
+  R4 A: max |P| 1.2202e-05, max |A_pert - A_clean - P| / max |P| = 0.00161 on 7875 nodes
+  R4 B: max |P| 1.2202e-05, max |B_pert - B_clean - P| / max |P| = 0.00161 on 7875 nodes
+D = 6, k = 2      summed       at (x+, x-)        per cell     max |C|
+  sm_D6_k2         1.270866e-06  ( 0.391,  0.514)  9.304609e-04  9.883e-06
+  sqm_D6_k2        1.270866e-06  ( 0.393,  0.514)  9.304590e-04  4.610e-06
+  smutpert_D6_k2   7.102016e-05  ( 4.442,  5.373)  9.304609e-04  2.720e-04
+  planted / clean: summed x55.883, per cell x1.000, C x27.527
+  R4 A: max |P| 7.1472e-05, max |A_pert - A_clean - P| / max |P| = 0.00053 on 10153 nodes
+  R4 B: max |P| 7.1472e-05, max |B_pert - B_clean - P| / max |P| = 0.00053 on 10153 nodes
+
+================ python3 constraint_flux.py analyze --i226=$I226 --raw=$RAW   (exit 1) ================
+ok   ALL   all 90 runs present
+
+D = 5: summed maximum, max |A|, |B|
+  set        k=0        k=1        k=2        k=3        ratios of the halvings
+  st      1.679e-05   4.178e-06   1.042e-06   2.602e-07   4.019, 4.010, 4.005
+  stq     1.679e-05   4.178e-06   1.042e-06   2.602e-07   4.019, 4.010, 4.005
+  sm      1.682e-05   4.178e-06   1.042e-06   2.602e-07   4.025, 4.010, 4.005
+  sqm     1.682e-05   4.178e-06   1.042e-06   2.602e-07   4.025, 4.010, 4.005
+  sp      1.681e-05   4.178e-06   1.042e-06   2.602e-07   4.025, 4.010, 4.005
+  sqp     1.681e-05   4.178e-06   1.042e-06   2.602e-07   4.025, 4.010, 4.005
+  blo     2.844e-05   4.178e-06   1.042e-06   1.376e+00   6.808, 4.010, 0.000
+  bqlo    2.844e-05   4.178e-06   1.042e-06   1.413e+00   6.807, 4.010, 0.000
+  bhi     2.844e-05   4.178e-06   1.042e-06   3.650e-07   6.808, 4.010, 2.854
+
+D = 5: per-cell maximum, max |a|, |b|
+  set        k=0        k=1        k=2        k=3        ratios of the halvings
+  st      2.234e-03   1.111e-03   5.539e-04   2.766e-04   2.011, 2.005, 2.003
+  stq     2.234e-03   1.111e-03   5.539e-04   2.766e-04   2.011, 2.005, 2.003
+  sm      2.234e-03   1.111e-03   5.539e-04   2.766e-04   2.011, 2.005, 2.003
+  sqm     2.234e-03   1.111e-03   5.539e-04   2.766e-04   2.011, 2.005, 2.003
+  sp      2.234e-03   1.111e-03   5.539e-04   2.766e-04   2.011, 2.005, 2.003
+  sqp     2.234e-03   1.111e-03   5.539e-04   2.766e-04   2.011, 2.005, 2.003
+  blo     2.234e-03   1.111e-03   5.539e-04   1.765e+03   2.011, 2.005, 0.000
+  bqlo    2.234e-03   1.111e-03   5.539e-04   1.815e+03   2.011, 2.005, 0.000
+  bhi     2.234e-03   1.111e-03   5.539e-04   2.766e-04   2.011, 2.005, 2.003
+
+D = 5: max |C|
+  set        k=0        k=1        k=2        k=3        ratios of the halvings
+  st      4.578e-05   1.140e-05   2.896e-06   9.341e-07   4.015, 3.937, 3.100
+  stq     4.578e-05   1.140e-05   2.846e-06   7.114e-07   4.017, 4.004, 4.001
+  sm      4.618e-05   1.165e-05   3.464e-06   5.883e-06   3.962, 3.364, 0.589
+  sqm     4.618e-05   1.153e-05   2.882e-06   7.205e-07   4.004, 4.001, 4.000
+  sp      4.605e-05   1.159e-05   3.498e-06   4.258e-06   3.973, 3.314, 0.822
+  sqp     4.605e-05   1.146e-05   2.863e-06   7.157e-07   4.020, 4.001, 4.000
+  blo     4.606e-05   1.183e-05   6.251e-06   3.795e+00   3.893, 1.892, 0.000
+  bqlo    4.605e-05   1.146e-05   2.865e-06   3.716e+00   4.018, 4.001, 0.000
+  bhi     4.605e-05   1.181e-05   6.456e-06   1.358e-05   3.900, 1.829, 0.475
+
+D = 6: summed maximum, max |A|, |B|
+  set        k=0        k=1        k=2        k=3        ratios of the halvings
+  st      2.048e-05   5.096e-06   1.271e-06   3.173e-07   4.020, 4.010, 4.005
+  stq     2.048e-05   5.096e-06   1.271e-06   3.173e-07   4.020, 4.010, 4.005
+  sm      5.083e-05   6.154e-06   1.271e-06   3.173e-07   8.261, 4.842, 4.005
+  sqm     5.083e-05   6.148e-06   1.271e-06   3.173e-07   8.269, 4.837, 4.005
+  sp      5.082e-05   6.151e-06   1.271e-06   3.173e-07   8.263, 4.840, 4.005
+  sqp     5.082e-05   6.145e-06   1.271e-06   3.173e-07   8.271, 4.835, 4.005
+  blo     2.771e-04   1.944e-05   2.090e-06   7.878e-07   14.251, 9.304, 2.652
+  bqlo    2.771e-04   1.946e-05   1.962e-06   3.173e-07   14.239, 9.915, 6.184
+  bhi     2.771e-04   1.945e-05   2.100e-06   9.517e-07   14.244, 9.262, 2.207
+
+D = 6: per-cell maximum, max |a|, |b|
+  set        k=0        k=1        k=2        k=3        ratios of the halvings
+  st      3.754e-03   1.866e-03   9.305e-04   4.646e-04   2.011, 2.006, 2.003
+  stq     3.754e-03   1.866e-03   9.305e-04   4.646e-04   2.011, 2.006, 2.003
+  sm      3.754e-03   1.866e-03   9.305e-04   4.646e-04   2.011, 2.006, 2.003
+  sqm     3.754e-03   1.866e-03   9.305e-04   4.646e-04   2.011, 2.006, 2.003
+  sp      3.754e-03   1.866e-03   9.305e-04   4.646e-04   2.011, 2.006, 2.003
+  sqp     3.754e-03   1.866e-03   9.305e-04   4.646e-04   2.011, 2.006, 2.003
+  blo     3.754e-03   1.866e-03   9.305e-04   4.698e-04   2.011, 2.006, 1.980
+  bqlo    3.754e-03   1.866e-03   9.305e-04   4.646e-04   2.011, 2.006, 2.003
+  bhi     3.754e-03   1.866e-03   9.305e-04   4.646e-04   2.011, 2.006, 2.003
+
+D = 6: max |C|
+  set        k=0        k=1        k=2        k=3        ratios of the halvings
+  st      7.841e-05   1.865e-05   4.963e-06   3.713e-06   4.204, 3.758, 1.337
+  stq     7.840e-05   1.862e-05   4.599e-06   1.146e-06   4.210, 4.049, 4.012
+  sm      7.776e-05   1.909e-05   9.883e-06   2.561e-05   4.073, 1.932, 0.386
+  sqm     7.775e-05   1.860e-05   4.610e-06   1.152e-06   4.181, 4.034, 4.003
+  sp      7.776e-05   1.905e-05   8.392e-06   2.662e-05   4.081, 2.270, 0.315
+  sqp     7.775e-05   1.860e-05   4.598e-06   1.147e-06   4.181, 4.044, 4.008
+  blo     7.776e-05   2.192e-05   2.055e-05   1.160e-04   3.547, 1.066, 0.177
+  bqlo    7.775e-05   1.860e-05   4.598e-06   1.288e-06   4.181, 4.044, 3.569
+  bhi     7.776e-05   2.101e-05   2.066e-05   7.952e-05   3.701, 1.017, 0.260
+
+R1: every halving of the summed maximum within [3.364, 4.757], float64
+ok   R1    sm D=5  [4.025, 4.010, 4.005]
+ok   R1    sp D=5  [4.025, 4.010, 4.005]
+FAIL R1    blo D=5  [6.808, 4.010, 0.000]
+FAIL R1    bhi D=5  [6.808, 4.010, 2.854]
+FAIL R1    sm D=6  [8.261, 4.842, 4.005]
+FAIL R1    sp D=6  [8.263, 4.840, 4.005]
+FAIL R1    blo D=6  [14.251, 9.304, 2.652]
+FAIL R1    bhi D=6  [14.244, 9.262, 2.207]
+
+R2: noise a = 256, S-, k = 2: the summed maximum rises by less than max |C|
+     D=5 k=0 a=1: summed x1.000, per cell x1.000, C x1.000
+     D=5 k=0 a=16: summed x1.000, per cell x1.000, C x1.005
+     D=5 k=0 a=256: summed x1.004, per cell x1.000, C x1.131
+     D=5 k=2 a=1: summed x1.000, per cell x1.000, C x1.129
+     D=5 k=2 a=16: summed x1.000, per cell x1.000, C x4.321
+ok   R2    D=5 k=2 a=256: summed x2.896, per cell x1.284, C x56.861
+     D=5 k=3 a=256: summed x27.367, per cell x14.656, C x220.592
+     D=6 k=0 a=1: summed x1.000, per cell x1.000, C x1.000
+     D=6 k=0 a=16: summed x1.000, per cell x1.000, C x1.001
+     D=6 k=0 a=256: summed x1.007, per cell x1.000, C x1.328
+     D=6 k=2 a=1: summed x1.000, per cell x1.000, C x1.188
+     D=6 k=2 a=16: summed x1.329, per cell x1.000, C x6.758
+ok   R2    D=6 k=2 a=256: summed x16.817, per cell x6.975, C x112.609
+     D=6 k=3 a=256: summed x140.510, per cell x90.222, C x275.979
+
+R3: ray_pert 1e-7, S-, k = 2: the summed maximum rises by more than x1.4
+ok   R3    D=5 k=2: summed x11.553, per cell x1.000, C x15.798
+     D=5 k=3: summed x47.367, per cell x1.000, C x9.803
+ok   R3    D=6 k=2: summed x55.883, per cell x1.000, C x27.527
+     D=6 k=3: summed x225.349, per cell x1.000, C x11.384
+
+R4: on the lattice, max |A_pert - A_clean - P_A| <= 0.05 max |P_A|, the same for B
+ok   R4    D=5 k=2 A: max|P| 1.220e-05, quotient 0.0016, 7875 nodes
+ok   R4    D=5 k=2 B: max|P| 1.220e-05, quotient 0.0016, 7875 nodes
+     D=5 k=3 A: max|P| 1.220e-05, quotient 0.0017, 7875 nodes
+     D=5 k=3 B: max|P| 1.220e-05, quotient 0.0017, 7875 nodes
+ok   R4    D=6 k=2 A: max|P| 7.147e-05, quotient 0.0005, 10153 nodes
+ok   R4    D=6 k=2 B: max|P| 7.147e-05, quotient 0.0005, 10153 nodes
+     D=6 k=3 A: max|P| 7.147e-05, quotient 0.0022, 10153 nodes
+     D=6 k=3 B: max|P| 7.147e-05, quotient 0.0022, 10153 nodes
+
+R5: roundoff over truncation on the lattice, S-, k = 1, 2, 3; p = log2[(N/T)_3 / (N/T)_1] / 2
+ok   R5    D=5 summed: p = 3.416 in (3.0, 4.0)  [N 2.819e-10 T 2.030e-06 (15750); N 9.454e-10 T 5.072e-07 (15750); N 2.007e-09 T 1.268e-07 (15750)]
+FAIL R5    D=5 per cell: p = 3.582 in (4.0, 5.0)  [N 2.694e-08 T 3.395e-05 (15750); N 1.597e-07 T 1.694e-05 (15750); N 9.634e-07 T 8.460e-06 (15750)]
+ok   R5    D=6 summed: p = 3.325 in (3.0, 4.0)  [N 1.660e-09 T 2.924e-06 (20306); N 2.616e-09 T 7.230e-07 (20306); N 1.030e-08 T 1.806e-07 (20306)]
+FAIL R5    D=6 per cell: p = 3.721 in (4.0, 5.0)  [N 1.869e-07 T 4.980e-05 (20306); N 1.099e-06 T 2.482e-05 (20306); N 8.087e-06 T 1.240e-05 (20306)]
+
+K0, K3 over the stored runs
+ok   K0    D=5: max C equals #226's record  [38 of 45 runs have a record, 0 differ []]
+FAIL K3    D=5: no excised or non-finite node  [45 runs, bad ['blo_D5_k3', 'bqlo_D5_k3']]
+ok   K0    D=6: max C equals #226's record  [38 of 45 runs have a record, 0 differ []]
+ok   K3    D=6: no excised or non-finite node  [45 runs, bad []]
+
+================ analyze --mutate=flux_sign   (exit 1; the lines from R1 on) ================
+R1: every halving of the summed maximum within [3.364, 4.757], float64
+FAIL R1    sm D=5  [1.000, 1.000]
+FAIL R1    sm D=6  [1.000, 1.000]
+
+================ analyze --mutate=mass_exponent   (exit 1; the lines from R1 on) ================
+R1: every halving of the summed maximum within [3.364, 4.757], float64
+FAIL R1    sm D=5  [1.001, 1.000]
+FAIL R1    sm D=6  [1.000, 1.000]
+
+================ analyze --mutate=q_exp   (exit 1; R4 lines) ================
+FAIL R4    D=5 k=2 A: max|P| 5.103e-05, quotient 0.7616, 7875 nodes
+FAIL R4    D=5 k=2 B: max|P| 5.103e-05, quotient 0.7616, 7875 nodes
+FAIL R4    D=6 k=2 A: max|P| 3.056e-04, quotient 0.7661, 10153 nodes
+FAIL R4    D=6 k=2 B: max|P| 3.056e-04, quotient 0.7661, 10153 nodes
+
+================ analyze --mutate=no_pert   (exit 1; R3 lines) ================
+FAIL R3    D=5 k=2: summed x1.000, per cell x1.000, C x1.000
+     D=5 k=3: summed x1.000, per cell x1.000, C x1.000
+FAIL R3    D=6 k=2: summed x1.000, per cell x1.000, C x1.000
+     D=6 k=3: summed x1.000, per cell x1.000, C x1.000
+
+================ analyze --mutate=scale_lift   (exit 1; R2 lines) ================
+FAIL R2    D=5 k=2 a=256: summed x2895.910, per cell x1.284, C x56.861
+FAIL R2    D=6 k=2 a=256: summed x16817.384, per cell x6.975, C x112.609
+
+================ analyze --mutate=swap_forms   (exit 1; R5 lines) ================
+FAIL R5    D=5 summed: p = 3.416 in (4.0, 5.0)  [N 2.819e-10 T 2.030e-06 (15750); N 9.454e-10 T 5.072e-07 (15750); N 2.007e-09 T 1.268e-07 (15750)]
+ok   R5    D=5 per cell: p = 3.582 in (3.0, 4.0)  [N 2.694e-08 T 3.395e-05 (15750); N 1.597e-07 T 1.694e-05 (15750); N 9.634e-07 T 8.460e-06 (15750)]
+FAIL R5    D=6 summed: p = 3.325 in (4.0, 5.0)  [N 1.660e-09 T 2.924e-06 (20306); N 2.616e-09 T 7.230e-07 (20306); N 1.030e-08 T 1.806e-07 (20306)]
+ok   R5    D=6 per cell: p = 3.721 in (3.0, 4.0)  [N 1.869e-07 T 4.980e-05 (20306); N 1.099e-06 T 2.482e-05 (20306); N 8.087e-06 T 1.240e-05 (20306)]
+
+================ python3 constraint_flux.py causes --i226=$I226 --raw=$RAW ================
+Summed maximum per time bin: the bin's own maximum at k = 0..3, then the ratios of the halvings
+  sm D=5
+    t <  2.0  1.526e-05 3.797e-06 9.469e-07 2.364e-07     4.02   4.01   4.00
+    t <  4.0  9.799e-06 2.438e-06 6.088e-07 1.523e-07     4.02   4.00   4.00
+    t <  6.0  1.133e-05 2.778e-06 6.959e-07 1.760e-07     4.08   3.99   3.95
+    t <  8.0  1.393e-05 3.036e-06 7.315e-07 1.860e-07     4.59   4.15   3.93
+    t <  9.0  1.526e-05 3.129e-06 7.405e-07 1.897e-07     4.88   4.23   3.90
+    t <  9.5  1.601e-05 3.179e-06 7.443e-07 1.934e-07     5.04   4.27   3.85
+    t < 10.0  1.682e-05 3.231e-06 7.464e-07 1.965e-07     5.21   4.33   3.80
+  sqm D=5
+    t <  2.0  1.526e-05 3.797e-06 9.469e-07 2.364e-07     4.02   4.01   4.00
+    t <  4.0  9.799e-06 2.438e-06 6.087e-07 1.521e-07     4.02   4.00   4.00
+    t <  6.0  1.133e-05 2.778e-06 6.955e-07 1.742e-07     4.08   3.99   3.99
+    t <  8.0  1.393e-05 3.036e-06 7.310e-07 1.810e-07     4.59   4.15   4.04
+    t <  9.0  1.526e-05 3.130e-06 7.397e-07 1.822e-07     4.88   4.23   4.06
+    t <  9.5  1.601e-05 3.179e-06 7.434e-07 1.826e-07     5.04   4.28   4.07
+    t < 10.0  1.682e-05 3.232e-06 7.472e-07 1.830e-07     5.20   4.33   4.08
+  blo D=5
+    t <  2.0  1.526e-05 3.797e-06 9.469e-07 2.364e-07     4.02   4.01   4.00
+    t <  4.0  9.799e-06 2.438e-06 6.088e-07 1.523e-07     4.02   4.00   4.00
+    t <  6.0  1.133e-05 2.778e-06 6.956e-07 1.758e-07     4.08   3.99   3.96
+    t <  8.0  1.393e-05 3.036e-06 7.315e-07 1.849e-07     4.59   4.15   3.96
+    t < 10.0  1.682e-05 3.232e-06 7.497e-07 1.958e-07     5.21   4.31   3.83
+    t < 12.0  2.073e-05 3.480e-06 7.659e-07 2.286e-07     5.96   4.54   3.35
+    t < 14.0  2.572e-05 3.793e-06 7.877e-07 2.332e-07     6.78   4.82   3.38
+    t < 15.0  2.844e-05 3.965e-06 8.057e-07 3.856e-07     7.17   4.92   2.09
+    t < 15.5  2.682e-05 3.865e-06 7.957e-07 3.798e-01     6.94   4.86   0.00
+    t < 16.0  1.184e-05 2.951e-06 7.490e-07 1.376e+00     4.01   3.94   0.00
+  bqlo D=5
+    t <  2.0  1.526e-05 3.797e-06 9.469e-07 2.364e-07     4.02   4.01   4.00
+    t <  4.0  9.799e-06 2.438e-06 6.087e-07 1.521e-07     4.02   4.00   4.00
+    t <  6.0  1.133e-05 2.778e-06 6.955e-07 1.742e-07     4.08   3.99   3.99
+    t <  8.0  1.393e-05 3.036e-06 7.310e-07 1.810e-07     4.59   4.15   4.04
+    t < 10.0  1.682e-05 3.232e-06 7.471e-07 1.829e-07     5.21   4.33   4.08
+    t < 12.0  2.073e-05 3.479e-06 7.633e-07 1.841e-07     5.96   4.56   4.15
+    t < 14.0  2.572e-05 3.791e-06 7.830e-07 1.920e-07     6.78   4.84   4.08
+    t < 15.0  2.844e-05 3.961e-06 7.937e-07 3.885e-07     7.18   4.99   2.04
+    t < 15.5  2.682e-05 3.863e-06 7.883e-07 3.918e-01     6.94   4.90   0.00
+    t < 16.0  1.184e-05 2.949e-06 7.364e-07 1.413e+00     4.01   4.00   0.00
+  bhi D=5
+    t <  2.0  1.526e-05 3.797e-06 9.469e-07 2.364e-07     4.02   4.01   4.00
+    t <  4.0  9.799e-06 2.438e-06 6.088e-07 1.524e-07     4.02   4.00   3.99
+    t <  6.0  1.133e-05 2.778e-06 6.957e-07 1.769e-07     4.08   3.99   3.93
+    t <  8.0  1.393e-05 3.036e-06 7.312e-07 1.853e-07     4.59   4.15   3.95
+    t < 10.0  1.682e-05 3.231e-06 7.496e-07 1.969e-07     5.21   4.31   3.81
+    t < 12.0  2.073e-05 3.480e-06 7.664e-07 2.190e-07     5.96   4.54   3.50
+    t < 14.0  2.572e-05 3.792e-06 7.892e-07 2.202e-07     6.78   4.80   3.58
+    t < 15.0  2.844e-05 3.966e-06 8.044e-07 2.175e-07     7.17   4.93   3.70
+    t < 15.5  2.682e-05 3.866e-06 7.958e-07 2.164e-07     6.94   4.86   3.68
+    t < 16.0  1.184e-05 2.952e-06 7.499e-07 3.650e-07     4.01   3.94   2.05
+  sm D=6
+    t <  2.0  1.292e-05 3.219e-06 8.027e-07 2.004e-07     4.01   4.01   4.00
+    t <  4.0  1.581e-05 3.819e-06 9.464e-07 2.364e-07     4.14   4.04   4.00
+    t <  6.0  2.103e-05 4.233e-06 1.003e-06 2.584e-07     4.97   4.22   3.88
+    t <  7.0  3.178e-05 4.959e-06 1.058e-06 2.738e-07     6.41   4.69   3.87
+    t <  7.5  4.014e-05 5.482e-06 1.089e-06 2.764e-07     7.32   5.03   3.94
+    t <  8.0  5.083e-05 6.154e-06 1.136e-06 2.923e-07     8.26   5.42   3.89
+  sqm D=6
+    t <  2.0  1.292e-05 3.219e-06 8.027e-07 2.005e-07     4.01   4.01   4.00
+    t <  4.0  1.581e-05 3.819e-06 9.466e-07 2.362e-07     4.14   4.03   4.01
+    t <  6.0  2.103e-05 4.232e-06 9.998e-07 2.468e-07     4.97   4.23   4.05
+    t <  7.0  3.178e-05 4.957e-06 1.055e-06 2.523e-07     6.41   4.70   4.18
+    t <  7.5  4.014e-05 5.479e-06 1.090e-06 2.550e-07     7.33   5.03   4.27
+    t <  8.0  5.083e-05 6.148e-06 1.133e-06 2.579e-07     8.27   5.43   4.39
+  blo D=6
+    t <  2.0  1.292e-05 3.219e-06 8.027e-07 2.004e-07     4.01   4.01   4.00
+    t <  4.0  1.581e-05 3.819e-06 9.468e-07 2.377e-07     4.14   4.03   3.98
+    t <  6.0  2.102e-05 4.232e-06 1.003e-06 2.617e-07     4.97   4.22   3.83
+    t <  8.0  5.092e-05 6.149e-06 1.132e-06 3.004e-07     8.28   5.43   3.77
+    t < 10.0  1.257e-04 1.075e-05 1.419e-06 5.189e-07    11.70   7.57   2.73
+    t < 11.0  1.908e-04 1.451e-05 1.695e-06 7.299e-07    13.15   8.56   2.32
+    t < 11.5  2.314e-04 1.682e-05 1.874e-06 7.878e-07    13.76   8.97   2.38
+    t < 12.0  2.771e-04 1.944e-05 2.090e-06 7.406e-07    14.25   9.30   2.82
+  bqlo D=6
+    t <  2.0  1.292e-05 3.219e-06 8.027e-07 2.005e-07     4.01   4.01   4.00
+    t <  4.0  1.581e-05 3.819e-06 9.466e-07 2.362e-07     4.14   4.03   4.01
+    t <  6.0  2.102e-05 4.232e-06 9.998e-07 2.468e-07     4.97   4.23   4.05
+    t <  8.0  5.091e-05 6.149e-06 1.132e-06 2.578e-07     8.28   5.43   4.39
+    t < 10.0  1.258e-04 1.076e-05 1.421e-06 2.761e-07    11.69   7.57   5.14
+    t < 11.0  1.908e-04 1.452e-05 1.655e-06 2.908e-07    13.14   8.77   5.69
+    t < 11.5  2.314e-04 1.683e-05 1.799e-06 2.998e-07    13.75   9.36   6.00
+    t < 12.0  2.771e-04 1.946e-05 1.962e-06 3.100e-07    14.24   9.91   6.33
+  bhi D=6
+    t <  2.0  1.292e-05 3.219e-06 8.027e-07 2.004e-07     4.01   4.01   4.00
+    t <  4.0  1.581e-05 3.819e-06 9.469e-07 2.369e-07     4.14   4.03   4.00
+    t <  6.0  2.102e-05 4.231e-06 1.005e-06 2.673e-07     4.97   4.21   3.76
+    t <  8.0  5.092e-05 6.149e-06 1.131e-06 2.869e-07     8.28   5.44   3.94
+    t < 10.0  1.257e-04 1.075e-05 1.423e-06 5.267e-07    11.70   7.56   2.70
+    t < 11.0  1.908e-04 1.450e-05 1.708e-06 8.686e-07    13.15   8.49   1.97
+    t < 11.5  2.314e-04 1.681e-05 1.887e-06 8.990e-07    13.76   8.91   2.10
+    t < 12.0  2.771e-04 1.945e-05 2.100e-06 9.517e-07    14.24   9.26   2.21
+  all bins below t = 3.5, all sets above: ratios 3.988 to 4.067
+
+t of the summed maximum at k = 0..3
+  st    D=5   0.870   0.862   0.860   0.860
+  sm    D=5   9.995   0.862   0.860   0.860
+  sp    D=5   9.995   0.862   0.860   0.860
+  blo   D=5  14.945   0.862   0.860  15.984
+  bqlo  D=5  14.945   0.862   0.860  15.984
+  bhi   D=5  14.945   0.862   0.860  15.999
+  st    D=6   0.643   0.643   0.640   0.637
+  sm    D=6   7.994   7.997   0.640   0.637
+  sp    D=6   7.994   7.997   0.640   0.637
+  blo   D=6  11.996  11.998  11.987  11.175
+  bqlo  D=6  11.996  11.998  11.999   0.639
+  bhi   D=6  11.996  11.998  11.999  11.742
+
+Per cell on the lattice, split by the ray edge line (a on x+ = 0, b on x- = 0); k = 1, 2, 3 of S -
+  D=5 all                T ratios 2.004 2.002, N ratios 5.928 6.033, p = 3.582
+  D=5 edge line only     T ratios 2.004 2.002, N ratios 8.431 4.550, p = 3.633
+  D=5 edge line dropped  T ratios 4.043 4.003, N ratios 5.062 6.923, p = 4.574
+  D=6 all                T ratios 2.006 2.002, N ratios 5.880 7.361, p = 3.721
+  D=6 edge line only     T ratios 2.004 2.002, N ratios 6.289 9.741, p = 3.971
+  D=6 edge line dropped  T ratios 4.630 4.045, N ratios 5.733 6.124, p = 4.681
+
+The k = 3 bracket members: #226's bisection points (fate -1 collapse, +1 expansion, t of the event) and T_c
+  D=5 lo: fate -1 at t = 13.324, T_c = 16.0
+       blo_D5_k3: excised 1002839, max |C| 3.795e+00, summed 1.376e+00
+       bqlo_D5_k3: excised 16843, max |C| 3.716e+00, summed 1.413e+00
+  D=5 hi: fate +1 at t = 17.336, T_c = 16.0
+       bhi_D5_k3: excised 0, max |C| 1.358e-05, summed 3.650e-07
+  D=6 lo: fate -1 at t = 11.745, T_c = 12.0
+       blo_D6_k3: excised 0, max |C| 1.160e-04, summed 7.878e-07
+       bqlo_D6_k3: excised 0, max |C| 1.288e-06, summed 3.173e-07
+  D=6 hi: fate +1 at t = 14.342, T_c = 12.0
+       bhi_D6_k3: excised 0, max |C| 7.952e-05, summed 9.517e-07
+
+================ exit codes and times (status.log) ================
+2026-12-24T12:43:10-08:00 start list_plant.txt script a307da4 dirty 0
+2026-12-24T12:45:03-08:00 sm_D5_k2 rc=0 secs=113
+2026-12-24T12:47:33-08:00 sm_D6_k2 rc=0 secs=150
+2026-12-24T12:49:37-08:00 smutpert_D5_k2 rc=0 secs=124
+2026-12-24T12:52:41-08:00 smutpert_D6_k2 rc=0 secs=184
+2026-12-24T12:59:57-08:00 sqm_D5_k2 rc=0 secs=436
+2026-12-24T13:09:16-08:00 sqm_D6_k2 rc=0 secs=559
+2026-12-24T13:09:16-08:00 end list_plant.txt
+2026-12-24T13:09:59-08:00 start list_pilot.txt script 58cad76 dirty 0
+2026-12-24T14:30:39-08:00 bqlo_D6_k3 rc=0 secs=4840
+2026-12-24T14:30:39-08:00 end list_pilot.txt
+2026-12-24T14:30:48-08:00 start list_main.txt script 58cad76 from /home/nathan/.cache/nm-i257-code-58cad76/notes/wormhole_evolution sha256 d641c6b15ca8
+2026-12-24T14:30:53-08:00 st_D5_k0 rc=0 secs=5
+2026-12-24T14:30:57-08:00 st_D6_k0 rc=0 secs=4
+2026-12-24T14:31:04-08:00 st_D5_k1 rc=0 secs=7
+2026-12-24T14:31:10-08:00 stq_D5_k0 rc=0 secs=6
+2026-12-24T14:31:20-08:00 sm_D5_k0 rc=0 secs=10
+2026-12-24T14:31:30-08:00 sm_D5_k0@flux_sign rc=0 secs=10
+2026-12-24T14:31:40-08:00 sm_D5_k0@mass_exponent rc=0 secs=10
+2026-12-24T14:31:48-08:00 sp_D5_k0 rc=0 secs=8
+2026-12-24T14:31:54-08:00 sn16m_D5_k0 rc=0 secs=6
+2026-12-24T14:31:59-08:00 sn1m_D5_k0 rc=0 secs=6
+2026-12-24T14:32:05-08:00 sn256m_D5_k0 rc=0 secs=5
+2026-12-24T14:32:16-08:00 sm_D6_k0 rc=0 secs=11
+2026-12-24T14:32:27-08:00 sm_D6_k0@flux_sign rc=0 secs=11
+2026-12-24T14:32:38-08:00 sm_D6_k0@mass_exponent rc=0 secs=11
+2026-12-24T14:32:50-08:00 sp_D6_k0 rc=0 secs=12
+2026-12-24T14:33:01-08:00 st_D6_k1 rc=0 secs=11
+2026-12-24T14:33:13-08:00 stq_D6_k0 rc=0 secs=12
+2026-12-24T14:33:19-08:00 sn16m_D6_k0 rc=0 secs=6
+2026-12-24T14:33:26-08:00 sn1m_D6_k0 rc=0 secs=7
+2026-12-24T14:33:32-08:00 sn256m_D6_k0 rc=0 secs=6
+2026-12-24T14:33:44-08:00 bhi_D5_k0 rc=0 secs=12
+2026-12-24T14:33:56-08:00 blo_D5_k0 rc=0 secs=12
+2026-12-24T14:34:13-08:00 bhi_D6_k0 rc=0 secs=17
+2026-12-24T14:34:29-08:00 blo_D6_k0 rc=0 secs=16
+2026-12-24T14:34:48-08:00 st_D5_k2 rc=0 secs=19
+2026-12-24T14:35:08-08:00 stq_D5_k1 rc=0 secs=20
+2026-12-24T14:35:38-08:00 sm_D5_k1 rc=0 secs=30
+2026-12-24T14:36:12-08:00 sm_D5_k1@flux_sign rc=0 secs=34
+2026-12-24T14:36:43-08:00 sm_D5_k1@mass_exponent rc=0 secs=31
+2026-12-24T14:37:15-08:00 sp_D5_k1 rc=0 secs=32
+2026-12-24T14:37:46-08:00 sqm_D5_k0 rc=0 secs=31
+2026-12-24T14:38:16-08:00 sqp_D5_k0 rc=0 secs=30
+2026-12-24T14:38:54-08:00 sm_D6_k1 rc=0 secs=38
+2026-12-24T14:39:33-08:00 sm_D6_k1@flux_sign rc=0 secs=39
+2026-12-24T14:40:11-08:00 sm_D6_k1@mass_exponent rc=0 secs=38
+2026-12-24T14:40:57-08:00 sp_D6_k1 rc=0 secs=46
+2026-12-24T14:41:37-08:00 st_D6_k2 rc=0 secs=40
+2026-12-24T14:42:16-08:00 sqm_D6_k0 rc=0 secs=39
+2026-12-24T14:42:55-08:00 sqp_D6_k0 rc=0 secs=39
+2026-12-24T14:43:34-08:00 stq_D6_k1 rc=0 secs=39
+2026-12-24T14:44:29-08:00 bhi_D5_k1 rc=0 secs=55
+2026-12-24T14:45:12-08:00 blo_D5_k1 rc=0 secs=43
+2026-12-24T14:46:23-08:00 bhi_D6_k1 rc=0 secs=71
+2026-12-24T14:47:37-08:00 blo_D6_k1 rc=0 secs=74
+2026-12-24T14:48:45-08:00 bqlo_D5_k0 rc=0 secs=68
+2026-12-24T14:49:52-08:00 st_D5_k3 rc=0 secs=67
+2026-12-24T14:51:05-08:00 stq_D5_k2 rc=0 secs=73
+2026-12-24T14:52:27-08:00 bqlo_D6_k0 rc=0 secs=82
+2026-12-24T14:54:19-08:00 sm_D5_k2@flux_sign rc=0 secs=112
+2026-12-24T14:56:16-08:00 sm_D5_k2@mass_exponent rc=0 secs=117
+2026-12-24T14:58:15-08:00 sp_D5_k2 rc=0 secs=119
+2026-12-24T15:00:09-08:00 sqm_D5_k1 rc=0 secs=114
+2026-12-24T15:02:02-08:00 sqp_D5_k1 rc=0 secs=113
+2026-12-24T15:02:57-08:00 sn16m_D5_k2 rc=0 secs=55
+2026-12-24T15:03:55-08:00 sn1m_D5_k2 rc=0 secs=58
+2026-12-24T15:04:51-08:00 sn256m_D5_k2 rc=0 secs=56
+2026-12-24T15:07:43-08:00 sm_D6_k2@flux_sign rc=0 secs=172
+2026-12-24T15:10:19-08:00 sm_D6_k2@mass_exponent rc=0 secs=156
+2026-12-24T15:13:06-08:00 sp_D6_k2 rc=0 secs=167
+2026-12-24T15:15:55-08:00 st_D6_k3 rc=0 secs=169
+2026-12-24T15:18:21-08:00 sqm_D6_k1 rc=0 secs=146
+2026-12-24T15:20:46-08:00 sqp_D6_k1 rc=0 secs=145
+2026-12-24T15:23:10-08:00 stq_D6_k2 rc=0 secs=144
+2026-12-24T15:24:23-08:00 sn16m_D6_k2 rc=0 secs=73
+2026-12-24T15:25:36-08:00 sn1m_D6_k2 rc=0 secs=73
+2026-12-24T15:26:50-08:00 sn256m_D6_k2 rc=0 secs=74
+2026-12-24T15:30:35-08:00 bhi_D5_k2 rc=0 secs=225
+2026-12-24T15:33:50-08:00 blo_D5_k2 rc=0 secs=195
+2026-12-24T15:38:38-08:00 bhi_D6_k2 rc=0 secs=288
+2026-12-24T15:43:18-08:00 blo_D6_k2 rc=0 secs=280
+2026-12-24T15:47:43-08:00 bqlo_D5_k1 rc=0 secs=265
+2026-12-24T15:52:20-08:00 stq_D5_k3 rc=0 secs=277
+2026-12-24T15:57:32-08:00 bqlo_D6_k1 rc=0 secs=312
+2026-12-24T16:06:50-08:00 sm_D5_k3 rc=0 secs=558
+2026-12-24T16:16:42-08:00 smutpert_D5_k3 rc=0 secs=592
+2026-12-24T16:26:02-08:00 sp_D5_k3 rc=0 secs=560
+2026-12-24T16:33:18-08:00 sqp_D5_k2 rc=0 secs=436
+2026-12-24T16:37:10-08:00 sn256m_D5_k3 rc=0 secs=232
+2026-12-24T16:48:30-08:00 sm_D6_k3 rc=0 secs=680
+2026-12-24T16:58:30-08:00 smutpert_D6_k3 rc=0 secs=600
+2026-12-24T17:08:08-08:00 sp_D6_k3 rc=0 secs=578
+2026-12-24T17:17:00-08:00 sqp_D6_k2 rc=0 secs=532
+2026-12-24T17:25:41-08:00 stq_D6_k3 rc=0 secs=521
+2026-12-24T17:29:28-08:00 sn256m_D6_k3 rc=0 secs=227
+2026-12-24T17:40:12-08:00 bhi_D5_k3 rc=0 secs=644
+2026-12-24T17:51:00-08:00 blo_D5_k3 rc=0 secs=648
+2026-12-24T18:07:49-08:00 bhi_D6_k3 rc=0 secs=1009
+2026-12-24T18:24:32-08:00 blo_D6_k3 rc=0 secs=1003
+2026-12-24T18:40:24-08:00 bqlo_D5_k2 rc=0 secs=952
+2026-12-24T18:59:46-08:00 bqlo_D6_k2 rc=0 secs=1162
+2026-12-24T19:27:15-08:00 sqm_D5_k3 rc=0 secs=1649
+2026-12-24T19:54:32-08:00 sqp_D5_k3 rc=0 secs=1637
+2026-12-24T20:29:39-08:00 sqm_D6_k3 rc=0 secs=2107
+2026-12-24T21:04:53-08:00 sqp_D6_k3 rc=0 secs=2114
+2026-12-24T22:09:26-08:00 bqlo_D5_k3 rc=0 secs=3873
+2026-12-24T22:09:26-08:00 end list_main.txt
