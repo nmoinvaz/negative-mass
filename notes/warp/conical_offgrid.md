@@ -240,6 +240,8 @@ The stop rule and the labels are unchanged. Run on the Mac, raw `I207-mac` (b28e
   at (±2, ±3000). The nature of the pair is not decided: `locate`'s bar is an estimator range, not a bound, and at (1.5, 1e4)
   double-double reads a real singularity where quad-double reads a pair.
 - With the feature off every output equals the baselines (#216's one-path run, the coordinator's rerun included).
+- 2026-12-24, #307: read without `locate`, the ten records and (±2, ±3000) read a complex pair, and so do both lanes at
+  (1.5, 1e4); see [pair_check.md](pair_check.md).
 
 ## Coordinator's review
 

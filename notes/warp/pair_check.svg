@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="708" viewBox="0 0 720 708" font-family="system-ui, sans-serif">
+<style>@media (prefers-color-scheme: dark){[fill="#fcfcfb"]{fill:#201f1d}[stroke="#fcfcfb"]{stroke:#201f1d}[fill="#0b0b0b"]{fill:#e8e6e3}[stroke="#0b0b0b"]{stroke:#e8e6e3}[fill="#52514e"]{fill:#a8a49d}[stroke="#52514e"]{stroke:#a8a49d}[fill="#e7e6e2"]{fill:#343230}[stroke="#e7e6e2"]{stroke:#343230}[fill="#c98500"]{fill:#d69a2d}[stroke="#c98500"]{stroke:#d69a2d}[fill="#eb6834"]{fill:#dd5c26}[stroke="#eb6834"]{stroke:#dd5c26}[fill="#eda100"]{fill:#c08800}[stroke="#eda100"]{stroke:#c08800}[fill="#e87ba4"]{fill:#d1678f}[stroke="#e87ba4"]{stroke:#d1678f}[fill="#4a3aa7"]{fill:#7263cf}[stroke="#4a3aa7"]{stroke:#7263cf}[fill="#a6339a"]{fill:#c257b5}[stroke="#a6339a"]{stroke:#c257b5}[fill="#7a7668"]{fill:#948e82}[stroke="#7a7668"]{stroke:#948e82}}</style>
+<rect width="720" height="708" fill="#fcfcfb"/>
+<text x="16.0" y="24.0" font-size="14" fill="#0b0b0b" text-anchor="start" font-weight="bold">Im s of the nearest singularity pair: this reader against the library's locate</text>
+<text x="16.0" y="42.0" font-size="11" fill="#52514e" text-anchor="start" font-weight="normal">The point is the median of four runs; the spread over the runs is at most 1e-7 relative, not a bound. Inside the band: agrees (0.5 to 2).</text>
+<line x1="96.0" y1="84.0" x2="96.0" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="96.0" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1e-15</text>
+<line x1="127.3" y1="84.0" x2="127.3" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="127.3" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">2e-15</text>
+<line x1="168.7" y1="84.0" x2="168.7" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="168.7" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">5e-15</text>
+<line x1="200.0" y1="84.0" x2="200.0" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="200.0" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1e-14</text>
+<line x1="231.3" y1="84.0" x2="231.3" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="231.3" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">2e-14</text>
+<line x1="272.7" y1="84.0" x2="272.7" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="272.7" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">5e-14</text>
+<line x1="304.0" y1="84.0" x2="304.0" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="304.0" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1e-13</text>
+<line x1="335.3" y1="84.0" x2="335.3" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="335.3" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">2e-13</text>
+<line x1="376.7" y1="84.0" x2="376.7" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="376.7" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">5e-13</text>
+<line x1="408.0" y1="84.0" x2="408.0" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="408.0" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1e-12</text>
+<line x1="439.3" y1="84.0" x2="439.3" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="439.3" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">2e-12</text>
+<line x1="480.7" y1="84.0" x2="480.7" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="480.7" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">5e-12</text>
+<line x1="512.0" y1="84.0" x2="512.0" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="512.0" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1e-11</text>
+<line x1="543.3" y1="84.0" x2="543.3" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="543.3" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">2e-11</text>
+<line x1="584.7" y1="84.0" x2="584.7" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="584.7" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">5e-11</text>
+<line x1="616.0" y1="84.0" x2="616.0" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="616.0" y="619.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal" font-variant-numeric="tabular-nums">1e-10</text>
+<line x1="96.0" y1="604.0" x2="616.0" y2="604.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="608.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-15</text>
+<line x1="96.0" y1="572.7" x2="616.0" y2="572.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="576.7" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2e-15</text>
+<line x1="96.0" y1="531.3" x2="616.0" y2="531.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="535.3" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5e-15</text>
+<line x1="96.0" y1="500.0" x2="616.0" y2="500.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="504.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-14</text>
+<line x1="96.0" y1="468.7" x2="616.0" y2="468.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="472.7" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2e-14</text>
+<line x1="96.0" y1="427.3" x2="616.0" y2="427.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="431.3" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5e-14</text>
+<line x1="96.0" y1="396.0" x2="616.0" y2="396.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="400.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-13</text>
+<line x1="96.0" y1="364.7" x2="616.0" y2="364.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="368.7" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2e-13</text>
+<line x1="96.0" y1="323.3" x2="616.0" y2="323.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="327.3" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5e-13</text>
+<line x1="96.0" y1="292.0" x2="616.0" y2="292.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="296.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-12</text>
+<line x1="96.0" y1="260.7" x2="616.0" y2="260.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="264.7" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2e-12</text>
+<line x1="96.0" y1="219.3" x2="616.0" y2="219.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="223.3" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5e-12</text>
+<line x1="96.0" y1="188.0" x2="616.0" y2="188.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="192.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-11</text>
+<line x1="96.0" y1="156.7" x2="616.0" y2="156.7" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="160.7" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">2e-11</text>
+<line x1="96.0" y1="115.3" x2="616.0" y2="115.3" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="119.3" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">5e-11</text>
+<line x1="96.0" y1="84.0" x2="616.0" y2="84.0" stroke="#e7e6e2" stroke-width="1"/>
+<text x="90.0" y="88.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal" font-variant-numeric="tabular-nums">1e-10</text>
+<line x1="96.0" y1="604.0" x2="616.0" y2="604.0" stroke="#52514e" stroke-width="1"/>
+<line x1="96.0" y1="84.0" x2="96.0" y2="604.0" stroke="#52514e" stroke-width="1"/>
+<text x="356.0" y="638.0" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">library's Im s (x units)</text>
+<text x="46.1" y="344.0" font-size="12" fill="#0b0b0b" text-anchor="middle" transform="rotate(-90 46.1 344.0)">own Im s (x units)</text>
+<polygon points="96.0,572.7 584.7,84.0 616.0,84.0 616.0,115.3 127.3,604.0 96.0,604.0" fill="#1baf7a" fill-opacity="0.15"/>
+<line x1="96.0" y1="604.0" x2="616.0" y2="84.0" stroke="#0b0b0b" stroke-width="1.5"/>
+<g><circle cx="206.2" cy="493.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(2, 1e4): pair, own 1.1480e-14, library 1.1480e-14, ratio 1.000</title></g>
+<g><circle cx="206.2" cy="493.8" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(-2, -1e4): pair, own 1.1480e-14, library 1.1480e-14, ratio 1.000</title></g>
+<g><circle cx="193.9" cy="506.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(4, 3e4): pair, own 8.7282e-15, library 8.7282e-15, ratio 1.000</title></g>
+<g><circle cx="196.1" cy="503.9" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(8, 1e5): pair, own 9.1765e-15, library 9.1760e-15, ratio 1.000</title></g>
+<g><circle cx="344.5" cy="355.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(128, -1e6): pair, own 2.4509e-13, library 2.4509e-13, ratio 1.000</title></g>
+<g><circle cx="297.3" cy="402.7" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(5, 3e4): pair, own 8.6217e-14, library 8.6217e-14, ratio 1.000</title></g>
+<g><circle cx="386.6" cy="313.4" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(12, 1e5): pair, own 6.2292e-13, library 6.2292e-13, ratio 1.000</title></g>
+<g><circle cx="405.9" cy="294.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(24, 3e5): pair, own 9.5457e-13, library 9.5456e-13, ratio 1.000</title></g>
+<g><circle cx="402.7" cy="297.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(64, 1e6): pair, own 8.8918e-13, library 8.8918e-13, ratio 1.000</title></g>
+<g><circle cx="410.5" cy="289.5" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(128, -3e6): pair, own 1.0578e-12, library 1.0578e-12, ratio 1.000</title></g>
+<g><circle cx="537.7" cy="162.3" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(2, 3000): pair, own 1.7651e-11, library 1.7651e-11, ratio 1.000</title></g>
+<g><circle cx="133.9" cy="566.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(1.5, 1e4) dd: pair, own 2.3162e-15, library 2.3162e-15, ratio 1.000</title></g>
+<g><circle cx="133.9" cy="566.1" r="5.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/><title>(1.5, 1e4) qd: pair, own 2.3162e-15, library 2.3162e-15, ratio 1.000</title></g>
+<circle cx="129.1" cy="566.1" r="10" fill="none" stroke="#0b0b0b" stroke-width="1.5"/>
+<line x1="139.0" y1="564.9" x2="199.1" y2="558.1" stroke="#0b0b0b" stroke-width="1"/>
+<text x="203.1" y="562.1" font-size="11" fill="#0b0b0b" text-anchor="start" font-weight="bold">(1.5, 1e4) dd lane against the library's dd reading: 1.11</text>
+<text x="616.0" y="656.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">unresolved</text>
+<circle cx="542.2" cy="652" r="4.5" fill="#eda100"/>
+<text x="526.2" y="656.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">real</text>
+<circle cx="490.7" cy="652" r="4.5" fill="#eb6834"/>
+<text x="474.7" y="656.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">pair</text>
+<circle cx="439.2" cy="652" r="4.5" fill="#2a78d6"/>
+<text x="16.0" y="696.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">numbers from pair_check.py 236bd3c7f098, drawn by 2dff6caf30bb  ·  Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz</text>
+<text x="16.0" y="680.0" font-size="10" fill="#c98500" text-anchor="start" font-weight="normal">⚠</text>
+<text x="30.0" y="680.0" font-size="10" fill="#52514e" text-anchor="start" font-weight="normal">the 13 points sit on the diagonal to 4 digits, so the markers overlap; the hover text gives each value</text>
+<a href="https://github.com/nmoinvaz/negative-mass"><text x="704" y="696" font-size="10" fill="#52514e" text-anchor="end" text-decoration="underline">github.com/nmoinvaz/negative-mass</text></a>
+</svg>
