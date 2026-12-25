@@ -320,7 +320,7 @@ def verdict(out, specs):
         lines.append(s)
         print(s, flush=True)
 
-    P("STAR: alpha_c, phi_c, M_ext against alpha_0, the BVP phi_c and the BVP M (bar %.0e)" % STAR_BAR)
+    P("STAR and BRK: alpha_c, phi_c, M_ext against alpha_0, the BVP phi_c and the BVP M (bar %.0e); the secant takes fewer than 30 iterations" % STAR_BAR)
     P("| star | iters | alpha_c/alpha_0 - 1 | phi_c/phi_c(BVP) - 1 | M_ext/M(BVP) - 1 | verdict |")
     P("|---|---|---|---|---|---|")
     for spec in specs:
@@ -335,7 +335,7 @@ def verdict(out, specs):
             continue
         w, zg, rn, rc, phic, M = TABLE[spec]
         e1, e2, e3 = rel(s["alpha_c"], alpha0(spec)), rel(s["phic"], phic), rel(float(c["mext"]), M)
-        good = max(e1, e2, e3) <= STAR_BAR
+        good = max(e1, e2, e3) <= STAR_BAR and s["secant_iters"] < 30
         ok &= good
         P(f"| {spec} | {s['secant_iters']} | {e1:.2e} | {e2:.2e} | {e3:.2e} | {'PASS' if good else 'FAIL'} |")
     P()
@@ -395,6 +395,26 @@ def verdict(out, specs):
             good &= rj["dd"]["r_dep"] is not None and rj["dd"]["r_dep"] <= rm + 1
         ok &= good
         P(f"| {spec} | {rm + 1:.2f} | {rj['dd']['r_dep']} | {max(rj['dd']['phi']):.2e} | {max(rj['qd50']['phi']):.2e} | {'PASS' if good else 'FAIL'} |")
+    P()
+    P("MISS: each bracket mutation exits 101 with the bracket panic and prints no star")
+    P("| star | anchor_step | anchor_root | late_off | verdict |")
+    P("|---|---|---|---|---|")
+    for spec in specs:
+        if spec == "weak":
+            continue
+        cells, good = [], True
+        for m in ("anchor_step", "anchor_root", "late_off"):
+            try:
+                err = open(os.path.join(out, spec, f"miss_{m}.err")).read()
+                printed = bool(open(os.path.join(out, spec, f"miss_{m}.json")).read().strip())
+                code = int(err.strip().splitlines()[-1].split()[1])
+                fired = code == 101 and "no bracket of the central amplitude" in err and not printed
+            except Exception:
+                code, fired = None, False
+            good &= fired
+            cells.append(f"exit {code}, {'no star' if fired else 'NOT AN ERROR'}")
+        ok &= good
+        P(f"| {spec} | {cells[0]} | {cells[1]} | {cells[2]} | {'PASS' if good else 'FAIL'} |")
     P()
     P("X and Y: D(gamma), l = 2. gap_X = D_scipy(crate star)/D_crate - 1; gap_Y = D_scipy(T10 BVP star)/D_crate - 1; star gap = D_scipy(T10)/D_scipy(crate star) - 1.")
     P("AGREE: |gap_X| <= %.0e. FLOOR: |gap_X| <= 3 max(eta, tau). Y: |gap_Y| <= %.0e." % (AGREE_BAR, Y_BAR))
