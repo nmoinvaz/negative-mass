@@ -9,6 +9,8 @@ with its kind and the locator's spread, or the floor (F' ~ p0/eta, or bounded an
 Usage (from the repository root; sympy 1.14.0, mpmath 1.3.0, cargo):
   python3 notes/warp/conical_offgrid.py [--gen-hp] [--no-controls] [--controls-only] [--controls=a,b] [--mutate=NAME] [--only=a,b]
          [--logdir=DIR] [--nobuild] [--bin=PATH] [--grid=full|ctl] [--dump=DIR]
+Mode `--below` (conical_offgrid.md, section "Below eta = 1e-6"): the walks of #183's floor and small-eta* points down to eta = 1e-12 and beyond, with its own
+checks and controls (`--below --no-controls --only=...`, `--below --controls-only --controls=NAME,...`; `--raw183=DIR` is #183's dump_run_04a).
 Every option other than the harness's own is forwarded to the control subprocesses, and each control runs every check
 (on the `ctl` grid, a subset). Exit 1 if a check fails or a control does not fire. Status words as in AGENTS.md: everything
 numerical is numerical evidence."""
@@ -951,6 +953,506 @@ MUTATIONS = {
     "regress-kind": (['regress167'], "#167's kind compared as the wrong string"),
     "match-sign": (['plant_167'], "#167's planted matching: the mirror end takes +F' in place of -F'"),
 }
+# ---------------------------------------------------------------------------------------------------------------
+# the walks below eta = 1e-6 (`--below`): section "Below eta = 1e-6" of conical_offgrid.md, design in D
+# ---------------------------------------------------------------------------------------------------------------
+BELOW = "below" in OPTS
+RAW183 = os.path.expanduser(OPTS.get("raw183", "~/raw204/r/I183-rpi5/dump_run_04a"))
+ETA_END = 1e-12
+BL_CRATE_MUT = ("eq-coeff", "locator-side", "plant-shift")
+FLAT_BAR = 0.10
+X_LO, X_HI = 0.4, 1.6
+
+
+def stored_records():
+    """{(F_inf, C): #183's record of the scan of record (default flags)}"""
+    recs = {}
+    for f in sorted(os.listdir(RAW183)):
+        if not f.startswith("offgrid_"):
+            continue
+        lines = open(os.path.join(RAW183, f)).read().splitlines()
+        toks = lines[0].split()
+        if toks[0] != "scan":
+            continue
+        flags, i = [], 1
+        while i < len(toks):
+            if toks[i] in ("--fi", "--c"):
+                i += 2
+            else:
+                flags.append(toks[i])
+                i += 1
+        if " ".join(flags) != "--prec dd --mode conserve":
+            continue
+        for ln in lines[1:]:
+            r = json.loads(ln)
+            recs[(r["fi"], r["c"][0])] = r
+    return recs
+
+
+def stored_sets():
+    recs = stored_records()
+    g = set(grid_full())
+    main_ = {k: recs[k] for k in g if k in recs}
+    floor = {k: r for k, r in main_.items() if r["class"] == "FLOOR"}
+    rising = sorted(k for k, r in floor.items() if 1e-6 * r["floor"][2][1][0] / (1e-4 * r["floor"][1][1][0]) > 1.10)
+    small = sorted(k for k, r in main_.items() if r["class"] == "SINGULAR" and r["kind"] == "F->0" and r["xstar"] < 1e-4)
+    return recs, len(g), len(main_), sorted(floor), rising, small
+
+
+def bw(prec, fi, c, e=ETA_END, extra=(), plant=None, mut=()):
+    """one `offgrid scan` with the options below the floor: the walk to eta = e (locator bound 1e-6 e, guard 1e-18 at e = 1e-12), or a planted walk"""
+    muts = [f"deep={e!r}", f"deep-rstop={1e-6 * e:g}"] + list(mut)
+    if plant:
+        muts.append("plant=%s:%r:%r" % plant)
+    if MUT in BL_CRATE_MUT:
+        muts.append(MUT)
+    args = ["scan", "--prec", prec, "--mode", "conserve", "--fi", repr(fi), "--c", repr(c)] + [str(x) for x in extra] + [f"--mutate={m}" for m in muts]
+    return run_bin(BIN, args)[0]
+
+
+def bw_default(prec, fi, c):
+    """the options off: the walk of #183"""
+    args = ["scan", "--prec", prec, "--mode", "conserve", "--fi", repr(fi), "--c", repr(c)]
+    if MUT in BL_CRATE_MUT:
+        args.append(f"--mutate={MUT}")
+    return run_bin(BIN, args)[0]
+
+
+def at_x(v, x):
+    """(F, F', F'') of a record at the checkpoint nearest x (relative 1e-6), or None"""
+    for xx, s in zip((v.get("deep") or {}).get("cpx", []), v["floor"]):
+        if abs(xx - x) <= 1e-6 * x:
+            return s
+    return None
+
+
+def p_at(v, x):
+    s = at_x(v, x)
+    return None if s is None else x * s[1][0]
+
+
+def p_ratio(v, a=None, b=None):
+    a = ETA_END if a is None else a
+    b = 100 * a if b is None else b
+    pa, pb = p_at(v, a), p_at(v, b)
+    return None if pa is None or pb is None or pb == 0 else pa / pb
+
+
+def is_flat(v, a=None, b=None):
+    """D3.5: |p(a)/p(b) - 1| <= 0.10 (control `flat-side`: the test inverted)"""
+    r = p_ratio(v, a, b)
+    if r is None:
+        return False
+    ok = abs(r - 1) <= FLAT_BAR
+    return (not ok) if MUT == "flat-side" else ok
+
+
+def fp_of(v):
+    s, x = v["s_last"], v["x_last"]
+    return s[0][0] / (x * s[1][0]) if s[1][0] else float("nan")
+
+
+def end_of(v):
+    """D3: (tag, x) of a deep walk; tag in F->0, X:<kind>, S:<kind>, NOTENDED:<class>, FLOOR:flat, FLOOR:undecided"""
+    cl = v["class"]
+    if cl == "SINGULAR":
+        if v["kind"] == "F->0":
+            return "F->0", v["xstar"]
+        r = fp_of(v)
+        if X_LO <= r <= X_HI:
+            return "X:" + v["kind"], v["xstar"]
+        return "S:" + v["kind"], v["xstar"]
+    if cl == "FLOOR":
+        return ("FLOOR:flat" if is_flat(v) else "FLOOR:undecided"), ETA_END
+    return "NOTENDED:" + cl, v["x_last"]
+
+
+def rel(a, b):
+    return abs(a - b) / abs(b) if b else abs(a - b)
+
+
+def dd_rel(a, b):
+    """relative difference of two double-double records [hi, lo]"""
+    return abs((a[0] - b[0]) + (a[1] - b[1])) / abs(b[0]) if b[0] else abs(a[0] - b[0])
+
+
+def cs_import():
+    """the map of #205 (conical_cstar.py), read-only"""
+    import importlib.util
+    old_argv = sys.argv
+    sys.argv = ["conical_cstar.py", "predict"]
+    spec = importlib.util.spec_from_file_location("conical_cstar_ro", os.path.join(HERE, "conical_cstar.py"))
+    m = importlib.util.module_from_spec(spec)
+    sys.modules["conical_cstar_ro"] = m
+    spec.loader.exec_module(m)
+    sys.argv = old_argv
+    return m
+
+
+BL = {}
+
+
+def bl_sets():
+    if "sets" not in BL:
+        BL["sets"] = stored_sets()
+    return BL["sets"]
+
+
+def bl_points():
+    """S23 ∪ S4 (the ctl grid: S4 and 7 of S23)"""
+    _, _, _, floor, rising, small = bl_sets()
+    if GRID == "full":
+        return rising + small
+    keep = [(1.0, 1e4), (1.0, 1e6), (1.0, 1e8), (0.15, 30.0), (0.2, 30.0), (0.2, 100.0), (0.75, 1e4)]
+    return keep + small
+
+
+def c_inputs():
+    _, ng, nm, floor, rising, small = bl_sets()
+    ok = (ng, nm, len(floor), len(rising), len(small)) == (818, 818, 188, 23, 4)
+    check("inputs", ok, f"#183's stored records ({RAW183}): grid {ng} points, {nm} found, {len(floor)} floor, {len(rising)} with p(1e-6)/p(1e-4) > 1.10, "
+          f"{len(small)} F->0 with eta* < 1e-4 (expected 818, 818, 188, 23, 4)")
+
+
+def c_repro183():
+    recs = bl_sets()[0]
+    bad, rows = [], []
+    for k in ((1.0, 1e4), (0.02, 1.0)):
+        st = recs[k]
+        d = bw_default("dd", *k)
+        keys = ("class", "kind", "xstar", "bar", "est", "steps")
+        same = all(d[q] == st[q] for q in keys)
+        sd = max((dd_rel(a[i], b[i]) for a, b in zip(d["floor"], st["floor"]) for i in range(3)), default=0.0) if len(d["floor"]) == len(st["floor"]) else float("inf")
+        v = bw("dd", *k)
+        sv = max((dd_rel(a[i], b[i]) for a, b in zip(v["floor"][:2 + (1 if at_x(v, 1e-6) else 0)], st["floor"]) for i in range(3)), default=0.0)
+        n_cmp = 2 + (1 if at_x(v, 1e-6) else 0)
+        if k == (1.0, 1e4):
+            ok = same and st["class"] == "FLOOR" and st["kind"] == "log" and n_cmp == 3
+        else:
+            ok = same and v["class"] == "SINGULAR" and v["kind"] == st["kind"] and rel(v["xstar"], st["xstar"]) <= 1e-9 and n_cmp == 2
+        ok = ok and sd <= 1e-25 and sv <= 1e-25
+        if not ok:
+            bad.append(k)
+        rows.append(f"{k}: options-off record equal {same}, stored class {st['class']}/{st['kind']}, states of the options-off walk {sd:.1e}, "
+                    f"of the deep walk at {n_cmp} checkpoints {sv:.1e}; deep end {v['class']}/{v['kind']} eta* {v['xstar']!r} against stored {st['xstar']!r}")
+    check("repro183", not bad, "two stored points through the new mode, double-double (bars: states 1e-25 relative, eta* 1e-9): " + "; ".join(rows))
+
+
+PLANT_X = 1e-9
+
+
+def c_plant_9():
+    rows, ok = [], True
+    for prec in ("dd", "qd"):
+        for name in ("cube", "sqrt"):
+            v = bw(prec, 0.0, 0.0, plant=(name, PLANT_X, 1.0))
+            want = "F->inf" if name == "cube" else "F->0"
+            if v["class"] == "SINGULAR":
+                err, bar = abs(v["xstar"] - PLANT_X) / PLANT_X, v["bar"] / PLANT_X
+                good = v["kind"] == want and err <= 1e-6 and bar <= 1e-6
+                rows.append(f"{name} {prec}: {v['kind']}, x* error {err:.1e}, spread {bar:.1e} (x* relative)")
+            else:
+                good = False
+                rows.append(f"{name} {prec}: {v['class']} at {v['x_last']:.3e}, not located")
+            ok &= good
+        v = bw(prec, 0.0, 0.0, plant=("logend", PLANT_X, 1.0))
+        p = p_at(v, ETA_END) if v["class"] == "FLOOR" else None
+        good = v["class"] == "FLOOR" and p is not None and abs(p / 0.7 - 1) <= 1e-12
+        ok &= good
+        rows.append(f"logend {prec}: {v['class']}, p(1e-12) = {p!r}" if p is not None else f"logend {prec}: {v['class']} at {v['x_last']:.3e}")
+    check("plant_9", ok, "planted blow-ups at x* = 1e-9 (nearest double) from x0 = 1 through `verdict_p`: F'' = 2F^3 (F->inf), F F'' + F'^2 = 0 (F->0), log end x F'' + F' = 0 "
+          "(bars: x* and spread 1e-6 relative, kind, p = 0.7 to 1e-12): " + "; ".join(rows))
+
+
+def c_flat_test():
+    a = bw("qd", 0.0, 0.0, e=1e-11, plant=("logend", PLANT_X, 1.0))
+    b = bw("qd", 0.0, 0.0, e=1e-11, plant=("cube", 1e-15, 1.0))
+    ra, rb = p_ratio(a, 1e-11, 1e-9), p_ratio(b, 1e-11, 1e-9)
+    ok = is_flat(a, 1e-11, 1e-9) and not is_flat(b, 1e-11, 1e-9)
+    check("flat_test", ok, f"the p-flat test (|p(a)/p(b) - 1| <= {FLAT_BAR}, a = 1e-11, b = 1e-9) on the planted log end ({a['class']}, ratio {ra}) must say flat and on the "
+          f"cube plant with x* = 1e-15 ({b['class']}, ratio {rb}) not flat")
+
+
+def lane_pair(k):
+    return bw("dd", *k), bw("qd", *k)
+
+
+def c_lanes():
+    pts = bl_points()
+    bad, rows, nx = [], [], 0
+    for k in pts:
+        a, b = lane_pair(k)
+        ea, eb = end_of(a), end_of(b)
+        if a["class"] == b["class"] == "SINGULAR" and a["kind"] == b["kind"]:
+            d = rel(a["xstar"], b["xstar"])
+            good = d <= 1e-9
+        elif a["class"] == b["class"] == "FLOOR":
+            pa, pb = p_at(a, ETA_END), p_at(b, ETA_END)
+            good = rel(pa, pb) <= 1e-9
+        elif a["class"] == b["class"] and a["class"] not in ("SINGULAR", "FLOOR"):
+            good = True
+        elif a["class"] == "SINGULAR" and a["kind"] != "F->0" and b["class"] == "SINGULAR" and b["kind"] == "F->0":
+            good = 1.9 <= a["xstar"] / b["xstar"] <= 2.1
+            nx += 1
+            rows.append(f"{k}: double-double ends {ea[0]} at {a['xstar']:.6e}, quad-double F->0 at {b['xstar']:.6e} (ratio {a['xstar'] / b['xstar']:.4f})")
+        else:
+            good = False
+        if not good:
+            bad.append((k, ea, eb))
+    check("lanes", not bad, f"double-double against quad-double at {len(pts)} points: eta* equal to 1e-9 relative, p(1e-12) equal to 1e-9, or the inner-crossing exception "
+          f"(double-double `fold` at x_c with x_c/eta*_qd in [1.9, 2.1]) used at {nx}; mismatches {len(bad)} {bad[:3]}; " + "; ".join(rows))
+
+
+def c_next_lane():
+    k = (1.0, 1e4)
+    b, o = bw("qd", *k), bw("od", *k)
+    ok = (b["class"], b["kind"]) == (o["class"], o["kind"]) and o["class"] == "SINGULAR" and rel(o["xstar"], b["xstar"]) <= 1e-9
+    check("next_lane", ok, f"octo-double (order 120) against quad-double at {k}: {o['class']}/{o['kind']} eta* {o['xstar']!r} against {b['class']}/{b['kind']} {b['xstar']!r} "
+          f"(relative {rel(o['xstar'], b['xstar']):.1e}, bar 1e-9)")
+
+
+def c_halving():
+    pts = [k for k in bl_points() if bw("qd", *k)["class"] == "SINGULAR"]
+    bad, worst = [], 0.0
+    for k in pts:
+        a, b = bw("qd", *k), bw("qd", *k, extra=["--hscale", "0.5"])
+        if a["class"] == b["class"] == "SINGULAR" and a["kind"] == b["kind"] and rel(a["xstar"], b["xstar"]) <= 1e-9:
+            worst = max(worst, rel(a["xstar"], b["xstar"]))
+        else:
+            bad.append((k, label(a), label(b)))
+    if not pts:
+        bad.append("no walk ends SINGULAR")
+    check("halving", not bad, f"quad-double, every step halved, at the {len(pts)} points that end SINGULAR: class, kind and eta* equal to 1e-9 relative; worst {worst:.1e}; mismatches {bad[:3]}")
+
+
+def c_map1pct():
+    m = cs_import()
+    rows, ok = [], True
+    for f in (1e-8, 1e-9):
+        c0, a1, _ = m.slope_c(f)
+        for fi in (0.0025, 0.00125):
+            c = float(c0) + float(a1) * fi
+            e0, A = float(m.eta_pred(c)), float(m.amp_A(c))
+            emap = e0 * (1 + A * fi)
+            v = bw("qd", fi, c * fi)
+            if v["class"] == "SINGULAR" and v["kind"] == "F->0":
+                x = v["xstar"] * (1.02 if MUT == "map-scale" else 1.0)
+                good = abs(x / emap - 1) <= 0.01
+                rows.append(f"f={f:g} F_inf={fi}: c = {c:.6f}, walk eta* {v['xstar']:.6e}, map {emap:.6e} ({100 * (x / emap - 1):+.3f} %), zeroth order {e0:.6e} ({100 * (x / e0 - 1):+.2f} %)")
+            else:
+                good = False
+                rows.append(f"f={f:g} F_inf={fi}: c = {c:.6f}, walk ends {end_of(v)}")
+            ok &= good
+    check("map1pct", ok, "the F->0 end of the quad-double walk against #205's map eta_pred(c)(1 + A(c) F_inf), bar 1 %: " + "; ".join(rows))
+
+
+
+PAIR_A = 2.0 ** 34
+PAIR_X0 = PAIR_A + 1
+PAIR_E = PAIR_A - 1
+LADDER = (1e-24, 1e-30, 1e-36, 1e-42, 1e-48, 1e-54, 1e-60)
+
+
+def pair_exact(x):
+    """F = 1/((x - a)^2 + delta^2), delta = 1e-7, and its x-derivatives, at 80 digits"""
+    with mp.workdps(80):
+        d = mp.mpf(x) - mp.mpf(PAIR_A)
+        d2 = mp.mpf(10) ** -14
+        f = 1 / (d * d + d2)
+        return [f, -2 * d * f * f, 6 * f * f - 8 * d2 * f ** 3]
+
+
+def pair_run(prec, xlane):
+    mut = ["deep-rstop=1e-18", "deep-tiny=1e-18"] + ([f"xlane={xlane!r}"] if xlane is not None else [])
+    return bw(prec, 0.0, 0.0, e=PAIR_E, plant=("pair", PAIR_A, PAIR_X0), mut=mut)
+
+
+def c_xlane():
+    b = 0.0 if MUT == "xlane-off" else PAIR_A
+    plain, xl, dd = pair_run("qd", None), pair_run("qd", b), pair_run("dd", b)
+    ex = pair_exact(PAIR_E)
+
+    def errs(v):
+        if v["class"] != "FLOOR":
+            return None
+        with mp.workdps(80):
+            return [float(abs((mp.mpf(v["s_last"][i][0]) + mp.mpf(v["s_last"][i][1])) / ex[i] - 1)) for i in range(3)]
+
+    e_x, e_d = errs(xl), errs(dd)
+    ok = plain["class"] != "FLOOR" and e_x is not None and max(e_x) <= 1e-18
+    check("xlane", ok, f"planted double pole pair F = 1/((x - a)^2 + 1e-14), a = 2^34 (the pair is 1/38 of a unit in the last place of a), from a + 1 to a - 1 in quad-double: "
+          f"x as an f64 ends {plain['class']} at {plain['x_last']!r} (must not reach a - 1); xlane with b = {b!r} ends {xl['class']} with the relative errors of F, F', F'' at a - 1 "
+          f"{e_x} (bar 1e-18; conditioning: lane epsilon times (peak/edge)^3 = 1e-64 1e42); NOTE double-double with xlane ends {dd['class']} with errors {e_d} (its epsilon is above that conditioning)")
+
+
+def needs_ladder(tag):
+    return tag.startswith("X:") or (tag.startswith("NOTENDED") and not tag.endswith("NOSTART"))
+
+
+def ladder(k, prec="qd", e=None):
+    """D3.6: the walk from the stop of the first pass with x in lane precision, the locator's bound lowered by 1e-6 at each rung until the end is F->0, FLOOR or not an X: end"""
+    e = ETA_END if e is None else e
+    v = bw(prec, *k, e=e)
+    tag, x = end_of_e(v, e)
+    if not needs_ladder(tag):
+        return v, tag, x, []
+    b = v["xstar"] if v["class"] == "SINGULAR" else v["x_last"]
+    rows = [("first", tag, x)]
+    for r in LADDER:
+        w = bw(prec, *k, e=e, mut=[f"xlane={b!r}", f"deep-rstop={r:g}", f"deep-tiny={r:g}"])
+        tag2, x2 = end_of_e(w, e)
+        wp = bw(prec, *k, e=e, mut=[f"deep-rstop={r:g}", f"deep-tiny={r:g}"])
+        tp, xp = end_of_e(wp, e)
+        same = tp == tag2 and (abs(xp - x2) <= 1e-12 * x2)
+        rows.append((f"R<={r:g}" + ("" if same else f"; x as f64: {tp}@{xp:.6e}"), tag2, x2))
+        if not tag2.startswith("X:") or w["class"] != "SINGULAR":
+            return w, tag2, x2, rows
+        b = w["xstar"]
+    return w, tag2, x2, rows
+
+
+def _accept_table(name, pts):
+    cnt, det = {}, []
+    for k in pts:
+        v = bw("qd", *k)
+        tag, x = end_of(v)
+        cnt[tag] = cnt.get(tag, 0) + 1
+        det.append((k, tag, x, p_ratio(v), fp_of(v) if v["class"] == "SINGULAR" else None))
+    note(f"ACCEPTANCE {name} ({len(pts)} points, quad-double): " + ", ".join(f"{t} {n}" for t, n in sorted(cnt.items())))
+    for k, tag, x, pr, fp in det:
+        if name != "S188" or tag != "FLOOR:flat":
+            note(f"  {name} {k}: {tag} at {x:.6e}" + (f", p(1e-12)/p(1e-10) = {pr:.4f}" if pr is not None else "") + (f", F/(x F') = {fp:.3f}" if fp is not None else ""))
+
+
+def notes_a():
+    """the acceptance table of S23 and S4 and the second pass (no gating)"""
+    _, _, _, floor, rising, small = bl_sets()
+    _accept_table("S23", rising)
+    _accept_table("S4", small)
+    pts2 = [k for k in rising + small if needs_ladder(end_of(bw("qd", *k))[0])]
+    note(f"PASS 2 (ladder, D3.6) on the {len(pts2)} points of S23 and S4 whose first pass ends X: or not ended")
+    cnt = {}
+    for k in pts2:
+        w, tag, x, rows = ladder(k)
+        cnt[tag] = cnt.get(tag, 0) + 1
+        note(f"  {k}: " + " -> ".join(f"{t}@{xx:.6e} [{rr}]" for rr, t, xx in rows) + f" => {tag} at {x:.9e}")
+        if tag == "F->0":
+            note(f"     x_c / eta* = {rows[0][2] / x:.6f}, alpha fitted {w['est']['alpha']:.5f} against 2/(eta*^2+4) = {w['alpha_pred']:.5f}, spread {w['bar']:.1e}")
+    note("PASS 2 ends: " + ", ".join(f"{t} {n}" for t, n in sorted(cnt.items())))
+
+
+def notes_b():
+    """the acceptance table of S188 (extension, no gating)"""
+    if GRID == "full":
+        _accept_table("S188", bl_sets()[3])
+
+
+def notes_c():
+    """the extensions: undecided floor points to 1e-30, the scan over c at two F_inf, the map at f = 1e-10, 1e-11 (no gating)"""
+    if GRID != "full":
+        return
+    floor = bl_sets()[3]
+    und = [k for k in floor if end_of(bw("qd", *k))[0] == "FLOOR:undecided"]
+    note(f"EXTENSION undecided floor points run to 1e-30 (locator bound 1e-36): {len(und)}")
+    cnt = {}
+    for k in und:
+        v = bw("qd", *k, e=1e-30)
+        tag, x = end_of_e(v, 1e-30)
+        cnt[tag] = cnt.get(tag, 0) + 1
+        note(f"  {k}: {tag} at {x:.6e}")
+    note("EXTENSION ends at 1e-30: " + ", ".join(f"{t} {n}" for t, n in sorted(cnt.items())))
+    for fi in (0.01, 0.0025):
+        row = []
+        for c in (60, 70, 80, 90, 100, 120):
+            v = bw("qd", fi, c * fi)
+            tag, x = end_of(v)
+            w, tag2, x2, rows = ladder((fi, c * fi))
+            row.append(f"c={c}: {tag}@{x:.3e}" + ("" if not rows else f" -> ladder {tag2}@{x2:.3e}"))
+        note(f"EXTENSION inner-crossing scan F_inf={fi}: " + "; ".join(row))
+    m = cs_import()
+    for f in (1e-10, 1e-11):
+        c0, a1, _ = m.slope_c(f)
+        for fi in (0.0025, 0.00125):
+            c = float(c0) + float(a1) * fi
+            emap = float(m.eta_pred(c)) * (1 + float(m.amp_A(c)) * fi)
+            v = bw("qd", fi, c * fi)
+            tag, x = end_of(v)
+            w, tag2, x2, rows = ladder((fi, c * fi))
+            note(f"EXTENSION map f={f:g} F_inf={fi}: c = {c:.5f}, first pass {tag} at {x:.6e}; ladder {tag2} at {x2:.6e}; map {emap:.6e} ({100 * (x2 / emap - 1):+.2f} % of the ladder end)")
+
+
+def notes_d():
+    """the ladder on the points of S188 outside S23 and S4 whose first pass ends X: or not ended (extension, no gating)"""
+    if GRID != "full":
+        return
+    _, _, _, floor, rising, small = bl_sets()
+    pts = [k for k in floor if k not in rising and needs_ladder(end_of(bw("qd", *k))[0])]
+    note(f"PASS 2 (ladder, D3.6) on the {len(pts)} further points of S188 whose first pass ends X: or not ended")
+    cnt = {}
+    for k in pts:
+        w, tag, x, rows = ladder(k)
+        cnt[tag] = cnt.get(tag, 0) + 1
+        note(f"  {k}: " + " -> ".join(f"{t}@{xx:.6e} [{rr}]" for rr, t, xx in rows) + f" => {tag} at {x:.9e}")
+        if tag == "F->0":
+            note(f"     x_c / eta* = {rows[0][2] / x:.6f}, alpha fitted {w['est']['alpha']:.5f} against 2/(eta*^2+4) = {w['alpha_pred']:.5f}, spread {w['bar']:.1e}")
+    note("PASS 2 ends: " + ", ".join(f"{t} {n}" for t, n in sorted(cnt.items())))
+
+
+def notes_f():
+    """the floor points undecided at 1e-12 run to 1e-30 with the ladder (extension, no gating)"""
+    if GRID != "full":
+        return
+    floor = bl_sets()[3]
+    und = [k for k in floor if end_of(bw("qd", *k))[0] == "FLOOR:undecided"]
+    note(f"EXTENSION the {len(und)} floor points undecided at 1e-12, to 1e-30 with the ladder (D3.6)")
+    cnt = {}
+    for k in und:
+        w, tag, x, rows = ladder(k, e=1e-30)
+        cnt[tag] = cnt.get(tag, 0) + 1
+        note(f"  {k}: " + " -> ".join(f"{t}@{xx:.6e} [{rr}]" for rr, t, xx in rows) + f" => {tag} at {x:.9e}"
+             + (f", spread {w['bar']:.1e}, alpha fitted {w['est']['alpha']:.5f} (2/(eta*^2+4) = {w['alpha_pred']:.5f})" if tag == "F->0" else ""))
+    note("EXTENSION ends: " + ", ".join(f"{t} {n}" for t, n in sorted(cnt.items())))
+
+
+def notes_g():
+    """double-double against quad-double at the four map points and along the scan at F_inf = 0.00125 (the lane of record, no gating)"""
+    if GRID != "full":
+        return
+    m = cs_import()
+    pts = []
+    for f in (1e-8, 1e-9):
+        c0, a1, _ = m.slope_c(f)
+        for fi in (0.0025, 0.00125):
+            pts.append((fi, (float(c0) + float(a1) * fi) * fi, f"map f={f:g}"))
+    for c in (70, 73, 80, 90):
+        pts.append((0.00125, c * 0.00125, f"scan c={c}"))
+    for fi, C, tag in pts:
+        a, b = bw("dd", fi, C), bw("qd", fi, C)
+        (ta, xa), (tb, xb) = end_of(a), end_of(b)
+        note(f"LANES {tag} F_inf={fi} c={C / fi:.5f}: double-double {ta} at {xa:.9e}; quad-double {tb} at {xb:.9e}")
+
+
+def end_of_e(v, e):
+    global ETA_END
+    old, ETA_END = ETA_END, e
+    try:
+        return end_of(v)
+    finally:
+        ETA_END = old
+
+
+BELOW_CHECKS = [("inputs", c_inputs), ("repro183", c_repro183), ("plant_9", c_plant_9), ("flat_test", c_flat_test), ("lanes", c_lanes), ("next_lane", c_next_lane),
+                ("halving", c_halving), ("map1pct", c_map1pct), ("xlane", c_xlane), ("notes_a", notes_a), ("notes_b", notes_b), ("notes_c", notes_c), ("notes_d", notes_d), ("notes_f", notes_f), ("notes_g", notes_g)]
+BELOW_MUT = {
+    "locator-side": (['repro183', 'plant_9', 'halving', 'map1pct', 'next_lane'], "the locator's side test inverted in `offgrid` (the planted walks too)"),
+    "plant-shift": (['plant_9', 'xlane'], "the planted states are built for x* (1 + 1e-3)"),
+    "eq-coeff": (['repro183', 'halving', 'map1pct', 'next_lane'], "one coefficient of N in the lane's polynomial changed"),
+    "flat-side": (['flat_test'], "the p-flat test inverted"),
+    "map-scale": (['map1pct'], "the walk's eta* times 1.02 before the comparison with the map"),
+    "xlane-off": (['xlane'], "the xlane walk of the planted pair with b = 0 (the coordinate is the f64 x)"),
+}
+
+
 OWN = {"mutate", "only", "no-controls", "controls-only", "controls", "gen-hp", "control-checks", "list", "logdir", "nobuild", "grid", "dump"}
 
 
@@ -990,6 +1492,8 @@ if __name__ == "__main__":
             print(n, w)
         sys.exit(0)
     os.nice(10)
+    if BELOW:
+        CHECKS, MUTATIONS = BELOW_CHECKS, BELOW_MUT
     print(f"conical_offgrid.py: grid {GRID}; controls run every check (on the ctl grid) and must fail their targets and no others")
     failed = [] if "controls-only" in OPTS else main()
     controls_ok = True
