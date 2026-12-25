@@ -154,3 +154,21 @@ change of the data.
 
 `--mutate=unmirrored` gives the two rays independent patterns: the mirror test of U1 then fails at about half of the
 values, so U1 fires.
+
+**U, result** (`floor_split.py ulp`; *numerical evidence*). U0, U1 and U2 pass, and `unmirrored` fires U1. The shifts
+are u_s = +2.8e-15, +6.0e-15, −9.0e-15, +9.2e-15: spread 1.82e-14 against 4 se = 8.4e-15, so **the float64 shift
+depends on the data's bits**. The binary128 threshold of the same data sets moves by at most 1.1e-16.
+
+## Diagnostic V (declared 2026-12-25, after U and before its own runs)
+
+dd's own shift, m − d = +2.2e-14, lies above the four shifts of U and the unperturbed one (−3.6e-16 over k = 0..15).
+It could be one more draw of the bit-to-bit spread, or a bias that data built in float64 carry. V is U with dd's data
+(`dn.ellis_rays`) as the base: seeds 1..4, `v64` k = 0..7, `v128` k = 0, v_s = mean_k p*_v64,s,k − p*_v128,s. Not
+part of the acceptance.
+
+**Reading, written before the runs.** Let u_0 = mean_k p*_qd,k − p*_rq,0 over k = 0..7. If every v_s exceeds every one
+of u_0..u_4, data built in float64 carry a bias of their own. (If all nine came from one distribution, the chance of
+this is 1 in 126.) Otherwise a bias is not shown. The prediction is that it is not shown.
+
+U1 is run on V's four data sets as well. Planted (U3): v = u + 2.5e-14 must read yes, and v = u's own values must read
+no.

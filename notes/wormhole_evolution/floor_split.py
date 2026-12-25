@@ -4,12 +4,12 @@
   python floor_split.py bisect --mode=dq --D=4 --k0=0 --k1=16 --out=DIR          # K brackets of one combination of arithmetic
   python floor_split.py controls --D=4 --parts=data,dd,qq --raw227=DIR --out=DIR  # D1, D2, Cd, Cq
   python floor_split.py planted                                                   # Ca
-  python floor_split.py ulp --raw227=DIR --raw=DIR                                # diagnostic U: U0, U1, U2 and its reading
+  python floor_split.py ulp --raw227=DIR --raw=DIR                                # diagnostics U and V: controls U0..U3 and their readings
   python floor_split.py analyze --raw227=DIR --raw=DIR                            # R, Ca, the controls, P1, A
 
 Modes: qq, dd, dq, qd (data arithmetic then evolution arithmetic: d float64, q binary128), rq (data rounded once, binary128 evolution),
 plant (qq with 2^-52 noise on every node), u64 and u128 (the rounded-once data moved by one ulp per value, --seed, evolved in float64 or
-binary128). aarch64 Linux only: np.longdouble is binary128 there.
+binary128), v64 and v128 (the same with dd's data as the base). aarch64 Linux only: np.longdouble is binary128 there.
 """
 import argparse, glob, json, math, os, sys, tempfile, time
 import numpy as np
@@ -62,9 +62,9 @@ def data_rq(n, N, h, p):
     return rounded(data_b128(n, N, h, p))
 
 
-def data_ulp(n, N, h, p, seed):
-    """data_rq with r and phi moved by one ulp past node 0, by a pattern of the seed and the node, the same magnitude move on both rays."""
-    d = data_rq(n, N, h, p)
+def data_ulp(n, N, h, p, seed, base=data_rq):
+    """base's data with r and phi moved by one ulp past node 0, by a pattern of the seed and the node, the same magnitude move on both rays."""
+    d = base(n, N, h, p)
     if not seed:
         return d
     away = np.random.default_rng(seed).integers(0, 2, size=(2, 2, 20001)).astype(bool)      # (ray, r or phi, node)
@@ -127,6 +127,10 @@ def runner(mode, D, k):
         return lambda p: evolve64(data_ulp(n, nodes_of(D), h, p, SEED), p)
     if mode == "u128":
         return Quad(n, h, lambda n_, N, h_, p: data_ulp(n_, N, h_, p, SEED))
+    if mode == "v64":
+        return lambda p: evolve64(data_ulp(n, nodes_of(D), h, p, SEED, data_f64), p)
+    if mode == "v128":
+        return Quad(n, h, lambda n_, N, h_, p: data_ulp(n_, N, h_, p, SEED, data_f64))
     if mode == "qq":
         return eb.Runner(n, h, "F")
     return eb.Runner(n, h, "F", noise=plant_noise(), seed=100000 * (k + 1))
@@ -343,13 +347,13 @@ def p1(raw227, folder, count):
           f"rms {rms:.3e} in [{P1_RMS / 3:.2e}, {3 * P1_RMS:.2e}]")
 
 
-def ulp_reading(raw227, raw):
-    """Per seed the shifts p*_u64,k - p*_u128, or None if a run is missing."""
+def ulp_reading(raw227, raw, x="u"):
+    """Per seed the shifts p*_x64,k - p*_x128, or None if a run is missing."""
     ps = pstar(stored_F(raw227, 4))
     rows = []
     for s in SEEDS:
-        v = offsets(os.path.join(raw, "runs", f"u64_s{s}"), ps, 8)
-        w = offsets(os.path.join(raw, "runs", f"u128_s{s}"), ps, 1)
+        v = offsets(os.path.join(raw, "runs", f"{x}64_s{s}"), ps, 8)
+        w = offsets(os.path.join(raw, "runs", f"{x}128_s{s}"), ps, 1)
         if v is None or w is None:
             return None
         rows.append((np.asarray(v - w[0], float), float(w[0])))
@@ -378,15 +382,28 @@ def ulp_planted():
                   f"spread {spread:.2e} against 4 se = {4 * se:.2e}")
 
 
+def bias_shown(v, u):
+    return min(v) > max(u)
+
+
+def v_planted():
+    """U3."""
+    u = [-4e-16, 2.8e-15, 6.0e-15, -9.0e-15, 9.2e-15]
+    for label, v, want in (("v = u + 2.5e-14", [x + 2.5e-14 for x in u[1:]], True), ("v = u's own values", u[1:], False)):
+        check("U3", f"planted {label}: reading must be {'yes' if want else 'no'}", bias_shown(v, u) == want,
+              f"min v {min(v):+.2e}, max u {max(u):+.2e}")
+
+
 def ulp_data_controls(raw227):
     """U0 and U1 at the stored float64 p*."""
     n, h, N = 2, H[4], nodes_of(4)
     p = float(pstar(stored_F(raw227, 4)))
-    ref = data_qd(n, N, h, p)
-    num, big = differences(data_ulp(n, N, h, p, 0), ref, N + 1)
+    qd = data_qd(n, N, h, p)
+    num, big = differences(data_ulp(n, N, h, p, 0), qd, N + 1)
     check("U0", "seed 0 data = qd's data", num == 0, f"{num} values differ, max rel {big:.2e}")
-    for s in SEEDS:
-        d = data_ulp(n, N, h, p, s)
+    for base, s in [(b, s) for b in (data_rq, data_f64) for s in SEEDS]:
+        ref = base(n, N, h, p)
+        d = data_ulp(n, N, h, p, s, base)
         wrong = 0
         for x, y in ((d.Sp, ref.Sp), (d.Sm, ref.Sm)):
             x, y = x[:, 1:], y[:, 1:]
@@ -394,13 +411,14 @@ def ulp_data_controls(raw227):
             wrong += int(np.sum((y == 0) & (x != 0))) + int(np.sum(x[1] != y[1]))
         unmirrored = int(np.sum(d.Sm[0] != d.Sp[0])) + int(np.sum(d.Sm[2] != -d.Sp[2]))
         num, _ = differences(d, ref, N + 1)
-        check("U1", f"seed {s}: one ulp per value and mirrored", wrong == 0 and unmirrored == 0,
+        check("U1", f"{'qd' if base is data_rq else 'dd'} data, seed {s}: one ulp per value and mirrored", wrong == 0 and unmirrored == 0,
               f"{num} of {6 * (N + 1)} values moved, {wrong} not by one ulp, {unmirrored} of {2 * (N + 1)} mirror pairs broken")
 
 
 def cmd_ulp(a):
     ulp_data_controls(a.raw227)
     ulp_planted()
+    v_planted()
     got = ulp_reading(a.raw227, a.raw)
     if got is None:
         print("diagnostic U runs are not complete")
@@ -411,6 +429,22 @@ def cmd_ulp(a):
         print(f"  se = {se:.2e}, max u - min u = {spread:.3e}, 4 se = {4 * se:.3e}")
         print(f"  reading: the float64 shift {'depends' if spread > 4 * se else 'is not shown to depend'} on the data's bits")
         print(f"  second prediction |p*_u128 - p*_F| <= 1e-14: {'held' if all(abs(w) <= 1e-14 for _, w in rows) else 'did not hold'}")
+        ps = pstar(stored_F(a.raw227, 4))
+        qd = offsets(os.path.join(a.raw, "runs", "qd_D4"), ps, 8)
+        rq = offsets(os.path.join(a.raw, "runs", "rq_D4"), ps, 1)
+        dq = offsets(os.path.join(a.raw, "runs", "dq_D4"), ps, 1)
+        got_v = ulp_reading(a.raw227, a.raw, "v")
+        if got_v is None:
+            print("diagnostic V runs are not complete")
+        else:
+            u0 = float(np.mean(qd) - rq[0])
+            m8 = np.array([pstar(stored_dd(a.raw227, 4, k)) - ps for k in range(8)], LD)
+            vrows, v, vse, _ = got_v
+            for s, (x, w), vs in zip(SEEDS, vrows, v):
+                print(f"  seed {s}: p*_v128 - p*_F = {w:+.3e}   v_s = {vs:+.4e}   sd of p*_v64 {x.std(ddof=1):.2e}")
+            print(f"  u_0 = {u0:+.4e} (rounded data, unperturbed); dd unperturbed, k = 0..7: m - d = {float(np.mean(m8) - dq[0]):+.4e}")
+            print(f"  min v = {min(v):+.3e}, max u_0..u_4 = {max([u0] + u):+.3e}")
+            print(f"  reading: a bias of float64-built data is {'shown' if bias_shown(v, [u0] + u) else 'not shown'}")
     bad = [r for r in RESULTS if not r["ok"]]
     print(f"\n{len(RESULTS) - len(bad)} of {len(RESULTS)} checks pass")
     return 1 if bad else 0
@@ -464,7 +498,7 @@ def main():
     global MUT, SEED
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=("bisect", "controls", "planted", "analyze", "ulp"))
-    ap.add_argument("--mode", choices=("qq", "dd", "dq", "qd", "rq", "plant", "u64", "u128"))
+    ap.add_argument("--mode", choices=("qq", "dd", "dq", "qd", "rq", "plant", "u64", "u128", "v64", "v128"))
     ap.add_argument("--D", type=int, default=4)
     ap.add_argument("--k0", type=int, default=0)
     ap.add_argument("--k1", type=int, default=1)
