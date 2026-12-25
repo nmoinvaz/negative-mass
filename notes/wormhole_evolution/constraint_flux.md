@@ -256,5 +256,6 @@ Remarks.
 - `swap_forms` fired on the summed form only, not on both as declared, because the measured per-cell p lies inside the
   summed band. Reported, not changed.
 
-Status: *numerical evidence*. The flux form removes the 1/h² roundoff of the per-cell constraint (R2, R3); its own
-convergence is near third order at the finest pairs (R5).
+Status: *numerical evidence*. The flux form removes the 1/h² roundoff of the per-cell constraint (R2, R3). Its roundoff
+over truncation grows as h^(−p) with p = 3.42 and 3.33 at D = 5 and 6, inside [3.0, 4.0] (predicted 3.5), against 3.58
+and 3.72 per cell, where 4.5 was predicted (R5).
