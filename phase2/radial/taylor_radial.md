@@ -225,6 +225,7 @@ My step test also required Newton's own flag (tolerance 1e-28) beyond A2's resid
 
 1. **The arclength step length.** The step stays near 1e-3 in alpha_c per point (d ln k per point 6e-4 on the weak side, 1.6e-3 at k = 0.35). The scaled step norm
    (`Scaling::Iterates`, needed so that Newton sees the tail unknowns of size 1e-44 and below) may let the tail, ln P about -2kr over 44 decades, set the step. Not tested.
+   2026-12-25: tested in section 13 (#235) and not supported; the step cap `ds_max` binds instead.
 2. **The floor at k < 0.104.** The layout's outer radius R = r_t against the decay length 1/k = 9.6 at the stall, or the accuracy of the tail condition u = -k - 1/r_t (no O(1/r^2)
    or gravitational correction) at that radius. r_t of the rows is 377.5 (alpha_c = 3.7, k = 0.367), 425.0 (3.8, 0.305), 514 to 516 (3.9, 0.226); the same layout rule
    (r_cut = r_x + ln(P(r_x)/1e-44)/(2k), r_t = r_cut + 40/k) extrapolated from these three rows gives R of about 930 to 980 at the stall (an extrapolation, not a measurement), against
@@ -1430,3 +1431,33 @@ library change is asked for.
 mutations given, `arc`, `step` and the rows are byte-identical to `main` at f402220 apart from timing fields (check D,
 `checks.txt`).
 
+
+### Coordinator's review (#235)
+
+Read: the design (raw `DESIGN.md`, before the runs of record), amendments A1 to A7 (each before the run it names), the
+results, the report's list of what failed and the diff. The files are those the task names: the crate's `cont.rs` and
+`main.rs`, the new `arcplant.rs` and `logp.rs`, and this section. The one line added at hypothesis 1 of section 7 is the
+coordinator's.
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`, the crate built from the
+branch with `-C target-cpu=native`), into raw `I235-negative-mass-sprite2/mac_review` (`run_review.sh` there):
+- `run_checks.sh` on a copy of the folder: `checks.txt` equals the record's line for line, every exit code included.
+  `check235.py` reads #194's log at the sprite's path `~/raw235/r/I194-mac`, so it was run with `HOME` mapping that path
+  onto the raw clone. The checker is not portable as written.
+- Check D: `arc` to 1.10 at the defaults on the branch's crate gives the sprite's `d1_main` and `d1_final` lines, 0 of 7
+  differ, on another architecture; with `mutate=arcdefault_perturb`, 5 of 7 differ and the check exits 1, as recorded.
+No path to 2.0 or 3.7 was rerun.
+
+Ruling on `ds_max`. The issue asks for fewer points "at the same tolerances" through one of two named changes. The step cap
+is a step control, not a tolerance on the solution (the Newton tolerance, theta targets, ds_min and the layout are
+unchanged). But it is neither of the two changes, and the run broke A6's refused-step rule (22 refused against the pilot's
+2). So `ds_max` = 10's 730 points to 3.7 stand as a supplementary result, outside the acceptance, and adopting it is a
+follow-up.
+
+Remarks.
+- The acceptance's first line is met by the unchanged path (1340 < 1370), because the issue compared a count to 3.7 with
+  #194's count to 3.736. The issue's question, whether the step norm sets the step, is answered no: hypothesis 1 is not
+  supported, and theta_0 is larger with the small unknowns out of the norm.
+- P2, the planted mechanism, failed in both toys at its declared threshold, and the threshold was not changed.
+
+Status: *numerical evidence*.
