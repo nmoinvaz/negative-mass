@@ -477,3 +477,30 @@ the floor states differ from the stored by at most 9.6e-23 relative (`work/regre
 
 **Status.** Every walk and every η*: **numerical evidence**. The planted cases: **checked** (exact states in the lane). `F->0` ends at the crossing points rest on the locator and the α fit (0.50023 against 0.50000, a 5e-4 relative deviation that is
 the same at all of them and is the fit's). The map: **conditional** (#205). Nothing is certified; no enclosure is computed.
+
+### Coordinator's review (#204)
+
+Read: the design as first saved (raw `DESIGN_first.md`), the amended design with A1 (both before the runs of record), the
+results, the report's list of what failed and the diff. The crate edits are confined to `offgrid.rs`, as the task required.
+
+Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`), into raw
+`I204-negative-mass-sprite2/mac_review` (`run_review.sh` there):
+- Stage a's nine checks (`inputs`, `repro183`, `plant_9`, `flat_test`, `lanes`, `next_lane`, `halving`, `map1pct`,
+  `xlane`): exit 0, 9 pass. Every PASS line equals the sprite's (x86_64) character for character but the path of #183's
+  records (`stage_a_vs_record.diff`).
+- `--mutate=locator-side --only=plant_9`: exit 1, `plant_9` fails, as declared.
+- The script reads #183's records from the sprite's path unless `--raw183=` is given; it was given here. The commands
+  quoted in R carry placeholders (`<checks>`, `<raw>`) and need that option on another machine.
+
+Remarks.
+- The first acceptance line is not met at 13 of 27 points: those 13 neither end by 10⁻¹² nor read flat by the 10 % bar
+  declared from #183. The bar was not changed. At 10 points of the 23 the walk ends `F->0` below the floor, so the floor
+  is not a log end there.
+- The inner-crossing ladder (the locator's bound lowered from 1e-18 to 1e-24) and the rule `X:` (F/(xF′) in [0.4, 1.6])
+  are the sprite's; the window of `X:` is not tested, as the report says.
+- `locator-side` was declared to fail `halving` and did not, and also failed `lanes`; reported, the declared set kept.
+- `xlane_walk` copies about 200 lines of `hp_walk`. It is to go when #309 moves the walker (follow-up).
+- η* = x_c/r with r → 2 as F_∞ → 0 and r = 1.427 at F_∞ = 1 is numerical evidence for #205's η* ≈ x_c/2 in its limit
+  only.
+
+Status: numerical evidence.
