@@ -115,6 +115,7 @@ def bisect_k(mode, D, k, out):
     if os.path.exists(path):
         return json.load(open(path))
     run = runner(mode, D, k)
+    os.makedirs(out, exist_ok=True)
     sink = eb.LDSink(os.path.join(out, f"points_k{k}.jsonl"))
     count = [0]
 
