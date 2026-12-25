@@ -1,0 +1,42 @@
+Controls (mu_inf_stokes7.py check; one record per M, no mutation)
+  M 3  PASS  K1 background series = CLD's series_at  max rel diff 0.00e+00
+  M 3  PASS  X0 background-only residual = CLD's demixed_multi  max rel diff 1.31e-15
+  M 3  PASS  X0b background trajectory does not depend on the test field (rows, scale)  max rel diff 0.00e+00
+  M 3  PASS  K3 boost: zero of the test field at mu = 0  zero at -5.315e-11 (all in +-0.12: ['-5.31e-11'])
+  M 3  PASS  X1 Schur correction exact where not needed: zero1 with and without it  [-0.9651545038601625] vs [-0.965154504113963], |diff| 2.54e-10 (bar 3e-09)
+  M 3  PASS  K2 planted heat modes mu = -1, -2, -3 (even class)  zeros ['-2.999999734', '-1.999999987', '-1.000000000'] max |err| 2.7e-07
+  M 3  PASS  K4 CLD Prop. 5: full linearization zero at lambda = 0  zero at -0.0000000 (|err| 7.2e-09, tolerance 0.002)
+  M 3  PASS  K4 CLD Prop. 5: full linearization zero at lambda = 1  zero at 1.0000000 (|err| 1.0e-09, tolerance 0.002)
+  M 3  PASS  K4 CLD Prop. 5: full linearization zero at lambda = 2  zero at 2.0068045 (|err| 6.8e-03, tolerance 0.015)
+  M 5  PASS  K1 background series = CLD's series_at  max rel diff 0.00e+00
+  M 5  PASS  X0 background-only residual = CLD's demixed_multi  max rel diff 5.42e-15
+  M 5  PASS  X0b background trajectory does not depend on the test field (rows, scale)  max rel diff 0.00e+00
+  M 5  PASS  K3 boost: zero of the test field at mu = 0  zero at 3.406e-08 (all in +-0.12: ['3.41e-08'])
+  M 5  PASS  K4 CLD Prop. 5: full linearization zero at lambda = 0  zero at 0.0000012 (|err| 1.2e-06, tolerance 0.002)
+  M 5  PASS  K4 CLD Prop. 5: full linearization zero at lambda = 1  zero at 1.0000012 (|err| 1.2e-06, tolerance 0.002)
+  M 5  PASS  K4 CLD Prop. 5: full linearization zero at lambda = 2  zero at 1.9996686 (|err| 3.3e-04, tolerance 0.001)
+  M 7  PASS  K2 planted heat modes mu = -1, -2, -3 (even class)  zeros ['-2.999999999', '-2.000000000', '-0.999999999'] max |err| 1.0e-09
+  M 7  PASS  K1 background series = CLD's series_at  max rel diff 0.00e+00
+  M 7  PASS  X0 background-only residual = CLD's demixed_multi  max rel diff 2.57e-13
+  M 7  PASS  X0b background trajectory does not depend on the test field (rows, scale)  max rel diff 0.00e+00
+  M 7  FAIL  K3 boost: zero of the test field at mu = 0  zero at -1.439e-04 (all in +-0.12: ['-1.44e-04'])
+  M 7  FAIL  K4 CLD Prop. 5: full linearization zero at lambda = 0  zero at inf (|err| inf, tolerance 0.002)
+  M 7  FAIL  K4 CLD Prop. 5: full linearization zero at lambda = 1  zero at 0.9720394 (|err| 2.8e-02, tolerance 0.002)
+  M 7  FAIL  K4 CLD Prop. 5: full linearization zero at lambda = 2  zero at 2.0024422 (|err| 2.4e-03, tolerance 0.0001)
+
+Zeros of the test field's Schur-corrected determinant (boost sector) on the grid r1 x rtol
+  M 5  r1 0.20  rtol 1e-12  zero1 ['-1.001998535']  zero2 []  boost ['3.406e-08']  R0 ok
+  M 5  r1 0.20  rtol 1e-13  zero1 ['-1.001997541']  zero2 []  boost ['-2.070e-09']  R0 ok
+  M 5: 2 of 2 grid points valid (R0 and one zero1); zero1 mean -1.0019980, half range 5.0e-07; over all 2 points with one zero1: half range 5.0e-07
+  M 7  r1 0.18  rtol 1e-12  zero1 ['-1.010191642']  zero2 []  boost ['-4.566e-05']  R0 ok
+  M 7  r1 0.20  rtol 1e-12  zero1 ['-0.992827383']  zero2 []  boost ['-1.439e-04']  R0 FAILS
+  M 7  r1 0.20  rtol 1e-13  zero1 ['-1.015896256']  zero2 []  boost ['3.656e-04']  R0 FAILS
+  M 7: 1 of 3 grid points valid (R0 and one zero1); zero1 mean -1.0101916, half range 0.0e+00; over all 3 points with one zero1: half range 1.2e-02
+
+Result (R1 to R3)
+  M 5: mu_M = -1.0019980  integration half range S_M 5.0e-07  |mu_M + 1| = 2.00e-03  (2 of 2 grid points)
+  M 7: mu_M = -1.0101916  integration half range S_M 0.0e+00  |mu_M + 1| = 1.02e-02  (1 of 3 grid points)
+  M 7: rho_c = 0.14 (lambda = 2 errors 3.30e-04, 2.40e-03): the control does not contract, E_M undefined
+  largest M with K1 to K4, R0 and R1 satisfied: 5
+  mu_inf = -1.001998 +- nan (E_M = nan truncation estimate calibrated on the lambda = 2 control, S_M = 5.0e-07 integration half range; M = 5); |mu_inf + 1| = 2.0e-03: no verdict (E_M undefined); E + S not below 1e-3
+  sign of mu_7 + 1 against mu_5 + 1: not determined (M = 7 does not satisfy K1 to K4, R0 and R1)
