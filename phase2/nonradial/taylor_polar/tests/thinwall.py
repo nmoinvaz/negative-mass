@@ -10,6 +10,8 @@ a1.20, a1.25, a1.30 (#6's stars, `I6-mac/stars/follow.jsonl`) or weak (omega = 0
                                      double-double lane on the same pc and zc (REACH: its departure radius)
   reach SPEC --bin B                 compact stars: `starcheck` at r = 1..62 of the star's pc, zc in the quad-double lane against the double-double
                                      lane (the radius where phi_0 differs by more than the STAR bar) and against quad-double at startol 1e-50 (control)
+  ddsolve SPEC --bin B               compact stars: `star` in the double-double lane (no starlane) with the star's arguments: exit code and the radius of
+                                     the 200000-step panic, if any (the solve leaves the decaying solution)
   scipy SPEC                         scipy's PolarProblem on the BVP star at tolerance 1e-10 (T10): r_m, M, phi_c, D at the gammas (Y, STORED)
   crate SPEC --bin B [--mutate M]    `d lane=dd l=2 gammas=1,10,100` on the star at the r_m of `scipy`
   xscipy SPEC [--eta --tau]          scipy's DriftProblem on the crate's star (`steps`): D at the gammas, eta and tau (X)
@@ -92,7 +94,10 @@ def run(args, outfile, errfile, mutate=None, timeout=None):
     env = dict(os.environ, OMP_NUM_THREADS="1", RAYON_NUM_THREADS="1")
     t = time.time()
     with open(outfile, "w") as fo, open(errfile, "w") as fe:
-        rc = subprocess.run(["nice", "-n", "19"] + args, stdout=fo, stderr=fe, env=env, timeout=timeout).returncode
+        try:
+            rc = subprocess.run(["nice", "-n", "19"] + args, stdout=fo, stderr=fe, env=env, timeout=timeout).returncode
+        except subprocess.TimeoutExpired:
+            rc = 124
     sec = time.time() - t
     with open(errfile, "a") as fe:
         fe.write(f"exit {rc} seconds {sec:.1f}\n")
@@ -188,6 +193,23 @@ def cmd_reach(a):
     json.dump(res, open(os.path.join(d, "reach.json"), "w"))
     say(a.spec, "reach", 0, s1 + s2 + s3, f"dd against qd: first r with phi_0 gap > {STAR_BAR:.0e} is {res['dd']['r_dep']}, largest phi_0 gap {max(res['dd']['phi']):.2e}; "
         f"qd 1e-45 against 1e-50: first r {res['qd50']['r_dep']}, largest gap {max(res['qd50']['phi']):.2e}")
+    return 0
+
+
+def cmd_ddsolve(a):
+    if a.spec == "weak":
+        print("ddsolve: compact stars only", file=sys.stderr)
+        return 2
+    d = odir(a.out, a.spec)
+    rc, sec = run([a.bin, "star"] + star_args(a.spec), os.path.join(d, "ddsolve.json"), os.path.join(d, "ddsolve.err"), timeout=a.timeout)
+    err = open(os.path.join(d, "ddsolve.err")).read()
+    dep = None
+    for ln in err.splitlines():
+        if "left the decaying solution" in ln and " by r = " in ln:
+            dep = float(ln.split(" by r = ")[1].split(" ")[0])
+    last = [ln for ln in err.splitlines() if ln and not ln.startswith("exit ") and not ln.startswith("DBG")][-1:] or [""]
+    json.dump(dict(exit=rc, seconds=sec, departure=dep, last=last[0]), open(os.path.join(d, "ddsolve_result.json"), "w"))
+    say(a.spec, "ddsolve", rc, sec, f"departure r = {dep}")
     return 0
 
 
@@ -319,6 +341,23 @@ def verdict(out, specs):
         ok &= good
         P(f"| {spec} | {h['steps']} | {h['r_end']:g} | {dd['exit']} | {dd['departure']} | {rm + 1:.2f} | {'PASS' if good else 'FAIL'} |")
     P()
+    P("REACH3 (amendment): `star` in the double-double lane with the same arguments (the solve, not the table); alpha_0 = 1.30 must stop with the 200000-step panic")
+    P("| star | exit | seconds | departure r | last stderr line | verdict |")
+    P("|---|---|---|---|---|---|")
+    for spec in specs:
+        if spec == "weak":
+            continue
+        try:
+            dj = json.load(open(os.path.join(out, spec, "ddsolve_result.json")))
+            rm = json.load(open(os.path.join(out, spec, "scipy_y.json")))["rm"]
+        except Exception as e:
+            P(f"| {spec} | missing: {e} | | | | FAIL |")
+            ok = False
+            continue
+        good = spec != "a1.30" or (dj["exit"] != 0 and dj["departure"] is not None and dj["departure"] < rm + 1)
+        ok &= good
+        P(f"| {spec} | {dj['exit']} | {dj['seconds']:.0f} | {dj['departure']} | {dj['last'][:70]} | {'PASS' if good else 'FAIL'} |")
+    P()
     P("REACH2 (amendment): the double-double table from the quad-double star's pc, zc against the quad-double table, phi_0 at r = 1, 2, ..., 62; bar %.0e" % STAR_BAR)
     P("| star | r_m + 1 | first r where dd differs > bar | largest dd gap | qd 1e-45 against 1e-50: largest gap | verdict |")
     P("|---|---|---|---|---|---|")
@@ -428,18 +467,18 @@ def control(out, specs):
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ("star", "steps", "reach", "scipy", "crate", "xscipy", "miss"):
+    for name in ("star", "steps", "reach", "ddsolve", "scipy", "crate", "xscipy", "miss"):
         s = sub.add_parser(name)
         s.add_argument("spec")
         s.add_argument("--out", required=True)
-        if name in ("star", "steps", "reach", "crate", "miss"):
+        if name in ("star", "steps", "reach", "ddsolve", "crate", "miss"):
             s.add_argument("--bin", required=True)
         if name in ("star", "crate", "miss"):
             s.add_argument("--mutate", default=None, required=(name == "miss"))
         if name == "xscipy":
             s.add_argument("--eta", action="store_true")
             s.add_argument("--tau", action="store_true")
-        if name == "miss":
+        if name in ("miss", "ddsolve"):
             s.add_argument("--timeout", type=float, default=900.0)
     for name in ("verdict", "control"):
         s = sub.add_parser(name)
