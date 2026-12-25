@@ -126,8 +126,10 @@ core; if the pilot projects past 24 h, a reduced plan is posted first.
 
 ## Results
 
-**Stopped on control K3; a ruling is pending (2026-12-24).** The verdicts below are the declared ones. All of them are
-*numerical evidence*. Every number is in [constraint_flux_output.txt](constraint_flux_output.txt). From this directory:
+**Ruled on 2026-12-25, after the stop on control K3.** K3 stays failed on `blo_D5_k3` and `bqlo_D5_k3`; the cause is in
+the design (Causes). R1 is not met as declared, with the k = 3 brackets. R5 is met by the summed form, the acceptance
+check; the per-cell form is the contrast. No bar changed. All verdicts are *numerical evidence*. Every number is in
+[constraint_flux_output.txt](constraint_flux_output.txt). From this directory:
 
     I226=../../../negative-mass-raw/I226-rpi5 RAW=../../../negative-mass-raw/I257-rpi5/runs
     python3 constraint_flux.py analyze --i226=$I226 --raw=$RAW    # exit 1
@@ -144,8 +146,8 @@ core; if the pilot projects past 24 h, a reduced plan is posted first.
 | R2 | met | noise a = 256, k = 2: summed ×2.90 against C ×56.9 (D = 5), ×16.8 against ×113 (D = 6) |
 | R3 | met | planted 1e-7: summed ×11.6 (D = 5), ×55.9 (D = 6) |
 | R4 | met | quotient 0.0016 (D = 5), 0.0005 (D = 6) |
-| R5, summed | met | p = 3.42 (D = 5), 3.33 (D = 6) |
-| R5, per cell | **NOT MET** | p = 3.58 (D = 5), 3.72 (D = 6), band (4, 5] |
+| R5, summed (acceptance) | met | p = 3.42 (D = 5), 3.33 (D = 6) |
+| R5, per cell (contrast) | **NOT MET** | p = 3.58 (D = 5), 3.72 (D = 6), band (4, 5] |
 
 ### Summed maximum per halving (R1, band [3.364, 4.757])
 
@@ -158,6 +160,9 @@ Ratios for k = 0→1, 1→2, 2→3. Bracket hi has no binary128 run.
 | S + | 4.03, 4.01, 4.01 | 4.03, 4.01, 4.01 | 8.26, 4.84, 4.01 | 8.27, 4.84, 4.01 |
 | bracket lo | 6.81, 4.01, excised | 6.81, 4.01, excised | 14.25, 9.30, 2.65 | 14.24, 9.92, 6.18 |
 | bracket hi | 6.81, 4.01, 2.85 | | 14.24, 9.26, 2.21 | |
+
+Post hoc, without the k = 3 brackets, each bracket row keeps its first two ratios: 6.81, 4.01 at D = 5; 14.25, 9.30
+(lo) and 14.24, 9.26 (hi) at D = 6, all in float64. R1 is still not met.
 
 For comparison, max \|C\| on S − in float64 gives 3.96, 3.36, 0.59 (D = 5) and 4.07, 1.93, 0.39 (D = 6).
 
@@ -218,3 +223,16 @@ One process at nice 10, about 160 MB.
 | plant | 26 min |
 | pilot (`bqlo_D6_k3`) | 81 min |
 | 95 runs | 7 h 39 min |
+
+## Recommended tasks
+
+1. *Bracket slabs with T_c declared before each event.* What: lo and hi at D = 5, 6, all four h, in float64 and
+   binary128, with T_c and the rule that sets it written down before any run. Why: at k = 3 the lo member collapses at
+   t = 13.32 (D = 5) and 11.75 (D = 6), inside T_c, and hi has no binary128 run. Acceptance: no excised or non-finite
+   node in any run; every halving of the summed maximum within [3.364, 4.757] in float64. Cost: under 8 h on one core
+   (the bracket jobs here took 4.48 h, 3.21 h of it binary128). Depends on: this note.
+2. *The far-field truncation term of the summed residual.* What: derive the leading truncation terms from the scheme and
+   compare them with the measured residual at the nodes of its maximum for t > 3.5. Why: R1's excess above the band is
+   truncation whose source is not identified. Acceptance: the derived terms give the residual at the maximum within 10 %
+   at k = 0 and 1 on S - at D = 6, after a planted term of known size is recovered; otherwise it fails. Depends on: this
+   note.

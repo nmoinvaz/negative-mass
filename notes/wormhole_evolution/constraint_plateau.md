@@ -104,6 +104,7 @@ Add under the table: the finest-h entries at D = 5 and 6 are roundoff, not trunc
 
 1. *A constraint diagnostic without the 1/h² roundoff.* What: the mass-flux form of the constraint (`edge_flux_residual`, first differences only) on #40's S ∓ 1e-8 and bracket slabs at D = 5, 6. Why: the second-difference C is a poor diagnostic once ε/h² passes h² (about h = 0.0015).
    Acceptance: the maximum falls by 4 ± the order band at the three declared h and the extension h; noise a = 256 raises it less than it raises C (×113, ×57 here); a planted constraint violation of 1e-7 is seen. Depends on: this note.
+   Run by #257, 2026-12-25 ([constraint_flux.md](constraint_flux.md)): noise and planted bars met, halving bar not met.
 2. *Roundoff seed of the unstable mode and the p*ₕ floor (#227).* What: measure |r_float64 − r_binary128| on the stall against t at D = 4, 5, 6 and compare its growth rate with W and its extrapolated size at t = 0 with the 1e-11 floor of #40. Why: 2.5e-8 at t = 7 is 1700 times the 1.4e-11 at t = 3.5, e^{W·3.5} = 1950.
    Acceptance: the growth rate agrees with W within 2 %; the floor in p* predicted from the seed agrees with #227's within a factor of 3. Depends on: #227.
    Done by #227 ([extended_bisect.md](extended_bisect.md)): the floor in p* predicted from the seed, 1.85e-14, 1.70e-13, 7.46e-13, agrees with
