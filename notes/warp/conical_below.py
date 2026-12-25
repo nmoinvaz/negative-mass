@@ -837,6 +837,13 @@ def dump(label, method, info, extra=None):
     keys = ("y", "v", "z3", "F2", "kap", "Nres", "g", "N2", "Tt")
     out = dict(reason=info["reason"], steps=info["steps"], time=info["time"], d_end=S(info["d_end"], 30),
                recs={S(GRID[k], 3): {q: S(dg[q], 45) for q in keys} for k, dg in info["recs"].items()}, **(extra or {}))
+    h = info["hist"]
+    if method in ("W", "L") and len(h) > 1 and isinstance(h[0], dict):
+        gm = min(h[1:], key=lambda x: x["g"])
+        stride = max(1, len(h) // 400)
+        out["gmin"] = dict(g=S(gm["g"], 12), d=S(gm["d"], 12), kap=S(gm["kap"], 12), y=S(gm["y"], 12), Tt=S(gm["Tt"], 6))
+        out["last"] = dict(d=S(h[-1]["d"], 20), rel=S(h[-1]["rel"], 6), Tt=S(h[-1]["Tt"], 6), g=S(h[-1]["g"], 12))
+        out["trace"] = [dict(d=S(x["d"], 8), g=S(x["g"], 6), kap=S(x["kap"], 8), y=S(x["y"], 8), Tt=S(x["Tt"], 6)) for x in h[1::stride]]
     with open(os.path.join(LOGDIR, f"{label}_{method}.json"), "w") as fh:
         json.dump(out, fh, indent=1)
 
