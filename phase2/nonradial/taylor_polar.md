@@ -1122,8 +1122,9 @@ Status: the 30 Z counts of #121, #124 and #126 confirmed by a second evaluator (
 
 ## Thin-wall stars (#355)
 
-Status: **design only**, written before any run of record (saved as `DESIGN.md` of the raw folder `negative-mass-raw/I355-dh170` at the same time); the results follow below when the runs are done.
-No sentence here claims novelty.
+Status: the design below was written before any run of record (saved as `DESIGN.md` of the raw folder `negative-mass-raw/I355-dh170` at the same time).
+The amendments and the results follow it. The results are *numerical evidence*; nothing here is *proved* or *certified*. One declared check failed
+(REACH on alpha_0 = 1.30, amendment 1). No sentence here claims novelty.
 
 ### Design (written before any run of record; saved as `DESIGN.md` of the raw folder at the same time)
 
@@ -1221,3 +1222,229 @@ projects included, is above 18), long runs under `systemd-run --user`, logs writ
 
 **Not done (scope).** gamma = 300 and l = 3 of task 6 and the J-table check of #192 on a compact star; stars other than #6's five; a second root of c
 (a star of more nodes); a bracket for a star whose window is below P_b (1 + 1e-12).
+
+### Amendments (2026-12-24; made after runs of record were seen, with the reason; no bar or declared bound is changed)
+
+1. **REACH, second half, and item 2 of the pilot findings, are wrong as written.** They say the double-double lane's
+   `starsteps`, `starcheck` and `d` stop with the 200000-step panic at r = 48.7 on alpha_0 = 1.30. The dev run that
+   figure came from was the double-double *solve* (`star` without `starlane=qd`; `dev/dd_solve_a130.err`,
+   `dd_solve_a130.sh`: its bisection panics at r = 48.41), not those commands. Given the quad-double star's pc and zc
+   (64 digits parsed to double-double), `starsteps` exits 0 on alpha_0 = 1.10, 1.25 and 1.30 and stops (exit 101) on
+   1.15 and 1.20 at r = 47.4 and 47.9; where it exits 0 its table is wrong from r = 39 (REACH2 below). The declared
+   REACH row therefore fails on alpha_0 = 1.30 (`stars/verdict.md`, row a1.30 of REACH) and stays FAIL. The conclusion
+   that the star must be solved in quad-double is kept, on the evidence of REACH3 and REACH2.
+2. **REACH3 and REACH2 added** after the pilot (alpha_0 = 1.30, and 1.25 in the same call as the post of the pilot;
+   1.10, 1.15 and 1.20 were unseen). Both bars are the STAR bar, 1e-7, set after the 1.30 and 1.25 gaps were seen.
+   - REACH3: `star` in the double-double lane with the star's arguments. alpha_0 = 1.30 must stop with the 200000-step
+     panic before r_m + 1; the others are reported.
+   - REACH2: the double-double `starcheck` table (pc and zc of the quad-double star) against the quad-double table,
+     phi_0 at r = 1, 2, ..., floor(r_m + 1), the radii where D uses the star. alpha_0 = 1.30 must have a first radius
+     with gap > 1e-7 at or below r_m + 1, and the quad-double table at `startol=1e-45` must agree with `startol=1e-50`
+     to 1e-7 on every star over the same radii (control: the double-double table). The grid was first r = 1 to 62. The
+     double-double table stops before 62 on 1.15 and 1.20, so no comparison existed there, and the grid was cut to r_m +
+     1 before those two were compared; 1.25 and 1.30 had been compared on 1 to 62 (largest gaps 1.74e10 and 8.09e9 at r
+     = 62; first radius 39 on both), and `reach --rend 62` repeats that on 1.30, 1.25 and 1.10 (`reach_r62.*`).
+3. **Y.** The verdict script first returned FAIL for any |gap_Y| > 1e-8, which is not the declared rule. After alpha_0 =
+   1.25's gaps were seen (1.04e-8 and 1.33e-8 at gamma = 10 and 100), the script was changed to the declared one: a gap
+   above 1e-8 is a named difference, attributed to the evaluator when |gap_X| > 1e-8 and to the star when the star gap >
+   1e-8 (both when both). The bar is unchanged. A supporting run was added: scipy's D on the BVP star at tolerance 1e-12
+   fails on all five stars ("The maximum number of mesh nodes is exceeded", `scipy_t12.log`), and at 1e-11 it builds on
+   alpha_0 = 1.25 only (`scipy_t11.json`, the supporting table of `verdict.md`).
+4. **BRK and the controls.** The rule `secant_iters` < 30 of BRK, the `mext0` control on the weak star and the Y part of
+   the `mext0` control were declared and written into the verdict and control code at the end of the runs; MISS got its
+   table in `verdict.md` then too (the runs were done before).
+5. **The weak star has no REACH, REACH2 or REACH3.** Its pc and zc are double-double accurate; a quad-double build from
+   them leaves the decaying solution (200000 steps, no end in 130 s; stopped by PID). `reach` and `ddsolve` refuse the
+   weak star.
+
+### Results (runs of record 2026-12-24 on dh170-fedora)
+
+Raw: `negative-mass-raw/I355-dh170`, commit b5cdf6115. The tables are those of `stars/verdict.md` (`tests/thinwall.py
+verdict`) and `stars/controls.log` (`tests/thinwall.py control`), copied by hand. Crate commit f8e6e8b8; scripts at
+65a1aad1 (`tests/thinwall.py`, `tests/bitident.py`). Every result here has the status *numerical evidence*; nothing is
+*proved* or *certified*.
+
+**Answer.** The anchored ladder brings all five stars (alpha_0 = 1.10 to 1.30) in 6 to 7 secant steps each, 439 to 558 s
+per star at one process, each within 2.6e-8 of #6's BVP star in M_ext and 3.9e-9 in alpha_c. The default path of the
+base reproduces bit for bit. The crate's D agrees with scipy's on the crate's own star to 2.8e-9 or better at gamma = 1,
+10, 100 (X, 15 of 15 compact star-gammas AGREE); against scipy on the T10 BVP star the gap is within 1e-8 at 16 of 18
+rows and is a named difference, carried by the star, at alpha_0 = 1.25, gamma = 10 and 100 (1.04e-8, 1.33e-8). One
+declared check failed: REACH on alpha_0 = 1.30 (amendment 1).
+
+| acceptance | result |
+|---|---|
+| the five stars are built | yes: `stars/<spec>/star.json`, 6 to 7 secant steps, STAR passes on all five |
+| D(gamma) at three gamma against scipy's `PolarProblem` at #196's floor | X: AGREE on all 15 compact star-gammas and 3 weak (gap <= 2.8e-9). Y: PASS on 16 of 18; NAMED: star on a1.25 gamma = 10, 100 |
+| the weak-field star (omega = 0.7603) and every stored crate output reproduce bit for bit with default arguments | B0 (a) to (e) and BI: all equal (below) |
+| a mutation that widens the step back to 1e-4 fails on a thin-wall star | `anchor_step`: exit 101 with the bracket panic and no star, on all five stars |
+| every check has a control that fires | all fire (controls table) |
+| REACH as declared | **FAIL** on alpha_0 = 1.30 (amendment 1); REACH2 and REACH3 pass |
+
+**The five stars (STAR, BRK).** `star starlane=qd` with the arguments of the table above, one process at `nice -n 19`.
+
+| alpha_0 | secant iters | seconds | alpha_c/alpha_0 - 1 | phi_c/phi_c(BVP) - 1 | M_ext/M(BVP) - 1 | quad-double steps to r = 62 |
+|---|---|---|---|---|---|---|
+| 1.10 | 6 | 439 | 1.21e-09 | 5.03e-11 | 8.31e-09 | 490 |
+| 1.15 | 7 | 548 | 1.15e-09 | 8.94e-11 | 1.90e-08 | 468 |
+| 1.20 | 7 | 557 | 3.66e-09 | 2.13e-10 | 2.62e-08 | 447 |
+| 1.25 | 7 | 558 | 3.94e-09 | 1.16e-10 | 5.31e-09 | 426 |
+| 1.30 | 7 | 558 | 1.26e-09 | 4.31e-11 | 1.33e-09 | 406 |
+
+**MISS.** `star` with `mutate=anchor_step`, `anchor_root` and `late_off`: 15 of 15 runs exit 101 with "no bracket of the
+central amplitude" and print no star (24 to 30 s each). Their unmutated runs are the stars above (exit 0).
+
+**X and Y, D(gamma) at l = 2** (the crate's `d lane=dd starlane=qd` at the scipy r_m of each star; X is scipy's
+`DriftProblem` on the crate's own star, Y is `PolarProblem` on T10, #6's BVP star at tolerance 1e-10; gap_X =
+|D_scipy/D_crate - 1|, gap_Y likewise, star gap = |D_scipy(T10)/D_scipy(crate star) - 1|; eta = |D(extra_chunks = 1)/D -
+1| and tau = |D(rtol 1e-12)/D(rtol 1e-10) - 1| are scipy's own scatter at that gamma).
+
+| star | gamma | D crate | gap_X | eta | tau | gap_Y | star gap | Y |
+|---|---|---|---|---|---|---|---|---|
+| weak | 1 | -6.002202946080e-03 | 3.23e-13 | 9.2e-14 | 2.1e-13 | 4.13e-13 | 8.97e-14 | PASS |
+| weak | 10 | -2.645573595870e-05 | 2.66e-12 | 5.0e-12 | 2.3e-12 | 6.81e-13 | 1.98e-12 | PASS |
+| weak | 100 | -2.754126450538e-08 | 1.50e-11 | 2.4e-10 | 1.4e-10 | 4.57e-10 | 4.72e-10 | PASS |
+| a1.10 | 1 | -3.317766002714e-03 | 2.93e-12 | 1.3e-13 | 9.0e-14 | 6.86e-10 | 6.83e-10 | PASS |
+| a1.10 | 10 | -1.572108916247e-05 | 9.45e-12 | 3.7e-12 | 1.7e-12 | 2.31e-09 | 2.30e-09 | PASS |
+| a1.10 | 100 | -1.629535142152e-08 | 8.72e-10 | 8.9e-10 | 2.1e-09 | 3.30e-09 | 2.43e-09 | PASS |
+| a1.15 | 1 | -2.528598517427e-03 | 4.84e-14 | 2.6e-13 | 3.3e-13 | 8.03e-10 | 8.03e-10 | PASS |
+| a1.15 | 10 | -1.271866251419e-05 | 4.37e-12 | 2.7e-11 | 5.8e-12 | 3.20e-09 | 3.19e-09 | PASS |
+| a1.15 | 100 | -1.321223619688e-08 | 1.46e-09 | 1.1e-09 | 3.3e-10 | 3.08e-09 | 4.53e-09 | PASS |
+| a1.20 | 1 | -2.048621449013e-03 | 5.06e-13 | 3.8e-13 | 1.1e-12 | 1.87e-09 | 1.87e-09 | PASS |
+| a1.20 | 10 | -1.099640937501e-05 | 1.74e-11 | 3.5e-12 | 3.2e-11 | 9.35e-09 | 9.36e-09 | PASS |
+| a1.20 | 100 | -1.145361178760e-08 | 2.81e-09 | 6.9e-09 | 2.3e-09 | 8.75e-09 | 1.16e-08 | PASS |
+| a1.25 | 1 | -1.717646650240e-03 | 5.25e-13 | 6.5e-13 | 2.5e-13 | 1.41e-09 | 1.41e-09 | PASS |
+| a1.25 | 10 | -9.874342837374e-06 | 2.27e-11 | 6.4e-11 | 1.5e-11 | 1.04e-08 | 1.04e-08 | NAMED: star |
+| a1.25 | 100 | -1.031601039850e-08 | 1.77e-09 | 3.7e-09 | 8.2e-10 | 1.33e-08 | 1.15e-08 | NAMED: star |
+| a1.30 | 1 | -1.470628543023e-03 | 1.32e-12 | 7.0e-13 | 1.4e-12 | 1.88e-10 | 1.86e-10 | PASS |
+| a1.30 | 10 | -9.078623028185e-06 | 5.33e-11 | 5.8e-11 | 5.8e-11 | 3.14e-09 | 3.09e-09 | PASS |
+| a1.30 | 100 | -9.516472405451e-09 | 1.68e-09 | 1.4e-09 | 3.4e-09 | 6.19e-09 | 7.87e-09 | PASS |
+
+X passes by AGREE (gap_X <= 1e-8) on all 18 rows. On every compact row the star gap carries gap_Y; the evaluator gap is
+58 to 1.7e4 times smaller than the star gap at gamma = 1 and 10, and 2.8 to 6.5 times smaller at gamma = 100. Supporting
+run on alpha_0 = 1.25, the BVP star at tolerance 1e-11 (`scipy_t11.json`; 1e-12 does not build on any star):
+
+| gamma | gap_Y at T10 | gap_Y at 1e-11 |
+|---|---|---|
+| 1 | 1.41e-09 | 1.42e-09 |
+| 10 | 1.04e-08 | 1.04e-08 |
+| 100 | 1.33e-08 | 1.04e-08 |
+
+**STORED.** scipy's D on the T10 star of this run against `I6-mac/data/dcmp_a1.{10,20,30}.json` (D_T10): within 1e-8 on
+all nine (gamma = 100: 6.6e-10, 2.3e-9, 2.0e-9 on alpha_0 = 1.10, 1.20, 1.30; at gamma = 1 and 10, at most 8.4e-13 and
+3.1e-11).
+
+**Bit identity (B0, BI).** Binaries: the base 3a6fc452 rebuilt `--locked` (default and `lib_plane`) and the new build,
+hashes in `bins_sha256.txt`.
+
+| check | result |
+|---|---|
+| B0 (a) `star` pc, zc against `I196-mac/crate_star_steps.jsonl` | equal, 32 digits |
+| B0 (b) `starsteps rend=62`, 164 records | 0 differ |
+| B0 (c) `s3_steps.py`, six `--out` files against `I288-negative-mass-sprite2/s3_steps_out_final` | `cmp` rc 0 on 6 of 6 |
+| B0 (d) `jtablehash` of the six cases against `C1b_hash_bh_default_bh_libtable_new.log` | steps and hash equal on 6 of 6 |
+| B0 (e) the 22 checks of `taylor_polar.py` (G1 14 checks 3247 s, G2 6 checks 261 s, G3 2 checks 1476 s) | 22 passed, 0 failed; tokens against #288: G1 57 of 1097 differ (39 times, S2 1, V4 17), G2 0 of 240, G3 8 of 109 (L1's times) |
+| BI the 13 commands (`star` at three guesses, `starsteps`, `starcheck`, two `d`, six `jtablehash`), base against new | 13 of 13 equal after the time fields |
+| BI `s3_steps.py` on the new binary | `cmp` rc 0 on 6 of 6 |
+| BI the 22 checks on the new build (G1 3236 s, G2 281 s, G3 1449 s) | 22 passed, 0 failed; G1 against the base 37 tokens differ, all in the times of A2, A4, A5, A6 (the 0.2x s fields); R1, S2 and V4 0 differ; G3 only L1's times (8 tokens) |
+
+S2 and V4 differ from #288's stored tokens on the base build as well (B0), so the change did not cause those
+differences; their values were not examined further.
+
+**REACH, REACH3, REACH2** (amendments 1 and 2). REACH3, the double-double `star` solve with the star's arguments:
+
+| alpha_0 | exit | seconds | departure r | r_m + 1 |
+|---|---|---|---|---|
+| 1.10 | 101 | 44 | 46.17 | 34.30 |
+| 1.15 | 101 | 39 | 46.69 | 39.59 |
+| 1.20 | 101 | 39 | 47.06 | 44.30 |
+| 1.25 | 101 | 38 | 47.70 | 48.63 |
+| 1.30 | 101 | 37 | 48.41 | 52.69 |
+
+All stop with the 200000-step panic. The departure is before r_m + 1 on 1.25 and 1.30 (the declared limit, required of
+1.30) and past it on 1.10 to 1.20. REACH2, the double-double table from the quad-double pc, zc against the quad-double
+table (phi_0, r = 1 to floor(r_m + 1)):
+
+| alpha_0 | r_m + 1 | first r with gap > 1e-7 | largest gap | quad-double 1e-45 against 1e-50, largest gap |
+|---|---|---|---|---|
+| 1.10 | 34.30 | none | 2.35e-10 | 6.52e-29 |
+| 1.15 | 39.59 | 39 | 3.82e-07 | 1.18e-25 |
+| 1.20 | 44.30 | 39 | 1.16e-03 | 2.41e-22 |
+| 1.25 | 48.63 | 39 | 8.32e-01 | 7.66e-20 |
+| 1.30 | 52.69 | 39 | 4.96e+02 | 2.11e-17 |
+
+To r = 62 (`reach_r62`): quad-double 1e-45 against 1e-50 differs by 3.45e-10 on 1.30, 1.60e-09 on 1.25 and 2.62e-07 on
+1.10 (first radius above 1e-7: 62); the double-double table differs by 8.09e9 (1.30), 1.74e10 (1.25) and 9.44e11 (1.10,
+first radius above 1e-7: 38). Declared REACH: quad-double reaches r = 62 on all five (406 to 490 steps); the
+double-double `starsteps` run exits 0 on 1.10, 1.25 and 1.30 and 101 on 1.15 and 1.20 (r = 47.4, 47.9); FAIL on 1.30,
+which was required to stop.
+
+**Controls** (`stars/controls.log`; each must fire, and all do).
+
+| control | breaks | result |
+|---|---|---|
+| `mutate=zc1` | STAR | alpha_c/alpha_0 - 1 = 9.09e-02 (1.10) and 2.31e-01 (1.30) against 1e-7 |
+| `mutate=mext0` | X, Y, WEAK | gap_X and gap_Y 0.31 to 0.996 on the five stars at gamma = 1, 10, 100; 6.7e-03, 6.7e-02, 0.42 on the weak star; against 1e-8 |
+| the stored table of the neighbor star | STORED | largest gap 0.62 (1.10 against 1.20), 0.39 (1.20 against 1.30), 0.56 (1.30 against 1.10) against 1e-8 |
+| `anchor_step`, `anchor_root`, `late_off` | BRK, MISS | exit 101, no star, on all five |
+| `mutate=start_term` | B0 (a), (b); BI | `star` pc 3.86682473052039695664e-04 against the stored 3.86682473052039692307e-04; BI: all 13 commands differ |
+| `s3_steps.py --mutate=lib_last4` | B0 (c) | exit 1, "some case differs" |
+
+**Cost.** The commands of `commands.log` took 21,710 s (6.0 h) in all, from 23:25 to 02:40 UTC (3 h 15 min of wall); the
+design projected about 5 h of cpu and 3 h of wall. The pilot and the dev runs before the log are not counted.
+
+| part | seconds |
+|---|---|
+| B0 (22 checks, s3, hashes, controls) | 5716 |
+| BI (22 checks, s3, 13 commands, controls) | 6147 |
+| scipy X with eta and tau (six stars) | 3539 |
+| the six star solves | 2675 |
+| scipy Y (twelve runs: five stopped at once on a path error, seven completed, the weak star twice) | 1031 |
+| the two `zc1` solves | 1026 |
+| crate `d` (six) and its `mext0` control (six) | 448 |
+| MISS (15 runs) | 412 |
+| BVP tolerance 1e-11 and 1e-12 | 342 |
+| DD solves, DD tables and reach | 373 |
+
+### Found (reported, not fixed)
+
+1. **The design's REACH claim is wrong** (amendment 1): the double-double table commands do not stop at r = 48.7; they
+   exit 0 on three of the five stars with a table that is wrong from r = 39. A caller of `starlane=dd` on a thin-wall
+   star gets no error from `starsteps`, `starcheck` or `d`.
+2. **The star gap carries Y, and it is above 1e-8 on alpha_0 = 1.25** at gamma = 10 and 100 (named difference).
+   Tightening the BVP tolerance 10-fold on that star moves gap_Y only at gamma = 100 (1.33e-8 to 1.04e-8). M_ext/M(BVP)
+   - 1 is 5.3e-9 there and 1.9e-8 and 2.6e-8 on alpha_0 = 1.15 and 1.20, above the BVP's own tolerance of 1e-8 and below
+   the STAR bar. The star gap is also 1.16e-8 on alpha_0 = 1.20, gamma = 100, where gap_Y = 8.75e-9 passes. The cause of
+   the star gap is not identified.
+3. **BVP star at tolerance 1e-12 does not build** on any of the five stars: "The maximum number of mesh nodes is
+   exceeded" (`scipy_t12.log`).
+4. **Quad-double star tail.** `startol=1e-45` against 1e-50 differs in phi_0 by 3.45e-10 at r = 62 on alpha_0 = 1.30
+   (2.1e-17 at r_m + 1); the effect on D of the star's tail and of the secant stop (`ftol` = 50 eps_DD, the quad-double
+   F2 floor being about 1e-37) was not measured.
+5. **The weak-field star has no quad-double lane check**: its pc and zc are double-double accurate, a quad-double table
+   from them leaves the decaying solution.
+
+### Not run
+
+gamma = 300 and l = 3 of task 6; the J-table check of #192 on a compact star; stars other than #6's five; the BVP star
+at tolerance 1e-12; D with a different `startol` or `ftol`; a second root of c(P); a window below P_b (1 + 1e-12).
+
+### Recommended tasks (for the coordinator to file; none is filed)
+
+1. **gamma = 300 and l = 3 on the five stars, crate against scipy.** What: `d lane=dd l=2,3 gammas=300` and the X
+   comparison on each star; the cost of `d` at l = 3 is unknown (28 to 35 s at l = 2, three gamma). Why: the rest of
+   task 6 of `compact_polar.md`. Acceptance: gap_X <= 1e-8 or <= 3 max(eta, tau), per row; `mutate=mext0` fires. Depends
+   on: #355.
+2. **J-table check of #192 on alpha_0 = 1.30.** What: `jtablehash` and the scipy table comparison of #192 on the
+   quad-double star. Why: the other half of task 6. Acceptance: the stored #192 tolerance, with its control. Depends on:
+   #355.
+3. **Find the cause of the star gap.** What: scipy's BVP star at larger R, finer mesh and tolerance 1e-9 and 1e-10 on
+   alpha_0 = 1.20 and 1.25 against the crate's star in M_ext, alpha_c and D. Why: the star gap is 1.9e-10 to 1.2e-8 on
+   the compact rows and exceeds 1e-8 on alpha_0 = 1.25. Acceptance: M_ext/M(BVP) - 1 on 1.20 falls below 1e-9, or the
+   BVP's own scatter is shown to reach it; a planted M_ext shift of 1e-8 is seen. Depends on: #355.
+4. **Sensitivity of D to the star's tail and the secant stop.** What: `d` on alpha_0 = 1.30 with `startol=1e-50` and
+   `ftol=1e-35` against the defaults, gamma = 1, 10, 100. Why: Found 4. Acceptance: |dD/D| <= 1e-10 or a named
+   difference; `startol=1e-30` must move D (control). Depends on: #355.
+5. **Refuse a wrong double-double table.** What: make `starsteps`, `starcheck` and `d` with `starlane=dd` stop, or warn,
+   when the shot leaves the decaying solution without panicking (a check on the table's phi_0 decay). Why: Found 1.
+   Acceptance: exit non-zero on the five stars; B0 and BI unchanged on the weak star (bit for bit); `mutate=` hook shows
+   the check can fire. Depends on: #355.
