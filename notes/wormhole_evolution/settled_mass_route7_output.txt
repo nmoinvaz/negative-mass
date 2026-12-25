@@ -1,0 +1,234 @@
+settled_mass_route7.py analyze {'part': 'record', 'rn': '/home/sprite/out333/raw/I333-negative-mass-sprite1/runs_rn'}: numba 0.68.1, numpy 2.5.4, python 3.14.4, negative-mass-sprite1, mutation None, root /home/sprite/raw333/r (40 paths reassigned), 2026-12-24 19:28:43
+== part record: the route ('U1', 'U2', 'U3') from /home/sprite/out333/raw/I333-negative-mass-sprite1/runs; frozen file /home/sprite/out333/FROZEN.json (sha256 c45b52f6bbb430f2...)
+[pass] ORDER7: every file of the route's runs was written after FROZEN.json, ROUTE.json and DESIGN.md  (FROZEN.json 2026-12-24 18:59:00, ROUTE.json 2026-12-24 19:00:23; 90 files, earliest 2026-12-24 19:01:19, latest 2026-12-24 19:09:30)
+== Runs read from /home/sprite/out333/raw/I333-negative-mass-sprite1/runs (and runs_rep): 7 of 7 (point, h) complete
+[pass] CFG: settled_mass.CRIT (F1, K, W1, rcut, tol, dxp, dm) equal #41's declared chain, X = 28 for G, the ghost pulse (xc 3, w 0.5), and the (B, xc, w) stored in each run equal the declared one
+[pass] FAM0: route_family with the default normal pulse (B, 3.0, 0.5) returns what threshold.family returns (the pulses, symmetry flag and signs), bit for bit
+[pass] RUNS: every (point, h) has its pstar, chain and member output and reads without error
+
+== Planted cases
+    PMEM g1 0 h 0.01: err g1 4.4e-16, r_th 0.0e+00, m+- 4.1e-11
+    PMEM g1 0 h 0.005: err g1 1.1e-16, r_th 1.6e-10, m+- 4.1e-11
+    PMEM g1 0.012 h 0.01: err g1 2.6e-08, r_th 3.2e-13, m+- 2.6e-08
+    PMEM g1 0.012 h 0.005: err g1 8.4e-08, r_th 6.9e-10, m+- 8.8e-08
+    PMEM g1 0.048 h 0.01: err g1 5.8e-07, r_th 5.1e-12, m+- 6.7e-07
+    PMEM g1 0.048 h 0.005: err g1 1.4e-07, r_th 2.3e-09, m+- 1.5e-07
+    PMEM g1 0.075 h 0.01: err g1 1.4e-07, r_th 1.3e-11, m+- 1.9e-07
+    PMEM g1 0.075 h 0.005: err g1 2.3e-07, r_th 3.5e-09, m+- 2.8e-07
+[pass] PMEM: planted static members (gamma_1 = 0, 0.012, 0.048, 0.075, known r_th, s_th, end masses) as profile slices through slice_masses, fit_asym, the parabolic throat minimum and asym_masses, h = (0.01, 0.005)  (max error gamma_1 5.8e-07 (bar 1e-05), r_th 3.5e-09 (bar 1e-06), m_+- 6.7e-07 (bar 0.0001))
+[pass] PDEP: planted growing pair (odd part q0 e^{lambda t}, known crossing times of 1e-3, 1e-2, 1e-1) through departure_time  (max |t_dep - exact| 6.3e-06 (bar 2e-05))
+    PTD gamma_1 0.012 r_th 0.997 v -1.0e-03 h 0.01: t_dep 13.6070 (13.6070), gamma_1 0.011994 (0.011994), r_th 0.995953 (0.995948), rdot_th -4.877e-04 (-4.879e-04)
+    PTD gamma_1 0.012 r_th 0.997 v -1.0e-03 h 0.005: t_dep 13.6070 (13.6070), gamma_1 0.011994 (0.011994), r_th 0.995953 (0.995948), rdot_th -4.877e-04 (-4.879e-04)
+    PTD gamma_1 0.048 r_th 0.999 v +2.0e-04 h 0.01: t_dep 13.6070 (13.6070), gamma_1 0.047994 (0.047994), r_th 0.999225 (0.999214), rdot_th +1.633e-04 (+1.638e-04)
+    PTD gamma_1 0.048 r_th 0.999 v +2.0e-04 h 0.005: t_dep 13.6070 (13.6070), gamma_1 0.047994 (0.047994), r_th 0.999225 (0.999214), rdot_th +1.633e-04 (+1.638e-04)
+    PTD gamma_1 0.075 r_th 1.008 v +2.0e-03 h 0.01: t_dep 13.6070 (13.6070), gamma_1 0.074994 (0.074994), r_th 1.010134 (1.010113), rdot_th +1.140e-03 (+1.141e-03)
+    PTD gamma_1 0.075 r_th 1.008 v +2.0e-03 h 0.005: t_dep 13.6070 (13.6070), gamma_1 0.074994 (0.074994), r_th 1.010134 (1.010113), rdot_th +1.140e-03 (+1.141e-03)
+    PTD gamma_1 0.012 r_th 1.001 v +1.0e-03 h 0.01: t_dep 13.6070 (13.6070), gamma_1 0.011994 (0.011994), r_th 1.002073 (1.002058), rdot_th +5.973e-04 (+5.982e-04)
+    PTD gamma_1 0.012 r_th 1.001 v +1.0e-03 h 0.005: t_dep 13.6070 (13.6070), gamma_1 0.011994 (0.011994), r_th 1.002073 (1.002058), rdot_th +5.973e-04 (+5.982e-04)
+[pass] PTD: planted pairs (odd part, trajectories of the measured size, rows every 0.5 in t from the exact static member) through member_at and speed_at: departure time, gamma_1, r_th and rdot_th at departure  (max error t_dep 7.2e-06 (bar 2e-05), gamma_1 4.8e-10 (1e-05), r_th 2.1e-05 (5e-05), rdot_th 1.4e-06 (5e-06))
+[pass] PFIT: planted data that follow the frozen refit exactly (M = r_th (M_0 + a g + b g^2 + c rdot) on the fifteen real (gamma_1, r_th, rdot_th)) return (a, b, c) and zero errors through fit and loo; with W3 displaced by 1e-4 in M its leave-one-out error is the displacement (in y) and the explicit and the hat-matrix leave-one-out agree  (max |co - planted| 7.0e-15, max |loo| 5.6e-17; displaced point: loo y error 1.006407e-04, displacement 1.006407e-04; explicit vs hat-matrix 1.4e-17)
+[pass] PPRED4: planted data that follow the frozen refit exactly pass the P4 test (1e-12), and planted data with a x 1.05, or c x 0.8, fire it (bar 6e-5)  (max |M - predicted|: own 0.0e+00; a x 1.05 8.7e-04; c x 0.8 1.9e-04 (bar 6e-05))
+[pass] PSEP3: planted points at known separations from three planted route curves (B, W, C) through the separation test: informative or not as planted (far, on a curve, 2 % and 10 % beyond the last point, 3e-6 and 6e-6 against an h difference of 1e-6)  (far from all three: B=YW=YC=Y; on route W's curve: B=YW=nC=Y; 2 % beyond the last point, far: B=YW=YC=Y; 10 % beyond the last point, far: B=nW=nC=n; 3e-6 in r_th against an h difference of 1e-6: B=nW=nC=n; 6e-6 in r_th against an h difference of 1e-6: B=YW=YC=Y)
+[pass] PLEV: planted leverage: the function at the fitted points equals the hat-matrix diagonal (1e-9), at random rows the SVD form (1e-9 relative), L(s a) = s^2 L(a) (1e-12), and 'above the fitted maximum' is false at 0.9 and 1.0 and true at 1.1 times W3's row  (max |L - hat| 1.6e-15; |L - svd|/L 5.1e-15; scaling 5.8e-15; decisions at 0.9, 1.0, 1.1 [False, False, True])
+[pass] PBAND: the LEVB decision (every leverage <= 1.0 and the largest >= 0.40) on planted triples: (0.1, 0.2, 0.39) false, (0.1, 0.2, 0.41) true, (0.2, 0.5, 1.0) true, (0.2, 0.5, 1.01) false, (0.45, 0.2, 0.1) true  (5 planted cases)
+
+== The frozen refit (#295's raw README stage 1) against the refit recomputed from the stored fifteen points
+[FAIL] FRZ: the refit recomputed from the stored fifteen points equals the frozen (a, b, c) to 1e-9, M_0 = B = 0's plateau to 1e-6, and the largest leave-one-out and in-sample errors equal the frozen 7.90e-5 and 5.51e-5 to 1e-7  (15 points; max |co - frozen| 1.8e-08; |B = 0 plateau - M_0| 1.8e-07; max LOO 7.902e-05, max in-sample 5.510e-05)
+    recomputed (a, b, c) = +0.2296318934, +0.2834170230, +0.7657657244; frozen +0.2296318924, +0.2834170383, +0.7657657062
+
+== p*_h of each point: bisection to hi - lo <= 1e-14 (threshold.bisect on threshold.point, X = 28), the h of the job as passed
+    U1 (0.0407, 2.5, 0.25) h 0.01: p*_h 7.9864637650345696e-03, hi - lo 5.8e-15, 42 runs, stopped None
+    U1 (0.0407, 2.5, 0.25) h 0.005: p*_h 7.9689680981013221e-03, hi - lo 5.8e-15, 42 runs, stopped None
+    U2 (0.08452, 2.5, 0.25) h 0.01: p*_h 3.4656993225487528e-02, hi - lo 5.8e-15, 44 runs, stopped None
+    U2 (0.08452, 2.5, 0.25) h 0.005: p*_h 3.4640842287821577e-02, hi - lo 5.8e-15, 44 runs, stopped None
+    U3 (0.1105, 2.5, 0.25) h 0.01: p*_h 5.9209612536508943e-02, hi - lo 5.8e-15, 45 runs, stopped None
+    U3 (0.1105, 2.5, 0.25) h 0.005: p*_h 5.9194876273479892e-02, hi - lo 5.8e-15, 45 runs, stopped None
+    RX2 (0.1695, 4.0, 1.5) h 0.005: p*_h 8.3444599026901434e-03, hi - lo 5.8e-15, 42 runs, stopped None
+[pass] BR: bracket ends are collapse and expansion, the replayed bisection equals lo and hi, and either hi - lo <= 1e-14 or the bisection stopped by 'static through X' at hi - lo <= 2e-14; h passed as its float repr
+
+== Does the near-threshold run stall? Lifetime T at p*_h -/+ 1e-8 against 1e-6 (a stall adds about 4 per side)
+    U1 h 0.01: collapse side T 11.639 (1e-6) -> 15.493 (1e-8), +3.85; expansion side 16.355 -> 20.259, +3.90: stall
+    U1 h 0.005: collapse side T 11.540 (1e-6) -> 15.489 (1e-8), +3.95; expansion side 16.359 -> 20.255, +3.90: stall
+    U2 h 0.01: collapse side T 11.731 (1e-6) -> 15.783 (1e-8), +4.05; expansion side 16.285 -> 20.541, +4.26: stall
+    U2 h 0.005: collapse side T 11.727 (1e-6) -> 15.786 (1e-8), +4.06; expansion side 16.274 -> 20.538, +4.26: stall
+    U3 h 0.01: collapse side T 11.993 (1e-6) -> 16.179 (1e-8), +4.19; expansion side 17.048 -> 22.041, +4.99: stall
+    U3 h 0.005: collapse side T 11.939 (1e-6) -> 16.175 (1e-8), +4.24; expansion side 17.045 -> 22.044, +5.00: stall
+    RX2 h 0.005: collapse side T 11.437 (1e-6) -> 15.737 (1e-8), +4.30; expansion side 16.522 -> 20.382, +3.86: stall
+[pass] STL: each point stalls: collapse at p*_h - 1e-6 and 1e-8 and expansion at + 1e-6 and 1e-8, and T gains >= 2.0 per side from 1e-6 to 1e-8
+[pass] EVT: the chain's first trapped cell equals the pair's collapse-side one (same amplitude p*_h - 1e-8), fate collapse at p*_h - 1e-8 and expansion at p*_h + 1e-8
+
+== The chain (#41's, unchanged) at delta = 1e-8: limit, first law, settled value
+    U1 h 0.01: limit, F_end 1.557e+06, edge 196/480
+    U1 h 0.005: limit, F_end 1.564e+06, edge 389/960
+    U2 h 0.01: limit, F_end 1.551e+06, edge 201/480
+    U2 h 0.005: limit, F_end 1.568e+06, edge 400/960
+    U3 h 0.01: limit, F_end 1.555e+06, edge 204/480
+    U3 h 0.005: limit, F_end 1.57e+06, edge 406/960
+    RX2 h 0.005: limit, F_end 1.568e+06, edge 406/960
+[pass] RC5: every run ends at the declared limit (F = e^-f on the horizon, 786432 <= F_end < 1.57286e+06), horizon at least Nc/8 cells from the box edges, no gaps
+[pass] RC4: first law on the horizon, both fields: M(x+_b) - M(x+_a) = integral of (r^2/2) e^f r_- (phi0_+^2 - phi1_+^2), from the first trapped cell to F = 20  (bar 0.02; worst 1.3e-04)
+[pass] RC8: M_AH has settled at the limit: plateau mean over the last 1.0 differs from the previous 1.0 by <= 1e-4 and the mean horizon flux (both fields) over the last 0.5 is <= 1e-5  (plateau change +3.5e-07, +2.7e-06, -2.2e-06, +1.4e-07, +2.3e-06, +1.2e-06, +1.5e-06)
+[pass] RH: the settled value at two h: |plat(0.01) - plat(0.005)| (plateau mean over the last 1.0 of x+) <= 5e-5  (U1: 1.1e-05; U2: 1.1e-05; U3: 4.5e-06)
+
+== The member at departure (#225's slice_masses and fit_asym on the pair's mean profile; t_dep: the unstable mode's part reaches eps = 1e-3 of r_th) and the throat's speed there (#267's)
+    point  h       p*_h            t_dep    r_th      gamma_1   rdot_th     rms(fit)  M(plateau)
+    U1    0.01    7.9864637650e-03   13.341  0.998918  0.011924  -2.294e-04  4.2e-06  0.225445
+    U1    0.005   7.9689680981e-03   13.341  0.998918  0.011925  -2.294e-04  3.5e-06  0.225434
+    U2    0.01    3.4656993225e-02   13.551  1.005465  0.047944  +3.359e-04  1.4e-05  0.236284
+    U2    0.005   3.4640842288e-02   13.551  1.005468  0.047949  +3.363e-04  1.4e-05  0.236273
+    U3    0.01    5.9209612537e-02   13.756  1.020343  0.074927  +1.989e-03  1.5e-04  0.248371
+    U3    0.005   5.9194876273e-02   13.756  1.020351  0.074935  +1.990e-03  1.5e-04  0.248367
+    RX2   0.005   8.3444599027e-03   13.649  0.983798  0.047545  -2.733e-03  1.5e-04  0.228997
+[pass] TGT: gamma_1 at departure (h = 0.005) is within 3% of its target (0.012, 0.048, 0.075)  (U1: -6.2e-03; U2: -1.1e-03; U3: -8.7e-04)
+    HST U1: gamma_1 8.4e-05, r_th 2.0e-07, rdot_th 6.2e-08
+    HST U2: gamma_1 9.6e-05, r_th 2.9e-06, rdot_th 4.3e-07
+    HST U3: gamma_1 1.0e-04, r_th 7.6e-06, rdot_th 9.9e-07
+[FAIL] HST: the member at departure at the two h (0.01, 0.005) agrees to 1e-4 relative in gamma_1 and r_th, and to 2e-5 absolute in rdot_th (the issue's acceptance, as #283)
+[FAIL] FITQ: the member's fit of M(r) on the two sides has an rms residual of at most 1e-4 at the slices around departure (a static member describes the state there)
+
+== Leverage in the frozen fit's design and rdot_th against the fitted range (h = 0.005)
+    U1: gamma_1 0.011925, rdot_th -2.2935e-04: leverage 0.0508 (within the fitted maximum 0.3932, W3); rdot_th inside [-6.7e-04, +1.6e-03] (information)
+    U2: gamma_1 0.047949, rdot_th +3.3632e-04: leverage 0.1174 (within the fitted maximum 0.3932, W3); rdot_th inside [-6.7e-04, +1.6e-03] (information)
+    U3: gamma_1 0.074935, rdot_th +1.9897e-03: leverage 0.4991 (above the fitted maximum 0.3932, W3); rdot_th outside [-6.7e-04, +1.6e-03] (information)
+[pass] LEVB: at h = 0.005, in the frozen fit's design (gamma_1, gamma_1^2, rdot_th), every new member's leverage is at most 1.0 and the largest is at least 0.40 (the fitted maximum is 0.3932, W3)  (U1 0.0508, U2 0.1174, U3 0.4991)
+
+== Separation from the earlier routes at the same gamma_1 (h = 0.005; B = 0 anchors each curve; piecewise-linear and PCHIP, the smaller difference; gamma_1 up to 3 % beyond a curve's last point is extrapolated)
+    route B: gamma_1 0.00000, 0.00294, 0.01184, 0.04832, 0.07545; r_th 1.00000, 0.99945, 0.99836, 1.00288, 1.01588; rdot_th -3.26e-06, -9.69e-05, -3.03e-04, +6.50e-05, +1.59e-03
+    route W: gamma_1 0.00000, 0.01200, 0.04798, 0.07502; r_th 1.00000, 0.99496, 0.98918, 0.99363; rdot_th -3.26e-06, -5.05e-04, -6.65e-04, +4.99e-04
+    route C: gamma_1 0.00000, 0.01199, 0.04801, 0.07483; r_th 1.00000, 0.99962, 1.00632, 1.01937; rdot_th -3.26e-06, -3.89e-04, -2.92e-04, +9.95e-04
+    route N: gamma_1 0.00000, 0.01199, 0.04799, 0.07502; r_th 1.00000, 0.99746, 0.99872, 1.00854; rdot_th -3.26e-06, -4.35e-04, -4.18e-04, +8.65e-04
+    route X: gamma_1 0.00000, 0.01200, 0.04755, 0.07491; r_th 1.00000, 0.99369, 0.98380, 0.98397; rdot_th -3.26e-06, -1.13e-03, -2.73e-03, -2.44e-03
+    U1 against route B: gamma_1 0.01193 (beyond its last point by 0.0%); r_th - route: +5.52e-04 (linear), +5.62e-04 (PCHIP), its h difference 2.0e-07 -> ok; rdot_th - route: +7.24e-05, +7.32e-05, h difference 6.2e-08 -> ok: informative
+    U1 against route W: gamma_1 0.01193 (beyond its last point by 0.0%); r_th - route: +3.93e-03 (linear), +3.94e-03 (PCHIP), its h difference 2.0e-07 -> ok; rdot_th - route: +2.72e-04, +2.75e-04, h difference 6.2e-08 -> ok: informative
+    U1 against route C: gamma_1 0.01193 (beyond its last point by 0.0%); r_th - route: -7.07e-04 (linear), -7.05e-04 (PCHIP), its h difference 2.0e-07 -> ok; rdot_th - route: +1.57e-04, +1.59e-04, h difference 6.2e-08 -> ok: informative
+    U1 against route N: gamma_1 0.01193 (beyond its last point by 0.0%); r_th - route: +1.44e-03 (linear), +1.46e-03 (PCHIP), its h difference 2.0e-07 -> ok; rdot_th - route: +2.03e-04, +2.05e-04, h difference 6.2e-08 -> ok: informative
+    U1 against route X: gamma_1 0.01193 (beyond its last point by 0.0%); r_th - route: +5.19e-03 (linear), +5.20e-03 (PCHIP), its h difference 2.0e-07 -> ok; rdot_th - route: +8.94e-04, +8.96e-04, h difference 6.2e-08 -> ok: informative
+    U2 against route B: gamma_1 0.04795 (beyond its last point by 0.0%); r_th - route: +2.63e-03 (linear), +2.66e-03 (PCHIP), its h difference 2.9e-06 -> ok; rdot_th - route: +2.75e-04, +2.78e-04, h difference 4.3e-07 -> ok: informative
+    U2 against route W: gamma_1 0.04795 (beyond its last point by 0.0%); r_th - route: +1.63e-02 (linear), +1.63e-02 (PCHIP), its h difference 2.9e-06 -> ok; rdot_th - route: +1.00e-03, +1.00e-03, h difference 4.3e-07 -> ok: informative
+    U2 against route C: gamma_1 0.04795 (beyond its last point by 0.0%); r_th - route: -8.43e-04 (linear), -8.38e-04 (PCHIP), its h difference 2.9e-06 -> ok; rdot_th - route: +6.28e-04, +6.28e-04, h difference 4.3e-07 -> ok: informative
+    U2 against route N: gamma_1 0.04795 (beyond its last point by 0.0%); r_th - route: +6.75e-03 (linear), +6.75e-03 (PCHIP), its h difference 2.9e-06 -> ok; rdot_th - route: +7.54e-04, +7.54e-04, h difference 4.3e-07 -> ok: informative
+    U2 against route X: gamma_1 0.04795 (beyond its last point by 0.0%); r_th - route: +2.17e-02 (linear), +2.17e-02 (PCHIP), its h difference 2.9e-06 -> ok; rdot_th - route: +3.06e-03, +3.07e-03, h difference 4.3e-07 -> ok: informative
+    U3 against route B: gamma_1 0.07493 (beyond its last point by 0.0%); r_th - route: +4.71e-03 (linear), +4.79e-03 (PCHIP), its h difference 7.8e-06 -> ok; rdot_th - route: +4.24e-04, +4.34e-04, h difference 9.9e-07 -> ok: informative
+    U3 against route W: gamma_1 0.07493 (beyond its last point by 0.0%); r_th - route: +2.67e-02 (linear), +2.67e-02 (PCHIP), its h difference 7.8e-06 -> ok; rdot_th - route: +1.49e-03, +1.50e-03, h difference 9.9e-07 -> ok: informative
+    U3 against route C: gamma_1 0.07493 (beyond its last point by 0.1%); r_th - route: +9.35e-04 (linear), +9.22e-04 (PCHIP), its h difference 7.8e-06 -> ok; rdot_th - route: +9.90e-04, +9.88e-04, h difference 9.9e-07 -> ok: informative
+    U3 against route N: gamma_1 0.07493 (beyond its last point by 0.0%); r_th - route: +1.18e-02 (linear), +1.19e-02 (PCHIP), its h difference 7.8e-06 -> ok; rdot_th - route: +1.13e-03, +1.13e-03, h difference 9.9e-07 -> ok: informative
+    U3 against route X: gamma_1 0.07493 (beyond its last point by 0.0%); r_th - route: +3.64e-02 (linear), +3.64e-02 (PCHIP), its h difference 7.8e-06 -> ok; rdot_th - route: +4.43e-03, +4.43e-03, h difference 9.9e-07 -> ok: informative
+[pass] SEPW: the new members' r_th or rdot_th at departure differs from route W (#283)'s at the same gamma_1 by more than 5 times its own h difference, all three points
+[pass] SEPC: the new members' r_th or rdot_th at departure differs from route C (#283)'s at the same gamma_1 by more than 5 times its own h difference, all three points
+[pass] SEPB: the new members' r_th or rdot_th at departure differs from family B (#266)'s at the same gamma_1 by more than 5 times its own h difference, all three points
+[pass] SEPN: the new members' r_th or rdot_th at departure differs from route N (#295)'s at the same gamma_1 by more than 5 times its own h difference, all three points
+[pass] SEPX: the new members' r_th or rdot_th at departure differs from route X (#305)'s at the same gamma_1 by more than 5 times its own h difference, all three points
+
+== The frozen refit on the new members: M - predicted, h = 0.005 (gating), with the leverage, the static fit's rms and rdot_th beside each residual
+    P4: M = r_th (M_0 + a g + b g^2 + c rdot_th), M_0 = 0.223086, (a, b, c) = (0.2296318924, 0.2834170383, 0.7657657062), frozen in #295 before any run of its third route, and before this issue
+    point   leverage  M(plateau)   P4 predicted  M - P4      rms(fit)  rdot_th     | comparison, gates nothing: M - P3 (#267's)   M - P2' (refit without the speed)
+    U1      0.0508   0.225434   0.225445      -1.14e-05   3.49e-06  -2.294e-04  | -1.02e-05                -8.89e-05
+    U2      0.1174   0.236273   0.236291      -1.77e-05   1.44e-05  +3.363e-04  | -1.60e-05                +1.07e-04
+    U3      0.4991   0.248367   0.248362      +5.01e-06   1.46e-04  +1.990e-03  | +3.98e-06                +7.17e-04
+[pass] P4: the frozen refit predicts the settled mass at every new member within 6e-5 (h = 0.005; coefficients frozen in #295's raw README before any run of its third route, and before this issue)  (3 points; max |M - predicted| 1.8e-05 (bar 6e-05); U1 -1.1e-05 (leverage 0.05, rms 3.5e-06), U2 -1.8e-05 (leverage 0.12, rms 1.4e-05), U3 +5.0e-06 (leverage 0.50, rms 1.5e-04))
+[pass] P4-ph: POST HOC, gates nothing: the frozen (a, b, c) at h = 0.01 with M_0(0.01) = 0.223095 (the coefficients were fitted at h = 0.005)  (U1 -9.1e-06, U2 -1.4e-05, U3 +5.1e-06)
+
+== Reproduction of #305's X2 at h = 0.005 from its stored bracket, bit for bit (stored runs of #305 read only)
+[FAIL] REP5: #305's X2 at h = 0.005 reproduces #305's stored run bit for bit: p*_h, the chain's series, the locus, the member rows (all but the wall time), the plateau, and (gamma_1, r_th, rdot_th, t_dep)  (p*_h equal False, series False, locus False, member rows False; dM +7.9e-08, d(gamma_1, r_th, rdot_th, t_dep) +5.3e-10, -5.4e-09, +8.5e-09, +3.8e-06)
+
+(#313's post hoc blocks, which label the route 'Y', are cut here; this driver's post hoc blocks follow)
+
+== The members at both departures (#296's `read`: #266's member_at on the pair's mean profile at eps, #267's speed_at there), h = 0.005
+[pass] RUNS7: every new member reads at both eps, with finite (t_dep, gamma_1, r_th, rdot_th, M)
+    U1: eps 1e-3: gamma_1 0.011925 r_th 0.998918 rdot_th -2.2935e-04 t_dep 13.341 | eps 1e-2: gamma_1 0.011923 r_th 0.998425 rdot_th -4.7003e-04 t_dep 15.298 | M 0.225434
+    U2: eps 1e-3: gamma_1 0.047949 r_th 1.005468 rdot_th +3.3632e-04 t_dep 13.551 | eps 1e-2: gamma_1 0.047819 r_th 1.006363 rdot_th +3.6039e-04 t_dep 15.562 | M 0.236273
+    U3: eps 1e-3: gamma_1 0.074935 r_th 1.020351 rdot_th +1.9897e-03 t_dep 13.756 | eps 1e-2: gamma_1 0.074398 r_th 1.024762 rdot_th +2.2175e-03 t_dep 15.836 | M 0.248367
+[pass] FRZ7: FROZEN.json: V3 equals I317-mac/frozen_v3.json bit for bit; V3X, and the fit recomputed now from the stored runs (1e-9, offsets 1e-12); ALL24, ALL23 equal #343's code recomputed (1e-9); P15 equals #295's constants; the sha256 of the triples' inputs, the design file and its rule text  (all equal)
+[pass] REP17: V3X's coefficients, in-sample and leave-one-out maxima equal #317's printed seventeen-point line (post hoc 3) and the issue's (0.2292, 0.1480, 0.5276) to half a unit of the last printed digit  (printed ['+0.2292', '+0.1480', '+0.5276'])
+[pass] REP317: the frozen V3 coefficients and its in-sample and leave-one-out maxima equal #317's printed line to half a unit of the last printed digit  (equal)
+[pass] REP343: the frozen ALL24 and ALL23 triples, their in-sample and leave-one-out maxima, equal #343's printed REF rows to half a unit of the last printed digit  (equal)
+[pass] RDREF: the member reader used for the new route (#296's `read`) returns #343's REF reading (#323's `ref_read`) and plateau M bit for bit at eps = 1e-3 for all 24 stored members  (24 equal)
+    (information, not a check) V3 recomputed on this machine from the stored runs against I317's frozen file: max |coefficient difference| 1.3e-07
+[pass] CFG7: the frozen file is #333's (bar 6e-5, M_0 = 0.223086, h = 0.005, V3 over the fourteen, V3X over the seventeen, triples over 24, 23, 15, ALL23 = ALL24 less e12) and the route read is its route  (route 2.5, 0.25, B [0.0407, 0.08452, 0.1105])
+
+== Planted cases of this driver (the frozen file's coefficients through the analysis's prediction function; the stored Y members' readings)
+[pass] PPRED: #314's planted data (15 members following P4 exactly, an X-like row, a point displaced by 1e-4) through this code: coefficients return to 1e-9, the X-like row is predicted to 1e-12, with c x 0.8 it misses by more than 6e-5, the leave-one-out error of the displaced point is within 3e-5 of 1e-4  (coefficients 5.2e-15; planted miss 0.0e+00; with c x 0.8 4.09e-04; displaced point's LOO error 1.00e-04)
+[pass] PL7_EXACT: planted members that follow each of the five predictors' forms exactly (V3, V3X with B = 0's offsets in their readings): M - predicted <= 1e-12 through the analysis's prediction function  (V3X 0.0e+00, V3 0.0e+00, ALL24 2.8e-17, ALL23 2.8e-17, P15 2.8e-17)
+[pass] PL7_A: the same with a x 1.05 in the test members' M fires (bar 6e-5), all five predictors  (V3X 8.6e-04, V3 8.6e-04, ALL24 8.7e-04, ALL23 8.6e-04, P15 8.7e-04)
+[pass] PL7_C: the same with c x 0.8 in the test members' M fires (bar 6e-5), all five predictors  (V3X 1.1e-04, V3 1.1e-04, ALL24 1.7e-04, ALL23 1.7e-04, P15 1.8e-04)
+[pass] PL7_OFF: V3, V3X: a second-order part 1.5 times B = 0's in the test members' readings fires (bar 6e-5)  (1.1e-04)
+[pass] PL7_MISS: a planted route whose members miss V3X by +1.2e-4, -9.0e-5, +3.0e-5 returns those misses to 1e-12 and is judged missed, missed, held; misses of +-5.99e-5 are held and +-6.01e-5 are missed  (recovered to 9.0e-18; verdicts ['missed', 'missed', 'held']; edges ok)
+[pass] PLEV7: the leverage function in the seventeen-point design equals the hat-matrix diagonal (SVD) to 1e-9 and sums to 3 (the parameters) over the seventeen training members to 1e-9  (max difference 9.4e-16, |sum - 3| 0.0e+00, sum 3.000000000, max 0.581)
+[pass] PBAND7: the LEV7 decision (the largest leverage in [1.0, 2.2]) on planted triples: (0.2, 0.5, 0.99) false, (0.2, 0.5, 1.0) true, (0.2, 0.5, 2.2) true, (0.2, 0.5, 2.21) false, (1.5, 0.1, 0.1) true  (5 planted cases)
+
+== The frozen predictions of U1, U2, U3 (h = 0.005, M_0 = 0.223086, bar 6e-05; M - predicted)
+    leverage, fourteen-point design (training max 0.415): U1 0.054, U2 0.145, U3 0.545; seventeen-point design (training max 0.581): U1 0.045, U2 0.129, U3 0.386
+    V3X    (a, b, c) = +0.229209, +0.148034, +0.527588 at eps 0.01, B = 0 subtracted: U1 -5.62e-06 (held), U2 +1.50e-07 (held), U3 +3.40e-05 (held); max 3.397e-05
+    V3     (a, b, c) = +0.229606, +0.131549, +0.558734 at eps 0.01, B = 0 subtracted: U1 -3.47e-06 (held), U2 -2.48e-06 (held), U3 +1.61e-05 (held); max 1.608e-05
+    ALL24  (a, b, c) = +0.229170, +0.297983, +0.715650 at eps 0.001: U1 -1.95e-05 (held), U2 -1.22e-05 (held), U3 +5.86e-05 (held); max 5.862e-05
+    ALL23  (a, b, c) = +0.228490, +0.307208, +0.708696 at eps 0.001: U1 -1.43e-05 (held), U2 +1.62e-06 (held), U3 +7.19e-05 (missed); max 7.186e-05
+    P15    (a, b, c) = +0.229632, +0.283417, +0.765766 at eps 0.001: U1 -1.14e-05 (held), U2 -1.77e-05 (held), U3 +5.01e-06 (held); max 1.772e-05
+    member  L14    L17    gamma_1    r_th'(1e-2) rdot_th'(1e-2) rdot_th(1e-3) rms(fit)  M          | predicted:       V3X        V3     ALL24     ALL23       P15
+    U1      0.054  0.045  0.011925  0.998566    -1.4606e-04     -2.2935e-04   3.49e-06  0.225434   | 0.225439  0.225437  0.225453  0.225448  0.225445
+    U2      0.145  0.129  0.047949  1.006504    +6.8436e-04     +3.3632e-04   1.44e-05  0.236273   | 0.236273  0.236275  0.236285  0.236271  0.236291
+    U3      0.545  0.386  0.074935  1.024903    +2.5415e-03     +1.9897e-03   1.46e-04  0.248367   | 0.248333  0.248351  0.248308  0.248295  0.248362
+[pass] PV3X: V3X (eps 1e-2, 17 members) frozen before the route was run predicts every new member within 6e-05 (h = 0.005)  (max |M - predicted| 3.40e-05 (bar 6e-05); U1 -5.62e-06 (leverage 14 0.05, 17 0.04, rdot_th' -1.5e-04), U2 +1.50e-07 (leverage 14 0.14, 17 0.13, rdot_th' +6.8e-04), U3 +3.40e-05 (leverage 14 0.55, 17 0.39, rdot_th' +2.5e-03))
+[pass] PV3: V3 (eps 1e-2, 14 members) frozen before the route was run predicts every new member within 6e-05 (h = 0.005)  (max |M - predicted| 1.61e-05 (bar 6e-05); U1 -3.47e-06 (leverage 14 0.05, 17 0.04, rdot_th' -1.5e-04), U2 -2.48e-06 (leverage 14 0.14, 17 0.13, rdot_th' +6.8e-04), U3 +1.61e-05 (leverage 14 0.55, 17 0.39, rdot_th' +2.5e-03))
+[pass] PA24: ALL, 24 members (eps 1e-3) frozen before the route was run predicts every new member within 6e-05 (h = 0.005)  (max |M - predicted| 5.86e-05 (bar 6e-05); U1 -1.95e-05 (leverage 14 0.05, 17 0.04, rdot_th' -1.5e-04), U2 -1.22e-05 (leverage 14 0.14, 17 0.13, rdot_th' +6.8e-04), U3 +5.86e-05 (leverage 14 0.55, 17 0.39, rdot_th' +2.5e-03))
+[FAIL] PN23: ALL without e12, 23 members (eps 1e-3) frozen before the route was run predicts every new member within 6e-05 (h = 0.005)  (max |M - predicted| 7.19e-05 (bar 6e-05); U1 -1.43e-05 (leverage 14 0.05, 17 0.04, rdot_th' -1.5e-04), U2 +1.62e-06 (leverage 14 0.14, 17 0.13, rdot_th' +6.8e-04), U3 +7.19e-05 (leverage 14 0.55, 17 0.39, rdot_th' +2.5e-03))
+[pass] P15: the fifteen's P4 (eps 1e-3) frozen before the route was run predicts every new member within 6e-05 (h = 0.005)  (max |M - predicted| 1.77e-05 (bar 6e-05); U1 -1.14e-05 (leverage 14 0.05, 17 0.04, rdot_th' -1.5e-04), U2 -1.77e-05 (leverage 14 0.14, 17 0.13, rdot_th' +6.8e-04), U3 +5.01e-06 (leverage 14 0.55, 17 0.39, rdot_th' +2.5e-03))
+[FAIL] LEV7: at h = 0.005, in the seventeen-point design, the largest new member's leverage is in [1.0, 2.2]  (U1 0.0446, U2 0.1295, U3 0.3863)
+[pass] CONS7: this driver's readings at eps = 1e-3 and plateau M equal #313's derived ones (the chain's `derive`), and the fifteen's triple gives #313's M - P4, to 1e-12 (two code paths on the same runs)  (equal)
+    SEP7-Y U1: r_th - route -8.39e-04/-8.38e-04 (h diff 2.0e-07), rdot_th - route +3.90e-04/+3.91e-04 (h diff 6.2e-08): informative
+    SEP7-Y U2: r_th - route +3.83e-04/+3.85e-04 (h diff 2.9e-06), rdot_th - route +1.52e-03/+1.52e-03 (h diff 4.3e-07): informative
+    SEP7-Y U3: r_th - route +5.14e-03/+5.08e-03 (h diff 7.8e-06), rdot_th - route +2.38e-03/+2.37e-03 (h diff 9.9e-07): informative
+[pass] SEP7Y: the new members' r_th or rdot_th at departure differs from route Y's (stored, I313-mac) at the same gamma_1 by more than 5 times its own h difference, all three points
+    SEP7-Z342 U1: r_th - route +2.32e-03/+2.33e-03 (h diff 2.0e-07), rdot_th - route +4.16e-04/+4.18e-04 (h diff 6.2e-08): informative
+    SEP7-Z342 U2: r_th - route +1.09e-02/+1.09e-02 (h diff 2.9e-06), rdot_th - route +1.51e-03/+1.51e-03 (h diff 4.3e-07): informative
+    SEP7-Z342 U3: r_th - route +1.95e-02/+1.95e-02 (h diff 7.8e-06), rdot_th - route +2.25e-03/+2.25e-03 (h diff 9.9e-07): informative
+[pass] SEP7Z: the new members' r_th or rdot_th at departure differs from route Z342's (stored, I342-mac) at the same gamma_1 by more than 5 times its own h difference, all three points
+    SEP7-S320 U1: r_th - route +7.15e-04/+7.22e-04 (h diff 2.0e-07), rdot_th - route +6.44e-04/+6.45e-04 (h diff 6.2e-08): informative
+    SEP7-S320 U2: r_th - route +6.50e-03/+6.52e-03 (h diff 2.9e-06), rdot_th - route +2.37e-03/+2.37e-03 (h diff 4.3e-07): informative
+    SEP7-S320 U3: r_th - route +1.48e-02/+1.48e-02 (h diff 7.8e-06), rdot_th - route +3.54e-03/+3.54e-03 (h diff 9.9e-07): informative
+[pass] SEP7S: the new members' r_th or rdot_th at departure differs from route S320's (stored, I320-win) at the same gamma_1 by more than 5 times its own h difference, all three points
+
+== Post hoc (gates nothing): the five predictors' residuals M - predicted at every stored member outside the fits of all five (N, Y and the routes of #342, #320) and at X (in V3X's fit), and the new route
+    member    L14     L17   rdot_th'    |        V3X         V3      ALL24      ALL23        P15
+    N1         0.070  0.047 -2.814e-04 | -6.280e-06 +7.323e-08 -1.878e-05 -1.498e-05 -4.766e-07
+    N2         0.189  0.108 +1.890e-04 | -1.495e-05 -2.122e-06 -3.442e-05 -2.596e-05 -2.153e-06
+    N3         0.328  0.257 +1.806e-03 | -7.460e-06 -1.788e-06 -2.791e-06 +2.348e-06 +1.211e-06
+    X1         0.294  0.084 -7.418e-04 | +1.291e-05 +3.346e-05 +3.714e-05 +3.611e-05 +9.001e-05
+    X2         2.201  0.388 -1.328e-03 | +1.450e-05 +7.317e-05 +6.729e-05 +5.988e-05 +2.128e-04
+    X3         3.502  0.581 -3.296e-04 | +6.534e-06 +7.733e-05 +3.131e-05 +1.380e-05 +1.980e-04
+    Y1         0.099  0.051 -3.889e-04 | -6.493e-06 +3.218e-06 +9.982e-07 +3.491e-06 +2.869e-05
+    Y2         0.498  0.137 -2.672e-04 | -3.294e-05 -5.801e-06 -1.822e-05 -1.505e-05 +5.281e-05
+    Y3         0.777  0.237 +1.008e-03 | -5.970e-05 -3.022e-05 -4.918e-05 -5.252e-05 +1.834e-05
+    Z342_1     0.110  0.053 -4.200e-04 | -1.986e-06 +8.657e-06 -2.617e-06 -3.138e-07 +2.637e-05
+    Z342_2     0.530  0.141 -2.992e-04 | -1.331e-05 +1.456e-05 -1.776e-05 -1.458e-05 +5.223e-05
+    Z342_3     0.760  0.248 +1.087e-03 | -1.833e-05 +9.615e-06 -1.511e-05 -1.778e-05 +4.504e-05
+    S320_1     0.167  0.062 -5.461e-04 | +1.685e-06 +1.626e-05 +3.852e-05 +3.924e-05 +7.893e-05
+    S320_2     1.169  0.228 -7.807e-04 | -1.628e-05 +2.688e-05 +1.341e-04 +1.314e-04 +2.470e-04
+    S320_3     1.935  0.376 +3.457e-04 | -4.712e-05 +4.796e-06 +1.349e-04 +1.232e-04 +2.607e-04
+    U1         0.054  0.045 -1.461e-04 | -5.624e-06 -3.469e-06 -1.948e-05 -1.429e-05 -1.143e-05
+    U2         0.145  0.129 +6.844e-04 | +1.500e-07 -2.475e-06 -1.218e-05 +1.622e-06 -1.772e-05
+    U3         0.545  0.386 +2.541e-03 | +3.397e-05 +1.608e-05 +5.862e-05 +7.186e-05 +5.012e-06
+    largest |residual| by route: N V3X 1.50e-05, V3 2.12e-06, ALL24 3.44e-05, ALL23 2.60e-05, P15 2.15e-06; X V3X 1.45e-05, V3 7.73e-05, ALL24 6.73e-05, ALL23 5.99e-05, P15 2.13e-04; Y V3X 5.97e-05, V3 3.02e-05, ALL24 4.92e-05, ALL23 5.25e-05, P15 5.28e-05; Z342 V3X 1.83e-05, V3 1.46e-05, ALL24 1.78e-05, ALL23 1.78e-05, P15 5.22e-05; S320 V3X 4.71e-05, V3 2.69e-05, ALL24 1.35e-04, ALL23 1.31e-04, P15 2.61e-04; U V3X 3.40e-05, V3 1.61e-05, ALL24 5.86e-05, ALL23 7.19e-05, P15 1.77e-05
+    Spearman of |residual| with the seventeen-point leverage over these members: V3X +0.59, V3 +0.48, ALL24 +0.42, ALL23 +0.39, P15 +0.38
+
+== Post hoc (gates nothing): the five predictors at h = 0.01 (M_0(0.01); coefficients fitted at h = 0.005)
+    V3X   : U1 -2.84e-06, U2 +4.73e-06, U3 +3.40e-05; against h = 0.005: U1 -5.62e-06, U2 +1.50e-07, U3 +3.40e-05
+    V3    : U1 -6.72e-07, U2 +2.15e-06, U3 +1.62e-05; against h = 0.005: U1 -3.47e-06, U2 -2.48e-06, U3 +1.61e-05
+    ALL24 : U1 -1.71e-05, U2 -8.42e-06, U3 +5.87e-05; against h = 0.005: U1 -1.95e-05, U2 -1.22e-05, U3 +5.86e-05
+    ALL23 : U1 -1.19e-05, U2 +5.38e-06, U3 +7.20e-05; against h = 0.005: U1 -1.43e-05, U2 +1.62e-06, U3 +7.19e-05
+    P15   : U1 -9.06e-06, U2 -1.39e-05, U3 +5.14e-06; against h = 0.005: U1 -1.14e-05, U2 -1.77e-05, U3 +5.01e-06
+    M(0.005) - M(0.01): U1 -1.10e-05, U2 -1.06e-05, U3 -4.47e-06
+
+== Post hoc (gates nothing): V3's procedure refitted including the new members (descriptions on points that include the tested ones), eps = 1e-2
+    14 + X + new (20): (a, b, c) = +0.2291, +0.1495, +0.5306; in-sample max 3.05e-05, leave-one-out max 3.79e-05; in-sample at the new members: U1 -4.37e-06, U2 -1.14e-06, U3 +2.44e-05
+    14 + X + Y + new (23): (a, b, c) = +0.2293, +0.1446, +0.5351; in-sample max 5.21e-05, leave-one-out max 6.30e-05; in-sample at the new members: U1 -4.63e-06, U2 +4.94e-07, U3 +3.01e-05
+
+== Post hoc (gates nothing): where the leverage reaches 1.0 in the two designs: at each gamma_1 the rdot_th' (B = 0's offset subtracted) outside which L > 1 (L = a^T G a, a = (gamma_1, gamma_1^2, rdot_th'))
+    fourteen-point: gamma_1 0.012: L > 1 outside [-1.36e-03, +1.11e-03]; gamma_1 0.048: L > 1 outside [-6.73e-04, +1.70e-03]; gamma_1 0.075: L > 1 outside [+9.37e-04, +3.01e-03]; gamma_1 0.100: L > 1 at every rdot_th'; gamma_1 0.120: L > 1 at every rdot_th'
+    seventeen-point: gamma_1 0.012: L > 1 outside [-3.05e-03, +2.73e-03]; gamma_1 0.048: L > 1 outside [-2.55e-03, +3.05e-03]; gamma_1 0.075: L > 1 outside [-1.13e-03, +3.99e-03]; gamma_1 0.100: L > 1 at every rdot_th'; gamma_1 0.120: L > 1 at every rdot_th'
+
+== Post hoc (gates nothing): a second roundoff realization of the new members at h = 0.005 (p*_h bisected from another bracket, 0.98 to 1.02 of the record's p*_h), /home/sprite/out333/raw/I333-negative-mass-sprite1/runs_rn
+    U1: p*_h difference -7.9e-14; M(rn) - M +4.3e-07; M - predicted (change): V3X -5.15e-06 (+4.8e-07); V3 -2.99e-06 (+4.8e-07); ALL24 -1.90e-05 (+4.4e-07); ALL23 -1.39e-05 (+4.4e-07); P15 -1.10e-05 (+4.4e-07)
+    U2: p*_h difference +2.5e-15; M(rn) - M +5.5e-07; M - predicted (change): V3X +6.51e-07 (+5.0e-07); V3 -1.98e-06 (+5.0e-07); ALL24 -1.16e-05 (+5.5e-07); ALL23 +2.17e-06 (+5.5e-07); P15 -1.72e-05 (+5.5e-07)
+    U3: p*_h difference +3.0e-14; M(rn) - M -9.3e-08; M - predicted (change): V3X +3.38e-05 (-1.3e-07); V3 +1.59e-05 (-1.4e-07); ALL24 +5.85e-05 (-1.0e-07); ALL23 +7.18e-05 (-1.0e-07); P15 +4.91e-06 (-1.0e-07)
+
+57 checks (1 post hoc, gating nothing), 6 gating checks failed, 0 post hoc checks failed; 53 s
