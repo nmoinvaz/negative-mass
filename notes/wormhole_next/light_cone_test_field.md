@@ -184,11 +184,17 @@ At F ≠ 0 the oscillation shifts Λ by ⟨F²⟩ and the zero set is not s = �
 
 ## Reproduce
 
-From this directory, about 10 minutes on one core with sympy 1.14.0, mpmath 1.3.0 and numpy 2.5.4 (the recorded run took
-583 s with a second job running and other load on the machine, 514 s in the earlier run; parts A and F take about 15 s together, part N 20 to 27 s and
-part D the rest):
+From this directory, about 10 minutes on one core with sympy 1.14.0, mpmath 1.3.0 and numpy 2.5.4. The recorded run took
+583 s with a second job running and other load on the machine, and the earlier run 514 s. Parts A and F take about 15 s
+together and part N 20 to 27 s. Part D takes the rest:
 
     nice -n 10 python3 light_cone_test_field.py > light_cone_test_field_output.txt
 
 The script exits 0 when every check passes and 1 when one fails. Parts are selected with `--parts=A,F,N,D`, a mutation
 with `--mutate=NAME`, and the h⁴ expansion stops after `--stop` seconds (default 1200) and records the step reached.
+
+## Raw output
+
+[negative-mass-raw](https://github.com/nmoinvaz/negative-mass-raw), folder `I363-dh170/`, commit f8073874: the
+recorded run (`ls_output.txt`), one output per mutation (`ls_mut_<name>.txt`), the declarations written before each run
+(`README.md`), the Stage 1 reproduction and the graph of C(n, s) at n = 18.5 (`c_scan_n18p5.svg`).
