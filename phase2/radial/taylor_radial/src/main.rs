@@ -1,5 +1,6 @@
 //! taylor_radial: the radial boson-star modes and the phantom family by Taylor integration (negative-mass #194).
 //! Usage: taylor_radial <cmd> key=value ...   (see ../../taylor_radial.py for the calls it makes)
+mod arcplant;
 mod bvp;
 mod checks;
 mod ckpt;
@@ -8,6 +9,7 @@ mod eigen;
 mod end;
 mod family;
 mod linalg;
+mod logp;
 mod model;
 mod mutate;
 mod num;
@@ -325,7 +327,7 @@ fn row_handler(cfg: &bvp::StarCfg, modes: &[f64], zvar: &[f64], ungated: bool, g
         "{{\"cmd\":\"row\",\"alpha_c\":{},\"omega\":\"{}\",\"N\":\"{}\",\"M\":\"{}\",\"k\":{:e},\"max2mr\":{:.6},\"rs\":{:.4},\"nodes\":{},\"r_t\":{:.2},\"fnorm\":{:e}}}",
         r.alpha_c,
         r.info.omega.sci(30),
-        r.n.sci(30),
+        if mutate::on("arcrows_skew") { (r.n * DD::from_f64(1.0 + 1e-6)).sci(30) } else { r.n.sci(30) },
         r.info.mass.sci(30),
         r.info.k.to_f64(),
         mx,
@@ -442,8 +444,7 @@ fn cmd_arc(a: &Args) {
     use multidouble::dd::DD as D;
     let eps = a.f("eps", -1.0);
     let omega0 = D::from_f64(a.f("omega", 0.7603));
-    let mut cfg = bvp::StarCfg::new(eps);
-    cfg.dmax = a.f("dmax", 8.0);
+    let cfg = end::cfg_args(a, eps);
     let t0 = std::time::Instant::now();
     let sol = bvp::solve(&cfg, omega0, false).unwrap();
     let mut info = sol.info();
@@ -469,7 +470,7 @@ fn cmd_arc(a: &Args) {
     let ungated = a.u("ungated", 0) > 0;
     let (gate, grid_lo, alt) = (a.s("gate", "") == "star", a.u("grid_lo", 0) > 0, a.u("alt", 0) > 0);
     let mut on_row = |r: &cont::FamRow| row_handler(&cfg2, &modes, &zvar, ungated, gate, grid_lo, alt, r);
-    let res = cont::follow_family(&cfg, &info, &targets, alpha_stop, a.u("chunk", 10), a.f("ds", 0.05), a.f("ds_max", 5.0), a.u("verbose", 0) > 0, &mut track, &mut logs, dir_mut, &mut on_row);
+    let res = cont::follow_family(&cfg, &info, &targets, alpha_stop, a.u("chunk", 10), a.f("ds", 0.05), if mutate::on("arcdsmax_old") { 5.0 } else { a.f("ds_max", 5.0) }, a.u("verbose", 0) > 0, &mut track, &mut logs, dir_mut, &mut on_row);
     for l in &logs {
         println!("{{\"cmd\":\"arc_chunk\",\"chunk\":{},\"points\":{},\"refused\":{},\"stalled\":{},\"alpha_end\":{},\"omega_end\":{:.10},\"folds\":{:?},\"t\":{:.1}}}", l.chunk, l.points, l.refused, l.stalled, l.alpha_end, l.omega_end, l.folds, l.t);
     }
@@ -592,6 +593,12 @@ fn main() {
     }
     let a = Args(m);
     cont::set_par(a.u("par", 1) != 0);
+    if a.get("arcfloor").is_some() {
+        cont::set_arc_floor(a.f("arcfloor", cont::ARC_FLOOR_DEFAULT));
+    }
+    cont::set_arc_diag(a.u("arcdiag", 0) > 0);
+    cont::set_arc_theta(a.u("arcdiag", 0) > 1);
+    cont::set_arc_logp(a.u("arclogp", 0) > 0);
     if cmd == "star" {
         cmd_star(&a);
         return;
@@ -619,6 +626,10 @@ fn main() {
     }
     if cmd == "arc" {
         cmd_arc(&a);
+        return;
+    }
+    if cmd == "arcplant" {
+        arcplant::cmd_arcplant(&a);
         return;
     }
     if cmd == "step" {

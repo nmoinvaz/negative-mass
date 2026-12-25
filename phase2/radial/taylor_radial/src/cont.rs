@@ -2,13 +2,14 @@
 //! (`Shooting::in_global`): the alpha_c-pinned layout (StarZ) follows the phantom branch in alpha_c; the k-pinned layout
 //! (StarK) follows it in k = sqrt(1 - w^2), whose fold (w_min) it passes and locates.
 use crate::bvp::*;
+use crate::mutate;
 use multidouble::dd::DD;
 use multishoot::multisolver::arclength::{continuation, locate_fold, start, ArcOpts, FoldOpts};
 use multishoot::multisolver::arclength::Bordered;
 use multishoot::multisolver::newton::{exact, Exact, NewtonOpts};
 use multishoot::multisolver::prec::parts;
 use multishoot::{Double, Family, Plan, Shooting};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 
 /// Whether the corrector's Jacobian and LU, and the tangent, run on rayon tasks (multishoot's result does not depend on it).
 /// `par=0` on the command line restores the serial path of the first arclength runs.
@@ -20,6 +21,54 @@ pub fn set_par(b: bool) {
 
 fn par() -> bool {
     PAR.load(Ordering::Relaxed)
+}
+
+/// The weights' floor of the scaled norm of the arclength corrector, as f64 bits; 0 when `arcfloor` was not given (the floor is
+/// then `ARC_FLOOR_DEFAULT`, the step control of #194)
+static ARC_FLOOR: AtomicU64 = AtomicU64::new(0);
+static ARC_DIAG: AtomicBool = AtomicBool::new(false);
+static ARC_LOGP: AtomicBool = AtomicBool::new(false);
+static ARC_THETA: AtomicBool = AtomicBool::new(false);
+pub const ARC_FLOOR_DEFAULT: f64 = 1e-250;
+
+pub fn set_arc_logp(b: bool) {
+    ARC_LOGP.store(b, Ordering::Relaxed);
+}
+
+pub fn set_arc_floor(f: f64) {
+    ARC_FLOOR.store(f.to_bits(), Ordering::Relaxed);
+}
+
+pub fn set_arc_theta(b: bool) {
+    ARC_THETA.store(b, Ordering::Relaxed);
+}
+
+pub fn set_arc_diag(b: bool) {
+    ARC_DIAG.store(b, Ordering::Relaxed);
+}
+
+/// the floor of the arclength corrector's norm: `arcfloor` when given (the control `arcnorm_full` restores the default)
+pub fn arc_floor() -> f64 {
+    let b = ARC_FLOOR.load(Ordering::Relaxed);
+    if b == 0 || mutate::on("arcnorm_full") {
+        ARC_FLOOR_DEFAULT
+    } else {
+        f64::from_bits(b)
+    }
+}
+
+fn arc_floor_given() -> bool {
+    ARC_FLOOR.load(Ordering::Relaxed) != 0
+}
+
+/// the indices of the P unknowns of the layout: the left data's P_c, the P of every node, the right data's P (8 lanes each)
+pub fn p_indices(sh: &Shooting<StarZ, 1>) -> Vec<usize> {
+    let mut v: Vec<usize> = (0..8).collect();
+    for i in 0..sh.nodes.len() {
+        v.extend(sh.off_node(i)..sh.off_node(i) + 8);
+    }
+    v.extend(sh.off_right()..sh.off_right() + 8);
+    v
 }
 
 pub struct PathPoint {
@@ -35,26 +84,69 @@ pub struct ArcRun {
     pub stalled: bool,
 }
 
-fn exact_f<Fa: Family<Double> + ?Sized>(b: &Bordered<'_, Double, Fa>, w: &[&[f64]]) -> Result<Exact<Double>, String> {
+pub fn exact_f<Fa: Family<Double> + ?Sized>(b: &Bordered<'_, Double, Fa>, w: &[&[f64]]) -> Result<Exact<Double>, String> {
     exact::<Double, _>(b, w, par())
 }
 
 fn opts(ds: f64, ds_max: f64, max_points: usize) -> ArcOpts {
-    ArcOpts { ds, ds_min: 1e-9, ds_max, max_points, newton: NewtonOpts { tol: 1e-26, max_iter: 25, scaling: multishoot::multisolver::newton::Scaling::Iterates { floor: 1e-250 }, ..Default::default() }, ..Default::default() }
+    opts_floor(ds, ds_max, max_points, ARC_FLOOR_DEFAULT)
+}
+
+/// the options of #194's arclength with the norm's weights floored at `floor`
+pub fn opts_floor(ds: f64, ds_max: f64, max_points: usize, floor: f64) -> ArcOpts {
+    ArcOpts { ds, ds_min: 1e-9, ds_max, max_points, newton: NewtonOpts { tol: 1e-26, max_iter: 25, scaling: multishoot::multisolver::newton::Scaling::Iterates { floor }, ..Default::default() }, ..Default::default() }
 }
 
 /// The StarZ layout of `sol` followed in alpha_c until `stop(alpha_c)`, at most `max_points` points. `dir` = +1 / -1.
 pub fn follow_z(sol: &StarSolZ, dir: f64, ds: f64, ds_max: f64, max_points: usize, stop: impl Fn(f64) -> bool) -> Result<ArcRun, String> {
     let fam = sol.sh.in_global(0, 0)?;
     let (zf, p) = fam.family_z::<Double>(&parts(&sol.z));
-    let factor = exact_f;
-    let st = start::<Double, _, _>(&fam, &parts(&zf), p, dir, par(), factor)?;
-    let path = continuation::<Double, _, _>(&fam, st, &opts(ds, ds_max, max_points), factor, |pt| stop(Double_hi(pt.p)))?;
+    let mut o = opts_floor(ds, ds_max, max_points, arc_floor());
+    if mutate::on("arcdefault_perturb") && !arc_floor_given() {
+        o.theta_target = 0.126;
+    }
+    let use_logp = ARC_LOGP.load(Ordering::Relaxed) && !mutate::on("arcnorm_full");
+    let lp = crate::logp::LogP { fam: &fam, idx: p_indices(&sol.sh) };
+    let path = if use_logp {
+        let y0 = lp.y_of_z(&parts(&zf));
+        let st = start::<Double, _, _>(&lp, &parts(&y0), p, dir, par(), exact_f)?;
+        continuation::<Double, _, _>(&lp, st, &o, exact_f, |pt| stop(Double_hi(pt.p)))?
+    } else {
+        let st = start::<Double, _, _>(&fam, &parts(&zf), p, dir, par(), exact_f)?;
+        continuation::<Double, _, _>(&fam, st, &o, exact_f, |pt| stop(Double_hi(pt.p)))?
+    };
+    if ARC_DIAG.load(Ordering::Relaxed) {
+        let f = |v: Vec<String>| v.join(",");
+        println!(
+            "{{\"cmd\":\"arc_steps\",\"floor\":{:e},\"ds\":[{}],\"theta0\":[{}],\"iters\":[{}],\"lam_min\":[{}],\"alpha_c\":[{}]}}",
+            arc_floor(),
+            f(path.ds.iter().map(|x| format!("{x:e}")).collect()),
+            f(path.reports.iter().map(|r| format!("{:e}", r.theta.first().copied().unwrap_or(0.0))).collect()),
+            f(path.reports.iter().map(|r| format!("{}", r.theta.len())).collect()),
+            f(path.reports.iter().map(|r| format!("{:e}", r.scale.iter().cloned().fold(1.0, f64::min))).collect()),
+            f(path.points.iter().map(|pt| format!("{:.12}", Double_hi(pt.p))).collect())
+        );
+    }
+    if ARC_DIAG.load(Ordering::Relaxed) {
+        diag_error_shares(&sol.sh, &path, arc_floor());
+    }
+    if ARC_THETA.load(Ordering::Relaxed) && !use_logp {
+        for s in 0..path.points.len() - 1 {
+            let mut cols = Vec::new();
+            for fl in [1e-250, 1e-6, 1e-2, 1e-1] {
+                let mut nw = o.newton;
+                nw.scaling = multishoot::multisolver::newton::Scaling::Iterates { floor: fl };
+                let (rep, pt) = multishoot::multisolver::arclength::step::<Double, _, _>(&fam, &path.points[s], DD::from_f64(path.ds[s]), &nw, &exact_f)?;
+                cols.push(format!("{{\"floor\":{:e},\"theta0\":{:e},\"iters\":{},\"converged\":{}}}", fl, rep.theta.first().copied().unwrap_or(f64::NAN), rep.theta.len(), pt.is_some()));
+            }
+            println!("{{\"cmd\":\"arc_theta_floors\",\"ds\":{:e},\"alpha_c\":{:.9},\"floors\":[{}]}}", path.ds[s], Double_hi(path.points[s].p), cols.join(","));
+        }
+    }
     Ok(ArcRun {
         points: path
             .points
             .iter()
-            .map(|pt| PathPoint { z: fam.layout_z::<Double>(&parts(&pt.z), pt.p).unwrap(), p: DD::new(<Double as multishoot::Precision<multishoot::Native>>::part(pt.p, 0), <Double as multishoot::Precision<multishoot::Native>>::part(pt.p, 1)) })
+            .map(|pt| PathPoint { z: if use_logp { fam.layout_z::<Double>(&parts(&lp.z_of_y(&parts(&pt.z))), pt.p).unwrap() } else { fam.layout_z::<Double>(&parts(&pt.z), pt.p).unwrap() }, p: DD::new(<Double as multishoot::Precision<multishoot::Native>>::part(pt.p, 0), <Double as multishoot::Precision<multishoot::Native>>::part(pt.p, 1)) })
             .collect(),
         ds: path.ds.clone(),
         folds: path.folds.clone(),
@@ -355,4 +447,53 @@ pub fn fold_search(cfg: &StarCfg, start: &StarInfo, chunk: usize, ds: f64, ds_ma
         pt = Some(run.last);
     }
     Err("no sign change of t_k within the chunks".to_string())
+}
+
+/// Where each accepted step's predictor error sits, in the corrector's scaled norm: the error e = w_next - (w + ds t) of each
+/// unknown, weighted by max(floor, |w_next|), as shares of the sum of squares, by field of the layout and the largest single unknown.
+fn diag_error_shares(sh: &Shooting<StarZ, 1>, path: &multishoot::multisolver::arclength::Path<Double>, floor: f64) {
+    let n = path.points[0].z[0].len();
+    let (o_right, o_glob) = (sh.off_right(), sh.off_global());
+    let names = ["P", "u", "m", "Z", "k"];
+    let class = |idx: usize| -> String {
+        if idx < sh.off_node(0) {
+            return if idx < 8 { "left:P_c".into() } else { "left:k".into() };
+        }
+        if idx >= o_right {
+            return if idx >= o_glob { "global".into() } else { format!("right:{}", ["P", "m", "k"][(idx - o_right) / 8]) };
+        }
+        for i in 0..sh.nodes.len() {
+            let a = sh.off_node(i);
+            let b = if i + 1 < sh.nodes.len() { sh.off_node(i + 1) } else { o_right };
+            if idx >= a && idx < b {
+                return format!("n{}:{}", i, names[((idx - a) / 8).min(4)]);
+            }
+        }
+        format!("?{idx}")
+    };
+    let mut lines = Vec::new();
+    for s in 0..path.points.len() - 1 {
+        let (at, nx, ds) = (&path.points[s], &path.points[s + 1], path.ds[s]);
+        let mut sq = vec![0.0f64; n];
+        for i in 0..n {
+            let v = DD::new(at.z[0][i], at.z[1][i]);
+            let cur = DD::new(nx.z[0][i], nx.z[1][i]);
+            let pred = v + DD::from_f64(ds) * at.t[i];
+            let e = (cur - pred).hi;
+            let w = floor.max(0.5 * (cur.hi.abs() + v.hi.abs()));
+            sq[i] = (e / w) * (e / w);
+        }
+        let tot: f64 = sq.iter().sum();
+        let mut by_field = std::collections::BTreeMap::<String, f64>::new();
+        for (i, q) in sq.iter().enumerate() {
+            let c = class(i);
+            let key = c.split(':').next_back().map(|f| if c.starts_with('n') { format!("node:{f}") } else { c.clone() }).unwrap();
+            *by_field.entry(key).or_insert(0.0) += q;
+        }
+        let top = (0..n).max_by(|&a, &b| sq[a].partial_cmp(&sq[b]).unwrap()).unwrap();
+        let shares: Vec<String> = by_field.iter().map(|(k, v)| format!("\"{k}\":{:.3}", v / tot)).collect();
+        let r_top = (0..sh.nodes.len()).find(|&i| top >= sh.off_node(i) && (i + 1 == sh.nodes.len() || top < sh.off_node(i + 1))).map(|i| sh.nodes[i]).unwrap_or(-1.0);
+        lines.push(format!("{{\"ds\":{:e},\"rms_scaled_err\":{:e},\"shares\":{{{}}},\"top\":\"{}\",\"top_share\":{:.3},\"top_r\":{}}}", ds, (tot / n as f64).sqrt(), shares.join(","), class(top), sq[top] / tot, r_top));
+    }
+    println!("{{\"cmd\":\"arc_err_shares\",\"steps\":[{}]}}", lines.join(","));
 }
