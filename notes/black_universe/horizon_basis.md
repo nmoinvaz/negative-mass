@@ -114,6 +114,9 @@ slice code of #259 holds smooth data, and the exact mode is not among them). Wha
 `Y_rem` vanishes on both horizons (H3) and carries the `Y_N` condition above. The condition holds per branch, y₂₁ = (F_Π/2)c₂ and y₁₂ = (F_Π/2)c₂′, so both of D6's free
 coefficients are fixed, not only a combination ([log_at_S.md](log_at_S.md), #321, S1). *Tested in #322* ([remainder.md](remainder.md)): `Y_rem` does not decay.
 At fixed ρ it tends to −(c₂/I₀)·V·R J(ρ(Π)) + y₁f₀(ρ) (V ≤ 24), so the late growth is c₂VY_∞ with Y_∞ = Y_ref(1 − J/I₀), not c₂VR.
+*Update (#328, [mode_energy.md](mode_energy.md)): the mode's logarithm is square integrable. The scalar energy on a slice through S and
+the flux through H⁺ are finite, and one more derivative's energy diverges, so the data are in H¹ × L² and not in H² × H¹ (conditional on
+the formal series of #321; the gravitational part is not computed).*
 
 ## 4. The basis on both horizons (H1, H2, H3)
 
