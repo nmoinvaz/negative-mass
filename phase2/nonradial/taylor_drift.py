@@ -1501,6 +1501,9 @@ def run_floor(args):
     if os.path.exists(out):
         print("exists", out)
         return
+    if getattr(args, "record_blas", False):
+        with open(out[:-len(".jsonl")] + ".blas.json", "w") as fp:
+            json.dump(dict(bl_info(), l=args.l, gamma=args.gamma, name=args.name, extra_chunks=args.extra_chunks, written=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())), fp)
     variant, rtol, _ = FL["ENS"][args.name]
     cp = json.load(open(fl_cp_path(args.out_dir, args.l, args.gamma, args.name)))
     f = lambda m: np.array([[float(x) for x in c] for c in m]).T
@@ -2146,6 +2149,470 @@ def _a6_summary():
     sys.exit(1 if nfail else 0)
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# #720: the floor A per BLAS.  Modes:
+#     blas-info    the BLAS this process uses, as JSON (what `floor-run --record-blas` writes beside each realization)
+#     blas-check   the planted controls, the checks on the realizations, and A per BLAS and kernel with the ratios against the predictions
+# ---------------------------------------------------------------------------------------------------------------
+BL = dict(
+    N=24, BOOT=4000, SEED=720, MC=1000, MC_BOOT=1000, PIN=("Haswell", "Nehalem"),
+    ENV=("OPENBLAS_CORETYPE", "OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"),
+    KERNEL={"hsw": "Haswell", "nhm": "Nehalem", "acc": "accelerate"},
+    A0=1.57e-10, MED_EPS=7.55e-15, EPS_MAC=5.7e-16, G_MAC=6.07e-12, SIN={5: 4.8138e-5, 6: 6.877e-5}, SIG={5: 0.89, 6: 0.54}, RMS_OVER_A=1.9,   # B_PRIOR recomputes them from raw
+    R_PRED=0.075, R_FACTOR=6.0, CARRY=2.0, G_RATIO=0.02, LH=(0.62, 1.0), L_SD=2.0, PRIOR_TOL=0.03, PRIOR_TOL_SIG=0.05, SIN_TOL=1e-3,
+    COV=(0.85, 0.97), T1_CARRY=0.50, T_WRONG=0.02, T13_MAC=0.90, L_TRUE_REJ=0.12, L_OTHER_REJ=0.30, H_P=1e-3, H_PASS=0.99, H_FAIL=0.95, KERNEL_FACTOR=2.0, POOL_P=0.01,
+)
+
+
+def bl_cpu():
+    try:
+        if sys.platform == "darwin":
+            import subprocess
+            return subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True, timeout=10).stdout.strip()
+        for line in open("/proc/cpuinfo"):
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    except Exception:
+        pass
+    import platform
+    return platform.processor() or platform.machine()
+
+
+def bl_sym(lib, names, restype):
+    for n in names:
+        f = getattr(lib, n, None)
+        if f is not None:
+            f.restype = restype
+            v = f()
+            return v.decode() if isinstance(v, bytes) else v
+    return None
+
+
+def bl_libs():
+    """the BLAS libraries this process has loaded; for OpenBLAS also the kernel it chose, its thread count and its configuration"""
+    import ctypes
+    import scipy.integrate
+    import scipy.linalg
+    np.linalg.qr(np.eye(3))
+    if sys.platform == "darwin":
+        c = ctypes.CDLL(None)
+        c._dyld_get_image_name.restype = ctypes.c_char_p
+        c._dyld_get_image_name.argtypes = [ctypes.c_uint32]
+        c._dyld_image_count.restype = ctypes.c_uint32
+        paths = [c._dyld_get_image_name(i).decode() for i in range(c._dyld_image_count())]
+    else:
+        paths = [p[5].strip() for p in (line.split(None, 5) for line in open("/proc/self/maps")) if len(p) == 6]
+    out = []
+    for p in sorted(set(paths)):
+        low = p.lower()
+        if not any(k in low for k in ("openblas", "accelerate", "libblas", "veclib", "mkl_rt")):
+            continue
+        d = dict(path=os.path.basename(p) if "openblas" in low else p)
+        if "openblas" in low:
+            lib = ctypes.CDLL(p)
+            pre = [x + "openblas_get_" for x in ("scipy_", "")]
+            d.update(corename=bl_sym(lib, [a + "corename" + b for a in pre for b in ("64_", "")], ctypes.c_char_p),
+                     threads=bl_sym(lib, [a + "num_threads" + b for a in pre for b in ("64_", "")], ctypes.c_int),
+                     config=bl_sym(lib, [a + "config" + b for a in pre for b in ("64_", "")], ctypes.c_char_p))
+        out.append(d)
+    return out
+
+
+def bl_info():
+    """what a sidecar holds: the machine, the BLAS and kernel in use (read from the libraries, not from the environment), versions and thread settings"""
+    try:
+        import platform
+        import scipy
+        libs = bl_libs()
+        ob = [x for x in libs if "corename" in x]
+        acc = any("accelerate" in x["path"].lower() for x in libs)
+        names = sorted({x["corename"] for x in ob})
+        return dict(machine=os.uname().nodename, cpu=bl_cpu(), system=platform.platform(), python=platform.python_version(), numpy=np.__version__, scipy=scipy.__version__,
+                    env={k: os.environ.get(k) for k in BL["ENV"]}, libs=libs, blas="openblas" if ob else "accelerate" if acc else "unknown",
+                    kernel=names[0] if len(names) == 1 else names if ob else "accelerate" if acc else "unknown")
+    except Exception as ex:
+        return dict(machine=os.uname().nodename, error=repr(ex))
+
+
+def bl_ens(dirs, l, g=1000.0, name="base"):
+    """the realizations (l, g, name) of the folders dirs as a6_ens gives them (gaps against the crate D of the cplanes file), with each one's sidecar (None if there is none); None if there are none"""
+    import mpmath as mp
+    mp.mp.dps = 60
+    dirs = [dirs] if isinstance(dirs, str) else list(dirs)
+    recs, side, cp, cpp = {}, {}, None, None
+    for d in dirs:
+        dat = fl_load(d).get((l, g, name), {})
+        if dat and cp is None:
+            cpp = fl_cp_path(d, l, g, name)
+            cp = json.load(open(cpp))
+        for e, r in dat.items():
+            recs[e] = r
+            fn = os.path.join(d, f"floor_l{l}_g{g:g}_{name}_e{e}.blas.json")
+            side[e] = json.load(open(fn)) if os.path.exists(fn) else None
+    if not recs:
+        return None
+    ref = mp.mpf(cp["d"])
+    es = sorted(recs)
+    for e in es:
+        if recs[e]["crate_D"] != cp["d"]:
+            raise RuntimeError(f"crate_D of the record e={e} differs from the cplanes file at ({l}, {g}, {name})")
+    return dict(es=es, gaps=np.array([float(mp.mpf(recs[e]["D"]) / ref - 1) for e in es]), eps=np.array([recs[e]["eps_y"] for e in es]), sin=np.array([min(recs[e]["sines"]) for e in es]),
+                recs=[recs[e] for e in es], side=[side[e] for e in es], n_distinct=len({repr(recs[e]["D"]) for e in es}), cp_d=cp["d"], cp_path=cpp)
+
+
+def bl_lnA_boot(eps, sn, B, rng):
+    """B draws of ln A_eff, each from one resample (with replacement, the same indices for both arrays); the values a6_boot(a6_A, ...) gives from the same stream.  boot8 resamples the first 8 only"""
+    eps, sn = np.asarray(eps, dtype=float), np.asarray(sn, dtype=float)
+    if FMUT == "boot8":
+        eps, sn = eps[:8], sn[:8]
+    i = rng.integers(0, len(eps), (B, len(eps)))
+    return np.log(np.median(eps[i], axis=1) / np.median(sn[i], axis=1))
+
+
+def bl_lnrms_boot(g, B, rng):
+    g = np.asarray(g, dtype=float)
+    if FMUT == "boot8":
+        g = g[:8]
+    i = rng.integers(0, len(g), (B, len(g)))
+    return np.log(np.sqrt(np.mean(g[i] ** 2, axis=1)))
+
+
+def bl_est(eps, sn, B, seed):
+    """ln A_eff and the bootstrap SD of ln A_eff"""
+    return math.log(a6_A(eps, sn)), float(bl_lnA_boot(eps, sn, B, np.random.default_rng(seed)).std(ddof=1))
+
+
+def bl_est_rms(g, B, seed):
+    return math.log(a6_rms(g)), float(bl_lnrms_boot(g, B, np.random.default_rng(seed)).std(ddof=1))
+
+
+def bl_ratio(ea, eb, B, seed):
+    """ln (A_a / A_b) and its bootstrap SD, each ensemble resampled on its own (ea, eb: dicts with eps and sin)"""
+    rng = np.random.default_rng(seed)
+    va, vb = bl_lnA_boot(ea["eps"], ea["sin"], B, rng), bl_lnA_boot(eb["eps"], eb["sin"], B, rng)
+    return math.log(a6_A(ea["eps"], ea["sin"])) - math.log(a6_A(eb["eps"], eb["sin"])), float((va - vb).std(ddof=1))
+
+
+def bl_verdict(R, s):
+    """R = A_Accelerate / A_OpenBLAS, s = the bootstrap SD of ln R.  The windows: carry [1 / CARRY, CARRY], Mac [R_PRED / R_FACTOR, R_PRED R_FACTOR].  A window is reached if the interval R exp(+-2 s) meets it.
+    carry: R in the carry window and the interval misses the Mac window; mac: the reverse; undecided: R in one window and the interval reaches the other; neither: R in neither window.  ratio_inv reads 1 / R"""
+    if FMUT == "ratio_inv":
+        R = 1.0 / R
+    lo, hi = R * math.exp(-2.0 * s), R * math.exp(2.0 * s)
+    c, m = (1.0 / BL["CARRY"], BL["CARRY"]), (BL["R_PRED"] / BL["R_FACTOR"], BL["R_PRED"] * BL["R_FACTOR"])
+    in_c, in_m = c[0] <= R <= c[1], m[0] <= R <= m[1]
+    reach_c, reach_m = hi >= c[0] and lo <= c[1], hi >= m[0] and lo <= m[1]
+    if in_c:
+        return "undecided" if reach_m else "carry"
+    if in_m:
+        return "undecided" if reach_c else "mac"
+    return "neither"
+
+
+def bl_lverdict(lnr, s):
+    """r = A_6 / A_5: which of H(0.62) and H(1) the data reject (|ln r - ln h| > 2 s); l_swap reads A_5 / A_6"""
+    if FMUT == "l_swap":
+        lnr = -lnr
+    rej = {h: abs(lnr - math.log(h)) > BL["L_SD"] * s for h in BL["LH"]}
+    n = sum(rej.values())
+    return rej, ("neither" if n == 2 else "undecided" if n == 0 else f"H({[h for h in BL['LH'] if not rej[h]][0]:g})")
+
+
+def bl_plant(rng, A, l, n=None):
+    """one planted ensemble of known A: eps_Y lognormal with median A sin and the SD of ln eps_Y seen on sprite1, the real smallest sine, Gaussian gaps of rms RMS_OVER_A x A"""
+    n = n or BL["N"]
+    s = BL["SIN"][l]
+    return dict(eps=A * s * np.exp(BL["SIG"][l] * rng.standard_normal(n)), sin=np.full(n, s), gaps=BL["RMS_OVER_A"] * A * rng.standard_normal(n))
+
+
+def bl_mixed(eps, gaps):
+    """mix_blas: the second half of the ensemble comes from another BLAS (planted at the Mac's single-draw ratios R_PRED and G_RATIO)"""
+    eps, gaps = np.array(eps, dtype=float), np.array(gaps, dtype=float)
+    if FMUT == "mix_blas":
+        h = len(eps) // 2
+        eps[h:] *= BL["R_PRED"]
+        gaps[h:] *= BL["G_RATIO"]
+    return eps, gaps
+
+
+def bl_homog(eps, gaps):
+    """the smallest Mann-Whitney p of the first against the second half (ln eps_Y; |gap|)"""
+    from scipy import stats
+    eps, gaps = bl_mixed(eps, gaps)
+    h = len(eps) // 2
+    return min(stats.mannwhitneyu(np.log(eps[:h]), np.log(eps[h:]), alternative="two-sided").pvalue, stats.mannwhitneyu(np.abs(gaps[:h]), np.abs(gaps[h:]), alternative="two-sided").pvalue)
+
+
+def bl_tag(sides, want_kernel, want_coretype):
+    """each realization has a sidecar without an error; one BLAS, kernel, CPU, machine and version set across the ensemble; the kernel is the wanted one in every OpenBLAS library of the process
+    (numpy's and scipy's), one thread each, OPENBLAS_CORETYPE as wanted.  mix_blas turns the second half's sidecars into Accelerate's; kernel_swap wants the other kernel"""
+    if FMUT == "kernel_swap":
+        want_kernel = {"Haswell": "Nehalem", "Nehalem": "Haswell"}.get(want_kernel, "Haswell")
+    sides = list(sides)
+    if FMUT == "mix_blas":
+        sides[len(sides) // 2:] = [dict(machine="planted-mac", cpu="Apple M", blas="accelerate", kernel="accelerate", env={}, libs=[dict(path="Accelerate")])] * (len(sides) - len(sides) // 2)
+    bad = []
+    if any(s is None for s in sides):
+        bad.append(f"{sum(s is None for s in sides)} without a sidecar")
+    sides = [s for s in sides if s is not None]
+    if any("error" in s for s in sides):
+        bad.append("an error in a sidecar")
+    sides = [s for s in sides if "error" not in s]
+    for k in ("blas", "kernel", "cpu", "machine", "numpy", "scipy", "python"):
+        v = {json.dumps(s.get(k)) for s in sides}
+        if len(v) > 1:
+            bad.append(f"{k} differs within the ensemble: {sorted(v)}")
+    if sides:
+        s0 = sides[0]
+        if s0.get("kernel") != want_kernel:
+            bad.append(f"kernel {s0.get('kernel')} (wanted {want_kernel})")
+        if want_kernel == "accelerate":
+            if s0.get("blas") != "accelerate" or s0["env"].get("VECLIB_MAXIMUM_THREADS") != "1":
+                bad.append("not Accelerate on one thread")
+        else:
+            if s0.get("blas") != "openblas" or s0["env"].get("OPENBLAS_CORETYPE") != want_coretype:
+                bad.append(f"blas {s0.get('blas')}, OPENBLAS_CORETYPE {s0['env'].get('OPENBLAS_CORETYPE')} (wanted {want_coretype})")
+            ob = [x for x in s0.get("libs", []) if "corename" in x]
+            if len(ob) < 2 or any(x["corename"] != want_kernel or x["threads"] != 1 for x in ob):
+                bad.append(f"OpenBLAS libraries {[(x['path'], x['corename'], x['threads']) for x in ob]}")
+    return not bad, "; ".join(bad)
+
+
+def bl_basis(d686):
+    """the numbers the predictions rest on, from #686's raw: sprite1's 24 (5, 1000, base) (e = 0 .. 7 repro, 8 .. 23 s5b), its 8 at (6, 1000), the Mac's one realization"""
+    import mpmath as mp
+    mp.mp.dps = 60
+    e5 = bl_ens([os.path.join(d686, "repro"), os.path.join(d686, "s5b")], 5)
+    e6 = bl_ens(os.path.join(d686, "jsonl"), 6)
+    mac = json.loads(open(os.path.join(d686, "mac_review", "repro_mac", "floor_l5_g1000_base_e0.jsonl")).readline())
+    use = e6 if FMUT == "prior_l6" else e5
+    med = float(np.median(use["eps"]))
+    return dict(e5=e5, e6=e6, med=med, A=a6_A(use["eps"], use["sin"]), eps_mac=mac["eps_y"], R=mac["eps_y"] / med, g_mac=float(mp.mpf(mac["D"]) / mp.mpf(mac["crate_D"]) - 1),
+                sig5=float(np.std(np.log(e5["eps"]), ddof=1)), sig6=float(np.std(np.log(e6["eps"]), ddof=1)), sin5=float(np.median(e5["sin"])), sin6=float(np.median(e6["sin"])),
+                bootA=a6_boot_A(use["eps"], use["sin"]))
+
+
+def bl_print_row(label, e):
+    g = e["gaps"]
+    lnA, s = bl_est(e["eps"], e["sin"], BL["BOOT"], BL["SEED"])
+    v = bl_lnA_boot(e["eps"], e["sin"], BL["BOOT"], np.random.default_rng(BL["SEED"]))
+    lr, sr = bl_est_rms(g, BL["BOOT"], BL["SEED"])
+    print(f"RESULT {label}: n {len(g)}  median eps_Y {fmt(np.median(e['eps']))}  SD ln eps_Y {np.std(np.log(e['eps']), ddof=1):.2f}  smallest sine {np.median(e['sin']):.4e}  "
+          f"A_eff {math.exp(lnA):.3e} (bootstrap SD of ln {s:.3f}; 16-84% {math.exp(np.percentile(v, 16)):.3e} .. {math.exp(np.percentile(v, 84)):.3e})  "
+          f"gaps: mean {fmt(np.mean(g))} std {fmt(np.std(g, ddof=1))} rms {fmt(a6_rms(g))} (bootstrap SD of ln {sr:.3f})", flush=True)
+
+
+def run_blas_info(args):
+    print(json.dumps(bl_info(), indent=1))
+
+
+def run_blas_check(args):
+    global FMUT
+    FMUT = args.mutate
+    import hashlib
+    import subprocess
+    import mpmath as mp
+    mp.mp.dps = 60
+    from scipy import stats
+    only = set(args.only.split(",")) if args.only else None
+    want = lambda n: only is None or n in only
+    raw = args.raw
+    d686, d271 = os.path.join(raw, "I686-negative-mass-sprite1"), os.path.join(raw, "I271-negative-mass-sprite2")
+    lo, hi = BL["COV"]
+    # ---- planted controls: ensembles of known A through the estimator and its bootstrap
+    if want("B_PLANT_EQ"):
+        p = bl_plant(np.random.default_rng(BL["SEED"]), BL["A0"], 5)
+        a = a6_boot(a6_A, [p["eps"], p["sin"]], np.random.default_rng(BL["SEED"]), 4000)
+        b = bl_lnA_boot(p["eps"], p["sin"], 4000, np.random.default_rng(BL["SEED"]))
+        report("B_PLANT_EQ", len(a) == len(b) and bool(np.array_equal(np.log(a), b)), "the vectorized bootstrap draws of ln A_eff equal ln of a6_boot(a6_A, ...) from the same stream, 4000 draws of a planted ensemble (bit for bit)")
+    if want("B_PLANT_A"):
+        rng = np.random.default_rng(BL["SEED"])
+        cov = {}
+        for tag, A in (("A", BL["A0"]), ("70A", 70.0 * BL["A0"])):
+            hit, hitg, rec = 0, 0, []
+            for _ in range(BL["MC"]):
+                p = bl_plant(rng, A, 5)
+                la, s = bl_est(p["eps"], p["sin"], BL["MC_BOOT"], int(rng.integers(1 << 30)))
+                lg, sg = bl_est_rms(p["gaps"], BL["MC_BOOT"], int(rng.integers(1 << 30)))
+                hit += abs(la - math.log(A)) <= 2.0 * s
+                hitg += abs(lg - math.log(BL["RMS_OVER_A"] * A)) <= 2.0 * sg
+                rec.append(la)
+            cov[tag] = (hit / BL["MC"], hitg / BL["MC"], math.exp(float(np.median(rec))) / A)
+        ok = all(lo <= c[0] <= hi and lo <= c[1] <= hi for c in cov.values())
+        report("B_PLANT_A", ok, f"{BL['MC']} planted ensembles of n = {BL['N']} at A = {BL['A0']:.2e} and 70 A (bootstrap {BL['MC_BOOT']}): share with |ln A_hat - ln A| <= 2 s: "
+               + "; ".join(f"{k}: A_eff {c[0]:.3f}, rms gap {c[1]:.3f} (median estimate / truth {c[2]:.3f})" for k, c in cov.items()) + f" (bar {lo} .. {hi})")
+    if want("B_PLANT_R"):
+        rng = np.random.default_rng(BL["SEED"] + 1)
+        tally = {}
+        for tag, Rt in (("1", 1.0), ("1/13.3", 1.0 / 13.3), ("1/70", 1.0 / 70.0)):
+            cnt = dict(carry=0, mac=0, undecided=0, neither=0)
+            for _ in range(BL["MC"]):
+                pa, pb = bl_plant(rng, BL["A0"] * Rt, 5), bl_plant(rng, BL["A0"], 5)
+                lnR, s = bl_ratio(pa, pb, BL["MC_BOOT"], int(rng.integers(1 << 30)))
+                cnt[bl_verdict(math.exp(lnR), s)] += 1
+            tally[tag] = {k: v / BL["MC"] for k, v in cnt.items()}
+        t1, t13, t70 = tally["1"], tally["1/13.3"], tally["1/70"]
+        ok = t1["carry"] >= BL["T1_CARRY"] and t1["mac"] <= BL["T_WRONG"] and t13["mac"] >= BL["T13_MAC"] and t13["carry"] <= BL["T_WRONG"] and t70["carry"] <= BL["T_WRONG"]
+        report("B_PLANT_R", ok, f"planted ensemble pairs (n = {BL['N']} each, {BL['MC']} per row), A_Accelerate / A_OpenBLAS true: " + "; ".join(f"{k}: " + ", ".join(f"{a} {b:.3f}" for a, b in v.items()) for k, v in tally.items())
+               + f" (bar: true 1: carry >= {BL['T1_CARRY']}, mac <= {BL['T_WRONG']}; true 1/13.3: mac >= {BL['T13_MAC']}, carry <= {BL['T_WRONG']}; true 1/70: carry <= {BL['T_WRONG']})")
+    if want("B_PLANT_L"):
+        rng = np.random.default_rng(BL["SEED"] + 2)
+        rows, ok = [], True
+        for rt in BL["LH"]:
+            rej_true = rej_other = 0
+            for _ in range(BL["MC"]):
+                p5, p6 = bl_plant(rng, BL["A0"], 5), bl_plant(rng, BL["A0"] * rt, 6)
+                rng2 = np.random.default_rng(int(rng.integers(1 << 30)))
+                v5, v6 = bl_lnA_boot(p5["eps"], p5["sin"], BL["MC_BOOT"], rng2), bl_lnA_boot(p6["eps"], p6["sin"], BL["MC_BOOT"], rng2)
+                lnr = math.log(a6_A(p6["eps"], p6["sin"])) - math.log(a6_A(p5["eps"], p5["sin"]))
+                rej, _ = bl_lverdict(lnr, float((v6 - v5).std(ddof=1)))
+                rej_true += rej[rt]
+                rej_other += rej[[h for h in BL["LH"] if h != rt][0]]
+            rows.append(f"true {rt:g}: the true H rejected {rej_true / BL['MC']:.3f}, the other rejected {rej_other / BL['MC']:.3f}")
+            ok = ok and rej_true / BL["MC"] <= BL["L_TRUE_REJ"] and rej_other / BL["MC"] >= BL["L_OTHER_REJ"]
+        report("B_PLANT_L", ok, f"planted (5, 6) pairs of n = {BL['N']}: " + "; ".join(rows) + f" (bar: true H rejected <= {BL['L_TRUE_REJ']}, other rejected >= {BL['L_OTHER_REJ']})")
+    if want("B_PLANT_H"):
+        rng = np.random.default_rng(BL["SEED"] + 3)
+        npass = nmix = 0
+        for _ in range(BL["MC"]):
+            p = bl_plant(rng, BL["A0"], 5)
+            npass += bl_homog(p["eps"], p["gaps"]) >= BL["H_P"]
+            FM, FMUT = FMUT, "mix_blas"
+            nmix += bl_homog(p["eps"], p["gaps"]) < BL["H_P"]
+            FMUT = FM
+        report("B_PLANT_H", npass / BL["MC"] >= BL["H_PASS"] and nmix / BL["MC"] >= BL["H_FAIL"], f"split-half Mann-Whitney (ln eps_Y, |gap|, p >= {BL['H_P']:g}) on {BL['MC']} planted ensembles of n = {BL['N']}: homogeneous pass {npass / BL['MC']:.3f} (bar {BL['H_PASS']}); "
+               f"second half from another BLAS (eps_Y x {BL['R_PRED']}, gap x {BL['G_RATIO']}) flagged {nmix / BL['MC']:.3f} (bar {BL['H_FAIL']})")
+    if want("B_PLANT_T"):
+        s0 = bl_info()
+        ok0, why0 = bl_tag([s0] * BL["N"], s0["kernel"], s0["env"].get("OPENBLAS_CORETYPE"))
+        report("B_PLANT_T", ok0, f"{BL['N']} copies of this process's sidecar ({s0.get('blas')}, kernel {s0.get('kernel')}) pass the tag check" + (f"; {why0}" if why0 else ""))
+    if want("B_PIN") and args.pin:
+        ok, rows = True, []
+        for k in BL["PIN"]:
+            env = dict(os.environ, OPENBLAS_CORETYPE=k, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
+            si = json.loads(subprocess.run([sys.executable, os.path.abspath(__file__), "blas-info"], env=env, capture_output=True, text=True, check=True).stdout)
+            got, why = bl_tag([si], k, k)
+            ok = ok and got
+            rows.append(f"{k}: {[(x['path'], x['corename']) for x in si['libs'] if 'corename' in x]}" + (f" ({why})" if why else ""))
+        env = {k: v for k, v in os.environ.items() if k != "OPENBLAS_CORETYPE"}
+        sd = json.loads(subprocess.run([sys.executable, os.path.abspath(__file__), "blas-info"], env=env, capture_output=True, text=True, check=True).stdout)
+        report("B_PIN", ok, "a fresh process with OPENBLAS_CORETYPE set runs the kernel it names in both OpenBLAS libraries (numpy's and scipy's), one thread: " + "; ".join(rows) + f"; unset: kernel {sd.get('kernel')} on {sd.get('cpu')}")
+    # ---- the basis of the predictions, recomputed from #686's raw
+    if want("B_PRIOR") and os.path.isdir(d686):
+        b = bl_basis(d686)
+        rows = [("median eps_Y of sprite1's 24", b["med"], BL["MED_EPS"], BL["PRIOR_TOL"]), ("A_eff of sprite1's 24", b["A"], BL["A0"], BL["PRIOR_TOL"]), ("the Mac's eps_Y", b["eps_mac"], BL["EPS_MAC"], BL["PRIOR_TOL"]),
+                ("the Mac's signed gap", b["g_mac"], BL["G_MAC"], 0.01), ("the Mac's eps_Y / sprite1's median", b["R"], BL["R_PRED"], BL["PRIOR_TOL"]),
+                ("SD of ln eps_Y (5)", b["sig5"], BL["SIG"][5], BL["PRIOR_TOL_SIG"]), ("SD of ln eps_Y (6, n = 8)", b["sig6"], BL["SIG"][6], BL["PRIOR_TOL_SIG"]),
+                ("smallest sine (5)", b["sin5"], BL["SIN"][5], BL["SIN_TOL"]), ("smallest sine (6)", b["sin6"], BL["SIN"][6], BL["SIN_TOL"])]
+        bad = [f"{n} {v:.4g} against {d:.4g}" for n, v, d, t in rows if abs(v / d - 1.0) > t]
+        report("B_PRIOR", not bad, "the declared basis of the predictions recomputed from I686's raw: " + "; ".join(f"{n} {v:.4g} (declared {d:.4g}, bar {t:.1%})" for n, v, d, t in rows) + f"; bootstrap SD of A_eff {b['bootA']['sd']:.2e} (seed {A6['SEED']})"
+               + (f"; OUT: {'; '.join(bad)}" if bad else ""))
+    # ---- the realizations
+    ens = {}
+    for base, tags in ((args.dir, ("hsw", "nhm")), (args.mac, ("acc",))):
+        for k in tags:
+            for l in (5, 6):
+                if base and os.path.isdir(os.path.join(base, f"{k}_l{l}")):
+                    e = bl_ens(os.path.join(base, f"{k}_l{l}"), l)
+                    if e:
+                        ens[(k, l)] = e
+    stand_in = not ens and os.path.isdir(d686)
+    chk = ens if ens else ({("s686", 5): bl_ens([os.path.join(d686, "repro"), os.path.join(d686, "s5b")], 5)} if stand_in else {})
+    if chk:
+        print(f"INFO realizations read: {', '.join(f'{k[0]} l={k[1]} n={len(v['es'])}' for k, v in chk.items())}" + ("  (no --dir: #686's sprite1 ensemble stands in)" if stand_in else ""), flush=True)
+    if want("B_COMPLETE") and chk:
+        bad = []
+        for k, e in chk.items():
+            es = e["es"][:-1] if FMUT == "drop_real" else e["es"]
+            nd = e["n_distinct"] - (1 if FMUT == "drop_real" else 0)
+            if es != list(range(BL["N"])) or nd != BL["N"]:
+                bad.append(f"{k}: e {es[:1]}..{es[-1:]}, n {len(es)}, distinct D {nd}")
+        report("B_COMPLETE", not bad, f"each of the {len(chk)} ensembles has the {BL['N']} realizations e = 0 .. {BL['N'] - 1}, pairwise different in D" + (f"; short or repeated: {'; '.join(bad)}" if bad else ""))
+    if want("B_IDD") and chk:
+        w = fl_idd([r for e in chk.values() for r in e["recs"]])
+        report("B_IDD", w <= FL["IDD_BAR"], f"|D| equals the product of the three sines on all {sum(len(e['es']) for e in chk.values())} realizations: worst {w:.1e} (bar {FL['IDD_BAR']:.0e})")
+    if want("B_HOMOG") and chk:
+        rows, ok = [], True
+        for k, e in chk.items():
+            p = bl_homog(e["eps"], e["gaps"])
+            ok = ok and p >= BL["H_P"]
+            ee, gg = bl_mixed(e["eps"], e["gaps"])
+            rows.append(f"{k[0]} l={k[1]}: p {p:.2g}" + (f" (A_eff of the mix {a6_A(ee, e['sin']):.2e} against {a6_A(e['eps'], e['sin']):.2e})" if FMUT == "mix_blas" else ""))
+        report("B_HOMOG", ok, f"split-half Mann-Whitney (e < {BL['N'] // 2} against the rest; ln eps_Y and |gap|, smaller p, bar {BL['H_P']:g}): " + "; ".join(rows))
+    if want("B_TAG") and ens:
+        bad, rows = [], []
+        for (k, l), e in ens.items():
+            ok, why = bl_tag(e["side"], BL["KERNEL"][k], None if k == "acc" else BL["KERNEL"][k])
+            rows.append(f"{k} l={l}: {'ok' if ok else why}")
+            if not ok:
+                bad.append(k)
+        report("B_TAG", not bad, "each realization's sidecar names its BLAS, kernel (both OpenBLAS libraries read, one thread, OPENBLAS_CORETYPE as pinned) and machine, one set per ensemble: " + "; ".join(rows))
+    if want("B_CRATE") and ens:
+        sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+        ref = {}
+        for (k, l), e in ens.items():
+            if k != "acc":
+                ref.setdefault(l, e)
+        bad, rows = [], []
+        for (k, l), e in sorted(ens.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+            r = ref.get(6 if (FMUT == "crate_l" and l == 5) else l)
+            if r is None:
+                continue
+            dd = float(abs(mp.mpf(e["cp_d"]) / mp.mpf(r["cp_d"]) - 1))
+            same = k == "acc" or sha(e["cp_path"]) == sha(r["cp_path"])
+            rows.append(f"l={l} {k}: |dD/D| {dd:.1e}" + ("" if k == "acc" else (", file identical" if same else ", file differs")))
+            if dd > A6["BUILD_D"] or not same:
+                bad.append((k, l))
+        report("B_CRATE", not bad and bool(rows), f"the crate's D is the same in every folder of an l (bar {A6['BUILD_D']:.0e}; the cplanes files byte-identical across the dh170 folders): " + "; ".join(rows))
+    if want("B_REPRO") and args.dir and os.path.isdir(os.path.join(args.dir, "repro")):
+        mine = bl_ens(os.path.join(args.dir, "repro"), 5)
+        old = bl_ens([os.path.join(d686, "repro"), os.path.join(d686, "s5b")], 5)
+        ie = 1 if FMUT == "repro_e1" else 0
+        a, bb = mine["recs"][0], old["recs"][ie]
+        ok = a["D"] == bb["D"] and a["eps_y"] == bb["eps_y"] and list(a["sines"]) == list(bb["sines"])
+        tags_ok, why = bl_tag(mine["side"], "Haswell", None)
+        pin = ens.get(("hsw", 5))
+        same_pin = pin is not None and pin["recs"][0]["D"] == a["D"] and pin["recs"][0]["eps_y"] == a["eps_y"]
+        n_id = sum(1 for e in range(BL["N"]) if pin is not None and pin["recs"][e]["D"] == old["recs"][e]["D"]) if pin is not None and len(pin["es"]) == len(old["es"]) else None
+        report("B_REPRO", ok and tags_ok and same_pin, f"#686's stored (5, 1000, base, e = {ie}) on sprite1 against this machine's default kernel (sidecar: {mine['side'][0].get('kernel') if mine['side'][0] else None} on {mine['side'][0].get('cpu') if mine['side'][0] else None}): "
+               f"D {a['D']!r} against {bb['D']!r}, eps_Y {a['eps_y']:.6e} against {bb['eps_y']:.6e}, sines {'equal' if list(a['sines']) == list(bb['sines']) else 'differ'}; tags {'ok' if tags_ok else why}; "
+               f"equal to the Haswell-pinned e = 0: {same_pin}; information: of the 24 Haswell-pinned realizations {n_id} have D bit-identical to sprite1's")
+    # ---- the estimates and the predictions
+    if ens:
+        for (k, l), e in sorted(ens.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+            bl_print_row(f"{k} l={l}", e)
+        for l in (5, 6):
+            for k in ("hsw", "nhm"):
+                if ("acc", l) in ens and (k, l) in ens:
+                    lnR, s = bl_ratio(ens[("acc", l)], ens[(k, l)], BL["BOOT"], BL["SEED"])
+                    v = bl_verdict(math.exp(lnR), s)
+                    lg = math.log(a6_rms(ens[("acc", l)]["gaps"]) / a6_rms(ens[(k, l)]["gaps"]))
+                    print(f"PRED P_RATIO l={l}, A_Accelerate / A_{k}: R = {math.exp(lnR):.4f} (bootstrap SD of ln R {s:.3f}; 2 s interval {math.exp(lnR - 2 * s):.4f} .. {math.exp(lnR + 2 * s):.4f}) -> {v}"
+                          f" [predicted {BL['R_PRED']} in {BL['R_PRED'] / BL['R_FACTOR']:.4f} .. {BL['R_PRED'] * BL['R_FACTOR']:.3f}; carry {1 / BL['CARRY']} .. {BL['CARRY']}]; information: rms gap ratio {math.exp(lg):.4f}", flush=True)
+            if ("hsw", l) in ens and ("nhm", l) in ens:
+                lnK, s = bl_ratio(ens[("nhm", l)], ens[("hsw", l)], BL["BOOT"], BL["SEED"])
+                K = math.exp(lnK)
+                pm = stats.mannwhitneyu(ens[("nhm", l)]["eps"], ens[("hsw", l)]["eps"], alternative="two-sided").pvalue
+                print(f"PRED P_KERNEL l={l}, A_Nehalem / A_Haswell: {K:.3f} (bootstrap SD of ln {s:.3f}) -> {'held' if 1 / BL['KERNEL_FACTOR'] <= K <= BL['KERNEL_FACTOR'] else 'not held'} [predicted within {1 / BL['KERNEL_FACTOR']} .. {BL['KERNEL_FACTOR']}]; Mann-Whitney p of eps_Y {pm:.3f}", flush=True)
+        for l in (5, 6):
+            if ("hsw", l) in ens and ("nhm", l) in ens:
+                h, n = ens[("hsw", l)], ens[("nhm", l)]
+                print(f"INFO kernels l={l}: of the {min(len(h['es']), len(n['es']))} realizations {sum(x['D'] == y['D'] for x, y in zip(h['recs'], n['recs']))} have the same D under Haswell and Nehalem; e = 0: Haswell {h['recs'][0]['D']}, Nehalem {n['recs'][0]['D']}", flush=True)
+        groups = {k: (ens[(k, 5)], ens[(k, 6)]) for k in ("hsw", "nhm", "acc") if (k, 5) in ens and (k, 6) in ens}
+        pool = {}
+        if all(("hsw", l) in ens and ("nhm", l) in ens for l in (5, 6)):
+            okp = all(1 / BL["KERNEL_FACTOR"] <= math.exp(bl_ratio(ens[("nhm", l)], ens[("hsw", l)], BL["BOOT"], BL["SEED"])[0]) <= BL["KERNEL_FACTOR"]
+                      and stats.mannwhitneyu(ens[("nhm", l)]["eps"], ens[("hsw", l)]["eps"], alternative="two-sided").pvalue >= BL["POOL_P"] for l in (5, 6))
+            if okp:
+                groups["openblas"] = tuple(dict(eps=np.concatenate([ens[("hsw", l)]["eps"], ens[("nhm", l)]["eps"]]), sin=np.concatenate([ens[("hsw", l)]["sin"], ens[("nhm", l)]["sin"]])) for l in (5, 6))
+            print(f"INFO the two OpenBLAS kernels are {'pooled' if okp else 'not pooled'} for A_6 / A_5 (pooled iff A_Nehalem / A_Haswell within {1 / BL['KERNEL_FACTOR']} .. {BL['KERNEL_FACTOR']} and Mann-Whitney p >= {BL['POOL_P']} at both l)", flush=True)
+        for k, (e5, e6) in groups.items():
+            lnr, s = bl_ratio(e6, e5, BL["BOOT"], BL["SEED"])
+            rej, v = bl_lverdict(lnr, s)
+            print(f"PRED P_L {k}: A_6 / A_5 = {math.exp(lnr):.3f} (bootstrap SD of ln {s:.3f}; 2 s interval {math.exp(lnr - 2 * s):.3f} .. {math.exp(lnr + 2 * s):.3f}); H(0.62) {'rejected' if rej[0.62] else 'not rejected'}, H(1) {'rejected' if rej[1.0] else 'not rejected'} -> {v}", flush=True)
+    _a6_summary()
+
+
 def case_key(o):
     return (o["l"], o["gamma"], o["variant"], o["rtol"], o["plant"], o.get("atol", 1e-14), o.get("extra_chunks", 0), o.get("rm_from"),
             o.get("noise_ulp", 0.0), o.get("noise_seed", 0), o.get("noise_row", 0.0))
@@ -2234,6 +2701,7 @@ def main():
     fr.add_argument("--name", required=True, choices=sorted(FL["ENS"]))
     fr.add_argument("--extra-chunks", dest="extra_chunks", type=int, required=True)
     fr.add_argument("--max-seconds", dest="max_seconds", type=float, default=2700)
+    fr.add_argument("--record-blas", dest="record_blas", action="store_true", help="also write the BLAS, kernel and machine beside the record (floor_*_e<e>.blas.json)")
     fk = sub.add_parser("floor-check")
     fk.add_argument("--dir", required=True, help="folder of the floor_*.jsonl files")
     fk.add_argument("--raw", required=True, help="the raw root (I114-win, I187-mac, I196-mac)")
@@ -2253,7 +2721,21 @@ def main():
     ak.add_argument("--jtable6", default=None)
     ak.add_argument("--only", default=None)
     ak.add_argument("--mutate", default=None)
+    sub.add_parser("blas-info")
+    bk = sub.add_parser("blas-check")
+    bk.add_argument("--raw", required=True, help="the raw root (I686-negative-mass-sprite1, I271-negative-mass-sprite2)")
+    bk.add_argument("--dir", default=None, help="the dh170 folder: repro, hsw_l5, hsw_l6, nhm_l5, nhm_l6")
+    bk.add_argument("--mac", default=None, help="the Mac folder: acc_l5, acc_l6")
+    bk.add_argument("--pin", action="store_true", help="start fresh processes under OPENBLAS_CORETYPE and read the kernel from their libraries")
+    bk.add_argument("--only", default=None)
+    bk.add_argument("--mutate", default=None)
     a = ap.parse_args()
+    if a.cmd == "blas-info":
+        run_blas_info(a)
+        return
+    if a.cmd == "blas-check":
+        run_blas_check(a)
+        return
     if a.cmd == "a6-check":
         run_a6_check(a)
         return
