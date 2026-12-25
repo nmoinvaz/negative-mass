@@ -236,3 +236,25 @@ One process at nice 10, about 160 MB.
    truncation whose source is not identified. Acceptance: the derived terms give the residual at the maximum within 10 %
    at k = 0 and 1 on S - at D = 6, after a planted term of known size is recovered; otherwise it fails. Depends on: this
    note.
+
+## Coordinator's review (#257)
+
+Read: the design (before the runs of record), the stop on K3 and the ruling of 2026-12-25 (issue comment 8069793653), the
+results and the diff. The files are those the task names, plus a pointer line in `constraint_plateau.md`.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, `nice -n 10`), into raw `I257-rpi5/mac_review`
+(`run_review.sh` there), on the stored runs: `analyze`, exit 1, its output equal line for line to the analyze section of
+`constraint_flux_output.txt` (blank lines aside); `analyze --mutate=flux_sign`, exit 1, the record's R1 lines. No run was
+repeated.
+
+Remarks.
+- The acceptance check is R5 in the summed (ray-integrated) form, as approved before the runs: met (p = 3.42, 3.33). The
+  per-cell form is the contrast and misses its band, because the two ray edge lines are first order.
+- R1 is not met as declared. Without the k = 3 brackets the values are printed beside it, post hoc, and change no verdict.
+- K3 failed on two bracket runs whose lo member collapses inside T_c; the cause is in the design. Bracket slabs with T_c
+  declared first are recommended task 1.
+- `swap_forms` fired on the summed form only, not on both as declared, because the measured per-cell p lies inside the
+  summed band. Reported, not changed.
+
+Status: *numerical evidence*. The flux form removes the 1/h² roundoff of the per-cell constraint (R2, R3); its own
+convergence is near third order at the finest pairs (R5).
