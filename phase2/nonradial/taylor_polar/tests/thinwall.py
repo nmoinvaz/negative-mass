@@ -457,10 +457,8 @@ def control(out, specs):
     """a control fires when the check it breaks fails: zc1 breaks STAR, mext0 breaks X, a neighbor's stored table breaks STORED"""
     ok = True
     for spec in specs:
-        if spec == "weak":
-            continue
         f = os.path.join(out, spec, "star_mut_zc1.json")
-        if os.path.exists(f):
+        if spec != "weak" and os.path.exists(f):
             s = jlines(f)[0]
             e = rel(s["alpha_c"], alpha0(spec))
             fires = e > STAR_BAR
@@ -470,12 +468,13 @@ def control(out, specs):
         if os.path.exists(f):
             dm = {x["gamma"]: float(x["d"]) for x in jlines(f) if x.get("cmd") == "d"}
             sx = json.load(open(os.path.join(out, spec, "scipy_x.json")))
+            sy = json.load(open(os.path.join(out, spec, "scipy_y.json")))
             for g in GAMMAS:
                 if g in dm:
-                    gap = rel(sx["D"][repr(g)], dm[g])
-                    fires = gap > AGREE_BAR
+                    gap, gapy = rel(sx["D"][repr(g)], dm[g]), rel(sy["D"][repr(g)], dm[g])
+                    fires = gap > AGREE_BAR and gapy > Y_BAR
                     ok &= fires
-                    print(f"control mext0 {spec} gamma {g:g}: gap_X = {gap:.3e} against the bar {AGREE_BAR:.0e}: {'fires' if fires else 'DOES NOT FIRE'}", flush=True)
+                    print(f"control mext0 {spec} gamma {g:g}: gap_X = {gap:.3e} against the bar {AGREE_BAR:.0e}, gap_Y = {gapy:.3e} against {Y_BAR:.0e}: {'fires' if fires else 'DOES NOT FIRE'}", flush=True)
     stored = {}
     for spec in COMPACT:
         path = os.path.join(RAW6, "data", f"dcmp_{spec}.json")
