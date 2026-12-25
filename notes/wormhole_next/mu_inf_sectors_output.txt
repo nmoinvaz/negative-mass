@@ -1,0 +1,136 @@
+# #362 even sector and complex mu: table of the records in I362-negative-mass-sprite1
+# rho_c from #34's K4 (lambda = 2) errors {3: 0.00680449999999988, 5: 0.00034880000000003797}: 19.51
+
+## A. even sector, real zeros in the window (zero near -1, near -2, others)
+M 3 kmax 2: 2 grid points (r1, rtol): [(0.2, 1e-12), (0.2, 1e-13)]
+  zero -2.964016473  at 2 of 2 grid points, half range S 9.4e-06  (min -2.964025866, max -2.964007081)
+  zero -1.009986325  at 2 of 2 grid points, half range S 2.0e-08  (min -1.009986345, max -1.009986304)
+M 3 kmax 4: 6 grid points (r1, rtol): [(0.18, 1e-12), (0.18, 1e-13), (0.2, 1e-12), (0.2, 1e-13), (0.22, 1e-12), (0.22, 1e-13)]
+  zero -3.654187189  at 1 of 6 grid points, half range S 0.0e+00  (min -3.654187189, max -3.654187189)
+  zero -2.323630477  at 6 of 6 grid points, half range S 9.6e-03  (min -2.333818896, max -2.314653793)
+  zero -2.003486420  at 6 of 6 grid points, half range S 1.4e-03  (min -2.004633287, max -2.001787936)
+  zero -1.010348799  at 6 of 6 grid points, half range S 8.7e-05  (min -1.010452856, max -1.010277919)
+  rejected sign changes (noise), rounded: [-3.665, -3.663, -3.662, -3.658, -3.65]
+M 5 kmax 4: 6 grid points (r1, rtol): [(0.18, 1e-12), (0.18, 1e-13), (0.2, 1e-12), (0.2, 1e-13), (0.22, 1e-12), (0.22, 1e-13)]
+  zero -3.758490102  at 1 of 6 grid points, half range S 0.0e+00  (min -3.758490102, max -3.758490102)
+  zero -3.363263341  at 1 of 6 grid points, half range S 0.0e+00  (min -3.363263341, max -3.363263341)
+  zero -3.309955744  at 1 of 6 grid points, half range S 0.0e+00  (min -3.309955744, max -3.309955744)
+  zero -3.168029314  at 1 of 6 grid points, half range S 0.0e+00  (min -3.168029314, max -3.168029314)
+  zero -3.064347162  at 2 of 6 grid points, half range S 3.9e-03  (min -3.069760588, max -3.062042991)
+  zero -2.998632639  at 1 of 6 grid points, half range S 0.0e+00  (min -2.998632639, max -2.998632639)
+  zero -2.884395193  at 4 of 6 grid points, half range S 3.7e-02  (min -2.916177053, max -2.842550572)
+  zero -1.946956791  at 5 of 6 grid points, half range S 8.9e-03  (min -1.955419639, max -1.937700325)
+  zero -1.000083117  at 6 of 6 grid points, half range S 1.2e-03  (min -1.001183802, max -0.998838321)
+  rejected sign changes (noise), rounded: [-1.96]
+
+## A'. sign of the departure from -1 and the bar
+zero near -1: mu_3 -1.010348799 (D3 -1.035e-02, S3 8.7e-05); mu_5 -1.000083117 (D5 -8.312e-05, S5 1.2e-03); E5 5.55e-04, bar B5 = E5 + S5 = 1.73e-03
+  sign at M = 5: undecided (|D5| 8.31e-05 vs bar 1.73e-03); alternation M = 3 -> 5: no; ratio |D3|/|D5| 124.5
+
+A''. even sector, real zeros on [0.2, 6.0] step 0.2 (M 3, kmax 4, r1 0.2, rtol 1e-12): zeros [], rejected []
+
+## B. argument-principle counts
+M 3 test odd kmax 3 r1 0.2 rtol 1e-12 sp 0.1: [-0.3, 6.0] x [-5.823, 5.823] (1.50 w): N +1.0000, points 193, max step 0.78, max mismatch 9.8e-05, 390 integrations -> valid
+    probe (m at a + 0.25 j w i, j = 1..6): 1.1e-09 3.3e-08 1.1e-06 2.1e-05 9.3e-06 7.0e-05
+M 3 test even kmax 4 r1 0.2 rtol 1e-12 sp 0.1: [-0.5, 6.0] x [-5.823, 5.823] (1.50 w): N +2.0000, points 195, max step 0.78, max mismatch 6.9e-02, 394 integrations -> valid
+    probe (m at a + 0.25 j w i, j = 1..6): 6.8e-05 1.2e-05 3.0e-04 3.9e-04 1.1e-02 2.9e-02
+M 5 test even kmax 4 r1 0.2 rtol 1e-12 sp 0.1: [-0.5, 6.0] x [-5.729, 5.729] (1.50 w): N +2.0000, points 194, max step 0.78, max mismatch 5.2e-02, 390 integrations -> valid
+    probe (m at a + 0.25 j w i, j = 1..6): 8.0e-05 2.3e-04 1.5e-04 3.1e-04 3.6e-03 2.0e-02
+M 3 test even kmax 4 r1 0.2 rtol 1e-12 sp 0.1: [-4.1, 0.25] x [-0.300, 0.300] (0.08 w): N +4.0043, points 63, max step 0.55, max mismatch 5.6e-02, 120 integrations -> valid
+    worst mismatch points (m, Re, Im): 5.60e-02 at -3.803+0.300i; 3.61e-02 at -3.507+0.300i; 3.53e-02 at -4.001+0.300i
+M 5 test even kmax 4 r1 0.2: UNDERSAMPLED edge (0.25+0.3j) -> (-4.1+0.3j): 4000 points, step 0.88 rad at t = 0.77259
+M 5 test odd kmax 5 r1 0.2 rtol 1e-12 sp 0.1: [-0.3, 6.0] x [-1.910, 1.910] (0.50 w): N +0.9999, points 106, max step 0.76, max mismatch 3.1e-02, 214 integrations -> valid
+    worst mismatch points (m, Re, Im): 3.13e-02 at -0.300+1.910i; 1.76e-02 at -0.200+1.910i; 1.73e-02 at +0.200+1.910i
+    probe (m at a + 0.25 j w i, j = 1..6): 3.2e-03 3.1e-02 2.2e-01 1.7e+00 3.6e+00 2.4e+00
+
+## B'. zeros polished by Mueller's method
+M 3 test even kmax 4 r1 0.2: zero -0.008872925+3.884178652i (converged, 28 iterations, from [0.05, 3.9]); zero - i omega = -8.873e-03+2.406e-03i
+M 3 test odd kmax 3 r1 0.2: zero -1.009687031+3.895620559i (converged, 30 iterations, from [-1.0, 3.9]); zero - i omega = -1.010e+00+1.385e-02i
+M 5 test even kmax 4 r1 0.2: zero +0.008555288+3.823307069i (converged, 27 iterations, from [0.0, 3.85]); zero - i omega = +8.555e-03+4.120e-03i
+M 3 test even kmax 2 r1 0.2: zero -11.381623900+4.053957684i (NOT converged, 60 iterations, from [0.0, 3.9]); zero - i omega = -1.138e+01+1.722e-01i
+M 3 test even kmax 4 r1 0.2: zero -1.008882221+3.948927408i (converged, 25 iterations, from [-0.95, 3.9]); zero - i omega = -1.009e+00+6.715e-02i
+M 5 test even kmax 4 r1 0.2: zero -0.944795701+3.879986834i (converged, 22 iterations, from [-1.0, 3.85]); zero - i omega = -9.448e-01+6.080e-02i
+M 5 test odd kmax 5 r1 0.2: zero -0.979246113+3.762548197i (converged, 27 iterations, from [-1.0, 3.8]); zero - i omega = -9.792e-01-5.664e-02i
+
+## C. checks of record
+M 3  PASS  Q0a f at real mu = #34's det  max relative difference 0.00e+00
+M 3  PASS  Q0b f(mu + 1e-6 i) against f(mu)  max |ratio - 1| 1.02e-04
+M 3  PASS  Q1 conjugate symmetry f(mu-bar) = conj f(mu)  max mismatch 8.12e-04
+M 3  PASS  Q2 counter on planted analytic functions  all 16 counts exact
+M 3  PASS  Q3a planted heat modes mu = -1, -2, -3 (even class, pair path)  zeros ['-3.000000000', '-2.000000000', '-1.000000000'] max |err| 2.3e-11
+M 3  PASS  Q4a boost on the axis: zero of the odd f at mu = 0  zero at -1.975e-10
+M 3  PASS  Q4b boost off the axis: count 1 on [-0.3, 0.3] x 0.5w and Mueller zero at 0  N = 1.0000; Mueller zeros ['-2.3e-10+2.7e-10i', '-9.1e-11+7.0e-11i', '-1.1e-10-2.6e-10i'], max |zero| 3.5e-10
+M 3  PASS  Q6 regression: #34's odd first zero at (r1, rtol) = (0.2, 1e-12)  zero -0.9651545087 against #34's record -0.9651545066, difference 2.1e-09
+M 5  PASS  Q3b flat even count [-3.5, -0.5] x 1.5w  N = 3.0000, want 3 (292 integrations)
+M 5  PASS  Q3d flat odd: counts 2 and 2 (-n -+ iw) and the zero -1 + iw  N = 2.0000, 2.0000; Mueller zero -1.000000000+3.819186746i (-1 + 3.819186746i), error 1.5e-13
+M 5  PASS  Q0a f at real mu = #34's det  max relative difference 0.00e+00
+M 5  PASS  Q0b f(mu + 1e-6 i) against f(mu)  max |ratio - 1| 2.58e-04
+M 5  PASS  Q1 conjugate symmetry f(mu-bar) = conj f(mu)  max mismatch 6.90e-03
+M 5  PASS  Q3a planted heat modes mu = -1, -2, -3 (even class, pair path)  zeros ['-3.000000000', '-2.000000000', '-1.000000000'] max |err| 1.4e-11
+M 5  PASS  Q4a boost on the axis: zero of the odd f at mu = 0  zero at 7.616e-05
+M 5  PASS  Q4b boost off the axis: count 1 on [-0.3, 0.3] x 0.5w and Mueller zero at 0  N = 0.9999; Mueller zeros ['1.4e-05+8.6e-06i', '1.5e-05-3.5e-05i', '1.3e-05-5.8e-06i'], max |zero| 3.8e-05
+M 5  PASS  Q6 regression: #34's odd first zero at (r1, rtol) = (0.2, 1e-12)  zero -1.0013331469 against #34's record -1.0014580339, difference 1.2e-04
+
+## C'. checks run before the code was frozen (development baselines; same code path for the tags listed)
+M 3  PASS  Q3d flat odd: counts 2 and 2 (-n -+ iw) and the zero -1 + iw  N = 2.0000, 2.0000; Mueller zero -1.000000000+3.881773043i (-1 + 3.881773043i), error 2.7e-13
+M 3  PASS  Q0a f at real mu = #34's det  max relative difference 0.00e+00
+M 3  PASS  Q0b f(mu + 1e-6 i) against f(mu)  max |ratio - 1| 1.02e-04
+M 3  PASS  Q1 conjugate symmetry f(mu-bar) = conj f(mu)  max mismatch 8.12e-04
+M 3  PASS  Q2 counter on planted analytic functions  all 16 counts exact
+M 3  PASS  Q3a planted heat modes mu = -1, -2, -3 (even class, pair path)  zeros ['-3.000000000', '-2.000000000', '-1.000000000'] max |err| 2.3e-11
+M 3  PASS  Q4a boost on the axis: zero of the odd f at mu = 0  zero at 1.444e-10
+M 3  PASS  Q4b boost off the axis: count 1 on [-0.3, 0.3] x 0.5w and Mueller zero at 0  N = 1.0000; Mueller zeros ['-2.3e-10+2.7e-10i', '-9.1e-11+7.0e-11i', '-1.1e-10-2.6e-10i'], max |zero| 3.5e-10
+M 3  PASS  Q5 sampling: count at initial spacing 0.1 and 0.05  N = 1.0000 and 1.0000 on [-0.3, 1.0] x 1.0w
+M 3  PASS  Q3b flat even count [-3.5, -0.5] x 1.5w  N = 3.0000, want 3 (296 integrations)
+M 3  PASS  Q3c flat even count [-1.5, -0.5] x 2.5w (-1 and -1 -+ 2iw)  N = 3.0000, want 3
+M 5  PASS  Q1 conjugate symmetry f(mu-bar) = conj f(mu)  max mismatch 6.90e-03
+M 5  PASS  Q0a f at real mu = #34's det  max relative difference 0.00e+00
+M 5  PASS  Q0b f(mu + 1e-6 i) against f(mu)  max |ratio - 1| 2.58e-04
+M 5  FAIL  Q1 conjugate symmetry f(mu-bar) = conj f(mu)  max mismatch 3.66e+00
+M 5  PASS  Q4a boost on the axis: zero of the odd f at mu = 0  zero at 7.616e-05
+M 5  PASS  Q4b boost off the axis: count 1 on [-0.3, 0.3] x 0.5w and Mueller zero at 0  N = 0.9999; Mueller zeros ['1.4e-05+8.6e-06i', '1.5e-05-3.5e-05i', '1.3e-05-5.8e-06i'], max |zero| 3.8e-05
+M 5  PASS  Q6 regression: #34's odd first zero at (r1, rtol) = (0.2, 1e-12)  zero -1.0013331469 against #34's record -1.0014580339, difference 1.2e-04
+
+## D. mutations (development runs)
+--mutate=nomubar (M 3): fired ['Q0b', 'Q1', 'Q4b']; held ['Q0a', 'Q2', 'Q3a', 'Q4a']
+    Q0b f(mu + 1e-6 i) against f(mu): max |ratio - 1| 1.37e+00
+    Q1 conjugate symmetry f(mu-bar) = conj f(mu): max mismatch 5.06e+27
+    Q4b boost off the axis: count 1 on [-0.3, 0.3] x 0.5w and Mueller zero at 0: N = nan; Mueller zeros ['-5.6e-03+1.7e-06i', '4.6e-02-1.7e-05i', '6.3e-02-1.3e-04i'], max |zero| 6.3e-02
+--mutate=scale_half (M 3): fired ['Q0a']; held ['Q0b', 'Q1', 'Q2', 'Q3a', 'Q4a', 'Q4b']
+    Q0a f at real mu = #34's det: max relative difference 4.00e+00
+--mutate=ph_part (M 3): fired ['Q0a', 'Q1', 'Q3a', 'Q4a']; held ['Q0b', 'Q2', 'Q4b']
+    Q0a f at real mu = #34's det: max relative difference 1.00e+00
+    Q1 conjugate symmetry f(mu-bar) = conj f(mu): max mismatch 2.00e+00
+    Q3a planted heat modes mu = -1, -2, -3 (even class, pair path): zeros [] max |err| inf
+    Q4a boost on the axis: zero of the odd f at mu = 0: zero at inf
+--mutate=jump_sum (M 3): fired ['Q0a', 'Q1', 'Q3a', 'Q4a', 'Q4b']; held ['Q0b', 'Q2']
+    Q0a f at real mu = #34's det: max relative difference 4.57e+10
+    Q1 conjugate symmetry f(mu-bar) = conj f(mu): max mismatch 2.00e+00
+    Q3a planted heat modes mu = -1, -2, -3 (even class, pair path): zeros [] max |err| inf
+    Q4a boost on the axis: zero of the odd f at mu = 0: zero at inf
+    Q4b boost off the axis: count 1 on [-0.3, 0.3] x 0.5w and Mueller zero at 0: N = -0.0000; Mueller zeros ['-2.4e+00-2.4e+00i', '-2.4e+00-2.4e+00i', '-2.4e+00+2.4e+00i'], max |zero| 3.4e+00
+--mutate=mu_sign (M 3): fired ['Q0a', 'Q3a']; held ['Q0b', 'Q1', 'Q2', 'Q4a', 'Q4b']
+    Q0a f at real mu = #34's det: max relative difference 5.29e+03
+    Q3a planted heat modes mu = -1, -2, -3 (even class, pair path): zeros [] max |err| inf
+--mutate=coef34 (M 3): fired ['Q0a', 'Q1', 'Q4a', 'Q4b']; held ['Q0b', 'Q2', 'Q3a']
+    Q0a f at real mu = #34's det: max relative difference 1.85e+00
+    Q1 conjugate symmetry f(mu-bar) = conj f(mu): max mismatch 1.30e-01
+    Q4a boost on the axis: zero of the odd f at mu = 0: zero at inf
+    Q4b boost off the axis: count 1 on [-0.3, 0.3] x 0.5w and Mueller zero at 0: N = 0.0000; Mueller zeros ['-9.0e+00+8.4e-01i', '-9.8e+00+2.7e+00i', '-8.8e+00-1.2e+00i'], max |zero| 1.0e+01
+--mutate=cnt_half (M 3): fired ['Q2', 'Q4b']; held ['Q0a', 'Q0b', 'Q1', 'Q3a', 'Q4a']
+    Q2 counter on planted analytic functions: g1 [-0.3,3]x[-2,2] sym 1.5000 want 3; g1 [-1.5,3]x[-2,2] sym 2.0000 want 4; g2 [-0.3,3]x[-2,2] sym 0.5000 want 1; g2 [-1.5,3]x[-2,2] sym 1.0000 want 2
+    Q4b boost off the axis: count 1 on [-0.3, 0.3] x 0.5w and Mueller zero at 0: N = 0.5000; Mueller zeros ['-2.3e-10+2.7e-10i', '-9.1e-11+7.0e-11i', '-1.1e-10-2.6e-10i'], max |zero| 3.5e-10
+--mutate=cnt_coarse (M 3): fired ['Q2']; held ['Q0a', 'Q0b', 'Q1', 'Q3a', 'Q4a', 'Q4b']
+    Q2 counter on planted analytic functions: g1 [-0.3,3]x[-2,2] rect -1.0000 want 3; g1 [-0.3,3]x[-2,2] sym 1.0000 want 3; g1 [-1.5,3]x[-2,2] rect 0.0000 want 4; g1 [-1.5,3]x[-2,2] sym -0.0000 want 4; g2 [-0.3,3]x[-2,2] sym 3.0000 want 1; g2 [-1.5,3]x[-2,2] rect -2.0000 want 2; g2 [1,3]x[-2,2] rect -2.0000 want 0; g2 [0.2,0.6]x[0.9,1.7] rect -2.0000 want 0; g2 [0.2,0.6]x[0.9,1.7] sym -2.0000 want 0
+--mutate=nomubar (M 3): fired ['Q3d']; held []
+    Q3d flat odd: counts 2 and 2 (-n -+ iw) and the zero -1 + iw: N = 0.0000, -0.0000; Mueller zero -5.435845887+5.716833045i (-1 + 3.881773043i), error 4.8e+00
+--mutate=mu_sign (M 3): fired ['Q3d']; held []
+    Q3d flat odd: counts 2 and 2 (-n -+ iw) and the zero -1 + iw: N = 0.0000, -0.0000; Mueller zero 4.999999999-3.881773043i (-1 + 3.881773043i), error 9.8e+00
+--mutate=cnt_half (M 3): fired ['Q3b']; held []
+    Q3b flat even count [-3.5, -0.5] x 1.5w: N = 1.5000, want 3 (296 integrations)
+--mutate=mu_sign (M 3): fired ['Q6']; held []
+    Q6 regression: #34's odd first zero at (r1, rtol) = (0.2, 1e-12): zero nan against #34's record -0.9651545066, difference inf
+--mutate=cnt_coarse (M 3): fired []; held ['Q5']
+--mutate=cnt_alias (M 3): fired ['Q2']; held []
+    Q2 counter on planted analytic functions: g2 [-1.5,3]x[-2,2] sym -30.0000 want 2; g2 [1,3]x[-2,2] sym -16.0000 want 0
+--mutate=cnt_alias (M 3): fired []; held ['Q5']
