@@ -139,7 +139,9 @@ rank-preserving root differs from the continuity root; with `lift-sign` L must l
 
 ## 2. Changes after the design
 
-Made before any run of record, while testing the engine on P2n (ε = 1e-2). Each is a change of method, not of a threshold or an acceptance.
+Made while testing the engine on P2n (ε = 1e-2) and at the pilot. Each is a change of method, not of a threshold or an acceptance. The
+last four rows (W projection, `--maxl/--maxt`, output, `rank-A`) came after the plants and controls of record (commits 4c6595bb and
+73265406); the plants' W-only checks were rerun with the projection (12 of 12 pass, §3.1).
 
 | design | as run | why |
 |---|---|---|
@@ -159,6 +161,10 @@ Made before any run of record, while testing the engine on P2n (ε = 1e-2). Each
 | L step floor | `hmin` 1e-45, not 1e-20 | the approach to an equilibrium has H ∝ the distance to it; at 1e-20 L stopped at d = 1e-8 − 3e-27 on P1 |
 | stop of a computation | `--slow` accepted steps without reaching the next grid point (default 4000, 250 for P1) or `--wall` seconds (default 6 h) ends it as `slow`, reported with its d | R and S past P1's touching point crawl: the envelope is a singular solution (field ∝ √(y² − 4κc²), not Lipschitz at g = 0), so R reached only d = κ_z(1 + 3.3e-6) in 250 steps (H ∼ 1e-8 in τ, where dd/dτ ∼ 4e-8) |
 | `P1:R-branch` | R passes if it ends on the envelope or stops as `slow` at the touching point (within 1e-3 of κ_z) after following the line to it; `P1:A-branch` still needs the line to d = 1e-3 | the prediction in §1.4 (R on the envelope) cannot be measured at g = 0. Rank-following switches off the line there (the rank root is the line's root before κ_z and the other root after), and the check fails if R stays on the line past κ_z, so it can fail |
+| W state after an accepted step | F″ is projected onto N = 0 by one Newton step when \|N/N_{F″}/F″\| < 1e-30 (the residual before the projection is the one tested and reported) | the series seeded at the previous end point carries that point's residual forward, so the accepted residuals climbed to the 1e-44 cap and W stalled at d = 1.5e-4 at point 1 (raw: `real/real1_W_stall_before_projection.txt`) |
+| stop of L and A, R, S | `--maxl` (default 40000 steps, 2·10⁶ for the real points) and `--maxt` (60000, 2·10⁶) | the pilot needed 36030 L steps and 16877 A and R steps |
+| output of a real point | each method's result is written as JSON as soon as it ends; W and L also write the least g, a thinned trace (d, g, κ, y, T̃) and the last state; from commit 9ac99b0a on, and for S and WS from the commit of the end-state change | a run of hours should not lose a finished method |
+| `rank-A` | observed as a stall of A at κ_z on P1 (label \`LINE (to d = ...)\`), not as a run along the envelope | §1.6 predicted a run on the envelope; the envelope is a singular solution (row above) and a rank-following root pick reaches it only at g = 0, where the rank root switches. The check named in §1.6 (A = LINE on P1) fires either way |
 
 Real points: findings (agreement of A, R, S, L with W, the class) print as `[RESULT]` and are not counted as failed checks; the checks
 (crossing state, \|N\| along W and L, L against W) print `[PASS]` or `[FAIL]`.

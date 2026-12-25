@@ -848,6 +848,23 @@ def dump(label, method, info, extra=None):
         json.dump(out, fh, indent=1)
 
 
+def end_state(eq, s0, info):
+    """diagnostics at the last accepted state of a computation: where it stopped and why (a3, N_F'', root gap, F'')"""
+    h = info["hist"]
+    if len(h) < 2:
+        return None
+    if isinstance(h[-1], dict):
+        dg = h[-1]
+    else:
+        d, v, z3 = h[-1]
+        w = info["flow"].wmap.get(d)
+        a3 = eq.coefs(s0.F + v, s0.F1 + z3, s0.eta - d)[3]
+        if w is None or a3 == 0:
+            return None
+        dg = diag(eq, s0, d, v, z3, real_part(w) / a3)
+    return {q: S(dg[q], 12) for q in ("d", "kap", "y", "F2", "a3", "rel", "g", "Tt", "Nres")}
+
+
 def branch_label(pl, d, y, v):
     for name, ex in (("LINE", pl.line(d)), ("ENV", pl.env(d))):
         if relerr(y, ex[0]) < mp.mpf("1e-12") and relerr(v, ex[1]) < mp.mpf("1e-12"):
@@ -1102,7 +1119,7 @@ def real_point(key, methods):
           f"F'' at the crossing {S(s0.F2, 12)} against #185 {REAL[key][2]}")
     run_methods(case, methods)
     for m, info in res.items():
-        dump(key, m, info, dict(kappa_z=S(case.kz, 12), d_t=S(case.dt, 12), yinf=S(case.yinf, 12)))
+        dump(key, m, info, dict(kappa_z=S(case.kz, 12), d_t=S(case.dt, 12), yinf=S(case.yinf, 12), end=end_state(case.eq, s0, info)))
     for m in ("W", "L"):
         if m in res:
             check(f"{key}:{m}-Nres", res[m]["maxres"] <= mp.mpf("1e-40"), f"max |N|/scale along {m} {S(res[m]['maxres'], 3)} (<= 1e-40), {res[m]['steps']} steps, {res[m]['reason']}")
