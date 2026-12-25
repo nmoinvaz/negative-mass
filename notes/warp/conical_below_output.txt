@@ -1,0 +1,346 @@
+### plants_final/P1.txt
+== plant P1
+    W d = 0.001: step 10, radius +inf, 1 s
+    A d = 0.001: step 261, H 0.1, evals 15203, 8 s
+[PASS] P1:W-Nres: max |N|/scale along W 2.07e-54 (<= 1e-40)
+[PASS] P1:L-Nres: max |N|/scale along L 1.53e-54 (<= 1e-40)
+[PASS] P1:W-branch: W on LINE, reason done, predicted LINE
+[PASS] P1:A-branch: A on LINE, reason done, predicted LINE
+[PASS] P1:R-branch: R on LINE (to d = 1.0e-8), reason slow at d = 1.000003277942065736239707e-8 (250 steps since the last grid point, 18 s); ends on the envelope or at the touching point d = 1.0e-8
+[PASS] P1:L-touch: L equilibrium at d = 1.0e-8; touching point d = 1.0e-8
+[PASS] P1:S-branch: S on LINE (to d = 1.0e-8), reason slow at d = 1.000000000164124598621941e-8 (250 steps since the last grid point, 32 s)
+[PASS] P1:WS-branch: WS on LINE (to d = 1.0e-8), reason stall at d = 0.00000001 (radius +inf)
+[PASS] P1:class: class N: L stops at d = 1.0e-8 with N_F'' relative 5.77e-35, T~ 0.0
+9 of 9 checks pass in 69 s
+exit 0
+### plants_final/P2.txt
+== plant P2n-2
+    W d = 0.001: step 111, radius 0.00114, 7 s
+    L d = 0.001: step 1430, H 0.00824, evals 263739, 86 s
+    A d = 0.001: step 1129, H 0.0118, evals 119871, 83 s
+    R d = 0.001: step 1129, H 0.0118, evals 119871, 92 s
+    A d = 0.001: step 239, H 0.0475, evals 14460, 12 s
+    W d = 0.001: step 91, radius 0.00123, 7 s
+[PASS] P2n-2:W-Nres: max |N|/scale along W 1.25e-45 (<= 1e-40)
+[PASS] P2n-2:L-Nres: max |N|/scale along L 1.01e-42 (<= 1e-40)
+[PASS] P2n-2:W-closed: W: worst rel. error 2.71e-44 over 8 grid points (done); closed form
+[PASS] P2n-2:L-closed: L: worst rel. error 1.66e-42 over 8 grid points (done); closed form
+[PASS] P2n-2:A-closed: A: worst rel. error 5.22e-24 over 8 grid points (done); closed form
+[PASS] P2n-2:R-closed: R: worst rel. error 5.22e-24 over 8 grid points (done); closed form
+[PASS] P2n-2:S-vs-W: S against a walk from its switch state: 7.23e-23 over 8 points; switch at d = 9.9172e-8, g 0.01
+[PASS] P2n-2:class: class U: L and W reach d = 1e-3; g_min L 0.01 at d = 0.0009958, W 0.01
+== plant P2n-3
+    W d = 0.001: step 304, radius 0.000408, 24 s
+    L d = 0.001: step 11912, H 0.000969, evals 2192607, 843 s
+    A d = 0.001: step 7278, H 0.00161, evals 809089, 663 s
+    R d = 0.001: step 7278, H 0.00161, evals 809089, 623 s
+    A d = 0.001: step 311, H 0.0461, evals 18449, 12 s
+    W d = 0.001: step 110, radius 0.00114, 10 s
+[PASS] P2n-3:W-Nres: max |N|/scale along W 2.4e-45 (<= 1e-40)
+[PASS] P2n-3:L-Nres: max |N|/scale along L 3.13e-42 (<= 1e-40)
+[PASS] P2n-3:W-closed: W: worst rel. error 1.54e-42 over 8 grid points (done); closed form
+[PASS] P2n-3:L-closed: L: worst rel. error 6.33e-42 over 8 grid points (done); closed form
+[PASS] P2n-3:A-closed: A: worst rel. error 1.68e-22 over 8 grid points (done); closed form
+[PASS] P2n-3:R-closed: R: worst rel. error 1.68e-22 over 8 grid points (done); closed form
+[PASS] P2n-3:S-vs-W: S against a walk from its switch state: 1.52e-22 over 8 points; switch at d = 1.25059e-8, g 0.001
+[PASS] P2n-3:class: class U: L and W reach d = 1e-3; g_min L 0.001 at d = 0.001, W 0.001
+== plant P2c-2
+[PASS] P2c-2:W-Nres: max |N|/scale along W 8.74e-45 (<= 1e-40)
+[PASS] P2c-2:L-Nres: max |N|/scale along L 3.54e-46 (<= 1e-40)
+[PASS] P2c-2:L-fold: L fold at d = 9.14678981254437e-9; closed form d_f = 9.14678981254437e-9 (d_f/kappa_z = 0.914679)
+[PASS] P2c-2:W-stall: W stall at d = 0.0000000091467898125443741745769699173 (radius 1.82e-29); d_f = 9.14678981254437e-9
+[PASS] P2c-2:A-stop: A stalled at d = 9.14678981254428004350084e-9 (step 4.16e-15 below 1.0e-14); d_end = 9.14678981254e-9, closed form d_f = 9.14678981254e-9; worst error before it 9.31e-30
+[PASS] P2c-2:R-stop: R stalled at d = 9.14678981254428004350084e-9 (step 4.16e-15 below 1.0e-14); d_end = 9.14678981254e-9, closed form d_f = 9.14678981254e-9; worst error before it 9.31e-30
+[PASS] P2c-2:class: class C: L folds at d_f = 9.1467898125443741746e-9, T~ 0.004975, N_F'' relative 6.1e-37
+== plant P2c-3
+[PASS] P2c-3:W-Nres: max |N|/scale along W 5.0e-45 (<= 1e-40)
+[PASS] P2c-3:L-Nres: max |N|/scale along L 3.28e-45 (<= 1e-40)
+[PASS] P2c-3:L-fold: L fold at d = 9.86646796527536e-9; closed form d_f = 9.86646796527536e-9 (d_f/kappa_z = 0.986647)
+[PASS] P2c-3:W-stall: W stall at d = 0.00000000986646796527535986265687615291 (radius 1.11e-29); d_f = 9.86646796527536e-9
+[PASS] P2c-3:A-stop: A stalled at d = 9.86646796527632755717791e-9 (step 6.7e-15 below 1.0e-14); d_end = 9.86646796528e-9, closed form d_f = 9.86646796528e-9; worst error before it 1.29e-29
+[PASS] P2c-3:R-stop: R stalled at d = 9.86646796527632755717791e-9 (step 6.7e-15 below 1.0e-14); d_end = 9.86646796528e-9, closed form d_f = 9.86646796528e-9; worst error before it 1.29e-29
+[PASS] P2c-3:class: class C: L folds at d_f = 9.8664679652753598627e-9, T~ 0.0004998, N_F'' relative 1.63e-37
+30 of 30 checks pass in 2588 s
+exit 0
+### controls_final/controls.txt
+0 of 0 checks pass in 0 s
+[PASS] control rank-A (A picks the root by rank): exit 1, fires ['P1:A-branch']: True; also fails: []; 32 s
+[PASS] control c-sign (plant c^2 -> -c^2): exit 1, fires ['P1:L-touch']: True; also fails: []; 11 s
+[PASS] control lift-sign (-T -> +T in the lifted field): exit 1, fires ['P2n-2:L-Nres']: True; also fails: ['P2n-2:L-closed']; 12 s
+[PASS] control walk-order (walk order 70 -> 6 without the residual test): exit 1, fires ['P2n-2:W-closed']: True; also fails: ['P2n-2:W-Nres']; 2 s
+[PASS] control seed-root (A seeded on the other finite root): exit 1, fires ['P2n-2:A-closed']: True; also fails: []; 7 s
+[PASS] control euler (Euler in place of BS in A and L): exit 1, fires ['P2n-2:A-closed', 'P2n-2:L-closed']: True; also fails: ['P2n-2:L-Nres']; 3 s
+[PASS] control floor-up (g_floor 1e-20 -> 1e-2): exit 1, fires ['P2n-3:class']: True; also fails: []; 739 s
+exit 0
+### real/real1_WLARS.txt
+== real1: crossing eta 1.1000625343815712793 F 1.4866531470218618863 F' 0.36999905965225703885 F'' -5607.75342219; y_inf 1.95064e-5, kappa_z/eta 3.47942e-9
+[PASS] real1:crossing: F'' at the crossing -5607.75342219 against #185 -5607.753422
+    W d = 0.001: step 329, radius 0.00113, 123 s
+    L d = 0.001: step 36030, H 0.0115, evals 4395922, 4697 s
+    A d = 0.001: step 16877, H 0.00453, evals 1179078, 883 s
+    R d = 0.001: step 16877, H 0.00453, evals 1179078, 802 s
+[PASS] real1:W-Nres: max |N|/scale along W 6.96e-45 (<= 1e-40), 329 steps, done
+[PASS] real1:L-Nres: max |N|/scale along L 1.33e-43 (<= 1e-40), 36030 steps, done
+[PASS] real1:L-vs-W: L against W over 8 grid points: worst 4.69e-43, first above 1e-12 at None; L done, W done
+[RESULT] real1:A-vs-W: agree: A against W over 8 grid points: worst 3.65e-23, first above 1e-12 at None; A done, W done
+[RESULT] real1:R-vs-W: agree: R against W over 8 grid points: worst 3.65e-23, first above 1e-12 at None; R done, W done
+[RESULT] real1:S-vs-W: differ: S against W over 6 grid points: worst 90.3, first above 1e-12 at 1.0e-8; S stalled at d = 0.00003298425493293649509604233 (step 7.43e-20 below 1.0e-14), W done
+[RESULT] real1:S-vs-WS: differ: worst 6.11e-22; switch at {'d': mpf('0.00000000349766729375357468991360013556268404697620915989000790406439511'), 'g': mpf('0.00017584876554014709911395145880636076633626578914978577995891486'), 'index': 53, 'F2': mpf('-5594.61017862353294399208402866460991406700860090440444658723208')}
+[RESULT] real1:class U: L and W reach d = 1e-3; g_min L 0.0001758 at d = 3.498e-9, W 0.0001759; kappa at g_min 3.84799e-9
+    W d 1.0e-10 y 2.00671898104e-5 y/line 1.0000103 y/env 3.0342027 F'' -5607.75023728 g 1.0 Ttilde 5.434e-6
+    W d 1.0e-9 y 2.5114358107e-5 y/line 1.000083 y/env 1.2008302 F'' -5607.67512856 g 1.0 Ttilde 1.566e-5
+    W d 1.0e-8 y 6.61511390568e-5 y/line 0.87545799 y/env 1.000254 F'' -3307.96572628 g 0.0002972 Ttilde 7.431e-5
+    W d 1.0e-7 y 0.000209276493432 y/line 0.3608732 y/env 1.0008036 F'' -1046.78174388 g 0.0009394 Ttilde 0.0002349
+    W d 1.0e-6 y 0.000662670583551 y/line 0.11793318 y/env 1.0025442 F'' -331.735205227 g 0.002965 Ttilde 0.0007419
+    W d 1.0e-5 y 0.00210437339906 y/line 0.037666065 y/env 1.0080775 F'' -105.621592232 g 0.009325 Ttilde 0.002337
+    W d 0.0001 y 0.00674363291494 y/line 0.012176207 y/env 1.0258696 F'' -34.1308777634 g 0.02899 Ttilde 0.007292
+    W d  0.001 y 0.022241268142 y/line 0.0041321726 y/env 1.0853038 F'' -11.566665872 g 0.0873 Ttilde 0.02201
+    L d 1.0e-10 y 2.00671898104e-5 y/line 1.0000103 y/env 3.0342027 F'' -5607.75023728 g 1.0 Ttilde 5.434e-6
+    L d 1.0e-9 y 2.5114358107e-5 y/line 1.000083 y/env 1.2008302 F'' -5607.67512856 g 1.0 Ttilde 1.566e-5
+    L d 1.0e-8 y 6.61511390568e-5 y/line 0.87545799 y/env 1.000254 F'' -3307.96572628 g 0.0002972 Ttilde 7.431e-5
+    L d 1.0e-7 y 0.000209276493432 y/line 0.3608732 y/env 1.0008036 F'' -1046.78174388 g 0.0009394 Ttilde 0.0002349
+    L d 1.0e-6 y 0.000662670583551 y/line 0.11793318 y/env 1.0025442 F'' -331.735205227 g 0.002965 Ttilde 0.0007419
+    L d 1.0e-5 y 0.00210437339906 y/line 0.037666065 y/env 1.0080775 F'' -105.621592232 g 0.009325 Ttilde 0.002337
+    L d 0.0001 y 0.00674363291494 y/line 0.012176207 y/env 1.0258696 F'' -34.1308777634 g 0.02899 Ttilde 0.007292
+    L d  0.001 y 0.022241268142 y/line 0.0041321726 y/env 1.0853038 F'' -11.566665872 g 0.0873 Ttilde 0.02201
+    A d 1.0e-10 y 2.00671898104e-5 y/line 1.0000103 y/env 3.0342027 F'' -5607.75023728 g 1.0 Ttilde 5.434e-6
+    A d 1.0e-9 y 2.5114358107e-5 y/line 1.000083 y/env 1.2008302 F'' -5607.67512856 g 1.0 Ttilde 1.566e-5
+    A d 1.0e-8 y 6.61511390568e-5 y/line 0.87545799 y/env 1.000254 F'' -3307.96572628 g 0.0002972 Ttilde 7.431e-5
+    A d 1.0e-7 y 0.000209276493432 y/line 0.3608732 y/env 1.0008036 F'' -1046.78174388 g 0.0009394 Ttilde 0.0002349
+    A d 1.0e-6 y 0.000662670583551 y/line 0.11793318 y/env 1.0025442 F'' -331.735205227 g 0.002965 Ttilde 0.0007419
+    A d 1.0e-5 y 0.00210437339906 y/line 0.037666065 y/env 1.0080775 F'' -105.621592232 g 0.009325 Ttilde 0.002337
+    A d 0.0001 y 0.00674363291494 y/line 0.012176207 y/env 1.0258696 F'' -34.1308777634 g 0.02899 Ttilde 0.007292
+    A d  0.001 y 0.022241268142 y/line 0.0041321726 y/env 1.0853038 F'' -11.566665872 g 0.0873 Ttilde 0.02201
+    R d 1.0e-10 y 2.00671898104e-5 y/line 1.0000103 y/env 3.0342027 F'' -5607.75023728 g 1.0 Ttilde 5.434e-6
+    R d 1.0e-9 y 2.5114358107e-5 y/line 1.000083 y/env 1.2008302 F'' -5607.67512856 g 1.0 Ttilde 1.566e-5
+    R d 1.0e-8 y 6.61511390568e-5 y/line 0.87545799 y/env 1.000254 F'' -3307.96572628 g 0.0002972 Ttilde 7.431e-5
+    R d 1.0e-7 y 0.000209276493432 y/line 0.3608732 y/env 1.0008036 F'' -1046.78174388 g 0.0009394 Ttilde 0.0002349
+    R d 1.0e-6 y 0.000662670583551 y/line 0.11793318 y/env 1.0025442 F'' -331.735205227 g 0.002965 Ttilde 0.0007419
+    R d 1.0e-5 y 0.00210437339906 y/line 0.037666065 y/env 1.0080775 F'' -105.621592232 g 0.009325 Ttilde 0.002337
+    R d 0.0001 y 0.00674363291494 y/line 0.012176207 y/env 1.0258696 F'' -34.1308777634 g 0.02899 Ttilde 0.007292
+    R d  0.001 y 0.022241268142 y/line 0.0041321726 y/env 1.0853038 F'' -11.566665872 g 0.0873 Ttilde 0.02201
+    S d 1.0e-10 y 2.00671898104e-5 y/line 1.0000103 y/env 3.0342027 F'' -5607.75023728 g 1.0 Ttilde 5.434e-6
+    S d 1.0e-9 y 2.5114358107e-5 y/line 1.000083 y/env 1.2008302 F'' -5607.67512856 g 1.0 Ttilde 1.566e-5
+    S d 1.0e-8 y 7.55483244637e-5 y/line 0.99982692 y/env 1.1423499 F'' -5604.01749592 g 0.4829 Ttilde 0.0001179
+    S d 1.0e-7 y 0.00058113341805 y/line 1.002518 y/env 2.7797036 F'' -5629.67945033 g 0.9326 Ttilde 0.001141
+    S d 1.0e-6 y 0.00575587166775 y/line 1.031092 y/env 8.7366696 F'' -5871.22235726 g 0.993 Ttilde 0.0115
+    S d 1.0e-5 y 0.073244252685 y/line 1.4352983 y/env 36.713216 F'' -9640.82562912 g 0.9993 Ttilde 0.1293
+4 of 4 checks pass in 6721 s
+exit 0
+### real/real1_WAS.txt
+== real1: crossing eta 1.1000625343815712793 F 1.4866531470218618863 F' 0.36999905965225703885 F'' -5607.75342219; y_inf 1.95064e-5, kappa_z/eta 3.47942e-9
+[PASS] real1:crossing: F'' at the crossing -5607.75342219 against #185 -5607.753422
+    W d = 0.001: step 329, radius 0.00113, 100 s
+    A d = 0.001: step 16877, H 0.00453, evals 1179078, 847 s
+[PASS] real1:W-Nres: max |N|/scale along W 6.96e-45 (<= 1e-40), 329 steps, done
+[RESULT] real1:A-vs-W: agree: A against W over 8 grid points: worst 3.65e-23, first above 1e-12 at None; A done, W done
+[RESULT] real1:S-vs-W: differ: S against W over 6 grid points: worst 90.3, first above 1e-12 at 1.0e-8; S stalled at d = 0.00003298425493293649509604233 (step 7.43e-20 below 1.0e-14), W done
+[RESULT] real1:S-vs-WS: differ: worst 6.11e-22; switch at {'d': mpf('0.00000000349766729375357468991360013556268404697620915989000790406439511'), 'g': mpf('0.00017584876554014709911395145880636076633626578914978577995891486'), 'index': 53, 'F2': mpf('-5594.61017862353294399208402866460991406700860090440444658723208')}
+    W d 1.0e-10 y 2.00671898104e-5 y/line 1.0000103 y/env 3.0342027 F'' -5607.75023728 g 1.0 Ttilde 5.434e-6
+    W d 1.0e-9 y 2.5114358107e-5 y/line 1.000083 y/env 1.2008302 F'' -5607.67512856 g 1.0 Ttilde 1.566e-5
+    W d 1.0e-8 y 6.61511390568e-5 y/line 0.87545799 y/env 1.000254 F'' -3307.96572628 g 0.0002972 Ttilde 7.431e-5
+    W d 1.0e-7 y 0.000209276493432 y/line 0.3608732 y/env 1.0008036 F'' -1046.78174388 g 0.0009394 Ttilde 0.0002349
+    W d 1.0e-6 y 0.000662670583551 y/line 0.11793318 y/env 1.0025442 F'' -331.735205227 g 0.002965 Ttilde 0.0007419
+    W d 1.0e-5 y 0.00210437339906 y/line 0.037666065 y/env 1.0080775 F'' -105.621592232 g 0.009325 Ttilde 0.002337
+    W d 0.0001 y 0.00674363291494 y/line 0.012176207 y/env 1.0258696 F'' -34.1308777634 g 0.02899 Ttilde 0.007292
+    W d  0.001 y 0.022241268142 y/line 0.0041321726 y/env 1.0853038 F'' -11.566665872 g 0.0873 Ttilde 0.02201
+    A d 1.0e-10 y 2.00671898104e-5 y/line 1.0000103 y/env 3.0342027 F'' -5607.75023728 g 1.0 Ttilde 5.434e-6
+    A d 1.0e-9 y 2.5114358107e-5 y/line 1.000083 y/env 1.2008302 F'' -5607.67512856 g 1.0 Ttilde 1.566e-5
+    A d 1.0e-8 y 6.61511390568e-5 y/line 0.87545799 y/env 1.000254 F'' -3307.96572628 g 0.0002972 Ttilde 7.431e-5
+    A d 1.0e-7 y 0.000209276493432 y/line 0.3608732 y/env 1.0008036 F'' -1046.78174388 g 0.0009394 Ttilde 0.0002349
+    A d 1.0e-6 y 0.000662670583551 y/line 0.11793318 y/env 1.0025442 F'' -331.735205227 g 0.002965 Ttilde 0.0007419
+    A d 1.0e-5 y 0.00210437339906 y/line 0.037666065 y/env 1.0080775 F'' -105.621592232 g 0.009325 Ttilde 0.002337
+    A d 0.0001 y 0.00674363291494 y/line 0.012176207 y/env 1.0258696 F'' -34.1308777634 g 0.02899 Ttilde 0.007292
+    A d  0.001 y 0.022241268142 y/line 0.0041321726 y/env 1.0853038 F'' -11.566665872 g 0.0873 Ttilde 0.02201
+    S d 1.0e-10 y 2.00671898104e-5 y/line 1.0000103 y/env 3.0342027 F'' -5607.75023728 g 1.0 Ttilde 5.434e-6
+    S d 1.0e-9 y 2.5114358107e-5 y/line 1.000083 y/env 1.2008302 F'' -5607.67512856 g 1.0 Ttilde 1.566e-5
+    S d 1.0e-8 y 7.55483244637e-5 y/line 0.99982692 y/env 1.1423499 F'' -5604.01749592 g 0.4829 Ttilde 0.0001179
+    S d 1.0e-7 y 0.00058113341805 y/line 1.002518 y/env 2.7797036 F'' -5629.67945033 g 0.9326 Ttilde 0.001141
+    S d 1.0e-6 y 0.00575587166775 y/line 1.031092 y/env 8.7366696 F'' -5871.22235726 g 0.993 Ttilde 0.0115
+    S d 1.0e-5 y 0.073244252685 y/line 1.4352983 y/env 36.713216 F'' -9640.82562912 g 0.9993 Ttilde 0.1293
+2 of 2 checks pass in 1078 s
+exit 0
+### real/real2_WLARS.txt
+== real2: crossing eta 1.7085396557320796262 F 1.9796736486626004412 F' 0.43156445165696006855 F'' -4547.84925631; y_inf 4.39187e-5, kappa_z/eta 9.66057e-9
+[PASS] real2:crossing: F'' at the crossing -4547.84925631 against #185 -4547.849256
+    W d = 0.001: step 239, radius 0.00112, 64 s
+    L d = 0.001: step 19818, H 0.0107, evals 2521090, 2745 s
+    A d = 0.001: step 11686, H 0.000751, evals 797593, 781 s
+    R d = 0.001: step 11326, H 0.000789, evals 782293, 536 s
+[PASS] real2:W-Nres: max |N|/scale along W 1.61e-45 (<= 1e-40), 239 steps, done
+[PASS] real2:L-Nres: max |N|/scale along L 6.19e-45 (<= 1e-40), 19818 steps, done
+[PASS] real2:L-vs-W: L against W over 8 grid points: worst 1.64e-42, first above 1e-12 at None; L done, W done
+[RESULT] real2:A-vs-W: agree: A against W over 8 grid points: worst 3.94e-23, first above 1e-12 at None; A done, W done
+[RESULT] real2:R-vs-W: agree: R against W over 8 grid points: worst 1.67e-22, first above 1e-12 at None; R done, W done
+[RESULT] real2:S-vs-W: differ: S against W over 6 grid points: worst 44.5, first above 1e-12 at 1.0e-8; S stalled at d = 0.00004743611441983382538184186 (step 1.12e-20 below 1.0e-14), W done
+[RESULT] real2:S-vs-WS: differ: worst 3.43e-22; switch at {'d': mpf('0.00000000973881595252123681336134073127400499811349334393557363684348109'), 'g': mpf('0.00029050674362796217802009785763108073881155885943655364553792923'), 'index': 65, 'F2': mpf('-4531.67503208046248590076271134271656441247344364024386295238309')}
+[RESULT] real2:class U: L and W reach d = 1e-3; g_min L 0.0002905 at d = 9.741e-9, W 0.0002905; kappa at g_min 1.66405e-8
+    W d 1.0e-10 y 4.43735440982e-5 y/line 1.0000052 y/env 4.9655547 F'' -4547.84994073 g 0.9999 Ttilde 3.221e-6
+    W d 1.0e-9 y 4.84667523369e-5 y/line 1.0000477 y/env 1.7150967 F'' -4547.84923242 g 0.9999 Ttilde 3.891e-6
+    W d 1.0e-8 y 8.93793269269e-5 y/line 1.0000643 y/env 1.000212 F'' -4469.52003163 g 0.0002943 Ttilde 7.357e-5
+    W d 1.0e-7 y 0.00028273174758 y/line 0.5673493 y/env 1.0006708 F'' -1414.14210497 g 0.00093 Ttilde 0.0002325
+    W d 1.0e-6 y 0.000894952753132 y/line 0.19524171 y/env 1.0021252 F'' -447.959485336 g 0.002936 Ttilde 0.0007338
+    W d 1.0e-5 y 0.00283889971306 y/line 0.062659899 y/env 1.006759 F'' -142.434237145 g 0.009234 Ttilde 0.002306
+    W d 0.0001 y 0.00906711110424 y/line 0.020225354 y/env 1.0217599 F'' -45.8439157331 g 0.02873 Ttilde 0.007152
+    W d  0.001 y 0.0296187084034 y/line 0.0068255809 y/env 1.0727539 F'' -15.3753075598 g 0.08703 Ttilde 0.02123
+    L d 1.0e-10 y 4.43735440982e-5 y/line 1.0000052 y/env 4.9655547 F'' -4547.84994073 g 0.9999 Ttilde 3.221e-6
+    L d 1.0e-9 y 4.84667523369e-5 y/line 1.0000477 y/env 1.7150967 F'' -4547.84923242 g 0.9999 Ttilde 3.891e-6
+    L d 1.0e-8 y 8.93793269269e-5 y/line 1.0000643 y/env 1.000212 F'' -4469.52003163 g 0.0002943 Ttilde 7.357e-5
+    L d 1.0e-7 y 0.00028273174758 y/line 0.5673493 y/env 1.0006708 F'' -1414.14210497 g 0.00093 Ttilde 0.0002325
+    L d 1.0e-6 y 0.000894952753132 y/line 0.19524171 y/env 1.0021252 F'' -447.959485336 g 0.002936 Ttilde 0.0007338
+    L d 1.0e-5 y 0.00283889971306 y/line 0.062659899 y/env 1.006759 F'' -142.434237145 g 0.009234 Ttilde 0.002306
+    L d 0.0001 y 0.00906711110424 y/line 0.020225354 y/env 1.0217599 F'' -45.8439157331 g 0.02873 Ttilde 0.007152
+    L d  0.001 y 0.0296187084034 y/line 0.0068255809 y/env 1.0727539 F'' -15.3753075598 g 0.08703 Ttilde 0.02123
+    A d 1.0e-10 y 4.43735440982e-5 y/line 1.0000052 y/env 4.9655547 F'' -4547.84994073 g 0.9999 Ttilde 3.221e-6
+    A d 1.0e-9 y 4.84667523369e-5 y/line 1.0000477 y/env 1.7150967 F'' -4547.84923242 g 0.9999 Ttilde 3.891e-6
+    A d 1.0e-8 y 8.93793269269e-5 y/line 1.0000643 y/env 1.000212 F'' -4469.52003163 g 0.0002943 Ttilde 7.357e-5
+    A d 1.0e-7 y 0.00028273174758 y/line 0.5673493 y/env 1.0006708 F'' -1414.14210497 g 0.00093 Ttilde 0.0002325
+    A d 1.0e-6 y 0.000894952753132 y/line 0.19524171 y/env 1.0021252 F'' -447.959485336 g 0.002936 Ttilde 0.0007338
+    A d 1.0e-5 y 0.00283889971306 y/line 0.062659899 y/env 1.006759 F'' -142.434237145 g 0.009234 Ttilde 0.002306
+    A d 0.0001 y 0.00906711110424 y/line 0.020225354 y/env 1.0217599 F'' -45.8439157331 g 0.02873 Ttilde 0.007152
+    A d  0.001 y 0.0296187084034 y/line 0.0068255809 y/env 1.0727539 F'' -15.3753075598 g 0.08703 Ttilde 0.02123
+    R d 1.0e-10 y 4.43735440982e-5 y/line 1.0000052 y/env 4.9655547 F'' -4547.84994073 g 0.9999 Ttilde 3.221e-6
+    R d 1.0e-9 y 4.84667523369e-5 y/line 1.0000477 y/env 1.7150967 F'' -4547.84923242 g 0.9999 Ttilde 3.891e-6
+    R d 1.0e-8 y 8.93793269269e-5 y/line 1.0000643 y/env 1.000212 F'' -4469.52003163 g 0.0002943 Ttilde 7.357e-5
+    R d 1.0e-7 y 0.00028273174758 y/line 0.5673493 y/env 1.0006708 F'' -1414.14210497 g 0.00093 Ttilde 0.0002325
+    R d 1.0e-6 y 0.000894952753132 y/line 0.19524171 y/env 1.0021252 F'' -447.959485336 g 0.002936 Ttilde 0.0007338
+    R d 1.0e-5 y 0.00283889971306 y/line 0.062659899 y/env 1.006759 F'' -142.434237145 g 0.009234 Ttilde 0.002306
+    R d 0.0001 y 0.00906711110424 y/line 0.020225354 y/env 1.0217599 F'' -45.8439157331 g 0.02873 Ttilde 0.007152
+    R d  0.001 y 0.0296187084034 y/line 0.0068255809 y/env 1.0727539 F'' -15.3753075598 g 0.08703 Ttilde 0.02123
+    S d 1.0e-10 y 4.43735440982e-5 y/line 1.0000052 y/env 4.9655547 F'' -4547.84994073 g 0.9999 Ttilde 3.221e-6
+    S d 1.0e-9 y 4.84667523369e-5 y/line 1.0000477 y/env 1.7150967 F'' -4547.84923242 g 0.9999 Ttilde 3.891e-6
+    S d 1.0e-8 y 8.93886797344e-5 y/line 1.0001689 y/env 1.0003167 F'' -4535.98609032 g 0.01447 Ttilde 7.478e-5
+    S d 1.0e-7 y 0.000498786891018 y/line 1.0010743 y/env 1.7655215 F'' -4556.47847324 g 0.8236 Ttilde 0.0007859
+    S d 1.0e-6 y 0.00466108439148 y/line 1.0209469 y/env 5.229849 F'' -4692.69251749 g 0.981 Ttilde 0.007957
+    S d 1.0e-5 y 0.0542501527009 y/line 1.2670902 y/env 19.791201 F'' -6486.28271021 g 0.9983 Ttilde 0.0861
+4 of 4 checks pass in 4311 s
+exit 0
+### real/real2_AS.txt
+== real2: crossing eta 1.7085396557320796262 F 1.9796736486626004412 F' 0.43156445165696006855 F'' -4547.84925631; y_inf 4.39187e-5, kappa_z/eta 9.66057e-9
+[PASS] real2:crossing: F'' at the crossing -4547.84925631 against #185 -4547.849256
+    A d = 0.001: step 11686, H 0.000751, evals 797593, 901 s
+[RESULT] real2:S-vs-WS: differ: worst 3.43e-22; switch at {'d': mpf('0.00000000973881595252123681336134073127400499811349334393557363684348109'), 'g': mpf('0.00029050674362796217802009785763108073881155885943655364553792923'), 'index': 65, 'F2': mpf('-4531.67503208046248590076271134271656441247344364024386295238309')}
+    A d 1.0e-10 y 4.43735440982e-5 y/line 1.0000052 y/env 4.9655547 F'' -4547.84994073 g 0.9999 Ttilde 3.221e-6
+    A d 1.0e-9 y 4.84667523369e-5 y/line 1.0000477 y/env 1.7150967 F'' -4547.84923242 g 0.9999 Ttilde 3.891e-6
+    A d 1.0e-8 y 8.93793269269e-5 y/line 1.0000643 y/env 1.000212 F'' -4469.52003163 g 0.0002943 Ttilde 7.357e-5
+    A d 1.0e-7 y 0.00028273174758 y/line 0.5673493 y/env 1.0006708 F'' -1414.14210497 g 0.00093 Ttilde 0.0002325
+    A d 1.0e-6 y 0.000894952753132 y/line 0.19524171 y/env 1.0021252 F'' -447.959485336 g 0.002936 Ttilde 0.0007338
+    A d 1.0e-5 y 0.00283889971306 y/line 0.062659899 y/env 1.006759 F'' -142.434237145 g 0.009234 Ttilde 0.002306
+    A d 0.0001 y 0.00906711110424 y/line 0.020225354 y/env 1.0217599 F'' -45.8439157331 g 0.02873 Ttilde 0.007152
+    A d  0.001 y 0.0296187084034 y/line 0.0068255809 y/env 1.0727539 F'' -15.3753075598 g 0.08703 Ttilde 0.02123
+    S d 1.0e-10 y 4.43735440982e-5 y/line 1.0000052 y/env 4.9655547 F'' -4547.84994073 g 0.9999 Ttilde 3.221e-6
+    S d 1.0e-9 y 4.84667523369e-5 y/line 1.0000477 y/env 1.7150967 F'' -4547.84923242 g 0.9999 Ttilde 3.891e-6
+    S d 1.0e-8 y 8.93886797344e-5 y/line 1.0001689 y/env 1.0003167 F'' -4535.98609032 g 0.01447 Ttilde 7.478e-5
+    S d 1.0e-7 y 0.000498786891018 y/line 1.0010743 y/env 1.7655215 F'' -4556.47847324 g 0.8236 Ttilde 0.0007859
+    S d 1.0e-6 y 0.00466108439148 y/line 1.0209469 y/env 5.229849 F'' -4692.69251749 g 0.981 Ttilde 0.007957
+    S d 1.0e-5 y 0.0542501527009 y/line 1.2670902 y/env 19.791201 F'' -6486.28271021 g 0.9983 Ttilde 0.0861
+1 of 1 checks pass in 1084 s
+exit 0
+### real/real3_WLARS.txt
+== real3: crossing eta 1.7085396557320796262 F -1.9796736486626004412 F' -0.43156445165696006855 F'' 4547.84925631; y_inf -4.39187e-5, kappa_z/eta 9.66057e-9
+[PASS] real3:crossing: F'' at the crossing 4547.84925631 against #185 4547.849256
+    W d = 0.001: step 239, radius 0.00112, 63 s
+    L d = 0.001: step 19818, H 0.0107, evals 2521090, 2846 s
+    A d = 0.001: step 11686, H 0.000751, evals 797593, 589 s
+    R d = 0.001: step 11326, H 0.000789, evals 782293, 594 s
+[PASS] real3:W-Nres: max |N|/scale along W 1.61e-45 (<= 1e-40), 239 steps, done
+[PASS] real3:L-Nres: max |N|/scale along L 6.19e-45 (<= 1e-40), 19818 steps, done
+[PASS] real3:L-vs-W: L against W over 8 grid points: worst 1.64e-42, first above 1e-12 at None; L done, W done
+[RESULT] real3:A-vs-W: agree: A against W over 8 grid points: worst 3.94e-23, first above 1e-12 at None; A done, W done
+[RESULT] real3:R-vs-W: agree: R against W over 8 grid points: worst 1.67e-22, first above 1e-12 at None; R done, W done
+[RESULT] real3:S-vs-W: differ: S against W over 6 grid points: worst 44.5, first above 1e-12 at 1.0e-8; S stalled at d = 0.00004743611441983382538184186 (step 1.12e-20 below 1.0e-14), W done
+[RESULT] real3:S-vs-WS: differ: worst 3.43e-22; switch at {'d': mpf('0.00000000973881595252123681336134073127400499811349334393557363684348109'), 'g': mpf('0.00029050674362796217802009785763108073881155885943655364553792923'), 'index': 65, 'F2': mpf('4531.67503208046248590076271134271656441247344364024386295238309')}
+[RESULT] real3:class U: L and W reach d = 1e-3; g_min L 0.0002905 at d = 9.741e-9, W 0.0002905; kappa at g_min 1.66405e-8
+    W d 1.0e-10 y -4.43735440982e-5 y/line 1.0000052 y/env -4.9655547 F'' 4547.84994073 g 0.9999 Ttilde 3.221e-6
+    W d 1.0e-9 y -4.84667523369e-5 y/line 1.0000477 y/env -1.7150967 F'' 4547.84923242 g 0.9999 Ttilde 3.891e-6
+    W d 1.0e-8 y -8.93793269269e-5 y/line 1.0000643 y/env -1.000212 F'' 4469.52003163 g 0.0002943 Ttilde 7.357e-5
+    W d 1.0e-7 y -0.00028273174758 y/line 0.5673493 y/env -1.0006708 F'' 1414.14210497 g 0.00093 Ttilde 0.0002325
+    W d 1.0e-6 y -0.000894952753132 y/line 0.19524171 y/env -1.0021252 F'' 447.959485336 g 0.002936 Ttilde 0.0007338
+    W d 1.0e-5 y -0.00283889971306 y/line 0.062659899 y/env -1.006759 F'' 142.434237145 g 0.009234 Ttilde 0.002306
+    W d 0.0001 y -0.00906711110424 y/line 0.020225354 y/env -1.0217599 F'' 45.8439157331 g 0.02873 Ttilde 0.007152
+    W d  0.001 y -0.0296187084034 y/line 0.0068255809 y/env -1.0727539 F'' 15.3753075598 g 0.08703 Ttilde 0.02123
+    L d 1.0e-10 y -4.43735440982e-5 y/line 1.0000052 y/env -4.9655547 F'' 4547.84994073 g 0.9999 Ttilde 3.221e-6
+    L d 1.0e-9 y -4.84667523369e-5 y/line 1.0000477 y/env -1.7150967 F'' 4547.84923242 g 0.9999 Ttilde 3.891e-6
+    L d 1.0e-8 y -8.93793269269e-5 y/line 1.0000643 y/env -1.000212 F'' 4469.52003163 g 0.0002943 Ttilde 7.357e-5
+    L d 1.0e-7 y -0.00028273174758 y/line 0.5673493 y/env -1.0006708 F'' 1414.14210497 g 0.00093 Ttilde 0.0002325
+    L d 1.0e-6 y -0.000894952753132 y/line 0.19524171 y/env -1.0021252 F'' 447.959485336 g 0.002936 Ttilde 0.0007338
+    L d 1.0e-5 y -0.00283889971306 y/line 0.062659899 y/env -1.006759 F'' 142.434237145 g 0.009234 Ttilde 0.002306
+    L d 0.0001 y -0.00906711110424 y/line 0.020225354 y/env -1.0217599 F'' 45.8439157331 g 0.02873 Ttilde 0.007152
+    L d  0.001 y -0.0296187084034 y/line 0.0068255809 y/env -1.0727539 F'' 15.3753075598 g 0.08703 Ttilde 0.02123
+    A d 1.0e-10 y -4.43735440982e-5 y/line 1.0000052 y/env -4.9655547 F'' 4547.84994073 g 0.9999 Ttilde 3.221e-6
+    A d 1.0e-9 y -4.84667523369e-5 y/line 1.0000477 y/env -1.7150967 F'' 4547.84923242 g 0.9999 Ttilde 3.891e-6
+    A d 1.0e-8 y -8.93793269269e-5 y/line 1.0000643 y/env -1.000212 F'' 4469.52003163 g 0.0002943 Ttilde 7.357e-5
+    A d 1.0e-7 y -0.00028273174758 y/line 0.5673493 y/env -1.0006708 F'' 1414.14210497 g 0.00093 Ttilde 0.0002325
+    A d 1.0e-6 y -0.000894952753132 y/line 0.19524171 y/env -1.0021252 F'' 447.959485336 g 0.002936 Ttilde 0.0007338
+    A d 1.0e-5 y -0.00283889971306 y/line 0.062659899 y/env -1.006759 F'' 142.434237145 g 0.009234 Ttilde 0.002306
+    A d 0.0001 y -0.00906711110424 y/line 0.020225354 y/env -1.0217599 F'' 45.8439157331 g 0.02873 Ttilde 0.007152
+    A d  0.001 y -0.0296187084034 y/line 0.0068255809 y/env -1.0727539 F'' 15.3753075598 g 0.08703 Ttilde 0.02123
+    R d 1.0e-10 y -4.43735440982e-5 y/line 1.0000052 y/env -4.9655547 F'' 4547.84994073 g 0.9999 Ttilde 3.221e-6
+    R d 1.0e-9 y -4.84667523369e-5 y/line 1.0000477 y/env -1.7150967 F'' 4547.84923242 g 0.9999 Ttilde 3.891e-6
+    R d 1.0e-8 y -8.93793269269e-5 y/line 1.0000643 y/env -1.000212 F'' 4469.52003163 g 0.0002943 Ttilde 7.357e-5
+    R d 1.0e-7 y -0.00028273174758 y/line 0.5673493 y/env -1.0006708 F'' 1414.14210497 g 0.00093 Ttilde 0.0002325
+    R d 1.0e-6 y -0.000894952753132 y/line 0.19524171 y/env -1.0021252 F'' 447.959485336 g 0.002936 Ttilde 0.0007338
+    R d 1.0e-5 y -0.00283889971306 y/line 0.062659899 y/env -1.006759 F'' 142.434237145 g 0.009234 Ttilde 0.002306
+    R d 0.0001 y -0.00906711110424 y/line 0.020225354 y/env -1.0217599 F'' 45.8439157331 g 0.02873 Ttilde 0.007152
+    R d  0.001 y -0.0296187084034 y/line 0.0068255809 y/env -1.0727539 F'' 15.3753075598 g 0.08703 Ttilde 0.02123
+    S d 1.0e-10 y -4.43735440982e-5 y/line 1.0000052 y/env -4.9655547 F'' 4547.84994073 g 0.9999 Ttilde 3.221e-6
+    S d 1.0e-9 y -4.84667523369e-5 y/line 1.0000477 y/env -1.7150967 F'' 4547.84923242 g 0.9999 Ttilde 3.891e-6
+    S d 1.0e-8 y -8.93886797344e-5 y/line 1.0001689 y/env -1.0003167 F'' 4535.98609032 g 0.01447 Ttilde 7.478e-5
+    S d 1.0e-7 y -0.000498786891018 y/line 1.0010743 y/env -1.7655215 F'' 4556.47847324 g 0.8236 Ttilde 0.0007859
+    S d 1.0e-6 y -0.00466108439148 y/line 1.0209469 y/env -5.229849 F'' 4692.69251749 g 0.981 Ttilde 0.007957
+    S d 1.0e-5 y -0.0542501527009 y/line 1.2670902 y/env -19.791201 F'' 6486.28271021 g 0.9983 Ttilde 0.0861
+4 of 4 checks pass in 4287 s
+exit 0
+### real/mut_rank-A_real1.txt
+== real1: crossing eta 1.1000625343815712793 F 1.4866531470218618863 F' 0.36999905965225703885 F'' -5607.75342219; y_inf 1.95064e-5, kappa_z/eta 3.47942e-9
+[PASS] real1:crossing: F'' at the crossing -5607.75342219 against #185 -5607.753422
+    W d = 0.001: step 329, radius 0.00113, 102 s
+    A d = 0.001: step 16877, H 0.00453, evals 1179078, 1250 s
+[PASS] real1:W-Nres: max |N|/scale along W 6.96e-45 (<= 1e-40), 329 steps, done
+[RESULT] real1:A-vs-W: agree: A against W over 8 grid points: worst 3.65e-23, first above 1e-12 at None; A done, W done
+    W d 1.0e-10 y 2.00671898104e-5 y/line 1.0000103 y/env 3.0342027 F'' -5607.75023728 g 1.0 Ttilde 5.434e-6
+    W d 1.0e-9 y 2.5114358107e-5 y/line 1.000083 y/env 1.2008302 F'' -5607.67512856 g 1.0 Ttilde 1.566e-5
+    W d 1.0e-8 y 6.61511390568e-5 y/line 0.87545799 y/env 1.000254 F'' -3307.96572628 g 0.0002972 Ttilde 7.431e-5
+    W d 1.0e-7 y 0.000209276493432 y/line 0.3608732 y/env 1.0008036 F'' -1046.78174388 g 0.0009394 Ttilde 0.0002349
+    W d 1.0e-6 y 0.000662670583551 y/line 0.11793318 y/env 1.0025442 F'' -331.735205227 g 0.002965 Ttilde 0.0007419
+    W d 1.0e-5 y 0.00210437339906 y/line 0.037666065 y/env 1.0080775 F'' -105.621592232 g 0.009325 Ttilde 0.002337
+    W d 0.0001 y 0.00674363291494 y/line 0.012176207 y/env 1.0258696 F'' -34.1308777634 g 0.02899 Ttilde 0.007292
+    W d  0.001 y 0.022241268142 y/line 0.0041321726 y/env 1.0853038 F'' -11.566665872 g 0.0873 Ttilde 0.02201
+    A d 1.0e-10 y 2.00671898104e-5 y/line 1.0000103 y/env 3.0342027 F'' -5607.75023728 g 1.0 Ttilde 5.434e-6
+    A d 1.0e-9 y 2.5114358107e-5 y/line 1.000083 y/env 1.2008302 F'' -5607.67512856 g 1.0 Ttilde 1.566e-5
+    A d 1.0e-8 y 6.61511390568e-5 y/line 0.87545799 y/env 1.000254 F'' -3307.96572628 g 0.0002972 Ttilde 7.431e-5
+    A d 1.0e-7 y 0.000209276493432 y/line 0.3608732 y/env 1.0008036 F'' -1046.78174388 g 0.0009394 Ttilde 0.0002349
+    A d 1.0e-6 y 0.000662670583551 y/line 0.11793318 y/env 1.0025442 F'' -331.735205227 g 0.002965 Ttilde 0.0007419
+    A d 1.0e-5 y 0.00210437339906 y/line 0.037666065 y/env 1.0080775 F'' -105.621592232 g 0.009325 Ttilde 0.002337
+    A d 0.0001 y 0.00674363291494 y/line 0.012176207 y/env 1.0258696 F'' -34.1308777634 g 0.02899 Ttilde 0.007292
+    A d  0.001 y 0.022241268142 y/line 0.0041321726 y/env 1.0853038 F'' -11.566665872 g 0.0873 Ttilde 0.02201
+2 of 2 checks pass in 1352 s
+exit 0
+### real/mut_lift-sign_real1.txt
+== real1: crossing eta 1.1000625343815712793 F 1.4866531470218618863 F' 0.36999905965225703885 F'' -5607.75342219; y_inf 1.95064e-5, kappa_z/eta 3.47942e-9
+[PASS] real1:crossing: F'' at the crossing -5607.75342219 against #185 -5607.753422
+    W d = 0.001: step 329, radius 0.00113, 100 s
+[PASS] real1:W-Nres: max |N|/scale along W 6.96e-45 (<= 1e-40), 329 steps, done
+[FAIL] real1:L-Nres: max |N|/scale along L 4.79e-5 (<= 1e-40), 42 steps, fold
+[FAIL] real1:L-vs-W: L against W over 2 grid points: worst 2.79e-5, first above 1e-12 at 1.0e-10; L fold, W done
+[RESULT] real1:class C: L folds at d_f = 3.4727761193894341348e-9, T~ 4.382e-5, N_F'' relative 6.9e-39; kappa at g_min 3.8199e-9
+    W d 1.0e-10 y 2.00671898104e-5 y/line 1.0000103 y/env 3.0342027 F'' -5607.75023728 g 1.0 Ttilde 5.434e-6
+    W d 1.0e-9 y 2.5114358107e-5 y/line 1.000083 y/env 1.2008302 F'' -5607.67512856 g 1.0 Ttilde 1.566e-5
+    W d 1.0e-8 y 6.61511390568e-5 y/line 0.87545799 y/env 1.000254 F'' -3307.96572628 g 0.0002972 Ttilde 7.431e-5
+    W d 1.0e-7 y 0.000209276493432 y/line 0.3608732 y/env 1.0008036 F'' -1046.78174388 g 0.0009394 Ttilde 0.0002349
+    W d 1.0e-6 y 0.000662670583551 y/line 0.11793318 y/env 1.0025442 F'' -331.735205227 g 0.002965 Ttilde 0.0007419
+    W d 1.0e-5 y 0.00210437339906 y/line 0.037666065 y/env 1.0080775 F'' -105.621592232 g 0.009325 Ttilde 0.002337
+    W d 0.0001 y 0.00674363291494 y/line 0.012176207 y/env 1.0258696 F'' -34.1308777634 g 0.02899 Ttilde 0.007292
+    W d  0.001 y 0.022241268142 y/line 0.0041321726 y/env 1.0853038 F'' -11.566665872 g 0.0873 Ttilde 0.02201
+    L d 1.0e-10 y 2.0067190115e-5 y/line 1.0000104 y/env 3.0342028 F'' -5607.75660712 g 1.0 Ttilde 5.434e-6
+    L d 1.0e-9 y 2.51144176196e-5 y/line 1.0000854 y/env 1.200833 F'' -5607.83172064 g 1.0 Ttilde 1.566e-5
+2 of 4 checks pass in 130 s; failed: ['real1:L-Nres', 'real1:L-vs-W']
+exit 1
+### real1_S.json
+{"reason":"stalled at d = 0.00003298425493293649509604233 (step 7.43e-20 below 1.0e-14)","end":{"d":"3.29842549329e-5","kap":"3.0775877672e-22","y":"8.72353541615e+16","F2":"-7.35202762572e+55","a3":"1.10726525109e-21","rel":"0.2","g":"1.0","Tt":"1.0","Nres":"0.0"}}
+### real1_WS.json
+{"reason":"stall at d = 0.0000329842549329364950960301256565 (radius 9.55e-30)","end":{"d":"3.29842549329e-5","kap":"2.82007078089e-17","y":"952013192910.0","F2":"-9.55561063368e+40","a3":"1.01461489241e-16","rel":"0.2","g":"1.0","Tt":"0.999999999999","Nres":"1.06881548495e-45"}}
+### real2_S.json
+{"reason":"stalled at d = 0.00004743611441983382538184186 (step 1.12e-20 below 1.0e-14)","end":{"d":"4.74361144198e-5","kap":"4.5548424013e-22","y":"1.53549907508e+17","F2":"-2.04946440638e+56","a3":"5.26397699172e-21","rel":"0.2","g":"1.0","Tt":"1.0","Nres":"4.38999089587e-62"}}
+### real2_WS.json
+{"reason":"stall at d = 0.0000474361144198338253818302251502 (radius 9.01e-30)","end":{"d":"4.74361144198e-5","kap":"5.11119167841e-17","y":"1.36836118353e+12","F2":"-1.45042053774e+41","a3":"5.90694321011e-16","rel":"0.2","g":"1.0","Tt":"1.0","Nres":"2.39331070264e-45"}}
