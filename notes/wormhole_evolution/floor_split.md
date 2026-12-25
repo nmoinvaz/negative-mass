@@ -172,3 +172,9 @@ this is 1 in 126.) Otherwise a bias is not shown. The prediction is that it is n
 
 U1 is run on V's four data sets as well. Planted (U3): v = u + 2.5e-14 must read yes, and v = u's own values must read
 no.
+
+**V, result** (*numerical evidence*). U1 and U3 pass. v_s = −7.0e-15, +8.4e-15, +7.9e-15, +9.7e-15, against
+max u = +9.2e-15: **a bias of float64-built data is not shown**, as predicted. Moved by one ulp, dd's own data lose the
++2.05e-14 (k = 0..7) of the unmoved set, which stays the largest of the ten data sets. Whether that is a chance draw, or
+comes from exact relations of the float64 recurrence that a one-ulp move destroys, is not decided. Their binary128
+thresholds lie −4.6e-15 to −5.1e-15 from p*_F, as d does.
