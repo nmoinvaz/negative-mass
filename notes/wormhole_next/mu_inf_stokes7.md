@@ -228,3 +228,29 @@ $PY mu_inf_stokes7.py table --raw RAW
 `check` exits 1 when a control fails; the records are `run_check_M*.jsonl`. The script refuses to run when the CLD clone has local
 changes. Python 3.14.4, numpy 2.5.4, scipy 1.18.1, numba 0.68.1. Each integration is deterministic: a repeat gives the same numbers
 bit for bit (the pilot and the run of record at (0.2, 10⁻¹²) give the same boost zero, −1.439×10⁻⁴).
+
+## Coordinator's review (#360)
+
+Read: the design (raw `DESIGN.md`, 23:31:51 UTC, before the runs of record), the results, the report's list of failures and
+the diff. The files are those the task names.
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, one thread, `nice -n 10`, a local read-only clone of CLD at
+4a0f3829b), into raw `I360-negative-mass-sprite1/mac_review` (`run_review.sh` there), on #34's refined M = 3 background:
+- `check --M 3 --r1 0.2 --rtol 1e-12`: K1, X0, X0b, K2, K3 and K4 pass, as on the sprite. **X1 fails**: the zero with and
+  without the Schur correction differs by 3.03e-9 against the bar 3e-9, where the sprite read 2.54e-10. The bar is #34's
+  S₃, the integration noise of the zero itself, so X1 sits at the noise floor and its verdict depends on the machine. This
+  is a discrepancy of the control, reported and not changed; it does not bear on the M = 7 verdicts below.
+- `check --M 3 --mutate=coef34`: exit 1, K3 and K4 at λ = 0 fail as declared, and K4 at λ = 1 and 2 also fail, which the
+  development run of this mutation did not print. An undeclared fire, reported.
+M = 5 and M = 7 were not rerun.
+
+Remarks.
+- **μ∞ at M = 7 is not obtained.** K3 and K4 fail at the check point (0.2, 1e-12); the first zero moves by 1.2e-2 (half
+  range) over the three grid points that ran, deterministically, so S₇ ≤ 5e-3 is not met and R3 gives no verdict.
+- The extra point at the refinement radius (0.15, 1e-12) reads −1.000459 with the boost zero inside its bar. It is off the
+  declared grid and is not a result; no μ₇ is quoted from this run.
+- M = 5 reproduces #34 on the two grid points that ran (−1.001998, −1.001998 against −1.0020146 ± S₅ 6.1e-4).
+- The grids are incomplete (M = 7 3 of 6, M = 5 2 of 6, M = 3 none) because the time estimate was low by a factor of
+  about 4; the process limit was exceeded for two minutes.
+
+Status: *numerical evidence*; μ∞ = −1 stays a *conjecture*. #34's M = 5 value stands.
