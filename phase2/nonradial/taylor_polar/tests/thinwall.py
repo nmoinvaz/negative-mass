@@ -12,7 +12,7 @@ a1.20, a1.25, a1.30 (#6's stars, `I6-mac/stars/follow.jsonl`) or weak (omega = 0
                                      lane (the radius where phi_0 differs by more than the STAR bar) and against quad-double at startol 1e-50 (control)
   ddsolve SPEC --bin B               compact stars: `star` in the double-double lane (no starlane) with the star's arguments: exit code and the radius of
                                      the 200000-step panic, if any (the solve leaves the decaying solution)
-  scipy SPEC                         scipy's PolarProblem on the BVP star at tolerance 1e-10 (T10): r_m, M, phi_c, D at the gammas (Y, STORED)
+  scipy SPEC [--tol T]               scipy's PolarProblem on the BVP star at tolerance 1e-10 (T10; --tol 1e-12 writes scipy_t12.json): r_m, M, phi_c, D at the gammas (Y, STORED)
   crate SPEC --bin B [--mutate M]    `d lane=dd l=2 gammas=1,10,100` on the star at the r_m of `scipy`
   xscipy SPEC [--eta --tau]          scipy's DriftProblem on the crate's star (`steps`): D at the gammas, eta and tau (X)
   miss SPEC --bin B --mutate M       `star starlane=qd` with a bracket mutation: must exit 101 with the bracket panic (MISS)
@@ -223,14 +223,14 @@ def load_scipy_modules():
 def cmd_scipy(a):
     CP = load_scipy_modules()
     d = odir(a.out, a.spec)
-    st, ac = CP.make_star(a.spec, 1e-10)
+    st, ac = CP.make_star(a.spec, a.tol)
     P = CP.problem(st, 2, rtol=CP.RTOL, phi_cut=CP.PHICUT)
-    row = dict(spec=a.spec, rm=P.rm, M=st.M, phic=st.phic, w=st.w, alpha_c=ac, Mext=P.Mext, R=st.R, D={})
+    row = dict(spec=a.spec, tol=a.tol, rm=P.rm, M=st.M, phic=st.phic, w=st.w, alpha_c=ac, Mext=P.Mext, R=st.R, D={})
     for g in GAMMAS:
         t = time.time()
         row["D"][repr(g)] = float(P.D(g))
         say(a.spec, f"scipy_Y gamma {g:g}", None, None, f"D {row['D'][repr(g)]!r} [{time.time() - t:.0f}s]")
-    json.dump(row, open(os.path.join(d, "scipy_y.json"), "w"), indent=1)
+    json.dump(row, open(os.path.join(d, "scipy_y.json" if a.tol == 1e-10 else f"scipy_t{round(-math.log10(a.tol))}.json"), "w"), indent=1)
     return 0
 
 
@@ -292,6 +292,19 @@ def cmd_miss(a):
 
 def rel(a, b):
     return abs(a / b - 1.0)
+
+
+def y_verdict(out, spec, g, gy, gx, xs, dc):
+    """Y: within the bar, or a named difference: X agrees and the T12 star (BVP tolerance 1e-12) is closer to the crate's D than the T10 star"""
+    if gy <= Y_BAR:
+        return "PASS"
+    if xs == "FAIL":
+        return "FAIL (X)"
+    f = os.path.join(out, spec, "scipy_t12.json")
+    if not os.path.exists(f):
+        return "OPEN (T12 not run)"
+    g12 = rel(json.load(open(f))["D"][repr(g)], dc)
+    return f"NAMED: T10 star (T12 gap {g12:.2e})" if g12 < gy else f"FAIL (T12 gap {g12:.2e} not below T10's)"
 
 
 def verdict(out, specs):
@@ -398,11 +411,25 @@ def verdict(out, specs):
             eta, tau = sx["eta"].get(k), sx["tau"].get(k)
             floor = 3.0 * max(eta or 0.0, tau or 0.0)
             xs = "AGREE" if gx <= AGREE_BAR else ("FLOOR" if eta is not None and tau is not None and gx <= floor else "FAIL")
-            ys = "PASS" if gy <= Y_BAR else "FAIL"
-            ok &= xs != "FAIL" and ys == "PASS"
+            ys = y_verdict(out, spec, g, gy, gx, xs, dc)
+            ok &= xs != "FAIL" and not ys.startswith("FAIL") and not ys.startswith("OPEN")
             fe = "" if eta is None else f"{eta:.1e}"
             ft = "" if tau is None else f"{tau:.1e}"
             P(f"| {spec} | {g:g} | {dc:.12e} | {dx:.12e} | {dy:.12e} | {gx:.2e} | {fe} | {ft} | {xs} | {gy:.2e} | {gs:.2e} | {ys} |")
+    P()
+    P("T12: scipy's D on the BVP star at tolerance 1e-12 against the crate's D (the named-difference check of Y)")
+    P("| star | gamma | D scipy (T12) | gap T12 | gap T10 | T12 closer |")
+    P("|---|---|---|---|---|---|")
+    for spec in specs:
+        f = os.path.join(out, spec, "scipy_t12.json")
+        if not os.path.exists(f):
+            continue
+        s12 = json.load(open(f))
+        sy = json.load(open(os.path.join(out, spec, "scipy_y.json")))
+        dcr = {x["gamma"]: float(x["d"]) for x in jlines(os.path.join(out, spec, "crate_d.jsonl")) if x.get("cmd") == "d"}
+        for g in GAMMAS:
+            g12, g10 = rel(s12["D"][repr(g)], dcr[g]), rel(sy["D"][repr(g)], dcr[g])
+            P(f"| {spec} | {g:g} | {s12['D'][repr(g)]:.12e} | {g12:.2e} | {g10:.2e} | {'yes' if g12 < g10 else 'no'} |")
     P()
     P("STORED: scipy's D on the T10 star of this run against `I6-mac/data/dcmp_<spec>.json` (D_T10), bar %.0e" % STORED_BAR)
     P("| star | gamma | D now | D stored | relative gap | verdict |")
@@ -480,6 +507,8 @@ def main():
             s.add_argument("--tau", action="store_true")
         if name in ("miss", "ddsolve"):
             s.add_argument("--timeout", type=float, default=900.0)
+        if name == "scipy":
+            s.add_argument("--tol", type=float, default=1e-10)
     for name in ("verdict", "control"):
         s = sub.add_parser(name)
         s.add_argument("--out", required=True)
