@@ -623,6 +623,10 @@ Checks on this scan:
   extrapolation is not reliable to 1%: extrapolating with the fitted order gives 2.0% and 4.2% below shooting, so the
   shooting root lies between the two extrapolations at both stars. The FD check supports "no instability" and cannot
   confirm σ₀² better than a few percent at α₀ ≥ 2. **Update from #194:** the crate's σ₀² is 1.28430640508399647929969563322×10⁻² (α₀ = 2.0) and 1.86850874779842754263187486000×10⁻² (α₀ = 3.0); the stored shooting doubles are off by 6.1×10⁻¹⁰ and 3.6×10⁻⁹. The crate's spread over five method choices is 0 to 2×10⁻¹⁴ (an estimator range, not an enclosure); an eigenvalue solver independent of its planes is not yet built.
+  **Update from #234 (2026-12-24):** an eigenvalue solver with σ² as an unknown, which shares none of #194's planes, gives
+  σ₀² = 1.28430640508399647929969563322×10⁻² (α₀ = 2.0) and 1.86850874779842754263187486021×10⁻² (α₀ = 3.0), within
+  3.3×10⁻³⁰ and 1.1×10⁻²⁸ of #194's values (numerical evidence, not an enclosure: it shares the star, J and the regular start
+  with the crate). That ends "not yet built" above. See `taylor_radial.md` §12.9.
   **Update from #113 (2026-12-21):** the numbers above are those of the old grid r = r₀ + (R − r₀)(0.6 s² + 0.4 s), which has
   9 to 18 points across the wall at n = 250 to 550, and they stand as they are. On a grid mapped to the wall (point
   density 1 + 10 sech²((r − r_half)/d), r_half where φ₀ = φ_c/2, d = r(0.1 φ_c) − r(0.9 φ_c) = 4.0, 5.0, 6.9 at

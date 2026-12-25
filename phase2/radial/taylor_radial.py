@@ -45,6 +45,8 @@ CRIT = dict(
     S1_TOL=1e-7, S2_TOL=1e-28, S3_TOL=1e-26, S4_TOL=1e-28, S5_TOL=1e-18,
     X1_TOL=1e-12, X1_STORED=3e-8,
     Z_QD=1e-20, Z_IND=1e-18,
+    Q1_TOL=1e-20, S3Q_TOL=1e-45,
+    PE_TOL=1e-24, E1_TOL=1e-18, EG_TOL=1e-26,
 )
 
 
@@ -172,6 +174,13 @@ def stored_crossing():
         vals = re.findall(r"\|\s*(dM/dω = 0|dN/dω = 0|σ² = 0)\s*\|\s*\**([0-9.]+)\**\s*\|", sec)
         out[eps] = {k: v for k, v in vals}
     return out
+
+
+def crate_crossing():
+    """taylor_radial.md 5.3: the crate's 22-digit crossing table, {eps: {"s2": ..., "N": ..., "M": ...}} as strings"""
+    sec = open(os.path.join(HERE, "taylor_radial.md")).read().split("### 5.3 ")[1].split("\n\n")[1]
+    rows = re.findall(r"\|\s*([+-]1)\s*\|\s*([0-9.]+)\s*\|\s*([0-9.]+)\s*\|\s*([0-9.]+)\s*\|", sec)
+    return {int(e): {"s2": a, "N": b, "M": c} for e, a, b, c in rows}
 
 
 def stored_modes():
@@ -1010,6 +1019,159 @@ def check_K4L():
 END_CHECKS = ["K1", "K3", "K2", "K4", "K4L"]
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# taylor_radial.md section 12: omega_N and omega_M from quad-double stars, the qd star against qd shooting
+# ---------------------------------------------------------------------------------------------------------------
+QD_TIMEOUT = int(os.environ.get("TR_QD_TIMEOUT", "3600"))
+QD_ORDER = os.environ.get("TR_QD_ORDER", "30")
+
+
+def qd_star(eps, w, tag, **kw):
+    import mpmath as mp
+    out = rust("qdstar", timeout=QD_TIMEOUT, tag=tag, eps=eps, omega=mp.nstr(w, 40), order=QD_ORDER, **kw)
+    return [l for l in out if l["cmd"] == "qdstar"][0]
+
+
+def check_Q1(eps, h="2.5e-4", n=9, name="E", **kw):
+    """12.5: the stars of window `name` in both lanes (dd: order 30, tail 40; qd: order 30, plan tolerance 1e-62, tail 80), omega_N and omega_M as the
+    extrema of the interpolating polynomials of N and M against omega, and their difference between the lanes"""
+    import mpmath as mp
+    mp.mp.dps = 80
+    stored = crate_crossing()[eps]
+    w0 = mp.mpf(stored["s2"])
+    h = mp.mpf(h)
+    rows = []
+    for i in range(n):
+        rows.append(qd_star(eps, w0 + (i - n // 2) * h, tag=f"q1{name}_eps{eps:+d}", **kw))
+    ws = [mp.mpf(r["omega"]) for r in rows]
+    ext = {}
+    for lane in ("dd", "qd"):
+        for q in ("N", "M"):
+            ext[q, lane] = poly_extremum(ws, [mp.mpf(r[lane][q]) for r in rows])[0]
+    dN, dM = abs(ext["N", "qd"] - ext["N", "dd"]), abs(ext["M", "qd"] - ext["M", "dd"])
+    conv = all(r["qd"]["converged"] and r["dd"]["converged"] and r["q0"] for r in rows)
+    st_n, st_m = mp.mpf(stored["N"]), mp.mpf(stored["M"])
+    summary = {k + "_" + lane: mp.nstr(v, 40) for (k, lane), v in ext.items()}
+    summary.update(eps=eps, window=name, h=str(h), n=n, dN=mp.nstr(dN, 6), dM=mp.nstr(dM, 6), mutate=MUTATE)
+    if RAW and os.path.isdir(RAW):
+        with open(os.path.join(RAW, f"q1{name}_eps{eps:+d}_summary.json"), "w") as fh:
+            json.dump(summary, fh, indent=1)
+    t_q = sum(r["qd"]["layout_s"] + r["qd"]["newton_s"] + r["qd"]["steps_s"] for r in rows)
+    report(f"Q1{name}_eps{eps:+d}", conv and dN <= CRIT["Q1_TOL"] and dM <= CRIT["Q1_TOL"],
+           f"omega_N dd {mp.nstr(ext['N', 'dd'], 28)} qd {mp.nstr(ext['N', 'qd'], 28)}, omega_M dd {mp.nstr(ext['M', 'dd'], 28)} qd {mp.nstr(ext['M', 'qd'], 28)}; "
+           f"|qd - dd| omega_N {float(dN):.1e}, omega_M {float(dM):.1e} (limit {CRIT['Q1_TOL']:g}); dd against the table of 5.3 (informal, 1e-18): "
+           f"{float(abs(ext['N', 'dd'] - st_n)):.1e}, {float(abs(ext['M', 'dd'] - st_m)):.1e}; stars converged and q0 {conv}; qd {t_q:.0f} s for {n} stars")
+
+
+def check_S3Q():
+    """12.5: the qd boundary-value star against the qd Taylor shooting (star_ref.rs), as S3 does for the dd star"""
+    parts, worst = [], 0.0
+    for eps, om in ((1, "0.75"), (-1, "0.7603")):
+        l = [x for x in rust("qdstar", timeout=QD_TIMEOUT, tag="s3q", eps=eps, omega=om, order=QD_ORDER, s3q=1, rnorm=60, stol="1e-62") if x["cmd"] == "qdstar"][0]
+        s = l["s3q"]
+        worst = max(worst, s["rel_pc"], s["rel_zc"], s["rel_m"])
+        parts.append(f"eps={eps:+d} w={om}: P_c {s['rel_pc']:.1e}, Z_c {s['rel_zc']:.1e}, M {s['rel_m']:.1e} (shooting {s['wall_s']:.0f} s)")
+    report("S3Q", worst <= CRIT["S3Q_TOL"], f"the qd boundary-value star against the qd Taylor shooting (tol 1e-62, M at r = 60), worst relative difference {worst:.1e} "
+           f"(limit {CRIT['S3Q_TOL']:g}): " + "; ".join(parts))
+
+
+E_ALPHA = (2.0, 3.0)
+E_START = {2.0: "1.284306405866834e-2", 3.0: "1.868508754613376e-2"}  # 5.6's stored shooting doubles, the start of 12.2
+E_EFOLDS = "3"  # 12.2's fallback: at 6 e-folds the alpha_0 = 3.0 solve stalls at 1e-26 (A12)
+PE_STARTS = (-1.4, 0.1, 1.8)
+PE_EXACT = (-1.38, 0.11, 1.82)
+
+
+def crate_sigma0():
+    """taylor_radial.md 5.6: the crate's sigma_0^2 at alpha_0 = 2.0 and 3.0 as strings"""
+    sec = open(os.path.join(HERE, "taylor_radial.md")).read().split("**sigma_0^2, the lowest root, in dd**")[1].split("These are spreads")[0]
+    return {float(a): v for a, v in re.findall(r"\|\s*([23]\.0)\s*\|\s*([0-9.]+e-2)\s*\|", sec)}
+
+
+def fn1(f):
+    """the last residual of an eigen line, or the solver's message when Newton stopped without one"""
+    return f"{f[-1]:.1e}" if isinstance(f[-1], float) else f"[{f[-1]}]"
+
+
+def eigen_run(alpha, tag, noD=0, **kw):
+    """one `eigen` command on the checkpointed star of alpha_0 = alpha: (the eigen line, the line of the crate's D root or None)"""
+    kw.setdefault("s0", E_START[alpha])
+    kw.setdefault("efolds", E_EFOLDS)
+    ls = rust("eigen", tag=f"{tag}_a{alpha:g}", restart=os.path.join(CKPT_DIR, f"ckpt_{alpha:g}.txt"), noD=noD, **kw)
+    e = [l for l in ls if l["cmd"] == "eigen"][0]
+    d = [l for l in ls if l["cmd"] == "eigen_d"]
+    return e, (d[0] if d else None)
+
+
+def check_PE():
+    """12.4: the planted eigenproblem, 3 of 3 roots from starts 1.4%, 9% and 1.1% off, all 8 lanes (8 gauges) in dd; the qd lane is not implemented (A13)"""
+    worst, roots, parts, conv = 0.0, [], [], True
+    for s0 in PE_STARTS:
+        l = [x for x in rust("planted_eigen", tag="pe", s0=s0) if x["cmd"] == "planted_eigen"][0]
+        if "error" in l:
+            raise RuntimeError(f"planted_eigen s0={s0}: {l['error']}")
+        w = max(l["abs_err"])
+        worst = max(worst, w)
+        conv = conv and l["converged"]
+        roots.append(round(float(l["nearest_exact"]), 2))
+        parts.append(f"{s0:+.1f} -> {roots[-1]:+.2f}: worst |error| over 8 lanes {w:.1e}, lane spread {l['s_spread']:.1e}, fnorm {fn1(l['fnorm'])}, {l['wall_s']:.0f} s")
+    report("PE", conv and worst <= CRIT["PE_TOL"] and sorted(roots) == list(PE_EXACT),
+           f"planted roots {PE_EXACT} in dd: worst absolute error {worst:.1e} (limit {CRIT['PE_TOL']:g}), roots found {roots}, converged {conv}; " + "; ".join(parts) + "; the qd lane is not done")
+
+
+def check_E1():
+    """12.8 E1: sigma_0^2 by the eigensolver against the crate's D root from the same star, at alpha_0 = 2.0 and 3.0"""
+    stored = crate_sigma0()
+    ok, parts = True, []
+    for alpha in E_ALPHA:
+        e, d = eigen_run(alpha, "e1")
+        if "error" in e:
+            raise RuntimeError(f"eigen alpha_0={alpha:g}: {e['error']}")
+        if d is None or "error" in d:
+            raise RuntimeError(f"alpha_0={alpha:g}: no D root ({d})")
+        s_e, s_d = Decimal(e["sigma2"][0]), Decimal(d["s2"])
+        rel = abs(s_e - s_d) / s_d
+        rel56 = abs(s_e - Decimal(stored[alpha])) / Decimal(stored[alpha])
+        pred = 1 / (1 + Decimal("1e-6")) - 1
+        extra = f", eigj1scale: shift {float((s_e - s_d) / s_d):.8e} against the predicted {float(pred):.8e} (difference {float(abs((s_e - s_d) / s_d - pred)):.1e})" if MUTATE == "eigj1scale" else ""
+        ok = ok and e["converged"] and rel <= Decimal(str(CRIT["E1_TOL"]))
+        parts.append(f"alpha_0 = {alpha:g}: eigen {e['sigma2'][0]}, D {d['s2']}, relative difference {float(rel):.2e}, lane spread {e['lane_spread']:.1e}, "
+                     f"against 5.6 (another star, informal) {float(rel56):.1e}, fnorm {fn1(e['fnorm'])}, converged {e['converged']}, "
+                     f"K {e['K']}, unknowns {e['unknowns']}, gauges {e['gauge']}, build {e['build_s']:.0f} s, solve {e['solve_s']:.0f} s{extra}")
+    report("E1", ok, f"sigma_0^2 (limit {CRIT['E1_TOL']:g} relative); " + "; ".join(parts))
+
+
+def check_EG():
+    """12.6 controls G1, B1, L1, R1 (the dd lane, bar 1e-26 absolute between roots) on the stars of alpha_0 = 3.0 and 2.0"""
+    ok, parts = True, []
+    for alpha in (3.0, 2.0):
+        e0, _ = eigen_run(alpha, "eg_base", noD=1)
+        if "error" in e0:
+            raise RuntimeError(f"eigen alpha_0={alpha:g}: {e0['error']}")
+        base = Decimal(e0["sigma2"][0])
+        g1 = e0["lane_spread"] * float(base)
+        ok = ok and e0["converged"] and g1 <= CRIT["EG_TOL"]
+        parts.append(f"alpha_0 = {alpha:g}: G1 8 gauges spread {g1:.1e} (converged {e0['converged']})")
+        s_start = float(E_START[alpha])
+        variants = {"B1 start x1.001": dict(s0=f"{s_start * 1.001:.17g}"), "L1 6 e-folds": dict(efolds=6), "L1 match node +1": dict(mshift=1),
+                    "R1 far radius x1.5": dict(rfar=60)}
+        for name, kw in variants.items():
+            e, _ = eigen_run(alpha, f"eg_{name.split()[0]}_{'_'.join(f'{k}{v}' for k, v in kw.items())}", noD=1, **kw)
+            if "error" in e:
+                ok = False
+                parts.append(f"{name}: {e['error']}")
+                continue
+            dif = abs(Decimal(e["sigma2"][0]) - base)
+            good = dif <= Decimal(str(CRIT["EG_TOL"]))
+            ok = ok and good
+            parts.append(f"{name}: |difference| {float(dif):.1e}{'' if good else ' FAIL'}, converged {e['converged']} (fnorm {fn1(e['fnorm'])}), r_m {e['r_m']:.2f}, r_t {e['r_t']:.2f}, K {e['K']}")
+    report("EG", ok, f"gauge, start, layout and far radius change nothing (limit {CRIT['EG_TOL']:g} absolute); " + "; ".join(parts))
+
+
+EIG_CHECKS = ["PE", "E1", "EG"]
+Q_CHECKS = ["Q1", "Q1E1", "S3Q", "Q1P"]
+
+
 def main():
     global MUTATE, RAW, TAG, CKPT_DIR, ROWS_FILE
     argv = sys.argv[1:]
@@ -1046,7 +1208,7 @@ def main():
         build()
         return
     if "--list" in argv:
-        print("checks:", ", ".join(CHECKS), "; #233:", ", ".join(END_CHECKS))
+        print("checks:", ", ".join(CHECKS), "; #233:", ", ".join(END_CHECKS), "; #234:", ", ".join(Q_CHECKS), "; #234 sigma^2:", ", ".join(EIG_CHECKS))
         return
     if not os.path.exists(BIN):
         build()
@@ -1062,6 +1224,11 @@ def main():
                              "multishoot's recursion against the crate's own Num-lane recursion (star_ref.rs) at the node r = 4.5 of the canonical star"),
         "S3": check_S3, "S5": check_S5, "A": check_A, "E2": lambda: check_E2(arc_log),
         "X1": lambda: (check_X1(1, "p"), check_X1(-1, "m")),
+        "Q1": lambda: (check_Q1(1), check_Q1(-1)),
+        "Q1E1": lambda: (check_Q1(1, h="4e-4", n=11, name="E1"), check_Q1(-1, h="4e-4", n=11, name="E1")),
+        "Q1P": lambda: check_Q1(1),
+        "S3Q": check_S3Q,
+        "PE": check_PE, "E1": check_E1, "EG": check_EG,
         "K1": check_K1, "K2": check_K2, "K3": check_K3, "K4": check_K4, "K4L": check_K4L,
         "C": lambda: check_C(arc_log), "F": lambda: check_F(arc_log), "Cs": lambda: check_C(arc_log, alpha_max=1.30), "Fs": lambda: check_F(arc_log, alpha_max=1.10), "Z": lambda: check_Z(arc_log), "FOLD": check_fold,
     }
