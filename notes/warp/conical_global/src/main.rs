@@ -40,8 +40,7 @@ fn main() {
         }
     });
     let cmd = args.first().cloned().unwrap_or_default();
-    let mut opts = WalkOpts::standard();
-    opts.flip_side = m.plant_locator;
+    let mut opts = WalkOpts::mutated(&m);
     if let Some(r) = rstop {
         opts.rstop = r;
     }
@@ -102,8 +101,7 @@ fn main() {
         "scan" => {
             let fis: Vec<f64> = args[1].split(',').map(|s| s.parse().unwrap()).collect();
             let cs: Vec<DD> = args[2].split(',').map(parse_dd).collect();
-            let mut ref_opts = WalkOpts::standard();
-            ref_opts.flip_side = m.plant_locator;
+            let mut ref_opts = WalkOpts::mutated(&m);
             ref_opts.rstop = 1e-8;
             for &fi in &fis {
                 for &c in &cs {
@@ -232,8 +230,7 @@ fn main() {
 
 /// B3: the locator on F'' = 2 F^3 and F F'' + F'^2 = 0, inward and outward from two starts each
 fn plant_blowup(m: &Mutation) {
-    let mut opts = WalkOpts::standard();
-    opts.flip_side = m.plant_locator;
+    let opts = WalkOpts::mutated(m);
     let xstar = planted::dd(7321.0, 10000.0);
     let cases: [(&str, PolyN, &str); 2] = [("cube", planted::blowup_cube(), "F->inf"), ("sqrt", planted::blowup_sqrt(), "F->0")];
     for (name, poly, _kind) in cases {

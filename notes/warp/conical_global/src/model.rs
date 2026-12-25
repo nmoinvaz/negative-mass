@@ -16,6 +16,9 @@ pub struct Mutation {
     pub match_sign: bool,
     pub plant_locator: bool,
     pub n_drift: bool,
+    pub walk_xrange: bool,
+    pub walk_unit_radius: bool,
+    pub walk_tiny: bool,
 }
 
 impl Mutation {
@@ -27,6 +30,9 @@ impl Mutation {
             "match-sign" => m.match_sign = true,
             "plant-locator" => m.plant_locator = true,
             "n-drift" => m.n_drift = true,
+            "walk-xrange" => m.walk_xrange = true,
+            "walk-unit-radius" => m.walk_unit_radius = true,
+            "walk-tiny" => m.walk_tiny = true,
             _ => return None,
         }
         Some(m)
