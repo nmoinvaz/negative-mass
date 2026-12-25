@@ -555,6 +555,8 @@ Rerun on the Mac (aarch64, `~/Source/negative-mass/.venv/bin/python` with numpy 
 
   One realization, read post hoc; it is not an ensemble. It says the floor's size is set largely by the BLAS: a factor of about
   70 between Accelerate and the two OpenBLAS kernels here, against the factor 2 between the two OpenBLAS kernels that A2 found.
+  2026-12-25: not borne out by ensembles. In #720 (below) A on Accelerate is 0.76 to 1.57 times A on OpenBLAS, and this
+  realization is the second lowest of its 24.
 
 Rulings and remarks.
 - RATIO stays failed for `base` as declared. A3's switch to a same-machine A_5 came before any (6, 1000) number and is kept; with
@@ -565,3 +567,254 @@ Rulings and remarks.
   γ = 12000; S12 on one machine gives 1.92 ± 0.11). Status: *numerical evidence*.
 - The two 19 MB copies of #271's J table (`inputs/`, `repro/…_regen`) are byte-identical to `I271-negative-mass-sprite2/
   crate_jtable_l6.jsonl` (md5 4878a41b…) and are not kept in negative-mass-raw; the review ran against #271's file.
+
+## #720: the floor A per BLAS at l = 5 and 6
+
+Status: **numerical evidence** when it is done; this part is the design, committed and posted on the issue before any realization of record. The results follow it under "Results".
+No sentence claims novelty.
+Files: `taylor_drift.py` modes `blas-info` and `blas-check` (new) and the option `--record-blas` of `floor-run` (new; no existing mode's output changes; `floor-cplanes` and `floor-run` are used otherwise as they are),
+`taylor_drift_i720_mac.sh` (the Accelerate part, run by the coordinator on the Mac), the output appended to `taylor_drift_output.txt` (heading "#720"); raw folders `negative-mass-raw/I720-dh170` and `I720-mac` (README first).
+
+### Design
+
+**What is tested.** #271 and #686 measured the floor A of the signed gap g = D_scipy / D_crate − 1 (rms ≈ A (γ/1000)², A_eff = median ε_Y / median smallest sine) on OpenBLAS.
+#686's review ran one realization, (5, 1000, base, e = 0), on the Mac (Accelerate): g = +6.07e-12 and ε_Y = 5.67e-16, against ε_Y of 2.0e-14 (sprite2, Intel Xeon) and 3.7e-14 (sprite1, AMD EPYC) for the same realization.
+That is a factor of about 70 between BLAS and about 2 between OpenBLAS kernels (#686, A2). A, measured on OpenBLAS, may not carry to another BLAS, and #198's bar (the comparison of #114's (6, 12000) value) is built on A.
+Here A is measured per BLAS and kernel at both l with #686's protocol.
+
+**Not blind in one respect.** The Mac's single realization and sprite1's 24 realizations at (5, 1000, base) are in hand and were read before this design to write the predictions below. No realization of this issue exists.
+The windows below were set from the spread of ε_Y in sprite1's ensemble and the planted calibration; no number of an ensemble of this issue was used.
+
+**Ensembles.** 24 realizations (`extra_chunks` e = 0 … 23) at each of (l, γ) = (5, 1000) and (6, 1000), `base` (rtol 1e-10, atol 1e-14, the exact-J system), through `floor-cplanes` once per l and `floor-run`, unchanged, on:
+
+| tag | BLAS and kernel | machine | folder |
+|---|---|---|---|
+| `hsw` | OpenBLAS, `OPENBLAS_CORETYPE=Haswell` | dh170-fedora (Intel Core i7-7700, AVX2, no AVX-512) | `I720-dh170/hsw_l5`, `hsw_l6` |
+| `nhm` | OpenBLAS, `OPENBLAS_CORETYPE=Nehalem` | the same | `I720-dh170/nhm_l5`, `nhm_l6` |
+| `acc` | Accelerate | the coordinator's Mac (its CPU is in each sidecar), run by the coordinator | `I720-mac/acc_l5`, `acc_l6` |
+
+The default kernel here is Haswell (probed: unset → Haswell). Haswell is pinned in `hsw` so the tag is not the machine's default; Nehalem is the kernel with the widest single-draw spread in #686 (A2: Haswell ε_Y 3.7e-14, Nehalem 7.0e-15, Sandybridge 2.2e-14 on sprite1).
+Probed here: `Zen` falls back to Haswell, and `SkylakeX` is reported but stops with an illegal instruction, so neither is a kernel of this issue. One thread per process (`OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `VECLIB_MAXIMUM_THREADS=1`), `nice -n 10`.
+The wheels (numpy 2.5.4, scipy 1.18.1, and their two bundled OpenBLAS libraries, 0.3.34.106.0 for numpy and 0.3.31.dev for scipy) are those of the sprites. Both libraries enter: numpy's through `np.linalg`, scipy's through the integrator and `scipy.linalg`.
+
+**Each kernel is shown to be the one used.** `threadpoolctl` is not installed in the shared environment and is not added. `blas-info` loads numpy and scipy and calls `np.linalg.qr`, reads the loaded libraries from `/proc/self/maps` (`_dyld_image_*` on macOS) and asks
+each OpenBLAS library for its own report (`scipy_openblas_get_corename[64_]`, `get_num_threads`, `get_config`, via ctypes), so the kernel is what the library chose and not what the environment asked for.
+(1) Every realization writes this in its own process as a sidecar `floor_l{l}_g1000_base_e{e}.blas.json` beside its record (`floor-run --record-blas`), with the machine's name and CPU, versions, the environment variables and the libraries; the record's fields are not changed, and a sidecar does not match the record glob of `fl_load`.
+(2) B_TAG reads the sidecars: one BLAS, kernel, CPU, machine and set of versions per ensemble; the kernel named by both OpenBLAS libraries equals the tag's; one thread each; `OPENBLAS_CORETYPE` equals the tag's.
+(3) B_PIN starts fresh processes under each `OPENBLAS_CORETYPE` and under none, and checks the same. (4) The two kernels give different bits (information line: how many of the 24 D agree, and D of e = 0 under each).
+
+**Recording.** The option `--record-blas` of `floor-run`, as above. The Mac runs the same code with the same option.
+
+**Reuse first.** Before any new realization, `floor-run` runs #686's stored (5, 1000, base, e = 0) on this machine with `OPENBLAS_CORETYPE` unset (folder `I720-dh170/repro`). B_REPRO: D (the printed string), ε_Y and the three sines bit-identical to sprite1's stored record
+(`I686-negative-mass-sprite1/repro/floor_l5_g1000_base_e0.jsonl`), the sidecar says Haswell, and the pinned `hsw_l5` e = 0 is the same record. The same wheels and the same kernel are expected to give the same bits on a different x86 CPU (sprite1 is AMD, here Intel);
+if they do not, the difference is stated and diagnosed before any other run. Information line: how many of the 24 Haswell-pinned realizations have D bit-identical to sprite1's 24 (predicted: all).
+
+**Definitions.** As #686: A_eff = median ε_Y / median of the smallest sines (`a6_A`); the error of A is the bootstrap SD of ln A (4000 resamples of the 24 realizations with replacement, seed 720; the draws are those of `a6_boot(a6_A, ...)` from the same stream, bit for bit, B_PLANT_EQ),
+a spread over chunk grids and not a rigorous bound. The rms gap A_rms = rms(g) / (γ/1000)² is reported beside A_eff with its bootstrap SD; no rule rests on it. R = A_Accelerate / A_OpenBLAS (per l and per kernel); its error is the bootstrap SD of ln R with the two ensembles resampled on their own.
+The smallest sine is the same to 3 digits in every realization, so R is the ratio of median ε_Y.
+
+**Predictions (written before any realization of this issue).**
+
+| name | prediction | rule | basis |
+|---|---|---|---|
+| P_RATIO | R = 0.075 on both OpenBLAS kernels at l = 5 and 6 | window "Mac": R in [0.0125, 0.45] (a factor 6 about 0.075); window "carry": R in [0.5, 2]. The windows are disjoint | 5.67e-16 (Mac, one realization) / 7.55e-15 (median ε_Y, sprite1's 24) = 0.075. A factor 6 is exp(2 × 0.89), 0.89 the SD of ln ε_Y of sprite1's 24, the SD of a single draw; a factor 2 is #686's A2 |
+| P_KERNEL | A_Nehalem / A_Haswell in [½, 2] at each l | held iff inside | #686's A2 read a factor 2 between OpenBLAS kernels; its single draws (Nehalem 5.3 times below Haswell) are consistent with either |
+| P_L | on one BLAS, A_6 / A_5 is 0.62 (#271's B1) or 1 (the carry) | per ensemble group: with r = A_6 / A_5 and s the bootstrap SD of ln r, H(h) is rejected iff \|ln r − ln h\| > 2 s; the data decide iff exactly one of H(0.62), H(1) is rejected | #271's B1 and the carry of #196 |
+| P_BIT | the 24 Haswell-pinned (5, 1000, base) are bit-identical to sprite1's 24 | information | same wheels, same kernel |
+
+The verdict on P_RATIO per (l, kernel), from R and s: **carry** if R is in the carry window and the interval R exp(±2 s) misses the Mac window; **mac** if R is in the Mac window and the interval misses the carry window; **undecided** if R is in one window and its interval reaches the other;
+**neither** if R is in neither. The combined statement "A carries between BLAS" needs carry at all four (l, kernel); "A does not carry" needs mac at all four; any other result is reported per case and no combined statement is made.
+For P_L the two OpenBLAS kernels are pooled (n = 48 per l) only if P_KERNEL holds at both l and the Mann-Whitney p of ε_Y between the kernels is ≥ 0.01 at both; if not, P_L is read per kernel. Accelerate is its own group.
+P_RATIO, P_KERNEL, P_L and P_BIT are printed as `PRED` lines (held, not held, undecided) and do not count toward the exit code; a miss is a finding that is reported, and no window changes after data.
+
+**Planted case first (written before the real ensembles are read; each can fail, B_PLANT_*).** Ensembles of known A through the same estimator and bootstrap: ε_Y = A × (sine) × exp(σ z), z standard normal, σ = 0.89 at l = 5 and 0.54 at l = 6 (the SDs of ln ε_Y of sprite1's (5, 1000) and (6, 1000)), the real smallest sines
+(4.8138e-5, 6.877e-5), Gaussian gaps of rms 1.9 A (sprite1's 2.98e-10 / 1.568e-10), n = 24, A = 1.57e-10 and 70 A. 1000 planted ensembles per row, bootstrap of 1000 resamples, seed 720. The bars were set on the planted data, not on a real ensemble.
+
+| check | pass rule | what it shows |
+|---|---|---|
+| B_PLANT_EQ | the vectorized bootstrap draws of ln A_eff equal ln of `a6_boot(a6_A, ...)` from the same stream, bit for bit | the estimator and bootstrap of the planted case are #686's |
+| B_PLANT_A | at A and at 70 A: the share of ensembles with \|ln Â − ln A\| ≤ 2 s in [0.85, 0.97], for A_eff and for the rms gap | the estimator's error bar means what it says, at both sizes of the floor |
+| B_PLANT_R | pairs of ensembles with true A_Accelerate / A_OpenBLAS = 1: carry ≥ 0.50 and mac ≤ 0.02; = 1/13.3: mac ≥ 0.90 and carry ≤ 0.02; = 1/70: carry ≤ 0.02 (mac and neither are expected) | the verdict separates a carry from the Mac's ratio |
+| B_PLANT_L | true A_6 / A_5 = 0.62 and 1: the true H rejected ≤ 0.12, the other H rejected ≥ 0.30 | P_L's rule; its power at n = 24 is stated |
+| B_PLANT_H | split-half Mann-Whitney (ln ε_Y and \|g\|, smaller p ≥ 1e-3): homogeneous ensembles pass ≥ 0.99; the second half from another BLAS (ε_Y × 0.075, g × 0.02) is flagged ≥ 0.95 | B_HOMOG's power |
+| B_PLANT_T | 24 copies of this process's sidecar pass the tag check | B_TAG's pass |
+
+Power, from the planted case (design-stage run, in `taylor_drift_output.txt`): at true R = 1 the verdict is carry in 66 %, undecided in 33 % and neither in 1 % (it never says mac); at 1/13.3 it says mac in 100 %; at 1/70 it says mac in 65 % and neither in 35 %, never carry.
+For P_L at n = 24 the wrong hypothesis is rejected in 42 % and the true one in 4 – 5 %, so the data decide in about two of five ensembles; if they do not, that is the result (the data do not decide), not a miss to be repaired.
+
+**Pass rules on the realizations (each can fail; `blas-check` exits non-zero when any control or check fails).**
+
+| name | rule | miss |
+|---|---|---|
+| B_PRIOR | the basis of the predictions recomputed from #686's raw within its bar: median ε_Y 7.55e-15, A_eff 1.57e-10, the Mac's ε_Y 5.7e-16 and g 6.07e-12 (1 %), their ratio 0.075 (3 %), SD of ln ε_Y 0.89 and 0.54 (5 %), smallest sines (0.1 %) | the predictions rest on other numbers |
+| B_COMPLETE | each of the six ensembles has e = 0 … 23, 24 pairwise different D | an ensemble is short or repeats a draw |
+| B_IDD | \|D\| = product of the three sines on every realization (bar 1e-6, #271's) | |
+| B_CRATE | the crate's D (`d` of the cplanes file) equal to 1e-20 relative across all folders of an l, and the cplanes files byte-identical across the dh170 folders of an l; every record's `crate_D` equals its folder's | two ensembles do not have one reference |
+| B_TAG | as above, per ensemble | an ensemble mixes BLAS, kernels or machines, or is not on the kernel it is tagged with |
+| B_HOMOG | split-half Mann-Whitney p ≥ 1e-3 per ensemble (e < 12 against the rest) | the first and the second half differ |
+| B_REPRO | as under "Reuse first" | |
+| B_PIN | as above | |
+| `floor-check`, C_STORED and STORED | once, on #271's raw ensembles (`I271-negative-mass-sprite2/jsonl`), with `--raw` holding `I187-mac`, `I114-win`, `I196-mac`: STORED passes iff #114's stored gap of every cell with a stored value, (5, 6000) and (6, 12000), `base`, `phi` and `tol`, is within 3 std of the mean of the ensemble (z); C_STORED (planted, the existing control) passes | a stored value outside 3 std is reported with its z; no bar changes |
+
+A control that fires on real data stops the work until the cause is known; no threshold is changed after data. B_PLANT_* and B_PRIOR are run now, before the first realization of record, on #686's sprite1 ensemble.
+The stored-#114 run is the first one with `I187-mac` and `I114-win` present (#686's review ran without them); it reads #271's ensembles and does not depend on the new ones.
+
+**Mutations, each run once with its effect computed first (`--mutate=NAME`; each must fail the checks named).**
+
+| mutation | what it breaks | effect computed first | must fail |
+|---|---|---|---|
+| `mix_blas` | mixes realizations of two BLAS in one ensemble: the second half of the 24 gets ε_Y × 0.075, g × 0.02 and Accelerate's sidecar (the Mac's ratios) | on sprite1's (5, 1000, base) 24: A_eff 1.57e-10 → 3.3e-11 (−79 %); split-half Mann-Whitney p ≈ 1e-4 on ln ε_Y and 4e-5 on \|g\| (bar 1e-3); BLAS, kernel, CPU and machine differ in the ensemble | B_HOMOG, B_TAG, B_PLANT_H, B_PLANT_T |
+| `kernel_swap` | wants the other kernel than the one in use | a Haswell process wanted as Nehalem (and the reverse) | B_PIN, B_TAG, B_PLANT_T |
+| `ratio_inv` | reads R as 1 / R | the planted R = 1 stays carry (R = 1 is its own inverse); 1/13.3 reads 13.3 and 1/70 reads 70, in neither window | B_PLANT_R |
+| `l_swap` | reads A_5 / A_6 for A_6 / A_5 | true 0.62 reads 1.61, 0.95 away in ln against 2 s of about 0.4, so the true H(0.62) is rejected in most ensembles (the bar allows 12 %); true 1 is unchanged | B_PLANT_L |
+| `boot8` | bootstraps the first 8 of the 24 | the bootstrap SD of ln A grows (n = 8 instead of 24), so more verdicts are undecided and P_L's power falls | B_PLANT_EQ (draws differ), B_PLANT_R, B_PLANT_L; B_PLANT_A was meant to fail and did not at its first bar (D1) |
+| `prior_l6` | reads the basis from the (6, 1000) ensemble in place of (5, 1000) | median ε_Y 1.17e-14 against 7.55e-15 (+55 %), the Mac ratio 0.048 | B_PRIOR |
+| `drop_real` | drops one realization from each ensemble | 23 realizations, not 24 | B_COMPLETE |
+| `idd_drop` | drops the sine of each record's product | \|D\| vs product off by order 1 | B_IDD |
+| `repro_e1` | compares e = 0 here with sprite1's e = 1 | the draws differ (different chunk grid) | B_REPRO |
+| `crate_l` | compares the l = 5 crate D with the l = 6 one | the crate's D differs by 43 % (1.93e-10 against 2.76e-10) | B_CRATE |
+
+`mix_blas` and `kernel_swap` are applied in memory (a planted Accelerate sidecar and scale, a wanted kernel) because no second BLAS exists on this machine; B_PIN's `kernel_swap` runs on the real fresh processes' sidecars.
+`repro_e1` and `crate_l` need this issue's folders and are run with the realizations of record.
+
+**Cost and limits.** At most 4 processes, one thread each, `nice -n 10`, started with `systemd-run --user` so they outlive the shell; this machine is shared with other sessions (load average about 7 before the first run), so the walls are not a measurement.
+Estimated 35 – 60 s per realization (35 s on sprite1 at four processes), 97 realizations (96 plus the reproduction) and two `floor-cplanes` of about 40 s: 20 – 30 min. A job not finished in 1500 s is recorded as stopped and is not a realization. Stop at 2 h of work.
+Nothing stops a process because of its memory use. The Mac's 48 realizations at about 20 s each and two processes take about 8 – 10 min of wall.
+
+**Amendments.**
+**D1 (written before any realization; the design-stage run of `boot8`).** I had computed that `boot8` multiplies the bootstrap SD by √3 and takes B_PLANT_A's coverage to 0.9995, above its upper bar of 0.99. The run gave 0.983 (A_eff) and 0.985 at 70 A, 0.988 for the rms gap, below 0.99: B_PLANT_A did not fire (B_PLANT_EQ, B_PLANT_R and B_PLANT_L did). The bootstrap SD of the median does not scale as √(n) at n = 8.
+The upper bar was moved from 0.99 to 0.97 before any realization of this issue; the unmutated coverage is 0.908 – 0.936 (bar 0.85 – 0.97) and `boot8` is now flagged. The first run's output is not kept; the second is in `taylor_drift_output.txt`. No other bar changed.
+**D2 (written after the real ensembles were read).** One `INFO` line was added to `blas-check` (commit 743489c7): where #686's one Mac realization sits among the
+24 Accelerate ones. It carries no bar and does not count toward the exit code. No rule, bar or window changed.
+
+### Results of #720
+
+**Status.** numerical evidence. Raw: negative-mass-raw `I720-dh170` and `I720-mac` at 1c4d4a407 (the Mac's folder was committed at 4d1618d96).
+Output: `taylor_drift_output.txt`, section "#720: the floor A per BLAS (realizations of record)". Code: branch `wip/i720-floor-blas`, the realizations
+at 4545d8ea, the `blas-check` and `floor-check` runs at 743489c7. Graph: raw `I720-dh170/floor_blas_A.svg`, from `scripts/graph_floor_blas.py`.
+From `phase2/nonradial`, with `RAW` the raw root:
+
+    python taylor_drift.py blas-check --raw=$RAW --dir=$RAW/I720-dh170 --mac=$RAW/I720-mac --pin
+    python taylor_drift.py floor-check --dir=$RAW/I271-negative-mass-sprite2/jsonl --raw=$RAW --only=C_STORED,STORED
+
+**Answer.** The prediction R = 0.075 is not held: the Accelerate-to-OpenBLAS ratio of A is 0.76 to 1.57 in the four (l, kernel) cases, inside the carry window
+in all four and outside the Mac window in all four. #686's factor of 70 was one draw: its ε_Y is the second smallest of the 24 Accelerate realizations
+(z = −2.02 in ln ε_Y) and its |g| is the smallest of the 24. The written rule gives carry on Haswell at both l and undecided on Nehalem at both l, so it makes no
+combined statement; A_6 / A_5 is undecided at every group.
+
+**Reuse first.** (5, 1000, base, e = 0) on this machine's default kernel (Haswell, i7-7700) is bit-identical to #686's stored sprite1 record in D, ε_Y and the three
+sines (`B_REPRO`, whose last clause compares it with the Haswell-pinned e = 0). All 24 Haswell-pinned realizations have D bit-identical to sprite1's (P_BIT held).
+The Mac's e = 0 here is bit-identical to #686's Mac review record (D, ε_Y, sines).
+
+**Planted case** (`B_PLANT_*`, unchanged from the design stage, run again on the real folders): coverage of |ln Â − ln A| ≤ 2 s is 0.936 and 0.933 for A_eff at A
+and 70 A (bar 0.85 – 0.97); the R verdicts and the P_L rejection rates are as written in the design, and the 24 real ensembles pass `B_HOMOG` (smallest p 0.089, bar 1e-3).
+
+**A per BLAS and kernel** (γ = 1000, `base`, n = 24 each; s the bootstrap SD of ln A_eff, a spread over chunk grids, not a bound):
+
+| l | BLAS, kernel | median ε_Y | SD ln ε_Y | A_eff | s | 16 – 84 % of the bootstrap | rms gap |
+|---|---|---|---|---|---|---|---|
+| 5 | Accelerate | 1.18e-14 | 1.30 | 2.461e-10 | 0.286 | 2.140e-10 .. 3.295e-10 | 3.40e-10 |
+| 5 | OpenBLAS Haswell | 7.55e-15 | 0.89 | 1.568e-10 | 0.162 | 1.466e-10 .. 1.896e-10 | 2.98e-10 |
+| 5 | OpenBLAS Nehalem | 1.36e-14 | 0.70 | 2.819e-10 | 0.235 | 2.321e-10 .. 3.474e-10 | 4.44e-10 |
+| 6 | Accelerate | 1.01e-14 | 1.07 | 1.467e-10 | 0.184 | 1.331e-10 .. 1.708e-10 | 2.45e-10 |
+| 6 | OpenBLAS Haswell | 9.73e-15 | 0.53 | 1.415e-10 | 0.179 | 1.306e-10 .. 1.949e-10 | 2.01e-10 |
+| 6 | OpenBLAS Nehalem | 1.32e-14 | 1.10 | 1.924e-10 | 0.287 | 1.601e-10 .. 2.917e-10 | 2.93e-10 |
+
+The six A_eff lie between 1.415e-10 and 2.819e-10, a ratio of 1.99.
+
+**P_RATIO, R = A_Accelerate / A_OpenBLAS** (predicted 0.075; Mac window 0.0125 – 0.45, carry window 0.5 – 2):
+
+| l | kernel | R | s of ln R | 2 s interval | verdict |
+|---|---|---|---|---|---|
+| 5 | Haswell | 1.569 | 0.326 | 0.817 .. 3.014 | carry |
+| 5 | Nehalem | 0.873 | 0.372 | 0.415 .. 1.837 | undecided (the interval reaches 0.45) |
+| 6 | Haswell | 1.036 | 0.259 | 0.618 .. 1.738 | carry |
+| 6 | Nehalem | 0.763 | 0.341 | 0.385 .. 1.509 | undecided (the interval reaches 0.45) |
+
+"A carries between BLAS" needs carry at all four and is not met; "A does not carry" needs mac at all four and is not met by any. The 2 s interval of every R excludes 0.075.
+
+**P_KERNEL** (A_Nehalem / A_Haswell, window 0.5 – 2): held at both l, 1.798 (s of ln 0.282) at l = 5 and 1.359 (0.338) at l = 6; Mann–Whitney p of ε_Y 0.012 and 0.197.
+Nehalem's median ε_Y is above Haswell's at both l. No D is the same under the two kernels (0 of 24 at both l).
+
+**P_L, A_6 / A_5** (H(0.62) and H(1) each rejected iff |ln r − ln h| > 2 s; the kernels pooled, since P_KERNEL held at both l and p ≥ 0.01 at both):
+
+| group | A_6 / A_5 | s of ln r | 2 s interval | H(0.62) | H(1) | verdict |
+|---|---|---|---|---|---|---|
+| Haswell | 0.903 | 0.241 | 0.557 .. 1.463 | not rejected | not rejected | undecided |
+| Nehalem | 0.682 | 0.371 | 0.325 .. 1.434 | not rejected | not rejected | undecided |
+| Accelerate | 0.596 | 0.337 | 0.304 .. 1.170 | not rejected | not rejected | undecided |
+| OpenBLAS pooled (n = 48 per l) | 0.927 | 0.215 | 0.604 .. 1.425 | not rejected | not rejected | undecided |
+
+The data do not decide between 0.62 and 1. The planted pairs said how often they would: with n = 24 the wrong H is rejected in 0.42 of ensembles and the true one in 0.04 – 0.05.
+The two hypotheses are 0.48 apart in ln. Haswell's s of 0.241 falls as 1/√n, so 96 realizations per l give about 0.12 (an extrapolation, not a measurement).
+
+**Mutations on the folders of record** (each once; exit lines in the output file):
+
+| mutation | checks that fired | exit |
+|---|---|---|
+| (none) | none, 14 of 14 pass | 0 |
+| `boot8` | B_PLANT_EQ, B_PLANT_A, B_PLANT_R, B_PLANT_L | 1 |
+| `ratio_inv` | B_PLANT_R | 1 |
+| `l_swap` | B_PLANT_L | 1 |
+| `mix_blas` | B_PLANT_H, B_PLANT_T, B_HOMOG, B_TAG, and B_PIN, B_REPRO | 1 |
+| `kernel_swap` | B_PLANT_T, B_PIN, B_TAG, and B_REPRO | 1 |
+| `prior_l6` | B_PRIOR | 1 |
+| `drop_real` | B_COMPLETE | 1 |
+| `idd_drop` | B_IDD | 1 |
+| `repro_e1` | B_REPRO | 1 |
+| `crate_l` | B_CRATE | 1 |
+
+The effect computed first for `mix_blas` is the one measured: Haswell l = 5 goes from A_eff 1.568e-10 to 3.28e-11 (−79 %), split-half Mann–Whitney p 3.7e-5 against the bar 1e-3.
+Beyond the design's lists, `B_PIN` and `B_REPRO` fire under `mix_blas` and `B_REPRO` under `kernel_swap`. They read the sidecars the mutation plants: `B_PIN`'s kernel and BLAS check
+and `B_REPRO`'s tags clause fail, while its D, ε_Y and sines clauses still hold. That is a consequence of planting the tags in memory, not a miss.
+
+**Stored #114** (`floor-check --only=C_STORED,STORED` on #271's ensembles; it reads #114's values from `I114-win` and the anchor from `I196-mac` under `--raw`): `STORED` passes at the four cells with
+at least 4 realizations, z = +0.43 (5, 6000, base), +1.09 (5, 6000, phi), −0.47 (6, 12000, base) and −0.88 (6, 12000, phi); `C_STORED` passes. With `--mutate=nstd10` `C_STORED` fails (exit 1).
+Not tested: (5, 6000, tol) has one realization in #271 (its stored gap is +3.114e-09, 0.58 of the prediction) and (6, 12000, tol) has none, so the design's "base, phi and tol" is met for base and phi only.
+
+**Discrepancies and limits.**
+- The prediction P_RATIO is a miss at all four cases. The basis, #686's one Mac draw, was the second lowest of 24 in ε_Y and the lowest in |g|; no window changed.
+- `INFO` line added after the real data (D2).
+- `blas-check --only=B_REPRO` printed FAIL before the Haswell-pinned folder existed (its last clause needs it); with the six ensembles it passes.
+- The per-job exit codes of the 96 `floor-run` jobs are not recorded (`xargs`); every record has status `done`, every sidecar is present, and no log holds a traceback.
+- 48 of the 96 dh170 logs and 24 of the Mac's 48 carry a RuntimeWarning: an overflow at `taylor_drift.py:179`, and on dh170 also invalid values in scipy's `rk.py` (lines 684 and 685). Every such record is `done`; I did not look into the cause and did not compare with sprite1's logs.
+- The recorded load: 2.8 to 9.7 on dh170 (8 threads, shared with other jobs), 47 to 427 on the Mac (the coordinator's reviews ran there too). The results do not depend on timing, and no job came near the 1500 s limit.
+- The Mac ran Python 3.14.7, dh170 3.14.10; numpy 2.5.4 and scipy 1.18.1 on both.
+- A is measured for `base` only. The rtol 1e-12 variant (`tol`) is not measured here.
+
+**Cost.** dh170: `floor-cplanes` 45 s per l (two at once), the reproduction 38 s, the 96 realizations 30 min 41 s at four processes (16:58:56 to 17:29:37 UTC),
+`blas-check` about 30 s per run, the 11 runs about 5.5 min. The Mac (the coordinator): 48 realizations, 16:59:06 to 17:24:53 UTC, two processes.
+
+**For #198's bar (proposal; the coordinator decides).** Carry one A across BLAS with a factor 2 either way, from the six cells' range 1.4e-10 – 2.8e-10 at γ = 1000, and drop the Mac-specific factor 0.075.
+#198's bar, |D_crate/D_scipy − 1| ≤ 1e-8 at (6, 12000), is below the `base` floor measured there (rms 2.62e-8 on #271's eight, `floor-check`), and #114's stored `base` gap there, −1.916e-08, is at z = −0.47 of that ensemble.
+So a `base` gap above 1e-8 at that cell is within the floor on this evidence, and the bar cannot separate a crate error from the floor for `base`.
+The `tol` (rtol 1e-12) floor, which is the variant the bar is for, is not measured on any BLAS: #271 has one realization at (5, 6000, tol), rms 1.54e-09, 0.29 of the `base` prediction. One draw is not a basis, and no statement about the bar for that variant rests on this issue.
+
+### Coordinator's review (#720)
+
+Read: the design (commit 4545d8ea and issue comment 8071647206, before any realization of record), D1 and D2, the results
+and the diff. The files are those the task names: `taylor_drift.py` gains `blas-info`, `blas-check` and `floor-run
+--record-blas`, no existing mode's output changes, and `taylor_drift_i720_mac.sh` is new. The Mac's 48 realizations were run
+by the coordinator with that script, unchanged (raw `I720-mac`).
+
+Rerun on the Mac (`~/Source/negative-mass/.venv/bin/python`, `nice -n 10`), into raw `I720-dh170/mac_review` (`run_review.sh`
+there), on the committed folders:
+- `blas-check ... --pin` as quoted above: every RESULT and PRED line equals the record's, and 13 of 14 checks pass. B_PIN
+  fails, because it asks a fresh process on the machine it runs on which OpenBLAS kernel loads, and the Mac has Accelerate.
+  The quoted command therefore exits 0 only on an OpenBLAS machine. Without `--pin`, 13 of 13 pass (with
+  `VECLIB_MAXIMUM_THREADS=1`; without it B_PLANT_T fires, as it should).
+- `blas-check --pin --mutate=mix_blas`: exit 1, with the record's fired set (B_PLANT_H, B_PLANT_T, B_HOMOG, B_TAG, B_PIN,
+  B_REPRO).
+No realization was rerun.
+
+Ruling on #198. The BLAS no longer blocks it: A carries between Accelerate and two OpenBLAS kernels within a factor 2 at
+γ = 1000, so no Mac-specific factor applies. What still blocks it is the `tol` (rtol 1e-12) floor, the variant #198's bar is
+for, which is not measured on any BLAS. #198 waits on #685, which measures it.
+
+Remarks.
+- The prediction R = 0.075, built on #686's one Mac realization, is falsified at all four (l, kernel) cases. The written rule
+  gives carry on Haswell and undecided on Nehalem, so it makes no combined statement, and none is made here.
+- A_6 / A_5 is undecided in every group; the planted pairs said n = 24 would be weak.
+- B_PIN and B_REPRO under `mix_blas`, and B_REPRO under `kernel_swap`, fire beyond the design's lists, on the planted tags.
+
+Status: *numerical evidence*. The error bars are bootstrap spreads over chunk grids, not bounds.
