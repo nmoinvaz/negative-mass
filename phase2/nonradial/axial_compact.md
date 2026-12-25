@@ -104,3 +104,23 @@ Raspberry Pi 5, one thread.
 | evaluation with planted truth | 101 s | 156 MB |
 
 Raw output: `I367-rpi5/` in negative-mass-raw.
+
+## Coordinator's review (#367)
+
+Lighter review on the Mac (Python 3.14.7, numpy 2.5.4, scipy 1.18.1), on the 35 snapshots in raw `I367-rpi5/stars/snap`:
+
+| run | result |
+|---|---|
+| `axial_compact.py --snap ...` | exit 0; output equal to `axial_compact_output.txt` except the Python version in line 1 |
+| `--mutate=m_sign` | exit 1, as declared |
+
+**Verdict.** The bar and positivity hold on all 35 stars at l = 2, 3, on the grid (numerical evidence). The binding
+margin is the wall dip (ratio 1.0183 at α₀ = 1.10, l = 2), not the trivial minimum at r = 10⁻³. `eps_sign` cannot move
+a verdict on these stars, because it only adds 16πVr² ≥ 0 to B; the bar on the stars is guarded by `m_sign`.
+The mesh and the dense grid differ by up to 7.7e-5 at the dip, above the brief's 10⁻⁸; that is reported above and is
+sampling on the mesh. The snapshots were not regenerated, so the box sizes flagged above stand as recorded.
+
+I checked the runner's report that `derive_axial_output.txt` is damaged: it holds 191 NUL bytes and an `IndexError`
+traceback, as committed in 81cc13d.
+
+Commands: raw `I367-rpi5/mac_review/run_review.sh`.
