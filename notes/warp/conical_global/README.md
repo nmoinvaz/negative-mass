@@ -371,3 +371,20 @@ against 500 and `plant-locator` 99 s against 28, while the main run takes 2144 s
 - Take the Walker's range with the feature off too (drop the range rule) and renew the baselines. The `forward` check
   needs a class for the 18 walks that then run to the step limit, gaining less than 7e-9 in |x|.
 - Rerun #207's full-grid runs with the feature on, to see which of the five stage a failures remain.
+
+### Coordinator's review (#309)
+
+Lighter review on the Mac (aarch64, rustc 1.100.1, Python 3.14.7), on the branch merged with main (the merge with #204's
+`offgrid.rs` and `conical_offgrid.py` changes is clean; the runner did not rerun on it):
+
+| run | Mac, merged tree | rpi5, branch |
+|---|---|---|
+| `conical_offgrid.py --grid=ctl --no-controls --nobuild --only=regress167`, feature off | PASS, 172 singular points, worst η* difference 1.8e-13, no mismatch | PASS, 1.8e-13 |
+| the same, `--features locate_lib` | PASS, worst 2.2e-14, no mismatch | PASS, 2.2e-14 |
+| `walk-xrange` through `--bin167=sys/mut_bin.sh`, feature on | FAIL `regress167`, exit 1, as declared | FAIL |
+
+**Verdict.** `regress167` passes with the feature on and off at (±2, ±3000), with the same worst differences on a
+second machine and with #204's changes in. The comparator results for `conical_global.py` and `conical_loglog.py`,
+and the clippy finding on `main.rs` (`needless_range_loop` under rustc 1.100.1), stand as recorded; they were not rerun.
+
+Commands: raw `I309-rpi5/mac_review/run_review.sh`.
