@@ -8,6 +8,7 @@ kappa = F^2 - eta^2 - 1, N = a3 F''^3 + a2 F''^2 + a1 F'' + a0 (det_classify.con
   controls  planted equations and mutations (see conical_offgrid.md section 12)
 Usage: conical_kappa_ends.py [--select=RAWDIR] [--controls] [--mutate=NAME] [--mutations] [--only=a,b] [--records=FILE] [--run=OUT.jsonl] [--range=i:j]
                              [--follower=rank [--rtols=1e-12[,1e-14]] [--stop-cross]] [--no-continue] [--table=OUT.jsonl] [--dump=NAME]
+                             [--table-amended=ROWS_OF_RECORD --rows12=ROWS --rows14=ROWS --order-output=FILE]
                              [--crate-pass=A.jsonl,B.jsonl --order=K --start=dz|100 [--crate-mutate=NAME] [--out=FILE]]
 Exit 1 if a check fails or a control does not fire. Importing this module has no side effects.
 """
@@ -1549,6 +1550,82 @@ def table(paths, records_path=RECORDS, out=print):
     return len(miss)
 
 
+def order_categories(path):
+    """{(F_inf, C): category} of the records the crate check at order 17 did not count as checked: the table of step 4 of conical_kappa_ends_order.py's output"""
+    cat = {}
+    for ln in open(path):
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if ln.lstrip().startswith("| ") and len(cells) == 8:
+            try:
+                cat[(float(cells[0]), float(cells[1]))] = cells[2]
+            except ValueError:
+                pass
+    return cat
+
+
+def table_amended(rec_paths, paths12, paths14, order_path, records_path=RECORDS, out=print):
+    """the tables of 12.8 for the 126 records: the labels of the run of record as run (undetermined, 12.6), the branch and the crate check beside the first crossing of
+    kappa = 0 at rtol 1e-12 and its agreement with rtol 1e-14.  Records with no row at rtol 1e-12 are counted missing and returned"""
+    from collections import Counter
+    mpm = mp()
+    mpm.mp.dps = 30
+    recs = load_records(records_path)
+    keys = [(float(r["fi"]), float(r["c"][0] if isinstance(r["c"], list) else r["c"])) for r in recs]
+    rec, r12, r14 = read_rows(rec_paths), read_rows(paths12), read_rows(paths14)
+    unchecked = order_categories(order_path)
+    run = lambda r, rt: (((r or {}).get("amended") or {}).get("runs") or {}).get(rt)
+    out(f"records {len(keys)}, rows of the run of record {len(rec)}, rows at rtol 1e-12 {len(r12)}, rows at rtol 1e-14 {len(r14)}\n")
+    out("| F_inf | C | step-4 label as run | branch 1e-12, 1e-14 | crate check, order 17 | first crossing below eta_kappa | F'' there | F there | rtol 1e-14 below | relative difference | second label | mirror |")
+    out("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    labels, branch, crate, diffs, miss = {}, Counter(), Counter(), [], []
+    for k in keys:
+        a, o12, o14 = rec.get(k), run(r12.get(k), "1e-12"), run(r14.get(k), "1e-14")
+        br = "/".join("?" if not (a or {}).get(f) else "A" if "eta_e" in a[f] or a[f].get("kappa_e") is not None else "B" for f in ("cont", "cont_rtol14"))
+        branch[br] += 1
+        ck = unchecked.get(k) or ("checked" if (a or {}).get("crate_in") else "none: no a3->0 end")
+        crate[ck] += 1
+        c12 = ((o12 or {}).get("cross") or [None])[0]
+        c14 = ((o14 or {}).get("cross") or [None])[0]
+        detail = ""
+        if o12 is None:
+            lab = "not run"
+        elif c12 is None:
+            lab = "undetermined: no first crossing at rtol 1e-12"
+        elif o14 is None:
+            lab = "pending: rtol 1e-14 not yet run" if o12.get("bound_rej", 0) >= 1 else "crossing, rtol 1e-12 only (no gap-bound step, outside (a))"
+        else:
+            ok, detail = first_cross_agree(o12, o14)
+            both = bool(c12 and c14)
+            lab = f"crossing, confirmed at rtol 1e-14 ({detail})" if ok else f"undetermined: relative difference {detail} above the bar" if both else f"undetermined: {detail}"
+            if both:
+                diffs.append((float(detail), k))
+            if not ok:
+                miss.append((k, detail))
+        labels[k] = lab
+        mir = "mirrored by (2, %g)" % -k[1] if k[0] == -2.0 else "mirror of (-2, %g)" % -k[1] if k[0] == 2.0 else ""
+        d12 = mpm.nstr(mpm.mpf(c12["below"]), 12) if c12 else ""
+        out(f"| {k[0]:g} | {k[1]:g} | undetermined (a3->0 {((a or {}).get('cont') or {}).get('sub', '')}) | {br} | {ck} | {d12} | {mpm.nstr(mpm.mpf(c12['x']), 10) if c12 else ''} | "
+            f"{mpm.nstr(mpm.mpf(c12['F']), 10) if c12 else ''} | {mpm.nstr(mpm.mpf(c14['below']), 12) if c14 else ''} | {detail if c12 and c14 else ''} | {lab} | {mir} |")
+    out("")
+    kind = lambda lab: lab.split(" (")[0].split(":")[0]
+    out("second labels: " + ", ".join(f"{n} {v}" for n, v in sorted(Counter(kind(v) for v in labels.values()).items())))
+    pairs = [k for k in keys if k[0] == 2.0 and (-2.0, -k[1]) in labels]
+    once = Counter(kind(v) for k, v in labels.items() if k not in pairs)
+    out(f"mirror pairs of F_inf = 2 with -2: {len(pairs)}; counting each pair once ({len(keys) - len(pairs)} records): " + ", ".join(f"{n} {v}" for n, v in sorted(once.items())))
+    out("branch as run (A at rtol 1e-12/1e-14, B transversal): " + ", ".join(f"{n} {v}" for n, v in sorted(branch.items())))
+    out("crate check at order 17: " + ", ".join(f"{n} {v}" for n, v in sorted(crate.items(), key=lambda kv: -kv[1])))
+    if diffs:
+        w = max(diffs)
+        out(f"first crossings compared at both tolerances: {len(diffs)}; largest relative difference {w[0]:.2e} at ({w[1][0]:g}, {w[1][1]:g}), against the bar {FIRST_CROSS_TOL:g}; misses {len(miss)}"
+            + "".join(f" ({k[0]:g}, {k[1]:g}) {d}" for k, d in miss))
+    cr = [k for k in keys if run(r12.get(k), "1e-12") and (run(r12.get(k), "1e-12").get("cross") or [None])[0]]
+    if cr:
+        ds = [mpm.mpf(run(r12[k], "1e-12")["cross"][0]["below"]) / mpm.mpf(r12[k]["eta_kappa"]) for k in cr]
+        fs = [mpm.mpf(run(r12[k], "1e-12")["cross"][0]["x"]) for k in cr]
+        out(f"first crossings at rtol 1e-12: {len(cr)} of {len(keys)}; F'' there {mpm.nstr(min(fs), 6)} ... {mpm.nstr(max(fs), 6)}; distance below eta_kappa over eta_kappa {mpm.nstr(min(ds), 4)} ... {mpm.nstr(max(ds), 4)}")
+    return len([k for k in keys if k not in r12])
+
+
 def main(argv):
     opts = {}
     for a in argv:
@@ -1581,6 +1658,9 @@ def main(argv):
             print(f"mutation {m}: fires {len(bad)} controls: {', '.join(bad) if bad else 'NONE'}", flush=True)
             fired_all = fired_all and bool(bad)
         return 0 if fired_all else 1
+    if "table-amended" in opts:
+        sp = lambda key: [p for p in (opts.get(key) or "").split(",") if p]
+        return 1 if table_amended(sp("table-amended"), sp("rows12"), sp("rows14"), opts["order-output"], opts.get("records") or RECORDS) else 0
     if "table" in opts:
         paths = [p for p in opts["table"].split(",") if p]
         return 1 if table(paths, opts.get("records") or RECORDS) else 0

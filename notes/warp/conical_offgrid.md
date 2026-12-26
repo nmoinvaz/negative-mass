@@ -412,6 +412,7 @@ From `notes/warp`, with Python 3.14, mpmath 1.3.0 and sympy 1.14.0 (`requirement
     python3 conical_kappa_ends.py --controls --mutate=cross-root --only=a,b                       # one mutation on its targets
     python3 conical_kappa_ends.py --run=<rows>.jsonl [--range=i:j] [--only=F_inf:C,…]             # one line per record, resumes
     python3 conical_kappa_ends.py --table=<rows>.jsonl[,…]                                        # the tables of Results
+    python3 conical_kappa_ends.py --table-amended=<rows of the run of record> --rows12=<rows> --rows14=<rows> --order-output=conical_kappa_ends_order_output.txt   # second label set (12.8)
 
 The run of record is a detached process per machine thread at `nice -n 19`, `OMP_NUM_THREADS=1`, `RAYON_NUM_THREADS=1`.
 
