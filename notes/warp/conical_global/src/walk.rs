@@ -4,10 +4,10 @@
 //! current point, the step from the planner rule (`taylor::step_from_norms`: the last two terms below `tol`), and
 //! the state by Horner's rule. The locator reads the coefficients of each field: the ratios r_k = |c_(k-1)/c_k| of
 //! a series with its nearest singularity at distance R behave as R (1 + gamma/k + delta/k^2 + ...), so a
-//! least-squares fit in 1/k over the last ten orders gives R, with gamma the exponent of the singular part (F ~ (x
-//! - x*)^alpha has gamma = alpha for the field F... see `Est::alpha`). The sign of c_k/c_(k-1) gives the side. The
-//! singular point is x* = x_n + dir R_n; the walk stops when the estimate is real, ahead and R <= `rstop` over five
-//! consecutive steps, and the spread of those five estimates is the error bar.
+//! least-squares fit in 1/k over the last ten orders gives R, with gamma the exponent of the singular part
+//! (F ~ (x - x*)^alpha has gamma = alpha for the field F... see `Est::alpha`). The sign of c_k/c_(k-1) gives the
+//! side. The singular point is x* = x_n + dir R_n; the walk stops when the estimate is real, ahead and
+//! R <= `rstop` over five consecutive steps, and the spread of those five estimates is the error bar.
 use crate::model::{Ends, Implicit, Mutation};
 use crate::poly::{abs_dd, PolyN, PolyNSrc};
 use multishoot::implicit::WalkOpts as StepOpts;
