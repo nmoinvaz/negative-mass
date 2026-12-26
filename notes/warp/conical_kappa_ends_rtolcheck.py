@@ -18,6 +18,8 @@ and the records of subset (a) of 12.8 in the rows of the rtol 1e-12 pass, and th
   python3 conical_kappa_ends_rtolcheck.py --first-cross ROWS_A.jsonl,ROWS_B.jsonl
 and the F_inf = 2 records of the rtol 1e-12 pass against the F_inf = -2 records at -C, the mirror (F, F', F'') -> (-F, -F', -F'') at the same eta (--mutate=mirror shifts one value, --mutate=count one count):
   python3 conical_kappa_ends_rtolcheck.py --mirror ROWS_1E12.jsonl
+and the amended runs at rtol 1e-12 of the six records of 12.8 in the rows of the pass against the rows of their first runs (--mutate=identity changes one digit):
+  python3 conical_kappa_ends_rtolcheck.py --identity ROWS_1E12.jsonl ROWS_AMENDED_SIX.jsonl
 and the runs of one or more records side by side (each run prints a RESULT line), with the runs whose ends agree within END_TOL grouped:
   python3 conical_kappa_ends_rtolcheck.py --compare OUT1.txt,OUT2.txt,... > rtol_compare.md
 """
@@ -226,6 +228,33 @@ def mirror_table(path, rtol="1e-12"):
     return miss
 
 
+IDENTITY_SKIP = ("t", "t_class", "index", "amended")
+
+
+def identity_table(path_new, path_old, rtol="1e-12"):
+    """the amended run at RTOL of each record of the older rows (the six, 12.8) against the same record in the rows of the pass: every field the older rows store equal except the time,
+    and every other field of the row equal except the times and the index; fields stored only in the rows of the pass are listed.  Returns the number of misses"""
+    new, old = ke.read_rows([path_new]), ke.read_rows([path_old])
+    print(f"the {len(old)} records of {os.path.basename(path_old)}: the run at rtol {rtol} against the same record in {os.path.basename(path_new)}; each field the older rows store equal except t (run) and {', '.join(IDENTITY_SKIP)} (row)\n")
+    print("| F_inf | C | run fields compared | differing | only in the pass | row fields compared | differing | verdict |")
+    print("|---|---|---|---|---|---|---|---|")
+    miss = 0
+    for key in old:
+        on, oo = new[key]["amended"]["runs"][rtol], old[key]["amended"]["runs"][rtol]
+        if MUTATE == "identity":
+            on = dict(on, F_end=on["F_end"][:-1] + str((int(on["F_end"][-1]) + 1) % 10))
+        run_f = [f for f in oo if f != "t"]
+        run_d = [f for f in run_f if on.get(f) != oo[f]]
+        run_x = [f for f in on if f not in oo]
+        row_f = [f for f in old[key] if f not in IDENTITY_SKIP]
+        row_d = [f for f in row_f if new[key].get(f) != old[key][f]]
+        ok = not run_d and not row_d
+        miss += not ok
+        print(f"| {key[0]:g} | {key[1]:g} | {len(run_f)} | {', '.join(run_d) or 0} | {', '.join(run_x) or 0} | {len(row_f)} | {', '.join(row_d) or 0} | {'identical' if ok else 'MISS'} |")
+    print(f"\n{len(old)} records, {miss} misses")
+    return miss
+
+
 def bar(rows_path, refdir):
     """the agreement bar of 12.6 for the six: the first crossing of kappa = 0 of each amended tolerance against the B reference's Hermite zero (BAR_REL of the distance),
     then the events beyond the crossing at the two tolerances"""
@@ -271,6 +300,8 @@ def main(argv):
         return 0
     if argv[0] == "--first-cross":
         return 1 if first_cross_table([p for p in argv[1].split(",") if p]) else 0
+    if argv[0] == "--identity":
+        return 1 if identity_table(argv[1], argv[2]) else 0
     if argv[0] == "--mirror":
         return 1 if mirror_table(argv[1]) else 0
     if argv[0] == "--subset":
