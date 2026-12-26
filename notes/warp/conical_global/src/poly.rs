@@ -5,7 +5,7 @@
 //! it for the coefficient F''_k: F''_k enters the order k of N linearly, with the factor A0 = dN/dF'' at the order-0 values,
 //! and F_k, F'_k are known from F'_(k-1), F''_(k-1). The order-0 term of N is not imposed, so N is constant along the
 //! flow (N' = 0) and the data's N = 0 carries through. One division, by A0, per step; no hand-differentiated F'''.
-use multishoot::implicit::{taylor_shift, Coefficients, ImplicitControl, Jets, Mono, Recursion};
+use multishoot::implicit::{taylor_shift, Coefficients, ImplicitControl, Jets, Mono, Recursion, Scalar};
 use multishoot::lane::Lane;
 use multishoot::{Fl, Work, DD};
 use std::collections::BTreeMap;
@@ -124,22 +124,41 @@ impl PolyN {
 }
 
 /// N = sum coef F0^a F1^b F2^c x^m as the library's source: the jet of each group's polynomial in x by Taylor shift
-struct PolyNSrc<'a>(&'a PolyN);
+pub(crate) struct PolyNSrc<'a>(pub(crate) &'a PolyN);
 
-impl<T: Lane> Coefficients<Fl<T, 1>> for PolyNSrc<'_> {
-    fn pattern(&self) -> Vec<Mono> {
+impl PolyNSrc<'_> {
+    fn monos(&self) -> Vec<Mono> {
         self.0.groups.iter().map(|g| (g.a, g.b, g.c)).collect()
     }
-    fn jets(&self, x0: f64, _kt: usize, out: &mut Jets<Fl<T, 1>>) {
+    /// the jet at x0 of each group's polynomial, its coefficients taken into the scalar `T` by `lift`
+    fn shift<T: Scalar>(&self, x0: f64, out: &mut Jets<T>, lift: impl Fn(DD) -> T) {
         for (gi, g) in self.0.groups.iter().enumerate() {
             let deg = g.xp.iter().map(|&(m, _)| m).max().unwrap_or(0);
-            let mut c = vec![Fl::<T, 1>::zero(); deg + 1];
+            let mut c = vec![T::zero(); deg + 1];
             for &(m, co) in &g.xp {
-                c[m] = c[m] + Fl::splat(co);
+                c[m] = c[m] + lift(co);
             }
             taylor_shift(&c, x0, &mut out.ent[gi].c);
             out.ent[gi].n = c.len();
         }
+    }
+}
+
+impl<T: Lane> Coefficients<Fl<T, 1>> for PolyNSrc<'_> {
+    fn pattern(&self) -> Vec<Mono> {
+        self.monos()
+    }
+    fn jets(&self, x0: f64, _kt: usize, out: &mut Jets<Fl<T, 1>>) {
+        self.shift(x0, out, Fl::splat);
+    }
+}
+
+impl Coefficients<DD> for PolyNSrc<'_> {
+    fn pattern(&self) -> Vec<Mono> {
+        self.monos()
+    }
+    fn jets(&self, x0: f64, _kt: usize, out: &mut Jets<DD>) {
+        self.shift(x0, out, |co| co);
     }
 }
 

@@ -128,7 +128,7 @@ fn read_field<T: Real>(c: &[T], f: usize, l: f64) -> Field {
 }
 
 /// The estimate of one step from the library, None outside the gate or with no real field. `l` is the x length of the series'
-/// variable (1 in `walk.rs`), `old` the f64 fit's estimate on the same step (the shadow), `st` the walk's counts.
+/// variable, `old` the f64 fit's estimate on the same step (the shadow), `st` the walk's counts.
 pub fn step<T: Real>(c: [&[T]; 3], l: f64, old: Option<Est>, g: &Gate, st: &mut LocStats, shadow: &mut Hist) -> Option<Est> {
     let ahead = |e: &Est| (e.side as f64 == g.dir) != g.flip;
     let old_ahead = old.filter(ahead);

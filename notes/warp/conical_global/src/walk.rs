@@ -1,16 +1,19 @@
 //! A walk by Taylor steps along x for the implicit cubic, with the singularity locator.
 //!
-//! Each step takes the Taylor coefficients about the current point (the recursion of `poly`), the step from multishoot's
-//! planner rule (`taylor::step_size`: the last two terms below `tol`), and the state by Horner's rule. The locator reads
-//! the coefficients of each field: the ratios r_k = |c_(k-1)/c_k| of a series with its nearest singularity at distance R
-//! behave as R (1 + gamma/k + delta/k^2 + ...), so a least-squares fit in 1/k over the last ten orders gives R, with gamma
-//! the exponent of the singular part (F ~ (x - x*)^alpha has gamma = alpha for the field F... see `Est::alpha`). The sign
-//! of c_k/c_(k-1) gives the side. The singular point is x* = x_n + dir R_n; the walk stops when the estimate is real, ahead
-//! and R <= `rstop` over five consecutive steps, and the spread of those five estimates is the error bar.
-use crate::poly::{abs_dd, PolyN};
-use multishoot::lane::DV;
-use multishoot::taylor::{all_finite, step_size};
-use multishoot::{horner, Equations, Fl, Plan, Work, DD};
+//! The steps are those of multishoot's `implicit::Walker` in double-double: the Taylor coefficients about the
+//! current point, the step from the planner rule (`taylor::step_from_norms`: the last two terms below `tol`), and
+//! the state by Horner's rule. The locator reads the coefficients of each field: the ratios r_k = |c_(k-1)/c_k| of
+//! a series with its nearest singularity at distance R behave as R (1 + gamma/k + delta/k^2 + ...), so a
+//! least-squares fit in 1/k over the last ten orders gives R, with gamma the exponent of the singular part
+//! (F ~ (x - x*)^alpha has gamma = alpha for the field F... see `Est::alpha`). The sign of c_k/c_(k-1) gives the
+//! side. The singular point is x* = x_n + dir R_n; the walk stops when the estimate is real, ahead and
+//! R <= `rstop` over five consecutive steps, and the spread of those five estimates is the error bar.
+use crate::model::{Ends, Implicit, Mutation};
+use crate::poly::{abs_dd, PolyN, PolyNSrc};
+use multishoot::implicit::WalkOpts as StepOpts;
+use multishoot::implicit::{Branch, ImplicitControl, StepNorm, Walker};
+use multishoot::taylor::step_from_norms;
+use multishoot::{Plan, DD};
 
 pub type S3 = [DD; 3];
 
@@ -135,11 +138,24 @@ pub struct WalkOpts {
     pub max_steps: usize,
     /// control `plant-locator`: the side test inverted
     pub flip_side: bool,
+    /// control `walk-xrange`: the end where the series in x leaves the f64 range switched to the other build's choice
+    pub flip_xrange: bool,
+    /// control `walk-unit-radius`: the radius not scaled by the x length of the series' variable
+    pub unit_radius: bool,
+    /// a step shorter than `tiny * max(|x|, 1e-6)` ends the walk; 0 but under the control `walk-tiny`
+    pub tiny: f64,
 }
 
 impl WalkOpts {
     pub fn standard() -> Self {
-        WalkOpts { plan: Plan { kt: 30, tol: 1e-32, hmax: 10.0 }, rstop: 1e-6, max_steps: 4000, flip_side: false }
+        let plan = Plan { kt: 30, tol: 1e-32, hmax: 10.0 };
+        WalkOpts { plan, rstop: 1e-6, max_steps: 4000, flip_side: false, flip_xrange: false, unit_radius: false, tiny: 0.0 }
+    }
+
+    /// `standard()` with the controls of `m`
+    pub fn mutated(m: &Mutation) -> Self {
+        let tiny = if m.walk_tiny { 1e-9 } else { 0.0 };
+        WalkOpts { flip_side: m.plant_locator, flip_xrange: m.walk_xrange, unit_radius: m.walk_unit_radius, tiny, ..Self::standard() }
     }
 }
 
@@ -225,14 +241,15 @@ pub fn fit_radius_w(c: &[f64], kt: usize, field: usize, window: usize) -> Option
     Some(Est { r: u[0], gamma: u[1] / u[0], resid, field, side: sign })
 }
 
-/// the best radius estimate over the three fields (smallest fit residual, below 1e-3)
-pub fn estimate(w: &Work<DV, 1>) -> Option<Est> {
-    let kt = w.kt;
+/// the best radius estimate over the three fields (smallest fit residual, below 1e-3), from the coefficients in a
+/// variable of x length `l`
+pub fn estimate(c: &[Vec<DD>; 3], kt: usize, l: f64) -> Option<Est> {
     let mut best: Option<Est> = None;
-    for f in 0..3 {
-        let c: Vec<f64> = (0..=kt).map(|k| w.c[f][k].get(0).hi).collect();
-        if let Some(e) = fit_radius(&c, kt, f) {
+    for (f, cf) in c.iter().enumerate() {
+        let hi: Vec<f64> = cf[..=kt].iter().map(|v| v.hi).collect();
+        if let Some(mut e) = fit_radius(&hi, kt, f) {
             if e.resid < 1e-3 && best.is_none_or(|b| e.resid < b.resid) {
+                e.r *= l;
                 best = Some(e);
             }
         }
@@ -249,39 +266,55 @@ fn n_rel(p: &PolyN, s: &S3, x: f64) -> f64 {
     }
 }
 
-/// Walk from x0 with the state s0 to x1. `g` is the model's global. The first element of `steps` is the start.
-pub fn walk<E: Equations<1>>(eq: &E, p: &PolyN, s0: S3, x0: f64, x1: f64, g: DD, opts: &WalkOpts) -> Walk {
+/// Walk from x0 with the state s0 to x1 on multishoot's `Walker`, whose series is in s = (x - x_n) / l, l a power of two.
+/// `eq` is stepped, `p` gives `n_rel`, the global `g` is not read. The first element of `steps` is the start.
+pub fn walk<E: Ends>(eq: &Implicit<E>, p: &PolyN, s0: S3, x0: f64, x1: f64, _g: DD, opts: &WalkOpts) -> Walk {
     let kt = opts.plan.kt;
-    let mut w = Work::<DV, 1>::new(E::NF, E::NAUX, kt);
-    let gl = [DV::splat(g)];
+    let src = PolyNSrc(&eq.n);
+    let mut o = StepOpts::new(kt, opts.plan.tol);
+    o.plan = opts.plan;
+    o.branch = Branch::Conserve;
+    o.norm = StepNorm::Abs;
+    o.tiny = opts.tiny;
+    let mut w = Walker::<DD, _>::new(&src, x0, s0, o);
+    if let Some(k) = eq.skip_order {
+        w.set_control(ImplicitControl::SkipOrder(k));
+    }
     let dir: f64 = if x1 > x0 { 1.0 } else { -1.0 };
-    let (mut x, mut s) = (x0, s0);
-    let mut steps = vec![Step { x, s, n_rel: n_rel(p, &s, x), est: None }];
+    let mut steps = vec![Step { x: x0, s: s0, n_rel: n_rel(p, &s0, x0), est: None }];
     let mut hist: Vec<(f64, f64)> = Vec::new(); // (x*, R)
     #[cfg_attr(not(feature = "locate_lib"), allow(unused_mut))]
     let mut loc = LocStats::default();
     #[cfg(feature = "locate_lib")]
     let mut shadow = Hist::default();
-    while (x1 - x) * dir > 0.0 {
+    // without `locate_lib` a walk ends where a coefficient of the series in x leaves the f64 range
+    let x_range = cfg!(not(feature = "locate_lib")) != opts.flip_xrange;
+    while (x1 - w.x()) * dir > 0.0 {
+        let x = w.x();
         if steps.len() > opts.max_steps {
             return finish(steps, Outcome::StepLimit, loc);
         }
-        for (f, sf) in s.iter().enumerate() {
-            w.c[f][0] = Fl::splat(*sf);
-        }
-        eq.taylor_coeffs(x, &gl, &mut w);
-        if w.c.iter().any(|cf| cf[..=kt].iter().any(|c| !all_finite(c))) {
+        let Ok((l, c)) = w.form().map(|s| (s.l, [0, 1, 2].map(|f: usize| s.c[f][..=kt].to_vec()))) else {
+            return finish(steps, Outcome::NonFinite { x }, loc);
+        };
+        let finite_in_x = |(k, v): (usize, &DD)| in_x(v.hi, l, k).is_finite() && in_x(v.lo, l, k).is_finite();
+        if x_range && !c.iter().all(|cf| cf.iter().enumerate().all(finite_in_x)) {
             return finish(steps, Outcome::NonFinite { x }, loc);
         }
+        let h = if x_range {
+            let norm = |k: usize| c.iter().map(|cf| in_x(cf[k].hi.abs(), l, k)).fold(0.0, f64::max);
+            step_from_norms(norm(kt - 1), norm(kt), kt, &opts.plan)
+        } else {
+            w.planned()
+        };
+        let lr = if opts.unit_radius { 1.0 } else { l };
         #[cfg(not(feature = "locate_lib"))]
-        let est = estimate(&w);
+        let est = estimate(&c, kt, lr);
         // `locate` in double-double on the three fields' coefficients, at the steps inside the gate; the f64 fit beside it
         #[cfg(feature = "locate_lib")]
         let est = {
-            let h0 = step_size(&w, &opts.plan);
-            let cs: [Vec<DD>; 3] = std::array::from_fn(|f| (0..=kt).map(|k| w.c[f][k].get(0)).collect());
-            let g = crate::loc::Gate { h: h0, bound: opts.rstop, dir, flip: opts.flip_side, x, steps: steps.len() };
-            crate::loc::step([&cs[0], &cs[1], &cs[2]], 1.0, estimate(&w), &g, &mut loc, &mut shadow)
+            let g = crate::loc::Gate { h, bound: opts.rstop, dir, flip: opts.flip_side, x, steps: steps.len() };
+            crate::loc::step([&c[0], &c[1], &c[2]], lr, estimate(&c, kt, lr), &g, &mut loc, &mut shadow)
         };
         let ahead = |e: &Est| (e.side as f64 == dir) != opts.flip_side;
         match est {
@@ -298,28 +331,19 @@ pub fn walk<E: Equations<1>>(eq: &E, p: &PolyN, s0: S3, x0: f64, x1: f64, g: DD,
                 return finish(steps, Outcome::Singular { xstar: xs, bar: hi - lo, est: est.unwrap(), x_last: x }, loc);
             }
         }
-        let mut h = step_size(&w, &opts.plan);
-        if !(h.is_finite() && h > 0.0) {
+        if w.advance(h, x1).is_err() {
             return finish(steps, Outcome::NonFinite { x }, loc);
         }
-        let rest = (x1 - x) * dir;
-        if h >= rest {
-            h = rest;
-        } else if h > 0.6 * rest {
-            h = 0.5 * rest;
-        }
-        let xn = if h == rest { x1 } else { x + dir * h };
-        if xn == x {
-            return finish(steps, Outcome::NonFinite { x }, loc);
-        }
-        let hd = DD::from_f64(xn) - DD::from_f64(x);
-        let ns: Vec<Fl<DV, 1>> = (0..3).map(|f| horner(&w.c[f][..=kt], hd)).collect();
-        if ns.iter().any(|f| !all_finite(f)) {
-            return finish(steps, Outcome::NonFinite { x }, loc);
-        }
-        s = [ns[0].get(0), ns[1].get(0), ns[2].get(0)];
-        x = xn;
-        steps.push(Step { x, s, n_rel: n_rel(p, &s, x), est: None });
+        steps.push(Step { x: w.x(), s: w.y(), n_rel: n_rel(p, &w.y(), w.x()), est: None });
     }
     finish(steps, Outcome::End, loc)
+}
+
+/// the coefficient of (x - x_n)^k from that of s^k, s = (x - x_n) / l with l a power of two
+fn in_x(v: f64, l: f64, k: usize) -> f64 {
+    if v == 0.0 {
+        return 0.0;
+    }
+    let n = -(l.log2() as i32) * k as i32;
+    v * 2f64.powi(n / 2) * 2f64.powi(n - n / 2) // in two halves: 2^n alone may overflow where the product does not
 }
