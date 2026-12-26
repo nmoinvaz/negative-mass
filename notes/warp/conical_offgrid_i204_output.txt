@@ -1,0 +1,225 @@
+# #204: walks below eta = 1e-6. Stdout of the run of record, stage by stage (raw I204-negative-mass-sprite2).
+# Command of each stage, from ~/w204: python notes/warp/conical_offgrid.py --below --nobuild --no-controls --only=<checks> --dump=<raw>/dump_<stage>
+# sympy 1.14.0, mpmath 1.3.0, numpy 2.5.4, scipy 1.18.1, Rust 1.99.1, multishoot 5.0.0, multisolver 0.3.0, multidouble 6.1.0 (the crate's Cargo.lock)
+# offgrid binary sha256 of the run of record 9eb9fcb5a844fd71..., of the final source c4f91bdd9d04c289...
+
+## stage a: checks: inputs, repro183, plant_9, flat_test, lanes, next_lane, halving, map1pct, xlane; exit 0; 854 s
+conical_offgrid.py: grid full; controls run every check (on the ctl grid) and must fail their targets and no others
+[PASS] inputs: #183's stored records (/home/sprite/raw204/r/I183-rpi5/dump_run_04a): grid 818 points, 818 found, 188 floor, 23 with p(1e-6)/p(1e-4) > 1.10, 4 F->0 with eta* < 1e-4 (expected 818, 818, 188, 23, 4)
+  (0 s)
+[PASS] repro183: two stored points through the new mode, double-double (bars: states 1e-25 relative, eta* 1e-9): (1.0, 10000.0): options-off record equal True, stored class FLOOR/log, states of the options-off walk 3.9e-29, of the deep walk at 3 checkpoints 3.9e-29; deep end SINGULAR/F->0 eta* 1.0184741984880987e-07 against stored None; (0.02, 1.0): options-off record equal True, stored class SINGULAR/F->0, states of the options-off walk 6.9e-30, of the deep walk at 2 checkpoints 6.9e-30; deep end SINGULAR/F->0 eta* 1.126952068737363e-06 against stored 1.1269520687445322e-06
+  (1 s)
+[PASS] plant_9: planted blow-ups at x* = 1e-9 (nearest double) from x0 = 1 through `verdict_p`: F'' = 2F^3 (F->inf), F F'' + F'^2 = 0 (F->0), log end x F'' + F' = 0 (bars: x* and spread 1e-6 relative, kind, p = 0.7 to 1e-12): cube dd: F->inf, x* error 0.0e+00, spread 0.0e+00 (x* relative); sqrt dd: F->0, x* error 7.0e-15, spread 2.5e-15 (x* relative); logend dd: FLOOR, p(1e-12) = 0.7; cube qd: F->inf, x* error 0.0e+00, spread 0.0e+00 (x* relative); sqrt qd: F->0, x* error 1.9e-15, spread 6.2e-16 (x* relative); logend qd: FLOOR, p(1e-12) = 0.7
+  (1 s)
+[PASS] flat_test: the p-flat test (|p(a)/p(b) - 1| <= 0.1, a = 1e-11, b = 1e-9) on the planted log end (FLOOR, ratio 0.9999999999999999) must say flat and on the cube plant with x* = 1e-15 (FLOOR, ratio 100.01980296049408) not flat
+  (0 s)
+[PASS] lanes: double-double against quad-double at 27 points: eta* equal to 1e-9 relative, p(1e-12) equal to 1e-9, or the inner-crossing exception (double-double `fold` at x_c with x_c/eta*_qd in [1.9, 2.1]) used at 0; mismatches 0 []; 
+  (152 s)
+[PASS] next_lane: octo-double (order 120) against quad-double at (1.0, 10000.0): SINGULAR/F->0 eta* 1.0184741984880987e-07 against SINGULAR/F->0 1.0184741984880987e-07 (relative 0.0e+00, bar 1e-9)
+  (485 s)
+[PASS] halving: quad-double, every step halved, at the 14 points that end SINGULAR: class, kind and eta* equal to 1e-9 relative; worst 1.5e-11; mismatches []
+  (173 s)
+[PASS] map1pct: the F->0 end of the quad-double walk against #205's map eta_pred(c)(1 + A(c) F_inf), bar 1 %: f=1e-08 F_inf=0.0025: c = 65.097229, walk eta* 1.000415e-08, map 9.939726e-09 (+0.648 %), zeroth order 8.832759e-09 (+13.26 %); f=1e-08 F_inf=0.00125: c = 64.871502, walk eta* 1.000103e-08, map 9.984354e-09 (+0.167 %), zeroth order 9.398223e-09 (+6.41 %); f=1e-09 F_inf=0.0025: c = 73.583010, walk eta* 1.000522e-09, map 9.915382e-10 (+0.906 %), zeroth order 8.635747e-10 (+15.86 %); f=1e-09 F_inf=0.00125: c = 73.314608, walk eta* 1.000130e-09, map 9.977875e-10 (+0.235 %), zeroth order 9.292812e-10 (+7.62 %)
+  (40 s)
+[PASS] xlane: planted double pole pair F = 1/((x - a)^2 + 1e-14), a = 2^34 (the pair is 1/38 of a unit in the last place of a), from a + 1 to a - 1 in quad-double: x as an f64 ends NONFINITE at 17179869185.0 (must not reach a - 1); xlane with b = 17179869184.0 ends FLOOR with the relative errors of F, F', F'' at a - 1 [6.440263672023044e-24, 1.2880527344198478e-23, 1.2880527342510007e-23] (bar 1e-18; conditioning: lane epsilon times (peak/edge)^3 = 1e-64 1e42); NOTE double-double with xlane ends FLOOR with errors [3497.60903341102, 17542.5828145705, 12226273.732811566] (its epsilon is above that conditioning)
+  (1 s)
+
+checks: 9 passed, 0 failed []. 854 s
+
+## stage b: acceptance table of S23 and S4 and the ladder (notes_a); exit 0; 241 s
+conical_offgrid.py: grid full; controls run every check (on the ctl grid) and must fail their targets and no others
+  ACCEPTANCE S23 (23 points, quad-double): F->0 5, FLOOR:undecided 13, X:fold 5
+    S23 (-1.0, -100000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 9.8604
+    S23 (-1.0, -30000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 9.9094
+    S23 (-1.0, -10000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 9.9702
+    S23 (-1.0, -3000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 10.1787
+    S23 (-1.0, -1000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 11.3563
+    S23 (-1.0, -300000.0): X:fold at 1.511729e-11, F/(x F') = 0.598
+    S23 (-1.0, -100000.0): X:fold at 2.932215e-10, F/(x F') = 0.599
+    S23 (-1.0, -30000.0): F->0 at 5.290260e-09, F/(x F') = 0.000
+    S23 (-1.0, -10000.0): F->0 at 1.018474e-07, F/(x F') = 0.000
+    S23 (0.1, 10.0): F->0 at 7.159684e-10, F/(x F') = 0.000
+    S23 (0.15, 30.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 1.1093
+    S23 (0.2, 30.0): X:fold at 2.454828e-10, F/(x F') = 0.977
+    S23 (0.2, 100.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 1.1448
+    S23 (0.75, 10000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 1.2117
+    S23 (1.0, 10000.0): F->0 at 1.018474e-07, F/(x F') = 0.000
+    S23 (1.0, 30000.0): F->0 at 5.290260e-09, F/(x F') = 0.000
+    S23 (1.0, 100000.0): X:fold at 2.932215e-10, F/(x F') = 0.599
+    S23 (1.0, 300000.0): X:fold at 1.511729e-11, F/(x F') = 0.598
+    S23 (1.0, 1000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 11.3563
+    S23 (1.0, 3000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 10.1787
+    S23 (1.0, 10000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 9.9702
+    S23 (1.0, 30000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 9.9094
+    S23 (1.0, 100000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 9.8604
+  ACCEPTANCE S4 (4 points, quad-double): F->0 4
+    S4 (0.02, 1.0): F->0 at 1.126952e-06, F/(x F') = 0.000
+    S4 (0.07, 3.0): F->0 at 2.420505e-05, F/(x F') = 0.000
+    S4 (0.15, 10.0): F->0 at 1.655111e-06, F/(x F') = 0.000
+    S4 (0.2, 10.0): F->0 at 7.499522e-05, F/(x F') = 0.000
+  PASS 2 (ladder, D3.6) on the 5 points of S23 and S4 whose first pass ends X: or not ended
+    (-1.0, -300000.0): X:fold@1.511729e-11 [first] -> F->0@1.059651e-11 [R<=1e-24] => F->0 at 1.059650878e-11
+       x_c / eta* = 1.426629, alpha fitted 0.50023 against 2/(eta*^2+4) = 0.50000, spread 0.0e+00
+    (-1.0, -100000.0): X:fold@2.932215e-10 [first] -> F->0@2.054532e-10 [R<=1e-24] => F->0 at 2.054531894e-10
+       x_c / eta* = 1.427194, alpha fitted 0.50023 against 2/(eta*^2+4) = 0.50000, spread 0.0e+00
+    (0.2, 30.0): X:fold@2.454828e-10 [first] -> F->0@1.255291e-10 [R<=1e-24] => F->0 at 1.255290992e-10
+       x_c / eta* = 1.955585, alpha fitted 0.50023 against 2/(eta*^2+4) = 0.50000, spread 0.0e+00
+    (1.0, 100000.0): X:fold@2.932215e-10 [first] -> F->0@2.054532e-10 [R<=1e-24] => F->0 at 2.054531894e-10
+       x_c / eta* = 1.427194, alpha fitted 0.50023 against 2/(eta*^2+4) = 0.50000, spread 0.0e+00
+    (1.0, 300000.0): X:fold@1.511729e-11 [first] -> F->0@1.059651e-11 [R<=1e-24] => F->0 at 1.059650878e-11
+       x_c / eta* = 1.426629, alpha fitted 0.50023 against 2/(eta*^2+4) = 0.50000, spread 0.0e+00
+  PASS 2 ends: F->0 5
+  (240 s)
+
+checks: 0 passed, 0 failed []. 240 s
+
+## stage c: acceptance table of S188 (notes_b); exit 0; 839 s
+conical_offgrid.py: grid full; controls run every check (on the ctl grid) and must fail their targets and no others
+  ACCEPTANCE S188 (188 points, quad-double): F->0 6, FLOOR:flat 162, FLOOR:undecided 13, X:fold 7
+    S188 (-1.0, -100000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 9.8604
+    S188 (-1.0, -30000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 9.9094
+    S188 (-1.0, -10000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 9.9702
+    S188 (-1.0, -3000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 10.1787
+    S188 (-1.0, -1000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 11.3563
+    S188 (-1.0, -300000.0): X:fold at 1.511729e-11, F/(x F') = 0.598
+    S188 (-1.0, -100000.0): X:fold at 2.932215e-10, F/(x F') = 0.599
+    S188 (-1.0, -30000.0): F->0 at 5.290260e-09, F/(x F') = 0.000
+    S188 (-1.0, -10000.0): F->0 at 1.018474e-07, F/(x F') = 0.000
+    S188 (0.01, 1.0): X:fold at 3.211829e-12, F/(x F') = 0.999
+    S188 (0.03, 3.0): X:fold at 1.607469e-11, F/(x F') = 0.998
+    S188 (0.05, 3.0): F->0 at 2.665811e-07, F/(x F') = 0.000
+    S188 (0.1, 10.0): F->0 at 7.159684e-10, F/(x F') = 0.000
+    S188 (0.15, 30.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 1.1093
+    S188 (0.2, 30.0): X:fold at 2.454828e-10, F/(x F') = 0.977
+    S188 (0.2, 100.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 1.1448
+    S188 (0.75, 10000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 1.2117
+    S188 (1.0, 10000.0): F->0 at 1.018474e-07, F/(x F') = 0.000
+    S188 (1.0, 30000.0): F->0 at 5.290260e-09, F/(x F') = 0.000
+    S188 (1.0, 100000.0): X:fold at 2.932215e-10, F/(x F') = 0.599
+    S188 (1.0, 300000.0): X:fold at 1.511729e-11, F/(x F') = 0.598
+    S188 (1.0, 1000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 11.3563
+    S188 (1.0, 3000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 10.1787
+    S188 (1.0, 10000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 9.9702
+    S188 (1.0, 30000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 9.9094
+    S188 (1.0, 100000000.0): FLOOR:undecided at 1.000000e-12, p(1e-12)/p(1e-10) = 9.8604
+  (838 s)
+
+checks: 0 passed, 0 failed []. 838 s
+
+## stage d: extensions: undecided points to 1e-30, the scan over c, the map at 1e-10 and 1e-11 (notes_c); exit 0; 1223 s
+conical_offgrid.py: grid full; controls run every check (on the ctl grid) and must fail their targets and no others
+  EXTENSION undecided floor points run to 1e-30 (locator bound 1e-36): 13
+    (-1.0, -100000000.0): NOTENDED:TINYSTEP at 2.482884e-18
+    (-1.0, -30000000.0): NOTENDED:TINYSTEP at 6.266185e-17
+    (-1.0, -10000000.0): NOTENDED:TINYSTEP at 1.197413e-15
+    (-1.0, -3000000.0): NOTENDED:TINYSTEP at 2.139421e-14
+    (-1.0, -1000000.0): NOTENDED:TINYSTEP at 4.123324e-13
+    (0.15, 30.0): NOTENDED:TINYSTEP at 8.504541e-15
+    (0.2, 100.0): X:fold at 4.325421e-24
+    (0.75, 10000.0): FLOOR:undecided at 1.000000e-30
+    (1.0, 1000000.0): NOTENDED:TINYSTEP at 4.123324e-13
+    (1.0, 3000000.0): NOTENDED:TINYSTEP at 2.139421e-14
+    (1.0, 10000000.0): NOTENDED:TINYSTEP at 1.197413e-15
+    (1.0, 30000000.0): NOTENDED:TINYSTEP at 6.266185e-17
+    (1.0, 100000000.0): NOTENDED:TINYSTEP at 2.482884e-18
+  EXTENSION ends at 1e-30: FLOOR:undecided 1, NOTENDED:TINYSTEP 11, X:fold 1
+  EXTENSION inner-crossing scan F_inf=0.01: c=60: F->0@5.573e-08; c=70: F->0@3.947e-09; c=80: X:fold@5.730e-10 -> ladder F->0@2.868e-10; c=90: X:fold@4.252e-11 -> ladder F->0@2.127e-11; c=100: X:fold@3.212e-12 -> ladder F->0@1.607e-12; c=120: FLOOR:flat@1.000e-12
+  EXTENSION inner-crossing scan F_inf=0.0025: c=60: F->0@4.021e-08; c=70: F->0@2.640e-09; c=80: X:fold@3.541e-10 -> ladder F->0@1.771e-10; c=90: X:fold@2.416e-11 -> ladder F->0@1.208e-11; c=100: X:fold@1.672e-12 -> ladder FLOOR:undecided@1.000e-12; c=120: FLOOR:flat@1.000e-12
+  EXTENSION map f=1e-10 F_inf=0.0025: c = 82.12099, first pass X:fold at 2.000894e-10; ladder F->0 at 1.000642e-10; map 9.885735e-11 (+1.22 % of the ladder end)
+  EXTENSION map f=1e-10 F_inf=0.00125: c = 81.80754, first pass X:fold at 2.000124e-10; ladder F->0 at 1.000160e-10; map 9.969894e-11 (+0.32 % of the ladder end)
+  EXTENSION map f=1e-11 F_inf=0.0025: c = 90.70365, first pass X:fold at 2.001191e-11; ladder F->0 at 1.000774e-11; map 9.850455e-12 (+1.60 % of the ladder end)
+  EXTENSION map f=1e-11 F_inf=0.00125: c = 90.34287, first pass X:fold at 2.000207e-11; ladder F->0 at 1.000193e-11; map 9.960283e-12 (+0.42 % of the ladder end)
+  (1222 s)
+
+checks: 0 passed, 0 failed []. 1222 s
+
+## stage e: the ladder on the further points of S188 (notes_d); exit 0; 767 s
+conical_offgrid.py: grid full; controls run every check (on the ctl grid) and must fail their targets and no others
+  PASS 2 (ladder, D3.6) on the 2 further points of S188 whose first pass ends X: or not ended
+    (0.01, 1.0): X:fold@3.211829e-12 [first] -> F->0@1.607008e-12 [R<=1e-24] => F->0 at 1.607008408e-12
+       x_c / eta* = 1.998639, alpha fitted 0.50023 against 2/(eta*^2+4) = 0.50000, spread 0.0e+00
+    (0.03, 3.0): X:fold@1.607469e-11 [first] -> F->0@8.055400e-12 [R<=1e-24] => F->0 at 8.055399931e-12
+       x_c / eta* = 1.995517, alpha fitted 0.50023 against 2/(eta*^2+4) = 0.50000, spread 0.0e+00
+  PASS 2 ends: F->0 2
+  (766 s)
+
+checks: 0 passed, 0 failed []. 766 s
+
+## stage f: the undecided floor points to 1e-30 with the ladder (notes_f); exit 0; 1407 s
+conical_offgrid.py: grid full; controls run every check (on the ctl grid) and must fail their targets and no others
+  EXTENSION the 13 floor points undecided at 1e-12, to 1e-30 with the ladder (D3.6)
+    (-1.0, -100000000.0): NOTENDED:TINYSTEP@2.482884e-18 [first] -> X:fold@2.482884e-18 [R<=1e-24] -> X:fold@2.482884e-18 [R<=1e-30] -> NOTENDED:TINYSTEP@1.741203e-18 [R<=1e-36; x as f64: NOTENDED:TINYSTEP@2.482884e-18] => NOTENDED:TINYSTEP at 1.741202893e-18
+    (-1.0, -30000000.0): NOTENDED:TINYSTEP@6.266185e-17 [first] -> X:fold@6.266185e-17 [R<=1e-24] -> X:fold@6.266185e-17 [R<=1e-30] -> NOTENDED:TINYSTEP@4.394288e-17 [R<=1e-36; x as f64: NOTENDED:TINYSTEP@6.266185e-17] => NOTENDED:TINYSTEP at 4.394288500e-17
+    (-1.0, -10000000.0): NOTENDED:TINYSTEP@1.197413e-15 [first] -> X:fold@1.197413e-15 [R<=1e-24] -> F->0@8.396840e-16 [R<=1e-30; x as f64: NOTENDED:TINYSTEP@1.197413e-15] => F->0 at 8.396839586e-16, spread 0.0e+00, alpha fitted 0.50023 (2/(eta*^2+4) = 0.50000)
+    (-1.0, -3000000.0): NOTENDED:TINYSTEP@2.139421e-14 [first] -> X:fold@3.051078e-14 [R<=1e-24] -> NOTENDED:TINYSTEP@2.139421e-14 [R<=1e-30] => NOTENDED:TINYSTEP at 2.139420523e-14
+    (-1.0, -1000000.0): NOTENDED:TINYSTEP@4.123324e-13 [first] -> F->0@4.123324e-13 [R<=1e-24] => F->0 at 4.123323774e-13, spread 7.1e-31, alpha fitted 0.50023 (2/(eta*^2+4) = 0.50000)
+    (0.15, 30.0): NOTENDED:TINYSTEP@8.504541e-15 [first] -> X:fold@1.680838e-14 [R<=1e-24] -> NOTENDED:TINYSTEP@8.504541e-15 [R<=1e-30] => NOTENDED:TINYSTEP at 8.504541495e-15
+    (0.2, 100.0): X:fold@4.325421e-24 [first] -> X:fold@4.325421e-24 [R<=1e-24] -> X:fold@4.325421e-24 [R<=1e-30] -> X:fold@4.325421e-24 [R<=1e-36] -> X:fold@4.325421e-24 [R<=1e-42; x as f64: NOTENDED:TINYSTEP@4.325421e-24] -> NOTENDED:TINYSTEP@2.190191e-24 [R<=1e-48; x as f64: NOTENDED:TINYSTEP@4.325421e-24] => NOTENDED:TINYSTEP at 2.190191334e-24
+    (0.75, 10000.0):  => FLOOR:undecided at 1.000000000e-30
+    (1.0, 1000000.0): NOTENDED:TINYSTEP@4.123324e-13 [first] -> F->0@4.123324e-13 [R<=1e-24] => F->0 at 4.123323774e-13, spread 7.1e-31, alpha fitted 0.50023 (2/(eta*^2+4) = 0.50000)
+    (1.0, 3000000.0): NOTENDED:TINYSTEP@2.139421e-14 [first] -> X:fold@3.051078e-14 [R<=1e-24] -> NOTENDED:TINYSTEP@2.139421e-14 [R<=1e-30] => NOTENDED:TINYSTEP at 2.139420523e-14
+    (1.0, 10000000.0): NOTENDED:TINYSTEP@1.197413e-15 [first] -> X:fold@1.197413e-15 [R<=1e-24] -> F->0@8.396840e-16 [R<=1e-30; x as f64: NOTENDED:TINYSTEP@1.197413e-15] => F->0 at 8.396839586e-16, spread 0.0e+00, alpha fitted 0.50023 (2/(eta*^2+4) = 0.50000)
+    (1.0, 30000000.0): NOTENDED:TINYSTEP@6.266185e-17 [first] -> X:fold@6.266185e-17 [R<=1e-24] -> X:fold@6.266185e-17 [R<=1e-30] -> NOTENDED:TINYSTEP@4.394288e-17 [R<=1e-36; x as f64: NOTENDED:TINYSTEP@6.266185e-17] => NOTENDED:TINYSTEP at 4.394288500e-17
+    (1.0, 100000000.0): NOTENDED:TINYSTEP@2.482884e-18 [first] -> X:fold@2.482884e-18 [R<=1e-24] -> X:fold@2.482884e-18 [R<=1e-30] -> NOTENDED:TINYSTEP@1.741203e-18 [R<=1e-36; x as f64: NOTENDED:TINYSTEP@2.482884e-18] => NOTENDED:TINYSTEP at 1.741202893e-18
+  EXTENSION ends: F->0 4, FLOOR:undecided 1, NOTENDED:TINYSTEP 8
+  (1406 s)
+
+checks: 0 passed, 0 failed []. 1406 s
+
+## stage g: double-double against quad-double at the map points and along a scan (notes_g); exit 0; 66 s
+conical_offgrid.py: grid full; controls run every check (on the ctl grid) and must fail their targets and no others
+  LANES map f=1e-08 F_inf=0.0025 c=65.09723: double-double F->0 at 1.000414752e-08; quad-double F->0 at 1.000414752e-08
+  LANES map f=1e-08 F_inf=0.00125 c=64.87150: double-double F->0 at 1.000102621e-08; quad-double F->0 at 1.000102621e-08
+  LANES map f=1e-09 F_inf=0.0025 c=73.58301: double-double F->0 at 1.000522341e-09; quad-double F->0 at 1.000522341e-09
+  LANES map f=1e-09 F_inf=0.00125 c=73.31461: double-double X:fold at 2.000044895e-09; quad-double F->0 at 1.000129510e-09
+  LANES scan c=70 F_inf=0.00125 c=70.00000: double-double F->0 at 2.465317901e-09; quad-double F->0 at 2.465317901e-09
+  LANES scan c=73 F_inf=0.00125 c=73.00000: double-double F->0 at 1.089447082e-09; quad-double F->0 at 1.089447082e-09
+  LANES scan c=80 F_inf=0.00125 c=80.00000: double-double X:fold at 3.261655745e-10; quad-double X:fold at 3.261655745e-10
+  LANES scan c=90 F_inf=0.00125 c=90.00000: double-double X:fold at 2.193606011e-11; quad-double X:fold at 2.193606011e-11
+  (65 s)
+
+checks: 0 passed, 0 failed []. 65 s
+
+## stage h: the gating checks inputs, repro183, plant_9, flat_test, xlane, map1pct rerun with the final binary (comments and one clamp changed after the run of record; sha256 below); exit 0; see log
+conical_offgrid.py: grid full; controls run every check (on the ctl grid) and must fail their targets and no others
+[PASS] inputs: #183's stored records (/home/sprite/raw204/r/I183-rpi5/dump_run_04a): grid 818 points, 818 found, 188 floor, 23 with p(1e-6)/p(1e-4) > 1.10, 4 F->0 with eta* < 1e-4 (expected 818, 818, 188, 23, 4)
+  (0 s)
+[PASS] repro183: two stored points through the new mode, double-double (bars: states 1e-25 relative, eta* 1e-9): (1.0, 10000.0): options-off record equal True, stored class FLOOR/log, states of the options-off walk 3.9e-29, of the deep walk at 3 checkpoints 3.9e-29; deep end SINGULAR/F->0 eta* 1.0184741984880987e-07 against stored None; (0.02, 1.0): options-off record equal True, stored class SINGULAR/F->0, states of the options-off walk 6.9e-30, of the deep walk at 2 checkpoints 6.9e-30; deep end SINGULAR/F->0 eta* 1.126952068737363e-06 against stored 1.1269520687445322e-06
+  (1 s)
+[PASS] plant_9: planted blow-ups at x* = 1e-9 (nearest double) from x0 = 1 through `verdict_p`: F'' = 2F^3 (F->inf), F F'' + F'^2 = 0 (F->0), log end x F'' + F' = 0 (bars: x* and spread 1e-6 relative, kind, p = 0.7 to 1e-12): cube dd: F->inf, x* error 0.0e+00, spread 0.0e+00 (x* relative); sqrt dd: F->0, x* error 7.0e-15, spread 2.5e-15 (x* relative); logend dd: FLOOR, p(1e-12) = 0.7; cube qd: F->inf, x* error 0.0e+00, spread 0.0e+00 (x* relative); sqrt qd: F->0, x* error 1.9e-15, spread 6.2e-16 (x* relative); logend qd: FLOOR, p(1e-12) = 0.7
+  (1 s)
+[PASS] flat_test: the p-flat test (|p(a)/p(b) - 1| <= 0.1, a = 1e-11, b = 1e-9) on the planted log end (FLOOR, ratio 0.9999999999999999) must say flat and on the cube plant with x* = 1e-15 (FLOOR, ratio 100.01980296049408) not flat
+  (0 s)
+[PASS] map1pct: the F->0 end of the quad-double walk against #205's map eta_pred(c)(1 + A(c) F_inf), bar 1 %: f=1e-08 F_inf=0.0025: c = 65.097229, walk eta* 1.000415e-08, map 9.939726e-09 (+0.648 %), zeroth order 8.832759e-09 (+13.26 %); f=1e-08 F_inf=0.00125: c = 64.871502, walk eta* 1.000103e-08, map 9.984354e-09 (+0.167 %), zeroth order 9.398223e-09 (+6.41 %); f=1e-09 F_inf=0.0025: c = 73.583010, walk eta* 1.000522e-09, map 9.915382e-10 (+0.906 %), zeroth order 8.635747e-10 (+15.86 %); f=1e-09 F_inf=0.00125: c = 73.314608, walk eta* 1.000130e-09, map 9.977875e-10 (+0.235 %), zeroth order 9.292812e-10 (+7.62 %)
+  (41 s)
+[PASS] xlane: planted double pole pair F = 1/((x - a)^2 + 1e-14), a = 2^34 (the pair is 1/38 of a unit in the last place of a), from a + 1 to a - 1 in quad-double: x as an f64 ends NONFINITE at 17179869185.0 (must not reach a - 1); xlane with b = 17179869184.0 ends FLOOR with the relative errors of F, F', F'' at a - 1 [6.440263672023044e-24, 1.2880527344198478e-23, 1.2880527342510007e-23] (bar 1e-18; conditioning: lane epsilon times (peak/edge)^3 = 1e-64 1e42); NOTE double-double with xlane ends FLOOR with errors [3497.60903341102, 17542.5828145705, 12226273.732811566] (its epsilon is above that conditioning)
+  (1 s)
+
+checks: 6 passed, 0 failed []. 44 s
+
+## controls (each runs every check on the ctl grid; the harness compares the failed checks with the declared ones)
+## controls p1; exit 1; 1964 s
+conical_offgrid.py: grid full; controls run every check (on the ctl grid) and must fail their targets and no others
+
+== Controls: each mutation, with every check run, must make its target checks fail and no others ==
+[SILENT] --mutate=locator-side (the locator's side test inverted in `offgrid` (the planted walks too)): exit 1, failed ['repro183', 'plant_9', 'lanes', 'next_lane', 'map1pct'], 1095 s
+[FIRED] --mutate=plant-shift (the planted states are built for x* (1 + 1e-3)): exit 1, failed ['plant_9', 'xlane'], 868 s
+controls: SOME DID NOT FIRE ON TARGET ONLY
+
+## controls p2; exit 1; 913 s
+conical_offgrid.py: grid full; controls run every check (on the ctl grid) and must fail their targets and no others
+
+== Controls: each mutation, with every check run, must make its target checks fail and no others ==
+[EXTRA] --mutate=eq-coeff (one coefficient of N in the lane's polynomial changed): exit 1, failed ['repro183', 'next_lane', 'halving', 'map1pct', 'notes_a'], 13 s
+[FIRED] --mutate=flat-side (the p-flat test inverted): exit 1, failed ['flat_test'], 899 s
+controls: SOME DID NOT FIRE ON TARGET ONLY
+
+## controls p3; exit 0; 1770 s
+conical_offgrid.py: grid full; controls run every check (on the ctl grid) and must fail their targets and no others
+
+== Controls: each mutation, with every check run, must make its target checks fail and no others ==
+[FIRED] --mutate=eq-coeff (one coefficient of N in the lane's polynomial changed): exit 1, failed ['repro183', 'next_lane', 'halving', 'map1pct'], 13 s
+[FIRED] --mutate=map-scale (the walk's eta* times 1.02 before the comparison with the map): exit 1, failed ['map1pct'], 871 s
+[FIRED] --mutate=xlane-off (the xlane walk of the planted pair with b = 0 (the coordinate is the f64 x)): exit 1, failed ['xlane'], 885 s
+controls: all fired on target only
+

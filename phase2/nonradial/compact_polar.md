@@ -220,6 +220,8 @@ same result; stars beyond that and complex growth rates remain open."
 6. **Crate against scipy on a compact star.** Once the bracket of #6's finding is fixed: D at γ = 1, 10, 100, 300 on α₀
    = 1.30, l = 2, 3 in both evaluators and the J-table check of #192. Acceptance: agreement to 10⁻⁸ or a named
    difference. Depends on: the crate issue.
+   2026-12-24: the bracket is fixed (#355); γ = 1, 10, 100 at l = 2 on α₀ = 1.10 to 1.30 are compared with scipy in
+   `taylor_polar.md`, "Thin-wall stars (#355)". γ = 300, l = 3 and the J-table check of #192 are still open.
 
 ## Files
 

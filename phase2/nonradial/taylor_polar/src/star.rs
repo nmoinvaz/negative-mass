@@ -8,8 +8,10 @@
 //! Nothing from scipy's mesh enters.
 use crate::num::Num;
 use crate::ser::KMAX;
+use multidouble::dd::DD;
 
 pub const NS: usize = 30;
+const RISE: f64 = 4.0;
 
 #[derive(Clone, Copy, Debug)]
 pub struct StarPars<T: Num> {
@@ -163,7 +165,7 @@ pub fn central_state<T: Num>(pc: T, zc: T, rs: f64, p: &StarPars<T>) -> [T; 4] {
 }
 
 /// Integrates from rs to r_end by Taylor steps of order NS. `store` keeps every step's coefficients.
-pub fn shoot<T: Num>(pc: T, zc: T, p: &StarPars<T>, rs: f64, r_end: f64, store: bool, tol: f64, stop_on_class: bool) -> Run<T> {
+pub fn shoot<T: Num>(pc: T, zc: T, p: &StarPars<T>, rs: f64, r_end: f64, store: bool, tol: f64, stop_on_class: bool, late: bool) -> Run<T> {
     let inv = crate::plane::recips::<T>();
     let mut st = central_state(pc, zc, rs, p);
     let mut x0 = rs;
@@ -171,6 +173,7 @@ pub fn shoot<T: Num>(pc: T, zc: T, p: &StarPars<T>, rs: f64, r_end: f64, store: 
     let mut class = 0;
     let floor = [0.0, 1e-6, 0.0, 0.0];
     let mut taken = 0usize;
+    let mut seen_neg = false;
     while x0 < r_end {
         taken += 1;
         assert!(taken <= 200_000, "star: more than 200000 Taylor steps by r = {x0:e} (the shot has left the decaying solution)");
@@ -202,12 +205,13 @@ pub fn shoot<T: Num>(pc: T, zc: T, p: &StarPars<T>, rs: f64, r_end: f64, store: 
         st = nst;
         x0 = x1;
         let u = st[1].to_f64();
+        seen_neg |= u < 0.0;
         if stop_on_class {
-            if x0 > 0.05 && u > 0.0 {
+            if x0 > 0.05 && u > 0.0 && (seen_neg || !late) {
                 class = 1;
                 break;
             }
-            if u < -50.0 {
+            if u < -50.0 || (late && !seen_neg && st[0].to_f64() > RISE * pc.to_f64()) {
                 class = -1;
                 break;
             }
@@ -228,10 +232,14 @@ pub struct SolveCfg {
     pub tol: f64,
     pub r_norm: f64,
     pub r_class: f64,
+    pub f_tol: f64,
+    pub phic_lo: f64,
+    pub phic_hi: f64,
+    pub flip: bool,
     pub verbose: bool,
 }
 
-fn bisect_pc<T: Num>(zc: T, lo0: T, hi0: T, p: &StarPars<T>, cfg: &SolveCfg) -> (T, T) {
+fn bisect_pc<T: Num>(zc: T, lo0: T, hi0: T, late: bool, p: &StarPars<T>, cfg: &SolveCfg) -> (T, T) {
     let (mut lo, mut hi) = (lo0, hi0);
     let half = T::from_f64(0.5);
     for _ in 0..400 {
@@ -239,10 +247,11 @@ fn bisect_pc<T: Num>(zc: T, lo0: T, hi0: T, p: &StarPars<T>, cfg: &SolveCfg) -> 
         if ((hi - lo) / hi).to_f64().abs() < 4.0 * T::EPS {
             break;
         }
-        let run = shoot(mid, zc, p, cfg.rs, cfg.r_class, false, cfg.tol, true);
-        if run.class > 0 {
+        let run = shoot(mid, zc, p, cfg.rs, cfg.r_class, false, cfg.tol, true, late);
+        let class = if cfg.flip { -run.class } else { run.class };
+        if class > 0 {
             lo = mid;
-        } else if run.class < 0 {
+        } else if class < 0 {
             hi = mid;
         } else {
             // reached r_class without an event: the root is within the lane's resolution
@@ -253,8 +262,14 @@ fn bisect_pc<T: Num>(zc: T, lo0: T, hi0: T, p: &StarPars<T>, cfg: &SolveCfg) -> 
 }
 
 /// A bracket (lo: u turns up, hi: u falls) of the central amplitude at the central lapse zc.
-fn bracket_pc<T: Num>(zc: T, guess: Option<T>, p: &StarPars<T>, cfg: &SolveCfg) -> (T, T) {
-    let cls = |pc: T| shoot(pc, zc, p, cfg.rs, cfg.r_class, false, cfg.tol, true).class;
+fn bracket_pc<T: Num>(zc: T, guess: Option<T>, late: &mut bool, p: &StarPars<T>, cfg: &SolveCfg) -> (T, T) {
+    if *late {
+        return anchored_bracket(zc, p, cfg).unwrap_or_else(|| panic!("no bracket of the central amplitude for zc = {:?}", zc));
+    }
+    let cls = |pc: T| {
+        let c = shoot(pc, zc, p, cfg.rs, cfg.r_class, false, cfg.tol, true, false).class;
+        if cfg.flip { -c } else { c }
+    };
     if let Some(g) = guess {
         let mut w = 1e-4;
         for _ in 0..40 {
@@ -268,11 +283,11 @@ fn bracket_pc<T: Num>(zc: T, guess: Option<T>, p: &StarPars<T>, cfg: &SolveCfg) 
             }
         }
     }
-    // scan phi_c = 0.008 .. 0.03 as boson_star.find_star does
+    // scan phi_c over [phic_lo, phic_hi], by default 0.008 .. 0.03 as boson_star.find_star does
     let n = 220;
     let mut prev: Option<(T, i32)> = None;
     for i in 0..=n {
-        let phic = 0.008 + (0.03 - 0.008) * i as f64 / n as f64;
+        let phic = cfg.phic_lo + (cfg.phic_hi - cfg.phic_lo) * i as f64 / n as f64;
         let pc = T::from_f64(phic) * T::from_f64(phic);
         let c = cls(pc);
         if let Some((pp, pcl)) = prev {
@@ -282,16 +297,55 @@ fn bracket_pc<T: Num>(zc: T, guess: Option<T>, p: &StarPars<T>, cfg: &SolveCfg) 
         }
         prev = Some((pc, c));
     }
+    if let Some(b) = anchored_bracket(zc, p, cfg) {
+        *late = true;
+        return b;
+    }
     panic!("no bracket of the central amplitude for zc = {:?}", zc);
 }
 
+/// A star can sit just above the larger root P_b of c(P) = 1 - lam P + mu P^2 - w^2 zc, where u starts upward and the
+/// scan sees no change. With `late` classes, u > 0 counts as undershoot only after u has been negative, and P growing past
+/// RISE times its start counts as overshoot. Probes P_b (1 + d), d = 1e-12, 2e-12, ..., end at the first overshoot.
+fn anchored_bracket<T: Num>(zc: T, p: &StarPars<T>, cfg: &SolveCfg) -> Option<(T, T)> {
+    let one = T::one();
+    let two = one + one;
+    let disc = p.lam * p.lam - (two + two) * p.mu * (one - p.w * p.w * zc);
+    if disc.to_f64() <= 0.0 {
+        return None;
+    }
+    let root = if crate::mutate::on("anchor_root") { p.lam - disc.sqrt() } else { p.lam + disc.sqrt() };
+    let pb = root / (two * p.mu);
+    let mut lo: Option<T> = None;
+    for k in 0..400 {
+        let d = 1e-12 * 2f64.powi(k as i32);
+        if d > 0.5 {
+            break;
+        }
+        let pc = if crate::mutate::on("anchor_step") {
+            let f = pb.sqrt() + T::from_f64(1e-4 * (k + 1) as f64);
+            f * f
+        } else {
+            pb * T::from_f64(1.0 + d)
+        };
+        let class = shoot(pc, zc, p, cfg.rs, cfg.r_class, false, cfg.tol, true, !crate::mutate::on("late_off")).class;
+        let class = if cfg.flip { -class } else { class };
+        if class < 0 {
+            return lo.map(|l| (l, pc));
+        } else if class > 0 {
+            lo = Some(pc);
+        }
+    }
+    None
+}
+
 /// F2(zc): Z (1 - 2 m / r) - 1 at r_norm, with P_c the bisected root for that zc.
-fn f2<T: Num>(zc: T, guess: &mut Option<T>, p: &StarPars<T>, cfg: &SolveCfg) -> (T, T) {
-    let (lo, hi) = bracket_pc(zc, *guess, p, cfg);
-    let (lo, hi) = bisect_pc(zc, lo, hi, p, cfg);
+fn f2<T: Num>(zc: T, guess: &mut Option<T>, late: &mut bool, p: &StarPars<T>, cfg: &SolveCfg) -> (T, T) {
+    let (lo, hi) = bracket_pc(zc, *guess, late, p, cfg);
+    let (lo, hi) = bisect_pc(zc, lo, hi, *late, p, cfg);
     let pc = (lo + hi) * T::from_f64(0.5);
     *guess = Some(pc);
-    let run = shoot(pc, zc, p, cfg.rs, cfg.r_norm, false, cfg.tol, false);
+    let run = shoot(pc, zc, p, cfg.rs, cfg.r_norm, false, cfg.tol, false, false);
     let r = T::from_f64(run.x_end);
     let val = run.state_end[3] * (T::one() - (T::one() + T::one()) * run.state_end[2] / r) - T::one();
     (pc, val)
@@ -300,24 +354,26 @@ fn f2<T: Num>(zc: T, guess: &mut Option<T>, p: &StarPars<T>, cfg: &SolveCfg) -> 
 /// Solves for (P_c, Z_c); returns them. `z_guess` starts the secant method.
 pub fn solve_central<T: Num>(p: &StarPars<T>, z_guess: f64, cfg: &SolveCfg) -> (T, T, usize) {
     let mut guess = None;
+    let mut late = false;
     let z0 = T::from_f64(z_guess);
     let z1 = T::from_f64(z_guess + 0.01);
-    let (_, f0) = f2(z0, &mut guess, p, cfg);
-    let (mut pc1, mut f1) = f2(z1, &mut guess, p, cfg);
+    let stop = if cfg.f_tol > 0.0 { cfg.f_tol } else { 50.0 * T::EPS };
+    let (_, f0) = f2(z0, &mut guess, &mut late, p, cfg);
+    let (mut pc1, mut f1) = f2(z1, &mut guess, &mut late, p, cfg);
     let (mut za, mut zb, mut fa, mut fb) = (z0, z1, f0, f1);
     let mut iters = 2;
     for _ in 0..30 {
         if cfg.verbose {
             eprintln!("star: z {:?} f2 {:e}", zb.to_f64(), fb.to_f64());
         }
-        if fb.to_f64().abs() < 50.0 * T::EPS {
+        if fb.to_f64().abs() < stop {
             break;
         }
         let zn = zb - fb * (zb - za) / (fb - fa);
         za = zb;
         fa = fb;
         zb = zn;
-        let (pc, f) = f2(zb, &mut guess, p, cfg);
+        let (pc, f) = f2(zb, &mut guess, &mut late, p, cfg);
         pc1 = pc;
         f1 = f;
         fb = f1;
@@ -328,11 +384,29 @@ pub fn solve_central<T: Num>(p: &StarPars<T>, z_guess: f64, cfg: &SolveCfg) -> (
 
 /// The star's steps from rs to r_end for the central data.
 pub fn build_star<T: Num>(pc: T, zc: T, p: &StarPars<T>, cfg: &SolveCfg, r_end: f64) -> Star<T> {
-    let run = shoot(pc, zc, p, cfg.rs, r_end, true, cfg.tol, false);
+    let run = shoot(pc, zc, p, cfg.rs, r_end, true, cfg.tol, false, false);
     Star { pc, zc, steps: run.steps, r_end: run.x_end }
 }
 
 impl<T: Num> Star<T> {
+    /// The same steps with double-double coefficients, for the table builder.
+    pub fn to_dd(&self) -> Star<DD> {
+        let steps = self
+            .steps
+            .iter()
+            .map(|s| {
+                let mut coef = [[DD::from_f64(0.0); KMAX + 1]; 4];
+                for f in 0..4 {
+                    for k in 0..=KMAX {
+                        coef[f][k] = s.coef[f][k].to_dd();
+                    }
+                }
+                StarStep { x0: s.x0, x1: s.x1, coef }
+            })
+            .collect();
+        Star { pc: self.pc.to_dd(), zc: self.zc.to_dd(), steps, r_end: self.r_end }
+    }
+
     /// (P, u, m, Z) at r by Horner on the step holding r
     pub fn state(&self, r: f64) -> [T; 4] {
         let idx = match self.steps.binary_search_by(|s| s.x0.partial_cmp(&r).unwrap()) {

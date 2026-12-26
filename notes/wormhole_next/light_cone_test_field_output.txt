@@ -1,0 +1,124 @@
+python 3.14.10 sympy 1.14.0 numpy 2.5.4 mpmath 1.3.0
+CLD (read only) /home/nathan/Source/negative-mass-i363-cld at f72e324ee61cc67e0266926eea10beafdca55f3a
+parts=['A', 'D', 'F', 'N'] mutate=[]
+
+A  Proposition 3 through my own code, field=full, mu symbolic
+  E1 residual orders present (<= h^4): [4]; E2: [4]
+  R0 E1 and E2 residuals vanish through h^2: PASS 
+  R0 c(1) = 1: PASS 
+  leading determinant in P = Phi': P*x*(P*x**3 - P*x + 1); roots [0, -1/(x**3 - x)]
+  R1 roots are 0 and 1/(x(1-x^2)): PASS 
+  R1 the leading matrix used is singular: PASS (det = 0)
+  leading null vector: B = -x*A(x, theta)/(x + 1) + A(x, theta)/(x + 1)
+  R2 B = A (1-x)/(1+x): PASS 
+  R3 odd orders of h^2 E3, h^2 E4 vanish: PASS 
+  delta b, delta c: E1 lowest order h^1, E2 lowest order h^1
+  beta = [4*(x - 1)*A(x, theta)*F(theta)], gamma = [4*(x**3 - x**2 - x + 1)*A(x, theta)*F(theta)]
+  R4 E1, E2 start at the order of delta b, delta c, no lower forcing: PASS (lowest shifted orders 0, 0)
+  R4 beta and gamma are fixed: PASS 
+  depends on a1, b1, beta, gamma, m3, c2, b3: {'a1': False, 'b1': False, 'beta': False, 'gamma': False, 'm3': False, 'c2': False, 'b3': False}
+  R5 a1 and b1 absent: PASS 
+  combination / target = -2/(x + 1)
+  R5 combination = -2/(1+x) x transport target: PASS 
+  R5 background corrections m3, c2, b3 absent: PASS 
+  R6 beta, gamma absent from the h^2 combination: PASS 
+  beta, gamma first appear at h^4 of the combination: True
+
+A  Proposition 3 through my own code, field=test, mu symbolic
+  E1 residual orders present (<= h^4): [4]; E2: [4]
+  R0 E1 and E2 residuals vanish through h^2: PASS 
+  R0 c(1) = 1: PASS 
+  leading determinant in P = Phi': P*x*(P*x**3 - P*x + 1); roots [0, -1/(x**3 - x)]
+  R1 roots are 0 and 1/(x(1-x^2)): PASS 
+  R1 the leading matrix used is singular: PASS (det = 0)
+  leading null vector: B = -x*A(x, theta)/(x + 1) + A(x, theta)/(x + 1)
+  R2 B = A (1-x)/(1+x): PASS 
+  R3 odd orders of h^2 E3, h^2 E4 vanish: PASS 
+  depends on a1, b1, beta, gamma, m3, c2, b3: {'a1': False, 'b1': False, 'beta': False, 'gamma': False, 'm3': False, 'c2': False, 'b3': False}
+  R5 a1 and b1 absent: PASS 
+  combination / target = -2/(x + 1)
+  R5 combination = -2/(1+x) x transport target: PASS 
+  R5 background corrections m3, c2, b3 absent: PASS 
+
+A  closed form along characteristics (field independent)
+  R7a chain-rule residual on x^a e^(k theta): 0
+  R7a transport operator = x(1-x^2) d/dx on theta = theta0 + omega ln(1-x^2): PASS 
+  R7b ODE residual with Q' = 2 x F^2/(1-x^2): 0
+  R7b closed form solves the characteristic ODE: PASS 
+  R7c worst |residual / A| over 4 points: 3.63e-31
+  R7c closed form solves the PDE numerically (< 1e-18): PASS 
+  R7d worst |A / multiplier - A0(theta0)| over 4 points: 1.97e-31
+  R7d the map A0 -> A is inverted by the multiplier and the shift (< 1e-18): PASS 
+
+F  exact Frobenius exponent of E3 at x = 1 against the closed form
+  E4 at u^(Lam-1): m0 = [0] (Lam != 0)
+  F2 m has no u^Lam term: E4 forces it to zero: PASS 
+  E4 at u^Lam: m1 = [1/(4*h**2*(Lambda + 1))]
+  F2 m = u^(Lam+1) m1 with m1 = n/(4(Lam+1)) at leading order in u: PASS 
+  E3 indicial equation: -2*F0**2*Lambda*h**2 + 2*F0**2*h**4 - 2*F0**2*h**2 + Lambda + b31*h**6 - b31*h**4 + s + 1 - 1/(2*h**2) = 0, Lambda = (2*F0**2*h**6 - 2*F0**2*h**4 + b31*h**8 - b31*h**6 + h**2*s + h**2 - 1/2)/(h**2*(2*F0**2*h**2 - 1))
+  closed-form exponent: F0**2 - s - 1 + 1/(2*h**2)
+  exact - closed form = 2*F0**4*h**2 - 2*F0**2*h**2*s
+  F1 exact exponent = closed-form exponent n/2 - 1 - s + F^2 through O(1), difference O(eps): PASS (lowest power of h in the difference: 2)
+  F1 the O(1) term of the exact exponent is F0^2 - s - 1: PASS 
+
+N  order eps^-1 (h^4) of the test field and of the full linearization
+  N0 b1 = null vector x a1 + b1p(A): b1p free of a1: PASS 
+  E4 at h^2 with b1 solved / transport target = -2/((x - 1)*(x + 1))
+  N0 E4 at h^2 is the transport equation (ratio a function of x alone, non-zero): PASS 
+  [2 s] test field h^4 combination built
+  N1 a2, b2 absent from the h^4 combination: PASS 
+  N1 a1 enters only as kappa x transport operator on a1 (kappa = -2/(1+x)): PASS 
+  coefficient of a1_x: 2*x*(x - 1)
+  N2 coefficient of a1_x is kappa x (1-x^2), non-zero on 0 < x < 1: PASS 
+  S (the a1-free part) depends on: {'A': True, 'F': True, 'c2': True, 'b3': False, 'm3': False, 'beta': False, 'gamma': False, 'beta2': False, 'gamma2': False}
+  [15 s] full linearization h^4 combination built
+  N3a full and test fields give the same b1 at h^2: PASS 
+  full - test at h^4 = -8*A*F**2*x**2*(x - 1)
+  N3 full minus test = 8 x^2 (1-x) F^2 A, exactly and non-zero: PASS 
+  N3 the test field has no beta, gamma at h^4: PASS 
+  N3 beta2, gamma2 absent from the full h^4 combination: PASS 
+  N3 the full linearization has the same a1-structure: PASS 
+  elapsed in part N: 27 s
+
+D  F = 0: C(n,s) through my own ODE and Frobenius matching
+  my ODE for y = p - m: -x**4 + x**2 y'' + (n*x - 2*s*x**3 - 2*x**3 - 2*x) y' + (-n - s**2*x**2 - s*x**2 + 2) y = 0
+  D4 my ODE from E3, E4 equals CLD's Proposition 2 ODE: PASS 
+  a0 = n - 2, a2 = -2*s - 2, b0 = 2 - n, b2 = -s**2 - s
+  D4b residual of x 2F1 in my ODE at x = 0.6: 1.55e-120
+  D4b x 2F1((1+s)/2,(2+s)/2;(n+1)/2;x^2) solves my ODE (< 1e-60): PASS 
+  D4b my regular series equals x 2F1 at x = 0.6 (relative < 1e-60): PASS 
+  D1 C through my chain against CLD's closed form
+    n =   18.5, s =   0.6: mine 36.444000574977657676  CLD 36.444000574977657676  rel diff 5.24e-109
+    n =   18.5, s =  -0.5: mine -1.0  CLD -1.0  rel diff 2.96e-110
+    n =   18.5, s =  -2.3: mine -0.0016921046617239198421  CLD -0.0016921046617239198421  rel diff 5.07e-110
+    n =   40.3, s =   0.7: mine -113.66738805818077114  CLD -113.66738805818077114  rel diff 1.78e-92
+    n =    7.3, s =  -1.2: mine -0.11052006423641965213  CLD -0.11052006423641965213  rel diff 7.24e-121
+    n =  100.7, s =   0.2: mine 75.525438203480557704  CLD 75.525438203480557704  rel diff 1.24e-119
+  D1 relative difference below 1e-40 at every sample: PASS (worst 1.78e-92)
+    mine n = 18.5: zeros ['-4.0', '-3.0', '-2.0', '-1.0']
+    mine n = 18.5: poles ['-3.75', '-2.75', '-1.75', '-0.75', '0.25', '1.25']; unclassified []
+    CLD n = 18.5: zeros ['-4.0', '-3.0', '-2.0', '-1.0']
+    CLD n = 18.5: poles ['-3.75', '-2.75', '-1.75', '-0.75', '0.25', '1.25']; unclassified []
+  D2 n = 18.5: every sign change classified; zeros -1..-4 and poles n/2-1-j, each to 1e-12, no other: PASS (zeros 4, poles 6, unclassified 0)
+  D3 n = 18.5: my zeros equal #34's heat-equation zeros -1, -2, -3 to 1e-11: PASS 
+  D2b n = 18.5: CLD's closed form has the same zeros and poles as my C: PASS 
+    mine n = 40.3: zeros ['-4.0', '-3.0', '-2.0', '-1.0']
+    mine n = 40.3: poles ['-3.85', '-2.85', '-1.85', '-0.85', '0.15', '1.15']; unclassified []
+    CLD n = 40.3: zeros ['-4.0', '-3.0', '-2.0', '-1.0']
+    CLD n = 40.3: poles ['-3.85', '-2.85', '-1.85', '-0.85', '0.15', '1.15']; unclassified []
+  D2 n = 40.3: every sign change classified; zeros -1..-4 and poles n/2-1-j, each to 1e-12, no other: PASS (zeros 4, poles 6, unclassified 0)
+  D3 n = 40.3: my zeros equal #34's heat-equation zeros -1, -2, -3 to 1e-11: PASS 
+  D2b n = 40.3: CLD's closed form has the same zeros and poles as my C: PASS 
+  D5 large n at real s = 0.6: r = -C sin(pi Lam) Gamma(1+s) / (sqrt(pi/2) n^(s+1/2))
+    n = 100.7: r = 0.987986861399, n (r - 1) = -1.2097231
+    n = 400.7: r = 0.996980458951, n (r - 1) = -1.2099301
+    n = 1600.7: r = 0.999244091658, n (r - 1) = -1.2099825
+  D5p n = 400.7: C agrees between working precisions d and d + 60 to 30 digits: PASS (relative difference 6.56e-227)
+  D5p n = 1600.7: C agrees between working precisions d and d + 60 to 30 digits: PASS (relative difference 2.11e-527)
+  D5 |r - 1| < 0.03 at n = 100.7: PASS 
+  D5 n (r - 1) within 10% of -(s+1/2)^2 at n = 1600.7: PASS (prediction -1.21)
+  D0 the transport mode against the exact fast branch at n = 100.7, s = 1.37
+    y_exact / y_transport at x = 0.5, 0.65, 0.8: ['0.50097212', '0.5007482', '0.50046614']; spread 0.001011
+  D0 the transport mode follows the exact fast branch: ratio varies by < 15% over x in {0.5, 0.65, 0.8}: PASS 
+
+elapsed 583.2 s; failed: none
