@@ -1564,8 +1564,8 @@ def order_categories(path):
 
 
 def table_amended(rec_paths, paths12, paths14, order_path, records_path=RECORDS, out=print):
-    """the tables of 12.8 for the 126 records: the labels of the run of record as run (undetermined, 12.6), the branch and the crate check beside the first crossing of
-    kappa = 0 at rtol 1e-12 and its agreement with rtol 1e-14.  Records with no row at rtol 1e-12 are counted missing and returned"""
+    """part I, the table of the run of record as run (its step-4 labels are undetermined, 12.6), then part II, the tables of 12.8 for the 126 records: the branch and the crate check beside the
+    first crossing of kappa = 0 at rtol 1e-12 and its agreement with rtol 1e-14, the mirror pairs counted once.  Returns the number of records with no row at rtol 1e-12"""
     from collections import Counter
     mpm = mp()
     mpm.mp.dps = 30
@@ -1574,13 +1574,16 @@ def table_amended(rec_paths, paths12, paths14, order_path, records_path=RECORDS,
     rec, r12, r14 = read_rows(rec_paths), read_rows(paths12), read_rows(paths14)
     unchecked = order_categories(order_path)
     run = lambda r, rt: (((r or {}).get("amended") or {}).get("runs") or {}).get(rt)
+    out("# Part I: the run of record, as run. Its step-4 labels (end, checks, continuation ends) are undetermined on all 126 (12.6); the class, the ratios and the ten of #207 stand\n")
+    table(rec_paths, records_path, out)
+    out("\n# Part II: the second label set (12.8)\n")
     out(f"records {len(keys)}, rows of the run of record {len(rec)}, rows at rtol 1e-12 {len(r12)}, rows at rtol 1e-14 {len(r14)}\n")
-    out("| F_inf | C | step-4 label as run | branch 1e-12, 1e-14 | crate check, order 17 | first crossing below eta_kappa | F'' there | F there | rtol 1e-14 below | relative difference | second label | mirror |")
+    out("| F_inf | C | step-4 label as run | branch of the run of record | crate check, order 17 | first crossing below eta_kappa | F'' there | F there | rtol 1e-14 below | relative difference | second label | mirror |")
     out("|---|---|---|---|---|---|---|---|---|---|---|---|")
     labels, branch, crate, diffs, miss = {}, Counter(), Counter(), [], []
     for k in keys:
         a, o12, o14 = rec.get(k), run(r12.get(k), "1e-12"), run(r14.get(k), "1e-14")
-        br = "/".join("?" if not (a or {}).get(f) else "A" if "eta_e" in a[f] or a[f].get("kappa_e") is not None else "B" for f in ("cont", "cont_rtol14"))
+        br = {"vertical": "A", "transversal": "B"}.get(((a or {}).get("cont") or {}).get("sub"), "?")
         branch[br] += 1
         ck = unchecked.get(k) or ("checked" if (a or {}).get("crate_in") else "none: no a3->0 end")
         crate[ck] += 1
@@ -1612,7 +1615,7 @@ def table_amended(rec_paths, paths12, paths14, order_path, records_path=RECORDS,
     pairs = [k for k in keys if k[0] == 2.0 and (-2.0, -k[1]) in labels]
     once = Counter(kind(v) for k, v in labels.items() if k not in pairs)
     out(f"mirror pairs of F_inf = 2 with -2: {len(pairs)}; counting each pair once ({len(keys) - len(pairs)} records): " + ", ".join(f"{n} {v}" for n, v in sorted(once.items())))
-    out("branch as run (A at rtol 1e-12/1e-14, B transversal): " + ", ".join(f"{n} {v}" for n, v in sorted(branch.items())))
+    out("branch of the followed root in the run of record (A vertical end, B transversal end): " + ", ".join(f"{n} {v}" for n, v in sorted(branch.items())))
     out("crate check at order 17: " + ", ".join(f"{n} {v}" for n, v in sorted(crate.items(), key=lambda kv: -kv[1])))
     if diffs:
         w = max(diffs)
@@ -1623,6 +1626,18 @@ def table_amended(rec_paths, paths12, paths14, order_path, records_path=RECORDS,
         ds = [mpm.mpf(run(r12[k], "1e-12")["cross"][0]["below"]) / mpm.mpf(r12[k]["eta_kappa"]) for k in cr]
         fs = [mpm.mpf(run(r12[k], "1e-12")["cross"][0]["x"]) for k in cr]
         out(f"first crossings at rtol 1e-12: {len(cr)} of {len(keys)}; F'' there {mpm.nstr(min(fs), 6)} ... {mpm.nstr(max(fs), 6)}; distance below eta_kappa over eta_kappa {mpm.nstr(min(ds), 4)} ... {mpm.nstr(max(ds), 4)}")
+    cls = Counter(r["class"] for r in rec.values())
+    out("class of the run of record, " + ", ".join(f"{n} {v}" for n, v in sorted(cls.items())) + f"; the mirror pairs counted once ({len(keys) - len(pairs)} records): "
+        + ", ".join(f"{n} {sum(1 for k, r in rec.items() if r['class'] == n and k not in pairs)}" for n in sorted(cls)))
+    ten = [k for k in COMPLEX_207 if k in rec]
+    out(f"the ten records of #207: {len(ten)}, of which {sum(1 for k in ten if k in pairs)} is the mirror of a record also in the ten (counted once: {len(ten) - sum(1 for k in ten if k in pairs)} distinct); classes " + ", ".join(f"{n} {sum(1 for k in ten if rec[k]['class'] == n)}" for n in sorted({rec[k]['class'] for k in ten})))
+    runs12 = [run(r12.get(k), "1e-12") for k in keys if run(r12.get(k), "1e-12")]
+    out("ends of the runs at rtol 1e-12 (printed, labeled undetermined): " + ", ".join(f"{n} {v}" for n, v in sorted(Counter(o["end_label"] for o in runs12).items()))
+        + "; crossings of kappa = 0 per run: " + ", ".join(f"{n} runs with {m}" for m, n in sorted(Counter(len(o.get("cross") or []) for o in runs12).items()))
+        + "; regular crossings of eta = 0: " + (", ".join(f"({k[0]:g}, {k[1]:g})" for k in keys if (run(r12.get(k), "1e-12") or {}).get("end_label") == "regular") or "none"))
+    t12 = sum(o["t"] for o in runs12)
+    runs14 = [run(r14.get(k), "1e-14") for k in keys if run(r14.get(k), "1e-14")]
+    out(f"sum of the run times in the rows: rtol 1e-12 on {len(runs12)} records {t12 / 3600:.2f} h; rtol 1e-14 on {len(runs14)} records {sum(o['t'] for o in runs14) / 3600:.2f} h")
     return len([k for k in keys if k not in r12])
 
 
