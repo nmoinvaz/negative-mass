@@ -17,7 +17,7 @@ and the records of subset (a) of 12.8 in the rows of the rtol 1e-12 pass, and th
   python3 conical_kappa_ends_rtolcheck.py --subset-a ROWS_1E12.jsonl
   python3 conical_kappa_ends_rtolcheck.py --first-cross ROWS_A.jsonl,ROWS_B.jsonl
 and the F_inf = 2 records of the rtol 1e-12 pass against the F_inf = -2 records at -C, the mirror (F, F', F'') -> (-F, -F', -F'') at the same eta (--mutate=mirror shifts one value, --mutate=count one count):
-  python3 conical_kappa_ends_rtolcheck.py --mirror ROWS_1E12.jsonl
+  python3 conical_kappa_ends_rtolcheck.py --mirror ROWS_1E12.jsonl[,MORE.jsonl] [RTOL]
 and the amended runs at rtol 1e-12 of the six records of 12.8 in the rows of the pass against the rows of their first runs (--mutate=identity changes one digit):
   python3 conical_kappa_ends_rtolcheck.py --identity ROWS_1E12.jsonl ROWS_AMENDED_SIX.jsonl
 and the runs of one or more records side by side (each run prints a RESULT line), with the runs whose ends agree within END_TOL grouped:
@@ -193,12 +193,14 @@ MIRROR_FIELDS = (
 )
 
 
-def mirror_table(path, rtol="1e-12"):
-    """each (2, C) record of the rows against (-2, -C): the step counts equal, and every value equal or opposite in sign to MIRROR_DIGITS digits (12.8).  Returns the number of misses"""
+def mirror_table(paths, rtol="1e-12"):
+    """each (2, C) record of the rows against (-2, -C): the step counts equal, and every value equal or opposite in sign to MIRROR_DIGITS digits (12.8).  A pair whose two runs
+    end differently (a run to the first crossing against a run to the end) is compared on the crossing and the row values only.  Returns the number of misses"""
     mpm = ke.mp()
     mpm.mp.dps = 30
-    rows = ke.read_rows([path])
-    pairs = [(k, (-k[0], -k[1])) for k in sorted(rows) if k[0] == 2.0 and (-k[0], -k[1]) in rows]
+    rows = ke.read_rows(paths)
+    has = lambda k: rtol in ((rows[k].get("amended") or {}).get("runs") or {})
+    pairs = [(k, (-k[0], -k[1])) for k in sorted(rows) if k[0] == 2.0 and (-k[0], -k[1]) in rows and has(k) and has((-k[0], -k[1]))]
     print(f"F_inf = 2 records against F_inf = -2 at -C, rtol {rtol}; {len(pairs)} pairs; bar: the step counts equal and every value equal (or opposite in sign) to {MIRROR_DIGITS} digits\n")
     print("| C | counts (acc, rej, complex, bound_rej) | values compared | exact | fewest digits | at | verdict |")
     print("|---|---|---|---|---|---|---|")
@@ -206,13 +208,16 @@ def mirror_table(path, rtol="1e-12"):
     for ka, kb in pairs:
         ra, rb = rows[ka], rows[kb]
         oa, ob = (r["amended"]["runs"][rtol] for r in (ra, rb))
+        same_end = oa["end_label"] == ob["end_label"]
         if MUTATE == "mirror":
-            oa = dict(oa, F_end=mpm.nstr(mpm.mpf(oa["F_end"]) * (1 + mpm.mpf("1e-6")), 20))
+            oa = dict(oa, F_end=mpm.nstr(mpm.mpf(oa["F_end"]) * (1 + mpm.mpf("1e-6")), 20), cross=[dict(oa["cross"][0], F=mpm.nstr(mpm.mpf(oa["cross"][0]["F"]) * (1 + mpm.mpf("1e-6")), 20))])
         if MUTATE == "count":
             oa = dict(oa, acc=oa["acc"] + 1)
-        eq = all(oa[k] == ob[k] for k in MIRROR_COUNTS)
+        eq = all(oa[k] == ob[k] for k in MIRROR_COUNTS) if same_end else None
         digs = []
         for grp, name, sign in MIRROR_FIELDS:
+            if grp == "run" and not same_end:
+                continue
             va, vb = ((oa, ob) if grp == "run" else (ra, rb) if grp == "row" else (oa["cross"][0], ob["cross"][0]))
             if va.get(name) is None or vb.get(name) is None:
                 continue
@@ -220,10 +225,11 @@ def mirror_table(path, rtol="1e-12"):
             digs.append((name, mpm.inf if x == y else -mpm.log10(abs(x - y) / max(abs(x), abs(y)))))
         worst = min(digs, key=lambda d: d[1])
         n_exact = sum(1 for _, d in digs if d == mpm.inf)
-        ok = eq and worst[1] >= MIRROR_DIGITS
+        ok = eq is not False and worst[1] >= MIRROR_DIGITS
         miss += not ok
         wd = "exact" if worst[1] == mpm.inf else f"{float(worst[1]):.1f}"
-        print(f"| {ka[1]:g} | {'equal' if eq else 'DIFFER'} ({oa['acc']}, {oa['rej']}, {oa['complex']}, {oa['bound_rej']}) | {len(digs)} | {n_exact} | {wd} | {worst[0] if worst[1] != mpm.inf else '-'} | {'mirror' if ok else 'MISS'} |")
+        counts = f"{'equal' if eq else 'DIFFER'} ({oa['acc']}, {oa['rej']}, {oa['complex']}, {oa['bound_rej']})" if same_end else f"not compared, the runs end as {oa['end_label']} and {ob['end_label']}"
+        print(f"| {ka[1]:g} | {counts} | {len(digs)} | {n_exact} | {wd} | {worst[0] if worst[1] != mpm.inf else '-'} | {'mirror' if ok else 'MISS'} |")
     print(f"\n{len(pairs)} pairs, {miss} misses")
     return miss
 
@@ -303,7 +309,7 @@ def main(argv):
     if argv[0] == "--identity":
         return 1 if identity_table(argv[1], argv[2]) else 0
     if argv[0] == "--mirror":
-        return 1 if mirror_table(argv[1]) else 0
+        return 1 if mirror_table([p for p in argv[1].split(",") if p], *[v for v in argv[2:3] if not v.startswith("--")]) else 0
     if argv[0] == "--subset":
         print(",".join(f"{fi:g}:{c:g}" for _, fi, c in subset_b()) if "--only" in argv else subset_text())
         return 0
