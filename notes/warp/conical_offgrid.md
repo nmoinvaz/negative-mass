@@ -147,7 +147,7 @@ So within the grid and the lines, the floor flows are the escaping roots of the 
 ## 6. Not decided and not covered
 
 - **The κ-curve ends.** 126 points end at F² = η² + 1 with F″ ~ ln|Δη|, F and F′ finite (R ≤ 1e-12). #167 §5 leaves open whether a C¹ (or C²) solution continues across such a log end; this scan does not change that. At R ≤ 1e-8 the same label was given to 44 more points, which
-  cross the curve with a complex pair of singularities at distance between 1e-12 and 1e-8: the label depends on R, and the 126 are the ones that survive 1e-12 relative. §12 (#203) classifies the 126 and continues the crossings.
+  cross the curve with a complex pair of singularities at distance between 1e-12 and 1e-8: the label depends on R, and the 126 are the ones that survive 1e-12 relative. §12 (#203) classifies the 126 (all `crossing`) and continues them to the first crossing of κ = 0; results in 12.10.
 - **The floor.** The walk stops at η = 10⁻⁶. A singularity below it cannot be told from a log end: 23 of the 188 floor points have p still rising at 10⁻⁶ (F_∞ = ±1 at all C ≥ 10⁴, and 5 points with F_∞ = 0.1 to 0.75), and 4 `F->0` points have η* below 10⁻⁴ (smallest 1.127e-6). The bisection at C* ends at η* = 9.99999e-7 on the `F->0` side because the walk cannot go below the floor.
 - **Start.** The series cannot be started (|N|/Σ|terms| > 1e-20 at L = 819200) beyond |C|/|F_∞| ≈ 10⁹; F_∞ is not scanned beyond 128 or below 0.001 in modulus, nor |C| beyond 1e8.
 - **The continuum.** 818 points, 607 line points and 5 bisections do not exclude a narrow set of crossings between them; smoothness of η*(C) along the lines is all that supports interpolation.
@@ -412,7 +412,8 @@ From `notes/warp`, with Python 3.14, mpmath 1.3.0 and sympy 1.14.0 (`requirement
     python3 conical_kappa_ends.py --controls --mutate=cross-root --only=a,b                       # one mutation on its targets
     python3 conical_kappa_ends.py --run=<rows>.jsonl [--range=i:j] [--only=F_inf:C,…]             # one line per record, resumes
     python3 conical_kappa_ends.py --table=<rows>.jsonl[,…]                                        # the tables of Results
-    python3 conical_kappa_ends.py --table-amended=<rows of the run of record> --rows12=<rows> --rows14=<rows> --order-output=conical_kappa_ends_order_output.txt   # second label set (12.8)
+    python3 conical_kappa_ends.py --table-amended=<rows_a>,<rows_b> --rows12=<rows_p12> --rows14=<rows_p14>,<rows_amended_six> --order-output=conical_kappa_ends_order_output.txt > conical_kappa_ends_output.txt
+                                                                                                  # part I = --table of the run of record; part II = the second label set (12.8)
 
 The run of record is a detached process per machine thread at `nice -n 19`, `OMP_NUM_THREADS=1`, `RAYON_NUM_THREADS=1`.
 
@@ -593,3 +594,105 @@ agreement of the 1e-12 and 1e-14 runs on the subset. A double-double start absci
 From `notes/warp`, with the crate and `conical_kappa_ends_range` built (`cargo build --release --manifest-path conical_kappa_ends_range/Cargo.toml`):
 
     python3 conical_kappa_ends_order.py <rows_a>.jsonl,<rows_b>.jsonl > conical_kappa_ends_order_output.txt
+
+### 12.10 Results (2026-12-27)
+
+Status: **numerical evidence** throughout (DP5 at 34 digits and more with step halving, two tolerances). Nothing here
+is *certified*. The tables are `conical_kappa_ends_output.txt` (part I the run of record as run, part II the second
+label set), made from the rows in `I203-dh370` of negative-mass-raw by the command of 12.5. The records at F_∞ = 2
+mirror those at F_∞ = −2 under (F, F′, F″) → −(F, F′, F″) at the same η, so the 126 are 117 distinct records; counts
+below say which way they are counted.
+
+**Step 3, the class of the 126.** The flow of #185 does not use the continuation.
+
+| quantity | value on the 126 | bar |
+|---|---|---|
+| class | `crossing` 126 (117 distinct); `other` 0, so no y_∞ = 0 record and the C¹ rule is not invoked | |
+| \|y_∞/(c√κ_z) − 1\| | 5e-7 … 2.27e-4, worst at (128, −3e6) | < 2e-3 |
+| \|F″/F″_lin − 1\| | 6e-6 … 2.20e-4, worst at (128, −3e6) | < 1e-3 |
+| \|y_∞\| | 1.6e-14 at (1.5, 1e8) … 8.1e-5 at (128, −3e6) | sgn(F) y_∞ > 0, nonzero |
+| step halving | 3.93e-7 at most, at (−2, −1e8) | < 1e-6 |
+| gate \|η_κ − η*\|/max(1, η*) | 5.4e-11 at most | < 1e-8 |
+| \|N\|/Σ\|terms\| | 2.2e-51 at most | < 1e-30 |
+
+The ten records of #207 (nine distinct, the pair (±2, ±1e4) is one) are all `crossing`:
+
+| F_∞ | C | #207 | y_∞/(c√κ_z) |
+|---|---|---|---|
+| 2 | 1e4 | TINYSTEP | 1.0000190 |
+| −2 | −1e4 | TINYSTEP | 1.0000190 |
+| 4 | 3e4 | TINYSTEP | 1.0000208 |
+| 8 | 1e5 | TINYSTEP | 1.0000233 |
+| 128 | −1e6 | TINYSTEP | 1.0001404 |
+| 5 | 3e4 | F→0 | 1.0000400 |
+| 12 | 1e5 | F→0 | 1.0000888 |
+| 24 | 3e5 | F→0 | 1.0001257 |
+| 64 | 1e6 | F→0 | 1.0001701 |
+| 128 | −3e6 | F→0 | 1.0002267 |
+
+**Continuation, as run (the run of record, the follower of 12.1).** The step-4 labels are `undetermined` on all 126
+(ruling 6, 12.6) and stay in the report as run: the end is `a3->0` on 126, vertical on 123 (branch A, not the
+crossing's continuation) and transversal on 3 ((64, 1e6), (128, −1e6), (128, −3e6), branch B, a regular crossing of κ
+= 0 that the rule of 12.1 labels `a3->0`). The 89 records on which rtol 1e-12 and 1e-14 agree lie on A, so **agreement
+of the two tolerances does not show the branch**. No regular crossing of η = 0 occurs.
+
+**Continuation, second label set (rank follower of 12.6 and 12.7, rtol 1e-12 on the 126, rtol 1e-14 on the subset of
+12.8).**
+
+| item | count |
+|---|---|
+| first crossing of κ = 0 below η_κ, regular at finite F″, at rtol 1e-12 | 126 of 126 (117 distinct) |
+| distance below η_κ over η_κ; F″ there | 2.4e-5 … 0.153; −322.77 … 5.45 |
+| `crossing`, confirmed at rtol 1e-14 within 1e-9 of the distance | 125 (116 distinct); largest difference 4.7e-10 at (128, −30); 0 misses |
+| `crossing`, rtol 1e-12 only (no gap-bound step, outside (a)) | 1: (128, −3e6) |
+| `undetermined` (a miss, or no crossing at a tolerance) | 0 |
+| end after the first crossing, printed | `turn` 126, labeled `undetermined` (12.8); no second crossing of κ = 0, no regular crossing of η = 0 |
+
+The 126 runs at rtol 1e-12 exit 0 (sum of run times 20.60 h, 21 h 12 min wall, peak 137.5 MB). The 1e-14 pass is 119
+records in three batches (`nm-i203-p14`, each batch exit 0, 37.03 h of run time, 37 h 28 min wall); the six take their
+1e-14 crossings from `d1bb5e9`, so 125 are compared. The second label rests on two tolerances of the same code and,
+for the six, on the B references (12.8: 5.6e-9 … 4.7e-7 of the distance against the bar 1e-6). **No independent code
+checks the first crossing.** No end after it is a result: the six fail the end bar of 12.3 (12.8).
+
+**Crate check of the a3→0 ends of the run of record (12.9).** 61 of 126 are checked. The other 65 have *agreement of
+the two DP5 tolerances only, no independent check* (54 `NonFinite` with an unplaceable start, 5 ends inside the bar, 3
+unplaceable starts, 3 without an a3→0 end). The gate of 13 is not met and is not moved. The checked 61 test the end of
+the branch that was followed, not the branch (12.9, Scope).
+
+**Checks of the pass** (each can fail; the mutation is `rtolcheck` or the control's own):
+
+| check | result | mutation |
+|---|---|---|
+| controls a1 … e3 on the frozen module of the passes (`06ac388`) | 0 failing | the nine mutations fire (`mutations.log`, `mutations_followers.log`) |
+| first crossings at 1e-12 and 1e-14 | 125 of 125 within 1e-9 | `--first-cross --mutate=shift`: 125 misses |
+| six records at 1e-12 inside the 126 against `d1bb5e9` | 23 run fields and 20 row fields identical on each | `--identity --mutate=identity`: 6 misses |
+| F_∞ = 2 against F_∞ = −2, 1e-12 | 9 pairs, equal step counts, 20 values identical in every stored digit | `--mutate=mirror` 9, `--mutate=count` 9 |
+| F_∞ = 2 against F_∞ = −2, 1e-14 | 9 pairs, 0 misses (the pair at C = 3e4 compares its crossing and row values only: the runs end as `turn` and `crossed`) | 9 and 8 |
+
+The F_∞ = 2 records are a mirror check of the F_∞ = −2 records and not independent ones (ruling 7b).
+
+**Cost against the declaration of 12.8.**
+
+| part | declared | actual |
+|---|---|---|
+| rtol 1e-12, 126 records | 284 s per record, 9.9 h | 589 s per record, 20.60 h (+107.3% of time) |
+| rtol 1e-14 to the first crossing | at most 716 s per record, under 24 h on 119 records (23.7 h) | 1120 s per record, 37.03 h (+56.4% of time); 43 … 3057 s |
+
+Two causes. (1) The rule (a) selects 124 of 126 records (`bound_rej` ≥ 1 on the 1e-12 run, counted over the whole
+run), so the subset is 119 records. The cost of (a) was not known before the 1e-12 pass (12.8). (2) The means of 12.8
+are those of the six, which were not typical: at rtol 1e-12 their runs took 20 … 542 s against 18 … 1666 s on the 126,
+and 3 of their 6 runs at rtol 1e-14 to the end took under 200 s (the mean of 716 s is the six's, to the end, not to
+the crossing). The coordinator allowed the overrun (ruling 8).
+
+**Discrepancies** (reported, none repaired; the sections hold the evidence):
+
+- The step-4 labels of the run of record are unsupported on all 126 and the tolerances' agreement does not show the
+  branch (12.6).
+- The rule of 12.1 labels a regular crossing of κ = 0 at finite F″ `a3->0` (transversal) (12.6, e3).
+- The crate's `eq-coeff` mutation is invisible to the end check (12.9). The crate does not check the first crossing.
+- The crate check needs a double-double start abscissa on 54 records (12.9); the gate is not met.
+- At a vertical end F_e within 1e-9 is not reachable, and the six fail the end bar on 6 of 6 (12.8).
+- Order 17 differs from order 30 by 6.2e-10 at most, 0.6 of the bar (12.9).
+- `bound_rej` is 0 at rtol 1e-14 on 31 of the 119 runs although rule (a) selected them for a gap-bound step at 1e-12.
+  The pass's rows hold `bound_rej` and the older rows of the six do not; the identity check lists that field apart.
+- The cost declared in 12.8 was exceeded by both passes (table above).
