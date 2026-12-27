@@ -663,13 +663,18 @@ the branch that was followed, not the branch (12.9, Scope).
 
 | check | result | mutation |
 |---|---|---|
-| controls a1 … e3 on the frozen module of the passes (`06ac388`) | 0 failing | the nine mutations fire (`mutations.log`, `mutations_followers.log`) |
+| controls a1 … e3 on the frozen module of the passes (`06ac388`, `controls_06ac388.log`) and on the final module (`62fe4da7`, `controls_final.log`) | 0 failing on both | `--mutations` on the final module: each of the nine fires on its target (`mutations_final.log`) |
+| default-order outputs of the crate after its `--order` option | `conical_global.py --nobuild`: 17 of 17 checks pass, 13 of 13 controls fire on target only; `ind183.py`: K1 and K2 pass (`default_order_*.log`) | the crate's own 13 `--mutate` controls |
 | first crossings at 1e-12 and 1e-14 | 125 of 125 within 1e-9 | `--first-cross --mutate=shift`: 125 misses |
 | six records at 1e-12 inside the 126 against `d1bb5e9` | 23 run fields and 20 row fields identical on each | `--identity --mutate=identity`: 6 misses |
 | F_∞ = 2 against F_∞ = −2, 1e-12 | 9 pairs, equal step counts, 20 values identical in every stored digit | `--mutate=mirror` 9, `--mutate=count` 9 |
 | F_∞ = 2 against F_∞ = −2, 1e-14 | 9 pairs, 0 misses (the pair at C = 3e4 compares its crossing and row values only: the runs end as `turn` and `crossed`) | 9 and 8 |
 
 The F_∞ = 2 records are a mirror check of the F_∞ = −2 records and not independent ones (ruling 7b).
+
+`ind183.py` runs the `offgrid` binary, which the `--order` change to `conical_global`'s `walkstate` does not touch. It
+shows that the other binary still passes; the changed binary is tested by `conical_global.py`, whose crate default
+order is 30.
 
 **Cost against the declaration of 12.8.**
 
